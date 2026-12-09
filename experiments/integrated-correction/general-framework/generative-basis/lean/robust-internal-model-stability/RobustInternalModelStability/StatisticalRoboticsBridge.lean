@@ -188,8 +188,9 @@ def cbfSatProcess (uMax d : ℝ) : Generative.Process ℝ ℝ :=
 
 /-- **Gap 5a Sharp Actuator-Saturation Escape Wall (`cbf_actuator_saturation_wall`):**
 Contrasts the exact actuation threshold on `x_{t+1} = x_t + u_t - d` (`|u_t| ≤ uMax`, `0 ≤ uMax`):
-1. **Sufficient authority (`d ≤ uMax`):** `u = uMax` certifies `Becoming.Viability.Kernel` on
-   `{x | 0 ≤ x}` for every `x₀ ≥ 0`.
+1. **Sufficient authority (`d ≤ uMax`):** safe-filtered control `|u| ≤ uMax ∧ d ≤ u` certifies
+   `Becoming.Viability.Kernel` on `{x | 0 ≤ x}` and yields a non-escaping `Becoming.Run` for
+   every `x₀ ≥ 0`.
 2. **Saturation failure (`uMax < d`):**
    - For every `α ≥ 0` and every boundary-adjacent state `0 ≤ x` with `α * x < d - uMax`, NO
      saturated control `|u| ≤ uMax` satisfies the CBF condition `(1 - α) * x ≤ x + u - d`;
@@ -198,7 +199,18 @@ Contrasts the exact actuation threshold on `x_{t+1} = x_t + u_t - d` (`|u_t| ≤
      from EVERY `x₀ : ℝ`. -/
 theorem cbf_actuator_saturation_wall {uMax : ℝ} (huMax : 0 ≤ uMax) :
     (∀ d : ℝ, d ≤ uMax → ∀ x₀ : ℝ, 0 ≤ x₀ →
-      Becoming.Viability.Kernel (cbfSatProcess uMax d) (fun x => 0 ≤ x) x₀) ∧
+      let safeSys : DiscreteCBFSystem ℝ ℝ :=
+        { step := fun x u => x + u - d
+          adm := fun _ u => |u| ≤ uMax ∧ d ≤ u
+          h := id
+          alpha := 1
+          alpha_nonneg := zero_le_one
+          alpha_le_one := le_rfl
+          cbf_decay := fun _ _ hadm hx => by
+            simp only [sub_self, zero_mul, id_eq]
+            linarith [hadm.2, hx] }
+      Becoming.Viability.Kernel (cbfProcess safeSys) (fun x => 0 ≤ x) x₀ ∧
+      ∃ r : Becoming.Run (cbfSatProcess uMax d), r.state 0 = x₀ ∧ ∀ t : ℕ, 0 ≤ r.state t) ∧
     (∀ d : ℝ, uMax < d →
       (∀ (α x u : ℝ), 0 ≤ α → α * x < d - uMax → |u| ≤ uMax →
         x + u - d < (1 - α) * x) ∧
@@ -209,15 +221,21 @@ theorem cbf_actuator_saturation_wall {uMax : ℝ} (huMax : 0 ≤ uMax) :
           r.state 0 = x₀ ∧ ∃ t : ℕ, r.state t < 0) ∧
         ¬ Becoming.Viability.Kernel (cbfSatProcess uMax d) (fun x => 0 ≤ x) x₀)) := by
   refine ⟨?_, ?_⟩
-  · intro d hd x₀ hx₀
-    have hCert : Becoming.Viability.Certificate (cbfSatProcess uMax d)
-        (fun x => 0 ≤ x) (fun x => 0 ≤ x) :=
-      { within := fun _ hx => hx
-        closed := fun x u x' ⟨hu, hEq⟩ hx => by
-          subst hEq
-          have hu_ge : -uMax ≤ u := (abs_le.mp hu).1
-          linarith }
-    exact hCert.kernel hx₀
+  · intro d hd x₀ hx₀ safeSys
+    have hKern : Becoming.Viability.Kernel (cbfProcess safeSys) (fun x => 0 ≤ x) x₀ :=
+      (cbf_safeSet_certificate safeSys (fun _ hx => hx)).kernel hx₀
+    let r : Becoming.Run (cbfSatProcess uMax d) :=
+      { state := fun t => x₀ + (t : ℝ) * (uMax - d)
+        act := fun _ => uMax
+        step := fun t => by
+          refine ⟨by rw [abs_of_nonneg huMax], ?_⟩
+          push_cast
+          ring }
+    refine ⟨hKern, r, by simp [r], fun t => ?_⟩
+    have hDiff : 0 ≤ uMax - d := sub_nonneg.mpr hd
+    have hProd : 0 ≤ (t : ℝ) * (uMax - d) := mul_nonneg (Nat.cast_nonneg t) hDiff
+    change 0 ≤ x₀ + (t : ℝ) * (uMax - d)
+    linarith
   · intro d hd
     have hDeltaPos : 0 < d - uMax := sub_pos.mpr hd
     have hNoCBF : ∀ (α x u : ℝ), 0 ≤ α → α * x < d - uMax → |u| ≤ uMax →
@@ -249,9 +267,9 @@ theorem cbf_actuator_saturation_wall {uMax : ℝ} (huMax : 0 ≤ uMax) :
       have hMul : x₀ < (t : ℝ) * (d - uMax) := (div_lt_iff₀ hDeltaPos).mp ht
       change x₀ - (t : ℝ) * (d - uMax) < 0
       linarith
-    refine ⟨⟨r, rfl, t, hExit⟩, fun hKern => ?_⟩
+    refine ⟨⟨r, by simp [r], t, hExit⟩, fun hKern => ?_⟩
     have hReach : Becoming.Reach (cbfSatProcess uMax d) x₀ (r.state t) := by
-      simpa [Nat.zero_add] using r.reach 0 t
+      simpa [Nat.zero_add, r] using r.reach 0 t
     have hSafe := hKern (r.state t) hReach
     linarith
 
@@ -599,7 +617,7 @@ theorem pomdp_sensor_aliasing_fiberSplit :
   have hSplitFixed : Becoming.Kernel.Modal.FiberSplit pomdpSensorObs
       (fun s => pomdpCorridorSafe s (-1)) :=
     ⟨((0 : ℝ), (1 : ℝ)), ((0 : ℝ), (-1 : ℝ)), rfl, hR, hNotL⟩
-  exact ⟨fun obs Safe hEq h1 h2 => sensor_aliasing_induces_fiberSplit obs Safe hEq h1 h2,
+  exact ⟨fun {_ _} obs Safe {_ _} hEq h1 h2 => sensor_aliasing_induces_fiberSplit obs Safe hEq h1 h2,
     hLatent, ⟨hR, hL, hNoPol, hSplitFixed⟩⟩
 
 /-- Open-loop trajectory state under action chunk `u : ℕ → ℝ` and disturbance `w : ℕ → ℝ`. -/
@@ -636,7 +654,7 @@ theorem action_chunking_open_loop_delay_wall {wMax : ℝ} (hw : 0 ≤ wMax) :
       chunkStepState x₀ u wAdv H = chunkStepState x₀ u (fun _ => 0) H - (H : ℝ) * wMax ∧
       (chunkStepState x₀ u (fun _ => 0) H < (H : ℝ) * wMax →
         chunkStepState x₀ u wAdv H < 0)) ∧
-    (∀ (x₀ : ℝ) (H : ℕ), wMax ≤ x₀ → x₀ < (H : ℝ) * wMax →
+    (∀ (x₀ : ℝ) (H : ℕ) (hCL : wMax ≤ x₀), x₀ < (H : ℝ) * wMax →
       let clSys : DiscreteCBFSystem ℝ ℝ :=
         { step := fun _ w => x₀ + w
           adm := fun _ w => |w| ≤ wMax
@@ -647,12 +665,12 @@ theorem action_chunking_open_loop_delay_wall {wMax : ℝ} (hw : 0 ≤ wMax) :
           cbf_decay := fun _ w hadm _ => by
             have hw_ge : -wMax ≤ w := (abs_le.mp hadm).1
             simp only [sub_self, zero_mul, id_eq]
-            linarith }
+            linarith [hCL, hw_ge] }
       Becoming.Viability.Kernel (cbfProcess clSys) (fun x => 0 ≤ x) x₀ ∧
       chunkStepState x₀ (fun _ => 0) (fun _ => -wMax) H < 0) := by
   refine ⟨?_, ?_, ?_⟩
   · intro x₀ u w H hBound
-    rw [chunkStepState_eq_nominal_add_sum]
+    rw [chunkStepState_eq_nominal_add_sum x₀ u w H]
     have hSum : -((H : ℝ) * wMax) ≤ ∑ k ∈ Finset.range H, w k := by
       have hNeg : ∀ k ∈ Finset.range H, -wMax ≤ w k := fun k hk =>
         (abs_le.mp (hBound k (Finset.mem_range.mp hk))).1
@@ -666,7 +684,7 @@ theorem action_chunking_open_loop_delay_wall {wMax : ℝ} (hw : 0 ≤ wMax) :
       rw [abs_neg, abs_of_nonneg hw]
     have hExact :
         chunkStepState x₀ u wAdv H = chunkStepState x₀ u (fun _ => 0) H - (H : ℝ) * wMax := by
-      rw [chunkStepState_eq_nominal_add_sum]
+      rw [chunkStepState_eq_nominal_add_sum x₀ u wAdv H]
       simp only [wAdv, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       ring
     refine ⟨hAdm, hExact, fun hHead => ?_⟩
@@ -682,7 +700,7 @@ theorem action_chunking_open_loop_delay_wall {wMax : ℝ} (hw : 0 ≤ wMax) :
       | zero => rfl
       | succ t ih => simp [chunkStepState, ih]
     have hBreach : chunkStepState x₀ (fun _ => 0) (fun _ => -wMax) H < 0 := by
-      rw [chunkStepState_eq_nominal_add_sum, hNom H]
+      rw [chunkStepState_eq_nominal_add_sum x₀ (fun _ => 0) (fun _ => -wMax) H, hNom H]
       simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
       linarith
     exact ⟨hKern, hBreach⟩
@@ -696,7 +714,7 @@ section NonSmoothContactSwitching
 /-- Piecewise-affine hybrid contact-switching transition map:
 in free space (`0 < x`), smooth contracting linear mode `aFree * x + u`;
 upon contact (`x ≤ 0`), contact stiffness `aContact * x + u` minus discontinuous impact jump `jump`. -/
-def contactSwitchNext (aFree aContact jump x u : ℝ) : ℝ :=
+noncomputable def contactSwitchNext (aFree aContact jump x u : ℝ) : ℝ :=
   if 0 < x then aFree * x + u else aContact * x + u - jump
 
 /-- **Gap 5d Wall (`nonsmooth_contact_gradient_blindness_wall`):**
@@ -720,7 +738,6 @@ theorem nonsmooth_contact_gradient_blindness_wall
       |(aFree * 0 + u) - contactSwitchNext aFree aContact jump 0 u| = jump) ∧
     contactSwitchNext aFree aContact jump 0 0 = -jump ∧
     contactSwitchNext aFree aContact jump 0 0 < -(jump / 2) := by
-  have hNotZeroLt : ¬ ((0 : ℝ) < 0) := lt_irrefl 0
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro x₀ u hx₀
     have hLin : HasDerivAt (fun x : ℝ => aFree * x + u) aFree x₀ := by
@@ -760,16 +777,18 @@ theorem nonsmooth_contact_gradient_blindness_wall
       have hAtZero : Filter.Tendsto (fun n => contactSwitchNext aFree aContact jump (s n) u)
           Filter.atTop (nhds (u - jump)) := by
         have hVal : contactSwitchNext aFree aContact jump 0 u = u - jump := by
-          simp [contactSwitchNext, hNotZeroLt]
+          simp [contactSwitchNext]
         rw [← hVal]
         exact hCont.tendsto.comp hs
       have hEq : u = u - jump := tendsto_nhds_unique hFree hAtZero
       linarith
     have hJumpEq : |(aFree * 0 + u) - contactSwitchNext aFree aContact jump 0 u| = jump := by
-      simp [contactSwitchNext, hNotZeroLt, abs_of_pos hJump]
+      simp [contactSwitchNext, abs_of_pos hJump]
     exact ⟨hDiscont, hJumpEq⟩
-  · simp [contactSwitchNext, hNotZeroLt]
-  · simp only [contactSwitchNext, hNotZeroLt, if_false, mul_zero, add_zero, zero_sub]
+  · simp [contactSwitchNext]
+  · have hVal : contactSwitchNext aFree aContact jump 0 0 = -jump := by
+      simp [contactSwitchNext]
+    rw [hVal]
     linarith
 
 end NonSmoothContactSwitching
