@@ -112,7 +112,7 @@ DUP_DECL_PATTERNS = {
 SCOPE = (
     "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, "
     "absorbing `CFP10A` + `CFP11A` + `CFP13A` + `PF3` KR-suppression/`P_2D_6`) across four zero-axiom Init-only L1 submodules "
-    "(`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`, `CausalSetSuppressionAndFiberSplit`) plus root "
+    "(`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`, `CausalSetSuppressionAndFiberSplit`, `NonAbelianEdgeAndPhaseCancellation`) plus root "
     "synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and "
     "computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, "
     "Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. "
@@ -255,12 +255,33 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation",
+        "rel": "discrete-causal-spacetime/DiscreteCausalSpacetime/NonAbelianEdgeAndPhaseCancellation.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "DiscreteCausalSpacetime.nonabelian_edge_center_fiber_split",
+            "DiscreteCausalSpacetime.abelian_edge_gaps_vanish",
+            "DiscreteCausalSpacetime.dyadic_hilbert_dim_lower_bound",
+            "DiscreteCausalSpacetime.nonabelian_casimir_gap_pos",
+            "DiscreteCausalSpacetime.nonAbelianGaugeSectors_exact_gap",
+            "DiscreteCausalSpacetime.oscKRBlock_cancels",
+            "DiscreteCausalSpacetime.manifoldPhaseList_pos",
+            "DiscreteCausalSpacetime.osc_kr_cancellation_manifold_survives",
+            "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_cancels",
+            "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_unbounded",
+            "DiscreteCausalSpacetime.lorentzian_phase_prefix_cannot_certify",
+            "DiscreteCausalSpacetime.lorentzian_phase_cancel_not_entails_normative",
+            "DiscreteCausalSpacetime.nonabelian_edge_not_entails_target",
+        }),
+    },
+    {
         "mod": "DiscreteCausalSpacetime",
         "rel": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
         "layer": "L1",
         "expected": frozenset({
             "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds",
             "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds",
+            "DiscreteCausalSpacetime.discreteCausalSpacetime_edge_phase_law_holds",
             "DiscreteCausalSpacetime.discrete_causal_spacetime_prefix_never_certifies",
             "DiscreteCausalSpacetime.discrete_causal_spacetime_not_entails_normative",
             "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel",

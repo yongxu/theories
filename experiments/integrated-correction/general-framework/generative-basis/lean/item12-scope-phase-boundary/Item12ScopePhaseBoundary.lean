@@ -7,13 +7,17 @@ import Item12ScopePhaseBoundary.ContinuousOneWayFirewall
 import Item12ScopePhaseBoundary.CruxAndInvarianceDissection
 import Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis
 import Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus
+import Item12ScopePhaseBoundary.ContinuousStochasticNucleation
+import Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers
+import Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket
 
 /-!
-# Item 12 Endogenous Scope Phase Boundary (`Item12ScopePhaseBoundary`, Row `IT12` / `IT12C` / `IT12E`)
+# Item 12 Endogenous Scope Phase Boundary (`Item12ScopePhaseBoundary`, Row `IT12` / `IT12C` / `IT12E` / `IT12G`)
 
-Unified root barrel re-exporting nine submodules characterizing the discrete and continuous-time
+Unified root barrel re-exporting twelve submodules characterizing the discrete and continuous-time
 stochastic multi-agent phase boundaries, `07 §4.2, §4.6–4.7` Crux/invariance structure, universal
-continuous self-concern genesis, continuous/non-binary course-menu equilibria, and irreducible
+continuous self-concern genesis, continuous/non-binary course-menu equilibria, spatial stochastic
+nucleation, non-Markovian Volterra open carriers, coordinate-free spectral blankets, and irreducible
 impossibility walls for Method §12 Open Item 12 and `07-SIGNIFICANCE.md`:
 
 - `Item12ScopePhaseBoundary.EndogenousCouplingEvolution` (L1 zero-axiom `[]`, `Init`-only, zero `Mathlib`):
@@ -66,6 +70,25 @@ impossibility walls for Method §12 Open Item 12 and `07-SIGNIFICANCE.md`:
   reserve collapse, exact two-threshold continuous reciprocal-gate stabilization and global uniqueness
   (`((N - 1)R)/(2N) ≤ κ` vs. `((2N - 1)R)/(2N) < κ`), uncoupled non-interference converse, and
   `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.ContinuousStochasticNucleation` (L2 Std-3 Mathlib):
+  formalizes `d`-dimensional CNT free-energy critical radius and barrier height (`critRadius_pos`,
+  `barrierHeight_pos`), Arrhenius/Freidlin–Wentzell escape vs. two-sided living noise window
+  (`ε_min < ε < ε_max`, `living_noise_window_iff`), frozen-`同` and chaos-`乱` walls, semipermeable
+  membrane tension reduction (`membrane_tension_reduction_opens_living_window`), mean-field unshielded
+  exposure collapse (`mean_field_unshielded_exposure_collapse_wall`), and `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers` (L2 Std-3 Mathlib):
+  formalizes non-Markovian Volterra delayed-echo collapse under instantaneous balance
+  (`unbounded_kernel_matched_balance_collapse_wall`), finite-window Markov truncation `FiberSplit`
+  impossibility (`nonMarkovian_monitor_impossibility`), closed-form exponential-kernel minimum safe
+  window `W*` (`minSafeWindow_iff_tailBound_le`, `expKernel_safe_truncation_restored`), dynamic
+  open-carrier birth/split/merge mass conservation vs. split-dilution floor breach
+  (`iterated_split_dilution_floor_breach_wall`), and `验 ⊭` / `独 ⊭`.
+- `Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket` (L2 Std-3 Mathlib):
+  formalizes coordinate-free unlabeled symmetric coupling kernels under `Equiv.Perm V`, exact
+  permutation-invariant conductance and reversible Markov-step leakage (`conductance_permute_invariant`,
+  `indSet_leakage_eq_conductance`), discrete Dirichlet energy & volume-orthogonal Rayleigh mode bounds
+  (`centeredMode_rayleigh_le_two_mul`), uniform-mixing expander impossibility wall
+  (`expander_no_low_conductance_cut`, `uniformKernel_isExpander`), and `验 ⊭` / `独 ⊭`.
 
 ## Limitations & Failure Walls
 What is not proved: (1) empirical correspondence between discrete/continuous/stochastic models and
@@ -74,7 +97,10 @@ correspondence boundary); (2) finite passing traces never certify eternal coupli
 `NEVER_CERTIFIED_BY_FINITE_LOGS`); (3) explicit failure walls defeat wide-scope formation whenever
 severing is cheaper than sustaining (`WALL_IT12_1`), signal-headroom `T_headroom * Δ` falls below the
 Le Cam / KL-DPI confusion bound (`WALL_IT12_2`), generational overlap terminates (`WALL_IT12_3`),
-proxy overpowering or steep discounting blocks gradient genesis (`Wall G1`/`G2`), or gate rate falls
-below `((N - 1)R)/(2N)`; and (4) dynamical persistence, continuous-time Grönwall absorption, or
-universal gradient genesis never entails normative ethical choices toward `U_oneWay` (`独 ⊭`).
+proxy overpowering or steep discounting blocks gradient genesis (`Wall G1`/`G2`), gate rate falls
+below `((N - 1)R)/(2N)`, noise leaves `(ε_min, ε_max)` or unshielded exposure cancels driving,
+unbounded Volterra memory or split dilution defeats finite Markov truncation / carrier floor, or
+uniform-expander mixing forbids low-conductance blankets; and (4) dynamical persistence, continuous-time
+Grönwall absorption, universal gradient genesis, stochastic nucleation, Volterra conservation, or
+spectral blanket emergence never entails normative ethical choices toward `U_oneWay` (`独 ⊭`).
 -/

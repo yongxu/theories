@@ -169,9 +169,9 @@ Checks:
 第 1 至第 5 节的每一项形式陈述均锚定于 `main` 分支以下 8 份零 `sorryAx` 的 Lean 校验回执（下列 12 位 SHA-256 前缀与声明规模均经实测核验）：
 
 - `becoming/becoming-verification.json`（`371bb4e194cb`，`40,617` decls）——`B1`–`B6`
-- `discrete-causal-spacetime/discrete-causal-spacetime-verification.json`（`0cfd45c085bc`，`296` thms / `661` decls）——`B7`–`B10`
+- `discrete-causal-spacetime/discrete-causal-spacetime-verification.json`（`57e44835c643`，`338` thms / `771` decls）——`B7`–`B10`
 - `gravity-attraction-bridge/gravity-attraction-bridge-verification.json`（`01d6df6ed610`，`49` thms / `22` defs / `3` types）——`B11`–`B14`
-- `typeiii-qnec/typeiii-qnec-verification.json`（`7b2460ec8fb2`，`64` thms / `32` defs / `12` types）——`B15`–`B16`
+- `typeiii-qnec/typeiii-qnec-verification.json`（`05496e923565`，`114` thms / `62` defs / `14` types）——`B15`–`B16`
 - `wall2-qg-nogo/wall2-qg-nogo-verification.json`（`60b86a9d1dc6`，`27` thms / `12` defs / `9` types）——`B17`–`B19`
 - `daoli-grammar/daoli-grammar-verification.json`（`4c244acf7bfb`，`960` decls）——`B20`–`B22`
 - `alignment-frontiers/alignment-frontiers-verification.json`（`30bcffbc544d`，`81` decls）——`B23`–`B25`

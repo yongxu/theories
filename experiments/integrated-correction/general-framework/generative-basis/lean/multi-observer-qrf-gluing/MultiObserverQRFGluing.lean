@@ -5,6 +5,8 @@ import MultiObserverQRFGluing.RelationalBackreactionDynamics
 import MultiObserverQRFGluing.SingularityUVPhaseTransition
 import MultiObserverQRFGluing.CausalSuperpositionDynamics
 import MultiObserverQRFGluing.LowDimNonPerturbativeCalibration
+import MultiObserverQRFGluing.BMSEdgeModesAndShear
+import MultiObserverQRFGluing.SelfConsistentCausalSuperposition
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
@@ -435,6 +437,131 @@ theorem sw2_cannot_entail_target {Eval : Type}
     (d := strongWall2RelationalDynamicsConfigWitness) (v := v) (v₀ := v₀) hWit hFail⟩
 
 end StrongWall2RelationalDynamics
+
+/-! ## Section 5: Strong Wall 2 Wave 3 BMS Shear, Coherent Bounce & Causal Superposition (`SW3`) -/
+
+section StrongWall2Wave3
+
+set_option genSizeOfSpec false in
+/-- Joint Wave 3 configuration pairing `StrongWall2RelationalDynamicsConfig` with 4D BMS corner
+shear (`SW3BMSEdgeShearConfig`) and coherent-bounce / coupled causal superposition
+(`SW3SelfConsistentCausalConfig`). -/
+structure StrongWall2Wave3Config where
+  sw2 : StrongWall2RelationalDynamicsConfig
+  bms : SW3BMSEdgeShearConfig
+  causal : SW3SelfConsistentCausalConfig
+
+set_option genSizeOfSpec false in
+/-- Unified Wave 3 law uniting SW2 relational QG dynamics with:
+1. 4D BMS corner semidirect obstruction + Abelianization `FiberSplit` + Bondi shear mass-loss
+   monotonicity (`SW3BMSEdgeModesAndShearLaw`), and
+2. Coherent-state `P_DYN_5` bounce recovery + self-consistent dynamical causal superposition
+   (`SW3SelfConsistentCausalLaw`). -/
+structure StrongWall2Wave3Law (cfg : StrongWall2Wave3Config) : Prop where
+  sw2Law : StrongWall2RelationalDynamicsLaw cfg.sw2
+  bmsShearLaw : SW3BMSEdgeModesAndShearLaw cfg.bms
+  selfConsistentCausalLaw : SW3SelfConsistentCausalLaw cfg.causal
+
+theorem strongWall2Wave3Law_holds (cfg : StrongWall2Wave3Config) :
+    StrongWall2Wave3Law cfg where
+  sw2Law := strongWall2RelationalDynamicsLaw_holds cfg.sw2
+  bmsShearLaw := sw3_bmsEdgeModesAndShearLaw_holds cfg.bms
+  selfConsistentCausalLaw := sw3_selfConsistentCausalLaw_holds cfg.causal
+
+/-- Concrete inhabited witness configuration for `StrongWall2Wave3Law`. -/
+def strongWall2Wave3ConfigWitness : StrongWall2Wave3Config where
+  sw2 := strongWall2RelationalDynamicsConfigWitness
+  bms := sw3CanonicalBMSEdgeShearConfig
+  causal := sw3CanonicalCausalBounceConfig
+
+theorem strongWall2Wave3Law_inhabited :
+    StrongWall2Wave3Law strongWall2Wave3ConfigWitness :=
+  strongWall2Wave3Law_holds strongWall2Wave3ConfigWitness
+
+def StrongWall2Wave3LawWith4DContinuum (cfg : StrongWall2Wave3Config)
+    (_ : MultiObserverQRFContinuumSpec) : Prop :=
+  StrongWall2Wave3Law cfg
+
+/-- **SW3 Wall 1 Lock (`sw3_wave3_cannot_entail_4d_continuum_qft`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, Wave 3 BMS shear, coherent bounce, and coupled switch
+laws never entail existence of 4D interacting continuum Wightman/Haag–Kastler QFT. -/
+theorem sw3_wave3_cannot_entail_4d_continuum_qft (spec : MultiObserverQRFContinuumSpec) :
+    ParamIndep StrongWall2Wave3LawWith4DContinuum ∧
+    ¬ ∀ cfg s, StrongWall2Wave3LawWith4DContinuum cfg s → QRFContinuumCertified s := by
+  have hInd : ParamIndep StrongWall2Wave3LawWith4DContinuum := fun _ _ _ h => h
+  have hWit : StrongWall2Wave3LawWith4DContinuum strongWall2Wave3ConfigWitness spec :=
+    strongWall2Wave3Law_inhabited
+  have hFail : ¬ QRFContinuumCertified unprovedQRFContinuumQFT := id
+  exact ⟨hInd, hInd.cannot_entail
+    (d := strongWall2Wave3ConfigWitness) (v := spec) (v₀ := unprovedQRFContinuumQFT)
+    hWit hFail⟩
+
+def StrongWall2Wave3LawWithStrongQG (cfg : StrongWall2Wave3Config)
+    (_ : MultiObserverStrongQGSpec) : Prop :=
+  StrongWall2Wave3Law cfg
+
+/-- **SW3 Strong Wall 2 Lock (`sw3_wave3_cannot_entail_nonperturbative_strong_qg`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, Wave 3 semidirect BMS corner covers, truncated shear
+flux, coherent 1D bounce scaling, and `ℂ² ⊗ ℂ²` switch dynamics never entail full 4D
+non-perturbative quantum gravity. -/
+theorem sw3_wave3_cannot_entail_nonperturbative_strong_qg (spec : MultiObserverStrongQGSpec) :
+    ParamIndep StrongWall2Wave3LawWithStrongQG ∧
+    ¬ ∀ cfg s, StrongWall2Wave3LawWithStrongQG cfg s → QRFStrongQGCertified s := by
+  have hInd : ParamIndep StrongWall2Wave3LawWithStrongQG := fun _ _ _ h => h
+  have hWit : StrongWall2Wave3LawWithStrongQG strongWall2Wave3ConfigWitness spec :=
+    strongWall2Wave3Law_inhabited
+  have hFail : ¬ QRFStrongQGCertified unprovedQRFStrongQG := id
+  exact ⟨hInd, hInd.cannot_entail
+    (d := strongWall2Wave3ConfigWitness) (v := spec) (v₀ := unprovedQRFStrongQG)
+    hWit hFail⟩
+
+/-- **SW3 Boundary 1 (`验 ⊭` — `sw3_wave3_finite_window_cannot_certify_global_dynamics`):**
+Via `Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier`, finite-horizon residual
+checks (`n ≤ N`) never certify global dynamics or eternal zero defect. -/
+theorem sw3_wave3_finite_window_cannot_certify_global_dynamics (N : ℕ) (tol : ℝ)
+    (cert : (ℕ → ℝ) → Prop) (hClosed : Closed (qrfDefectPrefixAgree N) cert) :
+    ¬ ((∀ s, boundedQRFDefectForever s tol → cert s) ∧
+       (∀ s, cert s → boundedQRFDefectForever s tol)) :=
+  finite_qrf_window_cannot_certify_global_gluing N tol cert hClosed
+
+/-- Inhabited `OperationalSpace.MetaethicalFirewallWitness` over `StrongWall2Wave3Config`. -/
+def sw3Wave3BoundaryWitness {Pos F : Type} (p : Pos) (f : F) :
+    OperationalSpace.MetaethicalFirewallWitness Pos F StrongWall2Wave3Config where
+  Law := StrongWall2Wave3Law
+  d := strongWall2Wave3ConfigWitness
+  holds := strongWall2Wave3Law_inhabited
+  p := p
+  f := f
+  adverseEval := fun _ t _ => t ≠ 0
+  notUnrestricted := fun hall => hall (p, 0, f) rfl
+
+/-- **SW3 Boundary 2 (`独 ⊭` — `sw3_wave3_evaluative_non_entails`):**
+Via `OperationalSpace.metaethical_firewall_universal`, descriptive Wave 3 laws never entail
+`Becoming.Unrestricted`. -/
+theorem sw3_wave3_evaluative_non_entails {Pos F : Type} (p : Pos) (f : F) :
+    let w := sw3Wave3BoundaryWitness p f
+    ¬ (∀ cfg' (sig : Pos → Nat → F → Prop), w.Law cfg' → Becoming.Unrestricted sig) ∧
+    ¬ Becoming.Unrestricted w.adverseEval := by
+  have h := OperationalSpace.metaethical_firewall_universal (sw3Wave3BoundaryWitness p f)
+  exact ⟨h.1, h.2⟩
+
+/-- **SW3 Boundary 2 Parameter Independence (`sw3_wave3_cannot_entail_target`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, `StrongWall2Wave3Law` never entails any evaluative
+target falsified at a counter-parameter `v₀ : Eval`. -/
+theorem sw3_wave3_cannot_entail_target {Eval : Type}
+    (target : Eval → Prop) (v v₀ : Eval) (hFail : ¬ target v₀) :
+    ParamIndep (fun (cfg : StrongWall2Wave3Config) (_ : Eval) =>
+      StrongWall2Wave3Law cfg) ∧
+    ¬ ∀ cfg e, StrongWall2Wave3Law cfg → target e := by
+  let indLaw : StrongWall2Wave3Config → Eval → Prop :=
+    fun cfg _ => StrongWall2Wave3Law cfg
+  have hInd : ParamIndep indLaw := fun _ _ _ h => h
+  have hWit : indLaw strongWall2Wave3ConfigWitness v :=
+    strongWall2Wave3Law_inhabited
+  exact ⟨hInd, hInd.cannot_entail
+    (d := strongWall2Wave3ConfigWitness) (v := v) (v₀ := v₀) hWit hFail⟩
+
+end StrongWall2Wave3
 
 end
 

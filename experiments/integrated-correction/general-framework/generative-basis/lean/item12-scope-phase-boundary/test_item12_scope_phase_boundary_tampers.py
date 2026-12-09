@@ -274,6 +274,63 @@ class TestItem12ScopePhaseBoundaryTampers(unittest.TestCase):
                     expected_theorems=frozenset(),
                 )
 
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_17_rejects_missing_nucleation_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingNucleation.lean"
+            p.write_text("theorem onlyBasicNuc : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*nucleation_phase_boundary_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingNucleation",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicNuc", "nucleation_phase_boundary_master"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_18_rejects_missing_volterra_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingVolterra.lean"
+            p.write_text("theorem onlyBasicVolterra : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*nonMarkovian_monitor_impossibility"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingVolterra",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicVolterra", "nonMarkovian_monitor_impossibility"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_19_rejects_missing_spectral_blanket_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingSpectral.lean"
+            p.write_text("theorem onlyBasicSpectral : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*coordinate_free_spectral_blanket_master"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingSpectral",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasicSpectral", "coordinate_free_spectral_blanket_master"}),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

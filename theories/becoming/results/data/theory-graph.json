@@ -4384,7 +4384,7 @@
    "id": "record:item12-scope-phase-boundary-coupling-stochastic-olg",
    "type": "result",
    "record": "item12-scope-phase-boundary-coupling-stochastic-olg",
-   "title": "Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, and continuous percolation",
+   "title": "Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, continuous stochastic nucleation, Volterra open carriers, and coordinate-free spectral blanket",
    "title_zh": "",
    "status": "recorded-checked",
    "kind": "theorem",

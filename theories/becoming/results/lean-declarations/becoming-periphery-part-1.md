@@ -4562,5 +4562,41 @@ Definitions and types:
 
 </details>
 
+<a id="module-5d979104dad4"></a>
+
+<details>
+<summary>CausalFlowPhysics.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean`
+
+Imports: `CausalFlowPhysics.InternalEntropyProduction`, `CausalFlowPhysics.DecoherenceAndClassicality`, `CausalFlowPhysics.CurieWeissSSB`, `Becoming.FinitePrefixFirewall`, `Becoming.Continuity`, `Becoming.Presence`, `Becoming.Continuation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalFlowPhysics.prefixOf_switchAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L22) | 22 |
+| [CausalFlowPhysics.mixedTrace_isolated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L39) | 39 |
+| [CausalFlowPhysics.bellReleaseTrace_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L46) | 46 |
+| [CausalFlowPhysics.bellReleaseTrace_not_isolated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L51) | 51 |
+| [CausalFlowPhysics.local_observation_prefix_cannot_certify_global_isolation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L61) | 61 |
+| [CausalFlowPhysics.local_sound_monitor_passes_bell_release](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L67) | 67 |
+| [CausalFlowPhysics.finite_magnetization_prefix_cannot_certify_permanent_lock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L74) | 74 |
+| [CausalFlowPhysics.causal_flow_physics_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L114) | 114 |
+| [CausalFlowPhysics.causal_flow_physics_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L120) | 120 |
+
+Definitions and types:
+
+- `abbrev` [CausalFlowPhysics.ObsTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L14) (L14)
+- `def` [CausalFlowPhysics.prefixOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L16) (L16)
+- `def` [CausalFlowPhysics.switchAfter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L19) (L19)
+- `def` [CausalFlowPhysics.AlwaysProductIsolated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L31) (L31)
+- `def` [CausalFlowPhysics.bellReleaseTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L35) (L35)
+- `structure` [CausalFlowPhysics.CausalFlowPhysicsSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L84) (L84)
+- `structure` [CausalFlowPhysics.PhysicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L90) (L90)
+- `def` [CausalFlowPhysics.causalFlowPhysicsWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean#L100) (L100)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

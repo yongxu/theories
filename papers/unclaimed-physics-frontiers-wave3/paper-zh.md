@@ -43,13 +43,13 @@
 
 ### 3.1 零公理 `Init`-only 因果集抑制核心（`DiscreteCausalSpacetime`）
 
-在 [`CausalSetSuppressionAndFiberSplit.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean)（密封回执 `0cfd45c085bc`，`296` 定理 / `661` 声明，`[]` 公理，`tampers_checked: true`）中，我们不引入实数或选择公理即形式化了 `P_2D_6` 与 Track 2A 的必要性–非充分性结构：
+在 [`CausalSetSuppressionAndFiberSplit.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean)（密封回执 `57e44835c643`，`338` 定理 / `771` 声明，`[]` 公理，`tampers_checked: true`）中，我们不引入实数或选择公理即形式化了 `P_2D_6` 与 Track 2A 的必要性–非充分性结构：
 - **`P_2D_6` 链接预算 `FiberSplit`（`W1`–`W3`）：** 构造基数与覆连数完全相同的 `sparseBipartitePoset k` 与 `linearChainPoset k`，证明二者在 1-区间计数 `intervalCount C 1` 上分离，从而彻底证伪任何仅读链接预算的流形分类器（`p2d6_link_budget_cannot_certify`）。
 - **Boltzmann KR 抑制与反例（`W4`–`W9`）：** 以 `2`-进 Boltzmann 权重证明耦合强于 $N^2/4$ 熵指数即指数量压制 KR 部门（`loomis_carlip_kr_suppression_threshold`、`loomis_carlip_kr_vs_manifold_boltzmann_gap`），同时用 `linearChainPoset` 与 `antichainPoset` 构造证明 KR 抑制永不蕴涵高维时空流形（`kr_suppression_insufficient_for_higher_dim`；认知边界 `W7`、`W8` 与根定理 `W9`）。
 
 ### 3.2 `B03` 去前提剥离与无穷维 BMS 超平移桥（`LorentzianSpacetimeGravity`）
 
-在 [`PoissonSprinklingAndBMSBridge.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean)（回执 `153fe6302706`，`170` 定理 / `309` 声明，`132/132` `HeadlineContracts`）中，完成 `B03` 剥离并把 QRF 粘合扩展至类光无穷远：
+在 [`PoissonSprinklingAndBMSBridge.lean`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean)（回执 `059b9f17b850`，`180` 定理 / `329` 声明，`142/142` `HeadlineContracts`）中，完成 `B03` 剥离并把 QRF 粘合扩展至类光无穷远：
 - **`B03` 剥离（`W10`–`W13`）：** 推导可和 Borel–Cantelli 有限网孔洞失败界 `poisson_void_union_bound_summable`（`W10`），直接把截断后撒点畸变送入 `LorentzianLengthAndRadar.discrete_sprinkling_converges_to_lorentzian_limit`（`poisson_sprinkling_concentration_converges_to_limit`，`W11`），给出非空具体见证（`W12`）与有界密度不收敛墙（`W13`）。
 - **无穷维 $\ell^1$ BMS 桥接（`W14`–`W21`）：** 形式化 $\ell^1$ 可和 `BMSFrame` 超平移群及其非阿贝尔洛伦兹半直积（`bms_semidirect_nonabelian`，`W14`）、有界探测器荷配对可和界（`W15`）、对接 `bondiMassLossRate` 的引力记忆 Bondi 新闻和乐位移（`W16`、`W17`）、有限极多极截断诱导的尖锐 `FiberSplit`（`W18`），以及严格认知边界与根综合（`W19`–`W21`）。
 
@@ -81,8 +81,8 @@
 
 | 形式化包 | 收据路径（`experiments/integrated-correction/general-framework/generative-basis/lean/...`） | SHA-256 前缀 | 自撰定理 / 声明 |
 |---|---|---|---|
-| `DiscreteCausalSpacetime`（`PF3` 轻量级） | `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` | `0cfd45c085bc` | `296` / `661`（`[]` ax） |
-| `LorentzianSpacetimeGravity`（`PF3` 重量级） | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `153fe6302706` | `170` / `309`（`Std 3`） |
+| `DiscreteCausalSpacetime`（`PF3` 轻量级） | `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` | `57e44835c643` | `338` / `771`（`[]` ax） |
+| `LorentzianSpacetimeGravity`（`PF3` 重量级） | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `059b9f17b850` | `180` / `329`（`Std 3`） |
 
 | ID | Package | Axiom Tier | Lean Theorem (`#L`) | Verified Claim |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@
 | `W6` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`kr_suppression_insufficient_for_higher_dim`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean#L791) | 0公理必要性–非充分性反模型群（`P_4D_4`） |
 | `W7` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`causal_suppression_prefix_never_certifies`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean#L842) | 0公理有限抑制前缀不证永恒流形边界（`验 ⊭`） |
 | `W8` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`causal_suppression_not_entails_normative`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean#L851) | 0公理 `ParamIndep` 律义边界（`独 ⊭`） |
-| `W9` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`discreteCausalSpacetime_suppression_law_holds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime.lean#L310) | 0公理 `DiscreteCausalSpacetime` `PF3` 根包统一综合 |
+| `W9` | `DiscreteCausalSpacetime` | `[]` (`0` ax) | [`discreteCausalSpacetime_suppression_law_holds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/DiscreteCausalSpacetime.lean#L311) | 0公理 `DiscreteCausalSpacetime` `PF3` 根包统一综合 |
 | `W10` | `LorentzianSpacetimeGravity` | `Std 3` | [`poisson_void_union_bound_summable`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean#L71) | Borel-Cantelli 可和有限网孔洞失败概率上界 |
 | `W11` | `LorentzianSpacetimeGravity` | `Std 3` | [`poisson_sprinkling_concentration_converges_to_limit`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean#L112) | `B03` 剥离：Poisson 集中性直接喂入洛伦兹连续极限 |
 | `W12` | `LorentzianSpacetimeGravity` | `Std 3` | [`sprinkling_concrete_witness`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean#L175) | 非空 1D Poisson 撒点集中性具体见证 |
@@ -106,4 +106,4 @@
 | `W18` | `LorentzianSpacetimeGravity` | `Std 3` | [`bms_finite_cutoff_fiber_split`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean#L389) | 有限角动量截断盲区 `FiberSplit` |
 | `W19` | `LorentzianSpacetimeGravity` | `Std 3` | [`bms_finite_cutoff_cannot_certify`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean#L427) | 有限截断 BMS 日志永不认证全角荷守恒（`验 ⊭`） |
 | `W20` | `LorentzianSpacetimeGravity` | `Std 3` | [`bms_bridge_not_entails_normative`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean#L438) | 渐近 BMS 荷动力学律义不越界锁（`独 ⊭`） |
-| `W21` | `LorentzianSpacetimeGravity` | `Std 3` | [`sprinkling_and_bms_bridge_synthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L610) | `B03` 集中性剥离与无穷维 BMS 桥根包统一综合 |
+| `W21` | `LorentzianSpacetimeGravity` | `Std 3` | [`sprinkling_and_bms_bridge_synthesis`](../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L611) | `B03` 集中性剥离与无穷维 BMS 桥根包统一综合 |

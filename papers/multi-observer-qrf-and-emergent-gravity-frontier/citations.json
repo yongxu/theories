@@ -5,7 +5,7 @@
   "receipts": {
     "MultiObserverQRFGluing": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
-      "receipt_sha256": "5bac8fa155edfc40373f5d018757a582f809fd890d17ceefb7ce2d9ae7dba38a"
+      "receipt_sha256": "eff8ee2715f13ae3cbc1d760dd6f5d0cdf265f9d177872907832a180e5020050"
     },
     "ApproxHSMIAndEffectiveQNEC": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json",
@@ -13,11 +13,11 @@
     },
     "LorentzianSpacetimeGravity": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
-      "receipt_sha256": "153fe6302706ce42572f90333848ef84bab5e146e7bc39214af15b3fa36a9b53"
+      "receipt_sha256": "059b9f17b8506c615129c92f5413eb4014130c45cc16af5befdf08573e0179b9"
     },
     "TypeIIIQNEC": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
-      "receipt_sha256": "7b2460ec8fb24258addb90485ca53031d445e5111ee7e574e98755173bf45de4"
+      "receipt_sha256": "05496e923565855d89f12ee4a970edb6152f1f88cef0e5ce98d0629a2c84d41a"
     }
   },
   "anchors": [
@@ -148,7 +148,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multiObserverQRFGluingLaw_holds",
-      "line": 116,
+      "line": 118,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Root MultiObserverQRFGluing unification law"
@@ -159,7 +159,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_nonperturbative_strong_qg",
-      "line": 206,
+      "line": 208,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Strong Wall 2 ParamIndep lock: perturbative/corridor QRF gluing never solves non-perturbative QG"
@@ -170,7 +170,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multi_observer_qrf_evaluative_non_entails",
-      "line": 266,
+      "line": 268,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Is-Ought ParamIndep boundary for multi-observer QRF dynamics"

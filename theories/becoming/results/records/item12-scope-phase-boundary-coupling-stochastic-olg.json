@@ -2,14 +2,14 @@
   "schema_version": 2,
   "id": "item12-scope-phase-boundary-coupling-stochastic-olg",
   "title": {
-    "en": "Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, and continuous percolation"
+    "en": "Item 12 endogenous scope phase boundary: decoupling trap, KL-DPI/SPRT headroom, overlapping generations, continuous stochastic nucleation, Volterra open carriers, and coordinate-free spectral blanket"
   },
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F05",
-  "reviewed_at_utc": "2026-12-08T11:35:26+00:00",
+  "reviewed_at_utc": "2026-12-09T06:36:29+00:00",
   "statement": {
-    "en": "Proves discrete and continuous-time phase boundaries for Method Open Item 12, 07-SIGNIFICANCE sections 4.2 and 4.6-4.7 The Crux, and 07-SIGNIFICANCE section 10 Course Menus: myopic wall-building trap (cSever < cSustain) and hysteresis lock; KL-DPI/Pinsker confusion floor vs. constructive SPRT order switching; OLG handoff lifting vs. terminal cutoff; P2/P4 effect-closure separation, four structural Crux obstructions, and Step-of-Invariance reduction to non-privileged de dicto positionality; universal continuous gradient/replicator genesis of Weighting.IncreasingInOwn vs. WALL_G1..G3; and discrete non-binary & continuous compact-interval [0, M]^N course menus with two-threshold reciprocal gate restoration alongside both non-entailments. (Item12ScopePhaseBoundary: 10 verified Lean files — 3 L1 zero-axiom + 6 L2 Mathlib + root barrel, 227 authored theorems, 476 authored defs/types / 703 authored declarations under Lean v4.30.0-rc2)."
+    "en": "Proves discrete, stochastic, and continuous-time phase boundaries for Method Open Item 12, 07-SIGNIFICANCE sections 4.2 and 4.6-4.7 The Crux, and 07-SIGNIFICANCE section 10 Course Menus: myopic wall-building trap (cSever < cSustain) and hysteresis lock; KL-DPI/Pinsker confusion floor vs. constructive SPRT order switching; OLG handoff lifting vs. terminal cutoff; P2/P4 effect-closure separation, four structural Crux obstructions, and Step-of-Invariance reduction to non-privileged de dicto positionality; universal continuous gradient/replicator genesis of Weighting.IncreasingInOwn vs. WALL_G1..G3; discrete non-binary & continuous compact-interval [0, M]^N course menus with two-threshold reciprocal gate restoration; d-dimensional CNT spatial stochastic nucleation inside the two-sided living noise window (eps_min, eps_max) with semipermeable membrane tension reduction vs. frozen, chaos, and unshielded mean-field walls; non-Markovian Volterra delayed-echo collapse and finite-window Markov FiberSplit impossibility vs. geometric safe window W* and open-carrier birth/split/merge mass conservation vs. split-dilution floor collapse; and coordinate-free Equiv.Perm V-invariant spectral conductance, Markov-step leakage, and Dirichlet/Rayleigh bounds vs. uniform-expander thermal dispersion impossibility alongside both non-entailments. (Item12ScopePhaseBoundary: 13 verified Lean files — 3 L1 zero-axiom + 9 L2 Mathlib + root barrel, 392 kernel-audited authored theorems, 596 authored defs/types / 988 authored declarations under Lean v4.30.0-rc2)."
   },
   "laws": [
     {
@@ -160,11 +160,62 @@
         "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sharedPoolReturn_update_diff",
         "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sum_update_eq"
       ]
+    },
+    {
+      "en": "Item12ScopePhaseBoundary.ContinuousStochasticNucleation verified L2 module (37 top-level authored theorems / 50 kernel-audited theorem constants, 32 authored defs/types): d-dimensional CNT free-energy critical radius & barrier, Arrhenius/Freidlin-Wentzell two-sided living noise window (eps_min < eps < eps_max), semipermeable membrane tension reduction, frozen/chaos/mean-field collapse walls, finite-prefix wall, and ParamIndep non-entailment.",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.barrierHeight_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.chaos_wall_breaches_retention",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_neg_supercritical",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_pos_subcritical",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.critRadius_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.frozen_wall_tendsto_zero",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.living_noise_window_iff",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.mean_field_unshielded_exposure_collapse_wall",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.membrane_tension_reduction_opens_living_window",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_finite_prefix_noncertification",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_paramIndep_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_phase_boundary_master"
+      ]
+    },
+    {
+      "en": "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers verified L2 module (31 top-level authored theorems / 50 kernel-audited theorem constants, 64 authored defs/types): non-Markovian Volterra delayed-echo collapse under matched instantaneous balance, arbitrary finite-window Markov FiberSplit impossibility, exponential-kernel exact safe window W*, open-carrier birth/split/merge mass conservation vs. iterated split-dilution breach, finite-prefix wall, and ParamIndep non-entailment.",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.apparent_balance_collapse_of_echo_exceeds",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.birthCarrier_preserves_and_shifts",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.carrier_config_dilution_pigeonhole_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_safe_truncation_restored",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_window_strict_optimality",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.iterated_split_dilution_floor_breach_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.mergeCarriers_preserves_mass_and_volterra",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.minSafeWindow_iff_tailBound_le",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.nonMarkovian_monitor_impossibility",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.splitCarrier_preserves_mass_and_volterra",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterra_evaluative_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterra_finite_prefix_wall"
+      ]
+    },
+    {
+      "en": "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket verified L2 module (55 top-level authored theorems / 65 kernel-audited theorem constants, 24 authored defs/types): Equiv.Perm V-invariant conductance, reversible Markov-step macro-observable drift & indicator leakage, discrete Dirichlet energy & volume-orthogonal centered-mode Rayleigh bound, uniform-mixing expander impossibility wall with Fin 4 witness, finite-prefix wall, and ParamIndep non-entailment.",
+      "declarations": [
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.centeredMode_orthogonal",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.centeredMode_rayleigh_le_two_mul",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.conductance_permute_invariant",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.coordinate_free_spectral_blanket_master",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.expander_centered_rayleigh_lower_bound",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.expander_no_low_conductance_cut",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.fin4_spectral_blanket_master_witness",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.indSet_leakage_eq_conductance",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.obsB_markovStep_drift_le",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.spectral_blanket_evaluative_nonentailment",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.spectral_blanket_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.uniformKernel_isExpander"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 Item12ScopePhaseBoundary package (L1-L3-constructive, axiom policy zero-axiom-core-plus-standard-mathlib-bridges, receipt UTC 20261207T054619.124733Z)."
+      "en": "Lean v4.30.0-rc2 Item12ScopePhaseBoundary package (L1-L3-constructive, axiom policy zero-axiom-core-plus-standard-mathlib-bridges, receipt UTC 20261209T063629.130753Z)."
     },
     {
       "en": "All phase-transition, separation, and persistence statements hold strictly relative to the explicit discrete/stochastic/continuous hypotheses and coupling graphs defined in the module declarations."
@@ -204,6 +255,24 @@
       "detail": {
         "en": "Item12ScopePhaseBoundary.OverlappingGenerationsCrux constructs explicit counterexamples / separation witnesses including Item12ScopePhaseBoundary.OverlappingGenerationsCrux.olg_crux_finite_prefix_wall, Item12ScopePhaseBoundary.OverlappingGenerationsCrux.terminal_generation_cutoff_wall."
       }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousStochasticNucleation.lean",
+      "detail": {
+        "en": "Item12ScopePhaseBoundary.ContinuousStochasticNucleation constructs explicit counterexamples / wall witnesses including frozen_wall_tendsto_zero, chaos_wall_breaches_retention, mean_field_unshielded_exposure_collapse_wall, and nucleation_concrete_3d_witness."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousVolterraOpenCarriers.lean",
+      "detail": {
+        "en": "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers constructs explicit counterexamples / wall witnesses including apparent_balance_collapse_witness, nonMarkovian_truncation_fiberSplit, expKernel_safe_window_witness, and iterated_split_dilution_floor_breach_wall."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CoordinateFreeSpectralBlanket.lean",
+      "detail": {
+        "en": "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket constructs explicit counterexamples / wall witnesses including uniformKernel_isExpander, expander_no_low_conductance_cut, uniformKernel_twoClusterBlock_conductance, and fin4_spectral_blanket_master_witness."
+      }
     }
   ],
   "standard_boundaries": [
@@ -215,10 +284,10 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json (status: passed, receipt_sha256: 55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739): 10 files (3 L1 0-axiom + 6 L2 Mathlib + root), 227 authored theorems, 476 authored defs/types (703 total authored declarations)."
+    "en": "Verified under Lean v4.30.0-rc2 in item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json (status: passed, receipt_sha256: 8b6b7e888ad2a30faac54b530ed42d858535fdb556f8452e9cf5f36c1c5d1b64): 13 files (3 L1 0-axiom + 9 L2 Mathlib + root), 392 kernel-audited authored theorems, 596 authored defs/types (988 total authored declarations)."
   },
   "correspondence": {
-    "en": "Formalizes Rows IT12 and IT12C (stage 2 of MindGenesisChain) paired with pre-registered Item 12 and Items 3/5/12 boundary labs."
+    "en": "Formalizes Rows IT12, IT12C, IT12E, and IT12G (stage 2 of MindGenesisChain) paired with pre-registered Item 12, Items 3/5/12, crux-genesis-menu, and continuous-nucleation-volterra-emergence boundary labs."
   },
   "next_delta": {
     "en": "Test non-Markov feedback delays and multi-agent adaptive networks against continuous Gronwall absorption thresholds under Rule 2."
@@ -522,26 +591,170 @@
       "sha256": "ed9f5565e1327d5e17266c1fc1da1aa70b7840f9e183650c108ea08e12a0ed0e"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousStochasticNucleation.lean",
+      "role": "proof",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.arrheniusRate_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.arrheniusRate_strictAnti_barrier",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.arrheniusRate_strictMono_noise",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.barrierHeight_eq",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.barrierHeight_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.chaos_wall_breaches_retention",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_continuous",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_at_critRadius",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_eq",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_factored",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_neg_supercritical",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_deriv_pos_subcritical",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_hasDerivAt",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_strictAntiOn_supercritical",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_strictMonoOn_subcritical",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.cntFreeEnergy_supercritical_neg_past_crossing",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.concrete3dShieldedParams_in_window",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.critRadius_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.disruptionNoiseCeiling_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.disruption_below_ceiling_iff",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.frozen_wall_below_threshold",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.frozen_wall_tendsto_zero",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.frozen_wall_traps_subfloor",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.living_noise_window_iff",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.living_noise_window_nonempty_iff",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.mean_field_unshielded_exposure_collapse_wall",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.membrane_tension_reduction_lowers_barrier",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.membrane_tension_reduction_lowers_radius",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.membrane_tension_reduction_opens_living_window",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.membrane_tension_reduction_raises_escape",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleationNoiseFloor_pos",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleationPrefix_agree_before",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_above_floor_iff",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_concrete_3d_witness",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_finite_prefix_noncertification",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_paramIndep_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousStochasticNucleation.nucleation_phase_boundary_master"
+      ],
+      "sha256": "683e0bd002fb57e4fd043bfb4ca96f8a7bea4e62ca09f9f52576dbf290ffe869"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousVolterraOpenCarriers.lean",
+      "role": "proof",
+      "declarations": [
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.apparentReserve_ge_of_instBalance",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.apparent_balance_collapse_of_echo_exceeds",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.apparent_balance_collapse_witness",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.birthCarrier_preserves_and_shifts",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.carrier_config_dilution_pigeonhole_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_safe_truncation_restored",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_safe_window_witness",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_tail_echo_le",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_tail_sum_eq",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.expKernel_window_strict_optimality",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.iterated_split_dilution_floor_breach_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.markovWindowProj_safe_eq_tailEcho",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.mergeCarriers_preserves_mass_and_volterra",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.mergeCarriers_weighted_sum_eq",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.minSafeWindow_iff_tailBound_le",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.nonMarkovian_any_window_fiberSplit_for_unbounded",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.nonMarkovian_monitor_impossibility",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.nonMarkovian_truncation_fiberSplit",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.single_split_dilution_floor_breach_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.splitCarrier_preserves_mass_and_volterra",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.splitCarrier_weighted_sum_eq",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.totalCarrierMass_eq_weighted_const",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.unbounded_kernel_matched_balance_collapse_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.uniformEchoKernel_unbounded",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterraEchoLoad_eq_truncated_add_tail",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterraEchoLoad_mono_draw",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterraEchoLoad_nonneg",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterraPairPrefix_agree_before",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterra_evaluative_nonentailment",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterra_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers.volterra_open_carriers_master_witness"
+      ],
+      "sha256": "e7cadb58ba65142b8a628c783a2cefb6cde2a3aad8232c7d257c611d8aaacd3d"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CoordinateFreeSpectralBlanket.lean",
+      "role": "proof",
+      "declarations": [
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.centeredMode_orthogonal",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.centeredMode_rayleigh_eq",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.centeredMode_rayleigh_le_two_mul",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.compl_map_perm",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.conductance_le_one",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.conductance_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.conductance_permute_invariant",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.coordinate_free_spectral_blanket_master",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.cutFlux_compl",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.cutFlux_le_vol",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.cutFlux_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.cutFlux_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.deg_mul_markovStep",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.deg_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.deg_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.dirichletEnergy_bipartition",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.dirichletEnergy_centeredMode",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.dirichletEnergy_indSet",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.dirichletEnergy_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.dirichletEnergy_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.expander_centered_rayleigh_lower_bound",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.expander_no_low_conductance_cut",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.expander_no_low_leakage_boundary",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.fin4_spectral_blanket_master_witness",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.indSet_leakage_eq_conductance",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.indSet_leakage_le_of_conductance_le",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.isExpander_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.markovStep_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.obsB_indSet_eq_one",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.obsB_markovStep_drift_le",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.obsB_markovStep_sub_obsB",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.obsB_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.permuteKernel_mul",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.permuteKernel_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.permuteKernel_refl",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.permuteKernel_symm",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.rayleighQuotient_indSet",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.rayleighQuotient_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.rayleighQuotient_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.spectral_blanket_evaluative_nonentailment",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.spectral_blanket_finite_prefix_wall",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.twoClusterKernel_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.twoClusterKernel_symm",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.twoClusterKernel_values",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.uniformKernel_isExpander",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.uniformKernel_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.uniformKernel_symm",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.uniformKernel_twoClusterBlock_conductance",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.volNormSq_centeredMode",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.volNormSq_indSet",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.volNormSq_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.volNormSq_permute",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.vol_add_compl",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.vol_nonneg",
+        "Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket.vol_permute"
+      ],
+      "sha256": "328b29332be7dadaf5343d832fa8d95d30f57ff63f93969bf64803c3f0b706ef"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "18ee2d7c3c5a5c6884166284691f60d981ebcc416e80aab0ee70708d64d9e4da"
+      "sha256": "8fc7a82937eb572c1ee463412c6ae2d0a3591e9285c1953fd5decd744f965b26"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739"
+      "sha256": "8b6b7e888ad2a30faac54b530ed42d858535fdb556f8452e9cf5f36c1c5d1b64"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
       "role": "integration",
-      "sha256": "3e504eba5b1711677799bd51766d6ff8501fb7ef043d21bd19da66c467670471"
+      "sha256": "43c8f2103da01d4f4b3898b24b436498f52465558d1b9b9eabc8d2ec87f228be"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/test_item12_scope_phase_boundary_tampers.py",
       "role": "provenance",
-      "sha256": "7243b57d8b599f12f1e520635b2fca788097f78703f875637dcd5b79f8c32a99"
+      "sha256": "3e2f54b751e80a93a5d4c897b77426b033a8885ad05e3fe74ac5a28b9f48db06"
     },
     {
       "path": "experiments/item12-scope-phase-boundary-lab/RESULTS.md",
@@ -557,6 +770,11 @@
       "path": "experiments/item12-crux-genesis-menu-lab/RESULTS.md",
       "role": "provenance",
       "sha256": "d40e3c96cbff1be832145d50e2c950fc28c5f3f67901e475414de768af129088"
+    },
+    {
+      "path": "experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md",
+      "role": "provenance",
+      "sha256": "36a79255db24b05a18109b95524c2e98377b14cc8b964ab3225ad0ee17266da6"
     }
   ],
   "proof_bindings": [
@@ -624,6 +842,27 @@
       "success_value": "passed"
     },
     {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousStochasticNucleation.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary.ContinuousStochasticNucleation",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousVolterraOpenCarriers.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary.ContinuousVolterraOpenCarriers",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/CoordinateFreeSpectralBlanket.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+      "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary.CoordinateFreeSpectralBlanket",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
       "sha256_pointer": "/source_sha256/Item12ScopePhaseBoundary",
@@ -637,6 +876,9 @@
     },
     {
       "en": "2026-12-08 (Row IT12E): Extended Item12ScopePhaseBoundary with CruxAndInvarianceDissection (L1 0-axiom, 38 thms), ContinuousSelfConcernGenesis (L2, 14 thms), and ContinuousNonBinaryCourseMenus (L2, 13 thms), bringing package to 227 authored theorems / 703 authored declarations (receipt sha256 55828f7c75cd13d7...)."
+    },
+    {
+      "en": "2026-12-09 (Row IT12G): Extended Item12ScopePhaseBoundary with ContinuousStochasticNucleation (L2, 37 top-level / 50 kernel thms), ContinuousVolterraOpenCarriers (L2, 31 top-level / 50 kernel thms), and CoordinateFreeSpectralBlanket (L2, 55 top-level / 65 kernel thms), bringing package to 392 kernel-audited authored theorems / 988 authored declarations (receipt sha256 8b6b7e888ad2a30f...) paired with pre-registered lab experiments/continuous-nucleation-volterra-emergence-lab/ (6/6 SUPPORTED, 4/4 naive DEFEATED)."
     }
   ]
 }

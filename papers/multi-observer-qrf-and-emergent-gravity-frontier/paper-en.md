@@ -43,7 +43,7 @@ Companion Paper A (`PP8`) left three structural questions open at the boundary b
 
 ### 2.1 Zero-Axiom Relational Čech Core (`RelationalGluingCore`, `0` Axioms)
 
-Extending the single-observer `CLPW` escape route to three observers $(A, B, C)$ begins at the `0`-axiom `Init`-only layer (`RelationalGluingCore.lean`, `11` flagship `[]`-axiom theorems within `20` total `0`-axiom theorems and `168` total theorems after `SW2` folding in `MultiObserverQRFGluing`):
+Extending the single-observer `CLPW` escape route to three observers $(A, B, C)$ begins at the `0`-axiom `Init`-only layer (`RelationalGluingCore.lean`, `11` flagship `[]`-axiom theorems within `27` total `0`-axiom theorems and `227` total theorems after `SW2`–`SW3` folding in `MultiObserverQRFGluing`):
 
 - **Čech 1-Cocycle Equivalence (`F1`, `F2`):** Over any group-valued QRF patch cover `QRFPatchCover`, global observer-frame sections exist *if and only if* all closed-triangle Čech 1-cocycles vanish (`F1`: `qrf_gluing_iff_triangle_cocycle`, `F2`: `qrf_cech_cocycle_gluing_iff`).
 - **Frustration & `Becoming.LinearGluing` Obstruction (`F3`, `F4`):** Whenever closed-loop holonomy is nonzero, `Becoming.LinearGluing` rules out every global linear frame assignment (`F3`: `qrf_triangle_nonzero_holonomy_contradicts_linear_gluing`), capping satisfiable pairwise overlaps sharply at **at most 2 of 3 edges** (`F4`: `qrf_triangle_nonzero_holonomy_met_le_two`).
@@ -51,14 +51,14 @@ Extending the single-observer `CLPW` escape route to three observers $(A, B, C)$
 
 ### 2.2 Concrete `L2Real` Gravitational Dressing & $\varepsilon_{\mathrm{QRF}}$ Corridor (`CLPWMultiObserverBridge`)
 
-On `L2Real` (`Std 3`), `CLPWMultiObserverBridge.lean` instantiates dressed multi-observer frame transitions (`MultiObserverQRFGluing`, receipt `5bac8fa155ed`):
+On `L2Real` (`Std 3`), `CLPWMultiObserverBridge.lean` instantiates dressed multi-observer frame transitions (`MultiObserverQRFGluing`, receipt `eff8ee2715f1`):
 
 - **Exact Flat Recovery vs. Perturbative Holonomy Lower Bound (`F8`–`F10`):** When $G = 0$ or triangle flux $\Phi_{ABC} = 0$, the dressed triangle loop reduces identically to the identity (`F8`: `flat_holonomy_recovers_exact_clpw_gluing`). Once $G \neq 0$ couples interior observables via gravitational Gauss-law dressing, the non-commuting affine boost and translation generators (`F10`: `affineBoost_trans_commutator_ne_zero`) force a strictly positive gluing defect bounded below by $|G \cdot \Phi_{ABC}|$ (`F9`: `curved_gravitational_dressing_gluing_nogo`).
 - **Approximate $\varepsilon_{\mathrm{QRF}}$ Corridor & Epistemic Locks (`F11`–`F14`):** Relaxing exact equality to a finite-clock corridor $D_{\mathrm{hol}} + \delta_{\mathrm{clock}}(d) \le \varepsilon_{\mathrm{QRF}}$ restores relational compatibility and folds cleanly into `CFP9AnalyticFrontiers.MotherSystem` (`F11`: `qrf_mother_system_corridor_and_fiber_split`), unified at the package root (`F12`: `multiObserverQRFGluingLaw_holds`) alongside Strong Wall 2 (`F13`: `multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`) and Is–Ought `ParamIndep` locks (`F14`: `multi_observer_qrf_evaluative_non_entails`).
 
 ### 2.3 Non-Abelian $SU(2)$ Holonomy & Abelianization `FiberSplit` (`PF2` Deepening)
 
-`MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean` deepens Route 3A from Abelian shift covers to non-Abelian gauge-covariant holonomy and concrete $SU(2)$ / Pauli Gauss-law gravitational dressing (`94/94` `HeadlineContracts`, `27/27` tampers):
+`MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean` deepens Route 3A from Abelian shift covers to non-Abelian gauge-covariant holonomy and concrete $SU(2)$ / Pauli Gauss-law gravitational dressing (`125/125` `HeadlineContracts`, `31/31` tampers):
 
 - **`0`-Axiom Non-Abelian Cocycle & Abelianization `FiberSplit` (`F32`–`F35`):** Over any `NonAbelianQRFGroup`, local observer gauge transformations conjugate closed-loop holonomies covariantly (`F32`: `nonabelian_qrf_gauge_covariance`) while global gluing remains equivalent to vanishing non-Abelian Čech 1-cocycles (`F33`: `nonabelian_qrf_cech_cocycle_gluing_iff`). Any homomorphism into an Abelian `QRFGroup` annihilates commutators, inducing a `FiberSplit` (`F34`: `nonabelian_commutator_abelianization_fiber_split`) concretized on the 6-element dihedral group `D₃` (`F35`: `d3_abelianization_blind_to_commutator_holonomy`) that refutes every scalar-flux-closed gluing certificate.
 - **Exact $SU(2)$ Exponential & Strong-Coupling Ceiling (`F36`–`F38`):** Differentiating $t \mapsto \exp(-i t Q)(\cos t\,I + i\sin t\,Q)$ via `HasDerivAt` proves `su2_exp_formula` (`F36`) and unitarity `su2Exp_isUnitary`; frame gauge covariance leaves $\|U_{\mathrm{loop}} - I\|_{\mathrm{op}}$ strictly invariant (`F38`: `su2_dressed_loop_gauge_covariance`), while unitarity imposes the ceiling $\|U - I\|_{\mathrm{op}} \le 2$, forcing $\|U - I\|_{\mathrm{op}} / |G\Phi| < 0.90$ for all $|G\Phi| > 20/9$ (`F37`: `su2_unitary_saturation_ceiling`, formally explaining `P_QRF_2`).
@@ -78,14 +78,14 @@ In `ApproxHSMIAndEffectiveQNEC` (receipt `2d216597b784`, `80` theorems / `126` d
 
 ### 3.2 `B05` Peel: First-Principles 4D Palatini Variation (`LorentzianSpacetimeGravity`)
 
-In `LorentzianSpacetimeGravity` (receipt `153fe6302706`, `170` theorems / `309` declarations, `132/132` `HeadlineContracts`), `PalatiniVariation.lean` adds `20` machine-checked theorems (without shifting any `#L` anchor in `NonlinearStrongFieldAndNullCone.lean`) to peel Tier B assumption `hVar` (and metricity `hMet`) out of `deser_palatini_bootstrap_eq_nonlinear_einstein`:
+In `LorentzianSpacetimeGravity` (receipt `059b9f17b850`, `180` theorems / `329` declarations, `142/142` `HeadlineContracts`), `PalatiniVariation.lean` adds `20` machine-checked theorems (without shifting any `#L` anchor in `NonlinearStrongFieldAndNullCone.lean`) to peel Tier B assumption `hVar` (and metricity `hMet`) out of `deser_palatini_bootstrap_eq_nonlinear_einstein`:
 
 - **4×4 Metric Determinant & $\sqrt{-\det g}$ Variation (`F26`–`F28`):** Proving Jacobi's directional determinant derivative via `HasDerivAt` (`F26`: `jacobi_det4_directional_deriv`) and differentiating $\sqrt{-\det(g + \varepsilon\,\delta g)}$ (`F27`: `sqrt_neg_det_directional_hasDerivAt`) derives the `-(1/2) R g_{μν}` trace term directly from metric stationarity (`F28`: `palatini_metric_stationarity_derives_hVar`).
 - **Torsion-Free Connection IBP & Complete Bootstrap (`F29`, `F30`):** Proving the Palatini Ricci identity $\delta R_{\mu\nu} = \nabla_\rho \delta\Gamma^\rho_{\nu\mu} - \nabla_\nu \delta\Gamma^\rho_{\rho\mu}$ and executing exact 4D coordinate integration by parts derives `palatiniMetricityResidual = 0` and $\Gamma = \mathrm{christoffel4}$ (`F29`: `palatini_conn_stationarity_derives_metricity`), uniting both variations into the complete nonlinear Einstein bootstrap (`F30`: `palatini_variational_bootstrap_derives_nonlinear_einstein`).
 
 ### 3.3 `C03` Peel: Null Raychaudhuri–CLPW Backreaction (`TypeIIIQNEC` · `PF2` Deepening)
 
-In `TypeIIIQNEC` (refreshed receipt `7b2460ec8fb2`, `64` theorems / `108` declarations, `53/53` `HeadlineContracts`, `24/24` tampers; `ArakiQNECAndCLPWBridge.lean` and `TypeIIIQNEC.lean#L239` untouched), `RaychaudhuriCLPWBackreaction.lean` peels Tier C debt `C03` out of `clpw_crossed_product_qnec_to_qfc` (`F31`):
+In `TypeIIIQNEC` (refreshed receipt `05496e923565`, `114` theorems / `190` declarations, `61/61` `HeadlineContracts`, `26/26` tampers; `ArakiQNECAndCLPWBridge.lean` and `TypeIIIQNEC.lean#L239` untouched), `RaychaudhuriCLPWBackreaction.lean` peels Tier C debt `C03` out of `clpw_crossed_product_qnec_to_qfc` (`F31`):
 
 - **Raychaudhuri–Einstein Second-Derivative Derivation (`F44`):** From null expansion kinematics `HasDerivAt area (θ * area)`, Raychaudhuri's equation `HasDerivAt θ (-(1/2) θ² - σSq - R_kk)`, and semiclassical null Einstein balance `R_kk = 8π G T_kk`, Mathlib `HasDerivAt` derives `(area / (4G))'' = (area / (4G)) * (θ² / 2 - σSq) - 2π * area * T_kk` (`F44`: `raychaudhuri_einstein_area_second_deriv`).
 - **Stationary Focusing & `CLPW` Bridge Discharge (`F45`, `F46`):** On stationary cuts ($\theta = 0$, $A > 0$, $\sigma^2 \ge 0$), `S_gen_II''(λ, cShift) ≤ -S_rel''(λ) - (A * σSq)/(4G) ≤ 0` holds strictly `cShift`-invariantly (`F45`: `raychaudhuri_clpw_stationary_focusing`), and whenever $\theta^2/2 = \sigma^2$, the derived `HasDerivAt` witnesses discharge `hArea1`/`hArea2` of `clpw_crossed_product_qnec_to_qfc` with area-weighted stress flux `T_kk_eff = area * T_kk` (`F46`: `raychaudhuri_feeds_clpw_bridge`).
@@ -143,10 +143,10 @@ All **49** anchors (`F1`–`F49`) resolve to **4** sealed SHA-256 receipts (`lea
 
 | Package | Receipt Path (`experiments/integrated-correction/general-framework/generative-basis/lean/...`) | Receipt SHA-256 (prefix) | Authored Thms / Decls |
 |---|---|---|---|
-| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `5bac8fa155ed` | `168` / `341` (`20` `0`-ax / `Std 3`) |
+| `MultiObserverQRFGluing` | `multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json` | `eff8ee2715f1` | `227` / `462` (`27` `0`-ax / `Std 3`) |
 | `ApproxHSMIAndEffectiveQNEC` | `approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json` | `2d216597b784` | `80` / `126` (`Std 3`) |
-| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `153fe6302706` | `170` / `309` (`Std 3`) |
-| `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108` (`Std 3`) |
+| `LorentzianSpacetimeGravity` | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `059b9f17b850` | `180` / `329` (`Std 3`) |
+| `TypeIIIQNEC` | `typeiii-qnec/typeiii-qnec-verification.json` | `05496e923565` | `114` / `190` (`Std 3`) |
 
 | ID | Package | Axiom Tier | Lean Theorem (`#L`) | Verified Claim |
 |---|---|---|---|---|
@@ -161,9 +161,9 @@ All **49** anchors (`F1`–`F49`) resolve to **4** sealed SHA-256 receipts (`lea
 | `F9` | `MultiObserverQRFGluing` | `Std 3` | [`curved_gravitational_dressing_gluing_nogo`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean#L278) | L2Real gravitational dressing defect >= \|G * Phi_ABC\| |
 | `F10` | `MultiObserverQRFGluing` | `Std 3` | [`affineBoost_trans_commutator_ne_zero`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean#L156) | Nonzero L2Real commutator between boost and translation dressing |
 | `F11` | `MultiObserverQRFGluing` | `Std 3` | [`qrf_mother_system_corridor_and_fiber_split`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CLPWMultiObserverBridge.lean#L368) | Approximate eps_QRF corridor folded into MotherSystem |
-| `F12` | `MultiObserverQRFGluing` | `Std 3` | [`multiObserverQRFGluingLaw_holds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L116) | Root MultiObserverQRFGluing unification law |
-| `F13` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L206) | Strong Wall 2 ParamIndep lock |
-| `F14` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_evaluative_non_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L266) | Is-Ought ParamIndep boundary |
+| `F12` | `MultiObserverQRFGluing` | `Std 3` | [`multiObserverQRFGluingLaw_holds`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L118) | Root MultiObserverQRFGluing unification law |
+| `F13` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L208) | Strong Wall 2 ParamIndep lock |
+| `F14` | `MultiObserverQRFGluing` | `Std 3` | [`multi_observer_qrf_evaluative_non_entails`](../../experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean#L268) | Is-Ought ParamIndep boundary |
 | `F15` | `ApproxHSMIAndEffectiveQNEC` | `Std 3` | [`approxHSMI_zero_defect_eq_exact`](../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean#L146) | Exact HSMI recovery at eps_IR = 0 |
 | `F16` | `ApproxHSMIAndEffectiveQNEC` | `Std 3` | [`duhamel_approx_hsmi_defect_bound`](../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L399) | C04 peel: Duhamel/MVT ApproxHSMI commutator defect bound |
 | `F17` | `ApproxHSMIAndEffectiveQNEC` | `Std 3` | [`bogoliubov_derives_l2_approx_hsmi`](../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L672) | C04 peel: L2Real Bogoliubov flow instantiating ApproxHSMI |
