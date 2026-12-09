@@ -5,8 +5,8 @@
   "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "frozen_file_sha256": {
     "refinement_engine.py": "f7dbd1ed6e95beadc0b294e050f21cfb567c1f5e0421f9cefff12020f6661961",
-    "scenarios.py": "dd155ab547d4a4ecc05fa90aa10caccb5bf8edf21a8db9399364a4728582e97f",
-    "test_wen_finite_basis_lab.py": "f401e11ef39fd1eb3a4ca459d4b4ee8cce7d4741c6d85528240311463caff8c5",
+    "scenarios.py": "864406d7495b51070c39d75671980bd25a1d140db78fd340be5b7f60649e8839",
+    "test_wen_finite_basis_lab.py": "3b57a80ce49f3d10b1e90bf41066ac8ba5603b61f208d4ec6746310ca416801c",
     "freeze_and_verify.py": "b7d23ea4b00739247af2e00639c06bf25c40c4d18d8e17d0b69b828c7d26835f"
   },
   "readonly_upstream_sha256": {

@@ -188,7 +188,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/becoming-reals-verification.json",
       "role": "receipt",
-      "sha256": "8e2645c1324ce393c15f2abfa4b5ee080314ca759ac9fc25294487d92ce801da",
+      "sha256": "ac39f8847d8f892eeace17ca0761a0d3617585c5069a15c07d069bc0f0f01b08",
       "declarations": []
     }
   ],

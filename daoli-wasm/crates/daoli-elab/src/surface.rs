@@ -626,7 +626,7 @@ impl Parser {
                     | Kw::Forward
                     | Kw::Contradict
             )
-        )
+        ) || matches!(tok, TokKind::Ident(s) if matches!(s.as_str(), "证有" | "对称" | "传递"))
     }
 
     fn enter(&mut self) -> Result<(), ElabError> {
@@ -1641,6 +1641,65 @@ impl Parser {
         false
     }
 
+    fn looks_like_ru_cond(&self) -> bool {
+        if !matches!(self.peek(), TokKind::Ident(s) if s == "如") {
+            return false;
+        }
+        let mut depth = 0usize;
+        let mut idx = 1usize;
+        while let Some(tok) = self.toks.get(self.pos + idx) {
+            match &tok.kind {
+                TokKind::Sym(
+                    Sym::LParen
+                    | Sym::LBrace
+                    | Sym::LBracket
+                    | Sym::LAngle
+                    | Sym::DotLBrace
+                    | Sym::AtLBrace,
+                ) => depth += 1,
+                TokKind::Sym(Sym::RParen | Sym::RBrace | Sym::RBracket | Sym::RAngle) => {
+                    if depth == 0 {
+                        return false;
+                    }
+                    depth -= 1;
+                }
+                TokKind::Kw(Kw::Then) if depth == 0 => return true,
+                TokKind::Sym(Sym::Semi | Sym::Period | Sym::ColonEq)
+                | TokKind::Kw(Kw::Where | Kw::By)
+                | TokKind::Eof
+                    if depth == 0 =>
+                {
+                    return false;
+                }
+                _ => {}
+            }
+            idx += 1;
+        }
+        false
+    }
+
+    fn looks_like_exists_binder(&self) -> bool {
+        if !matches!(self.peek(), TokKind::Ident(s) if s == "有") {
+            return false;
+        }
+        match self.toks.get(self.pos + 1).map(|t| &t.kind) {
+            Some(TokKind::Sym(Sym::LParen)) => self.looks_like_binder_at(self.pos + 1, false),
+            Some(TokKind::Sym(Sym::LBrace)) => self.looks_like_binder_at(self.pos + 1, true),
+            Some(k) if Self::is_ident_not_kw_op(k) => {
+                let mut i = 2usize;
+                while let Some(tk) = self.toks.get(self.pos + i).map(|t| &t.kind) {
+                    if Self::is_ident_not_kw_op(tk) {
+                        i += 1;
+                    } else {
+                        return Self::is_type_sep_kind(tk) || matches!(tk, TokKind::Sym(Sym::Comma));
+                    }
+                }
+                false
+            }
+            _ => false,
+        }
+    }
+
     pub fn parse_expr(&mut self) -> Result<SExpr, ElabError> {
         self.enter()?;
         let res = self.parse_expr_inner();
@@ -1755,8 +1814,58 @@ impl Parser {
             });
         }
 
-        if self.eat_kw(Kw::If) {
-            // `若 P1, P2 则 C` -> `P1 -> P2 -> C`
+        if self.looks_like_exists_binder() {
+            self.bump();
+            let mut binders = self.parse_binders()?;
+            if binders.is_empty() {
+                let mut names = Vec::new();
+                while Self::is_ident_not_kw_op(self.peek()) {
+                    names.push(self.expect_ident()?);
+                }
+                if names.is_empty() {
+                    return self.err("expected binder name after 有");
+                }
+                let ty = if self.eat_type_sep() {
+                    Some(self.parse_expr()?)
+                } else {
+                    None
+                };
+                for name in names {
+                    binders.push(SBinder {
+                        name,
+                        kind: BinderKind::Explicit,
+                        role: RoleSlot::Value,
+                        dom_eff: None,
+                        ty: ty.clone(),
+                    });
+                }
+            }
+            self.expect_sym(Sym::Comma)?;
+            let mut body = self.parse_expr()?;
+            for b in binders.into_iter().rev() {
+                let lam = SExpr::Lam {
+                    binder: Box::new(b),
+                    capture_eff: None,
+                    body: Box::new(body),
+                };
+                body = SExpr::App(
+                    Box::new(SExpr::Ident {
+                        name: String::from("Exists"),
+                        explicit: false,
+                        levels: None,
+                        effs: None,
+                    }),
+                    Box::new(lam),
+                );
+            }
+            return Ok(body);
+        }
+
+        if self.eat_kw(Kw::If) || self.looks_like_ru_cond() {
+            if self.peek() == &TokKind::Ident(String::from("如")) {
+                self.bump();
+            }
+            // `若/如 P1, P2 则 C` -> `P1 -> P2 -> C`
             self.stop_at_then += 1;
             let prems_res = (|| -> Result<Vec<SExpr>, ElabError> {
                 let mut prems = vec![self.parse_expr()?];
@@ -1942,6 +2051,22 @@ impl Parser {
 
     fn parse_eq(&mut self) -> Result<SExpr, ElabError> {
         let lhs = self.parse_prefix()?;
+        if matches!(self.peek(), TokKind::Ident(s) if s == "如")
+            && matches!(
+                self.toks.get(self.pos + 1).map(|t| &t.kind),
+                Some(TokKind::Sym(Sym::LBracket))
+            )
+        {
+            self.bump();
+            self.expect_sym(Sym::LBracket)?;
+            let proj = self.parse_expr()?;
+            self.expect_sym(Sym::RBracket)?;
+            let rhs = self.parse_prefix()?;
+            return Ok(SExpr::Eq(
+                Box::new(SExpr::App(Box::new(proj.clone()), Box::new(lhs))),
+                Box::new(SExpr::App(Box::new(proj), Box::new(rhs))),
+            ));
+        }
         if self.eat_sym(Sym::Eq) {
             let rhs = self.parse_prefix()?;
             Ok(SExpr::Eq(Box::new(lhs), Box::new(rhs)))
@@ -1974,6 +2099,22 @@ impl Parser {
     fn can_start_atom(&self) -> bool {
         match self.peek() {
             TokKind::Ident(s) => {
+                if s == "如"
+                    && matches!(
+                        self.toks.get(self.pos + 1).map(|t| &t.kind),
+                        Some(TokKind::Sym(Sym::LBracket))
+                    )
+                {
+                    return false;
+                }
+                if s == "之"
+                    && matches!(
+                        self.toks.get(self.pos + 1).map(|t| &t.kind),
+                        Some(TokKind::Ident(_) | TokKind::Quoted(_))
+                    )
+                {
+                    return false;
+                }
                 !matches!(s.as_str(), "为" | "至" | "而" | "不")
                     && !self.looks_like_domain_decl_at(self.pos)
             }
@@ -1988,15 +2129,20 @@ impl Parser {
 
     fn parse_atom(&mut self) -> Result<SExpr, ElabError> {
         let mut base = self.parse_atom_base()?;
-        while *self.peek() == TokKind::Sym(Sym::Dot)
-            && matches!(
-                self.toks.get(self.pos + 1).map(|t| &t.kind),
-                Some(TokKind::Ident(_) | TokKind::Quoted(_))
-            )
-        {
-            self.bump();
-            let field = self.expect_ident()?;
-            base = SExpr::Proj(Box::new(base), field);
+        loop {
+            if (*self.peek() == TokKind::Sym(Sym::Dot)
+                || matches!(self.peek(), TokKind::Ident(s) if s == "之"))
+                && matches!(
+                    self.toks.get(self.pos + 1).map(|t| &t.kind),
+                    Some(TokKind::Ident(_) | TokKind::Quoted(_))
+                )
+            {
+                self.bump();
+                let field = self.expect_ident()?;
+                base = SExpr::Proj(Box::new(base), field);
+            } else {
+                break;
+            }
         }
         Ok(base)
     }
@@ -2043,6 +2189,14 @@ impl Parser {
         }
         if self.eat_id("缺") {
             return Ok(SExpr::Hole(Some(String::from("缺"))));
+        }
+        if self.eat_id("如证") {
+            let witness = self.parse_expr()?;
+            if !self.eat_kw(Kw::Where) && !self.eat_sym(Sym::Comma) && !self.eat_sym(Sym::ColonEq) {
+                return self.err("expected '曰' after witness in '如证 w 曰 pf'");
+            }
+            let pf = self.parse_expr()?;
+            return Ok(SExpr::AnonCtor(vec![witness, pf]));
         }
         if self.eat_id("如") {
             return Ok(SExpr::Hole(Some(String::from("如"))));
@@ -2448,6 +2602,46 @@ impl Parser {
         }
         if self.eat_id("缺") {
             return Ok(STactic::Exact(SExpr::Hole(Some(String::from("缺")))));
+        }
+        if self.eat_id("证有") {
+            let mut args = Vec::new();
+            while !self.at_tactic_end()
+                && !matches!(
+                    self.peek(),
+                    TokKind::Sym(Sym::Semi | Sym::Dunhao | Sym::Bullet)
+                )
+                && !Self::is_tactic_start(self.peek())
+                && self.can_start_atom()
+            {
+                args.push(self.parse_atom()?);
+            }
+            return Ok(STactic::Constructor(args));
+        }
+        if self.eat_id("对称") {
+            if self.at_tactic_end()
+                || matches!(
+                    self.peek(),
+                    TokKind::Sym(Sym::Semi | Sym::Dunhao | Sym::Bullet)
+                )
+                || Self::is_tactic_start(self.peek())
+            {
+                return Ok(STactic::Unify(
+                    SExpr::Hole(Some(String::from("__wenli5_symm__"))),
+                    SExpr::Hole(None),
+                ));
+            }
+            let arg = self.parse_expr()?;
+            return Ok(STactic::Unify(
+                SExpr::Hole(Some(String::from("__wenli5_symm_arg__"))),
+                arg,
+            ));
+        }
+        if self.eat_id("传递") {
+            let mid = self.parse_expr()?;
+            return Ok(STactic::Unify(
+                SExpr::Hole(Some(String::from("__wenli5_trans__"))),
+                mid,
+            ));
         }
         if self.eat_id("如") {
             return Ok(STactic::Exact(SExpr::Hole(Some(String::from("如")))));

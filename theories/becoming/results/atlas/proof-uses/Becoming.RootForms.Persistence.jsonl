@@ -1,0 +1,54 @@
+{"name": "Becoming.RootForms.Persistence.closed_holds_along", "uses": ["Becoming.«闭含所闭»"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.closed_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_along", "Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_step_and_cond_false_bool", "Becoming.RootForms.Persistence.reachesAll_all"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.cond_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_along", "Becoming.RootForms.Persistence.not_step_and_cond_false2", "Becoming.RootForms.Persistence.reachesAll_refl", "Becoming.RootForms.Persistence.stepConseq_everywhere"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.holds_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_along", "Becoming.RootForms.Persistence.closed_vacuous_nowhere", "Becoming.RootForms.Persistence.not_step_and_cond_false", "Becoming.RootForms.Persistence.reachesAll_refl", "Becoming.RootForms.Persistence.stepConseq_vacuous"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.needs_closed", "uses": ["Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_step_and_cond_false_bool", "Becoming.RootForms.Persistence.reachesAll_all"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.needs_cond", "uses": ["Becoming.RootForms.Persistence.not_step_and_cond_false2", "Becoming.RootForms.Persistence.reachesAll_refl", "Becoming.RootForms.Persistence.stepConseq_everywhere"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.needs_holds", "uses": ["Becoming.RootForms.Persistence.closed_vacuous_nowhere", "Becoming.RootForms.Persistence.not_step_and_cond_false", "Becoming.RootForms.Persistence.reachesAll_refl", "Becoming.RootForms.Persistence.stepConseq_vacuous"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.needs_reaches", "uses": ["Becoming.RootForms.Persistence.closed_vacuous_onlyTrue", "Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_step_and_cond_false_bool"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.needs_step", "uses": ["Becoming.RootForms.Persistence.condConseq_everywhere", "Becoming.RootForms.Persistence.not_step_and_cond_false", "Becoming.RootForms.Persistence.reachesAll_refl"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.reaches_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_along", "Becoming.RootForms.Persistence.closed_vacuous_onlyTrue", "Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_step_and_cond_false_bool"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_along.step_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_along", "Becoming.RootForms.Persistence.condConseq_everywhere", "Becoming.RootForms.Persistence.not_step_and_cond_false", "Becoming.RootForms.Persistence.reachesAll_refl"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached", "uses": ["Becoming.«闭含所闭»"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached.closed_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_reached", "Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_onlyTrue_false", "Becoming.RootForms.Persistence.reaches_all_true_false"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached.holds_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_reached", "Becoming.RootForms.Persistence.closed_vacuous_nowhere", "Becoming.RootForms.Persistence.not_nowhere_unit", "Becoming.RootForms.Persistence.reaches_refl_unit"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached.needs_closed", "uses": ["Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_onlyTrue_false", "Becoming.RootForms.Persistence.reaches_all_true_false"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached.needs_holds", "uses": ["Becoming.RootForms.Persistence.closed_vacuous_nowhere", "Becoming.RootForms.Persistence.not_nowhere_unit", "Becoming.RootForms.Persistence.reaches_refl_unit"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached.needs_reaches", "uses": ["Becoming.RootForms.Persistence.closed_vacuous_onlyTrue", "Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_onlyTrue_false"]}
+{"name": "Becoming.RootForms.Persistence.closed_holds_reached.reaches_needed", "uses": ["Becoming.RootForms.Persistence.closed_holds_reached", "Becoming.RootForms.Persistence.closed_vacuous_onlyTrue", "Becoming.RootForms.Persistence.holds_true", "Becoming.RootForms.Persistence.not_onlyTrue_false"]}
+{"name": "Becoming.RootForms.Persistence.closed_vacuous_nowhere", "uses": []}
+{"name": "Becoming.RootForms.Persistence.closed_vacuous_onlyTrue", "uses": []}
+{"name": "Becoming.RootForms.Persistence.condConseq_everywhere", "uses": []}
+{"name": "Becoming.RootForms.Persistence.connected_empty_nowhere", "uses": []}
+{"name": "Becoming.RootForms.Persistence.ends_downstream_at_model", "uses": ["Becoming.RegimeMargin.Coupled.Indexed.downstream_within", "Becoming.RegimeMargin.Coupled.Indexed.ends_of_partner", "Becoming.RootForms.Persistence.closed_holds_reached"]}
+{"name": "Becoming.RootForms.Persistence.ends_downstream_certified", "uses": ["Becoming.RegimeMargin.Coupled.Indexed.ends_downstream"]}
+{"name": "Becoming.RootForms.Persistence.favouring_locks_at_model", "uses": ["Becoming.Pace.paced_succ", "Becoming.RootForms.Persistence.closed_holds_along", "Becoming.RuleCapture.turn_favours", "_private.Becoming.RootForms.Persistence.0.Becoming.RootForms.Persistence.nat_step_reaches"]}
+{"name": "Becoming.RootForms.Persistence.favouring_locks_certified", "uses": ["Becoming.RuleCapture.favouring_locks"]}
+{"name": "Becoming.RootForms.Persistence.holds_true", "uses": []}
+{"name": "Becoming.RootForms.Persistence.lock_outlives_loss_at_model", "uses": ["Becoming.ClosedCapture.turn_beyond", "Becoming.Ideals.Preorder.refl", "Becoming.Pace.paced_succ", "Becoming.RootForms.Persistence.closed_holds_reached", "Becoming.RuleCapture.turn_locked_above", "_private.Becoming.RootForms.Persistence.0.Becoming.RootForms.Persistence.nat_step_reaches"]}
+{"name": "Becoming.RootForms.Persistence.lock_outlives_loss_certified", "uses": ["Becoming.ClosedCapture.lock_outlives_loss"]}
+{"name": "Becoming.RootForms.Persistence.not_nowhere_unit", "uses": []}
+{"name": "Becoming.RootForms.Persistence.not_onlyTrue_false", "uses": []}
+{"name": "Becoming.RootForms.Persistence.not_sig_nowhere", "uses": []}
+{"name": "Becoming.RootForms.Persistence.not_sig_onlyTrue", "uses": []}
+{"name": "Becoming.RootForms.Persistence.not_step_and_cond_false", "uses": []}
+{"name": "Becoming.RootForms.Persistence.not_step_and_cond_false2", "uses": []}
+{"name": "Becoming.RootForms.Persistence.not_step_and_cond_false_bool", "uses": ["Becoming.RootForms.Persistence.not_onlyTrue_false"]}
+{"name": "Becoming.RootForms.Persistence.reach_relations_iff_withinClosure", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»", "Generative.trace_append_iff"]}
+{"name": "Becoming.RootForms.Persistence.reachesAll_all", "uses": ["Becoming.«缘在所闭»"]}
+{"name": "Becoming.RootForms.Persistence.reachesAll_refl", "uses": ["Becoming.«所闭之自反»"]}
+{"name": "Becoming.RootForms.Persistence.reaches_all_true_false", "uses": ["Becoming.«缘在所闭»"]}
+{"name": "Becoming.RootForms.Persistence.reaches_refl_unit", "uses": ["Becoming.«所闭之自反»"]}
+{"name": "Becoming.RootForms.Persistence.significant_iff_at_model", "uses": ["Becoming.RootForms.Persistence.reach_relations_iff_withinClosure", "Becoming.RootForms.Persistence.valuation_significant_iff"]}
+{"name": "Becoming.RootForms.Persistence.significant_iff_certified", "uses": ["Becoming.Valuation.significant_iff"]}
+{"name": "Becoming.RootForms.Persistence.stepConseq_everywhere", "uses": []}
+{"name": "Becoming.RootForms.Persistence.stepConseq_vacuous", "uses": []}
+{"name": "Becoming.RootForms.Persistence.uniform_locks_at_model", "uses": ["Becoming.Pace.paced_succ", "Becoming.RootForms.Persistence.closed_holds_reached", "Becoming.RuleCapture.turn_favours", "Becoming.«所闭之传递»", "Becoming.«所闭之单调»", "Becoming.«缘在所闭»", "_private.Becoming.RootForms.Persistence.0.Becoming.RootForms.Persistence.nat_step_reaches_from"]}
+{"name": "Becoming.RootForms.Persistence.uniform_locks_certified", "uses": ["Becoming.RuleCapture.uniform_locks"]}
+{"name": "Becoming.RootForms.Persistence.valuation_significant_iff", "uses": ["Becoming.«闭含所闭»"]}
+{"name": "Becoming.RootForms.Persistence.valuation_significant_iff.alive₀_needed", "uses": ["Becoming.RootForms.Persistence.connected_empty_nowhere", "Becoming.RootForms.Persistence.not_sig_nowhere", "Becoming.RootForms.Persistence.valuation_significant_iff"]}
+{"name": "Becoming.RootForms.Persistence.valuation_significant_iff.connected_needed", "uses": ["Becoming.RootForms.Persistence.not_sig_onlyTrue", "Becoming.RootForms.Persistence.valuation_significant_iff"]}
+{"name": "Becoming.RootForms.Persistence.valuation_significant_iff.needs_alive₀", "uses": ["Becoming.RootForms.Persistence.connected_empty_nowhere", "Becoming.RootForms.Persistence.not_sig_nowhere"]}
+{"name": "Becoming.RootForms.Persistence.valuation_significant_iff.needs_connected", "uses": ["Becoming.RootForms.Persistence.not_sig_onlyTrue"]}
+{"name": "_private.Becoming.RootForms.Persistence.0.Becoming.RootForms.Persistence.nat_step_reaches", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
+{"name": "_private.Becoming.RootForms.Persistence.0.Becoming.RootForms.Persistence.nat_step_reaches_from", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}

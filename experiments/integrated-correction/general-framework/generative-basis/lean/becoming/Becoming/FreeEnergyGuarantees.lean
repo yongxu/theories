@@ -1,7 +1,7 @@
 import Becoming.Commuting
 import Becoming.Exclusion
 import Becoming.SetPointOptimum
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # What free-energy minimization does not guarantee
@@ -294,7 +294,7 @@ theorem rests_exchanged {T : List α → List α} {k : Nat} (commutes : Law.Comm
 
 /-- Reading a cell of a mapped configuration is mapping the cell read. -/
 theorem nth_map {β : Type} (f : α → β) :
-    ∀ (l : List α) (k : Nat), Copying.nth (l.map f) k = (Copying.nth l k).map f
+    ∀ (l : List α) (k : Nat), CoreHelpers.nth (l.map f) k = (CoreHelpers.nth l k).map f
   | [], _ => rfl
   | _ :: _, 0 => rfl
   | _ :: r, k + 1 => nth_map f r k
@@ -302,7 +302,7 @@ theorem nth_map {β : Type} (f : α → β) :
 /-- Where exchanging cells `k` and `k + 1` leaves a configuration unchanged, the two cells, where
 both are read, are alike. -/
 theorem alike_of_fixed : ∀ (k : Nat) (l : List α), exchangeAt k l = l →
-    ∀ a b : α, Copying.nth l k = some a → Copying.nth l (k + 1) = some b → a = b
+    ∀ a b : α, CoreHelpers.nth l k = some a → CoreHelpers.nth l (k + 1) = some b → a = b
   | 0, [], _, _, _, first, _ => nomatch first
   | 0, [_], _, _, _, _, second => nomatch second
   | 0, x :: y :: _, fixed, a, b, first, second =>
@@ -316,7 +316,7 @@ theorem alike_of_fixed : ∀ (k : Nat) (l : List α), exchangeAt k l = l →
 
 /-- Two neighbouring cells alike: exchanging them leaves the configuration unchanged. -/
 theorem fixed_of_alike : ∀ (k : Nat) (l : List α) (a : α),
-    Copying.nth l k = some a → Copying.nth l (k + 1) = some a → exchangeAt k l = l
+    CoreHelpers.nth l k = some a → CoreHelpers.nth l (k + 1) = some a → exchangeAt k l = l
   | 0, [], _, first, _ => nomatch first
   | 0, [_], _, _, second => nomatch second
   | 0, x :: y :: r, a, first, second =>
@@ -333,7 +333,7 @@ theorem run_length {update : α → γ → α} {field : α → List α → γ} (
   | n + 1 => (length_map _ _).trans (run_length l n)
 
 /-- Every cell of a configuration of `N` alike cells reads that state. -/
-theorem nth_replicate (a : α) : ∀ (N k : Nat), k < N → Copying.nth (List.replicate N a) k = some a
+theorem nth_replicate (a : α) : ∀ (N k : Nat), k < N → CoreHelpers.nth (List.replicate N a) k = some a
   | 0, _, lt => absurd lt (Nat.not_lt_zero _)
   | _ + 1, 0, _ => rfl
   | N + 1, k + 1, lt => nth_replicate a N k (Nat.lt_of_succ_lt_succ lt)
@@ -343,9 +343,9 @@ neighbouring cells alike at the start are there and alike at every step: they ne
 descent maps every cell by one function, so equal states get equal successors; no hypothesis on the
 field is needed beyond its reading no cell's number. -/
 theorem two_alike_stay_alike (update : α → γ → α) (field : α → List α → γ) {l : List α}
-    {k : Nat} {a : α} (first : Copying.nth l k = some a) (second : Copying.nth l (k + 1) = some a) :
-    ∀ n, ∃ b, Copying.nth ((Law.run (descent update field) l).state n) k = some b ∧
-      Copying.nth ((Law.run (descent update field) l).state n) (k + 1) = some b
+    {k : Nat} {a : α} (first : CoreHelpers.nth l k = some a) (second : CoreHelpers.nth l (k + 1) = some a) :
+    ∀ n, ∃ b, CoreHelpers.nth ((Law.run (descent update field) l).state n) k = some b ∧
+      CoreHelpers.nth ((Law.run (descent update field) l).state n) (k + 1) = some b
   | 0 => ⟨a, first, second⟩
   | n + 1 => match two_alike_stay_alike update field first second n with
     | ⟨b, here, there⟩ =>
@@ -360,8 +360,8 @@ theorem two_alike_stay_alike (update : α → γ → α) (field : α → List α
 every two neighbouring cells are there and alike at every step. -/
 theorem all_alike_stay_alike (update : α → γ → α) (field : α → List α → γ) (N : Nat) (a : α)
     {k : Nat} (within : k + 1 < N) (n : Nat) :
-    ∃ b, Copying.nth ((Law.run (descent update field) (List.replicate N a)).state n) k = some b ∧
-      Copying.nth ((Law.run (descent update field) (List.replicate N a)).state n) (k + 1) =
+    ∃ b, CoreHelpers.nth ((Law.run (descent update field) (List.replicate N a)).state n) k = some b ∧
+      CoreHelpers.nth ((Law.run (descent update field) (List.replicate N a)).state n) (k + 1) =
         some b :=
   two_alike_stay_alike update field (nth_replicate a N k (Nat.lt_of_succ_lt within))
     (nth_replicate a N (k + 1) within) n
@@ -451,8 +451,8 @@ theorem alike_energy (a : Nat) : freeEnergy energy field [a, a] = 6 :=
   congrArg (fun e => e + (e + 0)) own
 
 /-- Two cells read alike are the configuration of two alike cells. -/
-theorem pair_of_alike : ∀ {l : List Nat} {b : Nat}, l.length = 2 → Copying.nth l 0 = some b →
-    Copying.nth l 1 = some b → l = [b, b]
+theorem pair_of_alike : ∀ {l : List Nat} {b : Nat}, l.length = 2 → CoreHelpers.nth l 0 = some b →
+    CoreHelpers.nth l 1 = some b → l = [b, b]
   | [], _, two, _, _ => Nat.noConfusion two
   | [_], _, two, _, _ => Nat.noConfusion two fun one => Nat.noConfusion one
   | [x, y], b, _, first, second =>

@@ -688,8 +688,8 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
         # closures inside reciprocal coupling alongside permanent `独 ⊭` and the genuine remaining dynamical gaps.
         self.assertIn('How scope and order form within the dynamics, as dynamics connected to the rest of the map: among them, '
                       'whether and how a life forms a self-concerned order', item)
-        self.assertIn('coordinate-free de novo emergence, open-carrier non-Markovian dynamics, spontaneous equilibrium '
-                      'nucleation across bistable reflective/relational phases', item)
+        self.assertIn('Rule 2 empirical correspondence across real biological, neural, and institutional systems, continuous '
+                      'non-convex SGD/multi-agent self-assembly, and finite-prefix non-certification', item)
         self.assertNotIn('and how a self-concerned order forms within the dynamics, not yet shown', text)
         for phrase in ('how orders ranking widening above form', 'Which formations hold an order ranking every widening above',
                        'the course a persisting line takes', 'the course of a line that persists'):

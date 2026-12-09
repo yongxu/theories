@@ -43,7 +43,7 @@
 {"name": "Becoming.Splice.loop_step", "uses": []}
 {"name": "Becoming.Splice.spliced", "uses": ["Becoming.Splice.loop_step"]}
 {"name": "Becoming.Web.conditions_along", "uses": []}
-{"name": "Becoming.WithinMoves.after_course", "uses": ["Becoming.trace_steps", "Becoming.withinMoves_iff_withinSteps", "Becoming.«迭内之接»"]}
+{"name": "Becoming.WithinMoves.after_course", "uses": ["Becoming.Kernel.Modal.diamond_mono_rel", "Becoming.trace_steps", "Becoming.withinMoves_iff_withinSteps", "Becoming.«迭内之接»"]}
 {"name": "Becoming.WithinMoves.before", "uses": []}
 {"name": "Becoming.closedBy_withMove", "uses": []}
 {"name": "Becoming.eq_of_new", "uses": []}

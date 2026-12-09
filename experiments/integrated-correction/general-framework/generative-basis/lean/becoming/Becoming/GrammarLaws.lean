@@ -3303,6 +3303,26 @@ theorem «逆闭则随选» {R E : «际» α} {C select : α → Prop} {g g' : 
   match witness with
   | ⟨h, ⟨agree, member⟩, tail⟩ => ⟨h, ⟨agree, member, closed g h chosen agree⟩, tail⟩
 
+/-- **Double-negated list widening (`distinct_around_not_not`):** if some distinct list `es`
+satisfies `P`, and `P` is preserved under prepending an element (`a :: es`), then for any target
+list `ds`, it is not-not true that some distinct list holding `ds` satisfies `P`. -/
+theorem distinct_around_not_not {P : List α → Prop}
+    (step : ∀ a es, P es → P (a :: es)) (base : ∃ es, Distinct es ∧ P es) :
+    ∀ ds : List α, ¬¬ ∃ es, Distinct es ∧ (∀ c, c ∈ ds → c ∈ es) ∧ P es
+  | [] => fun no => match base with
+    | ⟨es, distinct, holds⟩ => no ⟨es, distinct, fun _ mem => (nomatch mem), holds⟩
+  | a :: ds => fun no => distinct_around_not_not step base ds fun ⟨es, distinct, sub, holds⟩ =>
+    have widen : (a ∈ es ∨ ¬ a ∈ es) → False := fun
+      | .inl inside => no ⟨es, distinct, fun c mem => match mem_cons_cases mem with
+          | .inl same => Eq.subst (motive := fun d => d ∈ es) same.symm inside
+          | .inr mem => sub c mem, holds⟩
+      | .inr outside => no ⟨a :: es, ⟨outside, distinct⟩, fun c mem =>
+          match mem_cons_cases mem with
+          | .inl same => Eq.subst (motive := fun d => d ∈ a :: es) same.symm (.head es)
+          | .inr mem => .tail a (sub c mem),
+        step a es holds⟩
+    widen (.inr fun inside => widen (.inl inside))
+
 end DerivedLaws
 
 end Becoming

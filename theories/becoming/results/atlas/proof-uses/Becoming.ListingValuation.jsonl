@@ -45,7 +45,7 @@
 {"name": "Becoming.ListingValuation.coarser_not_above", "uses": ["Becoming.ListingValuation.forgone_least_iff", "Becoming.ListingValuation.least_falls"]}
 {"name": "Becoming.ListingValuation.cond_split_least", "uses": ["Becoming.add_sub_of_le", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.ListingValuation.cond_sub_eq_zero_iff", "uses": ["Becoming.sub_eq_zero_of_le"]}
-{"name": "Becoming.ListingValuation.cond_sub_pos_iff", "uses": ["Becoming.ListingValuation.lt_of_sub_pos_core", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.ListingValuation.cond_sub_pos_iff", "uses": ["Becoming.ListingValuation.lt_of_sub_pos_core", "Becoming.Naturals.sub_pos_of_lt"]}
 {"name": "Becoming.ListingValuation.const_below_iff", "uses": ["Becoming.ListingValuation.const_worth", "Becoming.lt_iff_pos"]}
 {"name": "Becoming.ListingValuation.const_worth", "uses": ["Becoming.total_congr_on"]}
 {"name": "Becoming.ListingValuation.either_both", "uses": []}
@@ -105,8 +105,8 @@
 {"name": "Becoming.ListingValuation.splitsKeep_of_refined_le", "uses": ["Becoming.HeldForReading.across_le_iff", "Becoming.ListingValuation.either_both", "Becoming.ListingValuation.either_mem", "Becoming.ListingValuation.either_neither", "Becoming.ListingValuation.either_which", "Becoming.ListingValuation.which_first", "Becoming.ListingValuation.which_mem", "Becoming.ListingValuation.which_second", "Becoming.ListingValuation.worth_split_released", "Becoming.ListingValuation.worth_split_stopped", "Becoming.total_add", "Becoming.total_congr"]}
 {"name": "Becoming.ListingValuation.through_sensed", "uses": ["Becoming.Blanket.Blanketed.agent_through_sensory"]}
 {"name": "Becoming.ListingValuation.timing", "uses": ["Becoming.ListingValuation.world_fixed"]}
-{"name": "Becoming.ListingValuation.told_residual_zero_iff", "uses": ["Becoming.ListingValuation.answer_residual_zero_iff", "Becoming.ListingValuation.unweighted_released", "Becoming.ListingValuation.weighed_stops_iff", "Becoming.ListingValuation.weightOf_pos_iff", "Becoming.ListingValuation.within_id", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.sub_eq_zero_of_le"]}
-{"name": "Becoming.ListingValuation.told_shortfall_zero_iff", "uses": ["Becoming.ListingValuation.answer_false_iff", "Becoming.ListingValuation.answer_true_iff", "Becoming.ListingValuation.unweighted_released", "Becoming.ListingValuation.weighed_stops_iff", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.le_total_of_mem", "Becoming.sub_eq_zero_of_le", "Becoming.total_eq_zero"]}
+{"name": "Becoming.ListingValuation.told_residual_zero_iff", "uses": ["Becoming.ListingValuation.answer_residual_zero_iff", "Becoming.ListingValuation.unweighted_released", "Becoming.ListingValuation.weighed_stops_iff", "Becoming.ListingValuation.weightOf_pos_iff", "Becoming.ListingValuation.within_id", "Becoming.Naturals.sub_pos_of_lt", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.ListingValuation.told_shortfall_zero_iff", "uses": ["Becoming.ListingValuation.answer_false_iff", "Becoming.ListingValuation.answer_true_iff", "Becoming.ListingValuation.unweighted_released", "Becoming.ListingValuation.weighed_stops_iff", "Becoming.Naturals.sub_pos_of_lt", "Becoming.le_total_of_mem", "Becoming.sub_eq_zero_of_le", "Becoming.total_eq_zero"]}
 {"name": "Becoming.ListingValuation.total_cond_by_cells", "uses": ["Becoming.HeldForReading.cell_term", "Becoming.HeldForReading.total_by_cells", "Becoming.HeldForReading.total_cond_both", "Becoming.total_congr"]}
 {"name": "Becoming.ListingValuation.total_filter_shows", "uses": ["Becoming.Narrowing.filter_cons_false", "Becoming.Narrowing.filter_cons_true"]}
 {"name": "Becoming.ListingValuation.total_lt_of_mem", "uses": ["Becoming.total_le"]}

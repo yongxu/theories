@@ -54,9 +54,15 @@ SCOPE = (
     '(5) PoissonSprinklingAndBMSBridge: B03 peel deriving discrete_sprinkling_converges_to_lorentzian_limit '
     'from Borel-Cantelli summable Poisson void union bounds plus infinite-dim BMS supertranslation '
     'edge-mode holonomy, Bondi news bridge, and finite-l cutoff FiberSplit; '
-    '(6) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and '
+    '(6) C01AlexandrovRadarChartPeel: C01 peel defining RadarFrameSplittingData and '
+    'BusemannAnchorFrameData, deriving TCDWithTangentConeUniqueness.tangentConeUnique and '
+    'invoking tcd_plus_tangent_cone_uniqueness_gives_local_chart, plus exact Minkowski 2D '
+    'radar witness and branching-geodesic / nonzero-excess obstruction wall '
+    '(FiberSplit + FinitePrefixFirewall + ParamIndep); '
+    '(7) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and '
     'MotherSystem hook, unified Boundary 1 (finite-window non-certification), Boundary 2 '
-    '(evaluative independence via MetaethicalFirewallWitness and ParamIndep), and sprinkling_and_bms_bridge_synthesis. '
+    '(evaluative independence via MetaethicalFirewallWitness and ParamIndep), '
+    'sprinkling_and_bms_bridge_synthesis, and c01_radar_synthesis_holds. '
     'Explicit limitations and open frontiers (Not proved): unconditional non-smooth synthetic '
     'TCD/Cheeger-Colding splitting, general Choquet-Bruhat hyperbolic PDE stability, full 4D '
     'non-perturbative quantum gravity resolving Mogni obstructions, unconditional D = 4 selection, '
@@ -187,6 +193,15 @@ EXPECTED: dict[str, list[str]] = {
         bms_finite_cutoff_fiber_split
         bms_finite_cutoff_cannot_certify
         bms_bridge_not_entails_normative'''.split(),
+    PACKAGE + '.C01AlexandrovRadarChartPeel': '''radarSplitting_derives_tangentConeUnique
+        c01_radar_splitting_gives_local_chart
+        abs_diff_coord2_le_zigzagNullLen
+        realRadarDist_minkowski2D_eq
+        minkowski2D_radar_witness_gives_local_chart
+        branching_excess_fiber_split
+        nonzero_branching_excess_obstruction
+        finite_scale_window_radar_cannot_certify
+        c01_radar_chart_not_entails_normative'''.split(),
     PACKAGE: '''lorentzianSpacetimeGravityLaw_holds
         lorentzianSpacetimeGravityLaw_inhabited
         unified_spacetime_gravity_chain
@@ -195,7 +210,8 @@ EXPECTED: dict[str, list[str]] = {
         lorentzian_spacetime_open_frontiers_not_entailed
         lorentzian_spacetime_evaluative_non_entails
         lorentzian_spacetime_cannot_entail_target
-        sprinkling_and_bms_bridge_synthesis'''.split(),
+        sprinkling_and_bms_bridge_synthesis
+        c01_radar_synthesis_holds'''.split(),
 }
 
 ZERO_AXIOM_EXPECTED: frozenset[str] = frozenset()
@@ -231,6 +247,8 @@ SEMANTIC_WALL_TAMPERS = frozenset('''kr_below_critical_beta_suppression_wall
     non_smooth_cheeger_colding_unentailed_wall
     finite_scale_window_certification_wall
     finite_window_global_splitting_wall
+    finite_scale_window_radar_wall
+    nonzero_branching_excess_chart_wall
     evaluative_independence_wall'''.split())
 
 MANDATORY_TAMPERS = STATIC_TAMPERS | PHASE2_EXTRA_TAMPERS | SEMANTIC_WALL_TAMPERS

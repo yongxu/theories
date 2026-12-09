@@ -317,13 +317,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reproduction.lean",
       "role": "proof",
-      "sha256": "59f52781eb5c477cd05721ce6baffa652a06b18931ab0ae870d55cbaad9cd9aa",
+      "sha256": "fed47d800eb39dd28a82274105ff4a9ebcddd34eccfc9a6c683a8d6f96272bd2",
       "declarations": [
         "Becoming.Reproduction.square_mul"
       ]
@@ -331,7 +331,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
+      "sha256": "d65773a4592bd07bc2942b559242782e3f08d0e89bbaace823b21abfd6b55fc7",
       "declarations": [
         "Becoming.Naturals.twice_le"
       ]

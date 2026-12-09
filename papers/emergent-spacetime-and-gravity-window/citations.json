@@ -5,7 +5,7 @@
   "receipts": {
     "DiscreteCausalSpacetime": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
-      "receipt_sha256": "0cfd45c085bc61a1f80e0be78a26d66f841349a8520603463af5d293c52dfdbd"
+      "receipt_sha256": "57e44835c643643176b688b7bb6aae37ea96f5fca12d6039b515913944e6a428"
     },
     "CFP10B": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
@@ -13,11 +13,11 @@
     },
     "LorentzianSpacetimeGravity": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
-      "receipt_sha256": "153fe6302706ce42572f90333848ef84bab5e146e7bc39214af15b3fa36a9b53"
+      "receipt_sha256": "059b9f17b8506c615129c92f5413eb4014130c45cc16af5befdf08573e0179b9"
     },
     "CFP11C": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
-      "receipt_sha256": "7b2460ec8fb24258addb90485ca53031d445e5111ee7e574e98755173bf45de4"
+      "receipt_sha256": "05496e923565855d89f12ee4a970edb6152f1f88cef0e5ce98d0629a2c84d41a"
     },
     "CFP14": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
@@ -638,7 +638,7 @@
       "module": "TypeIIIQNEC",
       "file": "typeiii-qnec/TypeIIIQNEC.lean",
       "full_name": "TypeIIIQNEC.typeIII_qnec_evaluative_non_entails",
-      "line": 239,
+      "line": 240,
       "kind": "theorem",
       "axioms": [
         "Classical.choice",

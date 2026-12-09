@@ -34,7 +34,7 @@
 {"name": "Becoming.Weights.transfer_eq_sum_exactly", "uses": ["Becoming.Weights.within_eq_sum_exactly", "Becoming.Weights.within_exact"]}
 {"name": "Becoming.Weights.transfer_labelled", "uses": ["Becoming.Weights.right_distrib", "Becoming.Weights.sum_add", "Becoming.Weights.sum_append", "Becoming.Weights.sum_congr", "Becoming.Weights.sum_map", "Becoming.Weights.sum_openSteps"]}
 {"name": "Becoming.Weights.transfer_split", "uses": ["Becoming.Weights.sum_congr"]}
-{"name": "Becoming.Weights.transfer_zero_of_impossible", "uses": ["Becoming.Hexagram.and_false_of_true", "Becoming.HistorySums.possibility_sum_false", "Becoming.Weights.mul_zero", "Becoming.Weights.sum_eq_zero", "Becoming.Weights.zero_mul"]}
+{"name": "Becoming.Weights.transfer_zero_of_impossible", "uses": ["Becoming.HistorySums.possibility_sum_false", "Becoming.Weights.mul_zero", "Becoming.Weights.sum_eq_zero", "Becoming.Weights.zero_mul"]}
 {"name": "Becoming.Weights.transfer_zero_of_no_trace", "uses": ["Becoming.Weights.transfer_zero_of_impossible", "Becoming.possibility_transfer_iff"]}
 {"name": "Becoming.Weights.within_eq_sum_exactly", "uses": ["Becoming.HistorySums.steps_shift", "Becoming.Weights.add_zero", "Becoming.Weights.regroup", "Becoming.Weights.sum_add", "Becoming.Weights.sum_comm", "Becoming.Weights.sum_congr", "Becoming.Weights.sum_eq_zero", "Becoming.Weights.sum_map", "Becoming.Weights.sum_steps_succ", "Becoming.Weights.within_zero_eq_exactly"]}
 {"name": "Becoming.Weights.within_zero_eq_exactly", "uses": ["Becoming.Weights.sum_congr"]}

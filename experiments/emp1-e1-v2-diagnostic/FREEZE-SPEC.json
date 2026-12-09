@@ -1,0 +1,11 @@
+{
+  "schema": "emp1-e1-v2-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "4acce6cb5935a506bbca239a79b0a34be274df064e7bad775361f4e08e5a55b9",
+    "modal_e1_v2.py": "315dccb531f7847944a0eb883019a7ed0c05510326e2538ae3f43ae845fbbe5a"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

@@ -1,0 +1,66 @@
+{"name": "Becoming.RootForms.Processes.allLiving_everywhere", "uses": []}
+{"name": "Becoming.RootForms.Processes.apart_lift_false_true", "uses": ["Becoming.RootForms.Processes.lift_false_ne_true"]}
+{"name": "Becoming.RootForms.Processes.direction_extension_iff_widens_at_model", "uses": ["Becoming.RootForms.Processes.extension_iff_widens_form"]}
+{"name": "Becoming.RootForms.Processes.direction_extension_iff_widens_certified", "uses": ["Becoming.Direction.extension_iff_widens"]}
+{"name": "Becoming.RootForms.Processes.exclusive_keptTrue_fellFalse", "uses": []}
+{"name": "Becoming.RootForms.Processes.exclusive_vacuous_noneRel", "uses": []}
+{"name": "Becoming.RootForms.Processes.ext_false_not_iff_widens_true", "uses": []}
+{"name": "Becoming.RootForms.Processes.ext_nowhere_not_iff_widens_true", "uses": []}
+{"name": "Becoming.RootForms.Processes.extension_iff_widens_form", "uses": []}
+{"name": "Becoming.RootForms.Processes.extension_iff_widens_form.all_needed", "uses": ["Becoming.RootForms.Processes.ext_nowhere_not_iff_widens_true", "Becoming.RootForms.Processes.extension_iff_widens_form", "Becoming.RootForms.Processes.realizesAs_bool"]}
+{"name": "Becoming.RootForms.Processes.extension_iff_widens_form.needs_all", "uses": ["Becoming.RootForms.Processes.ext_nowhere_not_iff_widens_true", "Becoming.RootForms.Processes.realizesAs_bool"]}
+{"name": "Becoming.RootForms.Processes.extension_iff_widens_form.needs_realizes", "uses": ["Becoming.RootForms.Processes.allLiving_everywhere", "Becoming.RootForms.Processes.ext_false_not_iff_widens_true"]}
+{"name": "Becoming.RootForms.Processes.extension_iff_widens_form.realizes_needed", "uses": ["Becoming.RootForms.Processes.allLiving_everywhere", "Becoming.RootForms.Processes.ext_false_not_iff_widens_true", "Becoming.RootForms.Processes.extension_iff_widens_form"]}
+{"name": "Becoming.RootForms.Processes.heldRel_everywhere_all", "uses": []}
+{"name": "Becoming.RootForms.Processes.lift_false_ne_true", "uses": []}
+{"name": "Becoming.RootForms.Processes.nat_lt_iff_not_le", "uses": []}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_at_model", "uses": ["Becoming.RootForms.Processes.not_fixes_of_untaken_form", "Becoming.Run.step"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_certified", "uses": ["Becoming.Run.not_fixes_of_untaken"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form", "uses": ["Becoming.Kernel.Modal.merged_reads_alike"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.determined_needed", "uses": ["Becoming.RootForms.Processes.apart_lift_false_true", "Becoming.RootForms.Processes.not_fixes_of_untaken_form", "Becoming.RootForms.Processes.split_steps_fix_vacuously", "Becoming.RootForms.Processes.stepsIn_allSteps_split", "Becoming.RootForms.Processes.untaken_false_at_true"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_determined", "uses": ["Becoming.RootForms.Processes.apart_lift_false_true", "Becoming.RootForms.Processes.split_steps_fix_vacuously", "Becoming.RootForms.Processes.stepsIn_allSteps_split", "Becoming.RootForms.Processes.untaken_false_at_true"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_steps", "uses": ["Becoming.RootForms.Processes.apart_lift_false_true", "Becoming.RootForms.Processes.split_steps_fix_vacuously", "Becoming.RootForms.Processes.stepDetermined_noSteps", "Becoming.RootForms.Processes.untaken_false_at_true"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_two", "uses": ["Becoming.RootForms.Processes.punit_fixes_unit", "Becoming.RootForms.Processes.stepDetermined_punit", "Becoming.RootForms.Processes.stepsIn_vacuous_punit", "Becoming.RootForms.Processes.untaken_vacuous_punit"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_untaken", "uses": ["Becoming.RootForms.Processes.apart_lift_false_true", "Becoming.RootForms.Processes.onlyFalse_steps_fix_false", "Becoming.RootForms.Processes.stepDetermined_onlyFalse", "Becoming.RootForms.Processes.stepsIn_onlyFalse"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.steps_needed", "uses": ["Becoming.RootForms.Processes.apart_lift_false_true", "Becoming.RootForms.Processes.not_fixes_of_untaken_form", "Becoming.RootForms.Processes.split_steps_fix_vacuously", "Becoming.RootForms.Processes.stepDetermined_noSteps", "Becoming.RootForms.Processes.untaken_false_at_true"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.two_needed", "uses": ["Becoming.RootForms.Processes.not_fixes_of_untaken_form", "Becoming.RootForms.Processes.punit_fixes_unit", "Becoming.RootForms.Processes.stepDetermined_punit", "Becoming.RootForms.Processes.stepsIn_vacuous_punit", "Becoming.RootForms.Processes.untaken_vacuous_punit"]}
+{"name": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.untaken_needed", "uses": ["Becoming.RootForms.Processes.apart_lift_false_true", "Becoming.RootForms.Processes.not_fixes_of_untaken_form", "Becoming.RootForms.Processes.onlyFalse_steps_fix_false", "Becoming.RootForms.Processes.stepDetermined_onlyFalse", "Becoming.RootForms.Processes.stepsIn_onlyFalse"]}
+{"name": "Becoming.RootForms.Processes.onlyFalse_steps_fix_false", "uses": []}
+{"name": "Becoming.RootForms.Processes.only_together_at_model", "uses": ["Becoming.RootForms.Processes.nat_lt_iff_not_le", "Becoming.RootForms.Processes.only_together_form"]}
+{"name": "Becoming.RootForms.Processes.only_together_certified", "uses": ["Becoming.Dependence.Overdetermined.only_together"]}
+{"name": "Becoming.RootForms.Processes.only_together_fails_all_kept_fell", "uses": []}
+{"name": "Becoming.RootForms.Processes.only_together_fails_noneRel_kept", "uses": []}
+{"name": "Becoming.RootForms.Processes.only_together_fails_on_true", "uses": []}
+{"name": "Becoming.RootForms.Processes.only_together_form", "uses": []}
+{"name": "Becoming.RootForms.Processes.only_together_form.exclusive_needed", "uses": ["Becoming.RootForms.Processes.only_together_fails_all_kept_fell", "Becoming.RootForms.Processes.only_together_form", "Becoming.RootForms.Processes.overdetermined_on_unit_fell", "Becoming.RootForms.Processes.together_on_unit_kept"]}
+{"name": "Becoming.RootForms.Processes.only_together_form.needs_exclusive", "uses": ["Becoming.RootForms.Processes.only_together_fails_all_kept_fell", "Becoming.RootForms.Processes.overdetermined_on_unit_fell", "Becoming.RootForms.Processes.together_on_unit_kept"]}
+{"name": "Becoming.RootForms.Processes.only_together_form.needs_over", "uses": ["Becoming.RootForms.Processes.exclusive_keptTrue_fellFalse", "Becoming.RootForms.Processes.only_together_fails_on_true", "Becoming.RootForms.Processes.together_on_false_to_true"]}
+{"name": "Becoming.RootForms.Processes.only_together_form.needs_together", "uses": ["Becoming.RootForms.Processes.exclusive_vacuous_noneRel", "Becoming.RootForms.Processes.only_together_fails_noneRel_kept", "Becoming.RootForms.Processes.overdetermined_on_unit_fell"]}
+{"name": "Becoming.RootForms.Processes.only_together_form.over_needed", "uses": ["Becoming.RootForms.Processes.exclusive_keptTrue_fellFalse", "Becoming.RootForms.Processes.only_together_fails_on_true", "Becoming.RootForms.Processes.only_together_form", "Becoming.RootForms.Processes.together_on_false_to_true"]}
+{"name": "Becoming.RootForms.Processes.only_together_form.together_needed", "uses": ["Becoming.RootForms.Processes.exclusive_vacuous_noneRel", "Becoming.RootForms.Processes.only_together_fails_noneRel_kept", "Becoming.RootForms.Processes.only_together_form", "Becoming.RootForms.Processes.overdetermined_on_unit_fell"]}
+{"name": "Becoming.RootForms.Processes.overdetermined_on_unit_fell", "uses": []}
+{"name": "Becoming.RootForms.Processes.paths_extension_iff_widens_at_model", "uses": ["Becoming.RootForms.Processes.extension_iff_widens_form"]}
+{"name": "Becoming.RootForms.Processes.paths_extension_iff_widens_certified", "uses": ["Becoming.Web.paths_extension_iff_widens"]}
+{"name": "Becoming.RootForms.Processes.punit_fixes_unit", "uses": []}
+{"name": "Becoming.RootForms.Processes.realizesAs_bool", "uses": []}
+{"name": "Becoming.RootForms.Processes.sharesRule_always_none", "uses": []}
+{"name": "Becoming.RootForms.Processes.sig_all_not_iff_sharesNever", "uses": []}
+{"name": "Becoming.RootForms.Processes.sig_none_not_iff_sharesAlways", "uses": []}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_at_model", "uses": ["Becoming.RootForms.Processes.significant_iff_held_form"]}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_certified", "uses": ["Becoming.Valuation.significant_iff_held"]}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_form", "uses": []}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_form.held_needed", "uses": ["Becoming.RootForms.Processes.sharesRule_always_none", "Becoming.RootForms.Processes.sig_none_not_iff_sharesAlways", "Becoming.RootForms.Processes.significant_iff_held_form"]}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_form.needs_held", "uses": ["Becoming.RootForms.Processes.sharesRule_always_none", "Becoming.RootForms.Processes.sig_none_not_iff_sharesAlways"]}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_form.needs_sharesSpec", "uses": ["Becoming.RootForms.Processes.heldRel_everywhere_all", "Becoming.RootForms.Processes.sig_all_not_iff_sharesNever"]}
+{"name": "Becoming.RootForms.Processes.significant_iff_held_form.sharesSpec_needed", "uses": ["Becoming.RootForms.Processes.heldRel_everywhere_all", "Becoming.RootForms.Processes.sig_all_not_iff_sharesNever", "Becoming.RootForms.Processes.significant_iff_held_form"]}
+{"name": "Becoming.RootForms.Processes.split_steps_fix_vacuously", "uses": ["Becoming.RootForms.Processes.lift_false_ne_true"]}
+{"name": "Becoming.RootForms.Processes.stepDetermined_noSteps", "uses": []}
+{"name": "Becoming.RootForms.Processes.stepDetermined_onlyFalse", "uses": []}
+{"name": "Becoming.RootForms.Processes.stepDetermined_punit", "uses": []}
+{"name": "Becoming.RootForms.Processes.stepsIn_allSteps_split", "uses": []}
+{"name": "Becoming.RootForms.Processes.stepsIn_onlyFalse", "uses": []}
+{"name": "Becoming.RootForms.Processes.stepsIn_vacuous_punit", "uses": []}
+{"name": "Becoming.RootForms.Processes.together_on_false_to_true", "uses": []}
+{"name": "Becoming.RootForms.Processes.together_on_unit_kept", "uses": []}
+{"name": "Becoming.RootForms.Processes.untaken_false_at_true", "uses": ["Becoming.RootForms.Processes.lift_false_ne_true"]}
+{"name": "Becoming.RootForms.Processes.untaken_vacuous_punit", "uses": []}

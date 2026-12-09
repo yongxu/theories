@@ -314,13 +314,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/fallible-inquiry-verification.json",
       "role": "receipt",
-      "sha256": "c1d14ab921b0aa468403f6305e50938eb1566bd4564e4e290899a1baf532e064",
+      "sha256": "c72b2c345a96471f554527eb9c49ca23e3bd8bac12f76e4f00601af7c09af22a",
       "declarations": []
     }
   ],

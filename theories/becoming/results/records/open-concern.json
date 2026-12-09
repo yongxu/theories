@@ -417,7 +417,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "accf35d1b90aea588a647619abd33d33eaff6258192c344b09d6e39901107819"
+      "sha256": "2b1f52a1fd68ad265778dd9b03b49e572cb802556f765d27b3839a7f73d8857b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",
@@ -582,7 +582,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6ac4be9ae4feffebedcb1284007013c9974dba9217d4abfd929d41eca26dd9ee"
+      "sha256": "ceea1a979ae1072657ee260ae7d03760cd0cf3bfe327cec562e7059becd54941"
     }
   ],
   "proof_bindings": [

@@ -1,0 +1,1030 @@
+序。
+
+// 《文基自述》WFB2 Finite Basis B_0 & Situation Refinement Backbone (Unified Wen 3.0, compress-v2, daoli-goal)
+// 独立单篇（兼容 M5 离线冷读与 wen-becoming 全谱）；零显式宇宙下标；以 `境`/`型`/`构`/`定`/`律` 重构 `DaoliGrammar.FiniteBasisRefinement` 核心定理族。
+
+// ============================================================================
+// 0. 核底构造与共享基础原语、模态与 Finite-Prefix 防火墙总线、B_0 34 原语与项代数
+// ============================================================================
+型 Exists.{u} {α : Sort u} (P : α → 命) : 命 曰 mk (w : α) (h : P w)。
+构 Prod.{u, v} (A : Type u) (B : Type v) : Type (max u v) 曰 fst : A、snd : B。
+型 List.{u} (α : Type u) : Type u 曰 nil、cons (hd : α) (tl : List.{u} α)。
+型 Mem.{u} (α : Type u) (a : α) : List.{u} α → 命 曰
+  head (tl : List.{u} α) : Mem.{u} α a (List.cons.{u} α a tl)、
+  tail (hd : α) (tl : List.{u} α) (h : Mem.{u} α a tl) : Mem.{u} α a (List.cons.{u} α hd tl)。
+型 Le (n : 数) : 数 → 命 曰 refl : Le n n、step (m : 数) (h : Le n m) : Le n (继 m)。
+
+律 exfalso_thm {P : 命} (h : 悖) : P 证 反 h。
+律 fstP {A B : 命} (h : A ∧ B) : A 证 拆 h 曰 ⟨a, _⟩、确 a。
+律 sndP {A B : 命} (h : A ∧ B) : B 证 拆 h 曰 ⟨_, b⟩、确 b。
+律 ex_elim.{u} {α : Sort u} {P : α → 命} {G : 命} (e : Exists P) (k : ∀ w : α, P w → G) : G 证 拆 e 曰 ⟨w, h⟩、确 (k w h)。
+定 eq_subst.{u} {A : Type u} (P : A → 命) {x y : A} (q : x = y) (hx : P x) : P y 曰
+  @同之归.{succ u, 0} A x (函 (z : A) (_ : x = z) => P z) hx y q。
+定 eq_symm.{u} {A : Type u} {x y : A} (q : x = y) : y = x 曰
+  @eq_subst.{u} A (函 (z : A) => z = x) x y q (@自同.{succ u} A x)。
+定 eq_trans.{u} {A : Type u} {x y z : A} (p : x = y) (q : y = z) : x = z 曰
+  @eq_subst.{u} A (函 (w : A) => x = w) y z q p。
+定 eq_congr.{u, v} {A : Type u} {B : Type v} (f : A → B) {x y : A} (h : x = y) : f x = f y 曰
+  @eq_subst.{u} A (函 (z : A) => f x = f z) x y h (@自同.{succ v} B (f x))。
+
+域.{u} {α : Type u} 曰 {
+  律 mem_nil_absurd {x : α} (h : Mem.{u} α x (List.nil.{u} α)) : 悖 证
+    确 (Mem.rec.{u} α x (函 l _ => List.rec.{u, 1} α (函 _ => 命) 悖 (函 _ _ _ => 固) l) (函 _ => 固然) (函 _ _ _ _ => 固然) (List.nil.{u} α) h)。
+  律 mem_cons_cases {x b : α} {l : List.{u} α} (h : Mem.{u} α x (List.cons.{u} α b l)) : x = b ∨ Mem.{u} α x l 证
+    确 (Mem.rec.{u} α x (函 xs _ => List.rec.{u, 1} α (函 _ => 命) 固 (函 hd tl _ => x = hd ∨ Mem.{u} α x tl) xs) (函 _ => 左择 (自同 x)) (函 _ _ hm _ => 右择 hm) (List.cons.{u} α b l) h)。
+}
+
+型 Unit : 型 曰 unit。
+型 Option (α : Type u) : Type u 曰 none : Option α、some (val : α) : Option α。
+型 PLift (P : 命) : 型 曰 up (down : P) : PLift P。
+
+定 fbrAnd (a b : 然否) : 然否 曰
+  然否之归 (函 (_ : 然否) => 然否) 否 b a。
+
+定 natBle (a b : 数) : 然否 曰
+  数之归 (函 (_ : 数) => 数 则 然否) (函 (_ : 数) => 然)
+    (函 (_ : 数) (ih : 数 则 然否) (y : 数) =>
+      数之归 (函 (_ : 数) => 然否) 否 (函 (y' : 数) (_ : 然否) => ih y') y) a b。
+
+定 natBeq (a b : 数) : 然否 曰
+  数之归 (函 (_ : 数) => 数 则 然否)
+    (函 (y : 数) => 数之归 (函 (_ : 数) => 然否) 然 (函 (_ : 数) (_ : 然否) => 否) y)
+    (函 (_ : 数) (ih : 数 则 然否) (y : 数) =>
+      数之归 (函 (_ : 数) => 然否) 否 (函 (y' : 数) (_ : 然否) => ih y') y) a b。
+
+定 fbrLt (a b : 数) : 命 曰 Le (继 a) b。
+
+定 Closed {S : Type u} (R : S 则 S 则 命) (P : S 则 命) : 命 曰
+  凡 (x : S), P x 则 凡 (y : S), R x y 则 P y。
+
+定 ExactSummary {C : Type u} {S : Type v} {Q : Type w} (l : C 则 S 则 命) (q : S 则 Q) : 命 曰
+  Exists (函 (d : C 则 Q 则 命) => 凡 (c : C) (s : S), d c (q s) ↔ l c s)。
+
+定 ParamIndep {D : Type u} {V : Type v} (l : D 则 V 则 命) : 命 曰
+  凡 (d : D) (a b : V), l d a 则 l d b。
+
+定 WindowEq {A : Type u} (T : 数) (tr1 tr2 : 数 则 A) : 命 曰
+  凡 (t : 数), Le t T 则 tr1 t = tr2 t。
+
+定 WindowClosed {A : Type u} (T : 数) (M : (数 则 A) 则 命) : 命 曰
+  凡 (tr1 tr2 : 数 则 A), WindowEq T tr1 tr2 则 M tr1 则 M tr2。
+
+律 exactSummary_of_fibers {C : Type u} {S : Type v} {Q : Type w}
+    (l : C 则 S 则 命) (q : S 则 Q)
+    (hf : 凡 (s t : S), q s = q t 则 凡 (c : C), l c s ↔ l c t) :
+    ExactSummary l q 证 {
+  确 ⟨(函 (c : C) (z : Q) => Exists (函 (s : S) => q s = z ∧ l c s)),
+     (函 c s => ⟨(函 d => ex_elim d (函 s' h => fstP (hf s' s (fstP h) c) (sndP h))),
+                 (函 hs => ⟨s, 自同 (q s), hs⟩)⟩)⟩;
+};
+
+律 agree_refutes_closed_cert {U : Type u} (Agree : U 则 U 则 命) (PropU : U 则 命)
+    (u1 u2 : U) (hAgree : Agree u1 u2) (hYes : PropU u1) (hNo : 不 (PropU u2))
+    (cert : U 则 命) (hClosed : Closed Agree cert) :
+    不 ((凡 (u : U), PropU u 则 cert u) ∧ (凡 (u : U), cert u 则 PropU u)) 证 {
+  入 hb;
+  拆 hb 曰 ⟨hc, hs⟩;
+  确 hNo (hs u2 (hClosed u1 (hc u1 hYes) u2 hAgree));
+};
+
+律 paramIndep_cannot_entail_dep {D : Type u} {V : Type v} {l : D 则 V 则 命}
+    (hi : ParamIndep l) {T : D 则 V 则 命} {d : D} {v : V} (hv : l d v)
+    {v0 : V} (hn : 不 (T d v0)) : 不 (凡 (d' : D) (v' : V), l d' v' 则 T d' v') 证 {
+  入 he;
+  确 hn (he d v0 (hi d v v0 hv));
+};
+
+律 firewall1_finite_prefix_cannot_certify_eternal {A : Type u}
+    (T : 数) (M P : (数 则 A) 则 命) (hClosed : WindowClosed T M)
+    {tr1 tr2 : 数 则 A} (hWin : WindowEq T tr1 tr2)
+    (hP1 : P tr1) (hP2 : 不 (P tr2)) : 不 (凡 (tr : 数 则 A), M tr ↔ P tr) 证 {
+  入 hIff;
+  确 hP2 (fstP (hIff tr2) (hClosed tr1 tr2 hWin (sndP (hIff tr1) hP1)));
+};
+
+型 RoleSlot : 型 曰
+  domain、codomain、agent、patient、instrument、target、source、location、time、scope。
+
+型 Basis34 : 型 曰
+  bBu、bEr、bHuo、bFan、bZhi、bZhe、bYi、bTong、bFen、bDie、bLiang、
+  bTi、bJi、bGuan、bShi、bChu、bHao、bBuSupply、bHe、bHua、bZhan、bCi、bBi、bJin、bJiSelf、
+  bDing、bJing、bLue、bQue、bTan、
+  bYan、bYuan、bCheng、bDu。
+
+型 B0Term : 型 曰
+  prim (p : Basis34) (tag : 数) : B0Term、
+  var (idx : 数) : B0Term、
+  app1 (op : Basis34) (arg : B0Term) : B0Term、
+  app2 (op : Basis34) (left right : B0Term) : B0Term、
+  bind (op : Basis34) (role : RoleSlot) (dom body : B0Term) : B0Term、
+  gate (op : Basis34) (param : 数) (body : B0Term) : B0Term。
+
+定 basisIdx (p : Basis34) : 数 曰
+  Basis34.rec (函 (_ : Basis34) => 数)
+    零 (继 零) (继 (继 零)) (继 (继 (继 零))) (继 (继 (继 (继 零))))
+    (继 (继 (继 (继 (继 零))))) (继 (继 (继 (继 (继 (继 零)))))) (继 (继 (继 (继 (继 (继 (继 零)))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 零)))))))) (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零))))))))))))))))))))))))))))))))
+    (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 (继 零)))))))))))))))))))))))))))))))))
+    p。
+
+定 basisBeq (a b : Basis34) : 然否 曰
+  natBeq (basisIdx a) (basisIdx b)。
+
+定 fbrNot (a : 然否) : 然否 曰
+  然否之归 (函 (_ : 然否) => 然否) 然 否 a。
+
+定 isUnaryOp (p : Basis34) : 然否 曰
+  Basis34.rec (函 (_ : Basis34) => 然否)
+    然 否 否 否 否 然 否 否 然 否 否
+    否 否 然 否 否 否 否 否 然 然 否 否 否 否
+    否 否 否 否 然
+    然 然 然 然 p。
+
+定 isBinaryOp (p : Basis34) : 然否 曰
+  Basis34.rec (函 (_ : Basis34) => 然否)
+    否 然 然 否 否 否 然 然 否 然 然
+    否 然 否 否 否 否 否 然 否 否 否 否 否 否
+    否 否 否 否 否
+    否 否 否 否 p。
+
+定 isBindOp (p : Basis34) : 然否 曰
+  Basis34.rec (函 (_ : Basis34) => 然否)
+    否 否 否 然 然 然 否 否 否 否 否
+    否 否 否 否 否 否 否 否 否 否 否 否 否 否
+    否 否 否 否 否
+    否 否 否 否 p。
+
+定 isGateOp (p : Basis34) : 然否 曰
+  Basis34.rec (函 (_ : Basis34) => 然否)
+    否 否 否 否 否 否 否 否 然 否 否
+    否 否 否 否 否 否 否 否 否 否 否 否 否 否
+    然 然 然 然 否
+    然 然 然 然 p。
+
+定 isCleanPrim (p : Basis34) : 然否 曰
+  Basis34.rec (函 (_ : Basis34) => 然否)
+    然 然 然 然 然 然 然 然 然 然 然
+    然 然 然 然 然 然 然 然 然 然 然 然 然 然
+    然 然 然 然 然
+    然 否 然 否 p。
+
+定 b0InSpan (t : B0Term) : 然否 曰
+  B0Term.rec (函 (_ : B0Term) => 然否)
+    (函 (_ : Basis34) (_ : 数) => 然)
+    (函 (_ : 数) => 然)
+    (函 (op : Basis34) (_ : B0Term) (ih : 然否) => fbrAnd (isUnaryOp op) ih)
+    (函 (op : Basis34) (_ _ : B0Term) (ih1 ih2 : 然否) => fbrAnd (isBinaryOp op) (fbrAnd ih1 ih2))
+    (函 (op : Basis34) (_ : RoleSlot) (_ _ : B0Term) (ih1 ih2 : 然否) => fbrAnd (isBindOp op) (fbrAnd ih1 ih2))
+    (函 (op : Basis34) (_ : 数) (_ : B0Term) (ih : 然否) => fbrAnd (isGateOp op) ih)
+    t。
+
+定 SpanB0 (t : B0Term) : 命 曰 b0InSpan t = 然。
+
+定 b0WithoutPrim (p : Basis34) (t : B0Term) : 然否 曰
+  B0Term.rec (函 (_ : B0Term) => 然否)
+    (函 (q : Basis34) (_ : 数) => fbrNot (basisBeq q p))
+    (函 (_ : 数) => 然)
+    (函 (op : Basis34) (_ : B0Term) (ih : 然否) => fbrAnd (fbrNot (basisBeq op p)) ih)
+    (函 (op : Basis34) (_ _ : B0Term) (ih1 ih2 : 然否) => fbrAnd (fbrNot (basisBeq op p)) (fbrAnd ih1 ih2))
+    (函 (op : Basis34) (_ : RoleSlot) (_ _ : B0Term) (ih1 ih2 : 然否) => fbrAnd (fbrNot (basisBeq op p)) (fbrAnd ih1 ih2))
+    (函 (op : Basis34) (_ : 数) (_ : B0Term) (ih : 然否) => fbrAnd (fbrNot (basisBeq op p)) ih)
+    t。
+
+定 b0IsCleanS1S2 (t : B0Term) : 然否 曰
+  B0Term.rec (函 (_ : B0Term) => 然否)
+    (函 (p : Basis34) (_ : 数) => isCleanPrim p)
+    (函 (_ : 数) => 然)
+    (函 (op : Basis34) (_ : B0Term) (ih : 然否) => fbrAnd (isCleanPrim op) ih)
+    (函 (op : Basis34) (_ _ : B0Term) (ih1 ih2 : 然否) => fbrAnd (isCleanPrim op) (fbrAnd ih1 ih2))
+    (函 (op : Basis34) (_ : RoleSlot) (_ _ : B0Term) (ih1 ih2 : 然否) => fbrAnd (isCleanPrim op) (fbrAnd ih1 ih2))
+    (函 (op : Basis34) (_ : 数) (_ : B0Term) (ih : 然否) => fbrAnd (isCleanPrim op) ih)
+    t。
+
+定 bool_false_ne_true (h : 否 = 然) : 悖 曰
+  @eq_subst 然否 (然否之归 (函 (_ : 然否) => 命) 悖 固) 然 否 (@eq_symm 然否 否 然 h) 固然。
+
+定 bool_true_ne_false (h : 然 = 否) : 悖 曰
+  bool_false_ne_true (@eq_symm 然否 然 否 h)。
+
+律 spanB0_prim (p : Basis34) (tag : 数) : SpanB0 (B0Term.prim p tag) 证 {
+  自反;
+};
+
+律 spanB0_rejects_ill_typed_arity :
+    不 (SpanB0 (B0Term.app2 Basis34.bBu (B0Term.var 零) (B0Term.var (继 零)))) 证 {
+  入 h;
+  确 bool_false_ne_true h;
+};
+
+律 b0_cleanS1S2_excludes_yuan_and_du :
+    b0IsCleanS1S2 (B0Term.prim Basis34.bTi 零) = 然 ∧
+    (b0IsCleanS1S2 (B0Term.prim Basis34.bYuan 零) = 否 ∧
+     b0IsCleanS1S2 (B0Term.prim Basis34.bDu 零) = 否) 证 {
+  立;
+  自反;
+  立;
+  自反;
+  自反;
+};
+
+// ============================================================================
+// 1. 情境细化半格 (SituationRefinementLattice: ⊓ / ⊑ / ⊥)
+// ============================================================================
+定 SitSet (α : Type u) : Type u 曰 α 则 命。
+定 sitRefine {α : Type u} (S1 S2 : SitSet α) : SitSet α 曰 函 (x : α) => S1 x ∧ S2 x。
+定 Narrower {α : Type u} (S1 S2 : SitSet α) : 命 曰 凡 (x : α), S1 x 则 S2 x。
+定 FalseSpecificity {α : Type u} (S1 S2 : SitSet α) : 命 曰 凡 (x : α), 不 (sitRefine S1 S2 x)。
+
+境 {α : Type u} 曰 {
+  律 refine_narrower_left (S1 S2 : SitSet α) : Narrower (sitRefine S1 S2) S1 证 {
+    入 x hx;
+    确 fstP hx;
+  };
+
+  律 refine_narrower_right (S1 S2 : SitSet α) : Narrower (sitRefine S1 S2) S2 证 {
+    入 x hx;
+    确 sndP hx;
+  };
+
+  律 refine_greatest_lower_bound (T S1 S2 : SitSet α)
+      (h1 : Narrower T S1) (h2 : Narrower T S2) : Narrower T (sitRefine S1 S2) 证 {
+    入 x hx;
+    确 ⟨h1 x hx, h2 x hx⟩;
+  };
+
+  律 refine_comm_iff (S1 S2 : SitSet α) (x : α) : sitRefine S1 S2 x ↔ sitRefine S2 S1 x 证 {
+    立;
+    入 h;
+    确 ⟨sndP h, fstP h⟩;
+    入 h;
+    确 ⟨sndP h, fstP h⟩;
+  };
+
+  律 refine_assoc_iff (S1 S2 S3 : SitSet α) (x : α) :
+      sitRefine (sitRefine S1 S2) S3 x ↔ sitRefine S1 (sitRefine S2 S3) x 证 {
+    立;
+    入 h;
+    确 ⟨fstP (fstP h), ⟨sndP (fstP h), sndP h⟩⟩;
+    入 h;
+    确 ⟨⟨fstP h, fstP (sndP h)⟩, sndP (sndP h)⟩;
+  };
+
+  律 refine_idem_iff (S : SitSet α) (x : α) : sitRefine S S x ↔ S x 证 {
+    立;
+    入 h;
+    确 fstP h;
+    入 hx;
+    确 ⟨hx, hx⟩;
+  };
+}
+
+律 refine_preserves_shared_contextEq {α : Type u} {O : Type v} (obs : α 则 O)
+    (S1 S2 : SitSet α)
+    (h1 : 凡 (x y : α), obs x = obs y 则 (S1 x ↔ S1 y))
+    (h2 : 凡 (x y : α), obs x = obs y 则 (S2 x ↔ S2 y)) :
+    (凡 (x y : α), obs x = obs y 则 (sitRefine S1 S2 x ↔ sitRefine S1 S2 y)) ∧
+    ExactSummary (函 (_ : Unit) => sitRefine S1 S2) obs 证 {
+  得 hPair : 凡 (x y : α), obs x = obs y 则 (sitRefine S1 S2 x ↔ sitRefine S1 S2 y) :=
+    函 x y hObs =>
+      ⟨(函 hx => ⟨fstP (h1 x y hObs) (fstP hx), fstP (h2 x y hObs) (sndP hx)⟩),
+       (函 hy => ⟨sndP (h1 x y hObs) (fstP hy), sndP (h2 x y hObs) (sndP hy)⟩)⟩;
+  立;
+  确 hPair;
+  确 exactSummary_of_fibers (函 (_ : Unit) => sitRefine S1 S2) obs (函 x y hObs _ => hPair x y hObs);
+};
+
+律 no_emergent_split_under_shared_scope {α : Type u} {O : Type v} (obs : α 则 O)
+    (S1 S2 : SitSet α)
+    (h1 : 凡 (x y : α), obs x = obs y 则 (S1 x ↔ S1 y))
+    (h2 : 凡 (x y : α), obs x = obs y 则 (S2 x ↔ S2 y)) :
+    不 (Exists (函 (x : α) => Exists (函 (y : α) => obs x = obs y ∧ (sitRefine S1 S2 x ∧ 不 (sitRefine S1 S2 y))))) 证 {
+  入 he;
+  拆 he 曰 ⟨x, y, hObs, hX, hNY⟩;
+  确 hNY (fstP (fstP (refine_preserves_shared_contextEq obs S1 S2 h1 h2) x y hObs) hX);
+};
+
+定 cFixedRail (b : 然否) : 命 曰 b = 然。
+定 cNotFixed (b : 然否) : 命 曰 b = 否。
+
+律 false_specificity_detects_empty_meet :
+    @FalseSpecificity 然否 cFixedRail cNotFixed ∧
+    (@Narrower 然否 (@sitRefine 然否 cFixedRail cNotFixed) cFixedRail ∧
+     @Narrower 然否 (@sitRefine 然否 cFixedRail cNotFixed) cNotFixed) 证 {
+  立;
+  入 x hx;
+  拆 hx 曰 ⟨h1, h2⟩;
+  确 bool_true_ne_false (eq_trans (eq_symm h1) h2);
+  立;
+  确 @refine_narrower_left 然否 cFixedRail cNotFixed;
+  确 @refine_narrower_right 然否 cFixedRail cNotFixed;
+};
+
+定 clauseGraspFixed (p : Prod 然否 然否) : 命 曰 Prod.fst p = 然。
+定 clauseMotionSafe (p : Prod 然否 然否) : 命 曰 Prod.snd p = 然。
+定 obsFirstChan (p : Prod 然否 然否) : 然否 曰 Prod.fst p。
+定 obsSecondChan (p : Prod 然否 然否) : 然否 曰 Prod.snd p。
+定 obsJoinChan (p : Prod 然否 然否) : Prod 然否 然否 曰 @Prod.mk 然否 然否 (obsFirstChan p) (obsSecondChan p)。
+
+律 composition_requires_scope_join :
+    ExactSummary (函 (_ : Unit) => clauseGraspFixed) obsFirstChan ∧
+    (ExactSummary (函 (_ : Unit) => clauseMotionSafe) obsSecondChan ∧
+     (obsFirstChan (@Prod.mk 然否 然否 然 然) = obsFirstChan (@Prod.mk 然否 然否 然 否) ∧
+      (@sitRefine (Prod 然否 然否) clauseGraspFixed clauseMotionSafe (@Prod.mk 然否 然否 然 然) ∧
+       (不 (@sitRefine (Prod 然否 然否) clauseGraspFixed clauseMotionSafe (@Prod.mk 然否 然否 然 否)) ∧
+        ((凡 (cert : Prod 然否 然否 则 命),
+          Closed (函 (x y : Prod 然否 然否) => obsFirstChan x = obsFirstChan y) cert 则
+          不 ((凡 (x : Prod 然否 然否), @sitRefine (Prod 然否 然否) clauseGraspFixed clauseMotionSafe x 则 cert x) ∧
+              (凡 (x : Prod 然否 然否), cert x 则 @sitRefine (Prod 然否 然否) clauseGraspFixed clauseMotionSafe x))) ∧
+         ExactSummary (函 (_ : Unit) => @sitRefine (Prod 然否 然否) clauseGraspFixed clauseMotionSafe) obsJoinChan))))) 证 {
+  立;
+  确 exactSummary_of_fibers (函 (_ : Unit) => clauseGraspFixed) obsFirstChan
+    (函 x y hEq _ => ⟨(函 hx => eq_trans (eq_symm hEq) hx), (函 hy => eq_trans hEq hy)⟩);
+  立;
+  确 exactSummary_of_fibers (函 (_ : Unit) => clauseMotionSafe) obsSecondChan
+    (函 x y hEq _ => ⟨(函 hx => eq_trans (eq_symm hEq) hx), (函 hy => eq_trans hEq hy)⟩);
+  立;
+  自反;
+  立;
+  确 ⟨自同 然, 自同 然⟩;
+  立;
+  入 hf;
+  确 bool_false_ne_true (sndP hf);
+  立;
+  入 cert hClosed;
+  确 agree_refutes_closed_cert
+    (函 (x y : Prod 然否 然否) => obsFirstChan x = obsFirstChan y)
+    (@sitRefine (Prod 然否 然否) clauseGraspFixed clauseMotionSafe)
+    (@Prod.mk 然否 然否 然 然) (@Prod.mk 然否 然否 然 否) (自同 然) ⟨自同 然, 自同 然⟩
+    (函 hf => bool_false_ne_true (sndP hf)) cert hClosed;
+  确 sndP (refine_preserves_shared_contextEq obsJoinChan clauseGraspFixed clauseMotionSafe
+    (函 x y hEq =>
+      ⟨(函 hx => eq_trans (eq_symm (eq_congr obsFirstChan hEq)) hx),
+       (函 hy => eq_trans (eq_congr obsFirstChan hEq) hy)⟩)
+    (函 x y hEq =>
+      ⟨(函 hx => eq_trans (eq_symm (eq_congr obsSecondChan hEq)) hx),
+       (函 hy => eq_trans (eq_congr obsSecondChan hEq) hy)⟩));
+};
+
+// ============================================================================
+// 2. 三分完备性 (TriPartitionNecessity: 定/略/缺, SoundState, 抓则稳)
+// ============================================================================
+型 TriState : 型 曰 preserved、safelyOmitted、needsGuidance。
+
+定 FiberConstInScope {S : Type u} {O : Type v} (obs : S 则 O) (P : S 则 命) : 命 曰
+  凡 (x y : S), obs x = obs y 则 (P x ↔ P y)。
+
+定 FiberSplitInScope {S : Type u} {O : Type v} (obs : S 则 O) (P : S 则 命) : 命 曰
+  Exists (函 (x : S) => Exists (函 (y : S) => obs x = obs y ∧ (P x ∧ 不 (P y))))。
+
+定 SoundState {S : Type u} {O : Type v} (obs : S 则 O) (P : S 则 命) (st : TriState) : 命 曰
+  TriState.rec (函 (_ : TriState) => 命) 固 (FiberConstInScope obs P) 固 st。
+
+律 tri_preserved_ne_safelyOmitted (h : TriState.preserved = TriState.safelyOmitted) : 悖 证 {
+  确 eq_subst (TriState.rec (函 (_ : TriState) => 命) 固 悖 固) h 固然;
+};
+
+律 tri_preserved_ne_needsGuidance (h : TriState.preserved = TriState.needsGuidance) : 悖 证 {
+  确 eq_subst (TriState.rec (函 (_ : TriState) => 命) 固 固 悖) h 固然;
+};
+
+定 tri_safelyOmitted_ne_needsGuidance (h : TriState.safelyOmitted = TriState.needsGuidance) : 悖 曰
+  @eq_subst TriState (TriState.rec (函 (_ : TriState) => 命) 固 固 悖) TriState.safelyOmitted TriState.needsGuidance h 固然。
+
+律 fiberSplit_refutes_sound_safelyOmitted {S : Type u} {O : Type v}
+    (obs : S 则 O) (P : S 则 命) (hSplit : FiberSplitInScope obs P) :
+    不 (SoundState obs P TriState.safelyOmitted) 证 {
+  入 hConst;
+  拆 hSplit 曰 ⟨x, y, hObs, hPx, hNP⟩;
+  确 hNP (fstP (hConst x y hObs) hPx);
+};
+
+律 sound_non_preserved_must_be_guidance {S : Type u} {O : Type v}
+    (obs : S 则 O) (P : S 则 命) (st : TriState)
+    (hSplit : FiberSplitInScope obs P)
+    (hNotPreserved : 不 (st = TriState.preserved))
+    (hSound : SoundState obs P st) :
+    st = TriState.needsGuidance 证 {
+  确 TriState.rec
+    (函 (s : TriState) => 不 (s = TriState.preserved) 则 SoundState obs P s 则 s = TriState.needsGuidance)
+    (函 hnp _ => exfalso_thm (hnp (自同 TriState.preserved)))
+    (函 _ hs => exfalso_thm (fiberSplit_refutes_sound_safelyOmitted obs P hSplit hs))
+    (函 _ _ => 自同 TriState.needsGuidance)
+    st hNotPreserved hSound;
+};
+
+型 BinaryChoice : 型 曰 keep、drop。
+
+构 CollapseMap : 型 曰 map : TriState 则 BinaryChoice。
+
+定 trackedDimCount (xs : List TriState) : 数 曰
+  List.rec TriState (函 (_ : List TriState) => 数) 零
+    (函 (st : TriState) (_ : List TriState) (ih : 数) =>
+      TriState.rec (函 (_ : TriState) => 数) (继 ih) ih (继 ih) st) xs。
+
+律 safe_omission_reduces_trackedDimCount (rest : List TriState) :
+    fbrLt (trackedDimCount (List.cons TriState TriState.safelyOmitted rest))
+          (trackedDimCount (List.cons TriState TriState.preserved rest)) 证 {
+  确 Le.refl (继 (trackedDimCount rest));
+};
+
+律 safe_omission_sound_and_compresses {S : Type u} {O : Type v}
+    (obs : S 则 O) (P : S 则 命) (hConst : FiberConstInScope obs P) :
+    ExactSummary (函 (_ : Unit) => P) obs ∧
+    (SoundState obs P TriState.safelyOmitted ∧
+     (凡 (rest : List TriState),
+       fbrLt (trackedDimCount (List.cons TriState TriState.safelyOmitted rest))
+             (trackedDimCount (List.cons TriState TriState.preserved rest)))) 证 {
+  立;
+  确 exactSummary_of_fibers (函 (_ : Unit) => P) obs (函 x y hEq _ => hConst x y hEq);
+  立;
+  确 hConst;
+  确 safe_omission_reduces_trackedDimCount;
+};
+
+律 binary_collapse_loses_soundness_compression_or_certainty (f : CollapseMap) :
+    Exists (函 (s1 : TriState) => Exists (函 (s2 : TriState) =>
+      不 (s1 = s2) ∧ CollapseMap.map f s1 = CollapseMap.map f s2)) ∧
+    (CollapseMap.map f TriState.preserved = BinaryChoice.drop ∨
+     (CollapseMap.map f TriState.needsGuidance = BinaryChoice.drop ∨
+      (CollapseMap.map f TriState.safelyOmitted = BinaryChoice.keep ∨
+       CollapseMap.map f TriState.preserved = CollapseMap.map f TriState.needsGuidance))) 证 {
+  确 BinaryChoice.rec
+    (函 (vp : BinaryChoice) => CollapseMap.map f TriState.preserved = vp 则
+      Exists (函 (s1 : TriState) => Exists (函 (s2 : TriState) => 不 (s1 = s2) ∧ CollapseMap.map f s1 = CollapseMap.map f s2)) ∧
+      (CollapseMap.map f TriState.preserved = BinaryChoice.drop ∨
+       (CollapseMap.map f TriState.needsGuidance = BinaryChoice.drop ∨
+        (CollapseMap.map f TriState.safelyOmitted = BinaryChoice.keep ∨
+         CollapseMap.map f TriState.preserved = CollapseMap.map f TriState.needsGuidance))))
+    (函 hp => BinaryChoice.rec
+      (函 (vs : BinaryChoice) => CollapseMap.map f TriState.safelyOmitted = vs 则
+        Exists (函 (s1 : TriState) => Exists (函 (s2 : TriState) => 不 (s1 = s2) ∧ CollapseMap.map f s1 = CollapseMap.map f s2)) ∧
+        (CollapseMap.map f TriState.preserved = BinaryChoice.drop ∨
+         (CollapseMap.map f TriState.needsGuidance = BinaryChoice.drop ∨
+          (CollapseMap.map f TriState.safelyOmitted = BinaryChoice.keep ∨
+           CollapseMap.map f TriState.preserved = CollapseMap.map f TriState.needsGuidance))))
+      (函 hs => ⟨⟨TriState.preserved, TriState.safelyOmitted, tri_preserved_ne_safelyOmitted, eq_trans hp (eq_symm hs)⟩,
+        右择 (右择 (左择 hs))⟩)
+      (函 hs => BinaryChoice.rec
+        (函 (vn : BinaryChoice) => CollapseMap.map f TriState.needsGuidance = vn 则
+          Exists (函 (s1 : TriState) => Exists (函 (s2 : TriState) => 不 (s1 = s2) ∧ CollapseMap.map f s1 = CollapseMap.map f s2)) ∧
+          (CollapseMap.map f TriState.preserved = BinaryChoice.drop ∨
+           (CollapseMap.map f TriState.needsGuidance = BinaryChoice.drop ∨
+            (CollapseMap.map f TriState.safelyOmitted = BinaryChoice.keep ∨
+             CollapseMap.map f TriState.preserved = CollapseMap.map f TriState.needsGuidance))))
+        (函 hn => ⟨⟨TriState.preserved, TriState.needsGuidance, tri_preserved_ne_needsGuidance, eq_trans hp (eq_symm hn)⟩,
+          右择 (右择 (右择 (eq_trans hp (eq_symm hn))))⟩)
+        (函 hn => ⟨⟨TriState.safelyOmitted, TriState.needsGuidance, tri_safelyOmitted_ne_needsGuidance, eq_trans hs (eq_symm hn)⟩,
+          右择 (左择 hn)⟩)
+        (CollapseMap.map f TriState.needsGuidance) (自同 (CollapseMap.map f TriState.needsGuidance)))
+      (CollapseMap.map f TriState.safelyOmitted) (自同 (CollapseMap.map f TriState.safelyOmitted)))
+    (函 hp => BinaryChoice.rec
+      (函 (vs : BinaryChoice) => CollapseMap.map f TriState.safelyOmitted = vs 则
+        Exists (函 (s1 : TriState) => Exists (函 (s2 : TriState) => 不 (s1 = s2) ∧ CollapseMap.map f s1 = CollapseMap.map f s2)) ∧
+        (CollapseMap.map f TriState.preserved = BinaryChoice.drop ∨
+         (CollapseMap.map f TriState.needsGuidance = BinaryChoice.drop ∨
+          (CollapseMap.map f TriState.safelyOmitted = BinaryChoice.keep ∨
+           CollapseMap.map f TriState.preserved = CollapseMap.map f TriState.needsGuidance))))
+      (函 hs => BinaryChoice.rec
+        (函 (vn : BinaryChoice) => CollapseMap.map f TriState.needsGuidance = vn 则
+          Exists (函 (s1 : TriState) => Exists (函 (s2 : TriState) => 不 (s1 = s2) ∧ CollapseMap.map f s1 = CollapseMap.map f s2)) ∧
+          (CollapseMap.map f TriState.preserved = BinaryChoice.drop ∨
+           (CollapseMap.map f TriState.needsGuidance = BinaryChoice.drop ∨
+            (CollapseMap.map f TriState.safelyOmitted = BinaryChoice.keep ∨
+             CollapseMap.map f TriState.preserved = CollapseMap.map f TriState.needsGuidance))))
+        (函 hn => ⟨⟨TriState.safelyOmitted, TriState.needsGuidance, tri_safelyOmitted_ne_needsGuidance, eq_trans hs (eq_symm hn)⟩,
+          左择 hp⟩)
+        (函 hn => ⟨⟨TriState.preserved, TriState.needsGuidance, tri_preserved_ne_needsGuidance, eq_trans hp (eq_symm hn)⟩,
+          左择 hp⟩)
+        (CollapseMap.map f TriState.needsGuidance) (自同 (CollapseMap.map f TriState.needsGuidance)))
+      (函 hs => ⟨⟨TriState.preserved, TriState.safelyOmitted, tri_preserved_ne_safelyOmitted, eq_trans hp (eq_symm hs)⟩,
+        左择 hp⟩)
+      (CollapseMap.map f TriState.safelyOmitted) (自同 (CollapseMap.map f TriState.safelyOmitted)))
+    (CollapseMap.map f TriState.preserved) (自同 (CollapseMap.map f TriState.preserved));
+};
+
+型 ZhuaScene : 型 曰
+  fixedRailReversible、fixedRailLocked、liveBirdReversible、liveBirdIrreversible。
+
+定 zhuaBareSurface (_ : ZhuaScene) : Unit 曰 Unit.unit。
+
+定 zhuaStable (z : ZhuaScene) : 命 曰
+  ZhuaScene.rec (函 (_ : ZhuaScene) => 命) 固 固 悖 悖 z。
+
+定 zhuaBareTerm : B0Term 曰
+  B0Term.bind Basis34.bFan RoleSlot.agent (B0Term.prim Basis34.bShi 零) (B0Term.prim Basis34.bDing 零)。
+
+定 zhuaSlottedTerm : B0Term 曰
+  B0Term.bind Basis34.bFan RoleSlot.agent
+    (B0Term.bind Basis34.bZhi RoleSlot.target (B0Term.prim Basis34.bShi 零) (B0Term.prim Basis34.bTi 零))
+    (B0Term.prim Basis34.bDing 零)。
+
+律 underspecified_known_glyphs_require_guidance :
+    SpanB0 zhuaBareTerm ∧
+    (SpanB0 zhuaSlottedTerm ∧
+     (b0WithoutPrim Basis34.bTi zhuaBareTerm = 然 ∧
+      (FiberSplitInScope zhuaBareSurface zhuaStable ∧
+       ((凡 (clf : ZhuaScene 则 命),
+         Closed (函 (x y : ZhuaScene) => zhuaBareSurface x = zhuaBareSurface y) clf 则
+         不 ((凡 (x : ZhuaScene), zhuaStable x 则 clf x) ∧
+             (凡 (x : ZhuaScene), clf x 则 zhuaStable x))) ∧
+        (不 (SoundState zhuaBareSurface zhuaStable TriState.safelyOmitted) ∧
+         (凡 (st : TriState), 不 (st = TriState.preserved) 则
+           SoundState zhuaBareSurface zhuaStable st 则 st = TriState.needsGuidance)))))) 证 {
+  得 hSplit : FiberSplitInScope zhuaBareSurface zhuaStable :=
+    ⟨ZhuaScene.fixedRailReversible, ZhuaScene.liveBirdIrreversible, 自同 Unit.unit, 固然, 函 h => h⟩;
+  立;
+  自反;
+  立;
+  自反;
+  立;
+  自反;
+  立;
+  确 hSplit;
+  立;
+  入 clf hClosed;
+  确 agree_refutes_closed_cert
+    (函 (x y : ZhuaScene) => zhuaBareSurface x = zhuaBareSurface y)
+    zhuaStable ZhuaScene.fixedRailReversible ZhuaScene.liveBirdIrreversible
+    (自同 Unit.unit) 固然 (函 h => h) clf hClosed;
+  立;
+  确 fiberSplit_refutes_sound_safelyOmitted zhuaBareSurface zhuaStable hSplit;
+  入 st hNP hSound;
+  确 sound_non_preserved_must_be_guidance zhuaBareSurface zhuaStable st hSplit hNP hSound;
+};
+
+// ============================================================================
+// 3. 境移失效与单调消解 (SituationShiftInvalidation: ScopeGuard, TriOrder, 探 + FW1)
+// ============================================================================
+型 ScopeGuard (S : Type u) (O : Type v) : Type (max u v) 曰
+  mk (cond : S 则 命) (baseObs : S 则 O) (state : TriState)
+     (baseConst : state = TriState.safelyOmitted 则 (凡 (x y : S), baseObs x = baseObs y 则 (cond x ↔ cond y))) :
+     ScopeGuard S O。
+
+定 guardCond {S : Type u} {O : Type v} (g : ScopeGuard S O) : S 则 命 曰
+  ScopeGuard.rec S O (函 (_ : ScopeGuard S O) => S 则 命)
+    (函 (c : S 则 命) (b : S 则 O) (s : TriState) (_ : s = TriState.safelyOmitted 则 (凡 (x y : S), b x = b y 则 (c x ↔ c y))) => c) g。
+
+定 guardObs {S : Type u} {O : Type v} (g : ScopeGuard S O) : S 则 O 曰
+  ScopeGuard.rec S O (函 (_ : ScopeGuard S O) => S 则 O)
+    (函 (c : S 则 命) (b : S 则 O) (s : TriState) (_ : s = TriState.safelyOmitted 则 (凡 (x y : S), b x = b y 则 (c x ↔ c y))) => b) g。
+
+定 guardState {S : Type u} {O : Type v} (g : ScopeGuard S O) : TriState 曰
+  ScopeGuard.rec S O (函 (_ : ScopeGuard S O) => TriState)
+    (函 (c : S 则 命) (b : S 则 O) (s : TriState) (_ : s = TriState.safelyOmitted 则 (凡 (x y : S), b x = b y 则 (c x ↔ c y))) => s) g。
+
+型 ShiftTarget (S : Type u) (O2 : Type v) (cond : S 则 命) : Type (max u v) 曰
+  mk (obs2 : S 则 O2)
+     (invariance : Option (PLift (凡 (x y : S), obs2 x = obs2 y 则 (cond x ↔ cond y)))) :
+     ShiftTarget S O2 cond。
+
+定 targetObs {S : Type u} {O2 : Type v} {cond : S 则 命} (t : ShiftTarget S O2 cond) : S 则 O2 曰
+  ShiftTarget.rec S O2 cond (函 (_ : ShiftTarget S O2 cond) => S 则 O2)
+    (函 (o : S 则 O2) (_ : Option (PLift (凡 (x y : S), o x = o y 则 (cond x ↔ cond y)))) => o) t。
+
+定 targetInvIsNone {S : Type u} {O2 : Type v} {cond : S 则 命} (t : ShiftTarget S O2 cond) : 命 曰
+  ShiftTarget.rec S O2 cond (函 (_ : ShiftTarget S O2 cond) => 命)
+    (函 (o : S 则 O2) (inv : Option (PLift (凡 (x y : S), o x = o y 则 (cond x ↔ cond y)))) =>
+      Option.rec (PLift (凡 (x y : S), o x = o y 则 (cond x ↔ cond y)))
+        (函 (_ : Option (PLift (凡 (x y : S), o x = o y 则 (cond x ↔ cond y)))) => 命)
+        固 (函 (_ : PLift (凡 (x y : S), o x = o y 则 (cond x ↔ cond y))) => 悖) inv) t。
+
+定 revalidateOnShift {S : Type u} {O : Type v} {O2 : Type v}
+    (g : ScopeGuard S O) (target : ShiftTarget S O2 (guardCond g)) : TriState 曰
+  TriState.rec (函 (_ : TriState) => TriState)
+    TriState.preserved
+    (ShiftTarget.rec S O2 (guardCond g) (函 (_ : ShiftTarget S O2 (guardCond g)) => TriState)
+      (函 (o : S 则 O2) (inv : Option (PLift (凡 (x y : S), o x = o y 则 (guardCond g x ↔ guardCond g y)))) =>
+        Option.rec (PLift (凡 (x y : S), o x = o y 则 (guardCond g x ↔ guardCond g y)))
+          (函 (_ : Option (PLift (凡 (x y : S), o x = o y 则 (guardCond g x ↔ guardCond g y)))) => TriState)
+          TriState.needsGuidance
+          (函 (_ : PLift (凡 (x y : S), o x = o y 则 (guardCond g x ↔ guardCond g y))) => TriState.safelyOmitted)
+          inv)
+      target)
+    TriState.needsGuidance
+    (guardState g)。
+
+定 zhuaHabitatObs (z : ZhuaScene) : 然否 曰
+  ZhuaScene.rec (函 (_ : ZhuaScene) => 然否) 然 然 否 否 z。
+
+定 zhuaReversibilityObs (z : ZhuaScene) : 然否 曰
+  ZhuaScene.rec (函 (_ : ZhuaScene) => 然否) 然 否 然 否 z。
+
+律 zhuaToObs (z : ZhuaScene) : zhuaStable z 则 zhuaHabitatObs z = 然 证
+  确 (ZhuaScene.rec (函 (w : ZhuaScene) => zhuaStable w 则 zhuaHabitatObs w = 然)
+    (函 (_ : 固) => 自同 然) (函 (_ : 固) => 自同 然)
+    (函 (h : 悖) => 悖之归 (函 (_ : 悖) => 否 = 然) h)
+    (函 (h : 悖) => 悖之归 (函 (_ : 悖) => 否 = 然) h) z)。
+
+律 zhuaOfObs (z : ZhuaScene) : zhuaHabitatObs z = 然 则 zhuaStable z 证
+  确 (ZhuaScene.rec (函 (w : ZhuaScene) => zhuaHabitatObs w = 然 则 zhuaStable w)
+    (函 (_ : 然 = 然) => 固然) (函 (_ : 然 = 然) => 固然)
+    (函 (h : 否 = 然) => 悖之归 (函 (_ : 悖) => 悖) (bool_false_ne_true h))
+    (函 (h : 否 = 然) => 悖之归 (函 (_ : 悖) => 悖) (bool_false_ne_true h)) z)。
+
+律 zhuaHabitatObs_const : FiberConstInScope zhuaHabitatObs zhuaStable 证
+  确 (函 (x y : ZhuaScene) (hObs : zhuaHabitatObs x = zhuaHabitatObs y) =>
+    DAnd.conj
+      (函 (hx : zhuaStable x) => zhuaOfObs y (@eq_trans 然否 (zhuaHabitatObs y) (zhuaHabitatObs x) 然
+        (@eq_symm 然否 (zhuaHabitatObs x) (zhuaHabitatObs y) hObs) (zhuaToObs x hx)))
+      (函 (hy : zhuaStable y) => zhuaOfObs x (@eq_trans 然否 (zhuaHabitatObs x) (zhuaHabitatObs y) 然
+        hObs (zhuaToObs y hy))))。
+
+律 situation_shift_none_revalidates {S : Type u} {O O2 : Type v}
+    (g : ScopeGuard S O) (target : ShiftTarget S O2 (guardCond g))
+    (hOmit : guardState g = TriState.safelyOmitted)
+    (hNone : targetInvIsNone target) :
+    revalidateOnShift g target = TriState.needsGuidance 证 {
+  确 ShiftTarget.rec S O2 (guardCond g)
+    (函 (t : ShiftTarget S O2 (guardCond g)) => targetInvIsNone t 则 revalidateOnShift g t = TriState.needsGuidance)
+    (函 o inv => Option.rec (PLift (FiberConstInScope o (guardCond g)))
+      (函 (iv : Option (PLift (FiberConstInScope o (guardCond g)))) =>
+        targetInvIsNone (ShiftTarget.mk S O2 (guardCond g) o iv) 则
+        revalidateOnShift g (ShiftTarget.mk S O2 (guardCond g) o iv) = TriState.needsGuidance)
+      (函 _ => eq_subst (函 (s : TriState) =>
+        TriState.rec (函 (_ : TriState) => TriState) TriState.preserved TriState.needsGuidance TriState.needsGuidance s = TriState.needsGuidance)
+        (eq_symm hOmit) (自同 TriState.needsGuidance))
+      (函 _ hf => exfalso_thm hf)
+      inv)
+    target hNone;
+};
+
+律 situation_shift_elevates_omitted_to_guidance :
+    (凡 {S : Type u} {O O2 : Type v} (g : ScopeGuard S O) (target : ShiftTarget S O2 (guardCond g)),
+      guardState g = TriState.safelyOmitted 则 targetInvIsNone target 则
+      revalidateOnShift g target = TriState.needsGuidance) ∧
+    ((凡 {S : Type u} {O O2 : Type v} (g : ScopeGuard S O) (target : ShiftTarget S O2 (guardCond g)),
+      guardState g = TriState.safelyOmitted 则 FiberSplitInScope (targetObs target) (guardCond g) 则
+      revalidateOnShift g target = TriState.needsGuidance) ∧
+     (Exists (函 (g : ScopeGuard ZhuaScene 然否) => Exists (函 (target : ShiftTarget ZhuaScene 然否 (guardCond g)) =>
+       guardState g = TriState.safelyOmitted ∧
+       (FiberSplitInScope (targetObs target) (guardCond g) ∧
+        revalidateOnShift g target = TriState.needsGuidance))) ∧
+      Exists (函 (gBare : ScopeGuard ZhuaScene Unit) =>
+       guardState gBare = TriState.needsGuidance ∧
+       FiberSplitInScope (guardObs gBare) (guardCond gBare)))) 证 {
+  立;
+  确 @situation_shift_none_revalidates;
+  立;
+  入 S O O2 g target hOmit hSplit;
+  确 @situation_shift_none_revalidates S O O2 g target hOmit
+    (ShiftTarget.rec S O2 (guardCond g)
+      (函 (t : ShiftTarget S O2 (guardCond g)) => FiberSplitInScope (targetObs t) (guardCond g) 则 targetInvIsNone t)
+      (函 o inv => Option.rec (PLift (FiberConstInScope o (guardCond g)))
+        (函 (iv : Option (PLift (FiberConstInScope o (guardCond g)))) =>
+          FiberSplitInScope o (guardCond g) 则 targetInvIsNone (ShiftTarget.mk S O2 (guardCond g) o iv))
+        (函 _ => 固然)
+        (函 w hs => ex_elim hs (函 x hx => ex_elim hx (函 y hy =>
+          PLift.rec (FiberConstInScope o (guardCond g))
+            (函 _ => 悖)
+            (函 hc => sndP (sndP hy) (fstP (hc x y (fstP hy)) (fstP (sndP hy)))) w)))
+        inv)
+      target hSplit);
+  立;
+  确 (
+    令 zhg : ScopeGuard ZhuaScene 然否 :=
+      ScopeGuard.mk ZhuaScene 然否 zhuaStable zhuaHabitatObs TriState.safelyOmitted (函 _ => zhuaHabitatObs_const);
+    ⟨zhg,
+     ShiftTarget.mk ZhuaScene 然否 (guardCond zhg) zhuaReversibilityObs (Option.none (PLift (FiberConstInScope zhuaReversibilityObs (guardCond zhg)))),
+     自同 TriState.safelyOmitted,
+     ⟨ZhuaScene.fixedRailReversible, ZhuaScene.liveBirdReversible, 自同 然, 固然, 函 h => h⟩,
+     自同 TriState.needsGuidance⟩);
+  确 (
+    令 zbg : ScopeGuard ZhuaScene Unit :=
+      ScopeGuard.mk ZhuaScene Unit zhuaStable zhuaBareSurface TriState.needsGuidance
+        (函 (h : TriState.needsGuidance = TriState.safelyOmitted) =>
+          悖之归 (函 (_ : 悖) => FiberConstInScope zhuaBareSurface zhuaStable)
+            (tri_safelyOmitted_ne_needsGuidance (@eq_symm TriState TriState.needsGuidance TriState.safelyOmitted h)));
+    ⟨zbg, 自同 TriState.needsGuidance,
+     ⟨ZhuaScene.fixedRailReversible, ZhuaScene.liveBirdIrreversible, 自同 Unit.unit, 固然, 函 h => h⟩⟩);
+};
+
+定 TriOrder (before after : TriState) : 命 曰
+  TriState.rec (函 (_ : TriState) => 命)
+    (after = TriState.preserved)
+    (after = TriState.safelyOmitted)
+    固
+    before。
+
+律 triOrder_refl (s : TriState) : TriOrder s s 证 {
+  确 TriState.rec (函 (x : TriState) => TriOrder x x)
+    (自同 TriState.preserved) (自同 TriState.safelyOmitted) 固然 s;
+};
+
+律 triOrder_trans {a b c : TriState} (h1 : TriOrder a b) (h2 : TriOrder b c) : TriOrder a c 证 {
+  确 TriState.rec (函 (x : TriState) => TriOrder x b 则 TriOrder b c 则 TriOrder x c)
+    (函 p1 p2 => eq_subst (函 z => TriOrder z c) p1 p2)
+    (函 p1 p2 => eq_subst (函 z => TriOrder z c) p1 p2)
+    (函 _ _ => 固然) a h1 h2;
+};
+
+律 triOrder_antisymm {a b : TriState} (h1 : TriOrder a b) (h2 : TriOrder b a) : a = b 证 {
+  确 TriState.rec (函 (x : TriState) => TriOrder x b 则 TriOrder b x 则 x = b)
+    (函 p1 _ => eq_symm p1)
+    (函 p1 _ => eq_symm p1)
+    (函 _ p2 => TriState.rec (函 (y : TriState) => TriOrder y TriState.needsGuidance 则 TriState.needsGuidance = y)
+      (函 q => exfalso_thm (tri_preserved_ne_needsGuidance (eq_symm q)))
+      (函 q => exfalso_thm (tri_safelyOmitted_ne_needsGuidance (eq_symm q)))
+      (函 _ => 自同 TriState.needsGuidance) b p2)
+    a h1 h2;
+};
+
+型 GuidanceOutcome : 型 曰 resolvePreserved、resolveOmitted、stillUnresolved。
+
+定 applyProbe (st : TriState) (out : GuidanceOutcome) : TriState 曰
+  TriState.rec (函 (_ : TriState) => TriState)
+    TriState.preserved
+    TriState.safelyOmitted
+    (GuidanceOutcome.rec (函 (_ : GuidanceOutcome) => TriState)
+      TriState.preserved TriState.safelyOmitted TriState.needsGuidance out)
+    st。
+
+定 triIsResolved (st : TriState) : 然否 曰
+  TriState.rec (函 (_ : TriState) => 然否) 然 然 否 st。
+
+型 MonitorVerdict : 型 曰 undecided、refuted。
+
+型 CertTag : 型 曰 neverCertifiedByFiniteLogs、otherTag。
+
+定 overallCertificationTag : CertTag 曰 CertTag.neverCertifiedByFiniteLogs。
+
+定 probePrefixTrace (T t : 数) : TriState 曰
+  然否之归 (函 (_ : 然否) => TriState)
+    (applyProbe TriState.needsGuidance GuidanceOutcome.stillUnresolved)
+    (applyProbe TriState.needsGuidance GuidanceOutcome.resolvePreserved)
+    (natBle t T)。
+
+定 alwaysPreservedProbeTrace (_ : 数) : TriState 曰
+  applyProbe TriState.needsGuidance GuidanceOutcome.resolvePreserved。
+
+定 AlwaysPreservedTrace (tr : 数 则 TriState) : 命 曰
+  凡 (t : 数), tr t = TriState.preserved。
+
+律 natBle_le_true {a b : 数} (h : Le a b) : natBle a b = 然 证 {
+  确 Le.rec a (函 (z : 数) (_ : Le a z) => natBle a z = 然)
+    (数之归 (函 (n : 数) => natBle n n = 然) (自同 然) (函 _ ih => ih) a)
+    (函 z _ ih =>
+      数之归 (函 (x : 数) => ∀ y : 数, natBle x y = 然 则 natBle x (继 y) = 然)
+        (函 _ _ => 自同 然)
+        (函 x ihx y => 数之归 (函 (w : 数) => natBle (继 x) w = 然 则 natBle (继 x) (继 w) = 然)
+          (函 hf => exfalso_thm (bool_false_ne_true hf))
+          (函 w _ hxy => ihx w hxy) y)
+        a z ih)
+    b h;
+};
+
+律 natBle_succ_self_false (n : 数) : natBle (继 n) n = 否 证 {
+  确 数之归 (函 (k : 数) => natBle (继 k) k = 否) (自同 否) (函 _ ih => ih) n;
+};
+
+律 windowEq_probePrefixTrace (T : 数) : WindowEq T alwaysPreservedProbeTrace (probePrefixTrace T) 证 {
+  入 t ht;
+  确 eq_subst (函 (b : 然否) =>
+    TriState.preserved = 然否之归 (函 (_ : 然否) => TriState) TriState.needsGuidance TriState.preserved b)
+    (eq_symm (natBle_le_true ht)) (自同 TriState.preserved);
+};
+
+律 monotone_guidance_resolution_respects_fw1 :
+    (凡 (st : TriState) (out : GuidanceOutcome), TriOrder st (applyProbe st out)) ∧
+    ((凡 (st : TriState) (out : GuidanceOutcome), triIsResolved st = 然 则 applyProbe st out = st) ∧
+     (applyProbe TriState.needsGuidance GuidanceOutcome.resolvePreserved = TriState.preserved ∧
+      (applyProbe TriState.needsGuidance GuidanceOutcome.resolveOmitted = TriState.safelyOmitted ∧
+       ((凡 (T : 数) (M : (数 则 TriState) 则 命),
+         WindowClosed T M 则 不 (凡 (tr : 数 则 TriState), M tr ↔ AlwaysPreservedTrace tr)) ∧
+        ((凡 (T : 数) (refute : (数 则 TriState) 则 MonitorVerdict),
+          (凡 (tr1 tr2 : 数 则 TriState), WindowEq T tr1 tr2 则 refute tr1 = refute tr2) 则
+          (凡 (tr : 数 则 TriState), AlwaysPreservedTrace tr 则 refute tr = MonitorVerdict.undecided) 则
+          refute (probePrefixTrace T) = MonitorVerdict.undecided) ∧
+         overallCertificationTag = CertTag.neverCertifiedByFiniteLogs))))) 证 {
+  立;
+  入 st out;
+  确 TriState.rec (函 (s : TriState) => TriOrder s (applyProbe s out))
+    (自同 TriState.preserved) (自同 TriState.safelyOmitted) 固然 st;
+  立;
+  入 st out hRes;
+  确 TriState.rec (函 (s : TriState) => triIsResolved s = 然 则 applyProbe s out = s)
+    (函 _ => 自同 TriState.preserved)
+    (函 _ => 自同 TriState.safelyOmitted)
+    (函 hf => exfalso_thm (bool_false_ne_true hf)) st hRes;
+  立;
+  自反;
+  立;
+  自反;
+  立;
+  入 T M hClosed;
+  确 firewall1_finite_prefix_cannot_certify_eternal T M AlwaysPreservedTrace hClosed
+    (windowEq_probePrefixTrace T) (函 _ => 自同 TriState.preserved)
+    (函 hAll =>
+      tri_preserved_ne_needsGuidance
+        (eq_trans (eq_symm (hAll (继 T)))
+          (eq_subst (函 (b : 然否) =>
+            然否之归 (函 (_ : 然否) => TriState) TriState.needsGuidance TriState.preserved b = TriState.needsGuidance)
+            (eq_symm (natBle_succ_self_false T)) (自同 TriState.needsGuidance))));
+  立;
+  入 T refute hWinClosed hSound;
+  确 eq_trans (eq_symm (hWinClosed alwaysPreservedProbeTrace (probePrefixTrace T) (windowEq_probePrefixTrace T)))
+    (hSound alwaysPreservedProbeTrace (函 _ => 自同 TriState.preserved));
+  自反;
+};
+
+// ============================================================================
+// 4. 原子路由与律义之界 (AtomicRoutingSoundness & 独 ⊭)
+// ============================================================================
+型 LexRouting : 型 曰
+  compositional : LexRouting、
+  atomicIdiom (calibrated : 然否) : LexRouting、
+  openLocus : LexRouting。
+
+型 TokenClass : 型 曰
+  mappedBasis : TokenClass、
+  mappedDerived : TokenClass、
+  idiomDrift (calibrated : 然否) : TokenClass、
+  unmappedYet : TokenClass。
+
+定 routeToken (cls : TokenClass) : LexRouting 曰
+  TokenClass.rec (函 (_ : TokenClass) => LexRouting)
+    LexRouting.compositional
+    LexRouting.compositional
+    (函 (cal : 然否) => LexRouting.atomicIdiom cal)
+    LexRouting.openLocus
+    cls。
+
+定 routingToTriState (r : LexRouting) : TriState 曰
+  LexRouting.rec (函 (_ : LexRouting) => TriState)
+    TriState.preserved
+    (函 (cal : 然否) => 然否之归 (函 (_ : 然否) => TriState) TriState.needsGuidance TriState.preserved cal)
+    TriState.needsGuidance
+    r。
+
+型 SplitErr : 型 曰 eIdiomSplit、eOpenLocus。
+
+型 SplitResult : 型 曰
+  ok (left right : B0Term) : SplitResult、
+  err (code : SplitErr) : SplitResult。
+
+定 splitCompositeToken (cls : TokenClass) (left right : B0Term) : SplitResult 曰
+  TokenClass.rec (函 (_ : TokenClass) => SplitResult)
+    (SplitResult.ok left right)
+    (SplitResult.ok left right)
+    (函 (_ : 然否) => SplitResult.err SplitErr.eIdiomSplit)
+    (SplitResult.err SplitErr.eOpenLocus)
+    cls。
+
+定 ruGlyphClass : TokenClass 曰 TokenClass.unmappedYet。
+定 dongxiIdiomClass : TokenClass 曰 TokenClass.idiomDrift 否。
+定 mashangIdiomClass : TokenClass 曰 TokenClass.idiomDrift 否。
+定 zuoyouIdiomClass : TokenClass 曰 TokenClass.idiomDrift 否。
+
+律 unmapped_yet_routes_strictly_to_open_locus (cls : TokenClass)
+    (hUnmapped : cls = TokenClass.unmappedYet) :
+    routeToken cls = LexRouting.openLocus ∧
+    (routingToTriState (routeToken cls) = TriState.needsGuidance ∧
+     (不 (routingToTriState (routeToken cls) = TriState.safelyOmitted) ∧
+      不 (routingToTriState (routeToken cls) = TriState.preserved))) 证 {
+  确 eq_subst (函 (c : TokenClass) =>
+    routeToken c = LexRouting.openLocus ∧
+    (routingToTriState (routeToken c) = TriState.needsGuidance ∧
+     (不 (routingToTriState (routeToken c) = TriState.safelyOmitted) ∧
+      不 (routingToTriState (routeToken c) = TriState.preserved))))
+    (eq_symm hUnmapped)
+    ⟨自同 LexRouting.openLocus, 自同 TriState.needsGuidance,
+     (函 h => tri_safelyOmitted_ne_needsGuidance (eq_symm h)),
+     (函 h => tri_preserved_ne_needsGuidance (eq_symm h))⟩;
+};
+
+律 idiom_drift_atomic_rejects_compositional_split (calibrated : 然否) (left right : B0Term) :
+    routeToken (TokenClass.idiomDrift calibrated) = LexRouting.atomicIdiom calibrated ∧
+    (routingToTriState (routeToken (TokenClass.idiomDrift calibrated)) =
+      然否之归 (函 (_ : 然否) => TriState) TriState.needsGuidance TriState.preserved calibrated ∧
+     splitCompositeToken (TokenClass.idiomDrift calibrated) left right = SplitResult.err SplitErr.eIdiomSplit) 证 {
+  确 然否之归 (函 (b : 然否) =>
+    routeToken (TokenClass.idiomDrift b) = LexRouting.atomicIdiom b ∧
+    (routingToTriState (routeToken (TokenClass.idiomDrift b)) =
+      然否之归 (函 (_ : 然否) => TriState) TriState.needsGuidance TriState.preserved b ∧
+     splitCompositeToken (TokenClass.idiomDrift b) left right = SplitResult.err SplitErr.eIdiomSplit))
+    ⟨自同 (LexRouting.atomicIdiom 否), 自同 TriState.needsGuidance, 自同 (SplitResult.err SplitErr.eIdiomSplit)⟩
+    ⟨自同 (LexRouting.atomicIdiom 然), 自同 TriState.preserved, 自同 (SplitResult.err SplitErr.eIdiomSplit)⟩
+    calibrated;
+};
+
+定 OpenLocusRoutingSpec (cls : TokenClass) : 命 曰
+  routeToken cls = LexRouting.openLocus ∧
+  routingToTriState (routeToken cls) = TriState.needsGuidance。
+
+定 AtomicIdiomRoutingSpec (cls : TokenClass) (left right : B0Term) : 命 曰
+  routeToken cls = LexRouting.atomicIdiom 否 ∧
+  (routingToTriState (routeToken cls) = TriState.needsGuidance ∧
+   splitCompositeToken cls left right = SplitResult.err SplitErr.eIdiomSplit)。
+
+律 exemplar_tokens_routing_spec (left right : B0Term) :
+    OpenLocusRoutingSpec ruGlyphClass ∧
+    (凡 (cls : TokenClass),
+      Mem TokenClass cls (List.cons TokenClass dongxiIdiomClass (List.cons TokenClass mashangIdiomClass (List.cons TokenClass zuoyouIdiomClass (List.nil TokenClass)))) 则
+      AtomicIdiomRoutingSpec cls left right) 证 {
+  立;
+  确 ⟨自同 LexRouting.openLocus, 自同 TriState.needsGuidance⟩;
+  入 cls hMem;
+  拆 mem_cons_cases hMem 曰 h0 | ht1;
+  · 确 eq_subst (函 (c : TokenClass) => AtomicIdiomRoutingSpec c left right) (eq_symm h0)
+      (idiom_drift_atomic_rejects_compositional_split 否 left right);
+  · 拆 mem_cons_cases ht1 曰 h1 | ht2;
+    · 确 eq_subst (函 (c : TokenClass) => AtomicIdiomRoutingSpec c left right) (eq_symm h1)
+        (idiom_drift_atomic_rejects_compositional_split 否 left right);
+    · 拆 mem_cons_cases ht2 曰 h2 | ht3;
+      · 确 eq_subst (函 (c : TokenClass) => AtomicIdiomRoutingSpec c left right) (eq_symm h2)
+          (idiom_drift_atomic_rejects_compositional_split 否 left right);
+      · 确 exfalso_thm (mem_nil_absurd ht3);
+};
+
+型 S3Stance : 型 曰 shengSheng、extractive、neutral。
+
+律 s3_extractive_ne_shengSheng (h : S3Stance.extractive = S3Stance.shengSheng) : 悖 证 {
+  确 eq_subst (S3Stance.rec (函 (_ : S3Stance) => 命) 悖 固 固) h 固然;
+};
+
+定 b0DynamicalLaw (d : Prod B0Term (SitSet ZhuaScene)) (_ : S3Stance) : 命 曰
+  b0IsCleanS1S2 d.fst = 然 ∧
+  (SpanB0 d.fst ∧ FiberConstInScope zhuaHabitatObs d.snd)。
+
+定 s3TargetOpenFuture (_ : Prod B0Term (SitSet ZhuaScene)) (v : S3Stance) : 命 曰
+  v = S3Stance.shengSheng。
+
+律 b0_dynamics_never_entails_s3_stance :
+    ParamIndep b0DynamicalLaw ∧
+    ((凡 (S : SitSet ZhuaScene) (v : S3Stance), 不 (b0DynamicalLaw (@Prod.mk B0Term (SitSet ZhuaScene) (B0Term.prim Basis34.bYuan 零) S) v)) ∧
+     不 (凡 (d : Prod B0Term (SitSet ZhuaScene)) (v : S3Stance), b0DynamicalLaw d v 则 s3TargetOpenFuture d v)) 证 {
+  得 hIndep : ParamIndep b0DynamicalLaw := 函 _ _ _ h => h;
+  立;
+  确 hIndep;
+  立;
+  入 S v hLaw;
+  确 bool_false_ne_true (fstP hLaw);
+  确 @paramIndep_cannot_entail_dep (Prod B0Term (SitSet ZhuaScene)) S3Stance b0DynamicalLaw hIndep s3TargetOpenFuture
+    (@Prod.mk B0Term (SitSet ZhuaScene) (B0Term.prim Basis34.bTi 零) zhuaStable) S3Stance.shengSheng
+    ⟨自同 然, spanB0_prim Basis34.bTi 零, zhuaHabitatObs_const⟩
+    S3Stance.extractive s3_extractive_ne_shengSheng;
+};
+
+// ============================================================================
+// 5. 文基自述总束 (Exports all 28 core theorems + FiniteBasisRefinement_all, < 16 MiB)
+// ============================================================================
+律 FiniteBasisRefinement_all {α : Type u} {O : Type v}
+    (obs : α 则 O) (S1 S2 : SitSet α) (P : α 则 命) (st : TriState)
+    (out : GuidanceOutcome) (p : Basis34) (tag : 数) :
+    SpanB0 (B0Term.prim p tag) ∧
+    (Narrower (sitRefine S1 S2) S1 ∧
+     ((FiberSplitInScope obs P 则 不 (SoundState obs P TriState.safelyOmitted)) ∧
+      (TriOrder st (applyProbe st out) ∧
+       ParamIndep b0DynamicalLaw))) 证 {
+  确 (
+    令 _0 := @spanB0_rejects_ill_typed_arity;
+    令 _1 := @b0_cleanS1S2_excludes_yuan_and_du;
+    令 _2 := @refine_narrower_right;
+    令 _3 := @refine_greatest_lower_bound;
+    令 _4 := @refine_comm_iff;
+    令 _5 := @refine_assoc_iff;
+    令 _6 := @refine_idem_iff;
+    令 _7 := @refine_preserves_shared_contextEq;
+    令 _8 := @no_emergent_split_under_shared_scope;
+    令 _9 := @false_specificity_detects_empty_meet;
+    令 _10 := @composition_requires_scope_join;
+    令 _11 := @sound_non_preserved_must_be_guidance;
+    令 _12 := @safe_omission_reduces_trackedDimCount;
+    令 _13 := @safe_omission_sound_and_compresses;
+    令 _14 := @binary_collapse_loses_soundness_compression_or_certainty;
+    令 _15 := @underspecified_known_glyphs_require_guidance;
+    令 _16 := @situation_shift_elevates_omitted_to_guidance;
+    令 _17 := @triOrder_refl;
+    令 _18 := @triOrder_trans;
+    令 _19 := @triOrder_antisymm;
+    令 _20 := @unmapped_yet_routes_strictly_to_open_locus;
+    令 _21 := @idiom_drift_atomic_rejects_compositional_split;
+    令 _22 := @exemplar_tokens_routing_spec;
+    DAnd.conj (spanB0_prim p tag)
+      (DAnd.conj (refine_narrower_left S1 S2)
+        (DAnd.conj (fiberSplit_refutes_sound_safelyOmitted obs P)
+          (DAnd.conj (fstP monotone_guidance_resolution_respects_fw1 st out)
+            (fstP b0_dynamics_never_entails_s3_stance)))));
+};

@@ -2,7 +2,7 @@ import Becoming.WebEnsembles
 import Becoming.SurvivingDraws
 import Becoming.Flow
 import Becoming.ConditionalWeights
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # Connection below the degree bound
@@ -283,7 +283,7 @@ theorem chain_facts {n b vs js} (h : Shortest ups w s₀ n b vs js) :
 /-- On a `Shortest` chain of length `n`, the vertex at offset `j ≤ n` from the endpoint
 has exact distance `n-j` from the starting set. -/
 theorem chain_vertex_at {n b vs js} (path : Shortest ups w s₀ n b vs js) :
-    ∀ j, j ≤ n → ∃ a, Copying.nth vs j = some a ∧ exactly ups w s₀ (n - j) a = true := by
+    ∀ j, j ≤ n → ∃ a, CoreHelpers.nth vs j = some a ∧ exactly ups w s₀ (n - j) a = true := by
   induction path with
   | start seed =>
     intro j hj
@@ -301,8 +301,8 @@ theorem chain_vertex_at {n b vs js} (path : Shortest ups w s₀ n b vs js) :
 /-- On a `Shortest` chain of length `n`, every offset `j < n` from the endpoint records
 a kept link from vertex `j+1` to vertex `j` on the position at offset `j`. -/
 theorem chain_link_at {n b vs js} (path : Shortest ups w s₀ n b vs js) :
-    ∀ j, j < n → ∃ a b' i, Copying.nth vs (j + 1) = some a ∧ Copying.nth vs j = some b' ∧
-      Copying.nth js j = some i ∧ (a, i) ∈ ups b' ∧ entry w i = true := by
+    ∀ j, j < n → ∃ a b' i, CoreHelpers.nth vs (j + 1) = some a ∧ CoreHelpers.nth vs j = some b' ∧
+      CoreHelpers.nth js j = some i ∧ (a, i) ∈ ups b' ∧ entry w i = true := by
   induction path with
   | start => intro j hj; exact absurd hj (Nat.not_lt_zero j)
   | step prev link kept _ ih =>

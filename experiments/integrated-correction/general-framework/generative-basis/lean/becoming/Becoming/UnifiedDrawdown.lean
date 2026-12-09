@@ -9,7 +9,7 @@ import Becoming.CoreHelpers
 import Becoming.DeadlineCore
 import Becoming.SelectionPoolCore
 import Becoming.Significance
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Unified Drawdown: Local Accounts, Pre-Overdraw Bridges, and Temporal Aliasing
@@ -590,7 +590,7 @@ theorem unit_overdraw_separation {levelFn takeFn giving : Nat → Nat} {tStar : 
     rw [step_eq tStar]
     show (levelFn tStar - takeFn tStar) + giving (levelFn tStar - takeFn tStar) = giving 0
     rw [sub_eq_zero_of_le (Nat.le_of_lt first.1), Nat.zero_add]
-  have hPosDiff : 0 < takeFn tStar - levelFn tStar := SupportGated.sub_pos_of_lt first.1
+  have hPosDiff : 0 < takeFn tStar - levelFn tStar := Naturals.sub_pos_of_lt first.1
   have hDiscrep := StockFlowBridge.clampedStep_balance_discrepancy (step_eq tStar)
   have hStrict : levelFn tStar +
         (StockFlowBridge.unitFlow takeFn (fun k => giving (levelFn k - takeFn k))).given tStar () <

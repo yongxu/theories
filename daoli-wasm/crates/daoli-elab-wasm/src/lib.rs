@@ -15,14 +15,20 @@ use alloc::vec::Vec;
 
 use daoli_core::json::{self, Value as V};
 use daoli_elab::bundle::{clamp_kernel_budget, compile_and_verify_detailed_with_budget};
-use daoli_elab::elab::OmissionReport;
+use daoli_elab::elab::{elaborate_module_ext_detailed_with_budget, OmissionReport};
 use daoli_elab::fiber_ir::{FiberUnit, GateCheck, SealGate, SealOutcome};
 use daoli_elab::module_graph::compile_module_graph_detailed_with_budget;
-use daoli_elab::{
-    elaborate_cgg_hook, run_cgg_hooks_suite, run_wall_suite, CacheEntry, CggHookOutcome,
-    CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
+use daoli_elab::slot_dispatch::{
+    analyze_classical_clause, audit_slot_table_disjoint, desugar_classical_wen,
+    resolve_glyph_opt, SyntacticSlot,
 };
-use daoli_kernel::{KernelBudget, Stratum};
+use daoli_elab::{
+    elaborate_cgg_hook, parse_module, run_cgg_hooks_suite, run_wall_suite, CacheEntry,
+    CggHookOutcome, CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
+};
+use daoli_kernel::{
+    encode_dcert, verify_dcert_against_goal_bundle, CertBundle, KernelBudget, Stratum,
+};
 
 #[cfg(target_arch = "wasm32")]
 mod wasm_alloc {
@@ -836,6 +842,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
             }
         }
         7 => invoke_fiber_ir(input),
+        8 => invoke_slot_dispatch(input),
         _ => br#"{"ok":false,"verdict":"REJECTED","code":"E-ABI-UNKNOWN-OP"}"#.to_vec(),
     }
 }
@@ -1077,6 +1084,175 @@ fn invoke_fiber_ir(input: &[u8]) -> Vec<u8> {
             "REJECTED",
             "E-SCHEMA:ACTION",
             "unsupported op 7 FiberIR action (expected inspect|shift_horizon|discharge_probe|seal)",
+        ))
+        .into_bytes(),
+    }
+}
+
+fn invoke_slot_dispatch(input: &[u8]) -> Vec<u8> {
+    let Ok(text) = core::str::from_utf8(input) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ENCODING",
+            "invalid UTF-8 input",
+        ))
+        .into_bytes();
+    };
+    let trimmed = text.trim();
+    let Ok(v) = json::parse(trimmed) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ELAB-SYNTAX",
+            "invalid JSON request",
+        ))
+        .into_bytes();
+    };
+    let Some(action) = v.str("action") else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-SCHEMA:MISSING-FIELD",
+            "op 8 requires 'action' (audit_atlas|resolve_slot|analyze_clause|desugar_and_verify)",
+        ))
+        .into_bytes();
+    };
+    match action {
+        "audit_atlas" => match audit_slot_table_disjoint() {
+            Ok(rep) => json::stringify(&rep.to_json()).into_bytes(),
+            Err(msg) => json::stringify(&err_json_value("REJECTED", "E-ATLAS-AUDIT", &msg))
+                .into_bytes(),
+        },
+        "resolve_slot" => {
+            let Some(glyph) = v.str("glyph") else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "resolve_slot requires 'glyph'",
+                ))
+                .into_bytes();
+            };
+            let slot_opt = match v.get("slot") {
+                None | Some(V::Null) => None,
+                Some(V::String(s)) if s.is_empty() => None,
+                Some(V::String(s)) => match SyntacticSlot::from_str(s) {
+                    Some(slot) => Some(slot),
+                    None => {
+                        return json::stringify(&err_json_value(
+                            "REJECTED",
+                            "E-SCHEMA:SLOT",
+                            "unknown SyntacticSlot name",
+                        ))
+                        .into_bytes();
+                    }
+                },
+                Some(_) => {
+                    return json::stringify(&err_json_value(
+                        "REJECTED",
+                        "E-SCHEMA:SLOT",
+                        "slot must be string or null",
+                    ))
+                    .into_bytes();
+                }
+            };
+            let res = resolve_glyph_opt(glyph, slot_opt);
+            json::stringify(&res.to_json(glyph, slot_opt)).into_bytes()
+        }
+        "analyze_clause" => {
+            let Some(clause) = v.str("text").or_else(|| v.str("clause")).or_else(|| v.str("source")) else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "analyze_clause requires 'text'",
+                ))
+                .into_bytes();
+            };
+            let analysis = analyze_classical_clause(clause);
+            json::stringify(&analysis.to_json()).into_bytes()
+        }
+        "desugar_and_verify" => {
+            let Some(source) = v.str("source") else {
+                return json::stringify(&err_json_value(
+                    "REJECTED",
+                    "E-SCHEMA:MISSING-FIELD",
+                    "desugar_and_verify requires 'source'",
+                ))
+                .into_bytes();
+            };
+            let budget_opt = match parse_budget_opt(&v) {
+                Ok(b) => b,
+                Err((code, detail)) => {
+                    return json::stringify(&err_json_value("REJECTED", code, detail))
+                        .into_bytes();
+                }
+            };
+            let export_lean = v
+                .get("export_lean4")
+                .and_then(|b| b.bool())
+                .unwrap_or(true);
+            let analysis = analyze_classical_clause(source);
+            let raw_module = match parse_module(source) {
+                Ok(m) => m,
+                Err(e) => return elab_err_json(&e),
+            };
+            let desugared = desugar_classical_wen(source);
+            match compile_and_verify_detailed_with_budget(
+                &desugared,
+                None,
+                export_lean,
+                budget_opt.as_ref(),
+            ) {
+                Ok(proof) => {
+                    if desugared != source {
+                        let base_b = clamp_kernel_budget(budget_opt.as_ref());
+                        let elab = match elaborate_module_ext_detailed_with_budget(
+                            &raw_module,
+                            None,
+                            None,
+                            None,
+                            Some(&base_b),
+                        ) {
+                            Ok(m) => m,
+                            Err((raw_e, raw_rep)) => {
+                                return elab_detailed_err_json(&raw_e, Some(&raw_rep));
+                            }
+                        };
+                        let Some(root_id) = elab.root_id else {
+                            return elab_err_json(&ElabError::MissingGoalRoot(String::from(
+                                "module contains no theorem or definition root",
+                            )));
+                        };
+                        let mut enc_b = base_b.clone();
+                        let raw_dcert = match encode_dcert(
+                            &CertBundle {
+                                root_id,
+                                decls: elab.decls,
+                            },
+                            &mut enc_b,
+                        ) {
+                            Ok(b) => b,
+                            Err(ke) => return elab_err_json(&ElabError::from(ke)),
+                        };
+                        let mut ver_b = base_b;
+                        if let Err(ke) = verify_dcert_against_goal_bundle(
+                            &raw_dcert,
+                            &proof.goal_bytes,
+                            &mut ver_b,
+                        ) {
+                            return elab_err_json(&ElabError::from(ke));
+                        }
+                    }
+                    let mut obj = proof_to_json(&proof);
+                    obj.insert("action", V::from("desugar_and_verify"));
+                    obj.insert("desugared_source", V::String(desugared));
+                    obj.insert("slot_analysis", analysis.to_json());
+                    json::stringify(&obj).into_bytes()
+                }
+                Err((e, rep)) => elab_detailed_err_json(&e, rep.as_ref()),
+            }
+        }
+        _ => json::stringify(&err_json_value(
+            "REJECTED",
+            "E-SCHEMA:ACTION",
+            "unsupported op 8 slot-dispatch action (expected audit_atlas|resolve_slot|analyze_clause|desugar_and_verify)",
         ))
         .into_bytes(),
     }
@@ -1376,5 +1552,114 @@ mod tests {
         assert!(sealed.str("lean4").unwrap().contains("#print axioms "));
         let dcert = json_array_to_bytes(sealed.get("dcert").unwrap()).unwrap();
         assert!(dcert.starts_with(b"DCERT\x01"));
+    }
+
+    #[test]
+    fn wasm_abi_op8_slot_dispatch_all_actions() {
+        // 1. audit_atlas
+        let audit = run_json(8, &V::object(&[("action", V::from("audit_atlas"))]));
+        assert_eq!(audit.get("ok"), Some(&V::Bool(true)), "{:?}", audit);
+        assert_eq!(audit.str("verdict"), Some("ATLAS_VERIFIED"));
+        assert_eq!(audit.get("glyph_count"), Some(&V::number(28)));
+        assert_eq!(audit.get("slot_count"), Some(&V::number(19)));
+        assert_eq!(audit.get("sense_count"), Some(&V::number(83)));
+        assert_eq!(audit.get("disjoint_ok"), Some(&V::Bool(true)));
+        assert_eq!(audit.get("fw2_ok"), Some(&V::Bool(true)));
+        assert_eq!(audit.get("rule2_ok"), Some(&V::Bool(true)));
+
+        // 2. resolve_slot (CondHead, bare 如, MetaFork 当, unknown slot error)
+        let r_cond = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("如")),
+                ("slot", V::from("CondHead")),
+            ]),
+        );
+        assert_eq!(r_cond.str("status"), Some("resolved"));
+        assert_eq!(r_cond.str("sense_id"), Some("ru.cond_suppose"));
+        assert_eq!(r_cond.str("operator"), Some("SupposeHorizon"));
+
+        let r_bare = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("如")),
+                ("slot", V::Null),
+            ]),
+        );
+        assert_eq!(r_bare.str("status"), Some("unmapped_yet"));
+        assert_eq!(r_bare.str("locus"), Some("?op_如"));
+
+        let r_fork = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("当")),
+                ("slot", V::from("AdverbMod")),
+            ]),
+        );
+        assert_eq!(r_fork.str("status"), Some("meta_fork"));
+        assert_eq!(r_fork.str("verdict"), Some("NEEDS_PROBE"));
+
+        let r_bad_slot = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("resolve_slot")),
+                ("glyph", V::from("如")),
+                ("slot", V::from("BadSlot")),
+            ]),
+        );
+        assert_eq!(r_bad_slot.get("ok"), Some(&V::Bool(false)));
+        assert_eq!(r_bad_slot.str("code"), Some("E-SCHEMA:SLOT"));
+
+        // 3. analyze_clause
+        let c_ok = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("analyze_clause")),
+                ("text", V::from("如 甲 则 乙")),
+            ]),
+        );
+        assert_eq!(c_ok.str("verdict"), Some("SEALABLE_S1"));
+        assert_eq!(c_ok.str("seal_code"), Some("OK"));
+
+        let c_ru = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("analyze_clause")),
+                ("text", V::from("假如抓鐵索則穩。")),
+            ]),
+        );
+        assert_eq!(c_ru.str("verdict"), Some("REFUSED"));
+        assert_eq!(c_ru.str("seal_code"), Some("E-SEAL-UNMAPPED-RU"));
+
+        // 4. desugar_and_verify -> daoli-goal + DCERT\x01 + Lean 4
+        let src = r#"
+序。
+型 Exists.{u} {α : Sort u} (P : α → 命) : 命 曰 mk (w : α) (h : P w)。
+构 器 : Type 0 曰 储 : 数。
+定 器储 (物 : 器) : 数 曰 物 之 储。
+律 总合 (a b : 器) (h : a 如[器储] b) :
+    如 (b 之 储 = a 之 储) 则 (有 (k : 数), k = a 之 储) 证 {
+  入 _;
+  证有 (a 之 储);
+  自反;
+};
+"#;
+        let dv = run_json(
+            8,
+            &V::object(&[
+                ("action", V::from("desugar_and_verify")),
+                ("source", V::from(src)),
+                ("export_lean4", V::Bool(true)),
+            ]),
+        );
+        assert_eq!(dv.get("ok"), Some(&V::Bool(true)), "{:?}", dv);
+        assert_eq!(dv.str("verdict"), Some("PROVED_VERIFIED"));
+        assert_eq!(dv.str("goal_origin"), Some("daoli-goal"));
+        assert!(dv.str("lean4").unwrap().contains("#print axioms "));
+        let dv_dcert = json_array_to_bytes(dv.get("dcert").unwrap()).unwrap();
+        assert!(dv_dcert.starts_with(b"DCERT\x01"));
     }
 }

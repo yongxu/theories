@@ -2026,15 +2026,87 @@ variable {X : Type}
 def Keeps (r : Footprinted X) (S m : Nat) (π : Nat → Nat) : Prop :=
   ∀ i j, S ≤ i → j < S + m → i < j → r.Joined i j → π i < π j
 
+end Footprinted
+
+/-! ## Commuting exchanges a relation does not join -/
+
+/-- Each commutation of the list takes two consecutive exchanges that `J` does not join, `J`
+read in the arrangement as it then stands. -/
+def Commutes : (Nat → Nat → Prop) → List Nat → Prop
+  | _, [] => True
+  | J, t :: ts => ¬ J t (t + 1) ∧ Commutes (fun a b => J (swapAt t a) (swapAt t b)) ts
+
+/-- A renumbering keeps the order `J` gives the steps of a stretch. -/
+def KeepsOrder (J : Nat → Nat → Prop) (S m : Nat) (π : Nat → Nat) : Prop :=
+  ∀ i j, S ≤ i → j < S + m → i < j → J i j → π i < π j
+
+theorem Commutes.of_iff : ∀ {J J' : Nat → Nat → Prop} {ts : List Nat},
+    (∀ a b, J a b ↔ J' a b) → (Commutes J ts ↔ Commutes J' ts)
+  | _, _, [], _ => Iff.rfl
+  | _, _, t :: _, same =>
+    ⟨fun ⟨apart, rest⟩ => ⟨fun j => apart ((same t (t + 1)).mpr j),
+       (Commutes.of_iff fun a b => same (swapAt t a) (swapAt t b)).mp rest⟩,
+     fun ⟨apart, rest⟩ => ⟨fun j => apart ((same t (t + 1)).mp j),
+       (Commutes.of_iff fun a b => same (swapAt t a) (swapAt t b)).mpr rest⟩⟩
+
+theorem Commutes.append : ∀ {J : Nat → Nat → Prop} {ts us : List Nat}, Commutes J ts →
+    Commutes (fun a b => J (origin ts a) (origin ts b)) us → Commutes J (ts ++ us)
+  | _, [], _, _, each => each
+  | _, _ :: _, _, ⟨apart, rest⟩, each => ⟨apart, Commutes.append rest each⟩
+
+/-- Commuting exchanges not joined keeps the order of joined ones. -/
+theorem Commutes.keeps : ∀ {J : Nat → Nat → Prop} {ts : List Nat}, Commutes J ts →
+    ∀ {a b : Nat}, a < b → J a b → place ts a < place ts b
+  | _, [], _, _, _, lt, _ => lt
+  | J, t :: _, ⟨apart, rest⟩, a, b, lt, joined =>
+    Commutes.keeps rest
+      (swapAt_lt lt fun ha hb => apart (Eq.subst (motive := fun k => J t k) hb
+        (Eq.subst (motive := fun k => J k b) ha joined)))
+      (cast (congr (congrArg J (swapAt_swapAt t a).symm) (swapAt_swapAt t b).symm) joined)
+
 /-- The exchange a renumbering keeping the order brings first is joined to none before it. -/
-theorem first_free {r : Footprinted X} {S m : Nat} {π σ : Nat → Nat}
-    (reindex : Reindexes S (m + 1) π σ) (keeps : r.Keeps S (m + 1) π) {p : Nat} (from_ : S ≤ p)
-    (below : p < σ S) : ¬ r.Joined p (σ S) :=
+theorem KeepsOrder.first_free {J : Nat → Nat → Prop} {S m : Nat} {π σ : Nat → Nat}
+    (reindex : Reindexes S (m + 1) π σ) (keeps : KeepsOrder J S (m + 1) π) {p : Nat}
+    (from_ : S ≤ p) (below : p < σ S) : ¬ J p (σ S) :=
   fun joined =>
     have hS := (reindex S (Nat.le_refl S) (Nat.lt_add_of_pos_right (Nat.succ_pos m))).2
     have hp := (reindex p from_ (Nat.lt_trans below hS.2.1)).1
     Nat.not_le_of_gt (Nat.lt_of_lt_of_le (keeps p (σ S) from_ hS.2.1 below joined)
       (Nat.le_of_eq hS.2.2)) hp.1
+
+/-- Where no exchange from step `a` up to step `a + d` is joined to the one across `a + d`,
+bringing that one to `a` commutes exchanges not joined. -/
+theorem lowering_commutes {a : Nat} : ∀ {d : Nat} {J : Nat → Nat → Prop},
+    (∀ p, a ≤ p → p < a + d → ¬ J p (a + d)) → Commutes J (lowering a d)
+  | 0, _, _ => trivial
+  | d + 1, J, free =>
+    ⟨free (a + d) (Nat.le_add_right a d) (Nat.lt_succ_self _),
+     lowering_commutes (J := fun x y => J (swapAt (a + d) x) (swapAt (a + d) y))
+      fun p from_ below joined => free p from_ (Nat.lt_succ_of_lt below)
+        (cast (congr (congrArg J (swapAt_of_lt below)) (swapAt_first (a + d))) joined)⟩
+
+namespace Footprinted
+
+variable {X : Type}
+
+/-- **A world's commutations are those of the relation its footprint joins.** Commuting
+exchanges not joined, each in the world as it then stands, is commuting by `Joined` read in the
+arrangement. -/
+theorem independent_iff_commutes : ∀ {r : Footprinted X} {ts : List Nat}, r.Contains →
+    (r.Independent ts ↔ Commutes r.Joined ts)
+  | _, [], _ => Iff.rfl
+  | r, t :: _, contains =>
+    ⟨fun ⟨apart, rest⟩ => ⟨apart, (Commutes.of_iff fun _ _ => commute_joined contains apart).mp
+        ((independent_iff_commutes (r := r.commute t) (commute_contains contains)).mp rest)⟩,
+     fun ⟨apart, rest⟩ => ⟨apart,
+       (independent_iff_commutes (r := r.commute t) (commute_contains contains)).mpr
+        ((Commutes.of_iff fun _ _ => commute_joined contains apart).mpr rest)⟩⟩
+
+/-- The exchange a renumbering keeping the order brings first is joined to none before it. -/
+theorem first_free {r : Footprinted X} {S m : Nat} {π σ : Nat → Nat}
+    (reindex : Reindexes S (m + 1) π σ) (keeps : r.Keeps S (m + 1) π) {p : Nat} (from_ : S ≤ p)
+    (below : p < σ S) : ¬ r.Joined p (σ S) :=
+  KeepsOrder.first_free reindex keeps from_ below
 
 section Lowered
 
@@ -2105,19 +2177,24 @@ theorem lowered_reindexes {π σ : Nat → Nat} (reindex : Reindexes S (m + 1) �
      ⟨placed.1, placed.2,
       (congrArg π (origin_place (lowering S d) (σ i))).trans hi.2.2⟩⟩
 
-/-- And keeps the order of joined exchanges of the world brought forward. -/
-theorem lowered_keeps {r : Footprinted X} {π : Nat → Nat} (contains : r.Contains)
-    (independent : r.Independent (lowering S d)) (keeps : r.Keeps S (m + 1) π) (dm : d ≤ m) :
-    (r.reorder (lowering S d)).Keeps (S + 1) m (fun a => π (origin (lowering S d) a)) :=
+end Lowered
+
+end Footprinted
+
+/-- Brought forward, the rest keeps the order of the relation read there. -/
+theorem lowered_keepsOrder {J : Nat → Nat → Prop} {S m d : Nat} {π : Nat → Nat}
+    (symm : ∀ a b, J a b → J b a) (commutes : Commutes J (lowering S d))
+    (keeps : KeepsOrder J S (m + 1) π) (dm : d ≤ m) :
+    KeepsOrder (fun a b => J (origin (lowering S d) a) (origin (lowering S d) b)) (S + 1) m
+      (fun a => π (origin (lowering S d) a)) :=
   fun a b from_ below lt joined =>
-    have na := lowered_origin dm from_ (Nat.lt_trans lt below)
-    have nb := lowered_origin dm (Nat.le_trans from_ (Nat.le_of_lt lt)) below
-    have joined' := (reorder_joined contains independent).mp joined
+    have na := Footprinted.lowered_origin dm from_ (Nat.lt_trans lt below)
+    have nb := Footprinted.lowered_origin dm (Nat.le_trans from_ (Nat.le_of_lt lt)) below
     match Nat.lt_or_ge (origin (lowering S d) a) (origin (lowering S d) b) with
-    | .inl before => keeps _ _ na.1 nb.2.1 before joined'
+    | .inl before => keeps _ _ na.1 nb.2.1 before joined
     | .inr ge => match Nat.lt_or_ge (origin (lowering S d) b) (origin (lowering S d) a) with
       | .inl after =>
-        have back := ((precedes_place contains independent).mp (.joined after joined'.symm)).lt
+        have back := Commutes.keeps commutes after (symm _ _ joined)
         have ba : b < a := Eq.subst (motive := fun k => k < a) (place_origin (lowering S d) b)
           (Eq.subst (motive := fun k => place (lowering S d) (origin (lowering S d) b) < k)
             (place_origin (lowering S d) a) back)
@@ -2128,34 +2205,34 @@ theorem lowered_keeps {r : Footprinted X} {π : Nat → Nat} (contains : r.Conta
             (place_origin (lowering S d) b))
         absurd (Eq.subst (motive := (a < ·)) same.symm lt) (Nat.lt_irrefl a)
 
-end Lowered
-
-/-- One step of the sort: bring forward the exchange the renumbering puts first, then sort the
-rest. -/
-theorem sorts_step {m S d : Nat} {r : Footprinted X} {π σ : Nat → Nat} (contains : r.Contains)
-    (reindex : Reindexes S (m + 1) π σ) (keeps : r.Keeps S (m + 1) π) (hk : σ S = S + d)
-    (sub : ∀ {r' : Footprinted X} {π' σ' : Nat → Nat}, r'.Contains →
-      Reindexes (S + 1) m π' σ' → r'.Keeps (S + 1) m π' →
-      ∃ ts, EachStep (fun t => S + 1 ≤ t ∧ t + 2 ≤ S + 1 + m) ts ∧ r'.Independent ts ∧
+/-- One step of the sort by a relation: bring forward the exchange the renumbering puts first,
+then sort the rest. -/
+theorem sorts_step_by {m S d : Nat} {J : Nat → Nat → Prop} {π σ : Nat → Nat}
+    (symm : ∀ a b, J a b → J b a) (reindex : Reindexes S (m + 1) π σ)
+    (keeps : KeepsOrder J S (m + 1) π) (hk : σ S = S + d)
+    (sub : ∀ {π' σ' : Nat → Nat}, Reindexes (S + 1) m π' σ' →
+      KeepsOrder (fun a b => J (origin (lowering S d) a) (origin (lowering S d) b)) (S + 1) m π' →
+      ∃ ts, EachStep (fun t => S + 1 ≤ t ∧ t + 2 ≤ S + 1 + m) ts ∧
+        Commutes (fun a b => J (origin (lowering S d) a) (origin (lowering S d) b)) ts ∧
         ∀ i, S + 1 ≤ i → i < S + 1 + m → place ts i = π' i) :
-    ∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + (m + 1)) ts ∧ r.Independent ts ∧
+    ∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + (m + 1)) ts ∧ Commutes J ts ∧
       ∀ i, S ≤ i → i < S + (m + 1) → place ts i = π i :=
   have hS := (reindex S (Nat.le_refl S) (Nat.lt_add_of_pos_right (Nat.succ_pos m))).2
   have top : S + d < S + (m + 1) := Eq.subst (motive := (· < S + (m + 1))) hk hS.2.1
   have dm : d ≤ m :=
     Nat.le_of_lt_succ (Naturals.le_of_add_le_add_left (k := S) (a := d + 1) (b := m + 1) top)
-  have free : ∀ p, S ≤ p → p < S + d → ¬ r.Joined p (S + d) := fun p from_ below =>
-    Eq.subst (motive := fun k => ¬ r.Joined p k) hk
-      (first_free reindex keeps from_ (Eq.subst (motive := (p < ·)) hk.symm below))
-  have independent := lowering_independent contains free
-  match sub (reorder_contains contains independent) (lowered_reindexes reindex hk dm)
-      (lowered_keeps contains independent keeps dm) with
-  | ⟨rest, within, independent', places⟩ =>
+  have free : ∀ p, S ≤ p → p < S + d → ¬ J p (S + d) := fun p from_ below =>
+    Eq.subst (motive := fun k => ¬ J p k) hk
+      (KeepsOrder.first_free reindex keeps from_ (Eq.subst (motive := (p < ·)) hk.symm below))
+  have commutes := lowering_commutes free
+  match sub (Footprinted.lowered_reindexes reindex hk dm)
+      (lowered_keepsOrder symm commutes keeps dm) with
+  | ⟨rest, within, commutes', places⟩ =>
     ⟨lowering S d ++ rest,
      EachStep.append (lowering_within S (m + 1) d (Nat.lt_succ_of_le dm))
        (EachStep.mono (fun _ bounds => ⟨Nat.le_of_succ_le bounds.1,
          Nat.le_trans bounds.2 (Nat.le_of_eq (Nat.add_right_comm S 1 m))⟩) within),
-     independent.append independent',
+     Commutes.append commutes commutes',
      fun i from_ below => (place_append (lowering S d) rest i).trans
        (match Nat.decEq i (S + d) with
        | .isTrue here =>
@@ -2167,37 +2244,95 @@ theorem sorts_step {m S d : Nat} {r : Footprinted X} {π σ : Nat → Nat} (cont
                Nat.ne_of_lt (Nat.lt_succ_of_lt bounds.1)⟩) within).trans
              (hS.2.2.symm.trans (congrArg π (hk.trans here.symm))))
        | .isFalse other =>
-         have placed := lowered_place dm from_ below other
+         have placed := Footprinted.lowered_place dm from_ below other
          (places (place (lowering S d) i) placed.1 placed.2).trans
            (congrArg π (origin_place (lowering S d) i)))⟩
 
-/-- **Every renumbering keeping the order is reached by commuting exchanges not joined**
-(bubble sort, one exchange brought forward at a time): for a renumbering of a stretch of steps
-among themselves that keeps the order of joined exchanges, some list of commutations within the
-stretch, each of two exchanges not joined, takes each exchange where the renumbering does. -/
-theorem sorts : ∀ (m S : Nat) {r : Footprinted X} {π σ : Nat → Nat}, r.Contains →
-    Reindexes S m π σ → r.Keeps S m π →
-      ∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + m) ts ∧ r.Independent ts ∧
+/-- **Sorting by a relation.** For a symmetric relation `J` on the steps of a stretch and a
+renumbering of the stretch keeping the order `J` gives, commutations within the stretch, each of
+two consecutive exchanges `J` does not join as it then stands, take each step where the
+renumbering does. -/
+theorem sorts_by : ∀ (m S : Nat) {J : Nat → Nat → Prop} {π σ : Nat → Nat},
+    (∀ a b, J a b → J b a) → Reindexes S m π σ → KeepsOrder J S m π →
+      ∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + m) ts ∧ Commutes J ts ∧
         ∀ i, S ≤ i → i < S + m → place ts i = π i
   | 0, _, _, _, _, _, _, _ =>
     ⟨[], trivial, trivial, fun _ from_ below => absurd below (Nat.not_lt_of_le from_)⟩
-  | m + 1, S, _, _, _, contains, reindex, keeps =>
+  | m + 1, S, _, _, _, symm, reindex, keeps =>
     match le_dest (reindex S (Nat.le_refl S) (Nat.lt_add_of_pos_right (Nat.succ_pos m))).2.1 with
-    | ⟨_, hk⟩ => sorts_step contains reindex keeps hk
-        (fun contains' reindex' keeps' => sorts m (S + 1) contains' reindex' keeps')
+    | ⟨_, hk⟩ => sorts_step_by symm reindex keeps hk
+        (fun reindex' keeps' => sorts_by m (S + 1) (fun _ _ h => symm _ _ h) reindex' keeps')
+
+/-- So the renumberings reached by commuting exchanges a symmetric relation does not join are
+exactly those keeping the order it gives. -/
+theorem sorts_by_iff {S m : Nat} {J : Nat → Nat → Prop} {π σ : Nat → Nat}
+    (symm : ∀ a b, J a b → J b a) (reindex : Reindexes S m π σ) :
+    (∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + m) ts ∧ Commutes J ts ∧
+        ∀ i, S ≤ i → i < S + m → place ts i = π i) ↔ KeepsOrder J S m π :=
+  ⟨fun ⟨ts, _, commutes, places⟩ i j from_ below lt joined =>
+    Eq.subst (motive := fun k => k < π j) (places i from_ (Nat.lt_trans lt below))
+      (Eq.subst (motive := fun k => place ts i < k)
+        (places j (Nat.le_trans from_ (Nat.le_of_lt lt)) below)
+        (Commutes.keeps commutes lt joined)),
+   sorts_by m S symm reindex⟩
+
+namespace Footprinted
+
+variable {X : Type}
+
+/-- Brought forward, the rest keeps the order of joined exchanges of the world brought forward
+(derived from `lowered_keepsOrder`). -/
+theorem lowered_keeps {S m d : Nat} {r : Footprinted X} {π : Nat → Nat} (contains : r.Contains)
+    (independent : r.Independent (lowering S d)) (keeps : r.Keeps S (m + 1) π) (dm : d ≤ m) :
+    (r.reorder (lowering S d)).Keeps (S + 1) m (fun a => π (origin (lowering S d) a)) :=
+  fun a b from_ below lt joined =>
+    lowered_keepsOrder (fun _ _ h => h.symm) ((independent_iff_commutes contains).mp independent)
+      keeps dm a b from_ below lt ((reorder_joined contains independent).mp joined)
+
+/-- One step of the sort: delegated directly to `sorts_step_by`. -/
+theorem sorts_step {m S d : Nat} {r : Footprinted X} {π σ : Nat → Nat} (contains : r.Contains)
+    (reindex : Reindexes S (m + 1) π σ) (keeps : r.Keeps S (m + 1) π) (hk : σ S = S + d)
+    (sub : ∀ {r' : Footprinted X} {π' σ' : Nat → Nat}, r'.Contains →
+      Reindexes (S + 1) m π' σ' → r'.Keeps (S + 1) m π' →
+      ∃ ts, EachStep (fun t => S + 1 ≤ t ∧ t + 2 ≤ S + 1 + m) ts ∧ r'.Independent ts ∧
+        ∀ i, S + 1 ≤ i → i < S + 1 + m → place ts i = π' i) :
+    ∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + (m + 1)) ts ∧ r.Independent ts ∧
+      ∀ i, S ≤ i → i < S + (m + 1) → place ts i = π i :=
+  have ind : r.Independent (lowering S d) :=
+    lowering_independent contains fun p from_ below =>
+      Eq.subst (motive := fun k => ¬r.Joined p k) hk
+        (KeepsOrder.first_free reindex keeps from_ (Eq.subst (motive := (p < ·)) hk.symm below))
+  have contains' := reorder_contains contains ind
+  let ⟨ts, within, commutes, places⟩ := sorts_step_by (fun _ _ h => h.symm) reindex keeps hk
+    fun reindex' keeps' =>
+      let ⟨rest, within', ind', pl'⟩ :=
+        sub contains' reindex' fun a b from_ below lt joined =>
+          keeps' a b from_ below lt ((reorder_joined contains ind).mp joined)
+      ⟨rest, within',
+       (Commutes.of_iff fun _ _ => reorder_joined contains ind).mp
+         ((independent_iff_commutes contains').mp ind'),
+       pl'⟩
+  ⟨ts, within, (independent_iff_commutes contains).mpr commutes, places⟩
+
+/-- **Every renumbering keeping the order is reached by commuting exchanges not joined**,
+specialized directly from `sorts_by`. -/
+theorem sorts (m S : Nat) {r : Footprinted X} {π σ : Nat → Nat} (contains : r.Contains)
+    (reindex : Reindexes S m π σ) (keeps : r.Keeps S m π) :
+    ∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + m) ts ∧ r.Independent ts ∧
+      ∀ i, S ≤ i → i < S + m → place ts i = π i :=
+  let ⟨ts, within, commutes, places⟩ := sorts_by m S (fun _ _ h => h.symm) reindex keeps
+  ⟨ts, within, (independent_iff_commutes contains).mpr commutes, places⟩
 
 /-- So the renumberings reached by commuting exchanges not joined within a stretch are exactly
-those keeping the order of joined exchanges. -/
+those keeping the order of joined exchanges (specialized directly from `sorts_by_iff`). -/
 theorem sorts_iff {S m : Nat} {r : Footprinted X} {π σ : Nat → Nat} (contains : r.Contains)
     (reindex : Reindexes S m π σ) :
     (∃ ts, EachStep (fun t => S ≤ t ∧ t + 2 ≤ S + m) ts ∧ r.Independent ts ∧
         ∀ i, S ≤ i → i < S + m → place ts i = π i) ↔ r.Keeps S m π :=
-  ⟨fun ⟨ts, _, independent, places⟩ i j from_ below lt joined =>
-    Eq.subst (motive := fun k => k < π j) (places i from_ (Nat.lt_trans lt below))
-      (Eq.subst (motive := fun k => place ts i < k)
-        (places j (Nat.le_trans from_ (Nat.le_of_lt lt)) below)
-        (Independent.keeps contains independent lt joined)),
-   sorts m S contains reindex⟩
+  ⟨fun ⟨ts, within, ind, pl⟩ =>
+     (sorts_by_iff (fun _ _ h => h.symm) reindex).mp
+       ⟨ts, within, (independent_iff_commutes contains).mp ind, pl⟩,
+   fun keeps => sorts m S contains reindex keeps⟩
 
 /-- A reordering within a stretch leaves the world before it as it was. -/
 theorem reorder_before {S M : Nat} : ∀ {r : Footprinted X} {ts : List Nat},

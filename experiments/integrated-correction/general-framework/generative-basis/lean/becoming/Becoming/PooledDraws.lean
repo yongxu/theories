@@ -1,6 +1,5 @@
 import Becoming.RuinAndTime
 import Becoming.SurvivingDraws
-import Becoming.LegacyPrelude
 
 /-!
 # Pooling across independent draws
@@ -996,7 +995,7 @@ theorem close_of_not_deviates (P Q h : Nat) (v : List Bool) (nd : deviates P Q h
     rw [decide_eq_true a] at nd'
     exact Bool.noConfusion nd'
   have nB : ¬ (P * Typicality.zeros v + h ≤ Q * Typicality.ones v) := fun b => by
-    rw [decide_eq_true b, ChanceFloors.or_true] at nd'
+    rw [decide_eq_true b, Bool.or_true] at nd'
     exact Bool.noConfusion nd'
   have lA : P * Typicality.zeros v < Q * Typicality.ones v + h := Nat.gt_of_not_le nA
   have lB : Q * Typicality.ones v < P * Typicality.zeros v + h := Nat.gt_of_not_le nB

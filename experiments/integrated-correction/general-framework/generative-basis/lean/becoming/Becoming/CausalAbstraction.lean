@@ -7,7 +7,7 @@ import Becoming.Viability
 import Becoming.CoreHelpers
 import Becoming.GrammarLaws
 import Becoming.RelSpan
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Causal Abstraction: Interventional Systems, Lax Viability Transfer, and Compositional Bounds
@@ -884,7 +884,7 @@ theorem laxCausal_sampledFeedback_kernel_transfer {S : Type u} {A : Type v} {I :
         sampledFeedbackProcess_trace_block lc.strict π κ (Nat.le_refl (σ m)) hbound tr₁'
       have hne : w₁ ≠ [] := fun hnil => by
         have h0' : 0 = σ (m + 1) - σ m := (congrArg List.length hnil).symm.trans len₁
-        exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (SupportGated.sub_pos_of_lt (lc.strict m)) (Nat.le_of_eq h0'.symm))
+        exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (Naturals.sub_pos_of_lt (lc.strict m)) (Nat.le_of_eq h0'.symm))
       have heq_end : σ m + w₁.length = σ (m + 1) := (congrArg (σ m + ·) len₁).trans (add_sub_of_le hmm1)
       have hnext1 : stNext.1 = σ (m + 1) := hend₁.trans heq_end
       have hnext21 : stNext.2.1 = κ (π stNext.2.2) := hupd₁ hne heq_end
@@ -1508,7 +1508,7 @@ theorem no_zero_slack_lax_abs {σ : Nat → Nat} (h0 : σ 0 = 0)
     (lc : LaxCausalAbs microSys macroInd id id σ boolPairDist) :
     ¬ (lc.Epoch 0 (false, false) ∧ lc.α 0 = 0 ∧ lc.ε = 0) := by
   intro ⟨ep0, hα0, hε0⟩
-  have hpos : 0 < σ 1 - σ 0 := SupportGated.sub_pos_of_lt (lc.strict 0)
+  have hpos : 0 < σ 1 - σ 0 := Naturals.sub_pos_of_lt (lc.strict 0)
   obtain ⟨m, hm⟩ := le_dest (Nat.succ_le_of_lt hpos)
   have hlen : (List.replicate (m + 1) ()).length = σ 1 - σ 0 :=
     (GrammarLaws.length_replicate () (m + 1)).trans ((Nat.add_comm m 1).trans hm.symm)
@@ -2205,66 +2205,6 @@ end ExchangeBridge
 
 namespace PositiveCoupledFeedbackWitness
 
-private theorem div2_add2 (n : Nat) : (n + 2) / 2 = n / 2 + 1 :=
-  CoreHelpers.div_add_self 2 (Nat.succ_pos 1) n
-
-private theorem div2_rem : ∀ n : Nat, ∃ q r, n = 2 * q + r ∧ r < 2
-  | 0 => ⟨0, 0, rfl, Nat.succ_pos 1⟩
-  | 1 => ⟨0, 1, rfl, Nat.lt_succ_self 1⟩
-  | n + 2 =>
-    match div2_rem n with
-    | ⟨q, r, eq, lt⟩ =>
-      ⟨q + 1, r, by rw [Nat.mul_succ, Nat.add_right_comm (2 * q) 2 r, ← eq], lt⟩
-
-private theorem div4_rem : ∀ n : Nat, ∃ q r, n = 4 * q + r ∧ r < 4
-  | 0 => ⟨0, 0, rfl, Nat.succ_pos 3⟩
-  | 1 => ⟨0, 1, rfl, Nat.lt_succ_of_le (Nat.le_trans (Nat.le_succ 1) (Nat.le_succ 2))⟩
-  | 2 => ⟨0, 2, rfl, Nat.lt_succ_of_le (Nat.le_succ 2)⟩
-  | 3 => ⟨0, 3, rfl, Nat.lt_succ_self 3⟩
-  | n + 4 =>
-    match div4_rem n with
-    | ⟨q, r, eq, lt⟩ =>
-      ⟨q + 1, r, by rw [Nat.mul_succ, Nat.add_right_comm (4 * q) 4 r, ← eq], lt⟩
-
-private theorem div2_of_two_mul_add {r : Nat} (hr : r < 2) : ∀ q, (2 * q + r) / 2 = q
-  | 0 =>
-    match r, hr with
-    | 0, _ => rfl
-    | 1, _ => rfl
-    | _ + 2, hr => absurd hr (Nat.not_lt_of_ge (Nat.le_add_left 2 _))
-  | q + 1 => by
-    rw [Nat.mul_succ, Nat.add_right_comm (2 * q) 2 r, div2_add2, div2_of_two_mul_add hr q]
-
-private theorem div2_mono {a b : Nat} (le : a ≤ b) : a / 2 ≤ b / 2 := by
-  obtain ⟨qa, ra, ha, hra⟩ := div2_rem a
-  obtain ⟨qb, rb, hb, hrb⟩ := div2_rem b
-  rw [ha, hb, div2_of_two_mul_add hra qa, div2_of_two_mul_add hrb qb]
-  match Nat.lt_or_ge qb qa with
-  | .inr ge => exact ge
-  | .inl lt =>
-    have h1 : 2 * qb + rb < 2 * qa + ra := by
-      have hqb1 : qb + 1 ≤ qa := lt
-      have hrb1 : rb ≤ 1 := Nat.le_of_lt_succ hrb
-      have hmul : 2 * qb + 2 ≤ 2 * qa := by
-        rw [← Nat.mul_succ]
-        exact Nat.mul_le_mul_left 2 hqb1
-      exact Nat.lt_of_lt_of_le
-        (Nat.lt_of_le_of_lt (Nat.add_le_add_left hrb1 (2 * qb))
-          (Nat.add_lt_add_left (Nat.lt_succ_self 1) (2 * qb)))
-        (Nat.le_trans hmul (Nat.le_add_right _ _))
-    exact absurd (ha ▸ hb ▸ le) (Nat.not_le_of_gt h1)
-
-private theorem div2_of_two_mul_add_gen (b : Nat) : ∀ a : Nat, (2 * a + b) / 2 = a + b / 2
-  | 0 => (Nat.zero_add b).symm ▸ (Nat.zero_add (b / 2)).symm
-  | a + 1 => by
-    rw [Nat.mul_succ, Nat.add_right_comm (2 * a) 2 b, div2_add2, div2_of_two_mul_add_gen b a,
-      Nat.add_right_comm a (b / 2) 1]
-
-private theorem damp_ge_of_ge (mid : Nat) {z : Nat} (ge : mid ≤ z) :
-    WitnessTwoScale.damp mid z = mid + (z - mid) / 2 := by
-  unfold WitnessTwoScale.damp
-  rw [CoreHelpers.ite_neg' (Nat.not_lt_of_ge ge)]
-
 def midMacro : Bool → Nat
   | true => 20
   | false => 10
@@ -2319,14 +2259,15 @@ theorem step_projection_err :
   | inr ge =>
     obtain ⟨d, hd⟩ := le_dest ge
     subst hd
-    have hx2 : (40 + d) / 2 = 20 + d / 2 := div2_of_two_mul_add_gen d 20
+    have hx2 : (40 + d) / 2 = 20 + d / 2 := CoreHelpers.div_mul_add_gen (Nat.succ_pos 1) d 20
     cases i with
     | true =>
       have hmicro : WitnessTwoScale.damp 40 (40 + d) = 40 + d / 2 := by
-        rw [damp_ge_of_ge 40 (Nat.le_add_right 40 d), Naturals.add_sub_cancel_left 40 d]
-      have hmicro2 : (40 + d / 2) / 2 = 20 + (d / 2) / 2 := div2_of_two_mul_add_gen (d / 2) 20
+        rw [WitnessTwoScale.damp_ge_of_ge 40 (Nat.le_add_right 40 d), Naturals.add_sub_cancel_left 40 d]
+      have hmicro2 : (40 + d / 2) / 2 = 20 + (d / 2) / 2 :=
+        CoreHelpers.div_mul_add_gen (Nat.succ_pos 1) (d / 2) 20
       have hmacro : WitnessTwoScale.damp 20 ((40 + d) / 2) = 20 + (d / 2) / 2 := by
-        rw [hx2, damp_ge_of_ge 20 (Nat.le_add_right 20 (d / 2)), Naturals.add_sub_cancel_left 20 (d / 2)]
+        rw [hx2, WitnessTwoScale.damp_ge_of_ge 20 (Nat.le_add_right 20 (d / 2)), Naturals.add_sub_cancel_left 20 (d / 2)]
       change distNat (WitnessTwoScale.damp 40 (40 + d) / 2) (WitnessTwoScale.damp 20 ((40 + d) / 2)) ≤ 1
       rw [hmicro, hmicro2, hmacro, distNat_self]
       exact Nat.zero_le 1
@@ -2336,15 +2277,18 @@ theorem step_projection_err :
         have h40 : 40 + d = 20 + (20 + d) := Nat.add_assoc 20 20 d
         rw [h40, Naturals.add_sub_cancel_left 20 (20 + d)]
       have hmicro : WitnessTwoScale.damp 20 (40 + d) = 30 + d / 2 := by
-        rw [damp_ge_of_ge 20 hge20, hsub20, div2_of_two_mul_add_gen d 10]
+        rw [WitnessTwoScale.damp_ge_of_ge 20 hge20, hsub20,
+          CoreHelpers.div_mul_add_gen (Nat.succ_pos 1) d 10]
         exact (Nat.add_assoc 20 10 (d / 2)).symm
-      have hmicro2 : (30 + d / 2) / 2 = 15 + (d / 2) / 2 := div2_of_two_mul_add_gen (d / 2) 15
+      have hmicro2 : (30 + d / 2) / 2 = 15 + (d / 2) / 2 :=
+        CoreHelpers.div_mul_add_gen (Nat.succ_pos 1) (d / 2) 15
       have hmacro : WitnessTwoScale.damp 10 ((40 + d) / 2) = 15 + (d / 2) / 2 := by
-        rw [hx2, damp_ge_of_ge 10 (Nat.le_trans (Nat.le_add_right 10 10) (Nat.le_add_right 20 (d / 2))),
+        rw [hx2, WitnessTwoScale.damp_ge_of_ge 10
+            (Nat.le_trans (Nat.le_add_right 10 10) (Nat.le_add_right 20 (d / 2))),
           show (20 + d / 2) - 10 = 10 + d / 2 from by
             have h20 : 20 + d / 2 = 10 + (10 + d / 2) := Nat.add_assoc 10 10 (d / 2)
             rw [h20, Naturals.add_sub_cancel_left 10 (10 + d / 2)],
-          div2_of_two_mul_add_gen (d / 2) 5]
+          CoreHelpers.div_mul_add_gen (Nat.succ_pos 1) (d / 2) 5]
         exact (Nat.add_assoc 10 5 (d / 2 / 2)).symm
       change distNat (WitnessTwoScale.damp 20 (40 + d) / 2) (WitnessTwoScale.damp 10 ((40 + d) / 2)) ≤ 1
       rw [hmicro, hmicro2, hmacro, distNat_self]
@@ -2360,7 +2304,7 @@ def laxAbs : LaxCausalAbs micro macroSys π id id SlackDist.nat where
   epoch_proj _ _ _ := trivial
   α r := (r + 1) / 2
   β := id
-  α_mono le := div2_mono (Nat.add_le_add_right le 1)
+  α_mono le := CoreHelpers.div_mono_nat (Nat.add_le_add_right le 1) 2
   β_mono le := le
   β_ge_id r := Nat.le_refl r
   ε := 1
@@ -2378,7 +2322,7 @@ def laxAbs : LaxCausalAbs micro macroSys π id id SlackDist.nat where
         have herr := step_projection_err i s
         have hlip : distNat (nextMacro i (π s)) (nextMacro i q) ≤ (r + 1) / 2 :=
           Nat.le_trans (WitnessTwoScale.damp_lip (midMacro i) (π s) q)
-            (div2_mono (Nat.add_le_add_right d_le 1))
+            (CoreHelpers.div_mono_nat (Nat.add_le_add_right d_le 1) 2)
         exact Nat.le_trans (distNat_tri (π (nextMicro i s)) (nextMacro i (π s)) (nextMacro i q))
           (Nat.le_trans (Nat.add_le_add herr hlip) (Nat.add_comm 1 ((r + 1) / 2) ▸ Nat.le_refl _))
     | _ :: _ :: _ => exact Nat.noConfusion (Nat.succ.inj w1)
@@ -2398,8 +2342,8 @@ private theorem margin_witness (q : Nat) (u : Nat × Bool) (gq : guardQ q)
       (Nat.le_trans (Nat.le_trans (Nat.add_le_add_right gq 2 |> fun _ => gq)
           (CoreHelpers.le_sub_add_nat q (u.1 / 2)))
         (Nat.le_trans (Nat.add_le_add_right hsub (u.1 / 2)) (Nat.le_of_eq (Nat.add_comm 2 (u.1 / 2)))))
-  obtain ⟨qu, ru, hu, hru⟩ := div2_rem u.1
-  rw [hu, div2_of_two_mul_add hru qu] at h10
+  obtain ⟨qu, ru, hu, hru⟩ := CoreHelpers.div_rem (Nat.succ_pos 1) u.1
+  rw [hu, CoreHelpers.div_mul_add_of_lt (Nat.succ_pos 1) hru qu] at h10
   have h20 : 20 ≤ 2 * qu := Nat.mul_le_mul_left 2 h10
   exact Nat.le_trans h20 (Nat.le_trans (Nat.le_add_right (2 * qu) ru) (Nat.le_of_eq hu.symm))
 

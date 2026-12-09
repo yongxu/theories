@@ -1,5 +1,5 @@
 import Becoming.HeldForReading
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # The valuation as state: informing and revaluing
@@ -346,11 +346,11 @@ theorem cond_sub_pos_iff (x y : Nat) (b : Bool) :
     0 < cond b (x - y) (y - x) ↔ (b = true ∧ y < x) ∨ (b = false ∧ x < y) :=
   match b with
   | true => ⟨fun pos => .inl ⟨rfl, lt_of_sub_pos_core pos⟩, fun either => match either with
-      | .inl ⟨_, lt⟩ => SupportGated.sub_pos_of_lt lt
+      | .inl ⟨_, lt⟩ => Naturals.sub_pos_of_lt lt
       | .inr ⟨no, _⟩ => nomatch no⟩
   | false => ⟨fun pos => .inr ⟨rfl, lt_of_sub_pos_core pos⟩, fun either => match either with
       | .inl ⟨no, _⟩ => nomatch no
-      | .inr ⟨_, lt⟩ => SupportGated.sub_pos_of_lt lt⟩
+      | .inr ⟨_, lt⟩ => Naturals.sub_pos_of_lt lt⟩
 
 section Answer
 
@@ -657,7 +657,7 @@ theorem told_residual_zero_iff (m pm : Model C) (gain loss g l : C → Nat) {zs 
           (each c (covers c mem)).2 (unweighted c zero)
         have pos : 0 < offExcessWithin m gain loss id c := by
           rw [off_at c]
-          exact Nat.mul_le_mul (SupportGated.sub_pos_of_lt lt) ((weightOf_pos_iff m c).mpr ⟨mem, weighted⟩)
+          exact Nat.mul_le_mul (Naturals.sub_pos_of_lt lt) ((weightOf_pos_iff m c).mpr ⟨mem, weighted⟩)
         have go_zero : goExcessWithin m gain loss id c = 0 := by
           rw [go_at c, sub_eq_zero_of_le (Nat.le_of_lt lt), Nat.zero_mul]
         Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le pos (Nat.le_trans off_le (Nat.le_of_eq go_zero))),
@@ -695,7 +695,7 @@ theorem told_shortfall_zero_iff (m pm : Model C) (gain loss g l : C → Nat)
       have released : answer pm g l id c = false :=
         (answer_false_iff pm g l id c).mpr (unweighted_released pm g l c unweighed)
       have pos : 0 < m.weight c * (loss c - gain c) :=
-        Nat.mul_le_mul weighted (SupportGated.sub_pos_of_lt lt)
+        Nat.mul_le_mul weighted (Naturals.sub_pos_of_lt lt)
       Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le pos (Nat.le_trans
         (Nat.le_of_eq (congrArg (fun b => cond b (m.weight c * (gain c - loss c))
           (m.weight c * (loss c - gain c))) released).symm)

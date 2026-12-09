@@ -516,20 +516,10 @@ theorem Enclosed.around [DecidableEq C] {t : Nat} (enclosed : L.Enclosed t) (ds 
 every family: whether each member of the family lies in the enclosing one need only be
 not refuted. -/
 theorem Enclosed.around_not_not {t : Nat} (enclosed : L.Enclosed t) :
-    ∀ ds : List C, ¬¬ L.Around ds t
-  | [] => fun no => match enclosed with
-    | ⟨es, distinct, closed⟩ => no ⟨es, distinct, fun _ mem => (nomatch mem), closed⟩
-  | a :: ds => fun no => enclosed.around_not_not ds fun ⟨es, distinct, sub, closed⟩ =>
-    have widen : (a ∈ es ∨ ¬ a ∈ es) → False := fun
-      | .inl inside => no ⟨es, distinct, fun c mem => match mem_cons_cases mem with
-          | .inl same => Eq.subst (motive := fun d => d ∈ es) same.symm inside
-          | .inr mem => sub c mem, closed⟩
-      | .inr outside => no ⟨a :: es, ⟨outside, distinct⟩, fun c mem =>
-          match mem_cons_cases mem with
-          | .inl same => Eq.subst (motive := fun d => d ∈ a :: es) same.symm (.head es)
-          | .inr mem => .tail a (sub c mem),
-        fun f present c out => closed f present c fun inside => out (.tail a inside)⟩
-    widen (.inr fun inside => widen (.inl inside))
+    ∀ ds : List C, ¬¬ L.Around ds t :=
+  distinct_around_not_not
+    (fun a _ closed f present c out => closed f present c fun inside => out (.tail a inside))
+    enclosed
 
 /-- A family without repetition enclosed around across a step, into which nothing beyond it
 flows, is dissipated on across that step, where the families closed across that one step are

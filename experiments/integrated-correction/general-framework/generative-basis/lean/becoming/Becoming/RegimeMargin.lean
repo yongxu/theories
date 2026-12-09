@@ -1,6 +1,6 @@
 import Becoming.Recurrence
 import Becoming.BandRest
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # The margin of a regime: giving read off the level, under a standing draw
@@ -2947,7 +2947,7 @@ theorem ends_iff_within {f : (ι → Nat) → (ι → Nat)} (reads : ReadsPointw
           (congrArg (fun n => (Law.run f s).state n c)
             (((congrArg (· + (t - i)) jpi).symm.trans (Nat.add_right_comm i (j - i) (t - i))).trans
               (congrArg (· + (j - i)) tt))))
-    have pos : 0 < j - i := SupportGated.sub_pos_of_lt lt
+    have pos : 0 < j - i := Naturals.sub_pos_of_lt lt
     have start : i ≤ (B + 1) ^ cs.length := Nat.le_trans (Nat.le_of_lt lt) le
     have short : j - i ≤ (B + 1) ^ cs.length + 1 :=
       Nat.le_trans (Nat.sub_le j i) (Nat.le_trans le (Nat.le_succ _))

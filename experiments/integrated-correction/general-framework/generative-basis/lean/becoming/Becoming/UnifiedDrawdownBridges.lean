@@ -1,6 +1,6 @@
 import Becoming.UnifiedDrawdown
 import Becoming.AdaptiveLoops
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Unified Drawdown — `AdaptiveLoops` & `FreeEnergyGuarantees` Bridges (`Becoming.UnifiedDrawdownBridges`)
@@ -112,7 +112,7 @@ theorem held_excess_ends_within {F C : Type} [DecidableEq F] {L : Flow F C} {W :
   · intro j₁ j₂ le12 le2n
     exact hBounded.2 j₁ j₂ le12 le2n
   · intro j₁ j₂ lt12 le2n
-    have hDiffPos : 0 < j₂ - j₁ := SupportGated.sub_pos_of_lt lt12
+    have hDiffPos : 0 < j₂ - j₁ := Naturals.sub_pos_of_lt lt12
     have hMulPos : 0 < (j₂ - j₁) * d := by
       have h1 : 1 * d ≤ (j₂ - j₁) * d := Nat.mul_le_mul_right d hDiffPos
       rw [Nat.one_mul] at h1

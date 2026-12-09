@@ -182,16 +182,6 @@ private theorem mem_tokens {ids : List A} {q : A → Nat} {p : A × Nat} :
   · intro ⟨ha, below⟩
     exact ListTests.mem_flatMap_iff.mpr ⟨p.1, ha, mem_block.mpr ⟨rfl, below⟩⟩
 
-private theorem tokens_length (ids : List A) (q : A → Nat) :
-    (tokens ids q).length = total ids q := by
-  induction ids with
-  | nil => rfl
-  | cons a ids ih =>
-    change (block a (q a) ++ tokens ids q).length = q a + total ids q
-    exact (ListTests.length_append _ _).trans
-      (((congrArg (· + (tokens ids q).length) (block_length a (q a))).trans
-        (congrArg (q a + ·) ih)))
-
 private theorem tokens_nodup {ids : List A} (q : A → Nat) (h : ids.Nodup) :
     (tokens ids q).Nodup := by
   induction ids with
@@ -252,16 +242,12 @@ private theorem distinct_bVertices {fs : List A} {cs : List B} (hf : fs.Nodup) (
     exact nomatch eq
 
 private theorem total_map_inl (fs : List A) (q : Sum A B → Nat) :
-    total (fs.map Sum.inl) q = total fs fun a => q (.inl a) := by
-  induction fs with
-  | nil => rfl
-  | cons a fs ih => exact congrArg (q (.inl a) + ·) ih
+    total (fs.map Sum.inl) q = total fs fun a => q (.inl a) :=
+  total_map Sum.inl q fs
 
 private theorem total_map_inr (cs : List B) (q : Sum A B → Nat) :
-    total (cs.map Sum.inr) q = total cs fun c => q (.inr c) := by
-  induction cs with
-  | nil => rfl
-  | cons c cs ih => exact congrArg (q (.inr c) + ·) ih
+    total (cs.map Sum.inr) q = total cs fun c => q (.inr c) :=
+  total_map Sum.inr q cs
 
 private theorem total_sublist_le {α : Type} (q : α → Nat) :
     ∀ {xs ys : List α}, xs.Sublist ys → total xs q ≤ total ys q

@@ -5,7 +5,7 @@
     "propext"
   ],
   "anti_drift_gates": {
-    "declarations_scanned": 309,
+    "declarations_scanned": 329,
     "findings": {
       "gate2_underscore_premises": [],
       "gate3a_empty_firewall2": [],
@@ -20,21 +20,25 @@
       "gate3b": true,
       "gate3c": true
     },
-    "theorems_scanned": 170
+    "theorems_scanned": 180
   },
   "bridge_module": "LorentzianSpacetimeGravity",
   "checker_files": {
-    "HeadlineContracts.lean": "5df12e17e2cb2014d60e7cda0b39e965e123e5079af94d4271ca5d8340d81212",
-    "check_lorentzian_spacetime_gravity.py": "2b5b9d9aeff700d7729265fa38b9e767b330df98fb8f19cab1b8fb8b4bd1a795",
-    "test_lorentzian_spacetime_gravity_tampers.py": "04cd3c3fab8e2e7b789dc8bcd37e69af60f8b117221ecd7221d92a5d1668485a"
+    "HeadlineContracts.lean": "0c536c0f7a8661372f79193abeb629194d73245765db2b7c0ca0c73314dffcf0",
+    "check_lorentzian_spacetime_gravity.py": "f3be06f56fa527ad3daf36b604c5cb04939b69d563289cc3741d8c52d7d37faf",
+    "test_lorentzian_spacetime_gravity_tampers.py": "34c2b0ebd5e28eb8eba3414d12cc639de195bd9a6dce7c3b582bfac42c1c2792"
   },
   "counts": {
-    "def": 116,
-    "theorem": 170,
-    "type": 23
+    "def": 123,
+    "theorem": 180,
+    "type": 26
   },
   "frozen": {
-    "diff_main_tip": [],
+    "diff_main_tip": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "_process/FOUNDATION-FREEZE-v1.json"
+    ],
     "diff_merge_base": [],
     "frozen_lean_paths": [
       "GenerativeCore.lean",
@@ -55,16 +59,25 @@
       "papers/README.md",
       "_process/FOUNDATION-FREEZE-v1.json"
     ],
-    "head": "f82388d521574305ba9236b112b1aecbaf8e7ec5",
-    "main": "98f15004a0785edd1bc51ea19424e082559ebac5",
+    "head": "5a391bf05ea0e37c936358bb5de58bf5e8ffe42b",
+    "main": "af2c45d731759bb53469646d2b8f2e0d989405ec",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
-  "headline_contract_count": 132,
+  "headline_contract_count": 142,
   "headline_contracts_verified": true,
   "modules": {
     "LorentzianSpacetimeGravity": {
       "authored": {
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 620
+        },
         "LorentzianSpacetimeGravity.EternalContinuumScale": {
           "axioms": [
             "Classical.choice",
@@ -72,7 +85,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 399
+          "line": 400
         },
         "LorentzianSpacetimeGravity.LorentzianEmpiricalBoundary": {
           "axioms": [
@@ -81,7 +94,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 464
+          "line": 465
         },
         "LorentzianSpacetimeGravity.LorentzianOpenFrontiersUnentailed": {
           "axioms": [
@@ -90,7 +103,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 529
+          "line": 530
         },
         "LorentzianSpacetimeGravity.LorentzianSpacetimeGravityConfig": {
           "axioms": [
@@ -99,7 +112,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 88
+          "line": 89
         },
         "LorentzianSpacetimeGravity.LorentzianSpacetimeGravityLaw": {
           "axioms": [
@@ -108,7 +121,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 179
+          "line": 180
         },
         "LorentzianSpacetimeGravity.ScaleWindowConfig": {
           "axioms": [
@@ -117,7 +130,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 347
+          "line": 348
         },
         "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult": {
           "axioms": [
@@ -126,7 +139,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 596
+          "line": 597
         },
         "LorentzianSpacetimeGravity.UnifiedSpacetimeGravityChainResult": {
           "axioms": [
@@ -135,7 +148,16 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 293
+          "line": 294
+        },
+        "LorentzianSpacetimeGravity.c01_radar_synthesis_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 643
         },
         "LorentzianSpacetimeGravity.canonicalScaleWindowConfig": {
           "axioms": [
@@ -144,7 +166,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 353
+          "line": 354
         },
         "LorentzianSpacetimeGravity.globalNonnegRicci": {
           "axioms": [
@@ -153,7 +175,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 438
+          "line": 439
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeEvaluativeWitness": {
           "axioms": [
@@ -162,7 +184,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 557
+          "line": 558
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityConfigWitness": {
           "axioms": [
@@ -171,7 +193,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 130
+          "line": 131
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds": {
           "axioms": [
@@ -180,7 +202,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 245
+          "line": 246
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited": {
           "axioms": [
@@ -189,7 +211,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 285
+          "line": 286
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target": {
           "axioms": [
@@ -198,7 +220,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 579
+          "line": 580
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails": {
           "axioms": [
@@ -207,7 +229,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 570
+          "line": 571
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_finite_window_wall": {
           "axioms": [
@@ -216,7 +238,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 495
+          "line": 496
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed": {
           "axioms": [
@@ -225,7 +247,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 544
+          "line": 545
         },
         "LorentzianSpacetimeGravity.planckWallDeviation": {
           "axioms": [
@@ -234,7 +256,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 403
+          "line": 404
         },
         "LorentzianSpacetimeGravity.planckWallDeviation_agrees": {
           "axioms": [
@@ -243,7 +265,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 406
+          "line": 407
         },
         "LorentzianSpacetimeGravity.planckWallDeviation_breaks_subplanck": {
           "axioms": [
@@ -252,7 +274,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 414
+          "line": 415
         },
         "LorentzianSpacetimeGravity.ricciWindowAgree": {
           "axioms": [
@@ -261,7 +283,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 434
+          "line": 435
         },
         "LorentzianSpacetimeGravity.scaleWindowAgree": {
           "axioms": [
@@ -270,7 +292,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 395
+          "line": 396
         },
         "LorentzianSpacetimeGravity.scaleWindowMotherSystem": {
           "axioms": [
@@ -279,7 +301,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 361
+          "line": 362
         },
         "LorentzianSpacetimeGravity.scale_window_mother_holds": {
           "axioms": [
@@ -288,7 +310,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 379
+          "line": 380
         },
         "LorentzianSpacetimeGravity.screenedNegativeRicciProfile": {
           "axioms": [
@@ -297,7 +319,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 442
+          "line": 443
         },
         "LorentzianSpacetimeGravity.screenedNegativeRicciProfile_agrees": {
           "axioms": [
@@ -306,7 +328,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 445
+          "line": 446
         },
         "LorentzianSpacetimeGravity.screenedNegativeRicciProfile_breaks_global": {
           "axioms": [
@@ -315,7 +337,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 450
+          "line": 451
         },
         "LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis": {
           "axioms": [
@@ -324,7 +346,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 610
+          "line": 611
         },
         "LorentzianSpacetimeGravity.unified_spacetime_gravity_chain": {
           "axioms": [
@@ -333,12 +355,12 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 315
+          "line": 316
         }
       },
       "authored_def_count": 10,
-      "authored_theorem_count": 13,
-      "authored_type_count": 7,
+      "authored_theorem_count": 14,
+      "authored_type_count": 8,
       "expected_theorems": [
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds",
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited",
@@ -348,7 +370,8 @@
         "LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed",
         "LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails",
         "LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target",
-        "LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis"
+        "LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis",
+        "LorentzianSpacetimeGravity.c01_radar_synthesis_holds"
       ],
       "file": "LorentzianSpacetimeGravity.lean",
       "header_imports": [
@@ -360,6 +383,7 @@
         "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD",
         "LorentzianSpacetimeGravity.BusemannAndEllipticSplitting",
         "LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge",
+        "LorentzianSpacetimeGravity.C01AlexandrovRadarChartPeel",
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
         "OperationalSpace.Base",
@@ -373,6 +397,78 @@
         "Mathlib.Tactic"
       ],
       "other_constants": {
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.branchingBlindSpot": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.c01PeelChart": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.minkowskiExactRadar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.C01RadarChartSynthesisResult.windowObstruction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
         "LorentzianSpacetimeGravity.LorentzianEmpiricalBoundary.casesOn": {
           "axioms": [
             "Classical.choice",
@@ -1494,7 +1590,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "ce4f957cc088842a453f93554a2ecfc6d1a94072e4f0375ee0d70017eebffc63",
+      "sha256": "e9591e389eb0c5f6caf3183a545088b4e24dbf6c4cd67a96e229d3ecdc5bd8aa",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -2752,6 +2848,709 @@
         }
       },
       "sha256": "e5f0ce4778b6e50ed8a3fbeca151abdbbb99fdd2615892fb6ec333417642c58c",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LorentzianSpacetimeGravity.C01AlexandrovRadarChartPeel": {
+      "authored": {
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData": {
+          "axioms": [],
+          "kind": "inductive",
+          "line": 136
+        },
+        "LorentzianSpacetimeGravity.HasVanishingSplittingExcess": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 347
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 49
+        },
+        "LorentzianSpacetimeGravity.abs_diff_coord2_le_zigzagNullLen": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 174
+        },
+        "LorentzianSpacetimeGravity.branching_excess_fiber_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 354
+        },
+        "LorentzianSpacetimeGravity.busemannAnchors_to_radarSplitting": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 155
+        },
+        "LorentzianSpacetimeGravity.c01_radar_chart_not_entails_normative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 415
+        },
+        "LorentzianSpacetimeGravity.c01_radar_splitting_gives_local_chart": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 122
+        },
+        "LorentzianSpacetimeGravity.finite_scale_window_radar_cannot_certify": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 402
+        },
+        "LorentzianSpacetimeGravity.mink2DSupDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 281
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 286
+        },
+        "LorentzianSpacetimeGravity.minkowski2DRadarSplittingWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 324
+        },
+        "LorentzianSpacetimeGravity.minkowski2D_radar_witness_gives_local_chart": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 330
+        },
+        "LorentzianSpacetimeGravity.nonzero_branching_excess_obstruction": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 381
+        },
+        "LorentzianSpacetimeGravity.radarScaleTruncate": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 343
+        },
+        "LorentzianSpacetimeGravity.radarSplittingToTCD": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 109
+        },
+        "LorentzianSpacetimeGravity.radarSplitting_derives_tangentConeUnique": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 70
+        },
+        "LorentzianSpacetimeGravity.realRadarDist_minkowski2D_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 195
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 9,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "LorentzianSpacetimeGravity.radarSplitting_derives_tangentConeUnique",
+        "LorentzianSpacetimeGravity.c01_radar_splitting_gives_local_chart",
+        "LorentzianSpacetimeGravity.abs_diff_coord2_le_zigzagNullLen",
+        "LorentzianSpacetimeGravity.realRadarDist_minkowski2D_eq",
+        "LorentzianSpacetimeGravity.minkowski2D_radar_witness_gives_local_chart",
+        "LorentzianSpacetimeGravity.branching_excess_fiber_split",
+        "LorentzianSpacetimeGravity.nonzero_branching_excess_obstruction",
+        "LorentzianSpacetimeGravity.finite_scale_window_radar_cannot_certify",
+        "LorentzianSpacetimeGravity.c01_radar_chart_not_entails_normative"
+      ],
+      "file": "LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LorentzianSpacetimeGravity.LorentzianLengthAndRadar",
+        "LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone",
+        "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base"
+      ],
+      "other_constants": {
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.anchorPts": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.anchor_gauge": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.c_low": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.c_low_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.conn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.coordMap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.ctorIdx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.eta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.eta_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.eta_tendsto_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.minkDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.noncollapsing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.splitting_excess_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BusemannAnchorFrameData.vol": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.anchorFrame": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.c_low": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.c_low_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.conn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.eta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.eta_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.eta_tendsto_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.minkDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.noncollapsing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.radar_lipschitz_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.RadarFrameSplittingData.vol": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.abs_diff_coord2_le_zigzagNullLen._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.abs_diff_coord2_le_zigzagNullLen.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.branching_excess_fiber_split._proof_1_3": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.branching_excess_fiber_split.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.busemannAnchors_to_radarSplitting._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.mink2DSupDist._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.minkowski2DBusemannWitness._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "9455ea6a8637c645bf2ca2f82e86e99b0402fc1f15655012a9d0b41789e6a82d",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -7501,10 +8300,11 @@
   "package": "LorentzianSpacetimeGravity",
   "python_optimize": true,
   "row": "PGS1b",
-  "scope": "Unified Heavy Mathlib Analytic lane (PGS1b, LorentzianSpacetimeGravity; strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], downward imports only, zero UniversalKernel, zero DiscreteCausalSpacetime, zero retired CFP11B/CFP12/CFP13B imports) absorbing LorentzianContinuumEmergence (CFP11B), NonlinearNullConeGravity (CFP12), and LorentzianSplittingTheorem (CFP13B) over ONE canonical LorentzianLengthSpace and CausalZigzag/realRadarDist mother structure: (1) LorentzianLengthAndRadar: unified LorentzianLengthSpace (with tau_zero_of_not_prec), unified CausalZigzag and Sormani-Vega realRadarDist metric laws bridged to OperationalSpace.Distinguishability, unified minkowskiProdSpace (specializing to minkowski2DSpace), genuine asymptotic forall eps > 0 proof of minkowskiProd_zero_busemann_gap, delta_n -> 0 sprinkling convergence, and scale-stable continuum dimension power-law selection; (2) NonlinearStrongFieldAndNullCone & PalatiniVariation: 4D Palatini/Deser cubic bootstrap, explicit HasDerivAt Jacobi determinant/sqrt(-det g)/metric/connection Euler-Lagrange variation deriving nonlinear Einstein hVar and palatiniMetricityResidual = 0 -> christoffel4, normal-frame contracted Bianchi identity, weak-field R_00 = laplacian3D Phi closure of GravityAttractionBridge, exact Schwarzschild vacuum/Kretschmann/photon-sphere r = 3GM, nonlinear quadrupole pp-waves, FLRW balance, Bondi dissipation, finite-G_N Gaussian UV damping vs. G_N = 0, and Mogni walls 1-3; (3) FourDimAndSyntheticTCD: Loomis-Carlip KR phase suppression across beta_c, synthetic TCD(K, N) Raychaudhuri-entropic equivalence, Brunn-Minkowski, Bishop-Gromov, Bonnet-Myers, Alexandrov scalar curvature, conditional ConnectedLorentzianTimeSpace chart extraction, conical/fractal countermodels, and conditional D = 3 + 1 Weyl + Keplerian uniqueness; (4) BusemannAndEllipticSplitting: Busemann calibration/steepness/co-ray line gluing, elliptic 0 < p < 1 p-d'Alembertian convexity vs. p = 2 indefiniteness vs. 2D flat-sliced de Sitter (R_tt = -1 < 0, strict gap), flat-strip and R x Slice splitting isometries, blow-up eps^2 * K -> 0, and non_smooth_sobolev_cheeger_colding_open_boundary; (5) PoissonSprinklingAndBMSBridge: B03 peel deriving discrete_sprinkling_converges_to_lorentzian_limit from Borel-Cantelli summable Poisson void union bounds plus infinite-dim BMS supertranslation edge-mode holonomy, Bondi news bridge, and finite-l cutoff FiberSplit; (6) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and MotherSystem hook, unified Boundary 1 (finite-window non-certification), Boundary 2 (evaluative independence via MetaethicalFirewallWitness and ParamIndep), and sprinkling_and_bms_bridge_synthesis. Explicit limitations and open frontiers (Not proved): unconditional non-smooth synthetic TCD/Cheeger-Colding splitting, general Choquet-Bruhat hyperbolic PDE stability, full 4D non-perturbative quantum gravity resolving Mogni obstructions, unconditional D = 4 selection, and eternal continuum/global splitting certification from finite windows.",
+  "scope": "Unified Heavy Mathlib Analytic lane (PGS1b, LorentzianSpacetimeGravity; strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], downward imports only, zero UniversalKernel, zero DiscreteCausalSpacetime, zero retired CFP11B/CFP12/CFP13B imports) absorbing LorentzianContinuumEmergence (CFP11B), NonlinearNullConeGravity (CFP12), and LorentzianSplittingTheorem (CFP13B) over ONE canonical LorentzianLengthSpace and CausalZigzag/realRadarDist mother structure: (1) LorentzianLengthAndRadar: unified LorentzianLengthSpace (with tau_zero_of_not_prec), unified CausalZigzag and Sormani-Vega realRadarDist metric laws bridged to OperationalSpace.Distinguishability, unified minkowskiProdSpace (specializing to minkowski2DSpace), genuine asymptotic forall eps > 0 proof of minkowskiProd_zero_busemann_gap, delta_n -> 0 sprinkling convergence, and scale-stable continuum dimension power-law selection; (2) NonlinearStrongFieldAndNullCone & PalatiniVariation: 4D Palatini/Deser cubic bootstrap, explicit HasDerivAt Jacobi determinant/sqrt(-det g)/metric/connection Euler-Lagrange variation deriving nonlinear Einstein hVar and palatiniMetricityResidual = 0 -> christoffel4, normal-frame contracted Bianchi identity, weak-field R_00 = laplacian3D Phi closure of GravityAttractionBridge, exact Schwarzschild vacuum/Kretschmann/photon-sphere r = 3GM, nonlinear quadrupole pp-waves, FLRW balance, Bondi dissipation, finite-G_N Gaussian UV damping vs. G_N = 0, and Mogni walls 1-3; (3) FourDimAndSyntheticTCD: Loomis-Carlip KR phase suppression across beta_c, synthetic TCD(K, N) Raychaudhuri-entropic equivalence, Brunn-Minkowski, Bishop-Gromov, Bonnet-Myers, Alexandrov scalar curvature, conditional ConnectedLorentzianTimeSpace chart extraction, conical/fractal countermodels, and conditional D = 3 + 1 Weyl + Keplerian uniqueness; (4) BusemannAndEllipticSplitting: Busemann calibration/steepness/co-ray line gluing, elliptic 0 < p < 1 p-d'Alembertian convexity vs. p = 2 indefiniteness vs. 2D flat-sliced de Sitter (R_tt = -1 < 0, strict gap), flat-strip and R x Slice splitting isometries, blow-up eps^2 * K -> 0, and non_smooth_sobolev_cheeger_colding_open_boundary; (5) PoissonSprinklingAndBMSBridge: B03 peel deriving discrete_sprinkling_converges_to_lorentzian_limit from Borel-Cantelli summable Poisson void union bounds plus infinite-dim BMS supertranslation edge-mode holonomy, Bondi news bridge, and finite-l cutoff FiberSplit; (6) C01AlexandrovRadarChartPeel: C01 peel defining RadarFrameSplittingData and BusemannAnchorFrameData, deriving TCDWithTangentConeUniqueness.tangentConeUnique and invoking tcd_plus_tangent_cone_uniqueness_gives_local_chart, plus exact Minkowski 2D radar witness and branching-geodesic / nonzero-excess obstruction wall (FiberSplit + FinitePrefixFirewall + ParamIndep); (7) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and MotherSystem hook, unified Boundary 1 (finite-window non-certification), Boundary 2 (evaluative independence via MetaethicalFirewallWitness and ParamIndep), sprinkling_and_bms_bridge_synthesis, and c01_radar_synthesis_holds. Explicit limitations and open frontiers (Not proved): unconditional non-smooth synthetic TCD/Cheeger-Colding splitting, general Choquet-Bruhat hyperbolic PDE stability, full 4D non-perturbative quantum gravity resolving Mogni obstructions, unconditional D = 4 selection, and eternal continuum/global splitting certification from finite windows.",
   "source_paths": {
     "LorentzianSpacetimeGravity": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean",
     "LorentzianSpacetimeGravity.BusemannAndEllipticSplitting": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean",
+    "LorentzianSpacetimeGravity.C01AlexandrovRadarChartPeel": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/C01AlexandrovRadarChartPeel.lean",
     "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean",
     "LorentzianSpacetimeGravity.LorentzianLengthAndRadar": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean",
     "LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean",
@@ -7512,8 +8312,9 @@
     "LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean"
   },
   "source_sha256": {
-    "LorentzianSpacetimeGravity": "ce4f957cc088842a453f93554a2ecfc6d1a94072e4f0375ee0d70017eebffc63",
+    "LorentzianSpacetimeGravity": "e9591e389eb0c5f6caf3183a545088b4e24dbf6c4cd67a96e229d3ecdc5bd8aa",
     "LorentzianSpacetimeGravity.BusemannAndEllipticSplitting": "e5f0ce4778b6e50ed8a3fbeca151abdbbb99fdd2615892fb6ec333417642c58c",
+    "LorentzianSpacetimeGravity.C01AlexandrovRadarChartPeel": "9455ea6a8637c645bf2ca2f82e86e99b0402fc1f15655012a9d0b41789e6a82d",
     "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD": "2b623a8b7b35a628f43d02bd181d93285d56b2ecb17de19b056e0b91a2bfa9dd",
     "LorentzianSpacetimeGravity.LorentzianLengthAndRadar": "cd663a8b2152128a834371c99f35c742128914b28069544dcd436e53326a3d42",
     "LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone": "021dc485b18254067ee3e8a59ebf94ea06aa24daef9266acafde55f70414c29c",
@@ -7536,6 +8337,7 @@
     "environment_unsafe": "passed",
     "evaluative_independence_wall": "passed",
     "finite_scale_window_certification_wall": "passed",
+    "finite_scale_window_radar_wall": "passed",
     "finite_window_global_splitting_wall": "passed",
     "forbidden_imports": "passed",
     "headline_type_drift": "passed",
@@ -7547,6 +8349,7 @@
     "mogni_identity_gluing_finite_dim_wall": "passed",
     "mogni_shear_commutator_focusing_wall": "passed",
     "non_smooth_cheeger_colding_unentailed_wall": "passed",
+    "nonzero_branching_excess_chart_wall": "passed",
     "p2_hyperbolic_indefinite_wall": "passed",
     "perturbative_gn_zero_uv_damping_wall": "passed",
     "positive_control": "passed",
@@ -7626,6 +8429,6 @@
     "mode": "lake_no_build_and_leaf_trace_verified",
     "rehash_enabled": false
   },
-  "utc": "20261208T202113Z",
+  "utc": "20261209T053628Z",
   "zero_axiom_expected": []
 }

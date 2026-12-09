@@ -2,13 +2,13 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 138,
+  "manifest_total_modules": 139,
   "role_counts": {
     "archived-capstone": 4,
     "living-lens": 120,
     "spine-constructive": 2,
     "spine-operational": 4,
-    "transverse-bridge": 8
+    "transverse-bridge": 9
   },
   "zero_fan_in_total": 44,
   "duplicate_primitives": {
@@ -163,7 +163,7 @@
       "block_zh": "交叉语境破单标量 (`total_refutes_crossed_relations`)、多环/奇偶/音差阻挫 (`2^p ≠ 3^q`)、并发抽干、OGP 步稳阻障",
       "block_en": "Scalar collapse refuted (`total_refutes_crossed_relations`), cycle/parity/comma frustration (`2^p ≠ 3^q`), concurrent drain, OGP local barrier",
       "construct_zh": "无守门人自生协作 (`APS`)、异质共语 (`CoLanguage`)、双向不介入互镜、复调协同 (`和而不流`)",
-      "construct_en": "Arbiter-free self-generation (`APS`), heterogeneous `CoLanguage`, bilateral non-sovereign mirror, polyphonic coordination"
+      "construct_en": "Arbiter-free self-generation (`APS`), heterogeneous `CoLanguage`, bilateral open mirror, polyphonic coordination"
     },
     {
       "id": "P4",
@@ -634,7 +634,7 @@
     "irreducible_carrier_zh": "爱尔兰根跨载体结构基、`DaoliNativeKernel` 关系核、开放中文关系语义编译器（`daoli-wasm/`）、`28` 组跨文明 `CROSSWALK` 与可追溯铭文桥。",
     "divergence_and_walls_en": "Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).",
     "divergence_and_walls_zh": "编译器严格执行 `独 ⊭`（`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`）拒绝从定律偷渡命令；跨文明对读公开留存大量 `相分` 与 `相反` 条目，绝不强行合流。",
-    "module_count": 8,
+    "module_count": 9,
     "modules": [
       "BecomingPalomarFacade",
       "BoundaryCalculus",
@@ -643,13 +643,14 @@
       "DaoliL2",
       "DaoliUCIC",
       "StructuralBasis",
-      "WenLi"
+      "WenLi",
+      "WenLiAbduce"
     ],
     "verified_pillar_coverage": {
-      "P1": 7,
-      "P2": 6,
-      "P3": 6,
-      "P4": 7
+      "P1": 8,
+      "P2": 7,
+      "P3": 7,
+      "P4": 8
     }
   },
   "archived_capstones": [
@@ -1547,7 +1548,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 7,
+      "fan_in": 8,
       "file_count": 3,
       "direct_pillars": [
         "P3"
@@ -3680,7 +3681,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 10,
+      "file_count": 12,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3876,7 +3877,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 3,
-      "file_count": 6,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3890,7 +3891,8 @@
       "periphery_deps": [
         "CFP9AnalyticFrontiers",
         "OperationalSpace",
-        "QuantumFrontierFoundations"
+        "QuantumFrontierFoundations",
+        "UmegakiDPI"
       ]
     },
     {
@@ -3991,7 +3993,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4015,7 +4017,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 1,
-      "file_count": 8,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4238,8 +4240,8 @@
       "mathlib": false,
       "role": "transverse-bridge",
       "lens": "T-common-ground",
-      "fan_in": 0,
-      "file_count": 9,
+      "fan_in": 1,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4256,6 +4258,27 @@
         "DaoliGrammar",
         "DaoliL2",
         "DaoliUCIC"
+      ]
+    },
+    {
+      "module": "WenLiAbduce",
+      "source": "wen-li-abduce/WenLiAbduce.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "WenLi"
       ]
     }
   ]

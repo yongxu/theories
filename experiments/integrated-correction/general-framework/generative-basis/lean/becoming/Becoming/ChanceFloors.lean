@@ -1,5 +1,4 @@
 import Becoming.Weighted
-import Becoming.LegacyPrelude
 
 /-!
 # Chance floors: what pointwise continuation of a due protection gives under a law of chance
@@ -80,7 +79,7 @@ theorem repair_covers_target_and_candidate (domain : List Ω)
    fun h _ occurs => by
       show (target demand oldWorks h || candidate h) = true
       rw [occurs]
-      exact or_true _⟩
+      exact Bool.or_true _⟩
 
 /-- **A candidate working at a weighted entry where the protection was not due raises the
 mass.** -/
@@ -91,7 +90,7 @@ theorem repair_adds_new_protection (domain : List Ω)
     mass domain weight (target demand oldWorks) <
       mass domain weight (repair demand oldWorks candidate) :=
   mass_lt_of_added weight positive notOldTarget
-    (show (target demand oldWorks h || candidate h) = true by rw [added]; exact or_true _)
+    (show (target demand oldWorks h || candidate h) = true by rw [added]; exact Bool.or_true _)
     (repair_covers_target_and_candidate domain demand oldWorks candidate).1 member
 
 /-- **Positive chance can miss a due protection**: both conditions have positive mass, the new

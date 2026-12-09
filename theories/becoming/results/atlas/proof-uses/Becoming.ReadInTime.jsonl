@@ -13,7 +13,7 @@
 {"name": "Becoming.ReadInTime.early", "uses": ["Becoming.Pace.paced_succ", "Becoming.ReadInTime.turn_before"]}
 {"name": "Becoming.ReadInTime.held_counts", "uses": ["Becoming.ReadInTime.powers_eq_pow", "Becoming.RuleShaping.orbit_held"]}
 {"name": "Becoming.ReadInTime.held_le", "uses": ["Becoming.DrawnShaping.drawn_locks", "Becoming.Ideals.Preorder.refl", "Becoming.Pace.paced_fast_succ", "Becoming.RuleCapture.CarrierCounts.select_mono"]}
-{"name": "Becoming.ReadInTime.held_past", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.ReadInTime.held_counts", "Becoming.ReadInTime.powers_base_le", "Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.bernoulli_powers", "Becoming.mul_assoc_nat"]}
+{"name": "Becoming.ReadInTime.held_past", "uses": ["Becoming.Naturals.mul_right_comm", "Becoming.Naturals.sub_pos_of_lt", "Becoming.ReadInTime.held_counts", "Becoming.ReadInTime.powers_base_le", "Becoming.RuleCapture.CarrierCounts.other_pos", "Becoming.bernoulli_powers", "Becoming.mul_assoc_nat"]}
 {"name": "Becoming.ReadInTime.in_time_earlier", "uses": ["Becoming.ReadInTime.late_never_falls", "Becoming.RuleCapture.CarrierCounts.lower", "Becoming.add_sub_of_le"]}
 {"name": "Becoming.ReadInTime.kept_early_iff", "uses": ["Becoming.ClosedCapture.Thinned.lossStep_accrues", "Becoming.DrawnShaping.drawn_favours_iff", "Becoming.DrawnShaping.drawn_locks", "Becoming.ReadInTime.early", "Becoming.ReadInTime.kept_iff"]}
 {"name": "Becoming.ReadInTime.kept_iff", "uses": ["Becoming.ClosedCapture.Thinned.read_late_kept", "Becoming.ClosedCapture.Thinned.rule_read", "Becoming.DrawnShaping.drawn_favours_iff", "Becoming.DrawnShaping.shaped_le_iff"]}

@@ -910,6 +910,26 @@ theorem responsive_dependent : responsiveWeb.Dependent
   | _, .far, _, .herd, no => nomatch no
   | _, .far, _, .den, _ => Nat.le_refl 1
 
+/-- The trophic web admits the forest at step 2 where the responsive web does not. -/
+theorem responsive_forest_exceeds : web.Exceeds web.level responsiveWeb.level :=
+  have yes : web.Admits (web.level 2) 2 .forest := fun c requires => match c, requires with
+    | .growth, _ => Nat.succ_le_succ (Nat.zero_le 1)
+    | .herd, no => nomatch no
+    | .den, no => nomatch no
+  have no : ¬web.Admits (responsiveWeb.level 2) 2 .forest :=
+    fun admits => Nat.not_succ_le_zero 0 (admits .growth trivial)
+  ⟨2, .forest, yes, no⟩
+
+/-- The responsive web admits the deer at step 1 where the trophic web does not. -/
+theorem responsive_deer_exceeds : web.Exceeds responsiveWeb.level web.level :=
+  have yes : web.Admits (responsiveWeb.level 1) 1 .deer := fun c requires => match c, requires with
+    | .growth, no => nomatch no
+    | .herd, _ => Nat.le_refl 1
+    | .den, no => nomatch no
+  have no : ¬web.Admits (web.level 1) 1 .deer :=
+    fun admits => Nat.not_succ_le_zero 0 (admits .herd trivial)
+  ⟨1, .deer, yes, no⟩
+
 /-- The forest and the sun: nothing else gives to a condition either of them requires. -/
 def fed : Formation → Prop
   | .sun => True

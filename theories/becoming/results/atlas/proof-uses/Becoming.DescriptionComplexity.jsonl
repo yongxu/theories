@@ -10,7 +10,7 @@
 {"name": "Becoming.DescriptionComplexity.half_odd", "uses": ["Becoming.DescriptionComplexity.half_double"]}
 {"name": "Becoming.DescriptionComplexity.input_by_value_no_overhead", "uses": ["Becoming.DescriptionComplexity.room_of_ge", "Becoming.DescriptionComplexity.size_word"]}
 {"name": "Becoming.DescriptionComplexity.invariance", "uses": []}
-{"name": "Becoming.DescriptionComplexity.invariance_fails_when_input_charged_by_value", "uses": ["Becoming.DescriptionComplexity.input_by_value_no_overhead", "Becoming.DescriptionComplexity.room_of_ge", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.DescriptionComplexity.wallRun_mono", "Becoming.DescriptionComplexity.wall_lower", "Becoming.DescriptionComplexity.wall_universal", "Becoming.Naturals.succ_ne_zero"]}
+{"name": "Becoming.DescriptionComplexity.invariance_fails_when_input_counted_by_value", "uses": ["Becoming.DescriptionComplexity.input_by_value_no_overhead", "Becoming.DescriptionComplexity.room_of_ge", "Becoming.DescriptionComplexity.size_le_iff", "Becoming.DescriptionComplexity.wallRun_mono", "Becoming.DescriptionComplexity.wall_lower", "Becoming.DescriptionComplexity.wall_universal", "Becoming.Naturals.succ_ne_zero"]}
 {"name": "Becoming.DescriptionComplexity.lt_word", "uses": ["Becoming.Naturals.lt_two_pow"]}
 {"name": "Becoming.DescriptionComplexity.more_fuel", "uses": []}
 {"name": "Becoming.DescriptionComplexity.no_certifier_without_bound", "uses": ["Becoming.DescriptionComplexity.chaitin_limit"]}

@@ -38,8 +38,8 @@ class FinalFormAuditTests(unittest.TestCase):
         self.assertEqual(bv["closure_modules"], 619)
         self.assertEqual(bv["core_modules"], 596)
         self.assertEqual(bv["kernel_modules"], 9)
-        self.assertEqual(bv["declarations"], 40776)
-        self.assertEqual(bv["theorems"], 28622)
+        self.assertEqual(bv["declarations"], 40793)
+        self.assertEqual(bv["theorems"], 28638)
         self.assertEqual(bv["toolchain"], "v4.30.0-rc2")
 
     def test_02_periphery_manifest_counts_reconcile(self) -> None:

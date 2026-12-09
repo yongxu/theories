@@ -1,5 +1,5 @@
 import Becoming.Gated
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # Copying: reproducing a sequence token by token from a shared pool
@@ -106,7 +106,7 @@ def final : List β → Option β
   | _ :: y :: rest => final (y :: rest)
 
 theorem nth_setAt_self : ∀ (b : List β) (i : Nat) {old : β} (x : β),
-    nth b i = some old → nth (setAt b i x) i = some x
+    CoreHelpers.nth b i = some old → CoreHelpers.nth (setAt b i x) i = some x
   | [], _, _, _, h => nomatch h
   | _ :: _, 0, _, _, _ => rfl
   | _ :: xs, i + 1, _, x, h => nth_setAt_self xs i x h
@@ -855,7 +855,7 @@ def defects : List α → List α → Nat
 /-- The reference reading `ref` agrees with the template `t` at site `i`, where both have a
 token there. -/
 def FaithfulAt (ref : Nat → Option α) (t : List α) (i : Nat) : Prop :=
-  ∀ x y, ref i = some x → nth t i = some y → x = y
+  ∀ x y, ref i = some x → CoreHelpers.nth t i = some y → x = y
 
 /-- Draw `c` from the free support. -/
 def drawSupport (c : Nat) (s : Scan α) : Scan α :=
@@ -872,7 +872,7 @@ def exchangeAt (ce i : Nat) (x : α) (s : Scan α) : Option α → Scan α
     else s
 
 /-- Exchange the token at site `i` for `x`. -/
-def exchange (ce i : Nat) (x : α) (s : Scan α) : Scan α := exchangeAt ce i x s (nth s.built i)
+def exchange (ce i : Nat) (x : α) (s : Scan α) : Scan α := exchangeAt ce i x s (CoreHelpers.nth s.built i)
 
 /-- Inspect site `i` against the reference token, drawing `ci`, then exchange. -/
 def inspectAt (ci ce i : Nat) (s : Scan α) : Option α → Option α → Scan α
@@ -882,7 +882,7 @@ def inspectAt (ci ce i : Nat) (s : Scan α) : Option α → Option α → Scan �
 
 /-- Inspect site `i` against the reference reading `ref`. -/
 def inspect (ci ce : Nat) (ref : Nat → Option α) (i : Nat) (s : Scan α) : Scan α :=
-  inspectAt ci ce i s (ref i) (nth s.built i)
+  inspectAt ci ce i s (ref i) (CoreHelpers.nth s.built i)
 
 /-- Inspect the sites in turn. -/
 def scanSites (ci ce : Nat) (ref : Nat → Option α) : List Nat → Scan α → Scan α
@@ -896,8 +896,8 @@ theorem defects_self : ∀ t : List α, defects t t = 0
     rw [if_pos rfl, defects_self as]
 
 /-- Setting a defective site to the template's token removes one defect. -/
-theorem defects_fix : ∀ (t b : List α) (i : Nat) {x old : α}, nth t i = some x →
-    nth b i = some old → old ≠ x → defects t (setAt b i x) + 1 = defects t b
+theorem defects_fix : ∀ (t b : List α) (i : Nat) {x old : α}, CoreHelpers.nth t i = some x →
+    CoreHelpers.nth b i = some old → old ≠ x → defects t (setAt b i x) + 1 = defects t b
   | [], _, _, _, _, ht, _, _ => nomatch ht
   | _ :: _, [], _, _, _, _, hb, _ => nomatch hb
   | a :: as, c :: cs, 0, x, old, ht, hb, ne => by
@@ -913,8 +913,8 @@ theorem defects_fix : ∀ (t b : List α) (i : Nat) {x old : α}, nth t i = some
     rw [Nat.add_assoc, defects_fix as cs i ht hb ne]
 
 /-- Setting a correct site to another token adds one defect. -/
-theorem defects_break : ∀ (t b : List α) (i : Nat) {x y : α}, nth t i = some y →
-    nth b i = some y → x ≠ y → defects t (setAt b i x) = defects t b + 1
+theorem defects_break : ∀ (t b : List α) (i : Nat) {x y : α}, CoreHelpers.nth t i = some y →
+    CoreHelpers.nth b i = some y → x ≠ y → defects t (setAt b i x) = defects t b + 1
   | [], _, _, _, _, ht, _, _ => nomatch ht
   | _ :: _, [], _, _, _, _, hb, _ => nomatch hb
   | a :: as, c :: cs, 0, x, y, ht, hb, ne => by
@@ -930,7 +930,7 @@ theorem defects_break : ∀ (t b : List α) (i : Nat) {x y : α}, nth t i = some
     rw [Nat.add_assoc, defects_break as cs i ht hb ne]
 
 /-- Setting a site beyond the template leaves the defects as they were. -/
-theorem defects_beyond : ∀ (t b : List α) (i : Nat) (x : α), nth t i = none →
+theorem defects_beyond : ∀ (t b : List α) (i : Nat) (x : α), CoreHelpers.nth t i = none →
     defects t (setAt b i x) = defects t b
   | [], [], _, _, _ => rfl
   | [], _ :: _, 0, _, _ => rfl
@@ -945,16 +945,16 @@ theorem defects_beyond : ∀ (t b : List α) (i : Nat) (x : α), nth t i = none 
 /-- An exchange towards a token the template holds at the site, or a site beyond it, never
 increases the defects. -/
 theorem exchange_le (t : List α) (ce i : Nat) (x : α) (s : Scan α)
-    (faithful : ∀ y, nth t i = some y → x = y) :
+    (faithful : ∀ y, CoreHelpers.nth t i = some y → x = y) :
     defects t (exchange ce i x s).built ≤ defects t s.built := by
-  show defects t (exchangeAt ce i x s (nth s.built i)).built ≤ defects t s.built
-  match hb : nth s.built i with
+  show defects t (exchangeAt ce i x s (CoreHelpers.nth s.built i)).built ≤ defects t s.built
+  match hb : CoreHelpers.nth s.built i with
   | none => exact Nat.le_refl _
   | some old =>
     refine ite_cases (fun r : Scan α => defects t r.built ≤ defects t s.built) (fun ⟨ne, _, _⟩ => ?_)
       (fun _ => Nat.le_refl _)
     show defects t (setAt s.built i x) ≤ defects t s.built
-    match ht : nth t i with
+    match ht : CoreHelpers.nth t i with
     | none => exact Nat.le_of_eq (defects_beyond t s.built i x ht)
     | some y =>
       have e : x = y := faithful y ht
@@ -964,8 +964,8 @@ theorem exchange_le (t : List α) (ce i : Nat) (x : α) (s : Scan α)
 /-- An inspection against a faithful reference never increases the defects. -/
 theorem inspect_le {t : List α} {ref : Nat → Option α} {i : Nat} (faithful : FaithfulAt ref t i)
     (ci ce : Nat) (s : Scan α) : defects t (inspect ci ce ref i s).built ≤ defects t s.built := by
-  show defects t (inspectAt ci ce i s (ref i) (nth s.built i)).built ≤ defects t s.built
-  match hr : ref i, hb : nth s.built i with
+  show defects t (inspectAt ci ce i s (ref i) (CoreHelpers.nth s.built i)).built ≤ defects t s.built
+  match hr : ref i, hb : CoreHelpers.nth s.built i with
   | none, _ => exact Nat.le_refl _
   | some _, none => exact Nat.le_refl _
   | some x, some _ =>
@@ -986,12 +986,12 @@ theorem inspect_le_iff (ci ce : Nat) (t : List α) (ref : Nat → Option α) (i 
       have h := never ⟨none, [], t, [x], ci + ce, 0⟩
       have broken : (inspect ci ce ref i (⟨none, [], t, [x], ci + ce, 0⟩ : Scan α)).built =
           setAt t i x := by
-        show (inspectAt ci ce i ⟨none, [], t, [x], ci + ce, 0⟩ (ref i) (nth t i)).built = _
+        show (inspectAt ci ce i ⟨none, [], t, [x], ci + ce, 0⟩ (ref i) (CoreHelpers.nth t i)).built = _
         rw [hr, ht]
         show (if ci ≤ ci + ce then exchange ce i x (drawSupport ci ⟨none, [], t, [x], ci + ce, 0⟩)
           else _).built = _
         rw [if_pos (Nat.le_add_right ci ce)]
-        show (exchangeAt ce i x (drawSupport ci ⟨none, [], t, [x], ci + ce, 0⟩) (nth t i)).built = _
+        show (exchangeAt ce i x (drawSupport ci ⟨none, [], t, [x], ci + ce, 0⟩) (CoreHelpers.nth t i)).built = _
         rw [ht]
         have avail : 0 < countOf x [x] := by
           rw [countOf_self]
@@ -1015,11 +1015,11 @@ theorem scan_le {t : List α} {ref : Nat → Option α} (ci ce : Nat) :
 inspection leaves `x` there exactly when the pool holds `x` and the support covers the draws of
 inspection and exchange. -/
 theorem inspect_matches_iff (ci ce : Nat) {ref : Nat → Option α} {i : Nat} {x old : α}
-    (s : Scan α) (hr : ref i = some x) (hb : nth s.built i = some old) (ne : old ≠ x) :
-    nth (inspect ci ce ref i s).built i = some x ↔ ci + ce ≤ s.free ∧ 0 < countOf x s.pool := by
-  show nth (inspectAt ci ce i s (ref i) (nth s.built i)).built i = some x ↔ _
+    (s : Scan α) (hr : ref i = some x) (hb : CoreHelpers.nth s.built i = some old) (ne : old ≠ x) :
+    CoreHelpers.nth (inspect ci ce ref i s).built i = some x ↔ ci + ce ≤ s.free ∧ 0 < countOf x s.pool := by
+  show CoreHelpers.nth (inspectAt ci ce i s (ref i) (CoreHelpers.nth s.built i)).built i = some x ↔ _
   rw [hr, hb]
-  show nth (if ci ≤ s.free then exchange ce i x (drawSupport ci s) else s).built i = some x ↔ _
+  show CoreHelpers.nth (if ci ≤ s.free then exchange ce i x (drawSupport ci s) else s).built i = some x ↔ _
   match Nat.decLe ci s.free with
   | isFalse nle =>
     rw [if_neg nle]
@@ -1027,7 +1027,7 @@ theorem inspect_matches_iff (ci ce : Nat) {ref : Nat → Option α} {i : Nat} {x
       fun ⟨cover, _⟩ => absurd (Nat.le_trans (Nat.le_add_right ci ce) cover) nle⟩
   | isTrue le =>
     rw [if_pos le]
-    show nth (exchangeAt ce i x (drawSupport ci s) (nth s.built i)).built i = some x ↔ _
+    show CoreHelpers.nth (exchangeAt ce i x (drawSupport ci s) (CoreHelpers.nth s.built i)).built i = some x ↔ _
     rw [hb]
     match Nat.decLt 0 (countOf x s.pool), Nat.decLe ce (s.free - ci) with
     | isTrue pos, isTrue left =>
@@ -1065,7 +1065,7 @@ theorem defects_zero_iff : ∀ (t b : List α), b.length = t.length → (defects
           (Nat.not_succ_le_zero 0),
         fun same => absurd (List.cons.inj same).1.symm ne⟩
 
-theorem countOf_setAt (a : α) : ∀ (b : List α) (i : Nat) {old : α} (x : α), nth b i = some old →
+theorem countOf_setAt (a : α) : ∀ (b : List α) (i : Nat) {old : α} (x : α), CoreHelpers.nth b i = some old →
     countOf a (setAt b i x) + countOf a [old] = countOf a b + countOf a [x]
   | [], _, _, _, h => nomatch h
   | c :: cs, 0, old, x, h => by
@@ -1094,9 +1094,9 @@ theorem countOf_remove (a x : α) (pool : List α) (pos : 0 < countOf x pool) :
 theorem exchange_keeps_counts (ce i : Nat) (x : α) (s : Scan α) (a : α) :
     countOf a ((exchange ce i x s).built ++ (exchange ce i x s).pool) =
       countOf a (s.built ++ s.pool) := by
-  show countOf a ((exchangeAt ce i x s (nth s.built i)).built ++
-    (exchangeAt ce i x s (nth s.built i)).pool) = _
-  match hb : nth s.built i with
+  show countOf a ((exchangeAt ce i x s (CoreHelpers.nth s.built i)).built ++
+    (exchangeAt ce i x s (CoreHelpers.nth s.built i)).pool) = _
+  match hb : CoreHelpers.nth s.built i with
   | none => rfl
   | some old =>
     refine ite_cases (fun r : Scan α => countOf a (r.built ++ r.pool) = countOf a (s.built ++ s.pool))
@@ -1110,9 +1110,9 @@ theorem exchange_keeps_counts (ce i : Nat) (x : α) (s : Scan α) (a : α) :
 theorem inspect_keeps_counts (ci ce : Nat) (ref : Nat → Option α) (i : Nat) (s : Scan α) (a : α) :
     countOf a ((inspect ci ce ref i s).built ++ (inspect ci ce ref i s).pool) =
       countOf a (s.built ++ s.pool) := by
-  show countOf a ((inspectAt ci ce i s (ref i) (nth s.built i)).built ++
-    (inspectAt ci ce i s (ref i) (nth s.built i)).pool) = _
-  match ref i, nth s.built i with
+  show countOf a ((inspectAt ci ce i s (ref i) (CoreHelpers.nth s.built i)).built ++
+    (inspectAt ci ce i s (ref i) (CoreHelpers.nth s.built i)).pool) = _
+  match ref i, CoreHelpers.nth s.built i with
   | none, _ => rfl
   | some _, none => rfl
   | some x, some _ =>

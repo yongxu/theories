@@ -356,7 +356,7 @@
         "Becoming.ReadInTime.turned_early_iff",
         "Becoming.ReadInTime.turned_iff"
       ],
-      "sha256": "da8ea4288ae54e3737eec757825cdcef3098776e9dd365ef6641666f5a8105ec"
+      "sha256": "50ab7e410663ff010db2c2e78838cecbded1ed31c4719e098296082b0c6cdbb0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnShaping.lean",
@@ -426,7 +426,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

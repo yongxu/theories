@@ -1,7 +1,6 @@
 import Becoming.Actuation
 import Becoming.TreeSearch
 import Becoming.FaultEnvelopes
-import Becoming.LegacyPrelude
 
 /-!
 # Transactions: a gate of certified readings and approvals, and the monitor it makes

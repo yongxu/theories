@@ -784,7 +784,7 @@ theorem sharedPool_uncond_breaches (sp : SharedPoolParams)
     ∃ t : Nat, t ≤ (sp.R₀ - sp.floor) / ((sp.d₁ + sp.d₂) - (sp.Y + sp.c₂)) + 1 ∧
       sharedOrbitUncond sp t < sp.floor := by
   let Δ := (sp.d₁ + sp.d₂) - (sp.Y + sp.c₂)
-  have hΔ : 0 < Δ := SupportGated.sub_pos_of_lt hDrain
+  have hΔ : 0 < Δ := Naturals.sub_pos_of_lt hDrain
   let q := (sp.R₀ - sp.floor) / Δ
   have hDecomp := CoreHelpers.div_mod_decomp hΔ (sp.R₀ - sp.floor)
   have hDiffLt : sp.R₀ - sp.floor < (q + 1) * Δ := by

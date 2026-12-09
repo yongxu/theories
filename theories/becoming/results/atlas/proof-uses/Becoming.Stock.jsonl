@@ -1,6 +1,3 @@
-{"name": "Becoming.Amounts.network_sublevel_closed", "uses": ["Becoming.Amounts.toOrderedScale_interchange", "Becoming.Amounts.toOrderedScale_rightCancellative", "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links", "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant"]}
-{"name": "Becoming.Amounts.toOrderedScale_interchange", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm"]}
-{"name": "Becoming.Amounts.toOrderedScale_rightCancellative", "uses": ["Becoming.Amounts.le_of_add_le_add_right"]}
 {"name": "Becoming.Run.draws_iff_replenishes", "uses": ["Becoming.Run.replenishes_of_draws", "Becoming.Run.step", "Becoming.Stock.draws_of_replenishes"]}
 {"name": "Becoming.Run.replenishes_of_draws", "uses": ["Becoming.Run.step", "Becoming.Stock.replenishes_of_draws"]}
 {"name": "Becoming.Run.stockFlow_balances", "uses": ["Becoming.Run.step", "Becoming.Run.stockFlow_balances_iff"]}

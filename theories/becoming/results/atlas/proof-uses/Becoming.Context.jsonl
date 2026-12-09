@@ -1,7 +1,18 @@
 {"name": "Becoming.ChangingContext.ends", "uses": []}
+{"name": "Becoming.Contextual.Consistent.proper", "uses": []}
 {"name": "Becoming.Contextual.Glues.agree", "uses": []}
-{"name": "Becoming.Contextual.glues_iff_agree", "uses": ["Becoming.Contextual.Glues.agree"]}
+{"name": "Becoming.Contextual.Proper.consistent", "uses": []}
+{"name": "Becoming.Contextual.Reports.consistent", "uses": []}
+{"name": "Becoming.Contextual.Reports.proper", "uses": ["Becoming.Contextual.Consistent.proper", "Becoming.Contextual.Reports.consistent"]}
+{"name": "Becoming.Contextual.conflict_irrefl", "uses": []}
+{"name": "Becoming.Contextual.conflict_symm", "uses": []}
+{"name": "Becoming.Contextual.consistent_unit_iff_agree", "uses": []}
+{"name": "Becoming.Contextual.glues_iff_agree", "uses": ["Becoming.Contextual.Glues.agree", "Becoming.Contextual.consistent_unit_iff_agree", "Becoming.Contextual.one_reports_iff_glues", "Becoming.Contextual.reports_of_consistent_with_picker"]}
 {"name": "Becoming.Contextual.not_glues", "uses": []}
+{"name": "Becoming.Contextual.one_reports_iff_glues", "uses": []}
+{"name": "Becoming.Contextual.proper_unit_iff_agree", "uses": ["Becoming.Contextual.Consistent.proper", "Becoming.Contextual.Proper.consistent", "Becoming.Contextual.consistent_unit_iff_agree"]}
+{"name": "Becoming.Contextual.reports_of_consistent_with_picker", "uses": []}
+{"name": "Becoming.Contextual.reports_of_proper_with_picker", "uses": ["Becoming.Contextual.Proper.consistent", "Becoming.Contextual.reports_of_consistent_with_picker"]}
 {"name": "Becoming.Specker.local_", "uses": []}
 {"name": "Becoming.Specker.marks_other", "uses": []}
 {"name": "Becoming.Specker.marks_self", "uses": []}

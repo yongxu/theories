@@ -8,7 +8,7 @@
 {"name": "Becoming.JudgingTogether.jury_correct_pos_iff", "uses": ["Becoming.JudgingTogether.jury_complement", "Becoming.JudgingTogether.jury_error_pos_iff", "Becoming.Naturals.add_sub_cancel_left"]}
 {"name": "Becoming.JudgingTogether.jury_error_pos_iff", "uses": ["Becoming.JudgingTogether.jury_vs_one", "Becoming.JudgingTogether.unanimous_error_le"]}
 {"name": "Becoming.JudgingTogether.jury_error_tends_to_one", "uses": ["Becoming.JudgingTogether.jury_complement", "Becoming.JudgingTogether.jury_vanishes", "Becoming.Naturals.add_sub_cancel_left"]}
-{"name": "Becoming.JudgingTogether.jury_improves", "uses": ["Becoming.JudgingTogether.binom_pos", "Becoming.JudgingTogether.jury_step", "Becoming.Naturals.two_mul", "Becoming.SupportGated.sub_pos_of_lt"]}
+{"name": "Becoming.JudgingTogether.jury_improves", "uses": ["Becoming.JudgingTogether.binom_pos", "Becoming.JudgingTogether.jury_step", "Becoming.Naturals.sub_pos_of_lt", "Becoming.Naturals.two_mul"]}
 {"name": "Becoming.JudgingTogether.jury_share", "uses": ["Becoming.ConditionalWeights.mass_eq_total", "Becoming.ConditionalWeights.whole_typical", "Becoming.Typicality.mem_courses_iff", "Becoming.Typicality.total_congr_mem"]}
 {"name": "Becoming.JudgingTogether.jury_step", "uses": ["Becoming.JudgingTogether.jury_balance", "Becoming.add_right_cancel", "Becoming.add_sub_of_le"]}
 {"name": "Becoming.JudgingTogether.jury_tail", "uses": ["Becoming.JudgingTogether.jury_vs_one", "Becoming.Loops.pow_mul_nat", "Becoming.Naturals.mul_pow_eq", "Becoming.Naturals.two_mul", "Becoming.Typicality.concentrated", "Becoming.mul_assoc_nat", "Becoming.mul_turn"]}

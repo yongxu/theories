@@ -6,8 +6,10 @@
 {"name": "Becoming.Learning.Shift.right_same", "uses": ["Becoming.Learning.lumped_world_right"]}
 {"name": "Becoming.Learning.Shift.wrong_both", "uses": ["Becoming.Learning.lumped_right_iff"]}
 {"name": "Becoming.Learning.Training.fit_right_iff", "uses": []}
+{"name": "Becoming.Learning.Training.free_iff_rel", "uses": []}
 {"name": "Becoming.Learning.Training.loss_through", "uses": []}
-{"name": "Becoming.Learning.Training.unselected_beyond_data", "uses": ["Becoming.FinitePrefixFirewall.unselected_beyond_agree"]}
+{"name": "Becoming.Learning.Training.through_iff_closed_converse", "uses": []}
+{"name": "Becoming.Learning.Training.unselected_beyond_data", "uses": ["Becoming.Learning.Training.free_iff_rel", "Becoming.Learning.Training.through_iff_closed_converse", "Becoming.«逆闭则随选»"]}
 {"name": "Becoming.Learning.Training.web_selectsThrough_iff", "uses": []}
 {"name": "Becoming.Learning.answer_orbit_length", "uses": []}
 {"name": "Becoming.Learning.back_made", "uses": ["Becoming.Learning.back_prefix", "Becoming.gap_of_lt"]}

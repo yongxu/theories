@@ -823,7 +823,7 @@
     {
       "path": "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md",
       "role": "provenance",
-      "sha256": "a00702ea109a1324f5a2e7a2636909cf197a095341b6a248ca1bc153a10358b4"
+      "sha256": "b80467c07db24b46186b03bce3e310380e7ca73b44cf16857a2ec226e98b7519"
     },
     {
       "path": "theories/becoming/topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md",
@@ -848,7 +848,7 @@
     {
       "path": "theories/becoming/topics/INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md",
       "role": "provenance",
-      "sha256": "bfe8ac1e5e8f5854f0c8712a7775a2f1cdca2365f0684690332a91d383229091"
+      "sha256": "f594e3f81711efa3464e298b77a1cab656c9f662039241bb1ced3fc1b6ecfc8d"
     },
     {
       "path": "theories/becoming/topics/RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.md",
@@ -873,12 +873,12 @@
     {
       "path": "theories/becoming/topics/GRAND-LOOP-ATLAS-AND-NUCLEATION.md",
       "role": "provenance",
-      "sha256": "9766642d8b26f6d848ad35def34acb413f99448e08678ce74af7d25f9fadb7ad"
+      "sha256": "f07dcc0732edf08bee4b99d870aeb4d46dd9495020b9f2b353d794d1597a7824"
     },
     {
       "path": "theories/becoming/topics/GRAND-LOOP-ATLAS-AND-NUCLEATION.zh.md",
       "role": "provenance",
-      "sha256": "0e321cceaca600959bb4f6788597f742870e3a45d729ac30e1ab515c6f40f6fc"
+      "sha256": "86693e92beab52a668aebfa3a45acf8e090542a0b15f9e2ccf7527dd51fdade6"
     },
     {
       "path": "sources/15-codex-theory-conversations/2026-12-09-sd5-beyond-game-living-counter-attractor.md",
@@ -1072,6 +1072,9 @@
     },
     {
       "en": "2026-12-09 (Row SD9): Added zero-axiom Init-only LoopUnificationAndNucleation (93 authored module theorems, 16 registered in MODULE_SPECS; unified 18-module receipt 83523fe0dcb617c545fb4a625674202c3cda86f1157d2b8d705bb63518a093d4 with 916 authored theorems / 2667 authored declarations, 361 anti-drift theorems, 0 axioms, 22/22 tampers) + extended CoAlignmentGrandUnification.StrategicStruggleSeamBridge (45 authored module theorems; unified 9-module receipt a3fb8e7a2682cff751d90d9d331d1fc731619e9ba3860c1432b708f2e1d6bedb with 399 authored theorems / 1426 authored declarations, 0 axioms, 22/22 tampers), formalizing spontaneous nucleation across kLocCrit -> kCrit with 4 failure walls, SD6->SD8 gamma=1 folding, SD7<->SD8 bridge, and 10-loop unification + dual 验 ⊭ / 独 ⊭ boundaries; added pre-registered grand-loop-phase-lab (N=80/regime, 4 PASS / 4 DEFEATED under NEVER_CERTIFIED_BY_FINITE_LOGS, 7/7 tests OK, indexed in tests.json), published bilingual GRAND-LOOP-ATLAS-AND-NUCLEATION.{zh,md}, and synced Paper 28 & Paper 35 receipt SHA/counts."
+    },
+    {
+      "en": "2026-12-09 (Row SD10): Refactored tools/non_sovereign_mirror/mirror_core.py into stdlib modules (detectors.py, action_gate.py, cards.py, loop_tracker.py) with 100% export parity (101/101 symbols preserved across WENLI2 + DMF1 + OM3), added dormant-in-health SD5-SD9 loop trackers (ESCALATION_LOOP_RISK, RELATIONAL_DORMANT/ADVERSARIAL_CAPTURE fuse, bounded CoLearningSessionTracker; 43/43 tests OK under -B -O -W error), and synced GRAND-LOOP-ATLAS-AND-NUCLEATION.{md,zh.md} §5.3 SHA-256s."
     }
   ]
 }

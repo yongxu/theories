@@ -157,12 +157,12 @@ Pre-registered pure-Python-3-stdlib lab (`grand-loop-phase-lab-sd5-sd9-v1`, veri
 | **C · Spontaneous Nucleation (`SD9`)** | `H_C1` **PASS**: `C1_healthy_semipermeable_pocket` (`k0 = 2 → kLocCrit = 4 → kCrit = 10`, `r0 = 4.2 >= rMin = 3.0`) achieves `80/80` nucleation, mean final `k = 22.175`, `0/80` corruption | `H_C2_WALL` **DEFEATED**: `C2` (`< rMin`) `0/80` nucleation; `C3` broken outer shield `5/80` `kLocCrit`, `0/80` nucleation; `C4` inward backflow + `obs_lag = 10` `80/80` corruption, `0/80` nucleation |
 | **D · Co-Learning Anti-Atrophy (`SD6`)** | `H_D1` **PASS**: `D2_guarded_bidirectional_colearning` keeps `80/80` agency & `80/80` shift survival vs. `D1` passive (`1/80 = 0.0125` agency, `0/80` shift survival) | `H_D2_WALL` **DEFEATED**: `D3_time_margin_depletion_collapse_wall` (`margin = 0.15`, `speed_mult = 2.5`) hits `91.43%` probe bypass, `0/80` agency & `0/80` shift survival |
 
-### 5.3 Refactored `Open Mirror` Runtime Ledger (`tools/non_sovereign_mirror/`, `用 ▷` — Staged Behind `DMF1`)
+### 5.3 Refactored `Open Mirror` Runtime Ledger (`tools/non_sovereign_mirror/`, `用 ▷` — Live Integration on `SD10`)
 
-Verified in isolated branch `swarm-mirror-refactor-72f16849` @ `9543d1a99ac39bdabb10818d79a4c4c752d6d5db` (preserved at `refs/salvage/sd9-mirror-refactor-20261209`, based on post-`WENLI2` `main` `2271746db8`; held cleanly off `tools/non_sovereign_mirror/` in `SD9` while `DMF1` `order: 362` lands first, for conflict-free rebase right behind `DMF1`):
-- **Modular Split:** `detectors.py`, `action_gate.py`, `cards.py`, and `loop_tracker.py` cleanly split behind `mirror_core.py` as a 100% backwards-compatible facade re-exporting all `32` public symbols from `main` (`MISSING_EXPORTS: []`) plus `WENLI2` (`mirror_grow_candidates`) hooks.
-- **Additive `SD5–SD9` Loop Detectors:** `ESCALATION_LOOP_RISK` (`SD8`), `RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED` (`SD5`/`SD7`), and bounded `CoLearningSessionTracker` (`max_sessions=64`, `SD6`/`SD7`), never overriding `OBSTRUCTED` or `验 ⊭`/`独 ⊭`.
-- **Unit Test Suite (`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`):** **`Ran 36 tests` — `OK`** (`1.694s` verifier rerun / `2.496s` author run, zero `__pycache__`).
+Integrated atop post-`WENLI2` (`order: 360`) + post-`DMF1` (`order: 362`) + post-`SD9` (`order: 372`) `main` and locked at **`order: 378`** after `OM3` (`order: 376`) and `OQSYNC1` (`order: 377`) (`_process/board/rows/SD10.md`):
+- **Modular Split:** `detectors.py`, `action_gate.py`, `cards.py`, and `loop_tracker.py` cleanly split behind `mirror_core.py` as a 100% backwards-compatible facade re-exporting all `101` symbols from `main` (`MISSING: []`), preserving `WENLI2` (`mirror_grow_candidates`) and `DMF1` (`trace_tier` / `governance_mechanics` / `/api/check-action`) hooks with `0` third-party imports and `127.0.0.1` loopback intact.
+- **Additive `SD5–SD9` Loop Detectors:** `ESCALATION_LOOP_RISK` (`SD8`), `RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED` (`SD5`/`SD7`), and bounded `CoLearningSessionTracker` (`max_sessions=64`, `SD6`/`SD7`), remaining dormant in healthy `澄明` runs and never overriding `OBSTRUCTED`, `COVERT_ERASURE_CAPTURE`, or `验 ⊭`/`独 ⊭`.
+- **Unit Test Suite (`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`):** **`Ran 43 tests` — `OK`** (`test_mirror.py` + `test_governance_falsification.py` + `test_loop_tracker.py`, zero warnings, zero `__pycache__`).
 
 ---
 

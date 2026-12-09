@@ -20,7 +20,7 @@
 {"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_eta_eq_max", "uses": ["Becoming.OpenComposition.composeList_eta_eq_max"]}
 {"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_maxLag_eq_max", "uses": ["Becoming.OpenComposition.composeList_maxLag_eq_max"]}
 {"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_maxSilence_eq_sum", "uses": ["Becoming.OpenComposition.composeList_maxSilence_eq_sum"]}
-{"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_postCapExt_eq_sum", "uses": ["Becoming.OpenComposition.composeList_postBudgetExt_eq_sum"]}
+{"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_postCapExt_eq_sum", "uses": ["Becoming.OpenComposition.composeList_postAllowanceExt_eq_sum"]}
 {"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_preCapExt_eq_sum", "uses": ["Becoming.OpenComposition.composeList_preCapExt_eq_sum"]}
 {"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_restraint_open_viable", "uses": ["Becoming.OpenComposition.composeList_viable", "Becoming.Viability.Kernel.run"]}
 {"name": "Becoming.UnifiedDrawdown.OpenCompositionBridge.fleet_upgrade_head_viable", "uses": ["Becoming.OpenComposition.composeList_replace_head_viable", "Becoming.UnifiedDrawdown.OpenCompositionBridge.restraintContract_refines"]}
@@ -89,7 +89,7 @@
 {"name": "Becoming.UnifiedDrawdown.unifiedDrawdown_readsOnlyDynamics", "uses": ["Becoming.readsOnlyDynamics_of"]}
 {"name": "Becoming.UnifiedDrawdown.unit_balancesOn_iff_le", "uses": ["Becoming.StockFlowBridge.clampedStep_balance_iff_le", "Becoming.StockFlowBridge.unitFlow_given", "Becoming.StockFlowBridge.unitFlow_taken"]}
 {"name": "Becoming.UnifiedDrawdown.unit_giversSupported_of_gated", "uses": []}
-{"name": "Becoming.UnifiedDrawdown.unit_overdraw_separation", "uses": ["Becoming.Flow.Balances.on", "Becoming.StockFlowBridge.clampedStep_balance_discrepancy", "Becoming.StockFlowBridge.unitFlow_given", "Becoming.StockFlowBridge.unitFlow_taken", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.UnifiedDrawdown.unit_balancesOn_iff_le", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.UnifiedDrawdown.unit_overdraw_separation", "uses": ["Becoming.Flow.Balances.on", "Becoming.Naturals.sub_pos_of_lt", "Becoming.StockFlowBridge.clampedStep_balance_discrepancy", "Becoming.StockFlowBridge.unitFlow_given", "Becoming.StockFlowBridge.unitFlow_taken", "Becoming.UnifiedDrawdown.unit_balancesOn_iff_le", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.UnifiedDrawdown.unrecoverable_cadence_bridge", "uses": ["Becoming.NoReturnAt.recoverable_iff", "Becoming.PacedStock.unrecoverable_cadence_impossibility", "Becoming.Web.too_late_of_alike"]}
 {"name": "Becoming.UnifiedDrawdown.wayActiveWeb_dependent", "uses": ["Becoming.UnifiedDrawdown.activeUnitWeb_dependent"]}
 {"name": "Becoming.UnifiedDrawdown.way_below_of_excess_of_goes", "uses": ["Becoming.StockFlowBridge.way_taken_lt_of_goes", "Becoming.UnifiedDrawdown.way_below_of_excess_of_within"]}
