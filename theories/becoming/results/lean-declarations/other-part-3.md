@@ -11,500 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Other formal studies, part 3 of 3
 
-<a id="module-538c26f5eb21"></a>
-
-<details>
-<summary>ModalExport.lean — 130 explicit declarations</summary>
-
-[Source](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean) · No direct documentation link found
-
-`daoli-wasm/wen-equivalence/WenExport/ModalExport.lean`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [DaoliKernelExport.exf](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L65) | 65 |
-| [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L68) | 68 |
-| [DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L71) | 71 |
-| [DaoliKernelExport.eq_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L74) | 74 |
-| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L77) | 77 |
-| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L80) | 80 |
-| [DaoliKernelExport.ex_elim.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L83) | 83 |
-| [DaoliKernelExport.iff_symm](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L86) | 86 |
-| [DaoliKernelExport.le_of_succ_le](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L89) | 89 |
-| [DaoliKernelExport.le_trans](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L92) | 92 |
-| [DaoliKernelExport.mem_nil_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L95) | 95 |
-| [DaoliKernelExport.mem_cons_cases.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L98) | 98 |
-| [DaoliKernelExport.box_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L107) | 107 |
-| [DaoliKernelExport.box_antitone_rel.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L110) | 110 |
-| [DaoliKernelExport.closed_iff_respects.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L113) | 113 |
-| [DaoliKernelExport.closed_antitone_rel.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L116) | 116 |
-| [DaoliKernelExport.Closed.not_entails.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L119) | 119 |
-| [DaoliKernelExport.Closed.cannot_entail.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L122) | 122 |
-| [DaoliKernelExport.closed_iff_process_invariant.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L128) | 128 |
-| [DaoliKernelExport.respecting_reads_alike.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L131) | 131 |
-| [DaoliKernelExport.factorizing_cert_iff_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L134) | 134 |
-| [DaoliKernelExport.agree_refutes_closed_cert.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L137) | 137 |
-| [DaoliKernelExport.widening_preserves_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L140) | 140 |
-| [DaoliKernelExport.widening_pair_breaks_agree.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L143) | 143 |
-| [DaoliKernelExport.widening_refines_separates.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L146) | 146 |
-| [DaoliKernelExport.merged_reads_alike.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L149) | 149 |
-| [DaoliKernelExport.judge_alike_on.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L152) | 152 |
-| [DaoliKernelExport.merged_refutes_judge.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L155) | 155 |
-| [DaoliKernelExport.realized_judge_exact.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L158) | 158 |
-| [DaoliKernelExport.fiberDecode_exact_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L164) | 164 |
-| [DaoliKernelExport.reads_off_iff_fibers.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L167) | 167 |
-| [DaoliKernelExport.quotRel_functional_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L173) | 173 |
-| [DaoliKernelExport.exactSummary_iff_fibers.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L182) | 182 |
-| [DaoliKernelExport.exactSummary_iff_closed_fibers.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L185) | 185 |
-| [DaoliKernelExport.realized_quotient_exists_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L188) | 188 |
-| [DaoliKernelExport.paramIndep_iff_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L194) | 194 |
-| [DaoliKernelExport.paramIndep_of_dynamics.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L197) | 197 |
-| [DaoliKernelExport.ParamIndep.admits_rival.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L200) | 200 |
-| [DaoliKernelExport.ParamIndep.not_entails.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L203) | 203 |
-| [DaoliKernelExport.ParamIndep.not_entails_dep.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L206) | 206 |
-| [DaoliKernelExport.ParamIndep.cannot_entail.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L209) | 209 |
-| [DaoliKernelExport.ParamIndep.cannot_entail_dep.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L212) | 212 |
-| [DaoliKernelExport.ParamIndep.entails_iff_universal.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L215) | 215 |
-| [DaoliKernelExport.ParamIndep.entails_iff_universal_at_dep.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L218) | 218 |
-| [DaoliKernelExport.ParamIndep.implies_target.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L221) | 221 |
-| [DaoliKernelExport.ParamIndep.not_strictly_weaker.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L224) | 224 |
-| [DaoliKernelExport.ParamIndep.iff_of_weaker.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L227) | 227 |
-| [DaoliKernelExport.gfp_greatest.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L239) | 239 |
-| [DaoliKernelExport.gfp_postfixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L242) | 242 |
-| [DaoliKernelExport.gfp_prefixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L245) | 245 |
-| [DaoliKernelExport.gfp_fixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L248) | 248 |
-| [DaoliKernelExport.gfp_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L251) | 251 |
-| [DaoliKernelExport.guardBoxOp_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L257) | 257 |
-| [DaoliKernelExport.postFixed_guardBoxOp_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L260) | 260 |
-| [DaoliKernelExport.soundFor_iff_postFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L266) | 266 |
-| [DaoliKernelExport.SoundFor.within_best.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L272) | 272 |
-| [DaoliKernelExport.best_soundFor.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L275) | 275 |
-| [DaoliKernelExport.SoundFor.refuses_blurred.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L278) | 278 |
-| [DaoliKernelExport.postFixed_trace_preserved.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L281) | 281 |
-| [DaoliKernelExport.gfp_step_viability.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L284) | 284 |
-| [DaoliKernelExport.gfp_step_viability_iff_cert.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L287) | 287 |
-| [DaoliKernelExport.closed_iff_postFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L290) | 290 |
-| [DaoliKernelExport.closed_not_entails_of_respecting.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L293) | 293 |
-| [DaoliKernelExport.diamond_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L299) | 299 |
-| [DaoliKernelExport.diamond_mono_rel.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L302) | 302 |
-| [DaoliKernelExport.box_not_diamond_not.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L305) | 305 |
-| [DaoliKernelExport.lfp_least.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L314) | 314 |
-| [DaoliKernelExport.lfp_prefixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L317) | 317 |
-| [DaoliKernelExport.lfp_postfixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L320) | 320 |
-| [DaoliKernelExport.lfp_fixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L323) | 323 |
-| [DaoliKernelExport.lfp_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L326) | 326 |
-| [DaoliKernelExport.lfp_box_not_gfp_diamond.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L329) | 329 |
-| [DaoliKernelExport.lfp_force_not_gfp_avoid.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L332) | 332 |
-| [DaoliKernelExport.relClosure_refl.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L341) | 341 |
-| [DaoliKernelExport.relClosure_step.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L344) | 344 |
-| [DaoliKernelExport.relClosure_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L347) | 347 |
-| [DaoliKernelExport.not_not_relClosure_of_le.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L350) | 350 |
-| [DaoliKernelExport.lfp_box_nonrecurrent.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L353) | 353 |
-| [DaoliKernelExport.lfp_box_closure_nonrecurrent.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L356) | 356 |
-| [DaoliKernelExport.liftS](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L359) | 359 |
-| [DaoliKernelExport.not_closed_of_fiberSplit.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L371) | 371 |
-| [DaoliKernelExport.closed_not_fiberSplit.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L374) | 374 |
-| [DaoliKernelExport.closed_iff_not_fiberSplit.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L377) | 377 |
-| [DaoliKernelExport.not_closed_iff_not_not_fiberSplit.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L380) | 380 |
-| [DaoliKernelExport.find_split_for.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L383) | 383 |
-| [DaoliKernelExport.find_split.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L386) | 386 |
-| [DaoliKernelExport.fiberSplit_iff_not_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L389) | 389 |
-| [DaoliKernelExport.fiberSplit_refutes_reads_off.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L392) | 392 |
-| [DaoliKernelExport.fiberSplit_refutes_closed_cert.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L395) | 395 |
-| [DaoliKernelExport.fiberSplit_map_coarsen.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L398) | 398 |
-| [DaoliKernelExport.Modal_all](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L401) | 401 |
-
-Definitions and types:
-
-- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L8) (L8)
-- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L12) (L12)
-- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L15) (L15)
-- `inductive` [DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L17) (L17)
-- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L20) (L20)
-- `inductive` [DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L23) (L23)
-- `inductive` [DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L27) (L27)
-- `inductive` [DaoliKernelExport.Prod.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L30) (L30)
-- `def` [DaoliKernelExport.Prod.fst.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L33) (L33)
-- `def` [DaoliKernelExport.Prod.snd.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L36) (L36)
-- `inductive` [DaoliKernelExport.List.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L39) (L39)
-- `inductive` [DaoliKernelExport.Mem.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L43) (L43)
-- `inductive` [DaoliKernelExport.Dec](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L47) (L47)
-- `inductive` [DaoliKernelExport.Process.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L51) (L51)
-- `def` [DaoliKernelExport.Process.step.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L54) (L54)
-- `inductive` [DaoliKernelExport.Trace.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L57) (L57)
-- `inductive` [DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L61) (L61)
-- `def` [DaoliKernelExport.Box.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L101) (L101)
-- `def` [DaoliKernelExport.Closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L104) (L104)
-- `def` [DaoliKernelExport.procStepRel.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L125) (L125)
-- `def` [DaoliKernelExport.fiberDecode.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L161) (L161)
-- `def` [DaoliKernelExport.quotRel.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L170) (L170)
-- `def` [DaoliKernelExport.ContextEq.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L176) (L176)
-- `def` [DaoliKernelExport.ExactSummary.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L179) (L179)
-- `def` [DaoliKernelExport.ParamIndep.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L191) (L191)
-- `def` [DaoliKernelExport.MonotoneOp.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L230) (L230)
-- `def` [DaoliKernelExport.PostFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L233) (L233)
-- `def` [DaoliKernelExport.Gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L236) (L236)
-- `def` [DaoliKernelExport.guardBoxOp.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L254) (L254)
-- `def` [DaoliKernelExport.SoundFor.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L263) (L263)
-- `def` [DaoliKernelExport.BestSound.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L269) (L269)
-- `def` [DaoliKernelExport.Diamond.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L296) (L296)
-- `def` [DaoliKernelExport.PreFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L308) (L308)
-- `def` [DaoliKernelExport.Lfp.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L311) (L311)
-- `def` [DaoliKernelExport.relClosure.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L335) (L335)
-- `def` [DaoliKernelExport.seqRel.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L338) (L338)
-- `def` [DaoliKernelExport.FiberSplit.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L362) (L362)
-- `def` [DaoliKernelExport.AllOk.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L365) (L365)
-- `def` [DaoliKernelExport.AllPair.](../../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean#L368) (L368)
-
-Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-0038dba36163"></a>
-
-<details>
-<summary>PredicateIterationExport.lean — 64 explicit declarations</summary>
-
-[Source](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean) · No direct documentation link found
-
-`daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [DaoliKernelExport.exfalso_thm](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L54) | 54 |
-| [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L57) | 57 |
-| [DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L60) | 60 |
-| [DaoliKernelExport.eq_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L63) | 63 |
-| [DaoliKernelExport.congrSucc](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L66) | 66 |
-| [DaoliKernelExport.succ_inj](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L69) | 69 |
-| [DaoliKernelExport.succ_ne_zero](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L72) | 72 |
-| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L75) | 75 |
-| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L78) | 78 |
-| [DaoliKernelExport.ex_elim.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L81) | 81 |
-| [DaoliKernelExport.iff_refl](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L84) | 84 |
-| [DaoliKernelExport.iff_symm](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L87) | 87 |
-| [DaoliKernelExport.iff_trans](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L90) | 90 |
-| [DaoliKernelExport.mem_nil_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L93) | 93 |
-| [DaoliKernelExport.mem_cons_cases.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L96) | 96 |
-| [DaoliKernelExport.mem_length_zero_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L99) | 99 |
-| [DaoliKernelExport.remove_mem.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L102) | 102 |
-| [DaoliKernelExport.gather_listed.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L105) | 105 |
-| [DaoliKernelExport.iter_iff_stages.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L120) | 120 |
-| [DaoliKernelExport.iter_pred.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L123) | 123 |
-| [DaoliKernelExport.prefixed_above_iter.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L126) | 126 |
-| [DaoliKernelExport.iter_within.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L129) | 129 |
-| [DaoliKernelExport.extend_at_places.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L132) | 132 |
-| [DaoliKernelExport.iter_persists.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L135) | 135 |
-| [DaoliKernelExport.iter_postfixed.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L138) | 138 |
-| [DaoliKernelExport.postfixed_in_iter.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L141) | 141 |
-| [DaoliKernelExport.iter_iff_all.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L144) | 144 |
-| [DaoliKernelExport.iter_largest.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L147) | 147 |
-| [DaoliKernelExport.iter_shift.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L150) | 150 |
-| [DaoliKernelExport.iter_persists_from_all.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L153) | 153 |
-| [DaoliKernelExport.not_iter_of_not_succ.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L156) | 156 |
-| [DaoliKernelExport.iter_iff_gfp_of_bounded.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L162) | 162 |
-| [DaoliKernelExport.iter_iff_gfp_iff_bounded.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L165) | 165 |
-| [DaoliKernelExport.iter_iff_gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L168) | 168 |
-| [DaoliKernelExport.gives_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L177) | 177 |
-| [DaoliKernelExport.imp_iff_iter_gives.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L180) | 180 |
-| [DaoliKernelExport.iter_succ.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L183) | 183 |
-| [DaoliKernelExport.gives_start.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L186) | 186 |
-| [DaoliKernelExport.iter_gives_persists.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L189) | 189 |
-| [DaoliKernelExport.iter_shortens.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L192) | 192 |
-| [DaoliKernelExport.iter_within_length.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L195) | 195 |
-| [DaoliKernelExport.iter_within_pred_length.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L198) | 198 |
-| [DaoliKernelExport.PredicateIteration_all](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L201) | 201 |
-
-Definitions and types:
-
-- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L8) (L8)
-- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L12) (L12)
-- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L15) (L15)
-- `inductive` [DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L17) (L17)
-- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L20) (L20)
-- `inductive` [DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L23) (L23)
-- `inductive` [DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L27) (L27)
-- `inductive` [DaoliKernelExport.List.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L30) (L30)
-- `inductive` [DaoliKernelExport.Mem.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L34) (L34)
-- `inductive` [DaoliKernelExport.Dec](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L38) (L38)
-- `def` [DaoliKernelExport.length.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L42) (L42)
-- `def` [DaoliKernelExport.isCons.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L45) (L45)
-- `def` [DaoliKernelExport.pred](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L48) (L48)
-- `def` [DaoliKernelExport.isZero](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L51) (L51)
-- `def` [DaoliKernelExport.iter.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L108) (L108)
-- `def` [DaoliKernelExport.MonotoneStep.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L111) (L111)
-- `def` [DaoliKernelExport.PostFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L114) (L114)
-- `def` [DaoliKernelExport.Gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L117) (L117)
-- `def` [DaoliKernelExport.iterDecidable.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L159) (L159)
-- `def` [DaoliKernelExport.givesStep.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L171) (L171)
-- `def` [DaoliKernelExport.CommutesWithImplication.](../../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean#L174) (L174)
-
-Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-889d62fb8fb0"></a>
-
-<details>
-<summary>ViabilityExport.lean — 243 explicit declarations</summary>
-
-[Source](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean) · No direct documentation link found
-
-`daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [DaoliKernelExport.exfalso_thm](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L75) | 75 |
-| [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L78) | 78 |
-| [DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L81) | 81 |
-| [DaoliKernelExport.eq_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L84) | 84 |
-| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L87) | 87 |
-| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L90) | 90 |
-| [DaoliKernelExport.ex_elim.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L93) | 93 |
-| [DaoliKernelExport.iff_refl](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L96) | 96 |
-| [DaoliKernelExport.iff_symm](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L99) | 99 |
-| [DaoliKernelExport.iff_trans](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L102) | 102 |
-| [DaoliKernelExport.congrSucc](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L105) | 105 |
-| [DaoliKernelExport.succ_inj](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L108) | 108 |
-| [DaoliKernelExport.succ_ne_zero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L111) | 111 |
-| [DaoliKernelExport.none_ne_some.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L114) | 114 |
-| [DaoliKernelExport.bool_ne](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L117) | 117 |
-| [DaoliKernelExport.le_trans](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L120) | 120 |
-| [DaoliKernelExport.zero_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L123) | 123 |
-| [DaoliKernelExport.succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L126) | 126 |
-| [DaoliKernelExport.le_of_succ_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L129) | 129 |
-| [DaoliKernelExport.le_of_succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L132) | 132 |
-| [DaoliKernelExport.not_succ_le_zero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L135) | 135 |
-| [DaoliKernelExport.not_succ_le_self](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L138) | 138 |
-| [DaoliKernelExport.le_zero_eq_zero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L141) | 141 |
-| [DaoliKernelExport.le_antisymm](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L144) | 144 |
-| [DaoliKernelExport.decLe](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L147) | 147 |
-| [DaoliKernelExport.mem_nil_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L150) | 150 |
-| [DaoliKernelExport.mem_cons_cases.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L153) | 153 |
-| [DaoliKernelExport.mem_length_zero_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L156) | 156 |
-| [DaoliKernelExport.remove_mem.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L159) | 159 |
-| [DaoliKernelExport.Run_step.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L181) | 181 |
-| [DaoliKernelExport.box_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L208) | 208 |
-| [DaoliKernelExport.gfp_greatest.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L211) | 211 |
-| [DaoliKernelExport.gfp_postfixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L214) | 214 |
-| [DaoliKernelExport.guardBoxOp_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L217) | 217 |
-| [DaoliKernelExport.postFixed_guardBoxOp_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L220) | 220 |
-| [DaoliKernelExport.postFixed_trace_preserved.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L238) | 238 |
-| [DaoliKernelExport.kernel_iff_held.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L241) | 241 |
-| [DaoliKernelExport.kernel_iff_gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L244) | 244 |
-| [DaoliKernelExport.iter_pred.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L247) | 247 |
-| [DaoliKernelExport.iter_within.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L250) | 250 |
-| [DaoliKernelExport.iter_extend.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L253) | 253 |
-| [DaoliKernelExport.postfixed_in_iter.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L256) | 256 |
-| [DaoliKernelExport.iter_iff_gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L259) | 259 |
-| [DaoliKernelExport.kernel_iff_iter.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L262) | 262 |
-| [DaoliKernelExport.kernel_iff_iter_pred_length.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L265) | 265 |
-| [DaoliKernelExport.Certificate.kernel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L268) | 268 |
-| [DaoliKernelExport.kernel_certificate.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L271) | 271 |
-| [DaoliKernelExport.kernel_iff_certificate.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L274) | 274 |
-| [DaoliKernelExport.kernel_largest.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L277) | 277 |
-| [DaoliKernelExport.kernel_step_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L280) | 280 |
-| [DaoliKernelExport.Kernel.mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L283) | 283 |
-| [DaoliKernelExport.trace_snoc.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L286) | 286 |
-| [DaoliKernelExport.Kernel.run.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L289) | 289 |
-| [DaoliKernelExport.within_not_kernel](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L298) | 298 |
-| [DaoliKernelExport.trace_disturbed_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L310) | 310 |
-| [DaoliKernelExport.certificate_disturbed_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L313) | 313 |
-| [DaoliKernelExport.history_reach.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L316) | 316 |
-| [DaoliKernelExport.extend_admissible.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L319) | 319 |
-| [DaoliKernelExport.history_shift.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L322) | 322 |
-| [DaoliKernelExport.history_extend.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L325) | 325 |
-| [DaoliKernelExport.never_leaves_iff_kernel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L328) | 328 |
-| [DaoliKernelExport.never_leaves_iff_certificate.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L331) | 331 |
-| [DaoliKernelExport.certificate_never_leaves.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L334) | 334 |
-| [DaoliKernelExport.below_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L337) | 337 |
-| [DaoliKernelExport.kept_below_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L340) | 340 |
-| [DaoliKernelExport.needs_admissible](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L343) | 343 |
-| [DaoliKernelExport.guardedStep_none.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L352) | 352 |
-| [DaoliKernelExport.ready_of_step.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L355) | 355 |
-| [DaoliKernelExport.step_of_ready.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L358) | 358 |
-| [DaoliKernelExport.agrees_of_within.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L361) | 361 |
-| [DaoliKernelExport.guarded_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L364) | 364 |
-| [DaoliKernelExport.guarded_never_fails_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L367) | 367 |
-| [DaoliKernelExport.OS_le_refl.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L382) | 382 |
-| [DaoliKernelExport.OS_le_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L385) | 385 |
-| [DaoliKernelExport.dpi_scale_id.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L415) | 415 |
-| [DaoliKernelExport.dpi_scale_comp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L418) | 418 |
-| [DaoliKernelExport.iterMap_succ_apply.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L421) | 421 |
-| [DaoliKernelExport.dpi_scale_iter.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L424) | 424 |
-| [DaoliKernelExport.OrderedScale.iterMap_mono.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L427) | 427 |
-| [DaoliKernelExport.OrderedScale.iterMap_le_of_absorb.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L430) | 430 |
-| [DaoliKernelExport.trace_detProcess_eq_iterMap.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L433) | 433 |
-| [DaoliKernelExport.reach_detProcess_iterMap.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L436) | 436 |
-| [DaoliKernelExport.kernel_detProcess_iff_iterMap.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L439) | 439 |
-| [DaoliKernelExport.strict_mono_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L442) | 442 |
-| [DaoliKernelExport.strict_lt_of_lt](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L445) | 445 |
-| [DaoliKernelExport.block_of_strict](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L448) | 448 |
-| [DaoliKernelExport.ViabilityPart1_all](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L451) | 451 |
-| [Part2.DaoliKernelExport.exfalso_thm](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L518) | 518 |
-| [Part2.DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L521) | 521 |
-| [Part2.DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L524) | 524 |
-| [Part2.DaoliKernelExport.eq_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L527) | 527 |
-| [Part2.DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L530) | 530 |
-| [Part2.DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L533) | 533 |
-| [Part2.DaoliKernelExport.ex_elim.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L536) | 536 |
-| [Part2.DaoliKernelExport.congrSucc](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L539) | 539 |
-| [Part2.DaoliKernelExport.succ_inj](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L542) | 542 |
-| [Part2.DaoliKernelExport.le_trans](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L545) | 545 |
-| [Part2.DaoliKernelExport.zero_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L548) | 548 |
-| [Part2.DaoliKernelExport.succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L551) | 551 |
-| [Part2.DaoliKernelExport.le_of_succ_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L554) | 554 |
-| [Part2.DaoliKernelExport.le_of_succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L557) | 557 |
-| [Part2.DaoliKernelExport.not_succ_le_zero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L560) | 560 |
-| [Part2.DaoliKernelExport.decLe](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L563) | 563 |
-| [Part2.DaoliKernelExport.dadd_zero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L566) | 566 |
-| [Part2.DaoliKernelExport.dadd_succ](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L569) | 569 |
-| [Part2.DaoliKernelExport.add_assoc](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L572) | 572 |
-| [Part2.DaoliKernelExport.add_comm](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L575) | 575 |
-| [Part2.DaoliKernelExport.le_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L578) | 578 |
-| [Part2.DaoliKernelExport.le_of_add_le_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L581) | 581 |
-| [Part2.DaoliKernelExport.le_of_add_le_add_right](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L584) | 584 |
-| [Part2.DaoliKernelExport.add_left_cancel](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L587) | 587 |
-| [Part2.DaoliKernelExport.add_sub_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L590) | 590 |
-| [Part2.DaoliKernelExport.sub_add_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L593) | 593 |
-| [Part2.DaoliKernelExport.sub_self_eq_zero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L596) | 596 |
-| [Part2.DaoliKernelExport.sub_eq_zero_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L599) | 599 |
-| [Part2.DaoliKernelExport.sub_le_of_le_add](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L602) | 602 |
-| [Part2.DaoliKernelExport.sub_sub_cancel_mono](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L605) | 605 |
-| [Part2.DaoliKernelExport.length_append.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L608) | 608 |
-| [Part2.DaoliKernelExport.congrCons.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L611) | 611 |
-| [Part2.DaoliKernelExport.Certificate.kernel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L651) | 651 |
-| [Part2.DaoliKernelExport.OS_le_refl.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L672) | 672 |
-| [Part2.DaoliKernelExport.OS_le_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L675) | 675 |
-| [Part2.DaoliKernelExport.OS_add_le_add.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L678) | 678 |
-| [Part2.DaoliKernelExport.st_inv_aux.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L693) | 693 |
-| [Part2.DaoliKernelExport.st_sound_aux.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L696) | 696 |
-| [Part2.DaoliKernelExport.ScaleTube.toViabilityInvariant.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L699) | 699 |
-| [Part2.DaoliKernelExport.ScaleTube.toViabilityCertificate.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L702) | 702 |
-| [Part2.DaoliKernelExport.ScaleTube.certifies_kernel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L705) | 705 |
-| [Part2.DaoliKernelExport.trace_split.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L708) | 708 |
-| [Part2.DaoliKernelExport.epochTrace.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L711) | 711 |
-| [Part2.DaoliKernelExport.blockAdvance_base.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L726) | 726 |
-| [Part2.DaoliKernelExport.ba_tel](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L729) | 729 |
-| [Part2.DaoliKernelExport.ba_hw_len.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L732) | 732 |
-| [Part2.DaoliKernelExport.ba_rem_le.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L735) | 735 |
-| [Part2.DaoliKernelExport.ba_hw_tot.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L738) | 738 |
-| [Part2.DaoliKernelExport.ba_pack_body.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L741) | 741 |
-| [Part2.DaoliKernelExport.blockAdvance_step.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L744) | 744 |
-| [Part2.DaoliKernelExport.blockAdvance.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L747) | 747 |
-| [Part2.DaoliKernelExport.btb_wr_lt.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L750) | 750 |
-| [Part2.DaoliKernelExport.btb_pack.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L753) | 753 |
-| [Part2.DaoliKernelExport.blockTraceBound.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L756) | 756 |
-| [Part2.DaoliKernelExport.ViabilityPart2_all](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L759) | 759 |
-
-Definitions and types:
-
-- `inductive` [DaoliKernelExport.DBool](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L8) (L8)
-- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L12) (L12)
-- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L16) (L16)
-- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L19) (L19)
-- `inductive` [DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L21) (L21)
-- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L24) (L24)
-- `inductive` [DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L27) (L27)
-- `inductive` [DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L31) (L31)
-- `inductive` [DaoliKernelExport.List.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L34) (L34)
-- `inductive` [DaoliKernelExport.Mem.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L38) (L38)
-- `inductive` [DaoliKernelExport.Unit](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L42) (L42)
-- `inductive` [DaoliKernelExport.Option.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L45) (L45)
-- `inductive` [DaoliKernelExport.Dec](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L49) (L49)
-- `inductive` [DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L53) (L53)
-- `def` [DaoliKernelExport.length.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L57) (L57)
-- `def` [DaoliKernelExport.append.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L60) (L60)
-- `def` [DaoliKernelExport.isCons.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L63) (L63)
-- `def` [DaoliKernelExport.foldl.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L66) (L66)
-- `def` [DaoliKernelExport.pred](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L69) (L69)
-- `def` [DaoliKernelExport.isZero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L72) (L72)
-- `inductive` [DaoliKernelExport.Process.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L162) (L162)
-- `def` [DaoliKernelExport.Process.step.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L165) (L165)
-- `inductive` [DaoliKernelExport.Trace.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L168) (L168)
-- `inductive` [DaoliKernelExport.Run.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L172) (L172)
-- `def` [DaoliKernelExport.Run_state.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L175) (L175)
-- `def` [DaoliKernelExport.Run_act.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L178) (L178)
-- `def` [DaoliKernelExport.Box.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L184) (L184)
-- `def` [DaoliKernelExport.Closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L187) (L187)
-- `def` [DaoliKernelExport.MonotoneOp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L190) (L190)
-- `def` [DaoliKernelExport.PostFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L193) (L193)
-- `def` [DaoliKernelExport.Gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L196) (L196)
-- `def` [DaoliKernelExport.guardBoxOp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L199) (L199)
-- `def` [DaoliKernelExport.iter.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L202) (L202)
-- `def` [DaoliKernelExport.MonotoneStep.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L205) (L205)
-- `def` [DaoliKernelExport.procStepRel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L223) (L223)
-- `def` [DaoliKernelExport.Reach.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L226) (L226)
-- `def` [DaoliKernelExport.Held.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L229) (L229)
-- `def` [DaoliKernelExport.Kernel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L232) (L232)
-- `def` [DaoliKernelExport.Certificate.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L235) (L235)
-- `def` [DaoliKernelExport.singleProcess.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L292) (L292)
-- `def` [DaoliKernelExport.leaves_process](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L295) (L295)
-- `def` [DaoliKernelExport.disturbedProcess.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L301) (L301)
-- `def` [DaoliKernelExport.history.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L304) (L304)
-- `def` [DaoliKernelExport.extend.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L307) (L307)
-- `def` [DaoliKernelExport.guardedStep.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L346) (L346)
-- `def` [DaoliKernelExport.guardedHistory.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L349) (L349)
-- `inductive` [DaoliKernelExport.OrderedScale.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L370) (L370)
-- `def` [DaoliKernelExport.OS_zero.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L373) (L373)
-- `def` [DaoliKernelExport.OS_add.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L376) (L376)
-- `def` [DaoliKernelExport.OS_le.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L379) (L379)
-- `inductive` [DaoliKernelExport.QuasiDist.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L388) (L388)
-- `def` [DaoliKernelExport.QD_d.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L391) (L391)
-- `inductive` [DaoliKernelExport.AdmissibleMap.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L394) (L394)
-- `def` [DaoliKernelExport.AM_apply.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L397) (L397)
-- `def` [DaoliKernelExport.AM_id.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L400) (L400)
-- `def` [DaoliKernelExport.AM_comp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L403) (L403)
-- `def` [DaoliKernelExport.IsScaleDPI.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L406) (L406)
-- `def` [DaoliKernelExport.iterMap.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L409) (L409)
-- `def` [DaoliKernelExport.detProcess.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L412) (L412)
-- `inductive` [Part2.DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L467) (L467)
-- `def` [Part2.DaoliKernelExport.dadd](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L471) (L471)
-- `inductive` [Part2.DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L474) (L474)
-- `inductive` [Part2.DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L477) (L477)
-- `inductive` [Part2.DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L479) (L479)
-- `inductive` [Part2.DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L482) (L482)
-- `inductive` [Part2.DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L485) (L485)
-- `inductive` [Part2.DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L489) (L489)
-- `inductive` [Part2.DaoliKernelExport.List.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L492) (L492)
-- `inductive` [Part2.DaoliKernelExport.Unit](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L496) (L496)
-- `inductive` [Part2.DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L499) (L499)
-- `def` [Part2.DaoliKernelExport.length.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L503) (L503)
-- `def` [Part2.DaoliKernelExport.append.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L506) (L506)
-- `def` [Part2.DaoliKernelExport.pred](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L509) (L509)
-- `def` [Part2.DaoliKernelExport.sub](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L512) (L512)
-- `def` [Part2.DaoliKernelExport.isZero](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L515) (L515)
-- `inductive` [Part2.DaoliKernelExport.Process.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L614) (L614)
-- `def` [Part2.DaoliKernelExport.Process.step.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L617) (L617)
-- `inductive` [Part2.DaoliKernelExport.Trace.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L620) (L620)
-- `def` [Part2.DaoliKernelExport.Box.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L624) (L624)
-- `def` [Part2.DaoliKernelExport.Closed.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L627) (L627)
-- `def` [Part2.DaoliKernelExport.PostFixed.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L630) (L630)
-- `def` [Part2.DaoliKernelExport.Gfp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L633) (L633)
-- `def` [Part2.DaoliKernelExport.guardBoxOp.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L636) (L636)
-- `def` [Part2.DaoliKernelExport.procStepRel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L639) (L639)
-- `def` [Part2.DaoliKernelExport.Kernel.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L642) (L642)
-- `def` [Part2.DaoliKernelExport.Certificate.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L645) (L645)
-- `def` [Part2.DaoliKernelExport.Invariant.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L648) (L648)
-- `def` [Part2.DaoliKernelExport.iterMap.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L654) (L654)
-- `def` [Part2.DaoliKernelExport.detProcess.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L657) (L657)
-- `inductive` [Part2.DaoliKernelExport.OrderedScale.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L660) (L660)
-- `def` [Part2.DaoliKernelExport.OS_zero.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L663) (L663)
-- `def` [Part2.DaoliKernelExport.OS_add.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L666) (L666)
-- `def` [Part2.DaoliKernelExport.OS_le.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L669) (L669)
-- `inductive` [Part2.DaoliKernelExport.ScaleTube.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L681) (L681)
-- `def` [Part2.DaoliKernelExport.ST_step.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L684) (L684)
-- `def` [Part2.DaoliKernelExport.ST_viable.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L687) (L687)
-- `def` [Part2.DaoliKernelExport.ScaleTube.tubeSet.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L690) (L690)
-- `def` [Part2.DaoliKernelExport.BlockStep.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L714) (L714)
-- `def` [Part2.DaoliKernelExport.BlockBody.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L717) (L717)
-- `def` [Part2.DaoliKernelExport.BlockEx.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L720) (L720)
-- `def` [Part2.DaoliKernelExport.BtbEx.](../../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean#L723) (L723)
-
-Contains 2 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
 <a id="module-046bccd2ec85"></a>
 
 <details>
@@ -4636,6 +4142,633 @@ Definitions and types:
 
 </details>
 
+<a id="module-f5d0adacdb8a"></a>
+
+<details>
+<summary>Analysis.lean — 0 explicit declarations</summary>
+
+[Source](../../../../formal/Dao/Analysis.lean) · No direct documentation link found
+
+`formal/Dao/Analysis.lean`
+
+Imports: `Dao.Analysis.Operational`, `Dao.Analysis.Probability`, `Dao.Analysis.Dynamics`, `Dao.Analysis.Synthesis`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-44209691d7ef"></a>
+
+<details>
+<summary>Dynamics.lean — 64 explicit declarations</summary>
+
+[Source](../../../../formal/Dao/Analysis/Dynamics.lean) · No direct documentation link found
+
+`formal/Dao/Analysis/Dynamics.lean`
+
+Imports: `Dao.Core.Meta`, `Dao.Core.Unfolding`, `Dao.Core.Persistence`, `Dao.Analysis.Operational`, `Dao.Analysis.Probability`, `Mathlib.Analysis.ODE.DiscreteGronwall`, `Mathlib.Analysis.Calculus.Deriv.MeanValue`, `Mathlib.Analysis.Calculus.Deriv.Pow`, `Mathlib.Analysis.Calculus.FDeriv.Linear`, `Mathlib.Analysis.Calculus.FDeriv.Add`, `Mathlib.Analysis.Calculus.FDeriv.Mul`, `Mathlib.Analysis.Convex.Basic`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Topology.Algebra.Order.Field`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Dao.Analysis.Dynamics.eucNormFin1](../../../../formal/Dao/Analysis/Dynamics.lean#L69) | 69 |
+| [Dao.Analysis.Dynamics.smoothQuadraticUpperBound](../../../../formal/Dao/Analysis/Dynamics.lean#L93) | 93 |
+| [Dao.Analysis.Dynamics.expectedSqNormZeroMeanNoise](../../../../formal/Dao/Analysis/Dynamics.lean#L155) | 155 |
+| [Dao.Analysis.Dynamics.smoothStepDescent](../../../../formal/Dao/Analysis/Dynamics.lean#L195) | 195 |
+| [Dao.Analysis.Dynamics.overshootInstabilityWall](../../../../formal/Dao/Analysis/Dynamics.lean#L312) | 312 |
+| [Dao.Analysis.Dynamics.rmsNormalizeScaleInvariant](../../../../formal/Dao/Analysis/Dynamics.lean#L406) | 406 |
+| [Dao.Analysis.Dynamics.rmsNormalizeNormEqSqrtDim](../../../../formal/Dao/Analysis/Dynamics.lean#L420) | 420 |
+| [Dao.Analysis.Dynamics.zeroHomogeneousScaleInvariant](../../../../formal/Dao/Analysis/Dynamics.lean#L442) | 442 |
+| [Dao.Analysis.Dynamics.sphereNormInvariance](../../../../formal/Dao/Analysis/Dynamics.lean#L471) | 471 |
+| [Dao.Analysis.Dynamics.tvDistLeDobrushinCoeff](../../../../formal/Dao/Analysis/Dynamics.lean#L604) | 604 |
+| [Dao.Analysis.Dynamics.dobrushinCoeffNonneg](../../../../formal/Dao/Analysis/Dynamics.lean#L609) | 609 |
+| [Dao.Analysis.Dynamics.dobrushinCoeffLeOne](../../../../formal/Dao/Analysis/Dynamics.lean#L614) | 614 |
+| [Dao.Analysis.Dynamics.dobrushinContraction](../../../../formal/Dao/Analysis/Dynamics.lean#L633) | 633 |
+| [Dao.Analysis.Dynamics.discreteGronwallLe](../../../../formal/Dao/Analysis/Dynamics.lean#L702) | 702 |
+| [Dao.Analysis.Dynamics.discreteGronwallAttained](../../../../formal/Dao/Analysis/Dynamics.lean#L711) | 711 |
+| [Dao.Analysis.Dynamics.historyStateReach](../../../../formal/Dao/Analysis/Dynamics.lean#L760) | 760 |
+| [Dao.Analysis.Dynamics.frozenRetentionHistoryEq](../../../../formal/Dao/Analysis/Dynamics.lean#L768) | 768 |
+| [Dao.Analysis.Dynamics.constDriftHistoryTarget](../../../../formal/Dao/Analysis/Dynamics.lean#L779) | 779 |
+| [Dao.Analysis.Dynamics.twoTimescaleDecouplingBound](../../../../formal/Dao/Analysis/Dynamics.lean#L799) | 799 |
+| [Dao.Analysis.Dynamics.contractRateNonneg](../../../../formal/Dao/Analysis/Dynamics.lean#L909) | 909 |
+| [Dao.Analysis.Dynamics.absAddEqMaxAbs](../../../../formal/Dao/Analysis/Dynamics.lean#L912) | 912 |
+| [Dao.Analysis.Dynamics.cocoerciveGradStepContraction](../../../../formal/Dao/Analysis/Dynamics.lean#L927) | 927 |
+| [Dao.Analysis.Dynamics.contractRateLtOne](../../../../formal/Dao/Analysis/Dynamics.lean#L972) | 972 |
+| [Dao.Analysis.Dynamics.finDistSumSqrtLeSqrtSum](../../../../formal/Dao/Analysis/Dynamics.lean#L984) | 984 |
+| [Dao.Analysis.Dynamics.finDistAffineSqrtSqLe](../../../../formal/Dao/Analysis/Dynamics.lean#L1008) | 1008 |
+| [Dao.Analysis.Dynamics.rmsTreeSqErrNonneg](../../../../formal/Dao/Analysis/Dynamics.lean#L1046) | 1046 |
+| [Dao.Analysis.Dynamics.stochasticRmsLinearStep](../../../../formal/Dao/Analysis/Dynamics.lean#L1057) | 1057 |
+| [Dao.Analysis.Dynamics.rmsMultistepRecursion](../../../../formal/Dao/Analysis/Dynamics.lean#L1135) | 1135 |
+| [Dao.Analysis.Dynamics.rmsTrackingBallInvariant](../../../../formal/Dao/Analysis/Dynamics.lean#L1218) | 1218 |
+| [Dao.Analysis.Dynamics.killedDistLeQuasiStationary](../../../../formal/Dao/Analysis/Dynamics.lean#L1318) | 1318 |
+| [Dao.Analysis.Dynamics.conductanceSurvivalLower](../../../../formal/Dao/Analysis/Dynamics.lean#L1357) | 1357 |
+| [Dao.Analysis.Dynamics.metastableEscapeLowerBound](../../../../formal/Dao/Analysis/Dynamics.lean#L1439) | 1439 |
+
+Definitions and types:
+
+- `def` [Dao.Analysis.Dynamics.eucDotCLM](../../../../formal/Dao/Analysis/Dynamics.lean#L60) (L60)
+- `def` [Dao.Analysis.Dynamics.isDiffGrad](../../../../formal/Dao/Analysis/Dynamics.lean#L74) (L74)
+- `def` [Dao.Analysis.Dynamics.isBetaSmooth](../../../../formal/Dao/Analysis/Dynamics.lean#L78) (L78)
+- `def` [Dao.Analysis.Dynamics.gradStep](../../../../formal/Dao/Analysis/Dynamics.lean#L82) (L82)
+- `def` [Dao.Analysis.Dynamics.noisyGradStep](../../../../formal/Dao/Analysis/Dynamics.lean#L86) (L86)
+- `def` [Dao.Analysis.Dynamics.quadObj](../../../../formal/Dao/Analysis/Dynamics.lean#L300) (L300)
+- `def` [Dao.Analysis.Dynamics.quadGrad](../../../../formal/Dao/Analysis/Dynamics.lean#L304) (L304)
+- `def` [Dao.Analysis.Dynamics.rmsScale](../../../../formal/Dao/Analysis/Dynamics.lean#L394) (L394)
+- `def` [Dao.Analysis.Dynamics.rmsNormalize](../../../../formal/Dao/Analysis/Dynamics.lean#L398) (L398)
+- `def` [Dao.Analysis.Dynamics.unitNormalize](../../../../formal/Dao/Analysis/Dynamics.lean#L402) (L402)
+- `def` [Dao.Analysis.Dynamics.dobrushinCoeff](../../../../formal/Dao/Analysis/Dynamics.lean#L600) (L600)
+- `def` [Dao.Analysis.Dynamics.evolveNonstat](../../../../formal/Dao/Analysis/Dynamics.lean#L619) (L619)
+- `def` [Dao.Analysis.Dynamics.gronwallProdBound](../../../../formal/Dao/Analysis/Dynamics.lean#L689) (L689)
+- `def` [Dao.Analysis.Dynamics.linearRecurrenceSeq](../../../../formal/Dao/Analysis/Dynamics.lean#L694) (L694)
+- `abbrev` [Dao.Analysis.Dynamics.DualTrackingState](../../../../formal/Dao/Analysis/Dynamics.lean#L737) (L737)
+- `def` [Dao.Analysis.Dynamics.dualTrackingStep](../../../../formal/Dao/Analysis/Dynamics.lean#L740) (L740)
+- `def` [Dao.Analysis.Dynamics.dualTrackingEnergy](../../../../formal/Dao/Analysis/Dynamics.lean#L747) (L747)
+- `def` [Dao.Analysis.Dynamics.disturbedProcess](../../../../formal/Dao/Analysis/Dynamics.lean#L751) (L751)
+- `def` [Dao.Analysis.Dynamics.historyState](../../../../formal/Dao/Analysis/Dynamics.lean#L756) (L756)
+- `def` [Dao.Analysis.Dynamics.IsStarCocoercive](../../../../formal/Dao/Analysis/Dynamics.lean#L900) (L900)
+- `def` [Dao.Analysis.Dynamics.contractRate](../../../../formal/Dao/Analysis/Dynamics.lean#L906) (L906)
+- `def` [Dao.Analysis.Dynamics.rmsTreeSqErr](../../../../formal/Dao/Analysis/Dynamics.lean#L1035) (L1035)
+- `structure` [Dao.Analysis.Dynamics.FiniteChain](../../../../formal/Dao/Analysis/Dynamics.lean#L1287) (L1287)
+- `def` [Dao.Analysis.Dynamics.IsStationary](../../../../formal/Dao/Analysis/Dynamics.lean#L1293) (L1293)
+- `def` [Dao.Analysis.Dynamics.killedDist](../../../../formal/Dao/Analysis/Dynamics.lean#L1298) (L1298)
+- `def` [Dao.Analysis.Dynamics.survivalProb](../../../../formal/Dao/Analysis/Dynamics.lean#L1304) (L1304)
+- `def` [Dao.Analysis.Dynamics.quasiStationary](../../../../formal/Dao/Analysis/Dynamics.lean#L1309) (L1309)
+- `def` [Dao.Analysis.Dynamics.conductance](../../../../formal/Dao/Analysis/Dynamics.lean#L1314) (L1314)
+- `def` [Dao.Analysis.Dynamics.edgeBarrier](../../../../formal/Dao/Analysis/Dynamics.lean#L1412) (L1412)
+- `def` [Dao.Analysis.Dynamics.rightStepRate](../../../../formal/Dao/Analysis/Dynamics.lean#L1416) (L1416)
+- `def` [Dao.Analysis.Dynamics.leftStepRate](../../../../formal/Dao/Analysis/Dynamics.lean#L1420) (L1420)
+- `def` [Dao.Analysis.Dynamics.birthDeathHitTime](../../../../formal/Dao/Analysis/Dynamics.lean#L1425) (L1425)
+
+</details>
+
+<a id="module-663a9082367e"></a>
+
+<details>
+<summary>Operational.lean — 164 explicit declarations</summary>
+
+[Source](../../../../formal/Dao/Analysis/Operational.lean) · No direct documentation link found
+
+`formal/Dao/Analysis/Operational.lean`
+
+Imports: `Dao.Core.Meta`, `Dao.Core.Unfolding`, `Dao.Core.Observation`, `Dao.Core.Persistence`, `Dao.Core.Composition`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Data.Fintype.BigOperators`, `Mathlib.Algebra.BigOperators.Group.Finset.Basic`, `Mathlib.Algebra.BigOperators.Ring.Finset`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Algebra.Order.BigOperators.Ring.Finset`, `Mathlib.Algebra.Module.LinearMap.Defs`, `Mathlib.Algebra.Module.LinearMap.Basic`, `Mathlib.Algebra.Module.Prod`, `Mathlib.Order.ConditionallyCompleteLattice.Basic`, `Mathlib.Analysis.Convex.Cone.Extension`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Dao.Analysis.Operational.realOrderedScaleRightCancellative](../../../../formal/Dao/Analysis/Operational.lean#L71) | 71 |
+| [Dao.Analysis.Operational.realOrderedScaleInterchange](../../../../formal/Dao/Analysis/Operational.lean#L75) | 75 |
+| [Dao.Analysis.Operational.realOrderedScaleSumList](../../../../formal/Dao/Analysis/Operational.lean#L85) | 85 |
+| [Dao.Analysis.Operational.realOrderedScaleSumUniv](../../../../formal/Dao/Analysis/Operational.lean#L91) | 91 |
+| [Dao.Analysis.Operational.BaseNormSpace.splitSetNonempty](../../../../formal/Dao/Analysis/Operational.lean#L118) | 118 |
+| [Dao.Analysis.Operational.BaseNormSpace.splitSetBddBelow](../../../../formal/Dao/Analysis/Operational.lean#L123) | 123 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormNonneg](../../../../formal/Dao/Analysis/Operational.lean#L129) | 129 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormLeOfSplit](../../../../formal/Dao/Analysis/Operational.lean#L134) | 134 |
+| [Dao.Analysis.Operational.BaseNormSpace.leBaseSeminorm](../../../../formal/Dao/Analysis/Operational.lean#L139) | 139 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormZero](../../../../formal/Dao/Analysis/Operational.lean#L146) | 146 |
+| [Dao.Analysis.Operational.BaseNormSpace.absTraceLeBaseSeminorm](../../../../formal/Dao/Analysis/Operational.lean#L152) | 152 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormOfCone](../../../../formal/Dao/Analysis/Operational.lean#L160) | 160 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormNeg](../../../../formal/Dao/Analysis/Operational.lean#L168) | 168 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormAddLe](../../../../formal/Dao/Analysis/Operational.lean#L181) | 181 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormSubLe](../../../../formal/Dao/Analysis/Operational.lean#L199) | 199 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormSmulNonnegLe](../../../../formal/Dao/Analysis/Operational.lean#L205) | 205 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormSmulNonneg](../../../../formal/Dao/Analysis/Operational.lean#L220) | 220 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseSeminormSmul](../../../../formal/Dao/Analysis/Operational.lean#L231) | 231 |
+| [Dao.Analysis.Operational.State.ext](../../../../formal/Dao/Analysis/Operational.lean#L246) | 246 |
+| [Dao.Analysis.Operational.mixStateVal](../../../../formal/Dao/Analysis/Operational.lean#L262) | 262 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseDistNonneg](../../../../formal/Dao/Analysis/Operational.lean#L272) | 272 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseDistSelf](../../../../formal/Dao/Analysis/Operational.lean#L276) | 276 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseDistSymm](../../../../formal/Dao/Analysis/Operational.lean#L280) | 280 |
+| [Dao.Analysis.Operational.BaseNormSpace.baseDistTriangle](../../../../formal/Dao/Analysis/Operational.lean#L285) | 285 |
+| [Dao.Analysis.Operational.baseDistMixStateEq](../../../../formal/Dao/Analysis/Operational.lean#L309) | 309 |
+| [Dao.Analysis.Operational.baseDistMixStateLe](../../../../formal/Dao/Analysis/Operational.lean#L321) | 321 |
+| [Dao.Analysis.Operational.baseDistMixStatePairLe](../../../../formal/Dao/Analysis/Operational.lean#L328) | 328 |
+| [Dao.Analysis.Operational.strictPosNotImpliesSeparated](../../../../formal/Dao/Analysis/Operational.lean#L380) | 380 |
+| [Dao.Analysis.Operational.baseSeminormDpi](../../../../formal/Dao/Analysis/Operational.lean#L450) | 450 |
+| [Dao.Analysis.Operational.baseDistVecDpi](../../../../formal/Dao/Analysis/Operational.lean#L461) | 461 |
+| [Dao.Analysis.Operational.baseDistDpi](../../../../formal/Dao/Analysis/Operational.lean#L473) | 473 |
+| [Dao.Analysis.Operational.baseDistCompDpi](../../../../formal/Dao/Analysis/Operational.lean#L481) | 481 |
+| [Dao.Analysis.Operational.BaseNormSpace.existsUnitDualAttainingBaseSeminorm](../../../../formal/Dao/Analysis/Operational.lean#L490) | 490 |
+| [Dao.Analysis.Operational.absTwoMulIntervalSubTraceLeBaseSeminorm](../../../../formal/Dao/Analysis/Operational.lean#L526) | 526 |
+| [Dao.Analysis.Operational.existsOrderUnitIntervalAttainingBaseSeminorm](../../../../formal/Dao/Analysis/Operational.lean#L540) | 540 |
+| [Dao.Analysis.Operational.orderUnitBaseSeminormEqSSup](../../../../formal/Dao/Analysis/Operational.lean#L564) | 564 |
+| [Dao.Analysis.Operational.realEqPosSubNeg](../../../../formal/Dao/Analysis/Operational.lean#L582) | 582 |
+| [Dao.Analysis.Operational.absEqPosAddNeg](../../../../formal/Dao/Analysis/Operational.lean#L587) | 587 |
+| [Dao.Analysis.Operational.simplexUnitApply](../../../../formal/Dao/Analysis/Operational.lean#L599) | 599 |
+| [Dao.Analysis.Operational.simplexBaseSeminormEqL1](../../../../formal/Dao/Analysis/Operational.lean#L617) | 617 |
+| [Dao.Analysis.Operational.simplexIsSeparated](../../../../formal/Dao/Analysis/Operational.lean#L641) | 641 |
+| [Dao.Analysis.Operational.vecEqSumDirac](../../../../formal/Dao/Analysis/Operational.lean#L665) | 665 |
+| [Dao.Analysis.Operational.linearMapSimplexEqSum](../../../../formal/Dao/Analysis/Operational.lean#L677) | 677 |
+| [Dao.Analysis.Operational.WillemsDissipative.storageStepLeOfNonposSupply](../../../../formal/Dao/Analysis/Operational.lean#L737) | 737 |
+| [Dao.Analysis.Operational.WillemsDissipative.storageSublevelInvariant](../../../../formal/Dao/Analysis/Operational.lean#L744) | 744 |
+| [Dao.Analysis.Operational.WillemsDissipative.storageTraceLeOfNonposSupply](../../../../formal/Dao/Analysis/Operational.lean#L751) | 751 |
+| [Dao.Analysis.Operational.WillemsDissipative.sublevelToViabilityCert](../../../../formal/Dao/Analysis/Operational.lean#L758) | 758 |
+| [Dao.Analysis.Operational.WillemsDissipative.sublevelCertifiesKernel](../../../../formal/Dao/Analysis/Operational.lean#L765) | 765 |
+| [Dao.Analysis.Operational.WillemsDissipative.runDissipationTelescope](../../../../formal/Dao/Analysis/Operational.lean#L773) | 773 |
+| [Dao.Analysis.Operational.WillemsDissipative.storageExpDecayRun](../../../../formal/Dao/Analysis/Operational.lean#L786) | 786 |
+| [Dao.Analysis.Operational.CyclicNetwork.totalStorageStepDissipative](../../../../formal/Dao/Analysis/Operational.lean#L835) | 835 |
+| [Dao.Analysis.Operational.CyclicNetwork.totalStorageStepLe](../../../../formal/Dao/Analysis/Operational.lean#L861) | 861 |
+| [Dao.Analysis.Operational.CyclicNetwork.sublevelInvariant](../../../../formal/Dao/Analysis/Operational.lean#L868) | 868 |
+| [Dao.Analysis.Operational.CyclicNetwork.sublevelToViabilityCert](../../../../formal/Dao/Analysis/Operational.lean#L873) | 873 |
+| [Dao.Analysis.Operational.CyclicNetwork.sublevelCertifiesKernel](../../../../formal/Dao/Analysis/Operational.lean#L879) | 879 |
+| [Dao.Analysis.Operational.CyclicNetwork.totalStorageTraceLe](../../../../formal/Dao/Analysis/Operational.lean#L886) | 886 |
+| [Dao.Analysis.Operational.CyclicNetwork.runTotalStorageLe](../../../../formal/Dao/Analysis/Operational.lean#L894) | 894 |
+| [Dao.Analysis.Operational.CyclicNetwork.runStaysViable](../../../../formal/Dao/Analysis/Operational.lean#L900) | 900 |
+| [Dao.Analysis.Operational.smallGainWeightPos](../../../../formal/Dao/Analysis/Operational.lean#L911) | 911 |
+| [Dao.Analysis.Operational.smallGainWeightNonneg](../../../../formal/Dao/Analysis/Operational.lean#L915) | 915 |
+| [Dao.Analysis.Operational.quadraticSmallGainSupplyEq](../../../../formal/Dao/Analysis/Operational.lean#L918) | 918 |
+| [Dao.Analysis.Operational.quadraticSmallGainSupplyLeZero](../../../../formal/Dao/Analysis/Operational.lean#L927) | 927 |
+| [Dao.Analysis.Operational.quadraticSmallGainSupplyLtZero](../../../../formal/Dao/Analysis/Operational.lean#L940) | 940 |
+| [Dao.Analysis.Operational.smallGainNetworkTotalStorageEq](../../../../formal/Dao/Analysis/Operational.lean#L1025) | 1025 |
+| [Dao.Analysis.Operational.crossFeedbackReachToSmallGainNetwork](../../../../formal/Dao/Analysis/Operational.lean#L1040) | 1040 |
+| [Dao.Analysis.Operational.quadraticSmallGainStepLe](../../../../formal/Dao/Analysis/Operational.lean#L1056) | 1056 |
+| [Dao.Analysis.Operational.quadraticSmallGain](../../../../formal/Dao/Analysis/Operational.lean#L1076) | 1076 |
+| [Dao.Analysis.Operational.gainLoopStateTwoMul](../../../../formal/Dao/Analysis/Operational.lean#L1132) | 1132 |
+| [Dao.Analysis.Operational.oneAddMulLePowReal](../../../../formal/Dao/Analysis/Operational.lean#L1143) | 1143 |
+| [Dao.Analysis.Operational.smallGainGtOneEscapes](../../../../formal/Dao/Analysis/Operational.lean#L1157) | 1157 |
+| [Dao.Analysis.Operational.dpiIsZeroSupplyDissipativity](../../../../formal/Dao/Analysis/Operational.lean#L1238) | 1238 |
+| [Dao.Analysis.Operational.pairDissipativeIffNonExpansive](../../../../formal/Dao/Analysis/Operational.lean#L1253) | 1253 |
+| [Dao.Analysis.Operational.toLpInnerEqEucDot](../../../../formal/Dao/Analysis/Operational.lean#L1282) | 1282 |
+| [Dao.Analysis.Operational.toLpNormSqEqEucSqNorm](../../../../formal/Dao/Analysis/Operational.lean#L1287) | 1287 |
+| [Dao.Analysis.Operational.eucSpaceNormEqEucNorm](../../../../formal/Dao/Analysis/Operational.lean#L1291) | 1291 |
+| [Dao.Analysis.Operational.eucDotComm](../../../../formal/Dao/Analysis/Operational.lean#L1296) | 1296 |
+| [Dao.Analysis.Operational.eucDotZeroLeft](../../../../formal/Dao/Analysis/Operational.lean#L1300) | 1300 |
+| [Dao.Analysis.Operational.eucDotZeroRight](../../../../formal/Dao/Analysis/Operational.lean#L1304) | 1304 |
+| [Dao.Analysis.Operational.eucDotAddLeft](../../../../formal/Dao/Analysis/Operational.lean#L1308) | 1308 |
+| [Dao.Analysis.Operational.eucDotAddRight](../../../../formal/Dao/Analysis/Operational.lean#L1313) | 1313 |
+| [Dao.Analysis.Operational.eucDotSubLeft](../../../../formal/Dao/Analysis/Operational.lean#L1318) | 1318 |
+| [Dao.Analysis.Operational.eucDotSubRight](../../../../formal/Dao/Analysis/Operational.lean#L1323) | 1323 |
+| [Dao.Analysis.Operational.eucDotNegLeft](../../../../formal/Dao/Analysis/Operational.lean#L1328) | 1328 |
+| [Dao.Analysis.Operational.eucDotNegRight](../../../../formal/Dao/Analysis/Operational.lean#L1332) | 1332 |
+| [Dao.Analysis.Operational.eucDotSmulLeft](../../../../formal/Dao/Analysis/Operational.lean#L1336) | 1336 |
+| [Dao.Analysis.Operational.eucDotSmulRight](../../../../formal/Dao/Analysis/Operational.lean#L1340) | 1340 |
+| [Dao.Analysis.Operational.eucSqNormNonneg](../../../../formal/Dao/Analysis/Operational.lean#L1344) | 1344 |
+| [Dao.Analysis.Operational.eucSqNormZero](../../../../formal/Dao/Analysis/Operational.lean#L1349) | 1349 |
+| [Dao.Analysis.Operational.eucSqNormNeg](../../../../formal/Dao/Analysis/Operational.lean#L1353) | 1353 |
+| [Dao.Analysis.Operational.eucSqNormEqZeroIff](../../../../formal/Dao/Analysis/Operational.lean#L1357) | 1357 |
+| [Dao.Analysis.Operational.eucSqNormAdd](../../../../formal/Dao/Analysis/Operational.lean#L1361) | 1361 |
+| [Dao.Analysis.Operational.eucSqNormSub](../../../../formal/Dao/Analysis/Operational.lean#L1366) | 1366 |
+| [Dao.Analysis.Operational.eucSqNormSmul](../../../../formal/Dao/Analysis/Operational.lean#L1371) | 1371 |
+| [Dao.Analysis.Operational.eucNormNonneg](../../../../formal/Dao/Analysis/Operational.lean#L1376) | 1376 |
+| [Dao.Analysis.Operational.eucNormSq](../../../../formal/Dao/Analysis/Operational.lean#L1380) | 1380 |
+| [Dao.Analysis.Operational.eucNormZero](../../../../formal/Dao/Analysis/Operational.lean#L1384) | 1384 |
+| [Dao.Analysis.Operational.eucNormNeg](../../../../formal/Dao/Analysis/Operational.lean#L1388) | 1388 |
+| [Dao.Analysis.Operational.eucNormSubComm](../../../../formal/Dao/Analysis/Operational.lean#L1392) | 1392 |
+| [Dao.Analysis.Operational.eucNormSmul](../../../../formal/Dao/Analysis/Operational.lean#L1397) | 1397 |
+| [Dao.Analysis.Operational.eucNormEqZeroIff](../../../../formal/Dao/Analysis/Operational.lean#L1402) | 1402 |
+| [Dao.Analysis.Operational.eucNormPosOfNeZero](../../../../formal/Dao/Analysis/Operational.lean#L1406) | 1406 |
+| [Dao.Analysis.Operational.eucDotSqLeMulEucSqNorm](../../../../formal/Dao/Analysis/Operational.lean#L1410) | 1410 |
+| [Dao.Analysis.Operational.absEucDotLeMulEucNorm](../../../../formal/Dao/Analysis/Operational.lean#L1417) | 1417 |
+| [Dao.Analysis.Operational.eucDotLeMulEucNorm](../../../../formal/Dao/Analysis/Operational.lean#L1422) | 1422 |
+| [Dao.Analysis.Operational.eucNormAddLe](../../../../formal/Dao/Analysis/Operational.lean#L1427) | 1427 |
+| [Dao.Analysis.Operational.eucNormSubLe](../../../../formal/Dao/Analysis/Operational.lean#L1432) | 1432 |
+| [Dao.Analysis.Operational.orthProjPythagoras](../../../../formal/Dao/Analysis/Operational.lean#L1456) | 1456 |
+| [Dao.Analysis.Operational.orthProjNormSqLe](../../../../formal/Dao/Analysis/Operational.lean#L1468) | 1468 |
+| [Dao.Analysis.Operational.orthProjDotDecomp](../../../../formal/Dao/Analysis/Operational.lean#L1473) | 1473 |
+| [Dao.Analysis.Operational.orthogonalProjectionTriangleBound](../../../../formal/Dao/Analysis/Operational.lean#L1496) | 1496 |
+| [Dao.Analysis.Operational.rankOneOrthCompSharp](../../../../formal/Dao/Analysis/Operational.lean#L1556) | 1556 |
+| [Dao.Analysis.Operational.gramSqSumEqCovSqSum](../../../../formal/Dao/Analysis/Operational.lean#L1576) | 1576 |
+| [Dao.Analysis.Operational.welchFrameLowerBound](../../../../formal/Dao/Analysis/Operational.lean#L1610) | 1610 |
+
+Definitions and types:
+
+- `def` [Dao.Analysis.Operational.realOrderedScale](../../../../formal/Dao/Analysis/Operational.lean#L60) (L60)
+- `def` [Dao.Analysis.Operational.realWeight](../../../../formal/Dao/Analysis/Operational.lean#L79) (L79)
+- `structure` [Dao.Analysis.Operational.BaseNormSpace](../../../../formal/Dao/Analysis/Operational.lean#L99) (L99)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.splitSet](../../../../formal/Dao/Analysis/Operational.lean#L109) (L109)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.baseSeminorm](../../../../formal/Dao/Analysis/Operational.lean#L114) (L114)
+- `structure` [Dao.Analysis.Operational.State](../../../../formal/Dao/Analysis/Operational.lean#L241) (L241)
+- `def` [Dao.Analysis.Operational.mixState](../../../../formal/Dao/Analysis/Operational.lean#L254) (L254)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.baseDist](../../../../formal/Dao/Analysis/Operational.lean#L268) (L268)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.toQuasiDist](../../../../formal/Dao/Analysis/Operational.lean#L295) (L295)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.stateToQuasiDist](../../../../formal/Dao/Analysis/Operational.lean#L302) (L302)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.IsSeparated](../../../../formal/Dao/Analysis/Operational.lean#L342) (L342)
+- `def` [Dao.Analysis.Operational.nonSeparatedCounterexample](../../../../formal/Dao/Analysis/Operational.lean#L347) (L347)
+- `structure` [Dao.Analysis.Operational.PositiveUnitMap](../../../../formal/Dao/Analysis/Operational.lean#L413) (L413)
+- `def` [Dao.Analysis.Operational.PositiveUnitMap.id](../../../../formal/Dao/Analysis/Operational.lean#L421) (L421)
+- `def` [Dao.Analysis.Operational.PositiveUnitMap.comp](../../../../formal/Dao/Analysis/Operational.lean#L428) (L428)
+- `def` [Dao.Analysis.Operational.PositiveUnitMap.applyState](../../../../formal/Dao/Analysis/Operational.lean#L439) (L439)
+- `def` [Dao.Analysis.Operational.BaseNormSpace.IsOrderUnitInterval](../../../../formal/Dao/Analysis/Operational.lean#L522) (L522)
+- `def` [Dao.Analysis.Operational.simplexUnit](../../../../formal/Dao/Analysis/Operational.lean#L593) (L593)
+- `def` [Dao.Analysis.Operational.simplexBaseNormSpace](../../../../formal/Dao/Analysis/Operational.lean#L604) (L604)
+- `def` [Dao.Analysis.Operational.simplexDiracVec](../../../../formal/Dao/Analysis/Operational.lean#L651) (L651)
+- `def` [Dao.Analysis.Operational.simplexDiracState](../../../../formal/Dao/Analysis/Operational.lean#L655) (L655)
+- `def` [Dao.Analysis.Operational.simplexWeightForm](../../../../formal/Dao/Analysis/Operational.lean#L686) (L686)
+- `structure` [Dao.Analysis.Operational.WillemsDissipative](../../../../formal/Dao/Analysis/Operational.lean#L696) (L696)
+- `def` [Dao.Analysis.Operational.WillemsDissipative.ofDet](../../../../formal/Dao/Analysis/Operational.lean#L704) (L704)
+- `def` [Dao.Analysis.Operational.WillemsDissipative.toProcess](../../../../formal/Dao/Analysis/Operational.lean#L718) (L718)
+- `def` [Dao.Analysis.Operational.WillemsDissipative.toKernel](../../../../formal/Dao/Analysis/Operational.lean#L724) (L724)
+- `structure` [Dao.Analysis.Operational.CyclicNetwork](../../../../formal/Dao/Analysis/Operational.lean#L808) (L808)
+- `def` [Dao.Analysis.Operational.CyclicNetwork.totalStorage](../../../../formal/Dao/Analysis/Operational.lean#L820) (L820)
+- `def` [Dao.Analysis.Operational.CyclicNetwork.toKernel](../../../../formal/Dao/Analysis/Operational.lean#L825) (L825)
+- `def` [Dao.Analysis.Operational.CyclicNetwork.networkProcess](../../../../formal/Dao/Analysis/Operational.lean#L831) (L831)
+- `def` [Dao.Analysis.Operational.CyclicNetwork.toWillemsDissipative](../../../../formal/Dao/Analysis/Operational.lean#L852) (L852)
+- `def` [Dao.Analysis.Operational.smallGainWeight](../../../../formal/Dao/Analysis/Operational.lean#L908) (L908)
+- `def` [Dao.Analysis.Operational.crossFeedbackAllowed](../../../../formal/Dao/Analysis/Operational.lean#L962) (L962)
+- `def` [Dao.Analysis.Operational.crossFeedbackProcess](../../../../formal/Dao/Analysis/Operational.lean#L968) (L968)
+- `abbrev` [Dao.Analysis.Operational.smallGainStorage](../../../../formal/Dao/Analysis/Operational.lean#L976) (L976)
+- `def` [Dao.Analysis.Operational.pairToBool](../../../../formal/Dao/Analysis/Operational.lean#L981) (L981)
+- `def` [Dao.Analysis.Operational.pairToBoolFun](../../../../formal/Dao/Analysis/Operational.lean#L984) (L984)
+- `def` [Dao.Analysis.Operational.smallGainNetwork](../../../../formal/Dao/Analysis/Operational.lean#L988) (L988)
+- `def` [Dao.Analysis.Operational.gainComp](../../../../formal/Dao/Analysis/Operational.lean#L1101) (L1101)
+- `def` [Dao.Analysis.Operational.gainLoopStep](../../../../formal/Dao/Analysis/Operational.lean#L1109) (L1109)
+- `def` [Dao.Analysis.Operational.gainLoopState](../../../../formal/Dao/Analysis/Operational.lean#L1112) (L1112)
+- `def` [Dao.Analysis.Operational.gainLoopRun](../../../../formal/Dao/Analysis/Operational.lean#L1115) (L1115)
+- `def` [Dao.Analysis.Operational.pairStep](../../../../formal/Dao/Analysis/Operational.lean#L1215) (L1215)
+- `def` [Dao.Analysis.Operational.allInputs](../../../../formal/Dao/Analysis/Operational.lean#L1218) (L1218)
+- `def` [Dao.Analysis.Operational.pairSystem](../../../../formal/Dao/Analysis/Operational.lean#L1222) (L1222)
+- `def` [Dao.Analysis.Operational.mapPairSystem](../../../../formal/Dao/Analysis/Operational.lean#L1229) (L1229)
+- `def` [Dao.Analysis.Operational.eucDot](../../../../formal/Dao/Analysis/Operational.lean#L1271) (L1271)
+- `def` [Dao.Analysis.Operational.eucSqNorm](../../../../formal/Dao/Analysis/Operational.lean#L1275) (L1275)
+- `def` [Dao.Analysis.Operational.eucNorm](../../../../formal/Dao/Analysis/Operational.lean#L1279) (L1279)
+- `structure` [Dao.Analysis.Operational.OrthogonalProjection](../../../../formal/Dao/Analysis/Operational.lean#L1438) (L1438)
+- `def` [Dao.Analysis.Operational.rankOneOrthComp](../../../../formal/Dao/Analysis/Operational.lean#L1444) (L1444)
+
+</details>
+
+<a id="module-da731c35d3a1"></a>
+
+<details>
+<summary>Probability.lean — 102 explicit declarations</summary>
+
+[Source](../../../../formal/Dao/Analysis/Probability.lean) · No direct documentation link found
+
+`formal/Dao/Analysis/Probability.lean`
+
+Imports: `Dao.Core.Observation`, `Dao.Core.Composition`, `Dao.Core.Meta`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Algebra.BigOperators.Group.Finset.Basic`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Data.Fintype.BigOperators`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Dao.Analysis.Probability.FinDist.ext](../../../../formal/Dao/Analysis/Probability.lean#L43) | 43 |
+| [Dao.Analysis.Probability.pushMapId](../../../../formal/Dao/Analysis/Probability.lean#L71) | 71 |
+| [Dao.Analysis.Probability.pushMapComp](../../../../formal/Dao/Analysis/Probability.lean#L78) | 78 |
+| [Dao.Analysis.Probability.pushMapDirac](../../../../formal/Dao/Analysis/Probability.lean#L98) | 98 |
+| [Dao.Analysis.Probability.sumPushMapMul](../../../../formal/Dao/Analysis/Probability.lean#L112) | 112 |
+| [Dao.Analysis.Probability.pushMapEqPushKernelDirac](../../../../formal/Dao/Analysis/Probability.lean#L138) | 138 |
+| [Dao.Analysis.Probability.tvDistNonneg](../../../../formal/Dao/Analysis/Probability.lean#L181) | 181 |
+| [Dao.Analysis.Probability.tvDistSelf](../../../../formal/Dao/Analysis/Probability.lean#L186) | 186 |
+| [Dao.Analysis.Probability.tvDistSymm](../../../../formal/Dao/Analysis/Probability.lean#L191) | 191 |
+| [Dao.Analysis.Probability.tvDistEqZeroIff](../../../../formal/Dao/Analysis/Probability.lean#L197) | 197 |
+| [Dao.Analysis.Probability.tvDistTriangle](../../../../formal/Dao/Analysis/Probability.lean#L210) | 210 |
+| [Dao.Analysis.Probability.tvDistLeOne](../../../../formal/Dao/Analysis/Probability.lean#L218) | 218 |
+| [Dao.Analysis.Probability.tvDistPushMapLe](../../../../formal/Dao/Analysis/Probability.lean#L228) | 228 |
+| [Dao.Analysis.Probability.tvDistPushKernelDobrushin](../../../../formal/Dao/Analysis/Probability.lean#L251) | 251 |
+| [Dao.Analysis.Probability.tvDistDpi](../../../../formal/Dao/Analysis/Probability.lean#L339) | 339 |
+| [Dao.Analysis.Probability.tvDistPushKernelStep](../../../../formal/Dao/Analysis/Probability.lean#L346) | 346 |
+| [Dao.Analysis.Probability.tvDistIterKernelBound](../../../../formal/Dao/Analysis/Probability.lean#L397) | 397 |
+| [Dao.Analysis.Probability.tvDistProdDistLe](../../../../formal/Dao/Analysis/Probability.lean#L410) | 410 |
+| [Dao.Analysis.Probability.tvDistIsScaleDpi](../../../../formal/Dao/Analysis/Probability.lean#L451) | 451 |
+| [Dao.Analysis.Probability.IsFullSupport.absCont](../../../../formal/Dao/Analysis/Probability.lean#L479) | 479 |
+| [Dao.Analysis.Probability.klDivFinsetCongr](../../../../formal/Dao/Analysis/Probability.lean#L483) | 483 |
+| [Dao.Analysis.Probability.klDivFinsetSelf](../../../../formal/Dao/Analysis/Probability.lean#L488) | 488 |
+| [Dao.Analysis.Probability.klDivSelf](../../../../formal/Dao/Analysis/Probability.lean#L493) | 493 |
+| [Dao.Analysis.Probability.klTermLe](../../../../formal/Dao/Analysis/Probability.lean#L496) | 496 |
+| [Dao.Analysis.Probability.klTermEqIff](../../../../formal/Dao/Analysis/Probability.lean#L510) | 510 |
+| [Dao.Analysis.Probability.klDivFinsetNonneg](../../../../formal/Dao/Analysis/Probability.lean#L533) | 533 |
+| [Dao.Analysis.Probability.klDivFinsetEqZeroIff](../../../../formal/Dao/Analysis/Probability.lean#L548) | 548 |
+| [Dao.Analysis.Probability.klDivNonneg](../../../../formal/Dao/Analysis/Probability.lean#L569) | 569 |
+| [Dao.Analysis.Probability.klDivEqZeroIff](../../../../formal/Dao/Analysis/Probability.lean#L577) | 577 |
+| [Dao.Analysis.Probability.bernWeightNonneg](../../../../formal/Dao/Analysis/Probability.lean#L590) | 590 |
+| [Dao.Analysis.Probability.sumBernWeight](../../../../formal/Dao/Analysis/Probability.lean#L594) | 594 |
+| [Dao.Analysis.Probability.binaryKlEqSub](../../../../formal/Dao/Analysis/Probability.lean#L607) | 607 |
+| [Dao.Analysis.Probability.binaryKlEqLogDiv](../../../../formal/Dao/Analysis/Probability.lean#L613) | 613 |
+| [Dao.Analysis.Probability.binaryKlNonneg](../../../../formal/Dao/Analysis/Probability.lean#L630) | 630 |
+| [Dao.Analysis.Probability.binaryKlEqZeroIff](../../../../formal/Dao/Analysis/Probability.lean#L646) | 646 |
+| [Dao.Analysis.Probability.partitionFnPos](../../../../formal/Dao/Analysis/Probability.lean#L676) | 676 |
+| [Dao.Analysis.Probability.tiltedLawFullSupport](../../../../formal/Dao/Analysis/Probability.lean#L713) | 713 |
+| [Dao.Analysis.Probability.absContTiltedLaw](../../../../formal/Dao/Analysis/Probability.lean#L719) | 719 |
+| [Dao.Analysis.Probability.dvIdentity](../../../../formal/Dao/Analysis/Probability.lean#L731) | 731 |
+| [Dao.Analysis.Probability.dvObjectiveLeRiskSensitive](../../../../formal/Dao/Analysis/Probability.lean#L765) | 765 |
+| [Dao.Analysis.Probability.donskerVaradhanBound](../../../../formal/Dao/Analysis/Probability.lean#L778) | 778 |
+| [Dao.Analysis.Probability.donskerVaradhanAttained](../../../../formal/Dao/Analysis/Probability.lean#L786) | 786 |
+| [Dao.Analysis.Probability.dvObjectiveEqRiskSensitiveIff](../../../../formal/Dao/Analysis/Probability.lean#L802) | 802 |
+| [Dao.Analysis.Probability.expectedLeRiskSensitiveValue](../../../../formal/Dao/Analysis/Probability.lean#L818) | 818 |
+| [Dao.Analysis.Probability.riskSensitiveValueMono](../../../../formal/Dao/Analysis/Probability.lean#L827) | 827 |
+| [Dao.Analysis.Probability.riskSensitiveValueLeSup](../../../../formal/Dao/Analysis/Probability.lean#L848) | 848 |
+| [Dao.Analysis.Probability.dvFinsetLe](../../../../formal/Dao/Analysis/Probability.lean#L881) | 881 |
+| [Dao.Analysis.Probability.sumMulCompEqSumPush](../../../../formal/Dao/Analysis/Probability.lean#L928) | 928 |
+| [Dao.Analysis.Probability.sumPushWeights](../../../../formal/Dao/Analysis/Probability.lean#L938) | 938 |
+| [Dao.Analysis.Probability.lePushWeightsSelf](../../../../formal/Dao/Analysis/Probability.lean#L943) | 943 |
+| [Dao.Analysis.Probability.klDivFinsetPushLeOfPos](../../../../formal/Dao/Analysis/Probability.lean#L948) | 948 |
+| [Dao.Analysis.Probability.klDivFinsetDivConst](../../../../formal/Dao/Analysis/Probability.lean#L977) | 977 |
+| [Dao.Analysis.Probability.klDivFinsetFilterNeZero](../../../../formal/Dao/Analysis/Probability.lean#L988) | 988 |
+| [Dao.Analysis.Probability.klDivFinsetPushLe](../../../../formal/Dao/Analysis/Probability.lean#L995) | 995 |
+| [Dao.Analysis.Probability.klDivFinsetKPushLe](../../../../formal/Dao/Analysis/Probability.lean#L1069) | 1069 |
+| [Dao.Analysis.Probability.klDivDpi](../../../../formal/Dao/Analysis/Probability.lean#L1142) | 1142 |
+| [Dao.Analysis.Probability.klDivPushMapLe](../../../../formal/Dao/Analysis/Probability.lean#L1177) | 1177 |
+| [Dao.Analysis.Probability.diagSupportFstEqSnd](../../../../formal/Dao/Analysis/Probability.lean#L1190) | 1190 |
+| [Dao.Analysis.Probability.fiberSplitReadoutFloor](../../../../formal/Dao/Analysis/Probability.lean#L1221) | 1221 |
+| [Dao.Analysis.Probability.zeroTvReadoutSplitGeneral](../../../../formal/Dao/Analysis/Probability.lean#L1235) | 1235 |
+| [Dao.Analysis.Probability.zeroTvFiberSplitFloor](../../../../formal/Dao/Analysis/Probability.lean#L1284) | 1284 |
+| [Dao.Analysis.Probability.walshParitySq](../../../../formal/Dao/Analysis/Probability.lean#L1371) | 1371 |
+| [Dao.Analysis.Probability.walshParityEqOneOrNegOne](../../../../formal/Dao/Analysis/Probability.lean#L1379) | 1379 |
+| [Dao.Analysis.Probability.walshParityOrthogonal](../../../../formal/Dao/Analysis/Probability.lean#L1388) | 1388 |
+| [Dao.Analysis.Probability.boolMeanWalshOrthonormal](../../../../formal/Dao/Analysis/Probability.lean#L1454) | 1454 |
+| [Dao.Analysis.Probability.lowDegreeZeroCorrelation](../../../../formal/Dao/Analysis/Probability.lean#L1465) | 1465 |
+| [Dao.Analysis.Probability.degreeOneZeroFullParityCorrelation](../../../../formal/Dao/Analysis/Probability.lean#L1529) | 1529 |
+| [Dao.Analysis.Probability.parityZeroLinearCorrelation](../../../../formal/Dao/Analysis/Probability.lean#L1635) | 1635 |
+
+Definitions and types:
+
+- `structure` [Dao.Analysis.Probability.FinDist](../../../../formal/Dao/Analysis/Probability.lean#L37) (L37)
+- `def` [Dao.Analysis.Probability.diracDist](../../../../formal/Dao/Analysis/Probability.lean#L51) (L51)
+- `def` [Dao.Analysis.Probability.pushMap](../../../../formal/Dao/Analysis/Probability.lean#L57) (L57)
+- `def` [Dao.Analysis.Probability.FinKernel](../../../../formal/Dao/Analysis/Probability.lean#L121) (L121)
+- `def` [Dao.Analysis.Probability.pushKernel](../../../../formal/Dao/Analysis/Probability.lean#L125) (L125)
+- `def` [Dao.Analysis.Probability.compKernel](../../../../formal/Dao/Analysis/Probability.lean#L149) (L149)
+- `def` [Dao.Analysis.Probability.iterKernel](../../../../formal/Dao/Analysis/Probability.lean#L154) (L154)
+- `def` [Dao.Analysis.Probability.prodDist](../../../../formal/Dao/Analysis/Probability.lean#L160) (L160)
+- `def` [Dao.Analysis.Probability.tensorKernel](../../../../formal/Dao/Analysis/Probability.lean#L172) (L172)
+- `def` [Dao.Analysis.Probability.tvDist](../../../../formal/Dao/Analysis/Probability.lean#L177) (L177)
+- `def` [Dao.Analysis.Probability.tvQuasiDist](../../../../formal/Dao/Analysis/Probability.lean#L441) (L441)
+- `def` [Dao.Analysis.Probability.klDivFinset](../../../../formal/Dao/Analysis/Probability.lean#L463) (L463)
+- `def` [Dao.Analysis.Probability.klDiv](../../../../formal/Dao/Analysis/Probability.lean#L467) (L467)
+- `def` [Dao.Analysis.Probability.AbsCont](../../../../formal/Dao/Analysis/Probability.lean#L471) (L471)
+- `def` [Dao.Analysis.Probability.IsFullSupport](../../../../formal/Dao/Analysis/Probability.lean#L475) (L475)
+- `def` [Dao.Analysis.Probability.bernWeight](../../../../formal/Dao/Analysis/Probability.lean#L587) (L587)
+- `def` [Dao.Analysis.Probability.bernDist](../../../../formal/Dao/Analysis/Probability.lean#L598) (L598)
+- `def` [Dao.Analysis.Probability.binaryKl](../../../../formal/Dao/Analysis/Probability.lean#L604) (L604)
+- `def` [Dao.Analysis.Probability.partitionFn](../../../../formal/Dao/Analysis/Probability.lean#L671) (L671)
+- `def` [Dao.Analysis.Probability.tiltedLaw](../../../../formal/Dao/Analysis/Probability.lean#L693) (L693)
+- `def` [Dao.Analysis.Probability.riskSensitiveValue](../../../../formal/Dao/Analysis/Probability.lean#L703) (L703)
+- `def` [Dao.Analysis.Probability.dvObjective](../../../../formal/Dao/Analysis/Probability.lean#L708) (L708)
+- `def` [Dao.Analysis.Probability.IsSimplexOn](../../../../formal/Dao/Analysis/Probability.lean#L875) (L875)
+- `def` [Dao.Analysis.Probability.IsFullSupportOn](../../../../formal/Dao/Analysis/Probability.lean#L878) (L878)
+- `def` [Dao.Analysis.Probability.pushWeights](../../../../formal/Dao/Analysis/Probability.lean#L924) (L924)
+- `def` [Dao.Analysis.Probability.diagSupport](../../../../formal/Dao/Analysis/Probability.lean#L1186) (L1186)
+- `def` [Dao.Analysis.Probability.fairBool](../../../../formal/Dao/Analysis/Probability.lean#L1197) (L1197)
+- `def` [Dao.Analysis.Probability.uniformPairBool](../../../../formal/Dao/Analysis/Probability.lean#L1203) (L1203)
+- `def` [Dao.Analysis.Probability.diagLift](../../../../formal/Dao/Analysis/Probability.lean#L1209) (L1209)
+- `def` [Dao.Analysis.Probability.bitSign](../../../../formal/Dao/Analysis/Probability.lean#L1359) (L1359)
+- `def` [Dao.Analysis.Probability.walshParity](../../../../formal/Dao/Analysis/Probability.lean#L1363) (L1363)
+- `def` [Dao.Analysis.Probability.boolMean](../../../../formal/Dao/Analysis/Probability.lean#L1367) (L1367)
+- `def` [Dao.Analysis.Probability.posParityDist](../../../../formal/Dao/Analysis/Probability.lean#L1577) (L1577)
+- `def` [Dao.Analysis.Probability.negParityDist](../../../../formal/Dao/Analysis/Probability.lean#L1601) (L1601)
+
+</details>
+
+<a id="module-bd93568f1bb3"></a>
+
+<details>
+<summary>Synthesis.lean — 206 explicit declarations</summary>
+
+[Source](../../../../formal/Dao/Analysis/Synthesis.lean) · No direct documentation link found
+
+`formal/Dao/Analysis/Synthesis.lean`
+
+Imports: `Dao.Core.Meta`, `Dao.Core.Unfolding`, `Dao.Core.Persistence`, `Dao.Analysis.Probability`, `Dao.Analysis.Dynamics`, `Mathlib.Order.FixedPoints`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Data.Finset.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Dao.Analysis.Synthesis.treeExpZero](../../../../formal/Dao/Analysis/Synthesis.lean#L59) | 59 |
+| [Dao.Analysis.Synthesis.treeExpSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L64) | 64 |
+| [Dao.Analysis.Synthesis.treeExpConst](../../../../formal/Dao/Analysis/Synthesis.lean#L69) | 69 |
+| [Dao.Analysis.Synthesis.treeExpOne](../../../../formal/Dao/Analysis/Synthesis.lean#L78) | 78 |
+| [Dao.Analysis.Synthesis.treeExpMono](../../../../formal/Dao/Analysis/Synthesis.lean#L83) | 83 |
+| [Dao.Analysis.Synthesis.treeExpCongr](../../../../formal/Dao/Analysis/Synthesis.lean#L94) | 94 |
+| [Dao.Analysis.Synthesis.treeExpNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L104) | 104 |
+| [Dao.Analysis.Synthesis.treeExpSmul](../../../../formal/Dao/Analysis/Synthesis.lean#L111) | 111 |
+| [Dao.Analysis.Synthesis.treeProbNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L128) | 128 |
+| [Dao.Analysis.Synthesis.treeProbLeOne](../../../../formal/Dao/Analysis/Synthesis.lean#L133) | 133 |
+| [Dao.Analysis.Synthesis.treeProbCongr](../../../../formal/Dao/Analysis/Synthesis.lean#L140) | 140 |
+| [Dao.Analysis.Synthesis.crossedStepMono](../../../../formal/Dao/Analysis/Synthesis.lean#L151) | 151 |
+| [Dao.Analysis.Synthesis.crossedCongrIff](../../../../formal/Dao/Analysis/Synthesis.lean#L156) | 156 |
+| [Dao.Analysis.Synthesis.stoppedWealthCons](../../../../formal/Dao/Analysis/Synthesis.lean#L168) | 168 |
+| [Dao.Analysis.Synthesis.stoppedWealthOfNotCrossed](../../../../formal/Dao/Analysis/Synthesis.lean#L174) | 174 |
+| [Dao.Analysis.Synthesis.stoppedWealthStepOfCrossed](../../../../formal/Dao/Analysis/Synthesis.lean#L183) | 183 |
+| [Dao.Analysis.Synthesis.stoppedWealthStepOfNotCrossed](../../../../formal/Dao/Analysis/Synthesis.lean#L188) | 188 |
+| [Dao.Analysis.Synthesis.threshLeStoppedWealthOfCrossed](../../../../formal/Dao/Analysis/Synthesis.lean#L193) | 193 |
+| [Dao.Analysis.Synthesis.stoppedWealthNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L205) | 205 |
+| [Dao.Analysis.Synthesis.threshMulIndicatorLeStoppedWealth](../../../../formal/Dao/Analysis/Synthesis.lean#L216) | 216 |
+| [Dao.Analysis.Synthesis.stoppedWealthSupermartingaleStep](../../../../formal/Dao/Analysis/Synthesis.lean#L230) | 230 |
+| [Dao.Analysis.Synthesis.treeExpLeOfAdditiveSlack](../../../../formal/Dao/Analysis/Synthesis.lean#L248) | 248 |
+| [Dao.Analysis.Synthesis.treeExpLeOfSupermartingale](../../../../formal/Dao/Analysis/Synthesis.lean#L269) | 269 |
+| [Dao.Analysis.Synthesis.treeExpStoppedLe](../../../../formal/Dao/Analysis/Synthesis.lean#L278) | 278 |
+| [Dao.Analysis.Synthesis.villeInequalityLive](../../../../formal/Dao/Analysis/Synthesis.lean#L286) | 286 |
+| [Dao.Analysis.Synthesis.anytimeVilleInequalityLive](../../../../formal/Dao/Analysis/Synthesis.lean#L301) | 301 |
+| [Dao.Analysis.Synthesis.anytimeVilleInequality](../../../../formal/Dao/Analysis/Synthesis.lean#L321) | 321 |
+| [Dao.Analysis.Synthesis.sharpVilleWealthNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L333) | 333 |
+| [Dao.Analysis.Synthesis.sharpVilleWealthIsNonnegSupermartingale](../../../../formal/Dao/Analysis/Synthesis.lean#L346) | 346 |
+| [Dao.Analysis.Synthesis.anytimeVilleSharpnessWitness](../../../../formal/Dao/Analysis/Synthesis.lean#L367) | 367 |
+| [Dao.Analysis.Synthesis.expWealthNil](../../../../formal/Dao/Analysis/Synthesis.lean#L403) | 403 |
+| [Dao.Analysis.Synthesis.expWealthNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L407) | 407 |
+| [Dao.Analysis.Synthesis.expWealthGeIff](../../../../formal/Dao/Analysis/Synthesis.lean#L411) | 411 |
+| [Dao.Analysis.Synthesis.crossedExpWealthIff](../../../../formal/Dao/Analysis/Synthesis.lean#L417) | 417 |
+| [Dao.Analysis.Synthesis.expWealthLiveStepLe](../../../../formal/Dao/Analysis/Synthesis.lean#L422) | 422 |
+| [Dao.Analysis.Synthesis.crossingLeExp](../../../../formal/Dao/Analysis/Synthesis.lean#L448) | 448 |
+| [Dao.Analysis.Synthesis.riskSensitiveValueNonposIffExpMomentLeOne](../../../../formal/Dao/Analysis/Synthesis.lean#L473) | 473 |
+| [Dao.Analysis.Synthesis.riskSensitiveNonposIffDvNonpos](../../../../formal/Dao/Analysis/Synthesis.lean#L493) | 493 |
+| [Dao.Analysis.Synthesis.crossingLeExpOfRiskSensitive](../../../../formal/Dao/Analysis/Synthesis.lean#L511) | 511 |
+| [Dao.Analysis.Synthesis.crossingLeExpOfDv](../../../../formal/Dao/Analysis/Synthesis.lean#L527) | 527 |
+| [Dao.Analysis.Synthesis.biasedWalkCrossingLeRatioPow](../../../../formal/Dao/Analysis/Synthesis.lean#L540) | 540 |
+| [Dao.Analysis.Synthesis.actionKlNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L604) | 604 |
+| [Dao.Analysis.Synthesis.actionKlEqZeroIff](../../../../formal/Dao/Analysis/Synthesis.lean#L609) | 609 |
+| [Dao.Analysis.Synthesis.actionKlLeMaxActionKl](../../../../formal/Dao/Analysis/Synthesis.lean#L619) | 619 |
+| [Dao.Analysis.Synthesis.maxActionKlNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L624) | 624 |
+| [Dao.Analysis.Synthesis.maxActionKlEqZeroIff](../../../../formal/Dao/Analysis/Synthesis.lean#L630) | 630 |
+| [Dao.Analysis.Synthesis.binaryKlPosOfNe](../../../../formal/Dao/Analysis/Synthesis.lean#L646) | 646 |
+| [Dao.Analysis.Synthesis.binaryKlAntiRight](../../../../formal/Dao/Analysis/Synthesis.lean#L656) | 656 |
+| [Dao.Analysis.Synthesis.binaryKlMonoLeft](../../../../formal/Dao/Analysis/Synthesis.lean#L691) | 691 |
+| [Dao.Analysis.Synthesis.binaryKlMonoErrorBounds](../../../../formal/Dao/Analysis/Synthesis.lean#L715) | 715 |
+| [Dao.Analysis.Synthesis.stoppedLeavesZero](../../../../formal/Dao/Analysis/Synthesis.lean#L765) | 765 |
+| [Dao.Analysis.Synthesis.stoppedLeavesSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L769) | 769 |
+| [Dao.Analysis.Synthesis.reversePrefixOfMemStoppedLeaves](../../../../formal/Dao/Analysis/Synthesis.lean#L775) | 775 |
+| [Dao.Analysis.Synthesis.lengthLeOfMemStoppedLeaves](../../../../formal/Dao/Analysis/Synthesis.lean#L793) | 793 |
+| [Dao.Analysis.Synthesis.stoppedLeavesDisjoint](../../../../formal/Dao/Analysis/Synthesis.lean#L802) | 802 |
+| [Dao.Analysis.Synthesis.leafWeightZero](../../../../formal/Dao/Analysis/Synthesis.lean#L827) | 827 |
+| [Dao.Analysis.Synthesis.leafWeightSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L831) | 831 |
+| [Dao.Analysis.Synthesis.leafWeightEqZeroOfNotMem](../../../../formal/Dao/Analysis/Synthesis.lean#L838) | 838 |
+| [Dao.Analysis.Synthesis.leafWeightNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L859) | 859 |
+| [Dao.Analysis.Synthesis.leafWeightStepOfMem](../../../../formal/Dao/Analysis/Synthesis.lean#L875) | 875 |
+| [Dao.Analysis.Synthesis.sumLeafWeightEqOne](../../../../formal/Dao/Analysis/Synthesis.lean#L891) | 891 |
+| [Dao.Analysis.Synthesis.leafWeightAbsCont](../../../../formal/Dao/Analysis/Synthesis.lean#L916) | 916 |
+| [Dao.Analysis.Synthesis.alarmProbZero](../../../../formal/Dao/Analysis/Synthesis.lean#L947) | 947 |
+| [Dao.Analysis.Synthesis.alarmProbSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L951) | 951 |
+| [Dao.Analysis.Synthesis.alarmProbEqSumStoppedLeaves](../../../../formal/Dao/Analysis/Synthesis.lean#L957) | 957 |
+| [Dao.Analysis.Synthesis.oneSubAlarmProbEqSumStoppedLeaves](../../../../formal/Dao/Analysis/Synthesis.lean#L975) | 975 |
+| [Dao.Analysis.Synthesis.alarmProbNonneg](../../../../formal/Dao/Analysis/Synthesis.lean#L992) | 992 |
+| [Dao.Analysis.Synthesis.alarmProbLeOne](../../../../formal/Dao/Analysis/Synthesis.lean#L1001) | 1001 |
+| [Dao.Analysis.Synthesis.alarmProbZeroOfZero](../../../../formal/Dao/Analysis/Synthesis.lean#L1012) | 1012 |
+| [Dao.Analysis.Synthesis.expectedStopZero](../../../../formal/Dao/Analysis/Synthesis.lean#L1037) | 1037 |
+| [Dao.Analysis.Synthesis.expectedStopSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L1041) | 1041 |
+| [Dao.Analysis.Synthesis.treeKlZero](../../../../formal/Dao/Analysis/Synthesis.lean#L1062) | 1062 |
+| [Dao.Analysis.Synthesis.treeKlSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L1066) | 1066 |
+| [Dao.Analysis.Synthesis.adaptiveKlChainRule](../../../../formal/Dao/Analysis/Synthesis.lean#L1076) | 1076 |
+| [Dao.Analysis.Synthesis.treeKlLeExpectedStopMulMaxActionKl](../../../../formal/Dao/Analysis/Synthesis.lean#L1128) | 1128 |
+| [Dao.Analysis.Synthesis.logSumIneq](../../../../formal/Dao/Analysis/Synthesis.lean#L1165) | 1165 |
+| [Dao.Analysis.Synthesis.binaryKlDpi](../../../../formal/Dao/Analysis/Synthesis.lean#L1224) | 1224 |
+| [Dao.Analysis.Synthesis.waldChernoffLowerBound](../../../../formal/Dao/Analysis/Synthesis.lean#L1267) | 1267 |
+| [Dao.Analysis.Synthesis.alarmProbEqOfChannelsEq](../../../../formal/Dao/Analysis/Synthesis.lean#L1295) | 1295 |
+| [Dao.Analysis.Synthesis.zeroMaxActionKlForcesBlindness](../../../../formal/Dao/Analysis/Synthesis.lean#L1308) | 1308 |
+| [Dao.Analysis.Synthesis.passiveActionAbsCont](../../../../formal/Dao/Analysis/Synthesis.lean#L1341) | 1341 |
+| [Dao.Analysis.Synthesis.activeActionAbsCont](../../../../formal/Dao/Analysis/Synthesis.lean#L1344) | 1344 |
+| [Dao.Analysis.Synthesis.activeProbeActionKlEq](../../../../formal/Dao/Analysis/Synthesis.lean#L1351) | 1351 |
+| [Dao.Analysis.Synthesis.activeMaxActionKlEq](../../../../formal/Dao/Analysis/Synthesis.lean#L1368) | 1368 |
+| [Dao.Analysis.Synthesis.passiveVsActiveSeparation](../../../../formal/Dao/Analysis/Synthesis.lean#L1389) | 1389 |
+| [Dao.Analysis.Synthesis.absDiscountedReturnLe](../../../../formal/Dao/Analysis/Synthesis.lean#L1466) | 1466 |
+| [Dao.Analysis.Synthesis.coalitionStrongICOfLe](../../../../formal/Dao/Analysis/Synthesis.lean#L1508) | 1508 |
+| [Dao.Analysis.Synthesis.coalitionStrongICOneIffUnilateralIC](../../../../formal/Dao/Analysis/Synthesis.lean#L1515) | 1515 |
+| [Dao.Analysis.Synthesis.apsOpMono](../../../../formal/Dao/Analysis/Synthesis.lean#L1557) | 1557 |
+| [Dao.Analysis.Synthesis.selfGenSetEqApsOp](../../../../formal/Dao/Analysis/Synthesis.lean#L1577) | 1577 |
+| [Dao.Analysis.Synthesis.apsSelfGenerationSubset](../../../../formal/Dao/Analysis/Synthesis.lean#L1583) | 1583 |
+| [Dao.Analysis.Synthesis.selfGenSetIffCoreGfp](../../../../formal/Dao/Analysis/Synthesis.lean#L1589) | 1589 |
+| [Dao.Analysis.Synthesis.horizonReturnZero](../../../../formal/Dao/Analysis/Synthesis.lean#L1614) | 1614 |
+| [Dao.Analysis.Synthesis.horizonReturnSucc](../../../../formal/Dao/Analysis/Synthesis.lean#L1619) | 1619 |
+| [Dao.Analysis.Synthesis.isOnePeriodCoalitionPpeOneIff](../../../../formal/Dao/Analysis/Synthesis.lean#L1647) | 1647 |
+| [Dao.Analysis.Synthesis.absHorizonReturnSubLeOfBellman](../../../../formal/Dao/Analysis/Synthesis.lean#L1656) | 1656 |
+| [Dao.Analysis.Synthesis.infiniteReturnOfBellman](../../../../formal/Dao/Analysis/Synthesis.lean#L1710) | 1710 |
+| [Dao.Analysis.Synthesis.bellmanOfInfiniteReturn](../../../../formal/Dao/Analysis/Synthesis.lean#L1734) | 1734 |
+| [Dao.Analysis.Synthesis.horizonReturnLeOfUnilateralDev](../../../../formal/Dao/Analysis/Synthesis.lean#L1752) | 1752 |
+| [Dao.Analysis.Synthesis.oneShotDeviationPrinciple](../../../../formal/Dao/Analysis/Synthesis.lean#L1801) | 1801 |
+| [Dao.Analysis.Synthesis.apsSelfGenerationExtractsCoalitionPpe](../../../../formal/Dao/Analysis/Synthesis.lean#L1816) | 1816 |
+| [Dao.Analysis.Synthesis.coalitionPpeValuesSelfGenerating](../../../../formal/Dao/Analysis/Synthesis.lean#L1857) | 1857 |
+| [Dao.Analysis.Synthesis.memSelfGenIffPpe](../../../../formal/Dao/Analysis/Synthesis.lean#L1875) | 1875 |
+| [Dao.Analysis.Synthesis.memSelfGenIffUnilateralPpe](../../../../formal/Dao/Analysis/Synthesis.lean#L1891) | 1891 |
+| [Dao.Analysis.Synthesis.admissibleActMono](../../../../formal/Dao/Analysis/Synthesis.lean#L1921) | 1921 |
+| [Dao.Analysis.Synthesis.beliefNextMono](../../../../formal/Dao/Analysis/Synthesis.lean#L1931) | 1931 |
+| [Dao.Analysis.Synthesis.beliefNonemptyOfBeliefNextNonempty](../../../../formal/Dao/Analysis/Synthesis.lean#L1936) | 1936 |
+| [Dao.Analysis.Synthesis.guardOpMono](../../../../formal/Dao/Analysis/Synthesis.lean#L1949) | 1949 |
+| [Dao.Analysis.Synthesis.winningBeliefUnfold](../../../../formal/Dao/Analysis/Synthesis.lean#L1964) | 1964 |
+| [Dao.Analysis.Synthesis.postfixedSubsetWinningBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L1969) | 1969 |
+| [Dao.Analysis.Synthesis.winningBeliefGuard](../../../../formal/Dao/Analysis/Synthesis.lean#L1974) | 1974 |
+| [Dao.Analysis.Synthesis.beliefFromAppend](../../../../formal/Dao/Analysis/Synthesis.lean#L2010) | 2010 |
+| [Dao.Analysis.Synthesis.beliefAlongNil](../../../../formal/Dao/Analysis/Synthesis.lean#L2025) | 2025 |
+| [Dao.Analysis.Synthesis.beliefAlongSnoc](../../../../formal/Dao/Analysis/Synthesis.lean#L2029) | 2029 |
+| [Dao.Analysis.Synthesis.memBeliefAlongIffObsRun](../../../../formal/Dao/Analysis/Synthesis.lean#L2037) | 2037 |
+| [Dao.Analysis.Synthesis.chooseWinningActSpec](../../../../formal/Dao/Analysis/Synthesis.lean#L2068) | 2068 |
+| [Dao.Analysis.Synthesis.trackBeliefFromAppend](../../../../formal/Dao/Analysis/Synthesis.lean#L2083) | 2083 |
+| [Dao.Analysis.Synthesis.synthBeliefSnoc](../../../../formal/Dao/Analysis/Synthesis.lean#L2104) | 2104 |
+| [Dao.Analysis.Synthesis.beliefAlongSynthPolicy](../../../../formal/Dao/Analysis/Synthesis.lean#L2113) | 2113 |
+| [Dao.Analysis.Synthesis.synthBeliefMemWinningOfNonempty](../../../../formal/Dao/Analysis/Synthesis.lean#L2120) | 2120 |
+| [Dao.Analysis.Synthesis.synthPolicyGuardPreserving](../../../../formal/Dao/Analysis/Synthesis.lean#L2136) | 2136 |
+| [Dao.Analysis.Synthesis.winningBeliefIffSafePolicy](../../../../formal/Dao/Analysis/Synthesis.lean#L2154) | 2154 |
+| [Dao.Analysis.Synthesis.existsRunOfNonblockingInvariant](../../../../formal/Dao/Analysis/Synthesis.lean#L2179) | 2179 |
+| [Dao.Analysis.Synthesis.guardPreservingClosedLoopCert](../../../../formal/Dao/Analysis/Synthesis.lean#L2192) | 2192 |
+| [Dao.Analysis.Synthesis.winningBeliefClosedLoopKernel](../../../../formal/Dao/Analysis/Synthesis.lean#L2204) | 2204 |
+| [Dao.Analysis.Synthesis.cardAllBeliefs](../../../../formal/Dao/Analysis/Synthesis.lean#L2230) | 2230 |
+| [Dao.Analysis.Synthesis.coeFinBeliefNext](../../../../formal/Dao/Analysis/Synthesis.lean#L2241) | 2241 |
+| [Dao.Analysis.Synthesis.finGuardStepSubsetAllBeliefs](../../../../formal/Dao/Analysis/Synthesis.lean#L2265) | 2265 |
+| [Dao.Analysis.Synthesis.finGuardStepMono](../../../../formal/Dao/Analysis/Synthesis.lean#L2272) | 2272 |
+| [Dao.Analysis.Synthesis.iterFinGuardAntitoneStep](../../../../formal/Dao/Analysis/Synthesis.lean#L2289) | 2289 |
+| [Dao.Analysis.Synthesis.iterFinGuardStationary](../../../../formal/Dao/Analysis/Synthesis.lean#L2296) | 2296 |
+| [Dao.Analysis.Synthesis.iterFinGuardCardDrop](../../../../formal/Dao/Analysis/Synthesis.lean#L2307) | 2307 |
+| [Dao.Analysis.Synthesis.finGuardStepStabilizes](../../../../formal/Dao/Analysis/Synthesis.lean#L2329) | 2329 |
+| [Dao.Analysis.Synthesis.memIterFinGuardOfWinningBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L2361) | 2361 |
+| [Dao.Analysis.Synthesis.memFinWinningBeliefIff](../../../../formal/Dao/Analysis/Synthesis.lean#L2380) | 2380 |
+| [Dao.Analysis.Synthesis.execChooseActSpec](../../../../formal/Dao/Analysis/Synthesis.lean#L2408) | 2408 |
+| [Dao.Analysis.Synthesis.execTrackBeliefAppend](../../../../formal/Dao/Analysis/Synthesis.lean#L2435) | 2435 |
+| [Dao.Analysis.Synthesis.coeExecTrackBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L2455) | 2455 |
+| [Dao.Analysis.Synthesis.execTrackBeliefMemFinWinningOfNonempty](../../../../formal/Dao/Analysis/Synthesis.lean#L2469) | 2469 |
+| [Dao.Analysis.Synthesis.finiteExecSynthesis](../../../../formal/Dao/Analysis/Synthesis.lean#L2495) | 2495 |
+
+Definitions and types:
+
+- `def` [Dao.Analysis.Synthesis.treeExp](../../../../formal/Dao/Analysis/Synthesis.lean#L55) (L55)
+- `def` [Dao.Analysis.Synthesis.treeProb](../../../../formal/Dao/Analysis/Synthesis.lean#L124) (L124)
+- `def` [Dao.Analysis.Synthesis.crossed](../../../../formal/Dao/Analysis/Synthesis.lean#L148) (L148)
+- `def` [Dao.Analysis.Synthesis.stoppedWealth](../../../../formal/Dao/Analysis/Synthesis.lean#L164) (L164)
+- `def` [Dao.Analysis.Synthesis.IsNonnegSupermartingale](../../../../formal/Dao/Analysis/Synthesis.lean#L226) (L226)
+- `def` [Dao.Analysis.Synthesis.sharpVilleWealth](../../../../formal/Dao/Analysis/Synthesis.lean#L328) (L328)
+- `def` [Dao.Analysis.Synthesis.ExpSupermartingaleBarrier](../../../../formal/Dao/Analysis/Synthesis.lean#L395) (L395)
+- `def` [Dao.Analysis.Synthesis.expWealth](../../../../formal/Dao/Analysis/Synthesis.lean#L400) (L400)
+- `def` [Dao.Analysis.Synthesis.biasedWalkStorage](../../../../formal/Dao/Analysis/Synthesis.lean#L537) (L537)
+- `def` [Dao.Analysis.Synthesis.ActionAbsCont](../../../../formal/Dao/Analysis/Synthesis.lean#L595) (L595)
+- `def` [Dao.Analysis.Synthesis.actionKl](../../../../formal/Dao/Analysis/Synthesis.lean#L600) (L600)
+- `def` [Dao.Analysis.Synthesis.maxActionKl](../../../../formal/Dao/Analysis/Synthesis.lean#L615) (L615)
+- `structure` [Dao.Analysis.Synthesis.SeqTest](../../../../formal/Dao/Analysis/Synthesis.lean#L750) (L750)
+- `def` [Dao.Analysis.Synthesis.stoppedLeaves](../../../../formal/Dao/Analysis/Synthesis.lean#L756) (L756)
+- `def` [Dao.Analysis.Synthesis.leafWeight](../../../../formal/Dao/Analysis/Synthesis.lean#L817) (L817)
+- `def` [Dao.Analysis.Synthesis.alarmProb](../../../../formal/Dao/Analysis/Synthesis.lean#L938) (L938)
+- `def` [Dao.Analysis.Synthesis.expectedStop](../../../../formal/Dao/Analysis/Synthesis.lean#L1028) (L1028)
+- `def` [Dao.Analysis.Synthesis.leafKl](../../../../formal/Dao/Analysis/Synthesis.lean#L1048) (L1048)
+- `def` [Dao.Analysis.Synthesis.treeKl](../../../../formal/Dao/Analysis/Synthesis.lean#L1053) (L1053)
+- `def` [Dao.Analysis.Synthesis.fairCoin](../../../../formal/Dao/Analysis/Synthesis.lean#L1319) (L1319)
+- `def` [Dao.Analysis.Synthesis.probeDist0](../../../../formal/Dao/Analysis/Synthesis.lean#L1322) (L1322)
+- `def` [Dao.Analysis.Synthesis.probeDist1](../../../../formal/Dao/Analysis/Synthesis.lean#L1325) (L1325)
+- `def` [Dao.Analysis.Synthesis.passiveChannel0](../../../../formal/Dao/Analysis/Synthesis.lean#L1327) (L1327)
+- `def` [Dao.Analysis.Synthesis.passiveChannel1](../../../../formal/Dao/Analysis/Synthesis.lean#L1328) (L1328)
+- `def` [Dao.Analysis.Synthesis.activeChannel0](../../../../formal/Dao/Analysis/Synthesis.lean#L1330) (L1330)
+- `def` [Dao.Analysis.Synthesis.activeChannel1](../../../../formal/Dao/Analysis/Synthesis.lean#L1333) (L1333)
+- `def` [Dao.Analysis.Synthesis.oneStepProbeTest](../../../../formal/Dao/Analysis/Synthesis.lean#L1336) (L1336)
+- `abbrev` [Dao.Analysis.Synthesis.BoxVec](../../../../formal/Dao/Analysis/Synthesis.lean#L1444) (L1444)
+- `structure` [Dao.Analysis.Synthesis.PublicSystem](../../../../formal/Dao/Analysis/Synthesis.lean#L1448) (L1448)
+- `def` [Dao.Analysis.Synthesis.discountedReturn](../../../../formal/Dao/Analysis/Synthesis.lean#L1461) (L1461)
+- `def` [Dao.Analysis.Synthesis.UnilateralIC](../../../../formal/Dao/Analysis/Synthesis.lean#L1494) (L1494)
+- `def` [Dao.Analysis.Synthesis.CoalitionStrongIC](../../../../formal/Dao/Analysis/Synthesis.lean#L1501) (L1501)
+- `def` [Dao.Analysis.Synthesis.apsOp](../../../../formal/Dao/Analysis/Synthesis.lean#L1548) (L1548)
+- `def` [Dao.Analysis.Synthesis.apsOrderHom](../../../../formal/Dao/Analysis/Synthesis.lean#L1564) (L1564)
+- `def` [Dao.Analysis.Synthesis.SelfGenSet](../../../../formal/Dao/Analysis/Synthesis.lean#L1572) (L1572)
+- `abbrev` [Dao.Analysis.Synthesis.PublicStrategy](../../../../formal/Dao/Analysis/Synthesis.lean#L1597) (L1597)
+- `def` [Dao.Analysis.Synthesis.horizonReturn](../../../../formal/Dao/Analysis/Synthesis.lean#L1603) (L1603)
+- `def` [Dao.Analysis.Synthesis.InfiniteReturn](../../../../formal/Dao/Analysis/Synthesis.lean#L1627) (L1627)
+- `def` [Dao.Analysis.Synthesis.IsPublicPerfectEq](../../../../formal/Dao/Analysis/Synthesis.lean#L1633) (L1633)
+- `def` [Dao.Analysis.Synthesis.IsOnePeriodCoalitionPpe](../../../../formal/Dao/Analysis/Synthesis.lean#L1640) (L1640)
+- `structure` [Dao.Analysis.Synthesis.ObsTransitionSystem](../../../../formal/Dao/Analysis/Synthesis.lean#L1911) (L1911)
+- `def` [Dao.Analysis.Synthesis.AdmissibleAct](../../../../formal/Dao/Analysis/Synthesis.lean#L1917) (L1917)
+- `def` [Dao.Analysis.Synthesis.beliefNext](../../../../formal/Dao/Analysis/Synthesis.lean#L1927) (L1927)
+- `def` [Dao.Analysis.Synthesis.guardOp](../../../../formal/Dao/Analysis/Synthesis.lean#L1943) (L1943)
+- `def` [Dao.Analysis.Synthesis.guardOrderHom](../../../../formal/Dao/Analysis/Synthesis.lean#L1955) (L1955)
+- `def` [Dao.Analysis.Synthesis.WinningBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L1960) (L1960)
+- `abbrev` [Dao.Analysis.Synthesis.ObsPolicy](../../../../formal/Dao/Analysis/Synthesis.lean#L1981) (L1981)
+- `inductive` [Dao.Analysis.Synthesis.ObsRun](../../../../formal/Dao/Analysis/Synthesis.lean#L1985) (L1985)
+- `def` [Dao.Analysis.Synthesis.GuardPreserving](../../../../formal/Dao/Analysis/Synthesis.lean#L1995) (L1995)
+- `def` [Dao.Analysis.Synthesis.beliefFrom](../../../../formal/Dao/Analysis/Synthesis.lean#L1999) (L1999)
+- `def` [Dao.Analysis.Synthesis.beliefAlong](../../../../formal/Dao/Analysis/Synthesis.lean#L2005) (L2005)
+- `def` [Dao.Analysis.Synthesis.chooseWinningAct](../../../../formal/Dao/Analysis/Synthesis.lean#L2062) (L2062)
+- `def` [Dao.Analysis.Synthesis.trackBeliefFrom](../../../../formal/Dao/Analysis/Synthesis.lean#L2078) (L2078)
+- `def` [Dao.Analysis.Synthesis.synthBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L2095) (L2095)
+- `def` [Dao.Analysis.Synthesis.synthPolicy](../../../../formal/Dao/Analysis/Synthesis.lean#L2100) (L2100)
+- `def` [Dao.Analysis.Synthesis.closedLoopProcess](../../../../formal/Dao/Analysis/Synthesis.lean#L2174) (L2174)
+- `def` [Dao.Analysis.Synthesis.allBeliefs](../../../../formal/Dao/Analysis/Synthesis.lean#L2227) (L2227)
+- `def` [Dao.Analysis.Synthesis.finBeliefNext](../../../../formal/Dao/Analysis/Synthesis.lean#L2235) (L2235)
+- `abbrev` [Dao.Analysis.Synthesis.FinAdmissibleAct](../../../../formal/Dao/Analysis/Synthesis.lean#L2249) (L2249)
+- `abbrev` [Dao.Analysis.Synthesis.FinGoodAct](../../../../formal/Dao/Analysis/Synthesis.lean#L2253) (L2253)
+- `def` [Dao.Analysis.Synthesis.finGuardStep](../../../../formal/Dao/Analysis/Synthesis.lean#L2259) (L2259)
+- `def` [Dao.Analysis.Synthesis.iterFinGuard](../../../../formal/Dao/Analysis/Synthesis.lean#L2282) (L2282)
+- `def` [Dao.Analysis.Synthesis.finWinningBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L2323) (L2323)
+- `def` [Dao.Analysis.Synthesis.execChooseAct](../../../../formal/Dao/Analysis/Synthesis.lean#L2402) (L2402)
+- `def` [Dao.Analysis.Synthesis.execTrackBelief](../../../../formal/Dao/Analysis/Synthesis.lean#L2427) (L2427)
+- `def` [Dao.Analysis.Synthesis.execSynthPolicy](../../../../formal/Dao/Analysis/Synthesis.lean#L2449) (L2449)
+
+</details>
+
 <a id="module-3592bcd6899f"></a>
 
 <details>
@@ -5703,11 +5836,11 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 `formal/Dao/Test/Axioms.lean`
 
-Imports: `Lean`, `Dao.Core`
+Imports: `Lean`, `Dao.Core`, `Dao.Analysis`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
-Contains 64 textual `#print axioms` commands; their results belong to the original verification records.
+Contains 84 textual `#print axioms` commands; their results belong to the original verification records.
 
 </details>
 

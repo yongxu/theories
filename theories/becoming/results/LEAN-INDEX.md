@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **3,523 `.lean` paths and 3,148 distinct byte contents**, including 110 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **3,528 `.lean` paths and 3,153 distinct byte contents**, including 110 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **3,523 `.lean` paths and 3,148 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 74 |
-| Working source | 2,277 |
+| Working source | 2,282 |
 
-The working-source and audit entries contain **67,047 explicit theorem/lemma occurrences** and 106,734 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **67,400 explicit theorem/lemma occurrences** and 107,270 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 203 |
-| [Other formal studies](#group-other) | 165 |
+| [Other formal studies](#group-other) | 170 |
 
 <a id="group-becoming-core"></a>
 
@@ -2410,9 +2410,9 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [FiniteCountingExport](../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean) · [Names](lean-declarations/other-part-2.md#module-62d7ee3d10a7) | 115 | 40 | No direct documentation link found |
 | [FiniteCountingLowerExport](../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean) · [Names](lean-declarations/other-part-2.md#module-dbe7b950ce33) | 132 | 35 | No direct documentation link found |
 | [FirewallExport](../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean) · [Names](lean-declarations/other-part-2.md#module-2b9aa232c155) | 10 | 8 | No direct documentation link found |
-| [ModalExport](../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean) · [Names](lean-declarations/other-part-3.md#module-538c26f5eb21) | 91 | 39 | No direct documentation link found |
-| [PredicateIterationExport](../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean) · [Names](lean-declarations/other-part-3.md#module-0038dba36163) | 43 | 21 | No direct documentation link found |
-| [ViabilityExport](../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean) · [Names](lean-declarations/other-part-3.md#module-889d62fb8fb0) | 142 | 101 | No direct documentation link found |
+| [ModalExport](../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean) · [Names](lean-declarations/other-part-2.md#module-538c26f5eb21) | 91 | 39 | No direct documentation link found |
+| [PredicateIterationExport](../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean) · [Names](lean-declarations/other-part-2.md#module-0038dba36163) | 43 | 21 | No direct documentation link found |
+| [ViabilityExport](../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean) · [Names](lean-declarations/other-part-2.md#module-889d62fb8fb0) | 142 | 101 | No direct documentation link found |
 | [DiagonalIdealEquiv](../../../daoli-wasm/wen-equivalence/WenIdealEquiv/DiagonalIdealEquiv.lean) · [Names](lean-declarations/other-part-3.md#module-046bccd2ec85) | 14 | 2 | No direct documentation link found |
 | [FirewallIdealEquiv](../../../daoli-wasm/wen-equivalence/WenIdealEquiv/FirewallIdealEquiv.lean) · [Names](lean-declarations/other-part-3.md#module-09acc13e3cb5) | 18 | 2 | No direct documentation link found |
 | [GluingIdealEquiv](../../../daoli-wasm/wen-equivalence/WenIdealEquiv/GluingIdealEquiv.lean) · [Names](lean-declarations/other-part-3.md#module-6c05ebd64799) | 11 | 0 | No direct documentation link found |
@@ -2485,6 +2485,11 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [TwoRoundGrid](../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Names](lean-declarations/other-part-3.md#module-143ecd3aed3c) | 3 | 11 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [TwoRoundResponse](../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Names](lean-declarations/other-part-3.md#module-3f7ba2898947) | 2 | 2 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [WholeReading](../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Names](lean-declarations/other-part-3.md#module-89f448de7125) | 6 | 9 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
+| [Analysis](../../../formal/Dao/Analysis.lean) · [Names](lean-declarations/other-part-3.md#module-f5d0adacdb8a) | 0 | 0 | No direct documentation link found |
+| [Dynamics](../../../formal/Dao/Analysis/Dynamics.lean) · [Names](lean-declarations/other-part-3.md#module-44209691d7ef) | 32 | 32 | No direct documentation link found |
+| [Operational](../../../formal/Dao/Analysis/Operational.lean) · [Names](lean-declarations/other-part-3.md#module-663a9082367e) | 113 | 51 | No direct documentation link found |
+| [Probability](../../../formal/Dao/Analysis/Probability.lean) · [Names](lean-declarations/other-part-3.md#module-da731c35d3a1) | 68 | 34 | No direct documentation link found |
+| [Synthesis](../../../formal/Dao/Analysis/Synthesis.lean) · [Names](lean-declarations/other-part-3.md#module-bd93568f1bb3) | 140 | 66 | No direct documentation link found |
 | [Core](../../../formal/Dao/Core.lean) · [Names](lean-declarations/other-part-3.md#module-3592bcd6899f) | 0 | 0 | No direct documentation link found |
 | [Arithmetic](../../../formal/Dao/Core/Arithmetic.lean) · [Names](lean-declarations/other-part-3.md#module-21de27fb4f32) | 175 | 21 | No direct documentation link found |
 | [Boundaries](../../../formal/Dao/Core/Boundaries.lean) · [Names](lean-declarations/other-part-3.md#module-393b69b82375) | 25 | 1 | No direct documentation link found |

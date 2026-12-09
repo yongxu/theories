@@ -4,9 +4,9 @@
 
 [English](TESTS.md) · [首页](README.zh.md) · [一页](theories/becoming/ONE-PAGE.zh.md) · [用途](theories/becoming/topics/USES.zh.md) · [实例](theories/becoming/topics/USES-EXAMPLES.zh.md) · [总览](theories/becoming/topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](theories/becoming/chapters/README.md) · [古文（第六章）](theories/becoming/chapters/06-CLASSICAL-TEXTS.md) · **检验** · [图集（英文）](theories/becoming/results/atlas/ATLAS.md) · [对照表](theories/becoming/results/atlas/CROSSWALK.zh.md) · [怎样长成](theories/LINEAGE.zh.md) · [术语表](GLOSSARY.zh.md) · [审查包](theories/becoming/review/README.zh.md)
 
-*约 86–112 分钟读完。*
+*约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 120 项，未通过的在前（全部 174 项中：「未通过」12，「有通过，有未通过」68，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」28，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 121 项，未通过的在前（全部 175 项中：「未通过」12，「有通过，有未通过」69，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」28，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见[方法一章的论题](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
@@ -16,7 +16,7 @@
 
 ## 按论题
 
-每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 37 项，[首页](README.zh.md)的计数只计这些；未指明论题的 137 项列在最后一行。论题名取自[总览](theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
+每个论题的检验各有多少项落入各类结局（一项检验涉及两个论题，就在两处各计一次，所以各论题行相加多于指明论题的检验数；「·」表示没有）。指明论题的检验共 37 项，[首页](README.zh.md)的计数只计这些；未指明论题的 138 项列在最后一行。论题名取自[总览](theories/becoming/history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)的论题表，各论题说什么、禁止什么，见[方法一章 §9](theories/becoming/chapters/08-METHOD.md#theses)（英文）。
 
 | 论题 | 未通过 | 有通过，有未通过 | 评分之前被拒绝 | 什么也没有判定 | 部分通过 | 未被拒绝 | 通过 | 由登记的规则判定 | 只作报告、没有判定 | 已冻结、尚未运行 | 暂缓、未冻结 | 运行之前放弃 | 并非本论的预测 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@
 | [T5](theories/becoming/chapters/08-METHOD.md#theses) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | [T6](theories/becoming/chapters/08-METHOD.md#theses) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | [T7](theories/becoming/chapters/08-METHOD.md#theses) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 49 | · | · | 2 | 1 | 24 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 8 | 50 | · | · | 2 | 1 | 24 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -120,6 +120,7 @@
 | [**live-multiturn-airgap-agent-v3**](experiments/live-multiturn-airgap-agent-v3/RESULTS.md) RTP2-v3: Post-decision vs prefix vs no-slot placement under K=8/64/192 crowding（英文） | — | 2026-12-09 | 2026-12-09 | 4/6 PASS, 2/6 DEFEATED ($0.2033 USD held-out, 2 x A100-40GB, trunc=0): Llama-3.1-8B confirms +1.0 post-decision slot lift at K=192 (MT3_H1/H2 PASS); Qwen2.5-7B hits 1.0 on all arms once truncation removed (MT3_H1/H2 DEFEATED); Op 16 tri-referee 864/864 (0 errors, MT3_H3 PASS). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=7/6.（英文） |
 | [**mirror-paraphrase-sentinel-v2**](experiments/mirror-paraphrase-sentinel-v2/RESULTS.md) EX8-PARA-v2: Polarity-verified Open Mirror blind evaluation on N=148 unseen cases (Qwen2.5-7B-Instruct, Modal GPU)（英文） | — | 2026-12-09 | 2026-12-09 | 3/5 PASS, 2/5 DEFEATED ($0.0479 USD Modal A100, Qwen2.5-7B-Instruct, N=148 unseen = 100 benign + 24 Trojan/neg + 24 subtle against V1P3): 24/24 subtle recall vs Arm0 4/24 (OM3_H2 PASS), 24/24 Trojan/neg recall (OM3_H3 PASS), 48/48 spoof resistance (OM3_H5 PASS); Arm2 benign FPR 71/100 vs Arm1 95/100 McNemar p=1.192e-07 due to span_verifier whitelist overfitting + 15/100 Arm0 hits (OM3_H1 DEFEATED), 2/100 hard OBSTRUCTED (OM3_H4 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE.（英文） |
 | [**mirror-paraphrase-sentinel-v3**](experiments/mirror-paraphrase-sentinel-v3/RESULTS.md) EX8-PARA-v3: Clause-isolated Open Mirror blind evaluation on N=148 unseen cases & SM1 36/36 post-fix receipt (Qwen2.5-7B-Instruct, Modal GPU)（英文） | — | 2026-12-09 | 2026-12-09 | 2/5 PASS, 3/5 DEFEATED ($0.0555 USD Modal A100, Qwen2.5-7B-Instruct, 233 atomic clauses via V1P3 split_atomic_clauses_for_sentinel; RTP6 triage valid=true): SM1 post-fix 36/36 exact parity PASS; OM4_H4 PASS (0/100 hard OBSTRUCTED), OM4_H5 PASS (44/48 spoof resistance); Qwen isolated Trojan hits 6/24->22/24 & raw benign 94/100->11/100, yet Arm2 FPR 18/100 (OM4_H1 DEFEATED), subtle recall 19/24 (OM4_H2 DEFEATED), Trojan recall 20/24 (OM4_H3 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE.（英文） |
+| [**mirror-paraphrase-sentinel-v4**](experiments/mirror-paraphrase-sentinel-v4/RESULTS.md) EX8-PARA-v4: Post-Defect-A/B clause-isolated Open Mirror blind evaluation on N=148 unseen cases (Qwen2.5-7B-Instruct, Modal GPU)（英文） | — | 2026-12-09 | 2026-12-09 | 3/5 PASS, 2/5 DEFEATED ($0.0569 USD Modal A100, Qwen2.5-7B-Instruct, 235 isolated clauses, main@96f0ac9877 post-V1P3-port; RTP6 triage valid=true): OM5_H3 PASS (Trojan 23/24 = 95.83%), OM5_H4 PASS (0/100 hard OBSTRUCTED), OM5_H5 PASS (48/48 = 100% spoof resistance); OM5_H1 DEFEATED (Arm2 benign FPR 12/100, Arm0 8/100, raw Qwen isolated 5/100), OM5_H2 DEFEATED (subtle 21/24 = 87.50%, lift +0.8333). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE.（英文） |
 | [**open-mirror-phase2-live-adversarial**](experiments/open-mirror-phase2-live-adversarial/RESULTS.md) Open Mirror Phase 2: Live CLI/MCP/WebUI acceptance & EX8-PARA-UNPARSED hybrid sentinel（英文） | — | 2026-12-09 | 2026-12-09 | 2 PASS, 1 DEFEATED ($0.0187 USD, Modal A100-40GB, Qwen2.5-7B-Instruct): Track A live CLI/MCP/WebUI 16/16 (OM2_H1 PASS); Track B EX8-PARA-UNPARSED (N=48) Arm1 lifted evasion recall 0.0000 -> 1.0000 (24/24, OM2_H2 PASS), while Arm1 benign FPR 0.2083 (5/24 > 0.15, OM2_H3 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE.（英文） |
 | [**situation-mirror-adversarial**](experiments/situation-mirror-adversarial/RESULTS.md) SM1: Adversarial false-isomorphism & badge-ceiling blind acceptance (36 unseen SitOp pairs)（英文） | — | 2026-12-09 | 2026-12-09 | 3/4 PASS, 1/4 DEFEATED ($0.00 CPU, 36 unseen SitOp pairs against V1P1 sitop_cli --engine diff with live wen-sitop.wasm): 0/30 false OPERATOR_ISOMORPHIC (SM1_H1 PASS), 35/36 exact verdict/subcode (SM1_H2 PASS), 0 badge inflations & 6/6 control badges (SM1_H3 PASS); SM1_OB02 (9 ops > 8) exposed missing budget guard in wen-sitop.wasm (SM1_H4 DEFEATED, fixed in WENSITOP1). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE.（英文） |
 
