@@ -198,7 +198,7 @@
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "63b204400de86006be43b2d94bc728794381a43236a4f3245b0b6d40d39442c5"
+      "sha256": "0da873515d9e0edfa295ae8ad31fc4ff28d6bfaa82cacac02252b2c3447633ee"
     },
     {
       "path": "experiments/cognitive-grammar-dissection/README.md",

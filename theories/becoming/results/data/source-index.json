@@ -9046,6 +9046,7 @@
         "daoli-wasm/crates/daoli-elab/src/fiber_ir.rs",
         "daoli-wasm/crates/daoli-elab/src/slot_dispatch.rs",
         "daoli-wasm/crates/daoli-elab/src/surface.rs",
+        "daoli-wasm/crates/daoli-goal/src/lex.rs",
         "daoli-wasm/crates/daoli-kernel/src/term.rs",
         "daoli-wasm/examples/wen_living_canon/06_wenli_self_statement.wen",
         "daoli-wasm/wen-li/WENLI-SELF-VERIFICATION-REPORT.md",
@@ -9078,6 +9079,7 @@
         "experiments/slot-fiber-atlas-eval/RESULTS.md",
         "experiments/strong-character-blind-trial/RESULTS.md",
         "sources/15-codex-theory-conversations/2026-12-09-wenli1-grand-convergence.md",
+        "spec/daoli_lexicon.json",
         "spec/guitu_registry.json",
         "spec/slot_fiber_atlas.json",
         "spec/surface_keywords.json",
@@ -13890,7 +13892,7 @@
       ]
     },
     "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.md": {
-      "title": "Continuous Stochastic Nucleation, Volterra Open Carriers, & Coordinate-Free Spectral Emergence (`Item12ScopePhaseBoundary`, Row `IT12G`)",
+      "title": "Continuous Stochastic Nucleation, Volterra Open Carriers, Coordinate-Free Spectral Emergence, & First-Principles Closure (`Item12ScopePhaseBoundary`, Rows `IT12G` & `IT12H`)",
       "local_links": [
         "README.md",
         "TERMINOLOGY.md",
@@ -13910,7 +13912,7 @@
       ]
     },
     "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md": {
-      "title": "连续随机成核、Volterra 开放载体与无坐标谱毯涌现（`Item12ScopePhaseBoundary`，看板行 `IT12G`）",
+      "title": "连续随机成核、Volterra 开放载体、无坐标谱毯涌现与第一性原理闭合（`Item12ScopePhaseBoundary`，看板行 `IT12G` 与 `IT12H`）",
       "local_links": [
         "README.zh.md",
         "TERMINOLOGY.md",
