@@ -341,7 +341,16 @@ def check_frozen_untouched() -> dict[str, object]:
 
 def _find_init_source(mod_name: str) -> Path | None:
     rel = Path(*mod_name.split(".")).with_suffix(".lean")
-    for base in (LEAN_ROOT, LEAN_ROOT / "becoming", LEAN_ROOT / "constructive-synthesis", HERE):
+    for base in (
+        LEAN_ROOT,
+        LEAN_ROOT / "becoming",
+        LEAN_ROOT / "constructive-synthesis",
+        LEAN_ROOT / "deeper",
+        LEAN_ROOT / "inquiry-root" / "sufficiency",
+        LEAN_ROOT / "inquiry-root",
+        LEAN_ROOT / "conditional",
+        HERE,
+    ):
         cand = base / rel
         if cand.is_file():
             return cand
@@ -380,13 +389,21 @@ def lean_context(build: Path) -> tuple[str, dict[str, str]]:
         check=False,
     )
     require(proc.returncode == 0, f"lean --print-prefix failed: {proc.stdout}{proc.stderr}")
+    lib_proc = subprocess.run(
+        ["lean", "+" + toolchain, "--print-libdir"],
+        cwd=str(LEAN_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(lib_proc.returncode == 0, f"lean --print-libdir failed: {lib_proc.stdout}{lib_proc.stderr}")
     lean_bin = str(Path(proc.stdout.strip()) / "bin" / "lean")
     env = dict(os.environ)
     env["LEAN_NUM_THREADS"] = "1"
     env["BECOMING_LEAN_THREADS"] = "1"
     env["BECOMING_LEAN_SLOTS"] = "1"
     env["BECOMING_JOBS"] = "1"
-    env["LEAN_PATH"] = str(build)
+    env["LEAN_PATH"] = os.pathsep.join([str(build), lib_proc.stdout.strip()])
     return lean_bin, env
 
 

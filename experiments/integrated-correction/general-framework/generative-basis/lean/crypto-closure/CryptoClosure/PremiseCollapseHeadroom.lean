@@ -213,7 +213,7 @@ def migrationDissipative (t_break migrateStart migrateSteps : Nat) :
     (fun s => s.2)
     (fun _ t => exposedStep t_break migrateStart migrateSteps t)
     (fun _ _ => 0)
-    (fun s _ => Nat.le_refl _)
+    (fun _ _ => Nat.le_refl _)
 
 /-- Post-migration coupling predicate: the system has completed migration (`migrateStart + migrateSteps ≤ s.1`). -/
 def PostMigrationAllowed (t_break migrateStart migrateSteps : Nat)
@@ -277,7 +277,7 @@ theorem viableAt_cutAt_of_reactive_collapse {floor margin t_break migrateStart m
         rw [hEq, exposedCount_add_of_le k hkWin]
         exact hk
     exact (reserve_margin_viable_iff hPos (Nat.le_add_right floor margin)).mpr
-      (hSubMargin ▸ hExpLe)
+      (hSubMargin.symm ▸ hExpLe)
 
 /-- **Sudden Assumption Collapse Breaches Safety Floor (`sudden_assumption_collapse_breaches_if_margin_lt_migration`):**
 Given an assumption breaking at `t_break`, a reactive migration starting at `migrateStart ≥ t_break`
@@ -340,7 +340,7 @@ theorem preemptive_migration_headroom_preserves_viability
     have hExpLe : exposedCount t_break migrateStart migrateSteps t ≤ margin :=
       Nat.le_trans (exposedCount_le_at_end t_break migrateStart migrateSteps t) hEndLe
     exact (reserve_margin_viable_iff hPos (Nat.le_add_right floor margin)).mpr
-      (hSubMargin ▸ hExpLe)
+      (hSubMargin.symm ▸ hExpLe)
   refine ⟨hViableAll, ?_⟩
   let endState : MigrationState :=
     (migrateStart + migrateSteps,
@@ -351,7 +351,7 @@ theorem preemptive_migration_headroom_preserves_viability
   have hSound : ∀ s : MigrationState, D.sublevel margin s → guard s := by
     intro s hs
     exact (reserve_margin_viable_iff hPos (Nat.le_add_right floor margin)).mpr
-      (hSubMargin ▸ hs)
+      (hSubMargin.symm ▸ hs)
   have hInitSub : D.sublevel margin endState := hEndLe
   exact neutral_pair_gfp_viability D margin natOrderedScale_rightCancellative
     (postMigrationAllowed_neutral t_break migrateStart migrateSteps) hSound hInitSub
@@ -439,11 +439,11 @@ def hardnessPrefix {α : Type u} : Nat → (Nat → α) → List α
 theorem hardnessPrefix_congr {α : Type u} :
     ∀ (T : Nat) {f g : Nat → α}, (∀ t, t ≤ T → f t = g t) →
       hardnessPrefix T f = hardnessPrefix T g
-  | 0, f, g, hEq => congrArg (fun x => [x]) (hEq 0 (Nat.le_refl 0))
+  | 0, _, _, hEq => congrArg (fun x => [x]) (hEq 0 (Nat.le_refl 0))
   | n + 1, f, g, hEq =>
     have hHead : f (n + 1) = g (n + 1) := hEq (n + 1) (Nat.le_refl (n + 1))
     have hTail : hardnessPrefix n f = hardnessPrefix n g :=
-      hardnessPrefix_congr n (fun t ht => hEq t (Nat.le_step ht))
+      hardnessPrefix_congr n (fun t ht => hEq t (Nat.le_succ_of_le ht))
     (congrArg (fun x => x :: hardnessPrefix n f) hHead).trans (congrArg (g (n + 1) :: ·) hTail)
 
 /-- Delayed assumption-collapse trace: unbroken (`true`) throughout `0..T`, breaking (`false`) at `T + 1`. -/
@@ -493,7 +493,7 @@ theorem sound_hardness_prefix_monitor_passes_delayed_collapse (T : Nat)
     (hardnessPrefix_delayedHardnessCollapse T) (fun _ => rfl) refutes hSound, ?_⟩
   unfold delayedHardnessCollapse
   cases Nat.decLe (T + 1) T with
-  | isTrue h => exact absurd h (Nat.not_succ_le_self T)
+  | isTrue h => exact absurd (Nat.lt_succ_self T) (Nat.not_lt_of_ge h)
   | isFalse _ => rfl
 
 /-- Purely dynamical migration-headroom configuration (`独 ⊭` domain). -/
@@ -513,7 +513,7 @@ def HeadroomLaw (d : HeadroomSchedule) : Prop :=
 
 theorem headroomLaw_concrete_witness : HeadroomLaw ⟨1, 2, 3, 3, 1⟩ := by
   have hPos : 0 < (1 : Nat) := Nat.zero_lt_one
-  have hSched : (3 + 1 ≤ 3) ∨ (3 + 1 ≤ 3 + 2) := .inr (Nat.le_step (Nat.le_refl 4))
+  have hSched : (3 + 1 ≤ 3) ∨ (3 + 1 ≤ 3 + 2) := .inr (Nat.le_succ_of_le (Nat.le_refl 4))
   exact ⟨hPos, hSched, (preemptive_migration_headroom_preserves_viability hPos hSched).1⟩
 
 /-- **`独 ⊭` (`migration_headroom_dynamics_not_entails_normative`):**
