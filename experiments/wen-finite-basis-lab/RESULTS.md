@@ -11,15 +11,16 @@
 
 1. **[`refinement_engine.py`](refinement_engine.py)** (Phase 1A zero-duplication facade re-exporting [`daoli/semantic_compiler/refinement.py`](../../daoli/semantic_compiler/refinement.py)):
    - `SituationCondition` refinement lattice: exact meet (`⊓` via `meet` / `&`), monotone narrowing (`⊑` via `refines` / `<=`), algebraic & semantic bottom-conflict detection (`⊥`), and exact integer/set pruning.
-   - `SituationModel.check_fiber`: checks `ContextEq` vs `FiberSplit` vs `BottomConflict` across candidate worlds `Ω_σ`, emitting concrete witness pairs and splitting dimensions.
-   - `ScopeGuard`: tracks `SafelyOmitted` background/frame slots under `σ` and automatically invalidates and elevates them to `NeedsGuidance` (`SITUATION_SHIFT_INVALIDATION`) on any `σ -> σ'` shift that introduces a `FiberSplit` or lacks an invariance witness.
-   - `analyze_tri_partition`: first-class `(preserved, safely_omitted, needs_guidance)` analyzer explicitly enforcing:
-     - known-glyph structural underspecification (`抓则稳` missing `grasped_object` / `motion_freedom`) → `NEEDS_GUIDANCE`, NEVER `INTACT` (even in a degenerate 1-world situation);
-     - emergent compositional split (two individually `ContextEq` clauses whose composition splits a fiber in `σ`) → `NEEDS_GUIDANCE`;
-     - false specificity / over-constraining conflict (`⊥`, algebraic or semantic) → `CONFLICT_BOTTOM`;
+   - `SituationModel.check_fiber`: checks `ContextEq` vs `FiberSplit` vs `BottomConflict` across candidate worlds `Ω_σ`, returning fiberwise `CONTEXT_EQ` whenever cue-key groups do not split (`P1`), and emitting concrete witness pairs and splitting dimensions otherwise.
+   - `ScopeGuard`: tracks `SafelyOmitted` background/frame slots under `σ`, invalidates and elevates them to `NeedsGuidance` (`SITUATION_SHIFT_INVALIDATION`) on any `σ -> σ'` shift that introduces a `FiberSplit` or lacks an invariance witness, and never silently demotes `NeedsGuidance -> SafelyOmitted` on a shift (`M5` / Lean `revalidateOnShift`, `探`-only resolution).
+   - `analyze_tri_partition` & `inspect_sem_expr_underspecification`: first-class `(preserved, safely_omitted, needs_guidance)` analyzer explicitly enforcing:
+     - per-slot structural underspecification checks even when `roles`/`args` are non-empty (`P4`, e.g. `抓` with only `agent` still flags `grasped_object` / `motion_freedom`), so `抓则稳` → `NEEDS_GUIDANCE`, NEVER `INTACT` (even in a degenerate 1-world situation);
+     - emergent compositional split (two individually `ContextEq` clauses with caller-supplied `local_frame_condition` frames whose composition splits a fiber in `σ`; under shared scope `local_frame_condition=None`, `no_emergent_split_under_shared_scope` holds) → `NEEDS_GUIDANCE`;
+     - false specificity / over-constraining conflict (`⊥`, algebraic or semantic, including `[3,3] \ {3} == ⊥` and tightened `refines`) → `CONFLICT_BOTTOM`;
      - atomic routing of `unmapped_yet` (`如`) and non-compositional `idiom_drift` (`东西`, `马上`, `左右`, `所以`, `自然`, `众生`, `燃可燃`, `五阴`, etc.) to `NeedsGuidance` / `OPEN_LOCUS` without character splitting or "dead character" labeling;
-     - `FW2` (`独 ⊭`) isolation catching normative/evaluative smuggling (`当`/`应`/`宜`/`勿` etc.).
-   - `resolve_guidance`: monotonically supplies live guidance (`C_new = C_old ⊓ C_guid ⊑ C_old`), routing resolved fiber-splitting slots to `Preserved` and newly fiber-constant slots to `SafelyOmitted` while recording `NEVER_CERTIFIED_BY_FINITE_LOGS`.
+     - `FW2` (`独 ⊭`) isolation catching normative/evaluative smuggling (`当`/`应`/`宜`/`勿` etc.);
+     - `analyze_sem_expr_tri_partition` preservation of `needs_guidance:`-prefixed premises and explicit `invariance_witnesses` requirement before routing `redundant_premises` to `SafelyOmitted`.
+   - `resolve_guidance`: monotonically supplies live guidance (`C_new = C_old ⊓ C_guid ⊑ C_old`), verifying both condition narrowing and bucket monotonicity (`monotone_narrowing_verified=False` on any silent `略 -> 缺` or `-> ⊥` regression, `P3`), and requiring explicit `verified_replacements` with provenance to move `unmapped_yet` entries into `Preserved` (`P2`, ignoring deprecated `mark_resolved_unmapped`).
    - `validate_and_load_basis_table`: loads `@basis-architect`'s `basis_table.json` (`schema_version = "wen-finite-basis-v1"`, `34` `B_0` primitives across `C1_he`, `C2_dong`, `C3_mingque`, `C4_shoujie`, `12` macro expansions, `431` legacy contractions), rejecting missing `如`, dead-character labels, or `S3`/`U` `lean_anchors` smuggling.
 
 ---
@@ -56,11 +57,11 @@
 
 ## 4. Verification & Frozen Manifest Digests
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/wen-finite-basis-lab -v` → **`Ran 11 tests` (`OK`, `0` skipped, `0` warnings)**
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/wen-finite-basis-lab -v` → **`Ran 17 tests` (`OK`, `0` skipped, `0` warnings)**
 - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/wen-finite-basis-lab/freeze_and_verify.py verify` → **`VERIFY_OK: 4 frozen SHA-256 files verified, 12/12 pre-registered scenarios PASS, certification=NEVER_CERTIFIED_BY_FINITE_LOGS`**
 - Frozen SHA-256 digests (`FROZEN_MANIFEST.json`):
   - `refinement_engine.py`: `f7dbd1ed6e95beadc0b294e050f21cfb567c1f5e0421f9cefff12020f6661961`
-  - `scenarios.py`: `dd155ab547d4a4ecc05fa90aa10caccb5bf8edf21a8db9399364a4728582e97f`
-  - `test_wen_finite_basis_lab.py`: `f401e11ef39fd1eb3a4ca459d4b4ee8cce7d4741c6d85528240311463caff8c5`
+  - `scenarios.py`: `864406d7495b51070c39d75671980bd25a1d140db78fd340be5b7f60649e8839`
+  - `test_wen_finite_basis_lab.py`: `3b57a80ce49f3d10b1e90bf41066ac8ba5603b61f208d4ec6746310ca416801c`
   - `freeze_and_verify.py`: `b7d23ea4b00739247af2e00639c06bf25c40c4d18d8e17d0b69b828c7d26835f`
   - Read-only upstream `experiments/strong-character-blind-trial/results/blind_trial_receipt.json`: `f7f7272a0eb54b6cf07215bca6da9ba5906f43ddbb1f4542a44a00a45810456c`

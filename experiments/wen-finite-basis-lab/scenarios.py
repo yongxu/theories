@@ -556,8 +556,16 @@ def run_s09_idiom_drift_atomic_protection(basis_table: BasisTable | None = None)
         situation_id="idiom_domain",
         domain="classical_prose",
         worlds=(
-            SituationWorld("w_east_west", {"orientation": "east_west"}, "AXIS_LATERAL"),
-            SituationWorld("w_reason", {"causal_basis": "explicit"}, "CAUSAL_GROUNDED"),
+            SituationWorld(
+                "w_east_west",
+                {"orientation": "east_west", "causal_basis": "explicit"},
+                "AXIS_LATERAL",
+            ),
+            SituationWorld(
+                "w_reason",
+                {"orientation": "north_south", "causal_basis": "explicit"},
+                "CAUSAL_GROUNDED",
+            ),
         ),
     )
     expr = parse_wen_expression("东西所以然", expr_id="S09_idiom", basis_table=basis_table)
