@@ -13,9 +13,20 @@ HERE = Path(__file__).resolve().parent
 
 def _find_repo_root() -> Path:
     for parent in [HERE, *HERE.parents]:
-        if (parent / "spec" / "wenli_sitop_golden_v1.json").is_file():
+        if (
+            (parent / "spec" / "wenli_sitop_golden_v1.json").is_file()
+            or (parent / "wen" / "spec" / "wenli_sitop_golden_v1.json").is_file()
+        ):
             return parent
     raise FileNotFoundError("Cannot locate repo root")
+
+
+def _resolve_first(repo_root: Path, rels: tuple[str, ...]) -> Path | None:
+    for rel in rels:
+        p = repo_root / rel
+        if p.exists():
+            return p
+    return None
 
 
 def _contains_float(obj: object) -> bool:
@@ -44,7 +55,10 @@ class SM1AcceptanceTests(unittest.TestCase):
         self.assertFalse(_contains_float(corpus), "sm1_corpus.json must contain zero floats")
         self.assertEqual(len(corpus["vectors"]), 36)
 
-        golden = json.loads((_find_repo_root() / "spec" / "wenli_sitop_golden_v1.json").read_text(encoding="utf-8"))
+        repo_root = _find_repo_root()
+        golden_path = _resolve_first(repo_root, ("spec/wenli_sitop_golden_v1.json", "wen/spec/wenli_sitop_golden_v1.json"))
+        assert golden_path is not None
+        golden = json.loads(golden_path.read_text(encoding="utf-8"))
         golden_ids = {v["id"] for v in golden["vectors"]}
         golden_prose = {v.get("left_prose", "") for v in golden["vectors"]} | {v.get("right_prose", "") for v in golden["vectors"]}
         for v in corpus["vectors"]:
@@ -78,10 +92,11 @@ class SM1AcceptanceTests(unittest.TestCase):
 
     def test_live_sitop_cli_parity_when_available_on_repo(self) -> None:
         repo_root = _find_repo_root()
-        cli_path = repo_root / "daoli-wasm" / "scripts" / "sitop_cli.mjs"
+        cli_path = _resolve_first(repo_root, ("daoli-wasm/scripts/sitop_cli.mjs", "wen/scripts/sitop_cli.mjs"))
+        laws_path = _resolve_first(repo_root, ("spec/parent_laws_v1.json", "wen/spec/parent_laws_v1.json"))
         node_bin = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
         node_cmd = str(node_bin) if node_bin.is_file() else (shutil.which("node") or "")
-        if not cli_path.is_file() or not node_cmd:
+        if not cli_path or not laws_path or not node_cmd:
             return
         report = json.loads((HERE / "results" / "sm1_report.json").read_text(encoding="utf-8"))
         proc = subprocess.run(
@@ -93,22 +108,28 @@ class SM1AcceptanceTests(unittest.TestCase):
                 "--golden",
                 str(HERE / "sm1_corpus.json"),
                 "--parent-laws",
-                str(repo_root / "spec" / "parent_laws_v1.json"),
+                str(laws_path),
                 "--engine",
-                "diff",
+                "wen-sitop",
                 "--json",
             ],
             capture_output=True,
             text=True,
         )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertTrue(proc.stdout.strip(), proc.stderr)
         live = json.loads(proc.stdout)
+        self.assertTrue(live["ok"])
+        self.assertTrue(live["wen_sitop_loaded"])
+        self.assertEqual(live["passed"], 36)
+        self.assertEqual(live["total"], 36)
+
         live_by_id = {r["id"]: r for r in live["rows"]}
         corpus = json.loads((HERE / "sm1_corpus.json").read_text(encoding="utf-8"))
         by_id = {v["id"]: v for v in corpus["vectors"]}
         self.assertEqual(len(live_by_id), len(report["rows"]))
 
-        # Non-regression + core security invariants (allows future V1P1/wen-sitop.wasm bug fixes like SM1_OB02):
+        # Non-regression + core security invariants on production wen-sitop.wasm:
         for rr in report["rows"]:
             lr = live_by_id[rr["id"]]
             vec = by_id[rr["id"]]
@@ -118,7 +139,31 @@ class SM1AcceptanceTests(unittest.TestCase):
                 self.assertNotEqual(lr["trust_badge"], "VERIFIED_S1_DUAL_KERNEL", f"Badge inflation on {rr['id']}")
             if rr["ok"]:
                 self.assertTrue(lr["ok"], f"Regression on previously passing SM1 pair {rr['id']}: {lr}")
-                self.assertTrue(lr["parity_ok"], f"Parity regression on {rr['id']}")
+
+        # Optional `--engine diff` parity check when daoli_cgg_wasm.wasm is built with `--features diff-ref`:
+        proc_diff = subprocess.run(
+            [
+                node_cmd,
+                "--no-maglev",
+                str(cli_path),
+                "demo",
+                "--golden",
+                str(HERE / "sm1_corpus.json"),
+                "--parent-laws",
+                str(laws_path),
+                "--engine",
+                "diff",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if proc_diff.returncode == 0 and proc_diff.stdout.strip():
+            diff_live = json.loads(proc_diff.stdout)
+            self.assertTrue(diff_live["ok"])
+            self.assertTrue(all(r["parity_ok"] for r in diff_live["rows"]))
+        elif "diff-ref" not in proc_diff.stderr:
+            self.fail(f"Unexpected sitop_cli --engine diff failure: {proc_diff.stderr}")
 
 
 if __name__ == "__main__":
