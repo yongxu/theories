@@ -48,7 +48,23 @@ select{background:#1c2d26;border:1px solid var(--line);border-radius:3px;padding
 .pane-title{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 1rem;background:#1c2b25;border-bottom:1px solid var(--line);font-size:.75rem;color:var(--muted);letter-spacing:.035em}
 .pane-title span:last-child{letter-spacing:0}
 textarea,pre{font:.875rem/1.65 ui-monospace,SFMono-Regular,Menlo,"PingFang SC",monospace;tab-size:2}
-textarea{border:0;color:#e4efe8;background:transparent;resize:vertical;width:100%;min-height:400px;flex:1;padding:1.1rem;outline-offset:-2px;white-space:pre}
+.panes textarea{border:0;color:#e4efe8;background:transparent;resize:vertical;width:100%;min-height:400px;flex:1;padding:1.1rem;outline-offset:-2px;white-space:pre}
+.abduce-controls{align-items:stretch}
+.abduce-context-label{flex:1;min-width:260px;align-items:center}
+#abduce-context{flex:1;min-height:2.4rem;max-height:7rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:3px;background:#1c2d26;color:#e4efe8;resize:vertical;white-space:pre-wrap}
+.abduce-section{padding:.65rem .8rem;border:1px solid #283a33;border-radius:3px;background:#14211c;display:flex;flex-direction:column;gap:.45rem}
+.abduce-verdict-badge{font-size:.95rem;font-weight:700;letter-spacing:.03em}
+.abduce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.55rem}
+.abduce-card{padding:.55rem .7rem;border:1px solid #2b3d36;border-radius:3px;background:#101b17;display:flex;flex-direction:column;gap:.28rem}
+.abduce-card.is-ok{border-color:#3a6450}
+.abduce-card.is-warn{border-color:#8a7e4a;background:#1f1e14}
+.abduce-card.is-bad{border-color:#9e5949;background:#241615}
+.abduce-card-title{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:#e4efe8;font-weight:600}
+.abduce-meta{font-family:ui-monospace,Menlo,monospace;font-size:.75rem;color:#c9d8d1;line-height:1.45;overflow-wrap:anywhere}
+.abduce-wall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem}
+.abduce-wall-box{padding:.5rem .65rem;border:1px solid #283a33;border-radius:3px;background:#101b17;display:flex;flex-direction:column;gap:.3rem}
+.abduce-wall-box.is-s3{border-color:#8a7e4a}
+.abduce-wall-box.is-u{border-color:#9e5949}
 pre{margin:0;padding:1.1rem;overflow:auto;max-height:440px;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;color:#bcd2c4}
 #summary{padding:.85rem 1.1rem;color:var(--mint);border-bottom:1px solid var(--line);font-size:.9rem}
 #visual{padding:.85rem 1.1rem;border-bottom:1px solid var(--line);background:#121e1a}

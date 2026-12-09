@@ -1,9 +1,9 @@
-"""Backwards-compatible facade for Non-Sovereign Mirror / Open Mirror (敞镜).
+"""Deterministic structural reflection engine for Open Mirror (敞镜).
 
-Re-exports all public and internal-legacy symbols, constants, dataclasses, and
-functions from the modular engine (`cards.py`, `loop_tracker.py`,
-`detectors.py`, `action_gate.py`) alongside optional live LLM provider
-integration and 7-day local JSONL audit reporting.
+Backwards-compatible facade re-exporting all public and internal-legacy
+symbols, constants, dataclasses, and functions from the modular engine
+(`cards.py`, `loop_tracker.py`, `detectors.py`, `action_gate.py`) alongside
+optional live LLM provider integration and 7-day local JSONL audit reporting.
 
 Pure Python 3 standard library only. Default mode makes zero network calls.
 """

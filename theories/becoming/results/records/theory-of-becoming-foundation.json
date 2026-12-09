@@ -8,7 +8,7 @@
   "kind": "target",
   "status": "open",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-09T00:48:00+00:00",
+  "reviewed_at_utc": "2026-12-09T03:05:00+00:00",
   "statement": {
     "en": "Target: the deductive necessity of Becoming as a whole, with zero added substantive axioms: formally, every central law over every law of exchange; philosophically, its determinations as moments of one unfolding; generation, persistence, degeneration, dissolution, life, evolution, evaluation within it.",
     "zh": "目标：无需附加实质公理，建立Becoming整体的演绎必然性（形式上，每条中心规律都对每个交换之律陈述；哲学上，其诸规定是同一展开中内在相关的环节），生成、维持、转化、退化、消解、生命、演化与评价皆在其中。"
@@ -283,8 +283,8 @@
   ],
   "proof_bindings": [],
   "next_delta": {
-    "en": "Reassessed after Dec 8 `EXR1` (`ExchangeLawRepresentation`): universal finite-course `ExchangeLaw` representation is refuted by 6 independent 0-axiom obstruction walls (`RepresentationObstructionWalls`), and arithmetic/conservation laws cannot collapse into pure relational grammar (`GrammarLiftingBoundary.ScaleTwin` / `SupportTwin`), establishing `(RelationalUnfolding, OrderedScale)` as the minimal two-layer base. Remaining formal lifts: (1) `10` `Optimum`/`Web.frontier_*` declarations plus `Flow.no_new_dependence` onto `ExchangeLaw` (`law.withAct`) / `withRest`; (2) `Flow` conservation-margin, `Optimum.Room`/`Rising`, and `RegimeMargin` laws lifted from `Nat` onto `Interchange` + `RightCancellative` `OrderedScale` (with quantum/Archimedean premise isolated to finite-time exhaustion); (3) coupling-blindness (`unselected_beyond_coupling`, `apart_only_downstream`, `act_courses_unselected`) lifted onto `RelationalUnfolding` causal cones; alongside philosophical relational constitution (`01-ROOT.md`).",
-    "zh": "依 12 月 8 日 `EXR1`（`ExchangeLawRepresentation`）重估目标：全量有限进程 `ExchangeLaw` 表示已被 6 道独立 0-公理阻障墙（`RepresentationObstructionWalls`）证伪，算术/守恒律亦永不能坍缩为纯关系语法（`ScaleTwin` / `SupportTwin`），从而确立 `(RelationalUnfolding, OrderedScale)` 为极小二层底盘。真正余下的形式抬升为：（1）补齐漏检的 `10` 条 `Optimum`/`Web.frontier_*` 声明与 `Flow.no_new_dependence` 向任意 `ExchangeLaw` 的抬升；（2）将 `Flow` 守恒余量、`Optimum.Room`/`Rising` 与 `RegimeMargin` 从硬编码 `Nat` 一次抬升至 `Interchange` + `RightCancellative` `OrderedScale`（仅在有限时间耗尽处显式标出量子/阿基米德前提）；（3）将耦合失明律抬升至 `RelationalUnfolding` 因果锥以跨越有限 `present` 与 `Nat` 时钟墙；外加哲学层面的整体关系构成（`01-ROOT.md`）。"
+    "en": "Reassessed after HC-TRAIN-207 (main @ 94b80f23ea5e: DMF1 ExchangeLawRepresentation + RFC2 RemainingFormalClosures.Item1FrontierScaleLift): universal finite-course ExchangeLaw representation is refuted by 6 independent 0-axiom obstruction walls (RepresentationObstructionWalls), arithmetic balance cannot collapse into pure relational grammar (ScaleTwin / SupportTwin), and all three residual formal lifts are now closed at 0 axioms — (1) missed Optimum/Web.frontier_*, Web.Next.frontier_ends_drawn_first, Flow.change_recurs_iff, and Flow.no_new_dependence over arbitrary feasible ExchangeLaw (law.withAct) / withRest; (2) Flow/Optimum/RegimeMargin lifted onto (Interchange + RightCancellative) OrderedScale separating Archimedean exhaustion from dense Zeno survival; and (3) coupling-blindness lifted onto RelationalUnfolding causal cones (CausalConeSelectionBarrier). Genuine open remainder: philosophical relational constitution (01-ROOT.md), which concrete law holds and empirical lumpings (08-METHOD item 7), representation beyond local exchange laws (08-METHOD item 6), and Rule 2 empirical correspondence (NEVER_CERTIFIED_BY_FINITE_LOGS, Firewall 1).",
+    "zh": "依 `HC-TRAIN-207`（`main @ 94b80f23ea5e`：`DMF1` `ExchangeLawRepresentation` 与 `RFC2` `RemainingFormalClosures.Item1FrontierScaleLift`）刷新：全量有限进程 `ExchangeLaw` 表示已被 6 道独立 0-公理阻障墙证伪，算术/守恒律不可坍缩为纯关系语法（`ScaleTwin`/`SupportTwin`），且此前余留的三项形式抬升均已 0-公理闭合——（1）遗漏的 `Optimum`/`Web.frontier_*`、`Web.Next.frontier_ends_drawn_first`、`Flow.change_recurs_iff` 与 `Flow.no_new_dependence` 向任意可行 `ExchangeLaw`（`law.withAct`）/`withRest` 抬升；（2）`Flow`/`Optimum`/`RegimeMargin` 向 `(Interchange + RightCancellative)` `OrderedScale` 抬升并分离阿基米德耗尽与稠密 Zeno 逃逸；（3）耦合失明律向 `RelationalUnfolding` 因果锥（`CausalConeSelectionBarrier`）抬升。当前真实开放前沿仅余：哲学关系构成（`01-ROOT.md`）、具体成立之律与实证集总（`08-METHOD` 第 7 项）、超越局部有限交换之律的表示（第 6 项）及 Rule 2 实证对应（`验 ⊭`，Firewall 1）。"
   },
   "history": [
     {
@@ -364,6 +364,10 @@
     {
       "en": "2026-12-09 (OM1 bookkeeping sync): Synced `next_delta` with landed `EXR1` (`ExchangeLawRepresentation`): 6 obstruction walls refute universal finite `ExchangeLaw` representation, `ScaleTwin`/`SupportTwin` establish `(RelationalUnfolding, OrderedScale)` as the minimal two-layer base, and the remaining formal work narrows to the `10` `Optimum`/`frontier` + `Flow.no_new_dependence` lifts, `OrderedScale` arithmetic lifts, and `RelationalUnfolding` causal-cone blindness.",
       "zh": "2026-12-09（OM1 账目对齐）：依已落地的 `EXR1`（`ExchangeLawRepresentation`）同步 `next_delta`：6 道阻障墙证伪全量有限 `ExchangeLaw` 表示，`ScaleTwin`/`SupportTwin` 确立 `(RelationalUnfolding, OrderedScale)` 为极小二层底盘，剩余形式工作收窄为 `10` 条 `Optimum`/`frontier` 与 `Flow.no_new_dependence` 抬升、`OrderedScale` 算术抬升及 `RelationalUnfolding` 因果锥失明律。"
+    },
+    {
+      "en": "2026-12-09 (OQSYNC1 bookkeeping sync): Synced `next_delta` after `HC-TRAIN-207` (`main @ 94b80f23ea5e`): `DMF1` (`OrderedScaleLifting`, `CausalConeSelectionBarrier`) and `RFC2` (`RemainingFormalClosures.Item1FrontierScaleLift`) closed the missed `Optimum`/`frontier`/`no_new_dependence` `ExchangeLaw` lifts, `(Interchange + RightCancellative)` `OrderedScale` arithmetic lifts, and `RelationalUnfolding` causal-cone blindness at `0` axioms; remaining open boundary is philosophical relational constitution (`01-ROOT.md`), concrete laws/representation (items 6-7), and Rule 2 empirical correspondence.",
+      "zh": "2026-12-09（OQSYNC1 账目对齐）：于 `HC-TRAIN-207`（`main @ 94b80f23ea5e`）合入后同步 `next_delta`：`DMF1`（`OrderedScaleLifting`、`CausalConeSelectionBarrier`）与 `RFC2`（`RemainingFormalClosures.Item1FrontierScaleLift`）已在 `0` 公理下闭合遗漏的 `Optimum`/`frontier`/`no_new_dependence` 交换律抬升、`OrderedScale` 算术抬升与 `RelationalUnfolding` 因果锥失明律；余下敞开边界收束为哲学关系构成（`01-ROOT.md`）、具体成立之律/表示（第 6–7 项）与 Rule 2 实证对应。"
     }
   ],
   "text_versions": [

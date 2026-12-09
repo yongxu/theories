@@ -7,11 +7,13 @@ import EndogenousOrderEscape.SafeRaceTransition
 import EndogenousOrderEscape.CruxDeepClosureBridge
 import EndogenousOrderEscape.DeNovoVetoAndNucleation
 import EndogenousOrderEscape.OpenMirrorGovernanceMechanics
+import EndogenousOrderEscape.IterativeStructureIdentification
+import EndogenousOrderEscape.SelfIteratingOrderMembraneLoop
 
 /-!
-# EndogenousOrderEscape (`EVCG1` + `CRUX2` + `DMF1`)
+# EndogenousOrderEscape (`EVCG1` + `CRUX2` + `DMF1` + `IEO1`)
 
-Pure import barrel uniting nine zero-axiom (`[]`), `Init` + `Becoming.*` L1 constructive submodules
+Pure import barrel uniting eleven zero-axiom (`[]`), `Init` + `Becoming.*` L1 constructive submodules
 addressing Open Item 12 & The Crux (`07 §4.7`) together with Daoli/AI alignment deep-closure gaps:
 - `EndogenousOrderEscape.EmergentVetoGenesis`: Proves `VetoGuardedOrder` is strictly equivalent
   (`induced_dyn_order_iff_veto_guarded`) to bare absorbing-ruin multiplicative continuation plus
@@ -49,6 +51,20 @@ addressing Open Item 12 & The Crux (`07 §4.7`) together with Daoli/AI alignment
   panoptic chill and unbounded volatile capture walls) and obsolete-aim faithful collapse vs.
   `fork_without_amnesia_preserves_memory_and_severs_coercion` / `amnesiac_fork_repeats_blindness_wall`
   plus `验 ⊭` / `独 ⊭`.
+- `EndogenousOrderEscape.IterativeStructureIdentification` (`IEO1`): Formalizes iterative epistemic
+  structure identification from blind initialization (`isi_blindModel`) over four-channel feedback
+  (`IsiFeedbackSignal`), separating fixed-support Learning, residual-triggered Understanding, and
+  `OPEN_LOCUS`-preserving Insight (`isi_insight_induces_veto_guarded_order`), recovering `DMF1`'s
+  entangled `c₀ + c₁ > 0` gate via pair-intervention probes (`isi_pair_probe_recovers_entangled_pair`,
+  `isi_general_pair_probe_recovers`), alongside `isi_order_k_entanglement_blindspot_wall`,
+  `isi_scalar_feedback_erases_residual_wall`, and `验 ⊭` / `独 ⊭`.
+- `EndogenousOrderEscape.SelfIteratingOrderMembraneLoop` (`IEO1`): Formalizes the coupled reflexive
+  feedback loop `siomStep` over `(M_t, ⪯_t, B_t)` from an explicitly blind, myopic, unshielded start,
+  proving de novo bootstrap (`siom_de_novo_feedback_loop_bootstraps_wide_order_and_membrane`),
+  `OPEN_LOCUS` regime-shift recovery (`siom_open_locus_revision_survives_regime_shift`), and
+  multi-agent residual co-iteration (`siom_multi_agent_mirror_coiteration_beats_unilateral_extinction`)
+  bridged to `SafeRaceTransition`, paired with `siom_early_extinction_wall`,
+  `siom_misidentification_dogma_lockin_wall`, `验 ⊭`, `独 ⊭`, and `siom_master_synthesis`.
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Scope:** Constructive proofs inside explicit discrete `Init` + `Becoming.*` transition models

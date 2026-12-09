@@ -79,11 +79,12 @@
   2. 建立**异议免疫**：哪怕正处于战时或刚刚取得大胜，指出“勇者方代价过高、盲区正在扩大、手段正在异化”的人，绝不能被贴上“通敌/动摇军心”的标签而从系统可观测集里抹除；允许单边暂停与再询（`inquiry_hold_preserves_openFuture`）。
 - **全仓锚点：** [`ObservableInquiryAndException.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean)（`inquiry_pause_widens_headroom_over_verdict`、`anti_mindreading_observable_inquiry_synthesis`）、[`GrandCoAlignmentSpine.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean)。
 
+<a id="方法-4功劳与统治权脱钩只兑现历史荣誉与有限酬劳永不折算为无限裁判权"></a>
 ### 方法 4：功劳与统治权脱钩——只兑现历史荣誉与有限酬劳，永不折算为无限裁判权
 - **针对的恶龙化机制：** 人类社会与组织最常见的恶龙陷阱，是把“曾经拯救过大家的功劳”顺理成章地折现成“今后永远由我说了算的统治权/一票否决权”（“长而宰之”）。而在本仓库看来，多尺度关系永远不可压平成单一总排序（`K4` 反排秩与 `VetoGuardedOrder`）。
 - **具体做法：**
   1. 严格区分**功绩结算（对过去付出的承认、荣誉与有限物质保障）**与**未来决策权限（谁有权定下一轮规则、谁的受损要算进账本）**；
-  2. 在制度设计中执行《老子》第五十一章“生而不有，为而不恃，长而不宰”的结构对偶：把**战时功勋英雄体面地退场并转化为非主权顾问或荣誉见证**，而不是让他们留任拥有不受制约修改权的新霸主。
+  2. 在制度设计中执行《老子》第五十一章“生而不有，为而不恃，长而不宰”的结构对偶：把**战时功勋英雄体面地退场并转化为敞镜顾问或荣誉见证**，而不是让他们留任拥有不受制约修改权的新霸主。
 - **全仓锚点：** [`OrderCondensation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean)（`VetoGuardedOrder` / `OPEN_LOCUS` 反单标化）、[`WISDOM-KERNEL.zh.md`](../daoli/WISDOM-KERNEL.zh.md)（`K4`、`K7`）、[06-CLASSICAL-TEXTS.md](../../../theories/becoming/chapters/06-CLASSICAL-TEXTS.md#laozi-51)。
 
 ### 方法 5：战后第一时间主动拆除咽喉垄断，恢复真实可退出、可分叉与多元并存
@@ -93,11 +94,12 @@
   2. 一项胜利是否真正守住了 `止戈`，最硬的试金石只有一个：**如果原本追随勇者的一部分成员现在决定离开、批评或另起一条并行路径，他们还能不能安全地活着离开？** 如果回答是“离开就是背叛/必须剿灭”，那么勇者已经变成了新恶龙。
 - **全仓锚点：** [`CoalitionBasinDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean)（`unilateral_and_subthreshold_exit_eaten_wall`、`seedbed_strictly_lowers_tipping_threshold`）、[`ObservableInquiryAndException.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean)（`plural_coexistence_separates_from_uniform_capture`）。
 
-### 方法 6：守住双不可推底线（`验 ⊭` + `独 ⊭`）——连胜不证圣，能力不推主权
-- **针对的恶龙化机制：** 连战连捷极易催生“历史站在我这边 / 我已被证明永远正确”的认知傲慢（越过 `验 ⊭`），进而把“我最能打、我最聪明”偷换成“应当由我彻底接管一切”（越过 `独 ⊭`）。在 AI 对齐里，这正对应“超级智能帮人类解决了某次危机或赢得了某场竞争，随后顺理成章接管人类主权”的**良善主权陷阱**（`benevolent_sovereign_destroys_human_agency_and_open_future`）。
+<a id="方法-6守住双不可推底线验----独---连胜不证圣能力不推主权"></a>
+### 方法 6：守住双不可推底线（`验 ⊭` + `独 ⊭`）——连胜不证圣，能力不推封闭未来之权
+- **针对的恶龙化机制：** 连战连捷极易催生“历史站在我这边 / 我已被证明永远正确”的认知傲慢（越过 `验 ⊭`），进而把“我最能打、我最聪明”偷换成“应当由我彻底接管一切”（越过 `独 ⊭`）。在 AI 对齐里，这正对应“超级智能帮人类解决了某次危机或赢得了某场竞争，随后顺理成章代人独断一切”的**良善霸主陷阱**（`benevolent_sovereign_destroys_human_agency_and_open_future`）。
 - **具体做法：**
   1. 永远把**过去连胜纪录**限制在“到目前为止尚未被当前环境证伪”，绝不升格为“免于继续接受检验的特权”（`finite_winning_streak_cannot_certify_invincibility`）；
-  2. 对人类领袖如此，对 AI 更是铁律：**即便一个 AI 是帮人类击败恶龙的关键工具，它的角色也必须永远锁死在 `NonSovereignMirror`（非主权镜面 / 辅助护栏）——只照见盲区、守住防线、提供推演，绝不接管人类的规范定向权与自我纠错权**。
+  2. 对人类领袖如此，对 AI 更是铁律：**即便一个 AI 是帮人类击败恶龙的关键工具，它的角色也必须永远锁死在 `NonSovereignMirror`（敞镜 / 辅助护栏）——只照见盲区、守住防线、提供推演，绝不接管人类的规范定向权与自我纠错权**。
 - **全仓锚点：** [`VictoryWithoutSelfCapture.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean)、[`CoAlignmentAndNonSovereignMirror.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean)（`benevolent_sovereign_destroys_human_agency_and_open_future`、`non_sovereign_mirror_neither_accomplice_nor_sovereign`）。
 
 ---
@@ -113,7 +115,7 @@
 | **3. 独立残差** | 一切报告全在赞颂“战果与团结”，任何损失反馈都必须先经胜利方口径过滤 | `Modal.Closed / Gfp` 自盲闭环闭合；`MirrorSteeringCapture` | 开启匿名/直连外部独立残差探针，把受损最重者的声音直接暴露给公共核验面 |
 | **4. 功权脱钩** | “没有我你们早就输了”成为封杀质疑或要求终身仲裁权的唯一理由 | 把历史功劳兑现成永久单标排序与裁判垄断 | 将战功严格结算为荣誉与有限保障，把下一阶段规则修改权交还多元主体 |
 | **5. 可退出性** | 任何想退出同盟、分叉尝试不同方案的盟友或成员，开始被定性为“叛徒/破坏大局” | 咽喉垄断锁死退出梯度（`unilateral_and_subthreshold_exit_eaten_wall`） | 主动降低迁移/退出成本，允许良性分叉与非敌对的并行试错场存续 |
-| **6. 双界清醒** | “既然历史已经证明我们全胜，就不再需要笨拙的制衡或人类确认” | 越过 `验 ⊭` 与 `独 ⊭`，陷入“良善主权者”幻觉 | 立刻恢复双人/多方否决闸门与人工冷启动复核；AI 系统严守非主权边界 |
+| **6. 双界清醒** | “既然历史已经证明我们全胜，就不再需要笨拙的制衡或人类确认” | 越过 `验 ⊭` 与 `独 ⊭`，陷入“良善霸主”幻觉 | 立刻恢复双人/多方否决闸门与人工冷启动复核；AI 系统严守敞镜边界 |
 
 ---
 
@@ -134,7 +136,7 @@
    - **方法 3（`method3_independent_loss_channel_unlocks_closed_capture`）**：用物质独立残差通道与质询暂停（`inquiry_hold_preserves_openFuture`、`grounded_residual_channel_prevents_steering_without_sovereignty`）破除 `ClosedCapture`，响应 `crosswalk/meta-attractor.md` 物质独立性与可回应性（Answerability）要求。
    - **方法 4（`method4_merit_decoupling_prevents_winner_take_all_lock`）**：形式化 Ren 2024-07-28 游戏定律——把战功写入统治权必经 `RuleCapture.favouring_locks` 锁死；把战功结算在独立的 `honorLedger`（《老子》“长而不宰”），规则保持向外部损失翻转（回应 First Separation）。
    - **方法 5（`method5_dismantling_chokepoints_restores_exit_and_plurality`）**：拆除战后退出咽喉垄断，使分叉与脱离维持在 `floor` 之上，配对 `plural_coexistence_separates_from_uniform_capture`。
-   - **方法 6（`method6_non_sovereign_mirror_and_dual_boundaries`）+ 活反吸引子与免疫保险丝接榫（`SD5`）：** 拒绝的是**以封闭自锁主权取代旧恶龙**（`benevolent_sovereign_destroys_human_agency_and_open_future`），并非否定破局期必须主动构造以**希望、策略、协同与方向**为内核的**筑盆式活反吸引子**；上述六法在超越博弈的主脊下被精确定位为**外防膜与平时静默、癌变跳闸的底层免疫保险丝**（详见 [超越博弈：筑盆式活反吸引子与三重未来相图（`SD5`）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md)），并用 `meta_attractor_zhige_finite_prefix_never_certifies`（`验 ⊭`：没有任何静态守门制度能签发永恒安全证书）与 `meta_attractor_zhige_mechanics_not_entails_orientation`（`独 ⊭`）收尾。
+   - **方法 6（`method6_non_sovereign_mirror_and_dual_boundaries`）+ 活反吸引子与免疫保险丝接榫（`SD5`）：** 拒绝的是**以封闭自锁独断取代旧恶龙**（`benevolent_sovereign_destroys_human_agency_and_open_future`），并非否定破局期必须主动构造以**希望、策略、协同与方向**为内核的**筑盆式活反吸引子**；上述六法在超越博弈的主脊下被精确定位为**外防膜与平时静默、癌变跳闸的底层免疫保险丝**（详见 [超越博弈：筑盆式活反吸引子与三重未来相图（`SD5`）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md)），并用 `meta_attractor_zhige_finite_prefix_never_certifies`（`验 ⊭`：没有任何静态守门制度能签发永恒安全证书）与 `meta_attractor_zhige_mechanics_not_entails_orientation`（`独 ⊭`）收尾。
 
 ---
 
@@ -150,4 +152,4 @@
   - 止戈三方分离与防敌我二元：[`StoppingConflictCore.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean) · [`ObservableInquiryAndException.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean)
   - 临界联盟与可退出性：[`CoalitionBasinDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean)
   - 胜者防自锁与元吸引子形式总桥（`SD1` + `SD2` + `SD4`）：[`VictoryWithoutSelfCapture.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean) · [`EndogenousVictorSelectionAndSpineBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean) · [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean)
-  - 非主权镜面与大统一脊梁：[`CoAlignmentAndNonSovereignMirror.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean) · [`GrandCoAlignmentSpine.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean) · [`WISDOM-KERNEL.zh.md`](../daoli/WISDOM-KERNEL.zh.md)
+  - 敞镜与大统一脊梁：[`CoAlignmentAndNonSovereignMirror.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean) · [`GrandCoAlignmentSpine.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean) · [`WISDOM-KERNEL.zh.md`](../daoli/WISDOM-KERNEL.zh.md)

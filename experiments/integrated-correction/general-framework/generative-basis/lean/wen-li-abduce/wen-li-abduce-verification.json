@@ -1,0 +1,683 @@
+{
+  "package": "WenLiAbduce",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
+  "status": "passed",
+  "utc": "2026-12-09T02:36:12Z",
+  "verified_utc": "2026-12-09T02:36:12Z",
+  "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "axioms_union": [],
+  "warnings_count": 0,
+  "scope": "WenLiAbduce (Row WENLI3, 5-module 0-axiom Init-only Lean 4.30.0-rc2 package): Executable Classical-Chinese compositional abducer (`abduceText` / `abduceWithContext`), cross-clause `NoErasure` discharge with provenance, dynamic `StepRetired` (`退`) + `Footprint` cascade, 4-wall mode splitter (`理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U`), `wenli-abduce-v1` JSON serializer + `lean --run` CLI (`Main.lean`), and 20 machine-checked 0-axiom theorems directly over `abduceText` (`fw2_s3_never_seals`, `fw2_u_isolated_never_seals`, `fw1_finite_never_certifies_eternal`, `rule2_ru_always_preserved`, `discharge_preserves_information`, `bipolar_split_triggers_fiber_split`, `negated_clause_blocks_positive_seal`, `idiom_preserved_atomic`, and 12 concrete `rfl`/`decide` witnesses). Not proved (Rule 2 / 验 ⊭ / 独 ⊭): finite abduction and bounded golden checks never certify eternal physical safety on external systems (`NEVER_CERTIFIED_BY_FINITE_LOGS`); pure `S1` dynamics never entails normative `S3` obligations (`独 ⊭`); unseen idioms outside `atomicIdiomChars` or unregistered entities stay explicitly open as `unmapped_yet` or typed `?体_<w>`.",
+  "counts": {
+    "theorem": 21,
+    "def": 121,
+    "type": 22,
+    "total": 164
+  },
+  "axiom_checked_count": 142,
+  "golden_case_count": 27,
+  "golden_outputs_file": "wen-li-abduce/golden_lean_outputs.jsonl",
+  "source_paths": {
+    "WenLiAbduce.Syntax": "wen-li-abduce/WenLiAbduce/Syntax.lean",
+    "WenLiAbduce.Abduce": "wen-li-abduce/WenLiAbduce/Abduce.lean",
+    "WenLiAbduce.Theorems": "wen-li-abduce/WenLiAbduce/Theorems.lean",
+    "WenLiAbduce.Main": "wen-li-abduce/WenLiAbduce/Main.lean",
+    "WenLiAbduce": "wen-li-abduce/WenLiAbduce.lean"
+  },
+  "source_sha256": {
+    "WenLiAbduce.Syntax": "3294d7438fc0041e2c61e8d9306fc615ecabd312b4c1935d4507d294b4f2c2bb",
+    "WenLiAbduce.Abduce": "b681c76730f74edb7d216a2497ae70e362b8682e2017a21acef7d92c26447619",
+    "WenLiAbduce.Theorems": "5d2c8a524b944ece290a05f4af13595e4d73acf319c30bc8040343ef5e2242b0",
+    "WenLiAbduce.Main": "a8cd9910837223657378c0f0153f2ba123c45c4dd96b2649b9855919b974a883",
+    "WenLiAbduce": "ae61655aacbe8acec7f3d8cd9f2eacfc32116cdb776ee65f2dd76711244d8d2e"
+  },
+  "modules": {
+    "WenLiAbduce.Syntax": {
+      "file": "wen-li-abduce/WenLiAbduce/Syntax.lean",
+      "sha256": "3294d7438fc0041e2c61e8d9306fc615ecabd312b4c1935d4507d294b4f2c2bb",
+      "header_imports": [],
+      "authored": {
+        "WenLiAbduce.utf8BytesToChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.strToChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.strAppend": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.strCat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.strJoinChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.strJoin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Mode.baseName": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Mode.levelNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Mode.stratum": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Mode.rank": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Mode.join": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Verdict.kindName": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Verdict.l1Status": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Verdict.badge": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.ClauseRel.asStr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.AtomKind.asStr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.DebtKind.asStr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonStr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonBool": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonOptStr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.joinComma": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonArray": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonStrArray": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.jsonObj": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.renderWorkingSituationJson": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 26,
+      "authored_theorem_count": 0,
+      "authored_type_count": 15,
+      "union_axioms": []
+    },
+    "WenLiAbduce.Abduce": {
+      "file": "wen-li-abduce/WenLiAbduce/Abduce.lean",
+      "sha256": "b681c76730f74edb7d216a2497ae70e362b8682e2017a21acef7d92c26447619",
+      "header_imports": [
+        "WenLiAbduce.Syntax"
+      ],
+      "authored": {
+        "WenLiAbduce.startsWithChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.containsCharsAux": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.containsChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.containsStr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.containsAnyChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.elemChar": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.splitAtFirstAux": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.splitAtFirst": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.stripSubstrFuel": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.stripSubstr": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.stripManyChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.dedupStrsAux": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.dedupStrs": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.tradToSimpChar": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.norm0Chars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.norm0String": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.isClauseDelim": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.isTrimSpace": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.trimLeftChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.trimChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.splitClausesAux": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.segmentRawClauses": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.atomicIdiomChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.atomicIdioms": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.safeDangPatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.s3DirectPatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.uDirectPatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.fw1FinitePatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.fw1EternalPatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.negMarkerChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.negMarkerPatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.rhetoricalExceptionPats": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.drainChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.temporalStepPatChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.exhaustionCharList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.retireTriggerPats": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.fallCharList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.functionSkipChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.actionOutcomeSkipChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.seedEntities": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.b0MarkerChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.matchSeedEntitiesChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.collectAnonRuns": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.chunkAnonChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.extractAnonCarriersChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.isClauseNegatedChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.clauseS3HitsChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.clauseUHitsChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.hasBareDangChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.splitConnectorChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.detectClauseRelChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.detectClauseOpsChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.extractModalActionChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.emptyState": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.addUniqueCarrier": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.addUniqueDebt": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.addUniqueDischarge": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.retirePropFromCarrier": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.pruneDangForkChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applySeedStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applySeedList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyAnonStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyAnonList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyRetireOnly": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyRetireAndFall": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.addConnectorEdge": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyAgentDischarge": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyConnectorStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyIdiomStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyRuStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyS3Step": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyUStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyDangForkStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyB0Step": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyAgentStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyAnaphoraStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyModalStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.applyDepletionStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.stepOneClause": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.runClauses": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.checkFW1Chars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.computeMode": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.computeSealable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.computeVerdict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.computeInfoPreserved": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.runAbduceCtx": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.allNormOf": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.abduceOfRun": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.abduceWithContext": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.abduceText": {
+          "axioms": [],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 90,
+      "authored_theorem_count": 0,
+      "authored_type_count": 4,
+      "union_axioms": []
+    },
+    "WenLiAbduce.Theorems": {
+      "file": "wen-li-abduce/WenLiAbduce/Theorems.lean",
+      "sha256": "5d2c8a524b944ece290a05f4af13595e4d73acf319c30bc8040343ef5e2242b0",
+      "header_imports": [
+        "WenLiAbduce.Abduce",
+        "WenLi.Laws"
+      ],
+      "authored": {
+        "WenLiAbduce.Mode.toWenLi": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.Verdict.toEpistemicStatus": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.tradToSimpChar_ru": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.fw2_s3_never_seals": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.fw2_u_isolated_never_seals": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.fw1_finite_never_certifies_eternal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.rule2_ru_always_preserved": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.discharge_preserves_information": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.bipolar_split_triggers_fiber_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.negated_clause_blocks_positive_seal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.idiom_preserved_atomic": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_zhua_ze_wen_que": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_deng_ya_tie_suo_ding": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_cross_clause_context_discharge": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_fei_niao_bot_false": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_tie_suo_duan_tui": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_shui_zai_fu_zhou_que": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_jie_ze_er_yu_p2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_zhi_zhi_er_hou_you_ding": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_tian_xing_jian_s3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_jia_ru_zhua_ze_wen": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_shui_zhou_jun_dang_shen_zhi": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_empty_ascii_rejected": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 2,
+      "authored_theorem_count": 21,
+      "authored_type_count": 3,
+      "union_axioms": []
+    },
+    "WenLiAbduce.Main": {
+      "file": "wen-li-abduce/WenLiAbduce/Main.lean",
+      "sha256": "a8cd9910837223657378c0f0153f2ba123c45c4dd96b2649b9855919b974a883",
+      "header_imports": [
+        "WenLiAbduce.Abduce"
+      ],
+      "authored": {
+        "WenLiAbduce.CLI.processLine": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.CLI.runMain": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "kind": "def"
+        },
+        "main": {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "kind": "def"
+        }
+      },
+      "authored_def_count": 3,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "union_axioms": []
+    },
+    "WenLiAbduce": {
+      "file": "wen-li-abduce/WenLiAbduce.lean",
+      "sha256": "ae61655aacbe8acec7f3d8cd9f2eacfc32116cdb776ee65f2dd76711244d8d2e",
+      "header_imports": [
+        "WenLiAbduce.Syntax",
+        "WenLiAbduce.Abduce",
+        "WenLiAbduce.Theorems",
+        "WenLiAbduce.Main"
+      ],
+      "authored": {},
+      "authored_def_count": 0,
+      "authored_theorem_count": 0,
+      "authored_type_count": 0,
+      "union_axioms": []
+    }
+  },
+  "checker_files": {
+    "check_wen_li_abduce.py": "94d5d863790ab17c006568608d4556ad57474446a7425ccb614a3ca0b57f4ea2",
+    "golden_20_cases.json": "9c5f6ebbdb3371de63b7c51d2d81717318025c751ba64b4cc8863aa36d12a37a"
+  }
+}

@@ -36,7 +36,7 @@ To exit an entrenched basin, one cannot merely bargain more shrewdly inside its 
 2. **Problem-Constituted Coordination Beating the Deadline (`constructive_hope_and_coordination_cross_tipping_basin`):**
    Shared problem orientation converts fragmented moves into a `Becoming.«共应»` structure that lifts effective mass to `k ≥ kCrit` inside `Viability.Kernel` while acting before `Becoming.ReadInTime.deadline` seals the basin.
 3. **Self-Revising Central Coordination vs. Frozen Command (`constructive_center_self_revises_and_nourishes_base`):**
-   A healthy organizing center differs structurally from sovereignty by **how it handles failure receipts**:
+   A healthy organizing center differs structurally from closed unilateral domination by **how it handles failure receipts**:
    - Reading actual failure receipts rewrites `ReferencePlan` (`[n] → [n+1, n]`), opening new discriminative capacity (`new_available_choice`) and continuing across carriers (`formed_and_continues`);
    - Freezing the plan (`frozen_plan_no_return`) or cutting return (`cut_stops_next`) halts the process immediately.
 4. **Exact Nourishment Threshold (`nourishment_yield_threshold_exact`):**
@@ -50,7 +50,7 @@ Theorem `living_counter_attractor_separates_from_cancer_and_naivete` separates t
 
 | Regime | Inner Permeability & Base Yield | Outer Boundary Against Predation | Proved Outcome |
 |---|---|---|---|
-| **A. Cancerous Closure (Sovereign Counter-Dragon)** | Severs loss-reading (`ClosedCapture.Unread`), freezes methods, or turns extractive (`yield < 9`) | Seals wartime privilege into permanent rule capture | `cancerous_closure_cannot_repeat_generative_cycles`: locks and cannot repeat generative cycles |
+| **A. Cancerous Closure (Closed Counter-Dragon)** | Severs loss-reading (`ClosedCapture.Unread`), freezes methods, or turns extractive (`yield < 9`) | Seals wartime privilege into permanent rule capture | `cancerous_closure_cannot_repeat_generative_cycles`: locks and cannot repeat generative cycles |
 | **B. Naive Unshielded Commune** | Internally open, trusting, nourishing (`9 ≤ yield`) | Unshielded (`k < kCrit`); leaves boundary open to external predatory arbitrage | `naive_unshielded_commune_drained_by_predatory_arbitrage`: internally viable in isolation, drained below `floor` in finite steps |
 | **C. Living Counter-Attractor (Organ)** | Failure receipts rewrite methods; nourishing base (`9 ≤ yield`) | Shielded outer mass (`k ≥ kCrit`), **inward anti-backflow cut**, and open external loss port | `living_counter_attractor_separates_from_cancer_and_naivete`: satisfies both `Viability.Kernel` and perpetual self-revision |
 

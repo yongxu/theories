@@ -1,4 +1,4 @@
-//! Zero-WASI WASM ABI for `daoli-cgg` (`daoli_alloc`, `daoli_reset`, `daoli_invoke`, `Op 1..=15`).
+//! Zero-WASI WASM ABI for `daoli-cgg` (`daoli_alloc`, `daoli_reset`, `daoli_invoke`, `Op 1..=17`).
 
 #![cfg_attr(target_arch = "wasm32", no_std)]
 extern crate alloc;
