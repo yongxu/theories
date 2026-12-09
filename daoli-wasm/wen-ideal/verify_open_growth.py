@@ -38,13 +38,15 @@ SPINE_THEOREMS = [
     "facade_collapse_witness",
 ]
 
+DAOLI_WASM = Path(__file__).resolve().parents[1]
+
 OWNED_FILES = [
-    "daoli-wasm/wen-ideal/IDEAL-WEN-ARCHITECTURE.zh.md",
-    "daoli-wasm/wen-ideal/b0_surface_mapping.json",
-    "daoli-wasm/wen-ideal/open_growth_probe.wen",
-    "daoli-wasm/wen-ideal/verify_open_growth.py",
-    "daoli-wasm/wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean",
-    "daoli-wasm/wen-equivalence/WenIdealEquiv/OpenGrowthSeamLoopEquiv.lean",
+    "wen-ideal/IDEAL-WEN-ARCHITECTURE.zh.md",
+    "wen-ideal/b0_surface_mapping.json",
+    "wen-ideal/open_growth_probe.wen",
+    "wen-ideal/verify_open_growth.py",
+    "wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean",
+    "wen-equivalence/WenIdealEquiv/OpenGrowthSeamLoopEquiv.lean",
 ]
 
 
@@ -66,23 +68,37 @@ def resolve_roots() -> tuple[Path, Path]:
     return work_root, common_root
 
 
-def find_wasm(work_root: Path, common_root: Path, rel: str) -> Path:
+def find_wasm(work_root: Path, common_root: Path, rel: str, dist_name: str | None = None) -> Path:
+    rel_inside = rel.removeprefix("daoli-wasm/")
+    cands = [DAOLI_WASM / rel_inside]
+    if dist_name:
+        cands.append(DAOLI_WASM / "web/dist" / dist_name)
     for base in (work_root, common_root):
-        cand = base / rel
+        for root_dir in ("wen", "daoli-wasm"):
+            cands.append(base / root_dir / rel_inside)
+            if dist_name:
+                cands.append(base / root_dir / "web/dist" / dist_name)
+    for cand in cands:
         if cand.is_file():
             return cand
     fail(f"missing wasm artifact: {rel}")
-    return work_root / rel
+    return DAOLI_WASM / rel_inside
 
 
 def verify_dual_kernels(work_root: Path, common_root: Path) -> dict:
     elab_wasm = find_wasm(
-        work_root, common_root, "daoli-wasm/target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm"
+        work_root,
+        common_root,
+        "target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm",
+        "daoli_elab_wasm.wasm",
     )
     frozen_wasm = find_wasm(
-        work_root, common_root, "daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm"
+        work_root,
+        common_root,
+        "target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm",
+        "daoli_kernel_wasm.wasm",
     )
-    stage2_wasm = find_wasm(work_root, common_root, "daoli-wasm/target/phase4b/wen-stage2.wasm")
+    stage2_wasm = find_wasm(work_root, common_root, "target/phase4b/wen-stage2.wasm", "wen-stage2.wasm")
 
     frozen_bytes = frozen_wasm.read_bytes()
     frozen_sha = hashlib.sha256(frozen_bytes).hexdigest()
@@ -210,9 +226,9 @@ console.log(JSON.stringify({
   op2_sha256_match: fOp2.sha256 === sOp2.sha256,
 }));
 """
-    bundle_js = work_root / "daoli-wasm/wen-kernel/bundle.mjs"
-    probe_wen = work_root / "daoli-wasm/wen-ideal/open_growth_probe.wen"
-    export_lean = work_root / "daoli-wasm/wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean"
+    bundle_js = DAOLI_WASM / "wen-kernel/bundle.mjs"
+    probe_wen = DAOLI_WASM / "wen-ideal/open_growth_probe.wen"
+    export_lean = DAOLI_WASM / "wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean"
 
     out = subprocess.check_output(
         [
@@ -263,8 +279,8 @@ console.log(JSON.stringify({
 
 
 def audit_equiv_static(work_root: Path) -> None:
-    equiv_path = work_root / "daoli-wasm/wen-equivalence/WenIdealEquiv/OpenGrowthSeamLoopEquiv.lean"
-    export_path = work_root / "daoli-wasm/wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean"
+    equiv_path = DAOLI_WASM / "wen-equivalence/WenIdealEquiv/OpenGrowthSeamLoopEquiv.lean"
+    export_path = DAOLI_WASM / "wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean"
     text = equiv_path.read_text(encoding="utf-8")
     export_text = export_path.read_text(encoding="utf-8")
 
@@ -319,10 +335,24 @@ def audit_equiv_static(work_root: Path) -> None:
 
 
 def audit_b0_mapping(work_root: Path) -> dict:
-    basis_path = work_root / "drafts/2026-12-08-wen-finite-basis/basis_table.json"
-    mapping_path = work_root / "daoli-wasm/wen-ideal/b0_surface_mapping.json"
-    surf_path = work_root / "spec/surface_keywords.json"
-    lex_path = work_root / "daoli-wasm/crates/daoli-goal/src/lex.rs"
+    daoli_wasm_root = Path(__file__).resolve().parents[1]
+    basis_path = next(
+        (p for p in (
+            work_root / "docs/drafts/2026-12-08-wen-finite-basis/basis_table.json",
+            work_root / "drafts/2026-12-08-wen-finite-basis/basis_table.json",
+        ) if p.is_file()),
+        work_root / "drafts/2026-12-08-wen-finite-basis/basis_table.json",
+    )
+    mapping_path = daoli_wasm_root / "wen-ideal/b0_surface_mapping.json"
+    surf_path = next(
+        (p for p in (
+            daoli_wasm_root / "spec/surface_keywords.json",
+            work_root / "wen/spec/surface_keywords.json",
+            work_root / "spec/surface_keywords.json",
+        ) if p.is_file()),
+        work_root / "spec/surface_keywords.json",
+    )
+    lex_path = daoli_wasm_root / "crates/daoli-goal/src/lex.rs"
 
     basis = json.loads(basis_path.read_text(encoding="utf-8"))
     mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
@@ -373,7 +403,7 @@ def audit_b0_mapping(work_root: Path) -> dict:
 def audit_no_users_leak(work_root: Path) -> None:
     needle = "/" + "Users/"
     for rel in OWNED_FILES:
-        p = work_root / rel
+        p = DAOLI_WASM / rel
         if not p.is_file():
             fail(f"missing owned file: {rel}")
         raw = p.read_text(encoding="utf-8")
@@ -392,19 +422,24 @@ def find_lean() -> str:
 
 
 def resolve_becoming_olean_dir(work_root: Path, common_root: Path) -> Path:
-    rel = Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean")
-    for base in (work_root, common_root):
-        cand = base / rel
-        if cand.is_dir():
-            return cand
-    fail(f"Prebuilt Becoming .olean directory missing under {work_root / rel} or {common_root / rel}")
-    return common_root / rel
+    rels = [
+        Path("formal/becoming/.lake/build/lib/lean"),
+        Path("formal/.lake/build/lib/lean"),
+        Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"),
+    ]
+    for rel in rels:
+        for base in (work_root, common_root):
+            cand = base / rel
+            if cand.is_dir():
+                return cand
+    fail(f"Prebuilt Becoming .olean directory missing under {work_root} or {common_root}")
+    return common_root / rels[-1]
 
 
 def run_live_lean(work_root: Path, common_root: Path) -> None:
     lean_bin = find_lean()
     olean_dir = resolve_becoming_olean_dir(work_root, common_root)
-    wen_equiv_dir = work_root / "daoli-wasm/wen-equivalence"
+    wen_equiv_dir = Path(__file__).resolve().parents[1] / "wen-equivalence"
     exp_file = wen_equiv_dir / "WenIdealExport/OpenGrowthSeamLoopExport.lean"
     equiv_file = wen_equiv_dir / "WenIdealEquiv/OpenGrowthSeamLoopEquiv.lean"
 

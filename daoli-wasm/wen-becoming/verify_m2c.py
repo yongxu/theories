@@ -44,17 +44,20 @@ import tempfile
 
 FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 HERE = pathlib.Path(__file__).resolve().parent
-REPO_ROOT = HERE.parent.parent
-LEAN_EQ_DIR = REPO_ROOT / "daoli-wasm" / "wen-equivalence"
-BECOMING_DIR = (
-    REPO_ROOT
-    / "experiments"
-    / "integrated-correction"
-    / "general-framework"
-    / "generative-basis"
-    / "lean"
-    / "becoming"
-    / "Becoming"
+DAOLI_WASM = HERE.parent
+REPO_ROOT = DAOLI_WASM.parent
+LEAN_EQ_DIR = DAOLI_WASM / "wen-equivalence"
+BECOMING_DIR = next(
+    (
+        p
+        for p in (
+            REPO_ROOT / "formal" / "becoming" / "Becoming",
+            REPO_ROOT / "formal" / "Becoming",
+            REPO_ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean" / "becoming" / "Becoming",
+        )
+        if p.is_dir()
+    ),
+    REPO_ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean" / "becoming" / "Becoming",
 )
 
 # (label, lean_src, wen_src, export_lean, equiv_lean_or_None, thm_wen, thm_lean_slice, equiv_count, namespaces)
@@ -143,17 +146,20 @@ def find_node() -> str:
 
 def resolve_wasm_paths() -> tuple[pathlib.Path, pathlib.Path, pathlib.Path]:
     main_root = resolve_main_repo_root()
-    rels = [
-        pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm"),
-        pathlib.Path("daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm"),
-        pathlib.Path("daoli-wasm/target/phase4b/wen-stage2.wasm"),
+    specs = [
+        (pathlib.Path("target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm"), "daoli_elab_wasm.wasm"),
+        (pathlib.Path("target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm"), "daoli_kernel_wasm.wasm"),
+        (pathlib.Path("target/phase4b/wen-stage2.wasm"), "wen-stage2.wasm"),
     ]
     resolved: list[pathlib.Path] = []
-    for rel in rels:
-        cand = REPO_ROOT / rel
-        if not cand.exists():
-            cand = main_root / rel
-        if not cand.exists():
+    for rel, dist_name in specs:
+        cands = [DAOLI_WASM / rel, DAOLI_WASM / "web" / "dist" / dist_name]
+        for base in (REPO_ROOT, main_root):
+            for root_dir in ("wen", "daoli-wasm"):
+                cands.append(base / root_dir / rel)
+                cands.append(base / root_dir / "web" / "dist" / dist_name)
+        cand = next((p for p in cands if p.is_file()), None)
+        if cand is None:
             raise FileNotFoundError(f"Missing WASM artifact: {rel}")
         resolved.append(cand)
     sha = hashlib.sha256(resolved[1].read_bytes()).hexdigest()
@@ -443,18 +449,17 @@ def static_audit(
 
 def resolve_becoming_olean_dir() -> pathlib.Path:
     main_root = resolve_main_repo_root()
-    return (
-        main_root
-        / "experiments"
-        / "integrated-correction"
-        / "general-framework"
-        / "generative-basis"
-        / "lean"
-        / ".lake"
-        / "build"
-        / "lib"
-        / "lean"
+    rels = (
+        pathlib.Path("formal/becoming/.lake/build/lib/lean"),
+        pathlib.Path("formal/.lake/build/lib/lean"),
+        pathlib.Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"),
     )
+    for rel in rels:
+        for base in (REPO_ROOT, main_root):
+            cand = base / rel
+            if cand.is_dir():
+                return cand
+    return main_root / rels[-1]
 
 
 def find_lean() -> str:
@@ -513,7 +518,7 @@ def main() -> int:
 
     node_bin = find_node()
     elab_wasm, kernel_wasm, stage2_wasm = resolve_wasm_paths()
-    bundle_mjs = REPO_ROOT / "daoli-wasm" / "wen-kernel" / "bundle.mjs"
+    bundle_mjs = DAOLI_WASM / "wen-kernel" / "bundle.mjs"
 
     batch = run_dual_kernel_batch(
         node_bin, elab_wasm, kernel_wasm, stage2_wasm, bundle_mjs, write_exports=args.write_exports

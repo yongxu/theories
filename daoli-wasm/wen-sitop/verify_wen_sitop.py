@@ -58,11 +58,18 @@ def resolve_common_root() -> pathlib.Path:
 
 def find_stage2() -> pathlib.Path:
     common = resolve_common_root()
+    candidates = [
+        DAOLI_WASM / "web" / "dist" / "wen-stage2.wasm",
+        DAOLI_WASM / "target" / "phase4b" / "wen-stage2.wasm",
+    ]
     for base in (REPO_ROOT, common):
-        p = base / "daoli-wasm" / "web" / "dist" / "wen-stage2.wasm"
+        for root_dir in ("wen", "daoli-wasm"):
+            candidates.append(base / root_dir / "web" / "dist" / "wen-stage2.wasm")
+            candidates.append(base / root_dir / "target" / "phase4b" / "wen-stage2.wasm")
+    for p in candidates:
         if p.is_file():
             return p
-    raise FileNotFoundError("daoli-wasm/web/dist/wen-stage2.wasm not found")
+    raise FileNotFoundError("wen-stage2.wasm not found under wen/ or daoli-wasm/")
 
 
 def check_stage2_fixed_point(node_bin: str, stage2_path: pathlib.Path) -> dict:

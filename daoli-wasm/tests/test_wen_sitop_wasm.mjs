@@ -26,15 +26,20 @@ function resolveCommonRepoRoot() {
   return path.dirname(gc);
 }
 
-function findArtifact(relPath) {
+function findArtifact(relWithinRoot) {
+  const relInside = relWithinRoot.replace(/^daoli-wasm\//, '');
+  const common = resolveCommonRepoRoot();
   const cands = [
-    path.join(REPO_ROOT, relPath),
-    path.join(resolveCommonRepoRoot(), relPath),
+    path.join(DAOLI_WASM, relInside),
+    path.join(REPO_ROOT, 'wen', relInside),
+    path.join(REPO_ROOT, 'daoli-wasm', relInside),
+    path.join(common, 'wen', relInside),
+    path.join(common, 'daoli-wasm', relInside),
   ];
   for (const c of cands) {
     if (existsSync(c)) return c;
   }
-  throw new Error(`Required artifact not found in repo or common root: ${relPath}`);
+  throw new Error(`Required artifact not found in wen/ or daoli-wasm/: ${relWithinRoot}`);
 }
 
 function invokeRaw(mod, op, input = Buffer.alloc(0)) {
@@ -294,10 +299,14 @@ check(abd.schema === 'wenli-sitop-abduce-v1' && abd.consensus_4q.q1_same_or_spli
 const lgg = invokeJson(sitopMod, 7, { graphs: [invokeJson(sitopMod, 1, sketches[0]), invokeJson(sitopMod, 1, sketches[1])] });
 check(lgg.schema === 'wenli-sitop-lgg-v1' && lgg.status === 'CANDIDATE_UNPROVED_S2' && lgg.mutates_s1 === false, `Op 7 failed: ${JSON.stringify(lgg)}`);
 
-// Optional Gate 0 golden + schema check when spec/wenli_sitop_golden_v1.json is available
+// Optional Gate 0 golden + schema check when wen/spec/ or spec/ wenli_sitop_golden_v1.json is available
 const customGolden = process.env.WEN_SITOP_GOLDEN_PATH;
+const wenSpecGolden = path.join(DAOLI_WASM, 'spec', 'wenli_sitop_golden_v1.json');
+const rootWenSpecGolden = path.join(REPO_ROOT, 'wen', 'spec', 'wenli_sitop_golden_v1.json');
 const repoGolden = path.join(REPO_ROOT, 'spec', 'wenli_sitop_golden_v1.json');
-const goldenPath = (customGolden && existsSync(customGolden)) ? customGolden : (existsSync(repoGolden) ? repoGolden : null);
+const goldenPath = (customGolden && existsSync(customGolden))
+  ? customGolden
+  : (existsSync(wenSpecGolden) ? wenSpecGolden : (existsSync(rootWenSpecGolden) ? rootWenSpecGolden : (existsSync(repoGolden) ? repoGolden : null)));
 let goldenChecked = 0;
 if (goldenPath) {
   const specDir = path.dirname(goldenPath);

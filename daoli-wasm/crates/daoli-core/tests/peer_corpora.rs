@@ -7,12 +7,19 @@ use daoli_core::{
 fn peer(train: &str, file: &str) -> PathBuf {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let promoted = format!("daoli/{file}");
-    let tail =
-        format!("experiments/guarded-alignment-runtime/guarded_alignment/{file}");
-    [root.join(&promoted), root.join(&tail), root.join("..").join(train).join(&tail)]
-        .into_iter()
-        .find(|p| p.exists())
-        .expect("landed local oracle or frozen peer")
+    let empirical_tail = format!("empirical/guarded-alignment-runtime/guarded_alignment/{file}");
+    let mirror_tail = format!("mirror/guarded_alignment/{file}");
+    let tail = format!("experiments/guarded-alignment-runtime/guarded_alignment/{file}");
+    [
+        root.join(&promoted),
+        root.join(&empirical_tail),
+        root.join(&mirror_tail),
+        root.join(&tail),
+        root.join("..").join(train).join(&tail),
+    ]
+    .into_iter()
+    .find(|p| p.exists())
+    .expect("landed local oracle or frozen peer")
 }
 fn load(train: &str, file: &str) -> V {
     json::parse(&fs::read_to_string(peer(train, file)).unwrap()).unwrap()

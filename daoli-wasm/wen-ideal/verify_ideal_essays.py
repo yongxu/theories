@@ -100,11 +100,12 @@ def find_wasm(rel_candidates: list[str]) -> Path:
             return p
     mroot = main_repo_root()
     if mroot is not None:
-        m_dw = mroot / "daoli-wasm"
-        for rel in rel_candidates:
-            p = m_dw / rel
-            if p.exists():
-                return p
+        for root_dir in ("wen", "daoli-wasm"):
+            m_dw = mroot / root_dir
+            for rel in rel_candidates:
+                p = m_dw / rel
+                if p.exists():
+                    return p
     raise FileNotFoundError(f"Could not locate wasm among {rel_candidates}")
 
 
@@ -338,11 +339,16 @@ def find_lean() -> str:
 
 
 def resolve_becoming_olean_dir() -> Path:
-    rel = Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean")
-    candidates = [REPO_ROOT / rel]
+    rels = (
+        Path("formal/becoming/.lake/build/lib/lean"),
+        Path("formal/.lake/build/lib/lean"),
+        Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"),
+    )
+    bases = [REPO_ROOT]
     mroot = main_repo_root()
     if mroot is not None:
-        candidates.append(mroot / rel)
+        bases.append(mroot)
+    candidates = [base / rel for rel in rels for base in bases]
     for cand in candidates:
         if cand.is_dir():
             return cand

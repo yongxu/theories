@@ -191,27 +191,26 @@ function checkLeanExportHygiene(lean4) {
 
 export async function loadDualMirrorRuntime() {
   const { daoliWasmDir, repoRoot, mainRoot } = resolveRepoRoots();
-  const relElab = 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm';
-  const relFrozen = 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm';
-  const relStage2 = 'daoli-wasm/target/phase4b/wen-stage2.wasm';
-  const relWenKern = 'daoli-wasm/target/phase4b/wen-kernel.wasm';
+  const relElab = 'target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm';
+  const relFrozen = 'target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm';
+  const relStage2 = 'target/phase4b/wen-stage2.wasm';
+  const relWenKern = 'target/phase4b/wen-kernel.wasm';
 
-  const elabPath = findFirstExisting(
-    [
-      path.join(repoRoot, relElab),
-      path.join(mainRoot, relElab),
-      path.join(daoliWasmDir, 'web/dist/daoli_elab_wasm.wasm'),
-    ],
-    'daoli_elab_wasm.wasm',
-  );
-  const frozenPath = findFirstExisting(
-    [
-      path.join(repoRoot, relFrozen),
-      path.join(mainRoot, relFrozen),
-      path.join(daoliWasmDir, 'web/dist/daoli_kernel_wasm.wasm'),
-    ],
-    'daoli_kernel_wasm.wasm',
-  );
+  const candidatesFor = (rel, distName) => [
+    path.join(daoliWasmDir, rel),
+    path.join(daoliWasmDir, 'web/dist', distName),
+    path.join(repoRoot, 'wen', rel),
+    path.join(mainRoot, 'wen', rel),
+    path.join(repoRoot, 'wen/web/dist', distName),
+    path.join(mainRoot, 'wen/web/dist', distName),
+    path.join(repoRoot, 'daoli-wasm', rel),
+    path.join(mainRoot, 'daoli-wasm', rel),
+    path.join(repoRoot, 'daoli-wasm/web/dist', distName),
+    path.join(mainRoot, 'daoli-wasm/web/dist', distName),
+  ];
+
+  const elabPath = findFirstExisting(candidatesFor(relElab, 'daoli_elab_wasm.wasm'), 'daoli_elab_wasm.wasm');
+  const frozenPath = findFirstExisting(candidatesFor(relFrozen, 'daoli_kernel_wasm.wasm'), 'daoli_kernel_wasm.wasm');
 
   const frozenBytes = readFileSync(frozenPath);
   const frozenSha = sha256Hex(frozenBytes);
@@ -233,11 +232,7 @@ export async function loadDualMirrorRuntime() {
   let wenKernelBytes;
   let wenSource = 'compiled:wen-stage2.wasm+bundle.mjs';
   const bundlePath = path.join(daoliWasmDir, 'wen-kernel/bundle.mjs');
-  const stage2Candidates = [
-    path.join(repoRoot, relStage2),
-    path.join(mainRoot, relStage2),
-    path.join(daoliWasmDir, 'web/dist/wen-stage2.wasm'),
-  ];
+  const stage2Candidates = candidatesFor(relStage2, 'wen-stage2.wasm');
   const stage2Path = stage2Candidates.find((p) => existsSync(p));
   if (stage2Path && existsSync(bundlePath)) {
     const stage2Mod = new WebAssembly.Module(readFileSync(stage2Path));
@@ -250,11 +245,7 @@ export async function loadDualMirrorRuntime() {
     }
   } else {
     const wenPath = findFirstExisting(
-      [
-        path.join(repoRoot, relWenKern),
-        path.join(mainRoot, relWenKern),
-        path.join(daoliWasmDir, 'web/dist/wen-kernel.wasm'),
-      ],
+      candidatesFor(relWenKern, 'wen-kernel.wasm'),
       'wen-kernel.wasm',
     );
     wenKernelBytes = readFileSync(wenPath);
