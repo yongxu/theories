@@ -30,7 +30,7 @@
     },
     "cognitive_attractors": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
-      "sha256": "46f06306f1bf2e4466632a1f65f18acf0044e97b0027b20458fc00ab2f9f8a11"
+      "sha256": "894a1c656d6f936fccf9b255bfad9c7bc2c196f37c9dcfbd747918cbf0345325"
     },
     "cognitive_grammar_alignment": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",

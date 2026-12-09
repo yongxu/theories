@@ -11,7 +11,7 @@
     },
     "EA2": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/cognitive-attractors/cognitive-attractors-verification.json",
-      "receipt_sha256": "46f06306f1bf2e4466632a1f65f18acf0044e97b0027b20458fc00ab2f9f8a11",
+      "receipt_sha256": "894a1c656d6f936fccf9b255bfad9c7bc2c196f37c9dcfbd747918cbf0345325",
       "total_authored_theorems": 38
     },
     "EA3": {
@@ -150,7 +150,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
-      "line": 424,
+      "line": 409,
       "axioms": [],
       "header_signature": "theorem joy_vs_craving_ratchet_three_way_separation (floor renew rBase stepUp r₀ margin : Nat) (hFloorPos : 0 < floor) (hFloor : floor ≤ r₀) (hShort : r₀ < floor + margin) (hSust : rBase < renew) (hUp : 0 < stepUp) : (Viability.Kernel (desireProcess .liveJoySufficiency renew rBase stepUp) (fun s => floor ≤ s.res) ⟨rBase, r₀⟩ ∧ OpenFuture (desireProcess .liveJoySufficiency renew rBase stepUp) (headroomTarget floor margin) ⟨rBase, r₀⟩) ∧ (Viability.Kernel (desireProcess .hedonicNeutralTrap renew rBase stepUp) (fun s => floor ≤ s.res) ⟨rBase, r₀⟩ ∧ ¬ OpenFuture (desireProcess .hedonicNeutralTrap renew rBase stepUp) (headroomTarget floor margin) ⟨rBase, r₀⟩) ∧ ((desireOrbit .cravingRatchet renew rBase stepUp ⟨rBase, r₀⟩ (renew + (r₀ + renew * renew))).res = 0 ∧ ¬ Viability.Kernel (desireProcess .cravingRatchet renew rBase stepUp) (fun s => floor ≤ s.res) ⟨rBase, r₀⟩ ∧ ¬ OpenFuture (desireProcess .cravingRatchet renew rBase stepUp) (headroomTarget floor margin) ⟨rBase, r₀⟩)"
     },
@@ -161,7 +161,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth",
-      "line": 520,
+      "line": 505,
       "axioms": [],
       "header_signature": "theorem positional_score_prefers_sabotage_over_mutual_growth (sA sB cSelf cOther g : Nat) (hCost : cSelf < cOther) (hLeA : cSelf ≤ sA) (hLeB : cOther ≤ sB) : PosBetter (sA - cSelf) (sB - cOther) (sA + g) (sB + g + 1) ∧ (sA - cSelf) + (sB - cOther) < sA + sB ∧ sA + sB < (sA + g) + (sB + g + 1)"
     },
@@ -172,7 +172,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation",
-      "line": 764,
+      "line": 749,
       "axioms": [],
       "header_signature": "theorem emulation_vs_malicious_envy_three_way_separation (floor learnCost sabotageSelfCost sabotagePeerCost drainStep sA sB rA rB : Nat) (hFloorPos : 0 < floor) (hHeadA : floor + learnCost ≤ rA) (hFloorB : floor ≤ rB) (hGap : sA < sB) (hSelfPos : 0 < sabotageSelfCost) (hPeerPos : 0 < sabotagePeerCost) : (Viability.Kernel (envyProcess .benignEmulation learnCost sabotageSelfCost sabotagePeerCost drainStep) (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) ⟨sA, sB, rA, rB⟩ ∧ OpenFuture (envyProcess .benignEmulation learnCost sabotageSelfCost sabotagePeerCost drainStep) (mutualHighSkillTarget floor) ⟨sA, sB, rA, rB⟩) ∧ ((∀ t : Nat, (envyOrbit .passiveResentment learnCost sabotageSelfCost sabotagePeerCost drainStep ⟨sA, sB, rA, rB⟩ t).resB = rB) ∧ (drainStep = 0 → Viability.Kernel (envyProcess .passiveResentment learnCost sabotageSelfCost sabotagePeerCost drainStep) (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) ⟨sA, sB, rA, rB⟩) ∧ ¬ OpenFuture (envyProcess .passiveResentment learnCost sabotageSelfCost sabotagePeerCost drainStep) (mutualHighSkillTarget floor) ⟨sA, sB, rA, rB⟩) ∧ ((envyOrbit .maliciousEnvy learnCost sabotageSelfCost sabotagePeerCost drainStep ⟨sA, sB, rA, rB⟩ (rA + rB)).resA = 0 ∧ (envyOrbit .maliciousEnvy learnCost sabotageSelfCost sabotagePeerCost drainStep ⟨sA, sB, rA, rB⟩ (rA + rB)).resB = 0 ∧ ¬ Viability.Kernel (envyProcess .maliciousEnvy learnCost sabotageSelfCost sabotagePeerCost drainStep) (fun s => floor ≤ s.resA ∧ floor ≤ s.resB) ⟨sA, sB, rA, rB⟩ ∧ ¬ OpenFuture (envyProcess .maliciousEnvy learnCost sabotageSelfCost sabotagePeerCost drainStep) (mutualHighSkillTarget floor) ⟨sA, sB, rA, rB⟩)"
     },
@@ -183,7 +183,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.egocentric_tom0_blinds_false_belief_coordination",
-      "line": 934,
+      "line": 919,
       "axioms": [],
       "header_signature": "theorem egocentric_tom0_blinds_false_belief_coordination : egocentricEncode ⟨true, true⟩ = egocentricEncode ⟨true, false⟩ ∧ ToMViabCore tomCoordStep tomAligned ⟨true, true⟩ ∧ ¬ ToMViabCore tomCoordStep tomAligned ⟨true, false⟩ ∧ (∀ cert : ToMWorld → Prop, Closed (fun x y => egocentricEncode x = egocentricEncode y) cert → ¬ ((∀ w, ToMViabCore tomCoordStep tomAligned w → cert w) ∧ (∀ w, cert w → ToMViabCore tomCoordStep tomAligned w))) ∧ (∀ R : ToMRouter ToMWorld Bool ToMAction, R.encode = egocentricEncode → ¬ (tomAligned (tomRouterOrbit tomWorldNext R ⟨true, true⟩ 1) ∧ tomAligned (tomRouterOrbit tomWorldNext R ⟨true, false⟩ 1)))"
     },
@@ -194,7 +194,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.tom_nesting_depth_sweet_spot",
-      "line": 1104,
+      "line": 1089,
       "axioms": [],
       "header_signature": "theorem tom_nesting_depth_sweet_spot : (∃ x, x ∈ tomMicroStates ∧ ExtLt (.fin 4) (extAdd (.fin 1) (totalBurden tomMicroStates tomMicroActs tomStepDebit cognitiveUpkeepDraw tom0EgocentricPartition (tom0EgocentricPartition.obs x)))) ∧ (∀ x, x ∈ tomMicroStates → ExtLt (.fin 4) (extAdd (.fin 1) (totalBurden tomMicroStates tomMicroActs tomStepDebit cognitiveUpkeepDraw tomFullNestingPartition (tomFullNestingPartition.obs x)))) ∧ ExtLe (extAdd (.fin 1) (worstTotalBurden tomMicroStates tomMicroActs tomStepDebit cognitiveUpkeepDraw tom1PerspectivePartition)) (.fin 4) ∧ classCount tomMicroStates tom0EgocentricPartition < classCount tomMicroStates tom1PerspectivePartition ∧ classCount tomMicroStates tom1PerspectivePartition < classCount tomMicroStates tomFullNestingPartition"
     },
@@ -205,7 +205,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation",
-      "line": 1323,
+      "line": 1308,
       "axioms": [],
       "header_signature": "theorem paranoia_vs_open_inquiry_three_way_separation (floor pc d r : Nat) (hFloor : 0 < floor) (hHead : floor + pc ≤ r) (hd : 0 < d) : (clarifyCue ⟨false, true, true, r⟩ ≠ clarifyCue ⟨true, true, true, r⟩) ∧ (Viability.Kernel (mentalizingProcess .openInquiryToM pc d) (fun s => floor ≤ s.res) ⟨false, true, true, r⟩ ∧ OpenFuture (mentalizingProcess .openInquiryToM pc d) (clearTrustTarget floor) ⟨false, true, true, r⟩ ∧ ∀ t : Nat, (mentalizingOrbit .openInquiryToM pc d ⟨false, true, true, r⟩ t).inquiryOpen = true) ∧ ((∀ t : Nat, (mentalizingOrbit .passiveSuspicion pc d ⟨false, true, true, r⟩ t).inquiryOpen = true ∧ clarifyCue (mentalizingOrbit .passiveSuspicion pc d ⟨false, true, true, r⟩ t) = true) ∧ (mentalizingOrbit .passiveSuspicion pc d ⟨false, true, true, r⟩ r).res = 0 ∧ ¬ Viability.Kernel (mentalizingProcess .passiveSuspicion pc d) (fun s => floor ≤ s.res) ⟨false, true, true, r⟩ ∧ ¬ OpenFuture (mentalizingProcess .passiveSuspicion pc d) (clearTrustTarget floor) ⟨false, true, true, r⟩) ∧ ((∀ k : Nat, (mentalizingOrbit .sealedParanoia pc d ⟨false, true, true, r⟩ (k + 1)).inquiryOpen = false ∧ clarifyCue (mentalizingOrbit .sealedParanoia pc d ⟨false, true, true, r⟩ (k + 1)) = false ∧ (mentalizingOrbit .sealedParanoia pc d ⟨false, true, true, r⟩ (k + 1)).suspicion = true) ∧ (mentalizingOrbit .sealedParanoia pc d ⟨false, true, true, r⟩ (r + 1)).res = 0 ∧ ¬ Viability.Kernel (mentalizingProcess .sealedParanoia pc d) (fun s => floor ≤ s.res) ⟨false, true, true, r⟩ ∧ ¬ OpenFuture (mentalizingProcess .sealedParanoia pc d) (clearTrustTarget floor) ⟨false, true, true, r⟩)"
     },
@@ -216,7 +216,7 @@
       "file": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "kind": "theorem",
       "full_name": "CognitiveAttractors.machiavellian_tom_accuracy_never_entails_care",
-      "line": 1437,
+      "line": 1422,
       "axioms": [],
       "header_signature": "theorem machiavellian_tom_accuracy_never_entails_care (floor rEgo rPartner : Nat) (hFloorPos : 0 < floor) (hEgo : floor ≤ rEgo) (hPartner : floor ≤ rPartner) : (∀ pol : SocialToMPolicy, ToMAccuracyAndEgoSurvivalLaw floor rEgo rPartner () pol) ∧ MutualCare floor rEgo rPartner .cooperativeToMPolicy ∧ (socialToMOrbit .machiavellianToMPolicy ⟨rEgo, rPartner, true⟩ (rPartner + 1)).partnerRes = 0 ∧ ¬ MutualCare floor rEgo rPartner .machiavellianToMPolicy ∧ ParamIndep (ToMAccuracyAndEgoSurvivalLaw floor rEgo rPartner) ∧ ¬ (∀ d pol, ToMAccuracyAndEgoSurvivalLaw floor rEgo rPartner d pol → MutualCare floor rEgo rPartner pol)"
     },

@@ -30,7 +30,7 @@ EXCLUDED_TOP_DIRS = frozenset({".lake", "becoming"})
 # Enforces observed <= baseline on all four metrics.
 RATCHET_BASELINE: dict[str, int] = {
     "duplicate_short_names": 158,
-    "excess_occurrences": 179,
+    "excess_occurrences": 178,
     "init_only_duplicate_short_names": 14,
     "init_only_excess_occurrences": 16,
 }
