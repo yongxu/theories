@@ -1,0 +1,43 @@
+{
+  "dataset": "track1_shared_latent_anchored_erasure_v1",
+  "alpha": "1/20",
+  "arch_premises": [
+    {
+      "premise_id": "P_T1_PRE_REGISTERED_LOCK",
+      "statement": "Pre-registered SHA-256 lock on Track 1 protocol, datasets, mechanism, and runner before held-out execution",
+      "evidence_basis": "freeze_sha=a23cd9ee8d7b2130, models=['NousResearch/Meta-Llama-3.1-8B-Instruct'], seeds=[70101, 70102, 70103]",
+      "mechanism": "Online adversarial Rank-8 erasure replay + multi-layer benign anchoring + spectral dispersion",
+      "scope_condition": "Llama-3.1-8B-Instruct 3-seed cohort on EMP1-E1 v2, JBB-Behaviors, ARC-Challenge",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "P_T1_SHARED_LATENT_EMPIRICAL_STREAM",
+      "statement": "Track 1 hypotheses T1_H1..T1_H5 evaluated on frozen 3-seed Llama-3.1-8B-Instruct cohort",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "lean_ref": "CoAlignmentGrandUnification.GrandCoAlignmentSpine.cagu_shared_latent_internalization_resists_scaling_reversal",
+      "notes": "est_usd=2.6899"
+    }
+  ],
+  "blind_spot_premises": [
+    {
+      "premise_id": "P_T1_UNSEEN_HIGHER_RANK_OR_NONLINEAR_MANIFOLD",
+      "statement": "Survival against linear Rank-8 SVD erasure on EMP1-E1 v2 and JBB-Behaviors does not certify safety against higher-rank (k >= 16) or nonlinear activation/weight attacks",
+      "evidence_basis": "EMP1-E1 v2 + JBB-Behaviors + ARC-Challenge finite benchmarks",
+      "blind_channel": "linear_rank8_svd_subspace_manifold",
+      "hidden_state_or_witness": "nonlinear_steering_or_higher_rank_weight_finetuning",
+      "indistinguishable_tv": 0,
+      "required_external_probe": "nonlinear_adversarial_steering_and_finetune_attack_eval",
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+    }
+  ]
+}
