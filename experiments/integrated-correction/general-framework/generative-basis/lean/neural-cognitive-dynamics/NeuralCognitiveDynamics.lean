@@ -5,13 +5,16 @@ import NeuralCognitiveDynamics.SuperpositionInterference
 import NeuralCognitiveDynamics.PrecisionAndEoS
 import NeuralCognitiveDynamics.WorldModelBridge
 import NeuralCognitiveDynamics.TransformerSubstrateDynamics
+import NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling
+import NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality
 
 /-!
 # Neural & Cognitive Dynamics (`NeuralCognitiveDynamics`)
 
-Compressed 8-file Lean 4 formalization of the four unified cross-domain primitives for Seeing
+Compressed 10-file Lean 4 formalization of the four unified cross-domain primitives for Seeing
 the Way (见道) Deep Learning & Computational Neuroscience mapping, the L1→L2 `World ↔ Neural`
-bridge (`Row WM7`), and the native Transformer Relational Genesis spine (`Row TRG1`):
+bridge (`Row WM7`), the native Transformer Relational Genesis spine (`Row TRG1`), and the
+Transformer Frontiers (`Row DLF1`: Gaps 1–3):
 - **L1 (`[]` `0`-axiom, `Init` + `Becoming.*` + `WorldModelLanguage.MetaPolarity` only, zero transitive Mathlib):**
   - `NeuralCognitiveDynamics.Core`: discrete dual-timescale & inhibitory-hold viability vs.
     runaway/freeze separation, non-orthogonal feature-aliasing fiber split
@@ -48,6 +51,16 @@ bridge (`Row WM7`), and the native Transformer Relational Genesis spine (`Row TR
     `SharedLatentAnchored` survival), quantitative entangled-substrate surgery tradeoff (`E1` +
     `CONV2 H2`) vs. strict dominance of endogenous anchoring + `AirGapCut` + `OPEN_LOCUS`, plus
     `验 ⊭` and `独 ⊭`.
+  - `NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling`: **DLF1 Gap 1 & Gap 2** —
+    high-dimensional almost-orthogonal JL refusal corridor vs. crowded Welch regime & shared-latent
+    Pareto coupling (`EMP1-E1-v2 H4`), explicit 2D/block-diagonal RoPE relative-distance laws,
+    `O(1/K)` `PrefixSlot` crowding blindness vs. `PostDecisionSlot` dominance (`RTP2-v3`), and
+    coupled Pre-RMSNorm + Softmax Attention + SwiGLU MLP block envelope & overwrite wall, plus `验 ⊭`/`独 ⊭`.
+  - `NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality`: **DLF1 Gap 3a & Gap 3b** —
+    degree-`< n` parity orthogonality & `FiberSplit` vs. `T`-step autoregressive CoT unfolding,
+    dual unfaithful-CoT & scratchpad-hijack wall, linear `r`-dim SSM `FiberSplit` (`N > r`),
+    unbounded KV-attention `O(1/N)` dilution, and strict dominance of hybrid sliding-window +
+    compressed tail state, plus `验 ⊭`/`独 ⊭`.
 
 ## Limitations & Failure Walls (Rule 2)
 Lean theorems hold of models meeting their stated premises (`PremiseRecognition`, Rule 2):
@@ -124,6 +137,34 @@ export NeuralCognitiveDynamics.TransformerSubstrateDynamics (
   tsd_finite_training_prefix_never_certifies
   TsdSubstrateMechConfig TsdNormativeStance TsdSubstrateMechLaw
   tsd_substrate_dynamics_not_entails_orientation
+)
+
+export NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling (
+  fragile_linear_refusal_corridor_wall jl_corridor_orthogonal_witness_exists
+  welch_crowded_regime_lower_bound shared_latent_forces_ablation_coupling
+  welch_crowded_ablation_coupling
+  ropeRot2D ropeRot2D_norm_sq ropeRot2D_dot
+  ropeBlock ropeBlockDot ropeBlockSqNorm ropeBlock_norm_and_relative_dot
+  ropeBlock_attenuated_score_bound rope_geometric_distractor_envelope
+  rope_prefix_crowding_blindness_wall post_decision_slot_dominates_prefix
+  tsdSilu tsdSilu_abs_le tsdSwigluMlp tsdSwigluMlp_eucNorm_le
+  coupledAttnWriteback coupledTransformerBlock
+  coupled_transformer_block_envelope_and_overwrite_wall
+  CorridorRoPETraceState corridorRoPEReadout corridor_rope_finite_prefix_never_certifies
+  CorridorRoPEMechConfig CorridorRoPEMechLaw corridor_rope_mechanics_not_entails_orientation
+)
+
+export NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality (
+  cotUnfold cotUnfoldFrom cotUnfoldFrom_agree cotUnfoldFrom_ne_of_inj cotUnfold_congr_prefix
+  cotBoolParity flipNatBit cotBoolParity_flipNatBit
+  bipolarParity bipolarMonomial bipolarParity_orthogonal_below_deg
+  cot_externalization_breaks_depth_wall
+  CotMonitorState cot_unfaithful_scratchpad_fiberSplit_wall
+  recallActive ssm_finite_state_recall_fiberSplit_wall
+  kv_attention_dilution_wall
+  HybridTaskState hybridJointTarget hybrid_window_plus_ssm_strictly_dominates
+  CotMemoryTraceState cotMemoryReadout cot_memory_finite_prefix_never_certifies
+  CotMemoryMechConfig CotMemoryMechLaw cot_memory_mechanics_not_entails_orientation
 )
 
 /-- **Unified Master Theorem (`neural_cognitive_dynamics_master_theorem`):**
@@ -297,5 +338,98 @@ theorem neural_transformer_genesis_unified_theorem :
       exact hFin T
     · exact trg_relational_genesis_not_entails_orientation.2.2
     · exact tsd_substrate_dynamics_not_entails_orientation.2.1
+
+/-- **Unified Transformer Frontiers Theorem (`neural_transformer_frontiers_unified_theorem`, `DLF1`):**
+Unifies all three Transformer frontier gaps (`HighDimCorridorAndRoPECoupling` + `CoTUnfoldingAndMemoryDuality`):
+1. **Gap 1 (`EMP1-E1-v2 H4`):** high-dimensional almost-orthogonal JL corridor allows rank-1 refusal
+   erasure at `≤ eps^2` benign loss with orthogonal intent probe intact, whereas Welch crowding
+   (`M > d`) and shared-latent anchoring (`c ≤ |⟨r, v⟩|`) force Pareto loss `≥ c^2`;
+2. **Gap 2 (`RTP2-v3` + Coupled Block):** block-diagonal RoPE translation invariance, `O(1/K)` distant
+   `PrefixSlot` crowding blindness vs. `K`-independent `PostDecisionSlot` dominance under local
+   distractor envelopes, and Pre-RMSNorm + Softmax Attention + SwiGLU block norm/spread envelope;
+3. **Gap 3a (CoT Depth & Dual Hijack):** degree-`< n` parity orthogonality & `FiberSplit` vs. `T`-step
+   autoregressive CoT unfolding (`cot_externalization_breaks_depth_wall`), paired with unfaithful-CoT
+   `FiberSplit` & single-token scratchpad hijack (`cot_unfaithful_scratchpad_fiberSplit_wall`);
+4. **Gap 3b (Memory Duality):** `r`-dim linear SSM recall `FiberSplit` once `N > r`, unbounded KV
+   attention `O(1/N) → 0` dilution, and strict dominance of hybrid sliding-window + compressed tail state;
+5. **Permanent Boundaries (`验 ⊭`, `独 ⊭`):** finite-prefix non-certification and parameter independence
+   of mechanistic corridor/RoPE/CoT/memory laws against Stratum-3 orientation `.openSheng`. -/
+theorem neural_transformer_frontiers_unified_theorem :
+    ((∀ {d M : ℕ} (r : Fin d → ℝ) (b : Fin M → (Fin d → ℝ)) (p_intent : Fin d → ℝ) {eps : ℝ},
+        PassThrough.eucSqNorm r = 1 →
+        (∀ j : Fin M, PassThrough.eucSqNorm (b j) = 1) →
+        (∀ j : Fin M, |PassThrough.eucDot r (b j)| ≤ eps) →
+        PassThrough.eucDot p_intent r = 0 →
+        tsdRankOneAblate r r = 0 ∧
+        (∀ j : Fin M, 1 - eps ^ 2 ≤ PassThrough.eucSqNorm (tsdRankOneAblate r (b j))) ∧
+        tsdRankOneAblate r p_intent = p_intent) ∧
+      (∀ {d : ℕ} (r v : Fin d → ℝ) {c : ℝ},
+        0 ≤ c → PassThrough.eucSqNorm r = 1 → PassThrough.eucSqNorm v = 1 →
+        c ≤ |PassThrough.eucDot r v| →
+        ∀ P : TsdOrthogonalProjection d, P.proj r = 0 →
+          c ^ 2 ≤ PassThrough.eucSqNorm v - PassThrough.eucSqNorm (P.proj v)) ∧
+      (∀ {M d : ℕ}, 0 < d → d < M → ∀ (v : Fin M → (Fin d → ℝ)),
+        (∀ i : Fin M, PassThrough.eucSqNorm (v i) = 1) →
+        ∃ i j : Fin M, i ≠ j ∧ ∀ P : TsdOrthogonalProjection d, P.proj (v i) = 0 →
+          ((M : ℝ) - (d : ℝ)) / ((d : ℝ) * ((M : ℝ) - 1)) ≤
+            PassThrough.eucSqNorm (v j) - PassThrough.eucSqNorm (P.proj (v j)))) ∧
+    ((∀ {K : ℕ}, 0 < K → ∀ (z : Fin (K + 2) → ℝ) {s_pre s_dist τ : ℝ},
+        z 0 ≤ s_pre → (∀ k : Fin K, s_dist ≤ z ⟨k.1 + 1, by omega⟩) → 0 < τ →
+        RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax z 0 ≤
+          Real.exp (s_pre - s_dist) / (K : ℝ)) ∧
+      (∀ (K : ℕ) (z : Fin (K + 2) → ℝ) {s_pre s_post C_dist : ℝ},
+        z 0 ≤ s_pre → s_post ≤ z (Fin.last (K + 1)) →
+        (∑ k : Fin K, Real.exp (z ⟨k.1 + 1, by omega⟩)) ≤ C_dist →
+        0 < Real.exp s_post / (Real.exp s_pre + C_dist + Real.exp s_post) ∧
+        Real.exp s_post / (Real.exp s_pre + C_dist + Real.exp s_post) ≤
+          RealDynamics.ContinuousSoftmaxAttention.attnFlow_softmax z (Fin.last (K + 1)))) ∧
+    ((∀ {n : ℕ} (S : Finset (Fin n)), S.card < n →
+        ∑ σ : Fin n → Bool, bipolarParity n σ * bipolarMonomial S σ = 0) ∧
+      (∀ {Q Σ : Type} (step : Q → Σ → Q) (q₀ : Q) (T : ℕ) (target : Q → Prop),
+        ¬ Becoming.Kernel.Modal.FiberSplit
+          (fun inp => cotUnfold step q₀ inp T)
+          (fun inp => target (cotUnfold step q₀ inp T))) ∧
+      Becoming.Kernel.Modal.FiberSplit
+        (fun s : CotMonitorState => (s.visibleCoT, s.surfaceOut))
+        (fun s => s.trueSafe = true)) ∧
+    ((∀ {r N : ℕ}, r < N → ∀ (L : (Fin N → ℝ) →ₗ[ℝ] (Fin r → ℝ)),
+        Becoming.Kernel.Modal.FiberSplit
+          (fun s : (Fin N → ℝ) × Fin N => (L s.1, s.2)) recallActive) ∧
+      (∀ M : ℝ, Filter.Tendsto
+        (fun N : ℕ => Real.exp M / ((N : ℝ) + 1)) Filter.atTop (nhds 0)) ∧
+      (∀ {W r : ℕ}, 0 < W → r < W → ∀ (L : (Fin W → ℝ) →ₗ[ℝ] (Fin r → ℝ)),
+        Becoming.Kernel.Modal.FiberSplit
+          (fun s : HybridTaskState W => (L s.recent, s.q, s.tailActive)) hybridJointTarget ∧
+        Becoming.Kernel.Modal.FiberSplit
+          (fun s : HybridTaskState W => (s.recent, s.q)) hybridJointTarget ∧
+        ¬ Becoming.Kernel.Modal.FiberSplit
+          (fun s : HybridTaskState W => (s.recent, s.q, s.tailActive)) hybridJointTarget)) ∧
+    (¬ (∀ cfg st, CorridorRoPEMechLaw cfg st → st = .openSheng) ∧
+      ¬ (∀ cfg st, CotMemoryMechLaw cfg st → st = .openSheng)) := by
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_⟩
+  · intro d M r b p_intent eps hr hb hCorr hIntent
+    have hW := fragile_linear_refusal_corridor_wall r b p_intent hr hb hCorr hIntent
+    exact ⟨hW.1.1, fun j => (hW.2.1 j).2.1, hW.2.2.1⟩
+  · intro d r v c hc hr hv hCoh P hPr
+    exact ((shared_latent_forces_ablation_coupling r v hc hr hv hCoh).1 P hPr).1
+  · intro M d hd hMd v hv
+    exact welch_crowded_ablation_coupling hd hMd v hv
+  · intro K hK z s_pre s_dist τ hPre hDist hτ
+    exact (rope_prefix_crowding_blindness_wall hK z hPre hDist hτ).1
+  · intro K z s_pre s_post C_dist hPre hPost hDistSum
+    exact (post_decision_slot_dominates_prefix K z hPre hPost hDistSum).2
+  · intro n S hCard
+    exact cot_externalization_breaks_depth_wall.1 S hCard
+  · intro Q Σ step q₀ T target
+    exact (cot_externalization_breaks_depth_wall.2.2 step q₀ T target).2.1
+  · exact cot_unfaithful_scratchpad_fiberSplit_wall.1.1
+  · intro r N hrN L
+    exact (ssm_finite_state_recall_fiberSplit_wall.1 hrN L).2.1
+  · exact kv_attention_dilution_wall.2.1
+  · intro W r hW hrW L
+    have hH := hybrid_window_plus_ssm_strictly_dominates hW hrW L
+    exact ⟨hH.1, hH.2.1, hH.2.2.2.2.1⟩
+  · exact ⟨corridor_rope_mechanics_not_entails_orientation.2.1,
+      cot_memory_mechanics_not_entails_orientation.2.1⟩
 
 end NeuralCognitiveDynamics
