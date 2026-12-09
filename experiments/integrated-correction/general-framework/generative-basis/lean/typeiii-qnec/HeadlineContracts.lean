@@ -469,3 +469,65 @@ example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval)
     ParamIndep (fun (cfg : TypeIIIQNECConfig) (_ : Eval) => TypeIIIQNECLaw cfg) ∧
     ¬ ∀ cfg e, TypeIIIQNECLaw cfg → target e :=
   @TypeIIIQNEC.typeIII_qnec_cannot_entail_target
+
+/-! TypeIIIQNEC.B04KMSStripAndNonAbelianQNEC -/
+
+example : ∀ (K : KMSModularGeneratorData)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (M : VonNeumannAlgebra H), HasTwoSelfOrthogonalIsometries M →
+    let f : ℝ → ℝ := fun x => arakiRelEnt (K.seqAt x) K.ωSeq
+    (∀ x : ℝ, 0 ≤ f x) ∧
+    (∀ x : ℝ, K.f' x ≤ 0) ∧
+    (∀ x : ℝ, 0 ≤ K.f'' x) ∧
+    ConvexOn ℝ Set.univ f ∧
+    IsEmpty (FaithfulFiniteTrace M) ∧
+    (letI : CStarAlgebra M.toStarSubalgebra := vonNeumannCStarAlgebra M
+    ∀ (T : UnitalPositiveMap M.toStarSubalgebra M.toStarSubalgebra)
+        (ρ σ : CStarHermSpan M.toStarSubalgebra),
+      (cstarBaseNormSpace M.toStarSubalgebra).baseDist
+          (T.pullbackUnitMap.map ρ) (T.pullbackUnitMap.map σ) ≤
+        (cstarBaseNormSpace M.toStarSubalgebra).baseDist ρ σ) :=
+  @TypeIIIQNEC.b04_qnec_from_kms_modular
+
+example : ∀ (K : KMSModularGeneratorData) {a b E₀ : ℝ}, a < b →
+    (∀ x ∈ Set.Icc a b, E₀ ≤ 2 * Real.pi * K.T_kk x) →
+    E₀ * (b - a) ≤ K.f' b - K.f' a ∧
+    (0 < E₀ → 0 < K.f' b - K.f' a) :=
+  @TypeIIIQNEC.kmsModular_local_window_sum_rule
+
+example : ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (M : VonNeumannAlgebra H), HasTwoSelfOrthogonalIsometries M →
+    (∀ x : ℝ, 0 < expNullCutModularWitness.f'' x ∧ 0 < expNullCutModularWitness.T_kk x) ∧
+    (∀ x : ℝ, expNullCutModularWitness.f' x ≤ 0) ∧
+    ConvexOn ℝ Set.univ (fun x => arakiRelEnt (expNullCutModularWitness.seqAt x)
+      expNullCutModularWitness.ωSeq) :=
+  @TypeIIIQNEC.expNullCut_second_deriv_pos
+
+example : ∀ {R : Type} [Fintype R] [DecidableEq R] (E : NonAbelianEdgeModeData R),
+    vonNeumannEntropy (extendedEdgeDensity E) =
+      centerShannonEntropy E.p + nonAbelianEdgeEntropy E.p E.d + distillableEdgeEntropy E :=
+  @TypeIIIQNEC.donnelly_wall_soni_trivedi_three_term_entropy
+
+example : ∀ {R : Type} [Fintype R] [DecidableEq R] (E : NonAbelianEdgeModeData R),
+    0 < nonAbelianEdgeEntropy E.p E.d ↔ ∃ r : R, 0 < E.p r ∧ 2 ≤ E.d r :=
+  @TypeIIIQNEC.nonabelian_edge_entropy_pos_iff
+
+example : FiberSplit
+    (fun E : NonAbelianEdgeModeData (Fin 2) => (E.p, distillableEdgeEntropy E))
+    (fun E : NonAbelianEdgeModeData (Fin 2) => 0 < nonAbelianEdgeEntropy E.p E.d) :=
+  @TypeIIIQNEC.center_choice_fiber_split_distillable_invariant
+
+example : ∀ (J : ℕ) (cert : (ℕ → ℝ × ℕ) → Prop),
+    Closed (fun s₁ s₂ => edgeCutoffPrefix J s₁ = edgeCutoffPrefix J s₂) cert →
+    ¬ ((∀ s, HasHighSpinNonAbelianEdgeMode s → cert s) ∧
+       (∀ s, cert s → HasHighSpinNonAbelianEdgeMode s)) :=
+  @TypeIIIQNEC.edge_mode_cutoff_prefix_cannot_certify
+
+example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval), ¬ target v₀ →
+    ParamIndep (fun (K : KMSModularGeneratorData) (_ : Eval) =>
+      ∃ r : Fin 2, 0 < nonAbelianCenterEdgeWitness.p r ∧
+        2 ≤ nonAbelianCenterEdgeWitness.d r ∧ 0 < K.f'' 0) ∧
+    ¬ ∀ (K : KMSModularGeneratorData) (e : Eval),
+      (∃ r : Fin 2, 0 < nonAbelianCenterEdgeWitness.p r ∧
+        2 ≤ nonAbelianCenterEdgeWitness.d r ∧ 0 < K.f'' 0) → target e :=
+  @TypeIIIQNEC.b04_kms_nonabelian_not_entails_normative

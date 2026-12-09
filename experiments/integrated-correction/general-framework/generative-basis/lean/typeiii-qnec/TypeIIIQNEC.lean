@@ -2,6 +2,7 @@ import TypeIIIQNEC.HalfSidedModularInclusion
 import TypeIIIQNEC.ConnesCocycleAndKMSStrip
 import TypeIIIQNEC.ArakiQNECAndCLPWBridge
 import TypeIIIQNEC.RaychaudhuriCLPWBackreaction
+import TypeIIIQNEC.B04KMSStripAndNonAbelianQNEC
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base

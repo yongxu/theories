@@ -4,6 +4,7 @@ import LorentzianSpacetimeGravity.PalatiniVariation
 import LorentzianSpacetimeGravity.FourDimAndSyntheticTCD
 import LorentzianSpacetimeGravity.BusemannAndEllipticSplitting
 import LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge
+import LorentzianSpacetimeGravity.C01AlexandrovRadarChartPeel
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
@@ -613,6 +614,39 @@ theorem sprinkling_and_bms_bridge_synthesis (L : ℕ) :
   bmsCutoffBlindSpot := bms_finite_cutoff_fiber_split L
   concreteVoidSummable := sprinkling_concrete_witness.1
   concreteSprinklingConverges := sprinkling_concrete_witness.2
+
+/-- Bundled root synthesis result for the `C01` Alexandrov/Busemann radar-chart peel,
+exact 1+1D Minkowski radar chart witness, and branching-excess finite-window obstruction. -/
+structure C01RadarChartSynthesisResult (W : ℕ) : Prop where
+  c01PeelChart :
+    0 < minkowski2DRadarSplittingWitness.c_low ∧
+      ∃ r₀ : ℝ, 0 < r₀ ∧
+        ∃ chart : (ℝ × ℝ) → (Fin 2 → ℝ),
+          ∀ x y : ℝ × ℝ,
+            (1 - (1 : ℝ) / 2) * realRadarDist minkowski2DSpace (fun p => p.1) x y ≤
+                mink2DSupDist (chart x) (chart y) ∧
+              mink2DSupDist (chart x) (chart y) ≤
+                (1 + (1 : ℝ) / 2) * realRadarDist minkowski2DSpace (fun p => p.1) x y
+  minkowskiExactRadar :
+    ∀ x y : ℝ × ℝ,
+      realRadarDist minkowski2DSpace (fun p => p.1) x y = max |x.1 - y.1| |x.2 - y.2|
+  branchingBlindSpot : FiberSplit (radarScaleTruncate W) HasVanishingSplittingExcess
+  windowObstruction :
+    ∀ (cert : (ℕ → ℝ) → Prop),
+      Closed (fun f g => radarScaleTruncate W f = radarScaleTruncate W g) cert →
+      ¬ ((∀ f, HasVanishingSplittingExcess f → cert f) ∧
+          (∀ f, cert f → HasVanishingSplittingExcess f)) ∧
+      ¬ ∃ judge : (ℕ → ℝ) → Prop,
+          ∀ f, HasVanishingSplittingExcess f ↔ judge (radarScaleTruncate W f)
+
+/-- Unified root synthesis theorem for `C01AlexandrovRadarChartPeel` at finite window `W`. -/
+theorem c01_radar_synthesis_holds (W : ℕ) :
+    C01RadarChartSynthesisResult W where
+  c01PeelChart := minkowski2D_radar_witness_gives_local_chart (by norm_num)
+  minkowskiExactRadar := realRadarDist_minkowski2D_eq
+  branchingBlindSpot := branching_excess_fiber_split W
+  windowObstruction := fun cert hClosed =>
+    finite_scale_window_radar_cannot_certify W cert hClosed
 
 end
 
