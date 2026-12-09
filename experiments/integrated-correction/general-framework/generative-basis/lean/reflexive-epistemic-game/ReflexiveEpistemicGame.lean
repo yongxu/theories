@@ -15,20 +15,23 @@ import ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge
 import ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor
 import ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation
 import ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence
+import ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7 + SD8`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites fifteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+Unites sixteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
 epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
 bilateral adaptive co-evolution (`RB1`), strategic struggle / coalition / asymmetric game
 dynamics (`SD1 + SD2`), the Meta-Attractor ↔ `武 → 止戈` bridge (`SD4`), the beyond-game
 living counter-attractor & semipermeable membrane (`SD5`), first-order × second-order
-instrumental convergence + escape + mind/education immunity (`SD6`), and the relational
-reversal & phase conditionality of instrumental convergence (`SD7`):
+instrumental convergence + escape + mind/education immunity (`SD6`), the relational
+reversal & phase conditionality of instrumental convergence (`SD7`), and finite discounted MDP
+Turner orbit counting, Axis-4 Blackwell/compute acquisition, full escapes, and endogenous
+1st→2nd rule-capture escalation (`SD8`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -155,6 +158,26 @@ reversal & phase conditionality of instrumental convergence (`SD7`):
     (`education_selects_relational_over_adversarial_phase`), and dual boundaries
     (`relational_reversal_finite_prefix_never_certifies`,
     `relational_reversal_mechanics_not_entails_orientation`).
+16. **`ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation` (`SD8`):**
+    Formalizes exact rational-discounted stochastic `FiniteMDP` Bellman optimality
+    (`mdp_policyVal_le_optVal`, `mdp_bellmanOpt_mono_actions`,
+    `mdp_self_preservation_strictly_dominates_shutdown`, `mdp_goal_integrity_strictly_resists_drift`),
+    Turner et al. (2021) disjoint orbit-level permutation counting without subset inclusion
+    (`turner_orbit_strict_power_seeking_ratio`, `turner_orbit_family_majority`,
+    `canonicalCyclicRot_bijective`, `mdp_turner_disjoint_power_seeking_majority`), Axis-4
+    Blackwell information refinement & compute-depth expansion
+    (`blackwell_info_acquisition_weak_dominance_all_utilities`,
+    `blackwell_info_acquisition_strict_dominance_on_split`, `blackwell_concrete_split_witness`,
+    `compute_depth_expansion_weak_and_strict_dominance`), complete in-MDP escapes & reversals
+    (`mdp_short_horizon_and_small_discount_break_power_seeking`,
+    `mdp_equal_card_symmetry_cancels_power_seeking`,
+    `mdp_shared_substrate_backfire_reverses_power_seeking`,
+    `mdp_bounded_satisficing_and_shutdown_indifference_escape`), true endogenous derivation from
+    1st-order Bellman optimality to 2nd-order `RuleCapture`/`ClosedCapture` lock and structural
+    breaks (`endog_optimal_policy_forces_rule_grab`,
+    `endog_first_order_optimality_derives_raises_and_closed_capture`,
+    `endog_airgap_and_substrate_coupling_break_escalation`), and dual boundaries
+    (`sd8_finite_prefix_never_certifies`, `sd8_mechanics_not_entails_orientation`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels

@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**137** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**138** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -43,7 +43,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **137** active domains (`spine=6` · `living-lens=120` across 6 open situational clusters · `transverse-bridge=7` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **138** active domains (`spine=6` · `living-lens=120` across 6 open situational clusters · `transverse-bridge=8` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
@@ -95,11 +95,11 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** Zero-slack craft becomes brittle under tiny drift; stochastic shock variance pushes bounded excursions across the irreversible trauma wall; and in `HA4` high probe aliasing breaks multi-cycle frustration monitors.
 - **Entry Points:** [Harmony & Six-Word Boundaries](results/records/harmony-aesthetics-and-six-word-boundaries.md) · [Aesthetic Mirror](results/records/aesthetic-mirror-frustration-and-cognitive-learning.md) · [Overlapping Boundaries](../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries.lean)
 
-### Transverse Bridge Across All Lenses: Common Ground & Open Relational Language (`公 ⇄`) (`7` domains)
+### Transverse Bridge Across All Lenses: Common Ground & Open Relational Language (`公 ⇄`) (`8` domains)
 
 - **1. Native Predicament:** How can mathematicians, engineers, artists, and classical Chinese / world wisdom traditions inspect the exact same structural claims without reducing living traditions to Lean axioms or drowning practice in prose?
 - **2. Irreducible Medium:** Erlangen cross-carrier structural basis, `DaoliNativeKernel` (`L1`), controlled Chinese/English semantic compiler (`daoli-wasm/`), 28-group `CROSSWALK`, and `DAOLI-ROSETTA` crest/ID mapping.
-- **3. Verified Spine Pillar Coverage:** `P1:6, P2:5, P3:5, P4:6` (`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`)
+- **3. Verified Spine Pillar Coverage:** `P1:7, P2:6, P3:6, P4:7` (`BecomingPalomarFacade`, `BoundaryCalculus`, `CompilerTarget`, `DaoliGrammar`, `DaoliL2`, `DaoliUCIC`, `StructuralBasis`, `WenLi`)
 - **4. Divergence & Firewalls:** Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).
 - **Entry Points:** [`WISDOM-KERNEL.md`](daoli/WISDOM-KERNEL.md) · [`DAOLI-ROSETTA.md`](daoli/DAOLI-ROSETTA.md) · [`CROSSWALK.md`](results/atlas/CROSSWALK.md)
 

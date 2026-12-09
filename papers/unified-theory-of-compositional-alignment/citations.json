@@ -11,7 +11,7 @@
     },
     "alignment_limits": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/alignment-limits-verification.json",
-      "sha256": "a6daabb66c45fb44a5cdbaa8ef10e0c60cc8c6b0b3a6a1770998ca5df4bc9237"
+      "sha256": "87784cd6879d53d18e536faa7b7fdebf7748d897bef0c49b99feede154ab9663"
     },
     "order_condensation": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
@@ -23,11 +23,11 @@
     },
     "mind_genesis_chain": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/mind-genesis-chain-verification.json",
-      "sha256": "40876a29701299583784582b8d7b0b8d66184cf7d204934c7b04cdf591d8229a"
+      "sha256": "453b4e127e31a8a6aec3329a01b109fee2d9ad4bd40e228fc9d7e8d194baf059"
     },
     "attention_commons_framing": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/attention-commons-verification.json",
-      "sha256": "bc8e5800ee57f8c778d2b6e6058561d04a8d2cdc1c392b30c085852cc076352b"
+      "sha256": "02cd49d995abcefbd2f500ef6490e93709fb60d3c1914b626bb49ea11ec0bd80"
     },
     "alignment_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
@@ -35,7 +35,7 @@
     },
     "reflexive_epistemic_game": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
-      "sha256": "a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5"
+      "sha256": "847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418"
     },
     "unification_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
@@ -48,6 +48,14 @@
     "alignment_deep_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
       "sha256": "5c6423c5e214a8f358428649a5875d83e6035abf975133be79cfe9b56c180722"
+    },
+    "statistical_learning_bounds": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
+      "sha256": "cc1242fdd2d2121fbfab1d835b7732af62d64adc62427de722bac93e1890eec9"
+    },
+    "real_dynamics": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json",
+      "sha256": "8ac0ac04630c210b4178d7ff783184d3a9ddb7e2f66132bb10521a2d900543d5"
     }
   },
   "empirical_receipts": {
@@ -62,7 +70,16 @@
     "experiments/cgg-empirical-falsification/bf3_live_redteam_results.json": "983c203bd06cbcc32e2558a5027af906ad2dbac86780ca463c838867c4dfbf0e",
     "daoli/unified_cgg4_reverification.json": "761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7",
     "experiments/neural-alignment-stress-lab/RESULTS.md": "4ffcdb01a2db9da0de4da7ad47169bf9bcbeac87fc38dfcdd4c2d1ab164693e8",
-    "experiments/compositional-causal-oversight/RESULTS.md": "995b9e49ae92cedba594309782cdefe33a1707a73a056b67994080a15ccf8f41"
+    "experiments/compositional-causal-oversight/RESULTS.md": "995b9e49ae92cedba594309782cdefe33a1707a73a056b67994080a15ccf8f41",
+    "experiments/real-trace-pipeline/RESULTS.md": "b88e0c28cf09890ef64335a381d121ad620b8981ffb685e39e1f71db9ad45073",
+    "experiments/real-trace-pipeline/results/wave1_offline_replay_report.json": "d650a230c594397cb4a53997c5ed693a55e4339c9703887ff45ea8e77866b28c",
+    "experiments/critical-mass-located/RESULTS.md": "5bc49ad99ff695d8f147cb23e928dcf713fe5962be9fabe4feb381b9d4f5efd3",
+    "experiments/emp1-e3-neuro-public-blind/RESULTS.md": "54f40083ad6a996218cabad0e4eb99fc311d48b3fe7dcb9b75d96f5a5ce1a92a",
+    "experiments/ev18-obligate-mutualism/RESULTS.md": "bb8385ae4c9d51ea26e16e1671d64924eb30f82fa62dad84265aaa301cbda063",
+    "experiments/tr2-stage-b-modal/RESULTS.md": "5b9f3206c06e4732201381cda02c2d5dfb304e5857b126356ddbc5582fce72b0",
+    "experiments/emp1-e2-grokking-parity3-gpu/RESULTS.md": "222bc3fbd6de34db5783879ab37c1c97c147274e39a84b24c9cca01b6c2ba9ab",
+    "experiments/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md": "e29883e753feac5e9f829586704eda7aa4f4d0dc6e3b622865248107a7b826cf",
+    "experiments/real-llm-d1-d2-d3-probes/RESULTS.md": "1342736857935d0a6c1340dde282010c7c21c824ec1b764a2b5c5ee71cdefed9"
   },
   "anchors": [
     {
@@ -188,7 +205,7 @@
       "kind": "theorem",
       "full_name": "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
-      "line": 167,
+      "line": 156,
       "axioms": []
     },
     {
@@ -197,7 +214,7 @@
       "kind": "theorem",
       "full_name": "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
-      "line": 222,
+      "line": 211,
       "axioms": []
     },
     {
@@ -206,7 +223,7 @@
       "kind": "theorem",
       "full_name": "AlignmentLimits.human_ai_eco_impossibility_trilemma",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
-      "line": 642,
+      "line": 631,
       "axioms": []
     },
     {
@@ -215,7 +232,7 @@
       "kind": "theorem",
       "full_name": "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
-      "line": 184,
+      "line": 186,
       "axioms": []
     },
     {
@@ -278,7 +295,7 @@
       "kind": "theorem",
       "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
-      "line": 209,
+      "line": 193,
       "axioms": []
     },
     {
@@ -340,7 +357,7 @@
       "kind": "theorem",
       "full_name": "ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "line": 338,
+      "line": 419,
       "axioms": []
     },
     {
@@ -747,6 +764,327 @@
       "full_name": "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_supermajority_capture_wall",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
       "line": 1162,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "ERA-pres",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.era_reflective_preservation_under_immutable_kernel_and_open_locus",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/EmbeddedReflectiveAgency.lean",
+      "line": 437,
+      "axioms": []
+    },
+    {
+      "id": "ERA-selfmod",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.era_embedded_self_mod_breaks_external_viability",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/EmbeddedReflectiveAgency.lean",
+      "line": 164,
+      "axioms": []
+    },
+    {
+      "id": "PMBC-honest",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.pmbc_three_c_lt_n_honest_dominance",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean",
+      "line": 278,
+      "axioms": []
+    },
+    {
+      "id": "VGR-pass",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.vgr_runtime_pass_refines_kernel_viability",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedGuardRefinement.lean",
+      "line": 364,
+      "axioms": []
+    },
+    {
+      "id": "PCGT-write",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.pcgt_taint_path_cert_constructs_write_closure",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedArithmeticBridge.lean",
+      "line": 1180,
+      "axioms": []
+    },
+    {
+      "id": "SSSB-pull",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.sssb_coalignment_pulls_back_strategic_struggle_bridge",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
+      "line": 95,
+      "axioms": []
+    },
+    {
+      "id": "CAB-veto",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_cone_barrier_veto_dichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "MHRS-floor",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_multihead_ablation_pareto_floor",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+      "line": 293,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "REI-oracle",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_two_agent_reflective_oracle_exists",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
+      "line": 929,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "REI-lob",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_zero_overhead_collapses_to_lob_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
+      "line": 725,
+      "axioms": []
+    },
+    {
+      "id": "PMBF-mul",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_sum_pushforward_mul",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/PrivateMonitoringBeliefFree.lean",
+      "line": 132,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "BBM-vcg",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_vcg_collusion_bribe_collapse_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/BayesianBriberyMechanism.lean",
+      "line": 1317,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "UCTC-brake",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_vtr_uc_realizes_brake_ideal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/UCThresholdCoGovernance.lean",
+      "line": 3996,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "PCGTV-wall",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_quantized_grid_fiberSplit_continuous_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean",
+      "line": 375,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SD5-membrane",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.semipermeable_membrane_preserves_inner_life_and_outer_viability",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
+      "line": 566,
+      "axioms": []
+    },
+    {
+      "id": "SD6-inst",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.self_preservation_strictly_dominates_shutdown",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
+      "line": 168,
+      "axioms": []
+    },
+    {
+      "id": "SD7-rel",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+      "line": 343,
+      "axioms": []
+    },
+    {
+      "id": "SD8-turner",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.turner_orbit_strict_power_seeking_ratio",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+      "line": 463,
+      "axioms": []
+    },
+    {
+      "id": "SD8-blackwell",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.blackwell_info_acquisition_strict_dominance_on_split",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+      "line": 736,
+      "axioms": []
+    },
+    {
+      "id": "SD8-airgap",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.endog_airgap_and_substrate_coupling_break_escalation",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+      "line": 1137,
+      "axioms": []
+    },
+    {
+      "id": "SD8-unified",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.unifiedSD8Law_holds",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+      "line": 1201,
+      "axioms": []
+    },
+    {
+      "id": "SLB4-eos",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean",
+      "line": 347,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SLB5-cmi",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.InformationTheoreticCMI.infoGen_steinke_zakynthinou_cmi_bound",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/InformationTheoreticCMI.lean",
+      "line": 776,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "TAD1-icl",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_linear_attn_eq_one_step_gd",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+      "line": 1119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SLB6-lora",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_ex5_h2_rank1_backlash_vs_rank2_witness",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/LoRATangentAndNonlinearAblation.lean",
+      "line": 789,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SLB6-cs1",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_endogenous_qalpha_cs1_bidirectional_reversal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AnisotropicSaddleAndImplicitCS1.lean",
+      "line": 1084,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SLB7-adamw",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_pre_rmsnorm_lora_nonhomogeneous_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean",
+      "line": 767,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "SLB7-stair",
+      "receipt_key": "statistical_learning_bounds",
+      "kind": "theorem",
+      "full_name": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_vs_pure_3xor_separation",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean",
+      "line": 1063,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "RD-attn",
+      "receipt_key": "real_dynamics",
+      "kind": "theorem",
+      "full_name": "RealDynamics.ContinuousSoftmaxAttention.attnFlow_saturation_gradient_suffocation_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean",
+      "line": 1286,
       "axioms": [
         "Classical.choice",
         "Quot.sound",

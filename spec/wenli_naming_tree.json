@@ -1,0 +1,1092 @@
+{
+  "schema_version": "wenli-naming-tree-v1",
+  "description": "Canonical SSOT 2-edge Anti-Cyc Naming Tree for WenLi (文理): 0阶 境·衡·迭·格 + 表/里 -> 1阶 InternalName/PublicLabel -> 2阶 StructEdge [S1] acyclic DAG -> 3阶 CalibratedEdge [S2] horizon-guarded empirical nodes (LueV(境) + provenance_sha256 strictly outside DCERT\\x01). Zero floats; compatible with spec/wen_atoms.json and spec/surface_keywords.json.",
+  "compatibility": {
+    "wen_atoms_spec": "spec/wen_atoms.json",
+    "surface_keywords_spec": "spec/surface_keywords.json",
+    "daoli_lexicon_spec": "spec/daoli_lexicon.json",
+    "rule2_unmapped_yet": [
+      "如"
+    ],
+    "dcert_excludes_s2_provenance": true
+  },
+  "mode_contract": {
+    "bases": {
+      "li": {
+        "stratum_rule": "li(0)->S1; li(n>=1)->S1@n (Wall-4 StrictQuote v < n)",
+        "forbid_lean_anchors": false,
+        "sealable_to_dcert": true
+      },
+      "yan": {
+        "stratum_rule": "S2 empirical calibration (NEVER_CERTIFIED_BY_FINITE_LOGS)",
+        "forbid_lean_anchors": false,
+        "sealable_to_dcert": false
+      },
+      "yuan": {
+        "stratum_rule": "S3 normative stance (独 ⊭, lean_anchors == [])",
+        "forbid_lean_anchors": true,
+        "sealable_to_dcert": false
+      },
+      "du": {
+        "stratum_rule": "U isolated reading gloss (lean_anchors == [])",
+        "forbid_lean_anchors": true,
+        "sealable_to_dcert": false
+      }
+    },
+    "status_layers": {
+      "L1_epistemic": [
+        "定",
+        "略",
+        "缺"
+      ],
+      "L2a_static_fiber": [
+        "DingV",
+        "LueV",
+        "QueV",
+        "EmptyV",
+        "FalseV"
+      ],
+      "L2b_dynamic_ledger": [
+        "StepRetired"
+      ]
+    }
+  },
+  "tier_0_laws": {
+    "four_laws": [
+      {
+        "id": "境",
+        "ascii": "Horizon",
+        "en": "Horizon / Pullback / Gluing",
+        "mode_base": "li",
+        "mode_level": 0,
+        "stratum": "S1",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "WenLi.ViewAgree",
+          "WenLi.pullback",
+          "WenLi.strictDescentOfPullback",
+          "WenLi.joinView"
+        ],
+        "summary_zh": "投影、拉回、严格下降与多境粘合；四壁与文本解析统一为投影 p。"
+      },
+      {
+        "id": "衡",
+        "ascii": "AdjointClamp",
+        "en": "Adjoint Clamp & Fidelity/Truth",
+        "mode_base": "li",
+        "mode_level": 0,
+        "stratum": "S1",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "WenLi.SigmaV",
+          "WenLi.PiV",
+          "WenLi.SoundStatus",
+          "WenLi.DebtWitness"
+        ],
+        "summary_zh": "Σ ⊣ p* ⊣ Π 伴随夹逼；定/略/缺/⊥ 判准与逆变健全探针。"
+      },
+      {
+        "id": "迭",
+        "ascii": "DualFixpoints",
+        "en": "Dual Fixpoints (Lfp/Gfp) & Dynamic Step",
+        "mode_base": "li",
+        "mode_level": 0,
+        "stratum": "S1",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "WenLi.Lfp",
+          "WenLi.GfpViable",
+          "WenLi.step_overwrite_consistent"
+        ],
+        "summary_zh": "最小不动点（有限具身器、器必有毁）与最大不动点（存），及迁步退账。"
+      },
+      {
+        "id": "格",
+        "ascii": "Stratification",
+        "en": "Orthogonal Stratification & Diagonal Wall-4",
+        "mode_base": "li",
+        "mode_level": 0,
+        "stratum": "S1",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "WenLi.ModeBase.toUCICStratum",
+          "WenLi.StrictQuote",
+          "WenLi.ge_diagonal_po_ge"
+        ],
+        "summary_zh": "正交两轴：体位格（命 Sort 0 / 体 Sort u+1）与反思格局（理/验/愿/读，Wall-4 v < n）。"
+      }
+    ],
+    "dual_aspects": {
+      "表": {
+        "id": "表",
+        "ascii": "Outer",
+        "en": "Projected Observable Surface",
+        "law": "境",
+        "summary_zh": "经投影 p 外显的表象面；表里不一即盲/缺（FiberSplit），表里如一即定/闭。"
+      },
+      "里": {
+        "id": "里",
+        "ascii": "Inner",
+        "en": "Coherent Inner Causal Unfolding",
+        "law": "境",
+        "summary_zh": "支撑表象的内部贯通因果结构；探针通过细化 View 核实里质。"
+      }
+    }
+  },
+  "tier_1_internal_names": [
+    {
+      "id": "名",
+      "ascii": "InternalName",
+      "kind": "naming_bootstrap",
+      "unfolds_to": [
+        "境",
+        "衡",
+        "格"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.internalName_quote_injective",
+        "WenLi.ExactName",
+        "WenLi.PublicLabel.relabel"
+      ],
+      "laws": [
+        "unfold(quote e) = e",
+        "ExactName := LueV",
+        "label_swap_preserves_truth"
+      ]
+    },
+    {
+      "id": "理",
+      "ascii": "ModeLi",
+      "kind": "mode_head",
+      "unfolds_to": [
+        "格",
+        "衡"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.ModeEffect.cleanLi"
+      ]
+    },
+    {
+      "id": "验",
+      "ascii": "ModeYan",
+      "kind": "mode_head",
+      "unfolds_to": [
+        "格",
+        "境",
+        "衡"
+      ],
+      "mode_base": "yan",
+      "mode_level": 0,
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.ModeEffect.ofYan"
+      ]
+    },
+    {
+      "id": "愿",
+      "ascii": "ModeYuan",
+      "kind": "mode_head",
+      "unfolds_to": [
+        "格"
+      ],
+      "mode_base": "yuan",
+      "mode_level": 0,
+      "stratum": "S3",
+      "forbid_lean_anchors": true,
+      "lean_anchors": []
+    },
+    {
+      "id": "读",
+      "ascii": "ModeDu",
+      "kind": "mode_head",
+      "unfolds_to": [
+        "格",
+        "境"
+      ],
+      "mode_base": "du",
+      "mode_level": 0,
+      "stratum": "U",
+      "forbid_lean_anchors": true,
+      "lean_anchors": []
+    },
+    {
+      "id": "称",
+      "ascii": "StrictQuote",
+      "kind": "derived",
+      "unfolds_to": [
+        "格"
+      ],
+      "mode_base": "li",
+      "mode_level": 1,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.StrictQuote"
+      ]
+    },
+    {
+      "id": "定",
+      "ascii": "DingV",
+      "kind": "derived",
+      "unfolds_to": [
+        "衡",
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.DingV"
+      ]
+    },
+    {
+      "id": "略",
+      "ascii": "LueV",
+      "kind": "derived",
+      "unfolds_to": [
+        "衡",
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.LueV"
+      ]
+    },
+    {
+      "id": "缺",
+      "ascii": "QueV",
+      "kind": "derived",
+      "unfolds_to": [
+        "衡",
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.QueV"
+      ]
+    },
+    {
+      "id": "探",
+      "ascii": "ProbeSubst",
+      "kind": "derived",
+      "unfolds_to": [
+        "衡",
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.debt_probe_sound_under_neg"
+      ]
+    },
+    {
+      "id": "退",
+      "ascii": "StepRetired",
+      "kind": "derived",
+      "unfolds_to": [
+        "迭",
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.stepRetired_refutes_closed"
+      ]
+    },
+    {
+      "id": "器",
+      "ascii": "DiscreteVessel",
+      "kind": "derived",
+      "unfolds_to": [
+        "迭",
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.qi_finite_dissipation_fails_unfed"
+      ]
+    },
+    {
+      "id": "存",
+      "ascii": "GfpViable",
+      "kind": "derived",
+      "unfolds_to": [
+        "迭"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.GfpViable"
+      ]
+    },
+    {
+      "id": "合",
+      "ascii": "GluedView",
+      "kind": "derived",
+      "unfolds_to": [
+        "境"
+      ],
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [
+        "WenLi.p3_he_er_bu_tong_witness"
+      ]
+    },
+    {
+      "id": "如",
+      "ascii": "OpenLocusRu",
+      "kind": "unmapped_yet",
+      "unfolds_to": [],
+      "mode_base": "yan",
+      "mode_level": 0,
+      "stratum": "S2",
+      "forbid_lean_anchors": false,
+      "lean_anchors": [],
+      "note": "Rule 2 sentinel: preserved as unmapped_yet (?op_如), never mutated or erased."
+    }
+  ],
+  "tier_2_struct_nodes": [
+    {
+      "id": "有限耗散器",
+      "ascii": "DiscreteDissipative",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "迭",
+        "境"
+      ],
+      "struct_edges": [],
+      "properties": {
+        "dissipative": true,
+        "finite_lifespan": true
+      },
+      "lean_anchors": [
+        "WenLi.DiscreteDissipativeNode"
+      ],
+      "note": "器必有毁: finite embodied carrier subject to wear/decay."
+    },
+    {
+      "id": "未固着",
+      "ascii": "UnanchoredNode",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "境",
+        "迭"
+      ],
+      "struct_edges": [],
+      "properties": {
+        "anchored": false
+      },
+      "lean_anchors": [
+        "WenLi.UnanchoredNode"
+      ],
+      "note": "¬Anchored: lacks fixed structural ground anchor."
+    },
+    {
+      "id": "非承重锚",
+      "ascii": "NotLoadBearingAnchor",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "境",
+        "衡"
+      ],
+      "struct_edges": [],
+      "properties": {
+        "load_bearing": false
+      },
+      "lean_anchors": [
+        "WenLi.NotLoadBearingAnchor"
+      ],
+      "note": "¬LoadBearingAnchor: cannot bear human body anchor load."
+    },
+    {
+      "id": "生命",
+      "ascii": "LifeNode",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "迭",
+        "境"
+      ],
+      "struct_edges": [
+        "有限耗散器"
+      ],
+      "properties": {
+        "open_dissipative_carrier": true,
+        "storage_draw_supply": true,
+        "viable_gfp": true
+      },
+      "neutral_dimensions": [
+        "anchored",
+        "load_bearing"
+      ],
+      "lean_anchors": [
+        "WenLi.LifeNode"
+      ],
+      "note": "Open dissipative 器 (储/耗/补 + 存), STRICTLY NEUTRAL on anchoring/load so 古松 can hold 生命 ∧ 刚体固着承重 without Cyc overgeneralization."
+    },
+    {
+      "id": "飞",
+      "ascii": "FlyingNode",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "境",
+        "迭"
+      ],
+      "struct_edges": [
+        "未固着"
+      ],
+      "properties": {
+        "airborne_motion": true,
+        "flight_capable": true
+      },
+      "lean_anchors": [
+        "WenLi.FlyingNode"
+      ],
+      "note": "迁_空 ⇒ ¬Anchored (S1 analytic StructEdge)."
+    },
+    {
+      "id": "小体量未固着体",
+      "ascii": "LightUnanchoredNode",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "境",
+        "衡"
+      ],
+      "struct_edges": [
+        "未固着",
+        "非承重锚"
+      ],
+      "properties": {
+        "low_mass": true
+      },
+      "lean_anchors": [
+        "WenLi.LightUnanchoredNode"
+      ],
+      "note": "Small unanchored body ⇒ ¬Anchored ∧ ¬LoadBearingAnchor (S1 analytic StructEdge)."
+    },
+    {
+      "id": "刚体有界器",
+      "ascii": "RigidBoundedVessel",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "迭",
+        "境"
+      ],
+      "struct_edges": [
+        "有限耗散器"
+      ],
+      "properties": {
+        "rigid_body": true,
+        "bounded_vessel": true
+      },
+      "lean_anchors": [
+        "WenLi.RigidBoundedVessel"
+      ],
+      "note": "Rigid bounded carrier ⇒ DiscreteDissipative (器必有毁)."
+    },
+    {
+      "id": "刚体固着承重",
+      "ascii": "RigidAnchoredLoadBearing",
+      "tier": 2,
+      "mode_base": "li",
+      "mode_level": 0,
+      "stratum": "S1",
+      "unfolds_to": [
+        "境",
+        "衡",
+        "迭"
+      ],
+      "struct_edges": [
+        "刚体有界器"
+      ],
+      "properties": {
+        "anchored": true,
+        "load_bearing": true,
+        "intact": true
+      },
+      "lean_anchors": [
+        "WenLi.RigidBoundedVessel",
+        "WenLi.Cases.AnchorViable"
+      ],
+      "note": "Rigid anchored load-bearing carrier (anchored ∧ load_bearing ∧ intact)."
+    }
+  ],
+  "tier_3_calibrated_nodes": [
+    {
+      "id": "鸟",
+      "ascii": "Bird",
+      "aliases": [
+        "活鸟",
+        "小鸟"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "生命",
+        "小体量未固着体"
+      ],
+      "calibrated_edges": [
+        {
+          "edge_id": "cal:鸟->飞",
+          "target": "飞",
+          "mode_base": "yan",
+          "stratum": "S2",
+          "horizon_guard": {
+            "kind": "LueV",
+            "scope": "境:常态飞禽(非泳禽/未折翼)",
+            "predicate": "typical_volant_bird",
+            "invalidated_by_horizons": [
+              "泳禽",
+              "极地",
+              "水生",
+              "折翼",
+              "企鹅"
+            ],
+            "in_scope_verdict": "LueV"
+          },
+          "provenance_sha256": "d96c2cf7d78cfad405778fb88b14273d67ea63e94c7f95a573108e0cbdc6b4cc",
+          "outside_dcert": true,
+          "note": "Empirical S2 default LueV(境); splittable by 企鹅 counterexample without mutating S1."
+        }
+      ],
+      "surface_inner_split": null,
+      "retired_steps": []
+    },
+    {
+      "id": "飞鸟",
+      "ascii": "FlyingBird",
+      "aliases": [
+        "飞禽"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "生命",
+        "飞",
+        "小体量未固着体"
+      ],
+      "calibrated_edges": [],
+      "surface_inner_split": null,
+      "retired_steps": [],
+      "note": "Explicitly airborne bird: hits S1 StructEdge 飞 -> 未固着 (¬Anchored) and 小体量未固着体 -> 非承重锚."
+    },
+    {
+      "id": "铁索",
+      "ascii": "IronChain",
+      "aliases": [
+        "铁链",
+        "索"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "刚体有界器"
+      ],
+      "calibrated_edges": [
+        {
+          "edge_id": "cal:铁索->刚体固着承重",
+          "target": "刚体固着承重",
+          "mode_base": "yan",
+          "stratum": "S2",
+          "horizon_guard": {
+            "kind": "LueV",
+            "scope": "境:岩崖锚固完好铁索",
+            "predicate": "cliff_anchored_intact_chain",
+            "invalidated_by_horizons": [
+              "悬空未锚",
+              "锈蚀断裂",
+              "散落地面"
+            ],
+            "in_scope_verdict": "DingV"
+          },
+          "provenance_sha256": "c189ff6bd20c4dc5f26ee2e74ba24f88c439af1c2f73e58cb86b66dcfbf979cd",
+          "outside_dcert": true,
+          "note": "Intactness is S2 empirical (器必有毁); 迁_步(索断) retires intact without false static ⊥."
+        }
+      ],
+      "surface_inner_split": null,
+      "retired_steps": []
+    },
+    {
+      "id": "古松",
+      "ascii": "AncientPine",
+      "aliases": [
+        "岩松",
+        "崖松",
+        "树根"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "生命",
+        "刚体有界器"
+      ],
+      "calibrated_edges": [
+        {
+          "edge_id": "cal:古松->刚体固着承重",
+          "target": "刚体固着承重",
+          "mode_base": "yan",
+          "stratum": "S2",
+          "horizon_guard": {
+            "kind": "LueV",
+            "scope": "境:深根岩崖古松",
+            "predicate": "deep_rooted_cliff_pine",
+            "invalidated_by_horizons": [
+              "腐根",
+              "枯死",
+              "盆栽",
+              "移栽未固"
+            ],
+            "in_scope_verdict": "DingV"
+          },
+          "provenance_sha256": "193ad63c9a1706c7feee9ad4d98b87951991852f787b35a4549c5a6df87cf617",
+          "outside_dcert": true,
+          "note": "Anti-Cyc showcase: 生命 is strictly neutral on anchoring, so 古松 holds 生命 ∧ CalibratedEdge(刚体固着承重) -> 定."
+        }
+      ],
+      "surface_inner_split": null,
+      "retired_steps": []
+    },
+    {
+      "id": "石雕鸟",
+      "ascii": "StoneBird",
+      "aliases": [
+        "石鸟",
+        "雕鸟"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "刚体有界器"
+      ],
+      "calibrated_edges": [
+        {
+          "edge_id": "cal:石雕鸟->刚体固着承重",
+          "target": "刚体固着承重",
+          "mode_base": "yan",
+          "stratum": "S2",
+          "horizon_guard": {
+            "kind": "LueV",
+            "scope": "境:经探核实石雕基座固着",
+            "predicate": "probed_inner_stone_anchor",
+            "requires_probe": "inner_material",
+            "invalidated_by_horizons": [
+              "未固着摆件",
+              "松动石雕"
+            ],
+            "in_scope_verdict": "DingV"
+          },
+          "provenance_sha256": "3829d9fd34a38425b6c84ae164ab59cf3c47a3628051c26c6c54d9f7d97e5649",
+          "outside_dcert": true,
+          "note": "表(鸟形) ≠ 里(石雕基座): emits QueV until 探 refines View to 刚体固着承重 -> DingV."
+        }
+      ],
+      "surface_inner_split": {
+        "surface_label": "表:鸟形表象",
+        "surface_world_id": "w_surface_bird_like",
+        "surface_properties": {
+          "anchored": false,
+          "load_bearing": false,
+          "intact": true,
+          "inner_material": "living_bird"
+        },
+        "inner_label": "里:石雕固着基座",
+        "inner_world_id": "w_inner_stone_anchored",
+        "inner_properties": {
+          "anchored": true,
+          "load_bearing": true,
+          "intact": true,
+          "inner_material": "stone_anchored"
+        },
+        "probe_slot": "inner_material",
+        "probe_aliases": [
+          "石雕鸟",
+          "表里核实",
+          "probe:石雕鸟.里",
+          "里质",
+          "里"
+        ],
+        "confirm_values": [
+          "stone_anchored",
+          "刚体固着承重",
+          "刚体固着",
+          "石雕固着",
+          "anchored_stone",
+          "里:石雕"
+        ],
+        "refute_values": [
+          "unanchored_ornament",
+          "未固着",
+          "living_bird",
+          "活鸟"
+        ],
+        "question_zh": "探(表≠里)：此石雕鸟表似鸟形，里质是否实为基座固着之石雕（刚体固着承重）？"
+      },
+      "retired_steps": []
+    },
+    {
+      "id": "折翼鸟",
+      "ascii": "ClippedWingBird",
+      "aliases": [
+        "伤翼鸟",
+        "断翼鸟"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "生命",
+        "小体量未固着体"
+      ],
+      "calibrated_edges": [
+        {
+          "edge_id": "cal:折翼鸟->退(飞)",
+          "target": "飞",
+          "mode_base": "yan",
+          "stratum": "S2",
+          "retired_by_step": "迁_步(折翼)",
+          "horizon_guard": {
+            "kind": "LueV",
+            "scope": "境:折翼迁步后(退飞而仍为小体量未固着体)",
+            "predicate": "post_wing_clip_step",
+            "invalidated_by_horizons": [
+              "常态飞禽"
+            ],
+            "in_scope_verdict": "StepRetired"
+          },
+          "provenance_sha256": "0c2dcbf1aecdda39bad3de12f4a07a8f206d43ba6db2d13b47cf1b611e3312fd",
+          "outside_dcert": true,
+          "note": "迁_步 retires 飞 without static ⊥, while retaining S1 生命 ∧ 小体量未固着体."
+        }
+      ],
+      "surface_inner_split": null,
+      "retired_steps": [
+        {
+          "step_id": "迁_步(折翼)",
+          "retired_property": "flight_capable",
+          "prior_value": true,
+          "post_value": false,
+          "footprint_cascades": [
+            "airborne_motion",
+            "flight_capable",
+            "飞"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "企鹅",
+      "ascii": "Penguin",
+      "aliases": [
+        "泳鸟"
+      ],
+      "tier": 3,
+      "struct_edges": [
+        "生命",
+        "小体量未固着体"
+      ],
+      "calibrated_edges": [
+        {
+          "edge_id": "cal:企鹅->S2裂开(鸟->飞)",
+          "target": "泳禽",
+          "mode_base": "yan",
+          "stratum": "S2",
+          "refines_edge": "cal:鸟->飞",
+          "split_into": [
+            "飞鸟",
+            "泳鸟"
+          ],
+          "counterexample_properties": {
+            "flight_capable": false,
+            "airborne_motion": false,
+            "aquatic_swimmer": true
+          },
+          "horizon_guard": {
+            "kind": "LueV",
+            "scope": "境:泳禽反例裂开p_名(鸟)之S2飞标定边",
+            "predicate": "flightless_aquatic_bird_counterexample",
+            "invalidated_by_horizons": [],
+            "in_scope_verdict": "LueV"
+          },
+          "provenance_sha256": "c5e5811ba3e4b8cfcc40127702acd90b31cd5fd63005348c528475fd6a58d2bf",
+          "outside_dcert": true,
+          "note": "验 counterexample splits S2 CalibratedEdge (鸟->飞) into 飞鸟 vs 泳鸟 with ZERO S1 mutation."
+        }
+      ],
+      "surface_inner_split": null,
+      "retired_steps": []
+    }
+  ],
+  "predicate_frames": [
+    {
+      "frame_id": "frame.anchor_stability",
+      "zh_label": "抓持固着承重(抓则稳)",
+      "action_triggers": [
+        "抓",
+        "攀",
+        "握"
+      ],
+      "outcome_triggers": [
+        "稳",
+        "固"
+      ],
+      "required_properties": {
+        "anchored": true,
+        "load_bearing": true,
+        "intact": true
+      },
+      "required_frame_slots": [
+        "grasped_object",
+        "motion_freedom"
+      ],
+      "stratum": "S1"
+    },
+    {
+      "frame_id": "frame.flight_claim",
+      "zh_label": "飞行能力断言(必飞)",
+      "action_triggers": [
+        "必飞",
+        "能飞",
+        "可飞"
+      ],
+      "outcome_triggers": [
+        "必飞",
+        "能飞",
+        "可飞"
+      ],
+      "required_properties": {
+        "flight_capable": true
+      },
+      "required_frame_slots": [
+        "flying_carrier"
+      ],
+      "stratum": "S1"
+    }
+  ],
+  "dynamic_step_operators": [
+    {
+      "step_id": "迁_步(索断)",
+      "triggers": [
+        "索断",
+        "断铁索",
+        "铁索断",
+        "链断"
+      ],
+      "target_nodes": [
+        "铁索"
+      ],
+      "retired_property": "intact",
+      "prior_value": true,
+      "post_properties": {
+        "intact": false,
+        "load_bearing": false
+      },
+      "footprint_cascades": [
+        "intact",
+        "load_bearing",
+        "稳"
+      ],
+      "consequence_triggers": [
+        "坠",
+        "落"
+      ],
+      "consequence_label": "坠(此)",
+      "post_contradiction_triggers": [
+        "稳"
+      ]
+    },
+    {
+      "step_id": "迁_步(折翼)",
+      "triggers": [
+        "折翼",
+        "断翼",
+        "伤翼"
+      ],
+      "target_nodes": [
+        "鸟",
+        "飞鸟",
+        "折翼鸟"
+      ],
+      "retired_property": "flight_capable",
+      "prior_value": true,
+      "post_properties": {
+        "flight_capable": false,
+        "airborne_motion": false
+      },
+      "footprint_cascades": [
+        "airborne_motion",
+        "flight_capable",
+        "飞"
+      ],
+      "consequence_triggers": [
+        "不飞",
+        "难飞"
+      ],
+      "consequence_label": "退(飞)",
+      "post_contradiction_triggers": [
+        "必飞",
+        "能飞"
+      ]
+    }
+  ],
+  "ucic_seven_constructors": {
+    "status": "approved_v1_by_ren",
+    "lean_module": "WenLi.UCICDerivation",
+    "primary_glyph_set": [
+      "体",
+      "此",
+      "典",
+      "凡",
+      "函",
+      "施",
+      "令"
+    ],
+    "zero_tactic_overlap_variant": {
+      "app_glyph": "投",
+      "glyph_set": [
+        "体",
+        "此",
+        "典",
+        "凡",
+        "函",
+        "投",
+        "令"
+      ]
+    },
+    "forbidden_overlap_sets": {
+      "four_laws": ["境", "衡", "迭", "格"],
+      "status_tokens": ["定", "略", "缺", "探", "退"],
+      "dual_aspects": ["表", "里"],
+      "mode_heads": ["理", "用", "向", "读"],
+      "fw2_banned_bare": ["当"],
+      "retired_translationese": ["升", "纤", "伴"]
+    },
+    "constructors": [
+      {
+        "ctor": "sort",
+        "primary_glyph": "体",
+        "runner_up_glyphs": ["宇", "品"],
+        "derived_from_laws": ["格"],
+        "law_origin": "ge_sort",
+        "fibrational_role": "Stratified universe object 体_ℓ (Sort ℓ); 体_0 = 命, 体_{ℓ+1} = Type ℓ; Wall-4 StrictQuote v < n.",
+        "collision_status": "existing_aligned",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_12 (translateUCIC .sort)",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.sort",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkSort"
+      },
+      {
+        "ctor": "var",
+        "primary_glyph": "此",
+        "runner_up_glyphs": ["项", "其"],
+        "derived_from_laws": ["境"],
+        "law_origin": "jing_var",
+        "fibrational_role": "Iterated 境 comprehension telescope projection π_i : Γ_n -> A_i; var 0 = generic section v_A.",
+        "collision_status": "existing_aligned",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_22 (In-flow de se focal)",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.var",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkVar"
+      },
+      {
+        "ctor": "const",
+        "primary_glyph": "典",
+        "runner_up_glyphs": ["铭", "名"],
+        "derived_from_laws": ["迭", "格"],
+        "law_origin": "die_ge_const",
+        "fibrational_role": "Sealed Env declaration reference (def_/thm + 迭 inductive/ctor/recursor triad) instantiated with 格 levels & taint effects.",
+        "collision_status": "new_zero_collision",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.UCICTerm.const",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.const",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkConst"
+      },
+      {
+        "ctor": "pi",
+        "primary_glyph": "凡",
+        "runner_up_glyphs": ["统", "皆"],
+        "derived_from_laws": ["衡"],
+        "law_origin": "heng_pi",
+        "fibrational_role": "Dependent product functor Π_{p_A} right-adjoint to 境 pullback p_A* (p_A* ⊣ Π_{p_A}) with 格 effect bounds.",
+        "collision_status": "existing_aligned",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_04 (Forall / Pi)",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.pi",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkPi"
+      },
+      {
+        "ctor": "lam",
+        "primary_glyph": "函",
+        "runner_up_glyphs": ["者", "寓"],
+        "derived_from_laws": ["衡"],
+        "law_origin": "heng_lam",
+        "fibrational_role": "Right-adjoint transpose Φ : Hom_{Γ.A}(p_A* 1, B) ≃ Hom_Γ(1, Π_{p_A} B) with 格 capture effect.",
+        "collision_status": "existing_aligned",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_06 (translateUCIC .lam)",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.lam",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkLam"
+      },
+      {
+        "ctor": "app",
+        "primary_glyph": "施",
+        "runner_up_glyphs": ["投", "以"],
+        "zero_tactic_overlap_runner_up": "投",
+        "derived_from_laws": ["衡", "境"],
+        "law_origin": "heng_app",
+        "fibrational_role": "Counit ε_B of p_A* ⊣ Π_{p_A} pulled back along section ⟨id, a⟩; triangle identity gives definitional β-law.",
+        "collision_status": "disambiguated_by_position",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.B0_07 (App)",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.app",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkApp"
+      },
+      {
+        "ctor": "letIn",
+        "primary_glyph": "令",
+        "runner_up_glyphs": ["设", "置"],
+        "derived_from_laws": ["境"],
+        "law_origin": "jing_let",
+        "fibrational_role": "Direct section substitution s*(body) along s = ⟨id_Γ, val⟩ : Γ -> Γ.A; strict reindexing gives definitional ζ-law.",
+        "collision_status": "existing_aligned",
+        "wfb1_anchor": "DaoliGrammar.FiniteBasisRefinement.UCICTerm.letIn",
+        "daoli_ucic_anchor": "DaoliUCIC.Syntax.Term.letIn",
+        "wenli_lean_anchor": "WenLi.CoreTerm.mkLetIn"
+      }
+    ]
+  }
+}

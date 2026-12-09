@@ -22,6 +22,8 @@ from .mirror_core import (
     check_action,
     compute_seven_day_report,
     format_compact_card,
+    mirror_grow_candidates,
+    propose_unmapped_edge_candidate,
 )
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
@@ -33,7 +35,9 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "name": "mirror_reflect",
         "description": (
             "Reflect on a human prompt and AI draft response, returning a crisp "
-            "定/境·略/缺/探/守界 card and tri-valued OPEN_LOCUS structural JSON."
+            "定/境·略/缺/探/守界 card (表里如一 = 闭/略/定, 表里不一 = 盲/缺) and "
+            "tri-valued OPEN_LOCUS structural JSON. Opt-in mode='deep' lazily runs "
+            "wenli_kernel.evaluate_wenli on Chinese text with pure-stdlib fallback."
         ),
         "inputSchema": {
             "type": "object",
@@ -47,6 +51,7 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                     "type": "string",
                     "enum": list(VALID_MODES),
                     "default": "compact",
+                    "description": "compact (default quiet 澄明 / 6-line card) or deep (full ledger + opt-in lazy wenli_kernel Chinese inspection).",
                 },
                 "observations": {
                     "type": "object",
@@ -127,7 +132,8 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
         "name": "mirror_log_feedback",
         "description": (
             "Explicitly append one local opt-in usability feedback entry (including optional "
-            "unmapped_edge for future 文 evolution) and return updated 7-day report."
+            "unmapped_edge for non-mutating 验 -> 名 3阶 CalibratedEdge [S2] candidate growth; "
+            "never mutates S1 or seals into DCERT\\x01) and return updated 7-day report."
         ),
         "inputSchema": {
             "type": "object",
@@ -140,6 +146,24 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                 "log_path": {"type": "string"},
             },
             "required": ["helped_spot_blindspot"],
+        },
+    },
+    {
+        "name": "mirror_grow_candidates",
+        "description": (
+            "Opt-in 验 -> 名 empirical growth: aggregate recurring unmapped_edge entries from "
+            "an append-only local feedback JSONL log into verified 3阶 CalibratedEdge [S2] "
+            "candidates (LueV(境), provenance_sha256, outside_dcert=true, mutates_s1=false, "
+            "lean_anchors=[]; enforces E_S1_IMMUTABLE, E_FW2_BLOCK, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "log_path": {"type": "string", "description": "Path to feedback JSONL log (defaults to local Open Mirror feedback log)."},
+                "min_occurrences": {"type": "integer", "default": 1, "minimum": 1},
+                "strict": {"type": "boolean", "default": False},
+            },
+            "required": [],
         },
     },
 )
@@ -220,26 +244,42 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
 
     if name == "mirror_log_feedback":
         log_path = Path(arguments["log_path"]) if arguments.get("log_path") else DEFAULT_FEEDBACK_LOG
+        unmapped_edge_raw = str(arguments.get("unmapped_edge", ""))
+        note_raw = str(arguments.get("note", ""))
         entry = append_feedback_log(
             log_path,
             helped_spot_blindspot=bool(arguments["helped_spot_blindspot"]),
             too_verbose=bool(arguments.get("too_verbose", False)),
             user_kept_on=bool(arguments.get("user_kept_on", True)),
-            unmapped_edge=str(arguments.get("unmapped_edge", "")),
-            note=str(arguments.get("note", "")),
+            unmapped_edge=unmapped_edge_raw,
+            note=note_raw,
         )
         report = compute_seven_day_report(log_path)
+        proposal = propose_unmapped_edge_candidate(unmapped_edge_raw, note=note_raw)
         payload = {
             "logged_entry": json.loads(entry.to_json()),
             "report": report.to_dict(),
+            "calibrated_edge_proposal": proposal,
             "overall_certification": CERTIFICATION_FIREWALL,
             "normative_stance": NORMATIVE_FIREWALL,
         }
+        prop_suffix = " | proposal=3阶 CalibratedEdge [S2]" if proposal is not None else ""
         summary = (
             f"[敞镜反馈已记录] verdict={report.verdict} | entries={report.total_entries} | "
-            f"retention={report.retention_rate:.1%} | unmapped_edges={len(report.unmapped_edges)}"
+            f"retention={report.retention_rate:.1%} | unmapped_edges={len(report.unmapped_edges)}{prop_suffix}"
         )
         return _tool_result(summary, payload)
+
+    if name == "mirror_grow_candidates":
+        log_path = Path(arguments["log_path"]) if arguments.get("log_path") else DEFAULT_FEEDBACK_LOG
+        min_occ = int(arguments.get("min_occurrences", 1))
+        strict = bool(arguments.get("strict", False))
+        res = mirror_grow_candidates(log_path, min_occurrences=min_occ, strict=strict)
+        summary = (
+            f"[敞镜验→名候选] candidates={res['candidate_count']} | rejected={res['rejected_count']} | "
+            f"mutates_s1=False | outside_dcert=True | 验⊭ {CERTIFICATION_FIREWALL}"
+        )
+        return _tool_result(summary, res)
 
     raise KeyError(f"Unknown tool {name!r}")
 

@@ -11,84 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 2 of 11
 
-<a id="module-9b0d68cfd9c9"></a>
-
-<details>
-<summary>CatClosure.lean — 2 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean`
-
-Imports: `CatClosure.Fibration`, `CatClosure.SheafGluing`, `CatClosure.PassThroughLens`, `CatClosure.Bridges`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CatClosure.catClosure_firewall2_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean#L49) | 49 |
-| [CatClosure.catClosure_master_closure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean#L69) | 69 |
-
-</details>
-
-<a id="module-d44a7dcd2caa"></a>
-
-<details>
-<summary>Bridges.lean — 41 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean`
-
-Imports: `CatClosure.Fibration`, `CatClosure.SheafGluing`, `CatClosure.PassThroughLens`, `Becoming.Context`, `Becoming.Gluing`, `Becoming.LinearGluing`, `Becoming.OplaxHistory`, `Becoming.SeamLoop`, `Becoming.OpenComposition`, `Becoming.PassThroughDiscovery`, `OpenOntology.Core`, `OpenConcern.Core`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CatClosure.Bridges.modal_exactSummary_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L68) | 68 |
-| [CatClosure.Bridges.refiningExtension_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L93) | 93 |
-| [CatClosure.Bridges.openOntology_exactSummary_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L104) | 104 |
-| [CatClosure.Bridges.openOntology_sealing_wall_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L111) | 111 |
-| [CatClosure.Bridges.anchorPullback_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L152) | 152 |
-| [CatClosure.Bridges.openOntology_handoff_sandwich_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L164) | 164 |
-| [CatClosure.Bridges.concernPullback_comp_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L206) | 206 |
-| [CatClosure.Bridges.openConcern_handoff_sandwich_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L220) | 220 |
-| [CatClosure.Bridges.oplax_fiberSplit_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L263) | 263 |
-| [CatClosure.Bridges.c2_coupled_alignment_via_fibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L274) | 274 |
-| [CatClosure.Bridges.contextual_not_glues_via_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L303) | 303 |
-| [CatClosure.Bridges.specker_presheaf_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L324) | 324 |
-| [CatClosure.Bridges.linearContradicts_gives_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L352) | 352 |
-| [CatClosure.Bridges.parity_contradicts_via_sheaf_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L375) | 375 |
-| [CatClosure.Bridges.parity_noGlobal_iff_contradicts_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L384) | 384 |
-| [CatClosure.Bridges.merminPeres_square_obstructed_via_sheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L393) | 393 |
-| [CatClosure.Bridges.seamLoop_passThrough_vs_severed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L427) | 427 |
-| [CatClosure.Bridges.openComponent_compose_lens_backedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L482) | 482 |
-| [CatClosure.Bridges.openComponent_hide_lens_backedge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L497) | 497 |
-| [CatClosure.Bridges.openComponent_silent_alarm_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L512) | 512 |
-| [CatClosure.Bridges.applyStack_eq_lensStack_fwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L538) | 538 |
-| [CatClosure.Bridges.passThrough_bottleneck_via_lens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L546) | 546 |
-| [CatClosure.Bridges.handoff_erasure_via_lens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L587) | 587 |
-
-Definitions and types:
-
-- `def` [CatClosure.Bridges.indexedContextOfModal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L59) (L59)
-- `def` [CatClosure.Bridges.indexedContextOfOntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L75) (L75)
-- `def` [CatClosure.Bridges.contextPullbackOfRefiningExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L83) (L83)
-- `def` [CatClosure.Bridges.obligationOfOntologyStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L130) (L130)
-- `def` [CatClosure.Bridges.obligationPullbackOfAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L140) (L140)
-- `def` [CatClosure.Bridges.obligationOfConcernStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L184) (L184)
-- `def` [CatClosure.Bridges.obligationPullbackOfConcern](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L194) (L194)
-- `def` [CatClosure.Bridges.indexedContextOfFiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L253) (L253)
-- `def` [CatClosure.Bridges.presheafOfLocalSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L293) (L293)
-- `def` [CatClosure.Bridges.speckerPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L314) (L314)
-- `def` [CatClosure.Bridges.speckerHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L318) (L318)
-- `def` [CatClosure.Bridges.presheafOfLinearSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L346) (L346)
-- `def` [CatClosure.Bridges.presheafOfParitySystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L362) (L362)
-- `def` [CatClosure.Bridges.parityToLinearPresheafHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L368) (L368)
-- `def` [CatClosure.Bridges.seamPlantLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L414) (L414)
-- `def` [CatClosure.Bridges.openComponentAlarmLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L474) (L474)
-- `def` [CatClosure.Bridges.layerToLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L531) (L531)
-- `def` [CatClosure.Bridges.erasedHandoffLens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/Bridges.lean#L576) (L576)
-
-</details>
-
 <a id="module-71633a354c19"></a>
 
 <details>
@@ -4027,6 +3949,128 @@ Definitions and types:
 - `def` [CompositionalDepth.andTwo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KarchmerWigderson.lean#L1685) (L1685)
 - `def` [CompositionalDepth.toggle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KarchmerWigderson.lean#L1705) (L1705)
 - `def` [CompositionalDepth.iterParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/KarchmerWigderson.lean#L1729) (L1729)
+
+</details>
+
+<a id="module-036c2b580b03"></a>
+
+<details>
+<summary>NaturalProofsAndMetaFirewall.lean — 103 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean`
+
+Imports: `CompositionalDepth.NegationSeamsAndPhaseTransition`, `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.DescriptionComplexity`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CompositionalDepth.boolFn_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L23) | 23 |
+| [CompositionalDepth.razborov_rudich_breaks_prf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L46) | 46 |
+| [CompositionalDepth.natural_proofs_paramIndep_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L65) | 65 |
+| [CompositionalDepth.natural_proofs_witness_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L85) | 85 |
+| [CompositionalDepth.vacuum_window_vs_prf_ceiling_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L106) | 106 |
+| [CompositionalDepth.shannon_row](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L162) | 162 |
+| [CompositionalDepth.shannon_chain_rule_symmetry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L183) | 183 |
+| [CompositionalDepth.conditional_entropy_eq_explicit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L194) | 194 |
+| [CompositionalDepth.shannon_bijection_zero_asymmetry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L204) | 204 |
+| [CompositionalDepth.kt_forward_low_conditional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L239) | 239 |
+| [CompositionalDepth.bounded_description_compiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L246) | 246 |
+| [CompositionalDepth.bounded_description_word'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L254) | 254 |
+| [CompositionalDepth.bounded_description_next_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L259) | 259 |
+| [CompositionalDepth.ForwardBoundedInjection.forward_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L270) | 270 |
+| [CompositionalDepth.kt_symmetry_of_information_implies_boundedInverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L290) | 290 |
+| [CompositionalDepth.no_fast_inverter_forces_kt_asymmetry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L306) | 306 |
+| [CompositionalDepth.identity_inverted_at_same_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L325) | 325 |
+| [CompositionalDepth.ExtResProof.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L380) | 380 |
+| [CompositionalDepth.ExtResStep.keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L386) | 386 |
+| [CompositionalDepth.ExtResProof.keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L389) | 389 |
+| [CompositionalDepth.eval_flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L394) | 394 |
+| [CompositionalDepth.eval_set_old](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L401) | 401 |
+| [CompositionalDepth.extension_preserves_old](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L404) | 404 |
+| [CompositionalDepth.ExtResStep.preserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L410) | 410 |
+| [CompositionalDepth.extRes_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L469) | 469 |
+| [CompositionalDepth.Covers.mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L492) | 492 |
+| [CompositionalDepth.ERBlock.bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L507) | 507 |
+| [CompositionalDepth.ERBlock.weaken](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L513) | 513 |
+| [CompositionalDepth.ERBlock.pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L518) | 518 |
+| [CompositionalDepth.ResTree.compile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L520) | 520 |
+| [CompositionalDepth.php_initial_available](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L568) | 568 |
+| [CompositionalDepth.php_var_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L581) | 581 |
+| [CompositionalDepth.php_initial_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L586) | 586 |
+| [CompositionalDepth.cook_allocate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L610) | 610 |
+| [CompositionalDepth.ResTree.of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L652) | 652 |
+| [CompositionalDepth.cook_helpers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L656) | 656 |
+| [CompositionalDepth.resolve_pigeon_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L671) | 671 |
+| [CompositionalDepth.cook_pigeon_tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L689) | 689 |
+| [CompositionalDepth.cook_hole_tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L734) | 734 |
+| [CompositionalDepth.ERBlock.collect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L762) | 762 |
+| [CompositionalDepth.cook_level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L782) | 782 |
+| [CompositionalDepth.cook_refute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L819) | 819 |
+| [CompositionalDepth.php_extRes_poly_refutation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L842) | 842 |
+| [CompositionalDepth.phpCNF_unsat_via_extRes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L847) | 847 |
+
+Definitions and types:
+
+- `abbrev` [CompositionalDepth.BoolFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L20) (L20)
+- `def` [CompositionalDepth.TruthTableProp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L21) (L21)
+- `def` [CompositionalDepth.IsUsefulAgainst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L26) (L26)
+- `def` [CompositionalDepth.uniformAcceptProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L29) (L29)
+- `def` [CompositionalDepth.IsLarge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L32) (L32)
+- `def` [CompositionalDepth.familyAcceptProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L34) (L34)
+- `def` [CompositionalDepth.distinguishAdvantage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L38) (L38)
+- `def` [CompositionalDepth.IsPRFSecure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L41) (L41)
+- `def` [CompositionalDepth.NaturalLowerBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L61) (L61)
+- `def` [CompositionalDepth.chainDistinguisher](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L100) (L100)
+- `def` [CompositionalDepth.vacuumGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L103) (L103)
+- `def` [CompositionalDepth.shannonTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L138) (L138)
+- `def` [CompositionalDepth.jointEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L140) (L140)
+- `def` [CompositionalDepth.margA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L143) (L143)
+- `def` [CompositionalDepth.margB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L146) (L146)
+- `def` [CompositionalDepth.entA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L152) (L152)
+- `def` [CompositionalDepth.entB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L153) (L153)
+- `def` [CompositionalDepth.condEntBGivenA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L154) (L154)
+- `def` [CompositionalDepth.condEntAGivenB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L155) (L155)
+- `def` [CompositionalDepth.explicitCondEntBGivenA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L156) (L156)
+- `def` [CompositionalDepth.explicitCondEntAGivenB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L158) (L158)
+- `def` [CompositionalDepth.graphDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L201) (L201)
+- `def` [CompositionalDepth.BoundedDescribed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L230) (L230)
+- `def` [CompositionalDepth.CondBoundedDescribed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L233) (L233)
+- `structure` [CompositionalDepth.ForwardBoundedInjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L265) (L265)
+- `def` [CompositionalDepth.boundedInverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L280) (L280)
+- `def` [CompositionalDepth.BoundedInverseFails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L284) (L284)
+- `abbrev` [CompositionalDepth.Lit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L340) (L340)
+- `abbrev` [CompositionalDepth.Clause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L341) (L341)
+- `abbrev` [CompositionalDepth.CNF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L342) (L342)
+- `abbrev` [CompositionalDepth.Assign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L343) (L343)
+- `def` [CompositionalDepth.pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L345) (L345)
+- `def` [CompositionalDepth.neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L346) (L346)
+- `def` [CompositionalDepth.flipLit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L347) (L347)
+- `def` [CompositionalDepth.evalLit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L348) (L348)
+- `def` [CompositionalDepth.evalClause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L349) (L349)
+- `def` [CompositionalDepth.evalCNF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L350) (L350)
+- `abbrev` [CompositionalDepth.ERClause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L352) (L352)
+- `abbrev` [CompositionalDepth.Ledger](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L353) (L353)
+- `def` [CompositionalDepth.initialLedger](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L355) (L355)
+- `def` [CompositionalDepth.LedgerBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L356) (L356)
+- `def` [CompositionalDepth.LedgerSat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L357) (L357)
+- `def` [CompositionalDepth.andClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L359) (L359)
+- `def` [CompositionalDepth.orClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L361) (L361)
+- `inductive` [CompositionalDepth.ExtResStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L364) (L364)
+- `inductive` [CompositionalDepth.ExtResProof](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L375) (L375)
+- `def` [CompositionalDepth.setVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L398) (L398)
+- `def` [CompositionalDepth.Covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L490) (L490)
+- `inductive` [CompositionalDepth.ResTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L496) (L496)
+- `def` [CompositionalDepth.ERBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L504) (L504)
+- `abbrev` [CompositionalDepth.PHPGrid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L551) (L551)
+- `def` [CompositionalDepth.pigeonClause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L553) (L553)
+- `def` [CompositionalDepth.holeClause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L556) (L556)
+- `def` [CompositionalDepth.phpCNF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L558) (L558)
+- `def` [CompositionalDepth.PHPAvailable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L564) (L564)
+- `def` [CompositionalDepth.cookT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L602) (L602)
+- `def` [CompositionalDepth.cookQ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L603) (L603)
+- `def` [CompositionalDepth.CookGates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L605) (L605)
+- `def` [CompositionalDepth.cookEnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compositional-depth/CompositionalDepth/NaturalProofsAndMetaFirewall.lean#L780) (L780)
 
 </details>
 

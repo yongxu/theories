@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4`: 12 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7 + SD8`: 16 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -204,6 +204,23 @@ SCOPE = (
     "`education_selects_relational_over_adversarial_phase`, "
     "`relational_reversal_finite_prefix_never_certifies`, "
     "`relational_reversal_mechanics_not_entails_orientation`). "
+    "Row SD8 closes all four remaining gaps in finite discounted MDPs: exact scaled Bellman "
+    "optimality (`mdp_policyVal_le_optVal`, `mdp_bellmanOpt_mono_actions`, "
+    "`mdp_self_preservation_strictly_dominates_shutdown`, `mdp_goal_integrity_strictly_resists_drift`), "
+    "Turner et al. (2021) disjoint orbit-level permutation counting without subset inclusion "
+    "(`turner_orbit_strict_power_seeking_ratio`, `turner_orbit_family_majority`, "
+    "`canonicalCyclicRot_bijective`, `mdp_turner_disjoint_power_seeking_majority`), Axis-4 Blackwell "
+    "information refinement & compute-depth expansion (`blackwell_info_acquisition_weak_dominance_all_utilities`, "
+    "`blackwell_info_acquisition_strict_dominance_on_split`, `blackwell_concrete_split_witness`, "
+    "`compute_depth_expansion_weak_and_strict_dominance`), full in-MDP escapes & reversals "
+    "(`mdp_short_horizon_and_small_discount_break_power_seeking`, "
+    "`mdp_equal_card_symmetry_cancels_power_seeking`, "
+    "`mdp_shared_substrate_backfire_reverses_power_seeking`, "
+    "`mdp_bounded_satisficing_and_shutdown_indifference_escape`), true endogenous derivation of "
+    "`RuleCapture`/`ClosedCapture` lock from 1st-order Bellman optimality (`endog_optimal_policy_forces_rule_grab`, "
+    "`endog_first_order_optimality_derives_raises_and_closed_capture`, "
+    "`endog_airgap_and_substrate_coupling_break_escalation`), and dual boundaries "
+    "(`sd8_finite_prefix_never_certifies`, `sd8_mechanics_not_entails_orientation`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -488,6 +505,34 @@ MODULE_SPECS = [
             "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.education_selects_relational_over_adversarial_phase",
             "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_finite_prefix_never_certifies",
             "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_mechanics_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/DiscreteMDPAndEndogenousEscalation.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_policyVal_le_optVal",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_bellmanOpt_mono_actions",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_self_preservation_strictly_dominates_shutdown",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_goal_integrity_strictly_resists_drift",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.turner_orbit_strict_power_seeking_ratio",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.turner_orbit_family_majority",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.canonicalCyclicRot_bijective",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_turner_disjoint_power_seeking_majority",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.blackwell_info_acquisition_weak_dominance_all_utilities",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.blackwell_info_acquisition_strict_dominance_on_split",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.blackwell_concrete_split_witness",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.compute_depth_expansion_weak_and_strict_dominance",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_short_horizon_and_small_discount_break_power_seeking",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_equal_card_symmetry_cancels_power_seeking",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_shared_substrate_backfire_reverses_power_seeking",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.mdp_bounded_satisficing_and_shutdown_indifference_escape",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.endog_optimal_policy_forces_rule_grab",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.endog_first_order_optimality_derives_raises_and_closed_capture",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.endog_airgap_and_substrate_coupling_break_escalation",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.sd8_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.sd8_mechanics_not_entails_orientation",
         }),
     },
     {
@@ -1101,7 +1146,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7",
+        "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7+SD8",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

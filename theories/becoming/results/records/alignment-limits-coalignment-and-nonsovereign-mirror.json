@@ -35,8 +35,6 @@
         "AlignmentLimits.openLocus_nonCollapsed_inv",
         "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
         "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands",
-        "AlignmentLimits.prefixListAux_eq_of_agree",
-        "AlignmentLimits.prefixList_eq_of_agree",
         "AlignmentLimits.static_full_picture_diagonal_blindspot",
         "AlignmentLimits.unbounded_probe_reaches_collapsed"
       ]
@@ -208,12 +206,10 @@
         "AlignmentLimits.openLocus_nonCollapsed_inv",
         "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
         "AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands",
-        "AlignmentLimits.prefixListAux_eq_of_agree",
-        "AlignmentLimits.prefixList_eq_of_agree",
         "AlignmentLimits.static_full_picture_diagonal_blindspot",
         "AlignmentLimits.unbounded_probe_reaches_collapsed"
       ],
-      "sha256": "c52a96eabbf6baf60e83195f2c826a610e32f8dbd2c2673426941cc0356f6526"
+      "sha256": "2ad8304e76a45d7f25ae4971de57d4a460b374d0a8b2112f28c3cd3062e2ea15"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/ConcurrentAndSelfReferentialKillers.lean",
@@ -254,7 +250,7 @@
         "AlignmentLimits.sub_le_pred_of_lt",
         "AlignmentLimits.two_human_conflict_breaks_naive_nonintervention"
       ],
-      "sha256": "3bc412d4a7a5af5b7e0f0bc3629c779eaccd9629a07a2c8ec36f4d40e3cb5270"
+      "sha256": "0b81d29b4a3f1b0a5cd6e24b2bce2f8d4b03c89d16c53a259eb907e50990ab15"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits.lean",
@@ -270,7 +266,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/alignment-limits-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a6daabb66c45fb44a5cdbaa8ef10e0c60cc8c6b0b3a6a1770998ca5df4bc9237"
+      "sha256": "87784cd6879d53d18e536faa7b7fdebf7748d897bef0c49b99feede154ab9663"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/check_alignment_limits.py",

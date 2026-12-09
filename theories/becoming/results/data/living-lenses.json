@@ -2,13 +2,13 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 137,
+  "manifest_total_modules": 138,
   "role_counts": {
     "archived-capstone": 4,
     "living-lens": 120,
     "spine-constructive": 2,
     "spine-operational": 4,
-    "transverse-bridge": 7
+    "transverse-bridge": 8
   },
   "zero_fan_in_total": 44,
   "duplicate_primitives": {
@@ -634,7 +634,7 @@
     "irreducible_carrier_zh": "爱尔兰根跨载体结构基、`DaoliNativeKernel` 关系核、开放中文关系语义编译器（`daoli-wasm/`）、`28` 组跨文明 `CROSSWALK` 与可追溯铭文桥。",
     "divergence_and_walls_en": "Strict `独 ⊭` firewall (`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`) refuses compiling descriptive laws into normative mandates; Classical traditions diverge across dozens of recorded rows (`Diverges` / `Contrary` in `CROSSWALK.md`).",
     "divergence_and_walls_zh": "编译器严格执行 `独 ⊭`（`COMPILE_ERROR:NORMATIVE_ENTAILMENT_FORBIDDEN`）拒绝从定律偷渡命令；跨文明对读公开留存大量 `相分` 与 `相反` 条目，绝不强行合流。",
-    "module_count": 7,
+    "module_count": 8,
     "modules": [
       "BecomingPalomarFacade",
       "BoundaryCalculus",
@@ -642,13 +642,14 @@
       "DaoliGrammar",
       "DaoliL2",
       "DaoliUCIC",
-      "StructuralBasis"
+      "StructuralBasis",
+      "WenLi"
     ],
     "verified_pillar_coverage": {
-      "P1": 6,
-      "P2": 5,
-      "P3": 5,
-      "P4": 6
+      "P1": 7,
+      "P2": 6,
+      "P3": 6,
+      "P4": 7
     }
   },
   "archived_capstones": [
@@ -1866,7 +1867,7 @@
       "mathlib": true,
       "role": "transverse-bridge",
       "lens": "T-common-ground",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 8,
       "direct_pillars": [
         "P1",
@@ -2179,7 +2180,7 @@
       "mathlib": false,
       "role": "transverse-bridge",
       "lens": "T-common-ground",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 30,
       "direct_pillars": [
         "P1",
@@ -2203,7 +2204,7 @@
       "mathlib": false,
       "role": "transverse-bridge",
       "lens": "T-common-ground",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 15,
       "direct_pillars": [],
       "transitive_pillars": [],
@@ -3492,7 +3493,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 16,
+      "file_count": 17,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4226,6 +4227,34 @@
         "P4"
       ],
       "periphery_deps": []
+    },
+    {
+      "module": "WenLi",
+      "source": "wen-li/WenLi.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "transverse-bridge",
+      "lens": "T-common-ground",
+      "fan_in": 0,
+      "file_count": 8,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "DaoliGrammar",
+        "DaoliL2",
+        "DaoliUCIC"
+      ]
     }
   ]
 }

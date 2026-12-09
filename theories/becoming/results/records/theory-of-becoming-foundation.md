@@ -52,7 +52,7 @@ Canonical source: [BECOMING-FOUNDATION.md](../../history/BECOMING-FOUNDATION.md)
 <a id="next--下一步"></a>
 ## Next
 
-October's next step; from 20 November 2026 the aim is on the direction page. Formal part: every central law of the spine (K1) stated over every law of exchange, as premises-read-off-the-exchange and premises-that-are-states-of-the-law do for the World premises, the families joined by definition (worlds-are-runs). Philosophical part: the whole relationally constituted, not only consistently stated.
+Reassessed after Dec 8 `EXR1` (`ExchangeLawRepresentation`): universal finite-course `ExchangeLaw` representation is refuted by 6 independent 0-axiom obstruction walls (`RepresentationObstructionWalls`), and arithmetic/conservation laws cannot collapse into pure relational grammar (`GrammarLiftingBoundary.ScaleTwin` / `SupportTwin`), establishing `(RelationalUnfolding, OrderedScale)` as the minimal two-layer base. Remaining formal lifts: (1) `10` `Optimum`/`Web.frontier_*` declarations plus `Flow.no_new_dependence` onto `ExchangeLaw` (`law.withAct`) / `withRest`; (2) `Flow` conservation-margin, `Optimum.Room`/`Rising`, and `RegimeMargin` laws lifted from `Nat` onto `Interchange` + `RightCancellative` `OrderedScale` (with quantum/Archimedean premise isolated to finite-time exhaustion); (3) coupling-blindness (`unselected_beyond_coupling`, `apart_only_downstream`, `act_courses_unselected`) lifted onto `RelationalUnfolding` causal cones; alongside philosophical relational constitution (`01-ROOT.md`).
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -115,6 +115,7 @@ Aliases: —
 - 20 October 2026, R35 (twentieth review, E8): conditional-foundation-assessment, which this record supersedes, moves from dependencies to related.
 - 25 October 2026, board item DF (study section 418): the retired label G0 in a related detail reads living significance, and 'the theory without axiom' (the retired Part I) in a progress line reads 'the theory without the condition'; the target is unchanged.
 - 20 November 2026: the goal record this target belongs to (`theory-of-becoming`) was adjusted toward the direction page (`_process/DIRECTION.md`) after Ren's words of that day; this target is October's and is kept as worded, its status unchanged. A short sentence saying so stands at the head of the next step. AI-written.
+- 2026-12-09 (OM1 bookkeeping sync): Synced `next_delta` with landed `EXR1` (`ExchangeLawRepresentation`): 6 obstruction walls refute universal finite `ExchangeLaw` representation, `ScaleTwin`/`SupportTwin` establish `(RelationalUnfolding, OrderedScale)` as the minimal two-layer base, and the remaining formal work narrows to the `10` `Optimum`/`frontier` + `Flow.no_new_dependence` lifts, `OrderedScale` arithmetic lifts, and `RelationalUnfolding` causal-cone blindness.
 - 1 rebinding entry (2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](theory-of-becoming-foundation.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -126,4 +127,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-10-25T17:02:48+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-09T00:48:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

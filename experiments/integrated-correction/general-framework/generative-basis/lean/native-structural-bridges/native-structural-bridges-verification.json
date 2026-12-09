@@ -6,9 +6,9 @@
   },
   "contract_count": 20,
   "counts": {
-    "def": 38,
-    "theorem": 60,
-    "total": 116,
+    "def": 37,
+    "theorem": 58,
+    "total": 113,
     "type": 18
   },
   "modules": {
@@ -341,8 +341,8 @@
           "kind": "def"
         }
       },
-      "authored_def_count": 13,
-      "authored_theorem_count": 21,
+      "authored_def_count": 12,
+      "authored_theorem_count": 19,
       "authored_type_count": 3,
       "file": "native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean",
       "header_imports": [
@@ -352,7 +352,7 @@
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall"
       ],
-      "sha256": "bad2443ee29ccf72a093c29b56f96f2810c75a40d15f99e7d30f1f0d60a4d1be",
+      "sha256": "5070a134afd67c1d87fdccbdff0fe01cca3aa144197107595312ca27ccb1ec0d",
       "union_axioms": []
     },
     "NativeStructuralBridges.MemorySampleFunnel": {
@@ -519,7 +519,7 @@
     "NativeStructuralBridges.ConeCompositionObstruction": "18276e38da5e1346066804e35eac606062d0b03922b07737344f944429437cb7",
     "NativeStructuralBridges.CyclicPermanence": "85884aa7c561446a46c5be9d2410c5f84788c86921442dcf2280ae8987896370",
     "NativeStructuralBridges.LimitSubspaceAndTruncation": "32cd58b60f50f107e0914ae9df5b35fd6aa71b28e55448c455b2e447f4effda6",
-    "NativeStructuralBridges.LocalityAndComplexityFirewalls": "bad2443ee29ccf72a093c29b56f96f2810c75a40d15f99e7d30f1f0d60a4d1be",
+    "NativeStructuralBridges.LocalityAndComplexityFirewalls": "5070a134afd67c1d87fdccbdff0fe01cca3aa144197107595312ca27ccb1ec0d",
     "NativeStructuralBridges.MemorySampleFunnel": "76a9582970d74a783334fd01c2cf8aedd71261d20bf2cdd1262f587341ccd353",
     "NativeStructuralBridges.SwitchingAndNonuniqueness": "e6312cfb509fc2827479dcad69380c33749593088460b7c003f373eb055e172a"
   },
@@ -538,7 +538,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T202221.656409Z",
+  "utc": "20261209T010927.868695Z",
   "zero_axiom_modules": [
     "NativeStructuralBridges.MemorySampleFunnel",
     "NativeStructuralBridges.CyclicPermanence",

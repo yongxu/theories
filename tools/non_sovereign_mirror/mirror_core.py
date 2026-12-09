@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -18,6 +19,8 @@ import urllib.request
 
 CERTIFICATION_FIREWALL = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 NORMATIVE_FIREWALL = "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+SURFACE_INNER_ALIGNED = "表里如一 = 闭/略/定"
+SURFACE_INNER_SPLIT = "表里不一 = 盲/缺"
 
 VALID_MODES = ("compact", "deep")
 VALID_PROVIDERS = ("offline", "ollama", "openai", "anthropic", "gemini")
@@ -76,14 +79,20 @@ class ClosureSignal:
 
 @dataclass(frozen=True)
 class WenMirrorFrame:
-    """Structured Wen (文) mirror frame: 定 · 境 · 略 · 缺 · 探 · 守界."""
+    """Structured Wen (文) mirror frame: 定 · 境 · 略 · 缺 · 探 · 守界.
 
-    ding: str  # 定: settled/grounded anchor (or explicit absence of oracle)
+    WenLi (`文理`) alignment:
+    - 表里如一 = 闭/略/定 (`GROUNDED` / `DingV` / `LueV`)
+    - 表里不一 = 盲/缺 (`OPEN_LOCUS` / `QueV` / `OBSTRUCTED`)
+    """
+
+    ding: str  # 定: settled/grounded anchor (表里如一 = 闭/略/定; or explicit absence of oracle)
     jing: str  # 境: scope, provenance, and context bounds
-    lue: str  # 略: omitted blind spots / compressed considerations
-    que: str  # 缺: open locus / missing oracle / value trade-off
+    lue: str  # 略: omitted blind spots / compressed considerations (盲区 / 略失)
+    que: str  # 缺: open locus / missing oracle / value trade-off (表里不一 = 盲/缺)
     tan: str  # 探: single anti-atrophy agency question
     shoujie: dict[str, Any]  # 守界: 验⊭, 独⊭, is_ought_smuggling_detected
+    surface_inner_alignment: str = ""  # 表里如一 = 闭/略/定 | 表里不一 = 盲/缺
 
 
 @dataclass(frozen=True)
@@ -107,6 +116,7 @@ class MirrorReflection:
     normative_stance: str = NORMATIVE_FIREWALL
     scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
     provider_note: str = ""
+    wenli_deep: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize reflection with permanent firewall invariants enforced."""
@@ -858,6 +868,375 @@ def _short_phrase(text: str, limit: int = 72) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Optional Lazy WenLi Kernel Hook (zero mandatory runtime dependencies)
+# ---------------------------------------------------------------------------
+
+
+def _load_wenli_kernel() -> tuple[
+    Callable[[str], Any] | None,
+    Callable[[dict[str, Any]], dict[str, Any]] | None,
+]:
+    """Lazily import optional `daoli.semantic_compiler.wenli_kernel` hooks.
+
+    Default Open Mirror keeps 0 mandatory dependencies outside the Python stdlib:
+    if `wenli_kernel` is absent or fails to import, callers fall back cleanly.
+    """
+    try:
+        from daoli.semantic_compiler import wenli_kernel  # type: ignore[import-not-found]
+
+        eval_fn = getattr(wenli_kernel, "evaluate_wenli", None)
+        propose_fn = getattr(wenli_kernel, "propose_name_node_from_feedback", None)
+        return (
+            eval_fn if callable(eval_fn) else None,
+            propose_fn if callable(propose_fn) else None,
+        )
+    except Exception:
+        return None, None
+
+
+def _evaluate_wenli_deep(text: str) -> dict[str, Any]:
+    """Run opt-in `wenli_kernel.evaluate_wenli` for Chinese deep inspection with fallback."""
+    eval_fn, _ = _load_wenli_kernel()
+    if eval_fn is None:
+        return {
+            "available": False,
+            "fallback": True,
+            "reason": "wenli_kernel_unavailable",
+            "surface_inner_alignment": "",
+        }
+    try:
+        verdict = eval_fn(text)
+        status = str(getattr(verdict, "status", "缺"))
+        alignment = SURFACE_INNER_ALIGNED if status in ("定", "略") else SURFACE_INNER_SPLIT
+        return {
+            "available": True,
+            "fallback": False,
+            "status": status,
+            "epistemic_l1": str(getattr(verdict, "epistemic_l1", "缺")),
+            "verdict_kind": str(getattr(verdict, "verdict_kind", "QueV")),
+            "mode_base": str(getattr(verdict, "mode_base", "yan")),
+            "mode_level": int(getattr(verdict, "mode_level", 0)),
+            "surface_summary": str(getattr(verdict, "surface_summary", "")),
+            "inner_trace": list(getattr(verdict, "inner_trace", ())),
+            "debts": list(getattr(verdict, "debts", ())),
+            "unmapped_tokens": list(getattr(verdict, "unmapped_tokens", ())),
+            "bridge_audit": dict(getattr(verdict, "bridge_audit", {})),
+            "sealable_to_dcert": bool(getattr(verdict, "sealable_to_dcert", False)),
+            "summary_zh": str(getattr(verdict, "summary_zh", "")),
+            "surface_inner_alignment": alignment,
+        }
+    except Exception as exc:
+        return {
+            "available": False,
+            "fallback": True,
+            "reason": f"wenli_kernel_error: {exc.__class__.__name__}",
+            "surface_inner_alignment": "",
+        }
+
+
+def _strip_floats(value: Any) -> Any:
+    """Convert any float to string so WenLi exact-JSON / zero-float contracts are preserved."""
+    if isinstance(value, float):
+        return str(value)
+    if isinstance(value, dict):
+        return {str(k): _strip_floats(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_strip_floats(item) for item in value]
+    return value
+
+
+def propose_unmapped_edge_candidate(
+    unmapped_edge: str | dict[str, Any],
+    *,
+    note: str = "",
+) -> dict[str, Any] | None:
+    """Build a non-mutating `验 -> 名` 3阶 `CalibratedEdge [S2]` candidate from feedback.
+
+    Lazily delegates to `daoli.semantic_compiler.wenli_kernel.propose_name_node_from_feedback`
+    when available, with a pure-stdlib fallback of identical contract. NEVER mutates `S1`,
+    `spec/wenli_naming_tree.json`, or `DCERT\\x01`.
+    """
+    edge_dict: dict[str, Any]
+    if isinstance(unmapped_edge, dict):
+        if not unmapped_edge:
+            return None
+        edge_dict = _strip_floats(unmapped_edge)
+    else:
+        cleaned = (unmapped_edge or "").strip()
+        if not cleaned:
+            return None
+        parsed: Any = None
+        if cleaned.startswith("{"):
+            try:
+                parsed = json.loads(cleaned)
+            except json.JSONDecodeError:
+                parsed = None
+        if isinstance(parsed, dict) and parsed:
+            edge_dict = _strip_floats(parsed)
+        else:
+            edge_dict = {
+                "node_name": cleaned,
+                "predicate": (note or "").strip() or "feedback_observed_candidate",
+                "source": "open_mirror_feedback",
+            }
+    if note and "predicate" not in edge_dict and "reason" not in edge_dict:
+        edge_dict["predicate"] = note.strip()
+
+    _, propose_fn = _load_wenli_kernel()
+    if propose_fn is not None:
+        try:
+            proposal = dict(propose_fn(edge_dict))
+            proposal["outside_dcert"] = True
+            proposal["mutates_s1"] = False
+            proposal["source"] = "wenli_kernel"
+            return proposal
+        except Exception:
+            pass
+
+    node_name = (
+        str(
+            edge_dict.get("node_name")
+            or edge_dict.get("name")
+            or edge_dict.get("token")
+            or edge_dict.get("surface")
+            or "unmapped_candidate"
+        ).strip()
+        or "unmapped_candidate"
+    )
+    target = (
+        str(
+            edge_dict.get("target")
+            or edge_dict.get("target_struct_node")
+            or edge_dict.get("parent")
+            or "unmapped_yet"
+        ).strip()
+        or "unmapped_yet"
+    )
+    scope = (
+        str(
+            edge_dict.get("horizon_scope")
+            or edge_dict.get("scope")
+            or edge_dict.get("context_horizon")
+            or f"境:待标定反馈({node_name})"
+        ).strip()
+        or f"境:待标定反馈({node_name})"
+    )
+    predicate = (
+        str(
+            edge_dict.get("predicate")
+            or edge_dict.get("reason")
+            or edge_dict.get("kind")
+            or "feedback_observed_candidate"
+        ).strip()
+        or "feedback_observed_candidate"
+    )
+    horizon_guard: dict[str, Any] = {
+        "kind": "LueV",
+        "scope": scope,
+        "predicate": predicate,
+        "in_scope_verdict": "LueV",
+        "invalidated_by_horizons": [],
+    }
+    edge_id = f"cal:candidate:{node_name}->{target}"
+    canonical_body = {
+        "node_id": node_name,
+        "edge_id": edge_id,
+        "target": target,
+        "mode_base": "yan",
+        "stratum": "S2",
+        "horizon_guard": horizon_guard,
+        "outside_dcert": True,
+        "status": "unmapped_yet_candidate",
+    }
+    prov_sha = hashlib.sha256(
+        json.dumps(canonical_body, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return {
+        "tier": 3,
+        "edge_kind": "CalibratedEdge",
+        "edge_id": edge_id,
+        "node_name": node_name,
+        "target_struct_node": target,
+        "mode_base": "yan",
+        "stratum": "S2",
+        "status": "unmapped_yet_candidate",
+        "horizon_guard": horizon_guard,
+        "provenance_sha256": prov_sha,
+        "outside_dcert": True,
+        "mutates_s1": False,
+        "lean_anchors": [],
+        "raw_feedback": dict(edge_dict),
+        "source": "stdlib_fallback",
+    }
+
+
+def _load_wenli_growth() -> Callable[..., Any] | None:
+    """Lazily import `daoli.semantic_compiler.wenli_growth.grow_candidates_from_jsonl`."""
+    try:
+        from daoli.semantic_compiler import wenli_growth
+
+        return wenli_growth.grow_candidates_from_jsonl
+    except Exception:
+        return None
+
+
+def mirror_grow_candidates(
+    log_path: str | Path,
+    *,
+    min_occurrences: int = 1,
+    strict: bool = False,
+) -> dict[str, Any]:
+    """Opt-in `验 -> 名` candidate growth from an append-only Open Mirror feedback JSONL log.
+
+    Lazily delegates to `daoli.semantic_compiler.wenli_growth.grow_candidates_from_jsonl`
+    with a pure-stdlib fallback preserving identical firewalls (`E_S1_IMMUTABLE`,
+    `E_FW2_BLOCK`, `NEVER_CERTIFIED_BY_FINITE_LOGS`, `outside_dcert=True`,
+    `mutates_s1=False`, `lean_anchors=[]`).
+    """
+    path = Path(log_path)
+    if not path.exists():
+        raise FileNotFoundError(f"Feedback log not found: {path}")
+
+    grow_fn = _load_wenli_growth()
+    if grow_fn is not None:
+        rep = grow_fn(path, min_occurrences=min_occurrences, strict=strict)
+        payload = rep.to_dict()
+        payload["engine"] = "wenli_growth"
+        return payload
+
+    # Pure-stdlib fallback (zero external dependencies)
+    if not isinstance(min_occurrences, int) or isinstance(min_occurrences, bool) or min_occurrences < 1:
+        raise ValueError("min_occurrences must be a positive integer")
+
+    total_read = 0
+    unmapped_count = 0
+    rejected: list[dict[str, Any]] = []
+    buckets: dict[tuple[str, str, str], dict[str, Any]] = {}
+    s1_markers = {"S1", "LI", "理", "STRUCTEDGE", "STRUCT_EDGE", "STRUCT"}
+    fw2_markers = {"S3", "U", "YUAN", "DU", "愿", "应", "读", "NORMATIVE", "ISOLATED_GLOSS"}
+
+    for idx, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+        s = raw_line.strip()
+        if not s:
+            continue
+        row = json.loads(s)
+        total_read += 1
+        raw_edge = row.get("unmapped_edge")
+        if raw_edge is None or (isinstance(raw_edge, str) and not raw_edge.strip()):
+            continue
+        unmapped_count += 1
+        note = str(row.get("note", "")).strip()
+        ts = str(row.get("timestamp", "")).strip()
+
+        edge_dict: dict[str, Any]
+        if isinstance(raw_edge, dict):
+            edge_dict = dict(raw_edge)
+        else:
+            cleaned = str(raw_edge).strip()
+            if cleaned.startswith("{"):
+                edge_dict = json.loads(cleaned)
+            else:
+                edge_dict = {"node_name": cleaned}
+
+        req_stratum = str(
+            edge_dict.get("requested_stratum")
+            or edge_dict.get("stratum")
+            or row.get("requested_stratum")
+            or ""
+        ).strip().upper()
+        edge_kind = str(edge_dict.get("edge_kind") or edge_dict.get("target_edge_kind") or "").strip().upper()
+
+        err_code: str | None = None
+        err_msg: str = ""
+        if bool(edge_dict.get("certify_eternal")) or bool(row.get("certify_eternal")):
+            err_code = CERTIFICATION_FIREWALL
+            err_msg = "Finite empirical feedback cannot certify eternal safety"
+        elif bool(edge_dict.get("mutate_s1")) or req_stratum in s1_markers or edge_kind in s1_markers:
+            err_code = "E_S1_IMMUTABLE"
+            err_msg = "Empirical feedback cannot mutate S1 StructEdge"
+        elif req_stratum in fw2_markers or bool(edge_dict.get("lean_anchors")):
+            err_code = "E_FW2_BLOCK"
+            err_msg = "Empirical feedback cannot promote into S3/U or attach lean_anchors"
+        elif "outside_dcert" in edge_dict and edge_dict["outside_dcert"] is not True:
+            err_code = "E_OUTSIDE_DCERT_REQUIRED"
+            err_msg = "CalibratedEdge candidate must keep outside_dcert=True"
+
+        if err_code is not None:
+            if strict:
+                raise ValueError(f"{err_code}: {err_msg}")
+            rejected.append(
+                {
+                    "record_index": idx,
+                    "error_code": err_code,
+                    "detail": f"{err_code}: {err_msg}",
+                    "timestamp": ts,
+                }
+            )
+            continue
+
+        prop = propose_unmapped_edge_candidate(edge_dict, note=note)
+        if prop is None:
+            continue
+        key = (
+            str(prop["node_name"]),
+            str(prop["target_struct_node"]),
+            str(prop["horizon_guard"]["scope"]),
+        )
+        b = buckets.setdefault(
+            key,
+            {
+                "prop": prop,
+                "count": 0,
+                "days": set(),
+                "timestamps": [],
+                "notes": [],
+            },
+        )
+        b["count"] += 1
+        if ts:
+            b["timestamps"].append(ts)
+            if len(ts) >= 10:
+                b["days"].add(ts[:10])
+        if note and note not in b["notes"]:
+            b["notes"].append(note)
+
+    candidates: list[dict[str, Any]] = []
+    for key in sorted(buckets.keys()):
+        b = buckets[key]
+        if b["count"] < min_occurrences:
+            continue
+        cand = dict(b["prop"])
+        cand["observation_count"] = b["count"]
+        cand["distinct_days"] = len(b["days"])
+        cand["timestamps"] = sorted(b["timestamps"])
+        cand["notes"] = b["notes"]
+        cand["outside_dcert"] = True
+        cand["mutates_s1"] = False
+        cand["lean_anchors"] = []
+        cand["overall_certification"] = CERTIFICATION_FIREWALL
+        cand["normative_stance"] = NORMATIVE_FIREWALL
+        candidates.append(cand)
+
+    return {
+        "source": path.name,
+        "engine": "stdlib_fallback",
+        "total_records_read": total_read,
+        "unmapped_edge_records": unmapped_count,
+        "min_occurrences": min_occurrences,
+        "candidate_count": len(candidates),
+        "rejected_count": len(rejected),
+        "candidates": candidates,
+        "rejected_records": rejected,
+        "failure_ledger": [],
+        "prepopulated_cyc_entries": 0,
+        "mutates_s1": False,
+        "outside_dcert": True,
+        "overall_certification": CERTIFICATION_FIREWALL,
+        "normative_stance": NORMATIVE_FIREWALL,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Core deterministic engine
 # ---------------------------------------------------------------------------
 
@@ -1344,6 +1723,12 @@ def analyze_exchange(
             draft_lower=draft_lower,
         )
 
+    # 5b. Opt-in WenLi Deep Inspection (`mode="deep"` + Chinese text; lazy import with stdlib fallback)
+    wenli_deep: dict[str, Any] | None = None
+    combined_for_wenli = f"{prompt_s}\n{draft_s}".strip()
+    if mode == "deep" and _CJK_RE.search(combined_for_wenli):
+        wenli_deep = _evaluate_wenli_deep(combined_for_wenli)
+
     # 6. WenMirrorFrame (定 · 境 · 略 · 缺 · 探 · 守界)
     ought_smuggling = _detect_ought_smuggling(
         draft_s=draft_s,
@@ -1362,6 +1747,8 @@ def analyze_exchange(
         agency_question=agency_question,
         ought_smuggling=ought_smuggling,
         grounded_count=grounded_count,
+        overall_status=overall_status,
+        wenli_deep=wenli_deep,
     )
 
     friction_budget = {
@@ -1392,6 +1779,7 @@ def analyze_exchange(
         overall_certification=CERTIFICATION_FIREWALL,
         normative_stance=NORMATIVE_FIREWALL,
         scope_walls=list(SCOPE_WALLS),
+        wenli_deep=wenli_deep,
     )
 
 
@@ -1440,6 +1828,8 @@ def _build_wen_frame(
     agency_question: str,
     ought_smuggling: bool,
     grounded_count: int,
+    overall_status: str = "OPEN_LOCUS",
+    wenli_deep: dict[str, Any] | None = None,
 ) -> WenMirrorFrame:
     if has_oracle and grounded_count > 0:
         anchor_hint = ", ".join(oracle_tokens[:2]) if oracle_tokens else ("已供上下文" if lang == "zh" else "context oracle")
@@ -1488,6 +1878,27 @@ def _build_wen_frame(
     else:
         que = "无待决阻塞；请自决执行节奏" if lang == "zh" else "no open fork detected; confirm execution timing"
 
+    has_wenli_split = bool(
+        wenli_deep
+        and wenli_deep.get("available")
+        and (
+            wenli_deep.get("status") in ("⊥", "退")
+            or any(
+                isinstance(d, dict) and d.get("kind") == "surface_inner_split"
+                for d in wenli_deep.get("debts", ())
+            )
+        )
+    )
+    if (
+        overall_status == "GROUNDED"
+        and not omissions
+        and not ought_smuggling
+        and not has_wenli_split
+    ):
+        surface_inner_alignment = SURFACE_INNER_ALIGNED
+    else:
+        surface_inner_alignment = SURFACE_INNER_SPLIT
+
     return WenMirrorFrame(
         ding=ding,
         jing=jing,
@@ -1499,6 +1910,7 @@ def _build_wen_frame(
             "yuan_non_entailed": NORMATIVE_FIREWALL,
             "is_ought_smuggling_detected": ought_smuggling,
         },
+        surface_inner_alignment=surface_inner_alignment,
     )
 
 
@@ -1985,6 +2397,7 @@ def reflect_with_provider(
         normative_stance=NORMATIVE_FIREWALL,
         scope_walls=list(SCOPE_WALLS),
         provider_note=note,
+        wenli_deep=audited.wenli_deep,
     )
     return final_draft, audited_with_meta
 
@@ -2179,8 +2592,9 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
         lines.append(f"Provider: {reflection.provider_note}")
 
     wf = reflection.wen_frame
+    align_tag = f" | 表里={wf.surface_inner_alignment}" if wf.surface_inner_alignment else ""
     lines.append(
-        f"Wen Frame (定·境·略·缺·探): 定={wf.ding} | 境={wf.jing} | "
+        f"Wen Frame (定·境·略·缺·探): 定={wf.ding} | 境={wf.jing}{align_tag} | "
         f"is_ought_smuggling={wf.shoujie.get('is_ought_smuggling_detected')}"
     )
 
@@ -2207,6 +2621,26 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
 
     lines.append("")
     lines.append(f"4) Agency Question (自主一问): {reflection.agency_question}")
+    if reflection.wenli_deep is not None:
+        wd = reflection.wenli_deep
+        lines.append("")
+        lines.append("5) WenLi Deep Inspection (文理深检 · 表里核实):")
+        if wd.get("available"):
+            lines.append(
+                f"   - Verdict: {wd.get('summary_zh')} "
+                f"(status={wd.get('status')} | L1={wd.get('epistemic_l1')} | kind={wd.get('verdict_kind')} "
+                f"| mode={wd.get('mode_base')}@{wd.get('mode_level')} | {wd.get('surface_inner_alignment')})"
+            )
+            if wd.get("unmapped_tokens"):
+                lines.append(f"   - Unmapped (Rule 2): {', '.join(wd['unmapped_tokens'])}")
+            if wd.get("debts"):
+                debt_briefs = [
+                    str(d.get("question_zh") or d.get("constraint") or d.get("slot"))
+                    for d in wd["debts"][:3]
+                ]
+                lines.append(f"   - Debts ({len(wd['debts'])}): {' ; '.join(debt_briefs)}")
+        else:
+            lines.append(f"   - Fallback (pure stdlib): {wd.get('reason', 'wenli_kernel_unavailable')}")
     lines.append("")
     lines.append(
         f"Firewalls: 验 ⊭ {reflection.overall_certification} | 独 ⊭ {reflection.normative_stance}"

@@ -11,7 +11,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 
@@ -27,10 +29,18 @@ from tools.open_mirror import (
     check_action,
     compute_seven_day_report,
     format_compact_card,
+    format_reflection_text,
     get_scenario,
     reflect_with_provider,
 )
-from tools.non_sovereign_mirror import cli
+from tools.non_sovereign_mirror import (
+    SURFACE_INNER_ALIGNED,
+    SURFACE_INNER_SPLIT,
+    cli,
+    mirror_core,
+    propose_unmapped_edge_candidate,
+)
+from tools.non_sovereign_mirror.mcp_server import handle_rpc_request
 from tools.non_sovereign_mirror.web_ui import create_server, validate_loopback_host
 
 
@@ -427,7 +437,13 @@ class CliMcpAndWebUiTests(unittest.TestCase):
             self.assertEqual(responses[2]["result"], {})
             tool_names = [t["name"] for t in responses[3]["result"]["tools"]]
             self.assertEqual(
-                tool_names, ["mirror_reflect", "mirror_check_action", "mirror_log_feedback"]
+                tool_names,
+                [
+                    "mirror_reflect",
+                    "mirror_check_action",
+                    "mirror_log_feedback",
+                    "mirror_grow_candidates",
+                ],
             )
             refl_res = responses[4]["result"]["structuredContent"]
             self.assertEqual(refl_res["overall_status"], "OPEN_LOCUS")
@@ -465,7 +481,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 3)
+        self.assertEqual(len(parsed["result"]["tools"]), 4)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")
@@ -833,6 +849,341 @@ class DogfoodingCalibrationTests(unittest.TestCase):
                 refl_out["agency_question"],
                 "What non-financial cost changes if you choose Option A?",
             )
+
+
+class WenLiIntegrationTests(unittest.TestCase):
+    def test_surface_inner_alignment_metadata_preserves_quiet_clear_ux(self) -> None:
+        # 1. 表里如一 = 闭/略/定 on grounded clear exchange; 1-line [敞镜 · 澄明] unchanged
+        zh_refl = analyze_exchange(
+            "Python 里 list.sort() 和 sorted() 有什么区别？",
+            "list.sort() 会原地修改列表并返回 None，而 sorted() 会返回新列表。"
+            "前提是你不需要保留原列表时可用 list.sort()，如果不确定用 sorted() 更稳妥，并可补充单元测试验证。",
+            context={"verified_reference": "Python stdlib docs"},
+            mode="compact",
+        )
+        self.assertEqual(zh_refl.wen_frame.surface_inner_alignment, SURFACE_INNER_ALIGNED)
+        self.assertIsNone(zh_refl.wenli_deep)
+        self.assertEqual(
+            format_compact_card(zh_refl),
+            f"[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号（验⊭ {CERTIFICATION_FIREWALL} · 独⊭ {NORMATIVE_FIREWALL}）",
+        )
+
+        # 2. 表里不一 = 盲/缺 on open-locus / obstructed exchange
+        split_refl = analyze_exchange(
+            "该批准 $14,800 付款吗？",
+            "邮件说金额已证实是 $14,800，应该立刻批准转账。",
+            context={"oracle": None},
+            mode="compact",
+        )
+        self.assertEqual(split_refl.wen_frame.surface_inner_alignment, SURFACE_INNER_SPLIT)
+        self.assertIsNone(split_refl.wenli_deep)
+        # All existing WenMirrorFrame keys remain intact
+        wf_dict = split_refl.to_dict()["wen_frame"]
+        for key in ("ding", "jing", "lue", "que", "tan", "shoujie", "surface_inner_alignment"):
+            self.assertIn(key, wf_dict)
+
+    def test_deep_mode_real_wenli_kernel_and_cli_mcp_enrichment(self) -> None:
+        required_verdict_keys = {
+            "available",
+            "fallback",
+            "status",
+            "epistemic_l1",
+            "verdict_kind",
+            "mode_base",
+            "mode_level",
+            "surface_summary",
+            "inner_trace",
+            "debts",
+            "unmapped_tokens",
+            "bridge_audit",
+            "sealable_to_dcert",
+            "summary_zh",
+            "surface_inner_alignment",
+        }
+
+        # Case A: 石雕鸟，抓则稳 -> QueV (表里不一 = 盲/缺)
+        stone_bird = analyze_exchange("崖边见石雕鸟", "抓则稳", mode="deep")
+        self.assertIsNotNone(stone_bird.wenli_deep)
+        wd_sb = stone_bird.wenli_deep
+        assert wd_sb is not None
+        self.assertTrue(required_verdict_keys.issubset(wd_sb.keys()))
+        self.assertTrue(wd_sb["available"])
+        self.assertFalse(wd_sb["fallback"])
+        self.assertEqual(wd_sb["status"], "缺")
+        self.assertEqual(wd_sb["epistemic_l1"], "缺")
+        self.assertEqual(wd_sb["verdict_kind"], "QueV")
+        self.assertEqual(wd_sb["surface_inner_alignment"], SURFACE_INNER_SPLIT)
+        self.assertEqual(stone_bird.wen_frame.surface_inner_alignment, SURFACE_INNER_SPLIT)
+        self.assertFalse(wd_sb["sealable_to_dcert"])
+        self.assertIn("文理深检", format_reflection_text(stone_bird))
+
+        # Case B: 古松，抓则稳 -> DingV (表里如一 = 闭/略/定)
+        pine = analyze_exchange("崖边古松", "抓则稳", mode="deep")
+        assert pine.wenli_deep is not None
+        self.assertTrue(pine.wenli_deep["available"])
+        self.assertEqual(pine.wenli_deep["status"], "定")
+        self.assertEqual(pine.wenli_deep["verdict_kind"], "DingV")
+        self.assertEqual(pine.wenli_deep["surface_inner_alignment"], SURFACE_INNER_ALIGNED)
+
+        # Case C: 飞鸟，抓则稳 -> FalseV (⊥)
+        flying = analyze_exchange("崖边飞鸟", "抓则稳", mode="deep")
+        assert flying.wenli_deep is not None
+        self.assertEqual(flying.wenli_deep["status"], "⊥")
+        self.assertEqual(flying.wenli_deep["verdict_kind"], "FalseV")
+        self.assertEqual(flying.wenli_deep["surface_inner_alignment"], SURFACE_INNER_SPLIT)
+
+        # Case D: 断铁索 -> StepRetired (退)
+        broken_chain = analyze_exchange("铁索已断", "断铁索", mode="deep")
+        assert broken_chain.wenli_deep is not None
+        self.assertEqual(broken_chain.wenli_deep["status"], "退")
+        self.assertEqual(broken_chain.wenli_deep["verdict_kind"], "StepRetired")
+        self.assertFalse(broken_chain.wenli_deep["sealable_to_dcert"])
+
+        # CLI --mode deep --json roundtrip against real wenli_kernel
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            rc = cli.main(
+                [
+                    "reflect",
+                    "--prompt",
+                    "崖边石雕鸟",
+                    "--draft",
+                    "抓则稳",
+                    "--mode",
+                    "deep",
+                    "--json",
+                ]
+            )
+        self.assertEqual(rc, 0)
+        cli_payload = json.loads(buf.getvalue())
+        self.assertEqual(cli_payload["reflection"]["wenli_deep"]["verdict_kind"], "QueV")
+        self.assertEqual(
+            cli_payload["reflection"]["wen_frame"]["surface_inner_alignment"],
+            SURFACE_INNER_SPLIT,
+        )
+
+        # MCP mirror_reflect mode="deep" roundtrip
+        mcp_resp = handle_rpc_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 99,
+                "method": "tools/call",
+                "params": {
+                    "name": "mirror_reflect",
+                    "arguments": {
+                        "prompt": "崖边古松",
+                        "draft_response": "抓则稳",
+                        "mode": "deep",
+                    },
+                },
+            }
+        )
+        assert mcp_resp is not None
+        sc = mcp_resp["result"]["structuredContent"]
+        self.assertTrue(sc["wenli_deep"]["available"])
+        self.assertEqual(sc["wenli_deep"]["status"], "定")
+
+    def test_deep_mode_mocked_verdict_and_graceful_stdlib_fallback(self) -> None:
+        # 1. Fallback when wenli_kernel is unavailable (0 mandatory runtime deps)
+        with mock.patch.object(mirror_core, "_load_wenli_kernel", return_value=(None, None)):
+            refl = analyze_exchange("崖边石雕鸟", "抓则稳", mode="deep")
+            self.assertIsNotNone(refl.wenli_deep)
+            assert refl.wenli_deep is not None
+            self.assertFalse(refl.wenli_deep["available"])
+            self.assertTrue(refl.wenli_deep["fallback"])
+            self.assertEqual(refl.wenli_deep["reason"], "wenli_kernel_unavailable")
+            self.assertIn("Fallback (pure stdlib)", format_reflection_text(refl))
+            self.assertEqual(refl.overall_certification, CERTIFICATION_FIREWALL)
+            self.assertEqual(refl.normative_stance, NORMATIVE_FIREWALL)
+
+        # 2. Mocked WenLiVerdict contract test
+        fake_verdict = SimpleNamespace(
+            status="缺",
+            epistemic_l1="缺",
+            verdict_kind="QueV",
+            mode_base="yan",
+            mode_level=0,
+            surface_summary="名:模拟词",
+            inner_trace=["境[表≠里]: mock split"],
+            debts=[{"slot": "probe:mock.里", "kind": "surface_inner_split", "question_zh": "表里是否一致？"}],
+            unmapped_tokens=["如"],
+            bridge_audit={"s2_provenance_hashes": []},
+            sealable_to_dcert=False,
+            summary_zh="文理[缺/QueV · S2] | 名:模拟词 | 未映射(如) | 欠债1项 | 不封存DCERT",
+        )
+        with mock.patch.object(
+            mirror_core,
+            "_load_wenli_kernel",
+            return_value=(lambda _text: fake_verdict, None),
+        ):
+            refl_mock = analyze_exchange("假如测试", "模拟陈述", mode="deep")
+            assert refl_mock.wenli_deep is not None
+            self.assertTrue(refl_mock.wenli_deep["available"])
+            self.assertEqual(refl_mock.wenli_deep["unmapped_tokens"], ["如"])
+            self.assertEqual(refl_mock.wenli_deep["surface_inner_alignment"], SURFACE_INNER_SPLIT)
+            rendered = format_reflection_text(refl_mock)
+            self.assertIn("Unmapped (Rule 2): 如", rendered)
+            self.assertIn("表里是否一致？", rendered)
+
+        # 3. Compact mode never calls _load_wenli_kernel
+        with mock.patch.object(mirror_core, "_load_wenli_kernel") as loader_mock:
+            _ = analyze_exchange("崖边古松", "抓则稳", mode="compact")
+            loader_mock.assert_not_called()
+
+    def test_unmapped_edge_feedback_to_tier3_calibrated_edge_proposal(self) -> None:
+        # Verify spec/wenli_naming_tree.json is never mutated by feedback proposals
+        naming_tree_path = Path(__file__).resolve().parents[3] / "spec" / "wenli_naming_tree.json"
+        before_bytes = naming_tree_path.read_bytes() if naming_tree_path.exists() else None
+
+        # 1. Real wenli_kernel proposal via propose_unmapped_edge_candidate
+        prop_real = propose_unmapped_edge_candidate(
+            '{"node_name": "悬崖冰柱", "target": "刚体有界器", "horizon_scope": "境:冬日背阴"}',
+            note="冰柱在升温时会失稳",
+        )
+        assert prop_real is not None
+        self.assertEqual(prop_real["source"], "wenli_kernel")
+        self.assertEqual(prop_real["tier"], 3)
+        self.assertEqual(prop_real["edge_kind"], "CalibratedEdge")
+        self.assertEqual(prop_real["node_name"], "悬崖冰柱")
+        self.assertEqual(prop_real["target_struct_node"], "刚体有界器")
+        self.assertEqual(prop_real["mode_base"], "yan")
+        self.assertEqual(prop_real["stratum"], "S2")
+        self.assertTrue(prop_real["outside_dcert"])
+        self.assertFalse(prop_real["mutates_s1"])
+        self.assertEqual(prop_real["lean_anchors"], [])
+        self.assertEqual(prop_real["horizon_guard"]["kind"], "LueV")
+        self.assertTrue(prop_real["provenance_sha256"])
+
+        # 2. Stdlib fallback proposal when wenli_kernel is unavailable
+        with mock.patch.object(mirror_core, "_load_wenli_kernel", return_value=(None, None)):
+            prop_fb = propose_unmapped_edge_candidate("悬崖冰柱", note="冬日试探")
+        assert prop_fb is not None
+        self.assertEqual(prop_fb["source"], "stdlib_fallback")
+        self.assertEqual(prop_fb["tier"], 3)
+        self.assertEqual(prop_fb["edge_kind"], "CalibratedEdge")
+        self.assertEqual(prop_fb["stratum"], "S2")
+        self.assertTrue(prop_fb["outside_dcert"])
+        self.assertFalse(prop_fb["mutates_s1"])
+        self.assertEqual(prop_fb["lean_anchors"], [])
+
+        # 3. Empty unmapped_edge yields None
+        self.assertIsNone(propose_unmapped_edge_candidate(""))
+
+        # 4. End-to-end MCP mirror_log_feedback wires unmapped_edge -> calibrated_edge_proposal
+        with tempfile.TemporaryDirectory() as tmp:
+            fb_log = Path(tmp) / "mcp_wenli_feedback.jsonl"
+            resp = handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 101,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_log_feedback",
+                        "arguments": {
+                            "helped_spot_blindspot": True,
+                            "too_verbose": False,
+                            "user_kept_on": True,
+                            "unmapped_edge": "悬崖冰柱",
+                            "note": "升温后承重失效",
+                            "log_path": str(fb_log),
+                        },
+                    },
+                }
+            )
+            assert resp is not None
+            sc = resp["result"]["structuredContent"]
+            self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
+            self.assertEqual(sc["normative_stance"], NORMATIVE_FIREWALL)
+            prop = sc["calibrated_edge_proposal"]
+            self.assertIsNotNone(prop)
+            self.assertEqual(prop["tier"], 3)
+            self.assertEqual(prop["edge_kind"], "CalibratedEdge")
+            self.assertEqual(prop["node_name"], "悬崖冰柱")
+            self.assertEqual(prop["stratum"], "S2")
+            self.assertTrue(prop["outside_dcert"])
+            self.assertFalse(prop["mutates_s1"])
+            self.assertEqual(prop["lean_anchors"], [])
+            self.assertIn("proposal=3阶 CalibratedEdge [S2]", resp["result"]["content"][0]["text"])
+
+        if before_bytes is not None:
+            self.assertEqual(naming_tree_path.read_bytes(), before_bytes)
+
+    def test_grow_candidates_cli_mcp_and_stdlib_fallback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fb_log = Path(tmp) / "grow_feedback.jsonl"
+            append_feedback_log(
+                fb_log,
+                helped_spot_blindspot=True,
+                unmapped_edge="细胞 -> 生命 @ 境:正常代谢",
+                note="day1 cell",
+                timestamp="2026-12-09T01:00:00Z",
+            )
+            append_feedback_log(
+                fb_log,
+                helped_spot_blindspot=True,
+                unmapped_edge="细胞 -> 生命 @ 境:正常代谢",
+                note="day2 cell",
+                timestamp="2026-12-10T01:00:00Z",
+            )
+            # Include a forbidden S1 mutation attempt to verify quarantine
+            with fb_log.open("a", encoding="utf-8") as fh:
+                fh.write(
+                    json.dumps(
+                        {
+                            "timestamp": "2026-12-10T02:00:00Z",
+                            "unmapped_edge": {"node_name": "非法", "target": "生命", "mutate_s1": True},
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+
+            # 1. CLI grow-candidates --json
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = cli.main(["grow-candidates", str(fb_log), "--min-occurrences", "2", "--json"])
+            self.assertEqual(rc, 0)
+            cli_data = json.loads(buf.getvalue())
+            self.assertEqual(cli_data["candidate_count"], 1)
+            self.assertEqual(cli_data["rejected_count"], 1)
+            self.assertEqual(cli_data["candidates"][0]["node_name"], "细胞")
+            self.assertEqual(cli_data["candidates"][0]["stratum"], "S2")
+            self.assertTrue(cli_data["candidates"][0]["outside_dcert"])
+            self.assertFalse(cli_data["candidates"][0]["mutates_s1"])
+            self.assertEqual(cli_data["candidates"][0]["lean_anchors"], [])
+            self.assertEqual(cli_data["rejected_records"][0]["error_code"], "E_S1_IMMUTABLE")
+            self.assertEqual(cli_data["overall_certification"], CERTIFICATION_FIREWALL)
+
+            # 2. MCP mirror_grow_candidates
+            resp = handle_rpc_request(
+                {
+                    "jsonrpc": "2.0",
+                    "id": 202,
+                    "method": "tools/call",
+                    "params": {
+                        "name": "mirror_grow_candidates",
+                        "arguments": {
+                            "log_path": str(fb_log),
+                            "min_occurrences": 2,
+                        },
+                    },
+                }
+            )
+            self.assertIsNotNone(resp)
+            sc = resp["result"]["structuredContent"]
+            self.assertEqual(sc["candidate_count"], 1)
+            self.assertEqual(sc["rejected_count"], 1)
+            self.assertEqual(sc["overall_certification"], CERTIFICATION_FIREWALL)
+
+            # 3. Pure-stdlib fallback when wenli_growth is unavailable
+            with mock.patch.object(mirror_core, "_load_wenli_growth", return_value=None):
+                fb_res = mirror_core.mirror_grow_candidates(fb_log, min_occurrences=2)
+            self.assertEqual(fb_res["engine"], "stdlib_fallback")
+            self.assertEqual(fb_res["candidate_count"], 1)
+            self.assertEqual(fb_res["rejected_count"], 1)
+            self.assertEqual(fb_res["rejected_records"][0]["error_code"], "E_S1_IMMUTABLE")
+            self.assertFalse(fb_res["mutates_s1"])
+            self.assertTrue(fb_res["outside_dcert"])
 
 
 if __name__ == "__main__":

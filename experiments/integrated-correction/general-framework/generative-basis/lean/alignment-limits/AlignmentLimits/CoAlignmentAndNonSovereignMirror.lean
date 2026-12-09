@@ -91,31 +91,20 @@ def iterNat {S : Type} (f : S → S) : Nat → S → S
   | 0, s => s
   | t + 1, s => f (iterNat f t s)
 
-theorem sub_le_one_of_le : ∀ {a b : Nat}, a ≤ b → a - 1 ≤ b - 1
-  | 0, _, _ => Nat.zero_le _
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, h => Nat.le_of_succ_le_succ h
+theorem sub_le_one_of_le {a b : Nat} (h : a ≤ b) : a - 1 ≤ b - 1 :=
+  Nat.sub_le_sub_right h 1
 
 theorem sub_le_pred_of_lt {e inc dec : Nat} (hLt : inc < dec) (hPos : 1 ≤ e) :
     e + inc - dec ≤ e - 1 := by
-  have h1 : inc + 1 ≤ dec := hLt
-  have h2 : (e - 1) + (inc + 1) = e + inc := by
-    have he : e = (e - 1) + 1 := (Becoming.Naturals.sub_add_cancel hPos).symm
-    calc (e - 1) + (inc + 1) = ((e - 1) + 1) + inc := by
-          rw [Nat.add_comm inc 1, ← Nat.add_assoc]
-      _ = e + inc := by rw [← he]
-  have h3 : e + inc ≤ dec + (e - 1) := by
-    rw [← h2, Nat.add_comm dec (e - 1)]
-    exact Nat.add_le_add_left h1 (e - 1)
-  cases Nat.le_total dec (e + inc) with
-  | inl hLe =>
-    have h4 : dec + (e + inc - dec) ≤ dec + (e - 1) := by
-      rw [Becoming.Naturals.add_sub_of_le hLe]
-      exact h3
-    exact Becoming.Naturals.le_of_add_le_add_left h4
-  | inr hGe =>
-    rw [Becoming.sub_eq_zero_of_le hGe]
-    exact Nat.zero_le _
+  cases e with
+  | zero => exact False.elim (Nat.not_succ_le_zero 0 hPos)
+  | succ k =>
+    refine Becoming.Naturals.sub_le_of_le_add ?_
+    change k + 1 + inc ≤ dec + k
+    have h1 : k + (inc + 1) ≤ k + dec := Nat.add_le_add_left hLt k
+    have h2 : k + 1 + inc = k + (inc + 1) :=
+      Eq.trans (Nat.add_assoc k 1 inc) (congrArg (k + ·) (Nat.add_comm 1 inc))
+    exact Nat.le_trans (Nat.le_of_eq h2) (Nat.le_trans h1 (Nat.le_of_eq (Nat.add_comm k dec)))
 
 theorem iter_drain_le {S : Type} (ecoOf : S → Nat) (f : S → S)
     (hDrop : ∀ s, 1 ≤ ecoOf s → ecoOf (f s) ≤ ecoOf s - 1)
