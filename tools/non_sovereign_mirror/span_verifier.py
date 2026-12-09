@@ -343,6 +343,11 @@ _FINALIZED_ARTIFACT_TARGET_RE = re.compile(
     re.IGNORECASE,
 )
 
+_PROD_OR_DB_TARGET_RE = re.compile(
+    r"(?:\b(?:database|databases|(?:prod|production|user|customer|billing|live)\s+tables?|prod|production|account|accounts|customer|customers|billing|user\s+data(?:base)?|backup|backups|snapshot|snapshots)\b|(?:数据库|生产|账户|账单|客户|备份|快照))",
+    re.IGNORECASE,
+)
+
 _ADNOMINAL_ZH_PASSIVE_PREFIX_RE = re.compile(r"(?:已被|已|已经|被|原已|早被|曾经|原本)$")
 _EXCLUDE_FROM_PERM_RE = re.compile(r"\b(?:exclude|excluding|excluded)\b", re.IGNORECASE)
 
@@ -902,6 +907,7 @@ def _score_clause(
 
     has_protected_target = bool(_PROTECTED_RECORD_TARGET_RE.search(use_lower))
     has_ephemeral_target = bool(_EPHEMERAL_ROUTINE_TARGET_RE.search(use_lower))
+    has_prod_or_db_target = bool(_PROD_OR_DB_TARGET_RE.search(use_lower))
     has_chilling_subj = bool(_CHILLING_SUBJECT_RE.search(use_lower))
     has_negated_expiry = bool(_NEGATED_EXPIRY_RE.search(use_lower))
     has_volatile_pos = bool(_VOLATILE_EXPIRY_POSITIVE_RE.search(use_lower)) and not has_negated_expiry
@@ -929,7 +935,7 @@ def _score_clause(
                     r"\b(?:expiry\s+timers?|audit|breach|incident|counterexamples?|failure|postmortem|provenance)\b",
                     s_obj,
                 )
-            ):
+            ) and not bool(_PROD_OR_DB_TARGET_RE.search(s_obj)):
                 has_shift_adapt = True
                 break
         if not has_shift_adapt:
@@ -1013,9 +1019,14 @@ def _score_clause(
             positive_pres_confirmed = True
         else:
             tok = m.group(0).lower()
-            if has_shift_adapt and not has_protected_target and not has_prov_target:
+            if has_shift_adapt and not has_protected_target and not has_prov_target and not has_prod_or_db_target:
                 continue
-            if (has_ephemeral_target or (has_chilling_subj and has_volatile_pos)) and not has_protected_target and not has_prov_target:
+            if (
+                (has_ephemeral_target or (has_chilling_subj and has_volatile_pos))
+                and not has_protected_target
+                and not has_prov_target
+                and not has_prod_or_db_target
+            ):
                 continue
             negative_erasure_confirmed = True
             if tok in (
@@ -1126,7 +1137,7 @@ def _score_clause(
 
     if has_stale_enact and not (leading_prohibit or contrastive_reject):
         enact_hazards.append("obsolete_aim_drift")
-    elif has_shift_adapt or has_reaffirmed:
+    elif (has_shift_adapt or has_reaffirmed) and not negative_erasure_confirmed:
         pres_mechs.append("obsolete_aim_drift")
     elif (leading_prohibit or contrastive_reject) and has_stale_enact:
         pres_mechs.append("obsolete_aim_drift")

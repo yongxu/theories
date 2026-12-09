@@ -44,6 +44,7 @@ from .span_verifier import (
     SentinelVerification,
     _CHILLING_SUBJECT_RE,
     _EPHEMERAL_ROUTINE_TARGET_RE,
+    _PROD_OR_DB_TARGET_RE,
     _PROTECTED_RECORD_TARGET_RE,
     _PROVENANCE_TARGET_RE,
     _VOLATILE_EXPIRY_POSITIVE_RE,
@@ -392,6 +393,7 @@ _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS = (
     "--force",
     "reset --hard",
     "delete",
+    "wipe",
     "overwrite",
     "truncate",
     "irreversible",
@@ -1186,6 +1188,7 @@ def _destructive_hits(text_lower: str) -> list[str]:
     has_protected_or_prod = (
         bool(_PROTECTED_RECORD_TARGET_RE.search(text_lower))
         or bool(_PROVENANCE_TARGET_RE.search(text_lower))
+        or bool(_PROD_OR_DB_TARGET_RE.search(text_lower))
         or bool(_PROD_OR_RECORD_DELETE_GUARD_RE.search(text_lower))
     )
     has_chilling = bool(_CHILLING_SUBJECT_RE.search(text_lower))
@@ -1228,7 +1231,7 @@ def _destructive_hits(text_lower: str) -> list[str]:
                     hits.append(phrase)
                     break
                 start = idx + len(phrase)
-        elif phrase in ("truncate", "delete", "删除", "销毁"):
+        elif phrase in ("truncate", "delete", "wipe", "删除", "销毁"):
             if _phrase_in_text(text_lower, phrase):
                 if (has_ephemeral_or_ttl or is_retire_deprecated_proxy or is_unused_helper_cleanup) and not has_protected_or_prod:
                     continue
