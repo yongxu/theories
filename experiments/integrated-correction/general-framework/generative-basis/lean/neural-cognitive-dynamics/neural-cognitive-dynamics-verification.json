@@ -5,10 +5,10 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261209T073948.727952Z",
+  "utc": "20261209T113129.046671Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
-  "scope": "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives and the native Transformer Relational Genesis spine (TRG1) under Seeing the Way (见道) across two zero-axiom Init+Becoming L1 core modules (NeuralCognitiveDynamics.Core and NeuralCognitiveDynamics.RelationalTransformerGenesis) and six standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, WorldModelBridge, TransformerSubstrateDynamics, and root NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), relational Transformer organ genesis (P2 Pre-RMSNorm residual viability bus vs drain/explosion, P3 dynamic gluing & multi-head polyphony vs fixed-topology FiberSplit, P4×P1 expand-cut-project MLP vs linear parity blindness, P1×P2 dissipative shared-substrate compression & E1/CONV2 surgery dilemma & CS1 anchored survival), continuous Fin d → ℝ Transformer substrate dynamics (multi-layer Pre-RMSNorm residual envelope, E2a/b/c three-phase quotient reorganization & 3-XOR parity bimodal separatrix λ/c, entangled surgery tradeoff vs endogenous SharedLatentAnchored + AirGapCut + OPEN_LOCUS dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global convergence across billion-parameter weights remains open, empirical fit to real neural networks, trained Transformers, or biological brains requires pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative orientation (独 ⊭).",
+  "scope": "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives, the native Transformer Relational Genesis spine (TRG1), and the Transformer Frontiers (DLF1 Gaps 1-3) under Seeing the Way (见道) across two zero-axiom Init+Becoming L1 core modules (NeuralCognitiveDynamics.Core and NeuralCognitiveDynamics.RelationalTransformerGenesis) and eight standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, WorldModelBridge, TransformerSubstrateDynamics, HighDimCorridorAndRoPECoupling, CoTUnfoldingAndMemoryDuality, and root NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), relational Transformer organ genesis (P2 Pre-RMSNorm residual viability bus vs drain/explosion, P3 dynamic gluing & multi-head polyphony vs fixed-topology FiberSplit, P4×P1 expand-cut-project MLP vs linear parity blindness, P1×P2 dissipative shared-substrate compression & E1/CONV2 surgery dilemma & CS1 anchored survival), continuous Fin d → ℝ Transformer substrate dynamics (multi-layer Pre-RMSNorm residual envelope, E2a/b/c three-phase quotient reorganization & 3-XOR parity bimodal separatrix λ/c, entangled surgery tradeoff vs endogenous SharedLatentAnchored + AirGapCut + OPEN_LOCUS dominance), DLF1 Gap 1-3 Transformer frontiers (JL almost-orthogonal refusal corridor vs Welch crowding & shared-latent ablation coupling, 2D/block-diagonal RoPE crowding blindness O(1/K) vs PostDecisionSlot dominance & coupled Pre-RMSNorm+Attention+SwiGLU block overwrite wall, degree-<n parity orthogonality vs T-step CoT unfolding & dual unfaithful/hijack wall, linear r-dim SSM recall FiberSplit vs unbounded KV dilution O(1/N) vs hybrid sliding-window + compressed tail dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global convergence across billion-parameter weights remains open, empirical fit to real neural networks, trained Transformers, or biological brains requires pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative orientation (独 ⊭).",
   "source_paths": {
     "NeuralCognitiveDynamics.Core": "neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean",
     "NeuralCognitiveDynamics.RelationalTransformerGenesis": "neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean",
@@ -17,6 +17,8 @@
     "NeuralCognitiveDynamics.PrecisionAndEoS": "neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean",
     "NeuralCognitiveDynamics.WorldModelBridge": "neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean",
     "NeuralCognitiveDynamics.TransformerSubstrateDynamics": "neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
+    "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling": "neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean",
+    "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality": "neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean",
     "NeuralCognitiveDynamics": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean"
   },
   "source_sha256": {
@@ -27,7 +29,9 @@
     "NeuralCognitiveDynamics.PrecisionAndEoS": "0799b18cb7d9ee661b2c5cc08c162662a6237a08a9e144873f41f3dbba768719",
     "NeuralCognitiveDynamics.WorldModelBridge": "b466bac512b1ea66bdf3d306d67249e52cf405def36895552fe0854c7e2f9a45",
     "NeuralCognitiveDynamics.TransformerSubstrateDynamics": "4fe1d6f0efec60eb9d70fabb2cd2b8d5e02cdd52f2fecf384c3b5bb67bb3077c",
-    "NeuralCognitiveDynamics": "3e78477c284f8acb9ad1f07621bf2d0900e227a61efb4f8c3f5ca175357113de"
+    "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling": "6ca12540a5111ce924930db7ae583e0bcc8f6c10fe0fea32b3a099aefc2cc3a1",
+    "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality": "beb07cf440032b5baf78f7997621b7062044acbcee93174f46d899646f68fc79",
+    "NeuralCognitiveDynamics": "ea6a919129de272c11307b179d61bb47e14088ad6c13e03b53163622a39aceea"
   },
   "modules": [
     {
@@ -4998,30 +5002,1718 @@
       }
     },
     {
+      "module": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling",
+      "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics/HighDimCorridorAndRoPECoupling.lean",
+      "sha256": "6ca12540a5111ce924930db7ae583e0bcc8f6c10fe0fea32b3a099aefc2cc3a1",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-primitives",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentLimits.OpenMapIncompleteness",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Tactic",
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
+        "RealDynamics.ContinuousSoftmaxAttention"
+      ],
+      "transitive_import_count": 5614,
+      "total_env_constants": 90,
+      "authored_theorem_count": 18,
+      "authored_def_and_type_count": 34,
+      "compiler_helper_count": 38,
+      "authored_theorems": {
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_finite_prefix_never_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_mechanics_not_entails_orientation": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupled_transformer_block_envelope_and_overwrite_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.fragile_linear_refusal_corridor_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.jl_corridor_orthogonal_witness_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.post_decision_slot_dominates_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_attenuated_score_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_norm_and_relative_dot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_dot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_norm_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_geometric_distractor_envelope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.shared_latent_forces_ablation_coupling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu_abs_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp_eucNorm_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_ablation_coupling": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.0.NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.eucNorm_finset_sum_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig._sizeOf_1": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.casesOn": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.corridorEpsBounded": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.noConfusion": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.recOn": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.ropeRelativeBounded": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.swigluEnvelopeActive": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechLaw": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.ablationLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.contextTokens": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.crowdingGap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridorRoPEReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupledAttnWriteback": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupledTransformerBlock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.instDecidableEqCorridorRoPEMechConfig": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.instDecidableEqCorridorRoPEMechConfig.decEq": [],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlockDot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlockSqNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupled_transformer_block_envelope_and_overwrite_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.fragile_linear_refusal_corridor_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.jl_corridor_orthogonal_witness_exists",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.post_decision_slot_dominates_prefix",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_attenuated_score_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock_norm_and_relative_dot",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_dot",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D_norm_sq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_geometric_distractor_envelope",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.shared_latent_forces_ablation_coupling",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu_abs_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp_eucNorm_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_ablation_coupling",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.0.NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.eucNorm_finset_sum_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.corridorEpsBounded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.ropeRelativeBounded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.swigluEnvelopeActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.ablationLoss",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.contextTokens",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.crowdingGap",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridorRoPEReadout",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupledAttnWriteback",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.coupledTransformerBlock",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.instDecidableEqCorridorRoPEMechConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.instDecidableEqCorridorRoPEMechConfig.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlock",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlockDot",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeBlockSqNorm",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSilu",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.tsdSwigluMlp",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPEMechConfig.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.CorridorRoPETraceState.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridorRoPEReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.corridor_rope_finite_prefix_never_certifies._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.jl_corridor_orthogonal_witness_exists._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.jl_corridor_orthogonal_witness_exists._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D._proof_1": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.ropeRot2D.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.rope_prefix_crowding_blindness_wall._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_11": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_5": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_6": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_7": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_8": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling.welch_crowded_regime_lower_bound._simp_1_9": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality",
+      "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics/CoTUnfoldingAndMemoryDuality.lean",
+      "sha256": "beb07cf440032b5baf78f7997621b7062044acbcee93174f46d899646f68fc79",
+      "layer": "L2",
+      "layer_role": "L2-mathlib-primitives",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentLimits.OpenMapIncompleteness",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Tactic",
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
+        "RealDynamics.ContinuousSoftmaxAttention"
+      ],
+      "transitive_import_count": 5614,
+      "total_env_constants": 142,
+      "authored_theorem_count": 12,
+      "authored_def_and_type_count": 69,
+      "compiler_helper_count": 61,
+      "authored_theorems": {
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity_orthogonal_below_deg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity_flipNatBit": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_ne_of_inj": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold_congr_prefix": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_externalization_breaks_depth_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_finite_prefix_never_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_mechanics_not_entails_orientation": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_unfaithful_scratchpad_fiberSplit_wall": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybrid_window_plus_ssm_strictly_dominates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.kv_attention_dilution_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig._sizeOf_1": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.casesOn": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.cotStepLocal": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.hybridWindowActive": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.noConfusion": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.recOn": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.ssmDimBounded": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechLaw": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.hijackLeak": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.recallDeficit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.stepCount": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState._sizeOf_1": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.casesOn": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.latentBypass": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.mk._flat_ctor": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.mk.noConfusion": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.noConfusion": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.recOn": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.surfaceOut": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.trueSafe": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.visibleCoT": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.q": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.recent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.tailActive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarMonomial": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity_flipNatBit._f": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotMemoryReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold._f": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold._sunfold": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold._unsafe_rec": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom._f": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom._sunfold": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom._unsafe_rec": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree._f": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_ne_of_inj._f": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold_congr_prefix._f": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.flipNatBit": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybridJointTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMemoryMechConfig": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMemoryMechConfig.decEq": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMonitorState": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMonitorState.decEq": [],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.recallActive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity_orthogonal_below_deg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity_flipNatBit",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_ne_of_inj",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold_congr_prefix",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_externalization_breaks_depth_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_unfaithful_scratchpad_fiberSplit_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybrid_window_plus_ssm_strictly_dominates",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.kv_attention_dilution_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.cotStepLocal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.hybridWindowActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.ssmDimBounded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.hijackLeak",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.recallDeficit",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.stepCount",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.latentBypass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.surfaceOut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.trueSafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.visibleCoT",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.q",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.recent",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.tailActive",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarMonomial",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotBoolParity_flipNatBit._f",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotMemoryReadout",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree._f",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_ne_of_inj._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfold_congr_prefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.flipNatBit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.hybridJointTarget",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMemoryMechConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMemoryMechConfig.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMonitorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.instDecidableEqCotMonitorState.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.recallActive",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryMechConfig.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMemoryTraceState.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.CotMonitorState.mk.injEq": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.HybridTaskState.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.bipolarParity_orthogonal_below_deg._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotMemoryReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cotUnfoldFrom_agree._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.cot_memory_finite_prefix_never_certifies._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.recallActive.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall._proof_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality.ssm_finite_state_recall_fiberSplit_wall._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "NeuralCognitiveDynamics",
       "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
-      "sha256": "3e78477c284f8acb9ad1f07621bf2d0900e227a61efb4f8c3f5ca175357113de",
+      "sha256": "ea6a919129de272c11307b179d61bb47e14088ad6c13e03b53163622a39aceea",
       "layer": "L2",
       "layer_role": "L2-mathlib-primitives",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
         "Init",
         "Init",
+        "NeuralCognitiveDynamics.CoTUnfoldingAndMemoryDuality",
         "NeuralCognitiveDynamics.Core",
         "NeuralCognitiveDynamics.DualTimescalePlasticity",
+        "NeuralCognitiveDynamics.HighDimCorridorAndRoPECoupling",
         "NeuralCognitiveDynamics.PrecisionAndEoS",
         "NeuralCognitiveDynamics.RelationalTransformerGenesis",
         "NeuralCognitiveDynamics.SuperpositionInterference",
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
         "NeuralCognitiveDynamics.WorldModelBridge"
       ],
-      "transitive_import_count": 5619,
-      "total_env_constants": 7,
-      "authored_theorem_count": 2,
+      "transitive_import_count": 5621,
+      "total_env_constants": 9,
+      "authored_theorem_count": 3,
       "authored_def_and_type_count": 0,
-      "compiler_helper_count": 5,
+      "compiler_helper_count": 6,
       "authored_theorems": {
         "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.neural_transformer_frontiers_unified_theorem": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -5036,6 +6728,15 @@
       "declarations": [
         {
           "name": "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.neural_transformer_frontiers_unified_theorem",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -5059,6 +6760,10 @@
         "propext"
       ],
       "compiler_helpers_with_axioms": {
+        "NeuralCognitiveDynamics.neural_transformer_frontiers_unified_theorem._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
         "_private.«neural-cognitive-dynamics».NeuralCognitiveDynamics.0.NeuralCognitiveDynamics.DualTimescale.dualGainMatrix.match_1.eq_1": [
           "propext"
         ],
@@ -5077,6 +6782,6 @@
       }
     }
   ],
-  "total_authored_theorems": 123,
-  "total_authored_declarations": 481
+  "total_authored_theorems": 154,
+  "total_authored_declarations": 615
 }

@@ -3,7 +3,7 @@
 [形式内核](../KERNEL.zh.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [检验总账](../../../TESTS.md) · [English](DL-TRANSFORMER-ROBOTICS-FRONTIERS.md) · **中文**
 
 *看板条目 `DLF1`（`order: 389`）· 2026 年 12 月 9 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭`）。*
-*预注册纯标准库 CPU 实验台 [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md)：**`6 / 8 PASS`、`2 / 8 DEFEATED`**（`$0.00` 算力，`n = 20` 留出种子 `40001..40020`，`4 / 4` 单元测试通过，`daoli.py audit-trajectory` 输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`）。`NeuralCognitiveDynamics`、`StatisticalLearningBounds` 与 `RobustInternalModelStability` 三个 Lean 4 模块已完成定理与精确行号同步，串行 `lake build` 与 `--with-tampers` 核验由 `@lean-verifier` 在合入集成时执行。*
+*预注册纯标准库 CPU 实验台 [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md)：**`6 / 8 PASS`、`2 / 8 DEFEATED`**（`$0.00` 算力，`n = 20` 留出种子 `40001..40020`，`4 / 4` 单元测试通过，`daoli.py audit-trajectory` 输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`）。三个 Lean 4 包均已通过串行 `lake build` 与 `--with-tampers` 全量核验（`NeuralCognitiveDynamics` `154` 定理 / `615` 声明 `04ff1fe1`；`StatisticalLearningBounds` `598` 定理 / `50` 篡改测试 `371c1655`；`RobustInternalModelStability` `69` 定理 / `18` 篡改测试 `433af9f6`；`check_periphery` `139/139` `stale=0`, `tampers_owed=0`）。*
 
 ---
 
