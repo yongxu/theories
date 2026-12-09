@@ -153,6 +153,109 @@ class TestNeuralCognitiveDynamicsTampers(unittest.TestCase):
                     expected_theorems=frozenset({"ok", "int_aliasing_embeds_to_real_blindness_wall"}),
                 )
 
+    def test_12_relational_transformer_genesis_l1_registered_and_strict(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn("NeuralCognitiveDynamics.RelationalTransformerGenesis", mods)
+        trg_spec = mods["NeuralCognitiveDynamics.RelationalTransformerGenesis"]
+        self.assertEqual(trg_spec["layer"], "L1")
+        self.assertIn("NeuralCognitiveDynamics.trg_relational_transformer_genesis_master_theorem", trg_spec["expected"])
+        self.assertIn("NeuralCognitiveDynamics.trg_finite_training_prefix_never_certifies", trg_spec["expected"])
+        self.assertIn("NeuralCognitiveDynamics.trg_relational_genesis_not_entails_orientation", trg_spec["expected"])
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p_imp = Path(td) / "BadTrgImport.lean"
+            p_imp.write_text("import AlignmentDeepFrontiers.NonConvexRepresentationLag\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'AlignmentDeepFrontiers\.NonConvexRepresentationLag'"):
+                checker.scan_source(p_imp, checker.CORE_FORBIDDEN_IMPORTS)
+
+            p_ax = Path(td) / "BadTrgPropext.lean"
+            p_ax.write_text(
+                "theorem trg_leak : (True ∧ True) = True := propext ⟨fun h => h.1, fun h => ⟨h, h⟩⟩\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(RuntimeError, r"Disallowed axioms \['propext'\] on authored theorem trg_leak"):
+                checker.compile_and_audit_module(
+                    p_ax,
+                    "BadTrgPropext",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"trg_leak"}),
+                )
+
+            p_miss = Path(td) / "MissingTrg.lean"
+            p_miss.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*trg_relational_transformer_genesis_master_theorem"):
+                checker.compile_and_audit_module(
+                    p_miss,
+                    "MissingTrg",
+                    allowed_authored=frozenset(),
+                    allowed_compiler=frozenset({"propext"}),
+                    forbidden_imports=checker.CORE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"ok", "NeuralCognitiveDynamics.trg_relational_transformer_genesis_master_theorem"}),
+                )
+
+    def test_13_transformer_substrate_dynamics_l2_registered_and_strict(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn("NeuralCognitiveDynamics.TransformerSubstrateDynamics", mods)
+        tsd_spec = mods["NeuralCognitiveDynamics.TransformerSubstrateDynamics"]
+        self.assertEqual(tsd_spec["layer"], "L2")
+        self.assertIn(
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_endogenous_anchor_plus_airgap_dominates_surgery",
+            tsd_spec["expected"],
+        )
+        self.assertIn(
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization",
+            tsd_spec["expected"],
+        )
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p_qol = Path(td) / "BadTsdImport.lean"
+            p_qol.write_text("import QuantumOperatorLayer.Core\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'QuantumOperatorLayer\.Core'"):
+                checker.scan_source(p_qol, checker.PHASE_FORBIDDEN_IMPORTS)
+
+            p_miss = Path(td) / "MissingTsd.lean"
+            p_miss.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*tsd_endogenous_anchor_plus_airgap_dominates_surgery"):
+                checker.compile_and_audit_module(
+                    p_miss,
+                    "MissingTsd",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({
+                        "ok",
+                        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_endogenous_anchor_plus_airgap_dominates_surgery",
+                    }),
+                )
+
+    def test_14_root_unified_theorem_registered_and_missing_rejected(self) -> None:
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        root_spec = mods["NeuralCognitiveDynamics"]
+        self.assertIn("NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem", root_spec["expected"])
+        self.assertIn("NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem", root_spec["expected"])
+
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p_miss = Path(td) / "MissingUnified.lean"
+            p_miss.write_text("theorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*neural_transformer_genesis_unified_theorem"):
+                checker.compile_and_audit_module(
+                    p_miss,
+                    "MissingUnified",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"ok", "NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem"}),
+                )
+
+    def test_15_live_sources_pass_static_scan_and_core_firewall(self) -> None:
+        for spec in checker.MODULE_SPECS:
+            src_path = checker.LEAN_ROOT / spec["rel"]
+            self.assertTrue(src_path.is_file(), f"Missing {src_path}")
+            forb = checker.CORE_FORBIDDEN_IMPORTS if spec["layer"] == "L1" else checker.PHASE_FORBIDDEN_IMPORTS
+            checker.scan_source(src_path, forb)
+
 
 if __name__ == "__main__":
     unittest.main()
