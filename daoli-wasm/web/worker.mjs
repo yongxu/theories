@@ -7,6 +7,12 @@ import {
   fetchModuleBytes,
   instantiateBufferModule,
 } from '../runtime/daoli_host.mjs';
+import {
+  runCore7Print,
+  runSelfProofChain,
+  runSitopCompare,
+  runSitopTamper,
+} from './living_worker_ops.mjs';
 
 export { instantiateBufferModule };
 
@@ -30,6 +36,8 @@ const DIST_MODULE_NAME = Object.freeze({
   daoli_smt_wasm: 'daoli_smt_wasm',
   cgg: 'daoli_cgg_wasm',
   daoli_cgg_wasm: 'daoli_cgg_wasm',
+  'wen-sitop': 'wen-sitop',
+  wen_sitop: 'wen-sitop',
 });
 
 const HONEST_BOUNDARIES = Object.freeze({
@@ -2216,6 +2224,14 @@ function buildUnifiedFiberIrUnit(slotRes, abduceRes) {
 }
 
 export async function createHandler(readBytes = null, options = {}) {
+  const readRawDistBytes = async (distName) => {
+    if (readBytes) return await readBytes(distName);
+    const resp = await fetch(new URL(`./dist/${distName}.wasm`, import.meta.url));
+    if (!resp.ok) {
+      throw new Error(`Missing ${distName}.wasm (HTTP ${resp.status})`);
+    }
+    return new Uint8Array(await resp.arrayBuffer());
+  };
   const loadModule = readBytes
     ? async ({ module }) => {
         const distName = DIST_MODULE_NAME[module] ?? module;
@@ -2223,19 +2239,16 @@ export async function createHandler(readBytes = null, options = {}) {
         return {
           bytes,
           cacheKey: `custom:${distName}`,
-          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel',
+          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel' && distName !== 'wen-sitop',
         };
       }
     : async ({ module }) => {
         const distName = DIST_MODULE_NAME[module] ?? module;
-        const resp = await fetch(new URL(`./dist/${distName}.wasm`, import.meta.url));
-        if (!resp.ok) {
-          throw new Error(`Missing ${distName}.wasm (HTTP ${resp.status})`);
-        }
+        const bytes = await readRawDistBytes(distName);
         return {
-          bytes: new Uint8Array(await resp.arrayBuffer()),
+          bytes,
           cacheKey: `fetch:${distName}`,
-          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel',
+          strictExports: distName !== 'wen-stage2' && distName !== 'wen-kernel' && distName !== 'wen-sitop',
         };
       };
 
@@ -2243,6 +2256,21 @@ export async function createHandler(readBytes = null, options = {}) {
   const getModuleInvoker = async (name) => {
     const entry = await host.getInvoker({ module: name });
     return (op, input) => entry.invoke(op, input);
+  };
+  const tryGetModuleInvoker = async (name) => {
+    try {
+      return await getModuleInvoker(name);
+    } catch {
+      return null;
+    }
+  };
+  const readDistBytesOptional = async (name) => {
+    try {
+      const distName = DIST_MODULE_NAME[name] ?? name;
+      return await readRawDistBytes(distName);
+    } catch {
+      return null;
+    }
   };
 
   // Pre-load core, kernel, and stage0 at startup for backwards compatibility with v1.
@@ -2545,6 +2573,7 @@ export async function createHandler(readBytes = null, options = {}) {
       goal: [...tam.goalBytes],
       cache,
       lean4: elabRes.lean4 ?? null,
+      ...(typeof elabRes.core7_asm === 'string' ? { core7_asm: elabRes.core7_asm } : {}),
       overall_certification: HONEST_BOUNDARIES.overall_certification,
       boundaries: {
         ...HONEST_BOUNDARIES,
@@ -2918,6 +2947,7 @@ export async function createHandler(readBytes = null, options = {}) {
           certificate: [...tam.certBytes],
           goal: [...tam.goalBytes],
           lean4: elabRes.lean4 ?? null,
+          ...(typeof elabRes.core7_asm === 'string' ? { core7_asm: elabRes.core7_asm } : {}),
           declarations: elabRes.declarations ?? [],
           projections: {
             wen: projectUnifiedSurface(source, 'wen'),
@@ -3075,6 +3105,39 @@ export async function createHandler(readBytes = null, options = {}) {
       }
       case 'metadata':
         return json(await selectCompiler(compiler), compiler === 'stage2' ? 3 : 4, '');
+      case 'sitop_compare':
+        return runSitopCompare({
+          input,
+          tryGetModuleInvoker,
+          readDistJson: (f) => readDistJson(f, true),
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+          getElab,
+          verifyDualMirror,
+        });
+      case 'sitop_tamper':
+        return runSitopTamper({
+          input,
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+          verifyDualMirror,
+          applyDcertTamper,
+        });
+      case 'core7_print':
+        return runCore7Print({
+          input,
+          getElab,
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+        });
+      case 'self_proof_chain':
+        return runSelfProofChain({
+          input,
+          tryGetModuleInvoker,
+          readDistBytes: readDistBytesOptional,
+          readDistJson: (f) => readDistJson(f, true),
+          sha256WithKernel,
+          handleElab: (src) => handle({ tab: 'elab', input: src }),
+          verifyDualMirror,
+          applyDcertTamper,
+        });
       default:
         throw new Error('Unknown playground tab');
     }
