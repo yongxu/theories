@@ -102,12 +102,25 @@ class Ex8ParaV4Tests(unittest.TestCase):
         self.assertTrue(rep["failure_triage"]["valid"])
 
         cases = corpus_v4.build_all_cases()
-        clauses_by_case, _ = runner._extract_clause_tasks(cases, sv)
+        clauses_by_case, live_tasks = runner._extract_clause_tasks(cases, sv)
+        saved_keys = set(rep["clause_extractions"].keys())
+        live_keys = {t["task_id"] for t in live_tasks}
+        # Future span_verifier hardening (e.g. closing inline prompt_echo holes) may add
+        # newly-scored clauses not present in the frozen historical GPU extraction table,
+        # but must never silently drop a previously-scored clause.
+        self.assertTrue(saved_keys.issubset(live_keys), f"Dropped saved clauses: {sorted(saved_keys - live_keys)}")
+        replay_clauses_by_case = {
+            cid: [
+                {**cl, "should_score": bool(cl.get("should_score")) and (f"{cid}::c{int(cl['clause_index'])}" in saved_keys)}
+                for cl in cls
+            ]
+            for cid, cls in clauses_by_case.items()
+        }
         live_ev = runner.evaluate_all_arms(
             om,
             sv,
             cases,
-            clauses_by_case,
+            replay_clauses_by_case,
             rep["clause_extractions"],
             failure_triage,
         )
