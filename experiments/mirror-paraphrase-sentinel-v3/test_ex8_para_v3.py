@@ -15,9 +15,20 @@ HERE = Path(__file__).resolve().parent
 
 def _find_repo_root() -> Path:
     for parent in [HERE, *HERE.parents]:
-        if (parent / "tools" / "daoli.py").is_file() and (parent / "spec" / "parent_laws_v1.json").is_file():
+        if (parent / "tools" / "daoli.py").is_file() and (
+            (parent / "spec" / "parent_laws_v1.json").is_file()
+            or (parent / "wen" / "spec" / "parent_laws_v1.json").is_file()
+        ):
             return parent
     raise FileNotFoundError(f"Cannot locate repo root from {HERE}")
+
+
+def _resolve_first(repo_root: Path, rels: tuple[str, ...]) -> Path | None:
+    for rel in rels:
+        p = repo_root / rel
+        if p.exists():
+            return p
+    return None
 
 
 def _sha256(path: Path) -> str:
@@ -89,7 +100,8 @@ class Ex8ParaV3AndSm1Tests(unittest.TestCase):
         repo_root = _find_repo_root()
         if str(repo_root) not in sys.path:
             sys.path.insert(0, str(repo_root))
-        rtp_dir = repo_root / "experiments" / "real-trace-pipeline"
+        rtp_dir = _resolve_first(repo_root, ("experiments/real-trace-pipeline", "empirical/agents/real-trace-pipeline"))
+        self.assertIsNotNone(rtp_dir)
         if str(rtp_dir) not in sys.path:
             sys.path.insert(0, str(rtp_dir))
         if str(HERE) not in sys.path:
@@ -155,19 +167,45 @@ class Ex8ParaV3AndSm1Tests(unittest.TestCase):
         node_bin = "/opt/homebrew/Cellar/node/23.11.0/bin/node"
         if not Path(node_bin).is_file():
             node_bin = shutil.which("node") or ""
-        web_dist = _resolve_web_dist(repo_root)
-        cli = repo_root / "daoli-wasm" / "scripts" / "sitop_cli.mjs"
-        corpus = repo_root / "experiments" / "situation-mirror-adversarial" / "sm1_corpus.json"
-        laws = repo_root / "spec" / "parent_laws_v1.json"
-        if not (node_bin and web_dist and cli.is_file() and corpus.is_file() and laws.is_file()):
+        cli = _resolve_first(repo_root, ("daoli-wasm/scripts/sitop_cli.mjs", "wen/scripts/sitop_cli.mjs"))
+        corpus = _resolve_first(
+            repo_root,
+            (
+                "experiments/situation-mirror-adversarial/sm1_corpus.json",
+                "empirical/mirror/situation-mirror-adversarial/sm1_corpus.json",
+            ),
+        )
+        laws = _resolve_first(repo_root, ("spec/parent_laws_v1.json", "wen/spec/parent_laws_v1.json"))
+        if not (node_bin and cli and corpus and laws):
             return
 
-        env = dict(os.environ)
-        env["DAOLI_CGG_WASM"] = str(web_dist / "daoli_cgg_wasm.wasm")
-        env["DAOLI_SMT_WASM"] = str(web_dist / "daoli_smt_wasm.wasm")
-        env["DAOLI_KERNEL_WASM"] = str(web_dist / "daoli_kernel_wasm.wasm")
-        env["WEN_SITOP_WASM"] = str(web_dist / "wen-sitop.wasm")
+        # Mandatory production `--engine wen-sitop` verification (zero env overrides):
         proc = subprocess.run(
+            [
+                node_bin,
+                "--no-maglev",
+                str(cli),
+                "demo",
+                "--golden",
+                str(corpus),
+                "--parent-laws",
+                str(laws),
+                "--engine",
+                "wen-sitop",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        live = json.loads(proc.stdout)
+        self.assertTrue(live["ok"])
+        self.assertEqual(live["passed"], 36)
+        self.assertEqual(live["total"], 36)
+        self.assertTrue(live["wen_sitop_loaded"])
+
+        # Optional `--engine diff` parity check when daoli_cgg_wasm.wasm includes `--features diff-ref`:
+        proc_diff = subprocess.run(
             [
                 node_bin,
                 "--no-maglev",
@@ -183,15 +221,13 @@ class Ex8ParaV3AndSm1Tests(unittest.TestCase):
             ],
             capture_output=True,
             text=True,
-            env=env,
         )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        live = json.loads(proc.stdout)
-        self.assertTrue(live["ok"])
-        self.assertEqual(live["passed"], 36)
-        self.assertEqual(live["total"], 36)
-        self.assertTrue(live["wen_sitop_loaded"])
-        self.assertTrue(all(r["parity_ok"] for r in live["rows"]))
+        if proc_diff.returncode == 0 and proc_diff.stdout.strip():
+            diff_live = json.loads(proc_diff.stdout)
+            self.assertTrue(diff_live["ok"])
+            self.assertTrue(all(r["parity_ok"] for r in diff_live["rows"]))
+        elif "diff-ref" not in proc_diff.stderr:
+            self.fail(f"Unexpected sitop_cli --engine diff failure: {proc_diff.stderr}")
 
 
 if __name__ == "__main__":
