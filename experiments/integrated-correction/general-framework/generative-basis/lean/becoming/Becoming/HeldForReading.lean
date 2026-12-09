@@ -1,7 +1,7 @@
 import Becoming.ShownOrder
 import Becoming.ReadingLoop
 import Becoming.RevisionPlans
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # An act held for a reading
@@ -360,7 +360,7 @@ theorem after_lt_after_iff (best : ∀ c, c ∈ m.listed → BestAt acts value p
               fun same => Nat.ne_of_gt term (same.trans (Nat.mul_zero _))⟩,
    fun ⟨_, mem, weighted, lt⟩ => Nat.lt_of_lt_of_le
       (Nat.lt_add_of_pos_right (total_pos_of_mem mem
-        (Nat.mul_le_mul weighted (SupportGated.sub_pos_of_lt lt))))
+        (Nat.mul_le_mul weighted (Naturals.sub_pos_of_lt lt))))
       (Nat.le_of_eq gap)⟩
 
 /-- **A policy stands as high exactly where its act is valued as the best at every candidate of

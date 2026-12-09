@@ -7,7 +7,7 @@ import Becoming.Viability
 import Becoming.CoreHelpers
 import Becoming.GrammarLaws
 import Becoming.RelSpan
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Causal Abstraction: Interventional Systems, Lax Viability Transfer, and Compositional Bounds
@@ -884,7 +884,7 @@ theorem laxCausal_sampledFeedback_kernel_transfer {S : Type u} {A : Type v} {I :
         sampledFeedbackProcess_trace_block lc.strict π κ (Nat.le_refl (σ m)) hbound tr₁'
       have hne : w₁ ≠ [] := fun hnil => by
         have h0' : 0 = σ (m + 1) - σ m := (congrArg List.length hnil).symm.trans len₁
-        exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (SupportGated.sub_pos_of_lt (lc.strict m)) (Nat.le_of_eq h0'.symm))
+        exact Nat.lt_irrefl 0 (Nat.lt_of_lt_of_le (Naturals.sub_pos_of_lt (lc.strict m)) (Nat.le_of_eq h0'.symm))
       have heq_end : σ m + w₁.length = σ (m + 1) := (congrArg (σ m + ·) len₁).trans (add_sub_of_le hmm1)
       have hnext1 : stNext.1 = σ (m + 1) := hend₁.trans heq_end
       have hnext21 : stNext.2.1 = κ (π stNext.2.2) := hupd₁ hne heq_end
@@ -1508,7 +1508,7 @@ theorem no_zero_slack_lax_abs {σ : Nat → Nat} (h0 : σ 0 = 0)
     (lc : LaxCausalAbs microSys macroInd id id σ boolPairDist) :
     ¬ (lc.Epoch 0 (false, false) ∧ lc.α 0 = 0 ∧ lc.ε = 0) := by
   intro ⟨ep0, hα0, hε0⟩
-  have hpos : 0 < σ 1 - σ 0 := SupportGated.sub_pos_of_lt (lc.strict 0)
+  have hpos : 0 < σ 1 - σ 0 := Naturals.sub_pos_of_lt (lc.strict 0)
   obtain ⟨m, hm⟩ := le_dest (Nat.succ_le_of_lt hpos)
   have hlen : (List.replicate (m + 1) ()).length = σ 1 - σ 0 :=
     (GrammarLaws.length_replicate () (m + 1)).trans ((Nat.add_comm m 1).trans hm.symm)

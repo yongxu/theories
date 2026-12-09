@@ -1,6 +1,6 @@
 import Becoming.Selection
 import Becoming.FinitePrefixFirewall
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # Learning: induction, generalization, training and the meta level
@@ -168,14 +168,14 @@ theorem prefix_congr {o o' : Nat → O} : ∀ {t : Nat}, (∀ n, n < t → o n =
         (prefix_congr fun n lt => same n (Nat.lt_trans lt (Nat.lt_succ_self t)))
 
 /-- In the prefix before `u + k + 1`, the value `k + 1` steps back is the value at `u`. -/
-theorem back_prefix (o : Nat → O) (u : Nat) : ∀ k, Copying.nth (prefixOf o (u + k + 1)) k = some (o u)
+theorem back_prefix (o : Nat → O) (u : Nat) : ∀ k, CoreHelpers.nth (prefixOf o (u + k + 1)) k = some (o u)
   | 0 => rfl
   | k + 1 => back_prefix o u k
 
 /-- Before `t`, every value `k + 1 ≤ t` steps back is in the prefix. -/
-theorem back_made (o : Nat → O) {k t : Nat} (within : k < t) : ∃ v, Copying.nth (prefixOf o t) k = some v :=
+theorem back_made (o : Nat → O) {k t : Nat} (within : k < t) : ∃ v, CoreHelpers.nth (prefixOf o t) k = some v :=
   let ⟨d, at_t⟩ := gap_of_lt within
-  ⟨o d, (congrArg (fun n => Copying.nth (prefixOf o n) k)
+  ⟨o d, (congrArg (fun n => CoreHelpers.nth (prefixOf o n) k)
     (at_t.trans (congrArg Nat.succ (Nat.add_comm k d)))).trans (back_prefix o d k)⟩
 
 /-- A proposal, made or not (silence), misses a value: a value was proposed and the value that
@@ -585,10 +585,10 @@ theorem no_prefix_fixes_next_finite (pred : List O → Option O) (o : Nat → O)
 /-- The lasso candidate `h = (i, q)`: at a step `t` with `i + q + 1 ≤ t` it proposes the value
 `q + 1` steps back; before, it stays silent. -/
 def lasso (h : Nat × Nat) (l : List O) : Option O :=
-  if h.1 + h.2 + 1 ≤ l.length then Copying.nth l h.2 else none
+  if h.1 + h.2 + 1 ≤ l.length then CoreHelpers.nth l h.2 else none
 
 theorem lasso_claims {o : Nat → O} {h : Nat × Nat} {t : Nat} (within : h.1 + h.2 + 1 ≤ t) :
-    lasso h (prefixOf o t) = Copying.nth (prefixOf o t) h.2 :=
+    lasso h (prefixOf o t) = CoreHelpers.nth (prefixOf o t) h.2 :=
   if_pos (Eq.subst (motive := fun n => h.1 + h.2 + 1 ≤ n) (prefix_length o t).symm within)
 
 theorem lasso_silent {o : Nat → O} {h : Nat × Nat} {t : Nat} (early : t < h.1 + h.2 + 1) :
@@ -608,7 +608,7 @@ theorem lasso_accords {o : Nat → O} {i q : Nat} (repeats : Lasso o i q) : Acco
           (congrArg Nat.succ (Nat.add_right_comm i q d)))
       have value : lasso (i, q) (prefixOf o t) = some (o (i + d)) :=
         (lasso_claims (o := o) (h := (i, q)) within).trans
-          ((congrArg (fun n => Copying.nth (prefixOf o n) q) at_t').trans (back_prefix o (i + d) q))
+          ((congrArg (fun n => CoreHelpers.nth (prefixOf o n) q) at_t').trans (back_prefix o (i + d) q))
       differs ((Option.some.inj (claims.symm.trans value)).trans
         ((repeats (i + d) (Nat.le_add_right i d)).symm.trans (congrArg o at_t'.symm)))
 
@@ -1175,7 +1175,7 @@ theorem rests : ∀ t, 3 ≤ t → byElimination lassos (prefixOf course t) = so
     have at_t' : t = d + 1 + 1 := at_t.trans (Nat.add_comm 2 d)
     (congrArg (fun n => lasso (pairAt n) (prefixOf course t)) held).trans
       ((lasso_claims (h := (0, 1)) (Nat.le_trans (Nat.le_succ 2) later)).trans
-        ((congrArg (fun n => Copying.nth (prefixOf course n) 1) at_t').trans
+        ((congrArg (fun n => CoreHelpers.nth (prefixOf course n) 1) at_t').trans
           ((back_prefix course d 1).trans
             (congrArg some ((repeats d (Nat.zero_le d)).symm.trans
               (congrArg course at_t'.symm))))))

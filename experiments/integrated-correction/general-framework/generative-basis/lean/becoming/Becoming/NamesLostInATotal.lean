@@ -1,6 +1,6 @@
 import Becoming.Flow
 import Becoming.Kernel.Modal
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 Clearing receipts at each consolidation adds exactly one extra rate for every later
@@ -152,7 +152,7 @@ theorem strict_excess_iff_recurrence (base : Nat) (w : α → Nat) (ps : List (L
       exact Nat.not_lt_zero 0 cost
   · intro ⟨x, mem, repeats, positive⟩
     exact Nat.lt_add_of_pos_right (total_pos_of_mem mem (Nat.mul_pos positive
-      (SupportGated.sub_pos_of_lt repeats)))
+      (Naturals.sub_pos_of_lt repeats)))
 
 /-- With receipts retained, removing every boundary gives the same final assessment. -/
 theorem retaining_eq_single_period (base : Nat) (w : α → Nat) (ps : List (List α)) :

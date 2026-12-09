@@ -1,6 +1,6 @@
 import Becoming.Description
 import Becoming.Refinement
-import Becoming.LegacyPrelude
+import Becoming.CoreHelpers
 
 /-!
 # Identification: what a bounded prefix fixes
@@ -824,7 +824,7 @@ theorem no_miss_persists {N a b s : Nat} (bound : StatesBelow o N) (within : a +
         (Eq.subst (motive := fun n => a + b + 1 ≤ n) at_t.symm
           (Nat.succ_le_succ (Nat.add_le_add_right
             (Nat.le_trans from_s (Nat.le_add_right s u)) b)))).trans
-        ((congrArg (fun n => Copying.nth (Learning.prefixOf o n) b) at_t).trans
+        ((congrArg (fun n => CoreHelpers.nth (Learning.prefixOf o n) b) at_t).trans
           (Learning.back_prefix o (s + u) b))
     (Learning.eq_of_not_missed
       (Eq.subst (motive := fun c => ¬ Learning.Misses c (o (s + (u + (b + 1))))) claims

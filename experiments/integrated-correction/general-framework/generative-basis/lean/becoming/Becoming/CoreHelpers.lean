@@ -183,39 +183,29 @@ def unitEq (_ _ : Unit) : Bool := true
 theorem unitEq_true_iff : ∀ (a b : Unit), unitEq a b = true ↔ a = b
   | (), () => ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem bool_or_false_left (b : Bool) : (false || b) = b := rfl
+theorem bool_or_false_left (b : Bool) : (false || b) = b := Bool.false_or b
 
-theorem bool_or_true_right (a : Bool) : (a || true) = true := by
-  cases a <;> rfl
+theorem bool_or_true_right (a : Bool) : (a || true) = true := Bool.or_true a
 
-theorem bool_or_assoc (a b c : Bool) : ((a || b) || c) = (a || (b || c)) := by
-  cases a <;> cases b <;> cases c <;> rfl
+theorem bool_or_assoc (a b c : Bool) : ((a || b) || c) = (a || (b || c)) := Bool.or_assoc a b c
 
 /-! ## `ite`/`dite` and Euclidean `div`/`mod` helpers -/
 
 theorem ite_pos' {c : Prop} [h : Decidable c] (hc : c) {α : Sort u} {t e : α} :
     (if c then t else e) = t :=
-  match h with
-  | isTrue _ => rfl
-  | isFalse hn => absurd hc hn
+  @if_pos c h hc α t e
 
 theorem ite_neg' {c : Prop} [h : Decidable c] (hc : ¬ c) {α : Sort u} {t e : α} :
     (if c then t else e) = e :=
-  match h with
-  | isTrue ht => absurd ht hc
-  | isFalse _ => rfl
+  @if_neg c h hc α t e
 
 theorem dite_pos' {c : Prop} [h : Decidable c] (hc : c) {α : Sort u} {t : c → α} {e : ¬ c → α} :
     (if hc' : c then t hc' else e hc') = t hc :=
-  match h with
-  | isTrue _ => rfl
-  | isFalse hn => absurd hc hn
+  @dif_pos c h hc α t e
 
 theorem dite_neg' {c : Prop} [h : Decidable c] (hc : ¬ c) {α : Sort u} {t : c → α} {e : ¬ c → α} :
     (if hc' : c then t hc' else e hc') = e hc :=
-  match h with
-  | isTrue ht => absurd ht hc
-  | isFalse _ => rfl
+  @dif_neg c h hc α t e
 
 theorem div_go_irrel (y : Nat) (hy : 0 < y) :
     ∀ (f₁ : Nat) {f₂ x : Nat} (h₁ : x < f₁) (h₂ : x < f₂),
@@ -409,8 +399,7 @@ theorem lt_ceil_div_iff {b : Nat} (hb : 0 < b) :
 /-! ## `Nat` subtraction and saturation helpers -/
 
 theorem le_pred_of_succ_le {a b : Nat} (h : a + 1 ≤ b) : a ≤ b - 1 :=
-  match b, h with
-  | _ + 1, h => Nat.le_of_succ_le_succ h
+  Nat.le_sub_one_of_lt h
 
 theorem le_sub_add_nat (a b : Nat) : a ≤ (a - b) + b :=
   match Nat.le_total a b with
@@ -461,14 +450,8 @@ theorem sub_lt_of_lt_add {x H d y : Nat} (hHd : H ≤ d) (hdx : d ≤ x) (hlt : 
   have h1 : x - H < y := Naturals.le_of_add_le_add_left hlt1
   exact Nat.lt_of_le_of_lt (Naturals.sub_antitone x hHd) h1
 
-/-- Left distributivity of `Nat` multiplication without `propext`. -/
-theorem mul_add_nat (a : Nat) : ∀ b c : Nat, a * (b + c) = a * b + a * c
-  | _, 0 => rfl
-  | b, c + 1 =>
-    (Nat.mul_succ a (b + c)).trans
-      ((congrArg (· + a) (mul_add_nat a b c)).trans
-        ((Nat.add_assoc (a * b) (a * c) a).trans
-          (congrArg (a * b + ·) (Nat.mul_succ a c).symm)))
+/-- Left distributivity of `Nat` multiplication (`0` axioms; delegates to `Nat.mul_add`). -/
+theorem mul_add_nat (a b c : Nat) : a * (b + c) = a * b + a * c := Nat.mul_add a b c
 
 /-- Monotonicity of Euclidean division on `Nat` without `propext`. -/
 theorem div_mono_nat {a b : Nat} (hle : a ≤ b) : ∀ k : Nat, a / k ≤ b / k
@@ -589,6 +572,12 @@ theorem div_mul_add_gen {d : Nat} (hd : 0 < d) (b a : Nat) :
     ((congrArg (d * a + ·) hb).trans (Nat.add_assoc (d * a) (d * (b / d)) (b % d)).symm).trans
       (congrArg (· + b % d) (mul_add_nat d a (b / d)).symm)
   (congrArg (· / d) hSum).trans (div_mul_add_of_lt hd h.2 (a + b / d))
+
+/-- The member of a list at index `i`, if any (`0` axioms; canonical home for `Copying.nth`). -/
+def nth {β : Type u} : List β → Nat → Option β
+  | [], _ => none
+  | x :: _, 0 => some x
+  | _ :: xs, i + 1 => nth xs i
 
 end CoreHelpers
 

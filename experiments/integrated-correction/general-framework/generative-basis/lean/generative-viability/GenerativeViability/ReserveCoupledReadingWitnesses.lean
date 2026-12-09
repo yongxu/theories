@@ -434,7 +434,7 @@ theorem nat_ecology_via_ordered_spec
   refine ⟨fun hInit hBal => scale_ecology_viable_kernel spec res₀ hInit hBal,
     fun hDrain => ?_⟩
   let delta := (metabDraw + driftDraw) - renewal
-  have hPos : 0 < delta := SupportGated.sub_pos_of_lt hDrain
+  have hPos : 0 < delta := Naturals.sub_pos_of_lt hDrain
   have hNotLe : ¬ (delta ≤ 0) := Nat.not_le_of_gt hPos
   have hEq : renewal + delta = metabDraw + driftDraw :=
     Naturals.add_sub_of_le (Nat.le_of_lt hDrain)

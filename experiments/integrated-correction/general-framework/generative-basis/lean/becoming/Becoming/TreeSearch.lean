@@ -1,6 +1,5 @@
 import Becoming.Branching
 import Becoming.Prelude
-import Becoming.LegacyPrelude
 
 /-!
 # Tree search: a finite inspection, read as the run of a determined law
@@ -173,7 +172,7 @@ theorem scan_sound : ∀ (fuel : Nat) (frontier : List Entry) (root : Tree),
     scan_sound n rest root (coherent_tail h) ticket found
   | _ + 1, (a, .endpoint key) :: _, root, h, ticket, found =>
     have same : (a, key) = ticket := Verdict.found.inj found
-    same ▸ ((congrArg (locate root) (append_nil a).symm).trans (h _ (.head _) []))
+    same ▸ ((congrArg (locate root) (ListTests.append_nil a).symm).trans (h _ (.head _) []))
   | n + 1, (_, .fork _ _) :: _, root, h, ticket, found =>
     scan_sound n _ root (coherent_fork h) ticket found
 

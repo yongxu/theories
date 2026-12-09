@@ -1,6 +1,5 @@
 import Becoming.Routes
 import Becoming.FinerTraces
-import Becoming.LegacyPrelude
 
 /-!
 # History sums: support, splitting, exact orders and the steps between
@@ -197,7 +196,7 @@ theorem Weights.transfer_zero_of_impossible (weight : S → A → S → R) (step
       exact (congrArg (fun y => W.mul y _) (off s p.1 p.2 here)).trans (W.zero_mul _)
     | true =>
       exact (congrArg (W.mul _) (Weights.transfer_zero_of_impossible weight step off g f offRead
-        moves all n p.2 (Hexagram.and_false_of_true term here))).trans (W.mul_zero _)
+        moves all n p.2 (Bool.and_eq_false_imp.mp term here))).trans (W.mul_zero _)
 
 end Support
 

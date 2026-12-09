@@ -1,5 +1,5 @@
 import Becoming.DrawnShaping
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # The loss read in time by the others, joined to the critical mass (board item MA4b)
@@ -617,7 +617,7 @@ theorem held_past (covers : c < hi) {x g : CarrierCounts} (some : 0 < x.carrier)
     Nat.le_of_mul_le_mul_left grow g.other_pos
   have scaled : powers g.carrier t ≤ x.carrier * powers g.carrier t * (hi - c) :=
     Nat.le_trans (Nat.le_of_eq ((Nat.mul_one _).trans (Nat.one_mul _)).symm)
-      (Nat.mul_le_mul (Nat.mul_le_mul_right _ some) (SupportGated.sub_pos_of_lt covers))
+      (Nat.mul_le_mul (Nat.mul_le_mul_right _ some) (Naturals.sub_pos_of_lt covers))
   Eq.subst (motive := fun n => n * c ≤ (Law.orbit (fun y => CarrierCounts.select y g) x t).carrier * (hi - c))
     counts.2.symm
     (Eq.subst (motive := fun n => x.other * powers g.other t * c ≤ n * (hi - c)) counts.1.symm

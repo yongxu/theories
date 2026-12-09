@@ -1,6 +1,6 @@
 import Becoming.DrawnBeyond
 import Becoming.Frontier
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Optimum: what optimizing through couplings does beyond them
@@ -4759,7 +4759,7 @@ theorem valued_most_iff (renews : ∀ z, R z ≤ r) {v e : Nat} (more : 1 < v) {
     have parts := eq_of_add_eq_of_le (open_left_le_most renews opens n)
       (Nat.mul_le_mul_left (v - 1) bounded) ((valued_eq pos).symm.trans most)
     ⟨identity.mp (parts.1.trans start.symm),
-     mul_left_cancel_of_pos (SupportGated.sub_pos_of_lt more) parts.2⟩,
+     mul_left_cancel_of_pos (Naturals.sub_pos_of_lt more) parts.2⟩,
    fun ⟨renewed, left⟩ => valued_of_most pos ((identity.mpr renewed).trans start) left⟩
 
 /-- **The course regrowing at the end draws and leaves the most.** Where `R` gives at most `r` and
@@ -8256,7 +8256,7 @@ case of `floor_of_less` in which what it keeps brings back nothing. -/
 theorem leaves_floor {C : Nat → Nat} {a low r : Nat} (floor : low ≤ r) (le : r ≤ a)
     (best : a - low + C low ≤ a - r + C r) (same : C r = C low) : r = low :=
   floor_of_less floor le best fun lt =>
-    Nat.lt_of_le_of_lt (Nat.le_of_eq same) (Nat.lt_add_of_pos_right (SupportGated.sub_pos_of_lt lt))
+    Nat.lt_of_le_of_lt (Nat.le_of_eq same) (Nat.lt_add_of_pos_right (Naturals.sub_pos_of_lt lt))
 
 variable {G : Nat → Nat → Nat} {low rules rules' : Nat → Nat → Nat → Nat} {k N : Nat}
 

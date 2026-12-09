@@ -1,6 +1,5 @@
 import Becoming.Prelude
 import Becoming.Segmentation
-import Becoming.LegacyPrelude
 
 /-!
 # Cross-situational resolution: what a form names, read across the occasions it was met
@@ -115,7 +114,7 @@ theorem filter_eq_singleton_iff {p : M → Bool} {l : List M} (distinct : Distin
   ⟨fun kept =>
     have inside : e ∈ List.filter p l := kept ▸ List.Mem.head []
     ⟨(ListTests.mem_filter_iff.mp inside).1, (ListTests.mem_filter_iff.mp inside).2,
-     fun _ mem pm => mem_singleton (kept ▸ ListTests.mem_filter_iff.mpr ⟨mem, pm⟩)⟩,
+     fun _ mem pm => ListTests.mem_singleton_iff.mp (kept ▸ ListTests.mem_filter_iff.mpr ⟨mem, pm⟩)⟩,
    fun ⟨mem, pe, only⟩ => filter_singleton_of l distinct mem pe only⟩
 
 theorem filter_congr {p q : M → Bool} (same : ∀ m, p m = q m) :
@@ -319,7 +318,7 @@ theorem stays_iff {rep : List M} {rs more : List R} {m : M} :
 theorem resolved_is_target {rep : List M} {rs : List R} {t e : M} (available : t ∈ rep)
     (covered : ∀ r, r ∈ rs → bears r = true → offers r t = true)
     (resolved : candidates bears offers rep rs = [e]) : e = t :=
-  (mem_singleton (resolved ▸ mem_candidates.mpr ⟨available, covered⟩)).symm
+  (ListTests.mem_singleton_iff.mp (resolved ▸ mem_candidates.mpr ⟨available, covered⟩)).symm
 
 /-- **Records read through a family of explanations.** A record offers a meaning exactly when some
 family world with that meaning as its target explains it, and each record bearing on the form is
@@ -387,7 +386,7 @@ def rep : List Nat := [0, 0]
 theorem only_zero (m : Nat) (mem : m ∈ rep) : m = 0 := by
   cases mem with
   | head => rfl
-  | tail _ rest => exact mem_singleton rest
+  | tail _ rest => exact ListTests.mem_singleton_iff.mp rest
 
 theorem separated :
     (0 ∈ rep) ∧ (∀ r, r ∈ ([] : List Unit) → (fun _ => true) r = true → (fun _ _ => true) r 0 = true) ∧

@@ -119,7 +119,7 @@ theorem catalytic_flow_zero_depth_supply_bound {q S_ext μ : Nat}
   cases Nat.lt_or_ge S_ext q with
   | inr hGe => exact hGe
   | inl hLt =>
-      have hδ : 1 ≤ q - S_ext := SupportGated.sub_pos_of_lt hLt
+      have hδ : 1 ≤ q - S_ext := Naturals.sub_pos_of_lt hLt
       have hInv : ∀ t, run.r 0 t + t * (q - S_ext) ≤ run.r 0 0 := by
         intro t
         induction t with
@@ -218,7 +218,7 @@ theorem dissipation_depth_ceiling (k q S_ext μ : Nat)
   | inr hGe => exact hGe
   | inl hLt =>
       let deficit : Nat := (k * μ + q) - S_ext
-      have hDefPos : 1 ≤ deficit := SupportGated.sub_pos_of_lt hLt
+      have hDefPos : 1 ≤ deficit := Naturals.sub_pos_of_lt hLt
       have hInv : ∀ t, catalyticPrefixReserve run t k + t * deficit ≤ catalyticPrefixReserve run 0 k := by
         intro t
         induction t with

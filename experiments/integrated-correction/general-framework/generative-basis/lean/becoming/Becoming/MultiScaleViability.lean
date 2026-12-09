@@ -2,7 +2,7 @@ import Becoming.Laws
 import Becoming.Viability
 import Becoming.Sampling
 import Becoming.CoreHelpers
-import Becoming.LegacyPrelude
+import Becoming.Prelude
 
 /-!
 # Multi-scale viability: lax `(π, σ)` simulations and vertical composition
@@ -1087,7 +1087,7 @@ def compAdditive {S : Type u} {A : Type v} {Q₁ : Type w} {B₁ : Type z}
     (stride_bound : ∀ k, σ₂ (k + 1) - σ₂ k ≤ Mstride) :
     LaxSim P R₂ (fun s => π₂ (π₁ s)) (fun k => σ₁ (σ₂ k)) M₂ :=
   have hM_pos : 0 < Mstride :=
-    Nat.lt_of_lt_of_le (SupportGated.sub_pos_of_lt (sim₂.strict 0)) (stride_bound 0)
+    Nat.lt_of_lt_of_le (Naturals.sub_pos_of_lt (sim₂.strict 0)) (stride_bound 0)
   compOf sim₁ sim₂ epoch_compat μ₂ μ₂_mono lip₂
     (Mstride * sim₁.ε) (sim₁.β ((Mstride - 1) * sim₁.ε) + sim₁.η)
     (fun k s s' w es len tr =>
@@ -1273,7 +1273,7 @@ theorem distNat_div2 (a b : Nat) : distNat (a / 2) (b / 2) ≤ distNat a b := by
       match Nat.eq_or_lt_of_le ge with
       | .inl same => Nat.le_trans (Nat.le_of_eq (same ▸ sub_eq_zero_of_le (Nat.le_refl (y / 2)))) (Nat.zero_le _)
       | .inr lt =>
-        Nat.le_trans (sub_div2_le_half ge) (succ_div2_le_self (x - y) (SupportGated.sub_pos_of_lt lt))
+        Nat.le_trans (sub_div2_le_half ge) (succ_div2_le_self (x - y) (Naturals.sub_pos_of_lt lt))
   exact Nat.add_le_add (sub_le a b) (sub_le b a)
 
 private theorem mod4_succ {a b : Nat} (same : a % 4 = b % 4) : (a + 1) % 4 = (b + 1) % 4 := by

@@ -239,20 +239,9 @@ For a positive floor `0 < floor ≤ reserve`, subtracting a cumulative drain `d`
 (`floor ≤ reserve - d`) iff `d ≤ reserve - floor`. -/
 theorem reserve_margin_viable_iff {floor reserve d : Nat}
     (hPosFloor : 0 < floor) (hInit : floor ≤ reserve) :
-    floor ≤ reserve - d ↔ d ≤ reserve - floor := by
-  constructor
-  · intro hPost
-    have hSub : d ≤ reserve :=
-      match Nat.lt_or_ge reserve d with
-      | .inl hLt =>
-        have hZero : reserve - d = 0 := sub_eq_zero_of_le (Nat.le_of_lt hLt)
-        False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le hPosFloor (hZero ▸ hPost)))
-      | .inr hGe => hGe
-    have h1 : d + floor ≤ reserve := Naturals.add_le_of_le_sub hSub hPost
-    exact Naturals.le_sub_of_add_le (Nat.add_comm d floor ▸ h1)
-  · intro hMargin
-    have h1 : floor + d ≤ reserve := Naturals.add_le_of_le_sub hInit hMargin
-    exact Naturals.le_sub_of_add_le (Nat.add_comm floor d ▸ h1)
+    floor ≤ reserve - d ↔ d ≤ reserve - floor :=
+  (CoreHelpers.positiveFloor hPosFloor).trans
+    ⟨Naturals.le_sub_of_add_le, Naturals.add_le_of_le_sub hInit⟩
 
 /-- **Late-margin breach (`late_margin_breach`):**
 When `0 < floor ≤ reserve` and total drain exceeds headroom (`reserve - floor < d`),
@@ -785,15 +774,7 @@ theorem diff_eq_mul_of_mod_eq {m a b : Nat} (hm : 0 < m) (hle : a ≤ b) (hmod :
     ∃ d, b - a = d * m := by
   have ha := (CoreHelpers.div_mod_decomp hm a).1
   have hb := (CoreHelpers.div_mod_decomp hm b).1
-  have hq : a / m ≤ b / m := by
-    match Nat.lt_or_ge (b / m) (a / m) with
-    | .inr hge => exact hge
-    | .inl hlt =>
-      have hStrict : (b / m) * m < (a / m) * m := Nat.mul_lt_mul_of_pos_right hlt hm
-      have hLt2 : b < a := by
-        rw [hb, ha, ← hmod]
-        exact Nat.add_lt_add_right hStrict (a % m)
-      exact absurd (Nat.lt_of_lt_of_le hLt2 hle) (Nat.lt_irrefl b)
+  have hq : a / m ≤ b / m := CoreHelpers.div_mono_nat hle m
   refine ⟨b / m - a / m, ?_⟩
   have hEq : (b - a) + a = (b / m - a / m) * m + a :=
     calc (b - a) + a = b := Naturals.sub_add_cancel hle

@@ -428,7 +428,122 @@ theorem Network.neutral_of_links {V : Type u} {M : OrderedScale V} {ι : Type q}
       (M.le_of_eq ((M.sum_map σ (fun j => N.outRate j x u) N.nodes).symm.trans
         (M.sum_perm hI (fun j => N.outRate j x u) hσ)))
 
-/-! ## 4. Two-Component Discrete Cyclic Interconnection on `Nat` -/
+/-! ## 4. Carrier-Polymorphic & `Nat` Two-Component Discrete Cyclic Interconnection -/
+
+/-- Carrier-polymorphic two-node dissipativity inequality over any interchange `OrderedScale V`. -/
+theorem coupledScalePair_le {V : Type u} {M : OrderedScale V} (hI : Interchange M)
+    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁) (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
+    {p p' : X₁ × X₂} {u : U₁ × U₂} (h : D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2) :
+    M.le (M.add (M.add (D₁.storage p'.1) (D₂.storage p'.2))
+          (M.add (D₁.outRate u.1 (D₁.out p.1 u.1)) (D₂.outRate u.2 (D₂.out p.2 u.2))))
+      (M.add (M.add (D₁.storage p.1) (D₂.storage p.2))
+        (M.add (D₁.inRate u.1 (D₁.out p.1 u.1)) (D₂.inRate u.2 (D₂.out p.2 u.2)))) :=
+  M.le_trans (M.le_of_eq (hI _ _ _ _))
+    (M.le_trans (M.add_le_add (D₁.dissipative p.1 u.1 p'.1 h.1) (D₂.dissipative p.2 u.2 p'.2 h.2))
+      (M.le_of_eq (hI _ _ _ _)))
+
+/-- Carrier-polymorphic parallel/cyclic composition of two dissipative components over any interchange `OrderedScale V`. -/
+def coupledScalePair {V : Type u} {M : OrderedScale V} (hI : Interchange M)
+    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁) (D₂ : DiscreteDissipative V M X₂ U₂ Y₂) :
+    DiscreteDissipative V M (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) where
+  step p u p' := D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
+  out p u := (D₁.out p.1 u.1, D₂.out p.2 u.2)
+  storage p := M.add (D₁.storage p.1) (D₂.storage p.2)
+  inRate u y := M.add (D₁.inRate u.1 y.1) (D₂.inRate u.2 y.2)
+  outRate u y := M.add (D₁.outRate u.1 y.1) (D₂.outRate u.2 y.2)
+  dissipative _ _ _ hStep := coupledScalePair_le hI D₁ D₂ hStep
+
+/-- Carrier-polymorphic 2-component cyclic invariance over any right-cancellative interchange `OrderedScale V` (`0` axioms). -/
+theorem cyclic_scale_pair_dissipative_invariant {V : Type u} {M : OrderedScale V}
+    (hI : Interchange M) (hCancel : RightCancellative M)
+    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁) (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
+    (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : V)
+    (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
+      M.le (M.add (D₁.inRate u₁ (D₁.out x₁ u₁)) (D₂.inRate u₂ (D₂.out x₂ u₂)))
+        (M.add (D₁.outRate u₁ (D₁.out x₁ u₁)) (D₂.outRate u₂ (D₂.out x₂ u₂)))) :
+    Closed ((coupledScalePair hI D₁ D₂).allowedStepRel Allowed)
+      (fun p => M.le (M.add (D₁.storage p.1) (D₂.storage p.2)) R) ∧
+    (∀ x₁ x₂, M.le (M.add (D₁.storage x₁) (D₂.storage x₂)) R →
+      Gfp (guardBoxOp ((coupledScalePair hI D₁ D₂).allowedStepRel Allowed)
+            (fun p => M.le (M.add (D₁.storage p.1) (D₂.storage p.2)) R)) (x₁, x₂)) ∧
+    (∀ x₁ x₂ x₁' x₂' us, M.le (M.add (D₁.storage x₁) (D₂.storage x₂)) R →
+      Trace ((coupledScalePair hI D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') →
+      M.le (M.add (D₁.storage x₁') (D₂.storage x₂')) R) :=
+  have hNeu : ∀ p u, Allowed p u →
+      M.le ((coupledScalePair hI D₁ D₂).inRate u ((coupledScalePair hI D₁ D₂).out p u))
+        ((coupledScalePair hI D₁ D₂).outRate u ((coupledScalePair hI D₁ D₂).out p u)) :=
+    fun p u hAllow => hCyclicNeutral p.1 p.2 u.1 u.2 hAllow
+  ⟨neutral_pair_invariant (coupledScalePair hI D₁ D₂) R hCancel hNeu,
+   fun x₁ x₂ hSub =>
+     (neutral_pair_gfp_viability (coupledScalePair hI D₁ D₂) R hCancel
+       hNeu (fun _ h => h) (x := (x₁, x₂)) hSub).1,
+   fun x₁ x₂ x₁' x₂' us hSub hTr =>
+     (neutral_pair_gfp_viability (coupledScalePair hI D₁ D₂) R hCancel
+       hNeu (fun _ h => h) (x := (x₁, x₂)) hSub).2 (x₁', x₂') ⟨us, hTr⟩⟩
+
+/-- Parallel/cyclic composition of two `Nat` discrete dissipative open components (`Nat` case of `coupledScalePair`). -/
+def coupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z} {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) :
+    DiscreteDissipative Nat natOrderedScale (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) :=
+  coupledScalePair natOrderedScale_interchange D₁ D₂
+
+/-- 2-component discrete cyclic interconnection invariance on `Nat` (`0` axioms; `Nat` case of `cyclic_scale_pair_dissipative_invariant`). -/
+theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
+    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
+    (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
+    (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
+      D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+      D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) :
+    Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧
+    (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R →
+      Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed)
+            (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧
+    (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R →
+      Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') →
+      D₁.storage x₁' + D₂.storage x₂' ≤ R) :=
+  cyclic_scale_pair_dissipative_invariant natOrderedScale_interchange
+    natOrderedScale_rightCancellative D₁ D₂ Allowed R hCyclicNeutral
+
+/-- Carrier-polymorphic weighted cyclic pair composition using arbitrary monotone additive weights. -/
+def weightedCoupledScalePair {V : Type u} {M : OrderedScale V} (hI : Interchange M)
+    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
+    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (φ₁ φ₂ : Weight M)
+    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂) :
+    DiscreteDissipative V M (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) :=
+  coupledScalePair hI (D₁.weighted φ₁) (D₂.weighted φ₂)
+
+/-- Weighted two-component discrete dissipative composition on `Nat` with non-negative weights
+`w₁, w₂` (`Nat` specialization of `weightedCoupledScalePair`). -/
+def weightedCoupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
+    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (w₁ w₂ : Nat)
+    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) :
+    DiscreteDissipative Nat natOrderedScale (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) :=
+  weightedCoupledScalePair natOrderedScale_interchange (natWeight w₁) (natWeight w₂) D₁ D₂
+
+/-- Weighted 2-component cyclic interconnection invariance on `Nat` (`0` axioms). -/
+theorem weighted_cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
+    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
+    (w₁ w₂ : Nat)
+    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
+    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
+    (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
+    (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
+      w₁ * D₁.inRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.inRate u₂ (D₂.out x₂ u₂) ≤
+      w₁ * D₁.outRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.outRate u₂ (D₂.out x₂ u₂)) :
+    Closed ((weightedCoupledPair w₁ w₂ D₁ D₂).allowedStepRel Allowed)
+      (fun p => w₁ * D₁.storage p.1 + w₂ * D₂.storage p.2 ≤ R) :=
+  (cyclic_pair_dissipative_invariant (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂))
+    Allowed R hCyclicNeutral).1
 
 /-- Two components as a network on `Bool`, over any scale. -/
 def pairNetwork {V : Type u} {M : OrderedScale V}
@@ -462,79 +577,7 @@ theorem coupledPair_le {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
         (D₁.inRate u.1 (D₁.out p.1 u.1) + D₂.inRate u.2 (D₂.out p.2 u.2)) :=
   (pairNetwork D₁ D₂).pooled_le natOrderedScale_interchange (x := p) (x' := p') (u := u) h
 
-/-- Parallel/cyclic composition of two `Nat` discrete dissipative open components with summed storage,
-`inRate`, and `outRate`. Feedback wiring enters via `Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop`.
-Its dissipativity is the two-node case of `Network.pooled_le` (`coupledPair_le`). -/
-def coupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) :
-    DiscreteDissipative Nat natOrderedScale (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) where
-  step p u p' := D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
-  out p u := (D₁.out p.1 u.1, D₂.out p.2 u.2)
-  storage p := D₁.storage p.1 + D₂.storage p.2
-  inRate u y := D₁.inRate u.1 y.1 + D₂.inRate u.2 y.2
-  outRate u y := D₁.outRate u.1 y.1 + D₂.outRate u.2 y.2
-  dissipative _ _ _ hStep := coupledPair_le D₁ D₂ hStep
-
-/-- Weighted two-component discrete dissipative composition on `Nat` with non-negative weights `w₁, w₂`:
-`coupledPair` of the two components rescaled by `natWeight w₁` and `natWeight w₂`. -/
-def weightedCoupledPair {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (w₁ w₂ : Nat)
-    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂) :
-    DiscreteDissipative Nat natOrderedScale (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) :=
-  coupledPair (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂))
-
-/-- **2-Component Discrete Cyclic Interconnection Invariance (`cyclic_pair_dissipative_invariant`, `0` axioms):**
-Under any cyclic coupling `Allowed` whose aggregate `inRate` never exceeds aggregate `outRate`
-(`inRate₁ + inRate₂ ≤ outRate₁ + outRate₂`), the joint storage sublevel `storage₁ + storage₂ ≤ R` is
-(1) `Modal.Closed` under joint steps, (2) certified by `Modal.Gfp` for every initial pair inside the
-sublevel, and (3) preserved along every finite joint `Generative.Trace`. -/
-theorem cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
-    (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
-    (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
-      D₁.inRate u₁ (D₁.out x₁ u₁) + D₂.inRate u₂ (D₂.out x₂ u₂) ≤
-      D₁.outRate u₁ (D₁.out x₁ u₁) + D₂.outRate u₂ (D₂.out x₂ u₂)) :
-    Closed ((coupledPair D₁ D₂).allowedStepRel Allowed) (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R) ∧
-    (∀ x₁ x₂, D₁.storage x₁ + D₂.storage x₂ ≤ R →
-      Gfp (guardBoxOp ((coupledPair D₁ D₂).allowedStepRel Allowed)
-            (fun p => D₁.storage p.1 + D₂.storage p.2 ≤ R)) (x₁, x₂)) ∧
-    (∀ x₁ x₂ x₁' x₂' us, D₁.storage x₁ + D₂.storage x₂ ≤ R →
-      Trace ((coupledPair D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') →
-      D₁.storage x₁' + D₂.storage x₂' ≤ R) :=
-  have hNeu : ∀ p u, Allowed p u →
-      (coupledPair D₁ D₂).inRate u ((coupledPair D₁ D₂).out p u) ≤
-      (coupledPair D₁ D₂).outRate u ((coupledPair D₁ D₂).out p u) :=
-    fun p u hAllow => hCyclicNeutral p.1 p.2 u.1 u.2 hAllow
-  ⟨nat_neutral_pair_invariant (coupledPair D₁ D₂) R hNeu,
-   fun x₁ x₂ hSub =>
-     (neutral_pair_gfp_viability (coupledPair D₁ D₂) R natOrderedScale_rightCancellative
-       hNeu (fun _ h => h) (x := (x₁, x₂)) hSub).1,
-   fun x₁ x₂ x₁' x₂' us hSub hTr =>
-     (neutral_pair_gfp_viability (coupledPair D₁ D₂) R natOrderedScale_rightCancellative
-       hNeu (fun _ h => h) (x := (x₁, x₂)) hSub).2 (x₁', x₂') ⟨us, hTr⟩⟩
-
-/-- Weighted 2-component cyclic interconnection invariance on `Nat` (`0` axioms). -/
-theorem weighted_cyclic_pair_dissipative_invariant {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (w₁ w₂ : Nat)
-    (D₁ : DiscreteDissipative Nat natOrderedScale X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative Nat natOrderedScale X₂ U₂ Y₂)
-    (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : Nat)
-    (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
-      w₁ * D₁.inRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.inRate u₂ (D₂.out x₂ u₂) ≤
-      w₁ * D₁.outRate u₁ (D₁.out x₁ u₁) + w₂ * D₂.outRate u₂ (D₂.out x₂ u₂)) :
-    Closed ((weightedCoupledPair w₁ w₂ D₁ D₂).allowedStepRel Allowed)
-      (fun p => w₁ * D₁.storage p.1 + w₂ * D₂.storage p.2 ≤ R) :=
-  (cyclic_pair_dissipative_invariant (D₁.weighted (natWeight w₁)) (D₂.weighted (natWeight w₂))
-    Allowed R hCyclicNeutral).1
-
-/-! ## 5. Eckmann–Hilton Interchange Equivalence & Carrier-Polymorphic Cyclic Composition -/
+/-! ## 5. Eckmann–Hilton Interchange Equivalence & Finite-Stretch Balance -/
 
 /-- Over any `OrderedScale`, four-term interchange implies commutativity (Eckmann–Hilton). -/
 theorem OrderedScale.add_comm_of_interchange {V : Type u} (M : OrderedScale V)
@@ -568,84 +611,6 @@ theorem OrderedScale.interchange_iff_comm_assoc {V : Type u} (M : OrderedScale V
       (∀ a b c : V, M.add (M.add a b) c = M.add a (M.add b c)) :=
   ⟨fun hI => ⟨M.add_comm_of_interchange hI, M.add_assoc_of_interchange hI⟩,
    fun ⟨hComm, hAssoc⟩ => M.interchange_of_comm_assoc hComm hAssoc⟩
-
-/-- Carrier-polymorphic two-node dissipativity inequality over any interchange `OrderedScale V`. -/
-theorem coupledScalePair_le {V : Type u} {M : OrderedScale V} (hI : Interchange M)
-    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
-    {p p' : X₁ × X₂} {u : U₁ × U₂}
-    (h : D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2) :
-    M.le (M.add (M.add (D₁.storage p'.1) (D₂.storage p'.2))
-          (M.add (D₁.outRate u.1 (D₁.out p.1 u.1)) (D₂.outRate u.2 (D₂.out p.2 u.2))))
-      (M.add (M.add (D₁.storage p.1) (D₂.storage p.2))
-        (M.add (D₁.inRate u.1 (D₁.out p.1 u.1)) (D₂.inRate u.2 (D₂.out p.2 u.2)))) :=
-  M.le_trans
-    (M.le_of_eq (hI (D₁.storage p'.1) (D₂.storage p'.2)
-      (D₁.outRate u.1 (D₁.out p.1 u.1)) (D₂.outRate u.2 (D₂.out p.2 u.2))))
-    (M.le_trans
-      (M.add_le_add (D₁.dissipative p.1 u.1 p'.1 h.1) (D₂.dissipative p.2 u.2 p'.2 h.2))
-      (M.le_of_eq (hI (D₁.storage p.1) (D₁.inRate u.1 (D₁.out p.1 u.1))
-        (D₂.storage p.2) (D₂.inRate u.2 (D₂.out p.2 u.2)))))
-
-/-- Carrier-polymorphic parallel/cyclic composition of two dissipative components over ANY
-interchange `OrderedScale V` (generalizing `coupledPair` beyond `Nat`). -/
-def coupledScalePair {V : Type u} {M : OrderedScale V} (hI : Interchange M)
-    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂) :
-    DiscreteDissipative V M (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) where
-  step p u p' := D₁.step p.1 u.1 p'.1 ∧ D₂.step p.2 u.2 p'.2
-  out p u := (D₁.out p.1 u.1, D₂.out p.2 u.2)
-  storage p := M.add (D₁.storage p.1) (D₂.storage p.2)
-  inRate u y := M.add (D₁.inRate u.1 y.1) (D₂.inRate u.2 y.2)
-  outRate u y := M.add (D₁.outRate u.1 y.1) (D₂.outRate u.2 y.2)
-  dissipative _ _ _ hStep := coupledScalePair_le hI D₁ D₂ hStep
-
-/-- Carrier-polymorphic weighted cyclic pair composition using arbitrary monotone additive weights. -/
-def weightedCoupledScalePair {V : Type u} {M : OrderedScale V} (hI : Interchange M)
-    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (φ₁ φ₂ : Weight M)
-    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂) :
-    DiscreteDissipative V M (X₁ × X₂) (U₁ × U₂) (Y₁ × Y₂) :=
-  coupledScalePair hI (D₁.weighted φ₁) (D₂.weighted φ₂)
-
-/-- **Carrier-Polymorphic 2-Component Cyclic Invariance (`cyclic_scale_pair_dissipative_invariant`,
-`0` axioms):** generalizes `cyclic_pair_dissipative_invariant` from `Nat` to any right-cancellative
-interchange `OrderedScale V`. -/
-theorem cyclic_scale_pair_dissipative_invariant {V : Type u} {M : OrderedScale V}
-    (hI : Interchange M) (hCancel : RightCancellative M)
-    {X₁ : Type v} {U₁ : Type w} {Y₁ : Type z}
-    {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
-    (D₁ : DiscreteDissipative V M X₁ U₁ Y₁)
-    (D₂ : DiscreteDissipative V M X₂ U₂ Y₂)
-    (Allowed : (X₁ × X₂) → (U₁ × U₂) → Prop) (R : V)
-    (hCyclicNeutral : ∀ x₁ x₂ u₁ u₂, Allowed (x₁, x₂) (u₁, u₂) →
-      M.le (M.add (D₁.inRate u₁ (D₁.out x₁ u₁)) (D₂.inRate u₂ (D₂.out x₂ u₂)))
-        (M.add (D₁.outRate u₁ (D₁.out x₁ u₁)) (D₂.outRate u₂ (D₂.out x₂ u₂)))) :
-    Closed ((coupledScalePair hI D₁ D₂).allowedStepRel Allowed)
-      (fun p => M.le (M.add (D₁.storage p.1) (D₂.storage p.2)) R) ∧
-    (∀ x₁ x₂, M.le (M.add (D₁.storage x₁) (D₂.storage x₂)) R →
-      Gfp (guardBoxOp ((coupledScalePair hI D₁ D₂).allowedStepRel Allowed)
-            (fun p => M.le (M.add (D₁.storage p.1) (D₂.storage p.2)) R)) (x₁, x₂)) ∧
-    (∀ x₁ x₂ x₁' x₂' us, M.le (M.add (D₁.storage x₁) (D₂.storage x₂)) R →
-      Trace ((coupledScalePair hI D₁ D₂).toProcess Allowed) (x₁, x₂) us (x₁', x₂') →
-      M.le (M.add (D₁.storage x₁') (D₂.storage x₂')) R) :=
-  have hNeu : ∀ p u, Allowed p u →
-      M.le ((coupledScalePair hI D₁ D₂).inRate u ((coupledScalePair hI D₁ D₂).out p u))
-        ((coupledScalePair hI D₁ D₂).outRate u ((coupledScalePair hI D₁ D₂).out p u)) :=
-    fun p u hAllow => hCyclicNeutral p.1 p.2 u.1 u.2 hAllow
-  ⟨neutral_pair_invariant (coupledScalePair hI D₁ D₂) R hCancel hNeu,
-   fun x₁ x₂ hSub =>
-     (neutral_pair_gfp_viability (coupledScalePair hI D₁ D₂) R hCancel
-       hNeu (fun _ h => h) (x := (x₁, x₂)) hSub).1,
-   fun x₁ x₂ x₁' x₂' us hSub hTr =>
-     (neutral_pair_gfp_viability (coupledScalePair hI D₁ D₂) R hCancel
-       hNeu (fun _ h => h) (x := (x₁, x₂)) hSub).2 (x₁', x₂') ⟨us, hTr⟩⟩
 
 /-- Carrier-polymorphic finite-stretch balance along any run over any interchange `OrderedScale V`
 (generalizing `nat_stretch_balance` beyond `Nat`, with zero cancellation). -/
