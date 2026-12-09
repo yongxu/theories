@@ -2865,7 +2865,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <a id="module-01106f71dedd"></a>
 
 <details>
-<summary>Abduce.lean — 94 explicit declarations</summary>
+<summary>Abduce.lean — 99 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/README.md)
 
@@ -2891,93 +2891,98 @@ Definitions and types:
 - `def` [WenLiAbduce.dedupStrsAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L69) (L69)
 - `def` [WenLiAbduce.dedupStrs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L73) (L73)
 - `def` [WenLiAbduce.tradToSimpChar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L78) (L78)
-- `def` [WenLiAbduce.norm0Chars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L125) (L125)
-- `def` [WenLiAbduce.norm0String](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L128) (L128)
-- `def` [WenLiAbduce.isClauseDelim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L133) (L133)
-- `def` [WenLiAbduce.isTrimSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L136) (L136)
-- `def` [WenLiAbduce.trimLeftChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L139) (L139)
-- `def` [WenLiAbduce.trimChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L143) (L143)
-- `def` [WenLiAbduce.splitClausesAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L146) (L146)
-- `def` [WenLiAbduce.segmentRawClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L157) (L157)
-- `def` [WenLiAbduce.atomicIdiomChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L161) (L161)
-- `def` [WenLiAbduce.atomicIdioms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L185) (L185)
-- `def` [WenLiAbduce.safeDangPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L188) (L188)
-- `def` [WenLiAbduce.s3DirectPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L193) (L193)
-- `def` [WenLiAbduce.uDirectPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L201) (L201)
-- `def` [WenLiAbduce.fw1FinitePatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L206) (L206)
-- `def` [WenLiAbduce.fw1EternalPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L210) (L210)
-- `def` [WenLiAbduce.negMarkerChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L213) (L213)
-- `def` [WenLiAbduce.negMarkerPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L216) (L216)
-- `def` [WenLiAbduce.rhetoricalExceptionPats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L219) (L219)
-- `def` [WenLiAbduce.drainChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L222) (L222)
-- `def` [WenLiAbduce.temporalStepPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L225) (L225)
-- `def` [WenLiAbduce.exhaustionCharList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L229) (L229)
-- `def` [WenLiAbduce.retireTriggerPats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L232) (L232)
-- `def` [WenLiAbduce.fallCharList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L236) (L236)
-- `def` [WenLiAbduce.functionSkipChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L239) (L239)
-- `def` [WenLiAbduce.actionOutcomeSkipChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L249) (L249)
-- `structure` [WenLiAbduce.SeedEntitySpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L259) (L259)
-- `def` [WenLiAbduce.seedEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L266) (L266)
-- `def` [WenLiAbduce.b0MarkerChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L283) (L283)
-- `def` [WenLiAbduce.matchSeedEntitiesChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L287) (L287)
-- `def` [WenLiAbduce.collectAnonRuns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L297) (L297)
-- `def` [WenLiAbduce.chunkAnonChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L307) (L307)
-- `def` [WenLiAbduce.extractAnonCarriersChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L313) (L313)
-- `def` [WenLiAbduce.isClauseNegatedChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L323) (L323)
-- `def` [WenLiAbduce.clauseS3HitsChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L327) (L327)
-- `def` [WenLiAbduce.clauseUHitsChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L334) (L334)
-- `def` [WenLiAbduce.hasBareDangChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L338) (L338)
-- `def` [WenLiAbduce.splitConnectorChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L342) (L342)
-- `def` [WenLiAbduce.detectClauseRelChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L360) (L360)
-- `def` [WenLiAbduce.detectClauseOpsChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L373) (L373)
-- `def` [WenLiAbduce.extractModalActionChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L388) (L388)
-- `structure` [WenLiAbduce.GroundedCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L403) (L403)
-- `structure` [WenLiAbduce.ModalBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L409) (L409)
-- `structure` [WenLiAbduce.AbduceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L415) (L415)
-- `def` [WenLiAbduce.emptyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L435) (L435)
-- `def` [WenLiAbduce.addUniqueCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L456) (L456)
-- `def` [WenLiAbduce.addUniqueDebt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L460) (L460)
-- `def` [WenLiAbduce.addUniqueDischarge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L463) (L463)
-- `def` [WenLiAbduce.retirePropFromCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L466) (L466)
-- `def` [WenLiAbduce.pruneDangForkChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L469) (L469)
-- `def` [WenLiAbduce.applySeedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L479) (L479)
-- `def` [WenLiAbduce.applySeedList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L502) (L502)
-- `def` [WenLiAbduce.applyAnonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L505) (L505)
-- `def` [WenLiAbduce.applyAnonList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L516) (L516)
-- `def` [WenLiAbduce.applyRetireOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L519) (L519)
-- `def` [WenLiAbduce.applyRetireAndFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L538) (L538)
-- `def` [WenLiAbduce.addConnectorEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L546) (L546)
-- `def` [WenLiAbduce.applyAgentDischarge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L555) (L555)
-- `def` [WenLiAbduce.applyConnectorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L562) (L562)
-- `def` [WenLiAbduce.applyIdiomStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L626) (L626)
-- `def` [WenLiAbduce.applyRuStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L634) (L634)
-- `def` [WenLiAbduce.applyS3Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L644) (L644)
-- `def` [WenLiAbduce.applyUStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L653) (L653)
-- `def` [WenLiAbduce.applyDangForkStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L662) (L662)
-- `def` [WenLiAbduce.applyB0Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L681) (L681)
-- `def` [WenLiAbduce.applyAgentStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L691) (L691)
-- `def` [WenLiAbduce.applyAnaphoraStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L699) (L699)
-- `def` [WenLiAbduce.applyModalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L708) (L708)
-- `def` [WenLiAbduce.applyDepletionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L738) (L738)
-- `def` [WenLiAbduce.stepOneClause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L763) (L763)
-- `def` [WenLiAbduce.runClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L803) (L803)
-- `def` [WenLiAbduce.checkFW1Chars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L813) (L813)
-- `def` [WenLiAbduce.computeMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L818) (L818)
-- `def` [WenLiAbduce.computeSealable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L824) (L824)
-- `def` [WenLiAbduce.computeVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L829) (L829)
-- `def` [WenLiAbduce.computeInfoPreserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L842) (L842)
-- `def` [WenLiAbduce.runAbduceCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L847) (L847)
-- `def` [WenLiAbduce.allNormOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L865) (L865)
-- `def` [WenLiAbduce.abduceOfRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L870) (L870)
-- `def` [WenLiAbduce.abduceWithContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L937) (L937)
-- `def` [WenLiAbduce.abduceText](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L942) (L942)
+- `def` [WenLiAbduce.norm0Chars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L127) (L127)
+- `def` [WenLiAbduce.norm0String](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L130) (L130)
+- `def` [WenLiAbduce.isClauseDelim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L135) (L135)
+- `def` [WenLiAbduce.isTrimSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L138) (L138)
+- `def` [WenLiAbduce.trimLeftChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L141) (L141)
+- `def` [WenLiAbduce.trimChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L145) (L145)
+- `def` [WenLiAbduce.splitClausesAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L148) (L148)
+- `def` [WenLiAbduce.segmentRawClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L159) (L159)
+- `def` [WenLiAbduce.atomicIdiomChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L163) (L163)
+- `def` [WenLiAbduce.atomicIdioms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L187) (L187)
+- `def` [WenLiAbduce.safeDangPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L190) (L190)
+- `def` [WenLiAbduce.s3DirectPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L195) (L195)
+- `def` [WenLiAbduce.uDirectPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L203) (L203)
+- `def` [WenLiAbduce.fw1FinitePatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L208) (L208)
+- `def` [WenLiAbduce.fw1EternalPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L212) (L212)
+- `def` [WenLiAbduce.negMarkerChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L215) (L215)
+- `def` [WenLiAbduce.negMarkerPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L218) (L218)
+- `def` [WenLiAbduce.rhetoricalExceptionPats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L221) (L221)
+- `def` [WenLiAbduce.drainChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L224) (L224)
+- `def` [WenLiAbduce.temporalStepPatChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L227) (L227)
+- `def` [WenLiAbduce.exhaustionCharList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L231) (L231)
+- `def` [WenLiAbduce.retireTriggerPats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L234) (L234)
+- `def` [WenLiAbduce.fallCharList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L238) (L238)
+- `def` [WenLiAbduce.functionSkipChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L241) (L241)
+- `def` [WenLiAbduce.cjkPunctSkipChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L251) (L251)
+- `def` [WenLiAbduce.nonRopeSuoWords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L255) (L255)
+- `def` [WenLiAbduce.suoPhysicalCueChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L259) (L259)
+- `def` [WenLiAbduce.isPhysicalSuoContextChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L262) (L262)
+- `def` [WenLiAbduce.actionOutcomeSkipChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L267) (L267)
+- `structure` [WenLiAbduce.SeedEntitySpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L277) (L277)
+- `def` [WenLiAbduce.seedEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L284) (L284)
+- `def` [WenLiAbduce.filterSuoSeeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L301) (L301)
+- `def` [WenLiAbduce.b0MarkerChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L313) (L313)
+- `def` [WenLiAbduce.matchSeedEntitiesChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L317) (L317)
+- `def` [WenLiAbduce.collectAnonRuns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L327) (L327)
+- `def` [WenLiAbduce.chunkAnonChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L338) (L338)
+- `def` [WenLiAbduce.extractAnonCarriersChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L344) (L344)
+- `def` [WenLiAbduce.isClauseNegatedChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L358) (L358)
+- `def` [WenLiAbduce.clauseS3HitsChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L362) (L362)
+- `def` [WenLiAbduce.clauseUHitsChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L369) (L369)
+- `def` [WenLiAbduce.hasBareDangChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L373) (L373)
+- `def` [WenLiAbduce.splitConnectorChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L377) (L377)
+- `def` [WenLiAbduce.detectClauseRelChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L395) (L395)
+- `def` [WenLiAbduce.detectClauseOpsChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L408) (L408)
+- `def` [WenLiAbduce.extractModalActionChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L423) (L423)
+- `structure` [WenLiAbduce.GroundedCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L438) (L438)
+- `structure` [WenLiAbduce.ModalBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L444) (L444)
+- `structure` [WenLiAbduce.AbduceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L450) (L450)
+- `def` [WenLiAbduce.emptyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L470) (L470)
+- `def` [WenLiAbduce.addUniqueCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L491) (L491)
+- `def` [WenLiAbduce.addUniqueDebt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L495) (L495)
+- `def` [WenLiAbduce.addUniqueDischarge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L498) (L498)
+- `def` [WenLiAbduce.retirePropFromCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L501) (L501)
+- `def` [WenLiAbduce.pruneDangForkChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L504) (L504)
+- `def` [WenLiAbduce.applySeedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L514) (L514)
+- `def` [WenLiAbduce.applySeedList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L537) (L537)
+- `def` [WenLiAbduce.applyAnonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L540) (L540)
+- `def` [WenLiAbduce.applyAnonList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L551) (L551)
+- `def` [WenLiAbduce.applyRetireOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L554) (L554)
+- `def` [WenLiAbduce.applyRetireAndFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L575) (L575)
+- `def` [WenLiAbduce.addConnectorEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L583) (L583)
+- `def` [WenLiAbduce.applyAgentDischarge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L592) (L592)
+- `def` [WenLiAbduce.applyConnectorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L599) (L599)
+- `def` [WenLiAbduce.applyIdiomStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L663) (L663)
+- `def` [WenLiAbduce.applyRuStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L671) (L671)
+- `def` [WenLiAbduce.applyS3Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L681) (L681)
+- `def` [WenLiAbduce.applyUStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L690) (L690)
+- `def` [WenLiAbduce.applyDangForkStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L699) (L699)
+- `def` [WenLiAbduce.applyB0Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L718) (L718)
+- `def` [WenLiAbduce.applyAgentStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L728) (L728)
+- `def` [WenLiAbduce.applyAnaphoraStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L736) (L736)
+- `def` [WenLiAbduce.applyModalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L745) (L745)
+- `def` [WenLiAbduce.applyDepletionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L775) (L775)
+- `def` [WenLiAbduce.stepOneClause](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L800) (L800)
+- `def` [WenLiAbduce.runClauses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L841) (L841)
+- `def` [WenLiAbduce.checkFW1Chars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L851) (L851)
+- `def` [WenLiAbduce.computeMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L856) (L856)
+- `def` [WenLiAbduce.computeSealable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L862) (L862)
+- `def` [WenLiAbduce.computeVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L867) (L867)
+- `def` [WenLiAbduce.computeInfoPreserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L880) (L880)
+- `def` [WenLiAbduce.runAbduceCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L885) (L885)
+- `def` [WenLiAbduce.allNormOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L903) (L903)
+- `def` [WenLiAbduce.abduceOfRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L908) (L908)
+- `def` [WenLiAbduce.abduceWithContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L987) (L987)
+- `def` [WenLiAbduce.abduceText](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Abduce.lean#L992) (L992)
 
 </details>
 
 <a id="module-d9bff6cc25da"></a>
 
 <details>
-<summary>Main.lean — 3 explicit declarations</summary>
+<summary>Main.lean — 6 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/README.md)
 
@@ -2989,9 +2994,12 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 Definitions and types:
 
-- `def` [WenLiAbduce.CLI.unescapeJsonChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L16) (L16)
-- `def` [WenLiAbduce.CLI.readJsonQuotedStrAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L34) (L34)
-- `def` [main](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L123) (L123)
+- `def` [WenLiAbduce.CLI.hexDigitVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L16) (L16)
+- `def` [WenLiAbduce.CLI.decodeHex4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L25) (L25)
+- `def` [WenLiAbduce.CLI.unescapeJsonCharsAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L51) (L51)
+- `def` [WenLiAbduce.CLI.unescapeJsonChars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L76) (L76)
+- `def` [WenLiAbduce.CLI.readJsonQuotedStrAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L79) (L79)
+- `def` [main](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Main.lean#L168) (L168)
 
 </details>
 
@@ -3066,7 +3074,7 @@ Definitions and types:
 <a id="module-e5a4e0c87236"></a>
 
 <details>
-<summary>Theorems.lean — 92 explicit declarations</summary>
+<summary>Theorems.lean — 96 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/README.md)
 
@@ -3087,81 +3095,85 @@ Imports: `WenLiAbduce.Abduce`, `WenLi.Laws`
 | [WenLiAbduce.not_isEmpty_of_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L99) | 99 |
 | [WenLiAbduce.isEmpty_false_of_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L105) | 105 |
 | [WenLiAbduce.abduceOfRun_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L111) | 111 |
-| [WenLiAbduce.abduceOfRun_sealable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L117) | 117 |
-| [WenLiAbduce.abduceOfRun_verdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L130) | 130 |
-| [WenLiAbduce.computeMode_of_yuan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L142) | 142 |
-| [WenLiAbduce.computeMode_of_du](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L146) | 146 |
-| [WenLiAbduce.computeMode_of_fw1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L150) | 150 |
-| [WenLiAbduce.computeMode_of_ru](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L154) | 154 |
-| [WenLiAbduce.computeSealable_false_of_mode_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L158) | 158 |
-| [WenLiAbduce.computeSealable_false_of_noDebts_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L174) | 174 |
-| [WenLiAbduce.computeSealable_false_of_noNeg_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L181) | 181 |
-| [WenLiAbduce.computeVerdict_ne_ding_of_mode_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L187) | 187 |
-| [WenLiAbduce.computeVerdict_ne_ding_of_hasDebts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L203) | 203 |
-| [WenLiAbduce.computeVerdict_ne_ding_of_hasNeg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L209) | 209 |
-| [WenLiAbduce.fw2_s3_never_seals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L220) | 220 |
-| [WenLiAbduce.fw2_u_isolated_never_seals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L251) | 251 |
-| [WenLiAbduce.fw1_finite_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L287) | 287 |
-| [WenLiAbduce.rule2_ru_always_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L317) | 317 |
-| [WenLiAbduce.list_len_concat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L367) | 367 |
-| [WenLiAbduce.loop_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L373) | 373 |
-| [WenLiAbduce.utf8Enc_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L388) | 388 |
-| [WenLiAbduce.string_ne_empty_of_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L396) | 396 |
-| [WenLiAbduce.list_all_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L420) | 420 |
-| [WenLiAbduce.list_all_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L428) | 428 |
-| [WenLiAbduce.list_find_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L437) | 437 |
-| [WenLiAbduce.list_all_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L447) | 447 |
-| [WenLiAbduce.wenli_abduce_mem_append_elim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L459) | 459 |
-| [WenLiAbduce.mem_filterMap_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L471) | 471 |
-| [WenLiAbduce.rev_append_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L484) | 484 |
-| [WenLiAbduce.rev_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L494) | 494 |
-| [WenLiAbduce.addUniqueDischarge_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L497) | 497 |
-| [WenLiAbduce.foldl_addUniqueDischarge_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L508) | 508 |
-| [WenLiAbduce.norm0Chars_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L520) | 520 |
-| [WenLiAbduce.splitClausesAux_nonEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L525) | 525 |
-| [WenLiAbduce.segmentRawClauses_nonEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L560) | 560 |
-| [WenLiAbduce.seedEntities_name_ne_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L564) | 564 |
-| [WenLiAbduce.collectAnonRuns_nonEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L569) | 569 |
-| [WenLiAbduce.chunkAnonChars_ne_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L605) | 605 |
-| [WenLiAbduce.extractAnonCarriersChars_ne_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L628) | 628 |
-| [WenLiAbduce.matchSeedEntitiesChars_in_seedEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L668) | 668 |
-| [WenLiAbduce.applySeedStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L685) | 685 |
-| [WenLiAbduce.applySeedList_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L762) | 762 |
-| [WenLiAbduce.applyAnonStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L773) | 773 |
-| [WenLiAbduce.applyAnonList_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L792) | 792 |
-| [WenLiAbduce.applyRetireOnly_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L803) | 803 |
-| [WenLiAbduce.applyRetireAndFall_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L834) | 834 |
-| [WenLiAbduce.addConnectorEdge_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L850) | 850 |
-| [WenLiAbduce.applyAgentDischarge_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L856) | 856 |
-| [WenLiAbduce.applyConnectorStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L875) | 875 |
-| [WenLiAbduce.applyIdiomStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1008) | 1008 |
-| [WenLiAbduce.applyRuStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1023) | 1023 |
-| [WenLiAbduce.applyS3Step_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1029) | 1029 |
-| [WenLiAbduce.applyUStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1036) | 1036 |
-| [WenLiAbduce.applyDangForkStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1043) | 1043 |
-| [WenLiAbduce.applyB0Step_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1057) | 1057 |
-| [WenLiAbduce.applyAgentStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1070) | 1070 |
-| [WenLiAbduce.applyAnaphoraStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1081) | 1081 |
-| [WenLiAbduce.applyModalStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1098) | 1098 |
-| [WenLiAbduce.applyDepletionStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1110) | 1110 |
-| [WenLiAbduce.stepOneClause_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1144) | 1144 |
-| [WenLiAbduce.runClauses_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1172) | 1172 |
-| [WenLiAbduce.discharge_preserves_information](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1185) | 1185 |
-| [WenLiAbduce.bipolar_split_triggers_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1209) | 1209 |
-| [WenLiAbduce.negated_clause_blocks_positive_seal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1238) | 1238 |
-| [WenLiAbduce.idiom_preserved_atomic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1259) | 1259 |
-| [WenLiAbduce.witness_zhua_ze_wen_que](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1274) | 1274 |
-| [WenLiAbduce.witness_deng_ya_tie_suo_ding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1280) | 1280 |
-| [WenLiAbduce.witness_cross_clause_context_discharge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1286) | 1286 |
-| [WenLiAbduce.witness_fei_niao_bot_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1292) | 1292 |
-| [WenLiAbduce.witness_tie_suo_duan_tui](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1298) | 1298 |
-| [WenLiAbduce.witness_shui_zai_fu_zhou_que](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1304) | 1304 |
-| [WenLiAbduce.witness_jie_ze_er_yu_p2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1310) | 1310 |
-| [WenLiAbduce.witness_zhi_zhi_er_hou_you_ding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1316) | 1316 |
-| [WenLiAbduce.witness_tian_xing_jian_s3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1322) | 1322 |
-| [WenLiAbduce.witness_jia_ru_zhua_ze_wen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1328) | 1328 |
-| [WenLiAbduce.witness_shui_zhou_jun_dang_shen_zhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1334) | 1334 |
-| [WenLiAbduce.witness_empty_ascii_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1340) | 1340 |
+| [WenLiAbduce.abduceOfRun_openDebts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L117) | 117 |
+| [WenLiAbduce.abduceOfRun_sealable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L134) | 134 |
+| [WenLiAbduce.abduceOfRun_verdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L149) | 149 |
+| [WenLiAbduce.computeMode_of_yuan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L163) | 163 |
+| [WenLiAbduce.computeMode_of_du](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L167) | 167 |
+| [WenLiAbduce.computeMode_of_fw1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L171) | 171 |
+| [WenLiAbduce.computeMode_of_ru](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L175) | 175 |
+| [WenLiAbduce.computeSealable_false_of_mode_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L179) | 179 |
+| [WenLiAbduce.computeSealable_false_of_noDebts_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L195) | 195 |
+| [WenLiAbduce.computeSealable_false_of_noNeg_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L202) | 202 |
+| [WenLiAbduce.computeVerdict_ne_ding_of_mode_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L208) | 208 |
+| [WenLiAbduce.computeVerdict_ne_ding_of_hasDebts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L224) | 224 |
+| [WenLiAbduce.computeVerdict_ne_ding_of_hasNeg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L230) | 230 |
+| [WenLiAbduce.fw2_s3_never_seals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L241) | 241 |
+| [WenLiAbduce.fw2_u_isolated_never_seals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L272) | 272 |
+| [WenLiAbduce.fw1_finite_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L308) | 308 |
+| [WenLiAbduce.rule2_ru_always_preserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L338) | 338 |
+| [WenLiAbduce.list_len_concat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L388) | 388 |
+| [WenLiAbduce.loop_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L394) | 394 |
+| [WenLiAbduce.utf8Enc_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L409) | 409 |
+| [WenLiAbduce.string_ne_empty_of_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L417) | 417 |
+| [WenLiAbduce.list_all_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L441) | 441 |
+| [WenLiAbduce.list_all_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L449) | 449 |
+| [WenLiAbduce.list_find_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L458) | 458 |
+| [WenLiAbduce.list_all_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L468) | 468 |
+| [WenLiAbduce.wenli_abduce_mem_append_elim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L480) | 480 |
+| [WenLiAbduce.mem_filterMap_of](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L492) | 492 |
+| [WenLiAbduce.rev_append_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L505) | 505 |
+| [WenLiAbduce.rev_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L515) | 515 |
+| [WenLiAbduce.addUniqueDischarge_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L518) | 518 |
+| [WenLiAbduce.foldl_addUniqueDischarge_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L529) | 529 |
+| [WenLiAbduce.norm0Chars_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L541) | 541 |
+| [WenLiAbduce.splitClausesAux_nonEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L546) | 546 |
+| [WenLiAbduce.segmentRawClauses_nonEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L581) | 581 |
+| [WenLiAbduce.seedEntities_name_ne_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L585) | 585 |
+| [WenLiAbduce.collectAnonRuns_nonEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L590) | 590 |
+| [WenLiAbduce.chunkAnonChars_ne_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L627) | 627 |
+| [WenLiAbduce.extractAnonCarriersChars_ne_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L650) | 650 |
+| [WenLiAbduce.matchSeedEntitiesChars_in_seedEntities](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L694) | 694 |
+| [WenLiAbduce.applySeedStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L711) | 711 |
+| [WenLiAbduce.applySeedList_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L788) | 788 |
+| [WenLiAbduce.applyAnonStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L799) | 799 |
+| [WenLiAbduce.applyAnonList_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L818) | 818 |
+| [WenLiAbduce.applyRetireOnly_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L829) | 829 |
+| [WenLiAbduce.applyRetireAndFall_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L865) | 865 |
+| [WenLiAbduce.addConnectorEdge_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L881) | 881 |
+| [WenLiAbduce.applyAgentDischarge_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L887) | 887 |
+| [WenLiAbduce.applyConnectorStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L906) | 906 |
+| [WenLiAbduce.applyIdiomStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1039) | 1039 |
+| [WenLiAbduce.applyRuStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1054) | 1054 |
+| [WenLiAbduce.applyS3Step_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1060) | 1060 |
+| [WenLiAbduce.applyUStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1067) | 1067 |
+| [WenLiAbduce.applyDangForkStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1074) | 1074 |
+| [WenLiAbduce.applyB0Step_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1088) | 1088 |
+| [WenLiAbduce.applyAgentStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1101) | 1101 |
+| [WenLiAbduce.applyAnaphoraStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1112) | 1112 |
+| [WenLiAbduce.applyModalStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1129) | 1129 |
+| [WenLiAbduce.applyDepletionStep_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1141) | 1141 |
+| [WenLiAbduce.filterSuoSeeds_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1175) | 1175 |
+| [WenLiAbduce.stepOneClause_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1201) | 1201 |
+| [WenLiAbduce.runClauses_preserves_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1235) | 1235 |
+| [WenLiAbduce.discharge_preserves_information](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1248) | 1248 |
+| [WenLiAbduce.bipolar_split_triggers_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1272) | 1272 |
+| [WenLiAbduce.negated_clause_blocks_positive_seal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1304) | 1304 |
+| [WenLiAbduce.idiom_preserved_atomic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1325) | 1325 |
+| [WenLiAbduce.witness_zhua_ze_wen_que](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1340) | 1340 |
+| [WenLiAbduce.witness_deng_ya_tie_suo_ding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1346) | 1346 |
+| [WenLiAbduce.witness_cross_clause_context_discharge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1352) | 1352 |
+| [WenLiAbduce.witness_fei_niao_bot_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1358) | 1358 |
+| [WenLiAbduce.witness_tie_suo_duan_tui](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1364) | 1364 |
+| [WenLiAbduce.witness_shui_zai_fu_zhou_que](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1370) | 1370 |
+| [WenLiAbduce.witness_jie_ze_er_yu_p2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1376) | 1376 |
+| [WenLiAbduce.witness_zhi_zhi_er_hou_you_ding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1382) | 1382 |
+| [WenLiAbduce.witness_tian_xing_jian_s3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1388) | 1388 |
+| [WenLiAbduce.witness_jia_ru_zhua_ze_wen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1394) | 1394 |
+| [WenLiAbduce.witness_shui_zhou_jun_dang_shen_zhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1400) | 1400 |
+| [WenLiAbduce.witness_empty_ascii_rejected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1406) | 1406 |
+| [WenLiAbduce.witness_wu_zi_qi_s3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1411) | 1411 |
+| [WenLiAbduce.witness_bare_tiesuo_no_seal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L1417) | 1417 |
 
 Definitions and types:
 
@@ -3170,7 +3182,7 @@ Definitions and types:
 - `structure` [WenLiAbduce.WallBoundaryOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L37) (L37)
 - `structure` [WenLiAbduce.PreservedSealOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L42) (L42)
 - `structure` [WenLiAbduce.RuPreservationOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L46) (L46)
-- `structure` [WenLiAbduce.NoErasureStateInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L354) (L354)
+- `structure` [WenLiAbduce.NoErasureStateInv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li-abduce/WenLiAbduce/Theorems.lean#L375) (L375)
 
 </details>
 
@@ -4908,113 +4920,6 @@ Definitions and types:
 - `def` [WorldModelLanguage.NeuralToLanguage.fastOnlyProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean#L716) (L716)
 - `structure` [WorldModelLanguage.NeuralToLanguage.CondenseConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean#L808) (L808)
 - `def` [WorldModelLanguage.NeuralToLanguage.CondenseViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean#L813) (L813)
-
-</details>
-
-<a id="module-e424133d73a8"></a>
-
-<details>
-<summary>NonlinearDecomposition.lean — 88 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean`
-
-Imports: `Init`, `Becoming.Kernel.Modal`, `WorldModelLanguage.NeuralToLanguage`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [WorldModelLanguage.NonlinearDecomposition.int_neg_one_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L46) | 46 |
-| [WorldModelLanguage.NonlinearDecomposition.int_zero_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L49) | 49 |
-| [WorldModelLanguage.NonlinearDecomposition.int_mul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L52) | 52 |
-| [WorldModelLanguage.NonlinearDecomposition.int_nonneg_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L55) | 55 |
-| [WorldModelLanguage.NonlinearDecomposition.int_one_le_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L58) | 58 |
-| [WorldModelLanguage.NonlinearDecomposition.int_nonneg_neg_of_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L63) | 63 |
-| [WorldModelLanguage.NonlinearDecomposition.int_le_neg_one_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L68) | 68 |
-| [WorldModelLanguage.NonlinearDecomposition.int_not_one_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L71) | 71 |
-| [WorldModelLanguage.NonlinearDecomposition.int_le_zero_of_intBlt_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L74) | 74 |
-| [WorldModelLanguage.NonlinearDecomposition.int_not_lt_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L88) | 88 |
-| [WorldModelLanguage.NonlinearDecomposition.int_add_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L95) | 95 |
-| [WorldModelLanguage.NonlinearDecomposition.int_add_nonpos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L100) | 100 |
-| [WorldModelLanguage.NonlinearDecomposition.int_add_ge_one_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L105) | 105 |
-| [WorldModelLanguage.NonlinearDecomposition.int_add_ge_one_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L110) | 110 |
-| [WorldModelLanguage.NonlinearDecomposition.int_add_le_neg_one_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L115) | 115 |
-| [WorldModelLanguage.NonlinearDecomposition.int_add_le_neg_one_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L120) | 120 |
-| [WorldModelLanguage.NonlinearDecomposition.nat_pow2_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L125) | 125 |
-| [WorldModelLanguage.NonlinearDecomposition.nat_pow2_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L137) | 137 |
-| [WorldModelLanguage.NonlinearDecomposition.xorBool_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L172) | 172 |
-| [WorldModelLanguage.NonlinearDecomposition.xorBool_false_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L176) | 176 |
-| [WorldModelLanguage.NonlinearDecomposition.parityList_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L188) | 188 |
-| [WorldModelLanguage.NonlinearDecomposition.mem_allBool3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L205) | 205 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L226) | 226 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L233) | 233 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L246) | 246 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L253) | 253 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_nonpos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L258) | 258 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_pos_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L263) | 263 |
-| [WorldModelLanguage.NonlinearDecomposition.sumListInt_neg_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L271) | 271 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L301) | 301 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L302) | 302 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L303) | 303 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L304) | 304 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L305) | 305 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L306) | 306 |
-| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L307) | 307 |
-| [WorldModelLanguage.NonlinearDecomposition.sumBool3_parity_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L309) | 309 |
-| [WorldModelLanguage.NonlinearDecomposition.quadratic_zero_corr_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L322) | 322 |
-| [WorldModelLanguage.NonlinearDecomposition.affine_zero_corr_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L356) | 356 |
-| [WorldModelLanguage.NonlinearDecomposition.sgn_parity_mul_nonneg_of_sep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L366) | 366 |
-| [WorldModelLanguage.NonlinearDecomposition.sgn_parity_mul_nonpos_of_anti](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L381) | 381 |
-| [WorldModelLanguage.NonlinearDecomposition.quad_cannot_satisfy_parity_signs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L403) | 403 |
-| [WorldModelLanguage.NonlinearDecomposition.quad_cannot_satisfy_antiparity_signs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L417) | 417 |
-| [WorldModelLanguage.NonlinearDecomposition.quadratic_cannot_separate_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L437) | 437 |
-| [WorldModelLanguage.NonlinearDecomposition.quadAgree_pair_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L456) | 456 |
-| [WorldModelLanguage.NonlinearDecomposition.parity3_degree2_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L567) | 567 |
-| [WorldModelLanguage.NonlinearDecomposition.intermediate_symbol_solves_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L596) | 596 |
-| [WorldModelLanguage.NonlinearDecomposition.xor_realized_by_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L603) | 603 |
-| [WorldModelLanguage.NonlinearDecomposition.parity_tree_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L632) | 632 |
-| [WorldModelLanguage.NonlinearDecomposition.parity_tree_leaf_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L644) | 644 |
-| [WorldModelLanguage.NonlinearDecomposition.subcritical_trapped_in_memorization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L715) | 715 |
-| [WorldModelLanguage.NonlinearDecomposition.supercritical_groks_to_generalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L743) | 743 |
-| [WorldModelLanguage.NonlinearDecomposition.over_decay_collapses_representation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L775) | 775 |
-| [WorldModelLanguage.NonlinearDecomposition.grokking_three_regime_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L799) | 799 |
-
-Definitions and types:
-
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.int_one_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L43) (L43)
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.list_length_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L141) (L141)
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_right_c](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L144) (L144)
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L147) (L147)
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.natMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L150) (L150)
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.natMax_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L153) (L153)
-- `abbrev` [WorldModelLanguage.NonlinearDecomposition.natMax_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L156) (L156)
-- `def` [WorldModelLanguage.NonlinearDecomposition.sgn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L162) (L162)
-- `def` [WorldModelLanguage.NonlinearDecomposition.xorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L166) (L166)
-- `def` [WorldModelLanguage.NonlinearDecomposition.parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L180) (L180)
-- `def` [WorldModelLanguage.NonlinearDecomposition.parityList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L184) (L184)
-- `def` [WorldModelLanguage.NonlinearDecomposition.allBool3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L199) (L199)
-- `def` [WorldModelLanguage.NonlinearDecomposition.sumListInt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L222) (L222)
-- `def` [WorldModelLanguage.NonlinearDecomposition.sumBool3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L280) (L280)
-- `structure` [WorldModelLanguage.NonlinearDecomposition.QuadCoeffs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L284) (L284)
-- `def` [WorldModelLanguage.NonlinearDecomposition.poly2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L293) (L293)
-- `def` [WorldModelLanguage.NonlinearDecomposition.affinePoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L298) (L298)
-- `def` [WorldModelLanguage.NonlinearDecomposition.quadAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L453) (L453)
-- `def` [WorldModelLanguage.NonlinearDecomposition.z1Sym](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L589) (L589)
-- `def` [WorldModelLanguage.NonlinearDecomposition.parity3Decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L593) (L593)
-- `def` [WorldModelLanguage.NonlinearDecomposition.xorQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L600) (L600)
-- `inductive` [WorldModelLanguage.NonlinearDecomposition.ParityTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L614) (L614)
-- `def` [WorldModelLanguage.NonlinearDecomposition.evalTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L618) (L618)
-- `def` [WorldModelLanguage.NonlinearDecomposition.treeLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L622) (L622)
-- `def` [WorldModelLanguage.NonlinearDecomposition.treeDepth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L626) (L626)
-- `inductive` [WorldModelLanguage.NonlinearDecomposition.GrokBasin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L660) (L660)
-- `structure` [WorldModelLanguage.NonlinearDecomposition.GrokkingLandscape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L668) (L668)
-- `def` [WorldModelLanguage.NonlinearDecomposition.fitLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L677) (L677)
-- `def` [WorldModelLanguage.NonlinearDecomposition.l2Norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L682) (L682)
-- `def` [WorldModelLanguage.NonlinearDecomposition.passesID](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L687) (L687)
-- `def` [WorldModelLanguage.NonlinearDecomposition.passesOOD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L690) (L690)
-- `def` [WorldModelLanguage.NonlinearDecomposition.grokStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L699) (L699)
-- `def` [WorldModelLanguage.NonlinearDecomposition.grokRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L708) (L708)
-- `structure` [WorldModelLanguage.NonlinearDecomposition.ThreeRegimeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L789) (L789)
 
 </details>
 

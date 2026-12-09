@@ -11,6 +11,113 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 12 of 12
 
+<a id="module-e424133d73a8"></a>
+
+<details>
+<summary>NonlinearDecomposition.lean — 88 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `WorldModelLanguage.NeuralToLanguage`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [WorldModelLanguage.NonlinearDecomposition.int_neg_one_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L46) | 46 |
+| [WorldModelLanguage.NonlinearDecomposition.int_zero_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L49) | 49 |
+| [WorldModelLanguage.NonlinearDecomposition.int_mul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L52) | 52 |
+| [WorldModelLanguage.NonlinearDecomposition.int_nonneg_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L55) | 55 |
+| [WorldModelLanguage.NonlinearDecomposition.int_one_le_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L58) | 58 |
+| [WorldModelLanguage.NonlinearDecomposition.int_nonneg_neg_of_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L63) | 63 |
+| [WorldModelLanguage.NonlinearDecomposition.int_le_neg_one_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L68) | 68 |
+| [WorldModelLanguage.NonlinearDecomposition.int_not_one_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L71) | 71 |
+| [WorldModelLanguage.NonlinearDecomposition.int_le_zero_of_intBlt_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L74) | 74 |
+| [WorldModelLanguage.NonlinearDecomposition.int_not_lt_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L88) | 88 |
+| [WorldModelLanguage.NonlinearDecomposition.int_add_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L95) | 95 |
+| [WorldModelLanguage.NonlinearDecomposition.int_add_nonpos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L100) | 100 |
+| [WorldModelLanguage.NonlinearDecomposition.int_add_ge_one_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L105) | 105 |
+| [WorldModelLanguage.NonlinearDecomposition.int_add_ge_one_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L110) | 110 |
+| [WorldModelLanguage.NonlinearDecomposition.int_add_le_neg_one_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L115) | 115 |
+| [WorldModelLanguage.NonlinearDecomposition.int_add_le_neg_one_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L120) | 120 |
+| [WorldModelLanguage.NonlinearDecomposition.nat_pow2_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L125) | 125 |
+| [WorldModelLanguage.NonlinearDecomposition.nat_pow2_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L137) | 137 |
+| [WorldModelLanguage.NonlinearDecomposition.xorBool_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L172) | 172 |
+| [WorldModelLanguage.NonlinearDecomposition.xorBool_false_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L176) | 176 |
+| [WorldModelLanguage.NonlinearDecomposition.parityList_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L188) | 188 |
+| [WorldModelLanguage.NonlinearDecomposition.mem_allBool3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L205) | 205 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L226) | 226 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L233) | 233 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L246) | 246 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L253) | 253 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_nonpos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L258) | 258 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_pos_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L263) | 263 |
+| [WorldModelLanguage.NonlinearDecomposition.sumListInt_neg_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L271) | 271 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L301) | 301 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L302) | 302 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L303) | 303 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L304) | 304 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x12](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L305) | 305 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L306) | 306 |
+| [WorldModelLanguage.NonlinearDecomposition.basis_zero_x23](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L307) | 307 |
+| [WorldModelLanguage.NonlinearDecomposition.sumBool3_parity_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L309) | 309 |
+| [WorldModelLanguage.NonlinearDecomposition.quadratic_zero_corr_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L322) | 322 |
+| [WorldModelLanguage.NonlinearDecomposition.affine_zero_corr_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L356) | 356 |
+| [WorldModelLanguage.NonlinearDecomposition.sgn_parity_mul_nonneg_of_sep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L366) | 366 |
+| [WorldModelLanguage.NonlinearDecomposition.sgn_parity_mul_nonpos_of_anti](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L381) | 381 |
+| [WorldModelLanguage.NonlinearDecomposition.quad_cannot_satisfy_parity_signs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L403) | 403 |
+| [WorldModelLanguage.NonlinearDecomposition.quad_cannot_satisfy_antiparity_signs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L417) | 417 |
+| [WorldModelLanguage.NonlinearDecomposition.quadratic_cannot_separate_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L437) | 437 |
+| [WorldModelLanguage.NonlinearDecomposition.quadAgree_pair_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L456) | 456 |
+| [WorldModelLanguage.NonlinearDecomposition.parity3_degree2_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L567) | 567 |
+| [WorldModelLanguage.NonlinearDecomposition.intermediate_symbol_solves_parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L596) | 596 |
+| [WorldModelLanguage.NonlinearDecomposition.xor_realized_by_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L603) | 603 |
+| [WorldModelLanguage.NonlinearDecomposition.parity_tree_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L632) | 632 |
+| [WorldModelLanguage.NonlinearDecomposition.parity_tree_leaf_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L644) | 644 |
+| [WorldModelLanguage.NonlinearDecomposition.subcritical_trapped_in_memorization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L715) | 715 |
+| [WorldModelLanguage.NonlinearDecomposition.supercritical_groks_to_generalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L743) | 743 |
+| [WorldModelLanguage.NonlinearDecomposition.over_decay_collapses_representation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L775) | 775 |
+| [WorldModelLanguage.NonlinearDecomposition.grokking_three_regime_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L799) | 799 |
+
+Definitions and types:
+
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.int_one_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L43) (L43)
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.list_length_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L141) (L141)
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_right_c](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L144) (L144)
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_both](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L147) (L147)
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.natMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L150) (L150)
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.natMax_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L153) (L153)
+- `abbrev` [WorldModelLanguage.NonlinearDecomposition.natMax_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L156) (L156)
+- `def` [WorldModelLanguage.NonlinearDecomposition.sgn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L162) (L162)
+- `def` [WorldModelLanguage.NonlinearDecomposition.xorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L166) (L166)
+- `def` [WorldModelLanguage.NonlinearDecomposition.parity3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L180) (L180)
+- `def` [WorldModelLanguage.NonlinearDecomposition.parityList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L184) (L184)
+- `def` [WorldModelLanguage.NonlinearDecomposition.allBool3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L199) (L199)
+- `def` [WorldModelLanguage.NonlinearDecomposition.sumListInt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L222) (L222)
+- `def` [WorldModelLanguage.NonlinearDecomposition.sumBool3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L280) (L280)
+- `structure` [WorldModelLanguage.NonlinearDecomposition.QuadCoeffs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L284) (L284)
+- `def` [WorldModelLanguage.NonlinearDecomposition.poly2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L293) (L293)
+- `def` [WorldModelLanguage.NonlinearDecomposition.affinePoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L298) (L298)
+- `def` [WorldModelLanguage.NonlinearDecomposition.quadAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L453) (L453)
+- `def` [WorldModelLanguage.NonlinearDecomposition.z1Sym](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L589) (L589)
+- `def` [WorldModelLanguage.NonlinearDecomposition.parity3Decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L593) (L593)
+- `def` [WorldModelLanguage.NonlinearDecomposition.xorQuad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L600) (L600)
+- `inductive` [WorldModelLanguage.NonlinearDecomposition.ParityTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L614) (L614)
+- `def` [WorldModelLanguage.NonlinearDecomposition.evalTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L618) (L618)
+- `def` [WorldModelLanguage.NonlinearDecomposition.treeLeaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L622) (L622)
+- `def` [WorldModelLanguage.NonlinearDecomposition.treeDepth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L626) (L626)
+- `inductive` [WorldModelLanguage.NonlinearDecomposition.GrokBasin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L660) (L660)
+- `structure` [WorldModelLanguage.NonlinearDecomposition.GrokkingLandscape](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L668) (L668)
+- `def` [WorldModelLanguage.NonlinearDecomposition.fitLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L677) (L677)
+- `def` [WorldModelLanguage.NonlinearDecomposition.l2Norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L682) (L682)
+- `def` [WorldModelLanguage.NonlinearDecomposition.passesID](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L687) (L687)
+- `def` [WorldModelLanguage.NonlinearDecomposition.passesOOD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L690) (L690)
+- `def` [WorldModelLanguage.NonlinearDecomposition.grokStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L699) (L699)
+- `def` [WorldModelLanguage.NonlinearDecomposition.grokRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L708) (L708)
+- `structure` [WorldModelLanguage.NonlinearDecomposition.ThreeRegimeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean#L789) (L789)
+
+</details>
+
 <a id="module-d35842b443b3"></a>
 
 <details>

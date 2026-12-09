@@ -11,7 +11,7 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 880 modules are listed on 12 parts of about equal size, the largest 796,391 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 880 modules are listed on 12 parts of about equal size, the largest 795,787 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
@@ -25,8 +25,8 @@ This group's 880 modules are listed on 12 parts of about equal size, the largest
 | [Part 8 of 12](../lean-declarations/becoming-periphery-part-8.md) | 92, from OperatorTowerWitnesses.lean to QuantitativeFirewallEnvelopes.lean | 1,886 |
 | [Part 9 of 12](../lean-declarations/becoming-periphery-part-9.md) | 63, from RelaxedPBR.lean to MirrorSteeringCapture.lean | 2,003 |
 | [Part 10 of 12](../lean-declarations/becoming-periphery-part-10.md) | 85, from MultiFrontBlottoAndEndogenousProtraction.lean to FiberPolysemy.lean | 1,714 |
-| [Part 11 of 12](../lean-declarations/becoming-periphery-part-11.md) | 85, from MinimalGenerators.lean to NonlinearDecomposition.lean | 1,828 |
-| [Part 12 of 12](../lean-declarations/becoming-periphery-part-12.md) | 2, from ParityOrderReduction.lean to PerformativeCoadaptation.lean | 158 |
+| [Part 11 of 12](../lean-declarations/becoming-periphery-part-11.md) | 84, from MinimalGenerators.lean to NeuralToLanguage.lean | 1,778 |
+| [Part 12 of 12](../lean-declarations/becoming-periphery-part-12.md) | 3, from NonlinearDecomposition.lean to PerformativeCoadaptation.lean | 212 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -886,7 +886,7 @@ This group's 880 modules are listed on 12 parts of about equal size, the largest
 | <a id="module-01106f71dedd"></a>[Abduce.lean](../lean-declarations/becoming-periphery-part-11.md#module-01106f71dedd) | part 11 | 0 |
 | <a id="module-d9bff6cc25da"></a>[Main.lean](../lean-declarations/becoming-periphery-part-11.md#module-d9bff6cc25da) | part 11 | 0 |
 | <a id="module-1e0844abcd00"></a>[Syntax.lean](../lean-declarations/becoming-periphery-part-11.md#module-1e0844abcd00) | part 11 | 0 |
-| <a id="module-e5a4e0c87236"></a>[Theorems.lean](../lean-declarations/becoming-periphery-part-11.md#module-e5a4e0c87236) | part 11 | 86 |
+| <a id="module-e5a4e0c87236"></a>[Theorems.lean](../lean-declarations/becoming-periphery-part-11.md#module-e5a4e0c87236) | part 11 | 90 |
 | <a id="module-8b5a461fcdb4"></a>[WenLi.lean](../lean-declarations/becoming-periphery-part-11.md#module-8b5a461fcdb4) | part 11 | 0 |
 | <a id="module-a17c53c627e7"></a>[Cases.lean](../lean-declarations/becoming-periphery-part-11.md#module-a17c53c627e7) | part 11 | 20 |
 | <a id="module-47525d89e2a7"></a>[GluingBundle.lean](../lean-declarations/becoming-periphery-part-11.md#module-47525d89e2a7) | part 11 | 30 |
@@ -907,6 +907,6 @@ This group's 880 modules are listed on 12 parts of about equal size, the largest
 | <a id="module-75e22988e59b"></a>[LanguageToLearning.lean](../lean-declarations/becoming-periphery-part-11.md#module-75e22988e59b) | part 11 | 24 |
 | <a id="module-4799e784eb67"></a>[MetaPolarity.lean](../lean-declarations/becoming-periphery-part-11.md#module-4799e784eb67) | part 11 | 131 |
 | <a id="module-165b7c0612df"></a>[NeuralToLanguage.lean](../lean-declarations/becoming-periphery-part-11.md#module-165b7c0612df) | part 11 | 51 |
-| <a id="module-e424133d73a8"></a>[NonlinearDecomposition.lean](../lean-declarations/becoming-periphery-part-11.md#module-e424133d73a8) | part 11 | 54 |
+| <a id="module-e424133d73a8"></a>[NonlinearDecomposition.lean](../lean-declarations/becoming-periphery-part-12.md#module-e424133d73a8) | part 12 | 54 |
 | <a id="module-d35842b443b3"></a>[ParityOrderReduction.lean](../lean-declarations/becoming-periphery-part-12.md#module-d35842b443b3) | part 12 | 127 |
 | <a id="module-4d91f0e98632"></a>[PerformativeCoadaptation.lean](../lean-declarations/becoming-periphery-part-12.md#module-4d91f0e98632) | part 12 | 31 |
