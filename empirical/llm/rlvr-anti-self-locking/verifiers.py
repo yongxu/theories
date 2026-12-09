@@ -208,6 +208,8 @@ def _replace_mixed_numbers(expr: str) -> str:
             arg2 = _read_braced_arg(out, arg1[1])
             if arg2 is None:
                 continue
+            if not (re.fullmatch(r"\d+", arg1[0].strip()) and re.fullmatch(r"\d+", arg2[0].strip())):
+                continue
             rep = f"({m.group(1)}+(({arg1[0]})/({arg2[0]})))"
             out = out[:start] + rep + out[arg2[1] :]
             matched = True

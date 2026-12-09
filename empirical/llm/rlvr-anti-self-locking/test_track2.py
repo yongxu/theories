@@ -106,6 +106,7 @@ class TestVerifiers(unittest.TestCase):
         self.assertFalse(math_answers_equal(r"2\frac{1}{2}", "1"))
         self.assertEqual(_latex_to_sympy_expr_str(r"2\cdot\frac{1}{2}"), "2*((1)/(2))")
         self.assertEqual(_latex_to_sympy_expr_str(r"2^3\frac{1}{2}"), "2**3*((1)/(2))")
+        self.assertEqual(_latex_to_sympy_expr_str(r"2\frac{\pi}{3}"), "2*((pi)/(3))")
 
         # 2. Open vs closed intervals & sets vs ordered tuples
         self.assertFalse(math_answers_equal("(1, 2)", "[1, 2]"))
