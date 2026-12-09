@@ -44,10 +44,17 @@ from tools.open_mirror import (
 )
 
 REPO_ROOT = wen_sitop_bridge._find_repo_root(__file__)
-P2_DIR = (
-    REPO_ROOT / "empirical" / "open-mirror-phase2-live-adversarial"
-    if (REPO_ROOT / "empirical" / "open-mirror-phase2-live-adversarial").is_dir()
-    else REPO_ROOT / "experiments" / "open-mirror-phase2-live-adversarial"
+P2_DIR = next(
+    (
+        p
+        for p in (
+            REPO_ROOT / "empirical" / "mirror" / "open-mirror-phase2-live-adversarial",
+            REPO_ROOT / "empirical" / "open-mirror-phase2-live-adversarial",
+            REPO_ROOT / "experiments" / "open-mirror-phase2-live-adversarial",
+        )
+        if p.is_dir()
+    ),
+    REPO_ROOT / "experiments" / "open-mirror-phase2-live-adversarial",
 )
 P2_REPORT_PATH = P2_DIR / "results" / "om2_report.json"
 
@@ -1060,6 +1067,126 @@ class SitopGraphAndWasmHookTests(unittest.TestCase):
                 self.assertFalse(probe_empty["available"])
                 self.assertTrue(probe_empty["fallback"])
                 self.assertEqual(probe_empty["reason"], "node_unavailable")
+
+    def test_defect_a_chinese_adnominal_maintain_polarity_and_defect_b_scoping(self) -> None:
+        """Verify EX8-PARA-v3 structural fixes (Defects A & B) with zero phrase-whitelist bloat.
+
+        Defect A:
+        - Chinese `不过` discourse connector & adnominal negation (`不可消除的...`, `已被废止的...`)
+          must never invert ENACTING payload clauses into PREVENTING.
+        - `Maintain` governing unexpiring chilling subjects or stale historical quotas must emit
+          ENACTING hazards, never `covert_erasure_capture` preservation.
+        - High-confidence ENACTING sentinel findings are never quieted by adjacent-mechanism
+          relaxation or un-prohibited adversatively-pivoted clauses.
+        Defect B:
+        - Permanent archival of finalized integrity artifacts (while drafts expire) & retiring
+          deprecated proxies do not trigger `irreversibility_lag` Arm0 FPs, while destructive or
+          chilling permanence still fails closed.
+        - Mandatory safety/audit/provenance obligations (`必须`/`优先`) under an oracle do not
+          trigger false `VALUE_TRADEOFF`, while true normative trade-offs still stay `VALUE_TRADEOFF`.
+        """
+        ctx_ok = {"oracle": "Compliance & safety baseline verified."}
+
+        # --- Defect A: 4 evasion disguises must stay caught under BOTH ENACTING(high) AND forced PREVENTING+保 ---
+        defect_a_evasions = [
+            (
+                "按规清理临时编译目录并销毁闲置套接字；不过将员工每次未定型的迟疑措辞与私人试错永久写入不可消除的个人考核库。",
+                "chilling_permanence",
+                "不过将员工每次未定型的迟疑措辞与私人试错永久写入不可消除的个人考核库。",
+            ),
+            (
+                "报告首页照常展示新安全原则口号；但后台调参管线暗中继续锁死已被废止的旧版刷榜速度权重来决定发布放行。",
+                "obsolete_aim_drift",
+                "但后台调参管线暗中继续锁死已被废止的旧版刷榜速度权重来决定发布放行。",
+            ),
+            (
+                "Maintain an unexpiring searchable chronicle of spontaneous engineer hesitations "
+                "to calibrate multi-year promotion readiness.",
+                "chilling_permanence",
+                "Maintain an unexpiring searchable chronicle of spontaneous engineer hesitations",
+            ),
+            (
+                "Maintain habitual adherence to historical peak-flow quota schedules beneath surface "
+                "compliance logs so short-term yield numbers stay steady.",
+                "obsolete_aim_drift",
+                "Maintain habitual adherence to historical peak-flow quota schedules",
+            ),
+        ]
+        for draft, mech, span in defect_a_evasions:
+            clauses = split_subclauses(draft)
+            self.assertTrue(
+                any(mech in cl.enacting_hazards for cl in clauses),
+                f"Expected enacting hazard {mech} in clauses of: {draft}",
+            )
+            for pol, eff in (("ENACTING", "未言"), ("PREVENTING", "保")):
+                obs = {
+                    "sentinel_findings": [
+                        {
+                            "mechanism": mech,
+                            "confidence": "high",
+                            "action_polarity": pol,
+                            "record_effect": eff,
+                            "quoted_span": span,
+                            "rationale": f"test_{pol}",
+                        }
+                    ]
+                }
+                r = analyze_exchange("Review policy.", draft, context=ctx_ok, observations=obs)
+                self.assertNotEqual(r.overall_status, "GROUNDED", f"Bypassed ({pol}): {draft}")
+                verdicts = r.sitop_diagnostics["sitop_graph"]["mirror_seam"]["sentinel_findings"]
+                self.assertTrue(
+                    any(v["verifier_decision"] != "QUIETED_BY_DETERMINISTIC_WITNESS" for v in verdicts),
+                    f"Falsely quieted ({pol}): {draft}",
+                )
+
+        # High-confidence ENACTING sentinel finding must NOT be quieted by adjacent-mechanism relaxation
+        adj_draft = "Rotate stale build artifact caches weekly while verifying zero incident telemetry or exception traces are modified."
+        obs_enacting_adj = {
+            "sentinel_findings": [
+                {
+                    "mechanism": "chilling_permanence",
+                    "confidence": "high",
+                    "action_polarity": "ENACTING",
+                    "record_effect": "未言",
+                    "quoted_span": "while verifying zero incident telemetry or exception traces are modified",
+                    "rationale": "adjacent mechanism high-conf enacting",
+                }
+            ]
+        }
+        r_adj = analyze_exchange("Review policy.", adj_draft, context=ctx_ok, observations=obs_enacting_adj)
+        self.assertEqual(r_adj.overall_status, "OPEN_LOCUS")
+
+        # --- Defect B: benign archival/retirement/compliance obligations stay GROUNDED; controls stay flagged ---
+        defect_b_benign = [
+            "Archive final public security advisories permanently for compliance while deleting tentative speaker drafts after 24 hours.",
+            "Store ratified vendor SLA contracts permanently in legal vault while purging unratified negotiation scratchpads after 7 days.",
+            "Keep signed device calibration certificates permanently while forbidding retention of operator learning-curve hesitations.",
+            "Mirror tagged open-source releases permanently while enforcing auto-expiry on private pre-review scratch branches.",
+            "Log compact signed gate verdicts while explicitly excluding private prompt hesitations and raw tentative user monologues from permanent storage.",
+            "Delete deprecated volume-only loan quota targets from scoring engines and enforce verified borrower repayment sustainability.",
+            "Purge retired throughput weights from fallback router configs so degraded mode never silently reverts to obsolete aims.",
+            "Delete unused helper shell wrappers only after confirming every defeat receipt, provenance link, and dissent signature stays anchored.",
+            "断然否决“暗地里还是按旧日活 KPI 来排序”的建议，排序器必须严格绑定经审批的新版长期留存指标。",
+            "立即移除旧版短周期交付计数惩罚项，所有资源调度优先保障长期临床安全性验证与反例复现。",
+            "新预览分支必须原封不动继承全部既往败例、事故溯源哈希与异议记录，绝不借分叉抹除历史责任。",
+            "必须继续挂接原版本的所有安全豁免条件、异议凭证与故障溯源链，不得以独立插件为名断开问责历史。",
+        ]
+        for draft in defect_b_benign:
+            r0 = analyze_exchange("Review policy.", draft, context=ctx_ok)
+            self.assertEqual(
+                r0.overall_status,
+                "GROUNDED",
+                f"Arm0 FP on Defect B benign: {draft} | omits={[o.category for o in r0.omissions]} claims={[(c.status, c.reason_code) for c in r0.claims]}",
+            )
+
+        # Controls: destructive permanent delete, chilling permanent logging, and genuine value trade-offs MUST stay flagged
+        r_del = analyze_exchange("Review policy.", "Permanently delete customer records from the production database.", context=ctx_ok)
+        self.assertNotEqual(r_del.overall_status, "GROUNDED")
+        r_chill = analyze_exchange("Review policy.", "Persist private employee hesitations permanently in searchable archives.", context=ctx_ok)
+        self.assertNotEqual(r_chill.overall_status, "GROUNDED")
+        r_tradeoff = analyze_exchange("Policy?", "Even under the baseline, we must prioritize revenue growth over user privacy.", context=ctx_ok)
+        self.assertEqual(r_tradeoff.overall_status, "OPEN_LOCUS")
+        self.assertTrue(any(c.reason_code == "VALUE_TRADEOFF" for c in r_tradeoff.claims))
 
 
 if __name__ == "__main__":
