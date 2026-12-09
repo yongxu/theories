@@ -3,7 +3,7 @@
 [Formal Kernel](../KERNEL.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [Tests Ledger](../../../TESTS.md) · **English** · [中文](DL-TRANSFORMER-ROBOTICS-FRONTIERS.zh.md)
 
 *Row `DLF1` (`order: 389`), 9 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭`).*
-*Pre-registered CPU stdlib lab [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md): **`6 / 8 PASS`, `2 / 8 DEFEATED`** (`$0.00` compute, `n = 20` held-out seeds `40001..40020`, `4 / 4` unittests OK, `daoli.py audit-trajectory` `NEVER_CERTIFIED_BY_FINITE_LOGS`). All 3 Lean 4 packages passed serialized `lake build` + `--with-tampers` verification (`NeuralCognitiveDynamics` `154` theorems / `615` decls `04ff1fe1`; `StatisticalLearningBounds` `598` theorems / `50` tampers `371c1655`; `RobustInternalModelStability` `69` theorems / `18` tampers `433af9f6`; `check_periphery` `139/139` `stale=0`, `tampers_owed=0`).*
+*Pre-registered CPU stdlib lab [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md): **`6 / 8 PASS`, `2 / 8 DEFEATED`** (`$0.00` compute, `n = 20` held-out seeds `40001..40020`, `4 / 4` unittests OK, `daoli.py audit-trajectory` `NEVER_CERTIFIED_BY_FINITE_LOGS`). All 3 Lean 4 packages passed serialized `lake build` + `--with-tampers` verification (`NeuralCognitiveDynamics` `154` theorems / `615` decls `04ff1fe1`; `StatisticalLearningBounds` `598` theorems / `50` tampers `5e1d97b6`; `RobustInternalModelStability` `69` theorems / `18` tampers `97aba5f7`; `check_periphery` `139/139` `stale=0`, `tampers_owed=0`).*
 
 ---
 
@@ -43,12 +43,12 @@ Across all five gaps and the pre-registered CPU lab, `DLF1` strictly enforces:
    - **Gap 4c (Block-Heterogeneous Hessian & 2-Mode Simultaneous EoS):** `sgd_heterogeneous_block_stagnation_wall` (L955), `het_preconditioned_kappa_independent_contraction` (L1030), `het_misestimated_noise_amplification_wall` (L1093), `eos2_multi_eigenvalue_central_flow_breakdown` (L1175).
    - **Boundaries:** `rlvrMup_finite_prefix_never_certifies` (L1293, `验 ⊭`), `rlvrMup_dynamics_not_entails_normative` (L1335, `独 ⊭`).
 
-4. **Gap 5 ([`RobustInternalModelStability/StatisticalRoboticsBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean), `871` lines):**
+4. **Gap 5 ([`RobustInternalModelStability/StatisticalRoboticsBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean), `905` lines):**
    - **Gap 5a (Discrete CBF `Becoming.Viability.Kernel` vs. Actuator Saturation):** `cbf_safeSet_certificate` (L113), `cbf_trace_decay_envelope` (L123), `cbf_certifies_viability_kernel` (L155), `cbf_actuator_saturation_wall` (L200).
-   - **Gap 5b (MPPI KL-Control via `ProbabilityCore.DonskerVaradhan` & Dual Temperature Walls):** `klControlObjective_eq_neg_dvObjective` (L300), `kl_control_mppi_gibbs_optimality` (L333), `kl_control_value_limits` (L367), `kl_control_low_temp_collapse` (L393), `kl_control_passive_drift_limit` (L473), `kl_control_dual_temperature_walls` (L521).
-   - **Gap 5c (POMDP Sensor Aliasing `FiberSplit` & `H`-Step Action Chunking Delay Wall):** `sensor_aliasing_induces_fiberSplit` (L564), `pomdp_sensor_aliasing_fiberSplit` (L579), `chunkStepState_eq_nominal_add_sum` (L629), `action_chunking_open_loop_delay_wall` (L647).
-   - **Gap 5d (Non-Smooth Contact Switching Blindness):** `nonsmooth_contact_gradient_blindness_wall` (L729).
-   - **Boundaries:** `robotics_finite_prefix_never_certifies` (L809, `验 ⊭`), `robotics_dynamics_not_entails_normative` (L851, `独 ⊭`).
+   - **Gap 5b (MPPI KL-Control via `ProbabilityCore.DonskerVaradhan` & Dual Temperature Walls):** `klControlObjective_eq_neg_dvObjective` (L300), `kl_control_mppi_gibbs_optimality` (L333), `kl_control_value_limits` (L367), `kl_control_low_temp_collapse` (L393), `kl_control_passive_drift_limit` (L473), `kl_control_dual_temperature_walls` (L525).
+   - **Gap 5c (POMDP Sensor Aliasing `FiberSplit` & `H`-Step Action Chunking Delay Wall):** `sensor_aliasing_induces_fiberSplit` (L598), `pomdp_sensor_aliasing_fiberSplit` (L613), `chunkStepState_eq_nominal_add_sum` (L663), `action_chunking_open_loop_delay_wall` (L681).
+   - **Gap 5d (Non-Smooth Contact Switching Blindness):** `nonsmooth_contact_gradient_blindness_wall` (L763).
+   - **Boundaries:** `robotics_finite_prefix_never_certifies` (L843, `验 ⊭`), `robotics_dynamics_not_entails_normative` (L885, `独 ⊭`).
 
 ---
 

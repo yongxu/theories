@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "utc": "20261209T113752.988664Z",
+  "utc": "20261209T182556.466717Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
@@ -8,7 +8,7 @@
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 18,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T182556.466717Z",
   "bridge_module": "RobustInternalModelStability",
   "compile_order": [
     "GenerativeCore",
@@ -155,7 +155,7 @@
     "RobustInternalModelStability.PerturbationRobustness": "ea031145cc5ee4d48de15961cdc38049f753b3f1aeb07ef0a43db88249d7753e",
     "RobustInternalModelStability.NonlinearISSTracking": "a5943324f1f114710f8549cdebb3ea57ec5a3b03681971170a7e98ed99fb14c2",
     "RobustInternalModelStability.SynthesisAndWalls": "930891db99b522900f995fe1c1b6c43e20b96902f833cd248702dc0d19eb72ee",
-    "RobustInternalModelStability.StatisticalRoboticsBridge": "034dcb2a60166b8a742fcd7184297a1dd1e2e0cc255f1f1b6d6340fd1285b260",
+    "RobustInternalModelStability.StatisticalRoboticsBridge": "f06562927baab3c447335da6ac42e5240c8ec7bf270e40aefa8c5764d6d8553c",
     "RobustInternalModelStability": "49ad36095be7264121945f02be650d1b8660e3344a0aebbb67d8003e4e0dab7f"
   },
   "transitive_import_artifact_paths": {
@@ -418,7 +418,7 @@
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "28f7835c7baeaeddcac568c9eff3517249c00188",
+    "main": "f8d167bbd493968a91e65d558d0fb95ae7fa4b1a",
     "copied": [
       "RobustInternalModelStability.StatisticalRoboticsBridge.lean",
       "RobustInternalModelStability.lean",
@@ -431,19 +431,6 @@
     "fresh": false,
     "ran": [
       "version.log",
-      "Becoming.Assurance.log",
-      "Becoming.Countdown.log",
-      "Becoming.Retrodiction.log",
-      "Becoming.Gated.log",
-      "Becoming.Copying.log",
-      "Becoming.CrossSituational.log",
-      "Becoming.Courses.log",
-      "Becoming.Imbalance.log",
-      "Becoming.OpeningCarrier.log",
-      "Becoming.Novelty.log",
-      "Becoming.Gain.log",
-      "Becoming.IdentificationRuns.log",
-      "OperationalSpace.ContinuousDissipative.log",
       "RobustInternalModelStability.StatisticalRoboticsBridge.log",
       "RobustInternalModelStability.log",
       "RobustInternalModelStability_StatisticalRoboticsBridgeAxiomAudit.log",
@@ -804,9 +791,33 @@
         "utc": "20261209T085712.201924Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/real-dynamics-checks/20261209T085712.201924Z"
       },
+      "Becoming.Assurance.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.Countdown.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.Retrodiction.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.Gated.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.Copying.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
       "Becoming.Segmentation.log": {
         "utc": "20261209T085712.201924Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/real-dynamics-checks/20261209T085712.201924Z"
+      },
+      "Becoming.CrossSituational.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
       },
       "Becoming.Readout.log": {
         "utc": "20261209T090147.146815Z",
@@ -815,6 +826,10 @@
       "Becoming.Extension.log": {
         "utc": "20261209T085712.201924Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/real-dynamics-checks/20261209T085712.201924Z"
+      },
+      "Becoming.Courses.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
       },
       "Becoming.Premises.log": {
         "utc": "20261209T085712.201924Z",
@@ -831,6 +846,26 @@
       "Becoming.Entropy.log": {
         "utc": "20261209T085712.201924Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/real-dynamics-checks/20261209T085712.201924Z"
+      },
+      "Becoming.Imbalance.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.OpeningCarrier.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.Novelty.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.Gain.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
+      },
+      "Becoming.IdentificationRuns.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
       },
       "Becoming.Settling.log": {
         "utc": "20261209T085712.201924Z",
@@ -887,6 +922,10 @@
       "RobustInternalModelStability.DiscreteStability.log": {
         "utc": "20261209T032858.493909Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T032858.493909Z"
+      },
+      "OperationalSpace.ContinuousDissipative.log": {
+        "utc": "20261209T113752.988664Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261209T113752.988664Z"
       },
       "RobustInternalModelStability.PerturbationRobustness.log": {
         "utc": "20261209T032858.493909Z",
@@ -1090,8 +1129,8 @@
       "ProbabilityCore.FiniteProbKrylov.log": "5676772f8030566d15ad226038afad73d8ba87bec6b690a1fffa2c90643b75ad",
       "ProbabilityCore.DonskerVaradhan.log": "769da4cc5cce839e668990b8ac6cf4ae91138d822727649ca4657d6b8af2be97",
       "Becoming.EvaluativeIndependence.log": "c96b8f0f0d554a4bb3f122462804f300fee9c73c47dba6ac6e9441696d6a7b53",
-      "RobustInternalModelStability.StatisticalRoboticsBridge.log": "a29404a622dac1c407c38ea3756d1800229beea2d70dfdda8b126cc3a59406bd",
-      "RobustInternalModelStability.log": "4a350a9743c8b2952491c0bcf176b5625cd2e539a57786821a6a7f619d97ee1c",
+      "RobustInternalModelStability.StatisticalRoboticsBridge.log": "3e1b1394c55ec4e3e152e3b4a100d469b60d9485f211ae050c38021807446b38",
+      "RobustInternalModelStability.log": "9a29eccb042618457cedb9ea8fb12cd5a413bb1aa3373676c2f221ce92220957",
       "RobustInternalModelStability_DiscreteStabilityAxiomAudit.log": "35bc1bed9f2eea967d5caf65f67e23dd48299f0b748971711bad423f9cf155c9",
       "RobustInternalModelStability_DiscreteStabilitySignatures.log": "eceacf952cc09164c3856c7ada28b64796a2bc408a5b32e2c58f867f54c72a96",
       "RobustInternalModelStability_PerturbationRobustnessAxiomAudit.log": "577b9023cf7ee56a767bd4a53c24f44eb68b690e70755453211e3019ba1a5f08",
@@ -1100,38 +1139,25 @@
       "RobustInternalModelStability_NonlinearISSTrackingSignatures.log": "35c6fe9a64e4eb9b654835e2ed61a775aa8d90624a854c82571365dd9644a371",
       "RobustInternalModelStability_SynthesisAndWallsAxiomAudit.log": "816b4d6c703b8dfaf99b18ef13b41648b81993b5115aa150c4f69bcf94e55bd2",
       "RobustInternalModelStability_SynthesisAndWallsSignatures.log": "c530f15f8398161c013f0621d66844eb3778362645f9f4b615f41716ded780d5",
-      "RobustInternalModelStability_StatisticalRoboticsBridgeAxiomAudit.log": "4db3a7571b561474b875a2200bf6bec98534431eda89813126e3f436199bbd2e",
-      "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.log": "33264e4c50c6cd39dd3ef25d7b81706c38f0ef030784a60869b1bb8b1f5c5fd2",
+      "RobustInternalModelStability_StatisticalRoboticsBridgeAxiomAudit.log": "3f6450fa27f410545588f22319ed0243b718eae2c2154e709de807f48d87ff61",
+      "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.log": "05c177b71adf5706db24e66198a6c102b9dbcd923134587488c6db4d2fb69399",
       "RobustInternalModelStability_DiscreteStabilityEnvAudit.log": "64247319aac137224bc028ac922f38a4f88599d8dfb8047ac73d682fb2a7908f",
       "RobustInternalModelStability_PerturbationRobustnessEnvAudit.log": "154c8fe5cf8a780b9cabe18378a14e3acf0bad80c2403230af4a3ba6daaafaed",
       "RobustInternalModelStability_NonlinearISSTrackingEnvAudit.log": "303f44adfa306bb8ac49438fccf4e1bd6eb2d7e3d90839415a27f19aa39b1994",
       "RobustInternalModelStability_SynthesisAndWallsEnvAudit.log": "b8f51cdfe49cbafa6d256e25f0f0fbc2b8e4578ce3a97c967c1c630e05120c0c",
-      "RobustInternalModelStability_StatisticalRoboticsBridgeEnvAudit.log": "9c2add2137cc944a615e53212b8d7b1215fa459f231b63cc26cf4d709a703648",
-      "RobustInternalModelStabilityEnvAudit.log": "ed36e99cf7256535b2c54230b5a34f8160132fd4267845883bea2b5aea1df84e"
+      "RobustInternalModelStability_StatisticalRoboticsBridgeEnvAudit.log": "d9fbd9355efcd4f62558e3007d329dec606e9384664bbea1e7bd6c5e806f0ed9",
+      "RobustInternalModelStabilityEnvAudit.log": "c9128a9f0e60820f061ba3b8389fa1b4bfa2e47332e131e09336a21d8854b346"
     },
     "seconds": {
-      "version.log": 0.228,
-      "Becoming.Assurance.log": 1.305,
-      "Becoming.Countdown.log": 1.759,
-      "Becoming.Retrodiction.log": 2.216,
-      "Becoming.Gated.log": 1.774,
-      "Becoming.Copying.log": 2.73,
-      "Becoming.CrossSituational.log": 2.191,
-      "Becoming.Courses.log": 2.457,
-      "Becoming.Imbalance.log": 1.247,
-      "Becoming.OpeningCarrier.log": 1.938,
-      "Becoming.Novelty.log": 1.137,
-      "Becoming.Gain.log": 1.468,
-      "Becoming.IdentificationRuns.log": 1.152,
-      "OperationalSpace.ContinuousDissipative.log": 91.967,
-      "RobustInternalModelStability.StatisticalRoboticsBridge.log": 90.333,
-      "RobustInternalModelStability.log": 78.34,
-      "RobustInternalModelStability_StatisticalRoboticsBridgeAxiomAudit.log": 78.406,
-      "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.log": 78.527,
-      "RobustInternalModelStability_StatisticalRoboticsBridgeEnvAudit.log": 92.092,
-      "RobustInternalModelStabilityEnvAudit.log": 23.065
+      "version.log": 0.292,
+      "RobustInternalModelStability.StatisticalRoboticsBridge.log": 32.746,
+      "RobustInternalModelStability.log": 13.084,
+      "RobustInternalModelStability_StatisticalRoboticsBridgeAxiomAudit.log": 13.104,
+      "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.log": 13.154,
+      "RobustInternalModelStability_StatisticalRoboticsBridgeEnvAudit.log": 13.983,
+      "RobustInternalModelStabilityEnvAudit.log": 3.297
     },
-    "wall_seconds": 194.557
+    "wall_seconds": 49.517
   },
   "inherited_receipts": {
     "GenerativeCore": [
@@ -4696,7 +4722,7 @@
     "RobustInternalModelStability.DiscreteStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RobustInternalModelStability.NonlinearISSTracking.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RobustInternalModelStability.PerturbationRobustness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "RobustInternalModelStability.StatisticalRoboticsBridge.lean": "034dcb2a60166b8a742fcd7184297a1dd1e2e0cc255f1f1b6d6340fd1285b260",
+    "RobustInternalModelStability.StatisticalRoboticsBridge.lean": "f06562927baab3c447335da6ac42e5240c8ec7bf270e40aefa8c5764d6d8553c",
     "RobustInternalModelStability.StatisticalRoboticsBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RobustInternalModelStability.SynthesisAndWalls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RobustInternalModelStability.lean": "49ad36095be7264121945f02be650d1b8660e3344a0aebbb67d8003e4e0dab7f",
@@ -4726,7 +4752,7 @@
     "RobustInternalModelStability_StatisticalRoboticsBridgeEnvAudit.lean": "25372bc71517b27934782c7152e937bff368093b24ab0dec63e843a15d04b3a0",
     "RobustInternalModelStability_StatisticalRoboticsBridgeEnvAudit.log": "7ac70b04995259548674321b6a1f0b3fe79bfafda976064698ab547fdf009d0f",
     "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.lean": "1543986ad51868053bf2f6f758c07193f66e19929f4b2c299eda2fc81aba596e",
-    "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.log": "fb5b140385091725d7eb279e9ee4d79c97ba156e74a637a1ceb012f7f71a8146",
+    "RobustInternalModelStability_StatisticalRoboticsBridgeSignatures.log": "3eb1d6b0ce238274acc44dd979b1f626d4e3d9eb1035252e69d1ab2404e73ca6",
     "RobustInternalModelStability_SynthesisAndWallsAxiomAudit.lean": "d52f42612988a82811e0c13d54116e5adfa1b89a2a9cab91d7c93eaf9dce6cbc",
     "RobustInternalModelStability_SynthesisAndWallsAxiomAudit.log": "1c1a463e5750c16c9b539b04647b7d10ee399c8ac65c7a2690a17c47b6ec9473",
     "RobustInternalModelStability_SynthesisAndWallsEnvAudit.lean": "0be33df85ffd7d014b745161f28724e0898e04193aa00f945bd97fc335612b83",

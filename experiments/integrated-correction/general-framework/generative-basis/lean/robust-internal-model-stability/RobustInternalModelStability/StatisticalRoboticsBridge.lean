@@ -558,10 +558,12 @@ theorem kl_control_dual_temperature_walls {U : Type*} (S : Finset U) (hNe : S.No
     have hDrift₂ := kl_control_passive_drift_limit Finset.univ π₂ L₂ hπ₂
     have hPiFalsePos : 0 < π₂ false := hπ₂.1 false (Finset.mem_univ false)
     have hStrictGap : L₂ true < ∑ u : Bool, π₂ u * L₂ u := by
-      have hSumOne : π₂ false + π₂ true = 1 := by
+      have hSumOne : π₂ true + π₂ false = 1 := by
         simpa [Fintype.sum_bool] using hπ₂.2
+      have hEq : L₂ true = (π₂ true + π₂ false) * L₂ true := by rw [hSumOne, one_mul]
+      have hDiff : 0 < π₂ false * (L₂ false - L₂ true) := mul_pos hPiFalsePos (sub_pos.mpr hLt)
       rw [Fintype.sum_bool]
-      nlinarith
+      linarith
     have hEvLow : ∀ᶠ lam₁ in nhdsWithin 0 (Set.Ioi 0),
         mppiOptimalLaw Finset.univ π₂ L₂ lam₁ false < π₂ false / 2 :=
       hLow.1.eventually (Iio_mem_nhds (by linarith))

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "utc": "20261209T115732.288863Z",
+  "utc": "20261209T183216.060638Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
@@ -8,7 +8,7 @@
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 50,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T115732.288863Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T183216.060638Z",
   "bridge_module": "StatisticalLearningBounds",
   "compile_order": [
     "Becoming.Prelude",
@@ -390,7 +390,7 @@
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": "c7b99634127a6dd5ae81a7f1a97868034d4a5f67eb647445bc61505649281d2b",
     "StatisticalLearningBounds.AdamWLayerNormResidualDynamics": "c21aa57a9678f71e6f92962e49553b9079b2bc42ef4f70220d3310e837e1d5e7",
     "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase": "c8d3171ef770eed160d3cdfc5612a788121cd77f8fcfc8f170cfc213b6a3fd1d",
-    "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry": "a350da7742bfcd27298bc2a79f3727d5110cf5956c4e90add858c9892afd24a7",
+    "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry": "c2850ea3fd17091d2bd49f8e29da61a1ec2d313e32bd392c6e46fe98e4072e39",
     "StatisticalLearningBounds": "dadbe894dcb80820a92ec4dfba17ff1341bf9ecbe2a7fa08677636080a87f331"
   },
   "transitive_import_artifact_paths": {
@@ -985,7 +985,7 @@
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "f0320828badb5b0033d034b95762a005f4704487",
+    "main": "f8d167bbd493968a91e65d558d0fb95ae7fa4b1a",
     "copied": [
       "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.lean",
       "StatisticalLearningBounds.lean",
@@ -997,7 +997,13 @@
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log"
+      "version.log",
+      "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.log",
+      "StatisticalLearningBounds.log",
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryAxiomAudit.log",
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log",
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.log",
+      "StatisticalLearningBoundsEnvAudit.log"
     ],
     "reused": {
       "Becoming.Prelude.log": {
@@ -2268,14 +2274,6 @@
         "utc": "20261209T033254.689297Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T033254.689297Z"
       },
-      "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.log": {
-        "utc": "20261209T114709.196168Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T114709.196168Z"
-      },
-      "StatisticalLearningBounds.log": {
-        "utc": "20261209T114709.196168Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T114709.196168Z"
-      },
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": {
         "utc": "20261209T033254.689297Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T033254.689297Z"
@@ -2492,14 +2490,6 @@
         "utc": "20261209T033254.689297Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T033254.689297Z"
       },
-      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryAxiomAudit.log": {
-        "utc": "20261209T114709.196168Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T114709.196168Z"
-      },
-      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log": {
-        "utc": "20261209T114709.196168Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T114709.196168Z"
-      },
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": {
         "utc": "20261209T033254.689297Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T033254.689297Z"
@@ -2607,14 +2597,6 @@
       "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseEnvAudit.log": {
         "utc": "20261209T033254.689297Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T033254.689297Z"
-      },
-      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.log": {
-        "utc": "20261209T114709.196168Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T114709.196168Z"
-      },
-      "StatisticalLearningBoundsEnvAudit.log": {
-        "utc": "20261209T114709.196168Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261209T114709.196168Z"
       }
     },
     "keys": {
@@ -2935,8 +2917,8 @@
       "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.log": "2d0a63f2effbf4615309bef1af0c47720c3502f656693b84342a1600304e648a",
       "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.log": "84121fdf372ae5404b4ec3dfd8f5dec8c5c74b49ada7e334e9ac174fc8108db4",
       "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.log": "77aada264b1a220038471dae61b4bb3484140156088d248c7bcc573238d1c24b",
-      "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.log": "9c3a293281d8a6b30646475efeeee8ac390fdd00562c0e0e82ead432bee71c42",
-      "StatisticalLearningBounds.log": "32ae437121d11bd70ebf4c9901497803a6a0b805330bce6495ebb731be36fb22",
+      "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.log": "27cdc3e8d8611a38dfb5b83d734c5282c664a1a038abc1f974f4bcca49131363",
+      "StatisticalLearningBounds.log": "5d8d75ae473ad46723c6b1c5f2615075d6be0653f6622db54ce358fcd0470e18",
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": "eb9e1c8a3ac5404906618fc511278ce357fd57487d7d420a74d3232bebce5108",
       "StatisticalLearningBounds_VCRademacherSignatures.log": "b830a0877308f336fd0ad96aaaf4d52dcf0393b66267fae7d93fb91ba13b3d1b",
       "StatisticalLearningBounds_PACBayesAxiomAudit.log": "93903db255784a5f3a582cf88cdfb8e0a34c6b6721df123370e2794eb1631b05",
@@ -2991,8 +2973,8 @@
       "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsSignatures.log": "6720730bd0abb4caee1c6d181130da20b1aa6d0b803df63335c89a2a2c48e3d8",
       "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseAxiomAudit.log": "7426f18dc4f3556ce1c51ed81d69c4aebbbc531b1ef009ae89e47a404ac41210",
       "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseSignatures.log": "df31c17eb8ea7c47187b194095a9661efc020ae6f9019ed41bd62b7ce6d9c4ea",
-      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryAxiomAudit.log": "1ea479dce5bbf79ef981966d8f2f5c1f78d02862db21e8d65edaa35fa0b0d972",
-      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log": "0a4059a8fdaae06e4e17b08da0289ad022f9e2f5293bb18d311c1904d527a93a",
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryAxiomAudit.log": "2eccabf144c374ecf44fe37fcbb0f57f789047b6d6ada5173767860782b1c280",
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log": "58172c756bee5fe166ed0ea324e43ad2d02a4e043d1ba608cea6fc1d5889dafa",
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": "33fad561ad2aef954946f9a2d3fdaece95c5c36bea9c7bacec2a291512915564",
       "StatisticalLearningBounds_PACBayesEnvAudit.log": "5679ddb419b8e2839b773adb3dd903c5a0100cec16fbb65be1be59c9fb1eb2d3",
       "StatisticalLearningBounds_BanditBlindnessEnvAudit.log": "c07180d27f57683068180fe0a0fbf1031b3513dc4e3d507d8e22b1862a76006d",
@@ -3020,13 +3002,19 @@
       "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1EnvAudit.log": "bb197d3e31a9fd580556576dc731cb072c0fd0388eccc92a7d4370cee1c7d8de",
       "StatisticalLearningBounds_AdamWLayerNormResidualDynamicsEnvAudit.log": "43518c9153c4fada5d80e8194586adbe6ae9c8637417626f7ce39cd4d528e288",
       "StatisticalLearningBounds_DiscreteMetastabilityAndStaircaseEnvAudit.log": "63efc75eac8f8fdaa69b34a819574c55f4572707eb106d3e31fb5df60cfa0f77",
-      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.log": "69c5ea03b6d2b33dcc0697855e623c6d03edf6d40438dde440836d483e1cce92",
-      "StatisticalLearningBoundsEnvAudit.log": "8ecc0aa0a0cbfd6e609e2b9fac915e5bb1e8f775e14e6fa5c4f948be44ee80b1"
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.log": "e0a9ec8dd7522d756e9291db24b60909146f57bdb004a4f6ebb03169ea6670cd",
+      "StatisticalLearningBoundsEnvAudit.log": "4757dc8d3d67a1bbdc82be5761004da1d3fb8f1a8abe3f46247272acc547d857"
     },
     "seconds": {
-      "version.log": 1.09
+      "version.log": 0.267,
+      "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.log": 22.219,
+      "StatisticalLearningBounds.log": 5.827,
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryAxiomAudit.log": 4.397,
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log": 4.452,
+      "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.log": 4.878,
+      "StatisticalLearningBoundsEnvAudit.log": 7.891
     },
-    "wall_seconds": 1.781
+    "wall_seconds": 36.745
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -16526,7 +16514,7 @@
     "StatisticalLearningBounds.NagarajanKolterWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.NoStaticRegularizerWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.NonHomogeneousDiscreteEoS.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.lean": "a350da7742bfcd27298bc2a79f3727d5110cf5956c4e90add858c9892afd24a7",
+    "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.lean": "c2850ea3fd17091d2bd49f8e29da61a1ec2d313e32bd392c6e46fe98e4072e39",
     "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.PACBayes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.UniformStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -16679,7 +16667,7 @@
     "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.lean": "f55eb87e1b61a1b0f479313486504ef78301db454f5bcc66e582b4de80284343",
     "StatisticalLearningBounds_OnlineRLVRAndMuPGeometryEnvAudit.log": "99420fc7192bdf8bf81fabef6939381f4dd1adeb74b0f19d9da08ffa18efc1db",
     "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.lean": "f98839259503a9c1639adfb2791972b125b6e78ff55895d2692a3c0fcdac985b",
-    "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log": "4c98eb8d520cac8c7385fc93080b4e5bf33381e7b74ca36a604585af95c4e790",
+    "StatisticalLearningBounds_OnlineRLVRAndMuPGeometrySignatures.log": "95e1434dba3edf8377b716285d7d2995633ef74ba27dc26377cdf41a8374d0ad",
     "StatisticalLearningBounds_PACBayesAxiomAudit.lean": "645e4d78ec17b3295eca04767d0afba7ae76eeefc8aeeeee93169ebc09a5731f",
     "StatisticalLearningBounds_PACBayesAxiomAudit.log": "5f3afc7f606d838558b1ba82e309c3a594844295a3513764e334736e3d04e6be",
     "StatisticalLearningBounds_PACBayesEnvAudit.lean": "d1e8426c3e4a36197e4d0d2227e96d20333df13b3a87d65b71c50096ae0a9066",

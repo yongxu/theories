@@ -3,7 +3,7 @@
 [形式内核](../KERNEL.zh.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [检验总账](../../../TESTS.md) · [English](DL-TRANSFORMER-ROBOTICS-FRONTIERS.md) · **中文**
 
 *看板条目 `DLF1`（`order: 389`）· 2026 年 12 月 9 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭`）。*
-*预注册纯标准库 CPU 实验台 [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md)：**`6 / 8 PASS`、`2 / 8 DEFEATED`**（`$0.00` 算力，`n = 20` 留出种子 `40001..40020`，`4 / 4` 单元测试通过，`daoli.py audit-trajectory` 输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`）。三个 Lean 4 包均已通过串行 `lake build` 与 `--with-tampers` 全量核验（`NeuralCognitiveDynamics` `154` 定理 / `615` 声明 `04ff1fe1`；`StatisticalLearningBounds` `598` 定理 / `50` 篡改测试 `371c1655`；`RobustInternalModelStability` `69` 定理 / `18` 篡改测试 `433af9f6`；`check_periphery` `139/139` `stale=0`, `tampers_owed=0`）。*
+*预注册纯标准库 CPU 实验台 [`experiments/dl-frontiers-robotics-lab/`](../../../experiments/dl-frontiers-robotics-lab/RESULTS.md)：**`6 / 8 PASS`、`2 / 8 DEFEATED`**（`$0.00` 算力，`n = 20` 留出种子 `40001..40020`，`4 / 4` 单元测试通过，`daoli.py audit-trajectory` 输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`）。三个 Lean 4 包均已通过串行 `lake build` 与 `--with-tampers` 全量核验（`NeuralCognitiveDynamics` `154` 定理 / `615` 声明 `04ff1fe1`；`StatisticalLearningBounds` `598` 定理 / `50` 篡改测试 `5e1d97b6`；`RobustInternalModelStability` `69` 定理 / `18` 篡改测试 `97aba5f7`；`check_periphery` `139/139` `stale=0`, `tampers_owed=0`）。*
 
 ---
 
@@ -43,12 +43,12 @@
    - **缺口 4c（块异质 Hessian 与双模态同时 EoS 反例）：** `sgd_heterogeneous_block_stagnation_wall`（L955）、`het_preconditioned_kappa_independent_contraction`（L1030）、`het_misestimated_noise_amplification_wall`（L1093）、`eos2_multi_eigenvalue_central_flow_breakdown`（L1175）。
    - **边界定理：** `rlvrMup_finite_prefix_never_certifies`（L1293，`验 ⊭`）、`rlvrMup_dynamics_not_entails_normative`（L1335，`独 ⊭`）。
 
-4. **缺口 5（[`RobustInternalModelStability/StatisticalRoboticsBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean)，`871` 行）：**
+4. **缺口 5（[`RobustInternalModelStability/StatisticalRoboticsBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability/StatisticalRoboticsBridge.lean)，`905` 行）：**
    - **缺口 5a（离散 CBF `Becoming.Viability.Kernel` vs. 执行器饱和）：** `cbf_safeSet_certificate`（L113）、`cbf_trace_decay_envelope`（L123）、`cbf_certifies_viability_kernel`（L155）、`cbf_actuator_saturation_wall`（L200）。
-   - **缺口 5b（基于 `ProbabilityCore.DonskerVaradhan` 的 MPPI KL 控制与双温度壁垒）：** `klControlObjective_eq_neg_dvObjective`（L300）、`kl_control_mppi_gibbs_optimality`（L333）、`kl_control_value_limits`（L367）、`kl_control_low_temp_collapse`（L393）、`kl_control_passive_drift_limit`（L473）、`kl_control_dual_temperature_walls`（L521）。
-   - **缺口 5c（POMDP 传感器混叠 `FiberSplit` 与 `H` 步 Action Chunking 延迟壁垒）：** `sensor_aliasing_induces_fiberSplit`（L564）、`pomdp_sensor_aliasing_fiberSplit`（L579）、`chunkStepState_eq_nominal_add_sum`（L629）、`action_chunking_open_loop_delay_wall`（L647）。
-   - **缺口 5d（非光滑接触切换失明壁垒）：** `nonsmooth_contact_gradient_blindness_wall`（L729）。
-   - **边界定理：** `robotics_finite_prefix_never_certifies`（L809，`验 ⊭`）、`robotics_dynamics_not_entails_normative`（L851，`独 ⊭`）。
+   - **缺口 5b（基于 `ProbabilityCore.DonskerVaradhan` 的 MPPI KL 控制与双温度壁垒）：** `klControlObjective_eq_neg_dvObjective`（L300）、`kl_control_mppi_gibbs_optimality`（L333）、`kl_control_value_limits`（L367）、`kl_control_low_temp_collapse`（L393）、`kl_control_passive_drift_limit`（L473）、`kl_control_dual_temperature_walls`（L525）。
+   - **缺口 5c（POMDP 传感器混叠 `FiberSplit` 与 `H` 步 Action Chunking 延迟壁垒）：** `sensor_aliasing_induces_fiberSplit`（L598）、`pomdp_sensor_aliasing_fiberSplit`（L613）、`chunkStepState_eq_nominal_add_sum`（L663）、`action_chunking_open_loop_delay_wall`（L681）。
+   - **缺口 5d（非光滑接触切换失明壁垒）：** `nonsmooth_contact_gradient_blindness_wall`（L763）。
+   - **边界定理：** `robotics_finite_prefix_never_certifies`（L843，`验 ⊭`）、`robotics_dynamics_not_entails_normative`（L885，`独 ⊭`）。
 
 ---
 
