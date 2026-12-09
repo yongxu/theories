@@ -1093,7 +1093,7 @@ Preconditioning is not unconditionally safe:
 theorem het_misestimated_noise_amplification_wall {m : ℕ} (L L_hat x₀ : Fin m → ℝ)
     {b : Fin m} {α η σ : ℝ}
     (hα : 0 < α) (hη : 0 < η) (hσ : 0 < σ)
-    (hLb : 0 < L b) (hLhatPos : 0 < L_hat b)
+    (_hLb : 0 < L b) (hLhatPos : 0 < L_hat b)
     (hUnder : L_hat b < (α / 2) * L b) (hx₀ : x₀ b ≠ 0) :
     1 < |1 - α * (L b / L_hat b)| ∧
     (∀ M : ℝ, ∃ t : ℕ, M < |hetPrecondIter α L L_hat x₀ t b|) ∧
@@ -1277,7 +1277,7 @@ theorem eos2_multi_eigenvalue_central_flow_breakdown {η S₁₀ S₂₀ : ℝ}
   have hZeroDrift : eos2_coupledCentralFlowDrift η g gS₁ gS₂ 2 2 = 0 := by
     ext i
     unfold eos2_coupledCentralFlowDrift
-    fin_cases i <;> simp [g, gS₁, gS₂] <;> ring
+    fin_cases i <;> simp [g, gS₁, gS₂]
   exact ⟨hHerm, hNorm0, hNorm1, hOrth, ⟨hEig0, hEig1⟩, ⟨hS₁, hS₂⟩, ⟨hAmp1, hAmp2⟩,
     hSingle1, hSingle2, hCoupledIff, hZeroDrift⟩
 
