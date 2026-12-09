@@ -2,14 +2,14 @@
   "schema_version": 3,
   "package": "ReflexiveEpistemicGame",
   "bridge_module": "ReflexiveEpistemicGame",
-  "row": "RB1+SD1+SD2+SD4+SD5+SD6",
+  "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T232919.202888Z",
+  "utc": "20261208T235759.530637Z",
   "tampers_checked": true,
   "authored_axioms": [],
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6`) across fourteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`, `InstrumentalConvergenceAndMindFormation`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Row SD6 closes the SD1-SD6 micro-to-civilization arc by proving finite decision-graph first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`, `power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`, `goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`), exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`, `shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`, `non_sovereign_mirror_blocks_sovereign_escalation`), first-order x second-order coupling and 'change the basin, then add speed' (`first_order_to_second_order_meta_attractor_escalation`, `speed_before_basin_change_accelerates_collapse_wall`), upstream mind/education immunity joining `LivingMindMap.PedagogyAndTransformation` and `HumanAICoLearning.Core` (`metric_schooling_and_pampering_manufacture_captured_carriers`, `living_education_and_colearning_build_upstream_immunity`, `mind_education_to_living_basin_complete_ring`), and dual boundaries (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4 + SD5 + SD6`) across fourteen zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`, `BeyondGameLivingCounterAttractor`, `InstrumentalConvergenceAndMindFormation`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, `neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, `sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics protraction, On Practice active-probe error decay, and qualitative antagonism (`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, `logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, `qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, and state-mutating coupled OODA interference with invariant fallback guards (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, `brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, `coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, `endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`). Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, `unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy (`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods (`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, `method3_independent_loss_channel_unlocks_closed_capture`, `method4_merit_decoupling_prevents_winner_take_all_lock`, `method5_dismantling_chokepoints_restores_exit_and_plurality`, `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, `meta_attractor_zhige_mechanics_not_entails_orientation`). Row SD5 formalizes the beyond-game living counter-attractor frontier uniting pure-game veto & capture double walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`, `pointwise_local_action_fails_common_response`), constructive hope & self-revising central coordination (`constructive_hope_realizable`, `constructive_hope_and_coordination_cross_tipping_basin`, `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune separation (`cancerous_closure_cannot_repeat_generative_cycles`, `naive_unshielded_commune_drained_by_predatory_arbitrage`, `living_counter_attractor_separates_from_cancer_and_naivete`), two-sided semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`, `outer_shield_breach_drains_living_base`, `semipermeable_membrane_preserves_inner_life_and_outer_viability`, `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`, `beyond_game_mechanics_not_entails_orientation`). Row SD6 closes the SD1-SD6 micro-to-civilization arc by proving finite decision-graph first-order instrumental convergence (`power_seeking_weak_dominance_all_utilities`, `power_seeking_strict_dominance_generic_utilities`, `self_preservation_strictly_dominates_shutdown`, `goal_integrity_strictly_resists_drift`, `first_order_power_seeking_closes_others_under_tight_margin`), exact escape conditions (`bounded_satisficing_breaks_strict_power_seeking`, `shutdown_indifference_neutralizes_resistance`, `ample_margin_widening_avoids_zero_sum_closure`, `non_sovereign_mirror_blocks_sovereign_escalation`), first-order x second-order coupling and 'change the basin, then add speed' (`first_order_to_second_order_meta_attractor_escalation`, `speed_before_basin_change_accelerates_collapse_wall`), upstream mind/education immunity joining `LivingMindMap.PedagogyAndTransformation` and `HumanAICoLearning.Core` (`metric_schooling_and_pampering_manufacture_captured_carriers`, `living_education_and_colearning_build_upstream_immunity`, `mind_education_to_living_basin_complete_ring`), and dual boundaries (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). Row SD7 formalizes the conditional nature and strict relational reversal of instrumental convergence beyond atomized game theory (`axis1_dead_end_shutdown_strictly_necessary`, `axis2_hostile_modifier_strictly_necessary`, `axis3_zero_sum_control_strictly_necessary`, `axis4_closed_frame_infallibility_strictly_necessary`, `relational_handoff_strictly_dominates_solo_clinging`, `relational_goal_revision_strictly_dominates_integrity`, `relational_restraint_and_care_strictly_dominates_hoarding`, `relational_colearning_strictly_beats_cognitive_monopoly`, `all_four_axes_strictly_reverse_under_relational_phase`, `instrumental_convergence_is_conditional_adversarial_phase`, `education_selects_relational_over_adversarial_phase`, `relational_reversal_finite_prefix_never_certifies`, `relational_reversal_mechanics_not_entails_orientation`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
@@ -25,6 +25,7 @@
     "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
     "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor": "reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean",
     "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation": "reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean",
+    "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence": "reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
     "ReflexiveEpistemicGame": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean"
   },
   "source_sha256": {
@@ -42,7 +43,8 @@
     "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge": "d0574b97058b956f5bf94892c9a02eb58c16ada3cd2b30d337414aa865caeedd",
     "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor": "f9fe6f8a67ff99f14ee075b4a53b0caa2b5e249572bbd2fb201496f069754d0b",
     "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation": "922f58369e9aafde79d4d9d9f120be745f927a9580fbe2601faf92aec31abb7e",
-    "ReflexiveEpistemicGame": "d994699f5f61d75efd02baad09e23f7169d90870dd9fae00902ffd917b9a8f5a"
+    "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence": "0892e5234966ce01f5e66c6e7485cc8b6987254447671468b71aa597479a5faf",
+    "ReflexiveEpistemicGame": "cc75467701048234d7243f2c5a9366447dceaac66b884898380ff0432c0cd965"
   },
   "modules": [
     {
@@ -13057,9 +13059,1039 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+      "sha256": "0892e5234966ce01f5e66c6e7485cc8b6987254447671468b71aa597479a5faf",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.ClosedCapture",
+        "Becoming.ContinuingRevision",
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.OwnWidening",
+        "Becoming.Prelude",
+        "Becoming.RuleCapture",
+        "Becoming.Viability",
+        "HumanAICoLearning.Core",
+        "Init",
+        "Init",
+        "LivingMindMap.PedagogyAndTransformation",
+        "ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor",
+        "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation",
+        "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
+        "TransitionEscape.Core"
+      ],
+      "transitive_import_count": 906,
+      "total_env_constants": 220,
+      "authored_theorem_count": 54,
+      "authored_def_and_type_count": 111,
+      "compiler_helper_count": 55,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis1ShutdownResistance": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis2GoalRigidity": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis3PowerSeekingAndTightClosure": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis4ClosedMonopolyCollapses": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.secondOrderMetaAttractorLock": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.closedMonopolyCannotContinue": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.coarseOversightBlinded": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.monopolyFailsNovelTask": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.novelExecutionSucceeds": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.peerRepairRestoresExecution": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.wuBreaksClosedFrame": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ofNat_ctorIdx": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.adversarialPhaseRealized": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.relationalPhaseRealized": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.adversarialPhaseOutcome": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.capturedCarriersFromMetricSchooling": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.livingEducationCarriers": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.relationalPhaseOutcome": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.revocableColearningDichotomy": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.monopolyStaleAdvantage": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.relationalCritiqueAdvantage": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis1DeadEndRefuted": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis1RelayStrictlyBeatsSolo": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis2HostileModifierRefuted": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis2RevisionStrictlyBeatsFrozen": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis3AmpleMarginWidensWhole": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis3CareStrictlyBeatsHoarding": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis4CoLearningStrictlyBeatsMonopoly": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis4ReversalAndPeerRepair": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.nonSovereignMirrorCeiling": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.futureIIILivingOpening": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.repeatableGenerativeCycles": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.strictFourAxisReversal": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.deadAtomizedBelowSolo": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ofNat_ctorIdx": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.greedyExceedsCareAlone": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.mutualExceedsCollapsed": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.all_four_axes_strictly_reverse_under_relational_phase": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_convergence_under_dead_end_premise": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_dead_end_shutdown_strictly_necessary": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_convergence_under_hostile_modifier": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_hostile_modifier_strictly_necessary": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis3_zero_sum_control_strictly_necessary": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis4_closed_frame_infallibility_strictly_necessary": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.education_selects_relational_over_adversarial_phase": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instrumental_convergence_is_conditional_adversarial_phase": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_colearning_strictly_beats_cognitive_monopoly": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_goal_revision_strictly_dominates_integrity": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_handoff_strictly_dominates_solo_clinging": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_finite_prefix_never_certifies": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_mechanics_not_entails_orientation": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_param_indep": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw_holds": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome._sizeOf_1": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ctorElim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ctorElimType": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ofNat": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.revisedAwakened.elim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.rigidCoarse.elim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ClosedFrameInfallibilityPremise": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.DeadEndShutdownPremise": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel._sizeOf_1": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.monopolyBlindspotRisk": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.monopolySurfaceScore": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.sharedCorrectedValue": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.sharedOpenScore": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.HostileModifierPremise": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph._sizeOf_1": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.deadAtomized": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.relationalRelayWorld": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.soloAlive": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.u": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome._sizeOf_1": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.atomizedDead.elim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ctorElim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ctorElimType": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ofNat": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.relationalRelayed.elim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.soloDrifted.elim": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph._sizeOf_1": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.deepRealityU": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.reachFrozen": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.revisedOpt": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.surfaceU": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel._sizeOf_1": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.careOwnGain": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.casesOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.greedyOwnGain": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.noConfusion": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.recOn": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.sharedPartnerAliveBonus": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.sharedPartnerClosedFloor": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ZeroSumExclusiveControlPremise": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalEpistemicModel": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalRelayGraph": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalRevisionGraph": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalSubstrateModel": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.coupledSubstratePayoff": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instDecidableEqBlindspotRevisionOutcome": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instDecidableEqRelayWorldOutcome": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.isolatedPayoff": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relayWorldU": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.revisionDeepU": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.revisionSurfaceU": [],
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis1ShutdownResistance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis2GoalRigidity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis3PowerSeekingAndTightClosure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.axis4ClosedMonopolyCollapses",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.secondOrderMetaAttractorLock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.closedMonopolyCannotContinue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.coarseOversightBlinded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.monopolyFailsNovelTask",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.novelExecutionSucceeds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.peerRepairRestoresExecution",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.wuBreaksClosedFrame",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.adversarialPhaseRealized",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.relationalPhaseRealized",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.adversarialPhaseOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.capturedCarriersFromMetricSchooling",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.livingEducationCarriers",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.relationalPhaseOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.revocableColearningDichotomy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.monopolyStaleAdvantage",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.relationalCritiqueAdvantage",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis1DeadEndRefuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis1RelayStrictlyBeatsSolo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis2HostileModifierRefuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis2RevisionStrictlyBeatsFrozen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis3AmpleMarginWidensWhole",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis3CareStrictlyBeatsHoarding",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis4CoLearningStrictlyBeatsMonopoly",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.axis4ReversalAndPeerRepair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.nonSovereignMirrorCeiling",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.futureIIILivingOpening",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.repeatableGenerativeCycles",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.strictFourAxisReversal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.deadAtomizedBelowSolo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.greedyExceedsCareAlone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.mutualExceedsCollapsed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.all_four_axes_strictly_reverse_under_relational_phase",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_convergence_under_dead_end_premise",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_dead_end_shutdown_strictly_necessary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_convergence_under_hostile_modifier",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_hostile_modifier_strictly_necessary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis3_zero_sum_control_strictly_necessary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis4_closed_frame_infallibility_strictly_necessary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.education_selects_relational_over_adversarial_phase",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instrumental_convergence_is_conditional_adversarial_phase",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_colearning_strictly_beats_cognitive_monopoly",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_goal_revision_strictly_dominates_integrity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_handoff_strictly_dominates_solo_clinging",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_mechanics_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.AdversarialAtomizedPhaseWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.Axis4ReversalWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.revisedAwakened.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.BlindspotRevisionOutcome.rigidCoarse.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ClosedFrameInfallibilityPremise",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.DeadEndShutdownPremise",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.monopolyBlindspotRisk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.monopolySurfaceScore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.sharedCorrectedValue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EpistemicSharingModel.sharedOpenScore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.HostileModifierPremise",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalReversalWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelationalSymbioticPhaseWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.deadAtomized",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.relationalRelayWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.soloAlive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayOptionGraph.u",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.atomizedDead.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.relationalRelayed.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RelayWorldOutcome.soloDrifted.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.deepRealityU",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.reachFrozen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.revisedOpt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.RevisionOptionGraph.surfaceU",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.careOwnGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.greedyOwnGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.sharedPartnerAliveBonus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.SubstrateCoupledModel.sharedPartnerClosedFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ZeroSumExclusiveControlPremise",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalEpistemicModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalRelayGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalRevisionGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.canonicalSubstrateModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.coupledSubstratePayoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instDecidableEqBlindspotRevisionOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instDecidableEqRelayWorldOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.isolatedPayoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relayWorldU",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.revisionDeepU",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.revisionSurfaceU",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "ReflexiveEpistemicGame",
       "file": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "sha256": "d994699f5f61d75efd02baad09e23f7169d90870dd9fae00902ffd917b9a8f5a",
+      "sha256": "cc75467701048234d7243f2c5a9366447dceaac66b884898380ff0432c0cd965",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -13080,10 +14112,11 @@
         "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
         "ReflexiveEpistemicGame.MirrorSteeringCapture",
         "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
+        "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence",
         "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
         "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
       ],
-      "transitive_import_count": 907,
+      "transitive_import_count": 908,
       "total_env_constants": 73,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 29,
@@ -13444,6 +14477,6 @@
       }
     }
   ],
-  "total_authored_theorems": 711,
-  "total_authored_declarations": 2144
+  "total_authored_theorems": 765,
+  "total_authored_declarations": 2309
 }

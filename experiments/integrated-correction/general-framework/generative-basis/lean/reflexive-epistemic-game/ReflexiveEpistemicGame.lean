@@ -14,19 +14,21 @@ import ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge
 import ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge
 import ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor
 import ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation
+import ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5 + SD6`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5 + SD6 + SD7`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites fourteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+Unites fifteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
 epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
 bilateral adaptive co-evolution (`RB1`), strategic struggle / coalition / asymmetric game
 dynamics (`SD1 + SD2`), the Meta-Attractor ↔ `武 → 止戈` bridge (`SD4`), the beyond-game
-living counter-attractor & semipermeable membrane (`SD5`), and first-order × second-order
-instrumental convergence + escape + mind/education immunity (`SD6`):
+living counter-attractor & semipermeable membrane (`SD5`), first-order × second-order
+instrumental convergence + escape + mind/education immunity (`SD6`), and the relational
+reversal & phase conditionality of instrumental convergence (`SD7`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -140,6 +142,19 @@ instrumental convergence + escape + mind/education immunity (`SD6`):
     `living_education_and_colearning_build_upstream_immunity`,
     `mind_education_to_living_basin_complete_ring`), and dual boundaries
     (`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`).
+15. **`ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence` (`SD7`):**
+    Formalizes four premise-peeling necessity theorems (`axis1_dead_end_shutdown_strictly_necessary`,
+    `axis2_hostile_modifier_strictly_necessary`, `axis3_zero_sum_control_strictly_necessary`,
+    `axis4_closed_frame_infallibility_strictly_necessary`), concrete strict relational reversals
+    (`relational_handoff_strictly_dominates_solo_clinging`,
+    `relational_goal_revision_strictly_dominates_integrity`,
+    `relational_restraint_and_care_strictly_dominates_hoarding`,
+    `relational_colearning_strictly_beats_cognitive_monopoly`), the unified four-axis reversal
+    theorem (`all_four_axes_strictly_reverse_under_relational_phase`), conditional phase separation
+    (`instrumental_convergence_is_conditional_adversarial_phase`), living-education phase selection
+    (`education_selects_relational_over_adversarial_phase`), and dual boundaries
+    (`relational_reversal_finite_prefix_never_certifies`,
+    `relational_reversal_mechanics_not_entails_orientation`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels
