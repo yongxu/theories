@@ -2,7 +2,7 @@
 """Pure-Python `-B -O`-safe static hygiene & tamper tests for `RobustInternalModelStability`.
 
 Invokes ZERO Lean/Lake subprocesses. Verifies:
-1. All 4 submodules and the import-only root barrel pass `module_checker.scan_package_module`
+1. All 5 submodules and the import-only root barrel pass `module_checker.scan_package_module`
    with `allow_private=False`, `ban_metaprogramming=True`, and `allow_unscoped_notation=False`.
 2. Zero forbidden keywords (`sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `native_decide`,
    `implemented_by`, `debug.skipKernelTC`, `lemma`, `class`, `private`, `partial`, `macro`,
@@ -14,7 +14,7 @@ Invokes ZERO Lean/Lake subprocesses. Verifies:
 6. All required flagship declarations in `check_robust_internal_model_stability.REQUIRED_DECLARATIONS`
    exist in their respective submodule registries.
 7. `tampers.json` covers all 4 tamper kinds (`source_mutation`, `lean_positive`, `lean_negative`,
-   `olean_freshness`) across all 4 submodules + root barrel, and every `source_mutation` tamper
+   `olean_freshness`) across all 5 submodules + root barrel, and every `source_mutation` tamper
    genuinely triggers rejection under `module_checker`.
 """
 from __future__ import annotations
