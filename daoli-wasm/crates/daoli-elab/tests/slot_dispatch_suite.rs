@@ -316,6 +316,7 @@ fn existing_wen_li_modules_and_self_statement_stay_100_percent_green() {
             let seven_sons = include_str!("../../../wen-li/文理七子.wen");
             let naming_tree = include_str!("../../../wen-li/文理名树.wen");
             let gluing_bundle = include_str!("../../../wen-li/文理合阻.wen");
+            let slot_atlas = include_str!("../../../wen-li/文理多纤.wen");
             let master = include_str!("../../../wen-li/文理总纲.wen");
             let self_stmt =
                 include_str!("../../../examples/wen_living_canon/06_wenli_self_statement.wen");
@@ -339,9 +340,10 @@ fn existing_wen_li_modules_and_self_statement_stay_100_percent_green() {
             mods.insert(String::from("文理七子"), String::from(seven_sons));
             mods.insert(String::from("文理名树"), String::from(naming_tree));
             mods.insert(String::from("文理合阻"), String::from(gluing_bundle));
+            mods.insert(String::from("文理多纤"), String::from(slot_atlas));
             mods.insert(String::from("文理总纲"), String::from(master));
 
-            for entry in ["文理七子", "文理名树", "文理合阻", "文理总纲"] {
+            for entry in ["文理七子", "文理名树", "文理合阻", "文理多纤", "文理总纲"] {
                 let gp = compile_module_graph(entry, &mods, &BTreeMap::new(), &[], true)
                     .unwrap_or_else(|e| panic!("module graph '{}' failed: {:?}", entry, e));
                 assert_eq!(gp.proof.goal_origin, "daoli-goal", "{}", entry);
