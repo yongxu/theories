@@ -809,3 +809,8 @@ roots = ["NativeStructuralBridges"]
 name = "WenLi"
 srcDir = "wen-li"
 roots = ["WenLi"]
+
+[[lean_lib]]
+name = "WenLiAbduce"
+srcDir = "wen-li-abduce"
+roots = ["WenLiAbduce"]

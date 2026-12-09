@@ -1962,6 +1962,20 @@
       "receipt": "wen-li/wen-li-verification.json",
       "checker": "wen-li/check_wen_li.py",
       "tamper_test": "wen-li/test_wen_li_tampers.py"
+    },
+    {
+      "module": "WenLiAbduce",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-wenli-compositional-classical-chinese-abduction-and-four-wall-mode-splitting",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "wen-li-abduce/WenLiAbduce.lean",
+      "receipt": "wen-li-abduce/wen-li-abduce-verification.json",
+      "checker": "wen-li-abduce/check_wen_li_abduce.py",
+      "tamper_test": "wen-li-abduce/test_wen_li_abduce_tampers.py"
     }
   ]
 }

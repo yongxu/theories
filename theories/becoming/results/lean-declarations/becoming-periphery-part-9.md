@@ -11,184 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 11
 
-<a id="module-08cc14bae372"></a>
-
-<details>
-<summary>QuantumOnticFoundations.lean — 11 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean`
-
-Imports: `QuantumOnticFoundations.PBRTheorem`, `QuantumOnticFoundations.ContextualityMagicSquare`, `QuantumOnticFoundations.BornRuleUniqueness`, `QuantumOnticFoundations.ObjectiveCollapseBounds`, `Becoming.Kernel.Modal`, `Becoming.LinearGluing`, `OperationalSpace.Base`, `CausalSpaceProjection`, `ProjectionAudit.Core`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOnticFoundations.quantumOnticLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L103) | 103 |
-| [QuantumOnticFoundations.quantumOnticLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L140) | 140 |
-| [QuantumOnticFoundations.quantum_ontic_collapse_undetectability_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L151) | 151 |
-| [QuantumOnticFoundations.quantum_ontic_firewall1_empirical_correspondence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L190) | 190 |
-| [QuantumOnticFoundations.quantum_ontic_firewall2_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L222) | 222 |
-| [QuantumOnticFoundations.quantum_ontic_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L231) | 231 |
-
-Definitions and types:
-
-- `structure` [QuantumOnticFoundations.QuantumOnticConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L60) (L60)
-- `structure` [QuantumOnticFoundations.QuantumOnticLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L79) (L79)
-- `def` [QuantumOnticFoundations.plusEffectMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L117) (L117)
-- `def` [QuantumOnticFoundations.quantumOnticConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L128) (L128)
-- `def` [QuantumOnticFoundations.quantumOnticFirewallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations.lean#L208) (L208)
-
-</details>
-
-<a id="module-44cbf7ecb036"></a>
-
-<details>
-<summary>BornRuleUniqueness.lean — 49 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean`
-
-Imports: `QuantumOperatorLayer`, `OperationalSpace.Base`, `OperationalSpace.Classicality`, `QuantumOperatorLayer.QuantumL3`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOnticFoundations.isEffectMatrix_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L55) | 55 |
-| [QuantumOnticFoundations.isEffectMatrix_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L59) | 59 |
-| [QuantumOnticFoundations.isEffectMatrix_one_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L63) | 63 |
-| [QuantumOnticFoundations.isEffectMatrix_sub_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L67) | 67 |
-| [QuantumOnticFoundations.isEffectMatrix_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L75) | 75 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L88) | 88 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L95) | 95 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L104) | 104 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L114) | 114 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L162) | 162 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_rat_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L168) | 168 |
-| [QuantumOnticFoundations.EffectProbabilityMeasure.eval_smul_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L222) | 222 |
-| [QuantumOnticFoundations.quadForm_one_eq_sum_norm_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L322) | 322 |
-| [QuantumOnticFoundations.trace_gram_left_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L331) | 331 |
-| [QuantumOnticFoundations.psd_le_trace_smul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L344) | 344 |
-| [QuantumOnticFoundations.psd_scaled_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L386) | 386 |
-| [QuantumOnticFoundations.coneVal_eq_of_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L410) | 410 |
-| [QuantumOnticFoundations.coneVal_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L453) | 453 |
-| [QuantumOnticFoundations.coneVal_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L461) | 461 |
-| [QuantumOnticFoundations.coneVal_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L465) | 465 |
-| [QuantumOnticFoundations.coneVal_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L489) | 489 |
-| [QuantumOnticFoundations.coneVal_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L516) | 516 |
-| [QuantumOnticFoundations.coneVal_sub_well_defined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L531) | 531 |
-| [QuantumOnticFoundations.hermExtFun_eq_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L553) | 553 |
-| [QuantumOnticFoundations.hermExtLinearMap_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L607) | 607 |
-| [QuantumOnticFoundations.hermExtLinearMap_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L614) | 614 |
-| [QuantumOnticFoundations.busch_born_rule_exists_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L624) | 624 |
-| [QuantumOnticFoundations.rieszHerm_effect_isEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L678) | 678 |
-| [QuantumOnticFoundations.effectOfMatrix_rieszHerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L684) | 684 |
-| [QuantumOnticFoundations.busch_operational_effect_born_rule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L695) | 695 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L754) | 754 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L757) | 757 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_mem_zero_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L760) | 760 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_projZ0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L765) | 765 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_projXPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L769) | 769 |
-| [QuantumOnticFoundations.starProjection_scalar_diag_zero_or_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L774) | 774 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_add_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L794) | 794 |
-| [QuantumOnticFoundations.nonBornProjectiveVal_not_born](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L841) | 841 |
-| [QuantumOnticFoundations.qubit_projective_nonborn_valuation_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L917) | 917 |
-
-Definitions and types:
-
-- `def` [QuantumOnticFoundations.IsEffectMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L43) (L43)
-- `structure` [QuantumOnticFoundations.EffectProbabilityMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L48) (L48)
-- `def` [QuantumOnticFoundations.coneVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L406) (L406)
-- `def` [QuantumOnticFoundations.hermExtFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L547) (L547)
-- `def` [QuantumOnticFoundations.hermExtLinearMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L568) (L568)
-- `structure` [QuantumOnticFoundations.OperationalEffectProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L671) (L671)
-- `def` [QuantumOnticFoundations.blochZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L743) (L743)
-- `def` [QuantumOnticFoundations.nonBornProjectiveVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L748) (L748)
-- `structure` [QuantumOnticFoundations.OrthogonalProjectorValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L898) (L898)
-- `def` [QuantumOnticFoundations.nonBornProjectiveValuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/BornRuleUniqueness.lean#L906) (L906)
-
-</details>
-
-<a id="module-383e64b54e97"></a>
-
-<details>
-<summary>ContextualityMagicSquare.lean — 61 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean`
-
-Imports: `Becoming.Context`, `Becoming.Gluing`, `Becoming.LinearGluing`, `Becoming.Quantum`, `QuantumOperatorLayer`, `QuantumOperatorLayer.QuantumL3`, `CausalSpaceProjection.SituationalDiscrimination`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOnticFoundations.mat4ToComplex_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L59) | 59 |
-| [QuantumOnticFoundations.mat4ToComplex_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L65) | 65 |
-| [QuantumOnticFoundations.mat4ToComplex_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L70) | 70 |
-| [QuantumOnticFoundations.mat4ToComplex_of_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L78) | 78 |
-| [QuantumOnticFoundations.msObs_eq_mat4ToComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L89) | 89 |
-| [QuantumOnticFoundations.msObs_int_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L93) | 93 |
-| [QuantumOnticFoundations.msObs_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L98) | 98 |
-| [QuantumOnticFoundations.msObs_sq_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L105) | 105 |
-| [QuantumOnticFoundations.msObs_involution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L110) | 110 |
-| [QuantumOnticFoundations.msObs_row_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L115) | 115 |
-| [QuantumOnticFoundations.msObs_col_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L121) | 121 |
-| [QuantumOnticFoundations.msObs_row_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L127) | 127 |
-| [QuantumOnticFoundations.msObs_col_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L137) | 137 |
-| [QuantumOnticFoundations.msObs_line_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L150) | 150 |
-| [QuantumOnticFoundations.msContextProd_eq_mat4ToComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L171) | 171 |
-| [QuantumOnticFoundations.msContextProd_eq_signed_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L183) | 183 |
-| [QuantumOnticFoundations.msContextProd_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L190) | 190 |
-| [QuantumOnticFoundations.msContextProd_sq_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L197) | 197 |
-| [QuantumOnticFoundations.peresMerminQuantumScore_eq_explicit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L211) | 211 |
-| [QuantumOnticFoundations.quantum_context_term_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L225) | 225 |
-| [QuantumOnticFoundations.peres_mermin_state_independent_six](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L236) | 236 |
-| [QuantumOnticFoundations.sign_assignmentToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L264) | 264 |
-| [QuantumOnticFoundations.classicalLineProd_eq_sign_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L272) | 272 |
-| [QuantumOnticFoundations.paritySystem_met_eq_true_iff_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L286) | 286 |
-| [QuantumOnticFoundations.classicalLineTerm_eq_cond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L294) | 294 |
-| [QuantumOnticFoundations.list_sum_ite_one_neg_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L325) | 325 |
-| [QuantumOnticFoundations.peresMerminClassicalScore_eq_met_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L339) | 339 |
-| [QuantumOnticFoundations.peres_mermin_noncontextual_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L355) | 355 |
-| [QuantumOnticFoundations.peres_mermin_no_noncontextual_assignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L374) | 374 |
-| [QuantumOnticFoundations.peres_mermin_list_mixture_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L396) | 396 |
-| [QuantumOnticFoundations.peres_mermin_convex_mixture_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L442) | 442 |
-| [QuantumOnticFoundations.magicSquare_linearGluing_not_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L464) | 464 |
-| [QuantumOnticFoundations.magicSquare_indexed_world_not_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L481) | 481 |
-| [QuantumOnticFoundations.fiveContextAssignment_isSign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L502) | 502 |
-| [QuantumOnticFoundations.lineEq_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L516) | 516 |
-| [QuantumOnticFoundations.fiveContextBoolAssignment_support_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L524) | 524 |
-| [QuantumOnticFoundations.fiveContextBoolAssignment_fails_dropped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L562) | 562 |
-| [QuantumOnticFoundations.assignmentToBool_fiveContextAssignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L571) | 571 |
-| [QuantumOnticFoundations.peres_mermin_five_contexts_satisfiable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L581) | 581 |
-| [QuantumOnticFoundations.fiveContextAssignment_fails_dropped_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L636) | 636 |
-| [QuantumOnticFoundations.peres_mermin_operational_situational_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L696) | 696 |
-| [QuantumOnticFoundations.peres_mermin_refutes_five_context_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L709) | 709 |
-
-Definitions and types:
-
-- `def` [QuantumOnticFoundations.mat4ToComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L56) (L56)
-- `def` [QuantumOnticFoundations.msObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L86) (L86)
-- `def` [QuantumOnticFoundations.msRowProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L159) (L159)
-- `def` [QuantumOnticFoundations.msColProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L163) (L163)
-- `def` [QuantumOnticFoundations.msContextProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L167) (L167)
-- `def` [QuantumOnticFoundations.msLineSign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L203) (L203)
-- `def` [QuantumOnticFoundations.peresMerminQuantumScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L208) (L208)
-- `def` [QuantumOnticFoundations.IsSignAssignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L246) (L246)
-- `def` [QuantumOnticFoundations.assignmentToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L250) (L250)
-- `def` [QuantumOnticFoundations.classicalLineProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L254) (L254)
-- `def` [QuantumOnticFoundations.peresMerminClassicalScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L261) (L261)
-- `def` [QuantumOnticFoundations.magicSquareLineWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L475) (L475)
-- `def` [QuantumOnticFoundations.fiveContextBoolAssignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L490) (L490)
-- `def` [QuantumOnticFoundations.fiveContextAssignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L499) (L499)
-- `def` [QuantumOnticFoundations.lineEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L511) (L511)
-- `inductive` [QuantumOnticFoundations.MagicSquareModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L651) (L651)
-- `def` [QuantumOnticFoundations.msModelLineExpectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L656) (L656)
-- `def` [QuantumOnticFoundations.msModelScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L661) (L661)
-- `def` [QuantumOnticFoundations.magicSquareFiveContextSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ContextualityMagicSquare.lean#L668) (L668)
-
-</details>
-
 <a id="module-1010a9c3bace"></a>
 
 <details>
@@ -4134,6 +3956,280 @@ Definitions and types:
 - `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.ConditionalPhaseSeparationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L515) (L515)
 - `structure` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.EducationPhaseSelectionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L555) (L555)
 - `def` [ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.unifiedRelationalPhaseLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean#L608) (L608)
+
+</details>
+
+<a id="module-1e30fd1a83da"></a>
+
+<details>
+<summary>SequentialCoalitionAndBargaining.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.EvaluativeIndependence`, `Becoming.RelativePosition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_effective_when_retained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L83) | 83 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_effective_when_neglected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L89) | 89 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_feasible_iff_concession_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L100) | 100 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_band_nonempty_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L134) | 134 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.excessive_isolation_burden_fails_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L171) | 171 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.neglected_swing_defects_to_principal_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L199) | 199 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargain_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L243) | 243 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargain_mul_le_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L246) | 246 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargain_mul_le_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L253) | 253 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargain_mul_lt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L257) | 257 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargain_mul_lt_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L265) | 265 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargain_mul_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L269) | 269 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.round1_responder_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L276) | 276 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.round0_ceiling_bound_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L305) | 305 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.round0_proposer_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L318) | 318 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_bargaining_patience_advantage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L361) | 361 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqLianheng_rem_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L498) | 498 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqLianheng_drain_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L504) | 504 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_lianheng_pivotal_order_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L529) | 529 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqLianheng_run_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L571) | 571 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqLianheng_add_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L577) | 577 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqLianheng_broken_step_le_full](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L591) | 591 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_lianheng_tail_prefix_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L605) | 605 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalSeqBargainCore_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L728) | 728 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seq_bargain_mechanics_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L744) | 744 |
+| [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.bargaining_dominance_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L752) | 752 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.UnitedFrontBargainModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L57) (L57)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.unitedOpposingLoad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L67) (L67)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.unitedEffectiveGross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L72) (L72)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.UnitedFrontFeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L78) (L78)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.ExcessiveIsolationBurdenWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L162) (L162)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.NeglectedSwingDefectionWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L186) (L186)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.DiscountRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L217) (L217)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.HigherPatience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L224) (L224)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.AlternatingBargainGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L229) (L229)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.Round1AcceptableA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L235) (L235)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.round1MaxRemB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L239) (L239)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.Round0SPAcceptable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L297) (L297)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.round0ProposerCeilingCoeff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L302) (L302)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.BargainingPatienceAdvantageWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L341) (L341)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.SeqLianhengGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L477) (L477)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqLianhengStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L485) (L485)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.runSeqLianhengFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L490) (L490)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.runSeqLianheng](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L495) (L495)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.SequentialLianhengOrderWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L512) (L512)
+- `structure` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.SequentialBargainCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L636) (L636)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalUnitedBargain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L657) (L657)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalRatioLow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L665) (L665)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalRatioHigh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L671) (L671)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalGameLow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L677) (L677)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalGameHigh](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L682) (L682)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalSeqLianhengGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L687) (L687)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.canonicalSeqBargainCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L697) (L697)
+- `def` [ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seqBargainCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean#L723) (L723)
+
+</details>
+
+<a id="module-91225592bb07"></a>
+
+<details>
+<summary>VictoryWithoutSelfCapture.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean) · [Theory](../../topics/STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingBasin_coarse_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L113) | 113 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L130) | 130 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L188) | 188 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictor_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L273) | 273 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_sunset_reaches_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L292) | 292 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L348) | 348 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L445) | 445 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix_delayedTrap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L492) | 492 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L503) | 503 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_not_invincible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L508) | 508 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L528) | 528 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L567) | 567 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L574) | 574 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L590) | 590 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L60) (L60)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingVisible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L70) (L70)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCoarseAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L74) (L74)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.ApparentTriumphGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L78) (L78)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.SubstrateHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L83) (L83)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingBasin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L88) (L88)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L93) (L93)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L99) (L99)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L168) (L168)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L176) (L176)
+- `inductive` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L214) (L214)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L220) (L220)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L228) (L228)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L259) (L259)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L270) (L270)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L331) (L331)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.initDragonCrisisState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L397) (L397)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L403) (L403)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L411) (L411)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedConcreteParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L414) (L414)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L423) (L423)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseRotted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L424) (L424)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L428) (L428)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L484) (L484)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L489) (L489)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L514) (L514)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L549) (L549)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.canonicalVictorBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L556) (L556)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L564) (L564)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L580) (L580)
+
+</details>
+
+<a id="module-89709f49ef41"></a>
+
+<details>
+<summary>RegimeReals.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean) · [Theory](../../history/THE-THEORY-OF-BECOMING.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ue2-conditional-weights/REVIEW-UE2.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean`
+
+Imports: `Mathlib.Topology.Instances.NNReal.Lemmas`, `Mathlib.Topology.Order.MonotoneConvergence`, `Mathlib.Analysis.SpecificLimits.Basic`, `Becoming.RegimeMargin`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.RegimeMargin.Drawn.reals_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L62) | 62 |
+| [Becoming.RegimeMargin.Drawn.tendsto_of_rising](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L66) | 66 |
+| [Becoming.RegimeMargin.Drawn.tendsto_of_falling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L75) | 75 |
+| [Becoming.RegimeMargin.Drawn.converges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L88) | 88 |
+| [Becoming.RegimeMargin.Drawn.limit_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L143) | 143 |
+| [Becoming.RegimeMargin.Drawn.limit_fates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L160) | 160 |
+| [Becoming.RegimeMargin.Drawn.limits_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L169) | 169 |
+| [Becoming.RegimeMargin.Drawn.falls_of_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L184) | 184 |
+| [Becoming.RegimeMargin.Drawn.falls_given](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L193) | 193 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.rises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L202) | 202 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.step_low](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L209) | 209 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L213) | 213 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L222) | 222 |
+| [Becoming.RegimeMargin.Drawn.Relaxation.never_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L243) | 243 |
+
+Definitions and types:
+
+- `def` [Becoming.RegimeMargin.Drawn.reals](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L44) (L44)
+- `def` [Becoming.RegimeMargin.Drawn.Falls](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L180) (L180)
+- `def` [Becoming.RegimeMargin.Drawn.Relaxation.giving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/regime/RegimeReals.lean#L200) (L200)
+
+</details>
+
+<a id="module-3f0eadf2010e"></a>
+
+<details>
+<summary>RemainingFormalClosures.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean) · [Theory](../../topics/REMAINING-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `RemainingFormalClosures.Item2GenerativeLiving`, `RemainingFormalClosures.Item8SplitMergeIdentity`, `RemainingFormalClosures.Item9DescendantCoupling`, `RemainingFormalClosures.Item10MultiStepBeyondOptima`, `RemainingFormalClosures.Item11ConditionedLifting`, `RemainingFormalClosures.Item1FrontierScaleLift`, `RemainingFormalClosures.Item12BlanketDelayNucleation`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RemainingFormalClosures.remaining_formal_closures_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean#L148) | 148 |
+| [RemainingFormalClosures.remaining_formal_closures_dual_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean#L172) | 172 |
+| [RemainingFormalClosures.remaining_formal_closures_item1_item12_extension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean#L205) | 205 |
+
+Definitions and types:
+
+- `structure` [RemainingFormalClosures.RemainingFormalClosuresMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean#L117) (L117)
+- `structure` [RemainingFormalClosures.Item1Item12ExtensionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean#L185) (L185)
+
+</details>
+
+<a id="module-74111ae8b8b0"></a>
+
+<details>
+<summary>Item10MultiStepBeyondOptima.lean — 59 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean) · [Theory](../../topics/REMAINING-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Optimum`, `Becoming.DrawnBeyond`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.le_of_add_le_add_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L59) | 59 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_add_cancel_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L67) | 67 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.le_sub_of_add_le_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L74) | 74 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_le_sub_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L87) | 87 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_le_sub_right_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L99) | 99 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.add_sub_add_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L111) | 111 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_sub_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L117) | 117 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_sub_self_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L124) | 124 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat_le_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L152) | 152 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L160) | 160 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_balance_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L168) | 168 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_end_le_noDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L190) | 190 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_valued_le_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L207) | 207 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.noDraw_validCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L242) | 242 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_zero_draw_attains_and_beats_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L275) | 275 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.v_eq_one_indifferent_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L292) | 292 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.constrained_peak_le_ceiling_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L309) | 309 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHold_valid_and_attains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L349) | 349 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.unreachable_peak_gap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L403) | 403 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.outside_mbr_preserves_need_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L455) | 455 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat_double](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L536) | 536 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat_double_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L544) | 544 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.mbr_cumul_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L552) | 552 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDraw_pair_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L570) | 570 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDraw_pair_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L574) | 574 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.non_mbr_long_horizon_strict_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L614) | 614 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.suboptimal_overdraw_still_breaks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L628) | 628 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.open_whole_multistep_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L651) | 651 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.external_replenishment_shields_beyond_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L673) | 673 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.external_cutoff_collapse_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L725) | 725 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix_delayed_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L748) | 748 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L759) | 759 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_finite_prefix_cannot_certify_self_sustaining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L768) | 768 |
+| [RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_optima_cannot_entail_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L782) | 782 |
+
+Definitions and types:
+
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L135) (L135)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.noDrawLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L140) (L140)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.ValidCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L145) (L145)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.valuedWorth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L149) (L149)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.growthR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L251) (L251)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.oneStepHoldX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L253) (L253)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.oneStepHoldDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L258) (L258)
+- `structure` [RemainingFormalClosures.Item10MultiStepBeyondOptima.MultiStepGapWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L263) (L263)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHoldX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L343) (L343)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHoldDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L346) (L346)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cappedPeakR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L396) (L396)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.gatedLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L446) (L446)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.mbrLevel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L522) (L522)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.mbrDrawPlayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L527) (L527)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L532) (L532)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDrawP1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L549) (L549)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDrawP2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L550) (L550)
+- `structure` [RemainingFormalClosures.Item10MultiStepBeyondOptima.NonMbrDominanceWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L599) (L599)
+- `structure` [RemainingFormalClosures.Item10MultiStepBeyondOptima.OpenWholeTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L641) (L641)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffDs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L694) (L694)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffExt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L695) (L695)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffBeyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L696) (L696)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L698) (L698)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L741) (L741)
+- `def` [RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean#L745) (L745)
 
 </details>
 

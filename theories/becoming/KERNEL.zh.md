@@ -4,6 +4,8 @@
 
 [English](KERNEL.md) · [首页](../../README.zh.md) · **形式数学核** · [经纬活镜](LIVING-LENSES.zh.md) · [内核模块总索引](results/KERNEL-INDEX.md) · [对齐基础](ALIGNMENT-FOUNDATION.zh.md) · [人工审计指南](topics/HUMAN-AUDIT-GUIDE.zh.md) · [检验](../../TESTS.zh.md)
 
+*本版落后于英文版：它依 2026 年 12 月 9 日的[英文版](KERNEL.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+
 *一动四柱版（2026 年 12 月 7 日，约 15–20 分钟读完；与 [经纬活镜 LIVING-LENSES.zh.md](LIVING-LENSES.zh.md) 对齐）。完整定理清单、模块扇入排行与减法账本已拆入机器生成的 [KERNEL-INDEX.md](results/KERNEL-INDEX.md)，历史原文完整归档于 [KERNEL-2026-12-07.zh.md](history/KERNEL-2026-12-07.zh.md)。*
 
 > **什么经得起连续组合与尺度切换？摘要抹平差异时哪里会失明？警报必须多快到达才来得及转向？**
@@ -71,7 +73,7 @@
 - **零依赖 WASM 与中文语义接口**：无导入 `wasm32` 内核（`daoli-kernel` v1.1 零公理校验、`daoli-smt`、`daoli-cgg` `Op 14`/`Op 15` 四态中文解析器，严格保留 `OPEN_LOCUS` 未知词）支撑 [`tools/daoli.py`](../../tools/daoli.py) 与 [ALIGNMENT-FOUNDATION.zh.md](ALIGNMENT-FOUNDATION.zh.md)。
 - **10 秒上手检验**：`python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`
 - **完整索引与历史归档**：
-  - 经纬活镜（一动四柱 × 138 活跃扩展域实扫工具箱）：**[LIVING-LENSES.zh.md](LIVING-LENSES.zh.md)**
+  - 经纬活镜（一动四柱 × 139 活跃扩展域实扫工具箱）：**[LIVING-LENSES.zh.md](LIVING-LENSES.zh.md)**
   - 全量 `Becoming.*` 逻辑分层、扇入榜与待折叠清单：**[KERNEL-INDEX.md](results/KERNEL-INDEX.md)**
   - 三层分级 825 条结果登记（792 项已核验）：**[RESULTS.md](../../RESULTS.md)** · 理论关联图：**[THEORY-GRAPH.zh.md](results/THEORY-GRAPH.zh.md)**
   - 2026 年 12 月 7 日瘦身前全文完整归档：**[history/KERNEL-2026-12-07.zh.md](history/KERNEL-2026-12-07.zh.md)**

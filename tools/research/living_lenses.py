@@ -258,6 +258,7 @@ TRANSVERSE_BRIDGE_MODULES: set[str] = {
     "BoundaryCalculus",
     "BecomingPalomarFacade",
     "WenLi",
+    "WenLiAbduce",
 }
 
 LENS_CLUSTERS: list[dict[str, Any]] = [

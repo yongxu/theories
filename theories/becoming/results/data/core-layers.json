@@ -17,14 +17,14 @@
   "extended_domains_summary": {
     "layer_counts": {
       "L0-universal": 1,
-      "L1-L3-constructive": 88,
+      "L1-L3-constructive": 89,
       "L2-continuous": 12,
       "L3-operator": 4,
       "bridges-domain": 33
     },
     "mathlib": 94,
-    "non_mathlib": 44,
-    "total": 138
+    "non_mathlib": 45,
+    "total": 139
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,
