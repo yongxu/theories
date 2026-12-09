@@ -4514,5 +4514,53 @@ Definitions and types:
 
 </details>
 
+<a id="module-d7eaef68d2f5"></a>
+
+<details>
+<summary>SheafGluing.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean`
+
+Imports: `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CatClosure.SheafGluing.glueFamily_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L79) | 79 |
+| [CatClosure.SheafGluing.glues_iff_compatible_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L91) | 91 |
+| [CatClosure.SheafGluing.glued_section_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L100) | 100 |
+| [CatClosure.SheafGluing.PresheafHom.map_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L142) | 142 |
+| [CatClosure.SheafGluing.PresheafHom.pullback_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L152) | 152 |
+| [CatClosure.SheafGluing.obstructionCert_iff_noGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L164) | 164 |
+| [CatClosure.SheafGluing.obstruction_refutes_localFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L170) | 170 |
+| [CatClosure.SheafGluing.no_whole_of_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L184) | 184 |
+| [CatClosure.SheafGluing.triHome_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L231) | 231 |
+| [CatClosure.SheafGluing.even_triPresheaf_glues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L240) | 240 |
+| [CatClosure.SheafGluing.odd_triPresheaf_locally_consistent_yet_obstructed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L251) | 251 |
+
+Definitions and types:
+
+- `structure` [CatClosure.SheafGluing.SectionPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L37) (L37)
+- `def` [CatClosure.SheafGluing.SectionPresheaf.HasGlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L44) (L44)
+- `def` [CatClosure.SheafGluing.SectionPresheaf.NoGlobalSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L49) (L49)
+- `def` [CatClosure.SheafGluing.SectionPresheaf.LocallyConsistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L54) (L54)
+- `structure` [CatClosure.SheafGluing.LocalFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L60) (L60)
+- `def` [CatClosure.SheafGluing.global_to_localFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L67) (L67)
+- `def` [CatClosure.SheafGluing.glueFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L74) (L74)
+- `structure` [CatClosure.SheafGluing.PresheafHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L114) (L114)
+- `def` [CatClosure.SheafGluing.PresheafHom.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L123) (L123)
+- `def` [CatClosure.SheafGluing.PresheafHom.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L130) (L130)
+- `def` [CatClosure.SheafGluing.ObstructionCert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L159) (L159)
+- `def` [CatClosure.SheafGluing.restrictWhole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L177) (L177)
+- `abbrev` [CatClosure.SheafGluing.TriNode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L196) (L196)
+- `abbrev` [CatClosure.SheafGluing.TriEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L199) (L199)
+- `def` [CatClosure.SheafGluing.triFst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L202) (L202)
+- `def` [CatClosure.SheafGluing.triSnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L208) (L208)
+- `def` [CatClosure.SheafGluing.triHome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L214) (L214)
+- `def` [CatClosure.SheafGluing.triPresheaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure/SheafGluing.lean#L221) (L221)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 

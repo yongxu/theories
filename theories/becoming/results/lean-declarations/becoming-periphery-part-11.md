@@ -11,55 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 11 of 11
 
-<a id="module-8b5b664f84d6"></a>
-
-<details>
-<summary>RoleEquivalence.lean — 30 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean) · [Theory](../../topics/CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean`
-
-Imports: `Becoming.Kernel.Enriched`, `Becoming.ContinuedClasses`, `Becoming.WhatLasts`, `StructuralRecurrence.Core`, `StructuralRecurrence.DynamicalVitality`, `StructuralRecurrence.VitalitySpectrum`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [StructuralRecurrence.zeroRadius_vsim_bisim_iff_grammar_core](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L48) | 48 |
-| [StructuralRecurrence.core_preserves_gfp_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L81) | 81 |
-| [StructuralRecurrence.twoWay_seat_core_is_intrinsic_role](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L104) | 104 |
-| [StructuralRecurrence.diverseReinstantiation_iff_unceasing_and_unfrozen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L166) | 166 |
-| [StructuralRecurrence.roleContextUnfrozen_not_eventually_frozen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L191) | 191 |
-| [StructuralRecurrence.firstMatch_some_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L219) | 219 |
-| [StructuralRecurrence.firstMatch_some_prop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L227) | 227 |
-| [StructuralRecurrence.firstMatch_eq_of_ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L232) | 232 |
-| [StructuralRecurrence.firstMatch_mem_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L242) | 242 |
-| [StructuralRecurrence.firstMatch_mem_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L259) | 259 |
-| [StructuralRecurrence.canonRep_equiv_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L271) | 271 |
-| [StructuralRecurrence.BoolEquiv.canonRep_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L277) | 277 |
-| [StructuralRecurrence.BoolEquiv.canonRep_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L282) | 282 |
-| [StructuralRecurrence.BoolEquiv.canonRep_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L305) | 305 |
-| [StructuralRecurrence.roleClassArises_iff_canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L309) | 309 |
-| [StructuralRecurrence.roleClassUnceasing_iff_canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L315) | 315 |
-| [StructuralRecurrence.roleDiverseReinstantiation_iff_canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L323) | 323 |
-| [StructuralRecurrence.roleClassUnceasing_needs_fed_from_beyond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L339) | 339 |
-| [StructuralRecurrence.roleClassUnceasing_reidentify](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L360) | 360 |
-| [StructuralRecurrence.roleClassUnceasing_rename](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L385) | 385 |
-| [StructuralRecurrence.lineage_split_preserves_renewing_and_merge_propagates_consuming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L411) | 411 |
-| [StructuralRecurrence.role_wholes_close_loops_in_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L445) | 445 |
-| [StructuralRecurrence.whole_role_recurrence_without_member_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L467) | 467 |
-
-Definitions and types:
-
-- `def` [StructuralRecurrence.RoleClassArises](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L138) (L138)
-- `def` [StructuralRecurrence.RoleClassUnceasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L143) (L143)
-- `def` [StructuralRecurrence.RoleDiverseReinstantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L149) (L149)
-- `def` [StructuralRecurrence.RoleContextUnfrozen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L159) (L159)
-- `structure` [StructuralRecurrence.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L204) (L204)
-- `def` [StructuralRecurrence.firstMatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L213) (L213)
-- `def` [StructuralRecurrence.BoolEquiv.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence/RoleEquivalence.lean#L266) (L266)
-
-</details>
-
 <a id="module-8d266d1ceb40"></a>
 
 <details>
@@ -2712,7 +2663,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi.lean`
 
-Imports: `WenLi.Laws`, `WenLi.Naming`, `WenLi.Taxonomy`, `WenLi.Sealing`, `WenLi.UCICDerivation`, `WenLi.GluingBundle`, `WenLi.Pillars`, `WenLi.Cases`
+Imports: `WenLi.Laws`, `WenLi.Naming`, `WenLi.Taxonomy`, `WenLi.Sealing`, `WenLi.UCICDerivation`, `WenLi.GluingBundle`, `WenLi.SlotFiberAtlas`, `WenLi.Pillars`, `WenLi.Cases`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3171,6 +3122,101 @@ Definitions and types:
 - `structure` [WenLi.QuotedRef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean#L336) (L336)
 - `structure` [WenLi.Wall4QuoteSoundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean#L340) (L340)
 - `structure` [WenLi.FiveBarrierNonSealable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/Sealing.lean#L397) (L397)
+
+</details>
+
+<a id="module-3e7013bddaf4"></a>
+
+<details>
+<summary>SlotFiberAtlas.lean — 76 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean) · [Theory](../../daoli/SLOT-FIBER-OPERATOR-ATLAS.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean`
+
+Imports: `WenLi.Laws`, `WenLi.GluingBundle`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [WenLi.slotDecoder_exact_iff_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L121) | 121 |
+| [WenLi.slotAtlas_propDecoder_exact_iff_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L141) | 141 |
+| [WenLi.sameSlot_collision_refutes_decoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L163) | 163 |
+| [WenLi.ruSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L214) | 214 |
+| [WenLi.ruSlot_dispatch_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L218) | 218 |
+| [WenLi.bare_ru_forgetting_slot_creates_queV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L243) | 243 |
+| [WenLi.slotAtlas_disjoint_of_inj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L256) | 256 |
+| [WenLi.yiSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L279) | 279 |
+| [WenLi.weiSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L300) | 300 |
+| [WenLi.zhiSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L321) | 321 |
+| [WenLi.erSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L340) | 340 |
+| [WenLi.suoZheSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L366) | 366 |
+| [WenLi.yuZiSlot_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L394) | 394 |
+| [WenLi.connective4_slot_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L430) | 430 |
+| [WenLi.content10_slot_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L516) | 516 |
+| [WenLi.boundary3_slot_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L555) | 555 |
+| [WenLi.dangChang_s1_slot_not_entails_s3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L602) | 602 |
+| [WenLi.sim_morphism_preserves_lueV](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L635) | 635 |
+| [WenLi.sim_morphism_preserves_gfpViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L645) | 645 |
+| [WenLi.suppose_horizon_discharge_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L667) | 667 |
+| [WenLi.suo_image_adj_pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L689) | 689 |
+| [WenLi.intervene_vs_observe_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L710) | 710 |
+
+Definitions and types:
+
+- `inductive` [WenLi.SyntacticSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L46) (L46)
+- `inductive` [WenLi.AtlasStratum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L69) (L69)
+- `def` [WenLi.AtlasStratum.toUCIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L76) (L76)
+- `def` [WenLi.AtlasStratum.forbidLeanAnchors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L82) (L82)
+- `structure` [WenLi.SlotSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L89) (L89)
+- `def` [WenLi.SlotSpec.slotView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L95) (L95)
+- `def` [WenLi.SlotFiberDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L101) (L101)
+- `def` [WenLi.SlotDecoderExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L107) (L107)
+- `def` [WenLi.slotAtlas_decodeOfPick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L112) (L112)
+- `inductive` [WenLi.RuSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L176) (L176)
+- `inductive` [WenLi.RuOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L184) (L184)
+- `def` [WenLi.RuSlot.toSyntacticSlot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L191) (L191)
+- `def` [WenLi.ruSlotOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L197) (L197)
+- `def` [WenLi.ruDecode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L203) (L203)
+- `def` [WenLi.ruSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L209) (L209)
+- `def` [WenLi.bareRuView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L232) (L232)
+- `def` [WenLi.slottedRuView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L236) (L236)
+- `inductive` [WenLi.YiOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L263) (L263)
+- `def` [WenLi.yiSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L270) (L270)
+- `inductive` [WenLi.WeiOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L284) (L284)
+- `def` [WenLi.weiSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L291) (L291)
+- `inductive` [WenLi.ZhiOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L305) (L305)
+- `def` [WenLi.zhiSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L312) (L312)
+- `inductive` [WenLi.ErOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L326) (L326)
+- `def` [WenLi.erSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L332) (L332)
+- `inductive` [WenLi.SuoZheGlyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L345) (L345)
+- `inductive` [WenLi.SuoZheOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L350) (L350)
+- `def` [WenLi.suoZheSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L357) (L357)
+- `inductive` [WenLi.YuZiGlyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L371) (L371)
+- `inductive` [WenLi.YuZiOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L376) (L376)
+- `def` [WenLi.yuZiSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L384) (L384)
+- `inductive` [WenLi.Connective4Glyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L399) (L399)
+- `inductive` [WenLi.Connective4Op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L406) (L406)
+- `def` [WenLi.connective4Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L417) (L417)
+- `inductive` [WenLi.Content10Glyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L435) (L435)
+- `inductive` [WenLi.Content10Op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L448) (L448)
+- `def` [WenLi.content10SlotOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L480) (L480)
+- `def` [WenLi.content10Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L511) (L511)
+- `inductive` [WenLi.Boundary3Glyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L521) (L521)
+- `inductive` [WenLi.Boundary3Op](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L527) (L527)
+- `def` [WenLi.boundary3Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L540) (L540)
+- `inductive` [WenLi.DangChangGlyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L560) (L560)
+- `inductive` [WenLi.DangChangSense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L565) (L565)
+- `def` [WenLi.DangChangSense.glyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L576) (L576)
+- `def` [WenLi.DangChangSense.slot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L580) (L580)
+- `def` [WenLi.DangChangSense.stratum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L586) (L586)
+- `def` [WenLi.dangChangSlotView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L590) (L590)
+- `def` [WenLi.DangChangIsS3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L593) (L593)
+- `structure` [WenLi.HorizonMorphism](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L625) (L625)
+- `def` [WenLi.SupposeHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L657) (L657)
+- `def` [WenLi.supposeView](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L661) (L661)
+- `abbrev` [WenLi.ZheSlice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L678) (L678)
+- `def` [WenLi.SuoImage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L682) (L682)
+- `structure` [WenLi.InterveneVsObserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/wen-li/WenLi/SlotFiberAtlas.lean#L701) (L701)
 
 </details>
 

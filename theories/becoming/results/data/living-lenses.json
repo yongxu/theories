@@ -4240,7 +4240,7 @@
       "role": "transverse-bridge",
       "lens": "T-common-ground",
       "fan_in": 1,
-      "file_count": 9,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
