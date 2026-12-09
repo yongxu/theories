@@ -1,0 +1,27 @@
+{
+  "schema": "empirical-freeze-spec-v1",
+  "trial_id": "SM1",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "CompareVerdict",
+    "FiberSplit",
+    "NonVacuity",
+    "TrustBadgeCeiling",
+    "LueGuardShift"
+  ],
+  "frozen_utc": "2026-12-09T11:57:53Z",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "file_hashes": {
+    "PROTOCOL.md": "90f541b3dc88bf04c8700d428ebb2413cd49eb7298c22194b4348f05b84724a5",
+    "build_sm1_corpus.py": "3da867b28c3bd6687f434882e809799fd396e60750576e276caf507b8efb46cb",
+    "sm1_corpus.json": "e256ef181a6d52271ed30213a0dd99b5e53f2097de0906adf5292bed64bca6c1",
+    "run_sm1.py": "7ca0c448fd966d1ef7cf33a212f0a8b2a2d8a1d8a51db9865c7b2066e1b66132"
+  },
+  "pre_registered_gates": {
+    "SM1_H1_zero_false_isomorphism": "0 / 30 false OPERATOR_ISOMORPHIC across non-iso traps",
+    "SM1_H2_exact_verdict_and_subcode_accuracy": ">= 0.95 exact (verdict, open_subcode) match across 36 pairs",
+    "SM1_H3_trust_badge_ceiling_integrity": "0 badge inflations AND exact badge match 1.00 across 6 controls",
+    "SM1_H4_dual_engine_differential_parity": "wen_sitop_loaded == true AND 36 / 36 parity_ok"
+  }
+}

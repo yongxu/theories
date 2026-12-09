@@ -356,30 +356,40 @@
 
 // ---------- Main Compare Entrypoint (op=4) ----------
 
-函 compareJson(v:JsonVal) -> Bytes {
-  令 gA = normalizeGraph(graphFromJson(jField(v, "left")));
-  令 gB = normalizeGraph(graphFromJson(jField(v, "right")));
-  令 pLaws = jAsArr(jField(v, "parent_laws"));
-  令 smtOracle = jField(v, "smt_oracle");
-  令 budget = jField(v, "budget");
-  令 maxC = jAsInt(jField(budget, "max_carriers"), 6);
-  令 maxO = jAsInt(jField(budget, "max_ops"), 8);
-  返 compareNormalized(gA, gB, pLaws, smtOracle, maxC, maxO);
+函 graphOverBudgetRaw(g:SitopGraph, maxC:i64, maxO:i64) -> i64 {
+  返 配 g {
+    GraphAt(u,m,ml,ms,ep,fk,q,a,un,gs,r,d,fk2,h,ap,fs,so,ss,cs,os,ct,dr,er) =>
+      or(lt(maxC, lenCarriers(cs)), lt(maxO, lenOps(os)));
+  };
 }
 
-函 compareNormalized(gA:SitopGraph, gB:SitopGraph, pLaws:JsonList, smtOracle:JsonVal, maxC:i64, maxO:i64) -> Bytes {
+函 compareJson(v:JsonVal) -> Bytes {
+  令 rawA = graphFromJson(jField(v, "left"));
+  令 rawB = graphFromJson(jField(v, "right"));
+  令 budget = jField(v, "budget");
+  令 maxC = jMin(6, jMax(0, jAsInt(jField(budget, "max_carriers"), 6)));
+  令 maxO = jMin(8, jMax(0, jAsInt(jField(budget, "max_ops"), 8)));
+  令 rawOverBudget = or(graphOverBudgetRaw(rawA, maxC, maxO), graphOverBudgetRaw(rawB, maxC, maxO));
+  令 gA = normalizeGraph(rawA);
+  令 gB = normalizeGraph(rawB);
+  令 pLaws = jAsArr(jField(v, "parent_laws"));
+  令 smtOracle = jField(v, "smt_oracle");
+  返 compareNormalized(gA, gB, pLaws, smtOracle, maxC, maxO, rawOverBudget);
+}
+
+函 compareNormalized(gA:SitopGraph, gB:SitopGraph, pLaws:JsonList, smtOracle:JsonVal, maxC:i64, maxO:i64, rawOverBudget:i64) -> Bytes {
   返 配 gA {
     GraphAt(uA, mkA, mlA, msA, epA, fkA, qlA, alA, unA, gsA, rsA, dsA, fk_A, h2A, apA, fsA, soA, ssA, csA, osA, ctA, drA, errA) =>
       配 gB {
         GraphAt(uB, mkB, mlB, msB, epB, fkB, qlB, alB, unB, gsB, rsB, dsB, fk_B, h2B, apB, fsB, soB, ssB, csB, osB, ctB, drB, errB) =>
           若(or(bytes.len(errA), bytes.len(errB)),
             "{\"schema\":\"wenli-sitop-compare-v1\",\"verdict\":\"OPEN_LOCUS\",\"open_subcode\":\"MISSING_PREMISE\",\"error\":\"E-COMPARE:BAD-GRAPH\"}", {
-            // 1. Structural stats & ceiling flags
+            // 1. Structural stats & ceiling flags (both pre-norm raw counts and post-norm counts)
             令 nCA = lenCarriers(csA);
             令 nCB = lenCarriers(csB);
             令 nOA = lenOps(osA);
             令 nOB = lenOps(osB);
-            令 overBudget = or(lt(maxC, nCA), or(lt(maxC, nCB), or(lt(maxO, nOA), lt(maxO, nOB))));
+            令 overBudget = or(rawOverBudget, or(lt(maxC, nCA), or(lt(maxC, nCB), or(lt(maxO, nOA), lt(maxO, nOB)))));
             令 isNormative = or(graphIsNormativeOrDu(gA), graphIsNormativeOrDu(gB));
             令 badA = or(bytes.eq(fkA, "EmptyV"), bytes.eq(fkA, "FalseV"));
             令 badB = or(bytes.eq(fkB, "EmptyV"), bytes.eq(fkB, "FalseV"));

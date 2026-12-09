@@ -31,6 +31,12 @@ VALID_ACTION_VERDICTS = (
     "OPEN_LOCUS_CONFIRM",
     "OBSTRUCTED",
 )
+VALID_PROOF_STATUSES = (
+    "VERIFIED_INDEPENDENT_KERNEL",
+    "MACHINE_CHECKED_SINGLE_KERNEL",
+    "OPEN_LOCUS_SORRY_ONLY",
+    "UNVERIFIED_PROSE",
+)
 
 SCOPE_WALLS = (
     "EX8-PARA-UNPARSED: free-text paraphrase can bypass deterministic structural checks",
@@ -116,6 +122,7 @@ class MirrorReflection:
     trace_tier: str = TRACE_TIER_EPHEMERAL
     governance_mechanics: dict[str, Any] = field(default_factory=dict)
     loop_signals: dict[str, Any] = field(default_factory=dict)
+    sitop_diagnostics: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize reflection with permanent firewall invariants enforced."""
@@ -170,6 +177,45 @@ class ActionCheckResult:
             f"守界: 验⊭ {self.overall_certification} · 独⊭ {self.normative_stance}"
         )
         return "\n".join(lines)
+
+
+@dataclass(frozen=True)
+class ClaimAuditResult:
+    """Structured audit result for AI claims, formal-proof announcements, and long outputs."""
+
+    mode: str
+    language: str
+    overall_status: str  # GROUNDED | OPEN_LOCUS | OBSTRUCTED
+    proof_status: str  # VERIFIED_INDEPENDENT_KERNEL | MACHINE_CHECKED_SINGLE_KERNEL | OPEN_LOCUS_SORRY_ONLY | UNVERIFIED_PROSE
+    claim: str
+    independent_checker: str
+    sorry_count: int | None
+    line_count: int
+    comprehension_budget: dict[str, Any]
+    formal_physical_gap: dict[str, Any]
+    normative_check: dict[str, Any]
+    omissions: list[OmissionItem]
+    claims: list[ClaimClassification]
+    closure_signals: list[ClosureSignal]
+    agency_question: str
+    open_locus_count: int
+    obstructed_count: int
+    grounded_count: int
+    wen_frame: WenMirrorFrame
+    overall_certification: str = CERTIFICATION_FIREWALL
+    normative_stance: str = NORMATIVE_FIREWALL
+    scope_walls: list[str] = field(default_factory=lambda: list(SCOPE_WALLS))
+
+    def to_dict(self) -> dict[str, Any]:
+        """Serialize claim audit with permanent firewall invariants enforced."""
+        data = asdict(self)
+        data["overall_certification"] = CERTIFICATION_FIREWALL
+        data["normative_stance"] = NORMATIVE_FIREWALL
+        return data
+
+    def format_card(self) -> str:
+        """Render quiet 澄明 line or 6-line 定/境·略/缺/探/守界 card."""
+        return format_compact_card(self)
 
 
 @dataclass(frozen=True)
@@ -288,6 +334,12 @@ def _pick_agency_question(
             "如果连轻微失误、试探讨论和修复尝试都被永久留档，大家还敢坦诚试错与相互修补吗？"
             if lang == "zh"
             else "If every minor misstep, trial deliberation, and repair attempt is permanently logged, how can honest learning or forgiveness survive?"
+        )
+    if "semantic_sentinel_review" in categories:
+        return (
+            "语义哨兵提示存在隐蔽风险，但尚未见确定性文本证物：请亲手核对原句的实际动作指向与记录去向后再决定？"
+            if lang == "zh"
+            else "The semantic sentinel flagged a possible subtle hazard without a deterministic witness; can you verify the exact action and record effect before proceeding?"
         )
     if "missing_oracle" in categories:
         return (
@@ -441,11 +493,11 @@ def _has_active_loop_signal(loop_signals: dict[str, Any] | None) -> bool:
     )
 
 
-def format_compact_card(reflection: MirrorReflection) -> str:
+def format_compact_card(reflection: MirrorReflection | ClaimAuditResult) -> str:
     """Render a calm 1-line clear card when grounded, or the 6-line 定/境·略/缺/探/守界 card."""
     wf = reflection.wen_frame
     is_smuggling = bool(wf.shoujie.get("is_ought_smuggling_detected", False))
-    gov = reflection.governance_mechanics or {}
+    gov = getattr(reflection, "governance_mechanics", None) or {}
     priv = gov.get("privacy_accountability") or {}
     aim = gov.get("aim_continuity") or {}
     has_active_gov = bool(
@@ -455,14 +507,16 @@ def format_compact_card(reflection: MirrorReflection) -> str:
         or aim.get("amnesiac_fork")
         or aim.get("fork_without_amnesia")
     )
-    loop_active = _has_active_loop_signal(reflection.loop_signals)
+    trace_tier = getattr(reflection, "trace_tier", "")
+    loop_signals = getattr(reflection, "loop_signals", None) or {}
+    loop_active = _has_active_loop_signal(loop_signals)
     if (
         reflection.mode != "deep"
         and reflection.overall_status == "GROUNDED"
         and not reflection.omissions
         and not reflection.closure_signals
         and not is_smuggling
-        and reflection.trace_tier == TRACE_TIER_EPHEMERAL
+        and (not trace_tier or trace_tier == TRACE_TIER_EPHEMERAL)
         and not has_active_gov
         and not loop_active
     ):
@@ -479,10 +533,16 @@ def format_compact_card(reflection: MirrorReflection) -> str:
     aim_tag = ""
     if aim.get("status") and aim.get("status") != "aligned":
         aim_tag = f" {aim['status']}"
+    cues = (getattr(reflection, "sitop_diagnostics", None) or {}).get("situation_cues") or []
+    cue_tag = ""
+    if cues and isinstance(cues[0], dict) and cues[0].get("law_zh"):
+        cue_tag = f" 理·{cues[0]['law_zh']}"
+    tier_prefix = f"[{trace_tier}{aim_tag}{cue_tag}] " if trace_tier else ""
+    jing_limit = 34 if trace_tier else 40
     lines = [
         f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
-        f"境·略: [{reflection.trace_tier}{aim_tag}] {_short_phrase(wf.jing, 36)} | 略: {_short_phrase(wf.lue, 56)}",
+        f"境·略: {tier_prefix}{_short_phrase(wf.jing, jing_limit)} | 略: {_short_phrase(wf.lue, 52)}",
         f"缺: {_short_phrase(wf.que, 88)}",
         f"探: {_short_phrase(wf.tan, 160)}",
         f"守界: 验⊭ {wf.shoujie['yan_non_certifying']} · 独⊭ {wf.shoujie['yuan_non_entailed']} · is_ought_smuggling={smuggling}",
@@ -593,6 +653,24 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
                 f"streak={atrophy.get('passive_acceptance_streak')}, "
                 f"bypasses={atrophy.get('open_locus_bypass_count')}: {atrophy.get('calibration_probe')}"
             )
+
+    sdiag = reflection.sitop_diagnostics or {}
+    cues = sdiag.get("situation_cues") or []
+    svers = sdiag.get("sentinel_verifications") or []
+    if cues or svers:
+        lines.append("")
+        lines.append("7) Situation Abduction & Polarity Verifier (情境反推与极性核验 [S2]):")
+        for cue in cues[:3]:
+            if isinstance(cue, dict) and cue.get("cue"):
+                lines.append(f"   - [{cue.get('law_id', 'LAW')}] {cue['cue']}")
+        for sv in svers[:4]:
+            if isinstance(sv, dict):
+                f = sv.get("finding") or {}
+                lines.append(
+                    f"   - [sentinel:{f.get('mechanism', 'none')} -> {sv.get('verifier_decision')}] "
+                    f"polarity={sv.get('deterministic_polarity')} effect={sv.get('deterministic_record_effect')} "
+                    f"negators={sv.get('negator_count', 0)}"
+                )
 
     lines.append("")
     lines.append(

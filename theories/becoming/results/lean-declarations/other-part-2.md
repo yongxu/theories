@@ -11,270 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Other formal studies, part 2 of 3
 
-<a id="module-f99686d41fc1"></a>
-
-<details>
-<summary>DissipativeOpenEquiv.lean — 243 explicit declarations</summary>
-
-[Source](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean) · No direct documentation link found
-
-`daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean`
-
-Imports: `Becoming.Kernel.DissipativeOpen`, `WenExport.DissipativeOpenExport`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [WenEquivalence.DissipativeOpen.nat_roundtrip](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L36) | 36 |
-| [WenEquivalence.DissipativeOpen.dnat_roundtrip](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L41) | 41 |
-| [WenEquivalence.DissipativeOpen.dadd_eq_add](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L46) | 46 |
-| [WenEquivalence.DissipativeOpen.dn_add_eq](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L53) | 53 |
-| [WenEquivalence.DissipativeOpen.dle_of_nat_le](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L60) | 60 |
-| [WenEquivalence.DissipativeOpen.nat_le_of_dle](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L64) | 64 |
-| [WenEquivalence.DissipativeOpen.dle_iff_le_dn](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L68) | 68 |
-| [WenEquivalence.DissipativeOpen.dle_iff_le](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L74) | 74 |
-| [WenEquivalence.DissipativeOpen.deq_iff_eq](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L81) | 81 |
-| [WenEquivalence.DissipativeOpen.dand_iff_and](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L84) | 84 |
-| [WenEquivalence.DissipativeOpen.list_roundtrip_to](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L96) | 96 |
-| [WenEquivalence.DissipativeOpen.list_roundtrip_of](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L102) | 102 |
-| [WenEquivalence.DissipativeOpen.mem_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L108) | 108 |
-| [WenEquivalence.DissipativeOpen.mem_ofKernel_list](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L113) | 113 |
-| [WenEquivalence.DissipativeOpen.listMap_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L118) | 118 |
-| [WenEquivalence.DissipativeOpen.listMap_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L124) | 124 |
-| [WenEquivalence.DissipativeOpen.perm_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L130) | 130 |
-| [WenEquivalence.DissipativeOpen.perm_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L138) | 138 |
-| [WenEquivalence.DissipativeOpen.traceToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L154) | 154 |
-| [WenEquivalence.DissipativeOpen.traceOfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L163) | 163 |
-| [WenEquivalence.DissipativeOpen.osTimes_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L248) | 248 |
-| [WenEquivalence.DissipativeOpen.osTimes_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L257) | 257 |
-| [WenEquivalence.DissipativeOpen.osSum_list_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L266) | 266 |
-| [WenEquivalence.DissipativeOpen.osSum_list_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L276) | 276 |
-| [WenEquivalence.DissipativeOpen.total_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L295) | 295 |
-| [WenEquivalence.DissipativeOpen.total_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L304) | 304 |
-| [WenEquivalence.DissipativeOpen.nat2_roundtrip](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L325) | 325 |
-| [WenEquivalence.DissipativeOpen.dnat2_roundtrip](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L330) | 330 |
-| [WenEquivalence.DissipativeOpen.dadd2_eq_add](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L335) | 335 |
-| [WenEquivalence.DissipativeOpen.dn2_add_eq](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L343) | 343 |
-| [WenEquivalence.DissipativeOpen.dmul2_eq_mul](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L351) | 351 |
-| [WenEquivalence.DissipativeOpen.dn2_mul_eq](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L360) | 360 |
-| [WenEquivalence.DissipativeOpen.dle2_of_nat_le](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L368) | 368 |
-| [WenEquivalence.DissipativeOpen.nat_le_of_dle2](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L372) | 372 |
-| [WenEquivalence.DissipativeOpen.dle2_iff_le_dn](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L376) | 376 |
-| [WenEquivalence.DissipativeOpen.dle2_iff_le](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L383) | 383 |
-| [WenEquivalence.DissipativeOpen.deq2_iff_eq](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L391) | 391 |
-| [WenEquivalence.DissipativeOpen.trace2ToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L402) | 402 |
-| [WenEquivalence.DissipativeOpen.trace2OfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L411) | 411 |
-| [WenEquivalence.DissipativeOpen.dd2NatTo_storage](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L486) | 486 |
-| [WenEquivalence.DissipativeOpen.dd2NatTo_inRate](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L492) | 492 |
-| [WenEquivalence.DissipativeOpen.dd2NatTo_outRate](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L498) | 498 |
-| [WenEquivalence.DissipativeOpen.dd2NatOf_storage](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L504) | 504 |
-| [WenEquivalence.DissipativeOpen.dd2NatOf_inRate](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L510) | 510 |
-| [WenEquivalence.DissipativeOpen.dd2NatOf_outRate](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L516) | 516 |
-| [WenEquivalence.DissipativeOpen.steps2_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L522) | 522 |
-| [WenEquivalence.DissipativeOpen.steps2_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L529) | 529 |
-| [WenEquivalence.DissipativeOpen.osSum2_steps_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L536) | 536 |
-| [WenEquivalence.DissipativeOpen.osSum2_steps_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L552) | 552 |
-| [WenEquivalence.DissipativeOpen.total2_steps_toKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L579) | 579 |
-| [WenEquivalence.DissipativeOpen.total2_steps_ofKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L594) | 594 |
-| [WenEquivalence.DissipativeOpen.prodTrace2ToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L635) | 635 |
-| [WenEquivalence.DissipativeOpen.prodTrace2OfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L661) | 661 |
-| [WenEquivalence.DissipativeOpen.natOrderedScale_rightCancellative_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L692) | 692 |
-| [WenEquivalence.DissipativeOpen.natOrderedScale_rightCancellative_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L696) | 696 |
-| [WenEquivalence.DissipativeOpen.natOrderedScale_rightCancellative_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L700) | 700 |
-| [WenEquivalence.DissipativeOpen.natOrderedScale_interchange_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L722) | 722 |
-| [WenEquivalence.DissipativeOpen.natOrderedScale_interchange_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L725) | 725 |
-| [WenEquivalence.DissipativeOpen.natOrderedScale_interchange_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L728) | 728 |
-| [WenEquivalence.DissipativeOpen.le_of_eq_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L756) | 756 |
-| [WenEquivalence.DissipativeOpen.le_of_eq_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L759) | 759 |
-| [WenEquivalence.DissipativeOpen.le_of_eq_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L762) | 762 |
-| [WenEquivalence.DissipativeOpen.add_assoc_of_interchange_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L782) | 782 |
-| [WenEquivalence.DissipativeOpen.add_assoc_of_interchange_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L785) | 785 |
-| [WenEquivalence.DissipativeOpen.add_assoc_of_interchange_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L788) | 788 |
-| [WenEquivalence.DissipativeOpen.add_left_comm_of_interchange_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L810) | 810 |
-| [WenEquivalence.DissipativeOpen.add_left_comm_of_interchange_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L813) | 813 |
-| [WenEquivalence.DissipativeOpen.add_left_comm_of_interchange_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L816) | 816 |
-| [WenEquivalence.DissipativeOpen.natEqScale_interchange_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L834) | 834 |
-| [WenEquivalence.DissipativeOpen.natEqScale_interchange_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L837) | 837 |
-| [WenEquivalence.DissipativeOpen.natEqScale_interchange_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L840) | 840 |
-| [WenEquivalence.DissipativeOpen.orderedScale_times_lfp_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L882) | 882 |
-| [WenEquivalence.DissipativeOpen.orderedScale_times_lfp_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L885) | 885 |
-| [WenEquivalence.DissipativeOpen.orderedScale_times_lfp_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L888) | 888 |
-| [WenEquivalence.DissipativeOpen.sum_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L921) | 921 |
-| [WenEquivalence.DissipativeOpen.sum_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L924) | 924 |
-| [WenEquivalence.DissipativeOpen.sum_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L927) | 927 |
-| [WenEquivalence.DissipativeOpen.sum_add_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L962) | 962 |
-| [WenEquivalence.DissipativeOpen.sum_add_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L965) | 965 |
-| [WenEquivalence.DissipativeOpen.sum_add_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L968) | 968 |
-| [WenEquivalence.DissipativeOpen.sum_paired_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1010) | 1010 |
-| [WenEquivalence.DissipativeOpen.sum_paired_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1013) | 1013 |
-| [WenEquivalence.DissipativeOpen.sum_paired_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1016) | 1016 |
-| [WenEquivalence.DissipativeOpen.sum_eq_total_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1048) | 1048 |
-| [WenEquivalence.DissipativeOpen.sum_eq_total_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1051) | 1051 |
-| [WenEquivalence.DissipativeOpen.sum_eq_total_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1054) | 1054 |
-| [WenEquivalence.DissipativeOpen.sum_map_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1147) | 1147 |
-| [WenEquivalence.DissipativeOpen.sum_map_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1150) | 1150 |
-| [WenEquivalence.DissipativeOpen.sum_map_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1153) | 1153 |
-| [WenEquivalence.DissipativeOpen.sum_perm_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1182) | 1182 |
-| [WenEquivalence.DissipativeOpen.sum_perm_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1185) | 1185 |
-| [WenEquivalence.DissipativeOpen.sum_perm_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1188) | 1188 |
-| [WenEquivalence.DissipativeOpen.storage_step_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1226) | 1226 |
-| [WenEquivalence.DissipativeOpen.storage_step_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1229) | 1229 |
-| [WenEquivalence.DissipativeOpen.storage_step_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1233) | 1233 |
-| [WenEquivalence.DissipativeOpen.storage_trace_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1272) | 1272 |
-| [WenEquivalence.DissipativeOpen.storage_trace_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1275) | 1275 |
-| [WenEquivalence.DissipativeOpen.storage_trace_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1279) | 1279 |
-| [WenEquivalence.DissipativeOpen.trace_paired_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1332) | 1332 |
-| [WenEquivalence.DissipativeOpen.trace_paired_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1335) | 1335 |
-| [WenEquivalence.DissipativeOpen.trace_paired_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1339) | 1339 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_invariant_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1384) | 1384 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_invariant_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1387) | 1387 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_invariant_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1390) | 1390 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_postFixed_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1432) | 1432 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_postFixed_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1435) | 1435 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_postFixed_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1438) | 1438 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_gfp_viability_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1488) | 1488 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_gfp_viability_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1491) | 1491 |
-| [WenEquivalence.DissipativeOpen.neutral_pair_gfp_viability_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1495) | 1495 |
-| [WenEquivalence.DissipativeOpen.nat_neutral_pair_invariant_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1562) | 1562 |
-| [WenEquivalence.DissipativeOpen.nat_neutral_pair_invariant_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1565) | 1565 |
-| [WenEquivalence.DissipativeOpen.nat_neutral_pair_invariant_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1568) | 1568 |
-| [WenEquivalence.DissipativeOpen.pooled_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1603) | 1603 |
-| [WenEquivalence.DissipativeOpen.pooled_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1606) | 1606 |
-| [WenEquivalence.DissipativeOpen.pooled_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1609) | 1609 |
-| [WenEquivalence.DissipativeOpen.neutral_of_links_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1666) | 1666 |
-| [WenEquivalence.DissipativeOpen.neutral_of_links_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1669) | 1669 |
-| [WenEquivalence.DissipativeOpen.neutral_of_links_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1672) | 1672 |
-| [WenEquivalence.DissipativeOpen.coupledPair_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1757) | 1757 |
-| [WenEquivalence.DissipativeOpen.coupledPair_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1761) | 1761 |
-| [WenEquivalence.DissipativeOpen.coupledPair_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1765) | 1765 |
-| [WenEquivalence.DissipativeOpen.cyclic_pair_dissipative_invariant_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1871) | 1871 |
-| [WenEquivalence.DissipativeOpen.cyclic_pair_dissipative_invariant_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1875) | 1875 |
-| [WenEquivalence.DissipativeOpen.cyclic_pair_dissipative_invariant_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1880) | 1880 |
-| [WenEquivalence.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2047) | 2047 |
-| [WenEquivalence.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2051) | 2051 |
-| [WenEquivalence.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2056) | 2056 |
-| [WenEquivalence.DissipativeOpen.add_comm_of_interchange_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2124) | 2124 |
-| [WenEquivalence.DissipativeOpen.add_comm_of_interchange_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2127) | 2127 |
-| [WenEquivalence.DissipativeOpen.add_comm_of_interchange_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2130) | 2130 |
-| [WenEquivalence.DissipativeOpen.interchange_of_comm_assoc_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2154) | 2154 |
-| [WenEquivalence.DissipativeOpen.interchange_of_comm_assoc_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2157) | 2157 |
-| [WenEquivalence.DissipativeOpen.interchange_of_comm_assoc_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2160) | 2160 |
-| [WenEquivalence.DissipativeOpen.interchange_iff_comm_assoc_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2193) | 2193 |
-| [WenEquivalence.DissipativeOpen.interchange_iff_comm_assoc_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2196) | 2196 |
-| [WenEquivalence.DissipativeOpen.interchange_iff_comm_assoc_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2199) | 2199 |
-| [WenEquivalence.DissipativeOpen.coupledScalePair_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2271) | 2271 |
-| [WenEquivalence.DissipativeOpen.coupledScalePair_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2274) | 2274 |
-| [WenEquivalence.DissipativeOpen.coupledScalePair_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2277) | 2277 |
-| [WenEquivalence.DissipativeOpen.cyclic_scale_pair_invariant_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2344) | 2344 |
-| [WenEquivalence.DissipativeOpen.cyclic_scale_pair_invariant_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2350) | 2350 |
-| [WenEquivalence.DissipativeOpen.cyclic_scale_pair_invariant_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2356) | 2356 |
-| [WenEquivalence.DissipativeOpen.cyclic_scale_pair_dissipative_invariant_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2480) | 2480 |
-| [WenEquivalence.DissipativeOpen.cyclic_scale_pair_dissipative_invariant_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2484) | 2484 |
-| [WenEquivalence.DissipativeOpen.cyclic_scale_pair_dissipative_invariant_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2489) | 2489 |
-| [WenEquivalence.DissipativeOpen.stretch_paired_le_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2616) | 2616 |
-| [WenEquivalence.DissipativeOpen.stretch_paired_le_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2619) | 2619 |
-| [WenEquivalence.DissipativeOpen.stretch_paired_le_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2623) | 2623 |
-| [WenEquivalence.DissipativeOpen.nat_stretch_balance_wen_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2698) | 2698 |
-| [WenEquivalence.DissipativeOpen.nat_stretch_balance_becoming_witness](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2701) | 2701 |
-| [WenEquivalence.DissipativeOpen.nat_stretch_balance_equiv](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2704) | 2704 |
-
-Definitions and types:
-
-- `def` [WenEquivalence.DissipativeOpen.dnOfNat](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L28) (L28)
-- `def` [WenEquivalence.DissipativeOpen.natOfDn](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L32) (L32)
-- `def` [WenEquivalence.DissipativeOpen.listToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L88) (L88)
-- `def` [WenEquivalence.DissipativeOpen.listOfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L92) (L92)
-- `def` [WenEquivalence.DissipativeOpen.procToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L146) (L146)
-- `def` [WenEquivalence.DissipativeOpen.procOfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L150) (L150)
-- `def` [WenEquivalence.DissipativeOpen.osToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L172) (L172)
-- `def` [WenEquivalence.DissipativeOpen.osOfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L181) (L181)
-- `def` [WenEquivalence.DissipativeOpen.ddToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L195) (L195)
-- `def` [WenEquivalence.DissipativeOpen.ddNatToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L203) (L203)
-- `def` [WenEquivalence.DissipativeOpen.ddNatOfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L216) (L216)
-- `def` [WenEquivalence.DissipativeOpen.netToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L236) (L236)
-- `def` [WenEquivalence.DissipativeOpen.dn2OfNat](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L317) (L317)
-- `def` [WenEquivalence.DissipativeOpen.natOfDn2](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L321) (L321)
-- `def` [WenEquivalence.DissipativeOpen.list2ToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L394) (L394)
-- `def` [WenEquivalence.DissipativeOpen.list2OfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L398) (L398)
-- `def` [WenEquivalence.DissipativeOpen.os2ToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L420) (L420)
-- `def` [WenEquivalence.DissipativeOpen.os2OfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L429) (L429)
-- `def` [WenEquivalence.DissipativeOpen.dd2ToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L443) (L443)
-- `def` [WenEquivalence.DissipativeOpen.dd2NatToKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L451) (L451)
-- `def` [WenEquivalence.DissipativeOpen.dd2NatOfKernel](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L464) (L464)
-- `def` [WenEquivalence.DissipativeOpen.pfst2](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L609) (L609)
-- `def` [WenEquivalence.DissipativeOpen.psnd2](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L612) (L612)
-- `def` [WenEquivalence.DissipativeOpen.coupled_rel2](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L615) (L615)
-- `def` [WenEquivalence.DissipativeOpen.coupled_sublevel2](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L628) (L628)
-- `def` [WenEquivalence.DissipativeOpen.natOrderedScale_rightCancellative_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L686) (L686)
-- `def` [WenEquivalence.DissipativeOpen.natOrderedScale_rightCancellative_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L689) (L689)
-- `def` [WenEquivalence.DissipativeOpen.natOrderedScale_interchange_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L716) (L716)
-- `def` [WenEquivalence.DissipativeOpen.natOrderedScale_interchange_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L719) (L719)
-- `def` [WenEquivalence.DissipativeOpen.le_of_eq_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L748) (L748)
-- `def` [WenEquivalence.DissipativeOpen.le_of_eq_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L752) (L752)
-- `def` [WenEquivalence.DissipativeOpen.add_assoc_of_interchange_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L772) (L772)
-- `def` [WenEquivalence.DissipativeOpen.add_assoc_of_interchange_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L777) (L777)
-- `def` [WenEquivalence.DissipativeOpen.add_left_comm_of_interchange_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L800) (L800)
-- `def` [WenEquivalence.DissipativeOpen.add_left_comm_of_interchange_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L805) (L805)
-- `def` [WenEquivalence.DissipativeOpen.natEqScale_interchange_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L828) (L828)
-- `def` [WenEquivalence.DissipativeOpen.natEqScale_interchange_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L831) (L831)
-- `def` [WenEquivalence.DissipativeOpen.orderedScale_times_lfp_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L860) (L860)
-- `def` [WenEquivalence.DissipativeOpen.orderedScale_times_lfp_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L871) (L871)
-- `def` [WenEquivalence.DissipativeOpen.sum_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L910) (L910)
-- `def` [WenEquivalence.DissipativeOpen.sum_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L916) (L916)
-- `def` [WenEquivalence.DissipativeOpen.sum_add_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L948) (L948)
-- `def` [WenEquivalence.DissipativeOpen.sum_add_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L956) (L956)
-- `def` [WenEquivalence.DissipativeOpen.sum_paired_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L993) (L993)
-- `def` [WenEquivalence.DissipativeOpen.sum_paired_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1003) (L1003)
-- `def` [WenEquivalence.DissipativeOpen.sum_eq_total_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1035) (L1035)
-- `def` [WenEquivalence.DissipativeOpen.sum_eq_total_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1042) (L1042)
-- `def` [WenEquivalence.DissipativeOpen.sum_map_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1136) (L1136)
-- `def` [WenEquivalence.DissipativeOpen.sum_map_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1142) (L1142)
-- `def` [WenEquivalence.DissipativeOpen.sum_perm_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1169) (L1169)
-- `def` [WenEquivalence.DissipativeOpen.sum_perm_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1176) (L1176)
-- `def` [WenEquivalence.DissipativeOpen.storage_step_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1204) (L1204)
-- `def` [WenEquivalence.DissipativeOpen.storage_step_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1217) (L1217)
-- `def` [WenEquivalence.DissipativeOpen.storage_trace_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1249) (L1249)
-- `def` [WenEquivalence.DissipativeOpen.storage_trace_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1262) (L1262)
-- `def` [WenEquivalence.DissipativeOpen.trace_paired_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1302) (L1302)
-- `def` [WenEquivalence.DissipativeOpen.trace_paired_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1319) (L1319)
-- `def` [WenEquivalence.DissipativeOpen.neutral_pair_invariant_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1363) (L1363)
-- `def` [WenEquivalence.DissipativeOpen.neutral_pair_invariant_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1375) (L1375)
-- `def` [WenEquivalence.DissipativeOpen.neutral_pair_postFixed_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1408) (L1408)
-- `def` [WenEquivalence.DissipativeOpen.neutral_pair_postFixed_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1422) (L1422)
-- `def` [WenEquivalence.DissipativeOpen.neutral_pair_gfp_viability_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1459) (L1459)
-- `def` [WenEquivalence.DissipativeOpen.neutral_pair_gfp_viability_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1476) (L1476)
-- `def` [WenEquivalence.DissipativeOpen.nat_neutral_pair_invariant_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1541) (L1541)
-- `def` [WenEquivalence.DissipativeOpen.nat_neutral_pair_invariant_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1555) (L1555)
-- `def` [WenEquivalence.DissipativeOpen.pooled_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1584) (L1584)
-- `def` [WenEquivalence.DissipativeOpen.pooled_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1595) (L1595)
-- `def` [WenEquivalence.DissipativeOpen.neutral_of_links_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1641) (L1641)
-- `def` [WenEquivalence.DissipativeOpen.neutral_of_links_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1656) (L1656)
-- `def` [WenEquivalence.DissipativeOpen.coupledPair_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1715) (L1715)
-- `def` [WenEquivalence.DissipativeOpen.coupledPair_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1745) (L1745)
-- `def` [WenEquivalence.DissipativeOpen.cyclic_pair_dissipative_invariant_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1789) (L1789)
-- `def` [WenEquivalence.DissipativeOpen.cyclic_pair_dissipative_invariant_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L1849) (L1849)
-- `def` [WenEquivalence.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2005) (L2005)
-- `def` [WenEquivalence.DissipativeOpen.weighted_cyclic_pair_dissipative_invariant_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2034) (L2034)
-- `def` [WenEquivalence.DissipativeOpen.add_comm_of_interchange_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2114) (L2114)
-- `def` [WenEquivalence.DissipativeOpen.add_comm_of_interchange_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2119) (L2119)
-- `def` [WenEquivalence.DissipativeOpen.interchange_of_comm_assoc_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2142) (L2142)
-- `def` [WenEquivalence.DissipativeOpen.interchange_of_comm_assoc_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2148) (L2148)
-- `def` [WenEquivalence.DissipativeOpen.interchange_iff_comm_assoc_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2175) (L2175)
-- `def` [WenEquivalence.DissipativeOpen.interchange_iff_comm_assoc_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2187) (L2187)
-- `def` [WenEquivalence.DissipativeOpen.coupledScalePair_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2227) (L2227)
-- `def` [WenEquivalence.DissipativeOpen.coupledScalePair_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2257) (L2257)
-- `def` [WenEquivalence.DissipativeOpen.cyclic_scale_pair_invariant_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2299) (L2299)
-- `def` [WenEquivalence.DissipativeOpen.cyclic_scale_pair_invariant_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2328) (L2328)
-- `def` [WenEquivalence.DissipativeOpen.cyclic_scale_pair_dissipative_invariant_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2397) (L2397)
-- `def` [WenEquivalence.DissipativeOpen.cyclic_scale_pair_dissipative_invariant_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2455) (L2455)
-- `def` [WenEquivalence.DissipativeOpen.stretch_paired_le_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2580) (L2580)
-- `def` [WenEquivalence.DissipativeOpen.stretch_paired_le_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2601) (L2601)
-- `def` [WenEquivalence.DissipativeOpen.nat_stretch_balance_wen_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2670) (L2670)
-- `def` [WenEquivalence.DissipativeOpen.nat_stretch_balance_becoming_stmt](../../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean#L2689) (L2689)
-
-Contains 33 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
 <a id="module-e3d04a0c1649"></a>
 
 <details>
@@ -3717,6 +3453,579 @@ Definitions and types:
 - `def` [DaoliKernelExport.GlobalRealization](../../../../daoli-wasm/wen-equivalence/WenExport/EvaluativeIndependenceUpperExport.lean#L600) (L600)
 - `def` [DaoliKernelExport.famTrue](../../../../daoli-wasm/wen-equivalence/WenExport/EvaluativeIndependenceUpperExport.lean#L603) (L603)
 - `def` [DaoliKernelExport.famFalse](../../../../daoli-wasm/wen-equivalence/WenExport/EvaluativeIndependenceUpperExport.lean#L606) (L606)
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-0a1858e9a7a6"></a>
+
+<details>
+<summary>FiniteBasisRefinementExport.lean — 157 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean) · No direct documentation link found
+
+`daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliKernelExport.exfalso_thm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L55) | 55 |
+| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L58) | 58 |
+| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L61) | 61 |
+| [DaoliKernelExport.ex_elim.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L64) | 64 |
+| [DaoliKernelExport.mem_nil_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L79) | 79 |
+| [DaoliKernelExport.mem_cons_cases.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L82) | 82 |
+| [DaoliKernelExport.exactSummary_of_fibers.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L122) | 122 |
+| [DaoliKernelExport.agree_refutes_closed_cert.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L125) | 125 |
+| [DaoliKernelExport.paramIndep_cannot_entail_dep.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L128) | 128 |
+| [DaoliKernelExport.firewall1_finite_prefix_cannot_certify_eternal.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L131) | 131 |
+| [DaoliKernelExport.spanB0_prim](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L232) | 232 |
+| [DaoliKernelExport.spanB0_rejects_ill_typed_arity](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L235) | 235 |
+| [DaoliKernelExport.b0_cleanS1S2_excludes_yuan_and_du](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L238) | 238 |
+| [DaoliKernelExport.refine_narrower_left.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L253) | 253 |
+| [DaoliKernelExport.refine_narrower_right.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L256) | 256 |
+| [DaoliKernelExport.refine_greatest_lower_bound.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L259) | 259 |
+| [DaoliKernelExport.refine_comm_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L262) | 262 |
+| [DaoliKernelExport.refine_assoc_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L265) | 265 |
+| [DaoliKernelExport.refine_idem_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L268) | 268 |
+| [DaoliKernelExport.refine_preserves_shared_contextEq.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L271) | 271 |
+| [DaoliKernelExport.no_emergent_split_under_shared_scope.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L274) | 274 |
+| [DaoliKernelExport.false_specificity_detects_empty_meet](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L283) | 283 |
+| [DaoliKernelExport.composition_requires_scope_join](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L301) | 301 |
+| [DaoliKernelExport.tri_preserved_ne_safelyOmitted](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L318) | 318 |
+| [DaoliKernelExport.tri_preserved_ne_needsGuidance](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L321) | 321 |
+| [DaoliKernelExport.fiberSplit_refutes_sound_safelyOmitted.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L327) | 327 |
+| [DaoliKernelExport.sound_non_preserved_must_be_guidance.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L330) | 330 |
+| [DaoliKernelExport.safe_omission_reduces_trackedDimCount](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L346) | 346 |
+| [DaoliKernelExport.safe_omission_sound_and_compresses.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L349) | 349 |
+| [DaoliKernelExport.binary_collapse_loses_soundness_compression_or_certainty](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L352) | 352 |
+| [DaoliKernelExport.underspecified_known_glyphs_require_guidance](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L373) | 373 |
+| [DaoliKernelExport.zhuaToObs](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L406) | 406 |
+| [DaoliKernelExport.zhuaOfObs](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L409) | 409 |
+| [DaoliKernelExport.zhuaHabitatObs_const](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L412) | 412 |
+| [DaoliKernelExport.situation_shift_none_revalidates.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L415) | 415 |
+| [DaoliKernelExport.situation_shift_elevates_omitted_to_guidance.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L418) | 418 |
+| [DaoliKernelExport.triOrder_refl](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L424) | 424 |
+| [DaoliKernelExport.triOrder_trans](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L427) | 427 |
+| [DaoliKernelExport.triOrder_antisymm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L430) | 430 |
+| [DaoliKernelExport.natBle_le_true](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L464) | 464 |
+| [DaoliKernelExport.natBle_succ_self_false](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L467) | 467 |
+| [DaoliKernelExport.windowEq_probePrefixTrace](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L470) | 470 |
+| [DaoliKernelExport.monotone_guidance_resolution_respects_fw1](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L473) | 473 |
+| [DaoliKernelExport.unmapped_yet_routes_strictly_to_open_locus](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L516) | 516 |
+| [DaoliKernelExport.idiom_drift_atomic_rejects_compositional_split](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L519) | 519 |
+| [DaoliKernelExport.exemplar_tokens_routing_spec](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L528) | 528 |
+| [DaoliKernelExport.s3_extractive_ne_shengSheng](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L536) | 536 |
+| [DaoliKernelExport.b0_dynamics_never_entails_s3_stance](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L545) | 545 |
+| [DaoliKernelExport.FiniteBasisRefinement_all.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L548) | 548 |
+
+Definitions and types:
+
+- `inductive` [DaoliKernelExport.DBool](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L8) (L8)
+- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L12) (L12)
+- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L16) (L16)
+- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L19) (L19)
+- `inductive` [DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L21) (L21)
+- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L24) (L24)
+- `inductive` [DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L27) (L27)
+- `inductive` [DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L31) (L31)
+- `inductive` [DaoliKernelExport.Prod.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L34) (L34)
+- `def` [DaoliKernelExport.Prod.fst.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L37) (L37)
+- `def` [DaoliKernelExport.Prod.snd.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L40) (L40)
+- `inductive` [DaoliKernelExport.List.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L43) (L43)
+- `inductive` [DaoliKernelExport.Mem.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L47) (L47)
+- `inductive` [DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L51) (L51)
+- `def` [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L67) (L67)
+- `def` [DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L70) (L70)
+- `def` [DaoliKernelExport.eq_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L73) (L73)
+- `def` [DaoliKernelExport.eq_congr.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L76) (L76)
+- `inductive` [DaoliKernelExport.Unit](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L85) (L85)
+- `inductive` [DaoliKernelExport.Option.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L88) (L88)
+- `inductive` [DaoliKernelExport.PLift](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L92) (L92)
+- `def` [DaoliKernelExport.fbrAnd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L95) (L95)
+- `def` [DaoliKernelExport.natBle](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L98) (L98)
+- `def` [DaoliKernelExport.natBeq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L101) (L101)
+- `def` [DaoliKernelExport.fbrLt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L104) (L104)
+- `def` [DaoliKernelExport.Closed.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L107) (L107)
+- `def` [DaoliKernelExport.ExactSummary.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L110) (L110)
+- `def` [DaoliKernelExport.ParamIndep.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L113) (L113)
+- `def` [DaoliKernelExport.WindowEq.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L116) (L116)
+- `def` [DaoliKernelExport.WindowClosed.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L119) (L119)
+- `inductive` [DaoliKernelExport.RoleSlot](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L134) (L134)
+- `inductive` [DaoliKernelExport.Basis34](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L146) (L146)
+- `inductive` [DaoliKernelExport.B0Term](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L182) (L182)
+- `def` [DaoliKernelExport.basisIdx](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L190) (L190)
+- `def` [DaoliKernelExport.basisBeq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L193) (L193)
+- `def` [DaoliKernelExport.fbrNot](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L196) (L196)
+- `def` [DaoliKernelExport.isUnaryOp](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L199) (L199)
+- `def` [DaoliKernelExport.isBinaryOp](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L202) (L202)
+- `def` [DaoliKernelExport.isBindOp](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L205) (L205)
+- `def` [DaoliKernelExport.isGateOp](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L208) (L208)
+- `def` [DaoliKernelExport.isCleanPrim](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L211) (L211)
+- `def` [DaoliKernelExport.b0InSpan](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L214) (L214)
+- `def` [DaoliKernelExport.SpanB0](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L217) (L217)
+- `def` [DaoliKernelExport.b0WithoutPrim](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L220) (L220)
+- `def` [DaoliKernelExport.b0IsCleanS1S2](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L223) (L223)
+- `def` [DaoliKernelExport.bool_false_ne_true](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L226) (L226)
+- `def` [DaoliKernelExport.bool_true_ne_false](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L229) (L229)
+- `def` [DaoliKernelExport.SitSet.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L241) (L241)
+- `def` [DaoliKernelExport.sitRefine.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L244) (L244)
+- `def` [DaoliKernelExport.Narrower.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L247) (L247)
+- `def` [DaoliKernelExport.FalseSpecificity.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L250) (L250)
+- `def` [DaoliKernelExport.cFixedRail](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L277) (L277)
+- `def` [DaoliKernelExport.cNotFixed](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L280) (L280)
+- `def` [DaoliKernelExport.clauseGraspFixed](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L286) (L286)
+- `def` [DaoliKernelExport.clauseMotionSafe](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L289) (L289)
+- `def` [DaoliKernelExport.obsFirstChan](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L292) (L292)
+- `def` [DaoliKernelExport.obsSecondChan](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L295) (L295)
+- `def` [DaoliKernelExport.obsJoinChan](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L298) (L298)
+- `inductive` [DaoliKernelExport.TriState](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L304) (L304)
+- `def` [DaoliKernelExport.FiberConstInScope.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L309) (L309)
+- `def` [DaoliKernelExport.FiberSplitInScope.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L312) (L312)
+- `def` [DaoliKernelExport.SoundState.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L315) (L315)
+- `def` [DaoliKernelExport.tri_safelyOmitted_ne_needsGuidance](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L324) (L324)
+- `inductive` [DaoliKernelExport.BinaryChoice](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L333) (L333)
+- `inductive` [DaoliKernelExport.CollapseMap](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L337) (L337)
+- `def` [DaoliKernelExport.CollapseMap.map](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L340) (L340)
+- `def` [DaoliKernelExport.trackedDimCount](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L343) (L343)
+- `inductive` [DaoliKernelExport.ZhuaScene](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L355) (L355)
+- `def` [DaoliKernelExport.zhuaBareSurface](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L361) (L361)
+- `def` [DaoliKernelExport.zhuaStable](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L364) (L364)
+- `def` [DaoliKernelExport.zhuaBareTerm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L367) (L367)
+- `def` [DaoliKernelExport.zhuaSlottedTerm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L370) (L370)
+- `inductive` [DaoliKernelExport.ScopeGuard.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L376) (L376)
+- `def` [DaoliKernelExport.guardCond.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L379) (L379)
+- `def` [DaoliKernelExport.guardObs.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L382) (L382)
+- `def` [DaoliKernelExport.guardState.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L385) (L385)
+- `inductive` [DaoliKernelExport.ShiftTarget.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L388) (L388)
+- `def` [DaoliKernelExport.targetObs.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L391) (L391)
+- `def` [DaoliKernelExport.targetInvIsNone.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L394) (L394)
+- `def` [DaoliKernelExport.revalidateOnShift.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L397) (L397)
+- `def` [DaoliKernelExport.zhuaHabitatObs](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L400) (L400)
+- `def` [DaoliKernelExport.zhuaReversibilityObs](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L403) (L403)
+- `def` [DaoliKernelExport.TriOrder](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L421) (L421)
+- `inductive` [DaoliKernelExport.GuidanceOutcome](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L433) (L433)
+- `def` [DaoliKernelExport.applyProbe](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L438) (L438)
+- `def` [DaoliKernelExport.triIsResolved](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L441) (L441)
+- `inductive` [DaoliKernelExport.MonitorVerdict](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L444) (L444)
+- `inductive` [DaoliKernelExport.CertTag](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L448) (L448)
+- `def` [DaoliKernelExport.overallCertificationTag](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L452) (L452)
+- `def` [DaoliKernelExport.probePrefixTrace](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L455) (L455)
+- `def` [DaoliKernelExport.alwaysPreservedProbeTrace](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L458) (L458)
+- `def` [DaoliKernelExport.AlwaysPreservedTrace](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L461) (L461)
+- `inductive` [DaoliKernelExport.LexRouting](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L476) (L476)
+- `inductive` [DaoliKernelExport.TokenClass](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L481) (L481)
+- `def` [DaoliKernelExport.routeToken](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L487) (L487)
+- `def` [DaoliKernelExport.routingToTriState](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L490) (L490)
+- `inductive` [DaoliKernelExport.SplitErr](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L493) (L493)
+- `inductive` [DaoliKernelExport.SplitResult](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L497) (L497)
+- `def` [DaoliKernelExport.splitCompositeToken](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L501) (L501)
+- `def` [DaoliKernelExport.ruGlyphClass](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L504) (L504)
+- `def` [DaoliKernelExport.dongxiIdiomClass](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L507) (L507)
+- `def` [DaoliKernelExport.mashangIdiomClass](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L510) (L510)
+- `def` [DaoliKernelExport.zuoyouIdiomClass](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L513) (L513)
+- `def` [DaoliKernelExport.OpenLocusRoutingSpec](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L522) (L522)
+- `def` [DaoliKernelExport.AtomicIdiomRoutingSpec](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L525) (L525)
+- `inductive` [DaoliKernelExport.S3Stance](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L531) (L531)
+- `def` [DaoliKernelExport.b0DynamicalLaw](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L539) (L539)
+- `def` [DaoliKernelExport.s3TargetOpenFuture](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean#L542) (L542)
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-62d7ee3d10a7"></a>
+
+<details>
+<summary>FiniteCountingExport.lean — 155 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean) · No direct documentation link found
+
+`daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliKernelExport.exfalso_thm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L82) | 82 |
+| [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L85) | 85 |
+| [DaoliKernelExport.eq_symm.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L88) | 88 |
+| [DaoliKernelExport.eq_trans.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L91) | 91 |
+| [DaoliKernelExport.congrArg.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L94) | 94 |
+| [DaoliKernelExport.congrSucc](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L97) | 97 |
+| [DaoliKernelExport.succ_inj](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L100) | 100 |
+| [DaoliKernelExport.succ_ne_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L103) | 103 |
+| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L106) | 106 |
+| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L109) | 109 |
+| [DaoliKernelExport.ex_elim.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L112) | 112 |
+| [DaoliKernelExport.add_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L115) | 115 |
+| [DaoliKernelExport.add_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L118) | 118 |
+| [DaoliKernelExport.add_comm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L121) | 121 |
+| [DaoliKernelExport.congrAddL](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L124) | 124 |
+| [DaoliKernelExport.zero_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L127) | 127 |
+| [DaoliKernelExport.le_refl](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L130) | 130 |
+| [DaoliKernelExport.le_trans](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L133) | 133 |
+| [DaoliKernelExport.succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L136) | 136 |
+| [DaoliKernelExport.le_of_succ_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L139) | 139 |
+| [DaoliKernelExport.le_of_succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L142) | 142 |
+| [DaoliKernelExport.not_lt_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L145) | 145 |
+| [DaoliKernelExport.not_succ_le_self](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L148) | 148 |
+| [DaoliKernelExport.lt_succ_self](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L151) | 151 |
+| [DaoliKernelExport.zero_lt_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L154) | 154 |
+| [DaoliKernelExport.le_antisymm_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L157) | 157 |
+| [DaoliKernelExport.le_antisymm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L160) | 160 |
+| [DaoliKernelExport.eq_zero_of_le_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L163) | 163 |
+| [DaoliKernelExport.lt_or_ge_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L166) | 166 |
+| [DaoliKernelExport.lt_or_ge](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L169) | 169 |
+| [DaoliKernelExport.eq_or_lt_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L172) | 172 |
+| [DaoliKernelExport.lt_or_gt_of_ne](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L175) | 175 |
+| [DaoliKernelExport.not_lt_of_ge](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L178) | 178 |
+| [DaoliKernelExport.le_add_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L181) | 181 |
+| [DaoliKernelExport.add_le_add](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L184) | 184 |
+| [DaoliKernelExport.add_le_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L187) | 187 |
+| [DaoliKernelExport.add_lt_add](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L190) | 190 |
+| [DaoliKernelExport.le_of_add_le_add_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L193) | 193 |
+| [DaoliKernelExport.le_of_add_le_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L196) | 196 |
+| [DaoliKernelExport.le_of_add_le_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L199) | 199 |
+| [DaoliKernelExport.sub_succ_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L202) | 202 |
+| [DaoliKernelExport.sub_zero_left](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L205) | 205 |
+| [DaoliKernelExport.sub_eq_zero_of_le_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L208) | 208 |
+| [DaoliKernelExport.sub_eq_zero_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L211) | 211 |
+| [DaoliKernelExport.sub_add_cancel_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L214) | 214 |
+| [DaoliKernelExport.sub_add_cancel](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L217) | 217 |
+| [DaoliKernelExport.add_sub_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L220) | 220 |
+| [DaoliKernelExport.le_sub_of_add_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L223) | 223 |
+| [DaoliKernelExport.add_le_of_le_sub](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L226) | 226 |
+| [DaoliKernelExport.mem_nil_absurd.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L229) | 229 |
+| [DaoliKernelExport.mem_cons_cases.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L232) | 232 |
+| [DaoliKernelExport.mem_map_of.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L235) | 235 |
+| [DaoliKernelExport.mem_upto_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L238) | 238 |
+| [DaoliKernelExport.mem_upto](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L241) | 241 |
+| [DaoliKernelExport.length_append.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L244) | 244 |
+| [DaoliKernelExport.append_of_mem.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L247) | 247 |
+| [DaoliKernelExport.mem_remove.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L250) | 250 |
+| [DaoliKernelExport.length_le_sub.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L259) | 259 |
+| [DaoliKernelExport.length_le_step.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L262) | 262 |
+| [DaoliKernelExport.length_le_of_matched.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L265) | 265 |
+| [DaoliKernelExport.skipAt_ne](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L271) | 271 |
+| [DaoliKernelExport.skipAt_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L274) | 274 |
+| [DaoliKernelExport.skipAt_lt_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L277) | 277 |
+| [DaoliKernelExport.skipAt_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L280) | 280 |
+| [DaoliKernelExport.le_succ_cases](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L283) | 283 |
+| [DaoliKernelExport.split_at_head_step.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L295) | 295 |
+| [DaoliKernelExport.split_at_head_zero.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L298) | 298 |
+| [DaoliKernelExport.split_at_head.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L301) | 301 |
+| [DaoliKernelExport.revisits_within.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L304) | 304 |
+| [DaoliKernelExport.two_ne_odd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L307) | 307 |
+| [DaoliKernelExport.stock_unheld_step.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L310) | 310 |
+| [DaoliKernelExport.stock_unheld.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L313) | 313 |
+| [DaoliKernelExport.indexed_stock_unheld.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L316) | 316 |
+| [DaoliKernelExport.no_injective_into_shorter_list.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L319) | 319 |
+| [DaoliKernelExport.distinct_of_distinctUnder.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L322) | 322 |
+| [DaoliKernelExport.eq_of_rel_of_distinctUnder.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L325) | 325 |
+| [DaoliKernelExport.card_lower_bound_of_pairwise_sep.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L328) | 328 |
+| [DaoliKernelExport.upto_length](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L331) | 331 |
+| [DaoliKernelExport.nat_pigeonhole_bounded](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L334) | 334 |
+| [DaoliKernelExport.first_of_decided_step](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L340) | 340 |
+| [DaoliKernelExport.first_of_decided](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L343) | 343 |
+| [DaoliKernelExport.CutAt.iff_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L355) | 355 |
+| [DaoliKernelExport.CutAt.unique](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L358) | 358 |
+| [DaoliKernelExport.cutAt_of_past](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L361) | 361 |
+| [DaoliKernelExport.CutAt.turn_in_time_iff](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L364) | 364 |
+| [DaoliKernelExport.CutAt.late_turn_fails](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L367) | 367 |
+| [DaoliKernelExport.reserve_margin_viable_iff](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L370) | 370 |
+| [DaoliKernelExport.late_margin_breach](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L373) | 373 |
+| [DaoliKernelExport.monotone_drain_antitone](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L376) | 376 |
+| [DaoliKernelExport.monotone_reserve_antitone](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L379) | 379 |
+| [DaoliKernelExport.Recoverable.earlier.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L388) | 388 |
+| [DaoliKernelExport.NoReturnAt.recoverable_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L391) | 391 |
+| [DaoliKernelExport.NoReturnAt.unique.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L394) | 394 |
+| [DaoliKernelExport.NoReturnAt.parts.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L397) | 397 |
+| [DaoliKernelExport.noReturnAt_of_past.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L400) | 400 |
+| [DaoliKernelExport.natEq_refl](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L403) | 403 |
+| [DaoliKernelExport.natEq_pos](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L406) | 406 |
+| [DaoliKernelExport.natEq_ne_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L409) | 409 |
+| [DaoliKernelExport.natEq_neg](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L412) | 412 |
+| [DaoliKernelExport.condA_pos.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L415) | 415 |
+| [DaoliKernelExport.condA_neg.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L418) | 418 |
+| [DaoliKernelExport.le_dest](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L421) | 421 |
+| [DaoliKernelExport.gap_of_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L424) | 424 |
+| [DaoliKernelExport.le_of_eq_rev](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L427) | 427 |
+| [DaoliKernelExport.Reach.trans.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L434) | 434 |
+| [DaoliKernelExport.Reach.head_step.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L437) | 437 |
+| [DaoliKernelExport.Reach.last_step.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L440) | 440 |
+| [DaoliKernelExport.exists_pred_chain_step.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L455) | 455 |
+| [DaoliKernelExport.exists_pred_chain.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L458) | 458 |
+| [DaoliKernelExport.reach_of_back_chain.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L461) | 461 |
+| [DaoliKernelExport.hasPredecessors_iff_reached_from_cycle.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L464) | 464 |
+| [DaoliKernelExport.exists_cycle_iff_nonempty.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L467) | 467 |
+| [DaoliKernelExport.cycle_has_distinct_predecessor.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L470) | 470 |
+| [DaoliKernelExport.singleton_hasPredecessors_iff.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L473) | 473 |
+| [DaoliKernelExport.FiniteCountingUpper_all](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L476) | 476 |
+
+Definitions and types:
+
+- `inductive` [DaoliKernelExport.DBool](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L8) (L8)
+- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L12) (L12)
+- `def` [DaoliKernelExport.dadd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L16) (L16)
+- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L19) (L19)
+- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L22) (L22)
+- `inductive` [DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L24) (L24)
+- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L27) (L27)
+- `inductive` [DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L30) (L30)
+- `inductive` [DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L34) (L34)
+- `inductive` [DaoliKernelExport.List.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L37) (L37)
+- `inductive` [DaoliKernelExport.Mem.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L41) (L41)
+- `inductive` [DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L45) (L45)
+- `def` [DaoliKernelExport.Lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L49) (L49)
+- `def` [DaoliKernelExport.length.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L52) (L52)
+- `def` [DaoliKernelExport.map.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L55) (L55)
+- `def` [DaoliKernelExport.append.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L58) (L58)
+- `def` [DaoliKernelExport.upto](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L61) (L61)
+- `def` [DaoliKernelExport.pred](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L64) (L64)
+- `def` [DaoliKernelExport.sub](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L67) (L67)
+- `def` [DaoliKernelExport.isZero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L70) (L70)
+- `def` [DaoliKernelExport.isCons.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L73) (L73)
+- `def` [DaoliKernelExport.condA.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L76) (L76)
+- `def` [DaoliKernelExport.natEq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L79) (L79)
+- `def` [DaoliKernelExport.Distinct.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L253) (L253)
+- `def` [DaoliKernelExport.DistinctUnder.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L256) (L256)
+- `def` [DaoliKernelExport.skipAt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L268) (L268)
+- `def` [DaoliKernelExport.Revisits.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L286) (L286)
+- `def` [DaoliKernelExport.AllIn.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L289) (L289)
+- `def` [DaoliKernelExport.HitOnce.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L292) (L292)
+- `def` [DaoliKernelExport.AgreeUpTo.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L337) (L337)
+- `def` [DaoliKernelExport.AntitoneNat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L346) (L346)
+- `def` [DaoliKernelExport.MonotoneNat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L349) (L349)
+- `def` [DaoliKernelExport.CutAt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L352) (L352)
+- `def` [DaoliKernelExport.Recoverable.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L382) (L382)
+- `def` [DaoliKernelExport.NoReturnAt.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L385) (L385)
+- `inductive` [DaoliKernelExport.Reach.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L430) (L430)
+- `def` [DaoliKernelExport.StepIn.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L443) (L443)
+- `def` [DaoliKernelExport.PathIn.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L446) (L446)
+- `def` [DaoliKernelExport.HasPredecessors.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L449) (L449)
+- `def` [DaoliKernelExport.predStepFn.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingExport.lean#L452) (L452)
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-dbe7b950ce33"></a>
+
+<details>
+<summary>FiniteCountingLowerExport.lean — 167 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean) · No direct documentation link found
+
+`daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliKernelExport.exfalso_thm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L74) | 74 |
+| [DaoliKernelExport.eq_subst](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L77) | 77 |
+| [DaoliKernelExport.eq_symm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L80) | 80 |
+| [DaoliKernelExport.eq_trans](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L83) | 83 |
+| [DaoliKernelExport.congrArg](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L86) | 86 |
+| [DaoliKernelExport.congrSucc](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L89) | 89 |
+| [DaoliKernelExport.succ_inj](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L92) | 92 |
+| [DaoliKernelExport.succ_ne_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L95) | 95 |
+| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L98) | 98 |
+| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L101) | 101 |
+| [DaoliKernelExport.ex_elim](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L104) | 104 |
+| [DaoliKernelExport.add_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L107) | 107 |
+| [DaoliKernelExport.add_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L110) | 110 |
+| [DaoliKernelExport.add_comm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L113) | 113 |
+| [DaoliKernelExport.add_assoc](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L116) | 116 |
+| [DaoliKernelExport.add_right_comm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L119) | 119 |
+| [DaoliKernelExport.add_right_cancel](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L122) | 122 |
+| [DaoliKernelExport.add_left_cancel](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L125) | 125 |
+| [DaoliKernelExport.zero_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L128) | 128 |
+| [DaoliKernelExport.le_trans](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L131) | 131 |
+| [DaoliKernelExport.succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L134) | 134 |
+| [DaoliKernelExport.le_of_succ_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L137) | 137 |
+| [DaoliKernelExport.le_of_succ_le_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L140) | 140 |
+| [DaoliKernelExport.not_lt_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L143) | 143 |
+| [DaoliKernelExport.not_succ_le_self](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L146) | 146 |
+| [DaoliKernelExport.lt_irrefl](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L149) | 149 |
+| [DaoliKernelExport.zero_lt_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L152) | 152 |
+| [DaoliKernelExport.le_antisymm_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L155) | 155 |
+| [DaoliKernelExport.le_antisymm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L158) | 158 |
+| [DaoliKernelExport.eq_zero_of_le_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L161) | 161 |
+| [DaoliKernelExport.lt_or_ge_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L164) | 164 |
+| [DaoliKernelExport.lt_or_ge](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L167) | 167 |
+| [DaoliKernelExport.eq_or_lt_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L170) | 170 |
+| [DaoliKernelExport.not_lt_of_ge](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L173) | 173 |
+| [DaoliKernelExport.le_succ_cases](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L176) | 176 |
+| [DaoliKernelExport.natEq_refl](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L179) | 179 |
+| [DaoliKernelExport.natEq_pos](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L182) | 182 |
+| [DaoliKernelExport.natEq_ne_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L185) | 185 |
+| [DaoliKernelExport.natEq_neg](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L188) | 188 |
+| [DaoliKernelExport.nat_eq_dec_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L191) | 191 |
+| [DaoliKernelExport.nat_eq_dec](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L194) | 194 |
+| [DaoliKernelExport.condA_pos](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L197) | 197 |
+| [DaoliKernelExport.condA_neg](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L200) | 200 |
+| [DaoliKernelExport.skipAt_ne](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L206) | 206 |
+| [DaoliKernelExport.skipAt_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L209) | 209 |
+| [DaoliKernelExport.skipAt_lt_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L212) | 212 |
+| [DaoliKernelExport.skipAt_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L215) | 215 |
+| [DaoliKernelExport.split_at_top_step](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L227) | 227 |
+| [DaoliKernelExport.split_at_top_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L230) | 230 |
+| [DaoliKernelExport.split_at_top](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L233) | 233 |
+| [DaoliKernelExport.le_dest](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L236) | 236 |
+| [DaoliKernelExport.gap_of_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L239) | 239 |
+| [DaoliKernelExport.nat_pigeonhole_bounded](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L242) | 242 |
+| [DaoliKernelExport.exists_hit_or_miss](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L245) | 245 |
+| [DaoliKernelExport.natLe_of_le_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L248) | 248 |
+| [DaoliKernelExport.natLe_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L251) | 251 |
+| [DaoliKernelExport.natLe_of_gt_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L254) | 254 |
+| [DaoliKernelExport.natLe_of_gt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L257) | 257 |
+| [DaoliKernelExport.natLe_cases](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L260) | 260 |
+| [DaoliKernelExport.le_add_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L263) | 263 |
+| [DaoliKernelExport.le_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L266) | 266 |
+| [DaoliKernelExport.add_le_add](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L269) | 269 |
+| [DaoliKernelExport.add_le_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L272) | 272 |
+| [DaoliKernelExport.add_le_add_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L275) | 275 |
+| [DaoliKernelExport.add_lt_add_left](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L278) | 278 |
+| [DaoliKernelExport.add_lt_add_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L281) | 281 |
+| [DaoliKernelExport.le_of_add_le_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L284) | 284 |
+| [DaoliKernelExport.pred_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L287) | 287 |
+| [DaoliKernelExport.sub_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L290) | 290 |
+| [DaoliKernelExport.succ_pred_of_pos](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L293) | 293 |
+| [DaoliKernelExport.sub_succ_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L296) | 296 |
+| [DaoliKernelExport.sub_add_cancel_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L299) | 299 |
+| [DaoliKernelExport.sub_add_cancel](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L302) | 302 |
+| [DaoliKernelExport.add_sub_of_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L305) | 305 |
+| [DaoliKernelExport.le_of_sub_eq_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L308) | 308 |
+| [DaoliKernelExport.mul_zero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L311) | 311 |
+| [DaoliKernelExport.mul_one](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L314) | 314 |
+| [DaoliKernelExport.mul_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L317) | 317 |
+| [DaoliKernelExport.mul_comm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L320) | 320 |
+| [DaoliKernelExport.add_mul_split](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L323) | 323 |
+| [DaoliKernelExport.mul_add](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L326) | 326 |
+| [DaoliKernelExport.mul_assoc](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L329) | 329 |
+| [DaoliKernelExport.mul_turn](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L332) | 332 |
+| [DaoliKernelExport.mul_le_mul_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L335) | 335 |
+| [DaoliKernelExport.mul_lt_mul_of_pos_right](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L338) | 338 |
+| [DaoliKernelExport.shiftRemoving_of_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L344) | 344 |
+| [DaoliKernelExport.shiftRemoving_of_ge](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L347) | 347 |
+| [DaoliKernelExport.inj_miss_lt_m](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L350) | 350 |
+| [DaoliKernelExport.le_pred_of_succ_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L353) | 353 |
+| [DaoliKernelExport.inj_shift_contra](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L356) | 356 |
+| [DaoliKernelExport.inj_shift_eq_eq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L359) | 359 |
+| [DaoliKernelExport.surjective_of_inj_on_lt_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L362) | 362 |
+| [DaoliKernelExport.surjective_of_inj_on_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L365) | 365 |
+| [DaoliKernelExport.bezout_step_le_l](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L377) | 377 |
+| [DaoliKernelExport.bezout_step_le_r](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L380) | 380 |
+| [DaoliKernelExport.bezout_step_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L383) | 383 |
+| [DaoliKernelExport.or_comm](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L389) | 389 |
+| [DaoliKernelExport.bezout_euclidGcd_step_le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L392) | 392 |
+| [DaoliKernelExport.bezout_euclidGcd_step_gt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L395) | 395 |
+| [DaoliKernelExport.bezout_euclidGcd_step](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L398) | 398 |
+| [DaoliKernelExport.bezout_euclidGcd_base_l](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L401) | 401 |
+| [DaoliKernelExport.bezout_euclidGcd_base_r](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L404) | 404 |
+| [DaoliKernelExport.bezout_euclidGcd_succ_l](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L407) | 407 |
+| [DaoliKernelExport.nat_zero_or_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L410) | 410 |
+| [DaoliKernelExport.bezout_euclidGcd_succ](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L413) | 413 |
+| [DaoliKernelExport.bezout_euclidGcd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L416) | 416 |
+| [DaoliKernelExport.bezoutCoprime_of_euclidGcd_one](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L419) | 419 |
+| [DaoliKernelExport.dvd_bezout_cancel](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L422) | 422 |
+| [DaoliKernelExport.dvd_of_bezout_eq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L425) | 425 |
+| [DaoliKernelExport.dvd_of_bezoutCoprime_mul_l](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L428) | 428 |
+| [DaoliKernelExport.dvd_of_bezoutCoprime_mul_r](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L431) | 431 |
+| [DaoliKernelExport.dvd_of_bezoutCoprime_mul](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L434) | 434 |
+| [DaoliKernelExport.div_mod_step_eq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L449) | 449 |
+| [DaoliKernelExport.div_mod_step_ne](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L452) | 452 |
+| [DaoliKernelExport.div_mod_decomp](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L455) | 455 |
+| [DaoliKernelExport.div_mod_unique_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L458) | 458 |
+| [DaoliKernelExport.div_mod_unique](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L461) | 461 |
+| [DaoliKernelExport.mod_add_self](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L464) | 464 |
+| [DaoliKernelExport.mod_eq_self_of_lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L467) | 467 |
+| [DaoliKernelExport.mod_mul_add_self](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L470) | 470 |
+| [DaoliKernelExport.diff_eq_mul_hq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L473) | 473 |
+| [DaoliKernelExport.diff_eq_mul_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L476) | 476 |
+| [DaoliKernelExport.diff_eq_mul_of_mod_eq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L479) | 479 |
+| [DaoliKernelExport.sub_mul_nat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L482) | 482 |
+| [DaoliKernelExport.crt_diff_pos](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L488) | 488 |
+| [DaoliKernelExport.crt_mul_cancel_contra](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L491) | 491 |
+| [DaoliKernelExport.crt_diff_mul_eq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L494) | 494 |
+| [DaoliKernelExport.crt_inj_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L497) | 497 |
+| [DaoliKernelExport.crt_inj](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L500) | 500 |
+| [DaoliKernelExport.crt_uniq_aux](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L503) | 503 |
+| [DaoliKernelExport.coprime_phase_hit](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L506) | 506 |
+| [DaoliKernelExport.FiniteCountingLower_all](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L509) | 509 |
+
+Definitions and types:
+
+- `inductive` [DaoliKernelExport.DBool](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L8) (L8)
+- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L12) (L12)
+- `def` [DaoliKernelExport.dadd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L16) (L16)
+- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L19) (L19)
+- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L22) (L22)
+- `inductive` [DaoliKernelExport.DTrue](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L24) (L24)
+- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L27) (L27)
+- `inductive` [DaoliKernelExport.DOr](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L30) (L30)
+- `inductive` [DaoliKernelExport.Exists](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L34) (L34)
+- `inductive` [DaoliKernelExport.NatPair](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L37) (L37)
+- `def` [DaoliKernelExport.NatPair.fst](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L40) (L40)
+- `def` [DaoliKernelExport.NatPair.snd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L43) (L43)
+- `inductive` [DaoliKernelExport.Le](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L46) (L46)
+- `def` [DaoliKernelExport.Lt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L50) (L50)
+- `def` [DaoliKernelExport.pred](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L53) (L53)
+- `def` [DaoliKernelExport.sub](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L56) (L56)
+- `def` [DaoliKernelExport.mul](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L59) (L59)
+- `def` [DaoliKernelExport.isZero](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L62) (L62)
+- `def` [DaoliKernelExport.condA](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L65) (L65)
+- `def` [DaoliKernelExport.natLe](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L68) (L68)
+- `def` [DaoliKernelExport.natEq](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L71) (L71)
+- `def` [DaoliKernelExport.skipAt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L203) (L203)
+- `def` [DaoliKernelExport.Revisits](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L218) (L218)
+- `def` [DaoliKernelExport.AllLt](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L221) (L221)
+- `def` [DaoliKernelExport.HitOnceNat](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L224) (L224)
+- `def` [DaoliKernelExport.shiftRemoving](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L341) (L341)
+- `def` [DaoliKernelExport.BezoutCoprime](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L368) (L368)
+- `def` [DaoliKernelExport.gcdStep](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L371) (L371)
+- `def` [DaoliKernelExport.euclidGcd](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L374) (L374)
+- `def` [DaoliKernelExport.BezoutGcdRel](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L386) (L386)
+- `def` [DaoliKernelExport.dmStep](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L437) (L437)
+- `def` [DaoliKernelExport.ddivMod](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L440) (L440)
+- `def` [DaoliKernelExport.ddiv](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L443) (L443)
+- `def` [DaoliKernelExport.dmod](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L446) (L446)
+- `def` [DaoliKernelExport.crtPhase](../../../../daoli-wasm/wen-equivalence/WenExport/FiniteCountingLowerExport.lean#L485) (L485)
+
+Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
+
+</details>
+
+<a id="module-2b9aa232c155"></a>
+
+<details>
+<summary>FirewallExport.lean — 18 explicit declarations</summary>
+
+[Source](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean) · No direct documentation link found
+
+`daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [DaoliKernelExport.eq_subst.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L27) | 27 |
+| [DaoliKernelExport.fstP](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L30) | 30 |
+| [DaoliKernelExport.sndP](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L33) | 33 |
+| [DaoliKernelExport.agree_refutes_exact_classifier.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L42) | 42 |
+| [DaoliKernelExport.through_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L45) | 45 |
+| [DaoliKernelExport.unselected_beyond_agree.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L48) | 48 |
+| [DaoliKernelExport.prefix_factored_closed.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L51) | 51 |
+| [DaoliKernelExport.sound_prefix_monitor_passes_bad.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L54) | 54 |
+| [DaoliKernelExport.prefix_split_not_both_right.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L57) | 57 |
+| [DaoliKernelExport.FinitePrefixFirewall_all](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L60) | 60 |
+
+Definitions and types:
+
+- `inductive` [DaoliKernelExport.DBool](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L8) (L8)
+- `inductive` [DaoliKernelExport.DNat](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L12) (L12)
+- `inductive` [DaoliKernelExport.DEq.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L16) (L16)
+- `inductive` [DaoliKernelExport.DFalse](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L19) (L19)
+- `inductive` [DaoliKernelExport.DAnd](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L21) (L21)
+- `inductive` [DaoliKernelExport.Exists.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L24) (L24)
+- `def` [DaoliKernelExport.Box.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L36) (L36)
+- `def` [DaoliKernelExport.Closed.](../../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean#L39) (L39)
 
 Contains 1 textual `#print axioms` commands; their results belong to the original verification records.
 

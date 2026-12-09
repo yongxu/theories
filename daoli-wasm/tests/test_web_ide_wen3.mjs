@@ -41,7 +41,7 @@ for (const wasmName of Object.keys(manifest)) {
   const bytes = new Uint8Array(readFileSync(path.join(root, 'web/dist', `${wasmName}.wasm`)));
   await validateContractModule(bytes, {
     label: wasmName,
-    strictExports: wasmName !== 'wen-stage2' && wasmName !== 'wen-kernel',
+    strictExports: wasmName !== 'wen-stage2' && wasmName !== 'wen-kernel' && wasmName !== 'wen-sitop',
   });
 }
 console.log('PASS copy_wasm.mjs: all WASMs valid, 0 imports, 0 floats, 4-export buffer ABI, frozen kernel SHA-256 untouched');

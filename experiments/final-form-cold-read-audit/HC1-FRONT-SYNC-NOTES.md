@@ -7,8 +7,8 @@
 - **Alignment Guard Runtime tests:** **`512`** core unit (`tests/test_*.py`) + **`188`** E2E (`tests/e2e_prc/test_*.py`) = **`700`** total `-O` tests (must reconcile `512 + 188 = 700`, never stale `489/490/493/500` or `677/681/688`).
 - **`P1.1` `oracle_known_quirk`:** `matrix.json` `P1.1.status == "oracle_known_quirk"` — `The grid is finite. One of 256 additional Lean level identities failed; findings/imax-max-reflexivity.lean is an oracle_known_quirk (Lean v4.30.0-rc2 upstream Sort (imax 1 (max u v)) = rfl elaborator quirk, distinct from Rust kernel soundness).`
 - **Post-`MW1` Canonical Records:** **`825`** registered results (`792` `recorded-checked`), **`272`** atlas dynamics, **`1,187`** crosswalk readings.
-- **Active `experiments/` subdirectories:** **`217`** (matching `experiments/README.md`, excluding `history/`).
-- **`TESTS.md` total rows:** **`170`** (`37` thesis-named, `34` ran).
+- **Active `experiments/` subdirectories:** **`221`** (matching `experiments/README.md`, excluding `history/`).
+- **`TESTS.md` total rows:** **`174`** (`37` thesis-named, `34` ran).
 
 ## Exact Actionable Fixes by File
 

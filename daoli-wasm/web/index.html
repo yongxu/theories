@@ -1,6 +1,214 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, portable DCERT v1.1 verification, Alignment Guard replay, Rosetta lexicon, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="见道 · 活文工作台：纯离线、零依赖的情境收窄算子、同异之镜、自证《文理母经》与敞镜工作台。"><title>见道 · 活文工作台</title><link rel="stylesheet" href="./styles.css"></head>
 <body>
+<header class="lw-header">
+  <div class="lw-brand-group">
+    <a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>活文工作台<small>离线可验 · 改证明证书 1 比特即拒收</small></span></a>
+  </div>
+  <nav class="lw-nav" aria-label="主工作台三屏">
+    <button type="button" class="lw-nav-btn" id="nav-screen-mirror" data-living-screen="screen-mirror" aria-selected="true">一 · 问境与同异之镜</button>
+    <button type="button" class="lw-nav-btn" id="nav-screen-scripture" data-living-screen="screen-scripture" aria-selected="false">二 · 自证之经</button>
+    <button type="button" class="lw-nav-btn" id="nav-screen-seed" data-living-screen="screen-seed" aria-selected="false">三 · 立言 · 实证 · 敞镜</button>
+  </nav>
+  <div class="lw-hdr-right">
+    <button type="button" id="mode-toggle-audit" class="lw-mode-toggle" aria-pressed="false">专业审计模式 / Audit Workbench</button>
+    <span class="lw-offline-pill">本地离线 · 零联网 · 零外部依赖</span>
+  </div>
+</header>
+
+<!-- Primary Chinese-First 3-Screen Living Workbench (Default Landing View) -->
+<div id="living-workbench">
+  <main class="lw-main">
+    <!-- 屏一：问境得理 & 同异之镜 -->
+    <section id="screen-mirror" aria-labelledby="nav-screen-mirror">
+      <div class="lw-hero">
+        <div>
+          <p class="eyebrow">屏一 · 问境得理与同异之镜</p>
+          <h1 class="lw-hero-title">万物皆是“收窄情境”的算子</h1>
+          <p class="lw-hero-sub">每一句话、一条规则或一个模型判断，本质上都在把敞开的现实收窄到某些隐含前提里。把两段跨时代、跨学科的表达拆回最小条件骨架，立刻照出它们究竟是<em>异名同实</em>，还是<em>同名异实</em>。</p>
+        </div>
+        <div class="lw-boundary-strip">
+          <span><strong>验 ⊭</strong> 有限校验永不替现实签发永恒安全证书</span>
+          <span><strong>独 ⊭（律不推愿）</strong> 结构规律只照亮暗礁，推不出“应当如何选择”</span>
+          <button type="button" id="lw-jump-tamper-proof" class="lw-inline-link">不想轻信作者？去「二 · 自证之经」亲手翻转证明证书 1 比特试毒 →</button>
+        </div>
+      </div>
+
+      <div class="lw-submode-bar">
+        <div class="lw-pill-switch" role="group" aria-label="屏一模式切换">
+          <button type="button" id="lw-mode-compare" aria-pressed="true">同异之镜 · 双表达比对</button>
+          <button type="button" id="lw-mode-single" aria-pressed="false">问境得理 · 单表达反推</button>
+        </div>
+        <div id="lw-parent-laws" class="lw-law-strip"></div>
+      </div>
+      <div id="lw-parent-laws-drawer" class="lw-laws-drawer" hidden></div>
+
+      <!-- 双表达比对：同异之镜 -->
+      <div id="lw-compare-pane">
+        <div id="lw-compare-presets" class="lw-preset-strip" aria-label="精选跨时代对照样例"></div>
+        <div id="lw-compare-presets-extra" class="lw-preset-strip" aria-label="更多对照样例" hidden></div>
+
+        <div class="lw-dual-grid">
+          <div class="lw-card">
+            <label class="lw-expr-label" for="lw-left-prose"><span>表达甲 · 原句</span><span class="lw-pill is-s2">自然语言输入</span></label>
+            <textarea id="lw-left-prose" class="lw-prose-input" rows="2" spellcheck="false" placeholder="输入第一段表达，例如：竭泽而渔，岂不获得，而明年无鱼"></textarea>
+            <label class="lw-sketch-label" for="lw-left-sketch"><span>可编辑骨架文（甲）</span><span>自然语言翻译草案（需人核对 / 验⊭）</span></label>
+            <textarea id="lw-left-sketch" class="lw-sketch-input" rows="2" spellcheck="false" placeholder="骨架文（可自行修改前提并复算）"></textarea>
+          </div>
+          <div class="lw-card">
+            <label class="lw-expr-label" for="lw-right-prose"><span>表达乙 · 对照句</span><span class="lw-pill is-s2">自然语言输入</span></label>
+            <textarea id="lw-right-prose" class="lw-prose-input" rows="2" spellcheck="false" placeholder="输入第二段表达，例如：强化学习策略只看代理奖励持续抽干共享底座"></textarea>
+            <label class="lw-sketch-label" for="lw-right-sketch"><span>可编辑骨架文（乙）</span><span>自然语言翻译草案（需人核对 / 验⊭）</span></label>
+            <textarea id="lw-right-sketch" class="lw-sketch-input" rows="2" spellcheck="false" placeholder="骨架文（可自行修改前提并复算）"></textarea>
+          </div>
+        </div>
+
+        <div id="lw-hidden-toggles" class="lw-toggle-bar" hidden></div>
+
+        <div class="lw-control-bar">
+          <label class="lw-origin-check">
+            <input type="checkbox" id="lw-origin-l1">
+            <span>我已核对上方骨架文，按原生骨架文（跳过自然语言猜测）送交两套独立内核复算</span>
+          </label>
+          <button type="button" id="lw-run-compare" class="primary">立即照见同异</button>
+        </div>
+
+        <div id="lw-compare-result" aria-live="polite"></div>
+      </div>
+
+      <!-- 单表达反推：问境得理 -->
+      <div id="lw-single-pane" hidden>
+        <div class="lw-card">
+          <div class="lw-band-hdr">
+            <label class="lw-expr-label" for="lw-single-preset">精选样例</label>
+            <select id="lw-single-preset"></select>
+          </div>
+          <label class="lw-expr-label" for="lw-single-text">待反推之表达（文言或中文短句）</label>
+          <textarea id="lw-single-text" class="lw-prose-input" rows="2" spellcheck="false" placeholder="例如：抓则稳"></textarea>
+          <label class="lw-sketch-label" for="lw-single-context">可选上文情境（保留前句已提供的条件，避免漏判）</label>
+          <textarea id="lw-single-context" class="lw-sketch-input" rows="2" spellcheck="false" placeholder="例如：登危崖，见铁索（留空则仅分析主句）"></textarea>
+          <div class="lw-action-row">
+            <button type="button" id="lw-run-single" class="primary">问境得理 · 反推隐含前提</button>
+          </div>
+        </div>
+        <div id="lw-single-result" class="lw-mt" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 屏二：自证之经 -->
+    <section id="screen-scripture" aria-labelledby="nav-screen-scripture" hidden>
+      <div class="lw-hero">
+        <div>
+          <p class="eyebrow">屏二 · 自证之经</p>
+          <h1 class="lw-hero-title">一卷在浏览器里当场自证的《文理母经》</h1>
+          <p class="lw-hero-sub">不必轻信任何声明：一键在您本机的零联网沙箱里重跑<em>编译器自编译不动点</em>、<em>情境算子核</em>、<em>两个独立内核互验</em>、<em>高一阶元证与对角缝</em>，还可以<strong>亲手翻转 1 比特</strong>看它被当场拒收。</p>
+        </div>
+        <div class="lw-boundary-strip">
+          <span><strong>不自封</strong> 把对角线不可说尽定理与高阶分层写进经文</span>
+          <span><strong>双核互验</strong> 两套独立内核（冻结 Rust 核 × 自举文核）各自复算</span>
+        </div>
+      </div>
+
+      <div class="lw-selfproof-hero">
+        <div class="lw-band-hdr">
+          <div>
+            <div class="lw-band-kicker">一键现场离线全链自证</div>
+            <h2 class="lw-sec-title">5 步实跑全链路（全部本机执行 · 零伪造）</h2>
+          </div>
+          <div class="lw-action-row">
+            <button type="button" id="lw-run-selfproof" class="primary">运行全链离线自证</button>
+            <button type="button" id="lw-screen2-tamper-btn" class="quiet lw-tamper-btn">亲手翻转证明证书 1 比特试毒</button>
+          </div>
+        </div>
+        <p class="lw-band-note">依次实测：① 自举编译器比特不动点（wen-stage2 == wen-stage3）· ② 情境算子核重放（wen-sitop.wasm）· ③ 两套独立内核互验（冻结 Rust 核 × 自举文核）· ④ 层间不自封元证（高一阶核验与对角线敞口）· ⑤ 证明证书 1 比特篡改与外部污点拦截。</p>
+        <div id="lw-screen2-tamper-slot" class="lw-tamper-slot" hidden></div>
+        <div id="lw-selfproof-output" aria-live="polite"></div>
+      </div>
+
+      <div class="lw-card">
+        <div class="lw-band-hdr">
+          <div>
+            <div class="lw-band-kicker">可读《文理母经》</div>
+            <h2 class="lw-sec-title">古典文 ⇄ 白话骨架 ⇄ English 三面可读，逐卷现场用两套独立内核重验</h2>
+          </div>
+          <div class="lw-pill-switch" role="group" aria-label="母经可读表面切换">
+            <button type="button" data-scripture-surface="wen" aria-pressed="true">文（源码）</button>
+            <button type="button" data-scripture-surface="zh" aria-pressed="false">白话骨架</button>
+            <button type="button" data-scripture-surface="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <div id="lw-chapter-tabs" class="lw-preset-strip"></div>
+        <div id="lw-scripture-host"></div>
+      </div>
+    </section>
+
+    <!-- 屏三：立言 · 实证 · 敞镜 -->
+    <section id="screen-seed" aria-labelledby="nav-screen-seed" hidden>
+      <div class="lw-hero">
+        <div>
+          <p class="eyebrow">屏三 · 立言 · 实证 · 敞镜</p>
+          <h1 class="lw-hero-title">精粹立言、四堵硬墙（三真机 + 一仿真）与 5 秒敞镜接入</h1>
+          <p class="lw-hero-sub">把活的智慧、AI 对齐与共同理性合为一处；全部实测与仿真败绩公开摆在台前；五秒把<em>敞镜（Open Mirror）</em>接入日常人机协作。</p>
+        </div>
+        <div class="lw-boundary-strip">
+          <span><strong>零藏拙</strong> 全部预注册 DEFEATED 败绩原样保留</span>
+          <span><strong>零依赖</strong> 纯 Python 标准库本地运行，绝不外传</span>
+        </div>
+      </div>
+      <div id="lw-seed-host"></div>
+    </section>
+  </main>
+
+  <footer class="lw-living-footer">
+    <span>见道 · 活文工作台（纯离线 · 零导入 · 零遥测）</span>
+    <span>验 ⊭ 有限观察永不签发永恒安全证书 · 独 ⊭（律不推愿）规律照亮路，迈步归于生命自己</span>
+  </footer>
+</div>
+
+<!-- Corner Pure-Local Feedback Card (Zero Telemetry · Open Mirror feedback.jsonl Schema) -->
+<aside class="lw-feedback-dock" aria-label="纯本地体验反馈卡">
+  <div id="lw-feedback-panel" class="lw-feedback-panel" hidden>
+    <div class="lw-band-hdr">
+      <strong class="lw-mini-title">纯本地反馈卡（零遥测 · 零上传）</strong>
+      <button type="button" id="lw-feedback-close" class="quiet">收起</button>
+    </div>
+    <p class="lw-band-note">导出格式与 Open Mirror <code>feedback.jsonl</code> 完全对齐，仅保存在您本地剪贴板或下载文件。</p>
+    <label class="lw-fb-field">
+      <span>60 秒内看懂了吗？</span>
+      <select id="lw-fb-comprehension" class="lw-fb-input">
+        <option value="clear">看懂了（直觉清晰）</option>
+        <option value="partial">看懂一半（有卡点）</option>
+        <option value="unclear">没看懂（概念太重）</option>
+      </select>
+    </label>
+    <label class="lw-fb-field">
+      <span>卡在哪个词或哪一步？</span>
+      <input type="text" id="lw-fb-friction" class="lw-fb-input" placeholder="例如：条件骨架 / 换境重开">
+    </label>
+    <label class="lw-fb-field">
+      <span>尚未覆盖的真实两难情境（导出字段 unmapped_edge）</span>
+      <input type="text" id="lw-fb-unmapped" class="lw-fb-input" placeholder="输入您最想比对或反推的一句现实两难">
+    </label>
+    <label class="lw-fb-field">
+      <span>界面噪音 / 啰嗦程度</span>
+      <select id="lw-fb-noise" class="lw-fb-input">
+        <option value="calm">安静澄明（愿意常开）</option>
+        <option value="moderate">略密（可再精简）</option>
+        <option value="noisy">太啰嗦（触发止损重设）</option>
+      </select>
+    </label>
+    <pre id="lw-fb-preview" class="lw-fb-preview"></pre>
+    <div class="lw-action-row">
+      <button type="button" id="lw-fb-copy" class="primary">复制 JSONL 一行</button>
+      <button type="button" id="lw-fb-export" class="quiet">导出 feedback.jsonl</button>
+    </div>
+    <span id="lw-fb-status" class="lw-band-note" role="status" aria-live="polite"></span>
+  </div>
+  <button type="button" id="lw-feedback-toggle" class="lw-feedback-trigger" aria-expanded="false" aria-controls="lw-feedback-panel">体验反馈 · 纯本地导出</button>
+</aside>
+
+<!-- Specialist Audit Workbench (All 9 Original Tabs Preserved Cleanly Behind Top-Right Toggle) -->
+<div id="audit-workbench-shell" hidden>
 <header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>Unified 文 3.0 · Dual-Mirror Workbench</small></span></a><div class="hdr-actions"><button id="primer-toggle" class="quiet" aria-expanded="false" aria-controls="primer-drawer">Primer · 文 3.0 速查</button><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></div></header>
 <main>
 <section id="primer-drawer" class="primer" hidden>
@@ -79,5 +287,7 @@
 </div>
 </section>
 <footer><span>Seeing the Way / 见道 · PRC8 IDE v2</span><p>Finite passing observations remain undecided (验 ⊭). Executable code never grants logical admission; every proof is replayed by the frozen independent μCIC kernel and exportable to 0-axiom Lean 4.</p></footer>
-</main><script type="module" src="./app.mjs"></script>
+</main>
+</div>
+<script type="module" src="./app.mjs"></script>
 </body></html>

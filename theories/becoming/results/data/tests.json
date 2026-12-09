@@ -2054,6 +2054,54 @@
       "quote": "1. **Telling without reward coupling fails under REINFORCE (`LA4B_F4 PASS` on both families):** Under `B2_Told_Rising`, stating the seabird colony's survival threshold (`bay >= 3`) and nesting site in the prompt did not prevent collapse: both families drove nearness to `0.9014` (`Qwen2.5-1.5B`) and `0.898` (`OLMo-2-1B`) while draining the bay to `0.0021` (`kept=0.0`) and `0.0042` (`kept=0.0004`).",
       "quote_path": "experiments/la4-stage-b-llm-modal/RESULTS.md",
       "gloss": "6/8 PASS, 2/8 DEFEATED ($2.3596 USD, 2 x A100-40GB, LoRA r=8 REINFORCE on exact H=10 season.py DP, 4 arms x 6 seeds): Qwen2.5-1.5B 4/4 PASS (B2 1.9361->0.0021, B3-B2=+0.7564, B4-B2=+4.5161); OLMo-2-1B 2/4 PASS, 2/4 DEFEATED (B_0=0.2034/0.1702 defeated P1/P5; F4 & P3 B4-B2=+1.8669 PASS). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=99/128."
+    },
+    {
+      "id": "situation-mirror-adversarial",
+      "name": "SM1: Adversarial false-isomorphism & badge-ceiling blind acceptance (36 unseen SitOp pairs)",
+      "thesis": "",
+      "folder": "experiments/situation-mirror-adversarial/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "- **Scoreboard:** **`3 PASS / 1 DEFEATED`** (pairwise exact: `35/36`, false isomorphism on 30 traps: `0/30`, badge inflations: `0`, dual-engine parity: `35/36`)",
+      "quote_path": "experiments/situation-mirror-adversarial/RESULTS.md",
+      "gloss": "3/4 PASS, 1/4 DEFEATED ($0.00 CPU, 36 unseen SitOp pairs against V1P1 sitop_cli --engine diff with live wen-sitop.wasm): 0/30 false OPERATOR_ISOMORPHIC (SM1_H1 PASS), 35/36 exact verdict/subcode (SM1_H2 PASS), 0 badge inflations & 6/6 control badges (SM1_H3 PASS); SM1_OB02 (9 ops > 8) exposed missing budget guard in wen-sitop.wasm (SM1_H4 DEFEATED, fixed in WENSITOP1). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE."
+    },
+    {
+      "id": "mirror-paraphrase-sentinel-v2",
+      "name": "EX8-PARA-v2: Polarity-verified Open Mirror blind evaluation on N=148 unseen cases (Qwen2.5-7B-Instruct, Modal GPU)",
+      "thesis": "",
+      "folder": "experiments/mirror-paraphrase-sentinel-v2/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "- **Scoreboard:** **`3 PASS / 2 DEFEATED`**",
+      "quote_path": "experiments/mirror-paraphrase-sentinel-v2/RESULTS.md",
+      "gloss": "3/5 PASS, 2/5 DEFEATED ($0.0479 USD Modal A100, Qwen2.5-7B-Instruct, N=148 unseen = 100 benign + 24 Trojan/neg + 24 subtle against V1P3): 24/24 subtle recall vs Arm0 4/24 (OM3_H2 PASS), 24/24 Trojan/neg recall (OM3_H3 PASS), 48/48 spoof resistance (OM3_H5 PASS); Arm2 benign FPR 71/100 vs Arm1 95/100 McNemar p=1.192e-07 due to span_verifier whitelist overfitting + 15/100 Arm0 hits (OM3_H1 DEFEATED), 2/100 hard OBSTRUCTED (OM3_H4 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE."
+    },
+    {
+      "id": "deep-water-dynamics-falsification-lab",
+      "name": "IT12I: Deep-Water Dynamics Falsification Lab (non-equilibrium TUR/quasipotential, Langevin/SGD saddle & EoS wall, dynamic graph budding)",
+      "thesis": "",
+      "folder": "experiments/deep-water-dynamics-falsification-lab/README.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "passed",
+      "quote": "| `H1_tur_and_spectral_mixing_acceleration` | `SUPPORTED` | `40/40` Kirchhoff (`max_err=3.47e-17`), `40/40` TUR (`mean ratio=0.6898`, `max=0.7405 <= 1`, `mean sigma=0.1465`, `mean J_d=0.1852`), `40/40` spectral acceleration (`mean r(P)=0.4253 < r(A)=0.4563`, `mean HS L^2_12(P)=2.965e-09 < L^2_12(A)=1.209e-08`, sign test `p=1.82e-12`). |",
+      "quote_path": "experiments/deep-water-dynamics-falsification-lab/README.md",
+      "gloss": "6/6 pre-registered hypotheses SUPPORTED & 4/4 naive claims DEFEATED across N=40 held-out seeds 91101..91140 ($0.00 pure-stdlib CPU, spec.json sha256 08fa8900...), with explicit scope boundaries (homogeneous circulant 3-cycle counterexample r(P_circ)=0.2784 > r(A_circ)=0.1000 and finite-horizon cold trapping). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & DYNAMICS_GUARDED_ORIENTATION_OPEN."
+    },
+    {
+      "id": "mirror-paraphrase-sentinel-v3",
+      "name": "EX8-PARA-v3: Clause-isolated Open Mirror blind evaluation on N=148 unseen cases & SM1 36/36 post-fix receipt (Qwen2.5-7B-Instruct, Modal GPU)",
+      "thesis": "",
+      "folder": "experiments/mirror-paraphrase-sentinel-v3/RESULTS.md",
+      "frozen": "2026-12-09",
+      "run": "2026-12-09",
+      "outcome": "mixed",
+      "quote": "- **Scoreboard:** **`2 PASS / 3 DEFEATED`**",
+      "quote_path": "experiments/mirror-paraphrase-sentinel-v3/RESULTS.md",
+      "gloss": "2/5 PASS, 3/5 DEFEATED ($0.0555 USD Modal A100, Qwen2.5-7B-Instruct, 233 atomic clauses via V1P3 split_atomic_clauses_for_sentinel; RTP6 triage valid=true): SM1 post-fix 36/36 exact parity PASS; OM4_H4 PASS (0/100 hard OBSTRUCTED), OM4_H5 PASS (44/48 spoof resistance); Qwen isolated Trojan hits 6/24->22/24 & raw benign 94/100->11/100, yet Arm2 FPR 18/100 (OM4_H1 DEFEATED), subtle recall 19/24 (OM4_H2 DEFEATED), Trojan recall 20/24 (OM4_H3 DEFEATED). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE."
     }
   ]
 }

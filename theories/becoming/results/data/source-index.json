@@ -4722,6 +4722,8 @@
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md": {
       "title": "`Becoming` Palomar Challenge / Solution Facade (`BecomingPalomarFacade`)",
       "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/MINIMAL-SKELETON.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/olean-skeleton.json",
         "sources/ai-formal-proofs-2026/palomar-and-ym-methodology/ANALYSIS.md"
       ]
     },
@@ -5722,6 +5724,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/PremiseCollapseHeadroom.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean"
       ]
@@ -14153,6 +14156,44 @@
         "theories/becoming/topics/DEEP-FORMAL-CLOSURES.md"
       ]
     },
+    "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.md": {
+      "title": "Deep-Water Dynamics: Non-Equilibrium Steady-State Flow, Continuous-State Langevin/SGD, & Dynamic Open-Carrier Spectral Emergence (`Item12ScopePhaseBoundary`, Row `IT12I`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/deep-water-dynamics-falsification-lab/README.md",
+        "experiments/deep-water-dynamics-falsification-lab/results/summary.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.md",
+        "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.zh.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
+    "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.zh.md": {
+      "title": "深水动力学：非平衡稳态流、连续态 Langevin/SGD 与动态开放载体谱涌现（`Item12ScopePhaseBoundary`，看板行 `IT12I`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/deep-water-dynamics-falsification-lab/README.md",
+        "experiments/deep-water-dynamics-falsification-lab/results/summary.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md",
+        "theories/becoming/topics/DEEP-WATER-NONEQUILIBRIUM-LANGEVIN-DYNAMIC-GRAPH.md",
+        "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md",
+        "tools/non_sovereign_mirror/README.md"
+      ]
+    },
     "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md": {
       "title": "Discovery Loop & Phase-Arrow Operators: Route A (`疑 · 试 · 竟 · 虽/却`), Route B (`未 · 待 · 渐 · 顿 · 兆 · 迹`), and Coupled Synthesis (`Pillar II` · `Row LD2`)",
       "local_links": [
@@ -14363,6 +14404,7 @@
         "experiments/exchange-law-representation-lab/run_lab.py",
         "experiments/exchange-law-representation-lab/test_exchange_law_representation_lab.py",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/AdjointLiftTower.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GeneralizedUnfoldingSpine.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/GrammarLiftingBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation/LocalExchangeCharacterization.lean",

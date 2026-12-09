@@ -74,10 +74,13 @@
         令 hasDrain = opsHaveB0Op(os, "DRAIN");
         令 dis1 = 若(and(hasObs, hasSub),
           ConsDis(DisAt("substrate_carrier", "底座已在情境内显式绑定", "NoErasure"), NilDis), NilDis);
+        令 rawOver = or(lt(6, lenCarriers(cs)), lt(8, lenOps(os)));
         令 ds1 = 若(and(hasDrain, eq(hasSup, 0)),
           ConsDebt(DebtAt("?missing_replenish", "MISSING_PREMISE", "补>=耗", mk, ml, NilStr, 1, 0, JNull, "missing_supply_or_boundary"), ds), ds);
-        令 ds2 = 若(lt(0, reopened),
+        令 ds2a = 若(lt(0, reopened),
           ConsDebt(DebtAt(bytes.concat("?horizon_shift:", rScope), "MISSING_PREMISE", "LueV(境)", "yan", 0, NilStr, 1, 0, JNull, "guard_invalidated_on_shift"), ds1), ds1);
+        令 ds2 = 若(rawOver,
+          ConsDebt(DebtAt("?budget_exceeded", "BUDGET_EXCEEDED", "carriers<=6,ops<=8", mk, ml, NilStr, 1, 0, JNull, "exceeded_6x8_budget"), ds2a), ds2a);
         令 baseS = 若(or(bytes.eq(mk, "yuan"), bytes.eq(mk, "S3")), "S3",
           若(or(bytes.eq(mk, "du"), bytes.eq(mk, "U")), "U",
           若(or(bytes.eq(mk, "yan"), or(bytes.eq(mk, "S2"), hs2)), "S2", "S1")));
@@ -88,7 +91,7 @@
         令 newMl = 若(bytes.eq(newMk, "li"), ml, 0);
         令 newMs = modeStratumOf(newMk, newMl);
         令 newHs2 = or(hs2, or(bytes.eq(newMk, "yan"), lt(0, lenGuards(gs1))));
-        令 hasDebts = or(lt(0, lenDebts(ds2)), or(lt(0, lenStrList(unm)), lt(0, lenStrList(forks))));
+        令 hasDebts = or(rawOver, or(lt(0, lenDebts(ds2)), or(lt(0, lenStrList(unm)), lt(0, lenStrList(forks)))));
         令 hasRet = lt(0, lenRetired(rs1));
         令 newFk = 若(bytes.eq(fk, "FalseV"), "FalseV",
           若(bytes.eq(fk, "EmptyV"), "EmptyV",

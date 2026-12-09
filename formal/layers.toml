@@ -1,0 +1,38 @@
+[meta]
+height = 4
+phase = 1
+one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
+
+[[ranks]]
+rank = 0
+name = "Core"
+prefixes = ["Dao.Core"]
+init_only = true
+zero_axioms = true
+allow_lean_import_in = ["Dao.Core.Meta"]
+
+[[ranks]]
+rank = 1
+name = "Analysis"
+prefixes = ["Dao.Analysis"]
+init_only = false
+zero_axioms = false
+
+[[ranks]]
+rank = 2
+name = "Domains"
+prefixes = ["Dao.Learning", "Dao.Computation", "Dao.Physics"]
+init_only = false
+zero_axioms = false
+forbid_cross_import_unless_bridge = true
+
+[[ranks]]
+rank = 3
+name = "Systemic"
+prefixes = ["Dao.Alignment", "Dao.Cognition", "Dao.Society"]
+init_only = false
+zero_axioms = false
+bridge_import_rule = "Rank 3 may import Rank <= 2 and Rank 2 *.Mechanistic / *.Substrate bridges 1-way; Rank <= 2 may NEVER import Rank 3."
+
+[test]
+prefixes = ["Dao.Test"]

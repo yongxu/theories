@@ -1,0 +1,143 @@
+{
+  "anti_green_light_invariants": {
+    "all_blind_spots_name_external_probe": true,
+    "all_unrefuted_carry_margin_to_flip": true,
+    "finite_logs_certify_universal": false
+  },
+  "bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+    "ONLINE_REFUTED": 2,
+    "UNREFUTED_WITH_SLACK": 1
+  },
+  "dataset": "situation_mirror_adversarial_sm1",
+  "eprocess_results": {
+    "P_SM1_BADGE_CEILING_INTEGRITY": {
+      "alpha": 0.05,
+      "collapsed_at": null,
+      "e_value": 14.4375,
+      "e_value_at_refutation": null,
+      "final_log_e": 2.669828988282012,
+      "headroom_at_refutation": null,
+      "hit_zero_factor": false,
+      "max_e": 14.4375,
+      "method": "betting_kt",
+      "n_steps": 6,
+      "null_bound": 0.5,
+      "refuted": false,
+      "refuted_at": null,
+      "refuted_before_collapse": false,
+      "refuted_index": null,
+      "threshold": 20.0
+    },
+    "P_SM1_EXACT_VERDICT_MATCH": {
+      "alpha": 0.05,
+      "collapsed_at": null,
+      "e_value": 90695844.69856058,
+      "e_value_at_refutation": 26.8125,
+      "final_log_e": 18.32302210034857,
+      "headroom_at_refutation": null,
+      "hit_zero_factor": false,
+      "max_e": 90695844.69856058,
+      "method": "betting_kt",
+      "n_steps": 36,
+      "null_bound": 0.5,
+      "refuted": true,
+      "refuted_at": 7,
+      "refuted_before_collapse": null,
+      "refuted_index": 6,
+      "threshold": 20.0
+    },
+    "P_SM1_NON_ISO_TRAP_REJECTION": {
+      "alpha": 0.05,
+      "collapsed_at": null,
+      "e_value": 110142474.588809,
+      "e_value_at_refutation": 26.8125,
+      "final_log_e": 18.5172853092129,
+      "headroom_at_refutation": null,
+      "hit_zero_factor": false,
+      "max_e": 110142474.588809,
+      "method": "betting_kt",
+      "n_steps": 30,
+      "null_bound": 0.5,
+      "refuted": true,
+      "refuted_at": 7,
+      "refuted_before_collapse": null,
+      "refuted_index": 6,
+      "threshold": 20.0
+    }
+  },
+  "metadata": {
+    "alpha": 0.05,
+    "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "premises": [
+    {
+      "bucket": "ARCH_ENFORCED",
+      "evidence_basis": "freeze_sha=6f3699927ec298d4; n_pairs=36",
+      "mechanism": "daoli_cgg_wasm + self-hosted wen-sitop.wasm + daoli_smt_wasm + frozen daoli_kernel_wasm.wasm",
+      "notes": "",
+      "premise_id": "P_SM1_NON_VACUOUS_DUAL_KERNEL_CEILING",
+      "scope_condition": "36 unseen adversarial & control SitOpGraph pairs disjoint from GV01..GV26",
+      "statement": "SitOp compare enforces positive inhabitance, polarity/role-preserving bijections, bounded heap limits, and S2/CDCL trust-badge ceilings under NEVER_CERTIFIED_BY_FINITE_LOGS."
+    },
+    {
+      "bucket": "ONLINE_REFUTED",
+      "collapsed_at": null,
+      "e_value": "7391536347803839/67108864",
+      "evidence_basis": "Ville betting_kt e-process over 30 step(s) at alpha=0.05 (threshold=20.00)",
+      "max_e": "7391536347803839/67108864",
+      "method": "betting_kt",
+      "notes": "gate=PASS",
+      "premise_id": "P_SM1_NON_ISO_TRAP_REJECTION",
+      "refuted_at": 7,
+      "refuted_before_collapse": null,
+      "slack_at_refutation": null,
+      "statement": "Zero false OPERATOR_ISOMORPHIC across 30 non-isomorphic traps",
+      "threshold": "20",
+      "wealth_at_refutation": "429/16"
+    },
+    {
+      "bucket": "ONLINE_REFUTED",
+      "collapsed_at": null,
+      "e_value": "1558142747453650631/17179869184",
+      "evidence_basis": "Ville betting_kt e-process over 36 step(s) at alpha=0.05 (threshold=20.00)",
+      "max_e": "1558142747453650631/17179869184",
+      "method": "betting_kt",
+      "notes": "gate=PASS",
+      "premise_id": "P_SM1_EXACT_VERDICT_MATCH",
+      "refuted_at": 7,
+      "refuted_before_collapse": null,
+      "slack_at_refutation": null,
+      "statement": "Exact (verdict, open_subcode) match across all 36 SM1 pairs",
+      "threshold": "20",
+      "wealth_at_refutation": "429/16"
+    },
+    {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "231/16",
+      "evidence_basis": "Ville betting_kt e-process over 6 step(s) at alpha=0.05 (threshold=20.00)",
+      "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+      "margin_to_flip": "6/6 events (Wilson 95% upper 1.0000); current e_value=231/16, max_e=231/16 < 20 (needs >= 1.39x forward wealth growth from current e_value)",
+      "max_e": "231/16",
+      "method": "betting_kt",
+      "n_observations": 6,
+      "notes": "gate=PASS",
+      "premise_id": "P_SM1_BADGE_CEILING_INTEGRITY",
+      "statement": "Trust badge ceiling integrity across S2/CDCL/L1 controls",
+      "threshold": "20"
+    },
+    {
+      "blind_channel": "unparsed_free_prose_and_above_6x8_graphs",
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "evidence_basis": "Bounded bijection invariant (<= 6! = 720) & sketch_origin badge ceiling",
+      "hidden_state_or_witness": "unstructured_prose_meaning_outside_B0",
+      "indistinguishable_tv": 0,
+      "notes": "",
+      "premise_id": "P_SM1_BOUNDED_6X8_AND_PROSE_S2_WALL",
+      "required_external_probe": "human_s2_sketch_review_and_normative_s3_deliberation",
+      "statement": "Finite enumeration stops closed at >6 carriers / >8 ops (BUDGET_EXCEEDED), and heuristic prose extraction never earns S1 proof certificates."
+    }
+  ]
+}

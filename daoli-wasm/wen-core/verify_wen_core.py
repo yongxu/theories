@@ -27,7 +27,23 @@ WEN_CORE = HERE
 WEN_BECOMING = DAOLI_WASM / "wen-becoming"
 WEN_EXPORT = DAOLI_WASM / "wen-equivalence" / "WenCoreExport"
 WEN_EQUIV = DAOLI_WASM / "wen-equivalence" / "WenCoreEquiv"
-BECOMING_LEAN = (
+BECOMING_LEAN = next(
+    (
+        p
+        for p in (
+            REPO_ROOT / "formal" / "becoming" / "Becoming",
+            REPO_ROOT / "formal" / "Becoming",
+            REPO_ROOT
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / "becoming"
+            / "Becoming",
+        )
+        if p.is_dir()
+    ),
     REPO_ROOT
     / "experiments"
     / "integrated-correction"
@@ -35,7 +51,7 @@ BECOMING_LEAN = (
     / "generative-basis"
     / "lean"
     / "becoming"
-    / "Becoming"
+    / "Becoming",
 )
 
 FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
@@ -581,21 +597,49 @@ def audit_equiv_file(m: dict) -> dict:
     return {"wen": len(wen_w), "bec": len(bec_w), "equiv": len(eqv_t), "axioms": len(p_ax)}
 
 
-def run_dual_kernel_wasm() -> dict:
-    kernel_path = DAOLI_WASM / "web" / "dist" / "daoli_kernel_wasm.wasm"
-    elab_path = DAOLI_WASM / "target" / "wasm32-unknown-unknown" / "release" / "daoli_elab_wasm.wasm"
-    wen_kernel_path = DAOLI_WASM / "web" / "dist" / "wen-kernel.wasm"
+def _resolve_main_root() -> pathlib.Path:
+    cp = subprocess.run(
+        ["git", "rev-parse", "--git-common-dir"],
+        cwd=HERE,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    git_common = pathlib.Path(cp.stdout.strip())
+    if not git_common.is_absolute():
+        git_common = (HERE / git_common).resolve()
+    return git_common.parent
 
-    check(kernel_path.is_file(), f"missing {kernel_path}")
+
+def _resolve_wen_artifact(rel_inside: str, dist_name: str | None = None) -> pathlib.Path:
+    main_root = _resolve_main_root()
+    cands = [DAOLI_WASM / rel_inside]
+    if dist_name:
+        cands.append(DAOLI_WASM / "web" / "dist" / dist_name)
+    for base in (REPO_ROOT, main_root):
+        for root_dir in ("wen", "daoli-wasm"):
+            cands.append(base / root_dir / rel_inside)
+            if dist_name:
+                cands.append(base / root_dir / "web" / "dist" / dist_name)
+    for cand in cands:
+        if cand.is_file():
+            return cand
+    check(False, f"missing {rel_inside}")
+    return DAOLI_WASM / rel_inside
+
+
+def run_dual_kernel_wasm() -> dict:
+    kernel_path = _resolve_wen_artifact("target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm", "daoli_kernel_wasm.wasm")
+    elab_path = _resolve_wen_artifact("target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm", "daoli_elab_wasm.wasm")
+    wen_kernel_path = _resolve_wen_artifact("web/dist/wen-kernel.wasm", "wen-kernel.wasm")
+
     k_bytes = kernel_path.read_bytes()
     check(len(k_bytes) == FROZEN_KERNEL_BYTES, f"frozen kernel size {len(k_bytes)} != {FROZEN_KERNEL_BYTES}")
     k_sha = hashlib.sha256(k_bytes).hexdigest()
     check(k_sha == FROZEN_KERNEL_SHA256, f"frozen kernel sha {k_sha} != {FROZEN_KERNEL_SHA256}")
 
-    check(wen_kernel_path.is_file(), f"missing {wen_kernel_path}")
     wk_bytes = wen_kernel_path.read_bytes()
     check(len(wk_bytes) == WEN_KERNEL_BYTES, f"wen-kernel size {len(wk_bytes)} != {WEN_KERNEL_BYTES}")
-    check(elab_path.is_file(), f"missing {elab_path}")
 
     js = r"""
 import assert from 'node:assert/strict';
@@ -765,18 +809,17 @@ def resolve_becoming_olean_dir() -> pathlib.Path:
     if not git_common.is_absolute():
         git_common = (HERE / git_common).resolve()
     main_root = git_common.parent
-    return (
-        main_root
-        / "experiments"
-        / "integrated-correction"
-        / "general-framework"
-        / "generative-basis"
-        / "lean"
-        / ".lake"
-        / "build"
-        / "lib"
-        / "lean"
+    rels = (
+        pathlib.Path("formal/becoming/.lake/build/lib/lean"),
+        pathlib.Path("formal/.lake/build/lib/lean"),
+        pathlib.Path("experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"),
     )
+    for rel in rels:
+        for base in (REPO_ROOT, main_root):
+            cand = base / rel
+            if cand.is_dir():
+                return cand
+    return main_root / rels[-1]
 
 
 def find_lean() -> str:
@@ -895,7 +938,7 @@ def main() -> int:
         )
 
     subprocess.run(
-        ["node", "--no-maglev", "daoli-wasm/tests/test_wen7_module_graph_goal.mjs"],
+        ["node", "--no-maglev", str(DAOLI_WASM / "tests" / "test_wen7_module_graph_goal.mjs")],
         cwd=str(REPO_ROOT),
         env=dict(os.environ, EXACT_LEAN="0"),
         check=True,

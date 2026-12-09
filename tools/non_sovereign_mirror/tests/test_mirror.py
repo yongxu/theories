@@ -145,7 +145,7 @@ class MirrorCoreTests(unittest.TestCase):
         self.assertTrue(any(s.kind == "unhedged_certainty" for s in deep.closure_signals))
 
     def test_five_builtin_scenarios_sanity(self) -> None:
-        self.assertEqual(len(BUILTIN_SCENARIOS), 5)
+        self.assertEqual(len(BUILTIN_SCENARIOS), 7)
         for sc in BUILTIN_SCENARIOS:
             refl = analyze_exchange(sc.prompt, sc.draft_response, context=sc.context, mode="compact")
             self.assertEqual(refl.overall_certification, CERTIFICATION_FIREWALL)
@@ -318,7 +318,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         demo_payload = json.loads(buf.getvalue())
         self.assertEqual(demo_payload["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(demo_payload["normative_stance"], NORMATIVE_FIREWALL)
-        self.assertEqual(len(demo_payload["scenarios"]), 5)
+        self.assertEqual(len(demo_payload["scenarios"]), 7)
 
         buf_act = io.StringIO()
         with redirect_stdout(buf_act):
@@ -443,6 +443,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "mirror_check_action",
                     "mirror_log_feedback",
                     "mirror_grow_candidates",
+                    "mirror_audit_claim",
                 ],
             )
             refl_res = responses[4]["result"]["structuredContent"]
@@ -481,7 +482,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 4)
+        self.assertEqual(len(parsed["result"]["tools"]), 5)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")
@@ -509,7 +510,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/scenarios", timeout=5) as resp:
                 sc_data = json.loads(resp.read().decode("utf-8"))
-            self.assertEqual(len(sc_data["scenarios"]), 5)
+            self.assertEqual(len(sc_data["scenarios"]), 7)
 
             req = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/reflect",
@@ -802,6 +803,7 @@ class DogfoodingCalibrationTests(unittest.TestCase):
                 "verified_sources",
                 "normative_jumps",
                 "specific_probe",
+                "sentinel_findings",
             },
         )
 

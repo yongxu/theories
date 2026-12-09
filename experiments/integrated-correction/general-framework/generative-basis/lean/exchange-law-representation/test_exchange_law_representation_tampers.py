@@ -38,6 +38,9 @@ class TestExchangeLawRepresentationTampers(unittest.TestCase):
         self.m6_src = (
             HERE / "ExchangeLawRepresentation" / "CausalConeSelectionBarrier.lean"
         ).read_text(encoding="utf-8")
+        self.m7_src = (
+            HERE / "ExchangeLawRepresentation" / "AdjointLiftTower.lean"
+        ).read_text(encoding="utf-8")
         self.root_src = (HERE / "ExchangeLawRepresentation.lean").read_text(encoding="utf-8")
 
     def test_01_rejects_sorry_and_admit(self) -> None:
@@ -167,8 +170,154 @@ class TestExchangeLawRepresentationTampers(unittest.TestCase):
             self.assertEqual(res.returncode, 0)
             self.assertIn("propext", res.stdout)
 
+    def test_08_adjoint_lift_rejects_duplicate_core_decls_and_bad_imports(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for idx, snippet in enumerate([
+                "\ndef FiberSplit : Prop := True\n",
+                "\ndef ParamIndep : Prop := True\n",
+                "\ndef FinitePrefixGuard : Prop := True\n",
+            ]):
+                p = Path(td) / f"TamperDup_{idx}.lean"
+                p.write_text(self.m7_src + snippet, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, r"Duplicate forbidden declaration"):
+                    checker.scan_source(p, "ExchangeLawRepresentation.AdjointLiftTower")
 
-    def test_08_new_modules_tampers_ordered_scale_and_causal_cone(self) -> None:
+            p_imp = Path(td) / "TamperLiftImport.lean"
+            p_imp.write_text("import Mathlib.Logic.Basic\n" + self.m7_src, encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'Mathlib\.Logic\.Basic'"):
+                checker.scan_source(p_imp, "ExchangeLawRepresentation.AdjointLiftTower")
+
+    def test_09_adjoint_lift_hypothesis_sharpness_lean_rejects_dropped_premises(self) -> None:
+        if os.environ.get("EXACT_LEAN") == "0":
+            return
+        stdlib_dir = checker._lean_stdlib_dir()
+        extra_search = checker._lake_lib_search_dirs()
+        direct_l1_roots = sorted({
+            imp
+            for imps in checker.ALLOWED_IMPORTS.values()
+            for imp in imps
+            if not imp.startswith(checker.PACKAGE)
+        })
+        l1_deps = checker._topological_l1_deps(direct_l1_roots)
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            tmp_dir = Path(td)
+            lean_paths = [tmp_dir] + extra_search
+            for dep_mod, dep_src in l1_deps:
+                rel_olean = dep_mod.replace(".", "/") + ".olean"
+                if any((lib_dir / rel_olean).is_file() for lib_dir in extra_search):
+                    continue
+                out_olean = tmp_dir / rel_olean
+                out_olean.parent.mkdir(parents=True, exist_ok=True)
+                comp = checker.run_lean_direct(["-o", str(out_olean), str(dep_src)], lean_paths, stdlib_dir)
+                self.assertEqual(comp.returncode, 0)
+
+            for mod_name, rel_src in checker.MODULES:
+                if mod_name == "ExchangeLawRepresentation":
+                    continue
+                out_olean = tmp_dir / (mod_name.replace(".", "/") + ".olean")
+                out_olean.parent.mkdir(parents=True, exist_ok=True)
+                comp_mod = checker.run_lean_direct(
+                    ["-o", str(out_olean), str(HERE / rel_src)],
+                    lean_paths,
+                    stdlib_dir,
+                )
+                self.assertEqual(comp_mod.returncode, 0, comp_mod.stdout + comp_mod.stderr)
+
+            # Semantic countermodel verifying `hEdgeBisim` is strictly necessary in
+            # `adjoint_lift_restores_exact_viability_cert`: two states with identical
+            # `liftedObs` both satisfy `backProjectedGuard`, yet non-bisimilar edges split `UnfoldingViable`.
+            bisim_countermodel = tmp_dir / "BisimNecessaryWitness.lean"
+            bisim_countermodel.write_text(
+                "import ExchangeLawRepresentation.AdjointLiftTower\n"
+                "open ExchangeLawRepresentation.AdjointLiftTower\n"
+                "open ExchangeLawRepresentation.GeneralizedUnfoldingSpine\n"
+                "open Becoming.Kernel.Modal\n"
+                "def nonBisimU : RelationalUnfolding where\n"
+                "  Carrier := Fin 3\n"
+                "  edge a b := (a.val = 0 ∧ b.val = 0) ∨ (a.val = 1 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 2)\n"
+                "  Summary := Bool\n"
+                "  obs a := a.val < 2\n"
+                "def nonBisimLift : AdjointLift (Fin 3) Bool nonBisimU.obs where\n"
+                "  AuxCarrier := Bool\n"
+                "  AuxSummary := Bool\n"
+                "  lift a := a.val < 2\n"
+                "  auxObs b := b\n"
+                "theorem bisim_hypothesis_strictly_necessary :\n"
+                "    FiberSplit nonBisimLift.liftedObs\n"
+                "      (UnfoldingViable nonBisimU (nonBisimLift.backProjectedGuard (fun b => b = true) (fun b => b = true))) := by\n"
+                "  refine ⟨⟨0, by decide⟩, ⟨1, by decide⟩, rfl, ?_, ?_⟩\n"
+                "  · refine (unfolding_gfp_viability_iff_closed_invariant nonBisimU _ _).mpr ?_\n"
+                "    refine ⟨fun x => x.val = 0, rfl, ?_, ?_⟩\n"
+                "    · intro x hx; dsimp [AdjointLift.backProjectedGuard, nonBisimLift, nonBisimU]; rw [hx]; exact ⟨rfl, rfl⟩\n"
+                "    · intro x y hEdge hx\n"
+                "      rcases hEdge with ⟨_, hY⟩ | ⟨hX, _⟩ | ⟨hX, _⟩\n"
+                "      · exact hY\n"
+                "      · exact absurd (hx.symm.trans hX) (by decide)\n"
+                "      · exact absurd (hx.symm.trans hX) (by decide)\n"
+                "  · intro hViab\n"
+                "    obtain ⟨K, hK1, hWithin, hStep⟩ := (unfolding_gfp_viability_iff_closed_invariant nonBisimU _ _).mp hViab\n"
+                "    have hK2 : K ⟨2, by decide⟩ := hStep ⟨1, by decide⟩ ⟨2, by decide⟩ (Or.inr (Or.inl ⟨rfl, rfl⟩)) hK1\n"
+                "    have hG2 := hWithin ⟨2, by decide⟩ hK2\n"
+                "    exact Bool.noConfusion hG2.1\n",
+                encoding="utf-8",
+            )
+            res_cm = checker.run_lean_direct([str(bisim_countermodel)], lean_paths, stdlib_dir)
+            self.assertEqual(res_cm.returncode, 0, res_cm.stdout + res_cm.stderr)
+
+            sharpness_probes = [
+                (
+                    "DropSeparatesSplit.lean",
+                    "import ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "open ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "theorem drop_sep (X Q : Type) (obs : X → Q) (A : AdjointLift X Q obs) "
+                    "(P : X → Prop) [∀ x, Decidable (P x)] (hSplit : Becoming.Kernel.Modal.FiberSplit obs P) : "
+                    "AdjointLiftBreakWitness A P := "
+                    "adjoint_lift_breaks_base_fiberSplit A P hSplit (by decide)\n",
+                ),
+                (
+                    "DropEdgeBisim.lean",
+                    "import ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "open ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "open ExchangeLawRepresentation.GeneralizedUnfoldingSpine\n"
+                    "theorem drop_bisim (U : RelationalUnfolding.{0, 0}) "
+                    "(A : AdjointLift U.Carrier U.Summary U.obs) "
+                    "(bg : U.Summary → Prop) (ag : A.AuxSummary → Prop) "
+                    "(hSplit : Becoming.Kernel.Modal.FiberSplit U.obs (UnfoldingViable U (A.backProjectedGuard bg ag))) : "
+                    "ExactViabilityCertWitness U A (A.backProjectedGuard bg ag) := "
+                    "adjoint_lift_restores_exact_viability_cert U A bg ag hSplit (fun _ _ _ _ _ => by exact False.elim ?_)\n",
+                ),
+                (
+                    "DropUncoupled.lean",
+                    "import ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "open ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "theorem drop_uncoupled (X Q : Type) (obs : X → Q) (A : AdjointLift X Q obs) "
+                    "(P : X → Prop) (hSplit : Becoming.Kernel.Modal.FiberSplit obs P) : "
+                    "Becoming.Kernel.Modal.FiberSplit A.liftedObs P := "
+                    "(uncoupled_lift_preserves_fiberSplit_wall A P hSplit (fun _ _ _ => rfl)).1\n",
+                ),
+                (
+                    "DropPrefixClosed.lean",
+                    "import ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "open ExchangeLawRepresentation.AdjointLiftTower\n"
+                    "theorem drop_prefix_closed (T : Nat) : "
+                    "¬ ((∀ tr, LiftStreamConsistent tr → LiftStreamConsistent tr) ∧ "
+                    "(∀ tr, LiftStreamConsistent tr → LiftStreamConsistent tr)) := "
+                    "finite_prefix_cannot_certify_lift_completeness T LiftStreamConsistent "
+                    "(fun _ h _ _ => h)\n",
+                ),
+            ]
+            for fname, src in sharpness_probes:
+                probe_path = tmp_dir / fname
+                probe_path.write_text(src, encoding="utf-8")
+                res_probe = checker.run_lean_direct([str(probe_path)], lean_paths, stdlib_dir)
+                self.assertNotEqual(
+                    res_probe.returncode,
+                    0,
+                    f"Sharpness probe {fname} unexpectedly compiled without required hypothesis!",
+                )
+
+
+    def test_10_new_modules_tampers_ordered_scale_and_causal_cone(self) -> None:
         with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
             p1 = Path(td) / "TamperScaleSorry.lean"
             p1.write_text(self.m5_src + "\ntheorem bad_scale_sorry : True := sorry\n", encoding="utf-8")

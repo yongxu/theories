@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 from datetime import datetime, timezone
 import hashlib
 import importlib.util
@@ -345,7 +346,12 @@ def scan_module(rel_path: str, text: str) -> dict:
     }
 
 
-def compile_and_audit(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> dict:
+def compile_and_audit(
+    pkg_dir: Path,
+    lean_bin: str,
+    becoming_oleans: Path,
+    prepped_deps_dir: Path | None = None,
+) -> dict:
     errors: list[str] = []
     module_records: dict[str, dict] = {}
     source_paths: dict[str, str] = {}
@@ -376,7 +382,11 @@ def compile_and_audit(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> di
     stdlib_dir = find_lean_stdlib_dir(lean_bin)
     with tempfile.TemporaryDirectory(prefix="afp1_palomar_build_") as tmp:
         out_dir = Path(tmp)
-        dep_errors = prepare_becoming_deps(pkg_dir, out_dir, lean_bin, becoming_oleans, stdlib_dir)
+        if prepped_deps_dir is not None and prepped_deps_dir.is_dir():
+            shutil.copytree(prepped_deps_dir, out_dir, dirs_exist_ok=True)
+            dep_errors = []
+        else:
+            dep_errors = prepare_becoming_deps(pkg_dir, out_dir, lean_bin, becoming_oleans, stdlib_dir)
         errors.extend(dep_errors)
 
         path_parts = [str(out_dir)]
@@ -485,16 +495,89 @@ def compile_and_audit(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> di
     }
 
 
-def run_tamper_suite(pkg_dir: Path, lean_bin: str, becoming_oleans: Path) -> dict[str, str]:
+def scan_owned_deliverables(pkg_dir: Path) -> list[str]:
+    """Verify zero assert statements in Python, zero PATH_LEAK, zero MARKET_WORDS, and explicit boundaries."""
+    errors: list[str] = []
+    py_files = [
+        "check_becoming_palomar_facade.py",
+        "test_becoming_palomar_facade_tampers.py",
+        "extract_olean_skeleton.py",
+        "external_kernel_replay.py",
+    ]
+    for fname in py_files:
+        p = pkg_dir / fname
+        if not p.is_file():
+            errors.append(f"Missing Python script: {fname}")
+            continue
+        txt = p.read_text(encoding="utf-8")
+        if PATH_LEAK in txt:
+            errors.append(f"{fname}: absolute home path leak")
+        tree = ast.parse(txt, filename=fname)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assert):
+                errors.append(f"{fname}: forbidden Python assert at line {node.lineno}")
+        if fname in ("extract_olean_skeleton.py", "external_kernel_replay.py"):
+            for word in re.findall(r"[A-Za-z]+", txt):
+                if word.lower() in MARKET_WORDS:
+                    errors.append(f"{fname}: forbidden market word `{word}`")
+
+    doc_and_data = [
+        "README.md",
+        "MINIMAL-SKELETON.md",
+        "olean-skeleton.json",
+        "external-kernel-replay.json",
+        "comparator.json",
+        "formalization.yaml",
+    ]
+    for fname in doc_and_data:
+        p = pkg_dir / fname
+        if not p.is_file():
+            errors.append(f"Missing deliverable file: {fname}")
+            continue
+        txt = p.read_text(encoding="utf-8")
+        if PATH_LEAK in txt:
+            errors.append(f"{fname}: absolute home path leak")
+        for word in re.findall(r"[A-Za-z]+", txt):
+            if word.lower() in MARKET_WORDS:
+                errors.append(f"{fname}: forbidden market word `{word}`")
+
+    for req_file in ("README.md", "MINIMAL-SKELETON.md", "olean-skeleton.json", "external-kernel-replay.json"):
+        p = pkg_dir / req_file
+        if p.is_file():
+            txt = p.read_text(encoding="utf-8")
+            if "NEVER_CERTIFIED_BY_FINITE_LOGS" not in txt or "验 ⊭" not in txt:
+                errors.append(f"{req_file}: missing explicit 验 ⊭ (NEVER_CERTIFIED_BY_FINITE_LOGS) boundary")
+            if "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS" not in txt or "独 ⊭" not in txt:
+                errors.append(f"{req_file}: missing explicit 独 ⊭ (NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS) boundary")
+    return errors
+
+
+def _load_sibling_module(name: str, filename: str):
+    path = HERE / filename
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Could not load {filename}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def run_tamper_suite(
+    pkg_dir: Path,
+    lean_bin: str,
+    becoming_oleans: Path,
+    prepped_deps_dir: Path | None = None,
+) -> dict[str, str]:
     tamper_mod_path = pkg_dir / "test_becoming_palomar_facade_tampers.py"
     if not tamper_mod_path.is_file():
         return {"tamper_suite_present": "failed: missing test_becoming_palomar_facade_tampers.py"}
-    spec = importlib.util.spec_from_file_location("afp1_palomar_tampers", tamper_mod_path)
-    if spec is None or spec.loader is None:
-        return {"tamper_suite_load": "failed"}
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.run_all_controls(pkg_dir=pkg_dir, lean_bin=lean_bin, becoming_oleans=becoming_oleans)
+    mod = _load_sibling_module("afp1_palomar_tampers", "test_becoming_palomar_facade_tampers.py")
+    return mod.run_all_controls(
+        pkg_dir=pkg_dir,
+        lean_bin=lean_bin,
+        becoming_oleans=becoming_oleans,
+        prepped_deps_dir=prepped_deps_dir,
+    )
 
 
 def main() -> int:
@@ -518,41 +601,103 @@ def main() -> int:
             if not f.is_file() or sha256(f) != digest:
                 print(f"FAIL: stale or missing checker file {fname}", file=sys.stderr)
                 return 1
+        for fname, digest in data.get("generated_artifacts", {}).items():
+            f = HERE / fname
+            if not f.is_file() or sha256(f) != digest:
+                print(f"FAIL: stale or missing artifact {fname}", file=sys.stderr)
+                return 1
         print(json.dumps({"status": data.get("status"), "counts": data.get("counts")}, indent=2))
         return 0 if data.get("status") == "passed" else 1
 
     lean_bin = find_lean_binary()
     becoming_oleans = find_becoming_olean_dir()
-    audit = compile_and_audit(HERE, lean_bin, becoming_oleans)
-    if audit["errors"]:
-        print(json.dumps({"status": "failed", "errors": audit["errors"]}, indent=2), file=sys.stderr)
-        return 1
+    stdlib_dir = find_lean_stdlib_dir(lean_bin)
 
-    tests_map: dict[str, str] = {
-        "zero_axiom_audit": "passed",
-        "compile_warning_as_error": "passed",
-        "challenge_solution_signature_alignment": "passed",
-        "gate3b_gate3c_static": "passed",
-    }
-    tampers_checked = False
-    if args.with_tampers:
-        tampers_checked = True
-        tamper_results = run_tamper_suite(HERE, lean_bin, becoming_oleans)
-        tests_map.update(tamper_results)
-        bad = {k: v for k, v in tamper_results.items() if v != "passed"}
-        if bad:
-            print(json.dumps({"status": "failed", "tamper_failures": bad}, indent=2), file=sys.stderr)
+    with tempfile.TemporaryDirectory(prefix="afp1_shared_deps_") as deps_tmp:
+        prepped_deps_dir = Path(deps_tmp)
+        dep_errors = prepare_becoming_deps(HERE, prepped_deps_dir, lean_bin, becoming_oleans, stdlib_dir)
+        if dep_errors:
+            print(json.dumps({"status": "failed", "errors": dep_errors}, indent=2), file=sys.stderr)
             return 1
+
+        audit = compile_and_audit(HERE, lean_bin, becoming_oleans, prepped_deps_dir=prepped_deps_dir)
+        if audit["errors"]:
+            print(json.dumps({"status": "failed", "errors": audit["errors"]}, indent=2), file=sys.stderr)
+            return 1
+
+        skeleton_mod = _load_sibling_module("afp1_extract_skeleton", "extract_olean_skeleton.py")
+        skeleton_res = skeleton_mod.run_skeleton_extraction(
+            pkg_dir=HERE,
+            lean_bin=lean_bin,
+            becoming_oleans=becoming_oleans,
+            prepped_deps_dir=prepped_deps_dir,
+            write_outputs=True,
+        )
+        if skeleton_res["status"] != "passed":
+            print(json.dumps({"status": "failed", "skeleton_errors": skeleton_res["errors"]}, indent=2), file=sys.stderr)
+            return 1
+
+        replay_mod = _load_sibling_module("afp1_external_replay", "external_kernel_replay.py")
+        replay_res = replay_mod.run_external_replay(
+            pkg_dir=HERE,
+            lean_bin=lean_bin,
+            becoming_oleans=becoming_oleans,
+            prepped_deps_dir=prepped_deps_dir,
+            write_receipt=True,
+        )
+        if replay_res["status"] != "passed":
+            print(json.dumps({"status": "failed", "replay_errors": replay_res["errors"]}, indent=2), file=sys.stderr)
+            return 1
+
+        hygiene_errors = scan_owned_deliverables(HERE)
+        if hygiene_errors:
+            print(json.dumps({"status": "failed", "hygiene_errors": hygiene_errors}, indent=2), file=sys.stderr)
+            return 1
+
+        tests_map: dict[str, str] = {
+            "zero_axiom_audit": "passed",
+            "compile_warning_as_error": "passed",
+            "challenge_solution_signature_alignment": "passed",
+            "gate3b_gate3c_static": "passed",
+            "olean_skeleton_extraction": "passed",
+            "external_or_fresh_kernel_replay": "passed",
+            "deliverable_hygiene_no_assert_no_market_no_path_leak": "passed",
+        }
+        tampers_checked = False
+        if args.with_tampers:
+            tampers_checked = True
+            tamper_results = run_tamper_suite(
+                HERE, lean_bin, becoming_oleans, prepped_deps_dir=prepped_deps_dir
+            )
+            tests_map.update(tamper_results)
+            bad = {k: v for k, v in tamper_results.items() if v != "passed"}
+            if bad:
+                print(json.dumps({"status": "failed", "tamper_failures": bad}, indent=2), file=sys.stderr)
+                return 1
 
     checker_hashes = {
         "check_becoming_palomar_facade.py": sha256(HERE / "check_becoming_palomar_facade.py"),
     }
-    tamper_script = HERE / "test_becoming_palomar_facade_tampers.py"
-    if tamper_script.is_file():
-        checker_hashes["test_becoming_palomar_facade_tampers.py"] = sha256(tamper_script)
+    for extra_py in (
+        "test_becoming_palomar_facade_tampers.py",
+        "extract_olean_skeleton.py",
+        "external_kernel_replay.py",
+    ):
+        p = HERE / extra_py
+        if p.is_file():
+            checker_hashes[extra_py] = sha256(p)
+
+    artifact_hashes = {}
+    for art in ("olean-skeleton.json", "MINIMAL-SKELETON.md", "external-kernel-replay.json"):
+        p = HERE / art
+        if p.is_file():
+            artifact_hashes[art] = sha256(p)
+
+    skel_payload = skeleton_res["payload"]
+    rep_payload = replay_res["payload"]
 
     receipt = {
-        "schema_version": 3,
+        "schema_version": 4,
         "package": PACKAGE,
         "row": "AFP1",
         "status": "passed",
@@ -560,19 +705,45 @@ def main() -> int:
         "allowed_axioms": [],
         "zero_axiom_modules": [m for m, _ in MODULES],
         "scope": SCOPE,
+        "epistemic_boundaries": {
+            "verify_non_entailment": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+            "ought_non_entailment": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+        },
         "tampers_checked": tampers_checked,
         "counts": audit["counts"],
+        "skeleton_summary": {
+            "total_closure_constant_count": skel_payload["closure_summary"]["total_closure_constant_count"],
+            "minimal_core_constant_count": skel_payload["closure_summary"]["minimal_core_constant_count"],
+            "minimal_core_module_count": skel_payload["core_comparison"]["minimal_core_module_count"],
+            "minimal_core_modules": skel_payload["core_comparison"]["minimal_core_modules"],
+            "full_core_module_count": skel_payload["core_comparison"]["full_core_module_count"],
+            "full_core_declaration_count": skel_payload["core_comparison"]["full_core_declaration_count"],
+            "module_ratio_vs_full_core": skel_payload["core_comparison"]["module_ratio_vs_full_core"],
+            "constant_ratio_vs_full_core_decls": skel_payload["core_comparison"]["constant_ratio_vs_full_core_decls"],
+            "shared_spine_count": skel_payload["dominator_tree"]["shared_spine_count"],
+        },
+        "external_binaries_status": rep_payload["external_binaries_status"],
+        "external_replay_executed": rep_payload["external_replay_executed"],
+        "replay_mode": rep_payload["replay_mode"],
         "modules": audit["modules"],
         "source_paths": audit["source_paths"],
         "source_sha256": audit["source_sha256"],
         "checker_files": checker_hashes,
+        "generated_artifacts": artifact_hashes,
         "tests": tests_map,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
     }
-    RECEIPT_FILE.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    RECEIPT_FILE.write_text(
+        json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps({
         "status": "passed",
         "counts": audit["counts"],
+        "skeleton_summary": receipt["skeleton_summary"],
+        "external_binaries_status": receipt["external_binaries_status"],
+        "external_replay_executed": receipt["external_replay_executed"],
+        "replay_mode": receipt["replay_mode"],
         "tampers_checked": tampers_checked,
         "tests": tests_map,
         "receipt": str(RECEIPT_FILE.relative_to(LEAN_ROOT)),
