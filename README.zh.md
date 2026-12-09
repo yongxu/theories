@@ -34,7 +34,7 @@
 | 门径 | 入口 | 是什么 | 读多久 |
 |---|---|---|---|
 | **门一 · 具体处境与实证** | [快速入门](theories/becoming/topics/START-HERE.zh.md) | 两湖案例、三条已证机制（各附止步之处）、实测与两道边界（[英文版](theories/becoming/topics/START-HERE.md)） | 约 4–6 分钟 |
-| **门一 · 真实试验 vs 合成场** | [旗舰实证总图](theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.zh.md) · [检验](TESTS.zh.md) | 12 组真实系统/LLM 旗舰试验与 200 个活跃实验目录分流，败绩与失效壁垒置顶（[全表](TESTS.md)为英文） | 约 83–108 分钟（全表） |
+| **门一 · 真实试验 vs 合成场** | [旗舰实证总图](theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.zh.md) · [检验](TESTS.zh.md) | 12 组真实系统/LLM 旗舰试验与 200 个活跃实验目录分流，败绩与失效壁垒置顶（[全表](TESTS.md)为英文） | 约 84–110 分钟（全表） |
 | **门二 · 形式数学主干** | [形式数学核](theories/becoming/KERNEL.zh.md) · [内核总索引](theories/becoming/results/KERNEL-INDEX.md) | 一动四柱 + 正交构策面、二不推、四条反例与 625 模块逻辑分层（[英文版](theories/becoming/KERNEL.md)） | 约 11–15 分钟 |
 | **门二 · 生生立向与全览** | [`THEWAY.md`](THEWAY.md) · [一页](theories/becoming/ONE-PAGE.zh.md) | 隔着 `not_entails` 与动力学并立的生生伦理，以及全论一页总览 | 约 17–22 分钟 |
 | **门三 · 情境活镜与护轨** | [经纬活镜](theories/becoming/LIVING-LENSES.zh.md) · [对齐基础](theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 四柱经轴 × 139 扩展域六大情境工具箱、九问诊断表与 `10` 项[对齐护轨器](experiments/guarded-alignment-runtime/README.md)（[英文版](theories/becoming/ALIGNMENT-FOUNDATION.md)） | 专题入口 |

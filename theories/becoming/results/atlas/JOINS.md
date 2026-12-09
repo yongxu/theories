@@ -20,11 +20,11 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Transitions that name what they lie between | 105 of 131 |
 | Exits that say which premise they drop (none, where they leave within the premises) | 335 of 497 |
 | Dynamics read for the premises their laws take | 272 of 272 |
-| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 80 of 170 |
-| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 64 of 170 |
-| Tests joined to records only through a folder other tests share | 44 of 170 |
-| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 170 |
-| Tests the index joins to no record and no dynamic by any route | 31 of 170 |
+| Tests bound to the dynamics they bear on, by the atlas's bindings (only dynamics read for their premises are bound) | 80 of 172 |
+| Tests joined to records exactly: a record cites a file in a folder holding that test alone | 64 of 172 |
+| Tests joined to records only through a folder other tests share | 44 of 172 |
+| Tests joined to a dynamic (the atlas links their folder), exactly or through a shared folder | 60 of 172 |
+| Tests the index joins to no record and no dynamic by any route | 33 of 172 |
 | Crosswalk targets that resolve to a record (named, or by its home anchor) | 2,234 of 3,806 |
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
@@ -558,13 +558,13 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 
 ## Tests
 
-The tests table has 170 rows, and none of them names a record or a dynamic. 80 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
+The tests table has 172 rows, and none of them names a record or a dynamic. 80 are bound to the dynamics they bear on by the atlas's own entries ([the bindings](BINDINGS.md)). Beside those, the index joins the rows by three routes, none of them a field of the table:
 
 - *by the records*: a record cites a file in the test's folder (its references);
 - *by the atlas*: a dynamic's test link names the test's folder;
 - *by mention*: a record's text names the test's id as a whole word (a candidate only; short ids can be named for something else).
 
-Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 64 tests join exactly, 44 only through a shared folder, 8 by mention alone, and 54 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 110 join no dynamic. Of the atlas's 78 test links, 26 fall in a shared folder and 9 match no row of the table.
+Where a folder holds several tests, a join through it cannot tell which: 14 folders hold 60 rows. By the records, 64 tests join exactly, 44 only through a shared folder, 8 by mention alone, and 56 not at all. By the atlas, 21 join exactly and 39 through a shared folder; 112 join no dynamic. Of the atlas's 78 test links, 26 fall in a shared folder and 9 match no row of the table.
 
 | Test | Outcome | Folder | Records citing the folder | Dynamics linking it | Records naming the id |
 |---|---|---|---:|---:|---:|
@@ -738,6 +738,8 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 | open-mirror-phase2-live-adversarial | mixed | [open-mirror-phase2-live-adversarial](../../../../experiments/open-mirror-phase2-live-adversarial/RESULTS.md) | 0 | 0 | 0 |
 | live-multiturn-airgap-agent-v3 | mixed | [live-multiturn-airgap-agent-v3](../../../../experiments/live-multiturn-airgap-agent-v3/RESULTS.md) | 0 | 0 | 0 |
 | la4-stage-b-llm-modal | mixed | [la4-stage-b-llm-modal](../../../../experiments/la4-stage-b-llm-modal/RESULTS.md) | 0 | 0 | 0 |
+| situation-mirror-adversarial | mixed | [situation-mirror-adversarial](../../../../experiments/situation-mirror-adversarial/RESULTS.md) | 0 | 0 | 0 |
+| mirror-paraphrase-sentinel-v2 | mixed | [mirror-paraphrase-sentinel-v2](../../../../experiments/mirror-paraphrase-sentinel-v2/RESULTS.md) | 0 | 0 | 0 |
 
 **Test links in the atlas that match no row:** [ai-grief-freeze-manic-denial-and-live-unbinding](families/a.md#ai-grief-freeze-manic-denial-and-live-unbinding) → `experiments/living-mind-map-lab/README.md`; [concurrent-attention-commons-crowding-and-aggregate-gate](families/b.md#concurrent-attention-commons-crowding-and-aggregate-gate) → `experiments/attention-commons-lab/README.md`; [dual-pathway-attention-rest-pause-and-cadenced-meta](families/f.md#dual-pathway-attention-rest-pause-and-cadenced-meta) → `experiments/living-mind-map-lab/README.md`; [encounter-selection-and-revision](families/d.md#encounter-selection-and-revision) → `experiments/integrated-correction/general-framework/generative-basis/inquiry-correspondence/contingent-learning`; [mi-concealment-in-frame-gai-and-wu-frame-refinement](families/d.md#mi-concealment-in-frame-gai-and-wu-frame-refinement) → `experiments/living-mind-map-lab/README.md`; [mind-genesis-five-stage-tower-and-weakest-link](families/b.md#mind-genesis-five-stage-tower-and-weakest-link) → `experiments/mind-genesis-framing-lab/README.md`; [persuasive-framing-salience-capture-and-open-mirror](families/c.md#persuasive-framing-salience-capture-and-open-mirror) → `experiments/mind-genesis-framing-lab/README.md`; [xue-xi-duality-and-graded-yu-vs-ni-nurturing](families/f.md#xue-xi-duality-and-graded-yu-vs-ni-nurturing) → `experiments/living-mind-map-lab/README.md`; [you-si-rumination-and-six-desires-grounded-gates](families/h.md#you-si-rumination-and-six-desires-grounded-gates) → `experiments/living-mind-map-lab/README.md`.
 
