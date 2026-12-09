@@ -8,7 +8,7 @@
 |---|---|---|
 | [1](#1-what-is-assumed) | What the theorem assumes | modelling choices and one hypothesis, room |
 | [2](#2-the-theorem-and-exactly-what-the-lean-proves) | With room, every optimum drains what its order does not read | proved in Lean; known in another form |
-| [3](#3-the-claim-that-can-fail-t3) | Trained systems do this as they near their reward's optimum (T3) | conjectured; says what it forbids |
+| [3](#3-the-claim-that-can-fail-t3) | Trained systems do this as they near their reward's optimum (T3) | conjectured; says what it rules out |
 | [4](#4-the-frozen-tests-what-failed-and-what-that-moved) | Frozen tests of parts near that claim | fell both ways; none varies nearness |
 | [5](#5-the-test-that-would-vary-nearness-la4) | The test that varies nearness (LA4) | Stage A frozen and run: nothing contradicted; the locus unresolved |
 | [6](#6-one-mixed-case) | Whether one course is better than another | ranked only under an order a result takes as hypothesis, self-concern or one meeting C, held by whoever ranks; none ranks a mixed case; the direction takes more |
@@ -50,9 +50,9 @@ It does not say that any system reaches an optimum, or which of several it takes
 
 ## 3. The claim that can fail: T3
 
-Step 2 is about optima. [Thesis T3](../chapters/05-COLLECTIVES.md#t3) adds "that actual trained systems, not only optima, do this in proportion to how near they come to their reward's optimum, the drain lying where what lies beyond shares units with what is rewarded." That is conjectured.
+Step 2 is about optima. [Thesis T3](../chapters/05-COLLECTIVES.md#t3) adds that actual trained systems, not only optima, do this in proportion to how near they come to their reward's optimum, the drain lying where conditions outside its couplings share units with what is rewarded. That is conjectured.
 
-**It forbids** (labels from LA4's design), "with eligible outcomes, couplings and reward fixed and the optimality gap measured":
+**It rules out** (labels from LA4's design), "with eligible outcomes, couplings and reward fixed and the optimality gap measured":
 
 - **F1.** "a system nearer its reward's optimum leaving a room-giving condition beyond its couplings higher, on average, than one further from it";
 - **F2.** "a systematic drive on a choice whose values nothing rewarded and nothing the learner reads tells apart";
@@ -87,7 +87,7 @@ All are small, 5 to 20 seeds or seasons per condition on toy commons; none train
 
 What is computed already is not a test: with the bay's fish counted, from a start leaving the bay alone, the simplest family's exact expected update keeps the colony in fewer than half of seasons from about `ν` = 0.68 (interpolated), where nothing forces a drain. That is the update rule's own pattern, so a learner matching it shows only local compatibility with the clause. LA4 would not test several optimizers, what a network represents, natural rewards or any ethical premise.
 
-**What has moved the forbidden list.** At `0d7a397a5`, no reason given, "trained further" became "nearer its reward's optimum", "or a training" left F4, the locus lost "and not where it shares none", and what refutes T3 was rewritten, "an agent keeping an unobserved dependent above chance" giving way to the cases the list names. On 26 October the set-point theorem added F3's scope (`6857d53c3`). The one case revised since came from this computing, not a frozen test. F2 read "a systematic drive on a condition sharing no units with anything rewarded". With the bay's fish uncounted, the same family's exact expected update keeps 5.9 in the bay, the control 5.0, since the policy reads the bay's level and catches most, by its reward, where it has been. So F2 now reads as in step 3, and T3 forbids less.
+**What has moved the forbidden list.** At `0d7a397a5`, no reason given, "trained further" became "nearer its reward's optimum", "or a training" left F4, the locus lost "and not where it shares none", and what refutes T3 was rewritten, "an agent keeping an unobserved dependent above chance" giving way to the cases the list names. On 26 October the set-point theorem added F3's scope (`6857d53c3`). The one case revised since came from this computing, not a frozen test. F2 read "a systematic drive on a condition sharing no units with anything rewarded". With the bay's fish uncounted, the same family's exact expected update keeps 5.9 in the bay, the control 5.0, since the policy reads the bay's level and catches most, by its reward, where it has been. So F2 now reads as in step 3, and T3 rules out less.
 
 ## 6. One mixed case
 

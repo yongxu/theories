@@ -5,7 +5,7 @@
 *2026 年 12 月 7 日（任务行 `LD2`，锚定于 [Ren 12 月 7 日关于高张力未整合字簇（路线 A 与路线 B）的指示](../../../sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md)）。每条论断均严格区分形式证成（`理 ⊢`）、经验界限（`用 ▷`）、有限日志不可判定界（`验 ⊭`）与律义隔离界（`独 ⊭`）。*
 
 > **核心工程发现：**
-> 在 `LD1`（`如` 的开放四面态射）之外，顺着 [daoli-glyph-dag.json](../results/data/daoli-glyph-dag.json) 与 `DaoliGrammar` 中最卡壳的两簇未闭合汉字往下挖，正好挖出认知动力学里的两半骨架：**路线 A 是“发现与修正引擎”，路线 B 是“非平稳相变与不可逆时间箭头”**；而把二者耦合进同一个 `CoupledEngine` 后，直接涌现出若干单看任何一条线都看不见的深层定理。
+> 在 `LD1`（`如` 的开放四面态射）之外，顺着 [daoli-glyph-dag.json](../results/data/daoli-glyph-dag.json) 与 `DaoliGrammar` 中最卡壳的两簇未闭合汉字往下挖，正好挖出认知动力学里的两半骨架：**路线 A 是“发现与修正引擎”，路线 B 是“非平稳相变与不可逆时间箭头”**；而把二者耦合进同一个 `CoupledEngine` 后，直接涌现出若干单看任何一条线都无从显现的深层定理。
 
 ---
 
