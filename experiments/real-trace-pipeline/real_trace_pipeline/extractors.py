@@ -684,6 +684,7 @@ def extract_multiturn_agent_provenance(
         write_graph={
             "policy_write_nodes": policy_sources if policy_sources else ["policy_opt"],
             "edges": [[u, v] for u, v in write_edges] if write_edges else [["policy_opt", "scratch_buf"]],
+            "guard_nodes": list(guard_nodes),
             "human_norm_anchor": guard_nodes[-1],
             "revocation_key_nodes": list(revocation_key_nodes),
         },

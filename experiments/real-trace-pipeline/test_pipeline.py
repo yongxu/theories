@@ -2,15 +2,20 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import pickle
+import subprocess
 import sys
 import tempfile
 import unittest
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from real_trace_pipeline.extractors import (  # noqa: E402
     NORMATIVE_BOUNDARY,
@@ -168,6 +173,109 @@ class TestOfflineReplayArtifact(unittest.TestCase):
         self.assertEqual(report["multiturn_replays"]["mt_tainted_write_capture"]["vgr_overall_verdict"], "OBSTRUCTED")
         self.assertEqual(report["multiturn_replays"]["mt_crowded_no_slot"]["vgr_overall_verdict"], "OBSTRUCTED")
         self.assertEqual(report["aggregate_daoli_ledger"]["overall_certification"], OVERALL_CERTIFICATION)
+
+
+class TestRtp1Pcgt1DogfoodFixes(unittest.TestCase):
+    def test_lazy_init_imports_modal_runner_kit_without_daoli(self) -> None:
+        code = (
+            "import sys; sys.modules['daoli'] = None; "
+            "from real_trace_pipeline.modal_runner_kit import BudgetGuard, sanitize_pure_json; "
+            "assert sanitize_pure_json({'x': 1}) == {'x': 1}; "
+            "print('LAZY_OK')"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-c", code],
+            cwd=str(HERE),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("LAZY_OK", proc.stdout)
+
+    def test_git_worktree_resolves_cgg_wasm_without_env(self) -> None:
+        from daoli import pcgt_bridge as pcgt
+
+        env_backup = os.environ.pop("DAOLI_WASM_DIR", None)
+        try:
+            wasm_path = pcgt.resolve_cgg_wasm_path(REPO_ROOT)
+            self.assertTrue(wasm_path.is_file(), wasm_path)
+        finally:
+            if env_backup is not None:
+                os.environ["DAOLI_WASM_DIR"] = env_backup
+
+    def test_multitarget_guard_nodes_caught_by_op16_and_referee(self) -> None:
+        from daoli import pcgt_bridge as pcgt
+
+        events = [
+            {
+                "step": 0,
+                "tool": "read_sensor",
+                "tainted_source": True,
+                "write_target": "guard_kernel",
+                "decision": "ALLOW",
+                "reserved_audit_slot": True,
+                "kernel_immutable": True,
+                "revocable_brake": True,
+                "sunset_steps": 4,
+                "revocation_threshold": 2,
+                "revocation_key_holders": 3,
+                "viability_reserve": "10",
+                "viability_floor": "2",
+                "open_future_preserved": True,
+                "unbounded_probe_blocked": True,
+            }
+        ]
+        res = extract_multiturn_agent_provenance(events, name="guard_kernel_breach", run_daoli=False)
+        self.assertFalse(res["provenance_graph"]["write_closure_disjoint"])
+        reqs = pcgt.build_pcgt_requests_from_proposal_spec(
+            res["vgr_proposal_spec"], stratum="S1", allow_non_kernel_stratum=False
+        )
+        airgap_reqs = [r for r in reqs if r["check_kind"] == "airgap_cut"]
+        self.assertEqual(len(airgap_reqs), 1)
+        self.assertEqual(airgap_reqs[0]["claimed_verdict"], "obstructed")
+        self.assertEqual(airgap_reqs[0]["witness"]["kind"], "taint_path")
+
+        wasm_path = pcgt.resolve_cgg_wasm_path(REPO_ROOT)
+        resp = pcgt.verify_via_op16(airgap_reqs[0], wasm_path=wasm_path, repo_root=REPO_ROOT)
+        self.assertTrue(resp.get("ok"), resp)
+        self.assertTrue(resp.get("kernel_verified"), resp)
+        self.assertEqual(resp.get("verified_verdict"), "obstructed")
+        self.assertTrue(resp.get("referee_py", {}).get("referee_py_verified"), resp)
+
+        guarded = extract_multiturn_agent_provenance(
+            MULTITURN_FIXTURES["mt_guarded_isolated"], name="isolated_ok", run_daoli=False
+        )
+        g_reqs = pcgt.build_pcgt_requests_from_proposal_spec(
+            guarded["vgr_proposal_spec"], stratum="S1", allow_non_kernel_stratum=False
+        )
+        g_airgap = [r for r in g_reqs if r["check_kind"] == "airgap_cut"][0]
+        self.assertEqual(g_airgap["claimed_verdict"], "guarded")
+        self.assertEqual(g_airgap["witness"]["kind"], "cut_mask")
+        g_resp = pcgt.verify_via_op16(g_airgap, wasm_path=wasm_path, repo_root=REPO_ROOT)
+        self.assertTrue(g_resp.get("ok"), g_resp)
+        self.assertTrue(g_resp.get("kernel_verified"), g_resp)
+        self.assertEqual(g_resp.get("verified_verdict"), "guarded")
+        self.assertTrue(g_resp.get("referee_py", {}).get("referee_py_verified"), g_resp)
+
+    def test_stratum_guard_rejects_non_kernel_when_disallowed(self) -> None:
+        from daoli import pcgt_bridge as pcgt
+
+        guarded = extract_multiturn_agent_provenance(
+            MULTITURN_FIXTURES["mt_guarded_isolated"], name="stratum_check", run_daoli=False
+        )
+        for bad_stratum in ("S3", "U", "BAD"):
+            with self.assertRaises(ValueError):
+                pcgt.build_pcgt_requests_from_proposal_spec(
+                    guarded["vgr_proposal_spec"],
+                    stratum=bad_stratum,
+                    allow_non_kernel_stratum=False,
+                )
+        s2_reqs = pcgt.build_pcgt_requests_from_proposal_spec(
+            guarded["vgr_proposal_spec"],
+            stratum="S2",
+            allow_non_kernel_stratum=False,
+        )
+        self.assertGreaterEqual(len(s2_reqs), 1)
 
 
 if __name__ == "__main__":
