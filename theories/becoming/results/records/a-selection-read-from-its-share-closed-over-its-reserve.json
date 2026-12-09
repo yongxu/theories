@@ -285,7 +285,7 @@
           "zh": "合并进程上份额与规则同份额自身进程，份额自身转动所保持的区域携带份额之外的条件。"
         },
         "input": {
-          "en": "The reserve as what lies beyond the share, stepped by its plant under the rule in force.",
+          "en": "The reserve as the condition outside the share, stepped by its plant under the rule in force.",
           "zh": "储备作为份额之外者，在生效规则下由其受控对象步进。"
         },
         "conditions": {

@@ -179,7 +179,7 @@
       "interface": {
         "output": {
           "en": "A rule read monotonically from the share locks, and stays locked, from a locked configuration.",
-          "zh": "从份额单调读出的规则自锁定构形起锁定并保持。"
+          "zh": "自份额单调所得的更新自锁定构形起保持不变并延续。"
         },
         "input": {
           "en": "The pool, shown to read the share; the agreement of rule in force and rule read at a reading step.",

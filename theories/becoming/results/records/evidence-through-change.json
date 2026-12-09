@@ -34,7 +34,7 @@
     },
     {
       "en": "Witnesses: after a scan leaves two models, predicting a reset reopens all three and the certificate that passed fails; a control change after the last report reopens all three; a change recorded as steady when the world moved leaves the actual world outside the possible ones, the certificate passing on compromised support while the audit fails.",
-      "zh": "见证：扫描留下两个模型后，预测一次重置重开全部三个，原先通过的证书失效；最后一次报告之后的控制改变重开全部三个；世界已移动却记为不变，使实际世界落在可能世界之外，证书凭受损的支持通过，而审计失败。",
+      "zh": "见证：扫描留下两个模型后，预测一次重置重开全部三个，原先通过的证书失效；最后一次报告之后的控制改变重开全部三个；世界已移动却记为不变，使实际世界不为可能世界所及，证书凭受损的支持通过，而审计失败。",
       "declarations": [
         "TemporalInspection.predicting_change_reopens_relevant_alternatives",
         "TemporalInspection.new_change_after_last_report_reopens_coverage",
@@ -75,7 +75,7 @@
     },
     {
       "en": "That a certificate which passes is sound when a change is understated: the actual world can fall outside the possible ones.",
-      "zh": "变化被低报时，通过的证书仍可靠：实际世界可落在可能世界之外。",
+      "zh": "变化被低报时，通过的证书仍可靠：实际世界可不在可能世界之列。",
       "kind": "non-implication",
       "witness": "TemporalInspection.understated_change_can_leave_false_confidence"
     }

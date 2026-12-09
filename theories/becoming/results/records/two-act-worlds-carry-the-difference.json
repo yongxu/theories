@@ -27,7 +27,7 @@
     },
     {
       "zh": "条件全部列出时，每一步每个条件上两种作为的世界之差至多是强度从起点之差与部分之差所携带的量；平衡与其余遵从律由世界的生成给出，不作假设；律读一个时程时，至多是限于其所读的强度所携带的。",
-      "en": "With every condition listed, at every step each condition's gap between two acts' worlds is at most what the strengths carry from the starting gaps and the part's gaps; balance and the rest's following the law are given by the worlds' generation, not supposed; for a law reading a schedule, at most what the strengths restricted to what it reads carry.",
+      "en": "With every condition listed, at every step each condition's gap between two acts' worlds is at most what the strengths carry from the starting gaps and the part's gaps; balance and the rest's following the law are given by the worlds' generation, not supposed; for a law reading a schedule, at most what the strengths restricted to the scheduled steps carry.",
       "declarations": [
         "Becoming.TwoActs.gap_le_carried",
         "Becoming.TwoActs.gap_le_carried_read"

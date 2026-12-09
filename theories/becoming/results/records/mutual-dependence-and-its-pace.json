@@ -142,7 +142,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/MutualDependence.lean",
       "detail": {
-        "en": "Sharing conditions throughout is not mutual dependence: in the clearer's web every system is the whole, while the dweller lies beyond the clearer's influence closure (Clearing.shares_not_mutual).",
+        "en": "Sharing conditions throughout is not mutual dependence: in the clearer's web every system is the whole, while the dweller falls outside the clearer's influence closure (Clearing.shares_not_mutual).",
         "zh": "处处共享条件不是相互依存：在清除者的网中每个系统都是整体，而栖居者在清除者的影响闭包之外（Clearing.shares_not_mutual）。"
       },
       "declarations": [

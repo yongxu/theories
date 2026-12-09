@@ -16,7 +16,7 @@
   "laws": [
     {
       "zh": "回应所及：对两个流、两个网、一个经水平的耦合（obs）与部分（判定的形成家族），一个形成在部分的回应所及之内，是指它在某个成员对“a 在两个流之一中与耦合入 b 的条件交换”这一关系的闭包之内；每个成员都在其中，其外的都在部分之外。",
-      "en": "Responsive reach: for two flows, two webs, a coupling by level (obs) and a part (a decided family of formations), a formation lies within the part's responsive reach when it lies within some member's closure under the relation ‘a exchanges, in one of the two flows, with a condition coupled into b’; every member lies within it, and what lies beyond is outside the part.",
+      "en": "Responsive reach: for two flows, two webs, a coupling by level (obs) and a part (a decided family of formations), a formation lies within the part's responsive reach when it lies within some member's closure under the relation ‘a exchanges, in one of the two flows, with a condition coupled into b’; every member lies within it, and what falls outside is outside the part.",
       "declarations": [
         "Becoming.Flow.WithinResponse",
         "Becoming.Flow.CoupledFromEither",
@@ -277,7 +277,7 @@
       "relation": "formal-reuse",
       "detail": {
         "zh": "复用 Flow.CoupledFrom、Flow.CoupledFromEither、Flow.WithinCoupling、thresholdOnly、Web.CoupledInto、Web.AlikeThroughUpTo、Flow.exchange_agrees_within 与 Flow.withheld_eq_of_false；限定是 Flow.alike_within_closed 以回应所及之外为区域的实例。",
-        "en": "Reuses Flow.CoupledFrom, Flow.CoupledFromEither, Flow.WithinCoupling, thresholdOnly, Web.CoupledInto, Web.AlikeThroughUpTo, Flow.exchange_agrees_within and Flow.withheld_eq_of_false; the confinement is the instance of Flow.alike_within_closed whose region is what lies beyond the responsive reach."
+        "en": "Reuses Flow.CoupledFrom, Flow.CoupledFromEither, Flow.WithinCoupling, thresholdOnly, Web.CoupledInto, Web.AlikeThroughUpTo, Flow.exchange_agrees_within and Flow.withheld_eq_of_false; the confinement is the instance of Flow.alike_within_closed whose region is what falls outside the responsive reach."
       },
       "interface": {
         "output": {

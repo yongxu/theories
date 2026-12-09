@@ -257,7 +257,7 @@
     },
     {
       "en": "A prefix-closed language is a lower set of words, so its histories form a closed class; the finite histories with the infinite histories of a property are not refutable where some sequence lies outside it, recurrence among them.",
-      "zh": "前缀封闭语言是词的下集，所以其历史构成闭类；有限历史连同某性质的无限历史，在有序列落在该性质之外处不可否证，复现是其一例。",
+      "zh": "前缀封闭语言是词的下集，所以其历史构成闭类；有限历史连同某性质的无限历史，在有序列不属该性质处不可否证，复现是其一例。",
       "declarations": [
         "Becoming.HistoryIdeals.prefixClosed_iff_lower",
         "Becoming.HistoryIdeals.history_within_iff",

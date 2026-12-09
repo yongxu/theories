@@ -306,7 +306,7 @@
       "relation": "formal-reuse",
       "detail": {
         "zh": "复用 Clearing.dweller_beyond：栖居者在清除者的供给闭包之外。",
-        "en": "Reuses Clearing.dweller_beyond: the dweller lies beyond the clearer's feeding closure."
+        "en": "Reuses Clearing.dweller_beyond: the dweller falls outside the clearer's feeding closure."
       },
       "interface": {
         "output": {

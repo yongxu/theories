@@ -16,7 +16,7 @@
   "laws": [
     {
       "en": "The choice made from a fold of the prefix of what couples into a formation, whatever the fold and whatever the choice, is a selection through the formation's couplings up to each step; histories alike through the couplings are chosen alike, and with a part acting only beyond the coupling closure withheld, the rest of the exchange fixed and balance on what couples in, the choice is the same with and without the part. Near-definitional.",
-      "zh": "自一构成所耦合者之前缀之折叠而择，无论如何折叠、如何择，至每步皆为经该构成之耦合之选择；经其耦合相同之历史择之相同；仅作用于耦合闭包之外之部分被扣、交换之余不变、所耦合者平衡时，有无此部分择之相同。近乎定义。",
+      "zh": "自一构成所耦合者之前缀之折叠而择，无论如何折叠、如何择，至每步皆为经该构成之耦合之选择；经其耦合相同之历史择之相同；仅作用于耦合闭包所不及之部分被扣、交换之余不变、所耦合者平衡时，有无此部分择之相同。近乎定义。",
       "declarations": [
         "Becoming.ChoiceCountCapture.foldAfter",
         "Becoming.ChoiceCountCapture.selectsThrough",
@@ -26,7 +26,7 @@
     },
     {
       "en": "Choosers sharing their folds, each of a listed member's own course and the choice read off the list (a shared model built from all their prefixes among such choices), select through the group's pooled couplings; a part acting only beyond the pool's coupling closure does not change their choice.",
-      "zh": "共享折叠之择者，各折叠所列成员自身之进程，择读自其列（自其全部前缀所建之共享模型亦在其中），经群之合耦合而选；仅作用于合耦合闭包之外之部分，不改其择。",
+      "zh": "共享折叠之择者，各折叠所列成员自身之进程，择读自其列（自其全部前缀所建之共享模型亦在其中），经群之合耦合而选；仅作用于合耦合闭包所不及之部分，不改其择。",
       "declarations": [
         "Becoming.ChoiceCountCapture.memberFolds",
         "Becoming.ChoiceCountCapture.memberFolds_alike",
@@ -250,14 +250,14 @@
     {
       "id": "identical-cells-under-a-descent-treating-them-alike",
       "detail": {
-        "en": "A third part of the free-energy principle's containment: a statement of its literature, read as a guarantee, that a landed law forbids on a model in its terms.",
+        "en": "A third part of the free-energy principle's containment: a statement of its literature, read as a guarantee, that a landed law excludes on a model in its terms.",
         "zh": "自由能原理之包含之第三部分：其文献中作保证读之一陈述，已落地之律于其语汇之模型上禁之。"
       }
     },
     {
       "id": "risk-minimization-on-a-shared-renewal",
       "detail": {
-        "en": "A third part of the free-energy principle's containment: a statement of its literature, read as a guarantee, that a landed law forbids on a model in its terms.",
+        "en": "A third part of the free-energy principle's containment: a statement of its literature, read as a guarantee, that a landed law excludes on a model in its terms.",
         "zh": "自由能原理之包含之第三部分：其文献中作保证读之一陈述，已落地之律于其语汇之模型上禁之。"
       }
     },
