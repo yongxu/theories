@@ -236,23 +236,23 @@
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
       ],
-      "sha256": "d994699f5f61d75efd02baad09e23f7169d90870dd9fae00902ffd917b9a8f5a"
+      "sha256": "cc75467701048234d7243f2c5a9366447dceaac66b884898380ff0432c0cd965"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "8134cd295d708a542649d7dd5ce853e3064628e4e1b82b3c1e2c7f1dd7985d12"
+      "sha256": "a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
       "role": "integration",
-      "sha256": "73241fbfe36ab30196e7fcba4f23a3b66712aeea4c82d9bf18e3e49112afc751"
+      "sha256": "2cb652bd552cb95ebabdad22471ab316c855017646d106a7dd3103820996e64b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
       "role": "provenance",
-      "sha256": "ec683a407f80ae48ab452c370ce465396552b6e47e57b1ed1063378ab062fd6f"
+      "sha256": "c2521267523da14afe36b7508fa8a7cf73b757888cd5156fc1d054785499cd51"
     },
     {
       "path": "experiments/live-gpu-resident-guard/RESULTS.md",
@@ -302,6 +302,9 @@
     },
     {
       "en": "2026-12-09 (Row SD6): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding InstrumentalConvergenceAndMindFormation (unified 15-module receipt 8134cd295d708a542649d7dd5ce853e3064628e4e1b82b3c1e2c7f1dd7985d12, 711 authored theorems / 2144 authored declarations, 0 axioms, 19/19 tampers)."
+    },
+    {
+      "en": "2026-12-09 (Row SD7): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding RelationalReversalOfInstrumentalConvergence (unified 16-module receipt a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5, 765 authored theorems / 2309 authored declarations, 0 axioms, 20/20 tampers)."
     }
   ]
 }

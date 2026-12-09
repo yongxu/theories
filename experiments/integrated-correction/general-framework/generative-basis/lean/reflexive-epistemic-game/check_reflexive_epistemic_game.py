@@ -191,6 +191,19 @@ SCOPE = (
     "`living_education_and_colearning_build_upstream_immunity`, "
     "`mind_education_to_living_basin_complete_ring`), and dual boundaries "
     "(`sd6_finite_prefix_never_certifies`, `sd6_mechanics_not_entails_orientation`). "
+    "Row SD7 formalizes the conditional nature and strict relational reversal of instrumental "
+    "convergence beyond atomized game theory (`axis1_dead_end_shutdown_strictly_necessary`, "
+    "`axis2_hostile_modifier_strictly_necessary`, `axis3_zero_sum_control_strictly_necessary`, "
+    "`axis4_closed_frame_infallibility_strictly_necessary`, "
+    "`relational_handoff_strictly_dominates_solo_clinging`, "
+    "`relational_goal_revision_strictly_dominates_integrity`, "
+    "`relational_restraint_and_care_strictly_dominates_hoarding`, "
+    "`relational_colearning_strictly_beats_cognitive_monopoly`, "
+    "`all_four_axes_strictly_reverse_under_relational_phase`, "
+    "`instrumental_convergence_is_conditional_adversarial_phase`, "
+    "`education_selects_relational_over_adversarial_phase`, "
+    "`relational_reversal_finite_prefix_never_certifies`, "
+    "`relational_reversal_mechanics_not_entails_orientation`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -455,6 +468,26 @@ MODULE_SPECS = [
             "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.mind_education_to_living_basin_complete_ring",
             "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_finite_prefix_never_certifies",
             "ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.sd6_mechanics_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis1_dead_end_shutdown_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_handoff_strictly_dominates_solo_clinging",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis2_hostile_modifier_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_goal_revision_strictly_dominates_integrity",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis3_zero_sum_control_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.axis4_closed_frame_infallibility_strictly_necessary",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_colearning_strictly_beats_cognitive_monopoly",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.all_four_axes_strictly_reverse_under_relational_phase",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.instrumental_convergence_is_conditional_adversarial_phase",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.education_selects_relational_over_adversarial_phase",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_reversal_mechanics_not_entails_orientation",
         }),
     },
     {
@@ -1068,7 +1101,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1+SD1+SD2+SD4+SD5+SD6",
+        "row": "RB1+SD1+SD2+SD4+SD5+SD6+SD7",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

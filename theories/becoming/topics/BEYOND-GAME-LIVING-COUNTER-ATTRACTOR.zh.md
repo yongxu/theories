@@ -1,6 +1,6 @@
 # 超越博弈：筑盆式活反吸引子、半透膜与三重未来相图
 
-[English](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md) · [工具趋同与心智免疫闭环（SD6）](INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md) · [止戈与屠龙者](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [元吸引子总论](../../meta-attractor/README.md) · [共同组织与持续修订](../../meta-attractor/COMMON-ORGANIZATION.md) · [局部对齐与共同破坏](../../meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [形式数学核](../KERNEL.zh.md) · [原话存录（SD5）](../../../sources/15-codex-theory-conversations/2026-12-09-sd5-beyond-game-living-counter-attractor.md)
+[English](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.md) · [关系性反转与论文（`SD7`）](RELATIONAL-REVERSAL-OF-INSTRUMENTAL-CONVERGENCE.zh.md) · [工具趋同与心智免疫闭环（SD6）](INSTRUMENTAL-CONVERGENCE-AND-MIND-FORMATION.zh.md) · [止戈与屠龙者](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.zh.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [元吸引子总论](../../meta-attractor/README.md) · [共同组织与持续修订](../../meta-attractor/COMMON-ORGANIZATION.md) · [局部对齐与共同破坏](../../meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [形式数学核](../KERNEL.zh.md) · [原话存录（SD5）](../../../sources/15-codex-theory-conversations/2026-12-09-sd5-beyond-game-living-counter-attractor.md)
 
 > **核心突破：**
 > 1. **纯博弈与制衡框架在既成元吸引子内部必然撞上双重死墙：** 分裂互防无法凑齐临界规模（必被旧吸引盆逐个吃掉），而叠在胜者份额之上的对抗式监督规则，只要不读外部损伤，就会经二阶俘获成为新的自锁闭环。
