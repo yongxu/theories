@@ -1,0 +1,12 @@
+{
+  "id": "multi-eig-eos-tube-lab-v1",
+  "name": "Multi-Eigenvalue EoS Cone Projection & Hypocoercive Stability Tube Lab (MEOS1)",
+  "thesis": "becoming",
+  "folder": "empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md",
+  "frozen": "2026-12-10",
+  "run": "2026-12-10",
+  "outcome": "mixed",
+  "quote": "**`6 / 7 VERIFIED, 1 / 7 DEFEATED`** (`$0.00` CPU, PyTorch 2.1 + pure stdlib, `n = 12` held-out seeds `50001..50012`, `freeze sha256: cdd5ce472ad1b627`): **`A4` DEFEATED verbatim** on strict `400`-step `slice1d_ratio < 1e-4` (`5/12`; mean `0.00027084`) despite `12/12` monotonic diagonal escape (`mean_esc_step = 83.42`); Track A `A1` LCP/cone/extinction `12/12`, `A2` Q=0 anti-symplectic growth `12/12` (`max_id_err = 0.0`), `A3` hypocoercive ISS tube `12/12` (`max_W = 0.00032671 <= 0.02`); Track B real PyTorch MLPs (`183` params, `eta=1.25`, `2/eta=1.60`) `B1` `12/12` k>=2 EoS (`lam = [1.64955, 1.60367, 1.54881]`, cone viol `0.0` vs `0.005402`, `p=2.44e-4`), `B2` `12/12` `tanh` Q2 softening `+0.28586` vs `GELU -0.45155` (`p=2.44e-4`), `B3` `12/12` multi-mode `v_CF` drift err `0.002849` vs `v_1CF 0.005467` & `d 0.005656` (`p=2.44e-4`).",
+  "quote_path": "empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md",
+  "gloss": "Pre-registered CPU + PyTorch lab (SHA-256 freeze cdd5ce472ad1b627, $0.00 compute, n=12 seeds 50001..50012) testing Dao.Learning.MultiEigenvalueEoS Pillars 1-4 and real multi-eigenvalue tanh/GELU MLPs: 6/7 VERIFIED, 1/7 DEFEATED (A4 verbatim); trajectory audit reports ARCH_ENFORCED=1, CONE_UNREFUTABLE_BLIND_SPOT=2, ONLINE_REFUTED=3, UNREFUTED_WITH_SLACK=3, NEVER_CERTIFIED_BY_FINITE_LOGS."
+}

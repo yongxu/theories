@@ -1,0 +1,24 @@
+{
+  "protocol_id": "MEOS1-MULTI-EIG-EOS-TUBE-v1",
+  "heldout_seeds": [
+    50001,
+    50002,
+    50003,
+    50004,
+    50005,
+    50006,
+    50007,
+    50008,
+    50009,
+    50010,
+    50011,
+    50012
+  ],
+  "alpha_bonf": 0.0071428571428571435,
+  "sha256": {
+    "PROTOCOL.md": "857dc1a35b08e747e3d5fa9471f2578441f752df7b9a12c233bf41ed5a4c1ec6",
+    "models.py": "f9544754b578413271be3139a44ecef6aed8d003f64493dfa613fd247f9053c0",
+    "run_lab.py": "98876e9eb5e4f76a6b3e56a63ae54c86324a62b929229e77a18d733e15dcd485",
+    "score_lab.py": "0c168983bab4ea2b2294a5a17a4ff07aa76d69c37f6fb4ad3a76cf23b066f66c"
+  }
+}

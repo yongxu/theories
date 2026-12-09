@@ -479,6 +479,56 @@ info: 'Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall' depends on
 -/
 #guard_msgs in #print axioms Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall
 
+-- `Dao.Learning.MultiEigenvalueEoS`
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosLcpIffConeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosLcpIffConeProjection
+
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosPureCubicEnergyIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosPureCubicEnergyIdentity
+
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosDiscreteHypocoerciveContraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosDiscreteHypocoerciveContraction
+
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosIssStabilityTubeViability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosIssStabilityTubeViability
+
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall
+
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosFinitePrefixNeverCertifies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosFinitePrefixNeverCertifies
+
+/--
+info: 'Dao.Learning.MultiEigenvalueEoS.multiEosDynamicsNotEntailsNormative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosDynamicsNotEntailsNormative
+
 -- `Dao.Alignment.ReflectiveAgency`
 /--
 info: 'Dao.Alignment.ReflectiveAgency.reflectiveOracleAndLogicalInductionCoherence' depends on axioms: [propext,
@@ -747,6 +797,7 @@ run_cmd do
     "Dao.Learning.AttentionAndICL.",
     "Dao.Learning.SuperpositionAndLoRA.",
     "Dao.Learning.CompressionAndGrokking.",
+    "Dao.Learning.MultiEigenvalueEoS.",
     "Dao.Alignment.CoAlignment.",
     "Dao.Alignment.ReflectiveAgency.",
     "Dao.Alignment.CoGovernance.",

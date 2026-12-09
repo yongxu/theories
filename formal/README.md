@@ -35,8 +35,8 @@ Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, compositi
 Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics & sequential synthesis
    │                            (Operational, Probability, Dynamics, Synthesis)
    ▼
-Rank 2: Dao.Learning.*      ── Neural learning dynamics & representational obstructions (Transformer, LoRA, Grokking)
-   │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking)
+Rank 2: Dao.Learning.*      ── Neural learning dynamics & representational obstructions (Transformer, LoRA, Grokking, Multi-Eig EoS)
+   │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS)
    ▼
 Rank 3: Dao.Alignment.*     ── Co-alignment architecture, reflective agency, governance, mechanistic bridge & runtime refinement
                                 (CoAlignment [0-axiom], ReflectiveAgency, CoGovernance, Mechanistic [bridge], Refinement [0-axiom])
