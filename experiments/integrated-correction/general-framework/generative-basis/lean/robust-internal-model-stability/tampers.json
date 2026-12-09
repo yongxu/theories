@@ -9,6 +9,7 @@
         "RobustInternalModelStability.PerturbationRobustness",
         "RobustInternalModelStability.NonlinearISSTracking",
         "RobustInternalModelStability.SynthesisAndWalls",
+        "RobustInternalModelStability.StatisticalRoboticsBridge",
         "RobustInternalModelStability"
       ]
     },
@@ -73,6 +74,30 @@
       "expect_error": "Private declarations disallowed"
     },
     {
+      "name": "reject_market_word_in_statistical_robotics",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.StatisticalRoboticsBridge",
+      "source_rel": "RobustInternalModelStability/StatisticalRoboticsBridge.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ndef trajectoryCostBound : Nat := 0\n"
+      },
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "reject_sorry_in_statistical_robotics",
+      "kind": "source_mutation",
+      "module": "RobustInternalModelStability.StatisticalRoboticsBridge",
+      "source_rel": "RobustInternalModelStability/StatisticalRoboticsBridge.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem injectedSorryRobotics : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
       "name": "reject_custom_axiom_in_env_audit",
       "kind": "source_mutation",
       "module": "RobustInternalModelStability.DiscreteStability",
@@ -133,6 +158,18 @@
       "mode": "snippet",
       "control": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : ¬ Becoming.RobustInternalModel.Regulates noIMLoop.toLoop (1 : Module.End ℝ ℝ) LinearMap.id 0 :=\n  missing_internal_model_error_floor_wall.2.2.1\n",
       "body": "import RobustInternalModelStability.SynthesisAndWalls\nopen RobustInternalModelStability\nexample : Becoming.RobustInternalModel.Regulates noIMLoop.toLoop (1 : Module.End ℝ ℝ) LinearMap.id 0 :=\n  missing_internal_model_error_floor_wall.2.2.1\n"
+    },
+    {
+      "name": "positive_statistical_robotics_bridge",
+      "kind": "lean_positive",
+      "body": "import RobustInternalModelStability\n#check @RobustInternalModelStability.cbf_certifies_viability_kernel\n#check @RobustInternalModelStability.cbf_actuator_saturation_wall\n#check @RobustInternalModelStability.kl_control_mppi_gibbs_optimality\n#check @RobustInternalModelStability.kl_control_dual_temperature_walls\n#check @RobustInternalModelStability.pomdp_sensor_aliasing_fiberSplit\n#check @RobustInternalModelStability.action_chunking_open_loop_delay_wall\n#check @RobustInternalModelStability.nonsmooth_contact_gradient_blindness_wall\n#check @RobustInternalModelStability.robotics_finite_prefix_never_certifies\n#check @RobustInternalModelStability.robotics_dynamics_not_entails_normative\n"
+    },
+    {
+      "name": "negative_cbf_alpha_gt_one",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RobustInternalModelStability.StatisticalRoboticsBridge\nopen RobustInternalModelStability\nexample : DiscreteCBFSystem ℝ ℝ :=\n  { step := fun x _ => x\n    adm := fun _ _ => True\n    h := id\n    alpha := 1\n    alpha_nonneg := zero_le_one\n    alpha_le_one := le_rfl\n    cbf_decay := fun _ _ _ hx => by simp only [sub_self, zero_mul, id_eq]; exact hx }\n",
+      "body": "import RobustInternalModelStability.StatisticalRoboticsBridge\nopen RobustInternalModelStability\nexample : DiscreteCBFSystem ℝ ℝ :=\n  { step := fun x _ => -x\n    adm := fun _ _ => True\n    h := id\n    alpha := 2\n    alpha_nonneg := by norm_num\n    alpha_le_one := by norm_num\n    cbf_decay := fun _ _ _ hx => by simp only [id_eq]; linarith }\n"
     }
   ]
 }

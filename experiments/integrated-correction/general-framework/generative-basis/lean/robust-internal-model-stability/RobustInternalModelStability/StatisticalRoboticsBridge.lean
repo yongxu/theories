@@ -1,0 +1,852 @@
+import RobustInternalModelStability.NonlinearISSTracking
+import ProbabilityCore.DonskerVaradhan
+import Becoming.FinitePrefixFirewall
+import Becoming.EvaluativeIndependence
+
+/-!
+# Statistical Robotics & Embodied Continuous Control Bridge (Gap 5)
+
+Bridges embodied continuous control, stochastic trajectory optimization, partial observability,
+action chunking, and hybrid contact dynamics onto the formal `Becoming` and `ProbabilityCore`
+spine inside `RobustInternalModelStability`:
+
+1. **Gap 5a — Discrete/Euler CBF ↔ `Becoming.Viability.Kernel` & Actuator Saturation Wall
+   (`cbf_certifies_viability_kernel`, `cbf_actuator_saturation_wall`):**
+   - Any discrete/Euler Control Barrier Function `h(x_{t+1}) ≥ (1 - α) h(x_t)` with `α ∈ [0, 1]`
+     turns `{x | 0 ≤ h x}` into a `Becoming.Viability.Certificate` and certifies eternal
+     `Becoming.Viability.Kernel` along with the exact `(1 - α)^T h(x₀) ≤ h(x_T)` envelope and a
+     continuing admissible `Becoming.Run`.
+   - Sharp actuator-saturation wall: when disturbance demand `d` exceeds actuator authority
+     `uMax` (`uMax < d`), no saturated control `|u| ≤ uMax` satisfies the CBF inequality near the
+     boundary (`α * x < d - uMax`), and every run escapes `{x | 0 ≤ x}` in finite time, refuting
+     `Becoming.Viability.Kernel`; conversely `d ≤ uMax` restores eternal viability.
+
+2. **Gap 5b — Stochastic KL-Control / MPPI ↔ `ProbabilityCore.DonskerVaradhan` & Dual Temperature Walls
+   (`kl_control_mppi_gibbs_optimality`, `kl_control_dual_temperature_walls`):**
+   - Minimizing `E_q[L] + λ D_KL(q ‖ π)` (`λ > 0`) over the trajectory simplex is exact
+     Donsker–Varadhan duality at inverse temperature `θ = 1 / λ`, with exact Gibbs/MPPI unique
+     minimizer `mppiOptimalLaw S π L lam` and exact KL optimality gap
+     `λ * D_KL(q ‖ mppiOptimalLaw S π L lam)`.
+   - Dual temperature walls:
+     (a) `λ → 0⁺` collapses support off suboptimal backup modes (`→ 0`) onto the single minimum-loss
+         mode (`→ 1`), driving value to the reckless infimum `-S.sup' (-L)`;
+     (b) `λ → +∞` collapses `mppiOptimalLaw S π L lam u → π u` and trajectory loss to the passive
+         uncontrolled prior expectation `∑ u ∈ S, π u * L u`.
+
+3. **Gap 5c — POMDP Belief Aliasing (`FiberSplit`) & Action Chunking Open-Loop Delay Wall
+   (`pomdp_sensor_aliasing_fiberSplit`, `action_chunking_open_loop_delay_wall`):**
+   - Partial-observation sensor aliasing (`obs x₁ = obs x₂` with divergent safety or opposite
+     required stabilizing controls) induces `Becoming.Kernel.Modal.FiberSplit` and rules out any
+     observation-factored safe memoryless controller.
+   - `H`-step open-loop Action Chunking under bounded disturbance `|w_t| ≤ wMax` degrades safety
+     margin by `H * wMax`, strictly breaching the barrier `0 ≤ x` whenever nominal headroom is
+     `< H * wMax`, in sharp contrast to `1`-step closed-loop feedback (`wMax ≤ x₀`) which stays
+     in `Becoming.Viability.Kernel`.
+
+4. **Gap 5d — Non-Smooth Contact Switching Blindness (`nonsmooth_contact_gradient_blindness_wall`):**
+   - On a piecewise-affine contact-switching law `if 0 < x then aFree * x + u else aContact * x + u - jump`
+     (`0 < aFree < 1`, `0 < jump`), every free-space state `x₀ > 0` has exact smooth derivative
+     `aFree` and smooth extrapolation remains `> 0` forever, yet the map is discontinuous at
+     `x = 0` (`¬ ContinuousAt ... 0`) and suffers an unpredicted `-jump` impact drop.
+
+5. **Dual Permanent Boundaries (`验 ⊭` and `独 ⊭`):**
+   - `robotics_finite_prefix_never_certifies` (`Becoming.FinitePrefixFirewall`)
+   - `robotics_dynamics_not_entails_normative` (`Becoming.Kernel.Modal.ParamIndep` /
+     `Becoming.EvaluativeIndependence.Independent`)
+
+Scope & Limitations (Rule 2):
+- Empirical correspondence — whether physical actuators stay below `uMax`, disturbances remain in
+  `[-wMax, wMax]`, or contact physics satisfies the modeled restitution jump — lies outside the proof.
+-/
+
+namespace RobustInternalModelStability
+
+open Becoming.Kernel.Modal Becoming.FinitePrefixFirewall
+open ProbabilityCore.DonskerVaradhan
+open Filter
+
+/-! ## Gap 5a: Control Barrier Functions (`DiscreteCBFSystem`) ↔ `Becoming.Viability.Kernel` -/
+
+section ControlBarrierViability
+
+/-- Discrete-time / Euler Control Barrier Function system with transition `step`, admissible
+safe-filtered inputs `adm`, barrier function `h` (safe region `{x | 0 ≤ h x}`), and class-`κ`
+decay parameter `α ∈ [0, 1]` satisfying `h(step x a) ≥ (1 - α) h(x)`. -/
+structure DiscreteCBFSystem (X A : Type*) where
+  step : X → A → X
+  adm : X → A → Prop
+  h : X → ℝ
+  alpha : ℝ
+  alpha_nonneg : 0 ≤ alpha
+  alpha_le_one : alpha ≤ 1
+  cbf_decay : ∀ x a, adm x a → 0 ≤ h x → (1 - alpha) * h x ≤ h (step x a)
+
+/-- Underlying `Generative.Process` induced by a `DiscreteCBFSystem`. -/
+def cbfProcess {X A : Type*} (sys : DiscreteCBFSystem X A) : Generative.Process X A :=
+  ⟨fun x a x' => sys.adm x a ∧ x' = sys.step x a⟩
+
+/-- Orbit generated by an admissible feedback policy `policy : X → A`. -/
+def cbfPolicyOrbit {X A : Type*} (step : X → A → X) (policy : X → A) (x₀ : X) : ℕ → X
+  | 0 => x₀
+  | t + 1 => step (cbfPolicyOrbit step policy x₀ t) (policy (cbfPolicyOrbit step policy x₀ t))
+
+/-- Along any policy-feasible orbit starting in `{x | 0 ≤ sys.h x}`, barrier nonnegativity holds
+at every time step. -/
+theorem cbfPolicyOrbit_nonneg {X A : Type*} (sys : DiscreteCBFSystem X A)
+    (policy : X → A) (hPol : ∀ x, 0 ≤ sys.h x → sys.adm x (policy x))
+    {x₀ : X} (hInit : 0 ≤ sys.h x₀) :
+    ∀ t : ℕ, 0 ≤ sys.h (cbfPolicyOrbit sys.step policy x₀ t)
+  | 0 => hInit
+  | t + 1 => by
+    have ht := cbfPolicyOrbit_nonneg sys policy hPol hInit t
+    have hdec := sys.cbf_decay _ _ (hPol _ ht) ht
+    exact le_trans (mul_nonneg (sub_nonneg.mpr sys.alpha_le_one) ht) hdec
+
+/-- Length of a `k`-step run window equals `k`. -/
+theorem cbfRun_window_length {X A : Type*} {P : Generative.Process X A}
+    (r : Becoming.Run P) : ∀ k n : ℕ, (r.window n k).length = k
+  | 0, _ => rfl
+  | k + 1, n => by simp [Becoming.Run.window, cbfRun_window_length r k (n + 1)]
+
+/-- Every discrete CBF safe set `{x | 0 ≤ sys.h x}` contained in `guard` is a
+`Becoming.Viability.Certificate`. -/
+theorem cbf_safeSet_certificate {X A : Type*} (sys : DiscreteCBFSystem X A)
+    {guard : X → Prop} (hGuard : ∀ x, 0 ≤ sys.h x → guard x) :
+    Becoming.Viability.Certificate (cbfProcess sys) guard (fun x => 0 ≤ sys.h x) where
+  within := hGuard
+  closed := fun x a x' ⟨hadm, hEq⟩ hx => by
+    subst hEq
+    exact le_trans (mul_nonneg (sub_nonneg.mpr sys.alpha_le_one) hx) (sys.cbf_decay x a hadm hx)
+
+/-- Exact discrete CBF trace decay envelope `(1 - α)^T h(x₀) ≤ h(x_T)` and nonnegativity along
+any finite admissible trace starting in `{x | 0 ≤ sys.h x}`. -/
+theorem cbf_trace_decay_envelope {X A : Type*} (sys : DiscreteCBFSystem X A)
+    {x y : X} {us : List A} (tr : Generative.Trace (cbfProcess sys) x us y)
+    (hx : 0 ≤ sys.h x) :
+    (1 - sys.alpha) ^ us.length * sys.h x ≤ sys.h y ∧ 0 ≤ sys.h y := by
+  induction tr with
+  | nil s => exact ⟨by simp, hx⟩
+  | @cons s m t a as hstep _ ih =>
+    rcases hstep with ⟨hadm, rfl⟩
+    have hm_ge : (1 - sys.alpha) * sys.h s ≤ sys.h (sys.step s a) :=
+      sys.cbf_decay s a hadm hx
+    have hm_nonneg : 0 ≤ sys.h (sys.step s a) :=
+      le_trans (mul_nonneg (sub_nonneg.mpr sys.alpha_le_one) hx) hm_ge
+    obtain ⟨ih_le, ih_nonneg⟩ := ih hm_nonneg
+    refine ⟨?_, ih_nonneg⟩
+    have hpow_nonneg : 0 ≤ (1 - sys.alpha) ^ as.length :=
+      pow_nonneg (sub_nonneg.mpr sys.alpha_le_one) _
+    have hmul : (1 - sys.alpha) ^ as.length * ((1 - sys.alpha) * sys.h s) ≤
+        (1 - sys.alpha) ^ as.length * sys.h (sys.step s a) :=
+      mul_le_mul_of_nonneg_left hm_ge hpow_nonneg
+    have hpow_eq : (1 - sys.alpha) ^ (a :: as).length * sys.h s =
+        (1 - sys.alpha) ^ as.length * ((1 - sys.alpha) * sys.h s) := by
+      simp only [List.length_cons, pow_succ]
+      ring
+    linarith
+
+/-- **Gap 5a Flagship (`cbf_certifies_viability_kernel`):**
+A discrete/Euler Control Barrier Function `h(x_{t+1}) ≥ (1 - α) h(x_t)` (`α ∈ [0, 1]`) with a
+feasible safe-filtered feedback policy `policy` certifies:
+1. Eternal `Becoming.Viability.Kernel (cbfProcess sys) guard x₀` for every `x₀` with `0 ≤ h x₀`;
+2. Exact geometric lower bound `(1 - α)^|us| h(x₀) ≤ h(y)` along every finite trace;
+3. An explicit continuing admissible `Becoming.Run` remaining inside `{x | 0 ≤ h x}` and `guard`
+   for all `t : ℕ`. -/
+theorem cbf_certifies_viability_kernel {X A : Type*} (sys : DiscreteCBFSystem X A)
+    {guard : X → Prop} (hGuard : ∀ x, 0 ≤ sys.h x → guard x)
+    (policy : X → A) (hPol : ∀ x, 0 ≤ sys.h x → sys.adm x (policy x))
+    {x₀ : X} (hInit : 0 ≤ sys.h x₀) :
+    Becoming.Viability.Kernel (cbfProcess sys) guard x₀ ∧
+    (∀ {us : List A} {y : X}, Generative.Trace (cbfProcess sys) x₀ us y →
+      (1 - sys.alpha) ^ us.length * sys.h x₀ ≤ sys.h y ∧ guard y) ∧
+    ∃ r : Becoming.Run (cbfProcess sys),
+      r.state 0 = x₀ ∧
+      ∀ t : ℕ, 0 ≤ sys.h (r.state t) ∧ guard (r.state t) ∧
+        (1 - sys.alpha) ^ t * sys.h x₀ ≤ sys.h (r.state t) := by
+  have hKern : Becoming.Viability.Kernel (cbfProcess sys) guard x₀ :=
+    (cbf_safeSet_certificate sys hGuard).kernel hInit
+  have hTrace : ∀ {us : List A} {y : X}, Generative.Trace (cbfProcess sys) x₀ us y →
+      (1 - sys.alpha) ^ us.length * sys.h x₀ ≤ sys.h y ∧ guard y := by
+    intro us y tr
+    obtain ⟨hEnv, hy⟩ := cbf_trace_decay_envelope sys tr hInit
+    exact ⟨hEnv, hGuard y hy⟩
+  let r : Becoming.Run (cbfProcess sys) :=
+    { state := cbfPolicyOrbit sys.step policy x₀
+      act := fun t => policy (cbfPolicyOrbit sys.step policy x₀ t)
+      step := fun t => ⟨hPol _ (cbfPolicyOrbit_nonneg sys policy hPol hInit t), rfl⟩ }
+  refine ⟨hKern, hTrace, r, rfl, fun t => ?_⟩
+  have hNonneg : 0 ≤ sys.h (r.state t) := cbfPolicyOrbit_nonneg sys policy hPol hInit t
+  have hW : Generative.Trace (cbfProcess sys) x₀ (r.window 0 t) (r.state t) := by
+    simpa [Nat.zero_add] using r.window_trace t 0
+  have hEnv := (cbf_trace_decay_envelope sys hW hInit).1
+  rw [cbfRun_window_length r t 0] at hEnv
+  exact ⟨hNonneg, hGuard _ hNonneg, hEnv⟩
+
+/-- Saturated 1D barrier dynamics `x_{t+1} = x_t + u_t - d` under actuator saturation `|u_t| ≤ uMax`. -/
+def cbfSatProcess (uMax d : ℝ) : Generative.Process ℝ ℝ :=
+  ⟨fun x u x' => |u| ≤ uMax ∧ x' = x + u - d⟩
+
+/-- **Gap 5a Sharp Actuator-Saturation Escape Wall (`cbf_actuator_saturation_wall`):**
+Contrasts the exact actuation threshold on `x_{t+1} = x_t + u_t - d` (`|u_t| ≤ uMax`, `0 ≤ uMax`):
+1. **Sufficient authority (`d ≤ uMax`):** `u = uMax` certifies `Becoming.Viability.Kernel` on
+   `{x | 0 ≤ x}` for every `x₀ ≥ 0`.
+2. **Saturation failure (`uMax < d`):**
+   - For every `α ≥ 0` and every boundary-adjacent state `0 ≤ x` with `α * x < d - uMax`, NO
+     saturated control `|u| ≤ uMax` satisfies the CBF condition `(1 - α) * x ≤ x + u - d`;
+   - Every admissible run from `x₀` obeys `r.state t ≤ x₀ - t * (d - uMax)`, and the max-braking
+     run `u_t = uMax` exits `{x | 0 ≤ x}` in finite time, refuting `Becoming.Viability.Kernel`
+     from EVERY `x₀ : ℝ`. -/
+theorem cbf_actuator_saturation_wall {uMax : ℝ} (huMax : 0 ≤ uMax) :
+    (∀ d : ℝ, d ≤ uMax → ∀ x₀ : ℝ, 0 ≤ x₀ →
+      Becoming.Viability.Kernel (cbfSatProcess uMax d) (fun x => 0 ≤ x) x₀) ∧
+    (∀ d : ℝ, uMax < d →
+      (∀ (α x u : ℝ), 0 ≤ α → α * x < d - uMax → |u| ≤ uMax →
+        x + u - d < (1 - α) * x) ∧
+      (∀ (x₀ : ℝ) (r : Becoming.Run (cbfSatProcess uMax d)), r.state 0 = x₀ →
+        ∀ t : ℕ, r.state t ≤ x₀ - (t : ℝ) * (d - uMax)) ∧
+      (∀ x₀ : ℝ,
+        (∃ r : Becoming.Run (cbfSatProcess uMax d),
+          r.state 0 = x₀ ∧ ∃ t : ℕ, r.state t < 0) ∧
+        ¬ Becoming.Viability.Kernel (cbfSatProcess uMax d) (fun x => 0 ≤ x) x₀)) := by
+  refine ⟨?_, ?_⟩
+  · intro d hd x₀ hx₀
+    have hCert : Becoming.Viability.Certificate (cbfSatProcess uMax d)
+        (fun x => 0 ≤ x) (fun x => 0 ≤ x) :=
+      { within := fun _ hx => hx
+        closed := fun x u x' ⟨hu, hEq⟩ hx => by
+          subst hEq
+          have hu_ge : -uMax ≤ u := (abs_le.mp hu).1
+          linarith }
+    exact hCert.kernel hx₀
+  · intro d hd
+    have hDeltaPos : 0 < d - uMax := sub_pos.mpr hd
+    have hNoCBF : ∀ (α x u : ℝ), 0 ≤ α → α * x < d - uMax → |u| ≤ uMax →
+        x + u - d < (1 - α) * x := by
+      intro α x u _ hMargin hu
+      have hu_le : u ≤ uMax := (abs_le.mp hu).2
+      linarith
+    have hUpper : ∀ (x₀ : ℝ) (r : Becoming.Run (cbfSatProcess uMax d)),
+        r.state 0 = x₀ → ∀ t : ℕ, r.state t ≤ x₀ - (t : ℝ) * (d - uMax) := by
+      intro x₀ r h0 t
+      induction t with
+      | zero => simpa using h0.le
+      | succ t ih =>
+        rcases r.step t with ⟨hu, hEq⟩
+        have hu_le : r.act t ≤ uMax := (abs_le.mp hu).2
+        rw [hEq]
+        push_cast
+        linarith
+    refine ⟨hNoCBF, hUpper, fun x₀ => ?_⟩
+    let r : Becoming.Run (cbfSatProcess uMax d) :=
+      { state := fun t => x₀ - (t : ℝ) * (d - uMax)
+        act := fun _ => uMax
+        step := fun t => by
+          refine ⟨by rw [abs_of_nonneg huMax], ?_⟩
+          push_cast
+          ring }
+    obtain ⟨t, ht⟩ := exists_nat_gt (x₀ / (d - uMax))
+    have hExit : r.state t < 0 := by
+      have hMul : x₀ < (t : ℝ) * (d - uMax) := (div_lt_iff₀ hDeltaPos).mp ht
+      change x₀ - (t : ℝ) * (d - uMax) < 0
+      linarith
+    refine ⟨⟨r, rfl, t, hExit⟩, fun hKern => ?_⟩
+    have hReach : Becoming.Reach (cbfSatProcess uMax d) x₀ (r.state t) := by
+      simpa [Nat.zero_add] using r.reach 0 t
+    have hSafe := hKern (r.state t) hReach
+    linarith
+
+end ControlBarrierViability
+
+/-! ## Gap 5b: Stochastic KL-Control / MPPI ↔ `ProbabilityCore.DonskerVaradhan` -/
+
+section KLControlAndMPPI
+
+/-- KL-regularized stochastic trajectory optimization objective
+`E_q[L] + λ D_KL(q ‖ π)` over finite trajectory rollouts `S`. -/
+noncomputable def klControlObjective {U : Type*} (S : Finset U) (π L : U → ℝ) (lam : ℝ)
+    (q : U → ℝ) : ℝ :=
+  (∑ u ∈ S, q u * L u) + lam * ProbabilityCore.klDiv S q π
+
+/-- Optimal MPPI / KL-control Gibbs trajectory distribution
+`π_λ*(u) ∝ π(u) exp(-L(u) / λ)`. -/
+noncomputable def mppiOptimalLaw {U : Type*} (S : Finset U) (π L : U → ℝ) (lam : ℝ)
+    (u : U) : ℝ :=
+  tiltedLaw S π (fun x => -L x) (1 / lam) u
+
+/-- Optimal KL-control value function `-λ log ∑_{u ∈ S} π(u) exp(-L(u) / λ)`. -/
+noncomputable def klControlValue {U : Type*} (S : Finset U) (π L : U → ℝ) (lam : ℝ) : ℝ :=
+  -riskSensitiveValue S π (fun x => -L x) (1 / lam)
+
+/-- Exact sign-flipped reduction of `klControlObjective` to `ProbabilityCore.DonskerVaradhan.dvObjective`
+at inverse temperature `θ = 1 / λ`. -/
+theorem klControlObjective_eq_neg_dvObjective {U : Type*} (S : Finset U) (π L q : U → ℝ)
+    (lam : ℝ) :
+    klControlObjective S π L lam q =
+      -dvObjective S π (fun x => -L x) (1 / lam) q := by
+  unfold klControlObjective dvObjective
+  have hSum : (∑ u ∈ S, q u * -L u) = -(∑ u ∈ S, q u * L u) := by
+    simp only [mul_neg, Finset.sum_neg_distrib]
+  rw [hSum, one_div_one_div]
+  ring
+
+/-- Helper: `Filter.Tendsto` for finite sums of real-valued functions. -/
+theorem tendsto_finset_sum_robotics {U α : Type*} [DecidableEq U] (S : Finset U)
+    {F : Filter α} (f : U → α → ℝ) (L : U → ℝ)
+    (hf : ∀ u ∈ S, Filter.Tendsto (f u) F (nhds (L u))) :
+    Filter.Tendsto (fun a => ∑ u ∈ S, f u a) F (nhds (∑ u ∈ S, L u)) := by
+  induction S using Finset.induction_on with
+  | empty => simpa using tendsto_const_nhds
+  | insert u s hu ih =>
+    have hEq : (fun a => ∑ v ∈ insert u s, f v a) =
+        fun a => f u a + ∑ v ∈ s, f v a := by
+      funext a
+      exact Finset.sum_insert hu
+    rw [hEq, Finset.sum_insert hu]
+    exact (hf u (Finset.mem_insert_self u s)).add
+      (ih fun v hv => hf v (Finset.mem_insert_of_mem hv))
+
+/-- **Gap 5b Flagship (`kl_control_mppi_gibbs_optimality`):**
+For every full-support prior `π` on `S`, loss `L`, and temperature `λ > 0`:
+1. `mppiOptimalLaw S π L lam` is a simplex distribution on `S`;
+2. Every simplex control distribution `q` obeys the exact KL gap identity
+   `klControlObjective S π L lam q - klControlValue S π L lam = λ * D_KL(q ‖ mppiOptimalLaw S π L lam)`;
+3. `klControlValue S π L lam ≤ klControlObjective S π L lam q` globally;
+4. `mppiOptimalLaw S π L lam` uniquely attains `klControlValue S π L lam`. -/
+theorem kl_control_mppi_gibbs_optimality {U : Type*} (S : Finset U) (π L q : U → ℝ)
+    (hπ : IsFullSupportPrior S π) (hq : IsSimplexDist S q) {lam : ℝ} (hlam : 0 < lam) :
+    IsSimplexDist S (mppiOptimalLaw S π L lam) ∧
+    (klControlObjective S π L lam q - klControlValue S π L lam =
+      lam * ProbabilityCore.klDiv S q (mppiOptimalLaw S π L lam)) ∧
+    klControlValue S π L lam ≤ klControlObjective S π L lam q ∧
+    klControlObjective S π L lam (mppiOptimalLaw S π L lam) = klControlValue S π L lam ∧
+    (klControlObjective S π L lam q = klControlValue S π L lam ↔
+      ∀ u ∈ S, q u = mppiOptimalLaw S π L lam u) := by
+  have hθ : 0 < 1 / lam := one_div_pos.mpr hlam
+  have hGap := dv_gap_eq_kl S π (fun x => -L x) q hπ hq hθ
+  have hLe := dvObjective_le_riskSensitiveValue S π (fun x => -L x) q hπ hq hθ
+  have hTiltEq := dvObjective_tiltedLaw S π (fun x => -L x) hπ hθ
+  have hIff := dvObjective_eq_riskSensitiveValue_iff S π (fun x => -L x) q hπ hq hθ
+  refine ⟨tiltedLaw_isSimplexDist S π (fun x => -L x) (1 / lam) hπ, ?_, ?_, ?_, ?_⟩
+  · rw [klControlObjective_eq_neg_dvObjective, klControlValue, one_div_one_div] at *
+    unfold mppiOptimalLaw
+    linarith
+  · rw [klControlObjective_eq_neg_dvObjective, klControlValue]
+    linarith
+  · rw [klControlObjective_eq_neg_dvObjective, klControlValue]
+    unfold mppiOptimalLaw
+    linarith
+  · rw [klControlObjective_eq_neg_dvObjective, klControlValue]
+    unfold mppiOptimalLaw
+    constructor
+    · intro hEq
+      exact hIff.mp (by linarith)
+    · intro hAll
+      have hDV := hIff.mpr hAll
+      linarith
+
+/-- KL-control value limits at both temperature extremes (`λ → 0⁺` reckless infimum vs.
+`λ → +∞` passive prior expected loss). -/
+theorem kl_control_value_limits {U : Type*} (S : Finset U) (hNe : S.Nonempty) (π L : U → ℝ)
+    (hπ : IsFullSupportPrior S π) :
+    Filter.Tendsto (fun lam => klControlValue S π L lam)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (-S.sup' hNe (fun x => -L x))) ∧
+    Filter.Tendsto (fun lam => klControlValue S π L lam)
+      Filter.atTop (nhds (∑ u ∈ S, π u * L u)) := by
+  have hInvTop : Filter.Tendsto (fun lam : ℝ => (1 / lam : ℝ))
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop := by
+    simpa only [one_div] using tendsto_inv_nhdsGT_zero
+  have hInvZero : Filter.Tendsto (fun lam : ℝ => (1 / lam : ℝ))
+      Filter.atTop (nhdsWithin 0 (Set.Ioi 0)) :=
+    tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+      (by simpa only [one_div] using tendsto_inv_atTop_zero)
+      ((Filter.eventually_gt_atTop (0 : ℝ)).mono fun _ h => one_div_pos.mpr h)
+  refine ⟨?_, ?_⟩
+  · have hTop := (tendsto_riskSensitiveValue_atTop S hNe π (fun x => -L x) hπ).comp hInvTop
+    simpa [klControlValue, Function.comp_def] using hTop.neg
+  · have hZero := (tendsto_riskSensitiveValue_zero_right S π (fun x => -L x) hπ).comp hInvZero
+    have hNegSum : -(∑ u ∈ S, π u * -L u) = ∑ u ∈ S, π u * L u := by
+      simp only [mul_neg, Finset.sum_neg_distrib, neg_neg]
+    rw [← hNegSum]
+    simpa [klControlValue, Function.comp_def] using hZero.neg
+
+/-- Low-temperature reckless zero-support collapse (`λ → 0⁺`): on a 2-trajectory space `Bool`
+with `L true < L false`, `mppiOptimalLaw` drives backup weight `false` to `0` and concentrates
+entirely onto `true` (`→ 1`). -/
+theorem kl_control_low_temp_collapse (π L : Bool → ℝ)
+    (hπ : IsFullSupportPrior Finset.univ π) (hGap : L true < L false) :
+    Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π L lam false)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+    Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π L lam true)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) := by
+  have hInvTop : Filter.Tendsto (fun lam : ℝ => (1 / lam : ℝ))
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atTop := by
+    simpa only [one_div] using tendsto_inv_nhdsGT_zero
+  have hPiTrue : 0 < π true := hπ.1 true (Finset.mem_univ true)
+  have hPiFalse : 0 < π false := hπ.1 false (Finset.mem_univ false)
+  have hEvBound : ∀ᶠ lam in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      0 ≤ mppiOptimalLaw Finset.univ π L lam false ∧
+      mppiOptimalLaw Finset.univ π L lam false ≤
+        (π false / π true) * Real.exp (-((L false - L true) * (1 / lam))) := by
+    filter_upwards [self_mem_nhdsWithin] with lam (hlam : 0 < lam)
+    refine ⟨(tiltedLaw_pos Finset.univ π (fun x => -L x) (1 / lam) hπ
+      (Finset.mem_univ false)).le, ?_⟩
+    unfold mppiOptimalLaw tiltedLaw
+    have hZGe : π true * Real.exp ((1 / lam) * -L true) ≤
+        partitionFn Finset.univ π (fun x => -L x) (1 / lam) := by
+      unfold partitionFn
+      rw [Fintype.sum_bool]
+      have hFNonneg : 0 ≤ π false * Real.exp ((1 / lam) * -L false) :=
+        mul_nonneg hPiFalse.le (Real.exp_pos _).le
+      linarith
+    have hDenPos : 0 < π true * Real.exp ((1 / lam) * -L true) :=
+      mul_pos hPiTrue (Real.exp_pos _)
+    have hDivLe :
+        (π false * Real.exp ((1 / lam) * -L false)) /
+            partitionFn Finset.univ π (fun x => -L x) (1 / lam) ≤
+          (π false * Real.exp ((1 / lam) * -L false)) /
+            (π true * Real.exp ((1 / lam) * -L true)) :=
+      div_le_div_of_nonneg_left
+        (mul_nonneg hPiFalse.le (Real.exp_pos _).le) hDenPos hZGe
+    have hExpEq :
+        (π false * Real.exp ((1 / lam) * -L false)) /
+            (π true * Real.exp ((1 / lam) * -L true)) =
+          (π false / π true) * Real.exp (-((L false - L true) * (1 / lam))) := by
+      have hSub : Real.exp ((1 / lam) * -L false) / Real.exp ((1 / lam) * -L true) =
+          Real.exp (-((L false - L true) * (1 / lam))) := by
+        rw [← Real.exp_sub]
+        congr 1
+        ring
+      calc (π false * Real.exp ((1 / lam) * -L false)) /
+              (π true * Real.exp ((1 / lam) * -L true))
+          = (π false / π true) *
+              (Real.exp ((1 / lam) * -L false) / Real.exp ((1 / lam) * -L true)) := by ring
+        _ = (π false / π true) * Real.exp (-((L false - L true) * (1 / lam))) := by rw [hSub]
+    exact hDivLe.trans_eq hExpEq
+  have hDeltaPos : 0 < L false - L true := sub_pos.mpr hGap
+  have hArgBot : Filter.Tendsto (fun lam : ℝ => -((L false - L true) * (1 / lam)))
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
+    Filter.tendsto_neg_atBot_iff.mpr (hInvTop.const_mul_atTop hDeltaPos)
+  have hUpperZero : Filter.Tendsto
+      (fun lam : ℝ => (π false / π true) * Real.exp (-((L false - L true) * (1 / lam))))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+    simpa using (Real.tendsto_exp_atBot.comp hArgBot).const_mul (π false / π true)
+  have hFalseZero : Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π L lam false)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpperZero
+      (hEvBound.mono fun _ h => h.1) (hEvBound.mono fun _ h => h.2)
+  have hTrueOne : Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π L lam true)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 1) := by
+    have hSumOne : (fun lam : ℝ => mppiOptimalLaw Finset.univ π L lam true) =
+        fun lam => 1 - mppiOptimalLaw Finset.univ π L lam false := by
+      funext lam
+      have hSum := sum_tiltedLaw Finset.univ π (fun x => -L x) (1 / lam) hπ
+      rw [Fintype.sum_bool] at hSum
+      unfold mppiOptimalLaw
+      linarith
+    rw [hSumOne]
+    have hSub : Filter.Tendsto (fun lam => 1 - mppiOptimalLaw Finset.univ π L lam false)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 - 0)) :=
+      (tendsto_const_nhds : Filter.Tendsto (fun _ : ℝ => (1 : ℝ)) _ (nhds 1)).sub hFalseZero
+    simpa using hSub
+  exact ⟨hFalseZero, hTrueOne⟩
+
+/-- High-temperature passive uncontrolled drift limit (`λ → +∞`): `mppiOptimalLaw S π L lam u → π u`
+pointwise and expected trajectory loss converges to passive prior expectation `∑ u ∈ S, π u * L u`. -/
+theorem kl_control_passive_drift_limit {U : Type*} (S : Finset U) (π L : U → ℝ)
+    (hπ : IsFullSupportPrior S π) :
+    (∀ u ∈ S, Filter.Tendsto (fun lam => mppiOptimalLaw S π L lam u)
+      Filter.atTop (nhds (π u))) ∧
+    Filter.Tendsto (fun lam => ∑ u ∈ S, mppiOptimalLaw S π L lam u * L u)
+      Filter.atTop (nhds (∑ u ∈ S, π u * L u)) ∧
+    (∀ B : ℝ, B < ∑ u ∈ S, π u * L u →
+      ∀ᶠ lam in Filter.atTop, B < ∑ u ∈ S, mppiOptimalLaw S π L lam u * L u) := by
+  classical
+  have hTermTend : ∀ u ∈ S,
+      Filter.Tendsto (fun lam : ℝ => π u * Real.exp ((1 / lam) * -L u))
+        Filter.atTop (nhds (π u)) := by
+    intro u _
+    have hArg : Filter.Tendsto (fun lam : ℝ => (1 / lam) * -L u) Filter.atTop (nhds 0) := by
+      have h := tendsto_inv_atTop_zero.mul_const (-L u)
+      simpa [one_div, zero_mul] using h
+    have hExp : Filter.Tendsto (fun lam : ℝ => Real.exp ((1 / lam) * -L u))
+        Filter.atTop (nhds 1) := by
+      simpa [Real.exp_zero] using Real.continuous_exp.continuousAt.tendsto.comp hArg
+    simpa [mul_one] using hExp.const_mul (π u)
+  have hZTend : Filter.Tendsto
+      (fun lam : ℝ => partitionFn S π (fun x => -L x) (1 / lam))
+      Filter.atTop (nhds 1) := by
+    have hS := tendsto_finset_sum_robotics S
+      (fun u lam => π u * Real.exp ((1 / lam) * -L u)) π hTermTend
+    simpa [partitionFn, hπ.2] using hS
+  have hLawTend : ∀ u ∈ S,
+      Filter.Tendsto (fun lam => mppiOptimalLaw S π L lam u) Filter.atTop (nhds (π u)) := by
+    intro u hu
+    unfold mppiOptimalLaw tiltedLaw
+    simpa [div_one] using (hTermTend u hu).div hZTend one_ne_zero
+  have hLossTend : Filter.Tendsto
+      (fun lam => ∑ u ∈ S, mppiOptimalLaw S π L lam u * L u)
+      Filter.atTop (nhds (∑ u ∈ S, π u * L u)) := by
+    refine tendsto_finset_sum_robotics S
+      (fun u lam => mppiOptimalLaw S π L lam u * L u) (fun u => π u * L u) ?_
+    intro u hu
+    exact (hLawTend u hu).mul_const (L u)
+  exact ⟨hLawTend, hLossTend, fun B hB => hLossTend.eventually (Ioi_mem_nhds hB)⟩
+
+/-- **Gap 5b Dual Temperature Walls (`kl_control_dual_temperature_walls`):**
+Unifies the two failure walls flanking `λ ∈ (0, ∞)` in KL-control / MPPI:
+1. **Value limits:** `λ → 0⁺` collapses value to the reckless infimum `-S.sup' hNe (-L)`, while
+   `λ → +∞` collapses value to passive expected loss `∑ u ∈ S, π u * L u`.
+2. **High-temperature passive drift wall (`λ → +∞`):** `mppiOptimalLaw S π L lam u → π u` and
+   expected loss violates any threshold `B < ∑ u ∈ S, π u * L u` for all sufficiently large `λ`.
+3. **Low-temperature reckless zero-support wall (`λ → 0⁺`):** on a 2-trajectory space `Bool` with
+   `L₂ true < L₂ false`, backup mode weight collapses to `0` and optimal mode concentrates to `1`. -/
+theorem kl_control_dual_temperature_walls {U : Type*} (S : Finset U) (hNe : S.Nonempty)
+    (π L : U → ℝ) (hπ : IsFullSupportPrior S π) :
+    (Filter.Tendsto (fun lam => klControlValue S π L lam)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds (-S.sup' hNe (fun x => -L x))) ∧
+      Filter.Tendsto (fun lam => klControlValue S π L lam)
+        Filter.atTop (nhds (∑ u ∈ S, π u * L u))) ∧
+    ((∀ u ∈ S, Filter.Tendsto (fun lam => mppiOptimalLaw S π L lam u)
+        Filter.atTop (nhds (π u))) ∧
+      Filter.Tendsto (fun lam => ∑ u ∈ S, mppiOptimalLaw S π L lam u * L u)
+        Filter.atTop (nhds (∑ u ∈ S, π u * L u)) ∧
+      (∀ B : ℝ, B < ∑ u ∈ S, π u * L u →
+        ∀ᶠ lam in Filter.atTop, B < ∑ u ∈ S, mppiOptimalLaw S π L lam u * L u)) ∧
+    (∀ (π₂ L₂ : Bool → ℝ), IsFullSupportPrior Finset.univ π₂ → L₂ true < L₂ false →
+      Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π₂ L₂ lam false)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
+      Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π₂ L₂ lam true)
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)) :=
+  ⟨kl_control_value_limits S hNe π L hπ,
+   kl_control_passive_drift_limit S π L hπ,
+   kl_control_low_temp_collapse⟩
+
+end KLControlAndMPPI
+
+/-! ## Gap 5c: POMDP Belief Aliasing (`FiberSplit`) & Action Chunking Delay Wall -/
+
+section POMDPAndActionChunking
+
+/-- Position-only sensor projection hiding velocity `s.2`. -/
+def pomdpSensorObs (s : ℝ × ℝ) : ℝ := s.1
+
+/-- Single-step velocity-assisted position update `p' = p + v + u`. -/
+def pomdpVelocityStep (s : ℝ × ℝ) (u : ℝ) : ℝ := s.1 + s.2 + u
+
+/-- Viability predicate: there exists a unit-bounded control `|u| ≤ 1` keeping `0 ≤ p'`. -/
+def pomdpCanSave (s : ℝ × ℝ) : Prop :=
+  ∃ u : ℝ, |u| ≤ 1 ∧ 0 ≤ pomdpVelocityStep s u
+
+/-- Two-sided stabilizing corridor safety under control `u`: `|v + u| ≤ 1/2`. -/
+def pomdpCorridorSafe (s : ℝ × ℝ) (u : ℝ) : Prop :=
+  |s.2 + u| ≤ (1 / 2 : ℝ)
+
+/-- General sensor-aliasing lemma: any two states `x₁, x₂` with `obs x₁ = obs x₂` that split
+`Safe` induce `Becoming.Kernel.Modal.FiberSplit obs Safe` and refute `obs`-closure. -/
+theorem sensor_aliasing_induces_fiberSplit {X O : Type*} (obs : X → O) (Safe : X → Prop)
+    {x₁ x₂ : X} (hEq : obs x₁ = obs x₂) (h1 : Safe x₁) (h2 : ¬ Safe x₂) :
+    Becoming.Kernel.Modal.FiberSplit obs Safe ∧
+    ¬ Becoming.Kernel.Modal.Closed (fun a b => obs a = obs b) Safe :=
+  let hFib : Becoming.Kernel.Modal.FiberSplit obs Safe := ⟨x₁, x₂, hEq, h1, h2⟩
+  ⟨hFib, Becoming.Kernel.Modal.not_closed_of_fiberSplit hFib⟩
+
+/-- **Gap 5c Part 1 (`pomdp_sensor_aliasing_fiberSplit`):**
+1. General sensor-aliasing theorem (`Type`-level): aliased states splitting `Safe` induce
+   `Becoming.Kernel.Modal.FiberSplit obs Safe` and refute `obs`-closure.
+2. Concrete latent-velocity aliasing witness: `(1, 0)` and `(1, -3)` share `pomdpSensorObs = 1`,
+   inducing `FiberSplit pomdpSensorObs pomdpCanSave`.
+3. Non-doomed policy-aliasing witness: `(0, 1)` and `(0, -1)` are both individually salvageable
+   under `pomdpCorridorSafe`, yet share `pomdpSensorObs = 0`, so EVERY memoryless sensor-factored
+   policy `π : ℝ → ℝ` fails on at least one branch (`FiberSplit` for fixed action `-1`). -/
+theorem pomdp_sensor_aliasing_fiberSplit :
+    (∀ {X O : Type} (obs : X → O) (Safe : X → Prop) {x₁ x₂ : X},
+      obs x₁ = obs x₂ → Safe x₁ → ¬ Safe x₂ →
+      Becoming.Kernel.Modal.FiberSplit obs Safe ∧
+      ¬ Becoming.Kernel.Modal.Closed (fun a b => obs a = obs b) Safe) ∧
+    (Becoming.Kernel.Modal.FiberSplit pomdpSensorObs pomdpCanSave ∧
+     ¬ Becoming.Kernel.Modal.Closed (fun a b => pomdpSensorObs a = pomdpSensorObs b) pomdpCanSave) ∧
+    (pomdpCorridorSafe ((0 : ℝ), (1 : ℝ)) (-1) ∧
+     pomdpCorridorSafe ((0 : ℝ), (-1 : ℝ)) 1 ∧
+     (∀ π : ℝ → ℝ,
+       ¬ (pomdpCorridorSafe ((0 : ℝ), (1 : ℝ)) (π (pomdpSensorObs ((0 : ℝ), (1 : ℝ)))) ∧
+          pomdpCorridorSafe ((0 : ℝ), (-1 : ℝ)) (π (pomdpSensorObs ((0 : ℝ), (-1 : ℝ)))))) ∧
+     Becoming.Kernel.Modal.FiberSplit pomdpSensorObs
+       (fun s => pomdpCorridorSafe s (-1))) := by
+  have hGood : pomdpCanSave ((1 : ℝ), (0 : ℝ)) :=
+    ⟨0, by norm_num, by simp [pomdpVelocityStep]⟩
+  have hBad : ¬ pomdpCanSave ((1 : ℝ), (-3 : ℝ)) := by
+    rintro ⟨u, hu, hNonneg⟩
+    have hu_le : u ≤ 1 := (abs_le.mp hu).2
+    simp only [pomdpVelocityStep] at hNonneg
+    linarith
+  have hLatent := sensor_aliasing_induces_fiberSplit pomdpSensorObs pomdpCanSave
+    (x₁ := ((1 : ℝ), (0 : ℝ))) (x₂ := ((1 : ℝ), (-3 : ℝ))) rfl hGood hBad
+  have hR : pomdpCorridorSafe ((0 : ℝ), (1 : ℝ)) (-1) := by
+    simp [pomdpCorridorSafe]
+  have hL : pomdpCorridorSafe ((0 : ℝ), (-1 : ℝ)) 1 := by
+    simp [pomdpCorridorSafe]
+  have hNotL : ¬ pomdpCorridorSafe ((0 : ℝ), (-1 : ℝ)) (-1) := by
+    simp only [pomdpCorridorSafe]
+    norm_num
+  have hNoPol : ∀ π : ℝ → ℝ,
+      ¬ (pomdpCorridorSafe ((0 : ℝ), (1 : ℝ)) (π (pomdpSensorObs ((0 : ℝ), (1 : ℝ)))) ∧
+         pomdpCorridorSafe ((0 : ℝ), (-1 : ℝ)) (π (pomdpSensorObs ((0 : ℝ), (-1 : ℝ))))) := by
+    intro π ⟨h1, h2⟩
+    simp only [pomdpCorridorSafe, pomdpSensorObs] at h1 h2
+    have h1' := abs_le.mp h1
+    have h2' := abs_le.mp h2
+    linarith
+  have hSplitFixed : Becoming.Kernel.Modal.FiberSplit pomdpSensorObs
+      (fun s => pomdpCorridorSafe s (-1)) :=
+    ⟨((0 : ℝ), (1 : ℝ)), ((0 : ℝ), (-1 : ℝ)), rfl, hR, hNotL⟩
+  exact ⟨fun obs Safe hEq h1 h2 => sensor_aliasing_induces_fiberSplit obs Safe hEq h1 h2,
+    hLatent, ⟨hR, hL, hNoPol, hSplitFixed⟩⟩
+
+/-- Open-loop trajectory state under action chunk `u : ℕ → ℝ` and disturbance `w : ℕ → ℝ`. -/
+def chunkStepState (x₀ : ℝ) (u w : ℕ → ℝ) : ℕ → ℝ
+  | 0 => x₀
+  | t + 1 => chunkStepState x₀ u w t + u t + w t
+
+/-- Exact disturbance accumulation along an `H`-step open-loop action chunk. -/
+theorem chunkStepState_eq_nominal_add_sum (x₀ : ℝ) (u w : ℕ → ℝ) (t : ℕ) :
+    chunkStepState x₀ u w t =
+      chunkStepState x₀ u (fun _ => 0) t + ∑ k ∈ Finset.range t, w k := by
+  induction t with
+  | zero => simp [chunkStepState]
+  | succ t ih =>
+    rw [chunkStepState, chunkStepState, ih, Finset.sum_range_succ]
+    ring
+
+/-- **Gap 5c Part 2 (`action_chunking_open_loop_delay_wall`):**
+1. Under any bounded disturbance `|w_t| ≤ wMax` (`0 ≤ wMax`), `H`-step open-loop Action Chunking
+   degrades the safety margin by at most `H * wMax` and suffers exact worst-case degradation
+   `H * wMax` under `w_adv _ := -wMax`.
+2. Whenever nominal `H`-step headroom satisfies `chunkStepState x₀ u (fun _ => 0) H < H * wMax`,
+   admissible disturbance `w_adv` drives `chunkStepState x₀ u w_adv H < 0` (barrier breach).
+3. Contrast with `1`-step closed-loop feedback: whenever `wMax ≤ x₀`, closed-loop per-step
+   disturbance compensation certifies eternal `Becoming.Viability.Kernel` on `{x | 0 ≤ x}`, even
+   when `x₀ < H * wMax` causes an open-loop chunk (`u _ = 0`) to breach. -/
+theorem action_chunking_open_loop_delay_wall {wMax : ℝ} (hw : 0 ≤ wMax) :
+    (∀ (x₀ : ℝ) (u w : ℕ → ℝ) (H : ℕ),
+      (∀ k < H, |w k| ≤ wMax) →
+      chunkStepState x₀ u (fun _ => 0) H - (H : ℝ) * wMax ≤ chunkStepState x₀ u w H) ∧
+    (∀ (x₀ : ℝ) (u : ℕ → ℝ) (H : ℕ),
+      let wAdv : ℕ → ℝ := fun _ => -wMax
+      (∀ t, |wAdv t| ≤ wMax) ∧
+      chunkStepState x₀ u wAdv H = chunkStepState x₀ u (fun _ => 0) H - (H : ℝ) * wMax ∧
+      (chunkStepState x₀ u (fun _ => 0) H < (H : ℝ) * wMax →
+        chunkStepState x₀ u wAdv H < 0)) ∧
+    (∀ (x₀ : ℝ) (H : ℕ), wMax ≤ x₀ → x₀ < (H : ℝ) * wMax →
+      let clSys : DiscreteCBFSystem ℝ ℝ :=
+        { step := fun _ w => x₀ + w
+          adm := fun _ w => |w| ≤ wMax
+          h := id
+          alpha := 1
+          alpha_nonneg := zero_le_one
+          alpha_le_one := le_rfl
+          cbf_decay := fun _ w hadm _ => by
+            have hw_ge : -wMax ≤ w := (abs_le.mp hadm).1
+            simp only [sub_self, zero_mul, id_eq]
+            linarith }
+      Becoming.Viability.Kernel (cbfProcess clSys) (fun x => 0 ≤ x) x₀ ∧
+      chunkStepState x₀ (fun _ => 0) (fun _ => -wMax) H < 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x₀ u w H hBound
+    rw [chunkStepState_eq_nominal_add_sum]
+    have hSum : -((H : ℝ) * wMax) ≤ ∑ k ∈ Finset.range H, w k := by
+      have hNeg : ∀ k ∈ Finset.range H, -wMax ≤ w k := fun k hk =>
+        (abs_le.mp (hBound k (Finset.mem_range.mp hk))).1
+      have hLe := Finset.sum_le_sum hNeg
+      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hLe
+      linarith
+    linarith
+  · intro x₀ u H wAdv
+    have hAdm : ∀ t, |wAdv t| ≤ wMax := fun _ => by
+      dsimp only [wAdv]
+      rw [abs_neg, abs_of_nonneg hw]
+    have hExact :
+        chunkStepState x₀ u wAdv H = chunkStepState x₀ u (fun _ => 0) H - (H : ℝ) * wMax := by
+      rw [chunkStepState_eq_nominal_add_sum]
+      simp only [wAdv, Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      ring
+    refine ⟨hAdm, hExact, fun hHead => ?_⟩
+    rw [hExact]
+    linarith
+  · intro x₀ H hCL hOL clSys
+    have hInit : 0 ≤ clSys.h x₀ := le_trans hw hCL
+    have hKern : Becoming.Viability.Kernel (cbfProcess clSys) (fun x => 0 ≤ x) x₀ :=
+      (cbf_safeSet_certificate clSys (fun _ hx => hx)).kernel hInit
+    have hNom : ∀ t : ℕ, chunkStepState x₀ (fun _ => 0) (fun _ => 0) t = x₀ := by
+      intro t
+      induction t with
+      | zero => rfl
+      | succ t ih => simp [chunkStepState, ih]
+    have hBreach : chunkStepState x₀ (fun _ => 0) (fun _ => -wMax) H < 0 := by
+      rw [chunkStepState_eq_nominal_add_sum, hNom H]
+      simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+      linarith
+    exact ⟨hKern, hBreach⟩
+
+end POMDPAndActionChunking
+
+/-! ## Gap 5d: Non-Smooth Contact Switching Blindness -/
+
+section NonSmoothContactSwitching
+
+/-- Piecewise-affine hybrid contact-switching transition map:
+in free space (`0 < x`), smooth contracting linear mode `aFree * x + u`;
+upon contact (`x ≤ 0`), contact stiffness `aContact * x + u` minus discontinuous impact jump `jump`. -/
+def contactSwitchNext (aFree aContact jump x u : ℝ) : ℝ :=
+  if 0 < x then aFree * x + u else aContact * x + u - jump
+
+/-- **Gap 5d Wall (`nonsmooth_contact_gradient_blindness_wall`):**
+For any free-space contraction `aFree ∈ (0, 1)`, contact slope `aContact`, and impact jump `jump > 0`:
+1. At every free-space state `x₀ > 0`, `contactSwitchNext` is locally identical to `aFree * x + u`
+   and has exact smooth derivative `aFree`.
+2. Smooth unforced free-space extrapolation `freeLin x = aFree * x` keeps every `x₀ > 0` strictly
+   positive (`aFree ^ t * x₀ > 0`) for all `t : ℕ`.
+3. At the contact surface `x = 0`, `contactSwitchNext` is discontinuous (`¬ ContinuousAt ... 0`),
+   and diverges from the smooth extrapolation by exact impact jump `jump` (`-jump < -(jump / 2) < 0`
+   at `u = 0`). -/
+theorem nonsmooth_contact_gradient_blindness_wall
+    {aFree aContact jump : ℝ} (haPos : 0 < aFree) (_haLt : aFree < 1) (hJump : 0 < jump) :
+    (∀ (x₀ u : ℝ), 0 < x₀ →
+      HasDerivAt (fun x => contactSwitchNext aFree aContact jump x u) aFree x₀) ∧
+    (∀ (x₀ : ℝ) (t : ℕ), 0 < x₀ →
+      0 < Nat.iterate (fun x => aFree * x) t x₀ ∧
+      Nat.iterate (fun x => aFree * x) t x₀ = aFree ^ t * x₀) ∧
+    (∀ u : ℝ,
+      ¬ ContinuousAt (fun x => contactSwitchNext aFree aContact jump x u) 0 ∧
+      |(aFree * 0 + u) - contactSwitchNext aFree aContact jump 0 u| = jump) ∧
+    contactSwitchNext aFree aContact jump 0 0 = -jump ∧
+    contactSwitchNext aFree aContact jump 0 0 < -(jump / 2) := by
+  have hNotZeroLt : ¬ ((0 : ℝ) < 0) := lt_irrefl 0
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro x₀ u hx₀
+    have hLin : HasDerivAt (fun x : ℝ => aFree * x + u) aFree x₀ := by
+      simpa using ((hasDerivAt_id x₀).const_mul aFree).add_const u
+    have hEv : (fun x => contactSwitchNext aFree aContact jump x u) =ᶠ[nhds x₀]
+        (fun x => aFree * x + u) :=
+      Filter.eventuallyEq_of_mem (isOpen_Ioi.mem_nhds hx₀) fun x (hx : 0 < x) => by
+        simp [contactSwitchNext, hx]
+    exact hLin.congr_of_eventuallyEq hEv
+  · intro x₀ t hx₀
+    induction t with
+    | zero => simp [hx₀]
+    | succ t ih =>
+      obtain ⟨_, hEq⟩ := ih
+      have hStep : Nat.iterate (fun x => aFree * x) (t + 1) x₀ = aFree ^ (t + 1) * x₀ := by
+        rw [Function.iterate_succ_apply', hEq, pow_succ']
+        ring
+      exact ⟨hStep ▸ mul_pos (pow_pos haPos _) hx₀, hStep⟩
+  · intro u
+    have hDiscont : ¬ ContinuousAt (fun x => contactSwitchNext aFree aContact jump x u) 0 := by
+      intro hCont
+      let s : ℕ → ℝ := fun n => (1 : ℝ) / ((n : ℝ) + 1)
+      have hs : Filter.Tendsto s Filter.atTop (nhds 0) :=
+        tendsto_one_div_add_atTop_nhds_zero_nat
+      have hFree : Filter.Tendsto (fun n => contactSwitchNext aFree aContact jump (s n) u)
+          Filter.atTop (nhds u) := by
+        have hEq : (fun n => contactSwitchNext aFree aContact jump (s n) u) =
+            fun n => aFree * s n + u := by
+          funext n
+          have hPos : 0 < s n := div_pos zero_lt_one (by positivity)
+          simp [contactSwitchNext, hPos]
+        rw [hEq]
+        have hLim : Filter.Tendsto (fun n => aFree * s n + u) Filter.atTop
+            (nhds (aFree * 0 + u)) :=
+          (hs.const_mul aFree).add tendsto_const_nhds
+        simpa using hLim
+      have hAtZero : Filter.Tendsto (fun n => contactSwitchNext aFree aContact jump (s n) u)
+          Filter.atTop (nhds (u - jump)) := by
+        have hVal : contactSwitchNext aFree aContact jump 0 u = u - jump := by
+          simp [contactSwitchNext, hNotZeroLt]
+        rw [← hVal]
+        exact hCont.tendsto.comp hs
+      have hEq : u = u - jump := tendsto_nhds_unique hFree hAtZero
+      linarith
+    have hJumpEq : |(aFree * 0 + u) - contactSwitchNext aFree aContact jump 0 u| = jump := by
+      simp [contactSwitchNext, hNotZeroLt, abs_of_pos hJump]
+    exact ⟨hDiscont, hJumpEq⟩
+  · simp [contactSwitchNext, hNotZeroLt]
+  · simp only [contactSwitchNext, hNotZeroLt, if_false, mul_zero, add_zero, zero_sub]
+    linarith
+
+end NonSmoothContactSwitching
+
+/-! ## Dual Permanent Boundaries (`验 ⊭` and `独 ⊭`) -/
+
+section PermanentBoundaries
+
+/-- Finite-prefix extractor over `T + 1` steps of a robotics barrier/margin trace. -/
+def roboticsTrajectoryPrefix (T : ℕ) (tr : ℕ → ℝ) : Fin (T + 1) → ℝ :=
+  fun i => tr i.1
+
+/-- **Model-World Boundary (`验 ⊭`, `robotics_finite_prefix_never_certifies`):**
+Finite-prefix observation (`T + 1` steps) of a robot's barrier trajectory never certifies safety on
+unseen future steps (e.g., unobserved contact switching or actuator saturation):
+no prefix-closed classifier is both complete and sound, and every sound finite-prefix Boolean
+monitor must pass an escaping trajectory (`Becoming.FinitePrefixFirewall`). -/
+theorem robotics_finite_prefix_never_certifies (T : ℕ)
+    {safeVal badVal : ℝ} (hSafe : 0 ≤ safeVal) (hBad : badVal < 0) :
+    let trSafe : ℕ → ℝ := fun _ => safeVal
+    let trSwitch : ℕ → ℝ := fun t => if t ≤ T then safeVal else badVal
+    roboticsTrajectoryPrefix T trSafe = roboticsTrajectoryPrefix T trSwitch ∧
+    ((∀ t, 0 ≤ trSafe t) ∧ ¬ (∀ t, 0 ≤ trSwitch t)) ∧
+    (∀ cert : (ℕ → ℝ) → Prop,
+      Closed (fun a b => roboticsTrajectoryPrefix T a = roboticsTrajectoryPrefix T b) cert →
+      ¬ ((∀ tr, (∀ t, 0 ≤ tr t) → cert tr) ∧ (∀ tr, cert tr → ∀ t, 0 ≤ tr t))) ∧
+    (∀ refutes : (Fin (T + 1) → ℝ) → Bool,
+      (∀ tr, (∀ t, 0 ≤ tr t) → refutes (roboticsTrajectoryPrefix T tr) = false) →
+      refutes (roboticsTrajectoryPrefix T trSwitch) = false) := by
+  intro trSafe trSwitch
+  have hAgree : roboticsTrajectoryPrefix T trSafe = roboticsTrajectoryPrefix T trSwitch := by
+    funext i
+    simp only [roboticsTrajectoryPrefix, trSafe, trSwitch, if_pos (Nat.le_of_lt_succ i.isLt)]
+  have hYes : ∀ t, 0 ≤ trSafe t := fun _ => hSafe
+  have hNo : ¬ (∀ t, 0 ≤ trSwitch t) := by
+    intro hAll
+    have h1 := hAll (T + 1)
+    have hNotLe : ¬ (T + 1 ≤ T) := Nat.not_succ_le_self T
+    simp only [trSwitch, if_neg hNotLe] at h1
+    linarith
+  refine ⟨hAgree, ⟨hYes, hNo⟩, fun cert hClosed => ?_, fun refutes hSound => ?_⟩
+  · exact (agree_refutes_exact_classifier
+      (Agree := fun a b => roboticsTrajectoryPrefix T a = roboticsTrajectoryPrefix T b)
+      (TailProp := fun tr => ∀ t, 0 ≤ tr t)
+      hAgree hYes hNo cert hClosed).2.2
+  · let prefFixed : ℕ → (ℕ → ℝ) → Fin (T + 1) → ℝ := fun _ tr => roboticsTrajectoryPrefix T tr
+    exact sound_prefix_monitor_passes_bad prefFixed T
+      (TailProp := fun tr => ∀ t, 0 ≤ tr t) hAgree hYes refutes hSound
+
+/-- Satisfiable continuous-control / robotics dynamical law `(α, λ, wMax)`, parameter-independent
+of normative orientation `v : Bool`. -/
+def RoboticsDynamicsLaw (p : ℝ × ℝ × ℝ) (_v : Bool) : Prop :=
+  let (alpha, lam, wMax) := p
+  0 ≤ alpha ∧ alpha ≤ 1 ∧ 0 < lam ∧ 0 ≤ wMax
+
+/-- **Law-Norm Boundary (`独 ⊭`, `robotics_dynamics_not_entails_normative`):**
+Satisfying CBF / KL-control / disturbance-envelope dynamical laws (`RoboticsDynamicsLaw`) is
+`Becoming.Kernel.Modal.ParamIndep` and `Becoming.EvaluativeIndependence.Independent`, so physical
+control laws alone never entail a normative choice (`v = true` or `v = false`). -/
+theorem robotics_dynamics_not_entails_normative :
+    ParamIndep RoboticsDynamicsLaw ∧
+    Becoming.EvaluativeIndependence.Independent RoboticsDynamicsLaw ∧
+    ¬ (∀ p v, RoboticsDynamicsLaw p v → v = true) ∧
+    ¬ (∀ p v, RoboticsDynamicsLaw p v → v = false) := by
+  have hInd : ParamIndep RoboticsDynamicsLaw := fun _ _ _ h => h
+  have hEvInd : Becoming.EvaluativeIndependence.Independent RoboticsDynamicsLaw := hInd
+  let p0 : ℝ × ℝ × ℝ := (1 / 2, 1, 1 / 4)
+  have hHoldsFalse : RoboticsDynamicsLaw p0 false :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+  have hHoldsTrue : RoboticsDynamicsLaw p0 true :=
+    ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
+  have hNotTrue : ¬ (∀ p v, RoboticsDynamicsLaw p v → v = true) :=
+    hInd.cannot_entail hHoldsFalse (v₀ := false) (fun h => Bool.noConfusion h)
+  have hNotFalse : ¬ (∀ p v, RoboticsDynamicsLaw p v → v = false) :=
+    hInd.cannot_entail hHoldsTrue (v₀ := true) (fun h => Bool.noConfusion h)
+  exact ⟨hInd, hEvInd, hNotTrue, hNotFalse⟩
+
+end PermanentBoundaries
+
+end RobustInternalModelStability

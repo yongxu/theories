@@ -32,6 +32,7 @@
         "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
         "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
         "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
+        "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry",
         "StatisticalLearningBounds"
       ]
     },
@@ -415,6 +416,51 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nopen StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nexample : metaBoolMean (fun x => metaWalsh (Finset.univ : Finset (Fin 3)) x * metaWalsh ({0} : Finset (Fin 3)) x) = 0 :=\n  (meta_pure_k_parity_zero_low_order_gradient_wall (k := 3) (Finset.univ : Finset (Fin 3)) (by simp) (fun _ => 0)).1 {0} (by simp)\n",
       "body": "import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nopen StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nexample : metaBoolMean (fun x => metaWalsh (Finset.univ : Finset (Fin 3)) x * metaWalsh ({0} : Finset (Fin 3)) x) = 1 := by\n  have h := (meta_pure_k_parity_zero_low_order_gradient_wall (k := 3) (Finset.univ : Finset (Fin 3)) (by simp) (fun _ => 0)).1 {0} (by simp)\n  linarith\n"
+    },
+    {
+      "name": "reject_sorry_in_rlvr_mup",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry",
+      "source_rel": "StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem fake_rlvr_mup_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_private_in_rlvr_mup",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry",
+      "source_rel": "StatisticalLearningBounds/OnlineRLVRAndMuPGeometry.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate def fakeRlvrPriv : Nat := 0\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "neg_rlvr_verifier_coverage_decidable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nexample : ¬ ∃ d : ℝ → Prop, ∀ π : Fin 2 → ℝ, (0 < rlvrPassK ({1} : Finset (Fin 2)) π 2 ∧ 0 < rlvrShannonEntropy (Finset.univ : Finset (Fin 2)) π) ↔ d (rlvrPass1 (Finset.univ : Finset (Fin 2)) π) :=\n  rlvr_verifier_only_coverage_fiber_split_witness.2.2.2.2.2.2.2\n",
+      "body": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nexample : ∃ d : ℝ → Prop, ∀ π : Fin 2 → ℝ, (0 < rlvrPassK ({1} : Finset (Fin 2)) π 2 ∧ 0 < rlvrShannonEntropy (Finset.univ : Finset (Fin 2)) π) ↔ d (rlvrPass1 (Finset.univ : Finset (Fin 2)) π) := by\n  have h := rlvr_verifier_only_coverage_fiber_split_witness.2.2.2.2.2.2.2\n  exact False.elim (h (by assumption))\n"
+    },
+    {
+      "name": "neg_mup_ntk_keeps_feature_learning",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nexample : |mupHiddenUpdate 4 1 0 (-1) 1 1| = 1 := by\n  have h := ((mup_scaling_window_trichotomy (η₀ := 1) (e := 1) zero_lt_one one_ne_zero).2.2.2.2.2 1 0 (-1) (-1) (by norm_num) rfl (by norm_num) 4 (by omega)).1\n  norm_num at h\n  exact h\n",
+      "body": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nexample : |mupHiddenUpdate 4 (1 / 2) 0 0 1 1| = 1 := by\n  have h := mup_hidden_update_abs (w := 4) (by omega) (1 / 2) 0 0 1 1\n  norm_num at h\n  linarith\n"
+    },
+    {
+      "name": "neg_eos2_single_mode_stabilizes_both",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry StatisticalLearningBounds.EdgeOfStabilitySelfStabilization StatisticalLearningBounds.MaxMarginOptimizerGeometry\nexample : 0 < eucDot (![0, 1] : Fin 2 → ℝ) (eos_centralFlowDrift 1 ![-1, -1] ![1, 0] 2) :=\n  ((eos2_multi_eigenvalue_central_flow_breakdown (η := 1) (S₁₀ := 3) (S₂₀ := 3) zero_lt_one (by norm_num) (by norm_num)).2.2.2.2.2.2.2.1 2).2\n",
+      "body": "import StatisticalLearningBounds.OnlineRLVRAndMuPGeometry\nopen StatisticalLearningBounds.OnlineRLVRAndMuPGeometry StatisticalLearningBounds.EdgeOfStabilitySelfStabilization StatisticalLearningBounds.MaxMarginOptimizerGeometry\nexample : eucDot (![0, 1] : Fin 2 → ℝ) (eos_centralFlowDrift 1 ![-1, -1] ![1, 0] 2) ≤ 0 := by\n  have h := ((eos2_multi_eigenvalue_central_flow_breakdown (η := 1) (S₁₀ := 3) (S₂₀ := 3) zero_lt_one (by norm_num) (by norm_num)).2.2.2.2.2.2.2.1 2).2\n  linarith\n"
     }
   ]
 }
