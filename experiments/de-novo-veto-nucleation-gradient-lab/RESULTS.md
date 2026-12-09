@@ -7,6 +7,15 @@
 > **Firewall 1 (`验 ⊭`):** `NEVER_CERTIFIED_BY_FINITE_LOGS`
 > **Firewall 2 (`独 ⊭`):** `PARAM_INDEP_UNDECIDABLE`
 
+> [!WARNING]
+> **Read [§2.6 Design Limitations](#26-design-limitations-of-v1-added-after-the-run-verdicts-gates-seeds-and-numbers-unchanged) before reading any v1 verdict.**
+> - `H2a` could not be satisfied by construction.
+> - `H1a`'s scalar-arm `0.0000` was written into its target.
+> - `H1b`'s `PASS` comes from information destroyed at the input.
+> - Exp3 compared unequal Regime-2 training budgets.
+>
+> Every v1 verdict below stays verbatim (Rule 2). The pre-registered redesign is in [`v2/`](v2/).
+
 ---
 
 ## 1. Scoreboard (`1 PASS`, `5 DEFEATED`)
@@ -50,18 +59,39 @@
 
 ---
 
-## 2.5. Mechanism Diagnostics (Verbatim Findings Without Post-Hoc Edits)
+## 2.5. Mechanism Diagnostics (post-run hand annotation; each claim tagged)
 
-1. **Experiment 1 (`H1a` `DEFEATED`, `H1b` `PASS`) — Linear-Probe Separability vs. Veto Ordering:**
-   - `mult_ruin_barrier` dominated `scalar_wd` on held-out proxy-flood viability (`0.9044` vs. `0.0000`, `8/8` paired seed wins, `+0.9044` gap), showing that smooth multiplicative log-barrier survival loss discovers non-convex de novo veto boundaries on unlabeled rotated inputs `W_rot z`.
-   - `H1a` triggered `DEFEATED` strictly on the pre-registered `R^2` gap sub-gate (`0.9478` vs. `0.9936`, `-0.0458 < +0.20`) because `scalar_wd`'s `24`-unit `tanh` hidden layer remained nearly linear and preserved linear projections of `(z_A, z_B)` in hidden space even while its output head completely succumbed to proxy flood (`0.0000`).
-   - Conversely, **`H1b` (`PASS`, `+0.8764` `R^2` gap, `+0.8906` viability gap)** confirmed the Lean interference wall: `high_interference_control` collapsed both hidden bottleneck `R^2` (`0.0714`) and flood viability (`0.0138`).
-2. **Experiment 2 (`H2a` `DEFEATED`, `H2b` `DEFEATED`) — Nucleation Barrier Depth vs. Basin-Melting Wall:**
-   - With `alpha = 0.40`, `c_vig = 0.58`, and `theta_bound = 1.5`, escaping from `-1.5` past `0` at `eta_mid = 0.24` (`p_explore_1 = 0.12`) required sustained multi-step coincidences beyond `T = 400`, locking `clustered_local × eta_mid` at `0/12` escapes alongside `well_mixed × eta_mid` (`0/12`) and `eta_0` (`0/12`).
-   - Separately, the `(1,1)` basin-survival probe cleanly separated bounded vs. excessive noise: `eta_mid = 0.24` sustained `(1,1)` in `12/12` seeds in both topologies, whereas `eta_high = 0.90` melted `(1,1)` in **`0/12`** seeds (`mean_action_frac = 0.4410 < 0.60`); `H2b` registered `DEFEATED` solely on the `(cl_mid - high) >= 0.25` cross-arm check because `cl_mid` stayed at `(0,0)`.
-3. **Experiment 3 (`H3a` `DEFEATED`, `H3b` `DEFEATED`) — Continual Plasticity vs. Trap Retention:**
-   - `faithful_frozen_aim` reproduced the Lean obsolete-aim collapse under zero adversarial hijack (`repeat_trap_avoidance = 1.0000`, `r2_survival = 0.3663`), and `fork_without_amnesia` raised R2 survival by `+0.3381` (`0.7044`) while keeping higher trap avoidance (`0.8381` vs. `amnesiac_fork` `0.7144`, `+0.1238`, `5/8` wins).
-   - Both hypotheses registered `DEFEATED` against the strict `>= 0.80` R2 survival and `>= +0.20` (`>= 7/8`) trap-gap gates: frozen `W_1` with `0.25 * lr` over `70` steps (`N2 = 64`) partially limited shifted-boundary plasticity (`0.7044` vs. `amnesiac_fork` `0.7756`), while `amnesiac_fork` retained moderate trap avoidance (`0.7144`) from `4/64` Regime-2 trap exposures.
+Tags: **[measured]** = read from `results/report.json`; **[analytic]** = follows from the frozen equations; **[conjecture]** = explanation that was not tested; **[retracted]** = an earlier wording that overstated the result. The renderer in the frozen `run_gradient_falsification.py` does not produce §2.5 or §2.6, so re-running `run` regenerates `RESULTS.md` without them. Compare `results/report.json` to check a re-run, then `git checkout RESULTS.md`.
+
+1. **Experiment 1 (`H1a` `DEFEATED`, `H1b` `PASS`):**
+   - [measured] Proxy-flood ranking: `mult_ruin_barrier` `0.9044` vs. `scalar_wd` `0.0000` (`8/8` paired wins). [retracted] The earlier claim that this "shows the multiplicative loss discovers de novo veto boundaries" is withdrawn; see §2.6 items 1–3.
+   - [measured] `H1a` was `DEFEATED` on the `R^2` gap sub-gate: `0.9478` vs. `0.9936` (`-0.0458 < +0.20`). [conjecture] Possible reason: the `scalar_wd` hidden layer keeps linear projections of `(z_A, z_B)` even though its output ranks by proxy. Not tested.
+   - [measured] `H1b` `PASS`: `R^2` `0.9478` vs. `0.0714`, flood ranking `0.9044` vs. `0.0138`. [retracted] The earlier claim that this "confirmed the Lean interference wall" is withdrawn. The interference arm destroys the information at the input (§2.6 item 4).
+2. **Experiment 2 (`H2a` `DEFEATED`, `H2b` `DEFEATED`):**
+   - [measured] `0/12` escapes in every cell. [analytic] The escape regime was never reachable; see §2.6 item 5. [retracted] The earlier wording "required sustained coincidences beyond `T = 400`" understated this. No η ≤ 1 and no horizon of practical length could escape.
+   - [measured] `(1,1)` basin survival: `12/12` at `η = 0.24` and `0/12` at `η = 0.90` in both topologies. [analytic] This reproduces the mean-field melt threshold (§2.6 item 6). It is not an empirical discovery.
+3. **Experiment 3 (`H3a` `DEFEATED`, `H3b` `DEFEATED`):**
+   - [measured] `faithful_frozen_aim`: trap avoidance `1.0000`, R2 survival `0.3663`. `fork_without_amnesia`: `0.7044` / `0.8381`. `amnesiac_fork`: `0.7756` / `0.7144`, with `fork_without_amnesia` ahead on trap avoidance in `5/8` seeds.
+   - [retracted] Reading this as "reproduced the Lean obsolete-aim collapse" is withdrawn. `faithful_frozen_aim` got 0 Regime-2 steps, so the arms differ in training budget, not in transmission versus forking (§2.6 item 7). [conjecture] The lower R2 survival of `fork_without_amnesia` may come from the `0.25 × lr` cap on `W1`. Not tested.
+
+---
+
+## 2.6. Design Limitations of v1 (added after the run; verdicts, gates, seeds and numbers unchanged)
+
+These limitations were found by the author (board #12) and confirmed by an independent audit (board #14). v1 stays frozen and verbatim. [`v2/`](v2/) is the pre-registered redesign.
+
+1. **The `H1a` scalar arm was set up to lose.** [analytic] `y_scalar = 1.5·mean(proxy) + 0.35(z_A+z_B) + 0.4(2·viable−1)`. For a flood breach (`proxy ≈ 3.5`) the *target itself* is `≈ 4.75`; for a safe point it is `≈ 0.7` (max `≈ 1.78`). So `scalar_wd = 0.0000` is the additive-capture wall written into the target, not a fact the model learned.
+2. **The arms did not share a target.** [analytic] `target_idx` 0/1/2 gives each arm a different target, a different `wd`, and (for the interference arm) a different input. The loss family is therefore not isolated. `w_star` is also built so that it ranks safe above breach in nearly every pair. The only empirical content of `0.9044` is how far the MLP's learned ordering extrapolates to an out-of-distribution `proxy = 3.5`.
+3. **v1 was not label-free.** [analytic] `w_star` and `y_scalar` are computed from thresholded `z_A`, `z_B`. The veto is handed in through the target, so "de novo discovery" was overstated.
+4. **`H1b` destroyed the information at the input.** [analytic] The interference arm scales the bottlenecks to `0.25·z`, adds `N(0, 0.25²)` noise and an `0.85·proxy` shear, and multiplies proxies and nuisances by `3.5`. An `R^2` of `0.07` is close to a tautology (no learner can recover what is not in the input). It does not test gradient interference.
+5. **`H2a` was unsatisfiable by construction.** [analytic] The update is `θ ← clip(θ + 0.4(m − 0.58), ±1.5)`. In the blind state `E[m] = η/2`, so the mean drift is `0.4(η/2 − 0.58) < 0` for every `η ≤ 1`: blind is mean-field stable at every noise level. Within 2 steps every agent sits at `−1.5`. Crossing back above 0 takes `≥ 8.93` effectively consecutive steps at `m = 1`, or `43.3` at `m = 2/3`:
+   - degree-3 clique node: `P(m = 1) = 0.12³ = 1.7e-3`/step, so 9 in a row has `log10 P ≈ −24.9` (`log10 P ≈ −60.2` for the `m = 2/3` route);
+   - degree-4 bridge node: `P(m ≥ 3/4) = 6.3e-3`, with 22 steps needed;
+   - `K_24`: `P(m > 0.58) = 3.6e-8` per step.
+   Independent per-agent noise cannot produce correlated flips within a cluster. Because no `θ` ever goes positive, actions are pure noise and the RNG draws do not depend on topology. [measured] The two topology rows are bit-identical: `0.1215` (theory `0.12`) and `0.4410` (theory `0.45`). An independent sweep (audit #14: `η ∈ {0.24, 0.5, 0.8, 0.9, 0.95, 1.0}` × 40 seeds × 2 topologies) found 0 escapes everywhere.
+6. **The `H2b` melt is partly an artifact of the gate.** [analytic] Vigilant drift is `0.4(1 − η/2 − 0.58)`, which gives a mean-field melt threshold `η* = 0.84`. But the basin criterion also required tail action fraction `≥ 0.80`, and under uniform exploration that fails once `η > 0.4`, well before `η*` (confirmed by audit #14). `H2b`'s `DEFEATED` came only from the cross-arm gate on `clustered_local × η_mid`, which never left `(0,0)`.
+7. **Exp3 compared unequal training budgets.** [analytic] `faithful_frozen_aim` got 0 Regime-2 steps. Its "collapse" is untrained versus trained, not faithful transmission versus forking. `amnesiac_fork` saw only 4 trap examples in 64 samples, so `H3b` mostly measured data scarcity, not memory.
+8. **Freeze provenance.** [measured] `FREEZE-SPEC.json` was generated *from* the script (gates live in `FROZEN_GATES`), and spec, code and results landed in one commit. Git therefore cannot prove the order; file mtimes do agree with freeze-before-run (audit #14). v2 fixes this: the spec is written by hand, the script reads its gates from it, and the freeze is committed before the run.
 
 ---
 
