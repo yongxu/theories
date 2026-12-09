@@ -1,0 +1,12 @@
+{
+  "schema": "emp1-e3-v3-freeze-v1",
+  "experiment": "EMP1-E3 v3 (Zenodo 5014942 SCRdataAndGroup.xlsx Blind Reconsolidation vs Extinction Follow-Up)",
+  "file_sha256": {
+    "PROTOCOL.md": "81a856040962cb972741a783e62db76921b8198791dfbfc042303b3c7a348def",
+    "eval_e3_v3.py": "55675024a088de17ae723a9fd6d3d3ba8797aaf21df4562292e2f39ca5df8ac7"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

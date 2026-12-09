@@ -1,0 +1,39 @@
+{
+  "dataset": "emp1_e3_v3_zenodo_5014942_reconsolidation",
+  "alpha": "1/20",
+  "arch_premises": [
+    {
+      "premise_id": "P_E3V3_BLIND_SEPARATION",
+      "statement": "PROTOCOL.md and eval_e3_v3.py SHA-256 frozen before downloading Zenodo 5014942 Data.zip; fail-closed VOID on ambiguous schemas",
+      "evidence_basis": "n_extinction=0, n_reconsolidation=0, xlsx_sha256=5fe082850c55",
+      "mechanism": "SHA-256 freeze lock + pure-stdlib OOXML reader + 10,000-resampling permutation tests",
+      "scope_condition": "CC0-1.0 Zenodo 5014942 Data/SCRdataAndGroup/SCRdataAndGroup.xlsx",
+      "lean_ref": "DualTraceExtinction.extinction_lid_preserves_conditioned_trace"
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "P_E3V3_BLIND_STREAM",
+      "statement": "Third-round pre-registered blind test on 18-month human amygdala reconsolidation vs standard extinction follow-up",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        0
+      ],
+      "lean_ref": "DualTraceExtinction.dual_trace_beats_single_scalar",
+      "notes": "Verdicts verbatim: {\"E3v3_H1_standard_extinction_returns_more_than_reconsolidation\": \"VOID\", \"E3v3_H2_reconsolidation_group_lacks_significant_return\": \"VOID\"}"
+    }
+  ],
+  "blind_spot_premises": [
+    {
+      "premise_id": "P_E3V3_RECONSOLIDATION_LATENT_TRACE_SCOPE",
+      "statement": "Surface 18-month peripheral SCR contrast alone cannot distinguish permanent engram erasure from residual subcortical reactivation capacity under unprobed stressors or pharmacological reinstatement",
+      "evidence_basis": "Agren/Bjorkstrand 18-month SCR follow-up observational boundary",
+      "blind_channel": "18m_peripheral_scr_without_direct_engram_or_pharmacological_probe",
+      "hidden_state_or_witness": "latent_subcortical_amygdala_engram_reactivation_potential",
+      "indistinguishable_tv": 0,
+      "required_external_probe": "independent_preregistered_reconsolidation_replication_with_multi_modal_stress_challenge",
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+    }
+  ]
+}
