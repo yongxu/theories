@@ -75,15 +75,18 @@ async function copyWenKernel(){
  console.log(filename+': '+bytes.length+' bytes');
 }
 
-async function copyJson(srcUrl,dstName,optional=false){
- let text;
- try{text=await readFile(srcUrl,'utf8');}
- catch(error){
-  if(optional&&error.code==='ENOENT'){
+async function copyJsonFirst(srcUrls,dstName,optional=false){
+ let text=null;
+ for(const srcUrl of srcUrls){
+  try{text=await readFile(srcUrl,'utf8');break;}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+ }
+ if(text===null){
+  if(optional){
    await rm(new URL(dstName,dist),{force:true});
    return;
   }
-  throw error;
+  throw new Error('Missing required spec JSON '+dstName+' (tried: '+srcUrls.map((u)=>u.pathname).join(', ')+')');
  }
  JSON.parse(text);
  await writeFile(new URL(dstName,dist),text);
@@ -164,10 +167,22 @@ await copy('wen-stage2',phase4b,true);
 await copyWenKernel();
 await copyWenSitop();
 await emitSelfProofAssets();
-await copyJson(new URL('../../spec/dist/hover_docs.json',import.meta.url),'hover_docs.json',false);
-await copyJson(new URL('../../spec/kernel_packages.json',import.meta.url),'kernel_packages.json',false);
-await copyJson(new URL('../../experiments/wall3-fixed-point/lean-dcert-census.json',import.meta.url),'lean-dcert-census.json',true);
+await copyJsonFirst([
+ new URL('../spec/dist/hover_docs.json',import.meta.url),
+ new URL('../../spec/dist/hover_docs.json',import.meta.url),
+],'hover_docs.json',false);
+await copyJsonFirst([
+ new URL('../spec/kernel_packages.json',import.meta.url),
+ new URL('../../spec/kernel_packages.json',import.meta.url),
+],'kernel_packages.json',false);
+await copyJsonFirst([
+ new URL('../../empirical/wall3-fixed-point/lean-dcert-census.json',import.meta.url),
+ new URL('../../experiments/wall3-fixed-point/lean-dcert-census.json',import.meta.url),
+],'lean-dcert-census.json',true);
 for(const specFile of ['wenli_sitop_v1.json','wen_op_v0.json','parent_laws_v1.json','wenli_sitop_golden_v1.json']){
- await copyJson(new URL('../../spec/'+specFile,import.meta.url),specFile,true);
+ await copyJsonFirst([
+  new URL('../spec/'+specFile,import.meta.url),
+  new URL('../../spec/'+specFile,import.meta.url),
+ ],specFile,true);
 }
 await writeFile(new URL('manifest.json',dist),JSON.stringify(manifest,null,2)+'\n');

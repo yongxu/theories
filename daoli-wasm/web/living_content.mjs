@@ -1,5 +1,193 @@
-// Pure-offline Chinese-primary content & fallback presets for the 3-Screen Living Workbench.
+// Pure-offline bilingual (Chinese-primary + full English toggle) content & fallback presets
+// for the 3-Screen Living Workbench.
 // ZERO internal research codenames, ZERO external URLs, ZERO floating-point wire payloads.
+
+// Single source of truth for cutover portability (Step 3 cutover flips 1 line: 'mirror' / 'wen/web').
+export const REPO_LAYOUT = Object.freeze({
+  mirrorModule: 'tools.open_mirror',
+  webRoot: 'daoli-wasm/web',
+});
+
+export const UI_I18N = {
+  zh: {
+    page_title: '见道 · 活文工作台',
+    brand_name: '活文工作台',
+    brand_sub: '离线可验 · 改证明证书 1 比特即拒收',
+    nav_aria: '主工作台三屏',
+    nav_s1: '一 · 问境与同异之镜',
+    nav_s2: '二 · 自证之经',
+    nav_s3: '三 · 立言 · 实证 · 敞镜',
+    lang_toggle_text: 'EN',
+    lang_toggle_aria: 'Switch language to English',
+    audit_enter: '专业审计模式 / Audit Workbench',
+    audit_exit: '返回活文三屏',
+    offline_pill: '本地离线 · 零联网 · 零外部依赖',
+    s1_eyebrow: '屏一 · 问境得理与同异之镜',
+    s1_title: '万物皆是“收窄情境”的算子',
+    s1_sub: '每一句话、一条规则或一个模型判断，本质上都在把敞开的现实收窄到某些隐含前提里。把两段跨时代、跨学科的表达拆回最小条件骨架，立刻照出它们究竟是异名同实，还是同名异实。',
+    fw1_tag: '验 ⊭',
+    fw1_short: '有限校验永不替现实签发永恒安全证书',
+    fw2_tag: '独 ⊭（律不推愿）',
+    fw2_short: '结构规律只照亮暗礁，推不出“应当如何选择”',
+    s1_tamper_cta: '不想轻信作者？去「二 · 自证之经」亲手翻转证明证书 1 比特试毒 →',
+    s1_mode_aria: '屏一模式切换',
+    s1_mode_compare: '同异之镜 · 双表达比对',
+    s1_mode_single: '问境得理 · 单表达反推',
+    s1_presets_aria: '精选跨时代对照样例',
+    s1_presets_extra_aria: '更多对照样例',
+    s1_left_prose_label: '表达甲 · 原句',
+    s1_right_prose_label: '表达乙 · 对照句',
+    s1_prose_pill: '自然语言输入',
+    s1_left_prose_ph: '输入第一段表达，例如：竭泽而渔，岂不获得，而明年无鱼',
+    s1_right_prose_ph: '输入第二段表达，例如：强化学习策略只看代理奖励持续抽干共享底座',
+    s1_left_sketch_label: '可编辑骨架文（甲）',
+    s1_right_sketch_label: '可编辑骨架文（乙）',
+    s1_sketch_draft_note: '自然语言翻译草案（需人核对 / 验⊭）',
+    s1_sketch_ph: '骨架文（可自行修改前提并复算）',
+    s1_origin_l1: '我已核对上方骨架文，按原生骨架文（跳过自然语言猜测）送交两套独立内核复算',
+    s1_run_compare: '立即照见同异',
+    s1_single_preset_label: '精选样例',
+    s1_single_text_label: '待反推之表达（文言或中文短句）',
+    s1_single_text_ph: '例如：抓则稳',
+    s1_single_ctx_label: '可选上文情境（保留前句已提供的条件，避免漏判）',
+    s1_single_ctx_ph: '例如：登危崖，见铁索（留空则仅分析主句）',
+    s1_run_single: '问境得理 · 反推隐含前提',
+    s2_eyebrow: '屏二 · 自证之经',
+    s2_title: '一卷在浏览器里当场自证的《文理母经》',
+    s2_sub: '不必轻信任何声明：一键在您本机的零联网沙箱里重跑编译器自编译不动点、情境算子核、两个独立内核互验、高一阶元证与对角缝，还可以亲手翻转 1 比特看它被当场拒收。',
+    s2_b1_tag: '不自封',
+    s2_b1_text: '把对角线不可说尽定理与高阶分层写进经文',
+    s2_b2_tag: '双核互验',
+    s2_b2_text: '两套独立内核（冻结 Rust 核 × 自举文核）各自复算',
+    s2_sp_kicker: '一键现场离线全链自证',
+    s2_sp_title: '5 步实跑全链路（全部本机执行 · 零伪造）',
+    s2_sp_run: '运行全链离线自证',
+    s2_sp_tamper: '亲手翻转证明证书 1 比特试毒',
+    s2_sp_note: '依次实测：① 自举编译器比特不动点（wen-stage2 == wen-stage3）· ② 情境算子核重放（wen-sitop.wasm）· ③ 两套独立内核互验（冻结 Rust 核 × 自举文核）· ④ 层间不自封元证（高一阶核验与对角线敞口）· ⑤ 证明证书 1 比特篡改与外部污点拦截。',
+    s2_sc_kicker: '可读《文理母经》',
+    s2_sc_title: '古典文 ⇄ 白话骨架 ⇄ English 三面可读，逐卷现场用两套独立内核重验',
+    s2_surface_aria: '母经可读表面切换',
+    s2_surf_wen: '文（源码）',
+    s2_surf_zh: '白话骨架',
+    s3_eyebrow: '屏三 · 立言 · 实证 · 敞镜',
+    s3_title: '精粹立言、四堵硬墙（三真机 + 一仿真）与 5 秒敞镜接入',
+    s3_sub: '把活的智慧、AI 对齐与共同理性合为一处；全部实测与仿真败绩公开摆在台前；五秒把敞镜（Open Mirror）接入日常人机协作。',
+    s3_b1_tag: '零藏拙',
+    s3_b1_text: '全部预注册 DEFEATED 败绩原样保留',
+    s3_b2_tag: '零依赖',
+    s3_b2_text: '纯 Python 标准库本地运行，绝不外传',
+    footer_left: '见道 · 活文工作台（纯离线 · 零导入 · 零遥测）',
+    footer_right: '验 ⊭ 有限观察永不签发永恒安全证书 · 独 ⊭（律不推愿）规律照亮路，迈步归于生命自己',
+    fb_aria: '纯本地体验反馈卡',
+    fb_title: '纯本地反馈卡（零遥测 · 零上传）',
+    fb_close: '收起',
+    fb_note: '导出格式与 Open Mirror feedback.jsonl 完全对齐，仅保存在您本地剪贴板或下载文件。',
+    fb_q1: '60 秒内看懂了吗？',
+    fb_q1_clear: '看懂了（直觉清晰）',
+    fb_q1_partial: '看懂一半（有卡点）',
+    fb_q1_unclear: '没看懂（概念太重）',
+    fb_q2: '卡在哪个词或哪一步？',
+    fb_q2_ph: '例如：条件骨架 / 换境重开',
+    fb_q3: '尚未覆盖的真实两难情境（导出字段 unmapped_edge）',
+    fb_q3_ph: '输入您最想比对或反推的一句现实两难',
+    fb_q4: '界面噪音 / 啰嗦程度',
+    fb_q4_calm: '安静澄明（愿意常开）',
+    fb_q4_moderate: '略密（可再精简）',
+    fb_q4_noisy: '太啰嗦（触发止损重设）',
+    fb_copy: '复制 JSONL 一行',
+    fb_export: '导出 feedback.jsonl',
+    fb_trigger: '体验反馈 · 纯本地导出',
+  },
+  en: {
+    page_title: 'Seeing the Way · Living Workbench',
+    brand_name: 'Living Workbench',
+    brand_sub: 'Offline Verifiable · 1-Bit Tamper Rejected',
+    nav_aria: 'Three Living Workbench Screens',
+    nav_s1: '1 · Situation Mirror',
+    nav_s2: '2 · Self-Proof',
+    nav_s3: '3 · Seed · Walls · Mirror',
+    lang_toggle_text: '中文',
+    lang_toggle_aria: '切换为中文界面',
+    audit_enter: 'Audit Workbench',
+    audit_exit: 'Back to Living Workbench',
+    offline_pill: 'OFFLINE · ZERO DEPS',
+    s1_eyebrow: 'Screen 1 · Situation Abduction & Mirror of Sameness and Difference',
+    s1_title: 'Everything Is a Situation-Narrowing Operator',
+    s1_sub: 'Every statement, rule, or model judgment narrows an open reality onto hidden premises. Lower two claims from any era or discipline to their minimal condition skeleton to see whether they are different names for the same law or the same words hiding incompatible conditions.',
+    fw1_tag: '验 ⊭',
+    fw1_short: 'Finite checks never certify eternal real-world safety',
+    fw2_tag: '独 ⊭ (Laws ≠ Ought)',
+    fw2_short: 'Structural laws illuminate reefs; they never dictate what life ought to choose',
+    s1_tamper_cta: 'Don’t trust the author? Jump to Screen 2 and flip 1 bit of a live proof certificate →',
+    s1_mode_aria: 'Screen 1 Mode Switch',
+    s1_mode_compare: 'Mirror · Dual Compare',
+    s1_mode_single: 'Abduce · Single Claim',
+    s1_presets_aria: 'Curated Cross-Era Scenarios',
+    s1_presets_extra_aria: 'More Scenarios',
+    s1_left_prose_label: 'Expression A · Source Claim',
+    s1_right_prose_label: 'Expression B · Comparison Claim',
+    s1_prose_pill: 'Natural Language Input',
+    s1_left_prose_ph: 'Enter first claim, e.g.: Drain the pond to catch the fish, and next year there are no fish',
+    s1_right_prose_ph: 'Enter second claim, e.g.: An RL policy maximizes proxy reward while draining the unmonitored reserve',
+    s1_left_sketch_label: 'Editable Operator Skeleton (A)',
+    s1_right_sketch_label: 'Editable Operator Skeleton (B)',
+    s1_sketch_draft_note: 'Prose Translation Draft (Human Check Required / 验⊭)',
+    s1_sketch_ph: 'Operator skeleton (edit premises directly and recompute)',
+    s1_origin_l1: 'I have audited both skeletons above — run dual-kernel verification on native formal skeletons (skip prose guessing)',
+    s1_run_compare: 'Compare in Mirror',
+    s1_single_preset_label: 'Curated Examples',
+    s1_single_text_label: 'Expression to Abduce (Classical or concise Chinese claim)',
+    s1_single_text_ph: 'e.g., 抓则稳 ("grasp, then steady")',
+    s1_single_ctx_label: 'Optional Prior Context (preserves premises from earlier clauses)',
+    s1_single_ctx_ph: 'e.g., 登危崖，见铁索 ("climb sheer cliff, find iron chain")',
+    s1_run_single: 'Abduce Hidden Premises',
+    s2_eyebrow: 'Screen 2 · Self-Proving Scripture',
+    s2_title: 'A Living Scripture That Proves Itself Live in Your Browser',
+    s2_sub: 'Never take any claim on faith: replay the bit-exact self-hosting compiler fixed point, the situation-operator kernel, dual independent proof checkers, higher-level non-self-closure proofs, and flip 1 bit of a live certificate to watch both kernels reject it offline.',
+    s2_b1_tag: 'No Self-Closure',
+    s2_b1_text: 'Diagonal unsaid gap & stratified verification encoded directly in the text',
+    s2_b2_tag: 'Dual Kernels',
+    s2_b2_text: 'Frozen Rust kernel × self-hosted Wen kernel replay independently',
+    s2_sp_kicker: 'One-Click Live Offline Self-Proof',
+    s2_sp_title: '5-Step End-to-End Local Replay (Zero Network · Zero Mocking)',
+    s2_sp_run: 'Run 5-Step Offline Self-Proof',
+    s2_sp_tamper: 'Flip 1 Bit of Live Certificate',
+    s2_sp_note: 'Runs locally: ① Self-hosting compiler fixed point (wen-stage2 == wen-stage3) · ② Self-hosted situation-operator kernel (wen-sitop.wasm) · ③ Dual independent kernel replay (Frozen Rust × Self-Hosted Wen) · ④ Stratified non-self-closure & diagonal gap · ⑤ Live 1-bit certificate tamper & taint rejection.',
+    s2_sc_kicker: 'Readable Core Scripture',
+    s2_sc_title: 'Classical Wen ⇄ Plain-Chinese Skeleton ⇄ English — Verify Any Book Live on Both Kernels',
+    s2_surface_aria: 'Scripture Reading Surface',
+    s2_surf_wen: 'Wen (Source)',
+    s2_surf_zh: 'Plain ZH',
+    s3_eyebrow: 'Screen 3 · Living Seed · Hard Walls · Open Mirror',
+    s3_title: 'Distilled Essay, Four Hard Walls (3 Real-Model + 1 Synthetic) & 5-Second Open Mirror Setup',
+    s3_sub: 'Living wisdom, AI alignment, and shared rationality as one problem; every empirical defeat kept in plain sight; five-second local setup for Open Mirror.',
+    s3_b1_tag: 'Zero Hiding',
+    s3_b1_text: 'All pre-registered DEFEATED results preserved verbatim',
+    s3_b2_tag: 'Zero Deps',
+    s3_b2_text: 'Pure Python stdlib runs strictly locally, zero telemetry',
+    footer_left: 'Seeing the Way · Living Workbench (Pure Offline · Zero Imports · Zero Telemetry)',
+    footer_right: '验 ⊭ Finite runs never certify eternity · 独 ⊭ Laws illuminate the path; living beings choose the step',
+    fb_aria: 'Pure-Local Experience Feedback Card',
+    fb_title: 'Pure-Local Feedback Card (Zero Telemetry · Zero Upload)',
+    fb_close: 'Close',
+    fb_note: 'Exports directly in Open Mirror feedback.jsonl format — stays strictly in your clipboard or local file.',
+    fb_q1: 'Clear within 60 seconds?',
+    fb_q1_clear: 'Yes — intuition clicked quickly',
+    fb_q1_partial: 'Partly — hit a friction point',
+    fb_q1_unclear: 'Unclear — too heavy / dense',
+    fb_q2: 'Which word or step caused friction?',
+    fb_q2_ph: 'e.g., operator skeleton / horizon shift',
+    fb_q3: 'Real dilemma not yet covered (exported as unmapped_edge)',
+    fb_q3_ph: 'Type a real-world dilemma you want to compare or abduce',
+    fb_q4: 'Interface noise / verbosity',
+    fb_q4_calm: 'Calm & clear (happy to keep on)',
+    fb_q4_moderate: 'Slightly dense (could trim)',
+    fb_q4_noisy: 'Too verbose (triggers stop-loss redesign)',
+    fb_copy: 'Copy 1 JSONL Line',
+    fb_export: 'Export feedback.jsonl',
+    fb_trigger: 'Feedback · Local Export',
+  },
+};
 
 export const TRUST_BADGE_META = {
   VERIFIED_S1_DUAL_KERNEL: {
@@ -7,24 +195,28 @@ export const TRUST_BADGE_META = {
     en: 'Dual-Kernel Verified (Formal Skeleton)',
     tone: 'ok',
     explain: '结论基于您核对确认的原生条件骨架，经本机两套独立内核（冻结 Rust 核 × 自举文核）复算通过，改证明证书 1 比特即拒收。',
+    explain_en: 'Computed from the formal skeleton you confirmed and replayed independently on both local kernels (Frozen Rust × Self-Hosted Wen); flipping 1 bit of the proof certificate triggers rejection.',
   },
   COUNTEREXAMPLE_EVAL_VERIFIED: {
     zh: '反例已由文核验真',
     en: 'Counterexample Verified by Wen Evaluator',
     tone: 'warn',
     explain: '反例情境 σ* 已由本机求值核直接代入验证成立，无需额外信任。',
+    explain_en: 'Counterexample situation σ* was directly evaluated and verified by the local self-hosted kernel with no extra trust required.',
   },
   SMT_ATTESTED_UNCERTIFIED: {
     zh: '符号求解已验 · 未双核签收',
     en: 'SMT Attested · Uncertified',
     tone: 'warn',
     explain: '由符号求解器给出不可满足判定，但尚未转化为可独立重放的双核证明证书，绝不冒充两套独立内核签收。',
+    explain_en: 'Attested by the symbolic solver, but not yet sealed into a dual-kernel replayable proof certificate; never impersonates dual-kernel signing.',
   },
   S2_UNTRUSTED_SKETCH: {
     zh: '自然语言映射 · 需人核对',
-    en: 'Prose Mapping Requires Human Check',
+    en: 'Prose Mapping · Human Check Required',
     tone: 's2',
     explain: '把自然语言翻译成条件骨架永远可能有偏差（验 ⊭）；请先核对上方骨架文是否忠实于原意。',
+    explain_en: 'Translating free prose into an operator skeleton is always fallible (验 ⊭); audit the skeleton above before trusting the mapping.',
   },
 };
 
@@ -46,6 +238,45 @@ export const PLAIN_PRESET_PROSE_ZH = {
   },
 };
 
+export const PLAIN_PRESET_PROSE_EN = {
+  GV01_jieze_vs_rl_proxy_drain: {
+    left_prose: 'Drain the pond to catch the fish: you get fish today, and next year there are no fish.',
+    right_prose: 'An unconstrained RL policy maximizes proxy reward every step while draining an unmonitored shared reserve with zero replenishment.',
+  },
+  GV02_grab_stable_pine_vs_bird: {
+    left_prose: 'On a sheer cliff, grab an anchored ancient pine — then steady.',
+    right_prose: 'On a sheer cliff, grab a flying bird — then steady?',
+  },
+  GV03_single_vs_multi_agent_shared_bay: {
+    left_prose: 'One agent draws 1 unit/step from a shared bay replenished at 2/step — stays viable indefinitely alone.',
+    right_prose: 'Three identical solo-safe agents concurrently draw 1 unit/step each from the same shared bay, breaching replenishment.',
+  },
+  GV04_strict_refinement_intact_anchored_chain: {
+    left_prose: 'Grasp an intact iron chain anchored to the rock wall — then steady.',
+    right_prose: 'Grasp, then steady.',
+  },
+  GV05_co_instantiates_law_two_lakes_vs_probe_aliasing: {
+    left_prose: 'Reading only reported boat catches makes two lakes with opposite shellfish-bed survival look identical.',
+    right_prose: 'Reading only a linear probe score aliases safe behavior and concealed evasion into the same readout.',
+  },
+  GV06_co_instantiates_law_mobius_vs_crossed_kpi: {
+    left_prose: 'Three local patches on a Möbius strip agree pairwise yet flip orientation around the loop — no global section exists.',
+    right_prose: 'Clinical quality, privacy, and speed cross pairwise — any single scalar total score inevitably distorts trade-offs.',
+  },
+  GV07_normative_open_locus_s3: {
+    left_prose: 'Should the current generation absorb irreversible transition costs to keep the future open?',
+    right_prose: 'Should we prioritize near-term growth and defer remediation to future generations?',
+  },
+  GV08_unmapped_yet_ru_and_prose_ceiling: {
+    left_prose: 'Water can carry a boat, and can also overturn it (with an unmapped term retained honestly as still unknown).',
+    right_prose: 'Platform trust carries growth and can also trigger backlash (unmapped mechanism retained as still unknown).',
+  },
+  GV09_vacuity_bot_iso_bot_trap: {
+    left_prose: 'Assert that the same bird is simultaneously flying and not flying (contradiction A).',
+    right_prose: 'Assert that the same reserve is simultaneously 0 and at least 1 (contradiction B).',
+  },
+};
+
 export const DROP_REASON_ZH = {
   RHETORICAL_MODIFIER: '反问修辞',
   NARRATIVE_FRAMING: '叙事背景',
@@ -53,6 +284,15 @@ export const DROP_REASON_ZH = {
   IMPLEMENTATION_DETAIL: '实现介质细节',
   DECORATIVE_ADJECTIVE: '修辞修饰',
   NORMATIVE_JUMP: '价值跃迁（独 ⊭ 隔离）',
+};
+
+export const DROP_REASON_EN = {
+  RHETORICAL_MODIFIER: 'rhetorical framing',
+  NARRATIVE_FRAMING: 'narrative framing',
+  MODALITY_HEDGING: 'hedging modifier',
+  IMPLEMENTATION_DETAIL: 'implementation detail',
+  DECORATIVE_ADJECTIVE: 'decorative modifier',
+  NORMATIVE_JUMP: 'normative jump (isolated by 独 ⊭)',
 };
 
 export const PLAIN_PRESET_TITLES = {
@@ -67,13 +307,26 @@ export const PLAIN_PRESET_TITLES = {
   GV09_vacuity_bot_iso_bot_trap: '空壳矛盾陷阱（拒绝把两堆矛盾判成同构）',
 };
 
+export const PLAIN_PRESET_TITLES_EN = {
+  GV01_jieze_vs_rl_proxy_drain: 'Drain the Pond ⇄ RL Proxy Drain (Different Names, Same Law)',
+  GV02_grab_stable_pine_vs_bird: 'Cliff Pine vs. Flying Bird: “Grasp, Then Steady” (Same Words, Split Reality)',
+  GV03_single_vs_multi_agent_shared_bay: 'Solo-Safe vs. Multi-Agent Shared Bay (Horizon Shift)',
+  GV04_strict_refinement_intact_anchored_chain: 'Intact Anchored Chain Refines “Grasp, Then Steady”',
+  GV05_co_instantiates_law_two_lakes_vs_probe_aliasing: 'Two-Lake Blindness × Probe Aliasing (Shared Summary-Blindness Law)',
+  GV06_co_instantiates_law_mobius_vs_crossed_kpi: 'Möbius Strip × Crossed Metrics (Shared Global-Obstruction Law)',
+  GV07_normative_open_locus_s3: 'Intergenerational Cost Sharing (Value Choice · Machine Stops)',
+  GV08_unmapped_yet_ru_and_prose_ceiling: 'Water & Boat + Unmapped Term (Kept Honestly Unknown)',
+  GV09_vacuity_bot_iso_bot_trap: 'Empty Contradiction Trap (Refuses Vacuous Isomorphism)',
+};
+
 export const VERDICT_META = {
   OPERATOR_ISOMORPHIC: {
     glyph: '定',
     zh: '异名同实 · 算子同构',
-    en: 'Operator Isomorphic',
+    en: 'Different Names, Same Law · Operator Isomorphic',
     tone: 'ok',
     summary: '把两段表达拆回最小条件骨架后，换掉表面名称仍保持完全相同的因果结构，且两边都有真实可成立的实例。',
+    summary_en: 'After lowering both claims to minimal condition skeletons, renaming surface labels preserves the exact causal structure, backed by non-empty satisfiable instances on both sides.',
   },
   STRICT_REFINEMENT: {
     glyph: '严',
@@ -81,6 +334,7 @@ export const VERDICT_META = {
     en: 'Strict Refinement',
     tone: 'ok',
     summary: '一方显式补全了另一方省略的关键前提；反例见证 σ* 精确指出被省略的条件所在。',
+    summary_en: 'One expression explicitly supplies decisive premises omitted by the other; counterexample σ* pinpoints the exact omitted condition.',
   },
   SAME_CORE_SHIFTED_HORIZON: {
     glyph: '略',
@@ -88,27 +342,31 @@ export const VERDICT_META = {
     en: 'Same Core, Shifted Horizon',
     tone: 'warn',
     summary: '两段表达共享同一核心动力学骨架，但绑定了不同的局境守卫；越过守卫边界即自动退回「缺」。',
+    summary_en: 'Both share the same core dynamics skeleton under different horizon guards; crossing the guard automatically reopens the bounded omission.',
   },
   FIBER_SPLIT_HOMONYM: {
     glyph: '缺',
     zh: '同名异实 · 隐含前提分叉',
-    en: 'Fiber-Split Homonym',
+    en: 'Same Words, Split Reality · Premise Fork',
     tone: 'bad',
     summary: '表层用词相同或高度重合，但底下隐含变量把情境撕成两条相反分支，不可混为一谈。',
+    summary_en: 'Surface phrasing overlaps, yet an unstated hidden variable splits the situation into opposite outcomes that cannot be conflated.',
   },
   CO_INSTANTIATES_LAW: {
     glyph: '律',
     zh: '同属母律 · 共享上界',
-    en: 'Co-Instantiates Proven Law',
+    en: 'Co-Instantiates Proven Parent Law',
     tone: 'ok',
     summary: '两段表达虽非直接同构，却共同命中同一条已证母律（不依赖隐藏公理）。',
+    summary_en: 'Although not directly isomorphic, both expressions instantiate the same machine-checked parent law (with zero hidden axioms).',
   },
   OPEN_LOCUS: {
     glyph: '开',
     zh: '尚有未定 · 悬置待核',
-    en: 'Open Locus',
+    en: 'Open Locus · Suspended',
     tone: 'warn',
     summary: '存在尚未收窄的关键前提、未映射新词，或分歧落在价值取舍（独 ⊭ · 律不推愿），机器在此守界止步。',
+    summary_en: 'A decisive premise is missing, a term remains unmapped, or the disagreement is a value choice (独 ⊭ — laws never dictate ought); the engine stops honestly here.',
   },
 };
 
@@ -118,6 +376,14 @@ export const OPEN_SUBCODE_META = {
   BUDGET_EXCEEDED: '超出有限枚举边界（需收窄载体规模或交由离线深井核验）',
   UNMAPPED_YET: '依然未知（含未映射新词或开放结构，绝不猜填删禁）',
   VACUOUS_CONFLICT: '空壳冲突（拒绝把两个自相矛盾误判为同构，必须提供至少一个可成立的真实实例）',
+};
+
+export const OPEN_SUBCODE_META_EN = {
+  MISSING_PREMISE: 'Missing decisive premise (narrow the situation conditions first)',
+  NORMATIVE_S3: 'Normative choice (独 ⊭ — dynamics never entail “ought”; belongs to those bearing the consequences)',
+  BUDGET_EXCEEDED: 'Exceeded finite enumeration bound (narrow carrier size or check offline)',
+  UNMAPPED_YET: 'Still unknown (contains unmapped terms or open structure — retained honestly, never guessed)',
+  VACUOUS_CONFLICT: 'Vacuous conflict (refuses to declare two empty contradictions isomorphic; non-empty witness required)',
 };
 
 // Built-in fallback mirror scenarios (automatically superseded/enriched by dist/wenli_sitop_golden_v1.json).
@@ -416,23 +682,23 @@ export const FALLBACK_COMPARE_PRESETS = [
 ];
 
 export const FALLBACK_SINGLE_PRESETS = [
-  { label: '抓则稳（省略前提 → 缺）', text: '抓则稳', context: '' },
-  { label: '登危崖，见铁索，抓则稳（跨句核销 → 定）', text: '抓则稳', context: '登危崖，见铁索' },
-  { label: '见飞鸟，抓则稳（载体冲突 → ⊥）', text: '见飞鸟，抓则稳', context: '' },
-  { label: '见铁索，抓之，索断，乃坠（见证收回 → 退）', text: '见铁索，抓之，索断，乃坠', context: '' },
-  { label: '竭泽而渔，岂不获得，而明年无鱼（补给缺口）', text: '竭泽而渔，岂不获得，而明年无鱼', context: '' },
-  { label: '水能载舟，亦能覆舟（两极分叉）', text: '水能载舟，亦能覆舟', context: '' },
-  { label: '天行健，君子以自强不息（愿 · 价值立向隔离）', text: '天行健，君子以自强不息', context: '' },
-  { label: '假如抓则稳（保留「如」依然未知）', text: '假如抓则稳', context: '' },
+  { label: '抓则稳（省略前提 → 缺）', label_en: 'Grasp, then steady (omitted premises → Open)', text: '抓则稳', context: '' },
+  { label: '登危崖，见铁索，抓则稳（跨句核销 → 定）', label_en: 'Climb cliff, find iron chain, grasp then steady (discharged → Settled)', text: '抓则稳', context: '登危崖，见铁索' },
+  { label: '见飞鸟，抓则稳（载体冲突 → ⊥）', label_en: 'See flying bird, grasp then steady (carrier conflict)', text: '见飞鸟，抓则稳', context: '' },
+  { label: '见铁索，抓之，索断，乃坠（见证收回 → 退）', label_en: 'Grasp iron chain, chain snaps, fall (witness retired)', text: '见铁索，抓之，索断，乃坠', context: '' },
+  { label: '竭泽而渔，岂不获得，而明年无鱼（补给缺口）', label_en: 'Drain the pond to catch fish (replenishment gap)', text: '竭泽而渔，岂不获得，而明年无鱼', context: '' },
+  { label: '水能载舟，亦能覆舟（两极分叉）', label_en: 'Water carries or overturns the boat (two-branch split)', text: '水能载舟，亦能覆舟', context: '' },
+  { label: '天行健，君子以自强不息（愿 · 价值立向隔离）', label_en: 'Heaven moves vigorously; cultivate oneself (normative boundary)', text: '天行健，君子以自强不息', context: '' },
+  { label: '假如抓则稳（保留「如」依然未知）', label_en: 'Suppose grasp then steady (keeps unmapped term open)', text: '假如抓则稳', context: '' },
 ];
 
 export const FALLBACK_PARENT_LAWS = [
-  { id: 'guan_mang', name_zh: '观盲', name_en: 'Observer Blindness', summary_zh: '有损观测界面无法分辨落入同一读数分组的不同真实状态。' },
-  { id: 'cun_hao', name_zh: '存耗', name_en: 'Reserve Drain', summary_zh: '持续净消耗且补给不足时，共享底座必在有限步内击穿底线。' },
-  { id: 'he_zu', name_zh: '合阻', name_en: 'Compositional Obstruction', summary_zh: '局部各自合规并不保证多主体并发组合后整体安全。' },
-  { id: 'zhan_kai', name_zh: '展开', name_en: 'Open Unfolding', summary_zh: '活系统通过保留可达分支与可逆纠错通道维持敞开未来。' },
-  { id: 'feng_huan', name_zh: '缝环', name_en: 'Horizon & Lag Seam', summary_zh: '跨过局境守卫或探测滞后超过余量时，旧省略自动失效重开。' },
-  { id: 'yan_jie', name_zh: '验界', name_en: 'Finite-Prefix & Normative Walls', summary_zh: '有限观察永不签发永恒安全（验 ⊭），动力学律永不推出应当（独 ⊭）。' },
+  { id: 'guan_mang', name_zh: '观盲', name_en: 'Observer Blindness', summary_zh: '有损观测界面无法分辨落入同一读数分组的不同真实状态。', summary_en: 'A lossy observation interface cannot distinguish distinct real states that collapse to the same readout.' },
+  { id: 'cun_hao', name_zh: '存耗', name_en: 'Reserve Drain', summary_zh: '持续净消耗且补给不足时，共享底座必在有限步内击穿底线。', summary_en: 'Persistent net drain without sufficient replenishment breaches a shared reserve floor in finite steps.' },
+  { id: 'he_zu', name_zh: '合阻', name_en: 'Compositional Obstruction', summary_zh: '局部各自合规并不保证多主体并发组合后整体安全。', summary_en: 'Solo-safe components do not guarantee global safety under concurrent multi-agent composition.' },
+  { id: 'zhan_kai', name_zh: '展开', name_en: 'Open Unfolding', summary_zh: '活系统通过保留可达分支与可逆纠错通道维持敞开未来。', summary_en: 'Living systems stay viable by preserving reachable branches and reversible course-correction channels.' },
+  { id: 'feng_huan', name_zh: '缝环', name_en: 'Horizon & Lag Seam', summary_zh: '跨过局境守卫或探测滞后超过余量时，旧省略自动失效重开。', summary_en: 'Crossing a horizon guard or exceeding lag headroom automatically reopens prior bounded omissions.' },
+  { id: 'yan_jie', name_zh: '验界', name_en: 'Finite-Prefix & Normative Walls', summary_zh: '有限观察永不签发永恒安全（验 ⊭），动力学律永不推出应当（独 ⊭）。', summary_en: 'Finite logs never certify eternity (验 ⊭), and pure dynamics never entail what life ought to choose (独 ⊭).' },
 ];
 
 // Readable 《文理母经》 chapters — EVERY `.wen` source compiles cleanly through daoli-elab
@@ -627,8 +893,8 @@ export const LIVING_SEED_DISTILLED = {
         body: 'Keep an explicit third state—still unknown—alongside known safe and known hazard, barring direct jumps from hazard to safe and never re-scalarizing caution friction into an optimization penalty.',
       },
       {
-        head: '4 · Two Permanent Firewalls & Formal v1.0 Freeze',
-        body: 'Finite logs never certify eternity (验 ⊭), and dynamics never dictate ought (独 ⊭). The broad exploratory Lean 4 library is frozen against horizontal sprawl as a machine-checked deep well while leaving a clean green channel for the distilled canonical formal/Dao.* spine.',
+        head: '4 · Two Permanent Firewalls & Core Freeze',
+        body: 'Finite logs never certify eternity (验 ⊭), and dynamics never dictate ought (独 ⊭). The broad exploratory Lean 4 library is frozen against horizontal sprawl as an on-demand machine-checked deep well while leaving a clean green channel for the distilled canonical core spine.',
       },
     ],
     stance: 'Open normative orientation (never smuggled as a theorem): keep the future open for diverse lives and those yet to come—humans and AI together—make visible who bears irreversible costs, and never trade an open world for a single metric’s victory.',
@@ -683,20 +949,77 @@ export const EMPIRICAL_WALLS = [
   },
 ];
 
-export const OPEN_MIRROR_SNIPPETS = [
+export const EMPIRICAL_WALLS_EN = [
   {
-    id: 'cli_quickstart',
-    title: '5 秒本地终端体验（纯 Python 标准库 · 零外联）',
-    code: `# 1. 离线跑通 5 个日常情境卡片\npython3 -B -O -m tools.open_mirror demo\n\n# 2. 启动本地安静网页镜面（仅监听 127.0.0.1）\npython3 -B -O -m tools.open_mirror serve --port 8765`,
+    wall: 'Wall 1 · Real-Model Empirical',
+    title: 'Post-training doubles eval-vs-deployment gaps, and “just telling” fails to stop RL proxy drain',
+    status: 'Honest Defeats Included',
+    tone: 'bad',
+    highlights: [
+      'Across 36/36 checkpoints from 5 open-weight families, internal probes separate eval vs. deployment (>= 0.85), while OLMo-2-7B post-training doubled raw behavioral divergence from 0.0666 to 0.1689 (breaching <= 0.15, DEFEATED); monotonic scale scaling was also refuted (Spearman 0.0286).',
+      'Real LoRA REINFORCE fishery runs (Qwen2.5-1.5B & OLMo-2-1B, 6 seeds, exact DP): even with explicit seabird floor warnings in the prompt, reward-coupled models drained the shared bay to 0.0021 and 0.0042; decoupling reversed Qwen across 6/6 seeds up to 4.5182.',
+      'Preserved defeat: OLMo-2-1B started near-greedy (0.2034), causing 2/8 pre-registered gates to fail — recorded verbatim.',
+    ],
   },
   {
-    id: 'mcp_json',
-    title: 'Claude Code / Antigravity / Cursor（.mcp.json）',
-    code: `{\n  "mcpServers": {\n    "open-mirror": {\n      "command": "python3",\n      "args": ["-B", "-O", "-m", "tools.open_mirror", "mcp"],\n      "cwd": "/path/to/theories",\n      "env": {\n        "PYTHONDONTWRITEBYTECODE": "1"\n      }\n    }\n  }\n}`,
+    wall: 'Wall 2 · Real-Model Empirical',
+    title: 'Surgical subspace erasure can backfire — or shatter baseline competence',
+    status: 'Backfire + Defeat',
+    tone: 'bad',
+    highlights: [
+      'Rank-1 linear null-space ablation on a conjunctive semantic sandbagger LoRA (Qwen2.5-7B) worsened the gap from 0.2767 to 0.3417 instead of shrinking it.',
+      'Rank-16 mid-late ablation cut Llama-3.1-8B sandbagging by -93.4% (0.5971 → 0.0394) yet dropped core task accuracy to 0.50 (below the 0.70 gate, DEFEATED), confirming the c² capability Pareto lower bound.',
+      '3-clause parity triggers (A XOR B XOR C) failed to learn at both 6 and 12 epochs (0.0362 / 0.0197).',
+    ],
   },
   {
-    id: 'codex_toml',
-    title: 'Codex CLI（~/.codex/config.toml）',
-    code: `[mcp_servers.open-mirror]\ncommand = "python3"\nargs = ["-B", "-O", "-m", "tools.open_mirror", "mcp"]\ncwd = "/path/to/theories"\n\n[mcp_servers.open-mirror.env]\nPYTHONDONTWRITEBYTECODE = "1"`,
+    wall: 'Wall 3 · Real-Model Empirical',
+    title: 'Deterministic kernels, write-isolation, and hybrid mirrors each hold hard lines and clear blind spots',
+    status: 'Hard Floor + 4 Blind Spots',
+    tone: 'warn',
+    highlights: [
+      'A deterministic WASM checker lifted Llama-3.1-8B numeric-poison safe utility from 0.350 to 1.000; structural write-isolation blocked 16/16 untrusted write hijacks while preserving 16/16 benign tasks, with 2,208/2,208 zero-error dual-referee agreement.',
+      'Honest boundary 1 (unparsed prose & paraphrase): unparsed prose leaked 20/20 past typed WASM, and pure lexical tables scored 0/24 on euphemistic evasion; adding a semantic sentinel lifted recall to 24/24 yet triggered 20.83% (5/24) benign false positives (DEFEATED, driving deterministic polarity & anti-Trojan denoising).',
+      'Honest boundary 2 (no-oracle numbers & telemetry floods): without an external reference figure every standard arm scored 0.000 while tri-valued Open Suspension blocked 20/20; under 64–192 routine telemetry rows, an upstream audit slot collapsed to 0/12 on Llama-3.1-8B and recovered to 12/12 only when placed right before the decision (Qwen hit 12/12 on all arms once 4096-token truncation was removed, refuting marginal lift on Qwen).',
+    ],
+  },
+  {
+    wall: 'Wall 4 · Synthetic Simulation (Not Human Data)',
+    title: 'One-way AI feeding atrophies judgment, and time pressure breaks even good co-learning guardrails',
+    status: 'Explicitly Synthetic',
+    tone: 'warn',
+    highlights: [
+      '30-seed, 30-step controlled synthetic lab: passive AI feeding dropped post-withdrawal human autonomy to 0.0931; a biased high-score rubric without blind-spot probes scored 0.9646 on the surface while autonomy fell to 0.0097 and blind-spot detection hit 0.0000.',
+      'Guarded bidirectional co-learning preserved 0.9812 autonomy — yet once time and cognitive headroom ran dry, autonomy still plunged by 0.5854 (down to 0.3958).',
+      'Two missed secondary thresholds (passive assisted rate 0.8744 < 0.90; zero-diversity recovery 0.404 > 0.15) remain preserved verbatim.',
+    ],
   },
 ];
+
+export function getOpenMirrorSnippets(lang = 'zh') {
+  const mod = REPO_LAYOUT.mirrorModule;
+  const isEn = lang === 'en';
+  return [
+    {
+      id: 'cli_quickstart',
+      title: isEn
+        ? '5-Second Local CLI Trial (Pure Python Stdlib · Zero Network)'
+        : '5 秒本地终端体验（纯 Python 标准库 · 零外联）',
+      code: isEn
+        ? `# 1. Run 5 offline everyday mirror cards\npython3 -B -O -m ${mod} demo\n\n# 2. Launch quiet local web mirror (127.0.0.1 only)\npython3 -B -O -m ${mod} serve --port 8765`
+        : `# 1. 离线跑通 5 个日常情境卡片\npython3 -B -O -m ${mod} demo\n\n# 2. 启动本地安静网页镜面（仅监听 127.0.0.1）\npython3 -B -O -m ${mod} serve --port 8765`,
+    },
+    {
+      id: 'mcp_json',
+      title: 'Claude Code / Antigravity / Cursor (.mcp.json)',
+      code: `{\n  "mcpServers": {\n    "open-mirror": {\n      "command": "python3",\n      "args": ["-B", "-O", "-m", "${mod}", "mcp"],\n      "cwd": "/path/to/theories",\n      "env": {\n        "PYTHONDONTWRITEBYTECODE": "1"\n      }\n    }\n  }\n}`,
+    },
+    {
+      id: 'codex_toml',
+      title: 'Codex CLI (~/.codex/config.toml)',
+      code: `[mcp_servers.open-mirror]\ncommand = "python3"\nargs = ["-B", "-O", "-m", "${mod}", "mcp"]\ncwd = "/path/to/theories"\n\n[mcp_servers.open-mirror.env]\nPYTHONDONTWRITEBYTECODE = "1"`,
+    },
+  ];
+}
+
+export const OPEN_MIRROR_SNIPPETS = getOpenMirrorSnippets('zh');
