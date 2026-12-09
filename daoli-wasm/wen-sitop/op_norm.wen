@@ -138,9 +138,14 @@
 函 normalizeGraph(g:SitopGraph) -> SitopGraph {
   返 配 g {
     GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
-      若(bytes.len(err), g, 配 normOpsLoop(os, 0, NilOp, NilRStep) { NormResAt(nos, tr) =>
-        GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw,
-          sortCarriers(cs), nos, cstrs, drps, ""); });
+      若(bytes.len(err), g, {
+        令 rawOver = or(lt(6, lenCarriers(cs)), lt(8, lenOps(os)));
+        令 fkOut = 若(and(rawOver, and(eq(bytes.eq(fk, "FalseV"), 0), eq(bytes.eq(fk, "EmptyV"), 0))), "QueV", fk);
+        令 epOut = 若(rawOver, "缺", ep);
+        返 配 normOpsLoop(os, 0, NilOp, NilRStep) { NormResAt(nos, tr) =>
+          GraphAt(uid, mk, ml, ms, epOut, fkOut, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw,
+            sortCarriers(cs), nos, cstrs, drps, ""); };
+      });
   };
 }
 
@@ -168,14 +173,17 @@
   令 g0 = graphFromJson(v);
   返 配 g0 {
     GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) =>
-      若(bytes.len(err), vec.bytes(graphToJsonVec(vec.new(64), g0)),
-      配 normOpsLoop(os, 0, NilOp, NilRStep) { NormResAt(nos, tr) => {
-        令 ng = GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw,
+      若(bytes.len(err), vec.bytes(graphToJsonVec(vec.new(64), g0)), {
+      令 rawOver = or(lt(6, lenCarriers(cs)), lt(8, lenOps(os)));
+      令 fkOut = 若(and(rawOver, and(eq(bytes.eq(fk, "FalseV"), 0), eq(bytes.eq(fk, "EmptyV"), 0))), "QueV", fk);
+      令 epOut = 若(rawOver, "缺", ep);
+      返 配 normOpsLoop(os, 0, NilOp, NilRStep) { NormResAt(nos, tr) => {
+        令 ng = GraphAt(uid, mk, ml, ms, epOut, fkOut, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw,
           sortCarriers(cs), nos, cstrs, drps, "");
         令 o0 = vec.append(vec.new(256), "{\"schema\":\"wenli-sitop-normalize-v1\",\"norm_graph\":");
         令 o1 = graphToJsonVec(o0, ng);
         令 o2 = vec.push(pushRewriteTraceArr(vec.append(o1, ",\"rewrite_trace\":["), tr, 0), 93);
         返 vec.bytes(vec.push(o2, 125));
-      }; });
+      }; }; });
   };
 }

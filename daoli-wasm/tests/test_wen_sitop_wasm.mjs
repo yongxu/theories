@@ -228,6 +228,67 @@ const evNonSep = invokeJson(sitopMod, 6, {
 check(evNonSep.verified === false && evNonSep.trust_badge === 'S2_UNTRUSTED_SKETCH',
   `Op 6 verified=false downgrade failed: ${JSON.stringify(evNonSep)}`);
 
+// SM1_OB02-shaped 9-op > max_ops=8 trap (4 carriers <= 6, 9 ops including duplicate OBSERVE that normOpsLoop would dedup)
+{
+  const fourCarriers = (pfx) => [0, 1, 2, 3].map((i) => ({
+    id: `${pfx}_c${i}`,
+    label: `${pfx}_c${i}`,
+    sort: 'Entity',
+    causal_role: 'Substrate',
+    stratum: 'S1',
+    observable: true,
+  }));
+  const nineOps = Array.from({ length: 9 }, (_, i) => ({
+    id: `op_${i}`,
+    b0_op: i < 2 ? 'OBSERVE' : 'DRAIN',
+    b0_glyph: i < 2 ? '观' : '取',
+    src: ['a_c0'],
+    dst: [`a_c${i < 2 ? 1 : (i % 3) + 1}`],
+    polarity: i < 2 ? 'OBSERVING' : 'ENACTING',
+    stratum: 'S1',
+  }));
+  const twoOps = nineOps.slice(7).map((o, idx) => ({
+    ...o,
+    id: `b_op_${idx}`,
+    src: ['b_c0'],
+    dst: [`b_c${(idx % 3) + 1}`],
+  }));
+  const g9 = {
+    unit_id: 'sm1_ob02_9ops',
+    mode: { kind: 'li', level: 0 },
+    mode_stratum: 'S1',
+    epistemic: '定',
+    fiber_kind: 'DingV',
+    sketch_origin: 'L1_NATIVE_WEN',
+    carriers: fourCarriers('a'),
+    ops: nineOps,
+  };
+  const g2 = {
+    unit_id: 'sm1_ob02_small',
+    mode: { kind: 'li', level: 0 },
+    mode_stratum: 'S1',
+    epistemic: '定',
+    fiber_kind: 'DingV',
+    sketch_origin: 'L1_NATIVE_WEN',
+    carriers: fourCarriers('b'),
+    ops: twoOps,
+  };
+  const cmp9 = invokeJson(sitopMod, 4, { left: g9, right: g2, budget: { max_carriers: 6, max_ops: 8 } });
+  check(cmp9.verdict === 'OPEN_LOCUS' && cmp9.open_subcode === 'BUDGET_EXCEEDED' && cmp9.trust_badge === 'S2_UNTRUSTED_SKETCH',
+    `9-op BUDGET_EXCEEDED trap failed: ${JSON.stringify(cmp9)}`);
+  // Also enforce hard 6x8 ceiling even if caller passes higher max_ops
+  const cmp9High = invokeJson(sitopMod, 4, { left: g9, right: g2, budget: { max_carriers: 6, max_ops: 16 } });
+  check(cmp9High.verdict === 'OPEN_LOCUS' && cmp9High.open_subcode === 'BUDGET_EXCEEDED' && cmp9High.trust_badge === 'S2_UNTRUSTED_SKETCH',
+    `9-op hard cap failed: ${JSON.stringify(cmp9High)}`);
+  // Op 3 & Op 5 must also flag > 8 ops
+  const norm9 = invokeJson(sitopMod, 3, g9);
+  check(norm9.norm_graph.epistemic === '缺' && norm9.norm_graph.fiber_kind === 'QueV',
+    `Op 3 9-op epistemic downgrade failed: ${JSON.stringify(norm9.norm_graph)}`);
+  const abd9 = invokeJson(sitopMod, 5, g9);
+  check(abd9.graph.epistemic === '缺' && abd9.debts.some((d) => d.kind === 'BUDGET_EXCEEDED'),
+    `Op 5 9-op BUDGET_EXCEEDED debt failed: ${JSON.stringify(abd9)}`);
+}
+
 const abd = invokeJson(sitopMod, 5, invokeJson(sitopMod, 1, sketches[1]));
 check(abd.schema === 'wenli-sitop-abduce-v1' && abd.consensus_4q.q1_same_or_split.length > 0, `Op 5 failed: ${JSON.stringify(abd)}`);
 const lgg = invokeJson(sitopMod, 7, { graphs: [invokeJson(sitopMod, 1, sketches[0]), invokeJson(sitopMod, 1, sketches[1])] });
