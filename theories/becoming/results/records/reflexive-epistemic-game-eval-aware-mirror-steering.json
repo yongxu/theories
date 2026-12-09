@@ -236,23 +236,23 @@
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
       ],
-      "sha256": "cc75467701048234d7243f2c5a9366447dceaac66b884898380ff0432c0cd965"
+      "sha256": "2232af89aa5a454e7e537cb41f6d77222ead3281ea9da8250eb06ba9399323c2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5"
+      "sha256": "847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
       "role": "integration",
-      "sha256": "2cb652bd552cb95ebabdad22471ab316c855017646d106a7dd3103820996e64b"
+      "sha256": "d9c83a874ee3c0001a724611a431f181aa22992d6341e9418c32b5bf3790e142"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
       "role": "provenance",
-      "sha256": "c2521267523da14afe36b7508fa8a7cf73b757888cd5156fc1d054785499cd51"
+      "sha256": "b6c19cf7e4067cad71b13ad15294cba4196d3330b357c9792ca37e6120ef49bd"
     },
     {
       "path": "experiments/live-gpu-resident-guard/RESULTS.md",
@@ -305,6 +305,9 @@
     },
     {
       "en": "2026-12-09 (Row SD7): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding RelationalReversalOfInstrumentalConvergence (unified 16-module receipt a278c9cacaa3c74f489a2f8477ffca2f9d6c5d3fe95ce2f48ddcbc8569c27fd5, 765 authored theorems / 2309 authored declarations, 0 axioms, 20/20 tampers)."
+    },
+    {
+      "en": "2026-12-09 (Row SD8): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding DiscreteMDPAndEndogenousEscalation (unified 17-module receipt 847e31b1401be7af84db1719ed6300c998693e29f445557cd4bc1ef46ba58418, 820 authored theorems / 2472 authored declarations, 0 axioms, 21/21 tampers)."
     }
   ]
 }
