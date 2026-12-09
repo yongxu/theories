@@ -1,3 +1,6 @@
+> [!NOTE] ARCHIVED
+> **历史归档提示（[`ARCHIVED.md`](ARCHIVED.md)）：** 本目录（`daoli-wasm/wen-core/`，`WEN7`）已正式冻结归档，四柱母核已通过 `文理收四柱` 向下折叠入现行主干 [`daoli-wasm/wen-li/`](../wen-li/WENLI-SELF-VERIFICATION-REPORT.md)；现有文件仅保留作只读向后回归基线。
+
 # 「文 3.0」真结构与生成元压缩规范（`WEN7` 共享基底总纲）
 
 > **状态与边界声明：** 本文定义 `daoli-wasm/wen-core/` 的真结构压缩（True Structural / Generative Compression）准则与零重复共享基底 [`素序.wen`](素序.wen) 及四柱九域折叠图 [`folding_map.json`](folding_map.json)。形式核心与度量受 [`AGENTS.md`](../../AGENTS.md) 规则 1、2 与 `验 ⊭` / `独 ⊭` 边界约束；`素序.wen` 的独立双核验证结果在 `EXACT_LEAN=0` 下实测于 `daoli_elab_wasm.wasm` × 冻结 `daoli_kernel_wasm.wasm` × 自举 `wen-kernel.wasm`。

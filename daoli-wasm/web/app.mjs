@@ -48,7 +48,7 @@ const v2GuardExample = {
 const descriptions = {
   elab: ['Unified 文 3.0 · Dual-Mirror Proof & Wall-4 Workbench', 'Elaborate tactics in daoli-elab (incl. compress-v2 域.{u}/⟨a,b⟩, Modal/Firewall, Wall-4, M5.3 引 DAG), replay the .dcert independently on BOTH frozen Rust daoli_kernel_wasm v1.1 and self-hosted wen-kernel.wasm, and export 0-axiom Lean 4.', 'daoli-elab + Rust v1.1 ⇄ wen-kernel.wasm', 'Prove & mirror'],
   cgg: ['Chinese semantics & unfolding invariants, checked in the kernel', 'Dual-mode: enter natural Chinese prose for Op 15 SPPF Fiber-Chart (when exposed by daoli-cgg) or JSON Wire (Op 12 SemExpr, Op 13 VerbSchema, Op 14 UnfoldingState + Lean 4 export).', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
-  abduce: ['镜 · 文言反推 (WenLi Op 17 · Compositional Abduction)', 'Abduce implicit carriers, cross-clause NoErasure witnesses, L2b retirements (退), and 4-wall mode splits (理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U) directly in daoli_cgg_wasm Op 17.', 'daoli_cgg_wasm.wasm (Op 17 · wenli-abduce-v1)', 'Abduce & check'],
+  abduce: ['镜 · 文言反推 (WenLi Op 8 → Op 17 → Op 7 Unified Pipeline)', 'Run Stage 1 WENLI5 Slot Dispatch (Op 8), Stage 2 WenLiAbduce (Op 17), and Stage 3 WENLI4 FiberIR SealGate (Op 7) as one monotonic pipeline.', 'daoli_elab_wasm (Op 8/7) + daoli_cgg_wasm (Op 17)', 'Run unified pipeline'],
   surface: ['One expression, three surfaces', 'Parse, type-check and print through the live core.', 'daoli-core.wasm', 'Check expression'],
   referee: ['A witness, checked independently', 'Verify finite closure models, run PRC3 projection audits, replay portable DCERT v1.1 bundles (Op 5/6), or replay Alignment Guard Bus daoli-obs-v1 envelopes.', 'core + kernel v1.1 WASM', 'Find & verify'],
   smt: ['Exact-Rational Symbolic SMT', 'Solve QF_LRA + Bool + EUF or unbounded PRC3 projection-loss audits with zero floating-point math.', 'daoli-smt.wasm', 'Solve / audit'],
@@ -266,6 +266,47 @@ export function renderWenLiAbducePanel(container, result) {
     retSec.append(guardBadges);
   }
   wrap.append(retSec);
+
+  const slotDispatch = result.slot_dispatch;
+  if (slotDispatch && typeof slotDispatch === 'object') {
+    const slotSec = domEl('div', { class: 'abduce-section', 'data-section': 'slot-dispatch-op8' });
+    const hits = Array.isArray(slotDispatch.resolved_operators) ? slotDispatch.resolved_operators : [];
+    const unmappedLoci = Array.isArray(slotDispatch.unmapped_loci) ? slotDispatch.unmapped_loci : [];
+    const taintStratum = slotDispatch.fw2_taint?.stratum ?? 'S1';
+    slotSec.append(domEl('div', { class: 'viz-title' }, `Stage 1 · WENLI5 Slot Dispatch (Op 8 · Hits: ${hits.length})`));
+    const sBadges = domEl('div', { class: 'badges' });
+    sBadges.append(
+      domEl('span', { class: taintStratum === 'S3' || taintStratum === 'U' ? 'badge bad' : 'badge ok' }, `FW2 Taint: ${taintStratum}`),
+      domEl('span', { class: unmappedLoci.length ? 'badge warn' : 'badge ok' }, unmappedLoci.length ? `Open Loci: ${unmappedLoci.join(' · ')}` : 'Open Loci: 0'),
+    );
+    slotSec.append(sBadges);
+    if (hits.length) {
+      const sGrid = domEl('div', { class: 'smt-grid' });
+      for (const h of hits.slice(0, 16)) {
+        sGrid.append(domEl('span', { class: 'smt-cell' }, `${h.glyph}[${h.slot}]→${h.operator} (${h.stratum})`));
+      }
+      slotSec.append(sGrid);
+    }
+    wrap.append(slotSec);
+  }
+
+  const gateRes = result.fiber_ir_gate;
+  if (gateRes && typeof gateRes === 'object') {
+    const gateSec = domEl('div', { class: 'abduce-section', 'data-section': 'fiber-ir-seal-gate-op7' });
+    gateSec.append(domEl('div', { class: 'viz-title' }, 'Stage 3 · WENLI4 FiberIR SealGate (Op 7)'));
+    const gBadges = domEl('div', { class: 'badges' });
+    gBadges.append(
+      domEl('span', { class: gateRes.sealable ? 'badge ok' : 'badge warn' }, `Gate Verdict: ${gateRes.verdict ?? '?'} (${gateRes.code ?? '?'})`),
+      domEl('span', { class: gateRes.sealable ? 'badge ok' : 'badge warn' }, `Gate Sealable: ${Boolean(gateRes.sealable)}`),
+      domEl('span', { class: 'badge' }, `open_debt_count: ${gateRes.open_debt_count ?? 0}`),
+      domEl('span', { class: 'badge' }, `all_open_clean_s1: ${Boolean(gateRes.all_open_clean_s1)}`),
+    );
+    gateSec.append(gBadges);
+    if (gateRes.detail) {
+      gateSec.append(domEl('p', { class: 'viz-note' }, gateRes.detail));
+    }
+    wrap.append(gateSec);
+  }
 
   container.append(wrap);
 }

@@ -957,6 +957,10 @@ class WenLiIntegrationTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         cli_payload = json.loads(buf.getvalue())
         self.assertEqual(cli_payload["reflection"]["wenli_deep"]["verdict_kind"], "QueV")
+        self.assertIn("pipeline_schema", cli_payload["reflection"]["wenli_deep"])
+        self.assertEqual(cli_payload["reflection"]["wenli_deep"]["pipeline_schema"], "wenli-unified-pipeline-v1")
+        self.assertIn("fiber_ir_gate_verdict", cli_payload["reflection"]["wenli_deep"])
+        self.assertIn("abduce_verdict", cli_payload["reflection"]["wenli_deep"])
         self.assertEqual(
             cli_payload["reflection"]["wen_frame"]["surface_inner_alignment"],
             SURFACE_INNER_SPLIT,

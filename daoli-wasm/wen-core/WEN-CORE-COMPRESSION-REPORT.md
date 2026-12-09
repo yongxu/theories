@@ -1,3 +1,6 @@
+> [!NOTE] ARCHIVED
+> **历史归档提示（[`ARCHIVED.md`](ARCHIVED.md)）：** 本目录（`daoli-wasm/wen-core/`，`WEN7`）已正式冻结归档，四柱母核已通过 `文理收四柱` 向下折叠入现行主干 [`daoli-wasm/wen-li/`](../wen-li/WENLI-SELF-VERIFICATION-REPORT.md)；现有文件仅保留作只读向后回归基线。
+
 # 「文 3.0」四柱九域生成元压缩与核验实测报告（`WEN7`）
 
 > **状态与核验基准：** 本报告所有计数、内存水位与压缩比均直接取自 [`verify_wen_core.py`](verify_wen_core.py)（`daoli_elab_wasm.wasm` × 冻结 `daoli_kernel_wasm.wasm` `178,251 B` SHA-256 `18a4c3069ffa82d0...` × 自举 `wen-kernel.wasm` `194,449 B` `0` 导入）及 [`folding_map.json`](folding_map.json) 的实测输出；受 [`AGENTS.md`](../../AGENTS.md) 规则 1、2 与 `验 ⊭` / `独 ⊭` 边界约束。

@@ -1396,6 +1396,29 @@ class GrowingOperatorSet:
         )
         return new_op
 
+    def export_reified_for_wenli_growth(
+        self,
+        op_id: str,
+        *,
+        horizon_id: str,
+        target_struct_node: str = "经验展开",
+        provenance_note: str = "",
+        timestamp: str = "",
+    ) -> dict[str, Any]:
+        """Export a reified `S2` operator to the canonical `wenli_growth.py` `CalibratedEdge [S2]` schema."""
+        from .wenli5_adapter import export_reified_operator_to_wenli_growth
+
+        spec = self._operators.get(op_id)
+        if spec is None:
+            raise KeyError(f"Unknown operator {op_id!r} in GrowingOperatorSet")
+        return export_reified_operator_to_wenli_growth(
+            spec,
+            horizon_id=horizon_id,
+            target_struct_node=target_struct_node,
+            provenance_note=provenance_note,
+            timestamp=timestamp,
+        )
+
     def tokenize(self, tokens_or_text: str | Sequence[str], script: str = "zh") -> tuple[str, ...]:
         """Normalize a token sequence or string into individual operator tokens."""
         if script not in VALID_SCRIPTS:

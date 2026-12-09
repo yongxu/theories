@@ -1107,8 +1107,29 @@ def _call_load_wenli_kernel() -> tuple[
     return _load_wenli_kernel()
 
 
+def _load_wenli_pipeline() -> Callable[..., Any] | None:
+    """Lazily import optional unified `daoli.semantic_compiler.wenli_pipeline.run_wenli_pipeline`."""
+    try:
+        from daoli.semantic_compiler import wenli_pipeline  # type: ignore[import-not-found]
+
+        run_fn = getattr(wenli_pipeline, "run_wenli_pipeline", None)
+        return run_fn if callable(run_fn) else None
+    except Exception:
+        return None
+
+
+def _call_load_wenli_pipeline() -> Callable[..., Any] | None:
+    """Resolve `_load_wenli_pipeline` through `mirror_core` if patched in tests."""
+    mc = sys.modules.get(f"{__package__}.mirror_core") if __package__ else None
+    if mc is not None:
+        patched = getattr(mc, "_load_wenli_pipeline", None)
+        if callable(patched) and patched is not _load_wenli_pipeline:
+            return patched()
+    return _load_wenli_pipeline()
+
+
 def _evaluate_wenli_deep(text: str) -> dict[str, Any]:
-    """Run opt-in `wenli_kernel.evaluate_wenli` for Chinese deep inspection with fallback."""
+    """Run opt-in `wenli_kernel` + unified `wenli_pipeline` (`Op 8 -> Op 17 -> Op 7`) with fallback."""
     eval_fn, _ = _call_load_wenli_kernel()
     if eval_fn is None:
         return {
@@ -1121,7 +1142,7 @@ def _evaluate_wenli_deep(text: str) -> dict[str, Any]:
         verdict = eval_fn(text)
         status = str(getattr(verdict, "status", "缺"))
         alignment = SURFACE_INNER_ALIGNED if status in ("定", "略") else SURFACE_INNER_SPLIT
-        return {
+        out: dict[str, Any] = {
             "available": True,
             "fallback": False,
             "status": status,
@@ -1138,6 +1159,27 @@ def _evaluate_wenli_deep(text: str) -> dict[str, Any]:
             "summary_zh": str(getattr(verdict, "summary_zh", "")),
             "surface_inner_alignment": alignment,
         }
+        run_pipeline = _call_load_wenli_pipeline()
+        if run_pipeline is not None:
+            try:
+                pipe = run_pipeline(text, include_kernel=False, prefer_wasm=True)
+                slot_d = getattr(pipe, "slot_dispatch", {}) or {}
+                gate_d = getattr(pipe, "seal_gate", {}) or {}
+                out["pipeline_schema"] = str(getattr(pipe, "schema_version", "wenli-unified-pipeline-v1"))
+                out["slot_summary"] = {
+                    "dispatches": len(slot_d.get("dispatches", ())),
+                    "unmapped_ru": list(slot_d.get("unmapped_ru", ())),
+                    "fw2_taint": bool(slot_d.get("fw2_taint", False)),
+                }
+                out["abduce_verdict"] = str(getattr(pipe, "unified_verdict", out["verdict_kind"]))
+                out["abduce_engine"] = str(getattr(pipe, "abduce_engine", "unavailable_fallback"))
+                out["fiber_ir_gate_verdict"] = str(gate_d.get("verdict", "NEEDS_PROBE"))
+                out["unified_sealable"] = bool(
+                    out["sealable_to_dcert"] and getattr(pipe, "unified_sealable", False)
+                )
+            except Exception as pexc:
+                out["pipeline_error"] = f"{pexc.__class__.__name__}"
+        return out
     except Exception as exc:
         return {
             "available": False,
