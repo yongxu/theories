@@ -1,6 +1,7 @@
 import { examples, stageExamples, stage0OnlyExamples, elabExamples, smtExamples, cggExamples, traceExamples, wenliAbduceExamples } from './examples.mjs';
 import { renderVisual } from './viz.mjs';
 import { buildInteractiveOverlayEntry, materializeOverlayToWen, materializeOverlayToClassicalElab } from './worker.mjs';
+import { initLivingWorkbench } from './living_workbench.mjs';
 
 const $ = (s) => (typeof document !== 'undefined' && typeof document.querySelector === 'function' ? document.querySelector(s) : null);
 const source = $('#source');
@@ -70,6 +71,7 @@ let cggOverlayEntries = [];
 let cggDisambiguationPin = null;
 let abduceContextDraft = '';
 const drafts = new Map();
+const livingPending = new Map();
 
 function domEl(tag, attrs = {}, text = null) {
   const node = document.createElement(tag);
@@ -467,11 +469,31 @@ function syncRefereeSubControls() {
   }
 }
 
+function runWorkerRequest(payload) {
+  return new Promise((resolve, reject) => {
+    const id = `lw-${++nextId}`;
+    const t = setTimeout(() => {
+      livingPending.delete(id);
+      reject(new Error('Local WASM worker timed out'));
+    }, 30000);
+    livingPending.set(id, { resolve, reject, t });
+    worker.postMessage({ id, ...payload });
+  });
+}
+
 function startWorker() {
   worker = new Worker(new URL('./worker.mjs', import.meta.url), { type: 'module' });
   worker.onmessage = ({ data }) => {
     if (data.id === 'kernel-info-boot') {
       if (data.ok) applyKernelInfo(data.result);
+      return;
+    }
+    if (livingPending.has(data.id)) {
+      const req = livingPending.get(data.id);
+      livingPending.delete(data.id);
+      clearTimeout(req.t);
+      if (data.ok) req.resolve(data.result);
+      else req.reject(new Error(data.error || 'Worker error'));
       return;
     }
     if (data.id !== pending) return;
@@ -1049,6 +1071,12 @@ function download(data, name, type) {
 
   startWorker();
   select('elab');
+  let auditModeActive = false;
+  initLivingWorkbench({
+    runWorker: runWorkerRequest,
+    onToggleAuditMode: (isAudit) => { auditModeActive = Boolean(isAudit); },
+    getAuditMode: () => auditModeActive,
+  });
 }
 
 if (typeof Worker !== 'undefined' && typeof document !== 'undefined' && typeof document.querySelector === 'function' && $('#source')) {
