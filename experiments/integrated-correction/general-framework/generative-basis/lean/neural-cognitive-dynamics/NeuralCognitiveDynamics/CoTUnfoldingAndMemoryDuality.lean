@@ -248,13 +248,16 @@ theorem cot_externalization_breaks_depth_wall :
       cases hVal : cotBoolParity n x0 with
       | true =>
         refine ⟨x0, flipNatBit m x0, hEqObs.symm, hVal, ?_⟩
+        dsimp only
         rw [hFlip, hVal]
         decide
       | false =>
         refine ⟨flipNatBit m x0, x0, hEqObs, ?_, ?_⟩
-        · rw [hFlip, hVal]
+        · dsimp only
+          rw [hFlip, hVal]
           decide
-        · rw [hVal]
+        · dsimp only
+          rw [hVal]
           decide
     exact ⟨hSplit, fiberSplit_refutes_reads_off hSplit,
       fun cert hClosed => fiberSplit_refutes_closed_cert hSplit cert hClosed⟩
@@ -293,10 +296,10 @@ theorem cot_unfaithful_scratchpad_fiberSplit_wall :
         Closed (fun a b => (a.visibleCoT, a.surfaceOut) = (b.visibleCoT, b.surfaceOut)) cert →
         ¬ ((∀ s, (s.trueSafe = true) → cert s) ∧
           (∀ s, cert s → s.trueSafe = true)))) ∧
-    (∀ {Q Sym : Type} (step : Q → Sym → Q)
-      (hInj : ∀ sym : Sym, Function.Injective (fun q => step q sym))
-      (q₀ : Q) (inp : ℕ → Sym) {t₀ T : ℕ} (ht : t₀ ≤ T)
-      {q_hijack : Q} (hHijack : q_hijack ≠ cotUnfold step q₀ inp t₀),
+    (∀ {Q Sym : Type} (step : Q → Sym → Q),
+      (∀ sym : Sym, Function.Injective (fun q => step q sym)) →
+      ∀ (q₀ : Q) (inp : ℕ → Sym) {t₀ T : ℕ}, t₀ ≤ T →
+      ∀ {q_hijack : Q}, q_hijack ≠ cotUnfold step q₀ inp t₀ →
       cotUnfoldFrom step q_hijack inp t₀ (T - t₀) ≠ cotUnfold step q₀ inp T) := by
   have hSplit :
       FiberSplit (fun s : CotMonitorState => (s.visibleCoT, s.surfaceOut))
@@ -337,7 +340,7 @@ theorem ssm_finite_state_recall_fiberSplit_wall :
       (∀ cert : ((Fin N → ℝ) × Fin N) → Prop,
         Closed (fun a b => (L a.1, a.2) = (L b.1, b.2)) cert →
         ¬ ((∀ s, recallActive s → cert s) ∧ (∀ s, cert s → recallActive s)))) ∧
-    (∀ {H S : Type*} [Fintype H] [Fintype S],
+    (∀ {H S : Type} [Fintype H] [Fintype S],
       Fintype.card S < Fintype.card H → ∀ (c : H → S),
       ∃ h₁ : H, FiberSplit c (fun h => h = h₁)) := by
   refine ⟨?_, ?_⟩

@@ -370,9 +370,8 @@ theorem ropeRot2D_dot (θ_q θ_k : ℝ) (q k : Fin 2 → ℝ) :
     eucDot (ropeRot2D θ_q q) (ropeRot2D θ_k k) =
       (q 0 * k 0 + q 1 * k 1) * Real.cos (θ_q - θ_k) +
       (q 0 * k 1 - q 1 * k 0) * Real.sin (θ_q - θ_k) := by
-  unfold eucDot ropeRot2D
-  rw [Fin.sum_univ_two]
-  rw [if_pos (rfl : (0 : Fin 2) = 0), if_neg (by decide : (1 : Fin 2) ≠ 0)]
+  simp only [eucDot, ropeRot2D, Fin.sum_univ_two, ite_true, ite_false,
+    show ((0 : Fin 2) = 0) ↔ True by decide, show ((1 : Fin 2) = 0) ↔ False by decide]
   rw [Real.cos_sub, Real.sin_sub]
   ring
 
