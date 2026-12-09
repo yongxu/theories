@@ -3,8 +3,8 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "status": "passed",
-  "utc": "2026-12-09T02:10:43Z",
-  "verified_utc": "2026-12-09T02:10:43Z",
+  "utc": "2026-12-09T02:36:12Z",
+  "verified_utc": "2026-12-09T02:36:12Z",
   "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "axioms_union": [],
   "warnings_count": 0,
@@ -28,7 +28,7 @@
   "source_sha256": {
     "WenLiAbduce.Syntax": "3294d7438fc0041e2c61e8d9306fc615ecabd312b4c1935d4507d294b4f2c2bb",
     "WenLiAbduce.Abduce": "b681c76730f74edb7d216a2497ae70e362b8682e2017a21acef7d92c26447619",
-    "WenLiAbduce.Theorems": "56b6caa4943a8d38598f909da3b8310958111d5b9191d530bd86f0e938419270",
+    "WenLiAbduce.Theorems": "5d2c8a524b944ece290a05f4af13595e4d73acf319c30bc8040343ef5e2242b0",
     "WenLiAbduce.Main": "a8cd9910837223657378c0f0153f2ba123c45c4dd96b2649b9855919b974a883",
     "WenLiAbduce": "ae61655aacbe8acec7f3d8cd9f2eacfc32116cdb776ee65f2dd76711244d8d2e"
   },
@@ -523,7 +523,7 @@
     },
     "WenLiAbduce.Theorems": {
       "file": "wen-li-abduce/WenLiAbduce/Theorems.lean",
-      "sha256": "56b6caa4943a8d38598f909da3b8310958111d5b9191d530bd86f0e938419270",
+      "sha256": "5d2c8a524b944ece290a05f4af13595e4d73acf319c30bc8040343ef5e2242b0",
       "header_imports": [
         "WenLiAbduce.Abduce",
         "WenLi.Laws"

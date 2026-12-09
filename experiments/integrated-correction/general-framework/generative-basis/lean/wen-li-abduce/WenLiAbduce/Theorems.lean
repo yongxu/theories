@@ -86,12 +86,12 @@ private theorem ite_bf {α : Type} {c : Bool} (h : c = false) (a b : α) :
     (if c = true then a else b) = b := by
   rw [h]; rfl
 
-private theorem bool_and_left {a b : Bool} (h : (a && b) = true) : a = true := by
+private theorem wenli_abduce_bool_and_left {a b : Bool} (h : (a && b) = true) : a = true := by
   cases a with
   | true => rfl
   | false => cases h
 
-private theorem bool_and_right {a b : Bool} (h : (a && b) = true) : b = true := by
+private theorem wenli_abduce_bool_and_right {a b : Bool} (h : (a && b) = true) : b = true := by
   cases a with
   | true => exact h
   | false => cases h
@@ -450,13 +450,13 @@ private theorem list_all_mem {α : Type} (p : α → Bool) (xs : List α)
   | nil => cases hx
   | cons a rest ih =>
     change (p a && rest.all p) = true at h
-    have ha : p a = true := bool_and_left h
-    have hr : rest.all p = true := bool_and_right h
+    have ha : p a = true := wenli_abduce_bool_and_left h
+    have hr : rest.all p = true := wenli_abduce_bool_and_right h
     cases hx with
     | head => exact ha
     | tail _ hmem => exact ih hr hmem
 
-private theorem mem_append_elim {α : Type} {x : α} {xs ys : List α} (h : x ∈ xs ++ ys) :
+private theorem wenli_abduce_mem_append_elim {α : Type} {x : α} {xs ys : List α} (h : x ∈ xs ++ ys) :
     x ∈ xs ∨ x ∈ ys := by
   induction xs with
   | nil => exact Or.inr h
@@ -660,7 +660,7 @@ private theorem extractAnonCarriersChars_ne_empty (normCs : List Char) :
       intro acc hAcc hR x hx
       apply ih (acc ++ chunkAnonChars r) _ (fun u hu => hR u (.tail _ hu)) x hx
       intro y hy
-      rcases mem_append_elim hy with hy1 | hy2
+      rcases wenli_abduce_mem_append_elim hy with hy1 | hy2
       · exact hAcc y hy1
       · exact chunkAnonChars_ne_empty r y hy2
   exact hAux [] _ (hFold _ [] (fun _ h => by cases h) hRuns) w hw
@@ -814,7 +814,7 @@ private theorem applyRetireOnly_preserves_inv (idx : Nat) (normCs : List Char)
       | some g =>
         have hg := hInv.activeCarrierNonEmpty
         rw [hc] at hg
-        have hgName : (!g.name.isEmpty) = true := bool_and_left hg
+        have hgName : (!g.name.isEmpty) = true := wenli_abduce_bool_and_left hg
         have hPropNe : (!(if trig == "折翼" then "flying" else "intact").isEmpty) = true := by
           split <;> rfl
         have hgUpd : (!(retirePropFromCarrier "load_bearing" (retirePropFromCarrier (if trig == "折翼" then "flying" else "intact") g)).name.isEmpty &&
@@ -949,7 +949,7 @@ private theorem applyConnectorStep_preserves_inv (idx : Nat) (normCs : List Char
             have hg := hA1.activeCarrierNonEmpty
             rw [hgc] at hg
             dsimp only at hg
-            have hgRaw : (!g.rawClause.isEmpty) = true := bool_and_right hg
+            have hgRaw : (!g.rawClause.isEmpty) = true := wenli_abduce_bool_and_right hg
             cases h1 : (g.props.contains "not_load_bearing" || acc1.retiredNames.contains g.name) with
             | true =>
               rw [ite_tt]
@@ -994,7 +994,7 @@ private theorem applyConnectorStep_preserves_inv (idx : Nat) (normCs : List Char
               have hg := hA1.activeCarrierNonEmpty
               rw [hgc] at hg
               dsimp only at hg
-              have hgRaw : (!g.rawClause.isEmpty) = true := bool_and_right hg
+              have hgRaw : (!g.rawClause.isEmpty) = true := wenli_abduce_bool_and_right hg
               cases hBr : (g.props.contains "anchored" && g.props.contains "load_bearing" && g.props.contains "intact" && !neg) with
               | true =>
                 rw [ite_tt]
@@ -1090,7 +1090,7 @@ private theorem applyAnaphoraStep_preserves_inv (idx : Nat) (normCs : List Char)
       have hg := hInv.activeCarrierNonEmpty
       rw [hgc] at hg
       dsimp only at hg
-      have hgRaw : (!g.rawClause.isEmpty) = true := bool_and_right hg
+      have hgRaw : (!g.rawClause.isEmpty) = true := wenli_abduce_bool_and_right hg
       exact ⟨addUniqueDischarge_preserves _ _ hInv.witnessesHaveProv hgRaw,
              hInv.retiredHaveEntity, hInv.groundedNonEmpty, hg, hInv.activeAgentNonEmpty⟩
   · exact hInv
@@ -1197,7 +1197,7 @@ theorem discharge_preserves_information (ctx s : String) :
     split <;> exact ⟨rfl, rfl, rfl, trivial, trivial⟩
   have hAllCls : ∀ cl ∈ segmentRawClauses ctx ++ segmentRawClauses s, cl ≠ [] := by
     intro cl hcl
-    rcases mem_append_elim hcl with h1 | h2
+    rcases wenli_abduce_mem_append_elim hcl with h1 | h2
     · exact segmentRawClauses_nonEmpty ctx cl h1
     · exact segmentRawClauses_nonEmpty s cl h2
   have hFin := runClauses_preserves_inv (allNormOf ctx s) _ 0 _ hAllCls hInitInv
