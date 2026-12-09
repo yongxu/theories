@@ -1,0 +1,9 @@
+name = "daoCoreIsolated"
+version = "0.1.0"
+srcDir = ".."
+defaultTargets = ["DaoCore"]
+
+[[lean_lib]]
+name = "DaoCore"
+roots = ["Dao.Core"]
+globs = ["Dao.Core", "Dao.Core.+"]

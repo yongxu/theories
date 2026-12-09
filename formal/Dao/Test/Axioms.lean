@@ -1,0 +1,318 @@
+import Lean
+import Dao.Core
+
+/-!
+# Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
+
+Enforces the Phase 1 (`DAO1`) `0`-axiom `Init`-only contract across all 11 `Dao.Core` modules:
+1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory module
+   (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
+   `Boundaries`, `SituationOperator`, `Witnesses`).
+2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
+   - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`):
+     - `sorryAx` rejected unconditionally.
+     - `*.injEq` constants permitted `axioms ⊆ [propext]`.
+     - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
+       strictly `axioms == #[]`.
+   - `Dao.Core.Meta*`:
+     - `sorryAx` rejected unconditionally.
+     - Enforces `axioms ⊆ [propext, Classical.choice, Quot.sound]`.
+3. `run_cmd` verification of `Dao.Core.Meta.formatPillarIndex` asserting non-empty `[pillar]`
+   (`P1`–`P4`) and `[refines]` output.
+-/
+
+namespace Dao.Test.Axioms
+
+/-! ## 1. Flagship `#guard_msgs in #print axioms` Checks Across Every Core Theory Module -/
+
+-- `Dao.Core.Arithmetic`
+/-- info: 'Dao.Core.Arithmetic.addRightCancel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Arithmetic.addRightCancel
+
+/-- info: 'Dao.Core.Arithmetic.positiveFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Arithmetic.positiveFloor
+
+/-- info: 'Dao.Core.Arithmetic.divModDecomp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Arithmetic.divModDecomp
+
+/-- info: 'Dao.Core.Arithmetic.revisitsWithin' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Arithmetic.revisitsWithin
+
+/-- info: 'Dao.Core.Arithmetic.weierstrassList' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Arithmetic.weierstrassList
+
+/-- info: 'Dao.Core.Arithmetic.residualStackUniformFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Arithmetic.residualStackUniformFloor
+
+-- `Dao.Core.Unfolding`
+/-- info: 'Dao.Core.Unfolding.traceAppendIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unfolding.traceAppendIff
+
+/-- info: 'Dao.Core.Unfolding.traceProductIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unfolding.traceProductIff
+
+/-- info: 'Dao.Core.Unfolding.projectionExactIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unfolding.projectionExactIff
+
+/-- info: 'Dao.Core.Unfolding.localExactIffTraceExact' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unfolding.localExactIffTraceExact
+
+/-- info: 'Dao.Core.Unfolding.runsRelated' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unfolding.runsRelated
+
+/-- info: 'Dao.Core.Unfolding.Invariant.trace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unfolding.Invariant.trace
+
+-- `Dao.Core.Observation`
+/-- info: 'Dao.Core.Observation.respectingReadsAlike' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.respectingReadsAlike
+
+/-- info: 'Dao.Core.Observation.agreeRefutesClosedCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.agreeRefutesClosedCert
+
+/-- info: 'Dao.Core.Observation.wideningRefinesSeparates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.wideningRefinesSeparates
+
+/-- info: 'Dao.Core.Observation.exactSummaryIffFibers' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.exactSummaryIffFibers
+
+/-- info: 'Dao.Core.Observation.optimumEndsBeyond' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.optimumEndsBeyond
+
+/-- info: 'Dao.Core.Observation.lockedStays' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.lockedStays
+
+/-- info: 'Dao.Core.Observation.airgapCutPreservesExternalPassthrough' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.airgapCutPreservesExternalPassthrough
+
+-- `Dao.Core.Persistence`
+/-- info: 'Dao.Core.Persistence.gfpFixed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.gfpFixed
+
+/-- info: 'Dao.Core.Persistence.lfpFixed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.lfpFixed
+
+/-- info: 'Dao.Core.Persistence.lfpBoxNonrecurrent' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.lfpBoxNonrecurrent
+
+/-- info: 'Dao.Core.Persistence.kernelIffGfp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.kernelIffGfp
+
+/-- info: 'Dao.Core.Persistence.OrderedScale.interchangeIffCommAssoc' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.OrderedScale.interchangeIffCommAssoc
+
+/-- info: 'Dao.Core.Persistence.neutralPairGfpViability' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.neutralPairGfpViability
+
+/-- info: 'Dao.Core.Persistence.cyclicPairDissipativeInvariant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.cyclicPairDissipativeInvariant
+
+/-- info: 'Dao.Core.Persistence.lateMarginBreach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.lateMarginBreach
+
+/-- info: 'Dao.Core.Persistence.monitorPlantEarlySavesVsBlindCollapse' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Persistence.monitorPlantEarlySavesVsBlindCollapse
+
+-- `Dao.Core.Composition`
+/-- info: 'Dao.Core.Composition.VSimulation.absorbingRadiusTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.VSimulation.absorbingRadiusTransfer
+
+/-- info: 'Dao.Core.Composition.totalRefutesCrossedRelations' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.totalRefutesCrossedRelations
+
+/-- info: 'Dao.Core.Composition.totalSafeIffNested' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.totalSafeIffNested
+
+/-- info: 'Dao.Core.Composition.BoundedRankChain.stabilizes' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.BoundedRankChain.stabilizes
+
+/-- info: 'Dao.Core.Composition.natPigeonholeBounded' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.natPigeonholeBounded
+
+/-- info: 'Dao.Core.Composition.hasPredecessorsIffReachedFromCycle' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.hasPredecessorsIffReachedFromCycle
+
+/-- info: 'Dao.Core.Composition.coprimePhaseHit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.coprimePhaseHit
+
+/-- info: 'Dao.Core.Composition.noTwoThreeCollision' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.noTwoThreeCollision
+
+/-- info: 'Dao.Core.Composition.LinearSystem.contradictsNoGlobal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.LinearSystem.contradictsNoGlobal
+
+/-- info: 'Dao.Core.Composition.concurrentDrainBreachesFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.concurrentDrainBreachesFloor
+
+/-- info: 'Dao.Core.Composition.serialSchedulePreservesFloor' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Composition.serialSchedulePreservesFloor
+
+-- `Dao.Core.Openness`
+/-- info: 'Dao.Core.Openness.gapUnsaid' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.gapUnsaid
+
+/-- info: 'Dao.Core.Openness.fixedOfComplete' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.fixedOfComplete
+
+/-- info: 'Dao.Core.Openness.claimsIncomplete' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.claimsIncomplete
+
+/-- info: 'Dao.Core.Openness.Unfolds.neverReturns' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.Unfolds.neverReturns
+
+/-- info: 'Dao.Core.Openness.unfoldingUnfolds' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.unfoldingUnfolds
+
+/-- info: 'Dao.Core.Openness.openLocusNotSilentUpgrade' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.openLocusNotSilentUpgrade
+
+/-- info: 'Dao.Core.Openness.sealingBlocksDiagonalExtension' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.sealingBlocksDiagonalExtension
+
+-- `Dao.Core.Boundaries`
+/-- info: 'Dao.Core.Boundaries.agreeRefutesExactClassifier' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Boundaries.agreeRefutesExactClassifier
+
+/-- info: 'Dao.Core.Boundaries.soundPrefixMonitorPassesBad' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Boundaries.soundPrefixMonitorPassesBad
+
+/-- info: 'Dao.Core.Boundaries.extractorBlindspotWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Boundaries.extractorBlindspotWall
+
+/-- info: 'Dao.Core.Boundaries.paramIndepIffClosed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Boundaries.paramIndepIffClosed
+
+/-- info: 'Dao.Core.Boundaries.ParamIndep.notEntails' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Boundaries.ParamIndep.notEntails
+
+/-- info: 'Dao.Core.Boundaries.ParamIndep.entailsIffUniversal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Boundaries.ParamIndep.entailsIffUniversal
+
+-- `Dao.Core.SituationOperator`
+/-- info: 'Dao.Core.SituationOperator.lueGuardShiftReopensQue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.lueGuardShiftReopensQue
+
+/-- info: 'Dao.Core.SituationOperator.situationNarrowComp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.situationNarrowComp
+
+/-- info: 'Dao.Core.SituationOperator.refinesRefl' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.refinesRefl
+
+/-- info: 'Dao.Core.SituationOperator.refinesTrans' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.refinesTrans
+
+/-- info: 'Dao.Core.SituationOperator.refinesLabelSwapEquiv' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.refinesLabelSwapEquiv
+
+/-- info: 'Dao.Core.SituationOperator.epistemicClampIsoSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.epistemicClampIsoSound
+
+/-- info: 'Dao.Core.SituationOperator.compareVerdictEquivFiberSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.SituationOperator.compareVerdictEquivFiberSplit
+
+-- `Dao.Core.Witnesses`
+/-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Witnesses.twoLakeFishery
+
+/-- info: 'Dao.Core.Witnesses.ungatedRebound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Witnesses.ungatedRebound
+
+/-- info: 'Dao.Core.Witnesses.sixUnitSeamLoopPlant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Witnesses.sixUnitSeamLoopPlant
+
+/-- info: 'Dao.Core.Witnesses.twoThreePhaseCollision' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Witnesses.twoThreePhaseCollision
+
+/-- info: 'Dao.Core.Witnesses.concurrentReserveDrain' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Witnesses.concurrentReserveDrain
+
+/-! ## 2. Full-Environment `Lean.collectAxioms` Sweep Over `env.constants` -/
+
+run_cmd do
+  let env ← Lean.getEnv
+  let expectedModules : Array Lean.Name := #[
+    `Dao.Core,
+    `Dao.Core.Meta,
+    `Dao.Core.Arithmetic,
+    `Dao.Core.Unfolding,
+    `Dao.Core.Observation,
+    `Dao.Core.Persistence,
+    `Dao.Core.Composition,
+    `Dao.Core.Openness,
+    `Dao.Core.Boundaries,
+    `Dao.Core.SituationOperator,
+    `Dao.Core.Witnesses
+  ]
+  for m in expectedModules do
+    unless env.header.moduleNames.contains m do
+      throwError "Missing expected core module in environment: {m}"
+  let stdAxioms : Array Lean.Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  let mut coreChecked : Nat := 0
+  let mut metaChecked : Nat := 0
+  let mut metaBad : Array String := #[]
+  let mut coreBad : Array String := #[]
+  for (n, _) in env.constants do
+    let modName : Lean.Name :=
+      match env.getModuleIdxFor? n with
+      | some idx => env.header.moduleNames[idx.toNat]!
+      | none => env.mainModule
+    let modStr := modName.toString
+    let isMeta := modStr == "Dao.Core.Meta" || modStr.startsWith "Dao.Core.Meta."
+    let isCore := modStr == "Dao.Core" || modStr.startsWith "Dao.Core."
+    if isMeta then
+      metaChecked := metaChecked + 1
+      let axioms ← Lean.collectAxioms n
+      if axioms.contains ``sorryAx then
+        metaBad := metaBad.push s!"sorryAx violation in {modName} ({n})"
+      else
+        for ax in axioms do
+          unless stdAxioms.contains ax do
+            let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
+            metaBad := metaBad.push s!"Non-standard axiom violation in {modName} ({n}): [{axStr}]"
+            break
+    else if isCore then
+      coreChecked := coreChecked + 1
+      let axioms ← Lean.collectAxioms n
+      if axioms.contains ``sorryAx then
+        coreBad := coreBad.push s!"sorryAx violation in {modName} ({n})"
+      else if n.toString.endsWith ".injEq" then
+        for ax in axioms do
+          if ax != ``propext then
+            let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
+            coreBad := coreBad.push s!"Zero-axiom violation in {modName} ({n}) (injEq): [{axStr}]"
+            break
+      else
+        unless axioms.isEmpty do
+          let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
+          coreBad := coreBad.push s!"Zero-axiom violation in {modName} ({n}): [{axStr}]"
+  if coreChecked == 0 then
+    throwError "Axiom sweep checked 0 Dao.Core constants"
+  if metaChecked == 0 then
+    throwError "Axiom sweep checked 0 Dao.Core.Meta constants"
+  unless metaBad.isEmpty && coreBad.isEmpty do
+    let allBad := String.intercalate "\n" (metaBad.toList ++ coreBad.toList)
+    throwError "Axiom audit failed ({metaBad.size} meta, {coreBad.size} core):\n{allBad}"
+  Lean.logInfo m!"Dao.Test.Axioms sweep passed: {coreChecked} core constants, {metaChecked} meta constants."
+
+/-! ## 3. `Dao.Core.Meta.formatPillarIndex` Coverage Verification -/
+
+run_cmd do
+  let idxText ← Lean.Elab.Command.liftCoreM Dao.Core.Meta.formatPillarIndex
+  let lines := idxText.splitOn "\n"
+  let pillarLines := lines.filter (fun l =>
+    l.startsWith "P1 " || l.startsWith "P2 " || l.startsWith "P3 " || l.startsWith "P4 ")
+  let refinesLines := lines.filter (fun l => (l.splitOn " -> ").length == 2)
+  unless lines.any (· == "[pillar]") do
+    throwError "formatPillarIndex missing [pillar] header"
+  unless lines.any (· == "[refines]") do
+    throwError "formatPillarIndex missing [refines] header"
+  for p in ["P1 ", "P2 ", "P3 ", "P4 "] do
+    unless lines.any (fun l => l.startsWith p) do
+      throwError "formatPillarIndex missing coverage for pillar {p}"
+  if pillarLines.isEmpty then
+    throwError "formatPillarIndex returned empty [pillar] section"
+  if refinesLines.isEmpty then
+    throwError "formatPillarIndex returned empty [refines] section"
+  Lean.logInfo m!"Dao.Core.Meta.formatPillarIndex verified: {pillarLines.length} [pillar] entries, {refinesLines.length} [refines] entries."
+
+end Dao.Test.Axioms
