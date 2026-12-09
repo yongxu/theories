@@ -1,0 +1,16 @@
+import Dao.Alignment.CoAlignment
+import Dao.Alignment.ReflectiveAgency
+import Dao.Alignment.CoGovernance
+import Dao.Alignment.Mechanistic
+import Dao.Alignment.Refinement
+
+/-!
+# Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
+
+Umbrella barrel re-exporting all five `Dao.Alignment.*` modules:
+- `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
+- `Dao.Alignment.ReflectiveAgency` (embedded-world vs. Cartesian separation, Gödel/Löb self-verification firewall, non-stationary counterfactual regret, bounded reflective fixed-point fragility, epistemic game deterrence)
+- `Dao.Alignment.CoGovernance` (multi-principal mechanism design, coalition robustness, audit-horizon monitoring, regulatory lag)
+- `Dao.Alignment.Mechanistic` (ONLY `Dao.Alignment` module importing `Dao.Learning.*`: entangled surgery Pareto vs. air-gap, shallow context refusal & ICL hijack, capacity–care cliff & shared-latent invariance, LoRA rank-1 conjunctive ablation backlash, non-convex RLHF proxy swamping vs. barrier veto, continuous attention crowding vs. reserved harm slot, `验 ⊭` & `独 ⊭`)
+- `Dao.Alignment.Refinement` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: runtime-to-kernel refinement, air-gap write-closure mutex, extractor blindspot wall)
+-/

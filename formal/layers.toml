@@ -1,7 +1,8 @@
 [meta]
 height = 4
-phase = 2
+phase = 3
 one_way_bridge_suffixes = ["Mechanistic", "Substrate"]
+zero_axiom_modules = ["Dao.Learning.RelationalGenesis", "Dao.Alignment.CoAlignment", "Dao.Alignment.Refinement"]
 
 [[ranks]]
 rank = 0

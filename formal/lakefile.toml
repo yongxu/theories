@@ -1,6 +1,6 @@
 name = "dao"
 version = "0.1.0"
-defaultTargets = ["DaoCore", "DaoAnalysis"]
+defaultTargets = ["DaoCore", "DaoAnalysis", "DaoLearning", "DaoAlignment"]
 testDriver = "DaoTest"
 
 [[require]]
@@ -17,6 +17,16 @@ globs = ["Dao.Core", "Dao.Core.+"]
 name = "DaoAnalysis"
 roots = ["Dao.Analysis"]
 globs = ["Dao.Analysis", "Dao.Analysis.+"]
+
+[[lean_lib]]
+name = "DaoLearning"
+roots = ["Dao.Learning"]
+globs = ["Dao.Learning", "Dao.Learning.+"]
+
+[[lean_lib]]
+name = "DaoAlignment"
+roots = ["Dao.Alignment"]
+globs = ["Dao.Alignment", "Dao.Alignment.+"]
 
 [[lean_lib]]
 name = "DaoTest"

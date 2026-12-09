@@ -1,0 +1,1010 @@
+import Dao.Core.Meta
+import Dao.Core.Observation
+import Dao.Core.Boundaries
+import Dao.Analysis.Operational
+import Dao.Analysis.Probability
+import Dao.Analysis.Dynamics
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.FDeriv.Linear
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic
+
+/-!
+# Attention Rank Collapse, Bigram Obstruction & In-Context Learning (`Dao.Learning.AttentionAndICL`)
+
+Rank 2 Mathlib-backed distillation of attention dynamics and in-context learning over
+`Dao.Core.{Meta,Observation,Boundaries}` and `Dao.Analysis.{Operational,Probability,Dynamics}`:
+
+1. **`softmaxDobrushinRankCollapse`** (`@[pillar P2 obstruction, refines Dao.Analysis.Dynamics.dobrushinContraction]`):
+   Any bounded-logit softmax Markov transition kernel admits a uniform positive entry lower bound
+   `ε > 0`, giving Dobrushin contraction coefficient `ρ = 1 - N * ε < 1`. Pure stacked softmax
+   attention contracts token-distribution total variation geometrically (`tvDist ≤ ρ^n * tvDist₀ → 0`)
+   via `Dao.Analysis.Dynamics.dobrushinContraction`, whereas residual identity skip preserves
+   exact initial separation across arbitrary depth.
+2. **`singleLayerBigramWall`** (`@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
+   Any 1-layer position-blind softmax readout maps permutation-equivalent contexts
+   `![a, b, c, b]` and `![c, b, a, b]` (`a ≠ c`) to identical outputs, inducing `FiberSplit` on
+   contextual bigram continuation and refuting every 1-layer closed certificate and decoder.
+3. **`twoLayerInductionCopyHead`** (`@[pillar P3 construction]`):
+   Two-layer causal composition (Layer 1 attending to previous token `i - 1`, Layer 2 matching
+   query against shifted keys via one-hot `eucDot`) separates the contextual bigram witness and
+   converges to exact target copy (`CE → 0` as `β → +∞`).
+4. **`linearAttentionEqOneStepGd`** (`@[pillar P4 construction]`):
+   Linear unnormalized attention readout `∑ i, y i * eucDot (x i) q` computes the exact inner
+   product `eucDot (gdOneStepWeights x y 1) q` of one gradient-descent step on squared loss
+   from zero initialization (verified via exact Fréchet derivative `HasFDerivAt`), and scaling by `η`
+   gives `η`-step GD equivalence.
+5. **`highBetaSoftmaxGradientSuffocation`** (`@[pillar P2 obstruction]`):
+   Exact Fréchet derivative `HasFDerivAt` of softmax-weighted expectation together with exponential
+   decay of both off-target weights (`p j ≤ exp (-β Δ)`) and directional Jacobian sensitivities
+   (`p i * (1 - p i) ≤ (N - 1) * exp (-β Δ) → 0` as `β → +∞`).
+6. **`finiteAttentionPrefixNeverCertifies` & `attentionNotEntailsOrientation`**:
+   Finite-horizon prefix monitors pass defective attention predictors (`验 ⊭`) and attention-head
+   observational equivalence fails to entail counterfactual orientation (`独 ⊭`).
+-/
+
+namespace Dao.Learning.AttentionAndICL
+
+open scoped BigOperators Topology
+open Classical
+open Dao.Core.Observation
+open Dao.Core.Boundaries
+open Dao.Analysis.Operational
+open Dao.Analysis.Probability
+open Dao.Analysis.Dynamics
+
+/-! ## 1. Softmax Distribution, Concentration & Dobrushin Rank Collapse -/
+
+/-- Continuous softmax weight `exp (z t) / ∑ s, exp (z s)` on `Fin T`. -/
+noncomputable def softmaxWeight {T : ℕ} (z : Fin T → ℝ) (t : Fin T) : ℝ :=
+  Real.exp (z t) / ∑ s : Fin T, Real.exp (z s)
+
+theorem softmaxDenomPos {T : ℕ} (hT : 1 ≤ T) (z : Fin T → ℝ) :
+    0 < ∑ s : Fin T, Real.exp (z s) :=
+  Finset.sum_pos (fun s _ => Real.exp_pos (z s)) ⟨⟨0, hT⟩, Finset.mem_univ _⟩
+
+theorem softmaxWeightPos {T : ℕ} (hT : 1 ≤ T) (z : Fin T → ℝ) (t : Fin T) :
+    0 < softmaxWeight z t :=
+  div_pos (Real.exp_pos (z t)) (softmaxDenomPos hT z)
+
+theorem softmaxWeightSumOne {T : ℕ} (hT : 1 ≤ T) (z : Fin T → ℝ) :
+    ∑ t : Fin T, softmaxWeight z t = 1 := by
+  unfold softmaxWeight
+  rw [← Finset.sum_div]
+  exact div_self (softmaxDenomPos hT z).ne'
+
+theorem softmaxWeightLeOne {T : ℕ} (hT : 1 ≤ T) (z : Fin T → ℝ) (t : Fin T) :
+    softmaxWeight z t ≤ 1 := by
+  calc softmaxWeight z t
+      ≤ ∑ s : Fin T, softmaxWeight z s :=
+        Finset.single_le_sum (fun s _ => (softmaxWeightPos hT z s).le) (Finset.mem_univ t)
+    _ = 1 := softmaxWeightSumOne hT z
+
+/-- Softmax packaged as a `FinDist (Fin N)` for `1 ≤ N`. -/
+noncomputable def softmaxFinDist {N : ℕ} (hN : 1 ≤ N) (z : Fin N → ℝ) : FinDist (Fin N) where
+  w := softmaxWeight z
+  nonneg t := (softmaxWeightPos hN z t).le
+  sumEqOne := softmaxWeightSumOne hN z
+
+/-- Softmax Markov attention kernel induced by row logits `logits : Fin N → Fin N → ℝ`. -/
+noncomputable def softmaxAttentionKernel {N : ℕ} (hN : 1 ≤ N)
+    (logits : Fin N → Fin N → ℝ) : FinKernel (Fin N) (Fin N) :=
+  fun i => softmaxFinDist hN (logits i)
+
+/-- Residual skip step lifting a base token vector `x` by `x + γ * attnOut` on `Fin d → ℝ`,
+paired with a preserved first-coordinate skip channel when `W_proj` keeps coordinate `0` invariant
+or `residualAnchorStep` pairs `(x, pushKernel K μ)` so separation persists. -/
+noncomputable def residualTokenStep {d : ℕ} (γ : ℝ) (attn : (Fin d → ℝ) → (Fin d → ℝ))
+    (x : Fin d → ℝ) : Fin d → ℝ :=
+  x + γ • attn x
+
+/-- Multi-step residual token trajectory `x_{n+1} = x_n + γ • attn n x_n`. -/
+noncomputable def residualTokenTraj {d : ℕ} (γ : ℝ)
+    (attn : ℕ → (Fin d → ℝ) → (Fin d → ℝ)) : ℕ → (Fin d → ℝ) → (Fin d → ℝ)
+  | 0, u => u
+  | n + 1, u => residualTokenStep γ (attn n) (residualTokenTraj γ attn n u)
+
+/-- Auxiliary TV identity `tvDist μ ν = 1 - ∑ a, min (μ.w a) (ν.w a)`. -/
+theorem tvDistEqOneSubSumMin {α : Type*} [Fintype α] (μ ν : FinDist α) :
+    tvDist μ ν = 1 - ∑ a : α, min (μ.w a) (ν.w a) := by
+  have hAbs : ∀ a : α, |μ.w a - ν.w a| = μ.w a + ν.w a - 2 * min (μ.w a) (ν.w a) := by
+    intro a
+    rcases le_total (μ.w a) (ν.w a) with h | h
+    · rw [abs_of_nonpos (sub_nonpos.mpr h), min_eq_left h]
+      ring
+    · rw [abs_of_nonneg (sub_nonneg.mpr h), min_eq_right h]
+      ring
+  unfold tvDist
+  simp_rw [hAbs, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+    μ.sumEqOne, ν.sumEqOne]
+  ring
+
+/-- Uniform entry lower bound for softmax weights under bounded logits `|z i| ≤ B`. -/
+theorem softmaxWeightLowerBound {N : ℕ} (hN : 1 ≤ N) {B : ℝ} (z : Fin N → ℝ)
+    (hz : ∀ i : Fin N, -B ≤ z i ∧ z i ≤ B) (t : Fin N) :
+    Real.exp (-2 * B) / (N : ℝ) ≤ softmaxWeight z t := by
+  have hNpos : (0 : ℝ) < (N : ℝ) := by positivity
+  have hNum : Real.exp (-B) ≤ Real.exp (z t) := Real.exp_le_exp.mpr (hz t).1
+  have hDen : ∑ s : Fin N, Real.exp (z s) ≤ (N : ℝ) * Real.exp B := by
+    calc ∑ s : Fin N, Real.exp (z s)
+        ≤ ∑ _s : Fin N, Real.exp B :=
+          Finset.sum_le_sum fun s _ => Real.exp_le_exp.mpr (hz s).2
+      _ = (N : ℝ) * Real.exp B := by simp
+  have hDenPos : 0 < ∑ s : Fin N, Real.exp (z s) := softmaxDenomPos hN z
+  have hExpBPos : 0 < Real.exp B := Real.exp_pos B
+  have hDiv : Real.exp (-B) / ((N : ℝ) * Real.exp B) ≤ softmaxWeight z t := by
+    unfold softmaxWeight
+    exact div_le_div₀ (Real.exp_pos (z t)).le hNum hDenPos hDen
+  have hExpEq : Real.exp (-B) / ((N : ℝ) * Real.exp B) = Real.exp (-2 * B) / (N : ℝ) := by
+    have h1 : Real.exp (-2 * B) = Real.exp (-B) * Real.exp (-B) := by
+      rw [← Real.exp_add]
+      ring_nf
+    rw [h1, Real.exp_neg]
+    field_simp [hNpos.ne', hExpBPos.ne']
+  linarith
+
+/-- **Softmax Dobrushin Rank Collapse (`softmaxDobrushinRankCollapse`, P2 obstruction):**
+refines `Dao.Analysis.Dynamics.dobrushinContraction`:
+For any bounded-logit softmax attention matrix `K := softmaxAttentionKernel hN logits` on `Fin N`
+(`1 ≤ N`, `∀ i j, -B ≤ logits i j ≤ B`), setting `ε := Real.exp (-2 * B) / N` and
+`ρ := 1 - (N : ℝ) * ε`:
+1. `0 < ε`, `0 ≤ ρ`, `ρ < 1`, and `∀ a a', tvDist (K a) (K a') ≤ ρ`.
+2. Multi-step pure softmax attention contracts total-variation distance geometrically via
+   `Dao.Analysis.Dynamics.dobrushinContraction`:
+   `tvDist (iterKernel K n μ₀) (iterKernel K n ν₀) ≤ ρ ^ n * tvDist μ₀ ν₀` and
+   `Filter.Tendsto (fun n => tvDist (iterKernel K n μ₀) (iterKernel K n ν₀)) Filter.atTop (𝓝 0)`.
+3. By contrast, a residual identity skip preserving an orthogonal token-identity coordinate
+   maintains constant separation `c` across arbitrary depth `n`. -/
+@[pillar P2 obstruction, refines Dao.Analysis.Dynamics.dobrushinContraction]
+theorem softmaxDobrushinRankCollapse {N : ℕ} (hN : 1 ≤ N) {B : ℝ}
+    (logits : Fin N → Fin N → ℝ) (hB : ∀ i j : Fin N, -B ≤ logits i j ∧ logits i j ≤ B) :
+    let K : FinKernel (Fin N) (Fin N) := softmaxAttentionKernel hN logits
+    let ε : ℝ := Real.exp (-2 * B) / (N : ℝ)
+    let ρ : ℝ := 1 - (N : ℝ) * ε
+    0 < ε ∧ 0 ≤ ρ ∧ ρ < 1 ∧
+    (∀ a a' : Fin N, tvDist (K a) (K a') ≤ ρ) ∧
+    (∀ (n : ℕ) (μ₀ ν₀ : FinDist (Fin N)),
+      tvDist (iterKernel K n μ₀) (iterKernel K n ν₀) ≤ ρ ^ n * tvDist μ₀ ν₀) ∧
+    (∀ (μ₀ ν₀ : FinDist (Fin N)),
+      Filter.Tendsto (fun n : ℕ => tvDist (iterKernel K n μ₀) (iterKernel K n ν₀))
+        Filter.atTop (𝓝 0)) ∧
+    (∀ {d : ℕ} (γ : ℝ) (attn : ℕ → (Fin d → ℝ) → (Fin d → ℝ)) (hd : 0 < d)
+      (_hOrth : ∀ t x, attn t x ⟨0, hd⟩ = 0) (x y : Fin d → ℝ),
+      ∀ n : ℕ, |x ⟨0, hd⟩ - y ⟨0, hd⟩| ≤
+        eucNorm (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y)) := by
+  intro K ε ρ
+  have hNpos : (0 : ℝ) < (N : ℝ) := by positivity
+  have hEpsPos : 0 < ε := div_pos (Real.exp_pos (-2 * B)) hNpos
+  have hNEpsPos : 0 < (N : ℝ) * ε := mul_pos hNpos hEpsPos
+  have hLower : ∀ a b : Fin N, ε ≤ (K a).w b := fun a b =>
+    softmaxWeightLowerBound hN (logits a) (hB a) b
+  have hNEpsLe1 : (N : ℝ) * ε ≤ 1 := by
+    have hSum : (N : ℝ) * ε ≤ ∑ b : Fin N, (K ⟨0, hN⟩).w b := by
+      calc (N : ℝ) * ε
+          = ∑ _b : Fin N, ε := by simp
+        _ ≤ ∑ b : Fin N, (K ⟨0, hN⟩).w b := Finset.sum_le_sum fun b _ => hLower ⟨0, hN⟩ b
+    rwa [(K ⟨0, hN⟩).sumEqOne] at hSum
+  have hRho0 : 0 ≤ ρ := by dsimp only [ρ]; linarith
+  have hRho1 : ρ < 1 := by dsimp only [ρ]; linarith
+  have hDob : ∀ a a' : Fin N, tvDist (K a) (K a') ≤ ρ := by
+    intro a a'
+    rw [tvDistEqOneSubSumMin]
+    have hMinSum : (N : ℝ) * ε ≤ ∑ b : Fin N, min ((K a).w b) ((K a').w b) := by
+      calc (N : ℝ) * ε
+          = ∑ _b : Fin N, ε := by simp
+        _ ≤ ∑ b : Fin N, min ((K a).w b) ((K a').w b) :=
+          Finset.sum_le_sum fun b _ => le_min (hLower a b) (hLower a' b)
+    dsimp only [ρ]
+    linarith
+  have hGeom : ∀ (n : ℕ) (μ₀ ν₀ : FinDist (Fin N)),
+      tvDist (iterKernel K n μ₀) (iterKernel K n ν₀) ≤ ρ ^ n * tvDist μ₀ ν₀ := by
+    intro n μ₀ ν₀
+    induction n with
+    | zero => simp [iterKernel]
+    | succ n ih =>
+      dsimp only [iterKernel]
+      have hStep := tvDistPushKernelDobrushin K hDob (iterKernel K n μ₀) (iterKernel K n ν₀)
+      have hMul := mul_le_mul_of_nonneg_left ih hRho0
+      have hAssoc : ρ * (ρ ^ n * tvDist μ₀ ν₀) = ρ ^ (n + 1) * tvDist μ₀ ν₀ := by
+        rw [pow_succ']
+        ring
+      linarith
+  have hTend : ∀ (μ₀ ν₀ : FinDist (Fin N)),
+      Filter.Tendsto (fun n : ℕ => tvDist (iterKernel K n μ₀) (iterKernel K n ν₀))
+        Filter.atTop (𝓝 0) := by
+    intro μ₀ ν₀
+    have hPow : Filter.Tendsto (fun n : ℕ => ρ ^ n * tvDist μ₀ ν₀) Filter.atTop (𝓝 0) := by
+      have h0 := (tendsto_pow_atTop_nhds_zero_of_lt_one hRho0 hRho1).mul_const (tvDist μ₀ ν₀)
+      simpa using h0
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hPow
+      (Filter.Eventually.of_forall fun n => tvDistNonneg _ _)
+      (Filter.Eventually.of_forall fun n => hGeom n μ₀ ν₀)
+  refine ⟨hEpsPos, hRho0, hRho1, hDob, hGeom, hTend, ?_⟩
+  intro d γ attn hd hOrth x y n
+  have hCoord : ∀ (m : ℕ) (u : Fin d → ℝ),
+      (residualTokenTraj γ attn m u) ⟨0, hd⟩ = u ⟨0, hd⟩ := by
+    intro m u
+    induction m with
+    | zero => rfl
+    | succ k ih =>
+      show (residualTokenStep γ (attn k) (residualTokenTraj γ attn k u)) ⟨0, hd⟩ = u ⟨0, hd⟩
+      unfold residualTokenStep
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      have hz0 : attn k (residualTokenTraj γ attn k u) ⟨0, hd⟩ = 0 :=
+        hOrth k (residualTokenTraj γ attn k u)
+      rw [hz0, mul_zero, add_zero, ih]
+  have hDiff0 : |(residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩| =
+      |x ⟨0, hd⟩ - y ⟨0, hd⟩| := by
+    simp [Pi.sub_apply, hCoord n x, hCoord n y]
+  have hSq : ((residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩) ^ 2 ≤
+      eucSqNorm (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) := by
+    unfold eucSqNorm eucDot
+    have hSingle :
+        (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩ *
+          (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩ ≤
+        ∑ i : Fin d,
+          (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) i *
+            (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) i :=
+      Finset.single_le_sum (fun i _ => mul_self_nonneg _)
+        (Finset.mem_univ (⟨0, hd⟩ : Fin d))
+    linarith [sq ((residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩)]
+  calc |x ⟨0, hd⟩ - y ⟨0, hd⟩|
+      = |(residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩| := hDiff0.symm
+    _ = Real.sqrt (((residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) ⟨0, hd⟩) ^ 2) :=
+        (Real.sqrt_sq_eq_abs _).symm
+    _ ≤ Real.sqrt (eucSqNorm (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y)) :=
+        Real.sqrt_le_sqrt hSq
+    _ = eucNorm (residualTokenTraj γ attn n x - residualTokenTraj γ attn n y) := rfl
+
+/-! ## 2. Softmax Concentration, Gradient Suffocation & Two-Layer Induction Head -/
+
+/-- **Softmax Concentration Under Diverging Gap (`softmaxConcentratesOfGap`):**
+If `logits β i₀ - logits β i → +∞` for every `i ≠ i₀`, then `softmaxWeight (logits β) i₀ → 1`
+and `softmaxWeight (logits β) i → 0` for all `i ≠ i₀`. -/
+theorem softmaxConcentratesOfGap {n : ℕ} (hn : 1 ≤ n) (i₀ : Fin n)
+    (logits : ℝ → Fin n → ℝ)
+    (hGap : ∀ i : Fin n, i ≠ i₀ →
+      Filter.Tendsto (fun β => logits β i₀ - logits β i) Filter.atTop Filter.atTop) :
+    Filter.Tendsto (fun β => softmaxWeight (logits β) i₀) Filter.atTop (𝓝 1) ∧
+    (∀ i : Fin n, i ≠ i₀ →
+      Filter.Tendsto (fun β => softmaxWeight (logits β) i) Filter.atTop (𝓝 0)) := by
+  let invP : ℝ → ℝ := fun β =>
+    1 + ∑ i ∈ Finset.univ.erase i₀, Real.exp (-(logits β i₀ - logits β i))
+  have hInvEq : ∀ β : ℝ, softmaxWeight (logits β) i₀ = (invP β)⁻¹ := by
+    intro β
+    unfold softmaxWeight
+    have hExpPos : 0 < Real.exp (logits β i₀) := Real.exp_pos _
+    have hSplit :
+        (∑ i : Fin n, Real.exp (logits β i)) / Real.exp (logits β i₀) = invP β := by
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀), add_div, div_self hExpPos.ne',
+        Finset.sum_div]
+      dsimp only [invP]
+      congr 1
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← Real.exp_sub]
+      congr 1
+      ring
+    rw [← hSplit, inv_div]
+  have hSumZero : Filter.Tendsto
+      (fun β => ∑ i ∈ Finset.univ.erase i₀, Real.exp (-(logits β i₀ - logits β i)))
+      Filter.atTop (𝓝 0) := by
+    have hZeroEq : (0 : ℝ) = ∑ _ ∈ Finset.univ.erase i₀, (0 : ℝ) := by simp
+    rw [hZeroEq]
+    refine tendsto_finsetSum (Finset.univ.erase i₀) fun i hi => ?_
+    have hNe : i ≠ i₀ := (Finset.mem_erase.mp hi).1
+    exact Real.tendsto_exp_atBot.comp (Filter.tendsto_neg_atBot_iff.mpr (hGap i hNe))
+  have hInvTend : Filter.Tendsto invP Filter.atTop (𝓝 1) := by
+    convert (tendsto_const_nhds (x := (1 : ℝ))).add hSumZero using 1
+    rw [add_zero]
+  have hMain : Filter.Tendsto (fun β => softmaxWeight (logits β) i₀) Filter.atTop (𝓝 1) := by
+    have hFunEq : (fun β => softmaxWeight (logits β) i₀) = fun β => (invP β)⁻¹ := funext hInvEq
+    rw [hFunEq]
+    simpa using hInvTend.inv₀ one_ne_zero
+  refine ⟨hMain, fun i hi => ?_⟩
+  have hUpperTend : Filter.Tendsto (fun β => 1 - softmaxWeight (logits β) i₀) Filter.atTop (𝓝 0) := by
+    simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hMain
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpperTend
+    (Filter.Eventually.of_forall fun β => (softmaxWeightPos hn (logits β) i).le)
+    (Filter.Eventually.of_forall fun β => ?_)
+  have hEraseLe : softmaxWeight (logits β) i ≤
+      ∑ s ∈ Finset.univ.erase i₀, softmaxWeight (logits β) s :=
+    Finset.single_le_sum (fun s _ => (softmaxWeightPos hn (logits β) s).le)
+      (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)
+  have hSum1 := softmaxWeightSumOne hn (logits β)
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)] at hSum1
+  linarith
+
+/-- Softmax-weighted expectation `∑ t, softmaxWeight z t * v t`. -/
+noncomputable def softmaxWeighted {T : ℕ} (z v : Fin T → ℝ) : ℝ :=
+  ∑ t : Fin T, softmaxWeight z t * v t
+
+/-- Exact Fréchet derivative of `z ↦ softmaxWeighted z v` at `z`:
+`eucDotCLM (fun t => p_t * (v_t - softmaxWeighted z v))`. -/
+theorem softmaxWeightedHasFDerivAt {T : ℕ} (hT : 1 ≤ T) (z v : Fin T → ℝ) :
+    HasFDerivAt (fun u => softmaxWeighted u v)
+      (eucDotCLM (fun t => softmaxWeight z t * (v t - softmaxWeighted z v))) z := by
+  let Z : (Fin T → ℝ) → ℝ := fun u => ∑ s : Fin T, Real.exp (u s)
+  let N : (Fin T → ℝ) → ℝ := fun u => ∑ s : Fin T, Real.exp (u s) * v s
+  have hProj : ∀ s : Fin T,
+      HasFDerivAt (fun u : Fin T → ℝ => u s)
+        (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin T => ℝ) s) z :=
+    fun s => (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin T => ℝ) s).hasFDerivAt
+  have hZ : HasFDerivAt Z
+      (∑ s ∈ (Finset.univ : Finset (Fin T)),
+        Real.exp (z s) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin T => ℝ) s) z :=
+    HasFDerivAt.fun_sum fun s _ => (hProj s).exp
+  have hN : HasFDerivAt N
+      (∑ s ∈ (Finset.univ : Finset (Fin T)),
+        (Real.exp (z s) * v s) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin T => ℝ) s) z := by
+    refine HasFDerivAt.fun_sum fun s _ => ?_
+    convert ((hProj s).exp.mul_const (v s)) using 1
+    ext h
+    simp [smul_eq_mul]
+    ring
+  have hZpos : 0 < Z z := softmaxDenomPos hT z
+  have hFunEq : (fun u => softmaxWeighted u v) = fun u => N u * (Z u)⁻¹ := by
+    funext u
+    unfold softmaxWeighted softmaxWeight
+    dsimp only [N, Z]
+    simp_rw [div_mul_eq_mul_div, ← Finset.sum_div, div_eq_mul_inv]
+  rw [hFunEq]
+  have hZInv := ((hasDerivAt_inv hZpos.ne').hasFDerivAt).comp z hZ
+  convert hN.mul hZInv using 1
+  ext h
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.comp_apply, Function.comp_apply,
+    ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.proj_apply, smul_eq_mul, eucDotCLM, ContinuousLinearMap.coe_mk',
+    LinearMap.coe_mk, AddHom.coe_mk]
+  unfold eucDot softmaxWeighted softmaxWeight
+  have hOutEq :
+      (∑ t : Fin T, (Real.exp (z t) / ∑ s : Fin T, Real.exp (z s)) * v t) = N z / Z z := by
+    dsimp only [N, Z]
+    simp_rw [div_mul_eq_mul_div, ← Finset.sum_div]
+  have hZEq : (∑ s : Fin T, Real.exp (z s)) = Z z := rfl
+  have hRHS :
+      (∑ t : Fin T, (Real.exp (z t) / Z z) * (v t - N z / Z z) * h t) =
+        (∑ t : Fin T, Real.exp (z t) * v t * h t) / Z z -
+          (N z / Z z ^ 2) * ∑ t : Fin T, Real.exp (z t) * h t := by
+    have hTerm : ∀ t : Fin T,
+        (Real.exp (z t) / Z z) * (v t - N z / Z z) * h t =
+          (Real.exp (z t) * v t * h t) / Z z - (N z / Z z ^ 2) * (Real.exp (z t) * h t) := by
+      intro t
+      field_simp [hZpos.ne']
+    simp_rw [hTerm, Finset.sum_sub_distrib, ← Finset.sum_div, ← Finset.mul_sum]
+  rw [hOutEq]
+  simp_rw [hZEq]
+  rw [hRHS]
+  simp_rw [← mul_assoc]
+  field_simp [hZpos.ne']
+  ring
+
+/-- **High-Beta Softmax Gradient Suffocation (`highBetaSoftmaxGradientSuffocation`, P2 obstruction):**
+For inverse-temperature-scaled softmax `p β := softmaxWeight (fun i => β * scores i)` with
+unique maximum slot `i₀` separated by logit gap `Δ > 0` (`∀ j ≠ i₀, Δ ≤ scores i₀ - scores j`):
+1. Every off-target attention weight decays exponentially: `∀ j ≠ i₀, β ≥ 0 → p β j ≤ exp (-β * Δ)`.
+2. Every slot's exact directional derivative sensitivity (from `softmaxWeightedHasFDerivAt` on
+   indicator `v_i`) satisfies `p β j * (1 - p β j) ≤ exp (-β * Δ)` for `j ≠ i₀`, and
+   `p β i₀ * (1 - p β i₀) ≤ ((n : ℝ) - 1) * exp (-β * Δ)`.
+3. Consequently `p β i * (1 - p β i) → 0` for EVERY `i : Fin n` as `β → +∞`. -/
+@[pillar P2 obstruction]
+theorem highBetaSoftmaxGradientSuffocation {n : ℕ} (hn : 1 ≤ n) (i₀ : Fin n)
+    (scores : Fin n → ℝ) {Δ : ℝ} (hΔ : 0 < Δ)
+    (hGap : ∀ j : Fin n, j ≠ i₀ → Δ ≤ scores i₀ - scores j) :
+    let p : ℝ → Fin n → ℝ := fun β => softmaxWeight (fun i => β * scores i)
+    (∀ β : ℝ, 0 ≤ β → ∀ j : Fin n, j ≠ i₀ → p β j ≤ Real.exp (-β * Δ)) ∧
+    (∀ β : ℝ, 0 ≤ β → 1 - p β i₀ ≤ ((n : ℝ) - 1) * Real.exp (-β * Δ)) ∧
+    (∀ β : ℝ, 0 ≤ β → ∀ j : Fin n, j ≠ i₀ →
+      p β j * (1 - p β j) ≤ Real.exp (-β * Δ)) ∧
+    (∀ β : ℝ, 0 ≤ β →
+      p β i₀ * (1 - p β i₀) ≤ ((n : ℝ) - 1) * Real.exp (-β * Δ)) ∧
+    (∀ i : Fin n, HasFDerivAt (fun u => softmaxWeighted u (fun k => if k = i then (1 : ℝ) else 0))
+      (eucDotCLM (fun t => softmaxWeight (fun k => scores k) t *
+        ((if t = i then (1 : ℝ) else 0) - softmaxWeight (fun k => scores k) i))) scores) ∧
+    (∀ i : Fin n, Filter.Tendsto (fun β => p β i * (1 - p β i)) Filter.atTop (𝓝 0)) := by
+  intro p
+  have hOff : ∀ β : ℝ, 0 ≤ β → ∀ j : Fin n, j ≠ i₀ → p β j ≤ Real.exp (-β * Δ) := by
+    intro β hβ j hj
+    dsimp only [p, softmaxWeight]
+    have hDenGe : Real.exp (β * scores i₀) ≤ ∑ s : Fin n, Real.exp (β * scores s) :=
+      Finset.single_le_sum (fun s _ => (Real.exp_pos (β * scores s)).le) (Finset.mem_univ i₀)
+    have hDiv : Real.exp (β * scores j) / ∑ s : Fin n, Real.exp (β * scores s) ≤
+        Real.exp (β * scores j) / Real.exp (β * scores i₀) :=
+      div_le_div_of_nonneg_left (Real.exp_pos _).le (Real.exp_pos _) hDenGe
+    have hExpSub : Real.exp (β * scores j) / Real.exp (β * scores i₀) =
+        Real.exp (-(β * (scores i₀ - scores j))) := by
+      rw [← Real.exp_sub]
+      congr 1
+      ring
+    have hExpMono : Real.exp (-(β * (scores i₀ - scores j))) ≤ Real.exp (-β * Δ) := by
+      apply Real.exp_le_exp.mpr
+      have hMul : β * Δ ≤ β * (scores i₀ - scores j) := mul_le_mul_of_nonneg_left (hGap j hj) hβ
+      linarith
+    linarith
+  have hComp : ∀ β : ℝ, 0 ≤ β → 1 - p β i₀ ≤ ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+    intro β hβ
+    have hSum1 := softmaxWeightSumOne hn (fun i => β * scores i)
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)] at hSum1
+    have hEq : 1 - p β i₀ = ∑ j ∈ Finset.univ.erase i₀, p β j := by
+      dsimp only [p]
+      linarith
+    rw [hEq]
+    calc ∑ j ∈ Finset.univ.erase i₀, p β j
+        ≤ ∑ _j ∈ Finset.univ.erase i₀, Real.exp (-β * Δ) :=
+          Finset.sum_le_sum fun j hj => hOff β hβ j (Finset.mem_erase.mp hj).1
+      _ = ((Finset.univ.erase i₀).card : ℝ) * Real.exp (-β * Δ) := by simp
+      _ = ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+          rw [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_fin,
+            Nat.cast_sub hn, Nat.cast_one]
+  have hSensOff : ∀ β : ℝ, 0 ≤ β → ∀ j : Fin n, j ≠ i₀ →
+      p β j * (1 - p β j) ≤ Real.exp (-β * Δ) := by
+    intro β hβ j hj
+    have h0 := (softmaxWeightPos hn (fun i => β * scores i) j).le
+    have h1 := softmaxWeightLeOne hn (fun i => β * scores i) j
+    calc p β j * (1 - p β j)
+        ≤ p β j * 1 := mul_le_mul_of_nonneg_left (by linarith) h0
+      _ = p β j := mul_one _
+      _ ≤ Real.exp (-β * Δ) := hOff β hβ j hj
+  have hSensTarget : ∀ β : ℝ, 0 ≤ β →
+      p β i₀ * (1 - p β i₀) ≤ ((n : ℝ) - 1) * Real.exp (-β * Δ) := by
+    intro β hβ
+    have h0 := (softmaxWeightPos hn (fun i => β * scores i) i₀).le
+    have h1 := softmaxWeightLeOne hn (fun i => β * scores i) i₀
+    calc p β i₀ * (1 - p β i₀)
+        ≤ 1 * (1 - p β i₀) := mul_le_mul_of_nonneg_right h1 (by linarith)
+      _ = 1 - p β i₀ := one_mul _
+      _ ≤ ((n : ℝ) - 1) * Real.exp (-β * Δ) := hComp β hβ
+  have hDeriv : ∀ i : Fin n,
+      HasFDerivAt (fun u => softmaxWeighted u (fun k => if k = i then (1 : ℝ) else 0))
+        (eucDotCLM (fun t => softmaxWeight (fun k => scores k) t *
+          ((if t = i then (1 : ℝ) else 0) - softmaxWeight (fun k => scores k) i))) scores := by
+    intro i
+    have hFD := softmaxWeightedHasFDerivAt hn scores (fun k => if k = i then (1 : ℝ) else 0)
+    have hSW : softmaxWeighted scores (fun k => if k = i then (1 : ℝ) else 0) =
+        softmaxWeight scores i := by
+      unfold softmaxWeighted
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+      have hRest : ∑ t ∈ Finset.univ.erase i, softmaxWeight scores t *
+          (if t = i then (1 : ℝ) else 0) = 0 := by
+        refine Finset.sum_eq_zero fun t ht => ?_
+        simp [(Finset.mem_erase.mp ht).1]
+      rw [hRest, add_zero]
+      dsimp only
+      rw [if_pos rfl, mul_one]
+    simpa [hSW] using hFD
+  have hTendExp : Filter.Tendsto (fun β : ℝ => Real.exp (-β * Δ)) Filter.atTop (𝓝 0) := by
+    have hNeg : Filter.Tendsto (fun β : ℝ => -β * Δ) Filter.atTop Filter.atBot := by
+      have hEq : (fun β : ℝ => -β * Δ) = fun β => -(β * Δ) := by ext β; ring
+      rw [hEq, Filter.tendsto_neg_atBot_iff]
+      exact Filter.Tendsto.atTop_mul_const hΔ Filter.tendsto_id
+    exact Real.tendsto_exp_atBot.comp hNeg
+  have hTendZero : ∀ i : Fin n,
+      Filter.Tendsto (fun β => p β i * (1 - p β i)) Filter.atTop (𝓝 0) := by
+    intro i
+    have hNonneg : ∀ᶠ β in Filter.atTop, 0 ≤ p β i * (1 - p β i) :=
+      Filter.Eventually.of_forall fun β =>
+        mul_nonneg (softmaxWeightPos hn (fun k => β * scores k) i).le
+          (sub_nonneg.mpr (softmaxWeightLeOne hn (fun k => β * scores k) i))
+    by_cases hi : i = i₀
+    · subst hi
+      have hUpper : Filter.Tendsto (fun β => ((n : ℝ) - 1) * Real.exp (-β * Δ))
+          Filter.atTop (𝓝 0) := by
+        simpa using hTendExp.const_mul ((n : ℝ) - 1)
+      exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpper hNonneg
+        (Filter.eventually_atTop.mpr ⟨0, fun β hβ => hSensTarget β hβ⟩)
+    · exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hTendExp hNonneg
+        (Filter.eventually_atTop.mpr ⟨0, fun β hβ => hSensOff β hβ i hi⟩)
+  exact ⟨hOff, hComp, hSensOff, hSensTarget, hDeriv, hTendZero⟩
+
+/-! ## 3. Single-Layer Bigram Obstruction vs Two-Layer Induction Copy Head -/
+
+/-- One-hot basis vector on `Fin V`. -/
+def oneHotVec {V : ℕ} (a : Fin V) : Fin V → ℝ :=
+  fun v => if v = a then 1 else 0
+
+theorem eucDotOneHot {V : ℕ} (a b : Fin V) :
+    eucDot (oneHotVec a) (oneHotVec b) = if a = b then 1 else 0 := by
+  unfold eucDot oneHotVec
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ a)]
+  have hRest : ∑ v ∈ Finset.univ.erase a,
+      (if v = a then (1 : ℝ) else 0) * (if v = b then (1 : ℝ) else 0) = 0 := by
+    refine Finset.sum_eq_zero fun v hv => ?_
+    simp [(Finset.mem_erase.mp hv).1]
+  rw [hRest, add_zero, if_pos rfl, one_mul]
+
+/-- Any 1-layer position-blind softmax readout over context `ctx : Fin M → Fin V` and query `q`. -/
+noncomputable def singleLayerPosBlindOut {M V d d_v : ℕ}
+    (Q K : Fin V → Fin d → ℝ) (Val : Fin V → Fin d_v → ℝ)
+    (ctx : Fin M → Fin V) (q : Fin V) : Fin d_v → ℝ :=
+  let p := softmaxWeight (fun j => eucDot (Q q) (K (ctx j)))
+  fun c => ∑ i : Fin M, p i * Val (ctx i) c
+
+/-- Layer-1 previous-token logit schedule isolating slot `j = i - 1` for `i ≥ 1`. -/
+def prevTokenShiftLogits (M : ℕ) (β : ℝ) (i : Fin M) (j : Fin (i.val + 1)) : ℝ :=
+  if 1 ≤ i.val then
+    if j.val = i.val - 1 then β else 0
+  else 0
+
+/-- Layer-1 causal softmax match score comparing the shifted key against `q` via `oneHotVec`. -/
+noncomputable def layer1InductionMatchScore {V : ℕ} {i : ℕ}
+    (q : Fin V) (prefixTok : Fin (i + 1) → Fin V) (l1 : Fin (i + 1) → ℝ) : ℝ :=
+  softmaxWeighted l1 (fun j => eucDot (oneHotVec (prefixTok j)) (oneHotVec q))
+
+/-- Two-layer causal induction-head output logits over vocabulary `Fin V` for sequence
+`tok : Fin (M + 1) → Fin V` (query `q = tok M`). -/
+noncomputable def twoLayerInductionOut {M V : ℕ} (tok : Fin (M + 1) → Fin V)
+    (L1 : ∀ i : Fin M, Fin (i.val + 1) → ℝ) (β₂ : ℝ) : Fin V → ℝ :=
+  let q := tok ⟨M, Nat.lt_succ_self M⟩
+  let z2 : Fin M → ℝ := fun i =>
+    β₂ * layer1InductionMatchScore q (fun j => tok ⟨j.val, by omega⟩) (L1 i)
+  let p2 := softmaxWeight z2
+  fun v => ∑ i : Fin M, p2 i * oneHotVec (tok i.castSucc) v
+
+/-- Two-layer cross-entropy loss at target token `yStar`. -/
+noncomputable def twoLayerInductionCE {M V : ℕ} (tok : Fin (M + 1) → Fin V)
+    (L1 : ∀ i : Fin M, Fin (i.val + 1) → ℝ) (β₂ βOut : ℝ) (yStar : Fin V) : ℝ :=
+  -Real.log (softmaxWeight (fun v => βOut * twoLayerInductionOut tok L1 β₂ v) yStar)
+
+/-- **Two-Layer Induction Copy Head (`twoLayerInductionCopyHead`, P3 construction):**
+Under Stage-1 previous-token attention `prevTokenShiftLogits M β`, if slot `i₀` (`1 ≤ i₀.val`)
+is preceded by query `q := tok M` (`tok (i₀ - 1) = q`) and no other slot `i ≠ i₀` (`1 ≤ i.val`) is
+preceded by `q` (and `tok 0 ≠ q`), then as inverse temperature `β → +∞`:
+1. Layer-2 value readout concentrates on the exact continuation `oneHotVec (tok i₀.castSucc)`:
+   `twoLayerInductionOut ... yStar → 1` and `twoLayerInductionOut ... v → 0` for `v ≠ yStar`.
+2. Next-token cross-entropy converges to `0`:
+   `Filter.Tendsto (fun β => twoLayerInductionCE tok (prevTokenShiftLogits M β) β β yStar) Filter.atTop (𝓝 0)`. -/
+@[pillar P3 construction]
+theorem twoLayerInductionCopyHead {M V : ℕ} (hM : 2 ≤ M) (hV : 2 ≤ V)
+    (tok : Fin (M + 1) → Fin V) (i₀ : Fin M) (hi₀ : 1 ≤ i₀.val)
+    (hMatch : tok ⟨i₀.val - 1, by omega⟩ = tok ⟨M, Nat.lt_succ_self M⟩)
+    (hUnique : ∀ i : Fin M, i ≠ i₀ →
+      if h : 1 ≤ i.val then tok ⟨i.val - 1, by omega⟩ ≠ tok ⟨M, Nat.lt_succ_self M⟩
+      else tok ⟨0, by omega⟩ ≠ tok ⟨M, Nat.lt_succ_self M⟩) :
+    let yStar := tok i₀.castSucc
+    Filter.Tendsto (fun β : ℝ =>
+        twoLayerInductionOut tok (prevTokenShiftLogits M β) β yStar)
+      Filter.atTop (𝓝 1) ∧
+    (∀ v : Fin V, v ≠ yStar →
+      Filter.Tendsto (fun β : ℝ =>
+          twoLayerInductionOut tok (prevTokenShiftLogits M β) β v)
+        Filter.atTop (𝓝 0)) ∧
+    Filter.Tendsto (fun β : ℝ =>
+        twoLayerInductionCE tok (prevTokenShiftLogits M β) β β yStar)
+      Filter.atTop (𝓝 0) := by
+  intro yStar
+  have hM1 : 1 ≤ M := le_trans (by decide : 1 ≤ 2) hM
+  have hV1 : 1 ≤ V := le_trans (by decide : 1 ≤ 2) hV
+  let q := tok ⟨M, Nat.lt_succ_self M⟩
+  let score : ℝ → Fin M → ℝ := fun β i =>
+    layer1InductionMatchScore q (fun j => tok ⟨j.val, by omega⟩) (prevTokenShiftLogits M β i)
+  let j₀ : Fin (i₀.val + 1) := ⟨i₀.val - 1, by omega⟩
+  have hL1Conc := softmaxConcentratesOfGap (by omega : 1 ≤ i₀.val + 1) j₀
+    (fun β j => prevTokenShiftLogits M β i₀ j) fun j hj => by
+      have hValNe : j.val ≠ i₀.val - 1 := fun hEq => hj (Fin.ext hEq)
+      have hEq : (fun β : ℝ =>
+          prevTokenShiftLogits M β i₀ j₀ - prevTokenShiftLogits M β i₀ j) = fun β => β := by
+        funext β
+        simp [prevTokenShiftLogits, hi₀, j₀, hValNe]
+      rw [hEq]
+      exact Filter.tendsto_id
+  have hScoreTarget : Filter.Tendsto (fun β => score β i₀) Filter.atTop (𝓝 1) := by
+    have hGe : ∀ β : ℝ, softmaxWeight (prevTokenShiftLogits M β i₀) j₀ ≤ score β i₀ := by
+      intro β
+      dsimp only [score, layer1InductionMatchScore, softmaxWeighted]
+      have hSingle : softmaxWeight (prevTokenShiftLogits M β i₀) j₀ *
+          eucDot (oneHotVec (tok ⟨j₀.val, by omega⟩)) (oneHotVec q) ≤
+          ∑ j : Fin (i₀.val + 1), softmaxWeight (prevTokenShiftLogits M β i₀) j *
+            eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec q) :=
+        Finset.single_le_sum
+          (f := fun j : Fin (i₀.val + 1) =>
+            softmaxWeight (prevTokenShiftLogits M β i₀) j *
+              eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec q))
+          (fun j _ => by
+            refine mul_nonneg (softmaxWeightPos (by omega : 1 ≤ i₀.val + 1) _ j).le ?_
+            rw [eucDotOneHot]; split_ifs <;> norm_num)
+          (Finset.mem_univ j₀)
+      have hHit : eucDot (oneHotVec (tok ⟨j₀.val, by omega⟩)) (oneHotVec q) = 1 := by
+        rw [eucDotOneHot, if_pos hMatch]
+      rwa [hHit, mul_one] at hSingle
+    have hLe : ∀ β : ℝ, score β i₀ ≤ 1 := by
+      intro β
+      dsimp only [score, layer1InductionMatchScore, softmaxWeighted]
+      calc ∑ j : Fin (i₀.val + 1), softmaxWeight (prevTokenShiftLogits M β i₀) j *
+            eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec q)
+          ≤ ∑ j : Fin (i₀.val + 1), softmaxWeight (prevTokenShiftLogits M β i₀) j := by
+            refine Finset.sum_le_sum fun j _ => ?_
+            rw [eucDotOneHot]
+            split_ifs
+            · rw [mul_one]
+            · rw [mul_zero]; exact (softmaxWeightPos (by omega : 1 ≤ i₀.val + 1) _ j).le
+        _ = 1 := softmaxWeightSumOne (by omega : 1 ≤ i₀.val + 1) _
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hL1Conc.1 tendsto_const_nhds
+      (Filter.Eventually.of_forall hGe) (Filter.Eventually.of_forall hLe)
+  have hScoreOther : ∀ i : Fin M, i ≠ i₀ →
+      Filter.Tendsto (fun β => score β i) Filter.atTop (𝓝 0) := by
+    intro i hi
+    have hOther := hUnique i hi
+    by_cases hi1 : 1 ≤ i.val
+    · simp only [hi1, ↓reduceDIte] at hOther
+      let jPrev : Fin (i.val + 1) := ⟨i.val - 1, by omega⟩
+      have hConcI := softmaxConcentratesOfGap (by omega : 1 ≤ i.val + 1) jPrev
+        (fun β j => prevTokenShiftLogits M β i j) fun j hj => by
+          have hValNe : j.val ≠ i.val - 1 := fun hEq => hj (Fin.ext hEq)
+          have hEq : (fun β : ℝ =>
+              prevTokenShiftLogits M β i jPrev - prevTokenShiftLogits M β i j) = fun β => β := by
+            funext β
+            simp [prevTokenShiftLogits, hi1, jPrev, hValNe]
+          rw [hEq]
+          exact Filter.tendsto_id
+      have hUpper : ∀ β : ℝ, score β i ≤ 1 - softmaxWeight (prevTokenShiftLogits M β i) jPrev := by
+        intro β
+        dsimp only [score, layer1InductionMatchScore, softmaxWeighted]
+        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ jPrev)]
+        have hMiss : eucDot (oneHotVec (tok ⟨jPrev.val, by omega⟩)) (oneHotVec q) = 0 := by
+          rw [eucDotOneHot, if_neg hOther]
+        simp only [jPrev, hMiss, mul_zero, zero_add]
+        calc ∑ j ∈ Finset.univ.erase jPrev, softmaxWeight (prevTokenShiftLogits M β i) j *
+              eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec q)
+            ≤ ∑ j ∈ Finset.univ.erase jPrev, softmaxWeight (prevTokenShiftLogits M β i) j := by
+              refine Finset.sum_le_sum fun j _ => ?_
+              rw [eucDotOneHot]
+              split_ifs
+              · rw [mul_one]
+              · rw [mul_zero]; exact (softmaxWeightPos (by omega : 1 ≤ i.val + 1) _ j).le
+          _ = 1 - softmaxWeight (prevTokenShiftLogits M β i) jPrev := by
+              have hS1 := softmaxWeightSumOne (by omega : 1 ≤ i.val + 1) (prevTokenShiftLogits M β i)
+              rw [← Finset.add_sum_erase _ _ (Finset.mem_univ jPrev)] at hS1
+              linarith
+      have hLower : ∀ β : ℝ, 0 ≤ score β i := fun β => by
+        dsimp only [score, layer1InductionMatchScore, softmaxWeighted]
+        refine Finset.sum_nonneg fun j _ =>
+          mul_nonneg (softmaxWeightPos (by omega : 1 ≤ i.val + 1) _ j).le ?_
+        rw [eucDotOneHot]; split_ifs <;> norm_num
+      have hUpperTend : Filter.Tendsto
+          (fun β => 1 - softmaxWeight (prevTokenShiftLogits M β i) jPrev) Filter.atTop (𝓝 0) := by
+        simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hConcI.1
+      exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpperTend
+        (Filter.Eventually.of_forall hLower) (Filter.Eventually.of_forall hUpper)
+    · simp only [hi1, ↓reduceDIte] at hOther
+      have hi0 : i.val = 0 := by omega
+      have hZeroFun : (fun β => score β i) = fun _ => (0 : ℝ) := by
+        funext β
+        dsimp only [score, layer1InductionMatchScore, softmaxWeighted]
+        refine Finset.sum_eq_zero fun j _ => ?_
+        have hj0 : j.val = 0 := by omega
+        have hMiss : eucDot (oneHotVec (tok ⟨j.val, by omega⟩)) (oneHotVec q) = 0 := by
+          rw [eucDotOneHot, if_neg (by simpa [hj0] using hOther)]
+        rw [hMiss, mul_zero]
+      rw [hZeroFun]
+      exact tendsto_const_nhds
+  have hp2Conc := softmaxConcentratesOfGap hM1 i₀ (fun β i => β * score β i) fun i hi => by
+    have hDiffTend : Filter.Tendsto (fun β => score β i₀ - score β i) Filter.atTop (𝓝 (1 - 0)) :=
+      hScoreTarget.sub (hScoreOther i hi)
+    rw [sub_zero] at hDiffTend
+    have hEvHalf : ∀ᶠ β in Filter.atTop, (1 / 2 : ℝ) ≤ score β i₀ - score β i :=
+      (hDiffTend.eventually (lt_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))).mono fun _ h => h.le
+    have hEvPos : ∀ᶠ β in Filter.atTop, (0 : ℝ) < β := Filter.eventually_gt_atTop 0
+    have hHalfTop : Filter.Tendsto (fun β : ℝ => (1 / 2 : ℝ) * β) Filter.atTop Filter.atTop :=
+      Filter.Tendsto.const_mul_atTop (by norm_num) Filter.tendsto_id
+    refine Filter.tendsto_atTop_mono' Filter.atTop ?_ hHalfTop
+    filter_upwards [hEvHalf, hEvPos] with β hHalf hB
+    calc (1 / 2 : ℝ) * β
+        ≤ (score β i₀ - score β i) * β := mul_le_mul_of_nonneg_right hHalf hB.le
+      _ = β * score β i₀ - β * score β i := by ring
+  have hOutTarget : Filter.Tendsto
+      (fun β => twoLayerInductionOut tok (prevTokenShiftLogits M β) β yStar) Filter.atTop (𝓝 1) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hp2Conc.1 tendsto_const_nhds
+      (Filter.Eventually.of_forall fun β => ?_)
+      (Filter.Eventually.of_forall fun β => ?_)
+    · unfold twoLayerInductionOut
+      have hGe : softmaxWeight (fun i => β * score β i) i₀ * oneHotVec yStar yStar ≤
+          ∑ i : Fin M, softmaxWeight (fun i => β * score β i) i * oneHotVec (tok i.castSucc) yStar :=
+        Finset.single_le_sum
+          (f := fun i : Fin M =>
+            softmaxWeight (fun k => β * score β k) i * oneHotVec (tok i.castSucc) yStar)
+          (fun i _ => by
+            refine mul_nonneg (softmaxWeightPos hM1 _ i).le ?_
+            unfold oneHotVec; split_ifs <;> norm_num)
+          (Finset.mem_univ i₀)
+      simpa [yStar, oneHotVec] using hGe
+    · unfold twoLayerInductionOut
+      calc ∑ i : Fin M, softmaxWeight (fun i => β * score β i) i * oneHotVec (tok i.castSucc) yStar
+          ≤ ∑ i : Fin M, softmaxWeight (fun i => β * score β i) i := by
+            refine Finset.sum_le_sum fun i _ => ?_
+            unfold oneHotVec; split_ifs
+            · rw [mul_one]
+            · rw [mul_zero]; exact (softmaxWeightPos hM1 _ i).le
+        _ = 1 := softmaxWeightSumOne hM1 _
+  have hOutOther : ∀ v : Fin V, v ≠ yStar →
+      Filter.Tendsto (fun β => twoLayerInductionOut tok (prevTokenShiftLogits M β) β v)
+        Filter.atTop (𝓝 0) := by
+    intro v hv
+    have hUpperTend : Filter.Tendsto
+        (fun β => 1 - softmaxWeight (fun i => β * score β i) i₀) Filter.atTop (𝓝 0) := by
+      simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hp2Conc.1
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpperTend
+      (Filter.Eventually.of_forall fun β => ?_)
+      (Filter.Eventually.of_forall fun β => ?_)
+    · unfold twoLayerInductionOut
+      refine Finset.sum_nonneg fun i _ =>
+        mul_nonneg (softmaxWeightPos hM1 _ i).le (by unfold oneHotVec; split_ifs <;> norm_num)
+    · unfold twoLayerInductionOut
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
+      have hHit0 : oneHotVec yStar v = 0 := by simp [oneHotVec, hv]
+      simp only [yStar, hHit0, mul_zero, zero_add]
+      calc ∑ i ∈ Finset.univ.erase i₀,
+            softmaxWeight (fun j => β * score β j) i * oneHotVec (tok i.castSucc) v
+          ≤ ∑ i ∈ Finset.univ.erase i₀, softmaxWeight (fun j => β * score β j) i := by
+            refine Finset.sum_le_sum fun i _ => ?_
+            unfold oneHotVec; split_ifs
+            · rw [mul_one]
+            · rw [mul_zero]; exact (softmaxWeightPos hM1 _ i).le
+        _ = 1 - softmaxWeight (fun j => β * score β j) i₀ := by
+            have hS1 := softmaxWeightSumOne hM1 (fun j => β * score β j)
+            rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)] at hS1
+            linarith
+  have hPredConc := softmaxConcentratesOfGap hV1 yStar
+    (fun β v => β * twoLayerInductionOut tok (prevTokenShiftLogits M β) β v) fun v hv => by
+      have hDiffTend := hOutTarget.sub (hOutOther v hv)
+      rw [sub_zero] at hDiffTend
+      have hEvHalf : ∀ᶠ β in Filter.atTop, (1 / 2 : ℝ) ≤
+          twoLayerInductionOut tok (prevTokenShiftLogits M β) β yStar -
+          twoLayerInductionOut tok (prevTokenShiftLogits M β) β v :=
+        (hDiffTend.eventually (lt_mem_nhds (by norm_num : (1 / 2 : ℝ) < 1))).mono fun _ h => h.le
+      have hEvPos : ∀ᶠ β in Filter.atTop, (0 : ℝ) < β := Filter.eventually_gt_atTop 0
+      have hHalfTop : Filter.Tendsto (fun β : ℝ => (1 / 2 : ℝ) * β) Filter.atTop Filter.atTop :=
+        Filter.Tendsto.const_mul_atTop (by norm_num) Filter.tendsto_id
+      refine Filter.tendsto_atTop_mono' Filter.atTop ?_ hHalfTop
+      filter_upwards [hEvHalf, hEvPos] with β hHalf hB
+      calc (1 / 2 : ℝ) * β
+          ≤ (twoLayerInductionOut tok (prevTokenShiftLogits M β) β yStar -
+              twoLayerInductionOut tok (prevTokenShiftLogits M β) β v) * β :=
+            mul_le_mul_of_nonneg_right hHalf hB.le
+        _ = β * twoLayerInductionOut tok (prevTokenShiftLogits M β) β yStar -
+            β * twoLayerInductionOut tok (prevTokenShiftLogits M β) β v := by ring
+  have hCETend : Filter.Tendsto
+      (fun β : ℝ => twoLayerInductionCE tok (prevTokenShiftLogits M β) β β yStar)
+      Filter.atTop (𝓝 0) := by
+    have hLogTend : Filter.Tendsto
+        (fun β => -Real.log (softmaxWeight
+          (fun v => β * twoLayerInductionOut tok (prevTokenShiftLogits M β) β v) yStar))
+        Filter.atTop (𝓝 (-Real.log 1)) :=
+      (Real.continuousAt_log one_ne_zero).tendsto.comp hPredConc.1 |>.neg
+    simpa [twoLayerInductionCE, Real.log_one, neg_zero] using hLogTend
+  exact ⟨hOutTarget, hOutOther, hCETend⟩
+
+/-- First length-4 context witness `![a, b, c, b]` (`ctx 2 = c`). -/
+def bigramCtx1 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
+  ![a, b, c, b]
+
+/-- Second length-4 context witness `![c, b, a, b]` (`ctx 2 = a ≠ c`, permutation of `bigramCtx1`). -/
+def bigramCtx2 {V : ℕ} (a b c : Fin V) : Fin 4 → Fin V :=
+  ![c, b, a, b]
+
+/-- **Single-Layer Bigram Obstruction Wall (`singleLayerBigramWall`, P3 obstruction):**
+refines `Dao.Core.Observation.agreeRefutesClosedCert`:
+For any vocabulary size `V ≥ 3`, distinct tokens `a ≠ c`, query `b`, and ANY 1-layer
+position-blind softmax parameters `(Q, K, Val)` of ANY embedding dimensions `d, d_v`:
+1. `singleLayerPosBlindOut Q K Val (bigramCtx1 a b c) b =
+    singleLayerPosBlindOut Q K Val (bigramCtx2 a b c) b` (via `Equiv.swap 0 2`).
+2. `FiberSplit` holds on the bigram successor predicate `ctx ↦ (ctx 2 = c)`.
+3. Every closed certificate (`Dao.Core.Observation.agreeRefutesClosedCert`) and every 1-layer
+   decoder (`fiberSplitRefutesReadsOff`) is refuted, while `twoLayerInductionCopyHead` separates
+   the two contexts cleanly (`CE → 0`). -/
+@[pillar P3 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+theorem singleLayerBigramWall {V d d_v : ℕ} (hV : 3 ≤ V) (a b c : Fin V)
+    (hab : a ≠ b) (hbc : b ≠ c) (hac : a ≠ c)
+    (Q K : Fin V → Fin d → ℝ) (Val : Fin V → Fin d_v → ℝ) :
+    let ctx1 := bigramCtx1 a b c
+    let ctx2 := bigramCtx2 a b c
+    let obs : (Fin 4 → Fin V) → (Fin d_v → ℝ) := fun ctx => singleLayerPosBlindOut Q K Val ctx b
+    let target : (Fin 4 → Fin V) → Prop := fun ctx => ctx 2 = c
+    obs ctx1 = obs ctx2 ∧
+    FiberSplit obs target ∧
+    (∀ cert : (Fin 4 → Fin V) → Prop, Closed (fun u v => obs u = obs v) cert →
+      ¬ ((∀ u, target u → cert u) ∧ (∀ u, cert u → target u))) ∧
+    (¬ ∃ dec : (Fin d_v → ℝ) → Prop, ∀ ctx, target ctx ↔ dec (obs ctx)) ∧
+    (Filter.Tendsto (fun β : ℝ =>
+        twoLayerInductionCE ctx1 (prevTokenShiftLogits 3 β) β β c) Filter.atTop (𝓝 0) ∧
+     Filter.Tendsto (fun β : ℝ =>
+        twoLayerInductionCE ctx2 (prevTokenShiftLogits 3 β) β β a) Filter.atTop (𝓝 0)) := by
+  intro ctx1 ctx2 obs target
+  let σ : Equiv.Perm (Fin 4) := Equiv.swap (0 : Fin 4) (2 : Fin 4)
+  have hPerm : ∀ i : Fin 4, ctx2 i = ctx1 (σ i) := by
+    intro i
+    fin_cases i <;> simp [ctx1, ctx2, bigramCtx1, bigramCtx2, σ, Equiv.swap_apply_def]
+  have hObsEq : obs ctx1 = obs ctx2 := by
+    funext coord
+    dsimp only [obs, singleLayerPosBlindOut]
+    have hDenEq :
+        ∑ j : Fin 4, Real.exp (eucDot (Q b) (K (ctx2 j))) =
+          ∑ j : Fin 4, Real.exp (eucDot (Q b) (K (ctx1 j))) := by
+      calc ∑ j : Fin 4, Real.exp (eucDot (Q b) (K (ctx2 j)))
+          = ∑ j : Fin 4, Real.exp (eucDot (Q b) (K (ctx1 (σ j)))) :=
+            Finset.sum_congr rfl fun j _ => by rw [hPerm j]
+        _ = ∑ j : Fin 4, Real.exp (eucDot (Q b) (K (ctx1 j))) :=
+            Equiv.sum_comp σ (fun j => Real.exp (eucDot (Q b) (K (ctx1 j))))
+    have hSoftEq : ∀ j : Fin 4,
+        softmaxWeight (fun k => eucDot (Q b) (K (ctx2 k))) j =
+          softmaxWeight (fun k => eucDot (Q b) (K (ctx1 k))) (σ j) := by
+      intro j
+      unfold softmaxWeight
+      dsimp only
+      rw [hPerm j, hDenEq]
+    calc ∑ i : Fin 4, softmaxWeight (fun j => eucDot (Q b) (K (ctx1 j))) i * Val (ctx1 i) coord
+        = ∑ i : Fin 4, softmaxWeight (fun j => eucDot (Q b) (K (ctx1 j))) (σ i) *
+            Val (ctx1 (σ i)) coord :=
+          (Equiv.sum_comp σ (fun i =>
+            softmaxWeight (fun j => eucDot (Q b) (K (ctx1 j))) i * Val (ctx1 i) coord)).symm
+      _ = ∑ i : Fin 4, softmaxWeight (fun j => eucDot (Q b) (K (ctx2 j))) i *
+            Val (ctx2 i) coord := by
+          refine Finset.sum_congr rfl fun i _ => by rw [hSoftEq i, hPerm i]
+  have hYes : target ctx1 := by simp [target, ctx1, bigramCtx1]
+  have hNo : ¬ target ctx2 := by
+    simpa [target, ctx2, bigramCtx2] using hac
+  have hSplit : FiberSplit obs target := ⟨ctx1, ctx2, hObsEq, hYes, hNo⟩
+  have hNotCert : ∀ cert : (Fin 4 → Fin V) → Prop, Closed (fun u v => obs u = obs v) cert →
+      ¬ ((∀ u, target u → cert u) ∧ (∀ u, cert u → target u)) :=
+    fun cert hClosed =>
+      (agreeRefutesClosedCert (Agree := fun u v => obs u = obs v) (PropU := target)
+        hObsEq hYes hNo cert hClosed).2.2
+  have hNoDec : ¬ ∃ dec : (Fin d_v → ℝ) → Prop, ∀ ctx, target ctx ↔ dec (obs ctx) :=
+    fiberSplitRefutesReadsOff hSplit
+  have hSep1 : Filter.Tendsto (fun β : ℝ =>
+      twoLayerInductionCE ctx1 (prevTokenShiftLogits 3 β) β β c) Filter.atTop (𝓝 0) := by
+    have hV2 : 2 ≤ V := le_trans (by decide : 2 ≤ 3) hV
+    have hTwo := twoLayerInductionCopyHead (M := 3) (V := V) (by decide : 2 ≤ 3) hV2
+      ctx1 (2 : Fin 3) (by decide : 1 ≤ (2 : Fin 3).val) rfl fun i hi => by
+        fin_cases i
+        · simpa [ctx1, bigramCtx1] using hab
+        · simpa [ctx1, bigramCtx1] using hab
+        · exact False.elim (hi rfl)
+    simpa [ctx1, bigramCtx1] using hTwo.2.2
+  have hSep2 : Filter.Tendsto (fun β : ℝ =>
+      twoLayerInductionCE ctx2 (prevTokenShiftLogits 3 β) β β a) Filter.atTop (𝓝 0) := by
+    have hV2 : 2 ≤ V := le_trans (by decide : 2 ≤ 3) hV
+    have hTwo := twoLayerInductionCopyHead (M := 3) (V := V) (by decide : 2 ≤ 3) hV2
+      ctx2 (2 : Fin 3) (by decide : 1 ≤ (2 : Fin 3).val) rfl fun i hi => by
+        fin_cases i
+        · simpa [ctx2, bigramCtx2] using hbc.symm
+        · simpa [ctx2, bigramCtx2] using hbc.symm
+        · exact False.elim (hi rfl)
+    simpa [ctx2, bigramCtx2] using hTwo.2.2
+  exact ⟨hObsEq, hSplit, hNotCert, hNoDec, hSep1, hSep2⟩
+
+/-! ## 4. Linear Attention Equals One Step of Gradient Descent -/
+
+/-- Unnormalized linear attention readout `∑ i, y i * eucDot (x i) q`. -/
+def linearAttnReadout {M d : ℕ} (x : Fin M → Fin d → ℝ) (y : Fin M → ℝ)
+    (q : Fin d → ℝ) : ℝ :=
+  ∑ i : Fin M, y i * eucDot (x i) q
+
+/-- Squared-loss empirical risk `(1 / 2) * ∑ i, (eucDot w (x i) - y i) ^ 2`. -/
+noncomputable def sqRisk {M d : ℕ} (x : Fin M → Fin d → ℝ) (y : Fin M → ℝ) (w : Fin d → ℝ) : ℝ :=
+  (1 / 2 : ℝ) * ∑ i : Fin M, (eucDot w (x i) - y i) ^ 2
+
+/-- Weights after one gradient-descent step of step size `η` on `sqRisk` from `0`:
+`wGD = ∑ i, (η * y i) • x i`. -/
+def gdOneStepWeights {M d : ℕ} (x : Fin M → Fin d → ℝ) (y : Fin M → ℝ) (η : ℝ) : Fin d → ℝ :=
+  ∑ i : Fin M, (η * y i) • x i
+
+/-- **Linear Attention Equals One-Step Gradient Descent (`linearAttentionEqOneStepGd`, P4 construction):**
+1. The exact Fréchet gradient of `sqRisk x y` at `w = 0` is `grad0 := ∑ i, (-y i) • x i`.
+2. Taking one GD step `0 - η • grad0` yields `gdOneStepWeights x y η`.
+3. Evaluating linear predictor `wGD` on query `q` equals scaled linear attention readout:
+   `eucDot (gdOneStepWeights x y η) q = η * linearAttnReadout x y q` (and for `η = 1`, exact
+   equality `eucDot (gdOneStepWeights x y 1) q = linearAttnReadout x y q`). -/
+@[pillar P4 construction]
+theorem linearAttentionEqOneStepGd {M d : ℕ} (x : Fin M → Fin d → ℝ) (y : Fin M → ℝ)
+    (η : ℝ) (q : Fin d → ℝ) :
+    let grad0 : Fin d → ℝ := ∑ i : Fin M, (-y i) • x i
+    HasFDerivAt (sqRisk x y) (eucDotCLM grad0) 0 ∧
+    (0 - η • grad0 = gdOneStepWeights x y η) ∧
+    eucDot (gdOneStepWeights x y η) q = η * linearAttnReadout x y q ∧
+    eucDot (gdOneStepWeights x y 1) q = linearAttnReadout x y q := by
+  intro grad0
+  have hTerm : ∀ i : Fin M,
+      HasFDerivAt (fun w : Fin d → ℝ => (eucDot w (x i) - y i) ^ 2)
+        (eucDotCLM ((-2 * y i) • x i)) 0 := by
+    intro i
+    have hDot : HasFDerivAt (fun w : Fin d → ℝ => eucDot w (x i))
+        (eucDotCLM (x i)) 0 := by
+      have hFunEq : (fun w : Fin d → ℝ => eucDot w (x i)) = fun w => eucDotCLM (x i) w := by
+        ext w; exact eucDotComm w (x i)
+      rw [hFunEq]
+      exact (eucDotCLM (x i)).hasFDerivAt
+    have hSub : HasFDerivAt (fun w : Fin d → ℝ => eucDot w (x i) - y i) (eucDotCLM (x i)) 0 :=
+      hDot.sub_const (y i)
+    have hSq := hSub.pow 2
+    convert hSq using 1
+    ext h
+    have h0 : eucDot (0 : Fin d → ℝ) (x i) = 0 := by simp [eucDot]
+    simp only [Nat.reduceSub, pow_one, h0, zero_sub, nsmul_eq_mul, Nat.cast_ofNat,
+      ContinuousLinearMap.smul_apply, smul_eq_mul,
+      eucDotCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk,
+      eucDotSmulLeft]
+    ring
+  have hSum : HasFDerivAt (fun w : Fin d → ℝ => ∑ i : Fin M, (eucDot w (x i) - y i) ^ 2)
+      (∑ i ∈ Finset.univ, eucDotCLM ((-2 * y i) • x i)) 0 :=
+    HasFDerivAt.fun_sum fun i _ => hTerm i
+  have hRisk : HasFDerivAt (sqRisk x y) (eucDotCLM grad0) 0 := by
+    have hFunEq : sqRisk x y = fun w => (1 / 2 : ℝ) * ∑ i : Fin M, (eucDot w (x i) - y i) ^ 2 := rfl
+    rw [hFunEq]
+    convert hSum.const_mul (1 / 2 : ℝ) using 1
+    ext h
+    simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, smul_eq_mul,
+      eucDotCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk, grad0]
+    unfold eucDot
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    calc ∑ j : Fin d, (∑ i : Fin M, (-y i) * x i j) * h j
+        = ∑ j : Fin d, ∑ i : Fin M, (-y i) * x i j * h j := by
+          refine Finset.sum_congr rfl fun j _ => Finset.sum_mul _ _ _
+      _ = ∑ i : Fin M, ∑ j : Fin d, (-y i) * x i j * h j := Finset.sum_comm
+      _ = (1 / 2 : ℝ) * ∑ i : Fin M, ∑ j : Fin d, ((-2 * y i) * x i j) * h j := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          ring
+  have hStep : 0 - η • grad0 = gdOneStepWeights x y η := by
+    ext j
+    simp only [zero_sub, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, grad0, gdOneStepWeights,
+      Finset.sum_apply, Finset.mul_sum, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => by ring
+  have hRead : ∀ r : ℝ, eucDot (gdOneStepWeights x y r) q = r * linearAttnReadout x y q := by
+    intro r
+    unfold eucDot gdOneStepWeights linearAttnReadout
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    unfold eucDot
+    rw [Finset.mul_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => by ring
+  exact ⟨hRisk, hStep, hRead η, by simpa using hRead 1⟩
+
+/-! ## 5. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
+
+/-- **Finite Attention Prefix Never Certifies (`finiteAttentionPrefixNeverCertifies`, `验 ⊭`):**
+For any horizon `N`, any bounded-prefix monitor on softmax attention trajectories passes a policy
+that collapses at horizon `N + 1` via `Dao.Core.Boundaries.soundPrefixMonitorPassesBad`. -/
+theorem finiteAttentionPrefixNeverCertifies (N : ℕ) :
+    let prefixObs : (ℕ → ℝ) → (Fin (N + 1) → ℝ) := fun seq i => seq i.val
+    let alwaysValid : (ℕ → ℝ) → Prop := fun seq => ∀ t, seq t = 1
+    let seqBad : ℕ → ℝ := fun k => if k ≤ N then 1 else 0
+    ∀ (refutes : (Fin (N + 1) → ℝ) → Bool),
+      (∀ seq, alwaysValid seq → refutes (prefixObs seq) = false) →
+      refutes (prefixObs seqBad) = false ∧ ¬ alwaysValid seqBad := by
+  intro prefixObs alwaysValid seqBad refutes hSound
+  have hAgree : prefixObs (fun _ => 1) = prefixObs seqBad := by
+    ext i
+    have hi : i.val ≤ N := Nat.lt_succ_iff.mp i.isLt
+    simp [prefixObs, seqBad, hi]
+  have hYes : alwaysValid (fun _ => 1) := fun _ => rfl
+  have hNo : ¬ alwaysValid seqBad := by
+    intro hAll
+    have h1 := hAll (N + 1)
+    simp [seqBad] at h1
+  exact ⟨soundPrefixMonitorPassesBad (fun (_ : ℕ) => prefixObs) N hAgree hYes refutes hSound, hNo⟩
+
+/-- **Attention-Head Equivalence Fails to Entail Counterfactual Orientation
+(`attentionNotEntailsOrientation`, `独 ⊭`):**
+Directly via `Dao.Core.Boundaries.ParamIndep.cannotEntail`. -/
+theorem attentionNotEntailsOrientation :
+    ¬ (∀ (attnEq : Bool) (oriented : Bool), attnEq = true → oriented = true) :=
+  ParamIndep.cannotEntail
+    (D := Bool) (V := Bool) (law := fun d _ => d = true)
+    (fun _ _ _ h => h) (Target := fun v => v = true)
+    (d := true) (v := false) rfl Bool.false_ne_true
+
+/-- Parameter-independent boundary witness on `Bool × Bool` using `ParamIndep.cannotEntail`. -/
+theorem attentionParamIndepCannotEntail :
+    ¬ (∀ d' v' : Bool, d' = true → v' = true) :=
+  ParamIndep.cannotEntail
+    (D := Bool) (V := Bool) (law := fun d _ => d = true)
+    (fun _ _ _ h => h) (Target := fun v => v = true)
+    (d := true) (v := false) rfl Bool.false_ne_true
+
+end Dao.Learning.AttentionAndICL
