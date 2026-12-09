@@ -7,6 +7,8 @@
 //! - `op == 1`: Unbounded-carrier PRC3 Situationality & Turn-Seam Audit
 //! - `op == 2`: Direct `QF_LRA + Bool/CDCL(T) + EUF` Solver
 //! - `op == 3`: Solver Info
+//! - `op == 4`: Untrusted SitOp `OracleHint` generator (`wenli-sitop-oracle-hint-v1`)
+//! - `op == 5`: Independent Farkas & `DCERT\x01` verifier (rejects 1-bit tamper)
 
 #![cfg_attr(target_arch = "wasm32", no_std)]
 extern crate alloc;
@@ -115,7 +117,7 @@ mod wasm_alloc {
 
 pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
     if op == 3 {
-        return br#"{"ok":true,"engine":"daoli-smt","version":1,"zero_wasi":true,"zero_float":true,"theories":["QF_LRA","Bool/CDCL(T)","EUF"]}"#.to_vec();
+        return br#"{"ok":true,"engine":"daoli-smt","version":1,"zero_wasi":true,"zero_float":true,"theories":["QF_LRA","Bool/CDCL(T)","EUF"],"ops":[1,2,3,4,5]}"#.to_vec();
     }
     let res: Result<V, &'static str> = (|| {
         let s = core::str::from_utf8(input).map_err(|_| "E-ENCODING")?;
@@ -132,6 +134,8 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
         match op {
             1 => Ok(daoli_smt::audit::audit_unbounded(&v)),
             2 => Ok(daoli_smt::solve_json(&v)),
+            4 => Ok(daoli_smt::sitop_hint::generate_oracle_hint(&v)),
+            5 => Ok(daoli_smt::sitop_hint::verify_farkas_proof_json(&v)),
             _ => Err("E-ABI-UNKNOWN-OP"),
         }
     })();
