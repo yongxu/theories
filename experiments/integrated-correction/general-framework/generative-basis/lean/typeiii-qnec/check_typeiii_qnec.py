@@ -50,7 +50,12 @@ SCOPE = (
     'focusing S_gen_II\'\' <= -S_rel\'\' - A*sigmaSq/(4G) <= 0 (cShift-invariant, feeding '
     'clpw_crossed_product_qnec_to_qfc), sharp out-of-stationarity expansion countermodel '
     '(theta^2/2 > sigmaSq), and Wall 2 ParamIndep lock for non-perturbative backreaction; '
-    '(5) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 '
+    '(5) B04KMSStripAndNonAbelianQNEC: peels B04 by deriving NullCutArakiSystem from modular-flow '
+    'second-variation bounds and Mean Value Theorem, constructs an explicit f\'\' > 0 Powers '
+    'R_{1/2} witness (exp(-x)), proves Donnelly-Wall / Soni-Trivedi 3-term non-Abelian edge-mode '
+    'entropy S_ext = H_center + sum p_R log(d_R) + S_distill, strict positivity iff non-Abelian '
+    'support, center-choice FiberSplit, FinitePrefixFirewall, and ParamIndep; '
+    '(6) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 '
     '(ParamIndep / MetaethicalFirewallWitness), and two open-frontier non-entailments. '
     'Explicit limitations and open frontiers (Not proved): 4D interacting constructive QFT '
     'existence, general dynamical curved-spacetime QFC, non-perturbative quantum stress-tensor '
@@ -105,6 +110,14 @@ EXPECTED: dict[str, list[str]] = {
         out_of_stationarity_expansion_witness
         semiclassicalRaychaudhuriCLPWLaw_holds
         semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction'''.split(),
+    PACKAGE + '.B04KMSStripAndNonAbelianQNEC': '''b04_qnec_from_kms_modular
+        kmsModular_local_window_sum_rule
+        expNullCut_second_deriv_pos
+        donnelly_wall_soni_trivedi_three_term_entropy
+        nonabelian_edge_entropy_pos_iff
+        center_choice_fiber_split_distillable_invariant
+        edge_mode_cutoff_prefix_cannot_certify
+        b04_kms_nonabelian_not_entails_normative'''.split(),
     PACKAGE: '''typeIIIQNECLaw_holds
         typeIIIQNECLaw_inhabited
         typeIII_qnec_cannot_entail_4d_interacting_qft_existence
@@ -140,7 +153,9 @@ SEMANTIC_WALL_TAMPERS = frozenset('''hsmi_misaligned_boost_wall
     open_frontier_4d_qft_wall
     evaluative_independence_wall
     out_of_stationarity_expansion_wall
-    nonperturbative_backreaction_wall'''.split())
+    nonperturbative_backreaction_wall
+    nonabelian_edge_positivity_wall
+    edge_mode_cutoff_certification_wall'''.split())
 
 MANDATORY_TAMPERS = STATIC_TAMPERS | PHASE2_EXTRA_TAMPERS | SEMANTIC_WALL_TAMPERS
 

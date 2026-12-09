@@ -6,14 +6,15 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T183310.239458Z",
+  "utc": "20261209T054113.910987Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, absorbing `CFP10A` + `CFP11A` + `CFP13A` + `PF3` KR-suppression/`P_2D_6`) across four zero-axiom Init-only L1 submodules (`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`, `CausalSetSuppressionAndFiberSplit`) plus root synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. species-coupled countermodel, single-worldline flatness vs. paired-geodesic tidal deviation, spacelike no-signaling, Myrheim-Meyer 1D/2D/3D causal dimension separation, and `Viability.Kernel` / `OpenFuture` persistence (`CausalOrderAndProperTime`); constructive 3-layer Kleitman-Rothschild `krPoset` height-3 bottleneck and quadratic link breach (`kr_vs_manifold_action_gap`, `kr_excluded_from_area_law_viability_kernel`), `DiscreteLorentzianSpace` lifted directly from `CausalPoset` via `properTime`, Bellman-Ford Sormani-Vega `nullDist` metric laws, `CausalRGMorphism` reverse-triangle & `Gfp` preservation, size-only KR obstruction, and discrete Alexandrov volume sandwiches (`ContinuumPreGeometry`); unified `0`-axiom `Int` kernel, `SignedCausalSpace` bridged from both `CausalPoset` and `DiscreteLorentzianSpace`, Busemann monotonicity, sandwich, vanishing gap, `1`-steepness, and zero-gap co-ray gluing, causal radar metric axioms, 2D Minkowski isometric splitting, curved-cone countermodel, and `Viability.Kernel` / `SeqGrowth` persistence (`BusemannSplittingAndRadar`); plus unified root `DiscreteCausalSpacetimeLaw`, Boundary 1 (`验 ⊭`, `FinitePrefixFirewall`), and Boundary 2 (`独 ⊭`, `ParamIndep`). Not proved & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to physical Lorentzian spacetime, smooth 4D manifold or Gromov-Hausdorff / Sormani-Vega continuum convergence in `R`, Einstein field equations, timelike Ricci curvature bounds, or elliptic `p`-d'Alembertian PDE rigidity (`CFP13B`); finite causal-poset or line-only prefixes never certify eternal flatness or global splitting (`验 ⊭`); and discrete causal-spacetime dynamics never entails `Becoming.Unrestricted` or normative choice (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, absorbing `CFP10A` + `CFP11A` + `CFP13A` + `PF3` KR-suppression/`P_2D_6`) across four zero-axiom Init-only L1 submodules (`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`, `CausalSetSuppressionAndFiberSplit`, `NonAbelianEdgeAndPhaseCancellation`) plus root synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. species-coupled countermodel, single-worldline flatness vs. paired-geodesic tidal deviation, spacelike no-signaling, Myrheim-Meyer 1D/2D/3D causal dimension separation, and `Viability.Kernel` / `OpenFuture` persistence (`CausalOrderAndProperTime`); constructive 3-layer Kleitman-Rothschild `krPoset` height-3 bottleneck and quadratic link breach (`kr_vs_manifold_action_gap`, `kr_excluded_from_area_law_viability_kernel`), `DiscreteLorentzianSpace` lifted directly from `CausalPoset` via `properTime`, Bellman-Ford Sormani-Vega `nullDist` metric laws, `CausalRGMorphism` reverse-triangle & `Gfp` preservation, size-only KR obstruction, and discrete Alexandrov volume sandwiches (`ContinuumPreGeometry`); unified `0`-axiom `Int` kernel, `SignedCausalSpace` bridged from both `CausalPoset` and `DiscreteLorentzianSpace`, Busemann monotonicity, sandwich, vanishing gap, `1`-steepness, and zero-gap co-ray gluing, causal radar metric axioms, 2D Minkowski isometric splitting, curved-cone countermodel, and `Viability.Kernel` / `SeqGrowth` persistence (`BusemannSplittingAndRadar`); plus unified root `DiscreteCausalSpacetimeLaw`, Boundary 1 (`验 ⊭`, `FinitePrefixFirewall`), and Boundary 2 (`独 ⊭`, `ParamIndep`). Not proved & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to physical Lorentzian spacetime, smooth 4D manifold or Gromov-Hausdorff / Sormani-Vega continuum convergence in `R`, Einstein field equations, timelike Ricci curvature bounds, or elliptic `p`-d'Alembertian PDE rigidity (`CFP13B`); finite causal-poset or line-only prefixes never certify eternal flatness or global splitting (`验 ⊭`); and discrete causal-spacetime dynamics never entails `Becoming.Unrestricted` or normative choice (`独 ⊭`).",
   "source_paths": {
     "DiscreteCausalSpacetime.CausalOrderAndProperTime": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
     "DiscreteCausalSpacetime.ContinuumPreGeometry": "discrete-causal-spacetime/DiscreteCausalSpacetime/ContinuumPreGeometry.lean",
     "DiscreteCausalSpacetime.BusemannSplittingAndRadar": "discrete-causal-spacetime/DiscreteCausalSpacetime/BusemannSplittingAndRadar.lean",
     "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean",
+    "DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation": "discrete-causal-spacetime/DiscreteCausalSpacetime/NonAbelianEdgeAndPhaseCancellation.lean",
     "DiscreteCausalSpacetime": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean"
   },
   "source_sha256": {
@@ -21,7 +22,8 @@
     "DiscreteCausalSpacetime.ContinuumPreGeometry": "ff5a12177ec421ff44c4834b0f2c18b1031dacb52be9ff075413dced5d6cbf18",
     "DiscreteCausalSpacetime.BusemannSplittingAndRadar": "75c39027a6ceeac4cef87e4dd8ab6ebd96c8d0b012ae10a8d07309cc672b351c",
     "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit": "ed13610abbe3271f27c9825d0d1ef8f5d1bce55f3c4d6be3dcf48b7dff4574fd",
-    "DiscreteCausalSpacetime": "0eca158e20e3bf034774cc7ca25d5989297cca14b75dd46ec1499ed438782283"
+    "DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation": "972abe2406be169217833497d28d8a1374ec924ba01a876678789cd168835852",
+    "DiscreteCausalSpacetime": "7f1354ee75c5548b73fe1330de4c24320d8144c2aaba1ca530eef1f191f1965c"
   },
   "modules": [
     {
@@ -3918,9 +3920,651 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/NonAbelianEdgeAndPhaseCancellation.lean",
+      "sha256": "972abe2406be169217833497d28d8a1374ec924ba01a876678789cd168835852",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Significance",
+        "DiscreteCausalSpacetime.BusemannSplittingAndRadar",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 636,
+      "total_env_constants": 133,
+      "authored_theorem_count": 38,
+      "authored_def_and_type_count": 64,
+      "compiler_helper_count": 31,
+      "authored_theorems": {
+        "DiscreteCausalSpacetime.abelian_edge_gaps_vanish": [],
+        "DiscreteCausalSpacetime.cancellingPhaseSeq_eventually_zero": [],
+        "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_cancels": [],
+        "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_even": [],
+        "DiscreteCausalSpacetime.casimirExcessDimSum_ge_of_mem": [],
+        "DiscreteCausalSpacetime.dyadic_hilbert_dim_lower_bound": [],
+        "DiscreteCausalSpacetime.edge_nat_zero_add": [],
+        "DiscreteCausalSpacetime.edge_one_pow_nat": [],
+        "DiscreteCausalSpacetime.intListSum_append": [],
+        "DiscreteCausalSpacetime.int_lt_add_pos": [],
+        "DiscreteCausalSpacetime.lorentzian_phase_cancel_not_entails_normative": [],
+        "DiscreteCausalSpacetime.lorentzian_phase_prefix_cannot_certify": [],
+        "DiscreteCausalSpacetime.manifoldPhaseList_pos": [],
+        "DiscreteCausalSpacetime.mul_one_le_mul": [],
+        "DiscreteCausalSpacetime.nat_add_assoc": [],
+        "DiscreteCausalSpacetime.nat_le_two_mul_succ": [],
+        "DiscreteCausalSpacetime.nat_mul_add": [],
+        "DiscreteCausalSpacetime.nat_mul_assoc": [],
+        "DiscreteCausalSpacetime.nat_mul_one": [],
+        "DiscreteCausalSpacetime.nat_one_mul": [],
+        "DiscreteCausalSpacetime.nat_pow_pos": [],
+        "DiscreteCausalSpacetime.nat_two_pow_pos": [],
+        "DiscreteCausalSpacetime.nonAbelianGaugeSectors_exact_gap": [],
+        "DiscreteCausalSpacetime.nonabelian_casimir_gap_pos": [],
+        "DiscreteCausalSpacetime.nonabelian_edge_center_fiber_split": [],
+        "DiscreteCausalSpacetime.nonabelian_edge_not_entails_target": [],
+        "DiscreteCausalSpacetime.oscKRBlock_cancels": [],
+        "DiscreteCausalSpacetime.osc_kr_cancellation_manifold_survives": [],
+        "DiscreteCausalSpacetime.pow2_add_nat": [],
+        "DiscreteCausalSpacetime.pow2_ge_two_of_pos": [],
+        "DiscreteCausalSpacetime.runawayPhaseSeq_not_eventually_zero": [],
+        "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_even": [],
+        "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_unbounded": [],
+        "DiscreteCausalSpacetime.takePhasePrefix_eq_of_lt": [],
+        "DiscreteCausalSpacetime.two_mul_add_two_eq": [],
+        "DiscreteCausalSpacetime.two_mul_mod_two": [],
+        "DiscreteCausalSpacetime.two_mul_succ_mod_two": [],
+        "DiscreteCausalSpacetime.two_pow_le_pow": []
+      },
+      "authored_defs": {
+        "DiscreteCausalSpacetime.EventuallyZeroPhaseAmp": [],
+        "DiscreteCausalSpacetime.HasNonAbelianSector": [],
+        "DiscreteCausalSpacetime.PhaseCancelDescriptiveLaw": [],
+        "DiscreteCausalSpacetime.abelianGaugeSectors": [],
+        "DiscreteCausalSpacetime.abelian_edge_gaps_vanish._f": [],
+        "DiscreteCausalSpacetime.cancellingPhaseSeq": [],
+        "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_cancels._f": [],
+        "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_even._f": [],
+        "DiscreteCausalSpacetime.casimirExcessDimSum": [],
+        "DiscreteCausalSpacetime.casimirExcessDimSum._f": [],
+        "DiscreteCausalSpacetime.casimirExcessDimSum._sunfold": [],
+        "DiscreteCausalSpacetime.casimirExcessDimSum._unsafe_rec": [],
+        "DiscreteCausalSpacetime.casimirExcessDimSum_ge_of_mem._f": [],
+        "DiscreteCausalSpacetime.condInt": [],
+        "DiscreteCausalSpacetime.condNat": [],
+        "DiscreteCausalSpacetime.dyadicEdgeWeightSum": [],
+        "DiscreteCausalSpacetime.dyadicEdgeWeightSum._f": [],
+        "DiscreteCausalSpacetime.dyadicEdgeWeightSum._sunfold": [],
+        "DiscreteCausalSpacetime.dyadicEdgeWeightSum._unsafe_rec": [],
+        "DiscreteCausalSpacetime.dyadic_hilbert_dim_lower_bound._f": [],
+        "DiscreteCausalSpacetime.edgeProbProfile": [],
+        "DiscreteCausalSpacetime.edge_nat_zero_add._f": [],
+        "DiscreteCausalSpacetime.edge_one_pow_nat._f": [],
+        "DiscreteCausalSpacetime.intListSum": [],
+        "DiscreteCausalSpacetime.intListSum._f": [],
+        "DiscreteCausalSpacetime.intListSum._sunfold": [],
+        "DiscreteCausalSpacetime.intListSum._unsafe_rec": [],
+        "DiscreteCausalSpacetime.intListSum_append._f": [],
+        "DiscreteCausalSpacetime.intSeqPartialSum": [],
+        "DiscreteCausalSpacetime.intSeqPartialSum._f": [],
+        "DiscreteCausalSpacetime.intSeqPartialSum._sunfold": [],
+        "DiscreteCausalSpacetime.intSeqPartialSum._unsafe_rec": [],
+        "DiscreteCausalSpacetime.manifoldPhaseList": [],
+        "DiscreteCausalSpacetime.manifoldPhaseList._f": [],
+        "DiscreteCausalSpacetime.manifoldPhaseList._sunfold": [],
+        "DiscreteCausalSpacetime.manifoldPhaseList._unsafe_rec": [],
+        "DiscreteCausalSpacetime.manifoldPhaseList_pos._f": [],
+        "DiscreteCausalSpacetime.nat_add_assoc._f": [],
+        "DiscreteCausalSpacetime.nat_mul_add._f": [],
+        "DiscreteCausalSpacetime.nat_mul_assoc._f": [],
+        "DiscreteCausalSpacetime.nat_one_mul._f": [],
+        "DiscreteCausalSpacetime.nat_pow_pos._f": [],
+        "DiscreteCausalSpacetime.nonAbelianGaugeSectors": [],
+        "DiscreteCausalSpacetime.oscKRBlock": [],
+        "DiscreteCausalSpacetime.oscKRBlock._f": [],
+        "DiscreteCausalSpacetime.oscKRBlock._sunfold": [],
+        "DiscreteCausalSpacetime.oscKRBlock._unsafe_rec": [],
+        "DiscreteCausalSpacetime.oscKRBlock_cancels._f": [],
+        "DiscreteCausalSpacetime.pow2_add_nat._f": [],
+        "DiscreteCausalSpacetime.runawayPhaseSeq": [],
+        "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_even._f": [],
+        "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_unbounded._f": [],
+        "DiscreteCausalSpacetime.takePhasePrefix": [],
+        "DiscreteCausalSpacetime.takePhasePrefix._f": [],
+        "DiscreteCausalSpacetime.takePhasePrefix._sunfold": [],
+        "DiscreteCausalSpacetime.takePhasePrefix._unsafe_rec": [],
+        "DiscreteCausalSpacetime.takePhasePrefix_eq_of_lt._f": [],
+        "DiscreteCausalSpacetime.totalEdgeHilbertDim": [],
+        "DiscreteCausalSpacetime.totalEdgeHilbertDim._f": [],
+        "DiscreteCausalSpacetime.totalEdgeHilbertDim._sunfold": [],
+        "DiscreteCausalSpacetime.totalEdgeHilbertDim._unsafe_rec": [],
+        "DiscreteCausalSpacetime.two_mul_mod_two._f": [],
+        "DiscreteCausalSpacetime.two_mul_succ_mod_two._f": [],
+        "DiscreteCausalSpacetime.two_pow_le_pow._f": []
+      },
+      "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.abelian_edge_gaps_vanish",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cancellingPhaseSeq_eventually_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_cancels",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_even",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.casimirExcessDimSum_ge_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dyadic_hilbert_dim_lower_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.edge_nat_zero_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.edge_one_pow_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intListSum_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_lt_add_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.lorentzian_phase_cancel_not_entails_normative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.lorentzian_phase_prefix_cannot_certify",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.manifoldPhaseList_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mul_one_le_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_add_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_le_two_mul_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_mul_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_mul_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_mul_one",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_one_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_pow_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_two_pow_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nonAbelianGaugeSectors_exact_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nonabelian_casimir_gap_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nonabelian_edge_center_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nonabelian_edge_not_entails_target",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.oscKRBlock_cancels",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.osc_kr_cancellation_manifold_survives",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pow2_add_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pow2_ge_two_of_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.runawayPhaseSeq_not_eventually_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_even",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_unbounded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.takePhasePrefix_eq_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_mul_add_two_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_mul_mod_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_mul_succ_mod_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_pow_le_pow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.EventuallyZeroPhaseAmp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.HasNonAbelianSector",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PhaseCancelDescriptiveLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.abelianGaugeSectors",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.abelian_edge_gaps_vanish._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cancellingPhaseSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_cancels._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cancellingPhaseSeq_partial_sum_even._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.casimirExcessDimSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.casimirExcessDimSum._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.casimirExcessDimSum._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.casimirExcessDimSum._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.casimirExcessDimSum_ge_of_mem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.condInt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.condNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dyadicEdgeWeightSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dyadicEdgeWeightSum._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dyadicEdgeWeightSum._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dyadicEdgeWeightSum._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dyadic_hilbert_dim_lower_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.edgeProbProfile",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.edge_nat_zero_add._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.edge_one_pow_nat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intListSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intListSum._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intListSum._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intListSum._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intListSum_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intSeqPartialSum",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intSeqPartialSum._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intSeqPartialSum._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intSeqPartialSum._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.manifoldPhaseList",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.manifoldPhaseList._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.manifoldPhaseList._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.manifoldPhaseList._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.manifoldPhaseList_pos._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_add_assoc._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_mul_add._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_mul_assoc._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_one_mul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_pow_pos._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nonAbelianGaugeSectors",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.oscKRBlock",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.oscKRBlock._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.oscKRBlock._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.oscKRBlock._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.oscKRBlock_cancels._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pow2_add_nat._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.runawayPhaseSeq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_even._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.runawayPhaseSeq_partial_sum_unbounded._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.takePhasePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.takePhasePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.takePhasePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.takePhasePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.takePhasePrefix_eq_of_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.totalEdgeHilbertDim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.totalEdgeHilbertDim._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.totalEdgeHilbertDim._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.totalEdgeHilbertDim._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_mul_mod_two._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_mul_succ_mod_two._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_pow_le_pow._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "DiscreteCausalSpacetime",
       "file": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
-      "sha256": "0eca158e20e3bf034774cc7ca25d5989297cca14b75dd46ec1499ed438782283",
+      "sha256": "7f1354ee75c5548b73fe1330de4c24320d8144c2aaba1ca530eef1f191f1965c",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -3930,15 +4574,19 @@
         "DiscreteCausalSpacetime.CausalOrderAndProperTime",
         "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit",
         "DiscreteCausalSpacetime.ContinuumPreGeometry",
+        "DiscreteCausalSpacetime.NonAbelianEdgeAndPhaseCancellation",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 637,
-      "total_env_constants": 42,
-      "authored_theorem_count": 30,
-      "authored_def_and_type_count": 8,
-      "compiler_helper_count": 4,
+      "transitive_import_count": 638,
+      "total_env_constants": 52,
+      "authored_theorem_count": 34,
+      "authored_def_and_type_count": 12,
+      "compiler_helper_count": 6,
       "authored_theorems": {
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.casimirGapPos": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.edgeFiberSplit": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.oscKRCancels": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.alexandrov_sandwich": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_monotonicity_and_sandwich": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_vanishes_and_steep": [],
@@ -3965,12 +4613,17 @@
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.p2d6Split": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.p2d6Widening": [],
         "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds": [],
+        "DiscreteCausalSpacetime.discreteCausalSpacetime_edge_phase_law_holds": [],
         "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds": [],
         "DiscreteCausalSpacetime.discrete_causal_spacetime_not_entails_normative": [],
         "DiscreteCausalSpacetime.discrete_causal_spacetime_prefix_never_certifies": [],
         "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel": []
       },
       "authored_defs": {
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.casesOn": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.recOn": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.casesOn": [],
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.mk._flat_ctor": [],
@@ -3981,6 +4634,21 @@
         "DiscreteCausalSpacetime.DiscreteCausalSpacetimeSuppressionLaw.recOn": []
       },
       "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.casimirGapPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.edgeFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.oscKRCancels",
+          "kind": "theorem",
+          "axioms": []
+        },
         {
           "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.alexandrov_sandwich",
           "kind": "theorem",
@@ -4112,6 +4780,11 @@
           "axioms": []
         },
         {
+          "name": "DiscreteCausalSpacetime.discreteCausalSpacetime_edge_phase_law_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds",
           "kind": "theorem",
           "axioms": []
@@ -4129,6 +4802,26 @@
         {
           "name": "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel",
           "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeEdgePhaseLaw.recOn",
+          "kind": "definition",
           "axioms": []
         },
         {
@@ -4176,6 +4869,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 296,
-  "total_authored_declarations": 661
+  "total_authored_theorems": 338,
+  "total_authored_declarations": 771
 }
