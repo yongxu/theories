@@ -16,9 +16,12 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
+REPO_ROOT = HERE.parents[1]
+for _p in (str(HERE), str(REPO_ROOT)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
+from daoli.semantic_compiler.algebra import OperatorKind, SemExpr  # noqa: E402
 import freeze_and_verify as fv  # noqa: E402
 import refinement_engine as re_eng  # noqa: E402
 import scenarios as sc  # noqa: E402
@@ -170,7 +173,10 @@ class TestAdversarialTriPartitionAndScopeGuard(unittest.TestCase):
         self.assertIs(report.resolved_partition.fate, re_eng.ExpressionFate.CONFLICT_BOTTOM)
         self.assertTrue(report.resolved_partition.conflict_bottom)
         self.assertFalse(report.resolved_partition.is_intact())
-        self.assertTrue(report.monotone_narrowing_verified)
+        self.assertTrue(
+            report.resolved_partition.composed_condition.refines(report.prior_partition.composed_condition)
+        )
+        self.assertFalse(report.monotone_narrowing_verified)
 
     def test_basis_table_loader_and_firewall_enforcement(self) -> None:
         valid_sample = {
@@ -270,6 +276,165 @@ class TestPreRegisteredScenariosAndManifest(unittest.TestCase):
     def test_frozen_manifest_integrity(self) -> None:
         ok, errs = fv.verify_manifest()
         self.assertTrue(ok, msg=f"Frozen manifest verification errors: {errs!r}")
+
+
+class TestDeferredWFB2ReviewRegressions(unittest.TestCase):
+    """Lab-level regressions for deferred #43/#51 findings (P1-P4, M5, and minors)."""
+
+    def test_p1_cue_keys_context_eq_across_distinct_cue_outcomes(self) -> None:
+        sit = re_eng.SituationModel(
+            situation_id="lab_cue_sit",
+            domain="observation",
+            worlds=(
+                re_eng.SituationWorld("w1", {"cue": "a", "hidden": 1}, "OUT_A"),
+                re_eng.SituationWorld("w2", {"cue": "a", "hidden": 2}, "OUT_A"),
+                re_eng.SituationWorld("w3", {"cue": "b", "hidden": 1}, "OUT_B"),
+            ),
+        )
+        res = sit.check_fiber(re_eng.SituationCondition.top(), cue_keys=("cue",))
+        self.assertIs(res.status, re_eng.FiberStatus.CONTEXT_EQ)
+
+    def test_p2_rule2_ru_requires_verified_replacements_with_provenance(self) -> None:
+        sit = re_eng.SituationModel(
+            situation_id="lab_ru_sit",
+            domain="epistemic",
+            worlds=(re_eng.SituationWorld("w1", {"observed_channel": "ok"}, "OK"),),
+        )
+        expr = re_eng.parse_wen_expression("如是观之", expr_id="lab_ru")
+
+        # Deprecated mark_resolved_unmapped must leave `如` in NeedsGuidance / OPEN_LOCUS.
+        kept = re_eng.resolve_guidance(
+            expr,
+            sit,
+            (re_eng.GuidanceInput("unmapped_yet:如", mark_resolved_unmapped="unmapped_yet:如"),),
+        )
+        self.assertIs(kept.resolved_partition.fate, re_eng.ExpressionFate.OPEN_LOCUS)
+        self.assertIn("unmapped_yet:如", kept.remaining_needs_guidance)
+
+        with self.assertRaises(ValueError):
+            re_eng.resolve_guidance(expr, sit, (), verified_replacements={"如": {"replacement": "同"}})
+
+        moved = re_eng.resolve_guidance(
+            expr,
+            sit,
+            (),
+            verified_replacements={
+                "如": {"replacement": "同", "provenance": "lab_lexicon_attestation"}
+            },
+        )
+        self.assertTrue(moved.monotone_narrowing_verified)
+        self.assertIn("unmapped_yet:如", moved.resolved_to_preserved)
+        self.assertNotIn("unmapped_yet:如", moved.remaining_needs_guidance)
+
+    def test_p3_monotone_narrowing_rejects_omit_to_guidance_regression(self) -> None:
+        sit = re_eng.SituationModel(
+            situation_id="lab_p3_sit",
+            domain="test",
+            worlds=(
+                re_eng.SituationWorld("w1", {"gate": "open", "req_slot": "v1"}, "SAFE"),
+                re_eng.SituationWorld("w2", {"gate": "shut", "req_slot": "v2"}, "SAFE"),
+            ),
+        )
+        expr = re_eng.ComposedExpression(
+            expr_id="lab_p3_expr",
+            raw_text="测",
+            clauses=(
+                re_eng.ClauseSpec("c0", "测", re_eng.SituationCondition.top(), required_slots=("req_slot",)),
+            ),
+        )
+        report = re_eng.resolve_guidance(
+            expr,
+            sit,
+            (re_eng.GuidanceInput("gate", refinement=re_eng.SituationCondition.eq("gate", "open")),),
+        )
+        self.assertFalse(report.monotone_narrowing_verified)
+        self.assertIn("req_slot", report.remaining_needs_guidance)
+
+    def test_p4_sem_expr_underspec_checks_every_required_slot(self) -> None:
+        zhua_agent_only = SemExpr(
+            kind=OperatorKind.DO_INTERVENE,
+            label="抓",
+            roles=(("agent", SemExpr(kind=OperatorKind.CARRIER, label="甲")),),
+        )
+        slots = re_eng.inspect_sem_expr_underspecification(zhua_agent_only)
+        self.assertEqual([s.slot_name for s in slots], ["grasped_object", "motion_freedom"])
+
+    def test_m5_scope_guard_never_demotes_needs_guidance_on_shift(self) -> None:
+        s1 = re_eng.SituationModel(
+            situation_id="lab_m5_s1",
+            domain="test",
+            worlds=(
+                re_eng.SituationWorld("w1", {"k": 1, "aux": "a"}, "SAFE"),
+                re_eng.SituationWorld("w2", {"k": 1, "aux": "b"}, "FAIL"),
+            ),
+        )
+        s2 = re_eng.SituationModel(
+            situation_id="lab_m5_s2",
+            domain="test",
+            worlds=(
+                re_eng.SituationWorld("w3", {"k": 1, "aux": "a"}, "SAFE"),
+                re_eng.SituationWorld("w4", {"k": 1, "aux": "b"}, "SAFE"),
+            ),
+        )
+        guard = re_eng.ScopeGuard(s1, re_eng.SituationCondition.eq("k", 1))
+        guard.register_omission("aux")
+        self.assertIs(guard.records["aux"].status, re_eng.PartitionBucket.NEEDS_GUIDANCE)
+        guard.transition_situation(s2)
+        self.assertIs(guard.records["aux"].status, re_eng.PartitionBucket.NEEDS_GUIDANCE)
+
+    def test_minors_singleton_empty_refines_invariance_witness_and_shared_scope(self) -> None:
+        self.assertTrue(
+            re_eng.FieldConstraint(min_val=3, max_val=3, excluded=frozenset({3})).is_empty()
+        )
+        self.assertTrue(
+            re_eng.FieldConstraint(min_val=3, max_val=3).refines(
+                re_eng.FieldConstraint(allowed=frozenset({3, 4}))
+            )
+        )
+        self.assertTrue(
+            re_eng.FieldConstraint(min_val=5, max_val=10).refines(
+                re_eng.FieldConstraint(min_val=0, max_val=10, excluded=frozenset({2}))
+            )
+        )
+        tp_no_wit = re_eng.analyze_sem_expr_tri_partition(
+            None,
+            redundant_premises=("r_unwitnessed",),
+            missing_premises=("needs_guidance:x",),
+        )
+        self.assertEqual(tp_no_wit["fate"], "NEEDS_GUIDANCE")
+        self.assertEqual(tp_no_wit["safely_omitted"], [])
+        self.assertEqual(
+            {i["slot"] for i in tp_no_wit["needs_guidance"]},
+            {"r_unwitnessed", "needs_guidance:x"},
+        )
+
+        tp_wit = re_eng.analyze_sem_expr_tri_partition(
+            None,
+            redundant_premises=("r_witnessed",),
+            invariance_witnesses={"r_witnessed": "fiber_const"},
+        )
+        self.assertEqual(tp_wit["fate"], "INTACT")
+        self.assertEqual([i["slot"] for i in tp_wit["safely_omitted"]], ["r_witnessed"])
+
+        sit = re_eng.SituationModel(
+            situation_id="lab_shared_scope",
+            domain="test",
+            worlds=(
+                re_eng.SituationWorld("w1", {"a": 1, "b": 1}, "SAFE"),
+                re_eng.SituationWorld("w2", {"a": 1, "b": 2}, "SAFE"),
+            ),
+        )
+        expr = re_eng.ComposedExpression(
+            expr_id="lab_shared",
+            raw_text="甲合乙",
+            clauses=(
+                re_eng.ClauseSpec("c1", "甲", re_eng.SituationCondition.eq("a", 1)),
+                re_eng.ClauseSpec("c2", "乙", re_eng.SituationCondition.eq("b", 1)),
+            ),
+        )
+        res = re_eng.analyze_tri_partition(expr, sit)
+        self.assertFalse(res.emergent_compositional_split)
+        self.assertIs(res.fate, re_eng.ExpressionFate.INTACT)
 
 
 if __name__ == "__main__":
