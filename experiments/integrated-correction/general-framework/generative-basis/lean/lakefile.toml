@@ -804,3 +804,8 @@ roots = ["BecomingPalomarFacade"]
 name = "NativeStructuralBridges"
 srcDir = "native-structural-bridges"
 roots = ["NativeStructuralBridges"]
+
+[[lean_lib]]
+name = "WenLi"
+srcDir = "wen-li"
+roots = ["WenLi"]

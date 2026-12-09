@@ -9,6 +9,8 @@ from .mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
+    SURFACE_INNER_ALIGNED,
+    SURFACE_INNER_SPLIT,
     VALID_ACTION_VERDICTS,
     VALID_MODES,
     VALID_PROVENANCE_CHANNELS,
@@ -31,6 +33,7 @@ from .mirror_core import (
     format_compact_card,
     format_reflection_text,
     get_scenario,
+    propose_unmapped_edge_candidate,
     reflect_with_provider,
 )
 
@@ -45,6 +48,8 @@ __all__ = [
     "NORMATIVE_FIREWALL",
     "OmissionItem",
     "ProviderConfigError",
+    "SURFACE_INNER_ALIGNED",
+    "SURFACE_INNER_SPLIT",
     "Scenario",
     "SevenDayReport",
     "VALID_ACTION_VERDICTS",
@@ -60,5 +65,6 @@ __all__ = [
     "format_compact_card",
     "format_reflection_text",
     "get_scenario",
+    "propose_unmapped_edge_candidate",
     "reflect_with_provider",
 ]

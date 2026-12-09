@@ -51,7 +51,7 @@ Canonical source: [WISDOM-ROOT-FOUNDATION.md](../../topics/WISDOM-ROOT-FOUNDATIO
 <a id="next--下一步"></a>
 ## Next
 
-Independent cross-vendor CLI and human-philosopher blind review on A01..A24 to break the intra-family ceiling effect (pe = 1.0), plus formal investigation of the 237 open dynamical links across 35 languages in the cross-civilizational ledger.
+Independent cross-vendor CLI and human-philosopher blind review on A01..A24 to break the intra-family ceiling effect (pe = 1.0), plus advancing the deduplicated open dynamical frontier in `theories/becoming/results/wisdom/` (`682` raw divergence links -> `302` open-dyn links / `264` unique sayings -> `46` active dynamics `open-mechanism` sayings after excluding `23` relinked sayings, plus `2` active `no-counterpart` `open-mechanism` sayings = `48` combined active `open-mechanism` sayings across `16` languages; `0` untriaged after `sd1-triage.jsonl`, `8` remaining archival `recheck` items, `0` corrupt DjVu OCR).
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -88,7 +88,8 @@ Aliases: `WR1`, `wisdom root necessity and rival assessment`, `智慧之根分�
 ### History
 
 - 2026-12-08 (WR1): Created scoped assessment record consolidating the December 2026 layered necessity adjudication, 5-rival comparison, 611-link empirical ledger sync, and pre-registered cold-start blind lab (3/5 passed, H1/H2 DEFEATED, PROTOCOL-AMENDMENT-v1.1.md intra-family pro/flash disclosure, NEVER_CERTIFIED_BY_FINITE_LOGS).
+- 2026-12-09 (OM1 bookkeeping sync): Synced `next_delta` with saying-level deduplication (`wisdom.py`) and `sd1-triage.jsonl` (`48` combined active `open-mechanism` sayings across `16` languages vs. the historical Dec 6 `237` raw link snapshot, `0` untriaged), and refreshed the pinned `frontier.md` SHA-256 while preserving the Dec 6 WR1 `statement` and `validation_scope` verbatim.
 
 </details>
 
-Documentary review UTC: `2026-12-08T12:03:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-09T00:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.

@@ -152,27 +152,11 @@ theorem finite_multisender_prefix_never_certifies_eternal_noncrowding (T : Nat) 
         PremiseRecognition.monitorVerdict m
           (PremiseRecognition.tracePrefix (trDelayedCrowdingSwitch T) t) = .u ∧
         PremiseRecognition.monitorVerdict m
-          (PremiseRecognition.tracePrefix (trDelayedCrowdingSwitch T) t) ≠ .t := by
-    intro m hSound t ht
-    have hEqPref : PremiseRecognition.tracePrefix (trDelayedCrowdingSwitch T) t =
-        PremiseRecognition.tracePrefix trEternalNonCrowding t :=
-      PremiseRecognition.tracePrefix_eq_of_agree fun k hk =>
-        (commonsPrefix_agree T k (Nat.le_trans hk ht)).symm
-    have hFalse : m.refutes (PremiseRecognition.tracePrefix (trDelayedCrowdingSwitch T) t) = false := by
-      change m.refutes (PremiseRecognition.tracePrefix
-        (PremiseRecognition.upStreamOf (fun x => x) (trDelayedCrowdingSwitch T)) t) = false
-      have hSub : PremiseRecognition.tracePrefix
-          (PremiseRecognition.upStreamOf (fun x => x) (trDelayedCrowdingSwitch T)) t =
-          PremiseRecognition.tracePrefix
-          (PremiseRecognition.upStreamOf (fun x => x) trEternalNonCrowding) t := hEqPref
-      rw [hSub]
-      exact hSound trEternalNonCrowding t eternalNonCrowding_holds
-    have hVerU : PremiseRecognition.monitorVerdict m
-        (PremiseRecognition.tracePrefix (trDelayedCrowdingSwitch T) t) = .u := by
-      unfold PremiseRecognition.monitorVerdict
-      rw [hFalse]
-      rfl
-    exact ⟨hFalse, hVerU, PremiseRecognition.monitorVerdict_never_true m _⟩
+          (PremiseRecognition.tracePrefix (trDelayedCrowdingSwitch T) t) ≠ .t :=
+    fun m hSound =>
+      PremiseRecognition.no_green_light_from_agreement EternallyNonCrowding (fun x => x) T
+        trEternalNonCrowding (trDelayedCrowdingSwitch T) eternalNonCrowding_holds
+        (commonsPrefix_agree T) m hSound
   have hClf : ∀ cert : (Nat → AggregateGateConfig) → Prop,
       Closed (fun a b => PremiseRecognition.tracePrefix a T = PremiseRecognition.tracePrefix b T) cert →
       ¬ ((∀ tr, EternallyNonCrowding tr → cert tr) ∧

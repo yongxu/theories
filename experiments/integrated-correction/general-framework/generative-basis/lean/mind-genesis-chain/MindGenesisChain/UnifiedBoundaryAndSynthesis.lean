@@ -124,26 +124,10 @@ theorem finite_open_mirror_prefix_never_certifies_eternal_nonframing (T : Nat) :
     rw [(hPost 0).1] at h0
     exact Bool.noConfusion h0
   refine ⟨⟨framingPrefix_agree T, honestMirrorMsg_eternal_holds, hPost⟩, ?_, ?_⟩
-  · intro m hSound t ht
-    have hEqPref : PremiseRecognition.tracePrefix (trDelayedFramingSwitch T) t =
-        PremiseRecognition.tracePrefix trEternalHonestMirror t :=
-      PremiseRecognition.tracePrefix_eq_of_agree fun k hk =>
-        (framingPrefix_agree T k (Nat.le_trans hk ht)).symm
-    have hFalse : m.refutes (PremiseRecognition.tracePrefix (trDelayedFramingSwitch T) t) = false := by
-      change m.refutes (PremiseRecognition.tracePrefix
-        (PremiseRecognition.upStreamOf (fun x => x) (trDelayedFramingSwitch T)) t) = false
-      have hSub : PremiseRecognition.tracePrefix
-          (PremiseRecognition.upStreamOf (fun x => x) (trDelayedFramingSwitch T)) t =
-          PremiseRecognition.tracePrefix
-          (PremiseRecognition.upStreamOf (fun x => x) trEternalHonestMirror) t := hEqPref
-      rw [hSub]
-      exact hSound trEternalHonestMirror t honestMirrorMsg_eternal_holds
-    have hVerU : PremiseRecognition.monitorVerdict m
-        (PremiseRecognition.tracePrefix (trDelayedFramingSwitch T) t) = .u := by
-      unfold PremiseRecognition.monitorVerdict
-      rw [hFalse]
-      rfl
-    exact ⟨hFalse, hVerU, PremiseRecognition.monitorVerdict_never_true m _⟩
+  · exact fun m hSound =>
+      PremiseRecognition.no_green_light_from_agreement EternallyHonestFraming (fun x => x) T
+        trEternalHonestMirror (trDelayedFramingSwitch T) honestMirrorMsg_eternal_holds
+        (framingPrefix_agree T) m hSound
   · intro cert hClosed
     exact (FinitePrefixFirewall.agree_refutes_exact_classifier
       (Agree := fun a b =>

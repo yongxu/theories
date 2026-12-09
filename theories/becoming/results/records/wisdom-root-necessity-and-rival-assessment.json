@@ -8,7 +8,7 @@
   "kind": "assessment",
   "status": "reviewed-scoped",
   "family": "F08",
-  "reviewed_at_utc": "2026-12-08T12:03:00+00:00",
+  "reviewed_at_utc": "2026-12-09T00:50:00+00:00",
   "statement": {
     "en": "Auditing October foundational studies alongside November–December Lean modules and the 611-link cross-civilizational ledger rejects full-core universal indispensability (narrowing strict whole-number balance, finite lists, global Nat clocks, Prop/Bool indicators, a single coarsest rulebook, and context-free dictionaries to Tier 2 choices alongside explicit exclusions for normative orientation, contemplation, concrete histories, and 237 unproved dynamical links) while substantiating Tier 1 cross-representation relational necessities (observation separability, timely reach, dissipative/four-wall headroom, non-possessive coupling and handoff, anti-capture legitimacy, and finite-prefix/is-ought/context bounds) scoped to six theory-neutral wisdom capacities; in a pre-registered 12-dilemma blind comparison lab under NEVER_CERTIFIED_BY_FINITE_LOGS, 3/5 hypotheses passed (H3 kappa = 1.0, H4 limits 6/6 and W08 underdetermination 2/2, H5 self-application 4/4) while H1 and H2 were DEFEATED (0.0 vs 0.0 ad-hoc patches and 1.0 vs 1.0 trap recall on W01..W07) against a steelmanned plural rival.",
     "zh": "综合审计 10 月基础研究与 11–12 月 Lean 模块及 611 条跨文明分歧账本后，全核心普遍不可替代性被否决（将严格自然数平衡、有限列表、单一全局 Nat 时钟、Prop/Bool 指示器、单一最粗规则表与无语境字典收窄为 Tier 2 模型局部选择，并明确排除规范立向、观照静默、具体历史路径与 237 条未证动力学连接），同时围绕六项理论中立智慧能力证实了 Tier 1 跨表示关系必要性（观测可分性、及时可达、耗散余量与四面墙相律、非占有扶助与代际交接、反捕获评价合法性及有限前缀/律义独立/语境索引边界）；在保持 NEVER_CERTIFIED_BY_FINITE_LOGS 的预注册 12 困境盲测实验中，3/5 假说通过（H3 kappa = 1.0，H4 边界遵守 6/6 与 W08 不决检出 2/2，H5 自我应用 4/4），而 H1 与 H2 在迎战钢人化多元竞争框架时被证伪 DEFEATED（W01..W07 特设补丁均值 0.0 vs 0.0，陷阱召回 1.0 vs 1.0）。"
@@ -97,8 +97,8 @@
     "zh": "只读审计（EXACT_LEAN=0，零 .lean 修改与编译）2026 年 10 月基础研究文稿（CORE-CONSTRAINT-AND-WISDOM.md §§1–31、WISDOM-RESPONSE-NECESSITY.md、WISDOM-FALLIBLE-JUDGMENT.md）、11–12 月 Lean 模块（UnificationFrontiers.RelationalNecessity、EvaluativeLegitimacy、GenerativeViability.NonPossessiveSupport、Item12ScopePhaseBoundary、DaoliGrammar/PluralClassicalGrammar、Becoming.EvaluativeIndependence、Becoming.RegroupingSelection、Generative.ExplanatoryHistoryInterfaces）及 611 条 frontier.md 账本（373 normative、183 unproved-dynamics、54 mixed、1 unclassified）；外加冻结预注册盲测对比实验（FREEZE-SPEC.json sha256 f40c28f9f5dd2d2c92eabefce3ffb4ed3ced93eb06bafa1d424b6c85c4b0913e，锁定 16 文件，2026-12-08 记录 claude/cx 阻断的 PROTOCOL-AMENDMENT-v1.1.md，pro 与 flash 盲评 24 份去标识化包 A01..A24，3/5 假说通过，H1/H2 逐字记为 DEFEATED，NEVER_CERTIFIED_BY_FINITE_LOGS）。"
   },
   "next_delta": {
-    "en": "Independent cross-vendor CLI and human-philosopher blind review on A01..A24 to break the intra-family ceiling effect (pe = 1.0), plus formal investigation of the 237 open dynamical links across 35 languages in the cross-civilizational ledger.",
-    "zh": "在独立跨厂商 CLI 与人类哲学/伦理学专家盲审下重测 A01..A24 以打破同家族天花板效应（pe = 1.0），并推进跨文明账本中横跨 35 种语言的 237 条开放动力学连接之形式化研究。"
+    "en": "Independent cross-vendor CLI and human-philosopher blind review on A01..A24 to break the intra-family ceiling effect (pe = 1.0), plus advancing the deduplicated open dynamical frontier in `theories/becoming/results/wisdom/` (`682` raw divergence links -> `302` open-dyn links / `264` unique sayings -> `46` active dynamics `open-mechanism` sayings after excluding `23` relinked sayings, plus `2` active `no-counterpart` `open-mechanism` sayings = `48` combined active `open-mechanism` sayings across `16` languages; `0` untriaged after `sd1-triage.jsonl`, `8` remaining archival `recheck` items, `0` corrupt DjVu OCR).",
+    "zh": "在独立跨厂商 CLI 与人类哲学/伦理学专家盲审下重测 A01..A24 以打破同家族天花板效应（pe = 1.0），并按引语级去重推进跨文明账本中的真实开放动力学前沿（当前 `682` 条分歧中扣除规范 `379`、形上 `78`、经验历史 `147`、已重链覆盖 `23` 及保留 `1` 条后，实际活跃未证开放机制引语为 `46` 条动力学 + `2` 条无对应 = 共 `48` 条、分布 `16` 种语言；`0` 条未分类，`8` 条馆藏 `recheck`，`0` 条损坏 DjVu OCR）。"
   },
   "correspondence": {
     "en": "Consolidates the December 2026 WR1 layered necessity adjudication, 5-rival confrontation, and pre-registered blind comparison lab for the open wisdom-root target while keeping wisdom-root at status open.",
@@ -167,7 +167,7 @@
     {
       "path": "theories/becoming/results/wisdom/pages/frontier.md",
       "role": "integration",
-      "sha256": "782522d97b1176a30a2e0386cf8d6b65a0b290048f3237e01442cb8e4b7433fc",
+      "sha256": "c1b53496347bfcf60657ab9777dfebabcb1fd8ca3de67e26f9ec8df14360d9a2",
       "declarations": []
     },
     {
@@ -216,6 +216,10 @@
     {
       "en": "2026-12-08 (WR1): Created scoped assessment record consolidating the December 2026 layered necessity adjudication, 5-rival comparison, 611-link empirical ledger sync, and pre-registered cold-start blind lab (3/5 passed, H1/H2 DEFEATED, PROTOCOL-AMENDMENT-v1.1.md intra-family pro/flash disclosure, NEVER_CERTIFIED_BY_FINITE_LOGS).",
       "zh": "2026-12-08（WR1）：新建限定范围评估记录，汇总 2026 年 12 月分层必要性裁定、五路竞争框架交锋、611 条跨文明分歧账本同步与预注册冷启动盲测实验（3/5 通过，H1/H2 证伪 DEFEATED，PROTOCOL-AMENDMENT-v1.1.md 披露同家族 pro/flash 传输局限，NEVER_CERTIFIED_BY_FINITE_LOGS）。"
+    },
+    {
+      "en": "2026-12-09 (OM1 bookkeeping sync): Synced `next_delta` with saying-level deduplication (`wisdom.py`) and `sd1-triage.jsonl` (`48` combined active `open-mechanism` sayings across `16` languages vs. the historical Dec 6 `237` raw link snapshot, `0` untriaged), and refreshed the pinned `frontier.md` SHA-256 while preserving the Dec 6 WR1 `statement` and `validation_scope` verbatim.",
+      "zh": "2026-12-09（OM1 账目对齐）：保留 12 月 6 日 WR1 原 `statement` 与 `validation_scope` 历史快照不变，依引语级去重与 `sd1-triage.jsonl` 同步 `next_delta`（共 `48` 条活跃未证开放机制引语、分布 `16` 种语言，`0` 未分类），并重绑 `frontier.md` SHA-256。"
     }
   ]
 }

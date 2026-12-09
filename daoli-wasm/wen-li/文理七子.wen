@@ -1,0 +1,246 @@
+// 《文理七子》—— 7 构造子 μCIC（体/此/典/凡/函/施/令）自境·衡·迭·格之构造性推导与 Wall-4 Sort(u+1) 分层自证
+引 文理四律;
+
+// ============================================================================
+// 1. 理解望远镜（境）：TelExt / displayView / genericVar / sectionMap
+// ============================================================================
+定 TelExt.{u,v} (Γ:Type u) (A:Γ→Type v) : Type (max u v) 曰
+  Sigma.{u,v} Γ A。
+
+定 displayView.{u,v} (Γ:Type u) (A:Γ→Type v) : View.{max u v, u} (TelExt.{u,v} Γ A) Γ 曰
+  @View.mk.{max u v, u} (TelExt.{u,v} Γ A) Γ (@Sigma.fst.{u,v} Γ A)。
+
+定 genericVar.{u,v} {Γ:Type u} {A:Γ→Type v} (p:TelExt.{u,v} Γ A) :
+    pullbackTy.{max u v, u, v} (displayView.{u,v} Γ A) A p 曰
+  @Sigma.snd.{u,v} Γ A p。
+
+定 sectionMap.{u,v} {Γ:Type u} {A:Γ→Type v} (a:∀ γ:Γ, A γ) :
+    View.{u, max u v} Γ (TelExt.{u,v} Γ A) 曰
+  @View.mk.{u, max u v} Γ (TelExt.{u,v} Γ A) (函 (γ:Γ)=>@Sigma.mk.{u,v} Γ A γ (a γ))。
+
+律 section_splits_display.{u,v} {Γ:Type u} {A:Γ→Type v} (a:∀ γ:Γ, A γ) (γ:Γ) :
+    @View.proj.{max u v, u} (TelExt.{u,v} Γ A) Γ (displayView.{u,v} Γ A)
+      (@View.proj.{u, max u v} Γ (TelExt.{u,v} Γ A) (sectionMap.{u,v} a) γ) = γ 证
+  确 (@自同.{succ u} Γ γ)。
+
+律 genericVar_on_section.{u,v} {Γ:Type u} {A:Γ→Type v} (a:∀ γ:Γ, A γ) (γ:Γ) :
+    @genericVar.{u,v} Γ A (@View.proj.{u, max u v} Γ (TelExt.{u,v} Γ A) (sectionMap.{u,v} a) γ) = a γ 证
+  确 (@自同.{succ v} (A γ) (a γ))。
+
+// ============================================================================
+// 2. 右伴随 Π 转置、余单位与截面直拉回（衡 + 境）：定义级 β / η / ζ 归约（0 funext）
+// ============================================================================
+定 PiFam.{u,v,w} {Γ:Type u} {A:Γ→Type v} (B:TelExt.{u,v} Γ A → Type w) (γ:Γ) : Type (max v w) 曰
+  ∀ a:A γ, B (@Sigma.mk.{u,v} Γ A γ a)。
+
+定 piTranspose.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (b:∀ p:TelExt.{u,v} Γ A, B p) (γ:Γ) : PiFam.{u,v,w} B γ 曰
+  函 (a:A γ)=>b (@Sigma.mk.{u,v} Γ A γ a)。
+
+定 piCounit.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (p:TelExt.{u,v} Γ A)
+    (f:pullbackTy.{max u v, u, max v w} (displayView.{u,v} Γ A) (PiFam.{u,v,w} B) p) :
+    B (@Sigma.mk.{u,v} Γ A (@Sigma.fst.{u,v} Γ A p) (@Sigma.snd.{u,v} Γ A p)) 曰
+  f (@Sigma.snd.{u,v} Γ A p)。
+
+定 piApp.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (f:∀ γ:Γ, PiFam.{u,v,w} B γ) (a:∀ γ:Γ, A γ) (γ:Γ) :
+    pullbackTy.{u, max u v, w} (sectionMap.{u,v} a) B γ 曰
+  @piCounit.{u,v,w} Γ A B (@Sigma.mk.{u,v} Γ A γ (a γ)) (f γ)。
+
+定 letSection.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (val:∀ γ:Γ, A γ) (body:∀ p:TelExt.{u,v} Γ A, B p) (γ:Γ) :
+    pullbackTy.{u, max u v, w} (sectionMap.{u,v} val) B γ 曰
+  body (@View.proj.{u, max u v} Γ (TelExt.{u,v} Γ A) (sectionMap.{u,v} val) γ)。
+
+律 fibrational_beta.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (b:∀ p:TelExt.{u,v} Γ A, B p) (a:∀ γ:Γ, A γ) (γ:Γ) :
+    @piApp.{u,v,w} Γ A B (@piTranspose.{u,v,w} Γ A B b) a γ = b (@Sigma.mk.{u,v} Γ A γ (a γ)) 证
+  确 (@自同.{succ w} (B (@Sigma.mk.{u,v} Γ A γ (a γ))) (b (@Sigma.mk.{u,v} Γ A γ (a γ))))。
+
+律 fibrational_eta.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (f:∀ γ:Γ, PiFam.{u,v,w} B γ) (γ:Γ) (a:A γ) :
+    @piTranspose.{u,v,w} Γ A B
+      (函 (p:TelExt.{u,v} Γ A)=>@Sigma.rec.{u,v,succ w} Γ A (函 (q:TelExt.{u,v} Γ A)=>B q)
+        (函 (g:Γ) (x:A g)=>@piCounit.{u,v,w} Γ A B (@Sigma.mk.{u,v} Γ A g x) (f g)) p)
+      γ a = f γ a 证
+  确 (@自同.{succ w} (B (@Sigma.mk.{u,v} Γ A γ a)) (f γ a))。
+
+律 fibrational_zeta.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (val:∀ γ:Γ, A γ) (body:∀ p:TelExt.{u,v} Γ A, B p) (γ:Γ) :
+    @letSection.{u,v,w} Γ A B val body γ = body (@Sigma.mk.{u,v} Γ A γ (val γ)) 证
+  确 (@自同.{succ w} (B (@Sigma.mk.{u,v} Γ A γ (val γ))) (body (@Sigma.mk.{u,v} Γ A γ (val γ))))。
+
+律 fibrational_let_equals_beta.{u,v,w} {Γ:Type u} {A:Γ→Type v} {B:TelExt.{u,v} Γ A → Type w}
+    (val:∀ γ:Γ, A γ) (body:∀ p:TelExt.{u,v} Γ A, B p) (γ:Γ) :
+    @letSection.{u,v,w} Γ A B val body γ =
+    @piApp.{u,v,w} Γ A B (@piTranspose.{u,v,w} Γ A B body) val γ 证
+  确 (@自同.{succ w} (B (@Sigma.mk.{u,v} Γ A γ (val γ))) (body (@Sigma.mk.{u,v} Γ A γ (val γ))))。
+
+// ============================================================================
+// 3. 七构造子 μCIC（体/此/典/凡/函/施/令）穷举归源与满射证成（零通配）
+// ============================================================================
+// 四律枚举：kJing(境) / kHeng(衡) / kDie(迭) / kGe(格)
+型 CoreLaw : 型 曰 kJing、kHeng、kDie、kGe。
+
+// 七构造子：tSort(体) / tVar(此) / tConst(典) / tPi(凡) / tLam(函) / tApp(施) / tLet(令)
+型 UCICTerm : 型 曰
+  tSort (lvl:数)、
+  tVar (idx:数)、
+  tConst (cid:数)、
+  tPi (dom cod:UCICTerm)、
+  tLam (dom body:UCICTerm)、
+  tApp (funTerm arg:UCICTerm)、
+  tLet (dom val body:UCICTerm)。
+
+型 LawOrigin : 型 曰
+  ge_sort、
+  jing_var、
+  die_ge_const、
+  heng_pi、
+  heng_lam、
+  heng_app、
+  jing_let。
+
+定 primaryLaw (o:LawOrigin) : CoreLaw 曰
+  LawOrigin.rec.{1} (函 (_:LawOrigin)=>CoreLaw)
+    CoreLaw.kGe CoreLaw.kJing CoreLaw.kDie CoreLaw.kHeng CoreLaw.kHeng CoreLaw.kHeng CoreLaw.kJing o。
+
+// 7 分支无通配归源映射 termLawOrigin
+定 termLawOrigin (t:UCICTerm) : LawOrigin 曰
+  UCICTerm.rec.{1} (函 (_:UCICTerm)=>LawOrigin)
+    (函 (_:数)=>LawOrigin.ge_sort)
+    (函 (_:数)=>LawOrigin.jing_var)
+    (函 (_:数)=>LawOrigin.die_ge_const)
+    (函 (_ _:UCICTerm) (_ _:LawOrigin)=>LawOrigin.heng_pi)
+    (函 (_ _:UCICTerm) (_ _:LawOrigin)=>LawOrigin.heng_lam)
+    (函 (_ _:UCICTerm) (_ _:LawOrigin)=>LawOrigin.heng_app)
+    (函 (_ _ _:UCICTerm) (_ _ _:LawOrigin)=>LawOrigin.jing_let)
+    t。
+
+定 allLawOrigins : List.{0} LawOrigin 曰
+  List.cons.{0} LawOrigin LawOrigin.ge_sort
+    (List.cons.{0} LawOrigin LawOrigin.jing_var
+      (List.cons.{0} LawOrigin LawOrigin.die_ge_const
+        (List.cons.{0} LawOrigin LawOrigin.heng_pi
+          (List.cons.{0} LawOrigin LawOrigin.heng_lam
+            (List.cons.{0} LawOrigin LawOrigin.heng_app
+              (List.cons.{0} LawOrigin LawOrigin.jing_let (List.nil.{0} LawOrigin)))))))。
+
+律 all_seven_ucic_ctors_derived (t:UCICTerm) :
+    Mem.{0} LawOrigin (termLawOrigin t) allLawOrigins 证
+  确 (UCICTerm.rec.{0} (函 (x:UCICTerm)=>Mem.{0} LawOrigin (termLawOrigin x) allLawOrigins)
+    (函 (_:数)=>Mem.head.{0} LawOrigin LawOrigin.ge_sort _)
+    (函 (_:数)=>Mem.tail.{0} LawOrigin LawOrigin.jing_var LawOrigin.ge_sort _ (Mem.head.{0} LawOrigin LawOrigin.jing_var _))
+    (函 (_:数)=>Mem.tail.{0} LawOrigin LawOrigin.die_ge_const LawOrigin.ge_sort _
+      (Mem.tail.{0} LawOrigin LawOrigin.die_ge_const LawOrigin.jing_var _
+        (Mem.head.{0} LawOrigin LawOrigin.die_ge_const _)))
+    (函 (_ _:UCICTerm) (_ _:Mem.{0} LawOrigin _ allLawOrigins)=>
+      Mem.tail.{0} LawOrigin LawOrigin.heng_pi LawOrigin.ge_sort _
+        (Mem.tail.{0} LawOrigin LawOrigin.heng_pi LawOrigin.jing_var _
+          (Mem.tail.{0} LawOrigin LawOrigin.heng_pi LawOrigin.die_ge_const _
+            (Mem.head.{0} LawOrigin LawOrigin.heng_pi _))))
+    (函 (_ _:UCICTerm) (_ _:Mem.{0} LawOrigin _ allLawOrigins)=>
+      Mem.tail.{0} LawOrigin LawOrigin.heng_lam LawOrigin.ge_sort _
+        (Mem.tail.{0} LawOrigin LawOrigin.heng_lam LawOrigin.jing_var _
+          (Mem.tail.{0} LawOrigin LawOrigin.heng_lam LawOrigin.die_ge_const _
+            (Mem.tail.{0} LawOrigin LawOrigin.heng_lam LawOrigin.heng_pi _
+              (Mem.head.{0} LawOrigin LawOrigin.heng_lam _)))))
+    (函 (_ _:UCICTerm) (_ _:Mem.{0} LawOrigin _ allLawOrigins)=>
+      Mem.tail.{0} LawOrigin LawOrigin.heng_app LawOrigin.ge_sort _
+        (Mem.tail.{0} LawOrigin LawOrigin.heng_app LawOrigin.jing_var _
+          (Mem.tail.{0} LawOrigin LawOrigin.heng_app LawOrigin.die_ge_const _
+            (Mem.tail.{0} LawOrigin LawOrigin.heng_app LawOrigin.heng_pi _
+              (Mem.tail.{0} LawOrigin LawOrigin.heng_app LawOrigin.heng_lam _
+                (Mem.head.{0} LawOrigin LawOrigin.heng_app _))))))
+    (函 (_ _ _:UCICTerm) (_ _ _:Mem.{0} LawOrigin _ allLawOrigins)=>
+      Mem.tail.{0} LawOrigin LawOrigin.jing_let LawOrigin.ge_sort _
+        (Mem.tail.{0} LawOrigin LawOrigin.jing_let LawOrigin.jing_var _
+          (Mem.tail.{0} LawOrigin LawOrigin.jing_let LawOrigin.die_ge_const _
+            (Mem.tail.{0} LawOrigin LawOrigin.jing_let LawOrigin.heng_pi _
+              (Mem.tail.{0} LawOrigin LawOrigin.jing_let LawOrigin.heng_lam _
+                (Mem.tail.{0} LawOrigin LawOrigin.jing_let LawOrigin.heng_app _
+                  (Mem.head.{0} LawOrigin LawOrigin.jing_let _)))))))
+    t)。
+
+律 lawOrigin_surjective (o:LawOrigin) :
+    @Exists.{1} UCICTerm (函 (t:UCICTerm)=>termLawOrigin t = o) 证
+  确 (LawOrigin.rec.{0} (函 (x:LawOrigin)=>@Exists.{1} UCICTerm (函 (t:UCICTerm)=>termLawOrigin t = x))
+    ⟨UCICTerm.tSort 零, @自同.{1} LawOrigin LawOrigin.ge_sort⟩
+    ⟨UCICTerm.tVar 零, @自同.{1} LawOrigin LawOrigin.jing_var⟩
+    ⟨UCICTerm.tConst 零, @自同.{1} LawOrigin LawOrigin.die_ge_const⟩
+    ⟨UCICTerm.tPi (UCICTerm.tSort 零) (UCICTerm.tSort 零), @自同.{1} LawOrigin LawOrigin.heng_pi⟩
+    ⟨UCICTerm.tLam (UCICTerm.tSort 零) (UCICTerm.tVar 零), @自同.{1} LawOrigin LawOrigin.heng_lam⟩
+    ⟨UCICTerm.tApp (UCICTerm.tVar 零) (UCICTerm.tVar 零), @自同.{1} LawOrigin LawOrigin.heng_app⟩
+    ⟨UCICTerm.tLet (UCICTerm.tSort 零) (UCICTerm.tVar 零) (UCICTerm.tVar 零), @自同.{1} LawOrigin LawOrigin.jing_let⟩
+    o)。
+
+// ============================================================================
+// 4. DeclKind 归属锚定于【迭】（inductive / ctor / recursor 三元组）
+// ============================================================================
+型 DeclKind : 型 曰 defDecl、thmDecl、indDecl、ctorDecl、recDecl。
+
+型 DeclLawOrigin : 型 曰 jing_def、heng_thm、die_inductive、die_ctor、die_recursor。
+
+定 declKindOrigin (k:DeclKind) : DeclLawOrigin 曰
+  DeclKind.rec.{1} (函 (_:DeclKind)=>DeclLawOrigin)
+    DeclLawOrigin.jing_def DeclLawOrigin.heng_thm DeclLawOrigin.die_inductive DeclLawOrigin.die_ctor DeclLawOrigin.die_recursor k。
+
+定 declLawPrimary (o:DeclLawOrigin) : CoreLaw 曰
+  DeclLawOrigin.rec.{1} (函 (_:DeclLawOrigin)=>CoreLaw)
+    CoreLaw.kJing CoreLaw.kHeng CoreLaw.kDie CoreLaw.kDie CoreLaw.kDie o。
+
+定 isDieInductiveTriad (k:DeclKind) : 然否 曰
+  DeclKind.rec.{1} (函 (_:DeclKind)=>然否) 否 否 然 然 然 k。
+
+定 coreLawIsDie (c:CoreLaw) : 命 曰
+  CoreLaw.rec.{1} (函 (_:CoreLaw)=>命) 悖 悖 固 悖 c。
+
+律 coreLaw_jing_ne_die (h:CoreLaw.kJing = CoreLaw.kDie) : 悖 证
+  确 (@eq_subst.{0} CoreLaw coreLawIsDie CoreLaw.kDie CoreLaw.kJing (@eq_symm.{0} CoreLaw CoreLaw.kJing CoreLaw.kDie h) 固然)。
+
+律 coreLaw_heng_ne_die (h:CoreLaw.kHeng = CoreLaw.kDie) : 悖 证
+  确 (@eq_subst.{0} CoreLaw coreLawIsDie CoreLaw.kDie CoreLaw.kHeng (@eq_symm.{0} CoreLaw CoreLaw.kHeng CoreLaw.kDie h) 固然)。
+
+律 declKind_inductive_triad_anchored_in_die (k:DeclKind) :
+    isDieInductiveTriad k = 然 ↔ declLawPrimary (declKindOrigin k) = CoreLaw.kDie 证
+  确 (DeclKind.rec.{0} (函 (x:DeclKind)=>isDieInductiveTriad x = 然 ↔ declLawPrimary (declKindOrigin x) = CoreLaw.kDie)
+    ⟨(函 h=>exfalso_thm (bool_false_ne_true h)), (函 h=>exfalso_thm (coreLaw_jing_ne_die h))⟩
+    ⟨(函 h=>exfalso_thm (bool_false_ne_true h)), (函 h=>exfalso_thm (coreLaw_heng_ne_die h))⟩
+    ⟨(函 _=>@自同.{1} CoreLaw CoreLaw.kDie), (函 _=>@自同.{1} 然否 然)⟩
+    ⟨(函 _=>@自同.{1} CoreLaw CoreLaw.kDie), (函 _=>@自同.{1} 然否 然)⟩
+    ⟨(函 _=>@自同.{1} CoreLaw CoreLaw.kDie), (函 _=>@自同.{1} 然否 然)⟩
+    k)。
+
+// ============================================================================
+// 5. Wall-4 Sort (u+1) 严格分层自证（层内可闭，层间不封）
+// ============================================================================
+型 StratifiedLayer.{u} : Sort (succ u) 曰
+  mk (obj:Sort u) (valid:obj→命)。
+
+定 makeLayer.{u} (α:Sort u) (P:α→命) : StratifiedLayer.{u} 曰
+  StratifiedLayer.mk.{u} α P。
+
+律 wall4_wenli_ucic_stratified.{u}
+    (α:Sort u) (P:α→命) (x:α) (t:UCICTerm) (v n:数)
+    (hQuote:StrictQuote v n)
+    (hBridge:Mem.{0} LawOrigin (termLawOrigin t) allLawOrigins → P x)
+    (metaPred:StratifiedLayer.{u}→命) (hMeta:metaPred (makeLayer.{u} α P)) :
+    Mem.{0} LawOrigin (termLawOrigin t) allLawOrigins ∧
+    (P x ∧ ((ModeHom (ModeBase.li v) (ModeBase.li n) ∧ ~(v = n)) ∧ metaPred (makeLayer.{u} α P))) 证
+  确 (令 hMem := all_seven_ucic_ctors_derived t、
+      ⟨hMem, ⟨hBridge hMem, ⟨ge_chu_ge_stratum_lift hQuote, hMeta⟩⟩⟩)。
+
+// ============================================================================
+// 6. 文理七子总束（7 构造子推导 + β/η/ζ + DeclKind 归迭 + Wall-4 Sort(u+1) 自证锚点）
+// ============================================================================
+律 文理七子总束 :
+    (∀ t:UCICTerm, Mem.{0} LawOrigin (termLawOrigin t) allLawOrigins) ∧
+    ((∀ o:LawOrigin, @Exists.{1} UCICTerm (函 (t:UCICTerm)=>termLawOrigin t = o)) ∧
+     (∀ k:DeclKind, isDieInductiveTriad k = 然 ↔ declLawPrimary (declKindOrigin k) = CoreLaw.kDie)) 证
+  确 (令 _:=@section_splits_display.{0,0}、令 _:=@genericVar_on_section.{0,0}、
+      令 _:=@fibrational_beta.{0,0,0}、令 _:=@fibrational_eta.{0,0,0}、
+      令 _:=@fibrational_zeta.{0,0,0}、令 _:=@fibrational_let_equals_beta.{0,0,0}、
+      令 _:=@primaryLaw、
+      令 _:=@wall4_wenli_ucic_stratified.{0}、令 _:=@wall4_wenli_ucic_stratified.{1}、
+      ⟨all_seven_ucic_ctors_derived, ⟨lawOrigin_surjective, declKind_inductive_triad_anchored_in_die⟩⟩)。

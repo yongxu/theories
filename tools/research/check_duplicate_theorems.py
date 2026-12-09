@@ -29,10 +29,10 @@ EXCLUDED_TOP_DIRS = frozenset({".lake", "becoming"})
 # Post-subtraction monotonic ratchet baseline (updated downward after subtraction passes).
 # Enforces observed <= baseline on all four metrics.
 RATCHET_BASELINE: dict[str, int] = {
-    "duplicate_short_names": 176,
-    "excess_occurrences": 202,
-    "init_only_duplicate_short_names": 16,
-    "init_only_excess_occurrences": 20,
+    "duplicate_short_names": 158,
+    "excess_occurrences": 179,
+    "init_only_duplicate_short_names": 14,
+    "init_only_excess_occurrences": 16,
 }
 
 _DECL_MODIFIERS = (

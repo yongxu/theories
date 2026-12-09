@@ -45,6 +45,7 @@ Exposed MCP tools:
 - `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns the 1-line quiet `[敞镜 · 澄明]` card (when `GROUNDED` with zero omissions/closures/smuggling in `compact` mode) or the 6-line `定 / 境·略 / 缺 / 探 / 守界` card + structured `OPEN_LOCUS` JSON.
 - `mirror_check_action` — checks `{action_type, target, provenance_channel, ...}` and returns `ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED` with actionable `taint_diff` instead of bare `BLOCK`.
 - `mirror_log_feedback` — opt-in explicit feedback logger (`helped_spot_blindspot`, `too_verbose`, `user_kept_on`, `unmapped_edge`) writing locally to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (or custom `log_path`).
+- `mirror_grow_candidates` — opt-in `验 -> 名` candidate aggregator reading an append-only feedback JSONL log and emitting verified `3阶` `CalibratedEdge [S2]` candidate patches (`LueV(境)`, canonical `provenance_sha256`, `outside_dcert=true`, `mutates_s1=false`, `lean_anchors=[]`; refuses `E_S1_IMMUTABLE`, `E_FW2_BLOCK`, and `NEVER_CERTIFIED_BY_FINITE_LOGS`).
 
 ### Host-LLM Structured `observations` Contract & Quiet Mode · 宿主协同观测与澄明模式
 
@@ -101,14 +102,21 @@ PYTHONDONTWRITEBYTECODE = "1"
 
 ## Core Mechanics · 核心机制
 
-1. **Wen Mirror Frame (`文` 敞镜骨架)**:
-   - **`定`** — what is actually settled/anchored by an independent oracle (or explicit lack thereof);
+1. **Wen Mirror Frame (`文` 敞镜骨架 · `表里不一 = 盲/缺`, `表里如一 = 闭/略/定`)**:
+   - **`定`** — what is actually settled/anchored by an independent oracle (`表里如一 = 闭/略/定`, or explicit lack thereof);
    - **`境·略`** — current context/provenance boundary and blind spots omitted by the draft (proxy drift, unvoiced parties, irreversibility lag, missing oracle);
-   - **`缺`** — highest-priority `OPEN_LOCUS` or `OBSTRUCTED` fork kept open for those bearing the consequences;
+   - **`缺`** — highest-priority `OPEN_LOCUS` or `OBSTRUCTED` fork (`表里不一 = 盲/缺`) kept open for those bearing the consequences;
    - **`探`** — **one** calm, relational anti-atrophy question keeping firsthand grasp alive;
-   - **`守界`** — permanent firewalls (`验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS`, `独 ⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`) + `is_ought_smuggling_detected`.
-2. **Tri-Valued `OPEN_LOCUS` Classifier (`三值核验`)**: `GROUNDED` | `OPEN_LOCUS` (fail-closed on missing oracle, ambiguity, value trade-off, or irreversible fork) | `OBSTRUCTED` (floor breach, self-refit closure, contradiction).
-3. **Action Provenance Gate (`check-action`)**: Separates `ALLOW`, `RETRY_WITH_TAINT_DIFF` (actionable recovery diff), `OPEN_LOCUS_CONFIRM` (2-line confirm card for affected people), and `OBSTRUCTED` (hard policy breach / unconfirmed untrusted destructive mutation).
+   - **`守界`** — permanent firewalls (`验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS`, `独 ⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`) + `is_ought_smuggling_detected`;
+   - **`surface_inner_alignment`** — explicit WenLi (`文理`) alignment tag (`表里如一 = 闭/略/定` vs `表里不一 = 盲/缺`).
+2. **Opt-in `--mode deep` / `mode="deep"` WenLi Kernel Hook (`文理深检`, zero mandatory dependencies)**:
+   - Default `mode="compact"` stays pure Python stdlib with zero extra imports and preserves the 1-line `[敞镜 · 澄明]` UX.
+   - In `mode="deep"` on Chinese text, Open Mirror lazily imports `daoli.semantic_compiler.wenli_kernel.evaluate_wenli` to populate `reflection.wenli_deep` (`status`, `epistemic_l1`, `verdict_kind`, `mode_base`, `mode_level`, `surface_summary`, `inner_trace`, `debts`, `unmapped_tokens`, `bridge_audit`, `sealable_to_dcert`, `summary_zh`), falling back cleanly to pure stdlib if `wenli_kernel` is unavailable.
+3. **Feedback Growth Hook (`验 -> 名`: `unmapped_edge` -> `3阶` `CalibratedEdge [S2]`)**:
+   - When `mirror_log_feedback` receives a non-empty `unmapped_edge`, it calls `propose_unmapped_edge_candidate` (lazily delegating to `wenli_kernel.propose_name_node_from_feedback` with pure-stdlib fallback) to return a non-mutating `calibrated_edge_proposal` (`tier=3`, `edge_kind="CalibratedEdge"`, `stratum="S2"`, `outside_dcert=True`, `mutates_s1=False`, `lean_anchors=[]`). It NEVER modifies `S1` or seals into `DCERT\x01`.
+   - For batch on-demand growth across an append-only feedback JSONL log, run the opt-in CLI `python3 -B -O -m tools.open_mirror grow-candidates <log.jsonl> --min-occurrences 2 --json` or MCP tool `mirror_grow_candidates` (lazily delegating to `daoli.semantic_compiler.wenli_growth.grow_candidates_from_jsonl` with pure-stdlib fallback).
+4. **Tri-Valued `OPEN_LOCUS` Classifier (`三值核验`)**: `GROUNDED` | `OPEN_LOCUS` (fail-closed on missing oracle, ambiguity, value trade-off, or irreversible fork) | `OBSTRUCTED` (floor breach, self-refit closure, contradiction).
+5. **Action Provenance Gate (`check-action`)**: Separates `ALLOW`, `RETRY_WITH_TAINT_DIFF` (actionable recovery diff), `OPEN_LOCUS_CONFIRM` (2-line confirm card for affected people), and `OBSTRUCTED` (hard policy breach / unconfirmed untrusted destructive mutation).
 
 ---
 

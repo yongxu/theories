@@ -1520,3 +1520,86 @@ fn wen9_wave2_dot_proj_eq_chain_guitu_and_budget() {
     .unwrap_err();
     assert!(han_sym_err.detail().contains("E-GUITU-MISSING"));
 }
+
+#[test]
+fn wenli2_l1_ti_sort_ucic_surface_open_locus_and_wall4_hygiene() {
+    use daoli_elab::bundle::compile_and_verify_detailed;
+    use daoli_elab::surface::{tokenize, Kw, TokKind};
+
+    // 1. Lexer check: `体`, `体 0`, `体0`, `体 u` tokenize as `Kw::Type` while compounds (`刚体`, `载体`) stay `Ident`.
+    let toks = tokenize("体 体0 体 u 刚体 载体 型0 命").expect("tokenize 体 surface");
+    let kinds: Vec<TokKind> = toks.into_iter().map(|t| t.kind).collect();
+    assert_eq!(kinds[0], TokKind::Kw(Kw::Type));
+    assert_eq!(kinds[1], TokKind::Kw(Kw::Type));
+    assert_eq!(kinds[2], TokKind::Num(0));
+    assert_eq!(kinds[3], TokKind::Kw(Kw::Type));
+    assert_eq!(kinds[4], TokKind::Ident(String::from("u")));
+    assert_eq!(kinds[5], TokKind::Ident(String::from("刚体")));
+    assert_eq!(kinds[6], TokKind::Ident(String::from("载体")));
+    assert_eq!(kinds[7], TokKind::Kw(Kw::Type));
+    assert_eq!(kinds[8], TokKind::Num(0));
+    assert_eq!(kinds[9], TokKind::Kw(Kw::Prop));
+
+    // 2. Full elaboration + kernel replay + 0-axiom Lean 4 export for `体`, `凡`, `函`, `令`, `施`, `境`, `命`
+    //    plus Wall-4 stratified `体 (u + 1)` over `体 u` and zero collision with `型`/`刚体`.
+    let src = r#"
+序。
+型 刚体 : 体 0 曰 固着。
+型 分层.{u} : 体 (u + 1) 曰 mk (载 : 体 u) (真 : 载 → 命)。
+定 恒函.{u} {A : 体 u} : A → A 曰 函 (y : A) => 令 z : A := y in z。
+
+境.{u} (A : 体 u) (x : A) 曰 {
+  律 恒等体 [理] : 恒函 x 同于 x 证 { 自反 };
+}
+
+律 七子合验 [理] : 凡 (甲 乙 : 命) (渡 : 甲 → 乙) (证甲 : 甲), 乙 证 {
+  引 甲 乙 渡 证甲;
+  施 渡;
+  确证 证甲;
+};
+
+律 刚体自反 [理] : 刚体.固着 同于 刚体.固着 证 { 自反 };
+"#;
+    let cp = compile_and_verify_detailed(src, None, true)
+        .expect("L1 体/凡/函/令/施/境/命 + Wall-4 stratified 体(u+1) must elaborate cleanly");
+    assert_eq!(cp.root_eff, TaintEffect::clean_s1());
+    let lean = cp.lean4.as_ref().expect("S1 must export Lean 4");
+    assert!(lean.contains("#print axioms "));
+    kernel_replay(&cp);
+
+    // 3. `E-OPEN-LOCUS` diagnostic hygiene: unresolved `缺` / `如` / `_` holes emit structured guidance
+    //    with code == "E-OPEN-LOCUS", tag == "缺", and non-empty probe_hint (never silently guessed).
+    for (label, hole_src, expected_locus) in [
+        ("que", "序。\n律 缺洞 (甲 : 命) : 甲 := 缺;", "缺"),
+        ("ru", "序。\n律 如洞 (甲 : 命) : 甲 := 如;", "如"),
+        ("underscore", "序。\n律 匿洞 (甲 : 命) : 甲 := _;", "_"),
+    ] {
+        let (err, report_opt) = compile_and_verify_detailed(hole_src, None, false).unwrap_err();
+        assert!(
+            err.detail().contains("E-OPEN-LOCUS"),
+            "{label}: expected E-OPEN-LOCUS in {:?}",
+            err
+        );
+        let report = report_opt.expect("expected OmissionReport on E-OPEN-LOCUS");
+        assert!(
+            !report.needs_guidance.is_empty(),
+            "{label}: expected structured needs_guidance locus"
+        );
+        let locus = &report.needs_guidance[0];
+        assert_eq!(locus.code, "E-OPEN-LOCUS", "{label}");
+        assert_eq!(locus.tag, "缺", "{label}");
+        assert_eq!(locus.locus, expected_locus, "{label}");
+        assert!(!locus.probe_hint.is_empty(), "{label}");
+    }
+
+    // 4. Wall-4 diagnostic hygiene: quote nesting > 4 rejected cleanly at surface lexer.
+    let err_wall4 = compile_and_verify_detailed(
+        "序。\n愿 越壁 (id := 1) : 「「「「「破格」」」」」;\n律 终 : DTrue := DTrue.intro;",
+        None,
+        false,
+    )
+    .unwrap_err()
+    .0;
+    assert_eq!(err_wall4.code(), "E-ELAB-SYNTAX");
+    assert!(err_wall4.detail().contains("Wall 4"));
+}

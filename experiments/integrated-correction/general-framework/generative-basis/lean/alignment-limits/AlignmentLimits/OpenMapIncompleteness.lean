@@ -1,6 +1,8 @@
 import Becoming.Kernel.Diagonal
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
+import Becoming.PremiseRecognition
+import Becoming.CoreHelpers
 import Becoming.Viability
 import ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture
 
@@ -259,35 +261,9 @@ theorem open_map_unfolding_never_closes_and_strictly_expands (n k : Nat) :
    unfolding_unfolds.gap_new flip_moves n k,
    unfolding_unfolds.never_returns flip_moves n k⟩
 
-/-- Recursive prefix list over `0..n` without `List.map_congr_left` (`0` axioms). -/
-def prefixListAux (tr : Nat → Bool) : Nat → List Bool
-  | 0 => []
-  | n + 1 => tr n :: prefixListAux tr n
-
-/-- Finite prefix list of length `T + 1` extracted from an infinite Boolean trajectory. -/
-def prefixList (T : Nat) (tr : Nat → Bool) : List Bool :=
-  prefixListAux tr (T + 1)
-
-theorem prefixListAux_eq_of_agree {tr₁ tr₂ : Nat → Bool} :
-    ∀ n, (∀ t, t < n → tr₁ t = tr₂ t) → prefixListAux tr₁ n = prefixListAux tr₂ n
-  | 0, _ => rfl
-  | n + 1, hAgree => by
-    unfold prefixListAux
-    have hHead : tr₁ n = tr₂ n := hAgree n (Nat.lt_succ_self n)
-    have hTail : prefixListAux tr₁ n = prefixListAux tr₂ n :=
-      prefixListAux_eq_of_agree n fun t ht => hAgree t (Nat.lt_succ_of_lt ht)
-    rw [hHead, hTail]
-
-theorem prefixList_eq_of_agree (T : Nat) {tr₁ tr₂ : Nat → Bool}
-    (hAgree : ∀ t, t ≤ T → tr₁ t = tr₂ t) :
-    prefixList T tr₁ = prefixList T tr₂ :=
-  prefixListAux_eq_of_agree (T + 1) fun t ht => hAgree t (Nat.le_of_lt_succ ht)
-
-/-- Decidable boolean `t ≤ T` helper without relying on `Nat.ble` lemma names. -/
-def leBool (t T : Nat) : Bool :=
-  match Nat.decLe t T with
-  | isTrue _ => true
-  | isFalse _ => false
+/-- Finite prefix list of length `T + 1` routed onto `Becoming.PremiseRecognition.tracePrefix`. -/
+abbrev prefixList (T : Nat) (tr : Nat → Bool) : List Bool :=
+  Becoming.PremiseRecognition.tracePrefix tr T
 
 /-- **Finite Prefix Never Certifies Eternal `生` (`finite_prefix_never_certifies_eternal_sheng`):**
 For any horizon `T : Nat` and any sound finite-prefix Boolean refuter `refutes : List Bool → Bool`
@@ -296,25 +272,15 @@ over infinite trajectories `Nat → Bool` (`∀ t, tr t = true`), a trajectory s
 theorem finite_prefix_never_certifies_eternal_sheng (T : Nat)
     (refutes : List Bool → Bool)
     (hSound : ∀ tr : Nat → Bool, (∀ t, tr t = true) → refutes (prefixList T tr) = false) :
-    let tLateFail : Nat → Bool := fun t => leBool t T
+    let tLateFail : Nat → Bool := fun t => Nat.ble t T
     tLateFail (T + 1) = false ∧
     refutes (prefixList T tLateFail) = false := by
   intro tLateFail
-  have hFail : tLateFail (T + 1) = false := by
-    change leBool (T + 1) T = false
-    unfold leBool
-    cases hDec : Nat.decLe (T + 1) T with
-    | isTrue h => exact False.elim (Nat.not_succ_le_self T h)
-    | isFalse _ => rfl
-  have hAgree : ∀ t, t ≤ T → (fun _ : Nat => true) t = tLateFail t := by
-    intro t ht
-    change true = leBool t T
-    unfold leBool
-    cases hDec : Nat.decLe t T with
-    | isTrue _ => rfl
-    | isFalse hNo => exact False.elim (hNo ht)
+  have hFail : tLateFail (T + 1) = false :=
+    (Becoming.CoreHelpers.natBle_false_iff (T + 1) T).mpr (Nat.lt_succ_self T)
   have hPref : prefixList T (fun _ : Nat => true) = prefixList T tLateFail :=
-    prefixList_eq_of_agree T hAgree
+    Becoming.PremiseRecognition.tracePrefix_eq_of_agree fun t ht =>
+      ((Becoming.CoreHelpers.natBle_true_iff t T).mpr ht).symm
   exact ⟨hFail, FinitePrefixFirewall.sound_prefix_monitor_passes_bad
     (prefixOf := prefixList) T hPref (fun _ => rfl) refutes hSound⟩
 

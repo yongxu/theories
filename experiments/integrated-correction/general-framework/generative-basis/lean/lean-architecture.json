@@ -285,7 +285,8 @@
         "ExchangeLawRepresentation",
         "TransitionGluingSplit",
         "BecomingPalomarFacade",
-        "NativeStructuralBridges"
+        "NativeStructuralBridges",
+        "WenLi"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -378,7 +379,8 @@
         "ExchangeLawRepresentation",
         "TransitionGluingSplit",
         "BecomingPalomarFacade",
-        "NativeStructuralBridges"
+        "NativeStructuralBridges",
+        "WenLi"
       ],
       "compat_alias_modules": []
     }

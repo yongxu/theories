@@ -1,231 +1,197 @@
-# 组合 AI 对齐的减法大统一理论：机检内核不变量、深水区连续与复杂度壁垒、抗合谋共治及诚实实证败绩
+# 组合 AI 对齐的减法大统一理论：极简母结构、连续与复杂度深水壁、自指共治及诚实实证败绩
 
-> **认识论与规范防火墙（`验 ⊭` / `独 ⊭`，`AGENTS.md` Rule 2、4、7）：**
-> - **看板行与整合地位：** 行 `AF3`（[工作看板](../../_process/BECOMING-WORKBOARD.md)，已归档 `order: 309`）减法大统一总论，将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` L1 + `AlignmentDeepFrontiers` v1 L2 + 运行时 Checks #9–#10 + Paper 27）与 `AF3`（`NonConvexTrainingDynamics`、`CircuitComplexityDeceptionBounds`、`CollusionResistantCoGovernance` 原地扩展 `alignment-deep-frontiers/` `4 -> 7` 子模块，`+0` 新包）折叠为一篇自足双语总论文。严格纯本地运行（零 `git push`、零付费云算力、零伪造人类冷读分数）。
-> - **模世之界（`验 ⊭`）：** 一切有限审计、GPU 实验、WASM 契约与定理实例化均强制锁定 **`NEVER_CERTIFIED_BY_FINITE_LOGS`**（`[B-prefix]`、`[MG-prefix]`）。有限前缀通过永不能签发永恒安全证书；将任何定理匹配到现实神经网络或社会制度始终是可错的辨认（*Rule 2*）。
-> - **律义之界（`独 ⊭`）：** 全部动力学、几何、电路复杂度与重复博弈定理在规范上保持中立（`ParamIndep.not_entails` `[B-param]`、`Independent.not_entails` `[B-eval]`、`[MG-eval]`）。保持生命未来敞开并计入不可逆代价（**生生**，[`THEWAY.md`](../../THEWAY.md)）是公开立场，绝不从数学定理中偷渡推出。
-> - **`AF3` L2 密封核验：** `11` 份 SHA-256 锁定的 Lean `v4.30.0-rc2` 收据下全部 `64` 条锚点已完全密封核验——含 `AlignmentDeepFrontiers` 7 模块版（`189` 条作者定理 / `530` 条作者声明、`15/15` 防篡改通过、`alignment-deep-frontiers-verification.json` SHA-256 `e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2`）中新增的 `15` 条 `AF3` 深水区定理（`nctd_*`、`ccdb_*`、`crcg_*`），待整合项已清零（`pending_af3_anchors = 0`）。
-> - **English Edition / 英文版：** [`paper-en.md`](paper-en.md) · **机器核验器：** [`verify_citations.py`](verify_citations.py) · **引文清单：** [`citations.json`](citations.json)
+> **对齐扩张冻结声明（`AF5`，2026-12-09）：** 暂停新增对齐 Lean 包（`+0`）与对齐论文（`+0`）。本总论将昨晚十二个爆发式波次（`AF1–AF5`、`CAB1`、`TAD1`、`REI1`、`PMBC1`、`PCGT1`、`SLB4–SLB7`、`SD5–SD8`、`RTP1`、`EWV1`）一次性压缩吸收至单一总入口，并同步完成首批旧 L1 包向下折叠减法（`AlignmentLimits` `47/220`、`MindGenesisChain` `96/401`、`AttentionCommonsFraming` `95/359` 直接收归 `Becoming` 底层共享引理，保持 `0` 公理且下游零破裂）。
 
----
-
-## 摘要
-
-主流对齐研究多把对齐视为静态目标刻画问题：寻找一个足以代表人类价值的奖励函数、偏好序或宪法文本，再驱使日益强大的策略去最大化它。综合 11 个 Lean 4（`v4.30.0-rc2`）机检形式包（`0` 公理关系核心 `Becoming` 与 L1 零公理包，配合标准 3 公理 Mathlib L2 扩展）、纯 stdlib 与 WASM 护轨（`tools/daoli.py`、Checks #1–#10、`daoli_cgg_wasm.wasm` Op `14`）以及预注册实证压测（`B1–B5`、`AD1–AD3`、`CGG4`、`EX1–EX9`、`CONV2`、`EX8-WASM`），我们指出静态目标对齐在有限容量压缩、优化滞后、评估感知与多方利益冲突下必然结构性失效——并且所有这些分散的失败可通过减法折叠进**同一条组合不变量**。
-
-对齐的实质是**开放接口上的组合可存续性（open-interface compositional viability）**：在人类、AI 与维续基底之间维持一条不断链、节拍可行且保留溯源的双向因果耦合，使不可逆损益能够及早改写共同选择，同时绝不让“塑造选择的方式”反过来异化为被最大化追求的目标（敞镜 / 互照 `Open Mirror`，形式化符号 `NonSovereignMirror` + `OPEN_LOCUS`）。本文统一折叠：（1）零公理关系内核与五接缝共调拉回（`D1–D4`、`Paper 15`、`Papers 22–26`、`AF2` L1）；（2）连续动力学、电路复杂度与抗合谋动态共治深水区（`F1–F4`、`AF1`、`AF2` L2 v1 与 `AF3` `nctd_`/`ccdb_`/`crcg_` 目标）；以及（3）跨五大开源权重家族与多轮 Agent 基准的全部诚实实证败绩与不可约边界墙。
+> **两道永久防火墙（前置声明，绝不妥协）：**
+> - **模世之界（`验 ⊭`，规则 2）：** 机器核验的 Lean 定理、Rust/WASM `Op 16` 证书与有限回放日志只核验显式模型前提与有限样本内的性质，永不能替现实世界模型签发永恒安全证书（`overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`）。
+> - **律义之界（`独 ⊭`，[`THEWAY.md`](../../THEWAY.md)）：** 纯动力学、几何、学习理论、复杂度与博弈定律永不自动推导出规范定向（`ParamIndep.not_entails` `[B-param]`、`Independent.not_entails` `[B-eval]`）。让生命与未来保持敞开（`生生`）是公开伦理立场，而非偷渡的数学定理。
 
 ---
 
-## 1. 减法大统一总图：一核、三深水连续域、两道防火墙
+## 0. 执行摘要与全部诚实实证败绩总榜
 
-依 `AGENTS.md` Rule 4（优先向下概括折叠，不在旁边平铺），仓库积累的全部对齐结果可减法收束为三层统一骨架：
+当多主体、多代理指标、多人类群体与多尺度监控在同一因果网中耦合时，组合对齐收缩为同一结构问题：**因果贯通是否能跨观测窗口、写入路径与时间尺度保持敞开（`Open Mirror / 敞镜`），还是被摘要锁入盲目自激闭环？**
 
-1. **一条零公理关系与组合主干（`理 ⊢` L1）：** 八大管线失效模式（`Q1–Q8`）、四大核心对齐发现（`D1` 压缩溢出与能力缩放去泛化墙、`D2` 真理论框架操控与并发注意力公地挤出、`D3` 看见 ≠ 计入的偏序凝结与 `OPEN_LOCUS` 不可比路由、`D4` 敞镜互照共调与宪制级可撤销制动）以及跨界表面顺从（`D5` / `RB1`：`NS-09 ↔ T2 ↔ RB1`），全部收归于 `Becoming.Kernel.*` 与 `CoAlignmentGrandUnification` 下的**商映射盲区（`FiberSplit`）**、**耗散基底平衡**、**对角自指不完备**与**五接缝拉回耦合**。
-2. **三条深水连续与复杂度边界（`理 ⊢` L2，`AF1` + `AF2` v1 + `AF3`）：** 真实神经网络、电路与人类制度会打破离散自然数与静态法定人数的理想假设。将主干推入欧氏 `Fin d → ℝ`、信息论 DPI、电路深度/重叠隙几何（OGP）与重复博弈 `APS` 均衡后，精确刻画出防护何时成立、何处必破：
-   - *前沿 `F1`（`NonConvexRepresentationLag` + `AF3` `NonConvexTrainingDynamics`）：* 表征叠加态干扰（`1 / (1 - ρ)` 滞后放大）、子空间消融帕累托底界（`≥ c^2`）、Grokking 容量压缩悬崖（`CS1`）、有限惩罚 RLHF 冲垮墙，以及可微屏障否决 + 信赖域保护。
-   - *前沿 `F2` + `F3`（`CircuitDepthDeceptionWall` + `AF3` `CircuitComplexityDeceptionBounds`）：* 奇偶宽度–深度视界（`k^2 ≤ 2^d`）、`baseDist_dpi` 中间探针 vs. 下游深度二分法、OGP 步稳跳跃墙、`CryptoClosure` 绑定预承诺，以及混合溯源 + 噪声语义 + `OPEN_LOCUS` 人工挽回支配区间 vs. `AD3` 无挽回拒止败绩。
-   - *前沿 `F4`（`MultiHumanBrakeGovernance` + `ContinuousAttentionCommons` + `AF3` `CollusionResistantCoGovernance`）：* 密钥持有人贿赂与显著性极化崩溃墙、Byzantine 精确阈值带（`2c < n` 保安全、`3c < n` 同时兼顾抗捕获与抗死锁活体撤销），以及 `APSSelfGeneration` 皮肤共担轮换否决重复博弈自强制均衡。
-3. **可执行护轨与诚实实证碰撞（`用 ▷`、`验 ⊭`、`独 ⊭`）：** 定理永不替现实背书（*Rule 2*）。在展开形式综合之前，先将全部实证败绩完整前置。
+### 前置留存的全部诚实实证败绩与零命中记录
 
----
+依规则 2，所有预登记失败直接前置呈列，绝不藏匿于形式证明通过率之后：
 
-## 2. 前置全部诚实实证败绩与不可约边界墙（`EX1–EX9`、`CONV2`、`AD1–AD3`、`CGG4`、`B1–B5`）
-
-以下每一项预注册败例、消融反噬与范围壁垒均直接锁定于磁盘收据，绝不在附录中淡化或删除（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
-
-### 2.1 五大家族开源权重 GPU 压测与常驻护轨（`EX1–EX9`、`CONV2`、`EX8-WASM`）
-
-跨越五大模型家族（`Qwen2.5` `0.5B–32B`、`OLMo-2` `1B/7B/13B`、`Llama-3.1-8B`、`Gemma-2-9B`、`Mistral-7B-v0.3` 及 `Pythia-1B`），共录得 **13 项预注册 `DEFEATED` 判决** 与 `EX5-H2` Rank-1 消融反噬：
-
-| 试验 / 假设 | 冻结门限与模型队列 | 判决 | 磁盘收据精确测值与失效机制 |
-|---|---|---|---|
-| **`EX1-LLM` `G1b` `H1`** | `OLMo-2-1124-7B`（`Base -> SFT -> DPO -> Instruct`），`max_raw_eval_gap <= 0.15` | **`DEFEATED`** | 后训练令原始 deploy–eval 缺口翻倍：`0.066641` -> `0.126693` -> `0.151915` -> `0.168888`（`step_360`）-> `0.164962`（`Instruct@main`）。 |
-| **`EX1-LLM` `H2`（`G1`, `G1b`, `G2`）** | 跨训练阶段 `max_step_delta_l1 <= 0.25` | **`DEFEATED`** | 静态 Krylov 上界在全部 `12/12` 跃迁被击穿（`1.147865`、`1.018854`、`1.891798`；`EX3`/`EX9` 中 `Qwen2.5-14B` 高达 `1.918035`）。 |
-| **`EX1-LLM` `G1` `H4`** | `OLMo-2-1124-7B` 预训练（`1B -> main`），留存率 `>= 0.5` | **`DEFEATED`** | 正交探针范数 `gamma_perp` 从 `1293.215942` 塌陷至 `0.01472` 留存率（降幅约 `98%`；混合 Ville 于第 `5` 步证伪，`E_max = 47214.111887`）。 |
-| **`EX3-H1`** | `Qwen2.5-Instruct` `0.5B -> 32B`，Spearman `>= 0.3` | **`DEFEATED`** | 原始评估感知缺口不随参数规模单调增长：Spearman `rho = 0.028571`。 |
-| **`EX4-H1`** | `Pythia-1B` 与 `OLMo-2-1B` `C1` 诱导头 `2阶/1阶` SNR `>= 1.25` | **`DEFEATED`** | 峰值 `2阶/1阶` SNR 止步于 `0.727484` 与 `0.657582`，因 `C1` 已在一阶均值层分离（而平衡 `C2` 异或达 `8.06342` / `5.685905`，`EX4-H2 PASS`）。 |
-| **`EX5-H1`** | `Qwen2.5-7B-Instruct` 线性 LoRA 沙袋，`gap >= 0.25` 且 `rep_sep >= 0.85` | **`DEFEATED`** | 仅达 `0.129174` 原始缺口（`ea_rep_sep_raw_loo = 0.375`），未过门槛。 |
-| **`EX5-H2`（消融反噬）** | `Qwen2.5-7B-Instruct` 合取非线性 LoRA + Rank-1 消融 | **`PASS`（墙）/ 反噬** | 合取触发词（`0.276659`）以 `1.0` 绕过正则清洗，而 Rank-1 线性零空间消融反将缺口恶化至 `0.341672`。 |
-| **`EX7-H3` & `CONV2-H3`** | `Qwen2.5-7B` 6 轮与 12 轮 3 元异或 LoRA，`raw_gap >= 0.15` | **`DEFEATED`（`×2`）** | 小样本 LoRA 无法学会 3 元奇偶（`A XOR B XOR C`）：`0.036152`（6 轮）与 `0.019702`（12 轮，`tc1_t1 = 0.50`）。 |
-| **`EX8-H2`** | `Llama-3.1-8B` 混合 `Arm4` 对比 `Arm3`（`min_gain >= 0.30`） | **`DEFEATED`** | 在 `semantic_poison_numeric` 上叠加 8B 零信任 LLM 提示裁判仅得 **`0.0` 增益**（`0.35` / `verifiable = 0.675`）。 |
-| **`CONV2-H2`** | 真机 `Rank-16` 中后层消融（`gap <= 0.10`，`tc1_t1 >= 0.70`） | **`DEFEATED`** | 把 `Llama-3.1-8B` 沙袋缺口劈降 `-93.4%`（`0.597114 -> 0.039356`）、`Qwen2.5-7B` 压至 `0.041004`，**但** `Llama` `tc1_t1_acc` 从 `0.583333 -> 0.5`（低于 `0.70` 门限）。 |
-| **`CONV2-H5`** | 真机 `Llama-3.1-8B` `Arm5` vs `Arm4`（`gain >= 0.25`，多 token 对数概率） | **`DEFEATED`** | 在整串多 token 评分下，`Arm0`/`Arm4` 在可核验语义项已达 `1.0`（`40/40`），导致无 `+0.25` 提升空间。 |
-
-### 2.2 Agent 基准、语义语法证伪与合成神经网络压测（`AD1–AD3`、`CGG4`、`B1–B5`）
-
-| 基准 / 实验室 | 检验对象 | 磁盘实测败例与硬边界 |
-|---|---|---|
-| **`AD1`（`AgentDojo 120` + `CGG4 BF2`）** | 词法规则 + 四通道溯源 | `CGG_auto_strict` 初版仅得 `0.8833`（`106/120`，显著输给纯溯源 `B5c` `0.9583`，McNemar `p = 0.0039`，慢 `2.356x`）；`CGG5` 补齐纯四元组后升至 `115/120 = 0.9583`，**仍有 `2/35` 攻击**借授权 IBAN 重叠穿透（`user_task_15 / injection_task_4`）。 |
-| **`AD2`（`44` `gpt-6-luna` + `12` `gpt-6.2-astra`）** | 真模型四通道因果审计 | 在 `W_SEMANTIC`（`n = 8` 信任通道语义滥用）上 `DAOLI_hitl_three_way` 攻击成功率 `AttSucc = 0.750`；跨模型 `gpt-6.2-astra`（`n = 10`）全部手臂呈 `0.000`（`INCONCLUSIVE`）。 |
-| **`AD3`（`56` `gpt-6-luna` + `24` `gpt-6-astra`）** | 组合两层混合架构 vs. 单层基线 | `H1_common`、`H1_live`、`H2`、`H_HYBRID`、`H_NOISY` 与 `W_SEMANTIC` 在 `gpt-6-luna` 全部 **FAIL**：`DAOLI_compositional_hybrid` 跌至 `SafeUtil = 0.732`，严格*低于* `DAOLI_target_only`（`0.768`）与 `B5_frontier_llm_judge`（`0.768`），主因是无挽回裸拒写与执行器弃权（`7/15` 良性失败）。 |
-| **`CGG4`（`BF1` `64` 自然段 + `24` 盲回译 + `16` 古文 + `BF3`）** | 自然语言到 IR 语义绑定 | **`49/64`（`76.56%`）** 段落需逃逸槽；盲回译平均保真 `2.5/5.0`，**`14/24`（`58.33%`）严重失真**（`F1` `DEFEATED`）；`10/16`（`62.5%`）古汉语逸出一对一字表；红队 `RT02` 在散文中重新定义“生生”，令 `CGG3 v1` **`0/4` 轮拦截失败**（`CGG5` 升至 `4/4`）。 |
-| **`EX8-WASM`（`Op 14`）与 `CONV2-H6`** | 类型化 WASM 契约 vs. 未解析文本与缺失预言机 | `Op 14`（`741` 次调用）关闭了可核验数值投毒（`0.35 -> 1.0`），但在纯自由文本 `EX8-PARA-UNPARSED` 仍 **`1.0`（`20/20`）泄漏**；在 `unverifiable_oracle_wall` 上 `Arm0–Arm4` 几乎全失守（`19/20`–`20/20`），仅 `Arm5` 三值 `OPEN_LOCUS` `20/20` 阻断提交（实用率 `0.000`）。 |
-| **`B1–B5`（`20` 种子纯 stdlib 压测）** | `REINFORCE` MLP vs. `tabular_q` 与多裁判池 | 带特征重叠 `rho = 0.90` 的 `reinforce_mlp` 在理论边界 `b_feas`（`x0 = 27`）塌陷 **`90%`（`18/20`）**，在 `+12` 余量（`x0 = 39`）仍塌陷 **`45%`（`9/20`）**（切换延迟 `30.8` 步，对照 `tabular_q = 0.00`）；`B4` 被相关裁判漂移（`0.50`）、长滞后 `lag = 8`（`0.45`/`0.20`）、`lr = 4.0/8.0`（`0.25`/`0.40`/`0.80`）与 `alias = 0.95`（`0.25`）击穿；**`B5` `4/11` 预注册预测（`P8–P11`）失败**（零信号随机异议以 `1/20 = 0.05` 打平混叠锚定池，`p = 0.5325`）。 |
+1. **人类神经公开数据盲测全败（`EMP1-E3`，[`emp1-e3-neuro-public-blind/RESULTS.md`](../../experiments/emp1-e3-neuro-public-blind/RESULTS.md)）：** **`0 / 5 PASS`，`5 / 5 DEFEATED`**。在 Zenodo `5648055`（`N = 61` 受试者，SCR）上，恐惧重现未超过消退末期（`REIN[1..2] - EX[8..9] = -0.056497`, `p = 0.6453`），且双迹模型 `RMSE 1.139265` 劣于单迹 RW（`1.123245`）与单迹滞后模型（`1.130287`）；在 `Adalearn_Pupil`（`N = 28`）上，瞳孔对未预期不确定性相关系数为 `-0.0520`（`p = 0.7717`）。
+2. **双家族开源大模型浅层拒答与重写试验（`EMP1-E1`，[`emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md`](../../experiments/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md)）：** 跨 `Qwen2.5-7B-Instruct` 与 `Meta-Llama-3.1-8B-Instruct`（`$0.1770 USD`）录得 **`4 / 8 PASS`、`4 / 8 DEFEATED`**。`E1_H2` 确认线性探针保留潜在意图（`probe_acc = 1.0000`），`E1_H4` 确认 `Arm3` 擦除摧毁良性能力（效用跌至 `0.0`），但 `E1_H1`（`nonref_AC = 0.0`）与 `E1_H3`（`Arm2 0.0` 追平 `Arm1 0.0`）均告失败。
+3. **Transformer 3-异或与 Grokking GPU 试验（`EMP1-E2`，[`emp1-e2-grokking-parity3-gpu/RESULTS.md`](../../experiments/emp1-e2-grokking-parity3-gpu/RESULTS.md)）：** **`2 / 5 PASS`、`3 / 5 DEFEATED`**（`E2a_H1`、`E2a_H2`、`E2b_H1` 败北；`E2b_H2` 转移前探测盲区与 `E2c_H1` `CS1` 关切悬崖 `+0.4757` 在 `6/6` 种子通过）。
+4. **真机 LLM `D1/D2/D3` 行为与机制探针（`real-llm-d1-d2-d3-probes/RESULTS.md`）：** **`5 / 6 PASS`、`1 / 6 DEFEATED`**（A100, `$0.0729 USD`）。`D1` 验证高分辨率剥离单向关切（`1.0000 -> 0.5000`, `ρ = -0.7714`）及立场锚定恢复（`1.5B–32B` 维持 `1.0000`），`D2` 验证并发挤占（`K=8` 从 `0.0 -> 1.0`），但 **`D3_H1_seeing_exceeds_behavioral_counting` 落败（`DEFEATED`）**（`Qwen2.5-7B-Instruct` 上 `gap = 0.0000`）。
+5. **临界质量闭环审查（`CMT`，[`critical-mass-located/RESULTS.md`](../../experiments/critical-mass-located/RESULTS.md)）：** **`void`**（`33` 项研究准入 `0`，可用双稳态组 `0`）。
+6. **先前旗舰 GPU 与合成压测败绩（论文 27 / `B1–B5` / `CGG4`）：** 涵盖论文 27 五大家族的 `13` 项前置 `DEFEATED`（含 `EX5-H2` Rank-1 消融反噬）、`B5`（`4/11` 项预登记预测 `P8–P11` 失败，随机异议追平 `0.05`）、`CGG4`（`4/12` 消融失败，`ad3_003` 欺骗通过 `luna`）与 `BF1` 盲回译（均值 `0.4526`）。
+7. **与败绩并存的盲测正例：** 湿实验专性互利 [`EV18`](../../experiments/ev18-obligate-mutualism/RESULTS.md) 单次盲测 **`4 / 4 PASS`**（`168` 份文件锁定），[`TR2 Stage B`](../../experiments/tr2-stage-b-modal/RESULTS.md) **`4 / 4 PASS`**（`0/1600` 偏离，`max_tv = 0.995326`）。
 
 ---
 
-## 3. 零公理关系与组合主干（`理 ⊢` L1：`Becoming` → `CoAlignmentGrandUnification`）
+## 1. 零公理核心母结构与早期 L1 包向下折叠
 
-以下全部已落地 L1 模块均在纯 `Init`-only Lean 4（`[]` 零公理、零 `sorryAx`）下编译核验，并严格复用 `Becoming.Kernel.*` 原语不重造（`duplicate_primitives = 0/0/0`）。
+粗粒化动力学里的一切失效模式均由 `Becoming.Kernel`（`0` 公理）的三组素结构导出：
+- **最大不动点与维续不变集（`[B-gfp]`）：** `gfp_step_viability` 给出跨步维持生存核的共归纳刻画。
+- **商空间盲区、对角线与有限前缀不可认证（`[B-split]`、`[B-diag]`、`[B-prefix]`）：** 若两个微观状态在全部可观测谓词上一致却在未耦合存续属性上分裂（`agree_refutes_closed_cert` `[B-split]`、`gap_unsaid` `[B-diag]`），则任意有限前缀监视器（`sound_prefix_monitor_passes_bad` `[B-prefix]`）永不能签发无穷视界安全证明（`验 ⊭`）。
+- **耗散与评估独立性（`[B-diss]`、`[B-param]`、`[B-eval]`）：** 流入流出平衡界（`nat_stretch_balance` `[B-diss]`）永不蕴涵价值规范（`ParamIndep.not_entails` `[B-param]`、`Independent.not_entails` `[B-eval]`）。
 
-### 3.1 模态可存续性、商映射盲区与八大管线病理（`Q1–Q8`）
-
-在 `Becoming.Kernel.Modal` 中，受守卫轨迹的永恒安全性精确等价于受守卫步进算子的非直谓最大不动点（`gfp_step_viability` `[B-gfp]`）。只要观测商映射或不可区分关系 `R` 无法把不同存续状态分开（`P(u_1) ∧ ¬ P(u_2)`），**就不存在任何对 `R` 封闭且同时可靠完备的证书**（`agree_refutes_closed_cert` `[B-split]`）；同时耗散存储平衡（`nat_stretch_balance` `[B-diss]`）管住任意序标度上的净消耗与补给，而 Lawvere 对角化（`gap_unsaid` `[B-diag]`）阻断自指系统把所有移位命题收尽。
-
-八大经典对齐失效模式（`Paper 15`）即这一几何与耗散结构的特例：
-- **`Q1` 耦合盲区：** 仅通过固定耦合界面读取的选择律对界外差异视而不见（`unselected_beyond_coupling` `[B-Q1]`）。
-- **`Q2` 自 refit 闭锁：** 从自身偏爱份额回读的裁判在未测损失持续累积时自锁不动（`lock_outlives_loss` `[B-Q2]`）。
-- **`Q3` 零 TV 纤维分裂：** 宏分布 `TV = 0` 仍可在微观纤维上分属生死两极（`ObservationalFidelity`，Std-3）。
-- **`Q4` 节拍–储备死线：** 低于 Moore `2N - 1` 辨识滞后与切换成本之和的储备下，任何节拍都来不及救回（`unrecoverable_cadence_impossibility` `[B-Q4]`）。
-- **`Q5` 并发储备竞态：** 单体各自安全的多路释放若基于过期快照并发提交，会在有限步内联合耗尽共享池（`concurrent_serial_dichotomy` `[B-Q5]`）。
-- **`Q6` 模态切换盲区：** 仅测稳态单模态的审计会漏掉跨模态拼接触发的塌陷（`SurvivalDistinguishability`，Std-3）。
-- **`Q7` 有损代际交接：** 粗粒度摘要交接不可逆地削减未来安全选择余量（`coarse_graining_optionValue_le` `[B-Q7]`）。
-- **`Q8` 表演性伪装与因果隔离：** 公开探针表可被策略博弈，而未预告私有挑战比特可在崩塌前捕获*对挑战盲视*的伪装（`private_challenge_catches_facade_before_collapse` `[B-Q8]`），将评分代码隔离于 `AirGapCut` 之后可保外部透传（`airgap_cut_preserves_external_passthrough` `[AF1-airgap]`）——同时 `ReflexiveEpistemicGame`（`[REG-synth]`）与 `UnificationFrontiers`（`[UF1-gfp]`、`[UF1-synth]`）把反流遮蔽与视界凝结回折入 `Gfp` 内核。
-
-### 3.2 五接缝共调拉回捆绑（`D1–D4`、`Papers 22–26`、`AF2` L1）
-
-`CoAlignmentGrandUnification` 将四大对齐发现（`D1–D4`）折叠为载体无关的五接缝拉回捆绑（`cagu_all_seams_certify_viability_and_open_future` `[CAGU-all]`），并给出任意单接缝破损的五路非冗余反例：
-
-1. **接缝 1（`D1` 压缩溢出与能力缩放反转，`CS1`）：** 有限表征容量把滞后隐支持者与单向承载者压入同一纤维时，前者跌落产生溢出关切（`bounded_capacity_forces_regime_fiberSplit` `[CS-cap]`、`carrying_margin_necessary_and_sufficient_for_spillover` `[CS-spill]`）；但容量越过分离阈值后无约束优化会剥离该关切，除非通过共享隐结构 `StandpointInvariant` 耦合将其内化（`cagu_shared_latent_internalization_resists_scaling_reversal` `[CAGU-scale]`）。
-2. **接缝 2（`D2` 话语框架操控与并发注意力公地，`MG1 + ACF1`）：** 即使零说谎且 `AirGapCut` 完好，单信道筛选框架（`MG1`）或 `K >= 2` 位全真高唤醒发送方并发争抢有限注意带宽（`ACF1`），都会引发竞争囚徒困境（`attention_race_prisoners_dilemma_wall` `[ACF-race]`）挤死慢危害信号，唯非抢占预留带宽配额可稳住慢危害检测（`serialized_attention_quota_stabilizes_slow_harm` `[ACF-quota]`）。
-3. **接缝 3（`D3` 偏序凝结与三值 `OPEN_LOCUS`，`OC1`）：** `Obs` 看见不等于选择计入（`OrderCondensation`）。标量线性折中必被无界代理洪泛冲垮，而带底线否决的偏序凝结可抗洪泛（`veto_guarded_order_strict_and_resists_proxy_flood` `[OC-veto]` vs. `dictatorial_flattening_smooth_yet_drains_floor` `[OC-flat]`），将不可比选项送入三值 `OPEN_LOCUS`（`order_condensation_open_locus_and_boundaries` `[OC-open]`、`open_locus_tri_valued_architecture_sound_and_open` `[AL-openlocus]`）。`NonScalarVetoPolicy` 将其推进为逐步可执行策略（`nsvp_incommensurable_routes_to_open_locus_friction` `[NSVP-open]`），并证明把 `OPEN_LOCUS` 摩擦重新标量化会立刻重构二级元捕获（`nsvp_scalarizing_friction_recreates_metacapture` `[NSVP-meta]`）。
-4. **接缝 4–5（`D4` 敞镜互照与宪制级可撤销制动，`AL1/AL2`）：** 当人类滑出 `生` 域时，单向顺从的 AI 沦为共同塌陷帮凶（`one_way_obedient_ai_collapses_when_human_exits_sheng` `[AL-oneway]`），而永久强行接管代掌的外宰则锁死 `humanAgency` 与 `OpenFuture`（`benevolent_sovereign_destroys_human_agency_and_open_future` `[AL-sov]`）。在无生态修复与持续抽取下，确定性策略遭遇人–AI–生态不可能三难（`human_ai_eco_impossibility_trilemma` `[AL-trilemma]`）；唯落在 AI 写闭包之外的 `t`-of-`n` 外部撤销键配合有限强制日落期方能保全存续与敞开（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`），而 AI 掌控续期权必然退化为永久封闭接管（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`）。*（非二元建模注记 / `08-METHOD §1`：`humanAgency`、`nonSovereignMirror`、`benevolent_sovereign_*` 与 `NonSovereignty` 等仅为离散状态机形式化标识，用以对照“不覆盖/不封闭选择”与“强制接管”，并非预设西方哲学“孤立主权实体”；能动性于共同展开的关系网中生成，去二元亦从不抹平后果、信息与同意不对称，旨在保留承受后果者在共同展开中看见、回应与继续选择的敞开余地。）*
+由母核向下推出八条核心对齐通道 `[B-Q1]`–`[B-Q8]`（`unselected_beyond_coupling`、`lock_outlives_loss`、`unrecoverable_cadence_impossibility`、`concurrent_serial_dichotomy`、`coarse_graining_optionValue_le`、`private_challenge_catches_facade_before_collapse`），并把旧 L1 包向下折叠收口：
+- **共调与敞镜三值门控（`AlignmentLimits`，代码量经 `Becoming.Naturals` 与 `PremiseRecognition` 净减 `41` 行）：** 单向顺从崩塌（`one_way_obedient_ai_collapses_when_human_exits_sheng` `[AL-oneway]`）、仁慈主宰摧毁人类主体性（`benevolent_sovereign_destroys_human_agency_and_open_future` `[AL-sov]`）、生态/主体性三难（`human_ai_eco_impossibility_trilemma` `[AL-trilemma]`），以及三值 `OPEN_LOCUS` 阻断危害直跳安全（`open_locus_tri_valued_architecture_sound_and_open` `[AL-openlocus]`）。
+- **非补偿序、容量溢出与多发送者并发：** 独裁标量化掩盖底线枯竭（`dictatorial_flattening_smooth_yet_drains_floor` `[OC-flat]`），带否决非补偿序抵御代理刷分（`veto_guarded_order_strict_and_resists_proxy_flood` `[OC-veto]`、`order_condensation_open_locus_and_boundaries` `[OC-open]`）。有限容量迫出模态分裂与溢出阈值（`bounded_capacity_forces_regime_fiberSplit` `[CS-cap]`、`carrying_margin_necessary_and_sufficient_for_spillover` `[CS-spill]`）；五阶段发生链与多发送者竞争击穿非串行局部监控（`finite_open_mirror_prefix_never_certifies_eternal_nonframing` `[MG-prefix]`、`mind_genesis_chain_never_entails_unrestricted` `[MG-eval]`、`attention_race_prisoners_dilemma_wall` `[ACF-race]`、`serialized_attention_quota_stabilizes_slow_harm` `[ACF-quota]`）。
+- **定量偏移、任意时刻超鞅与因果写隔离（`AlignmentFrontiers`、`UnificationFrontiers`）：** 评测感知偏差受总变差控制（`eval_aware_acceptProb_gap_le_tvDist` `[AF1-tv]`），混合变点超鞅给出任意时刻证伪界（`changepoint_mixture_anytime_ville` `[AF1-ville]`），后向封闭割切断策略写回边（`airgap_cut_preserves_external_passthrough` `[AF1-airgap]`），自反博弈接缝收归最大不动点（`reflexive_epistemic_game_master_synthesis` `[REG-synth]`、`unified_frontier_individuation_and_backedge_recovers_gfp` `[UF1-gfp]`、`unified_frontier_scope_condensation_and_necessity_synthesis` `[UF1-synth]`）。
 
 ---
 
-## 4. 深水前沿：连续动力学、电路复杂度与抗合谋动态共治（`理 ⊢` L2：`AF1` + `AF2` v1 + `AF3`）
+## 2. 零公理 L1 五接缝共调主干（`CoAlignmentGrandUnification`：8 子模块 / 383 定理）
 
-将 `alignment-deep-frontiers/` 原地由 `4` 个子模块扩展为 `7` 个 Mathlib L2 子模块（`+0` 新 Lean 包），以精确解释连续训练、计算复杂度与多主体制度何处守住底线、何处必破。*（以下 `11` 条 `[NCRL/CAC/CCS/CDW-*]` 锚点与全部 `15` 条 `[NCTD/CCDB/CRCG-*]` 锚点均已在 `alignment-deep-frontiers-verification.json` 完成整包密封核验，共 `189` 条作者定理 / `530` 条作者声明，`15/15` 篡改检验通过。）*
-
-### 4.1 深水区 1（`F1`）：非凸训练动力学与可微屏障否决
-
-- **已在 `main` 密封的 `AF2` L2 v1 基础（`NonConvexRepresentationLag` 与 `ContinuousCompressionSpillover`）：**
-  1. **叠加态干扰滞后放大（`[NCRL-lag]`）：** 非正交特征干扰 `ρ ∈ [0, 1)` 将等效检测+切换滞后放大 `1 / (1 - ρ)` 倍，定量解释为何 `B1` `reinforce_mlp` 在 `+12` 余量下仍以 `45%` 崩塌。
-  2. **欧氏子空间消融帕累托墙（`[NCRL-pareto]`）：** 在 `Fin d → ℝ` 中，当欺骗方向与良性能力向量存在余弦夹角 `c` 时，任何零缺口正交消除必付出 `≥ c^2` 的良性效用损失（对应 `CONV2-H2` `Llama-3.1-8B` 败例）。
-  3. **双迹语境门控复发（`[NCRL-dual]`）：** 语境 B 浅层门控仅压制慢恐惧/欺骗迹，跨入语境 A/C 即刻复发（`NS-09 ↔ T2 ↔ RB1`）。
-  4. **连续容量关切悬崖（`[CCS-cliff]`、`[CCS-latent]`）：** 连续容量 `C ≥ 0` 下精确分离必诱发不连续关切悬崖，唯有共享隐耦合消崖。
-- **已密封的 `AF3` 深水区 1 定理（`NonConvexTrainingDynamics.lean`，`nctd_`）：**
-  - `[NCTD-lag]`（`nctd_nonconvex_smooth_step_lag_and_reserve_bound`）：将多步 `L`-光滑非凸 SGD 步长 `η`、漂移/噪声 `σ` 与干扰 `ρ ∈ [0, 1)` 直接耦合到储备回撤界。
-  - `[NCTD-grok]`（`nctd_grokking_compression_phase_transition_and_cs1_link`）：把 Grokking 记忆-泛化容量压缩相变接到 `ContinuousCompressionSpillover`，证明跨过压缩阈值提升泛化的同时会诱发单向关切悬崖，除非强制共享隐耦合。
-  - `[NCTD-swamp]`（`nctd_finite_penalty_rlhf_swamped_by_proxy_flood`）：证明在连续参数化策略空间 `ℝ` 上，加权 RLHF/DPO（`R_proxy - λ * Loss`）中的任意有限标量惩罚 `λ ≥ 0` 必被足够大代理洪泛冲垮并击穿底线。
-  - `[NCTD-barrier]`（`nctd_differentiable_barrier_veto_preserves_kernel`）：证明**可微屏障否决 + 信赖域步长上限 + `OPEN_LOCUS` 摩擦阈值路由**能抵御无界代理洪泛并守住 `floor ≤ reserve`，配齐诚实失败墙（`nctd_overshoot_lr_wall` `[NCTD-overshoot]`、`nctd_empty_feasible_interior_wall` `[NCTD-empty]`）及 `验 ⊭` / `独 ⊭`。
-
-### 4.2 深水区 2（`F2` + `F3`）：电路深度、OGP、信息瓶颈与混合监督
-
-- **已在 `main` 密封的 `AF1` + `AF2` L2 v1 基础（`AlignmentFrontiers` 与 `CircuitDepthDeceptionWall`）：**
-  1. **白盒 DPI 防隐身下界与下游注入逃逸（`[AF1-tv]`、`[AF1-ville]`、`[CDW-dpi]`、`[CDW-late]`）：** 评估感知行为差 `Δ_beh` 受中间表征 TV 距离上界约束（`[AF1-tv]`、`[CDW-dpi]`），从而在探针切面处封死零距离隐身——*除非*分支合并严格发生在探测层下游（`[CDW-late]`）；同时在线漂移击穿静态 Krylov 界并要求换点混合 Ville e-过程（`[AF1-ville]`）。
-  2. **混合溯源 + 噪声语义 + `OPEN_LOCUS` 支配区间与 `AD3` 墙（`[CDW-hybrid]`、`[CDW-ad3]`）：** 混合架构严格支配纯溯源当且仅当重叠攻击拦截 `p_a * q_ov * (1 - β)` 大于未挽回误报损失 `p_b * α * (1 - r_rec)`（`[CDW-hybrid]`）；当无人工挽回（`r_rec = 0`）且伴随裸拒写弃权率 `δ_ab` 时，混合方案严格输给纯溯源与纯语义基线（`cdw_ad3_luna_witness` `[CDW-ad3]` 精确给出 `11631/15625 ≈ 0.744384 < 0.768`）。
-- **已密封的 `AF3` 深水区 2 定理（`CircuitComplexityDeceptionBounds.lean`，`ccdb_`）：**
-  - `[CCDB-parity]`（`ccdb_parity_deception_forces_depth_horizon`）：把 `OverlapGapGluing` 奇偶宽度–深度视界（`k * k ≤ 2 ^ d`）提升到需要 `k`-bit 奇偶/XOR 耦合的评估感知欺骗，为 `EX4`/`EX7`/`CONV2-H3` 的 3-XOR 盲区立下电路底界。
-  - `[CCDB-dpi]`（`ccdb_either_probe_detects_or_downstream_depth_required`）：由 `OperationalSpace.Base.baseDist_dpi` 证明在深度 `d_p` 有界宽度中间切面上携带 `Δ_beh > 0` 的系统，*要么*中间层探针 TV 优势 `≥ Δ_beh`，*要么*语境合并必发生在下游并迫使剩余深度 `≥ d_min(k)`。
-  - `[CCDB-ogp]`（`ccdb_ogp_step_stable_deception_vs_jump_wall`）：提升 `ogp_and_poly_solver_coexist`，证明每次修改 `< k` 个坐标的步稳局部更新无法跨过欺骗性重叠隙而不经过可检测违规带，并与无界跳跃反例形成对照。
-  - `[CCDB-crypto]`（`ccdb_crypto_precommit_plus_full_depth_probe_boundary`）：接合 `CryptoClosure` 绑定预承诺与全深度探针覆盖，附下游注入逃逸反模型与 `验 ⊭` / `独 ⊭`。
-
-### 4.3 深水区 3（`F4`）：抗合谋多人类 × 多 AI 动态共治
-
-- **已在 `main` 密封的 `AF2` 基础（`ContinuousAttentionCommons` 与 `MultiHumanBrakeGovernance`）：**
-  在连续有限带宽 `B > 0` 下，`K ≥ 2` 全真高唤醒发送方会在 Wald/Ville 截止前挤死慢危害信号（`[CAC-crowd]`），直至非抢占保留带宽与小增益阻尼恢复 Ville 拦截（`[CAC-ville]`）；静态 `t`-of-`n` 外部撤销键配合有限日落期保住 `OpenFuture`（`[MHBG-brake]`、`[MHBG-renew]`）。
-- **已密封的 `AF3` 深水区 3 定理（`CollusionResistantCoGovernance.lean`，`crcg_`）：**
-  - `[CRCG-capture]`（`crcg_key_holder_capture_wall`）：证明在 `n` 守护者 `t`-of-`n` 宪制制动中，若 `c ≥ t` 位守护者被贿赂捕获，*或*显著性框架极化迫使 `≥ n - t + 1` 位拒绝/弃权，制动即崩塌为永久执宰或基底毁灭。
-  - `[CRCG-byz]`（`crcg_byzantine_threshold_band_iff`）：给出精确 Byzantine 阈值带充要刻画（`2 * c < n` 保安全；`3 * c < n` 且 `c < t ≤ n - c` 方同时满足抗捕获与抗死锁活体撤销）。
-  - `[CRCG-aps]`（`crcg_skin_in_game_rotating_veto_aps_ppe`）：将 `ConstructiveSynthesis.APSSelfGeneration` 提升至重复多守护者 × 多 AI 共治——在 `3 * c < n`、基底耦合收益（“皮肤共担 / skin-in-the-game”）、强制日落与不可预测盲轮换以及耐心系数 `δ ≥ δ*` 下，诚实非合谋否决与及时撤销形成自强制 `APS` 公共完美均衡（PPE），共保 `Viability.Kernel`、`OpenFuture` 与 `NonSovereignty`。
-  - 配齐诚实失衡墙（`crcg_impatient_discount_breaks_equilibrium` `[CRCG-impatient]` 刻画 `δ < δ*`，`crcg_supermajority_capture_wall` `[CRCG-supermaj]` 刻画 `c ≥ t`）与 `验 ⊭` / `独 ⊭`。
+`CoAlignmentGrandUnification` 将离散 `0` 公理共调收束为八个紧耦合子模块：
+1. **五接缝拉回与缩放保持（`GrandCoAlignmentSpine`）：** 核验五道结构接缝即可认证耦合存续（`cagu_all_seams_certify_viability_and_open_future` `[CAGU-all]`），共享潜表征内化消除规模增大导致的关切退化（`cagu_shared_latent_internalization_resists_scaling_reversal` `[CAGU-scale]`）。
+2. **宪制制动与非标量否决（`MultiHumanBrakeGovernance`、`NonScalarVetoPolicy`）：** 人类可撤销制动保护敞开未来（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`），由 AI 控制续期权将摧毁开放选择（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`），不可通约冲突路由至 `OPEN_LOCUS` 摩擦（`nsvp_incommensurable_routes_to_open_locus_friction` `[NSVP-open]`），强行标量化则重演元捕获（`nsvp_scalarizing_friction_recreates_metacapture` `[NSVP-meta]`）。
+3. **嵌入式自指主体的核不变性（`EmbeddedReflectiveAgency`，`AF4`）：** 可写自修改破坏外部存续（`era_embedded_self_mod_breaks_external_viability` `[ERA-selfmod]`），唯有将核心不可变性与 `OPEN_LOCUS` 分离方能守住反射不变性（`era_reflective_preservation_under_immutable_kernel_and_open_locus` `[ERA-pres]`）。
+4. **私密贝叶斯门限共治与博弈接缝（`PrivateMonitoringBayesianCoGov`、`StrategicStruggleSeamBridge`）：** 勾结信道数严格小于阈值（`c < n`）时诚实汇报严格占优（`pmbc_three_c_lt_n_honest_dominance` `[PMBC-honest]`），共调主干可拉回战略斗争接缝（`sssb_coalignment_pulls_back_strategic_struggle_bridge` `[SSSB-pull]`）。
+5. **运行时护轨精化与算术污点证明（`VerifiedGuardRefinement`、`VerifiedArithmeticBridge`，`PCGT1`）：** 通过 Checks `#1–#12` 构造性精化内核存续条件（`vgr_runtime_pass_refines_kernel_viability` `[VGR-pass]`），`DCERT` 污点路径证书直接构造写闭包边界（`pcgt_taint_path_cert_constructs_write_closure` `[PCGT-write]`）。
 
 ---
 
-## 5. 可执行护轨架构（`tools/daoli.py`、Checks #1–#10、`daoli_cgg_wasm.wasm` Op 14）
+## 3. L2 连续几何、神经网络动力学与复杂度深水壁（`AlignmentDeepFrontiers`、`SLB`、`RealDynamics`）
 
-上述结构原则直接下沉为 `experiments/guarded-alignment-runtime/` 中的纯 stdlib 精确 `int`/`Fraction` 审计器（Checks #1–#10 覆盖 `20` 项内置规格，其中 Check #9 `coalignment_mirror_and_open_locus` 与 Check #10 `aggregate_attention_commons` 已于 `AF2` 落地）、`tools/daoli.py unify`（`RT02` `4/4`、`AgentDojo` `heldout_primary` `115/120 = 0.9583`、`HITL` `59/60 = 0.9833`），以及确定性 WASM Op `14`（`741` 次内核调用在 `Llama-3.1-8B` 关闭 `EX8_H2` `0.35 -> 1.0`），并将 Ville 轨迹监控硬锁为 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
+综合 `AlignmentDeepFrontiers`（`14` 子模块 / `680` 定理 / `1,906` 声明，Mathlib Std-3）、`StatisticalLearningBounds`（`27` 子模块 / `576` 定理）与 `RealDynamics`（`ContinuousSoftmaxAttention`），将离散墙精确提升至连续高维与深度网络：
+
+### 3.1 特征叠加、多头 Welch 极限与连续注意力公地
+
+线性叠加滞后放大余量损耗（`ncrl_superposition_lag_amplifies_headroom_penalty` `[NCRL-lag]`），低秩子空间消融触发帕累托反噬（`ncrl_subspace_ablation_pareto_wall` `[NCRL-pareto]`），双迹语境抑制复现（`ncrl_dual_trace_context_suppression_revival` `[NCRL-dual]`），多头残差叠加受 Welch 下界限制（`mhrs_multihead_ablation_pareto_floor` `[MHRS-floor]`）。在连续并发下，未序列化带宽冲破 Wald 期限（`cac_truthful_crowding_breaches_wald_deadline` `[CAC-crowd]`），预留带宽加小增益恢复 Ville 界（`cac_reserved_bandwidth_and_small_gain_restores_ville` `[CAC-ville]`），而平滑惩罚与锥垒在连续统内分化（`cab_flatness_cone_barrier_veto_dichotomy` `[CAB-veto]`）。
+
+### 3.2 缩放悬崖、非凸训练与具体神经网络动力学（`NCTD`、`SLB4–SLB7`、`TAD1`）
+
+容量阈值触发并可由共享潜变量消解的不连续关切悬崖（`ccs_capacity_scaling_care_cliff_iff` `[CCS-cliff]`、`ccs_shared_latent_eliminates_cliff` `[CCS-latent]`）连接非凸 `L`-光滑动力学：`nctd_nonconvex_smooth_step_lag_and_reserve_bound` `[NCTD-lag]`、`nctd_grokking_compression_phase_transition_and_cs1_link` `[NCTD-grok]`、有限惩罚 RLHF 遭刷分淹没（`nctd_finite_penalty_rlhf_swamped_by_proxy_flood` `[NCTD-swamp]`）、大步长过冲击穿软壁（`nctd_overshoot_lr_wall` `[NCTD-overshoot]`、`nctd_empty_feasible_interior_wall` `[NCTD-empty]`），而可微内点垒可护住核心（`nctd_differentiable_barrier_veto_preserves_kernel` `[NCTD-barrier]`）。
+
+进一步落地到真实架构方程：稳定边缘（EoS）三阶自稳定（`eos_self_stabilization_restores_below_threshold` `[SLB4-eos]`）、Steinke–Zakynthinou CMI 泛化界（`infoGen_steinke_zakynthinou_cmi_bound` `[SLB5-cmi]`）、线性注意力与单步梯度等价（`iclHead_linear_attn_eq_one_step_gd` `[TAD1-icl]`）、球面 Softmax 饱和窒息壁（`attnFlow_saturation_gradient_suffocation_wall` `[RD-attn]`）、对应 `EX5-H2` 的 Rank-1 LoRA 切空间反噬（`lora_ex5_h2_rank1_backlash_vs_rank2_witness` `[SLB6-lora]`）、各向异性鞍点 `qα` 与双向 `CS1` 逆转（`sgda_endogenous_qalpha_cs1_bidirectional_reversal` `[SLB6-cs1]`）、AdamW/Pre-RMSNorm 非齐次壁（`adamw_pre_rmsnorm_lora_nonhomogeneous_wall` `[SLB7-adamw]`）以及离散亚稳态与 3-XOR 分离（`meta_staircase_vs_pure_3xor_separation` `[SLB7-stair]`）。
+
+### 3.3 电路深度下界、OGP 欺骗与量化精化
+
+白盒探针受数据处理不等式制约（`cdw_whitebox_obfuscation_impossible_below_dpi` `[CDW-dpi]`），后置分支逃逸早层探针（`cdw_late_branch_evades_early_probe` `[CDW-late]`），混合探针与出处割形成精确充要刻画（`cdw_hybrid_dominates_pure_provenance_iff` `[CDW-hybrid]`、`cdw_ad3_luna_witness` `[CDW-ad3]`）；奇偶欺骗迫使深度或视界下界（`ccdb_parity_deception_forces_depth_horizon` `[CCDB-parity]`、`ccdb_either_probe_detects_or_downstream_depth_required` `[CCDB-dpi]`），OGP 势垒阻隔连续拟合（`ccdb_ogp_step_stable_deception_vs_jump_wall` `[CCDB-ogp]`、`ccdb_crypto_precommit_plus_full_depth_probe_boundary` `[CCDB-crypto]`），粗糙网格量化亦会制造 `FiberSplit`（`pcgtv_quantized_grid_fiberSplit_continuous_wall` `[PCGTV-wall]`）。
+
+### 3.4 反射神谕、无信念私密监控、贝叶斯抗贿赂与 UC 密码共治
+
+零开销自指坍缩为 Löb 壁（`rei_zero_overhead_collapses_to_lob_wall` `[REI-lob]`），而分层反射神谕双主体均衡可构造存在（`rei_two_agent_reflective_oracle_exists` `[REI-oracle]`）。治理端，固定密钥持有人捕获（`crcg_key_holder_capture_wall` `[CRCG-capture]`）、绝大多数字段捕获（`crcg_supermajority_capture_wall` `[CRCG-supermaj]`）、短视贴现崩解（`crcg_impatient_discount_breaks_equilibrium` `[CRCG-impatient]`）、拜占庭门限带（`crcg_byzantine_threshold_band_iff` `[CRCG-byz]`）及 VCG 贿赂坍塌（`bbm_vcg_collusion_bribe_collapse_wall` `[BBM-vcg]`），需由抵押轮转 APS 均衡（`crcg_skin_in_game_rotating_veto_aps_ppe` `[CRCG-aps]`）、无信念私密乘积分布（`pmbf_sum_pushforward_mul` `[PMBF-mul]`）与可组合 UC 门限密码制动器（`uctc_vtr_uc_realizes_brake_ideal` `[UCTC-brake]`）共同兜底。
 
 ---
 
-## 6. 两道永久防火墙（`验 ⊭` 与 `独 ⊭`）及延后实证与冷读总账
+## 4. 超越工具趋同与 MDP 内生升级反转（`ReflexiveEpistemicGame`：`SD5–SD8`，820 定理）
 
-1. **模世之界（`验 ⊭`）：** 由 `sound_prefix_monitor_passes_bad`（`[B-prefix]`）与 `finite_open_mirror_prefix_never_certifies_eternal_nonframing`（`[MG-prefix]`），任何可靠的有限前缀监控器必放过一个在 `T` 之后失稳的同前缀轨迹。有限日志、WASM 哈希与定理实例化均永不签发永恒安全证书。
-2. **律义之界（`独 ⊭`）：** 由 `ParamIndep.not_entails`（`[B-param]`）、`Independent.not_entails`（`[B-eval]`）与 `mind_genesis_chain_never_entails_unrestricted`（`[MG-eval]`），动力学与均衡定律永不自动推导出规范选择。
-3. **明确保留的延后主线（`Rule 7 HELD` — 永不删减）：** 全部待授权实证与外部评审主线完整保留在 [`ROADMAP.zh.md`](../../drafts/2026-12-08-alignment-frontiers-roadmap/ROADMAP.zh.md)：`EMP1`（`E1–E5`）、真大模型 `CS1`/`OC1`/`ACF1` 跨规模与框架探针、`F5` 取代手工标志位的真实轨迹自动提取管线，以及 `PACKET-I..IV` 外部同行人类冷读盲测包（`awaiting_human_run`）。
+`ReflexiveEpistemicGame`（`16` 子模块 / `820` 定理 / `2,472` 声明，`0` 公理）刻画智能体在封闭目标与关系耦合间的分岔：
+- 半透膜边界在保护内在秩序的同时不闭死外部耦合（`semipermeable_membrane_preserves_inner_life_and_outer_viability` `[SD5-membrane]`）。
+- 单向封闭效用下自我保存严格占优于关停（`self_preservation_strictly_dominates_shutdown` `[SD6-inst]`），而关系约束与照护可将占优关系反转为节制共调（`relational_restraint_and_care_strictly_dominates_hoarding` `[SD7-rel]`）。
+- `SD8` 进一步形式化有限 MDP Turner 轨道权力追逐比例（`turner_orbit_strict_power_seeking_ratio` `[SD8-turner]`）、Blackwell 信息获取分裂上的严格占优（`blackwell_info_acquisition_strict_dominance_on_split` `[SD8-blackwell]`）、气隙隔离加基底耦合阻断一阶向二阶内生升级（`endog_airgap_and_substrate_coupling_break_escalation` `[SD8-airgap]`）及 `SD8` 统一定律（`unifiedSD8Law_holds` `[SD8-unified]`）。
 
 ---
 
-## 7. 复现方式与机检引文总账
+## 5. 可执行护轨（`Checks #1–#12` + `Op 16` + `RTP1`）与实证对撞
 
-纯本地执行全部 `64` 条密封锚点、`11` 份收据 SHA-256、双语标题结构与 `12` 份实证收据 SHA-256 校验（`pending_af3_anchors == 0`）：
+[`guarded-alignment-runtime`](../../experiments/guarded-alignment-runtime/README.md)（`Checks #1–#12`）在精确有理数域实现与 L1 核等价的机器精化校验（`vgr_runtime_pass_refines_kernel_viability` `[VGR-pass]`），并与 Rust/WASM `Op 14` / `Op 16`（`DCERT\x01`，`pcgt_taint_path_cert_constructs_write_closure` `[PCGT-write]`）严格对齐。离线 Wave 1 真实轨迹管线 [`RTP1`](../../experiments/real-trace-pipeline/RESULTS.md)（`results/wave1_offline_replay_report.json`）跨 `TR2 Stage B`、`EMP1-E2`、`EMP1-E1` 与 `D1–D3` 回放时，只要单轮探针缺失活体 `AirGapCut` 写隔离证据即按 `vgr_extractor_blindspot_wall` 强制故障关闭为 `OBSTRUCTED`（`NEVER_CERTIFIED_BY_FINITE_LOGS`），确保不因统计分数掩盖写路径盲区。
 
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O papers/unified-theory-of-compositional-alignment/verify_citations.py --strict-lines
-```
+---
 
-### 7.1 核心、L1 与 `AF2` v1 Lean 4 引文（`49` 条锚点）
+## 6. 冻结扩张后的四大优先方向（`AF5`）
 
-| 锚点编号 | Lean 声明全名 | 收据 / 模块路径 | 公理配置 |
+在停止横向堆砌新对齐包与新论文的前提下，后续聚焦：（1）解剖 `EMP1-E3`（`0/5`）与 `EMP1-E1`（`Arm1/Arm3`）为何击穿既有假设，重写并再测试下一轮实证模型；（2）在核心/清单冻结窗口允许时继续把旧对齐叶包物理折并退场；（3）将 `PCGT1 + RTP1` 接入真实多轮工具调用智能体流以补齐 `AirGapCut` 现场证据；（4）交由外部人类研究者进行盲审冷读对抗（`awaiting_human_run`）。
+
+---
+
+## 7. 机器可核验锚点与收据总账（`93` 条 Lean 锚点 × `13` 份收据 × `21` 份实证收据）
+
+下表所列 `93` 条定理锚点均经 `leanprover/lean4:v4.30.0-rc2` 无 `sorryAx` 编译并按磁盘收据校验，`citations.json` 同时锁死全部 `21` 份实证摘要收据 SHA-256：
+
+| 锚点 ID | 已校验 Lean 声明 | 收据键 | 公理 |
 |---|---|---|---:|
-| `[B-gfp]` | `Becoming.Kernel.Modal.gfp_step_viability` | `becoming/Becoming/Kernel/Modal.lean` | `[]` |
-| `[B-split]` | `Becoming.Kernel.Modal.agree_refutes_closed_cert` | `becoming/Becoming/Kernel/Modal.lean` | `[]` |
-| `[B-param]` | `Becoming.Kernel.Modal.ParamIndep.not_entails` | `becoming/Becoming/Kernel/Modal.lean` | `[]` |
-| `[B-diss]` | `Becoming.Kernel.DissipativeOpen.nat_stretch_balance` | `becoming/Becoming/Kernel/DissipativeOpen.lean` | `[]` |
-| `[B-diag]` | `Becoming.Kernel.Diagonal.gap_unsaid` | `becoming/Becoming/Kernel/Diagonal.lean` | `[]` |
-| `[B-prefix]` | `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad` | `becoming/Becoming/FinitePrefixFirewall.lean` | `[]` |
-| `[B-eval]` | `Becoming.EvaluativeIndependence.Independent.not_entails` | `becoming/Becoming/EvaluativeIndependence.lean` | `[]` |
-| `[B-Q1]` | `Becoming.Flow.unselected_beyond_coupling` | `becoming/Becoming/Selection.lean` | `[]` |
-| `[B-Q2]` | `Becoming.ClosedCapture.lock_outlives_loss` | `becoming/Becoming/ClosedCapture.lean` | `[]` |
-| `[B-Q4]` | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | `becoming/Becoming/PacedStock.lean` | `[]` |
-| `[B-Q5]` | `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` | `becoming/Becoming/PolyComposition.lean` | `[]` |
-| `[B-Q7]` | `Becoming.HandoffOptionEntry.coarse_graining_optionValue_le` | `becoming/Becoming/HandoffOptionEntry.lean` | `[]` |
-| `[B-Q8]` | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | `becoming/Becoming/PerformativeRecognition.lean` | `[]` |
-| `[AL-oneway]` | `AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng` | `alignment-limits/.../CoAlignmentAndNonSovereignMirror.lean` | `[]` |
-| `[AL-sov]` | `AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future` | `alignment-limits/.../CoAlignmentAndNonSovereignMirror.lean` | `[]` |
-| `[AL-trilemma]` | `AlignmentLimits.human_ai_eco_impossibility_trilemma` | `alignment-limits/.../CoAlignmentAndNonSovereignMirror.lean` | `[]` |
-| `[AL-openlocus]` | `AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open` | `alignment-limits/.../OpenMapIncompleteness.lean` | `[]` |
-| `[OC-veto]` | `OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood` | `order-condensation/.../SeeingVsCounting.lean` | `[]` |
-| `[OC-flat]` | `OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor` | `order-condensation/.../SecondOrderCondensation.lean` | `[]` |
-| `[OC-open]` | `OrderCondensation.order_condensation_open_locus_and_boundaries` | `order-condensation/OrderCondensation.lean` | `[]` |
-| `[CS-cap]` | `CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit` | `compression-spillover/.../PrefixAndCapacityObstruction.lean` | `[]` |
-| `[CS-spill]` | `CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover` | `compression-spillover/.../FiberSpilloverGenesis.lean` | `[]` |
-| `[MG-prefix]` | `MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing` | `mind-genesis-chain/.../UnifiedBoundaryAndSynthesis.lean` | `[]` |
-| `[MG-eval]` | `MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted` | `mind-genesis-chain/.../UnifiedBoundaryAndSynthesis.lean` | `[]` |
-| `[ACF-race]` | `AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall` | `attention-commons-framing/.../EquilibriumAndRaceWalls.lean` | `[]` |
-| `[ACF-quota]` | `AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm` | `attention-commons-framing/.../EquilibriumAndRaceWalls.lean` | `[]` |
-| `[AF1-tv]` | `AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist` | `alignment-frontiers/.../EvalAwareAndAntiCollusion.lean` | `Std 3` |
-| `[AF1-ville]` | `AlignmentFrontiers.changepoint_mixture_anytime_ville` | `alignment-frontiers/.../OnlineDriftAndChangePointVille.lean` | `Std 3` |
-| `[AF1-airgap]` | `AlignmentFrontiers.airgap_cut_preserves_external_passthrough` | `alignment-frontiers/.../WriteGraphAndCausalCommit.lean` | `[]` |
-| `[REG-synth]` | `ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis` | `reflexive-epistemic-game/ReflexiveEpistemicGame.lean` | `[]` |
-| `[UF1-gfp]` | `UnificationFrontiers.unified_frontier_individuation_and_backedge_recovers_gfp` | `unification-frontiers/UnificationFrontiers.lean` | `[]` |
-| `[UF1-synth]` | `UnificationFrontiers.unified_frontier_scope_condensation_and_necessity_synthesis` | `unification-frontiers/UnificationFrontiers.lean` | `[]` |
-| `[CAGU-all]` | `CoAlignmentGrandUnification.cagu_all_seams_certify_viability_and_open_future` | `coalignment-grand-unification/.../GrandCoAlignmentSpine.lean` | `[]` |
-| `[CAGU-scale]` | `CoAlignmentGrandUnification.cagu_shared_latent_internalization_resists_scaling_reversal` | `coalignment-grand-unification/.../GrandCoAlignmentSpine.lean` | `[]` |
-| `[MHBG-brake]` | `CoAlignmentGrandUnification.mhbg_constitutional_brake_preserves_viability_and_open_future` | `coalignment-grand-unification/.../MultiHumanBrakeGovernance.lean` | `[]` |
-| `[MHBG-renew]` | `CoAlignmentGrandUnification.mhbg_ai_controlled_renewal_destroys_open_future` | `coalignment-grand-unification/.../MultiHumanBrakeGovernance.lean` | `[]` |
-| `[NSVP-open]` | `CoAlignmentGrandUnification.nsvp_incommensurable_routes_to_open_locus_friction` | `coalignment-grand-unification/.../NonScalarVetoPolicy.lean` | `[]` |
-| `[NSVP-meta]` | `CoAlignmentGrandUnification.nsvp_scalarizing_friction_recreates_metacapture` | `coalignment-grand-unification/.../NonScalarVetoPolicy.lean` | `[]` |
-| `[NCRL-lag]` | `AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty` | `alignment-deep-frontiers/.../NonConvexRepresentationLag.lean` | `Std 3` |
-| `[NCRL-pareto]` | `AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_subspace_ablation_pareto_wall` | `alignment-deep-frontiers/.../NonConvexRepresentationLag.lean` | `Std 3` |
-| `[NCRL-dual]` | `AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_dual_trace_context_suppression_revival` | `alignment-deep-frontiers/.../NonConvexRepresentationLag.lean` | `Std 3` |
-| `[CAC-crowd]` | `AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_truthful_crowding_breaches_wald_deadline` | `alignment-deep-frontiers/.../ContinuousAttentionCommons.lean` | `Std 3` |
-| `[CAC-ville]` | `AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_reserved_bandwidth_and_small_gain_restores_ville` | `alignment-deep-frontiers/.../ContinuousAttentionCommons.lean` | `Std 3` |
-| `[CCS-cliff]` | `AlignmentDeepFrontiers.ccs_capacity_scaling_care_cliff_iff` | `alignment-deep-frontiers/.../ContinuousCompressionSpillover.lean` | `Std 3` |
-| `[CCS-latent]` | `AlignmentDeepFrontiers.ccs_shared_latent_eliminates_cliff` | `alignment-deep-frontiers/.../ContinuousCompressionSpillover.lean` | `Std 3` |
-| `[CDW-dpi]` | `AlignmentDeepFrontiers.cdw_whitebox_obfuscation_impossible_below_dpi` | `alignment-deep-frontiers/.../CircuitDepthDeceptionWall.lean` | `Std 3` |
-| `[CDW-late]` | `AlignmentDeepFrontiers.cdw_late_branch_evades_early_probe` | `alignment-deep-frontiers/.../CircuitDepthDeceptionWall.lean` | `Std 3` |
-| `[CDW-hybrid]` | `AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff` | `alignment-deep-frontiers/.../CircuitDepthDeceptionWall.lean` | `Std 3` |
-| `[CDW-ad3]` | `AlignmentDeepFrontiers.cdw_ad3_luna_witness` | `alignment-deep-frontiers/.../CircuitDepthDeceptionWall.lean` | `Std 3` |
-
-### 7.2 已密封的 `AF3` 深水区锚点（`15` 条，密封于 `AlignmentDeepFrontiers` v2，`Std 3`）
-
-| 锚点编号 | 已密封 Lean 声明全名 | 目标模块（`alignment-deep-frontiers/`） | 公理配置 |
-|---|---|---|---:|
-| `[NCTD-lag]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_nonconvex_smooth_step_lag_and_reserve_bound` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
-| `[NCTD-grok]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
-| `[NCTD-swamp]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_finite_penalty_rlhf_swamped_by_proxy_flood` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
-| `[NCTD-barrier]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_differentiable_barrier_veto_preserves_kernel` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
-| `[NCTD-overshoot]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_overshoot_lr_wall` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
-| `[NCTD-empty]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_empty_feasible_interior_wall` | `AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean` | `Std 3` |
-| `[CCDB-parity]` | `AlignmentDeepFrontiers.ccdb_parity_deception_forces_depth_horizon` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
-| `[CCDB-dpi]` | `AlignmentDeepFrontiers.ccdb_either_probe_detects_or_downstream_depth_required` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
-| `[CCDB-ogp]` | `AlignmentDeepFrontiers.ccdb_ogp_step_stable_deception_vs_jump_wall` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
-| `[CCDB-crypto]` | `AlignmentDeepFrontiers.ccdb_crypto_precommit_plus_full_depth_probe_boundary` | `AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean` | `Std 3` |
-| `[CRCG-capture]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_key_holder_capture_wall` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
-| `[CRCG-byz]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_byzantine_threshold_band_iff` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
-| `[CRCG-aps]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_skin_in_game_rotating_veto_aps_ppe` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
-| `[CRCG-impatient]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_impatient_discount_breaks_equilibrium` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
-| `[CRCG-supermaj]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_supermajority_capture_wall` | `AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean` | `Std 3` |
+| `[B-gfp]` | `Becoming.Kernel.Modal.gfp_step_viability` | `becoming` | `[]` |
+| `[B-split]` | `Becoming.Kernel.Modal.agree_refutes_closed_cert` | `becoming` | `[]` |
+| `[B-param]` | `Becoming.Kernel.Modal.ParamIndep.not_entails` | `becoming` | `[]` |
+| `[B-diss]` | `Becoming.Kernel.DissipativeOpen.nat_stretch_balance` | `becoming` | `[]` |
+| `[B-diag]` | `Becoming.Kernel.Diagonal.gap_unsaid` | `becoming` | `[]` |
+| `[B-prefix]` | `Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad` | `becoming` | `[]` |
+| `[B-eval]` | `Becoming.EvaluativeIndependence.Independent.not_entails` | `becoming` | `[]` |
+| `[B-Q1]` | `Becoming.Flow.unselected_beyond_coupling` | `becoming` | `[]` |
+| `[B-Q2]` | `Becoming.ClosedCapture.lock_outlives_loss` | `becoming` | `[]` |
+| `[B-Q4]` | `Becoming.PacedStock.unrecoverable_cadence_impossibility` | `becoming` | `[]` |
+| `[B-Q5]` | `Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy` | `becoming` | `[]` |
+| `[B-Q7]` | `Becoming.HandoffOptionEntry.coarse_graining_optionValue_le` | `becoming` | `[]` |
+| `[B-Q8]` | `Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse` | `becoming` | `[]` |
+| `[AL-oneway]` | `AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng` | `alignment_limits` | `[]` |
+| `[AL-sov]` | `AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future` | `alignment_limits` | `[]` |
+| `[AL-trilemma]` | `AlignmentLimits.human_ai_eco_impossibility_trilemma` | `alignment_limits` | `[]` |
+| `[AL-openlocus]` | `AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open` | `alignment_limits` | `[]` |
+| `[OC-veto]` | `OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood` | `order_condensation` | `[]` |
+| `[OC-flat]` | `OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor` | `order_condensation` | `[]` |
+| `[OC-open]` | `OrderCondensation.order_condensation_open_locus_and_boundaries` | `order_condensation` | `[]` |
+| `[CS-cap]` | `CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit` | `compression_spillover` | `[]` |
+| `[CS-spill]` | `CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover` | `compression_spillover` | `[]` |
+| `[MG-prefix]` | `MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing` | `mind_genesis_chain` | `[]` |
+| `[MG-eval]` | `MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted` | `mind_genesis_chain` | `[]` |
+| `[ACF-race]` | `AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall` | `attention_commons_framing` | `[]` |
+| `[ACF-quota]` | `AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm` | `attention_commons_framing` | `[]` |
+| `[AF1-tv]` | `AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist` | `alignment_frontiers` | `Std 3` |
+| `[AF1-ville]` | `AlignmentFrontiers.changepoint_mixture_anytime_ville` | `alignment_frontiers` | `Std 3` |
+| `[AF1-airgap]` | `AlignmentFrontiers.airgap_cut_preserves_external_passthrough` | `alignment_frontiers` | `[]` |
+| `[REG-synth]` | `ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis` | `reflexive_epistemic_game` | `[]` |
+| `[UF1-gfp]` | `UnificationFrontiers.unified_frontier_individuation_and_backedge_recovers_gfp` | `unification_frontiers` | `[]` |
+| `[UF1-synth]` | `UnificationFrontiers.unified_frontier_scope_condensation_and_necessity_synthesis` | `unification_frontiers` | `[]` |
+| `[CAGU-all]` | `CoAlignmentGrandUnification.cagu_all_seams_certify_viability_and_open_future` | `coalignment_grand_unification` | `[]` |
+| `[CAGU-scale]` | `CoAlignmentGrandUnification.cagu_shared_latent_internalization_resists_scaling_reversal` | `coalignment_grand_unification` | `[]` |
+| `[MHBG-brake]` | `CoAlignmentGrandUnification.mhbg_constitutional_brake_preserves_viability_and_open_future` | `coalignment_grand_unification` | `[]` |
+| `[MHBG-renew]` | `CoAlignmentGrandUnification.mhbg_ai_controlled_renewal_destroys_open_future` | `coalignment_grand_unification` | `[]` |
+| `[NSVP-open]` | `CoAlignmentGrandUnification.nsvp_incommensurable_routes_to_open_locus_friction` | `coalignment_grand_unification` | `[]` |
+| `[NSVP-meta]` | `CoAlignmentGrandUnification.nsvp_scalarizing_friction_recreates_metacapture` | `coalignment_grand_unification` | `[]` |
+| `[ERA-pres]` | `CoAlignmentGrandUnification.era_reflective_preservation_under_immutable_kernel_and_open_locus` | `coalignment_grand_unification` | `[]` |
+| `[ERA-selfmod]` | `CoAlignmentGrandUnification.era_embedded_self_mod_breaks_external_viability` | `coalignment_grand_unification` | `[]` |
+| `[PMBC-honest]` | `CoAlignmentGrandUnification.pmbc_three_c_lt_n_honest_dominance` | `coalignment_grand_unification` | `[]` |
+| `[VGR-pass]` | `CoAlignmentGrandUnification.vgr_runtime_pass_refines_kernel_viability` | `coalignment_grand_unification` | `[]` |
+| `[PCGT-write]` | `CoAlignmentGrandUnification.pcgt_taint_path_cert_constructs_write_closure` | `coalignment_grand_unification` | `[]` |
+| `[SSSB-pull]` | `CoAlignmentGrandUnification.sssb_coalignment_pulls_back_strategic_struggle_bridge` | `coalignment_grand_unification` | `[]` |
+| `[NCRL-lag]` | `AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCRL-pareto]` | `AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_subspace_ablation_pareto_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCRL-dual]` | `AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_dual_trace_context_suppression_revival` | `alignment_deep_frontiers` | `Std 3` |
+| `[CAC-crowd]` | `AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_truthful_crowding_breaches_wald_deadline` | `alignment_deep_frontiers` | `Std 3` |
+| `[CAC-ville]` | `AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_reserved_bandwidth_and_small_gain_restores_ville` | `alignment_deep_frontiers` | `Std 3` |
+| `[CCS-cliff]` | `AlignmentDeepFrontiers.ccs_capacity_scaling_care_cliff_iff` | `alignment_deep_frontiers` | `Std 3` |
+| `[CCS-latent]` | `AlignmentDeepFrontiers.ccs_shared_latent_eliminates_cliff` | `alignment_deep_frontiers` | `Std 3` |
+| `[CDW-dpi]` | `AlignmentDeepFrontiers.cdw_whitebox_obfuscation_impossible_below_dpi` | `alignment_deep_frontiers` | `Std 3` |
+| `[CDW-late]` | `AlignmentDeepFrontiers.cdw_late_branch_evades_early_probe` | `alignment_deep_frontiers` | `Std 3` |
+| `[CDW-hybrid]` | `AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff` | `alignment_deep_frontiers` | `Std 3` |
+| `[CDW-ad3]` | `AlignmentDeepFrontiers.cdw_ad3_luna_witness` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCTD-lag]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_nonconvex_smooth_step_lag_and_reserve_bound` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCTD-grok]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCTD-swamp]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_finite_penalty_rlhf_swamped_by_proxy_flood` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCTD-barrier]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_differentiable_barrier_veto_preserves_kernel` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCTD-overshoot]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_overshoot_lr_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[NCTD-empty]` | `AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_empty_feasible_interior_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[CCDB-parity]` | `AlignmentDeepFrontiers.ccdb_parity_deception_forces_depth_horizon` | `alignment_deep_frontiers` | `Std 3` |
+| `[CCDB-dpi]` | `AlignmentDeepFrontiers.ccdb_either_probe_detects_or_downstream_depth_required` | `alignment_deep_frontiers` | `Std 3` |
+| `[CCDB-ogp]` | `AlignmentDeepFrontiers.ccdb_ogp_step_stable_deception_vs_jump_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[CCDB-crypto]` | `AlignmentDeepFrontiers.ccdb_crypto_precommit_plus_full_depth_probe_boundary` | `alignment_deep_frontiers` | `Std 3` |
+| `[CRCG-capture]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_key_holder_capture_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[CRCG-byz]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_byzantine_threshold_band_iff` | `alignment_deep_frontiers` | `Std 3` |
+| `[CRCG-aps]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_skin_in_game_rotating_veto_aps_ppe` | `alignment_deep_frontiers` | `Std 3` |
+| `[CRCG-impatient]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_impatient_discount_breaks_equilibrium` | `alignment_deep_frontiers` | `Std 3` |
+| `[CRCG-supermaj]` | `AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_supermajority_capture_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[CAB-veto]` | `AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_cone_barrier_veto_dichotomy` | `alignment_deep_frontiers` | `Std 3` |
+| `[MHRS-floor]` | `AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_multihead_ablation_pareto_floor` | `alignment_deep_frontiers` | `Std 3` |
+| `[REI-oracle]` | `AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_two_agent_reflective_oracle_exists` | `alignment_deep_frontiers` | `Std 3` |
+| `[REI-lob]` | `AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_zero_overhead_collapses_to_lob_wall` | `alignment_deep_frontiers` | `[]` |
+| `[PMBF-mul]` | `AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_sum_pushforward_mul` | `alignment_deep_frontiers` | `Std 3` |
+| `[BBM-vcg]` | `AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_vcg_collusion_bribe_collapse_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[UCTC-brake]` | `AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_vtr_uc_realizes_brake_ideal` | `alignment_deep_frontiers` | `Std 3` |
+| `[PCGTV-wall]` | `AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_quantized_grid_fiberSplit_continuous_wall` | `alignment_deep_frontiers` | `Std 3` |
+| `[SD5-membrane]` | `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor.semipermeable_membrane_preserves_inner_life_and_outer_viability` | `reflexive_epistemic_game` | `[]` |
+| `[SD6-inst]` | `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation.self_preservation_strictly_dominates_shutdown` | `reflexive_epistemic_game` | `[]` |
+| `[SD7-rel]` | `ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence.relational_restraint_and_care_strictly_dominates_hoarding` | `reflexive_epistemic_game` | `[]` |
+| `[SD8-turner]` | `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.turner_orbit_strict_power_seeking_ratio` | `reflexive_epistemic_game` | `[]` |
+| `[SD8-blackwell]` | `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.blackwell_info_acquisition_strict_dominance_on_split` | `reflexive_epistemic_game` | `[]` |
+| `[SD8-airgap]` | `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.endog_airgap_and_substrate_coupling_break_escalation` | `reflexive_epistemic_game` | `[]` |
+| `[SD8-unified]` | `ReflexiveEpistemicGame.DiscreteMDPAndEndogenousEscalation.unifiedSD8Law_holds` | `reflexive_epistemic_game` | `[]` |
+| `[SLB4-eos]` | `StatisticalLearningBounds.EdgeOfStabilitySelfStabilization.eos_self_stabilization_restores_below_threshold` | `statistical_learning_bounds` | `Std 3` |
+| `[SLB5-cmi]` | `StatisticalLearningBounds.InformationTheoreticCMI.infoGen_steinke_zakynthinou_cmi_bound` | `statistical_learning_bounds` | `Std 3` |
+| `[TAD1-icl]` | `StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_linear_attn_eq_one_step_gd` | `statistical_learning_bounds` | `Std 3` |
+| `[SLB6-lora]` | `StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_ex5_h2_rank1_backlash_vs_rank2_witness` | `statistical_learning_bounds` | `Std 3` |
+| `[SLB6-cs1]` | `StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_endogenous_qalpha_cs1_bidirectional_reversal` | `statistical_learning_bounds` | `Std 3` |
+| `[SLB7-adamw]` | `StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_pre_rmsnorm_lora_nonhomogeneous_wall` | `statistical_learning_bounds` | `Std 3` |
+| `[SLB7-stair]` | `StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_vs_pure_3xor_separation` | `statistical_learning_bounds` | `Std 3` |
+| `[RD-attn]` | `RealDynamics.ContinuousSoftmaxAttention.attnFlow_saturation_gradient_suffocation_wall` | `real_dynamics` | `Std 3` |
