@@ -51,13 +51,23 @@ SCOPE = (
     'crossed-branch anti-scalarity, commutator witness [U_B, U_A], and corridor decoherence; '
     '(7) LowDimNonPerturbativeCalibration (Mathlib Std 3): 2+1D CS conical/BTZ hyperbolic SL(2,R) '
     'holonomies & entropy, 1+1D JT ramp-plateau SFF, and 4D graviton ParamIndep lock; '
-    '(8) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw, StrongWall2RelationalDynamicsLaw, '
-    'and ParamIndep locks for Wall 1, Strong Wall 2, Boundary 1 (FinitePrefixFirewall), and '
-    'Boundary 2 (MetaethicalFirewallWitness). '
+    '(8) BMSEdgeModesAndShear (0-axiom Init-only semidirect BMS core + Mathlib Std 3): general '
+    'semidirect BMSCornerGroup H V, non-Abelian 3-observer Cech holonomy, balanced zero-flux '
+    'supertranslation obstruction & Abelianization FiberSplit, concrete 0-axiom sign-flip witness, '
+    'radiative spin-2 shear flux & Bondi mass-loss DiscreteDissipative balance, and 4D '
+    'non-perturbative QG ParamIndep lock; '
+    '(9) SelfConsistentCausalSuperposition (Mathlib Std 3): formal P_DYN_5 resolution (fixed-width '
+    'dispersion floor vs coherent-state O(sqrt(hbar*G)) caustic recovery with O(1) bounce '
+    'fluctuation), dynamically coupled C^2 x H unitary evolution exp(-i t H_tot(omega, g)), '
+    'g = 0 factorization, g != 0 indefinite-order iff + Pauli witness + corridor dephasing, and '
+    '4D QG path-integral ParamIndep lock; '
+    '(10) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw, StrongWall2RelationalDynamicsLaw, '
+    'StrongWall2Wave3Law, and ParamIndep locks for Wall 1, Strong Wall 2, Boundary 1 '
+    '(FinitePrefixFirewall), and Boundary 2 (MetaethicalFirewallWitness). '
     'Explicit limitations and non-overclaim boundaries (Not proved): existence of a = 0 4D continuum '
     'interacting QFT (Wall 1), general strong non-perturbative 4D quantum gravity, 4D black-hole '
-    'evaporation unitarity, and 4D propagating graviton renormalization (Strong Wall 2), '
-    'finite-window certification of global zero holonomy, and evaluative orientation.'
+    'evaporation unitarity, 4D propagating graviton renormalization, and 4D QG path integral '
+    '(Strong Wall 2), finite-window certification of global zero holonomy, and evaluative orientation.'
 )
 
 EXPECTED: dict[str, list[str]] = {
@@ -141,6 +151,30 @@ EXPECTED: dict[str, list[str]] = {
         sw2_lowDimCalibrationLaw_holds
         sw2_lowDimCalibrationLaw_inhabited
         sw2_lowdim_calibration_cannot_entail_4d_graviton_dynamics'''.split(),
+    PACKAGE + '.BMSEdgeModesAndShear': '''sw3_bms_mul_assoc
+        sw3_bms_one_mul
+        sw3_bms_inv
+        sw3_bms_triangle_holonomy
+        sw3_bms_balanced_supertranslation_nonzero_holonomy
+        sw3_bms_abelianization_fiber_split
+        sw3_bms_sign_flip_concrete_witness
+        sw3_shearNewsFluxSq_nonneg
+        sw3_bondi_mass_monotone_under_shear_news
+        sw3_zero_news_recovers_stationary_bondi_mass
+        sw3_nonzero_shear_strict_mass_loss
+        sw3_bmsEdgeModesAndShearLaw_holds
+        sw3_bmsEdgeModesAndShearLaw_inhabited
+        sw3_bms_corner_cannot_entail_4d_nonperturbative_qg'''.split(),
+    PACKAGE + '.SelfConsistentCausalSuperposition': '''sw3_fixed_width_prevents_zero_caustic_limit
+        sw3_coherent_bounce_recovers_classical_caustic
+        sw3_self_consistent_evolution_isUnitary
+        sw3_zero_coupling_preserves_definite_order
+        sw3_grav_coupling_generates_indefinite_order_iff
+        sw3_corridor_dephasing_restores_definite_order
+        sw3_pauli_coupled_switch_witness
+        sw3_selfConsistentCausalLaw_holds
+        sw3_selfConsistentCausalLaw_inhabited
+        sw3_self_consistent_switch_cannot_entail_4d_qg_path_integral'''.split(),
     PACKAGE: '''multiObserverQRFGluingLaw_holds
         multiObserverQRFGluingLaw_inhabited
         multi_observer_qrf_cannot_entail_4d_continuum_qft
@@ -154,7 +188,14 @@ EXPECTED: dict[str, list[str]] = {
         sw2_cannot_entail_nonperturbative_strong_qg
         sw2_finite_window_cannot_certify_global_dynamics
         sw2_evaluative_non_entails
-        sw2_cannot_entail_target'''.split(),
+        sw2_cannot_entail_target
+        strongWall2Wave3Law_holds
+        strongWall2Wave3Law_inhabited
+        sw3_wave3_cannot_entail_4d_continuum_qft
+        sw3_wave3_cannot_entail_nonperturbative_strong_qg
+        sw3_wave3_finite_window_cannot_certify_global_dynamics
+        sw3_wave3_evaluative_non_entails
+        sw3_wave3_cannot_entail_target'''.split(),
 }
 
 ZERO_AXIOM_EXPECTED: frozenset[str] = frozenset({
@@ -170,6 +211,13 @@ ZERO_AXIOM_EXPECTED: frozenset[str] = frozenset({
         'nonabelian_commutator_abelianization_fiber_split',
         'd3_abelianization_blind_to_commutator_holonomy',
         'nonAbelianCoreBundle_holds',
+        'sw3_bms_mul_assoc',
+        'sw3_bms_one_mul',
+        'sw3_bms_inv',
+        'sw3_bms_triangle_holonomy',
+        'sw3_bms_balanced_supertranslation_nonzero_holonomy',
+        'sw3_bms_abelianization_fiber_split',
+        'sw3_bms_sign_flip_concrete_witness',
     )
 })
 CLASSICAL_ALLOWED: frozenset[str] = frozenset({'Classical.choice', 'Quot.sound', 'propext'})
@@ -200,7 +248,11 @@ SEMANTIC_WALL_TAMPERS = frozenset('''curved_holonomy_gluing_wall
     evaluative_independence_wall
     sw2_strong_wall2_non_entailment_wall
     sw2_quantum_switch_scalar_order_wall
-    sw2_uv_caustic_wall'''.split())
+    sw2_uv_caustic_wall
+    sw3_bms_balanced_supertranslation_wall
+    sw3_fixed_width_caustic_wall
+    sw3_self_consistent_switch_scalar_order_wall
+    sw3_strong_wall2_non_entailment_wall'''.split())
 
 MANDATORY_TAMPERS = STATIC_TAMPERS | PHASE2_EXTRA_TAMPERS | SEMANTIC_WALL_TAMPERS
 

@@ -556,6 +556,171 @@ example : Sw2FourDGravitonSpec →
     ¬ ∀ cfg s, Sw2LowDimLawWith4DGraviton cfg s → Sw2FourDGravitonCertified s :=
   @MultiObserverQRFGluing.sw2_lowdim_calibration_cannot_entail_4d_graviton_dynamics
 
+/-! MultiObserverQRFGluing.BMSEdgeModesAndShear -/
+
+example : ∀ {H V : Type} (B : BMSCornerGroup H V) (x y z : BMSCornerElem H V),
+    B.mul (B.mul x y) z = B.mul x (B.mul y z) :=
+  @MultiObserverQRFGluing.sw3_bms_mul_assoc
+
+example : ∀ {H V : Type} (B : BMSCornerGroup H V) (x : BMSCornerElem H V),
+    B.mul B.one x = x :=
+  @MultiObserverQRFGluing.sw3_bms_one_mul
+
+example : ∀ {H V : Type} (B : BMSCornerGroup H V) (x : BMSCornerElem H V),
+    B.mul (B.inv x) x = B.one ∧ B.mul x (B.inv x) = B.one :=
+  @MultiObserverQRFGluing.sw3_bms_inv
+
+example : ∀ {H V : Type} (B : BMSCornerGroup H V)
+    (s : NonAbelianTriPatch (BMSCornerElem H V)),
+    nonAbelianTriHolonomy B.toNonAbelianQRFGroup s =
+      ⟨B.L.mul s.gCA.rot (B.L.mul s.gBC.rot s.gAB.rot),
+       B.T.add s.gCA.trans
+         (B.T.add (B.act s.gCA.rot s.gBC.trans)
+           (B.act (B.L.mul s.gCA.rot s.gBC.rot) s.gAB.trans))⟩ :=
+  @MultiObserverQRFGluing.sw3_bms_triangle_holonomy
+
+example : ∀ {H V : Type} (B : BMSCornerGroup H V) (h : H) (α : V),
+    B.act h α ≠ α → BMSBalancedObstructionSummary B h α :=
+  @MultiObserverQRFGluing.sw3_bms_balanced_supertranslation_nonzero_holonomy
+
+example : ∀ {H V A : Type} (B : BMSCornerGroup H V)
+    {F : QRFGroup A} (hom : NonAbelianQRFHom B.toNonAbelianQRFGroup F.toNonAbelian)
+    (h : H) (α : V), B.act h α ≠ α → BMSAbelianizationBlindnessSummary B hom h α :=
+  @MultiObserverQRFGluing.sw3_bms_abelianization_fiber_split
+
+example :
+    BMSBalancedObstructionSummary bmsSignFlipGroup true (1 : Int) ∧
+    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true (1 : Int) :=
+  @MultiObserverQRFGluing.sw3_bms_sign_flip_concrete_witness
+
+example : ∀ {ι : Type} [Fintype ι] (N : ι → ℝ), 0 ≤ sw3ShearNewsFluxSq N :=
+  @MultiObserverQRFGluing.sw3_shearNewsFluxSq_nonneg
+
+example : ∀ {ι : Type} [Fintype ι] (G : ℝ) (hG : 0 < G),
+    SW3BondiMonotoneSummary (ι := ι) G hG :=
+  @MultiObserverQRFGluing.sw3_bondi_mass_monotone_under_shear_news
+
+example : ∀ {ι : Type} [Fintype ι] (G : ℝ) (u : SW3RadiativeNewsInput ι),
+    (∀ i : ι, u.news i = 0) →
+    sw3ShearNewsFluxSq u.news = 0 ∧
+    sw3BondiFluxRate G u = 0 ∧
+    (∀ s s' : SW3BondiMassState, sw3BondiMassLossStep G s u s' → s'.mass = s.mass) :=
+  @MultiObserverQRFGluing.sw3_zero_news_recovers_stationary_bondi_mass
+
+example : ∀ {ι : Type} [Fintype ι] (G : ℝ), 0 < G →
+    ∀ (u : SW3RadiativeNewsInput ι), 0 < u.du → (∃ i : ι, u.news i ≠ 0) →
+    0 < sw3ShearNewsFluxSq u.news ∧
+    0 < sw3BondiFluxRate G u ∧
+    (∀ s s' : SW3BondiMassState, sw3BondiMassLossStep G s u s' → s'.mass < s.mass) ∧
+    (∃ s s' : SW3BondiMassState, sw3BondiMassLossStep G s u s' ∧ s'.mass < s.mass) :=
+  @MultiObserverQRFGluing.sw3_nonzero_shear_strict_mass_loss
+
+example : ∀ (cfg : SW3BMSEdgeShearConfig), SW3BMSEdgeModesAndShearLaw cfg :=
+  @MultiObserverQRFGluing.sw3_bmsEdgeModesAndShearLaw_holds
+
+example : SW3BMSEdgeModesAndShearLaw sw3CanonicalBMSEdgeShearConfig :=
+  @MultiObserverQRFGluing.sw3_bmsEdgeModesAndShearLaw_inhabited
+
+example : SW3FourDNonperturbativeQGSpec →
+    ParamIndep SW3BMSLawWith4DQG ∧
+    ¬ ∀ cfg s, SW3BMSLawWith4DQG cfg s → SW3FourDNonperturbativeQGCertified s :=
+  @MultiObserverQRFGluing.sw3_bms_corner_cannot_entail_4d_nonperturbative_qg
+
+/-! MultiObserverQRFGluing.SelfConsistentCausalSuperposition -/
+
+example : ∀ (hbar sigma0 c1 : ℝ), 0 < hbar → 0 < sigma0 → 0 < c1 →
+    SW3FixedWidthObstructionSummary hbar sigma0 c1 :=
+  @MultiObserverQRFGluing.sw3_fixed_width_prevents_zero_caustic_limit
+
+example : ∀ (hbar c c1 : ℝ), 0 < hbar → 0 < c → 0 < c1 →
+    SW3CoherentBounceRecoverySummary hbar c c1 :=
+  @MultiObserverQRFGluing.sw3_coherent_bounce_recovers_classical_caustic
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {A B : Matrix H H ℂ},
+    IsHermitian A → IsHermitian B → ∀ (ω g t : ℝ),
+    IsUnitary (sw3SelfConsistentEvolution A B ω g t) ∧
+    (∀ ψ : Fin 2 × H → ℂ,
+      star (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ) ⬝ᵥ
+          (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ) = star ψ ⬝ᵥ ψ) :=
+  @MultiObserverQRFGluing.sw3_self_consistent_evolution_isUnitary
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] (A B : Matrix H H ℂ) (ω t : ℝ),
+    sw3BranchHamPlus A B ω 0 = (ω : ℂ) • A ∧
+    sw3BranchHamMinus A B ω 0 = (ω : ℂ) • A ∧
+    sw3BranchEvoPlus A B ω 0 t = sw3BranchEvoMinus A B ω 0 t ∧
+    sw3SelfConsistentEvolution A B ω 0 t =
+      (1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ sw3BranchEvoPlus A B ω 0 t ∧
+    (∀ v : H → ℂ,
+      sw2MinusPostselect (sw3SelfConsistentEvolution A B ω 0 t *ᵥ sw2PlusPrep v) = 0) ∧
+    (∃ (P : TotalPreorder CausalOrderBranch),
+      SafeOrder (sw3DynamicalOrderLive (sw3BranchEvoPlus A B ω 0 t)
+        (sw3BranchEvoMinus A B ω 0 t)) P.le) :=
+  @MultiObserverQRFGluing.sw3_zero_coupling_preserves_definite_order
+
+example : ∀ {A B : Matrix (Fin 2) (Fin 2) ℂ},
+    A * A = 1 → B * B = 1 → A * B + B * A = 0 → ∀ {ω g t : ℝ}, ω ≠ 0 →
+    Real.sin (t * Real.sqrt (ω ^ 2 + g ^ 2)) ≠ 0 →
+    SW3CoupledIndefiniteOrderIffSummary A B ω g t :=
+  @MultiObserverQRFGluing.sw3_grav_coupling_generates_indefinite_order_iff
+
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {A B : Matrix H H ℂ}
+    (hA : IsHermitian A) (hB : IsHermitian B) (ω g t : ℝ)
+    (ρ_ctrl : DensityState (Fin 2)) (ρ_sys : DensityState H),
+    let U0 := sw3BranchEvoPlus A B ω g t
+    let U1 := sw3BranchEvoMinus A B ω g t
+    let hU0 : IsUnitary U0 := sw3_exp_hermitian_isUnitary (sw3_branchHamPlus_isHermitian hA hB ω g) t
+    let hU1 : IsUnitary U1 := sw3_exp_hermitian_isUnitary (sw3_branchHamMinus_isHermitian hA hB ω g) t
+    let swOut := (sw3SelfConsistentChannel hA hB ω g t).applyDensity (ρ_ctrl.kronecker ρ_sys)
+    let dephOut := (sw2ControlDephaseChannel H).applyDensity swOut
+    let branch0 : DensityState H :=
+      ⟨U0 * ρ_sys.mat * U0ᴴ, ρ_sys.psd.conj_right U0,
+        by
+          calc (U0 * ρ_sys.mat * U0ᴴ).trace
+              = (U0 * (ρ_sys.mat * U0ᴴ)).trace := by rw [Matrix.mul_assoc]
+            _ = ((ρ_sys.mat * U0ᴴ) * U0).trace := Matrix.trace_mul_comm _ _
+            _ = (ρ_sys.mat * (U0ᴴ * U0)).trace := by rw [Matrix.mul_assoc]
+            _ = ρ_sys.mat.trace := by rw [hU0.1, Matrix.mul_one]
+            _ = 1 := ρ_sys.trace_one⟩
+    let branch1 : DensityState H :=
+      ⟨U1 * ρ_sys.mat * U1ᴴ, ρ_sys.psd.conj_right U1,
+        by
+          calc (U1 * ρ_sys.mat * U1ᴴ).trace
+              = (U1 * (ρ_sys.mat * U1ᴴ)).trace := by rw [Matrix.mul_assoc]
+            _ = ((ρ_sys.mat * U1ᴴ) * U1).trace := Matrix.trace_mul_comm _ _
+            _ = (ρ_sys.mat * (U1ᴴ * U1)).trace := by rw [Matrix.mul_assoc]
+            _ = ρ_sys.mat.trace := by rw [hU1.1, Matrix.mul_one]
+            _ = 1 := ρ_sys.trace_one⟩
+    let w : Fin 2 → ℝ := fun i => if i = 0 then (ρ_ctrl.mat 0 0).re else (ρ_ctrl.mat 1 1).re
+    (∃ hwNonneg : ∀ i, 0 ≤ w i, ∃ hwSum : ∑ i, w i = 1,
+      dephOut = DensityState.mix w hwNonneg hwSum
+        (fun i => if i = 0 then ket0State.kronecker branch0 else ket1State.kronecker branch1)) ∧
+    ((pauliX ⊗ₖ (1 : Matrix H H ℂ)) * dephOut.mat).trace = 0 ∧
+    ((projXMinus ⊗ₖ (1 : Matrix H H ℂ)) * dephOut.mat).trace.re = (1 / 2 : ℝ) :=
+  @MultiObserverQRFGluing.sw3_corridor_dephasing_restores_definite_order
+
+example :
+    let ω : ℝ := 1
+    let g : ℝ := 2
+    let t : ℝ := Real.pi / (2 * Real.sqrt 5)
+    let w := sw2MinusPostselect (sw3SelfConsistentEvolution pauliX pauliZ ω g t *ᵥ sw2PlusPrep ket0)
+    IsUnitary (sw3SelfConsistentEvolution pauliX pauliZ ω g t) ∧
+    (star w ⬝ᵥ w).re = (4 / 5 : ℝ) ∧
+    (1 / 2 : ℝ) < (star w ⬝ᵥ w).re ∧
+    ¬ NestedProfiles (sw3DynamicalOrderLive (sw3BranchEvoPlus pauliX pauliZ ω g t)
+      (sw3BranchEvoMinus pauliX pauliZ ω g t)) :=
+  @MultiObserverQRFGluing.sw3_pauli_coupled_switch_witness
+
+example : ∀ (cfg : SW3SelfConsistentCausalConfig), SW3SelfConsistentCausalLaw cfg :=
+  @MultiObserverQRFGluing.sw3_selfConsistentCausalLaw_holds
+
+example : SW3SelfConsistentCausalLaw sw3CanonicalCausalBounceConfig :=
+  @MultiObserverQRFGluing.sw3_selfConsistentCausalLaw_inhabited
+
+example : SW3FourDQGPathIntegralSpec →
+    ParamIndep SW3CausalLawWith4DQGPathIntegral ∧
+    ¬ ∀ cfg s, SW3CausalLawWith4DQGPathIntegral cfg s → SW3FourDQGPathIntegralCertified s :=
+  @MultiObserverQRFGluing.sw3_self_consistent_switch_cannot_entail_4d_qg_path_integral
+
 /-! MultiObserverQRFGluing -/
 
 example : ∀ (cfg : MultiObserverQRFGluingConfig), MultiObserverQRFGluingLaw cfg :=
@@ -626,3 +791,37 @@ example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval)
       StrongWall2RelationalDynamicsLaw cfg) ∧
     ¬ ∀ cfg e, StrongWall2RelationalDynamicsLaw cfg → target e :=
   @MultiObserverQRFGluing.sw2_cannot_entail_target
+
+example : ∀ (cfg : StrongWall2Wave3Config), StrongWall2Wave3Law cfg :=
+  @MultiObserverQRFGluing.strongWall2Wave3Law_holds
+
+example : StrongWall2Wave3Law strongWall2Wave3ConfigWitness :=
+  @MultiObserverQRFGluing.strongWall2Wave3Law_inhabited
+
+example : MultiObserverQRFContinuumSpec →
+    ParamIndep StrongWall2Wave3LawWith4DContinuum ∧
+    ¬ ∀ cfg s, StrongWall2Wave3LawWith4DContinuum cfg s → QRFContinuumCertified s :=
+  @MultiObserverQRFGluing.sw3_wave3_cannot_entail_4d_continuum_qft
+
+example : MultiObserverStrongQGSpec →
+    ParamIndep StrongWall2Wave3LawWithStrongQG ∧
+    ¬ ∀ cfg s, StrongWall2Wave3LawWithStrongQG cfg s → QRFStrongQGCertified s :=
+  @MultiObserverQRFGluing.sw3_wave3_cannot_entail_nonperturbative_strong_qg
+
+example : ∀ (N : ℕ) (tol : ℝ) (cert : (ℕ → ℝ) → Prop),
+    Closed (qrfDefectPrefixAgree N) cert →
+    ¬ ((∀ s, boundedQRFDefectForever s tol → cert s) ∧
+       (∀ s, cert s → boundedQRFDefectForever s tol)) :=
+  @MultiObserverQRFGluing.sw3_wave3_finite_window_cannot_certify_global_dynamics
+
+example : ∀ {Pos F : Type} (p : Pos) (f : F),
+    let w := sw3Wave3BoundaryWitness p f
+    ¬ (∀ cfg' (sig : Pos → Nat → F → Prop), w.Law cfg' → Becoming.Unrestricted sig) ∧
+    ¬ Becoming.Unrestricted w.adverseEval :=
+  @MultiObserverQRFGluing.sw3_wave3_evaluative_non_entails
+
+example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval), ¬ target v₀ →
+    ParamIndep (fun (cfg : StrongWall2Wave3Config) (_ : Eval) =>
+      StrongWall2Wave3Law cfg) ∧
+    ¬ ∀ cfg e, StrongWall2Wave3Law cfg → target e :=
+  @MultiObserverQRFGluing.sw3_wave3_cannot_entail_target

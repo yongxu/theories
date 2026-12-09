@@ -115,6 +115,41 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
+    'sw3_bms_balanced_supertranslation_wall': (
+        '''∀ (h : Bool) (α : Int),
+          nonAbelianTriGlues bmsSignFlipGroup.toNonAbelianQRFGroup
+            (bmsBalancedTriPatch bmsSignFlipGroup h α)''',
+        '''intro h
+  exact sw3_bms_sign_flip_concrete_witness.1.failsToGlue (h true 1)''',
+        '''intro h α
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'sw3_fixed_width_caustic_wall': (
+        '''Filter.Tendsto (fun G : ℝ => sw3BounceMean 1 G 1 1)
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)''',
+        '''exact (sw3_fixed_width_prevents_zero_caustic_limit 1 1 1
+    zero_lt_one zero_lt_one zero_lt_one).cannotTendToZero''',
+        '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'sw3_self_consistent_switch_scalar_order_wall': (
+        '''∃ (P : TotalPreorder CausalOrderBranch),
+          SafeOrder (sw3DynamicalOrderLive
+            (sw3BranchEvoPlus pauliX pauliZ 1 2 (Real.pi / (2 * Real.sqrt 5)))
+            (sw3BranchEvoMinus pauliX pauliZ 1 2 (Real.pi / (2 * Real.sqrt 5)))) P.le''',
+        '''intro ⟨P, hSafe⟩
+  exact sw3_pauli_coupled_switch_witness.2.2.2 ((total_safe_iff_nested _).mp ⟨P, hSafe⟩)''',
+        '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'sw3_strong_wall2_non_entailment_wall': (
+        '''∀ cfg s, StrongWall2Wave3LawWithStrongQG cfg s → QRFStrongQGCertified s''',
+        '''exact (sw3_wave3_cannot_entail_nonperturbative_strong_qg unprovedQRFStrongQG).2''',
+        '''intro cfg s h
+  exact h''',
+        r'type mismatch',
+    ),
 }
 
 
