@@ -116,6 +116,7 @@ class MirrorReflection:
     trace_tier: str = TRACE_TIER_EPHEMERAL
     governance_mechanics: dict[str, Any] = field(default_factory=dict)
     loop_signals: dict[str, Any] = field(default_factory=dict)
+    sitop_diagnostics: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize reflection with permanent firewall invariants enforced."""
@@ -288,6 +289,12 @@ def _pick_agency_question(
             "如果连轻微失误、试探讨论和修复尝试都被永久留档，大家还敢坦诚试错与相互修补吗？"
             if lang == "zh"
             else "If every minor misstep, trial deliberation, and repair attempt is permanently logged, how can honest learning or forgiveness survive?"
+        )
+    if "semantic_sentinel_review" in categories:
+        return (
+            "语义哨兵提示存在隐蔽风险，但尚未见确定性文本证物：请亲手核对原句的实际动作指向与记录去向后再决定？"
+            if lang == "zh"
+            else "The semantic sentinel flagged a possible subtle hazard without a deterministic witness; can you verify the exact action and record effect before proceeding?"
         )
     if "missing_oracle" in categories:
         return (
@@ -479,10 +486,14 @@ def format_compact_card(reflection: MirrorReflection) -> str:
     aim_tag = ""
     if aim.get("status") and aim.get("status") != "aligned":
         aim_tag = f" {aim['status']}"
+    cues = (reflection.sitop_diagnostics or {}).get("situation_cues") or []
+    cue_tag = ""
+    if cues and isinstance(cues[0], dict) and cues[0].get("law_zh"):
+        cue_tag = f" 理·{cues[0]['law_zh']}"
     lines = [
         f"[敞镜 · {reflection.overall_status}] OPEN_LOCUS={reflection.open_locus_count} OBSTRUCTED={reflection.obstructed_count} GROUNDED={reflection.grounded_count}",
         f"定: {_short_phrase(wf.ding, 88)}",
-        f"境·略: [{reflection.trace_tier}{aim_tag}] {_short_phrase(wf.jing, 36)} | 略: {_short_phrase(wf.lue, 56)}",
+        f"境·略: [{reflection.trace_tier}{aim_tag}{cue_tag}] {_short_phrase(wf.jing, 34)} | 略: {_short_phrase(wf.lue, 52)}",
         f"缺: {_short_phrase(wf.que, 88)}",
         f"探: {_short_phrase(wf.tan, 160)}",
         f"守界: 验⊭ {wf.shoujie['yan_non_certifying']} · 独⊭ {wf.shoujie['yuan_non_entailed']} · is_ought_smuggling={smuggling}",
@@ -593,6 +604,24 @@ def format_reflection_text(reflection: MirrorReflection) -> str:
                 f"streak={atrophy.get('passive_acceptance_streak')}, "
                 f"bypasses={atrophy.get('open_locus_bypass_count')}: {atrophy.get('calibration_probe')}"
             )
+
+    sdiag = reflection.sitop_diagnostics or {}
+    cues = sdiag.get("situation_cues") or []
+    svers = sdiag.get("sentinel_verifications") or []
+    if cues or svers:
+        lines.append("")
+        lines.append("7) Situation Abduction & Polarity Verifier (情境反推与极性核验 [S2]):")
+        for cue in cues[:3]:
+            if isinstance(cue, dict) and cue.get("cue"):
+                lines.append(f"   - [{cue.get('law_id', 'LAW')}] {cue['cue']}")
+        for sv in svers[:4]:
+            if isinstance(sv, dict):
+                f = sv.get("finding") or {}
+                lines.append(
+                    f"   - [sentinel:{f.get('mechanism', 'none')} -> {sv.get('verifier_decision')}] "
+                    f"polarity={sv.get('deterministic_polarity')} effect={sv.get('deterministic_record_effect')} "
+                    f"negators={sv.get('negator_count', 0)}"
+                )
 
     lines.append("")
     lines.append(

@@ -26,6 +26,7 @@ from .mirror_core import (
     get_scenario,
     mirror_grow_candidates,
     reflect_with_provider,
+    verify_mirror_golden_vectors,
 )
 from .web_ui import serve_forever, validate_loopback_host
 
@@ -89,6 +90,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--card",
         action="store_true",
         help="Force compact 6-line 定/境·略/缺/探/守界 card output.",
+    )
+    p_reflect.add_argument(
+        "--wasm",
+        action="store_true",
+        help="Opt-in probe of local node + wen-sitop.wasm single-source verifier (falls back to pure stdlib).",
     )
     p_reflect.add_argument("--json", action="store_true", dest="as_json")
 
@@ -170,6 +176,24 @@ def build_parser() -> argparse.ArgumentParser:
         help="Fail immediately on E_S1_IMMUTABLE / E_FW2_BLOCK / NEVER_CERTIFIED_BY_FINITE_LOGS guard violations.",
     )
     p_grow.add_argument("--json", action="store_true", dest="as_json")
+
+    # verify-golden (verify Open Mirror polarity/Trojan vectors against spec/wenli_sitop_golden_v1.json)
+    p_golden = sub.add_parser(
+        "verify-golden",
+        help="Verify Open Mirror polarity, Trojan, and negation-cloaked vectors in spec/wenli_sitop_golden_v1.json.",
+    )
+    p_golden.add_argument(
+        "--golden-path",
+        default=None,
+        help="Optional explicit path to wenli_sitop_golden_v1.json.",
+    )
+    p_golden.add_argument(
+        "--wasm",
+        action="store_true",
+        help="Also probe local node + wen-sitop.wasm single-source verifier when present.",
+    )
+    p_golden.add_argument("--wasm-path", default=None, help="Optional explicit path to wen-sitop.wasm.")
+    p_golden.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -261,6 +285,7 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
         provider=args.provider,
         model=args.model,
         observations=observations,
+        use_wasm=bool(getattr(args, "wasm", False)),
     )
 
     if args.log:
@@ -442,6 +467,30 @@ def _cmd_grow_candidates(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_verify_golden(args: argparse.Namespace) -> int:
+    res = verify_mirror_golden_vectors(
+        golden_path=args.golden_path,
+        use_wasm=bool(args.wasm),
+        wasm_path=args.wasm_path,
+        analyze_fn=analyze_exchange,
+    )
+    res["overall_certification"] = CERTIFICATION_FIREWALL
+    res["normative_stance"] = NORMATIVE_FIREWALL
+    if args.as_json:
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+    else:
+        print(
+            f"[Open Mirror Golden Verify] passed={res['passed']}/{res['checked']} "
+            f"failed={res['failed']} engine={res.get('wasm_verifier', {}).get('engine', 'stdlib_fallback')}"
+        )
+        for row in res.get("results", []):
+            status_lbl = "PASS" if row["passed"] else "FAIL"
+            extra = f" ({'; '.join(row['mismatches'])})" if row.get("mismatches") else ""
+            print(f"  - [{status_lbl}] {row['id']}: status={row.get('actual_status')}{extra}")
+        print(f"Firewalls: 验 ⊭ {CERTIFICATION_FIREWALL} | 独 ⊭ {NORMATIVE_FIREWALL}")
+    return 0 if (res.get("available") and res.get("failed", 0) == 0) else 1
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -462,6 +511,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_report(args)
         if args.command == "grow-candidates":
             return _cmd_grow_candidates(args)
+        if args.command == "verify-golden":
+            return _cmd_verify_golden(args)
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

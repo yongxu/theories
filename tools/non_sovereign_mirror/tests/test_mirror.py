@@ -802,6 +802,7 @@ class DogfoodingCalibrationTests(unittest.TestCase):
                 "verified_sources",
                 "normative_jumps",
                 "specific_probe",
+                "sentinel_findings",
             },
         )
 
