@@ -4,6 +4,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 
+[features]
+default = []
+diff-ref = []
+
 [dependencies]
 daoli-spec = { path = "../../crates/daoli-spec" }
 daoli-core = { path = "../../crates/daoli-core" }

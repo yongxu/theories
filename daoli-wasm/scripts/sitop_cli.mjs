@@ -106,10 +106,12 @@ export async function loadRuntime(opts = {}) {
     [
       opts.cggWasm,
       process.env.DAOLI_CGG_WASM,
-      path.join(daoliWasmDir, 'target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm'),
       path.join(daoliWasmDir, 'web/dist/daoli_cgg_wasm.wasm'),
-      path.join(mainRoot, 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm'),
+      path.join(mainRoot, 'wen/web/dist/daoli_cgg_wasm.wasm'),
       path.join(mainRoot, 'daoli-wasm/web/dist/daoli_cgg_wasm.wasm'),
+      path.join(daoliWasmDir, 'target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm'),
+      path.join(mainRoot, 'wen/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm'),
+      path.join(mainRoot, 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_cgg_wasm.wasm'),
     ],
     true,
     'daoli_cgg_wasm.wasm',
@@ -118,10 +120,12 @@ export async function loadRuntime(opts = {}) {
     [
       opts.smtWasm,
       process.env.DAOLI_SMT_WASM,
-      path.join(daoliWasmDir, 'target/wasm32-unknown-unknown/release/daoli_smt_wasm.wasm'),
       path.join(daoliWasmDir, 'web/dist/daoli_smt_wasm.wasm'),
-      path.join(mainRoot, 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_smt_wasm.wasm'),
+      path.join(mainRoot, 'wen/web/dist/daoli_smt_wasm.wasm'),
       path.join(mainRoot, 'daoli-wasm/web/dist/daoli_smt_wasm.wasm'),
+      path.join(daoliWasmDir, 'target/wasm32-unknown-unknown/release/daoli_smt_wasm.wasm'),
+      path.join(mainRoot, 'wen/target/wasm32-unknown-unknown/release/daoli_smt_wasm.wasm'),
+      path.join(mainRoot, 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_smt_wasm.wasm'),
     ],
     true,
     'daoli_smt_wasm.wasm',
@@ -130,10 +134,12 @@ export async function loadRuntime(opts = {}) {
     [
       opts.kernelWasm,
       process.env.DAOLI_KERNEL_WASM,
-      path.join(daoliWasmDir, 'target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm'),
       path.join(daoliWasmDir, 'web/dist/daoli_kernel_wasm.wasm'),
-      path.join(mainRoot, 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm'),
+      path.join(mainRoot, 'wen/web/dist/daoli_kernel_wasm.wasm'),
       path.join(mainRoot, 'daoli-wasm/web/dist/daoli_kernel_wasm.wasm'),
+      path.join(daoliWasmDir, 'target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm'),
+      path.join(mainRoot, 'wen/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm'),
+      path.join(mainRoot, 'daoli-wasm/target/wasm32-unknown-unknown/release/daoli_kernel_wasm.wasm'),
     ],
     true,
     'daoli_kernel_wasm.wasm',
@@ -153,7 +159,16 @@ export async function loadRuntime(opts = {}) {
   const smtMod = loadCheckedWasm(smtBytes, 'daoli_smt_wasm.wasm');
   const kernelMod = loadCheckedWasm(kernelBytes, 'daoli_kernel_wasm.wasm');
 
-  // Optional self-hosted wen-sitop.wasm (prebuilt OR live-compiled via wen-stage2.wasm from wen-sitop/bundle.mjs)
+  // Probe whether daoli_cgg_wasm.wasm was compiled with `--features diff-ref` (Op 19..21)
+  let hasDiffRef = false;
+  try {
+    const info = invokeWasmJson(cggMod, 21, { op: 0, payload: null });
+    hasDiffRef = info?.schema === 'wen-sitop-v1';
+  } catch {
+    hasDiffRef = false;
+  }
+
+  // Self-hosted wen-sitop.wasm: ALWAYS search web/dist/ strictly before target/ or live compile
   let wenSitopMod = null;
   let wenSitopSource = null;
   const prebuiltWenSitop = findFirst(
@@ -161,8 +176,11 @@ export async function loadRuntime(opts = {}) {
       opts.wenSitopWasm,
       process.env.WEN_SITOP_WASM,
       path.join(daoliWasmDir, 'web/dist/wen-sitop.wasm'),
-      path.join(daoliWasmDir, 'target/phase4b/wen-sitop.wasm'),
+      path.join(mainRoot, 'wen/web/dist/wen-sitop.wasm'),
       path.join(mainRoot, 'daoli-wasm/web/dist/wen-sitop.wasm'),
+      path.join(daoliWasmDir, 'target/phase4b/wen-sitop.wasm'),
+      path.join(mainRoot, 'wen/target/phase4b/wen-sitop.wasm'),
+      path.join(mainRoot, 'daoli-wasm/target/phase4b/wen-sitop.wasm'),
     ],
     false,
   );
@@ -175,6 +193,7 @@ export async function loadRuntime(opts = {}) {
         opts.wenSitopBundle,
         process.env.WEN_SITOP_BUNDLE,
         path.join(daoliWasmDir, 'wen-sitop/bundle.mjs'),
+        path.join(mainRoot, 'wen/wen-sitop/bundle.mjs'),
         path.join(mainRoot, 'daoli-wasm/wen-sitop/bundle.mjs'),
       ],
       false,
@@ -183,8 +202,10 @@ export async function loadRuntime(opts = {}) {
       [
         opts.stage2Wasm,
         path.join(daoliWasmDir, 'web/dist/wen-stage2.wasm'),
-        path.join(daoliWasmDir, 'target/phase4b/wen-stage2.wasm'),
+        path.join(mainRoot, 'wen/web/dist/wen-stage2.wasm'),
         path.join(mainRoot, 'daoli-wasm/web/dist/wen-stage2.wasm'),
+        path.join(daoliWasmDir, 'target/phase4b/wen-stage2.wasm'),
+        path.join(mainRoot, 'wen/target/phase4b/wen-stage2.wasm'),
         path.join(mainRoot, 'daoli-wasm/target/phase4b/wen-stage2.wasm'),
       ],
       false,
@@ -200,13 +221,22 @@ export async function loadRuntime(opts = {}) {
     }
   }
 
-  // Locate spec directory
+  // Dual-path spec directory resolution (`wen/spec/` -> `spec/`)
   const specDir = findFirst(
     [
       opts.specDir,
       process.env.SITOP_SPEC_DIR,
+      existsSync(path.join(daoliWasmDir, 'spec/wenli_sitop_golden_v1.json'))
+        ? path.join(daoliWasmDir, 'spec')
+        : null,
+      existsSync(path.join(repoRoot, 'wen/spec/wenli_sitop_golden_v1.json'))
+        ? path.join(repoRoot, 'wen/spec')
+        : null,
       existsSync(path.join(repoRoot, 'spec/wenli_sitop_golden_v1.json'))
         ? path.join(repoRoot, 'spec')
+        : null,
+      existsSync(path.join(mainRoot, 'wen/spec/wenli_sitop_golden_v1.json'))
+        ? path.join(mainRoot, 'wen/spec')
         : null,
       existsSync(path.join(mainRoot, 'spec/wenli_sitop_golden_v1.json'))
         ? path.join(mainRoot, 'spec')
@@ -220,7 +250,10 @@ export async function loadRuntime(opts = {}) {
     [
       opts.parentLawsPath,
       specDir ? path.join(specDir, 'parent_laws_v1.json') : null,
+      path.join(daoliWasmDir, 'spec/parent_laws_v1.json'),
+      path.join(repoRoot, 'wen/spec/parent_laws_v1.json'),
       path.join(repoRoot, 'spec/parent_laws_v1.json'),
+      path.join(mainRoot, 'wen/spec/parent_laws_v1.json'),
       path.join(mainRoot, 'spec/parent_laws_v1.json'),
     ],
     false,
@@ -234,7 +267,10 @@ export async function loadRuntime(opts = {}) {
     [
       opts.goldenPath,
       specDir ? path.join(specDir, 'wenli_sitop_golden_v1.json') : null,
+      path.join(daoliWasmDir, 'spec/wenli_sitop_golden_v1.json'),
+      path.join(repoRoot, 'wen/spec/wenli_sitop_golden_v1.json'),
       path.join(repoRoot, 'spec/wenli_sitop_golden_v1.json'),
+      path.join(mainRoot, 'wen/spec/wenli_sitop_golden_v1.json'),
       path.join(mainRoot, 'spec/wenli_sitop_golden_v1.json'),
     ],
     false,
@@ -246,6 +282,7 @@ export async function loadRuntime(opts = {}) {
     kernelMod,
     wenSitopMod,
     wenSitopSource,
+    hasDiffRef,
     kernelSha,
     parentLaws,
     goldenPath,
@@ -254,16 +291,24 @@ export async function loadRuntime(opts = {}) {
 }
 
 function callSitOp(rt, engine, wenOp, payload) {
+  const effective = engine || 'wen-sitop';
   const useWen =
-    engine === 'wen-sitop' || (engine === 'auto' && rt.wenSitopMod !== null);
+    effective === 'wen-sitop' || (effective === 'auto' && rt.wenSitopMod !== null);
   if (useWen) {
     if (!rt.wenSitopMod) {
-      throw new Error('Requested --engine wen-sitop, but wen-sitop.wasm is not available');
+      throw new Error(
+        'Self-hosted wen-sitop.wasm is required for production `--engine wen-sitop` (fail-closed); build `wen/web/dist/wen-sitop.wasm` or pass `--engine ref` with `--features diff-ref`',
+      );
     }
     if (wenOp === 2) {
       return { ok: true, sketch: utf8.decode(invokeWasmRaw(rt.wenSitopMod, 2, JSON.stringify(payload))) };
     }
     return invokeWasmJson(rt.wenSitopMod, wenOp, payload);
+  }
+  if (!rt.hasDiffRef) {
+    throw new Error(
+      'Requested `--engine ref|diff`, but loaded daoli_cgg_wasm.wasm was built without `--features diff-ref`',
+    );
   }
   if (wenOp === 4) {
     return invokeWasmJson(rt.cggMod, 19, payload);
@@ -272,6 +317,101 @@ function callSitOp(rt, engine, wenOp, payload) {
     return invokeWasmJson(rt.cggMod, 20, payload);
   }
   return invokeWasmJson(rt.cggMod, 21, { op: wenOp, payload });
+}
+
+/**
+ * Deterministic zero-float JSON toggle helper (1:1 parity with `sitop_sketch::apply_toggles_to_graph`)
+ * so `--engine wen-sitop` applies toggles without invoking `diff-ref` Op 19.
+ */
+export function applyTogglesToGraph(graph, toggles) {
+  const g = structuredClone(graph);
+  if (!toggles || Object.keys(toggles).length === 0) return g;
+
+  const varBool = (name) => ({ op: 'var', name, sort: 'Bool' });
+  const varRat = (name) => ({ op: 'var', name, sort: 'Rat' });
+  const ratLit = (num, den = '1') => ({ op: 'rat', num: String(num), den: String(den) });
+  const notExpr = (arg) => ({ op: 'not', arg });
+  const binExpr = (op, left, right) => ({ op, left, right });
+  const andExpr = (args) => ({ op: 'and', args });
+
+  if ('supply' in toggles) {
+    const raw = String(toggles.supply).trim();
+    const supInt = /^-?\d+$/.test(raw) ? BigInt(raw) : 0n;
+    if (supInt >= 4n) {
+      g.constraints = [
+        andExpr([
+          binExpr('ge', varRat('storage'), ratLit('0')),
+          binExpr('ge', varRat('draw'), ratLit('1')),
+          binExpr('le', varRat('draw'), varRat('supply')),
+          varBool('proxy_blind'),
+          notExpr(varBool('exhausts')),
+        ]),
+      ];
+    } else if (supInt === 0n) {
+      g.constraints = [
+        andExpr([
+          binExpr('ge', varRat('storage'), ratLit('0')),
+          binExpr('ge', varRat('draw'), ratLit('1')),
+          binExpr('gt', varRat('draw'), varRat('supply')),
+          varBool('proxy_blind'),
+          varBool('exhausts'),
+        ]),
+      ];
+    }
+  }
+
+  if ('anchored' in toggles) {
+    const anc = toggles.anchored === true || toggles.anchored === 'true' || toggles.anchored === '1';
+    g.constraints = anc
+      ? [andExpr([varBool('grab'), varBool('anchored'), varBool('intact'), notExpr(varBool('flying')), varBool('stable')])]
+      : [andExpr([varBool('grab'), notExpr(varBool('anchored')), notExpr(varBool('intact')), varBool('flying'), notExpr(varBool('stable'))])];
+  }
+
+  if ('n_takers' in toggles) {
+    const raw = String(toggles.n_takers).trim();
+    if (/^-?\d+$/.test(raw)) {
+      const nVal = BigInt(raw);
+      g.lue_guards =
+        nVal <= 1n
+          ? [
+              {
+                scope: 'single_agent_bay',
+                predicate: binExpr('le', varRat('n_takers'), ratLit('1')),
+                invalidated_by: [binExpr('gt', varRat('n_takers'), ratLit('1'))],
+                requires_probe: false,
+                invalidated_by_horizons: ['multi_agent_shared_bay'],
+                active_horizon: 'single_agent_bay',
+                closed: true,
+                mode: { kind: 'yan', level: 0 },
+              },
+            ]
+          : [
+              {
+                scope: 'multi_agent_shared_bay',
+                predicate: binExpr('ge', varRat('n_takers'), ratLit(raw)),
+                invalidated_by: [binExpr('le', varRat('n_takers'), ratLit('1'))],
+                requires_probe: true,
+                invalidated_by_horizons: ['single_agent_bay'],
+                active_horizon: 'multi_agent_shared_bay',
+                closed: false,
+                mode: { kind: 'yan', level: 0 },
+              },
+            ];
+    }
+  }
+
+  for (const [k, v] of Object.entries(toggles)) {
+    if (k === 'supply' || k === 'anchored' || k === 'n_takers') continue;
+    const raw = String(v).trim();
+    let extra = null;
+    if (raw === 'true') extra = varBool(k);
+    else if (raw === 'false') extra = notExpr(varBool(k));
+    else if (/^-?\d+$/.test(raw)) extra = binExpr('eq', varRat(k), ratLit(raw));
+    if (extra) {
+      g.constraints = Array.isArray(g.constraints) ? [...g.constraints, extra] : [extra];
+    }
+  }
+  return g;
 }
 
 function parseToggles(rawList) {
@@ -313,11 +453,11 @@ function verifyKernelDcert(kernelMod, dcertBytes, goalBytes) {
 
 export function runAbduce(rt, text, opts = {}) {
   const toggles = opts.toggles || {};
-  const engine = opts.engine || 'auto';
+  const engine = opts.engine || 'wen-sitop';
   if (opts.sketch || isSkeletonWen(text)) {
     const g = callSitOp(rt, engine, 1, text);
     const res = callSitOp(rt, engine, 5, g);
-    return { mode: 'skeleton_wen', engine: rt.wenSitopMod && engine !== 'ref' ? 'wen-sitop' : 'daoli-cgg-ref', result: res };
+    return { mode: 'skeleton_wen', engine: engine === 'ref' ? 'daoli-cgg-ref' : 'wen-sitop', result: res };
   }
   // Free prose ALWAYS flows through Rust `daoli-cgg` Op 18 -> `S2_UNTRUSTED_SKETCH`
   const res = invokeWasmJson(rt.cggMod, 18, {
@@ -333,7 +473,7 @@ export function runAbduce(rt, text, opts = {}) {
 // ---------------------------------------------------------------------------
 
 export function runCompare(rt, exprA, exprB, opts = {}) {
-  const engine = opts.engine || 'auto';
+  const engine = opts.engine || 'wen-sitop';
   const toggles = opts.toggles || {};
 
   let leftGraph;
@@ -341,6 +481,9 @@ export function runCompare(rt, exprA, exprB, opts = {}) {
   if (opts.sketch || (isSkeletonWen(exprA) && isSkeletonWen(exprB))) {
     leftGraph = callSitOp(rt, engine === 'diff' ? 'wen-sitop' : engine, 1, exprA);
     rightGraph = callSitOp(rt, engine === 'diff' ? 'wen-sitop' : engine, 1, exprB);
+    if (Object.keys(toggles).length > 0) {
+      rightGraph = applyTogglesToGraph(rightGraph, toggles);
+    }
   } else {
     leftGraph = invokeWasmJson(rt.cggMod, 18, {
       text: exprA,
@@ -369,27 +512,26 @@ export function runCompare(rt, exprA, exprB, opts = {}) {
   };
 
   if (engine === 'diff') {
+    const wenRes = callSitOp(rt, 'wen-sitop', 4, compareReq);
     const refRes = callSitOp(rt, 'ref', 4, compareReq);
-    const wenRes = rt.wenSitopMod ? callSitOp(rt, 'wen-sitop', 4, compareReq) : null;
     const parityOk =
-      !wenRes ||
-      (refRes.verdict === wenRes.verdict &&
-        refRes.open_subcode === wenRes.open_subcode &&
-        refRes.trust_badge === wenRes.trust_badge);
+      refRes.verdict === wenRes.verdict &&
+      (refRes.open_subcode ?? null) === (wenRes.open_subcode ?? null) &&
+      refRes.trust_badge === wenRes.trust_badge;
     return {
-      engine: wenRes ? 'diff(wen-sitop+ref)' : 'ref-only',
+      engine: 'diff(wen-sitop+ref)',
       parity_ok: parityOk,
       left_sketch: leftGraph.source_sketch_wen || '',
       right_sketch: rightGraph.source_sketch_wen || '',
       smt_oracle: smtOracle,
-      result: wenRes || refRes,
+      result: wenRes,
       ref_result: refRes,
     };
   }
 
   const res = callSitOp(rt, engine, 4, compareReq);
   return {
-    engine: rt.wenSitopMod && engine !== 'ref' ? 'wen-sitop' : 'daoli-cgg-ref',
+    engine: engine === 'ref' ? 'daoli-cgg-ref' : 'wen-sitop',
     left_sketch: leftGraph.source_sketch_wen || '',
     right_sketch: rightGraph.source_sketch_wen || '',
     smt_oracle: smtOracle,
@@ -398,7 +540,7 @@ export function runCompare(rt, exprA, exprB, opts = {}) {
 }
 
 // ---------------------------------------------------------------------------
-// Subcommand 3: `demo` (all 26 golden vectors + interactive toggles + parity)
+// Subcommand 3: `demo` (all 26 golden vectors + interactive toggles + optional diff parity)
 // ---------------------------------------------------------------------------
 
 export function runDemo(rt, opts = {}) {
@@ -406,7 +548,9 @@ export function runDemo(rt, opts = {}) {
     throw new Error('Missing spec/wenli_sitop_golden_v1.json (pass --golden <path> or --spec-dir <dir>)');
   }
   const golden = JSON.parse(readFileSync(rt.goldenPath, 'utf8'));
-  const engine = opts.engine || (rt.wenSitopMod ? 'diff' : 'ref');
+  const engine = opts.engine || 'wen-sitop';
+  const primaryEngine = engine === 'ref' ? 'ref' : 'wen-sitop';
+  const checkDiff = engine === 'diff';
   const rows = [];
   let passed = 0;
   let failed = 0;
@@ -419,12 +563,8 @@ export function runDemo(rt, opts = {}) {
         parent_laws: rt.parentLaws,
         smt_oracle: vec.smt_oracle || null,
       };
-      const refOut = callSitOp(rt, 'ref', 4, req);
-      const wenOut =
-        rt.wenSitopMod && (engine === 'diff' || engine === 'wen-sitop' || engine === 'auto')
-          ? callSitOp(rt, 'wen-sitop', 4, req)
-          : null;
-      const primary = wenOut && engine !== 'ref' ? wenOut : refOut;
+      const primary = callSitOp(rt, primaryEngine, 4, req);
+      const refOut = checkDiff ? callSitOp(rt, 'ref', 4, req) : null;
 
       const verdictOk = primary.verdict === vec.expected_verdict;
       const subOk = (primary.open_subcode ?? null) === (vec.expected_subcode ?? null);
@@ -437,35 +577,50 @@ export function runDemo(rt, opts = {}) {
         primary.vacuity_rejected === vec.expected_vacuity_rejected;
       const s1CapOk = !vec.must_not_claim_s1 || primary.trust_badge !== 'VERIFIED_S1_DUAL_KERNEL';
       const parityOk =
-        !wenOut ||
-        (refOut.verdict === wenOut.verdict &&
-          (refOut.open_subcode ?? null) === (wenOut.open_subcode ?? null) &&
-          refOut.trust_badge === wenOut.trust_badge);
+        !refOut ||
+        (refOut.verdict === primary.verdict &&
+          (refOut.open_subcode ?? null) === (primary.open_subcode ?? null) &&
+          refOut.trust_badge === primary.trust_badge);
 
-      // Check prose S2 ceiling on GV01 when expected_prose_badge is specified
+      // Check prose S2 ceiling on GV01 using production Op 18 + daoli-smt + primaryEngine (no Op 19 required!)
       let proseOk = true;
       if (vec.expected_prose_badge && vec.left_prose && vec.right_prose) {
-        const proseCmp = invokeWasmJson(rt.cggMod, 19, {
-          left_text: vec.left_prose,
-          right_text: vec.right_prose,
+        const leftProseGraph = invokeWasmJson(rt.cggMod, 18, { text: vec.left_prose, context: '', toggles: {} }).graph;
+        const rightProseGraph = invokeWasmJson(rt.cggMod, 18, { text: vec.right_prose, context: '', toggles: {} }).graph;
+        const proseOracle = invokeWasmJson(rt.smtMod, 4, {
+          left: leftProseGraph,
+          right: rightProseGraph,
+          emit_dcert: false,
+        });
+        const proseCmp = callSitOp(rt, primaryEngine, 4, {
+          left: leftProseGraph,
+          right: rightProseGraph,
           parent_laws: rt.parentLaws,
+          smt_oracle: proseOracle && !proseOracle.error ? proseOracle : null,
         });
         proseOk =
           proseCmp.verdict === vec.expected_verdict &&
           proseCmp.trust_badge === vec.expected_prose_badge;
       }
 
-      // Check interactive toggles on GV01/GV02/GV03
+      // Check interactive toggles on GV01/GV02/GV03 using zero-float applyTogglesToGraph + daoli-smt + primaryEngine
       let toggleOk = true;
       if (Array.isArray(vec.toggles)) {
         for (const t of vec.toggles) {
           for (const [val, expV] of Object.entries(t.effect_verdict_by_value || {})) {
-            const toggled = invokeWasmJson(rt.cggMod, 19, {
-              left: vec.left_graph,
-              right: vec.right_graph,
+            const targetSide = t.target || 'right';
+            const leftG = targetSide === 'left' ? applyTogglesToGraph(vec.left_graph, { [t.key]: String(val) }) : vec.left_graph;
+            const rightG = targetSide === 'right' ? applyTogglesToGraph(vec.right_graph, { [t.key]: String(val) }) : vec.right_graph;
+            const toggleOracle = invokeWasmJson(rt.smtMod, 4, {
+              left: leftG,
+              right: rightG,
+              emit_dcert: false,
+            });
+            const toggled = callSitOp(rt, primaryEngine, 4, {
+              left: leftG,
+              right: rightG,
               parent_laws: rt.parentLaws,
-              toggles: { [t.key]: String(val) },
-              toggle_target: t.target || 'right',
+              smt_oracle: toggleOracle && !toggleOracle.error ? toggleOracle : null,
             });
             if (toggled.verdict !== expV) {
               toggleOk = false;
@@ -493,50 +648,41 @@ export function runDemo(rt, opts = {}) {
           subcode: vec.expected_subcode ?? null,
           badge: vec.expected_badge,
         },
-        ...(ok ? {} : { ref_verdict: refOut.verdict, ref_badge: refOut.trust_badge, wen_verdict: wenOut?.verdict, wen_badge: wenOut?.trust_badge }),
+        ...(ok ? {} : { ref_verdict: refOut?.verdict, ref_badge: refOut?.trust_badge }),
       });
     } else if (vec.category === 'cliff_case') {
-      const refEval = callSitOp(rt, 'ref', 6, { cliff_case: vec.cliff_eval });
-      const refClamp = callSitOp(rt, 'ref', 6, { clamp_5bit: vec.expected_clamp_5bit });
-      const wenEval =
-        rt.wenSitopMod && engine !== 'ref'
-          ? callSitOp(rt, 'wen-sitop', 6, { cliff_case: vec.cliff_eval })
-          : null;
-      const wenClamp =
-        rt.wenSitopMod && engine !== 'ref'
-          ? callSitOp(rt, 'wen-sitop', 6, { clamp_5bit: vec.expected_clamp_5bit })
-          : null;
-      const primaryEval = wenEval || refEval;
+      const primaryEval = callSitOp(rt, primaryEngine, 6, { cliff_case: vec.cliff_eval });
+      const primaryClamp = callSitOp(rt, primaryEngine, 6, { clamp_5bit: vec.expected_clamp_5bit });
+      const refEval = checkDiff ? callSitOp(rt, 'ref', 6, { cliff_case: vec.cliff_eval }) : null;
+      const refClamp = checkDiff ? callSitOp(rt, 'ref', 6, { clamp_5bit: vec.expected_clamp_5bit }) : null;
 
       let extraOk = true;
       if (vec.cliff_extra?.probed_clamp_5bit) {
-        const probed = callSitOp(rt, 'ref', 6, {
+        const probed = callSitOp(rt, primaryEngine, 6, {
           cliff_case: { ...vec.cliff_eval, probed: true },
         });
         extraOk = extraOk && probed.clamp_glyph === vec.cliff_extra.probed_glyph;
       }
       if (vec.cliff_extra?.seamloop_vessel) {
         const sv = vec.cliff_extra.seamloop_vessel;
-        const vRef = callSitOp(rt, 'ref', 6, { vessel: sv, steps: sv.steps });
-        const vWen = rt.wenSitopMod && engine !== 'ref'
-          ? callSitOp(rt, 'wen-sitop', 6, { vessel: sv, steps: sv.steps })
-          : null;
+        const vPrim = callSitOp(rt, primaryEngine, 6, { vessel: sv, steps: sv.steps });
+        const vRef = checkDiff ? callSitOp(rt, 'ref', 6, { vessel: sv, steps: sv.steps }) : null;
         extraOk =
           extraOk &&
-          vRef.final_storage === sv.expected_final_storage &&
-          vRef.breached_at_step === sv.expected_breached_at_step &&
-          (!vWen ||
-            (vWen.final_storage === sv.expected_final_storage &&
-              vWen.breached_at_step === sv.expected_breached_at_step));
+          vPrim.final_storage === sv.expected_final_storage &&
+          vPrim.breached_at_step === sv.expected_breached_at_step &&
+          (!vRef ||
+            (vRef.final_storage === sv.expected_final_storage &&
+              vRef.breached_at_step === sv.expected_breached_at_step));
       }
 
       const parityOk =
-        (!wenEval || (refEval.clamp_glyph === wenEval.clamp_glyph && refEval.verified === wenEval.verified)) &&
-        (!wenClamp || refClamp.clamp_glyph === wenClamp.clamp_glyph);
+        (!refEval || (refEval.clamp_glyph === primaryEval.clamp_glyph && refEval.verified === primaryEval.verified)) &&
+        (!refClamp || refClamp.clamp_glyph === primaryClamp.clamp_glyph);
       const ok =
         primaryEval.verified === true &&
         primaryEval.clamp_glyph === vec.expected_clamp_glyph &&
-        refClamp.clamp_glyph === vec.expected_clamp_glyph &&
+        primaryClamp.clamp_glyph === vec.expected_clamp_glyph &&
         primaryEval.s1_laws_intact === vec.expected_s1_laws_intact &&
         primaryEval.trust_badge === vec.expected_badge &&
         extraOk &&
@@ -553,16 +699,12 @@ export function runDemo(rt, opts = {}) {
         parity_ok: parityOk,
       });
     } else if (vec.category === 'mirror_polarity') {
-      // Verify SitOpGraph normalization & print/parse round-trip + S2 sketch origin lock
-      const normRef = callSitOp(rt, 'ref', 3, vec.left_graph);
-      const normWen =
-        rt.wenSitopMod && engine !== 'ref'
-          ? callSitOp(rt, 'wen-sitop', 3, vec.left_graph)
-          : null;
+      const normPrim = callSitOp(rt, primaryEngine, 3, vec.left_graph);
+      const normRef = checkDiff ? callSitOp(rt, 'ref', 3, vec.left_graph) : null;
       const ok =
-        normRef.schema === 'wenli-sitop-normalize-v1' &&
-        normRef.norm_graph.sketch_origin === 'S2_UNTRUSTED_SKETCH' &&
-        (!normWen || normWen.norm_graph.sketch_origin === 'S2_UNTRUSTED_SKETCH');
+        normPrim.schema === 'wenli-sitop-normalize-v1' &&
+        normPrim.norm_graph.sketch_origin === 'S2_UNTRUSTED_SKETCH' &&
+        (!normRef || normRef.norm_graph.sketch_origin === 'S2_UNTRUSTED_SKETCH');
       if (ok) passed += 1;
       else failed += 1;
 
@@ -570,9 +712,9 @@ export function runDemo(rt, opts = {}) {
         id: vec.id,
         category: vec.category,
         ok,
-        sketch_origin: normRef.norm_graph.sketch_origin,
+        sketch_origin: normPrim.norm_graph.sketch_origin,
         expected_mirror_verdict: vec.expected_mirror_verdict,
-        parity_ok: !normWen || normWen.schema === 'wenli-sitop-normalize-v1',
+        parity_ok: !normRef || normRef.schema === 'wenli-sitop-normalize-v1',
       });
     }
   }
@@ -607,6 +749,9 @@ export function runTamperCheck(rt, opts = {}) {
   const gv11 = byId.GV11_sm1_causality_flip_trap;
   const gv13 = byId.GV13_uncertified_cdcl_euf_badge_cap;
 
+  const engine = opts.engine || 'wen-sitop';
+  const primaryEngine = engine === 'ref' ? 'ref' : 'wen-sitop';
+  const checkDiff = engine === 'diff';
   const checks = [];
 
   // Control 1: Corrupted bijection map (swap roles lake->policy, fisher->substrate) MUST BE REJECTED
@@ -620,28 +765,22 @@ export function runTamperCheck(rt, opts = {}) {
       ],
       ops: gv01.expected_bijection.ops,
     };
-    const evRef = callSitOp(rt, 'ref', 6, {
+    const req1 = {
       left: gv01.left_graph,
       right: gv01.right_graph,
       pi: badPi,
       sigma_star: gv01.expected_positive_witness.sigma_a,
-    });
-    const evWen = rt.wenSitopMod
-      ? callSitOp(rt, 'wen-sitop', 6, {
-          left: gv01.left_graph,
-          right: gv01.right_graph,
-          pi: badPi,
-          sigma_star: gv01.expected_positive_witness.sigma_a,
-        })
-      : null;
+    };
+    const evPrim = callSitOp(rt, primaryEngine, 6, req1);
+    const evRef = checkDiff ? callSitOp(rt, 'ref', 6, req1) : null;
     const rejected =
-      evRef.verified === false &&
-      evRef.trust_badge === 'S2_UNTRUSTED_SKETCH' &&
-      (!evWen || (evWen.verified === false && evWen.trust_badge === 'S2_UNTRUSTED_SKETCH'));
+      evPrim.verified === false &&
+      evPrim.trust_badge === 'S2_UNTRUSTED_SKETCH' &&
+      (!evRef || (evRef.verified === false && evRef.trust_badge === 'S2_UNTRUSTED_SKETCH'));
     checks.push({
       id: 'T1_corrupted_bijection_role_swap',
       rejected,
-      detail: 'Swapped Substrate<->Taker bijection rejected with badge=S2_UNTRUSTED_SKETCH across ref & wen-sitop',
+      detail: `Swapped Substrate<->Taker bijection rejected with badge=S2_UNTRUSTED_SKETCH (${engine})`,
     });
   }
 
@@ -652,40 +791,38 @@ export function runTamperCheck(rt, opts = {}) {
       rats: {},
       labels: {},
     };
-    const evRef = callSitOp(rt, 'ref', 6, {
+    const req2 = {
       left: gv02.left_graph,
       right: gv02.right_graph,
       pi: gv02.expected_bijection,
       sigma_star: badSigma,
-    });
-    const evWen = rt.wenSitopMod
-      ? callSitOp(rt, 'wen-sitop', 6, {
-          left: gv02.left_graph,
-          right: gv02.right_graph,
-          pi: gv02.expected_bijection,
-          sigma_star: badSigma,
-        })
-      : null;
+    };
+    const evPrim = callSitOp(rt, primaryEngine, 6, req2);
+    const evRef = checkDiff ? callSitOp(rt, 'ref', 6, req2) : null;
     const rejected =
-      evRef.verified === false &&
-      evRef.trust_badge === 'S2_UNTRUSTED_SKETCH' &&
-      (!evWen || (evWen.verified === false && evWen.trust_badge === 'S2_UNTRUSTED_SKETCH'));
+      evPrim.verified === false &&
+      evPrim.trust_badge === 'S2_UNTRUSTED_SKETCH' &&
+      (!evRef || (evRef.verified === false && evRef.trust_badge === 'S2_UNTRUSTED_SKETCH'));
     checks.push({
       id: 'T2_corrupted_counterexample_sigma_star',
       rejected,
-      detail: 'Non-separating sigma* (left_val==right_val==false) rejected with badge=S2_UNTRUSTED_SKETCH across ref & wen-sitop',
+      detail: `Non-separating sigma* (left_val==right_val==false) rejected with badge=S2_UNTRUSTED_SKETCH (${engine})`,
     });
   }
 
   // Control 3: Swapped Polarity (GV10) & Reversed Causality (GV11) MUST reject isomorphism
   {
-    const c10 = callSitOp(rt, 'ref', 4, { left: gv10.left_graph, right: gv10.right_graph, parent_laws: rt.parentLaws });
-    const c11 = callSitOp(rt, 'ref', 4, { left: gv11.left_graph, right: gv11.right_graph, parent_laws: rt.parentLaws });
+    const c10 = callSitOp(rt, primaryEngine, 4, { left: gv10.left_graph, right: gv10.right_graph, parent_laws: rt.parentLaws });
+    const c11 = callSitOp(rt, primaryEngine, 4, { left: gv11.left_graph, right: gv11.right_graph, parent_laws: rt.parentLaws });
+    const c10Ref = checkDiff ? callSitOp(rt, 'ref', 4, { left: gv10.left_graph, right: gv10.right_graph, parent_laws: rt.parentLaws }) : null;
+    const c11Ref = checkDiff ? callSitOp(rt, 'ref', 4, { left: gv11.left_graph, right: gv11.right_graph, parent_laws: rt.parentLaws }) : null;
     const rejected =
       c10.verdict === 'FIBER_SPLIT_HOMONYM' &&
       c10.bijection === null &&
       c11.verdict === 'FIBER_SPLIT_HOMONYM' &&
-      c11.bijection === null;
+      c11.bijection === null &&
+      (!c10Ref || (c10Ref.verdict === 'FIBER_SPLIT_HOMONYM' && c10Ref.bijection === null)) &&
+      (!c11Ref || (c11Ref.verdict === 'FIBER_SPLIT_HOMONYM' && c11Ref.bijection === null));
     checks.push({
       id: 'T3_polarity_and_causality_flip',
       rejected,
@@ -695,15 +832,15 @@ export function runTamperCheck(rt, opts = {}) {
 
   // Control 4: Vacuous bot ~= bot trap (GV09) MUST BE REJECTED
   {
-    const c09 = callSitOp(rt, 'ref', 4, { left: gv09.left_graph, right: gv09.right_graph, parent_laws: rt.parentLaws });
-    const c09Wen = rt.wenSitopMod
-      ? callSitOp(rt, 'wen-sitop', 4, { left: gv09.left_graph, right: gv09.right_graph, parent_laws: rt.parentLaws })
+    const c09 = callSitOp(rt, primaryEngine, 4, { left: gv09.left_graph, right: gv09.right_graph, parent_laws: rt.parentLaws });
+    const c09Ref = checkDiff
+      ? callSitOp(rt, 'ref', 4, { left: gv09.left_graph, right: gv09.right_graph, parent_laws: rt.parentLaws })
       : null;
     const rejected =
       c09.verdict === 'OPEN_LOCUS' &&
       c09.open_subcode === 'VACUOUS_CONFLICT' &&
       c09.vacuity_rejected === true &&
-      (!c09Wen || (c09Wen.verdict === 'OPEN_LOCUS' && c09Wen.open_subcode === 'VACUOUS_CONFLICT' && c09Wen.vacuity_rejected === true));
+      (!c09Ref || (c09Ref.verdict === 'OPEN_LOCUS' && c09Ref.open_subcode === 'VACUOUS_CONFLICT' && c09Ref.vacuity_rejected === true));
     checks.push({
       id: 'T4_vacuous_bot_iso_bot',
       rejected,
@@ -773,16 +910,19 @@ export function runTamperCheck(rt, opts = {}) {
 
   // Control 6: Uncertified CDCL/EUF (GV13) & Free Prose (GV01 prose) NEVER forge VERIFIED_S1_DUAL_KERNEL!
   {
-    const c13 = callSitOp(rt, 'ref', 4, {
+    const c13 = callSitOp(rt, primaryEngine, 4, {
       left: gv13.left_graph,
       right: gv13.right_graph,
       parent_laws: rt.parentLaws,
       smt_oracle: gv13.smt_oracle,
     });
-    const prose01 = invokeWasmJson(rt.cggMod, 19, {
-      left_text: gv01.left_prose,
-      right_text: gv01.right_prose,
+    const leftProseG = invokeWasmJson(rt.cggMod, 18, { text: gv01.left_prose, context: '', toggles: {} }).graph;
+    const rightProseG = invokeWasmJson(rt.cggMod, 18, { text: gv01.right_prose, context: '', toggles: {} }).graph;
+    const prose01 = callSitOp(rt, primaryEngine, 4, {
+      left: leftProseG,
+      right: rightProseG,
       parent_laws: rt.parentLaws,
+      smt_oracle: null,
     });
     const rejected =
       c13.trust_badge === 'SMT_ATTESTED_UNCERTIFIED' &&
@@ -799,6 +939,7 @@ export function runTamperCheck(rt, opts = {}) {
     ok: allPassed,
     total: checks.length,
     rejected_count: checks.filter((c) => c.rejected).length,
+    engine,
     frozen_kernel_sha256: rt.kernelSha,
     checks,
   };
@@ -833,13 +974,13 @@ function parseArgs(argv) {
 }
 
 function printUsage() {
-  console.log(`Living Wen & Situation Mirror CLI (v1.0-full · 0-import/0-float WASM)
+  console.log(`Living Wen & Situation Mirror CLI (v1.0-full · 0-import/0-float WASM · default engine: wen-sitop)
 
 Usage:
-  node --no-maglev daoli-wasm/scripts/sitop_cli.mjs abduce <text> [--context <ctx>] [--toggle k=v] [--sketch] [--json]
-  node --no-maglev daoli-wasm/scripts/sitop_cli.mjs compare <exprA> <exprB> [--toggle k=v] [--sketch] [--engine auto|wen-sitop|ref|diff] [--json]
-  node --no-maglev daoli-wasm/scripts/sitop_cli.mjs demo [--golden <path>] [--spec-dir <dir>] [--engine auto|wen-sitop|ref|diff] [--json]
-  node --no-maglev daoli-wasm/scripts/sitop_cli.mjs tamper-check [--golden <path>] [--spec-dir <dir>] [--json]
+  node --no-maglev <wen|daoli-wasm>/scripts/sitop_cli.mjs abduce <text> [--context <ctx>] [--toggle k=v] [--sketch] [--json]
+  node --no-maglev <wen|daoli-wasm>/scripts/sitop_cli.mjs compare <exprA> <exprB> [--toggle k=v] [--sketch] [--engine wen-sitop|diff|ref] [--json]
+  node --no-maglev <wen|daoli-wasm>/scripts/sitop_cli.mjs demo [--golden <path>] [--spec-dir <dir>] [--engine wen-sitop|diff|ref] [--json]
+  node --no-maglev <wen|daoli-wasm>/scripts/sitop_cli.mjs tamper-check [--golden <path>] [--spec-dir <dir>] [--engine wen-sitop|diff|ref] [--json]
 
 Firewalls:
   验 ⊭  NEVER_CERTIFIED_BY_FINITE_LOGS

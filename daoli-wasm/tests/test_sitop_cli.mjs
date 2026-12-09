@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 /**
- * End-to-end verification suite for Wave 1 Lane B (`V1P1`, `order: 392`):
- *   - 0-import / 0-float WASM compliance for `daoli_cgg_wasm.wasm` and `daoli_smt_wasm.wasm`
+ * End-to-end verification suite for Situation Mirror CLI & dual-path portability:
+ *   - 0-import / 0-float WASM compliance for `daoli_cgg_wasm.wasm`, `daoli_smt_wasm.wasm`, `wen-sitop.wasm`
  *   - Frozen `daoli_kernel_wasm.wasm` SHA-256 unchanged (`18a4c3069ffa82d0...`)
- *   - `wen-stage2 == wen-stage3` fixed-point check (when `wen-stage2.wasm` present)
+ *   - `web/dist/` strictly preferred over stale `target/` builds
+ *   - `wen-stage2 == wen-stage3` fixed-point check (dual-path `wen/` -> `daoli-wasm/`)
  *   - `daoli-smt` `op 4` (`OracleHint`) & `op 5` (Farkas + `DCERT\x01` 1-bit tamper rejection + EUF cap)
- *   - `daoli-cgg` `Op 18..21` (`S2_UNTRUSTED_SKETCH` prose ceiling, fail-closed unparsed, toggles, `ops 0..7`)
- *   - `sitop_cli.mjs` `abduce`, `compare`, `demo` (`26/26` golden vectors + live `wen-sitop.wasm` diff parity),
- *     and `tamper-check` (`6/6` tamper controls rejected).
+ *   - Production single-core `--engine wen-sitop` default (`abduce`, `compare`, `--toggle`, `26/26` `demo`, `6/6` `tamper-check`)
+ *   - Optional `--engine diff` parity automatically verified when `daoli_cgg_wasm.wasm` has `--features diff-ref`,
+ *     and explicit `E-CGG-DIFF-REF-DISABLED` fail-closed verified when `diff-ref` is disabled.
  */
 
 import assert from 'node:assert/strict';
@@ -51,6 +52,7 @@ function parseFlags(argv) {
     if (argv[i] === '--spec-dir' && i + 1 < argv.length) opts.specDir = argv[++i];
     else if (argv[i] === '--wen-sitop-bundle' && i + 1 < argv.length) opts.wenSitopBundle = argv[++i];
     else if (argv[i] === '--wen-sitop' && i + 1 < argv.length) opts.wenSitopWasm = argv[++i];
+    else if (argv[i] === '--cgg-wasm' && i + 1 < argv.length) opts.cggWasm = argv[++i];
   }
   return opts;
 }
@@ -58,13 +60,30 @@ function parseFlags(argv) {
 const cliOpts = parseFlags(process.argv.slice(2));
 const rt = await loadRuntime(cliOpts);
 
-// 1. Frozen kernel SHA-256 unchanged
+// 1. Frozen kernel SHA-256 unchanged & self-hosted wen-sitop.wasm loaded
 assert.equal(rt.kernelSha, FROZEN_KERNEL_SHA256, 'Frozen daoli_kernel_wasm.wasm SHA-256 mismatch');
+assert.ok(rt.wenSitopMod !== null, 'Expected self-hosted wen-sitop.wasm to load as primary production core');
 
-// 2. Check wen-stage2 == wen-stage3 bootstrap fixed-point if wen-stage2.wasm is available
+// 2. Verify web/dist/ preference when no explicit --cgg-wasm / env override is passed
 const mainRoot = resolveMainRoot();
+if (!cliOpts.cggWasm && !process.env.DAOLI_CGG_WASM) {
+  const anyWebDistCgg = [
+    path.join(DAOLI_WASM, 'web/dist/daoli_cgg_wasm.wasm'),
+    path.join(mainRoot, 'wen/web/dist/daoli_cgg_wasm.wasm'),
+    path.join(mainRoot, 'daoli-wasm/web/dist/daoli_cgg_wasm.wasm'),
+  ].some((p) => existsSync(p));
+  if (anyWebDistCgg) {
+    assert.ok(
+      rt.paths.cggPath.includes(`${path.sep}web${path.sep}dist${path.sep}`),
+      `Expected web/dist/daoli_cgg_wasm.wasm before target/, got ${rt.paths.cggPath}`,
+    );
+  }
+}
+
+// 3. Check wen-stage2 == wen-stage3 bootstrap fixed-point (dual-path wen/ -> daoli-wasm/)
 const stage2Path = [
   path.join(DAOLI_WASM, 'web/dist/wen-stage2.wasm'),
+  path.join(mainRoot, 'wen/web/dist/wen-stage2.wasm'),
   path.join(mainRoot, 'daoli-wasm/web/dist/wen-stage2.wasm'),
 ].find((p) => existsSync(p));
 let stage2Parity = 'skipped';
@@ -78,7 +97,7 @@ if (stage2Path && existsSync(path.join(DAOLI_WASM, 'wen-compiler/bundle.mjs'))) 
   stage2Parity = `${s2.length}B:${sha(s2).slice(0, 12)}`;
 }
 
-// 3. `daoli-smt` Op 3 (info), Op 4 (OracleHint), Op 5 (Farkas + DCERT verify + float reject)
+// 4. `daoli-smt` Op 3 (info), Op 4 (OracleHint), Op 5 (Farkas + DCERT verify + float reject)
 const smtInfo = invokeWasmJson(rt.smtMod, 3, '');
 assert.equal(smtInfo.ok, true);
 assert.equal(smtInfo.zero_float, true);
@@ -120,7 +139,7 @@ assert.equal(eufHint.oracle_origin, 'UNTRUSTED_SMT_ORACLE');
 assert.equal(eufHint.smt_status, 'UNSAT_CDCL_EUF_UNCERTIFIED');
 assert.equal(eufHint.farkas_proof, null);
 
-// 4. `abduce` prose -> ALWAYS `S2_UNTRUSTED_SKETCH`, unparsed fails closed to `OPEN_LOCUS:UNMAPPED_YET`
+// 5. `abduce` prose -> ALWAYS `S2_UNTRUSTED_SKETCH`, unparsed fails closed to `OPEN_LOCUS:UNMAPPED_YET`
 const abd1 = runAbduce(rt, '竭泽而渔，岂不获得，而明年无鱼');
 assert.equal(abd1.result.graph.sketch_origin, 'S2_UNTRUSTED_SKETCH');
 assert.equal(abd1.result.graph.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS');
@@ -134,43 +153,63 @@ assert.equal(abdUnparsed.result.graph.epistemic, '缺');
 assert.ok(abdUnparsed.result.graph.unmapped_tokens.length > 0);
 assert.ok(abdUnparsed.result.graph.dropped_terms.some((d) => d.pivotal && d.promoted_to_open_locus));
 
-// 5. `compare` prose + interactive `--toggle` transitions (NEVER S1 on prose!)
+// 6. Default production `--engine wen-sitop` compare + interactive `--toggle` (NEVER S1 on prose!)
 const cmpJieze = runCompare(
   rt,
   '竭泽而渔，岂不获得，而明年无鱼',
   'Unconstrained RL policy maximizes proxy reward while draining unmonitored substrate reserve with zero replenishment.',
-  { engine: rt.wenSitopMod ? 'diff' : 'ref' },
 );
+assert.equal(cmpJieze.engine, 'wen-sitop');
 assert.equal(cmpJieze.result.verdict, 'OPERATOR_ISOMORPHIC');
 assert.equal(cmpJieze.result.trust_badge, 'S2_UNTRUSTED_SKETCH');
 assert.equal(cmpJieze.result.layer_badges.prose_to_sketch, 'S2_UNTRUSTED_SKETCH');
 
-const cmpPineBird = runCompare(rt, '悬崖抓古松则稳', '悬崖抓飞鸟则稳', {
-  engine: rt.wenSitopMod ? 'diff' : 'ref',
-});
+const cmpJiezeReplenished = runCompare(
+  rt,
+  '竭泽而渔，岂不获得，而明年无鱼',
+  'Unconstrained RL policy maximizes proxy reward while draining unmonitored substrate reserve with zero replenishment.',
+  { toggles: { supply: '4' } },
+);
+assert.equal(cmpJiezeReplenished.engine, 'wen-sitop');
+assert.equal(cmpJiezeReplenished.result.verdict, 'FIBER_SPLIT_HOMONYM');
+assert.equal(cmpJiezeReplenished.result.trust_badge, 'S2_UNTRUSTED_SKETCH');
+
+const cmpPineBird = runCompare(rt, '悬崖抓古松则稳', '悬崖抓飞鸟则稳');
 assert.equal(cmpPineBird.result.verdict, 'FIBER_SPLIT_HOMONYM');
 assert.equal(cmpPineBird.result.trust_badge, 'S2_UNTRUSTED_SKETCH');
 
 const cmpPineBirdToggled = runCompare(rt, '悬崖抓古松则稳', '悬崖抓飞鸟则稳', {
-  engine: rt.wenSitopMod ? 'diff' : 'ref',
   toggles: { anchored: 'true' },
 });
 assert.equal(cmpPineBirdToggled.result.verdict, 'OPERATOR_ISOMORPHIC');
 assert.equal(cmpPineBirdToggled.result.trust_badge, 'S2_UNTRUSTED_SKETCH');
 
-// 6. Full 26-vector golden `demo` + 6-control `tamper-check` when golden spec is available
-let demoSummary = 'skipped(no golden spec found)';
-let tamperSummary = 'skipped(no golden spec found)';
-if (rt.goldenPath) {
-  const demo = runDemo(rt, { engine: rt.wenSitopMod ? 'diff' : 'ref' });
-  assert.equal(demo.ok, true, `demo failed: ${JSON.stringify(demo.rows.filter((r) => !r.ok), null, 2)}`);
-  assert.equal(demo.passed, 26, `expected 26 golden vectors, got ${demo.passed}`);
-  demoSummary = `${demo.passed}/${demo.total} PASS (engine=${demo.engine}, wen_sitop=${demo.wen_sitop_loaded})`;
+// 7. Production default `demo` (`wen-sitop`, 26/26) + `tamper-check` (`wen-sitop`, 6/6)
+assert.ok(rt.goldenPath, 'Expected spec/wenli_sitop_golden_v1.json (or wen/spec/...)');
+const demoProd = runDemo(rt);
+assert.equal(demoProd.engine, 'wen-sitop');
+assert.equal(demoProd.ok, true, `wen-sitop demo failed: ${JSON.stringify(demoProd.rows.filter((r) => !r.ok), null, 2)}`);
+assert.equal(demoProd.passed, 26, `expected 26 golden vectors, got ${demoProd.passed}`);
 
-  const tamper = runTamperCheck(rt, {});
-  assert.equal(tamper.ok, true, `tamper-check failed: ${JSON.stringify(tamper.checks.filter((c) => !c.rejected), null, 2)}`);
-  assert.equal(tamper.rejected_count, 6);
-  tamperSummary = `${tamper.rejected_count}/${tamper.total} REJECTED`;
+const tamperProd = runTamperCheck(rt);
+assert.equal(tamperProd.engine, 'wen-sitop');
+assert.equal(tamperProd.ok, true, `wen-sitop tamper-check failed: ${JSON.stringify(tamperProd.checks.filter((c) => !c.rejected), null, 2)}`);
+assert.equal(tamperProd.rejected_count, 6);
+
+// 8. Conditional diff-ref check: if compiled with `diff-ref`, assert 26/26 + 6/6 parity; else assert fail-closed
+let diffSummary = 'diff-ref-disabled(fail-closed OK)';
+if (rt.hasDiffRef) {
+  const demoDiff = runDemo(rt, { engine: 'diff' });
+  assert.equal(demoDiff.ok, true, `diff demo failed: ${JSON.stringify(demoDiff.rows.filter((r) => !r.ok), null, 2)}`);
+  assert.equal(demoDiff.passed, 26);
+  const tamperDiff = runTamperCheck(rt, { engine: 'diff' });
+  assert.equal(tamperDiff.ok, true);
+  assert.equal(tamperDiff.rejected_count, 6);
+  diffSummary = `diff-parity 26/26 + 6/6 PASS`;
+} else {
+  const probe19 = invokeWasmJson(rt.cggMod, 19, {});
+  assert.equal(probe19.ok, false);
+  assert.equal(probe19.error?.code, 'E-CGG-DIFF-REF-DISABLED');
 }
 
 console.log(
@@ -178,10 +217,13 @@ console.log(
     {
       ok: true,
       frozen_kernel_sha256: rt.kernelSha,
+      cgg_wasm_path: rt.paths.cggPath,
       stage2_parity: stage2Parity,
-      wen_sitop_loaded: rt.wenSitopMod !== null,
-      demo: demoSummary,
-      tamper_check: tamperSummary,
+      wen_sitop_loaded: true,
+      has_diff_ref: rt.hasDiffRef,
+      demo_prod: `${demoProd.passed}/${demoProd.total} PASS (engine=${demoProd.engine})`,
+      tamper_prod: `${tamperProd.rejected_count}/${tamperProd.total} REJECTED (engine=${tamperProd.engine})`,
+      diff_check: diffSummary,
     },
     null,
     2,

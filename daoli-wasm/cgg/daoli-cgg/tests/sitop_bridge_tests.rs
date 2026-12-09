@@ -27,6 +27,38 @@ fn prose_abduce_always_s2_and_fail_closed_on_unparsed() {
     assert_eq!(g2.str("epistemic"), Some("缺"));
     assert!(!g2.get("unmapped_tokens").unwrap().as_array().unwrap().is_empty());
 
+    // Graph-toggle mode on Op 18 works in production without `diff-ref`
+    let toggled = call(
+        18,
+        &format!(
+            r#"{{"graph":{},"toggles":{{"supply":"4"}}}}"#,
+            json::stringify(g1)
+        ),
+    );
+    assert!(toggled
+        .get("graph")
+        .unwrap()
+        .str("source_sketch_wen")
+        .unwrap()
+        .contains("非exhausts"));
+}
+
+#[cfg(not(feature = "diff-ref"))]
+#[test]
+fn diff_ref_ops_fail_closed_when_feature_disabled() {
+    for op in [19u32, 20, 21] {
+        let res = call(op, "{}");
+        assert_eq!(res.get("ok").and_then(Value::as_bool), Some(false));
+        assert_eq!(
+            res.get("error").and_then(|e| e.str("code")),
+            Some("E-CGG-DIFF-REF-DISABLED")
+        );
+    }
+}
+
+#[cfg(feature = "diff-ref")]
+#[test]
+fn prose_compare_caps_s1_badge_in_diff_ref() {
     // Prose compare MUST cap top-level trust_badge at S2_UNTRUSTED_SKETCH (never S1!)
     let cmp = call(
         19,
@@ -44,6 +76,7 @@ fn prose_abduce_always_s2_and_fail_closed_on_unparsed() {
     );
 }
 
+#[cfg(feature = "diff-ref")]
 #[test]
 fn vacuity_bot_iso_bot_and_polarity_causality_traps_rejected() {
     // ⊥ ≅ ⊥ trap -> OPEN_LOCUS:VACUOUS_CONFLICT, vacuity_rejected = true
@@ -98,6 +131,7 @@ fn vacuity_bot_iso_bot_and_polarity_causality_traps_rejected() {
     assert_eq!(gv02_toggled.str("verdict"), Some("OPERATOR_ISOMORPHIC"));
 }
 
+#[cfg(feature = "diff-ref")]
 #[test]
 fn cliff_vessel_clamp_and_sketch_roundtrip_ops() {
     // 5-bit clamp parity with 文理执核.wen
