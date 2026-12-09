@@ -13,23 +13,68 @@ Supports:
 
 namespace WenLiAbduce.CLI
 
-private def unescapeJsonChars : List Char → List Char
-  | [] => []
-  | c :: rest =>
+private def hexDigitVal (c : Char) : Option Nat :=
+  match c with
+  | '0' => some 0 | '1' => some 1 | '2' => some 2 | '3' => some 3
+  | '4' => some 4 | '5' => some 5 | '6' => some 6 | '7' => some 7
+  | '8' => some 8 | '9' => some 9
+  | 'a' | 'A' => some 10 | 'b' | 'B' => some 11 | 'c' | 'C' => some 12
+  | 'd' | 'D' => some 13 | 'e' | 'E' => some 14 | 'f' | 'F' => some 15
+  | _ => none
+
+private def decodeHex4 (xs : List Char) : Option (Char × List Char) :=
+  match xs with
+  | [] => none
+  | h1 :: xs1 =>
+    match xs1 with
+    | [] => none
+    | h2 :: xs2 =>
+      match xs2 with
+      | [] => none
+      | h3 :: xs3 =>
+        match xs3 with
+        | [] => none
+        | h4 :: rest4 =>
+          match hexDigitVal h1 with
+          | none => none
+          | some d1 =>
+            match hexDigitVal h2 with
+            | none => none
+            | some d2 =>
+              match hexDigitVal h3 with
+              | none => none
+              | some d3 =>
+                match hexDigitVal h4 with
+                | none => none
+                | some d4 => some (Char.ofNat (((d1 * 16 + d2) * 16 + d3) * 16 + d4), rest4)
+
+private def unescapeJsonCharsAux : Nat → List Char → List Char
+  | 0, _ => []
+  | _, [] => []
+  | fuel + 1, c :: rest =>
     if c == '\\' then
       match rest with
       | [] => []
       | c2 :: rest2 =>
-        let out :=
-          if c2 == '"' then '"'
-          else if c2 == '\\' then '\\'
-          else if c2 == 'n' then '\n'
-          else if c2 == 'r' then '\r'
-          else if c2 == 't' then '\t'
-          else c2
-        out :: unescapeJsonChars rest2
+        if c2 == 'u' then
+          match decodeHex4 rest2 with
+          | some (uc, rest4) => uc :: unescapeJsonCharsAux fuel rest4
+          | none => 'u' :: unescapeJsonCharsAux fuel rest2
+        else
+          let out :=
+            if c2 == '"' then '"'
+            else if c2 == '\\' then '\\'
+            else if c2 == 'n' then '\n'
+            else if c2 == 'r' then '\r'
+            else if c2 == 't' then '\t'
+            else if c2 == '/' then '/'
+            else c2
+          out :: unescapeJsonCharsAux fuel rest2
     else
-      c :: unescapeJsonChars rest
+      c :: unescapeJsonCharsAux fuel rest
+
+private def unescapeJsonChars (cs : List Char) : List Char :=
+  unescapeJsonCharsAux cs.length cs
 
 private def readJsonQuotedStrAux : Nat → List Char → List Char → Option String
   | 0, _, _ => none

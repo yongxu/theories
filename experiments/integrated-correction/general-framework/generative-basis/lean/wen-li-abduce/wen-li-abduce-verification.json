@@ -3,19 +3,19 @@
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "status": "passed",
-  "utc": "2026-12-09T02:36:12Z",
-  "verified_utc": "2026-12-09T02:36:12Z",
+  "utc": "2026-12-09T08:47:51Z",
+  "verified_utc": "2026-12-09T08:47:51Z",
   "certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
   "axioms_union": [],
   "warnings_count": 0,
   "scope": "WenLiAbduce (Row WENLI3, 5-module 0-axiom Init-only Lean 4.30.0-rc2 package): Executable Classical-Chinese compositional abducer (`abduceText` / `abduceWithContext`), cross-clause `NoErasure` discharge with provenance, dynamic `StepRetired` (`退`) + `Footprint` cascade, 4-wall mode splitter (`理 S1 / 验 S2 / 愿 S3 ∅_dyn / 读 U`), `wenli-abduce-v1` JSON serializer + `lean --run` CLI (`Main.lean`), and 20 machine-checked 0-axiom theorems directly over `abduceText` (`fw2_s3_never_seals`, `fw2_u_isolated_never_seals`, `fw1_finite_never_certifies_eternal`, `rule2_ru_always_preserved`, `discharge_preserves_information`, `bipolar_split_triggers_fiber_split`, `negated_clause_blocks_positive_seal`, `idiom_preserved_atomic`, and 12 concrete `rfl`/`decide` witnesses). Not proved (Rule 2 / 验 ⊭ / 独 ⊭): finite abduction and bounded golden checks never certify eternal physical safety on external systems (`NEVER_CERTIFIED_BY_FINITE_LOGS`); pure `S1` dynamics never entails normative `S3` obligations (`独 ⊭`); unseen idioms outside `atomicIdiomChars` or unregistered entities stay explicitly open as `unmapped_yet` or typed `?体_<w>`.",
   "counts": {
-    "theorem": 21,
-    "def": 121,
+    "theorem": 23,
+    "def": 126,
     "type": 22,
-    "total": 164
+    "total": 171
   },
-  "axiom_checked_count": 142,
+  "axiom_checked_count": 149,
   "golden_case_count": 27,
   "golden_outputs_file": "wen-li-abduce/golden_lean_outputs.jsonl",
   "source_paths": {
@@ -27,9 +27,9 @@
   },
   "source_sha256": {
     "WenLiAbduce.Syntax": "3294d7438fc0041e2c61e8d9306fc615ecabd312b4c1935d4507d294b4f2c2bb",
-    "WenLiAbduce.Abduce": "b681c76730f74edb7d216a2497ae70e362b8682e2017a21acef7d92c26447619",
-    "WenLiAbduce.Theorems": "5d2c8a524b944ece290a05f4af13595e4d73acf319c30bc8040343ef5e2242b0",
-    "WenLiAbduce.Main": "a8cd9910837223657378c0f0153f2ba123c45c4dd96b2649b9855919b974a883",
+    "WenLiAbduce.Abduce": "fa673e482640f42bdd55f9f2edd34db6d620f9c5df6f5b7d9c38847659de0330",
+    "WenLiAbduce.Theorems": "502e3d074d0cd574fd6e1ecb1d8fb0ead8872bf9051f96eda0bbcd4b92333d47",
+    "WenLiAbduce.Main": "84f68e746883b9d20103923debf7e791584fb4c05d78a20c8ff43df864048cb9",
     "WenLiAbduce": "ae61655aacbe8acec7f3d8cd9f2eacfc32116cdb776ee65f2dd76711244d8d2e"
   },
   "modules": {
@@ -150,7 +150,7 @@
     },
     "WenLiAbduce.Abduce": {
       "file": "wen-li-abduce/WenLiAbduce/Abduce.lean",
-      "sha256": "b681c76730f74edb7d216a2497ae70e362b8682e2017a21acef7d92c26447619",
+      "sha256": "fa673e482640f42bdd55f9f2edd34db6d620f9c5df6f5b7d9c38847659de0330",
       "header_imports": [
         "WenLiAbduce.Syntax"
       ],
@@ -307,11 +307,31 @@
           "axioms": [],
           "kind": "def"
         },
+        "WenLiAbduce.cjkPunctSkipChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.nonRopeSuoWords": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.suoPhysicalCueChars": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.isPhysicalSuoContextChars": {
+          "axioms": [],
+          "kind": "def"
+        },
         "WenLiAbduce.actionOutcomeSkipChars": {
           "axioms": [],
           "kind": "def"
         },
         "WenLiAbduce.seedEntities": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WenLiAbduce.filterSuoSeeds": {
           "axioms": [],
           "kind": "def"
         },
@@ -516,14 +536,14 @@
           "kind": "def"
         }
       },
-      "authored_def_count": 90,
+      "authored_def_count": 95,
       "authored_theorem_count": 0,
       "authored_type_count": 4,
       "union_axioms": []
     },
     "WenLiAbduce.Theorems": {
       "file": "wen-li-abduce/WenLiAbduce/Theorems.lean",
-      "sha256": "5d2c8a524b944ece290a05f4af13595e4d73acf319c30bc8040343ef5e2242b0",
+      "sha256": "502e3d074d0cd574fd6e1ecb1d8fb0ead8872bf9051f96eda0bbcd4b92333d47",
       "header_imports": [
         "WenLiAbduce.Abduce",
         "WenLi.Laws"
@@ -620,16 +640,24 @@
         "WenLiAbduce.witness_empty_ascii_rejected": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "WenLiAbduce.witness_wu_zi_qi_s3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WenLiAbduce.witness_bare_tiesuo_no_seal": {
+          "axioms": [],
+          "kind": "theorem"
         }
       },
       "authored_def_count": 2,
-      "authored_theorem_count": 21,
+      "authored_theorem_count": 23,
       "authored_type_count": 3,
       "union_axioms": []
     },
     "WenLiAbduce.Main": {
       "file": "wen-li-abduce/WenLiAbduce/Main.lean",
-      "sha256": "a8cd9910837223657378c0f0153f2ba123c45c4dd96b2649b9855919b974a883",
+      "sha256": "84f68e746883b9d20103923debf7e791584fb4c05d78a20c8ff43df864048cb9",
       "header_imports": [
         "WenLiAbduce.Abduce"
       ],

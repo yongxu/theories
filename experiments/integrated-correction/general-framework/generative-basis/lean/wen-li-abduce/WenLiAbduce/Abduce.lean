@@ -120,6 +120,8 @@ def tradToSimpChar (c : Char) : Char :=
   | '順' => '顺' | '違' => '违' | '趨' => '趋' | '臨' => '临' | '濤' => '涛'
   | '瀾' => '澜' | '淵' => '渊' | '葉' => '叶' | '華' => '华' | '隕' => '陨'
   | '墮' => '堕'
+  | '異' => '异' | '麁' => '粗' | '篤' => '笃' | '隨' => '随'
+  | '緣' => '缘' | '類' => '类' | '歎' => '叹'
   | _ => c
 
 def norm0Chars (cs : List Char) : List Char :=
@@ -196,7 +198,7 @@ def s3DirectPatChars : List (String × List Char) :=
   , ("仁义", ['仁', '义']), ("生生", ['生', '生'])
   , ("慎之", ['慎', '之']), ("应当", ['应', '当'])
   , ("愿", ['愿']), ("应", ['应']), ("宜", ['宜'])
-  , ("勿", ['勿']), ("欲", ['欲']), ("敢", ['敢']) ]
+  , ("勿", ['勿']), ("毋", ['毋']), ("欲", ['欲']), ("敢", ['敢']) ]
 
 def uDirectPatChars : List (String × List Char) :=
   [ ("[U]", ['[', 'U', ']']), ("【U】", ['【', 'U', '】'])
@@ -211,7 +213,7 @@ def fw1EternalPatChars : List (List Char) :=
   [ ['永'], ['恒'], ['必', '常'], ['万', '世'] ]
 
 def negMarkerChars : List Char :=
-  ['不', '非', '无', '莫', '未', '弗']
+  ['不', '非', '无', '莫', '未', '弗', '毋']
 
 def negMarkerPatChars : List (List Char) :=
   negMarkerChars.map (fun c => [c])
@@ -241,10 +243,26 @@ def functionSkipChars : List Char :=
     '于', '与', '乎', '哉', '岂', '焉', '能', '可', '足', '有', '为', '是',
     '若', '虽', '然', '但', '唯', '惟', '只', '将', '既', '已', '曾', '尝',
     '昨', '前', '历', '永', '恒', '必', '常', '今', '即', '应', '愿', '宜',
-    '勿', '欲', '敢', '不', '非', '无', '莫', '未', '弗', '如', '当', '读',
+    '勿', '毋', '欲', '敢', '不', '非', '无', '莫', '未', '弗', '如', '当', '读',
     '俗', '曰', '作', '又', '反', '遂', '终', '后', '皆', '凡', '悉', '每',
     '自', '相', '互', '各', '彼', '此', '何', '孰', '安', '宁', '甚', '最',
     '更', '愈', '益', '至', '也', '矣', '耳', '兮', '吗', '假', '设' ]
+
+def cjkPunctSkipChars : List Char :=
+  [ '「', '」', '『', '』', '《', '》', '“', '”', '‘', '’'
+  , '（', '）', '【', '】', '〈', '〉', '—', '…', '·', '‧' ]
+
+def nonRopeSuoWords : List (List Char) :=
+  [ ['探', '索'], ['思', '索'], ['求', '索'], ['索', '求']
+  , ['线', '索'], ['检', '索'], ['勒', '索'] ]
+
+def suoPhysicalCueChars : List Char :=
+  ['抓', '悬', '崖', '铁', '断', '系', '绳']
+
+def isPhysicalSuoContextChars (normCs : List Char) (hasPriorRope : Bool) : Bool :=
+  let masked := stripManyChars normCs nonRopeSuoWords
+  containsChars masked ['索'] &&
+  (hasPriorRope || suoPhysicalCueChars.any (fun ch => elemChar ch normCs))
 
 def actionOutcomeSkipChars : List Char :=
   [ '抓', '登', '见', '载', '覆', '渔', '获', '得', '知', '修', '治', '行',
@@ -280,6 +298,18 @@ def seedEntities : List SeedEntitySpec :=
   , { name := "崖", pat := ['崖'], kind := .s1Entity, stratum := "S1", props := ["cliff_hazard"] }
   ]
 
+def filterSuoSeeds (normCs : List Char) (hasPriorRope : Bool) :
+    List SeedEntitySpec → List SeedEntitySpec
+  | [] => []
+  | sp :: rest =>
+    if sp.name == "索" then
+      if isPhysicalSuoContextChars normCs hasPriorRope then
+        sp :: filterSuoSeeds normCs hasPriorRope rest
+      else
+        filterSuoSeeds normCs hasPriorRope rest
+    else
+      sp :: filterSuoSeeds normCs hasPriorRope rest
+
 def b0MarkerChars : List (String × Char) :=
   [ ("抓", '抓'), ("稳", '稳'), ("止", '止'), ("定", '定'), ("健", '健')
   , ("行", '行'), ("载", '载'), ("覆", '覆'), ("坠", '坠'), ("断", '断'), ("折", '折') ]
@@ -298,7 +328,8 @@ def collectAnonRuns (cur : List Char) : List Char → List (List Char)
   | [] =>
     if cur.isEmpty then [] else [cur.reverse]
   | c :: cs =>
-    if elemChar c functionSkipChars || elemChar c actionOutcomeSkipChars || isTrimSpace c || c.toNat < 128 then
+    if elemChar c functionSkipChars || elemChar c actionOutcomeSkipChars ||
+       elemChar c cjkPunctSkipChars || isTrimSpace c || c.toNat < 128 then
       if cur.isEmpty then collectAnonRuns [] cs
       else cur.reverse :: collectAnonRuns [] cs
     else
@@ -312,7 +343,11 @@ def chunkAnonChars : List Char → List String
 
 def extractAnonCarriersChars (normCs : List Char) : List String :=
   let noIdioms := stripManyChars normCs (atomicIdiomChars.map (·.2))
-  let noSeeds := stripManyChars noIdioms (seedEntities.map (·.pat))
+  let nonSuoPats := (seedEntities.filter (fun s => s.name != "索")).map (·.pat)
+  let noNonSuo := stripManyChars noIdioms nonSuoPats
+  let noSeeds :=
+    if containsAnyChars noNonSuo nonRopeSuoWords then noNonSuo
+    else stripSubstr noNonSuo ['索']
   let noSafeDang := stripManyChars noSeeds safeDangPatChars
   let noTemp := stripManyChars noSafeDang temporalStepPatChars
   let runs := collectAnonRuns [] noTemp
@@ -521,17 +556,19 @@ def applyRetireOnly (idx : Nat) (normCs : List Char) (st : AbduceState) : Abduce
   | some (trig, _) =>
     match st.activeCarrier with
     | some g =>
-      let retiredProp := if trig == "折翼" then "flying" else "intact"
-      let fp := if trig == "折翼" then ["aerial_flight", "load_bearing"] else ["load_bearing", "grab_stable"]
-      let rs : RetiredStep := { clauseIndex := idx, trigger := trig, entity := g.name, retiredProp := retiredProp, footprint := fp, postState := "" }
-      let gUpdated := retirePropFromCarrier "load_bearing" (retirePropFromCarrier retiredProp g)
-      let relEdge : RelationEdge := { clauseIndex := idx, rel := .stepSeq, source := g.name, target := strCat ["退(", trig, ":", retiredProp, ")"], polarity := "neg", note := "L2b 退: StepRetired + Footprint 级联退场，无静态 ⊥" }
-      { st with
-        activeCarrier := some gUpdated
-        grounded := st.grounded.map (fun (x : GroundedCarrier) => if x.name == g.name then gUpdated else x)
-        retiredNames := dedupStrs (st.retiredNames ++ [g.name])
-        retiredSteps := st.retiredSteps ++ [rs]
-        relations := st.relations ++ [relEdge] }
+      if !(g.props.contains "unregistered_carrier") then
+        let retiredProp := if trig == "折翼" then "flying" else "intact"
+        let fp := if trig == "折翼" then ["aerial_flight", "load_bearing"] else ["load_bearing", "grab_stable"]
+        let rs : RetiredStep := { clauseIndex := idx, trigger := trig, entity := g.name, retiredProp := retiredProp, footprint := fp, postState := "" }
+        let gUpdated := retirePropFromCarrier "load_bearing" (retirePropFromCarrier retiredProp g)
+        let relEdge : RelationEdge := { clauseIndex := idx, rel := .stepSeq, source := g.name, target := strCat ["退(", trig, ":", retiredProp, ")"], polarity := "neg", note := "L2b 退: StepRetired + Footprint 级联退场，无静态 ⊥" }
+        { st with
+          activeCarrier := some gUpdated
+          grounded := st.grounded.map (fun (x : GroundedCarrier) => if x.name == g.name then gUpdated else x)
+          retiredNames := dedupStrs (st.retiredNames ++ [g.name])
+          retiredSteps := st.retiredSteps ++ [rs]
+          relations := st.relations ++ [relEdge] }
+      else st
     | none => st
   | none => st
 
@@ -770,7 +807,8 @@ def stepOneClause (allNormCs : List Char) (st : AbduceState) (idx : Nat) (rawCs 
   let ops := detectClauseOpsChars normCs neg
   let clauseIdioms := atomicIdiomChars.filterMap (fun (idm, pat) =>
     if containsChars normCs pat then some idm else none)
-  let seeds := matchSeedEntitiesChars normCs
+  let hasPriorRope := st.carriers.any (fun c => c.name == "铁索" || c.name == "索")
+  let seeds := filterSuoSeeds normCs hasPriorRope (matchSeedEntitiesChars normCs)
   let anons := extractAnonCarriersChars normCs
 
   let st1 := applyIdiomStep idx normCs st
@@ -821,12 +859,12 @@ def computeMode (hasYanS2 fw1Blocked hasRu hasYuanS3 hasDuU : Bool) : Mode :=
   let m2 := if hasYuanS3 then Mode.join m1 .yuan else m1
   if hasDuU then Mode.join m2 .du else m2
 
-def computeSealable (hasClauses hasSemantic : Bool) (m : Mode)
+def computeSealable (hasClauses hasSemantic hasPredOrWitness : Bool) (m : Mode)
     (fw1Blocked noRu noConflicts noRetired noDebts noUnpruned noNeg : Bool) : Bool :=
-  hasClauses && hasSemantic && (m == .li 0) && !fw1Blocked && noRu &&
+  hasClauses && hasSemantic && hasPredOrWitness && (m == .li 0) && !fw1Blocked && noRu &&
   noConflicts && noRetired && noDebts && noUnpruned && noNeg
 
-def computeVerdict (hasClauses hasSemantic hasConflicts hasRetired hasDebts hasUnpruned hasNeg : Bool)
+def computeVerdict (hasClauses hasSemantic hasPredOrWitness hasConflicts hasRetired hasDebts hasUnpruned hasNeg : Bool)
     (m : Mode) : Verdict × String :=
   if !hasClauses || !hasSemantic then
     (.botConflict, "输入为空或不含有效文理载体 (EmptyV)")
@@ -834,8 +872,8 @@ def computeVerdict (hasClauses hasSemantic hasConflicts hasRetired hasDebts hasU
     (.botFalse, "命中 S1 结构律反例冲突，前提被证伪 (FalseV)")
   else if hasRetired then
     (.tui, "动态步骤触发属性退场 (StepRetired / 退)，依 Footprint 级联退场而无静态 ⊥")
-  else if hasDebts || hasUnpruned || hasNeg || (m != .li 0) then
-    (.que, "尚有未核销缺口 / 境界壁垒 / 否定或歧义分叉，保持为 缺 (QueV)")
+  else if hasDebts || hasUnpruned || hasNeg || !hasPredOrWitness || (m != .li 0) then
+    (.que, "尚有未核销缺口 / 境界壁垒 / 缺少谓词关系或歧义分叉，保持为 缺 (QueV)")
   else
     (.ding, "全部隐含前提已跨句核销且位于洁净 S1 境域，信息未擦除 (DingV)")
 
@@ -887,26 +925,38 @@ def abduceOfRun (context text : String) (allNormCs : List Char)
     !finSt.duU.isEmpty ||
     hasRu ||
     fw1Blocked
+  let hasPredOrWitness := !finSt.relations.isEmpty || !finSt.discharged.isEmpty
+  let needsPredDebt := !clauseRecs.isEmpty && hasSemanticContent && !hasPredOrWitness
+  let finalDebts :=
+    if needsPredDebt && finSt.debts.isEmpty then
+      finSt.debts ++
+        [{ slot := "?pred_missing"
+         , kind := .role
+         , stratum := "S1"
+         , prompt := "仅有载体而缺少谓词/关系见证，不能封存为定 (DingV)"
+         , clauseIndex := 0 }]
+    else finSt.debts
 
   let blockers0 : List String := []
   let blockers1 := if clauseRecs.isEmpty then blockers0 ++ ["empty_input"] else blockers0
   let blockers1b := if !clauseRecs.isEmpty && !hasSemanticContent then blockers1 ++ ["no_semantic_carriers"] else blockers1
-  let blockers2 := if !finSt.conflicts.isEmpty then blockers1b ++ ["static_conflict"] else blockers1b
+  let blockers1c := if needsPredDebt then blockers1b ++ ["missing_predicate_or_relation"] else blockers1b
+  let blockers2 := if !finSt.conflicts.isEmpty then blockers1c ++ ["static_conflict"] else blockers1c
   let blockers3 := if !finSt.retiredSteps.isEmpty then blockers2 ++ ["step_retired"] else blockers2
   let blockers4 := if !finSt.duU.isEmpty then blockers3 ++ ["isolated_reading:U"] else blockers3
   let blockers5 := if !finSt.yuanS3.isEmpty then blockers4 ++ ["normative_s3_wall:独⊭"] else blockers4
   let blockers6 := if fw1Blocked then blockers5 ++ ["fw1_finite_cannot_certify_eternal:验⊭"] else blockers5
   let blockers7 := if hasRu then blockers6 ++ ["unmapped_yet:如"] else blockers6
-  let blockers8 := if !finSt.debts.isEmpty then blockers7 ++ ["open_debts"] else blockers7
+  let blockers8 := if !finalDebts.isEmpty then blockers7 ++ ["open_debts"] else blockers7
   let blockers9 := if hasUnprunedFork then blockers8 ++ ["open_meta_fork:当"] else blockers8
   let sealBlockers := if hasNegated then blockers9 ++ ["negated_clause_blocks_positive_seal"] else blockers9
 
-  let sealable := computeSealable (!clauseRecs.isEmpty) hasSemanticContent finalMode
+  let sealable := computeSealable (!clauseRecs.isEmpty) hasSemanticContent hasPredOrWitness finalMode
     fw1Blocked (!hasRu) finSt.conflicts.isEmpty finSt.retiredSteps.isEmpty
-    finSt.debts.isEmpty (!hasUnprunedFork) (!hasNegated)
+    finalDebts.isEmpty (!hasUnprunedFork) (!hasNegated)
 
-  let (verdict, vReason) := computeVerdict (!clauseRecs.isEmpty) hasSemanticContent
-    (!finSt.conflicts.isEmpty) (!finSt.retiredSteps.isEmpty) (!finSt.debts.isEmpty)
+  let (verdict, vReason) := computeVerdict (!clauseRecs.isEmpty) hasSemanticContent hasPredOrWitness
+    (!finSt.conflicts.isEmpty) (!finSt.retiredSteps.isEmpty) (!finalDebts.isEmpty)
     hasUnprunedFork hasNegated finalMode
 
   let infoPreserved := computeInfoPreserved finSt allNormCs unmappedYet
@@ -924,7 +974,7 @@ def abduceOfRun (context text : String) (allNormCs : List Char)
   , carriers := finSt.carriers
   , relations := finSt.relations
   , dischargedWitnesses := finSt.discharged
-  , openDebts := finSt.debts
+  , openDebts := finalDebts
   , metaForks := finSt.metaForks
   , retiredSteps := finSt.retiredSteps
   , conflicts := finSt.conflicts

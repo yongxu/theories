@@ -3068,6 +3068,26 @@ def verify_sealed_via_dual_kernel(
     return receipt
 
 
+def evaluate_wenli_unified(
+    text: str,
+    *,
+    context: str = "",
+    mode_level: int = 0,
+    include_kernel: bool = True,
+    prefer_wasm: bool = True,
+) -> dict[str, Any]:
+    """Thin entry point delegating to unified `wenli_pipeline.run_wenli_pipeline` (`Op 8 -> Op 17 -> Op 7`)."""
+    from . import wenli_pipeline
+
+    return wenli_pipeline.run_wenli_pipeline(
+        text,
+        context=context,
+        mode_level=mode_level,
+        include_kernel=include_kernel,
+        prefer_wasm=prefer_wasm,
+    ).to_dict()
+
+
 __all__ = [
     "CalibratedEdge",
     "CalibratedNode",
@@ -3102,6 +3122,7 @@ __all__ = [
     "check_seal_eligibility",
     "emit_sealed_wen",
     "evaluate_wenli",
+    "evaluate_wenli_unified",
     "lex0_wenli",
     "load_naming_tree",
     "norm0_wenli",

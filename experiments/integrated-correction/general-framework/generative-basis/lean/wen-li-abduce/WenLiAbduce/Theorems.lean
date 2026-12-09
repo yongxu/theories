@@ -114,16 +114,35 @@ private theorem abduceOfRun_mode (ctx s : String) (allN : List Char)
     computeMode (!finSt.yanS2.isEmpty) (checkFW1Chars allN) (elemChar '如' allN)
       (!finSt.yuanS3.isEmpty) (!finSt.duU.isEmpty) := rfl
 
+private theorem abduceOfRun_openDebts (ctx s : String) (allN : List Char)
+    (finSt : AbduceState) (cls : List ClauseRecord) :
+    (abduceOfRun ctx s allN finSt cls).openDebts =
+    let hasSemanticContent :=
+      !finSt.carriers.isEmpty || !finSt.relations.isEmpty || !finSt.yuanS3.isEmpty ||
+      !finSt.duU.isEmpty || elemChar '如' allN || checkFW1Chars allN
+    let hasPredOrWitness := !finSt.relations.isEmpty || !finSt.discharged.isEmpty
+    let needsPredDebt := !cls.isEmpty && hasSemanticContent && !hasPredOrWitness
+    if needsPredDebt && finSt.debts.isEmpty then
+      finSt.debts ++
+        [{ slot := "?pred_missing"
+         , kind := .role
+         , stratum := "S1"
+         , prompt := "仅有载体而缺少谓词/关系见证，不能封存为定 (DingV)"
+         , clauseIndex := 0 }]
+    else finSt.debts := rfl
+
 private theorem abduceOfRun_sealable (ctx s : String) (allN : List Char)
     (finSt : AbduceState) (cls : List ClauseRecord) :
     (abduceOfRun ctx s allN finSt cls).sealable =
     computeSealable (!cls.isEmpty)
       (!finSt.carriers.isEmpty || !finSt.relations.isEmpty || !finSt.yuanS3.isEmpty ||
        !finSt.duU.isEmpty || elemChar '如' allN || checkFW1Chars allN)
+      (!finSt.relations.isEmpty || !finSt.discharged.isEmpty)
       (computeMode (!finSt.yanS2.isEmpty) (checkFW1Chars allN) (elemChar '如' allN)
         (!finSt.yuanS3.isEmpty) (!finSt.duU.isEmpty))
       (checkFW1Chars allN) (!elemChar '如' allN)
-      finSt.conflicts.isEmpty finSt.retiredSteps.isEmpty finSt.debts.isEmpty
+      finSt.conflicts.isEmpty finSt.retiredSteps.isEmpty
+      (abduceOfRun ctx s allN finSt cls).openDebts.isEmpty
       (!(finSt.metaForks.any (fun mf => mf.prunedTo.isNone)))
       (!(cls.any (fun c => c.negated))) := rfl
 
@@ -133,7 +152,9 @@ private theorem abduceOfRun_verdict (ctx s : String) (allN : List Char)
     (computeVerdict (!cls.isEmpty)
       (!finSt.carriers.isEmpty || !finSt.relations.isEmpty || !finSt.yuanS3.isEmpty ||
        !finSt.duU.isEmpty || elemChar '如' allN || checkFW1Chars allN)
-      (!finSt.conflicts.isEmpty) (!finSt.retiredSteps.isEmpty) (!finSt.debts.isEmpty)
+      (!finSt.relations.isEmpty || !finSt.discharged.isEmpty)
+      (!finSt.conflicts.isEmpty) (!finSt.retiredSteps.isEmpty)
+      (!(abduceOfRun ctx s allN finSt cls).openDebts.isEmpty)
       (finSt.metaForks.any (fun mf => mf.prunedTo.isNone))
       (cls.any (fun c => c.negated))
       (computeMode (!finSt.yanS2.isEmpty) (checkFW1Chars allN) (elemChar '如' allN)
@@ -155,9 +176,9 @@ private theorem computeMode_of_ru (hasYan fw1 hasYuan hasDu : Bool) :
     computeMode hasYan fw1 true hasYuan hasDu ≠ .li 0 := by
   cases hasYan <;> cases fw1 <;> cases hasYuan <;> cases hasDu <;> (intro h; cases h)
 
-private theorem computeSealable_false_of_mode_ne {hc hs fw1 nr ncf nrt nd nup nng : Bool}
+private theorem computeSealable_false_of_mode_ne {hc hs hp fw1 nr ncf nrt nd nup nng : Bool}
     {m : Mode} (hm : m ≠ .li 0) :
-    computeSealable hc hs m fw1 nr ncf nrt nd nup nng = false := by
+    computeSealable hc hs hp m fw1 nr ncf nrt nd nup nng = false := by
   have hBeq : (m == .li 0) = false := by
     cases m with
     | li n =>
@@ -169,24 +190,24 @@ private theorem computeSealable_false_of_mode_ne {hc hs fw1 nr ncf nrt nd nup nn
     | du => rfl
   unfold computeSealable
   rw [hBeq]
-  cases hc <;> cases hs <;> cases fw1 <;> cases nr <;> cases ncf <;> cases nrt <;> cases nd <;> cases nup <;> cases nng <;> rfl
+  cases hc <;> cases hs <;> cases hp <;> cases fw1 <;> cases nr <;> cases ncf <;> cases nrt <;> cases nd <;> cases nup <;> cases nng <;> rfl
 
-private theorem computeSealable_false_of_noDebts_false {hc hs fw1 nr ncf nrt nup nng : Bool}
+private theorem computeSealable_false_of_noDebts_false {hc hs hp fw1 nr ncf nrt nup nng : Bool}
     {m : Mode} :
-    computeSealable hc hs m fw1 nr ncf nrt false nup nng = false := by
+    computeSealable hc hs hp m fw1 nr ncf nrt false nup nng = false := by
   unfold computeSealable
   rw [Bool.and_false]
   rfl
 
-private theorem computeSealable_false_of_noNeg_false {hc hs fw1 nr ncf nrt nd nup : Bool}
+private theorem computeSealable_false_of_noNeg_false {hc hs hp fw1 nr ncf nrt nd nup : Bool}
     {m : Mode} :
-    computeSealable hc hs m fw1 nr ncf nrt nd nup false = false := by
+    computeSealable hc hs hp m fw1 nr ncf nrt nd nup false = false := by
   unfold computeSealable
   exact Bool.and_false _
 
-private theorem computeVerdict_ne_ding_of_mode_ne {hc hs hcf hrt hd hup hng : Bool}
+private theorem computeVerdict_ne_ding_of_mode_ne {hc hs hp hcf hrt hd hup hng : Bool}
     {m : Mode} (hm : m ≠ .li 0) :
-    (computeVerdict hc hs hcf hrt hd hup hng m).1 ≠ .ding := by
+    (computeVerdict hc hs hp hcf hrt hd hup hng m).1 ≠ .ding := by
   have hNeq : (m != .li 0) = true := by
     cases m with
     | li n =>
@@ -198,19 +219,19 @@ private theorem computeVerdict_ne_ding_of_mode_ne {hc hs hcf hrt hd hup hng : Bo
     | du => rfl
   unfold computeVerdict
   rw [hNeq]
-  cases hc <;> cases hs <;> cases hcf <;> cases hrt <;> cases hd <;> cases hup <;> cases hng <;> (intro h; cases h)
+  cases hc <;> cases hs <;> cases hp <;> cases hcf <;> cases hrt <;> cases hd <;> cases hup <;> cases hng <;> (intro h; cases h)
 
-private theorem computeVerdict_ne_ding_of_hasDebts {hc hs hcf hrt hup hng : Bool}
+private theorem computeVerdict_ne_ding_of_hasDebts {hc hs hp hcf hrt hup hng : Bool}
     {m : Mode} :
-    (computeVerdict hc hs hcf hrt true hup hng m).1 ≠ .ding := by
+    (computeVerdict hc hs hp hcf hrt true hup hng m).1 ≠ .ding := by
   unfold computeVerdict
-  cases hc <;> cases hs <;> cases hcf <;> cases hrt <;> cases hup <;> cases hng <;> (intro h; cases h)
+  cases hc <;> cases hs <;> cases hp <;> cases hcf <;> cases hrt <;> cases hup <;> cases hng <;> (intro h; cases h)
 
-private theorem computeVerdict_ne_ding_of_hasNeg {hc hs hcf hrt hd hup : Bool}
+private theorem computeVerdict_ne_ding_of_hasNeg {hc hs hp hcf hrt hd hup : Bool}
     {m : Mode} :
-    (computeVerdict hc hs hcf hrt hd hup true m).1 ≠ .ding := by
+    (computeVerdict hc hs hp hcf hrt hd hup true m).1 ≠ .ding := by
   unfold computeVerdict
-  cases hc <;> cases hs <;> cases hcf <;> cases hrt <;> cases hd <;> cases hup <;> (intro h; cases h)
+  cases hc <;> cases hs <;> cases hp <;> cases hcf <;> cases hrt <;> cases hd <;> cases hup <;> (intro h; cases h)
 
 /-! ## 3. Core Safety & Boundary Theorems Over `abduceWithContext` / `abduceText` -/
 
@@ -585,7 +606,8 @@ private theorem collectAnonRuns_nonEmpty (cur : List Char) (cs : List Char) :
   | cons c rest ih =>
     intro r hr
     unfold collectAnonRuns at hr
-    cases hsk : (elemChar c functionSkipChars || elemChar c actionOutcomeSkipChars || isTrimSpace c || c.toNat < 128) with
+    cases hsk : (elemChar c functionSkipChars || elemChar c actionOutcomeSkipChars ||
+        elemChar c cjkPunctSkipChars || isTrimSpace c || c.toNat < 128) with
     | true =>
       rw [ite_bt hsk] at hr
       cases he : cur.isEmpty with
@@ -646,9 +668,13 @@ private theorem extractAnonCarriersChars_ne_empty (normCs : List Char) :
         | head => exact hys z (.head _)
         | tail _ ht => exact ih (a :: seen) (fun u hu => hys u (.tail _ hu)) ht
   have hRuns : ∀ r ∈ collectAnonRuns []
-      (stripManyChars (stripManyChars (stripManyChars (stripManyChars normCs
-        (atomicIdiomChars.map (·.2))) (seedEntities.map (·.pat))) safeDangPatChars)
-        temporalStepPatChars), r ≠ [] :=
+      (stripManyChars (stripManyChars
+        (let noIdioms := stripManyChars normCs (atomicIdiomChars.map (·.2))
+         let nonSuoPats := (seedEntities.filter (fun s => s.name != "索")).map (·.pat)
+         let noNonSuo := stripManyChars noIdioms nonSuoPats
+         if containsAnyChars noNonSuo nonRopeSuoWords then noNonSuo
+         else stripSubstr noNonSuo ['索'])
+        safeDangPatChars) temporalStepPatChars), r ≠ [] :=
     collectAnonRuns_nonEmpty [] _
   have hFold : ∀ (rs : List (List Char)) (acc : List String),
       (∀ x ∈ acc, (!x.isEmpty) = true) → (∀ r ∈ rs, r ≠ []) →
@@ -812,24 +838,29 @@ private theorem applyRetireOnly_preserves_inv (idx : Nat) (normCs : List Char)
       cases hc : st.activeCarrier with
       | none => exact hInv
       | some g =>
-        have hg := hInv.activeCarrierNonEmpty
-        rw [hc] at hg
-        have hgName : (!g.name.isEmpty) = true := wenli_abduce_bool_and_left hg
-        have hPropNe : (!(if trig == "折翼" then "flying" else "intact").isEmpty) = true := by
-          split <;> rfl
-        have hgUpd : (!(retirePropFromCarrier "load_bearing" (retirePropFromCarrier (if trig == "折翼" then "flying" else "intact") g)).name.isEmpty &&
-            !(retirePropFromCarrier "load_bearing" (retirePropFromCarrier (if trig == "折翼" then "flying" else "intact") g)).rawClause.isEmpty) = true := by
-          change ((!g.name.isEmpty) && (!g.rawClause.isEmpty)) = true
-          exact hg
-        refine ⟨hInv.witnessesHaveProv, ?_, ?_, hgUpd, hInv.activeAgentNonEmpty⟩
-        · rw [list_all_append, hInv.retiredHaveEntity]
-          change (true && (((!g.name.isEmpty) && (!(if trig == "折翼" then "flying" else "intact").isEmpty)) && true)) = true
-          rw [hgName, hPropNe]; rfl
-        · apply list_all_map
-          intro x hx
-          cases heq : (x.name == g.name) with
-          | true => rw [ite_tt]; exact hgUpd
-          | false => rw [ite_ft]; exact list_all_mem _ st.grounded hInv.groundedNonEmpty hx
+        dsimp only
+        cases hGrounded : (!(g.props.contains "unregistered_carrier")) with
+        | false => rw [ite_ft]; exact hInv
+        | true =>
+          rw [ite_tt]
+          have hg := hInv.activeCarrierNonEmpty
+          rw [hc] at hg
+          have hgName : (!g.name.isEmpty) = true := wenli_abduce_bool_and_left hg
+          have hPropNe : (!(if trig == "折翼" then "flying" else "intact").isEmpty) = true := by
+            split <;> rfl
+          have hgUpd : (!(retirePropFromCarrier "load_bearing" (retirePropFromCarrier (if trig == "折翼" then "flying" else "intact") g)).name.isEmpty &&
+              !(retirePropFromCarrier "load_bearing" (retirePropFromCarrier (if trig == "折翼" then "flying" else "intact") g)).rawClause.isEmpty) = true := by
+            change ((!g.name.isEmpty) && (!g.rawClause.isEmpty)) = true
+            exact hg
+          refine ⟨hInv.witnessesHaveProv, ?_, ?_, hgUpd, hInv.activeAgentNonEmpty⟩
+          · rw [list_all_append, hInv.retiredHaveEntity]
+            change (true && (((!g.name.isEmpty) && (!(if trig == "折翼" then "flying" else "intact").isEmpty)) && true)) = true
+            rw [hgName, hPropNe]; rfl
+          · apply list_all_map
+            intro x hx
+            cases heq : (x.name == g.name) with
+            | true => rw [ite_tt]; exact hgUpd
+            | false => rw [ite_ft]; exact list_all_mem _ st.grounded hInv.groundedNonEmpty hx
 
 private theorem applyRetireAndFall_preserves_inv (idx : Nat) (normCs : List Char)
     (cNorm : String) (st : AbduceState) (hInv : NoErasureStateInv st) :
@@ -1141,6 +1172,32 @@ private theorem applyDepletionStep_preserves_inv (idx : Nat) (normCs : List Char
       · exact hAccD
   exact hMatch _ hDep
 
+private theorem filterSuoSeeds_mem (normCs : List Char) (hasPrior : Bool)
+    (specs : List SeedEntitySpec) :
+    ∀ sp ∈ filterSuoSeeds normCs hasPrior specs, sp ∈ specs := by
+  induction specs with
+  | nil => intro sp h; cases h
+  | cons hd tl ih =>
+    intro sp h
+    unfold filterSuoSeeds at h
+    cases hEq : (hd.name == "索") with
+    | true =>
+      rw [ite_bt hEq] at h
+      cases hCtx : isPhysicalSuoContextChars normCs hasPrior with
+      | true =>
+        rw [ite_bt hCtx] at h
+        cases h with
+        | head => exact .head _
+        | tail _ ht => exact .tail _ (ih sp ht)
+      | false =>
+        rw [ite_bf hCtx] at h
+        exact .tail _ (ih sp h)
+    | false =>
+      rw [ite_bf hEq] at h
+      cases h with
+      | head => exact .head _
+      | tail _ ht => exact .tail _ (ih sp ht)
+
 private theorem stepOneClause_preserves_inv (allNormCs : List Char) (st : AbduceState)
     (idx : Nat) (rawCs : List Char) (hRaw : rawCs ≠ []) (hInv : NoErasureStateInv st) :
     NoErasureStateInv (stepOneClause allNormCs st idx rawCs).1 := by
@@ -1154,8 +1211,12 @@ private theorem stepOneClause_preserves_inv (allNormCs : List Char) (st : Abduce
   have h3 := applyS3Step_preserves_inv idx rawCs (norm0Chars rawCs) _ h2
   have h4 := applyUStep_preserves_inv idx rawCs (norm0Chars rawCs) _ h3
   have h5 := applyDangForkStep_preserves_inv allNormCs idx (norm0Chars rawCs) (String.ofList (norm0Chars rawCs)) hCNorm _ h4
-  have h6a := applySeedList_preserves_inv idx (String.ofList rawCs) hCRaw (matchSeedEntitiesChars (norm0Chars rawCs))
-    (fun sp hsp => seedEntities_name_ne_empty sp (matchSeedEntitiesChars_in_seedEntities _ sp hsp)) _ h5
+  have h6a := applySeedList_preserves_inv idx (String.ofList rawCs) hCRaw
+    (filterSuoSeeds (norm0Chars rawCs) (st.carriers.any (fun c => c.name == "铁索" || c.name == "索"))
+      (matchSeedEntitiesChars (norm0Chars rawCs)))
+    (fun sp hsp =>
+      seedEntities_name_ne_empty sp
+        (matchSeedEntitiesChars_in_seedEntities _ sp (filterSuoSeeds_mem _ _ _ sp hsp))) _ h5
   have h6b := applyB0Step_preserves_inv idx (norm0Chars rawCs) _ h6a
   have h6c := applyAnonList_preserves_inv idx (String.ofList rawCs) hCRaw (extractAnonCarriersChars (norm0Chars rawCs))
     (extractAnonCarriersChars_ne_empty _) _ h6b
@@ -1163,7 +1224,9 @@ private theorem stepOneClause_preserves_inv (allNormCs : List Char) (st : Abduce
   have h8 := applyAnaphoraStep_preserves_inv idx (norm0Chars rawCs) _ h7
   have h10 := applyRetireAndFall_preserves_inv idx (norm0Chars rawCs) (String.ofList (norm0Chars rawCs)) _ h8
   have h11 := applyModalStep_preserves_inv idx (norm0Chars rawCs) (isClauseNegatedChars (norm0Chars rawCs)) _ h10
-  have h12 := applyDepletionStep_preserves_inv idx (norm0Chars rawCs) (matchSeedEntitiesChars (norm0Chars rawCs))
+  have h12 := applyDepletionStep_preserves_inv idx (norm0Chars rawCs)
+    (filterSuoSeeds (norm0Chars rawCs) (st.carriers.any (fun c => c.name == "铁索" || c.name == "索"))
+      (matchSeedEntitiesChars (norm0Chars rawCs)))
     (extractAnonCarriersChars (norm0Chars rawCs)) _ h11
   have h13 := applyConnectorStep_preserves_inv idx (norm0Chars rawCs)
     (isClauseNegatedChars (norm0Chars rawCs)) (extractAnonCarriersChars (norm0Chars rawCs)) _ h12
@@ -1210,14 +1273,17 @@ theorem bipolar_split_triggers_fiber_split (ctx s : String)
     (hSplit : (abduceWithContext ctx s).openDebts.any (fun d => d.kind == .polaritySplit) = true) :
     PreservedSealOutcome (abduceWithContext ctx s) ∧
     (abduceWithContext ctx s).openDebts ≠ [] := by
-  have hDebtsNe : (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).1.debts ≠ [] := by
+  have hDebtsNe : (abduceWithContext ctx s).openDebts ≠ [] := by
     intro hNil
-    change (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).1.debts.any (fun d => d.kind == .polaritySplit) = true at hSplit
     rw [hNil] at hSplit
     cases hSplit
-  have hDebtsEmpty : (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).1.debts.isEmpty = false :=
+  have hDebtsEmpty : (abduceOfRun ctx s (allNormOf ctx s)
+      (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).1
+      (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).2).openDebts.isEmpty = false :=
     isEmpty_false_of_ne_nil hDebtsNe
-  have hDebtsB : (!(runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).1.debts.isEmpty) = true :=
+  have hDebtsB : (!(abduceOfRun ctx s (allNormOf ctx s)
+      (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).1
+      (runAbduceCtx (allNormOf ctx s) (checkFW1Chars (allNormOf ctx s)) ctx s).2).openDebts.isEmpty) = true :=
     not_isEmpty_of_ne_nil hDebtsNe
   unfold abduceWithContext
   dsimp only
@@ -1341,6 +1407,18 @@ theorem witness_empty_ascii_rejected :
     (abduceText "hello world").verdict = .botConflict ∧
     (abduceText "hello world").sealable = false :=
   ⟨rfl, rfl⟩
+
+theorem witness_wu_zi_qi_s3 :
+    (abduceText "毋自欺也").mode = .yuan ∧
+    (abduceText "毋自欺也").verdict = .que ∧
+    (abduceText "毋自欺也").sealable = false :=
+  ⟨rfl, rfl, rfl⟩
+
+theorem witness_bare_tiesuo_no_seal :
+    (abduceText "铁索").verdict = .que ∧
+    (abduceText "铁索").sealable = false ∧
+    (abduceText "铁索").openDebts.any (fun d => d.slot == "?pred_missing") = true :=
+  ⟨rfl, rfl, rfl⟩
 
 end ConcreteWitnesses
 

@@ -35,8 +35,11 @@ const resultsByText = new Map();
 for (const text of wenliAbducePresets) {
   const res = await handler({ tab: 'abduce', input: text });
   assert.equal(res.schema_version, 'wenli-abduce-v1', `${text}: schema_version`);
+  assert.equal(res.pipeline_schema, 'wenli-unified-pipeline-v1', `${text}: pipeline_schema`);
   assert.equal(res.cgg_op, 17, `${text}: cgg_op`);
   assert.equal(res.ok, true, `${text}: ok`);
+  assert.equal(typeof res.slot_dispatch, 'object', `${text}: slot_dispatch Op 8`);
+  assert.equal(typeof res.fiber_ir_gate, 'object', `${text}: fiber_ir_gate Op 7`);
   assert.equal(res.certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS', `${text}: Rule 2 certification`);
   assert.equal(res.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS', `${text}: overall_certification`);
   resultsByText.set(text, res);
@@ -52,6 +55,9 @@ const rDeng = resultsByText.get('登危崖，见铁索，抓则稳');
 assert.equal(rDeng.verdict.kind, 'DingV');
 assert.equal(rDeng.verdict.badge, '定');
 assert.equal(rDeng.mode.sealable, true);
+assert.equal(rDeng.unified_sealable, true);
+assert.equal(rDeng.fiber_ir_gate.verdict, 'SEALABLE_S1');
+assert.equal(rDeng.fiber_ir_gate.sealable, true);
 assert.equal(rDeng.information_preserved, true);
 assert.ok(rDeng.discharged_witnesses.length >= 1, '登危崖，见铁索，抓则稳 discharges witnesses');
 
@@ -115,7 +121,24 @@ const ctxPreset = wenliAbduceExamples['Context 跨句消解示例 (Context=登�
 const ctxJsonOut = await handler({ tab: 'abduce', input: JSON.stringify(ctxPreset) });
 assert.deepEqual(ctxJsonOut.verdict, ctxOut.verdict);
 assert.deepEqual(ctxJsonOut.discharged_witnesses, ctxOut.discharged_witnesses);
-console.log('PASS interactive Context box cross-clause NoErasure discharge');
+assert.equal(ctxOut.unified_sealable, true);
+assert.equal(ctxOut.fiber_ir_gate.verdict, 'SEALABLE_S1');
+
+// WENLI-FOLD P2 boundary checks in unified pipeline
+const wuOut = await handler({ tab: 'abduce', input: '毋自欺也' });
+assert.equal(wuOut.mode.base, 'yuan');
+assert.equal(wuOut.mode.stratum, 'S3');
+assert.equal(wuOut.mode.sealable, false);
+assert.equal(wuOut.unified_sealable, false);
+assert.equal(wuOut.fiber_ir_gate.code, 'E-SEAL-S3-NORMATIVE');
+
+const bareTieOut = await handler({ tab: 'abduce', input: '铁索' });
+assert.equal(bareTieOut.verdict.kind, 'QueV');
+assert.equal(bareTieOut.mode.sealable, false);
+assert.equal(bareTieOut.unified_sealable, false);
+assert.equal(bareTieOut.fiber_ir_gate.sealable, false);
+
+console.log('PASS interactive Context box cross-clause NoErasure discharge & P2 unified gates');
 
 // 4. Mock DOM rendering of all 6 panels via renderWenLiAbducePanel
 {
@@ -145,6 +168,8 @@ console.log('PASS interactive Context box cross-clause NoErasure discharge');
     assert.match(dingTxt, /Compositional Skeleton/);
     assert.match(dingTxt, /Discharged Witnesses · 信息未擦除/);
     assert.match(dingTxt, /4-Wall Mode Split/);
+    assert.match(dingTxt, /Stage 1 · WENLI5 Slot Dispatch \(Op 8/);
+    assert.match(dingTxt, /Stage 3 · WENLI4 FiberIR SealGate \(Op 7\)/);
     assert.match(dingTxt, /理 S1 \(li_s1\)/);
     assert.match(dingTxt, /愿 S3 ∅_dyn \(yuan_s3\)/);
 
