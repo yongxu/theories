@@ -589,8 +589,8 @@ example : ∀ {H V A : Type} (B : BMSCornerGroup H V)
   @MultiObserverQRFGluing.sw3_bms_abelianization_fiber_split
 
 example :
-    BMSBalancedObstructionSummary bmsSignFlipGroup true (1 : Int) ∧
-    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true (1 : Int) :=
+    BMSBalancedObstructionSummary bmsSignFlipGroup true BMSSignFlipTriad.z1 ∧
+    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true BMSSignFlipTriad.z1 :=
   @MultiObserverQRFGluing.sw3_bms_sign_flip_concrete_witness
 
 example : ∀ {ι : Type} [Fintype ι] (N : ι → ℝ), 0 ≤ sw3ShearNewsFluxSq N :=

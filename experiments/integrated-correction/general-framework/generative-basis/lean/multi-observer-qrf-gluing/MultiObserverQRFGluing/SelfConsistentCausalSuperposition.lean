@@ -169,14 +169,16 @@ theorem sw3_coherent_bounce_recovers_classical_caustic (hbar c c1 : ℝ)
       _ = 1 * (hbar * G) := by rw [div_self hCNe, Real.mul_self_sqrt hProd]
       _ = hbar * G := one_mul _
   have hSqrtLim : Tendsto (fun G : ℝ => Real.sqrt (hbar * G)) (nhds 0) (nhds 0) := by
-    have hMul : Tendsto (fun G : ℝ => hbar * G) (nhds 0) (nhds 0) := by
-      simpa [mul_zero] using (tendsto_const_nhds (x := hbar)).mul tendsto_id
+    have hMul : Tendsto (fun G : ℝ => hbar * G) (nhds 0) (nhds (hbar * 0)) :=
+      tendsto_const_nhds.mul tendsto_id
+    rw [mul_zero] at hMul
     have hc : ContinuousAt Real.sqrt 0 := Real.continuous_sqrt.continuousAt
     simpa [Function.comp_def, Real.sqrt_zero] using hc.tendsto.comp hMul
   have hMeanLimCont :
       Tendsto (fun G : ℝ => sw3CoherentBounceMean hbar c c1 G) (nhds 0) (nhds 0) := by
-    have h1 : Tendsto (fun G : ℝ => 4 * hbar * G) (nhds 0) (nhds 0) := by
-      simpa [mul_zero] using (tendsto_const_nhds (x := 4 * hbar)).mul tendsto_id
+    have h1 : Tendsto (fun G : ℝ => 4 * hbar * G) (nhds 0) (nhds (4 * hbar * 0)) :=
+      tendsto_const_nhds.mul tendsto_id
+    rw [mul_zero] at h1
     have h2 : Tendsto (fun G : ℝ => c1 * (c * Real.sqrt (hbar * G))) (nhds 0) (nhds 0) := by
       simpa [mul_zero] using
         (tendsto_const_nhds (x := c1)).mul ((tendsto_const_nhds (x := c)).mul hSqrtLim)
@@ -202,9 +204,12 @@ theorem sw3_coherent_bounce_recovers_classical_caustic (hbar c c1 : ℝ)
         = (c * Real.sqrt (hbar * G)) /
             (Real.sqrt (hbar * G) * (4 * Real.sqrt (hbar * G) + c1 * c)) := by
           congr 1
+          have hMul : 4 * (Real.sqrt (hbar * G) * Real.sqrt (hbar * G)) = 4 * hbar * G := by
+            rw [hSq]
+            ring
           calc 4 * hbar * G + c1 * (c * Real.sqrt (hbar * G))
               = 4 * (Real.sqrt (hbar * G) * Real.sqrt (hbar * G)) +
-                  c1 * (c * Real.sqrt (hbar * G)) := by rw [hSq]
+                  c1 * (c * Real.sqrt (hbar * G)) := by rw [← hMul]
             _ = Real.sqrt (hbar * G) * (4 * Real.sqrt (hbar * G) + c1 * c) := by ring
       _ = c / (4 * Real.sqrt (hbar * G) + c1 * c) := by
           rw [mul_comm c (Real.sqrt (hbar * G)), mul_div_mul_left _ _ hSqrtNe]
@@ -221,7 +226,7 @@ theorem sw3_coherent_bounce_recovers_classical_caustic (hbar c c1 : ℝ)
   have hDivLim :
       Tendsto (fun G : ℝ => c / (4 * Real.sqrt (hbar * G) + c1 * c))
         (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / c1)) := by
-    have hRaw := tendsto_const_nhds.div hDenLim hDenNe
+    have hRaw := (tendsto_const_nhds (x := c)).div hDenLim hDenNe
     have hEqVal : c / (c1 * c) = 1 / c1 := by
       have hCNe : c ≠ 0 := ne_of_gt hC
       field_simp [hCNe, ne_of_gt hC1]
@@ -300,8 +305,7 @@ theorem sw3_coupledOrderHam_eq_blocks {H : Type*} [Fintype H] [DecidableEq H]
       projZ0 ⊗ₖ sw3BranchHamPlus A B ω g + projZ1 ⊗ₖ sw3BranchHamMinus A B ω g := by
   ext ⟨i, j⟩ ⟨i', j'⟩
   fin_cases i <;> fin_cases i' <;>
-    simp [sw3CoupledOrderHam, sw3BranchHamPlus, sw3BranchHamMinus, projZ0, projZ1, pauliZ,
-      Matrix.kronecker_apply] <;> ring
+    (simp [sw3CoupledOrderHam, sw3BranchHamPlus, sw3BranchHamMinus, projZ0, projZ1, pauliZ]; try ring)
 
 theorem sw3_coupledOrderHam_isHermitian {H : Type*} [Fintype H] [DecidableEq H]
     {A B : Matrix H H ℂ} (hA : IsHermitian A) (hB : IsHermitian B) (ω g : ℝ) :
@@ -328,33 +332,8 @@ theorem sw3_conjTranspose_pow {m : Type*} [Fintype m] [DecidableEq m]
 
 theorem sw3_matrix_exp_conjTranspose {m : Type*} [Fintype m] [DecidableEq m]
     (X : Matrix m m ℂ) :
-    (NormedSpace.exp X)ᴴ = NormedSpace.exp (Xᴴ) := by
-  have hCont : Continuous (fun M : Matrix m m ℂ => Mᴴ) := by
-    rw [continuous_pi_iff]
-    intro i
-    rw [continuous_pi_iff]
-    intro j
-    simpa [Matrix.conjTranspose_apply] using
-      continuous_star.comp ((continuous_apply i).comp (continuous_apply j))
-  let fAdd : Matrix m m ℂ →+ Matrix m m ℂ :=
-    { toFun := fun M => Mᴴ
-      map_zero' := Matrix.conjTranspose_zero
-      map_add' := fun M N => Matrix.conjTranspose_add M N }
-  rw [NormedSpace.exp_eq_tsum ℂ, NormedSpace.exp_eq_tsum ℂ]
-  have hMem : X ∈ Metric.eball (0 : Matrix m m ℂ)
-      (NormedSpace.expSeries ℂ (Matrix m m ℂ)).radius := by
-    rw [NormedSpace.expSeries_radius_eq_top]
-    exact edist_lt_top _ _
-  have hSum := (NormedSpace.expSeries_summable_of_mem_ball' _ hMem).hasSum.map fAdd hCont
-  refine hSum.tsum_eq.symm.trans ?_
-  congr 1
-  funext n
-  change ((Nat.factorial n : ℂ)⁻¹ • X ^ n)ᴴ = (Nat.factorial n : ℂ)⁻¹ • (Xᴴ) ^ n
-  rw [Matrix.conjTranspose_smul, sw3_conjTranspose_pow]
-  have hStarFact : star ((Nat.factorial n : ℂ)⁻¹) = (Nat.factorial n : ℂ)⁻¹ := by
-    have hEq : ((Nat.factorial n : ℝ)⁻¹ : ℂ) = (Nat.factorial n : ℂ)⁻¹ := by push_cast; rfl
-    rw [← hEq, Complex.star_def, Complex.conj_ofReal]
-  rw [hStarFact]
+    (NormedSpace.exp X)ᴴ = NormedSpace.exp (Xᴴ) :=
+  (Matrix.exp_conjTranspose X).symm
 
 theorem sw3_exp_hermitian_isUnitary {m : Type*} [Fintype m] [DecidableEq m]
     {K : Matrix m m ℂ} (hK : IsHermitian K) (t : ℝ) :
@@ -387,17 +366,20 @@ theorem sw3_self_consistent_evolution_isUnitary {H : Type*} [Fintype H] [Decidab
           (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ) = star ψ ⬝ᵥ ψ) := by
   have hU := sw3_exp_hermitian_isUnitary (sw3_coupledOrderHam_isHermitian hA hB ω g) t
   refine ⟨hU, fun ψ => ?_⟩
-  calc star (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ) ⬝ᵥ
-          (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ)
-      = (star ψ ᵥ* (sw3SelfConsistentEvolution A B ω g t)ᴴ) ⬝ᵥ
-          (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ) := by rw [Matrix.star_mulVec]
-    _ = star ψ ⬝ᵥ ((sw3SelfConsistentEvolution A B ω g t)ᴴ *ᵥ
-          (sw3SelfConsistentEvolution A B ω g t *ᵥ ψ)) := by
+  unfold sw3SelfConsistentEvolution
+  calc star (NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g) *ᵥ ψ) ⬝ᵥ
+          (NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g) *ᵥ ψ)
+      = (star ψ ᵥ* (NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g))ᴴ) ⬝ᵥ
+          (NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g) *ᵥ ψ) := by
+          rw [Matrix.star_mulVec]
+    _ = star ψ ⬝ᵥ ((NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g))ᴴ *ᵥ
+          (NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g) *ᵥ ψ)) := by
           rw [← Matrix.dotProduct_mulVec]
-    _ = star ψ ⬝ᵥ (((sw3SelfConsistentEvolution A B ω g t)ᴴ *
-          sw3SelfConsistentEvolution A B ω g t) *ᵥ ψ) := by rw [Matrix.mulVec_mulVec]
+    _ = star ψ ⬝ᵥ (((NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g))ᴴ *
+          NormedSpace.exp (-(Complex.I * (t : ℂ)) • sw3CoupledOrderHam A B ω g)) *ᵥ ψ) := by
+          rw [Matrix.mulVec_mulVec]
     _ = star ψ ⬝ᵥ ((1 : Matrix (Fin 2 × H) (Fin 2 × H) ℂ) *ᵥ ψ) := by rw [hU.1]
-    _ = star ψ ⬝ᵥ ψ := Matrix.one_mulVec ψ
+    _ = star ψ ⬝ᵥ ψ := by rw [Matrix.one_mulVec]
 
 theorem sw3_block_kronecker_pow {H : Type*} [Fintype H] [DecidableEq H]
     (X Y : Matrix H H ℂ) : ∀ n : ℕ,
@@ -414,6 +396,7 @@ theorem sw3_exp_block_kronecker {H : Type*} [Fintype H] [DecidableEq H]
     (X Y : Matrix H H ℂ) :
     NormedSpace.exp (projZ0 ⊗ₖ X + projZ1 ⊗ₖ Y) =
       projZ0 ⊗ₖ NormedSpace.exp X + projZ1 ⊗ₖ NormedSpace.exp Y := by
+  open scoped Matrix.Norms.Operator in
   let L0 : Matrix H H ℂ →ₗ[ℂ] Matrix (Fin 2 × H) (Fin 2 × H) ℂ :=
     { toFun := fun M => projZ0 ⊗ₖ M
       map_add' := fun M N => Matrix.kronecker_add _ _ _
@@ -424,35 +407,40 @@ theorem sw3_exp_block_kronecker {H : Type*} [Fintype H] [DecidableEq H]
       map_smul' := fun c M => Matrix.kronecker_smul _ _ _ }
   have hCont0 : Continuous L0 := L0.continuous_of_finiteDimensional
   have hCont1 : Continuous L1 := L1.continuous_of_finiteDimensional
+  open scoped Matrix.Norms.Operator in
   have hMemX : X ∈ Metric.eball (0 : Matrix H H ℂ)
       (NormedSpace.expSeries ℂ (Matrix H H ℂ)).radius := by
     rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _
+  open scoped Matrix.Norms.Operator in
   have hMemY : Y ∈ Metric.eball (0 : Matrix H H ℂ)
       (NormedSpace.expSeries ℂ (Matrix H H ℂ)).radius := by
     rw [NormedSpace.expSeries_radius_eq_top]; exact edist_lt_top _ _
+  open scoped Matrix.Norms.Operator in
   have hHas0 := (NormedSpace.expSeries_summable_of_mem_ball' X hMemX).hasSum.map L0.toAddMonoidHom hCont0
+  open scoped Matrix.Norms.Operator in
   have hHas1 := (NormedSpace.expSeries_summable_of_mem_ball' Y hMemY).hasSum.map L1.toAddMonoidHom hCont1
   have hHasSum := hHas0.add hHas1
-  rw [NormedSpace.exp_eq_tsum ℂ, NormedSpace.exp_eq_tsum ℂ, NormedSpace.exp_eq_tsum ℂ]
+  simp_rw [NormedSpace.exp_eq_tsum ℂ]
   have hTerm : ∀ n : ℕ,
       (L0 ((Nat.factorial n : ℂ)⁻¹ • X ^ n) + L1 ((Nat.factorial n : ℂ)⁻¹ • Y ^ n)) =
         (Nat.factorial n : ℂ)⁻¹ • (projZ0 ⊗ₖ X + projZ1 ⊗ₖ Y) ^ n := by
     intro n
     dsimp [L0, L1]
     rw [Matrix.kronecker_smul, Matrix.kronecker_smul, ← smul_add, ← sw3_block_kronecker_pow X Y n]
-  have hEq : (fun n => L0 ((Nat.factorial n : ℂ)⁻¹ • X ^ n) +
-      L1 ((Nat.factorial n : ℂ)⁻¹ • Y ^ n)) =
+  have hEq : (fun b : ℕ =>
+      (⇑L0.toAddMonoidHom ∘ fun n => (Nat.factorial n : ℂ)⁻¹ • X ^ n) b +
+      (⇑L1.toAddMonoidHom ∘ fun n => (Nat.factorial n : ℂ)⁻¹ • Y ^ n) b) =
       (fun n => (Nat.factorial n : ℂ)⁻¹ • (projZ0 ⊗ₖ X + projZ1 ⊗ₖ Y) ^ n) :=
     funext hTerm
   rw [hEq] at hHasSum
-  exact hHasSum.tsum_eq.trans (congrArg₂ (· + ·) hHas0.tsum_eq.symm hHas1.tsum_eq.symm)
+  exact hHasSum.tsum_eq
 
 theorem sw3_self_consistent_evolution_block_eq {H : Type*} [Fintype H] [DecidableEq H]
     (A B : Matrix H H ℂ) (ω g t : ℝ) :
     sw3SelfConsistentEvolution A B ω g t =
       projZ0 ⊗ₖ sw3BranchEvoPlus A B ω g t + projZ1 ⊗ₖ sw3BranchEvoMinus A B ω g t := by
   unfold sw3SelfConsistentEvolution sw3BranchEvoPlus sw3BranchEvoMinus
-  rw [sw3_coupledOrderHam_eq_blocks, smul_add, Matrix.kronecker_smul, Matrix.kronecker_smul]
+  rw [sw3_coupledOrderHam_eq_blocks, smul_add, ← Matrix.kronecker_smul, ← Matrix.kronecker_smul]
   exact sw3_exp_block_kronecker _ _
 
 /-- Dynamical causal-order branch relation derived directly from the unitary branch
@@ -467,9 +455,9 @@ def sw3DynamicalOrderLive {H : Type*} [Fintype H] [DecidableEq H]
 theorem sw3_dynamicalOrderLive_safe_of_eq {H : Type*} [Fintype H] [DecidableEq H]
     {U₀ U₁ : Matrix H H ℂ} (hEq : U₀ = U₁) :
     ∃ (P : TotalPreorder CausalOrderBranch), SafeOrder (sw3DynamicalOrderLive U₀ U₁) P.le := by
-  refine ⟨⟨fun _ _ => True, fun _ => trivial, fun _ _ _ _ _ => trivial, fun _ _ => Or.inl trivial⟩, ?_⟩
-  intro c a b ha _
-  cases c <;> cases a <;> cases b <;> simp [sw3DynamicalOrderLive, hEq]
+  refine ⟨⟨fun _ _ => True, fun _ => trivial, fun _ _ => trivial, fun _ _ => Or.inl trivial⟩, ?_⟩
+  intro x y _ ctx _
+  cases ctx <;> cases x <;> cases y <;> simp [sw3DynamicalOrderLive, hEq]
 
 theorem sw3_dynamicalOrderLive_refutes_scalar_of_ne {H : Type*} [Fintype H] [DecidableEq H]
     {U₀ U₁ : Matrix H H ℂ} (hNe : U₀ ≠ U₁) :
@@ -520,11 +508,13 @@ theorem sw3_zero_coupling_preserves_definite_order {H : Type*} [Fintype H] [Deci
     rw [hFact]
     ext x
     simp only [sw2MinusPostselect, sw2PlusPrep, Matrix.mulVec, dotProduct,
-      Matrix.kronecker_apply, Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two,
-      one_mul, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+      Matrix.kronecker_apply, Matrix.one_apply, Fintype.sum_prod_type, Fin.sum_univ_two]
+    have h01 : (0 : Fin 2) ≠ 1 := by decide
+    have h10 : (1 : Fin 2) ≠ 0 := by decide
     simp only [minusVec, plusVec, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, star_neg, Pi.zero_apply]
-    ring
+      Matrix.cons_val_fin_one, h01, h10, ↓reduceIte,
+      one_mul, zero_mul, Finset.sum_const_zero, add_zero, zero_add,
+      star_neg, neg_mul, add_neg_cancel, Pi.zero_apply]
   exact ⟨hPlus, hMinus, hEvoEq, hFact, hZeroPost,
     sw3_dynamicalOrderLive_safe_of_eq hEvoEq⟩
 
@@ -655,14 +645,14 @@ theorem sw3_corridor_dephasing_restores_definite_order {H : Type*} [Fintype H] [
   · rw [hDephEq, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul,
       Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul,
       ← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul,
-      Matrix.trace_kronecker, Matrix.trace_kronecker, Matrix.one_mul]
+      Matrix.trace_kronecker, Matrix.trace_kronecker, Matrix.one_mul, Matrix.one_mul]
     have hTrM0 : (projXMinus * projZ0).trace = (1 / 2 : ℂ) := by
       simp [Matrix.trace, Fin.sum_univ_two, projXMinus, projZ0]
     have hTrM1 : (projXMinus * projZ1).trace = (1 / 2 : ℂ) := by
       simp [Matrix.trace, Fin.sum_univ_two, projXMinus, projZ1]
     have hTrB0 : (U0 * ρ_sys.mat * U0ᴴ).trace = 1 := branch0.trace_one
     have hTrB1 : (U1 * ρ_sys.mat * U1ᴴ).trace = 1 := branch1.trace_one
-    rw [hTrM0, hTrM1, hTrB0, hTrB1, mul_one, mul_one]
+    rw [hTrM0, hTrM1, hTrB0, hTrB1, mul_one]
     have hDiag0 := sw2_density_diag_real ρ_ctrl 0
     have hDiag1 := sw2_density_diag_real ρ_ctrl 1
     rw [← hDiag0, ← hDiag1]
@@ -682,13 +672,10 @@ theorem sw3_anticomm_lin_sq {A B : Matrix (Fin 2) (Fin 2) ℂ}
   have hAB : B * A = -(A * B) := by
     have h := eq_neg_of_add_eq_zero_right hAnti
     exact h
-  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, hA, hB, hAB, smul_smul,
-    smul_neg]
-  have hCancel : ((ω : ℂ) * (g : ℂ)) • (A * B) + -(((g : ℂ) * (ω : ℂ)) • (A * B)) = 0 := by
-    rw [mul_comm (g : ℂ) (ω : ℂ), add_neg_cancel]
-  rw [add_assoc, ← add_assoc (((ω : ℂ) * (g : ℂ)) • (A * B)), hCancel, zero_add,
-    ← add_smul]
-  congr 1
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, hA, hB, hAB, smul_add,
+    smul_neg, smul_smul]
+  ext i j
+  simp only [Matrix.add_apply, Matrix.neg_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
   push_cast
   ring
 
@@ -713,7 +700,6 @@ theorem sw3_exp_neg_i_t_lin_formula {M : Matrix (Fin 2) (Fin 2) ℂ} {r : ℝ}
     congr 1
     push_cast
     field_simp [hRNe]
-    ring
   rw [hExpEq]
   change su2Exp Q (-t * r) = _
   rw [su2_exp_formula hQ (-t * r)]
@@ -803,37 +789,43 @@ theorem sw3_self_consistent_minus_postselect {A B : Matrix (Fin 2) (Fin 2) ℂ}
     Fintype.sum_prod_type]
   simp only [Fin.isValue, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val', zero_mul,
-    Finset.sum_const_zero, add_zero, zero_add, one_mul]
+    add_zero, zero_add, one_mul]
   simp only [minusVec, plusVec, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_fin_one, star_neg]
   have hS0 :
       star ((Real.sqrt 2 : ℂ)⁻¹) *
-          ∑ y : Fin 2, (sw3BranchEvoPlus A B ω g t) x y * ((Real.sqrt 2 : ℂ)⁻¹ * v y) =
-        (1 / 2 : ℂ) * ∑ y : Fin 2, (sw3BranchEvoPlus A B ω g t) x y * v y := by
-    rw [Finset.mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun y _ => ?_
-    calc star ((Real.sqrt 2 : ℂ)⁻¹) * ((sw3BranchEvoPlus A B ω g t) x y * ((Real.sqrt 2 : ℂ)⁻¹ * v y))
+          (sw3BranchEvoPlus A B ω g t x 0 * ((Real.sqrt 2 : ℂ)⁻¹ * v 0) +
+           sw3BranchEvoPlus A B ω g t x 1 * ((Real.sqrt 2 : ℂ)⁻¹ * v 1)) =
+        (1 / 2 : ℂ) * (sw3BranchEvoPlus A B ω g t x 0 * v 0 +
+           sw3BranchEvoPlus A B ω g t x 1 * v 1) := by
+    calc star ((Real.sqrt 2 : ℂ)⁻¹) *
+          (sw3BranchEvoPlus A B ω g t x 0 * ((Real.sqrt 2 : ℂ)⁻¹ * v 0) +
+           sw3BranchEvoPlus A B ω g t x 1 * ((Real.sqrt 2 : ℂ)⁻¹ * v 1))
         = (star ((Real.sqrt 2 : ℂ)⁻¹) * (Real.sqrt 2 : ℂ)⁻¹) *
-            ((sw3BranchEvoPlus A B ω g t) x y * v y) := by ring
-      _ = (1 / 2 : ℂ) * ((sw3BranchEvoPlus A B ω g t) x y * v y) := by rw [hsq]
+            (sw3BranchEvoPlus A B ω g t x 0 * v 0 + sw3BranchEvoPlus A B ω g t x 1 * v 1) := by ring
+      _ = (1 / 2 : ℂ) * (sw3BranchEvoPlus A B ω g t x 0 * v 0 +
+           sw3BranchEvoPlus A B ω g t x 1 * v 1) := by rw [hsq]
   have hS1 :
       (-star ((Real.sqrt 2 : ℂ)⁻¹)) *
-          ∑ y : Fin 2, (sw3BranchEvoMinus A B ω g t) x y * ((Real.sqrt 2 : ℂ)⁻¹ * v y) =
-        -((1 / 2 : ℂ) * ∑ y : Fin 2, (sw3BranchEvoMinus A B ω g t) x y * v y) := by
-    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun y _ => ?_
+          (sw3BranchEvoMinus A B ω g t x 0 * ((Real.sqrt 2 : ℂ)⁻¹ * v 0) +
+           sw3BranchEvoMinus A B ω g t x 1 * ((Real.sqrt 2 : ℂ)⁻¹ * v 1)) =
+        -((1 / 2 : ℂ) * (sw3BranchEvoMinus A B ω g t x 0 * v 0 +
+           sw3BranchEvoMinus A B ω g t x 1 * v 1)) := by
     calc (-star ((Real.sqrt 2 : ℂ)⁻¹)) *
-          ((sw3BranchEvoMinus A B ω g t) x y * ((Real.sqrt 2 : ℂ)⁻¹ * v y))
+          (sw3BranchEvoMinus A B ω g t x 0 * ((Real.sqrt 2 : ℂ)⁻¹ * v 0) +
+           sw3BranchEvoMinus A B ω g t x 1 * ((Real.sqrt 2 : ℂ)⁻¹ * v 1))
         = -((star ((Real.sqrt 2 : ℂ)⁻¹) * (Real.sqrt 2 : ℂ)⁻¹) *
-            ((sw3BranchEvoMinus A B ω g t) x y * v y)) := by ring
-      _ = -((1 / 2 : ℂ) * ((sw3BranchEvoMinus A B ω g t) x y * v y)) := by rw [hsq]
-  rw [hS0, hS1, ← sub_eq_add_neg, ← mul_sub, ← Finset.sum_sub_distrib]
+            (sw3BranchEvoMinus A B ω g t x 0 * v 0 + sw3BranchEvoMinus A B ω g t x 1 * v 1)) := by ring
+      _ = -((1 / 2 : ℂ) * (sw3BranchEvoMinus A B ω g t x 0 * v 0 +
+           sw3BranchEvoMinus A B ω g t x 1 * v 1)) := by rw [hsq]
+  rw [hS0, hS1, ← sub_eq_add_neg, ← mul_sub]
   have hSumDiff :
-      ∑ y : Fin 2, ((sw3BranchEvoPlus A B ω g t) x y * v y -
-          (sw3BranchEvoMinus A B ω g t) x y * v y) =
+      (sw3BranchEvoPlus A B ω g t x 0 * v 0 + sw3BranchEvoPlus A B ω g t x 1 * v 1) -
+          (sw3BranchEvoMinus A B ω g t x 0 * v 0 + sw3BranchEvoMinus A B ω g t x 1 * v 1) =
         ∑ y : Fin 2, (sw3BranchEvoPlus A B ω g t - sw3BranchEvoMinus A B ω g t) x y * v y := by
-    refine Finset.sum_congr rfl fun y _ => ?_
-    simp [Matrix.sub_apply, sub_mul]
+    rw [Fin.sum_univ_two]
+    simp only [Matrix.sub_apply]
+    ring
   rw [hSumDiff, hDiff]
   simp only [Pi.smul_apply, smul_eq_mul, Matrix.smul_apply, Matrix.mulVec, dotProduct]
   rw [Finset.mul_sum, Finset.mul_sum]
@@ -862,25 +854,26 @@ theorem sw3_self_consistent_minus_prob {A B : Matrix (Fin 2) (Fin 2) ℂ}
   have hDot : star w ⬝ᵥ w = (star c * c) * 1 := by
     rw [hw]
     calc star (c • (B *ᵥ v)) ⬝ᵥ (c • (B *ᵥ v))
-        = (star c • star (B *ᵥ v)) ⬝ᵥ (c • (B *ᵥ v)) := by rw [Pi.star_def, smul_star]
+        = (star c • star (B *ᵥ v)) ⬝ᵥ (c • (B *ᵥ v)) := by rw [star_smul]
       _ = star c * (c * (star (B *ᵥ v) ⬝ᵥ (B *ᵥ v))) := by
-          rw [dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul]
+          rw [smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
       _ = (star c * c) * 1 := by rw [hBvNorm]; ring
   have hStarC : star c * c = (((Real.sin (t * r) * (g / r)) ^ 2 : ℝ) : ℂ) := by
     dsimp [c]
-    rw [star_neg, neg_mul_neg, Complex.star_def, map_mul, Complex.conj_I, Complex.conj_ofReal]
+    simp only [map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal]
     have hI : (-Complex.I) * Complex.I = (1 : ℂ) := by
       calc (-Complex.I) * Complex.I = -(Complex.I * Complex.I) := by ring
         _ = -(-1) := by rw [Complex.I_mul_I]
         _ = 1 := by ring
-    calc ((-Complex.I) * ((Real.sin (t * r) * (g / r) : ℝ) : ℂ)) *
-          (Complex.I * ((Real.sin (t * r) * (g / r) : ℝ) : ℂ))
+    calc (-((-Complex.I) * ((Real.sin (t * r) * (g / r) : ℝ) : ℂ))) *
+          (-(Complex.I * ((Real.sin (t * r) * (g / r) : ℝ) : ℂ)))
         = ((-Complex.I) * Complex.I) *
             (((Real.sin (t * r) * (g / r) : ℝ) : ℂ) *
               ((Real.sin (t * r) * (g / r) : ℝ) : ℂ)) := by ring
       _ = ((Real.sin (t * r) * (g / r)) ^ 2 : ℝ) := by rw [hI, one_mul]; push_cast; ring
   rw [hDot, mul_one, hStarC, Complex.ofReal_re]
   have hRSq : r ^ 2 = ω ^ 2 + g ^ 2 := Real.sq_sqrt (by positivity)
+  change (Real.sin (t * r) * (g / r)) ^ 2 = (g ^ 2 / (ω ^ 2 + g ^ 2)) * (Real.sin (t * r)) ^ 2
   rw [← hRSq]
   ring
 
@@ -930,7 +923,7 @@ theorem sw3_grav_coupling_generates_indefinite_order_iff
         (-(4 * (ω : ℂ) * (g : ℂ))) • (A * B) := by
     unfold sw3BranchHamPlus sw3BranchHamMinus
     simp only [add_mul, mul_add, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, hBA,
-      smul_neg, smul_smul]
+      smul_neg]
     ext i j
     simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul]
     ring
@@ -1026,7 +1019,7 @@ theorem sw3_grav_coupling_generates_indefinite_order_iff
       apply hv
       ext i
       have hi := congrFun h0 i
-      simpa [Pi.smul_apply, smul_eq_mul, hScNe] using hi
+      exact (mul_eq_zero.mp (by simpa [Pi.smul_apply, smul_eq_mul] using hi)).resolve_left hScNe
   have hAntiIff :
       ((∀ (P : TotalPreorder CausalOrderBranch),
           ¬ SafeOrder (sw3DynamicalOrderLive (sw3BranchEvoPlus A B ω g t)

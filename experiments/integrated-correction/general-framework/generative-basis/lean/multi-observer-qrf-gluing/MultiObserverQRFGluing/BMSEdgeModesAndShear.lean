@@ -20,8 +20,8 @@ energy balance:
      supertranslation obstruction (`sw3_bms_balanced_supertranslation_nonzero_holonomy`: nonzero
      holonomy whenever the Lorentz action does not fix the edge element `act h α ≠ α`),
      `FiberSplit` blindness of both supertranslation-only observers and general Abelianizations
-     (`sw3_bms_abelianization_fiber_split`), and concrete `0`-axiom sign-flip semidirect witness
-     `ℤ/2ℤ ⋉ ℤ` (`sw3_bms_sign_flip_concrete_witness`).
+     (`sw3_bms_abelianization_fiber_split`), and concrete `0`-axiom sign-flip dihedral semidirect witness
+     `ℤ/2ℤ ⋉ ℤ/3ℤ` (`sw3_bms_sign_flip_concrete_witness`).
 2. **Radiative Shear Flux & Bondi Mass-Loss Balance (`Mathlib Std 3`):**
    - Radiative shear news flux `sw3ShearNewsFluxSq N = ∑ i, (N i)^2 ≥ 0`, Bondi mass-loss
      balance `M_B' + (Δu / (4π G)) ∑ (N i)^2 = M_B` derived directly from shear news (without
@@ -332,6 +332,7 @@ theorem sw3_bms_balanced_supertranslation_nonzero_holonomy {H V : Type}
       (agree_refutes_closed_cert
         (Agree := fun x y => bmsSupertransEdgeProj x = bmsSupertransEdgeProj y)
         (PropU := nonAbelianTriGlues B.toNonAbelianQRFGroup)
+        (u₁ := bmsFlatZeroRotTriPatch B α) (u₂ := bmsBalancedTriPatch B h α)
         rfl hFlatGlues hNonzero cert hClosed).2.2 }
 
 set_option genSizeOfSpec false in
@@ -377,7 +378,7 @@ theorem sw3_bms_abelianization_fiber_split {H V A : Type} (B : BMSCornerGroup H 
             congr (congrArg B.T.add (sw3_bms_act_neg B (B.L.inv h) B.T.zero))
               (congrArg (fun z => B.act (B.L.inv h) (B.T.add α z)) (sw3_bms_act_zero B B.L.one))
         _ = B.T.add (B.T.neg B.T.zero) (B.act (B.L.inv h) α) :=
-            congr (congrArg B.T.neg (sw3_bms_act_zero B (B.L.inv h)))
+            congr (congrArg B.T.add (congrArg B.T.neg (sw3_bms_act_zero B (B.L.inv h))))
               (congrArg (B.act (B.L.inv h)) (B.T.add_zero α))
         _ = B.T.add B.T.zero (B.act (B.L.inv h) α) :=
             congrArg (fun z => B.T.add z (B.act (B.L.inv h) α))
@@ -473,46 +474,69 @@ theorem sw3_bms_abelianization_fiber_split {H V A : Type} (B : BMSCornerGroup H 
         (PropU := nonAbelianTriGlues B.toNonAbelianQRFGroup)
         hEdgeEq hFlatGlues hTwistedFails cert hClosed).2.2 }
 
-/-- Sign-flip action of `ℤ/2ℤ` (`Bool`) on `ℤ` (`Int`): `true` negates, `false` acts trivially (`0`-axiom). -/
-def bmsSignFlipAct (b : Bool) (v : Int) : Int :=
+/-- Finite cyclic 3-element supertranslation charge carrier `ℤ/3ℤ` (`0`-axiom, `Init`-only). -/
+inductive BMSSignFlipTriad : Type
+  | z0
+  | z1
+  | z2
+
+def bmsTriadAdd : BMSSignFlipTriad → BMSSignFlipTriad → BMSSignFlipTriad
+  | .z0, y => y
+  | x, .z0 => x
+  | .z1, .z1 => .z2
+  | .z1, .z2 => .z0
+  | .z2, .z1 => .z0
+  | .z2, .z2 => .z1
+
+def bmsTriadNeg : BMSSignFlipTriad → BMSSignFlipTriad
+  | .z0 => .z0
+  | .z1 => .z2
+  | .z2 => .z1
+
+def bmsTriadQRFGroup : QRFGroup BMSSignFlipTriad where
+  zero := .z0
+  add := bmsTriadAdd
+  neg := bmsTriadNeg
+  add_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+  add_comm a b := by cases a <;> cases b <;> rfl
+  zero_add a := by cases a <;> rfl
+  neg_add_cancel a := by cases a <;> rfl
+
+/-- Sign-flip action of `ℤ/2ℤ` (`Bool`) on `ℤ/3ℤ` (`BMSSignFlipTriad`): `true` negates,
+`false` acts trivially (`0`-axiom). -/
+def bmsSignFlipAct (b : Bool) (v : BMSSignFlipTriad) : BMSSignFlipTriad :=
   match b with
   | false => v
-  | true => intQRFGroup.neg v
+  | true => bmsTriadNeg v
 
-/-- Concrete `0`-axiom semidirect group `ℤ/2ℤ ⋉ ℤ` (dihedral sign-flip BMS toy model). -/
-def bmsSignFlipGroup : BMSCornerGroup Bool Int where
+/-- Concrete `0`-axiom dihedral semidirect group `ℤ/2ℤ ⋉ ℤ/3ℤ` (`D₃`). -/
+def bmsSignFlipGroup : BMSCornerGroup Bool BMSSignFlipTriad where
   L := boolQRFGroup.toNonAbelian
-  T := intQRFGroup
+  T := bmsTriadQRFGroup
   act := bmsSignFlipAct
   act_one _ := rfl
   act_mul b₁ b₂ v := by
-    cases b₁ <;> cases b₂
-    · rfl
-    · rfl
-    · rfl
-    · exact (intQRFGroup.neg_neg v).symm
+    cases b₁ <;> cases b₂ <;> cases v <;> rfl
   act_add b v₁ v₂ := by
-    cases b
-    · rfl
-    · exact intQRFGroup.neg_add v₁ v₂
+    cases b <;> cases v₁ <;> cases v₂ <;> rfl
 
-/-- Parity Abelianization homomorphism `ℤ/2ℤ ⋉ ℤ → ℤ/2ℤ` (`0`-axiom). -/
+/-- Parity Abelianization homomorphism `ℤ/2ℤ ⋉ ℤ/3ℤ → ℤ/2ℤ` (`0`-axiom). -/
 def bmsSignFlipParityHom :
     NonAbelianQRFHom bmsSignFlipGroup.toNonAbelianQRFGroup boolQRFGroup.toNonAbelian where
   map x := x.rot
   map_mul _ _ := rfl
 
 /-- **Concrete `0`-Axiom Sign-Flip Semidirect Witness (`sw3_bms_sign_flip_concrete_witness`, `0`-axiom):**
-Instantiates `ℤ/2ℤ ⋉ ℤ` with `h = true` (sign flip) and `α = 1`, proving `act true 1 = -1 ≠ 1`
+Instantiates `ℤ/2ℤ ⋉ ℤ/3ℤ` with `h = true` (sign flip) and `α = .z1`, proving `act true .z1 = .z2 ≠ .z1`
 and witnessing both supertranslation-only and Abelianization `FiberSplit`. -/
 theorem sw3_bms_sign_flip_concrete_witness :
-    BMSBalancedObstructionSummary bmsSignFlipGroup true (1 : Int) ∧
-    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true (1 : Int) := by
-  have hFix : bmsSignFlipGroup.act true (1 : Int) ≠ (1 : Int) := by
+    BMSBalancedObstructionSummary bmsSignFlipGroup true BMSSignFlipTriad.z1 ∧
+    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true BMSSignFlipTriad.z1 := by
+  have hFix : bmsSignFlipGroup.act true BMSSignFlipTriad.z1 ≠ BMSSignFlipTriad.z1 := by
     intro hEq
     cases hEq
-  exact ⟨sw3_bms_balanced_supertranslation_nonzero_holonomy bmsSignFlipGroup true (1 : Int) hFix,
-    sw3_bms_abelianization_fiber_split bmsSignFlipGroup bmsSignFlipParityHom true (1 : Int) hFix⟩
+  exact ⟨sw3_bms_balanced_supertranslation_nonzero_holonomy bmsSignFlipGroup true BMSSignFlipTriad.z1 hFix,
+    sw3_bms_abelianization_fiber_split bmsSignFlipGroup bmsSignFlipParityHom true BMSSignFlipTriad.z1 hFix⟩
 
 /-! ## Section 2: Radiative Spin-2 Shear Flux & Bondi Mass-Loss Balance (`Mathlib Std 3`) -/
 
@@ -547,7 +571,7 @@ theorem sw3_shearNewsFluxSq_pos_iff {ι : Type*} [Fintype ι] (N : ι → ℝ) :
     push Not at hAll
     exact hNe.symm ((sw3_shearNewsFluxSq_eq_zero_iff N).mpr hAll)
   · rintro ⟨i, hi⟩
-    refine ⟨sw3ShearNewsFluxSq_nonneg N, fun hZero => ?_⟩
+    refine ⟨sw3_shearNewsFluxSq_nonneg N, fun hZero => ?_⟩
     exact hi ((sw3_shearNewsFluxSq_eq_zero_iff N).mp hZero.symm i)
 
 set_option genSizeOfSpec false in
@@ -581,7 +605,7 @@ def sw3BondiMassLossStep {ι : Type*} [Fintype ι] (G : ℝ)
 
 /-- Bridges radiative Bondi mass-loss balance into `Becoming.Kernel.DissipativeOpen.DiscreteDissipative`
 over `OperationalSpace.realOrderedScale`, with `inRate = 0` and `outRate = ΔE_rad ≥ 0`. -/
-def sw3BondiDissipative {ι : Type*} [Fintype ι] (G : ℝ) (hG : 0 < G) :
+def sw3BondiDissipative {ι : Type*} [Fintype ι] (G : ℝ) :
     DiscreteDissipative ℝ realOrderedScale SW3BondiMassState (SW3RadiativeNewsInput ι) ℝ where
   step := sw3BondiMassLossStep G
   out _ u := sw3BondiFluxRate G u
@@ -596,22 +620,23 @@ def sw3BondiDissipative {ι : Type*} [Fintype ι] (G : ℝ) (hG : 0 < G) :
 set_option genSizeOfSpec false in
 /-- Named `Prop`-valued summary for `sw3_bondi_mass_monotone_under_shear_news`. -/
 structure SW3BondiMonotoneSummary {ι : Type*} [Fintype ι] (G : ℝ) (hG : 0 < G) : Prop where
-  stepMonotone : ∀ s u s', sw3BondiMassLossStep G s u s' → s'.mass ≤ s.mass
+  stepMonotone : ∀ (s : SW3BondiMassState) (u : SW3RadiativeNewsInput ι) (s' : SW3BondiMassState),
+    sw3BondiMassLossStep G s u s' → s'.mass ≤ s.mass
   sublevelClosed :
-    ∀ R : ℝ, Closed ((sw3BondiDissipative (ι := ι) G hG).allowedStepRel (fun _ _ => True))
-      ((sw3BondiDissipative (ι := ι) G hG).sublevel R)
+    ∀ R : ℝ, Closed ((sw3BondiDissipative (ι := ι) G).allowedStepRel (fun _ _ => True))
+      ((sw3BondiDissipative (ι := ι) G).sublevel R)
   sublevelGfp :
     ∀ (R : ℝ) (s₀ : SW3BondiMassState), s₀.mass ≤ R →
-      Gfp (guardBoxOp ((sw3BondiDissipative (ι := ι) G hG).allowedStepRel (fun _ _ => True))
-        ((sw3BondiDissipative (ι := ι) G hG).sublevel R)) s₀
+      Gfp (guardBoxOp ((sw3BondiDissipative (ι := ι) G).allowedStepRel (fun _ _ => True))
+        ((sw3BondiDissipative (ι := ι) G).sublevel R)) s₀
   traceMonotone :
-    ∀ s₀ sₙ us,
-      Trace ((sw3BondiDissipative (ι := ι) G hG).toProcess (fun _ _ => True)) s₀ us sₙ →
+    ∀ (s₀ sₙ : SW3BondiMassState) (us : List (SW3RadiativeNewsInput ι)),
+      Trace ((sw3BondiDissipative (ι := ι) G).toProcess (fun _ _ => True)) s₀ us sₙ →
       sₙ.mass ≤ s₀.mass
   tracePooledBalance :
-    ∀ s₀ sₙ us,
-      Trace ((sw3BondiDissipative (ι := ι) G hG).toProcess (fun _ _ => True)) s₀ us sₙ →
-      sₙ.mass + realOrderedScale.sum us (fun p => sw3BondiFluxRate G p.2) ≤ s₀.mass
+    ∀ (s₀ sₙ : SW3BondiMassState) (us : List (SW3RadiativeNewsInput ι)),
+      Trace ((sw3BondiDissipative (ι := ι) G).toProcess (fun _ _ => True)) s₀ us sₙ →
+      sₙ.mass + realOrderedScale.sum us (fun u => sw3BondiFluxRate G u) ≤ s₀.mass
 
 /-- **Bondi Mass-Loss Monotonicity Under Radiative Shear News
 (`sw3_bondi_mass_monotone_under_shear_news`):**
@@ -620,18 +645,24 @@ Derives `M_B' ≤ M_B`, `Modal.Closed` sublevel invariance, `Modal.Gfp` viabilit
 `sw3BondiMassLossStep` and `DiscreteDissipative.trace_paired_le`. -/
 theorem sw3_bondi_mass_monotone_under_shear_news {ι : Type*} [Fintype ι] (G : ℝ) (hG : 0 < G) :
     SW3BondiMonotoneSummary (ι := ι) G hG := by
-  let D := sw3BondiDissipative (ι := ι) G hG
+  let D := sw3BondiDissipative (ι := ι) G
   let Allowed : SW3BondiMassState → SW3RadiativeNewsInput ι → Prop := fun _ _ => True
   have hNeu : ∀ s u, Allowed s u → realOrderedScale.le (D.inRate u (D.out s u)) (D.outRate u (D.out s u)) :=
     fun s u _ => sw3_bondiFluxRate_nonneg hG u
-  have hStepMono : ∀ s u s', sw3BondiMassLossStep G s u s' → s'.mass ≤ s.mass := by
+  have hStepMono : ∀ (s : SW3BondiMassState) (u : SW3RadiativeNewsInput ι) (s' : SW3BondiMassState),
+      sw3BondiMassLossStep G s u s' → s'.mass ≤ s.mass := by
     intro s u s' hStep
+    unfold sw3BondiMassLossStep at hStep
     have hFlux := sw3_bondiFluxRate_nonneg hG u
     linarith [hStep]
   have hPooled : ∀ s₀ sₙ us, Trace (D.toProcess Allowed) s₀ us sₙ →
-      sₙ.mass + realOrderedScale.sum us (fun p => sw3BondiFluxRate G p.2) ≤ s₀.mass := by
+      sₙ.mass + realOrderedScale.sum us (fun u => sw3BondiFluxRate G u) ≤ s₀.mass := by
     intro s₀ sₙ us hTr
-    have hPair := D.trace_paired_le realOrderedScale_interchange hTr
+    have hInt : Interchange realOrderedScale := fun a b c d => add_add_add_comm a b c d
+    have hPair := D.trace_paired_le hInt
+      (P := D.toProcess Allowed)
+      (fun u => sw3BondiFluxRate G u) (fun _ => (0 : ℝ))
+      (fun _ _ _ h => h.2) (fun _ _ _ _ => le_rfl) (fun _ _ _ _ => le_rfl) hTr
     have hZeroIn : realOrderedScale.sum us (fun _ => (0 : ℝ)) = 0 := by
       clear hPair hTr
       induction us with
@@ -639,7 +670,7 @@ theorem sw3_bondi_mass_monotone_under_shear_news {ι : Type*} [Fintype ι] (G : 
       | cons hd tl ih =>
         change (0 : ℝ) + realOrderedScale.sum tl (fun _ => (0 : ℝ)) = 0
         rw [ih, add_zero]
-    change sₙ.mass + realOrderedScale.sum us (fun p => sw3BondiFluxRate G p.2) ≤
+    change sₙ.mass + realOrderedScale.sum us (fun u => sw3BondiFluxRate G u) ≤
         s₀.mass + realOrderedScale.sum us (fun _ => (0 : ℝ)) at hPair
     rwa [hZeroIn, add_zero] at hPair
   exact
@@ -711,8 +742,8 @@ def sw3CanonicalBMSEdgeShearConfig : SW3BMSEdgeShearConfig where
 
 /-- Joint SW3 BMS corner & radiative shear law. -/
 def SW3BMSEdgeModesAndShearLaw (cfg : SW3BMSEdgeShearConfig) : Prop :=
-  (BMSBalancedObstructionSummary bmsSignFlipGroup true (1 : Int) ∧
-    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true (1 : Int)) ∧
+  (BMSBalancedObstructionSummary bmsSignFlipGroup true BMSSignFlipTriad.z1 ∧
+    BMSAbelianizationBlindnessSummary bmsSignFlipGroup bmsSignFlipParityHom true BMSSignFlipTriad.z1) ∧
   SW3BondiMonotoneSummary (ι := Fin cfg.nModes) cfg.G cfg.hG ∧
   (∃ u : SW3RadiativeNewsInput (Fin cfg.nModes),
     0 < sw3BondiFluxRate cfg.G u ∧
@@ -728,7 +759,7 @@ theorem sw3_bmsEdgeModesAndShearLaw_holds (cfg : SW3BMSEdgeShearConfig) :
   have hNews : ∃ i : Fin cfg.nModes, u.news i ≠ 0 := ⟨idx0, by simp [u]⟩
   have hStrict := sw3_nonzero_shear_strict_mass_loss cfg.G cfg.hG u one_pos hNews
   exact ⟨sw3_bms_sign_flip_concrete_witness,
-    sw3_bondi_mass_monotone_under_shear_news cfg.G cfg.hG,
+    sw3_bondi_mass_monotone_under_shear_news (ι := Fin cfg.nModes) cfg.G cfg.hG,
     ⟨u, hStrict.2.1, hStrict.2.2.2⟩⟩
 
 theorem sw3_bmsEdgeModesAndShearLaw_inhabited :

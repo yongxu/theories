@@ -116,11 +116,11 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         r'type mismatch',
     ),
     'sw3_bms_balanced_supertranslation_wall': (
-        '''∀ (h : Bool) (α : Int),
+        '''∀ (h : Bool) (α : BMSSignFlipTriad),
           nonAbelianTriGlues bmsSignFlipGroup.toNonAbelianQRFGroup
             (bmsBalancedTriPatch bmsSignFlipGroup h α)''',
         '''intro h
-  exact sw3_bms_sign_flip_concrete_witness.1.failsToGlue (h true 1)''',
+  exact sw3_bms_sign_flip_concrete_witness.1.failsToGlue (h true BMSSignFlipTriad.z1)''',
         '''intro h α
   exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
