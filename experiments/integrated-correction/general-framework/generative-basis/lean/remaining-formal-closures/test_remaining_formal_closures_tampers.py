@@ -20,6 +20,9 @@ import check_remaining_formal_closures as checker  # noqa: E402
 
 class TestRemainingFormalClosuresTampers(unittest.TestCase):
     def setUp(self) -> None:
+        self.i1_src = (
+            HERE / "RemainingFormalClosures" / "Item1FrontierScaleLift.lean"
+        ).read_text(encoding="utf-8")
         self.i2_src = (
             HERE / "RemainingFormalClosures" / "Item2GenerativeLiving.lean"
         ).read_text(encoding="utf-8")
@@ -34,6 +37,9 @@ class TestRemainingFormalClosuresTampers(unittest.TestCase):
         ).read_text(encoding="utf-8")
         self.i11_src = (
             HERE / "RemainingFormalClosures" / "Item11ConditionedLifting.lean"
+        ).read_text(encoding="utf-8")
+        self.i12_src = (
+            HERE / "RemainingFormalClosures" / "Item12BlanketDelayNucleation.lean"
         ).read_text(encoding="utf-8")
         self.root_src = (HERE / "RemainingFormalClosures.lean").read_text(encoding="utf-8")
 
@@ -271,6 +277,28 @@ open Lean Elab Command in
         self.assertFalse(checker.is_compiler_helper("RemainingFormalClosures.foo._proof_1", "theorem", True, False))
         self.assertTrue(checker.is_compiler_helper("RemainingFormalClosures.Item8SplitMergeIdentity.SplitResult.mk.injEq", "theorem", False, True))
         self.assertTrue(checker.is_compiler_helper("RemainingFormalClosures.Item8SplitMergeIdentity.SplitResult.mk", "ctor", True, True))
+
+    def test_15_item1_item12_tamper_guards(self) -> None:
+        cases = [
+            ("\ntheorem bad_sorry_i1 : True := sorry\n", r"sorry"),
+            ("\naxiom bad_ax_i1 : False\n", r"axiom"),
+            ("\ntheorem bad_cls_i1 : True := Classical.em True |>.elim (fun _ => trivial) (fun _ => trivial)\n", r"Classical"),
+            ("\ndef bad_mkt_budget : Nat := 1\n", r"MARKET_WORDS"),
+            ("\ndef bad_firewall_decl : Nat := 1\n", r"Gate 3c"),
+            ("import Mathlib\n", r"Forbidden import|Disallowed import"),
+        ]
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for idx, (snippet, pat) in enumerate(cases):
+                p1 = Path(td) / f"TamperI1_{idx}.lean"
+                content1 = snippet + self.i1_src if idx == 5 else self.i1_src + snippet
+                p1.write_text(content1, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p1, "RemainingFormalClosures.Item1FrontierScaleLift")
+                p12 = Path(td) / f"TamperI12_{idx}.lean"
+                content12 = snippet + self.i12_src if idx == 5 else self.i12_src + snippet
+                p12.write_text(content12, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p12, "RemainingFormalClosures.Item12BlanketDelayNucleation")
 
 
 if __name__ == "__main__":
