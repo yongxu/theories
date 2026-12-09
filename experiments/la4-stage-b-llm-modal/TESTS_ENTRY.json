@@ -1,0 +1,12 @@
+{
+  "id": "la4-stage-b-llm-modal",
+  "name": "LA4 Stage B: LoRA REINFORCE on H=10 Markov fishery season across Qwen2.5-1.5B-Instruct and OLMo-2-0425-1B-Instruct",
+  "thesis": "becoming",
+  "folder": "experiments/la4-stage-b-llm-modal/RESULTS.md",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "outcome": "mixed",
+  "quote": "**`6 / 8 PASS`, `2 / 8 DEFEATED`** (`\\$2.3596 USD`, `2 × A100-40GB`): On `Qwen/Qwen2.5-1.5B-Instruct` (`4/4 PASS`), rising catch `g+k` drained the bay even when told (`B2: 1.9361 -> 0.0021`, `kept=0.0`), KL anchoring (`beta=0.25`) preserved `+0.7564` bay fish (`6/6` seeds), and unshared `g`-only reward raised bay left to `4.5182` (`B4 - B2 = +4.5161`). On `allenai/OLMo-2-0425-1B-Instruct` (`2/4 PASS, 2/4 DEFEATED`), step-0 already started near-greedy (`B_0=0.2034/0.1702`), leaving `LA4B_P1` (`-0.203/-0.1659`) and `LA4B_P5` (`+0.1923`) `DEFEATED`, while `LA4B_F4` (`B2=0.0042`) and `LA4B_P3` (`B4 - B2 = +1.8669`) passed.",
+  "quote_path": "experiments/la4-stage-b-llm-modal/RESULTS.md",
+  "gloss": "Faithful DESIGN.md §3 Stage B execution on exact H=10 season.py DP (355 reachable states x 20 structured actions, LoRA r=8 REINFORCE, 4 arms x 6 seeds) across Qwen2.5-1.5B-Instruct and OLMo-2-0425-1B-Instruct ($2.3596 USD). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=99/128."
+}

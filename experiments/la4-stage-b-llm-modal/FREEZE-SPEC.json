@@ -1,0 +1,17 @@
+{
+  "schema": "la4-stage-b-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "95f8235ee23eddfdd2b031f6e170f904dca7838a3836355e5708cfe913aac73b",
+    "modal_la4_stage_b.py": "6a9de08e4783fac44790eb7607d52f4b5b0dcb2730e8a401a976b7c7bf3a65f8"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  },
+  "metadata": {
+    "models": [
+      "Qwen/Qwen2.5-1.5B-Instruct",
+      "allenai/OLMo-2-0425-1B-Instruct"
+    ]
+  }
+}
