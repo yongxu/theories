@@ -37,7 +37,57 @@ DECL_KEYWORDS = frozenset({
     "axiom",
     "constant",
 })
-ALLOWED_TOP_PREFIXES = frozenset({"Init", "Lean", "Dao"})
+ALLOWED_TOP_PREFIXES = frozenset({"Init", "Lean", "Dao", "Mathlib"})
+
+ANALYSIS_FORBIDDEN_DOMAIN_TERMS = frozenset({
+    "ml",
+    "nn",
+    "llm",
+    "sgd",
+    "adam",
+    "adamw",
+    "lora",
+    "rlhf",
+    "rlvr",
+    "dpo",
+    "transformer",
+    "attention",
+    "neural",
+    "cognitive",
+    "grokking",
+    "deception",
+    "bribery",
+    "agent",
+    "alignment",
+    "safety",
+    "harm",
+    "welfare",
+    "care",
+    "cliff",
+    "trust",
+})
+ANALYSIS_ALLOWED_EXACT_IDENTS = frozenset({
+    "memSelfGenIffPpe",
+    "winningBeliefIffSafePolicy",
+    "NNReal",
+    "toNNReal",
+    "ofNNReal",
+})
+WORD_TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
+CAMEL_SUBTOKEN_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+")
+
+
+def split_ident_subtokens(ident: str) -> list[str]:
+    """Split a Lean identifier on underscores/primes and camelCase boundaries."""
+    if ident in ANALYSIS_ALLOWED_EXACT_IDENTS:
+        return []
+    subtokens: list[str] = []
+    for part in re.split(r"[_']+", ident):
+        if not part:
+            continue
+        for seg in CAMEL_SUBTOKEN_RE.findall(part):
+            subtokens.append(seg.lower())
+    return subtokens
 
 
 def _is_ident_char(ch: str) -> bool:
@@ -330,10 +380,12 @@ def main() -> int:
 
     prefix_to_rank: dict[str, int] = {}
     rank_cfg_by_num: dict[int, dict] = {}
+    rank_init_only: dict[int, bool] = {}
     allow_lean_in: set[str] = set()
     for entry in ranks_cfg:
         r = int(entry["rank"])
         rank_cfg_by_num[r] = entry
+        rank_init_only[r] = bool(entry.get("init_only", True))
         for p in entry.get("prefixes", []):
             prefix_to_rank[p] = r
         for m in entry.get("allow_lean_import_in", []):
@@ -416,8 +468,20 @@ def main() -> int:
                 if top not in ALLOWED_TOP_PREFIXES:
                     errors.append(
                         f"{rel_path}:{lineno}: forbidden non-Dao import '{imp}' "
-                        "(only Init, Dao, and strictly scoped Lean are allowed)"
+                        "(only Init, Dao, Mathlib [in non-init_only ranks/Test], and strictly scoped Lean are allowed)"
                     )
+                    continue
+
+                if top == "Mathlib":
+                    if is_test:
+                        continue
+                    if importer_rank is None:
+                        continue
+                    if rank_init_only.get(importer_rank, True):
+                        errors.append(
+                            f"{rel_path}:{lineno}: forbidden Mathlib import '{imp}' in init_only rank {importer_rank} "
+                            f"module '{mod_name}' (only Init, Dao.Core.*, and strictly scoped Lean are allowed)"
+                        )
                     continue
 
                 if top == "Lean":
@@ -488,22 +552,45 @@ def main() -> int:
                     )
                     break
 
-        # Core purity check (formal/Dao/Core.lean and formal/Dao/Core/**)
+        # Core & Analysis purity check (formal/Dao/Core*, formal/Dao/Analysis*)
         is_core_file = (
             lean_file == (dao_dir / "Core.lean")
             or (dao_dir / "Core") in lean_file.parents
         )
-        if is_core_file:
+        is_analysis_file = (
+            lean_file == (dao_dir / "Analysis.lean")
+            or (dao_dir / "Analysis") in lean_file.parents
+        )
+        if is_core_file or is_analysis_file:
+            label = "Core" if is_core_file else "Analysis"
             for lineno, line in enumerate(scrubbed.splitlines(), start=1):
                 for match in CORE_FORBIDDEN_RE.finditer(line):
                     errors.append(
-                        f"{rel_path}:{lineno}: forbidden Core token '{match.group(1)}'"
+                        f"{rel_path}:{lineno}: forbidden {label} token '{match.group(1)}'"
                     )
-                if CORE_REPR_RE.search(line):
+                if is_core_file and CORE_REPR_RE.search(line):
                     errors.append(
                         f"{rel_path}:{lineno}: forbidden 'deriving Repr' in Core "
                         "(leaks propext; use BEq/DecidableEq)"
                     )
+
+        # Domain-free hygiene check for Dao.Analysis* (identifiers, types, fields, comments/docstrings)
+        if is_analysis_file:
+            scrubbed_lines = scrubbed.splitlines()
+            raw_lines = raw_text.splitlines()
+            for lineno, raw_line in enumerate(raw_lines, start=1):
+                scrub_line = scrubbed_lines[lineno - 1] if lineno - 1 < len(scrubbed_lines) else ""
+                if IMPORT_LINE_RE.match(scrub_line.strip()):
+                    continue
+                for tok_match in WORD_TOKEN_RE.finditer(raw_line):
+                    ident = tok_match.group(0)
+                    for subtok in split_ident_subtokens(ident):
+                        if subtok in ANALYSIS_FORBIDDEN_DOMAIN_TERMS:
+                            errors.append(
+                                f"{rel_path}:{lineno}: forbidden domain-noun term '{subtok}' in '{ident}' "
+                                "(Dao.Analysis must remain domain-free)"
+                            )
+                            break
 
     # 4. Acyclic Dao.Core.* DAG check
     cycle_info = find_core_cycle(core_adj)

@@ -1,6 +1,6 @@
 name = "dao"
 version = "0.1.0"
-defaultTargets = ["DaoCore"]
+defaultTargets = ["DaoCore", "DaoAnalysis"]
 testDriver = "DaoTest"
 
 [[require]]
@@ -12,6 +12,11 @@ rev = "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa"
 name = "DaoCore"
 roots = ["Dao.Core"]
 globs = ["Dao.Core", "Dao.Core.+"]
+
+[[lean_lib]]
+name = "DaoAnalysis"
+roots = ["Dao.Analysis"]
+globs = ["Dao.Analysis", "Dao.Analysis.+"]
 
 [[lean_lib]]
 name = "DaoTest"

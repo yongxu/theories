@@ -1,13 +1,16 @@
 import Lean
 import Dao.Core
+import Dao.Analysis
 
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the Phase 1 (`DAO1`) `0`-axiom `Init`-only contract across all 11 `Dao.Core` modules:
+Enforces the `0`-axiom `Init`-only contract across all 11 `Dao.Core` modules and the standard-axiom
+Mathlib contract across all 5 `Dao.Analysis` modules:
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory module
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
-   `Boundaries`, `SituationOperator`, `Witnesses`).
+   `Boundaries`, `SituationOperator`, `Witnesses`) and every analysis module
+   (`Operational`, `Probability`, `Dynamics`, `Synthesis`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`):
      - `sorryAx` rejected unconditionally.
@@ -17,8 +20,12 @@ Enforces the Phase 1 (`DAO1`) `0`-axiom `Init`-only contract across all 11 `Dao.
    - `Dao.Core.Meta*`:
      - `sorryAx` rejected unconditionally.
      - Enforces `axioms ⊆ [propext, Classical.choice, Quot.sound]`.
+   - `Dao.Analysis` and `Dao.Analysis.*`:
+     - `sorryAx` rejected unconditionally.
+     - Enforces `axioms ⊆ [propext, Classical.choice, Quot.sound]`.
 3. `run_cmd` verification of `Dao.Core.Meta.formatPillarIndex` asserting non-empty `[pillar]`
-   (`P1`–`P4`) and `[refines]` output.
+   (`P1`–`P4`) and `[refines]` output, including full coverage of `Dao.Analysis.*` entries and
+   every `Dao.Core.*` target refined from `Dao.Analysis.*`.
 -/
 
 namespace Dao.Test.Axioms
@@ -226,7 +233,73 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Witnesses.concurrentReserveDrain' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Witnesses.concurrentReserveDrain
 
-/-! ## 2. Full-Environment `Lean.collectAxioms` Sweep Over `env.constants` -/
+/-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
+
+-- `Dao.Analysis.Operational`
+/-- info: 'Dao.Analysis.Operational.realOrderedScaleRightCancellative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.realOrderedScaleRightCancellative
+
+/-- info: 'Dao.Analysis.Operational.baseSeminormDpi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.baseSeminormDpi
+
+/-- info: 'Dao.Analysis.Operational.dpiIsZeroSupplyDissipativity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.dpiIsZeroSupplyDissipativity
+
+/-- info: 'Dao.Analysis.Operational.welchFrameLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.welchFrameLowerBound
+
+-- `Dao.Analysis.Probability`
+/-- info: 'Dao.Analysis.Probability.tvDistDpi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Probability.tvDistDpi
+
+/-- info: 'Dao.Analysis.Probability.klDivNonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Probability.klDivNonneg
+
+/-- info: 'Dao.Analysis.Probability.donskerVaradhanBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Probability.donskerVaradhanBound
+
+/-- info: 'Dao.Analysis.Probability.zeroTvFiberSplitFloor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Probability.zeroTvFiberSplitFloor
+
+/-- info: 'Dao.Analysis.Probability.parityZeroLinearCorrelation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Probability.parityZeroLinearCorrelation
+
+-- `Dao.Analysis.Dynamics`
+/-- info: 'Dao.Analysis.Dynamics.smoothStepDescent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.smoothStepDescent
+
+/-- info: 'Dao.Analysis.Dynamics.overshootInstabilityWall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.overshootInstabilityWall
+
+/-- info: 'Dao.Analysis.Dynamics.dobrushinContraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.dobrushinContraction
+
+/-- info: 'Dao.Analysis.Dynamics.discreteGronwallLe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.discreteGronwallLe
+
+/-- info: 'Dao.Analysis.Dynamics.rmsTrackingBallInvariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.rmsTrackingBallInvariant
+
+/-- info: 'Dao.Analysis.Dynamics.metastableEscapeLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.metastableEscapeLowerBound
+
+-- `Dao.Analysis.Synthesis`
+/-- info: 'Dao.Analysis.Synthesis.anytimeVilleInequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.anytimeVilleInequality
+
+/-- info: 'Dao.Analysis.Synthesis.crossingLeExpOfDv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.crossingLeExpOfDv
+
+/-- info: 'Dao.Analysis.Synthesis.waldChernoffLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.waldChernoffLowerBound
+
+/-- info: 'Dao.Analysis.Synthesis.memSelfGenIffPpe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.memSelfGenIffPpe
+
+/-- info: 'Dao.Analysis.Synthesis.winningBeliefIffSafePolicy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.winningBeliefIffSafePolicy
+
+/-! ## 3. Full-Environment `Lean.collectAxioms` Sweep Over `env.constants` -/
 
 run_cmd do
   let env ← Lean.getEnv
@@ -241,16 +314,23 @@ run_cmd do
     `Dao.Core.Openness,
     `Dao.Core.Boundaries,
     `Dao.Core.SituationOperator,
-    `Dao.Core.Witnesses
+    `Dao.Core.Witnesses,
+    `Dao.Analysis,
+    `Dao.Analysis.Operational,
+    `Dao.Analysis.Probability,
+    `Dao.Analysis.Dynamics,
+    `Dao.Analysis.Synthesis
   ]
   for m in expectedModules do
     unless env.header.moduleNames.contains m do
-      throwError "Missing expected core module in environment: {m}"
+      throwError "Missing expected module in environment: {m}"
   let stdAxioms : Array Lean.Name := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut coreChecked : Nat := 0
   let mut metaChecked : Nat := 0
+  let mut analysisChecked : Nat := 0
   let mut metaBad : Array String := #[]
   let mut coreBad : Array String := #[]
+  let mut analysisBad : Array String := #[]
   for (n, _) in env.constants do
     let modName : Lean.Name :=
       match env.getModuleIdxFor? n with
@@ -259,6 +339,7 @@ run_cmd do
     let modStr := modName.toString
     let isMeta := modStr == "Dao.Core.Meta" || modStr.startsWith "Dao.Core.Meta."
     let isCore := modStr == "Dao.Core" || modStr.startsWith "Dao.Core."
+    let isAnalysis := modStr == "Dao.Analysis" || modStr.startsWith "Dao.Analysis."
     if isMeta then
       metaChecked := metaChecked + 1
       let axioms ← Lean.collectAxioms n
@@ -285,16 +366,29 @@ run_cmd do
         unless axioms.isEmpty do
           let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
           coreBad := coreBad.push s!"Zero-axiom violation in {modName} ({n}): [{axStr}]"
+    else if isAnalysis then
+      analysisChecked := analysisChecked + 1
+      let axioms ← Lean.collectAxioms n
+      if axioms.contains ``sorryAx then
+        analysisBad := analysisBad.push s!"sorryAx violation in {modName} ({n})"
+      else
+        for ax in axioms do
+          unless stdAxioms.contains ax do
+            let axStr := String.intercalate ", " (axioms.toList.map (·.toString))
+            analysisBad := analysisBad.push s!"Non-standard axiom violation in {modName} ({n}): [{axStr}]"
+            break
   if coreChecked == 0 then
     throwError "Axiom sweep checked 0 Dao.Core constants"
   if metaChecked == 0 then
     throwError "Axiom sweep checked 0 Dao.Core.Meta constants"
-  unless metaBad.isEmpty && coreBad.isEmpty do
-    let allBad := String.intercalate "\n" (metaBad.toList ++ coreBad.toList)
-    throwError "Axiom audit failed ({metaBad.size} meta, {coreBad.size} core):\n{allBad}"
-  Lean.logInfo m!"Dao.Test.Axioms sweep passed: {coreChecked} core constants, {metaChecked} meta constants."
+  if analysisChecked == 0 then
+    throwError "Axiom sweep checked 0 Dao.Analysis constants"
+  unless metaBad.isEmpty && coreBad.isEmpty && analysisBad.isEmpty do
+    let allBad := String.intercalate "\n" (metaBad.toList ++ coreBad.toList ++ analysisBad.toList)
+    throwError "Axiom audit failed ({metaBad.size} meta, {coreBad.size} core, {analysisBad.size} analysis):\n{allBad}"
+  Lean.logInfo m!"Dao.Test.Axioms sweep passed: {coreChecked} core constants, {metaChecked} meta constants, {analysisChecked} analysis constants."
 
-/-! ## 3. `Dao.Core.Meta.formatPillarIndex` Coverage Verification -/
+/-! ## 4. `Dao.Core.Meta.formatPillarIndex` Coverage Verification -/
 
 run_cmd do
   let idxText ← Lean.Elab.Command.liftCoreM Dao.Core.Meta.formatPillarIndex
@@ -313,6 +407,27 @@ run_cmd do
     throwError "formatPillarIndex returned empty [pillar] section"
   if refinesLines.isEmpty then
     throwError "formatPillarIndex returned empty [refines] section"
+  let analysisPrefixes : List String := [
+    "Dao.Analysis.Operational.",
+    "Dao.Analysis.Probability.",
+    "Dao.Analysis.Dynamics.",
+    "Dao.Analysis.Synthesis."
+  ]
+  for pref in analysisPrefixes do
+    unless pillarLines.any (fun l => (l.splitOn pref).length ≥ 2) do
+      throwError "formatPillarIndex [pillar] missing Dao.Analysis coverage for prefix {pref}"
+  let expectedRefinesTargets : List String := [
+    "Dao.Core.Persistence.OrderedScale",
+    "Dao.Core.Composition.dpiScaleComp",
+    "Dao.Core.Persistence.neutralPairInvariant",
+    "Dao.Core.Observation.agreeRefutesClosedCert",
+    "Dao.Core.Persistence.gfpStepViability",
+    "Dao.Core.Persistence.gfpFixed",
+    "Dao.Core.Persistence.kernelIffGfp"
+  ]
+  for target in expectedRefinesTargets do
+    unless refinesLines.any (fun l => l.startsWith "Dao.Analysis." && l.endsWith s!" -> {target}") do
+      throwError "formatPillarIndex [refines] missing Dao.Analysis refinement entry for {target}"
   Lean.logInfo m!"Dao.Core.Meta.formatPillarIndex verified: {pillarLines.length} [pillar] entries, {refinesLines.length} [refines] entries."
 
 end Dao.Test.Axioms
