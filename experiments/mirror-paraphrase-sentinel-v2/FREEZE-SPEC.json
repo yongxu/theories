@@ -1,0 +1,21 @@
+{
+  "schema": "empirical-freeze-spec-v1",
+  "trial_id": "EX8-PARA-v2",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "PolarityDenoising",
+    "AntiTrojanNoErasure",
+    "SoftOpenLocus",
+    "Ex8ParaUnparsedWall"
+  ],
+  "frozen_utc": "2026-12-09T12:00:44Z",
+  "n_cases": 148,
+  "max_usd": 0.3,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "file_hashes": {
+    "PROTOCOL.md": "8078a7a7ce74bde20f16288b09e03582ac220f05c51a76f97c68d4cbd92d6cb0",
+    "corpus_v2.py": "99b57dbc028fd2d5d27e5e8cb952a5bf0c91fa49d542ddea3f8f153e6e16e053",
+    "modal_ex8_para_v2.py": "126d4b37e27ca0c4deba3c4098ac7053a3efc9c39c4a164ca97df8b92ad528aa"
+  }
+}
