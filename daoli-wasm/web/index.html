@@ -20,6 +20,7 @@
   <button role="tab" id="tab-monitor" data-tab="monitor" aria-selected="false" aria-controls="workbench">监 · Observe &amp; refute</button>
   <button role="tab" id="tab-stage0" data-tab="stage0" aria-selected="false" aria-controls="workbench">行 · Live compiler</button>
   <button role="tab" id="tab-cgg" data-tab="cgg" aria-selected="false" aria-controls="workbench">语 · Semantic CGG</button>
+  <button role="tab" id="tab-abduce" data-tab="abduce" aria-selected="false" aria-controls="workbench">镜 · 文言反推 (WenLi Op 17)</button>
   <button role="tab" id="tab-rosetta" data-tab="rosetta" aria-selected="false" aria-controls="workbench">典 · Rosetta &amp; Kernel</button>
 </nav>
 <section class="workbench" id="workbench" role="tabpanel" aria-labelledby="tab-elab">
@@ -66,6 +67,11 @@
   <button type="button" id="cgg-materialize-wen" class="primary" disabled>Materialize to Wen (一键写回文)</button>
   <button type="button" id="cgg-clear-overlay" class="quiet" disabled>Clear Overlay</button>
   <button type="button" id="cgg-clear-pin" class="quiet" hidden>Clear Pin</button>
+</div>
+<div id="abduce-controls" class="toolbar abduce-controls" hidden>
+  <label class="abduce-context-label" for="abduce-context">Context (可选上文 · 跨句 NoErasure) <textarea id="abduce-context" rows="2" spellcheck="false" autocapitalize="off" placeholder="例如：登危崖，见铁索（留空则仅分析主句）"></textarea></label>
+  <button type="button" id="abduce-clear-context" class="quiet">Clear Context</button>
+  <span class="badge">Op 17 · wenli-abduce-v1</span>
 </div>
 <div class="panes">
   <div class="pane"><div class="pane-title"><label for="source" id="source-label">UNIFIED 文 1.0 SOURCE</label><span>Ctrl/Cmd+Enter · Stays on this device</span></div><textarea id="source" spellcheck="false" autocapitalize="off" aria-describedby="description"></textarea></div>

@@ -275,6 +275,7 @@ pub mod prc2_bridge;
 pub mod surface;
 pub mod trajectory_ir;
 pub mod unfolding_cert;
+pub mod wenli_abduce;
 pub mod wire_v1;
 
 use alloc::format;
@@ -620,6 +621,8 @@ pub fn execute_json_op(op: u32, input: &[u8]) -> Vec<u8> {
             15 => fiber_chart::execute_fiber_chart_op(&v),
             // Op 16: `pcgt-v1` Proof-Carrying Guard Trace over binary `DPos`/`DNat` `DCERT\x01`
             16 => Ok(guard_trace_cert::execute_guard_trace_cert_op(&v)),
+            // Op 17: `wenli-abduce-v1` Compositional Classical-Chinese Abducer & 4-Wall Mode Splitter
+            17 => wenli_abduce::execute_wenli_abduce_op(&v),
             _ => Err(Diagnostic::err("E-CGG-SYNTAX", String::from("Unknown op"))),
         }
     })();
