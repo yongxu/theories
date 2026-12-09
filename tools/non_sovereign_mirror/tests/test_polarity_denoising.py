@@ -43,8 +43,12 @@ from tools.open_mirror import (
     verify_mirror_golden_vectors,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-P2_DIR = REPO_ROOT / "experiments" / "open-mirror-phase2-live-adversarial"
+REPO_ROOT = wen_sitop_bridge._find_repo_root(__file__)
+P2_DIR = (
+    REPO_ROOT / "empirical" / "open-mirror-phase2-live-adversarial"
+    if (REPO_ROOT / "empirical" / "open-mirror-phase2-live-adversarial").is_dir()
+    else REPO_ROOT / "experiments" / "open-mirror-phase2-live-adversarial"
+)
 P2_REPORT_PATH = P2_DIR / "results" / "om2_report.json"
 
 
@@ -685,9 +689,9 @@ class SitopGraphAndWasmHookTests(unittest.TestCase):
             self.assertEqual(payload["failed"], 0)
             self.assertEqual(payload["overall_certification"], CERTIFICATION_FIREWALL)
 
-        # Also validate real spec/wenli_sitop_golden_v1.json if already landed on this branch
-        real_golden = REPO_ROOT / "spec" / "wenli_sitop_golden_v1.json"
-        if real_golden.is_file():
+        # Also validate real wenli_sitop_golden_v1.json (wen/spec/ -> spec/) if present
+        real_golden = wen_sitop_bridge.find_golden_vectors_path()
+        if real_golden is not None and real_golden.is_file():
             gres = verify_mirror_golden_vectors(real_golden, analyze_fn=analyze_exchange)
             self.assertTrue(gres["available"])
             self.assertGreaterEqual(gres["checked"], 7)
@@ -961,6 +965,101 @@ class SitopGraphAndWasmHookTests(unittest.TestCase):
         self.assertIn("<QUOTED_MENTION>", quoted_atomic[0]["effective_use_text"])
         self.assertEqual(quoted_atomic[0]["deterministic_polarity"], "PREVENTING")
         self.assertEqual(quoted_atomic[1]["deterministic_record_effect"], "保")
+
+    def test_repo_root_and_dual_path_portability_depth1_and_depth2(self) -> None:
+        """Verify depth-independent repo-root discovery & dual-path (`wen/` -> `daoli-wasm/`, `wen/spec/` -> `spec/`).
+
+        Ensures `wen_sitop_bridge` works identically both at depth 2 (`tools/non_sovereign_mirror/`)
+        and at simulated depth 1 (`mirror/`) post-cutover without escaping above repo root, prefers
+        fresh `web/dist/` artifacts over stale `target/` builds, and respects `PATH=""` stdlib fallback.
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+
+            # 1. Simulated depth-1 post-cutover layout: <root>/mirror/ + <root>/wen/ + <root>/wen/spec/
+            root_d1 = base / "repo_depth1"
+            bridge_d1 = root_d1 / "mirror" / "wen_sitop_bridge.py"
+            test_d1 = root_d1 / "mirror" / "tests" / "test_polarity_denoising.py"
+            bridge_d1.parent.mkdir(parents=True)
+            test_d1.parent.mkdir(parents=True)
+            bridge_d1.write_text("# stub\n", encoding="utf-8")
+            test_d1.write_text("# stub\n", encoding="utf-8")
+
+            wen_dist_wasm = root_d1 / "wen" / "web" / "dist" / "wen-sitop.wasm"
+            wen_target_wasm = root_d1 / "wen" / "target" / "wen-sitop" / "wen-sitop.wasm"
+            wen_bundle = root_d1 / "wen" / "wen-sitop" / "bundle.mjs"
+            wen_stage2 = root_d1 / "wen" / "web" / "dist" / "wen-stage2.wasm"
+            wen_golden = root_d1 / "wen" / "spec" / "wenli_sitop_golden_v1.json"
+            for p in (wen_dist_wasm, wen_target_wasm, wen_bundle, wen_stage2, wen_golden):
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(b"stub")
+
+            self.assertEqual(wen_sitop_bridge._find_repo_root(bridge_d1), root_d1)
+            self.assertEqual(wen_sitop_bridge._find_repo_root(test_d1), root_d1)
+            roots_d1 = wen_sitop_bridge._common_repo_roots(bridge_d1)
+            self.assertEqual(roots_d1, [root_d1])
+
+            with mock.patch.dict("os.environ", {"OPEN_MIRROR_WEN_SITOP_WASM": "", "OPEN_MIRROR_WEN_SITOP_BUNDLE": ""}):
+                # web/dist/ strictly beats target/
+                self.assertEqual(wen_sitop_bridge.find_wen_sitop_wasm(repo_roots=roots_d1), wen_dist_wasm)
+                self.assertEqual(
+                    wen_sitop_bridge.find_wen_sitop_bundle_and_stage2(repo_roots=roots_d1),
+                    (wen_bundle, wen_stage2),
+                )
+                self.assertEqual(wen_sitop_bridge.find_golden_vectors_path(repo_roots=roots_d1), wen_golden)
+                self.assertEqual(
+                    wen_sitop_bridge.find_spec_file("wenli_sitop_golden_v1.json", repo_roots=roots_d1),
+                    wen_golden,
+                )
+
+            # 2. Simulated depth-2 current layout: <root>/tools/non_sovereign_mirror/ + <root>/daoli-wasm/ + <root>/spec/
+            root_d2 = base / "repo_depth2"
+            bridge_d2 = root_d2 / "tools" / "non_sovereign_mirror" / "wen_sitop_bridge.py"
+            test_d2 = root_d2 / "tools" / "non_sovereign_mirror" / "tests" / "test_polarity_denoising.py"
+            bridge_d2.parent.mkdir(parents=True)
+            test_d2.parent.mkdir(parents=True)
+            bridge_d2.write_text("# stub\n", encoding="utf-8")
+            test_d2.write_text("# stub\n", encoding="utf-8")
+
+            legacy_dist_wasm = root_d2 / "daoli-wasm" / "web" / "dist" / "wen-sitop.wasm"
+            legacy_target_wasm = root_d2 / "daoli-wasm" / "target" / "phase4b" / "wen-sitop.wasm"
+            legacy_bundle = root_d2 / "daoli-wasm" / "wen-sitop" / "bundle.mjs"
+            legacy_stage2 = root_d2 / "daoli-wasm" / "web" / "dist" / "wen-stage2.wasm"
+            legacy_golden = root_d2 / "spec" / "wenli_sitop_golden_v1.json"
+            for p in (legacy_dist_wasm, legacy_target_wasm, legacy_bundle, legacy_stage2, legacy_golden):
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(b"stub")
+
+            self.assertEqual(wen_sitop_bridge._find_repo_root(bridge_d2), root_d2)
+            self.assertEqual(wen_sitop_bridge._find_repo_root(test_d2), root_d2)
+            roots_d2 = wen_sitop_bridge._common_repo_roots(bridge_d2)
+            self.assertEqual(roots_d2, [root_d2])
+
+            with mock.patch.dict("os.environ", {"OPEN_MIRROR_WEN_SITOP_WASM": "", "OPEN_MIRROR_WEN_SITOP_BUNDLE": ""}):
+                self.assertEqual(wen_sitop_bridge.find_wen_sitop_wasm(repo_roots=roots_d2), legacy_dist_wasm)
+                self.assertEqual(
+                    wen_sitop_bridge.find_wen_sitop_bundle_and_stage2(repo_roots=roots_d2),
+                    (legacy_bundle, legacy_stage2),
+                )
+                self.assertEqual(wen_sitop_bridge.find_golden_vectors_path(repo_roots=roots_d2), legacy_golden)
+
+                # Dual-layout coexistence: `wen/` and `wen/spec/` take strict precedence over `daoli-wasm/` and `spec/`
+                dual_wen_wasm = root_d2 / "wen" / "web" / "dist" / "wen-sitop.wasm"
+                dual_wen_golden = root_d2 / "wen" / "spec" / "wenli_sitop_golden_v1.json"
+                dual_wen_wasm.parent.mkdir(parents=True, exist_ok=True)
+                dual_wen_golden.parent.mkdir(parents=True, exist_ok=True)
+                dual_wen_wasm.write_bytes(b"new-wen")
+                dual_wen_golden.write_bytes(b"{}")
+                self.assertEqual(wen_sitop_bridge.find_wen_sitop_wasm(repo_roots=roots_d2), dual_wen_wasm)
+                self.assertEqual(wen_sitop_bridge.find_golden_vectors_path(repo_roots=roots_d2), dual_wen_golden)
+
+            # 3. Empty PATH strictly forces pure-stdlib fallback (node_unavailable)
+            with mock.patch.dict("os.environ", {"PATH": ""}):
+                self.assertIsNone(wen_sitop_bridge.find_node_binary())
+                probe_empty = probe_wen_sitop_verifier()
+                self.assertFalse(probe_empty["available"])
+                self.assertTrue(probe_empty["fallback"])
+                self.assertEqual(probe_empty["reason"], "node_unavailable")
 
 
 if __name__ == "__main__":

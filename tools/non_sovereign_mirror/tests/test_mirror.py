@@ -42,6 +42,7 @@ from tools.non_sovereign_mirror import (
 )
 from tools.non_sovereign_mirror.mcp_server import handle_rpc_request
 from tools.non_sovereign_mirror.web_ui import create_server, validate_loopback_host
+from tools.non_sovereign_mirror.wen_sitop_bridge import find_spec_file
 
 
 class MirrorCoreTests(unittest.TestCase):
@@ -1037,9 +1038,9 @@ class WenLiIntegrationTests(unittest.TestCase):
             loader_mock.assert_not_called()
 
     def test_unmapped_edge_feedback_to_tier3_calibrated_edge_proposal(self) -> None:
-        # Verify spec/wenli_naming_tree.json is never mutated by feedback proposals
-        naming_tree_path = Path(__file__).resolve().parents[3] / "spec" / "wenli_naming_tree.json"
-        before_bytes = naming_tree_path.read_bytes() if naming_tree_path.exists() else None
+        # Verify wenli_naming_tree.json (wen/spec/ or spec/) is never mutated by feedback proposals
+        naming_tree_path = find_spec_file("wenli_naming_tree.json")
+        before_bytes = naming_tree_path.read_bytes() if (naming_tree_path and naming_tree_path.exists()) else None
 
         # 1. Real wenli_kernel proposal via propose_unmapped_edge_candidate
         prop_real = propose_unmapped_edge_candidate(
