@@ -684,11 +684,13 @@ class MethodAndGlossariesAtTheirStrength(unittest.TestCase):
         self.assertIn("under 07 §4.9's activity, support and descent hypotheses, where a line persists, the course actually "
                       'taken is never such a path', item)
         # the ninth pass's last text round (Ren, 10 November 2026: the dynamics connected and mapped, not "widening is
-        # better"): item 12 opens with the target by the dynamics, how a self-concerned order forms among it, and no longer
-        # names how orders ranking widening above form as the target
+        # better") + Dec 2026 OM1 sync: item 12 opens with the target by the dynamics and reflects endogenous order
+        # closures inside reciprocal coupling alongside permanent `独 ⊭` and the genuine remaining dynamical gaps.
         self.assertIn('How scope and order form within the dynamics, as dynamics connected to the rest of the map: among them, '
                       'whether and how a life forms a self-concerned order', item)
-        self.assertIn('and how a self-concerned order forms within the dynamics, not yet shown', item)
+        self.assertIn('coordinate-free de novo emergence, open-carrier non-Markovian dynamics, spontaneous equilibrium '
+                      'nucleation across bistable reflective/relational phases', item)
+        self.assertNotIn('and how a self-concerned order forms within the dynamics, not yet shown', text)
         for phrase in ('how orders ranking widening above form', 'Which formations hold an order ranking every widening above',
                        'the course a persisting line takes', 'the course of a line that persists'):
             self.assertNotIn(phrase, text)

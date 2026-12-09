@@ -2166,6 +2166,73 @@ def contrary_page(conn, root=ROOT):
     return '\n'.join(out).rstrip() + '\n'
 
 
+def _dedup_open_frontier(conn):
+    """Saying-level deduplication for the append-only wisdom frontier (collapse multi-pass links & relinks)."""
+    open_dyn_sayings = {r[0] for r in conn.execute(
+        "SELECT DISTINCT saying FROM wisdom_link "
+        "WHERE relation = 'divergence' AND divergence_kind IN ('unproved-dynamics', 'mixed')"
+    ).fetchall()}
+    dyn_open_rows, dyn_open_unique = conn.execute(
+        "SELECT COUNT(*), COUNT(DISTINCT l.saying) FROM wisdom_link l "
+        "JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = COALESCE(l.wisdom, '') "
+        "AND t.triage_type = 'dynamics' "
+        "WHERE l.relation = 'divergence' AND l.divergence_kind IN ('unproved-dynamics', 'mixed') "
+        "AND t.kind = 'open-mechanism'"
+    ).fetchone()
+    dyn_open_sayings = {r[0] for r in conn.execute(
+        "SELECT DISTINCT l.saying FROM wisdom_link l "
+        "JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = COALESCE(l.wisdom, '') "
+        "AND t.triage_type = 'dynamics' "
+        "WHERE l.relation = 'divergence' AND l.divergence_kind IN ('unproved-dynamics', 'mixed') "
+        "AND t.kind = 'open-mechanism'"
+    ).fetchall()}
+    relinked_record_sayings = {r[0] for r in conn.execute(
+        "SELECT DISTINCT l.saying FROM wisdom_link l "
+        "LEFT JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = COALESCE(l.wisdom, '') "
+        "AND t.triage_type = 'dynamics' "
+        "WHERE l.is_record = 1 AND ("
+        "  l.relation IN ('agreement', 'scope', 'situational')"
+        "  OR (l.relation = 'divergence' AND l.divergence_kind = 'normative')"
+        "  OR (l.relation = 'divergence' AND l.divergence_kind IN ('unproved-dynamics', 'mixed')"
+        "      AND t.kind IN ('empirical-or-historical', 'metaphysical-ontology'))"
+        ")"
+    ).fetchall()}
+    superseded_dyn = dyn_open_sayings & relinked_record_sayings
+    active_dyn = dyn_open_sayings - superseded_dyn
+
+    nc_rows = conn.execute(
+        "SELECT DISTINCT l.saying, COALESCE(t.kind, 'untriaged') FROM wisdom_link l "
+        "LEFT JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = '' "
+        "AND t.triage_type = 'no-counterpart' "
+        "WHERE l.relation = 'no-counterpart'"
+    ).fetchall()
+    nc_sayings = {sid for sid, _ in nc_rows}
+    any_linked_sayings = {r[0] for r in conn.execute(
+        "SELECT DISTINCT saying FROM wisdom_link "
+        "WHERE relation IN ('agreement', 'scope', 'divergence', 'situational', 'contrary-reading')"
+    ).fetchall()}
+    nc_superseded = nc_sayings & any_linked_sayings
+    nc_active_by_kind = {}
+    nc_active_open_sayings = set()
+    for sid, kind in nc_rows:
+        if sid in nc_superseded:
+            continue
+        nc_active_by_kind[kind] = nc_active_by_kind.get(kind, 0) + 1
+        if kind == 'open-mechanism':
+            nc_active_open_sayings.add(sid)
+    return {
+        'open_dynamics_unique_sayings': len(open_dyn_sayings),
+        'open_mechanism_link_rows': dyn_open_rows,
+        'open_mechanism_unique_sayings': dyn_open_unique,
+        'open_mechanism_superseded_by_relink': len(superseded_dyn),
+        'open_mechanism_active_sayings': len(active_dyn),
+        'no_counterpart_unique_sayings': len(nc_sayings),
+        'no_counterpart_superseded_by_link': len(nc_superseded),
+        'no_counterpart_active_by_kind': {k: nc_active_by_kind[k] for k in sorted(nc_active_by_kind)},
+        'combined_active_open_mechanism_sayings': len(active_dyn | nc_active_open_sayings),
+    }
+
+
 def frontier_page(conn):
     """Where the laws stop short of the wisdom: for the whole store, for each wisdom node and for each law, how much of
     what the sayings say the laws prove (agreement, scope) against how much they leave beside them (divergence) or do
@@ -2227,6 +2294,15 @@ def frontier_page(conn):
                 c = dyn_triage_counts.get(k, 0)
                 if c > 0 or k != 'untriaged':
                     out.append(f'| `{k}` | {desc} | {c} | {100 * c / dyn_triage_total:.1f}% |')
+    dedup = _dedup_open_frontier(conn)
+    if dedup['open_dynamics_unique_sayings'] or dedup['no_counterpart_unique_sayings']:
+        nc_active_open = dedup['no_counterpart_active_by_kind'].get('open-mechanism', 0)
+        out += ['', '### Saying-level deduplicated frontier (append-only relink-aware)', '',
+                '| Slice | Raw link rows | Unique sayings | Superseded by relink | Active sayings |', '|---|---:|---:|---:|---:|',
+                f'| Open dynamical frontier (`unproved-dynamics` + `mixed`) | {dyn_triage_total if div_total else 0} | {dedup["open_dynamics_unique_sayings"]} | — | {dedup["open_dynamics_unique_sayings"]} |',
+                f'| Dynamics `open-mechanism` queue | {dedup["open_mechanism_link_rows"]} | {dedup["open_mechanism_unique_sayings"]} | {dedup["open_mechanism_superseded_by_relink"]} | {dedup["open_mechanism_active_sayings"]} |',
+                f'| `no-counterpart` (`open-mechanism` active) | — | {dedup["no_counterpart_unique_sayings"]} | {dedup["no_counterpart_superseded_by_link"]} | {nc_active_open} |',
+                f'| Combined active `open-mechanism` sayings | — | — | — | {dedup["combined_active_open_mechanism_sayings"]} |']
     curated_standing = {
         wid: (reg if st == 'no-law' and reg in ('normative', 'translation') else st)
         for wid, st, reg in conn.execute('SELECT id, standing, register FROM wisdom_node').fetchall()
@@ -3092,10 +3168,12 @@ def cmd_frontier_audit(argv, default_root=ROOT):
                 if src and src not in ref_texts:
                     unrecorded_active_pkgs.append(mod.get('module'))
 
+        dedup = _dedup_open_frontier(conn)
         payload = {
             'divergence_kinds': div_counts,
             'open_dynamics_triage': dyn_triage,
             'no_counterpart_triage': nc_triage,
+            'saying_level_dedup': dedup,
             'partial_maps': partial_maps,
             'recheck_items': recheck_count,
             'unlinked_dec_2026_theorem_records': unlinked_recent,
@@ -3108,6 +3186,7 @@ def cmd_frontier_audit(argv, default_root=ROOT):
             print('divergence_kinds:', div_counts)
             print('open_dynamics_triage:', dyn_triage)
             print('no_counterpart_triage:', nc_triage)
+            print('saying_level_dedup:', dedup)
             print('partial_maps:', len(partial_maps), partial_maps)
             print('recheck_items:', recheck_count)
             print('unlinked_dec_2026_theorem_records:', len(unlinked_recent), unlinked_recent[:15])

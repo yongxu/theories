@@ -810,7 +810,7 @@ OPEN_LEAD = {
     'crux-laws': (CH07, 'The theorems do not answer it.'),
     'c-question': (CH08, 'How scope and order form within the dynamics, as dynamics connected to the rest of the map: among them, whether and how a life forms a self-concerned order, and how far standpoints count past their own line (the step of invariance, which fixes scope); which formations come to hold such orders, and how the orders spread, lock and fare.'),
     'c-definition': (CH08, 'C\'s no-loss extension is widening by definition, so the definition carries no "better"'),
-    'c-open': (CH08, 'which other scopes can count, the step of invariance among them, argued and not settled by formal work; and how a self-concerned order forms within the dynamics, not yet shown'),
+    'c-open': (CH08, 'which other scopes can count, the step of invariance among them, argued and settled outside bare dynamics (ParamIndep, Firewall 2); and within non-normative dynamics, coordinate-free de novo emergence, open-carrier non-Markovian dynamics, spontaneous equilibrium nucleation across bistable reflective/relational phases, and Rule 2 empirical correspondence'),
     'readings': (CH08, 'The readings stand as one account; where two did not fit, the account decided between them'),
 }
 OPEN_KEPT = '_process/OPEN-QUESTIONS-KEPT.md'  # what keeps OPEN-QUESTIONS.md, off the reader's page
@@ -842,6 +842,7 @@ def open_lead_lines(path):
     q = lambda key: OPEN_LEAD[key][1]
     return ['## The crux, and how scope and order form', '',
             f'{q("life")} {q("scope-order")} (' + link(CH07 + '#scope-and-order', path, 'chapter 7, section 4') + f'). {q("not-own")} {q("premises")}', '',  # "Neither" after the scope and the order it names
+            '*Note on `07 §4` vs. Dec 2026 dynamical closures:* `07 §4` quotes the base `World` proofs (where bare persistence is only a filter); Dec 2026 closures (`Becoming.EndogenousOrder`/`EndogenousEmergence`, `Item12ScopePhaseBoundary`, `MindGenesisChain`, `EndogenousOrderEscape`, `ReflectiveEquilibriaAndInduction`, `RelationalReversalOfInstrumentalConvergence`) prove endogenous formation of `Weighting.IncreasingInOwn` and `VetoGuardedOrder` inside reciprocally coupled dynamics, while proving `StepOfInvariance` / one-way `Crux` permanently outside bare dynamical entailment (ParamIndep) (' + link(THEORY + '/topics/ITEM12-AND-CRUX-SYNTHESIS.md', path, 'synthesis') + ').', '',
             '- **The crux** (' + link(CH07 + '#crux', path, 'chapter 7, section 4.7') + f'). "{q("crux")}" "{q("crux-laws")}"',
             f'- **How the order and the scope form.** "{q("c-question")}" (' + link(CH08 + '#open-items-ranked', path, 'method, open item 12') + f') "{q("c-definition")}" ('
             + link(CH08 + '#philosophical-warrant', path, 'method, philosophical questions') + f'). Open: "{q("c-open")}" (' + link(CH08 + '#open-items-ranked', path, 'item 12') + ').', '']
