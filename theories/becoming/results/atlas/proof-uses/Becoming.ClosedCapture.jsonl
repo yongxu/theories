@@ -33,6 +33,7 @@
 {"name": "Becoming.ClosedCapture.Thinned.kept_iff", "uses": ["Becoming.ClosedCapture.Drawn.mirror_favours_iff", "Becoming.ClosedCapture.Drawn.mirror_le", "Becoming.ClosedCapture.Thinned.read_late_kept", "Becoming.ClosedCapture.Thinned.rule_read"]}
 {"name": "Becoming.ClosedCapture.Thinned.lateFavoured_kept", "uses": ["Becoming.ClosedCapture.Beyond.favouredLoss_grows", "Becoming.ClosedCapture.Thinned.lateFavoured_majority", "Becoming.ClosedCapture.Thinned.read_late_kept_while", "Becoming.RuleCapture.CarrierCounts.lo_le_hi"]}
 {"name": "Becoming.ClosedCapture.Thinned.lateFavoured_majority", "uses": []}
+{"name": "Becoming.ClosedCapture.Thinned.late_capture_locks_of_cutAt", "uses": ["Becoming.ClosedCapture.Thinned.kept_iff", "Becoming.Kernel.FiniteCounting.CutAt.late_turn_fails"]}
 {"name": "Becoming.ClosedCapture.Thinned.late_kept", "uses": ["Becoming.ClosedCapture.Thinned.late_majority", "Becoming.ClosedCapture.Thinned.lossStep_accrues", "Becoming.ClosedCapture.Thinned.read_late_kept", "Becoming.RuleCapture.CarrierCounts.lo_le_hi"]}
 {"name": "Becoming.ClosedCapture.Thinned.late_majority", "uses": []}
 {"name": "Becoming.ClosedCapture.Thinned.late_reads_loss", "uses": ["Becoming.ClosedCapture.reads_beyond_of_apart"]}
@@ -43,6 +44,7 @@
 {"name": "Becoming.ClosedCapture.Thinned.read_late_kept", "uses": ["Becoming.ClosedCapture.Thinned.read_late_kept_while", "Becoming.ClosedCapture.loss_grows"]}
 {"name": "Becoming.ClosedCapture.Thinned.read_late_kept_while", "uses": ["Becoming.ClosedCapture.Drawn.pool_mono", "Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.ClosedCapture.Thinned.lossPool_past", "Becoming.ClosedCapture.beyond_carried", "Becoming.Ideals.Preorder.refl", "Becoming.Pace.paced_succ", "Becoming.RuleCapture.CarrierCounts.raises", "Becoming.RuleCapture.CarrierCounts.upper", "Becoming.RuleCapture.turn_locked_above"]}
 {"name": "Becoming.ClosedCapture.Thinned.rule_read", "uses": ["Becoming.ClosedCapture.Thinned.past_course", "Becoming.Pace.paced_succ"]}
+{"name": "Becoming.ClosedCapture.Thinned.turnable_cutAt_iff", "uses": ["Becoming.ClosedCapture.Thinned.turned_iff", "Becoming.Kernel.FiniteCounting.CutAt.turn_in_time_iff"]}
 {"name": "Becoming.ClosedCapture.Thinned.turned_iff", "uses": ["Becoming.ClosedCapture.Drawn.mirror_disfavours_iff", "Becoming.ClosedCapture.Drawn.mirror_le", "Becoming.ClosedCapture.Thinned.read_in_time_turns", "Becoming.ClosedCapture.Thinned.rule_read"]}
 {"name": "Becoming.ClosedCapture.agreeing_locks", "uses": ["Becoming.Pace.paced_succ"]}
 {"name": "Becoming.ClosedCapture.agreeing_stays", "uses": ["Becoming.ClosedCapture.agreeing_locks", "Becoming.RuleCapture.locked_not_below", "Becoming.RuleCapture.locked_stays"]}

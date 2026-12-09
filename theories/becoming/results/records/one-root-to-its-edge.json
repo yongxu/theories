@@ -966,7 +966,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {
@@ -1485,7 +1485,7 @@
         "Becoming.RootForms.Connected.act_courses_unselected_at_model",
         "Becoming.RootForms.Connected.act_courses_unselected_certified"
       ],
-      "sha256": "cec64a13e84975cbfc6243ad5950bf419508b3c00b71a7c285741df72fe3d0c5"
+      "sha256": "5eabb2823d235b3d617cba96838e522ce392c843de9d83d3d5ae7b8ca465ce16"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/BoundariesAndCensus.lean",
@@ -1622,7 +1622,7 @@
         "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_at_model",
         "Becoming.RootForms.BoundariesAndCensus.comparison_within_response_certified"
       ],
-      "sha256": "8199885695f5b293fdd34fe76e0c55654554f793ffcc0fcb8e12df322770cef6"
+      "sha256": "f1bf344e9e734c28adbd8f3eda2c8496347201932b32dc92061496b368ce3f95"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4C-LIFTING-2026-12-07.md",

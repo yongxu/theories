@@ -273,7 +273,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DivisionAcrossConditions.lean",
       "role": "proof",
-      "sha256": "85dafccb29cfeb0702bc734d69c60a4155c53c18cf41a18855a487fa81ce40e5",
+      "sha256": "18cc19af62b072f6553408b56510860637b0cda74b3f468744ab915cfe5e8e3d",
       "declarations": [
         "Becoming.DivisionAcrossConditions.Assignment",
         "Becoming.DivisionAcrossConditions.CrewDays.assignment_after_monday_opens",
@@ -334,7 +334,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "b76a461d9ba673ecaf129212baeb18fd70b35de4acb439947a4d129fa2e2b62c",
+      "sha256": "864fcb7e553646cf5dc8bee16f9f1f06425aff30776ba695f2fc422107d3a0a5",
       "declarations": [
         "Becoming.GrammarLaws.length_keep"
       ]
@@ -390,7 +390,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

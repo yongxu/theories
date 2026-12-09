@@ -9,7 +9,7 @@
 {"name": "Becoming.Joining.Functional.determined", "uses": []}
 {"name": "Becoming.Joining.Lifts.functional", "uses": []}
 {"name": "Becoming.Joining.LocallyFinite.alike_iff", "uses": ["Becoming.Alike.sameBranchingTests", "Becoming.Joining.LocallyFinite.outcomes", "Becoming.alike_of_sameBranchingTests_of_em"]}
-{"name": "Becoming.Joining.LocallyFinite.outcomes", "uses": ["Becoming.CrossSituational.mem_singleton", "Becoming.Joining.exists_of_mem_map", "Becoming.ListTests.mem_map_of"]}
+{"name": "Becoming.Joining.LocallyFinite.outcomes", "uses": ["Becoming.Joining.exists_of_mem_map", "Becoming.ListTests.mem_map_of", "Becoming.ListTests.mem_singleton_iff"]}
 {"name": "Becoming.Joining.Occurrence.ext_at", "uses": []}
 {"name": "Becoming.Joining.Occurrence.formed", "uses": []}
 {"name": "Becoming.Joining.Occurrence.map_at", "uses": []}

@@ -6,7 +6,7 @@
 {"name": "Becoming.Amounts.add_zero", "uses": ["Becoming.Amounts.add_comm", "Becoming.Amounts.zero_add"]}
 {"name": "Becoming.Amounts.approaches_rest", "uses": ["Becoming.Amounts.add_le_add_left", "Becoming.Amounts.le_trans", "Becoming.Amounts.rests_of_archimedean", "Becoming.Amounts.still_of_falls"]}
 {"name": "Becoming.Amounts.falls_by_stretch", "uses": ["Becoming.Amounts.total_steps_lose", "Becoming.balance_over_stretch_on", "Becoming.le_of_add_le_add_right"]}
-{"name": "Becoming.Amounts.falls_end", "uses": ["Becoming.Amounts.add_le_add_right", "Becoming.Amounts.le_refl", "Becoming.Amounts.le_trans", "Becoming.Amounts.zero_le"]}
+{"name": "Becoming.Amounts.falls_end", "uses": ["Becoming.Amounts.times_eq_scale_times", "Becoming.Amounts.zero_le", "Becoming.Kernel.DissipativeOpen.orderedScale_times_lfp"]}
 {"name": "Becoming.Amounts.family_loses", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm", "Becoming.Amounts.add_le_add_left", "Becoming.Amounts.le_of_add_le_add_right", "Becoming.Amounts.le_of_eq", "Becoming.Amounts.le_trans"]}
 {"name": "Becoming.Amounts.family_rests", "uses": ["Becoming.Amounts.family_loses", "Becoming.Amounts.family_still", "Becoming.Amounts.rests"]}
 {"name": "Becoming.Amounts.family_rests_of_archimedean", "uses": ["Becoming.Amounts.family_loses", "Becoming.Amounts.family_still", "Becoming.Amounts.rests_of_archimedean"]}
@@ -24,6 +24,7 @@
 {"name": "Becoming.Amounts.le_trans", "uses": []}
 {"name": "Becoming.Amounts.loses_times", "uses": ["Becoming.Amounts.add_le_add_right", "Becoming.Amounts.add_swap", "Becoming.Amounts.add_zero", "Becoming.Amounts.le_of_eq", "Becoming.Amounts.le_trans", "Becoming.Amounts.still_le"]}
 {"name": "Becoming.Amounts.losses_within", "uses": ["Becoming.Amounts.add_le_add_right", "Becoming.Amounts.add_swap", "Becoming.Amounts.add_zero", "Becoming.Amounts.le_of_eq", "Becoming.Amounts.le_trans"]}
+{"name": "Becoming.Amounts.network_sublevel_closed", "uses": ["Becoming.Amounts.toOrderedScale_interchange", "Becoming.Amounts.toOrderedScale_rightCancellative", "Becoming.Kernel.DissipativeOpen.Network.neutral_of_links", "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant"]}
 {"name": "Becoming.Amounts.replenishment_unbounded", "uses": ["Becoming.Amounts.add_le_add_right", "Becoming.Amounts.family_rests_of_archimedean", "Becoming.Amounts.le_add_right", "Becoming.Amounts.le_trans"]}
 {"name": "Becoming.Amounts.rests", "uses": ["Becoming.Amounts.rests_unrefuted"]}
 {"name": "Becoming.Amounts.rests_of_archimedean", "uses": ["Becoming.Amounts.rests"]}
@@ -31,12 +32,15 @@
 {"name": "Becoming.Amounts.still_le", "uses": ["Becoming.Amounts.le_refl", "Becoming.Amounts.le_trans"]}
 {"name": "Becoming.Amounts.still_of_falls", "uses": ["Becoming.Amounts.le_add_right", "Becoming.Amounts.le_trans"]}
 {"name": "Becoming.Amounts.still_within", "uses": ["Becoming.Amounts.le_refl", "Becoming.Amounts.le_trans"]}
+{"name": "Becoming.Amounts.times_eq_scale_times", "uses": []}
 {"name": "Becoming.Amounts.times_le", "uses": ["Becoming.Amounts.add_le_add_left", "Becoming.Amounts.add_le_add_right", "Becoming.Amounts.le_refl", "Becoming.Amounts.le_trans"]}
+{"name": "Becoming.Amounts.toOrderedScale_interchange", "uses": ["Becoming.Amounts.add_assoc", "Becoming.Amounts.add_comm"]}
+{"name": "Becoming.Amounts.toOrderedScale_rightCancellative", "uses": ["Becoming.Amounts.le_of_add_le_add_right"]}
 {"name": "Becoming.Amounts.total_steps_add", "uses": []}
 {"name": "Becoming.Amounts.total_steps_le", "uses": []}
 {"name": "Becoming.Amounts.total_steps_lose", "uses": []}
 {"name": "Becoming.Amounts.unmarked_or_marked", "uses": []}
-{"name": "Becoming.Amounts.unmarked_within", "uses": ["Becoming.Amounts.falls_by_stretch", "Becoming.Amounts.unmarked_or_marked"]}
+{"name": "Becoming.Amounts.unmarked_within", "uses": ["Becoming.Kernel.Enriched.witnessed_rank_stabilizes", "Becoming.le_of_add_le_add_right"]}
 {"name": "Becoming.Amounts.whole_archimedean", "uses": ["Becoming.Amounts.times_le", "Becoming.Amounts.whole_within"]}
 {"name": "Becoming.Amounts.whole_losing_steps", "uses": ["Becoming.Amounts.large_losses_within", "Becoming.Amounts.whole_times_one"]}
 {"name": "Becoming.Amounts.whole_times_one", "uses": []}

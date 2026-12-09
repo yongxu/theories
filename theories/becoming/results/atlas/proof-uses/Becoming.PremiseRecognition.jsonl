@@ -4,7 +4,7 @@
 {"name": "Becoming.PremiseRecognition.cellOpt_misspec_lipschitz", "uses": ["Becoming.PremiseRecognition.distNat_mul_left_le", "Becoming.PremiseRecognition.distNat_sub_le_of_le"]}
 {"name": "Becoming.PremiseRecognition.clearing_resource_constant_while_habitat_collapses", "uses": ["Becoming.Clearing.unsupported_with"]}
 {"name": "Becoming.PremiseRecognition.coarsened_distNat_sum_le", "uses": ["Becoming.PremiseRecognition.distNat_cond_zero", "Becoming.PremiseRecognition.distNat_total_le_total_distNat", "Becoming.PremiseRecognition.posMass_coarse_decomp", "Becoming.PremiseRecognition.totMass_coarse_decomp", "Becoming.PremiseRecognition.total_single_eqBool", "Becoming.total_congr_on", "Becoming.total_le", "Becoming.total_swap"]}
-{"name": "Becoming.PremiseRecognition.coarsening_gap_survives_misspec", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel", "Becoming.PremiseRecognition.distNat_le_iff", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.add_sub_of_le", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
+{"name": "Becoming.PremiseRecognition.coarsening_gap_survives_misspec", "uses": ["Becoming.Naturals.le_sub_of_add_le", "Becoming.Naturals.sub_add_cancel", "Becoming.Naturals.sub_pos_of_lt", "Becoming.PremiseRecognition.distNat_le_iff", "Becoming.add_sub_of_le", "Becoming.le_of_add_le_add_right", "Becoming.sub_eq_zero_of_le"]}
 {"name": "Becoming.PremiseRecognition.cond_and_swap", "uses": []}
 {"name": "Becoming.PremiseRecognition.cond_swap_tot", "uses": []}
 {"name": "Becoming.PremiseRecognition.cond_total_push", "uses": ["Becoming.total_zero"]}

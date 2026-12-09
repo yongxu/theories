@@ -166,7 +166,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
       "role": "proof",
-      "sha256": "cf1b9086150ff4383bf885a06d75fbeea0c1cd04b064c9ed4fecbd3eccd0729c",
+      "sha256": "ff4c1cd01bfbf9d0f7373120efe7088beb639da872ed45699041d40f14dce80c",
       "declarations": [
         "Becoming.SeamLoop.MonitorControlledPlant",
         "Becoming.SeamLoop.agree_refutes_factorizing_cert",
@@ -199,7 +199,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {

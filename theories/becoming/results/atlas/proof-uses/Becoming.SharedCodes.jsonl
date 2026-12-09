@@ -1,5 +1,5 @@
 {"name": "Becoming.Law.Commutes.keepsRelation", "uses": []}
-{"name": "Becoming.SharedCodes.Gloss.distinct", "uses": ["Becoming.CrossSituational.mem_singleton", "Becoming.SharedCodes.Gloss.zero_ne_one"]}
+{"name": "Becoming.SharedCodes.Gloss.distinct", "uses": ["Becoming.ListTests.mem_singleton_iff", "Becoming.SharedCodes.Gloss.zero_ne_one"]}
 {"name": "Becoming.SharedCodes.Gloss.earlier_rests", "uses": ["Becoming.SharedCodes.Gloss.distinct", "Becoming.SharedCodes.Gloss.exact", "Becoming.SharedCodes.written_rests"]}
 {"name": "Becoming.SharedCodes.Gloss.exact", "uses": ["Becoming.beq_self"]}
 {"name": "Becoming.SharedCodes.Gloss.taken_up_locks", "uses": ["Becoming.SharedCodes.Gloss.distinct", "Becoming.SharedCodes.Gloss.exact", "Becoming.SharedCodes.Gloss.zero_ne_one", "Becoming.SharedCodes.omitted_rest", "Becoming.SharedCodes.written_rests"]}
@@ -69,7 +69,7 @@
 {"name": "Becoming.SharedCodes.keeps_apart_iff", "uses": ["Becoming.SharedCodes.hearBy_other", "Becoming.SharedCodes.hearBy_taken"]}
 {"name": "Becoming.SharedCodes.keeps_both", "uses": []}
 {"name": "Becoming.SharedCodes.kept_at", "uses": ["Becoming.SharedCodes.hearBy_held", "Becoming.SharedCodes.hearBy_other"]}
-{"name": "Becoming.SharedCodes.kept_bars", "uses": ["Becoming.CrossSituational.mem_singleton", "Becoming.CrossSituational.narrows", "Becoming.CrossSituational.unique_eq_some_iff"]}
+{"name": "Becoming.SharedCodes.kept_bars", "uses": ["Becoming.CrossSituational.narrows", "Becoming.CrossSituational.unique_eq_some_iff", "Becoming.ListTests.mem_singleton_iff"]}
 {"name": "Becoming.SharedCodes.kept_iff", "uses": ["Becoming.SharedCodes.hearBy_other", "Becoming.SharedCodes.hearBy_refused", "Becoming.SharedCodes.hearBy_taken"]}
 {"name": "Becoming.SharedCodes.kept_rests", "uses": ["Becoming.ListTests.append_assoc", "Becoming.ListTests.append_nil", "Becoming.SharedCodes.keep_of_resolved", "Becoming.SharedCodes.resolve_kept"]}
 {"name": "Becoming.SharedCodes.majority_held", "uses": []}
@@ -78,7 +78,7 @@
 {"name": "Becoming.SharedCodes.nextCohort_merges", "uses": ["Becoming.Law.merges_iff", "Becoming.SharedCodes.nextCohort_of_resolved", "Becoming.SharedCodes.resolved_alike_merged"]}
 {"name": "Becoming.SharedCodes.nextCohort_of_resolved", "uses": []}
 {"name": "Becoming.SharedCodes.no_reading_recovers", "uses": ["Becoming.SharedCodes.resolved_alike_merged"]}
-{"name": "Becoming.SharedCodes.omitted_rest", "uses": ["Becoming.CrossSituational.mem_candidates", "Becoming.CrossSituational.mem_singleton", "Becoming.SharedCodes.bool_false_ne_true", "Becoming.SharedCodes.resolve_mem", "Becoming.SharedCodes.written_rests"]}
+{"name": "Becoming.SharedCodes.omitted_rest", "uses": ["Becoming.CrossSituational.mem_candidates", "Becoming.ListTests.mem_singleton_iff", "Becoming.SharedCodes.bool_false_ne_true", "Becoming.SharedCodes.resolve_mem", "Becoming.SharedCodes.written_rests"]}
 {"name": "Becoming.SharedCodes.one_form_reads_iff", "uses": []}
 {"name": "Becoming.SharedCodes.outside_needed", "uses": ["Becoming.SharedCodes.held_stays", "Becoming.SharedCodes.window_runBy"]}
 {"name": "Becoming.SharedCodes.outside_returns", "uses": ["Becoming.SharedCodes.hearBy_other", "Becoming.SharedCodes.hearBy_taken", "Becoming.SharedCodes.step_at"]}
@@ -93,12 +93,12 @@
 {"name": "Becoming.SharedCodes.renamed_tells_apart_iff", "uses": []}
 {"name": "Becoming.SharedCodes.resolve_kept", "uses": ["Becoming.CrossSituational.candidates_snoc_bearing", "Becoming.CrossSituational.filter_true", "Becoming.CrossSituational.unique_eq_some_iff"]}
 {"name": "Becoming.SharedCodes.resolve_mem", "uses": ["Becoming.CrossSituational.mem_candidates", "Becoming.CrossSituational.unique_eq_some_iff"]}
-{"name": "Becoming.SharedCodes.resolve_written", "uses": ["Becoming.CrossSituational.mem_singleton", "Becoming.CrossSituational.resolves_iff"]}
+{"name": "Becoming.SharedCodes.resolve_written", "uses": ["Becoming.CrossSituational.resolves_iff", "Becoming.ListTests.mem_singleton_iff"]}
 {"name": "Becoming.SharedCodes.resolved_alike_merged", "uses": ["Becoming.Law.merged_stays", "Becoming.SharedCodes.nextCohort_of_resolved"]}
 {"name": "Becoming.SharedCodes.runBy_held", "uses": ["Becoming.SharedCodes.hearBy_held"]}
 {"name": "Becoming.SharedCodes.runBy_other_sense", "uses": ["Becoming.SharedCodes.hearBy_other"]}
 {"name": "Becoming.SharedCodes.run_agreement_kept", "uses": ["Becoming.Run.step", "Becoming.SharedCodes.agreement_kept"]}
-{"name": "Becoming.SharedCodes.run_agrees_every_start_iff", "uses": ["Becoming.SharedCodes.agrees_every_start_iff", "Becoming.SharedCodes.state_hearings"]}
+{"name": "Becoming.SharedCodes.run_agrees_every_start_iff", "uses": ["Becoming.Kernel.Modal.merged_reads_alike", "Becoming.SharedCodes.agrees_every_start_iff", "Becoming.SharedCodes.run_origin", "Becoming.SharedCodes.state_hearings"]}
 {"name": "Becoming.SharedCodes.run_changes_iff", "uses": ["Becoming.SharedCodes.changes_iff", "Becoming.SharedCodes.step_at"]}
 {"name": "Becoming.SharedCodes.run_from_imposition", "uses": ["Becoming.SharedCodes.impose_agrees", "Becoming.SharedCodes.impose_loses_iff", "Becoming.SharedCodes.run_imposed_stays", "Becoming.SharedCodes.self_reads_iff", "Becoming.SharedCodes.source_loses_nothing"]}
 {"name": "Becoming.SharedCodes.run_held", "uses": ["Becoming.SharedCodes.runBy_held", "Becoming.SharedCodes.window_runBy"]}

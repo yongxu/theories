@@ -43,7 +43,7 @@
 {"name": "Becoming.forms_by_closing", "uses": ["Becoming.onLoop_succ_iff"]}
 {"name": "Becoming.inflow_before_le", "uses": ["Becoming.strengthsBefore_le", "Becoming.total_le"]}
 {"name": "Becoming.onLoop_iff_formed", "uses": ["Becoming.OnLoop.lift", "Becoming.coupled_formed", "Becoming.couples_of_before"]}
-{"name": "Becoming.onLoop_of_closing", "uses": ["Becoming.Coupled.of_reach", "Becoming.Upstream.within", "Becoming.«及之传递»", "Becoming.«及当且仅当一步而所闭»", "Becoming.«所闭当且仅当同一或及»"]}
+{"name": "Becoming.onLoop_of_closing", "uses": ["Becoming.Coupled.of_reach", "Becoming.Upstream.within", "Becoming.«闭成环»"]}
 {"name": "Becoming.onLoop_succ_iff", "uses": ["Becoming.Closing.split", "Becoming.OnLoop.lift", "Becoming.couples_before_iff", "Becoming.couples_before_mono", "Becoming.gap_of_lt", "Becoming.onLoop_of_closing"]}
 {"name": "Becoming.responds_to_own_level", "uses": ["Becoming.Upstream.refl", "Becoming.onLoop_succ_iff"]}
 {"name": "Becoming.strengthsBefore_before", "uses": ["Becoming.Naturals.ble_false_of_lt"]}

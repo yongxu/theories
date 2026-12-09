@@ -421,12 +421,12 @@
         "Becoming.LoopReturn.replenishing_course",
         "Becoming.LoopReturn.replenishing_no_return"
       ],
-      "sha256": "9111e5c1533061b76a7501aab24e9442396d0ca00d7559512d9d6075c5345347"
+      "sha256": "e312dab7868143610db00dee304c5bcb11395b0bc09ff59466559ab50336343a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
+      "sha256": "d65773a4592bd07bc2942b559242782e3f08d0e89bbaace823b21abfd6b55fc7",
       "declarations": [
         "Becoming.sub_eq_zero_of_le"
       ]
@@ -438,7 +438,7 @@
         "Becoming.Lasting.Variant.reaches",
         "Becoming.Lasting.orbit_mono"
       ],
-      "sha256": "0e5f014f4ceab265c38b0589b2367a8573088edc293246542ffb0229da65dc8c"
+      "sha256": "2cc38c0300460abe60f68b7d61c32f67c213317d1fdc662e52e6106981c1b623"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean",
@@ -496,7 +496,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     },
     {
@@ -505,7 +505,7 @@
       "declarations": [
         "Becoming.SupportGated.sub_pos_of_lt"
       ],
-      "sha256": "6aa17b9482328928ff4f3b5b5086b5c150463563b36444172f7c94b4d7072202"
+      "sha256": "7fe3d67f26ebad810a034c8351ffe966c1e8a40518985a58866fb6e6e47bf89c"
     }
   ],
   "proof_bindings": [

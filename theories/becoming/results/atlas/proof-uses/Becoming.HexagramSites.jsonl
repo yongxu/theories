@@ -86,7 +86,7 @@
 {"name": "Becoming.Hexagram.sole_top_passes", "uses": []}
 {"name": "Becoming.Hexagram.sole_unbroken_seams", "uses": []}
 {"name": "Becoming.Hexagram.sole_unique", "uses": []}
-{"name": "Becoming.Hexagram.sole_waxWane_none", "uses": ["Becoming.Hexagram.and_false_of_true", "Becoming.Hexagram.none_sole", "Becoming.Hexagram.soleAny_waxWane", "Becoming.Hexagram.sole_any"]}
+{"name": "Becoming.Hexagram.sole_waxWane_none", "uses": ["Becoming.Hexagram.none_sole", "Becoming.Hexagram.soleAny_waxWane", "Becoming.Hexagram.sole_any"]}
 {"name": "Becoming.Hexagram.statements_fix_parity", "uses": ["Becoming.Hexagram.parity_of_statement"]}
 {"name": "Becoming.Hexagram.top_no_parity", "uses": ["Becoming.Hexagram.one_in_phase_of_parity"]}
 {"name": "Becoming.Hexagram.tuanPlaceStatements_agree", "uses": ["Becoming.Hexagram.same_eq", "Becoming.ListTests.all_sound", "Becoming.bool_of_and_true"]}

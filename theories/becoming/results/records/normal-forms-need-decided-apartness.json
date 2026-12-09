@@ -277,20 +277,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OrderNormal.lean",
       "role": "proof",
-      "sha256": "0bd84dd409a65cf5f8bcde1d59edf31d07bed61ae005371db299cc0c3d1a52c4",
+      "sha256": "da82fd5b1905e7e263d34dc0dfc7b07916ce1b711672d47e6870ae6bba1902dc",
       "declarations": [
-        "Becoming.Commutes",
-        "Becoming.KeepsOrder",
-        "Becoming.Commutes.of_iff",
-        "Becoming.Commutes.append",
-        "Becoming.Commutes.keeps",
-        "Becoming.KeepsOrder.first_free",
-        "Becoming.lowering_commutes",
-        "Becoming.lowered_keepsOrder",
-        "Becoming.sorts_step_by",
-        "Becoming.sorts_by",
-        "Becoming.sorts_by_iff",
-        "Becoming.Footprinted.independent_iff_commutes",
         "Becoming.swapAt_within",
         "Becoming.place_within",
         "Becoming.origin_within",
@@ -368,7 +356,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
       "role": "proof",
-      "sha256": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
+      "sha256": "d65773a4592bd07bc2942b559242782e3f08d0e89bbaace823b21abfd6b55fc7",
       "declarations": [
         "Becoming.beq_self"
       ]
@@ -376,7 +364,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reordering.lean",
       "role": "proof",
-      "sha256": "cf8c20c4f4f8c9f38c095495c6423238270a428f38a42dd9c98e189275afb193",
+      "sha256": "919bc3ec68e757cfa2c64c7d88c35639ada546a5f0b191262c72cb9c1321a5bd",
       "declarations": [
         "Becoming.Reindexes",
         "Becoming.Footprinted",
@@ -386,7 +374,19 @@
         "Becoming.Footprinted.sorts_iff",
         "Becoming.Footprinted.converse",
         "Becoming.Footprinted.reorder_premises",
-        "Becoming.Footprinted.reorder_precedes"
+        "Becoming.Footprinted.reorder_precedes",
+        "Becoming.Commutes",
+        "Becoming.KeepsOrder",
+        "Becoming.Commutes.of_iff",
+        "Becoming.Commutes.append",
+        "Becoming.Commutes.keeps",
+        "Becoming.KeepsOrder.first_free",
+        "Becoming.lowering_commutes",
+        "Becoming.lowered_keepsOrder",
+        "Becoming.sorts_step_by",
+        "Becoming.sorts_by",
+        "Becoming.sorts_by_iff",
+        "Becoming.Footprinted.independent_iff_commutes"
       ]
     },
     {
@@ -422,7 +422,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],
@@ -515,6 +515,10 @@
     {
       "en": "28 October 2026: migrated to schema 2 (DF3, study section 436): title, statement, hypotheses and counterexample kept; the claim split into sixteen laws, each read against its declarations in OrderNormal.lean and Reordering.lean (arrangements and orienting, reaching, the relational characterization with no decision, sorting by a relation, the world's commutations, the decision and the sort, the normal form theorem, least and idempotent, the complete invariant and its boundary, Triple, the normal form of a world); the limitations to three does-not-show items, the hypotheses (where they repeated them) and the shared boundaries no-evaluation, decidability and discrete-steps, with no-ethical-premise and names-provisional; the work-item labels, the section number and the closing round narration left the correspondence and next step (they are in the first history entries and the snapshot); no declaration added; no premise, status or source hash changed. Every earlier sentence is mapped in [normal-forms-need-decided-apartness.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/normal-forms-need-decided-apartness.md); the exact earlier record is the first text_versions entry. The migration's skeptical review was taken in laws, the correspondence, each read against the Lean it cites.",
       "zh": "2026年10月28日：迁移到 schema 2（DF3，研究第 436 节）：标题、陈述、前提与反例保留；主张拆为十六条规律，各条对照 OrderNormal.lean 与 Reordering.lean 中的声明核读（安排与先后、达到、不需判定的关系刻画、依关系排序、世界的交换、判定与排序、正规形定理、最小与幂等、完整不变量及其边界、Triple、世界的正规形）；限制分入三条“未表明”、前提（与之重复者）与通用边界 no-evaluation、decidability、discrete-steps，并引用 no-ethical-premise 与 names-provisional；对应与下一步去掉工作项标签、节号与本轮叙述（见前几条沿革与快照）；未新增声明；前提、状态与来源哈希均未改变。每句旧文本的去向见 [normal-forms-need-decided-apartness.md](../../../../_process/research/2026-10-05-repository-reconciliation/architecture/df/df3-mapping/normal-forms-need-decided-apartness.md)；迁移前的完整记录为 text_versions 首项。迁移的审查意见已采纳，涉及规律、对应，各条对照所引 Lean 核读。"
+    },
+    {
+      "en": "9 December 2026 (Joint Step C / SubCoreFold 5b60b9d1f9): moved the twelve listed declarations (Becoming.Commutes, Becoming.KeepsOrder, Becoming.Commutes.of_iff, Becoming.Commutes.append, Becoming.Commutes.keeps, Becoming.KeepsOrder.first_free, Becoming.lowering_commutes, Becoming.lowered_keepsOrder, Becoming.sorts_step_by, Becoming.sorts_by, Becoming.sorts_by_iff, Becoming.Footprinted.independent_iff_commutes) from OrderNormal.lean to Reordering.lean after folding OrderNormal and Reordering; proof bindings and source hashes rebound; the claim is unchanged.",
+      "zh": "2026年12月9日（联合 Step C / 核心折并 5b60b9d1f9）：随 OrderNormal 与 Reordering 的折并整理，将所列十二条声明（Becoming.Commutes、Becoming.KeepsOrder、Becoming.Commutes.of_iff、Becoming.Commutes.append、Becoming.Commutes.keeps、Becoming.KeepsOrder.first_free、Becoming.lowering_commutes、Becoming.lowered_keepsOrder、Becoming.sorts_step_by、Becoming.sorts_by、Becoming.sorts_by_iff、Becoming.Footprinted.independent_iff_commutes）由 OrderNormal.lean 移记至 Reordering.lean 名下，证明绑定与来源哈希同步重绑；论断不变。"
     }
   ],
   "text_versions": [

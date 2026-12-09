@@ -50,7 +50,7 @@
 {"name": "Becoming.RelativePosition.not_all_rise", "uses": ["Becoming.RelativePosition.change_balances", "Becoming.total_lt_of_mem"]}
 {"name": "Becoming.RelativePosition.positions_balance", "uses": ["Becoming.total_const", "Becoming.total_mul"]}
 {"name": "Becoming.RelativePosition.rest_falls_of_rises", "uses": ["Becoming.RelativePosition.change_opposed"]}
-{"name": "Becoming.RelativePosition.rise_needs_fall", "uses": ["Becoming.RelativePosition.below_somewhere_or_not", "Becoming.RelativePosition.change_balances", "Becoming.total_lt_of_mem"]}
+{"name": "Becoming.RelativePosition.rise_needs_fall", "uses": ["Becoming.Kernel.DissipativeOpen.OrderedScale.le_of_eq", "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative", "Becoming.RelativePosition.below_somewhere_or_not", "Becoming.RelativePosition.change_balances", "Becoming.total_lt_of_mem"]}
 {"name": "Becoming.RelativePosition.spread_le", "uses": []}
 {"name": "Becoming.RelativePosition.total_split", "uses": ["Becoming.total_append"]}
 {"name": "Becoming.RelativePosition.uneven_short", "uses": []}

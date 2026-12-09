@@ -332,7 +332,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Dissipation.lean",
       "role": "statement",
-      "sha256": "dcb3edc1d8706b864cb7c8b2fb093171c1083b9d9b6e45d9eab5f99af0e4c8f6",
+      "sha256": "bb9c94ec41c53e515ef5471d2259034f988b4b351f0f0cf5f52724edb463ed7d",
       "declarations": [
         "Becoming.Flow.Dissipative",
         "Becoming.Flow.ClosedAt"
@@ -349,7 +349,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/physics/entropy-production-verification.json",
       "role": "receipt",
-      "sha256": "8afb26e0871938e52c5ea62206e08c483a581402d181afc171ab5cffbb188df5",
+      "sha256": "edf20cc27378b641f04437f62cfcda20bfa712b869f0dda532a33c475b7242d9",
       "declarations": []
     }
   ],

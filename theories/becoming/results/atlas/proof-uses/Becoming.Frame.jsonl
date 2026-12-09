@@ -42,6 +42,7 @@
 {"name": "Becoming.paramIndependent_of_dynamics", "uses": ["Becoming.Kernel.Modal.paramIndep_of_dynamics"]}
 {"name": "Becoming.reach_iff_withinClosure", "uses": ["Becoming.Reach.of_step", "Becoming.Reach.refl", "Becoming.Reach.trans", "Becoming.withinClosure_of_trace"]}
 {"name": "Becoming.returnsAlong_of_whole", "uses": []}
+{"name": "Becoming.runs_related", "uses": ["Becoming.Run.step"]}
 {"name": "Becoming.unresolved_fiber_forces_joint_action", "uses": []}
 {"name": "Becoming.widening_heals_iff", "uses": ["Becoming.factorizing_cert_iff_respects"]}
 {"name": "Becoming.widening_heals_pair_breaks_agree", "uses": ["Becoming.Kernel.Modal.closed_iff_respects", "Becoming.Kernel.Modal.widening_pair_breaks_agree"]}

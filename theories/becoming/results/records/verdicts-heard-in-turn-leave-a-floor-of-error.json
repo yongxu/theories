@@ -233,7 +233,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CascadeError.lean",
       "role": "proof",
-      "sha256": "597461aecdc653eb799670a1ab1190c05196a9d2f09671698a87c9cb7b3788e0",
+      "sha256": "a28b9a9459a2c32c096663d71cf658631a459f6fd043bb93860c8139a98ec600",
       "declarations": [
         "Becoming.CascadeError.actsOf",
         "Becoming.CascadeError.actsOf_turns",
@@ -301,7 +301,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

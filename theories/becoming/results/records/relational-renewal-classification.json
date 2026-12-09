@@ -253,7 +253,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RenewalFlow.lean",
       "role": "proof",
-      "sha256": "e28f7488373b8dd1ff2d8e010edcbbff9e6a470634507f66ba0f012bb2384b4e",
+      "sha256": "a13a8807d23d0f03370e9a251cf552a9bf357dda7a5c541b719cfe1eca23ac29",
       "declarations": [
         "Becoming.SupportGated.flow",
         "Becoming.SupportGated.web",
@@ -298,7 +298,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
       "declarations": []
     }
   ],

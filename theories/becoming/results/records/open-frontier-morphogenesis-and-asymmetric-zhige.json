@@ -235,7 +235,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/open-frontier-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "43fd9aa90d05003ab4358d3ae1c677a89b4d49bc00232a5e55ddf5032aa68df7"
+      "sha256": "fa51f7529da5260bc60f8db3380ec4716ea6ea8477b51991d291b8743e93ce15"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/test_open_frontier_tampers.py",
@@ -321,13 +321,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "6ac4be9ae4feffebedcb1284007013c9974dba9217d4abfd929d41eca26dd9ee"
+      "sha256": "ceea1a979ae1072657ee260ae7d03760cd0cf3bfe327cec562e7059becd54941"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "981d86894ad8fdffde501814b36dd8e5c0cfcaa8b0b92d29da36741c665897f1"
+      "sha256": "aedeb3ce1cca4430373b300c4e7f6f4f93b2fc00693752dd956b1bacddd272a4"
     },
     {
       "path": "experiments/asymmetric-zhige-lab/RESULTS.md",

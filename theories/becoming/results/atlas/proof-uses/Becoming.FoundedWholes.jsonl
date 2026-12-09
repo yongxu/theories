@@ -18,7 +18,7 @@
 {"name": "Becoming.FoundedWholes.across_predecessorsWithin", "uses": ["Becoming.Flow.DependsAcross.fed_across", "Becoming.between_of_mem_steps", "Becoming.le_dest", "Becoming.steps_of_within"]}
 {"name": "Becoming.FoundedWholes.across_predecessorsWithin_wholes", "uses": ["Becoming.FoundedWholes.across_predecessorsWithin", "Becoming.FoundedWholes.feedsBefore_wholes_iff"]}
 {"name": "Becoming.FoundedWholes.amounts_by_part", "uses": ["_private.Becoming.FoundedWholes.0.Becoming.splitAmount"]}
-{"name": "Becoming.FoundedWholes.boundary_budget_iff", "uses": ["Becoming.RevisionPlans.le_iff_of_balance", "_private.Becoming.FoundedWholes.0.Becoming.partBalance"]}
+{"name": "Becoming.FoundedWholes.boundary_margin_iff", "uses": ["Becoming.RevisionPlans.le_iff_of_balance", "_private.Becoming.FoundedWholes.0.Becoming.partBalance"]}
 {"name": "Becoming.FoundedWholes.cause_of_new_crossing", "uses": []}
 {"name": "Becoming.FoundedWholes.closure_reflects_iff", "uses": ["Becoming.«所闭之传递»", "Becoming.«所闭之自反»", "Becoming.«缘在所闭»"]}
 {"name": "Becoming.FoundedWholes.dependsAcross_of_export", "uses": []}

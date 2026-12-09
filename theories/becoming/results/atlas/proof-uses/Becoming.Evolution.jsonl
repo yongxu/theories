@@ -13,13 +13,13 @@
 {"name": "Becoming.Flow.goal_along", "uses": []}
 {"name": "Becoming.Flow.goal_descends_iff", "uses": ["Becoming.Flow.goal_along"]}
 {"name": "Becoming.Flow.never_supported_childless", "uses": ["Becoming.Flow.DescendsAt.supported"]}
-{"name": "Becoming.Flow.selected_le", "uses": ["Becoming.Flow.selected_le_at"]}
+{"name": "Becoming.Flow.selected_le", "uses": ["Becoming.Flow.DescendsAt.supported_at", "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_eq_total", "Becoming.Kernel.DissipativeOpen.OrderedScale.sum_le", "Becoming.length_mul_le"]}
 {"name": "Becoming.Flow.selected_le_at", "uses": ["Becoming.Flow.DescendsAt.supported_at", "Becoming.length_mul_le", "Becoming.total_le"]}
 {"name": "Becoming.Flow.selection_within", "uses": ["Becoming.Flow.selected_le", "Becoming.price"]}
 {"name": "Becoming.Flow.selection_within_at", "uses": ["Becoming.Flow.selected_le_at", "Becoming.price"]}
 {"name": "Becoming.Flow.transmitted_along", "uses": []}
 {"name": "Becoming.Flow.transmitted_along_supported", "uses": ["Becoming.Flow.transmitted_along"]}
-{"name": "Becoming.Flow.transmitted_supported", "uses": ["Becoming.Flow.DescendsAt.supported", "Becoming.Flow.transmitted_supported_at"]}
+{"name": "Becoming.Flow.transmitted_supported", "uses": ["Becoming.Flow.DescendsAt.supported", "Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le", "Becoming.Kernel.DissipativeOpen.natOrderedScale_rightCancellative"]}
 {"name": "Becoming.Flow.transmitted_supported_at", "uses": []}
 {"name": "Becoming.Flow.transmitted_within", "uses": ["Becoming.Flow.DescendsAt.supported", "Becoming.Flow.transmitted_within_at"]}
 {"name": "Becoming.Flow.transmitted_within_at", "uses": ["Becoming.Flow.transmitted_supported_at", "Becoming.balance_over_stretch_on"]}

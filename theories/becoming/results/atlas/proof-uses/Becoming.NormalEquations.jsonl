@@ -57,11 +57,11 @@
 {"name": "Becoming.NormalEquations.rel_flat_iff", "uses": ["Becoming.NormalEquations.diff_of_common", "Becoming.RelativePosition.keeps_iff_common", "Becoming.add_right_cancel"]}
 {"name": "Becoming.NormalEquations.residual_exists", "uses": ["Becoming.NormalEquations.realize"]}
 {"name": "Becoming.NormalEquations.residual_orthogonal", "uses": ["Becoming.Integers.Same.of_eq", "Becoming.Integers.Same.refl", "Becoming.Integers.Same.symm", "Becoming.Integers.Same.trans", "Becoming.NormalEquations.covPair_symm", "Becoming.NormalEquations.cov_rel", "Becoming.NormalEquations.normal_spans", "Becoming.NormalEquations.normal_turned", "Becoming.NormalEquations.same_cancel", "Becoming.NormalEquations.same_zero_iff", "Becoming.Reproduction.Breeding.covPair_mul", "Becoming.Reproduction.Breeding.same_zero_plus"]}
-{"name": "Becoming.NormalEquations.response_of_balance", "uses": ["Becoming.SelectionTerm.Generations.mean_step", "Becoming.SelectionTerm.lowered_exact", "Becoming.SelectionTerm.raised_exact", "Becoming.add_right_cancel"]}
+{"name": "Becoming.NormalEquations.response_of_balance", "uses": ["Becoming.Reproduction.Breeding.response_of_balance"]}
 {"name": "Becoming.NormalEquations.response_rises_of_balance", "uses": ["Becoming.NormalEquations.flat_of_spread_zero", "Becoming.NormalEquations.response_of_balance", "Becoming.NormalEquations.rises_of_response"]}
 {"name": "Becoming.NormalEquations.response_rises_spanned", "uses": ["Becoming.NormalEquations.balance", "Becoming.NormalEquations.response_rises_of_balance"]}
 {"name": "Becoming.NormalEquations.response_spanned", "uses": ["Becoming.NormalEquations.balance", "Becoming.NormalEquations.response_of_balance"]}
-{"name": "Becoming.NormalEquations.rises_of_response", "uses": ["Becoming.Naturals.lt_of_mul_lt_mul_left", "Becoming.SelectionTerm.le_of_mul_le_mul", "Becoming.SelectionTerm.lt_iff_of_balance"]}
+{"name": "Becoming.NormalEquations.rises_of_response", "uses": ["Becoming.Reproduction.Breeding.rises_of_response"]}
 {"name": "Becoming.NormalEquations.same_cancel", "uses": ["Becoming.add_right_cancel"]}
 {"name": "Becoming.NormalEquations.same_drop", "uses": ["Becoming.add_right_cancel"]}
 {"name": "Becoming.NormalEquations.same_move_zero", "uses": ["Becoming.Reproduction.Breeding.same_move"]}

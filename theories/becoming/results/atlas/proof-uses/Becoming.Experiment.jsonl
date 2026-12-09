@@ -10,7 +10,7 @@
 {"name": "Becoming.Run.fixes_of_takes", "uses": []}
 {"name": "Becoming.Run.fixes_on_return", "uses": ["Becoming.Run.fixes_of_takes"]}
 {"name": "Becoming.Run.generalizes", "uses": ["Becoming.Run.stepsThrough_of_factors"]}
-{"name": "Becoming.Run.not_fixes_of_untaken", "uses": ["Becoming.Run.stepsOf_retarget", "Becoming.retarget_determined", "Becoming.retarget_step"]}
+{"name": "Becoming.Run.not_fixes_of_untaken", "uses": ["Becoming.Kernel.Modal.merged_reads_alike", "Becoming.Run.stepsOf_retarget", "Becoming.retarget_determined", "Becoming.retarget_step"]}
 {"name": "Becoming.Run.not_fixes_other_of_new", "uses": ["Becoming.Run.not_fixes_of_untaken", "Becoming.Run.ordered_of_ne"]}
 {"name": "Becoming.Run.ordered_of_ne", "uses": []}
 {"name": "Becoming.Run.projection_returns", "uses": ["Becoming.revisits_from"]}

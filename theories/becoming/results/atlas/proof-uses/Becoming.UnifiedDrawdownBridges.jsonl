@@ -1,4 +1,4 @@
-{"name": "Becoming.Flow.held_excess_ends_within", "uses": ["Becoming.Flow.below_of_deficit_within", "Becoming.Flow.deficit_bounded_within", "Becoming.Flow.family_deficit_ends_within", "Becoming.Flow.gate_single", "Becoming.Flow.held_draws", "Becoming.Flow.of_single", "Becoming.SupportGated.sub_pos_of_lt", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_le", "Becoming.total_split"]}
+{"name": "Becoming.Flow.held_excess_ends_within", "uses": ["Becoming.Flow.below_of_deficit_within", "Becoming.Flow.deficit_bounded_within", "Becoming.Flow.family_deficit_ends_within", "Becoming.Flow.gate_single", "Becoming.Flow.held_draws", "Becoming.Flow.of_single", "Becoming.Naturals.sub_pos_of_lt", "Becoming.total_add", "Becoming.total_congr", "Becoming.total_le", "Becoming.total_split"]}
 {"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.collapsed", "uses": []}
 {"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.level_below", "uses": []}
 {"name": "Becoming.UnifiedDrawdown.SpineHooks.JointDepletionBridge.local_zero", "uses": []}

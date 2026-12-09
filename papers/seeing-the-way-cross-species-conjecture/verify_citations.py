@@ -2,9 +2,9 @@
 """-O-safe citation & Lean-receipt verifier for Paper 8 (`PP5`).
 
 Verifies every anchored `SeeingTheWay` declaration cited in `paper-zh.md` against:
-1. `seeing-the-way-verification.json`: status, `-O`, 116-module closure header audit,
+1. `seeing-the-way-verification.json`: status, `-O`, 115-module closure header audit,
    acceptance contracts, `authored_axioms == []`, `compiler_inj_eq_propext_count == 6`,
-   and live SHA-256 of ALL 116 closure `.lean` sources listed in `source_sha256`;
+   and live SHA-256 of ALL 115 closure `.lean` sources listed in `source_sha256`;
 2. Live `.lean` sources: exact unique declaration kind, line number, COMPLETE untruncated
    normalized `header_signature` (capturing all conclusions up to top-level `:=` / `where` / `|`,
    never stopping at blank/comment lines or nested `let ... :=` / struct literals, and rejecting
@@ -231,9 +231,9 @@ def build_lean_module_index() -> dict[str, Path]:
 
 
 def verify_all_receipt_source_hashes(receipt: dict) -> int:
-    """Re-hash ALL 116 closure modules recorded in `seeing-the-way-verification.json`."""
+    """Re-hash ALL 115 closure modules recorded in `seeing-the-way-verification.json`."""
     src_hashes: dict[str, str] = receipt.get("source_sha256", {})
-    require(len(src_hashes) == 116, f"Expected 116 source_sha256 entries in receipt, found {len(src_hashes)}")
+    require(len(src_hashes) == 115, f"Expected 115 source_sha256 entries in receipt, found {len(src_hashes)}")
     mod_index = build_lean_module_index()
     for mod, expected_hash in src_hashes.items():
         require(mod in mod_index, f"Receipt module {mod} could not be resolved under {LEAN_ROOT}")
@@ -291,8 +291,8 @@ def verify(mode: str) -> None:
     require(receipt.get("python_optimize") is True, "Receipt was not generated under python -O")
     require(receipt.get("acceptance_contracts_checked") is True, "Acceptance contracts not checked")
     require(
-        receipt.get("closure_header_imports_audited") == 116,
-        f"Expected 116 closure header imports audited, got {receipt.get('closure_header_imports_audited')}",
+        receipt.get("closure_header_imports_audited") == 115,
+        f"Expected 115 closure header imports audited, got {receipt.get('closure_header_imports_audited')}",
     )
     require(receipt.get("authored_axioms") == [], f"Non-empty authored_axioms: {receipt.get('authored_axioms')}")
     require(

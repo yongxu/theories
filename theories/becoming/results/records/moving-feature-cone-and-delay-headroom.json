@@ -190,7 +190,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/moving-feature-cone-verification.json",
       "role": "receipt",
-      "sha256": "33cb7c1f832045ed4638525477420d5a14868f63ba32375863d5b9ece7e12282",
+      "sha256": "e99dccb7b86dca4ee3a0b3eb5868e8637e3cd79f08e7b13f2ebbbdb7dd3fb054",
       "declarations": []
     }
   ],

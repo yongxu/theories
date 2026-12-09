@@ -1,3 +1,7 @@
+{"name": "Becoming.EndogenousDetectionRace.ThinExtractCutWindow.antitone", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.ThinExtractCutWindow.cut", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.ThinExtractCutWindow.inTimeIff", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.ThinExtractCutWindow.lateFails", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.cadence2_mod", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.cadence2_readAtSpanEnd", "uses": ["Becoming.EndogenousDetectionRace.cadence2_mod", "Becoming.Naturals.lt_of_add_lt_add_left", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.cadence3_mod", "uses": []}
@@ -76,6 +80,7 @@
 {"name": "Becoming.EndogenousDetectionRace.not_admits_of_le", "uses": ["Becoming.RuleCapture.CarrierCounts.other_pos"]}
 {"name": "Becoming.EndogenousDetectionRace.paced_post_order_mono", "uses": ["Becoming.ClosedCapture.Drawn.mirror_le", "Becoming.ClosedCapture.Drawn.pool_reads", "Becoming.EndogenousDetectionRace.select_order_mono", "Becoming.RuleCapture.order_kept"]}
 {"name": "Becoming.EndogenousDetectionRace.plateauWorld_snd_eq_stationary", "uses": []}
+{"name": "Becoming.EndogenousDetectionRace.race_capture_cutAt", "uses": ["Becoming.EndogenousDetectionRace.race_late_after_registration", "Becoming.Kernel.FiniteCounting.CutAt.late_turn_fails", "Becoming.Kernel.FiniteCounting.CutAt.turn_in_time_iff", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.race_exo_no_false_turn", "uses": ["Becoming.ClosedCapture.Drawn.pool_favours", "Becoming.EndogenousDetectionRace.mark_never_eq_pre", "Becoming.EndogenousDetectionRace.region_stays", "Becoming.EndogenousDetectionRace.unreg_of_race", "Becoming.EndogenousDetectionRace.w1Race._proof_1"]}
 {"name": "Becoming.EndogenousDetectionRace.race_fast_cadence", "uses": ["Becoming.EndogenousDetectionRace.emergentRace_eq_closedOrbit_before", "Becoming.EndogenousDetectionRace.hi_lo_hc", "Becoming.EndogenousDetectionRace.hi_lo_ho", "Becoming.EndogenousDetectionRace.hi_strict", "Becoming.EndogenousDetectionRace.mark_turned_admits_iff", "Becoming.EndogenousDetectionRace.reg4_of_race", "Becoming.EndogenousDetectionRace.w5SlowRace._proof_1", "Becoming.EndogenousEmergence.wEndo_orbit_above_crit"]}
 {"name": "Becoming.EndogenousDetectionRace.race_in_time", "uses": ["Becoming.EndogenousDetectionRace.emergentRace_eq_closedOrbit_before", "Becoming.EndogenousDetectionRace.hi_lo_hc", "Becoming.EndogenousDetectionRace.hi_lo_ho", "Becoming.EndogenousDetectionRace.hi_strict", "Becoming.EndogenousDetectionRace.mark_turned_admits_iff", "Becoming.EndogenousDetectionRace.reg4_of_race", "Becoming.EndogenousDetectionRace.w1Race._proof_1", "Becoming.EndogenousEmergence.wEndo_orbit_above_crit", "Becoming.EndogenousEmergence.wEndo_orbit_safe_from_4"]}
@@ -124,6 +129,7 @@
 {"name": "Becoming.EndogenousDetectionRace.verdict_leak", "uses": ["Becoming.EndogenousDetectionRace.mask_involutive"]}
 {"name": "Becoming.EndogenousDetectionRace.viewBList_prefix", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.wEndo_stepStock_safe_ge", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.ListTests.false_iff_not", "Becoming.Naturals.add_sub_cancel", "Becoming.le_dest"]}
+{"name": "Becoming.EndogenousDetectionRace.wThinStrain_alwaysExtract_cutAt_four", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.Kernel.FiniteCounting.CutAt.late_turn_fails", "Becoming.Kernel.FiniteCounting.CutAt.turn_in_time_iff", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.watchInv_all", "uses": ["Becoming.EndogenousDetectionRace.lawfulEq_false", "Becoming.EndogenousDetectionRace.watch_id_orbit", "Becoming.EndogenousDetectionRace.watch_id_ret"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_alarm_iff_exists_flag", "uses": ["Becoming.CoreHelpers.bool_or_true_right", "Becoming.EndogenousDetectionRace.watch_alarm_of_flag", "Becoming.EndogenousDetectionRace.watch_flag_mono"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_alarm_le", "uses": ["Becoming.EndogenousDetectionRace.watch_alarm_mono"]}
@@ -142,8 +148,10 @@
 {"name": "Becoming.EndogenousDetectionRace.watch_reproduces_on_stationary", "uses": ["Becoming.EndogenousDetectionRace.watch_stationary_quiet"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_respond_until_alarm", "uses": ["Becoming.EndogenousDetectionRace.watch_alarm_le", "Becoming.EndogenousDetectionRace.watch_quiet_iff_all_unflagged"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_stationary_quiet", "uses": ["Becoming.EndogenousDetectionRace.cond_same"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_thin_cutAt", "uses": ["Becoming.CoreHelpers.natBlt_true_iff", "Becoming.EndogenousDetectionRace.wThinStrain_alwaysExtract_cutAt_four"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_thin_in_time", "uses": ["Becoming.EndogenousDetectionRace.natBeq_lawful", "Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful", "Becoming.EndogenousDetectionRace.strainWatch_holds_stock", "Becoming.EndogenousDetectionRace.wEndo_stepStock_safe_ge", "Becoming.EndogenousDetectionRace.watch_earliest", "Becoming.le_dest"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_thin_too_late", "uses": ["Becoming.EndogenousDetectionRace.natBeq_lawful", "Becoming.EndogenousDetectionRace.plateauWorld_snd_eq_stationary", "Becoming.EndogenousDetectionRace.sameEmergenceAct_lawful", "Becoming.EndogenousDetectionRace.watch_earliest", "Becoming.EndogenousEmergence.thin_strain_band_universal_collapse"]}
+{"name": "Becoming.EndogenousDetectionRace.watch_thin_turnaround_window", "uses": ["Becoming.EndogenousDetectionRace.ThinExtractCutWindow.lateFails", "Becoming.EndogenousDetectionRace.clock_reading_survives", "Becoming.EndogenousDetectionRace.watch_thin_cutAt", "Becoming.EndogenousDetectionRace.watch_thin_in_time"]}
 {"name": "Becoming.EndogenousDetectionRace.watch_turns", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.weightedTags_congr", "uses": []}
 {"name": "Becoming.EndogenousDetectionRace.weightedTags_unit_eq_countTags", "uses": []}
