@@ -99,6 +99,12 @@ class WitnessReplayerTests(unittest.TestCase):
         # Missing premises/claim with forged flag -> must reject!
         self.assertFalse(verify_witness({"kind": "finite_countermodel", "valid": True}).ok)
 
+        # Out-of-domain function image & bool-into-int smuggling -> must reject!
+        oob_fn = {**valid, "model": {**valid["model"], "functions": {"h": {"0": 0, "1": 99}}}, "valid": True}
+        self.assertFalse(verify_witness(oob_fn).ok)
+        bool_fn = {**valid, "model": {**valid["model"], "functions": {"h": {"0": 0, "1": True}}}, "valid": True}
+        self.assertFalse(verify_witness(bool_fn).ok)
+
     def test_yun_split_pair_valid_and_tampered(self) -> None:
         valid = {
             "kind": "yun_split_pair",

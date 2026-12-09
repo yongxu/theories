@@ -18,11 +18,9 @@ _BIN = {"add": operator.add, "sub": operator.sub, "mul": operator.mul, "le": ope
 @dataclass(frozen=True, slots=True)
 class ReplayResult:
     """Verification outcome of an independent 0-TCB witness replay."""
-
     ok: bool
     kind: str
     reason: str
-
 def _reject_scalar(raw: Any) -> Any:
     raise ValueError(f"Forbidden scalar: {raw!r}")
 
@@ -96,16 +94,20 @@ def _verify_finite_countermodel(w: dict[str, Any]) -> ReplayResult:
     model = dict(w.get("model") or w)
     if (not isinstance(model.get("domain"), list) or not model["domain"]) and isinstance(model.get("domain_size"), int) and model["domain_size"] > 0:
         model["domain"] = list(range(model["domain_size"]))
+    dom = model.get("domain")
     premises, claim = w.get("premises"), w.get("claim") or w.get("conclusion")
-    if not isinstance(model.get("domain"), list) or not model["domain"] or not isinstance(premises, list) or claim is None:
+    if not isinstance(dom, list) or not dom or not isinstance(premises, list) or claim is None:
         return ReplayResult(False, "finite_countermodel", "missing domain, premises, or claim")
+    fns = model.get("functions")
+    if fns is not None:
+        dom_has_bool = any(isinstance(d, bool) for d in dom)
+        if not isinstance(fns, dict) or not all(isinstance(t, dict) and all(v in dom and not (isinstance(v, bool) and not dom_has_bool) for v in t.values()) for t in fns.values()):
+            return ReplayResult(False, "finite_countermodel", "function image outside domain")
     env = dict(model.get("assignment") or model.get("vars") or {})
     for idx, prem in enumerate(premises):
         if not _eval(prem, env, model):
             return ReplayResult(False, "finite_countermodel", f"premise[{idx}] evaluated False")
     return ReplayResult(False, "finite_countermodel", "claim evaluated True") if _eval(claim, env, model) else ReplayResult(True, "finite_countermodel", "all premises True and claim False")
-
-
 def _verify_yun_split_pair(w: dict[str, Any]) -> ReplayResult:
     pair = w.get("pair")
     u1, u2 = (pair[0], pair[1]) if isinstance(pair, list) and len(pair) == 2 else (w.get("u1"), w.get("u2"))
@@ -142,8 +144,6 @@ def _verify_farkas_rat(w: dict[str, Any]) -> ReplayResult:
         if any(x.denominator != 1 for x in (r0, floor, delta)) or delta <= 0 or not isinstance(t_star, int) or isinstance(t_star, bool) or t_star <= 0 or (r0 - t_star * delta >= floor):
             return ReplayResult(False, "farkas_rat", "Nat integrality or exhaustion T* failed")
     return ReplayResult(True, "farkas_rat", "exact Farkas certificate verified")
-
-
 def _verify_holonomy_cycle(w: dict[str, Any]) -> ReplayResult:
     edges = w.get("edges") or w.get("transitions")
     if not isinstance(edges, list) or not edges:
@@ -188,8 +188,6 @@ def verify_witness(payload: dict[str, Any] | str | bytes) -> ReplayResult:
         return ReplayResult(False, kind or "unknown", f"unsupported witness kind: {kind!r}")
     except (KeyError, TypeError, ValueError, ZeroDivisionError) as exc:
         return ReplayResult(False, kind or "unknown", f"replay rejected: {exc}")
-
-
 if __name__ == "__main__":
     raw_in = sys.stdin.read() if len(sys.argv) < 2 else open(sys.argv[1], "r", encoding="utf-8").read()
     res = verify_witness(raw_in)

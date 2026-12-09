@@ -21,7 +21,7 @@ use alloc::string::ToString;
 use alloc::vec::Vec;
 use daoli_core::json::{self, Value as V};
 
-use crate::analogy::{parse_analogy_from_wen, run_analogy, GroupSpec};
+use crate::analogy::{parse_analogy_from_wen, parse_single_group_wen, run_analogy, GroupSpec};
 use crate::canon::{
     unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, FOUR_WALLS, S0_ATOMS, SCALE_SUBOPS,
 };
@@ -150,8 +150,11 @@ pub fn invoke_op(op: u32, input: &[u8]) -> Vec<u8> {
             let (ga, gb) = if let (Some(va), Some(vb)) = (req.get("group_a"), req.get("group_b")) {
                 (GroupSpec::from_json(va), GroupSpec::from_json(vb))
             } else if let (Some(sa), Some(sb)) = (req.str("source_a"), req.str("source_b")) {
-                let joined = format!("{}；{}", sa, sb);
-                parse_analogy_from_wen(&joined)
+                if sb.trim().is_empty() {
+                    parse_analogy_from_wen(sa)
+                } else {
+                    (parse_single_group_wen(sa, "A"), parse_single_group_wen(sb, "B"))
+                }
             } else {
                 let text = req.str("text").or_else(|| req.str("source")).unwrap_or("");
                 parse_analogy_from_wen(text)

@@ -483,7 +483,7 @@ pub fn parse_classical_wen(text: &str, extra_s2_edges: &[AtlasEdgeIR]) -> SeedFl
                 if let Some(def_tok) = scl.get(pos + 1) {
                     let sym = def_tok.glyph.clone();
                     let lhs = &scl[..pos];
-                    let deps = collect_deps(lhs, &sym);
+                    let deps = collect_deps(lhs);
                     let rank = 1 + deps
                         .iter()
                         .map(|d| glyph_rank(d, &ir.def_env))
@@ -1063,9 +1063,9 @@ pub fn parse_classical_wen(text: &str, extra_s2_edges: &[AtlasEdgeIR]) -> SeedFl
             });
         }
 
-        // Cross-Group Transfer (`P27`): explicit formal `器`/`映` + >=2 `群` with `以化` / `迁`
+        // Cross-Group Transfer (`P27` and general 2-group flow forms)
         let sent_group_count = sent.iter().filter(|t| t.glyph == "群").count();
-        if sent_group_count >= 2
+        if (sent_group_count >= 2 || crate::analogy::has_two_flow_groups(&sent_str))
             && (has_glyph(sent, "器") || has_glyph(sent, "映"))
             && (has_glyph(sent, "迁") || (has_glyph(sent, "以") && has_glyph(sent, "化")))
         {
@@ -1295,12 +1295,9 @@ fn extract_yue_target(sent: &[Token]) -> Option<String> {
     }
 }
 
-fn collect_deps(tokens: &[Token], self_sym: &str) -> Vec<String> {
+fn collect_deps(tokens: &[Token]) -> Vec<String> {
     let mut deps = Vec::new();
     for t in tokens {
-        if t.glyph == self_sym {
-            continue;
-        }
         if matches!(
             t.kind,
             TokenKind::S0(_) | TokenKind::CanonOp(_) | TokenKind::OpenSym(_) | TokenKind::Stem(_)

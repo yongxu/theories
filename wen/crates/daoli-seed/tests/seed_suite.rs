@@ -308,10 +308,51 @@ fn op7_op8_op9_integration() {
     assert_eq!(tr.str("verdict"), Some("⊥"));
     assert!(!tr.list("tokens").is_empty());
 
-    // op = 9 unfold_glyph
+    // op = 9 unfold_glyph: canonical S1 vs unknown open symbol U
     let uf = call(9, r#"{"glyph":"武","depth":5,"simulate_shift":false}"#);
     assert_eq!(uf.get("ok"), Some(&V::Bool(true)));
     assert_eq!(uf.str("glyph"), Some("武"));
     assert_eq!(uf.get("rank").and_then(|x| x.usize().ok()), Some(2));
     assert_eq!(uf.str("stratum"), Some("S1"));
+
+    let uf_unk = call(9, r#"{"glyph":"磬","depth":5,"simulate_shift":false}"#);
+    assert_eq!(uf_unk.get("ok"), Some(&V::Bool(true)));
+    assert_eq!(uf_unk.str("stratum"), Some("U"));
+}
+
+#[test]
+fn seed_adv1_4bug_regressions() {
+    // 1. Direct self-referential 1-cycle caught as E_CIRCULAR_DISCHARGE
+    let self_cycle = call_text(1, "由甲而立者，谓之甲。故甲必安也。");
+    assert_eq!(self_cycle.str("verdict"), Some("⊥"), "{self_cycle:?}");
+    assert_eq!(self_cycle.str("firewall_code"), Some("E_CIRCULAR_DISCHARGE"));
+    assert_eq!(self_cycle.get("witness").and_then(|w| w.str("kind")), Some("holonomy_cycle"));
+
+    // 2a. Non-群 two-group compatible transfer
+    let ok_tx = call_text(
+        4,
+        "于离散量，东组有独炉之器，凡步耗乃一且补乃二，故守也；西组共补乃四，含东炉耗一且西炉耗二；以化映东组之器至西组东炉，问东组守律可迁于西组乎？",
+    );
+    assert_eq!(ok_tx.str("verdict"), Some("定"), "{ok_tx:?}");
+    assert_eq!(ok_tx.get("report").and_then(|r| r.get("ambient_safe")), Some(&V::Bool(true)));
+
+    // 2b. Non-群 two-group ambient sidechannel tear (inflow 4 < drain 3+3)
+    let tear_tx = call_text(
+        4,
+        "于离散量，前庭有独盏之器，凡步耗乃三且补乃三，故守也；后庭共补乃四，含前盏耗三且后盏耗三；以化映前庭之器至后庭前盏，问前庭守律可迁于后庭乎？",
+    );
+    assert_eq!(tear_tx.str("verdict"), Some("⊥"), "{tear_tx:?}");
+    assert_eq!(
+        tear_tx.get("report").and_then(|r| r.str("tear_code")),
+        Some("TEAR_AMBIENT_SIDECHANNEL")
+    );
+    assert_eq!(tear_tx.get("report").and_then(|r| r.get("ambient_safe")), Some(&V::Bool(false)));
+
+    // 2c. Single-group incomplete analogy fails closed as VACUOUS_CONFLICT
+    let vac_tx = call_text(4, "于离散量，独炉步耗一且补二；问可迁乎？");
+    assert_eq!(vac_tx.str("verdict"), Some("⊥"), "{vac_tx:?}");
+    assert_eq!(
+        vac_tx.get("report").and_then(|r| r.str("tear_code")),
+        Some("VACUOUS_CONFLICT")
+    );
 }

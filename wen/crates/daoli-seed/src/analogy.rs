@@ -419,9 +419,45 @@ fn search_role_map(
     }
 }
 
-/// Parses Classical Wen two-group comparison (`X群 ... Y群 ...`) into `(GroupSpec, GroupSpec)`,
-/// invariant under arbitrary $\alpha$-renaming of open group names.
+fn has_flow_cue(seg: &str) -> bool {
+    ["补", "入", "纳", "耗", "出", "发", "初储", "底线"]
+        .iter()
+        .any(|cue| seg.contains(cue))
+}
+
+fn transfer_cutoff(text: &str) -> usize {
+    [text.find("以化"), text.find("今以")]
+        .into_iter()
+        .flatten()
+        .min()
+        .unwrap_or(text.len())
+}
+
+fn extract_flow_segments(text: &str) -> Vec<&str> {
+    let defs_text = &text[..transfer_cutoff(text)];
+    defs_text
+        .split(|c| matches!(c, '；' | ';' | '。'))
+        .map(str::trim)
+        .filter(|seg| !seg.is_empty() && has_flow_cue(seg))
+        .collect()
+}
+
+pub fn has_two_flow_groups(text: &str) -> bool {
+    extract_flow_segments(text).len() >= 2
+}
+
+/// Parses Classical Wen two-group comparison into `(GroupSpec, GroupSpec)`,
+/// invariant under arbitrary $\alpha$-renaming of open group/vessel names.
 pub fn parse_analogy_from_wen(text: &str) -> (GroupSpec, GroupSpec) {
+    let segs = extract_flow_segments(text);
+    if segs.len() >= 2 {
+        let joined_b = segs[1..].join("；");
+        return (
+            parse_single_group_wen(segs[0], "A"),
+            parse_single_group_wen(&joined_b, "B"),
+        );
+    }
+
     let toks = tokenize(text);
     let mut group_positions: Vec<usize> = Vec::new();
     for (i, t) in toks.iter().enumerate() {
@@ -440,9 +476,9 @@ pub fn parse_analogy_from_wen(text: &str) -> (GroupSpec, GroupSpec) {
             second_q
         };
         let byte_cut = toks[cut_tok].byte_start;
-        // Stop B parsing before `以化映` transfer clause if present
+        // Stop B parsing before `以化` / `今以` transfer clause if present
         let b_tail = &text[byte_cut..];
-        let b_end = b_tail.find("以化").unwrap_or(b_tail.len());
+        let b_end = transfer_cutoff(b_tail);
         return (
             parse_single_group_wen(&text[..byte_cut], "A"),
             parse_single_group_wen(&b_tail[..b_end], "B"),
@@ -451,22 +487,36 @@ pub fn parse_analogy_from_wen(text: &str) -> (GroupSpec, GroupSpec) {
     (parse_single_group_wen(text, "A"), parse_single_group_wen("", "B"))
 }
 
-fn parse_single_group_wen(txt: &str, prefix: &str) -> GroupSpec {
+pub fn parse_single_group_wen(txt: &str, prefix: &str) -> GroupSpec {
+    if txt.trim().is_empty() {
+        return GroupSpec {
+            size: 0,
+            rules: Vec::new(),
+            reserve: String::from("0"),
+            drain: String::from("0"),
+            inflow: String::from("0"),
+            floor: String::from("0"),
+            elements: Vec::new(),
+        };
+    }
+
     let toks = tokenize(txt);
     let mut elements = Vec::new();
     let mut inflow = String::from("2");
     let mut reserve = String::from("10");
     let mut floor = String::from("0");
     let mut drains: Vec<(String, String)> = Vec::new();
+    let mut saw_flow_metric = false;
 
-    // Scan numerals after `补` / `共补`, `初储`, `底线`, and `<entity> 耗 <N>`
+    // Scan numerals after `补` / `共补` / `入` / `纳`, `初储`, `底线`, and `<entity> 耗|出|发 <N>`
     for (i, t) in toks.iter().enumerate() {
-        if matches!(t.glyph.as_str(), "补" | "共补" | "步补" | "入") {
+        if matches!(t.glyph.as_str(), "补" | "共补" | "步补" | "入" | "纳") {
             if let Some(n) = toks[i + 1..].iter().take(3).find_map(|x| match x.kind {
                 TokenKind::Numeral(v) => Some(format!("{}", v)),
                 _ => None,
             }) {
                 inflow = n;
+                saw_flow_metric = true;
             }
         } else if t.glyph == "初储" {
             if let Some(n) = toks[i + 1..].iter().take(3).find_map(|x| match x.kind {
@@ -474,6 +524,7 @@ fn parse_single_group_wen(txt: &str, prefix: &str) -> GroupSpec {
                 _ => None,
             }) {
                 reserve = n;
+                saw_flow_metric = true;
             }
         } else if t.glyph == "底线" {
             if let Some(n) = toks[i + 1..].iter().take(3).find_map(|x| match x.kind {
@@ -481,13 +532,14 @@ fn parse_single_group_wen(txt: &str, prefix: &str) -> GroupSpec {
                 _ => None,
             }) {
                 floor = n;
+                saw_flow_metric = true;
             }
-        } else if matches!(t.glyph.as_str(), "耗" | "步耗" | "出") {
+        } else if matches!(t.glyph.as_str(), "耗" | "步耗" | "出" | "发") {
             if let Some(n) = toks[i + 1..].iter().take(3).find_map(|x| match x.kind {
                 TokenKind::Numeral(v) => Some(format!("{}", v)),
                 _ => None,
             }) {
-                // Find closest entity before `耗`
+                // Find closest entity before drain verb
                 let ent = toks[..i]
                     .iter()
                     .rev()
@@ -498,8 +550,21 @@ fn parse_single_group_wen(txt: &str, prefix: &str) -> GroupSpec {
                     })
                     .unwrap_or_else(|| format!("{}_{}", prefix, drains.len()));
                 drains.push((ent, n));
+                saw_flow_metric = true;
             }
         }
+    }
+
+    if drains.is_empty() && !saw_flow_metric {
+        return GroupSpec {
+            size: 0,
+            rules: Vec::new(),
+            reserve: String::from("0"),
+            drain: String::from("0"),
+            inflow: String::from("0"),
+            floor: String::from("0"),
+            elements: Vec::new(),
+        };
     }
 
     for (idx, (id, dr)) in drains.iter().enumerate() {

@@ -268,11 +268,11 @@ pub fn unfold_glyph_tree(
         );
     }
 
-    // Free open symbol (e.g. `戈`)
+    // Free open symbol (e.g. `戈`, unknown `磬`) stays unclassified (`U`), never promoted to `S1`.
     let node = UnfoldTreeNode {
         glyph: glyph.to_string(),
         rank: 0,
-        stratum: StratumTag::S1,
+        stratum: StratumTag::U,
         expr: alloc::format!("FreeSym({})", glyph),
         s2_guard: String::new(),
         children: Vec::new(),
