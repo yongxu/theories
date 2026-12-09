@@ -35,7 +35,7 @@
 - Drawing at once ranking position, floors under a race for position, or a horizon the drawers do not know.
 - That actual races are played in turn by drawers ranking position alone.
 - That drawing everything is wrong.
-- **Counterexample:** Stopping: from nothing two stand, from anything left nothing; with two drawers over two steps the second, given one unit at the first step, places itself higher by keeping it, so drawing everything is not perfect (Stopping.zero_not_perfect, Stopping.perfect_keeps). With one drawer every profile is perfect (position_one). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean)
+- **Counterexample:** Stopping: from nothing two stand, from anything left nothing; with two drawers over two steps the second, given one unit at the first step, places itself higher by keeping it, so drawing everything is not perfect (Stopping.zero_not_perfect, Stopping.perfect_keeps). With one drawer every profile is perfect (position_one). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean)
 
 **Standard boundaries:** No ethical premise and no Lean axiom is used. · Contains no ethical predicate and evaluates neither arising nor ceasing. · Stated for discrete steps. · A law of the formal model; its correspondence to actual systems is a separate obligation. · Names follow the structural naming criteria and are adopted only where the statement has their exact meaning; readings are interpretations, open to revision. · The model omits relations; what it omits it neither shows nor rules out.
 
@@ -44,7 +44,7 @@
 
 Machine-checked by the consolidated Lean 4.29.1 checker (receipt 20261022T130149.371173Z): the declarations named here in Becoming.Optimum's InTurn have empty axiom reports; the checker verifies core purity. Author review in study section 355; not independently reviewed. On the combined tree, core receipt 20261130T204237.477855Z passed on Lean 4.30.0-rc2 and bound the cited core source files with empty authored axiom reports.
 
-Canonical source: [Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean)
+Canonical source: [StandingLaws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean)
 
 <a id="next--下一步"></a>
 ## Next
@@ -64,7 +64,7 @@ The ranking is the count of RelativePosition read on the draws: a game zero-sum 
 - **formal-reuse**: [drawers-in-turn](drawers-in-turn.md). Reuses InTurn's model and its laws of passing: pass, drawn, later, levels, pass_zero, pass_through, levels_through.
   - Output: What drawers in turn leave, draw and let stand; nothing passes a drawer leaving nothing.
   - Input: The race for position on the same model.
-  - Preserved conditions: Drawers leaving at most what they are given. [Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean)
+  - Preserved conditions: Drawers leaving at most what they are given. [StandingLaws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean)
 - related, not a proved adapter: [relative-position-is-zero-sum](relative-position-is-zero-sum.md). The count ranked here; a race of position cannot raise everyone, and this law says what drawers racing for it do to what they draw on.
 - related, not a proved adapter: [a-rise-past-the-inflow-is-drawn-from-beyond](a-rise-past-the-inflow-is-drawn-from-beyond.md). Where a rise is rewarded, what passes the inflow is drawn from beyond; where position is rewarded, drawers draw everything.
 
@@ -73,7 +73,7 @@ The ranking is the count of RelativePosition read on the draws: a game zero-sum 
 
 | Role | Source | Declarations |
 |---|---|---|
-| proof | [Optimum.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean) | `Becoming.Optimum.InTurn.PerfectPosition`, `Becoming.Optimum.InTurn.RevisesPosition`, `Becoming.Optimum.InTurn.Stopping.not_least`, `Becoming.Optimum.InTurn.Stopping.perfect_keeps`, `Becoming.Optimum.InTurn.Stopping.zero_not_perfect`, `Becoming.Optimum.InTurn.drawnAll`, `Becoming.Optimum.InTurn.drawnAll_grows`, `Becoming.Optimum.InTurn.drawnAll_none`, `Becoming.Optimum.InTurn.drawn_first_none`, `Becoming.Optimum.InTurn.drawn_other_none`, `Becoming.Optimum.InTurn.later_same`, `Becoming.Optimum.InTurn.pass_le`, `Becoming.Optimum.InTurn.position_keeps_nothing`, `Becoming.Optimum.InTurn.position_last`, `Becoming.Optimum.InTurn.position_levels`, `Becoming.Optimum.InTurn.position_nothing_best`, `Becoming.Optimum.InTurn.position_one`, `Becoming.Optimum.InTurn.position_perfect_draws`, `Becoming.Optimum.InTurn.position_perfect_ends`, `Becoming.Optimum.InTurn.position_step`, `Becoming.Optimum.InTurn.stopping`, `Becoming.Optimum.InTurn.whole`, `Becoming.Optimum.InTurn.zero_position_perfect`, `Becoming.Web.drain_position_broken`, `Becoming.Web.position_broken` |
+| proof | [StandingLaws.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean) | `Becoming.Optimum.InTurn.PerfectPosition`, `Becoming.Optimum.InTurn.RevisesPosition`, `Becoming.Optimum.InTurn.Stopping.not_least`, `Becoming.Optimum.InTurn.Stopping.perfect_keeps`, `Becoming.Optimum.InTurn.Stopping.zero_not_perfect`, `Becoming.Optimum.InTurn.drawnAll`, `Becoming.Optimum.InTurn.drawnAll_grows`, `Becoming.Optimum.InTurn.drawnAll_none`, `Becoming.Optimum.InTurn.drawn_first_none`, `Becoming.Optimum.InTurn.drawn_other_none`, `Becoming.Optimum.InTurn.later_same`, `Becoming.Optimum.InTurn.pass_le`, `Becoming.Optimum.InTurn.position_keeps_nothing`, `Becoming.Optimum.InTurn.position_last`, `Becoming.Optimum.InTurn.position_levels`, `Becoming.Optimum.InTurn.position_nothing_best`, `Becoming.Optimum.InTurn.position_one`, `Becoming.Optimum.InTurn.position_perfect_draws`, `Becoming.Optimum.InTurn.position_perfect_ends`, `Becoming.Optimum.InTurn.position_step`, `Becoming.Optimum.InTurn.stopping`, `Becoming.Optimum.InTurn.whole`, `Becoming.Optimum.InTurn.zero_position_perfect`, `Becoming.Web.drain_position_broken`, `Becoming.Web.position_broken` |
 | proof | [PerfectStopping.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean) | `Becoming.PerfectStopping.profile`, `Becoming.PerfectStopping.profile_perfect`, `Becoming.PerfectStopping.keeps_one` |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names section [355](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/355.md) | — |
 | statement | [THE-THEORY-OF-BECOMING.md](../../history/THE-THEORY-OF-BECOMING.md) | — |

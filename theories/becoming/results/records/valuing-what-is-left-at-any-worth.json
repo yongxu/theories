@@ -118,7 +118,7 @@
     "en": "The turnpike: a finite-horizon optimum stays on the path of greatest yield and departs from it only at the end (Dorfman, Samuelson and Solow 1958), the departure set by the terminal value; a quantity measured only at the end is managed for the measurement (Goodhart 1975).",
     "zh": "大道定理：有限视野的最优沿最大产出之路而行，只在终了离开（Dorfman、Samuelson 与 Solow 1958），离开的方式由终值决定；只在终了被度量的量为度量而被经营（Goodhart 1975）。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
   "aliases": [
     "valuing what is left at any worth",
     "a terminal value above the worth of the draw",
@@ -147,7 +147,7 @@
           "en": "No open course leaving more than one step's regrowth.",
           "zh": "没有开放进程留下多于一步再生者。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     },
     {
@@ -170,7 +170,7 @@
           "en": "At most q given at or above the need.",
           "zh": "所需及以上至多给出 q。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     }
   ],
@@ -192,7 +192,7 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Optimum.Holding.coupledDraw",
@@ -231,7 +231,7 @@
         "Becoming.Web.frontier_breaks_valued",
         "Becoming.Web.frontier_rebuilt_valued"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -251,15 +251,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Horizon",
       "success_pointer": "/status",
       "success_value": "passed"
     }

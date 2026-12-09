@@ -3,9 +3,9 @@
 
 > 中文历史拆分快照见 [`DECIDABILITY-INVENTORY.zh.md`](DECIDABILITY-INVENTORY.zh.md)；本页为 `v4.30.0-rc2` 自动重跑生成的最新现行清点。
 
-生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `20261209T004433.949859Z`（`leanprover/lean4:v4.30.0-rc2`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。
+生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `20261209T080937.195194Z`（`leanprover/lean4:v4.30.0-rc2`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。
 
-Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated receipt `20261209T004433.949859Z` (`leanprover/lean4:v4.30.0-rc2`, resolved via `elan which lean`), its source bytes matching the receipt (a periphery tool importing Lean's own library, which the core never does). Lean reads each row: whether a binder's type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core's `Decided p`) or an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.
+Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated receipt `20261209T080937.195194Z` (`leanprover/lean4:v4.30.0-rc2`, resolved via `elan which lean`), its source bytes matching the receipt (a periphery tool importing Lean's own library, which the core never does). Lean reads each row: whether a binder's type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core's `Decided p`) or an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.
 
 <a id="总数--totals"></a>
 ## 总数 / Totals
@@ -673,36 +673,36 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | NoFreeSearch | `NoFreeSearch.values_uniform` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | NoFreeSearch | `NoFreeSearch.values_uniform_iff` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Onward | `Onward.decidedTest_finds` | `(s : S) → (a : A) → (t : S) → Decidable (P.step s a t)`；`(s : S) → Decidable (K s)` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.ActsWithin.moveUnit` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.ActsWithin.redirect` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_balances` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_give` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_given_at` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_given_off` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_take` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_taken_at` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.moveUnit_taken_off` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.redirect_balances` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.redirect_give` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.redirect_given_at` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.redirect_given_off` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Flow.redirect_given_to` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.Above.floor_or_full_of_ranked` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.Above.full_of_ranked` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.Above.transfer` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.MutualBest.full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.Shared.room` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.alone_self` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.beyond_of_ranked` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.least_of_shared` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.mutual_as_one` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.mutual_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.mutual_course_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.mutual_lowers_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.transfer_above` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Optimum.transfer_exceeds` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Web.mutual_broken_iff_capacity` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| Optimum | `Web.mutual_course_lost` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Base | `Optimum.Shared.room` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Base | `Optimum.least_of_shared` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Base | `Optimum.transfer_exceeds` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.ActsWithin.moveUnit` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.ActsWithin.redirect` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_balances` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_give` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_given_at` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_given_off` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_take` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_taken_at` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.moveUnit_taken_off` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.redirect_balances` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.redirect_give` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.redirect_given_at` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.redirect_given_off` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Flow.redirect_given_to` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Optimum.Above.floor_or_full_of_ranked` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Optimum.Above.full_of_ranked` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Optimum.Above.transfer` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Optimum.beyond_of_ranked` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.Exchange | `Optimum.transfer_above` | `DecidableEq C` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.LevelsAndCourses | `Optimum.mutual_course_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.LevelsAndCourses | `Web.mutual_course_lost` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.MultiTaker | `Optimum.MutualBest.full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.MultiTaker | `Optimum.alone_self` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.MultiTaker | `Optimum.mutual_as_one` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.MultiTaker | `Optimum.mutual_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.MultiTaker | `Optimum.mutual_lowers_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| Optimum.MultiTaker | `Web.mutual_broken_iff_capacity` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | OrderNormal | `Footprinted.inList_iff` | `DecidableEq X` | 列表成员判定 / list membership | 可判定是它自己的条件 / its own condition |
 | OrderNormal | `OrderWorlds.halving_premises_iff` | `DecidableEq w.Relatum` | 较粗的读法 / coarser reading | 可判定是它自己的条件 / its own condition |
 | Parting | `Parting.candidates_run` | `(x : S) → (a : A) → (y : S) → Decidable (P.step x a y)`；`DecidableEq R` | 可达 / reached | 可判定是它自己的条件 / its own condition |
@@ -1747,20 +1747,20 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Openness | `World.Finite.countedWithin` | `(t : Nat) → (x : w.Relatum) → Decidable (w.web.active t x)` | 造出列表 / builds a list | — |
 | Openness | `World.arising_of_ceasing` | `(t : Nat) → (x : w.Relatum) → Decidable (w.web.active t x)` | 找出 / finds | — |
 | Openness | `comes_after` | `(t : Nat) → Decidable (p t)` | 找出 / finds | `comes_after_unrefuted`（不判定，那一步不能被否证 / no decision, the step unrefuted） |
-| Optimum | `Optimum.Above.floor_or_full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.Above.full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.Above.room` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.course_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.last_before` | `DecidablePred P` | 找出 / finds | — |
-| Optimum | `Optimum.optimum_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.optimum_lowers_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Optimum.optimum_untouched` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Web.course_drawn_unbounded` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Web.course_drawn_within` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Web.course_ended_drawn` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Web.course_kept_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Web.course_lost_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
-| Optimum | `Web.optimum_broken_iff_capacity` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Optimum.Above.floor_or_full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Optimum.Above.full` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Optimum.Above.room` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Optimum.optimum_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Optimum.optimum_lowers_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Optimum.optimum_untouched` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.Exchange | `Web.optimum_broken_iff_capacity` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.LevelsAndCourses | `Optimum.course_beyond` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.LevelsAndCourses | `Optimum.last_before` | `DecidablePred P` | 找出 / finds | — |
+| Optimum.LevelsAndCourses | `Web.course_drawn_unbounded` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.LevelsAndCourses | `Web.course_drawn_within` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.LevelsAndCourses | `Web.course_ended_drawn` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.LevelsAndCourses | `Web.course_kept_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
+| Optimum.LevelsAndCourses | `Web.course_lost_iff` | `DecidableEq C`；`DecidableEq F` | 分辨相同 / tells same from different | — |
 | OrderNormal | `Footprinted.decidesIdle_iff` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | OrderNormal | `Footprinted.least_exists_iff` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | ParityReadings | `ParitySystem.freeFrame_iff` | `DecidableEq C` | 分辨相同 / tells same from different | — |
@@ -2179,7 +2179,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 - NoFreeSearch: 3
 - Novelty: 1
 - Openness: 2
-- Optimum: 11
+- Optimum.Base: 1
+- Optimum.LevelsAndCourses: 5
+- Optimum.MultiTaker: 5
 - OptimumSeason: 1
 - PooledDraws: 2
 - Population: 14
@@ -2415,12 +2417,12 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | NoFreeSearch | `NoFreeSearch.ordered` | `DecidableEq K` |
 | NoFreeSearch | `NoFreeSearch.unlistedFirst` | `DecidableEq K` |
 | Onward | `Onward.decidedTest` | `(s : S) → (a : A) → (t : S) → Decidable (P.step s a t)`；`(s : S) → Decidable (K s)` |
-| Optimum | `Flow.moveUnit` | `DecidableEq C`；`DecidableEq F` |
-| Optimum | `Flow.redirect` | `DecidableEq C`；`DecidableEq F` |
-| Optimum | `Optimum.MutualBest` | `DecidableEq F` |
-| Optimum | `Optimum.Shared` | `DecidableEq C` |
-| Optimum | `Optimum.alone` | `DecidableEq F` |
-| Optimum | `Optimum.transfer` | `DecidableEq C` |
+| Optimum.Base | `Optimum.Shared` | `DecidableEq C` |
+| Optimum.Base | `Optimum.transfer` | `DecidableEq C` |
+| Optimum.Exchange | `Flow.moveUnit` | `DecidableEq C`；`DecidableEq F` |
+| Optimum.Exchange | `Flow.redirect` | `DecidableEq C`；`DecidableEq F` |
+| Optimum.MultiTaker | `Optimum.MutualBest` | `DecidableEq F` |
+| Optimum.MultiTaker | `Optimum.alone` | `DecidableEq F` |
 | OrderNormal | `Footprinted.inList` | `DecidableEq X` |
 | Parting | `Parting.advance` | `(x : S) → (a : A) → (y : S) → Decidable (P.step x a y)` |
 | Parting | `Parting.advanced` | `(x : S) → (a : A) → (y : S) → Decidable (P.step x a y)` |

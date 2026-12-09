@@ -110,7 +110,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
       "detail": {
         "en": "Stopping: from nothing two stand, from anything left nothing; with two drawers over two steps the second, given one unit at the first step, places itself higher by keeping it, so drawing everything is not perfect (Stopping.zero_not_perfect, Stopping.perfect_keeps). With one drawer every profile is perfect (position_one).",
         "zh": "Stopping：无中立二，有所留则无所立；两个抽取者两步，第二个在第一步得一个单位，留下它位次更高，故全部抽取不完美（Stopping.zero_not_perfect、Stopping.perfect_keeps）。一个抽取者时每个组合都完美（position_one）。"
@@ -137,7 +137,7 @@
     "en": "The ranking is the count of RelativePosition read on the draws: a game zero-sum in positions, as relative-payoff maximizers in evolutionary game theory (Schaffer 1988) and spite (Hamilton 1970), here over a stock renewed by any law; with own draws ranked the drain is the open-access outcome of drawers in turn. Reading: where position is what counts, keeping a stock for later pays no drawer, and what one leaves is kept only to deny it to another.",
     "zh": "排序是 RelativePosition 的计数读在所抽之上：位次上零和的博弈，如演化博弈论中的相对收益最大化者（Schaffer 1988）与恶意（Hamilton 1970），此处在按任意律更新的存量之上；按自身所抽排序时抽干是轮流抽取者的公地结局。解读：位次为准处，为以后保留存量对任何抽取者都无所得，所留只为不让给他者。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
   "aliases": [
     "a race for position draws everything",
     "争位次的轮流抽取者全部抽取",
@@ -166,7 +166,7 @@
           "en": "Drawers leaving at most what they are given.",
           "zh": "抽取者至多留下所给。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean"
       }
     }
   ],
@@ -188,7 +188,7 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Optimum.InTurn.PerfectPosition",
@@ -217,7 +217,7 @@
         "Becoming.Web.drain_position_broken",
         "Becoming.Web.position_broken"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "aac3d0a8a82efb4fe0222524c1fd26d4761d27bb250f122531a4a0a4e5012dbf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectStopping.lean",
@@ -242,15 +242,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.StandingLaws",
       "success_pointer": "/status",
       "success_value": "passed"
     },

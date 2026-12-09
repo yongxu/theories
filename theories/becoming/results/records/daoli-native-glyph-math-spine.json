@@ -192,13 +192,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-l2/daoli-native-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "bd591693e41c2f05ac64a68f3b1de10f2d48022aec141ef6924169f909a81836"
+      "sha256": "55c755ba6fb104d3e458966d31a0179d973bb8209479026cc713ca7b4295655e"
     },
     {
       "path": "tools/research/tests/test_daoli_glyph_dag.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "b512641940dd810bfb42483699973fa87a27c499b15d09d5d3a06ce176674f70"
+      "sha256": "63b204400de86006be43b2d94bc728794381a43236a4f3245b0b6d40d39442c5"
     },
     {
       "path": "experiments/cognitive-grammar-dissection/README.md",

@@ -114,7 +114,7 @@
     "en": "A terminal or salvage value in a finite-horizon problem: the payoff counts the stock left at the end. Without it a finite-horizon harvest ends by drawing everything (Clark 1976); valued one for one, the end drain disappears and the steady yield at a level of greatest renewal is an optimum to the end and after.",
     "zh": "有限视野问题中的终值（残值）：收益计入终了所留存量。无此值时有限视野收获以抽尽告终（Clark 1976）；一比一计值时终了的抽干消失，最大更新水平上的稳定产出直到终了及其后都是最优。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
   "aliases": [
     "valuing what is left at the horizon",
     "a terminal value at the worth of the draw",
@@ -143,7 +143,7 @@
           "en": "What is left valued one for one with what is drawn.",
           "zh": "所留与所抽取一比一计值。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     },
     {
@@ -166,7 +166,7 @@
           "en": "A dependence met at the start.",
           "zh": "起始时被满足的依存。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     }
   ],
@@ -216,7 +216,7 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Optimum.Holding.gate",
@@ -251,7 +251,7 @@
         "Becoming.Web.frontier_kept",
         "Becoming.Web.frontier_kept_left"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -271,15 +271,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Horizon",
       "success_pointer": "/status",
       "success_value": "passed"
     }

@@ -152,7 +152,7 @@
     "en": "The end of a finite horizon: in finitely repeated play cooperation sustained by later play fails at the last period and unravels by backward induction (Luce and Raiffa 1957; Selten 1978); an owner with a finite horizon depletes the stock at the end (Clark 1976); impact penalties applied at each step (Krakovna and others 2019; Turner, Hadfield-Menell and Tadepalli 2020). On the spine the rate a coupling a step needs is exact and free of the horizon, r − q, for every renewal law bounded by r and by q at or above the need; the thresholds cover every order rising with the worth and have optima in every case; the end effect stays at the last step above that rate, since each met step's coupling is direct. Reading: a coupling sized to a horizon is outrun by a longer one (SG6); a coupling sized to a step is not.",
     "zh": "有限视野之末：有限重复博弈中由后来的博弈维持的合作在最后一期失败并经逆向归纳瓦解（Luce 与 Raiffa 1957；Selten 1978）；有限视野的所有者在末期耗尽存量（Clark 1976）；每步施加的影响惩罚（Krakovna 等 2019；Turner、Hadfield-Menell 与 Tadepalli 2020）。在脊柱上，每步耦合所需之率精确且与视野无关，为 r − q，对每个以 r 为界、在所需之上以 q 为界的更新之律都成立；阈值覆盖每个随该值升高之序，每种情形都有最优；高于该率时终局效应只在最后一步，因为每个被满足之步的耦合是直接的。读法：按视野定的耦合被更长的视野超过（SG6）；按步定的耦合则不。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
   "aliases": [
     "a coupling a step keeps a dependence at every horizon",
     "a coupling added for each step a dependence is kept",
@@ -184,7 +184,7 @@
           "en": "Each step leaving at most the level with what is given; a renewal law bounded by r and by q at or above m.",
           "zh": "每步所留不超过水平加所给；以 r 为界、在不低于 m 处以 q 为界的更新之律。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     },
     {
@@ -207,7 +207,7 @@
           "en": "A renewal law bounded by r.",
           "zh": "以 r 为界的更新之律。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     },
     {
@@ -230,7 +230,7 @@
           "en": "An order rising with the worth across the horizon.",
           "zh": "随视野内该值升高之序。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean"
       }
     }
   ],
@@ -280,7 +280,7 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Flow.Balances.drawnAt_eq",
@@ -348,7 +348,7 @@
         "Becoming.Web.frontier_keeps_stepwise",
         "Becoming.Web.frontier_met_before_end"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
@@ -433,15 +433,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Horizon",
       "success_pointer": "/status",
       "success_value": "passed"
     },

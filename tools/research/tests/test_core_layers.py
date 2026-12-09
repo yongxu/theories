@@ -49,17 +49,24 @@ class CoreLayersTest(unittest.TestCase):
             data["core_summary"]["zero_importer_pure_leaves"],
             "bound zero-importer leaves must not be counted as unbound",
         )
-        optimum_mono = next(
-            (m for m in data["legacy_debt_audit"]["monoliths_over_3500_loc"] if m["module"] == "Becoming.Optimum"),
-            None,
+        self.assertIsNone(
+            next(
+                (m for m in data["legacy_debt_audit"]["monoliths_over_3500_loc"] if m["module"] == "Becoming.Optimum"),
+                None,
+            ),
+            "Wave 2 Optimum.lean split should remove Becoming.Optimum from monoliths_over_3500_loc",
         )
-        if optimum_mono is None:
-            self.fail("Becoming.Optimum missing from monoliths_over_3500_loc")
-        self.assertGreater(optimum_mono["record_bindings"], 0)
-        self.assertIn(
-            f"| `Becoming.Optimum` | `{optimum_mono['loc']:,}` | `{optimum_mono['record_bindings']}` |",
-            outputs[core_layers.OUT_MD],
-        )
+        self.assertNotIn("| `Becoming.Optimum` |", outputs[core_layers.OUT_MD])
+        for submod in (
+            "Becoming.Optimum.Base",
+            "Becoming.Optimum.Exchange",
+            "Becoming.Optimum.MultiTaker",
+            "Becoming.Optimum.LevelsAndCourses",
+            "Becoming.Optimum.Horizon",
+            "Becoming.Optimum.StandingLaws",
+        ):
+            self.assertIn(submod, modules_by_name)
+            self.assertLessEqual(modules_by_name[submod]["loc"], 3500)
 
         self.assertEqual(
             outputs,
