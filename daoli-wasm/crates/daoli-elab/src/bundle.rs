@@ -15,6 +15,7 @@ use crate::elab::{
     elaborate_module_ext_detailed_with_budget, ElabContext, OmissionReport,
 };
 use crate::error::ElabError;
+use crate::fiber_ir::FiberReport;
 use crate::surface::{parse_expr, parse_module};
 use crate::unify::{term_to_eterm, ElabState};
 
@@ -62,6 +63,7 @@ pub struct CompiledProof {
     /// independent decoder does not read: the elaborated statement with its proof erased).
     pub goal_origin: &'static str,
     pub omission_report: OmissionReport,
+    pub fiber_report: FiberReport,
 }
 
 /// Compile a Tri-Surface module (or standalone proof against `caller_goal_bytes`),
@@ -204,6 +206,8 @@ pub(crate) fn finish_proof_with_budget(
         None
     };
 
+    let fiber_report = FiberReport::from_omission_report(&verified.root_eff, &omission_report);
+
     Ok(CompiledProof {
         root_id: verified.root_id,
         root_name,
@@ -216,6 +220,7 @@ pub(crate) fn finish_proof_with_budget(
         lean4,
         goal_origin,
         omission_report,
+        fiber_report,
     })
 }
 
