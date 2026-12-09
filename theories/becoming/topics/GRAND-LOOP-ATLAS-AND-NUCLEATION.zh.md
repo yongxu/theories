@@ -157,12 +157,12 @@
 | **C · 自发核成破局（`SD9`）** | `H_C1` **PASS**：`C1_healthy_semipermeable_pocket`（`k0 = 2 → kLocCrit = 4 → kCrit = 10`、`r0 = 4.2 >= rMin = 3.0`）实现 `80/80` 核成、终态均值 `k = 22.175`、`0/80` 腐化 | `H_C2_WALL` **DEFEATED**：`C2`（`< rMin`）`0/80` 核成；`C3` 外盾破裂仅 `5/80` 达 `kLocCrit`、`0/80` 核成；`C4` 内向反灌 + `obs_lag = 10` 录得 `80/80` 腐化、`0/80` 核成 |
 | **D · 共学防萎缩（`SD6`）** | `H_D1` **PASS**：`D2_guarded_bidirectional_colearning` 保持 `80/80` 自主性与 `80/80` 迁移存活，对照 `D1` 被动喂答仅 `1/80 = 0.0125` 自主性与 `0/80` 迁移存活 | `H_D2_WALL` **DEFEATED**：`D3_time_margin_depletion_collapse_wall`（`margin = 0.15`、`speed_mult = 2.5`）出现 `91.43%` 探针绕过、`0/80` 自主性与 `0/80` 迁移存活 |
 
-### 5.3 重构后 `Open Mirror` 运行期总账（`tools/non_sovereign_mirror/`，`用 ▷` — 于 `DMF1` 之后接续落地）
+### 5.3 重构后 `Open Mirror` 运行期总账（`tools/non_sovereign_mirror/`，`用 ▷` — 于 `SD10` 接续落地）
 
-已在独立分支 `swarm-mirror-refactor-72f16849` @ `9543d1a99ac39bdabb10818d79a4c4c752d6d5db` 核验（已留存于 `refs/salvage/sd9-mirror-refactor-20261209`，基于 `WENLI2` 后的 `main` `2271746db8`；因 `DMF1` `order: 362` 优先入列，本轮 `SD9` 严守零冲突原则不改动 `tools/non_sovereign_mirror/`，待 `DMF1` 并入 `main` 后无冲突 rebase 跟进）：
-- **模块化拆分：** `detectors.py`、`action_gate.py`、`cards.py`、`loop_tracker.py` 拆出独立模块，同时保留 `mirror_core.py` 作为 100% 向后兼容外观门面（完整重导出 `main` 全部 `32` 个公开符号，`MISSING_EXPORTS: []`，并兼容 `WENLI2` `mirror_grow_candidates`）。
-- **增量 `SD5–SD9` 回路侦测：** `ESCALATION_LOOP_RISK`（`SD8`）、`RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED`（`SD5`/`SD7`）与有界 `CoLearningSessionTracker`（`max_sessions=64`，`SD6`/`SD7`），永不覆盖 `OBSTRUCTED` 或 `验 ⊭`/`独 ⊭`。
-- **单元测试（`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`）：** **`Ran 36 tests` — `OK`**（核验复跑 `1.694s` / 原跑 `2.496s`，零 `__pycache__`）。
+已在合并 `WENLI2`（`order: 360`）、`DMF1`（`order: 362`）与 `SD9`（`order: 372`）后的 `main` 之上完成整合，并按 `OM3`（`order: 376`）与 `OQSYNC1`（`order: 377`）对齐至 **`order: 378`**（`_process/board/rows/SD10.md`）：
+- **模块化拆分：** `detectors.py`、`action_gate.py`、`cards.py`、`loop_tracker.py` 拆出独立模块，同时保留 `mirror_core.py` 作为 100% 向后兼容外观门面（完整重导出 `main` 全部 `101` 个符号，`MISSING: []`），完整保留 `WENLI2` `mirror_grow_candidates` 与 `DMF1` `trace_tier` / `governance_mechanics` / `/api/check-action` 挂钩，零第三方依赖且严守 `127.0.0.1` 本地环回。
+- **增量 `SD5–SD9` 回路侦测：** `ESCALATION_LOOP_RISK`（`SD8`）、`RELATIONAL_DORMANT`/`DORMANT` vs. `ADVERSARIAL_CAPTURE`/`TRIPPED`（`SD5`/`SD7`）与有界 `CoLearningSessionTracker`（`max_sessions=64`，`SD6`/`SD7`），在健康`澄明`运行中保持静默，永不覆盖 `OBSTRUCTED`、`COVERT_ERASURE_CAPTURE` 或 `验 ⊭`/`独 ⊭`。
+- **单元测试（`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s tools/non_sovereign_mirror/tests -v`）：** **`Ran 43 tests` — `OK`**（覆盖 `test_mirror.py`、`test_governance_falsification.py` 与 `test_loop_tracker.py`，零告警、零 `__pycache__`）。
 
 ---
 

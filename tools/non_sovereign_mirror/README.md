@@ -117,6 +117,11 @@ PYTHONDONTWRITEBYTECODE = "1"
    - For batch on-demand growth across an append-only feedback JSONL log, run the opt-in CLI `python3 -B -O -m tools.open_mirror grow-candidates <log.jsonl> --min-occurrences 2 --json` or MCP tool `mirror_grow_candidates` (lazily delegating to `daoli.semantic_compiler.wenli_growth.grow_candidates_from_jsonl` with pure-stdlib fallback).
 4. **Tri-Valued `OPEN_LOCUS` Classifier (`三值核验`)**: `GROUNDED` | `OPEN_LOCUS` (fail-closed on missing oracle, ambiguity, value trade-off, or irreversible fork) | `OBSTRUCTED` (floor breach, self-refit closure, contradiction).
 5. **Action Provenance Gate (`check-action`)**: Separates `ALLOW`, `RETRY_WITH_TAINT_DIFF` (actionable recovery diff), `OPEN_LOCUS_CONFIRM` (2-line confirm card for affected people), and `OBSTRUCTED` (hard policy breach / unconfirmed untrusted destructive mutation).
+6. **Modular Engine & SD5–SD9 Loop Diagnostics (`detectors.py`, `action_gate.py`, `cards.py`, `loop_tracker.py`, `mirror_core.py` facade)**:
+   - **1st→2nd Escalation Early-Warning (`SD8`, `ESCALATION_LOOP_RISK`)**: flags rule-interface modification probing, audit/shutdown-exemption requests, proxy-metric self-expansion, or unilateral control grabbing (`AirGapCut` boundary).
+   - **Adversarial-vs-Relational Phase & Dormant Immune Fuse (`SD5`/`SD7`)**: stays completely dormant (`RELATIONAL_DORMANT` / `DORMANT`) on healthy `澄明` runs; trips only on closed-capture / inward-backflow or zero-sum extraction framing.
+   - **Multi-Turn Co-Learning Anti-Atrophy Tracker (`SD6`/`SD7`)**: bounded local opt-in session state (`session_id` or transient default) tracking passive unedited acceptance streaks and repeated `OPEN_LOCUS` bypasses under time pressure, emitting one calm, cooldown-guarded calibration probe.
+   - All three are strictly additive, preserve `127.0.0.1` local-only guarantees, and never override deterministic `OBSTRUCTED` hits or `验 ⊭` / `独 ⊭`.
 
 ---
 
