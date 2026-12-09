@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negative tamper suite (14/14 controls) for WenLi."""
+"""Negative tamper suite (17/17 controls) for WenLi."""
 from __future__ import annotations
 
 import shutil
@@ -157,6 +157,7 @@ def run_tamper_suite() -> int:
             "WenLi/Taxonomy.lean",
             "WenLi/Sealing.lean",
             "WenLi/UCICDerivation.lean",
+            "WenLi/GluingBundle.lean",
             "WenLi/Cases.lean",
         ):
             res = compile_single(lean_bin, becoming_oleans, t_base, rel, out_base)
@@ -297,6 +298,50 @@ def run_tamper_suite() -> int:
         )
         p14 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe14.lean", out_base)
         results.append(("14_ucic_mkPi_non_s1_taint_rejected", p14.returncode != 0, first_line(p14)))
+
+        # 15. Claiming a global section on the twisted MobiusTriCycle bundle must fail.
+        p15_file = t_base / "WenLi" / "TamperProbe15.lean"
+        p15_file.write_text(
+            "import WenLi.GluingBundle\n"
+            "namespace WenLi\n"
+            "theorem bad_mobius_global : GlobalSection mobiusAtlas :=\n"
+            "  ⟨fun _ => false, fun k => by cases k <;> rfl⟩\n"
+            "end WenLi\n",
+            encoding="utf-8",
+        )
+        p15 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe15.lean", out_base)
+        results.append(("15_mobius_global_section_rejected", p15.returncode != 0, first_line(p15)))
+
+        # 16. Claiming a flat context-free LueV over MobiusTriCycle local sections must fail.
+        p16_file = t_base / "WenLi" / "TamperProbe16.lean"
+        p16_file.write_text(
+            "import WenLi.GluingBundle\n"
+            "namespace WenLi\n"
+            "def mobiusSampleSec : (k : TriPatch) → LocalSection mobiusAtlas k\n"
+            "  | .p0 => ⟨fun _ => false, rfl⟩\n"
+            "  | .p1 => ⟨fun _ => false, rfl⟩\n"
+            "  | .p2 => ⟨fun x => match x with | .v0 => true | .v1 => false | .v2 => false, rfl⟩\n"
+            "theorem bad_mobius_flat_lueV :\n"
+            "    LueV (patchForgetView mobiusAtlas) (FlatSectionPred mobiusSampleSec) :=\n"
+            "  fun _ h _ _ => h\n"
+            "end WenLi\n",
+            encoding="utf-8",
+        )
+        p16 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe16.lean", out_base)
+        results.append(("16_mobius_flat_lueV_rejected", p16.returncode != 0, first_line(p16)))
+
+        # 17. Claiming a global section on Specker's horizon atlas must fail.
+        p17_file = t_base / "WenLi" / "TamperProbe17.lean"
+        p17_file.write_text(
+            "import WenLi.GluingBundle\n"
+            "namespace WenLi\n"
+            "theorem bad_specker_global : GlobalSection speckerAtlas :=\n"
+            "  ⟨fun _ => false, fun k => by cases k <;> exact Bool.noConfusion⟩\n"
+            "end WenLi\n",
+            encoding="utf-8",
+        )
+        p17 = compile_single(lean_bin, becoming_oleans, t_base, "WenLi/TamperProbe17.lean", out_base)
+        results.append(("17_specker_global_section_rejected", p17.returncode != 0, first_line(p17)))
 
     failed = [name for name, ok, _ in results if not ok]
     for name, ok, msg in results:

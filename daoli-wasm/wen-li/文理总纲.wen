@@ -2,6 +2,7 @@
 引 文理四律;
 引 文理七子;
 引 文理名树;
+引 文理合阻;
 
 // ============================================================================
 // 1. 收柱一【一观盲 ← 境 + 衡】：闭律不推裂纤标、独 ⊭ 律不推愿、精摘即略(境)
@@ -97,6 +98,13 @@
               r hEq hGlue)
           g hg))⟩。
 
+律 fold_p3_twisted_bundle_no_global :
+    (LocalTriviality.{0,0,0} mobiusAtlas ∧
+     (PairwiseOverlapConsistent.{0,0,0} mobiusAtlas ∧ ~GlobalSection.{0,0,0} mobiusAtlas)) ∧
+    (∀ (σ:∀ k:TriPatch, LocalSection.{0,0,0} mobiusAtlas k),
+      ~LueV.{0,0} (patchForgetView.{0,0,0} mobiusAtlas) (FlatSectionPred.{0,0,0} σ)) 证
+  确 文理合阻总束。
+
 // ============================================================================
 // 4. 收柱四【四展开 ← 格】：Lawvere 对角隙 ∧ StrictQuote 严格提格分层
 // ============================================================================
@@ -134,6 +142,7 @@
       令 _:=@fold_p1_exactSummary_iff_lueV.{0,0,0}、
       令 _:=@fold_p2_vessel_dissipation、
       令 _:=@fold_p3_he_er_bu_tong、
+      令 _:=@fold_p3_twisted_bundle_no_global、
       令 _:=@fold_p4_strict_quote_stratification、
       @fold_p1_closed_cannot_entail.{0} U R P Target hC u u0 hH hR hF)、
   施 并证、
