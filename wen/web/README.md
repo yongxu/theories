@@ -47,6 +47,10 @@ node --no-maglev wen/web/copy_wasm.mjs
 Click the top-right toggle to inspect all 9 specialist tabs:
 `证 · Prove` · `文 · Three surfaces` · `公 · Dual referee` · `索 · Symbolic SMT` · `监 · Observe & refute` · `行 · Live compiler` · `语 · Semantic CGG` · `镜 · 文言反推` · `典 · Rosetta & Kernel`.
 
+### Zero-Story `04c` Seed Workbench ([`seed_workbench.html`](seed_workbench.html))
+
+Coexists cleanly alongside the default 3-Screen Living Workbench (`index.html` / `living_workbench.mjs` untouched). Served at `http://127.0.0.1:8787/seed_workbench.html` under the same strict zero-external-URL CSP (`0` `innerHTML`, `0` inline styles, `0` hardcoded story rules), powered by `daoli_seed_wasm.wasm` (`277,600 B`, `0` imports, `0` floats, `canon_version: "04c-first-principles"` — refreshed by `node --no-maglev wen/web/copy_wasm.mjs` while keeping frozen `daoli_kernel_wasm.wasm` untouched), and paired with [`../bridge/seed_bridge.py`](../bridge/seed_bridge.py) (`205` LOC), `0`-TCB exact-`Fraction` replayer [`../referee-py/wen_witness_replay.py`](../referee-py/wen_witness_replay.py) (`197` LOC), and standalone `0`-axiom proof [`../proofs/SeedMachineSoundness.lean`](../proofs/SeedMachineSoundness.lean) (`72` theorems, `282/282` `[]`).
+
 ---
 
 ## 离线无头验证 · Headless Verification Suites
@@ -69,8 +73,14 @@ node --no-maglev wen/tests/test_web_ide_v1.mjs
 node --no-maglev wen/tests/test_web_ide_v2.mjs
 node --no-maglev wen/tests/test_web_ide_wen3.mjs
 node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
+# Converged 04c-first-principles Seed Engine 7-Gate, 12/12 blind holdout, Seed Workbench & Python bridge/replayer suites
+cargo test --manifest-path wen/Cargo.toml -p daoli-seed
+node --no-maglev wen/tests/test_seed_engine_7gates.mjs --require-wasm
+node --no-maglev wen/tests/test_gate7_holdout.mjs
+node --no-maglev wen/tests/test_seed_workbench.mjs
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridge/test_seed_bridge_and_replayer.py
 ```
 
 A kernel check verifies the lowered formal term only; it never certifies the open world (`验 ⊭`), and dynamics never entail a normative choice (`独 ⊭`).
 
-See also: [Root Overview](../../README.md) · [Language Guide](../LANGUAGE.md) · [Golden Vectors](../spec/wenli_sitop_golden_v1.json) · [Open Mirror](../../mirror/README.md) · [Living Essay](../../docs/LIVING-SEED.zh.md) · [Open Normative Stance](../../THEWAY.md)
+See also: [Root Overview](../../README.md) · [Ontology Canon](../../docs/ONTOLOGY-100.zh.md) · [Language Guide](../LANGUAGE.md) · [Golden Vectors](../spec/wenli_sitop_golden_v1.json) · [Open Mirror](../../mirror/README.md) · [Living Essay](../../docs/LIVING-SEED.zh.md) · [Open Normative Stance](../../THEWAY.md)

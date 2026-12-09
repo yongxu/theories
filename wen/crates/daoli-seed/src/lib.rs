@@ -1,0 +1,275 @@
+//! `#![no_std]` + `#![forbid(unsafe_code)]`, zero-float, zero-import
+//! Single-Source-of-Truth (SSOT) Seed Engine (`daoli-seed`).
+
+#![no_std]
+#![forbid(unsafe_code)]
+
+extern crate alloc;
+
+pub mod analogy;
+pub mod bigrat;
+pub mod canon;
+pub mod dag;
+pub mod lex;
+pub mod parser;
+pub mod solver;
+pub mod trace;
+
+use alloc::collections::BTreeMap;
+use alloc::format;
+use alloc::string::ToString;
+use alloc::vec::Vec;
+use daoli_core::json::{self, Value as V};
+
+use crate::analogy::{parse_analogy_from_wen, run_analogy, GroupSpec};
+use crate::canon::{
+    unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, FOUR_WALLS, S0_ATOMS, SCALE_SUBOPS,
+};
+use crate::parser::{parse_classical_wen, parse_track_b_prose};
+use crate::solver::{solve_ir, AtlasEdgeIR, AtlasRel, SeedFlowIR};
+use crate::trace::run_step_trace;
+
+fn err_json(code: &str, detail: &str) -> Vec<u8> {
+    json::stringify(&V::object(&[
+        ("ok", V::Bool(false)),
+        ("verdict", V::from("缺")),
+        ("firewall_code", V::from("")),
+        ("boundary_subcode", V::from(code)),
+        ("detail", V::from(detail)),
+    ]))
+    .into_bytes()
+}
+
+fn unfold_node_to_json(node: &UnfoldTreeNode) -> V {
+    V::object(&[
+        ("glyph", V::String(node.glyph.clone())),
+        ("rank", V::number(node.rank as usize)),
+        ("stratum", V::from(node.stratum.as_str())),
+        ("expr", V::String(node.expr.clone())),
+        ("s2_guard", V::String(node.s2_guard.clone())),
+        (
+            "children",
+            V::Array(node.children.iter().map(unfold_node_to_json).collect()),
+        ),
+    ])
+}
+
+fn parse_s2_edges(v: &V) -> Vec<AtlasEdgeIR> {
+    let mut out = Vec::new();
+    for item in v.list("s2_edges") {
+        let src = item.get("src").and_then(|x| x.usize().ok()).unwrap_or(0);
+        let dst = item.get("dst").and_then(|x| x.usize().ok()).unwrap_or(0);
+        let rel = match item.str("relation").unwrap_or("eq") {
+            "neq" => AtlasRel::Neq,
+            _ => AtlasRel::Eq,
+        };
+        out.push(AtlasEdgeIR { src, dst, rel });
+    }
+    out
+}
+
+pub fn invoke_op(op: u32, input: &[u8]) -> Vec<u8> {
+    if op == 0 {
+        let s0_arr: Vec<V> = S0_ATOMS.iter().map(|&s| V::from(s)).collect();
+        let walls_arr: Vec<V> = FOUR_WALLS.iter().map(|&s| V::from(s)).collect();
+        let scale_arr: Vec<V> = SCALE_SUBOPS.iter().map(|&s| V::from(s)).collect();
+        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9]
+            .iter()
+            .map(|&n| V::number(n))
+            .collect();
+        return json::stringify(&V::object(&[
+            ("ok", V::Bool(true)),
+            ("engine", V::from("daoli-seed")),
+            ("version", V::from("1.0.0")),
+            ("canon_version", V::from(CANON_VERSION)),
+            ("axioms", V::number(0)),
+            ("s0_atoms", V::Array(s0_arr)),
+            ("four_walls", V::Array(walls_arr)),
+            ("scale_subops", V::Array(scale_arr)),
+            ("canon_layers", V::number(5)),
+            ("ops", V::Array(ops_arr)),
+        ]))
+        .into_bytes();
+    }
+
+    let input_str = match core::str::from_utf8(input) {
+        Ok(s) => s,
+        Err(_) => return err_json("AMBIGUOUS_PARSE", "invalid UTF-8 input"),
+    };
+    let req = if input_str.trim().is_empty() {
+        V::Object(BTreeMap::new())
+    } else {
+        match json::parse(input_str) {
+            Ok(v) => v,
+            Err(e) => return err_json("AMBIGUOUS_PARSE", e),
+        }
+    };
+
+    match op {
+        1 => {
+            let text = req.str("text").or_else(|| req.str("source")).unwrap_or("");
+            let simulate_shift = req.flag("simulate_shift");
+            let s2_edges = parse_s2_edges(&req);
+            let ir = parse_classical_wen(text, &s2_edges);
+            let out = solve_ir(&ir, simulate_shift);
+            json::stringify(&out.to_json()).into_bytes()
+        }
+        2 => {
+            let text = req
+                .str("text")
+                .or_else(|| req.str("prose"))
+                .or_else(|| req.str("source"))
+                .unwrap_or("");
+            let bridge = parse_track_b_prose(text);
+            let out = solve_ir(&bridge.ir, false);
+            json::stringify(&V::object(&[
+                ("ok", V::Bool(true)),
+                ("trust_badge", V::from("S2_UNTRUSTED_SKETCH")),
+                ("sealable_to_dcert", V::Bool(false)),
+                ("lean_anchors", V::Array(Vec::new())),
+                ("never_certified_by_finite_logs", V::Bool(true)),
+                (
+                    "dropped_terms",
+                    V::Array(
+                        bridge
+                            .dropped_terms
+                            .into_iter()
+                            .map(V::String)
+                            .collect(),
+                    ),
+                ),
+                ("draft_wen", V::String(bridge.draft_wen)),
+                ("candidate_verdict", V::from(out.verdict)),
+                ("verdict", V::from(out.verdict)),
+                ("boundary_subcode", V::String(out.boundary_subcode)),
+                ("witness", out.witness.to_json()),
+            ]))
+            .into_bytes()
+        }
+        4 => {
+            let (ga, gb) = if let (Some(va), Some(vb)) = (req.get("group_a"), req.get("group_b")) {
+                (GroupSpec::from_json(va), GroupSpec::from_json(vb))
+            } else if let (Some(sa), Some(sb)) = (req.str("source_a"), req.str("source_b")) {
+                let joined = format!("{}；{}", sa, sb);
+                parse_analogy_from_wen(&joined)
+            } else {
+                let text = req.str("text").or_else(|| req.str("source")).unwrap_or("");
+                parse_analogy_from_wen(text)
+            };
+            let res = run_analogy(&ga, &gb);
+            json::stringify(&res.to_json()).into_bytes()
+        }
+        6 => {
+            let simulate_shift = req.flag("simulate_shift");
+            let ir = match SeedFlowIR::from_json(&req) {
+                Ok(i) => i,
+                Err(e) => return err_json("AMBIGUOUS_PARSE", e),
+            };
+            let out = solve_ir(&ir, simulate_shift);
+            json::stringify(&out.to_json()).into_bytes()
+        }
+        7 => {
+            let simulate_shift = req.flag("simulate_shift");
+            let ir = if let Some(text) = req.str("text").or_else(|| req.str("source")) {
+                parse_classical_wen(text, &parse_s2_edges(&req))
+            } else {
+                match SeedFlowIR::from_json(&req) {
+                    Ok(i) => i,
+                    Err(e) => return err_json("AMBIGUOUS_PARSE", e),
+                }
+            };
+            let out = solve_ir(&ir, simulate_shift);
+            let is_clean_s1 = out.verdict == "定"
+                && out.stratum == crate::canon::StratumTag::S1
+                && out.sealable_to_dcert
+                && out.retired_chain.is_empty()
+                && out.s2_guards.is_empty()
+                && out.firewall_code.is_empty()
+                && out.boundary_subcode.is_empty();
+
+            if !is_clean_s1 {
+                return json::stringify(&V::object(&[
+                    ("ok", V::Bool(false)),
+                    ("sealable", V::Bool(false)),
+                    ("verdict", V::from(out.verdict)),
+                    ("stratum", V::from(out.stratum.as_str())),
+                    ("firewall_code", V::String(out.firewall_code)),
+                    ("boundary_subcode", V::String(out.boundary_subcode)),
+                    (
+                        "detail",
+                        V::from("S1 Clean Bridge rejected contaminated/non-DingV unit"),
+                    ),
+                ]))
+                .into_bytes();
+            }
+
+            let fiber_ir = V::object(&[
+                ("schema", V::from("wenli-fiber-ir-v1")),
+                ("unit_id", V::String(ir.unit_id)),
+                (
+                    "mode",
+                    V::object(&[("kind", V::from("li")), ("level", V::number(0))]),
+                ),
+                ("mode_stratum", V::from("S1")),
+                ("epistemic", V::from("定")),
+                ("fiber_kind", V::from("DingV")),
+                ("quote_level", V::Null),
+                ("ambient_level", V::Null),
+                ("unmapped_tokens", V::Array(Vec::new())),
+                ("lue_guards", V::Array(Vec::new())),
+                ("retired_steps", V::Array(Vec::new())),
+                ("debts", V::Array(Vec::new())),
+                ("meta_forks", V::Array(Vec::new())),
+                ("has_s2_provenance", V::Bool(false)),
+                ("auto_pi_close", V::Bool(true)),
+                (
+                    "formal_s1_schema",
+                    V::String(format!("daoli-seed:{}", out.tier)),
+                ),
+            ]);
+            json::stringify(&V::object(&[
+                ("ok", V::Bool(true)),
+                ("sealable", V::Bool(true)),
+                ("verdict", V::from("定")),
+                ("stratum", V::from("S1")),
+                ("mode_base", V::from("li(0)")),
+                ("fiber_ir", fiber_ir),
+            ]))
+            .into_bytes()
+        }
+        8 => {
+            let text = req.str("text").or_else(|| req.str("source")).unwrap_or("");
+            let simulate_shift = req.flag("simulate_shift");
+            let trace_v = run_step_trace(text, simulate_shift);
+            json::stringify(&trace_v).into_bytes()
+        }
+        9 => {
+            let glyph = req.str("glyph").unwrap_or("武");
+            let depth = req
+                .get("depth")
+                .or_else(|| req.get("target_rank"))
+                .and_then(|x| x.usize().ok())
+                .unwrap_or(5)
+                .min(32) as u8;
+            let simulate_shift = req.flag("simulate_shift");
+            let custom_defs = if let Some(text) = req.str("text").or_else(|| req.str("source")) {
+                parse_classical_wen(text, &[]).def_env
+            } else {
+                BTreeMap::new()
+            };
+            let mut visited = Vec::new();
+            let (tree, expanded_s0) =
+                unfold_glyph_tree(glyph, depth, simulate_shift, &custom_defs, &mut visited);
+            json::stringify(&V::object(&[
+                ("ok", V::Bool(true)),
+                ("glyph", V::String(glyph.to_string())),
+                ("rank", V::number(tree.rank as usize)),
+                ("stratum", V::from(tree.stratum.as_str())),
+                ("tree", unfold_node_to_json(&tree)),
+                ("expanded_s0", V::String(expanded_s0)),
+            ]))
+            .into_bytes()
+        }
+        _ => err_json("AMBIGUOUS_PARSE", "unsupported op code"),
+    }
+}

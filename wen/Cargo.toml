@@ -13,6 +13,8 @@ members = [
     "crates/daoli-elab",
     "crates/daoli-elab-wasm",
     "crates/daoli-goal",
+    "crates/daoli-seed",
+    "crates/daoli-seed-wasm",
     "cgg/daoli-cgg",
     "cgg/daoli-cgg-wasm",
 ]

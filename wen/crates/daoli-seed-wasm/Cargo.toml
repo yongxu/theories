@@ -1,0 +1,12 @@
+[package]
+name = "daoli-seed-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pure zero-WASI zero-float wasm32 wrapper for daoli-seed"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+daoli-seed = { path = "../daoli-seed" }

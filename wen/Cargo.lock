@@ -72,6 +72,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-seed"
+version = "0.1.0"
+dependencies = [
+ "daoli-core",
+]
+
+[[package]]
+name = "daoli-seed-wasm"
+version = "0.1.0"
+dependencies = [
+ "daoli-seed",
+]
+
+[[package]]
 name = "daoli-smt"
 version = "0.1.0"
 dependencies = [

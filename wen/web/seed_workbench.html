@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>文理活镜 · Seed Wen Workbench</title>
+  <link rel="stylesheet" href="./seed_workbench.css">
+</head>
+<body>
+  <header class="lw-header">
+    <div class="lw-brand">
+      <span class="lw-seal" lang="zh">文理</span>
+      <div>
+        <h1>文理活镜 · Living Wen</h1>
+        <p class="lw-subtitle">0-Import · 0-Float · Offline Seed Engine (Ops 0..9)</p>
+      </div>
+    </div>
+    <nav class="lw-modes" aria-label="Workbench Mode">
+      <button type="button" id="lw-mode-single" data-mode="single" aria-pressed="true">单篇显微</button>
+      <button type="button" id="lw-mode-analogy" data-mode="analogy" aria-pressed="false">跨群类比 甲⇄乙</button>
+      <button type="button" id="lw-mode-draft" data-mode="draft" aria-pressed="false">散文草稿桥</button>
+    </nav>
+    <div class="lw-zoom-wrap">
+      <label for="lw-zoom-slider">缩放深度 <span id="lw-zoom-label">L5</span></label>
+      <input id="lw-zoom-slider" type="range" min="0" max="5" step="1" value="5">
+    </div>
+  </header>
+
+  <section class="lw-trust-bar" aria-label="Trust and Dual Firewalls">
+    <div id="lw-trust-badges" class="lw-badges">
+      <span id="lw-badge-verdict" class="lw-badge">待检</span>
+      <span id="lw-badge-stratum" class="lw-badge">S1</span>
+      <span id="lw-badge-trust" class="lw-badge">LOCAL_OFFLINE</span>
+    </div>
+    <div class="lw-firewalls">
+      <span>守界：验⊭ · 独⊭ · 闻不入理 · 称隔不自判 (04c)</span>
+      <span>S2/S3/U_ISOLATED</span>
+    </div>
+  </section>
+
+  <main class="lw-grid">
+    <aside class="lw-panel lw-sidebar" aria-label="Live Lexicon and Operator Order">
+      <section class="lw-card">
+        <h2>文内新造词 (Op 1 / Op 9)</h2>
+        <div id="lw-live-defs" class="lw-list"></div>
+      </section>
+      <section class="lw-card">
+        <h2>自举母谱 (04c · L0–L5)</h2>
+        <ul class="lw-spectrum">
+          <li><strong>L5</strong> 和 · 齐同 · 乱 · 武 · 生命 · 镜</li>
+          <li><strong>L4</strong> 理 · 验 · 愿 · 闻 · 恒 · 称</li>
+          <li><strong>L3</strong> 图册 · 覆境 · 环贯 · 环阻 · 环戾 · 止 · 器</li>
+          <li><strong>L2</strong> 群 · 满 · 逆 · 属 · 归 · 契 · 象</li>
+          <li><strong>L1</strong> 异 · 悖 · 蕴 · 闭蕴 · 裂蕴 · 探蕴 · 析 · 定 · 缺 · 盲 · 子</li>
+          <li><strong>L0</strong> 域 · 化 · 境 · 合 · 同 · 非 · 凡 · 有 · 动 · 施 · 迭 · 量(零·益·不逾) · 称 · 愿</li>
+        </ul>
+      </section>
+      <section class="lw-card">
+        <h2>S2 经验守卫 (默认空)</h2>
+        <label class="lw-toggle">
+          <input id="lw-shift-toggle" type="checkbox">
+          <span>模拟移境 (simulate_shift)</span>
+        </label>
+        <div id="lw-s2-guards" class="lw-list"></div>
+      </section>
+    </aside>
+
+    <section class="lw-panel lw-center" aria-label="Wen Editor and Microscope">
+      <div class="lw-toolbar">
+        <button type="button" id="lw-run-btn" class="lw-primary">推演与显微</button>
+        <button type="button" id="lw-clear-btn" class="lw-quiet">清空</button>
+        <span id="lw-status" role="status" aria-live="polite">就绪</span>
+      </div>
+
+      <div id="lw-editor-wrap" class="lw-editors">
+        <div class="lw-editor-col">
+          <label id="lw-source-label" for="lw-source">零括号古典文言 / 散文输入</label>
+          <textarea id="lw-source" spellcheck="false" autocapitalize="off" placeholder="例：止戈为武。今既施武于戈道而复使戈道动移，问合于武乎？"></textarea>
+        </div>
+        <div id="lw-source-b-col" class="lw-editor-col" hidden>
+          <label for="lw-source-b">乙群对照源文 (跨群类比)</label>
+          <textarea id="lw-source-b" spellcheck="false" autocapitalize="off" placeholder="输入乙群古典文言..."></textarea>
+        </div>
+      </div>
+
+      <div id="lw-clause-badges" class="lw-badges"></div>
+
+      <section class="lw-card">
+        <h2>逐字信息流显微镜 (Op 8 · ΔI &amp; Δ蕴)</h2>
+        <div id="lw-microscope" class="lw-microscope"></div>
+      </section>
+
+      <section class="lw-card">
+        <h2>沿 operator_order 缩放展开 DAG (Op 9)</h2>
+        <div id="lw-unfold-dag" class="lw-dag"></div>
+      </section>
+    </section>
+
+    <aside class="lw-panel lw-right" aria-label="Context Diff and Counterexample 台">
+      <section class="lw-card">
+        <h2>逐字状态差分 (C_{k-1} → C_k)</h2>
+        <div id="lw-token-diff" class="lw-kv-box"></div>
+      </section>
+
+      <section class="lw-card">
+        <h2>反例见证与环路和乐</h2>
+        <div id="lw-witness-panel" class="lw-list"></div>
+      </section>
+
+      <section id="lw-analogy-card" class="lw-card" hidden>
+        <h2>跨群类比三段镜 (归 ∘ 契 ∘ 属 · Op 4)</h2>
+        <div id="lw-analogy-panel" class="lw-list"></div>
+      </section>
+
+      <section id="lw-draft-card" class="lw-card" hidden>
+        <h2>散文草稿桥披露 (S2_UNTRUSTED_SKETCH · Op 2)</h2>
+        <div id="lw-draft-panel" class="lw-list"></div>
+      </section>
+
+      <section class="lw-card">
+        <h2>文本导出 (纯只读)</h2>
+        <div class="lw-toolbar">
+          <button type="button" id="lw-export-lean" class="lw-quiet">显示 Lean 4 骨架</button>
+          <button type="button" id="lw-export-wen" class="lw-quiet">导出 .wen 词条</button>
+        </div>
+        <pre id="lw-export-out" class="lw-pre" hidden></pre>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="./seed_workbench.mjs"></script>
+</body>
+</html>
