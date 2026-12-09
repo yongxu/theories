@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-O`-safe verifier for `NeuralCognitiveDynamics` (1 L1 0-axiom module + 5 L2 Mathlib modules).
+"""Hardened `-O`-safe verifier for `NeuralCognitiveDynamics` (2 L1 0-axiom modules + 6 L2 Mathlib modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -10,7 +10,9 @@ Audits:
    (0 errors, 0 warnings).
 4. Full Lean kernel `Environment` audit via `Lean.collectAxioms`, `env.getModuleIdxFor?`,
    transitive `env.header.moduleData` DFS traversal (forbidding `Mathlib`/`QuantumOperatorLayer`/
-   `UniversalKernel` anywhere in `Core`'s transitive import closure!), `Lean.isExtern`,
+   `UniversalKernel`/`OperationalSpace`/`ProbabilityCore`/`RealDynamics`/`ConstructiveSynthesis`/
+   `AlignmentDeepFrontiers`/`AlignmentFrontiers`/`AlignmentLimits` anywhere in `Core` or
+   `RelationalTransformerGenesis`'s transitive import closure!), `Lean.isExtern`,
    `Lean.Compiler.getImplementedBy?`, `isUnsafe`, and strict non-source-ranged inductive-parent /
    internal-splitter compiler-helper classification.
 5. Frozen-path integrity check against `Becoming/Kernel/*` and `OperationalSpace/*`.
@@ -60,6 +62,9 @@ CORE_FORBIDDEN_IMPORTS = (
     "ProbabilityCore",
     "RealDynamics",
     "ConstructiveSynthesis",
+    "AlignmentDeepFrontiers",
+    "AlignmentFrontiers",
+    "AlignmentLimits",
 )
 PHASE_FORBIDDEN_IMPORTS = ("QuantumOperatorLayer",)
 FROZEN_PREFIXES = (
@@ -68,22 +73,30 @@ FROZEN_PREFIXES = (
 )
 
 SCOPE = (
-    "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives under "
-    "Seeing the Way (见道) across one zero-axiom Init+Becoming L1 core module "
-    "(NeuralCognitiveDynamics.Core) and five standard-Mathlib L2 dynamical modules "
-    "(DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, "
-    "WorldModelBridge, and root NeuralCognitiveDynamics). Covers dual-timescale "
-    "fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs "
-    "runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & "
-    "EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted "
-    "hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated "
-    "tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan "
-    "θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, "
-    "stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage "
-    "embedding bridge (WM7), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 "
-    "(Dynamics ⊭ Orientation). Limitations and failure walls: empirical fit to real neural "
-    "networks or biological brains requires pre-registered boundary trials (Rule 2 "
-    "correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 "
+    "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives and the "
+    "native Transformer Relational Genesis spine (TRG1) under Seeing the Way (见道) across "
+    "two zero-axiom Init+Becoming L1 core modules (NeuralCognitiveDynamics.Core and "
+    "NeuralCognitiveDynamics.RelationalTransformerGenesis) and six standard-Mathlib L2 dynamical "
+    "modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, "
+    "WorldModelBridge, TransformerSubstrateDynamics, and root NeuralCognitiveDynamics). Covers "
+    "dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability "
+    "vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 "
+    "cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical "
+    "predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision "
+    "delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), "
+    "Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum "
+    "lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), "
+    "relational Transformer organ genesis (P2 Pre-RMSNorm residual viability bus vs drain/explosion, "
+    "P3 dynamic gluing & multi-head polyphony vs fixed-topology FiberSplit, P4×P1 expand-cut-project "
+    "MLP vs linear parity blindness, P1×P2 dissipative shared-substrate compression & E1/CONV2 "
+    "surgery dilemma & CS1 anchored survival), continuous Fin d → ℝ Transformer substrate dynamics "
+    "(multi-layer Pre-RMSNorm residual envelope, E2a/b/c three-phase quotient reorganization & "
+    "3-XOR parity bimodal separatrix λ/c, entangled surgery tradeoff vs endogenous SharedLatentAnchored "
+    "+ AirGapCut + OPEN_LOCUS dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 "
+    "(Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global "
+    "convergence across billion-parameter weights remains open, empirical fit to real neural "
+    "networks, trained Transformers, or biological brains requires pre-registered boundary trials "
+    "(Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 "
     "normative orientation (独 ⊭)."
 )
 
@@ -127,6 +140,24 @@ MODULE_SPECS = [
             "NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise",
             "NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation",
             "NeuralCognitiveDynamics.neural_core_l1_master_theorem",
+        }),
+    },
+    {
+        "mod": "NeuralCognitiveDynamics.RelationalTransformerGenesis",
+        "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics/RelationalTransformerGenesis.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "NeuralCognitiveDynamics.trg_pure_chain_drains_vs_residual_bus_preserves",
+            "NeuralCognitiveDynamics.trg_unbounded_residual_explosion_wall",
+            "NeuralCognitiveDynamics.trg_fixed_topology_fiberSplit_vs_dynamic_gluing",
+            "NeuralCognitiveDynamics.trg_single_head_crossed_relation_obstruction_vs_multihead",
+            "NeuralCognitiveDynamics.trg_linear_transport_blind_to_conjunctive_parity_vs_expand_cut",
+            "NeuralCognitiveDynamics.trg_dissipative_pressure_forces_shared_substrate_compression",
+            "NeuralCognitiveDynamics.trg_entangled_substrate_surgery_dilemma",
+            "NeuralCognitiveDynamics.trg_anchored_coupling_survives_compression_vs_unanchored_stripped",
+            "NeuralCognitiveDynamics.trg_finite_training_prefix_never_certifies",
+            "NeuralCognitiveDynamics.trg_relational_genesis_not_entails_orientation",
+            "NeuralCognitiveDynamics.trg_relational_transformer_genesis_master_theorem",
         }),
     },
     {
@@ -191,11 +222,46 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
+        "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_breaks_homogeneity_wall",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_preRmsStack_step_band",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_eucNorm_eq_sqrt_dim",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_multilayer_rmsnorm_residual_envelope",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_unbounded_step_breaks_envelope_wall",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_flipCoord_invol",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_signBit_not",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parityMode_sub_eq",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_capacity_scaling_care_cliff_iff",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_eliminates_cliff",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_standpoint_invariant",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wdTraj_zero_grad_eq",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_pythagoras",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_norm_sq_le",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_subspace_ablation_pareto_wall",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_dot_decomp",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_dual_trace_context_suppression_revival",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_entangled_surgery_tradeoff_wall",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_endogenous_anchor_plus_airgap_dominates_surgery",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_takePrefix_eq_of_agree",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies",
+            "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_substrate_dynamics_not_entails_orientation",
+        }),
+    },
+    {
         "mod": "NeuralCognitiveDynamics",
         "rel": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
         "layer": "L2",
         "expected": frozenset({
             "NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem",
+            "NeuralCognitiveDynamics.neural_transformer_genesis_unified_theorem",
         }),
     },
 ]
@@ -549,6 +615,7 @@ def run_tampers() -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--with-tampers", action="store_true", help="Run tamper suite (default unless --skip-tampers)")
     ap.add_argument("--skip-tampers", action="store_true")
     ap.add_argument("--check-only", action="store_true")
     args = ap.parse_args()
