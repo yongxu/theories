@@ -141,7 +141,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
       "detail": {
         "en": "drawing 0: a taker with no capacity at the source; the store's optimum leaves the source at two and the dweller's dependence unbroken (Optimum.Drain.drawing_broken_iff at k = 0): no drive where no units are shared.",
         "zh": "drawing 0：在源无容量的取者；库的最优把源留在二，居住者的依存不被打断（Optimum.Drain.drawing_broken_iff 于 k = 0）：不共享单位处没有压低。"
@@ -168,7 +168,7 @@
     "en": "Zhuang and Hadfield-Menell (NeurIPS 2020) assume, for their Theorem 1, a resource constraint strictly increasing in each attribute: room, supplied. Here it is read off conservation per member with capacity, the rest exchanging as it does. Saturation at an optimum is the saturated cut of a maximum flow (Ford and Fulkerson 1956) and the binding constraints of a corner solution. Reading: at an optimum the drain at a condition beyond is the part's capacity there or all that stands, whichever is less; what of the beyond couples into the order does not enter, what the part can take does.",
     "zh": "Zhuang 与 Hadfield-Menell（NeurIPS 2020）的定理 1 假设资源约束在每个属性上严格递增：即给定的余地。此处它从每个成员的守恒与容量读出，其余者照常交换。最优处的饱和即最大流的饱和割（Ford 与 Fulkerson 1956）与角点解的紧约束。读法：最优处之外某条件的抽干，是部分在那里的容量与那里所有者中较小者；之外何者耦合入序不进入，部分能取什么进入。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
   "aliases": [
     "room read off the exchange",
     "room from conservation with capacity",
@@ -199,7 +199,7 @@
           "en": "The family apart from the beyond and holding a condition.",
           "zh": "族与之外分开且含一个条件。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean"
       }
     },
     {
@@ -258,7 +258,21 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Optimum.Drain.storeOrder",
+        "Becoming.Optimum.Drain.storeOrder_rising",
+        "Becoming.Optimum.Exceeds",
+        "Becoming.Optimum.Rising",
+        "Becoming.Optimum.Room",
+        "Becoming.Optimum.transfer",
+        "Becoming.Optimum.transfer_exceeds"
+      ],
+      "sha256": "5c0ee0003d0d7d26851ababb2326cb492a3741f61ceb67da2f0418967dc43fab"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Flow.ActsWithin",
@@ -303,29 +317,22 @@
         "Becoming.Optimum.Drain.drawnLevel",
         "Becoming.Optimum.Drain.drawnTo",
         "Becoming.Optimum.Drain.formations_distinct",
-        "Becoming.Optimum.Drain.storeOrder",
-        "Becoming.Optimum.Drain.storeOrder_rising",
         "Becoming.Optimum.Drain.store_source_distinct",
         "Becoming.Optimum.Drain.takerCap",
         "Becoming.Optimum.Drain.takerPart",
-        "Becoming.Optimum.Exceeds",
-        "Becoming.Optimum.Rising",
-        "Becoming.Optimum.Room",
         "Becoming.Optimum.above_nothing",
         "Becoming.Optimum.beyond_of_ranked",
         "Becoming.Optimum.member_below",
         "Becoming.Optimum.optimum_beyond",
         "Becoming.Optimum.optimum_lowers_iff",
         "Becoming.Optimum.optimum_untouched",
-        "Becoming.Optimum.transfer",
         "Becoming.Optimum.transfer_above",
-        "Becoming.Optimum.transfer_exceeds",
         "Becoming.Web.optimum_broken_iff_capacity",
         "Becoming.sub_lt_self_iff",
         "Becoming.total_raise_at",
         "Becoming.total_split"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "5d2ec3ef8c8e086a2d3dc591198c6674d85816dcc573a749faf38f3f5eff300f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",
@@ -428,15 +435,22 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Base",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Exchange",
       "success_pointer": "/status",
       "success_value": "passed"
     },

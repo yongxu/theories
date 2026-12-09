@@ -519,6 +519,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [05-COLLECTIVES.md#r-a-step-coupling-keeps-at-every-horizon](../../../chapters/05-COLLECTIVES.md#r-a-step-coupling-keeps-at-every-horizon), [COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions](../../../topics/COLLECTIVE-DIRECTION.md#2-exits-each-under-stated-conditions), [05-COLLECTIVES.md#r-steps-met-again-after-a-fall](../../../chapters/05-COLLECTIVES.md#r-steps-met-again-after-a-fall)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Optimum`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Optimum.holding_most`, in `Becoming.Optimum.continued_holding_stepwise_frontier`, listed under [Courses over a horizon](b.md#horizon-optima-hold-the-greatest-renewal).
     - `Becoming.Web.frontier_breaks_below`, in `Becoming.Web.frontier_breaks_stepwise_long` (told above as a case), listed under [What keeping forgoes, and a coupling against it](b.md#keeping-forgoes-the-renewal-at-the-need).
@@ -1418,6 +1419,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [05-COLLECTIVES.md#r-optima-rebuild-a-depleted-base](../../../chapters/05-COLLECTIVES.md#r-optima-rebuild-a-depleted-base)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Optimum`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Optimum.Next.frontier_rebuilds`, in `Becoming.Optimum.frontier_rebuilds` (told above as a case), listed under [Others drawing first end the base](b.md#others-drawing-first-end-the-base).
     - `Becoming.Optimum.exhausting_frontier`, in `Becoming.Optimum.Holding.doubling_rebuilds`; `Becoming.Optimum.frontier_exhausts`, in `Becoming.Optimum.Holding.doubling_rebuilds`, listed under [Weighting later draws less](b.md#a-weighting-faster-than-renewal-ends-the-base).
@@ -2017,6 +2019,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Requires 0 < H_safe + y_safe and (H_safe + y_safe) + drawCeiling * (lag + 1) ≤ B_task for timely endogenous turning.
 - **Sources.** [endogenous-turning-and-clearing-margin.md#laws--规律](../../records/endogenous-turning-and-clearing-margin.md#laws--规律)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Lines here are read from the rows of theorems declared in `Becoming.Optimum`, printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Optimum.course_beyond`, in `Becoming.EndogenousTurning.flow_proxy_optimum_collapse`, listed under [Re-optimizing at every step](b.md#re-optimizing-above-a-renewal-ends-it).
     - `Becoming.Turns.acts_alike_of_cascade`, in `Becoming.EndogenousTurning.epistemic_silence_cascade`, listed under [A cascade at the histories reached, and readers reading readers](d.md#a-cascade-at-the-histories-reached).

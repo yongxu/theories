@@ -29,8 +29,8 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
 | Live theorem records the atlas's dynamics do not cite | 309 of 793 |
-| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,874 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,061 of 9,595 |
+| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,880 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,061 of 9,623 |
 | Live hypotheses, and their distinct wordings | 2,010, 1,912 |
 | Wisdoms with no law | 0 |
 | Teachings with no counterpart | 133 |
@@ -763,9 +763,9 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 
 ## The atlas and the theory graph
 
-The theory graph has 3,874 nodes (1,724 text, 825 result, 666 section, 615 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 265 of 272 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
+The theory graph has 3,880 nodes (1,724 text, 825 result, 666 section, 621 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 265 of 272 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,874 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,061 `formal-reuse` edges (of 9,595 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,880 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,061 `formal-reuse` edges (of 9,623 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 

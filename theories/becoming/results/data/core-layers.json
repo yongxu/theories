@@ -3,15 +3,15 @@
     "kernel_subgroup_count": 6,
     "layer_counts": {
       "bridges_and_adapters": 9,
-      "core_developments": 438,
+      "core_developments": 444,
       "legacy_debt": 1,
       "mother_kernel": 25,
       "standalone_unmapped_yet": 106,
       "witnesses_and_instances": 37
     },
-    "one_importer_leaves": 132,
-    "total_becoming_modules": 616,
-    "total_loc": 488481,
+    "one_importer_leaves": 133,
+    "total_becoming_modules": 622,
+    "total_loc": 488547,
     "zero_importer_pure_leaves": 135
   },
   "extended_domains_summary": {
@@ -29,12 +29,6 @@
   "legacy_debt_audit": {
     "legacy_prelude_importers": 0,
     "monoliths_over_3500_loc": [
-      {
-        "loc": 9578,
-        "module": "Becoming.Optimum",
-        "record_bindings": 18,
-        "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
-      },
       {
         "loc": 6462,
         "module": "Becoming.Weightings",
@@ -4721,16 +4715,94 @@
     },
     {
       "core_importers": 11,
-      "declarations": 642,
+      "declarations": 12,
       "in_becoming_root": true,
       "layer": "core_developments",
-      "loc": 9578,
+      "loc": 119,
       "module": "Becoming.Optimum",
       "periphery_importers": 4,
-      "record_bindings": 18,
+      "record_bindings": 1,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
-      "theorems": 509,
+      "theorems": 8,
       "total_importers": 15
+    },
+    {
+      "core_importers": 2,
+      "declarations": 43,
+      "in_becoming_root": true,
+      "layer": "core_developments",
+      "loc": 1066,
+      "module": "Becoming.Optimum.Base",
+      "periphery_importers": 0,
+      "record_bindings": 4,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
+      "theorems": 27,
+      "total_importers": 2
+    },
+    {
+      "core_importers": 2,
+      "declarations": 57,
+      "in_becoming_root": true,
+      "layer": "core_developments",
+      "loc": 797,
+      "module": "Becoming.Optimum.Exchange",
+      "periphery_importers": 0,
+      "record_bindings": 4,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
+      "theorems": 42,
+      "total_importers": 2
+    },
+    {
+      "core_importers": 2,
+      "declarations": 189,
+      "in_becoming_root": true,
+      "layer": "core_developments",
+      "loc": 2994,
+      "module": "Becoming.Optimum.Horizon",
+      "periphery_importers": 0,
+      "record_bindings": 10,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
+      "theorems": 164,
+      "total_importers": 2
+    },
+    {
+      "core_importers": 2,
+      "declarations": 98,
+      "in_becoming_root": true,
+      "layer": "core_developments",
+      "loc": 1267,
+      "module": "Becoming.Optimum.LevelsAndCourses",
+      "periphery_importers": 0,
+      "record_bindings": 8,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
+      "theorems": 78,
+      "total_importers": 2
+    },
+    {
+      "core_importers": 2,
+      "declarations": 28,
+      "in_becoming_root": true,
+      "layer": "core_developments",
+      "loc": 381,
+      "module": "Becoming.Optimum.MultiTaker",
+      "periphery_importers": 0,
+      "record_bindings": 2,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
+      "theorems": 17,
+      "total_importers": 2
+    },
+    {
+      "core_importers": 1,
+      "declarations": 215,
+      "in_becoming_root": true,
+      "layer": "core_developments",
+      "loc": 3020,
+      "module": "Becoming.Optimum.StandingLaws",
+      "periphery_importers": 0,
+      "record_bindings": 6,
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
+      "theorems": 173,
+      "total_importers": 1
     },
     {
       "core_importers": 0,
@@ -8126,7 +8198,7 @@
       "total_importers": 2
     }
   ],
-  "receipt_utc": "20261209T004433.949859Z",
+  "receipt_utc": "20261209T080937.195194Z",
   "rule2_policy": "zero_importer_modules_are_never_treated_as_deadwood_unmapped_yet_preserved",
   "schema_version": 1,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",

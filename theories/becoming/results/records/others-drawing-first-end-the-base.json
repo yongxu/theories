@@ -160,7 +160,7 @@
     "en": "Open access dissipates the rent of a common stock, what one harvester leaves being taken by another (Gordon 1954); in the dynamic commons each player's far-sight is cut by the others' draws, the equilibrium stock falling as players are added (Levhari and Mirman 1980; Clark 1990). On the spine, one optimizer's side, exact for every order rising with the weighted draw: the threshold for ending the base at once moves from what the base renews to what the others' leaving renews, and the same order that rebuilds the base alone ends it among others. The far-sighted laws hold over any law of what stands, decay and changing renewal among the cases. Reading: keeping a shared base is not one optimizer's to give; the destruction comes from the relation, not from any change in the optimizer.",
     "zh": "开放进入耗散共有存量的租金，一个收获者所留被另一个拿走（Gordon 1954）；在动态公地中，每个参与者的远见被他者的抽取削减，均衡存量随参与者增加而下降（Levhari 与 Mirman 1980；Clark 1990）。在脊柱上是一个优化者的一侧，对随加权抽取升高的每个序都精确：立即终结基础的阈值从基础的更新移到他者所留的更新，单独时重建基础的同一序在他者之中终结它。远见之律对任一所立之律成立，衰减与变化的更新都是其情形。读法：保持共享的基础不是一个优化者所能给予的；破坏来自关系，而非优化者的任何改变。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
   "aliases": [
     "others drawing first end the base",
     "over every law of what stands",
@@ -192,7 +192,7 @@
           "en": "Natural weights; courses open from a start.",
           "zh": "自然数权重；自起点开放的过程。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean"
       }
     },
     {
@@ -215,7 +215,7 @@
           "en": "What stands rising with the level below y.",
           "zh": "所立者在 y 之下随水平上升。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean"
       }
     },
     {
@@ -238,7 +238,7 @@
           "en": "Each step leaving at most what stands and drawing at most k.",
           "zh": "每步所留不超过所立者、所抽取至多 k。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean"
       }
     },
     {
@@ -261,7 +261,7 @@
           "en": "An order rising with the weighted draw across the horizon.",
           "zh": "随视野内加权抽取升高之序。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean"
       }
     }
   ],
@@ -318,7 +318,28 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Optimum.drawnAt",
+        "Becoming.Optimum.sub_le_sub_right_of_le"
+      ],
+      "sha256": "3c94fc1473077d13d0f3185147abb74b90485cd7085d9734059210adc7c8810b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Optimum.Holding.onSource",
+        "Becoming.Optimum.OpenCourse",
+        "Becoming.Optimum.holding",
+        "Becoming.Optimum.holding_after",
+        "Becoming.Optimum.holding_before"
+      ],
+      "sha256": "0b6d0862b5e2cfbd2314849c04ed06c808657dde38336754cb47bd8434618e56"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Optimum.GainsMost",
@@ -339,7 +360,6 @@
         "Becoming.Optimum.Holding.halved_twice",
         "Becoming.Optimum.Holding.linear_falls",
         "Becoming.Optimum.Holding.mul_lt_of_pos",
-        "Becoming.Optimum.Holding.onSource",
         "Becoming.Optimum.Holding.pos_of_lt_two_mul",
         "Becoming.Optimum.Holding.quarterLeft",
         "Becoming.Optimum.Holding.quartered_left_lt",
@@ -394,20 +414,14 @@
         "Becoming.Optimum.Next.weighted_le_of_gains",
         "Becoming.Optimum.Next.weighted_lt_of_gains",
         "Becoming.Optimum.Next.weighted_of_ends",
-        "Becoming.Optimum.OpenCourse",
         "Becoming.Optimum.add_steps",
-        "Becoming.Optimum.drawnAt",
         "Becoming.Optimum.frontier_exhausts",
         "Becoming.Optimum.frontier_rebuilds",
         "Becoming.Optimum.frontier_rebuilt",
-        "Becoming.Optimum.holding",
-        "Becoming.Optimum.holding_after",
-        "Becoming.Optimum.holding_before",
         "Becoming.Optimum.holding_gains",
         "Becoming.Optimum.rebuilding",
         "Becoming.Optimum.rise",
         "Becoming.Optimum.rise_stays",
-        "Becoming.Optimum.sub_le_sub_right_of_le",
         "Becoming.Optimum.weightedOver",
         "Becoming.Web.Next.frontier_broken",
         "Becoming.Web.Next.frontier_ends_drawn_first",
@@ -416,7 +430,7 @@
         "Becoming.Web.Next.frontier_leaves",
         "Becoming.Web.Next.frontier_rebuilds"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "aac3d0a8a82efb4fe0222524c1fd26d4761d27bb250f122531a4a0a4e5012dbf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
@@ -498,15 +512,29 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.LevelsAndCourses",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Horizon.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Horizon",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/StandingLaws.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.StandingLaws",
       "success_pointer": "/status",
       "success_value": "passed"
     },

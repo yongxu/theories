@@ -11,6 +11,54 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 7 of 10
 
+<a id="module-6935f67cc48c"></a>
+
+<details>
+<summary>PerfectInTurn.lean — 29 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean`
+
+Imports: `Becoming.Optimum`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.Optimum.InTurn.bestUpTo_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L59) | 59 |
+| [Becoming.Optimum.InTurn.pass_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L69) | 69 |
+| [Becoming.Optimum.InTurn.drawn_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L81) | 81 |
+| [Becoming.Optimum.InTurn.later_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L106) | 106 |
+| [Becoming.Optimum.InTurn.pass_leave_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L120) | 120 |
+| [Becoming.Optimum.InTurn.drawn_leave_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L125) | 125 |
+| [Becoming.Optimum.InTurn.later_changed_differs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L139) | 139 |
+| [Becoming.Optimum.InTurn.later_congr_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L171) | 171 |
+| [Becoming.Optimum.InTurn.later_congr_needs_drawer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L189) | 189 |
+| [Becoming.Optimum.InTurn.revise_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L199) | 199 |
+| [Becoming.Optimum.InTurn.forgets_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L215) | 215 |
+| [Becoming.Optimum.InTurn.forgets_from_end](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L236) | 236 |
+| [Becoming.Optimum.InTurn.revised_forgets_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L256) | 256 |
+| [Becoming.Optimum.InTurn.revised_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L277) | 277 |
+| [Becoming.Optimum.InTurn.revised_settles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L284) | 284 |
+| [Becoming.Optimum.InTurn.revised_one_profile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L293) | 293 |
+| [Becoming.Optimum.InTurn.revised_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L299) | 299 |
+| [Becoming.Optimum.InTurn.revised_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L310) | 310 |
+| [Becoming.Optimum.InTurn.perfect_exists_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L326) | 326 |
+| [Becoming.Optimum.InTurn.bestUpTo_first](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L333) | 333 |
+| [Becoming.Optimum.InTurn.revise_at_perfect_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L342) | 342 |
+| [Becoming.Optimum.InTurn.revised_stays_at_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L356) | 356 |
+| [Becoming.Optimum.InTurn.revised_reaches_perfect_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L369) | 369 |
+| [Becoming.Optimum.InTurn.pass_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L376) | 376 |
+| [Becoming.Optimum.InTurn.pass_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L387) | 387 |
+| [Becoming.Optimum.InTurn.perfect_resists_rule_change](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L399) | 399 |
+| [Becoming.Optimum.InTurn.later_resists_rule_change](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L424) | 424 |
+| [Becoming.Optimum.InTurn.perfect_iff_no_rule_change](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L443) | 443 |
+
+Definitions and types:
+
+- `def` [Becoming.Optimum.InTurn.changedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerfectInTurn.lean#L133) (L133)
+
+</details>
+
 <a id="module-85bbc8b56508"></a>
 
 <details>

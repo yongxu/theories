@@ -220,7 +220,7 @@
   ],
   "counterexamples": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
       "detail": {
         "en": "restrainedCourse: one taker draws a unit a step and the other nothing, the source kept at its start; no step of it is a mutual best response (Optimum.Renewing.restrained_course_not_best), and after a long course it holds more in the store (Optimum.Renewing.restraint_holds_more).",
         "zh": "restrainedCourse：一个取者每步取一个单位，另一个不取，源留在起始处；它没有一步是相互最优回应（Optimum.Renewing.restrained_course_not_best），长过程后库中所存更多（Optimum.Renewing.restraint_holds_more）。"
@@ -247,7 +247,7 @@
     "en": "Open-access depletion (Gordon 1954) and its dynamics with critical depensation (Clark, Mathematical Bioeconomics, 1976): lost exactly where the draw exceeds the renewal, for good, whatever the renewal below the need. Pumping above an inflow independent of the store, as groundwater recharge (Theis 1940), is the ungated case: the store empties and the take goes on at the inflow. The maximum sustainable yield (Schaefer 1954) is the largest draw kept; the sole owner ranking the course (Scott 1955) is not stated; the dynamic commons (Levhari and Mirman 1980) is read step by step. On the spine, T1's joint excess (Flow.joint_excess_ends) follows for optimizers. Reading: raising the capacity of optimizers blind to a renewing dependence is safe exactly up to the renewal, the threshold set by their joint capacity; whether their own returns fall when it is lost turns on whether the renewal depends on what is drained, so those returns are no signal of the loss.",
     "zh": "开放进入的耗竭（Gordon 1954）及其在临界负补偿下的动态（Clark，《数理生物经济学》，1976）：恰在汲取超出更新时永久丧失，无论需要之下的更新如何。超出与存量无关的补给的抽取，如地下水补给（Theis 1940），是无闸门的情形：存量被抽空，所取按补给继续。最大可持续产量（Schaefer 1954）是保住的最大汲取；对过程排序的唯一所有者（Scott 1955）未陈述；动态公地（Levhari 与 Mirman 1980）逐步读出。在脊柱上，T1 的联合超出（Flow.joint_excess_ends）对优化者得出。读法：提高不见某个更新依存的优化者的容量，恰在更新之内是安全的，阈值由合计容量定；丧失时其自身所得是否下降取决于更新是否依赖被抽干者，故其所得不是丧失的信号。"
   },
-  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
   "aliases": [
     "re-optimizing above a renewal ends it",
     "a course of re-optimizing steps",
@@ -279,7 +279,7 @@
           "en": "The part's lists apart without repetition, its family holding a condition, at every step.",
           "zh": "部分的列表在每步分开且无重复，其族含一个条件。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean"
       }
     },
     {
@@ -302,7 +302,7 @@
           "en": "A balanced course, a mutual best response at every step.",
           "zh": "平衡的过程，每步相互最优回应。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean"
       }
     },
     {
@@ -325,7 +325,7 @@
           "en": "The store order rising with the store.",
           "zh": "库序随库升高。"
         },
-        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean"
+        "evidence": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean"
       }
     }
   ],
@@ -368,23 +368,54 @@
   ],
   "references": [
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Optimum.Drain.storeOrder",
+        "Becoming.Optimum.Drain.storeOrder_rising",
+        "Becoming.Optimum.Rising"
+      ],
+      "sha256": "5c0ee0003d0d7d26851ababb2326cb492a3741f61ceb67da2f0418967dc43fab"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
       "role": "proof",
       "declarations": [
         "Becoming.Flow.ActsWithin",
         "Becoming.Flow.Outcome",
         "Becoming.Flow.capacity",
         "Becoming.Flow.restGiven",
-        "Becoming.Flow.restGiven_unsupported",
         "Becoming.Flow.restTaken",
         "Becoming.Optimum.Drain.formations_distinct",
-        "Becoming.Optimum.Drain.storeOrder",
-        "Becoming.Optimum.Drain.storeOrder_rising",
         "Becoming.Optimum.Drain.store_source_distinct",
         "Becoming.Optimum.Drain.takerCap",
         "Becoming.Optimum.Drain.takerPart",
+        "Becoming.Optimum.optimum_beyond"
+      ],
+      "sha256": "5d2ec3ef8c8e086a2d3dc591198c6674d85816dcc573a749faf38f3f5eff300f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
+      "role": "proof",
+      "declarations": [
         "Becoming.Optimum.MutualBest",
         "Becoming.Optimum.MutualBest.full",
+        "Becoming.Optimum.TwoTakers.Member",
+        "Becoming.Optimum.TwoTakers.capOf",
+        "Becoming.Optimum.TwoTakers.lists",
+        "Becoming.Optimum.TwoTakers.members_distinct",
+        "Becoming.Optimum.TwoTakers.takers",
+        "Becoming.Optimum.alone",
+        "Becoming.Optimum.alone_self",
+        "Becoming.Optimum.mutual_beyond"
+      ],
+      "sha256": "1a3ac2f319974c87deedbfa65bf48e839d8d0a140247f3f649b10805fc26e2bd"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.Flow.restGiven_unsupported",
         "Becoming.Optimum.Renewing.alone_kept",
         "Becoming.Optimum.Renewing.avail",
         "Becoming.Optimum.Renewing.course",
@@ -443,14 +474,6 @@
         "Becoming.Optimum.Renewing.takeOne_split",
         "Becoming.Optimum.Renewing.unsupported_source",
         "Becoming.Optimum.Reoptimizes",
-        "Becoming.Optimum.Rising",
-        "Becoming.Optimum.TwoTakers.Member",
-        "Becoming.Optimum.TwoTakers.capOf",
-        "Becoming.Optimum.TwoTakers.lists",
-        "Becoming.Optimum.TwoTakers.members_distinct",
-        "Becoming.Optimum.TwoTakers.takers",
-        "Becoming.Optimum.alone",
-        "Becoming.Optimum.alone_self",
         "Becoming.Optimum.course_beyond",
         "Becoming.Optimum.drawnAt",
         "Becoming.Optimum.drawn_at_least",
@@ -471,10 +494,8 @@
         "Becoming.Optimum.level_le_start",
         "Becoming.Optimum.level_stays_below",
         "Becoming.Optimum.mul_le_sum",
-        "Becoming.Optimum.mutual_beyond",
         "Becoming.Optimum.mutual_course_beyond",
         "Becoming.Optimum.never_rises",
-        "Becoming.Optimum.optimum_beyond",
         "Becoming.Optimum.renews_of",
         "Becoming.Optimum.reread_deadline_iff",
         "Becoming.Optimum.reread_kept_iff",
@@ -492,7 +513,7 @@
         "Becoming.Web.lost_over",
         "Becoming.Web.mutual_course_lost"
       ],
-      "sha256": "463d6559174d823a3e0a1e66775f8306ef5c50efa12db23d72c2c229f82a0578"
+      "sha256": "3c94fc1473077d13d0f3185147abb74b90485cd7085d9734059210adc7c8810b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean",
@@ -607,15 +628,36 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c8c2a88aa6b65a457886e0a11b416b6d3bd12af95fa05c63a2694ee4e6efe88b",
+      "sha256": "bb597e81eed298e5c7ddc6577c882b7916cbeef37ac132971f80e3cbb07a747e",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
-      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Base.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
-      "sha256_pointer": "/source_sha256/Becoming.Optimum",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Base",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/Exchange.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.Exchange",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/MultiTaker.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.MultiTaker",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum/LevelsAndCourses.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.Optimum.LevelsAndCourses",
       "success_pointer": "/status",
       "success_value": "passed"
     },
