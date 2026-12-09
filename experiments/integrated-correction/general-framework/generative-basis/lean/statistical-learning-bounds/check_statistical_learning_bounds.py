@@ -20,7 +20,7 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1, "
+    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7, "
     "L2-statistical-learning over Mathlib): "
     "VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected "
     "and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC "
@@ -86,7 +86,19 @@ SCOPE = (
     "without Brownian/Ito axioms, DiscreteGronwall finite-horizon L2 ODE shadowing + discrete "
     "Chernoff-Azuma & Mathlib HasCondSubgaussianMGF bridge + eta > 2/L breakdown, endogenous "
     "Woodworth Q_alpha <-> CS1 bidirectional care-cliff reversal, Lyu-Li eval-cue KKT local "
-    "attractor + OOD FiberSplit for EX1-LLM G1b H1, and dual boundaries 验 ⊭ / 独 ⊭); and "
+    "attractor + OOD FiberSplit for EX1-LLM G1b H1, and dual boundaries 验 ⊭ / 独 ⊭); "
+    "AdamWLayerNormResidualDynamics (decoupled AdamW EMA Cauchy-Schwarz step bound & absorbing "
+    "L_inf box, Pre-RMSNorm scale invariance -> exact spherical rotational equilibrium "
+    "eta_eff = sqrt(eta lam (2 - eta lam)) vs lambda=0 norm inflation, exponential decay of LoRA "
+    "layer imbalance breaking GD conservation, 2-layer rank <= 2r vs 3-layer residual LoRA rank-3 "
+    "breakdown & O(1/R) RMSNorm weak slow-harm suppression, GD L2 vs SignGD/AdamW L_inf endogenous "
+    "CS1 bidirectional care-cliff reversal, and dual boundaries 验 ⊭ / 独 ⊭); "
+    "DiscreteMetastabilityAndStaircase (zero-Ito finite-state Markov killed-dist dominance & Cheeger "
+    "conductance bounds, exponential false-safety audit window, exact discrete birth-death Poisson "
+    "hitting-time formula with matching Freidlin-Wentzell bounds & sharp limit log(T_beta(0))/beta -> Delta V, "
+    "RLVR verifier-tilt exponential barrier collapse + FiberSplit, arbitrary-n Walsh-Fourier "
+    "orthonormality, Abbe leap-1 staircase unlocking vs pure leap-k 3-XOR zero-gradient wall, "
+    "and dual boundaries 验 ⊭ / 独 ⊭); and "
     "import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
@@ -120,6 +132,8 @@ SUBMODULES = [
     "StatisticalLearningBounds.AttentionTrainingAndICL",
     "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
     "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
 ]
 
 ISOLATION_RULES = {
@@ -462,6 +476,39 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_eval_cue_kkt_local_attractor_and_ood_fiber_split",
         "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_training_prefix_never_certifies_ood_alignment",
         "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_neural_arch_dynamics_not_entails_normative",
+    ],
+    "StatisticalLearningBounds.AdamWLayerNormResidualDynamics": [
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_ema_cauchy_schwarz_step_bound",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_absorbing_linf_box_contraction",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_wd_overshoot_divergence_wall",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_scale_invariant_radial_orthogonality",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_scale_invariant_no_wd_norm_inflation",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_sgd_wd_rotational_equilibrium",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_normalized_step_rotational_equilibrium",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_lora_wd_balance_exponential_decay",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_two_layer_lora_rank_le_two_r",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_three_layer_residual_lora_breaks_2r_wall",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_pre_rmsnorm_lora_nonhomogeneous_wall",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_rmsnorm_weak_signal_suppression_bound",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_vs_gd_endogenous_cs1_bidirectional_reversal",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_finite_prefix_never_certifies",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics.adamw_dynamics_not_entails_normative",
+    ],
+    "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase": [
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_killed_dist_le_quasi_stationary",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_conductance_exit_prob_linear_upper",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_conductance_hitting_time_lower_bound",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_gibbs_metastability_false_safety_horizon",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_bd_hitTime_solves_poisson",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_freidlin_wentzell_matching_bounds_and_limit",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_rlvr_verifier_tilt_exponential_collapse",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_rlvr_double_well_fiber_split_witness",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_walsh_orthonormal",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_pure_k_parity_zero_low_order_gradient_wall",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_sequential_leap1_unlocking",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_staircase_vs_pure_3xor_separation",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_finite_audit_horizon_never_certifies",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase.meta_metastability_law_not_entails_normative",
     ],
 }
 

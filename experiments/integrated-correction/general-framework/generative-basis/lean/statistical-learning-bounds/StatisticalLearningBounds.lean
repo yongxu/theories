@@ -23,11 +23,13 @@ import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting
 import StatisticalLearningBounds.AttentionTrainingAndICL
 import StatisticalLearningBounds.LoRATangentAndNonlinearAblation
 import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1
+import StatisticalLearningBounds.AdamWLayerNormResidualDynamics
+import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
 
-Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 import-only root barrel uniting:
+Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 + Row SLB7 import-only root barrel uniting:
 - `StatisticalLearningBounds.VCRademacher` (Sauer–Shelah, signed Rademacher / Massart bound,
   VC expected & high-probability uniform convergence, Wall A + `Becoming.FreeMass.shattering_wall`).
 - `StatisticalLearningBounds.PACBayes` (Catoni high-probability PAC-Bayes bound via
@@ -120,4 +122,20 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Ro
   & Mathlib `HasCondSubgaussianMGF` bridge, `η > 2/L` shadowing breakdown, endogenous Woodworth
   `Q_α` ↔ `CS1` bidirectional care-cliff reversal, Lyu–Li eval-cue KKT local attractor + `FiberSplit`
   for `EX1-LLM G1b H1`, and dual boundaries `验 ⊭` / `独 ⊭`).
+- `StatisticalLearningBounds.AdamWLayerNormResidualDynamics` (decoupled AdamW EMA Cauchy–Schwarz
+  step bound & absorbing `L_∞` box contraction vs. `η λ > 2` overshoot wall, Pre-RMSNorm scale
+  invariance -> exact Kosson–Messmer–Jaggi spherical rotational equilibrium `η_eff = √(η λ (2 - η λ))`
+  for BOTH scale-invariant SGD-WD and normalized-step AdamW vs. `λ = 0` norm inflation, exponential
+  decay of LoRA layer imbalance `Bᵀ B - A Aᵀ` breaking GD conservation, 2-layer rank `≤ 2r` vs.
+  3-layer residual LoRA rank-3 breakdown & `O(1/R)` RMSNorm weak slow-harm suppression,
+  optimizer-driven GD `L₂` vs. SignGD/AdamW `L_∞` endogenous `CS1` bidirectional care-cliff reversal,
+  and dual boundaries `验 ⊭` / `独 ⊭`).
+- `StatisticalLearningBounds.DiscreteMetastabilityAndStaircase` (zero-Itô finite-state Markov
+  killed-distribution dominance & Cheeger conductance bounds `P(τ ≤ T) ≤ T Φ(A)` and
+  `E[τ] > 1 / (2 Φ(A))`, exponential false-safety audit window, exact discrete birth–death Poisson
+  hitting-time formula with matching Freidlin–Wentzell bounds `2 exp(β ΔV) ≤ T_β(0) ≤ 2 N² exp(β ΔV)`
+  and sharp large-deviation limit `log(T_β(0)) / β → ΔV`, RLVR verifier-tilt exponential barrier
+  collapse + verifier `FiberSplit`, arbitrary-`n` Boolean Walsh–Fourier orthonormality, pure `k`-parity
+  low-order zero-gradient wall vs. Abbe leap-1 staircase sequential unlocking resolving `EMP1-E2b`,
+  and dual boundaries `验 ⊭` / `独 ⊭`).
 -/

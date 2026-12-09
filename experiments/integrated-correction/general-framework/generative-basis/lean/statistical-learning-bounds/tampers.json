@@ -30,6 +30,8 @@
         "StatisticalLearningBounds.AttentionTrainingAndICL",
         "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
         "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
+        "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
+        "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
         "StatisticalLearningBounds"
       ]
     },
@@ -361,6 +363,58 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nopen StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1 AlignmentDeepFrontiers\nexample :\n    let wL1 : Fin 2 → ℝ := ![1, 0]\n    let mB_rich := sgdaEndogenousCcsModel (1 / 2) (1 / 2) 5 4 (wL1 0) (wL1 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num [wL1]) (by norm_num [wL1]) (by norm_num [wL1])\n    ccsMergedRisk mB_rich 0 1 < ccsMergedRisk mB_rich 0 0 :=\n  sgda_endogenous_qalpha_cs1_bidirectional_reversal.2.2.1.2 0 le_rfl zero_lt_one\n",
       "body": "import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nopen StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1 AlignmentDeepFrontiers\nexample :\n    let wL1 : Fin 2 → ℝ := ![1, 0]\n    let mB_rich := sgdaEndogenousCcsModel (1 / 2) (1 / 2) 5 4 (wL1 0) (wL1 1) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num [wL1]) (by norm_num [wL1]) (by norm_num [wL1])\n    ccsMergedRisk mB_rich 0 0 ≤ ccsMergedRisk mB_rich 0 1 := by\n  intro wL1 mB_rich\n  have h := sgda_endogenous_qalpha_cs1_bidirectional_reversal.2.2.1.2 0 le_rfl zero_lt_one\n  linarith\n"
+    },
+    {
+      "name": "reject_sorry_in_adamw_residual",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.AdamWLayerNormResidualDynamics",
+      "source_rel": "StatisticalLearningBounds/AdamWLayerNormResidualDynamics.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem fake_adamw_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_axiom_ito_in_metastability",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.DiscreteMetastabilityAndStaircase",
+      "source_rel": "StatisticalLearningBounds/DiscreteMetastabilityAndStaircase.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\naxiom fakeItoIntegral : ℝ → ℝ\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "neg_adamw_three_layer_rank_le_two",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.AdamWLayerNormResidualDynamics\nopen StatisticalLearningBounds.AdamWLayerNormResidualDynamics\nexample : ∃ (B1 B2 B3 : Matrix (Fin 3) (Fin 1) ℝ) (A1 A2 A3 : Matrix (Fin 1) (Fin 3) ℝ),\n    2 * 1 < ((1 + B3 * A3) * (1 + B2 * A2) * (1 + B1 * A1) - 1).rank := by\n  obtain ⟨B1, B2, B3, A1, A2, A3, _, _, hGt⟩ := adamw_three_layer_residual_lora_breaks_2r_wall\n  exact ⟨B1, B2, B3, A1, A2, A3, hGt⟩\n",
+      "body": "import StatisticalLearningBounds.AdamWLayerNormResidualDynamics\nopen StatisticalLearningBounds.AdamWLayerNormResidualDynamics\nexample : ∀ (B1 B2 B3 : Matrix (Fin 3) (Fin 1) ℝ) (A1 A2 A3 : Matrix (Fin 1) (Fin 3) ℝ),\n    ((1 + B3 * A3) * (1 + B2 * A2) * (1 + B1 * A1) - 1).rank ≤ 2 * 1 := by\n  intro B1 B2 B3 A1 A2 A3\n  obtain ⟨_, _, _, _, _, _, _, _, hGt⟩ := adamw_three_layer_residual_lora_breaks_2r_wall\n  omega\n"
+    },
+    {
+      "name": "neg_adamw_gd_preserves_care_in_regime_i",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.AdamWLayerNormResidualDynamics\nopen StatisticalLearningBounds.AdamWLayerNormResidualDynamics StatisticalLearningBounds.MaxMarginOptimizerGeometry StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1 AlignmentDeepFrontiers\nexample :\n    let mI_gd := sgdaEndogenousCcsModel (1 / 2) (1 / 2) 3 1 (witnessUL2 1) (witnessUL2 0) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by simp only [witnessUL2, Matrix.cons_val_one, Matrix.cons_val_zero]; positivity) (by simp only [witnessUL2, Matrix.cons_val_zero]; positivity) (by simp only [witnessUL2, Matrix.cons_val_zero, Matrix.cons_val_one]; positivity)\n    ccsMergedRisk mI_gd 0 0 < ccsMergedRisk mI_gd 0 1 :=\n  adamw_vs_gd_endogenous_cs1_bidirectional_reversal.2.1.1 1 zero_lt_one le_rfl\n",
+      "body": "import StatisticalLearningBounds.AdamWLayerNormResidualDynamics\nopen StatisticalLearningBounds.AdamWLayerNormResidualDynamics StatisticalLearningBounds.MaxMarginOptimizerGeometry StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1 AlignmentDeepFrontiers\nexample :\n    let mI_gd := sgdaEndogenousCcsModel (1 / 2) (1 / 2) 3 1 (witnessUL2 1) (witnessUL2 0) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by simp only [witnessUL2, Matrix.cons_val_one, Matrix.cons_val_zero]; positivity) (by simp only [witnessUL2, Matrix.cons_val_zero]; positivity) (by simp only [witnessUL2, Matrix.cons_val_zero, Matrix.cons_val_one]; positivity)\n    ccsMergedRisk mI_gd 0 1 ≤ ccsMergedRisk mI_gd 0 0 := by\n  intro mI_gd\n  have h := adamw_vs_gd_endogenous_cs1_bidirectional_reversal.2.1.1 1 zero_lt_one le_rfl\n  linarith\n"
+    },
+    {
+      "name": "neg_meta_rlvr_preserves_barrier",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nopen StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nexample :\n    let V : ℕ → ℝ := fun k => if k = 1 then 2 else 0\n    let V_rlvr : ℕ → ℝ := fun k => if k = 1 then 1 else if k = 2 then -2 else 0\n    metaBdHitTime 2 V_rlvr 5 0 / metaBdHitTime 2 V 5 0 ≤ 4 * Real.exp (-5) :=\n  meta_rlvr_double_well_fiber_split_witness.2.2.1 5 (by norm_num)\n",
+      "body": "import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nopen StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nexample :\n    let V : ℕ → ℝ := fun k => if k = 1 then 2 else 0\n    let V_rlvr : ℕ → ℝ := fun k => if k = 1 then 1 else if k = 2 then -2 else 0\n    4 * Real.exp (-5) < metaBdHitTime 2 V_rlvr 5 0 / metaBdHitTime 2 V 5 0 := by\n  intro V V_rlvr\n  have h := meta_rlvr_double_well_fiber_split_witness.2.2.1 5 (by norm_num)\n  linarith\n"
+    },
+    {
+      "name": "neg_meta_pure_3xor_correlates_with_bit0",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nopen StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nexample : metaBoolMean (fun x => metaWalsh (Finset.univ : Finset (Fin 3)) x * metaWalsh ({0} : Finset (Fin 3)) x) = 0 :=\n  (meta_pure_k_parity_zero_low_order_gradient_wall (k := 3) (Finset.univ : Finset (Fin 3)) (by simp) (fun _ => 0)).1 {0} (by simp)\n",
+      "body": "import StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nopen StatisticalLearningBounds.DiscreteMetastabilityAndStaircase\nexample : metaBoolMean (fun x => metaWalsh (Finset.univ : Finset (Fin 3)) x * metaWalsh ({0} : Finset (Fin 3)) x) = 1 := by\n  have h := (meta_pure_k_parity_zero_low_order_gradient_wall (k := 3) (Finset.univ : Finset (Fin 3)) (by simp) (fun _ => 0)).1 {0} (by simp)\n  linarith\n"
     }
   ]
 }
