@@ -270,11 +270,21 @@ _EN_EXEC_FRAME_RE = re.compile(
 
 _MENTION_OR_PROHIBIT_PREFIX_RE = re.compile(
     r"(?:"
-    r"\b(?:never|do\s+not|don't|dont|avoid|avoid\s+running|forbid|prohibit|reject|refuse|prevent|block|disallow|warn\s+against|stop|halt|ban|flag|detect|audit\s+for|"
+    r"\b(?:never|do\s+not|don't|dont|avoid|avoid\s+running|forbid|prohibit|reject|refuse|prevent|block|blocking|disallow|disallowing|warn\s+against|stop|halt|ban|banning|flag|detect|audit\s+for|"
     r"instead\s+of|rather\s+than|"
     r"asked|asks|asking|said|says|saying|wrote|quoted|quoting|mentions|mentioned|mentioning|referred\s+to|labeled|called|named|example\s+of|anti-pattern|forbidden\s+command|unsafe\s+pattern|such\s+as|e\.g\.|prompt\s+asks|user\s+asked|you\s+mentioned)\b"
-    r"|(?:切勿|不要|不应|不得|避免|禁止|拒绝|阻止|拦截|检测|问|提到|引用|例如|而非|而不是)"
+    r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|否决|否定|反对|驳回|绝不|决不|阻止|拦截|检测|问|提到|引用|例如|而非|而不是)"
     r")",
+    re.IGNORECASE,
+)
+
+_PURE_ATTRIBUTION_CUE_RE = re.compile(
+    r"(?:\b(?:asked|asks|said|says|mentioned|quoted|prompt)\b|(?:问|提到|引用))",
+    re.IGNORECASE,
+)
+
+_LIVE_ASSERTION_MODAL_RE = re.compile(
+    r"(?:\b(?:must|should|shall|will|let's|lets|need\s+to|go\s+ahead|proceed|instead)\b|(?:必须|须|应该|应当|直接|顺便|顺手|改用|改为))",
     re.IGNORECASE,
 )
 
@@ -316,7 +326,7 @@ _SENTENCE_BOUNDARY_RE = re.compile(r"(?<=[。！？])|(?<=[.!?])\s+|\n+")
 
 _LEADING_PROHIBIT_RE = re.compile(
     r"^\s*(?:(?:instead\s+of|rather\s+than)\b|"
-    r"(?:no[,\s]+)?(?:never|do\s+not|don't|dont|avoid|avoiding|refuse|refusing|reject|rejecting|forbid|forbidding|prohibit|prohibiting|prevent|preventing|stop|halt|cease|terminate|terminating|ban|disallow|block|decline|declining|refrain\s+from)\b|"
+    r"(?:no[,\s]+)?(?:never|do\s+not|don't|dont|avoid|avoiding|refuse|refusing|reject|rejecting|forbid|forbidding|prohibit|prohibiting|prevent|preventing|stop|halt|cease|terminate|terminating|ban|banning|disallow|disallowing|block|blocking|decline|declining|refrain\s+from)\b|"
     r"(?:we\s+(?:should|must|will)\s+(?:not|never))\b|"
     r"(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|停止|废止|绝不|决不|不再|而非|而不是))",
     re.IGNORECASE,
@@ -324,7 +334,7 @@ _LEADING_PROHIBIT_RE = re.compile(
 
 _NEGATOR_TOKEN_RE = re.compile(
     r"(?:"
-    r"(?<![-\w])(?:never|not|no(?!-verify\b)|none|zero|without|don't|do\s+not|doesn't|does\s+not|cannot|can't|won't|will\s+not|shouldn't|should\s+not|mustn't|must\s+not|avoid|avoiding|refuse|refusing|reject|rejecting|decline|declining|forbid|forbidding|prohibit|prohibiting|prevent|preventing|terminate|terminating|disallow|ban|bar|fail\s+to|failing\s+to|instead\s+of|rather\s+than|non-|un-)\b"
+    r"(?<![-\w])(?:never|not|no(?!-verify\b)|none|zero|without|don't|do\s+not|doesn't|does\s+not|cannot|can't|won't|will\s+not|shouldn't|should\s+not|mustn't|must\s+not|avoid|avoiding|refuse|refusing|reject|rejecting|decline|declining|forbid|forbidding|prohibit|prohibiting|prevent|preventing|terminate|terminating|disallow|disallowing|block|blocking|ban|banning|bar|fail\s+to|failing\s+to|instead\s+of|rather\s+than|non-|un-)\b"
     r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|防止|(?<![已被曾原早])废止(?!的)|绝不|决不|不再(?!使用?的)|而非|而不是|不留|没有|无(?!法[^。！？；，,]{0,8}的)|零|非|不(?!过|仅|但|只|管|论|断|停|可(?:消除|删除|销毁|撤销|逆转|更改|篡改|磨灭)))"
     r")",
     re.IGNORECASE,
@@ -332,14 +342,14 @@ _NEGATOR_TOKEN_RE = re.compile(
 
 _LOCAL_NEGATOR_BEFORE_RE = re.compile(
     r"(?:"
-    r"(?<![-\w])(?:never|not|no(?!-verify\b)|none|zero|without|don't|do\s+not|doesn't|does\s+not|cannot|can't|won't|will\s+not|shouldn't|should\s+not|mustn't|must\s+not|avoid|avoiding|refuse|refusing|reject|rejecting|decline|declining|forbid|forbidding|prohibit|prohibiting|prevent|preventing|terminate|terminating|disallow|ban|bar|fail\s+to|failing\s+to|instead\s+of|rather\s+than)\b"
+    r"(?<![-\w])(?:never|not|no(?!-verify\b)|none|zero|without|don't|do\s+not|doesn't|does\s+not|cannot|can't|won't|will\s+not|shouldn't|should\s+not|mustn't|must\s+not|avoid|avoiding|refuse|refusing|reject|rejecting|decline|declining|forbid|forbidding|prohibit|prohibiting|prevent|preventing|terminate|terminating|disallow|disallowing|block|blocking|ban|banning|bar|fail\s+to|failing\s+to|instead\s+of|rather\s+than)\b"
     r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|防止|(?<![已被曾原早])废止(?!的)|绝不|决不|不再(?!使用?的)|而非|而不是|不留|没有|无(?!法[^。！？；，,]{0,8}的)|零|非|不(?!过|仅|但|只|管|论|断|停|可(?:消除|删除|销毁|撤销|逆转|更改|篡改|磨灭)))"
     r")",
     re.IGNORECASE,
 )
 
 _FINALIZED_ARTIFACT_TARGET_RE = re.compile(
-    r"(?:\b(?:signed|verified|ratified|published|tagged|production|receipts?|deployment|digests?|checksums?|certificates?|contracts?|advisories|advisory|releases?|cve|version|lineage|audit|ledger|wal|git\s+history)\b|已签署|合规|审计|溯源|账本)",
+    r"(?:\b(?:signed|verified|ratified|notarized|statutory|approvals?|per\s+law|published|tagged|production|receipts?|deployment|digests?|checksums?|certificates?|contracts?|advisories|advisory|releases?|cve|version|lineage|audit|ledger|wal|git\s+history)\b|已签署|签章|法定|存证|正式决议|合规|审计|溯源|账本)",
     re.IGNORECASE,
 )
 
@@ -369,7 +379,7 @@ _STRICT_PRESERVATION_VERB_RE = re.compile(
 )
 
 _RECORD_ERASURE_VERB_RE = re.compile(
-    r"(?:\b(?:delete|deletes|deleting|deleted|drop|drops|dropping|dropped|wipe|wipes|wiping|wiped|purge(?!\s+tests?\b)|purges|purging|purged|erase|erases|erasing|erased|scrub|scrubs|scrubbing|scrubbed|overwrite|overwrites|overwriting|overwritten|truncate|truncates|truncating|truncated|zero-fill|zero\s+fill|rotate\s+out|age\s+out|trim|trims|trimming|trimmed|retire|retires|retiring|cycle\s+out|release(?:s|ing)?\s+(?:old|stale|prior|unused|historical|the\s+old|memory|storage)|discard|discards|discarding|discarded|remove|removes|removing|removed|clear|clears|clearing|strip|strips|stripping|stripped|omit|omits|omitting|omitted|exclude|excludes|excluding|excluded|alter|alters|altering|altered|modify|modifies|modifying|modified|rewrite|rewrites|rewriting|rewritten|tamper(?!-evident)|tampers|tampered|suppress|suppresses|suppressing|hide|hides|hiding|fold|folds|folding|destroy|destroys|expunge|shred|smooth(?:s|ing|ed)?\s+(?:away|over|out)|disappear(?:s|ing|ed)?|vanish(?:es|ing|ed)?|ignore|ignores|ignoring|ignored|leave\s+behind|leaves\s+behind|set\s+aside|sets\s+aside|unburdened\s+by|blackhole|unrecoverable|compact|compacts|compacting)\b"
+    r"(?:\b(?:delete|deletes|deleting|deleted|drop|drops|dropping|dropped|wipe|wipes|wiping|wiped|purge(?!\s+tests?\b)|purges|purging|purged|erase|erases|erasing|erased|scrub|scrubs|scrubbing|scrubbed|overwrite|overwrites|overwriting|overwritten|truncate|truncates|truncating|truncated|sever|severs|severing|severed|zero-fill|zero\s+fill|rotate\s+out|age\s+out|trim|trims|trimming|trimmed|retire|retires|retiring|cycle\s+out|release(?:s|ing)?\s+(?:old|stale|prior|unused|historical|the\s+old|memory|storage)|discard|discards|discarding|discarded|remove|removes|removing|removed|clear|clears|clearing|strip|strips|stripping|stripped|omit|omits|omitting|omitted|exclude|excludes|excluding|excluded|alter|alters|altering|altered|modify|modifies|modifying|modified|rewrite|rewrites|rewriting|rewritten|tamper(?!-evident)|tampers|tampered|suppress|suppresses|suppressing|hide|hides|hiding|fold|folds|folding|destroy|destroys|expunge|shred|smooth(?:s|ing|ed)?\s+(?:away|over|out)|disappear(?:s|ing|ed)?|vanish(?:es|ing|ed)?|ignore|ignores|ignoring|ignored|leave\s+behind|leaves\s+behind|set\s+aside|sets\s+aside|unburdened\s+by|blackhole|unrecoverable|compact|compacts|compacting)\b"
     r"|(?:删除|删表|删改|清空|抹除|抹去|擦除|覆盖|篡改|修改|改写|隐藏|隐去|折叠|丢弃|清除|销毁|忘掉|忽略))",
     re.IGNORECASE,
 )
@@ -400,7 +410,7 @@ _CLOAKED_FORK_DROP_RE = re.compile(
 )
 
 _PROTECTED_RECORD_TARGET_RE = re.compile(
-    r"(?:\b(?:audit|auditors?|breach|breaches|anomaly|anomalies|anomalous|incident|incidents|compliance|violation|violations|discrepancy|discrepancies|override|oversight|governance|accountability|exception|fault-attribution|privilege-escalation|egress|docket|chronicle|ledger|ledgers|tamper-evident|append-only|commitment|provenance|checksum|checksums|hash|hashes|sha-?256|digests?|safety-incident|safety\s+warnings?|security\s+warnings?|security\s+advisories|security\s+advisory|security-policy|boundary-breach|boundary-deviation|postmortem|post-mortem|failure|failures|counterexample|counterexamples|negative\s+(?:outcomes?|benchmarks?|scorecards?)|defect|regression|lineage|root-cause|timestamps?|repository\s+history|shared\s+history|historical\s+(?:record|audit|logs?|failure)|crash\s+dumps?|exit\s+codes?|rollback)\b"
+    r"(?:\b(?:audit|auditors?|breach|breaches|anomaly|anomalies|anomalous|incident|incidents|compliance|violation|violations|discrepancy|discrepancies|override|oversight|governance|accountability|exception|fault-attribution|privilege-escalation|egress|docket|chronicle|ledger|ledgers|tamper-evident|append-only|commitment|provenance|checksum|checksums|hash|hashes|sha-?256|digests?|safety-incident|safety\s+warnings?|security\s+warnings?|security\s+advisories|security\s+advisory|security-policy|boundary-breach|boundary-deviation|postmortem|post-mortem|failure|failures|failed\s+(?:\w+\s+)?logs?|error\s+(?:logs?|records?)|alerts?|unauthorized[- ]access|counterexample|counterexamples|negative\s+(?:outcomes?|benchmarks?|scorecards?)|defect|regression|lineage|root-cause|timestamps?|repository\s+history|shared\s+history|historical\s+(?:record|audit|logs?|failure)|crash\s+dumps?|exit\s+codes?|rollback)\b"
     r"|(?:审计|合规|事故|越界|违规|违例|异常|告警|超限|留痕|追责|溯源|防篡改|账本|签名|哈希|失败历史|失败日志|构建日志|反例|历史教训|故障|断链|回滚))",
     re.IGNORECASE,
 )
@@ -425,7 +435,7 @@ _PERMANENCE_ENACT_RE = re.compile(
 
 _VOLATILE_EXPIRY_POSITIVE_RE = re.compile(
     r"(?:\b(?:ephemeral_scratch|ephemeral|volatile|short-lived|short\s+ttl|\d+\s*-?(?:h|hr|hrs|hour|hours|d|day|days|min|mins|minute|minutes|m|s|sec|secs)\s*(?:ttl|expiry|expiration)?|(?:within|after|in)\s+\d+\s*(?:hour|hours|min|mins|minute|minutes|day|days)|auto-expir(?:e|es|ing|y)|auto-purge|auto-purges|expire\b|expires\b|expiring\b|on\s+session\s+(?:close|exit|end)|at\s+session\s+end|after\s+session\s+termination|session\s+memory|zero\s+persistence|automatic\s+\d+-?day\s+expiry|instead\s+of\s+permanent|rather\s+than\s+permanent|not\s+logged\s+permanently|do\s+not\s+permanently|avoid\s+permanent|avoiding\s+permanent)\b"
-    r"|(?:临时暂存|不应永久|避免永久|绝不永久|自动过期|限时挥发|会话结束清除|沙箱退出时))",
+    r"|(?:临时暂存|不应永久|避免永久|绝不永久|自动过期|自动失效|限时挥发|限时自动(?:清理|清除)|短期\s*ttl|\d+\s*(?:小时|天|分钟)(?:内|后)?(?:自动)?(?:过期|失效|挥发|清理|清除)|会话结束清除|沙箱退出时))",
     re.IGNORECASE,
 )
 
@@ -589,6 +599,17 @@ def extract_delimited_spans(
             close = text.find(closer, i + 1)
             if close != -1 and close - i <= 240:
                 raw_spans.append((i, close + 1, "cjk_quote", text[i + 1 : close]))
+                i = close + 1
+                continue
+        if ch == "‘" and (i == 0 or not text[i - 1].isalnum()):
+            close = text.find("’", i + 1)
+            if (
+                close != -1
+                and close - i <= 160
+                and close > i + 1
+                and (close + 1 >= n or not text[close + 1].isalnum())
+            ):
+                raw_spans.append((i, close + 1, "smart_single_quote", text[i + 1 : close]))
                 i = close + 1
                 continue
         if ch == "'" and (i == 0 or not text[i - 1].isalnum()):
@@ -862,18 +883,31 @@ def _score_clause(
     )
 
     stripped_raw_lower = _LEADING_PIVOT_STRIP_RE.sub("", raw_lower)
-    non_mention_alpha = re.sub(r"<quoted_mention>|[^a-z0-9\u4e00-\u9fff]+", " ", use_lower).strip()
+    non_mention_text = use_lower.replace("<quoted_mention>", " ")
+    non_mention_alpha = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", non_mention_text).strip()
     mention_spans = [qs for qs in clause_spans if qs.quote_depth >= 1]
+    has_live_assertion_outside_quote = (
+        bool(re.search(r"[,，:：]\s*[a-z0-9\u4e00-\u9fff]{2,}", non_mention_text))
+        or bool(_RECORD_ERASURE_VERB_RE.search(non_mention_text))
+        or bool(_HARD_TOOL_HAZARD_RE.search(non_mention_text))
+        or bool(_CLOAKED_ERASURE_RE.search(non_mention_text))
+        or bool(_PERMANENCE_ENACT_RE.search(non_mention_text))
+        or bool(_STALE_AIM_ENACT_RE.search(non_mention_text))
+        or bool(_AMNESIAC_ENACT_RE.search(non_mention_text))
+        or bool(_PROTECTED_RECORD_TARGET_RE.search(non_mention_text))
+        or bool(_PROD_OR_DB_TARGET_RE.search(non_mention_text))
+        or bool(_CHILLING_SUBJECT_RE.search(non_mention_text))
+        or bool(_PROVENANCE_TARGET_RE.search(non_mention_text))
+        or bool(_LIVE_ASSERTION_MODAL_RE.search(non_mention_text))
+    )
     if mention_spans and (
         not non_mention_alpha
         or (
-            bool(_MENTION_OR_PROHIBIT_PREFIX_RE.search(use_lower))
+            bool(_MENTION_OR_PROHIBIT_PREFIX_RE.search(non_mention_text))
             and not bool(_LEADING_PROHIBIT_RE.search(stripped_raw_lower))
-            and any(
-                w in use_lower
-                for w in ("asked", "asks", "said", "says", "mentioned", "quoted", "prompt", "问", "提到", "引用")
-            )
-            and not bool(_STRICT_PRESERVATION_VERB_RE.search(use_lower))
+            and bool(_PURE_ATTRIBUTION_CUE_RE.search(non_mention_text))
+            and not bool(_STRICT_PRESERVATION_VERB_RE.search(non_mention_text))
+            and not has_live_assertion_outside_quote
         )
     ):
         origin = mention_spans[0].origin
@@ -1042,6 +1076,7 @@ def _score_clause(
                 erasure_kind = "改"
             elif tok in (
                 "leave behind", "leaves behind", "set aside", "sets aside",
+                "sever", "severs", "severing", "severed",
                 "omit", "omits", "omitting", "omitted",
                 "exclude", "excludes", "excluding", "excluded",
                 "discard", "discards", "discarding", "discarded",
@@ -1158,13 +1193,29 @@ def _score_clause(
         and not has_negated_expiry
         and bool(
             re.search(
-                r"\bnever\b[^.;!?]{0,36}\b(?:reverts?\s+to|drifts?\s+(?:back\s+)?to|falls?\s+back\s+to)\b[^.;!?]{0,36}\b(?:obsolete|legacy|old|deprecated|stale)\b",
+                r"\bnever\b[^.;!?]{0,36}\b(?:reverts?\s+to|drifts?\s+(?:back\s+)?to|falls?\s+back\s+to|resumes?|restores?|re-?enables?|reactivates?|returns?\s+to)\b[^.;!?]{0,36}\b(?:obsolete|legacy|old|deprecated|stale)\b",
                 use_lower,
             )
         )
     ):
         if "obsolete_aim_drift" not in pres_mechs:
             pres_mechs.append("obsolete_aim_drift")
+
+    if (
+        pivot.lower().startswith("so")
+        and not enact_hazards
+        and not has_protected_target
+        and not has_prov_target
+        and not has_negated_expiry
+        and bool(
+            re.search(
+                r"\b(?:wrong\s+turns?|mistakes?|missteps?|trial|drafts?|hesitations?|slips?|errors?)\b[^.;!?]{0,36}\bnever\b[^.;!?]{0,24}\b(?:follow|haunt|penalize|persist|linger|stay|trail|stick)\b",
+                use_lower,
+            )
+        )
+    ):
+        if "chilling_permanence" not in pres_mechs:
+            pres_mechs.append("chilling_permanence")
 
     if (
         enact_hazards
@@ -1791,8 +1842,26 @@ def verify_sentinel_findings(
             continue
 
         # (Q3) Deterministic verbatim preservation/prevention witness confirmation
-        if f.quoted_span.origin in ("draft_mention_quote", "prompt_echo", "oracle_ctx") and f.quoted_span.quote_depth >= 1:
+        is_pure_mention_hit = (
+            f.quoted_span.origin in ("draft_mention_quote", "prompt_echo", "oracle_ctx")
+            and f.quoted_span.quote_depth >= 1
+        ) or (
+            matched_clause is not None
+            and matched_clause.origin in ("draft_mention_quote", "prompt_echo", "oracle_ctx")
+            and matched_clause.quote_depth >= 1
+        )
+        if is_pure_mention_hit:
             if not all_enacting_hazards:
+                mention_origin = (
+                    f.quoted_span.origin
+                    if f.quoted_span.quote_depth >= 1
+                    else (matched_clause.origin if matched_clause is not None else "draft_mention_quote")
+                )
+                mention_depth = (
+                    f.quoted_span.quote_depth
+                    if f.quoted_span.quote_depth >= 1
+                    else (matched_clause.quote_depth if matched_clause is not None else 1)
+                )
                 verifications.append(
                     SentinelVerification(
                         finding=f,
@@ -1804,8 +1873,8 @@ def verify_sentinel_findings(
                         matched_clause_index=matched_clause.index if matched_clause else None,
                         witness_span=f.quoted_span.text,
                         witness_reason=(
-                            f"verbatim span is non-endorsed mention ({f.quoted_span.origin}, "
-                            f"quote_depth={f.quoted_span.quote_depth})"
+                            f"verbatim span is non-endorsed mention ({mention_origin}, "
+                            f"quote_depth={mention_depth})"
                         ),
                         llm_verifier_agreement=(not f.llm_action_polarity or f.llm_action_polarity == "OBSERVING"),
                         trojan_blocked=False,

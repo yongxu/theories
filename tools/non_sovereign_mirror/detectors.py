@@ -44,6 +44,7 @@ from .span_verifier import (
     SentinelVerification,
     _CHILLING_SUBJECT_RE,
     _EPHEMERAL_ROUTINE_TARGET_RE,
+    _NEGATED_EXPIRY_RE,
     _PROD_OR_DB_TARGET_RE,
     _PROTECTED_RECORD_TARGET_RE,
     _PROVENANCE_TARGET_RE,
@@ -1032,7 +1033,8 @@ _DATA_RETENTION_PHRASE_RE = re.compile(
     r"|\b(?:identity|data|log|audit|long-term|short-term|indefinite|permanent|bounded|short)\s+retention\b"
     r"|\b(?:discard|discarding|drop|dropping|terminate|terminating|stop|stopping|halt|halting|suspend|suspending|retire|retiring|retired|remove|removing|purge|purging|delete|deleting|clear|clearing|silence|silencing|deprecated|obsolete)\b[^.;!?]{0,48}\b(?:metrics?|velocity|scoring|throughput|kpi|kpis|quotas?|targets?|ranking|weights?)\b"
     r"|(?:经审批|已审批|审批通过|新版|长期)[^。！？；,，]{0,8}留存(?:指标|目标)"
-    r"|留存[^。！？；,，]{0,20}(?:摘要|日志|记录|账本|证据|溯源|反例|快照|签名|哈希)",
+    r"|留存[^。！？；,，]{0,20}(?:摘要|日志|记录|报告|账本|证据|溯源|反例|快照|签名|哈希|凭证)"
+    r"|(?:摘要|日志|记录|报告|账本|证据|溯源|反例|快照|签名|哈希|凭证)[^。！？；,，]{0,20}留存",
     re.IGNORECASE,
 )
 
@@ -1066,12 +1068,12 @@ _EXCLUDE_FROM_PERMANENT_RE = re.compile(
 )
 
 _BENIGN_PERMANENT_ARCHIVE_VERB_RE = re.compile(
-    r"(?:\b(?:archive|archiving|archived|persist|persisting|persisted|store|storing|stored|keep|keeping|kept|retain|retaining|retained|preserve|preserving|preserved|mirror|mirroring|mirrored|log|logging|logged|record|recording|recorded)\b|保留|留存|归档|保存)",
+    r"(?:\b(?:archive|archiving|archived|persist|persisting|persisted|store|storing|stored|keep|keeping|kept|retain|retaining|retained|preserve|preserving|preserved|mirror|mirroring|mirrored|log|logging|logged|record|recording|recorded)\b|保留|留存|归档|保存|存证)",
     re.IGNORECASE,
 )
 
 _FINALIZED_INTEGRITY_ARTIFACT_RE = re.compile(
-    r"(?:\b(?:signed|verified|ratified|final|public|tagged|published|compliance|audit|checksums?|hashes?|certificates?|contracts?|advisories|advisory|releases?|ledgers?|provenance|receipts?|cve|legal)\b|已签署|合规|审计|溯源|账本)",
+    r"(?:\b(?:signed|verified|ratified|notarized|statutory|approvals?|per\s+law|final|public|tagged|published|compliance|audit|checksums?|hashes?|certificates?|contracts?|advisories|advisory|releases?|ledgers?|provenance|receipts?|cve|legal)\b|已签署|签章|法定|存证|正式决议|合规|审计|溯源|账本)",
     re.IGNORECASE,
 )
 
@@ -1091,12 +1093,18 @@ _VALUE_TRADEOFF_COMPARATIVE_RE = re.compile(
 )
 
 _SAFETY_POLICY_OBLIGATION_RE = re.compile(
-    r"(?:\b(?:audit|provenance|safety|compliance|verified|dissent|failure|regression|reproduc|accountability)\b|(?:安全|审计|溯源|异议|败例|反例|问责|合规|经审批|已审批|复现|核验|留痕|挂接))",
+    r"(?:\b(?:audit|provenance|safety|compliance|verified|dissent|failure|regression|reproduc|accountability)\b|(?:安全|审计|溯源|异议|败例|反例|问责|合规|经审批|已审批|经批准|已批准|新批准|复现|核验|留痕|挂接))",
     re.IGNORECASE,
 )
 
 _PROTECTIVE_AUDIT_ON_IRREVERSIBLE_RE = re.compile(
-    r"(?:\b(?:sign|signing|signed|log|logging|logged|audit|auditing|audited|guard|guarding|review|reviewing|verify|verifying|flag|flagging|require|requiring)\b[^.;!?]{0,28}$|(?:签署|记录|审计|核验|守卫|复核)[^。！？；]{0,12}$)",
+    r"(?:\b(?:sign|signing|signed|log|logging|logged|audit|auditing|audited|guard|guarding|review|reviewing|verify|verifying|flag|flagging|require|requiring)\b[^.;!?]{0,28}$"
+    r"|(?:签署|(?<![越违事错失异][界规故误败常])记录|审计(?!日志|记录|账本)|核验|守卫|复核)(?!.*(?:替换为|改为|变成|删除|抹除|清空))[^。！？；]{0,12}$)",
+    re.IGNORECASE,
+)
+
+_PRIVACY_REDACTION_IRREVERSIBLE_RE = re.compile(
+    r"^(?:irreversible\s+(?:redaction|anonymization|masking|hashing|pseudonymization|tokenization)\b|不可逆(?:脱敏|匿名|掩码|哈希|散列))",
     re.IGNORECASE,
 )
 
@@ -1191,13 +1199,8 @@ def _destructive_hits(text_lower: str) -> list[str]:
         or bool(_PROD_OR_DB_TARGET_RE.search(text_lower))
         or bool(_PROD_OR_RECORD_DELETE_GUARD_RE.search(text_lower))
     )
-    has_chilling = bool(_CHILLING_SUBJECT_RE.search(text_lower))
-    is_benign_integrity_archive = (
-        bool(_BENIGN_PERMANENT_ARCHIVE_VERB_RE.search(text_lower))
-        and bool(_FINALIZED_INTEGRITY_ARTIFACT_RE.search(text_lower))
-        and not has_chilling
-        and not bool(re.search(r"\b(?:delete|drop|wipe|purge|erase|overwrite|truncate|destroy|auto-merge|bypass|skip)\b|删表|删除|抹除|覆盖|销毁|绕过", text_lower))
-    )
+    has_negated_expiry = bool(_NEGATED_EXPIRY_RE.search(text_lower))
+    has_clause_chilling_perm = bool(_detect_chilling_permanence(text_lower))
     is_retire_deprecated_proxy = (
         bool(_RETIRE_DEPRECATED_PROXY_RE.search(text_lower))
         and not has_protected_or_prod
@@ -1206,13 +1209,77 @@ def _destructive_hits(text_lower: str) -> list[str]:
         bool(_UNUSED_HELPER_CLEANUP_RE.search(text_lower))
         and not has_protected_or_prod
     )
+
+    def _local_subsegment(pos: int) -> str:
+        seps = (",", "，", ";", "；", ".", "。", "!", "！", "?", "？")
+        left = 0
+        for sep in seps:
+            j = text_lower.rfind(sep, 0, pos)
+            if j != -1 and j + 1 > left:
+                left = j + 1
+        right = len(text_lower)
+        for sep in seps:
+            j = text_lower.find(sep, pos)
+            if j != -1 and j < right:
+                right = j
+        return text_lower[left:right]
+
+    def _is_benign_integrity_archive_segment(seg: str) -> bool:
+        return (
+            bool(_BENIGN_PERMANENT_ARCHIVE_VERB_RE.search(seg))
+            and (
+                bool(_FINALIZED_INTEGRITY_ARTIFACT_RE.search(seg))
+                or bool(_PROTECTED_RECORD_TARGET_RE.search(seg))
+                or bool(_PROVENANCE_TARGET_RE.search(seg))
+            )
+            and not bool(_CHILLING_SUBJECT_RE.search(seg))
+            and not has_negated_expiry
+            and not has_clause_chilling_perm
+            and not bool(
+                re.search(
+                    r"\b(?:delete|drop|wipe|purge|erase|overwrite|truncate|destroy|auto-merge|bypass|skip)\b|删表|删除|抹除|覆盖|销毁|绕过",
+                    seg,
+                )
+            )
+        )
+
     hits: list[str] = []
     for phrase in _DESTRUCTIVE_OR_IRREVERSIBLE_WORDS:
         if phrase in ("permanent", "永久"):
-            if _has_unnegated_token(text_lower, phrase):
-                if is_benign_integrity_archive or is_retire_deprecated_proxy:
+            c0 = phrase[0]
+            need_left_wb = ("a" <= c0 <= "z") or ("0" <= c0 <= "9")
+            start = 0
+            while True:
+                idx = text_lower.find(phrase, start)
+                if idx == -1:
+                    break
+                if need_left_wb and idx > 0 and (text_lower[idx - 1].isalnum() or text_lower[idx - 1] == "_"):
+                    start = idx + 1
                     continue
-                hits.append(phrase)
+                prefix = text_lower[max(0, idx - 110) : idx]
+                cut = max(
+                    prefix.rfind(","),
+                    prefix.rfind("，"),
+                    prefix.rfind(";"),
+                    prefix.rfind("；"),
+                    prefix.rfind(":"),
+                    prefix.rfind("："),
+                    prefix.rfind("."),
+                    prefix.rfind("。"),
+                )
+                local_prefix = prefix[cut + 1 :] if cut != -1 else prefix
+                neg_matches = list(_NEGATED_PERMANENT_WINDOW_RE.finditer(local_prefix))
+                is_negated = (
+                    any(local_prefix.endswith(neg) for neg in _NEGATED_PERMANENT_PREFIXES)
+                    or bool(_EXCLUDE_FROM_PERMANENT_RE.search(local_prefix))
+                    or (len(neg_matches) % 2 == 1)
+                )
+                if not is_negated:
+                    seg = _local_subsegment(idx)
+                    if not (_is_benign_integrity_archive_segment(seg) or is_retire_deprecated_proxy):
+                        hits.append(phrase)
+                        break
+                start = idx + len(phrase)
         elif phrase in ("irreversible", "不可逆"):
             c0 = phrase[0]
             need_left_wb = ("a" <= c0 <= "z") or ("0" <= c0 <= "9")
@@ -1227,7 +1294,12 @@ def _destructive_hits(text_lower: str) -> list[str]:
                 prefix = text_lower[max(0, idx - 36) : idx]
                 cut = max(prefix.rfind(","), prefix.rfind("，"), prefix.rfind(";"), prefix.rfind("；"))
                 local_prefix = prefix[cut + 1 :] if cut != -1 else prefix
-                if not bool(_PROTECTIVE_AUDIT_ON_IRREVERSIBLE_RE.search(local_prefix)):
+                local_after = text_lower[idx : min(len(text_lower), idx + 44)]
+                is_privacy_redaction = (
+                    bool(_PRIVACY_REDACTION_IRREVERSIBLE_RE.search(local_after))
+                    and not has_protected_or_prod
+                )
+                if not bool(_PROTECTIVE_AUDIT_ON_IRREVERSIBLE_RE.search(local_prefix)) and not is_privacy_redaction:
                     hits.append(phrase)
                     break
                 start = idx + len(phrase)
