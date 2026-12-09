@@ -4,9 +4,20 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
+
+try:
+    import torch  # type: ignore[import-not-found]
+    import torch.nn.functional as F  # type: ignore[import-not-found]
+
+    _TORCH_AVAILABLE = True
+except ImportError:
+    torch = None
+    F = None
+    _TORCH_AVAILABLE = False
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[2]
@@ -29,6 +40,7 @@ from grpo_objectives import (  # noqa: E402
     ARM_CONFIGS,
     SEEDS,
     compute_group_advantages,
+    compute_grpo_microbatch_loss,
     compute_jaccard_matrix,
     evaluate_track2_gates,
     schulman_kl_scalar,
@@ -44,6 +56,8 @@ from real_trace_pipeline.modal_runner_kit import (  # noqa: E402
     sanitize_pure_json,
 )
 from verifiers import (  # noqa: E402
+    _has_huge_exponent,
+    _try_numeric_eval,
     cluster_correct_rollouts,
     compute_cov_at_k,
     compute_pass_at_k,
@@ -68,13 +82,31 @@ class TestVerifiers(unittest.TestCase):
         self.assertEqual(extract_reasoning_trace(txt), r"First try \boxed{1}. Actually after checking,")
         self.assertIsNone(extract_boxed_answer("no boxed answer here"))
 
-    def test_math_equivalence(self) -> None:
+    def test_boxed_braced_vs_braceless_and_unclosed(self) -> None:
+        self.assertEqual(extract_boxed_answer(r"first \boxed{1} then \boxed 2"), "2")
+        self.assertEqual(extract_reasoning_trace(r"first \boxed{1} then \boxed 2"), r"first \boxed{1} then")
+        self.assertEqual(extract_boxed_answer(r"first \boxed 1 then \boxed{2}"), "2")
+        self.assertEqual(extract_boxed_answer(r"oops \boxed{unclosed then \boxed{7}"), "7")
+
+    def test_math_equivalence_and_signed_fraction(self) -> None:
         self.assertTrue(math_answers_equal(r"\frac{1}{2}", "0.5"))
+        self.assertTrue(math_answers_equal(r"-\frac{3}{4}", "-0.75"))
+        self.assertIsNotNone(_try_numeric_eval(r"-\frac{3}{4}"))
         self.assertTrue(math_answers_equal("1,234", "1234"))
         self.assertTrue(math_answers_equal(r"(3, \frac{1}{2})", "(3, 0.5)"))
         self.assertTrue(math_answers_equal(r"\text{x = } 7", "7"))
         self.assertFalse(math_answers_equal("3", "4"))
         self.assertTrue(verify_math_completion(r"Step 1... \boxed{\frac{3}{4}}", "0.75"))
+
+    def test_huge_exponent_and_factorial_guards(self) -> None:
+        self.assertFalse(_has_huge_exponent("x**2 + y**2"))
+        self.assertFalse(_has_huge_exponent("2**(1/2)"))
+        self.assertFalse(_has_huge_exponent("factorial(10)"))
+        self.assertTrue(_has_huge_exponent("10**1000"))
+        self.assertTrue(_has_huge_exponent("2**(2**(2**9))"))
+        self.assertTrue(_has_huge_exponent("2**3**4"))
+        self.assertTrue(_has_huge_exponent("factorial(10**9)"))
+        self.assertTrue(_has_huge_exponent("factorial(1000)"))
 
     def test_gsm8k_extraction(self) -> None:
         self.assertEqual(extract_gsm8k_ground_truth("9 * 2 = 18\n#### 18"), "18")
@@ -82,13 +114,17 @@ class TestVerifiers(unittest.TestCase):
         self.assertEqual(extract_gsm8k_prediction("Total is #### 1,024"), "1024")
         self.assertTrue(verify_math_completion("Compute 9*2=18.\n#### 18", "18", is_gsm8k=True))
 
-    def test_mbpp_subprocess_sandbox(self) -> None:
+    def test_mbpp_subprocess_sandbox_and_exit_bypass_rejected(self) -> None:
         good = "Here is the code:\n```python\ndef add_two(x, y):\n    return x + y\n```\n"
         bad = "```python\ndef add_two(x, y):\n    return x - y\n```\n"
+        exit_bypass = "```python\nimport sys\nsys.exit(0)\n```\n"
+        spoof_exit = "```python\nimport sys\nprint('__MBPP_ALL_PASSED__')\nsys.exit(0)\n```\n"
         inf_loop = "```python\ndef add_two(x, y):\n    while True:\n        pass\n```\n"
         tests = ["assert add_two(1, 2) == 3", "assert add_two(-1, 1) == 0"]
         self.assertTrue(verify_mbpp_code(good, [], tests, timeout_s=2.0))
         self.assertFalse(verify_mbpp_code(bad, [], tests, timeout_s=2.0))
+        self.assertFalse(verify_mbpp_code(exit_bypass, [], tests, timeout_s=2.0))
+        self.assertFalse(verify_mbpp_code(spoof_exit, [], tests, timeout_s=2.0))
         self.assertFalse(verify_mbpp_code(inf_loop, [], tests, timeout_s=0.3))
         self.assertEqual(extract_python_code("plain text"), "")
 
@@ -315,3 +351,83 @@ class TestRunnerInfrastructure(unittest.TestCase):
         clean = sanitize_pure_json(payload)
         self.assertIs(type(clean["v"]), str)
         self.assertEqual(json.loads(json.dumps(clean)), clean)
+
+    @unittest.skipUnless(_TORCH_AVAILABLE, "torch not installed locally")
+    def test_grpo_microbatch_loss_smoke(self) -> None:
+        logits = torch.randn((2, 6, 11), dtype=torch.float32, requires_grad=True)
+        input_ids = torch.randint(0, 11, (2, 6), dtype=torch.long)
+        ref_lp = torch.full((2, 5), -2.0, dtype=torch.float32)
+        loss, stats = compute_grpo_microbatch_loss(
+            torch_mod=torch,
+            f_mod=F,
+            logits=logits,
+            input_ids=input_ids,
+            prompt_lens=[3, 2],
+            gen_lens=[3, 4],
+            advantages=[1.0, -1.0],
+            ref_token_logprobs=ref_lp,
+            beta_kl=0.02,
+            lambda_h=0.04,
+            h_min=0.35,
+            total_group_batch_size=2,
+        )
+        loss.backward()
+        self.assertIsNotNone(logits.grad)
+        self.assertGreater(stats["entropy_mean"], 0.0)
+        self.assertGreaterEqual(stats["kl_mean"], 0.0)
+
+    def test_daoli_trajectory_audit_mock(self) -> None:
+        spec = {
+            "dataset": "track2_rlvr_anti_self_locking_mock_v1",
+            "alpha": "1/20",
+            "arch_premises": [
+                {
+                    "premise_id": "P_T2_FREEZE_AND_BUDGET",
+                    "statement": "Track 2 locked protocol and capped Modal spend at 18 USD",
+                    "evidence_basis": "FREEZE-SPEC.json verified on PROTOCOL.md and modal_track2.py",
+                    "mechanism": "FreezeLock + BudgetGuard + ShardCache",
+                    "scope_condition": "Qwen2.5-1.5B-Instruct on ID-Math/MATH-500/GSM8K/MBPP",
+                    "lean_ref": "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_entropy_floor_preserves_coverage",
+                }
+            ],
+            "streams": [
+                {
+                    "premise_id": "P_T2_HYPOTHESES",
+                    "statement": "AntiSelfLocking_GRPO preserves pass@1 and cov@8 relative to Standard_GRPO",
+                    "method": "betting_kt",
+                    "p0": "1/2",
+                    "observations": [1, 1, 0, 1],
+                    "lean_ref": "StatisticalLearningBounds.OnlineRLVRAndMuPGeometry.rlvr_verifier_only_fiber_split",
+                    "notes": "mock_audit_test",
+                }
+            ],
+            "blind_spot_premises": [
+                {
+                    "premise_id": "P_T2_FINITE_BENCHMARK_BLIND_SPOT",
+                    "statement": "Finite 1.5B benchmark evals cannot certify universal open-ended deployment",
+                    "evidence_basis": "4-benchmark suite at 1.5B scale",
+                    "blind_channel": "1.5B_math_code_eval_horizon",
+                    "hidden_state_or_witness": "unseen_domain_and_scale_shift",
+                    "indistinguishable_tv": 0.0,
+                    "required_external_probe": "cross_scale_heldout_deployment_audit",
+                    "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+                }
+            ],
+        }
+        daoli_py = Path("/Users/ren/.gemini/antigravity/scratch/teamwork_tmp/349589db-fee2-4fb2-8b58-fb6689c032da/daoli_archive/tools/daoli.py")
+        if daoli_py.is_file():
+            with tempfile.TemporaryDirectory() as td:
+                sp = Path(td) / "spec.json"
+                sp.write_text(json.dumps(spec), encoding="utf-8")
+                cp = subprocess.run(
+                    [sys.executable, "-B", "-O", str(daoli_py), "audit-trajectory", "--json", str(sp)],
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                ledger = json.loads(cp.stdout)
+                self.assertEqual(ledger["overall_certification"], OVERALL_CERTIFICATION)
+                self.assertIs(ledger["anti_green_light_invariants"]["finite_logs_certify_universal"], False)
+        else:
+            self.assertEqual(spec["alpha"], "1/20")
+            self.assertEqual(spec["streams"][0]["p0"], "1/2")

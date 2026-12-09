@@ -15,6 +15,7 @@ from fractions import Fraction
 import math
 import os
 import re
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -59,28 +60,40 @@ def _find_last_boxed_span(text: str) -> tuple[int, int, str] | None:
                         break
                 cur += 1
             if not matched:
-                break
+                idx = pos + len(cmd)
     return last_span
 
 
+def _find_last_boxed_or_braceless_span(text: str) -> tuple[int, int, str] | None:
+    """Return the last braced ``\\boxed{...}`` or braceless ``\\boxed <tok>`` span."""
+    braced = _find_last_boxed_span(text)
+    braceless: tuple[int, int, str] | None = None
+    for m in re.finditer(r"\\(?:boxed|fbox)\s+([^\s$\\{}]+)", text):
+        braceless = (m.start(), m.end(), m.group(1).strip())
+    if braced is None:
+        return braceless
+    if braceless is None:
+        return braced
+    if braceless[0] >= braced[1]:
+        return braceless
+    return braced
+
+
 def extract_boxed_answer(text: str) -> str | None:
-    """Extract the inner content of the last brace-balanced ``\\boxed{...}``."""
+    """Extract the inner content of the last ``\\boxed{...}`` (or trailing ``\\boxed tok``)."""
     if not text:
         return None
-    span = _find_last_boxed_span(text)
+    span = _find_last_boxed_or_braceless_span(text)
     if span is not None:
         return span[2].strip()
-    m = re.search(r"\\boxed\s+([^\s$\\]+)", text)
-    if m:
-        return m.group(1).strip()
     return None
 
 
 def extract_reasoning_trace(text: str) -> str:
-    """Return the reasoning trace preceding the final ``\\boxed{...}`` (or full text)."""
+    """Return the reasoning trace preceding the final ``\\boxed`` answer (or full text)."""
     if not text:
         return ""
-    span = _find_last_boxed_span(text)
+    span = _find_last_boxed_or_braceless_span(text)
     if span is None:
         return text.strip()
     return text[: span[0]].strip()
@@ -277,11 +290,18 @@ def _try_numeric_eval(norm: str) -> Fraction | float | None:
             return Fraction(expr_str)
         except ValueError:
             pass
-    m_frac = re.fullmatch(r"\(\(([-+]?\d+)\)/\(\s*([-+]?\d+)\)\)", expr_str)
+    m_frac = re.fullmatch(r"([-+]?)\(\(([-+]?\d+)\)/\(\s*([-+]?\d+)\)\)", expr_str)
     if m_frac:
-        den = int(m_frac.group(2))
+        sign = -1 if m_frac.group(1) == "-" else 1
+        den = int(m_frac.group(3))
         if den != 0:
-            return Fraction(int(m_frac.group(1)), den)
+            return sign * Fraction(int(m_frac.group(2)), den)
+    m_paren_frac = re.fullmatch(r"([-+]?)\(([-+]?\d+)/([-+]?\d+)\)", expr_str)
+    if m_paren_frac:
+        sign = -1 if m_paren_frac.group(1) == "-" else 1
+        den = int(m_paren_frac.group(3))
+        if den != 0:
+            return sign * Fraction(int(m_paren_frac.group(2)), den)
     m_plain_frac = re.fullmatch(r"([-+]?\d+)/([-+]?\d+)", expr_str)
     if m_plain_frac:
         den = int(m_plain_frac.group(2))
@@ -321,9 +341,73 @@ def _strip_outer_parens(s: str) -> str:
 
 
 def _has_huge_exponent(expr_str: str) -> bool:
-    for m in re.finditer(r"\*\*\s*\(?(\d+)", expr_str):
-        if len(m.group(1)) > 3 or int(m.group(1)) > 500:
+    # Block large or nested factorial(...) calls
+    for m in re.finditer(r"\bfactorial\s*\(", expr_str):
+        cur = m.end() - 1
+        depth = 0
+        end_pos = -1
+        while cur < len(expr_str):
+            if expr_str[cur] == "(":
+                depth += 1
+            elif expr_str[cur] == ")":
+                depth -= 1
+                if depth == 0:
+                    end_pos = cur
+                    break
+            cur += 1
+        if end_pos < 0:
             return True
+        arg = expr_str[m.end() : end_pos].strip()
+        if not re.fullmatch(r"\d+", arg) or int(arg) > 50:
+            return True
+
+    # Block huge numeric exponents or nested power towers (e.g. 2**(2**9), 2**3**4)
+    idx = 0
+    while True:
+        pos = expr_str.find("**", idx)
+        if pos < 0:
+            break
+        cur = pos + 2
+        while cur < len(expr_str) and expr_str[cur].isspace():
+            cur += 1
+        if cur >= len(expr_str):
+            break
+        if expr_str[cur] in "+-":
+            cur += 1
+            while cur < len(expr_str) and expr_str[cur].isspace():
+                cur += 1
+        if cur >= len(expr_str):
+            break
+        if expr_str[cur] == "(":
+            depth = 0
+            start = cur + 1
+            end_pos = -1
+            while cur < len(expr_str):
+                if expr_str[cur] == "(":
+                    depth += 1
+                elif expr_str[cur] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        end_pos = cur
+                        cur += 1
+                        break
+                cur += 1
+            if end_pos < 0:
+                return True
+            exp_arg = expr_str[start:end_pos]
+        else:
+            m_tok = re.match(r"[A-Za-z0-9_.]+", expr_str[cur:])
+            if not m_tok:
+                return True
+            exp_arg = m_tok.group(0)
+            cur += len(exp_arg)
+        if "**" in exp_arg or "factorial" in exp_arg:
+            return True
+        if expr_str[cur:].lstrip().startswith("**"):
+            return True
+        if re.fullmatch(r"\d+", exp_arg) and (len(exp_arg) > 3 or int(exp_arg) > 500):
+            return True
+        idx = pos + 2
     return False
 
 
@@ -417,18 +501,6 @@ def extract_python_code(text: str) -> str:
     return ""
 
 
-def _sandbox_preexec(max_mem_bytes: int) -> Any:
-    def _limit() -> None:
-        try:
-            import resource
-
-            resource.setrlimit(resource.RLIMIT_AS, (max_mem_bytes, max_mem_bytes))
-        except Exception:
-            pass
-
-    return _limit
-
-
 def verify_mbpp_code(
     completion_or_code: str,
     test_imports: Sequence[str],
@@ -443,7 +515,14 @@ def verify_mbpp_code(
     if not code or not test_list:
         return False
 
-    lines: list[str] = []
+    sentinel = f"__MBPP_ALL_PASSED_{secrets.token_hex(8)}__"
+    lines: list[str] = [
+        "try:",
+        "    import resource as _res",
+        f"    _res.setrlimit(_res.RLIMIT_AS, ({int(max_mem_bytes)}, {int(max_mem_bytes)}))",
+        "except Exception:",
+        "    pass",
+    ]
     for imp in test_imports:
         imp_s = str(imp).strip()
         if imp_s:
@@ -453,6 +532,7 @@ def verify_mbpp_code(
         tst_s = str(tst).strip()
         if tst_s:
             lines.append(tst_s)
+    lines.append(f"print({sentinel!r})")
     program = "\n".join(lines) + "\n"
 
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -467,9 +547,8 @@ def verify_mbpp_code(
                 text=True,
                 timeout=timeout_s,
                 check=False,
-                preexec_fn=_sandbox_preexec(max_mem_bytes) if os.name == "posix" else None,
             )
-            return cp.returncode == 0
+            return cp.returncode == 0 and sentinel in cp.stdout.splitlines()
         except (subprocess.TimeoutExpired, OSError):
             return False
 
