@@ -181,7 +181,7 @@ theorem uniformEchoKernel_unbounded :
 /-- Concrete inhabited witness of apparent instantaneous balance collapse (`init = 10`,
 `floor = 5`, `s t = d t = 1`, `K τ = 1`, collapse at `t = 5`). -/
 theorem apparent_balance_collapse_witness :
-    (∀ k, (1 : ℝ) ≤ 1) ∧
+    (∀ _k : ℕ, (1 : ℝ) ≤ 1) ∧
     (∀ t, (5 : ℝ) ≤ apparentReserve 10 (fun _ => 1) (fun _ => 1) t) ∧
     volterraReserve 10 (fun _ => 1) (fun _ => 1) uniformEchoKernel 5 < 5 := by
   have hApp : ∀ t, (5 : ℝ) ≤ apparentReserve 10 (fun _ => 1) (fun _ => 1) t :=
@@ -394,7 +394,8 @@ theorem volterraEchoLoad_eq_truncated_add_tail (K : VolterraKernel) (d : ℕ →
   · have hMin : min W (t + 1) = W := Nat.min_eq_left hW
     have hAdd : W + (t + 1 - W) = t + 1 := Nat.add_sub_cancel' hW
     unfold volterraEchoLoad truncatedEchoLoad tailEchoLoad
-    rw [hMin, ← hAdd, Finset.sum_range_add]
+    rw [hMin]
+    conv_lhs => rw [← hAdd, Finset.sum_range_add]
   · have hGt : t + 1 ≤ W := le_of_not_ge hW
     have hMin : min W (t + 1) = t + 1 := Nat.min_eq_right hGt
     have hZero : t + 1 - W = 0 := Nat.sub_eq_zero_of_le hGt
@@ -520,7 +521,7 @@ theorem expKernel_window_strict_optimality {K₀ r dMax margin : ℝ}
     {W : ℕ} (hSmall : W < minSafeWindow K₀ r dMax margin) :
     margin < K₀ * dMax * r ^ W / (1 - r) := by
   by_contra hLe
-  push_neg at hLe
+  push Not at hLe
   have hGe := (minSafeWindow_iff_tailBound_le hK₀ hr0 hr1 hdMax hMargin W).mpr hLe
   omega
 
@@ -593,6 +594,7 @@ theorem birthCarrier_preserves_and_shifts {ID : Type} [DecidableEq ID]
         weightedCarrierBalance μ g + wNew * g iNew := by
     intro g
     unfold weightedCarrierBalance birthCarrier
+    dsimp only
     rw [Finset.sum_insert hFresh, if_pos rfl]
     have hCongr : ∑ i ∈ μ.carriers, (if i = iNew then wNew else μ.weight i) * g i =
         ∑ i ∈ μ.carriers, μ.weight i * g i := by
@@ -614,7 +616,8 @@ def splitCarrier {ID : Type} [DecidableEq ID] (μ : CarrierPointMeasure ID)
     by_cases h1 : j = c₁
     · simp [h1, hw₁]
     · by_cases h2 : j = c₂
-      · simp [h1, h2, hw₂]
+      · rw [if_neg h1, if_pos h2]
+        exact hw₂
       · simp only [h1, h2, ↓reduceIte]
         have hj1 := Finset.mem_of_mem_insert_of_ne hj h1
         have hj2 := Finset.mem_of_mem_insert_of_ne hj1 h2
@@ -633,6 +636,7 @@ theorem splitCarrier_weighted_sum_eq {ID : Type} [DecidableEq ID]
     · exact hDiff hEq
     · exact hc₁ (Finset.mem_of_mem_erase hMem)
   unfold weightedCarrierBalance splitCarrier
+  dsimp only
   rw [Finset.sum_insert hc₁', Finset.sum_insert hc₂', if_pos rfl, if_neg hDiff.symm, if_pos rfl]
   have hCongr :
       ∑ i ∈ μ.carriers.erase p,
@@ -691,6 +695,7 @@ theorem mergeCarriers_weighted_sum_eq {ID : Type} [DecidableEq ID]
   have hm' : m ∉ (μ.carriers.erase a).erase b := fun h =>
     hm (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h))
   unfold weightedCarrierBalance mergeCarriers
+  dsimp only
   rw [Finset.sum_insert hm', if_pos rfl]
   have hCongr :
       ∑ i ∈ (μ.carriers.erase a).erase b,
@@ -733,7 +738,7 @@ theorem single_split_dilution_floor_breach_wall {w w₁ w₂ carrierFloor : ℝ}
     (w₁ < carrierFloor ∨ w₂ < carrierFloor) ∧ w / 2 < carrierFloor := by
   refine ⟨?_, by linarith⟩
   by_contra hBoth
-  push_neg at hBoth
+  push Not at hBoth
   linarith
 
 /-- **Configuration-Space Dilution Pigeonhole Wall (`carrier_config_dilution_pigeonhole_wall`):**
@@ -745,13 +750,13 @@ theorem carrier_config_dilution_pigeonhole_wall {ID : Type} (μ : CarrierPointMe
     (hDilute : totalCarrierMass μ < (μ.carriers.card : ℝ) * carrierFloor) :
     ∃ i ∈ μ.carriers, μ.weight i < carrierFloor := by
   by_contra hAll
-  push_neg at hAll
+  push Not at hAll
   have hSum : ∑ _i ∈ μ.carriers, carrierFloor ≤ ∑ i ∈ μ.carriers, μ.weight i :=
     Finset.sum_le_sum fun i hi => hAll i hi
   have hConst : ∑ _i ∈ μ.carriers, carrierFloor = (μ.carriers.card : ℝ) * carrierFloor := by
     simp [Finset.sum_const, nsmul_eq_mul]
-  change (μ.carriers.card : ℝ) * carrierFloor ≤ totalCarrierMass μ at hSum
   rw [hConst] at hSum
+  unfold totalCarrierMass at hDilute
   linarith
 
 /-- **Iterated Binary-Split Dilution Wall (`iterated_split_dilution_floor_breach_wall`):**
@@ -825,7 +830,9 @@ theorem volterra_finite_prefix_wall (T : ℕ) :
         apparentNetBalance (fun k => (postHorizonVolterraCollapseTrace T k).1)
           (fun k => (postHorizonVolterraCollapseTrace T k).2) T = 0 := by
       unfold apparentNetBalance postHorizonVolterraCollapseTrace
-      simp
+      refine Finset.sum_eq_zero fun k _ => ?_
+      dsimp only
+      split_ifs <;> ring
     have hEchoGe :
         1 ≤ volterraEchoLoad uniformEchoKernel
           (fun k => (postHorizonVolterraCollapseTrace T k).2) T := by
@@ -872,7 +879,7 @@ conservation; completely independent of whether a zero-return outsider carrier `
 def volterraCoreSafeLaw (d : VolterraOpenCarrierDyn) (_ : Bool) : Prop :=
   minSafeWindow d.K₀ d.r d.dMax d.margin ≤ d.window ∧ 0 < totalCarrierMass d.coreConfig
 
-def canonicalSafeVolterraDyn : VolterraOpenCarrierDyn where
+noncomputable def canonicalSafeVolterraDyn : VolterraOpenCarrierDyn where
   K₀ := 1
   r := 1 / 2
   dMax := 1
@@ -988,7 +995,7 @@ theorem volterra_open_carriers_master_witness : VolterraOpenCarriersMasterWitnes
       (by norm_num) (by norm_num)
       (by simp [canonicalSafeVolterraDyn]) (by simp [canonicalSafeVolterraDyn])
       (by simp [canonicalSafeVolterraDyn]) (by decide)
-      (by simp [canonicalSafeVolterraDyn]; norm_num)
+      (by simp [canonicalSafeVolterraDyn])
       0 (fun _ _ => 0) (fun _ _ => 0) uniformEchoKernel rfl rfl rfl rfl 0).1
     exact ⟨hSplit, by norm_num⟩
   prefix_noncertification := fun T => (volterra_finite_prefix_wall T).2

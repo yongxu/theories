@@ -1,10 +1,10 @@
 # Item 12 与 The Crux（`07 §4.7`）突破总览：自关切次序的纯动力学涌现、三区间相图与 `验 ⊭` 操作版 `P4`（`PV1 → IT12 → OC1 → CS1 → ISW1 → UF1 → EVCG1 → MG1`）
 
 - **认领条目 / Row：** `EVCG1`（`EndogenousOrderEscape`）与 `IT12F`（第七章 / 三区间统合更新）
-- **英文原文：** [`ITEM12-AND-CRUX-SYNTHESIS.md`](ITEM12-AND-CRUX-SYNTHESIS.md)
+- **英文原文：** [`ITEM12-AND-CRUX-SYNTHESIS.md`](ITEM12-AND-CRUX-SYNTHESIS.md) · **连续成核 / Volterra / 谱毯分支总览（`IT12G`）：** [`CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md`](CONTINUOUS-NUCLEATION-VOLTERRA-AND-SPECTRAL-EMERGENCE.zh.md)
 - **核心形式包全景：**
   - `PV1`（`#121`）：[`ProtoValenceGenesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean)
-  - `IT12`（`#120 + IT12C + IT12E`）：[`Item12ScopePhaseBoundary.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean)（`3` 个零公理 L1 + `6` 个 Mathlib L2 + root，共 `227` 定理 / `703` 声明，校验回执 sha256 `55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739`）与实验报告 [`experiments/item12-crux-genesis-menu-lab/RESULTS.md`](../../../experiments/item12-crux-genesis-menu-lab/RESULTS.md)（`7/7` 准则 `SUPPORTED`）
+  - `IT12`（`#120 + IT12C + IT12E + IT12G`）：[`Item12ScopePhaseBoundary.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean)（`3` 个零公理 L1 + `9` 个 Mathlib L2 + root，共 `392` 定理 / `988` 声明，校验回执 sha256 `8b6b7e888ad2a30faac54b530ed42d858535fdb556f8452e9cf5f36c1c5d1b64`）、实验报告 [`experiments/item12-crux-genesis-menu-lab/RESULTS.md`](../../../experiments/item12-crux-genesis-menu-lab/RESULTS.md)（`7/7` 准则 `SUPPORTED`）与 [`experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md`](../../../experiments/continuous-nucleation-volterra-emergence-lab/RESULTS.md)（`6/6` `SUPPORTED`，`4/4` 朴素论断 `DEFEATED`）
   - `OC1`（`#123`）：[`OrderCondensation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean)
   - `CS1`：[`CompressionSpillover.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover.lean)（`PrefixAndCapacityObstruction`、`FiberSpilloverGenesis`、`FourPhaseRegimes`、`EvaluativeBoundaryAndSynthesis`）
   - `ISW1`（`#124 + WM5`）：[`IntersubjectiveScopeWidening.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean)
