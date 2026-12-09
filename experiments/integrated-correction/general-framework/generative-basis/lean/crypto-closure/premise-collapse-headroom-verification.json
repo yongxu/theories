@@ -1,0 +1,84 @@
+{
+  "allowed_axioms": [],
+  "checker_sha256": {
+    "check_premise_collapse_headroom.py": "4a0c9acd816ce719a0b3458aab115c98194f8f3cef073a711a826c2087b3cacf",
+    "test_premise_collapse_headroom_tampers.py": "dd8d448693dc24258a8014d7418152e2932263c237245b7fb7ebd419841a077c"
+  },
+  "counts": {
+    "declarations": 39,
+    "theorems": 27
+  },
+  "exact_lean": 1,
+  "expected_theorems": [
+    "CryptoClosure.sudden_assumption_collapse_breaches_if_margin_lt_migration",
+    "CryptoClosure.preemptive_migration_headroom_preserves_viability",
+    "CryptoClosure.computational_binding_breaks_under_capability_jump",
+    "CryptoClosure.perfect_binding_invariant_under_capability_jump",
+    "CryptoClosure.finite_unbroken_history_never_certifies_future_hardness",
+    "CryptoClosure.migration_headroom_dynamics_not_entails_normative"
+  ],
+  "file": "CryptoClosure/PremiseCollapseHeadroom.lean",
+  "frozen": {
+    "dirty_guarded": [],
+    "guarded_paths": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/test_crypto_closure_tampers.py",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json"
+    ],
+    "head": "3359cb37ab8705178b6b563e1e894a6aebe633f2",
+    "main": "28f7835c7baeaeddcac568c9eff3517249c00188"
+  },
+  "lake_used": false,
+  "layer": "L1-Init-only",
+  "lean_audit": {
+    "authored_def_count": 11,
+    "authored_theorem_count": 27,
+    "authored_type_count": 1,
+    "compiled_init_deps": 147,
+    "header_imports": [
+      "Init",
+      "Init",
+      "Becoming.Kernel.Modal",
+      "Becoming.Kernel.DissipativeOpen",
+      "Becoming.FinitePrefixFirewall",
+      "Becoming.EvaluativeIndependence",
+      "CryptoClosure.CommitmentAndAntiRewrite"
+    ],
+    "union_axioms": []
+  },
+  "mathlib_allowed": false,
+  "mode": "phase-2-Init-only-lean-j1",
+  "module": "CryptoClosure.PremiseCollapseHeadroom",
+  "python_optimize": 1,
+  "row": "FPC3-Closure5",
+  "scope": "Init-only (0 axioms [], zero Mathlib, zero lake) Closure #5 formalization of sudden computational-assumption collapse vs. CutAt migration headroom, computational-vs-perfect binding separation under adversary capability jumps, and dual firewalls (验 ⊭ finite unbroken history never certifies future hardness; 独 ⊭ migration headroom dynamics never entails normative worth). Rule 2 boundary: does not prove empirical SHA-256 collision resistance or operational migration lead-times; finite logs never certify eternal hardness.",
+  "source_sha256": "ab95a60cd9ec732bb77b45a56f5ad66f56aec3147ef1d7aadf9695d3a3591249",
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "bare_assert_python_hygiene_rejected": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "disallowed_import_drift": "passed",
+    "duplicate_fiber_split_rejected": "passed",
+    "duplicate_finite_prefix_rejected": "passed",
+    "duplicate_param_indep_rejected": "passed",
+    "forbidden_mathlib_import": "passed",
+    "forbidden_universal_kernel_import": "passed",
+    "gate3c_firewall_boilerplate_rejected": "passed",
+    "lexical_sorry_injection": "passed",
+    "live_extern_flag_rejected": "passed",
+    "live_propext_leak_rejected": "passed",
+    "live_unsafe_flag_rejected": "passed",
+    "live_unused_premise_rejected": "passed",
+    "market_word_rejected": "passed",
+    "positive_control_comments_and_literals": "passed",
+    "source_hygiene_private_lemma_underscore": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261209T114128.086149Z"
+}

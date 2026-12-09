@@ -19,8 +19,10 @@ from .mirror_core import (
     ProviderConfigError,
     analyze_exchange,
     append_audit_log,
+    audit_ai_claim,
     check_action,
     compute_seven_day_report,
+    format_claim_audit_text,
     format_compact_card,
     format_reflection_text,
     get_scenario,
@@ -194,6 +196,56 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_golden.add_argument("--wasm-path", default=None, help="Optional explicit path to wen-sitop.wasm.")
     p_golden.add_argument("--json", action="store_true", dest="as_json")
+
+    # audit-claim (Closure #3 — AI Claim & Long-Output Audit)
+    p_claim = sub.add_parser(
+        "audit-claim",
+        help="Audit a long AI output, formal-proof announcement, or benchmark claim.",
+    )
+    p_claim.add_argument(
+        "--claim",
+        default=None,
+        help="Claim or AI output text to audit, or '-' to read from stdin.",
+    )
+    p_claim.add_argument(
+        "--evidence",
+        default=None,
+        help="Optional evidence, oracle, or kernel output (text or JSON object).",
+    )
+    p_claim.add_argument(
+        "--sorry-count",
+        type=int,
+        default=None,
+        help="Explicit sorry/admit placeholder count (non-negative integer).",
+    )
+    p_claim.add_argument(
+        "--line-count",
+        type=int,
+        default=None,
+        help="Reported proof/output line count for P2 comprehension budget check.",
+    )
+    p_claim.add_argument(
+        "--independent-checker",
+        default=None,
+        help="Independent kernel checker (e.g. nanoda_bin, comparator, or none).",
+    )
+    p_claim.add_argument(
+        "--physical-scope",
+        default=None,
+        help="Empirical, physical, or deployment boundary conditions (text or JSON object).",
+    )
+    p_claim.add_argument(
+        "--mode",
+        choices=VALID_MODES,
+        default="compact",
+        help="compact (quiet 澄明 / 6-line card) or deep (full claim audit ledger).",
+    )
+    p_claim.add_argument(
+        "--card",
+        action="store_true",
+        help="Force compact 6-line 定/境·略/缺/探/守界 card output.",
+    )
+    p_claim.add_argument("--json", action="store_true", dest="as_json")
 
     return parser
 
@@ -491,6 +543,34 @@ def _cmd_verify_golden(args: argparse.Namespace) -> int:
     return 0 if (res.get("available") and res.get("failed", 0) == 0) else 1
 
 
+def _cmd_audit_claim(args: argparse.Namespace) -> int:
+    claim = args.claim
+    if claim == "-":
+        claim = sys.stdin.read()
+    elif claim is None and not sys.stdin.isatty():
+        claim = sys.stdin.read()
+    if claim is None or not claim.strip():
+        raise ValueError("--claim is required (or pass '-' / pipe text via stdin)")
+
+    evidence = _parse_context_arg(args.evidence)
+    physical_scope = _parse_context_arg(args.physical_scope)
+    res = audit_ai_claim(
+        claim=claim,
+        evidence=evidence,
+        sorry_count=args.sorry_count,
+        line_count=args.line_count,
+        independent_checker=args.independent_checker,
+        physical_scope=physical_scope,
+        mode=args.mode,
+    )
+    if args.as_json:
+        print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
+        return 0
+    use_card = args.card or args.mode == "compact"
+    print(format_compact_card(res) if use_card else format_claim_audit_text(res))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -513,6 +593,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_grow_candidates(args)
         if args.command == "verify-golden":
             return _cmd_verify_golden(args)
+        if args.command == "audit-claim":
+            return _cmd_audit_claim(args)
     except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
