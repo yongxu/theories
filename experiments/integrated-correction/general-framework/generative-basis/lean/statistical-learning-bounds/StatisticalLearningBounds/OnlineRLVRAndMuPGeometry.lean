@@ -1093,7 +1093,7 @@ Preconditioning is not unconditionally safe:
 theorem het_misestimated_noise_amplification_wall {m : ℕ} (L L_hat x₀ : Fin m → ℝ)
     {b : Fin m} {α η σ : ℝ}
     (hα : 0 < α) (hη : 0 < η) (hσ : 0 < σ)
-    (_hLb : 0 < L b) (hLhatPos : 0 < L_hat b)
+    (hLhatPos : 0 < L_hat b)
     (hUnder : L_hat b < (α / 2) * L b) (hx₀ : x₀ b ≠ 0) :
     1 < |1 - α * (L b / L_hat b)| ∧
     (∀ M : ℝ, ∃ t : ℕ, M < |hetPrecondIter α L L_hat x₀ t b|) ∧

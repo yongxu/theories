@@ -45,7 +45,7 @@ spine inside `RobustInternalModelStability`:
 
 4. **Gap 5d — Non-Smooth Contact Switching Blindness (`nonsmooth_contact_gradient_blindness_wall`):**
    - On a piecewise-affine contact-switching law `if 0 < x then aFree * x + u else aContact * x + u - jump`
-     (`0 < aFree < 1`, `0 < jump`), every free-space state `x₀ > 0` has exact smooth derivative
+     (`0 < aFree`, `0 < jump`), every free-space state `x₀ > 0` has exact smooth derivative
      `aFree` and smooth extrapolation remains `> 0` forever, yet the map is discontinuous at
      `x = 0` (`¬ ContinuousAt ... 0`) and suffers an unpredicted `-jump` impact drop.
 
@@ -511,13 +511,17 @@ theorem kl_control_passive_drift_limit {U : Type*} (S : Finset U) (π L : U → 
   exact ⟨hLawTend, hLossTend, fun B hB => hLossTend.eventually (Ioi_mem_nhds hB)⟩
 
 /-- **Gap 5b Dual Temperature Walls (`kl_control_dual_temperature_walls`):**
-Unifies the two failure walls flanking `λ ∈ (0, ∞)` in KL-control / MPPI:
+Unifies the two failure walls flanking `λ ∈ (0, ∞)` in KL-control / MPPI and proves strict separation
+across the temperature extremes:
 1. **Value limits:** `λ → 0⁺` collapses value to the reckless infimum `-S.sup' hNe (-L)`, while
    `λ → +∞` collapses value to passive expected loss `∑ u ∈ S, π u * L u`.
 2. **High-temperature passive drift wall (`λ → +∞`):** `mppiOptimalLaw S π L lam u → π u` and
    expected loss violates any threshold `B < ∑ u ∈ S, π u * L u` for all sufficiently large `λ`.
 3. **Low-temperature reckless zero-support wall (`λ → 0⁺`):** on a 2-trajectory space `Bool` with
-   `L₂ true < L₂ false`, backup mode weight collapses to `0` and optimal mode concentrates to `1`. -/
+   `L₂ true < L₂ false`, backup mode weight collapses to `0` and optimal mode concentrates to `1`.
+4. **Strict temperature-regime separation:** the optimal-mode cost `L₂ true` lies strictly below the
+   passive prior expectation `∑ u, π₂ u * L₂ u`, and the backup-mode weight lies strictly below
+   `π₂ false / 2` near `λ → 0⁺` while lying strictly above `π₂ false / 2` as `λ → +∞`. -/
 theorem kl_control_dual_temperature_walls {U : Type*} (S : Finset U) (hNe : S.Nonempty)
     (π L : U → ℝ) (hπ : IsFullSupportPrior S π) :
     (Filter.Tendsto (fun lam => klControlValue S π L lam)
@@ -534,10 +538,38 @@ theorem kl_control_dual_temperature_walls {U : Type*} (S : Finset U) (hNe : S.No
       Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π₂ L₂ lam false)
         (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) ∧
       Filter.Tendsto (fun lam => mppiOptimalLaw Finset.univ π₂ L₂ lam true)
-        (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)) :=
-  ⟨kl_control_value_limits S hNe π L hπ,
-   kl_control_passive_drift_limit S π L hπ,
-   kl_control_low_temp_collapse⟩
+        (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)) ∧
+    (∀ (π₂ L₂ : Bool → ℝ), IsFullSupportPrior Finset.univ π₂ → L₂ true < L₂ false →
+      L₂ true < ∑ u : Bool, π₂ u * L₂ u ∧
+      (∀ᶠ lam₁ in nhdsWithin 0 (Set.Ioi 0),
+        mppiOptimalLaw Finset.univ π₂ L₂ lam₁ false < π₂ false / 2) ∧
+      (∀ᶠ lam₂ in Filter.atTop,
+        π₂ false / 2 < mppiOptimalLaw Finset.univ π₂ L₂ lam₂ false)) := by
+  have hVal := kl_control_value_limits S hNe π L hπ
+  have hDrift := kl_control_passive_drift_limit S π L hπ
+  have hSep : ∀ (π₂ L₂ : Bool → ℝ), IsFullSupportPrior Finset.univ π₂ → L₂ true < L₂ false →
+      L₂ true < ∑ u : Bool, π₂ u * L₂ u ∧
+      (∀ᶠ lam₁ in nhdsWithin 0 (Set.Ioi 0),
+        mppiOptimalLaw Finset.univ π₂ L₂ lam₁ false < π₂ false / 2) ∧
+      (∀ᶠ lam₂ in Filter.atTop,
+        π₂ false / 2 < mppiOptimalLaw Finset.univ π₂ L₂ lam₂ false) := by
+    intro π₂ L₂ hπ₂ hLt
+    have hLow := kl_control_low_temp_collapse π₂ L₂ hπ₂ hLt
+    have hDrift₂ := kl_control_passive_drift_limit Finset.univ π₂ L₂ hπ₂
+    have hPiFalsePos : 0 < π₂ false := hπ₂.1 false (Finset.mem_univ false)
+    have hStrictGap : L₂ true < ∑ u : Bool, π₂ u * L₂ u := by
+      have hSumOne : π₂ false + π₂ true = 1 := by
+        simpa [Fintype.sum_bool] using hπ₂.2
+      rw [Fintype.sum_bool]
+      nlinarith
+    have hEvLow : ∀ᶠ lam₁ in nhdsWithin 0 (Set.Ioi 0),
+        mppiOptimalLaw Finset.univ π₂ L₂ lam₁ false < π₂ false / 2 :=
+      hLow.1.eventually (Iio_mem_nhds (by linarith))
+    have hEvHigh : ∀ᶠ lam₂ in Filter.atTop,
+        π₂ false / 2 < mppiOptimalLaw Finset.univ π₂ L₂ lam₂ false :=
+      (hDrift₂.1 false (Finset.mem_univ false)).eventually (Ioi_mem_nhds (by linarith))
+    exact ⟨hStrictGap, hEvLow, hEvHigh⟩
+  exact ⟨hVal, hDrift, kl_control_low_temp_collapse, hSep⟩
 
 end KLControlAndMPPI
 
@@ -718,7 +750,7 @@ noncomputable def contactSwitchNext (aFree aContact jump x u : ℝ) : ℝ :=
   if 0 < x then aFree * x + u else aContact * x + u - jump
 
 /-- **Gap 5d Wall (`nonsmooth_contact_gradient_blindness_wall`):**
-For any free-space contraction `aFree ∈ (0, 1)`, contact slope `aContact`, and impact jump `jump > 0`:
+For any positive free-space slope `aFree > 0`, contact slope `aContact`, and impact jump `jump > 0`:
 1. At every free-space state `x₀ > 0`, `contactSwitchNext` is locally identical to `aFree * x + u`
    and has exact smooth derivative `aFree`.
 2. Smooth unforced free-space extrapolation `freeLin x = aFree * x` keeps every `x₀ > 0` strictly
@@ -727,7 +759,7 @@ For any free-space contraction `aFree ∈ (0, 1)`, contact slope `aContact`, and
    and diverges from the smooth extrapolation by exact impact jump `jump` (`-jump < -(jump / 2) < 0`
    at `u = 0`). -/
 theorem nonsmooth_contact_gradient_blindness_wall
-    {aFree aContact jump : ℝ} (haPos : 0 < aFree) (_haLt : aFree < 1) (hJump : 0 < jump) :
+    {aFree aContact jump : ℝ} (haPos : 0 < aFree) (hJump : 0 < jump) :
     (∀ (x₀ u : ℝ), 0 < x₀ →
       HasDerivAt (fun x => contactSwitchNext aFree aContact jump x u) aFree x₀) ∧
     (∀ (x₀ : ℝ) (t : ℕ), 0 < x₀ →
