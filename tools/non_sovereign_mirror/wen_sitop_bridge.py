@@ -1,11 +1,12 @@
 """Optional auto-detected `wen-sitop.wasm` single-source verifier hook for Open Mirror.
 
 Default runtime stays 100% pure Python 3 stdlib with zero external dependencies.
-When local `node` and `wen-sitop.wasm` (or `daoli-wasm/wen-sitop/bundle.mjs` +
-`daoli-wasm/web/dist/wen-stage2.wasm`) are present and opt-in/auto-detected,
+When local `node` and `wen-sitop.wasm` (or `wen/wen-sitop/bundle.mjs` /
+`daoli-wasm/wen-sitop/bundle.mjs` + `wen-stage2.wasm`) are present and opt-in/auto-detected,
 this bridge invokes the 0-import, 0-float, 4-export `daoli-wasm` buffer ABI
 (`daoli_reset`, `daoli_alloc`, `daoli_invoke`, `memory`) and cross-checks parity
-against the shared golden vectors in `spec/wenli_sitop_golden_v1.json`.
+against the shared golden vectors in `wen/spec/wenli_sitop_golden_v1.json` (fallback
+`spec/wenli_sitop_golden_v1.json`).
 """
 
 from __future__ import annotations
@@ -84,80 +85,151 @@ process.stdout.write(outBuf);
 """.strip()
 
 
+_WEN_ROOT_DIRS: tuple[str, ...] = ("wen", "daoli-wasm")
+
+
+def _find_repo_root(start_path: str | Path | None = None) -> Path:
+    """Discover repo root by walking upward for `wen/` or `daoli-wasm/` (depth-independent).
+
+    Works identically from depth 2 (`tools/non_sovereign_mirror/`) and depth 1 (`mirror/`),
+    as well as nested test modules, without hardcoded `parents[k]` depth assumptions.
+    """
+    anchor = Path(start_path).resolve() if start_path is not None else Path(__file__).resolve()
+    start_dir = anchor if anchor.is_dir() else anchor.parent
+    candidates = [start_dir, *start_dir.parents]
+    for p in candidates:
+        if (p / "wen").is_dir() or (p / "daoli-wasm").is_dir():
+            return p
+    for p in candidates:
+        if (p / "spec").is_dir() or (p / ".git").exists():
+            return p
+    return start_dir.parents[1] if len(start_dir.parents) > 1 else start_dir
+
+
 def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[2]
+    return _find_repo_root()
 
 
-def _common_repo_roots() -> list[Path]:
+def _common_repo_roots(start_path: str | Path | None = None) -> list[Path]:
     """Return current repo root plus git common-dir parent (for APFS CoW worktrees)."""
-    root = _repo_root()
+    root = _find_repo_root(start_path)
     roots = [root]
-    try:
-        cp = subprocess.run(
-            ["git", "rev-parse", "--git-common-dir"],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            timeout=2.0,
-            check=False,
-        )
-        if cp.returncode == 0 and cp.stdout.strip():
-            gc = Path(cp.stdout.strip())
-            if not gc.is_absolute():
-                gc = (root / gc).resolve()
-            common_parent = gc.parent
-            if common_parent.is_dir() and common_parent not in roots:
-                roots.append(common_parent)
-    except Exception:
-        pass
+    if (root / ".git").exists():
+        try:
+            cp = subprocess.run(
+                ["git", "rev-parse", "--git-common-dir"],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                timeout=2.0,
+                check=False,
+            )
+            if cp.returncode == 0 and cp.stdout.strip():
+                gc = Path(cp.stdout.strip())
+                if not gc.is_absolute():
+                    gc = (root / gc).resolve()
+                common_parent = gc.parent
+                if common_parent.is_dir() and common_parent not in roots:
+                    roots.append(common_parent)
+        except Exception:
+            pass
     return roots
 
 
-def find_wen_sitop_wasm(explicit_path: str | Path | None = None) -> Path | None:
-    """Locate prebuilt local `wen-sitop.wasm` if present."""
+def find_spec_file(
+    filename: str,
+    *,
+    explicit_path: str | Path | None = None,
+    repo_roots: list[Path] | None = None,
+) -> Path | None:
+    """Resolve a shared spec JSON file across dual layouts (`wen/spec/` -> `spec/`)."""
+    if explicit_path:
+        p = Path(explicit_path)
+        return p if p.is_file() else None
+    roots = repo_roots if repo_roots is not None else _common_repo_roots()
+    for root in roots:
+        for rel in (Path("wen") / "spec" / filename, Path("spec") / filename):
+            cand = root / rel
+            if cand.is_file():
+                return cand
+    return None
+
+
+def find_wen_sitop_wasm(
+    explicit_path: str | Path | None = None,
+    *,
+    repo_roots: list[Path] | None = None,
+) -> Path | None:
+    """Locate prebuilt local `wen-sitop.wasm` (`wen/` -> `daoli-wasm/`, `web/dist/` before `target/`)."""
     candidates: list[Path] = []
     if explicit_path:
         candidates.append(Path(explicit_path))
     env_path = os.environ.get("OPEN_MIRROR_WEN_SITOP_WASM", "").strip()
     if env_path:
         candidates.append(Path(env_path))
-    for root in _common_repo_roots():
-        candidates.extend(
-            [
-                root / "daoli-wasm" / "wen-sitop" / "wen-sitop.wasm",
-                root / "daoli-wasm" / "target" / "wen-sitop" / "wen-sitop.wasm",
-                root / "daoli-wasm" / "target" / "phase4b" / "wen-sitop.wasm",
-                root / "daoli-wasm" / "web" / "dist" / "wen-sitop.wasm",
-                root / "daoli-wasm" / "web" / "wen-sitop.wasm",
-            ]
-        )
+    roots = repo_roots if repo_roots is not None else _common_repo_roots()
+    for root in roots:
+        for wen_dir in _WEN_ROOT_DIRS:
+            base = root / wen_dir
+            candidates.extend(
+                [
+                    base / "web" / "dist" / "wen-sitop.wasm",
+                    base / "wen-sitop" / "wen-sitop.wasm",
+                    base / "web" / "wen-sitop.wasm",
+                    base / "target" / "wen-sitop" / "wen-sitop.wasm",
+                    base / "target" / "phase4b" / "wen-sitop.wasm",
+                ]
+            )
     for cand in candidates:
         if cand.is_file():
             return cand
     return None
 
 
-def find_wen_sitop_bundle_and_stage2() -> tuple[Path, Path] | None:
-    """Locate `daoli-wasm/wen-sitop/bundle.mjs` + `daoli-wasm/web/dist/wen-stage2.wasm` for live self-hosted compile."""
+def find_wen_sitop_bundle_and_stage2(
+    *,
+    repo_roots: list[Path] | None = None,
+) -> tuple[Path, Path] | None:
+    """Locate `{wen,daoli-wasm}/wen-sitop/bundle.mjs` + `wen-stage2.wasm` for live self-hosted compile."""
+    roots = repo_roots if repo_roots is not None else _common_repo_roots()
     bundle_path: Path | None = None
     stage2_path: Path | None = None
     env_bundle = os.environ.get("OPEN_MIRROR_WEN_SITOP_BUNDLE", "").strip()
     if env_bundle and Path(env_bundle).is_file():
         bundle_path = Path(env_bundle)
-    for root in _common_repo_roots():
-        if bundle_path is None:
-            cand_b = root / "daoli-wasm" / "wen-sitop" / "bundle.mjs"
-            if cand_b.is_file():
-                bundle_path = cand_b
-        if stage2_path is None:
-            for rel in (
-                Path("daoli-wasm/web/dist/wen-stage2.wasm"),
-                Path("daoli-wasm/target/phase4b/wen-stage2.wasm"),
-            ):
-                cand_s = root / rel
-                if cand_s.is_file():
-                    stage2_path = cand_s
-                    break
+
+    if bundle_path is None:
+        # Prefer a matched (bundle.mjs, wen-stage2.wasm) pair inside the same wen/ or daoli-wasm/ tree
+        for root in roots:
+            for wen_dir in _WEN_ROOT_DIRS:
+                base = root / wen_dir
+                cand_b = base / "wen-sitop" / "bundle.mjs"
+                if not cand_b.is_file():
+                    continue
+                for rel in (
+                    Path("web") / "dist" / "wen-stage2.wasm",
+                    Path("target") / "phase4b" / "wen-stage2.wasm",
+                ):
+                    cand_s = base / rel
+                    if cand_s.is_file():
+                        return cand_b, cand_s
+
+    for root in roots:
+        for wen_dir in _WEN_ROOT_DIRS:
+            base = root / wen_dir
+            if bundle_path is None:
+                cand_b = base / "wen-sitop" / "bundle.mjs"
+                if cand_b.is_file():
+                    bundle_path = cand_b
+            if stage2_path is None:
+                for rel in (
+                    Path("web") / "dist" / "wen-stage2.wasm",
+                    Path("target") / "phase4b" / "wen-stage2.wasm",
+                ):
+                    cand_s = base / rel
+                    if cand_s.is_file():
+                        stage2_path = cand_s
+                        break
     if bundle_path is not None and stage2_path is not None:
         return bundle_path, stage2_path
     return None
@@ -165,6 +237,8 @@ def find_wen_sitop_bundle_and_stage2() -> tuple[Path, Path] | None:
 
 def find_node_binary() -> str | None:
     """Return path to local `node` executable (preferring pinned Node 23), or None."""
+    if os.environ.get("PATH") == "":
+        return None
     pinned = "/opt/homebrew/Cellar/node/23.11.0/bin/node"
     if os.path.isfile(pinned) and os.access(pinned, os.X_OK):
         return pinned
@@ -326,15 +400,17 @@ def probe_wen_sitop_verifier(
     return out
 
 
-def find_golden_vectors_path(explicit_path: str | Path | None = None) -> Path | None:
-    if explicit_path:
-        p = Path(explicit_path)
-        return p if p.is_file() else None
-    for root in _common_repo_roots():
-        cand = root / "spec" / "wenli_sitop_golden_v1.json"
-        if cand.is_file():
-            return cand
-    return None
+def find_golden_vectors_path(
+    explicit_path: str | Path | None = None,
+    *,
+    repo_roots: list[Path] | None = None,
+) -> Path | None:
+    """Locate `wenli_sitop_golden_v1.json` across dual layouts (`wen/spec/` -> `spec/`)."""
+    return find_spec_file(
+        "wenli_sitop_golden_v1.json",
+        explicit_path=explicit_path,
+        repo_roots=repo_roots,
+    )
 
 
 def verify_mirror_golden_vectors(
