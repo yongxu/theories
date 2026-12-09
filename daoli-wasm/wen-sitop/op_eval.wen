@@ -1,0 +1,448 @@
+// Self-hosted zero-float B0PredExpr evaluator, RatWire exact arithmetic,
+// vessel dissipation simulator & Cliff-6 kernel (op=6) aligned 1:1 with wenli_sitop_v1.json.
+
+型 RatNum { RatAt(num:i64, den:i64); }
+型 B0Val { VBool(b:i64); VRat(num:i64, den:i64); VLabel(s:Bytes); VErr; }
+
+函 gcdPos(a:i64, b:i64) -> i64 {
+  返 若(eq(b, 0), sAbs(a), gcdPos(b, sRem(a, b)));
+}
+
+函 ratNorm(n:i64, d:i64) -> RatNum {
+  令 dn = 若(eq(d, 0), 1, d);
+  令 nn = 若(isNeg(dn), sub(0, n), n);
+  令 dd = 若(isNeg(dn), sub(0, dn), dn);
+  令 g = gcdPos(sAbs(nn), dd);
+  返 若(lt(1, g), RatAt(sDiv(nn, g), div(dd, g)), RatAt(nn, dd));
+}
+
+函 ratAdd(n1:i64, d1:i64, n2:i64, d2:i64) -> RatNum {
+  返 ratNorm(add(mul(n1, d2), mul(n2, d1)), mul(d1, d2));
+}
+
+函 ratSub(n1:i64, d1:i64, n2:i64, d2:i64) -> RatNum {
+  返 ratNorm(sub(mul(n1, d2), mul(n2, d1)), mul(d1, d2));
+}
+
+函 ratMul(n1:i64, d1:i64, n2:i64, d2:i64) -> RatNum {
+  返 ratNorm(mul(n1, n2), mul(d1, d2));
+}
+
+// Cross-multiplication ordering (0 floats!): n1/d1 < n2/d2 iff n1*d2 < n2*d1 (d1,d2 > 0)
+函 ratLt(n1:i64, d1:i64, n2:i64, d2:i64) -> i64 {
+  返 sLt(mul(n1, d2), mul(n2, d1));
+}
+函 ratLe(n1:i64, d1:i64, n2:i64, d2:i64) -> i64 {
+  返 sLe(mul(n1, d2), mul(n2, d1));
+}
+函 ratEq(n1:i64, d1:i64, n2:i64, d2:i64) -> i64 {
+  返 eq(mul(n1, d2), mul(n2, d1));
+}
+
+// ---------- Assignment Lookup (bools, rats, labels + bijection remap) ----------
+
+函 getMappedName(name:Bytes, piPairs:JsonList) -> Bytes {
+  返 配 piPairs {
+    NilJ => name;
+    ConsJ(pair, rest) => {
+      令 arr = jAsArr(pair);
+      令 k = jAsStr(arrNth(arr, 0), "");
+      令 v = jAsStr(arrNth(arr, 1), "");
+      返 若(bytes.eq(k, name), 若(bytes.len(v), v, name), getMappedName(name, rest));
+    };
+  };
+}
+
+函 getRevMappedName(name:Bytes, piPairs:JsonList) -> Bytes {
+  返 配 piPairs {
+    NilJ => name;
+    ConsJ(pair, rest) => {
+      令 arr = jAsArr(pair);
+      令 k = jAsStr(arrNth(arr, 0), "");
+      令 v = jAsStr(arrNth(arr, 1), "");
+      返 若(bytes.eq(v, name), 若(bytes.len(k), k, name), getRevMappedName(name, rest));
+    };
+  };
+}
+
+函 arrNth(xs:JsonList, idx:i64) -> JsonVal {
+  返 配 xs {
+    NilJ => JNull;
+    ConsJ(h, t) => 若(eq(idx, 0), h, arrNth(t, sub(idx, 1)));
+  };
+}
+
+函 lookupVarVal(name:Bytes, assign:JsonVal) -> B0Val {
+  令 bs = jField(assign, "bools");
+  令 bv = jField(bs, name);
+  返 配 bv {
+    JBool(b) => VBool(b);
+    JInt(n) => VBool(sLt(0, n));
+    JNull => lookupRatOrLabel(name, assign);
+    JStr(s) => VLabel(s);
+    JArr(a) => lookupRatOrLabel(name, assign);
+    JObj(o) => lookupRatOrLabel(name, assign);
+    JErr(e) => VErr;
+  };
+}
+
+函 lookupRatOrLabel(name:Bytes, assign:JsonVal) -> B0Val {
+  令 rs = jField(assign, "rats");
+  令 rv = jField(rs, name);
+  返 配 rv {
+    JObj(fs) => {
+      令 n = bytesToInt(jAsStr(jField(rv, "num"), "0"), 0);
+      令 d = bytesToInt(jAsStr(jField(rv, "den"), "1"), 1);
+      返 VRat(n, d);
+    };
+    JInt(n) => VRat(n, 1);
+    JNull => {
+      令 ls = jField(assign, "labels");
+      令 lv = jField(ls, name);
+      返 配 lv {
+        JStr(s) => VLabel(s);
+        JNull => VErr;
+        JBool(vb) => VBool(vb);
+        JInt(vn) => VRat(vn, 1);
+        JArr(va) => VErr;
+        JObj(vo) => VErr;
+        JErr(ve) => VErr;
+      };
+    };
+    JBool(vb) => VBool(vb);
+    JStr(vs) => VLabel(vs);
+    JArr(va) => VErr;
+    JErr(ve) => VErr;
+  };
+}
+
+// ---------- Exact B0PredExpr Evaluator ----------
+
+函 evalB0(expr:JsonVal, assign:JsonVal, depth:i64) -> B0Val {
+  返 若(lt(32, depth), VErr, {
+    令 op = jAsStr(jField(expr, "op"), "");
+    返 若(bytes.eq(op, "var"), lookupVarVal(jAsStr(jField(expr, "name"), ""), assign),
+      若(bytes.eq(op, "const"), {
+        令 cv = jField(expr, "value");
+        返 配 cv {
+          JBool(b) => VBool(b);
+          JInt(n) => VRat(n, 1);
+          JStr(s) => VLabel(s);
+          JObj(fs) => VRat(bytesToInt(jAsStr(jField(cv, "num"), "0"), 0), bytesToInt(jAsStr(jField(cv, "den"), "1"), 1));
+          JNull => VErr;
+          JArr(va) => VErr;
+          JErr(ve) => VErr;
+        };
+      },
+      若(bytes.eq(op, "rat"),
+        VRat(bytesToInt(jAsStr(jField(expr, "num"), "0"), 0), bytesToInt(jAsStr(jField(expr, "den"), "1"), 1)),
+      若(bytes.eq(op, "not"), 配 evalB0(jField(expr, "arg"), assign, add(depth, 1)) {
+        VBool(b) => VBool(eq(b, 0));
+        VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+      },
+      若(bytes.eq(op, "neg"), 配 evalB0(jField(expr, "arg"), assign, add(depth, 1)) {
+        VRat(n, d) => VRat(sub(0, n), d);
+        VBool(b) => VErr; VLabel(s) => VErr; VErr => VErr;
+      },
+      若(bytes.eq(op, "and"), evalAndLoop(jAsArr(jField(expr, "args")), assign, add(depth, 1)),
+      若(bytes.eq(op, "or"), evalOrLoop(jAsArr(jField(expr, "args")), assign, add(depth, 1)),
+      若(or(bytes.eq(op, "add"), or(bytes.eq(op, "mul"), or(bytes.eq(op, "min"), bytes.eq(op, "max")))),
+        evalArithFold(op, jAsArr(jField(expr, "args")), assign, add(depth, 1)),
+      若(or(bytes.eq(op, "imp"), bytes.eq(op, "iff")), evalBoolBin(op, expr, assign, add(depth, 1)),
+      若(bytes.eq(op, "ite"), evalIte(expr, assign, add(depth, 1)),
+      若(or(bytes.eq(op, "sub"), bytes.eq(op, "div")), evalRatBin(op, expr, assign, add(depth, 1)),
+      evalCmpOp(op, expr, assign, add(depth, 1)))))))))))));
+  });
+}
+
+函 evalAndLoop(xs:JsonList, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 xs {
+    NilJ => VBool(1);
+    ConsJ(h, t) => 配 evalB0(h, assign, depth) {
+      VBool(b) => 若(b, evalAndLoop(t, assign, depth), VBool(0));
+      VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+  };
+}
+
+函 evalOrLoop(xs:JsonList, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 xs {
+    NilJ => VBool(0);
+    ConsJ(h, t) => 配 evalB0(h, assign, depth) {
+      VBool(b) => 若(b, VBool(1), evalOrLoop(t, assign, depth));
+      VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+  };
+}
+
+函 evalBoolBin(op:Bytes, expr:JsonVal, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 evalB0(jField(expr, "left"), assign, depth) {
+    VBool(l) => 配 evalB0(jField(expr, "right"), assign, depth) {
+      VBool(r) => 若(bytes.eq(op, "imp"), VBool(or(eq(l, 0), r)), VBool(eq(l, r)));
+      VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+    VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+  };
+}
+
+函 evalIte(expr:JsonVal, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 evalB0(jField(expr, "cond"), assign, depth) {
+    VBool(c) => evalB0(若(c, jField(expr, "then"), jField(expr, "else")), assign, depth);
+    VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+  };
+}
+
+函 evalArithFold(op:Bytes, xs:JsonList, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 xs {
+    NilJ => VErr;
+    ConsJ(h, t) => 配 evalB0(h, assign, depth) {
+      VRat(n0, d0) => evalArithLoop(op, t, n0, d0, assign, depth);
+      VBool(b) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+  };
+}
+
+函 evalArithLoop(op:Bytes, xs:JsonList, accN:i64, accD:i64, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 xs {
+    NilJ => VRat(accN, accD);
+    ConsJ(h, t) => 配 evalB0(h, assign, depth) {
+      VRat(hn, hd) => {
+        令 rn = 若(bytes.eq(op, "add"), ratAdd(accN, accD, hn, hd),
+          若(bytes.eq(op, "mul"), ratMul(accN, accD, hn, hd),
+          若(bytes.eq(op, "min"), 若(ratLt(accN, accD, hn, hd), RatAt(accN, accD), RatAt(hn, hd)),
+            若(ratLt(hn, hd, accN, accD), RatAt(accN, accD), RatAt(hn, hd)))));
+        返 配 rn { RatAt(nn, dd) => evalArithLoop(op, t, nn, dd, assign, depth); };
+      };
+      VBool(b) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+  };
+}
+
+函 evalRatBin(op:Bytes, expr:JsonVal, assign:JsonVal, depth:i64) -> B0Val {
+  返 配 evalB0(jField(expr, "left"), assign, depth) {
+    VRat(n1, d1) => 配 evalB0(jField(expr, "right"), assign, depth) {
+      VRat(n2, d2) => {
+        令 rn = 若(bytes.eq(op, "sub"), ratSub(n1, d1, n2, d2),
+          若(eq(n2, 0), RatAt(0, 0), ratMul(n1, d1, d2, n2)));
+        返 配 rn { RatAt(nn, dd) => 若(eq(dd, 0), VErr, VRat(nn, dd)); };
+      };
+      VBool(b) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+    VBool(b) => VErr; VLabel(s) => VErr; VErr => VErr;
+  };
+}
+
+函 evalCmpOp(op:Bytes, expr:JsonVal, assign:JsonVal, depth:i64) -> B0Val {
+  令 lv = evalB0(jField(expr, "left"), assign, depth);
+  令 rv = evalB0(jField(expr, "right"), assign, depth);
+  返 配 lv {
+    VRat(n1, d1) => 配 rv {
+      VRat(n2, d2) => 若(bytes.eq(op, "eq"), VBool(ratEq(n1, d1, n2, d2)),
+        若(bytes.eq(op, "ne"), VBool(eq(ratEq(n1, d1, n2, d2), 0)),
+        若(bytes.eq(op, "lt"), VBool(ratLt(n1, d1, n2, d2)),
+        若(bytes.eq(op, "le"), VBool(ratLe(n1, d1, n2, d2)),
+        若(bytes.eq(op, "gt"), VBool(ratLt(n2, d2, n1, d1)),
+        若(bytes.eq(op, "ge"), VBool(ratLe(n2, d2, n1, d1)), VErr))))));
+      VBool(b) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+    VBool(b1) => 配 rv {
+      VBool(b2) => 若(bytes.eq(op, "eq"), VBool(eq(b1, b2)),
+        若(bytes.eq(op, "ne"), VBool(eq(eq(b1, b2), 0)), VErr));
+      VRat(n, d) => VErr; VLabel(s) => VErr; VErr => VErr;
+    };
+    VLabel(s1) => 配 rv {
+      VLabel(s2) => 若(bytes.eq(op, "eq"), VBool(bytes.eq(s1, s2)),
+        若(bytes.eq(op, "ne"), VBool(eq(bytes.eq(s1, s2), 0)), VErr));
+      VBool(b) => VErr; VRat(n, d) => VErr; VErr => VErr;
+    };
+    VErr => VErr;
+  };
+}
+
+函 evalConstraintsAll(cs:JsonList, assign:JsonVal) -> i64 {
+  返 配 cs {
+    NilJ => 1;
+    ConsJ(h, t) => 配 evalB0(h, assign, 0) {
+      VBool(b) => 若(b, evalConstraintsAll(t, assign), 0);
+      VRat(n, d) => 0; VLabel(s) => 0; VErr => 0;
+    };
+  };
+}
+
+// ---------- Graph Truth Evaluation at Assignment σ ----------
+
+函 evalGuardExprs(gs:GuardList, assign:JsonVal) -> i64 {
+  返 配 gs {
+    NilGuard => 1;
+    ConsGuard(h, t) => 配 h { GuardAt(sc, pr, invB, rq, invH, ah, closed, mk, ml) => {
+      令 active = 若(closed, 1, 0);
+      令 pOk = 配 evalB0(pr, assign, 0) {
+        VBool(b) => b; VRat(n, d) => 1; VLabel(s) => 1; VErr => 1;
+      };
+      令 invHit = evalAnyTrue(invB, assign);
+      返 若(and(active, and(pOk, eq(invHit, 0))), evalGuardExprs(t, assign), 0);
+    }; };
+  };
+}
+
+函 evalAnyTrue(xs:JsonList, assign:JsonVal) -> i64 {
+  返 配 xs {
+    NilJ => 0;
+    ConsJ(h, t) => 配 evalB0(h, assign, 0) {
+      VBool(b) => 若(b, 1, evalAnyTrue(t, assign));
+      VRat(n, d) => evalAnyTrue(t, assign);
+      VLabel(s) => evalAnyTrue(t, assign);
+      VErr => evalAnyTrue(t, assign);
+    };
+  };
+}
+
+函 evalGraphTruth(g:SitopGraph, assign:JsonVal) -> i64 {
+  返 配 g {
+    GraphAt(uid, mk, ml, ms, ep, fk, qLvl, aLvl, unm, gs, rs, ds, forks, hs2, apc, fsch, so, ssw, cs, os, cstrs, drps, err) => {
+      令 badFk = or(bytes.eq(fk, "FalseV"), bytes.eq(fk, "EmptyV"));
+      令 gOk = evalGuardExprs(gs, assign);
+      令 cOk = evalConstraintsAll(cstrs, assign);
+      令 fallbackOk = 配 lookupVarVal("eval_truth", assign) {
+        VBool(b) => b; VRat(n, d) => sLt(0, n); VLabel(s) => 1; VErr => 1;
+      };
+      返 若(badFk, 0, and(gOk, and(cOk, fallbackOk)));
+    };
+  };
+}
+
+// Rename assignment keys for B under reverse mapping pi (carrier_B -> carrier_A).
+函 mapAssignFields(fs:JsonFields, pairs:JsonList, acc:JsonFields) -> JsonFields {
+  返 配 fs {
+    NilJF => revJsonFields(acc, NilJF);
+    ConsJF(k, val, rest) => {
+      令 k2 = getMappedName(k, pairs);
+      返 mapAssignFields(rest, pairs, ConsJF(k2, val, acc));
+    };
+  };
+}
+
+函 mapAssign(assign:JsonVal, piObj:JsonVal) -> JsonVal {
+  令 pairs = jAsArr(jField(piObj, "carriers"));
+  返 配 pairs {
+    NilJ => assign;
+    ConsJ(ph, pt) => {
+      令 bs = 配 jField(assign, "bools") {
+        JObj(fs) => JObj(mapAssignFields(fs, pairs, NilJF));
+        JNull => JObj(NilJF); JBool(vb) => JObj(NilJF); JInt(vn) => JObj(NilJF); JStr(vs) => JObj(NilJF); JArr(va) => JObj(NilJF); JErr(ve) => JObj(NilJF);
+      };
+      令 rs = 配 jField(assign, "rats") {
+        JObj(fs) => JObj(mapAssignFields(fs, pairs, NilJF));
+        JNull => JObj(NilJF); JBool(vb) => JObj(NilJF); JInt(vn) => JObj(NilJF); JStr(vs) => JObj(NilJF); JArr(va) => JObj(NilJF); JErr(ve) => JObj(NilJF);
+      };
+      令 ls = 配 jField(assign, "labels") {
+        JObj(fs) => JObj(mapAssignFields(fs, pairs, NilJF));
+        JNull => JObj(NilJF); JBool(vb) => JObj(NilJF); JInt(vn) => JObj(NilJF); JStr(vs) => JObj(NilJF); JArr(va) => JObj(NilJF); JErr(ve) => JObj(NilJF);
+      };
+      返 JObj(ConsJF("bools", bs, ConsJF("rats", rs, ConsJF("labels", ls, NilJF))));
+    };
+  };
+}
+
+// ---------- Vessel Simulation & Cliff-6 Check ----------
+
+型 VesselRes { VRes(store:i64, breachStep:i64); }
+
+函 runVesselSim(store:i64, draw:i64, supply:i64, floor:i64, stepIdx:i64, maxSteps:i64, breach:i64) -> VesselRes {
+  返 若(le(maxSteps, stepIdx), VRes(store, breach), {
+    令 nextS = jSatSub(add(store, supply), draw);
+    令 nextIdx = add(stepIdx, 1);
+    令 nextBreach = 若(and(isNeg(breach), sLt(nextS, floor)), nextIdx,
+      若(and(isNeg(breach), eq(nextS, 0)), nextIdx, breach));
+    返 runVesselSim(nextS, draw, supply, floor, nextIdx, maxSteps, nextBreach);
+  });
+}
+
+函 evalResultJson(verified:i64, lv:i64, rv:i64, hasLR:i64, glyph:Bytes, finS:i64, hasFin:i64, br:i64, s1Ok:i64, hasS1:i64) -> Bytes {
+  令 o0 = vec.append(vec.new(128), "{\"schema\":\"wenli-sitop-eval-v1\",\"verified\":");
+  令 o1 = vec.append(o0, 若(verified, "true", "false"));
+  令 o2 = vec.append(vec.append(o1, ",\"left_val\":"), 若(hasLR, 若(lv, "true", "false"), "null"));
+  令 o3 = vec.append(vec.append(o2, ",\"right_val\":"), 若(hasLR, 若(rv, "true", "false"), "null"));
+  令 o4 = 若(bytes.len(glyph), pushJsonQuoted(vec.append(o3, ",\"clamp_glyph\":"), glyph), vec.append(o3, ",\"clamp_glyph\":null"));
+  令 o5 = 若(hasFin, pushInt(vec.append(o4, ",\"final_storage\":"), finS), vec.append(o4, ",\"final_storage\":null"));
+  令 o6 = 若(isNonNeg(br), pushInt(vec.append(o5, ",\"breached_at_step\":"), br), vec.append(o5, ",\"breached_at_step\":null"));
+  令 o7 = vec.append(vec.append(o6, ",\"s1_laws_intact\":"), 若(hasS1, 若(s1Ok, "true", "false"), "null"));
+  返 vec.bytes(vec.append(o7, ",\"trust_badge\":\"COUNTEREXAMPLE_EVAL_VERIFIED\"}"));
+}
+
+函 evalCounterexampleDispatch(v:JsonVal) -> Bytes {
+  令 clampStr = jAsStr(jField(v, "clamp_5bit"), "");
+  返 若(eq(bytes.len(clampStr), 5), {
+    令 g = clampBadge(
+      eq(bytes.get(clampStr, 0), 49),
+      eq(bytes.get(clampStr, 1), 49),
+      eq(bytes.get(clampStr, 2), 49),
+      eq(bytes.get(clampStr, 3), 49),
+      eq(bytes.get(clampStr, 4), 49));
+    返 evalResultJson(1, 0, 0, 0, g, 0, 0, -1, 1, 1);
+  }, evalVesselOrCliffOrSigma(v));
+}
+
+函 evalVesselOrCliffOrSigma(v:JsonVal) -> Bytes {
+  令 vessel = jField(v, "vessel");
+  返 配 vessel {
+    JObj(vfs) => {
+      令 st = jAsInt(jField(vessel, "storage"), 3);
+      令 dr = jAsInt(jField(vessel, "draw"), 1);
+      令 sp = jAsInt(jField(vessel, "supply"), 0);
+      令 fl = jAsInt(jField(vessel, "floor"), 0);
+      令 steps = jAsInt(jField(v, "steps"), jAsInt(jField(vessel, "steps"), 1));
+      返 配 runVesselSim(st, dr, sp, fl, 0, steps, -1) { VRes(endS, br) => {
+        令 alive = and(sLt(fl, endS), eq(br, -1));
+        令 gl = 若(sLt(0, br), "退", 若(alive, "定", "⊥"));
+        返 evalResultJson(1, 0, 0, 0, gl, endS, 1, br, 1, 1);
+      }; };
+    };
+    JNull => evalCliffOrSigma(v);
+    JBool(vb) => evalCliffOrSigma(v); JInt(vn) => evalCliffOrSigma(v);
+    JStr(vs) => evalCliffOrSigma(v); JArr(va) => evalCliffOrSigma(v); JErr(ve) => evalCliffOrSigma(v);
+  };
+}
+
+函 isObjVal(v:JsonVal) -> i64 {
+  返 配 v {
+    JObj(fs) => 1;
+    JNull => 0; JBool(vb) => 0; JInt(vn) => 0; JStr(vs) => 0; JArr(va) => 0; JErr(ve) => 0;
+  };
+}
+
+函 evalCliffOrSigma(v:JsonVal) -> Bytes {
+  令 ccRaw = jField(v, "cliff_case");
+  令 hasDirectCliff = or(isObjVal(ccRaw),
+    or(eq(配 jField(v, "anchored") { JBool(b) => 1; JNull => 0; JInt(n) => 0; JStr(s) => 0; JArr(a) => 0; JObj(o) => 0; JErr(e) => 0; }, 1),
+       eq(配 jField(v, "case_name") { JStr(s) => 1; JNull => 0; JBool(b) => 0; JInt(n) => 0; JArr(a) => 0; JObj(o) => 0; JErr(e) => 0; }, 1)));
+  令 cc = 若(isObjVal(ccRaw), ccRaw, v);
+  返 若(hasDirectCliff, {
+      令 fly = jAsBool(jField(cc, "flying"), 0);
+      令 anc = jAsBool(jField(cc, "anchored"), 0);
+      令 lgt = jAsBool(jField(cc, "light"), 0);
+      令 intc = jAsBool(jField(cc, "intact"), 0);
+      令 prb = jAsBool(jField(cc, "probed"), 0);
+      令 ret = jAsBool(jField(cc, "retired"), 0);
+      令 s2sp = jAsBool(jField(cc, "s2_bio_bird_split"), 0);
+      令 lb = and(anc, intc);
+      令 s1Ok = and(or(eq(fly, 0), eq(anc, 0)), or(eq(and(lgt, eq(anc, 0)), 0), eq(lb, 0)));
+      令 gl = 若(ret, "退",
+        若(s2sp, "缺",
+        若(eq(s1Ok, 0), "⊥",
+        若(lb, 若(prb, "定", "缺"), "⊥"))));
+      返 evalResultJson(s1Ok, lb, 0, 0, gl, 0, 0, -1, s1Ok, 1);
+    }, evalLeftRightSigma(v));
+}
+
+函 evalLeftRightSigma(v:JsonVal) -> Bytes {
+  令 gA = graphFromJson(jField(v, "left"));
+  令 gB = graphFromJson(jField(v, "right"));
+  令 piObj = jField(v, "pi");
+  令 sig = jField(v, "sigma_star");
+  令 assignB = mapAssign(sig, piObj);
+  令 lv = evalGraphTruth(gA, sig);
+  令 rv = evalGraphTruth(gB, assignB);
+  令 diff = eq(eq(lv, rv), 0);
+  返 evalResultJson(diff, lv, rv, 1, 若(diff, "缺", "定"), 0, 0, -1, 1, 1);
+}

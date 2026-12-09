@@ -23,8 +23,9 @@ use daoli_elab::slot_dispatch::{
     resolve_glyph_opt, SyntacticSlot,
 };
 use daoli_elab::{
-    elaborate_cgg_hook, parse_module, run_cgg_hooks_suite, run_wall_suite, CacheEntry,
-    CggHookOutcome, CompiledProof, ElabError, GraphProof, CGG_OP8_HOOK_IDS,
+    elaborate_cgg_hook, parse_module, render_dcert_core7, run_cgg_hooks_suite, run_wall_suite,
+    seal_sitop_s1_json, CacheEntry, CggHookOutcome, CompiledProof, ElabError, GraphProof,
+    CGG_OP8_HOOK_IDS,
 };
 use daoli_kernel::{
     encode_dcert, verify_dcert_against_goal_bundle, CertBundle, KernelBudget, Stratum,
@@ -328,6 +329,9 @@ fn proof_to_json(p: &CompiledProof) -> V {
     ]);
     if let Some(ref lean) = p.lean4 {
         obj.insert("lean4", V::String(lean.clone()));
+    }
+    if let Ok(core7) = render_dcert_core7(&p.dcert_bytes, 32_768) {
+        obj.insert("core7_asm", V::String(core7));
     }
     obj
 }
@@ -843,6 +847,7 @@ pub fn invoke_bytes(op: u32, input: &[u8]) -> Vec<u8> {
         }
         7 => invoke_fiber_ir(input),
         8 => invoke_slot_dispatch(input),
+        9 => invoke_sitop_s1_seal(input),
         _ => br#"{"ok":false,"verdict":"REJECTED","code":"E-ABI-UNKNOWN-OP"}"#.to_vec(),
     }
 }
@@ -1258,6 +1263,46 @@ fn invoke_slot_dispatch(input: &[u8]) -> Vec<u8> {
     }
 }
 
+fn invoke_sitop_s1_seal(input: &[u8]) -> Vec<u8> {
+    let Ok(text) = core::str::from_utf8(input) else {
+        return json::stringify(&err_json_value(
+            "REJECTED",
+            "E-ENCODING",
+            "invalid UTF-8 input",
+        ))
+        .into_bytes();
+    };
+    let req_opt = json::parse(text).ok();
+    let export_lean = req_opt
+        .as_ref()
+        .and_then(|v| {
+            v.get("export_lean4")
+                .and_then(|x| x.bool())
+                .or_else(|| v.get("export_lean").and_then(|x| x.bool()))
+        })
+        .unwrap_or(true);
+    let budget_opt = match req_opt.as_ref().map(parse_budget_opt) {
+        Some(Ok(b)) => b,
+        Some(Err((code, msg))) => {
+            return json::stringify(&err_json_value("REJECTED", code, msg)).into_bytes();
+        }
+        None => None,
+    };
+    match seal_sitop_s1_json(text, export_lean, budget_opt.as_ref()) {
+        Ok(sealed) => {
+            let mut obj = proof_to_json(&sealed.proof);
+            obj.insert("goal_origin", V::from("lowered-s1->daoli-goal"));
+            obj.insert("trust_badge", V::from("VERIFIED_S1_DUAL_KERNEL"));
+            obj.insert("goal_kind", V::String(sealed.goal_kind));
+            obj.insert("canonical_s1_wen", V::String(sealed.canonical_s1_wen));
+            obj.insert("dcert_hex", V::String(hex_str(&sealed.proof.dcert_bytes)));
+            obj.insert("goal_dcert_hex", V::String(hex_str(&sealed.proof.goal_bytes)));
+            json::stringify(&obj).into_bytes()
+        }
+        Err(e) => json::stringify(&err_json_value("REJECTED", e.code, &e.message)).into_bytes(),
+    }
+}
+
 #[cfg(target_arch = "wasm32")]
 #[no_mangle]
 pub extern "C" fn daoli_alloc(len: u32) -> u32 {
@@ -1320,6 +1365,12 @@ mod tests {
         let res = json::parse(core::str::from_utf8(&invoke_bytes(1, src)).unwrap()).unwrap();
         assert_eq!(res.get("ok"), Some(&V::Bool(true)));
         assert_eq!(res.str("verdict"), Some("PROVED_VERIFIED"));
+        let core7 = res.str("core7_asm").expect("core7_asm present on op 1");
+        assert!(core7.contains("典[mp]"));
+        assert!(core7.contains("凡"));
+        assert!(core7.contains("函"));
+        assert!(core7.contains("施"));
+        assert!(core7.contains("此_"));
 
         let dcert = invoke_bytes(2, src);
         assert!(dcert.starts_with(b"DCERT\x01"));
