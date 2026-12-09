@@ -5,7 +5,7 @@
     "datasets.py": "d091c1865d2fd4460a028cf63af45d7726ddff04698ce37f68ffb186ba7b662a",
     "verifiers.py": "6914804ffa0128f92d5e4f22733f7f6f56e544f539ab1a2a346b69b0bfae475b",
     "grpo_objectives.py": "b0c527e124d91de645702ac8b042591b4a7eedb7867de788bc1861913fea220e",
-    "modal_track2.py": "d5f0ac80dcbdd31a9af970feb92c81ad45b5a9df0a49a07547f8488c3a6e863f"
+    "modal_track2.py": "a973855bbf6692ba8d613bd66a3592584e365778889133df64643d959626ed8b"
   },
   "firewalls": {
     "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
@@ -27,6 +27,6 @@
       "AntiSelfLocking_GRPO",
       "OverRegularized_Boundary"
     ],
-    "frozen_at_utc": "2026-12-09T20:28:00.651735+00:00"
+    "frozen_at_utc": "2026-12-09T20:28:32.282251+00:00"
   }
 }

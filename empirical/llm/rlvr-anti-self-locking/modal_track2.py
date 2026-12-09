@@ -648,7 +648,7 @@ def _aggregate_arm_means(
     return means
 
 
-def cmd_heldout() -> None:
+def cmd_heldout(*, in_modal_entrypoint: bool = False) -> None:
     kit = _import_kit()
     _ensure_track2_pkg_path()
     from grpo_objectives import evaluate_track2_gates
@@ -667,7 +667,7 @@ def cmd_heldout() -> None:
         guard.check_before_launch(GPU_TIER, est_s, label=label)
 
     starmap_args = [(arm, seed, freeze_sha) for arm, seed, _ in shard_jobs]
-    if getattr(app, "_running_app", None) is not None:
+    if in_modal_entrypoint:
         shard_results = list(run_track2_shard.starmap(starmap_args))
     else:
         with modal.enable_output():
@@ -737,7 +737,7 @@ def main(mode: str = "verify-freeze") -> None:
     elif mode == "verify-freeze":
         cmd_verify_freeze()
     elif mode == "heldout":
-        cmd_heldout()
+        cmd_heldout(in_modal_entrypoint=True)
     else:
         raise ValueError(f"Unsupported mode {mode!r}; expected 'freeze', 'verify-freeze', or 'heldout'")
 
@@ -746,4 +746,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Track 2 RLVR Anti-Self-Locking Modal Runner")
     parser.add_argument("--mode", choices=("freeze", "verify-freeze", "heldout"), default="verify-freeze")
     cli_args = parser.parse_args()
-    main(mode=cli_args.mode)
+    if cli_args.mode == "freeze":
+        cmd_freeze()
+    elif cli_args.mode == "verify-freeze":
+        cmd_verify_freeze()
+    else:
+        cmd_heldout(in_modal_entrypoint=False)
