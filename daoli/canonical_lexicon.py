@@ -532,19 +532,17 @@ CULTURAL_COLLISION_SPELLINGS: tuple[str, ...] = tuple(
 )
 
 
+def _mask_words_longest_first(text: str, words: tuple[str, ...]) -> str:
+    masked = text
+    for w in sorted(words, key=lambda k: (-len(k), k)):
+        masked = masked.replace(w, " ")
+    return masked
+
+
 def detect_unsplit_homographs(clause: str) -> list[dict[str, Any]]:
     """Detect bare unsplit ``当`` / ``常`` homographs in a Chinese clause."""
     leaks: list[dict[str, Any]] = []
-    masked_dang = clause
-    for w in DANG_SAFE_WORDS:
-        masked_dang = masked_dang.replace(w, "")
-    if "当且仅当" in masked_dang:
-        leaks.append({
-            "code": "E-CGG-FW2-DANG-LEAK",
-            "token": "当且仅当",
-            "allowed_splits": ("当@即", "当@今", "当@应"),
-        })
-        masked_dang = masked_dang.replace("当且仅当", "")
+    masked_dang = _mask_words_longest_first(clause, (*DANG_SAFE_WORDS, "当且仅当"))
     if "当" in masked_dang:
         leaks.append({
             "code": "E-CGG-FW2-DANG-LEAK",
@@ -552,9 +550,7 @@ def detect_unsplit_homographs(clause: str) -> list[dict[str, Any]]:
             "allowed_splits": ("当@即", "当@今", "当@应"),
         })
 
-    masked_chang = clause
-    for w in CHANG_SAFE_WORDS:
-        masked_chang = masked_chang.replace(w, "")
+    masked_chang = _mask_words_longest_first(clause, (*CHANG_SAFE_WORDS, "非常道", "非常名"))
     if "常" in masked_chang:
         leaks.append({
             "code": "E-CGG-FW2-CHANG-LEAK",
@@ -753,6 +749,112 @@ CANONICAL_LEXICON_BY_GLYPH: dict[str, CanonicalLexEntry] = {
     entry.glyph: entry for entry in CANONICAL_LEX_ENTRIES
 }
 
+MULTI_FIBER_OPERATOR_GLYPHS: tuple[str, ...] = (
+    "当",
+    "常",
+    "欲",
+    "敢",
+    "应",
+    "宜",
+    "勿",
+    "莫",
+)
+
+_MULTI_FIBER_ALLOWED_SPLITS: dict[str, tuple[str, ...]] = {
+    "当": ("当@即", "当@今", "当@应"),
+    "常": ("常@恒", "常@频", "常@纲"),
+}
+
+
+def _build_multi_fiber_operator_entry(glyph: str) -> dict[str, Any]:
+    entry = CANONICAL_LEXICON_BY_GLYPH[glyph]
+    layers = tuple(
+        dict.fromkeys(
+            str(s["fiber_layer"])
+            for s in entry.senses
+            if "fiber_layer" in s
+        )
+    )
+    senses_by_layer = {
+        layer: tuple(s for s in entry.senses if s.get("fiber_layer") == layer)
+        for layer in layers
+    }
+    return {
+        "glyph": entry.glyph,
+        "category": entry.category,
+        "fiber": entry.fiber,
+        "erlangen": entry.erlangen,
+        "default_stratum": entry.stratum,
+        "unfolding_mode": (
+            entry.unfolding_mode.value if entry.unfolding_mode is not None else None
+        ),
+        "senses": entry.senses,
+        "layers": layers,
+        "senses_by_layer": senses_by_layer,
+        "has_s1_fiber": "S1" in layers,
+        "has_s2_fiber": "S2" in layers,
+        "has_fa_fiber": "法" in layers,
+        "has_s3_fiber": "S3" in layers,
+        "s3_forbid_lean_anchors": True,
+        "s3_lean_anchors": (),
+        "allowed_splits": _MULTI_FIBER_ALLOWED_SPLITS.get(glyph, ()),
+    }
+
+
+MULTI_FIBER_OPERATORS: dict[str, dict[str, Any]] = {
+    glyph: _build_multi_fiber_operator_entry(glyph)
+    for glyph in MULTI_FIBER_OPERATOR_GLYPHS
+    if glyph in CANONICAL_LEXICON_BY_GLYPH
+}
+
+
+def get_multi_fiber_metadata(glyph: str) -> dict[str, Any] | None:
+    """Return full multi-fiber coordinate metadata for ``当/常/欲/敢/应/宜/勿/莫``."""
+    return MULTI_FIBER_OPERATORS.get(glyph)
+
+
+def detect_bare_homograph_leaks(clause: str) -> list[dict[str, Any]]:
+    """Report genuinely unframed bare ``当``/``常`` as multi-fiber ambiguity (``OPEN-LOCUS-MULTI-FIBER`` / ``缺``).
+
+    Closed ``S1`` ``当且仅当`` (``IFF``), safe compounds, explicit ``@`` tags,
+    ``当…则…`` conditionals, and ``既欲V，当A`` / ``既欲V，常守A`` explicit-``Val``
+    ``法`` conditionals are never flagged as leaks.
+    """
+    leaks: list[dict[str, Any]] = []
+    has_fa_val = "既欲" in clause
+
+    masked_dang = _mask_words_longest_first(
+        clause,
+        (*DANG_SAFE_WORDS, "当且仅当", "当今"),
+    )
+    if "当" in masked_dang:
+        is_s1_cond = "则" in clause and not has_fa_val and "应当" not in clause
+        is_fa_cond = has_fa_val
+        if not is_s1_cond and not is_fa_cond:
+            leaks.append({
+                "code": "OPEN-LOCUS-MULTI-FIBER",
+                "token": "当",
+                "epistemic_status": "缺",
+                "status": "UNDECIDED_UNMAPPED_YET",
+                "allowed_splits": ("当@即", "当@今", "当@应"),
+                "candidate_fibers": MULTI_FIBER_OPERATORS["当"]["senses"],
+            })
+
+    masked_chang = _mask_words_longest_first(
+        clause,
+        (*CHANG_SAFE_WORDS, "非常道", "非常名"),
+    )
+    if "常" in masked_chang and not (has_fa_val and "常守" in clause):
+        leaks.append({
+            "code": "OPEN-LOCUS-MULTI-FIBER",
+            "token": "常",
+            "epistemic_status": "缺",
+            "status": "UNDECIDED_UNMAPPED_YET",
+            "allowed_splits": ("常@恒", "常@频", "常@纲"),
+            "candidate_fibers": MULTI_FIBER_OPERATORS["常"]["senses"],
+        })
+    return leaks
+
 
 __all__ = [
     "CANONICAL_LEXICON_BY_GLYPH",
@@ -789,6 +891,8 @@ __all__ = [
     "KernelRoleSlot",
     "KernelStratum",
     "META_DENIAL_MARKERS",
+    "MULTI_FIBER_OPERATORS",
+    "MULTI_FIBER_OPERATOR_GLYPHS",
     "NORMATIVE_MARKERS",
     "PAIRED_POLES",
     "POLYSEMOUS_GLYPHS",
@@ -816,8 +920,10 @@ __all__ = [
     "Wall3Generator",
     "ZH23_TO_CGG11",
     "classify_surface_token_rule2",
+    "detect_bare_homograph_leaks",
     "detect_unsplit_homographs",
     "embed_kernel8_to_cgg11",
+    "get_multi_fiber_metadata",
     "normalize_school_name",
     "project_cgg11_to_kernel8",
     "project_zh23_to_cgg11",

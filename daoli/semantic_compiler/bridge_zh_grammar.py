@@ -459,9 +459,12 @@ def _extract_rule2_candidates(text: str) -> list[str]:
         if tok in text and tok not in candidates:
             candidates.append(tok)
     for ch in text:
-        if ch in UNMAPPED_YET_GLYPHS or ch in ("当", "常"):
-            if ch not in candidates:
-                candidates.append(ch)
+        if ch in UNMAPPED_YET_GLYPHS and ch not in candidates:
+            candidates.append(ch)
+    for lk in _cl.detect_bare_homograph_leaks(text):
+        tok = str(lk.get("token") or "")
+        if tok and tok not in candidates:
+            candidates.append(tok)
     return candidates
 
 
@@ -523,13 +526,19 @@ def compare_zh_grammar_and_semantic_compiler(
             }
 
     sem_fw2_codes = {d.code for d in sem_res.diagnostics if d.code.startswith("E-FW2")}
-    zg_fw2_blocked = bool(temporal_audit.get("fw2_leap_detected")) or any(
-        lk.get("code") == "E-CGG-FW2-DANG-LEAK" for lk in temporal_audit.get("homograph_leaks", ())
-    )
+    sem_multi_fiber_codes = {
+        d.code for d in sem_res.diagnostics if d.code == "OPEN-LOCUS-MULTI-FIBER"
+    }
+    zg_fw2_blocked = bool(temporal_audit.get("fw2_leap_detected"))
+    zg_homograph_leaks = list(temporal_audit.get("homograph_leaks", ()))
     discrepancies: list[str] = []
     if bool(sem_fw2_codes) != zg_fw2_blocked:
         discrepancies.append(
             f"fw2_detection_diff(sem={sorted(sem_fw2_codes)}, zh_grammar={zg_fw2_blocked})"
+        )
+    if bool(sem_multi_fiber_codes) != bool(zg_homograph_leaks):
+        discrepancies.append(
+            f"multi_fiber_diff(sem={sorted(sem_multi_fiber_codes)}, zh_grammar={len(zg_homograph_leaks)})"
         )
 
     zg_unmapped = {
@@ -567,6 +576,7 @@ def compare_zh_grammar_and_semantic_compiler(
         },
         "alignment": {
             "fw2_agreed": bool(sem_fw2_codes) == zg_fw2_blocked,
+            "multi_fiber_agreed": bool(sem_multi_fiber_codes) == bool(zg_homograph_leaks),
             "rule2_unmapped_shared": sorted(sem_unmapped | zg_unmapped),
             "discrepancies": discrepancies,
         },

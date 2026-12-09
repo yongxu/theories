@@ -864,10 +864,17 @@ fn wen8_goal_b0_implicit_universes_and_graph() {
     let (gbundle, _) = decode_dcert(&gbytes, &mut KernelBudget::default()).unwrap();
     assert!(gbundle.root_id >= USER_ID_FLOOR);
 
-    // 3. Negative: bare `当` rejected & explicit `.{v}` with unbound `u` rejected
+    // 3. Zero-lexical-ban: `当且仅当` + `当下`/`担当`/`稳当`/`当今` + `欲`/`敢`/`应`/`宜`/`勿`/`莫` compounds compile;
+    //    bare unbound `当` yields `E-ELAB-UNKNOWN-IDENT` (not lexical ban) & explicit `.{v}` rejects unbound `u`.
+    let iff_goal = encode_goal_bundle(
+        "序。\n定 当下 : 命 := DTrue。\n定 当今 : 命 := DTrue。\n定 担当 : 命 := DTrue。\n定 稳当 : 命 := DTrue。\n定 欲行 : 命 := DTrue。\n定 敢为 : 命 := DTrue。\n定 相应 : 命 := DTrue。\n定 适宜 : 命 := DTrue。\n定 勿失 : 命 := DTrue。\n定 莫违 : 命 := DTrue。\n律 当自反 (P : 命) : P 当且仅当 P 证 { 立; 入 ha; 确 ha; 入 hb; 确 hb };",
+    )
+    .expect("当且仅当 and 当/欲/敢/应/宜/勿/莫 compounds in daoli-goal");
+    let (iff_bundle, _) = decode_dcert(&iff_goal, &mut KernelBudget::default()).unwrap();
+    assert!(iff_bundle.root_id >= USER_ID_FLOOR);
+
     let dang_err = encode_goal_bundle("序。\n律 禁当 (P : 命) : 当 证 { 自反 };").unwrap_err();
-    assert_eq!(dang_err.code, "E-ELAB-SYNTAX");
-    assert!(dang_err.detail.contains("unsplit"));
+    assert_eq!(dang_err.code, "E-ELAB-UNKNOWN-IDENT");
 
     let explicit_u_err =
         encode_goal_bundle("序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };").unwrap_err();

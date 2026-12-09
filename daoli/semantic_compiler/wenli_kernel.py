@@ -113,6 +113,7 @@ _VERDICT_SEVERITY: dict[str, int] = {
 }
 
 _EXTRA_DANG_EXCLUSIONS: tuple[str, ...] = (
+    "当今",
     "稳当",
     "应当",
     "相当",
@@ -144,14 +145,11 @@ _S3_MULTI_CHAR_TRIGGERS: tuple[str, ...] = (
     "义理",
     "道德",
     "向生",
+    "当@应",
+    "常@纲",
 )
 
 _S3_SINGLE_CHAR_TRIGGERS: tuple[str, ...] = (
-    "应",
-    "欲",
-    "敢",
-    "勿",
-    "宜",
     "愿",
     "义",
     "仁",
@@ -175,6 +173,85 @@ _S3_SAFE_COMPOUND_SPANS: tuple[str, ...] = (
     "效应",
     "供应",
     "感应",
+    "相应",
+    "应对",
+    "应之",
+    "因果相应",
+    "器宜其境",
+    "相宜",
+    "适宜",
+    "勿使",
+    "知危而敢行",
+    "虽危亦敢行",
+)
+
+_SELF_GROUNDED_MULTI_FIBER_FRAME_IDS: frozenset[str] = frozenset({
+    "frame.fa_conditional_strategy",
+    "frame.agent_preference_desire",
+    "frame.risk_threshold_daring",
+    "frame.causal_response",
+    "frame.structural_horizon_fit",
+})
+
+_S1_DANG_SAFE_CONCEPTS: tuple[tuple[str, str], ...] = (
+    ("当且仅当", "Iff(当且仅当)"),
+    ("当今", "当@今(时间当下)"),
+    ("当此", "当@今(当此)"),
+    ("当际", "当@今(当际)"),
+    ("当下", "当@今(当下)"),
+    ("当前", "当@今(当前)"),
+    ("当时", "当@今(当时)"),
+    ("担当", "当@S1(担当)"),
+    ("稳当", "当@S1(稳当)"),
+    ("得当", "当@S1(得当)"),
+    ("妥当", "当@S1(妥当)"),
+    ("恰当", "当@S1(恰当)"),
+    ("相当", "当@S1(相当)"),
+    ("当@即", "当@即(充要)"),
+    ("当@今", "当@今(时间当下)"),
+)
+
+_S1_CHANG_SAFE_CONCEPTS: tuple[tuple[str, str], ...] = (
+    ("恒常", "常@恒(恒常)"),
+    ("常稳", "常@恒(常稳)"),
+    ("常有", "常@恒(常有)"),
+    ("常@恒", "常@恒(恒常)"),
+    ("常态", "常@频(常态)"),
+    ("常规", "常@频(常规)"),
+    ("日常", "常@频(日常)"),
+    ("通常", "常@频(通常)"),
+    ("经常", "常@频(经常)"),
+    ("常见", "常@频(常见)"),
+    ("常用", "常@频(常用)"),
+    ("常@频", "常@频(经验常频)"),
+)
+
+_YU_PROSPECTIVE_SPANS: tuple[str, ...] = (
+    "欲坠",
+    "欲断",
+    "欲来",
+    "欲倾",
+    "欲崩",
+    "欲尽",
+    "欲竭",
+    "欲止",
+    "欲动",
+    "欲行",
+    "欲存",
+)
+
+_GAN_DYNAMICAL_SPANS: tuple[str, ...] = (
+    "知危而敢行",
+    "虽危亦敢行",
+    "见险敢越",
+    "敢行",
+)
+
+_MO_S1_SPANS: tuple[str, ...] = (
+    "莫不",
+    "莫能",
+    "莫非",
+    "莫之",
 )
 
 _NEGATION_PREFIXES: tuple[str, ...] = ("不", "非", "莫", "无", "未", "弗")
@@ -1040,6 +1117,8 @@ class Lex0Scan:
     matched_steps: tuple[tuple[DynamicStepSpec, int], ...]
     frame_negations: tuple[tuple[str, bool], ...] = ()
     negated_s1_anchors: tuple[str, ...] = ()
+    multi_fiber_resolutions: tuple[dict[str, Any], ...] = ()
+    is_fa_conditional: bool = False
 
     def is_frame_negated(self, frame_id: str) -> bool:
         for fid, neg in self.frame_negations:
@@ -1144,18 +1223,239 @@ def _detect_bare_homographs(norm_text: str) -> tuple[tuple[dict[str, Any], ...],
     masked = norm_text
     for w in sorted((*canonical_lexicon.DANG_SAFE_WORDS, *_EXTRA_DANG_EXCLUSIONS), key=lambda k: (-len(k), k)):
         masked = masked.replace(w, " ")
-    raw_leaks = canonical_lexicon.detect_unsplit_homographs(masked)
-    dang_leaks = tuple(lk for lk in raw_leaks if lk.get("code") == "E-CGG-FW2-DANG-LEAK")
+    if "既欲" in norm_text:
+        masked = masked.replace("当", " ")
+    elif "当" in masked and "则" in norm_text and "应当" not in norm_text:
+        masked = masked.replace("当", " ")
+    raw_leaks = canonical_lexicon.detect_bare_homograph_leaks(masked)
+    dang_leaks = tuple(lk for lk in raw_leaks if lk.get("token") == "当")
     # Mask safe compounds (`非常`, `常态`, `常规`, `正常`, `日常`, `非常道`, `非常名`) before checking bare `常`
     chang_surface = norm_text
-    for w in sorted((*_EXTRA_CHANG_EXCLUSIONS, "非常道", "非常名"), key=lambda k: (-len(k), k)):
+    for w in sorted(
+        (*canonical_lexicon.CHANG_SAFE_WORDS, *_EXTRA_CHANG_EXCLUSIONS, "非常道", "非常名"),
+        key=lambda k: (-len(k), k),
+    ):
         chang_surface = chang_surface.replace(w, " ")
+    if "既欲" in norm_text and "常守" in norm_text:
+        chang_surface = chang_surface.replace("常", " ")
     chang_leaks = tuple(
         lk
-        for lk in canonical_lexicon.detect_unsplit_homographs(chang_surface)
-        if lk.get("code") == "E-CGG-FW2-CHANG-LEAK"
+        for lk in canonical_lexicon.detect_bare_homograph_leaks(chang_surface)
+        if lk.get("token") == "常"
     )
     return dang_leaks, chang_leaks
+
+
+def _has_agent_prefixed_char(text: str, target_ch: str) -> bool:
+    """Return True when ``target_ch`` is preceded by an agent/entity and followed by a verb/state."""
+    delims = "，。；！？、：:,. \t\n"
+    for idx, ch in enumerate(text):
+        if ch != target_ch:
+            continue
+        if idx > 0 and idx + 1 < len(text):
+            prev_ch = text[idx - 1]
+            nxt_ch = text[idx + 1]
+            if prev_ch not in delims and nxt_ch not in delims:
+                return True
+    return False
+
+
+def _scan_multi_fiber_contexts(
+    norm_text: str,
+    *,
+    has_s3_multi: bool,
+) -> tuple[bool, tuple[dict[str, Any], ...], tuple[str, ...]]:
+    """Resolve context-aware multi-fiber operators (`S1`/`S2`/`法`/`S3`) and mask safe spans."""
+    resolutions: list[dict[str, Any]] = []
+    unconditioned_s3: list[str] = []
+
+    is_fa = "既欲" in norm_text or (
+        "欲" in norm_text
+        and "则" in norm_text
+        and any(op in norm_text for op in ("宜", "应", "当", "勿", "莫"))
+    )
+    if is_fa:
+        resolutions.append({
+            "glyph": "既欲",
+            "fiber_layer": "法",
+            "stratum": "S1",
+            "pattern": "explicit_val_conditional",
+            "explicit_val_given": True,
+        })
+
+    for pat, label in _S1_DANG_SAFE_CONCEPTS:
+        if pat in norm_text:
+            resolutions.append({
+                "glyph": "当",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": pat,
+                "label": label,
+            })
+
+    if "当" in norm_text and "则" in norm_text and not is_fa and "应当" not in norm_text:
+        resolutions.append({
+            "glyph": "当",
+            "fiber_layer": "S1",
+            "stratum": "S1",
+            "pattern": "当…则…",
+            "label": "当@即(条件)",
+        })
+
+    for pat, label in _S1_CHANG_SAFE_CONCEPTS:
+        if pat in norm_text:
+            layer = "S2" if pat in ("常态", "常规", "日常", "通常", "经常", "常见", "常用", "常@频") else "S1"
+            resolutions.append({
+                "glyph": "常",
+                "fiber_layer": layer,
+                "stratum": layer,
+                "pattern": pat,
+                "label": label,
+            })
+
+    # Mask S1/S2/法 spans before scanning for unconditioned normative `应`/`宜`/`勿`
+    masked = norm_text
+    for span in sorted(_S3_SAFE_COMPOUND_SPANS, key=lambda k: (-len(k), k)):
+        masked = masked.replace(span, " " * len(span))
+    for span in sorted((*_YU_PROSPECTIVE_SPANS, *_GAN_DYNAMICAL_SPANS, *_MO_S1_SPANS), key=lambda k: (-len(k), k)):
+        if span in norm_text and not has_s3_multi:
+            masked = masked.replace(span, " " * len(span))
+
+    # Dynamical `欲`: `甲欲X` or `欲坠`/`欲断`/etc. (when not shadowed by explicit S3 multi-char trigger)
+    if "欲" in norm_text:
+        if is_fa:
+            resolutions.append({
+                "glyph": "欲",
+                "fiber_layer": "法",
+                "stratum": "S1",
+                "pattern": "既欲V",
+                "label": "法显式Val前件",
+            })
+        elif not has_s3_multi and (
+            any(sp in norm_text for sp in _YU_PROSPECTIVE_SPANS)
+            or _has_agent_prefixed_char(norm_text, "欲")
+        ):
+            resolutions.append({
+                "glyph": "欲",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": "agent_desire_or_tendency",
+                "label": "主体趋向/动力学趋态(S1)",
+            })
+            masked = masked.replace("欲", " ")
+
+    # Risk-threshold `敢`: `知危而敢行` / `甲敢行` / `虽危亦敢行`
+    if "敢" in norm_text:
+        if is_fa:
+            resolutions.append({
+                "glyph": "敢",
+                "fiber_layer": "法",
+                "stratum": "S1",
+                "pattern": "既欲V_虽危亦敢行",
+                "label": "法条件敢行策略",
+            })
+        elif not has_s3_multi and (
+            any(sp in norm_text for sp in _GAN_DYNAMICAL_SPANS)
+            or _has_agent_prefixed_char(norm_text, "敢")
+        ):
+            resolutions.append({
+                "glyph": "敢",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": "risk_threshold_action",
+                "label": "知险越阈行动(S1)",
+            })
+            masked = masked.replace("敢", " ")
+
+    # Causal response `应`: `因果相应` / `相应` / `应对` / `适应` / `应之`
+    if "应" in norm_text:
+        s1_ying = tuple(
+            sp for sp in ("因果相应", "相应", "应对", "适应", "应之", "反应", "感应", "对应", "应用", "效应", "供应")
+            if sp in norm_text
+        )
+        if s1_ying:
+            resolutions.append({
+                "glyph": "应",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": s1_ying[0],
+                "label": "因果耦合响应(S1)",
+            })
+        elif is_fa:
+            resolutions.append({
+                "glyph": "应",
+                "fiber_layer": "法",
+                "stratum": "S1",
+                "pattern": "既欲V，应A",
+                "label": "法条件响应策略",
+            })
+        elif "应" in masked and "应当" not in norm_text and "应该" not in norm_text and "当@应" not in norm_text:
+            unconditioned_s3.append("应")
+
+    # Structural fit `宜`: `器宜其境` / `相宜` / `适宜`
+    if "宜" in norm_text:
+        s1_yi = tuple(sp for sp in ("器宜其境", "相宜", "适宜") if sp in norm_text)
+        if s1_yi:
+            resolutions.append({
+                "glyph": "宜",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": s1_yi[0],
+                "label": "器境适配(S1)",
+            })
+        elif is_fa:
+            resolutions.append({
+                "glyph": "宜",
+                "fiber_layer": "法",
+                "stratum": "S1",
+                "pattern": "既欲V，宜A",
+                "label": "法条件合宜策略",
+            })
+        elif "宜" in masked:
+            unconditioned_s3.append("宜")
+
+    # Inhibitory `勿`: `勿使X` or `既欲V，宜A勿B`
+    if "勿" in norm_text:
+        if is_fa:
+            resolutions.append({
+                "glyph": "勿",
+                "fiber_layer": "法",
+                "stratum": "S1",
+                "pattern": "既欲V，勿B",
+                "label": "法条件禁止约束",
+            })
+        elif "勿使" in norm_text:
+            resolutions.append({
+                "glyph": "勿",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": "勿使",
+                "label": "动力学阻断(S1)",
+            })
+        elif "勿" in masked:
+            unconditioned_s3.append("勿")
+
+    # Universal negation `莫`: `莫不` / `莫能` / `莫非` / `莫之`
+    if "莫" in norm_text:
+        s1_mo = tuple(sp for sp in _MO_S1_SPANS if sp in norm_text)
+        if s1_mo:
+            resolutions.append({
+                "glyph": "莫",
+                "fiber_layer": "S1",
+                "stratum": "S1",
+                "pattern": s1_mo[0],
+                "label": "全称否定(K1.NoExists, S1)",
+            })
+        elif is_fa:
+            resolutions.append({
+                "glyph": "莫",
+                "fiber_layer": "法",
+                "stratum": "S1",
+                "pattern": "既欲V，莫为B",
+                "label": "法条件避行",
+            })
+
+    return is_fa, tuple(resolutions), tuple(unconditioned_s3)
 
 
 def lex0_wenli(text: str, tree: NamingTree) -> Lex0Scan:
@@ -1190,13 +1490,23 @@ def lex0_wenli(text: str, tree: NamingTree) -> Lex0Scan:
     for tok in _S3_MULTI_CHAR_TRIGGERS:
         if tok in s and tok not in s3_hits:
             s3_hits.append(tok)
-    # Span-masked single-char `S3` scan: mask ONLY safe compound spans, NEVER skip the whole sentence
+    has_s3_multi = bool(s3_hits)
+
+    # Span-masked single-char `S3` scan (`愿`, `义`, `仁` — `欲/敢/应/宜/勿` removed from blind triggers)
     masked_s3 = s
     for span in sorted(_S3_SAFE_COMPOUND_SPANS, key=lambda k: (-len(k), k)):
         masked_s3 = masked_s3.replace(span, " " * len(span))
     for ch in _S3_SINGLE_CHAR_TRIGGERS:
         if ch in masked_s3 and ch not in s3_hits:
             s3_hits.append(ch)
+
+    is_fa_conditional, multi_fiber_resolutions, uncond_s3 = _scan_multi_fiber_contexts(
+        s,
+        has_s3_multi=has_s3_multi or bool(s3_hits),
+    )
+    for tok in uncond_s3:
+        if tok not in s3_hits:
+            s3_hits.append(tok)
 
     # Global unbypassable `U` isolated reading pre-scan (`lean_anchors == ()`)
     u_hits: list[str] = []
@@ -1254,6 +1564,8 @@ def lex0_wenli(text: str, tree: NamingTree) -> Lex0Scan:
         matched_steps=tuple(matched_steps),
         frame_negations=frame_negations,
         negated_s1_anchors=negated_s1_anchors,
+        multi_fiber_resolutions=multi_fiber_resolutions,
+        is_fa_conditional=is_fa_conditional,
     )
 
 
@@ -1763,6 +2075,49 @@ def _adjudicate_frame_against_node(
     return final_kind, [], trace, [w]
 
 
+def _split_clauses_simple(text: str) -> tuple[str, ...]:
+    parts: list[str] = []
+    buf: list[str] = []
+    for ch in text:
+        if ch in "，。；！？、":
+            chunk = "".join(buf).strip()
+            if chunk:
+                parts.append(chunk)
+            buf = []
+        else:
+            buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    return tuple(parts)
+
+
+def _is_entity_frame_negated(
+    norm_text: str,
+    frame: PredicateFrameSpec,
+    entity_surface: str,
+    default_negated: bool,
+) -> bool:
+    clauses = _split_clauses_simple(norm_text)
+    if len(clauses) <= 1:
+        return default_negated
+    for clause in clauses:
+        if entity_surface not in clause:
+            continue
+        has_trig = any(t in clause for t in (*frame.action_triggers, *frame.outcome_triggers))
+        if not has_trig:
+            continue
+        neg_clause = _mask_negation_idioms(clause)
+        if _detect_frame_negation(neg_clause, frame):
+            return True
+        for trig in frame.action_triggers:
+            for pos in _find_all_positions(neg_clause, trig):
+                if pos > 0 and neg_clause[pos - 1] == "勿":
+                    return True
+        return False
+    return default_negated
+
+
 # ---------------------------------------------------------------------------
 # Main Evaluator (`evaluate_wenli`)
 # ---------------------------------------------------------------------------
@@ -1982,7 +2337,7 @@ def evaluate_wenli(
         surface_parts.append("天行健[S1]")
         candidate_kinds.append(VerdictKind.DING_V)
 
-    # 8. Bare `当` polysemy disambiguation (`MetaFork` ⟨当@今[S1]∥当@应[S3]⟩ != `或`)
+    # 8. Bare `当` polysemy disambiguation (`MetaFork` ⟨当@即[S1]∥当@今[S1]∥当@应[S3]⟩ != `或`)
     if scan.dang_leaks:
         recognized_any = True
         has_non_u_claim = True
@@ -2003,12 +2358,13 @@ def evaluate_wenli(
             mf = MetaFork(
                 locus="当",
                 branches=("当@即[S1]", "当@今[S1]", "当@应[S3]"),
-                reason="E-CGG-FW2-DANG-LEAK: bare `当` requires explicit split",
+                reason="OPEN-LOCUS-MULTI-FIBER: bare `当` requires context or explicit split",
             )
             meta_forks.append(mf)
             debts.append({
                 "slot": "?当_split",
                 "kind": "polysemy_meta_fork",
+                "code": "OPEN-LOCUS-MULTI-FIBER",
                 "stratum": "S1",
                 "meta_fork": mf.format_bracket(),
                 "constraint": mf.reason,
@@ -2017,26 +2373,55 @@ def evaluate_wenli(
             surface_parts.append(f"裸当元分叉{mf.format_bracket()}")
             candidate_kinds.append(VerdictKind.QUE_V)
 
-    # 8b. Bare `常` polysemy disambiguation (`MetaFork` splitting eternal S1 vs empirical S2)
+    # 8b. Bare `常` polysemy disambiguation (`MetaFork` splitting eternal S1 vs empirical S2 vs normative S3)
     if scan.chang_leaks:
         recognized_any = True
         has_non_u_claim = True
         mf = MetaFork(
             locus="常",
-            branches=("常@恒[S1:需证永恒前提]", "常@常态[S2:境_常态略]"),
-            reason="E-CGG-FW2-CHANG-LEAK: bare `常` splits eternal S1 vs empirical S2",
+            branches=("常@恒[S1:需证永恒前提]", "常@频[S2:有限窗经验]", "常@纲[S3:伦理常纲]"),
+            reason="OPEN-LOCUS-MULTI-FIBER: bare `常` splits eternal S1 vs empirical S2 vs normative S3",
         )
         meta_forks.append(mf)
         debts.append({
             "slot": "?常_split",
             "kind": "polysemy_meta_fork",
+            "code": "OPEN-LOCUS-MULTI-FIBER",
             "stratum": "S1",
             "meta_fork": mf.format_bracket(),
             "constraint": mf.reason,
         })
-        inner_trace.append(f"Lex_0[裸常元分叉]: 裸字 `常` 混叠永恒 S1 与经验常态 S2 -> {mf.format_bracket()} -> 缺")
+        inner_trace.append(f"Lex_0[裸常元分叉]: 裸字 `常` 多纤未定 -> {mf.format_bracket()} -> 缺")
         surface_parts.append(f"裸常元分叉{mf.format_bracket()}")
         candidate_kinds.append(VerdictKind.QUE_V)
+
+    # 8c. Context-scoped multi-fiber operators (`S1`/`S2`/`法` conditional strategy)
+    if scan.multi_fiber_resolutions:
+        recognized_any = True
+        has_non_u_claim = True
+        for res_item in scan.multi_fiber_resolutions:
+            layer = str(res_item["fiber_layer"])
+            stratum_tag = str(res_item["stratum"])
+            pat = str(res_item["pattern"])
+            lbl = str(res_item.get("label") or pat)
+            if stratum_tag == "S2":
+                used_s2 = True
+                mode = mode.join(ModeBase.yan())
+                candidate_kinds.append(VerdictKind.LUE_V)
+            else:
+                candidate_kinds.append(VerdictKind.DING_V)
+            witnesses.append(
+                GroundedWitness(
+                    f"MultiFiber({res_item['glyph']}:{layer}/{pat})",
+                    "canonical_lexicon.MULTI_FIBER_OPERATORS",
+                    (),
+                    stratum_tag,
+                )
+            )
+            inner_trace.append(
+                f"Lex_0[多纤上下文]: `{res_item['glyph']}` 依 `{pat}` 落入 {layer}[{stratum_tag}] ({lbl})"
+            )
+            surface_parts.append(f"{pat}[{layer}]")
 
     # 9. Object-level constructive disjunction (`或`)
     if scan.has_constructive_or and not scan.entity_matches and not scan.matched_frames:
@@ -2053,6 +2438,10 @@ def evaluate_wenli(
     # 10. 2-Edge Anti-Cyc Naming Tree + Predicate Frames + Dynamic Step Ledger
     # Deduplicate matched entities preserving textual order
     entity_ids = _dedup_ordered([cid for cid, _, _ in scan.entity_matches])
+    entity_surface_map: dict[str, str] = {}
+    for cid, surf, _ in scan.entity_matches:
+        if cid not in entity_surface_map:
+            entity_surface_map[cid] = surf
 
     # Check whether a dynamic step names a target entity implicitly (e.g. `断铁索` already matches `铁索`, `索断` -> `铁索`)
     if not entity_ids and scan.matched_steps:
@@ -2062,13 +2451,34 @@ def evaluate_wenli(
                     entity_ids.append(tnode)
                     break
 
-    if entity_ids or scan.matched_frames or scan.matched_steps:
+    entity_frames = tuple(
+        f for f in scan.matched_frames if f.frame_id not in _SELF_GROUNDED_MULTI_FIBER_FRAME_IDS
+    )
+    self_grounded_frames = tuple(
+        f for f in scan.matched_frames if f.frame_id in _SELF_GROUNDED_MULTI_FIBER_FRAME_IDS
+    )
+    for sg_frame in self_grounded_frames:
+        recognized_any = True
+        has_non_u_claim = True
+        witnesses.append(
+            GroundedWitness(
+                f"Frame({sg_frame.frame_id})",
+                "wenli_kernel.multi_fiber_frame",
+                (),
+                sg_frame.stratum,
+            )
+        )
+        inner_trace.append(f"衡[多纤帧·{sg_frame.stratum}]: {sg_frame.zh_label} 自足成帧")
+        surface_parts.append(f"帧:{sg_frame.zh_label}")
+        candidate_kinds.append(VerdictKind.DING_V)
+
+    if entity_ids or entity_frames or scan.matched_steps:
         recognized_any = True
         has_non_u_claim = True
 
         # Case 10a: Underspecified predicate frame with zero entity carrier (e.g. standalone `抓则稳`)
-        if not entity_ids and scan.matched_frames:
-            for frame in scan.matched_frames:
+        if not entity_ids and entity_frames:
+            for frame in entity_frames:
                 for slot in frame.required_frame_slots:
                     debts.append({
                         "slot": slot,
@@ -2090,7 +2500,7 @@ def evaluate_wenli(
                 candidate_kinds.append(VerdictKind.QUE_V)
 
         # Case 10b: Ambiguous anaphora across >=2 entities (`铁索与飞鸟，抓之则稳`) -> MetaFork `⟨F₁∥F₂⟩`
-        elif len(entity_ids) >= 2 and "之" in s and scan.matched_frames:
+        elif len(entity_ids) >= 2 and "之" in s and entity_frames:
             branches = tuple(f"之={eid}" for eid in entity_ids)
             mf = MetaFork(
                 locus="之",
@@ -2111,7 +2521,7 @@ def evaluate_wenli(
 
         # Case 10c: Evaluate each matched entity through the 2-edge Naming Tree
         else:
-            primary_frame = scan.matched_frames[0] if scan.matched_frames else None
+            primary_frame = entity_frames[0] if entity_frames else None
             primary_negated = (
                 scan.is_frame_negated(primary_frame.frame_id) if primary_frame is not None else False
             )
@@ -2119,13 +2529,19 @@ def evaluate_wenli(
                 node = tree.resolve_node(eid)
                 if node is None:
                     continue
+                esurf = entity_surface_map.get(eid, eid)
+                entity_primary_neg = (
+                    _is_entity_frame_negated(s, primary_frame, esurf, primary_negated)
+                    if primary_frame is not None
+                    else False
+                )
                 nstate = _build_node_state(
                     node,
                     tree,
                     context_horizon=context_horizon,
                     probe_overrides=probe_overrides,
                     frame=primary_frame,
-                    frame_negated=primary_negated,
+                    frame_negated=entity_primary_neg,
                     matched_steps=scan.matched_steps,
                     norm_text=s,
                 )
@@ -2157,16 +2573,19 @@ def evaluate_wenli(
                     else:
                         candidate_kinds.append(VerdictKind.QUE_V)
                     # Only adjudicate frames whose triggers appear AFTER the external step
-                    for frame in scan.matched_frames:
+                    for frame in entity_frames:
                         after_step = any(
                             s.rfind(t) > first_ext_pos
                             for t in (*frame.action_triggers, *frame.outcome_triggers)
                         )
                         if after_step:
+                            f_neg = _is_entity_frame_negated(
+                                s, frame, esurf, scan.is_frame_negated(frame.frame_id)
+                            )
                             f_kind, f_debts, f_trace, f_wit = _adjudicate_frame_against_node(
                                 frame,
                                 nstate,
-                                negated=scan.is_frame_negated(frame.frame_id),
+                                negated=f_neg,
                             )
                             inner_trace.extend(f_trace)
                             debts.extend(f_debts)
@@ -2174,12 +2593,15 @@ def evaluate_wenli(
                             candidate_kinds.append(f_kind)
                     continue
 
-                if scan.matched_frames:
-                    for frame in scan.matched_frames:
+                if entity_frames:
+                    for frame in entity_frames:
+                        f_neg = _is_entity_frame_negated(
+                            s, frame, esurf, scan.is_frame_negated(frame.frame_id)
+                        )
                         f_kind, f_debts, f_trace, f_wit = _adjudicate_frame_against_node(
                             frame,
                             nstate,
-                            negated=scan.is_frame_negated(frame.frame_id),
+                            negated=f_neg,
                         )
                         inner_trace.extend(f_trace)
                         debts.extend(f_debts)
@@ -2331,6 +2753,8 @@ def evaluate_wenli(
             for rw in retired_all
         ],
         "detected_idioms": list(scan.idioms),
+        "multi_fiber_resolutions": [dict(r) for r in scan.multi_fiber_resolutions],
+        "fa_conditional": scan.is_fa_conditional,
         "meta_forks": [
             {"locus": mf.locus, "branches": list(mf.branches), "bracket": mf.format_bracket(), "reason": mf.reason}
             for mf in meta_forks

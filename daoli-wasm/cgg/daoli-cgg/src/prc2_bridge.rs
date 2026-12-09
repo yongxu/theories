@@ -366,7 +366,8 @@ pub struct Wall3CompoundEntry {
 }
 
 /// Resolve converged Wall 3 compounds onto `K_1..K_5 + K_6a/b/c`, `unmapped_yet` (`如`),
-/// and `idiom_drift` (`东西`, `马上`), rejecting unsplit `当` (`E-CGG-FW2-DANG-LEAK`).
+/// `idiom_drift` (`东西`, `马上`), atomic `当且仅当` (`S1` `IFF`), and open-locus
+/// multi-fiber guidance (`OPEN-LOCUS-MULTI-FIBER`) for bare `当` / `常`.
 pub fn resolve_wall3_compound(compound: &str) -> Result<Wall3CompoundEntry, Diagnostic> {
     let (algebra_ctor, expr) = match compound {
         "蜂蜜" => (
@@ -515,7 +516,7 @@ pub fn resolve_wall3_compound(compound: &str) -> Result<Wall3CompoundEntry, Diag
                 arg: Box::new(root("之")),
             },
         ),
-        "当@即" => (
+        "当@即" | "当且仅当" => (
             Wall3AlgebraCtor::K1App,
             CGGExpr::SenseApp {
                 sense: SenseTag::DangJi,
@@ -585,16 +586,16 @@ pub fn resolve_wall3_compound(compound: &str) -> Result<Wall3CompoundEntry, Diag
                 coord: String::from("approx_neighborhood"),
             },
         ),
-        "当" | "当且仅当" => {
+        "当" => {
             return Err(Diagnostic::err(
-                "E-CGG-FW2-DANG-LEAK",
-                format!("Unsplit `{compound}` rejected; split into 即 / 今 / 应"),
+                "OPEN-LOCUS-MULTI-FIBER",
+                format!("Open-locus multi-fiber bare `{compound}`; disambiguate into 当@即 | 当@今 | 当@应"),
             ));
         }
         "常" => {
             return Err(Diagnostic::err(
-                "E-CGG-FW2-CHANG-LEAK",
-                format!("Unsplit `{compound}` rejected; split into 常@恒 (S1) / 常@频 (S2) / 常@纲 (S3)"),
+                "OPEN-LOCUS-MULTI-FIBER",
+                format!("Open-locus multi-fiber bare `{compound}`; disambiguate into 常@恒 | 常@频 | 常@纲"),
             ));
         }
         _ => {

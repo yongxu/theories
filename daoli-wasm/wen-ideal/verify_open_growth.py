@@ -354,9 +354,11 @@ def audit_b0_mapping(work_root: Path) -> dict:
         if g in elab_kw_spellings and "role_disjoint" not in mp["reserved_collision_check"] and mp["lexer_class"] not in ("elab_keyword", "split_kw"):
             fail(f"unacknowledged elab keyword overlap for {pid} (`{g}`): {elab_kw_spellings[g]}")
 
-    # Confirm `当` remains guarded in daoli-goal/src/lex.rs and `之` is not a single-char splitter
-    if "unsplit `当` forbidden" not in lex_src:
-        fail("expected FW2-DANG-LEAK guard in daoli-goal/src/lex.rs")
+    # Confirm `当且仅当` -> `Sym::Iff` in daoli-goal/src/lex.rs, no bare `当` lexical ban remains, and `之` is not a single-char splitter
+    if '("当且仅当", Some(Sym::Iff))' not in lex_src:
+        fail("expected `当且仅当` -> Sym::Iff in daoli-goal/src/lex.rs")
+    if "unsplit `当` forbidden" in lex_src:
+        fail("unexpected legacy lexical ban on `当` in daoli-goal/src/lex.rs")
 
     states = mapping.get("omission_tri_partition_and_probe", {}).get("states", {})
     for req in ("定", "略", "缺"):

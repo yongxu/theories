@@ -39,7 +39,7 @@ structure SurfaceExtensionSpec where
   deriving BEq, Inhabited
 
 def surfaceKeywordsSha256 : String :=
-  "3ad25e803879bf5ed0fb90135b0c93c14bc63058ad43023f9ec0f37f661e5e83"
+  "2b02908bba510787b0a482abb274c57d494b06024b10d2e67e0e331265302124"
 
 def unifiedWen18Heads : List String :=
   ["形", "关", "称", "构", "类", "型", "函", "系", "尺", "监", "锚", "令", "配", "施", "前", "链", "理", "公"]

@@ -40,8 +40,10 @@ from .canonical_lexicon import (
     CANONICAL_LEXICON_BY_GLYPH,
     CHANG_THREE_WAY_SPLIT,
     DANG_THREE_WAY_SPLIT,
+    MULTI_FIBER_OPERATORS,
     UNFOLDING_MODE_SPECS,
     UnfoldingMode,
+    detect_bare_homograph_leaks,
     normalize_school_name,
 )
 from .semantic_compiler.algebra import (
@@ -710,15 +712,53 @@ def analyze_document(
             continue
         sent.result = result
 
-        # Compilation / Firewall 2 errors -> Error on the token span or the sentence
+        # Compilation / Firewall 2 errors -> Error (1); OPEN-LOCUS-MULTI-FIBER / AMBIGUOUS_MULTI_PARSE -> Warning/Info
+        emitted_multi_fiber_tokens: set[str] = set()
         for diag in result.diagnostics:
             d_start, d_end = start, end
             span = getattr(diag, "span", (0, 0)) or (0, 0)
             if span != (0, 0) and 0 <= span[0] < span[1] <= len(sent_text):
                 d_start, d_end = start + span[0], start + span[1]
+            d_code = str(diag.code)
+            d_msg = str(diag.message)
+            if d_code == "OPEN-LOCUS-MULTI-FIBER":
+                for tok, hints in (("当", "当@即 | 当@今 | 当@应"), ("常", "常@恒 | 常@频 | 常@纲")):
+                    if tok in sent_text and (tok in d_msg or not any(o in d_msg for o in ("当", "常"))):
+                        emitted_multi_fiber_tokens.add(tok)
+                        if span == (0, 0):
+                            pos = sent_text.find(tok)
+                            if pos >= 0:
+                                d_start, d_end = start + pos, start + pos + len(tok)
+                        if hints not in d_msg:
+                            d_msg = f"{d_msg} (disambiguate: {hints})"
+                sev = SEVERITY_WARNING
+            elif d_code in ("RULE2-UNMAPPED-YET", "OPEN_LOCUS", "AMBIGUOUS_MULTI_PARSE"):
+                sev = SEVERITY_INFORMATION
+            else:
+                sev = SEVERITY_ERROR
             sent.diagnostics.append(
-                LocalDiagnostic(d_start, d_end, SEVERITY_ERROR, str(diag.code), str(diag.message))
+                LocalDiagnostic(d_start, d_end, sev, d_code, d_msg)
             )
+
+        bare_mf_leaks = detect_bare_homograph_leaks(sent_text)
+        for lk in bare_mf_leaks:
+            tok = str(lk.get("token") or "")
+            if not tok or tok in emitted_multi_fiber_tokens:
+                continue
+            emitted_multi_fiber_tokens.add(tok)
+            splits = " | ".join(str(s) for s in lk.get("allowed_splits", ()))
+            hits = _find_all(sent_text, tok) or [0]
+            for hit in hits:
+                t_len = len(tok) if sent_text[hit:hit + len(tok)] == tok else len(sent_text)
+                sent.diagnostics.append(
+                    LocalDiagnostic(
+                        start + hit,
+                        start + hit + t_len,
+                        SEVERITY_WARNING,
+                        "OPEN-LOCUS-MULTI-FIBER",
+                        f"OPEN-LOCUS-MULTI-FIBER ({tok}): multi-fiber ambiguity (缺) — disambiguate via {splits}",
+                    )
+                )
 
         if result.ok and result.expr is not None:
             try:
@@ -776,6 +816,8 @@ def analyze_document(
         # Rule 2: still unknown, never deadwood
         for glyph in result.unmapped_glyphs:
             if sent.defined_schema is not None and glyph == sent.defined_schema.name:
+                continue
+            if glyph in emitted_multi_fiber_tokens:
                 continue
             hits = _find_all(sent_text, glyph) or [0]
             for hit in hits:
@@ -934,7 +976,7 @@ def _disambiguation_notes(
     text = sent.text
     node_label = node.label if node is not None else ""
     diag_codes = {d.code for d in sent.diagnostics}
-    if "当" in text or "当" in node_label or "E-FW2-DUAL-BARE" in diag_codes:
+    if "当" in text or "当" in node_label or "OPEN-LOCUS-MULTI-FIBER" in diag_codes:
         splits = ", ".join(
             f"`当@{info['glyph']}` ({tag}, `{info['stratum']}`)"
             for tag, info in DANG_THREE_WAY_SPLIT.items()
@@ -946,6 +988,12 @@ def _disambiguation_notes(
             for tag, info in CHANG_THREE_WAY_SPLIT.items()
         )
         notes.append(f"`常` 3-way FW1/FW2 split: {splits}")
+    for mf_glyph in ("欲", "敢", "应", "宜", "勿", "莫"):
+        if mf_glyph in text or mf_glyph in node_label:
+            mf_info = MULTI_FIBER_OPERATORS.get(mf_glyph)
+            if mf_info is not None:
+                layers_str = " / ".join(str(l) for l in mf_info.get("layers", ()))
+                notes.append(f"`{mf_glyph}` multi-fiber coordinates ({layers_str}; S3 lean_anchors=())")
     if node is not None:
         md = meta_dict(node)
         sense_tag = md.get("sense_tag")
@@ -1538,7 +1586,12 @@ class DaoliLspServer:
                 "message": d.message,
             }
 
-        open_codes = frozenset({"RULE2-UNMAPPED-YET", "OPEN_LOCUS", "UNDECIDED_UNMAPPED_YET"})
+        open_codes = frozenset({
+            "RULE2-UNMAPPED-YET",
+            "OPEN_LOCUS",
+            "OPEN-LOCUS-MULTI-FIBER",
+            "UNDECIDED_UNMAPPED_YET",
+        })
         actions: list[dict[str, Any]] = []
         seen_open_glyphs: set[str] = set()
         seen_ambig_sents: set[tuple[int, int]] = set()

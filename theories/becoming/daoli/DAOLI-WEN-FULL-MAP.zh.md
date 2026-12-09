@@ -73,9 +73,14 @@ $$\mathrm{Coord}(g, s) = \big(\text{簇} \in \{\text{化, 形, 关, 合, 界}\},
    - `+ 84` `[NEW-S1]` 非领域结构算子，
    - `+ 6` `[NEW-NUM]`（`零` 彻底拆离 $0 \neq \emptyset \neq \neg\exists$，另 `五 七 八 九 十`），
    - `+ 5` `[NEW-S3·FW2]`（`勿 应 宜 欲 敢`，严格隔离于 `normative_modals_fw2`）。
-   - **合计：** $52 + 8 + 34 + 84 + 6 + 5 = \mathbf{189}$ 槽（**0** 内部碰撞，**0** `banned_nicknames` `克凯厄吕康斯泡洛箭莫铃阿马鸽` 碰撞；全称否定写 `凡…不…` 而不用 `莫`），显式纳入已在 `lexical_substrate` 中的 `7` 个洁净 `v2.6` 扩展字（`两我汝承用行遇`，共 `154` 洁净基底字），并在 `syntactic_fibers` 正交索引 **`18` 个 `unified_wen.py` 句法/域标头**（`形关称构类型函系尺监锚令配施前链理公`）。
-2. **`16` 个跨 FW2 双面守卫槽位（`17` 汉字，拆分 `FW2-15a 诚` / `FW2-15b 信`）与「当」硬三拆：**
-   - **`当` 的硬三拆（`FW2-01`）：** `当[↔]`/`当[now]`（以及 `Dharma@S1`/`Dharma@S3`）的表层脱糖属于 **`M5.1` 编译器预处理器**；而 **`M5.0` 静态 `.wen` 校验器**在 `S1` 中仅接受规范化 `当@即` 与 `当@今`（`当@应` **仅在 `S3` 合法**），并直接拒收裸 `当`、未消歧 `当@S1`（在 `即` 与 `今` 间仍二义）、`当@S3`、`S1`/`S2` 中的 `当[O]`，以及 `S1`–`S3` 中未脱糖的 `Dharma`（`E_FW2_DUAL_BARE`；裸 `当` 已从 `v3.0.0` `lexical_substrate.structural_relators` 移出，依 `StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2` 路由为 `即`、`今` 与 `应`）。
+   - **合计：** $52 + 8 + 34 + 84 + 6 + 5 = \mathbf{189}$ 槽（**0** 内部碰撞，**0** `banned_nicknames` `13` 枚西方音译绰号 `克凯厄吕康斯泡洛箭铃阿马鸽` 碰撞；古典全称否定 **`莫`**〔`莫不/莫能/莫非` → `K1.NoExists`〕已从 `banned_nicknames` 释放并按多纤维入表），显式纳入已在 `lexical_substrate` 中的 `7` 个洁净 `v2.6` 扩展字（`两我汝承用行遇`，共 `154` 洁净基底字、`v3.1.0` 扩展至 `162` 字），并在 `syntactic_fibers` 正交索引 **`18` 个 `unified_wen.py` 句法/域标头**（`形关称构类型函系尺监锚令配施前链理公`）。
+2. **`16` 个跨 FW2 双面守卫槽位（`17` 汉字，拆分 `FW2-15a 诚` / `FW2-15b 信`）与零词禁多纤维路由（`当/常/欲/敢/应/宜/勿/莫`）：**
+   - **「当」三拆历史沿革与零词禁多纤维原理（`FW2-01`）：** 在 `v3.0.0` 基线中，裸 `当` 曾从 `lexical_substrate.structural_relators` 移出，依 `StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2` 路由为 `即`、`今` 与 `应`。在现行**零词禁多纤维原则**下，`当` 与 `常、欲、敢、应、宜、勿、莫`（及 `则、为、故、上、而、以、可、必、宁、微、诚、信`）均按显式语境纤维入图，**废止整词词法禁令**：
+     - **`S1`（动力学/逻辑）**：`当且仅当`（`IFF` / `Core.Iff`，亦作 `当@即`/`即`）、`当此/当际`（`t = now`，亦作 `当@今`/`今`）、`稳当/得当/妥当`、`甲欲X`（`Val(agent)`）、`知危而敢行`（险阈行动）、`相应/应对/适应/应之`（因果响应）、`器宜其境/相宜/适宜`（结构适配）、`勿使X`（`RestrictTransitions`）、`莫不/莫能/莫非`（`K1.NoExists`）；
+     - **`S2`（经验窗口）**：`当下/当前/当时`、`欲往而未果`、`见险敢越`、`测得相应/适宜`、`有限窗莫见违`；
+     - **`法`（显式 `Val` 条件策略）**：`既欲V，宜A勿B` / `既欲V，当A/应A/莫为B`；
+     - **`S3`（无条件规范立向）**：`当为/应当`（亦作 `当@应`/`应`）、`normative_modals_fw2`（`勿 应 宜 欲 敢`）及无条件规范 `常/莫`，恒守 `forbid_lean_anchors = true`、`lean_anchors = []`。
+     - **裸歧义与污点防线：** 真正裸露或语境未闭合的歧义用法吐出 `缺 / MetaFork / OPEN_LOCUS`（与 `如` 同理；在 `daoli-elab`/`daoli-goal` 中绑定态有效，未绑定裸 `当` 报 `E-ELAB-UNKNOWN-IDENT`），绝不作词法禁词；Firewall 2（`独 ⊭`）纯在语义与污点层强制（`S3` 零 `lean_anchors`、禁止无条件 `S1 → S3` 偷渡、`[U]` 隔离）。
    - **其余 15 个双面槽（16 字）：** 基底内 `8` 字（`则 为 故 上 而 以 可 必`）+ 隔离/扩展 `8` 字（`宜 应 勿 宁 微 诚 信 常`）。
 3. **解放 `8 + 1`（`9`）个被窄领域劫持的 Tier B 通用过程字（已在 `v3.0.0` 完成）：**
 
@@ -92,13 +97,13 @@ $$\mathrm{Coord}(g, s) = \big(\text{簇} \in \{\text{化, 形, 关, 合, 界}\},
 | `实` *（v2.6.0 第 9 字）* | `有限实` | 通用充实 / 实况（与 `虚` 对偶） | 有限步实验（`Takes / fixes_of_takes`） |
 
 4. **`307` 旧锚点只读兼容契约（`M5.1` 增量交付）：**
-   - 历史 `v2.5.0` 单字锚点（**`30` 极核 + `223` 衍生 + `54` 基底 = `307`**）在封存收据（`results/records/*.json`）与 `treatise_40` 链接中保持不变；`M5.1` 将在 `daoli-glyph-dag.json` 与 `daoli/wen2_morphology.py` 补齐只读 `legacy_307_aliases`（`legacy_v25_aliases`）映射层，同时在新的 `Daoli-Wen 2.0` 源码中严格拒收裸 `当` 与劫持裸字。
+   - 历史 `v2.5.0` 单字锚点（**`30` 极核 + `223` 衍生 + `54` 基底 = `307`**）在封存收据（`results/records/*.json`）与 `treatise_40` 链接中保持不变；`M5.1` 在 `daoli-glyph-dag.json` 与 `daoli/wen2_morphology.py` 提供只读 `legacy_307_aliases`（`legacy_v25_aliases`）映射层，新 `Daoli-Wen 2.0` 源码收回被窄域劫持之过程字并依**零词禁多纤维原则**路由（上下文闭合用法如 `当且仅当`、`当此`、`稳当` 解为 `定`，真正裸歧义用法吐出 `缺 / MetaFork / OPEN_LOCUS`，而非单字词禁）。
 
 ### 1.5 `W3F1`（`5f384b6a42`）在 `daoli-glyph-dag.json v3.0.0` 已落地的十项修复
 
-全部 **10 项 `v2.6.0` 审计缺陷**已在 `main @ 5f384b6a42` 完成清零（`tools/research/daoli_glyph_dag.py --verify` `24/24` 通过，机读表见 `experiments/wall3-fixed-point/wall3_glyph_algebra.json#task_a_10_defects_resolution`）：
+全部 **10 项 `v2.6.0` 审计缺陷**已在 `main @ 5f384b6a42` 完成清零（`tools/research/daoli_glyph_dag.py --verify` 机读表见 `experiments/wall3-fixed-point/wall3_glyph_algebra.json#task_a_10_defects_resolution`；现已升级至零词禁多纤维检校）：
 
-1. **移除 `structural_relators` 裸 `当`（`16 -> 15` 字，基底在 `v3.0.0` 共 `154` 字、`v3.1.0` 共 `162` 字）：** `B-03/15/45` 改 `即`，`B-29` 改 `应为`。
+1. **移除 `structural_relators` 裸 `当`（历史 `v3.0.0` 基线 `16 -> 15` 字，基底在 `v3.0.0` 共 `154` 字、`v3.1.0` 共 `162` 字）：** `B-03/15/45` 改 `即`，`B-29` 改 `应为`；现行 SSOT 已在此基础上补全 `当且仅当`（`S1` `IFF`）、`当此`/`当际`/`稳当`/`得当`/`妥当` 及 `当/常/欲/敢/应/宜/勿/莫` 多纤维坐标（无词禁）。
 2. **补齐 Tier B0/B1 幽灵名单并去重 `动`（`42 -> 41` 唯一）：** 将缺失于 `v2.6.0` `408` 形式闭集的 **`24`** 字（`4` Tier B0 `化, 成, 坏, 立` + `17` Tier B1 `作, 动, 取, 变, 存, 定, 往, 散, 断, 来, 舍, 虚, 观, 起, 越, 进, 降` + `3` `non_cwm \ (B0∪B1)` `利, 寡, 损`）以零环、零 OOV 接入 `derived`（`223 -> 247`，闭集 `408 -> 431`）。
 3. **解放 9 劫持裸字并迁移窄领域别名：** `退相/鞅聚/扰破/共显/界隐/有限实/外源/补开/对易` 与 `native_kernel_bindings`（`«码换律不异»`、`«非对易实证»`、`«对易»`）全部正名。
 4. **消除 Tier B → Tier C 向上泄漏并 34 处拆分 `更`：** 重写 `开`、`及`（断绝 `及→多→量`）、`升`、`降`、`增`、`减` 纯落于 `序/步/际`，`借` 归入 Tier C1，`更` 拆为动词 `变/换` vs 迭代度 `再/愈/迭`。
@@ -125,7 +130,7 @@ $$\mathrm{Coord}(g, s) = \big(\text{簇} \in \{\text{化, 形, 关, 合, 界}\},
 | 界限墙 | 精确数学刻画 | 闭合能力与架构落地（`K_6a/b/c` 与 Wall 3） |
 | :--- | :--- | :--- |
 | **Wall 1 · 经验边界（`K_6a`, `验 ⊭`）** | `Finite ⊭ Eternal`（`Becoming.PremiseRecognition`）：有限通过前缀仅得 `.u`（待决）或实测反驳，永不证成永恒真。 | 全局锁定 `NEVER_CERTIFIED_BY_FINITE_LOGS`；零命中条目留作 `unmapped_yet`（`如`，`依然未知`，绝不视作 `死字`）；不可逆历史习语显式标 `idiom_drift`。 |
-| **Wall 2 · 规范边界（`K_6b`, `独 ⊭`）** | `Dynamics ⊭ Orientation`（`Becoming.EvaluativeIndependence`, `ParamIndep`）：评价参量无关的动力学律永不蕴含规范目标。 | `16` 个双面字槽位（`17` 字，`当 -> 即/今/应`）按 `(字, 位)` 隔离；污点格 `S1 ≤ S2 ≤ S3` 单调传播，而 `U`（`界读`）**严格孤立且不可跨层引入**（`forbidReadingU`，`join(U, non-U) = none`，`E_READ_IMPORT`）；`S3` 强制 `lean_anchors == []`。 |
+| **Wall 2 · 规范边界（`K_6b`, `独 ⊭`）** | `Dynamics ⊭ Orientation`（`Becoming.EvaluativeIndependence`, `ParamIndep`）：评价参量无关的动力学律永不蕴含规范目标。 | `16` 个双面字槽位（`17` 字，含 `当 -> 即/今/应` 与多纤维 `当/常/欲/敢/应/宜/勿/莫`）按上下文纤维隔离（`S1`/`S2`/`法`/`S3`），**不做词法禁词**；污点格 `S1 ≤ S2 ≤ S3` 单调传播，而 `U`（`界读`）**严格孤立且不可跨层引入**（`forbidReadingU`，`join(U, non-U) = none`，`E_READ_IMPORT`）；`S3` 强制 `lean_anchors == []`。 |
 | **Wall 3 · 算法可判定墙** | **墙内：** 三值/布尔 + Presburger/`QF_LRA` + `EUF` + 模态 $\mu$-演算 + Miller 统一 + 有限见证 + 显式 μCIC 证明项（覆盖 `83/83` 内部模块）。<br>**墙外：** 任意乘法（`OpenSlot.乘`，Gödel）、非 Miller 高阶统一（Goldfarb）、全关系一阶逻辑（Church）、无限维连续分析（`host_lean_only`）。 | **墙内 100% 自动闭合且经冻结微核核验**（`算` 将 `daoli-smt` Farkas/EUF 见证译为纯 μCIC 证明项）；触墙即显式停机（`E_WALL3_UNDEC` / `WALL_UNDECIDABLE_DELEGATE`），过静态防火墙后单轨委托主机 Lean 4。 |
 | **Wall 4 · 自指与元理论墙（`K_6c`）** | Lawvere / Tarski 对角线（`Becoming.Kernel.Diagonal`）与 Gödel II：单层不可构造无分层自真谓词（`不+自+者`）或无外援自证 $\mathrm{Con}(T)$。 | **「层内可闭，层间不封；闭则不自称，自称则不闭」**：第 $n$ 层由第 $n+1$ 层（`称[n+1] ... 曰`）分层引用与描述（逆层/同层自指报 `E_WALL4_STRATA`），实现可信度通过三实现异构差分互验（`daoli-kernel` WASM × `referee-py` × `0`-ax `KernelSoundness.lean` 行为一致互验，而非孤立系统自身一致性证明）加以校验。 |
 
@@ -193,7 +198,7 @@ DeclCore      ::= "引" ModulePath | "序" | "归图" ForeignSym "{" GuituFields
 | **C5** | `所生` / `能生` / `观者` | `所生 := K_2.Sigma(Patient, K_1.Lam(.patient, 生_mech))`；`能生 := K_2.Sigma(Agent, K_1.Lam(.agent, 生_mech))`；`观者 := K_2.Sigma(Subject, K_1.Lam(.subject, 观))` | `S1 / cleanS1` | 类型化 `RoleSlot` 投影；若 `生` 为 `向〔生〕`，`K_6b` 阻断剥除 `S3` |
 | **C6** | `相生` / `相助` / `互补` / `储耗` | `相生 := K_3.Meet(生_mech, Swap(生_mech))`；`相助 := K_1.App(助, partner)`（有向 `相_dir`）\| `K_3.Mutual(助)`（对称 `相_sym`）；`互补 := K_3.Meet(补, Swap(补))`；`储耗 := K_3.Prod(储[D](x') + 补 ≤ 储[D](x) + 耗)` | `S1 / cleanS1` | **消解 `P1-5`：** 纤维标定精准区分 `相_sym`（`K_3`）与 `相_dir`（`K_1`），对接 `DissipativeOpen` `储耗` |
 | **C7** | `步步` / `生生` | `步步 := K_5.Lfp_Iter(步)`；`生生 := K_6b.Offer(S3, K_5.Gfp_Open(生[∅_dyn]))` | `S1`（`步步`）\| `S3`（`生生`） | **消解 `P1-4`：** `Taint.join` 跨 `K_5` 迭代保 `S3`（`lean_anchors == []`） |
-| **C8** | `生之` / `当@今` vs `当@应` | `生之 := K_1.roleApp(.patient, 生_mech, 之[.patient])`；`当@今 := K_4.FiberPin(当→今, S1)`；`当@应 := K_6b.Offer(当→应, S3)` | `S1` \| `S3`（`应`） | `StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2`（仅 `当@即`/`当@今` 可入 `S1`；`当@应` 仅限 `S3`） |
+| **C8** | `生之` / `当@今` / `当且仅当` vs `当@应` | `生之 := K_1.roleApp(.patient, 生_mech, 之[.patient])`；`当且仅当 := Core.Iff` / `当@今 := K_4.FiberPin(当→今, S1)`；`当@应 := K_6b.Offer(当→应, S3)` | `S1` \| `S3`（`应`） | 零词禁多纤维路由（承接 `dang_split_restores_lossless_and_fw2`）：上下文闭合用法（`当且仅当`、`当@即`/`当@今`、`当此`、`稳当` 等）入 `S1`；`当@应` 仅限 `S3`（`lean_anchors == []`）；裸歧义发 `缺/MetaFork` |
 | **P1-12** | `否则` | `否则 := 不 + 然 + 则`（闭集内展开 `不然则`） | `S1 / cleanS1` | **消解 `P1-12`：** 消除超集外 `否`（`fouze_iff_not_then`：基于 `genNot P → Q` 的 `Iff.rfl`） |
 
 - **同纤维极性定型（`P1-6`）：** `不 : Prop → Prop`（`¬ P`，谓词/句否定如 `不闭`）；`非 : ∀ {α}, α → α → Prop` / `(α → Prop) → α → Prop`（`x ≠ y`、`¬ C x`，类别/系词排斥如 `非对易`、`非闭`）；`无 : ∀ {α}, (α → Prop) → Prop`（`¬ ∃ x, P x`，存在/通道关闭如 `无情`）；`有 : ∀ {α}, (α → Prop) → Prop`（`∃ x, P x`，通道开启如 `有情`）。
@@ -213,7 +218,7 @@ DeclCore      ::= "引" ModulePath | "序" | "归图" ForeignSym "{" GuituFields
 默认源码自然书写连续汉字词（`假如/如果/如何/蜂蜜/蜜蜂/爱情/友情/有情/无情/生生`），仅当出现以下 4 种情况之一时才要求显式加 `▷` / `∘` / `@`：
 1. `AMBIG_PARSE_SPLIT`（3 字及以上产生 $\ge 2$ 棵合法 `K_1..K_5` 树）；
 2. `AMBIG_INTRA_FIBER`（同一纤维内同字多义，如 `假@值` vs `假@设`、`干@乾` vs `干@幹`）；
-3. `AMBIG_FW2_DUAL`（裸 `当`、未定 `当@S1`〔在 `即` 与 `今` 间仍二义〕、`当@S3` 或 `S1`/`S2` 内的 `当[O]`，以及 16 双面字在 `S1`/`S3` 均能通过类型检查处——**`S1` 仅允许 `当@即` 与 `当@今`，`当@应` 仅允许于 `S3`**）；
+3. `AMBIG_FW2_DUAL`（裸露且语境未闭合之双面算子在 `S1`/`S3` 均能解析而无上下文定纤时，吐出 `缺 / MetaFork / OPEN_LOCUS` 或要求 `@`/`▷` 消歧；上下文已闭合之 `当且仅当`、`当此/当际`、`稳当/得当/妥当`、`甲欲X`、`知危而敢行`、`相应/应对`、`器宜其境`、`既欲V，宜A勿B`、`莫不/莫能` 等直接解为 `定`，不再因词禁阻断）；
 4. `AMBIG_ZERO_SLOT`（普通及物应用与 `K_1` 受事/意动位置槽存在双解）。
 - **Rule 2 `unmapped_yet`（`依然未知`）：** 有限语料中零命中永不等于 `死字`（[`2026-12-05-no-dead-characters-still-unknown.md`](../../../sources/15-codex-theory-conversations/2026-12-05-no-dead-characters-still-unknown.md)）。在 `daoli-glyph-dag.json v3.0.0` 中，**`如` 明确保留于 `lexical_substrate.unmapped_yet`**，`假如`/`如果`/`如何` 通过 `unmapped_yet_frame` 编译而不妄称裸 `如` 已有封闭 `K_4` 规律。
 
@@ -284,4 +289,4 @@ DeclCore      ::= "引" ModulePath | "序" | "归图" ForeignSym "{" GuituFields
 
 *（标识符映射约定：`.wen` 构造子名使用下划线 `E_*`，而 Rust/Python/CLI JSON 诊断码使用连字符 `E-*`，例如 `E_FW2_DUAL_BARE` $\leftrightarrow$ `E-FW2-DUAL-BARE`、`E_CERT_ROOT_MISMATCH` $\leftrightarrow$ `E-CERT-ROOT-MISMATCH`、`E_GUITU_MISSING` $\leftrightarrow$ `E-GUITU-MISSING` / `E-GUITU-UNANCHORED`、`E_FIBER_COLLISION` $\leftrightarrow$ `E-CONSTR-AMBIG` / `E-FIBER-AMBIG`。）*
 
-`E_FW1_CERT`（有限日志伪造永恒绿灯，`K_6a`） · `E_FW2_SMUGGLE`（`S1` 偷引 `S3` 或 `S3` 卡携带 `lean_anchors`，`K_6b`） · `E_FW2_DUAL_BARE`（`S1` 裸用未拆 `当` 或 `Dharma`） · `E_FW2_UNKNOWN_DECL`（未识别声明头或声明前语句，防未知声明头绕过 FW2） · `E_READ_IMPORT`（`U`/`公`/`界读` 卡携带 `lean_anchors` 或 `S1`/`S2`/`S3` 非法引入 `[U]` `读`，`forbidReadingU`） · `E_IDIOM_SPLIT`（强拆 `idiom_drift` 冻结习语如 `东▷西`） · `E_GUITU_MISSING`（外来精符号未注册 `归图` 卡；内置豁免 `Type`/`Nat`/`Prop`/`Sort`/`Bool`/`True`/`False`/`G0`–`G5`/`G域`/`S1`–`S3`/`U`/`L0`–`L2`/`PathA_Expansion`/`PathB_DomainStub`/`E_*` 与 `BUILTIN_WEN_ROMAN_TOKENS` 一一对应，另含 `Init_0ax`/`Mathlib`/`Empirical`/`S3_EmptyDyn`/`MinGen11`/`K_1`..`K_5`/`K_6a`..`K_6c`，且绑定变量匹配 `[a-z][A-Za-z0-9_]*`） · `E_GUITU_ANCHOR_MISSING`（`归图` 非空锚点非完整 `Namespace.Decl` 标识或未见于实仓 Lean 4 声明） · `E_FIBER_COLLISION`（违反 `CP1` `FiberContextDisjoint` 或纤维冲突） · `E_TIER_LEAK`（`Tier B` 向上泄漏依赖 `Tier C`） · `E_WALL3_UNDEC`（越出 Wall 3 可判定墙） · `E_WALL4_STRATA`（同层自指或逆层引用，`K_6c`） · `E_CERT_ROOT_MISMATCH`（`G-ATK-1..4` 证明包与独立 `daoli-goal` 目标不匹配）。
+`E_FW1_CERT`（有限日志伪造永恒绿灯，`K_6a`） · `E_FW2_SMUGGLE`（`S1` 偷引 `S3` 或 `S3` 卡携带 `lean_anchors`，`K_6b`） · `E_FW2_DUAL_BARE`（未脱糖 `Dharma` 或双面字无条件偷渡 `S3` 规范态；依零词禁多纤维原则，上下文闭合之 `当/常/欲/敢/应/宜/勿/莫` 正常分纤解析，真正裸歧义吐出 `缺/MetaFork/OPEN_LOCUS`，或未绑定裸 `当` 在 `daoli-elab` 报 `E-ELAB-UNKNOWN-IDENT`） · `E_FW2_UNKNOWN_DECL`（未识别声明头或声明前语句，防未知声明头绕过 FW2） · `E_READ_IMPORT`（`U`/`公`/`界读` 卡携带 `lean_anchors` 或 `S1`/`S2`/`S3` 非法引入 `[U]` `读`，`forbidReadingU`） · `E_IDIOM_SPLIT`（强拆 `idiom_drift` 冻结习语如 `东▷西`） · `E_GUITU_MISSING`（外来精符号未注册 `归图` 卡；内置豁免 `Type`/`Nat`/`Prop`/`Sort`/`Bool`/`True`/`False`/`G0`–`G5`/`G域`/`S1`–`S3`/`U`/`L0`–`L2`/`PathA_Expansion`/`PathB_DomainStub`/`E_*` 与 `BUILTIN_WEN_ROMAN_TOKENS` 一一对应，另含 `Init_0ax`/`Mathlib`/`Empirical`/`S3_EmptyDyn`/`MinGen11`/`K_1`..`K_5`/`K_6a`..`K_6c`，且绑定变量匹配 `[a-z][A-Za-z0-9_]*`） · `E_GUITU_ANCHOR_MISSING`（`归图` 非空锚点非完整 `Namespace.Decl` 标识或未见于实仓 Lean 4 声明） · `E_FIBER_COLLISION`（违反 `CP1` `FiberContextDisjoint` 或纤维冲突） · `E_TIER_LEAK`（`Tier B` 向上泄漏依赖 `Tier C`） · `E_WALL3_UNDEC`（越出 Wall 3 可判定墙） · `E_WALL4_STRATA`（同层自指或逆层引用，`K_6c`） · `E_CERT_ROOT_MISMATCH`（`G-ATK-1..4` 证明包与独立 `daoli-goal` 目标不匹配）。

@@ -824,7 +824,7 @@ def _is_unmapped_node(node: SemExpr) -> bool:
     if node.kind is OperatorKind.UNMAPPED_YET:
         return True
     meta = dict(node.meta)
-    if meta.get("unmapped") is True:
+    if meta.get("unmapped") is True or meta.get("open_locus_multi_fiber") is True:
         return True
     if meta.get("epistemic_status") in ("unmapped_yet", "依然未知"):
         return True

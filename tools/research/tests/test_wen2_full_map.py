@@ -120,8 +120,15 @@ class Wen2FullMapTests(unittest.TestCase):
         dag_path = WORKTREE_ROOT / vwm.DAG_REL_PATH
         dag_data = json.loads(dag_path.read_text(encoding="utf-8"))
         self.assertEqual(dag_data.get("schema_version"), "3.1.0")
+        self.assertEqual(dag_data.get("banned_nicknames"), "克凯厄吕康斯泡洛箭铃阿马鸽")
+        self.assertEqual(len(dag_data.get("banned_nicknames", "")), 13)
+        self.assertNotIn("莫", dag_data.get("banned_nicknames", ""))
         self.assertEqual(vwm.validate_dag_baseline(dag_data), [])
         self.assertEqual(vwm.validate_unmapped_yet_policy(dag_data), [])
+
+        reban_mo = copy.deepcopy(dag_data)
+        reban_mo["banned_nicknames"] = reban_mo["banned_nicknames"] + "莫"
+        self.assertTrue(any("must not ban classical `莫`" in e for e in vwm.validate_dag_baseline(reban_mo)))
 
         v30_mock = self._make_v30_mock(dag_data)
         self.assertEqual(vwm.validate_dag_baseline(v30_mock), [])
@@ -513,13 +520,33 @@ class Wen2FullMapTests(unittest.TestCase):
                 f"Expected E_FW2_DUAL_BARE in S1 for {bad_dang!r}, got {errs}",
             )
 
-        # S1 allows 当@即 and 当@今
-        for ok_dang in ("当@即", "当@今"):
+        # S1 allows 当@即, 当@今, and context-closed multi-fiber S1/法 expressions
+        for ok_dang in (
+            "当@即",
+            "当@今",
+            "当且仅当",
+            "当此",
+            "当际",
+            "稳当",
+            "得当",
+            "妥当",
+            "甲欲 X",
+            "知危而敢行",
+            "因果相应",
+            "应对",
+            "适应",
+            "应之",
+            "器宜其境",
+            "相宜",
+            "适宜",
+            "勿使",
+            "既欲 V 宜 A 勿 B",
+        ):
             ok_wen = MINIMAL_VALID_WEN.replace(
                 "[理×本] 律 闭之及 : 命 := 真 ;",
                 f"[理×本] 律 闭之及 : 命 := {ok_dang} ;",
             )
-            self.assertEqual(vwm.validate_fw2_guards(ok_wen), [])
+            self.assertEqual(vwm.validate_fw2_guards(ok_wen), [], f"Unexpected failure for {ok_dang!r}")
 
         # S3 ([向]) allows 当@应, rejects 当@S3 / 当[O]
         ok_s3 = MINIMAL_VALID_WEN + '\n[向×本] 测 向测 : 命 := 当@应 ;\n'

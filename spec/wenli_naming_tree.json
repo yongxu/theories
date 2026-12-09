@@ -901,8 +901,122 @@
         "flying_carrier"
       ],
       "stratum": "S1"
+    },
+    {
+      "frame_id": "frame.fa_conditional_strategy",
+      "zh_label": "法条件策略(既欲V，宜A勿B)",
+      "action_triggers": [
+        "既欲",
+        "宜A勿B"
+      ],
+      "outcome_triggers": [
+        "宜A勿B"
+      ],
+      "required_properties": {
+        "explicit_val_given": true
+      },
+      "required_frame_slots": [
+        "explicit_val_agent",
+        "recommended_action",
+        "avoided_action"
+      ],
+      "stratum": "S1"
+    },
+    {
+      "frame_id": "frame.agent_preference_desire",
+      "zh_label": "主体趋向偏好(甲欲X)",
+      "action_triggers": [
+        "甲欲"
+      ],
+      "outcome_triggers": [
+        "甲欲X"
+      ],
+      "required_properties": {
+        "agent_val_bound": true
+      },
+      "required_frame_slots": [
+        "agent",
+        "desired_state"
+      ],
+      "stratum": "S1"
+    },
+    {
+      "frame_id": "frame.risk_threshold_daring",
+      "zh_label": "知险越阈敢行(知危而敢行)",
+      "action_triggers": [
+        "知危而敢行"
+      ],
+      "outcome_triggers": [
+        "知危而敢行"
+      ],
+      "required_properties": {
+        "hazard_acknowledged": true,
+        "threshold_crossed": true
+      },
+      "required_frame_slots": [
+        "agent",
+        "recognized_hazard",
+        "threshold_action"
+      ],
+      "stratum": "S1"
+    },
+    {
+      "frame_id": "frame.causal_response",
+      "zh_label": "因果耦合响应(因果相应/应对/适应/应之)",
+      "action_triggers": [
+        "因果相应",
+        "相应",
+        "应对",
+        "适应",
+        "应之"
+      ],
+      "outcome_triggers": [
+        "因果相应"
+      ],
+      "required_properties": {
+        "coupled_response": true
+      },
+      "required_frame_slots": [
+        "stimulus_or_context",
+        "responding_system"
+      ],
+      "stratum": "S1"
+    },
+    {
+      "frame_id": "frame.structural_horizon_fit",
+      "zh_label": "器境适配(器宜其境/相宜/适宜)",
+      "action_triggers": [
+        "器宜其境",
+        "相宜",
+        "适宜"
+      ],
+      "outcome_triggers": [
+        "器宜其境"
+      ],
+      "required_properties": {
+        "structural_fit": true
+      },
+      "required_frame_slots": [
+        "carrier",
+        "horizon"
+      ],
+      "stratum": "S1"
     }
   ],
+  "multi_fiber_operators": {
+    "principle": "zero_lexical_ban_multi_fiber_disambiguation",
+    "note": "All high-frequency classical operators (当/常/欲/敢/应/宜/勿/莫, plus 则/为/故/上/而/以/可/必/宁/微/诚/信) live on the map with explicit context fibers (S1 dynamical/logical, S2 empirical, 法 explicit-Val conditional, S3 unconditioned norm with forbid_lean_anchors=true and lean_anchors=[]); bare ambiguous uses emit 缺/MetaFork/OPEN_LOCUS, never lexical word bans.",
+    "operators": [
+      { "glyph": "当", "S1": "当且仅当(↔)/当此/当际/稳当/得当/妥当", "S2": "当下/当前/当时", "fa": "既欲V，当A", "S3": "当为/应当 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "常", "S1": "恒常/常稳/常有/常@恒", "S2": "常规/日常/通常/常态/常@频", "fa": "既欲V，常守A", "S3": "常道/常@纲 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "欲", "S1": "甲欲X (agent preference/tendency)", "S2": "欲往而未果", "fa": "既欲V，宜A勿B (explicit Val premise)", "S3": "无条件规范欲求 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "敢", "S1": "知危而敢行 (risk-threshold action)", "S2": "见险敢越", "fa": "既欲V，虽危亦敢行", "S3": "无条件规范敢行 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "应", "S1": "因果相应/应对/适应/应之", "S2": "测得相应/试界应对", "fa": "既欲V，应A", "S3": "规范义务应当/当@应 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "宜", "S1": "器宜其境/相宜/适宜", "S2": "测得适宜/境况相宜", "fa": "既欲V，宜A勿B", "S3": "规范合宜 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "勿", "S1": "勿使X (RestrictTransitions)", "S2": "测界勿近危", "fa": "既欲V，宜A勿B", "S3": "规范禁止 (forbid_lean_anchors=true, lean_anchors=[])" },
+      { "glyph": "莫", "S1": "莫不/莫能/莫非 (K1.NoExists)", "S2": "有限窗莫见违", "fa": "既欲V，莫为B", "S3": "劝诫莫为 (forbid_lean_anchors=true, lean_anchors=[])" }
+    ]
+  },
   "dynamic_step_operators": [
     {
       "step_id": "迁_步(索断)",
@@ -998,7 +1112,6 @@
       "status_tokens": ["定", "略", "缺", "探", "退"],
       "dual_aspects": ["表", "里"],
       "mode_heads": ["理", "用", "向", "读"],
-      "fw2_banned_bare": ["当"],
       "retired_translationese": ["升", "纤", "伴"]
     },
     "constructors": [

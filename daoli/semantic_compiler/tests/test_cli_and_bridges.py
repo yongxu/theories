@@ -196,13 +196,17 @@ class TestZhCompileCli(unittest.TestCase):
         self.assertEqual(rule2.get("如"), "依然未知")
 
     def test_firewall_and_rule2_exit_codes(self) -> None:
-        for sent in ("律推义。", "律当守之。"):
+        for sent in ("律推义。", "律推当@应守之。"):
             with self.subTest(sentence=sent):
                 code, out = _run_cli(["zh-compile", sent, "--json"])
                 self.assertEqual(code, 4)
                 self.assertEqual(out["exit_code"], 4)
                 self.assertFalse(out["ok"])
                 self.assertEqual(out["verdict"], "FIREWALL_BLOCKED")
+
+        code_dang, out_dang = _run_cli(["zh-compile", "律当守之。", "--json"])
+        self.assertEqual(code_dang, 0)
+        self.assertEqual(out_dang["verdict"], "COMPILED_OK")
 
         code_k, out_k = _run_cli(["zh-compile", "鲲。", "--json"])
         self.assertEqual(code_k, 0)
@@ -219,7 +223,8 @@ class TestZhJudgeCli(_SpecDirMixin, unittest.TestCase):
             ("杯近桌边，外推则安。", "physical_cup_edge", "REFUTED", 3),
             ("仅指其表而不察其底，不足为据。", "ai_healthy", "REFUTED", 3),
             ("仅指其表而不察其底，不足为据。", "ai_self_sealing", "HOLD_WITHIN_WINDOW", 0),
-            ("律当守之。", "ai_healthy", "FIREWALL_BLOCKED", 4),
+            ("律当守之。", "ai_healthy", "UNDECIDED", 0),
+            ("律推当@应守之。", "ai_healthy", "FIREWALL_BLOCKED", 4),
             ("律推义。", "ai_healthy", "FIREWALL_BLOCKED", 4),
         )
         for sent, situation, verdict, exit_code in cases:

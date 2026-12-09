@@ -1,6 +1,6 @@
 # 见道全句中文语义编译器收敛路线图（`PRC8 v2` → `PRC9` → `PRC10` & `PRC11` Convergence Roadmap）
 
-> **收敛状态（`PRC9` 已结项 · `PRC10` Checkpoint B + Track 2B 已落地 · `PRC11` Wave 1 在途）**：
+> **收敛状态（`PRC9` 已结项 · `PRC10` Checkpoint B + Track 2B 已落地 · `PRC11` Wave 1 在途 · SSOT/`elab`/`goal` 零词禁多纤维同步已落地）**：
 > 1. **`PRC9` 已完结闭环**（`_process/board/closed/PRC9.md`，`HC-TRAIN-58/59/60`：`e0ba2554b07a` / `d2ca24a64f` / `7a2fb294de87`）：`v7a`、`v7b` 与有界 `v8+` 第一波（`19/19` 试界场 [`boundary_trials.py`](boundary_trials.py)、多步组合 [`trajectory_composer.py`](trajectory_composer.py)、Rust [`trajectory_ir.rs`](../../daoli-wasm/cgg/daoli-cgg/src/trajectory_ir.rs)、[`V8-NATIVE-LOWERING-DESIGN.md`](V8-NATIVE-LOWERING-DESIGN.md)、[`human_eval_harness.py`](human_eval_harness.py) 与 [`human_blind_eval_manifest.json`](../../experiments/wall3-fixed-point/human_blind_eval_manifest.json)）均已落入 `main`；结项台账 `148/148` + `24/24` Python、`54/54` Cargo、`16/16` 非 Lean WASM 段、独立审计 `4d71e334` PASS。
 > 2. **`PRC10` Checkpoint B 与 Track 2B 已落地 `main`**（`_process/board/rows/PRC10.md`，`HC-TRAIN-81` `@ 4828a95945f4` 与 `HC-TRAIN-86` `@ 684a21849627`，跨模型三轮审阅 `Fable 5.2` + `audit-opus` Consultation #3 `CLEAN [approved-for-seal]`）：交付 [`FIBER-CHART-SPEC.md`](FIBER-CHART-SPEC.md) + `Op 15` Fiber-Chart（`157` 例黄金/对抗样本）、`spec/` SSOT + `daoli-spec`、[`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs) 持久宿主、冻结升级的 `daoli-kernel` v1.1（`178,251 B`）、`Op 14` 独立目标加固与 `Rule 4` 旧解析器退役；Track 2A+2C 由 `07e09017` 并行完成并入队 `HC-TRAIN-94`。
 > 3. **`PRC11` 已在 `Wave 1` 活跃推进**（7 Dec，`_process/board/rows/PRC11.md`）。
@@ -122,7 +122,7 @@
 
 ## 二、五域 + AI 对齐验证台账与双不推护栏
 
-**运行台账（只记实际观测）**：
+**运行台账（只记实际观测；`v2`/`v4` 表中 `E-FW2-DUAL-BARE` 等条目录自当时历史实测，当前 SSOT 与 `daoli-elab`/`daoli-goal` 已升至零词禁多纤维路由，详见第五节第 2 条）**：
 
 | 测试集 | 定义数 | 最近一次实测 |
 | :--- | :--- | :--- |
@@ -239,7 +239,8 @@
    - **SSOT、持久宿主与 `Rule 4` 减法**：[`spec/`](../../spec/daoli_lexicon.json) + `daoli-spec`、[`daoli_host.mjs`](../../daoli-wasm/runtime/daoli_host.mjs) + [`wasm_client.py`](../wasm_client.py)、`Op 14` 独立目标加固，以及 `cgg_reference.py`/`projection_audit.py`/`unified_reverify_cgg4.py` 正式退役。
 2. **正由 `PRC10` Track 2A+2C（`07e09017`）与 `PRC11` Wave 1（`_process/board/rows/PRC11.md`）接管推进**：
    - `PRC10` Track 2A+2C（已入队 `HC-TRAIN-94`）：`DaoliDSL` `MetadataExt`/中文战术、带外 `Lean -> DCERT` 三级普查、VS Code `0.3.0` `.wen` 侧伴、对齐信号总线（`daoli-obs-v1`）与离线 IDE v2 `[op15_live]`。
-   - `PRC11` Wave 1/2：Living Wen `OPEN_LOCUS` 交互式分层安全 `OverlayLexicon` 与 `daoli/lsp.py` `codeAction`、`Op 14` 真实 `support_flows`/`fiber_map` 与分支分离证成、`daoli_core_wasm` `op 7` 统一步进器并退役 [`daoli/prc_runtime.py`](../prc_runtime.py)，以及生产 WASM 矩阵与 `Dump.lean` 覆盖闭环。
+   - **`PRC11` Wave 1/2**：Living Wen `OPEN_LOCUS` 交互式分层安全 `OverlayLexicon` 与 `daoli/lsp.py` `codeAction`、`Op 14` 真实 `support_flows`/`fiber_map` 与分支分离证成、`daoli_core_wasm` `op 7` 统一步进器并退役 [`daoli/prc_runtime.py`](../prc_runtime.py)，以及生产 WASM 矩阵与 `Dump.lean` 覆盖闭环。
+   - **零词禁多纤维同步（SSOT + `daoli-glyph-dag.json` + `daoli-elab` + `daoli-goal` 已落地，并按统一 SSOT 贯通编译器链路）**：[`spec/daoli_lexicon.json`](../../spec/daoli_lexicon.json)、[`spec/wen_atoms.json`](../../spec/wen_atoms.json)、[`spec/wenli_naming_tree.json`](../../spec/wenli_naming_tree.json)、[`daoli-glyph-dag.json`](../../theories/becoming/results/data/daoli-glyph-dag.json)、[`daoli-elab/src/surface.rs`](../../daoli-wasm/crates/daoli-elab/src/surface.rs) 与 [`daoli-goal/src/lex.rs`](../../daoli-wasm/crates/daoli-goal/src/lex.rs) 已全面废除整词词法禁令，将 `当、常、欲、敢、应、宜、勿、莫`（连同 `则、为、故、上、而、以、可、必、宁、微、诚、信`）按 `S1` / `S2` / 显式 `Val` `法` / `S3` 多纤维坐标上表（`当且仅当`=`Sym::Iff`、`甲欲X`=`Val(agent)`、`知危而敢行`、`相应/应对`、`器宜其境`、`既欲V，宜A勿B`、`莫不/莫能`；古典 `莫` 已从 `banned_nicknames` 释放，仅余 `13` 枚西方音译绰号 `克凯厄吕康斯泡洛箭铃阿马鸽`），真正裸歧义发 `缺 / MetaFork / OPEN_LOCUS`（`OPEN-LOCUS-MULTI-FIBER`；`daoli-elab` 未绑定裸 `当` 报 `E-ELAB-UNKNOWN-IDENT`），FW2（`独 ⊭`）纯在语义/污点层拦截；历史 `PRC8`–`PRC10` 台账仍按当时快照诚实保留 `E-FW2-DUAL-BARE` 实测记录。
    - 语义长距离跨句指代与尚未入库古今实词继续严格按 Rule 2 保留为 `UNMAPPED_YET`（`依然未知`），绝不静默删改。
 3. **真人冷读盲评（状态：`awaiting_human_run`）**：
    - 多模型盲评已完成：`3/3` 本地模型家族共 `15` 轮（`7` Gemini、`4` Codex、`4` Claude Opus），结果见 [`BLIND-EVAL-REPORT.md`](../../experiments/prc-phase3-eval/BLIND-EVAL-REPORT.md)；清单 [`human_blind_eval_manifest.json`](../../experiments/wall3-fixed-point/human_blind_eval_manifest.json) 严格保持 `status: "awaiting_human_run"`（`completed_sessions: 0`，`fabricated_data: false`）。

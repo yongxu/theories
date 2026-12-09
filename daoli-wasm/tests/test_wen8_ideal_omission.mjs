@@ -112,10 +112,54 @@ assert.equal(jBad.ok, false);
 assert.equal(jBad.verdict, 'REJECTED');
 assert.equal(jBad.code, 'E-ELAB-UNSOLVED-GOALS');
 
-// 3. Negative lexical/universe controls: bare `当` rejected (`FW2-DANG-LEAK`), explicit `.{v}` rejects free `u`
+// 3. Zero-lexical-ban controls:
+//    - `当且仅当` + `当下`/`当今`/`担当`/`稳当` + `欲`/`敢`/`应`/`宜`/`勿`/`莫` compounds pass dual-kernel verification (`goal_origin === 'daoli-goal'`)
+//    - bare unbound `当` yields `E-ELAB-UNKNOWN-IDENT` (never lexical `FW2-DANG-LEAK`)
+//    - true FW2 taint smuggling (`[读]`/`[U]` or `[愿]`/`[S3]` into `[理]`/`S1`) still fails
+//    - explicit `.{v}` rejects free `u`
+const dangIffSrc = `
+序。
+定 当下 : 命 := DTrue。
+定 当今 : 命 := DTrue。
+定 担当 : 命 := DTrue。
+定 稳当 : 命 := DTrue。
+定 甲欲行 : 命 := DTrue。
+定 敢行 : 命 := DTrue。
+定 相应 : 命 := DTrue。
+定 适宜 : 命 := DTrue。
+定 勿失 : 命 := DTrue。
+定 莫违 : 命 := DTrue。
+律 双贯 (P : 命) : (P ∧ 当下 ∧ 当今 ∧ 担当 ∧ 稳当 ∧ 甲欲行 ∧ 敢行 ∧ 相应 ∧ 适宜 ∧ 勿失 ∧ 莫违) 当且仅当 (P ∧ 当下 ∧ 当今 ∧ 担当 ∧ 稳当 ∧ 甲欲行 ∧ 敢行 ∧ 相应 ∧ 适宜 ∧ 勿失 ∧ 莫违) 证 {
+  立;
+  入 ha; 确 ha;
+  入 hb; 确 hb;
+};
+`;
+const jIff = invokeJson(elabMod, 1, { source: dangIffSrc });
+assert.equal(jIff.ok, true, `当且仅当 + compounds failed: ${jIff.code} ${jIff.detail}`);
+assert.equal(jIff.goal_origin, 'daoli-goal');
+assert.equal(jIff.root_eff.stratum, 'S1');
+const dkIff = verifyKernelOp1(kernelMod, Buffer.from(jIff.dcert), Buffer.from(jIff.goal_dcert));
+const wkIff = verifyKernelOp1(wenKernelMod, Buffer.from(jIff.dcert), Buffer.from(jIff.goal_dcert));
+assert.equal(dkIff.ok, true, 'frozen kernel op1 on 当且仅当 + compounds');
+assert.equal(wkIff.ok, true, 'wen-kernel op1 on 当且仅当 + compounds');
+
 const jDang = invokeJson(elabMod, 1, { source: '序。\n律 禁当 (P : 命) : 当 证 { 自反 };' });
 assert.equal(jDang.ok, false);
-assert.match(jDang.detail, /FW2-DANG-LEAK/);
+assert.equal(jDang.code, 'E-ELAB-UNKNOWN-IDENT');
+assert.equal(/FW2-DANG-LEAK/.test(jDang.detail), false);
+
+const jFw2S3 = invokeJson(elabMod, 1, {
+  source: '序。\n愿 立场 曰 「生生」。\n名 高愿 [愿@1] 为 然否 曰 然。\n律 偷渡 [理] 曰 然否 曰 令 _ := 高愿、然。',
+});
+assert.equal(jFw2S3.ok, false);
+assert.equal(jFw2S3.code, 'E-FW2-TAINT-DROP');
+
+const jFw2U = invokeJson(elabMod, 1, {
+  source: '序。\n读 未决 曰 「未决」。\n名 漏读 为 数 曰 未决。',
+});
+assert.equal(jFw2U.ok, false);
+assert.equal(jFw2U.code, 'E-READ-IMPORT');
 
 const jExpU = invokeJson(elabMod, 1, { source: '序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };' });
 assert.equal(jExpU.ok, false);

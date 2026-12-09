@@ -602,6 +602,12 @@ class GrammarConformanceTests(unittest.TestCase):
         self.assertFalse(chang_leak["ok"])
         self.assertIn("E-CGG-FW2-CHANG-LEAK", [lk["code"] for lk in chang_leak["homograph_leaks"]])
 
+        dang_qie_jin_dang = g.audit_everyday_temporal_mix("甲当且仅当乙止")
+        dang_iff = g.audit_everyday_temporal_mix("甲当且仅当乙")
+        self.assertEqual(dang_qie_jin_dang["homograph_leaks"], [])
+        self.assertEqual(dang_iff["homograph_leaks"], [])
+        self.assertTrue(dang_iff["ok"])
+
         # Full 24-slot F5 lexicon coverage & colloquial meta-denial scope
         for ch in ("始", "终", "尽", "先", "后", "早", "晚", "仍", "遂", "待", "再", "渐", "顿", "愈", "永", "恒", "已", "既", "曾", "今", "将", "未", "暂"):
             self.assertIn(ch, g.F5_TEMPORAL_LEXICON)

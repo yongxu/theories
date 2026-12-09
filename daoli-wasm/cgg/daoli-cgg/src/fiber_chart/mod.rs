@@ -38,8 +38,8 @@ use chart::{
     MAX_STATES_PER_SPAN,
 };
 use lex::{
-    parse_overlay_category_strict, tokenize_clause_lattice, CompositionFate, ExactRat, LexCategory,
-    OverlayLexicon,
+    parse_overlay_category_strict, tokenize_clause_lattice_with_ctx, ClauseFiberContext,
+    CompositionFate, ExactRat, LexCategory, MultiFiberOpenLocus, OverlayLexicon,
 };
 use lower_sem_expr::{
     check_sem_node_firewalls, make_binary_node, make_carrier_node, materialize_top2, SemNode,
@@ -68,6 +68,7 @@ struct CompiledUnit {
     severed_present: bool,
     has_open_locus: bool,
     unmapped_glyphs: Vec<String>,
+    multi_fiber_open_loci: Vec<MultiFiberOpenLocus>,
     blindness_obligations: Vec<BlindnessObligation>,
     errors: Vec<Diagnostic>,
 }
@@ -76,6 +77,22 @@ fn push_unique_str(dst: &mut Vec<String>, s: &str) {
     if !s.is_empty() && !dst.iter().any(|x| x == s) {
         dst.push(String::from(s));
     }
+}
+
+fn push_unique_multi_fiber(dst: &mut Vec<MultiFiberOpenLocus>, src: &[MultiFiberOpenLocus]) {
+    for item in src {
+        if !dst.iter().any(|x| x.glyph == item.glyph) {
+            dst.push(item.clone());
+        }
+    }
+}
+
+fn is_dang_compound_prefix(clause: &str) -> bool {
+    const PREFIXES: &[&str] = &[
+        "当且仅当", "当下", "当今", "当前", "当时", "当此", "当际", "适当", "恰当", "相当",
+        "应当", "当然", "当选", "当做", "当作", "当成", "担当", "稳当", "得当", "妥当", "当@",
+    ];
+    PREFIXES.iter().any(|p| clause.starts_with(p))
 }
 
 fn push_unique_obl(dst: &mut Vec<BlindnessObligation>, ob: BlindnessObligation) {
@@ -88,6 +105,7 @@ fn compile_plain_clause(
     clause: &str,
     overlay: &OverlayLexicon,
     max_states: usize,
+    ctx: ClauseFiberContext,
 ) -> Result<Result<CompiledUnit, BudgetOverflow>, Diagnostic> {
     let char_count = clause.chars().count();
     if char_count > MAX_CLAUSE_TOKENS {
@@ -97,7 +115,7 @@ fn compile_plain_clause(
             limit: MAX_CLAUSE_TOKENS,
         }));
     }
-    let lattice = tokenize_clause_lattice(clause, overlay)?;
+    let lattice = tokenize_clause_lattice_with_ctx(clause, overlay, ctx)?;
     if lattice.char_len as usize > MAX_CLAUSE_TOKENS {
         return Ok(Err(BudgetOverflow {
             span: (0, lattice.char_len),
@@ -111,12 +129,15 @@ fn compile_plain_clause(
     };
 
     if roots.is_empty() {
-        if !lattice.bare_dang_errors.is_empty() {
+        if !lattice.multi_fiber_open_loci.is_empty() {
             let mut unmapped_set = BTreeSet::new();
-            let mut has_open_locus = false;
+            let mut has_open_locus = true;
             let mut projected_present = false;
             let mut severed_present = false;
             let mut blindness_obligations = Vec::new();
+            for loc in &lattice.multi_fiber_open_loci {
+                unmapped_set.insert(String::from(loc.glyph));
+            }
             for edge in &lattice.edges {
                 let m = &edge.meta;
                 if m.is_unmapped {
@@ -148,16 +169,10 @@ fn compile_plain_clause(
                     severed_present = true;
                 }
             }
-            let fate = if has_open_locus {
-                CompositionFate::OpenLocus
-            } else if severed_present {
-                CompositionFate::Severed
-            } else if projected_present {
-                CompositionFate::Projected
-            } else {
-                CompositionFate::Intact
-            };
-            let mut unit_node = make_carrier_node(clause, Stratum::S3);
+            let fate = CompositionFate::OpenLocus;
+            let mut unit_node = make_carrier_node(clause, Stratum::S1);
+            unit_node.operator_kind = String::from("UNMAPPED_YET");
+            unit_node.cgg_kind = String::from("UnmappedYet");
             unit_node.fate = fate;
             unit_node.unmapped_yet = has_open_locus;
             return Ok(Ok(CompiledUnit {
@@ -166,15 +181,16 @@ fn compile_plain_clause(
                     cost: ExactRat::one(),
                 }],
                 min_cost: ExactRat::one(),
-                parse_count: 1,
+                parse_count: 3,
                 parse_count_saturated: false,
                 fate,
                 projected_present,
                 severed_present,
                 has_open_locus,
                 unmapped_glyphs: unmapped_set.into_iter().collect(),
+                multi_fiber_open_loci: lattice.multi_fiber_open_loci,
                 blindness_obligations,
-                errors: lattice.bare_dang_errors,
+                errors: Vec::new(),
             }));
         }
         return Err(Diagnostic::err(
@@ -185,12 +201,15 @@ fn compile_plain_clause(
 
     let mut total_parse_count: u32 = 0;
     let mut parse_count_saturated = false;
-    let mut has_open_locus = false;
+    let mut has_open_locus = !lattice.multi_fiber_open_loci.is_empty();
     let mut projected_present = false;
     let mut severed_present = false;
     let mut unmapped_set = BTreeSet::new();
+    for loc in &lattice.multi_fiber_open_loci {
+        unmapped_set.insert(String::from(loc.glyph));
+    }
     let mut blindness_obligations = Vec::new();
-    let mut errors = lattice.bare_dang_errors;
+    let mut errors: Vec<Diagnostic> = Vec::new();
     let mut u_mix_seen = false;
     let mut min_cost = chart.cells[roots[0] as usize].min_cost;
     let mut closed_fate = CompositionFate::Intact;
@@ -294,6 +313,7 @@ fn compile_plain_clause(
         severed_present,
         has_open_locus,
         unmapped_glyphs: unmapped_set.into_iter().collect(),
+        multi_fiber_open_loci: lattice.multi_fiber_open_loci,
         blindness_obligations,
         errors,
     }))
@@ -342,6 +362,8 @@ fn combine_compiled_units(
     for u in &b.unmapped_glyphs {
         push_unique_str(&mut unmapped, u);
     }
+    let mut multi_fiber = a.multi_fiber_open_loci;
+    push_unique_multi_fiber(&mut multi_fiber, &b.multi_fiber_open_loci);
     let mut obs = a.blindness_obligations;
     for ob in b.blindness_obligations {
         push_unique_obl(&mut obs, ob);
@@ -364,6 +386,7 @@ fn combine_compiled_units(
         severed_present,
         has_open_locus,
         unmapped_glyphs: unmapped,
+        multi_fiber_open_loci: multi_fiber,
         blindness_obligations: obs,
         errors,
     }
@@ -401,13 +424,14 @@ fn compile_sentence_clauses(
     overlay: &mut OverlayLexicon,
     max_states: usize,
     clause_summaries: &mut Vec<Value>,
+    ctx: ClauseFiberContext,
 ) -> Result<Result<CompiledUnit, BudgetOverflow>, Diagnostic> {
     if clauses.is_empty() {
         return Err(Diagnostic::err("E-CGG-SYNTAX", "Empty clause list"));
     }
     if clauses.len() == 1 {
         let cl = clauses[0];
-        let cu = match compile_plain_clause(cl, overlay, max_states)? {
+        let cu = match compile_plain_clause(cl, overlay, max_states, ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
@@ -445,12 +469,12 @@ fn compile_sentence_clauses(
         }
         let rest_refs: Vec<&str> = rest.iter().map(|s| s.as_str()).filter(|s| !s.is_empty()).collect();
         if !ante_clean.is_empty() && !rest_refs.is_empty() {
-            let a = match compile_plain_clause(ante_clean, overlay, max_states)? {
+            let a = match compile_plain_clause(ante_clean, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
             let mut dummy = Vec::new();
-            let b = match compile_sentence_clauses(&rest_refs, overlay, max_states, &mut dummy)? {
+            let b = match compile_sentence_clauses(&rest_refs, overlay, max_states, &mut dummy, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -508,11 +532,11 @@ fn compile_sentence_clauses(
 
     // Frame 2: Expressibility / FW1 boundary (`[N 可 V]，[非常 N]`)
     if clauses.len() == 2 && clauses[0].contains('可') && clauses[1].starts_with("非常") {
-        let a = match compile_plain_clause(clauses[0], overlay, max_states)? {
+        let a = match compile_plain_clause(clauses[0], overlay, max_states, ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
-        let b = match compile_plain_clause(clauses[1], overlay, max_states)? {
+        let b = match compile_plain_clause(clauses[1], overlay, max_states, ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
@@ -554,11 +578,11 @@ fn compile_sentence_clauses(
             let rhs_clean = rhs_raw.trim();
             if !rhs_clean.is_empty() {
                 let mut dummy = Vec::new();
-                let lhs = match compile_sentence_clauses(&clauses[..clauses.len() - 1], overlay, max_states, &mut dummy)? {
+                let lhs = match compile_sentence_clauses(&clauses[..clauses.len() - 1], overlay, max_states, &mut dummy, ctx)? {
                     Ok(u) => u,
                     Err(ov) => return Ok(Err(ov)),
                 };
-                let rhs = match compile_plain_clause(rhs_clean, overlay, max_states)? {
+                let rhs = match compile_plain_clause(rhs_clean, overlay, max_states, ctx)? {
                     Ok(u) => u,
                     Err(ov) => return Ok(Err(ov)),
                 };
@@ -698,13 +722,14 @@ fn compile_sentence_clauses(
                         severed_present: sev,
                         has_open_locus: has_open,
                         unmapped_glyphs,
+                        multi_fiber_open_loci: Vec::new(),
                         blindness_obligations: Vec::new(),
                         errors: Vec::new(),
                     };
                     (u, Some(String::from(head)))
                 } else {
                     let mut dummy = Vec::new();
-                    let u = match compile_sentence_clauses(&clauses[..clauses.len() - 1], overlay, max_states, &mut dummy)? {
+                    let u = match compile_sentence_clauses(&clauses[..clauses.len() - 1], overlay, max_states, &mut dummy, ctx)? {
                         Ok(u) => u,
                         Err(ov) => return Ok(Err(ov)),
                     };
@@ -716,7 +741,7 @@ fn compile_sentence_clauses(
                 } else {
                     (false, rhs_body)
                 };
-                let rhs_unit = match compile_plain_clause(rhs_clean, overlay, max_states)? {
+                let rhs_unit = match compile_plain_clause(rhs_clean, overlay, max_states, ctx)? {
                     Ok(u) => u,
                     Err(ov) => return Ok(Err(ov)),
                 };
@@ -797,11 +822,11 @@ fn compile_sentence_clauses(
         let a_s: String = clauses[0].chars().filter(|&c| c != '愈' && c != '越').collect();
         let b_s: String = clauses[1].chars().filter(|&c| c != '愈' && c != '越').collect();
         if !a_s.is_empty() && !b_s.is_empty() {
-            let a = match compile_plain_clause(&a_s, overlay, max_states)? {
+            let a = match compile_plain_clause(&a_s, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
-            let b = match compile_plain_clause(&b_s, overlay, max_states)? {
+            let b = match compile_plain_clause(&b_s, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -829,11 +854,11 @@ fn compile_sentence_clauses(
         let a_s = clauses[0].strip_prefix('非').unwrap_or("").trim();
         let b_s = clauses[1].strip_prefix('即').unwrap_or("").trim();
         if !a_s.is_empty() && !b_s.is_empty() {
-            let a = match compile_plain_clause(a_s, overlay, max_states)? {
+            let a = match compile_plain_clause(a_s, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
-            let b = match compile_plain_clause(b_s, overlay, max_states)? {
+            let b = match compile_plain_clause(b_s, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -859,7 +884,7 @@ fn compile_sentence_clauses(
         }
         let prefix_refs: Vec<&str> = prefix.iter().map(|s| s.as_str()).collect();
         let mut dummy = Vec::new();
-        let mut prefix_unit = match compile_sentence_clauses(&prefix_refs, overlay, max_states, &mut dummy)? {
+        let mut prefix_unit = match compile_sentence_clauses(&prefix_refs, overlay, max_states, &mut dummy, ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
@@ -884,11 +909,12 @@ fn compile_sentence_clauses(
                 severed_present: false,
                 has_open_locus: false,
                 unmapped_glyphs: Vec::new(),
+                multi_fiber_open_loci: Vec::new(),
                 blindness_obligations: Vec::new(),
                 errors: Vec::new(),
             }
         } else {
-            match compile_sentence_clauses(&else_clauses, overlay, max_states, &mut dummy)? {
+            match compile_sentence_clauses(&else_clauses, overlay, max_states, &mut dummy, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             }
@@ -933,6 +959,7 @@ fn compile_sentence_clauses(
                 severed_present: prefix_unit.severed_present,
                 has_open_locus: prefix_unit.has_open_locus,
                 unmapped_glyphs: prefix_unit.unmapped_glyphs.clone(),
+                multi_fiber_open_loci: prefix_unit.multi_fiber_open_loci.clone(),
                 blindness_obligations: prefix_unit.blindness_obligations.clone(),
                 errors: Vec::new(),
             };
@@ -1003,12 +1030,18 @@ fn compile_sentence_clauses(
         return Ok(Ok(res));
     }
 
-    // Frame 6: `若 X，[则/即] Y`, `X，则/即/乃/故 Y`, or implicit consequence
+    // Frame 6: `若 X，[则/即] Y`, `当 X，则 Y`, `既欲 V，[则] Y` (`法`), `X，则/即/乃/故 Y`, or implicit consequence
     let starts_with_ruo = clauses[0].starts_with('若') && clauses[0].chars().count() > 1;
     let then_marker = ["则", "即", "乃", "故"]
         .iter()
         .copied()
         .find(|&m| clauses[1].starts_with(m) && clauses[1].chars().count() > m.chars().count());
+    let starts_with_dang_cond = clauses[0].starts_with('当')
+        && clauses[0].chars().count() > 1
+        && !is_dang_compound_prefix(clauses[0])
+        && matches!(then_marker, Some("则" | "即"));
+    let starts_with_jiyu = !clauses[0].starts_with('非')
+        && (clauses[0].contains("既欲") || clauses[0].contains("既愿"));
     let c0_is_neg_start = clauses[0].starts_with('不') || clauses[0].starts_with('非');
     let has_implicit_conseq = clauses.len() == 2
         && !clauses[0].contains('愈')
@@ -1034,14 +1067,25 @@ fn compile_sentence_clauses(
                     || clauses[0].contains('闭')
                     || clauses[0].contains('持'))));
 
-    if (starts_with_ruo || then_marker.is_some() || has_implicit_conseq) && !clauses[0].starts_with("非若") {
+    if (starts_with_ruo || starts_with_dang_cond || starts_with_jiyu || then_marker.is_some() || has_implicit_conseq)
+        && !clauses[0].starts_with("非若")
+    {
         let ante_s = if starts_with_ruo {
             clauses[0].strip_prefix('若').unwrap_or(clauses[0]).trim()
+        } else if starts_with_dang_cond {
+            clauses[0].strip_prefix('当').unwrap_or(clauses[0]).trim()
         } else {
             clauses[0]
         };
         let ante_clean = ante_s.strip_prefix('则').unwrap_or(ante_s).trim();
-        let a = match compile_plain_clause(ante_clean, overlay, max_states)? {
+        let ante_ctx = if starts_with_jiyu {
+            ClauseFiberContext {
+                has_explicit_val_premise: true,
+            }
+        } else {
+            ctx
+        };
+        let a = match compile_plain_clause(ante_clean, overlay, max_states, ante_ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
@@ -1051,16 +1095,34 @@ fn compile_sentence_clauses(
             cons_list[0] = String::from(cons_list[0].strip_prefix(m).unwrap_or(&cons_list[0]).trim());
         }
         let cons_refs: Vec<&str> = cons_list.iter().map(|s| s.as_str()).filter(|s| !s.is_empty()).collect();
+        let cons_ctx = ClauseFiberContext {
+            has_explicit_val_premise: ctx.has_explicit_val_premise || starts_with_jiyu,
+        };
         let mut dummy = Vec::new();
-        let b = match compile_sentence_clauses(&cons_refs, overlay, max_states, &mut dummy)? {
+        let b = match compile_sentence_clauses(&cons_refs, overlay, max_states, &mut dummy, cons_ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
-        let lbl = if starts_with_ruo { "若则" } else { conn };
+        let lbl = if starts_with_ruo {
+            "若则"
+        } else if starts_with_dang_cond {
+            "当则"
+        } else if starts_with_jiyu {
+            "既欲则"
+        } else {
+            conn
+        };
         let mut imp = combine_compiled_units(a, b, "IMPLIES", "Implies", lbl, CombinatorSymbol::K1App);
         for alt in &mut imp.alternatives {
             alt.node.extra_meta.push((String::from("connective"), Value::from(conn)));
             alt.node.extra_meta.push((String::from("implicit_conseq"), Value::Bool(has_implicit_conseq)));
+            if starts_with_dang_cond {
+                alt.node.extra_meta.push((String::from("cond_prefix"), Value::from("当")));
+            }
+            if starts_with_jiyu {
+                alt.node.extra_meta.push((String::from("fiber_layer"), Value::from("法")));
+                alt.node.extra_meta.push((String::from("requires_explicit_val"), Value::Bool(true)));
+            }
         }
         clause_summaries.push(Value::object(&[
             ("kind", Value::from("IMPLIES")),
@@ -1098,7 +1160,7 @@ fn compile_sentence_clauses(
             let preds = [p0, p1];
             let mut s_units: Vec<CompiledUnit> = Vec::with_capacity(2);
             for su in &subjs {
-                let u = match compile_plain_clause(su, overlay, max_states)? {
+                let u = match compile_plain_clause(su, overlay, max_states, ctx)? {
                     Ok(u) => u,
                     Err(ov) => return Ok(Err(ov)),
                 };
@@ -1106,7 +1168,7 @@ fn compile_sentence_clauses(
             }
             let mut p_units: Vec<CompiledUnit> = Vec::with_capacity(2);
             for pr in &preds {
-                let u = match compile_plain_clause(pr, overlay, max_states)? {
+                let u = match compile_plain_clause(pr, overlay, max_states, ctx)? {
                     Ok(u) => u,
                     Err(ov) => return Ok(Err(ov)),
                 };
@@ -1253,6 +1315,7 @@ fn compile_sentence_clauses(
                 severed_present,
                 has_open_locus,
                 unmapped_glyphs: unmapped_set.into_iter().collect(),
+                multi_fiber_open_loci: Vec::new(),
                 blindness_obligations,
                 errors,
             };
@@ -1271,7 +1334,7 @@ fn compile_sentence_clauses(
         let mut branches = Vec::with_capacity(clauses.len() - 1);
         let mut all_imp = true;
         for cl in &clauses[1..] {
-            let cu = match compile_plain_clause(cl, overlay, max_states)? {
+            let cu = match compile_plain_clause(cl, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -1281,7 +1344,7 @@ fn compile_sentence_clauses(
             branches.push(cu);
         }
         if all_imp {
-            let pre = match compile_plain_clause(clauses[0], overlay, max_states)? {
+            let pre = match compile_plain_clause(clauses[0], overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -1313,7 +1376,7 @@ fn compile_sentence_clauses(
             .or_else(|| clauses[0].strip_prefix('或'))
             .unwrap_or(clauses[0])
             .trim();
-        let u0 = match compile_plain_clause(first_clean, overlay, max_states)? {
+        let u0 = match compile_plain_clause(first_clean, overlay, max_states, ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
@@ -1335,7 +1398,7 @@ fn compile_sentence_clauses(
             } else {
                 ("或", cl.strip_prefix('或').unwrap_or(cl).trim())
             };
-            let rhs = match compile_plain_clause(rhs_s, overlay, max_states)? {
+            let rhs = match compile_plain_clause(rhs_s, overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -1355,7 +1418,7 @@ fn compile_sentence_clauses(
             continue;
         }
         if let Some(rhs_s) = cl.strip_prefix("以及") {
-            let rhs = match compile_plain_clause(rhs_s.trim(), overlay, max_states)? {
+            let rhs = match compile_plain_clause(rhs_s.trim(), overlay, max_states, ctx)? {
                 Ok(u) => u,
                 Err(ov) => return Ok(Err(ov)),
             };
@@ -1377,7 +1440,7 @@ fn compile_sentence_clauses(
             parsed.push(rhs);
             continue;
         }
-        let cu = match compile_plain_clause(cl, overlay, max_states)? {
+        let cu = match compile_plain_clause(cl, overlay, max_states, ctx)? {
             Ok(u) => u,
             Err(ov) => return Ok(Err(ov)),
         };
@@ -1414,6 +1477,7 @@ fn rhs_dummy() -> CompiledUnit {
         severed_present: false,
         has_open_locus: false,
         unmapped_glyphs: Vec::new(),
+        multi_fiber_open_loci: Vec::new(),
         blindness_obligations: Vec::new(),
         errors: Vec::new(),
     }
@@ -1527,11 +1591,15 @@ fn parse_wen_prelude_sentence(sent: &str) -> Result<Option<(WenPreludeSpec, &str
     )))
 }
 
-fn build_open_locus_prompts(unmapped_glyphs: &[String]) -> Vec<Value> {
+fn build_open_locus_prompts(
+    unmapped_glyphs: &[String],
+    multi_fiber_open_loci: &[MultiFiberOpenLocus],
+) -> Vec<Value> {
     unmapped_glyphs
         .iter()
         .map(|g| {
-            Value::object(&[
+            let mf = multi_fiber_open_loci.iter().find(|loc| loc.glyph == g.as_str());
+            let mut fields = vec![
                 ("glyph", Value::from(g.as_str())),
                 (
                     "suggested_categories",
@@ -1547,15 +1615,28 @@ fn build_open_locus_prompts(unmapped_glyphs: &[String]) -> Vec<Value> {
                 ("default_stratum", Value::from("S2")),
                 (
                     "allowed_strata",
-                    Value::Array(vec![
-                        Value::from("S1"),
-                        Value::from("S2"),
-                        Value::from("S3"),
-                        Value::from("U"),
-                    ]),
+                    Value::Array(if mf.is_some() {
+                        vec![Value::from("S1"), Value::from("S2"), Value::from("S3")]
+                    } else {
+                        vec![
+                            Value::from("S1"),
+                            Value::from("S2"),
+                            Value::from("S3"),
+                            Value::from("U"),
+                        ]
+                    }),
                 ),
                 ("wen_template", Value::from(format!("{g}者，……也"))),
-            ])
+            ];
+            if let Some(loc) = mf {
+                fields.push(("diagnostic_code", Value::from("OPEN-LOCUS-MULTI-FIBER")));
+                fields.push(("needs_guidance", Value::Bool(true)));
+                fields.push((
+                    "candidate_splits",
+                    Value::Array(loc.candidate_splits.iter().map(|&s| Value::from(s)).collect()),
+                ));
+            }
+            Value::object(&fields)
         })
         .collect()
 }
@@ -1708,7 +1789,13 @@ pub fn execute_fiber_chart_with_budget(
                 limit: MAX_CLAUSE_TOKENS,
             }));
         }
-        let cu = match compile_sentence_clauses(&clauses, &mut overlay, max_states_per_span, &mut clause_summaries) {
+        let cu = match compile_sentence_clauses(
+            &clauses,
+            &mut overlay,
+            max_states_per_span,
+            &mut clause_summaries,
+            ClauseFiberContext::default(),
+        ) {
             Ok(Ok(u)) => u,
             Ok(Err(ov)) => return Ok(budget_overflow_json(ov)),
             Err(d) if d.code.starts_with("E-FW2") => return Ok(fw2_rejected_json(d)),
@@ -1791,7 +1878,16 @@ pub fn execute_fiber_chart_with_budget(
     // Witness check for Guard 1 `界盲`
     let witness_res = check_unfolding_collision_witness(v, &acc.blindness_obligations)?;
 
-    let ambiguous = acc.parse_count >= 2 || acc.alternatives.len() >= 2 || acc.parse_count_saturated;
+    let has_multi_fiber_open = !acc.multi_fiber_open_loci.is_empty();
+    let effective_parse_count = if has_multi_fiber_open {
+        acc.parse_count.max(3)
+    } else {
+        acc.parse_count
+    };
+    let ambiguous = effective_parse_count >= 2
+        || acc.alternatives.len() >= 2
+        || acc.parse_count_saturated
+        || has_multi_fiber_open;
     let (ok, status, kernel_admissible) = if has_read_import {
         (false, STATUS_REJECTED_READING_U, false)
     } else if has_fw_reject {
@@ -1823,13 +1919,34 @@ pub fn execute_fiber_chart_with_budget(
         }
         codes.into_iter().map(Value::from).collect()
     };
+    let mut diag_vals: Vec<Value> = error_vals.clone();
+    for loc in &acc.multi_fiber_open_loci {
+        let splits_joined = loc.candidate_splits.join(" | ");
+        diag_vals.push(Value::object(&[
+            ("code", Value::from("OPEN-LOCUS-MULTI-FIBER")),
+            ("severity", Value::from("open_locus")),
+            ("glyph", Value::from(loc.glyph)),
+            (
+                "candidate_splits",
+                Value::Array(loc.candidate_splits.iter().map(|&s| Value::from(s)).collect()),
+            ),
+            (
+                "message",
+                Value::from(format!(
+                    "Open-locus multi-fiber ambiguity for bare `{}` (NeedsGuidance: {})",
+                    loc.glyph, splits_joined
+                )),
+            ),
+        ]));
+    }
 
     let unmapped_vals: Vec<Value> = acc
         .unmapped_glyphs
         .iter()
         .map(|s| Value::from(s.as_str()))
         .collect();
-    let open_locus_prompt_vals: Vec<Value> = build_open_locus_prompts(&acc.unmapped_glyphs);
+    let open_locus_prompt_vals: Vec<Value> =
+        build_open_locus_prompts(&acc.unmapped_glyphs, &acc.multi_fiber_open_loci);
     let obligation_vals: Vec<Value> = acc
         .blindness_obligations
         .iter()
@@ -1880,7 +1997,7 @@ pub fn execute_fiber_chart_with_budget(
         ("projected_triggered", Value::Bool(acc.projected_present)),
         ("severed_present", Value::Bool(acc.severed_present)),
         ("quotient_blindness_witnessed", Value::Bool(witness_res.witnessed)),
-        ("parse_count", Value::u64_num(u64::from(acc.parse_count))),
+        ("parse_count", Value::u64_num(u64::from(effective_parse_count))),
         ("parse_count_saturated", Value::Bool(acc.parse_count_saturated)),
         ("ambiguous_multi_parse", Value::Bool(ambiguous)),
         ("pinned_ast_hash", pinned_ast_hash_val),
@@ -1895,6 +2012,7 @@ pub fn execute_fiber_chart_with_budget(
         ("stratum", Value::from(root_stratum.as_str())),
         ("taint", taint_obj),
         ("fw2_meta_denial", Value::Bool(meta_denial)),
+        ("diagnostics", Value::Array(diag_vals)),
         ("errors", Value::Array(error_vals)),
         ("error_codes", Value::Array(error_codes)),
         ("overall_certification", Value::from(OVERALL_CERTIFICATION)),
@@ -1909,6 +2027,31 @@ pub fn execute_fiber_chart_with_budget(
         ("ast", top_ast.to_cgg_wire_json()),
         ("alternatives", Value::Array(alts_json)),
     ]);
+
+    if !acc.multi_fiber_open_loci.is_empty() {
+        let items: Vec<Value> = acc
+            .multi_fiber_open_loci
+            .iter()
+            .map(|loc| {
+                Value::object(&[
+                    ("glyph", Value::from(loc.glyph)),
+                    ("diagnostic_code", Value::from("OPEN-LOCUS-MULTI-FIBER")),
+                    (
+                        "candidate_splits",
+                        Value::Array(loc.candidate_splits.iter().map(|&s| Value::from(s)).collect()),
+                    ),
+                ])
+            })
+            .collect();
+        out.insert(
+            "needs_guidance",
+            Value::object(&[
+                ("kind", Value::from("NeedsGuidance")),
+                ("code", Value::from("OPEN-LOCUS-MULTI-FIBER")),
+                ("items", Value::Array(items)),
+            ]),
+        );
+    }
 
     if let Some((s1, s2)) = witness_res.colliding_pair {
         out.insert(

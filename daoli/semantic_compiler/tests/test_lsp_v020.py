@@ -251,7 +251,7 @@ class TestLspV020SchoolAndConfig(unittest.TestCase):
         self.assertEqual(len(diags), 6, diags)
         self.assertEqual([d["uri"] for d in diags[2:4]], [uri_a, uri_b])
         self.assertEqual([d["uri"] for d in diags[4:6]], [uri_a, uri_b])
-        self.assertTrue(any(d["code"] == "E-FW2-DUAL-BARE" for d in diags[3]["diagnostics"]))
+        self.assertTrue(any(d["code"] == "OPEN-LOCUS-MULTI-FIBER" and d["severity"] != 1 for d in diags[3]["diagnostics"]))
         self.assertTrue(any(d["code"] == "RULE2-UNMAPPED-YET" for d in diags[3]["diagnostics"]))
 
 

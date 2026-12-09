@@ -1431,6 +1431,9 @@
       }
     },
     "dang_safe_words": [
+      "当且仅当",
+      "当此",
+      "当际",
       "当@即",
       "当@今",
       "当@应",
@@ -1446,9 +1449,17 @@
       "当做",
       "当作",
       "当成",
-      "担当"
+      "担当",
+      "稳当",
+      "得当",
+      "妥当"
     ],
     "chang_safe_words": [
+      "常道",
+      "常稳",
+      "常规",
+      "恒常",
+      "常有",
       "常@恒",
       "常@频",
       "常@纲",
@@ -1848,11 +1859,41 @@
       "senses": [
         {
           "sense": "means",
-          "gloss": "工具/凭据/途径 (by means of)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "工具/凭据/途径 (S1 instrumental means, 以 X 测 Y)"
         },
         {
           "sense": "reason",
-          "gloss": "原因/依据 (because of)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "原因/依据 (S1 causal basis, 以是 / 不以物喜)"
+        },
+        {
+          "sense": "empirical_basis",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "实证依据 (S2 finite-window observation basis, 以观)"
+        },
+        {
+          "sense": "conditional_instrument",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，以A致之",
+          "gloss": "法条件手段 (conditional strategy given explicit Val 欲/愿)"
+        },
+        {
+          "sense": "normative_purpose",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范目的 (S3 unconditioned normative purpose, 用以 / 以期, FW2-10)"
         }
       ]
     },
@@ -1964,7 +2005,34 @@
       "senses": [
         {
           "sense": "seq_conj",
-          "gloss": "顺承/转折连接 (and/yet)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "顺承/转折连接 (S1 directed sequential composition / contrast, K4OpSeq)"
+        },
+        {
+          "sense": "empirical_contrast",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "实证序列对照 (S2 finite-log observed transition)"
+        },
+        {
+          "sense": "conditional_conj",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "知危而敢行",
+          "gloss": "法条件合取行动 (risk-aware conditional execution)"
+        },
+        {
+          "sense": "normative_rebuke",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "道义责备转折 (S3 unconditioned normative rebuke, FW2-09)"
         }
       ]
     },
@@ -2072,7 +2140,34 @@
       "senses": [
         {
           "sense": "then",
-          "gloss": "条件推出 (then / →)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "条件推出 (S1 conditional implication, 若P则Q / →)"
+        },
+        {
+          "sense": "empirical_regularity",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "经验规律关联 (S2 finite-window conditional regularity)"
+        },
+        {
+          "sense": "conditional_rule",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，则宜A",
+          "gloss": "法条件法则 (conditional policy implication given explicit Val)"
+        },
+        {
+          "sense": "normative_precept",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范准则/效法 (S3 unconditioned normative precept, FW2-02)"
         }
       ]
     },
@@ -2108,7 +2203,11 @@
       "senses": [
         {
           "sense": "iff",
-          "gloss": "双向充要等价 (↔)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "combinator_hint": "Core.Iff",
+          "gloss": "双向充要等价 (↔, S1 IFF logical connective)"
         }
       ]
     },
@@ -2198,7 +2297,34 @@
       "senses": [
         {
           "sense": "possible_expressible",
-          "gloss": "可及/可言/可能 (◇ / expressible)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "可及/可言/可能 (S1 reachability ◇ / expressible)"
+        },
+        {
+          "sense": "empirical_feasible",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "经验可行 (S2 observed finite-window feasibility)"
+        },
+        {
+          "sense": "conditional_permissible",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，可行A",
+          "gloss": "法条件可行策略 (conditional feasibility given explicit Val)"
+        },
+        {
+          "sense": "normative_permissible",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范许可 (S3 unconditioned deontic P = ¬O¬, FW2-11)"
         }
       ]
     },
@@ -2216,7 +2342,34 @@
       "senses": [
         {
           "sense": "necessary",
-          "gloss": "必然/必致 (□ / must-follow)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "必然/必致 (S1 dynamical/logical necessity □)"
+        },
+        {
+          "sense": "empirical_invariant_claim",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "经验必现断言 (S2 finite-window claim, 验 ⊭)"
+        },
+        {
+          "sense": "conditional_necessity",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，必经A",
+          "gloss": "法条件必由之路 (conditional necessary means given explicit Val)"
+        },
+        {
+          "sense": "normative_must",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范必须 (S3 unconditioned deontic O, FW2-12)"
         }
       ]
     },
@@ -2306,7 +2459,36 @@
       "senses": [
         {
           "sense": "none",
-          "gloss": "无有/莫能 (none)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "combinator_hint": "K1.NoExists",
+          "pattern": "莫不 / 莫能 / 莫非",
+          "gloss": "全称否定/无有 (K1.NoExists: ¬∃, 莫不/莫能/莫非, liberated from banned_nicknames)"
+        },
+        {
+          "sense": "empirical_none_observed",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "有限窗未见 (S2 empirical absence of observed counterexample)"
+        },
+        {
+          "sense": "conditional_avoidance",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，莫为B",
+          "gloss": "法条件避行 (conditional avoidance given explicit Val)"
+        },
+        {
+          "sense": "normative_dissuasion",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范劝诫勿为 (S3 unconditioned normative prohibition)"
         }
       ]
     },
@@ -2652,7 +2834,34 @@
       "senses": [
         {
           "sense": "truly",
-          "gloss": "诚然/确属 (truly/indeed)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "诚然/确属/表里如一 (S1 conditional confirmation / exact fidelity)"
+        },
+        {
+          "sense": "empirical_verified",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "实探仍同 (S2 empirical agreement under probe)"
+        },
+        {
+          "sense": "conditional_sincere_val",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既诚欲V，宜A",
+          "gloss": "法条件实欲前件 (explicit genuine Val antecedent)"
+        },
+        {
+          "sense": "normative_sincerity",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "诚意真实无妄伦理德目 (S3 unconditioned normative virtue, FW2-15a)"
         }
       ]
     },
@@ -2706,7 +2915,34 @@
       "senses": [
         {
           "sense": "therefore",
-          "gloss": "因此/推论 (therefore)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "因此/逻辑因果推论 (S1 inferential consequence, ⊢)"
+        },
+        {
+          "sense": "empirical_observed_cause",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "观测既往缘由 (S2 finite-window observed antecedent)"
+        },
+        {
+          "sense": "conditional_reason",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，故宜A",
+          "gloss": "法条件推策 (conditional policy reason given explicit Val)"
+        },
+        {
+          "sense": "normative_intent",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "主体意图/规范问责理由 (S3 agentive intent / normative accountability, 故意/无故, FW2-07)"
         }
       ]
     },
@@ -2832,7 +3068,8 @@
       "senses": [
         {
           "sense": "copula_act",
-          "gloss": "为/作/成为 (be/act-as/deem)",
+          "fiber_layer": "S1",
+          "gloss": "为/作/成为 (S1 constitutive copula / agentive action)",
           "school": "act",
           "sense_tag": "为@作",
           "category": "VERB_COPULA",
@@ -2847,7 +3084,26 @@
           ]
         },
         {
+          "sense": "empirical_action",
+          "fiber_layer": "S2",
+          "gloss": "实证所为 (S2 observed empirical action)",
+          "sense_tag": "为@验",
+          "stratum": "S2",
+          "forbid_lean_anchors": false
+        },
+        {
+          "sense": "conditional_action",
+          "fiber_layer": "法",
+          "gloss": "法条件施为 (既欲V，为A勿为B, conditional strategy given explicit Val)",
+          "sense_tag": "为@法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，为A勿为B"
+        },
+        {
           "sense": "normative_purpose",
+          "fiber_layer": "S3",
           "gloss": "为了/当为/规范目的 (for the sake of / normative purpose, FW2 S3)",
           "school": "purpose",
           "sense_tag": "为@愿",
@@ -3187,24 +3443,50 @@
       "senses": [
         {
           "sense": "iff",
-          "gloss": "当且仅当 (↔)",
+          "fiber_layer": "S1",
+          "gloss": "当且仅当 (↔, S1 IFF connective)",
           "school": "iff",
           "replacement": "即",
-          "stratum": "S1"
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "当且仅当"
         },
         {
-          "sense": "now",
-          "gloss": "当际 (t = now)",
+          "sense": "now_and_fit",
+          "fiber_layer": "S1",
+          "gloss": "当此/当际(t=now) 及 稳当/得当/妥当 (S1 structural fit)",
           "school": "now",
           "replacement": "今",
-          "stratum": "S1"
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "当此 / 当际 / 稳当 / 得当 / 妥当"
+        },
+        {
+          "sense": "empirical_present_window",
+          "fiber_layer": "S2",
+          "gloss": "当下/当前/当时 (S2 finite empirical observation window)",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "当下 / 当前 / 当时"
+        },
+        {
+          "sense": "conditional_strategy",
+          "fiber_layer": "法",
+          "gloss": "法条件应对 (既欲V，当A, conditional strategy given explicit Val)",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，当A"
         },
         {
           "sense": "deontic",
-          "gloss": "当为/应当 (FW2 deontic O)",
+          "fiber_layer": "S3",
+          "gloss": "当为/应当 (S3 unconditioned FW2 deontic O)",
           "school": "deontic",
           "replacement": "应",
-          "stratum": "S3"
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": []
         }
       ]
     },
@@ -3221,8 +3503,37 @@
       ],
       "senses": [
         {
+          "sense": "causal_response",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "相应 / 应对 / 适应 / 应之",
+          "gloss": "因果响应/系统耦合反应 (S1 dynamical causal response)"
+        },
+        {
+          "sense": "empirical_response",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "测得相应 / 试界应对",
+          "gloss": "实证观测响应 (S2 empirical observed response)"
+        },
+        {
+          "sense": "conditional_policy",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，应A",
+          "gloss": "法条件响应策略 (conditional policy given explicit Val)"
+        },
+        {
           "sense": "ought",
-          "gloss": "规范义务应当 (FW2 deontic O)"
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范义务应当 (S3 unconditioned FW2 deontic O)"
         }
       ]
     },
@@ -3239,8 +3550,37 @@
       ],
       "senses": [
         {
+          "sense": "structural_fit",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "器宜其境 / 相宜 / 适宜",
+          "gloss": "结构适配 (S1 dynamical structural fit between carrier and horizon)"
+        },
+        {
+          "sense": "empirical_suitability",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "测得适宜 / 境况相宜",
+          "gloss": "实证适宜 (S2 observed finite-window suitability)"
+        },
+        {
+          "sense": "conditional_recommendation",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，宜A勿B",
+          "gloss": "法条件合宜策略 (conditional recommendation given explicit Val)"
+        },
+        {
           "sense": "fitting",
-          "gloss": "规范合宜 (FW2 deontic)"
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范合宜 (S3 unconditioned FW2 deontic)"
         }
       ]
     },
@@ -3257,8 +3597,37 @@
       ],
       "senses": [
         {
+          "sense": "inhibitory_operator",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "勿使X",
+          "gloss": "动力学阻断 (S1 RestrictTransitions inhibition when context-scoped)"
+        },
+        {
+          "sense": "empirical_hazard_cue",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "测界勿近危",
+          "gloss": "经验避险提示 (S2 finite-window hazard warning)"
+        },
+        {
+          "sense": "conditional_prohibition",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，宜A勿B",
+          "gloss": "法条件禁止约束 (conditional negative constraint given explicit Val)"
+        },
+        {
           "sense": "forbid",
-          "gloss": "规范禁止 (FW2 deontic F)"
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范禁止 (S3 unconditioned FW2 deontic F)"
         }
       ]
     },
@@ -3275,8 +3644,37 @@
       ],
       "senses": [
         {
+          "sense": "agent_preference_tendency",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "甲欲X",
+          "gloss": "主体偏好/动力学趋向 (S1 agent Val preference or dynamical tendency)"
+        },
+        {
+          "sense": "observed_intention",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "欲往而未果",
+          "gloss": "经验观测趋向 (S2 finite-window observed agent tendency)"
+        },
+        {
+          "sense": "explicit_val_antecedent",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，宜A勿B",
+          "gloss": "法显式Val前件 (explicit Val premise introducing conditional strategy)"
+        },
+        {
           "sense": "desire",
-          "gloss": "规范欲求 (FW2 volition)"
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "无条件规范欲求 (S3 unconditioned FW2 volition)"
         }
       ]
     },
@@ -3293,8 +3691,128 @@
       ],
       "senses": [
         {
+          "sense": "risk_threshold_action",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "知危而敢行",
+          "gloss": "知险越阈行动 (S1 risk-threshold action under recognized hazard)"
+        },
+        {
+          "sense": "observed_daring",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "见险敢越",
+          "gloss": "经验冒险行为 (S2 observed finite-window daring action)"
+        },
+        {
+          "sense": "conditional_boldness",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，虽危亦敢行",
+          "gloss": "法条件敢行策略 (conditional daring action given explicit Val)"
+        },
+        {
           "sense": "dare",
-          "gloss": "规范敢行 (FW2 volition)"
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "无条件规范敢行 (S3 unconditioned FW2 volition)"
+        }
+      ]
+    },
+    {
+      "glyph": "宁",
+      "category": "PARTICLE_ASSESS",
+      "fiber": "ModalOp",
+      "erlangen": "G1_PROJ",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "unfolding_mode": "splitting_merging",
+      "supported_shifts": [
+        "none"
+      ],
+      "senses": [
+        {
+          "sense": "factual_preference_contrast",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "实然选择对比 (S1 descriptive preference / counterfactual comparison)"
+        },
+        {
+          "sense": "empirical_tradeoff",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "经验择守权衡 (S2 observed stability-preserving tradeoff)"
+        },
+        {
+          "sense": "conditional_tradeoff",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，宁A不B",
+          "gloss": "法条件取舍 (conditional preference tradeoff given explicit Val)"
+        },
+        {
+          "sense": "normative_tradeoff",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范价值抉择 (S3 unconditioned normative choice 与其…宁…, FW2-13)"
+        }
+      ]
+    },
+    {
+      "glyph": "微",
+      "category": "PROPERTY",
+      "fiber": "PropertyAdj",
+      "erlangen": "G2_INV",
+      "stratum": "S1",
+      "forbid_lean_anchors": false,
+      "unfolding_mode": "sustaining_dissipating",
+      "supported_shifts": [
+        "none"
+      ],
+      "senses": [
+        {
+          "sense": "small_perturbation",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "微步 / 微偏 / 微扰 / 微X(若无X)",
+          "gloss": "小尺度微小扰动及反事实无件 (S1 micro-scale perturbation or counterfactual without-X)"
+        },
+        {
+          "sense": "empirical_micro_drift",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "观测微偏 (S2 finite-window small drift)"
+        },
+        {
+          "sense": "conditional_precaution",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，宜防微",
+          "gloss": "法条件防微策略 (conditional early-warning precaution given explicit Val)"
+        },
+        {
+          "sense": "normative_subtle_caution",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "规范隐微警示 (S3 unconditioned normative caution, FW2-14)"
         }
       ]
     },
@@ -6486,7 +7004,37 @@
       "senses": [
         {
           "sense": "eternal_invariant",
-          "gloss": "恒常/跨全步不变 (eternal/invariant)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "pattern": "恒常 / 常稳 / 常有 / 常@恒",
+          "gloss": "恒常/跨全步不变 (S1 dynamical invariant)"
+        },
+        {
+          "sense": "empirical_frequency",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "pattern": "常规 / 日常 / 通常 / 常态 / 常@频",
+          "gloss": "经验常频 (S2 finite-window empirical regularity, 验 ⊭)"
+        },
+        {
+          "sense": "conditional_habit",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，常守A",
+          "gloss": "法条件恒守策略 (conditional invariant strategy given explicit Val)"
+        },
+        {
+          "sense": "normative_precept",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "pattern": "常道 / 常@纲",
+          "gloss": "伦理常纲规范 (S3 unconditioned normative precept, FW2-16)"
         }
       ]
     },
@@ -6601,7 +7149,34 @@
       "senses": [
         {
           "sense": "upper",
-          "gloss": "上界/上方 (upper)"
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "上界/上方 (S1 partial-order upper bound / spatial top)"
+        },
+        {
+          "sense": "empirical_upper",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "观测上界 (S2 observed finite-window upper range)"
+        },
+        {
+          "sense": "conditional_priority",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，上A而下B",
+          "gloss": "法条件序位优先 (conditional priority ordering given explicit Val)"
+        },
+        {
+          "sense": "normative_esteem",
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "价值崇尚/上善上贤 (S3 unconditioned normative esteem, FW2-08)"
         }
       ]
     },
@@ -8401,8 +8976,35 @@
       ],
       "senses": [
         {
+          "sense": "belief_channel",
+          "fiber_layer": "S1",
+          "stratum": "S1",
+          "forbid_lean_anchors": false,
+          "gloss": "信道置信度/PO-game信念核 (S1 information-channel belief / 信核)"
+        },
+        {
+          "sense": "empirical_signal",
+          "fiber_layer": "S2",
+          "stratum": "S2",
+          "forbid_lean_anchors": false,
+          "gloss": "经验信号可信度 (S2 empirical signal reliability)"
+        },
+        {
+          "sense": "conditional_commitment",
+          "fiber_layer": "法",
+          "stratum": "S1",
+          "requires_explicit_val": true,
+          "forbid_lean_anchors": false,
+          "pattern": "既欲V，信守A",
+          "gloss": "法条件信守 (conditional commitment given explicit Val)"
+        },
+        {
           "sense": "trust_credit",
-          "gloss": "信用/信约 (trust/credit)"
+          "fiber_layer": "S3",
+          "stratum": "S3",
+          "forbid_lean_anchors": true,
+          "lean_anchors": [],
+          "gloss": "伦理守信承诺 (S3 unconditioned normative trust/fidelity, FW2-15b)"
         }
       ]
     },
