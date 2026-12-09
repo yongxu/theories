@@ -1,0 +1,64 @@
+{
+  "allowed_axioms": [],
+  "checker_sha256": {
+    "check_premise_collapse_headroom.py": "ccd22f7226b32b9019b22b80402ea12e19ac634b376076da5d62752210d5af8a",
+    "test_premise_collapse_headroom_tampers.py": "dd8d448693dc24258a8014d7418152e2932263c237245b7fb7ebd419841a077c"
+  },
+  "counts": {
+    "declarations": 39,
+    "theorems": 27
+  },
+  "exact_lean": 0,
+  "expected_theorems": [
+    "CryptoClosure.sudden_assumption_collapse_breaches_if_margin_lt_migration",
+    "CryptoClosure.preemptive_migration_headroom_preserves_viability",
+    "CryptoClosure.computational_binding_breaks_under_capability_jump",
+    "CryptoClosure.perfect_binding_invariant_under_capability_jump",
+    "CryptoClosure.finite_unbroken_history_never_certifies_future_hardness",
+    "CryptoClosure.migration_headroom_dynamics_not_entails_normative"
+  ],
+  "file": "CryptoClosure/PremiseCollapseHeadroom.lean",
+  "frozen": {
+    "dirty_guarded": [],
+    "guarded_paths": [
+      "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lean-toolchain",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/lakefile.toml",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/periphery-manifest.json",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/CryptoClosure.lean",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/check_crypto_closure.py",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/test_crypto_closure_tampers.py",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/crypto-closure/crypto-closure-verification.json"
+    ],
+    "head": "74267446f9aebc8c914151fddebd06981310a24d",
+    "main": "28f7835c7baeaeddcac568c9eff3517249c00188"
+  },
+  "lake_used": false,
+  "layer": "L1-Init-only",
+  "mathlib_allowed": false,
+  "mode": "phase-1-EXACT_LEAN=0-static",
+  "module": "CryptoClosure.PremiseCollapseHeadroom",
+  "python_optimize": 1,
+  "row": "FPC3-Closure5",
+  "scope": "Init-only (0 axioms [], zero Mathlib, zero lake) Closure #5 formalization of sudden computational-assumption collapse vs. CutAt migration headroom, computational-vs-perfect binding separation under adversary capability jumps, and dual firewalls (验 ⊭ finite unbroken history never certifies future hardness; 独 ⊭ migration headroom dynamics never entails normative worth). Rule 2 boundary: does not prove empirical SHA-256 collision resistance or operational migration lead-times; finite logs never certify eternal hardness.",
+  "source_sha256": "1339ec29de12cbbaf899cddb02052f7c98cd7150cc3a308cf9016a954cb4fcc7",
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "bare_assert_python_hygiene_rejected": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "disallowed_import_drift": "passed",
+    "duplicate_fiber_split_rejected": "passed",
+    "duplicate_finite_prefix_rejected": "passed",
+    "duplicate_param_indep_rejected": "passed",
+    "forbidden_mathlib_import": "passed",
+    "forbidden_universal_kernel_import": "passed",
+    "gate3c_firewall_boilerplate_rejected": "passed",
+    "lexical_sorry_injection": "passed",
+    "market_word_rejected": "passed",
+    "positive_control_comments_and_literals": "passed",
+    "source_hygiene_private_lemma_underscore": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261209T112649.004543Z"
+}
