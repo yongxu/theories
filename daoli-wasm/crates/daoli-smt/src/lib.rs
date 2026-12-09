@@ -13,6 +13,7 @@ pub mod cert;
 pub mod euf;
 pub mod expr;
 pub mod lra;
+pub mod sitop_hint;
 
 use alloc::collections::BTreeMap;
 use alloc::string::ToString;
