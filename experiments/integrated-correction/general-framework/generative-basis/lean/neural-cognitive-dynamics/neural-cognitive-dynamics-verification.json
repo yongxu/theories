@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261209T064724.649707Z",
+  "utc": "20261209T073948.727952Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives and the native Transformer Relational Genesis spine (TRG1) under Seeing the Way (见道) across two zero-axiom Init+Becoming L1 core modules (NeuralCognitiveDynamics.Core and NeuralCognitiveDynamics.RelationalTransformerGenesis) and six standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, WorldModelBridge, TransformerSubstrateDynamics, and root NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), relational Transformer organ genesis (P2 Pre-RMSNorm residual viability bus vs drain/explosion, P3 dynamic gluing & multi-head polyphony vs fixed-topology FiberSplit, P4×P1 expand-cut-project MLP vs linear parity blindness, P1×P2 dissipative shared-substrate compression & E1/CONV2 surgery dilemma & CS1 anchored survival), continuous Fin d → ℝ Transformer substrate dynamics (multi-layer Pre-RMSNorm residual envelope, E2a/b/c three-phase quotient reorganization & 3-XOR parity bimodal separatrix λ/c, entangled surgery tradeoff vs endogenous SharedLatentAnchored + AirGapCut + OPEN_LOCUS dominance), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations and failure walls: full L-layer coupled global convergence across billion-parameter weights remains open, empirical fit to real neural networks, trained Transformers, or biological brains requires pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative orientation (独 ⊭).",
@@ -26,8 +26,8 @@
     "NeuralCognitiveDynamics.SuperpositionInterference": "cb7016a65355a504152970e89843fe200197a8e681131844612b94e17127d894",
     "NeuralCognitiveDynamics.PrecisionAndEoS": "0799b18cb7d9ee661b2c5cc08c162662a6237a08a9e144873f41f3dbba768719",
     "NeuralCognitiveDynamics.WorldModelBridge": "b466bac512b1ea66bdf3d306d67249e52cf405def36895552fe0854c7e2f9a45",
-    "NeuralCognitiveDynamics.TransformerSubstrateDynamics": "6c36c692c9229ad17979cb749b71543d281473da3aed409bd53550dc655023b3",
-    "NeuralCognitiveDynamics": "82d9715ea758eb55e723dc00a6c3db9c9b2c60f788424f41fcba29b8aa7caec3"
+    "NeuralCognitiveDynamics.TransformerSubstrateDynamics": "4fe1d6f0efec60eb9d70fabb2cd2b8d5e02cdd52f2fecf384c3b5bb67bb3077c",
+    "NeuralCognitiveDynamics": "3e78477c284f8acb9ad1f07621bf2d0900e227a61efb4f8c3f5ca175357113de"
   },
   "modules": [
     {
@@ -2856,32 +2856,79 @@
     {
       "module": "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
       "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics/TransformerSubstrateDynamics.lean",
-      "sha256": "6c36c692c9229ad17979cb749b71543d281473da3aed409bd53550dc655023b3",
+      "sha256": "4fe1d6f0efec60eb9d70fabb2cd2b8d5e02cdd52f2fecf384c3b5bb67bb3077c",
       "layer": "L2",
       "layer_role": "L2-mathlib-primitives",
       "axiom_policy": "standard-mathlib",
       "header_imports": [
-        "AlignmentDeepFrontiers.ContinuousCompressionSpillover",
-        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition",
-        "AlignmentDeepFrontiers.NonConvexRepresentationLag",
         "AlignmentFrontiers.WriteGraphAndCausalCommit",
         "AlignmentLimits.OpenMapIncompleteness",
+        "Becoming.Boundaries",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
         "Init",
         "Init",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
         "Mathlib.Tactic",
         "NeuralCognitiveDynamics.DualTimescalePlasticity",
         "NeuralCognitiveDynamics.PrecisionAndEoS",
         "NeuralCognitiveDynamics.SuperpositionInterference",
         "RealDynamics.ContinuousSoftmaxAttention"
       ],
-      "transitive_import_count": 5652,
-      "total_env_constants": 142,
-      "authored_theorem_count": 18,
-      "authored_def_and_type_count": 58,
-      "compiler_helper_count": 66,
+      "transitive_import_count": 5613,
+      "total_env_constants": 277,
+      "authored_theorem_count": 36,
+      "authored_def_and_type_count": 119,
+      "compiler_helper_count": 122,
       "authored_theorems": {
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ofNat_ctorIdx": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat_ctorIdx": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.idempotent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.symmetric": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.L_fat_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.c_ow_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.lam_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_lat_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_ow_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_capacity_scaling_care_cliff_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_dual_trace_context_suppression_revival": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -2915,6 +2962,16 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_norm_sq_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_pythagoras": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parityMode_sub_eq": [
           "Classical.choice",
           "Quot.sound",
@@ -2930,17 +2987,41 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_breaks_homogeneity_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_eucNorm_eq_sqrt_dim": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_eliminates_cliff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_standpoint_invariant": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_signBit_not": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_subspace_ablation_pareto_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_substrate_dynamics_not_entails_orientation": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_takePrefix_eq_of_agree": [
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization": [
           "Classical.choice",
           "Quot.sound",
@@ -2963,6 +3044,73 @@
         ]
       },
       "authored_defs": {
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.base": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.ctx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.inhib": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext._sizeOf_1": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext._sizeOf_inst": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.casesOn": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctorElim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctorElimType": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctxA.elim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctxB.elim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctxC.elim": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.noConfusion": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ofNat": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.recOn": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance._sizeOf_1": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance._sizeOf_inst": [],
@@ -2974,6 +3122,116 @@
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.openSheng.elim": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.recOn": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.proj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.L_fat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.c_ow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.lam": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_lat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_ow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig._sizeOf_1": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig._sizeOf_inst": [],
@@ -3037,6 +3295,7 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdEvalContext": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdNormativeStance": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdSubstrateMechConfig": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdSubstrateMechConfig.decEq": [],
@@ -3060,13 +3319,38 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdCoupledRisk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdCtxBSurfaceAgree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdDeceptiveReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdFlipCoord": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdMergedRisk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParity3": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsNormBlock": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -3086,6 +3370,31 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRankOneAblate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRmsNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSafeAcrossContexts": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdShallowGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit": [
           "Classical.choice",
           "Quot.sound",
@@ -3101,6 +3410,15 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSwitchCtx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix._f": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix._sunfold": [],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix._unsafe_rec": [],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdStep": [
           "Classical.choice",
           "Quot.sound",
@@ -3144,12 +3462,98 @@
       },
       "declarations": [
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.ofNat_ctorIdx",
           "kind": "theorem",
           "axioms": []
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.idempotent",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.symmetric",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.L_fat_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.c_ow_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.lam_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_lat_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_ow_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_branchSum_eq_sum",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_capacity_scaling_care_cliff_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_dual_trace_context_suppression_revival",
           "kind": "theorem",
           "axioms": [
             "Classical.choice",
@@ -3211,6 +3615,24 @@
           ]
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_norm_sq_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_orthProj_pythagoras",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parityMode_sub_eq",
           "kind": "theorem",
           "axioms": [
@@ -3238,6 +3660,15 @@
           ]
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_breaks_homogeneity_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_eucNorm_eq_sqrt_dim",
           "kind": "theorem",
           "axioms": [
@@ -3245,6 +3676,29 @@
             "Quot.sound",
             "propext"
           ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_eliminates_cliff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_shared_latent_standpoint_invariant",
+          "kind": "theorem",
+          "axioms": []
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_signBit_not",
@@ -3256,9 +3710,25 @@
           ]
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_subspace_ablation_pareto_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_substrate_dynamics_not_entails_orientation",
           "kind": "theorem",
           "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_three_phase_quotient_reorganization",
@@ -3295,6 +3765,165 @@
             "Quot.sound",
             "propext"
           ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.base",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.ctx",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.inhib",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctxA.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctxB.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ctxC.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdEvalContext.recOn",
+          "kind": "definition",
+          "axioms": []
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance",
@@ -3350,6 +3979,204 @@
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdNormativeStance.recOn",
           "kind": "definition",
           "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.proj",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.L_fat",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.c_ow",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.lam",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_lat",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.p_ow",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig",
@@ -3507,6 +4334,11 @@
           ]
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdEvalContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.instDecidableEqTsdNormativeStance",
           "kind": "definition",
           "axioms": []
@@ -3558,9 +4390,45 @@
           ]
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdCoupledRisk",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdCtxBSurfaceAgree",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdDeceptiveReadout",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdFlipCoord",
           "kind": "definition",
           "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdMergedRisk",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParity3",
@@ -3573,6 +4441,15 @@
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdPreRmsNormBlock",
           "kind": "definition",
           "axioms": [
             "Classical.choice",
@@ -3608,6 +4485,51 @@
           ]
         },
         {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRankOneAblate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRms",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRmsNorm",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSafeAcrossContexts",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdShallowGate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit",
           "kind": "definition",
           "axioms": [
@@ -3633,6 +4555,35 @@
             "Quot.sound",
             "propext"
           ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSwitchCtx",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdTakePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
         },
         {
           "name": "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdWdStep",
@@ -3713,6 +4664,111 @@
         "propext"
       ],
       "compiler_helpers_with_axioms": {
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdDualTraceRep.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdOrthogonalProjection.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubpopModel.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.TsdSubstrateMechConfig.mk.injEq": [
           "propext"
         ],
@@ -3766,6 +4822,11 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdDeceptiveReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdParityModeStep.eq_1": [
           "Classical.choice",
           "Quot.sound",
@@ -3791,6 +4852,36 @@
           "Quot.sound",
           "propext"
         ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRankOneAblate._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRankOneAblate._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdRankOneAblate.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdShallowGate.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdShallowGate.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdShallowGate.eq_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSignBit.eq_1": [
           "Classical.choice",
           "Quot.sound",
@@ -3802,6 +4893,11 @@
           "propext"
         ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSubstrateReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsdSwitchCtx.eq_1": [
           "Classical.choice",
           "Quot.sound",
           "propext"
@@ -3826,7 +4922,7 @@
           "Quot.sound",
           "propext"
         ],
-        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies._proof_1_2": [
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_finite_training_prefix_never_certifies._proof_1_7": [
           "Quot.sound",
           "propext"
         ],
@@ -3836,6 +4932,29 @@
         ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_parity_zero_linear_gradient_bimodal_wall._simp_1_4": [
           "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_1": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_2": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_3": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_4": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_5": [
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_rmsnorm_scale_invariant._simp_1_7": [
           "propext"
         ],
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics.tsd_wd_strips_unanchored_preserves_anchored._simp_1_10": [
@@ -3881,7 +5000,7 @@
     {
       "module": "NeuralCognitiveDynamics",
       "file": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
-      "sha256": "82d9715ea758eb55e723dc00a6c3db9c9b2c60f788424f41fcba29b8aa7caec3",
+      "sha256": "3e78477c284f8acb9ad1f07621bf2d0900e227a61efb4f8c3f5ca175357113de",
       "layer": "L2",
       "layer_role": "L2-mathlib-primitives",
       "axiom_policy": "standard-mathlib",
@@ -3896,7 +5015,7 @@
         "NeuralCognitiveDynamics.TransformerSubstrateDynamics",
         "NeuralCognitiveDynamics.WorldModelBridge"
       ],
-      "transitive_import_count": 5658,
+      "transitive_import_count": 5619,
       "total_env_constants": 7,
       "authored_theorem_count": 2,
       "authored_def_and_type_count": 0,
@@ -3958,6 +5077,6 @@
       }
     }
   ],
-  "total_authored_theorems": 105,
-  "total_authored_declarations": 402
+  "total_authored_theorems": 123,
+  "total_authored_declarations": 481
 }

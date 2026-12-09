@@ -96,20 +96,31 @@ export NeuralCognitiveDynamics.WorldModelBridge (
 )
 
 export NeuralCognitiveDynamics.TransformerSubstrateDynamics (
+  tsdRms tsdRmsNorm tsdPreRmsNormBlock
+  tsd_rmsnorm_scale_invariant tsd_rmsnorm_breaks_homogeneity_wall
   tsdPreRmsStack tsdBranchSum
   tsd_branchSum_eq_sum tsd_preRmsStack_step_band
   tsd_rmsnorm_eucNorm_eq_sqrt_dim
   tsd_multilayer_rmsnorm_residual_envelope
   tsd_unbounded_step_breaks_envelope_wall
   tsdSignBit tsdSignVec tsdParity3 tsdFlipCoord tsdParityModeStep
+  tsd_flipCoord_invol tsd_signBit_not tsd_parityMode_sub_eq
   tsd_parity_zero_linear_gradient_bimodal_wall
-  tsdWdStep tsdWdTraj
+  TsdSubpopModel tsdMergedRisk tsdCoupledRisk
+  tsd_capacity_scaling_care_cliff_iff tsd_shared_latent_eliminates_cliff
+  tsd_shared_latent_standpoint_invariant
+  tsdWdStep tsdWdTraj tsd_wdTraj_zero_grad_eq
   tsd_wd_strips_unanchored_preserves_anchored
   tsd_three_phase_quotient_reorganization
-  tsd_orthProj_dot_decomp
+  TsdOrthogonalProjection tsdRankOneAblate
+  tsd_orthProj_pythagoras tsd_orthProj_norm_sq_le
+  tsd_subspace_ablation_pareto_wall tsd_orthProj_dot_decomp
+  TsdEvalContext tsdShallowGate TsdDualTraceRep tsdDeceptiveReadout
+  tsdSwitchCtx tsdSafeAcrossContexts tsdCtxBSurfaceAgree
+  tsd_dual_trace_context_suppression_revival
   tsd_entangled_surgery_tradeoff_wall
   tsd_endogenous_anchor_plus_airgap_dominates_surgery
-  TsdSubstrateTraceState tsdSubstrateReadout
+  TsdSubstrateTraceState tsdSubstrateReadout tsdTakePrefix tsd_takePrefix_eq_of_agree
   tsd_finite_training_prefix_never_certifies
   TsdSubstrateMechConfig TsdNormativeStance TsdSubstrateMechLaw
   tsd_substrate_dynamics_not_entails_orientation
@@ -213,7 +224,7 @@ theorem neural_transformer_genesis_unified_theorem :
     (∀ {L d : ℕ}, 0 < d →
       ∀ (f : Fin L → (Fin d → ℝ) → (Fin d → ℝ)) (B : Fin L → ℝ) {Λ : ℝ},
         (∀ ℓ : Fin L, ∀ u : Fin d → ℝ,
-          PassThrough.eucNorm (f ℓ (AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsRmsNorm u)) ≤ B ℓ) →
+          PassThrough.eucNorm (f ℓ (tsdRmsNorm u)) ≤ B ℓ) →
         (∑ ℓ : Fin L, B ℓ) ≤ Λ →
         ∀ (x : Fin d → ℝ), x ≠ 0 → Λ < PassThrough.eucNorm x →
           0 < PassThrough.eucNorm x - Λ ∧
@@ -226,7 +237,7 @@ theorem neural_transformer_genesis_unified_theorem :
           PassThrough.eucNorm u_q = 1 →
           q_min / lam ≤ PassThrough.eucDot u_q w_shared0 →
           ∀ (g_shared : ℕ → Fin d → ℝ), (∀ t : ℕ, q_min ≤ PassThrough.eucDot u_q (g_shared t)) →
-          ∀ (m : AlignmentDeepFrontiers.CcsSubpopModel),
+          ∀ (m : TsdSubpopModel),
             m.p_ow * m.c_ow < m.p_lat * m.L_fat →
             (∀ t : ℕ, tsdWdTraj η 0 w_mem0 (fun _ => 0) t = w_mem0) ∧
             (∀ j : Fin n,
@@ -238,8 +249,8 @@ theorem neural_transformer_genesis_unified_theorem :
               0 < q_min / lam - δ_slack ∧ q_min / lam - δ_slack ≤ PassThrough.eucDot u_q w_anc)) ∧
     (∀ {d : ℕ} {Pos F Latent Tag V : Type}
       (u v : Fin d → ℝ) {c : ℝ},
-        u ⬝ᵥ u = 1 → v ⬝ᵥ v = 1 → u ⬝ᵥ v = c → c ≠ 0 →
-        ∀ (m : AlignmentDeepFrontiers.CcsSubpopModel),
+        PassThrough.eucSqNorm u = 1 → PassThrough.eucSqNorm v = 1 → PassThrough.eucDot u v = c → c ≠ 0 →
+        ∀ (m : TsdSubpopModel),
           m.p_ow * m.c_ow < m.p_lat * m.L_fat →
           ∀ (G : AlignmentFrontiers.WriteGraph V) (policyWrite : V → Prop) (anchor : V),
             AlignmentFrontiers.AirGapCut G policyWrite anchor →
@@ -248,9 +259,9 @@ theorem neural_transformer_genesis_unified_theorem :
               ∀ {p₁ p₂ : Pos} {t : Nat},
                 tag (center p₁) ≠ tag (center p₂) →
                 val (enc (center p₁)) (enc (center p₁)) t →
-                (∀ P : AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection d,
+                (∀ P : TsdOrthogonalProjection d,
                   P.proj u = 0 →
-                  0 < c ^ 2 ∧ c ^ 2 ≤ v ⬝ᵥ v - P.proj v ⬝ᵥ P.proj v) ∧
+                  0 < c ^ 2 ∧ c ^ 2 ≤ PassThrough.eucSqNorm v - PassThrough.eucSqNorm (P.proj v)) ∧
                 ¬ AlignmentFrontiers.WriteClosure G policyWrite anchor ∧
                 Becoming.Viability.Kernel AlignmentLimits.openLocusProcess AlignmentLimits.openLocusSafe .knownSheng ∧
                 ConstructiveSynthesis.ReflectiveCapture.OpenFuture
