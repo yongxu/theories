@@ -11,75 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 4 of 11
 
-<a id="module-657e4313a6e2"></a>
-
-<details>
-<summary>Master.lean — 5 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean`
-
-Imports: `DaoliGrammar.FormalChinese.Syntax`, `DaoliGrammar.FormalChinese.ExecutableContract`, `DaoliGrammar.FormalChinese.XRayDichotomy`, `DaoliGrammar.FormalChinese.ExportedShowcases`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [FormalChineseContract.formal_chinese_contract_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L59) | 59 |
-| [FormalChineseContract.exported_showcases_all_verified_and_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L100) | 100 |
-
-Definitions and types:
-
-- `def` [FormalChineseContract.masterVerifiedContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L29) (L29)
-- `def` [FormalChineseContract.masterRejectedContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L37) (L37)
-- `def` [FormalChineseContract.masterOpaqueCandidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L41) (L41)
-
-</details>
-
-<a id="module-eec0547bc17d"></a>
-
-<details>
-<summary>Syntax.lean — 26 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean`
-
-Imports: `DaoliGrammar.Substrate`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [FormalChineseContract.decodeBool_encodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L33) | 33 |
-| [FormalChineseContract.decodeTag_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L170) | 170 |
-| [FormalChineseContract.decode_unary_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L307) | 307 |
-| [FormalChineseContract.decode_bin_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L314) | 314 |
-| [FormalChineseContract.decodeAux_encode_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L327) | 327 |
-| [FormalChineseContract.decode_encode_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L366) | 366 |
-| [FormalChineseContract.encodeTokens_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L375) | 375 |
-
-Definitions and types:
-
-- `def` [FormalChineseContract.encodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L23) (L23)
-- `def` [FormalChineseContract.decodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L28) (L28)
-- `def` [FormalChineseContract.nthElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L37) (L37)
-- `inductive` [FormalChineseContract.FormalTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L53) (L53)
-- `inductive` [FormalChineseContract.TermTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L92) (L92)
-- `def` [FormalChineseContract.TermTag.code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L125) (L125)
-- `def` [FormalChineseContract.allTermTags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L158) (L158)
-- `def` [FormalChineseContract.decodeTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L167) (L167)
-- `def` [FormalChineseContract.encodeTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L176) (L176)
-- `def` [FormalChineseContract.mapDecoded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L209) (L209)
-- `def` [FormalChineseContract.decodeCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L215) (L215)
-- `def` [FormalChineseContract.decodeRatioCmp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L220) (L220)
-- `def` [FormalChineseContract.decodeSelfReplay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L228) (L228)
-- `def` [FormalChineseContract.decodeAnchoredRenewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L233) (L233)
-- `def` [FormalChineseContract.decodeNatSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L244) (L244)
-- `def` [FormalChineseContract.decodeBinSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L251) (L251)
-- `def` [FormalChineseContract.decodeTagAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L259) (L259)
-- `def` [FormalChineseContract.decodeAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L293) (L293)
-- `def` [FormalChineseContract.decodeTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L302) (L302)
-
-</details>
-
 <a id="module-d4c80de1ccd5"></a>
 
 <details>
@@ -4413,6 +4344,51 @@ Definitions and types:
 
 - `def` [EndogenousOrderEscape.UnifiedGenesisBridge.postShockState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean#L27) (L27)
 - `def` [EndogenousOrderEscape.UnifiedGenesisBridge.UnifiedGenesisLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/UnifiedGenesisBridge.lean#L59) (L59)
+
+</details>
+
+<a id="module-bcce10a525fc"></a>
+
+<details>
+<summary>WallTrapEscapeDynamics.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `EndogenousOrderEscape.EmergentVetoGenesis`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.sub_lt_sub_of_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L55) | 55 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.sever_le_sustain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L76) | 76 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L79) | 79 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L98) | 98 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L132) | 132 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L142) | 142 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L165) | 165 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L175) | 175 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L187) | 187 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L208) | 208 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L220) | 220 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L245) | 245 |
+| [EndogenousOrderEscape.WallTrapEscapeDynamics.wall_escape_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L249) | 249 |
+
+Definitions and types:
+
+- `structure` [EndogenousOrderEscape.WallTrapEscapeDynamics.TrapParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L42) (L42)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L66) (L66)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.severRes1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L67) (L67)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.keepRes2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L70) (L70)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.severRes2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L73) (L73)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.keepResPipelined1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L139) (L139)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.postShockSevered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L172) (L172)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.postShockCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L173) (L173)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.concreteEscapeModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L195) (L195)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.foreverCoupled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L215) (L215)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.goodCoupledTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L216) (L216)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.lateSeverTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L217) (L217)
+- `def` [EndogenousOrderEscape.WallTrapEscapeDynamics.EscapeDynamicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-order-escape/EndogenousOrderEscape/WallTrapEscapeDynamics.lean#L243) (L243)
 
 </details>
 

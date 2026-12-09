@@ -4730,5 +4730,74 @@ Definitions and types:
 
 </details>
 
+<a id="module-657e4313a6e2"></a>
+
+<details>
+<summary>Master.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean`
+
+Imports: `DaoliGrammar.FormalChinese.Syntax`, `DaoliGrammar.FormalChinese.ExecutableContract`, `DaoliGrammar.FormalChinese.XRayDichotomy`, `DaoliGrammar.FormalChinese.ExportedShowcases`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.formal_chinese_contract_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L59) | 59 |
+| [FormalChineseContract.exported_showcases_all_verified_and_safe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L100) | 100 |
+
+Definitions and types:
+
+- `def` [FormalChineseContract.masterVerifiedContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L29) (L29)
+- `def` [FormalChineseContract.masterRejectedContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L37) (L37)
+- `def` [FormalChineseContract.masterOpaqueCandidate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Master.lean#L41) (L41)
+
+</details>
+
+<a id="module-eec0547bc17d"></a>
+
+<details>
+<summary>Syntax.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean`
+
+Imports: `DaoliGrammar.Substrate`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FormalChineseContract.decodeBool_encodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L33) | 33 |
+| [FormalChineseContract.decodeTag_code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L170) | 170 |
+| [FormalChineseContract.decode_unary_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L307) | 307 |
+| [FormalChineseContract.decode_bin_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L314) | 314 |
+| [FormalChineseContract.decodeAux_encode_fuel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L327) | 327 |
+| [FormalChineseContract.decode_encode_roundtrip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L366) | 366 |
+| [FormalChineseContract.encodeTokens_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L375) | 375 |
+
+Definitions and types:
+
+- `def` [FormalChineseContract.encodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L23) (L23)
+- `def` [FormalChineseContract.decodeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L28) (L28)
+- `def` [FormalChineseContract.nthElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L37) (L37)
+- `inductive` [FormalChineseContract.FormalTerm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L53) (L53)
+- `inductive` [FormalChineseContract.TermTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L92) (L92)
+- `def` [FormalChineseContract.TermTag.code](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L125) (L125)
+- `def` [FormalChineseContract.allTermTags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L158) (L158)
+- `def` [FormalChineseContract.decodeTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L167) (L167)
+- `def` [FormalChineseContract.encodeTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L176) (L176)
+- `def` [FormalChineseContract.mapDecoded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L209) (L209)
+- `def` [FormalChineseContract.decodeCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L215) (L215)
+- `def` [FormalChineseContract.decodeRatioCmp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L220) (L220)
+- `def` [FormalChineseContract.decodeSelfReplay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L228) (L228)
+- `def` [FormalChineseContract.decodeAnchoredRenewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L233) (L233)
+- `def` [FormalChineseContract.decodeNatSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L244) (L244)
+- `def` [FormalChineseContract.decodeBinSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L251) (L251)
+- `def` [FormalChineseContract.decodeTagAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L259) (L259)
+- `def` [FormalChineseContract.decodeAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L293) (L293)
+- `def` [FormalChineseContract.decodeTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/Syntax.lean#L302) (L302)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md) · [part 4](../lean-declarations/becoming-periphery-part-4.md)
 

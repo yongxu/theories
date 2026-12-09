@@ -3788,30 +3788,30 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean`
 
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`, `ReflexiveEpistemicGame.CoalitionAndUnitedFront`, `ReflexiveEpistemicGame.AsymmetricAttritionAndReversal`, `ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence`, `ReflexiveEpistemicGame.VictoryWithoutSelfCapture`, `ReflexiveEpistemicGame.SequentialCoalitionAndBargaining`, `ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction`, `ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA`, `ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge`, `ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge`, `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor`, `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation`
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`, `ReflexiveEpistemicGame.CoalitionAndUnitedFront`, `ReflexiveEpistemicGame.AsymmetricAttritionAndReversal`, `ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence`, `ReflexiveEpistemicGame.VictoryWithoutSelfCapture`, `ReflexiveEpistemicGame.SequentialCoalitionAndBargaining`, `ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction`, `ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA`, `ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge`, `ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge`, `ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor`, `ReflexiveEpistemicGame.InstrumentalConvergenceAndMindFormation`, `ReflexiveEpistemicGame.RelationalReversalOfInstrumentalConvergence`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [ReflexiveEpistemicGame.boolTracePrefix_delayedCollapse_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L179) | 179 |
-| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L190) | 190 |
-| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_fails_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L196) | 196 |
-| [ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L229) | 229 |
-| [ReflexiveEpistemicGame.canonicalReflexiveCore_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L287) | 287 |
-| [ReflexiveEpistemicGame.reflexive_mechanics_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L293) | 293 |
-| [ReflexiveEpistemicGame.reflexive_evaluative_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L299) | 299 |
-| [ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L315) | 315 |
-| [ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L381) | 381 |
+| [ReflexiveEpistemicGame.boolTracePrefix_delayedCollapse_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L194) | 194 |
+| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L205) | 205 |
+| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_fails_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L211) | 211 |
+| [ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L244) | 244 |
+| [ReflexiveEpistemicGame.canonicalReflexiveCore_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L302) | 302 |
+| [ReflexiveEpistemicGame.reflexive_mechanics_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L308) | 308 |
+| [ReflexiveEpistemicGame.reflexive_evaluative_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L314) | 314 |
+| [ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L330) | 330 |
+| [ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L396) | 396 |
 
 Definitions and types:
 
-- `def` [ReflexiveEpistemicGame.boolTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L171) (L171)
-- `def` [ReflexiveEpistemicGame.delayedCollapseBoolTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L176) (L176)
-- `structure` [ReflexiveEpistemicGame.ReflexiveModelWorldBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L204) (L204)
-- `structure` [ReflexiveEpistemicGame.ReflexiveDynamicsCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L255) (L255)
-- `def` [ReflexiveEpistemicGame.canonicalReflexiveCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L263) (L263)
-- `def` [ReflexiveEpistemicGame.reflexiveCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L273) (L273)
-- `structure` [ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L306) (L306)
-- `structure` [ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L330) (L330)
+- `def` [ReflexiveEpistemicGame.boolTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L186) (L186)
+- `def` [ReflexiveEpistemicGame.delayedCollapseBoolTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L191) (L191)
+- `structure` [ReflexiveEpistemicGame.ReflexiveModelWorldBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L219) (L219)
+- `structure` [ReflexiveEpistemicGame.ReflexiveDynamicsCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L270) (L270)
+- `def` [ReflexiveEpistemicGame.canonicalReflexiveCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L278) (L278)
+- `def` [ReflexiveEpistemicGame.reflexiveCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L288) (L288)
+- `structure` [ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L321) (L321)
+- `structure` [ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L345) (L345)
 
 </details>
 
@@ -4141,6 +4141,66 @@ Definitions and types:
 - `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L614) (L614)
 - `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalitionCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L622) (L622)
 - `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L650) (L650)
+
+</details>
+
+<a id="module-ec618870a58a"></a>
+
+<details>
+<summary>DeceptionCommitmentAndDeterrence.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.DeadlineCore`, `Becoming.OpenGames`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L74) | 74 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L116) | 116 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_gt_base_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L157) | 157 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_lt_base_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L166) | 166 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L185) | 185 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L217) | 217 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_retreat_after_challenge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L251) | 251 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_rival_challenges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L256) | 256 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_must_stand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L264) | 264 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_rival_accommodates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L268) | 268 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L280) | 280 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L304) | 304 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L342) | 342 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L415) | 415 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L455) | 455 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L469) | 469 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L58) (L58)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L102) (L102)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L106) (L106)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealThreat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L108) (L108)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealAssault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L110) (L110)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureHollowMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L111) (L111)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L123) (L123)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.signalBaseScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L133) (L133)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L138) (L138)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concreteSignalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L210) (L210)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L231) (L231)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingClose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L236) (L236)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingRival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L240) (L240)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingWideDefender](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L244) (L244)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingBoundDefender](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L248) (L248)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L277) (L277)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L301) (L301)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L319) (L319)
+- `inductive` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L372) (L372)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L376) (L376)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.isLowThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L378) (L378)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L382) (L382)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipClose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L388) (L388)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L394) (L394)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L443) (L443)
 
 </details>
 

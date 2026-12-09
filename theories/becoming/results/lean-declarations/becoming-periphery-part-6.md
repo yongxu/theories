@@ -4182,5 +4182,77 @@ Definitions and types:
 
 </details>
 
+<a id="module-d7dbeed74d08"></a>
+
+<details>
+<summary>FreeChoicePetriLiveness.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `MetamathematicalMinimalBasis.ConstructiveOracleCalibration`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.fires_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L85) | 85 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_empty_siphon_stays_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L135) | 135 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_marked_trap_stays_marked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L160) | 160 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findUnmarkedPreAux_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L189) | 189 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findUnmarkedPreAux_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L210) | 210 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findEnabledAux_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L240) | 240 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findEnabledAux_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L258) | 258 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_siphon_trap_deadlock_free](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L276) | 276 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.deadAt_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L314) | 314 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.free_choice_preserves_marked_pre](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L320) | 320 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.allProducersDead_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L347) | 347 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.deadSiphonPred_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L376) | 376 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findLiveProducerAux_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L401) | 401 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findLiveProducerAux_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L421) | 421 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.stepMarking_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L442) | 442 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.list_mem_of_not_not_em](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L447) | 447 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.exists_bool_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L460) | 460 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.free_choice_mark_all_non_siphon_pre](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L493) | 493 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_free_choice_no_dead_at_maximal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L594) | 594 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.exists_maximal_dead_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L641) | 641 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_free_choice_live](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L762) | 762 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.nonFC_total_tokens_one_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L854) | 854 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.nonFC_total_tokens_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L909) | 909 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_non_free_choice_deadlock_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L917) | 917 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_untrapped_siphon_deadlock_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L987) | 987 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_prefix_twin_cannot_certify_liveness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L1001) | 1001 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L1011) | 1011 |
+| [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.commoner_liveness_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L1031) | 1031 |
+
+Definitions and types:
+
+- `structure` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.OrdPetriNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L52) (L52)
+- `abbrev` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.Marking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L65) (L65)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.OrdPetriNet.Enabled](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L68) (L68)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.OrdPetriNet.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L72) (L72)
+- `inductive` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.OrdPetriNet.Fires](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L77) (L77)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.OrdPetriNet.IsSiphon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L93) (L93)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.OrdPetriNet.IsTrap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L98) (L98)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.HasMarked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L103) (L103)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.AllUnmarked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L107) (L107)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.SiphonTrapCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L111) (L111)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.DeadlockFree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L116) (L116)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.IsFreeChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L120) (L120)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.DeadAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L125) (L125)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.LiveFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L129) (L129)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findUnmarkedPreAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L184) (L184)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findEnabledAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L233) (L233)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.MaximalDeadAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L311) (L311)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.allProducersDead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L342) (L342)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.deadSiphonPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L372) (L372)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.findLiveProducerAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L395) (L395)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.stepMarking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L439) (L439)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.nonFCNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L817) (L817)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.nonFCM0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L850) (L850)
+- `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.untrappedFCNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L973) (L973)
+- `structure` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.CommonerLivenessWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L1019) (L1019)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md) · [part 7](../lean-declarations/becoming-periphery-part-7.md)
 
