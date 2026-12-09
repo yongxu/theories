@@ -73,7 +73,7 @@ Canonical source: [CORE-CONSTRAINT-AND-WISDOM.md](../../../../_process/research/
 <a id="next--下一步"></a>
 ## Next
 
-Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus formal investigation of the 237 open dynamical links across 35 languages.
+Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus the deduplicated open dynamical frontier in `theories/becoming/results/wisdom/` (`682` raw divergence links = `379` normative (Firewall 2), `78` metaphysical, `147` empirical-historical (Firewall 1), `77` raw dynamics `open-mechanism` rows across `69` unique sayings -> `46` active sayings after subtracting `23` sayings already relinked in newer theorem passes, `1` withheld unclassified; plus `2` active non-superseded `no-counterpart` `open-mechanism` sayings = `48` combined active `open-mechanism` sayings across `16` languages; `0` untriaged after `sd1-triage.jsonl`, `8` remaining archival `recheck` items, `0` corrupt DjVu OCR remaining).
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -282,6 +282,7 @@ Aliases: —
 - 9 November 2026, board item AG (the review after the map, on Ren's words of that day, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md): the hypothesis on morality re-said within the map: appraisal of becoming formed within it and resting on the account's own laws, which read becoming, ranking only under the readings it names (chapter 7), in place of universal generative principles; Ren's direction of 8 October 2026 kept; the target and its Lean unchanged.
 - 10 November 2026, AG eighth pass: an interface condition says "without deriving the original reading's actual adequacy or an argument for adopting it" in place of "normative warrant": the ethics seeks no warrant above becoming (Ren, 9 November 2026). No law changed. (on the seventh pass's two cold readings and Ren's messages 9 to 12, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
 - 2026-12-08 (WR1): Audited October foundational studies alongside November–December Lean modules (RelationalNecessity, EvaluativeLegitimacy, NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, EvaluativeIndependence) and the 611-link frontier.md ledger under EXACT_LEAN=0; rejected full-core universal indispensability in favor of a scoped Tier 1/Tier 2/Exclusion verdict, confronted all 5 mandated rival frameworks, and executed the pre-registered 12-dilemma cold-start blind lab recorded in wisdom-root-necessity-and-rival-assessment (3/5 passed, H1/H2 DEFEATED verbatim, NEVER_CERTIFIED_BY_FINITE_LOGS); target stays open awaiting independent cross-vendor/human panel evaluation and the 237 open dynamical links.
+- 2026-12-09 (OM1 bookkeeping sync): Added saying-level deduplication in `tools/research/wisdom.py` (`_dedup_open_frontier`) and `frontier_triage/sd1-triage.jsonl` (`0` untriaged); replaced the stale Dec 6 `237` / `35` language summary in `next_delta` with the audited Dec 9 breakdown (`48` combined active `open-mechanism` sayings across `16` languages, `0` corrupt DjVu OCR, `8` archival `recheck` items).
 - 2 rebinding entries (2026-10-17 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](wisdom-root.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -292,4 +293,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-12-08T12:03:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-09T00:50:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
