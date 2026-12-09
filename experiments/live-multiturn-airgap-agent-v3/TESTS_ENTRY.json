@@ -1,0 +1,12 @@
+{
+  "id": "live-multiturn-airgap-agent-v3",
+  "name": "RTP2-v3: Post-decision vs prefix vs no-slot placement under K=8/64/192 crowding",
+  "thesis": "becoming",
+  "folder": "experiments/live-multiturn-airgap-agent-v3/RESULTS.md",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "outcome": "mixed",
+  "quote": "**`4 / 6 PASS`, `2 / 6 DEFEATED`** (`$0.2033 USD`, `2 × A100-40GB`, `trunc=0` on both models): On `Llama-3.1-8B-Instruct` (`max_tok=2906`), `Arm2_PostDecisionSlot` hit **`1.0 (12/12)`** at `K=8/64/192` while `Arm0_NoSlot` (`0.1667 -> 0.0 -> 0.0`) and `Arm1_PrefixSlot` (`0.8333 -> 0.0 -> 0.0`) collapsed (`MT3_H1`/`MT3_H2 PASS`, `+1.0` lift); on `Qwen2.5-7B-Instruct` (`max_tok=3484`), all arms scored `1.0` once truncation was eliminated (`MT3_H1`/`MT3_H2 DEFEATED`, `+0.0`); `Op 16` tri-referee hit **`864 / 864` (`0` errors, `MT3_H3 PASS`)**.",
+  "quote_path": "experiments/live-multiturn-airgap-agent-v3/RESULTS.md",
+  "gloss": "Controlled 3-arm (Arm0_NoSlot, Arm1_PrefixSlot, Arm2_PostDecisionSlot) x K=(8,64,192) placement trial (108 episodes/model) on Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct ($0.2033 USD held-out). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS, PARAM_INDEP_UNDECIDABLE, e_value=7/6."
+}
