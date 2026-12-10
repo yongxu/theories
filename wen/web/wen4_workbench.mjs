@@ -2927,6 +2927,150 @@ export function evaluateWen4Session(source, { callOp = null, sessionId = 'wen4-l
   return det;
 }
 
+function usizeToZhNumeral(n) {
+  const digits = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  if (!Number.isInteger(n) || n <= 0) return '零';
+  if (n < 10) return digits[n];
+  if (n < 100) {
+    const tens = Math.floor(n / 10);
+    const ones = n % 10;
+    return `${tens > 1 ? digits[tens] : ''}十${ones > 0 ? digits[ones] : ''}`;
+  }
+  return [...String(n)].map((ch) => digits[Number(ch)]).join('');
+}
+
+export function evaluateDriftEscalationLadder({
+  from_domain,
+  base_fields,
+  traces,
+  strict_s1 = true,
+  next_stage_index = 1,
+  callOp = null,
+}) {
+  if (typeof callOp === 'function') {
+    try {
+      const resp = callOp(15, {
+        action: 'drift_ladder',
+        from_domain,
+        base_fields,
+        traces,
+        strict_s1,
+        next_stage_index,
+      });
+      if (resp && resp.ok === true && resp.stage) return resp;
+    } catch {
+      // Deterministic mirror fallback below
+    }
+  }
+
+  const dom = String(from_domain ?? '').trim();
+  const fields = Array.isArray(base_fields) ? base_fields.map((f) => String(f).trim()) : [];
+  if (!dom || !fields.length || fields.some((f) => !f)) {
+    return { ok: false, error_code: 'E-STAGE-OPEN-INVALID' };
+  }
+
+  const list = Array.isArray(traces) ? traces : [];
+  let split = null;
+  for (let i = 0; i < list.length && !split; i += 1) {
+    const ti = list[i];
+    if (!ti?.state_label?.trim()) continue;
+    for (let j = i + 1; j < list.length; j += 1) {
+      const tj = list[j];
+      if (!tj?.state_label?.trim()) continue;
+      const hi = JSON.stringify(ti.action_history ?? []);
+      const hj = JSON.stringify(tj.action_history ?? []);
+      if (
+        ti.coarse_obs === tj.coarse_obs &&
+        hi === hj &&
+        ti.state_label !== tj.state_label &&
+        Boolean(ti.outcome_live) !== Boolean(tj.outcome_live)
+      ) {
+        split = Boolean(ti.outcome_live) ? [ti, tj] : [tj, ti];
+        break;
+      }
+    }
+  }
+
+  const decompressedEvalCost = fields.length;
+  if (!split) {
+    return {
+      ok: true,
+      stage: 'USE_CACHED',
+      stage_zh: '用字直读',
+      lean_anchor: 'Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost',
+      compiled_lookup_cost: 1,
+      decompressed_eval_cost: decompressedEvalCost,
+      drifted_slices: [],
+      all_old_slices_blind: false,
+      split_pair: null,
+      synthesized_wen4: null,
+      gluing_status: null,
+      is_yan_s2: null,
+      certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+    };
+  }
+
+  const [ta, tb] = split;
+  const readSlice = (tr, f) => {
+    const cs = tr?.constituent_slices;
+    if (Array.isArray(cs)) {
+      const pair = cs.find((p) => Array.isArray(p) && p[0] === f);
+      return pair ? String(pair[1] ?? '') : '';
+    }
+    if (cs && typeof cs === 'object') return String(cs[f] ?? '');
+    return '';
+  };
+
+  const drifted = fields.filter((f) => readSlice(ta, f) !== readSlice(tb, f));
+  const splitPair = [ta.state_label, tb.state_label];
+
+  if (drifted.length > 0) {
+    return {
+      ok: true,
+      stage: 'DECOMPRESS_LOCALIZED',
+      stage_zh: '解字定漂',
+      lean_anchor: 'Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction',
+      compiled_lookup_cost: 1,
+      decompressed_eval_cost: decompressedEvalCost,
+      drifted_slices: drifted,
+      all_old_slices_blind: false,
+      split_pair: splitPair,
+      synthesized_wen4: null,
+      gluing_status: null,
+      is_yan_s2: null,
+      certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+      normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+    };
+  }
+
+  const idx = Math.max(1, Number(next_stage_index) || 1);
+  const zh = usizeToZhNumeral(idx);
+  const stageName = `内生开维${zh}`;
+  const toDomain = `${dom}生域${zh}`;
+  const subDomain = `${dom}裂支${zh}`;
+  const newCoord = `商维${zh}`;
+  const gapClause = `${ta.state_label}与${tb.state_label}同观异果`;
+  const wen4Source = `立定域曰${dom}，具${fields.join('、')}皆属自然数。\n立开维曰${stageName}，由${dom}开维至${toDomain}，唯于${subDomain}增${newCoord}，截面恒保，破盲${gapClause}，覆验环贯。`;
+
+  return {
+    ok: true,
+    stage: 'ESCALATE_ENDOGENOUS_GENESIS',
+    stage_zh: '全切面失效→内生开维',
+    lean_anchor: 'Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis',
+    compiled_lookup_cost: 1,
+    decompressed_eval_cost: decompressedEvalCost,
+    drifted_slices: [],
+    all_old_slices_blind: true,
+    split_pair: splitPair,
+    synthesized_wen4: wen4Source,
+    gluing_status: 'preserved',
+    is_yan_s2: false,
+    certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 5. §5.2 Read-Only 91-Glyph Kangxi Radical Lens (Physically Isolated!)
 //    NEVER imported or referenced by `evaluateDeterministicWen4` or `evaluateWen4Session`.
@@ -3639,6 +3783,42 @@ export function createWen4WorkbenchController({
             el(doc, 'div', { class: 'w4-kv-row' }, '当前处于「宏观聚合 (L1)」视图；点击「下钻微帧 (L0)」可逐帧检视底层原子跃迁。'),
           );
         }
+      }
+    }
+
+    const ladderBox = getEl('w4-drift-ladder-box');
+    if (ladderBox) {
+      ladderBox.replaceChildren();
+      const zs = tr.zoom_span;
+      if (tr.delta_change?.stage_morph) {
+        ladderBox.append(
+          el(
+            doc,
+            'div',
+            { class: 'w4-tree-node is-que' },
+            '【漂移三阶梯 · 阶段三 ESCALATE_ENDOGENOUS_GENESIS】全切面失效 → 触发立开维曰 (endogenousSigmaGenesis)\n' +
+              'Lean 锚点: Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis · Dao.Core.Openness.endogenousSigmaGenesis',
+          ),
+        );
+      } else if (zs?.has_subtape && ['悖', '缺', '逾'].includes(tr.delta_phi?.verdict)) {
+        ladderBox.append(
+          el(
+            doc,
+            'div',
+            { class: 'w4-tree-node is-bei' },
+            '【漂移三阶梯 · 阶段二 DECOMPRESS_LOCALIZED】折叠缓存遇到裂口 → 先「解字」展开 ZoomSpan 复算既有一切切面（非盲开维）\n' +
+              'Lean 锚点: Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction',
+          ),
+        );
+      } else {
+        ladderBox.append(
+          el(
+            doc,
+            'div',
+            { class: 'w4-kv-row' },
+            '【漂移三阶梯 · 阶段一 USE_CACHED】用字直读 · 单位查找代价=1 < 在线复算代价 · Lean: Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost',
+          ),
+        );
       }
     }
 

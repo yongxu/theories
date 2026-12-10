@@ -412,3 +412,56 @@ fn op16_f7_calculus_and_domain_guards() {
     assert_eq!(kl_ok.get("ok"), Some(&V::Bool(true)), "{kl_ok:?}");
     assert_eq!(kl_ok.str("verdict"), Some("定"));
 }
+
+#[test]
+fn op15_drift_escalation_ladder() {
+    let stage1 = call(
+        15,
+        r#"{
+          "action": "drift_ladder",
+          "from_domain": "器",
+          "base_fields": ["储", "耗", "位"],
+          "traces": [
+            {"state_label": "器甲", "coarse_obs": "稳", "constituent_slices": {"储": "高", "耗": "低", "位": "正"}, "action_history": ["守"], "outcome_live": true},
+            {"state_label": "器乙", "coarse_obs": "稳", "constituent_slices": {"储": "高", "耗": "低", "位": "正"}, "action_history": ["守"], "outcome_live": true}
+          ]
+        }"#,
+    );
+    assert_eq!(stage1.get("ok"), Some(&V::Bool(true)), "{stage1:?}");
+    assert_eq!(stage1.str("stage"), Some("USE_CACHED"));
+
+    let stage2 = call(
+        15,
+        r#"{
+          "action": "drift_ladder",
+          "from_domain": "器",
+          "base_fields": ["储", "耗", "位"],
+          "traces": [
+            {"state_label": "器甲", "coarse_obs": "稳", "constituent_slices": {"储": "高", "耗": "低", "位": "正"}, "action_history": ["行"], "outcome_live": true},
+            {"state_label": "器乙", "coarse_obs": "稳", "constituent_slices": {"储": "低", "耗": "低", "位": "正"}, "action_history": ["行"], "outcome_live": false}
+          ]
+        }"#,
+    );
+    assert_eq!(stage2.get("ok"), Some(&V::Bool(true)), "{stage2:?}");
+    assert_eq!(stage2.str("stage"), Some("DECOMPRESS_LOCALIZED"));
+    assert_eq!(stage2.get("all_old_slices_blind"), Some(&V::Bool(false)));
+    assert_eq!(stage2.list("drifted_slices"), &[V::from("储")]);
+
+    let stage3 = call(
+        15,
+        r#"{
+          "action": "drift_ladder",
+          "from_domain": "器",
+          "base_fields": ["储", "耗", "位"],
+          "next_stage_index": 1,
+          "traces": [
+            {"state_label": "冷杯", "coarse_obs": "同象", "constituent_slices": {"储": "足", "耗": "稳", "位": "正"}, "action_history": ["握"], "outcome_live": true},
+            {"state_label": "烫杯", "coarse_obs": "同象", "constituent_slices": {"储": "足", "耗": "稳", "位": "正"}, "action_history": ["握"], "outcome_live": false}
+          ]
+        }"#,
+    );
+    assert_eq!(stage3.get("ok"), Some(&V::Bool(true)), "{stage3:?}");
+    assert_eq!(stage3.str("stage"), Some("ESCALATE_ENDOGENOUS_GENESIS"));
+    assert_eq!(stage3.get("all_old_slices_blind"), Some(&V::Bool(true)));
+    assert!(stage3.str("synthesized_wen4").unwrap().contains("立开维曰"));
+}

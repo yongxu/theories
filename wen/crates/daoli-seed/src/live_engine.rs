@@ -3880,6 +3880,77 @@ impl SeedEngine {
                     .into_bytes(),
                 }
             }
+            "drift_ladder" => {
+                let from_domain = req.str("from_domain").unwrap_or("");
+                let base_fields: Vec<String> = req
+                    .list("base_fields")
+                    .iter()
+                    .filter_map(|x| x.string().map(ToString::to_string))
+                    .collect();
+                let mut traces = Vec::new();
+                for item in req.list("traces") {
+                    let state_label = item.str("state_label").unwrap_or("").to_string();
+                    let coarse_obs = item.str("coarse_obs").unwrap_or("").to_string();
+                    let action_history: Vec<String> = item
+                        .list("action_history")
+                        .iter()
+                        .filter_map(|x| x.string().map(ToString::to_string))
+                        .collect();
+                    let outcome_live = item.flag("outcome_live");
+                    let mut constituent_slices = Vec::new();
+                    if let Some(V::Object(map)) = item.get("constituent_slices") {
+                        for (k, v) in map {
+                            let val_s = match v {
+                                V::String(s) => s.clone(),
+                                V::Number(s) => s.clone(),
+                                V::Bool(b) => String::from(if *b { "true" } else { "false" }),
+                                _ => String::new(),
+                            };
+                            constituent_slices.push((k.clone(), val_s));
+                        }
+                    } else {
+                        for pair in item.list("constituent_slices") {
+                            if let Ok(arr) = pair.array() {
+                                if arr.len() >= 2 {
+                                    if let (Some(k), Some(v)) = (arr[0].string(), arr[1].string()) {
+                                        constituent_slices.push((k.to_string(), v.to_string()));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    traces.push(crate::endogenous_genesis::SlicedTransitionTrace {
+                        state_label,
+                        coarse_obs,
+                        constituent_slices,
+                        action_history,
+                        outcome_live,
+                    });
+                }
+                let strict_s1 = match req.get("strict_s1").and_then(|x| x.bool()) {
+                    Some(b) => b,
+                    None => true,
+                };
+                let next_stage_index = req
+                    .get("next_stage_index")
+                    .and_then(|x| x.usize().ok())
+                    .unwrap_or(1);
+                match crate::endogenous_genesis::run_drift_escalation_ladder(
+                    from_domain,
+                    &base_fields,
+                    &traces,
+                    None,
+                    strict_s1,
+                    next_stage_index,
+                ) {
+                    Ok(rep) => json::stringify(&rep.to_json()).into_bytes(),
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
             "compact" | "stats" => {
                 let _ = self.get_or_create_session(session_id);
                 let session_count = self.sessions.len();

@@ -12,6 +12,7 @@ import {
   createWasmClient,
   createWen4WorkbenchController,
   evaluateDeterministicWen4,
+  evaluateDriftEscalationLadder,
   lookupReadOnlyCompoundLens,
   lookupReadOnlyRadicalLens,
   rat,
@@ -662,6 +663,118 @@ function runFourScaleCompoundLensAndIsolationChecks(html, kangxiSpec, slotAtlasS
   console.log('PASS [5/7] 4-scale compound lens (探蕴/环贯/扰测, AB/BA pairs, 东西/沙发 H6 boundary, 数表 unmapped_yet) & §5.2 isolation');
 }
 
+function runDriftEscalationLadderChecks(html, kangxiSpec) {
+  const baseFields = ['储', '耗', '位'];
+  // Stage 1: UseCached (unit lookup cost)
+  const r1 = evaluateDriftEscalationLadder({
+    from_domain: '器',
+    base_fields: baseFields,
+    traces: [
+      {
+        state_label: '器甲',
+        coarse_obs: '稳',
+        constituent_slices: { '储': '充', '耗': '低', '位': '正' },
+        action_history: ['守'],
+        outcome_live: true,
+      },
+      {
+        state_label: '器乙',
+        coarse_obs: '稳',
+        constituent_slices: { '储': '充', '耗': '低', '位': '正' },
+        action_history: ['守'],
+        outcome_live: true,
+      },
+    ],
+  });
+  assert.equal(r1.ok, true);
+  assert.equal(r1.stage, 'USE_CACHED');
+  assert.equal(r1.compiled_lookup_cost, 1);
+  assert.equal(r1.decompressed_eval_cost, 3);
+  assert.equal(r1.synthesized_wen4, null);
+
+  // Stage 2: DecompressLocalized (slice drift localized; avoids spurious genesis)
+  const r2 = evaluateDriftEscalationLadder({
+    from_domain: '器',
+    base_fields: baseFields,
+    traces: [
+      {
+        state_label: '器真满',
+        coarse_obs: '同象',
+        constituent_slices: { '储': '高', '耗': '低', '位': '正' },
+        action_history: ['行'],
+        outcome_live: true,
+      },
+      {
+        state_label: '器暗漏',
+        coarse_obs: '同象',
+        constituent_slices: { '储': '低', '耗': '低', '位': '正' },
+        action_history: ['行'],
+        outcome_live: false,
+      },
+    ],
+  });
+  assert.equal(r2.ok, true);
+  assert.equal(r2.stage, 'DECOMPRESS_LOCALIZED');
+  assert.deepEqual(r2.drifted_slices, ['储']);
+  assert.equal(r2.all_old_slices_blind, false);
+  assert.equal(r2.synthesized_wen4, null);
+  assert.ok(r2.lean_anchor.includes('decompressionRestoresLostDistinction'));
+
+  // Stage 3: EscalateEndogenousGenesis (all existing slices agree yet outcomes diverge)
+  const r3 = evaluateDriftEscalationLadder({
+    from_domain: '器',
+    base_fields: baseFields,
+    traces: [
+      {
+        state_label: '冷瓷杯',
+        coarse_obs: '同储同耗',
+        constituent_slices: { '储': '足', '耗': '稳', '位': '正' },
+        action_history: ['握'],
+        outcome_live: true,
+      },
+      {
+        state_label: '烫瓷杯',
+        coarse_obs: '同储同耗',
+        constituent_slices: { '储': '足', '耗': '稳', '位': '正' },
+        action_history: ['握'],
+        outcome_live: false,
+      },
+    ],
+  });
+  assert.equal(r3.ok, true);
+  assert.equal(r3.stage, 'ESCALATE_ENDOGENOUS_GENESIS');
+  assert.equal(r3.all_old_slices_blind, true);
+  assert.ok(r3.synthesized_wen4.includes('立开维曰') && r3.synthesized_wen4.includes('截面恒保'));
+  assert.ok(!r3.synthesized_wen4.includes('(') && !r3.synthesized_wen4.includes(')'));
+  assert.ok(r3.lean_anchor.includes('novelDriftRequiresEndogenousGenesis'));
+
+  // UI integration check on c13 (Stage 2 DECOMPRESS_LOCALIZED) and c24 (Stage 3 ESCALATE_ENDOGENOUS_GENESIS)
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  ctrl.bindEvents();
+  const res13 = ctrl.loadPreset('c13');
+  const tearZoomIdx = res13.transitions.findIndex(
+    (t) => t.zoom_span?.has_subtape && ['悖', '缺', '逾'].includes(t.delta_phi?.verdict),
+  );
+  assert.ok(tearZoomIdx >= 0);
+  ctrl.selectGlyphIndex(tearZoomIdx);
+  assert.ok(
+    doc.collectText(doc.getElementById('w4-drift-ladder-box')).includes('DECOMPRESS_LOCALIZED'),
+    'Folded tear frame must display DECOMPRESS_LOCALIZED',
+  );
+
+  const res24 = ctrl.loadPreset('c24');
+  const morphIdx = res24.transitions.findIndex((t) => Boolean(t.delta_change?.stage_morph));
+  assert.ok(morphIdx >= 0);
+  ctrl.selectGlyphIndex(morphIdx);
+  assert.ok(
+    doc.collectText(doc.getElementById('w4-drift-ladder-box')).includes('ESCALATE_ENDOGENOUS_GENESIS'),
+    'Stage morph frame must display ESCALATE_ENDOGENOUS_GENESIS',
+  );
+
+  console.log('PASS [Wave2] Drift-escalation ladder (USE_CACHED -> DECOMPRESS_LOCALIZED -> ESCALATE_ENDOGENOUS_GENESIS)');
+}
+
 async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   // 1. Mock WASM Op 10 adapter verification
   const doc = createMockDocumentFromHtml(html);
@@ -786,6 +899,7 @@ async function main() {
   runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec);
   runRadicalLensAndTamperIsolationChecks(html, kangxiSpec);
   runFourScaleCompoundLensAndIsolationChecks(html, kangxiSpec, slotAtlasSpec, compoundSpec);
+  runDriftEscalationLadderChecks(html, kangxiSpec);
   await runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec);
   console.log('ALL_WEN4_WORKBENCH_TESTS_PASSED');
 }
