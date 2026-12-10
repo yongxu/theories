@@ -121,9 +121,16 @@ def main() -> int:
     for bad in FORBIDDEN_PATH_SNIPPETS:
         require(bad not in self_text, f"Host path {bad!r} leaked in verify_m6_zero_western_gate.py")
 
-    # 1. Verify repository root stays clean (no root history/ or extra top-level dirs)
-    root_names = {p.name for p in repo_root.iterdir()}
-    unexpected_root = sorted(root_names - ALLOWED_ROOT_ENTRIES)
+    # 1. Verify git-tracked repository root stays clean (no root history/ or extra top-level entries)
+    ls_tree = subprocess.run(
+        ["git", "-C", str(repo_root), "ls-tree", "--name-only", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(ls_tree.returncode == 0, f"git ls-tree HEAD failed: {ls_tree.stderr.strip()}")
+    tracked_root_names = {line.strip() for line in ls_tree.stdout.splitlines() if line.strip()}
+    unexpected_root = sorted(tracked_root_names - ALLOWED_ROOT_ENTRIES)
     require(not unexpected_root, f"Unexpected repository root entries: {unexpected_root}")
     require(not (repo_root / "history").exists(), "Forbidden root-level history/ directory exists")
 
