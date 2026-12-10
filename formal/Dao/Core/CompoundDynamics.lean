@@ -413,15 +413,10 @@ private def conflictFlagClass : Bool → Bool
   | false => true
   | true => false
 
-private def conflictSplit : DynamicFiberSplit conflictStage where
-  splitCtx := PUnit.unit
-  probe := conflictProbe
-  probeSound := fun _ => Iff.rfl
-  stateA := ConflictCarriers.poleSharp
-  stateB := ConflictCarriers.poleShield
-  obsEq := rfl
-  liveA := rfl
-  notLiveB := fun h => Bool.noConfusion h
+private def conflictSplit : DynamicFiberSplit conflictStage :=
+  DynamicFiberSplit.ofAgreeWitness (O := conflictStage) PUnit.unit conflictProbe (fun _ => Iff.rfl)
+    (a := ConflictCarriers.poleSharp) (b := ConflictCarriers.poleShield)
+    rfl rfl (fun h => Bool.noConfusion h)
 
 def conflictAxisWitness :
     OpenDimExtension conflictStage

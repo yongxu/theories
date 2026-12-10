@@ -26,6 +26,10 @@ and intersubjective calibration around an open generative fixed point without co
      whenever two states in the same emergent node split `Box dyn Safe`, every node-closed cert fails.
    - `mutualConstitutionWitness`: finite `0`-axiom witness on `Bool × Bool` with a genuine
      non-identity state-flip transition `(true, false) ↦ (false, true)` invoking both theorems.
+   - `nodeImage`, `emergentNodeSplit` & `emergentNodeSplitOpensEndogenousDimension`
+     (P4 construction, instance of `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`):
+     an emergent-node split plus one decidable `Box dyn Safe`-probe is an instance of the
+     `观盲 ⇄ 开维` mother lemma on the node stage; `mutualNodeGenesisWitness` is a finite witness.
 2. **Field vs. Field-Image (`场` vs. `场的象`):**
    - `faithfulFieldImageGuidesViableAction` (`@[pillar P2 construction, refines Dao.Core.Persistence.neutralPairGfpViability]`):
      a basin `K ⊆ Viable` closed under an image-guided step keeps `guidedIter` viable forever (`Gfp`).
@@ -220,6 +224,97 @@ theorem mutualConstitutionWitness :
   exact ⟨⟨hMerge, hB1, hnB2, emergentNodeSplitRefutesClosedCert
       twoAxisFamily [.ax0] mutualDyn mutualSafe hMerge hB1 hnB2⟩,
     ⟨hCoh.2.1, hCoh.2.2⟩⟩
+
+/-- The emergent node read as an observation: the list of incident slice values along `dims`. -/
+def nodeImage {S : Type u} {I : Type v} {Obs : Type w}
+    (F : SliceFamily S I Obs) (dims : List I) (s : S) : List Obs :=
+  dims.map (fun i => F.slice i s)
+
+/-- Two states in the same emergent node (`focusFiber F dims`) have the same `nodeImage`. -/
+theorem nodeImageEqOfFocusFiber {S : Type u} {I : Type v} {Obs : Type w}
+    (F : SliceFamily S I Obs) :
+    ∀ (dims : List I) {s t : S}, focusFiber F dims s t → nodeImage F dims s = nodeImage F dims t
+  | [], _, _, _ => rfl
+  | i :: rest, s, t, h =>
+    show F.slice i s :: nodeImage F rest s = F.slice i t :: nodeImage F rest t from
+    congr (congrArg List.cons (h i (List.mem_cons_self ..)).symm)
+      (nodeImageEqOfFocusFiber F rest (fun j hj => h j (List.mem_cons_of_mem _ hj)))
+
+/-- The `DynamicFiberSplit` carried by an emergent-node split on the node stage
+`obsLiveStage (nodeImage F dims) (Box dyn Safe)`, once a decidable probe sound for
+`Box dyn Safe` is supplied (built through `Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness`).
+The probe is a hypothesis: `Box dyn Safe` quantifies over all successors, so for arbitrary `dyn`
+no probe is constructible without classical choice (`unmapped_yet` in general). -/
+def emergentNodeSplit {S : Type u} {I : Type v} {Obs : Type u}
+    (F : SliceFamily S I Obs) (dims : List I) (dyn : S → S → Prop) (Safe : S → Prop)
+    (probe : S → Bool) (probeSound : ∀ s : S, probe s = true ↔ Box dyn Safe s)
+    {s₁ s₂ : S} (hMerge : focusFiber F dims s₁ s₂)
+    (hB1 : Box dyn Safe s₁) (hnB2 : ¬ Box dyn Safe s₂) :
+    DynamicFiberSplit (obsLiveStage (nodeImage F dims) (Box dyn Safe)) :=
+  DynamicFiberSplit.ofAgreeWitness (O := obsLiveStage (nodeImage F dims) (Box dyn Safe))
+    PUnit.unit probe probeSound (nodeImageEqOfFocusFiber F dims hMerge) hB1 hnB2
+
+/-- **Emergent Node Split Opens an Endogenous Dimension (`emergentNodeSplitOpensEndogenousDimension`, P1 ⇄ P4, `0` axioms):**
+the obstruction of `emergentNodeSplitRefutesClosedCert`, given one decidable probe for
+`Box dyn Safe`, is an instance of `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`:
+(1) every node-closed certificate for `Box dyn Safe` fails;
+(2) `endogenousSigmaGenesis` on the node stage breaks `SealingConstraint`;
+(3) the opened stage separates `s₁` from `s₂`: the field grows a line the node did not carry. -/
+theorem emergentNodeSplitOpensEndogenousDimension {S : Type u} {I : Type v} {Obs : Type u}
+    (F : SliceFamily S I Obs) (dims : List I) (dyn : S → S → Prop) (Safe : S → Prop)
+    (probe : S → Bool) (probeSound : ∀ s : S, probe s = true ↔ Box dyn Safe s)
+    {s₁ s₂ : S} (hMerge : focusFiber F dims s₁ s₂)
+    (hB1 : Box dyn Safe s₁) (hnB2 : ¬ Box dyn Safe s₂) :
+    (∀ cert : S → Prop, Closed (focusFiber F dims) cert →
+      ¬ ((∀ u, Box dyn Safe u → cert u) ∧ (∀ u, cert u → Box dyn Safe u))) ∧
+    ¬ SealingConstraint
+      (endogenousSigmaGenesis
+        (emergentNodeSplit F dims dyn Safe probe probeSound hMerge hB1 hnB2)
+        (fun _ => true) rfl).base ∧
+    (endogenousSigmaStage (obsLiveStage (nodeImage F dims) (Box dyn Safe)) (fun _ => true)).obs
+        ((endogenousSigmaGenesis
+          (emergentNodeSplit F dims dyn Safe probe probeSound hMerge hB1 hnB2)
+          (fun _ => true) rfl).embedState s₁) ≠
+      (endogenousSigmaStage (obsLiveStage (nodeImage F dims) (Box dyn Safe)) (fun _ => true)).obs
+        ((endogenousSigmaGenesis
+          (emergentNodeSplit F dims dyn Safe probe probeSound hMerge hB1 hnB2)
+          (fun _ => true) rfl).embedState s₂) :=
+  let h := endogenousGenesisOfAgreeWitness
+    (O := obsLiveStage (nodeImage F dims) (Box dyn Safe)) PUnit.unit
+    probe probeSound (nodeImageEqOfFocusFiber F dims hMerge) hB1 hnB2 (fun _ => true) rfl
+  ⟨emergentNodeSplitRefutesClosedCert F dims dyn Safe hMerge hB1 hnB2, h.2.1, h.2.2.1⟩
+
+/-- Constructive probe for `Box mutualDyn mutualSafe`: only `(true, true)` stays safe. -/
+private def mutualProbe (p : Bool × Bool) : Bool := p.1 && p.2
+
+private theorem mutualProbeSound :
+    ∀ s : Bool × Bool, mutualProbe s = true ↔ Box mutualDyn mutualSafe s
+  | (true, true) => ⟨fun _ t ht => by
+      rcases t with ⟨ta, tb⟩
+      rcases ht with ⟨ha, hb⟩
+      exact ⟨ha, hb⟩, fun _ => rfl⟩
+  | (true, false) => ⟨fun h => Bool.noConfusion h,
+      fun hBox => Bool.noConfusion (hBox (false, true) ⟨rfl, rfl⟩).1⟩
+  | (false, b) => ⟨fun h => Bool.noConfusion h,
+      fun hBox => Bool.noConfusion (hBox (false, b) ⟨rfl, rfl⟩).1⟩
+
+/-- Finite `0`-axiom witness: the `mutualConstitutionWitness` blindspot under `[.ax0]` —
+`(true, true)` and `(true, false)` share a node yet split `Box mutualDyn mutualSafe` — with the
+constructive `mutualProbe` opens a verified dimension on the node stage. -/
+theorem mutualNodeGenesisWitness :
+    ∃ split : DynamicFiberSplit
+        (obsLiveStage (nodeImage twoAxisFamily [.ax0]) (Box mutualDyn mutualSafe)),
+      split.stateA = (true, true) ∧ split.stateB = (true, false) ∧
+      ¬ SealingConstraint (endogenousSigmaGenesis split (fun _ => true) rfl).base := by
+  have hMerge : focusFiber twoAxisFamily [.ax0] (true, true) (true, false) := by
+    intro i hi
+    cases hi with
+    | head => rfl
+    | tail _ hN => cases hN
+  exact ⟨emergentNodeSplit twoAxisFamily [.ax0] mutualDyn mutualSafe mutualProbe mutualProbeSound
+      hMerge ((mutualProbeSound (true, true)).mp rfl)
+      (fun h => Bool.noConfusion ((mutualProbeSound (true, false)).mpr h)),
+    rfl, rfl, endogenousGenesisBreaksSealing _ _ _⟩
 
 /-! ## 2. Field vs. Field-Image (`场` vs. `场的象`) -/
 

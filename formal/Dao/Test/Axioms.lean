@@ -216,6 +216,21 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Openness.endogenousDynamicsGenesisWitness' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Openness.endogenousDynamicsGenesisWitness
 
+/-- info: 'Dao.Core.Openness.endogenousGenesisSeparatesSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.endogenousGenesisSeparatesSplit
+
+/-- info: 'Dao.Core.Openness.obsLiveStage' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.obsLiveStage
+
+/-- info: 'Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness
+
+/-- info: 'Dao.Core.Openness.endogenousGenesisOfAgreeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.endogenousGenesisOfAgreeWitness
+
+/-- info: 'Dao.Core.Openness.historySplitToDynamicSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.historySplitToDynamicSplit
+
 -- `Dao.Core.Boundaries`
 /-- info: 'Dao.Core.Boundaries.agreeRefutesExactClassifier' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Boundaries.agreeRefutesExactClassifier
@@ -531,6 +546,15 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority
 
+/-- info: 'Dao.Core.AttentionAndCompression.cachedInattentionSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.cachedInattentionSplit
+
+/-- info: 'Dao.Core.AttentionAndCompression.cachedCompressionOpensEndogenousDimension' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.cachedCompressionOpensEndogenousDimension
+
+/-- info: 'Dao.Core.AttentionAndCompression.staleTokenGenesisWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.staleTokenGenesisWitness
+
 -- `Dao.Core.IntersubjectiveField`
 /-- info: 'Dao.Core.IntersubjectiveField.nodeDeterminedByIncidentSlices' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.IntersubjectiveField.nodeDeterminedByIncidentSlices
@@ -579,6 +603,21 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.IntersubjectiveField.fieldImageIlluminatesWithoutCoercingBeing' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.IntersubjectiveField.fieldImageIlluminatesWithoutCoercingBeing
+
+/-- info: 'Dao.Core.IntersubjectiveField.nodeImage' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.nodeImage
+
+/-- info: 'Dao.Core.IntersubjectiveField.nodeImageEqOfFocusFiber' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.nodeImageEqOfFocusFiber
+
+/-- info: 'Dao.Core.IntersubjectiveField.emergentNodeSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.emergentNodeSplit
+
+/-- info: 'Dao.Core.IntersubjectiveField.emergentNodeSplitOpensEndogenousDimension' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.emergentNodeSplitOpensEndogenousDimension
+
+/-- info: 'Dao.Core.IntersubjectiveField.mutualNodeGenesisWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.mutualNodeGenesisWitness
 
 -- `Dao.Core.ImpermanentBecoming`
 /-- info: 'Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch' does not depend on any axioms -/
@@ -886,6 +925,9 @@ info: 'Dao.Analysis.RationalStochasticSlice.ratSupermartingaleCheckSound' depend
 
 /-- info: 'Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound
+
+/-- info: 'Dao.Analysis.RationalStochasticSlice.ratTvDistSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratTvDistSound
 
 -- `Dao.Analysis.QuantumExactSlice`
 /-- info: 'Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1282,6 +1324,25 @@ info: 'Dao.Alignment.CoGovernance.assortativeAirGapSelfDefenseBootstrap' depends
 
 /-- info: 'Dao.Alignment.CoGovernance.winnerTakeAllBootstrapBreak' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Alignment.CoGovernance.winnerTakeAllBootstrapBreak
+
+/-- info: 'Dao.Alignment.CoGovernance.privateMonitoringSplit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.privateMonitoringSplit
+
+/--
+info: 'Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension
+
+/-- info: 'Dao.Alignment.CoGovernance.monitoredRegimeProbeSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.monitoredRegimeProbeSound
+
+/-- info: 'Dao.Alignment.CoGovernance.monitoredRegimeSplit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.monitoredRegimeSplit
+
+/-- info: 'Dao.Alignment.CoGovernance.monitoredRegimeGenesisWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.monitoredRegimeGenesisWitness
 
 -- `Dao.Alignment.Mechanistic`
 /--
