@@ -1,0 +1,12 @@
+[package]
+name = "daoli-wen4-elab"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Wen 4.0 bracketless Classical Chinese proof elaborator targeting native daoli-kernel-v2 (DCERT\\x02)"
+
+[dependencies]
+daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
+
+[dev-dependencies]
+daoli-wen4-goal = { path = "../daoli-wen4-goal" }

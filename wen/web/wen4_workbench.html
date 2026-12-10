@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>文 4.0 离线活体工作台 · Holographic FullGlyphDelta Workbench</title>
+  <link rel="stylesheet" href="./wen4_workbench.css">
+</head>
+<body>
+  <header class="w4-header">
+    <div class="w4-brand">
+      <span class="w4-seal" lang="zh">文四</span>
+      <div>
+        <h1>文 4.0 离线活体工作台 · 一字一算子全息流</h1>
+        <p class="w4-subtitle">05-wen4-first-principles · 无损结构化 FullGlyphDelta (ΔΦ · Δ信 · Δ变 · Δ子) · daoli-kernel-v2</p>
+      </div>
+    </div>
+    <nav id="w4-preset-bar" class="w4-presets" aria-label="五大体裁精选标杆">
+      <button type="button" id="w4-preset-c01" data-preset="c01" aria-pressed="true">理·器守不竭</button>
+      <button type="button" id="w4-preset-c05" data-preset="c05" aria-pressed="false">述·理二述理一</button>
+      <button type="button" id="w4-preset-c08" data-preset="c08" aria-pressed="false">运·更相减损运</button>
+      <button type="button" id="w4-preset-c10" data-preset="c10" aria-pressed="false">史·长平绝粮纪</button>
+      <button type="button" id="w4-preset-c11" data-preset="c11" aria-pressed="false">叙·寒驿共炉</button>
+      <button type="button" id="w4-preset-c13" data-preset="c13" aria-pressed="false">Φ·拿之五态</button>
+      <button type="button" id="w4-preset-c13b" data-preset="c13b" aria-pressed="false">Φ·α同构零故事词</button>
+      <button type="button" id="w4-preset-c14" data-preset="c14" aria-pressed="false">F5·混并硬币</button>
+    </nav>
+  </header>
+
+  <section class="w4-trust-bar" aria-label="认识论四壁与内核护栏">
+    <div id="w4-trust-badges" class="w4-badges">
+      <span id="w4-badge-verdict" class="w4-badge">待检</span>
+      <span id="w4-badge-genre" class="w4-badge">体裁一·归纳证明</span>
+      <span id="w4-badge-engine" class="w4-badge">LOCAL_OFFLINE</span>
+      <span id="w4-badge-route" class="w4-badge">daoli-kernel-v2</span>
+    </div>
+    <div id="w4-wall-badges" class="w4-badges" aria-label="四壁外护栏活性"></div>
+    <div class="w4-firewalls">
+      <span>守界：验 ⊭ 常 · 独 ⊭ 义 · 闻不入理 · 运隔停机屏障 · §5.2 偏旁镜只读零入核</span>
+    </div>
+  </section>
+
+  <main class="w4-studio-grid">
+    <section class="w4-pane w4-pane-left" aria-label="左：纯无括号文 4.0 编辑器与时间旅行字流">
+      <div class="w4-card">
+        <div class="w4-card-head">
+          <h2>① 纯无括号「文 4.0」活流编纂台</h2>
+          <span id="w4-ime-badge" class="w4-badge">IME 友好</span>
+        </div>
+        <div class="w4-toolbar">
+          <button type="button" id="w4-run-btn" class="w4-primary">全流推演与捕捉</button>
+          <button type="button" id="w4-clear-btn" class="w4-quiet">清空</button>
+          <span id="w4-status" class="w4-status" role="status" aria-live="polite">就绪</span>
+        </div>
+        <div class="w4-aspect-bar" role="group" aria-label="切面高亮滤镜">
+          <button type="button" id="w4-aspect-all" data-aspect="all" aria-pressed="true">全览</button>
+          <button type="button" id="w4-aspect-s1" data-aspect="s1" aria-pressed="false">纯理 S1</button>
+          <button type="button" id="w4-aspect-chronicle" data-aspect="chronicle" aria-pressed="false">史源与退账</button>
+          <button type="button" id="w4-aspect-split" data-aspect="split" aria-pressed="false">裂蕴与条件纤维</button>
+          <button type="button" id="w4-aspect-yun" data-aspect="yun" aria-pressed="false">图灵运轨</button>
+        </div>
+        <label class="w4-field-label" for="w4-source">零西方括号文言源码（点击或移动光标即时触发单字时间旅行切片）</label>
+        <textarea id="w4-source" spellcheck="false" autocapitalize="off" placeholder="例：立定域曰器，具储、耗、补皆属自然数。"></textarea>
+        <div id="w4-syntax-guard" class="w4-guard-box" hidden></div>
+      </div>
+
+      <div class="w4-card">
+        <div class="w4-card-head">
+          <h2>时间旅行切片轴 (7 极性 · 四壁外护栏)</h2>
+          <span id="w4-cursor-label" class="w4-mono-note">字位 0 / 0</span>
+        </div>
+        <div class="w4-scrubber-row">
+          <button type="button" id="w4-prev-glyph" class="w4-quiet" aria-label="上一字">◀ 前字</button>
+          <input id="w4-cursor-slider" type="range" min="0" max="0" step="1" value="0" aria-label="字位时间旅行滑块">
+          <button type="button" id="w4-next-glyph" class="w4-quiet" aria-label="下一字">后字 ▶</button>
+        </div>
+        <div class="w4-toolbar">
+          <button type="button" id="w4-jump-conflict" class="w4-quiet">⚡ 跳至首处裂口/违例</button>
+          <button type="button" id="w4-jump-retire" class="w4-quiet">退 跳至纪年/退场</button>
+          <button type="button" id="w4-jump-compound" class="w4-quiet">▾ 跳至复合 L1 字</button>
+        </div>
+        <div class="w4-polarity-legend" aria-label="七极性图例">
+          <span>≡ 守恒</span>
+          <span>▼ 并纤/粗化</span>
+          <span>▲ 精化/合龙</span>
+          <span>⊕ 引入/张量</span>
+          <span>⋈ 余积分枝</span>
+          <span>⚡ 干预/冲突</span>
+          <span>◇ 模态/待决</span>
+        </div>
+        <div id="w4-glyph-stream" class="w4-glyph-stream" role="listbox" aria-label="逐字算子极性与四壁流"></div>
+      </div>
+    </section>
+
+    <section class="w4-pane w4-pane-center" aria-label="中：逐字全量信息跃迁瀑布 FullGlyphDelta">
+      <div class="w4-card">
+        <div class="w4-card-head">
+          <h2>② 逐字全量信息跃迁瀑布 · FullGlyphDelta</h2>
+          <span id="w4-frame-badge" class="w4-badge is-ok">FrameAssertion: 待命</span>
+        </div>
+        <div id="w4-transition-header" class="w4-transition-box"></div>
+        <div id="w4-roots-strip" class="w4-roots-grid" aria-label="十槽持久化状态根 StateRoots"></div>
+      </div>
+
+      <div id="w4-zoom-card" class="w4-card">
+        <div class="w4-card-head">
+          <h2>ZoomSpan 无环缩放与 L1 → L0 原子微帧下钻</h2>
+          <div class="w4-btn-pair">
+            <button type="button" id="w4-zoom-macro" aria-pressed="true">宏观聚合 (L1)</button>
+            <button type="button" id="w4-zoom-atomic" aria-pressed="false">下钻微帧 (L0)</button>
+          </div>
+        </div>
+        <div id="w4-zoom-subtape" class="w4-subtape-box"></div>
+      </div>
+
+      <div id="w4-four-accounts" class="w4-accounts-grid">
+        <article class="w4-card w4-account-card" aria-label="ΔΦ 开放条件纤维相容账">
+          <div class="w4-card-head">
+            <h2>账一 · ΔΦ 开放条件纤维相容账</h2>
+            <button type="button" id="w4-grow-refines-btn" class="w4-quiet">探蕴动态长叶 (+Refines)</button>
+          </div>
+          <div id="w4-acc-phi" class="w4-account-body"></div>
+        </article>
+
+        <article class="w4-card w4-account-card" aria-label="Δ信 信息与可能空间账">
+          <div class="w4-card-head">
+            <h2>账二 · Δ信 信息与观察纤维账</h2>
+            <span id="w4-acc-info-tag" class="w4-badge">境 · 蕴 · 分 · 覆 · 格</span>
+          </div>
+          <div id="w4-acc-info" class="w4-account-body"></div>
+        </article>
+
+        <article class="w4-card w4-account-card" aria-label="Δ变 演化与干预执行账">
+          <div class="w4-card-head">
+            <h2>账三 · Δ变 因果演化与目标栈账</h2>
+            <span id="w4-acc-change-tag" class="w4-badge">动 · 施 · 量 · 证 · 临</span>
+          </div>
+          <div id="w4-acc-change" class="w4-account-body"></div>
+        </article>
+
+        <article class="w4-card w4-account-card" aria-label="Δ子 跨尺度活单元涟漪账">
+          <div class="w4-card-head">
+            <h2>账四 · Δ子 跨尺度活单元涟漪树</h2>
+            <span id="w4-acc-zi-tag" class="w4-badge">本子 · 横向光锥 · 纵向母子</span>
+          </div>
+          <div id="w4-acc-zi" class="w4-account-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="w4-pane w4-pane-right" aria-label="右：证明验证、F5 有理分布、纪年图灵轴与只读偏旁透视镜">
+      <div class="w4-quad-topright">
+        <section class="w4-card" aria-label="右上：证明验证与 daoli-kernel-v2 证书摘要">
+          <div class="w4-card-head">
+            <h2>③ 证明核验 · daoli-kernel-v2 证书摘要</h2>
+            <div class="w4-btn-pair">
+              <button type="button" id="w4-tamper-cert-btn" class="w4-quiet">篡改 1-bit 自测</button>
+              <button type="button" id="w4-export-lean-btn" class="w4-quiet">导出 0-ax Lean 4</button>
+            </div>
+          </div>
+          <div id="w4-kernel-v2-panel" class="w4-list"></div>
+          <pre id="w4-lean-out" class="w4-pre" hidden></pre>
+        </section>
+
+        <section class="w4-card" aria-label="反例显微镜与 F5 精确有理分布窗">
+          <div class="w4-card-head">
+            <h2>反例显微镜 · F5 有理分布单形 (零浮点 BigRat)</h2>
+            <button type="button" id="w4-walk-loop-btn" class="w4-quiet">绕环走一圈</button>
+          </div>
+          <div id="w4-witness-microscope" class="w4-list"></div>
+          <div id="w4-f5-panel" class="w4-list"></div>
+        </section>
+      </div>
+
+      <div class="w4-quad-bottomright">
+        <section class="w4-card" aria-label="右下：纪年账本(退)与图灵步进轴(运)">
+          <div class="w4-card-head">
+            <h2>④ 纪年账本 (退/临) · 图灵对数检查点步进轴 (运)</h2>
+          </div>
+          <div id="w4-chronicle-ledger" class="w4-list"></div>
+          <div id="w4-turing-stepper" class="w4-turing-box">
+            <div class="w4-turing-inputs">
+              <label for="w4-turing-arg-a">甲数 <input id="w4-turing-arg-a" type="number" min="0" max="999999" value="48"></label>
+              <label for="w4-turing-arg-b">乙数 <input id="w4-turing-arg-b" type="number" min="0" max="999999" value="18"></label>
+              <label for="w4-turing-fuel">限燃 <input id="w4-turing-fuel" type="number" min="1" max="4096" value="32"></label>
+              <button type="button" id="w4-turing-exec-btn" class="w4-quiet">重算运轨</button>
+            </div>
+            <div class="w4-scrubber-row">
+              <button type="button" id="w4-turing-prev" class="w4-quiet">◀ 退步</button>
+              <input id="w4-turing-slider" type="range" min="0" max="0" step="1" value="0" aria-label="图灵步进滑块">
+              <button type="button" id="w4-turing-next" class="w4-quiet">进步 ▶</button>
+            </div>
+            <div id="w4-turing-registers" class="w4-list"></div>
+          </div>
+        </section>
+
+        <section id="w4-radical-lens-card" class="w4-card w4-radical-card" aria-label="可选 71 字康熙偏旁只读透视镜">
+          <div class="w4-card-head">
+            <h2>71 字康熙偏旁透视镜</h2>
+            <span class="w4-badge is-warn">只读字源透视 · 绝不入逻辑核</span>
+          </div>
+          <label class="w4-toggle" for="w4-radical-toggle">
+            <input id="w4-radical-toggle" type="checkbox" checked>
+            <span>启用 §5.2 只读字源透视镜（物理隔离 · 零耦合求值核）</span>
+          </label>
+          <div id="w4-radical-quick-picks" class="w4-quick-glyphs" aria-label="重点字源勘误速查"></div>
+          <div id="w4-radical-conflation-gate" class="w4-list"></div>
+          <div id="w4-radical-anatomy-box" class="w4-list"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./wen4_workbench.mjs"></script>
+</body>
+</html>

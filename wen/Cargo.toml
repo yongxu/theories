@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/daoli-spec",
     "crates/daoli-kernel",
+    "crates/daoli-kernel-v2",
     "crates/daoli-kernel-wasm",
     "crates/daoli-core",
     "crates/daoli-core-wasm",
@@ -13,6 +14,8 @@ members = [
     "crates/daoli-elab",
     "crates/daoli-elab-wasm",
     "crates/daoli-goal",
+    "crates/daoli-wen4-goal",
+    "crates/daoli-wen4-elab",
     "crates/daoli-seed",
     "crates/daoli-seed-wasm",
     "cgg/daoli-cgg",

@@ -1,0 +1,9 @@
+[package]
+name = "daoli-kernel-v2"
+version = "2.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Daoli-μCIC v2 independent zero-dependency no_std micro-kernel natively supporting Wen 4.0 (05 canon, WallTaint, PrecondHeader, RankProof promotion, DCERT v2)"
+
+[lib]
+crate-type = ["rlib"]

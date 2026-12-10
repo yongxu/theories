@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "daoli-kernel-v2-wasm"
+version = "2.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Zero-import, zero-float wasm32 shell for daoli-kernel-v2 (DCERT v2 / DGOAL v2 verification and pure S1 Lean 4 export)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

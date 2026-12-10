@@ -1,0 +1,12 @@
+[package]
+name = "daoli-wen4-goal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Independent #![no_std] zero-dependency Wen 4.0 bracketless goal decoder emitting native DGOAL\\x02 for daoli-kernel-v2"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
