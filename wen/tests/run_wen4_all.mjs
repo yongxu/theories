@@ -58,6 +58,11 @@ const steps = [
     args: ["-B", "-O", "wen/tests/wen4_corpus/verify_wen4_corpus.py"],
   },
   {
+    name: "wen4-algebra-yu-corpus-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/tests/wen4_algebra_yu_corpus/verify_wen4_algebra_yu_corpus.py"],
+  },
+  {
     name: "wen4-m3-port-gate",
     cmd: py,
     args: ["-B", "-O", "wen/wen4-li/verify_wen4_port.py"],
