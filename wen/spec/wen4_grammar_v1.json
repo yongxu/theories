@@ -41,7 +41,9 @@
       "pattern": "立映曰<名>，自<源>至<靶>（，谓<体>）？。",
       "window_alias_head": "立境曰",
       "window_alias_pattern": "立境曰<名>，自<里域>至<表域>。",
-      "track": "Track A / Seed F0",
+      "yu_alias_head": "立喻曰",
+      "yu_alias_pattern": "立喻曰<名>，自<源域>至<靶域>，契<保真表>，裂<失真表>（，量容<宽容>）？（，谓<体>）？。",
+      "track": "Track A / Seed F0 / L1 YuLaxFunctor",
       "goal_dfa_action": "ParseMorphismOrWindowSig",
       "universe_rule": "Inherits carrier levels deterministically without unification"
     },
@@ -148,13 +150,75 @@
     "pronoun_binding": {
       "allowed_pronoun": "其",
       "banned_pronouns": ["本身"],
-      "resolution": "Binds unique innermost preceding bound variable of compatible carrier domain in active clause/declaration",
+      "focus_stack": "临 (GoalRoot O_lin_sandbox_stack)",
+      "resolution": "Deterministic resolve_focus(临, domain_hint, field_hint) over max (scope_depth, weight); equal-weight same-scope ties are never broken by introduction order",
+      "zero_ellipsis_rule": "Triggered strictly by declared parameter arity deficiency (args.len < k) against Env; never heuristic guessing",
       "on_zero_or_multiple_candidates": {
         "verdict": "缺",
         "error_code": "E-WEN4-PRONOUN-AMBIG"
       }
     }
   },
+  "combinator_algebra_forms": [
+    {
+      "id": "COMB-01",
+      "operator": "所",
+      "pattern": "所<动词> | <施事>所<动词>",
+      "lowering": "SuoAdjoint { verb, agent }",
+      "focus_effect": "Pushes patient image domain Im(V) onto 临 (FocusOrigin::SuoImage)"
+    },
+    {
+      "id": "COMB-02",
+      "operator": "者",
+      "pattern": "<谓词>者 | 所<动词>者",
+      "lowering": "ZheCompress { pred, carrier_hint }",
+      "focus_effect": "Compresses predicate fiber into subtype carrier and pushes onto 临 (FocusOrigin::ZheCarrier)"
+    },
+    {
+      "id": "COMB-03",
+      "operator": "使 / 令",
+      "pattern": "使<靶><谓词> | 令<靶><谓词> | <使役动词><靶> | 令<名>为<值>",
+      "lowering": "CausativeLift -> SurgicalDo (outside 有…属…使… / 谓…使… existential bodies and 令<名>为<值> ANF local let)",
+      "focus_effect": "Lifts static predicate into CausalRoot surgical intervention 施"
+    },
+    {
+      "id": "COMB-04",
+      "operator": "以 / 于",
+      "pattern": "以<工具><动词><受事> | <式>于<锚点>",
+      "lowering": "InstrumentBind { instrument, verb, object } | CarrierAnchor { expr, anchor }",
+      "focus_effect": "Binds closure mediator (resolving MISSING_CLOSURE_MEDIATOR) and anchors WriteFootprint"
+    },
+    {
+      "id": "COMB-05",
+      "operator": "其 / 零省略",
+      "pattern": "其 | 其之<栏> | <不足目数之调用>",
+      "lowering": "AnaphorQi | ZeroEllipsis",
+      "focus_effect": "Unique max (scope_depth, weight) resolves deterministically; 0 or >=2 tied candidates emit 缺 (E-WEN4-PRONOUN-AMBIG)"
+    },
+    {
+      "id": "COMB-06",
+      "operator": "倒装",
+      "pattern": "<受事>所<动词> | 唯<受事>是<动词> | <受事>，<施事><动词>之 | 以<工具><动词><受事>",
+      "lowering": "RoleFlipApply { verb, patient_first, agent }",
+      "focus_effect": "Deterministic structural permutation aligning surface order to canonical RoleSlot order"
+    }
+  ],
+  "yu_lax_functor_forms": [
+    {
+      "id": "YU-01",
+      "head": "立喻曰",
+      "pattern": "立喻曰<名>，自<源域>至<靶域>，契<保真表>，裂<失真表>（，量容<宽容>）？（，谓<体>）？。",
+      "lowering": "DeclInputV2::AnalogyBridge + PrecondExpr::YuDualLedger + RegisterYuLedger (EnvRoot)",
+      "ledger_rules": "Records preserved_qi (契), discarded_lieyun (▼ 裂蕴), and optional exact BigRat lax_slack (量容)"
+    },
+    {
+      "id": "YU-02",
+      "head": "施喻 / 令…为…喻…",
+      "pattern": "令<靶象>为<喻名>喻<源象>。 | 施喻<喻名>于<源象>（为<靶象>）？。",
+      "lowering": "CombExpr::YuApply { yu_name, source_arg, target_alias }",
+      "ledger_rules": "Tags target carrier/aliases in yu_object_tags and enforces real-time 喻逾其界 (E-YU-BEYOND-BOUND) on any downstream reference to discarded_lieyun"
+    }
+  ],
   "allowed_punctuation": [
     "。",
     "，",
@@ -283,6 +347,7 @@
     "E-WALL4-STRATA",
     "E-WALL3-NO-DEC-DNE",
     "E-CERT-ROOT-MISMATCH",
+    "E-YU-BEYOND-BOUND",
     "F5_BIGRAT_PRECISION_CAP",
     "MISSING_CLOSURE_MEDIATOR",
     "ORTHOGONAL_DOMAIN_EMPTY",

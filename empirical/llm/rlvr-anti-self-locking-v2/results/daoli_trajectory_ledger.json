@@ -1,0 +1,30 @@
+{
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE",
+  "dataset": "track2_v2_base_model_rlvr_anti_self_locking",
+  "freeze_sha256": "e08fd82be7c92594378deb5cf4d32611d8323c3e954457346f0f530ff57aa236",
+  "anti_green_light_invariants": {
+    "all_blind_spots_name_external_probe": true,
+    "all_unrefuted_carry_margin_to_flip": true,
+    "finite_logs_certify_universal": false
+  },
+  "bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+    "ONLINE_REFUTED": 0,
+    "UNREFUTED_WITH_SLACK": 1
+  },
+  "eprocess_results": {
+    "P_T2V2_EMPIRICAL_STREAM": {
+      "alpha": 0.05,
+      "method": "betting_kt",
+      "n_steps": 4,
+      "e_value": 0.375,
+      "max_e": 1.0,
+      "final_log_e": -0.9808292530117262,
+      "refuted": false,
+      "refuted_at": null,
+      "threshold": 20.0
+    }
+  }
+}

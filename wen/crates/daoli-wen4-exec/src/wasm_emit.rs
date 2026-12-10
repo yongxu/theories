@@ -1,9 +1,11 @@
 //! Deterministic, Zero-Import, Zero-Float `wasm32` MVP Binary Emitter (`wasm_emit.rs`).
 //!
 //! Emits standard WebAssembly MVP binaries (`\0asm\x01\0\0\0`) containing ONLY integer
-//! (`i32` / `i64`) types and opcodes, zero Import section, 16-page (1 MiB) linear memory
-//! with bump-allocated record/ADT heap structs, and exported Track B functions (both by
-//! exact UTF-8 Wen 4.0 name and `main` alias) plus explicit 4-axis `WallTaint` and metadata exports.
+//! (`i32` / `i64`) types and opcodes, zero Import section, elastic linear memory
+//! (initial 64 pages = 4 MiB, automatic `memory.grow` on heap allocation), bump-allocated
+//! record/ADT heap structs, pure-integer memory intrinsics, and exported Track B functions
+//! (by exact UTF-8 Wen 4.0 name + `main` + 6 metadata getters + optional `wen4_alloc`/`wen4_compile`
+//! ABI wrappers when `文四分内存`/`文四编译` are defined).
 
 use alloc::collections::BTreeMap;
 use alloc::format;
@@ -19,9 +21,8 @@ const TYPE_I32: u8 = 0x7f;
 const TYPE_I64: u8 = 0x7e;
 const VOID_BLOCK: u8 = 0x40;
 
-const MEM_INITIAL_PAGES: u32 = 16; // 1 MiB linear memory
-const HEAP_BASE: i64 = 1024;
-const HEAP_SAFE_LIMIT: i64 = (MEM_INITIAL_PAGES as i64) * 65536 - 4096;
+const MEM_INITIAL_PAGES: u32 = 64; // 4 MiB initial linear memory, elastically growable
+const HEAP_BASE: i64 = 4096;
 
 fn push_uleb(out: &mut Vec<u8>, mut n: u32) {
     loop {
@@ -148,61 +149,122 @@ impl<'a> FnCodeBuilder<'a> {
         push_uleb(&mut self.code, idx);
     }
 
-    /// Emit `base_slot >= HEAP_BASE && base_slot < HEAP_SAFE_LIMIT` as an `i32` condition.
-    fn emit_ptr_in_bounds(&mut self, base_slot: u32) {
-        self.local_get(base_slot);
-        self.i64_const(HEAP_BASE);
+    /// Push `(memory.size 0 as i64) << 16` (current linear memory byte capacity).
+    fn emit_mem_byte_limit(&mut self) {
+        self.op(0x3f); // memory.size
+        self.op(0x00);
+        self.op(0xad); // i64.extend_i32_u
+        self.i64_const(16);
+        self.op(0x86); // i64.shl
+    }
+
+    /// Emit `addr_slot >= min_addr && addr_slot + access_bytes <= mem_byte_limit` as `i32`.
+    fn emit_addr_in_bounds(&mut self, addr_slot: u32, min_addr: i64, access_bytes: i64) {
+        self.local_get(addr_slot);
+        self.i64_const(min_addr);
         self.op(0x59); // i64.ge_s
-        self.local_get(base_slot);
-        self.i64_const(HEAP_SAFE_LIMIT);
-        self.op(0x53); // i64.lt_s
+        self.local_get(addr_slot);
+        self.i64_const(access_bytes);
+        self.op(0x7c); // i64.add
+        self.emit_mem_byte_limit();
+        self.op(0x57); // i64.le_s
         self.op(0x71); // i32.and
     }
 
-    /// Allocate `n_words` 8-byte slots on the linear memory bump heap, storing the `i64` base ptr
-    /// in a fresh anonymous local and returning that local's index.
-    fn emit_heap_alloc(&mut self, n_words: usize) -> u32 {
-        let bytes = ((n_words.max(1)) * 8) as i32;
+    /// Elastic bump-allocator for `size_slot` bytes (aligned up to 8, min 8), calling
+    /// `memory.grow` automatically whenever linear memory needs more pages.
+    fn emit_dynamic_heap_alloc(&mut self, size_slot: u32) -> u32 {
+        // Align size up to 8, clamped >= 8
+        let aligned_slot = self.alloc_anon_local();
+        self.local_get(size_slot);
+        self.i64_const(8);
+        self.op(0x53); // i64.lt_s
+        self.op(0x04); // if (result i64)
+        self.op(TYPE_I64);
+        self.i64_const(8);
+        self.op(0x05); // else
+        self.local_get(size_slot);
+        self.i64_const(7);
+        self.op(0x7c); // i64.add
+        self.i64_const(!7i64);
+        self.op(0x83); // i64.and
+        self.op(0x0b); // end
+        self.local_set(aligned_slot);
+
         let ptr_slot = self.alloc_anon_local();
+        let end_slot = self.alloc_anon_local();
+        let lim_slot = self.alloc_anon_local();
+
         self.global_get(0);
         self.op(0xad); // i64.extend_i32_u
         self.local_set(ptr_slot);
 
-        // Advance bump pointer only while within safe heap limit.
-        self.emit_ptr_in_bounds(ptr_slot);
+        self.local_get(ptr_slot);
+        self.local_get(aligned_slot);
+        self.op(0x7c); // i64.add
+        self.local_set(end_slot);
+
+        self.emit_mem_byte_limit();
+        self.local_set(lim_slot);
+
+        // If end_slot > lim_slot, grow memory by ((end_slot - lim_slot) + 65535) >> 16 pages
+        self.local_get(end_slot);
+        self.local_get(lim_slot);
+        self.op(0x55); // i64.gt_s
         self.op(0x04); // if (void)
         self.op(VOID_BLOCK);
-        self.global_get(0);
-        self.i32_const(bytes);
-        self.op(0x6a); // i32.add
-        self.global_set(0);
+        self.local_get(end_slot);
+        self.local_get(lim_slot);
+        self.op(0x7d); // i64.sub
+        self.i64_const(65535);
+        self.op(0x7c); // i64.add
+        self.i64_const(16);
+        self.op(0x88); // i64.shr_u
+        self.op(0xa7); // i32.wrap_i64
+        self.op(0x40); // memory.grow
+        self.op(0x00);
+        self.op(0x1a); // drop
         self.op(0x0b); // end
+
+        // Advance bump pointer
+        self.local_get(end_slot);
+        self.op(0xa7); // i32.wrap_i64
+        self.global_set(0);
+
         ptr_slot
     }
 
-    /// Emit bounds-checked `i64.store(ptr_slot + offset, val_slot)`.
+    /// Allocate `n_words` 8-byte slots on the linear memory bump heap.
+    fn emit_heap_alloc(&mut self, n_words: usize) -> u32 {
+        let size_slot = self.alloc_anon_local();
+        self.i64_const((n_words.max(1) * 8) as i64);
+        self.local_set(size_slot);
+        self.emit_dynamic_heap_alloc(size_slot)
+    }
+
+    /// Emit bounds-checked `i64.store(ptr_slot + offset, val_slot)` (heap records / ctors).
     fn emit_checked_store(&mut self, ptr_slot: u32, byte_offset: u32, val_slot: u32) {
-        self.emit_ptr_in_bounds(ptr_slot);
+        self.emit_addr_in_bounds(ptr_slot, HEAP_BASE, (byte_offset as i64) + 8);
         self.op(0x04); // if (void)
         self.op(VOID_BLOCK);
         self.local_get(ptr_slot);
         self.op(0xa7); // i32.wrap_i64
         self.local_get(val_slot);
         self.op(0x37); // i64.store
-        push_uleb(&mut self.code, 0); // align = 1-byte safe
+        push_uleb(&mut self.code, 0);
         push_uleb(&mut self.code, byte_offset);
         self.op(0x0b); // end
     }
 
     /// Emit bounds-checked `i64.load(ptr_slot + offset)` (returns 0 if out of heap bounds).
     fn emit_checked_load(&mut self, ptr_slot: u32, byte_offset: u32) {
-        self.emit_ptr_in_bounds(ptr_slot);
+        self.emit_addr_in_bounds(ptr_slot, HEAP_BASE, (byte_offset as i64) + 8);
         self.op(0x04); // if (result i64)
         self.op(TYPE_I64);
         self.local_get(ptr_slot);
         self.op(0xa7); // i32.wrap_i64
         self.op(0x29); // i64.load
-        push_uleb(&mut self.code, 0); // align = 1-byte safe
+        push_uleb(&mut self.code, 0);
         push_uleb(&mut self.code, byte_offset);
         self.op(0x05); // else
         self.i64_const(0);
@@ -228,6 +290,50 @@ impl<'a> FnCodeBuilder<'a> {
     fn emit_expr(&mut self, expr: &ExecExpr) {
         match expr {
             ExecExpr::IntLit(v) => self.i64_const(*v),
+            ExecExpr::HeapTop => {
+                self.global_get(0);
+                self.op(0xad); // i64.extend_i32_u
+            }
+            ExecExpr::LoadU8(addr_expr) => {
+                let addr_slot = self.alloc_anon_local();
+                self.emit_expr(addr_expr);
+                self.local_set(addr_slot);
+                self.emit_addr_in_bounds(addr_slot, 0, 1);
+                self.op(0x04); // if (result i64)
+                self.op(TYPE_I64);
+                self.local_get(addr_slot);
+                self.op(0xa7); // i32.wrap_i64
+                self.op(0x2d); // i32.load8_u
+                push_uleb(&mut self.code, 0);
+                push_uleb(&mut self.code, 0);
+                self.op(0xad); // i64.extend_i32_u
+                self.op(0x05); // else
+                self.i64_const(0);
+                self.op(0x0b); // end
+            }
+            ExecExpr::LoadI64(addr_expr) => {
+                let addr_slot = self.alloc_anon_local();
+                self.emit_expr(addr_expr);
+                self.local_set(addr_slot);
+                self.emit_addr_in_bounds(addr_slot, 0, 8);
+                self.op(0x04); // if (result i64)
+                self.op(TYPE_I64);
+                self.local_get(addr_slot);
+                self.op(0xa7); // i32.wrap_i64
+                self.op(0x29); // i64.load
+                push_uleb(&mut self.code, 0);
+                push_uleb(&mut self.code, 0);
+                self.op(0x05); // else
+                self.i64_const(0);
+                self.op(0x0b); // end
+            }
+            ExecExpr::HeapAlloc(size_expr) => {
+                let size_slot = self.alloc_anon_local();
+                self.emit_expr(size_expr);
+                self.local_set(size_slot);
+                let ptr_slot = self.emit_dynamic_heap_alloc(size_slot);
+                self.local_get(ptr_slot);
+            }
             ExecExpr::Var(name) => {
                 if let Some(&idx) = self.locals.get(name) {
                     self.local_get(idx);
@@ -382,7 +488,6 @@ impl<'a> FnCodeBuilder<'a> {
                     self.op(0x7e); // i64.mul
                 }
                 BinOpKind::Div | BinOpKind::Rem => {
-                    // Guard against division by zero (returns 0 if rhs == 0) using a dedicated local.
                     let rhs_slot = self.alloc_anon_local();
                     self.emit_expr(rhs);
                     self.local_set(rhs_slot);
@@ -394,7 +499,7 @@ impl<'a> FnCodeBuilder<'a> {
                     self.op(0x05); // else
                     self.emit_expr(lhs);
                     self.local_get(rhs_slot);
-                    self.op(if *op == BinOpKind::Div { 0x7f } else { 0x81 }); // i64.div_s / i64.rem_s
+                    self.op(if *op == BinOpKind::Div { 0x7f } else { 0x81 });
                     self.op(0x0b); // end
                 }
                 BinOpKind::BitAnd => {
@@ -485,16 +590,53 @@ impl<'a> FnCodeBuilder<'a> {
                         self.local_set(slot);
                     }
                 }
+                ExecStmt::StoreU8 { addr, val } => {
+                    let addr_slot = self.alloc_anon_local();
+                    let val_slot = self.alloc_anon_local();
+                    self.emit_expr(addr);
+                    self.local_set(addr_slot);
+                    self.emit_expr(val);
+                    self.local_set(val_slot);
+                    self.emit_addr_in_bounds(addr_slot, 0, 1);
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.local_get(addr_slot);
+                    self.op(0xa7); // i32.wrap_i64
+                    self.local_get(val_slot);
+                    self.op(0xa7); // i32.wrap_i64
+                    self.op(0x3a); // i32.store8
+                    push_uleb(&mut self.code, 0);
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end
+                }
+                ExecStmt::StoreI64 { addr, val } => {
+                    let addr_slot = self.alloc_anon_local();
+                    let val_slot = self.alloc_anon_local();
+                    self.emit_expr(addr);
+                    self.local_set(addr_slot);
+                    self.emit_expr(val);
+                    self.local_set(val_slot);
+                    self.emit_addr_in_bounds(addr_slot, 0, 8);
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.local_get(addr_slot);
+                    self.op(0xa7); // i32.wrap_i64
+                    self.local_get(val_slot);
+                    self.op(0x37); // i64.store
+                    push_uleb(&mut self.code, 0);
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end
+                }
                 ExecStmt::LoopUntil { stop_cond, body } => {
                     self.op(0x02); // block (void) -> label 1
                     self.op(VOID_BLOCK);
                     self.op(0x03); // loop (void) -> label 0
                     self.op(VOID_BLOCK);
                     self.emit_cond_i32(stop_cond);
-                    self.op(0x0d); // br_if 1 (exit block when stop_cond holds)
+                    self.op(0x0d); // br_if 1
                     push_uleb(&mut self.code, 1);
                     self.emit_stmts(body);
-                    self.op(0x0c); // br 0 (repeat loop)
+                    self.op(0x0c); // br 0
                     push_uleb(&mut self.code, 0);
                     self.op(0x0b); // end loop
                     self.op(0x0b); // end block
@@ -547,8 +689,7 @@ impl<'a> FnCodeBuilder<'a> {
                 "缺" => -1,
                 other => *self.tables.ctor_tags.get(other).unwrap_or(&0),
             };
-            // Match either direct tag (`slot == tag_val`) or heap-boxed CtorApp (`mem[slot] == tag_val`).
-            self.emit_ptr_in_bounds(slot);
+            self.emit_addr_in_bounds(slot, HEAP_BASE, 8);
             self.op(0x04); // if (result i64)
             self.op(TYPE_I64);
             self.local_get(slot);
@@ -575,7 +716,6 @@ impl<'a> FnCodeBuilder<'a> {
     }
 
     fn finish_body(mut self) -> Vec<u8> {
-        // Fallback i64 return value (satisfies wasm32 return type on all control paths)
         self.i64_const(0);
         self.op(0x0b); // end function
 
@@ -584,7 +724,7 @@ impl<'a> FnCodeBuilder<'a> {
         if extra_locals == 0 {
             push_uleb(&mut body, 0);
         } else {
-            push_uleb(&mut body, 1); // 1 local group of `extra_locals` i64s
+            push_uleb(&mut body, 1);
             push_uleb(&mut body, extra_locals);
             body.push(TYPE_I64);
         }
@@ -595,9 +735,39 @@ impl<'a> FnCodeBuilder<'a> {
 
 fn build_const_i32_body(val: i32) -> Vec<u8> {
     let mut body = Vec::new();
-    push_uleb(&mut body, 0); // 0 locals
+    push_uleb(&mut body, 0);
     body.push(0x41); // i32.const
     push_sleb(&mut body, val as i64);
+    body.push(0x0b); // end
+    body
+}
+
+/// Thin `(i32) -> i32` wrapper forwarding to `文四分内存(i64) -> i64`.
+fn build_wen4_alloc_wrapper(target_fn_idx: u32) -> Vec<u8> {
+    let mut body = Vec::new();
+    push_uleb(&mut body, 0); // 0 locals
+    body.push(0x20); // local.get 0
+    push_uleb(&mut body, 0);
+    body.push(0xad); // i64.extend_i32_u
+    body.push(0x10); // call target_fn_idx
+    push_uleb(&mut body, target_fn_idx);
+    body.push(0xa7); // i32.wrap_i64
+    body.push(0x0b); // end
+    body
+}
+
+/// Thin `(i32, i32) -> i64` wrapper forwarding to `文四编译(i64, i64) -> i64`.
+fn build_wen4_compile_wrapper(target_fn_idx: u32) -> Vec<u8> {
+    let mut body = Vec::new();
+    push_uleb(&mut body, 0); // 0 locals
+    body.push(0x20); // local.get 0
+    push_uleb(&mut body, 0);
+    body.push(0xad); // i64.extend_i32_u
+    body.push(0x20); // local.get 1
+    push_uleb(&mut body, 1);
+    body.push(0xad); // i64.extend_i32_u
+    body.push(0x10); // call target_fn_idx
+    push_uleb(&mut body, target_fn_idx);
     body.push(0x0b); // end
     body
 }
@@ -629,12 +799,17 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
         }
     }
 
-    // Build function index map: 0..N-1 are the compiled `立运曰` functions;
-    // N..N+5 are the 6 explicit metadata getters (`fn_count`, `erased_count`, `has_s2/s3/u/eff`).
     let mut fn_index: BTreeMap<String, (u32, usize)> = BTreeMap::new();
     for (i, f) in program.exec_fns.iter().enumerate() {
         fn_index.insert(f.name.clone(), (i as u32, f.params.len()));
     }
+
+    let abi_alloc_target = fn_index
+        .get("文四分内存")
+        .and_then(|&(idx, arity)| if arity == 1 { Some(idx) } else { None });
+    let abi_compile_target = fn_index
+        .get("文四编译")
+        .and_then(|&(idx, arity)| if arity == 2 { Some(idx) } else { None });
 
     let tables = EmitTables {
         fn_index,
@@ -697,6 +872,26 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
         func_type_indices.push(meta_sig_idx);
     }
 
+    let mut abi_wrappers: Vec<(&str, Vec<u8>, u32)> = Vec::new();
+    if let Some(tidx) = abi_alloc_target {
+        let sig_idx = intern_sig(FuncSig {
+            params: vec![TYPE_I32],
+            results: vec![TYPE_I32],
+        });
+        let fidx = func_type_indices.len() as u32;
+        func_type_indices.push(sig_idx);
+        abi_wrappers.push(("wen4_alloc", build_wen4_alloc_wrapper(tidx), fidx));
+    }
+    if let Some(tidx) = abi_compile_target {
+        let sig_idx = intern_sig(FuncSig {
+            params: vec![TYPE_I32, TYPE_I32],
+            results: vec![TYPE_I64],
+        });
+        let fidx = func_type_indices.len() as u32;
+        func_type_indices.push(sig_idx);
+        abi_wrappers.push(("wen4_compile", build_wen4_compile_wrapper(tidx), fidx));
+    }
+
     // Assemble sections (ZERO Section 2 Import!)
     let mut wasm = Vec::new();
     wasm.extend_from_slice(&[0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00]);
@@ -721,14 +916,14 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
     }
     push_section(&mut wasm, 3, &sec3);
 
-    // Section 5: Memory (16 pages = 1 MiB)
+    // Section 5: Memory (64 pages = 4 MiB, elastically growable)
     let mut sec5 = Vec::new();
     push_uleb(&mut sec5, 1);
     sec5.push(0x00); // min-only limits
     push_uleb(&mut sec5, MEM_INITIAL_PAGES);
     push_section(&mut wasm, 5, &sec5);
 
-    // Section 6: Global (heap bump pointer initialized to HEAP_BASE = 1024)
+    // Section 6: Global (heap bump pointer initialized to HEAP_BASE = 4096)
     let mut sec6 = Vec::new();
     push_uleb(&mut sec6, 1);
     sec6.push(TYPE_I32);
@@ -738,7 +933,7 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
     sec6.push(0x0b); // end
     push_section(&mut wasm, 6, &sec6);
 
-    // Section 7: Export (`memory`, `main`, every `立运曰` by UTF-8 name, + 6 explicit metadata getters)
+    // Section 7: Export
     let mut export_entries: Vec<(String, u8, u32)> = Vec::new();
     export_entries.push((String::from("memory"), 0x02, 0));
     if !program.exec_fns.is_empty() {
@@ -759,6 +954,9 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
     for (offset, (mname, _)) in meta_exports.iter().enumerate() {
         export_entries.push(((*mname).to_string(), 0x00, meta_base + offset as u32));
     }
+    for &(wname, _, wfidx) in &abi_wrappers {
+        export_entries.push((wname.to_string(), 0x00, wfidx));
+    }
 
     let mut sec7 = Vec::new();
     push_uleb(&mut sec7, export_entries.len() as u32);
@@ -778,6 +976,9 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
     }
     for &(_, mval) in &meta_exports {
         bodies.push(build_const_i32_body(mval));
+    }
+    for (_, wbody, _) in abi_wrappers {
+        bodies.push(wbody);
     }
 
     let mut sec10 = Vec::new();

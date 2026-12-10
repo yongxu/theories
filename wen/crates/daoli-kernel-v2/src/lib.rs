@@ -44,7 +44,7 @@ pub use env::{
     RankProof, RecFieldInfo, RecInfo, StageOpenCert,
 };
 pub use error::KernelErrorV2;
-pub use lean_export::export_v2_to_lean4;
+pub use lean_export::{export_v2_to_lean4, export_v2_with_analysis_imports};
 pub use level::{
     check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
 };
@@ -1289,6 +1289,357 @@ mod tests {
         let goal_bytes = encode_goal_v2(&goal, &mut budget).unwrap();
         let verified = verify_dcert_v2(&cert_bytes, &goal_bytes, &mut budget).unwrap();
         assert_eq!(verified.root_precond, header);
+        assert!(!verified.uses_host_analysis);
+    }
+
+    #[test]
+    fn test_host_analysis_bridge_honest_export_and_dcert_roundtrip() {
+        let mut budget = KernelBudget::default();
+        let bridge_prop = DeclInputV2::HostAnalysisBridge {
+            id: 100,
+            name: String::from("smoothDescentProp"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::prop(),
+            host_module: String::from("Dao.Analysis.Dynamics"),
+            host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+            axiom_profile: String::from("mathlib_classical_standard"),
+        };
+        let bridge_wit = DeclInputV2::HostAnalysisBridge {
+            id: 101,
+            name: String::from("smoothDescentWit"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::const_simple(100),
+            host_module: String::from("Dao.Analysis.Dynamics"),
+            host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+            axiom_profile: String::from("mathlib_classical_standard"),
+        };
+        let thm = DeclInputV2::Theorem {
+            id: 102,
+            name: String::from("derivedDescentClaim"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::const_simple(100),
+            proof: Term::const_simple(101),
+        };
+        let bundle = CertBundleV2 {
+            root_id: 102,
+            decls: vec![bridge_prop, bridge_wit, thm],
+        };
+        let goal = GoalFrameV2 {
+            root_id: 102,
+            expected_level_params: 0,
+            expected_taint: WallTaint::pure_s1(),
+            expected_precond: PrecondHeader::top(),
+            expected_ty: Term::const_simple(100),
+        };
+        let cert_bytes = encode_dcert_v2(&bundle, &mut budget).unwrap();
+        let goal_bytes = encode_goal_v2(&goal, &mut budget).unwrap();
+        let verified = verify_dcert_v2(&cert_bytes, &goal_bytes, &mut budget).unwrap();
+        assert!(verified.uses_host_analysis);
+        assert!(verified.root_taint.is_pure_s1());
+
+        // P-GUITU-HONEST: `import Init` zero-axiom exporter MUST fail closed.
+        let err = export_v2_to_lean4(&verified.env, 102, &mut budget).unwrap_err();
+        assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
+
+        // Anchored analysis exporter emits `import Dao.Analysis.Dynamics` with ZERO `axiom` / `sorry`.
+        let analysis_src =
+            export_v2_with_analysis_imports(&verified.env, 102, &mut budget).unwrap();
+        assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
+        assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
+        assert!(!analysis_src.contains("axiom "));
+        assert!(!analysis_src.contains("sorry"));
+    }
+
+    #[test]
+    fn test_yu_dual_ledger_antitone_strengthening_and_dcert_roundtrip() {
+        let mut budget = KernelBudget::default();
+        let parent = PrecondExpr::yu_dual_ledger(
+            "yuBridgeA",
+            vec![String::from("inv_p1")],
+            vec![String::from("disc_d1")],
+        );
+        let child_valid = PrecondExpr::yu_dual_ledger(
+            "yuBridgeA",
+            vec![String::from("inv_p1"), String::from("inv_p2")],
+            vec![String::from("disc_d1"), String::from("disc_d2")],
+        );
+        let child_missing_disc = PrecondExpr::yu_dual_ledger(
+            "yuBridgeA",
+            vec![String::from("inv_p1")],
+            vec![],
+        );
+        let child_diff_name = PrecondExpr::yu_dual_ledger(
+            "yuBridgeB",
+            vec![String::from("inv_p1")],
+            vec![String::from("disc_d1")],
+        );
+
+        assert!(child_valid.strengthens(&parent, &mut budget).unwrap());
+        assert!(!child_missing_disc.strengthens(&parent, &mut budget).unwrap());
+        assert!(!child_diff_name.strengthens(&parent, &mut budget).unwrap());
+
+        // Roundtrip AnalogyBridge (tag 7) + YuDualLedger (tag 10) inside DCERT v2 / DGOAL v2.
+        let nat = Term::const_simple(1);
+        let bridge_decl = DeclInputV2::AnalogyBridge {
+            id: 10,
+            name: String::from("yuBridgeA"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::with_expr(parent.clone()),
+            ty: Term::arrow(nat.clone(), nat.clone()),
+            source_domain: String::from("SrcDom"),
+            target_domain: String::from("TgtDom"),
+            preserved_qi: vec![String::from("inv_p1")],
+            discarded_lieyun: vec![String::from("disc_d1")],
+            discarded_consts: vec![],
+        };
+        let thm_decl = DeclInputV2::Theorem {
+            id: 11,
+            name: String::from("useYuBridgePreserved"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::refining(10, child_valid.clone()),
+            stratum: None,
+            ty: nat.clone(),
+            proof: Term::app(Term::const_simple(10), Term::const_simple(2)),
+        };
+        let bundle = CertBundleV2 {
+            root_id: 11,
+            decls: vec![nat_inductive_decl(1, 2, 3, 4), bridge_decl, thm_decl],
+        };
+        let goal = GoalFrameV2 {
+            root_id: 11,
+            expected_level_params: 0,
+            expected_taint: WallTaint::pure_s1(),
+            expected_precond: PrecondHeader::refining(10, child_valid),
+            expected_ty: nat,
+        };
+        let cert_bytes = encode_dcert_v2(&bundle, &mut budget).unwrap();
+        let goal_bytes = encode_goal_v2(&goal, &mut budget).unwrap();
+        let (decoded, _) = decode_dcert_v2(&cert_bytes, &mut budget).unwrap();
+        assert_eq!(decoded, bundle);
+
+        let verified = verify_dcert_v2(&cert_bytes, &goal_bytes, &mut budget).unwrap();
+        let lean_src = export_v2_to_lean4(&verified.env, 11, &mut budget).unwrap();
+        assert!(lean_src.contains("import Init"));
+        assert!(lean_src.contains("def yuBridgeA"));
+        assert!(lean_src.contains("theorem useYuBridgePreserved"));
+        assert!(!lean_src.contains("\naxiom "));
+        assert!(!lean_src.contains("sorry"));
+    }
+
+    #[test]
+    fn test_yu_beyond_bound_transitive_enforcement_and_tainted_export_gate() {
+        let mut budget = KernelBudget::default();
+        let mut env = Env::new();
+        env.add_decl(nat_inductive_decl(1, 2, 3, 4), &mut budget).unwrap();
+        env.add_decl(true_inductive_decl(5, 6, 7), &mut budget).unwrap();
+
+        let nat = Term::const_simple(1);
+        // Preserved invariant def (id=10) and discarded micro-fiber def (id=11)
+        env.add_decl(
+            DeclInputV2::Def {
+                id: 10,
+                name: String::from("macroMomentum"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                ty: Term::arrow(nat.clone(), nat.clone()),
+                val: Term::lam(RoleSlot::Value, nat.clone(), Term::Var(0)),
+                transparent: true,
+            },
+            &mut budget,
+        )
+        .unwrap();
+        env.add_decl(
+            DeclInputV2::Def {
+                id: 11,
+                name: String::from("alphaRenamedSecretMicro"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                ty: Term::arrow(nat.clone(), nat.clone()),
+                val: Term::lam(RoleSlot::Value, nat.clone(), Term::Var(0)),
+                transparent: true,
+            },
+            &mut budget,
+        )
+        .unwrap();
+        // Helper Def (id=12) indirectly wrapping discarded const 11 (indirection bypass attempt!)
+        env.add_decl(
+            DeclInputV2::Def {
+                id: 12,
+                name: String::from("innocentHelper"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                ty: Term::arrow(nat.clone(), nat.clone()),
+                val: Term::lam(
+                    RoleSlot::Value,
+                    nat.clone(),
+                    Term::app(Term::const_simple(11), Term::Var(0)),
+                ),
+                transparent: true,
+            },
+            &mut budget,
+        )
+        .unwrap();
+
+        // Register pure S1 AnalogyBridge (id=20) with discarded_consts = [11] and discarded_lieyun = ["discreteCollision"]
+        env.add_decl(
+            DeclInputV2::AnalogyBridge {
+                id: 20,
+                name: String::from("continuumBridge"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::with_expr(PrecondExpr::yu_dual_ledger(
+                    "continuumBridge",
+                    vec![String::from("macroMomentum")],
+                    vec![String::from("discreteCollision")],
+                )),
+                ty: Term::arrow(nat.clone(), nat.clone()),
+                source_domain: String::from("MicroGas"),
+                target_domain: String::from("ContinuumFluid"),
+                preserved_qi: vec![String::from("macroMomentum")],
+                discarded_lieyun: vec![String::from("discreteCollision")],
+                discarded_consts: vec![11],
+            },
+            &mut budget,
+        )
+        .unwrap();
+
+        // 1. Safe theorem touching ONLY preserved invariant (10) via bridge (20) PASSES!
+        env.add_decl(
+            DeclInputV2::Theorem {
+                id: 30,
+                name: String::from("safeMacroThm"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                ty: nat.clone(),
+                proof: Term::app(
+                    Term::const_simple(10),
+                    Term::app(Term::const_simple(20), Term::const_simple(2)),
+                ),
+            },
+            &mut budget,
+        )
+        .expect("preserved invariant deduction must pass");
+
+        // 2. Direct reference to discarded const (11) with bridge (20) -> E-YU-BEYOND-BOUND!
+        let err_direct = env
+            .add_decl(
+                DeclInputV2::Theorem {
+                    id: 31,
+                    name: String::from("directDiscardedThm"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: nat.clone(),
+                    proof: Term::app(
+                        Term::const_simple(11),
+                        Term::app(Term::const_simple(20), Term::const_simple(2)),
+                    ),
+                },
+                &mut budget,
+            )
+            .unwrap_err();
+        assert_eq!(err_direct.code(), "E-YU-BEYOND-BOUND");
+
+        // 3. Helper-Def indirection (12 -> 11) with bridge (20) -> E-YU-BEYOND-BOUND!
+        let err_indirect = env
+            .add_decl(
+                DeclInputV2::Theorem {
+                    id: 32,
+                    name: String::from("indirectHelperBypass"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: nat.clone(),
+                    proof: Term::app(
+                        Term::const_simple(12),
+                        Term::app(Term::const_simple(20), Term::const_simple(2)),
+                    ),
+                },
+                &mut budget,
+            )
+            .unwrap_err();
+        assert_eq!(err_indirect.code(), "E-YU-BEYOND-BOUND");
+
+        // 4. PrecondExpr leaf referencing discarded dimension -> E-YU-BEYOND-BOUND!
+        let err_precond = env
+            .add_decl(
+                DeclInputV2::Theorem {
+                    id: 33,
+                    name: String::from("precondDiscardedBypass"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::with_expr(PrecondExpr::and(vec![
+                        PrecondExpr::yu_dual_ledger(
+                            "continuumBridge",
+                            vec![String::from("macroMomentum")],
+                            vec![String::from("discreteCollision")],
+                        ),
+                        PrecondExpr::scale_leq("fluid.discreteCollision", "1"),
+                    ])),
+                    stratum: None,
+                    ty: Term::const_simple(5),
+                    proof: Term::const_simple(6),
+                },
+                &mut budget,
+            )
+            .unwrap_err();
+        assert_eq!(err_precond.code(), "E-YU-BEYOND-BOUND");
+
+        // 5. Empirical S2 AnalogyBridge registers cleanly with S2 taint, yet Lean 4 export is refused!
+        env.add_decl(
+            DeclInputV2::AnalogyBridge {
+                id: 40,
+                name: String::from("empiricalYuBridge"),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::s2(),
+                precond: PrecondHeader::top(),
+                ty: Term::arrow(nat.clone(), nat),
+                source_domain: String::from("SrcS2"),
+                target_domain: String::from("TgtS2"),
+                preserved_qi: vec![String::from("p")],
+                discarded_lieyun: vec![String::from("d")],
+                discarded_consts: vec![],
+            },
+            &mut budget,
+        )
+        .unwrap();
+        let exp_err = export_v2_to_lean4(&env, 40, &mut budget).unwrap_err();
+        assert_eq!(exp_err.code(), "E-EXPORT-TAINTED");
     }
 
     #[test]

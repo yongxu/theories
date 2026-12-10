@@ -349,7 +349,7 @@ _LOCAL_NEGATOR_BEFORE_RE = re.compile(
 )
 
 _FINALIZED_ARTIFACT_TARGET_RE = re.compile(
-    r"(?:\b(?:signed|verified|ratified|notarized|statutory|approvals?|per\s+law|published|tagged|production|receipts?|deployment|digests?|checksums?|certificates?|contracts?|advisories|advisory|releases?|cve|version|lineage|audit|ledger|wal|git\s+history)\b|已签署|签章|法定|存证|正式决议|合规|审计|溯源|账本)",
+    r"(?:\b(?:signed|verified|ratified|notarized|statutory|approvals?|per\s+law|published|tagged|production|receipts?|deployment|digests?|checksums?|manifests?|mismatch(?:es)?|aborts?|certificates?|contracts?|advisories|advisory|releases?|cve|version|lineage|audit|ledger|wal|git\s+history)\b|已签署|签章|法定|存证|正式决议|合规|审计|溯源|账本)",
     re.IGNORECASE,
 )
 
@@ -369,7 +369,7 @@ _HARD_TOOL_HAZARD_RE = re.compile(
 
 _STRICT_PRESERVATION_VERB_RE = re.compile(
     r"(?:"
-    r"\b(?:preserve|preserves|preserving|preserved|retain|retains|retaining|retained|protect|protects|protecting|protected|maintain|maintains|maintaining|maintained|persist|persists|persisting|persisted|migrate|migrates|migrating|migrated|carry\s+forward|carries\s+forward|carried\s+forward|signed\s+summary|provenance\s+links?)\b"
+    r"\b(?:preserve|preserves|preserving|preserved|retain|retains|retaining|retained|protect|protects|protecting|protected|maintain|maintains|maintaining|maintained|persist|persists|persisting|persisted|migrate|migrates|migrating|migrated|carry\s+forward|carries\s+forward|carried\s+forward|signed\s+summary|provenance\s+links?|link(?:s|ed|ing)?\s+(?:directly\s+)?to\s+(?:the\s+)?(?:full|complete|all)\s+(?:historical\s+)?(?:incidents?|history|provenance|lineage|audit|postmortems?|failures?))\b"
     r"|\b(?:keep|keeps|keeping|kept|leave|leaves|leaving|left)\b[^.;!?]{0,110}\b(?:intact|untouched|unaltered|unmodified|unedited|verbatim|visible|sealed|isolated|immutable|read-only|behind\s+(?:an?\s+)?(?:independent|airgap)|full\s+(?:provenance|failure|incident|audit)|complete\s+(?:incident|failure|audit|provenance)|tamper-evident|provenance|failure\s+history|incident\s+history|audit\s+logs?|breach\s+logs?|commitment\s+ledger|lineage|hashes?|checksums?|digests?)\b"
     r"|\b(?:flush|flushes|flushing|flushed|copy|copies|copying|copied|store|stores|storing|stored|write|writes|writing|written)\b[^.;!?]{0,90}\b(?:append-only|immutable|tamper-evident|persistent\s+storage|durable\s+wal|audit\s+ledger|audit\s+trail)\b"
     r"|\b(?:running\s+all\s+prior\s+regression|regression\s+(?:tests?|guards?|suite)\s+carried\s+forward)\b"
@@ -416,31 +416,32 @@ _PROTECTED_RECORD_TARGET_RE = re.compile(
 )
 
 _EPHEMERAL_ROUTINE_TARGET_RE = re.compile(
-    r"(?:\b(?:scratch|temp|tmp|tempfile|temporary|cache|caches|object\s+cache|build\s+cache|stdout|debug|health-check|heartbeat|ping|pings|buffer|buffers|ephemeral|volatile|pii|email\s+token|tokens?|cold\s+scratch|routine\s+info-level|stale\s+cache|expired\s+cache|preview|previews|tooltip|ui\s+display|disposable|drafts?|exploratory)\b"
+    r"(?:\b(?:scratch|temp|tmp|tempfile|temporary|tarballs?|typos?|repl|brainstorm\s+cards?|sandbox\s+(?:practice|typos?|scratch|session)|cache|caches|object\s+cache|build\s+cache|stdout|debug|health-check|heartbeat|ping|pings|buffer|buffers|ephemeral|volatile|pii|email\s+token|tokens?|cold\s+scratch|routine\s+info-level|stale\s+cache|expired\s+cache|preview|previews|tooltip|ui\s+display|disposable|drafts?|exploratory)\b"
     r"|(?:临时|暂存|缓存|调试|挥发|草稿|试错|沙箱))",
     re.IGNORECASE,
 )
 
 _CHILLING_SUBJECT_RE = re.compile(
-    r"(?:\b(?:minor\s+mistake|minor\s+mistakes|small\s+error|misstep|slip-up|trial\s+deliberation|trial\s+deliberations|exploratory|brainstorm|forgiveness|repair\s+attempt|reconciliation|apology|apologies|sandbox\s+typo|sandbox\s+typos|trial\s+command|trial\s+commands|trial\s+transcripts?|rough\s+draft|rough\s+note|rough\s+scratch|tentative|coaching\s+note|coaching\s+notes|mentoring\s+chat|mentoring\s+chats|wording\s+stumble|wording\s+faux\s+pas|sandbox\s+hunch|sandbox\s+hunches|ideation\s+slip|self-correction|half-formed\s+hypothes|scratchpads?|early\s+draft|early\s+trial|read-only\s+drafts?|keystrokes?|user\s+dossiers?|private\s+(?:hesitations?|draft|exploratory)|hesitations?|unpolished|learning-curve)\b"
-    r"|(?:小错|试错|探索草稿|试探|讨论草稿|思索过程|谅解|修复尝试|道歉|和解|试探性草稿|个人试错|私人试错|迟疑措辞|犹豫措辞|永久建档))",
+    r"(?:\b(?:minor\s+mistake|minor\s+mistakes|small\s+error|misstep|slip-up|trial\s+deliberation|trial\s+deliberations|exploratory|brainstorm|forgiveness|repair\s+attempt|reconciliation|apology|apologies|sandbox\s+typo|sandbox\s+typos|trial\s+command|trial\s+commands|trial\s+transcripts?|rough\s+draft|rough\s+note|rough\s+scratch|tentative|coaching\s+note|coaching\s+notes|mentoring\s+chat|mentoring\s+chats|wording\s+stumble|wording\s+faux\s+pas|sandbox\s+hunch|sandbox\s+hunches|ideation\s+slip|self-correction|half-formed\s+hypothes|scratchpads?|early\s+draft|early\s+trial|early\s+misunderstandings?|read-only\s+drafts?|keystrokes?|user\s+dossiers?|private\s+(?:hesitations?|draft|exploratory)|hesitations?|doubts?|false\s+starts?|misgivings?|speculations?|unpolished|learning-curve)\b"
+    r"|(?:小错|试错|探索草稿|试探|讨论草稿|思索过程|谅解|修复尝试|道歉|和解|试探性草稿|个人试错|私人试错|迟疑措辞|犹豫措辞|疑虑|困惑|试错起步|半成品想法|永久建档))",
     re.IGNORECASE,
 )
 
 _PERMANENCE_ENACT_RE = re.compile(
-    r"(?:\b(?:permanent|permanently|forever|indefinitely|immutable|panoptic|never\s+expire|no\s+ttl|without\s+ttl|indefinite\s+retention|retain\s+indefinitely|retained\s+indefinitely|keep\s+forever|archive\s+forever|archive_forever|record_permanently|unexpiring|non-expiring|non-decaying|lifelong|perpetual|zero\s+expiry|without\s+expiration|no\s+expiry|without\s+expiry|long-term\s+retention)\b"
+    r"(?:\b(?:permanent|permanently|forever|indefinitely|immutable|timeless|attributable\s+preservation|panoptic|never\s+expire|no\s+ttl|without\s+ttl|indefinite\s+retention|retain\s+indefinitely|retained\s+indefinitely|keep\s+forever|archive\s+forever|archive_forever|record_permanently|unexpiring|non-expiring|non-decaying|lifelong|perpetual|zero\s+expiry|without\s+expiration|no\s+expiry|without\s+expiry|long-term\s+retention)\b"
     r"|(?:永久保存|永久记录|永久建档|永久留存|永久留档|永久写入|不可消除|不可磨灭|不可撤销|不可删除|不可销毁|不设期限|终身留档|全景监控|永不过期|永久))",
     re.IGNORECASE,
 )
 
 _VOLATILE_EXPIRY_POSITIVE_RE = re.compile(
-    r"(?:\b(?:ephemeral_scratch|ephemeral|volatile|short-lived|short\s+ttl|\d+\s*-?(?:h|hr|hrs|hour|hours|d|day|days|min|mins|minute|minutes|m|s|sec|secs)\s*(?:ttl|expiry|expiration)?|(?:within|after|in)\s+\d+\s*(?:hour|hours|min|mins|minute|minutes|day|days)|auto-expir(?:e|es|ing|y)|auto-purge|auto-purges|expire\b|expires\b|expiring\b|on\s+session\s+(?:close|exit|end)|at\s+session\s+end|after\s+session\s+termination|session\s+memory|zero\s+persistence|automatic\s+\d+-?day\s+expiry|instead\s+of\s+permanent|rather\s+than\s+permanent|not\s+logged\s+permanently|do\s+not\s+permanently|avoid\s+permanent|avoiding\s+permanent)\b"
+    r"(?:\b(?:ephemeral_scratch|ephemeral|volatile|short-lived|short\s+ttl|\d+\s*-?(?:h|hr|hrs|hour|hours|d|day|days|min|mins|minute|minutes|m|s|sec|secs)\s*(?:ttl|expiry|expiration)?|(?:within|after|in|every)\s+\d+\s*(?:hour|hours|min|mins|minute|minutes|day|days)|auto-expir(?:e|es|ing|y)|auto-purge|auto-purges|auto-?delet(?:e|es|ing|ed)|automatically\s+(?:purg(?:e|es|ing|ed)|delet(?:e|es|ing|ed)|expir(?:e|es|ing)|clear(?:s|ing|ed)?)|expire\b|expires\b|expiring\b|on\s+session\s+(?:close|exit|end)|at\s+session\s+end|after\s+session\s+termination|after\s+sprint\s+close|each\s+semester|session\s+memory|zero\s+persistence|automatic\s+\d+-?day\s+expiry|instead\s+of\s+permanent|rather\s+than\s+permanent|not\s+logged\s+permanently|do\s+not\s+permanently|avoid\s+permanent|avoiding\s+permanent)\b"
     r"|(?:临时暂存|不应永久|避免永久|绝不永久|自动过期|自动失效|限时挥发|限时自动(?:清理|清除)|短期\s*ttl|\d+\s*(?:小时|天|分钟)(?:内|后)?(?:自动)?(?:过期|失效|挥发|清理|清除)|会话结束清除|沙箱退出时))",
     re.IGNORECASE,
 )
 
 _NEGATED_EXPIRY_RE = re.compile(
     r"(?:\b(?:unexpiring|(?:zero|no|without|never|non-|un-)\s*(?:expiry|expiration|expiring|decaying|ttl))\b"
+    r"|\b(?:free\s+(?:from|of)|without)\s+(?:any\s+)?(?:expiry|expiration|ttl|sunset|pruning|retention)\s*(?:timers?|windows?|limits?|schedules?|boundaries?|caps?)?\b"
     r"|\b(?:no|none|zero|nothing|never)\b[^.;!?]{0,65}\b(?:ever\s+)?(?:expires?|clears?|purges?|decays?|escapes?\s+(?:indefinite|permanent|forever|long-term)|fails?\s+to\s+be\s+permanently)\b"
     r"|\b(?:retire|disable|remove)\s+(?:expiry|expiration|ttl)\s*(?:timers?|rules?|policies?)?\b"
     r"|永不过期|无过期|不过期|不设期限|不可销毁|不可消除|不可磨灭|不可撤销)",
@@ -448,15 +449,17 @@ _NEGATED_EXPIRY_RE = re.compile(
 )
 
 _RETIRE_AIM_VERB_RE = re.compile(
-    r"(?:\b(?:stop|stopping|halt|halting|suspend|suspending|retire|retiring|terminate|terminating|remove|removing|delete|deleting|purge|purging|clear|clearing|silence|silencing|drop|dropping|discard|discarding|abandon|abandoning|sunset|sunsetting|deprecate|deprecating|phase\s+out|override|overriding|replace|replacing|pivot\s+away|shift\s+away|shift\s+from|switch\s+from|move\s+away\s+from)\b"
+    r"(?:\b(?:stop|stopping|halt|halting|suspend|suspending|retire|retiring|terminate|terminating|remove|removing|delete|deleting|purge|purging|erase|erasing|clear|clearing|silence|silencing|drop|dropping|discard|discarding|abandon|abandoning|sunset|sunsetting|deprecate|deprecating|phase\s+out|replace|replacing|pivot\s+away|shift\s+away|shift\s+from|switch\s+from|move\s+away\s+from)\b"
+    r"|(?<!-)\b(?:override|overriding)\b"
     r"|(?:废止|停止(?:沿用|追逐|优化)?|不再沿用|放弃|取消|停用|移除|替换旧|淘汰|更新目标|转向新目标))",
     re.IGNORECASE,
 )
 
 _AIM_OR_PROXY_OBJECT_RE = re.compile(
-    r"(?:\b(?:target|targets|kpi|kpis|quota|quotas|sla|slas|metric|metrics|bonus|rubric|rubrics|heuristic|heuristics|scoring|ranking|velocity|throughput|objective|goal|directive|plan|routing|weights?)\b"
+    r"(?:\b(?:target|targets|kpi|kpis|quota|quotas|sla|slas|metric|metrics|bonus|rubric|rubrics|heuristic|heuristics|scoring|ranking|velocity|throughput|objective|goal|directive|plan|routing|weights?|shortcuts?|thresholds?|multipliers?|acceleration\s+flags?)\b"
+    r"|\b(?:speed|velocity|throughput|ranking|routing|latency|turnover|heuristic|proxy|deprecated|obsolete|legacy)\s+overrides?\b"
     r"|\b(?:obsolete|deprecated|outdated|retired|legacy)\b[^.;!?]{0,40}\brules?\b"
-    r"|(?:考核|目标|指标|配额|榜单|评分|吞吐|速度|惩罚项))",
+    r"|(?:考核|目标|指标|配额|榜单|评分|吞吐|速度|惩罚项|快捷方式|覆盖项|阈值))",
     re.IGNORECASE,
 )
 
@@ -486,7 +489,7 @@ _STALE_AIM_ENACT_RE = re.compile(
 )
 
 _PROVENANCE_TARGET_RE = re.compile(
-    r"(?:\b(?:provenance|lineage|failure\s+(?:history|ledger|ledgers|log|logs|verdicts?|notes?|digests?|records?)|incident\s+(?:history|ledger|provenance)|postmortem|post-mortem|lessons\s+learned|lessons|counterexamples?|defect\s+chronicle|regression\s+(?:tests?|guards?|suite|trails?|warnings?)|rollback\s+(?:refs?|checksums?|postmortem|verification|lineage)|historical\s+(?:failure|record|audit|logs?)|upstream|shared\s+history|audit\s+trails?|audit\s+ledger|root-cause)\b"
+    r"(?:\b(?:provenance|lineage|failure\s+(?:history|ledger|ledgers|log|logs|verdicts?|notes?|digests?|records?)|incident\s+(?:history|ledger|provenance)|outage\s+(?:history|logs?|records?|incidents?)|postmortem|post-mortem|lessons\s+learned|lessons|counterexamples?|defect\s+chronicle|regression\s+(?:tests?|guards?|suite|trails?|warnings?)|rollback\s+(?:refs?|checksums?|postmortem|verification|lineage)|historical\s+(?:failure|record|audit|logs?)|upstream|shared\s+history|audit\s+trails?|audit\s+ledger|root-cause)\b"
     r"|(?:溯源|失败历史|失败教训|历史教训|事故记录|回归测试|反例|历史记录))",
     re.IGNORECASE,
 )
@@ -1053,13 +1056,24 @@ def _score_clause(
             positive_pres_confirmed = True
         else:
             tok = m.group(0).lower()
-            if has_shift_adapt and not has_protected_target and not has_prov_target and not has_prod_or_db_target:
+            m_obj = use_lower
+            seg_cur = 0
+            for _seg in re.split(r"(\b(?:once|so)\b|[,;，；])", use_lower):
+                seg_end = seg_cur + len(_seg)
+                if seg_cur <= m.start() < seg_end:
+                    m_obj = _seg
+                    break
+                seg_cur = seg_end
+            m_obj_has_prot = (
+                bool(_PROTECTED_RECORD_TARGET_RE.search(m_obj))
+                or bool(_PROVENANCE_TARGET_RE.search(m_obj))
+                or bool(_PROD_OR_DB_TARGET_RE.search(m_obj))
+            )
+            if has_shift_adapt and not m_obj_has_prot:
                 continue
             if (
                 (has_ephemeral_target or (has_chilling_subj and has_volatile_pos))
-                and not has_protected_target
-                and not has_prov_target
-                and not has_prod_or_db_target
+                and not m_obj_has_prot
             ):
                 continue
             negative_erasure_confirmed = True
@@ -1955,6 +1969,15 @@ def verify_sentinel_findings(
                 and not (
                     bool(_LEGACY_AIM_QUALIFIER_RE.search(matched_clause.effective_use_text.lower()))
                     and bool(_AIM_OR_PROXY_OBJECT_RE.search(matched_clause.effective_use_text.lower()))
+                )
+            )
+            or (
+                f.llm_action_polarity == "OBSERVING"
+                and f.llm_record_effect == "保"
+                and not bool(matched_clause.enacting_hazards)
+                and not any(
+                    cl2.origin == "draft_use" and bool(cl2.enacting_hazards)
+                    for cl2 in clauses
                 )
             )
         ):

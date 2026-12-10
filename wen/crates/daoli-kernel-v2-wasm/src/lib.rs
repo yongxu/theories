@@ -19,8 +19,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_kernel_v2::{
-    decode_dcert_v2, export_v2_to_lean4, verify_dcert_v2, Env, KernelBudget, KernelErrorV2,
-    WallTaint, DCERT_V2_VERSION,
+    decode_dcert_v2, export_v2_to_lean4, export_v2_with_analysis_imports, verify_dcert_v2, Env,
+    KernelBudget, KernelErrorV2, WallTaint, DCERT_V2_VERSION,
 };
 
 fn escape_json_str(out: &mut String, s: &str) {
@@ -70,6 +70,12 @@ fn push_taint_json(out: &mut String, t: WallTaint) {
 fn err_json(err: &KernelErrorV2) -> Vec<u8> {
     let mut out = String::from("{\"ok\":false,\"wire_magic\":\"DCERT\\\\x02\",\"error_code\":");
     escape_json_str(&mut out, err.code());
+    if let KernelErrorV2::YuBeyondBound { yu_name, dim } = err {
+        out.push_str(",\"yu_name\":");
+        escape_json_str(&mut out, yu_name);
+        out.push_str(",\"dim\":");
+        escape_json_str(&mut out, dim);
+    }
     out.push('}');
     out.into_bytes()
 }
@@ -101,6 +107,12 @@ pub fn verify_dcert_json(cert_bytes: &[u8], goal_bytes: &[u8]) -> Vec<u8> {
         escape_json_str(&mut out, root_name);
         out.push_str(",\"pure_s1\":");
         out.push_str(if verified.root_taint.is_pure_s1() {
+            "true"
+        } else {
+            "false"
+        });
+        out.push_str(",\"uses_host_analysis\":");
+        out.push_str(if verified.uses_host_analysis {
             "true"
         } else {
             "false"
@@ -150,6 +162,12 @@ pub fn verify_dcert_json(cert_bytes: &[u8], goal_bytes: &[u8]) -> Vec<u8> {
     } else {
         "false"
     });
+    out.push_str(",\"uses_host_analysis\":");
+    out.push_str(if root.uses_host_analysis {
+        "true"
+    } else {
+        "false"
+    });
     out.push_str(",\"wall_taint\":");
     push_taint_json(&mut out, root.taint);
     out.push_str(",\"decl_count\":");
@@ -186,6 +204,42 @@ pub fn export_lean4_json(cert_bytes: &[u8]) -> Vec<u8> {
     out.push_str("{\"ok\":true,\"wire_magic\":\"DCERT\\\\x02\",\"root_id\":");
     out.push_str(&format!("{}", bundle.root_id));
     out.push_str(",\"pure_s1\":true,\"sha256\":");
+    escape_json_str(&mut out, &sha_hex);
+    out.push_str(",\"lean4_source\":");
+    escape_json_str(&mut out, &lean_src);
+    out.push('}');
+    out.into_bytes()
+}
+
+/// Verify a `"DCERT\x02"` certificate and export its pure `理 [S1]` cone with anchored
+/// `Dao.Analysis.*` imports when `HostAnalysisBridge` (`归图`) nodes are present.
+pub fn export_lean4_analysis_json(cert_bytes: &[u8]) -> Vec<u8> {
+    let mut budget = KernelBudget::default();
+    let (bundle, sha256) = match decode_dcert_v2(cert_bytes, &mut budget) {
+        Ok(x) => x,
+        Err(e) => return err_json(&e),
+    };
+    let mut env = Env::new();
+    for decl in bundle.decls {
+        if let Err(e) = env.add_decl(decl, &mut budget) {
+            return err_json(&e);
+        }
+    }
+    let uses_host_analysis = env
+        .get(bundle.root_id)
+        .map(|d| d.uses_host_analysis)
+        .unwrap_or(false);
+    let lean_src = match export_v2_with_analysis_imports(&env, bundle.root_id, &mut budget) {
+        Ok(src) => src,
+        Err(e) => return err_json(&e),
+    };
+    let sha_hex = hex_sha256(&sha256);
+    let mut out = String::new();
+    out.push_str("{\"ok\":true,\"wire_magic\":\"DCERT\\\\x02\",\"root_id\":");
+    out.push_str(&format!("{}", bundle.root_id));
+    out.push_str(",\"pure_s1\":true,\"uses_host_analysis\":");
+    out.push_str(if uses_host_analysis { "true" } else { "false" });
+    out.push_str(",\"sha256\":");
     escape_json_str(&mut out, &sha_hex);
     out.push_str(",\"lean4_source\":");
     escape_json_str(&mut out, &lean_src);
@@ -366,6 +420,13 @@ mod wasm_runtime {
         };
         pack_output(super::export_lean4_json(cert))
     }
+
+    pub unsafe fn export_lean4_analysis(dcert_ptr: u32, dcert_len: u32) -> u64 {
+        let Some(cert) = slice_from_wasm(dcert_ptr, dcert_len) else {
+            return 0;
+        };
+        pack_output(super::export_lean4_analysis_json(cert))
+    }
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -397,13 +458,19 @@ pub extern "C" fn daoli_v2_export_lean4(dcert_ptr: u32, dcert_len: u32) -> u64 {
     unsafe { wasm_runtime::export_lean4(dcert_ptr, dcert_len) }
 }
 
+#[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub extern "C" fn daoli_v2_export_lean4_analysis(dcert_ptr: u32, dcert_len: u32) -> u64 {
+    unsafe { wasm_runtime::export_lean4_analysis(dcert_ptr, dcert_len) }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use alloc::vec;
     use daoli_kernel_v2::{
-        encode_dcert_v2, encode_goal_v2, CertBundleV2, DeclInputV2, GoalFrameV2, PrecondExpr,
-        PrecondHeader, RoleSlot, Term,
+        encode_dcert_v2, encode_goal_v2, CertBundleV2, CtorInputV2, DeclInputV2, GoalFrameV2,
+        InductiveInputV2, PrecondExpr, PrecondHeader, RoleSlot, Term,
     };
 
     fn make_pure_s1_bundle_and_goal() -> (Vec<u8>, Vec<u8>) {
@@ -546,6 +613,151 @@ mod tests {
         assert!(l_s2.contains("E-EXPORT-TAINTED"), "{l_s2}");
     }
 
+    fn make_yu_ok_and_bad_vectors() -> (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>) {
+        let mut budget = KernelBudget::default();
+        let nat_ty = Term::const_simple(1);
+        let nat_decl = DeclInputV2::Inductive(InductiveInputV2 {
+            id: 1,
+            name: String::from("Nat"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            num_params: 0,
+            ty: Term::type0(),
+            ctors: vec![
+                CtorInputV2 {
+                    id: 2,
+                    name: String::from("Nat.zero"),
+                    ty: nat_ty.clone(),
+                },
+                CtorInputV2 {
+                    id: 3,
+                    name: String::from("Nat.succ"),
+                    ty: Term::arrow(nat_ty.clone(), nat_ty.clone()),
+                },
+            ],
+            rec_id: 4,
+            rec_name: String::from("Nat.rec"),
+        });
+        let kept_def = DeclInputV2::Def {
+            id: 10,
+            name: String::from("preservedScale"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::arrow(nat_ty.clone(), nat_ty.clone()),
+            val: Term::lam(RoleSlot::Value, nat_ty.clone(), Term::Var(0)),
+            transparent: true,
+        };
+        let disc_def = DeclInputV2::Def {
+            id: 11,
+            name: String::from("discardedMicro"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::arrow(nat_ty.clone(), nat_ty.clone()),
+            val: Term::lam(RoleSlot::Value, nat_ty.clone(), Term::Var(0)),
+            transparent: true,
+        };
+        let bridge = DeclInputV2::AnalogyBridge {
+            id: 20,
+            name: String::from("yuWasmBridge"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::with_expr(PrecondExpr::yu_dual_ledger(
+                "yuWasmBridge",
+                vec![String::from("preservedScale")],
+                vec![String::from("discardedMicro")],
+            )),
+            ty: Term::arrow(nat_ty.clone(), nat_ty.clone()),
+            source_domain: String::from("Src"),
+            target_domain: String::from("Tgt"),
+            preserved_qi: vec![String::from("preservedScale")],
+            discarded_lieyun: vec![String::from("discardedMicro")],
+            discarded_consts: vec![11],
+        };
+        let ok_thm = DeclInputV2::Theorem {
+            id: 30,
+            name: String::from("okYuThm"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: nat_ty.clone(),
+            proof: Term::app(
+                Term::const_simple(10),
+                Term::app(Term::const_simple(20), Term::const_simple(2)),
+            ),
+        };
+        let bad_thm = DeclInputV2::Theorem {
+            id: 31,
+            name: String::from("badYuThm"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: nat_ty.clone(),
+            proof: Term::app(
+                Term::const_simple(11),
+                Term::app(Term::const_simple(20), Term::const_simple(2)),
+            ),
+        };
+        let ok_cert = encode_dcert_v2(
+            &CertBundleV2 {
+                root_id: 30,
+                decls: vec![
+                    nat_decl.clone(),
+                    kept_def.clone(),
+                    disc_def.clone(),
+                    bridge.clone(),
+                    ok_thm,
+                ],
+            },
+            &mut budget,
+        )
+        .unwrap();
+        let ok_goal = encode_goal_v2(
+            &GoalFrameV2 {
+                root_id: 30,
+                expected_level_params: 0,
+                expected_taint: WallTaint::pure_s1(),
+                expected_precond: PrecondHeader::top(),
+                expected_ty: nat_ty.clone(),
+            },
+            &mut budget,
+        )
+        .unwrap();
+        let bad_cert = encode_dcert_v2(
+            &CertBundleV2 {
+                root_id: 31,
+                decls: vec![nat_decl, kept_def, disc_def, bridge, bad_thm],
+            },
+            &mut budget,
+        )
+        .unwrap();
+        let bad_goal = encode_goal_v2(
+            &GoalFrameV2 {
+                root_id: 31,
+                expected_level_params: 0,
+                expected_taint: WallTaint::pure_s1(),
+                expected_precond: PrecondHeader::top(),
+                expected_ty: nat_ty,
+            },
+            &mut budget,
+        )
+        .unwrap();
+        (ok_cert, ok_goal, bad_cert, bad_goal)
+    }
+
     #[test]
     fn emit_hex_vectors_for_node_wasm_e2e() {
         fn to_hex(bytes: &[u8]) -> String {
@@ -559,6 +771,7 @@ mod tests {
         }
         let (s1_cert, s1_goal) = make_pure_s1_bundle_and_goal();
         let (s2_cert, s2_goal) = make_tainted_s2_bundle_and_goal();
+        let (yu_ok_cert, yu_ok_goal, yu_bad_cert, yu_bad_goal) = make_yu_ok_and_bad_vectors();
         let mut budget = KernelBudget::default();
         let bad_precond_goal = encode_goal_v2(
             &GoalFrameV2 {
@@ -580,10 +793,80 @@ mod tests {
         assert!(s1_goal.starts_with(b"DGOAL\x02"));
         assert!(s2_cert.starts_with(b"DCERT\x02"));
         assert!(s2_goal.starts_with(b"DGOAL\x02"));
+        assert!(yu_ok_cert.starts_with(b"DCERT\x02"));
+        assert!(yu_bad_cert.starts_with(b"DCERT\x02"));
         std::println!("V2_HEX_S1_CERT={}", to_hex(&s1_cert));
         std::println!("V2_HEX_S1_GOAL={}", to_hex(&s1_goal));
         std::println!("V2_HEX_BAD_GOAL={}", to_hex(&bad_precond_goal));
         std::println!("V2_HEX_S2_CERT={}", to_hex(&s2_cert));
         std::println!("V2_HEX_S2_GOAL={}", to_hex(&s2_goal));
+        std::println!("V2_HEX_YU_OK_CERT={}", to_hex(&yu_ok_cert));
+        std::println!("V2_HEX_YU_OK_GOAL={}", to_hex(&yu_ok_goal));
+        std::println!("V2_HEX_YU_BAD_CERT={}", to_hex(&yu_bad_cert));
+        std::println!("V2_HEX_YU_BAD_GOAL={}", to_hex(&yu_bad_goal));
+    }
+
+    #[test]
+    fn verify_analogy_bridge_and_yu_beyond_bound_json() {
+        let (ok_cert, ok_goal, bad_cert, bad_goal) = make_yu_ok_and_bad_vectors();
+
+        let v_ok = String::from_utf8(verify_dcert_json(&ok_cert, &ok_goal)).unwrap();
+        assert!(v_ok.contains("\"ok\":true"), "{v_ok}");
+        let l_ok = String::from_utf8(export_lean4_json(&ok_cert)).unwrap();
+        assert!(l_ok.contains("\"ok\":true"), "{l_ok}");
+        assert!(l_ok.contains("import Init"), "{l_ok}");
+
+        let v_bad = String::from_utf8(verify_dcert_json(&bad_cert, &bad_goal)).unwrap();
+        assert!(v_bad.contains("\"ok\":false"), "{v_bad}");
+        assert!(v_bad.contains("E-YU-BEYOND-BOUND"), "{v_bad}");
+        assert!(v_bad.contains("yuWasmBridge"), "{v_bad}");
+    }
+
+    #[test]
+    fn host_analysis_bridge_wasm_json_honesty() {
+        let mut budget = KernelBudget::default();
+        let bundle = CertBundleV2 {
+            root_id: 2,
+            decls: vec![
+                DeclInputV2::HostAnalysisBridge {
+                    id: 1,
+                    name: String::from("smoothBridgeProp"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: Term::prop(),
+                    host_module: String::from("Dao.Analysis.Dynamics"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    axiom_profile: String::from("mathlib_classical_standard"),
+                },
+                DeclInputV2::HostAnalysisBridge {
+                    id: 2,
+                    name: String::from("smoothBridgeWit"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: Term::const_simple(1),
+                    host_module: String::from("Dao.Analysis.Dynamics"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    axiom_profile: String::from("mathlib_classical_standard"),
+                },
+            ],
+        };
+        let cert = encode_dcert_v2(&bundle, &mut budget).unwrap();
+        let v = String::from_utf8(verify_dcert_json(&cert, &[])).unwrap();
+        assert!(v.contains("\"ok\":true"), "{v}");
+        assert!(v.contains("\"uses_host_analysis\":true"), "{v}");
+
+        let strict_export = String::from_utf8(export_lean4_json(&cert)).unwrap();
+        assert!(strict_export.contains("\"ok\":false"), "{strict_export}");
+        assert!(strict_export.contains("E-EXPORT-HOST-AXIOMS"), "{strict_export}");
+
+        let analysis_export = String::from_utf8(export_lean4_analysis_json(&cert)).unwrap();
+        assert!(analysis_export.contains("\"ok\":true"), "{analysis_export}");
+        assert!(analysis_export.contains("Dao.Analysis.Dynamics.smoothStepDescent"), "{analysis_export}");
     }
 }

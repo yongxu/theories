@@ -1,0 +1,12 @@
+{
+  "id": "seed-engine-adversarial-v2",
+  "name": "SEED-ADV2: Fresh blind validation of patched daoli_seed_wasm & wen_witness_replay (N=40)",
+  "thesis": "becoming",
+  "folder": "empirical/synthetic/seed-engine-adversarial-v2/RESULTS.md",
+  "frozen": "2026-12-10",
+  "run": "2026-12-10",
+  "outcome": "mixed",
+  "quote": "**`4 / 6 PASS`** (`2 / 6 DEFEATED`, `0` `'定'` leaks, `$0.00 USD` CPU): `N=40` fresh disjoint post-fix cases on patched `daoli_seed_wasm.wasm` + `wen_witness_replay.py` (`f1=5/5` cycles + `2/3` acyclic with `10/10` replays, `f2=3/3` compat + `3/3` tear + `2/2` vacuous, `f3=4/4` `U` + `2/2` `S1` + `2/2` `S2`, `f4=7/8`, `f5=8/8` rejected).",
+  "quote_path": "empirical/synthetic/seed-engine-adversarial-v2/RESULTS.md",
+  "gloss": "40-case blind post-fix validation of patched daoli_seed_wasm.wasm & wen_witness_replay.py (4/6 PASS, 0 '定' leaks). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & PARAM_INDEP_UNDECIDABLE."
+}

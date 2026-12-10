@@ -84,6 +84,10 @@ pub enum TopDecl {
         body: Option<String>,
         is_window: bool,
     },
+    /// `立喻曰<name>，自<src>至<tgt>，契<preserved>，裂<discarded>（，量容<slack>）？（，谓<body>）？。`
+    YuAnalogy {
+        raw: String,
+    },
     /// `立定曰<name>...` (value, constant, predicate, or open refinement operator)
     Def {
         name: String,

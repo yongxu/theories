@@ -361,6 +361,36 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp
 
+/-- info: 'Dao.Core.CoproductAndCovering.focusResolveUniqueIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.focusResolveUniqueIff
+
+/-- info: 'Dao.Core.CoproductAndCovering.focusResolveAmbiguousEmitsQue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.focusResolveAmbiguousEmitsQue
+
+/-- info: 'Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff
+
+/-- info: 'Dao.Core.CoproductAndCovering.zheCompressFiberUniversal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.zheCompressFiberUniversal
+
+/-- info: 'Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation
+
+/-- info: 'Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuCompPreservedSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuCompPreservedSound
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuCompDiscardedMonotone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuCompDiscardedMonotone
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuBeyondBoundBlocked' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuBeyondBoundBlocked
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuLabelSwapEquiv' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuLabelSwapEquiv
+
 /-- info: 'Dao.Core.CoproductAndCovering.coverStagePreservedCertifiesGlue' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coverStagePreservedCertifiesGlue
 
@@ -511,6 +541,35 @@ info: 'Dao.Analysis.RationalStochasticSlice.ratSupermartingaleCheckSound' depend
 
 /-- info: 'Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound
+
+-- `Dao.Core.DifferentialRing` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.DifferentialRing.symDerivEqDualEval' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DifferentialRing.symDerivEqDualEval
+
+/-- info: 'Dao.Core.DifferentialRing.symDerivChainRule' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DifferentialRing.symDerivChainRule
+
+/-- info: 'Dao.Core.DifferentialRing.dualChainRule' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DifferentialRing.dualChainRule
+
+/-- info: 'Dao.Core.DifferentialRing.diffDomainGuardBlocksZeroLn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.DifferentialRing.diffDomainGuardBlocksZeroLn
+
+-- `Dao.Analysis.RationalIntervalSlice`
+/-- info: 'Dao.Analysis.RationalIntervalSlice.outwardRoundDyadicSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalIntervalSlice.outwardRoundDyadicSound
+
+/-- info: 'Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound
+
+/-- info: 'Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound
+
+/-- info: 'Dao.Analysis.RationalIntervalSlice.ratEtaStarIntervalSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalIntervalSlice.ratEtaStarIntervalSound
+
+/-- info: 'Dao.Analysis.RationalIntervalSlice.ratKlIntervalSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalIntervalSlice.ratKlIntervalSound
 
 /-! ## 3. Flagship `#guard_msgs in #print axioms` Checks Across Zero-Axiom Domain Modules -/
 
@@ -842,6 +901,7 @@ run_cmd do
     `Dao.Core.GroupFactorization,
     `Dao.Core.ScaleUnit,
     `Dao.Core.CoproductAndCovering,
+    `Dao.Core.DifferentialRing,
     `Dao.Core.Witnesses,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
@@ -850,6 +910,7 @@ run_cmd do
     `Dao.Analysis.Synthesis,
     `Dao.Analysis.QuantitativeLift,
     `Dao.Analysis.RationalStochasticSlice,
+    `Dao.Analysis.RationalIntervalSlice,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,
@@ -998,7 +1059,8 @@ run_cmd do
     "Dao.Analysis.Dynamics.",
     "Dao.Analysis.Synthesis.",
     "Dao.Analysis.QuantitativeLift.",
-    "Dao.Analysis.RationalStochasticSlice."
+    "Dao.Analysis.RationalStochasticSlice.",
+    "Dao.Analysis.RationalIntervalSlice."
   ]
   for pref in analysisPrefixes do
     unless pillarLines.any (fun l => (l.splitOn pref).length ≥ 2) do

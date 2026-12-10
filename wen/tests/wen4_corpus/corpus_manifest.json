@@ -4,11 +4,11 @@
   "grammar_version": "wen4_grammar_v1",
   "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native 05/four-wall/yun/open-precond)",
   "trace_model": "FullGlyphDelta (lossless, arbitrarily nested structured ΔΦ · Δ信 · Δ变 · Δ子)",
-  "title": "文 4.0 五大体裁无括号微语料基准清单（16 主语料 + 2 零故事词 α-同构对照）",
+  "title": "文 4.0 五大体裁无括号微语料基准清单（19 主语料 + 2 零故事词 α-同构对照）",
   "counts": {
-    "primary_corpus_count": 16,
+    "primary_corpus_count": 19,
     "alpha_isomorph_companion_count": 2,
-    "total_wen4_files": 18,
+    "total_wen4_files": 21,
     "genres": 5
   },
   "corpus": [
@@ -369,14 +369,74 @@
     },
     {
       "id": "C16",
-      "file": "16_stage_open_vessel_temp.wen4",
+      "file": "16_diff_ring_leibniz_dual.wen4",
+      "genre": "体裁五·开放条件纤维与 F5/F7 有理连续分析",
+      "title": "微分环与一阶对偶代数三律（导常·导加·导乘）",
+      "track": "Track A (Pure S1)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立律曰", "导常归零", "导加线性", "导乘莱布尼茨律"],
+      "expected_four_accounts": {
+        "ΔΦ": ["零公理一阶对偶代数结构定义透明并归约 -> 定"],
+        "Δ信": ["四壁纯净「理」，全程无浮点与外部依赖"],
+        "Δ变": ["三项恒等式皆经构造性自反归约验证并独立导出 import Init 零公理 Lean 4"],
+        "Δ子": ["锚定 Dao.Core.DifferentialRing.symDerivEqDualEval 与 Seed Op 16 diff_ring_identity"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C17",
+      "file": "17_f7_interval_eta_star_kl.wen4",
+      "genre": "体裁五·开放条件纤维与 F5/F7 有理连续分析",
+      "title": "F7 有理外扩区间重叠加项与取对正域护栏",
+      "track": "Track A + Seed F7 (BigRat)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 + Seed F7 BigRat -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立律曰", "有理区间夹逼", "重叠加项未分吐缺", "取对正域护栏"],
+      "expected_four_accounts": {
+        "ΔΦ": ["交叉乘见证重叠未分与正域反例见证 -> 定"],
+        "Δ信": ["零浮点精确有理端点约束，重叠加项显式诚实判缺而绝不硬切"],
+        "Δ变": ["F3 构造性不逾阶与零界排斥闭环验证，导出零公理 Lean 4"],
+        "Δ子": ["锚定 Dao.Analysis.RationalIntervalSlice.intervalOverlapNotSepWitness 与 ratKlIntervalSound"]
+      },
+      "key_state_roots": ["ScaleRoot", "ClaimRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C18",
+      "file": "18_guitu_smooth_descent_bridge.wen4",
+      "genre": "体裁五·开放条件纤维与 F5/F7 有理连续分析",
+      "title": "归图锚定 Rank-1 平滑下降分析定理（诚实拒伪零公理）",
+      "track": "Track A (HostAnalysisBridge)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::HostAnalysisBridge -> uses_host_analysis=true + E-EXPORT-HOST-AXIOMS on import Init + Dao.Analysis import export",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["归图曰…验于平滑下降", "立律曰"],
+      "expected_four_accounts": {
+        "ΔΦ": ["归图桥双声明经 daoli-kernel-v2 核验成立并传染 uses_host_analysis=true -> 定"],
+        "Δ信": ["严格遵循 P-GUITU-HONEST：export_v2_to_lean4 诚实拒出报 E-EXPORT-HOST-AXIOMS"],
+        "Δ变": ["export_v2_with_analysis_imports 生成 import Dao.Analysis.Dynamics 并直引 smoothStepDescent"],
+        "Δ子": ["锚定 Dao.Analysis.Dynamics.smoothStepDescent"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C24",
+      "file": "24_stage_open_vessel_temp.wen4",
       "genre": "体裁五·开放条件纤维与跨阶段开维",
       "title": "器开温维（跨阶段依赖 Σ-纤维创维）",
       "track": "Track A (Cross-Stage 开维)",
       "expected_verdict": "定",
       "expected_error_code": null,
       "expected_walls": ["理"],
-      "expected_kernel_v2_route": "TrackA::PureS1 StageOpen (tag 6) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "expected_kernel_v2_route": "TrackA::PureS1 StageOpen (tag 8) -> DCERT\\x02 + 0-ax Lean 4 export",
       "allows_lean_0ax_export": true,
       "grammar_features": ["立定域曰", "立开维曰", "由…开维至…", "唯于…增…", "截面恒保", "破盲同器异温", "覆验环贯"],
       "expected_four_accounts": {
@@ -388,22 +448,22 @@
       "key_state_roots": ["EnvRoot", "WindowRoot", "AtlasRoot", "LedgerRoot", "GoalRoot"]
     },
     {
-      "id": "C16b",
-      "file": "16b_stage_open_alpha_isomorph.wen4",
+      "id": "C24b",
+      "file": "24b_stage_open_alpha_isomorph.wen4",
       "genre": "体裁五·开放条件纤维与跨阶段开维 (α-同构对照)",
       "title": "甲开戊维（零域词 α-同构对照）",
       "track": "Track A (Cross-Stage 开维 α-Isomorph)",
       "expected_verdict": "定",
       "expected_error_code": null,
       "expected_walls": ["理"],
-      "expected_kernel_v2_route": "TrackA::PureS1 StageOpen (tag 6) -> DCERT\\x02 isomorphic to C16",
+      "expected_kernel_v2_route": "TrackA::PureS1 StageOpen (tag 8) -> DCERT\\x02 isomorphic to C24",
       "allows_lean_0ax_export": true,
-      "alpha_isomorph_pair": "C16",
+      "alpha_isomorph_pair": "C24",
       "grammar_features": ["零故事词 α-双射", "立开维曰", "由…开维至…", "唯于…增…", "覆验环贯"],
       "expected_four_accounts": {
-        "ΔΦ": ["与 C16 产生完全同构之依赖 Σ-纤维与保守截面验证"],
+        "ΔΦ": ["与 C24 产生完全同构之依赖 Σ-纤维与保守截面验证"],
         "Δ信": ["gapNew 与 P3 环贯同构入理 [S1]"],
-        "Δ变": ["阶段跃迁与 Lean 4 导出结构与 C16 逐声明同构"],
+        "Δ变": ["阶段跃迁与 Lean 4 导出结构与 C24 逐声明同构"],
         "Δ子": ["全文件零实物故事词，证实开维三硬票纯粹基于结构"]
       },
       "key_state_roots": ["EnvRoot", "WindowRoot", "AtlasRoot", "LedgerRoot", "GoalRoot"]

@@ -120,6 +120,11 @@ fn parse_sentence(s: &str) -> Result<TopDecl, Wen4ElabError> {
     if let Some(rest) = s.strip_prefix("立境曰") {
         return parse_morphism_decl(rest, true);
     }
+    if let Some(rest) = s.strip_prefix("立喻曰") {
+        return Ok(TopDecl::YuAnalogy {
+            raw: String::from(rest),
+        });
+    }
 
     if let Some(rest) = s.strip_prefix("立定曰") {
         return parse_def_decl(rest);

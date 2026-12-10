@@ -2,8 +2,10 @@
 //! (`Sum`) strict positivity + recursor synthesis, antitone `PrecondHeader` enforcement,
 //! and kernel-checked `RankProof` promotion (`运` -> `用`).
 
+use alloc::collections::BTreeSet;
 use alloc::format;
 use alloc::string::String;
+use alloc::vec;
 use alloc::vec::Vec;
 
 use crate::budget::KernelBudget;
@@ -15,7 +17,7 @@ use crate::error::KernelErrorV2;
 use crate::level::{
     check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
 };
-use crate::precond::PrecondHeader;
+use crate::precond::{PrecondExpr, PrecondHeader};
 use crate::taint::{Totality, WallTaint};
 use crate::term::{ConstId, RoleSlot, Term};
 
@@ -142,7 +144,36 @@ pub enum DeclInputV2 {
         precond: PrecondHeader,
         summary: String,
     },
-    /// Cross-stage dimension expansion declaration (`开维`, tag `6`).
+    HostAnalysisBridge {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        stratum: Option<u32>,
+        ty: Term,
+        host_module: String,
+        host_theorem: String,
+        axiom_profile: String,
+    },
+    /// First-class `喻` lax functor bridge carrying explicit fidelity-loss dual ledger
+    /// (`preserved_qi` = `契` vs `discarded_lieyun` = `▼ 裂蕴`, plus `discarded_consts`).
+    AnalogyBridge {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        ty: Term,
+        source_domain: String,
+        target_domain: String,
+        preserved_qi: Vec<String>,
+        discarded_lieyun: Vec<String>,
+        discarded_consts: Vec<ConstId>,
+    },
+    /// Cross-stage dimension expansion declaration (`开维`, tag `8`).
     /// Registers verified conservative embedding `embed_state : from_stage -> to_stage_ty`.
     /// Pure `S1` requires a kernel-checked `P3` gluing proof; `S2` (`验`) may park an
     /// obstructed expansion (`promoted_s1 = false`), which is refused from Lean 4 export.
@@ -232,6 +263,19 @@ pub enum DeclKindV2 {
     StanceDecl {
         summary: String,
     },
+    HostAnalysisBridge {
+        host_module: String,
+        host_theorem: String,
+        axiom_profile: String,
+    },
+    /// First-class `喻` lax functor bridge (`契` preserved vs `▼ 裂蕴` discarded).
+    AnalogyBridge {
+        source_domain: String,
+        target_domain: String,
+        preserved_qi: Vec<String>,
+        discarded_lieyun: Vec<String>,
+        discarded_consts: Vec<ConstId>,
+    },
     /// Verified cross-stage dimension expansion (`开维`).
     StageOpen {
         from_stage: Term,
@@ -253,6 +297,7 @@ pub struct DeclV2 {
     pub stratum: Option<u32>,
     pub ty: Term,
     pub kind: DeclKindV2,
+    pub uses_host_analysis: bool,
 }
 
 /// Verified v2 multi-track environment.
@@ -328,6 +373,190 @@ impl Env {
         Ok(())
     }
 
+    /// Transitive `喻逾其界` (`E-YU-BEYOND-BOUND`) gate:
+    /// If the transitive dependency cone of `(ty, body, precond)` (including helper `Def`s)
+    /// touches any `AnalogyBridge` or `PrecondExpr::YuDualLedger` AND ALSO touches any
+    /// `ConstId ∈ discarded_consts` or any declaration/precond leaf matching `d ∈ discarded_lieyun`,
+    /// fail closed with `KernelErrorV2::YuBeyondBound`.
+    fn check_yu_beyond_bound(
+        &self,
+        ty: &Term,
+        body: &Term,
+        precond: &PrecondHeader,
+        budget: &mut KernelBudget,
+    ) -> Result<(), KernelErrorV2> {
+        let mut cone: BTreeSet<ConstId> = BTreeSet::new();
+        let mut work: Vec<ConstId> = Vec::new();
+        collect_term_const_ids(ty, &mut cone, &mut work, budget)?;
+        collect_term_const_ids(body, &mut cone, &mut work, budget)?;
+        if let Some(pid) = precond.refines_decl {
+            if cone.insert(pid) {
+                work.push(pid);
+            }
+        }
+
+        while let Some(cid) = work.pop() {
+            let Some(decl) = self.get(cid) else {
+                continue;
+            };
+            collect_term_const_ids(&decl.ty, &mut cone, &mut work, budget)?;
+            if let Some(pid) = decl.precond.refines_decl {
+                if cone.insert(pid) {
+                    work.push(pid);
+                }
+            }
+            match &decl.kind {
+                DeclKindV2::Def { val, .. } => {
+                    collect_term_const_ids(val, &mut cone, &mut work, budget)?;
+                }
+                DeclKindV2::Theorem { proof } => {
+                    collect_term_const_ids(proof, &mut cone, &mut work, budget)?;
+                }
+                DeclKindV2::PromotedExec {
+                    val,
+                    rank_fn,
+                    descent_prop,
+                    descent_proof,
+                } => {
+                    collect_term_const_ids(val, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(rank_fn, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(descent_prop, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(descent_proof, &mut cone, &mut work, budget)?;
+                }
+                DeclKindV2::ExecDecl { exec_body } => {
+                    collect_term_const_ids(exec_body, &mut cone, &mut work, budget)?;
+                }
+                DeclKindV2::StageOpen {
+                    from_stage,
+                    to_stage_ty,
+                    cert,
+                    ..
+                } => {
+                    collect_term_const_ids(from_stage, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(to_stage_ty, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(&cert.proj_state, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(&cert.embed_state, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(&cert.section_prop, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(&cert.section_proof, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(&cert.gap_prop, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(&cert.gap_proof, &mut cone, &mut work, budget)?;
+                    if let (Some(gp), Some(gpf)) = (&cert.gluing_prop, &cert.gluing_proof) {
+                        collect_term_const_ids(gp, &mut cone, &mut work, budget)?;
+                        collect_term_const_ids(gpf, &mut cone, &mut work, budget)?;
+                    }
+                }
+                DeclKindV2::Inductive(_)
+                | DeclKindV2::Ctor(_)
+                | DeclKindV2::Recursor(_)
+                | DeclKindV2::ChronicleNotice { .. }
+                | DeclKindV2::StanceDecl { .. }
+                | DeclKindV2::HostAnalysisBridge { .. }
+                | DeclKindV2::AnalogyBridge { .. } => {}
+            }
+        }
+
+        // Gather all active Yu dual ledgers across the transitive cone + this decl's PrecondHeader.
+        struct ActiveYuLedger<'a> {
+            yu_name: &'a str,
+            preserved: &'a [String],
+            discarded: &'a [String],
+            discarded_consts: &'a [ConstId],
+        }
+        let mut active_ledgers: Vec<ActiveYuLedger<'_>> = Vec::new();
+        let mut owned_precond_ledgers: Vec<(&str, &[String], &[String])> = Vec::new();
+
+        collect_precond_yu_ledgers(&precond.expr, &mut owned_precond_ledgers, budget)?;
+        for &cid in &cone {
+            if let Some(decl) = self.get(cid) {
+                if let DeclKindV2::AnalogyBridge {
+                    preserved_qi,
+                    discarded_lieyun,
+                    discarded_consts,
+                    ..
+                } = &decl.kind
+                {
+                    active_ledgers.push(ActiveYuLedger {
+                        yu_name: decl.name.as_str(),
+                        preserved: preserved_qi.as_slice(),
+                        discarded: discarded_lieyun.as_slice(),
+                        discarded_consts: discarded_consts.as_slice(),
+                    });
+                }
+                collect_precond_yu_ledgers(&decl.precond.expr, &mut owned_precond_ledgers, budget)?;
+            }
+        }
+        for (yn, pres, disc) in owned_precond_ledgers {
+            active_ledgers.push(ActiveYuLedger {
+                yu_name: yn,
+                preserved: pres,
+                discarded: disc,
+                discarded_consts: &[],
+            });
+        }
+
+        if active_ledgers.is_empty() {
+            return Ok(());
+        }
+
+        // Gather all non-YuDualLedger leaf symbols from this decl's PrecondHeader and cone PrecondHeaders.
+        let mut precond_leaves: Vec<(&str, bool)> = Vec::new();
+        collect_precond_leaf_symbols(&precond.expr, &mut precond_leaves, budget)?;
+        for &cid in &cone {
+            if let Some(decl) = self.get(cid) {
+                collect_precond_leaf_symbols(&decl.precond.expr, &mut precond_leaves, budget)?;
+            }
+        }
+
+        for ledger in &active_ledgers {
+            // 1. Direct/transitive `ConstId` block (100% α-renaming immune).
+            for (idx, &bad_cid) in ledger.discarded_consts.iter().enumerate() {
+                if cone.contains(&bad_cid) {
+                    let dim = ledger
+                        .discarded
+                        .get(idx)
+                        .cloned()
+                        .or_else(|| self.get(bad_cid).map(|d| d.name.clone()))
+                        .or_else(|| ledger.discarded.first().cloned())
+                        .unwrap_or_else(|| format!("const_{}", bad_cid));
+                    return Err(KernelErrorV2::YuBeyondBound {
+                        yu_name: String::from(ledger.yu_name),
+                        dim,
+                    });
+                }
+            }
+
+            // 2. Declaration name & PrecondExpr leaf symbol block for every `d ∈ discarded`.
+            for dim in ledger.discarded {
+                if dim.is_empty() {
+                    continue;
+                }
+                for &cid in &cone {
+                    if let Some(decl) = self.get(cid) {
+                        if matches!(decl.kind, DeclKindV2::AnalogyBridge { .. }) {
+                            continue;
+                        }
+                        if decl_name_matches_dim(&decl.name, dim) {
+                            return Err(KernelErrorV2::YuBeyondBound {
+                                yu_name: String::from(ledger.yu_name),
+                                dim: dim.clone(),
+                            });
+                        }
+                    }
+                }
+                for &(leaf, is_clause) in &precond_leaves {
+                    if precond_leaf_matches_dim(leaf, dim, ledger.preserved, is_clause) {
+                        return Err(KernelErrorV2::YuBeyondBound {
+                            yu_name: String::from(ledger.yu_name),
+                            dim: dim.clone(),
+                        });
+                    }
+                }
+            }
+        }
+
+        Ok(())
+    }
+
     /// Typecheck and insert any `DeclInputV2` into the verified environment.
     pub fn add_decl(
         &mut self,
@@ -395,8 +624,12 @@ impl Env {
                     });
                 }
 
+                self.check_yu_beyond_bound(&ty, &val, &precond, budget)?;
+
                 let _ = check_term_is_sort(self, &[], &ty, budget)?;
                 check_closed_term(self, &val, &ty, budget)?;
+                let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                    || term_uses_host_analysis(self, &val, budget)?;
 
                 self.insert_raw(DeclV2 {
                     id,
@@ -409,6 +642,7 @@ impl Env {
                     stratum,
                     ty,
                     kind: DeclKindV2::Def { val, transparent },
+                    uses_host_analysis,
                 })
             }
 
@@ -471,8 +705,12 @@ impl Env {
                     });
                 }
 
+                self.check_yu_beyond_bound(&ty, &proof, &precond, budget)?;
+
                 let _ = check_term_is_sort(self, &[], &ty, budget)?;
                 check_closed_term(self, &proof, &ty, budget)?;
+                let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                    || term_uses_host_analysis(self, &proof, budget)?;
 
                 self.insert_raw(DeclV2 {
                     id,
@@ -485,6 +723,7 @@ impl Env {
                     stratum,
                     ty,
                     kind: DeclKindV2::Theorem { proof },
+                    uses_host_analysis,
                 })
             }
 
@@ -532,6 +771,8 @@ impl Env {
                             budget,
                         )?;
                         let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                        let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                            || term_uses_host_analysis(self, &exec_body, budget)?;
 
                         self.insert_raw(DeclV2 {
                             id,
@@ -544,6 +785,7 @@ impl Env {
                             stratum: None,
                             ty,
                             kind: DeclKindV2::ExecDecl { exec_body },
+                            uses_host_analysis,
                         })
                     }
                     Some(rp) => {
@@ -626,6 +868,12 @@ impl Env {
                                 reason: format!("total_val does not match declared type"),
                             }
                         })?;
+                        let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                            || term_uses_host_analysis(self, &exec_body, budget)?
+                            || term_uses_host_analysis(self, &rp.total_val, budget)?
+                            || term_uses_host_analysis(self, &rp.rank_fn, budget)?
+                            || term_uses_host_analysis(self, &rp.descent_prop, budget)?
+                            || term_uses_host_analysis(self, &rp.descent_proof, budget)?;
 
                         self.insert_raw(DeclV2 {
                             id,
@@ -643,6 +891,7 @@ impl Env {
                                 descent_prop: rp.descent_prop,
                                 descent_proof: rp.descent_proof,
                             },
+                            uses_host_analysis,
                         })
                     }
                 }
@@ -673,6 +922,7 @@ impl Env {
                         summary,
                         source_tag,
                     },
+                    uses_host_analysis: false,
                 })
             }
 
@@ -697,6 +947,157 @@ impl Env {
                     stratum: None,
                     ty: Term::prop(),
                     kind: DeclKindV2::StanceDecl { summary },
+                    uses_host_analysis: false,
+                })
+            }
+
+            DeclInputV2::HostAnalysisBridge {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                ty,
+                host_module,
+                host_theorem,
+                axiom_profile,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                if taint.has_eff {
+                    return Err(KernelErrorV2::TotalityLeak {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if taint.has_u {
+                    return Err(KernelErrorV2::ReadImport {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if host_module.trim().is_empty() || host_theorem.trim().is_empty() {
+                    return Err(KernelErrorV2::ExportHostAxioms {
+                        id,
+                        host_anchor: format!("{}.{}", host_module, host_theorem),
+                    });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+
+                let ty_taint = scan_term_walls_and_scope(
+                    self,
+                    &ty,
+                    id,
+                    Totality::Total,
+                    taint,
+                    stratum,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                if !ty_taint.le(taint) {
+                    return Err(KernelErrorV2::Fw2TaintDrop {
+                        declared: taint,
+                        inferred: ty_taint,
+                    });
+                }
+
+                let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                self.check_yu_beyond_bound(&ty, &Term::prop(), &precond, budget)?;
+
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params,
+                    level_constraints,
+                    taint,
+                    totality: Totality::Total,
+                    precond,
+                    stratum,
+                    ty,
+                    kind: DeclKindV2::HostAnalysisBridge {
+                        host_module,
+                        host_theorem,
+                        axiom_profile,
+                    },
+                    uses_host_analysis: true,
+                })
+            }
+
+            DeclInputV2::AnalogyBridge {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                ty,
+                source_domain,
+                target_domain,
+                preserved_qi,
+                discarded_lieyun,
+                discarded_consts,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                if taint.has_eff {
+                    return Err(KernelErrorV2::TotalityLeak {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if taint.has_u {
+                    return Err(KernelErrorV2::ReadImport {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+                let ty_taint = scan_term_walls_and_scope(
+                    self,
+                    &ty,
+                    id,
+                    Totality::Total,
+                    taint,
+                    None,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                if !ty_taint.le(taint) {
+                    return Err(KernelErrorV2::Fw2TaintDrop {
+                        declared: taint,
+                        inferred: ty_taint,
+                    });
+                }
+                let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                self.check_yu_beyond_bound(&ty, &Term::prop(), &precond, budget)?;
+                let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?;
+
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params,
+                    level_constraints,
+                    taint,
+                    totality: Totality::Total,
+                    precond,
+                    stratum: None,
+                    ty,
+                    kind: DeclKindV2::AnalogyBridge {
+                        source_domain,
+                        target_domain,
+                        preserved_qi,
+                        discarded_lieyun,
+                        discarded_consts,
+                    },
+                    uses_host_analysis,
                 })
             }
 
@@ -879,6 +1280,21 @@ impl Env {
                     _ => unreachable!(),
                 }
 
+                let uses_host_analysis = term_uses_host_analysis(self, &from_stage, budget)?
+                    || term_uses_host_analysis(self, &to_stage_ty, budget)?
+                    || term_uses_host_analysis(self, &cert.proj_state, budget)?
+                    || term_uses_host_analysis(self, &cert.embed_state, budget)?
+                    || term_uses_host_analysis(self, &cert.section_prop, budget)?
+                    || term_uses_host_analysis(self, &cert.section_proof, budget)?
+                    || term_uses_host_analysis(self, &cert.gap_prop, budget)?
+                    || term_uses_host_analysis(self, &cert.gap_proof, budget)?
+                    || match (&cert.gluing_prop, &cert.gluing_proof) {
+                        (Some(gp), Some(gpf)) => {
+                            term_uses_host_analysis(self, gp, budget)?
+                                || term_uses_host_analysis(self, gpf, budget)?
+                        }
+                        _ => false,
+                    };
                 let promoted_s1 = taint.is_pure_s1() && cert.gluing_proof.is_some();
                 self.insert_raw(DeclV2 {
                     id,
@@ -896,6 +1312,7 @@ impl Env {
                         promoted_s1,
                         cert,
                     },
+                    uses_host_analysis,
                 })
             }
 
@@ -959,6 +1376,7 @@ impl Env {
         let num_indices = index_binders.len() as u32;
 
         // Temporarily register the inductive type in a working copy so constructor types can reference `ind.id`.
+        let mut uses_host_analysis = term_uses_host_analysis(self, &ind.ty, budget)?;
         let mut temp_env = self.clone();
         let ctor_ids: Vec<ConstId> = ind.ctors.iter().map(|c| c.id).collect();
         temp_env.insert_raw(DeclV2 {
@@ -979,6 +1397,7 @@ impl Env {
                 ctor_ids: ctor_ids.clone(),
                 rec_id: ind.rec_id,
             }),
+            uses_host_analysis,
         })?;
 
         let ind_is_always_prop = level_is_always_zero(&result_level, budget)?;
@@ -1155,6 +1574,11 @@ impl Env {
         )?;
 
         // Commit inductive, constructors, and recursor into `self`.
+        for (ctor, _, _) in &parsed_ctors {
+            if term_uses_host_analysis(&temp_env, &ctor.ty, budget)? {
+                uses_host_analysis = true;
+            }
+        }
         self.insert_raw(DeclV2 {
             id: ind.id,
             name: ind.name.clone(),
@@ -1173,6 +1597,7 @@ impl Env {
                 ctor_ids: ctor_ids.clone(),
                 rec_id: ind.rec_id,
             }),
+            uses_host_analysis,
         })?;
 
         for (ctor, cinfo, _) in parsed_ctors {
@@ -1187,6 +1612,7 @@ impl Env {
                 stratum: ind.stratum,
                 ty: ctor.ty,
                 kind: DeclKindV2::Ctor(cinfo),
+                uses_host_analysis,
             })?;
         }
 
@@ -1210,10 +1636,50 @@ impl Env {
                 major_arg_pos,
                 ctor_ids,
             }),
+            uses_host_analysis,
         })?;
 
         Ok(())
     }
+}
+
+fn term_uses_host_analysis(
+    env: &Env,
+    term: &Term,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelErrorV2> {
+    let mut stack: Vec<(&Term, u32)> = alloc::vec![(term, 0)];
+    while let Some((node, depth)) = stack.pop() {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match node {
+            Term::Sort(_) | Term::Var(_) => {}
+            Term::Const(cid, _) => {
+                if env.get(*cid).map(|d| d.uses_host_analysis).unwrap_or(false) {
+                    return Ok(true);
+                }
+            }
+            Term::Pi { dom, cod, .. } => {
+                stack.push((cod, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push((body, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::App(f, a) => {
+                stack.push((a, depth + 1));
+                stack.push((f, depth + 1));
+            }
+            Term::Let { dom, val, body } => {
+                stack.push((body, depth + 1));
+                stack.push((val, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::Quote { inner, .. } => stack.push((inner, depth + 1)),
+        }
+    }
+    Ok(false)
 }
 
 fn split_pi_to_sort(
@@ -1511,4 +1977,156 @@ fn synthesize_recursor_type(
     }
 
     Ok((rec_level_params, body))
+}
+
+fn collect_term_const_ids(
+    term: &Term,
+    seen: &mut BTreeSet<ConstId>,
+    work: &mut Vec<ConstId>,
+    budget: &mut KernelBudget,
+) -> Result<(), KernelErrorV2> {
+    let mut stack: Vec<(&Term, u32)> = vec![(term, 0)];
+    while let Some((node, depth)) = stack.pop() {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match node {
+            Term::Sort(_) | Term::Var(_) => {}
+            Term::Const(cid, _) => {
+                if seen.insert(*cid) {
+                    work.push(*cid);
+                }
+            }
+            Term::Pi { dom, cod, .. } => {
+                stack.push((cod, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push((body, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::App(f, a) => {
+                stack.push((a, depth + 1));
+                stack.push((f, depth + 1));
+            }
+            Term::Let { dom, val, body } => {
+                stack.push((body, depth + 1));
+                stack.push((val, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::Quote { inner, .. } => stack.push((inner, depth + 1)),
+        }
+    }
+    Ok(())
+}
+
+fn collect_precond_yu_ledgers<'a>(
+    expr: &'a PrecondExpr,
+    out: &mut Vec<(&'a str, &'a [String], &'a [String])>,
+    budget: &mut KernelBudget,
+) -> Result<(), KernelErrorV2> {
+    let mut stack: Vec<(&'a PrecondExpr, u32)> = vec![(expr, 0)];
+    while let Some((node, depth)) = stack.pop() {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match node {
+            PrecondExpr::YuDualLedger {
+                yu_name,
+                preserved,
+                discarded,
+            } => {
+                out.push((yu_name.as_str(), preserved.as_slice(), discarded.as_slice()));
+            }
+            PrecondExpr::And(items) | PrecondExpr::Or(items) => {
+                for item in items.iter().rev() {
+                    stack.push((item, depth + 1));
+                }
+            }
+            PrecondExpr::Refines { base, extra } => {
+                stack.push((extra, depth + 1));
+                stack.push((base, depth + 1));
+            }
+            PrecondExpr::Top
+            | PrecondExpr::DomainSub { .. }
+            | PrecondExpr::HorizonClosed { .. }
+            | PrecondExpr::ScaleLeq { .. }
+            | PrecondExpr::SurgicalIso { .. }
+            | PrecondExpr::CoverGlued { .. }
+            | PrecondExpr::YuanPermitted { .. } => {}
+        }
+    }
+    Ok(())
+}
+
+fn collect_precond_leaf_symbols<'a>(
+    expr: &'a PrecondExpr,
+    out: &mut Vec<(&'a str, bool)>,
+    budget: &mut KernelBudget,
+) -> Result<(), KernelErrorV2> {
+    let mut stack: Vec<(&'a PrecondExpr, u32)> = vec![(expr, 0)];
+    while let Some((node, depth)) = stack.pop() {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match node {
+            PrecondExpr::Top | PrecondExpr::YuDualLedger { .. } => {}
+            PrecondExpr::DomainSub { sub, sup } => {
+                out.push((sub.as_str(), false));
+                out.push((sup.as_str(), false));
+            }
+            PrecondExpr::HorizonClosed { window, claim } => {
+                out.push((window.as_str(), false));
+                let is_clause = window == "goal_clause";
+                out.push((claim.as_str(), is_clause));
+            }
+            PrecondExpr::ScaleLeq { lhs, rhs } => {
+                out.push((lhs.as_str(), false));
+                out.push((rhs.as_str(), false));
+            }
+            PrecondExpr::SurgicalIso { channel, scope } => {
+                out.push((channel.as_str(), false));
+                out.push((scope.as_str(), false));
+            }
+            PrecondExpr::CoverGlued { atlas } => {
+                out.push((atlas.as_str(), false));
+            }
+            PrecondExpr::YuanPermitted { stance } => {
+                out.push((stance.as_str(), false));
+            }
+            PrecondExpr::And(items) | PrecondExpr::Or(items) => {
+                for item in items.iter().rev() {
+                    stack.push((item, depth + 1));
+                }
+            }
+            PrecondExpr::Refines { base, extra } => {
+                stack.push((extra, depth + 1));
+                stack.push((base, depth + 1));
+            }
+        }
+    }
+    Ok(())
+}
+
+fn decl_name_matches_dim(decl_name: &str, dim: &str) -> bool {
+    decl_name == dim
+        || decl_name
+            .strip_suffix(dim)
+            .map_or(false, |prefix| prefix.ends_with('.') || prefix.ends_with('_'))
+}
+
+fn precond_leaf_matches_dim(leaf: &str, dim: &str, preserved: &[String], is_clause: bool) -> bool {
+    let mut cleaned = String::from(leaf);
+    // Avoid false positives when a strictly longer preserved invariant contains `dim` as a substring.
+    for p in preserved {
+        if p.len() > dim.len() && p.contains(dim) {
+            cleaned = cleaned.replace(p.as_str(), "");
+        }
+    }
+    if cleaned == dim {
+        return true;
+    }
+    let zhi_dim = format!("之{}", dim);
+    let dot_dim = format!(".{}", dim);
+    if cleaned.contains(&zhi_dim) || cleaned.contains(&dot_dim) {
+        return true;
+    }
+    is_clause && cleaned.contains(dim)
 }

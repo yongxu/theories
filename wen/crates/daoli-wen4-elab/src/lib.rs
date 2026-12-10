@@ -17,6 +17,7 @@ extern crate alloc;
 
 pub mod arith_f3;
 pub mod ast;
+pub mod combinator;
 pub mod elab;
 pub mod error;
 pub mod lex;
@@ -29,6 +30,12 @@ pub use arith_f3::{exact_tv_distance, BigRat, F3LcfReconstructor};
 pub use ast::{
     AdtCtorDecl, AlphaCanonicalOutcome, EpistemicVerdict, ExecStmt, FullGlyphDelta, InfoPolarity,
     OpenOpSpec, OpenPrecondOutcome, ProofStep, TopDecl,
+};
+pub use combinator::{
+    build_yu_precond_header, compile_suo_or_zhe_to_ucic, compose_yu_ledgers,
+    find_yu_discarded_violation, lower_to_comb_expr, parse_yu_decl, resolve_comb_expr, CombExpr,
+    CombSymbolTable, FocusEntry, FocusError, FocusOrigin, FocusResolution, FocusStack,
+    ParsedYuDecl, YuBridgeRecord,
 };
 pub use elab::{elaborate_wen4_module, ElabReport, Elaborator, ExecDeclArtifact, VerifiedTheoremArtifact};
 pub use error::Wen4ElabError;

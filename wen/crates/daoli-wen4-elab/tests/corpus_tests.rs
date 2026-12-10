@@ -11,7 +11,8 @@ use daoli_kernel_v2::{
     DGOAL_V2_MAGIC,
 };
 use daoli_wen4_elab::{
-    elaborate_wen4_module, run_exec_stmts_with_fuel, EpistemicVerdict, ExecRunResult, ProofStep,
+    elaborate_wen4_module, lower_to_comb_expr, resolve_comb_expr, run_exec_stmts_with_fuel,
+    CombExpr, CombSymbolTable, EpistemicVerdict, ExecRunResult, FocusOrigin, FocusStack, ProofStep,
 };
 
 fn corpus_dir() -> PathBuf {
@@ -323,6 +324,53 @@ fn c15_pronoun_ambiguity_probe() {
 }
 
 #[test]
+fn c16_diff_ring_leibniz_dual() {
+    assert_pure_s1_verified_and_exported("16_diff_ring_leibniz_dual.wen4", 3);
+}
+
+#[test]
+fn c17_f7_interval_eta_star_kl() {
+    assert_pure_s1_verified_and_exported("17_f7_interval_eta_star_kl.wen4", 1);
+}
+
+#[test]
+fn c18_guitu_smooth_descent_bridge() {
+    let src = load_corpus("18_guitu_smooth_descent_bridge.wen4");
+    let goal_rep = daoli_wen4_goal::decode_wen4_module(&src).unwrap();
+    let report = elaborate_wen4_module(&src).unwrap();
+    assert_eq!(report.host_bridges.len(), 1);
+    assert_eq!(report.theorems.len(), 1);
+    assert_eq!(goal_rep.all_goal_v2_bytes.len(), 1);
+
+    let thm = &report.theorems[0];
+    assert!(thm.wall_taint.is_pure_s1());
+    assert!(thm.uses_host_analysis, "18 must mark uses_host_analysis=true");
+    assert!(thm.lean4_source.is_none(), "strict import Init source must be None");
+    assert_eq!(thm.lean4_export_error.as_deref(), Some("E-EXPORT-HOST-AXIOMS"));
+    let analysis_src = thm
+        .analysis_lean4_source
+        .as_ref()
+        .expect("18 must provide anchored analysis_lean4_source");
+    assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
+    assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
+    assert!(!analysis_src.contains("sorry"));
+    let out_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");
+    fs::create_dir_all(&out_dir).unwrap();
+    fs::write(out_dir.join("18_guitu_smooth_descent_bridge.lean"), analysis_src).unwrap();
+
+    let mut b = KernelBudget::default();
+    let verified = verify_dcert_v2(
+        &thm.dcert_v2_bytes,
+        &goal_rep.all_goal_v2_bytes[0].1,
+        &mut b,
+    )
+    .unwrap();
+    assert!(verified.uses_host_analysis);
+    let err = export_v2_to_lean4(&verified.env, verified.root_id, &mut b).unwrap_err();
+    assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
+}
+
+#[test]
 fn negative_hygiene_wall3_and_g_atk_tamper_guards() {
     // 1. Western skeleton rejected
     let e_west = elaborate_wen4_module("立定域曰器(储)。").unwrap_err();
@@ -392,6 +440,8 @@ fn pure_s1_lean4_exports_compile_standalone_with_import_init() {
         "05_wall4_lift_clean.wen4",
         "09_ranked_exec_promote_yong.wen4",
         "14_stoch_mix_tensor_vs_coupled.wen4",
+        "16_diff_ring_leibniz_dual.wen4",
+        "17_f7_interval_eta_star_kl.wen4",
     ];
 
     let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");
@@ -713,22 +763,236 @@ fn blocker1_m3_and_promoted_exec_g_atk1_tamper_and_swap_rejected() {
 }
 
 #[test]
-fn c16_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
-    // 1. Both C16 and zero-story-word C16b verify cleanly across goal + elab + export 0-ax Lean 4!
-    assert_pure_s1_verified_and_exported("16_stage_open_vessel_temp.wen4", 1);
-    assert_pure_s1_verified_and_exported("16b_stage_open_alpha_isomorph.wen4", 1);
+fn combinator_algebra_suo_zhe_yi_mediator_and_cross_crate_parity() {
+    // 1. `以杯盛水` instrument binding upgrades missing closure mediator (`缺` -> `定`) in OpenPrecondSlab
+    let yi_src = "\
+立定域曰质物，具重、刚界皆属自然数。
+立定域曰执者，具握力皆属自然数。
+立定曰持，入主属执者、客属质物，须客之重不逾主之握力：施于客。
+立定曰拿，细化持，入主属执者、客属质物，增须客之刚界逾零：由持以主与客。
+立定曰执甲，属执者。
+立定曰散水，属质物；立定曰瓷杯，属质物。
+立映曰盛，自质物至质物，谓借瓷杯盛散水使客之刚界逾零。
+施拿以执甲与散水，得缺。
+以瓷杯盛散水。
+施拿以执甲与散水，得定。";
+    let rep = elaborate_wen4_module(yi_src).expect("以瓷杯盛散水 must elaborate cleanly");
+    assert_eq!(rep.precond_outcomes.len(), 3);
+    assert_eq!(rep.precond_outcomes[0].physical_verdict, EpistemicVerdict::Que);
+    assert_eq!(rep.precond_outcomes[0].error_code, Some("MISSING_CLOSURE_MEDIATOR"));
+    assert_eq!(rep.precond_outcomes[1].physical_verdict, EpistemicVerdict::Ding);
+    assert_eq!(rep.precond_outcomes[2].physical_verdict, EpistemicVerdict::Ding);
 
-    let rep16 = elaborate_wen4_module(&load_corpus("16_stage_open_vessel_temp.wen4")).unwrap();
-    let rep16b = elaborate_wen4_module(&load_corpus("16b_stage_open_alpha_isomorph.wen4")).unwrap();
-    assert_eq!(rep16.theorems[0].root_id, rep16b.theorems[0].root_id);
+    // 2. `者` (`ZheCompress`) & `所` (`SuoAdjoint`) cross-crate verified (`elab` DCERT x `goal` DGOAL) + 0-ax Lean 4!
+    let zhe_src = "\
+立定域曰状态，具表、里皆属自然数。
+立定曰同蕴，入态属状态，谓态之表同态之里。
+立律曰同蕴者见证：凡态属状态，若同蕴，则同蕴者有见证。
+证：由同蕴，得同蕴者有见证。毕。";
+    let g_rep = daoli_wen4_goal::decode_wen4_module(zhe_src).unwrap();
+    let e_rep = elaborate_wen4_module(zhe_src).unwrap();
+    let mut b = KernelBudget::default();
+    let v = verify_dcert_v2(
+        &e_rep.theorems[0].dcert_v2_bytes,
+        &g_rep.all_goal_v2_bytes[0].1,
+        &mut b,
+    )
+    .expect("ZheCompress cross-crate verify_dcert_v2 must succeed");
+    assert!(v.root_taint.is_pure_s1());
+    let lean_zhe = e_rep.theorems[0].lean4_source.as_ref().unwrap();
+    assert!(lean_zhe.contains("import Init"));
+    assert!(!lean_zhe.contains("\naxiom "));
+
+    let suo_src = "\
+立定域曰状态，具表、里皆属自然数。
+立定曰见，入态属状态，谓态之表同态之里。
+立律曰所见像域见证：凡态属状态，若见，则所见有见证。
+证：由见，得所见有见证。毕。";
+    let g_suo = daoli_wen4_goal::decode_wen4_module(suo_src).unwrap();
+    let e_suo = elaborate_wen4_module(suo_src).unwrap();
+    let mut b2 = KernelBudget::default();
+    verify_dcert_v2(
+        &e_suo.theorems[0].dcert_v2_bytes,
+        &g_suo.all_goal_v2_bytes[0].1,
+        &mut b2,
+    )
+    .expect("SuoAdjoint cross-crate verify_dcert_v2 must succeed");
+
+    // 3. `绝其粮道` causative lift + `FocusStack` resolution parity between `goal` and `elab`
+    let mut syms = CombSymbolTable::default();
+    syms.register_record("军", &[(String::from("粮道"), String::from("自然数"))]);
+    syms.register_causative_verb("绝");
+    let comb_e = lower_to_comb_expr("绝其粮道", &syms, false);
+    assert!(matches!(comb_e, CombExpr::SurgicalDo { .. }));
+    let mut focus = FocusStack::new();
+    focus.push_entry("赵军", "军", 1, FocusOrigin::ObjectDecl);
+    let res = resolve_comb_expr(&comb_e, &focus, &syms.records).unwrap();
+    assert!(format!("{:?}", res).contains("赵军"));
+}
+
+#[test]
+fn yu_three_regimes_cross_verified_lean_0ax_and_alpha_invariance() {
+    let regimes = [
+        (
+            "scientific_continuum",
+            "微粒气",
+            "连续流",
+            "连续近似",
+            "宏量",
+            "离散分子碰撞",
+        ),
+        (
+            "cross_disciplinary_fishery_rl",
+            "渔场公地",
+            "奖惩习策",
+            "耗补类比",
+            "耗不逾补",
+            "生态再生极",
+        ),
+        (
+            "poetic_flame_emotion",
+            "烈焰",
+            "心绪",
+            "心火之喻",
+            "炽烈度",
+            "质量守恒",
+        ),
+    ];
+
+    let lean_bin = std::env::var_os("HOME")
+        .map(|h| PathBuf::from(h).join(".elan/bin/lean"))
+        .filter(|p| p.exists());
+    let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_yu_lean_check");
+    fs::create_dir_all(&tmp_dir).unwrap();
+
+    for (label, src_d, tgt_d, yu_n, kept, disc) in regimes {
+        let ok_src = format!(
+            "立定域曰{src_d}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{tgt_d}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{src_d}至{tgt_d}，契{kept}，裂{disc}。\n\
+             立律曰保真律：凡甲属{src_d}，{yu_n}喻甲之{kept}同{yu_n}喻甲之{kept}。\n\
+             证：由自同，得之。毕。"
+        );
+        let goal_rep = daoli_wen4_goal::decode_wen4_module(&ok_src).unwrap();
+        let elab_rep = elaborate_wen4_module(&ok_src).unwrap();
+        assert_eq!(elab_rep.yu_bridges.len(), 1);
+        assert_eq!(elab_rep.theorems.len(), 1);
+
+        let thm = &elab_rep.theorems[0];
+        let mut b = KernelBudget::default();
+        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, &goal_rep.all_goal_v2_bytes[0].1, &mut b)
+            .unwrap_or_else(|e| panic!("{} cross-verify failed: {:?}", label, e));
+        assert!(verified.root_taint.is_pure_s1());
+
+        let lean_src = thm.lean4_source.as_ref().expect("pure S1 Yu must export Lean 4");
+        assert!(lean_src.contains("import Init"));
+        assert!(!lean_src.contains("\naxiom "));
+        assert!(!lean_src.contains("sorry"));
+
+        // Compile pure S1 `喻` theorem with real `lean` + verify `0` axioms!
+        if let Some(ref lean_path) = lean_bin {
+            let out_file = tmp_dir.join(format!("yu_{}.lean", label));
+            let with_ax_check = format!(
+                "{}\n#print axioms DaoliKernelV2Export.w4_thm_{}\n",
+                lean_src, thm.root_id
+            );
+            fs::write(&out_file, &with_ax_check).unwrap();
+            let output = std::process::Command::new(lean_path)
+                .env("LEAN_NUM_THREADS", "1")
+                .arg(&out_file)
+                .output()
+                .expect("failed to invoke lean");
+            let stdout = String::from_utf8_lossy(&output.stdout);
+            let stderr = String::from_utf8_lossy(&output.stderr);
+            assert!(
+                output.status.success(),
+                "Lean 4 failed on {}:\nSTDOUT:\n{}\nSTDERR:\n{}",
+                label,
+                stdout,
+                stderr
+            );
+            assert!(
+                stdout.contains("does not depend on any axioms"),
+                "Expected 0 axioms on {}, got STDOUT:\n{}",
+                label,
+                stdout
+            );
+        }
+
+        // Discarded dimension deduction MUST fail closed with `E-YU-BEYOND-BOUND` in BOTH goal & elab!
+        let bad_src = format!(
+            "立定域曰{src_d}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{tgt_d}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{src_d}至{tgt_d}，契{kept}，裂{disc}。\n\
+             立律曰越界律：凡甲属{src_d}，{yu_n}喻甲之{disc}同{yu_n}喻甲之{disc}。\n\
+             证：由自同，得之。毕。"
+        );
+        assert_eq!(
+            daoli_wen4_goal::decode_wen4_module(&bad_src).unwrap_err().code,
+            "E-YU-BEYOND-BOUND",
+            "goal must reject {} discarded dim",
+            label
+        );
+        assert_eq!(
+            elaborate_wen4_module(&bad_src).unwrap_err().code,
+            "E-YU-BEYOND-BOUND",
+            "elab/kernel must reject {} discarded dim",
+            label
+        );
+    }
+
+    // 20 α-permutations: cross-verify elab DCERT x goal DGOAL & E-YU-BEYOND-BOUND invariance!
+    let tokens = [
+        "甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸", "子", "丑", "寅", "卯", "辰",
+        "巳", "午", "未", "申", "酉", "戌", "亥",
+    ];
+    for i in 0..20 {
+        let s_dom = format!("源{}", tokens[i]);
+        let t_dom = format!("靶{}", tokens[(i + 1) % tokens.len()]);
+        let yu_n = format!("喻{}", tokens[(i + 2) % tokens.len()]);
+        let kept = format!("契{}", tokens[(i + 3) % tokens.len()]);
+        let disc = format!("裂{}", tokens[(i + 4) % tokens.len()]);
+
+        let ok_src = format!(
+            "立定域曰{s_dom}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{t_dom}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{s_dom}至{t_dom}，契{kept}，裂{disc}。\n\
+             立律曰保真：凡象属{s_dom}，{yu_n}喻象之{kept}同{yu_n}喻象之{kept}。\n\
+             证：由自同，得之。毕。"
+        );
+        let g = daoli_wen4_goal::decode_wen4_module(&ok_src).unwrap();
+        let e = elaborate_wen4_module(&ok_src).unwrap();
+        let mut b = KernelBudget::default();
+        verify_dcert_v2(&e.theorems[0].dcert_v2_bytes, &g.all_goal_v2_bytes[0].1, &mut b).unwrap();
+
+        let bad_src = format!(
+            "立定域曰{s_dom}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{t_dom}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{s_dom}至{t_dom}，契{kept}，裂{disc}。\n\
+             立律曰越界：凡象属{s_dom}，{yu_n}喻象之{disc}同{yu_n}喻象之{disc}。\n\
+             证：由自同，得之。毕。"
+        );
+        assert_eq!(elaborate_wen4_module(&bad_src).unwrap_err().code, "E-YU-BEYOND-BOUND");
+    }
+}
+
+#[test]
+fn c24_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
+    // 1. Both C24 and zero-story-word C24b verify cleanly across goal + elab + export 0-ax Lean 4!
+    assert_pure_s1_verified_and_exported("24_stage_open_vessel_temp.wen4", 1);
+    assert_pure_s1_verified_and_exported("24b_stage_open_alpha_isomorph.wen4", 1);
+
+    let rep24 = elaborate_wen4_module(&load_corpus("24_stage_open_vessel_temp.wen4")).unwrap();
+    let rep24b = elaborate_wen4_module(&load_corpus("24b_stage_open_alpha_isomorph.wen4")).unwrap();
+    assert_eq!(rep24.theorems[0].root_id, rep24b.theorems[0].root_id);
     assert_eq!(
-        rep16.theorems[0].goal_frame.expected_ty,
-        rep16b.theorems[0].goal_frame.expected_ty
+        rep24.theorems[0].goal_frame.expected_ty,
+        rep24b.theorems[0].goal_frame.expected_ty
     );
-    assert_eq!(rep16.theorems[0].wall_taint, WallTaint::pure_s1());
+    assert_eq!(rep24.theorems[0].wall_taint, WallTaint::pure_s1());
 
     // Verify lossless FullGlyphDelta trace captured `开维` + 3 nested sub-frames (`映`, `境`, `覆`)
-    let kw_delta = rep16
+    let kw_delta = rep24
         .trace_deltas
         .iter()
         .find(|d| d.glyph == "开维")
@@ -736,15 +1000,15 @@ fn c16_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
     assert_eq!(kw_delta.account_tag, "Δ变");
     assert_eq!(kw_delta.sub_frames.len(), 3);
 
-    // 2. Real Lean 4 compilation check on exported 16_stage_open_vessel_temp!
+    // 2. Real Lean 4 compilation check on exported 24_stage_open_vessel_temp!
     let lean_bin = std::env::var_os("HOME")
         .map(|h| PathBuf::from(h).join(".elan/bin/lean"))
         .filter(|p| p.exists());
     if let Some(lean_path) = lean_bin {
-        let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_c16_lean_check");
+        let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_c24_lean_check");
         fs::create_dir_all(&tmp_dir).unwrap();
-        let out_file = tmp_dir.join("c16_stage_open.lean");
-        let lean_src = rep16.theorems[0].lean4_source.as_ref().unwrap();
+        let out_file = tmp_dir.join("c24_stage_open.lean");
+        let lean_src = rep24.theorems[0].lean4_source.as_ref().unwrap();
         fs::write(&out_file, lean_src).unwrap();
         let output = std::process::Command::new(&lean_path)
             .arg(&out_file)
@@ -752,7 +1016,7 @@ fn c16_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
             .expect("failed to invoke lean");
         assert!(
             output.status.success(),
-            "Lean 4 failed on C16 StageOpen export:\nSTDOUT:\n{}\nSTDERR:\n{}\nCODE:\n{}",
+            "Lean 4 failed on C24 StageOpen export:\nSTDOUT:\n{}\nSTDERR:\n{}\nCODE:\n{}",
             String::from_utf8_lossy(&output.stdout),
             String::from_utf8_lossy(&output.stderr),
             lean_src

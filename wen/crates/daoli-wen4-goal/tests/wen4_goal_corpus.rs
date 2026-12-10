@@ -9,7 +9,9 @@ use daoli_kernel_v2::{
     Level, PrecondExpr, PrecondHeader, RoleSlot, Term, WallTaint, DGOAL_V2_MAGIC,
 };
 use daoli_wen4_goal::{
-    decode_wen4_module, encode_wen4_goal_v2, SemanticTrackClassification,
+    compose_yu_ledgers, decode_wen4_module, encode_wen4_goal_v2, lower_to_comb_expr,
+    resolve_comb_expr, CombExpr, CombSymbolTable, FocusOrigin, FocusStack,
+    SemanticTrackClassification, YuBridgeRecord,
 };
 
 fn wen_root() -> PathBuf {
@@ -46,6 +48,11 @@ fn erase_precond_names(e: &PrecondExpr) -> String {
         PrecondExpr::Refines { base, extra } => {
             format!("Refines({},{})", erase_precond_names(base), erase_precond_names(extra))
         }
+        PrecondExpr::YuDualLedger {
+            preserved,
+            discarded,
+            ..
+        } => format!("YuDualLedger({},{})", preserved.len(), discarded.len()),
     }
 }
 
@@ -566,29 +573,269 @@ fn blocker1_concrete_false_goals_lower_to_non_tautology_and_m3_tamper_changes_dg
 }
 
 #[test]
-fn corpus_c16_stage_open_goal_frame_and_g_atk2_isolation() {
+fn combinator_algebra_focus_stack_and_inversions_in_goal() {
+    let mut syms = CombSymbolTable::default();
+    syms.register_record("军", &[(String::from("粮道"), String::from("自然数"))]);
+    syms.register_record("器", &[(String::from("储"), String::from("自然数"))]);
+    syms.register_operator(
+        "持",
+        &[
+            (String::from("主"), String::from("执者")),
+            (String::from("客"), String::from("质物")),
+        ],
+    );
+    syms.register_predicate("见");
+    syms.register_predicate("同蕴");
+    syms.register_predicate("盛");
+    syms.register_causative_verb("绝");
+    syms.register_atom("执者");
+    syms.register_atom("所求竭步");
+
+    // 0. Longest-match protection: registered atomic symbols are never split
+    assert_eq!(lower_to_comb_expr("执者", &syms, false), CombExpr::Atom(String::from("执者")));
+    assert_eq!(lower_to_comb_expr("所求竭步", &syms, false), CombExpr::Atom(String::from("所求竭步")));
+
+    // 1. `所` patient image domain `Im(V)`
+    assert_eq!(
+        lower_to_comb_expr("所见", &syms, false),
+        CombExpr::SuoAdjoint {
+            verb: Box::new(CombExpr::Atom(String::from("见"))),
+            agent: None,
+        }
+    );
+    assert_eq!(
+        lower_to_comb_expr("主君所见", &syms, false),
+        CombExpr::SuoAdjoint {
+            verb: Box::new(CombExpr::Atom(String::from("见"))),
+            agent: Some(Box::new(CombExpr::Atom(String::from("主君")))),
+        }
+    );
+
+    // 2. `者` predicate fiber subset compression (including nested `所见者`)
+    assert_eq!(
+        lower_to_comb_expr("同蕴者", &syms, false),
+        CombExpr::ZheCompress {
+            pred: Box::new(CombExpr::Atom(String::from("同蕴"))),
+            carrier_hint: None,
+        }
+    );
+    assert!(matches!(
+        lower_to_comb_expr("所见者", &syms, false),
+        CombExpr::ZheCompress { .. }
+    ));
+
+    // 3. `使`/`令` causative lift (`绝其粮道`) + `FocusStack` resolution (unique vs equal-weight tie!)
+    let cut_comb = lower_to_comb_expr("绝其粮道", &syms, false);
+    assert!(matches!(cut_comb, CombExpr::SurgicalDo { .. }));
+    let mut focus_unique = FocusStack::new();
+    focus_unique.push_entry("赵军", "军", 1, FocusOrigin::ObjectDecl);
+    let resolved = resolve_comb_expr(&cut_comb, &focus_unique, &syms.records).expect("unique focus");
+    assert!(format!("{:?}", resolved).contains("赵军"));
+
+    let mut focus_tied = FocusStack::new();
+    focus_tied.push_equal_weight_group(
+        &[
+            (String::from("甲军"), String::from("军")),
+            (String::from("乙军"), String::from("军")),
+        ],
+        FocusOrigin::QuantifierBinder,
+    );
+    let ambig = resolve_comb_expr(&cut_comb, &focus_tied, &syms.records).unwrap_err();
+    assert_eq!(ambig.code, "E-WEN4-PRONOUN-AMBIG");
+    assert_eq!(ambig.candidates.len(), 2);
+
+    // 4. Arity-driven ZeroEllipsis on `施持以执甲` (omits 2nd arg `客 : 质物`)
+    let partial_call = lower_to_comb_expr("施持以执甲", &syms, false);
+    assert!(format!("{:?}", partial_call).contains("ZeroEllipsis"));
+    let mut focus_obj = FocusStack::new();
+    focus_obj.push_entry("瓷杯", "质物", 1, FocusOrigin::ObjectDecl);
+    let resolved_ellipsis = resolve_comb_expr(&partial_call, &focus_obj, &syms.records).unwrap();
+    assert!(format!("{:?}", resolved_ellipsis).contains("瓷杯"));
+    focus_obj.push_entry("玉碗", "质物", 1, FocusOrigin::ObjectDecl);
+    assert_eq!(
+        resolve_comb_expr(&partial_call, &focus_obj, &syms.records)
+            .unwrap_err()
+            .code,
+        "E-WEN4-PRONOUN-AMBIG"
+    );
+
+    // 5. `以` instrument binding & `于` carrier anchoring & Classical inversions
+    assert_eq!(
+        lower_to_comb_expr("以杯盛水", &syms, false),
+        CombExpr::InstrumentBind {
+            instrument: Box::new(CombExpr::Atom(String::from("杯"))),
+            verb: Box::new(CombExpr::Atom(String::from("盛"))),
+            object: Some(Box::new(CombExpr::Atom(String::from("水")))),
+        }
+    );
+    assert_eq!(
+        lower_to_comb_expr("唯水是盛", &syms, false),
+        CombExpr::RoleFlipApply {
+            verb: Box::new(CombExpr::Atom(String::from("盛"))),
+            patient_first: Box::new(CombExpr::Atom(String::from("水"))),
+            agent: None,
+        }
+    );
+    assert_eq!(
+        lower_to_comb_expr("水，杯盛之", &syms, false),
+        CombExpr::RoleFlipApply {
+            verb: Box::new(CombExpr::Atom(String::from("盛"))),
+            patient_first: Box::new(CombExpr::Atom(String::from("水"))),
+            agent: Some(Box::new(CombExpr::Atom(String::from("杯")))),
+        }
+    );
+}
+
+#[test]
+fn yu_three_regimes_composition_and_20_alpha_permutations_in_goal() {
+    let regimes = [
+        (
+            "scientific_continuum",
+            "微粒气",
+            "连续流",
+            "连续近似",
+            "宏量",
+            "离散分子碰撞",
+        ),
+        (
+            "cross_disciplinary_fishery_rl",
+            "渔场公地",
+            "奖惩习策",
+            "耗补类比",
+            "耗不逾补",
+            "生态再生极",
+        ),
+        (
+            "poetic_flame_emotion",
+            "烈焰",
+            "心绪",
+            "心火之喻",
+            "炽烈度",
+            "质量守恒",
+        ),
+    ];
+
     let mut budget = KernelBudget::default();
-    let src16 = read_corpus("16_stage_open_vessel_temp.wen4");
-    let src16b = read_corpus("16b_stage_open_alpha_isomorph.wen4");
+    for (label, src_d, tgt_d, yu_n, kept, disc) in regimes {
+        let ok_src = format!(
+            "立定域曰{src_d}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{tgt_d}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{src_d}至{tgt_d}，契{kept}，裂{disc}。\n\
+             立律曰保真律：凡甲属{src_d}，{yu_n}喻甲之{kept}同{yu_n}喻甲之{kept}。\n\
+             证：由自同，得之。毕。"
+        );
+        let rep = decode_wen4_module(&ok_src)
+            .unwrap_or_else(|e| panic!("{} ok failed: {} ({})", label, e.code, e.detail));
+        assert_eq!(rep.yu_bridges.len(), 1);
+        assert_eq!(rep.yu_bridges[0].preserved_qi, vec![String::from(kept)]);
+        assert_eq!(rep.yu_bridges[0].discarded_lieyun, vec![String::from(disc)]);
+        let frame = decode_goal_v2(&rep.all_goal_v2_bytes[0].1, &mut budget).unwrap();
+        assert!(frame.expected_taint.is_pure_s1());
 
-    let rep16 = decode_wen4_module(&src16).expect("C16 goal decode");
-    let rep16b = decode_wen4_module(&src16b).expect("C16b goal decode");
-    assert_eq!(rep16.all_goal_v2_bytes.len(), 1);
-    assert_eq!(rep16b.all_goal_v2_bytes.len(), 1);
-    assert_eq!(rep16.wall_taint, WallTaint::pure_s1());
-    assert_eq!(rep16b.wall_taint, WallTaint::pure_s1());
+        let bad_src = format!(
+            "立定域曰{src_d}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{tgt_d}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{src_d}至{tgt_d}，契{kept}，裂{disc}。\n\
+             立律曰越界律：凡甲属{src_d}，{yu_n}喻甲之{disc}同{yu_n}喻甲之{disc}。\n\
+             证：由自同，得之。毕。"
+        );
+        let err = decode_wen4_module(&bad_src)
+            .expect_err(&format!("{} bad must fail E-YU-BEYOND-BOUND", label));
+        assert_eq!(err.code, "E-YU-BEYOND-BOUND", "{}", label);
+    }
 
-    let f16 = &rep16.all_goal_frames[0].1;
-    let f16b = &rep16b.all_goal_frames[0].1;
-    assert_eq!(f16.root_id, f16b.root_id);
-    assert_eq!(f16.expected_ty, f16b.expected_ty);
-    assert_eq!(f16.expected_taint, f16b.expected_taint);
+    // Composition monotonicity: `yu2 ∘ yu1` shrinks `契` and monotonically unions `裂`
+    let yu1 = YuBridgeRecord {
+        id: 1,
+        name: String::from("喻一"),
+        source_domain: String::from("域甲"),
+        target_domain: String::from("域乙"),
+        preserved_qi: vec![String::from("契甲"), String::from("契乙")],
+        discarded_lieyun: vec![String::from("裂甲")],
+        discarded_consts: vec![101],
+        lax_slack: None,
+        taint: WallTaint::pure_s1(),
+    };
+    let yu2 = YuBridgeRecord {
+        id: 2,
+        name: String::from("喻二"),
+        source_domain: String::from("域乙"),
+        target_domain: String::from("域丙"),
+        preserved_qi: vec![String::from("契甲")],
+        discarded_lieyun: vec![String::from("裂乙")],
+        discarded_consts: vec![102],
+        lax_slack: None,
+        taint: WallTaint::pure_s1(),
+    };
+    let comp = compose_yu_ledgers(3, "喻合", &yu1, &yu2);
+    assert_eq!(comp.preserved_qi, vec![String::from("契甲")]);
+    assert_eq!(comp.discarded_lieyun, vec![String::from("裂甲"), String::from("裂乙")]);
+    assert_eq!(comp.discarded_consts, vec![101, 102]);
+
+    // 20+ α-permutations verify bit-identical structural behavior (zero Cyc word hardcoding!)
+    let tokens = [
+        "甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸", "子", "丑", "寅", "卯", "辰",
+        "巳", "午", "未", "申", "酉", "戌", "亥",
+    ];
+    let mut baseline_sig: Option<String> = None;
+    for i in 0..20 {
+        let s_dom = format!("源域{}", tokens[i]);
+        let t_dom = format!("靶域{}", tokens[(i + 1) % tokens.len()]);
+        let yu_n = format!("桥名{}", tokens[(i + 2) % tokens.len()]);
+        let kept = format!("保项{}", tokens[(i + 3) % tokens.len()]);
+        let disc = format!("失项{}", tokens[(i + 4) % tokens.len()]);
+
+        let ok_src = format!(
+            "立定域曰{s_dom}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{t_dom}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{s_dom}至{t_dom}，契{kept}，裂{disc}。\n\
+             立律曰保真：凡象属{s_dom}，{yu_n}喻象之{kept}同{yu_n}喻象之{kept}。\n\
+             证：由自同，得之。毕。"
+        );
+        let rep = decode_wen4_module(&ok_src).unwrap();
+        let frame = decode_goal_v2(&rep.all_goal_v2_bytes[0].1, &mut budget).unwrap();
+        let sig = erase_precond_names(&frame.expected_precond.expr);
+        if let Some(ref b) = baseline_sig {
+            assert_eq!(&sig, b, "α-permutation {} diverged", i);
+        } else {
+            baseline_sig = Some(sig);
+        }
+
+        let bad_src = format!(
+            "立定域曰{s_dom}，具{kept}、{disc}皆属自然数。\n\
+             立定域曰{t_dom}，具{kept}、{disc}皆属自然数。\n\
+             立喻曰{yu_n}，自{s_dom}至{t_dom}，契{kept}，裂{disc}。\n\
+             立律曰越界：凡象属{s_dom}，{yu_n}喻象之{disc}同{yu_n}喻象之{disc}。\n\
+             证：由自同，得之。毕。"
+        );
+        assert_eq!(decode_wen4_module(&bad_src).unwrap_err().code, "E-YU-BEYOND-BOUND");
+    }
+}
+
+#[test]
+fn corpus_c24_stage_open_goal_frame_and_g_atk2_isolation() {
+    let mut budget = KernelBudget::default();
+    let src24 = read_corpus("24_stage_open_vessel_temp.wen4");
+    let src24b = read_corpus("24b_stage_open_alpha_isomorph.wen4");
+
+    let rep24 = decode_wen4_module(&src24).expect("C24 goal decode");
+    let rep24b = decode_wen4_module(&src24b).expect("C24b goal decode");
+    assert_eq!(rep24.all_goal_v2_bytes.len(), 1);
+    assert_eq!(rep24b.all_goal_v2_bytes.len(), 1);
+    assert_eq!(rep24.wall_taint, WallTaint::pure_s1());
+    assert_eq!(rep24b.wall_taint, WallTaint::pure_s1());
+
+    let f24 = &rep24.all_goal_frames[0].1;
+    let f24b = &rep24b.all_goal_frames[0].1;
+    assert_eq!(f24.root_id, f24b.root_id);
+    assert_eq!(f24.expected_ty, f24b.expected_ty);
+    assert_eq!(f24.expected_taint, f24b.expected_taint);
 
     // G-ATK-2 proof isolation: changing 截面/破盲/覆验 clauses leaves DGOAL\x02 bit-for-bit identical!
-    let mutated_proof = src16.replace("破盲同器异温", "破盲空").replace("覆验环贯", "覆验环戾");
-    let rep_mut = decode_wen4_module(&mutated_proof).expect("C16 goal with altered proof");
+    let mutated_proof = src24.replace("破盲同器异温", "破盲空").replace("覆验环贯", "覆验环戾");
+    let rep_mut = decode_wen4_module(&mutated_proof).expect("C24 goal with altered proof");
     assert_eq!(
-        rep16.all_goal_v2_bytes[0].1,
+        rep24.all_goal_v2_bytes[0].1,
         rep_mut.all_goal_v2_bytes[0].1,
         "DGOAL v2 must ignore StageOpen proof witnesses"
     );

@@ -1658,9 +1658,9 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
     use daoli_seed::sealed_slab::{StageGluingStatus, StageId};
 
     let mut eng = SeedEngine::new();
-    let src16 = fs::read_to_string(corpus_dir().join("16_stage_open_vessel_temp.wen4")).unwrap();
+    let src16 = fs::read_to_string(corpus_dir().join("24_stage_open_vessel_temp.wen4")).unwrap();
     let src16b =
-        fs::read_to_string(corpus_dir().join("16b_stage_open_alpha_isomorph.wen4")).unwrap();
+        fs::read_to_string(corpus_dir().join("24b_stage_open_alpha_isomorph.wen4")).unwrap();
 
     // 1. Alpha-renaming invariance (`16 <-> 16b`) through live Op 10
     let r16 = call_engine(

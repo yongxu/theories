@@ -22,6 +22,9 @@ pub const S0_ATOMS: [&str; 16] = [
 /// 2 `L0+` exact rational (`BigRat`) stochastic atoms (`F5`).
 pub const L0_PLUS_ATOMS: [&str; 2] = ["混", "并"];
 
+/// 5 `L0+` algebraic differential-ring & `F7` rational interval calculus atoms (`导/夹/逼/指/取对`).
+pub const L0_PLUS_CALCULUS_ATOMS: [&str; 5] = ["导", "夹", "逼", "指", "取对"];
+
 /// Classical 4-wall epistemic labels (kept at length 4 for backward compatibility with `Op 0`).
 pub const FOUR_WALLS: [&str; 4] = ["理", "验", "愿", "闻"];
 
@@ -388,6 +391,14 @@ pub const CANON_TABLE: &[CanonDef] = &[
     CanonDef { glyph: "循", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["动", "极"], expr: "StepLoopOrStructuralInduction", s2_guard: "" },
     CanonDef { glyph: "闭", layer: 1, rank: 2, stratum: StratumTag::S1, deps: &["蕴", "凡"], expr: "Modal.Closed(凡甲乙, 同蕴(甲,乙) -> 然(甲) -> 然(乙))", s2_guard: "" },
     CanonDef { glyph: "合证", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["合"], expr: "AndIntro(合证左与右)", s2_guard: "" },
+    // First-class L1 lax functor `喻` & deterministic combinators on `I x 临` (`05-wen4-first-principles`)
+    CanonDef { glyph: "喻", layer: 1, rank: 2, stratum: StratumTag::S1, deps: &["映", "境", "覆", "分", "量"], expr: "L1.YuLaxFunctor(F, 契, ▼裂蕴, 量容)", s2_guard: "" },
+    CanonDef { glyph: "所", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["映", "有"], expr: "Comb.SuoAdjoint(Im(V) = {y | exists x, V(x,y)})", s2_guard: "" },
+    CanonDef { glyph: "者", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["域", "合"], expr: "Comb.ZheCompress({x : Carrier | P x})", s2_guard: "" },
+    CanonDef { glyph: "使", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["施", "动"], expr: "Comb.CausativeLift(target, pred -> do)", s2_guard: "" },
+    CanonDef { glyph: "令", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["映", "施"], expr: "Comb.LocalLetOrCausative(令)", s2_guard: "" },
+    CanonDef { glyph: "以", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["映", "合"], expr: "Comb.InstrumentBind(inst, verb, obj)", s2_guard: "" },
+    CanonDef { glyph: "于", layer: 1, rank: 1, stratum: StratumTag::S1, deps: &["域", "境"], expr: "Comb.CarrierAnchor(expr, anchor)", s2_guard: "" },
     // Legacy `04c` compatibility aliases (only consulted by legacy `Ops 1..9` inputs)
     CanonDef { glyph: "化", layer: 0, rank: 0, stratum: StratumTag::S1, deps: &[], expr: "Compat04c.Morph(split into 映/动 in 05)", s2_guard: "" },
     CanonDef { glyph: "迭", layer: 0, rank: 0, stratum: StratumTag::S1, deps: &[], expr: "Compat04c.Fix(split into 极/运/循 in 05)", s2_guard: "" },
@@ -510,6 +521,11 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "愿" => "Dao.Core.ParamIndep.notEntails",
         "混" => "Dao.Analysis.RationalStochasticSlice.convexMixDist",
         "并" => "Dao.Analysis.RationalStochasticSlice.IsIndependentProduct",
+        "导" => "Dao.Core.DifferentialRing.symDerivEqDualEval",
+        "夹" => "Dao.Analysis.RationalIntervalSlice.outwardRoundDyadicSound",
+        "逼" => "Dao.Analysis.RationalIntervalSlice.intervalLtSound",
+        "指" => "Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound",
+        "取对" => "Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound",
         "用" => "Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal",
         "运" => "Dao.Core.CoproductAndCovering.StepMachine",
         "循" => "Wen4TraceSoundness.runGlyphSeqAppend",
@@ -520,16 +536,23 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "子" | "元子" | "合子" => "Dao.Core.ScaleUnit.Zi",
         "探蕴" => "Dao.Core.Observation.Refines",
         "开维" => "Dao.Core.Openness.OpenDimExtension",
+        "喻" | "施喻" | "立喻曰" => "Dao.Core.CoproductAndCovering.YuLaxFunctor",
+        "所" => "Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff",
+        "者" => "Dao.Core.CoproductAndCovering.zheCompressFiberUniversal",
+        "使" | "令" => "Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation",
+        "以" | "于" => "Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp",
+        "其" => "Dao.Core.CoproductAndCovering.resolveFocus",
         _ => "Dao.Core.OpenSymbol",
     }
 }
 
 pub fn is_registered_operator(glyph: &str) -> bool {
     lookup_canon(glyph).is_some()
+        || L0_PLUS_CALCULUS_ATOMS.contains(&glyph)
         || SCALE_SUBOPS.contains(&glyph)
         || matches!(
             glyph,
-            "蕴" | "闭蕴" | "异蕴" | "探蕴" | "开维" | "子" | "元子" | "合子" | "活子" | "临" | "暂临" | "退临" | "临境" | "临文" | "理" | "不及"
+            "蕴" | "闭蕴" | "异蕴" | "探蕴" | "开维" | "子" | "元子" | "合子" | "活子" | "临" | "暂临" | "退临" | "临境" | "临文" | "理" | "不及" | "其" | "施喻" | "立喻曰"
         )
 }
 

@@ -120,7 +120,9 @@ const comp = checkModule(
   path.join(wenRoot, "web", "dist", "wen4_compiler_stage1.wasm"),
   "wen4_compiler_stage1.wasm"
 );
-assert.equal(comp.inst.exports.wen4_meta_fn_count(), 46);
+assert.equal(comp.inst.exports.wen4_meta_fn_count(), 141);
+assert.equal(typeof comp.inst.exports["wen4_alloc"], "function");
+assert.equal(typeof comp.inst.exports["wen4_compile"], "function");
 assert.equal(typeof comp.inst.exports["自举二阶编三阶"], "function");
 assert.equal(typeof comp.inst.exports["单次全流水线编译"], "function");
 assert.equal(typeof comp.inst.exports["一动分轨擦除全模块"], "function");

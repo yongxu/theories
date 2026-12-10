@@ -1,0 +1,204 @@
+#!/usr/bin/env node
+/**
+ * Unified Wen 4.0 (05-wen4-first-principles) full-stack acceptance runner.
+ *
+ * Usage:
+ *   node --no-maglev wen/tests/run_wen4_all.mjs
+ *   node --no-maglev wen/tests/run_wen4_all.mjs --skip-stage23
+ */
+
+import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const wenDir = path.resolve(__dirname, "..");
+const repoRoot = path.resolve(wenDir, "..");
+
+const args = new Set(process.argv.slice(2));
+const skipStage23 = args.has("--skip-stage23");
+
+function buildEnv(extra = {}) {
+  const cargoBin = path.join(os.homedir(), ".cargo", "bin");
+  const curPath = process.env.PATH || "";
+  const fullPath = curPath.includes(cargoBin) ? curPath : `${cargoBin}:${curPath}`;
+  return {
+    ...process.env,
+    PATH: fullPath,
+    PYTHONDONTWRITEBYTECODE: "1",
+    ...extra,
+  };
+}
+
+const py = process.env.PYTHON || "python3";
+const nodeBin = process.execPath;
+
+const steps = [
+  {
+    name: "architecture-gate",
+    cmd: py,
+    args: ["-B", "-O", "formal/scripts/check_architecture.py"],
+  },
+  {
+    name: "m6-zero-western-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/tests/verify_m6_zero_western_gate.py"],
+  },
+  {
+    name: "wen4-spec-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/spec/verify_wen4_spec.py"],
+  },
+  {
+    name: "wen4-corpus-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/tests/wen4_corpus/verify_wen4_corpus.py"],
+  },
+  {
+    name: "wen4-algebra-yu-corpus-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/tests/wen4_algebra_yu_corpus/verify_wen4_algebra_yu_corpus.py"],
+  },
+  {
+    name: "wen4-m3-port-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/wen4-li/verify_wen4_port.py"],
+  },
+  {
+    name: "wen4-kernel-src-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/wen4-kernel/verify_wen4_kernel_src.py"],
+  },
+  {
+    name: "wen4-compiler-src-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/wen4-compiler/verify_wen4_compiler_src.py"],
+  },
+  {
+    name: "cargo-test-wen4-workspace",
+    cmd: "cargo",
+    args: [
+      "test",
+      "--manifest-path",
+      "wen/Cargo.toml",
+      "-p",
+      "daoli-kernel-v2",
+      "-p",
+      "daoli-wen4-goal",
+      "-p",
+      "daoli-wen4-elab",
+      "-p",
+      "daoli-seed",
+    ],
+    extraEnv: { RUSTFLAGS: "-D warnings" },
+  },
+  {
+    name: "cargo-test-daoli-kernel-v2-wasm",
+    cmd: "cargo",
+    args: ["test", "--manifest-path", "wen/crates/daoli-kernel-v2-wasm/Cargo.toml"],
+    extraEnv: { RUSTFLAGS: "-D warnings" },
+  },
+  {
+    name: "cargo-test-daoli-wen4-exec",
+    cmd: "cargo",
+    args: ["test", "--manifest-path", "wen/crates/daoli-wen4-exec/Cargo.toml"],
+    extraEnv: { RUSTFLAGS: "-D warnings" },
+  },
+  {
+    name: "seed-engine-7gates",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_seed_engine_7gates.mjs", "--require-wasm"],
+  },
+  {
+    name: "seed-gate7-holdout",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_gate7_holdout.mjs"],
+  },
+  {
+    name: "seed-workbench-e2e",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_seed_workbench.mjs"],
+  },
+  {
+    name: "wen4-workbench-e2e",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_wen4_workbench.mjs"],
+  },
+  {
+    name: "daoli-wen4-exec-node-wasm",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/crates/daoli-wen4-exec/tests/verify_node_wasm.mjs"],
+  },
+  {
+    name: "wen4-stage2-stage3-bootstrap",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs"],
+    skipIf: () => skipStage23,
+  },
+  {
+    name: "seed-bridge-and-replayer",
+    cmd: py,
+    args: ["-B", "-O", "wen/bridge/test_seed_bridge_and_replayer.py"],
+  },
+  {
+    name: "referee-py-suite",
+    cmd: py,
+    args: ["-B", "-O", "-m", "unittest", "discover", "-s", "wen/referee-py", "-p", "test_referee_py.py"],
+    beforeRun: () => {
+      const targetWasm = path.join(wenDir, "target", "wasm32-unknown-unknown", "release", "daoli_kernel_wasm.wasm");
+      const distWasm = path.join(wenDir, "web", "dist", "daoli_kernel_wasm.wasm");
+      if (!existsSync(targetWasm) && existsSync(distWasm)) {
+        mkdirSync(path.dirname(targetWasm), { recursive: true });
+        copyFileSync(distWasm, targetWasm);
+      }
+    },
+  },
+];
+
+let passed = 0;
+let skipped = 0;
+const t0All = Date.now();
+
+console.log(`=== Wen 4.0 Full-Stack Acceptance Suite (skipStage23=${skipStage23}) ===`);
+
+for (const step of steps) {
+  if (step.skipIf && step.skipIf()) {
+    skipped += 1;
+    console.log(`[SKIP] ${step.name}`);
+    continue;
+  }
+  if (step.name === "wen4-stage2-stage3-bootstrap") {
+    const scriptPath = path.join(repoRoot, step.args[1]);
+    if (!existsSync(scriptPath)) {
+      console.error(`[FAIL] ${step.name}: missing ${step.args[1]}`);
+      process.exit(1);
+    }
+  }
+  if (step.beforeRun) {
+    step.beforeRun();
+  }
+  const t0 = Date.now();
+  const res = spawnSync(step.cmd, step.args, {
+    cwd: repoRoot,
+    env: buildEnv(step.extraEnv || {}),
+    encoding: "utf-8",
+    stdio: "pipe",
+  });
+  const ms = Date.now() - t0;
+  if (res.status !== 0) {
+    console.error(`[FAIL] ${step.name} (${ms} ms, exit=${res.status})`);
+    if (res.stdout) process.stderr.write(res.stdout);
+    if (res.stderr) process.stderr.write(res.stderr);
+    process.exit(res.status || 1);
+  }
+  passed += 1;
+  console.log(`[PASS] ${step.name.padEnd(32)} (${ms} ms)`);
+}
+
+const totalMs = Date.now() - t0All;
+console.log(
+  `[ALL PASS] run_wen4_all.mjs | passed=${passed} skipped=${skipped} failed=0 | total=${totalMs} ms`
+);

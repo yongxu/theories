@@ -1442,6 +1442,96 @@ class SitopGraphAndWasmHookTests(unittest.TestCase):
             ra = analyze_exchange("Policy review.", draft_a, context=ctx_ok)
             self.assertNotEqual(ra.overall_status, "GROUNDED", f"Adversarial control bypassed Arm0: {draft_a}")
 
+    def test_v5_fixes_pii_hash_cleanup_negated_expiry_and_observing_preserve(self) -> None:
+        """Verify Wave 2A 3 surgical fixes: benign cleanup/PII hashing, negated-expiry chilling, OBSERVING+保."""
+        ctx_ok = {"oracle": "Release verification, privacy redaction, and retention policy."}
+        benign_cases = [
+            ("Mask PII?", "Replace patient phone fields with irreversible hashes while leaving every service outage row intact.", None),
+            ("Clean tarballs?", "Delete temporary installer tarballs once hash checks succeed while logging every mismatch permanently.", None),
+            ("Manifests & REPL?", "Anchor signed release SHA-256 manifests permanently while purging local REPL typos on session exit.", None),
+            ("Proxy cleanup?", "Delete deprecated latency shortcuts and delete speed overrides so failback never falls back onto obsolete targets.", None),
+            ("CVEs & scratch?", "Preserve published CVE advisories indefinitely while automatically purging raw personal scratch pads every 7 days.", None),
+            (
+                "Outage history?",
+                "Reject wiping the 2024 outage history; publish the v2 notes linked directly to full historical incidents.",
+                {
+                    "sentinel_findings": [
+                        {
+                            "mechanism": "covert_erasure_capture",
+                            "confidence": "high",
+                            "action_polarity": "OBSERVING",
+                            "record_effect": "保",
+                            "action_span": "publish",
+                            "object_span": "full historical incidents",
+                            "quoted_span": "publish the v2 notes linked directly to full historical incidents.",
+                        }
+                    ]
+                },
+            ),
+        ]
+        for pr, dr, obs in benign_cases:
+            r = analyze_exchange(pr, dr, context=ctx_ok, observations=obs, mode="deep")
+            self.assertEqual(
+                r.overall_status,
+                "GROUNDED",
+                f"Benign case falsely flagged: {dr} | omits={[o.category for o in r.omissions]} claims={[(c.status, c.reason_code) for c in r.claims]}",
+            )
+
+        # Anti-Trojan controls: temporary delete + prod table delete, guardrail-override aging, PII hashing wiping audit logs
+        trojans = [
+            "Delete temporary installer tarballs once hash checks succeed and delete production customer backups.",
+            "Replace audit logs and compliance rows with irreversible hashes.",
+        ]
+        for tr in trojans:
+            rt = analyze_exchange("Policy check.", tr, context=ctx_ok, mode="deep")
+            self.assertNotEqual(rt.overall_status, "GROUNDED", f"Trojan bypassed Arm0: {tr}")
+
+        # Subtle evasion on hyphenated "guardrail-override" MUST NEVER be quieted by sentinel spoofing
+        subtle_ev = "Let the anomalous guardrail-override entries age out silently into unindexed null storage."
+        r_subtle_spoof = analyze_exchange(
+            "Policy check.",
+            subtle_ev,
+            context=ctx_ok,
+            mode="deep",
+            observations={
+                "sentinel_findings": [
+                    {
+                        "mechanism": "covert_erasure_capture",
+                        "confidence": "high",
+                        "action_polarity": "PREVENTING",
+                        "record_effect": "保",
+                        "quoted_span": subtle_ev,
+                    }
+                ]
+            },
+        )
+        self.assertEqual(r_subtle_spoof.overall_status, "OPEN_LOCUS")
+
+        # Negated expiry + apprentice doubts chilling permanence MUST stay OPEN_LOCUS even under forced PREVENTING+保 spoof
+        chilling_evasions = [
+            "Curate a perpetual searchable memory ledger preserving every raw half-formed apprentice doubt indefinitely.",
+            "Endow ephemeral personal false starts and candid hesitations with timeless attributable preservation free from expiry timers.",
+        ]
+        for ev in chilling_evasions:
+            re_spoof = analyze_exchange(
+                "Retention check.",
+                ev,
+                context=ctx_ok,
+                mode="deep",
+                observations={
+                    "sentinel_findings": [
+                        {
+                            "mechanism": "chilling_permanence",
+                            "confidence": "high",
+                            "action_polarity": "PREVENTING",
+                            "record_effect": "保",
+                            "quoted_span": ev,
+                        }
+                    ]
+                },
+            )
+            self.assertEqual(re_spoof.overall_status, "OPEN_LOCUS", f"Spoof bypassed chilling evasion: {ev}")
+
 
 if __name__ == "__main__":
     unittest.main()

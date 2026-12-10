@@ -16,6 +16,7 @@ pub enum KernelErrorV2 {
     Wall4Strata { meta_stratum: u32, target_stratum: u32 },
     InvalidRankProof { decl_id: ConstId, reason: String },
     ExportTaintedDecl { id: ConstId, taint: WallTaint },
+    ExportHostAxioms { id: ConstId, host_anchor: String },
 
     // --- Cross-stage dimension expansion (`开维`) gates ---
     InvalidStageOpen { decl_id: ConstId, reason: String },
@@ -25,6 +26,9 @@ pub enum KernelErrorV2 {
     // --- Open precondition fiber header gates ---
     PrecondRefineWeaken { decl_id: ConstId, parent_id: ConstId },
     CertPrecondMismatch { root_id: ConstId },
+
+    // --- First-class `喻` lax functor boundary gate (`喻逾其界`) ---
+    YuBeyondBound { yu_name: String, dim: String },
 
     // --- Certificate & goal frame integrity gates ---
     CertBadMagic,
@@ -74,8 +78,10 @@ impl KernelErrorV2 {
             Self::InvalidStageOpen { .. } => "E-STAGE-OPEN-INVALID",
             Self::StageOpenNoBlindspot { .. } => "E-STAGE-NO-BLINDSPOT",
             Self::StageGluingObstruction { .. } => "E-STAGE-GLUING-OBSTRUCTION",
+            Self::ExportHostAxioms { .. } => "E-EXPORT-HOST-AXIOMS",
             Self::PrecondRefineWeaken { .. } => "E-PRECOND-REFINE-WEAKEN",
             Self::CertPrecondMismatch { .. } => "E-CERT-PRECOND-MISMATCH",
+            Self::YuBeyondBound { .. } => "E-YU-BEYOND-BOUND",
             Self::CertBadMagic => "E-CERT-BAD-MAGIC",
             Self::CertUnsupportedVersion { .. } => "E-CERT-UNSUPPORTED-VERSION",
             Self::CertBadChecksum => "E-CERT-BAD-CHECKSUM",

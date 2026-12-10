@@ -30,7 +30,7 @@ fn extract_quoted(s: &str) -> Option<String> {
     Some(rest[..end].to_string())
 }
 
-/// Parse Chinese numerals (`零`, `一`..`九`, `十`, `一百二十八`, `二百五十五`, `负一`, etc.).
+/// Parse Chinese numerals (`零`, `一`..`九`, `十`, `一百二十八`, `十二万三千四百五十六`, `负一`, etc.).
 pub fn parse_chinese_numeral(s: &str) -> Option<i64> {
     let s = s.trim();
     if s.is_empty() {
@@ -48,6 +48,7 @@ pub fn parse_chinese_numeral(s: &str) -> Option<i64> {
         return None;
     }
     let mut total: i64 = 0;
+    let mut section: i64 = 0;
     let mut cur: i64 = 0;
     let mut saw_any = false;
     for ch in body.chars() {
@@ -69,22 +70,48 @@ pub fn parse_chinese_numeral(s: &str) -> Option<i64> {
             saw_any = true;
             continue;
         }
-        let mult = match ch {
-            '十' => 10,
-            '百' => 100,
-            '千' => 1000,
-            '万' => 10000,
+        match ch {
+            '十' => {
+                let coeff = if cur == 0 { 1 } else { cur };
+                section = section.checked_add(coeff.checked_mul(10)?)?;
+                cur = 0;
+                saw_any = true;
+            }
+            '百' => {
+                let coeff = if cur == 0 { 1 } else { cur };
+                section = section.checked_add(coeff.checked_mul(100)?)?;
+                cur = 0;
+                saw_any = true;
+            }
+            '千' => {
+                let coeff = if cur == 0 { 1 } else { cur };
+                section = section.checked_add(coeff.checked_mul(1000)?)?;
+                cur = 0;
+                saw_any = true;
+            }
+            '万' => {
+                let sec = section.checked_add(cur)?;
+                let coeff = if sec == 0 { 1 } else { sec };
+                total = total.checked_add(coeff.checked_mul(10_000)?)?;
+                section = 0;
+                cur = 0;
+                saw_any = true;
+            }
+            '亿' => {
+                let sec = section.checked_add(cur)?;
+                let coeff = if sec == 0 { 1 } else { sec };
+                total = total.checked_add(coeff.checked_mul(100_000_000)?)?;
+                section = 0;
+                cur = 0;
+                saw_any = true;
+            }
             _ => return None,
-        };
-        let coeff = if cur == 0 { 1 } else { cur };
-        total = total.checked_add(coeff.checked_mul(mult)?)?;
-        cur = 0;
-        saw_any = true;
+        }
     }
     if !saw_any {
         return None;
     }
-    total = total.checked_add(cur)?;
+    total = total.checked_add(section)?.checked_add(cur)?;
     Some(if neg { -total } else { total })
 }
 
@@ -332,8 +359,11 @@ fn split_body_clauses(body: &str) -> Vec<BodyClause> {
             continue;
         }
         if ch == '\n' {
-            if quote_depth == 0 && cur.trim().ends_with('：') {
-                flush(&mut out, &mut cur, &mut cur_indent);
+            if quote_depth == 0 {
+                let t = cur.trim();
+                if t.ends_with('：') || t.ends_with('，') {
+                    flush(&mut out, &mut cur, &mut cur_indent);
+                }
             }
             at_line_start = true;
             line_indent = 0;
@@ -405,14 +435,22 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         return ExecExpr::IntLit(0);
     }
 
-    // 0. Exact atomic constants, Chinese numerals, known ADT constructors, and 0-arg functions
-    //    MUST be recognized BEFORE infix operator splitting so identifiers like `步数逾限错`
-    //    or `阶参异数错` are never split on `逾` / `异`!
+    // 0. Exact atomic constants, single-char codepoint literals `字「X」`, Chinese numerals,
+    //    known ADT constructors, and 0-arg functions MUST be recognized BEFORE infix operator splitting!
     match s {
         "然" | "通" | "判然" | "全等" => return ExecExpr::IntLit(1),
         "否" | "判否" | "空字列" | "空序阵" => return ExecExpr::IntLit(0),
         "缺" => return ExecExpr::IntLit(-1),
+        "取堆顶" => return ExecExpr::HeapTop,
         _ => {}
+    }
+    if let Some(after_zi) = s.strip_prefix("字「") {
+        if let Some(inner) = after_zi.strip_suffix('」') {
+            let mut chars = inner.chars();
+            if let (Some(ch), None) = (chars.next(), chars.next()) {
+                return ExecExpr::IntLit(ch as u32 as i64);
+            }
+        }
     }
     if let Some(n) = parse_chinese_numeral(s) {
         return ExecExpr::IntLit(n);
@@ -451,11 +489,22 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         }
     }
 
-    // 0c. Positional record literal (`<RecordName>以<args>`) or ADT constructor app (`<Ctor>以<args>`)
-    //     or function call (`<Fn>以<args>`) when the prefix BEFORE the first `以` is an exact
-    //     record / constructor / function name!
+    // 0c. Memory intrinsics, positional record literals, ADT constructor apps, or function calls
+    //     when the prefix BEFORE the first `以` is an exact intrinsic / record / ctor / function!
     if let Some((head_s, args_s)) = s.split_once('以') {
         let head = head_s.trim();
+        match head {
+            "取字节" => {
+                return ExecExpr::LoadU8(Box::new(parse_expr_env(args_s, env)));
+            }
+            "取长整" => {
+                return ExecExpr::LoadI64(Box::new(parse_expr_env(args_s, env)));
+            }
+            "分堆" => {
+                return ExecExpr::HeapAlloc(Box::new(parse_expr_env(args_s, env)));
+            }
+            _ => {}
+        }
         if let Some(field_names) = env.known_records.get(head) {
             let mut values: Vec<ExecExpr> = split_call_args(args_s)
                 .into_iter()
@@ -485,6 +534,58 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
             return ExecExpr::Call {
                 callee: head.to_string(),
                 args,
+            };
+        }
+    }
+
+    // 0d. Combinator lowering for Track B expressions:
+    //     - OVS inversion `唯<arg>是<fn>` -> Call(fn, [arg])
+    //     - Preposed instrument `以<inst><fn>[<obj>]` -> Call(fn, [inst, obj?])
+    //     - Carrier anchor `<fn>于<arg>` -> Call(fn, [arg])
+    if let Some(after_wei) = s.strip_prefix('唯') {
+        if let Some((arg_s, fn_s)) = after_wei.split_once('是') {
+            let fn_name = fn_s.trim();
+            if !arg_s.trim().is_empty() && env.known_fns.iter().any(|f| f == fn_name) {
+                return ExecExpr::Call {
+                    callee: fn_name.to_string(),
+                    args: vec![parse_expr_env(arg_s, env)],
+                };
+            }
+        }
+    }
+    if let Some(after_yi) = s.strip_prefix('以') {
+        let mut best: Option<(usize, &str)> = None;
+        for f in env.known_fns {
+            if let Some(pos) = after_yi.find(f.as_str()) {
+                if pos > 0
+                    && best.map_or(true, |(bp, bf)| {
+                        pos < bp || (pos == bp && f.len() > bf.len())
+                    })
+                {
+                    best = Some((pos, f.as_str()));
+                }
+            }
+        }
+        if let Some((pos, fn_name)) = best {
+            let inst_s = after_yi[..pos].trim();
+            let obj_s = after_yi[pos + fn_name.len()..].trim();
+            let mut args = vec![parse_expr_env(inst_s, env)];
+            if !obj_s.is_empty() {
+                args.push(parse_expr_env(obj_s, env));
+            }
+            return ExecExpr::Call {
+                callee: fn_name.to_string(),
+                args,
+            };
+        }
+    }
+    if let Some((head_s, anchor_s)) = s.split_once('于') {
+        let head = head_s.trim();
+        let anchor = anchor_s.trim();
+        if !head.is_empty() && !anchor.is_empty() && env.known_fns.iter().any(|f| f == head) {
+            return ExecExpr::Call {
+                callee: head.to_string(),
+                args: vec![parse_expr_env(anchor, env)],
             };
         }
     }
@@ -595,60 +696,149 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
     }
 
     // 9. Field projection `<base>之<field>`
-    if let Some((base_s, field_s)) = s.rsplit_once('之') {
-        let b = base_s.trim();
-        let f = field_s.trim();
-        if !b.is_empty() && !f.is_empty() {
-            return ExecExpr::FieldGet {
-                base: Box::new(parse_expr_env(b, env)),
-                field: f.to_string(),
-            };
-        }
+    if let Some((base_s, field_s)) = split_top_op_last(s, "之") {
+        return ExecExpr::FieldGet {
+            base: Box::new(parse_expr_env(base_s, env)),
+            field: field_s.to_string(),
+        };
     }
 
     ExecExpr::Var(s.to_string())
 }
 
-fn split_top_op<'a>(s: &'a str, op: &str) -> Option<(&'a str, &'a str)> {
-    let idx = s.find(op)?;
-    let lhs = s[..idx].trim();
-    let rhs = s[idx + op.len()..].trim();
-    if lhs.is_empty() || rhs.is_empty() {
-        return None;
+fn op_boundary_ok(s: &str, idx: usize, op: &str) -> bool {
+    let prev = s[..idx].chars().next_back();
+    let next = s[idx + op.len()..].chars().next();
+    match op {
+        // Avoid matching `或` inside `位或` / `位异或`!
+        "或" => !matches!(prev, Some('位' | '异')),
+        // Avoid matching `异` inside `位异或` or `异于`!
+        "异" => prev != Some('位') && next != Some('于'),
+        // Avoid matching `逾` inside `不逾`!
+        "逾" => prev != Some('不'),
+        // Avoid matching `右移` inside `算术右移`!
+        "右移" => prev != Some('术'),
+        _ => true,
     }
-    Some((lhs, rhs))
+}
+
+fn split_top_op<'a>(s: &'a str, op: &str) -> Option<(&'a str, &'a str)> {
+    let mut q = 0usize;
+    let mut pos = 0usize;
+    while pos < s.len() {
+        let rest = &s[pos..];
+        let ch = rest.chars().next().unwrap();
+        if ch == '「' {
+            q += 1;
+            pos += ch.len_utf8();
+            continue;
+        }
+        if ch == '」' {
+            q = q.saturating_sub(1);
+            pos += ch.len_utf8();
+            continue;
+        }
+        if q == 0 && rest.starts_with(op) && op_boundary_ok(s, pos, op) {
+            let lhs = s[..pos].trim();
+            let rhs = s[pos + op.len()..].trim();
+            if !lhs.is_empty() && !rhs.is_empty() {
+                return Some((lhs, rhs));
+            }
+        }
+        pos += ch.len_utf8();
+    }
+    None
 }
 
 fn split_top_op_last<'a>(s: &'a str, op: &str) -> Option<(&'a str, &'a str)> {
-    let idx = s.rfind(op)?;
-    let lhs = s[..idx].trim();
-    let rhs = s[idx + op.len()..].trim();
-    if lhs.is_empty() || rhs.is_empty() {
-        return None;
+    let mut q = 0usize;
+    let mut pos = 0usize;
+    let mut found: Option<(&'a str, &'a str)> = None;
+    while pos < s.len() {
+        let rest = &s[pos..];
+        let ch = rest.chars().next().unwrap();
+        if ch == '「' {
+            q += 1;
+            pos += ch.len_utf8();
+            continue;
+        }
+        if ch == '」' {
+            q = q.saturating_sub(1);
+            pos += ch.len_utf8();
+            continue;
+        }
+        if q == 0 && rest.starts_with(op) && op_boundary_ok(s, pos, op) {
+            let lhs = s[..pos].trim();
+            let rhs = s[pos + op.len()..].trim();
+            if !lhs.is_empty() && !rhs.is_empty() {
+                found = Some((lhs, rhs));
+            }
+        }
+        pos += ch.len_utf8();
     }
-    Some((lhs, rhs))
+    found
 }
 
 fn split_call_args(args_s: &str) -> Vec<String> {
     let mut out = Vec::new();
-    for part in args_s.split('、') {
-        if let Some((a, b)) = part.split_once('与') {
-            let ta = trim_punct(a);
-            let tb = trim_punct(b);
-            if !ta.is_empty() {
-                out.push(ta.to_string());
-            }
-            if !tb.is_empty() {
-                out.push(tb.to_string());
-            }
-        } else {
-            let t = trim_punct(part);
+    let mut cur = String::new();
+    let mut q = 0usize;
+    let chars: Vec<char> = args_s.chars().collect();
+    let mut i = 0usize;
+    while i < chars.len() {
+        let ch = chars[i];
+        if ch == '「' {
+            q += 1;
+            cur.push(ch);
+        } else if ch == '」' {
+            q = q.saturating_sub(1);
+            cur.push(ch);
+        } else if q == 0 && ch == '、' {
+            let t = trim_punct(&cur);
             if !t.is_empty() {
                 out.push(t.to_string());
             }
+            cur.clear();
+        } else if q == 0 && ch == '与' && (i == 0 || chars[i - 1] != '位') {
+            let t = trim_punct(&cur);
+            if !t.is_empty() {
+                out.push(t.to_string());
+            }
+            cur.clear();
+        } else {
+            cur.push(ch);
         }
+        i += 1;
+    }
+    let t = trim_punct(&cur);
+    if !t.is_empty() {
+        out.push(t.to_string());
     }
     out
+}
+
+fn split_once_unquoted<'a>(s: &'a str, pat: &str) -> Option<(&'a str, &'a str)> {
+    let mut q = 0usize;
+    let mut pos = 0usize;
+    while pos < s.len() {
+        let rest = &s[pos..];
+        let ch = rest.chars().next().unwrap();
+        if ch == '「' {
+            q += 1;
+            pos += ch.len_utf8();
+            continue;
+        }
+        if ch == '」' {
+            q = q.saturating_sub(1);
+            pos += ch.len_utf8();
+            continue;
+        }
+        if q == 0 && rest.starts_with(pat) {
+            return Some((&s[..pos], &s[pos + pat.len()..]));
+        }
+        pos += ch.len_utf8();
+    }
+    None
 }
 
 /// Parse a sequence of simple comma-separated statements (e.g. `令左器为甲数，令右器为乙数`).
@@ -664,14 +854,14 @@ fn parse_simple_stmts(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
         return out;
     }
 
-    // Handle `若<cond>则<then>[，不然[则]<else>]`
+    // Handle top-level `若<cond>则<then>[，不然[则]<else>]`
     if let Some(rest) = trimmed.strip_prefix('若') {
-        if let Some((cond_s, after_ze)) = rest.split_once('则') {
-            let (then_s, else_s) = if let Some((t, e)) = after_ze.split_once("，不然则") {
+        if let Some((cond_s, after_ze)) = split_once_unquoted(rest, "则") {
+            let (then_s, else_s) = if let Some((t, e)) = split_once_unquoted(after_ze, "，不然则") {
                 (t, Some(e))
-            } else if let Some((t, e)) = after_ze.split_once("，不然") {
+            } else if let Some((t, e)) = split_once_unquoted(after_ze, "，不然") {
                 (t, Some(e))
-            } else if let Some((t, e)) = after_ze.split_once("不然") {
+            } else if let Some((t, e)) = split_once_unquoted(after_ze, "不然") {
                 (t, Some(e))
             } else {
                 (after_ze, None)
@@ -690,22 +880,46 @@ fn parse_simple_stmts(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
         }
     }
 
-    // Split comma-separated sequential actions (`令...，令...`, `易...，返...`)
+    // Split comma-separated sequential actions (`令...，令...`, `易...，返...`, `写字节以...与...`)
     for piece in split_comma_respecting_quotes(trimmed) {
         let p = trim_punct(&piece);
         if p.is_empty() {
             continue;
         }
+        if p.starts_with('若') && split_once_unquoted(p, "则").is_some() {
+            out.extend(parse_simple_stmts(p, env));
+            continue;
+        }
+        if let Some(rest) = p.strip_prefix("写字节以") {
+            let args = split_call_args(rest);
+            if args.len() >= 2 {
+                out.push(ExecStmt::StoreU8 {
+                    addr: parse_expr_env(&args[0], env),
+                    val: parse_expr_env(&args[1], env),
+                });
+                continue;
+            }
+        }
+        if let Some(rest) = p.strip_prefix("写长整以") {
+            let args = split_call_args(rest);
+            if args.len() >= 2 {
+                out.push(ExecStmt::StoreI64 {
+                    addr: parse_expr_env(&args[0], env),
+                    val: parse_expr_env(&args[1], env),
+                });
+                continue;
+            }
+        }
         if let Some(rest) = p.strip_prefix('令') {
-            if let Some((lhs, rhs)) = rest.split_once('为') {
+            if let Some((lhs, rhs)) = split_once_unquoted(rest, "为") {
                 let name = lhs.trim().to_string();
                 let expr = parse_expr_env(rhs, env);
                 out.push(ExecStmt::Let { name, expr });
                 continue;
             }
         }
-        if let Some(rest) = p.strip_prefix('易') {
-            if let Some((lhs, rhs)) = rest.split_once('为') {
+        if let Some(rest) = p.strip_prefix('易').or_else(|| p.strip_prefix('使')) {
+            if let Some((lhs, rhs)) = split_once_unquoted(rest, "为") {
                 let lhs_t = lhs.trim();
                 let expr = parse_expr_env(rhs, env);
                 if let Some((base, field)) = lhs_t.rsplit_once('之') {
@@ -774,10 +988,13 @@ fn split_comma_respecting_quotes(s: &str) -> Vec<String> {
             let nt = next_str.trim_start();
             if nt.starts_with('令')
                 || nt.starts_with('易')
+                || nt.starts_with('使')
                 || nt.starts_with('返')
                 || nt.starts_with('若')
                 || nt.starts_with("辞曰")
                 || nt.starts_with("立返")
+                || nt.starts_with("写字节")
+                || nt.starts_with("写长整")
             {
                 out.push(cur.trim().to_string());
                 cur.clear();
@@ -885,9 +1102,9 @@ fn parse_branch_block(
             *pos += 1;
             let (cond, match_tag, body_str) = if let Some(after_shu) = after_huo.strip_prefix('属')
             {
-                let (tag_s, rest) = after_shu.split_once('，').unwrap_or((after_shu, ""));
+                let (tag_s, rest) = split_once_unquoted(after_shu, "，").unwrap_or((after_shu, ""));
                 (None, Some(tag_s.trim().to_string()), rest)
-            } else if let Some((cond_s, rest)) = after_huo.split_once('，') {
+            } else if let Some((cond_s, rest)) = split_once_unquoted(after_huo, "，") {
                 (Some(parse_expr_env(cond_s, env)), None, rest)
             } else {
                 (None, None, after_huo)
@@ -1097,6 +1314,8 @@ pub fn parse_wen4_sources(sources: &[(&str, &str)]) -> Result<ParsedModule, Exec
                 text: extract_quoted(blk).unwrap_or_else(|| blk.clone()),
                 wall: WallTaint::s3(),
             });
+        } else if blk.starts_with("立喻曰") {
+            // Track A / L1 first-class `喻` lax functor bridge: cleanly skipped in Track B WASM erasure.
         } else if blk.starts_with("立纪年曰") {
             let wall = if blk.contains("隶验") {
                 WallTaint::s2()

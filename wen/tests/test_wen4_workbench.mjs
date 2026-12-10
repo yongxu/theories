@@ -192,17 +192,20 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
-  // Test all 5 genres across 9 presets
+  // Test all 5 genres across 12 presets
   const expectedChecks = [
     { id: 'c01', title: '器守不竭', verdictSub: '定', leanExport: true },
     { id: 'c05', title: '理二述理一', verdictSub: '定', leanExport: true },
     { id: 'c08', title: '更相减损运', verdictSub: '定', leanExport: false },
-    { id: 'c09', title: '瓷杯开温维', verdictSub: '定', leanExport: true },
     { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', leanExport: false },
     { id: 'c11', title: '寒驿共炉', verdictSub: '定', leanExport: false },
     { id: 'c13', title: '拿之五态', verdictSub: '五态完备', leanExport: false },
     { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', leanExport: false },
     { id: 'c14', title: '混并硬币', verdictSub: '定', leanExport: true },
+    { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
+    { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
+    { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
+    { id: 'c24', title: '瓷杯开温维', verdictSub: '定', leanExport: true },
   ];
 
   for (const item of expectedChecks) {
@@ -232,11 +235,11 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
         );
       }
     }
-    if (item.id === 'c09') {
+    if (item.id === 'c24') {
       const stageTr = res.transitions.find(
         (t) => (t.glyph === '立开维曰' || t.glyph === '开维') && t.delta_change?.stage_morph,
       );
-      assert.ok(stageTr, 'Preset c09 must emit stage_morph transition');
+      assert.ok(stageTr, 'Preset c24 must emit stage_morph transition');
       assert.equal(stageTr.delta_change.stage_morph.promoted_s1, true);
     }
   }
@@ -246,6 +249,23 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   const f5Text = doc.collectText(doc.getElementById('w4-f5-panel'));
   assert.ok(f5Text.includes('TV = 1/2'), 'F5 panel must display exact TV = 1/2');
   assert.ok(f5Text.includes('1/4') && f5Text.includes('0/1'), 'F5 panel must render exact BigRat fractions 1/4 and 0/1');
+
+  // Verify F7 Calculus & `归图` Provenance panel on c16 / c17 / c18
+  doc.getElementById('w4-preset-c16').dispatch('click');
+  doc.getElementById('w4-f7-eval-btn').dispatch('click');
+  const f7Text16 = doc.collectText(doc.getElementById('w4-f7-panel'));
+  assert.ok(f7Text16.includes('导(微分环)') && f7Text16.includes('INTERVAL_OVERLAP_UNSEPARATED'));
+  assert.ok(f7Text16.includes('DOMAIN_GUARD_NONPOS_LN'));
+
+  doc.getElementById('w4-preset-c18').dispatch('click');
+  const c18Res = ctrl.state.sessionResult;
+  assert.equal(c18Res.kernel_v2_cert.uses_host_analysis, true);
+  assert.equal(c18Res.kernel_v2_cert.lean4_export_error, 'E-EXPORT-HOST-AXIOMS');
+  const guituText18 = doc.collectText(doc.getElementById('w4-guitu-panel'));
+  assert.ok(guituText18.includes('uses_host_analysis=true') && guituText18.includes('E-EXPORT-HOST-AXIOMS'));
+  assert.ok(guituText18.includes('Dao.Analysis.Dynamics.smoothStepDescent'));
+  doc.getElementById('w4-export-lean-btn').dispatch('click');
+  assert.ok(doc.getElementById('w4-lean-out').textContent.includes('E-EXPORT-HOST-AXIOMS'));
 
   // Verify Turing step axis & fuel exhaustion on `更相减损运` (c08)
   doc.getElementById('w4-preset-c08').dispatch('click');
@@ -507,12 +527,12 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     liveCtrl.selectGlyphIndex(0);
     liveCtrl.selectGlyphIndex(liveRes.transitions.length - 1);
   }
-  // Drill down ZoomSpan on live WASM `c13` (`拿之五态`) and verify live `c09` stage_morph
-  const liveC09 = liveCtrl.loadPreset('c09');
-  const liveStageTr = liveC09.transitions.find(
+  // Drill down ZoomSpan on live WASM `c13` (`拿之五态`) and verify live `c24` stage_morph
+  const liveC24 = liveCtrl.loadPreset('c24');
+  const liveStageTr = liveC24.transitions.find(
     (t) => (t.glyph === '立开维曰' || t.glyph === '开维') && t.delta_change?.stage_morph,
   );
-  assert.ok(liveStageTr, 'Live WASM c09 must emit stage_morph transition');
+  assert.ok(liveStageTr, 'Live WASM c24 must emit stage_morph transition');
   assert.equal(liveStageTr.delta_change.stage_morph.promoted_s1, true);
   const liveC13 = liveCtrl.loadPreset('c13');
   const liveZoomIdx = liveC13.transitions.findIndex((t) => t.zoom_span?.has_subtape);
@@ -523,6 +543,10 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     liveDoc.collectText(liveDoc.getElementById('w4-zoom-subtape')).includes('[L0#1]'),
     'Live WASM ZoomSpan atomic drilldown must render L0 micro-frames',
   );
+  const liveC17 = liveCtrl.loadPreset('c17');
+  assert.equal(liveC17.f7_report.source_mode, 'LIVE_SEED_WASM_OP16');
+  assert.equal(liveC17.f7_report.overlap_compare.verdict, '缺');
+  assert.equal(liveC17.f7_report.domain_guard.error_code, 'DOMAIN_GUARD_NONPOS_LN');
   const kernelV2WasmPath = path.join(WEB_DIR, 'dist/daoli_kernel_v2_wasm.wasm');
   let kv2Note = '';
   if (existsSync(kernelV2WasmPath)) {
@@ -530,7 +554,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 9-preset E2E + ZoomSpan atomic drilldown verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 12-preset E2E + F7/归图 + 开维 + ZoomSpan verified`);
 }
 
 async function main() {
