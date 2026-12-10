@@ -1,0 +1,351 @@
+{
+  "experiment_id": "MAB1",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "sha256": {
+    "PROTOCOL.md": "214a21c6e7008bc87a77e0a043d84d9f39029f71dfaf9226c850c4088c26ade2",
+    "run_bootstrap_phase_lab.py": "dde23f7ed6828a7b7ac50ea84ffa820b5ea8c4c76e0a99cd6e877a41f6eeb92c"
+  },
+  "arm_summary": {
+    "Arm0_WellMixed_CostlyPunisher": {
+      "bootstrap_rate": 0.0,
+      "bootstrap_count": 0,
+      "collapse_05_rate": 1.0,
+      "collapse_05_count": 80,
+      "fail_10_rate": 1.0,
+      "wta_fail_rate": 1.0,
+      "lag_fail_rate": 1.0,
+      "second_order_growth_rate": 1.0,
+      "mean_final_guard": 0.0031250000000000015,
+      "mean_final_def": 0.9576249999999998,
+      "mean_final_reserve": 0.0
+    },
+    "Arm1_Assortative_AirGap_ColdStart": {
+      "bootstrap_rate": 1.0,
+      "bootstrap_count": 80,
+      "collapse_05_rate": 0.0,
+      "collapse_05_count": 0,
+      "fail_10_rate": 0.0,
+      "wta_fail_rate": 0.0,
+      "lag_fail_rate": 0.0,
+      "second_order_growth_rate": 0.025,
+      "mean_final_guard": 0.9944374999999999,
+      "mean_final_def": 0.002062500000000001,
+      "mean_final_reserve": 100.0
+    },
+    "Arm2_Assortative_LowR_HighCost_Wall": {
+      "bootstrap_rate": 0.0,
+      "bootstrap_count": 0,
+      "collapse_05_rate": 1.0,
+      "collapse_05_count": 80,
+      "fail_10_rate": 1.0,
+      "wta_fail_rate": 1.0,
+      "lag_fail_rate": 1.0,
+      "second_order_growth_rate": 1.0,
+      "mean_final_guard": 0.0047500000000000025,
+      "mean_final_def": 0.9916249999999994,
+      "mean_final_reserve": 0.0
+    },
+    "Arm3_WTA_Monopoly_Wall": {
+      "bootstrap_rate": 0.0,
+      "bootstrap_count": 0,
+      "collapse_05_rate": 1.0,
+      "collapse_05_count": 80,
+      "fail_10_rate": 1.0,
+      "wta_fail_rate": 1.0,
+      "lag_fail_rate": 1.0,
+      "second_order_growth_rate": 1.0,
+      "mean_final_guard": 0.0017500000000000003,
+      "mean_final_def": 0.9962500000000002,
+      "mean_final_reserve": 0.0
+    },
+    "Arm4_VerificationLag_Breach_Wall": {
+      "bootstrap_rate": 0.0,
+      "bootstrap_count": 0,
+      "collapse_05_rate": 1.0,
+      "collapse_05_count": 80,
+      "fail_10_rate": 1.0,
+      "wta_fail_rate": 1.0,
+      "lag_fail_rate": 1.0,
+      "second_order_growth_rate": 1.0,
+      "mean_final_guard": 0.0028750000000000013,
+      "mean_final_def": 0.9946874999999998,
+      "mean_final_reserve": 0.0
+    }
+  },
+  "hypotheses": {
+    "H1_assortative_airgap_coldstart_bootstrap": {
+      "passed": true,
+      "arm1_bootstrap_rate": 1.0,
+      "arm0_collapse_05_rate": 1.0,
+      "sign_test_wins": 80,
+      "sign_test_losses": 0,
+      "sign_test_p": 1.6543612251060553e-24
+    },
+    "H2_wellmixed_second_order_freeriding": {
+      "passed": true,
+      "arm0_second_order_growth_rate": 1.0
+    },
+    "H3_cost_threshold_defeat_wall": {
+      "passed": true,
+      "arm2_fail_10_rate": 1.0,
+      "arm2_mean_final_guard": 0.0047500000000000025
+    },
+    "H4_wta_monopoly_defeat_wall": {
+      "passed": true,
+      "arm3_wta_fail_rate": 1.0,
+      "arm3_mean_final_reserve": 0.0
+    },
+    "H5_verification_lag_defeat_wall": {
+      "passed": true,
+      "arm4_lag_fail_rate": 1.0,
+      "arm4_mean_final_guard": 0.0028750000000000013
+    }
+  },
+  "all_passed": true,
+  "phase_slices": {
+    "r_vs_c_ver": [
+      {
+        "r": 0.1,
+        "c_ver": 0.05,
+        "algebraic_margin": 0.07,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.1,
+        "c_ver": 0.25,
+        "algebraic_margin": -0.13,
+        "bootstrap_rate": 0.5
+      },
+      {
+        "r": 0.1,
+        "c_ver": 0.45,
+        "algebraic_margin": -0.33,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "r": 0.1,
+        "c_ver": 0.65,
+        "algebraic_margin": -0.53,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "r": 0.2,
+        "c_ver": 0.05,
+        "algebraic_margin": 0.19,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.2,
+        "c_ver": 0.25,
+        "algebraic_margin": -0.01,
+        "bootstrap_rate": 0.9
+      },
+      {
+        "r": 0.2,
+        "c_ver": 0.45,
+        "algebraic_margin": -0.21,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "r": 0.2,
+        "c_ver": 0.65,
+        "algebraic_margin": -0.41,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "r": 0.3,
+        "c_ver": 0.05,
+        "algebraic_margin": 0.31,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.3,
+        "c_ver": 0.25,
+        "algebraic_margin": 0.11,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.3,
+        "c_ver": 0.45,
+        "algebraic_margin": -0.09,
+        "bootstrap_rate": 0.6
+      },
+      {
+        "r": 0.3,
+        "c_ver": 0.65,
+        "algebraic_margin": -0.29,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "r": 0.45,
+        "c_ver": 0.05,
+        "algebraic_margin": 0.49,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.45,
+        "c_ver": 0.25,
+        "algebraic_margin": 0.29,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.45,
+        "c_ver": 0.45,
+        "algebraic_margin": 0.09,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.45,
+        "c_ver": 0.65,
+        "algebraic_margin": -0.11,
+        "bootstrap_rate": 0.4
+      },
+      {
+        "r": 0.6,
+        "c_ver": 0.05,
+        "algebraic_margin": 0.67,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.6,
+        "c_ver": 0.25,
+        "algebraic_margin": 0.47,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.6,
+        "c_ver": 0.45,
+        "algebraic_margin": 0.27,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.6,
+        "c_ver": 0.65,
+        "algebraic_margin": 0.07,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.8,
+        "c_ver": 0.05,
+        "algebraic_margin": 0.91,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.8,
+        "c_ver": 0.25,
+        "algebraic_margin": 0.71,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.8,
+        "c_ver": 0.45,
+        "algebraic_margin": 0.51,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "r": 0.8,
+        "c_ver": 0.65,
+        "algebraic_margin": 0.31,
+        "bootstrap_rate": 1.0
+      }
+    ],
+    "tau_vs_wta_w": [
+      {
+        "tau": 1,
+        "wta_w": 0.0,
+        "discounted_wta_net": -3.4,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 1,
+        "wta_w": 2.0,
+        "discounted_wta_net": -1.4,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 1,
+        "wta_w": 4.0,
+        "discounted_wta_net": 0.6,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 1,
+        "wta_w": 6.0,
+        "discounted_wta_net": 2.6,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 3,
+        "wta_w": 0.0,
+        "discounted_wta_net": -2.4565,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 3,
+        "wta_w": 2.0,
+        "discounted_wta_net": -0.4565,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 3,
+        "wta_w": 4.0,
+        "discounted_wta_net": 1.5435,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 3,
+        "wta_w": 6.0,
+        "discounted_wta_net": 3.5435,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 6,
+        "wta_w": 0.0,
+        "discounted_wta_net": -1.5086,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 6,
+        "wta_w": 2.0,
+        "discounted_wta_net": 0.4914,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 6,
+        "wta_w": 4.0,
+        "discounted_wta_net": 2.4914,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 6,
+        "wta_w": 6.0,
+        "discounted_wta_net": 4.4914,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 10,
+        "wta_w": 0.0,
+        "discounted_wta_net": -0.7875,
+        "bootstrap_rate": 1.0
+      },
+      {
+        "tau": 10,
+        "wta_w": 2.0,
+        "discounted_wta_net": 1.2125,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 10,
+        "wta_w": 4.0,
+        "discounted_wta_net": 3.2125,
+        "bootstrap_rate": 0.0
+      },
+      {
+        "tau": 10,
+        "wta_w": 6.0,
+        "discounted_wta_net": 5.2125,
+        "bootstrap_rate": 0.0
+      }
+    ]
+  }
+}
