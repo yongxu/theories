@@ -16,6 +16,7 @@
 | **`operator-fiber-full-picture/`** | [`FULL-PICTURE.zh.md`](operator-fiber-full-picture/FULL-PICTURE.zh.md) | **算子纤维全景图**：数学科学基础、物理认知生命、和声实践、对抗反例与原初原理深化（6 篇） |
 | **`wenli-ultimate-form/`** | [`ULTIMATE-FORM.zh.md`](wenli-ultimate-form/ULTIMATE-FORM.zh.md) | **文理终极形态推演**：算子纤维、活文正典与自举求值器的统一形态笔记 |
 | **`radical-operator-compendium/`** | [`RADICAL-OPERATOR-SYSTEM.zh.md`](radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md) | **214 部首算子全集与映射字典**：康熙部首算子体系与 [`kangxi_214_operators.json`](radical-operator-compendium/kangxi_214_operators.json)（另见 [`../../wen/spec/kangxi_214_operators.json`](../../wen/spec/kangxi_214_operators.json)） |
+| **`chinese-compound-dynamics/`** | [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md) | **现代汉语双音节复合词多尺度动力学与《文》交互架构**：`Dao.Core.CompoundDynamics`、`CCD1`（`N=210`）与只读镜 `compound_dynamics_v1.json` 的四尺度统一设计（另见 [`../../wen/spec/compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json)） |
 
 ---
 

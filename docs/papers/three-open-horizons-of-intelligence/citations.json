@@ -1,0 +1,73 @@
+{
+  "paper": "three-open-horizons-of-intelligence",
+  "version": "1.0",
+  "lean_anchors": [
+    {"id": "AH_nfl", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 281, "kind": "theorem", "decl": "nflOffSampleInvolutionWall"},
+    {"id": "AH_crypto", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 337, "kind": "theorem", "decl": "cryptographicChaosForbidsQuotient"},
+    {"id": "AH_scramble_w", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 369, "kind": "theorem", "decl": "scramblingBitCubeWitness"},
+    {"id": "AH_local_comp", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 500, "kind": "theorem", "decl": "localCompositionalityBeatsExponentialWall"},
+    {"id": "AH_sym_orbit", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 524, "kind": "theorem", "decl": "symmetryOrbitCollapsesSampleComplexity"},
+    {"id": "AH_comp_uncert", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 547, "kind": "theorem", "decl": "compressibilityPriorUncertifiableByFiniteData"},
+    {"id": "AH_frozen_vs_embodied", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 731, "kind": "theorem", "decl": "frozenSlowStateDriftWallVsEmbodiedCoBecoming"},
+    {"id": "AH_embodied_w", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 785, "kind": "theorem", "decl": "embodiedVsFrozenWitness"},
+    {"id": "AH_behav_indist", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 805, "kind": "theorem", "decl": "behavioralIndistinguishabilityRefutesInternalCert"},
+    {"id": "AH_func_not_internal", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 840, "kind": "theorem", "decl": "functionalLawNotEntailsInternalPred"},
+    {"id": "AH_behav_twin_w", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 859, "kind": "theorem", "decl": "behavioralTwinIndepWitness"},
+    {"id": "AH_dag_parity", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1007, "kind": "theorem", "decl": "boundedDepthDagParityWall"},
+    {"id": "AH_hop_chain", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1124, "kind": "theorem", "decl": "boundedHopCausalChainWall"},
+    {"id": "AH_scratch_lifts", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1190, "kind": "theorem", "decl": "externalizedScratchpadLiftsFixedDepth"},
+    {"id": "AH_faithful_quot", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1245, "kind": "theorem", "decl": "faithfulScratchpadQuotientIff"},
+    {"id": "AH_lossy_scratch", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1256, "kind": "theorem", "decl": "lossyScratchpadRefutesRecurrence"},
+    {"id": "AH_fin_hist", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1270, "kind": "theorem", "decl": "finiteAdaptiveHistoryNeverCertifies"},
+    {"id": "AH_not_normative", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1283, "kind": "theorem", "decl": "adaptiveArchitectureNotEntailsNormativeWay"},
+    {"id": "OP_spacetime_3plus1", "file": "formal/Dao/Analysis/Operational.lean", "line": 1843, "kind": "theorem", "decl": "conditionalSpacetimeWindow3Plus1"},
+    {"id": "OP_ehrenfest", "file": "formal/Dao/Analysis/Operational.lean", "line": 1739, "kind": "theorem", "decl": "ehrenfestRadialStabilityDichotomy"},
+    {"id": "RN_two_scale", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 561, "kind": "theorem", "decl": "twoTimescaleRetentionTube"},
+    {"id": "AI_lin_attn_gd", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 901, "kind": "theorem", "decl": "linearAttentionEqOneStepGd"},
+    {"id": "SL_lora_2r", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 477, "kind": "theorem", "decl": "loraTangentRankTwoRBound"},
+    {"id": "CG_kxor_grad", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 220, "kind": "theorem", "decl": "kXorZeroLinearGradientWall"},
+    {"id": "CG_ood_flat", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 586, "kind": "theorem", "decl": "oodFlatnessFiberSplitWall"},
+    {"id": "CG_fin_prefix", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 618, "kind": "theorem", "decl": "finiteGrokkingPrefixNeverCertifies"},
+    {"id": "ME_cone_proj", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 418, "kind": "theorem", "decl": "multiEosLcpIffConeProjection"},
+    {"id": "ME_iss_viab", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 2690, "kind": "theorem", "decl": "multiEosIssStabilityTubeViability"},
+    {"id": "ME_cross_escape", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 3178, "kind": "theorem", "decl": "multiEosCrossModeHardeningEscapeWall"}
+  ],
+  "empirical_anchors": {
+    "tests_ledger": {
+      "file": "empirical/TESTS.md",
+      "required_markers": ["WL-B123", "parity-order-reduction-lab", "NEVER_CERTIFIED_BY_FINITE_LOGS", "EX3-H1", "EMP1-E3"]
+    },
+    "emp1_e2": {
+      "file": "empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md",
+      "required_markers": ["E2b_H1_long_horizon_adamw_learns_parity3", "DEFEATED", "0.6683 < 0.85"]
+    },
+    "meos1": {
+      "file": "empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md",
+      "required_markers": ["6 / 7 VERIFIED, 1 / 7 DEFEATED", "0.002849", "+0.28586", "-0.45155"]
+    },
+    "ex2_ex6": {
+      "file": "empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "required_markers": ["EX3-GPU", "H1 DEFEATED", "NEVER_CERTIFIED_BY_FINITE_LOGS"]
+    },
+    "llm_paper": {
+      "file": "docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
+      "required_markers": ["0.028571", "EX7-H3", "CONV2-H3"]
+    },
+    "nea_n8_n10": {
+      "file": "empirical/ecological/neuro-executive-allostasis-lab/RESULTS.md",
+      "required_markers": ["NEVER_CERTIFIED_BY_FINITE_LOGS", "PARAM_INDEP_UNDECIDABLE"]
+    },
+    "emp1_e3": {
+      "file": "empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
+      "required_markers": ["0 / 5 PASS", "5 / 5 DEFEATED", "Zenodo"]
+    },
+    "emp1_e3_v3": {
+      "file": "empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md",
+      "required_markers": ["0 PASS", "0 DEFEATED", "2 VOID", "5014942"]
+    },
+    "hvw1_readme": {
+      "file": "empirical/human/human-validation-workbench/README.md",
+      "required_markers": ["awaiting_human_run", "lean_anchors == []"]
+    }
+  }
+}

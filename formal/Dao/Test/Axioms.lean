@@ -7,14 +7,16 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all 15 `Dao.Core` modules plus the 3
+Enforces the `0`-axiom `Init`-only contract across all `21` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `20` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all 7 `Dao.Analysis`
-modules and the 7 Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
-1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory module
+`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
+submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
+1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
-   `CoproductAndCovering`, `CausalPosetAndFeedback`, `Witnesses`), every analysis module
+   `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
+   `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -430,6 +432,272 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.CoproductAndCovering.precondPullbackSectionIff' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.precondPullbackSectionIff
+
+-- `Dao.Core.CompoundDynamics`
+/-- info: 'Dao.Core.CompoundDynamics.monadicShiftCollision' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.monadicShiftCollision
+
+/-- info: 'Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates
+
+/-- info: 'Dao.Core.CompoundDynamics.binaryMinimalityWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.binaryMinimalityWitness
+
+/-- info: 'Dao.Core.CompoundDynamics.symmetricProductBlindToOrder' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.symmetricProductBlindToOrder
+
+/-- info: 'Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap
+
+/-- info: 'Dao.Core.CompoundDynamics.narrowingAndSpanningDuality' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.narrowingAndSpanningDuality
+
+/-- info: 'Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles
+
+/-- info: 'Dao.Core.CompoundDynamics.negationDoesNotSpawnConjugate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.negationDoesNotSpawnConjugate
+
+/-- info: 'Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis
+
+/-- info: 'Dao.Core.CompoundDynamics.conflictAxisWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.conflictAxisWitness
+
+/-- info: 'Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift
+
+/-- info: 'Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery
+
+-- `Dao.Core.AttentionAndCompression`
+/-- info: 'Dao.Core.AttentionAndCompression.sliceIntersectionMonotone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.sliceIntersectionMonotone
+
+/-- info: 'Dao.Core.AttentionAndCompression.redundantSliceAddsNoFocus' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.redundantSliceAddsNoFocus
+
+/-- info: 'Dao.Core.AttentionAndCompression.orthogonalSliceRefinesFocus' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.orthogonalSliceRefinesFocus
+
+/-- info: 'Dao.Core.AttentionAndCompression.focusEmergesAtIntersection' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.focusEmergesAtIntersection
+
+/-- info: 'Dao.Core.AttentionAndCompression.triSliceFocalEmergenceWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.triSliceFocalEmergenceWitness
+
+/-- info: 'Dao.Core.AttentionAndCompression.focusIsCutRelative' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.focusIsCutRelative
+
+/-- info: 'Dao.Core.AttentionAndCompression.attentionZoomInVsZoomOutDuality' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.attentionZoomInVsZoomOutDuality
+
+/-- info: 'Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost
+
+/-- info: 'Dao.Core.AttentionAndCompression.compiledTwoSliceWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.compiledTwoSliceWitness
+
+/-- info: 'Dao.Core.AttentionAndCompression.pigeonholeForcesLossyCompression' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.pigeonholeForcesLossyCompression
+
+/-- info: 'Dao.Core.AttentionAndCompression.cachedCompressionInducesAutomatedInattention' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.cachedCompressionInducesAutomatedInattention
+
+/-- info: 'Dao.Core.AttentionAndCompression.missingDimsCountLowerBound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.missingDimsCountLowerBound
+
+/-- info: 'Dao.Core.AttentionAndCompression.compressionAttentionCapacityWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.compressionAttentionCapacityWall
+
+/-- info: 'Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction
+
+/-- info: 'Dao.Core.AttentionAndCompression.tokenDriftDecompressionWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.tokenDriftDecompressionWitness
+
+/-- info: 'Dao.Core.AttentionAndCompression.allOldSlicesFailOnNovelSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.allOldSlicesFailOnNovelSplit
+
+/-- info: 'Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis
+
+/-- info: 'Dao.Core.AttentionAndCompression.novelDriftRefutesOldSlices' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.novelDriftRefutesOldSlices
+
+/-- info: 'Dao.Core.AttentionAndCompression.finiteFocusHistoryNeverCertifiesCompression' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.finiteFocusHistoryNeverCertifiesCompression
+
+/-- info: 'Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority
+
+-- `Dao.Core.IntersubjectiveField`
+/-- info: 'Dao.Core.IntersubjectiveField.nodeDeterminedByIncidentSlices' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.nodeDeterminedByIncidentSlices
+
+/-- info: 'Dao.Core.IntersubjectiveField.emergentGraphCoheresOfFiberRespecting' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.emergentGraphCoheresOfFiberRespecting
+
+/-- info: 'Dao.Core.IntersubjectiveField.emergentNodeSplitRefutesClosedCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.emergentNodeSplitRefutesClosedCert
+
+/-- info: 'Dao.Core.IntersubjectiveField.mutualConstitutionWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.mutualConstitutionWitness
+
+/-- info: 'Dao.Core.IntersubjectiveField.faithfulFieldImageGuidesViableAction' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.faithfulFieldImageGuidesViableAction
+
+/-- info: 'Dao.Core.IntersubjectiveField.fieldImageNeverEqualsExhaustiveField' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.fieldImageNeverEqualsExhaustiveField
+
+/-- info: 'Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice
+
+/-- info: 'Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase
+
+/-- info: 'Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase
+
+/-- info: 'Dao.Core.IntersubjectiveField.intersubjectiveTrilemmaWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.intersubjectiveTrilemmaWitness
+
+/-- info: 'Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony
+
+/-- info: 'Dao.Core.IntersubjectiveField.sealedMapRefutedByDiagonalOpenness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.sealedMapRefutedByDiagonalOpenness
+
+/-- info: 'Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance
+
+/-- info: 'Dao.Core.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents
+
+/-- info: 'Dao.Core.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity
+
+/-- info: 'Dao.Core.IntersubjectiveField.fieldImageIlluminatesWithoutCoercingBeing' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.IntersubjectiveField.fieldImageIlluminatesWithoutCoercingBeing
+
+-- `Dao.Core.ImpermanentBecoming`
+/-- info: 'Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch
+
+/-- info: 'Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName
+
+/-- info: 'Dao.Core.ImpermanentBecoming.shiftingCutLanguageWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.shiftingCutLanguageWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.nonCommutingCutsRefuteStaticProperties' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.nonCommutingCutsRefuteStaticProperties
+
+/-- info: 'Dao.Core.ImpermanentBecoming.disturbingCutTwoBitWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.disturbingCutTwoBitWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.complementaryCutsForbidJointSharpness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.complementaryCutsForbidJointSharpness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.complementaryFourStateWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.complementaryFourStateWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.frozenWorldTrivialReflexSuffices' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.frozenWorldTrivialReflexSuffices
+
+/-- info: 'Dao.Core.ImpermanentBecoming.pureChaosDestroysSlicePolicy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.pureChaosDestroysSlicePolicy
+
+/-- info: 'Dao.Core.ImpermanentBecoming.chaoticFiberSplitRefutesCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.chaoticFiberSplitRefutesCert
+
+/-- info: 'Dao.Core.ImpermanentBecoming.pureChaosWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.pureChaosWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.livingImpermanenceCorridorWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.livingImpermanenceCorridorWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.fixationSelfSealingBlindCycle' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.fixationSelfSealingBlindCycle
+
+/-- info: 'Dao.Core.ImpermanentBecoming.coBecomingBreaksFixationLock' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.coBecomingBreaksFixationLock
+
+/-- info: 'Dao.Core.ImpermanentBecoming.fixationVsCoBecomingWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.fixationVsCoBecomingWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.coupledFeedbackPreservesHostGfp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.coupledFeedbackPreservesHostGfp
+
+/-- info: 'Dao.Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf
+
+/-- info: 'Dao.Core.ImpermanentBecoming.subMassOnlyProxyBlindToHostCollapse' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.subMassOnlyProxyBlindToHostCollapse
+
+/-- info: 'Dao.Core.ImpermanentBecoming.decoupledProliferationWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.decoupledProliferationWitness
+
+/-- info: 'Dao.Core.ImpermanentBecoming.finiteBecomingHistoryNeverCertifiesEternity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.finiteBecomingHistoryNeverCertifiesEternity
+
+/-- info: 'Dao.Core.ImpermanentBecoming.becomingDynamicsNotEntailsNormativeWay' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ImpermanentBecoming.becomingDynamicsNotEntailsNormativeWay
+
+-- `Dao.Core.AdaptiveHorizons`
+/-- info: 'Dao.Core.AdaptiveHorizons.nflOffSampleInvolutionWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.nflOffSampleInvolutionWall
+
+/-- info: 'Dao.Core.AdaptiveHorizons.cryptographicChaosForbidsQuotient' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.cryptographicChaosForbidsQuotient
+
+/-- info: 'Dao.Core.AdaptiveHorizons.scramblingBitCubeWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.scramblingBitCubeWitness
+
+/-- info: 'Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall
+
+/-- info: 'Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity
+
+/-- info: 'Dao.Core.AdaptiveHorizons.compressibilityPriorUncertifiableByFiniteData' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.compressibilityPriorUncertifiableByFiniteData
+
+/-- info: 'Dao.Core.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming
+
+/-- info: 'Dao.Core.AdaptiveHorizons.embodiedVsFrozenWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.embodiedVsFrozenWitness
+
+/-- info: 'Dao.Core.AdaptiveHorizons.behavioralIndistinguishabilityRefutesInternalCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.behavioralIndistinguishabilityRefutesInternalCert
+
+/-- info: 'Dao.Core.AdaptiveHorizons.functionalLawNotEntailsInternalPred' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.functionalLawNotEntailsInternalPred
+
+/-- info: 'Dao.Core.AdaptiveHorizons.behavioralTwinIndepWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.behavioralTwinIndepWitness
+
+/-- info: 'Dao.Core.AdaptiveHorizons.boundedDepthDagParityWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.boundedDepthDagParityWall
+
+/-- info: 'Dao.Core.AdaptiveHorizons.boundedHopCausalChainWall' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.boundedHopCausalChainWall
+
+/-- info: 'Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth
+
+/-- info: 'Dao.Core.AdaptiveHorizons.faithfulScratchpadQuotientIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.faithfulScratchpadQuotientIff
+
+/-- info: 'Dao.Core.AdaptiveHorizons.lossyScratchpadRefutesRecurrence' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.lossyScratchpadRefutesRecurrence
+
+/-- info: 'Dao.Core.AdaptiveHorizons.finiteAdaptiveHistoryNeverCertifies' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.finiteAdaptiveHistoryNeverCertifies
+
+/-- info: 'Dao.Core.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.AdaptiveHorizons.adaptiveArchitectureNotEntailsNormativeWay
 
 -- `Dao.Core.Witnesses`
 /-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/
@@ -988,6 +1256,11 @@ run_cmd do
     `Dao.Core.CoproductAndCovering,
     `Dao.Core.CausalPosetAndFeedback,
     `Dao.Core.DifferentialRing,
+    `Dao.Core.CompoundDynamics,
+    `Dao.Core.AttentionAndCompression,
+    `Dao.Core.IntersubjectiveField,
+    `Dao.Core.ImpermanentBecoming,
+    `Dao.Core.AdaptiveHorizons,
     `Dao.Core.Witnesses,
     `Dao.Analysis,
     `Dao.Analysis.Operational,

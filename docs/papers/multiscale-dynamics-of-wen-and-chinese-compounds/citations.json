@@ -1,0 +1,222 @@
+{
+  "schema_version": "multiscale-wen-compounds-citations-v1",
+  "paper_id": "multiscale-dynamics-of-wen-and-chinese-compounds",
+  "epistemic_firewalls": {
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+    "readonly_ui_lens_only": true,
+    "never_enters_kernel_or_solver": true
+  },
+  "lean_anchors": [
+    {
+      "id": "L01",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.monadicShiftCollision",
+      "kind": "theorem",
+      "line": 69,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L02",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.binaryKernelIntersectionSeparates",
+      "kind": "theorem",
+      "line": 89,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L03",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.binaryMinimalityWitness",
+      "kind": "theorem",
+      "line": 133,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L04",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.symmetricProductBlindToOrder",
+      "kind": "theorem",
+      "line": 177,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L05",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap",
+      "kind": "theorem",
+      "line": 201,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L06",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.narrowingAndSpanningDuality",
+      "kind": "theorem",
+      "line": 220,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L07",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles",
+      "kind": "theorem",
+      "line": 280,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L08",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.negationDoesNotSpawnConjugate",
+      "kind": "theorem",
+      "line": 349,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L09",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis",
+      "kind": "def",
+      "line": 382,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L10",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.conflictAxisWitness",
+      "kind": "def",
+      "line": 426,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L11",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.blackBoxSealBlindsInternalDrift",
+      "kind": "theorem",
+      "line": 447,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L12",
+      "file": "formal/Dao/Core/CompoundDynamics.lean",
+      "symbol": "Dao.Core.CompoundDynamics.asymmetricCompanionPreservesRecovery",
+      "kind": "theorem",
+      "line": 512,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L13",
+      "file": "formal/Dao/Core/Observation.lean",
+      "symbol": "Dao.Core.Observation.agreeRefutesClosedCert",
+      "kind": "theorem",
+      "line": 258,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L14",
+      "file": "formal/Dao/Core/Observation.lean",
+      "symbol": "Dao.Core.Observation.wideningRefinesSeparates",
+      "kind": "theorem",
+      "line": 287,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L15",
+      "file": "formal/Dao/Core/Persistence.lean",
+      "symbol": "Dao.Core.Persistence.neutralPairGfpViability",
+      "kind": "theorem",
+      "line": 615,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L16",
+      "file": "formal/Dao/Core/Openness.lean",
+      "symbol": "Dao.Core.Openness.endogenousSigmaGenesis",
+      "kind": "def",
+      "line": 660,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L17",
+      "file": "formal/Dao/Core/ScaleUnit.lean",
+      "symbol": "Dao.Core.ScaleUnit.ziCoherenceIffYunNoSplit",
+      "kind": "theorem",
+      "line": 521,
+      "axioms": "Init-only (0 axioms)"
+    },
+    {
+      "id": "L18",
+      "file": "formal/Dao/Core/SituationOperator.lean",
+      "symbol": "Dao.Core.SituationOperator.situationNarrowComp",
+      "kind": "theorem",
+      "line": 583,
+      "axioms": "Init-only (0 axioms)"
+    }
+  ],
+  "spec_assertions": {
+    "kangxi_214_operators": {
+      "file": "wen/spec/kangxi_214_operators.json",
+      "readonly_ui_lens_only": true,
+      "never_enters_kernel_or_solver": true,
+      "total_radicals": 214,
+      "tier_a": 75,
+      "tier_b": 125,
+      "tier_c": 14,
+      "cognate_roots": 28,
+      "canon_05_and_seed_glyphs": 91,
+      "orthographic_conflations": 14
+    },
+    "slot_fiber_atlas": {
+      "file": "wen/spec/slot_fiber_atlas.json",
+      "syntactic_slots": 19,
+      "glyphs": 28
+    },
+    "compound_dynamics_v1": {
+      "file": "wen/spec/compound_dynamics_v1.json",
+      "readonly_ui_lens_only": true,
+      "never_enters_kernel_or_solver": true,
+      "multiscale_ladder": 4,
+      "formation_mechanisms": 8,
+      "compositional_mechanisms": 7,
+      "non_compositional_buckets": 1,
+      "order_asymmetry_axes": 4,
+      "reverse_stress_test_findings": 5,
+      "canonical_exemplars": 38
+    },
+    "wen4_canon_05": {
+      "file": "wen/spec/wen4_canon_05.json",
+      "l0_pure_atoms": 16,
+      "l0_plus_stochastic_atoms": 2,
+      "causal_poset_and_feedback_ops": 3,
+      "l0_plus_calculus_atoms": 5,
+      "l0_plus_plus_quantum_ops": 5,
+      "four_wall_guardrail": 5
+    }
+  },
+  "empirical_ccd1": {
+    "results_file": "empirical/linguistic/chinese-compound-dynamics/results.json",
+    "total_entries": 210,
+    "unique_surface_words": 210,
+    "pass_count": 5,
+    "defeated_count": 1,
+    "outcome": "mixed",
+    "min_length_clearing": 2,
+    "load_n1_ratio": "100/13",
+    "load_n2_ratio": "1/169",
+    "s1_non_comp_count": 15,
+    "s1_non_comp_ratio": "1/4",
+    "disyllabic_non_comp_count": 21,
+    "disyllabic_non_comp_ratio": "7/60",
+    "s1_s3_s4_comp_total": 104,
+    "s1_s3_s4_comp_narrowing": 20,
+    "s2_non_symmetric_pairs": 24,
+    "s2_total_pairs": 30,
+    "s3_structured_count": 35,
+    "s3_total": 36,
+    "s4_compositional_count": 24,
+    "s4_narrowing_only_count": 5,
+    "s5_mean_noun_hom_ratio": "149/15",
+    "s5_mean_verb_hom_ratio": "74/15",
+    "h6_verdict": "DEFEATED"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "paper_id": "nature-of-attention-and-compression",
+  "title_zh": "注意与压缩的本质：多维切面交截出焦、算子折叠杠杆与自动化失明边界",
+  "title_en": "The Nature of Attention and Compression: Emergent Focus from Orthogonal Slice Intersection, Cached Operator Leverage, and the Automated Inattention Wall",
+  "epistemic_firewalls": {
+    "finite_prefix_wall": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "normative_open_wall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+    "linguistic_lens_isolation": "readonly_ui_lens_only"
+  },
+  "lean_anchors": [
+    {"id": "AC01", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 80, "kind": "structure", "decl": "Dao.Core.AttentionAndCompression.SliceFamily", "axioms": []},
+    {"id": "AC02", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 85, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.focusFiber", "axioms": []},
+    {"id": "AC03", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 107, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.sliceIntersectionMonotone", "axioms": []},
+    {"id": "AC04", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 114, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.redundantSliceAddsNoFocus", "axioms": []},
+    {"id": "AC05", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 132, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.orthogonalSliceRefinesFocus", "axioms": []},
+    {"id": "AC06", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 151, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.focusEmergesAtIntersection", "axioms": []},
+    {"id": "AC07", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 188, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.triSliceFocalEmergenceWitness", "axioms": []},
+    {"id": "AC08", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 241, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.focusIsCutRelative", "axioms": []},
+    {"id": "AC09", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 272, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.polarSpan", "axioms": []},
+    {"id": "AC10", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 276, "kind": "structure", "decl": "Dao.Core.AttentionAndCompression.ConjugateAxisWitness", "axioms": []},
+    {"id": "AC11", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 289, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.attentionZoomInVsZoomOutDuality", "axioms": []},
+    {"id": "AC12", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 305, "kind": "structure", "decl": "Dao.Core.AttentionAndCompression.CompiledToken", "axioms": []},
+    {"id": "AC13", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 312, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.onlineSliceEvalCost", "axioms": []},
+    {"id": "AC14", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 317, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.compiledLookupCost", "axioms": []},
+    {"id": "AC15", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 362, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost", "axioms": []},
+    {"id": "AC16", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 436, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.compiledTwoSliceWitness", "axioms": []},
+    {"id": "AC17", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 448, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.pigeonholeForcesLossyCompression", "axioms": []},
+    {"id": "AC18", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 468, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.cachedCompressionInducesAutomatedInattention", "axioms": []},
+    {"id": "AC19", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 577, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.countUncovered", "axioms": []},
+    {"id": "AC20", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 647, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.missingDimsCountLowerBound", "axioms": []},
+    {"id": "AC21", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 660, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.compressionAttentionCapacityWall", "axioms": []},
+    {"id": "AC22", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 683, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction", "axioms": []},
+    {"id": "AC23", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 740, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.tokenDriftDecompressionWitness", "axioms": []},
+    {"id": "AC24", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 764, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.allOldSlicesFailOnNovelSplit", "axioms": []},
+    {"id": "AC25", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 783, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis", "axioms": []},
+    {"id": "AC26", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 791, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.novelDriftRefutesOldSlices", "axioms": []},
+    {"id": "AC27", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 807, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.finiteFocusHistoryNeverCertifiesCompression", "axioms": []},
+    {"id": "AC28", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 822, "kind": "theorem", "decl": "Dao.Core.AttentionAndCompression.attentionGeometryNotEntailsNormativePriority", "axioms": []},
+    {"id": "CD01", "file": "formal/Dao/Core/CompoundDynamics.lean", "line": 133, "kind": "theorem", "decl": "Dao.Core.CompoundDynamics.binaryMinimalityWitness", "axioms": []},
+    {"id": "CD02", "file": "formal/Dao/Core/CompoundDynamics.lean", "line": 280, "kind": "theorem", "decl": "Dao.Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles", "axioms": []},
+    {"id": "CD03", "file": "formal/Dao/Core/CompoundDynamics.lean", "line": 382, "kind": "def", "decl": "Dao.Core.CompoundDynamics.conflictReprojectionSpawnsAxis", "axioms": []},
+    {"id": "CR01", "file": "formal/Dao/Core/Openness.lean", "line": 660, "kind": "def", "decl": "Dao.Core.Openness.endogenousSigmaGenesis", "axioms": []},
+    {"id": "CR02", "file": "formal/Dao/Core/Composition.lean", "line": 572, "kind": "theorem", "decl": "Dao.Core.Composition.natPigeonholeBounded", "axioms": []},
+    {"id": "CR03", "file": "formal/Dao/Core/ScaleUnit.lean", "line": 2217, "kind": "theorem", "decl": "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection", "axioms": []},
+    {"id": "LN01", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 162, "kind": "theorem", "decl": "Dao.Learning.AttentionAndICL.softmaxDobrushinRankCollapse", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN02", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 394, "kind": "theorem", "decl": "Dao.Learning.AttentionAndICL.highBetaSoftmaxGradientSuffocation", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN03", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 560, "kind": "theorem", "decl": "Dao.Learning.AttentionAndICL.twoLayerInductionCopyHead", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN04", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 798, "kind": "theorem", "decl": "Dao.Learning.AttentionAndICL.singleLayerBigramWall", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN05", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 901, "kind": "theorem", "decl": "Dao.Learning.AttentionAndICL.linearAttentionEqOneStepGd", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN06", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 124, "kind": "theorem", "decl": "Dao.Learning.CompressionAndGrokking.threePhaseQuotientReorganization", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN07", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 292, "kind": "theorem", "decl": "Dao.Learning.CompressionAndGrokking.bimodalSeparatrixAndLeapKStaircase", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN08", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 586, "kind": "theorem", "decl": "Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall", "axioms": ["propext", "Classical.choice", "Quot.sound"]},
+    {"id": "LN09", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 373, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.pureChainDrainsVsResidualBusPreserves", "axioms": []},
+    {"id": "LN10", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 497, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.unboundedResidualExplosionWall", "axioms": []},
+    {"id": "LN11", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 590, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing", "axioms": []},
+    {"id": "LN12", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 649, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.singleHeadCrossedObstructionVsMultihead", "axioms": []},
+    {"id": "LN13", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 758, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.linearTransportBlindToParityVsExpandCut", "axioms": []},
+    {"id": "LN14", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 824, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.dissipativePressureForcesCompression", "axioms": []},
+    {"id": "LN15", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 899, "kind": "theorem", "decl": "Dao.Learning.RelationalGenesis.entangledSubstrateSurgeryDilemma", "axioms": []}
+  ],
+  "spec_and_empirical_anchors": {
+    "kangxi_214_operators": {
+      "file": "wen/spec/kangxi_214_operators.json",
+      "total_radicals": 214,
+      "cognate_roots": 28,
+      "canon_05_and_seed_glyphs": 91,
+      "readonly_ui_lens_only": true,
+      "never_enters_kernel_or_solver": true
+    },
+    "compound_dynamics_v1": {
+      "file": "wen/spec/compound_dynamics_v1.json",
+      "readonly_ui_lens_only": true,
+      "never_enters_kernel_or_solver": true
+    },
+    "ccd1_results": {
+      "file": "empirical/linguistic/chinese-compound-dynamics/results.json",
+      "total_entries": 210,
+      "pass_count": 5,
+      "defeated_count": 1,
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    }
+  }
+}

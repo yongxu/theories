@@ -15,7 +15,7 @@
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱母结构（观盲 · 存耗 · 合阻 · 展开）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | **多特征值 EoS 锥投影与亚矫顽稳定管**：非渐近 `k`-模态 EoS 收缩、纯三次发散、交叉硬化壁垒与 PyTorch 实证对照 |
-| [**`design/README.md`**](design/README.md) | 中文 · EN | **架构与演化设计档案（8 卷）**：《文4》总纲、道之本理分卷、深层因果梳、活文种机、算子纤维全景与 214 部首算子全集 |
+| [**`design/README.md`**](design/README.md) | 中文 · EN | **架构与演化设计档案（9 卷）**：《文4》总纲、道之本理分卷、深层因果梳、活文种机、算子纤维全景、214 部首算子全集与汉语双字复合词多尺度动力学 |
 
 ## 主论文 · Primary Papers
 
@@ -31,6 +31,18 @@
   [`papers/unified-theory-of-compositional-alignment/paper-en.md`](papers/unified-theory-of-compositional-alignment/paper-en.md) · [`paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md)
 - **从无前提的变化与结构到四根不可约支柱（How Four Irreducible Pillars Emerged From Nothing But Change and Structure — Internal Chronicle):**  
   [`papers/how-four-pillars-emerged-from-change/paper-zh.md`](papers/how-four-pillars-emerged-from-change/paper-zh.md) · [`EN`](papers/how-four-pillars-emerged-from-change/paper-en.md) · [`README`](papers/how-four-pillars-emerged-from-change/README.md)
+- **多尺度《文》动力学与现代汉语双音节复合词：形式公理、不对称配对与词法边界（Multiscale Dynamics of Executable *Wen* and Chinese Disyllabic Compounds — `中文` / `EN`):**  
+  [`papers/multiscale-dynamics-of-wen-and-chinese-compounds/paper-zh.md`](papers/multiscale-dynamics-of-wen-and-chinese-compounds/paper-zh.md) · [`EN`](papers/multiscale-dynamics-of-wen-and-chinese-compounds/paper-en.md) · [`README`](papers/multiscale-dynamics-of-wen-and-chinese-compounds/README.md)
+- **注意与压缩的本质（The Nature of Attention and Compression — Emergent Focus, Operator Leverage, and Automated Inattention):**  
+  [`papers/nature-of-attention-and-compression/paper-zh.md`](papers/nature-of-attention-and-compression/paper-zh.md) · [`EN`](papers/nature-of-attention-and-compression/paper-en.md) · [`README`](papers/nature-of-attention-and-compression/README.md)
+- **文、象、场与开放不动点：论作为主体间性共同认知基础的“北极星”与自由之“道”（Weaving Field-Images and the Open Fixed Point — `中文` / `EN`):**  
+  [`papers/intersubjective-field-and-open-fixed-point/paper-zh.md`](papers/intersubjective-field-and-open-fixed-point/paper-zh.md) · [`EN`](papers/intersubjective-field-and-open-fixed-point/paper-en.md) · [`README`](papers/intersubjective-field-and-open-fixed-point/README.md)
+- **无常、生成与活智能：四柱收束、互补切面、共化与脱耦退化动力学（Impermanence, Becoming, and Living Intelligence — `中文` / `EN`):**  
+  [`papers/impermanence-becoming-and-living-intelligence/paper-zh.md`](papers/impermanence-becoming-and-living-intelligence/paper-zh.md) · [`EN`](papers/impermanence-becoming-and-living-intelligence/paper-en.md) · [`README`](papers/impermanence-becoming-and-living-intelligence/README.md)
+- **什么是智能，为什么神经网络有效：从生成论动力学到生物与人工神经架构的统一桥梁（What Is Intelligence and Why Neural Networks Work — `中文` / `EN`):**  
+  [`papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md`](papers/what-is-intelligence-and-why-neural-networks-work/paper-zh.md) · [`EN`](papers/what-is-intelligence-and-why-neural-networks-work/paper-en.md) · [`README`](papers/what-is-intelligence-and-why-neural-networks-work/README.md)
+- **智能的三重开放前沿：可压缩宇宙、具身可塑性与感质边界、以及非凸标度律与外化思维链（The Three Open Horizons of Intelligence — `中文` / `EN`):**  
+  [`papers/three-open-horizons-of-intelligence/paper-zh.md`](papers/three-open-horizons-of-intelligence/paper-zh.md) · [`EN`](papers/three-open-horizons-of-intelligence/paper-en.md) · [`README`](papers/three-open-horizons-of-intelligence/README.md)
 
 ## 现场核验入口 · Verify Offline Yourself
 

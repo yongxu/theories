@@ -1,0 +1,97 @@
+{
+  "paper": "what-is-intelligence-and-why-neural-networks-work",
+  "version": "1.0",
+  "lean_anchors": [
+    {"id": "AH_nfl", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 281, "kind": "theorem", "decl": "nflOffSampleInvolutionWall"},
+    {"id": "AH_crypto", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 337, "kind": "theorem", "decl": "cryptographicChaosForbidsQuotient"},
+    {"id": "AH_local_comp", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 500, "kind": "theorem", "decl": "localCompositionalityBeatsExponentialWall"},
+    {"id": "AH_sym_orbit", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 524, "kind": "theorem", "decl": "symmetryOrbitCollapsesSampleComplexity"},
+    {"id": "AH_comp_uncert", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 547, "kind": "theorem", "decl": "compressibilityPriorUncertifiableByFiniteData"},
+    {"id": "AH_frozen_vs_embodied", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 731, "kind": "theorem", "decl": "frozenSlowStateDriftWallVsEmbodiedCoBecoming"},
+    {"id": "AH_behav_indist", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 805, "kind": "theorem", "decl": "behavioralIndistinguishabilityRefutesInternalCert"},
+    {"id": "AH_func_not_internal", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 840, "kind": "theorem", "decl": "functionalLawNotEntailsInternalPred"},
+    {"id": "AH_dag_parity", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1007, "kind": "theorem", "decl": "boundedDepthDagParityWall"},
+    {"id": "AH_hop_chain", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1124, "kind": "theorem", "decl": "boundedHopCausalChainWall"},
+    {"id": "AH_scratch_lifts", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1190, "kind": "theorem", "decl": "externalizedScratchpadLiftsFixedDepth"},
+    {"id": "AH_faithful_quot", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1245, "kind": "theorem", "decl": "faithfulScratchpadQuotientIff"},
+    {"id": "AH_lossy_scratch", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1256, "kind": "theorem", "decl": "lossyScratchpadRefutesRecurrence"},
+    {"id": "AH_fin_hist", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1270, "kind": "theorem", "decl": "finiteAdaptiveHistoryNeverCertifies"},
+    {"id": "AH_not_normative", "file": "formal/Dao/Core/AdaptiveHorizons.lean", "line": 1283, "kind": "theorem", "decl": "adaptiveArchitectureNotEntailsNormativeWay"},
+    {"id": "CD_binary_kernel", "file": "formal/Dao/Core/CompoundDynamics.lean", "line": 89, "kind": "theorem", "decl": "binaryKernelIntersectionSeparates"},
+    {"id": "AC_focus_inter", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 151, "kind": "theorem", "decl": "focusEmergesAtIntersection"},
+    {"id": "AC_comp_cost", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 362, "kind": "theorem", "decl": "compressionPreservesExactFocusAtUnitCost"},
+    {"id": "AC_cached_inatt", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 468, "kind": "theorem", "decl": "cachedCompressionInducesAutomatedInattention"},
+    {"id": "IF_faithful_img", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 243, "kind": "theorem", "decl": "faithfulFieldImageGuidesViableAction"},
+    {"id": "IF_joint_mirror", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 329, "kind": "theorem", "decl": "intersubjectiveJointMirrorRestoresSharedBase"},
+    {"id": "IB_co_become", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 579, "kind": "theorem", "decl": "coBecomingBreaksFixationLock"},
+    {"id": "IB_coupled_gfp", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 696, "kind": "theorem", "decl": "coupledFeedbackPreservesHostGfp"},
+    {"id": "IB_decoupled_exhaust", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 747, "kind": "theorem", "decl": "decoupledProliferationExhaustsHostAndSelf"},
+    {"id": "OP_spacetime_3plus1", "file": "formal/Dao/Analysis/Operational.lean", "line": 1843, "kind": "theorem", "decl": "conditionalSpacetimeWindow3Plus1"},
+    {"id": "OP_ehrenfest", "file": "formal/Dao/Analysis/Operational.lean", "line": 1739, "kind": "theorem", "decl": "ehrenfestRadialStabilityDichotomy"},
+    {"id": "RG_res_bus", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 373, "kind": "theorem", "decl": "pureChainDrainsVsResidualBusPreserves"},
+    {"id": "RG_res_explode", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 497, "kind": "theorem", "decl": "unboundedResidualExplosionWall"},
+    {"id": "RG_dyn_glue", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 590, "kind": "theorem", "decl": "fixedTopologyFiberSplitVsDynamicGluing"},
+    {"id": "RG_multihead", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 649, "kind": "theorem", "decl": "singleHeadCrossedObstructionVsMultihead"},
+    {"id": "RG_expand_cut", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 758, "kind": "theorem", "decl": "linearTransportBlindToParityVsExpandCut"},
+    {"id": "RG_surgery", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 899, "kind": "theorem", "decl": "entangledSubstrateSurgeryDilemma"},
+    {"id": "RG_anchored", "file": "formal/Dao/Learning/RelationalGenesis.lean", "line": 1056, "kind": "theorem", "decl": "anchoredCouplingSurvivesVsUnanchoredStripped"},
+    {"id": "RN_pre_norm", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 68, "kind": "theorem", "decl": "preRmsNormSphereInvariance"},
+    {"id": "RN_envelope", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 270, "kind": "theorem", "decl": "multilayerRmsNormEnvelope"},
+    {"id": "RN_adamw", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 393, "kind": "theorem", "decl": "adamwSphericalEquilibrium"},
+    {"id": "RN_two_scale", "file": "formal/Dao/Learning/ResidualAndNorm.lean", "line": 561, "kind": "theorem", "decl": "twoTimescaleRetentionTube"},
+    {"id": "AI_dobrushin", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 162, "kind": "theorem", "decl": "softmaxDobrushinRankCollapse"},
+    {"id": "AI_high_beta", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 394, "kind": "theorem", "decl": "highBetaSoftmaxGradientSuffocation"},
+    {"id": "AI_induction", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 560, "kind": "theorem", "decl": "twoLayerInductionCopyHead"},
+    {"id": "AI_bigram_wall", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 798, "kind": "theorem", "decl": "singleLayerBigramWall"},
+    {"id": "AI_lin_attn_gd", "file": "formal/Dao/Learning/AttentionAndICL.lean", "line": 901, "kind": "theorem", "decl": "linearAttentionEqOneStepGd"},
+    {"id": "SL_nullspace", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 70, "kind": "theorem", "decl": "lowRankHeadNullspaceFiberSplit"},
+    {"id": "SL_welch", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 165, "kind": "theorem", "decl": "residualWelchFrameInterference"},
+    {"id": "SL_relu", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 227, "kind": "theorem", "decl": "reluNonSmoothKinkWall"},
+    {"id": "SL_lora_lb", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 404, "kind": "theorem", "decl": "loraRankDeficiencyFrobLowerBound"},
+    {"id": "SL_lora_2r", "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean", "line": 477, "kind": "theorem", "decl": "loraTangentRankTwoRBound"},
+    {"id": "CG_three_phase", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 124, "kind": "theorem", "decl": "threePhaseQuotientReorganization"},
+    {"id": "CG_kxor_grad", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 220, "kind": "theorem", "decl": "kXorZeroLinearGradientWall"},
+    {"id": "CG_bimodal", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 292, "kind": "theorem", "decl": "bimodalSeparatrixAndLeapKStaircase"},
+    {"id": "CG_signed_cancel", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 501, "kind": "theorem", "decl": "signedCancellationGrokkingVsStripping"},
+    {"id": "CG_ood_flat", "file": "formal/Dao/Learning/CompressionAndGrokking.lean", "line": 586, "kind": "theorem", "decl": "oodFlatnessFiberSplitWall"},
+    {"id": "ME_cone_proj", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 418, "kind": "theorem", "decl": "multiEosLcpIffConeProjection"},
+    {"id": "ME_extinct", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 659, "kind": "theorem", "decl": "multiEosSuppressedModeExtinction"},
+    {"id": "ME_hypo", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 2412, "kind": "theorem", "decl": "multiEosDiscreteHypocoerciveContraction"},
+    {"id": "ME_iss_viab", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 2690, "kind": "theorem", "decl": "multiEosIssStabilityTubeViability"},
+    {"id": "ME_cross_escape", "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean", "line": 3178, "kind": "theorem", "decl": "multiEosCrossModeHardeningEscapeWall"}
+  ],
+  "empirical_anchors": {
+    "tests_ledger": {
+      "file": "empirical/TESTS.md",
+      "required_markers": ["WL-B123", "parity-order-reduction-lab", "NEVER_CERTIFIED_BY_FINITE_LOGS", "multi-eig-eos-tube-lab", "EMP1-E3"]
+    },
+    "emp1_e2": {
+      "file": "empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md",
+      "required_markers": ["E2b_H1_long_horizon_adamw_learns_parity3", "DEFEATED", "+0.4757", "0.6683 < 0.85"]
+    },
+    "meos1": {
+      "file": "empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md",
+      "required_markers": ["6 / 7 VERIFIED, 1 / 7 DEFEATED", "0.002849", "+0.28586", "-0.45155"]
+    },
+    "ex2_ex6": {
+      "file": "empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "required_markers": ["15 PASS", "3 DEFEATED", "4203.74s", "NEVER_CERTIFIED_BY_FINITE_LOGS"]
+    },
+    "nea_n8_n10": {
+      "file": "empirical/ecological/neuro-executive-allostasis-lab/RESULTS.md",
+      "required_markers": ["NEVER_CERTIFIED_BY_FINITE_LOGS", "PARAM_INDEP_UNDECIDABLE", "50/50"]
+    },
+    "emp1_e3": {
+      "file": "empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
+      "required_markers": ["0 / 5 PASS", "5 / 5 DEFEATED", "Zenodo"]
+    },
+    "emp1_e3_v3": {
+      "file": "empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md",
+      "required_markers": ["0 PASS", "0 DEFEATED", "2 VOID", "5014942"]
+    },
+    "hvw1_readme": {
+      "file": "empirical/human/human-validation-workbench/README.md",
+      "required_markers": ["awaiting_human_run", "lean_anchors == []", "NEVER_CERTIFIED_BY_FINITE_LOGS"]
+    }
+  }
+}

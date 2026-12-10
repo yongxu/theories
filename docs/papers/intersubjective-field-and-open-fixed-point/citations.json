@@ -1,0 +1,48 @@
+{
+  "paper_id": "intersubjective-field-and-open-fixed-point",
+  "title_zh": "文、象、场与开放不动点：论作为主体间性共同认知基础的“北极星”与自由之“道”",
+  "title_en": "Weaving Field-Images and the Open Fixed Point: An Intersubjective Cognitive North Star Beyond Coercive Uniformity and Fragmented Relativism",
+  "epistemic_firewalls": {
+    "finite_prefix_wall": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "normative_open_wall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+    "theway_zero_lean_anchors": true
+  },
+  "lean_anchors": [
+    {"id": "IF01", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 89, "kind": "def", "decl": "Dao.Core.IntersubjectiveField.inducedEdge", "axioms": []},
+    {"id": "IF02", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 96, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.nodeDeterminedByIncidentSlices", "axioms": []},
+    {"id": "IF03", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 115, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.emergentGraphCoheresOfFiberRespecting", "axioms": []},
+    {"id": "IF04", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 144, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.emergentNodeSplitRefutesClosedCert", "axioms": []},
+    {"id": "IF05", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 181, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.mutualConstitutionWitness", "axioms": []},
+    {"id": "IF06", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 227, "kind": "structure", "decl": "Dao.Core.IntersubjectiveField.FieldImageAction", "axioms": []},
+    {"id": "IF07", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 233, "kind": "def", "decl": "Dao.Core.IntersubjectiveField.guidedIter", "axioms": []},
+    {"id": "IF08", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 243, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.faithfulFieldImageGuidesViableAction", "axioms": []},
+    {"id": "IF09", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 272, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.fieldImageNeverEqualsExhaustiveField", "axioms": []},
+    {"id": "IF10", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 291, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice", "axioms": []},
+    {"id": "IF11", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 308, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase", "axioms": []},
+    {"id": "IF12", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 329, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase", "axioms": []},
+    {"id": "IF13", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 359, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.intersubjectiveTrilemmaWitness", "axioms": []},
+    {"id": "IF14", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 391, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony", "axioms": []},
+    {"id": "IF15", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 405, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.sealedMapRefutedByDiagonalOpenness", "axioms": []},
+    {"id": "IF16", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 410, "kind": "inductive", "decl": "Dao.Core.IntersubjectiveField.OpenExtensionChain", "axioms": []},
+    {"id": "IF17", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 430, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance", "axioms": []},
+    {"id": "IF18", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 453, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.sharedMetaGrammarCalibratesDistinctAgents", "axioms": []},
+    {"id": "IF19", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 477, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.finiteFieldConsensusNeverCertifiesEternity", "axioms": []},
+    {"id": "IF20", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 492, "kind": "theorem", "decl": "Dao.Core.IntersubjectiveField.fieldImageIlluminatesWithoutCoercingBeing", "axioms": []},
+    {"id": "AC01", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 80, "kind": "structure", "decl": "Dao.Core.AttentionAndCompression.SliceFamily", "axioms": []},
+    {"id": "AC02", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 85, "kind": "def", "decl": "Dao.Core.AttentionAndCompression.focusFiber", "axioms": []},
+    {"id": "CR01", "file": "formal/Dao/Core/Openness.lean", "line": 55, "kind": "theorem", "decl": "Dao.Core.Openness.gapUnsaid", "axioms": []}
+  ],
+  "empirical_anchors": {
+    "mab1_results": {
+      "file": "empirical/synthetic/multipolar-airgap-bootstrap/RESULTS.md",
+      "required_markers": ["0.9944", "0.0031", "100.00", "NEVER_CERTIFIED_BY_FINITE_LOGS"]
+    },
+    "ccd1_results": {
+      "file": "empirical/linguistic/chinese-compound-dynamics/results.json",
+      "total_entries": 210,
+      "pass_count": 5,
+      "defeated_count": 1,
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+    }
+  }
+}

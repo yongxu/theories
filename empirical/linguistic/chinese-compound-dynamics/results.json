@@ -1,0 +1,595 @@
+{
+  "schema": "ccd1-results-v1",
+  "protocol_id": "CCD1",
+  "readonly_empirical_corpus": true,
+  "never_enters_kernel_or_solver": true,
+  "readonly_ui_lens_only": true,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+  "corpus_sha256": "0efdc7086c830813e9a63c7004564f717df4a70f0dbbd05d860cae93a7d2864c",
+  "total_entries": 210,
+  "unique_surface_words": 210,
+  "verdict_summary": {
+    "total_hypotheses": 6,
+    "pass_count": 5,
+    "defeated_count": 1,
+    "outcome": "mixed"
+  },
+  "combinatorial_model": {
+    "distinct_mandarin_syllables_S": 1300,
+    "target_portable_noun_vocab_V": 10000,
+    "clearance_threshold": {
+      "pair": [
+        1,
+        100
+      ],
+      "num": 1,
+      "den": 100,
+      "ratio_str": "1/100",
+      "pct_str": "1.00%"
+    },
+    "min_length_clearing": 2,
+    "levels": [
+      {
+        "n_syllables": 1,
+        "address_space_S_pow_n": 1300,
+        "collision_load_V_div_S_pow_n": {
+          "pair": [
+            100,
+            13
+          ],
+          "num": 100,
+          "den": 13,
+          "ratio_str": "100/13",
+          "dec_str": "7.692308"
+        },
+        "clears_threshold_1_per_100": false
+      },
+      {
+        "n_syllables": 2,
+        "address_space_S_pow_n": 1690000,
+        "collision_load_V_div_S_pow_n": {
+          "pair": [
+            1,
+            169
+          ],
+          "num": 1,
+          "den": 169,
+          "ratio_str": "1/169",
+          "dec_str": "0.005917"
+        },
+        "clears_threshold_1_per_100": true
+      },
+      {
+        "n_syllables": 3,
+        "address_space_S_pow_n": 2197000000,
+        "collision_load_V_div_S_pow_n": {
+          "pair": [
+            1,
+            219700
+          ],
+          "num": 1,
+          "den": 219700,
+          "ratio_str": "1/219700",
+          "dec_str": "0.000005"
+        },
+        "clears_threshold_1_per_100": true
+      }
+    ]
+  },
+  "stratum_summaries": {
+    "S1_everyday_nouns": {
+      "count": 60,
+      "compositional_count": 45,
+      "non_compositional_count": 15,
+      "narrowing_only_count": 15,
+      "compositional_share": {
+        "pair": [
+          3,
+          4
+        ],
+        "num": 3,
+        "den": 4,
+        "ratio_str": "3/4",
+        "pct_str": "75.00%"
+      },
+      "non_compositional_share": {
+        "pair": [
+          1,
+          4
+        ],
+        "num": 1,
+        "den": 4,
+        "ratio_str": "1/4",
+        "pct_str": "25.00%"
+      },
+      "narrowing_only_share_of_stratum": {
+        "pair": [
+          1,
+          4
+        ],
+        "num": 1,
+        "den": 4,
+        "ratio_str": "1/4",
+        "pct_str": "25.00%"
+      },
+      "mechanism_counts": {
+        "conflict_reprojection": 2,
+        "dual_mirror_synonym": 12,
+        "monomorphemic_lianmian": 5,
+        "narrowing_modifier_head": 15,
+        "opaque_lexicalized": 6,
+        "phonetic_loan": 4,
+        "polar_span_dimension": 2,
+        "polar_viable_cycle": 2,
+        "process_carrier_condensation": 12
+      }
+    },
+    "S2_order_pairs": {
+      "count": 60,
+      "compositional_count": 55,
+      "non_compositional_count": 5,
+      "narrowing_only_count": 17,
+      "compositional_share": {
+        "pair": [
+          11,
+          12
+        ],
+        "num": 11,
+        "den": 12,
+        "ratio_str": "11/12",
+        "pct_str": "91.67%"
+      },
+      "non_compositional_share": {
+        "pair": [
+          1,
+          12
+        ],
+        "num": 1,
+        "den": 12,
+        "ratio_str": "1/12",
+        "pct_str": "8.33%"
+      },
+      "narrowing_only_share_of_stratum": {
+        "pair": [
+          17,
+          60
+        ],
+        "num": 17,
+        "den": 60,
+        "ratio_str": "17/60",
+        "pct_str": "28.33%"
+      },
+      "mechanism_counts": {
+        "dual_mirror_synonym": 20,
+        "narrowing_modifier_head": 20,
+        "opaque_lexicalized": 5,
+        "polar_viable_cycle": 2,
+        "process_carrier_condensation": 13
+      }
+    },
+    "S3_polarity_and_bias": {
+      "count": 36,
+      "compositional_count": 35,
+      "non_compositional_count": 1,
+      "narrowing_only_count": 0,
+      "compositional_share": {
+        "pair": [
+          35,
+          36
+        ],
+        "num": 35,
+        "den": 36,
+        "ratio_str": "35/36",
+        "pct_str": "97.22%"
+      },
+      "non_compositional_share": {
+        "pair": [
+          1,
+          36
+        ],
+        "num": 1,
+        "den": 36,
+        "ratio_str": "1/36",
+        "pct_str": "2.78%"
+      },
+      "narrowing_only_share_of_stratum": {
+        "pair": [
+          0,
+          1
+        ],
+        "num": 0,
+        "den": 1,
+        "ratio_str": "0/1",
+        "pct_str": "0.00%"
+      },
+      "mechanism_counts": {
+        "asymmetric_companion_frame": 5,
+        "conflict_reprojection": 7,
+        "opaque_lexicalized": 1,
+        "polar_span_dimension": 14,
+        "polar_viable_cycle": 9
+      }
+    },
+    "S4_wen_dao_terms": {
+      "count": 24,
+      "compositional_count": 24,
+      "non_compositional_count": 0,
+      "narrowing_only_count": 5,
+      "compositional_share": {
+        "pair": [
+          1,
+          1
+        ],
+        "num": 1,
+        "den": 1,
+        "ratio_str": "1/1",
+        "pct_str": "100.00%"
+      },
+      "non_compositional_share": {
+        "pair": [
+          0,
+          1
+        ],
+        "num": 0,
+        "den": 1,
+        "ratio_str": "0/1",
+        "pct_str": "0.00%"
+      },
+      "narrowing_only_share_of_stratum": {
+        "pair": [
+          5,
+          24
+        ],
+        "num": 5,
+        "den": 24,
+        "ratio_str": "5/24",
+        "pct_str": "20.83%"
+      },
+      "mechanism_counts": {
+        "conflict_reprojection": 1,
+        "dual_mirror_synonym": 1,
+        "narrowing_modifier_head": 5,
+        "polar_span_dimension": 2,
+        "polar_viable_cycle": 3,
+        "process_carrier_condensation": 12
+      }
+    },
+    "S5_monosyllabic_baseline": {
+      "count": 30,
+      "compositional_count": 0,
+      "non_compositional_count": 30,
+      "narrowing_only_count": 0,
+      "compositional_share": {
+        "pair": [
+          0,
+          1
+        ],
+        "num": 0,
+        "den": 1,
+        "ratio_str": "0/1",
+        "pct_str": "0.00%"
+      },
+      "non_compositional_share": {
+        "pair": [
+          1,
+          1
+        ],
+        "num": 1,
+        "den": 1,
+        "ratio_str": "1/1",
+        "pct_str": "100.00%"
+      },
+      "narrowing_only_share_of_stratum": {
+        "pair": [
+          0,
+          1
+        ],
+        "num": 0,
+        "den": 1,
+        "ratio_str": "0/1",
+        "pct_str": "0.00%"
+      },
+      "mechanism_counts": {
+        "monosyllabic_baseline": 30
+      }
+    }
+  },
+  "overall_mechanism_counts": {
+    "asymmetric_companion_frame": 5,
+    "conflict_reprojection": 10,
+    "dual_mirror_synonym": 33,
+    "monomorphemic_lianmian": 5,
+    "monosyllabic_baseline": 30,
+    "narrowing_modifier_head": 40,
+    "opaque_lexicalized": 12,
+    "phonetic_loan": 4,
+    "polar_span_dimension": 18,
+    "polar_viable_cycle": 16,
+    "process_carrier_condensation": 37
+  },
+  "s2_pair_summary": {
+    "total_pairs": 30,
+    "order_relation_counts": {
+      "aspect_shift": 8,
+      "asymmetric_flip": 16,
+      "same_core": 6
+    },
+    "asymmetry_axis_counts": {
+      "base_slice": 13,
+      "intervention_emergence": 2,
+      "lexical_drift": 5,
+      "process_attractor": 4,
+      "symmetric": 6
+    },
+    "symmetric_pairs": 6,
+    "non_symmetric_pairs": 24,
+    "non_symmetric_share": {
+      "pair": [
+        4,
+        5
+      ],
+      "num": 4,
+      "den": 5,
+      "ratio_str": "4/5",
+      "pct_str": "80.00%"
+    },
+    "distinct_non_symmetric_axes_count": 4
+  },
+  "s5_baseline_summary": {
+    "verb_count": 15,
+    "noun_count": 15,
+    "mean_verb_homophone_est": {
+      "pair": [
+        74,
+        15
+      ],
+      "num": 74,
+      "den": 15,
+      "ratio_str": "74/15",
+      "dec_str": "4.93"
+    },
+    "mean_noun_homophone_est": {
+      "pair": [
+        149,
+        15
+      ],
+      "num": 149,
+      "den": 15,
+      "ratio_str": "149/15",
+      "dec_str": "9.93"
+    },
+    "verb_low_portability_count": 0,
+    "noun_low_portability_count": 6,
+    "verb_requires_syntax_frame_count": 15,
+    "noun_requires_syntax_frame_count": 6
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "H1_Disyllabic_Collision_Relief_Exact_Bound",
+      "verdict": "PASS",
+      "expected_role": "corroboration",
+      "threshold_summary": "V/S >= 5, V/S^2 <= 1/100, min_length_clearing == 2, S5 mean_noun_hom > mean_verb_hom, noun_low_port > verb_low_port",
+      "metrics": {
+        "load_n1": {
+          "pair": [
+            100,
+            13
+          ],
+          "num": 100,
+          "den": 13,
+          "ratio_str": "100/13",
+          "dec_str": "7.6923"
+        },
+        "load_n2": {
+          "pair": [
+            1,
+            169
+          ],
+          "num": 1,
+          "den": 169,
+          "ratio_str": "1/169",
+          "dec_str": "0.005917"
+        },
+        "min_length_clearing": 2,
+        "mean_noun_homophone_est": {
+          "pair": [
+            149,
+            15
+          ],
+          "num": 149,
+          "den": 15,
+          "ratio_str": "149/15",
+          "dec_str": "9.93"
+        },
+        "mean_verb_homophone_est": {
+          "pair": [
+            74,
+            15
+          ],
+          "num": 74,
+          "den": 15,
+          "ratio_str": "74/15",
+          "dec_str": "4.93"
+        },
+        "noun_low_portability_count": 6,
+        "verb_low_portability_count": 0
+      }
+    },
+    {
+      "id": "H2",
+      "name": "H2_Narrowing_Insufficient_For_Compositional_Core",
+      "verdict": "PASS",
+      "expected_role": "corroboration",
+      "threshold_summary": "narrowing(comp S1|S3|S4) < 1/2, narrowing(comp S1) <= 1/2, distinct_non_narrowing_comp_mechanisms >= 5",
+      "metrics": {
+        "compositional_core_total": 104,
+        "compositional_core_narrowing_count": 20,
+        "compositional_core_narrowing_share": {
+          "pair": [
+            5,
+            26
+          ],
+          "num": 5,
+          "den": 26,
+          "ratio_str": "5/26",
+          "pct_str": "19.23%"
+        },
+        "s1_compositional_total": 45,
+        "s1_compositional_narrowing_count": 15,
+        "s1_compositional_narrowing_share": {
+          "pair": [
+            1,
+            3
+          ],
+          "num": 1,
+          "den": 3,
+          "ratio_str": "1/3",
+          "pct_str": "33.33%"
+        },
+        "distinct_non_narrowing_comp_mechanisms": [
+          "asymmetric_companion_frame",
+          "conflict_reprojection",
+          "dual_mirror_synonym",
+          "polar_span_dimension",
+          "polar_viable_cycle",
+          "process_carrier_condensation"
+        ]
+      }
+    },
+    {
+      "id": "H3",
+      "name": "H3_Order_Asymmetry_Dominates_Reversible_Pairs",
+      "verdict": "PASS",
+      "expected_role": "corroboration",
+      "threshold_summary": "non_symmetric_pairs / 30 >= 2/3, distinct_non_symmetric_axes >= 3",
+      "metrics": {
+        "total_pairs": 30,
+        "order_relation_counts": {
+          "aspect_shift": 8,
+          "asymmetric_flip": 16,
+          "same_core": 6
+        },
+        "asymmetry_axis_counts": {
+          "base_slice": 13,
+          "intervention_emergence": 2,
+          "lexical_drift": 5,
+          "process_attractor": 4,
+          "symmetric": 6
+        },
+        "symmetric_pairs": 6,
+        "non_symmetric_pairs": 24,
+        "non_symmetric_share": {
+          "pair": [
+            4,
+            5
+          ],
+          "num": 4,
+          "den": 5,
+          "ratio_str": "4/5",
+          "pct_str": "80.00%"
+        },
+        "distinct_non_symmetric_axes_count": 4
+      }
+    },
+    {
+      "id": "H4",
+      "name": "H4_Polarity_And_Asymmetric_Companion_Structure",
+      "verdict": "PASS",
+      "expected_role": "corroboration",
+      "threshold_summary": "narrowing_only(S3) == 0, structured_polarity_bias(S3)/36 >= 4/5, valid_asymmetric_frames == 5/5",
+      "metrics": {
+        "s3_total": 36,
+        "s3_narrowing_only_count": 0,
+        "s3_structured_polarity_bias_count": 35,
+        "s3_structured_share": {
+          "pair": [
+            35,
+            36
+          ],
+          "num": 35,
+          "den": 36,
+          "ratio_str": "35/36",
+          "pct_str": "97.22%"
+        },
+        "s3_opaque_bleached_count": 1,
+        "s3_asymmetric_companion_valid_count": 5,
+        "s3_asymmetric_companion_total": 5
+      }
+    },
+    {
+      "id": "H5",
+      "name": "H5_Self_Reflexive_Framework_Vocabulary_Alignment",
+      "verdict": "PASS",
+      "expected_role": "corroboration",
+      "threshold_summary": "compositional(S4)/24 == 1/1, distinct_mechanisms(S4) >= 4, narrowing_only(S4)/24 < 1/2",
+      "metrics": {
+        "s4_total": 24,
+        "s4_compositional_count": 24,
+        "s4_compositional_share": {
+          "pair": [
+            1,
+            1
+          ],
+          "num": 1,
+          "den": 1,
+          "ratio_str": "1/1",
+          "pct_str": "100.00%"
+        },
+        "s4_distinct_mechanisms": [
+          "conflict_reprojection",
+          "dual_mirror_synonym",
+          "narrowing_modifier_head",
+          "polar_span_dimension",
+          "polar_viable_cycle",
+          "process_carrier_condensation"
+        ],
+        "s4_narrowing_only_count": 5,
+        "s4_narrowing_only_share": {
+          "pair": [
+            5,
+            24
+          ],
+          "num": 5,
+          "den": 24,
+          "ratio_str": "5/24",
+          "pct_str": "20.83%"
+        }
+      }
+    },
+    {
+      "id": "H6",
+      "name": "H6_Naive_Universal_Compositional_Decomposition",
+      "verdict": "DEFEATED",
+      "expected_role": "anti_confirmation_falsification_control",
+      "threshold_summary": "non_comp(S1)/60 <= 1/20 AND non_comp(S1..S4)/180 <= 1/20 (expected DEFEATED -> enforces readonly_ui_lens_only)",
+      "metrics": {
+        "s1_total": 60,
+        "s1_non_compositional_count": 15,
+        "s1_non_compositional_share": {
+          "pair": [
+            1,
+            4
+          ],
+          "num": 1,
+          "den": 4,
+          "ratio_str": "1/4",
+          "pct_str": "25.00%"
+        },
+        "disyllabic_all_total": 180,
+        "disyllabic_all_non_compositional_count": 21,
+        "disyllabic_all_non_compositional_share": {
+          "pair": [
+            7,
+            60
+          ],
+          "num": 7,
+          "den": 60,
+          "ratio_str": "7/60",
+          "pct_str": "11.67%"
+        }
+      }
+    }
+  ]
+}
