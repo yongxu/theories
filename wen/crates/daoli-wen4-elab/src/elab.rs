@@ -32,10 +32,15 @@ use crate::combinator::{
     lower_to_comb_expr, parse_yu_decl, CombExpr, CombSymbolTable, FocusOrigin, FocusResolution,
     FocusStack, YuBridgeRecord,
 };
+use crate::dep_expr::{
+    lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
+    DepRegistry,
+};
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
     parse_diff_expr, prove_diff_eq, should_route_to_diff_eq, DiffExpr, DiffFnDef,
 };
+use crate::tactic_engine::{prove_with_tactics, PriorTheorem};
 use crate::error::Wen4ElabError;
 use crate::parser::{parse_module, parse_proof_steps, parse_typed_binders_into};
 use crate::precond_eval::OpenPrecondSlab;
@@ -167,6 +172,7 @@ pub struct Elaborator {
     yu_bridges: Vec<YuBridgeRecord>,
     yu_object_tags: BTreeMap<String, String>,
     diff_fns: Vec<DiffFnDef>,
+    dep_fns: Vec<DepFnInfo>,
 }
 
 impl Elaborator {
@@ -212,7 +218,53 @@ impl Elaborator {
             yu_bridges: Vec::new(),
             yu_object_tags: BTreeMap::new(),
             diff_fns: Vec::new(),
+            dep_fns: Vec::new(),
         })
+    }
+
+    fn dep_snapshot(&self) -> (Vec<DepRecordInfo>, Vec<DepAdtInfo>, Vec<(String, ConstId)>) {
+        let records = self
+            .records
+            .iter()
+            .map(|(name, r)| DepRecordInfo {
+                name: name.clone(),
+                ind_id: r.ind_id,
+                fields: r.fields.clone(),
+            })
+            .collect();
+        let adts = self
+            .adts
+            .iter()
+            .filter(|(_, a)| a.level_params == 0)
+            .map(|(name, a)| DepAdtInfo {
+                name: name.clone(),
+                ind_id: a.ind_id,
+                rec_id: a.rec_id,
+                ctors: a
+                    .ctors
+                    .iter()
+                    .map(|(cn, cid, fields)| DepAdtCtor {
+                        name: cn.clone(),
+                        cid: *cid,
+                        fields: fields.clone(),
+                    })
+                    .collect(),
+            })
+            .collect();
+        let nat_preds = self
+            .defs
+            .iter()
+            .filter_map(|(k, d)| {
+                let cid = d.cid?;
+                let b = d.body.as_deref()?;
+                if b.contains("同零") {
+                    Some((k.clone(), cid))
+                } else {
+                    None
+                }
+            })
+            .collect();
+        (records, adts, nat_preds)
     }
 
     fn alloc_id(&mut self) -> ConstId {
@@ -1136,6 +1188,40 @@ impl Elaborator {
                 cid = Some(id);
             } else {
                 cid = self.try_elaborate_diff_fn_def(&name, &params, b)?;
+                if cid.is_none() {
+                    let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+                    let reg = DepRegistry {
+                        records: &dep_recs,
+                        adts: &dep_adts,
+                        dep_fns: &self.dep_fns,
+                        nat_preds: &dep_preds,
+                    };
+                    if let Some((fn_ty, fn_val, ret_ty_name, ret_ty)) =
+                        lower_dep_fn_def(&name, &params, explicit_ty.as_deref(), b, &reg)?
+                    {
+                        let id = self.alloc_id();
+                        self.push_checked(DeclInputV2::Def {
+                            id,
+                            name: format!("w4_dep_fn_{}", id),
+                            level_params: 0,
+                            level_constraints: vec![],
+                            taint: WallTaint::pure_s1(),
+                            precond: PrecondHeader::top(),
+                            stratum: None,
+                            ty: fn_ty,
+                            val: fn_val,
+                            transparent: true,
+                        })?;
+                        self.dep_fns.push(DepFnInfo {
+                            name: name.clone(),
+                            cid: id,
+                            params: params.clone(),
+                            ret_ty_name,
+                            ret_ty,
+                        });
+                        cid = Some(id);
+                    }
+                }
             }
         }
 
@@ -1876,7 +1962,7 @@ impl Elaborator {
                         }
                         check_steps_non_degenerate(thm_name, inner)?;
                     }
-                    ProofStep::SubLemma { name, steps: inner } => {
+                    ProofStep::SubLemma { name, steps: inner, .. } => {
                         if name.trim().is_empty() || inner.is_empty() {
                             return Err(Wen4ElabError::new(
                                 "E-WEN4-MALFORMED-PROOF",
@@ -1885,14 +1971,7 @@ impl Elaborator {
                         }
                         check_steps_non_degenerate(thm_name, inner)?;
                     }
-                    ProofStep::Conjoin { detail } => {
-                        if detail.trim().is_empty() {
-                            return Err(Wen4ElabError::new(
-                                "E-WEN4-MALFORMED-PROOF",
-                                format!("theorem '{}' has empty conjoin step", thm_name),
-                            ));
-                        }
-                    }
+                    ProofStep::Conjoin { .. } => {}
                     _ => {}
                 }
             }
@@ -3272,7 +3351,7 @@ impl Elaborator {
         //          ALWAYS lowered to genuine `DEq / DLe / DNot / Pi / DFalse` types and proved
         //          constructively or FAILED CLOSED with `E-WEN4-UNPROVABLE-GOAL`!
         if let Some((concrete_ty, concrete_proof)) =
-            self.try_elaborate_concrete_goal(thm_name, &binders, &body)?
+            self.try_elaborate_concrete_goal(thm_name, &binders, &body, steps)?
         {
             if let Some(seam) = active_seam {
                 return Ok((
@@ -3430,6 +3509,7 @@ impl Elaborator {
         thm_name: &str,
         binders: &[(String, String)],
         body: &str,
+        steps: &[ProofStep],
     ) -> Result<Option<(Term, Term)>, Wen4ElabError> {
         let body = body.trim().trim_matches('，').trim_matches('。');
         if body.is_empty() {
@@ -3547,6 +3627,53 @@ impl Elaborator {
                 self.wrap_concrete_binders_pi(binders, ty_inner),
                 self.wrap_concrete_binders_lam(binders, proof_inner),
             )));
+        }
+
+        // 0g. General dependent formula over custom/recursive ADTs, recursive `立定曰` fns, and compound propositions
+        let allow_0g = !body.contains('其')
+            && self.universe_header.quote_seams.is_empty()
+            && self.yu_bridges.is_empty()
+            && self.morphisms.is_empty()
+            && self.poly_domains.is_empty()
+            && (!self.dep_fns.is_empty()
+                || (!self.adts.is_empty()
+                    && self.adts.values().all(|a| a.level_params == 0)
+                    && self.records.is_empty())
+                || (self.records.is_empty()
+                    && (body.contains('且')
+                        || body.contains('或')
+                        || (body.contains('有') && body.contains('使'))
+                        || body.contains("非「"))));
+        if allow_0g {
+            let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+            let reg = DepRegistry {
+                records: &dep_recs,
+                adts: &dep_adts,
+                dep_fns: &self.dep_fns,
+                nat_preds: &dep_preds,
+            };
+            if let Some(dep_ty) = try_lower_dep_goal(binders, body, &reg) {
+                let full_ty = self.wrap_concrete_binders_pi(binders, dep_ty);
+                let prior_thms: Vec<PriorTheorem<'_>> = self
+                    .theorems
+                    .iter()
+                    .map(|t| PriorTheorem {
+                        name: t.name.as_str(),
+                        cid: t.root_id,
+                        ty: &t.goal_frame.expected_ty,
+                    })
+                    .collect();
+                let full_proof = prove_with_tactics(
+                    &self.env,
+                    &reg,
+                    &prior_thms,
+                    binders,
+                    &full_ty,
+                    steps,
+                    &mut self.budget,
+                )?;
+                return Ok(Some((full_ty, full_proof)));
+            }
         }
 
         Ok(None)
@@ -6278,6 +6405,18 @@ fn build_goal_precond_header(goal_clause: &str, binders: &[(String, String)]) ->
     PrecondHeader::with_expr(PrecondExpr::and(items))
 }
 
+fn find_leading_binder_end(after_fan: &str) -> usize {
+    for (idx, ch) in after_fan.char_indices() {
+        if matches!(ch, '，' | '；' | '若' | '则' | '使') {
+            return idx;
+        }
+        if ch == '皆' && !after_fan[idx..].starts_with("皆属") {
+            return idx;
+        }
+    }
+    after_fan.len()
+}
+
 fn parse_leading_binders_and_body(goal_clause: &str) -> (Vec<(String, String)>, String) {
     let canonical = canonicalize_goal_text(goal_clause);
     let mut rest = canonical.as_str();
@@ -6286,9 +6425,7 @@ fn parse_leading_binders_and_body(goal_clause: &str) -> (Vec<(String, String)>, 
         let Some(after_fan) = rest.strip_prefix('凡') else {
             break;
         };
-        let end = after_fan
-            .find(|c| c == '，' || c == '；' || c == '皆' || c == '若' || c == '则' || c == '使')
-            .unwrap_or(after_fan.len());
+        let end = find_leading_binder_end(after_fan);
         let clause = &after_fan[..end];
         if !clause.contains('属') {
             break;

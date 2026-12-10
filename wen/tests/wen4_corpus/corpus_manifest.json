@@ -527,6 +527,46 @@
         "Δ子": ["全文件零实物故事词，证实开维三硬票纯粹基于结构"]
       },
       "key_state_roots": ["EnvRoot", "WindowRoot", "AtlasRoot", "LedgerRoot", "GoalRoot"]
+    },
+    {
+      "id": "C25",
+      "file": "25_dep_tactics_list_tree_induction.wen4",
+      "genre": "体裁一·纯理构造与依赖策机归纳",
+      "title": "数表与二叉树泛化归纳（真策机逐布归证）",
+      "track": "Track A (Route 0g · DepExpr + GoalStack Tactic Engine)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 Route0g (dep_expr + tactic_engine) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立型曰", "立定曰…谓循…而归", "循…而归", "得自同", "由…，易…为…", "算得"],
+      "expected_four_accounts": {
+        "ΔΦ": ["任意声明归型数表与二叉树，零硬编码模板 -> 定"],
+        "Δ信": ["GoalStack 逐策归并并经 daoli-kernel-v2 核验零公理闭合"],
+        "Δ变": ["复合结构递归函数循 Ind.rec 透明化约与等式重写闭合"],
+        "Δ子": ["完整依赖命题直接导出零公理 Lean 4 并经真实 lean 验证"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "C26",
+      "file": "26_dep_tactics_logic_cut_cases.wen4",
+      "genre": "体裁一·纯理构造与分枝反设引理策机",
+      "title": "三态分枝、造子互斥、先证剪枝、存在见证与析取交换",
+      "track": "Track A (Route 0g · DepExpr + GoalStack Tactic Engine)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 Route0g (dep_expr + tactic_engine) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["分…为枝", "反设…遂悖", "先证…小毕", "由…得…", "合证", "得左枝/得右枝", "取…同…"],
+      "expected_four_accounts": {
+        "ΔΦ": ["全构造逻辑子词与归纳互斥泛化至任意声明型 -> 定"],
+        "Δ信": ["反设构造 I.rec.{1} 判别子与 DEq.rec 推翻异构等式"],
+        "Δ变": ["先证引理剪枝入文并可经由名字复用既证定理"],
+        "Δ子": ["七条正定定理全部直接导出独立零公理 Lean 4"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
     }
   ]
 }

@@ -13,7 +13,7 @@ use alloc::{
     vec,
     vec::Vec,
 };
-use daoli_kernel_v2::{ConstId, Level, Term};
+use daoli_kernel_v2::{is_def_eq_with_ctx, whnf_with_ctx, ConstId, Env, KernelBudget, Level, LocalEntry, Term};
 
 use crate::error::Wen4ElabError;
 use crate::prelude::{
@@ -21,7 +21,7 @@ use crate::prelude::{
     CID_ADD_ZERO_LEFT, CID_DPOW, CID_DUAL_ADD, CID_DUAL_MUL, CID_DUAL_POW, CID_DUAL_SND,
     CID_EQ_CONGR_ARG, CID_EQ_SYMM, CID_EQ_TRANS, CID_MUL, CID_MUL_ASSOC, CID_MUL_COMM,
     CID_MUL_LEFT_DISTRIB, CID_MUL_ONE_LEFT, CID_MUL_ONE_RIGHT, CID_MUL_RIGHT_DISTRIB,
-    CID_MUL_ZERO_LEFT, CID_NAT_CONGR2, CID_PAIR0_MK,
+    CID_MUL_ZERO_LEFT, CID_NAT_CONGR2, CID_PAIR0_MK, CID_SUCC, CID_ZERO,
 };
 
 pub const MAX_DIFF_EXPONENT: u32 = 12;
@@ -878,24 +878,36 @@ fn unroll_dual_with_env(
     }
 }
 
-fn lower_poly(e: &PolyExpr, binders_len: usize, extra_depth: u32) -> Term {
+#[derive(Clone, Copy)]
+enum AtomEnv<'a> {
+    Binders { binders_len: usize, extra_depth: u32 },
+    Terms(&'a [Term]),
+}
+
+impl<'a> AtomEnv<'a> {
+    fn get(&self, idx: usize) -> Term {
+        match *self {
+            AtomEnv::Binders {
+                binders_len,
+                extra_depth,
+            } => db_var(binders_len, extra_depth, idx),
+            AtomEnv::Terms(atoms) => atoms[idx].clone(),
+        }
+    }
+}
+
+fn lower_poly(e: &PolyExpr, aenv: AtomEnv<'_>) -> Term {
     match e {
         PolyExpr::Lit(n) => nat_lit(*n),
-        PolyExpr::Var(idx) => db_var(binders_len, extra_depth, *idx),
-        PolyExpr::Succ(a) => succ(lower_poly(a, binders_len, extra_depth)),
+        PolyExpr::Var(idx) => aenv.get(*idx),
+        PolyExpr::Succ(a) => succ(lower_poly(a, aenv)),
         PolyExpr::Add(a, b) => apps(
             Term::const_simple(CID_ADD),
-            vec![
-                lower_poly(a, binders_len, extra_depth),
-                lower_poly(b, binders_len, extra_depth),
-            ],
+            vec![lower_poly(a, aenv), lower_poly(b, aenv)],
         ),
         PolyExpr::Mul(a, b) => apps(
             Term::const_simple(CID_MUL),
-            vec![
-                lower_poly(a, binders_len, extra_depth),
-                lower_poly(b, binders_len, extra_depth),
-            ],
+            vec![lower_poly(a, aenv), lower_poly(b, aenv)],
         ),
     }
 }
@@ -1046,33 +1058,27 @@ impl EqP {
     }
 }
 
-fn denote_monom(m: &[usize], binders_len: usize, extra_depth: u32) -> Term {
+fn denote_monom(m: &[usize], aenv: AtomEnv<'_>) -> Term {
     match m {
         [] => nat_lit(1),
-        [v] => db_var(binders_len, extra_depth, *v),
-        [v, rest @ ..] => dmul(
-            db_var(binders_len, extra_depth, *v),
-            denote_monom(rest, binders_len, extra_depth),
-        ),
+        [v] => aenv.get(*v),
+        [v, rest @ ..] => dmul(aenv.get(*v), denote_monom(rest, aenv)),
     }
 }
 
-fn denote_term((c, m): &NormTerm, binders_len: usize, extra_depth: u32) -> Term {
+fn denote_term((c, m): &NormTerm, aenv: AtomEnv<'_>) -> Term {
     if m.is_empty() {
         nat_lit(*c)
     } else {
-        dmul(nat_lit(*c), denote_monom(m, binders_len, extra_depth))
+        dmul(nat_lit(*c), denote_monom(m, aenv))
     }
 }
 
-fn denote_poly(p: &[NormTerm], binders_len: usize, extra_depth: u32) -> Term {
+fn denote_poly(p: &[NormTerm], aenv: AtomEnv<'_>) -> Term {
     match p {
         [] => zero(),
-        [t] => denote_term(t, binders_len, extra_depth),
-        [t, rest @ ..] => dadd(
-            denote_term(t, binders_len, extra_depth),
-            denote_poly(rest, binders_len, extra_depth),
-        ),
+        [t] => denote_term(t, aenv),
+        [t, rest @ ..] => dadd(denote_term(t, aenv), denote_poly(rest, aenv)),
     }
 }
 
@@ -1199,17 +1205,12 @@ fn thm_mul_one_right(a: Term) -> EqP {
     )
 }
 
-fn pf_var_mul_monom(
-    v: usize,
-    m: &[usize],
-    binders_len: usize,
-    extra_depth: u32,
-) -> (Monom, EqP) {
-    let vv = db_var(binders_len, extra_depth, v);
+fn pf_var_mul_monom(v: usize, m: &[usize], aenv: AtomEnv<'_>) -> (Monom, EqP) {
+    let vv = aenv.get(v);
     match m {
         [] => (vec![v], thm_mul_one_right(vv)),
         [w] => {
-            let vw = db_var(binders_len, extra_depth, *w);
+            let vw = aenv.get(*w);
             if v <= *w {
                 (vec![v, *w], EqP::from_refl(dmul(vv, vw)))
             } else {
@@ -1217,20 +1218,19 @@ fn pf_var_mul_monom(
             }
         }
         [w, rest @ ..] => {
-            let vw = db_var(binders_len, extra_depth, *w);
-            let d_rest = denote_monom(rest, binders_len, extra_depth);
+            let vw = aenv.get(*w);
+            let d_rest = denote_monom(rest, aenv);
             if v <= *w {
                 let mut out = Vec::with_capacity(m.len() + 1);
                 out.push(v);
                 out.extend_from_slice(m);
-                let term = dmul(vv, denote_monom(m, binders_len, extra_depth));
+                let term = dmul(vv, denote_monom(m, aenv));
                 (out, EqP::from_refl(term))
             } else {
-                // vv * (vw * d_rest) = (vv * vw) * d_rest = (vw * vv) * d_rest = vw * (vv * d_rest) = vw * out_tail
                 let s1 = thm_mul_assoc_symm(vv.clone(), vw.clone(), d_rest.clone());
                 let s2 = thm_mul_comm(vv.clone(), vw.clone()).map_mul_left(d_rest.clone());
                 let s3 = thm_mul_assoc(vw.clone(), vv, d_rest);
-                let (m_tail, pf_tail) = pf_var_mul_monom(v, rest, binders_len, extra_depth);
+                let (m_tail, pf_tail) = pf_var_mul_monom(v, rest, aenv);
                 let s4 = EqP::map_mul_right(vw, pf_tail);
                 let mut out = Vec::with_capacity(m_tail.len() + 1);
                 out.push(*w);
@@ -1241,21 +1241,18 @@ fn pf_var_mul_monom(
     }
 }
 
-fn pf_monom_mul(m1: &[usize], m2: &[usize], binders_len: usize, extra_depth: u32) -> (Monom, EqP) {
+fn pf_monom_mul(m1: &[usize], m2: &[usize], aenv: AtomEnv<'_>) -> (Monom, EqP) {
     match m1 {
-        [] => (
-            m2.to_vec(),
-            thm_mul_one_left(denote_monom(m2, binders_len, extra_depth)),
-        ),
-        [v] => pf_var_mul_monom(*v, m2, binders_len, extra_depth),
+        [] => (m2.to_vec(), thm_mul_one_left(denote_monom(m2, aenv))),
+        [v] => pf_var_mul_monom(*v, m2, aenv),
         [v, rest @ ..] => {
-            let vv = db_var(binders_len, extra_depth, *v);
-            let d_rest = denote_monom(rest, binders_len, extra_depth);
-            let dm2 = denote_monom(m2, binders_len, extra_depth);
+            let vv = aenv.get(*v);
+            let d_rest = denote_monom(rest, aenv);
+            let dm2 = denote_monom(m2, aenv);
             let s1 = thm_mul_assoc(vv.clone(), d_rest, dm2);
-            let (m_rec, pf_rec) = pf_monom_mul(rest, m2, binders_len, extra_depth);
+            let (m_rec, pf_rec) = pf_monom_mul(rest, m2, aenv);
             let s2 = EqP::map_mul_right(vv, pf_rec);
-            let (m_fin, pf_fin) = pf_var_mul_monom(*v, &m_rec, binders_len, extra_depth);
+            let (m_fin, pf_fin) = pf_var_mul_monom(*v, &m_rec, aenv);
             (m_fin, s1.then(s2).then(pf_fin))
         }
     }
@@ -1276,8 +1273,7 @@ fn checked_add_coeff(c1: u32, c2: u32) -> Result<u32, Wen4ElabError> {
 fn pf_term_mul(
     t1: &NormTerm,
     t2: &NormTerm,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormTerm, EqP), Wen4ElabError> {
     let prod_c = checked_mul_coeff(t1.0, t2.0)?;
     let lc1 = nat_lit(t1.0);
@@ -1285,17 +1281,16 @@ fn pf_term_mul(
     let lprod = nat_lit(prod_c);
     match (t1.1.is_empty(), t2.1.is_empty()) {
         (true, true) => {
-            // Definitionally equal: dmul lc1 lc2 ≡ lprod
             Ok(((prod_c, vec![]), EqP::known(dmul(lc1.clone(), lc2.clone()), lprod.clone(), refl(lprod))))
         }
         (true, false) => {
-            let dm2 = denote_monom(&t2.1, binders_len, extra_depth);
+            let dm2 = denote_monom(&t2.1, aenv);
             let s1 = thm_mul_assoc_symm(lc1, lc2, dm2.clone());
             let eq = EqP::known(s1.lhs, dmul(lprod, dm2), s1.pf);
             Ok(((prod_c, t2.1.clone()), eq))
         }
         (false, true) => {
-            let dm1 = denote_monom(&t1.1, binders_len, extra_depth);
+            let dm1 = denote_monom(&t1.1, aenv);
             let s1 = thm_mul_assoc(lc1.clone(), dm1.clone(), lc2.clone());
             let s2 = EqP::map_mul_right(lc1.clone(), thm_mul_comm(dm1.clone(), lc2.clone()));
             let s3 = thm_mul_assoc_symm(lc1, lc2, dm1.clone());
@@ -1304,16 +1299,14 @@ fn pf_term_mul(
             Ok(((prod_c, t1.1.clone()), eq))
         }
         (false, false) => {
-            let dm1 = denote_monom(&t1.1, binders_len, extra_depth);
-            let dm2 = denote_monom(&t2.1, binders_len, extra_depth);
-            // (c1*m1)*(c2*m2) = c1*(m1*(c2*m2))
+            let dm1 = denote_monom(&t1.1, aenv);
+            let dm2 = denote_monom(&t2.1, aenv);
             let s1 = thm_mul_assoc(lc1.clone(), dm1.clone(), dmul(lc2.clone(), dm2.clone()));
-            // m1*(c2*m2) = (m1*c2)*m2 = (c2*m1)*m2 = c2*(m1*m2) = c2*m12
             let i1 = thm_mul_assoc_symm(dm1.clone(), lc2.clone(), dm2.clone());
             let i2 = thm_mul_comm(dm1, lc2.clone()).map_mul_left(dm2.clone());
-            let i3 = thm_mul_assoc(lc2.clone(), denote_monom(&t1.1, binders_len, extra_depth), dm2);
-            let (m12, pf_m) = pf_monom_mul(&t1.1, &t2.1, binders_len, extra_depth);
-            let dm12 = denote_monom(&m12, binders_len, extra_depth);
+            let i3 = thm_mul_assoc(lc2.clone(), denote_monom(&t1.1, aenv), dm2);
+            let (m12, pf_m) = pf_monom_mul(&t1.1, &t2.1, aenv);
+            let dm12 = denote_monom(&m12, aenv);
             let i4 = EqP::map_mul_right(lc2.clone(), pf_m);
             let s2 = EqP::map_mul_right(lc1.clone(), i1.then(i2).then(i3).then(i4));
             let s3 = thm_mul_assoc_symm(lc1, lc2, dm12.clone());
@@ -1327,8 +1320,7 @@ fn pf_term_mul(
 fn pf_term_add_same_monom(
     t1: &NormTerm,
     t2: &NormTerm,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormTerm, EqP), Wen4ElabError> {
     let sum_c = checked_add_coeff(t1.0, t2.0)?;
     let lc1 = nat_lit(t1.0);
@@ -1340,7 +1332,7 @@ fn pf_term_add_same_monom(
             EqP::known(dadd(lc1, lc2), lsum.clone(), refl(lsum)),
         ))
     } else {
-        let dm = denote_monom(&t1.1, binders_len, extra_depth);
+        let dm = denote_monom(&t1.1, aenv);
         let s1 = thm_mul_right_distrib_symm(lc1, lc2, dm.clone());
         let eq = EqP::known(s1.lhs, dmul(lsum, dm), s1.pf);
         Ok(((sum_c, t1.1.clone()), eq))
@@ -1350,27 +1342,23 @@ fn pf_term_add_same_monom(
 fn pf_poly_add_term(
     t: &NormTerm,
     p: &NormPoly,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormPoly, EqP), Wen4ElabError> {
-    let dt = denote_term(t, binders_len, extra_depth);
+    let dt = denote_term(t, aenv);
     match p.as_slice() {
-        [] => {
-            // dadd dt zero ≡ dt definitionally
-            Ok((
-                vec![t.clone()],
-                EqP::known(dadd(dt.clone(), zero()), dt.clone(), refl(dt)),
-            ))
-        }
+        [] => Ok((
+            vec![t.clone()],
+            EqP::known(dadd(dt.clone(), zero()), dt.clone(), refl(dt)),
+        )),
         [u] => {
-            let du = denote_term(u, binders_len, extra_depth);
+            let du = denote_term(u, aenv);
             match t.1.cmp(&u.1) {
                 core::cmp::Ordering::Less => Ok((
                     vec![t.clone(), u.clone()],
                     EqP::from_refl(dadd(dt, du)),
                 )),
                 core::cmp::Ordering::Equal => {
-                    let (tu, eq) = pf_term_add_same_monom(t, u, binders_len, extra_depth)?;
+                    let (tu, eq) = pf_term_add_same_monom(t, u, aenv)?;
                     Ok((vec![tu], eq))
                 }
                 core::cmp::Ordering::Greater => {
@@ -1379,8 +1367,8 @@ fn pf_poly_add_term(
             }
         }
         [u, rest @ ..] => {
-            let du = denote_term(u, binders_len, extra_depth);
-            let dr = denote_poly(rest, binders_len, extra_depth);
+            let du = denote_term(u, aenv);
+            let dr = denote_poly(rest, aenv);
             match t.1.cmp(&u.1) {
                 core::cmp::Ordering::Less => {
                     let mut out = Vec::with_capacity(p.len() + 1);
@@ -1390,7 +1378,7 @@ fn pf_poly_add_term(
                 }
                 core::cmp::Ordering::Equal => {
                     let s1 = thm_add_assoc_symm(dt, du, dr.clone());
-                    let (tu, eq_tu) = pf_term_add_same_monom(t, u, binders_len, extra_depth)?;
+                    let (tu, eq_tu) = pf_term_add_same_monom(t, u, aenv)?;
                     let s2 = eq_tu.map_add_left(dr);
                     let mut out = Vec::with_capacity(p.len());
                     out.push(tu);
@@ -1400,10 +1388,9 @@ fn pf_poly_add_term(
                 core::cmp::Ordering::Greater => {
                     let s1 = thm_add_assoc_symm(dt.clone(), du.clone(), dr.clone());
                     let s2 = thm_add_comm(dt, du.clone()).map_add_left(dr.clone());
-                    let s3 = thm_add_assoc(du.clone(), denote_term(t, binders_len, extra_depth), dr);
+                    let s3 = thm_add_assoc(du.clone(), denote_term(t, aenv), dr);
                     let rest_vec = rest.to_vec();
-                    let (p_rest, eq_rest) =
-                        pf_poly_add_term(t, &rest_vec, binders_len, extra_depth)?;
+                    let (p_rest, eq_rest) = pf_poly_add_term(t, &rest_vec, aenv)?;
                     let s4 = EqP::map_add_right(du, eq_rest);
                     let mut out = Vec::with_capacity(p_rest.len() + 1);
                     out.push(u.clone());
@@ -1418,15 +1405,14 @@ fn pf_poly_add_term(
 fn pf_poly_add(
     p1: &NormPoly,
     p2: &NormPoly,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormPoly, EqP), Wen4ElabError> {
     if p1.is_empty() {
-        let dp2 = denote_poly(p2, binders_len, extra_depth);
+        let dp2 = denote_poly(p2, aenv);
         return Ok((p2.clone(), thm_add_zero_left(dp2)));
     }
     if p2.is_empty() {
-        let dp1 = denote_poly(p1, binders_len, extra_depth);
+        let dp1 = denote_poly(p1, aenv);
         return Ok((
             p1.clone(),
             EqP::known(dadd(dp1.clone(), zero()), dp1.clone(), refl(dp1)),
@@ -1434,16 +1420,16 @@ fn pf_poly_add(
     }
     match p1.as_slice() {
         [] => unreachable!(),
-        [t1] => pf_poly_add_term(t1, p2, binders_len, extra_depth),
+        [t1] => pf_poly_add_term(t1, p2, aenv),
         [t1, rest @ ..] => {
-            let dt1 = denote_term(t1, binders_len, extra_depth);
-            let drest = denote_poly(rest, binders_len, extra_depth);
-            let dp2 = denote_poly(p2, binders_len, extra_depth);
+            let dt1 = denote_term(t1, aenv);
+            let drest = denote_poly(rest, aenv);
+            let dp2 = denote_poly(p2, aenv);
             let s1 = thm_add_assoc(dt1.clone(), drest, dp2);
             let rest_vec = rest.to_vec();
-            let (p_mid, eq_mid) = pf_poly_add(&rest_vec, p2, binders_len, extra_depth)?;
+            let (p_mid, eq_mid) = pf_poly_add(&rest_vec, p2, aenv)?;
             let s2 = EqP::map_add_right(dt1, eq_mid);
-            let (p_fin, eq_fin) = pf_poly_add_term(t1, &p_mid, binders_len, extra_depth)?;
+            let (p_fin, eq_fin) = pf_poly_add_term(t1, &p_mid, aenv)?;
             Ok((p_fin, s1.then(s2).then(eq_fin)))
         }
     }
@@ -1452,28 +1438,27 @@ fn pf_poly_add(
 fn pf_poly_mul_term(
     t: &NormTerm,
     p: &NormPoly,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormPoly, EqP), Wen4ElabError> {
-    let dt = denote_term(t, binders_len, extra_depth);
+    let dt = denote_term(t, aenv);
     match p.as_slice() {
         [] => Ok((
             vec![],
             EqP::known(dmul(dt, zero()), zero(), refl(zero())),
         )),
         [u] => {
-            let (tu, eq) = pf_term_mul(t, u, binders_len, extra_depth)?;
+            let (tu, eq) = pf_term_mul(t, u, aenv)?;
             Ok((vec![tu], eq))
         }
         [u, rest @ ..] => {
-            let du = denote_term(u, binders_len, extra_depth);
-            let dr = denote_poly(rest, binders_len, extra_depth);
+            let du = denote_term(u, aenv);
+            let dr = denote_poly(rest, aenv);
             let s1 = thm_mul_left_distrib(dt, du, dr);
-            let (tu, eq_tu) = pf_term_mul(t, u, binders_len, extra_depth)?;
+            let (tu, eq_tu) = pf_term_mul(t, u, aenv)?;
             let rest_vec = rest.to_vec();
-            let (p_rest, eq_rest) = pf_poly_mul_term(t, &rest_vec, binders_len, extra_depth)?;
+            let (p_rest, eq_rest) = pf_poly_mul_term(t, &rest_vec, aenv)?;
             let s2 = EqP::combine_bin(CID_ADD, eq_tu, eq_rest);
-            let (p_fin, eq_add) = pf_poly_add_term(&tu, &p_rest, binders_len, extra_depth)?;
+            let (p_fin, eq_add) = pf_poly_add_term(&tu, &p_rest, aenv)?;
             Ok((p_fin, s1.then(s2).then(eq_add)))
         }
     }
@@ -1482,15 +1467,14 @@ fn pf_poly_mul_term(
 fn pf_poly_mul(
     p1: &NormPoly,
     p2: &NormPoly,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormPoly, EqP), Wen4ElabError> {
     if p1.is_empty() {
-        let dp2 = denote_poly(p2, binders_len, extra_depth);
+        let dp2 = denote_poly(p2, aenv);
         return Ok((vec![], thm_mul_zero_left(dp2)));
     }
     if p2.is_empty() {
-        let dp1 = denote_poly(p1, binders_len, extra_depth);
+        let dp1 = denote_poly(p1, aenv);
         return Ok((
             vec![],
             EqP::known(dmul(dp1, zero()), zero(), refl(zero())),
@@ -1498,17 +1482,17 @@ fn pf_poly_mul(
     }
     match p1.as_slice() {
         [] => unreachable!(),
-        [t1] => pf_poly_mul_term(t1, p2, binders_len, extra_depth),
+        [t1] => pf_poly_mul_term(t1, p2, aenv),
         [t1, rest @ ..] => {
-            let dt1 = denote_term(t1, binders_len, extra_depth);
-            let drest = denote_poly(rest, binders_len, extra_depth);
-            let dp2 = denote_poly(p2, binders_len, extra_depth);
+            let dt1 = denote_term(t1, aenv);
+            let drest = denote_poly(rest, aenv);
+            let dp2 = denote_poly(p2, aenv);
             let s1 = thm_mul_right_distrib(dt1, drest, dp2);
-            let (pa, eq_a) = pf_poly_mul_term(t1, p2, binders_len, extra_depth)?;
+            let (pa, eq_a) = pf_poly_mul_term(t1, p2, aenv)?;
             let rest_vec = rest.to_vec();
-            let (pb, eq_b) = pf_poly_mul(&rest_vec, p2, binders_len, extra_depth)?;
+            let (pb, eq_b) = pf_poly_mul(&rest_vec, p2, aenv)?;
             let s2 = EqP::combine_bin(CID_ADD, eq_a, eq_b);
-            let (p_fin, eq_add) = pf_poly_add(&pa, &pb, binders_len, extra_depth)?;
+            let (p_fin, eq_add) = pf_poly_add(&pa, &pb, aenv)?;
             Ok((p_fin, s1.then(s2).then(eq_add)))
         }
     }
@@ -1516,39 +1500,37 @@ fn pf_poly_mul(
 
 fn prove_poly_to_norm(
     e: &PolyExpr,
-    binders_len: usize,
-    extra_depth: u32,
+    aenv: AtomEnv<'_>,
 ) -> Result<(NormPoly, EqP), Wen4ElabError> {
     match e {
         PolyExpr::Lit(0) => Ok((vec![], EqP::from_refl(zero()))),
         PolyExpr::Lit(n) => Ok((vec![(*n, vec![])], EqP::from_refl(nat_lit(*n)))),
         PolyExpr::Var(idx) => {
-            let v = db_var(binders_len, extra_depth, *idx);
+            let v = aenv.get(*idx);
             Ok((vec![(1, vec![*idx])], thm_mul_one_left_symm(v)))
         }
         PolyExpr::Succ(a) => {
-            let (pa, eq_a) = prove_poly_to_norm(a, binders_len, extra_depth)?;
-            let la = lower_poly(a, binders_len, extra_depth);
+            let (pa, eq_a) = prove_poly_to_norm(a, aenv)?;
+            let la = lower_poly(a, aenv);
             let one = nat_lit(1);
-            // succ la ≡ dadd la 1 definitionally
             let s0 = EqP::known(succ(la.clone()), dadd(la.clone(), one.clone()), refl(succ(la)));
             let s1 = eq_a.map_add_left(one);
             let one_poly = vec![(1, vec![])];
-            let (p_fin, eq_add) = pf_poly_add(&pa, &one_poly, binders_len, extra_depth)?;
+            let (p_fin, eq_add) = pf_poly_add(&pa, &one_poly, aenv)?;
             Ok((p_fin, s0.then(s1).then(eq_add)))
         }
         PolyExpr::Add(a, b) => {
-            let (pa, eq_a) = prove_poly_to_norm(a, binders_len, extra_depth)?;
-            let (pb, eq_b) = prove_poly_to_norm(b, binders_len, extra_depth)?;
+            let (pa, eq_a) = prove_poly_to_norm(a, aenv)?;
+            let (pb, eq_b) = prove_poly_to_norm(b, aenv)?;
             let s1 = EqP::combine_bin(CID_ADD, eq_a, eq_b);
-            let (p_fin, eq_add) = pf_poly_add(&pa, &pb, binders_len, extra_depth)?;
+            let (p_fin, eq_add) = pf_poly_add(&pa, &pb, aenv)?;
             Ok((p_fin, s1.then(eq_add)))
         }
         PolyExpr::Mul(a, b) => {
-            let (pa, eq_a) = prove_poly_to_norm(a, binders_len, extra_depth)?;
-            let (pb, eq_b) = prove_poly_to_norm(b, binders_len, extra_depth)?;
+            let (pa, eq_a) = prove_poly_to_norm(a, aenv)?;
+            let (pb, eq_b) = prove_poly_to_norm(b, aenv)?;
             let s1 = EqP::combine_bin(CID_MUL, eq_a, eq_b);
-            let (p_fin, eq_mul) = pf_poly_mul(&pa, &pb, binders_len, extra_depth)?;
+            let (p_fin, eq_mul) = pf_poly_mul(&pa, &pb, aenv)?;
             Ok((p_fin, s1.then(eq_mul)))
         }
     }
@@ -1564,10 +1546,14 @@ pub fn prove_diff_eq(
     extra_depth: u32,
     fns: &[DiffFnDef],
 ) -> Result<Term, Wen4ElabError> {
+    let aenv = AtomEnv::Binders {
+        binders_len,
+        extra_depth,
+    };
     let poly_l = unroll_to_poly(lhs_ast, fns);
     let poly_r = unroll_to_poly(rhs_ast, fns);
-    let (nf_l, eq_l) = prove_poly_to_norm(&poly_l, binders_len, extra_depth)?;
-    let (nf_r, eq_r) = prove_poly_to_norm(&poly_r, binders_len, extra_depth)?;
+    let (nf_l, eq_l) = prove_poly_to_norm(&poly_l, aenv)?;
+    let (nf_r, eq_r) = prove_poly_to_norm(&poly_r, aenv)?;
     if nf_l != nf_r {
         return Err(Wen4ElabError::new(
             "E-WEN4-UNPROVABLE-GOAL",
@@ -1579,7 +1565,143 @@ pub fn prove_diff_eq(
     }
     let lhs_term = lower_val(lhs_ast, binders_len, extra_depth, fns);
     let rhs_term = lower_val(rhs_ast, binders_len, extra_depth, fns);
-    let norm_term = denote_poly(&nf_l, binders_len, extra_depth);
+    let norm_term = denote_poly(&nf_l, aenv);
     let sym_r = symm(rhs_term.clone(), norm_term.clone(), eq_r.pf);
     Ok(trans(lhs_term, norm_term, rhs_term, eq_l.pf, sym_r))
+}
+
+fn decompose_ground_lit(term: &Term) -> Option<u32> {
+    let mut cur = term;
+    let mut count = 0u32;
+    loop {
+        match cur {
+            Term::Const(CID_ZERO, _) => return Some(count),
+            Term::App(f, a) if matches!(f.as_ref(), Term::Const(CID_SUCC, _)) => {
+                count = count.checked_add(1)?;
+                if count > MAX_DIFF_LIT {
+                    return None;
+                }
+                cur = a.as_ref();
+            }
+            _ => return None,
+        }
+    }
+}
+
+fn intern_atom(
+    env: &Env,
+    ctx: &[LocalEntry],
+    atoms: &mut Vec<Term>,
+    term: &Term,
+    budget: &mut KernelBudget,
+) -> Result<usize, Wen4ElabError> {
+    for (i, existing) in atoms.iter().enumerate() {
+        if existing == term
+            || is_def_eq_with_ctx(env, ctx, existing, term, budget)?
+        {
+            return Ok(i);
+        }
+    }
+    let idx = atoms.len();
+    atoms.push(term.clone());
+    Ok(idx)
+}
+
+fn term_to_poly_expr(
+    env: &Env,
+    ctx: &[LocalEntry],
+    term: &Term,
+    atoms: &mut Vec<Term>,
+    budget: &mut KernelBudget,
+    depth: usize,
+) -> Result<PolyExpr, Wen4ElabError> {
+    if depth > 64 {
+        let idx = intern_atom(env, ctx, atoms, term, budget)?;
+        return Ok(PolyExpr::Var(idx));
+    }
+    // Head-reduce only if not already a recognized semiring constructor/op
+    let head_term = {
+        let (hd, _) = term.collect_app_spine();
+        match hd {
+            Term::Const(CID_ZERO, _)
+            | Term::Const(CID_SUCC, _)
+            | Term::Const(CID_ADD, _)
+            | Term::Const(CID_MUL, _)
+            | Term::Var(_) => term.clone(),
+            _ => whnf_with_ctx(env, ctx, term, budget)?,
+        }
+    };
+    let (hd, args) = head_term.collect_app_spine();
+    match (hd, args.as_slice()) {
+        (Term::Const(CID_ZERO, _), []) => Ok(PolyExpr::Lit(0)),
+        (Term::Const(CID_SUCC, _), [a]) => {
+            if let Some(n) = decompose_ground_lit(&head_term) {
+                Ok(PolyExpr::Lit(n))
+            } else {
+                Ok(PolyExpr::Succ(Box::new(term_to_poly_expr(
+                    env,
+                    ctx,
+                    a,
+                    atoms,
+                    budget,
+                    depth + 1,
+                )?)))
+            }
+        }
+        (Term::Const(CID_ADD, _), [a, b]) => Ok(PolyExpr::Add(
+            Box::new(term_to_poly_expr(env, ctx, a, atoms, budget, depth + 1)?),
+            Box::new(term_to_poly_expr(env, ctx, b, atoms, budget, depth + 1)?),
+        )),
+        (Term::Const(CID_MUL, _), [a, b]) => Ok(PolyExpr::Mul(
+            Box::new(term_to_poly_expr(env, ctx, a, atoms, budget, depth + 1)?),
+            Box::new(term_to_poly_expr(env, ctx, b, atoms, budget, depth + 1)?),
+        )),
+        (Term::Const(CID_DPOW, _), [base, exp]) => {
+            if let Some(k) = decompose_ground_lit(exp) {
+                if k <= MAX_DIFF_EXPONENT {
+                    let bp = term_to_poly_expr(env, ctx, base, atoms, budget, depth + 1)?;
+                    let mut acc = PolyExpr::Lit(1);
+                    for _ in 0..k {
+                        acc = PolyExpr::Mul(Box::new(acc), Box::new(bp.clone()));
+                    }
+                    return Ok(acc);
+                }
+            }
+            let idx = intern_atom(env, ctx, atoms, &head_term, budget)?;
+            Ok(PolyExpr::Var(idx))
+        }
+        _ => {
+            let idx = intern_atom(env, ctx, atoms, &head_term, budget)?;
+            Ok(PolyExpr::Var(idx))
+        }
+    }
+}
+
+/// General zero-axiom `DNat` commutative-semiring prover over arbitrary kernel `Term`s
+/// with opaque atomic subterms (`表长于乙表`, `树节于左`, local variables, etc.).
+/// Returns `Ok(Some(proof))` proving `DEq.{1} DNat lhs rhs`, or `Ok(None)` if not semiring-equal.
+pub fn prove_term_semiring_eq(
+    env: &Env,
+    ctx: &[LocalEntry],
+    lhs: &Term,
+    rhs: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    if is_def_eq_with_ctx(env, ctx, lhs, rhs, budget)? {
+        return Ok(Some(refl(lhs.clone())));
+    }
+    let mut atoms = Vec::new();
+    let poly_l = term_to_poly_expr(env, ctx, lhs, &mut atoms, budget, 0)?;
+    let poly_r = term_to_poly_expr(env, ctx, rhs, &mut atoms, budget, 0)?;
+    let aenv = AtomEnv::Terms(&atoms);
+    let (nf_l, eq_l) = prove_poly_to_norm(&poly_l, aenv)?;
+    let (nf_r, eq_r) = prove_poly_to_norm(&poly_r, aenv)?;
+    if nf_l != nf_r {
+        return Ok(None);
+    }
+    let l_red = lower_poly(&poly_l, aenv);
+    let r_red = lower_poly(&poly_r, aenv);
+    let norm_term = denote_poly(&nf_l, aenv);
+    let sym_r = symm(r_red.clone(), norm_term.clone(), eq_r.pf);
+    Ok(Some(trans(l_red, norm_term, r_red, eq_l.pf, sym_r)))
 }

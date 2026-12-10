@@ -18,6 +18,7 @@ extern crate alloc;
 pub mod arith_f3;
 pub mod ast;
 pub mod combinator;
+pub mod dep_expr;
 pub mod diff_expr;
 pub mod elab;
 pub mod error;
@@ -25,6 +26,7 @@ pub mod lex;
 pub mod parser;
 pub mod precond_eval;
 pub mod prelude;
+pub mod tactic_engine;
 pub mod universe_head;
 
 pub use arith_f3::{exact_tv_distance, BigRat, F3LcfReconstructor};

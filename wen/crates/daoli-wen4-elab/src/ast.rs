@@ -248,8 +248,18 @@ pub enum ProofStep {
         params: Vec<(String, String)>,
         body: String,
     },
-    /// `先证<name>：<steps>小毕`
-    SubLemma { name: String, steps: Vec<ProofStep> },
+    /// `先证<name>：<steps>小毕` or `先证<name>：<claim>：<steps>小毕`
+    SubLemma {
+        name: String,
+        claim: Option<String>,
+        steps: Vec<ProofStep>,
+    },
+    /// `得自同` / `自同` (`DEq.refl`)
+    Refl,
+    /// `得左枝` / `取左枝` (`DOr.inl`)
+    SplitLeft,
+    /// `得右枝` / `取右枝` (`DOr.inr`)
+    SplitRight,
     /// Idiom 1: `循<target>而归：于<ctor1>，<steps>；于<ctor2>，<steps>；合归`
     Induction {
         target: String,

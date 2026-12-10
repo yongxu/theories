@@ -24,6 +24,10 @@ use crate::combinator::{
     lower_to_comb_expr, parse_yu_decl, CombExpr, CombSymbolTable, FocusOrigin, FocusResolution,
     FocusStack, YuBridgeRecord,
 };
+use crate::dep_expr::{
+    lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
+    DepRegistry,
+};
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
     parse_diff_expr, should_route_to_diff_eq, DiffExpr, DiffFnDef,
@@ -88,6 +92,7 @@ pub struct GoalCompiler {
     yu_bridges: Vec<YuBridgeRecord>,
     yu_object_tags: BTreeMap<String, String>,
     diff_fns: Vec<DiffFnDef>,
+    dep_fns: Vec<DepFnInfo>,
 }
 
 impl GoalCompiler {
@@ -120,7 +125,53 @@ impl GoalCompiler {
             yu_bridges: Vec::new(),
             yu_object_tags: BTreeMap::new(),
             diff_fns: Vec::new(),
+            dep_fns: Vec::new(),
         })
+    }
+
+    fn dep_snapshot(&self) -> (Vec<DepRecordInfo>, Vec<DepAdtInfo>, Vec<(String, ConstId)>) {
+        let records = self
+            .records
+            .iter()
+            .map(|(name, r)| DepRecordInfo {
+                name: name.clone(),
+                ind_id: r.ind_id,
+                fields: r.fields.clone(),
+            })
+            .collect();
+        let adts = self
+            .adts
+            .iter()
+            .filter(|(_, a)| a.level_params == 0)
+            .map(|(name, a)| DepAdtInfo {
+                name: name.clone(),
+                ind_id: a.ind_id,
+                rec_id: a.rec_id,
+                ctors: a
+                    .ctors
+                    .iter()
+                    .map(|(cn, cid, fields)| DepAdtCtor {
+                        name: cn.clone(),
+                        cid: *cid,
+                        fields: fields.clone(),
+                    })
+                    .collect(),
+            })
+            .collect();
+        let nat_preds = self
+            .defs
+            .iter()
+            .filter_map(|(k, d)| {
+                let cid = d.cid?;
+                let b = d.body.as_deref()?;
+                if b.contains("同零") {
+                    Some((k.clone(), cid))
+                } else {
+                    None
+                }
+            })
+            .collect();
+        (records, adts, nat_preds)
     }
 
     fn alloc_id(&mut self) -> ConstId {
@@ -965,6 +1016,43 @@ impl GoalCompiler {
                 cid = Some(id);
             } else {
                 cid = self.try_register_diff_fn_def(&name, &params, b)?;
+                if cid.is_none() {
+                    let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+                    let reg = DepRegistry {
+                        records: &dep_recs,
+                        adts: &dep_adts,
+                        dep_fns: &self.dep_fns,
+                        nat_preds: &dep_preds,
+                    };
+                    if let Some((fn_ty, fn_val, ret_ty_name, ret_ty)) =
+                        lower_dep_fn_def(&name, &params, explicit_ty.as_deref(), b, &reg)?
+                    {
+                        let id = self.alloc_id();
+                        self.env.add_decl(
+                            DeclInputV2::Def {
+                                id,
+                                name: format!("w4_dep_fn_{}", id),
+                                level_params: 0,
+                                level_constraints: vec![],
+                                taint: WallTaint::pure_s1(),
+                                precond: PrecondHeader::top(),
+                                stratum: None,
+                                ty: fn_ty,
+                                val: fn_val,
+                                transparent: true,
+                            },
+                            &mut self.budget,
+                        )?;
+                        self.dep_fns.push(DepFnInfo {
+                            name: name.clone(),
+                            cid: id,
+                            params: params.clone(),
+                            ret_ty_name,
+                            ret_ty,
+                        });
+                        cid = Some(id);
+                    }
+                }
             }
         }
         self.defs.insert(name, DefInfo { body, cid });
@@ -2235,6 +2323,34 @@ impl GoalCompiler {
         // 0f. Concrete declared `立型曰` ADT constructor equality / inequality
         if let Some(adt_ty_term) = self.try_lower_concrete_adt_goal(binders, body) {
             return Ok(Some(self.wrap_concrete_binders(binders, adt_ty_term)));
+        }
+
+        // 0g. General dependent formula over custom/recursive ADTs, recursive `立定曰` fns, and compound propositions
+        let allow_0g = !body.contains('其')
+            && self.universe_header.quote_seams.is_empty()
+            && self.yu_bridges.is_empty()
+            && self.morphisms.is_empty()
+            && self.poly_domains.is_empty()
+            && (!self.dep_fns.is_empty()
+                || (!self.adts.is_empty()
+                    && self.adts.values().all(|a| a.level_params == 0)
+                    && self.records.is_empty())
+                || (self.records.is_empty()
+                    && (body.contains('且')
+                        || body.contains('或')
+                        || (body.contains('有') && body.contains('使'))
+                        || body.contains("非「"))));
+        if allow_0g {
+            let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+            let reg = DepRegistry {
+                records: &dep_recs,
+                adts: &dep_adts,
+                dep_fns: &self.dep_fns,
+                nat_preds: &dep_preds,
+            };
+            if let Some(dep_ty) = try_lower_dep_goal(binders, body, &reg) {
+                return Ok(Some(self.wrap_concrete_binders(binders, dep_ty)));
+            }
         }
 
         Ok(None)
@@ -3562,6 +3678,18 @@ fn build_goal_precond_header(goal_clause: &str, binders: &[(String, String)]) ->
     PrecondHeader::with_expr(PrecondExpr::and(items))
 }
 
+fn find_leading_binder_end(after_fan: &str) -> usize {
+    for (idx, ch) in after_fan.char_indices() {
+        if matches!(ch, '，' | '；' | '若' | '则' | '使') {
+            return idx;
+        }
+        if ch == '皆' && !after_fan[idx..].starts_with("皆属") {
+            return idx;
+        }
+    }
+    after_fan.len()
+}
+
 fn parse_leading_binders_and_body(goal_clause: &str) -> (Vec<(String, String)>, String) {
     let canonical = canonicalize_goal_text(goal_clause);
     let mut rest = canonical.as_str();
@@ -3570,9 +3698,7 @@ fn parse_leading_binders_and_body(goal_clause: &str) -> (Vec<(String, String)>, 
         let Some(after_fan) = rest.strip_prefix('凡') else {
             break;
         };
-        let end = after_fan
-            .find(|c| c == '，' || c == '；' || c == '皆' || c == '若' || c == '则' || c == '使')
-            .unwrap_or(after_fan.len());
+        let end = find_leading_binder_end(after_fan);
         let clause = &after_fan[..end];
         if !clause.contains('属') {
             break;

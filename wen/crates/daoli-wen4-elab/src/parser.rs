@@ -591,94 +591,20 @@ fn find_loop_body_end(body: &str, start: usize) -> usize {
 
 /// Parse the five classical proof idioms inside a `证：…毕。` proof body.
 pub fn parse_proof_steps(body: &str) -> Result<Vec<ProofStep>, Wen4ElabError> {
-    let mut steps = Vec::new();
-    let trimmed = body.trim();
-    if trimmed.is_empty() {
-        return Ok(steps);
-    }
+    parse_linear_proof_sequence(body.trim())
+}
 
-    // 1. Check for leading `令<var>为<expr>，` before `循<target>而归：`
-    let mut rest = trimmed;
-    if let Some(after_ling) = rest.strip_prefix('令') {
-        if let Some(comma) = after_ling.find('，') {
-            let bind_clause = after_ling[..comma].trim();
-            if let Some(wei) = bind_clause.find('为') {
-                steps.push(ProofStep::LocalLet {
-                    var: String::from(bind_clause[..wei].trim()),
-                    expr: String::from(bind_clause[wei + '为'.len_utf8()..].trim()),
-                });
-                rest = after_ling[comma + '，'.len_utf8()..].trim();
-            }
+fn find_top_level_char(s: &str, target: char) -> Option<usize> {
+    let mut q_depth = 0usize;
+    for (idx, ch) in s.char_indices() {
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            c if q_depth == 0 && c == target => return Some(idx),
+            _ => {}
         }
     }
-
-    // 2. Idiom 1: `循<target>而归：...合归`
-    if let Some(after_xun) = rest.strip_prefix('循') {
-        if let Some(er_gui) = after_xun.find("而归：") {
-            let target = String::from(after_xun[..er_gui].trim());
-            let inner = after_xun[er_gui + "而归：".len()..].trim();
-            let inner = inner
-                .strip_suffix("合归。")
-                .or_else(|| inner.strip_suffix("合归"))
-                .unwrap_or(inner)
-                .trim();
-            let branches = parse_induction_branches(inner)?;
-            steps.push(ProofStep::Induction { target, branches });
-            return Ok(steps);
-        }
-    }
-
-    // 3. Idiom 2: `分<target>为枝：...合归`
-    if let Some(after_fen) = rest.strip_prefix('分') {
-        if let Some(wei_zhi) = after_fen.find("为枝：") {
-            let target = String::from(after_fen[..wei_zhi].trim());
-            let inner = after_fen[wei_zhi + "为枝：".len()..].trim();
-            let inner = inner
-                .strip_suffix("合归。")
-                .or_else(|| inner.strip_suffix("合归"))
-                .unwrap_or(inner)
-                .trim();
-            let branches = parse_case_branches(inner)?;
-            steps.push(ProofStep::CaseSplit { target, branches });
-            return Ok(steps);
-        }
-    }
-
-    // 4. Idiom 3: `反设<hyp>：...遂悖` or `反设<hyp>，...遂悖`
-    if let Some(after_fan) = rest.strip_prefix("反设") {
-        let sep = after_fan.find(|c| c == '：' || c == '，').ok_or_else(|| {
-            Wen4ElabError::new("E-WEN4-SYNTAX", "反设 missing '：' or '，'")
-        })?;
-        let sep_len = after_fan[sep..].chars().next().unwrap().len_utf8();
-        let hyp_label = String::from(after_fan[..sep].trim());
-        let inner = after_fan[sep + sep_len..].trim();
-        let has_suibei = inner.contains("遂悖");
-        if !has_suibei {
-            return Err(Wen4ElabError::new(
-                "E-WEN4-SYNTAX",
-                "反设 refutation block must conclude with '遂悖'",
-            ));
-        }
-        let uses_dne = inner.contains("双否消") || inner.contains("排中");
-        let has_dec_witness = inner.contains("可判见证") || inner.contains("可判");
-        let inner_clean = inner
-            .trim_end_matches('。')
-            .trim_end_matches("遂悖")
-            .trim_end_matches('，')
-            .trim();
-        let inner_steps = parse_linear_proof_sequence(inner_clean)?;
-        steps.push(ProofStep::Refutation {
-            hyp_label,
-            uses_dne,
-            has_dec_witness,
-            steps: inner_steps,
-        });
-        return Ok(steps);
-    }
-
-    // 5. Linear sequence of sub-lemmas (`先证…小毕`), `由…得…`, `易…为…`, `合证…`, `算得…`, `升格为用`.
-    steps.extend(parse_linear_proof_sequence(rest)?);
-    Ok(steps)
+    None
 }
 
 fn parse_induction_branches(inner: &str) -> Result<Vec<(String, Vec<ProofStep>)>, Wen4ElabError> {
@@ -692,7 +618,7 @@ fn parse_induction_branches(inner: &str) -> Result<Vec<(String, Vec<ProofStep>)>
             continue;
         }
         if let Some(after_yu) = seg.strip_prefix('于') {
-            if let Some(comma) = after_yu.find('，') {
+            if let Some(comma) = find_top_level_char(after_yu, '，') {
                 if let Some(prev) = cur_ctor.take() {
                     branches.push((prev, parse_linear_proof_sequence(&cur_buf)?));
                     cur_buf.clear();
@@ -727,8 +653,12 @@ fn parse_case_branches(inner: &str) -> Result<Vec<(String, Vec<ProofStep>)>, Wen
         if seg.is_empty() {
             continue;
         }
-        let body = seg.strip_prefix("或属").unwrap_or(seg).trim();
-        if let Some(comma) = body.find('，') {
+        let body = seg
+            .strip_prefix("或属")
+            .or_else(|| seg.strip_prefix('于'))
+            .unwrap_or(seg)
+            .trim();
+        if let Some(comma) = find_top_level_char(body, '，') {
             let ctor = String::from(body[..comma].trim());
             let steps = parse_linear_proof_sequence(body[comma + '，'.len_utf8()..].trim())?;
             branches.push((ctor, steps));
@@ -742,27 +672,149 @@ fn parse_case_branches(inner: &str) -> Result<Vec<(String, Vec<ProofStep>)>, Wen
     Ok(branches)
 }
 
+fn try_split_sublemma_claim(after_colon: &str) -> (Option<String>, &str) {
+    // Recognize optional `先证<name>：<claim>：<steps>小毕` when the first chunk
+    // contains a `：` before any `；`/`。` and doesn't itself begin a block idiom (`循`/`分`/`反设`/`先证`/`令`/`立定曰`).
+    let mut q_depth = 0usize;
+    for (idx, ch) in after_colon.char_indices() {
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            _ if q_depth == 0 => {
+                if ch == '；' || ch == '。' {
+                    return (None, after_colon);
+                }
+                if ch == '：' {
+                    let claim = after_colon[..idx].trim();
+                    let rest = after_colon[idx + '：'.len_utf8()..].trim();
+                    if !claim.is_empty()
+                        && !rest.is_empty()
+                        && !claim.starts_with('循')
+                        && !claim.starts_with('分')
+                        && !claim.starts_with("反设")
+                        && !claim.starts_with("先证")
+                        && !claim.starts_with('令')
+                        && !claim.starts_with("立定曰")
+                        && !claim.contains("而归")
+                        && !claim.contains("为枝")
+                    {
+                        return (Some(String::from(claim)), rest);
+                    }
+                    return (None, after_colon);
+                }
+            }
+            _ => {}
+        }
+    }
+    (None, after_colon)
+}
+
 fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabError> {
     let mut out = Vec::new();
     for seg in split_proof_segments(text) {
-        let seg = seg.trim().trim_end_matches('。').trim();
+        let mut seg = seg.trim().trim_end_matches('。').trim();
         if seg.is_empty() {
             continue;
         }
-        // `先证<name>：<steps>小毕`
+        // Handle leading `令<var>为<expr>，<rest>` cleanly even inside nested blocks
+        while let Some(after_ling) = seg.strip_prefix('令') {
+            if let Some(comma) = find_top_level_char(after_ling, '，') {
+                let bind_clause = after_ling[..comma].trim();
+                if let Some(wei) = bind_clause.find('为') {
+                    out.push(ProofStep::LocalLet {
+                        var: String::from(bind_clause[..wei].trim()),
+                        expr: String::from(bind_clause[wei + '为'.len_utf8()..].trim()),
+                    });
+                    seg = after_ling[comma + '，'.len_utf8()..].trim();
+                    continue;
+                }
+            }
+            break;
+        }
+        if seg.is_empty() {
+            continue;
+        }
+
+        // `循<target>而归：...合归`
+        if let Some(after_xun) = seg.strip_prefix('循') {
+            if let Some(er_gui) = after_xun.find("而归：") {
+                let target = String::from(after_xun[..er_gui].trim());
+                let inner = after_xun[er_gui + "而归：".len()..].trim();
+                let inner = inner
+                    .strip_suffix("合归。")
+                    .or_else(|| inner.strip_suffix("合归"))
+                    .unwrap_or(inner)
+                    .trim();
+                let branches = parse_induction_branches(inner)?;
+                out.push(ProofStep::Induction { target, branches });
+                continue;
+            }
+        }
+
+        // `分<target>为枝：...合归`
+        if let Some(after_fen) = seg.strip_prefix('分') {
+            if let Some(wei_zhi) = after_fen.find("为枝：") {
+                let target = String::from(after_fen[..wei_zhi].trim());
+                let inner = after_fen[wei_zhi + "为枝：".len()..].trim();
+                let inner = inner
+                    .strip_suffix("合归。")
+                    .or_else(|| inner.strip_suffix("合归"))
+                    .unwrap_or(inner)
+                    .trim();
+                let branches = parse_case_branches(inner)?;
+                out.push(ProofStep::CaseSplit { target, branches });
+                continue;
+            }
+        }
+
+        // `反设<hyp>：...遂悖` or `反设<hyp>，...遂悖`
+        if let Some(after_fan) = seg.strip_prefix("反设") {
+            let sep = after_fan.find(|c| c == '：' || c == '，').ok_or_else(|| {
+                Wen4ElabError::new("E-WEN4-SYNTAX", "反设 missing '：' or '，'")
+            })?;
+            let sep_len = after_fan[sep..].chars().next().unwrap().len_utf8();
+            let hyp_label = String::from(after_fan[..sep].trim());
+            let inner = after_fan[sep + sep_len..].trim();
+            if !inner.contains("遂悖") {
+                return Err(Wen4ElabError::new(
+                    "E-WEN4-SYNTAX",
+                    "反设 refutation block must conclude with '遂悖'",
+                ));
+            }
+            let uses_dne = inner.contains("双否消") || inner.contains("排中");
+            let has_dec_witness = inner.contains("可判见证") || inner.contains("可判");
+            let inner_clean = inner
+                .trim_end_matches('。')
+                .trim_end_matches("遂悖")
+                .trim_end_matches('，')
+                .trim();
+            let inner_steps = parse_linear_proof_sequence(inner_clean)?;
+            out.push(ProofStep::Refutation {
+                hyp_label,
+                uses_dne,
+                has_dec_witness,
+                steps: inner_steps,
+            });
+            continue;
+        }
+
+        // `先证<name>：<steps>小毕` or `先证<name>：<claim>：<steps>小毕`
         if let Some(after) = seg.strip_prefix("先证") {
-            if let Some(colon) = after.find('：') {
+            if let Some(colon) = find_top_level_char(after, '：') {
                 let name = String::from(after[..colon].trim());
-                let inner = after[colon + '：'.len_utf8()..].trim();
-                let inner = inner.strip_suffix("小毕").unwrap_or(inner).trim();
-                let inner_steps = parse_linear_proof_sequence(inner)?;
+                let inner_raw = after[colon + '：'.len_utf8()..].trim();
+                let inner_raw = inner_raw.strip_suffix("小毕").unwrap_or(inner_raw).trim();
+                let (claim, inner_body) = try_split_sublemma_claim(inner_raw);
+                let inner_steps = parse_linear_proof_sequence(inner_body)?;
                 out.push(ProofStep::SubLemma {
                     name,
+                    claim,
                     steps: inner_steps,
                 });
                 continue;
             }
         }
+
         // Local `立定曰` inside proof (see `02` `立定曰移轨，入步属自然数，谓轨于继步`)
         if let Some(after) = seg.strip_prefix("立定曰") {
             if let Ok(TopDecl::Def {
@@ -780,13 +832,20 @@ fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabErr
                 continue;
             }
         }
+
         // Split comma-level tactics within a single sentence
         for clause in split_tactic_clauses(seg) {
             let c = clause.trim();
             if c.is_empty() {
                 continue;
             }
-            if let Some(after) = c.strip_prefix("算得") {
+            if c == "得自同" || c == "由自同" || c == "自同" {
+                out.push(ProofStep::Refl);
+            } else if c == "得左枝" || c == "取左枝" {
+                out.push(ProofStep::SplitLeft);
+            } else if c == "得右枝" || c == "取右枝" {
+                out.push(ProofStep::SplitRight);
+            } else if let Some(after) = c.strip_prefix("算得") {
                 out.push(ProofStep::Arith {
                     claim: String::from(after.trim()),
                 });
@@ -799,7 +858,7 @@ fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabErr
                     detail: String::from(c),
                 });
             } else if let Some(after) = c.strip_prefix('易') {
-                if let Some(w) = after.find('为') {
+                if let Some(w) = find_top_level_char(after, '为') {
                     out.push(ProofStep::Rewrite {
                         lhs: String::from(after[..w].trim()),
                         rhs: String::from(after[w + '为'.len_utf8()..].trim()),
@@ -811,14 +870,31 @@ fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabErr
                     });
                 }
             } else if let Some(after) = c.strip_prefix('取') {
-                if let Some(t) = after.find('同') {
+                if let Some(t) = find_top_level_char(after, '同') {
                     out.push(ProofStep::Witness {
                         var: String::from(after[..t].trim()),
                         expr: String::from(after[t + '同'.len_utf8()..].trim()),
                     });
                 }
             } else if let Some(after) = c.strip_prefix('由') {
-                if let Some(de) = after.find("，得") {
+                if let Some(yi_pos) = find_top_level_pat_str(after, "，易") {
+                    let prem = after[..yi_pos].trim();
+                    let yi_rest = &after[yi_pos + "，易".len()..];
+                    out.push(ProofStep::Deduce {
+                        premises: prem
+                            .split('、')
+                            .map(|p| String::from(p.trim()))
+                            .filter(|p| !p.is_empty())
+                            .collect(),
+                        conclusion: String::new(),
+                    });
+                    if let Some(w) = find_top_level_char(yi_rest, '为') {
+                        out.push(ProofStep::Rewrite {
+                            lhs: String::from(yi_rest[..w].trim()),
+                            rhs: String::from(yi_rest[w + '为'.len_utf8()..].trim()),
+                        });
+                    }
+                } else if let Some(de) = find_top_level_pat_str(after, "，得") {
                     let prems = after[..de]
                         .split('、')
                         .map(|p| String::from(p.trim()))
@@ -828,7 +904,7 @@ fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabErr
                         premises: prems,
                         conclusion: concl,
                     });
-                } else if let Some(de) = after.find('得') {
+                } else if let Some(de) = find_top_level_char(after, '得') {
                     let prems = after[..de]
                         .split('、')
                         .map(|p| String::from(p.trim()))
@@ -872,28 +948,71 @@ fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabErr
     Ok(out)
 }
 
-/// Split a proof block by top-level `；` or `。` without breaking inside `先证…小毕`.
+fn find_top_level_pat_str(s: &str, pat: &str) -> Option<usize> {
+    let mut q_depth = 0usize;
+    for (idx, ch) in s.char_indices() {
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            _ if q_depth == 0 && s[idx..].starts_with(pat) => return Some(idx),
+            _ => {}
+        }
+    }
+    None
+}
+
+/// Split a proof block by top-level `；` or `。` without breaking inside `「…」`, `先证…小毕`,
+/// `反设…遂悖`, or `而归：/为枝：…合归`.
 fn split_proof_segments(text: &str) -> Vec<&str> {
     let mut out = Vec::new();
     let mut start = 0usize;
+    let mut q_depth = 0usize;
     let mut sub_depth = 0usize;
+    let mut branch_depth = 0usize;
+    let mut ref_depth = 0usize;
     let mut pos = 0usize;
     while pos < text.len() {
         let sub = &text[pos..];
         let ch = sub.chars().next().unwrap();
-        if sub.starts_with("先证") {
-            sub_depth += 1;
-            pos += "先证".len();
-            continue;
-        }
-        if sub.starts_with("小毕") && sub_depth > 0 {
-            sub_depth -= 1;
-            pos += "小毕".len();
-            continue;
-        }
-        if sub_depth == 0 && (ch == '；' || ch == '。') {
-            out.push(&text[start..pos]);
-            start = pos + ch.len_utf8();
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            _ if q_depth == 0 => {
+                if sub.starts_with("先证") {
+                    sub_depth += 1;
+                    pos += "先证".len();
+                    continue;
+                }
+                if sub.starts_with("小毕") && sub_depth > 0 {
+                    sub_depth -= 1;
+                    pos += "小毕".len();
+                    continue;
+                }
+                if sub.starts_with("反设") {
+                    ref_depth += 1;
+                    pos += "反设".len();
+                    continue;
+                }
+                if sub.starts_with("遂悖") && ref_depth > 0 {
+                    ref_depth -= 1;
+                    pos += "遂悖".len();
+                    continue;
+                }
+                if sub.starts_with("而归：") || sub.starts_with("为枝：") {
+                    branch_depth += 1;
+                } else if sub.starts_with("合归") && branch_depth > 0 {
+                    branch_depth -= 1;
+                }
+                if sub_depth == 0
+                    && branch_depth == 0
+                    && ref_depth == 0
+                    && (ch == '；' || ch == '。')
+                {
+                    out.push(&text[start..pos]);
+                    start = pos + ch.len_utf8();
+                }
+            }
+            _ => {}
         }
         pos += ch.len_utf8();
     }
@@ -903,40 +1022,53 @@ fn split_proof_segments(text: &str) -> Vec<&str> {
     out
 }
 
-/// Split a single proof sentence into tactic clauses while keeping `由…，得…` intact.
+/// Split a single proof sentence into tactic clauses while keeping `「…」`, `由…，得…`, and `由…，易…` intact.
 fn split_tactic_clauses(seg: &str) -> Vec<&str> {
     let mut out = Vec::new();
     let mut start = 0usize;
     let mut pos = 0usize;
+    let mut q_depth = 0usize;
     let mut saw_you = false;
     while pos < seg.len() {
         let sub = &seg[pos..];
         let ch = sub.chars().next().unwrap();
-        if pos == start && ch == '由' {
-            saw_you = true;
-        }
-        if ch == '，' {
-            let after = &seg[pos + ch.len_utf8()..];
-            if saw_you && after.starts_with('得') {
-                // Keep `由...，得...` together as one clause.
-                saw_you = false;
-                pos += ch.len_utf8();
-                continue;
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            _ if q_depth == 0 => {
+                if pos == start && ch == '由' {
+                    saw_you = true;
+                }
+                if ch == '，' {
+                    let after = &seg[pos + ch.len_utf8()..];
+                    if saw_you && (after.starts_with('得') || after.starts_with('易')) {
+                        saw_you = false;
+                        pos += ch.len_utf8();
+                        continue;
+                    }
+                    if after.starts_with("算得")
+                        || after.starts_with("合证")
+                        || after.starts_with("得自同")
+                        || after.starts_with("自同")
+                        || after.starts_with("得左枝")
+                        || after.starts_with("取左枝")
+                        || after.starts_with("得右枝")
+                        || after.starts_with("取右枝")
+                        || after.starts_with('易')
+                        || after.starts_with('由')
+                        || after.starts_with('得')
+                        || after.starts_with('取')
+                        || after.starts_with("消去")
+                        || after.starts_with("于每循步算得")
+                        || after.starts_with("合算")
+                    {
+                        out.push(&seg[start..pos]);
+                        start = pos + ch.len_utf8();
+                        saw_you = after.starts_with('由');
+                    }
+                }
             }
-            if after.starts_with("算得")
-                || after.starts_with("合证")
-                || after.starts_with('易')
-                || after.starts_with('由')
-                || after.starts_with('得')
-                || after.starts_with('取')
-                || after.starts_with("消去")
-                || after.starts_with("于每循步算得")
-                || after.starts_with("合算")
-            {
-                out.push(&seg[start..pos]);
-                start = pos + ch.len_utf8();
-                saw_you = false;
-            }
+            _ => {}
         }
         pos += ch.len_utf8();
     }

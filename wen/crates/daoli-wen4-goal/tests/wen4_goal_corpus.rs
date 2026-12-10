@@ -886,3 +886,37 @@ fn c19_general_composite_diff_dgoal_v2_and_tamper() {
         "E-WEN4-DIFF-DOMAIN-GUARD"
     );
 }
+
+#[test]
+fn corpus_c25_and_c26_dep_tactics_dgoal_v2() {
+    let mut budget = KernelBudget::default();
+    let s25 = read_corpus("25_dep_tactics_list_tree_induction.wen4");
+    let r25 = decode_wen4_module(&s25).expect("C25 goal decode");
+    assert_eq!(r25.all_goal_v2_bytes.len(), 5);
+    assert_eq!(
+        r25.track_classification,
+        SemanticTrackClassification::TrackALogical {
+            wall_taint: WallTaint::pure_s1(),
+            allows_lean_0ax_export: true,
+        }
+    );
+    for (name, bytes) in &r25.all_goal_v2_bytes {
+        let f = decode_goal_v2(bytes, &mut budget).unwrap();
+        assert!(f.expected_taint.is_pure_s1(), "C25::{} must be pure S1", name);
+    }
+    // G-ATK-2 proof isolation: gutting proof body must preserve `"DGOAL\x02"` identically
+    let mut_proof_25 = s25.replace(
+        "由左归，易「镜树于「镜树于左」」为「左」，由右归，易「镜树于「镜树于右」」为「右」，得自同",
+        "得自同",
+    );
+    let r25_mut = decode_wen4_module(&mut_proof_25).expect("C25 goal ignores proof body");
+    assert_eq!(r25.all_goal_v2_bytes, r25_mut.all_goal_v2_bytes);
+
+    let s26 = read_corpus("26_dep_tactics_logic_cut_cases.wen4");
+    let r26 = decode_wen4_module(&s26).expect("C26 goal decode");
+    assert_eq!(r26.all_goal_v2_bytes.len(), 7);
+    for (name, bytes) in &r26.all_goal_v2_bytes {
+        let f = decode_goal_v2(bytes, &mut budget).unwrap();
+        assert!(f.expected_taint.is_pure_s1(), "C26::{} must be pure S1", name);
+    }
+}

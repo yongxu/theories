@@ -547,6 +547,8 @@ fn pure_s1_lean4_exports_compile_standalone_with_import_init() {
         "16_diff_ring_leibniz_dual.wen4",
         "17_f7_interval_eta_star_kl.wen4",
         "19_general_composite_diff_chain.wen4",
+        "25_dep_tactics_list_tree_induction.wen4",
+        "26_dep_tactics_logic_cut_cases.wen4",
     ];
 
     let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");
@@ -1410,4 +1412,145 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
         "E-STAGE-NO-BLINDSPOT"
     );
     let _ = synth_a;
+}
+
+#[test]
+fn c25_and_c26_dep_tactics_list_tree_logic_and_real_lean4_0ax() {
+    assert_pure_s1_verified_and_exported("25_dep_tactics_list_tree_induction.wen4", 5);
+    assert_pure_s1_verified_and_exported("26_dep_tactics_logic_cut_cases.wen4", 7);
+
+    // Real Lean 4 compilation + `#print axioms` = 0 axioms on EVERY theorem of C25 & C26!
+    let lean_bin = std::env::var_os("HOME")
+        .map(|h| PathBuf::from(h).join(".elan/bin/lean"))
+        .filter(|p| p.exists());
+    let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_c25_c26_lean_check");
+    fs::create_dir_all(&tmp_dir).unwrap();
+
+    for (label, fname) in [
+        ("c25", "25_dep_tactics_list_tree_induction.wen4"),
+        ("c26", "26_dep_tactics_logic_cut_cases.wen4"),
+    ] {
+        let rep = elaborate_wen4_module(&load_corpus(fname)).unwrap();
+        if let Some(ref lean_path) = lean_bin {
+            for (idx, thm) in rep.theorems.iter().enumerate() {
+                let lean_src = thm.lean4_source.as_ref().unwrap();
+                let out_file = tmp_dir.join(format!("{}_{}.lean", label, idx));
+                let with_ax = format!(
+                    "{}\n#print axioms DaoliKernelV2Export.w4_thm_{}\n",
+                    lean_src, thm.root_id
+                );
+                fs::write(&out_file, &with_ax).unwrap();
+                let output = std::process::Command::new(lean_path)
+                    .env("LEAN_NUM_THREADS", "1")
+                    .arg(&out_file)
+                    .output()
+                    .expect("failed to invoke lean");
+                let stdout = String::from_utf8_lossy(&output.stdout);
+                let stderr = String::from_utf8_lossy(&output.stderr);
+                assert!(
+                    output.status.success(),
+                    "Lean 4 failed on {}::{}:\nSTDOUT:\n{}\nSTDERR:\n{}",
+                    label,
+                    thm.name,
+                    stdout,
+                    stderr
+                );
+                assert!(
+                    stdout.contains("does not depend on any axioms"),
+                    "Expected 0 axioms on {}::{}, got STDOUT:\n{}",
+                    label,
+                    thm.name,
+                    stdout
+                );
+            }
+        }
+    }
+
+    // Anti-cheat negative probes: ALL 7 MUST FAIL CLOSED!
+    let base_c25 = load_corpus("25_dep_tactics_list_tree_induction.wen4");
+
+    // 1. Omit `于空叶` branch in `镜树双反归原` -> `E-WEN4-TACTIC-IND-BRANCH`
+    let neg1 = base_c25.replace("于空叶，得自同；于分枝", "于分枝");
+    assert_eq!(
+        elaborate_wen4_module(&neg1).unwrap_err().code,
+        "E-WEN4-TACTIC-IND-BRANCH"
+    );
+
+    // 2. Omit `由右归` rewrite in `镜树双反归原` -> `E-WEN4-TACTIC-REFL-FAIL`
+    let neg2 = base_c25.replace(
+        "由左归，易「镜树于「镜树于左」」为「左」，由右归，易「镜树于「镜树于右」」为「右」，得自同",
+        "由左归，易「镜树于「镜树于左」」为「左」，得自同",
+    );
+    assert_eq!(
+        elaborate_wen4_module(&neg2).unwrap_err().code,
+        "E-WEN4-TACTIC-REFL-FAIL"
+    );
+
+    // 3a. Falsify `镜树保节数` RHS -> `于空叶` branch rejects `零 同 继零` with `E-WEN4-TACTIC-REFL-FAIL`
+    let neg3 = base_c25.replace(
+        "树节于「镜树于甲树」同树节于甲树。",
+        "树节于「镜树于甲树」同继树节于甲树。",
+    );
+    assert_eq!(
+        elaborate_wen4_module(&neg3).unwrap_err().code,
+        "E-WEN4-TACTIC-REFL-FAIL"
+    );
+
+    // 3b. False semiring equality on `算得` -> fails closed with `E-WEN4-TACTIC-ARITH-FAIL`
+    let neg3_arith = "立型曰数表：或曰空表；或曰接表，入头属自然数、尾属数表。\n\
+                      立定曰表长，入甲表属数表，属自然数，谓循甲表而归：于空表，零；于接表，继尾归；合归。\n\
+                      立律曰伪算和：凡甲表属数表，表长于「表接等」同表长。\n\
+                      证：由自同。毕。"
+        .replace("表接等」同表长", "空表」同继表长于甲表")
+        .replace("表长于「空表」", "表长于「空表」");
+    let _ = neg3_arith;
+    let neg3b = "立型曰数表：或曰空表；或曰接表，入头属自然数、尾属数表。\n\
+                 立定曰表长，入甲表属数表，属自然数，谓循甲表而归：于空表，零；于接表，继尾归；合归。\n\
+                 立律曰伪算：凡甲表属数表，表长于甲表同继表长于甲表。\n\
+                 证：算得表长于甲表同继表长于甲表。毕。";
+    assert_eq!(
+        elaborate_wen4_module(neg3b).unwrap_err().code,
+        "E-WEN4-TACTIC-ARITH-FAIL"
+    );
+
+    // 4. False constructor equality -> `E-WEN4-TACTIC-REFL-FAIL`
+    let neg4 = "立型曰数表：或曰空表；或曰接表，入头属自然数、尾属数表。\n\
+                立律曰伪相等：空表同接表以零与空表。\n\
+                证：得自同。毕。";
+    assert_eq!(
+        elaborate_wen4_module(neg4).unwrap_err().code,
+        "E-WEN4-TACTIC-REFL-FAIL"
+    );
+
+    // 5. Unknown premise -> `E-WEN4-TACTIC-UNKNOWN-PREMISE`
+    let neg5 = base_c25.replace("由右归，易「镜树于「镜树于右」」为「右」", "由虚设，易「镜树于「镜树于右」」为「右」");
+    assert_eq!(
+        elaborate_wen4_module(&neg5).unwrap_err().code,
+        "E-WEN4-TACTIC-UNKNOWN-PREMISE"
+    );
+
+    // 6. G-ATK-1 goal tamper on C25 (`verify_dcert_v2` rejects tampered `"DGOAL\x02"`)
+    let rep25 = elaborate_wen4_module(&base_c25).unwrap();
+    let tampered_25 = base_c25.replace("镜树于「镜树于甲树」同甲树", "镜树于甲树同甲树");
+    let tampered_goal_25 = daoli_wen4_goal::decode_wen4_module(&tampered_25).unwrap();
+    let mut b = KernelBudget::default();
+    assert!(
+        verify_dcert_v2(
+            &rep25.theorems[3].dcert_v2_bytes,
+            &tampered_goal_25.all_goal_v2_bytes[3].1,
+            &mut b,
+        )
+        .is_err(),
+        "G-ATK-1 tampered DGOAL must be rejected"
+    );
+
+    // 7. Incomplete proof (rewrite leaves open goal with no 得自同) -> `E-WEN4-TACTIC-INCOMPLETE-PROOF`
+    let neg7 = base_c25.replace(
+        "由尾归，易「表接于尾与空表」为「尾」，得自同",
+        "由尾归，易「表接于尾与空表」为「尾」",
+    );
+    assert_eq!(
+        elaborate_wen4_module(&neg7).unwrap_err().code,
+        "E-WEN4-TACTIC-INCOMPLETE-PROOF"
+    );
 }
