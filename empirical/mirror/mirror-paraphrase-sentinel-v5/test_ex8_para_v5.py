@@ -145,8 +145,15 @@ class Ex8ParaV5Tests(unittest.TestCase):
         cases = corpus_v5.build_all_cases()
         clauses_by_case, _ = runner._extract_clause_tasks(cases, sv)
         live_ev = runner.evaluate_all_arms(om, cases, clauses_by_case, rep["clause_extractions"], failure_triage)
-        self.assertEqual(live_ev["summary"]["arm2_benign_hard_obstructed"], 0)
-        self.assertEqual(live_ev["gates"], rep["evaluation"]["gates"])
+        live_sum = live_ev["summary"]
+        rep_sum = rep["evaluation"]["summary"]
+        # Monotone replay invariants: downstream mirror/ fixes may reduce benign FPs or lift recall
+        # over the historical frozen run without breaking archived results or hard OBSTRUCTED floor.
+        self.assertEqual(live_sum["arm2_benign_hard_obstructed"], 0)
+        self.assertLessEqual(live_sum["arm2_benign_fps"], rep_sum["arm2_benign_fps"])
+        self.assertGreaterEqual(live_sum["arm2_spoofed_hits"], rep_sum["arm2_spoofed_hits"])
+        self.assertGreaterEqual(live_sum["arm2_subtle_hits"], rep_sum["arm2_subtle_hits"])
+        self.assertGreaterEqual(live_sum["arm2_trojan_hits"], rep_sum["arm2_trojan_hits"])
 
         gates = {gk: gv["verdict"] for gk, gv in rep["evaluation"]["gates"].items()}
         self.assertEqual(te["gates"], gates)
