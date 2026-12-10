@@ -24,8 +24,16 @@ Supported witness & trajectory verification kinds:
      normative alert, and explicit `映` bridge verification)
   5. `replay_full_glyph_deltas` (`FullGlyphDelta` lossless four-account
      `ΔΦ · Δ信 · Δ变 · Δ子` trajectory commit replay, SHA-256 chain check,
-     `WriteFootprint` pre/post write-isolation Frame Theorem check, and
-     nested `L1 -> L0` `subtape` `ZoomClosure` commutativity check)
+     `WriteFootprint` pre/post write-isolation Frame Theorem check, nested
+     `L1 -> L0` `subtape` `ZoomClosure` commutativity check, and optional
+     `yu_ledger` / `yu_boundary_violation` / `combinator_focus_events` checks)
+  6. `combinator_eval` (deterministic combinator algebra over `I × 临`,
+     max-`(scope_depth, weight)` focus resolution without breaking equal-weight
+     same-scope ties, `E-WEN4-PRONOUN-AMBIG` fail-closed verification, and
+     explicit `WriteFootprint` root validation)
+  7. `yu_lax_functor` (first-class `喻` lax functor dual-ledger `契` vs
+     `▼ 裂蕴` verification, exact `Fraction` subadditive `lax_slack`, monotonic
+     composition `yu2 ∘ yu1`, and real-time `喻逾其界` / `E-YU-BEYOND-BOUND`)
 """
 from __future__ import annotations
 
@@ -2015,6 +2023,611 @@ def _verify_precond_compat(w: dict[str, Any]) -> ReplayResult:
     return ReplayResult(True, "precond_compat", "PrecondFiber compatibility & orthogonal S3 check verified")
 
 
+_VALID_COMBINATOR_FOCUS_ACTIONS: frozenset[str] = frozenset({
+    "push", "pop", "resolve_unique", "resolve_missing", "resolve_ambiguous",
+})
+
+
+def _validate_str_list(raw: Any, label: str) -> list[str]:
+    if not isinstance(raw, list):
+        raise ValueError(f"{label} must be a list of strings")
+    out: list[str] = []
+    for idx, item in enumerate(raw):
+        if not isinstance(item, str) or not item.strip():
+            raise ValueError(f"{label}[{idx}] must be a non-empty string")
+        out.append(item)
+    return out
+
+
+def _validate_yu_ledger_obj(raw: Any, label: str) -> dict[str, Any]:
+    """Validate and normalize a `YuDualLedger` JSON object with exact `Fraction` slack."""
+    if not isinstance(raw, dict):
+        raise ValueError(f"{label} must be a JSON object")
+    yu_name = raw.get("yu_name")
+    src_dom = raw.get("source_domain")
+    dst_dom = raw.get("target_domain")
+    if not isinstance(yu_name, str) or not yu_name.strip():
+        raise ValueError(f"{label}.yu_name must be a non-empty string")
+    if not isinstance(src_dom, str) or not src_dom.strip():
+        raise ValueError(f"{label}.source_domain must be a non-empty string")
+    if not isinstance(dst_dom, str) or not dst_dom.strip():
+        raise ValueError(f"{label}.target_domain must be a non-empty string")
+    preserved_qi = _validate_str_list(raw.get("preserved_qi"), f"{label}.preserved_qi")
+    discarded_lieyun = _validate_str_list(raw.get("discarded_lieyun"), f"{label}.discarded_lieyun")
+    overlap = set(preserved_qi) & set(discarded_lieyun)
+    if overlap:
+        raise ValueError(f"{label}: preserved_qi and discarded_lieyun must be disjoint (overlap={sorted(overlap)!r})")
+    raw_slack = raw.get("lax_slack")
+    lax_slack: Fraction | None
+    if raw_slack is None:
+        lax_slack = None
+    else:
+        lax_slack = _parse_rat(raw_slack)
+        if lax_slack < 0:
+            raise ValueError(f"{label}.lax_slack must be non-negative, got {lax_slack}")
+    raw_dim_map = raw.get("dim_map")
+    dim_map: list[tuple[str, str]] = []
+    if raw_dim_map is not None:
+        if not isinstance(raw_dim_map, list):
+            raise ValueError(f"{label}.dim_map must be a list of [src, dst] pairs")
+        for idx, pair in enumerate(raw_dim_map):
+            if (
+                not isinstance(pair, (list, tuple))
+                or len(pair) != 2
+                or not isinstance(pair[0], str)
+                or not pair[0].strip()
+                or not isinstance(pair[1], str)
+                or not pair[1].strip()
+            ):
+                raise ValueError(f"{label}.dim_map[{idx}] must be a [str, str] pair")
+            dim_map.append((pair[0], pair[1]))
+    return {
+        "yu_name": yu_name,
+        "source_domain": src_dom,
+        "target_domain": dst_dom,
+        "preserved_qi": preserved_qi,
+        "discarded_lieyun": discarded_lieyun,
+        "lax_slack": lax_slack,
+        "dim_map": dim_map,
+    }
+
+
+def _validate_yu_boundary_violation_obj(raw: Any, label: str) -> dict[str, Any]:
+    """Validate a `YuBoundaryViolation` (`喻逾其界` / `E-YU-BEYOND-BOUND`) object."""
+    if not isinstance(raw, dict):
+        raise ValueError(f"{label} must be a JSON object")
+    if raw.get("error_code") != "E-YU-BEYOND-BOUND":
+        raise ValueError(f"{label}.error_code must be 'E-YU-BEYOND-BOUND', got {raw.get('error_code')!r}")
+    if raw.get("label") != "喻逾其界":
+        raise ValueError(f"{label}.label must be '喻逾其界', got {raw.get('label')!r}")
+    for key in ("yu_name", "target_entity", "offending_dim"):
+        val = raw.get(key)
+        if not isinstance(val, str) or not val.strip():
+            raise ValueError(f"{label}.{key} must be a non-empty string")
+    discarded = _validate_str_list(raw.get("discarded_lieyun"), f"{label}.discarded_lieyun")
+    preserved = _validate_str_list(raw.get("preserved_qi"), f"{label}.preserved_qi")
+    if set(discarded) & set(preserved):
+        raise ValueError(f"{label}: discarded_lieyun and preserved_qi must be disjoint")
+    offending = raw["offending_dim"]
+    if offending not in discarded:
+        raise ValueError(f"{label}: offending_dim {offending!r} not in discarded_lieyun")
+    if offending in preserved:
+        raise ValueError(f"{label}: offending_dim {offending!r} cannot be in preserved_qi")
+    return {
+        "error_code": "E-YU-BEYOND-BOUND",
+        "label": "喻逾其界",
+        "yu_name": raw["yu_name"],
+        "target_entity": raw["target_entity"],
+        "offending_dim": offending,
+        "discarded_lieyun": discarded,
+        "preserved_qi": preserved,
+    }
+
+
+def _validate_combinator_focus_events_list(
+    raw: Any,
+    verdict: str,
+    error_code: str | None,
+    label: str,
+) -> list[dict[str, Any]]:
+    """Validate `DeltaChangeAccount.combinator_focus_events` entries."""
+    if not isinstance(raw, list):
+        raise ValueError(f"{label} must be a list of focus event objects")
+    out: list[dict[str, Any]] = []
+    for idx, ev in enumerate(raw):
+        ev_label = f"{label}[{idx}]"
+        if not isinstance(ev, dict):
+            raise ValueError(f"{ev_label} must be a JSON object")
+        action = ev.get("action")
+        if not isinstance(action, str) or action not in _VALID_COMBINATOR_FOCUS_ACTIONS:
+            raise ValueError(f"{ev_label}.action invalid: {action!r}")
+        origin = ev.get("origin")
+        if not isinstance(origin, str) or not origin.strip():
+            raise ValueError(f"{ev_label}.origin must be a non-empty string")
+        candidates = _validate_str_list(ev.get("candidates"), f"{ev_label}.candidates")
+        resolved = ev.get("resolved")
+        if resolved is not None and (not isinstance(resolved, str) or not resolved.strip()):
+            raise ValueError(f"{ev_label}.resolved must be a non-empty string or null")
+        scope_depth = ev.get("scope_depth")
+        weight = ev.get("weight")
+        if isinstance(scope_depth, bool) or not isinstance(scope_depth, int) or scope_depth < 0:
+            raise ValueError(f"{ev_label}.scope_depth must be a non-negative int")
+        if isinstance(weight, bool) or not isinstance(weight, int) or weight < 0:
+            raise ValueError(f"{ev_label}.weight must be a non-negative int")
+
+        if action == "resolve_unique":
+            if resolved is None:
+                raise ValueError(f"{ev_label}: resolve_unique requires non-null resolved target")
+            if len(candidates) != 1 or candidates[0] != resolved:
+                raise ValueError(
+                    f"{ev_label}: resolve_unique requires exactly 1 matching candidate (got {candidates!r}, resolved={resolved!r})"
+                )
+        elif action == "resolve_missing":
+            if resolved is not None or candidates:
+                raise ValueError(f"{ev_label}: resolve_missing requires empty candidates and null resolved")
+            if verdict == "定":
+                raise ValueError(f"{ev_label}: resolve_missing cannot coexist with verdict '定'")
+        elif action == "resolve_ambiguous":
+            if resolved is not None:
+                raise ValueError(f"{ev_label}: resolve_ambiguous must not guess a resolved target")
+            if len(candidates) < 2:
+                raise ValueError(f"{ev_label}: resolve_ambiguous requires >= 2 tied candidates")
+            if verdict == "定":
+                raise ValueError(f"{ev_label}: resolve_ambiguous cannot coexist with verdict '定'")
+            if error_code is not None and error_code != "E-WEN4-PRONOUN-AMBIG":
+                raise ValueError(
+                    f"{ev_label}: resolve_ambiguous inconsistent with error_code {error_code!r}"
+                )
+        out.append({
+            "action": action,
+            "origin": origin,
+            "candidates": candidates,
+            "resolved": resolved,
+            "scope_depth": scope_depth,
+            "weight": weight,
+        })
+    return out
+
+
+def _validate_yu_and_combinator_frame(
+    frame: dict[str, Any],
+    d_phi: dict[str, Any],
+    d_info: dict[str, Any],
+    d_chg: dict[str, Any],
+    pol: str | None,
+    active_yu_ledgers: dict[str, dict[str, Any]],
+    step_label: str,
+) -> None:
+    """Validate optional `yu_ledger`, `yu_boundary_violation`, and `combinator_focus_events` on a frame."""
+    verdict = str(d_phi.get("verdict", frame.get("verdict", "")) or "")
+    raw_err = d_info.get("error_code")
+    err_code = str(raw_err) if raw_err is not None else None
+
+    raw_ledger = d_info.get("yu_ledger")
+    if raw_ledger is not None:
+        led = _validate_yu_ledger_obj(raw_ledger, f"{step_label}.Δ信.yu_ledger")
+        if (
+            led["discarded_lieyun"]
+            and d_info.get("yu_boundary_violation") is None
+            and pol in ("≡", "conservative")
+        ):
+            raise ValueError(
+                f"{step_label}: lossy yu_ledger ({led['yu_name']!r}) with non-empty discarded_lieyun cannot claim conservative polarity {pol!r}"
+            )
+        active_yu_ledgers[led["yu_name"]] = led
+
+    raw_viol = d_info.get("yu_boundary_violation")
+    if raw_viol is not None:
+        viol = _validate_yu_boundary_violation_obj(raw_viol, f"{step_label}.Δ信.yu_boundary_violation")
+        if verdict != "悖":
+            raise ValueError(
+                f"{step_label}: yu_boundary_violation requires verdict '悖', got {verdict!r}"
+            )
+        if pol is not None and pol not in ("⚡", "shock_conflict"):
+            raise ValueError(
+                f"{step_label}: yu_boundary_violation requires ShockConflict polarity '⚡', got {pol!r}"
+            )
+        if err_code is not None and err_code != "E-YU-BEYOND-BOUND":
+            raise ValueError(
+                f"{step_label}: yu_boundary_violation inconsistent with Δ信.error_code={err_code!r}"
+            )
+        if viol["yu_name"] in active_yu_ledgers:
+            reg = active_yu_ledgers[viol["yu_name"]]
+            if viol["offending_dim"] not in reg["discarded_lieyun"]:
+                raise ValueError(
+                    f"{step_label}: offending_dim {viol['offending_dim']!r} not in active ledger {viol['yu_name']!r} discarded_lieyun"
+                )
+
+    raw_focus_events = d_chg.get("combinator_focus_events")
+    if raw_focus_events is not None:
+        _validate_combinator_focus_events_list(
+            raw_focus_events,
+            verdict=verdict,
+            error_code=err_code,
+            label=f"{step_label}.Δ变.combinator_focus_events",
+        )
+
+
+def _verify_combinator_eval(w: dict[str, Any]) -> ReplayResult:
+    """0-TCB verifier for deterministic combinator algebra & `临` FocusStack resolution."""
+    kind = "combinator_eval"
+    comb_op = w.get("comb_op")
+    if not isinstance(comb_op, str) or not comb_op.strip():
+        return ReplayResult(False, kind, "comb_op must be a non-empty string")
+
+    raw_stack = w.get("focus_stack")
+    if not isinstance(raw_stack, list):
+        return ReplayResult(False, kind, "focus_stack must be a list of scope frames")
+
+    domain_fields_raw = w.get("domain_fields")
+    domain_fields: dict[str, set[str]] | None = None
+    if domain_fields_raw is not None:
+        if not isinstance(domain_fields_raw, dict):
+            return ReplayResult(False, kind, "domain_fields must be a dict mapping domain -> field list")
+        domain_fields = {}
+        for dk, dv in domain_fields_raw.items():
+            if not isinstance(dk, str) or not dk.strip():
+                return ReplayResult(False, kind, "domain_fields keys must be non-empty strings")
+            domain_fields[dk] = set(_validate_str_list(dv, f"domain_fields[{dk!r}]"))
+
+    entries: list[dict[str, Any]] = []
+    for f_idx, frame in enumerate(raw_stack):
+        if not isinstance(frame, list):
+            return ReplayResult(False, kind, f"focus_stack[{f_idx}] must be a list of focus entries")
+        for e_idx, entry in enumerate(frame):
+            if not isinstance(entry, dict):
+                return ReplayResult(False, kind, f"focus_stack[{f_idx}][{e_idx}] must be an object")
+            ename = entry.get("name")
+            edom = entry.get("domain")
+            eweight = entry.get("weight")
+            esdepth = entry.get("scope_depth")
+            if not isinstance(ename, str) or not ename.strip():
+                return ReplayResult(False, kind, f"focus_stack[{f_idx}][{e_idx}].name must be a non-empty string")
+            if not isinstance(edom, str) or not edom.strip():
+                return ReplayResult(False, kind, f"focus_stack[{f_idx}][{e_idx}].domain must be a non-empty string")
+            if isinstance(eweight, bool) or not isinstance(eweight, int) or eweight < 0:
+                return ReplayResult(False, kind, f"focus_stack[{f_idx}][{e_idx}].weight must be a non-negative int")
+            if isinstance(esdepth, bool) or not isinstance(esdepth, int) or esdepth < 0:
+                return ReplayResult(False, kind, f"focus_stack[{f_idx}][{e_idx}].scope_depth must be a non-negative int")
+            efields: set[str] | None = None
+            if "fields" in entry and entry["fields"] is not None:
+                efields = set(_validate_str_list(entry["fields"], f"focus_stack[{f_idx}][{e_idx}].fields"))
+            entries.append({
+                "name": ename,
+                "domain": edom,
+                "weight": eweight,
+                "scope_depth": esdepth,
+                "fields": efields,
+            })
+
+    query = w.get("query")
+    if not isinstance(query, dict):
+        return ReplayResult(False, kind, "query must be a JSON object")
+    q_kind = query.get("kind")
+    if q_kind not in ("qi", "ellipsis"):
+        return ReplayResult(False, kind, f"query.kind must be 'qi' or 'ellipsis', got {q_kind!r}")
+    dom_hint = query.get("domain_hint")
+    field_hint = query.get("field_hint")
+    if dom_hint is not None and (not isinstance(dom_hint, str) or not dom_hint.strip()):
+        return ReplayResult(False, kind, "query.domain_hint must be a non-empty string or null")
+    if field_hint is not None and (not isinstance(field_hint, str) or not field_hint.strip()):
+        return ReplayResult(False, kind, "query.field_hint must be a non-empty string or null")
+
+    # Validate write_footprint explicitly (no opaque u16 bitmasks, valid canonical StateRoots)
+    fp = w.get("write_footprint")
+    if not isinstance(fp, dict):
+        return ReplayResult(False, kind, "write_footprint must be a JSON object")
+    if "root_mask10" in fp and "allowed_roots" not in fp and "roots" not in fp:
+        return ReplayResult(False, kind, "opaque bitmask write_footprint forbidden")
+    raw_roots = fp.get("allowed_roots") if "allowed_roots" in fp else fp.get("roots")
+    if not isinstance(raw_roots, list):
+        return ReplayResult(False, kind, "write_footprint.allowed_roots must be a list")
+    _ = [_canonical_root_name(r) for r in raw_roots]
+
+    # Deterministic candidate filtering
+    matched: list[dict[str, Any]] = []
+    for entry in entries:
+        if dom_hint is not None and entry["domain"] != dom_hint:
+            continue
+        if field_hint is not None:
+            if entry["fields"] is not None:
+                if field_hint not in entry["fields"]:
+                    continue
+            elif domain_fields is not None:
+                if field_hint not in domain_fields.get(entry["domain"], set()):
+                    continue
+        matched.append(entry)
+
+    # Deterministic max-(scope_depth, weight) tier selection — NEVER breaking equal-weight same-scope ties!
+    if not matched:
+        actual_verdict = "缺"
+        actual_resolved: str | None = None
+        actual_candidates: list[str] = []
+    else:
+        max_tier = max((e["scope_depth"], e["weight"]) for e in matched)
+        top_names: list[str] = []
+        seen_names: set[str] = set()
+        for e in matched:
+            if (e["scope_depth"], e["weight"]) == max_tier and e["name"] not in seen_names:
+                seen_names.add(e["name"])
+                top_names.append(e["name"])
+        if len(top_names) == 1:
+            actual_verdict = "定"
+            actual_resolved = top_names[0]
+            actual_candidates = top_names
+        else:
+            actual_verdict = "缺"
+            actual_resolved = None
+            actual_candidates = top_names
+
+    expected_verdict = w.get("expected_verdict")
+    if expected_verdict not in ("定", "缺"):
+        return ReplayResult(False, kind, f"expected_verdict must be '定' or '缺', got {expected_verdict!r}")
+    if expected_verdict != actual_verdict:
+        return ReplayResult(
+            False,
+            kind,
+            f"verdict mismatch: computed {actual_verdict!r} (candidates={actual_candidates!r}) != claimed {expected_verdict!r}",
+        )
+
+    expected_resolved = w.get("expected_resolved")
+    if expected_resolved is not None and (not isinstance(expected_resolved, str) or not expected_resolved.strip()):
+        return ReplayResult(False, kind, "expected_resolved must be a non-empty string or null")
+    if expected_resolved != actual_resolved:
+        return ReplayResult(
+            False,
+            kind,
+            f"resolved target mismatch: computed {actual_resolved!r} != claimed {expected_resolved!r}",
+        )
+
+    expected_candidates = _validate_str_list(w.get("expected_candidates"), "expected_candidates")
+    if len(expected_candidates) != len(actual_candidates) or sorted(expected_candidates) != sorted(actual_candidates):
+        return ReplayResult(
+            False,
+            kind,
+            f"candidate set mismatch: computed {actual_candidates!r} != claimed {expected_candidates!r}",
+        )
+
+    if "expected_error_code" in w:
+        exp_ec = w["expected_error_code"]
+        if actual_verdict == "定":
+            if exp_ec is not None:
+                return ReplayResult(False, kind, f"resolved '定' must have null expected_error_code, got {exp_ec!r}")
+        else:
+            allowed_ecs = (
+                {"E-WEN4-PRONOUN-AMBIG"}
+                if len(actual_candidates) >= 2 or q_kind == "qi"
+                else {"E-WEN4-PRONOUN-AMBIG", "MISSING_ELLIPSIS_TARGET"}
+            )
+            if exp_ec not in allowed_ecs:
+                return ReplayResult(
+                    False,
+                    kind,
+                    f"unresolved '缺' requires error code in {sorted(allowed_ecs)!r}, got {exp_ec!r}",
+                )
+
+    return ReplayResult(
+        True,
+        kind,
+        f"combinator_eval verified ({comb_op}, verdict={actual_verdict}, candidates={len(actual_candidates)})",
+    )
+
+
+def _compose_yu_ledgers(yu1: dict[str, Any], yu2: dict[str, Any]) -> dict[str, Any]:
+    """Compute canonical lax functor composition `yu2 ∘ yu1` with exact `Fraction` slack."""
+    if yu1["target_domain"] != yu2["source_domain"]:
+        raise ValueError(
+            f"non-composable YuDualLedgers: {yu1['yu_name']!r} targets {yu1['target_domain']!r} "
+            f"!= {yu2['yu_name']!r} source {yu2['source_domain']!r}"
+        )
+    fwd1 = {src: dst for src, dst in yu1["dim_map"]}
+    rev1: dict[str, list[str]] = {}
+    for src, dst in yu1["dim_map"]:
+        rev1.setdefault(dst, []).append(src)
+
+    yu2_pres = set(yu2["preserved_qi"])
+    yu2_disc = set(yu2["discarded_lieyun"])
+
+    comp_disc: list[str] = []
+    seen_disc: set[str] = set()
+    for d in yu1["discarded_lieyun"]:
+        if d not in seen_disc:
+            seen_disc.add(d)
+            comp_disc.append(d)
+    for d2 in yu2["discarded_lieyun"]:
+        preimages = rev1.get(d2, [d2])
+        for d1 in preimages:
+            if d1 not in seen_disc:
+                seen_disc.add(d1)
+                comp_disc.append(d1)
+
+    comp_pres: list[str] = []
+    seen_pres: set[str] = set()
+    for inv in yu1["preserved_qi"]:
+        mapped = fwd1.get(inv, inv)
+        if mapped in yu2_pres and mapped not in yu2_disc and inv not in seen_disc:
+            if inv not in seen_pres:
+                seen_pres.add(inv)
+                comp_pres.append(inv)
+
+    s1 = yu1["lax_slack"]
+    s2 = yu2["lax_slack"]
+    if s1 is None and s2 is None:
+        comp_slack: Fraction | None = None
+    else:
+        comp_slack = (s1 if s1 is not None else Fraction(0, 1)) + (s2 if s2 is not None else Fraction(0, 1))
+
+    return {
+        "yu_name": f"{yu2['yu_name']}∘{yu1['yu_name']}",
+        "source_domain": yu1["source_domain"],
+        "target_domain": yu2["target_domain"],
+        "preserved_qi": comp_pres,
+        "discarded_lieyun": comp_disc,
+        "lax_slack": comp_slack,
+        "dim_map": [],
+    }
+
+
+def _verify_yu_lax_functor(w: dict[str, Any]) -> ReplayResult:
+    """0-TCB verifier for first-class `喻` lax functor dual ledgers, composition & `喻逾其界`."""
+    kind = "yu_lax_functor"
+    raw_ledgers = w.get("ledgers")
+    if not isinstance(raw_ledgers, list) or not raw_ledgers:
+        return ReplayResult(False, kind, "ledgers must be a non-empty list")
+
+    ledger_map: dict[str, dict[str, Any]] = {}
+    for idx, raw_led in enumerate(raw_ledgers):
+        led = _validate_yu_ledger_obj(raw_led, f"ledgers[{idx}]")
+        if led["yu_name"] in ledger_map:
+            return ReplayResult(False, kind, f"duplicate yu_name in ledgers: {led['yu_name']!r}")
+        if isinstance(raw_led, dict):
+            claimed_pol = raw_led.get("info_polarity", raw_led.get("expected_polarity"))
+            if claimed_pol is not None:
+                expected_pols = ("▼", "coarsen_forget") if led["discarded_lieyun"] else ("≡", "conservative")
+                if str(claimed_pol) not in expected_pols:
+                    return ReplayResult(
+                        False,
+                        kind,
+                        f"ledgers[{idx}] polarity {claimed_pol!r} violates lax functor polarity rule {expected_pols!r}",
+                    )
+        ledger_map[led["yu_name"]] = led
+
+    checks_done = 0
+
+    # Optional composition check (`compose_pair`: [yu1_name, yu2_name])
+    compose_pair = w.get("compose_pair")
+    if compose_pair is not None:
+        if (
+            not isinstance(compose_pair, (list, tuple))
+            or len(compose_pair) != 2
+            or not isinstance(compose_pair[0], str)
+            or not isinstance(compose_pair[1], str)
+        ):
+            return ReplayResult(False, kind, "compose_pair must be a [yu1_name, yu2_name] pair or null")
+        n1, n2 = compose_pair[0], compose_pair[1]
+        if n1 not in ledger_map or n2 not in ledger_map:
+            return ReplayResult(False, kind, f"compose_pair references unknown ledger(s): {compose_pair!r}")
+        yu1 = ledger_map[n1]
+        yu2 = ledger_map[n2]
+        computed_comp = _compose_yu_ledgers(yu1, yu2)
+
+        # Locate claimed composed ledger if supplied explicitly or as a third ledger in `ledgers`
+        claimed_comp: dict[str, Any] | None = None
+        if w.get("composed_ledger") is not None:
+            claimed_comp = _validate_yu_ledger_obj(w["composed_ledger"], "composed_ledger")
+        elif w.get("composed_name") is not None:
+            cname = str(w["composed_name"])
+            if cname not in ledger_map:
+                return ReplayResult(False, kind, f"composed_name {cname!r} not found in ledgers")
+            claimed_comp = ledger_map[cname]
+        else:
+            for lname, lobj in ledger_map.items():
+                if (
+                    lname not in (n1, n2)
+                    and lobj["source_domain"] == yu1["source_domain"]
+                    and lobj["target_domain"] == yu2["target_domain"]
+                ):
+                    claimed_comp = lobj
+                    break
+
+        if claimed_comp is not None:
+            if (
+                claimed_comp["source_domain"] != computed_comp["source_domain"]
+                or claimed_comp["target_domain"] != computed_comp["target_domain"]
+            ):
+                return ReplayResult(False, kind, "composed ledger source/target domain mismatch")
+            if not set(claimed_comp["preserved_qi"]).issubset(set(yu1["preserved_qi"])):
+                return ReplayResult(False, kind, "composed preserved_qi failed shrinking law (not subset of yu1.preserved_qi)")
+            if set(claimed_comp["preserved_qi"]) != set(computed_comp["preserved_qi"]):
+                return ReplayResult(
+                    False,
+                    kind,
+                    f"composed preserved_qi mismatch: {claimed_comp['preserved_qi']!r} != {computed_comp['preserved_qi']!r}",
+                )
+            if not set(computed_comp["discarded_lieyun"]).issubset(set(claimed_comp["discarded_lieyun"])):
+                return ReplayResult(
+                    False,
+                    kind,
+                    "composed discarded_lieyun violated monotonic union law (dropped discarded micro-fiber)",
+                )
+            if set(claimed_comp["discarded_lieyun"]) != set(computed_comp["discarded_lieyun"]):
+                return ReplayResult(
+                    False,
+                    kind,
+                    f"composed discarded_lieyun mismatch: {claimed_comp['discarded_lieyun']!r} != {computed_comp['discarded_lieyun']!r}",
+                )
+            if computed_comp["lax_slack"] is not None:
+                if claimed_comp["lax_slack"] is None:
+                    return ReplayResult(False, kind, "composed ledger omitted lax_slack while component ledgers carry slack")
+                if claimed_comp["lax_slack"] > computed_comp["lax_slack"]:
+                    return ReplayResult(
+                        False,
+                        kind,
+                        f"composed lax_slack {claimed_comp['lax_slack']} violates subadditivity <= {computed_comp['lax_slack']}",
+                    )
+            ledger_map[claimed_comp["yu_name"]] = claimed_comp
+        else:
+            # Verify laws on computed composition and register under both canonical composition labels
+            if not set(computed_comp["preserved_qi"]).issubset(set(yu1["preserved_qi"])):
+                return ReplayResult(False, kind, "computed composition violated shrinking preserved_qi")
+            if not set(yu1["discarded_lieyun"]).issubset(set(computed_comp["discarded_lieyun"])):
+                return ReplayResult(False, kind, "computed composition violated monotonic discarded_lieyun")
+            ledger_map[computed_comp["yu_name"]] = computed_comp
+            ledger_map[f"{n1}∘{n2}"] = computed_comp
+
+        checks_done += 1
+
+    # Downstream queries check (`定` on preserved dims vs `悖` + `"E-YU-BEYOND-BOUND"` on discarded dims)
+    raw_queries = w.get("downstream_queries")
+    if raw_queries is None:
+        raw_queries = []
+    if not isinstance(raw_queries, list):
+        return ReplayResult(False, kind, "downstream_queries must be a list")
+    for q_idx, q in enumerate(raw_queries):
+        q_label = f"downstream_queries[{q_idx}]"
+        if not isinstance(q, dict):
+            return ReplayResult(False, kind, f"{q_label} must be a JSON object")
+        q_yu = q.get("yu_name")
+        q_dim = q.get("dim")
+        q_verdict = q.get("expected_verdict")
+        q_err = q.get("expected_error_code")
+        if not isinstance(q_yu, str) or q_yu not in ledger_map:
+            return ReplayResult(False, kind, f"{q_label}.yu_name unknown: {q_yu!r}")
+        if not isinstance(q_dim, str) or not q_dim.strip():
+            return ReplayResult(False, kind, f"{q_label}.dim must be a non-empty string")
+        if q_verdict not in ("定", "悖"):
+            return ReplayResult(False, kind, f"{q_label}.expected_verdict must be '定' or '悖', got {q_verdict!r}")
+        if q_err is not None and not isinstance(q_err, str):
+            return ReplayResult(False, kind, f"{q_label}.expected_error_code must be a string or null")
+
+        led = ledger_map[q_yu]
+        if q_dim in led["discarded_lieyun"]:
+            if q_verdict != "悖" or q_err != "E-YU-BEYOND-BOUND":
+                return ReplayResult(
+                    False,
+                    kind,
+                    f"{q_label}: discarded dim {q_dim!r} on {q_yu!r} MUST trigger 悖 + E-YU-BEYOND-BOUND",
+                )
+        elif q_dim in led["preserved_qi"]:
+            if q_verdict != "定" or q_err is not None:
+                return ReplayResult(
+                    False,
+                    kind,
+                    f"{q_label}: preserved dim {q_dim!r} on {q_yu!r} MUST yield 定 with null error code",
+                )
+        else:
+            return ReplayResult(
+                False,
+                kind,
+                f"{q_label}: dim {q_dim!r} is neither in preserved_qi nor discarded_lieyun of {q_yu!r}",
+            )
+        checks_done += 1
+
+    if checks_done == 0:
+        return ReplayResult(False, kind, "yu_lax_functor witness must check compose_pair and/or downstream_queries")
+    return ReplayResult(True, kind, f"yu_lax_functor verified ({checks_done} check(s))")
+
+
 # ============================================================================
 # 5b. `导` Differential Ring & `F7` Outward-Rounded Interval Verifiers (0-TCB)
 # ============================================================================
@@ -2534,15 +3147,28 @@ def _commit_single_full_delta(
     delta: dict[str, Any],
     digest_registry: dict[Any, str],
     step_label: str,
+    active_yu_ledgers: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], tuple[set[str], set[str], set[str]], bool]:
     """Execute one pure `commit(I, Delta_g)` step with strict pre/post Frame verification."""
     if not isinstance(delta, dict):
         raise ValueError(f"{step_label}: FullGlyphDelta must be an object")
+    if active_yu_ledgers is None:
+        active_yu_ledgers = {}
 
     d_phi, d_info, d_chg, d_zi = _extract_four_accounts(delta)
     pol = _extract_polarity_str(delta)
     if pol is not None and pol not in _VALID_POLARITIES:
         raise ValueError(f"{step_label}: invalid info_polarity {pol!r}")
+
+    _validate_yu_and_combinator_frame(
+        delta,
+        d_phi,
+        d_info,
+        d_chg,
+        pol,
+        active_yu_ledgers,
+        step_label,
+    )
 
     # Pre-state hash verification
     pre_sha = compute_state_sha256(pre_state)
@@ -2707,6 +3333,7 @@ def _commit_single_full_delta(
                 micro,
                 digest_registry,
                 f"{step_label}.subtape[{m_idx}]",
+                active_yu_ledgers=active_yu_ledgers,
             )
             union_sub_roots |= sr
             union_sub_chans |= sc
@@ -2749,11 +3376,14 @@ def _replay_slab_frame_stream(
     expected_final_roots: dict[str, Any] | None,
     expected_final_digest64: str | None,
     label_prefix: str = "frame",
+    active_yu_ledgers: dict[str, dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], set[str]]:
     """Replay live `SessionSlab` `FullGlyphDelta` frames (`Op 10`/`Op 11`) with 0-TCB FNV-1a & Frame checks."""
     lin_stack: list[dict[str, Any]] = []
     cur_roots: dict[str, Any] | None = None
     union_roots: set[str] = set()
+    if active_yu_ledgers is None:
+        active_yu_ledgers = {}
 
     for idx, frame in enumerate(frames):
         step_label = f"{label_prefix}[{idx}]"
@@ -2763,6 +3393,16 @@ def _replay_slab_frame_stream(
         pol = _extract_polarity_str(frame)
         if pol is not None and pol not in _VALID_POLARITIES:
             raise ValueError(f"{step_label}: invalid polarity {pol!r}")
+
+        _validate_yu_and_combinator_frame(
+            frame,
+            d_phi,
+            d_info,
+            d_chg,
+            pol,
+            active_yu_ledgers,
+            step_label,
+        )
 
         pre_r = _verify_slab_roots_dict(frame.get("pre_roots"), f"{step_label}.pre_roots")
         post_r = _verify_slab_roots_dict(frame.get("post_roots"), f"{step_label}.post_roots")
@@ -2870,6 +3510,7 @@ def _replay_slab_frame_stream(
                 expected_final_roots=post_r,
                 expected_final_digest64=post_r["state_digest64"],
                 label_prefix=f"{step_label}.micro",
+                active_yu_ledgers=active_yu_ledgers,
             )
             if micro_final != post_r:
                 raise ValueError(f"{step_label}: ZoomClosure micro final_roots != macro post_roots")
@@ -2956,8 +3597,15 @@ def replay_full_glyph_deltas(trace_payload: dict[str, Any] | str | bytes) -> Rep
             if claimed_init != init_sha:
                 return ReplayResult(False, kind, f"initial_hash mismatch: {claimed_init} != {init_sha}")
 
+        active_yu_ledgers: dict[str, dict[str, Any]] = {}
         for idx, delta in enumerate(deltas):
-            cur_state, _, _ = _commit_single_full_delta(cur_state, delta, digest_registry, f"step[{idx}]")
+            cur_state, _, _ = _commit_single_full_delta(
+                cur_state,
+                delta,
+                digest_registry,
+                f"step[{idx}]",
+                active_yu_ledgers=active_yu_ledgers,
+            )
 
         if "final_state" in w:
             expected_final = _normalize_trace_state(w["final_state"])
@@ -3013,6 +3661,8 @@ def verify_witness(payload: dict[str, Any] | str | bytes) -> ReplayResult:
             "precond_compat": _verify_precond_compat,
             "diff_ring_identity": _verify_diff_ring_identity,
             "interval_bracket": _verify_interval_bracket,
+            "combinator_eval": _verify_combinator_eval,
+            "yu_lax_functor": _verify_yu_lax_functor,
         }
         fn = dispatch.get(kind)
         if fn is not None:

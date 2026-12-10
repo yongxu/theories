@@ -152,6 +152,22 @@ fn encode_precond_expr(
             encode_precond_expr(out, base, depth + 1, budget)?;
             encode_precond_expr(out, extra, depth + 1, budget)?;
         }
+        PrecondExpr::YuDualLedger {
+            yu_name,
+            preserved,
+            discarded,
+        } => {
+            out.push(10);
+            write_str(out, yu_name);
+            write_u32(out, preserved.len() as u32);
+            for p in preserved {
+                write_str(out, p);
+            }
+            write_u32(out, discarded.len() as u32);
+            for d in discarded {
+                write_str(out, d);
+            }
+        }
     }
     Ok(())
 }
@@ -427,6 +443,43 @@ fn encode_decl(
             write_str(out, host_theorem);
             write_str(out, axiom_profile);
         }
+        DeclInputV2::AnalogyBridge {
+            id,
+            name,
+            level_params,
+            level_constraints,
+            taint,
+            precond,
+            ty,
+            source_domain,
+            target_domain,
+            preserved_qi,
+            discarded_lieyun,
+            discarded_consts,
+        } => {
+            out.push(7);
+            write_u32(out, *id);
+            write_str(out, name);
+            write_u32(out, *level_params);
+            encode_level_constraints(out, level_constraints, budget)?;
+            encode_taint(out, *taint);
+            encode_precond_header(out, precond, budget)?;
+            encode_term(out, ty, 0, budget)?;
+            write_str(out, source_domain);
+            write_str(out, target_domain);
+            write_u32(out, preserved_qi.len() as u32);
+            for p in preserved_qi {
+                write_str(out, p);
+            }
+            write_u32(out, discarded_lieyun.len() as u32);
+            for d in discarded_lieyun {
+                write_str(out, d);
+            }
+            write_u32(out, discarded_consts.len() as u32);
+            for &cid in discarded_consts {
+                write_u32(out, cid);
+            }
+        }
     }
     Ok(())
 }
@@ -597,6 +650,24 @@ fn decode_precond_expr(
             Ok(PrecondExpr::Refines {
                 base: Box::new(base),
                 extra: Box::new(extra),
+            })
+        }
+        10 => {
+            let yu_name = r.read_str()?;
+            let np = r.read_u32()? as usize;
+            let mut preserved = Vec::with_capacity(np.min(256));
+            for _ in 0..np {
+                preserved.push(r.read_str()?);
+            }
+            let nd = r.read_u32()? as usize;
+            let mut discarded = Vec::with_capacity(nd.min(256));
+            for _ in 0..nd {
+                discarded.push(r.read_str()?);
+            }
+            Ok(PrecondExpr::YuDualLedger {
+                yu_name,
+                preserved,
+                discarded,
             })
         }
         _ => Err(KernelErrorV2::CertInvalidTag { tag }),
@@ -842,6 +913,46 @@ fn decode_decl(
                 host_module,
                 host_theorem,
                 axiom_profile,
+            })
+        }
+        7 => {
+            let id = r.read_u32()?;
+            let name = r.read_str()?;
+            let level_params = r.read_u32()?;
+            let level_constraints = decode_level_constraints(r, budget)?;
+            let taint = decode_taint(r)?;
+            let precond = decode_precond_header(r, budget)?;
+            let ty = decode_term(r, 0, budget)?;
+            let source_domain = r.read_str()?;
+            let target_domain = r.read_str()?;
+            let np = r.read_u32()? as usize;
+            let mut preserved_qi = Vec::with_capacity(np.min(256));
+            for _ in 0..np {
+                preserved_qi.push(r.read_str()?);
+            }
+            let nd = r.read_u32()? as usize;
+            let mut discarded_lieyun = Vec::with_capacity(nd.min(256));
+            for _ in 0..nd {
+                discarded_lieyun.push(r.read_str()?);
+            }
+            let nc = r.read_u32()? as usize;
+            let mut discarded_consts = Vec::with_capacity(nc.min(256));
+            for _ in 0..nc {
+                discarded_consts.push(r.read_u32()?);
+            }
+            Ok(DeclInputV2::AnalogyBridge {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                ty,
+                source_domain,
+                target_domain,
+                preserved_qi,
+                discarded_lieyun,
+                discarded_consts,
             })
         }
         _ => Err(KernelErrorV2::CertInvalidTag { tag }),

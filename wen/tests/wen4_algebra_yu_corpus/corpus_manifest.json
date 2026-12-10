@@ -1,0 +1,143 @@
+{
+  "schema_version": "wen4-algebra-yu-corpus-manifest-v1",
+  "canon_version": "05-wen4-first-principles",
+  "grammar_version": "wen4_grammar_v1",
+  "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native AnalogyBridge + PrecondExpr::YuDualLedger + E-YU-BEYOND-BOUND)",
+  "trace_model": "FullGlyphDelta (lossless ΔΦ · Δ信 · Δ变 · Δ子 + yu_ledger + yu_boundary_violation + combinator_focus_events)",
+  "title": "文 4.0 确定性组合子代数与一等「喻」松弛函子验收语料清单（10 无括号基准语料）",
+  "counts": {
+    "combinator_algebra_count": 5,
+    "yu_lax_functor_count": 4,
+    "yu_alpha_isomorph_count": 1,
+    "total_wen4_files": 10
+  },
+  "corpus": [
+    {
+      "id": "AY01",
+      "file": "01_comb_suo_zhe_adjoint.wen4",
+      "category": "组合子代数·所与者",
+      "title": "所伴随转置与者纤维压缩",
+      "scenario_ref": "SPEC §6 T1 (所 / 者)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "grammar_features": ["所", "者", "立定域曰", "立定曰", "立律曰"],
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "AY02",
+      "file": "02_comb_causative_shi_ling.wen4",
+      "category": "组合子代数·使令提升",
+      "title": "使令外科介入与绝其粮道",
+      "scenario_ref": "SPEC §6 T1 (使 / 令 / 绝其粮道)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "grammar_features": ["使", "令", "其", "绝其粮道", "有…属…使…"],
+      "key_state_roots": ["EnvRoot", "CausalRoot", "GoalRoot", "ScaleRoot"]
+    },
+    {
+      "id": "AY03",
+      "file": "03_comb_yi_yu_mediator.wen4",
+      "category": "组合子代数·以于中介锚定",
+      "title": "以杯盛水补介转定与于锚定",
+      "scenario_ref": "SPEC §6 T1 (以杯盛水 / 于)",
+      "expected_verdict": "缺->定",
+      "expected_error_code": "MISSING_CLOSURE_MEDIATOR",
+      "grammar_features": ["以", "于", "细化", "增须", "立映曰"],
+      "key_state_roots": ["EnvRoot", "CausalRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "AY04",
+      "file": "04_comb_focus_ellipsis_and_tie.wen4",
+      "category": "组合子代数·临栈焦点与歧义探针",
+      "title": "唯一其与零省略定对双候选同权报缺",
+      "scenario_ref": "SPEC §6 T1 (其 / 零省略 / E-WEN4-PRONOUN-AMBIG)",
+      "expected_verdict": "定/缺",
+      "expected_error_code": "E-WEN4-PRONOUN-AMBIG",
+      "grammar_features": ["其", "零省略", "凡甲器、乙器属器"],
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "AY05",
+      "file": "05_comb_inversions.wen4",
+      "category": "组合子代数·古典倒装归约",
+      "title": "四种古典倒装归约至同一组合子核",
+      "scenario_ref": "SPEC §6 T1 (OVS / 唯X是V / 以<Inst><V><Obj> / <Obj>所<V>)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "grammar_features": ["所", "唯…是…", "OVS", "以…"],
+      "key_state_roots": ["EnvRoot", "GoalRoot", "CausalRoot"]
+    },
+    {
+      "id": "AY06",
+      "file": "06_yu_scientific_continuum.wen4",
+      "category": "喻松弛函子·体制一科学近似",
+      "title": "连续介质喻双账本与分子碰撞越界阻断",
+      "scenario_ref": "SPEC §3.4 & §6 T2 (Scientific continuum approx)",
+      "expected_verdict": "定(保真)/悖(喻逾其界)",
+      "expected_error_code": "E-YU-BEYOND-BOUND",
+      "grammar_features": ["立喻曰", "契", "裂", "量容", "令…为…喻…"],
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "WindowRoot"]
+    },
+    {
+      "id": "AY07",
+      "file": "07_yu_cross_discipline_commons_rl.wen4",
+      "category": "喻松弛函子·体制二跨学科类比",
+      "title": "渔场公地与奖策池耗不逾补喻及生态极越界",
+      "scenario_ref": "SPEC §3.4 & §6 T2 (Fishery commons <-> RL P2 floor)",
+      "expected_verdict": "定(保真)/悖(喻逾其界)",
+      "expected_error_code": "E-YU-BEYOND-BOUND",
+      "grammar_features": ["立喻曰", "契", "裂", "量容", "施喻…于…为…"],
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "ScaleRoot"]
+    },
+    {
+      "id": "AY08",
+      "file": "08_yu_poetic_emotion_flame.wen4",
+      "category": "喻松弛函子·体制三诗性隐喻",
+      "title": "情火喻保真炽烈度与质量灰烬喻逾其界",
+      "scenario_ref": "SPEC §3.4 & §6 T2 (Poetic emotion <-> flame + alias propagation)",
+      "expected_verdict": "定(保真)/悖(喻逾其界)",
+      "expected_error_code": "E-YU-BEYOND-BOUND",
+      "alpha_isomorph_pair": "AY10",
+      "grammar_features": ["立喻曰", "契", "裂", "量容", "令…为…喻…", "别名传播"],
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "AY09",
+      "file": "09_yu_composition_monotone.wen4",
+      "category": "喻松弛函子·复合单调失真",
+      "title": "双喻复合保真收缩失真单调并入与次加宽容",
+      "scenario_ref": "SPEC §3.2 & §6 T2 (yu2 o yu1 monotonic loss)",
+      "expected_verdict": "定(保真)/悖(喻逾其界)",
+      "expected_error_code": "E-YU-BEYOND-BOUND",
+      "grammar_features": ["立喻曰", "契", "裂", "量容", "喻复合单调性"],
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "ScaleRoot"]
+    },
+    {
+      "id": "AY10",
+      "file": "10_yu_alpha_isomorph.wen4",
+      "category": "喻松弛函子·零故事词 α-双射同构",
+      "title": "情火喻零故事词严格 α-置换双射同构",
+      "scenario_ref": "SPEC §3.4 & §6 T3 (08 <-> 10 exact alpha-bijection)",
+      "expected_verdict": "定(保真)/悖(喻逾其界)",
+      "expected_error_code": "E-YU-BEYOND-BOUND",
+      "alpha_isomorph_pair": "AY08",
+      "alpha_bijection_from_08": {
+        "火焰域": "源甲域",
+        "心焰域": "靶乙域",
+        "炽烈度": "保栏一",
+        "耗散趋减": "保栏二",
+        "质量守恒": "失栏一",
+        "物理灰烬": "失栏二",
+        "情火喻": "甲乙喻",
+        "余心火": "靶别象",
+        "烈火": "源象一",
+        "心火": "靶象一",
+        "保真炽烈定": "保真保一定",
+        "越界推质量悖": "越界推失一悖",
+        "别象推灰烬悖": "别象推失二悖"
+      },
+      "grammar_features": ["零故事词 α-双射", "立喻曰", "契", "裂", "量容"],
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot"]
+    }
+  ]
+}

@@ -233,6 +233,306 @@ def extract_full_glyph_accounts(delta_frame: dict[str, Any]) -> dict[str, dict[s
     return out
 
 
+_VALID_COMBINATOR_FOCUS_ACTIONS: frozenset[str] = frozenset({
+    "push",
+    "pop",
+    "resolve_unique",
+    "resolve_missing",
+    "resolve_ambiguous",
+})
+
+
+def _parse_exact_rat(raw: Any, path: str = "$") -> Fraction:
+    """Parse exact rational wire value (`"n"`, `"p/q"`, `int`, `Fraction`, `[n, d]`) banning floats/bools."""
+    if isinstance(raw, Fraction):
+        return raw
+    if isinstance(raw, float):
+        raise ValueError(f"COMPILE_ERROR:FLOAT_FORBIDDEN at {path}")
+    if isinstance(raw, bool):
+        raise ValueError(f"Boolean forbidden as exact rational at {path}")
+    if isinstance(raw, int):
+        return Fraction(raw, 1)
+    if isinstance(raw, str):
+        s = raw.strip()
+        if not s or any(c in s for c in ".eE"):
+            raise ValueError(f"Float or empty rational string forbidden at {path}: {raw!r}")
+        if "/" in s:
+            n_str, d_str = s.split("/", 1)
+            n, d = int(n_str), int(d_str)
+            if d <= 0:
+                raise ValueError(f"Non-positive rational denominator at {path}: {raw!r}")
+            return Fraction(n, d)
+        return Fraction(int(s), 1)
+    if isinstance(raw, dict) and "num" in raw and "den" in raw:
+        pair: Any = (raw["num"], raw["den"])
+    else:
+        pair = raw
+    if (
+        isinstance(pair, (list, tuple))
+        and len(pair) == 2
+        and not any(isinstance(x, (bool, float)) for x in pair)
+    ):
+        n, d = int(pair[0]), int(pair[1])
+        if d <= 0:
+            raise ValueError(f"Non-positive rational denominator at {path}: {raw!r}")
+        return Fraction(n, d)
+    raise ValueError(f"Invalid exact rational at {path}: {raw!r}")
+
+
+def _validate_str_list_bridge(raw: Any, path: str) -> list[str]:
+    if not isinstance(raw, list):
+        raise SeedBridgeError(f"{path} must be a list of strings")
+    out: list[str] = []
+    for idx, item in enumerate(raw):
+        if not isinstance(item, str) or not item.strip():
+            raise SeedBridgeError(f"{path}[{idx}] must be a non-empty string")
+        out.append(item)
+    return out
+
+
+def _iter_op10_frames(op10_response: dict[str, Any], *, include_micro: bool = False) -> list[tuple[int, dict[str, Any]]]:
+    """Collect structured `FullGlyphDelta` frames from an Op 10 / Op 11 response."""
+    if not isinstance(op10_response, dict):
+        raise SeedBridgeError("Op 10 response must be a JSON object")
+    _reject_floats(op10_response)
+    raw_list: list[Any] | None = None
+    for key in ("full_glyph_deltas", "frames", "deltas"):
+        val = op10_response.get(key)
+        if isinstance(val, list):
+            raw_list = val
+            break
+    if raw_list is None:
+        if (
+            "accounts" in op10_response
+            or "delta_info" in op10_response
+            or "delta_change" in op10_response
+            or "Δ信" in op10_response
+            or "Δ变" in op10_response
+            or isinstance(op10_response.get("full_glyph_delta"), dict)
+            or isinstance(op10_response.get("frame"), dict)
+        ):
+            raw_list = [op10_response]
+        else:
+            raw_list = []
+
+    collected: list[tuple[int, dict[str, Any]]] = []
+
+    def _visit(frame_obj: Any, fallback_idx: int) -> None:
+        if not isinstance(frame_obj, dict):
+            raise SeedBridgeError(f"Frame[{fallback_idx}] must be a JSON object")
+        src = (
+            frame_obj["full_glyph_delta"]
+            if isinstance(frame_obj.get("full_glyph_delta"), dict)
+            else (frame_obj["frame"] if isinstance(frame_obj.get("frame"), dict) else frame_obj)
+        )
+        raw_step = src.get("step_idx", fallback_idx)
+        step_idx = raw_step if isinstance(raw_step, int) and not isinstance(raw_step, bool) else fallback_idx
+        collected.append((step_idx, src))
+        if include_micro:
+            zspan = src.get("zoom_span")
+            micros = (
+                zspan.get("micro_frames")
+                if isinstance(zspan, dict) and isinstance(zspan.get("micro_frames"), list)
+                else (
+                    src.get("subtape")
+                    if isinstance(src.get("subtape"), list)
+                    else (src.get("sub_deltas") if isinstance(src.get("sub_deltas"), list) else [])
+                )
+            )
+            for m_idx, micro in enumerate(micros):
+                _visit(micro, m_idx)
+
+    for idx, item in enumerate(raw_list):
+        _visit(item, idx)
+    return collected
+
+
+def _normalize_yu_ledger_entry(raw_led: Any, step_idx: int, path: str) -> dict[str, Any]:
+    if not isinstance(raw_led, dict):
+        raise SeedBridgeError(f"{path} must be a JSON object")
+    for k in ("yu_name", "source_domain", "target_domain"):
+        v = raw_led.get(k)
+        if not isinstance(v, str) or not v.strip():
+            raise SeedBridgeError(f"{path}.{k} must be a non-empty string")
+    preserved_qi = _validate_str_list_bridge(raw_led.get("preserved_qi"), f"{path}.preserved_qi")
+    discarded_lieyun = _validate_str_list_bridge(raw_led.get("discarded_lieyun"), f"{path}.discarded_lieyun")
+    if set(preserved_qi) & set(discarded_lieyun):
+        raise SeedBridgeError(f"{path}: preserved_qi and discarded_lieyun must be disjoint")
+    raw_slack = raw_led.get("lax_slack")
+    lax_slack: Fraction | None
+    if raw_slack is None:
+        lax_slack = None
+    else:
+        lax_slack = _parse_exact_rat(raw_slack, f"{path}.lax_slack")
+        if lax_slack < 0:
+            raise SeedBridgeError(f"{path}.lax_slack must be non-negative")
+    raw_dim_map = raw_led.get("dim_map")
+    dim_map: list[list[str]] = []
+    if raw_dim_map is not None:
+        if not isinstance(raw_dim_map, list):
+            raise SeedBridgeError(f"{path}.dim_map must be a list of [src, dst] pairs")
+        for idx, pair in enumerate(raw_dim_map):
+            if (
+                not isinstance(pair, (list, tuple))
+                or len(pair) != 2
+                or not isinstance(pair[0], str)
+                or not pair[0].strip()
+                or not isinstance(pair[1], str)
+                or not pair[1].strip()
+            ):
+                raise SeedBridgeError(f"{path}.dim_map[{idx}] must be a [str, str] pair")
+            dim_map.append([pair[0], pair[1]])
+    return {
+        "step_idx": step_idx,
+        "yu_name": raw_led["yu_name"],
+        "source_domain": raw_led["source_domain"],
+        "target_domain": raw_led["target_domain"],
+        "preserved_qi": preserved_qi,
+        "discarded_lieyun": discarded_lieyun,
+        "lax_slack": lax_slack,
+        "dim_map": dim_map,
+    }
+
+
+def extract_yu_ledgers(
+    op10_response: dict[str, Any],
+    *,
+    include_micro: bool = False,
+) -> list[dict[str, Any]]:
+    """Extract exact-`Fraction` `YuDualLedger` entries from an Op 10 / Op 11 response.
+
+    Rejects any Python `float` anywhere in the payload and converts `lax_slack`
+    strictly to `fractions.Fraction | None`.
+    """
+    frames = _iter_op10_frames(op10_response, include_micro=include_micro)
+    ledgers: list[dict[str, Any]] = []
+    for idx, (step_idx, frame) in enumerate(frames):
+        accounts = extract_full_glyph_accounts(frame)
+        raw_led = accounts["Δ信"].get("yu_ledger")
+        if raw_led is not None:
+            ledgers.append(_normalize_yu_ledger_entry(raw_led, step_idx, f"frames[{idx}].Δ信.yu_ledger"))
+    if not ledgers and isinstance(op10_response.get("yu_ledgers"), list):
+        for idx, raw_led in enumerate(op10_response["yu_ledgers"]):
+            ledgers.append(_normalize_yu_ledger_entry(raw_led, idx, f"yu_ledgers[{idx}]"))
+    return ledgers
+
+
+def _normalize_yu_violation_entry(raw_viol: Any, step_idx: int, path: str) -> dict[str, Any]:
+    if not isinstance(raw_viol, dict):
+        raise SeedBridgeError(f"{path} must be a JSON object")
+    if raw_viol.get("error_code") != "E-YU-BEYOND-BOUND":
+        raise SeedBridgeError(f"{path}.error_code must be 'E-YU-BEYOND-BOUND', got {raw_viol.get('error_code')!r}")
+    if raw_viol.get("label") != "喻逾其界":
+        raise SeedBridgeError(f"{path}.label must be '喻逾其界', got {raw_viol.get('label')!r}")
+    for k in ("yu_name", "target_entity", "offending_dim"):
+        v = raw_viol.get(k)
+        if not isinstance(v, str) or not v.strip():
+            raise SeedBridgeError(f"{path}.{k} must be a non-empty string")
+    discarded = _validate_str_list_bridge(raw_viol.get("discarded_lieyun"), f"{path}.discarded_lieyun")
+    preserved = _validate_str_list_bridge(raw_viol.get("preserved_qi"), f"{path}.preserved_qi")
+    if raw_viol["offending_dim"] not in discarded:
+        raise SeedBridgeError(f"{path}: offending_dim {raw_viol['offending_dim']!r} not in discarded_lieyun")
+    if raw_viol["offending_dim"] in preserved:
+        raise SeedBridgeError(f"{path}: offending_dim {raw_viol['offending_dim']!r} cannot be in preserved_qi")
+    return {
+        "step_idx": step_idx,
+        "error_code": "E-YU-BEYOND-BOUND",
+        "label": "喻逾其界",
+        "yu_name": raw_viol["yu_name"],
+        "target_entity": raw_viol["target_entity"],
+        "offending_dim": raw_viol["offending_dim"],
+        "discarded_lieyun": discarded,
+        "preserved_qi": preserved,
+    }
+
+
+def extract_yu_boundary_violations(
+    op10_response: dict[str, Any],
+    *,
+    include_micro: bool = False,
+) -> list[dict[str, Any]]:
+    """Extract `喻逾其界` (`E-YU-BEYOND-BOUND`) violation payloads from an Op 10 / Op 11 response.
+
+    Rejects any Python `float` anywhere in the payload.
+    """
+    frames = _iter_op10_frames(op10_response, include_micro=include_micro)
+    violations: list[dict[str, Any]] = []
+    for idx, (step_idx, frame) in enumerate(frames):
+        accounts = extract_full_glyph_accounts(frame)
+        raw_viol = accounts["Δ信"].get("yu_boundary_violation")
+        if raw_viol is not None:
+            violations.append(
+                _normalize_yu_violation_entry(raw_viol, step_idx, f"frames[{idx}].Δ信.yu_boundary_violation")
+            )
+    if not violations and isinstance(op10_response.get("yu_boundary_violations"), list):
+        for idx, raw_viol in enumerate(op10_response["yu_boundary_violations"]):
+            violations.append(
+                _normalize_yu_violation_entry(raw_viol, idx, f"yu_boundary_violations[{idx}]")
+            )
+    return violations
+
+
+def _normalize_focus_event_entry(raw_ev: Any, step_idx: int, path: str) -> dict[str, Any]:
+    if not isinstance(raw_ev, dict):
+        raise SeedBridgeError(f"{path} must be a JSON object")
+    action = raw_ev.get("action")
+    if not isinstance(action, str) or action not in _VALID_COMBINATOR_FOCUS_ACTIONS:
+        raise SeedBridgeError(f"{path}.action invalid: {action!r}")
+    origin = raw_ev.get("origin")
+    if not isinstance(origin, str) or not origin.strip():
+        raise SeedBridgeError(f"{path}.origin must be a non-empty string")
+    candidates = _validate_str_list_bridge(raw_ev.get("candidates"), f"{path}.candidates")
+    resolved = raw_ev.get("resolved")
+    if resolved is not None and (not isinstance(resolved, str) or not resolved.strip()):
+        raise SeedBridgeError(f"{path}.resolved must be a non-empty string or null")
+    scope_depth = raw_ev.get("scope_depth")
+    weight = raw_ev.get("weight")
+    if isinstance(scope_depth, bool) or not isinstance(scope_depth, int) or scope_depth < 0:
+        raise SeedBridgeError(f"{path}.scope_depth must be a non-negative int")
+    if isinstance(weight, bool) or not isinstance(weight, int) or weight < 0:
+        raise SeedBridgeError(f"{path}.weight must be a non-negative int")
+    return {
+        "step_idx": step_idx,
+        "action": action,
+        "origin": origin,
+        "candidates": candidates,
+        "resolved": resolved,
+        "scope_depth": scope_depth,
+        "weight": weight,
+    }
+
+
+def extract_combinator_focus_events(
+    op10_response: dict[str, Any],
+    *,
+    include_micro: bool = False,
+) -> list[dict[str, Any]]:
+    """Extract `combinator_focus_events` from `Δ变` accounts of an Op 10 / Op 11 response.
+
+    Rejects any Python `float` anywhere in the payload.
+    """
+    frames = _iter_op10_frames(op10_response, include_micro=include_micro)
+    events: list[dict[str, Any]] = []
+    for idx, (step_idx, frame) in enumerate(frames):
+        accounts = extract_full_glyph_accounts(frame)
+        raw_evs = accounts["Δ变"].get("combinator_focus_events")
+        if raw_evs is not None:
+            if not isinstance(raw_evs, list):
+                raise SeedBridgeError(f"frames[{idx}].Δ变.combinator_focus_events must be a list")
+            for ev_idx, ev in enumerate(raw_evs):
+                events.append(
+                    _normalize_focus_event_entry(
+                        ev,
+                        step_idx,
+                        f"frames[{idx}].Δ变.combinator_focus_events[{ev_idx}]",
+                    )
+                )
+    if not events and isinstance(op10_response.get("combinator_focus_events"), list):
+        for ev_idx, ev in enumerate(op10_response["combinator_focus_events"]):
+            events.append(_normalize_focus_event_entry(ev, 0, f"combinator_focus_events[{ev_idx}]"))
+    return events
+
+
 def invoke_seed_op(
     op: int,
     payload: dict[str, Any] | str | bytes = b"",

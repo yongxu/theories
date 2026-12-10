@@ -17,11 +17,13 @@ use daoli_core::json::Value as V;
 
 use crate::bigrat::BigRat;
 use crate::canon::{EpistemicVerdict, InfoPolarity, QueSubkind, StateRootSlot, WallTaint};
+use crate::combinator::{CombinatorFocusEvent, FocusEntry, FocusStack};
 use crate::coprod_cover::{CoprodBranchResult, CoverGlueResult};
 use crate::precond::{
     BridgeMorphism, ObjectVal, PrecondDag, PrecondFiberId, PrecondNode, PrecondOutcome, YuanStance,
 };
 use crate::stoch_f5::{IndependenceReport, RatFinDist};
+use crate::yu_functor::{YuBoundaryViolation, YuDualLedger};
 use crate::zi_ripple::{ZiId, ZiRippleEngine, ZiRippleReport, ZiTopologyIndex, ZiUnit};
 
 #[repr(transparent)]
@@ -333,6 +335,11 @@ pub enum MutationAtom {
         node: PrecondNode,
         tag: String,
     },
+    RegisterYuLedger(YuDualLedger),
+    TagYuObject {
+        entity: String,
+        yu_name: String,
+    },
     RegisterWindow(WindowRecord),
     RecordClaim(ClaimRecord),
     RecordCoprod(CoprodBranchResult),
@@ -374,6 +381,13 @@ pub enum MutationAtom {
     DischargeGoal {
         goal_id: String,
     },
+    PushFocus {
+        entry: Option<FocusEntry>,
+        new_frame: bool,
+    },
+    PopFocus {
+        pop_frame: bool,
+    },
     PushLinSandbox,
     PopLinSandbox,
     AppendChronicle(ChronicleRecord),
@@ -388,7 +402,9 @@ impl MutationAtom {
             | Self::RegisterObject(_)
             | Self::RegisterBridge(_)
             | Self::RegisterOperatorDef(_)
-            | Self::InternPrecondNode { .. } => StateRootSlot::EnvRoot,
+            | Self::InternPrecondNode { .. }
+            | Self::RegisterYuLedger(_)
+            | Self::TagYuObject { .. } => StateRootSlot::EnvRoot,
             Self::RegisterWindow(_) => StateRootSlot::WindowRoot,
             Self::RecordClaim(_) | Self::RecordCoprod(_) => StateRootSlot::ClaimRoot,
             Self::RegisterZi(_) | Self::MutateZi { .. } => StateRootSlot::CausalRoot,
@@ -398,6 +414,8 @@ impl MutationAtom {
             Self::UpdateTaint { .. } => StateRootSlot::TaintRoot,
             Self::PushGoal { .. }
             | Self::DischargeGoal { .. }
+            | Self::PushFocus { .. }
+            | Self::PopFocus { .. }
             | Self::PushLinSandbox
             | Self::PopLinSandbox => StateRootSlot::GoalRoot,
             Self::AppendChronicle(_)
@@ -413,6 +431,8 @@ impl MutationAtom {
             Self::RegisterBridge(_) => "RegisterBridge",
             Self::RegisterOperatorDef(_) => "RegisterOperatorDef",
             Self::InternPrecondNode { .. } => "InternPrecondNode",
+            Self::RegisterYuLedger(_) => "RegisterYuLedger",
+            Self::TagYuObject { .. } => "TagYuObject",
             Self::RegisterWindow(_) => "RegisterWindow",
             Self::RecordClaim(_) => "RecordClaim",
             Self::RecordCoprod(_) => "RecordCoprod",
@@ -424,6 +444,8 @@ impl MutationAtom {
             Self::UpdateTaint { .. } => "UpdateTaint",
             Self::PushGoal { .. } => "PushGoal",
             Self::DischargeGoal { .. } => "DischargeGoal",
+            Self::PushFocus { .. } => "PushFocus",
+            Self::PopFocus { .. } => "PopFocus",
             Self::PushLinSandbox => "PushLinSandbox",
             Self::PopLinSandbox => "PopLinSandbox",
             Self::AppendChronicle(_) => "AppendChronicle",
@@ -504,6 +526,8 @@ pub struct DeltaInfoAccount {
     pub wall4_quote_check: Option<(u32, u32, bool)>,
     pub error_code: Option<String>,
     pub pronoun_candidates: Vec<String>,
+    pub yu_ledger: Option<YuDualLedger>,
+    pub yu_boundary_violation: Option<YuBoundaryViolation>,
     pub notes: Vec<String>,
 }
 
@@ -581,6 +605,20 @@ impl DeltaInfoAccount {
                 ),
             ),
             (
+                "yu_ledger",
+                match &self.yu_ledger {
+                    Some(l) => l.to_json(),
+                    None => V::Null,
+                },
+            ),
+            (
+                "yu_boundary_violation",
+                match &self.yu_boundary_violation {
+                    Some(v) => v.to_json(),
+                    None => V::Null,
+                },
+            ),
+            (
                 "notes",
                 V::Array(self.notes.iter().cloned().map(V::String).collect()),
             ),
@@ -599,6 +637,7 @@ pub struct DeltaChangeAccount {
     pub lin_depth_after: usize,
     pub retired_witnesses: Vec<String>,
     pub turing_tick: Option<u64>,
+    pub combinator_focus_events: Vec<CombinatorFocusEvent>,
     pub notes: Vec<String>,
 }
 
@@ -644,6 +683,15 @@ impl DeltaChangeAccount {
                     Some(t) => V::Number(format!("{}", t)),
                     None => V::Null,
                 },
+            ),
+            (
+                "combinator_focus_events",
+                V::Array(
+                    self.combinator_focus_events
+                        .iter()
+                        .map(CombinatorFocusEvent::to_json)
+                        .collect(),
+                ),
             ),
             (
                 "notes",
@@ -815,6 +863,8 @@ pub struct LiveWorldState {
     pub bridges: Vec<BridgeMorphism>,
     pub operators: BTreeMap<String, OperatorDef>,
     pub precond_dag: PrecondDag,
+    pub yu_ledgers: BTreeMap<String, YuDualLedger>,
+    pub yu_object_tags: BTreeMap<String, String>,
     pub windows: BTreeMap<String, WindowRecord>,
     pub claims: Vec<ClaimRecord>,
     pub coprods: Vec<CoprodBranchResult>,
@@ -826,6 +876,7 @@ pub struct LiveWorldState {
     pub stratum: u32,
     pub yuan_stances: Vec<YuanStance>,
     pub goal_stack: Vec<(String, String)>,
+    pub focus_stack: FocusStack,
     pub chronicle: Vec<ChronicleRecord>,
     pub retired_ledger: Vec<RetiredWitnessRecord>,
     pub turing_steps: Vec<TuringStepRecord>,
@@ -845,6 +896,8 @@ impl LiveWorldState {
             bridges: Vec::new(),
             operators: BTreeMap::new(),
             precond_dag: PrecondDag::new(),
+            yu_ledgers: BTreeMap::new(),
+            yu_object_tags: BTreeMap::new(),
             windows: BTreeMap::new(),
             claims: Vec::new(),
             coprods: Vec::new(),
@@ -856,6 +909,7 @@ impl LiveWorldState {
             stratum: 1,
             yuan_stances: Vec::new(),
             goal_stack: Vec::new(),
+            focus_stack: FocusStack::new(),
             chronicle: Vec::new(),
             retired_ledger: Vec::new(),
             turing_steps: Vec::new(),
@@ -892,6 +946,31 @@ impl LiveWorldState {
                     h = fnv1a_mix(h, &[op.unfold_rank]);
                 }
                 h = fnv1a_mix(h, &(self.precond_dag.len() as u64).to_le_bytes());
+                for (k, yl) in &self.yu_ledgers {
+                    h = fnv1a_mix(h, k.as_bytes());
+                    h = fnv1a_mix(h, yl.source_domain.as_bytes());
+                    h = fnv1a_mix(h, yl.target_domain.as_bytes());
+                    for p in &yl.preserved_qi {
+                        h = fnv1a_mix(h, b"Q");
+                        h = fnv1a_mix(h, p.as_bytes());
+                    }
+                    for d in &yl.discarded_lieyun {
+                        h = fnv1a_mix(h, b"D");
+                        h = fnv1a_mix(h, d.as_bytes());
+                    }
+                    if let Some(sl) = &yl.lax_slack {
+                        h = fnv1a_mix(h, sl.to_display().as_bytes());
+                    }
+                    for (a, b) in &yl.dim_map {
+                        h = fnv1a_mix(h, a.as_bytes());
+                        h = fnv1a_mix(h, b.as_bytes());
+                    }
+                }
+                for (ent, yname) in &self.yu_object_tags {
+                    h = fnv1a_mix(h, b"T");
+                    h = fnv1a_mix(h, ent.as_bytes());
+                    h = fnv1a_mix(h, yname.as_bytes());
+                }
             }
             StateRootSlot::WindowRoot => {
                 for (k, w) in &self.windows {
@@ -961,6 +1040,20 @@ impl LiveWorldState {
                 for (gid, desc) in &self.goal_stack {
                     h = fnv1a_mix(h, gid.as_bytes());
                     h = fnv1a_mix(h, desc.as_bytes());
+                }
+                h = fnv1a_mix(h, &(self.focus_stack.frames.len() as u64).to_le_bytes());
+                h = fnv1a_mix(h, &(self.focus_stack.next_order_idx as u64).to_le_bytes());
+                for frame in &self.focus_stack.frames {
+                    h = fnv1a_mix(h, b"F");
+                    h = fnv1a_mix(h, &(frame.len() as u64).to_le_bytes());
+                    for fe in frame {
+                        h = fnv1a_mix(h, fe.name.as_bytes());
+                        h = fnv1a_mix(h, fe.domain.as_bytes());
+                        h = fnv1a_mix(h, &fe.weight.to_le_bytes());
+                        h = fnv1a_mix(h, &fe.scope_depth.to_le_bytes());
+                        h = fnv1a_mix(h, &(fe.order_idx as u64).to_le_bytes());
+                        h = fnv1a_mix(h, fe.origin.as_str().as_bytes());
+                    }
                 }
             }
             StateRootSlot::LedgerRoot => {
@@ -1228,6 +1321,16 @@ pub mod sealed_slab {
                 MutationAtom::InternPrecondNode { node, .. } => {
                     candidate_world.precond_dag.intern(node.clone());
                 }
+                MutationAtom::RegisterYuLedger(ledger) => {
+                    candidate_world
+                        .yu_ledgers
+                        .insert(ledger.yu_name.clone(), ledger.clone());
+                }
+                MutationAtom::TagYuObject { entity, yu_name } => {
+                    candidate_world
+                        .yu_object_tags
+                        .insert(entity.clone(), yu_name.clone());
+                }
                 MutationAtom::RegisterWindow(w) => {
                     candidate_world.windows.insert(w.name.clone(), w.clone());
                 }
@@ -1334,6 +1437,21 @@ pub mod sealed_slab {
                         .rposition(|(g, _)| g == goal_id)
                     {
                         candidate_world.goal_stack.remove(pos);
+                    }
+                }
+                MutationAtom::PushFocus { entry, new_frame } => {
+                    if *new_frame {
+                        candidate_world.focus_stack.push_frame();
+                    }
+                    if let Some(fe) = entry {
+                        candidate_world.focus_stack.push_entry_exact(fe.clone());
+                    }
+                }
+                MutationAtom::PopFocus { pop_frame } => {
+                    if *pop_frame {
+                        candidate_world.focus_stack.pop_frame();
+                    } else {
+                        candidate_world.focus_stack.pop_top_entry();
                     }
                 }
                 MutationAtom::PushLinSandbox => {

@@ -41,6 +41,12 @@ pub enum PrecondExpr {
         base: Box<PrecondExpr>,
         extra: Box<PrecondExpr>,
     },
+    /// First-class `喻` lax functor fidelity-loss dual ledger (`契` preserved vs `▼ 裂蕴` discarded).
+    YuDualLedger {
+        yu_name: String,
+        preserved: Vec<String>,
+        discarded: Vec<String>,
+    },
 }
 
 impl PrecondExpr {
@@ -103,6 +109,18 @@ impl PrecondExpr {
         }
     }
 
+    pub fn yu_dual_ledger(
+        yu_name: impl Into<String>,
+        preserved: Vec<String>,
+        discarded: Vec<String>,
+    ) -> Self {
+        Self::YuDualLedger {
+            yu_name: yu_name.into(),
+            preserved,
+            discarded,
+        }
+    }
+
     /// Check depth and traversal safety of this precondition expression.
     pub fn validate(&self, budget: &mut KernelBudget) -> Result<(), KernelErrorV2> {
         let mut stack: Vec<(&PrecondExpr, u32)> = alloc::vec![(self, 0)];
@@ -116,7 +134,8 @@ impl PrecondExpr {
                 | Self::ScaleLeq { .. }
                 | Self::SurgicalIso { .. }
                 | Self::CoverGlued { .. }
-                | Self::YuanPermitted { .. } => {}
+                | Self::YuanPermitted { .. }
+                | Self::YuDualLedger { .. } => {}
                 Self::And(items) | Self::Or(items) => {
                     for item in items.iter().rev() {
                         stack.push((item, depth + 1));
@@ -215,6 +234,27 @@ fn strengthens_inner(
             }
         }
         return Ok(false);
+    }
+
+    // Antitone rule for `YuDualLedger`: same `yu_name`, child retains every preserved invariant
+    // and monotonically retains every discarded micro-fiber (`parent.preserved ⊆ child.preserved`,
+    // `parent.discarded ⊆ child.discarded`).
+    if let (
+        PrecondExpr::YuDualLedger {
+            yu_name: child_name,
+            preserved: child_preserved,
+            discarded: child_discarded,
+        },
+        PrecondExpr::YuDualLedger {
+            yu_name: parent_name,
+            preserved: parent_preserved,
+            discarded: parent_discarded,
+        },
+    ) = (child, parent)
+    {
+        return Ok(child_name == parent_name
+            && parent_preserved.iter().all(|p| child_preserved.contains(p))
+            && parent_discarded.iter().all(|d| child_discarded.contains(d)));
     }
 
     Ok(false)
