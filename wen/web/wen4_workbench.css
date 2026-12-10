@@ -239,6 +239,11 @@ input:focus-visible {
   background: #18231d;
 }
 
+.w4-compound-card {
+  border-color: #3b635f;
+  background: #142224;
+}
+
 .w4-card-head {
   display: flex;
   align-items: center;

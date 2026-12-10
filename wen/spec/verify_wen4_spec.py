@@ -628,6 +628,28 @@ def verify_kangxi_91(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
     )
 
 
+def verify_compound_dynamics_spec(repo_root: Path, spec_dir: Path) -> int:
+    comp = load_json(spec_dir / "compound_dynamics_v1.json", check_no_bitgolf=True)
+    require(comp.get("readonly_ui_lens_only") is True, "compound_dynamics_v1 must enforce readonly_ui_lens_only=true")
+    require(comp.get("never_enters_kernel_or_solver") is True, "compound_dynamics_v1 must enforce never_enters_kernel_or_solver=true")
+    ladder = comp.get("multiscale_ladder", [])
+    mechs = comp.get("formation_mechanisms", [])
+    axes = comp.get("order_asymmetry_axes", [])
+    findings = comp.get("reverse_stress_test_findings", [])
+    exemplars = comp.get("canonical_exemplars", [])
+    counts = comp.get("counts", {})
+    require(counts.get("multiscale_ladder") == len(ladder) == 4, f"compound multiscale_ladder count mismatch: {len(ladder)}")
+    require(counts.get("formation_mechanisms") == len(mechs) == 8, f"compound formation_mechanisms count mismatch: {len(mechs)}")
+    require(counts.get("order_asymmetry_axes") == len(axes) == 4, f"compound order_asymmetry_axes count mismatch: {len(axes)}")
+    require(counts.get("reverse_stress_test_findings") == len(findings) == 5, f"compound findings count mismatch: {len(findings)}")
+    require(counts.get("canonical_exemplars") == len(exemplars) == 38, f"compound canonical_exemplars count mismatch: {len(exemplars)}")
+
+    serve_text = (repo_root / "wen" / "web" / "serve_local.mjs").read_text(encoding="utf-8")
+    require("/spec/slot_fiber_atlas.json" in serve_text, "serve_local.mjs must expose read-only /spec/slot_fiber_atlas.json")
+    require("/spec/compound_dynamics_v1.json" in serve_text, "serve_local.mjs must expose read-only /spec/compound_dynamics_v1.json")
+    return len(exemplars)
+
+
 def main() -> int:
     spec_dir = Path(__file__).resolve().parent
     repo_root = spec_dir.parent.parent
@@ -641,6 +663,7 @@ def main() -> int:
     canon_sets = verify_canon_05(canon)
     verify_grammar_v1(grammar)
     verify_kangxi_91(kangxi, canon_sets)
+    compound_count = verify_compound_dynamics_spec(repo_root, spec_dir)
 
     print(
         "[PASS] verify_wen4_spec.py | "
@@ -649,6 +672,7 @@ def main() -> int:
         f"Wave1={len(canon_sets['wave1'])} Wave2(F6)={len(canon_sets['wave2'])} Comb={len(canon_sets['combinators'])} L1_yu={len(canon_sets['l1_yu'])} | "
         f"grammar={grammar['grammar_version']} (8+4 forms, 5 idioms, 9-lvl prec, combinators+立喻曰+施喻) | "
         "kangxi=214 radicals / 91 glyphs (readonly_ui_lens_only=true, SSOT bidirectional sync verified) | "
+        f"compound={compound_count} exemplars (4 scales, readonly_ui_lens_only=true) | "
         f"spec_files_clean={checked_files} (0 host paths, 0 collisions, 0 byte/LOC ceilings)"
     )
     return 0

@@ -15,6 +15,10 @@ export const CANON_VERSION = '05-wen4-first-principles';
 export const GRAMMAR_VERSION = 'wen4_grammar_v1';
 export const KERNEL_TARGET = 'daoli-kernel-v2';
 export const READONLY_RADICAL_BANNER = '只读字源透视 · 绝不入逻辑核 (§5.2 铁壁)';
+export const READONLY_FOUR_SCALE_BANNER = '四尺度只读透视（部首→槽位纤维→复合词主轴→文4子句）· 绝不入逻辑核 (§5.2 铁壁)';
+export const COMPOUND_QUICK_PICKS = Object.freeze([
+  '探蕴', '环贯', '扰测', '牛奶', '奶牛', '生产', '产生', '大小', '忘记', '东西', '沙发', '数表',
+]);
 
 export const STATE_ROOT_SLOTS = Object.freeze([
   { slot: 0, name: 'EnvRoot', accounts: ['ΔΦ', 'Δ信'], desc: '域/型/映/开放 Φ_g DAG' },
@@ -3016,6 +3020,223 @@ export function lookupReadOnlyRadicalLens(kangxiSpec, glyphInput) {
   };
 }
 
+function lookupScale1SlotFiber(slotAtlasSpec, ch) {
+  if (!ch) return { status: 'empty', glyph: '', senses: [] };
+  if (!slotAtlasSpec || typeof slotAtlasSpec !== 'object') {
+    return { status: 'spec_not_loaded', glyph: ch, senses: [] };
+  }
+  const entry = slotAtlasSpec.glyphs?.[ch] ?? null;
+  if (!entry) {
+    return { status: 'unmapped_yet', glyph: ch, senses: [] };
+  }
+  const senses = Array.isArray(entry.senses) ? entry.senses : [];
+  return {
+    status: 'mapped_28',
+    glyph: ch,
+    group: entry.group ?? null,
+    bare_fallback: entry.bare_fallback ?? null,
+    senses: senses.map((s) => ({
+      slot: s.slot,
+      stratum: s.stratum,
+      operator: s.operator,
+      desugar_kind: s.desugar_kind,
+      lean_anchors: s.lean_anchors ?? [],
+    })),
+  };
+}
+
+function findOrderReversalInfo(compoundSpec, word, glyphs) {
+  if (!compoundSpec || glyphs.length !== 2 || glyphs[0] === glyphs[1]) return null;
+  const revWord = `${glyphs[1]}${glyphs[0]}`;
+  const axes = Array.isArray(compoundSpec.order_asymmetry_axes) ? compoundSpec.order_asymmetry_axes : [];
+  const exemplars = Array.isArray(compoundSpec.canonical_exemplars) ? compoundSpec.canonical_exemplars : [];
+
+  for (const ax of axes) {
+    for (const cp of ax.contrast_pairs ?? []) {
+      if ((cp.ab === word && cp.ba === revWord) || (cp.ba === word && cp.ab === revWord)) {
+        return {
+          reverse_word: revWord,
+          axis_id: ax.id,
+          axis_zh: ax.zh,
+          note: cp.note ?? ax.structural_rule,
+          lean_theorems: ax.lean_theorems ?? ['Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap'],
+        };
+      }
+    }
+  }
+
+  const revEx = exemplars.find((x) => x.word === revWord) ?? null;
+  if (revEx) {
+    return {
+      reverse_word: revWord,
+      axis_id: revEx.asymmetry_axis ?? null,
+      axis_zh: axes.find((a) => a.id === revEx.asymmetry_axis)?.zh ?? null,
+      note: `语序反转对照「${revWord}」(${revEx.mechanism})：${revEx.structural_reading ?? ''}`,
+      lean_theorems: ['Dao.Core.CompoundDynamics.headedCompositionSeparatesSwap'],
+    };
+  }
+  return null;
+}
+
+export function lookupReadOnlyCompoundLens(compoundSpec, wordInput, kangxiSpec = null, slotAtlasSpec = null) {
+  const word = String(wordInput ?? '').trim();
+  const glyphs = [...word];
+  const glyphA = glyphs[0] ?? '';
+  const glyphB = glyphs[1] ?? '';
+
+  const s0 = {
+    a: glyphA ? lookupReadOnlyRadicalLens(kangxiSpec, glyphA) : null,
+    b: glyphB ? lookupReadOnlyRadicalLens(kangxiSpec, glyphB) : null,
+  };
+  const s1 = {
+    a: lookupScale1SlotFiber(slotAtlasSpec, glyphA),
+    b: lookupScale1SlotFiber(slotAtlasSpec, glyphB),
+  };
+
+  if (!compoundSpec || typeof compoundSpec !== 'object') {
+    return {
+      readonly_iron_wall: READONLY_FOUR_SCALE_BANNER,
+      readonly_ui_lens_only: true,
+      never_enters_kernel_or_solver: true,
+      status: 'spec_not_loaded',
+      word,
+      glyphs,
+      scales: { s0, s1 },
+      non_compositional_alert: false,
+      boundary_badge: null,
+      order_reversal_alert: null,
+    };
+  }
+
+  const exemplars = Array.isArray(compoundSpec.canonical_exemplars) ? compoundSpec.canonical_exemplars : [];
+  const mechanisms = Array.isArray(compoundSpec.formation_mechanisms) ? compoundSpec.formation_mechanisms : [];
+  const axes = Array.isArray(compoundSpec.order_asymmetry_axes) ? compoundSpec.order_asymmetry_axes : [];
+  const ladder = Array.isArray(compoundSpec.multiscale_ladder) ? compoundSpec.multiscale_ladder : [];
+
+  const ex = exemplars.find((x) => x.word === word) ?? null;
+  const orderReversal = findOrderReversalInfo(compoundSpec, word, glyphs);
+
+  if (ex) {
+    const mech = mechanisms.find((m) => m.id === ex.mechanism) ?? null;
+    const axis = axes.find((a) => a.id === ex.asymmetry_axis) ?? null;
+    const nonComp = ex.is_compositional === false;
+    const boundaryBadge = nonComp
+      ? `[表层不可拆 / 语义漂白边界 (${ex.residual_kind ?? 'opaque'}) · H6 DEFEATED · blackBoxSealBlindsInternalDrift]`
+      : null;
+
+    return {
+      readonly_iron_wall: READONLY_FOUR_SCALE_BANNER,
+      readonly_ui_lens_only: true,
+      never_enters_kernel_or_solver: true,
+      status: 'mapped_exemplar',
+      word: ex.word,
+      glyphs: [ex.glyph_a, ex.glyph_b],
+      is_compositional: ex.is_compositional,
+      non_compositional_alert: nonComp,
+      boundary_badge: boundaryBadge,
+      residual_kind: ex.residual_kind ?? null,
+      domain_register: ex.domain_register ?? null,
+      mechanism_id: ex.mechanism,
+      mechanism_zh: mech?.zh ?? ex.mechanism,
+      mechanism_category: mech?.category ?? null,
+      formula_essence: mech?.formula_essence ?? null,
+      asymmetry_axis: ex.asymmetry_axis ?? null,
+      asymmetry_axis_zh: axis?.zh ?? null,
+      structural_reading: ex.structural_reading ?? '',
+      lean_anchors: Array.from(new Set([...(ex.lean_anchors ?? []), ...(mech?.lean_anchors ?? [])])),
+      order_reversal_alert: orderReversal,
+      multiscale_ladder: ladder,
+      scales: { s0, s1 },
+    };
+  }
+
+  if (orderReversal) {
+    return {
+      readonly_iron_wall: READONLY_FOUR_SCALE_BANNER,
+      readonly_ui_lens_only: true,
+      never_enters_kernel_or_solver: true,
+      status: 'mapped_contrast_pair',
+      word,
+      glyphs,
+      is_compositional: true,
+      non_compositional_alert: false,
+      boundary_badge: null,
+      mechanism_id: orderReversal.axis_id ?? 'order_contrast',
+      mechanism_zh: orderReversal.axis_zh ?? '同素异序对照对',
+      asymmetry_axis: orderReversal.axis_id ?? null,
+      asymmetry_axis_zh: orderReversal.axis_zh ?? null,
+      structural_reading: orderReversal.note,
+      lean_anchors: orderReversal.lean_theorems,
+      order_reversal_alert: orderReversal,
+      multiscale_ladder: ladder,
+      scales: { s0, s1 },
+    };
+  }
+
+  return {
+    readonly_iron_wall: READONLY_FOUR_SCALE_BANNER,
+    readonly_ui_lens_only: true,
+    never_enters_kernel_or_solver: true,
+    status: 'unmapped_yet',
+    word,
+    glyphs,
+    badge: '[词例待考 · unmapped_yet]',
+    non_compositional_alert: false,
+    boundary_badge: null,
+    order_reversal_alert: orderReversal,
+    multiscale_ladder: ladder,
+    scales: { s0, s1 },
+  };
+}
+
+export function scanSourceCompoundLens(sourceText, compoundSpec, declaredSymbols = []) {
+  const src = String(sourceText ?? '');
+  const exemplars = Array.isArray(compoundSpec?.canonical_exemplars) ? compoundSpec.canonical_exemplars : [];
+  const matchedExemplars = [];
+  const seenWords = new Set();
+
+  for (const ex of exemplars) {
+    if (ex?.word && src.includes(ex.word) && !seenWords.has(ex.word)) {
+      seenWords.add(ex.word);
+      matchedExemplars.push(ex.word);
+    }
+  }
+
+  const declSet = new Set();
+  for (const sym of declaredSymbols ?? []) {
+    const s = String(sym ?? '').trim();
+    if ([...s].length === 2) declSet.add(s);
+  }
+  for (const m of src.matchAll(/立(?:定域|定|律|型|运|开维)曰([\u4e00-\u9fff]{2})(?=[，。：])/g)) {
+    declSet.add(m[1]);
+  }
+
+  const reversalLints = [];
+  const seenPairs = new Set();
+  for (const w of declSet) {
+    const chars = [...w];
+    if (chars.length !== 2 || chars[0] === chars[1]) continue;
+    const rev = `${chars[1]}${chars[0]}`;
+    if (declSet.has(rev)) {
+      const key = w < rev ? `${w}|${rev}` : `${rev}|${w}`;
+      if (!seenPairs.has(key)) {
+        seenPairs.add(key);
+        reversalLints.push({
+          ab: w < rev ? w : rev,
+          ba: w < rev ? rev : w,
+          warning: `同篇出现互逆双字声明「${w}」与「${rev}」· 依 headedCompositionSeparatesSwap 与 CCD1 (80.00% 非对称分化) 提示核验主从顺序`,
+        });
+      }
+    }
+  }
+
+  return {
+    matched_exemplars: matchedExemplars,
+    declared_disyllabics: Array.from(declSet),
+    source_reversal_lints: reversalLints,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 6. Pure DOM / SVG Builders (Strictly createElement + textContent, 0 inline style attributes)
 // ---------------------------------------------------------------------------
@@ -3140,7 +3361,14 @@ function renderPrecondTreeDom(doc, container, node, depth = 0) {
 // 7. Four-Pane Synchronized Workbench Controller
 // ---------------------------------------------------------------------------
 
-export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec = null, elements = {} }) {
+export function createWen4WorkbenchController({
+  doc,
+  callOp = null,
+  kangxiSpec = null,
+  slotAtlasSpec = null,
+  compoundSpec = null,
+  elements = {},
+}) {
   const state = {
     presetId: 'c01',
     aspect: 'all',
@@ -3150,12 +3378,16 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
     selectedMicroIdx: 0,
     radicalLensEnabled: true,
     focusedRadicalGlyph: null,
+    compoundLensEnabled: true,
+    focusedCompoundWord: null,
     tamperTestActive: false,
     walkState: null,
     turingTick: 0,
     turingArgs: { argA: 48, argB: 18, maxFuel: 32 },
     runtimeRefines: [],
     kangxiSpec,
+    slotAtlasSpec,
+    compoundSpec,
     sessionResult: null,
   };
 
@@ -3167,6 +3399,19 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
     // §5.2 Read-Only Iron Wall: updates ONLY the read-only lens dictionary, never triggers or touches evaluation!
     state.kangxiSpec = nextSpec;
     renderRadicalLensOnly();
+    renderCompoundLensOnly();
+  }
+
+  function setSlotAtlasSpec(nextSpec) {
+    // §5.2 Read-Only Iron Wall: updates ONLY the read-only slot atlas lens, never triggers or touches evaluation!
+    state.slotAtlasSpec = nextSpec;
+    renderCompoundLensOnly();
+  }
+
+  function setCompoundSpec(nextSpec) {
+    // §5.2 Read-Only Iron Wall: updates ONLY the read-only 4-scale compound lens, never triggers or touches evaluation!
+    state.compoundSpec = nextSpec;
+    renderCompoundLensOnly();
   }
 
   function matchesAspect(tr) {
@@ -3929,6 +4174,121 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
     );
   }
 
+  function renderCompoundLensOnly() {
+    const quickBox = getEl('w4-compound-quick-picks');
+    const ladderBox = getEl('w4-compound-ladder-box');
+    const detailBox = getEl('w4-compound-detail-box');
+    if (!ladderBox || !detailBox) return;
+
+    const srcText = getEl('w4-source')?.value ?? WEN4_PRESETS[state.presetId]?.source ?? '';
+    const scan = scanSourceCompoundLens(srcText, state.compoundSpec);
+
+    if (quickBox) {
+      quickBox.replaceChildren();
+      const picks = Array.from(new Set([...scan.matched_exemplars, ...scan.declared_disyllabics, ...COMPOUND_QUICK_PICKS]));
+      for (const word of picks.slice(0, 16)) {
+        const b = el(doc, 'button', { type: 'button', 'data-compound-word': word }, word);
+        b.addEventListener('click', () => {
+          state.focusedCompoundWord = word;
+          renderCompoundLensOnly();
+        });
+        quickBox.append(b);
+      }
+    }
+
+    ladderBox.replaceChildren();
+    detailBox.replaceChildren();
+
+    if (!state.compoundLensEnabled) {
+      detailBox.append(
+        el(
+          doc,
+          'div',
+          { class: 'w4-kv-row' },
+          `四尺度复合词透视镜已关闭（${READONLY_FOUR_SCALE_BANNER}；关闭与开启对逻辑求值产生 0 比特影响）。`,
+        ),
+      );
+      return;
+    }
+
+    ladderBox.append(el(doc, 'div', { class: 'w4-badge is-warn' }, READONLY_FOUR_SCALE_BANNER));
+
+    if (scan.source_reversal_lints.length > 0) {
+      for (const rl of scan.source_reversal_lints) {
+        ladderBox.append(el(doc, 'div', { class: 'w4-tree-node is-que' }, `【只读互逆提示】${rl.warning}`));
+      }
+    }
+
+    const ladderList = Array.isArray(state.compoundSpec?.multiscale_ladder) ? state.compoundSpec.multiscale_ladder : [];
+    if (ladderList.length > 0) {
+      const summary = ladderList
+        .map((s) => `S${s.scale_index} ${s.zh_name}: ${s.core_mechanism}`)
+        .join('\n');
+      ladderBox.append(el(doc, 'div', { class: 'w4-kv-row' }, summary));
+    }
+
+    const activeWord = state.focusedCompoundWord ?? scan.matched_exemplars[0] ?? scan.declared_disyllabics[0] ?? '探蕴';
+    const info = lookupReadOnlyCompoundLens(state.compoundSpec, activeWord, state.kangxiSpec, state.slotAtlasSpec);
+
+    if (info.status === 'spec_not_loaded') {
+      detailBox.append(el(doc, 'div', { class: 'w4-kv-row' }, '未挂载 compound_dynamics_v1.json（只读四尺度规范待加载，不影响任何逻辑求值）。'));
+      return;
+    }
+
+    if (info.non_compositional_alert && info.boundary_badge) {
+      detailBox.append(el(doc, 'div', { class: 'w4-badge is-bad' }, info.boundary_badge));
+    }
+    if (info.order_reversal_alert) {
+      detailBox.append(
+        el(
+          doc,
+          'div',
+          { class: 'w4-tree-node is-que' },
+          `【同素异序对照 · ${info.word} ↔ ${info.order_reversal_alert.reverse_word}】${info.order_reversal_alert.note}`,
+        ),
+      );
+    }
+
+    const s0Summary = [info.scales.s0.a, info.scales.s0.b]
+      .filter(Boolean)
+      .map((r) => `「${r.glyph}」=${r.status === 'mapped_91' ? `${r.formation_kind}·${r.etymological_radical}` : 'unmapped_yet'}`)
+      .join(' | ');
+    const s1Summary = [info.scales.s1.a, info.scales.s1.b]
+      .filter((r) => r && r.glyph)
+      .map((r) => `「${r.glyph}」=${r.status === 'mapped_28' ? r.senses.map((s) => `${s.slot}->${s.operator}`).join('/') : 'unmapped_yet'}`)
+      .join(' | ');
+
+    if (info.status === 'unmapped_yet') {
+      detailBox.append(
+        el(
+          doc,
+          'div',
+          { class: 'w4-kv-row' },
+          `词条「${info.word}」: ${info.badge}\n` +
+            `S0 部首透视: ${s0Summary || '—'}\n` +
+            `S1 槽位纤维: ${s1Summary || '—'}\n` +
+            `遵 AGENTS.md 规则 2：未入 38 经典词例者诚实标为 unmapped_yet，绝不强行拆解亦绝不入逻辑核。`,
+        ),
+      );
+      return;
+    }
+
+    detailBox.append(
+      el(
+        doc,
+        'div',
+        { class: 'w4-kv-row' },
+        `词条: 「${info.word}」 (${info.glyphs.join(' + ')}) · 机制: ${info.mechanism_zh} (${info.mechanism_id})\n` +
+          (info.asymmetry_axis_zh ? `S2 非对称轴: ${info.asymmetry_axis_zh}\n` : '') +
+          `结构解读: ${info.structural_reading}\n` +
+          `S0 部首透视: ${s0Summary || '—'}\n` +
+          `S1 槽位纤维: ${s1Summary || '—'}\n` +
+          `Lean 4 零公理锚点: ${(info.lean_anchors ?? []).join(', ') || '—'}\n` +
+          `当前源码命中词例: ${scan.matched_exemplars.join('、') || '无'}`,
+      ),
+    );
+  }
+
   function syncAllPanes() {
     const res = state.sessionResult;
     if (!res) return;
@@ -3938,6 +4298,7 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
     renderTopRightVerification(res);
     renderBottomRightChronicleAndTuring(res);
     renderRadicalLensOnly();
+    renderCompoundLensOnly();
   }
 
   function selectGlyphIndex(nextIdx) {
@@ -4150,6 +4511,10 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
       state.radicalLensEnabled = Boolean(ev.target.checked);
       renderRadicalLensOnly();
     });
+    getEl('w4-compound-toggle')?.addEventListener('change', (ev) => {
+      state.compoundLensEnabled = Boolean(ev.target.checked);
+      renderCompoundLensOnly();
+    });
   }
 
   return {
@@ -4160,11 +4525,18 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
     selectGlyphIndex,
     setZoomMode,
     setKangxiSpec,
+    setSlotAtlasSpec,
+    setCompoundSpec,
     growRuntimeRefinesLeaf,
     inspectRadicalGlyph(g) {
       state.focusedRadicalGlyph = g;
       renderRadicalLensOnly();
       return lookupReadOnlyRadicalLens(state.kangxiSpec, g);
+    },
+    inspectCompoundWord(word) {
+      state.focusedCompoundWord = word;
+      renderCompoundLensOnly();
+      return lookupReadOnlyCompoundLens(state.compoundSpec, word, state.kangxiSpec, state.slotAtlasSpec);
     },
   };
 }
@@ -4201,8 +4573,24 @@ async function bootBrowser() {
     '../spec/kangxi_214_operators.json',
     './spec/kangxi_214_operators.json',
   ]);
+  const slotAtlasSpec = await tryFetchJson([
+    '/spec/slot_fiber_atlas.json',
+    '../spec/slot_fiber_atlas.json',
+    './spec/slot_fiber_atlas.json',
+  ]);
+  const compoundSpec = await tryFetchJson([
+    '/spec/compound_dynamics_v1.json',
+    '../spec/compound_dynamics_v1.json',
+    './spec/compound_dynamics_v1.json',
+  ]);
 
-  const ctrl = createWen4WorkbenchController({ doc: document, callOp, kangxiSpec });
+  const ctrl = createWen4WorkbenchController({
+    doc: document,
+    callOp,
+    kangxiSpec,
+    slotAtlasSpec,
+    compoundSpec,
+  });
   ctrl.bindEvents();
   ctrl.loadPreset('c01');
 }
