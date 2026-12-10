@@ -17,14 +17,15 @@
       "node_count": 17,
       "earning_node_count": 16,
       "terminal_node_count": 1,
-      "def_cost": 35296,
-      "downstream_uses": 6676,
-      "downstream_inline_cost": 491122,
-      "downstream_coalesced_cost": 41972,
-      "net_savings": 450130,
-      "workspace_kernel_nodes": 47592,
-      "workspace_expanded_nodes": 746249,
-      "workspace_expansion_ratio": "15.68"
+      "def_cost": 43515,
+      "downstream_uses": 8719,
+      "downstream_inline_cost": 659092,
+      "downstream_coalesced_cost": 52234,
+      "net_savings": 607838,
+      "workspace_kernel_nodes": 58301,
+      "workspace_expanded_nodes": 1372498,
+      "workspace_expansion_ratio": "23.54",
+      "opaque_barriers": 1
     }
   },
   "preformal_origin": {
@@ -152,7 +153,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-LOGIC)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean Init 0-ax；wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "def_cost": 657, "downstream_uses": 3303, "downstream_inline_cost": 84359, "downstream_coalesced_cost": 3960, "net_savings": 80399, "leverage_ratio": "21.30", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 657, "downstream_uses": 4665, "downstream_inline_cost": 105965, "downstream_coalesced_cost": 5322, "net_savings": 100643, "leverage_ratio": "19.91", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-NAT",
@@ -174,7 +175,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-NAT)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "def_cost": 1563, "downstream_uses": 1987, "downstream_inline_cost": 142239, "downstream_coalesced_cost": 3550, "net_savings": 138689, "leverage_ratio": "40.06", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 1563, "downstream_uses": 2408, "downstream_inline_cost": 149892, "downstream_coalesced_cost": 3971, "net_savings": 145921, "leverage_ratio": "37.74", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-SCALE",
@@ -195,7 +196,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-SCALE)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核自证 Nat -> OrderedScale",
-      "mdl_stats": { "def_cost": 1480, "downstream_uses": 134, "downstream_inline_cost": 84548, "downstream_coalesced_cost": 1614, "net_savings": 82934, "leverage_ratio": "52.38", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 1480, "downstream_uses": 294, "downstream_inline_cost": 180845, "downstream_coalesced_cost": 1774, "net_savings": 179071, "leverage_ratio": "101.94", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-INT-RAT",
@@ -217,7 +218,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C1-INT-RAT)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only (DifferentialRing)；daoli-wen-core 03 只覆盖两片：Nat 系数 DualNumber（dual_mul_leibniz 定义等式成立、dual_const_mul_der、dual_var_mul_const_der）与二进 Zeno（zeno_dyadic_never_zero）；Int/Rat 商对与区间尚未在 wen-core 构造",
-      "mdl_stats": { "def_cost": 957, "downstream_uses": 133, "downstream_inline_cost": 17044, "downstream_coalesced_cost": 1090, "net_savings": 15954, "leverage_ratio": "15.63", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 1155, "downstream_uses": 183, "downstream_inline_cost": 21466, "downstream_coalesced_cost": 1338, "net_savings": 20128, "leverage_ratio": "16.04", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-UNFOLD",
@@ -365,7 +366,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-COVER)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 total_refutes_crossed_relations 与 ambient_sidechannel_tear",
-      "mdl_stats": { "def_cost": 1668, "downstream_uses": 15, "downstream_inline_cost": 3527, "downstream_coalesced_cost": 1683, "net_savings": 1844, "leverage_ratio": "2.09", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 2352, "downstream_uses": 26, "downstream_inline_cost": 5534, "downstream_coalesced_cost": 2378, "net_savings": 3156, "leverage_ratio": "2.32", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-POSET",
@@ -455,7 +456,7 @@
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-ZI)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 zi_coherence_iff_yun_no_split 与 inner_split_penetrates_macro",
-      "mdl_stats": { "def_cost": 2314, "downstream_uses": 93, "downstream_inline_cost": 49980, "downstream_coalesced_cost": 2407, "net_savings": 47573, "leverage_ratio": "20.76", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 8546, "downstream_uses": 114, "downstream_inline_cost": 75111, "downstream_coalesced_cost": 8660, "net_savings": 66451, "leverage_ratio": "8.67", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C3-LIN",
@@ -477,7 +478,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-LIN)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only (ScaleUnit + Wen4TraceSoundness)；daoli-wen-core 03 真证 lin_rollback_restores_snapshot 与 nested_sandbox_preserves_stack（列表栈模型）；P2 x P3 容量与栈溢出吸收尚未搬入",
-      "mdl_stats": { "def_cost": 774, "downstream_uses": 9, "downstream_inline_cost": 2189, "downstream_coalesced_cost": 783, "net_savings": 1406, "leverage_ratio": "2.79", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 1879, "downstream_uses": 27, "downstream_inline_cost": 13043, "downstream_coalesced_cost": 1906, "net_savings": 11137, "leverage_ratio": "6.84", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C3-MING-YU",
@@ -776,16 +777,17 @@
       "zero_blackbox_ctor": "维护表示无关 Core Compression DAG IR 与多套表皮之间的严格双向无损双射投影",
       "coalescence_interface": [
         "refinesLabelSwapEquiv（字形双射置换不改核心构造与证明真值）",
-        "zh_handle 与 en_handle 与 node_id 1-to-1 双射无碰撞"
+        "zh_handle 与 en_handle 与 node_id 1-to-1 双射无碰撞",
+        "纯单语表皮（project_module_pure）：纯 en 零 CJK、纯 zh 零 `|` 零英文全局名，另一侧只经外置 wen/wen-core/skin_map.json（SkinMap）恢复，DCERT/DGOAL/SHA-256 逐字节同一"
       ],
       "lean_anchors": [
         "Dao.Core.SituationOperator.refinesLabelSwapEquiv",
         "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv",
         "Dao.Core.CausalCompression.alphaRepresentationInvariance"
       ],
-      "wen_core_module": "daoli_wen_core::skin::SkinRegistry",
+      "wen_core_module": "daoli_wen_core::skin::SkinMap",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 证置换等价；Track A 实现双射投影器",
+      "epistemic_detail": "Lean 证置换等价；daoli-wen-core 实现双射投影器与外置 SkinMap，gate3 对 00..03 验内联与纯单语往返的证书逐字节同一",
       "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {

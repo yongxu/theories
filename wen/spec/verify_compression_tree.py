@@ -381,6 +381,12 @@ def verify_mdl_totals(data: dict) -> int:
             totals.get(total_key) == sum(m[node_key] for m in measured),
             f"mdl_accounting.totals.{total_key} != sum of per-node {node_key}",
         )
+    # 立封 / opaque abstraction barriers owned by contracts (gate4 asserts the exact count).
+    barriers = totals.get("opaque_barriers")
+    require(
+        _is_nat(barriers) and barriers >= 1,
+        "mdl_accounting.totals.opaque_barriers must be a natural >= 1 (a 立封 barrier in wen-core)",
+    )
     return len(measured)
 
 

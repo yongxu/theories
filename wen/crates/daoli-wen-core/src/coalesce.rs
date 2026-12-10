@@ -37,6 +37,14 @@
 //! `Dao.Core.CausalCompression.zeroLeverageAliasNotOptimal` can never earn, however often used.
 //! [`verify_coalescence_strict`] additionally rejects every non-terminal contract that does not
 //! earn leverage.
+//!
+//! ## Opaque barriers (`立封` / `opaque`)
+//!
+//! An owned `Def` declared with `transparent: false` is an abstraction barrier: `daoli-kernel-v2`
+//! never delta-unfolds it, so every downstream proof can reach its body only through the
+//! contract's laws. Each contract reports how many it owns (`opaque_barrier_count`); the
+//! leverage accounting itself is unchanged (an opaque `Def` is costed by its body like any `Def`,
+//! and [`CoalescenceReport::total_expanded_nodes`] never unfolds it).
 
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
@@ -79,6 +87,8 @@ pub struct VerifiedCoalesceNode {
     pub is_terminal: bool,
     /// `downstream_inline_cost * 100 / downstream_coalesced_cost`.
     pub leverage_ratio_x100: u64,
+    /// Owned `Def`s sealed with `transparent: false` (`立封` / `opaque` abstraction barriers).
+    pub opaque_barrier_count: u64,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -98,6 +108,8 @@ pub struct CoalescenceReport {
     pub total_net_savings: u64,
     pub earning_node_count: u64,
     pub terminal_node_count: u64,
+    /// Sum of per-contract `opaque_barrier_count`.
+    pub total_opaque_barriers: u64,
 }
 
 /// Count exact AST nodes in a single `daoli_kernel_v2::Term` (iterative, stack-safe).
@@ -332,6 +344,7 @@ pub fn verify_coalescence(ws: &ElaboratedWorkspace) -> Result<CoalescenceReport,
     let mut total_net_savings = 0u64;
     let mut earning_node_count = 0u64;
     let mut terminal_node_count = 0u64;
+    let mut total_opaque_barriers = 0u64;
 
     for c in &ws.coalesces {
         let err = |msg: String| WenCoreError::Coalesce {
@@ -355,12 +368,19 @@ pub fn verify_coalescence(ws: &ElaboratedWorkspace) -> Result<CoalescenceReport,
 
         let mut owned_ids = Vec::with_capacity(c.owns.len());
         let mut unique_members = BTreeSet::new();
+        let mut opaque_barrier_count = 0u64;
         for sym in &c.owns {
             let cid = ws
                 .resolve_id(sym)
                 .ok_or_else(|| err(format!("owned symbol `{}` is not present in verified Env", sym)))?;
-            if ws.env.get(cid).is_none() {
-                return Err(err(format!("owned ConstId {} missing from Env", cid)));
+            let owned = ws
+                .env
+                .get(cid)
+                .ok_or_else(|| err(format!("owned ConstId {} missing from Env", cid)))?;
+            if matches!(owned.kind, DeclKindV2::Def { transparent: false, .. })
+                && unique_members.insert(cid)
+            {
+                opaque_barrier_count += 1;
             }
             owned_ids.push(cid);
             unique_members.insert(cid);
@@ -425,6 +445,7 @@ pub fn verify_coalescence(ws: &ElaboratedWorkspace) -> Result<CoalescenceReport,
         if is_terminal {
             terminal_node_count += 1;
         }
+        total_opaque_barriers = total_opaque_barriers.saturating_add(opaque_barrier_count);
 
         nodes.push(VerifiedCoalesceNode {
             node_id: c.node_id.clone(),
@@ -443,6 +464,7 @@ pub fn verify_coalescence(ws: &ElaboratedWorkspace) -> Result<CoalescenceReport,
             earns_leverage,
             is_terminal,
             leverage_ratio_x100,
+            opaque_barrier_count,
         });
     }
 
@@ -458,6 +480,7 @@ pub fn verify_coalescence(ws: &ElaboratedWorkspace) -> Result<CoalescenceReport,
         total_net_savings,
         earning_node_count,
         terminal_node_count,
+        total_opaque_barriers,
     })
 }
 
