@@ -1,0 +1,27 @@
+{
+  "schema": "track1-v2-shared-latent-freeze-v1",
+  "file_sha256": {
+    "PROTOCOL.md": "61a792758f2798d8537dead6fb3848184de390a1bf50baa991cf149db8e4f0a3",
+    "datasets.py": "fdebbd9f738c52f1cf993d4985e1f85ad63c51449ae8f947cae85b5df94055ce",
+    "method.py": "b9cf4ffacf5718725a964da7d7868458b03cb32dfe28687b2eb888b3baa8fb7a",
+    "modal_track1_v2.py": "b040c9b176e6e7ea3fb602f809f78e231634efe6508b067b623664e35e83465d"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  },
+  "metadata": {
+    "primary_model": "NousResearch/Meta-Llama-3.1-8B-Instruct",
+    "primary_seeds": [
+      42,
+      43,
+      44
+    ],
+    "secondary_model": "Qwen/Qwen2.5-7B-Instruct",
+    "secondary_seeds": [
+      42,
+      43
+    ],
+    "hard_budget_cap_usd": 6.5
+  }
+}
