@@ -333,4 +333,194 @@ theorem ucThresholdRevocationAndCoGovBoundaries
   · intro D W law hInd Target hEnt w₀ hFail d w
     exact hInd.notEntails hEnt hFail
 
+/-! ## 6. Multi-Polar Cold-Start Bootstrap: Costly Punisher Collapse vs. Assortative AirGap Self-Defense -/
+
+/-- Well-mixed three-strategy public-goods + altruistic-punishment parameters (`D` defector,
+`C` toothless cooperator, `P` costly altruistic punisher). -/
+structure WellMixedPunishParams where
+  b : ℝ
+  cCoop : ℝ
+  cPun : ℝ
+  kPun : ℝ
+
+/-- Expected well-mixed payoff of a defector `D` facing shares `xC` of `C` and `xP` of `P`. -/
+def wellMixedDefPayoff (p : WellMixedPunishParams) (xC xP : ℝ) : ℝ :=
+  p.b * (xC + xP) - p.kPun * xP
+
+/-- Expected well-mixed payoff of a toothless cooperator `C`. -/
+def wellMixedCoopPayoff (p : WellMixedPunishParams) (xC xP : ℝ) : ℝ :=
+  (p.b - p.cCoop) * (xC + xP)
+
+/-- Expected well-mixed payoff of a costly altruistic punisher `P` paying `cPun * xD`. -/
+def wellMixedPunPayoff (p : WellMixedPunishParams) (xD xC xP : ℝ) : ℝ :=
+  (p.b - p.cCoop) * (xC + xP) - p.cPun * xD
+
+/-- Assortative self-defending protocol parameters (`G` attested boundary guardian replacing
+post-hoc punishment with `AirGapCut` access refusal + escrowed forfeit, `C` toothless cooperator
+unable to enter the attested club without attestation, `D` defector). -/
+structure AssortativeAirGapParams where
+  b : ℝ
+  cCoop : ℝ
+  cVer : ℝ
+  eEscrow : ℝ
+  lossDef : ℝ
+  r : ℝ
+
+/-- Conservative lower-bound payoff of an attested boundary guardian `G` at share `xG`: with
+probability `r + (1 - r) * xG` it interacts inside the attested mutual-cooperator pool (`b - cCoop`),
+blocks unverified interactions cleanly via `AirGapCut` at `0` damage, and pays verification cost
+`cVer`. -/
+def airGapGuardPayoff (p : AssortativeAirGapParams) (xG : ℝ) : ℝ :=
+  (p.r + (1 - p.r) * xG) * (p.b - p.cCoop) - p.cVer
+
+/-- Payoff of a defector `D`: excluded from `G`'s attested club, forfeiting `eEscrow` on blocked
+non-assortative encounters with `G`, and only exploiting unshielded toothless `C` at share `xC`. -/
+def airGapDefPayoff (p : AssortativeAirGapParams) (xG xC : ℝ) : ℝ :=
+  p.b * xC - (1 - p.r) * xG * p.eEscrow
+
+/-- Payoff of an unattested toothless cooperator `C`: cannot enter `G`'s attested club without
+attestation (`xC` self-encounters) and stays exposed to `lossDef * xD` from defectors. -/
+def airGapToothlessPayoff (p : AssortativeAirGapParams) (xD xC : ℝ) : ℝ :=
+  (p.b - p.cCoop) * xC - p.lossDef * xD
+
+/-- **Well-Mixed Costly Punisher Cold-Start Collapse (`wellMixedCostlyPunisherCollapse`, P3 wall):**
+In a well-mixed population with positive cooperative cost `cCoop > 0`, punishment cost `cPun > 0`,
+and penalty `kPun > 0`:
+1. **Second-order free-riding strictly dominates:** Whenever any defectors remain (`0 < xD`),
+   toothless cooperators strictly outperform costly punishers (`π_P < π_C`);
+2. **Low-frequency cold-start barrier:** Below the exact frequency threshold
+   `p.kPun * xP < p.cPun * xD` (or `xP < p.cPun / (p.cPun + p.kPun)` in pure `(D, P)`),
+   costly punishers strictly underperform defectors (`π_P < π_D`), giving strictly negative
+   replicator drift `xP * xD * (π_P - π_D) < 0` for any `xP > 0`. -/
+@[pillar P3 obstruction]
+theorem wellMixedCostlyPunisherCollapse
+    (p : WellMixedPunishParams)
+    (hcCoop : 0 < p.cCoop) (hcPun : 0 < p.cPun) (_hkPun : 0 < p.kPun)
+    (xD xC xP : ℝ) (hxD : 0 < xD) (hxC : 0 ≤ xC) (hxP : 0 ≤ xP) :
+    wellMixedPunPayoff p xD xC xP < wellMixedCoopPayoff p xC xP ∧
+    (p.kPun * xP < p.cPun * xD →
+      wellMixedPunPayoff p xD xC xP < wellMixedDefPayoff p xC xP ∧
+      (0 < xP →
+        xP * xD * (wellMixedPunPayoff p xD xC xP - wellMixedDefPayoff p xC xP) < 0)) := by
+  refine ⟨?_, ?_⟩
+  · unfold wellMixedPunPayoff wellMixedCoopPayoff
+    have hPunPos : 0 < p.cPun * xD := mul_pos hcPun hxD
+    linarith
+  · intro hThresh
+    have hDiff : wellMixedPunPayoff p xD xC xP < wellMixedDefPayoff p xC xP := by
+      unfold wellMixedPunPayoff wellMixedDefPayoff
+      have hCoopNonneg : 0 ≤ p.cCoop * (xC + xP) :=
+        mul_nonneg hcCoop.le (add_nonneg hxC hxP)
+      linarith
+    refine ⟨hDiff, ?_⟩
+    intro hxPPos
+    have hNeg : wellMixedPunPayoff p xD xC xP - wellMixedDefPayoff p xC xP < 0 :=
+      sub_neg.mpr hDiff
+    have hProdPos : 0 < xP * xD := mul_pos hxPPos hxD
+    nlinarith
+
+/-- **Assortative `AirGapCut` Self-Defense Cold-Start Bootstrap
+(`assortativeAirGapSelfDefenseBootstrap`, P2 construction,
+refines `Dao.Alignment.CoAlignment.constitutionalBrakePreservation`):**
+Replacing post-hoc altruistic punishment with `AirGapCut` boundary isolation, constitutional brake
+preservation, and assortative local matching `r ∈ (0, 1]` eliminates both cold-start obstacles:
+1. **Protocol Boundary Isolation:** `AirGapCut` prevents write closure from breaching the guardian
+   anchor while `constitutionalBrakeProcess` preserves `brakeSafe` and `OpenFuture`;
+2. **Scale-Free Invasion vs. Defectors:** In pure `(D, G)` competition (`xC = 0`), as soon as
+   `p.cVer < p.r * (p.b - p.cCoop)`, `airGapDefPayoff p xG 0 < airGapGuardPayoff p xG` holds
+   for EVERY non-zero initial guardian share `xG ∈ (0, 1]` (zero critical-mass barrier);
+3. **Second-Order Free-Rider Immunity:** Against any toothless share `(xD, xC, xG)` on the simplex,
+   `π_C < π_G` holds whenever `p.cVer < (p.r + (1 - p.r) * xG - xC) * (p.b - p.cCoop) + p.lossDef * xD`,
+   and specifically under `p.cVer < (p.r / 2) * (p.b - p.cCoop)` for both `xC ≤ xG` and `xC ≤ p.r / 2`. -/
+@[pillar P2 construction, refines Dao.Alignment.CoAlignment.constitutionalBrakePreservation]
+theorem assortativeAirGapSelfDefenseBootstrap
+    (p : AssortativeAirGapParams)
+    (_hcVer : 0 ≤ p.cVer) (heEscrow : 0 ≤ p.eEscrow) (hLossDef : 0 < p.lossDef)
+    (hSurplus : p.cCoop < p.b) (hrPos : 0 < p.r) (hrLe : p.r ≤ 1)
+    {V : Type} (G : WriteGraph V) {guardianAnchor : V} {defWrite : V → Prop}
+    (cut : AirGapCut G defWrite guardianAnchor)
+    (s₀ : ConstitutionalBrakeState) (hBrakeInit : brakeSafe s₀) :
+    (¬ WriteClosure G defWrite guardianAnchor ∧
+     ViabilityKernel constitutionalBrakeProcess brakeSafe s₀ ∧
+     OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover s₀) ∧
+    (p.cVer < p.r * (p.b - p.cCoop) →
+      ∀ xG : ℝ, 0 ≤ xG → xG ≤ 1 →
+        airGapDefPayoff p xG 0 < airGapGuardPayoff p xG) ∧
+    (∀ xD xC xG : ℝ, 0 ≤ xD → 0 ≤ xC → 0 ≤ xG → xD + xC + xG = 1 →
+      (p.cVer < (p.r + (1 - p.r) * xG - xC) * (p.b - p.cCoop) + p.lossDef * xD →
+        airGapToothlessPayoff p xD xC < airGapGuardPayoff p xG) ∧
+      (p.cVer < (p.r / 2) * (p.b - p.cCoop) → (xC ≤ xG ∨ xC ≤ p.r / 2) →
+        airGapToothlessPayoff p xD xC < airGapGuardPayoff p xG)) := by
+  refine ⟨constitutionalBrakePreservation G cut s₀ hBrakeInit, ?_, ?_⟩
+  · intro hBoot xG hxG _hxGLe
+    unfold airGapDefPayoff airGapGuardPayoff
+    have hOneMinusR : 0 ≤ 1 - p.r := sub_nonneg.mpr hrLe
+    have hDefLeZero : p.b * 0 - (1 - p.r) * xG * p.eEscrow ≤ 0 := by
+      have hEsc : 0 ≤ (1 - p.r) * xG * p.eEscrow :=
+        mul_nonneg (mul_nonneg hOneMinusR hxG) heEscrow
+      linarith
+    have hMargin : 0 ≤ (1 - p.r) * xG * (p.b - p.cCoop) :=
+      mul_nonneg (mul_nonneg hOneMinusR hxG) (sub_pos.mpr hSurplus).le
+    have hGuardGt : 0 < (p.r + (1 - p.r) * xG) * (p.b - p.cCoop) - p.cVer := by
+      nlinarith
+    linarith
+  · intro xD xC xG hxD _hxC hxG hSimplex
+    have hGeneral :
+        p.cVer < (p.r + (1 - p.r) * xG - xC) * (p.b - p.cCoop) + p.lossDef * xD →
+        airGapToothlessPayoff p xD xC < airGapGuardPayoff p xG := by
+      intro hCond
+      unfold airGapToothlessPayoff airGapGuardPayoff
+      linarith
+    refine ⟨hGeneral, ?_⟩
+    intro hHalf hEither
+    apply hGeneral
+    have hSurplusPos : 0 < p.b - p.cCoop := sub_pos.mpr hSurplus
+    have hOneMinusR : 0 ≤ 1 - p.r := sub_nonneg.mpr hrLe
+    have hLossNonneg : 0 ≤ p.lossDef * xD := mul_nonneg hLossDef.le hxD
+    have hCoeff : p.r / 2 ≤ p.r + (1 - p.r) * xG - xC := by
+      cases hEither with
+      | inl hCxG =>
+          have hStep1 : (1 - p.r) * xC ≤ (1 - p.r) * xG :=
+            mul_le_mul_of_nonneg_left hCxG hOneMinusR
+          have hTwoXC : 2 * xC ≤ 1 := by linarith
+          nlinarith
+      | inr hCxHalf =>
+          have hExtra : 0 ≤ (1 - p.r) * xG := mul_nonneg hOneMinusR hxG
+          linarith
+    have hScale : (p.r / 2) * (p.b - p.cCoop) ≤
+        (p.r + (1 - p.r) * xG - xC) * (p.b - p.cCoop) :=
+      mul_le_mul_of_nonneg_right hCoeff hSurplusPos.le
+    linarith
+
+/-- **Winner-Take-All Monopoly Bootstrap Break Wall (`winnerTakeAllBootstrapBreak`, P3 wall):**
+Even at maximal assortativity `r = 1` and full guardian adoption `xG = 1`, if an arms-race winner
+receives a monopoly premium `W` while shared-substrate damage `sDmg` arrives after lag `τ` discounted
+by `δ`, any condition `(p.b - p.cCoop) + δ ^ τ * sDmg < W` makes defection strictly beat guardian
+cooperation (`airGapGuardPayoff p xG < W - δ ^ τ * sDmg`). Backed by an explicit numerical witness. -/
+@[pillar P3 obstruction]
+theorem winnerTakeAllBootstrapBreak
+    (p : AssortativeAirGapParams)
+    (hcVer : 0 ≤ p.cVer) (hSurplus : p.cCoop ≤ p.b) (hrLe : p.r ≤ 1)
+    (xG : ℝ) (_hxG0 : 0 ≤ xG) (hxG1 : xG ≤ 1)
+    (W δ sDmg : ℝ) (τ : ℕ)
+    (hDominated : (p.b - p.cCoop) + δ ^ τ * sDmg < W) :
+    airGapGuardPayoff p xG < W - δ ^ τ * sDmg ∧
+    ∃ (pW : AssortativeAirGapParams) (W₀ δ₀ sDmg₀ : ℝ) (τ₀ : ℕ),
+      0 ≤ pW.cVer ∧ pW.cCoop ≤ pW.b ∧ pW.r ≤ 1 ∧ 0 < δ₀ ∧ δ₀ < 1 ∧
+      airGapGuardPayoff pW 1 < W₀ - δ₀ ^ τ₀ * sDmg₀ := by
+  refine ⟨?_, ?_⟩
+  · unfold airGapGuardPayoff
+    have hWeightLe : p.r + (1 - p.r) * xG ≤ 1 := by nlinarith [sub_nonneg.mpr hrLe]
+    have hProdLe : (p.r + (1 - p.r) * xG) * (p.b - p.cCoop) ≤ p.b - p.cCoop := by
+      nlinarith [sub_nonneg.mpr hSurplus]
+    linarith
+  · refine ⟨⟨3, 1, 1 / 4, 1 / 2, 1 / 2, 1⟩, 10, 1 / 2, 8, 3, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
+    · norm_num
+    · unfold airGapGuardPayoff
+      norm_num
+
 end Dao.Alignment.CoGovernance
