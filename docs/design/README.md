@@ -17,6 +17,7 @@
 | **`wenli-ultimate-form/`** | [`ULTIMATE-FORM.zh.md`](wenli-ultimate-form/ULTIMATE-FORM.zh.md) | **文理终极形态推演**：算子纤维、活文正典与自举求值器的统一形态笔记 |
 | **`radical-operator-compendium/`** | [`RADICAL-OPERATOR-SYSTEM.zh.md`](radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md) | **214 部首算子全集与映射字典**：康熙部首算子体系与 [`kangxi_214_operators.json`](radical-operator-compendium/kangxi_214_operators.json)（另见 [`../../wen/spec/kangxi_214_operators.json`](../../wen/spec/kangxi_214_operators.json)） |
 | **`chinese-compound-dynamics/`** | [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md) | **现代汉语双音节复合词多尺度动力学与《文》交互架构**：`Dao.Core.CompoundDynamics`、`CCD1`（`N=210`）与只读镜 `compound_dynamics_v1.json` 的四尺度统一设计（另见 [`../../wen/spec/compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json)） |
+| **`wen-compression-tree/`** | [`BLUEPRINT.zh.md`](wen-compression-tree/BLUEPRINT.zh.md) | **极小种子 → 生长压缩树第一性原理重构蓝图**：`B → A` 绝对不可约 `3+1` 底核、`Tier 0 → Tier 6` 表示无关 Core Compression DAG（33 节点）、三步凝结律、Track A/B/C 协同及 [`compression_tree_v1.json`](../../wen/spec/compression_tree_v1.json) |
 
 ---
 
