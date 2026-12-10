@@ -3951,6 +3951,119 @@ impl SeedEngine {
                     .into_bytes(),
                 }
             }
+            "intersubjective_mirror" => {
+                let shared_base_dims: Vec<String> = req
+                    .list("shared_base_dims")
+                    .iter()
+                    .filter_map(|x| x.string().map(ToString::to_string))
+                    .collect();
+                let mut agents = Vec::new();
+                for item in req.list("agents") {
+                    let agent_id = item.str("agent_id").unwrap_or("").to_string();
+                    let yu_name = item.str("yu_name").unwrap_or(&agent_id).to_string();
+                    let source_domain = item.str("source_domain").unwrap_or("私域").to_string();
+                    let target_domain = item.str("target_domain").unwrap_or("共域").to_string();
+                    let preserved_qi: Vec<String> = item
+                        .list("preserved_qi")
+                        .iter()
+                        .filter_map(|x| x.string().map(ToString::to_string))
+                        .collect();
+                    let discarded_lieyun: Vec<String> = item
+                        .list("discarded_lieyun")
+                        .iter()
+                        .filter_map(|x| x.string().map(ToString::to_string))
+                        .collect();
+                    let mut dim_map = Vec::new();
+                    for pair in item.list("dim_map") {
+                        if let Ok(arr) = pair.array() {
+                            if arr.len() >= 2 {
+                                if let (Some(a), Some(b)) = (arr[0].string(), arr[1].string()) {
+                                    dim_map.push((a.to_string(), b.to_string()));
+                                }
+                            }
+                        }
+                    }
+                    agents.push(crate::yu_functor::AgentMirrorBridge {
+                        agent_id,
+                        ledger: crate::yu_functor::YuDualLedger {
+                            yu_name,
+                            source_domain,
+                            target_domain,
+                            preserved_qi,
+                            discarded_lieyun,
+                            lax_slack: None,
+                            dim_map,
+                        },
+                    });
+                }
+
+                let cover_opt = req.get("gluing_cover").and_then(|cv| {
+                    if matches!(cv, V::Null) {
+                        return None;
+                    }
+                    let atlas_id = cv.str("atlas_id").unwrap_or("覆::互镜").to_string();
+                    let values: Vec<String> = cv
+                        .list("values")
+                        .iter()
+                        .filter_map(|x| x.string().map(ToString::to_string))
+                        .collect();
+                    let patches = cv
+                        .list("patches")
+                        .iter()
+                        .map(|p| {
+                            let name = p.str("name").unwrap_or("片").to_string();
+                            let local_valid = p
+                                .list("local_valid")
+                                .iter()
+                                .filter_map(|x| x.usize().ok())
+                                .collect();
+                            crate::coprod_cover::CoverPatch {
+                                name,
+                                local_valid,
+                                wall: WallTaint::pure_s1(),
+                            }
+                        })
+                        .collect();
+                    let overlaps = cv
+                        .list("overlaps")
+                        .iter()
+                        .map(|o| {
+                            let src = o.get("src").and_then(|x| x.usize().ok()).unwrap_or(0);
+                            let dst = o.get("dst").and_then(|x| x.usize().ok()).unwrap_or(0);
+                            let label = o.str("label").unwrap_or("重").to_string();
+                            let constraint = match o.str("constraint").unwrap_or("eq") {
+                                "neq" => crate::coprod_cover::OverlapConstraint::NotEqual,
+                                _ => crate::coprod_cover::OverlapConstraint::Equal,
+                            };
+                            crate::coprod_cover::CoverOverlap {
+                                src,
+                                dst,
+                                constraint,
+                                label,
+                            }
+                        })
+                        .collect();
+                    Some(crate::coprod_cover::CoverSiteInput {
+                        atlas_id,
+                        patches,
+                        values,
+                        overlaps,
+                    })
+                });
+
+                match crate::yu_functor::calibrate_intersubjective_mirror(
+                    &shared_base_dims,
+                    &agents,
+                    cover_opt.as_ref(),
+                ) {
+                    Ok(rep) => json::stringify(&rep.to_json()).into_bytes(),
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
             "compact" | "stats" => {
                 let _ = self.get_or_create_session(session_id);
                 let session_count = self.sessions.len();

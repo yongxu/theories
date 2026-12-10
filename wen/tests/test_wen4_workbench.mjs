@@ -13,6 +13,7 @@ import {
   createWen4WorkbenchController,
   evaluateDeterministicWen4,
   evaluateDriftEscalationLadder,
+  evaluateIntersubjectiveMirror,
   lookupReadOnlyCompoundLens,
   lookupReadOnlyRadicalLens,
   rat,
@@ -775,6 +776,80 @@ function runDriftEscalationLadderChecks(html, kangxiSpec) {
   console.log('PASS [Wave2] Drift-escalation ladder (USE_CACHED -> DECOMPRESS_LOCALIZED -> ESCALATE_ENDOGENOUS_GENESIS)');
 }
 
+function runIntersubjectiveMirrorChecks(html, kangxiSpec) {
+  // 1. Complementary agents restore shared base without coercive uniformity
+  const restored = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二'],
+    agents: [
+      { agent_id: '甲', yu_name: '甲观喻', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+      { agent_id: '乙', yu_name: '乙观喻', preserved_qi: ['底二'], discarded_lieyun: ['底一'] },
+    ],
+  });
+  assert.equal(restored.ok, true);
+  assert.equal(restored.regime, 'JOINT_MIRROR_RESTORED');
+  assert.equal(restored.all_solo_blind, true);
+  assert.equal(restored.strict_complementary_lift, true);
+  assert.deepEqual(restored.remaining_blind_dims, []);
+  assert.ok(!restored.synthesized_wen4.includes('(') && !restored.synthesized_wen4.includes(')'));
+  assert.ok(restored.lean_anchor.includes('intersubjectiveJointMirrorRestoresSharedBase'));
+
+  // 2. Coercive uniformity blinds shared base
+  const blind = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二'],
+    agents: [
+      { agent_id: '甲', yu_name: '同甲', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+      { agent_id: '乙', yu_name: '同乙', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+    ],
+  });
+  assert.equal(blind.regime, 'COERCIVE_UNIFORMITY_BLIND');
+  assert.deepEqual(blind.remaining_blind_dims, ['底二']);
+  assert.ok(blind.lean_anchor.includes('coerciveUniformityBlindsDistinctSlice'));
+
+  // 3. Isolated silos still miss uncovered 3rd dim
+  const silos = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二', '底三'],
+    agents: [
+      { agent_id: '甲', yu_name: '偏甲', preserved_qi: ['底一'], discarded_lieyun: ['底二', '底三'] },
+      { agent_id: '乙', yu_name: '偏乙', preserved_qi: ['底二'], discarded_lieyun: ['底一', '底三'] },
+    ],
+  });
+  assert.equal(silos.regime, 'ISOLATED_SILOS_BLIND');
+  assert.deepEqual(silos.remaining_blind_dims, ['底三']);
+
+  // 4. Cover holonomy twist obstructs gluing even when union covers dims
+  const obstr = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二'],
+    agents: [
+      { agent_id: '甲', yu_name: '甲观喻', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+      { agent_id: '乙', yu_name: '乙观喻', preserved_qi: ['底二'], discarded_lieyun: ['底一'] },
+    ],
+    gluing_cover: {
+      atlas_id: '覆::扭曲',
+      values: ['态零', '态一'],
+      patches: [
+        { name: '片甲', local_valid: [0] },
+        { name: '片乙', local_valid: [0] },
+      ],
+      overlaps: [{ src: 0, dst: 1, constraint: 'neq', label: '扭曲' }],
+    },
+  });
+  assert.equal(obstr.regime, 'COVER_HOLONOMY_OBSTRUCTED');
+  assert.equal(obstr.gluing_status, 'obstructed');
+
+  // 5. Workbench DOM renders #w4-yu-intersubjective-box on `yu` preset
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  ctrl.bindEvents();
+  ctrl.loadPreset('yu');
+  const interText = doc.collectText(doc.getElementById('w4-yu-intersubjective-box'));
+  assert.ok(
+    interText.includes('多主体互镜校准') && interText.includes('离散分子碰撞'),
+    'Yu preset must render IntersubjectiveField coverage summary',
+  );
+
+  console.log('PASS [Wave3] Intersubjective multi-agent mirror calibration (all 4 regimes & DOM integration)');
+}
+
 async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   // 1. Mock WASM Op 10 adapter verification
   const doc = createMockDocumentFromHtml(html);
@@ -900,6 +975,7 @@ async function main() {
   runRadicalLensAndTamperIsolationChecks(html, kangxiSpec);
   runFourScaleCompoundLensAndIsolationChecks(html, kangxiSpec, slotAtlasSpec, compoundSpec);
   runDriftEscalationLadderChecks(html, kangxiSpec);
+  runIntersubjectiveMirrorChecks(html, kangxiSpec);
   await runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec);
   console.log('ALL_WEN4_WORKBENCH_TESTS_PASSED');
 }

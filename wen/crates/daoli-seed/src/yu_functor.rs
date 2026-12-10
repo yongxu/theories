@@ -17,6 +17,7 @@ use crate::canon::{
     dao_anchor_for_glyph, EpistemicVerdict, InfoPolarity, StateRootSlot,
 };
 use crate::combinator::{CombinatorFocusEvent, FocusEntry, FocusOrigin};
+use crate::coprod_cover::{solve_cover_site, CoverGlueStatus, CoverSiteInput};
 use crate::precond::{FieldVal, ObjectVal};
 use crate::sealed_slab::{
     sealed_slab::ReadOnlyStateView, ClaimRecord, DeltaChangeAccount, DeltaInfoAccount,
@@ -1202,5 +1203,401 @@ pub fn propose_yu_action(
                 },
             }
         }
+    }
+}
+
+/// Paired agent and its declared `立喻曰` bridge for intersubjective calibration.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AgentMirrorBridge {
+    pub agent_id: String,
+    pub ledger: YuDualLedger,
+}
+
+/// Structural regime classified against `Dao.Core.IntersubjectiveField`.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum IntersubjectiveRegime {
+    JointMirrorRestored,
+    CoerciveUniformityBlind,
+    IsolatedSilosBlind,
+    CoverHolonomyObstructed,
+}
+
+impl IntersubjectiveRegime {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::JointMirrorRestored => "JOINT_MIRROR_RESTORED",
+            Self::CoerciveUniformityBlind => "COERCIVE_UNIFORMITY_BLIND",
+            Self::IsolatedSilosBlind => "ISOLATED_SILOS_BLIND",
+            Self::CoverHolonomyObstructed => "COVER_HOLONOMY_OBSTRUCTED",
+        }
+    }
+
+    pub fn zh_label(&self) -> &'static str {
+        match self {
+            Self::JointMirrorRestored => "异质互镜照亮底座",
+            Self::CoerciveUniformityBlind => "强迫齐同致盲",
+            Self::IsolatedSilosBlind => "私域孤立漏失底座",
+            Self::CoverHolonomyObstructed => "覆图环戾阻断互镜",
+        }
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AgentCoverageSummary {
+    pub agent_id: String,
+    pub yu_name: String,
+    pub covered_dims: Vec<String>,
+    pub blind_dims: Vec<String>,
+}
+
+impl AgentCoverageSummary {
+    pub fn to_json(&self) -> V {
+        V::object(&[
+            ("agent_id", V::String(self.agent_id.clone())),
+            ("yu_name", V::String(self.yu_name.clone())),
+            (
+                "covered_dims",
+                V::Array(self.covered_dims.iter().cloned().map(V::String).collect()),
+            ),
+            (
+                "blind_dims",
+                V::Array(self.blind_dims.iter().cloned().map(V::String).collect()),
+            ),
+        ])
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct IntersubjectiveMirrorReport {
+    pub regime: IntersubjectiveRegime,
+    pub lean_anchor: &'static str,
+    pub shared_base_dims: Vec<String>,
+    pub agent_summaries: Vec<AgentCoverageSummary>,
+    pub uniform_intersection_dims: Vec<String>,
+    pub joint_mirror_union_dims: Vec<String>,
+    pub remaining_blind_dims: Vec<String>,
+    pub all_solo_blind: bool,
+    pub strict_complementary_lift: bool,
+    pub gluing_status: &'static str,
+    pub synthesized_wen4: String,
+}
+
+impl IntersubjectiveMirrorReport {
+    pub fn to_json(&self) -> V {
+        V::object(&[
+            ("ok", V::Bool(true)),
+            ("regime", V::from(self.regime.as_str())),
+            ("regime_zh", V::from(self.regime.zh_label())),
+            ("lean_anchor", V::from(self.lean_anchor)),
+            (
+                "shared_base_dims",
+                V::Array(
+                    self.shared_base_dims
+                        .iter()
+                        .cloned()
+                        .map(V::String)
+                        .collect(),
+                ),
+            ),
+            (
+                "agent_summaries",
+                V::Array(
+                    self.agent_summaries
+                        .iter()
+                        .map(AgentCoverageSummary::to_json)
+                        .collect(),
+                ),
+            ),
+            (
+                "uniform_intersection_dims",
+                V::Array(
+                    self.uniform_intersection_dims
+                        .iter()
+                        .cloned()
+                        .map(V::String)
+                        .collect(),
+                ),
+            ),
+            (
+                "joint_mirror_union_dims",
+                V::Array(
+                    self.joint_mirror_union_dims
+                        .iter()
+                        .cloned()
+                        .map(V::String)
+                        .collect(),
+                ),
+            ),
+            (
+                "remaining_blind_dims",
+                V::Array(
+                    self.remaining_blind_dims
+                        .iter()
+                        .cloned()
+                        .map(V::String)
+                        .collect(),
+                ),
+            ),
+            ("all_solo_blind", V::Bool(self.all_solo_blind)),
+            (
+                "strict_complementary_lift",
+                V::Bool(self.strict_complementary_lift),
+            ),
+            ("gluing_status", V::from(self.gluing_status)),
+            ("synthesized_wen4", V::String(self.synthesized_wen4.clone())),
+            (
+                "certification_boundary",
+                V::from("NEVER_CERTIFIED_BY_FINITE_LOGS"),
+            ),
+            (
+                "normative_boundary",
+                V::from("NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"),
+            ),
+        ])
+    }
+}
+
+/// Calibrate heterogeneous agent `立喻曰` dual-ledgers over shared base dimensions
+/// against `Dao.Core.IntersubjectiveField` (without coercive uniformity `齐同`).
+pub fn calibrate_intersubjective_mirror(
+    shared_base_dims: &[String],
+    agents: &[AgentMirrorBridge],
+    gluing_cover: Option<&CoverSiteInput>,
+) -> Result<IntersubjectiveMirrorReport, &'static str> {
+    if shared_base_dims.is_empty()
+        || agents.is_empty()
+        || shared_base_dims.iter().any(|d| d.trim().is_empty())
+        || agents.iter().any(|a| a.agent_id.trim().is_empty())
+    {
+        return Err("E-INTERSUBJ-EMPTY");
+    }
+
+    let mut agent_summaries = Vec::with_capacity(agents.len());
+    let mut distinct_views: BTreeSet<Vec<String>> = BTreeSet::new();
+
+    for agent in agents {
+        let mut qi_mapped = BTreeSet::new();
+        for p in &agent.ledger.preserved_qi {
+            qi_mapped.insert(agent.ledger.map_dim(p));
+        }
+        let mut lie_mapped = BTreeSet::new();
+        for l in &agent.ledger.discarded_lieyun {
+            lie_mapped.insert(agent.ledger.map_dim(l));
+        }
+
+        let mut covered = Vec::new();
+        let mut blind = Vec::new();
+        for dim in shared_base_dims {
+            if qi_mapped.contains(dim) && !lie_mapped.contains(dim) {
+                covered.push(dim.clone());
+            } else {
+                blind.push(dim.clone());
+            }
+        }
+        distinct_views.insert(covered.clone());
+        agent_summaries.push(AgentCoverageSummary {
+            agent_id: agent.agent_id.clone(),
+            yu_name: agent.ledger.yu_name.clone(),
+            covered_dims: covered,
+            blind_dims: blind,
+        });
+    }
+
+    let mut uniform_intersection_dims = Vec::new();
+    let mut joint_mirror_union_dims = Vec::new();
+    let mut remaining_blind_dims = Vec::new();
+
+    for dim in shared_base_dims {
+        let in_all = agent_summaries
+            .iter()
+            .all(|s| s.covered_dims.iter().any(|d| d == dim));
+        let in_any = agent_summaries
+            .iter()
+            .any(|s| s.covered_dims.iter().any(|d| d == dim));
+        if in_all {
+            uniform_intersection_dims.push(dim.clone());
+        }
+        if in_any {
+            joint_mirror_union_dims.push(dim.clone());
+        } else {
+            remaining_blind_dims.push(dim.clone());
+        }
+    }
+
+    let all_solo_blind = agent_summaries.iter().all(|s| !s.blind_dims.is_empty());
+
+    let gluing_status = match gluing_cover {
+        Some(site) => match solve_cover_site(site).status {
+            CoverGlueStatus::HuanGuan => "preserved",
+            CoverGlueStatus::HuanZu | CoverGlueStatus::HuanLi => "obstructed",
+        },
+        None => "preserved",
+    };
+
+    let (regime, lean_anchor, strict_complementary_lift, tail_clause) = if gluing_status
+        == "obstructed"
+    {
+        (
+            IntersubjectiveRegime::CoverHolonomyObstructed,
+            "Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue",
+            false,
+            "覆验环戾。",
+        )
+    } else if remaining_blind_dims.is_empty() {
+        (
+            IntersubjectiveRegime::JointMirrorRestored,
+            "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+            all_solo_blind && agents.len() >= 2,
+            "互镜无盲，覆验环贯。",
+        )
+    } else if distinct_views.len() == 1 {
+        (
+            IntersubjectiveRegime::CoerciveUniformityBlind,
+            "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
+            false,
+            "强迫齐同致盲，互镜仍缺。",
+        )
+    } else {
+        (
+            IntersubjectiveRegime::IsolatedSilosBlind,
+            "Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase",
+            false,
+            "私域孤立，互镜仍缺。",
+        )
+    };
+
+    let mut lines = Vec::new();
+    for a in agents {
+        let qi = if a.ledger.preserved_qi.is_empty() {
+            String::from("空")
+        } else {
+            a.ledger.preserved_qi.join("、")
+        };
+        let lie = if a.ledger.discarded_lieyun.is_empty() {
+            String::from("空")
+        } else {
+            a.ledger.discarded_lieyun.join("、")
+        };
+        lines.push(format!(
+            "立喻曰{}，由{}喻{}，契{}，裂{}。",
+            a.ledger.yu_name, a.ledger.source_domain, a.ledger.target_domain, qi, lie
+        ));
+    }
+    lines.push(format!("合观互镜，{}", tail_clause));
+
+    Ok(IntersubjectiveMirrorReport {
+        regime,
+        lean_anchor,
+        shared_base_dims: shared_base_dims.to_vec(),
+        agent_summaries,
+        uniform_intersection_dims,
+        joint_mirror_union_dims,
+        remaining_blind_dims,
+        all_solo_blind,
+        strict_complementary_lift,
+        gluing_status,
+        synthesized_wen4: lines.join("\n"),
+    })
+}
+
+#[cfg(test)]
+mod intersubjective_tests {
+    use super::*;
+    use crate::canon::WallTaint;
+    use crate::coprod_cover::{CoverOverlap, CoverPatch, OverlapConstraint};
+
+    fn mk_bridge(agent_id: &str, yu_name: &str, qi: &[&str], lie: &[&str]) -> AgentMirrorBridge {
+        AgentMirrorBridge {
+            agent_id: agent_id.to_string(),
+            ledger: YuDualLedger {
+                yu_name: yu_name.to_string(),
+                source_domain: format!("{}域", agent_id),
+                target_domain: String::from("共域"),
+                preserved_qi: qi.iter().map(|s| s.to_string()).collect(),
+                discarded_lieyun: lie.iter().map(|s| s.to_string()).collect(),
+                lax_slack: None,
+                dim_map: Vec::new(),
+            },
+        }
+    }
+
+    #[test]
+    fn test_intersubjective_joint_mirror_restores_shared_base() {
+        let base = vec![String::from("底一"), String::from("底二")];
+        let agents = vec![
+            mk_bridge("甲", "甲观喻", &["底一"], &["底二"]),
+            mk_bridge("乙", "乙观喻", &["底二"], &["底一"]),
+        ];
+        let rep = calibrate_intersubjective_mirror(&base, &agents, None).unwrap();
+        assert_eq!(rep.regime, IntersubjectiveRegime::JointMirrorRestored);
+        assert!(rep.all_solo_blind);
+        assert!(rep.strict_complementary_lift);
+        assert!(rep.remaining_blind_dims.is_empty());
+        assert_eq!(rep.joint_mirror_union_dims, base);
+        assert!(rep.synthesized_wen4.contains("覆验环贯"));
+    }
+
+    #[test]
+    fn test_intersubjective_coercive_uniformity_blinds_shared_base() {
+        let base = vec![String::from("底一"), String::from("底二")];
+        let agents = vec![
+            mk_bridge("甲", "同观甲", &["底一"], &["底二"]),
+            mk_bridge("乙", "同观乙", &["底一"], &["底二"]),
+        ];
+        let rep = calibrate_intersubjective_mirror(&base, &agents, None).unwrap();
+        assert_eq!(rep.regime, IntersubjectiveRegime::CoerciveUniformityBlind);
+        assert!(!rep.strict_complementary_lift);
+        assert_eq!(rep.remaining_blind_dims, vec![String::from("底二")]);
+    }
+
+    #[test]
+    fn test_intersubjective_isolated_silos_still_miss_third_dim() {
+        let base = vec![
+            String::from("底一"),
+            String::from("底二"),
+            String::from("底三"),
+        ];
+        let agents = vec![
+            mk_bridge("甲", "偏观甲", &["底一"], &["底二", "底三"]),
+            mk_bridge("乙", "偏观乙", &["底二"], &["底一", "底三"]),
+        ];
+        let rep = calibrate_intersubjective_mirror(&base, &agents, None).unwrap();
+        assert_eq!(rep.regime, IntersubjectiveRegime::IsolatedSilosBlind);
+        assert_eq!(rep.remaining_blind_dims, vec![String::from("底三")]);
+    }
+
+    #[test]
+    fn test_intersubjective_cover_holonomy_obstruction() {
+        let base = vec![String::from("底一"), String::from("底二")];
+        let agents = vec![
+            mk_bridge("甲", "甲观喻", &["底一"], &["底二"]),
+            mk_bridge("乙", "乙观喻", &["底二"], &["底一"]),
+        ];
+        let twisted = CoverSiteInput {
+            atlas_id: String::from("覆::环戾"),
+            patches: vec![
+                CoverPatch {
+                    name: String::from("片甲"),
+                    local_valid: vec![0],
+                    wall: WallTaint::pure_s1(),
+                },
+                CoverPatch {
+                    name: String::from("片乙"),
+                    local_valid: vec![0],
+                    wall: WallTaint::pure_s1(),
+                },
+            ],
+            values: vec![String::from("值零"), String::from("值一")],
+            overlaps: vec![CoverOverlap {
+                src: 0,
+                dst: 1,
+                constraint: OverlapConstraint::NotEqual,
+                label: String::from("扭曲"),
+            }],
+        };
+        let rep = calibrate_intersubjective_mirror(&base, &agents, Some(&twisted)).unwrap();
+        assert_eq!(rep.regime, IntersubjectiveRegime::CoverHolonomyObstructed);
+        assert_eq!(rep.gluing_status, "obstructed");
+        assert!(rep.synthesized_wen4.contains("覆验环戾"));
     }
 }

@@ -3071,6 +3071,162 @@ export function evaluateDriftEscalationLadder({
   };
 }
 
+function solveCoverSiteJs(cover) {
+  if (!cover || typeof cover !== 'object') return 'preserved';
+  const patches = Array.isArray(cover.patches) ? cover.patches : [];
+  const values = Array.isArray(cover.values) ? cover.values : [];
+  const overlaps = Array.isArray(cover.overlaps) ? cover.overlaps : [];
+  if (!patches.length) return 'preserved';
+  if (!values.length) return 'obstructed';
+
+  const domains = patches.map((p) => {
+    const lv = Array.isArray(p?.local_valid) ? p.local_valid : [];
+    return lv.length > 0 ? lv.filter((v) => v >= 0 && v < values.length) : values.map((_, idx) => idx);
+  });
+  if (domains.some((d) => d.length === 0)) return 'obstructed';
+
+  const assigned = new Array(patches.length).fill(-1);
+  const dfs = (idx) => {
+    if (idx === patches.length) {
+      return overlaps.every((ov) => {
+        const va = assigned[ov.src ?? 0];
+        const vb = assigned[ov.dst ?? 0];
+        if ((ov.constraint ?? 'eq') === 'neq') return va !== vb;
+        return va === vb;
+      });
+    }
+    for (const val of domains[idx]) {
+      assigned[idx] = val;
+      if (dfs(idx + 1)) return true;
+    }
+    assigned[idx] = -1;
+    return false;
+  };
+  return dfs(0) ? 'preserved' : 'obstructed';
+}
+
+export function evaluateIntersubjectiveMirror({
+  shared_base_dims,
+  agents,
+  gluing_cover = null,
+  callOp = null,
+}) {
+  if (typeof callOp === 'function') {
+    try {
+      const resp = callOp(15, {
+        action: 'intersubjective_mirror',
+        shared_base_dims,
+        agents,
+        gluing_cover,
+      });
+      if (resp && resp.ok === true && resp.regime) return resp;
+    } catch {
+      // Deterministic mirror fallback below
+    }
+  }
+
+  const baseDims = Array.isArray(shared_base_dims)
+    ? shared_base_dims.map((d) => String(d).trim())
+    : [];
+  const list = Array.isArray(agents) ? agents : [];
+  if (!baseDims.length || !list.length || baseDims.some((d) => !d) || list.some((a) => !String(a?.agent_id ?? '').trim())) {
+    return { ok: false, error_code: 'E-INTERSUBJ-EMPTY' };
+  }
+
+  const mapDim = (agent, dim) => {
+    for (const pair of agent?.dim_map ?? []) {
+      if (Array.isArray(pair) && pair[0] === dim) return String(pair[1]);
+    }
+    return String(dim);
+  };
+
+  const agentSummaries = [];
+  const distinctViews = new Set();
+  for (const agent of list) {
+    const qi = new Set((agent.preserved_qi ?? []).map((p) => mapDim(agent, p)));
+    const lie = new Set((agent.discarded_lieyun ?? []).map((l) => mapDim(agent, l)));
+    const covered = [];
+    const blind = [];
+    for (const dim of baseDims) {
+      if (qi.has(dim) && !lie.has(dim)) covered.push(dim);
+      else blind.push(dim);
+    }
+    distinctViews.add(JSON.stringify(covered));
+    agentSummaries.push({
+      agent_id: agent.agent_id,
+      yu_name: agent.yu_name ?? agent.agent_id,
+      covered_dims: covered,
+      blind_dims: blind,
+    });
+  }
+
+  const uniformIntersection = [];
+  const jointUnion = [];
+  const remainingBlind = [];
+  for (const dim of baseDims) {
+    if (agentSummaries.every((s) => s.covered_dims.includes(dim))) uniformIntersection.push(dim);
+    if (agentSummaries.some((s) => s.covered_dims.includes(dim))) jointUnion.push(dim);
+    else remainingBlind.push(dim);
+  }
+
+  const allSoloBlind = agentSummaries.every((s) => s.blind_dims.length > 0);
+  const gluingStatus = solveCoverSiteJs(gluing_cover);
+
+  let regime;
+  let regimeZh;
+  let leanAnchor;
+  let strictLift = false;
+  let tailClause;
+
+  if (gluingStatus === 'obstructed') {
+    regime = 'COVER_HOLONOMY_OBSTRUCTED';
+    regimeZh = '覆图环戾阻断互镜';
+    leanAnchor = 'Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue';
+    tailClause = '覆验环戾。';
+  } else if (remainingBlind.length === 0) {
+    regime = 'JOINT_MIRROR_RESTORED';
+    regimeZh = '异质互镜照亮底座';
+    leanAnchor = 'Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase';
+    strictLift = allSoloBlind && list.length >= 2;
+    tailClause = '互镜无盲，覆验环贯。';
+  } else if (distinctViews.size === 1) {
+    regime = 'COERCIVE_UNIFORMITY_BLIND';
+    regimeZh = '强迫齐同致盲';
+    leanAnchor = 'Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice';
+    tailClause = '强迫齐同致盲，互镜仍缺。';
+  } else {
+    regime = 'ISOLATED_SILOS_BLIND';
+    regimeZh = '私域孤立漏失底座';
+    leanAnchor = 'Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase';
+    tailClause = '私域孤立，互镜仍缺。';
+  }
+
+  const lines = list.map((a) => {
+    const qi = (a.preserved_qi ?? []).join('、') || '空';
+    const lie = (a.discarded_lieyun ?? []).join('、') || '空';
+    return `立喻曰${a.yu_name ?? a.agent_id}，由${a.source_domain ?? `${a.agent_id}域`}喻${a.target_domain ?? '共域'}，契${qi}，裂${lie}。`;
+  });
+  lines.push(`合观互镜，${tailClause}`);
+
+  return {
+    ok: true,
+    regime,
+    regime_zh: regimeZh,
+    lean_anchor: leanAnchor,
+    shared_base_dims: baseDims,
+    agent_summaries: agentSummaries,
+    uniform_intersection_dims: uniformIntersection,
+    joint_mirror_union_dims: jointUnion,
+    remaining_blind_dims: remainingBlind,
+    all_solo_blind: allSoloBlind,
+    strict_complementary_lift: strictLift,
+    gluing_status: gluingStatus,
+    synthesized_wen4: lines.join('\n'),
+    certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
+    normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 5. §5.2 Read-Only 91-Glyph Kangxi Radical Lens (Physically Isolated!)
 //    NEVER imported or referenced by `evaluateDeterministicWen4` or `evaluateWen4Session`.
@@ -4070,6 +4226,56 @@ export function createWen4WorkbenchController({
               `${a.yu_name} (${a.source_domain}→${a.target_domain})${tag}:\n裂 = [${(a.discarded_lieyun ?? []).join('、') || '∅'}]`,
             ),
           );
+        }
+      }
+    }
+
+    const yuInterBox = getEl('w4-yu-intersubjective-box');
+    if (yuInterBox) {
+      yuInterBox.replaceChildren();
+      const ledgers = res.yu_ledger?.ledgers ?? [];
+      if (!ledgers.length) {
+        yuInterBox.append(
+          el(
+            doc,
+            'div',
+            { class: 'w4-kv-row' },
+            '多主体互镜校准 (IntersubjectiveField): 尚无立喻账本，等待异质视角接入。',
+          ),
+        );
+      } else {
+        const allDims = Array.from(
+          new Set(
+            ledgers.flatMap((a) => [...(a.preserved_qi ?? []), ...(a.discarded_lieyun ?? [])]),
+          ),
+        );
+        if (allDims.length > 0) {
+          const inter = evaluateIntersubjectiveMirror({
+            shared_base_dims: allDims,
+            agents: ledgers.map((a, idx) => ({
+              agent_id: a.yu_name ?? `喻${idx + 1}`,
+              yu_name: a.yu_name ?? `喻${idx + 1}`,
+              source_domain: a.source_domain ?? '源域',
+              target_domain: a.target_domain ?? '靶域',
+              preserved_qi: a.preserved_qi ?? [],
+              discarded_lieyun: a.discarded_lieyun ?? [],
+              dim_map: a.dim_map ?? [],
+            })),
+            callOp,
+          });
+          if (inter.ok) {
+            const cls = inter.regime === 'JOINT_MIRROR_RESTORED' ? 'w4-tree-node is-pass' : 'w4-tree-node is-que';
+            yuInterBox.append(
+              el(
+                doc,
+                'div',
+                { class: cls },
+                `【多主体互镜校准 · ${inter.regime} (${inter.regime_zh})】\n` +
+                  `已照亮共享底座: [${inter.joint_mirror_union_dims.join('、') || '∅'}] · 未被任何视角照亮盲区: [${inter.remaining_blind_dims.join('、') || '∅'}]\n` +
+                  `互补跃升=${inter.strict_complementary_lift} · 覆图=${inter.gluing_status} · Lean: ${inter.lean_anchor}`,
+              ),
+            );
+          }
         }
       }
     }

@@ -465,3 +465,59 @@ fn op15_drift_escalation_ladder() {
     assert_eq!(stage3.get("all_old_slices_blind"), Some(&V::Bool(true)));
     assert!(stage3.str("synthesized_wen4").unwrap().contains("立开维曰"));
 }
+
+#[test]
+fn op15_intersubjective_mirror_calibration() {
+    let restored = call(
+        15,
+        r#"{
+          "action": "intersubjective_mirror",
+          "shared_base_dims": ["底一", "底二"],
+          "agents": [
+            {"agent_id": "甲", "yu_name": "甲观喻", "preserved_qi": ["底一"], "discarded_lieyun": ["底二"]},
+            {"agent_id": "乙", "yu_name": "乙观喻", "preserved_qi": ["底二"], "discarded_lieyun": ["底一"]}
+          ]
+        }"#,
+    );
+    assert_eq!(restored.get("ok"), Some(&V::Bool(true)), "{restored:?}");
+    assert_eq!(restored.str("regime"), Some("JOINT_MIRROR_RESTORED"));
+    assert_eq!(restored.get("strict_complementary_lift"), Some(&V::Bool(true)));
+
+    let blind = call(
+        15,
+        r#"{
+          "action": "intersubjective_mirror",
+          "shared_base_dims": ["底一", "底二"],
+          "agents": [
+            {"agent_id": "甲", "yu_name": "同甲", "preserved_qi": ["底一"], "discarded_lieyun": ["底二"]},
+            {"agent_id": "乙", "yu_name": "同乙", "preserved_qi": ["底一"], "discarded_lieyun": ["底二"]}
+          ]
+        }"#,
+    );
+    assert_eq!(blind.get("ok"), Some(&V::Bool(true)), "{blind:?}");
+    assert_eq!(blind.str("regime"), Some("COERCIVE_UNIFORMITY_BLIND"));
+
+    let obstr = call(
+        15,
+        r#"{
+          "action": "intersubjective_mirror",
+          "shared_base_dims": ["底一", "底二"],
+          "agents": [
+            {"agent_id": "甲", "yu_name": "甲观喻", "preserved_qi": ["底一"], "discarded_lieyun": ["底二"]},
+            {"agent_id": "乙", "yu_name": "乙观喻", "preserved_qi": ["底二"], "discarded_lieyun": ["底一"]}
+          ],
+          "gluing_cover": {
+            "atlas_id": "覆::扭曲",
+            "values": ["态零", "态一"],
+            "patches": [
+              {"name": "片甲", "local_valid": [0]},
+              {"name": "片乙", "local_valid": [0]}
+            ],
+            "overlaps": [{"src": 0, "dst": 1, "constraint": "neq", "label": "扭曲"}]
+          }
+        }"#,
+    );
+    assert_eq!(obstr.get("ok"), Some(&V::Bool(true)), "{obstr:?}");
+    assert_eq!(obstr.str("regime"), Some("COVER_HOLONOMY_OBSTRUCTED"));
+    assert_eq!(obstr.str("gluing_status"), Some("obstructed"));
+}
