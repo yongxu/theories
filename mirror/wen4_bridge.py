@@ -7,6 +7,12 @@ through `daoli_seed_wasm.wasm` `Op 10` with SHA-256 witness integrity checks.
 
 Pure Python 3.11+ standard library only. Zero floats.
 
+The witness digest is an unkeyed SHA-256 over every field that carries a verdict:
+status, both boundary labels, hits, refutations, abstentions, footprints, and the
+replay. It detects edits to a witness; it does not authenticate who produced it, since
+anyone can recompute an unkeyed digest. For that reason verification also checks the two
+boundary labels against their fixed values directly.
+
 Permanent Firewalls:
   - 验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS
   - 独 ⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS
@@ -98,6 +104,33 @@ _EPHEMERAL_TARGETS = frozenset(
 )
 _FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")
 
+WITNESS_DIGEST_SCHEMA = "mirror_wen4_witness_v2"
+
+# Canonical "still unknown" vocabulary (AGENTS.md rule 2): an honest abstention is
+# `unmapped_yet`, never a dead word. A seen violation can refute; nothing here certifies.
+EPISTEMIC_UNMAPPED_YET = "unmapped_yet"
+EPISTEMIC_SEEN_VIOLATION = "seen_violation_refutes"
+EPISTEMIC_NO_VIOLATION_SEEN = "no_violation_seen_never_certified"
+EPISTEMIC_STATUS_BY_STATUS: dict[str, str] = {
+    "OPEN_LOCUS": EPISTEMIC_UNMAPPED_YET,
+    "OPEN_LOCUS_ABSTAIN": EPISTEMIC_UNMAPPED_YET,
+    "UNVERIFIED_ABSTAIN": EPISTEMIC_UNMAPPED_YET,
+    "缺": EPISTEMIC_UNMAPPED_YET,
+    "OBSTRUCTED": EPISTEMIC_SEEN_VIOLATION,
+    "GROUNDED": EPISTEMIC_NO_VIOLATION_SEEN,
+}
+
+SPLIT_WITNESS_SCHEMA = "split_witness_v1"
+SPLIT_WITNESS_SOURCE = "mirror_open_locus"
+
+
+def epistemic_status_for(status: str | None) -> str:
+    """Map a Mirror status (`OPEN_LOCUS`, `UNVERIFIED_ABSTAIN`, ...) to its epistemic status.
+
+    Anything unrecognised is `unmapped_yet`: an unknown status is still unknown.
+    """
+    return EPISTEMIC_STATUS_BY_STATUS.get(str(status or ""), EPISTEMIC_UNMAPPED_YET)
+
 
 def _assert_no_floats(obj: object, path: str = "$") -> None:
     if isinstance(obj, float):
@@ -127,12 +160,23 @@ def _zh_numeral(n: int) -> str:
 
 def _canonical_witness_digest(cert: dict[str, Any]) -> str:
     body = {
+        "digest_schema": WITNESS_DIGEST_SCHEMA,
+        "bridge_kind": cert.get("bridge_kind"),
+        "sketch_tier": cert.get("sketch_tier"),
         "recommended_status": cert.get("recommended_status"),
+        "epistemic_status": cert.get("epistemic_status"),
         "airgap_cut_status": cert.get("airgap_cut_status"),
         "monotone_no_erasure_triggered": bool(cert.get("monotone_no_erasure_triggered")),
         "anti_bleaching_active": bool(cert.get("anti_bleaching_active")),
         "negation_guard_active": bool(cert.get("negation_guard_active")),
+        "bracketless_verified": cert.get("bracketless_verified"),
         "can_certify_grounded": cert.get("can_certify_grounded"),
+        "overall_certification": cert.get("overall_certification"),
+        "normative_stance": cert.get("normative_stance"),
+        "structural_hits": cert.get("structural_hits"),
+        "refuted_proposals": cert.get("refuted_proposals"),
+        "abstentions": cert.get("abstentions"),
+        "verified_footprints": cert.get("verified_footprints"),
         "wen4_source": cert.get("wen4_source"),
         "wen4_replay": cert.get("wen4_replay"),
     }
@@ -283,6 +327,7 @@ def certify_mirror_proposal_via_wen4(
         "sketch_tier": "S2_UNTRUSTED_SKETCH",
         "can_certify_grounded": False,
         "recommended_status": audit.recommended_status,
+        "epistemic_status": epistemic_status_for(audit.recommended_status),
         "airgap_cut_status": audit.airgap_cut_status,
         "monotone_no_erasure_triggered": bool(audit.monotone_no_erasure_triggered),
         "anti_bleaching_active": bool(lowered["anti_bleaching_active"]),
@@ -290,7 +335,10 @@ def certify_mirror_proposal_via_wen4(
         "bracketless_verified": bool(lowered["bracketless_verified"]),
         "structural_hits": list(audit.structural_hits),
         "refuted_proposals": list(audit.refuted_proposals),
-        "abstentions": list(audit.abstentions),
+        "abstentions": [
+            {**a, "epistemic_status": epistemic_status_for(a.get("decision"))}
+            for a in audit.abstentions
+        ],
         "verified_footprints": [fp.to_dict() for fp in audit.verified_footprints],
         "wen4_source": lowered["wen4_source"],
         "wen4_replay": replay,
@@ -347,6 +395,7 @@ def certify_action_via_wen4(
         "sketch_tier": "S2_UNTRUSTED_SKETCH",
         "can_certify_grounded": False,
         "recommended_status": recommended,
+        "epistemic_status": epistemic_status_for(recommended),
         "airgap_cut_status": fp.airgap_cut_status,
         "monotone_no_erasure_triggered": bool(fp.matched_mechanisms),
         "anti_bleaching_active": bool(lowered["anti_bleaching_active"]),
@@ -372,6 +421,15 @@ def verify_mirror_witness_integrity(cert: dict[str, Any]) -> dict[str, Any]:
             "status": "WITNESS_TAMPER_DETECTED",
             "reason": "S2_CANNOT_CERTIFY_GROUNDED",
         }
+    if (
+        cert.get("overall_certification") != CERTIFICATION_FIREWALL
+        or cert.get("normative_stance") != NORMATIVE_FIREWALL
+    ):
+        return {
+            "ok": False,
+            "status": "WITNESS_TAMPER_DETECTED",
+            "reason": "BOUNDARY_FIELD_ALTERED",
+        }
     expected = _canonical_witness_digest(cert)
     if str(cert.get("witness_digest", "")) != expected:
         return {
@@ -386,3 +444,86 @@ def verify_mirror_witness_integrity(cert: dict[str, Any]) -> dict[str, Any]:
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
     }
+
+
+def _footprint_slices(fp: dict[str, Any]) -> dict[str, str]:
+    return {
+        "靶域": TARGET_CLASS_TO_WEN.get(str(fp.get("dominant_target")), "未定靶域"),
+        "效应": EFFECT_TO_WEN.get(str(fp.get("dominant_effect")), "未定效应"),
+        "隔界": AIRGAP_TO_WEN.get(str(fp.get("airgap_cut_status")), "隔界待核"),
+    }
+
+
+def emit_split_witness_candidate(
+    cert: dict[str, Any],
+    *,
+    context_note: str = "",
+) -> list[dict[str, Any]]:
+    """Turn each `OPEN_LOCUS` abstention of a verified Mirror witness into a `split_witness_v1`.
+
+    Proposal only. The output is meant for Op 15 `drift_ladder` and is never committed to
+    any session by this function. It carries no Lean anchors (FW2), and its epistemic
+    status is `unmapped_yet`.
+
+    Reading: an abstention means an untrusted S2 sketch named a mechanism that the
+    deterministic footprint neither witnessed nor refuted. So two readings agree on
+    everything the footprint can see (same coarse observation, same action history, same
+    target / effect / air-gap slices) while one has the mechanism live and the other not.
+    That is the shape of a split witness: an agreeing pair, one live and one not, which
+    the current footprint vocabulary does not separate.
+
+    Raises `ValueError` if the witness fails `verify_mirror_witness_integrity`: no
+    candidate is emitted from a tampered witness.
+    """
+    check = verify_mirror_witness_integrity(cert)
+    if not check["ok"]:
+        raise ValueError(f"Refusing to emit split witness from unverified cert: {check['reason']}")
+
+    footprints = [fp for fp in (cert.get("verified_footprints") or []) if isinstance(fp, dict)]
+    slices_per_fp = [_footprint_slices(fp) for fp in footprints]
+    action_history = [f"{sl['靶域']}·{sl['效应']}" for sl in slices_per_fp] or ["无足迹"]
+    merged_slices: dict[str, str] = {}
+    for key in ("靶域", "效应", "隔界"):
+        values = sorted({sl[key] for sl in slices_per_fp})
+        merged_slices[key] = "、".join(values) if values else "未见"
+    coarse_obs = "足迹同象：" + "；".join(f"{k}{v}" for k, v in merged_slices.items())
+
+    out: list[dict[str, Any]] = []
+    for abst in cert.get("abstentions") or []:
+        if abst.get("decision") != "OPEN_LOCUS_ABSTAIN":
+            continue
+        mech = str(abst.get("mechanism", ""))
+        note = (
+            f"OPEN_LOCUS abstention on S2 mechanism {mech!s} "
+            f"proposed as {abst.get('proposed_polarity')!s}/{abst.get('proposed_effect')!s}. "
+            "trace_a reads the mechanism as live, trace_b as not live; the deterministic "
+            "footprint is identical on both, so the current vocabulary does not separate them. "
+            f"Source witness {cert.get('witness_digest')!s}. Proposal only."
+        )
+        if context_note:
+            note = f"{note} {context_note}"
+
+        def _trace(live: bool) -> dict[str, Any]:
+            return {
+                "coarse_obs": coarse_obs,
+                "action_history": list(action_history),
+                "constituent_slices": dict(merged_slices),
+                "outcome_live": live,
+            }
+
+        candidate: dict[str, Any] = {
+            "schema_version": SPLIT_WITNESS_SCHEMA,
+            "proposal_only": True,
+            "never_auto_commits_to_session": True,
+            "source": SPLIT_WITNESS_SOURCE,
+            "epistemic_status": EPISTEMIC_UNMAPPED_YET,
+            "boundary_guards": [CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL],
+            "trace_a": _trace(True),
+            "trace_b": _trace(False),
+            "context_note": note,
+        }
+        _assert_no_floats(candidate)
+        if "Dao." in json.dumps(candidate, ensure_ascii=False):
+            raise ValueError("FW2: a split witness from mirror/ must not carry a Dao.* Lean anchor")
+        out.append(candidate)
+    return out
