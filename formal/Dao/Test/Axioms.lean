@@ -462,6 +462,18 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Analysis.Operational.welchFrameLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Operational.welchFrameLowerBound
 
+/-- info: 'Dao.Analysis.Operational.ehrenfestRadialStabilityDichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.ehrenfestRadialStabilityDichotomy
+
+/-- info: 'Dao.Analysis.Operational.conditionalSpacetimeWindow3Plus1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.conditionalSpacetimeWindow3Plus1
+
+/-- info: 'Dao.Analysis.Operational.orthogonalRecordCapacityLeDim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.orthogonalRecordCapacityLeDim
+
+/-- info: 'Dao.Analysis.Operational.broadcastRedundancyCoherenceDecay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Operational.broadcastRedundancyCoherenceDecay
+
 -- `Dao.Analysis.Probability`
 /-- info: 'Dao.Analysis.Probability.tvDistDpi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Probability.tvDistDpi

@@ -1719,4 +1719,269 @@ theorem welchFrameLowerBound {M d : ℕ} (hd : 1 ≤ d) (hdM : d < M)
     linarith
   exact ⟨hGramGe, hOffDiag, hPair, hFloorPos⟩
 
+/-! ## 5. Conditional `(3+1)`D Spacetime Viability Window & Reverse Broadcast-Locality Bounds -/
+
+/-- Classical/Kepler radial effective potential `A / (2 * r ^ 2) - B / r ^ (d - 2)` in `d`
+spatial dimensions (`d ≥ 3`, centrifugal barrier `A > 0`, coupling strength `B > 0`). -/
+noncomputable def radialEffectivePotential (d : ℕ) (A B r : ℝ) : ℝ :=
+  A / (2 * r ^ 2) - B / r ^ (d - 2)
+
+/-- **Ehrenfest Radial-Potential Stability Dichotomy (`ehrenfestRadialStabilityDichotomy`,
+P3 obstruction):**
+For every centrifugal weight `0 < A` and attractive coupling `0 < B`:
+1. **`d = 3` (unique strict global interior minimum):** `rStar = A / B > 0` minimizes
+   `radialEffectivePotential 3 A B r` uniquely over `r ∈ (0, ∞)`;
+2. **`d = 4` (no strict interior minimum):** for every `r₀ > 0`, some `r ≠ r₀` achieves
+   `radialEffectivePotential 4 A B r ≤ radialEffectivePotential 4 A B r₀`;
+3. **`5 ≤ d` (short-distance collapse):** `radialEffectivePotential d A B r` is unbounded below
+   as `r → 0⁺`. -/
+@[pillar P3 obstruction]
+theorem ehrenfestRadialStabilityDichotomy
+    (A B : ℝ) (hA : 0 < A) (hB : 0 < B) :
+    (0 < A / B ∧
+     ∀ r : ℝ, 0 < r →
+       radialEffectivePotential 3 A B (A / B) ≤ radialEffectivePotential 3 A B r ∧
+       (r ≠ A / B → radialEffectivePotential 3 A B (A / B) < radialEffectivePotential 3 A B r)) ∧
+    (∀ r₀ : ℝ, 0 < r₀ →
+      ∃ r : ℝ, 0 < r ∧ r ≠ r₀ ∧
+        radialEffectivePotential 4 A B r ≤ radialEffectivePotential 4 A B r₀) ∧
+    (∀ d : ℕ, 5 ≤ d → ∀ M : ℝ, ∃ r : ℝ, 0 < r ∧ radialEffectivePotential d A B r < M) := by
+  refine ⟨?_, ?_, ?_⟩
+  · refine ⟨div_pos hA hB, ?_⟩
+    intro r hr
+    have hDiffId :
+        radialEffectivePotential 3 A B r - radialEffectivePotential 3 A B (A / B) =
+          (A - B * r) ^ 2 / (2 * A * r ^ 2) := by
+      unfold radialEffectivePotential
+      simp only [show (3 : ℕ) - 2 = 1 by rfl, pow_one]
+      field_simp [hA.ne', hB.ne', hr.ne']
+      ring
+    have hNonneg : 0 ≤ radialEffectivePotential 3 A B r - radialEffectivePotential 3 A B (A / B) := by
+      rw [hDiffId]
+      positivity
+    refine ⟨sub_nonneg.mp hNonneg, ?_⟩
+    intro hNe
+    have hNeNum : A - B * r ≠ 0 := by
+      intro hZero
+      apply hNe
+      have : B * r = A := by linarith
+      calc r = (B * r) / B := by field_simp [hB.ne']
+        _ = A / B := by rw [this]
+    have hPos : 0 < radialEffectivePotential 3 A B r - radialEffectivePotential 3 A B (A / B) := by
+      rw [hDiffId]
+      positivity
+    linarith
+  · intro r₀ hr₀
+    by_cases hSign : 0 ≤ A / 2 - B
+    · refine ⟨2 * r₀, by positivity, by linarith, ?_⟩
+      unfold radialEffectivePotential
+      simp only [show (4 : ℕ) - 2 = 2 by rfl]
+      have hSub :
+          (A / (2 * r₀ ^ 2) - B / r₀ ^ 2) - (A / (2 * (2 * r₀) ^ 2) - B / (2 * r₀) ^ 2) =
+            3 * (A / 2 - B) / (4 * r₀ ^ 2) := by
+        field_simp [hr₀.ne']
+        ring
+      have hDiffNonneg : 0 ≤ 3 * (A / 2 - B) / (4 * r₀ ^ 2) := by positivity
+      linarith
+    · refine ⟨r₀ / 2, by positivity, by linarith, ?_⟩
+      unfold radialEffectivePotential
+      simp only [show (4 : ℕ) - 2 = 2 by rfl]
+      have hNeg : 0 < -(A / 2 - B) := by linarith
+      have hSub :
+          (A / (2 * r₀ ^ 2) - B / r₀ ^ 2) - (A / (2 * (r₀ / 2) ^ 2) - B / (r₀ / 2) ^ 2) =
+            3 * (-(A / 2 - B)) / r₀ ^ 2 := by
+        field_simp [hr₀.ne']
+        ring
+      have hDiffNonneg : 0 ≤ 3 * (-(A / 2 - B)) / r₀ ^ 2 := by positivity
+      linarith
+  · intro d hd M
+    obtain ⟨k, hk⟩ := exists_nat_gt ((A / 2 + max (-M) 0 + 1) / B)
+    let n : ℝ := (k : ℝ) + 2
+    have hnGe2 : (2 : ℝ) ≤ n := by
+      dsimp only [n]
+      linarith [Nat.cast_nonneg (α := ℝ) k]
+    have hnPos : 0 < n := by linarith
+    have hnGt : (A / 2 + max (-M) 0 + 1) / B < n := by
+      dsimp only [n]
+      linarith
+    have hBN : A / 2 + max (-M) 0 + 1 < B * n := by
+      have hMul := (div_lt_iff₀ hB).mp hnGt
+      linarith
+    refine ⟨1 / n, div_pos zero_lt_one hnPos, ?_⟩
+    have hEqPot :
+        radialEffectivePotential d A B (1 / n) = (A / 2) * n ^ 2 - B * n ^ (d - 2) := by
+      unfold radialEffectivePotential
+      rw [one_div, inv_pow, inv_pow, div_inv_eq_mul]
+      field_simp [hnPos.ne']
+    have hPowGe : n ^ 3 ≤ n ^ (d - 2) :=
+      pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ n) (by omega : 3 ≤ d - 2)
+    have hTermGe : B * n ^ 3 ≤ B * n ^ (d - 2) :=
+      mul_le_mul_of_nonneg_left hPowGe hB.le
+    have hLeFactor : (A / 2) * n ^ 2 - B * n ^ (d - 2) ≤ n ^ 2 * (A / 2 - B * n) := by
+      have hFactor : (A / 2) * n ^ 2 - B * n ^ 3 = n ^ 2 * (A / 2 - B * n) := by ring
+      linarith
+    have hNegLin : A / 2 - B * n < -(max (-M) 0 + 1) := by linarith
+    have hNegBase : A / 2 - B * n ≤ 0 := by
+      have : 0 ≤ max (-M) 0 := le_max_right _ _
+      linarith
+    have hn2Ge1 : (1 : ℝ) ≤ n ^ 2 := by nlinarith
+    have hProdLe : n ^ 2 * (A / 2 - B * n) ≤ 1 * (A / 2 - B * n) :=
+      mul_le_mul_of_nonpos_right hn2Ge1 hNegBase
+    have hNegToM : -(max (-M) 0 + 1) < M := by
+      have : -M ≤ max (-M) 0 := le_max_left _ _
+      linarith
+    linarith
+
+/-- **Conditional `(3+1)`D Spacetime Viability Window (`conditionalSpacetimeWindow3Plus1`,
+P2 construction, `[conditional]`):**
+Combining the four explicit physical boundary hypotheses (hyperbolic Cauchy well-posedness `t = 1`,
+Ehrenfest bound-state stability `d ≤ 3`, non-planar multi-channel routing `3 ≤ d`, and odd-dimension
+strong Huygens wake-free signaling `Odd d`) uniquely pins `(d, t) = (3, 1)` and satisfies the strict
+interior minimum regime of `ehrenfestRadialStabilityDichotomy`. Note: derivation of initial low
+entropy (Past Hypothesis) or quantum-gravity manifold emergence remains strictly `[open]`. -/
+@[pillar P2 construction]
+theorem conditionalSpacetimeWindow3Plus1 (d t : ℕ) :
+    ((t = 1 ∧ d ≤ 3 ∧ 3 ≤ d) ↔ (d = 3 ∧ t = 1)) ∧
+    (d = 3 ∧ t = 1 →
+      (Odd d ∧ 3 ≤ d) ∧
+      (∀ A B : ℝ, 0 < A → 0 < B → ∀ r : ℝ, 0 < r →
+        radialEffectivePotential d A B (A / B) ≤ radialEffectivePotential d A B r)) := by
+  constructor
+  · constructor <;> intro h <;> omega
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨⟨⟨1, rfl⟩, le_rfl⟩, ?_⟩
+    intro A B hA hB r hr
+    exact ((ehrenfestRadialStabilityDichotomy A B hA hB).1.2 r hr).1
+
+/-- **Orthogonal Classical-Record Capacity Bound (`orthogonalRecordCapacityLeDim`, P1 obstruction,
+refines `Dao.Analysis.Operational.welchFrameLowerBound`):**
+In `d`-dimensional Euclidean space (`1 ≤ d`), at most `d` unit states can support pairwise orthogonal
+distinguishable records (`M ≤ d`). -/
+@[pillar P1 obstruction, refines Dao.Analysis.Operational.welchFrameLowerBound]
+theorem orthogonalRecordCapacityLeDim {M d : ℕ} (hd : 1 ≤ d)
+    (u : Fin M → Fin d → ℝ) (hu : ∀ i : Fin M, eucSqNorm (u i) = 1)
+    (hOrth : ∀ i j : Fin M, i ≠ j → eucDot (u i) (u j) = 0) :
+    M ≤ d := by
+  by_contra hLe
+  have hGt : d < M := by omega
+  have hWelch := welchFrameLowerBound hd hGt u hu
+  obtain ⟨i, j, hij, hLB⟩ := hWelch.2.2.1
+  have hPos : 0 < ((M : ℝ) - (d : ℝ)) / ((d : ℝ) * ((M : ℝ) - 1)) := hWelch.2.2.2
+  rw [hOrth i j hij, zero_pow (by norm_num)] at hLB
+  linarith
+
+/-- **Broadcast Redundancy Coherence Decay (`broadcastRedundancyCoherenceDecay`, P2 construction):**
+1. **Symmetric Orthogonal-Mode Bessel Bound:** If a unit vector `s : Fin d → ℝ` (`eucSqNorm s = 1`)
+   overlaps equally (`eucDot s (e k) = x`) with `K` orthonormal fragment modes `e : Fin K → Fin d → ℝ`,
+   then `(K : ℝ) * x ^ 2 ≤ 1`;
+2. **Explicit `1 / √K` Decay:** For every `ε > 0`, sufficiently large redundancy `K` forces
+   `1 / Real.sqrt K < ε`;
+3. **Unlimited Redundant Broadcast Forces Commuting Pointer States:** If `∀ K ≥ 1, K * x ^ 2 ≤ 1`,
+   then off-diagonal coherence vanishes strictly (`x = 0`). -/
+@[pillar P2 construction]
+theorem broadcastRedundancyCoherenceDecay :
+    (∀ {d K : ℕ} (s : Fin d → ℝ) (e : Fin K → Fin d → ℝ) (x : ℝ),
+      eucSqNorm s = 1 →
+      (∀ i j : Fin K, eucDot (e i) (e j) = if i = j then 1 else 0) →
+      (∀ k : Fin K, eucDot s (e k) = x) →
+      (K : ℝ) * x ^ 2 ≤ 1) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ K₀ : ℕ, ∀ K : ℕ, K₀ ≤ K → 1 ≤ K → 1 / Real.sqrt (K : ℝ) < ε) ∧
+    (∀ x : ℝ, (∀ K : ℕ, 1 ≤ K → (K : ℝ) * x ^ 2 ≤ 1) → x = 0) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro d K s e x hs hOrth hOverlap
+    let diff : Fin d → ℝ := fun j => s j - ∑ k : Fin K, x * e k j
+    have hDiffNonneg : 0 ≤ eucSqNorm diff := by
+      unfold eucSqNorm eucDot
+      exact Finset.sum_nonneg fun j _ => mul_self_nonneg (diff j)
+    have hDiffExpand : eucSqNorm diff = 1 - (K : ℝ) * x ^ 2 := by
+      have hCoord : ∀ j : Fin d,
+          diff j * diff j =
+            s j * s j - 2 * ∑ k : Fin K, x * (s j * e k j) +
+              ∑ k : Fin K, ∑ l : Fin K, (x * x) * (e k j * e l j) := by
+        intro j
+        dsimp only [diff]
+        have hSub :
+            (s j - ∑ k : Fin K, x * e k j) * (s j - ∑ k : Fin K, x * e k j) =
+              s j * s j - 2 * (s j * ∑ k : Fin K, x * e k j) +
+                (∑ k : Fin K, x * e k j) * (∑ l : Fin K, x * e l j) := by ring
+        rw [hSub, Finset.mul_sum, Finset.sum_mul_sum]
+        congr 1
+        · congr 1
+          congr 1
+          refine Finset.sum_congr rfl fun k _ => by ring
+        · refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by ring
+      have hSqSum :
+          eucSqNorm diff =
+            eucSqNorm s - 2 * ∑ k : Fin K, x * eucDot s (e k) +
+              ∑ k : Fin K, ∑ l : Fin K, (x * x) * eucDot (e k) (e l) := by
+        unfold eucSqNorm eucDot
+        calc ∑ j : Fin d, diff j * diff j
+            = ∑ j : Fin d,
+                (s j * s j - 2 * ∑ k : Fin K, x * (s j * e k j) +
+                  ∑ k : Fin K, ∑ l : Fin K, (x * x) * (e k j * e l j)) :=
+              Finset.sum_congr rfl fun j _ => hCoord j
+          _ = (∑ j : Fin d, s j * s j) -
+                2 * ∑ j : Fin d, ∑ k : Fin K, x * (s j * e k j) +
+                ∑ j : Fin d, ∑ k : Fin K, ∑ l : Fin K, (x * x) * (e k j * e l j) := by
+              rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+          _ = (∑ j : Fin d, s j * s j) -
+                2 * ∑ k : Fin K, x * (∑ j : Fin d, s j * e k j) +
+                ∑ k : Fin K, ∑ l : Fin K, (x * x) * (∑ j : Fin d, e k j * e l j) := by
+              congr 1
+              · congr 1
+                congr 1
+                rw [Finset.sum_comm]
+                refine Finset.sum_congr rfl fun k _ => by rw [← Finset.mul_sum]
+              · rw [Finset.sum_comm]
+                refine Finset.sum_congr rfl fun k _ => ?_
+                rw [Finset.sum_comm]
+                refine Finset.sum_congr rfl fun l _ => by rw [← Finset.mul_sum]
+      have hTerm2 : ∑ k : Fin K, x * eucDot s (e k) = (K : ℝ) * x ^ 2 := by
+        calc ∑ k : Fin K, x * eucDot s (e k)
+            = ∑ _k : Fin K, x * x := Finset.sum_congr rfl fun k _ => by rw [hOverlap k]
+          _ = (K : ℝ) * x ^ 2 := by simp [Finset.sum_const, nsmul_eq_mul, sq]
+      have hTerm3 : ∑ k : Fin K, ∑ l : Fin K, (x * x) * eucDot (e k) (e l) = (K : ℝ) * x ^ 2 := by
+        calc ∑ k : Fin K, ∑ l : Fin K, (x * x) * eucDot (e k) (e l)
+            = ∑ k : Fin K, ∑ l : Fin K, (x * x) * (if k = l then (1 : ℝ) else 0) :=
+              Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by rw [hOrth k l]
+          _ = ∑ _k : Fin K, x * x := by
+              refine Finset.sum_congr rfl fun k _ => ?_
+              simp
+          _ = (K : ℝ) * x ^ 2 := by simp [Finset.sum_const, nsmul_eq_mul, sq]
+      rw [hSqSum, hs, hTerm2, hTerm3]
+      ring
+    linarith
+  · intro ε hEps
+    obtain ⟨K₀, hK₀⟩ := exists_nat_gt (1 / ε ^ 2)
+    refine ⟨max K₀ 1, fun K hK _ => ?_⟩
+    have hKReal : 1 / ε ^ 2 < (K : ℝ) := lt_of_lt_of_le hK₀ (Nat.cast_le.mpr (le_trans (le_max_left _ _) hK))
+    have hKPos : (0 : ℝ) < (K : ℝ) := lt_trans (div_pos zero_lt_one (sq_pos_of_pos hEps)) hKReal
+    have hInvSq : 1 < ε ^ 2 * (K : ℝ) := by
+      have := mul_lt_mul_of_pos_right hKReal (sq_pos_of_pos hEps)
+      have hEq : 1 / ε ^ 2 * ε ^ 2 = 1 := by field_simp [hEps.ne']
+      linarith
+    have hSqrtLt : 1 < ε * Real.sqrt (K : ℝ) := by
+      have hProdPos : 0 ≤ ε * Real.sqrt (K : ℝ) := mul_nonneg hEps.le (Real.sqrt_nonneg _)
+      have hSqLt : (1 : ℝ) ^ 2 < (ε * Real.sqrt (K : ℝ)) ^ 2 := by
+        rw [one_pow, mul_pow, Real.sq_sqrt hKPos.le]
+        exact hInvSq
+      nlinarith
+    exact (div_lt_iff₀ (Real.sqrt_pos.mpr hKPos)).mpr hSqrtLt
+  · intro x hAll
+    by_contra hx
+    have hx2 : 0 < x ^ 2 := sq_pos_of_ne_zero hx
+    obtain ⟨K, hK⟩ := exists_nat_gt (1 / x ^ 2)
+    have hKPos : 1 ≤ K := by
+      by_contra hZero
+      have hK0 : K = 0 := by omega
+      rw [hK0, Nat.cast_zero] at hK
+      have : 0 < 1 / x ^ 2 := div_pos zero_lt_one hx2
+      linarith
+    have hBound := hAll K hKPos
+    have hMul : 1 < (K : ℝ) * x ^ 2 := by
+      have := mul_lt_mul_of_pos_right hK hx2
+      have hEq : 1 / x ^ 2 * x ^ 2 = 1 := by field_simp [hx]
+      linarith
+    linarith
+
 end Dao.Analysis.Operational
