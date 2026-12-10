@@ -620,7 +620,7 @@
       {
         "law_id": 5,
         "name": "诚实模世边界（模内 100% vs 模外敞开）",
-        "lean_anchor": "Dao.Core.SoundPrefixMonitor",
+        "lean_anchor": "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
         "rust_enforcement": "Empirical S2 FiberSplit dynamically appends PrecondNode::Refines leaves without mutating L0"
       }
     ]

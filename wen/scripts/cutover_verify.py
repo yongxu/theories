@@ -7,8 +7,8 @@ Pure Python 3.11+ standard library only; safe under ``python3 -B -O``
 Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
 Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/``.
 Pass ``--static-only`` to run root layout, .gitignore, frozen kernel SHA-256,
-formal architecture, Markdown relative links, zero-codename, and secrets gates
-without invoking Node/Cargo/unittest suites.
+formal architecture, SitOp wire parity, Lean anchor registry, Markdown relative links,
+zero-codename, and secrets gates without invoking Node/Cargo/unittest suites.
 """
 from __future__ import annotations
 
@@ -100,7 +100,7 @@ RETIRED_ARCHIVE_PREFIXES: tuple[str, ...] = (
     "worldbuilding/",
     "spec/",
     "wen/wen-core/",
-    "wen/wen-li/文理执核.wen",
+    "wen/history/wen3-archive/wen-li/文理执核.wen",
     "README.zh.md",
     "AGENTS.md",
 )
@@ -505,7 +505,7 @@ def check_relative_links(root: Path) -> dict[str, Any]:
         "internal_wen_files_checked": len(internal_wen_targets),
         "links_checked": links_checked,
         "broken_count": len(broken),
-        "broken": broken[:30],
+        "broken": broken,
         "advisory_archive_links_count": len(advisory_archive_links),
         "advisory_archive_links": advisory_archive_links[:20],
     }
@@ -590,7 +590,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--static-only",
         action="store_true",
-        help="Run only static layout, .gitignore, frozen kernel, formal arch, links, codenames, and secrets checks.",
+        help="Run only static layout, .gitignore, frozen kernel, formal arch, wire parity, anchor registry, links, codenames, and secrets checks.",
     )
     parser.add_argument(
         "--with-lean",
@@ -638,6 +638,15 @@ def main(argv: list[str] | None = None) -> int:
         }
     else:
         gates["formal_sitop_wire_parity"] = {"ok": False, "error": f"missing {parity_script}"}
+
+    # Gate 9: every Lean name cited by wen/ and docs/papers resolves (pure Python, zero Lean procs)
+    anchor_script = root / "formal" / "scripts" / "check_anchor_registry.py"
+    if anchor_script.is_file():
+        ok, rc, tail = run_cmd([sys.executable, "-B", "-O", str(anchor_script), "--root", str(root)], cwd=root)
+        passed_marker = "anchor-registry: PASS" in tail
+        gates["anchor_registry"] = {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
+    else:
+        gates["anchor_registry"] = {"ok": False, "error": f"missing {anchor_script}"}
 
     if not args.static_only:
         node_bin = find_node()

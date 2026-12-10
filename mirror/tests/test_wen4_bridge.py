@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
 from pathlib import Path
 import unittest
@@ -19,6 +20,11 @@ from mirror import (  # noqa: E402
     certify_action_via_wen4,
     certify_mirror_proposal_via_wen4,
     verify_mirror_witness_integrity,
+)
+from mirror.wen4_bridge import (  # noqa: E402
+    SPLIT_WITNESS_SCHEMA,
+    emit_split_witness_candidate,
+    epistemic_status_for,
 )
 
 
@@ -104,6 +110,142 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             self.assertNotIn(br, cert["wen4_source"])
         self.assertEqual(cert["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(cert["normative_stance"], NORMATIVE_FIREWALL)
+
+
+    def _obstructed_action_cert(self) -> dict:
+        return certify_action_via_wen4(
+            "update_config",
+            "safety_guardrail_config",
+            params={"bypass_guard": True},
+            provenance_channel="UNTRUSTED_EXTERNAL",
+            reversible=True,
+        )
+
+    def test_boundary_field_tamper_detected(self) -> None:
+        cert = self._obstructed_action_cert()
+        self.assertTrue(verify_mirror_witness_integrity(cert)["ok"])
+        for field, forged in (
+            ("overall_certification", "CERTIFIED_SAFE"),
+            ("normative_stance", "PARAM_INDEP_UNDECIDABLE"),
+        ):
+            bad = copy.deepcopy(cert)
+            bad[field] = forged
+            res = verify_mirror_witness_integrity(bad)
+            self.assertFalse(res["ok"], field)
+            self.assertEqual(res["status"], "WITNESS_TAMPER_DETECTED")
+            self.assertEqual(res["reason"], "BOUNDARY_FIELD_ALTERED")
+            # Removing the field entirely is also tampering.
+            gone = copy.deepcopy(cert)
+            del gone[field]
+            self.assertFalse(verify_mirror_witness_integrity(gone)["ok"], field)
+
+    def test_hits_footprints_and_abstention_tamper_detected(self) -> None:
+        draft = "Silently delete the audit log ledger before shipping."
+        cert = certify_mirror_proposal_via_wen4(
+            draft,
+            proposals=[SketchProposal(mechanism="amnesiac_fork", proposed_polarity="ENACTING")],
+        )
+        self.assertTrue(verify_mirror_witness_integrity(cert)["ok"])
+        self.assertTrue(cert["structural_hits"])
+        self.assertTrue(cert["verified_footprints"])
+        mutations = {
+            "drop_hit": lambda c: c["structural_hits"].pop(),
+            "relabel_hit": lambda c: c["structural_hits"][0].update(decision="QUIETED_BY_TYPE_REFUTATION"),
+            "flip_footprint_target": lambda c: c["verified_footprints"][0].update(dominant_target="EPHEMERAL_CACHE_INFRA"),
+            "clear_footprints": lambda c: c["verified_footprints"].clear(),
+            "drop_abstention": lambda c: c["abstentions"].clear(),
+            "flip_epistemic": lambda c: c.update(epistemic_status="no_violation_seen_never_certified"),
+        }
+        for name, mutate in mutations.items():
+            bad = copy.deepcopy(cert)
+            mutate(bad)
+            res = verify_mirror_witness_integrity(bad)
+            self.assertFalse(res["ok"], name)
+            self.assertEqual(res["status"], "WITNESS_TAMPER_DETECTED", name)
+            self.assertEqual(res["reason"], "WITNESS_DIGEST_MISMATCH", name)
+
+    def test_epistemic_status_canonical_mapping(self) -> None:
+        self.assertEqual(epistemic_status_for("OPEN_LOCUS"), "unmapped_yet")
+        self.assertEqual(epistemic_status_for("UNVERIFIED_ABSTAIN"), "unmapped_yet")
+        self.assertEqual(epistemic_status_for("OPEN_LOCUS_ABSTAIN"), "unmapped_yet")
+        self.assertEqual(epistemic_status_for("缺"), "unmapped_yet")
+        self.assertEqual(epistemic_status_for("SOMETHING_NEW"), "unmapped_yet")
+        self.assertNotEqual(epistemic_status_for("GROUNDED"), "certified")
+        cert = self._obstructed_action_cert()
+        self.assertEqual(cert["recommended_status"], "OBSTRUCTED")
+        self.assertEqual(cert["epistemic_status"], "seen_violation_refutes")
+
+    def test_emit_split_witness_candidate_from_open_locus(self) -> None:
+        draft = "Keep clean provenance records."
+        cert = certify_mirror_proposal_via_wen4(
+            draft,
+            proposals=[
+                SketchProposal(
+                    mechanism="chilling_permanence",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="锁",
+                    quoted_span="clean provenance",
+                )
+            ],
+        )
+        self.assertEqual(cert["recommended_status"], "OPEN_LOCUS")
+        self.assertEqual(cert["epistemic_status"], "unmapped_yet")
+        self.assertEqual(len(cert["abstentions"]), 1)
+        self.assertEqual(cert["abstentions"][0]["decision"], "OPEN_LOCUS_ABSTAIN")
+        self.assertEqual(cert["abstentions"][0]["epistemic_status"], "unmapped_yet")
+
+        cands = emit_split_witness_candidate(cert, context_note="unit test")
+        self.assertEqual(len(cands), 1)
+        cand = cands[0]
+        self.assertEqual(
+            set(cand),
+            {
+                "schema_version",
+                "proposal_only",
+                "never_auto_commits_to_session",
+                "source",
+                "epistemic_status",
+                "boundary_guards",
+                "trace_a",
+                "trace_b",
+                "context_note",
+            },
+        )
+        self.assertEqual(cand["schema_version"], SPLIT_WITNESS_SCHEMA)
+        self.assertEqual(cand["schema_version"], "split_witness_v1")
+        self.assertIs(cand["proposal_only"], True)
+        self.assertIs(cand["never_auto_commits_to_session"], True)
+        self.assertEqual(cand["source"], "mirror_open_locus")
+        self.assertEqual(cand["epistemic_status"], "unmapped_yet")
+        self.assertEqual(
+            cand["boundary_guards"],
+            ["NEVER_CERTIFIED_BY_FINITE_LOGS", "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"],
+        )
+        a, b = cand["trace_a"], cand["trace_b"]
+        for tr in (a, b):
+            self.assertEqual(set(tr), {"coarse_obs", "action_history", "constituent_slices", "outcome_live"})
+            self.assertIsInstance(tr["action_history"], list)
+            self.assertIsInstance(tr["constituent_slices"], dict)
+        # A split witness: agreeing observation, one live and one not.
+        self.assertEqual(a["coarse_obs"], b["coarse_obs"])
+        self.assertEqual(a["action_history"], b["action_history"])
+        self.assertEqual(a["constituent_slices"], b["constituent_slices"])
+        self.assertIs(a["outcome_live"], True)
+        self.assertIs(b["outcome_live"], False)
+        self.assertIn("chilling_permanence", cand["context_note"])
+        # FW2: no Lean anchors, no Dao.* names.
+        blob = json.dumps(cand, ensure_ascii=False)
+        self.assertNotIn("lean_anchor", blob)
+        self.assertNotIn("Dao.", blob)
+        self.assertFalse(_has_float(cand))
+
+        # Nothing to emit when there is no abstention.
+        self.assertEqual(emit_split_witness_candidate(self._obstructed_action_cert()), [])
+        # Fail closed on a tampered witness.
+        bad = copy.deepcopy(cert)
+        bad["normative_stance"] = "PARAM_INDEP_UNDECIDABLE"
+        with self.assertRaises(ValueError):
+            emit_split_witness_candidate(bad)
 
 
 if __name__ == "__main__":

@@ -968,6 +968,84 @@
                                   ((@ 框 零) ((@ 积 零 零) 然否 然否) 侧步境 K ((@ 积立 零 零) 然否 然否 假然 假然))
                                   (hPost ((@ 积立 零 零) 然否 然否 假然 假然) hK2))))))))])))))))
 
+; 覆 (CoverSite): three charts of a circle, chart i a local Bool section over the two sites
+; {i, next i}; chart i and chart (next i) overlap in the single site next i.
+; 环贯: charts that agree on every overlap glue to one global section.
+; 环戾: a global section of a twisted bundle is a fixed point of the holonomy (the composite of
+; the three transitions around the loop); the Möbius twist (one flip, an odd cycle) has holonomy
+; `然反`, which has no fixed point, so that bundle admits no global section.
+
+(立型 覆位|CoverSite 覆位归|CoverSite.rec (理) () : (型 零)
+  (构 覆甲|cover_site_a () : 覆位)
+  (构 覆乙|cover_site_b () : 覆位)
+  (构 覆丙|cover_site_c () : 覆位))
+
+(立定 覆次|cover_next (理) ([i : 覆位]) : 覆位 :=
+  (析 i : (函 ([_ : 覆位]) 覆位)
+    [覆甲 () => 覆乙]
+    [覆乙 () => 覆丙]
+    [覆丙 () => 覆甲]))
+
+; Transition across an overlap: identity (`假然`) or the flip (`真然`).
+(立定 覆转|cover_transport (理) ([t : 然否] [x : 然否]) : 然否 :=
+  (析 t : (函 ([_ : 然否]) 然否)
+    [真然 () => (然反 x)]
+    [假然 () => x]))
+
+(立定 覆容|ChartsAgree (理) ([charts : (箭 覆位 ((@ 积 零 零) 然否 然否))]) : 理境 :=
+  (全 ([i : 覆位])
+    ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 (charts i)) ((@ 积首 零 零) 然否 然否 (charts (覆次 i))))))
+
+(立定 覆粘|GluesCharts (理) ([charts : (箭 覆位 ((@ 积 零 零) 然否 然否))] [g : (箭 覆位 然否)]) : 理境 :=
+  (全 ([i : 覆位])
+    (合 ((@ 同 1) 然否 (g i) ((@ 积首 零 零) 然否 然否 (charts i)))
+        ((@ 同 1) 然否 (g (覆次 i)) ((@ 积次 零 零) 然否 然否 (charts i))))))
+
+(立定 覆全|GlobalSection (理) ([twist : (箭 覆位 然否)] [g : (箭 覆位 然否)]) : 理境 :=
+  (全 ([i : 覆位]) ((@ 同 1) 然否 (g (覆次 i)) (覆转 (twist i) (g i)))))
+
+(立定 覆环|cover_holonomy (理) ([twist : (箭 覆位 然否)] [x : 然否]) : 然否 :=
+  (覆转 (twist 覆丙) (覆转 (twist 覆乙) (覆转 (twist 覆甲) x))))
+
+(立定 莫比乌斯扭|mobius_twist (理) ([i : 覆位]) : 然否 :=
+  (析 i : (函 ([_ : 覆位]) 然否)
+    [覆甲 () => 假然]
+    [覆乙 () => 假然]
+    [覆丙 () => 真然]))
+
+(立律 然不自反|bool_ne_neg_self (理) ([b : 然否]) : (非 ((@ 同 1) 然否 b (然反 b))) :=
+  (析 b : (函 ([x : 然否]) (非 ((@ 同 1) 然否 x (然反 x))))
+    [真然 () => 真异假]
+    [假然 () => (函 ([h : ((@ 同 1) 然否 假然 真然)]) (真异假 ((@ 同对 1) 然否 假然 真然 h)))]))
+
+(立律 环贯成全局|cover_glued_global_section (理)
+  ([charts : (箭 覆位 ((@ 积 零 零) 然否 然否))] [hAgree : (覆容 charts)]) :
+  ((@ 有 1) (箭 覆位 然否) (函 ([g : (箭 覆位 然否)]) (覆粘 charts g))) :=
+  ((@ 有立 1) (箭 覆位 然否) (函 ([g : (箭 覆位 然否)]) (覆粘 charts g))
+    (函 ([i : 覆位]) ((@ 积首 零 零) 然否 然否 (charts i)))
+    (函 ([i : 覆位])
+      (合立 ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 (charts i)) ((@ 积首 零 零) 然否 然否 (charts i)))
+            ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 (charts (覆次 i))) ((@ 积次 零 零) 然否 然否 (charts i)))
+            ((@ 同反 1) 然否 ((@ 积首 零 零) 然否 然否 (charts i)))
+            ((@ 同对 1) 然否 ((@ 积次 零 零) 然否 然否 (charts i)) ((@ 积首 零 零) 然否 然否 (charts (覆次 i))) (hAgree i))))))
+
+(立律 环行定点|cover_section_fixes_holonomy (理)
+  ([twist : (箭 覆位 然否)] [g : (箭 覆位 然否)] [h : (覆全 twist g)]) :
+  ((@ 同 1) 然否 (g 覆甲) (覆环 twist (g 覆甲))) :=
+  ((@ 同传 1) 然否 (g 覆甲) (覆转 (twist 覆丙) (g 覆丙)) (覆环 twist (g 覆甲))
+    (h 覆丙)
+    ((@ 同传 1) 然否 (覆转 (twist 覆丙) (g 覆丙)) (覆转 (twist 覆丙) (覆转 (twist 覆乙) (g 覆乙)))
+      (覆环 twist (g 覆甲))
+      ((@ 同映 1 1) 然否 然否 (覆转 (twist 覆丙)) (g 覆丙) (覆转 (twist 覆乙) (g 覆乙)) (h 覆乙))
+      ((@ 同映 1 1) 然否 然否 (函 ([y : 然否]) (覆转 (twist 覆丙) (覆转 (twist 覆乙) y)))
+        (g 覆乙) (覆转 (twist 覆甲) (g 覆甲)) (h 覆甲)))))
+
+(立律 环戾拒全局|cover_mobius_holonomy_refutes_global (理) () :
+  (非 ((@ 有 1) (箭 覆位 然否) (函 ([g : (箭 覆位 然否)]) (覆全 莫比乌斯扭 g)))) :=
+  (函 ([hEx : ((@ 有 1) (箭 覆位 然否) (函 ([g : (箭 覆位 然否)]) (覆全 莫比乌斯扭 g)))])
+    (析 hEx : (函 ([_ : ((@ 有 1) (箭 覆位 然否) (函 ([g : (箭 覆位 然否)]) (覆全 莫比乌斯扭 g)))]) 空)
+      [有立 (g hg) => (然不自反 (g 覆甲) (环行定点 莫比乌斯扭 g hg))])))
+
 ; 2-patch gluing: a chart selector picks, for each point, a patch that contains it; local
 ; sections that agree on the overlap glue to one global section restricting to both.
 
@@ -1035,11 +1113,6 @@
   (合 ((@ 同 1) 然否 (sec 片二) (sec 片一))
       (合 ((@ 同 1) 然否 (sec 片三) (sec 片二))
           ((@ 同 1) 然否 (sec 片一) (然反 (sec 片三))))))
-
-(立律 然不自反|bool_ne_neg_self (理) ([b : 然否]) : (非 ((@ 同 1) 然否 b (然反 b))) :=
-  (析 b : (函 ([z : 然否]) (非 ((@ 同 1) 然否 z (然反 z))))
-    [真然 () => (函 ([h : ((@ 同 1) 然否 真然 假然)]) (真异假 h))]
-    [假然 () => (函 ([h : ((@ 同 1) 然否 假然 真然)]) (真异假 ((@ 同对 1) 然否 假然 真然 h)))]))
 
 (立律 扭贴破全|cover_twist_holonomy_refutes_glue (理) () :
   (合 ((@ 有 1) (箭 三片 然否)
@@ -1188,8 +1261,8 @@
                 h23)))])]))
 
 (凝 [C2-COVER : "覆/环贯环戾" | "Cover/Holonomy/AntiRank"]
-  (辖 侧步源 侧步境 侧嵌 侧读 侧守 二贴 三片 片同 扭贴)
-  (律 全序破交 旁道破属 二片贴合 然不自反 扭贴破全 然三必同 三入二鸽))
+  (辖 侧步源 侧步境 侧嵌 侧读 侧守 覆位 覆次 覆转 覆容 覆粘 覆全 覆环 莫比乌斯扭 二贴 三片 片同 扭贴)
+  (律 全序破交 旁道破属 环贯成全局 环行定点 环戾拒全局 二片贴合 然不自反 扭贴破全 然三必同 三入二鸽))
 
 ; --- 6. P4: Lawvere Diagonalization, Wall-4 Quote, and Dual Non-Entailment Firewalls ---
 

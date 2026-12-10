@@ -36,6 +36,27 @@ LEAN_ANCHORS: dict[str, str] = {
 
 _FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")
 
+ENGINE_LIVE = "LIVE_SEED_WASM"
+ENGINE_FALLBACK = "STATIC_FALLBACK_NO_WASM"
+
+
+class Wen4BridgeCheckError(AssertionError):
+    """A live WASM cross-check disagreed with the exact Python / Lean-side prediction.
+
+    Subclasses `AssertionError` for backward compatibility, but is always raised
+    explicitly, so `python3 -O` (which strips `assert`) cannot skip the check.
+    """
+
+
+def _require(cond: object, msg: str) -> None:
+    if not cond:
+        raise Wen4BridgeCheckError(msg)
+
+
+def _live_verified(mode: str, checks_executed: int) -> bool:
+    """A `*_verified` flag is true only if the live engine ran and its checks executed."""
+    return mode == ENGINE_LIVE and checks_executed > 0
+
 
 def _assert_no_floats(obj: object, path: str = "$") -> None:
     if isinstance(obj, float):
@@ -82,9 +103,9 @@ def _invoke_seed_or_fallback(
     sb = _import_seed_bridge()
     try:
         resp = sb.invoke_seed_op(op, payload, wasm_path=wasm_path)
-        return "LIVE_SEED_WASM", resp
+        return ENGINE_LIVE, resp
     except sb.SeedWasmMissingError:
-        return "STATIC_FALLBACK_NO_WASM", None
+        return ENGINE_FALLBACK, None
 
 
 def verify_f5_bayes_roundtrip(*, wasm_path: str | Path | None = None) -> dict[str, Any]:
@@ -113,9 +134,13 @@ def verify_f5_bayes_roundtrip(*, wasm_path: str | Path | None = None) -> dict[st
 
     wasm_exact_fixed = None
     wasm_post_00 = None
+    checks = 0
     if wasm_resp is not None:
-        if not (wasm_resp.get("ok") is True and wasm_resp.get("exact_prior_fixed") is True):
-            raise AssertionError(f"Op 15 f5_bayes failed: {wasm_resp}")
+        _require(
+            wasm_resp.get("ok") is True and wasm_resp.get("exact_prior_fixed") is True,
+            f"Op 15 f5_bayes failed: {wasm_resp}",
+        )
+        checks += 1
         wasm_exact_fixed = bool(wasm_resp.get("exact_prior_fixed"))
         row0 = wasm_resp["recovery_rows"][0]
         weights0 = [e["weight"] if isinstance(e, dict) else e for e in row0.get("weights", row0.get("entries", []))]
@@ -129,6 +154,8 @@ def verify_f5_bayes_roundtrip(*, wasm_path: str | Path | None = None) -> dict[st
         "python_posterior_00": _fmt_frac(py_post_00),
         "wasm_exact_prior_fixed": wasm_exact_fixed,
         "wasm_posterior_00": wasm_post_00,
+        "live_checks_executed": checks,
+        "live_verified": _live_verified(mode, checks),
         "lean_anchor": LEAN_ANCHORS["f5_corr_tv"],
         "certification_boundary": CERTIFICATION_BOUNDARY,
         "normative_boundary": NORMATIVE_BOUNDARY,
@@ -158,6 +185,7 @@ def verify_f7_interval_and_diff_roundtrip(*, wasm_path: str | Path | None = None
         wasm_path=wasm_path,
     )
 
+    checks = 0
     if wasm_diff is not None:
         _, wasm_guard = _invoke_seed_or_fallback(
             16,
@@ -174,11 +202,29 @@ def verify_f7_interval_and_diff_roundtrip(*, wasm_path: str | Path | None = None
             {"mode": "compare_eta_star", "relation": "lt", "mu": {"lo": "693/1000", "hi": "694/1000"}, "eta": "3/2"},
             wasm_path=wasm_path,
         )
-        assert wasm_diff.get("ok") is True and wasm_diff.get("symbolic_val") == _fmt_frac(expr_val)
-        assert wasm_diff.get("symbolic_deriv_val") == _fmt_frac(deriv_val)
-        assert wasm_guard and wasm_guard.get("error_code") == "DOMAIN_GUARD_NONPOS_LN" and wasm_guard.get("verdict") == "悖"
-        assert wasm_overlap and wasm_overlap.get("verdict") == "缺"
-        assert wasm_eta and wasm_eta.get("verdict") == "逾"
+        _require(
+            wasm_diff.get("ok") is True and wasm_diff.get("symbolic_val") == _fmt_frac(expr_val),
+            f"Op 16 diff_ring value mismatch: {wasm_diff}",
+        )
+        _require(
+            wasm_diff.get("symbolic_deriv_val") == _fmt_frac(deriv_val),
+            f"Op 16 diff_ring derivative mismatch: {wasm_diff}",
+        )
+        _require(
+            wasm_guard
+            and wasm_guard.get("error_code") == "DOMAIN_GUARD_NONPOS_LN"
+            and wasm_guard.get("verdict") == "悖",
+            f"Op 16 ln domain guard mismatch: {wasm_guard}",
+        )
+        _require(
+            wasm_overlap and wasm_overlap.get("verdict") == "缺",
+            f"Op 16 overlapping-interval verdict mismatch: {wasm_overlap}",
+        )
+        _require(
+            wasm_eta and wasm_eta.get("verdict") == "逾",
+            f"Op 16 compare_eta_star verdict mismatch: {wasm_eta}",
+        )
+        checks += 5
 
     out = {
         "ok": True,
@@ -187,6 +233,8 @@ def verify_f7_interval_and_diff_roundtrip(*, wasm_path: str | Path | None = None
         "symbolic_deriv_val": _fmt_frac(deriv_val),
         "overlap_verdict": "缺",
         "domain_guard": "DOMAIN_GUARD_NONPOS_LN",
+        "live_checks_executed": checks,
+        "live_verified": _live_verified(mode, checks),
         "lean_anchors": [LEAN_ANCHORS["diff_ring"], LEAN_ANCHORS["f7_overlap"]],
         "certification_boundary": CERTIFICATION_BOUNDARY,
         "normative_boundary": NORMATIVE_BOUNDARY,
@@ -223,11 +271,20 @@ def verify_cyclic_feedback_roundtrip(
         },
         wasm_path=wasm_path,
     )
+    checks = 0
     if wasm_resp is not None:
-        assert wasm_resp.get("ok") is True
-        assert bool(wasm_resp.get("stable")) == stable
+        _require(wasm_resp.get("ok") is True, f"Op 17 cyclic_feedback failed: {wasm_resp}")
+        _require(
+            bool(wasm_resp.get("stable")) == stable,
+            f"Op 17 stability mismatch: WASM {wasm_resp.get('stable')} != {stable}",
+        )
+        checks += 2
         if stable:
-            assert wasm_resp.get("fixed_point") == fp, f"WASM {wasm_resp.get('fixed_point')} != {fp}"
+            _require(
+                wasm_resp.get("fixed_point") == fp,
+                f"WASM {wasm_resp.get('fixed_point')} != {fp}",
+            )
+            checks += 1
 
     out = {
         "ok": True,
@@ -235,6 +292,8 @@ def verify_cyclic_feedback_roundtrip(
         "stable": stable,
         "fixed_point": fp,
         "loop_gain": _fmt_frac(prod),
+        "live_checks_executed": checks,
+        "live_verified": _live_verified(mode, checks),
         "lean_anchor": LEAN_ANCHORS["cyclic_gain"],
         "certification_boundary": CERTIFICATION_BOUNDARY,
         "normative_boundary": NORMATIVE_BOUNDARY,
@@ -248,6 +307,7 @@ def verify_quantum_f6_roundtrip(*, wasm_path: str | Path | None = None) -> dict[
     mode, luders = _invoke_seed_or_fallback(
         18, {"mode": "luders_measure", "rho": "plus"}, wasm_path=wasm_path
     )
+    checks = 0
     if luders is not None:
         _, chsh = _invoke_seed_or_fallback(18, {"mode": "bell_chsh"}, wasm_path=wasm_path)
         _, petz = _invoke_seed_or_fallback(
@@ -255,17 +315,32 @@ def verify_quantum_f6_roundtrip(*, wasm_path: str | Path | None = None) -> dict[
             {"mode": "petz_recovery", "prior_p": "1/2", "state_kind": "plus", "request_classical_pinsker": True},
             wasm_path=wasm_path,
         )
-        assert luders.get("ok") is True and luders.get("includes_measurement_backaction") is True
-        assert chsh and chsh.get("ok") is True and chsh.get("exceeds_classical_bound") is True
-        assert petz and petz.get("classical_pinsker_refused") is True
-        assert petz.get("error_code") == "E-QUANTUM-NO-CLASSICAL-PINSKER"
+        _require(
+            luders.get("ok") is True and luders.get("includes_measurement_backaction") is True,
+            f"Op 18 luders_measure failed: {luders}",
+        )
+        _require(
+            chsh and chsh.get("ok") is True and chsh.get("exceeds_classical_bound") is True,
+            f"Op 18 bell_chsh failed: {chsh}",
+        )
+        _require(
+            petz
+            and petz.get("classical_pinsker_refused") is True
+            and petz.get("error_code") == "E-QUANTUM-NO-CLASSICAL-PINSKER",
+            f"Op 18 petz_recovery classical-Pinsker refusal failed: {petz}",
+        )
+        checks += 3
 
+    live = _live_verified(mode, checks)
     out = {
         "ok": True,
         "engine_mode": mode,
-        "luders_backaction_verified": True,
-        "bell_chsh_exceeds_classical": True,
-        "petz_classical_pinsker_refused": True,
+        # These three are WASM-side observations; with no live engine they were not checked.
+        "luders_backaction_verified": live,
+        "bell_chsh_exceeds_classical": live,
+        "petz_classical_pinsker_refused": live,
+        "live_checks_executed": checks,
+        "live_verified": live,
         "lean_anchor": LEAN_ANCHORS["quantum_f6"],
         "certification_boundary": CERTIFICATION_BOUNDARY,
         "normative_boundary": NORMATIVE_BOUNDARY,
@@ -289,8 +364,14 @@ def verify_wave23_seed_ops_roundtrip(*, wasm_path: str | Path | None = None) -> 
         },
         wasm_path=wasm_path,
     )
+    drift_checks = 0
+    inter_checks = 0
     if s2 is not None:
-        assert s2.get("ok") is True and s2.get("stage") == "DECOMPRESS_LOCALIZED"
+        _require(
+            s2.get("ok") is True and s2.get("stage") == "DECOMPRESS_LOCALIZED",
+            f"Op 15 drift_ladder stage 1 mismatch: {s2}",
+        )
+        drift_checks += 1
         _, s3 = _invoke_seed_or_fallback(
             15,
             {
@@ -305,7 +386,11 @@ def verify_wave23_seed_ops_roundtrip(*, wasm_path: str | Path | None = None) -> 
             },
             wasm_path=wasm_path,
         )
-        assert s3 and s3.get("stage") == "ESCALATE_ENDOGENOUS_GENESIS"
+        _require(
+            s3 and s3.get("stage") == "ESCALATE_ENDOGENOUS_GENESIS",
+            f"Op 15 drift_ladder escalation mismatch: {s3}",
+        )
+        drift_checks += 1
         _, inter = _invoke_seed_or_fallback(
             15,
             {
@@ -318,14 +403,23 @@ def verify_wave23_seed_ops_roundtrip(*, wasm_path: str | Path | None = None) -> 
             },
             wasm_path=wasm_path,
         )
-        assert inter and inter.get("ok") is True and inter.get("regime") == "JOINT_MIRROR_RESTORED"
-        assert inter.get("strict_complementary_lift") is True
+        _require(
+            inter
+            and inter.get("ok") is True
+            and inter.get("regime") == "JOINT_MIRROR_RESTORED"
+            and inter.get("strict_complementary_lift") is True,
+            f"Op 15 intersubjective_mirror mismatch: {inter}",
+        )
+        inter_checks += 1
 
     out = {
         "ok": True,
         "engine_mode": mode,
-        "drift_ladder_verified": True,
-        "intersubjective_mirror_verified": True,
+        # True only when the live WASM engine ran and every check above executed and held.
+        "drift_ladder_verified": _live_verified(mode, drift_checks),
+        "intersubjective_mirror_verified": _live_verified(mode, inter_checks),
+        "live_checks_executed": drift_checks + inter_checks,
+        "live_verified": _live_verified(mode, drift_checks) and _live_verified(mode, inter_checks),
         "lean_anchors": [LEAN_ANCHORS["drift_ladder"], LEAN_ANCHORS["intersubjective"]],
         "certification_boundary": CERTIFICATION_BOUNDARY,
         "normative_boundary": NORMATIVE_BOUNDARY,
@@ -400,18 +494,33 @@ def verify_dsrat_farkas_certificate(cert: dict[str, Any]) -> dict[str, Any]:
     _assert_no_floats(cert)
     if cert.get("schema") != "wen4-dsrat-farkas-v1":
         return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "BAD_SCHEMA"}
-    for entry in (cert.get("rationals") or {}).values():
+    rationals = cert.get("rationals")
+    if not isinstance(rationals, dict) or not rationals:
+        return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "MISSING_RATIONALS"}
+    for entry in rationals.values():
+        if not isinstance(entry, dict):
+            return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "MALFORMED_RATIONAL"}
+        num = entry.get("num")
         den = entry.get("den")
-        if not isinstance(den, int) or den <= 0:
+        if isinstance(num, bool) or not isinstance(num, int):
+            return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "NON_INTEGER_NUMERATOR"}
+        if isinstance(den, bool) or not isinstance(den, int) or den <= 0:
             return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "NONPOSITIVE_DENOM"}
-        rebuilt = Fraction(entry["num"], den)
-        if _fmt_frac(rebuilt) != entry.get("rat"):
+        rebuilt = Fraction(num, den)
+        if rebuilt.numerator != num or rebuilt.denominator != den or _fmt_frac(rebuilt) != entry.get("rat"):
             return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "UNREDUCED_RATIONAL"}
     if str(cert.get("cert_digest", "")) != _dsrat_digest(cert):
         return {"ok": False, "status": "DSRAT_CERT_TAMPERED", "reason": "DIGEST_MISMATCH"}
     return {
         "ok": True,
         "status": "DSRAT_CERT_VERIFIED",
+        # Honest scope: this checks that each entry is a reduced exact rational and that the
+        # unkeyed SHA-256 digest matches. It does not re-check any Farkas inequality or
+        # dual multiplier, nor that the named Lean anchors exist or entail these values;
+        # an unkeyed digest detects edits, it does not authenticate who wrote the cert.
+        "verification_scope": "REDUCED_RATIONALS_AND_DIGEST_ONLY",
+        "farkas_inequalities_checked": False,
+        "lean_anchors_checked": False,
         "certification_boundary": CERTIFICATION_BOUNDARY,
         "normative_boundary": NORMATIVE_BOUNDARY,
     }

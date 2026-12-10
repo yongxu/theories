@@ -7,9 +7,10 @@ use daoli_kernel_v2::{
     DeclKindV2, Env, KernelBudget, KernelErrorV2, Sha256, Term, WallTaint,
 };
 use daoli_wen_core::{
-    export_workspace_pure_s1_with_report, format_ratio_x100, parse_module, project_module,
-    verify_coalescence, verify_coalescence_strict, verify_keyword_bijection, ElaboratedWorkspace,
-    Elaborator, ExclusionReason, Module, Skin, WenCoreError,
+    export_workspace_pure_s1_with_report, format_ratio_x100, parse_module,
+    parse_module_with_skin_map, project_module, project_module_pure, verify_coalescence,
+    verify_coalescence_strict, verify_keyword_bijection, ElaboratedWorkspace, Elaborator,
+    ExclusionReason, Module, Skin, SkinMap, SkinRegistry, WenCoreError,
 };
 
 /// Canonical contract IDs, in elaboration order; each must match one node `id` in
@@ -55,6 +56,7 @@ const C2_SRC: &str = include_str!("../../../wen-core/02_c2_emergence_and_genesis
 const C3_SRC: &str = include_str!("../../../wen-core/03_c3_compression_and_iso.wenc");
 const C4_SRC: &str = include_str!("../../../wen-core/04_c4_complete_tree.wenc");
 const SPEC_JSON: &str = include_str!("../../../spec/compression_tree_v1.json");
+const SKIN_MAP_JSON: &str = include_str!("../../../wen-core/skin_map.json");
 
 fn parse_zh_modules() -> [Module; 5] {
     [
@@ -364,6 +366,40 @@ fn gate2_negative_fail_closed() {
         }
         other => panic!("expected E-WALL4-STRATA, got: {:?}", other),
     }
+
+    // (h) `立封` (`opaque`, `transparent: false`) is an abstraction barrier: proving a
+    // definitional equality by unfolding it via `Eq.refl` is rejected by daoli-kernel-v2, while the
+    // same proof against the transparent `立定` twin is accepted.
+    const SEAL_BASE: &str = r#"
+        (立型 真|True 真归|True.rec (理) () : 理境
+          (构 真立|True.intro () : 真))
+        (立型 同|Eq 同归|Eq.rec [u] (理) ([A : (界 u)] [a : A]) : (箭 A 理境)
+          (构 同反|Eq.refl () : ((@ 同 u) A a a)))
+        (立型 然否|Bool 然归|Bool.rec (理) () : (型 零)
+          (构 真然|Bool.true () : 然否)
+          (构 假然|Bool.false () : 然否))
+    "#;
+    let seal_src = format!(
+        "{}\n(立封 封真|sealed_true (理) () : 然否 := 真然)\n\
+         (立律 拆封|unseal_by_refl (理) () : ((@ 同 1) 然否 封真 真然) := ((@ 同反 1) 然否 真然))",
+        SEAL_BASE
+    );
+    let m_seal = parse_module(&seal_src, Skin::Zh).expect("parse seal_src");
+    match Elaborator::elaborate_modules(&[&m_seal], &mut budget) {
+        Err(WenCoreError::KernelInDecl {
+            decl,
+            err: KernelErrorV2::TypeMismatch { .. },
+        }) => assert_eq!(decl, "unseal_by_refl"),
+        other => panic!("unfolding an opaque must fail with TypeMismatch, got: {:?}", other),
+    }
+    let open_src = format!(
+        "{}\n(立定 开真|open_true (理) () : 然否 := 真然)\n\
+         (立律 开证|open_by_refl (理) () : ((@ 同 1) 然否 开真 真然) := ((@ 同反 1) 然否 真然))",
+        SEAL_BASE
+    );
+    let m_open = parse_module(&open_src, Skin::Zh).expect("parse open_src");
+    Elaborator::elaborate_modules(&[&m_open], &mut budget)
+        .expect("the transparent twin unfolds by delta and is accepted");
 }
 
 type ContractSignature = (String, String, String, Vec<ConstId>, Vec<ConstId>);
@@ -511,12 +547,154 @@ fn gate3_dual_skin_bijective_dcert_sha256_identity() {
     }
     println!("GATE3_DCERT_IDENTICAL_THEOREMS={}", checked);
 
+    // --- Pure single-skin projection through the external SkinMap (zero cross-language leak) ---
+    let regenerated = SkinMap::from_registry(&ws_zh.skin_registry).expect("registry is bijective");
+    if let Some(path) = std::env::var_os("WEN_CORE_WRITE_SKIN_MAP") {
+        std::fs::write(&path, regenerated.to_json()).expect("write WEN_CORE_WRITE_SKIN_MAP");
+        println!("SKIN_MAP_WRITTEN={}", regenerated.to_json().len());
+        return;
+    }
+    let skin_map = SkinMap::from_json(SKIN_MAP_JSON).expect("wen/wen-core/skin_map.json parses");
+    skin_map
+        .verify_registry(&ws_zh.skin_registry)
+        .expect("skin_map.json agrees with the elaborated registry");
+    assert_eq!(
+        regenerated.to_json(),
+        SKIN_MAP_JSON,
+        "wen/wen-core/skin_map.json is stale; regenerate it from SkinMap::from_registry(..).to_json()"
+    );
+    assert_eq!(skin_map, regenerated);
+    let en_globals: Vec<&str> = skin_map
+        .symbols()
+        .filter(|(zh, en)| zh != en)
+        .map(|(_, en)| en)
+        .chain(skin_map.coalesces().map(|h| h.en.as_str()))
+        .collect();
+    let zh_globals: Vec<&str> = skin_map
+        .symbols()
+        .filter(|(zh, en)| zh != en)
+        .map(|(zh, _)| zh)
+        .collect();
+    let mut binder_registry = SkinRegistry::new();
+    binder_registry.register_modules(&zh_refs).expect("registry over zh modules");
+
+    let pure_zh_src: Vec<String> =
+        zh.iter().map(|m| project_module_pure(m, &ws_zh.skin_registry, Skin::Zh)).collect();
+    let pure_en_src: Vec<String> =
+        zh.iter().map(|m| project_module_pure(m, &ws_zh.skin_registry, Skin::En)).collect();
+    for (i, (src_zh, src_en)) in pure_zh_src.iter().zip(&pure_en_src).enumerate() {
+        let cjk = src_en.chars().filter(|c| ('\u{4E00}'..='\u{9FFF}').contains(c)).count();
+        assert_eq!(cjk, 0, "pure En module {} carries {} CJK character(s)", i, cjk);
+        assert_eq!(src_zh.matches('|').count(), 0, "pure Zh module {} carries `|`", i);
+        let zh_atoms = atoms(src_zh);
+        for g in &en_globals {
+            assert!(!zh_atoms.contains(g), "pure Zh module {} names English global `{}`", i, g);
+        }
+        let en_atoms = atoms(src_en);
+        for g in &zh_globals {
+            assert!(!en_atoms.contains(g), "pure En module {} names Chinese global `{}`", i, g);
+        }
+    }
+    let parse_pure = |srcs: &[String], skin: Skin, what: &str| -> [Module; 5] {
+        core::array::from_fn(|i| {
+            parse_module_with_skin_map(&srcs[i], skin, &skin_map)
+                .unwrap_or_else(|e| panic!("parse {} module {}: {}", what, i, e))
+        })
+    };
+    let elab_pure = |mods: &[Module; 5], what: &str| -> (ElaboratedWorkspace, KernelBudget) {
+        let mut budget = KernelBudget::default();
+        let refs: Vec<&Module> = mods.iter().collect();
+        let ws = Elaborator::elaborate_modules_with_skin_map(&refs, &skin_map, &mut budget)
+            .unwrap_or_else(|e| panic!("elaborate {} with SkinMap: {}", what, e));
+        (ws, budget)
+    };
+    let pzh = parse_pure(&pure_zh_src, Skin::Zh, "pure zh");
+    let pen = parse_pure(&pure_en_src, Skin::En, "pure en");
+    let (ws_pzh, _) = elab_pure(&pzh, "pure zh");
+    let (ws_pen, _) = elab_pure(&pen, "pure en");
+    let prt_src: Vec<String> =
+        pen.iter().map(|m| project_module_pure(m, &ws_pen.skin_registry, Skin::Zh)).collect();
+    assert_eq!(prt_src, pure_zh_src, "pure zh -> pure en -> pure zh is not the identity on text");
+    let prt = parse_pure(&prt_src, Skin::Zh, "pure rt zh");
+    let (ws_prt, _) = elab_pure(&prt, "pure rt zh");
+    // Contracts agree up to skin: same node IDs and handles, same owned/law ConstIds.
+    for (what, ws) in [("pure zh", &ws_pzh), ("pure en", &ws_pen), ("pure rt zh", &ws_prt)] {
+        assert_eq!(contract_signatures(ws), sig_zh, "coalescence contracts differ in {}", what);
+        assert_eq!(ws.env.decl_order(), ws_zh.env.decl_order(), "decl order differs in {}", what);
+    }
+    let mut pure_roots = 0usize;
+    // Every theorem (not a named subset): inline zh, pure zh, pure en and pure rt zh agree bit for bit.
+    for &id in ws_zh.env.decl_order() {
+        let d = ws_zh.env.get(id).expect("decl");
+        if !matches!(d.kind, DeclKindV2::Theorem { .. }) {
+            continue;
+        }
+        let root = d.name.as_str();
+        for ws in [&ws_pzh, &ws_pen, &ws_prt] {
+            assert_eq!(ws.resolve_id(root), Some(id), "`{}` has another ConstId", root);
+        }
+        let (b0, g0) = ws_zh.bundle_and_goal_for(id).expect("inline zh bundle");
+        let (b1, g1) = ws_pzh.bundle_and_goal_for(id).expect("pure zh bundle");
+        let (b2, g2) = ws_pen.bundle_and_goal_for(id).expect("pure en bundle");
+        let (b3, g3) = ws_prt.bundle_and_goal_for(id).expect("pure rt bundle");
+        // One fresh traversal budget per theorem and per route: the inline loop above has already
+        // spent `budget_zh` on all 167 theorems, and the budget meters work, not soundness.
+        let [mut budget_izh, mut budget_pzh, mut budget_pen, mut budget_prt] =
+            core::array::from_fn::<KernelBudget, 4, _>(|_| KernelBudget::default());
+        let c0 = encode_dcert_v2(&b0, &mut budget_izh).expect("encode inline zh");
+        let c1 = encode_dcert_v2(&b1, &mut budget_pzh).expect("encode pure zh");
+        let c2 = encode_dcert_v2(&b2, &mut budget_pen).expect("encode pure en");
+        let c3 = encode_dcert_v2(&b3, &mut budget_prt).expect("encode pure rt");
+        assert!(c1.starts_with(b"DCERT\x02"), "{}: not a DCERT\\x02 certificate", d.name);
+        assert_eq!(c1, c2, "DCERT differs for `{}` (pure zh vs pure en)", d.name);
+        assert_eq!(c1, c3, "DCERT differs for `{}` (pure zh vs pure rt zh)", d.name);
+        assert_eq!(c0, c1, "DCERT differs for `{}` (inline vs pure)", d.name);
+        assert_eq!(Sha256::digest(&c1), Sha256::digest(&c2));
+        assert_eq!(Sha256::digest(&c1), Sha256::digest(&c3));
+        let e0 = encode_goal_v2(&g0, &mut budget_izh).expect("goal inline zh");
+        let e1 = encode_goal_v2(&g1, &mut budget_pzh).expect("goal pure zh");
+        let e2 = encode_goal_v2(&g2, &mut budget_pen).expect("goal pure en");
+        let e3 = encode_goal_v2(&g3, &mut budget_prt).expect("goal pure rt");
+        assert!(e1.starts_with(b"DGOAL\x02"), "{}: not a DGOAL\\x02 goal", d.name);
+        assert_eq!(e1, e2, "DGOAL differs for `{}` (pure zh vs pure en)", d.name);
+        assert_eq!(e1, e3, "DGOAL differs for `{}` (pure zh vs pure rt zh)", d.name);
+        assert_eq!(e0, e1, "DGOAL differs for `{}` (inline vs pure)", d.name);
+        pure_roots += 1;
+    }
+    println!(
+        "PURE_SKIN_ROUNDTRIP theorems={} symbols={} coalesce_handles={} en_bytes={} zh_bytes={}",
+        pure_roots,
+        skin_map.symbol_count(),
+        skin_map.coalesce_count(),
+        pure_en_src.iter().map(String::len).sum::<usize>(),
+        pure_zh_src.iter().map(String::len).sum::<usize>()
+    );
+
     // The spine master's certificate fingerprint (identical in every skin, checked above).
     let id = ws_zh.resolve_id("tier6_full_spine_master").expect("master id");
     let (b, _) = ws_zh.bundle_and_goal_for(id).expect("master bundle");
     let cert = encode_dcert_v2(&b, &mut budget_zh).expect("encode master cert");
     let hex: String = Sha256::digest(&cert).iter().map(|b| format!("{:02x}", b)).collect();
     println!("TIER6_MASTER_DCERT_BYTES={} SHA256={}", cert.len(), hex);
+}
+
+/// Atom tokens of a projected source: maximal runs between whitespace and `()[]:|"`; string
+/// literals (coalescence handles) are kept whole, so a handle is one atom.
+fn atoms(src: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut rest = src;
+    while let Some(start) = rest.find(|c: char| !(c.is_whitespace() || "()[]:|".contains(c))) {
+        rest = &rest[start..];
+        let end = if let Some(stripped) = rest.strip_prefix('"') {
+            stripped.find('"').map(|e| e + 2).unwrap_or(rest.len())
+        } else {
+            rest.find(|c: char| c.is_whitespace() || "()[]:|\"".contains(c))
+                .unwrap_or(rest.len())
+        };
+        out.push(rest[..end].trim_matches('"'));
+        rest = &rest[end..];
+    }
+    out
 }
 
 fn json_escape(s: &str) -> String {
@@ -610,7 +788,7 @@ fn print_mdl_json(report: &daoli_wen_core::CoalescenceReport) {
         ));
     }
     json.push_str(&format!(
-        "  ],\n  \"totals\": {{\n    \"node_count\": {},\n    \"earning_node_count\": {},\n    \"terminal_node_count\": {},\n    \"c_def\": {},\n    \"uses\": {},\n    \"inline_total_cost\": {},\n    \"coalesced_total_cost\": {},\n    \"net_savings\": {},\n    \"workspace_kernel_nodes\": {},\n    \"workspace_expanded_nodes\": {},\n    \"workspace_expansion_ratio\": {}\n  }}\n}}",
+        "  ],\n  \"totals\": {{\n    \"node_count\": {},\n    \"earning_node_count\": {},\n    \"terminal_node_count\": {},\n    \"c_def\": {},\n    \"uses\": {},\n    \"inline_total_cost\": {},\n    \"coalesced_total_cost\": {},\n    \"net_savings\": {},\n    \"workspace_kernel_nodes\": {},\n    \"workspace_expanded_nodes\": {},\n    \"workspace_expansion_ratio\": {},\n    \"opaque_barriers\": {}\n  }}\n}}",
         report.nodes.len(),
         report.earning_node_count,
         report.terminal_node_count,
@@ -621,7 +799,8 @@ fn print_mdl_json(report: &daoli_wen_core::CoalescenceReport) {
         report.total_net_savings,
         report.total_kernel_nodes,
         report.total_expanded_nodes,
-        json_escape(&format_ratio_x100(report.total_expansion_ratio_x100))
+        json_escape(&format_ratio_x100(report.total_expansion_ratio_x100)),
+        report.total_opaque_barriers
     ));
     println!("MDL_JSON_START\n{}\nMDL_JSON_END", json);
 }
@@ -727,6 +906,30 @@ fn gate4_lean4_export_and_mdl_json_report() {
     for n in &report.nodes {
         assert_leverage_identities(n);
     }
+    // `立封` barriers: `C1-INT-RAT` owns the sealed scale `封量` (`sealed_nat_scale`).
+    assert!(report.total_opaque_barriers >= 1, "no 立封 opaque barrier in 00..04");
+    assert_eq!(
+        report.total_opaque_barriers,
+        report.nodes.iter().map(|n| n.opaque_barrier_count).sum::<u64>()
+    );
+    let sealed = ws.resolve_id("sealed_nat_scale").expect("sealed_nat_scale id");
+    assert!(matches!(
+        ws.env.get(sealed).map(|d| &d.kind),
+        Some(daoli_kernel_v2::DeclKindV2::Def { transparent: false, .. })
+    ));
+    let int_rat = report.nodes.iter().find(|n| n.node_id == "C1-INT-RAT").expect("C1-INT-RAT");
+    assert_eq!(int_rat.opaque_barrier_count, 1);
+    assert!(int_rat.owned_ids.contains(&sealed));
+    println!(
+        "OPAQUE_BARRIERS total={} per_node={:?}",
+        report.total_opaque_barriers,
+        report
+            .nodes
+            .iter()
+            .filter(|n| n.opaque_barrier_count > 0)
+            .map(|n| (n.node_id.as_str(), n.opaque_barrier_count))
+            .collect::<Vec<_>>()
+    );
     let earning: Vec<&str> = report
         .nodes
         .iter()
@@ -738,16 +941,17 @@ fn gate4_lean4_export_and_mdl_json_report() {
     // unfolding with Box/Closed/Trace, horizon with its focus fibers, Gfp, ScaleUnit, pow2,
     // Int/Rat/RatInterval with dual/dyadic numbers, 归契属) earn leverage from real proofs.
     //
-    // Five more earn only through the Tier-6 spine master in 03 (`tier6_full_spine_master`), whose
+    // Six more earn only through the Tier-6 spine master in 03 (`tier6_full_spine_master`), whose
     // `柱…` pillar defs restate each S1 law's statement and so cite its contract's members:
-    // C2-OPEN, C3-LIN, C3-TUI, C5-COALIGN, C5-ATTN-COMP. Measured on 10 Dec 2026 with the spine
-    // cut off: C3-LIN, C5-COALIGN, C5-ATTN-COMP are terminals there and C2-OPEN, C3-TUI cited but
-    // not earning. The spine's citations are bookkeeping, not reuse by another proof; read these
-    // five as "earning via the spine", not as foundations.
+    // C2-COVER, C2-OPEN, C3-LIN, C3-TUI, C5-COALIGN, C5-ATTN-COMP. Measured on 10 Dec 2026 (after
+    // merging main 5a9bc748f9) with the spine cut off: C3-LIN, C5-COALIGN, C5-ATTN-COMP are
+    // terminals there and C2-COVER, C2-OPEN, C3-TUI cited but not earning. The spine's citations
+    // are bookkeeping, not reuse by another proof; read these six as "earning via the spine", not
+    // as foundations.
     //
     // Cited but too rarely, or only through one-node handles, to pay for their definitions
-    // (c_def + k >= k * c_inline): C2-SURGERY, C2-COVER, C4-DBLIND, and C4-HE / C5-ORGANS (cited
-    // only by the spine). Terminals (k = 0): the S2/S3 firewalls, which no S1 declaration may cite,
+    // (c_def + k >= k * c_inline): C2-SURGERY, C4-DBLIND, and C4-HE / C5-ORGANS (cited only by the
+    // spine). Terminals (k = 0): the S2/S3 firewalls, which no S1 declaration may cite,
     // and the 04 capstones C2-POSET, C3-MING-YU, C4-KAIWEI, which the spine (01..03) does not cover.
     assert_eq!(
         earning,
@@ -758,6 +962,7 @@ fn gate4_lean4_export_and_mdl_json_report() {
             "C2-UNFOLD",
             "C2-HORIZON",
             "C2-PERSIST",
+            "C2-COVER",
             "C2-OPEN",
             "C3-ZI",
             "C5-ADAPT",
@@ -773,7 +978,7 @@ fn gate4_lean4_export_and_mdl_json_report() {
         let n = report.nodes.iter().find(|n| n.node_id == unused).expect("node");
         assert!(n.is_terminal, "{} gained outside uses; update the spec", unused);
     }
-    for cited in ["C2-SURGERY", "C2-COVER", "C4-HE", "C5-ORGANS", "C4-DBLIND"] {
+    for cited in ["C2-SURGERY", "C4-HE", "C5-ORGANS", "C4-DBLIND"] {
         let n = report.nodes.iter().find(|n| n.node_id == cited).expect("node");
         assert!(!n.is_terminal && !n.earns_leverage, "{} leverage status changed; update the spec", cited);
     }
@@ -818,7 +1023,7 @@ fn gate4_lean4_export_and_mdl_json_report() {
 
     // ... and exactly these workspace totals.
     let expected_totals = format!(
-        "\"totals\": {{\n      \"node_count\": {},\n      \"earning_node_count\": {},\n      \"terminal_node_count\": {},\n      \"c_def\": {},\n      \"uses\": {},\n      \"inline_total_cost\": {},\n      \"coalesced_total_cost\": {},\n      \"net_savings\": {},\n      \"workspace_kernel_nodes\": {},\n      \"workspace_expanded_nodes\": {},\n      \"workspace_expansion_ratio\": \"{}\"\n    }}",
+        "\"totals\": {{\n      \"node_count\": {},\n      \"earning_node_count\": {},\n      \"terminal_node_count\": {},\n      \"c_def\": {},\n      \"uses\": {},\n      \"inline_total_cost\": {},\n      \"coalesced_total_cost\": {},\n      \"net_savings\": {},\n      \"workspace_kernel_nodes\": {},\n      \"workspace_expanded_nodes\": {},\n      \"workspace_expansion_ratio\": \"{}\",\n      \"opaque_barriers\": {}\n    }}",
         report.nodes.len(),
         report.earning_node_count,
         report.terminal_node_count,
@@ -829,7 +1034,8 @@ fn gate4_lean4_export_and_mdl_json_report() {
         report.total_net_savings,
         report.total_kernel_nodes,
         report.total_expanded_nodes,
-        format_ratio_x100(report.total_expansion_ratio_x100)
+        format_ratio_x100(report.total_expansion_ratio_x100),
+        report.total_opaque_barriers
     );
     assert!(
         SPEC_JSON.contains(&expected_totals),

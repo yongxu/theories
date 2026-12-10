@@ -1,5 +1,7 @@
 ; ============================================================================
 ; Tier 1 Bootstrap (C0): Empty Env::new() -> Logic, Eq, Bool, Nat, OrderedScale, Lfp/Gfp
+; Local binder names never reuse a global symbol name, so the pure single-skin projections
+; (`project_module_pure`) carry no cross-language leak.
 ; ============================================================================
 
 ; --- 1. False, Not, True ---
@@ -328,15 +330,15 @@
 (立型 量|OrderedScale 量归|OrderedScale.rec [u] (理) ([V : (型 u)]) : (型 u)
   (构 量立|OrderedScale.mk
     ([zero : V]
-     [add : (箭 V V V)]
+     [plus : (箭 V V V)]
      [le : (箭 V V 理境)]
      [unit_one : V]
-     [le_refl : (全 ([a : V]) (le a a))]
-     [le_trans : (全 ([a : V] [b : V] [c : V]) (箭 (le a b) (le b c) (le a c)))]
-     [zero_add : (全 ([a : V]) ((@ 同 (升 u)) V (add zero a) a))]
-     [add_zero : (全 ([a : V]) ((@ 同 (升 u)) V (add a zero) a))]
-     [add_le_add : (全 ([a : V] [b : V] [c : V] [d : V])
-       (箭 (le a b) (le c d) (le (add a c) (add b d))))]) :
+     [refl_le : (全 ([a : V]) (le a a))]
+     [trans_le : (全 ([a : V] [b : V] [c : V]) (箭 (le a b) (le b c) (le a c)))]
+     [zero_add : (全 ([a : V]) ((@ 同 (升 u)) V (plus zero a) a))]
+     [add_zero : (全 ([a : V]) ((@ 同 (升 u)) V (plus a zero) a))]
+     [plus_mono : (全 ([a : V] [b : V] [c : V] [d : V])
+       (箭 (le a b) (le c d) (le (plus a c) (plus b d))))]) :
     (量 V)))
 
 (立定 量零|scale_zero [u] (理) ([V : (型 u)] [M : ((@ 量 u) V)]) : V :=

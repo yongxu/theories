@@ -58,6 +58,9 @@ attention, emergent focus, and operator compression across 7 theorem clusters:
      when a split occurs inside `focusFiber F dims s₁ s₂`, unpacking **any** subset `sub ⊆ dims`
      still refutes all `focusFiber F sub`-closed certificates, while `endogenousSigmaGenesis`
      constructs a verified `OpenDimExtension` given a separating probe.
+   - `cachedInattentionSplit` & `cachedCompressionOpensEndogenousDimension` (P4 construction, instance of `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`):
+     the cached-compression blindspot plus one decidable `Viable`-probe is an instance of the
+     `观盲 ⇄ 开维` mother lemma on the token stage; `staleTokenGenesisWitness` is a finite witness.
 7. **Permanent Epistemic Firewalls (`验 ⊭` & `独 ⊭`):**
    - `finiteFocusHistoryNeverCertifiesCompression` (`@[pillar P1 obstruction, refines Dao.Core.Boundaries.soundPrefixMonitorPassesBad]`)
    - `attentionGeometryNotEntailsNormativePriority` (`@[pillar P1 obstruction, refines Dao.Core.Boundaries.ParamIndep.notEntails]`)
@@ -797,6 +800,71 @@ theorem novelDriftRefutesOldSlices {O : OntologyStage.{u}} (split : DynamicFiber
     (agreeRefutesClosedCert (Agree := fun x y => O.obs x = O.obs y)
       (PropU := O.live split.splitCtx)
       split.obsEq split.liveA split.notLiveB cert hClosed).2.2
+
+/-- The `DynamicFiberSplit` carried by a cached-compression blindspot on the token stage
+`obsLiveStage C.token Viable`: the compile-time agreement `hPreAgree` becomes token equality via
+`C.exactFactor`, and one decidable probe sound for `Viable` completes the split through
+`Dao.Core.Openness.DynamicFiberSplit.ofAgreeWitness`. The probe is a hypothesis: for an arbitrary
+`Viable : S → Prop` none is constructible without classical choice (`unmapped_yet` in general). -/
+def cachedInattentionSplit {S : Type u} {I : Type v} {Obs : Type w} {Code : Type u}
+    (C : CompiledToken S I Obs Code) (Viable : S → Prop)
+    (probe : S → Bool) (probeSound : ∀ s : S, probe s = true ↔ Viable s)
+    {s₁ s₂ : S} (hPreAgree : focusFiber C.family C.dims s₁ s₂)
+    (hV1 : Viable s₁) (hnV2 : ¬ Viable s₂) :
+    DynamicFiberSplit (obsLiveStage C.token Viable) :=
+  DynamicFiberSplit.ofAgreeWitness (O := obsLiveStage C.token Viable) PUnit.unit probe probeSound
+    ((C.exactFactor s₁ s₂).mpr hPreAgree) hV1 hnV2
+
+/-- **Cached Compression Opens an Endogenous Dimension (`cachedCompressionOpensEndogenousDimension`, P1 ⇄ P4, `0` axioms):**
+the blindspot of `cachedCompressionInducesAutomatedInattention`, given one decidable `Viable`-probe,
+is an instance of `Dao.Core.Openness.endogenousGenesisOfAgreeWitness`:
+(1) the cache is blind (`C.token s₁ = C.token s₂`);
+(2) every `C.token`-closed certificate for `Viable` fails;
+(3) `endogenousSigmaGenesis` on the token stage breaks `SealingConstraint`;
+(4) the opened stage separates `s₁` from `s₂` — the new coordinate *is* the probe's verdict, with no
+pre-allocated drift slice. -/
+theorem cachedCompressionOpensEndogenousDimension
+    {S : Type u} {I : Type v} {Obs : Type w} {Code : Type u}
+    (C : CompiledToken S I Obs Code) (Viable : S → Prop)
+    (probe : S → Bool) (probeSound : ∀ s : S, probe s = true ↔ Viable s)
+    {s₁ s₂ : S} (hPreAgree : focusFiber C.family C.dims s₁ s₂)
+    (hV1 : Viable s₁) (hnV2 : ¬ Viable s₂) :
+    C.token s₁ = C.token s₂ ∧
+    (∀ cert : S → Prop, Closed (fun x y => C.token x = C.token y) cert →
+      ¬ ((∀ u, Viable u → cert u) ∧ (∀ u, cert u → Viable u))) ∧
+    ¬ SealingConstraint
+      (endogenousSigmaGenesis
+        (cachedInattentionSplit C Viable probe probeSound hPreAgree hV1 hnV2)
+        (fun _ => true) rfl).base ∧
+    (endogenousSigmaStage (obsLiveStage C.token Viable) (fun _ => true)).obs
+        ((endogenousSigmaGenesis
+          (cachedInattentionSplit C Viable probe probeSound hPreAgree hV1 hnV2)
+          (fun _ => true) rfl).embedState s₁) ≠
+      (endogenousSigmaStage (obsLiveStage C.token Viable) (fun _ => true)).obs
+        ((endogenousSigmaGenesis
+          (cachedInattentionSplit C Viable probe probeSound hPreAgree hV1 hnV2)
+          (fun _ => true) rfl).embedState s₂) :=
+  let h := endogenousGenesisOfAgreeWitness (O := obsLiveStage C.token Viable) PUnit.unit
+    probe probeSound ((C.exactFactor s₁ s₂).mpr hPreAgree) hV1 hnV2 (fun _ => true) rfl
+  ⟨(C.exactFactor s₁ s₂).mpr hPreAgree, h.1, h.2.1, h.2.2.1⟩
+
+/-- Finite `0`-axiom witness: on `staleCompiledToken` (blind to `.ax1`), the split
+`(true, true)` / `(true, false)` on `u.2 = true` with the constructive probe `u.2` opens a verified
+dimension on the token stage. -/
+theorem staleTokenGenesisWitness :
+    ¬ SealingConstraint
+      (endogenousSigmaGenesis
+        (cachedInattentionSplit staleCompiledToken (fun u : Bool × Bool => u.2 = true)
+          (fun u => u.2) (fun _ => Iff.rfl) (s₁ := (true, true)) (s₂ := (true, false))
+          (fun i hi => by
+            cases hi with
+            | head => rfl
+            | tail _ h2 => cases h2 with
+              | head => rfl
+              | tail _ hN => cases hN)
+          rfl (fun h => Bool.noConfusion h))
+        (fun _ => true) rfl).base :=
+  endogenousGenesisBreaksSealing _ _ _
 
 /-! ## 7. Permanent Epistemic Firewalls (`验 ⊭` & `独 ⊭`) -/
 

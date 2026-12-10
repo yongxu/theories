@@ -499,14 +499,8 @@ theorem livingImpermanenceCorridorWitness :
       (novelDriftRequiresEndogenousGenesis
         (O := { State := Bool × Bool, Obs := Bool, Ctx := PUnit,
                 obs := fun p => p.1, live := fun _ p => p.2 = true })
-        { splitCtx := PUnit.unit
-          probe := fun p => p.2
-          probeSound := fun _ => Iff.rfl
-          stateA := (true, true)
-          stateB := (true, false)
-          obsEq := rfl
-          liveA := rfl
-          notLiveB := fun h => Bool.noConfusion h }
+        (DynamicFiberSplit.ofAgreeWitness PUnit.unit (fun p => p.2) (fun _ => Iff.rfl)
+          (a := (true, true)) (b := (true, false)) rfl rfl (fun h => Bool.noConfusion h))
         (fun b => b) rfl).base := by
   have hCost := compressionPreservesExactFocusAtUnitCost staleCompiledToken
     (Nat.le_refl 2) (fun _ => 1) (Nat.le_refl 1) (fun _ _ => Nat.le_refl 1)

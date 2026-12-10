@@ -388,6 +388,12 @@ def verify_mdl_totals(data: dict) -> int:
         totals.get("workspace_expansion_ratio") == format_ratio_x100(expanded * 100 // kernel),
         "mdl_accounting.totals.workspace_expansion_ratio != expanded / kernel",
     )
+    # 立封 / opaque abstraction barriers owned by contracts (gate4 asserts the exact count).
+    barriers = totals.get("opaque_barriers")
+    require(
+        _is_nat(barriers) and barriers >= 1,
+        "mdl_accounting.totals.opaque_barriers must be a natural >= 1 (a 立封 barrier in wen-core)",
+    )
     return len(measured)
 
 

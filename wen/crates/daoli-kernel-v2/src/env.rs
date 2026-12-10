@@ -300,6 +300,56 @@ pub struct DeclV2 {
     pub uses_host_analysis: bool,
 }
 
+/// Roots a host-analysis anchor may live under: the Lean `Dao.*` tree and the
+/// `Wen4TraceSoundness` proof file.
+const HOST_ANCHOR_ROOTS: [&str; 2] = ["Dao", "Wen4TraceSoundness"];
+
+/// One dot-free Lean identifier segment: starts with a letter or `_`, then letters, digits,
+/// `_`, `'`, `!`, `?` or subscript digits. No whitespace, control, punctuation or `«»` escapes.
+fn is_lean_ident_segment(seg: &str) -> bool {
+    let mut chars = seg.chars();
+    let Some(first) = chars.next() else {
+        return false;
+    };
+    if !(first.is_alphabetic() || first == '_') {
+        return false;
+    }
+    chars.all(|c| {
+        c.is_alphanumeric()
+            || c == '_'
+            || c == '\''
+            || c == '!'
+            || c == '?'
+            || ('\u{2080}'..='\u{2089}').contains(&c)
+    })
+}
+
+/// A dot-separated Lean name of at least `min_segments` valid segments, rooted at a
+/// `HOST_ANCHOR_ROOTS` entry.
+fn is_rooted_lean_name(name: &str, min_segments: usize) -> bool {
+    let mut count = 0usize;
+    for seg in name.split('.') {
+        if !is_lean_ident_segment(seg) {
+            return false;
+        }
+        count += 1;
+    }
+    let root = name.split('.').next().unwrap_or("");
+    count >= min_segments && HOST_ANCHOR_ROOTS.contains(&root)
+}
+
+/// Strict anchor check for `HostAnalysisBridge`: `host_theorem` is a fully qualified Lean
+/// name under `Dao.` or `Wen4TraceSoundness.` with at least two segments, `host_module` is a
+/// rooted Lean module name, and the theorem lives under that module. This checks form only;
+/// whether the name exists in the Lean sources is checked outside the kernel.
+pub fn is_valid_host_anchor(host_module: &str, host_theorem: &str) -> bool {
+    is_rooted_lean_name(host_module, 1)
+        && is_rooted_lean_name(host_theorem, 2)
+        && host_theorem.len() > host_module.len()
+        && host_theorem.starts_with(host_module)
+        && host_theorem.as_bytes()[host_module.len()] == b'.'
+}
+
 /// Verified v2 multi-track environment.
 #[derive(Clone, Debug, Default)]
 pub struct Env {
@@ -979,7 +1029,7 @@ impl Env {
                         target: id,
                     });
                 }
-                if host_module.trim().is_empty() || host_theorem.trim().is_empty() {
+                if !is_valid_host_anchor(&host_module, &host_theorem) {
                     return Err(KernelErrorV2::ExportHostAxioms {
                         id,
                         host_anchor: format!("{}.{}", host_module, host_theorem),
@@ -2129,4 +2179,68 @@ fn precond_leaf_matches_dim(leaf: &str, dim: &str, preserved: &[String], is_clau
         return true;
     }
     is_clause && cleaned.contains(dim)
+}
+
+#[cfg(test)]
+mod host_anchor_tests {
+    use super::*;
+
+    fn bridge(module: &str, theorem: &str) -> DeclInputV2 {
+        DeclInputV2::HostAnalysisBridge {
+            id: 700,
+            name: String::from("anchorProbe"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::prop(),
+            host_module: String::from(module),
+            host_theorem: String::from(theorem),
+            axiom_profile: String::from("mathlib_classical_standard"),
+        }
+    }
+
+    fn admits(module: &str, theorem: &str) -> bool {
+        let mut env = Env::new();
+        let mut budget = KernelBudget::default();
+        match env.add_decl(bridge(module, theorem), &mut budget) {
+            Ok(()) => true,
+            Err(KernelErrorV2::ExportHostAxioms { .. }) => false,
+            Err(other) => panic!("unexpected error for {module} / {theorem}: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn test_host_analysis_bridge_rejects_malformed_anchors() {
+        assert!(admits("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.smoothStepDescent"));
+        assert!(admits(
+            "Dao.Analysis.Operational",
+            "Dao.Analysis.Operational.BaseNormSpace.baseDistTriangle"
+        ));
+        assert!(admits("Wen4TraceSoundness", "Wen4TraceSoundness.runGlyphSeqAppend"));
+        assert!(admits("Dao.Core.Persistence", "Dao.Core.Persistence.OrderedScale.le"));
+
+        for (module, theorem) in [
+            ("", ""),
+            ("   ", "   "),
+            ("Dao.Analysis.Dynamics", ""),
+            ("", "Dao.Analysis.Dynamics.smoothStepDescent"),
+            ("Mathlib.Analysis", "Mathlib.Analysis.foo"),
+            ("Dao", "Dao"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics."),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis..smoothStepDescent"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.smooth StepDescent"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.smoothStepDescent\n"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.\u{0}x"),
+            ("Dao.Analysis.Dynamics", " Dao.Analysis.Dynamics.smoothStepDescent"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.1bad"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Dynamics.«smooth»"),
+            ("Dao.Analysis.Dynamics", "Dao.Analysis.Probability.tvDistPushKernelDobrushin"),
+            ("Dao.Analysis.Dyn", "Dao.Analysis.Dynamics.smoothStepDescent"),
+            ("Wen4TraceSoundness", "Wen4TraceSoundness"),
+        ] {
+            assert!(!admits(module, theorem), "must reject {module:?} / {theorem:?}");
+        }
+    }
 }

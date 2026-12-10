@@ -10,7 +10,7 @@
 > - `[argued]`：结构性论证或重新解读，还没有形式化。
 > - `[open]`：尚未解决。
 >
-> 文中 `L/` 指代 [`experiments/integrated-correction/general-framework/generative-basis/lean/`](../../../experiments/integrated-correction/general-framework/generative-basis/lean)。
+> 文中 `L/` 指代 `experiments/integrated-correction/general-framework/generative-basis/lean/`（已归档于只读标签 `archive/v1-final`，用 `git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/<文件>` 查看）。
 
 ---
 
