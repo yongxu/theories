@@ -3882,20 +3882,12 @@ impl SeedEngine {
             }
             "drift_ladder" => {
                 let from_domain = req.str("from_domain").unwrap_or("");
-                let base_fields: Vec<String> = req
-                    .list("base_fields")
-                    .iter()
-                    .filter_map(|x| x.string().map(ToString::to_string))
-                    .collect();
+                let base_fields = json_extract_strings(req, "base_fields");
                 let mut traces = Vec::new();
                 for item in req.list("traces") {
                     let state_label = item.str("state_label").unwrap_or("").to_string();
                     let coarse_obs = item.str("coarse_obs").unwrap_or("").to_string();
-                    let action_history: Vec<String> = item
-                        .list("action_history")
-                        .iter()
-                        .filter_map(|x| x.string().map(ToString::to_string))
-                        .collect();
+                    let action_history = json_extract_strings(item, "action_history");
                     let outcome_live = item.flag("outcome_live");
                     let mut constituent_slices = Vec::new();
                     if let Some(V::Object(map)) = item.get("constituent_slices") {
@@ -3927,10 +3919,7 @@ impl SeedEngine {
                         outcome_live,
                     });
                 }
-                let strict_s1 = match req.get("strict_s1").and_then(|x| x.bool()) {
-                    Some(b) => b,
-                    None => true,
-                };
+                let strict_s1 = req.get("strict_s1").and_then(|x| x.bool()).unwrap_or(true);
                 let next_stage_index = req
                     .get("next_stage_index")
                     .and_then(|x| x.usize().ok())
@@ -3952,27 +3941,15 @@ impl SeedEngine {
                 }
             }
             "intersubjective_mirror" => {
-                let shared_base_dims: Vec<String> = req
-                    .list("shared_base_dims")
-                    .iter()
-                    .filter_map(|x| x.string().map(ToString::to_string))
-                    .collect();
+                let shared_base_dims = json_extract_strings(req, "shared_base_dims");
                 let mut agents = Vec::new();
                 for item in req.list("agents") {
                     let agent_id = item.str("agent_id").unwrap_or("").to_string();
                     let yu_name = item.str("yu_name").unwrap_or(&agent_id).to_string();
                     let source_domain = item.str("source_domain").unwrap_or("私域").to_string();
                     let target_domain = item.str("target_domain").unwrap_or("共域").to_string();
-                    let preserved_qi: Vec<String> = item
-                        .list("preserved_qi")
-                        .iter()
-                        .filter_map(|x| x.string().map(ToString::to_string))
-                        .collect();
-                    let discarded_lieyun: Vec<String> = item
-                        .list("discarded_lieyun")
-                        .iter()
-                        .filter_map(|x| x.string().map(ToString::to_string))
-                        .collect();
+                    let preserved_qi = json_extract_strings(item, "preserved_qi");
+                    let discarded_lieyun = json_extract_strings(item, "discarded_lieyun");
                     let mut dim_map = Vec::new();
                     for pair in item.list("dim_map") {
                         if let Ok(arr) = pair.array() {
@@ -3997,59 +3974,7 @@ impl SeedEngine {
                     });
                 }
 
-                let cover_opt = req.get("gluing_cover").and_then(|cv| {
-                    if matches!(cv, V::Null) {
-                        return None;
-                    }
-                    let atlas_id = cv.str("atlas_id").unwrap_or("覆::互镜").to_string();
-                    let values: Vec<String> = cv
-                        .list("values")
-                        .iter()
-                        .filter_map(|x| x.string().map(ToString::to_string))
-                        .collect();
-                    let patches = cv
-                        .list("patches")
-                        .iter()
-                        .map(|p| {
-                            let name = p.str("name").unwrap_or("片").to_string();
-                            let local_valid = p
-                                .list("local_valid")
-                                .iter()
-                                .filter_map(|x| x.usize().ok())
-                                .collect();
-                            crate::coprod_cover::CoverPatch {
-                                name,
-                                local_valid,
-                                wall: WallTaint::pure_s1(),
-                            }
-                        })
-                        .collect();
-                    let overlaps = cv
-                        .list("overlaps")
-                        .iter()
-                        .map(|o| {
-                            let src = o.get("src").and_then(|x| x.usize().ok()).unwrap_or(0);
-                            let dst = o.get("dst").and_then(|x| x.usize().ok()).unwrap_or(0);
-                            let label = o.str("label").unwrap_or("重").to_string();
-                            let constraint = match o.str("constraint").unwrap_or("eq") {
-                                "neq" => crate::coprod_cover::OverlapConstraint::NotEqual,
-                                _ => crate::coprod_cover::OverlapConstraint::Equal,
-                            };
-                            crate::coprod_cover::CoverOverlap {
-                                src,
-                                dst,
-                                constraint,
-                                label,
-                            }
-                        })
-                        .collect();
-                    Some(crate::coprod_cover::CoverSiteInput {
-                        atlas_id,
-                        patches,
-                        values,
-                        overlaps,
-                    })
-                });
+                let cover_opt = parse_cover_site_json(req.get("gluing_cover"));
 
                 match crate::yu_functor::calibrate_intersubjective_mirror(
                     &shared_base_dims,
@@ -5342,4 +5267,64 @@ pub fn verify_fold_replay_exact(ws: &SessionWorkspace) -> Result<(StateRoots, St
     let replayed = crate::sealed_slab::sealed_slab::fold_replay_deltas(ws.slab.view().frames())
         .map_err(|e| e.code())?;
     Ok((actual, replayed))
+}
+
+fn json_extract_strings(v: &V, key: &str) -> Vec<String> {
+    let items = v.list(key);
+    let mut out = Vec::with_capacity(items.len());
+    for x in items {
+        if let Some(s) = x.string() {
+            out.push(s.to_string());
+        }
+    }
+    out
+}
+
+fn parse_cover_site_json(raw: Option<&V>) -> Option<crate::coprod_cover::CoverSiteInput> {
+    let cv = raw?;
+    if matches!(cv, V::Null) {
+        return None;
+    }
+    let atlas_id = cv.str("atlas_id").unwrap_or("覆::互镜").to_string();
+    let values = json_extract_strings(cv, "values");
+    let raw_patches = cv.list("patches");
+    let mut patches = Vec::with_capacity(raw_patches.len());
+    for p in raw_patches {
+        let name = p.str("name").unwrap_or("片").to_string();
+        let raw_valid = p.list("local_valid");
+        let mut local_valid = Vec::with_capacity(raw_valid.len());
+        for x in raw_valid {
+            if let Ok(idx) = x.usize() {
+                local_valid.push(idx);
+            }
+        }
+        patches.push(crate::coprod_cover::CoverPatch {
+            name,
+            local_valid,
+            wall: WallTaint::pure_s1(),
+        });
+    }
+    let raw_overlaps = cv.list("overlaps");
+    let mut overlaps = Vec::with_capacity(raw_overlaps.len());
+    for o in raw_overlaps {
+        let src = o.get("src").and_then(|x| x.usize().ok()).unwrap_or(0);
+        let dst = o.get("dst").and_then(|x| x.usize().ok()).unwrap_or(0);
+        let label = o.str("label").unwrap_or("重").to_string();
+        let constraint = match o.str("constraint").unwrap_or("eq") {
+            "neq" => crate::coprod_cover::OverlapConstraint::NotEqual,
+            _ => crate::coprod_cover::OverlapConstraint::Equal,
+        };
+        overlaps.push(crate::coprod_cover::CoverOverlap {
+            src,
+            dst,
+            constraint,
+            label,
+        });
+    }
+    Some(crate::coprod_cover::CoverSiteInput {
+        atlas_id,
+        patches,
+        values,
+        overlaps,
+    })
 }

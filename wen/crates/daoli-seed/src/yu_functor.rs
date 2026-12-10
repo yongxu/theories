@@ -1250,19 +1250,21 @@ pub struct AgentCoverageSummary {
     pub blind_dims: Vec<String>,
 }
 
+fn json_str_array(items: &[String]) -> V {
+    let mut arr = Vec::with_capacity(items.len());
+    for s in items {
+        arr.push(V::String(s.clone()));
+    }
+    V::Array(arr)
+}
+
 impl AgentCoverageSummary {
     pub fn to_json(&self) -> V {
         V::object(&[
             ("agent_id", V::String(self.agent_id.clone())),
             ("yu_name", V::String(self.yu_name.clone())),
-            (
-                "covered_dims",
-                V::Array(self.covered_dims.iter().cloned().map(V::String).collect()),
-            ),
-            (
-                "blind_dims",
-                V::Array(self.blind_dims.iter().cloned().map(V::String).collect()),
-            ),
+            ("covered_dims", json_str_array(&self.covered_dims)),
+            ("blind_dims", json_str_array(&self.blind_dims)),
         ])
     }
 }
@@ -1284,59 +1286,28 @@ pub struct IntersubjectiveMirrorReport {
 
 impl IntersubjectiveMirrorReport {
     pub fn to_json(&self) -> V {
+        let mut summaries = Vec::with_capacity(self.agent_summaries.len());
+        for s in &self.agent_summaries {
+            summaries.push(s.to_json());
+        }
         V::object(&[
             ("ok", V::Bool(true)),
             ("regime", V::from(self.regime.as_str())),
             ("regime_zh", V::from(self.regime.zh_label())),
             ("lean_anchor", V::from(self.lean_anchor)),
-            (
-                "shared_base_dims",
-                V::Array(
-                    self.shared_base_dims
-                        .iter()
-                        .cloned()
-                        .map(V::String)
-                        .collect(),
-                ),
-            ),
-            (
-                "agent_summaries",
-                V::Array(
-                    self.agent_summaries
-                        .iter()
-                        .map(AgentCoverageSummary::to_json)
-                        .collect(),
-                ),
-            ),
+            ("shared_base_dims", json_str_array(&self.shared_base_dims)),
+            ("agent_summaries", V::Array(summaries)),
             (
                 "uniform_intersection_dims",
-                V::Array(
-                    self.uniform_intersection_dims
-                        .iter()
-                        .cloned()
-                        .map(V::String)
-                        .collect(),
-                ),
+                json_str_array(&self.uniform_intersection_dims),
             ),
             (
                 "joint_mirror_union_dims",
-                V::Array(
-                    self.joint_mirror_union_dims
-                        .iter()
-                        .cloned()
-                        .map(V::String)
-                        .collect(),
-                ),
+                json_str_array(&self.joint_mirror_union_dims),
             ),
             (
                 "remaining_blind_dims",
-                V::Array(
-                    self.remaining_blind_dims
-                        .iter()
-                        .cloned()
-                        .map(V::String)
-                        .collect(),
-                ),
+                json_str_array(&self.remaining_blind_dims),
             ),
             ("all_solo_blind", V::Bool(self.all_solo_blind)),
             (
@@ -1373,28 +1344,27 @@ pub fn calibrate_intersubjective_mirror(
     }
 
     let mut agent_summaries = Vec::with_capacity(agents.len());
-    let mut distinct_views: BTreeSet<Vec<String>> = BTreeSet::new();
 
     for agent in agents {
-        let mut qi_mapped = BTreeSet::new();
-        for p in &agent.ledger.preserved_qi {
-            qi_mapped.insert(agent.ledger.map_dim(p));
-        }
-        let mut lie_mapped = BTreeSet::new();
-        for l in &agent.ledger.discarded_lieyun {
-            lie_mapped.insert(agent.ledger.map_dim(l));
-        }
-
         let mut covered = Vec::new();
         let mut blind = Vec::new();
         for dim in shared_base_dims {
-            if qi_mapped.contains(dim) && !lie_mapped.contains(dim) {
+            let in_qi = agent
+                .ledger
+                .preserved_qi
+                .iter()
+                .any(|p| agent.ledger.map_dim(p) == *dim);
+            let in_lie = agent
+                .ledger
+                .discarded_lieyun
+                .iter()
+                .any(|l| agent.ledger.map_dim(l) == *dim);
+            if in_qi && !in_lie {
                 covered.push(dim.clone());
             } else {
                 blind.push(dim.clone());
             }
         }
-        distinct_views.insert(covered.clone());
         agent_summaries.push(AgentCoverageSummary {
             agent_id: agent.agent_id.clone(),
             yu_name: agent.ledger.yu_name.clone(),
@@ -1402,6 +1372,10 @@ pub fn calibrate_intersubjective_mirror(
             blind_dims: blind,
         });
     }
+
+    let all_same_view = agent_summaries
+        .iter()
+        .all(|s| s.covered_dims == agent_summaries[0].covered_dims);
 
     let mut uniform_intersection_dims = Vec::new();
     let mut joint_mirror_union_dims = Vec::new();
@@ -1450,7 +1424,7 @@ pub fn calibrate_intersubjective_mirror(
             all_solo_blind && agents.len() >= 2,
             "互镜无盲，覆验环贯。",
         )
-    } else if distinct_views.len() == 1 {
+    } else if all_same_view {
         (
             IntersubjectiveRegime::CoerciveUniformityBlind,
             "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
@@ -1466,24 +1440,40 @@ pub fn calibrate_intersubjective_mirror(
         )
     };
 
-    let mut lines = Vec::new();
+    let mut synthesized_wen4 = String::new();
     for a in agents {
-        let qi = if a.ledger.preserved_qi.is_empty() {
-            String::from("空")
+        synthesized_wen4.push_str("立喻曰");
+        synthesized_wen4.push_str(&a.ledger.yu_name);
+        synthesized_wen4.push_str("，由");
+        synthesized_wen4.push_str(&a.ledger.source_domain);
+        synthesized_wen4.push_str("喻");
+        synthesized_wen4.push_str(&a.ledger.target_domain);
+        synthesized_wen4.push_str("，契");
+        if a.ledger.preserved_qi.is_empty() {
+            synthesized_wen4.push('空');
         } else {
-            a.ledger.preserved_qi.join("、")
-        };
-        let lie = if a.ledger.discarded_lieyun.is_empty() {
-            String::from("空")
+            for (idx, item) in a.ledger.preserved_qi.iter().enumerate() {
+                if idx > 0 {
+                    synthesized_wen4.push('、');
+                }
+                synthesized_wen4.push_str(item);
+            }
+        }
+        synthesized_wen4.push_str("，裂");
+        if a.ledger.discarded_lieyun.is_empty() {
+            synthesized_wen4.push('空');
         } else {
-            a.ledger.discarded_lieyun.join("、")
-        };
-        lines.push(format!(
-            "立喻曰{}，由{}喻{}，契{}，裂{}。",
-            a.ledger.yu_name, a.ledger.source_domain, a.ledger.target_domain, qi, lie
-        ));
+            for (idx, item) in a.ledger.discarded_lieyun.iter().enumerate() {
+                if idx > 0 {
+                    synthesized_wen4.push('、');
+                }
+                synthesized_wen4.push_str(item);
+            }
+        }
+        synthesized_wen4.push_str("。\n");
     }
-    lines.push(format!("合观互镜，{}", tail_clause));
+    synthesized_wen4.push_str("合观互镜，");
+    synthesized_wen4.push_str(tail_clause);
 
     Ok(IntersubjectiveMirrorReport {
         regime,
@@ -1496,7 +1486,7 @@ pub fn calibrate_intersubjective_mirror(
         all_solo_blind,
         strict_complementary_lift,
         gluing_status,
-        synthesized_wen4: lines.join("\n"),
+        synthesized_wen4,
     })
 }
 

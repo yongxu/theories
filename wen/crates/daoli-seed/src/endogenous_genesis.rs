@@ -329,13 +329,11 @@ pub struct DriftLadderReport {
 
 impl DriftLadderReport {
     pub fn to_json(&self) -> V {
-        let drifted = V::Array(
-            self.drifted_slices
-                .iter()
-                .cloned()
-                .map(V::String)
-                .collect(),
-        );
+        let mut drifted_arr = Vec::with_capacity(self.drifted_slices.len());
+        for s in &self.drifted_slices {
+            drifted_arr.push(V::String(s.clone()));
+        }
+        let drifted = V::Array(drifted_arr);
         let pair_json = match &self.split_pair {
             Some((a, b)) => V::Array(vec![V::String(a.clone()), V::String(b.clone())]),
             None => V::Null,
@@ -409,49 +407,57 @@ pub fn run_drift_escalation_ladder(
         return Err("E-STAGE-OPEN-INVALID");
     }
 
-    let raw_traces: Vec<EndogenousTransitionTrace> = traces
-        .iter()
-        .map(|t| EndogenousTransitionTrace {
-            state_label: t.state_label.clone(),
-            coarse_obs: t.coarse_obs.clone(),
-            action_history: t.action_history.clone(),
-            outcome_live: t.outcome_live,
-        })
-        .collect();
-
     let decompressed_cost = base_fields.len();
 
-    let witness = match detect_history_fiber_split(
-        from_domain,
-        base_fields,
-        &raw_traces,
-        gluing_cover,
-        strict_s1,
-    ) {
-        Ok(w) => w,
-        Err("E-STAGE-NO-BLINDSPOT") => {
-            return Ok(DriftLadderReport {
-                stage: DriftLadderStage::UseCached,
-                lean_anchor: "Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
-                compiled_lookup_cost: 1,
-                decompressed_eval_cost: decompressed_cost,
-                drifted_slices: Vec::new(),
-                all_old_slices_blind: false,
-                split_pair: None,
-                synthesized_open: None,
-            });
+    let mut found_pair: Option<(usize, usize)> = None;
+    'outer: for i in 0..traces.len() {
+        let ti = &traces[i];
+        if ti.state_label.trim().is_empty() {
+            continue;
         }
-        Err(code) => return Err(code),
+        for j in (i + 1)..traces.len() {
+            let tj = &traces[j];
+            if tj.state_label.trim().is_empty() {
+                continue;
+            }
+            if ti.coarse_obs == tj.coarse_obs
+                && ti.action_history == tj.action_history
+                && ti.state_label != tj.state_label
+                && ti.outcome_live != tj.outcome_live
+            {
+                found_pair = Some(if ti.outcome_live { (i, j) } else { (j, i) });
+                break 'outer;
+            }
+        }
+    }
+
+    let Some((idx_a, idx_b)) = found_pair else {
+        return Ok(DriftLadderReport {
+            stage: DriftLadderStage::UseCached,
+            lean_anchor: "Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
+            compiled_lookup_cost: 1,
+            decompressed_eval_cost: decompressed_cost,
+            drifted_slices: Vec::new(),
+            all_old_slices_blind: false,
+            split_pair: None,
+            synthesized_open: None,
+        });
     };
 
-    let trace_a = traces
-        .iter()
-        .find(|t| t.state_label == witness.state_a && t.action_history == witness.action_history)
-        .ok_or("E-STAGE-OPEN-INVALID")?;
-    let trace_b = traces
-        .iter()
-        .find(|t| t.state_label == witness.state_b && t.action_history == witness.action_history)
-        .ok_or("E-STAGE-OPEN-INVALID")?;
+    let trace_a = &traces[idx_a];
+    let trace_b = &traces[idx_b];
+    let witness = EndogenousSplitWitness {
+        from_domain: String::from(from_domain.trim()),
+        base_fields: base_fields.to_vec(),
+        coarse_obs: trace_a.coarse_obs.clone(),
+        action_history: trace_a.action_history.clone(),
+        state_a: trace_a.state_label.clone(),
+        state_b: trace_b.state_label.clone(),
+        outcome_a: trace_a.outcome_live,
+        outcome_b: trace_b.outcome_live,
+        gluing_cover,
+        strict_s1,
+    };
 
     let mut drifted_slices = Vec::new();
     for field in base_fields {
