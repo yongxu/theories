@@ -24,6 +24,9 @@ EXPECTED_L0_16 = [
     "述", "愿",
 ]
 EXPECTED_L0_PLUS_2 = ["混", "并"]
+EXPECTED_WAVE1_3 = ["先", "隔", "互饲"]
+EXPECTED_WAVE2_5 = ["对易", "扰测", "换位", "序守", "溯复"]
+EXPECTED_NEW_8_HEAD_GLYPHS = ["先", "隔", "饲", "易", "扰", "换", "序", "溯"]
 EXPECTED_WALLS_5 = ["理", "验", "愿", "闻", "运"]
 EXPECTED_VERDICTS_5 = ["定", "闭", "缺", "悖", "退"]
 EXPECTED_NEW_9_GLYPHS = ["映", "述", "闭", "分", "混", "并", "极", "运", "循"]
@@ -173,6 +176,34 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         "Collision detected between L0 and L0+",
     )
 
+    w1_entries = canon["causal_poset_and_feedback_ops"]
+    w1_glyphs = [e["glyph"] for e in w1_entries]
+    require(w1_glyphs == EXPECTED_WAVE1_3, f"Wave 1 causal poset/feedback mismatch: {w1_glyphs}")
+    require(
+        set(w1_glyphs).isdisjoint(l0_glyphs) and set(w1_glyphs).isdisjoint(l0p_glyphs),
+        "Collision detected between Wave 1 ops and L0/L0+",
+    )
+
+    w2_entries = canon["l0_plus_plus_quantum_ops"]
+    w2_glyphs = [e["glyph"] for e in w2_entries]
+    require(w2_glyphs == EXPECTED_WAVE2_5, f"Wave 2 F6 quantum ops mismatch: {w2_glyphs}")
+    require(
+        set(w2_glyphs).isdisjoint(l0_glyphs)
+        and set(w2_glyphs).isdisjoint(l0p_glyphs)
+        and set(w2_glyphs).isdisjoint(w1_glyphs),
+        "Collision detected between Wave 2 F6 ops and L0/L0+/Wave 1",
+    )
+    raoce_entry = next(e for e in w2_entries if e["glyph"] == "扰测")
+    require(
+        raoce_entry.get("mandatory_back_action_footprint") is True,
+        "扰测 must enforce mandatory_back_action_footprint=true",
+    )
+    suf_entry = next(e for e in w2_entries if e["glyph"] == "溯复")
+    require(
+        suf_entry.get("guardrail_error") == "E-QUANTUM-NO-CLASSICAL-PINSKER",
+        "溯复 must declare E-QUANTUM-NO-CLASSICAL-PINSKER guardrail",
+    )
+
     walls = [w["glyph"] for w in canon["four_wall_guardrail"]["walls"]]
     require(walls == EXPECTED_WALLS_5, f"Four-wall + Eff mismatch: {walls}")
 
@@ -196,6 +227,8 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
     active_all = (
         set(l0_glyphs)
         | set(l0p_glyphs)
+        | set(w1_glyphs)
+        | set(w2_glyphs)
         | set(walls)
         | set(verdicts)
         | {e["glyph"] for e in canon["execution_sandbox_chronicle_ops"]}
@@ -245,6 +278,8 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
     return {
         "l0": set(l0_glyphs),
         "l0_plus": set(l0p_glyphs),
+        "wave1": set(w1_glyphs),
+        "wave2": set(w2_glyphs),
         "walls": set(walls),
         "verdicts": set(verdicts),
     }
@@ -314,7 +349,7 @@ def verify_grammar_v1(grammar: dict) -> None:
     )
 
 
-def verify_kangxi_71(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
+def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
     meta = kangxi["meta"]
     require(
         meta.get("canon_alignment") == EXPECTED_CANON_VERSION,
@@ -342,9 +377,9 @@ def verify_kangxi_71(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
     require(len(kangxi["orthographic_conflations"]) == 14, "Expected 14 conflation entries")
 
     anatomy = kangxi["canon_05_anatomy"]
-    require(len(anatomy) == 71, f"Expected exact 71 glyph anatomies, got {len(anatomy)}")
+    require(len(anatomy) == 79, f"Expected exact 79 glyph anatomies, got {len(anatomy)}")
     by_glyph = {e["glyph"]: e for e in anatomy}
-    require(len(by_glyph) == 71, "Duplicate glyph in canon_05_anatomy")
+    require(len(by_glyph) == 79, "Duplicate glyph in canon_05_anatomy")
 
     for g, e in by_glyph.items():
         require(len(g) == 1, f"Non-single-char glyph {g!r}")
@@ -358,7 +393,13 @@ def verify_kangxi_71(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
         require(bool(e.get("operator_meaning_05", "").strip()), f"Missing operator_meaning_05 on {g}")
 
     for g in EXPECTED_NEW_9_GLYPHS:
-        require(g in by_glyph, f"Missing newly required 05 glyph {g!r} in 71-glyph table")
+        require(g in by_glyph, f"Missing newly required 05 glyph {g!r} in 79-glyph table")
+    for g in EXPECTED_NEW_8_HEAD_GLYPHS:
+        require(g in by_glyph, f"Missing Wave 1/2 head glyph {g!r} in 79-glyph table")
+    require(
+        by_glyph["隔"]["radical_id"] == 170 and "左阝" in by_glyph["隔"]["role_kind"],
+        "隔 entry must record left radical #170 阜 (not right city #163)",
+    )
 
     anatomy_l0 = {g for g, e in by_glyph.items() if e["canon_05_status"] == "active_l0"}
     require(anatomy_l0 == canon_sets["l0"], f"L0 sync mismatch: {anatomy_l0 ^ canon_sets['l0']}")
@@ -414,11 +455,11 @@ def verify_kangxi_71(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
 
     counts = meta["counts"]
     require(counts["total_radicals"] == 214, "meta.counts.total_radicals != 214")
-    require(counts["canon_05_and_seed_glyphs"] == 71, "meta.counts.canon_05_and_seed_glyphs != 71")
+    require(counts["canon_05_and_seed_glyphs"] == 79, "meta.counts.canon_05_and_seed_glyphs != 79")
     require(
-        sum(counts["canon_formation_counts"].values()) == 71
-        and sum(counts["canon_05_status_counts"].values()) == 71,
-        "meta.counts formation/status sums must equal 71",
+        sum(counts["canon_formation_counts"].values()) == 79
+        and sum(counts["canon_05_status_counts"].values()) == 79,
+        "meta.counts formation/status sums must equal 79",
     )
 
 
@@ -434,14 +475,15 @@ def main() -> int:
     verify_kernel_and_full_delta_contracts(repo_root, canon)
     canon_sets = verify_canon_05(canon)
     verify_grammar_v1(grammar)
-    verify_kangxi_71(kangxi, canon_sets)
+    verify_kangxi_79(kangxi, canon_sets)
 
     print(
         "[PASS] verify_wen4_spec.py | "
         f"canon={canon['canon_version']} (daoli-kernel-v2 / FullGlyphDelta lossless, 0 bitmask compression) | "
-        f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} | "
+        f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} "
+        f"Wave1={len(canon_sets['wave1'])} Wave2(F6)={len(canon_sets['wave2'])} | "
         f"grammar={grammar['grammar_version']} (8+4 forms, 5 idioms, 9-lvl prec) | "
-        "kangxi=214 radicals / 71 glyphs (readonly_ui_lens_only=true, 運=辶+軍 verified) | "
+        "kangxi=214 radicals / 79 glyphs (readonly_ui_lens_only=true, 運=辶+軍 verified) | "
         f"spec_files_clean={checked_files} (0 host paths, 0 collisions, 0 byte/LOC ceilings)"
     )
     return 0

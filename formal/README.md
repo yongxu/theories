@@ -31,10 +31,10 @@ python3 -B formal/scripts/check_architecture.py
 ```text
 Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, composition, openness, intervention, factorization, scale-unit, coproduct/covering & boundary kernel
    │                            (Meta, Arithmetic, Unfolding, Observation, Persistence, Composition, Openness, Boundaries,
-   │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, Witnesses)
+   │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, CausalPosetAndFeedback, Witnesses)
    ▼
-Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice & sequential synthesis
-   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice)
+Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice, exact ℚ(√2, i) F6 quantum slice & sequential synthesis
+   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice)
    ▼
 Rank 2: Dao.Learning.*      ── Neural learning dynamics & representational obstructions (Transformer, LoRA, Grokking, Multi-Eig EoS)
    │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS)

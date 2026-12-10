@@ -14,9 +14,9 @@ modules and the 7 Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Align
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory module
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
-   `CoproductAndCovering`, `Witnesses`), every analysis module
+   `CoproductAndCovering`, `CausalPosetAndFeedback`, `Witnesses`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
-   `RationalStochasticSlice`), every `0`-axiom domain module
+   `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
@@ -346,6 +346,22 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp
 
+-- `Dao.Core.CausalPosetAndFeedback`
+/-- info: 'Dao.Core.CausalPosetAndFeedback.spacelikeNoCausalChain' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.spacelikeNoCausalChain
+
+/-- info: 'Dao.Core.CausalPosetAndFeedback.properTimeReverseTriangle' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.properTimeReverseTriangle
+
+/-- info: 'Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute
+
+/-- info: 'Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound
+
+/-- info: 'Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes
+
 -- `Dao.Core.Witnesses`
 /-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Witnesses.twoLakeFishery
@@ -484,6 +500,32 @@ info: 'Dao.Analysis.RationalStochasticSlice.ratSupermartingaleCheckSound' depend
 
 /-- info: 'Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound
+
+-- `Dao.Analysis.QuantumExactSlice`
+/-- info: 'Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting
+
+/-- info: 'Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs
+
+/--
+info: 'Dao.Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace
+
+/--
+info: 'Dao.Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness
+
+/--
+info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo
 
 /-! ## 3. Flagship `#guard_msgs in #print axioms` Checks Across Zero-Axiom Domain Modules -/
 
@@ -815,6 +857,7 @@ run_cmd do
     `Dao.Core.GroupFactorization,
     `Dao.Core.ScaleUnit,
     `Dao.Core.CoproductAndCovering,
+    `Dao.Core.CausalPosetAndFeedback,
     `Dao.Core.Witnesses,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
@@ -823,6 +866,7 @@ run_cmd do
     `Dao.Analysis.Synthesis,
     `Dao.Analysis.QuantitativeLift,
     `Dao.Analysis.RationalStochasticSlice,
+    `Dao.Analysis.QuantumExactSlice,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,
@@ -971,7 +1015,8 @@ run_cmd do
     "Dao.Analysis.Dynamics.",
     "Dao.Analysis.Synthesis.",
     "Dao.Analysis.QuantitativeLift.",
-    "Dao.Analysis.RationalStochasticSlice."
+    "Dao.Analysis.RationalStochasticSlice.",
+    "Dao.Analysis.QuantumExactSlice."
   ]
   for pref in analysisPrefixes do
     unless pillarLines.any (fun l => (l.splitOn pref).length ≥ 2) do

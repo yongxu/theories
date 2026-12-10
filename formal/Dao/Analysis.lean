@@ -4,6 +4,7 @@ import Dao.Analysis.Dynamics
 import Dao.Analysis.Synthesis
 import Dao.Analysis.QuantitativeLift
 import Dao.Analysis.RationalStochasticSlice
+import Dao.Analysis.QuantumExactSlice
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -28,4 +29,9 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   (exact `TV = 1/2`), exact rational finite-simplex `F5` soundness bridge (`ratPushKernelSound`,
   `ratProdDistSound`, `ratTvDistSound`, `ratEpsQuotientCheckSound`, `ratSupermartingaleCheckSound`),
   and exact rational classical Bayesian recovery (`ratBayesRecoverSound`).
+- `Dao.Analysis.QuantumExactSlice`: exact `ℚ(√2, i)` (`QRoot2I`) matrix algebra (`F6`),
+  non-commuting Pauli commutator & Lüders measurement back-action (`nonCommutingLudersDisturbs`),
+  Type I commutant local-blind drain (`commutantKrausPreservesLocalPartialTrace`,
+  `commutantDrainBlindToLocalWitness`), exact Bell CHSH `2√2` holonomy, sequential-product fixed
+  face invariance, and Z-dephasing Petz recovery residual witness.
 -/

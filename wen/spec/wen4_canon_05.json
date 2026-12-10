@@ -218,6 +218,92 @@
       "summary": "概率独立张量乘积与核张量（与耦合积「合」严格分离，见证 TV = 1/2；无自然复制态射 Δ）"
     }
   ],
+  "causal_poset_and_feedback_ops": [
+    {
+      "id": "W1-01",
+      "glyph": "先",
+      "sublayer": "causal_poset_and_feedback",
+      "math_signature": "prec : Evt -> Evt -> Prop (irrefl, trans, properTime)",
+      "dao_anchor": "Dao.Core.CausalPosetAndFeedback.CausalEventNet",
+      "default_polarity": "◇",
+      "write_roots": ["CausalRoot"],
+      "summary": "异步因果事件网严格前驱偏序（含过去光锥局部性与离散固有时逆三角不等式，0 公理）"
+    },
+    {
+      "id": "W1-02",
+      "glyph": "隔",
+      "sublayer": "causal_poset_and_feedback",
+      "math_signature": "Spacelike e1 e2 / SpacelikeActions a1 a2",
+      "dao_anchor": "Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute",
+      "default_polarity": "≡",
+      "write_roots": ["CausalRoot", "ClaimRoot"],
+      "summary": "类空异步并发无因果路径算子（与写隔离足迹合流，隐藏多跳因果链立即证伪伪类空宣称）"
+    },
+    {
+      "id": "W1-03",
+      "glyph": "互饲",
+      "sublayer": "causal_poset_and_feedback",
+      "math_signature": "CyclicNetwork (n1 * n2 < d * d / M-matrix small-gain)",
+      "dao_anchor": "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound",
+      "default_polarity": "⋈",
+      "write_roots": ["CausalRoot", "ScaleRoot"],
+      "summary": "同步代数闭环互反馈（满足小增益/M-矩阵则良定存续，增益逾一则立证正反馈逃逸）"
+    }
+  ],
+  "l0_plus_plus_quantum_ops": [
+    {
+      "id": "L0PP-01",
+      "glyph": "对易",
+      "sublayer": "quantum_exact_f6",
+      "math_signature": "[A, B] = A * B - B * A over QMat_n(Q(sqrt(2), i))",
+      "dao_anchor": "Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting",
+      "default_polarity": "≡",
+      "write_roots": ["ClaimRoot"],
+      "summary": "F6 精确代数扩域矩阵对易性检验（零浮点；对易则可联合观测，非对易则触发第三重语境缺）"
+    },
+    {
+      "id": "L0PP-02",
+      "glyph": "扰测",
+      "sublayer": "quantum_exact_f6",
+      "math_signature": "Luders(P0, P1, rho) = P0 * rho * P0 + P1 * rho * P1",
+      "dao_anchor": "Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs",
+      "default_polarity": "⚡",
+      "write_roots": ["WindowRoot", "CausalRoot", "ClaimRoot"],
+      "mandatory_back_action_footprint": true,
+      "summary": "非对易量子测量反作用（非对易观测强制携带非空 WriteFootprint 回写与第三重语境不相容缺，严守零隐蔽扰动）"
+    },
+    {
+      "id": "L0PP-03",
+      "glyph": "换位",
+      "sublayer": "quantum_exact_f6",
+      "math_signature": "A = (+)_alpha M_{I_alpha} (x) I, A' = (+)_alpha I (x) M_{J_alpha}",
+      "dao_anchor": "Dao.Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness",
+      "default_polarity": "⚡",
+      "write_roots": ["WindowRoot", "ClaimRoot", "CausalRoot"],
+      "summary": "Type I 子代数换位子隔离与旁道隐耗侦测（捕获局域偏迹全等而换位子从一抽零之隐盲，含 Bell CHSH 2*sqrt(2) 环戾）"
+    },
+    {
+      "id": "L0PP-04",
+      "glyph": "序守",
+      "sublayer": "quantum_exact_f6",
+      "math_signature": "Psi_G(E) = sqrt(G) * Phi*(E) * sqrt(G)",
+      "dao_anchor": "Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness",
+      "default_polarity": "≡",
+      "write_roots": ["CausalRoot", "ClaimRoot"],
+      "summary": "绕开 Kadison 反格障碍之海森堡顺序积单调下降守面算子（在存活不变子空间上精确保 Tr(rho E)=1）"
+    },
+    {
+      "id": "L0PP-05",
+      "glyph": "溯复",
+      "sublayer": "quantum_exact_f6",
+      "math_signature": "R_{sigma, Phi} / quantum chi2_1 (guard: E-QUANTUM-NO-CLASSICAL-PINSKER)",
+      "dao_anchor": "Dao.Analysis.QuantumExactSlice.petzDephase2Witness",
+      "default_polarity": "▼",
+      "write_roots": ["StochRoot", "ClaimRoot"],
+      "guardrail_error": "E-QUANTUM-NO-CLASSICAL-PINSKER",
+      "summary": "先验依赖 Petz 恢复与量子余弦护栏（在精确 Q(sqrt(2), i) 上追踪相干残差，硬拒非对易通道套用古典 Pinsker-KL 界）"
+    }
+  ],
   "four_wall_guardrail": {
     "glyph": "格",
     "algebraic_lattice": "WallTaint { has_s2_yan: Bool, has_s3_yuan: Bool, has_u_wen: Bool, has_eff_yun: Bool }",
