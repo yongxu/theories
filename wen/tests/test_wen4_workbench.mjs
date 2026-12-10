@@ -192,7 +192,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
-  // Test all 5 genres + Wave 1-4 across 15 presets
+  // Test all 5 genres + Wave 1-4 + Syntax Combinators & `喻` across 17 presets
   const expectedChecks = [
     { id: 'c01', title: '器守不竭', verdictSub: '定', leanExport: true },
     { id: 'c05', title: '理二述理一', verdictSub: '定', leanExport: true },
@@ -209,6 +209,8 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c20', title: '先隔互饲录', verdictSub: '定', leanExport: true },
     { id: 'c21', title: '量子扰测录', verdictSub: '定', leanExport: true },
     { id: 'c24', title: '瓷杯开温维', verdictSub: '定', leanExport: true },
+    { id: 'syntax', title: '虚词算子其歧义', verdictSub: '缺', leanExport: false },
+    { id: 'yu', title: '连续介质契裂双账', verdictSub: '悖', leanExport: false },
   ];
 
   for (const item of expectedChecks) {
@@ -318,6 +320,31 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     'At 闭蕴 cursor, Δ子 must show green DYNAMIC_OSCILLATION_SHIELDED',
   );
 
+  // Verify `I × 临` FocusStack card on `syntax` preset (tie -> E-WEN4-PRONOUN-AMBIG)
+  doc.getElementById('w4-preset-syntax').dispatch('click');
+  const syntaxRes = ctrl.state.sessionResult;
+  const syntaxTieIdx = syntaxRes.transitions.findIndex((t) => t.delta_info?.focus_tie_warning);
+  assert.ok(syntaxTieIdx >= 0, 'Syntax preset must flag FocusStack tie warning frame');
+  ctrl.selectGlyphIndex(syntaxTieIdx);
+  const focusBadgeText = doc.collectText(doc.getElementById('w4-focus-stack-badge'));
+  const focusBodyText = doc.collectText(doc.getElementById('w4-focus-stack-body'));
+  assert.ok(focusBadgeText.includes('E-WEN4-PRONOUN-AMBIG'), 'FocusStack badge must display E-WEN4-PRONOUN-AMBIG');
+  assert.ok(focusBodyText.includes('甲器') && focusBodyText.includes('乙器'), 'FocusStack card must list tied candidates 甲器/乙器');
+
+  // Verify `喻` dual ledger card on `yu` preset (`契` vs `裂` + `喻逾其界` E-YU-BEYOND-BOUND)
+  doc.getElementById('w4-preset-yu').dispatch('click');
+  const yuBadgeText = doc.collectText(doc.getElementById('w4-yu-alarm-badge'));
+  const yuAlarmText = doc.collectText(doc.getElementById('w4-yu-alarm-box'));
+  const yuPresText = doc.collectText(doc.getElementById('w4-yu-preserved-col'));
+  const yuDropText = doc.collectText(doc.getElementById('w4-yu-dropped-col'));
+  assert.ok(yuBadgeText.includes('E-YU-BEYOND-BOUND'), 'Yu badge must alert E-YU-BEYOND-BOUND');
+  assert.ok(yuAlarmText.includes('喻逾其界') && yuAlarmText.includes('离散分子碰撞'), 'Yu alarm box must cite 喻逾其界 and offending dim');
+  assert.ok(yuPresText.includes('宏观压容'), 'Yu preserved column must display 契 dimension 宏观压容');
+  assert.ok(yuDropText.includes('离散分子碰撞'), 'Yu dropped column must display 裂 dimension 离散分子碰撞');
+
+  // Re-arm c11 before IME composition guard test
+  doc.getElementById('w4-preset-c11').dispatch('click');
+
   // IME composition guard test
   const srcEl = doc.getElementById('w4-source');
   const prevCount = ctrl.state.sessionResult.transitions.length;
@@ -420,15 +447,21 @@ function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
 }
 
 function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
-  assert.equal(kangxiSpec.canon_05_anatomy.length, 79, 'Expected 79 canonical glyphs in kangxi_214_operators.json');
+  assert.equal(kangxiSpec.canon_05_anatomy.length, 91, 'Expected 91 canonical glyphs in kangxi_214_operators.json');
   assert.equal(kangxiSpec.orthographic_conflations.length, 14, 'Expected 14 orthographic conflations');
 
-  // Verify all 79 glyphs resolve cleanly with role_kind & formation_kind
+  // Verify all 91 glyphs resolve cleanly with role_kind & formation_kind
   for (const item of kangxiSpec.canon_05_anatomy) {
     const res = lookupReadOnlyRadicalLens(kangxiSpec, item.glyph);
-    assert.equal(res.status, 'mapped_79', `Glyph ${item.glyph} failed to map`);
+    assert.equal(res.status, 'mapped_91', `Glyph ${item.glyph} failed to map`);
     assert.ok(res.role_kind && res.formation_kind, `Glyph ${item.glyph} missing role_kind or formation_kind`);
     assert.ok(res.readonly_iron_wall.includes('只读字源透视 · 绝不入逻辑核'));
+  }
+
+  // Verify all 12 newly added dynamical operators resolve cleanly under mapped_91
+  for (const dynGlyph of ['所', '者', '使', '令', '以', '于', '其', '喻', '导', '夹', '逼', '指']) {
+    const res = lookupReadOnlyRadicalLens(kangxiSpec, dynGlyph);
+    assert.equal(res.status, 'mapped_91', `Newly added dynamical glyph ${dynGlyph} must resolve as mapped_91`);
   }
 
   // Verify mandatory philological errata & 14-group orthographic conflation pre-gates
@@ -445,10 +478,16 @@ function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
   assert.ok(lensLi.role_kind.includes('玉') && lensLi.role_kind.includes('里'));
   assert.ok(lensLi.conflation_alerts.some((c) => c.surface_form.includes('玉')), '理 must hit 玉 vs 王 conflation pre-gate');
 
-  for (const jiajieGlyph of ['非', '凡', '而', '不']) {
+  const lensDao = lookupReadOnlyRadicalLens(kangxiSpec, '导');
+  assert.equal(lensDao.traditional_glyph, '導');
+
+  const lensYu = lookupReadOnlyRadicalLens(kangxiSpec, '喻');
+  assert.ok(lensYu.role_kind.includes('口') && lensYu.role_kind.includes('俞'));
+
+  for (const jiajieGlyph of ['非', '凡', '而', '不', '于', '其']) {
     const jl = lookupReadOnlyRadicalLens(kangxiSpec, jiajieGlyph);
     assert.equal(jl.is_jiajie_convention, true, `${jiajieGlyph} must be marked [假借约定]`);
-    assert.ok(jl.jiajie_badge.includes('[假借约定'), `${jiajieGlyph} badge must contain [假借约定`);
+    assert.ok(jl.jiajie_badge.includes('[假借约定') && jl.jiajie_badge.includes('绝非例外'), `${jiajieGlyph} badge must mark dynamics, not exceptions`);
   }
 
   const lensUnmapped = lookupReadOnlyRadicalLens(kangxiSpec, '拿');
@@ -503,7 +542,7 @@ function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
   assert.ok(radDomText.includes('只读字源透视 · 绝不入逻辑核'));
   assert.ok(radDomText.includes('[假借约定'));
 
-  console.log('PASS [4/6] 79-glyph Kangxi lens (14 conflation pre-gates, 運/有/理/非/凡/而/不) & §5.2 tamper-proof isolation');
+  console.log('PASS [4/6] 91-glyph Kangxi lens (14 conflation pre-gates, 運/有/理/導/喻/非/凡/而/不/于/其) & §5.2 tamper-proof isolation');
 }
 
 async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
@@ -594,6 +633,20 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   assert.equal(op18.includes_measurement_backaction, true);
   assert.equal(op18.disturbed, true);
 
+  const liveYu = liveCtrl.loadPreset('yu');
+  assert.equal(liveYu.overall_verdict, '悖', 'Live WASM yu preset must catch E-YU-BEYOND-BOUND');
+  assert.ok(liveYu.error_codes.includes('E-YU-BEYOND-BOUND'), 'Live WASM yu preset must emit E-YU-BEYOND-BOUND');
+  assert.ok(liveYu.yu_ledger.ledgers.length >= 1, 'Live WASM yu preset must populate yu_ledgers');
+  assert.ok(liveYu.yu_ledger.boundary_violations.length >= 1, 'Live WASM yu preset must emit yu_boundary_violations');
+  assert.ok(liveDoc.collectText(liveDoc.getElementById('w4-yu-alarm-box')).includes('喻逾其界'));
+
+  const liveSyntax = liveCtrl.loadPreset('syntax');
+  assert.equal(liveSyntax.overall_verdict, '缺', 'Live WASM syntax preset must fail-close to 缺 on tie');
+  assert.ok(liveSyntax.error_codes.includes('E-WEN4-PRONOUN-AMBIG'), 'Live WASM syntax preset must emit E-WEN4-PRONOUN-AMBIG');
+  assert.ok(liveSyntax.focus_stack_summary.combinator_events.length > 0, 'Live WASM syntax preset must emit combinator_focus_events');
+  assert.ok(liveDoc.collectText(liveDoc.getElementById('w4-focus-stack-body')).includes('E-WEN4-PRONOUN-AMBIG') ||
+    liveDoc.collectText(liveDoc.getElementById('w4-focus-stack-badge')).includes('E-WEN4-PRONOUN-AMBIG'));
+
   const op18Bell = liveCallOp(18, { mode: 'bell_chsh' });
   assert.equal(op18Bell.ok, true, 'Live WASM Op 18 bell_chsh must succeed');
   assert.equal(op18Bell.exceeds_classical_bound, true);
@@ -604,7 +657,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 15-preset E2E + F7/归图/Diff + 开维 + Op17/18 + ZoomSpan verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 17-preset E2E + F7/归图/Diff + 开维 + Op17/18 + FocusStack/Yu + ZoomSpan verified`);
 }
 
 async function main() {

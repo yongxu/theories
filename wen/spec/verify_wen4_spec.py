@@ -272,6 +272,14 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         "Combinator '其' must pair with ZeroEllipsis and E-WEN4-PRONOUN-AMBIG",
     )
 
+    comb_single_glyphs: set[str] = set()
+    for c in comb_alg.get("combinators", []):
+        g = c.get("glyph", "")
+        if len(g) == 1:
+            comb_single_glyphs.add(g)
+        pg = c.get("paired_glyph", "")
+        if len(pg) == 1:
+            comb_single_glyphs.add(pg)
     l1_yu_glyphs = [e["glyph"] for e in l1_ops]
     retired = {r["token"] for r in canon["retired_legacy_tokens"]}
     require(retired == EXPECTED_RETIRED_6, f"Retired token set mismatch: {retired}")
@@ -282,6 +290,7 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         | set(w2_glyphs)
         | set(l0c_glyphs)
         | set(l1_yu_glyphs)
+        | comb_single_glyphs
         | set(walls)
         | set(verdicts)
         | {e["glyph"] for e in canon["execution_sandbox_chronicle_ops"]}
@@ -355,6 +364,8 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         "l0_plus_calc": set(l0c_glyphs),
         "wave1": set(w1_glyphs),
         "wave2": set(w2_glyphs),
+        "combinators": comb_single_glyphs,
+        "l1_yu": set(l1_yu_glyphs),
         "walls": set(walls),
         "verdicts": set(verdicts),
     }
@@ -456,7 +467,7 @@ def verify_grammar_v1(grammar: dict) -> None:
     )
 
 
-def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
+def verify_kangxi_91(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
     meta = kangxi["meta"]
     require(
         meta.get("canon_alignment") == EXPECTED_CANON_VERSION,
@@ -484,9 +495,9 @@ def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
     require(len(kangxi["orthographic_conflations"]) == 14, "Expected 14 conflation entries")
 
     anatomy = kangxi["canon_05_anatomy"]
-    require(len(anatomy) == 79, f"Expected exact 79 glyph anatomies, got {len(anatomy)}")
+    require(len(anatomy) == 91, f"Expected exact 91 glyph anatomies, got {len(anatomy)}")
     by_glyph = {e["glyph"]: e for e in anatomy}
-    require(len(by_glyph) == 79, "Duplicate glyph in canon_05_anatomy")
+    require(len(by_glyph) == 91, "Duplicate glyph in canon_05_anatomy")
 
     for g, e in by_glyph.items():
         require(len(g) == 1, f"Non-single-char glyph {g!r}")
@@ -500,9 +511,9 @@ def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
         require(bool(e.get("operator_meaning_05", "").strip()), f"Missing operator_meaning_05 on {g}")
 
     for g in EXPECTED_NEW_9_GLYPHS:
-        require(g in by_glyph, f"Missing newly required 05 glyph {g!r} in 79-glyph table")
+        require(g in by_glyph, f"Missing newly required 05 glyph {g!r} in 91-glyph table")
     for g in EXPECTED_NEW_8_HEAD_GLYPHS:
-        require(g in by_glyph, f"Missing Wave 1/2 head glyph {g!r} in 79-glyph table")
+        require(g in by_glyph, f"Missing Wave 1/2 head glyph {g!r} in 91-glyph table")
     require(
         by_glyph["隔"]["radical_id"] == 170 and "左阝" in by_glyph["隔"]["role_kind"],
         "隔 entry must record left radical #170 阜 (not right city #163)",
@@ -517,10 +528,29 @@ def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
         f"L0+ sync mismatch: {anatomy_l0p ^ canon_sets['l0_plus']}",
     )
 
+    anatomy_calc = {g for g, e in by_glyph.items() if e["canon_05_status"] == "active_l0_plus_calculus"}
+    expected_calc_single = {g for g in canon_sets["l0_plus_calc"] if len(g) == 1}
+    require(
+        anatomy_calc == expected_calc_single,
+        f"L0+ calculus single-glyph sync mismatch: {anatomy_calc ^ expected_calc_single}",
+    )
+
+    anatomy_comb = {g for g, e in by_glyph.items() if e["canon_05_status"] == "active_i_lin_combinator"}
+    require(
+        anatomy_comb == canon_sets["combinators"],
+        f"I × 临 combinator sync mismatch: {anatomy_comb ^ canon_sets['combinators']}",
+    )
+
+    anatomy_yu = {g for g, e in by_glyph.items() if e["canon_05_status"] == "active_l1_yu_functor"}
+    require(
+        anatomy_yu == canon_sets["l1_yu"],
+        f"L1 喻 functor sync mismatch: {anatomy_yu ^ canon_sets['l1_yu']}",
+    )
+
     for v in canon_sets["verdicts"]:
-        require(v in by_glyph, f"Verdict {v!r} missing from 71-glyph table")
+        require(v in by_glyph, f"Verdict {v!r} missing from 91-glyph table")
     for w in canon_sets["walls"]:
-        require(w in by_glyph, f"Wall {w!r} missing from 71-glyph table")
+        require(w in by_glyph, f"Wall {w!r} missing from 91-glyph table")
 
     for ret in ("化", "称", "略"):
         require(
@@ -539,6 +569,29 @@ def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
         and "軍" in yun["role_kind"]
         and "云" in yun["role_kind"],
         "运 entry must specify traditional 運 = 辶(#162) + 軍 and warn against simplified 云",
+    )
+    dao_calc = by_glyph["导"]
+    require(
+        dao_calc["traditional_glyph"] == "導"
+        and dao_calc["radical_id"] == 41
+        and "巳" in dao_calc["role_kind"],
+        "导 entry must specify traditional 導 = 寸(#41) + 道 and warn against simplified 巳",
+    )
+    require(
+        by_glyph["者"]["etymological_radical_id"] == 106 and "白" in by_glyph["者"]["role_kind"],
+        "者 entry must record etymological_radical_id=106 (白, not 日)",
+    )
+    require(
+        by_glyph["其"]["etymological_radical_id"] == 118 and by_glyph["其"]["formation_kind"] == "假借约定",
+        "其 entry must record etymological_radical_id=118 (竹/箕) and 假借约定",
+    )
+    require(
+        by_glyph["于"]["formation_kind"] == "假借约定" and "WriteFootprint" in by_glyph["于"]["operator_meaning_05"],
+        "于 entry must distinguish orthographic 假借约定 from CarrierAnchor WriteFootprint dynamics",
+    )
+    require(
+        by_glyph["喻"]["radical_id"] == 30 and "俞" in by_glyph["喻"]["role_kind"],
+        "喻 entry must specify 口(#30) + 俞",
     )
     fu = by_glyph["覆"]
     require(
@@ -562,11 +615,16 @@ def verify_kangxi_79(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:
 
     counts = meta["counts"]
     require(counts["total_radicals"] == 214, "meta.counts.total_radicals != 214")
-    require(counts["canon_05_and_seed_glyphs"] == 79, "meta.counts.canon_05_and_seed_glyphs != 79")
+    require(counts["canon_05_and_seed_glyphs"] == 91, "meta.counts.canon_05_and_seed_glyphs != 91")
+    actual_formation = dict(Counter(e["formation_kind"] for e in anatomy))
+    actual_status = dict(Counter(e["canon_05_status"] for e in anatomy))
     require(
-        sum(counts["canon_formation_counts"].values()) == 79
-        and sum(counts["canon_05_status_counts"].values()) == 79,
-        "meta.counts formation/status sums must equal 79",
+        counts["canon_formation_counts"] == actual_formation,
+        f"meta.counts.canon_formation_counts mismatch: {counts['canon_formation_counts']} != {actual_formation}",
+    )
+    require(
+        counts["canon_05_status_counts"] == actual_status,
+        f"meta.counts.canon_05_status_counts mismatch: {counts['canon_05_status_counts']} != {actual_status}",
     )
 
 
@@ -582,15 +640,15 @@ def main() -> int:
     verify_kernel_and_full_delta_contracts(repo_root, canon)
     canon_sets = verify_canon_05(canon)
     verify_grammar_v1(grammar)
-    verify_kangxi_79(kangxi, canon_sets)
+    verify_kangxi_91(kangxi, canon_sets)
 
     print(
         "[PASS] verify_wen4_spec.py | "
         f"canon={canon['canon_version']} (daoli-kernel-v2 / FullGlyphDelta lossless, 0 bitmask compression) | "
         f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} Calc(F7)={len(canon_sets['l0_plus_calc'])} "
-        f"Wave1={len(canon_sets['wave1'])} Wave2(F6)={len(canon_sets['wave2'])} L1_yu=1 | "
+        f"Wave1={len(canon_sets['wave1'])} Wave2(F6)={len(canon_sets['wave2'])} Comb={len(canon_sets['combinators'])} L1_yu={len(canon_sets['l1_yu'])} | "
         f"grammar={grammar['grammar_version']} (8+4 forms, 5 idioms, 9-lvl prec, combinators+立喻曰+施喻) | "
-        "kangxi=214 radicals / 79 glyphs (readonly_ui_lens_only=true, 運=辶+軍 verified) | "
+        "kangxi=214 radicals / 91 glyphs (readonly_ui_lens_only=true, SSOT bidirectional sync verified) | "
         f"spec_files_clean={checked_files} (0 host paths, 0 collisions, 0 byte/LOC ceilings)"
     )
     return 0

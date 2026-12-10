@@ -3,7 +3,7 @@
 // 1. Lossless structured `FullGlyphDelta` per glyph across four orthogonal master accounts:
 //    `ΔΦ` (open precondition fiber DAG) · `Δ信` (info & fiber space) · `Δ变` (dynamics & goals) · `Δ子` (cross-scale Zi ripples)
 // 2. Strict CSP, pure DOM createElement + textContent APIs, 0 inline styles, 0 external URLs, 0 floats (`BigInt` exact `BigRat`), IME-friendly
-// 3. §5.2 Read-Only Iron Wall: 79-glyph Kangxi radical lens (with 14 orthographic conflation pre-gates) is physically
+// 3. §5.2 Read-Only Iron Wall: 91-glyph Kangxi radical lens (with 14 orthographic conflation pre-gates) is physically
 //    disconnected from all evaluation, certificate, and witness pipelines.
 
 import { instantiateBufferModule, scanZeroFloatWasm } from '../runtime/daoli_host.mjs';
@@ -94,15 +94,24 @@ const CANON_05_OPS = Object.freeze({
   '指': { sig: 'ratExpInterval : RatInterval -> RatInterval', anchor: 'Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound', roots: ['ScaleRoot'], pol: '⊕', rank: 1 },
   '取对': { sig: 'ratLogInterval (0 < lo) -> RatInterval', anchor: 'Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound', roots: ['ScaleRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
   '归图': { sig: 'HostAnalysisBridge (Dao.Analysis.*)', anchor: 'Dao.Analysis.Dynamics.smoothStepDescent', roots: ['EnvRoot', 'TaintRoot'], pol: '◇', rank: 1 },
+  '所': { sig: 'ImAdj(f : X -> Y) -> I × 临 push', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
+  '者': { sig: 'ComprehendFiber {x // P x} -> I × 临 push', anchor: 'Dao.Core.Modal', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 1 },
+  '使': { sig: 'DoEffect(t := v) -> CausalRoot ⊗ WriteFootprint', anchor: 'Dao.Core.CausalPosetAndFeedback', roots: ['CausalRoot', 'GoalRoot'], pol: '⚡', rank: 1 },
+  '令': { sig: 'LetBindANF(x := expr) -> I × 临 local', anchor: 'Wen4TraceSoundness.FocusStack', roots: ['EnvRoot', 'CausalRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
+  '以': { sig: 'MediateWith(介/器) -> CloseHorizon', anchor: 'Dao.Core.Product', roots: ['EnvRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
+  '于': { sig: 'CarrierAnchor(域/境) -> WriteFootprint', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'WindowRoot'], pol: '≡', rank: 1 },
+  '其': { sig: 'ResolveFocus(I × 临) -> UniqueTop | 缺', anchor: 'Wen4TraceSoundness.FocusStack', roots: ['GoalRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
+  '喻': { sig: 'LaxFunctor(源 -> 靶, 契 ∩, 裂 ∪, 量容)', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'WindowRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
 });
 
 const RESERVED_KEYWORDS = Object.freeze([
-  '立通域曰', '立定域曰', '立型曰', '立映曰', '立境曰', '立定曰', '立律曰', '归图曰', '立运曰',
+  '立通域曰', '立定域曰', '立型曰', '立映曰', '立境曰', '立定曰', '立律曰', '立喻曰', '归图曰', '立运曰',
   '立先序曰', '判隔曰', '立隔曰', '互饲曰', '立互饲曰',
   '对易曰', '扰测曰', '换位曰', '序守曰', '溯复曰',
   '立纪年曰', '辞曰', '闻曰', '愿曰', '立开维曰', '处上格理', '述下格理', '独不推义', '升格为用',
   '先证', '小毕', '合证', '算得', '反设', '遂悖', '合归', '乃止', '退临', '探蕴', '裂蕴', '闭蕴',
   '环贯', '环阻', '环戾', '细化', '增须', '不逾', '自然数', '然否', '齐同', '开维',
+  '施喻', '喻逾其界', '量容', '零省', '零省略',
 ]);
 
 const FORBIDDEN_WESTERN_TOKENS = Object.freeze([
@@ -111,9 +120,10 @@ const FORBIDDEN_WESTERN_TOKENS = Object.freeze([
 ]);
 
 const RETIRED_WEN_TOKENS = Object.freeze(['称', '迭', '略', '谬', '并证', '本身']);
-const JIAJIE_CONVENTION_GLYPHS = new Set(['非', '凡', '而', '不']);
+const JIAJIE_CONVENTION_GLYPHS = new Set(['非', '凡', '而', '不', '于', '其']);
 const FEATURED_RADICAL_GLYPHS = Object.freeze([
   '运', '有', '理', '覆', '并', '混', '循', '映', '述', '闭', '分', '极', '非', '凡', '而', '不', '阻', '乱', '拿',
+  '喻', '所', '其', '于', '导', '夹',
 ]);
 
 export const WEN4_PRESETS = Object.freeze({
@@ -377,6 +387,41 @@ export const WEN4_PRESETS = Object.freeze({
       '立开维曰器开温维，由器开维至温器域，唯于可感器支增温，截面恒保，破盲同器异温，覆验环贯。',
     ].join('\n'),
   },
+  syntax: {
+    id: 'syntax',
+    title: '虚词算子其歧义',
+    genre: 'I × 临 焦点栈 · 虚词动力学',
+    source: [
+      '立定域曰器，具储、耗、补皆属自然数。',
+      '立定曰核储，入靶属器：靶之储逾零。',
+      '辞曰「唯一栈顶焦点确定解析得定；同层同权双候选其与隐参诚实报缺不瞎猜。」',
+      '立律曰单器唯一其定：凡单器属器，若其之储逾零，则其之储不逾其之储益一。',
+      '证：由单器之唯一栈顶绑定，算得其之储不逾其之储益一。毕。',
+      '立定曰单器，属器。',
+      '施核储，得定。',
+      '立律曰双器其歧义缺：凡甲器、乙器属器，若其之储逾零，则甲器之储逾零。',
+      '证：由其之储逾零，双候选同层同权报缺。毕。',
+      '立定曰甲器，属器；立定曰乙器，属器。',
+      '施核储，得缺。',
+    ].join('\n'),
+  },
+  yu: {
+    id: 'yu',
+    title: '连续介质契裂双账',
+    genre: '喻 弱函子 · 契 / 裂 / 量容',
+    source: [
+      '立定域曰分子微域，具宏观压容、动量尺度、离散分子碰撞、粘滞耗散皆属自然数。',
+      '立定域曰连续流体域，具宏观压容、动量尺度皆属自然数。',
+      '立喻曰连续介质喻，自分子微域至连续流体域，契宏观压容、动量尺度，裂离散分子碰撞、粘滞耗散，量容百分之一。',
+      '立定曰微团，属分子微域。',
+      '令流象为连续介质喻喻微团。',
+      '辞曰「科学近似之连续介质喻保真宏观压容与动量尺度，显裂离散分子碰撞与粘滞耗散。」',
+      '立律曰宏观压容保真定：流象之宏观压容逾零。',
+      '证：由连续介质喻之宏观压容，得流象之宏观压容逾零。毕。',
+      '立律曰越界推分子碰撞悖：流象之离散分子碰撞逾零。',
+      '证：由流象之离散分子碰撞，得喻逾其界。毕。',
+    ].join('\n'),
+  },
 });
 
 // ---------------------------------------------------------------------------
@@ -575,6 +620,8 @@ function extractStructuralDeclarations(source) {
     adts: new Map(), // name -> { name, ctors: string[] }
     morphisms: new Map(), // name -> { name, src, dst, body, establishesFieldPos, isCrossDomain, isWindow }
     defs: new Map(), // name -> { name, carrier, params: [{name, dom}], refines, scaleCond, extraCond, rank, body }
+    yuLedgers: new Map(), // yu_name -> { yu_name, source_domain, target_domain, preserved_qi, discarded_lieyun, lax_slack, dim_map, composed_from }
+    yuApplications: [], // { target_entity, yu_name, source_entity }
     theorems: new Map(), // name -> { name, goal, citesExec }
     execDecls: new Map(), // name -> { name, params, promotedToYong }
     stageOpens: [], // { name, text, hasTwist, s2Parked, promotedS1 }
@@ -773,6 +820,40 @@ function extractStructuralDeclarations(source) {
         s2Parked,
         promotedS1: !hasTwist,
       });
+    } else if (t.startsWith('立喻曰')) {
+      const rest = t.slice(3).replace(/。$/, '');
+      const parts = rest.split('，').map((s) => s.trim()).filter(Boolean);
+      const yuName = registerSym(parts[0]);
+      let srcDom = '';
+      let dstDom = '';
+      let preserved = [];
+      let discarded = [];
+      let laxSlack = null;
+      for (const p of parts.slice(1)) {
+        const sd = p.match(/^自(.+?)至(.+)$/);
+        if (sd) {
+          srcDom = registerSym(sd[1]);
+          dstDom = registerSym(sd[2]);
+        } else if (p.startsWith('契') || p.startsWith('保')) {
+          preserved = p.slice(1).split('、').map(registerSym).filter(Boolean);
+        } else if (p.startsWith('裂') || p.startsWith('舍')) {
+          discarded = p.slice(1).split('、').map(registerSym).filter(Boolean);
+        } else if (p.startsWith('量容')) {
+          laxSlack = p.slice(2).trim() || null;
+        }
+      }
+      if (yuName) {
+        env.yuLedgers.set(yuName, {
+          yu_name: yuName,
+          source_domain: srcDom,
+          target_domain: dstDom,
+          preserved_qi: preserved,
+          discarded_lieyun: discarded,
+          lax_slack: laxSlack,
+          dim_map: preserved.map((d) => [d, d]),
+          composed_from: null,
+        });
+      }
     } else if (t.startsWith('立纪年曰')) {
       const rest = t.slice(4).replace(/。$/, '');
       const parts = rest.split('，');
@@ -816,6 +897,58 @@ function extractStructuralDeclarations(source) {
           bridgedBy: matchedMorph.isCrossDomain ? matchedMorph.name : null,
           sourceEntity: argName,
         });
+      } else if (targetName) {
+        const sortedYuNames = [...env.yuLedgers.keys()].sort((a, b) => b.length - a.length);
+        let appliedYu = null;
+        let yuSrcEntity = '';
+        for (const yn of sortedYuNames) {
+          if (rhsExpr.startsWith(`${yn}喻`)) {
+            appliedYu = env.yuLedgers.get(yn);
+            yuSrcEntity = registerSym(rhsExpr.slice(yn.length + 1));
+            break;
+          }
+        }
+        if (appliedYu) {
+          env.yuApplications.push({
+            target_entity: targetName,
+            yu_name: appliedYu.yu_name,
+            source_entity: yuSrcEntity,
+          });
+          env.defs.set(targetName, {
+            name: targetName,
+            carrier: appliedYu.target_domain || env.defs.get(yuSrcEntity)?.carrier || null,
+            params: [],
+            refines: null,
+            scaleCond: null,
+            extraCond: null,
+            rank: 1,
+            body: `${appliedYu.yu_name}喻${yuSrcEntity}`,
+            yuAnalogy: appliedYu.yu_name,
+            sourceEntity: yuSrcEntity,
+          });
+        } else {
+          for (const yn1 of sortedYuNames) {
+            if (!rhsExpr.startsWith(`${yn1}合`)) continue;
+            const yn2 = cleanIdent(rhsExpr.slice(yn1.length + 1));
+            const yu1 = env.yuLedgers.get(yn1);
+            const yu2 = env.yuLedgers.get(yn2);
+            if (yu1 && yu2) {
+              const discSet = new Set([...yu1.discarded_lieyun, ...yu2.discarded_lieyun]);
+              const pres = yu1.preserved_qi.filter((d) => yu2.preserved_qi.includes(d) && !discSet.has(d));
+              env.yuLedgers.set(targetName, {
+                yu_name: targetName,
+                source_domain: yu1.source_domain,
+                target_domain: yu2.target_domain,
+                preserved_qi: pres,
+                discarded_lieyun: [...discSet],
+                lax_slack: yu1.lax_slack || yu2.lax_slack,
+                dim_map: pres.map((d) => [d, d]),
+                composed_from: [yn1, yn2],
+              });
+              break;
+            }
+          }
+        }
       }
     }
   }
@@ -1250,6 +1383,41 @@ export function evaluateDeterministicWen4(source, options = {}) {
   const hasTuring = env.execDecls.size > 0;
   const turingTrace = hasTuring ? simulateTuringSubtractiveGcd(turingArgs.argA, turingArgs.argB, turingArgs.maxFuel) : null;
 
+  // Live `I × 临` FocusStack & `立喻曰` Dual-Ledger tracking
+  let focusStack = [];
+  const linFocusSnapshots = [];
+  let activeAnchor = null;
+  const combinatorEvents = [];
+  const ellipsisWarnings = [];
+  const yuLedgers = [];
+  const yuOverreachAlarms = [];
+  const yuQueries = [];
+  let yuActive = env.yuLedgers.size > 0;
+
+  const pushFocusFrame = (id, carrier, weight, origin) => {
+    const clean = cleanIdent(id);
+    if (!clean) return;
+    const scopeDepth = linDepth + 1;
+    focusStack = focusStack.filter((f) => f.id !== clean);
+    focusStack.push({ id: clean, carrier: carrier || '域', scope_depth: scopeDepth, weight, origin });
+  };
+
+  const resolveFocusCandidates = (domHint) => {
+    const compat = domHint ? focusStack.filter((f) => f.carrier === domHint) : focusStack;
+    if (compat.length === 0) return { status: 'missing', candidates: [] };
+    let maxDepth = 0;
+    let maxWeight = 0;
+    for (const f of compat) {
+      if (f.scope_depth > maxDepth || (f.scope_depth === maxDepth && f.weight > maxWeight)) {
+        maxDepth = f.scope_depth;
+        maxWeight = f.weight;
+      }
+    }
+    const top = compat.filter((f) => f.scope_depth === maxDepth && f.weight === maxWeight);
+    if (top.length === 1) return { status: 'unique', resolved: top[0].id, candidates: top.map((f) => f.id) };
+    return { status: 'ambiguous', candidates: top.map((f) => f.id) };
+  };
+
   const transitions = [];
 
   for (let idx = 0; idx < rawTokens.length; idx += 1) {
@@ -1329,20 +1497,86 @@ export function evaluateDeterministicWen4(source, options = {}) {
       }
     }
 
-    // 2. Pronoun `其` unique innermost domain-compatible binder check
-    if (g === '其') {
-      const quantMatch = clauseText.match(/凡(.+?)属([^\s，。：]+)/);
+    const mutedStepCombinatorEvents = [];
+    let stepFocusTieWarning = null;
+
+    // 2. Pronoun `其` / `零省` / `零省略` unique innermost `(scope_depth, weight)` binder check
+    if (g === '其' || g === '零省略' || g === '零省') {
+      const quantMatch = clauseText.match(/凡(.+?)皆?属([^\s，。：]+)/);
       if (quantMatch && quantMatch[1].includes('、')) {
         const cands = quantMatch[1].split('、').map(cleanIdent).filter(Boolean);
+        const domHint = cleanIdent(quantMatch[2]);
+        for (const c of cands) pushFocusFrame(c, domHint, 1, '凡');
+        activeAnchor = domHint || activeAnchor;
         if (cands.length >= 2) {
           phiVerdict = '缺';
           phiErrorCode = 'E-WEN4-PRONOUN-AMBIG';
           globalErrorCode = globalErrorCode ?? 'E-WEN4-PRONOUN-AMBIG';
-          tripleQueKind = '代词绑定欠定缺 (候选冲突 ≥ 2)';
+          tripleQueKind = '代词「其」同层同权候选冲突 -> 缺 (不臆测消解)';
           polarity = '◇';
-          mutatedRoots.push('ClaimRoot');
-          slotUpdates.ClaimRoot = `代词「其」候选冲突: [${cands.join(', ')}] -> E-WEN4-PRONOUN-AMBIG`;
-          infoNotes.push(`唯一最近「其」绑定失败：同域候选 [${cands.join('、')}] 歧义，fail-closed 返缺`);
+          mutatedRoots.push('GoalRoot', 'ClaimRoot');
+          slotUpdates.GoalRoot = `I × 临 焦点栈平票: [${cands.join(', ')}] (同深同权)`;
+          slotUpdates.ClaimRoot = `代词「其」平票保留对称 -> E-WEN4-PRONOUN-AMBIG`;
+          const ev = {
+            action: 'resolve_ambiguous',
+            origin: g,
+            candidates: cands,
+            resolved: null,
+            scope_depth: linDepth + 1,
+            weight: 1,
+          };
+          combinatorEvents.push(ev);
+          mutedStepCombinatorEvents.push(ev);
+          stepFocusTieWarning = {
+            code: 'E-WEN4-PRONOUN-AMBIG',
+            candidates: cands,
+            anchor: domHint || activeAnchor,
+          };
+          ellipsisWarnings.push(stepFocusTieWarning);
+          infoNotes.push(`I × 临 FocusStack 唯一消解失败：同深同权候选 [${cands.join('、')}] 触发 E-WEN4-PRONOUN-AMBIG`);
+          if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+        }
+      } else {
+        if (quantMatch) {
+          const single = cleanIdent(quantMatch[1]);
+          const domHint = cleanIdent(quantMatch[2]);
+          if (single) pushFocusFrame(single, domHint, 2, '凡');
+          activeAnchor = domHint || activeAnchor;
+        }
+        const fRes = resolveFocusCandidates(activeAnchor);
+        if (fRes.status === 'unique') {
+          mutatedRoots.push('GoalRoot');
+          slotUpdates.GoalRoot = `临 FocusStack 唯一消解: ${g} -> ${fRes.resolved}`;
+          const ev = {
+            action: 'resolve_unique',
+            origin: g,
+            candidates: fRes.candidates,
+            resolved: fRes.resolved,
+            scope_depth: linDepth + 1,
+            weight: 2,
+          };
+          combinatorEvents.push(ev);
+          mutedStepCombinatorEvents.push(ev);
+          infoNotes.push(`I × 临 焦点栈唯一栈顶消解: ${g} -> ${fRes.resolved}`);
+        } else if (fRes.status === 'ambiguous') {
+          phiVerdict = '缺';
+          phiErrorCode = 'E-WEN4-PRONOUN-AMBIG';
+          globalErrorCode = globalErrorCode ?? 'E-WEN4-PRONOUN-AMBIG';
+          polarity = '◇';
+          mutatedRoots.push('GoalRoot', 'ClaimRoot');
+          slotUpdates.ClaimRoot = `代词「${g}」栈顶平票: [${fRes.candidates.join(', ')}] -> E-WEN4-PRONOUN-AMBIG`;
+          const ev = {
+            action: 'resolve_ambiguous',
+            origin: g,
+            candidates: fRes.candidates,
+            resolved: null,
+            scope_depth: linDepth + 1,
+            weight: 1,
+          };
+          combinatorEvents.push(ev);
+          mutedStepCombinatorEvents.push(ev);
+          stepFocusTieWarning = { code: 'E-WEN4-PRONOUN-AMBIG', candidates: fRes.candidates, anchor: activeAnchor };
+          ellipsisWarnings.push(stepFocusTieWarning);
           if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
         }
       }
@@ -1418,6 +1652,18 @@ export function evaluateDeterministicWen4(source, options = {}) {
         slotUpdates.GoalRoot = `压入待证根目标 (活跃目标数=${openGoals}，SkipProofBody 独立锁死头部)`;
         slotUpdates.ClaimRoot = '目标命题良构';
         changeNotes.push('daoli-wen4-goal 零 elab 依赖锁死目标命题头');
+        if (env.yuApplications.length > 0) {
+          for (const app of env.yuApplications) {
+            if (!clauseText.includes(`${app.target_entity}之`)) continue;
+            const yl = env.yuLedgers.get(app.yu_name);
+            if (!yl) continue;
+            for (const pDim of yl.preserved_qi) {
+              if (clauseText.includes(pDim) && !yuQueries.some((q) => q.analogy === yl.yu_name && q.dim === pDim)) {
+                yuQueries.push({ verdict: '定', analogy: yl.yu_name, dim: pDim, target_entity: app.target_entity });
+              }
+            }
+          }
+        }
       }
     }
 
@@ -1461,19 +1707,21 @@ export function evaluateDeterministicWen4(source, options = {}) {
         { zi: '共生母子系统', tag: 'DYNAMIC_OSCILLATION_SHIELDED', label: '动振荡屏蔽 (闭蕴内互养守底线 · 绿盾早停)' },
       ];
     } else if (g === '临') {
+      linFocusSnapshots.push([...focusStack]);
       linDepth += 1;
       linSnapshotRoots = currentRoots;
       polarity = '⊕';
       mutatedRoots.push('GoalRoot');
-      slotUpdates.GoalRoot = `临沙箱压栈 (depth=${linDepth}, 快照锚=${currentRoots.state_digest64.slice(0, 8)})`;
-      changeNotes.push('开启低耗可逆反事实沙箱推演，隔离真实储备账本');
+      slotUpdates.GoalRoot = `临沙箱压栈 (depth=${linDepth}, FocusStack=${focusStack.length}帧, 快照锚=${currentRoots.state_digest64.slice(0, 8)})`;
+      changeNotes.push('开启低耗可逆反事实沙箱推演，同步隔离 I × 临 焦点栈');
     } else if (g === '退临') {
+      focusStack = linFocusSnapshots.length ? linFocusSnapshots.pop() : [];
       linDepth = Math.max(0, linDepth - 1);
       polarity = '≡';
       mutatedRoots.push('GoalRoot');
       const snapHash = linSnapshotRoots?.state_digest64.slice(0, 8) ?? currentRoots.state_digest64.slice(0, 8);
-      slotUpdates.GoalRoot = `退临无痕回滚至快照 ${snapHash} (实储零损耗)`;
-      changeNotes.push('Wen4TraceSoundness.linRollbackRestoresSnapshot：退出沙箱恢复原状态根');
+      slotUpdates.GoalRoot = `退临无痕回滚至快照 ${snapHash} (FocusStack=${focusStack.length}帧, 实储零损耗)`;
+      changeNotes.push('Wen4TraceSoundness.linRollbackRestoresSnapshot：退出沙箱恢复原状态根与 FocusStack');
     } else if (g === '退') {
       polarity = '≡';
       phiVerdict = '退';
@@ -1828,11 +2076,17 @@ export function evaluateDeterministicWen4(source, options = {}) {
           }
         }
       } else {
-        // Declaration site of compound `L1` operator
+        // Declaration site of compound `L1` or carrier-bound `L0` entity
         mutatedRoots.push('EnvRoot');
+        if (defSpec.carrier && !defSpec.params?.length) {
+          pushFocusFrame(defSpec.name, defSpec.carrier, 1, '立定');
+          const ev = { action: 'push', origin: '立定', candidates: [defSpec.name], resolved: defSpec.name, scope_depth: linDepth + 1, weight: 1 };
+          combinatorEvents.push(ev);
+          mutedStepCombinatorEvents.push(ev);
+        }
         slotUpdates.EnvRoot = defSpec.refines
           ? `反单调细化入池: ${defSpec.refines} ~> ${g} (增须: ${defSpec.extraCond ?? '细化叶'})`
-          : `注册 L1 算子「${g}」条件纤维 Φ_${g}`;
+          : `注册${defSpec.rank === 0 && defSpec.carrier ? `载元「${g} : ${defSpec.carrier}」` : ` L1 算子「${g}」条件纤维 Φ_${g}`}`;
         polarity = defSpec.refines ? '▲' : '⊕';
       }
     } else if (g === '施' && clauseText.includes('日补为归零')) {
@@ -1855,6 +2109,134 @@ export function evaluateDeterministicWen4(source, options = {}) {
         { zi: '赵国全局军力 [母子]', tag: 'INTRA_YUN_LEAKAGE', label: '内蕴上透 (INTRA_YUN_LEAKAGE · 纵向红链穿透至母子)' },
       ];
       changeNotes.push('外科干预切断补给入边，触发 ScaleUnit 断补必竭与纵向内蕴上透红链');
+    } else if (g === '立喻曰') {
+      yuActive = true;
+      polarity = '⋈';
+      mutatedRoots.push('EnvRoot', 'WindowRoot', 'ClaimRoot');
+      const declLedger = [...env.yuLedgers.values()].find((yl) => clauseText.includes(yl.yu_name));
+      if (declLedger) {
+        if (!yuLedgers.some((x) => x.yu_name === declLedger.yu_name)) {
+          yuLedgers.push(declLedger);
+        }
+        slotUpdates.EnvRoot = `立喻弱函子「${declLedger.yu_name}」: ${declLedger.source_domain} -> ${declLedger.target_domain}`;
+        slotUpdates.WindowRoot = `契(保真)=[${declLedger.preserved_qi.join('、') || '∅'}] | 裂(弃除)=[${declLedger.discarded_lieyun.join('、') || '∅'}]`;
+        slotUpdates.ClaimRoot = `双账登记完成${declLedger.lax_slack ? ` (量容=${declLedger.lax_slack})` : ''}`;
+        infoNotes.push(`弱函子「${declLedger.yu_name}」建立显式契/裂双账，严禁裂蕴维度越界外推`);
+      }
+    } else if (g === '喻' && !clauseText.startsWith('辞曰') && !clauseText.startsWith('立喻曰')) {
+      yuActive = true;
+      polarity = '⋈';
+      mutatedRoots.push('EnvRoot', 'WindowRoot', 'ClaimRoot');
+      const appHit = env.yuApplications.find((a) => clauseText.includes(a.target_entity) && clauseText.includes(a.yu_name));
+      const yl = appHit ? env.yuLedgers.get(appHit.yu_name) : [...env.yuLedgers.values()][0];
+      if (appHit && yl) {
+        pushFocusFrame(appHit.target_entity, yl.target_domain || '靶域', 2, '喻');
+        slotUpdates.EnvRoot = `施喻构造「${appHit.target_entity}」:= ${appHit.yu_name}(${appHit.source_entity})`;
+        slotUpdates.WindowRoot = `仅继承契账 [${yl.preserved_qi.join('、')}]，屏蔽裂蕴 [${yl.discarded_lieyun.join('、')}]`;
+        slotUpdates.ClaimRoot = '喻态射构造完成';
+      }
+    } else if (g === '喻逾其界') {
+      yuActive = true;
+      polarity = '⚡';
+      phiVerdict = '悖';
+      phiErrorCode = 'E-YU-BEYOND-BOUND';
+      globalErrorCode = globalErrorCode ?? 'E-YU-BEYOND-BOUND';
+      mutatedRoots.push('WindowRoot', 'ClaimRoot');
+      slotUpdates.WindowRoot = '喻逾其界：强依喻函子越界访问裂蕴 (discarded_lieyun) 维度';
+      slotUpdates.ClaimRoot = '拒收 E-YU-BEYOND-BOUND';
+      if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      for (const app of env.yuApplications) {
+        const yl = env.yuLedgers.get(app.yu_name);
+        if (!yl) continue;
+        for (const dim of yl.discarded_lieyun) {
+          if (clauseText.includes(dim) || source.includes(`${app.target_entity}之${dim}`)) {
+            if (!yuOverreachAlarms.some((a) => a.yu_name === yl.yu_name && a.offending_dim === dim)) {
+              yuOverreachAlarms.push({
+                error_code: 'E-YU-BEYOND-BOUND',
+                label: '喻逾其界',
+                yu_name: yl.yu_name,
+                target_entity: app.target_entity,
+                offending_dim: dim,
+                discarded_lieyun: yl.discarded_lieyun,
+                preserved_qi: yl.preserved_qi,
+              });
+            }
+          }
+        }
+      }
+      if (yuOverreachAlarms.length === 0 && yuLedgers.length > 0) {
+        const yl0 = yuLedgers[0];
+        yuOverreachAlarms.push({
+          error_code: 'E-YU-BEYOND-BOUND',
+          label: '喻逾其界',
+          yu_name: yl0.yu_name,
+          target_entity: env.yuApplications[0]?.target_entity ?? '喻象',
+          offending_dim: yl0.discarded_lieyun[0] ?? '裂蕴维',
+          discarded_lieyun: yl0.discarded_lieyun,
+          preserved_qi: yl0.preserved_qi,
+        });
+      }
+      infoNotes.push('喻逾其界 [E-YU-BEYOND-BOUND]：拦截超越弱函子契账边界之虚假外推');
+    } else if ((g === '所' || g === '者' || g === '使' || g === '令' || g === '以' || g === '于') && !clauseText.startsWith('辞曰')) {
+      if (g === '所') {
+        polarity = '⊕';
+        const frameId = cleanIdent(clauseText.replace(/^.*所/, '').slice(0, 4)) || '所受事';
+        pushFocusFrame(frameId, activeAnchor || '域', 2, '所');
+        mutatedRoots.push('EnvRoot', 'GoalRoot');
+        slotUpdates.EnvRoot = `所像域伴随转置 Im(f) 入 临 焦点栈`;
+        slotUpdates.GoalRoot = `FocusStack 压栈: ${frameId}`;
+        const ev = { action: 'push', origin: '所', candidates: [frameId], resolved: frameId, scope_depth: linDepth + 1, weight: 2 };
+        combinatorEvents.push(ev);
+        mutedStepCombinatorEvents.push(ev);
+      } else if (g === '者') {
+        polarity = '⊕';
+        const frameId = `${cleanIdent(clauseText.split('者')[0].slice(-3)) || '谓'}者`;
+        pushFocusFrame(frameId, activeAnchor || '域', 2, '者');
+        mutatedRoots.push('EnvRoot', 'ClaimRoot');
+        slotUpdates.EnvRoot = `者谓词纤维凝缩 {x // P x} 入 临 焦点栈`;
+        slotUpdates.ClaimRoot = `凝缩子载体: ${frameId}`;
+        const ev = { action: 'push', origin: '者', candidates: [frameId], resolved: frameId, scope_depth: linDepth + 1, weight: 2 };
+        combinatorEvents.push(ev);
+        mutedStepCombinatorEvents.push(ev);
+      } else if (g === '使') {
+        polarity = '⚡';
+        mutatedRoots.push('CausalRoot', 'GoalRoot');
+        slotUpdates.CausalRoot = '使役因果效应施予 (CausalRoot ⊗ WriteFootprint)';
+        slotUpdates.GoalRoot = `FocusStack 当前 ${focusStack.length} 帧`;
+        const ev = { action: 'push', origin: '使', candidates: [activeAnchor || '靶'], resolved: activeAnchor || '靶', scope_depth: linDepth + 1, weight: 1 };
+        combinatorEvents.push(ev);
+        mutedStepCombinatorEvents.push(ev);
+      } else if (g === '令') {
+        polarity = '⊕';
+        const mLet = clauseText.match(/令([^\s，。；：为]+)为/);
+        const letName = mLet ? cleanIdent(mLet[1]) : '令绑';
+        pushFocusFrame(letName, env.defs.get(letName)?.carrier || activeAnchor || '域', 2, '令');
+        mutatedRoots.push('EnvRoot', 'CausalRoot', 'GoalRoot');
+        slotUpdates.GoalRoot = `令 ANF 局部绑定「${letName}」入 临 焦点栈`;
+        const ev = { action: 'push', origin: '令', candidates: [letName], resolved: letName, scope_depth: linDepth + 1, weight: 2 };
+        combinatorEvents.push(ev);
+        mutedStepCombinatorEvents.push(ev);
+      } else if (g === '以') {
+        polarity = '▲';
+        mutatedRoots.push('EnvRoot', 'ClaimRoot');
+        slotUpdates.EnvRoot = '以闭合中介/器械注入当前运算';
+        slotUpdates.ClaimRoot = '中介支撑齐备';
+        const ev = { action: 'push', origin: '以', candidates: ['介'], resolved: '介', scope_depth: linDepth + 1, weight: 1 };
+        combinatorEvents.push(ev);
+        mutedStepCombinatorEvents.push(ev);
+      } else if (g === '于') {
+        polarity = '≡';
+        let domHit = null;
+        for (const d of [...env.fixedDomains.keys(), ...env.polyDomains.map((p) => p.name)]) {
+          if (clauseText.includes(d)) { domHit = d; break; }
+        }
+        if (domHit) activeAnchor = domHit;
+        mutatedRoots.push('EnvRoot', 'WindowRoot');
+        slotUpdates.WindowRoot = `于载体锚定: ${activeAnchor ?? '当前观察境'}`;
+        const ev = { action: 'push', origin: '于', candidates: [activeAnchor ?? '域'], resolved: activeAnchor ?? '域', scope_depth: linDepth + 1, weight: 1 };
+        combinatorEvents.push(ev);
+        mutedStepCombinatorEvents.push(ev);
+      }
     } else if (morphSpec && !mutatedRoots.length) {
       mutatedRoots.push('EnvRoot');
       if (morphSpec.isCrossDomain) {
@@ -1922,6 +2304,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
         fiber_split_witness: g === '裂蕴' ? fiberSplitWitness : null,
         holonomy_status: (g === '覆' || g === '环戾') ? (holonomyLoop?.twisted ? '环戾 (反相扭结)' : '环贯 (全局截面)') : null,
         stoch_f5_summary: (g === '混' || g === '并') && f5Report ? `TV(相关, 独立) = ${f5Report.tv_distance}` : null,
+        focus_tie_warning: stepFocusTieWarning,
         notes: infoNotes.length ? infoNotes : (uniqueMutated.length ? [`更新通道: ${uniqueMutated.join(', ')}`] : ['状态根零变更，O(1) 共享持久化 DAG 句柄']),
       },
       delta_change: {
@@ -1931,6 +2314,9 @@ export function evaluateDeterministicWen4(source, options = {}) {
         retired_count: retiredIntervals.length,
         turing_active: hasTuring,
         stage_morph: mutStageMorph,
+        focus_stack: focusStack.map((f) => ({ ...f })),
+        active_anchor: activeAnchor,
+        combinator_events: mutedStepCombinatorEvents,
         notes: changeNotes.length ? changeNotes : (uniqueMutated.length ? uniqueMutated.map((r) => `${r}: ${slotUpdates[r]}`) : ['零状态写入 (WriteFootprint = ∅)']),
       },
       delta_zi: {
@@ -2031,6 +2417,18 @@ export function evaluateDeterministicWen4(source, options = {}) {
     f5_report: f5Report,
     f7_report: f7Report,
     turing_trace: turingTrace,
+    error_codes: globalErrorCode ? [globalErrorCode] : [],
+    focus_stack_summary: {
+      final_stack: focusStack.map((f) => ({ ...f })),
+      combinator_events: combinatorEvents,
+      ellipsis_warnings: ellipsisWarnings,
+    },
+    yu_ledger: {
+      active: yuActive || yuLedgers.length > 0 || env.yuLedgers.size > 0,
+      ledgers: yuLedgers.length > 0 ? yuLedgers : [...env.yuLedgers.values()],
+      boundary_violations: yuOverreachAlarms,
+      queries: yuQueries,
+    },
     kernel_v2_cert: {
       wire_magic: 'DCERT\\x02',
       goal_magic: 'DGOAL\\x02',
@@ -2380,6 +2778,7 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
       fiber_split_witness: base.delta_info?.fiber_split_witness ?? null,
       holonomy_status: base.delta_info?.holonomy_status ?? null,
       stoch_f5_summary: base.delta_info?.stoch_f5_summary ?? null,
+      focus_tie_warning: wf.delta_info?.focus_tie_warning ?? base.delta_info?.focus_tie_warning ?? null,
       notes: infoNotes.length > 0 ? infoNotes : ['无额外纤维警告'],
     },
     delta_change: {
@@ -2391,6 +2790,13 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
         : (base.delta_change?.retired_count ?? 0),
       turing_active: Boolean(wf.delta_change?.turing_tick !== null && wf.delta_change?.turing_tick !== undefined),
       stage_morph: wf.delta_change?.stage_morph ?? base.delta_change?.stage_morph ?? null,
+      focus_stack: Array.isArray(wf.delta_change?.focus_stack)
+        ? wf.delta_change.focus_stack
+        : (base.delta_change?.focus_stack ?? []),
+      active_anchor: wf.delta_change?.active_anchor ?? base.delta_change?.active_anchor ?? null,
+      combinator_events: Array.isArray(wf.delta_change?.combinator_focus_events) && wf.delta_change.combinator_focus_events.length > 0
+        ? wf.delta_change.combinator_focus_events
+        : (base.delta_change?.combinator_events ?? []),
       notes: changeNotes.length > 0 ? changeNotes : ['零状态写入 (WriteFootprint = ∅)'],
     },
     delta_zi: {
@@ -2464,11 +2870,26 @@ export function evaluateWen4Session(source, { callOp = null, sessionId = 'wen4-l
           // Keep deterministic Turing trace on partial Op 12/13
         }
       }
+      const liveCombEvents = Array.isArray(wasmRes.combinator_focus_events) && wasmRes.combinator_focus_events.length > 0
+        ? wasmRes.combinator_focus_events
+        : det.focus_stack_summary.combinator_events;
+      const liveYuLedgers = Array.isArray(wasmRes.yu_ledgers) && wasmRes.yu_ledgers.length > 0
+        ? wasmRes.yu_ledgers
+        : det.yu_ledger.ledgers;
+      const liveYuViolations = Array.isArray(wasmRes.yu_boundary_violations) && wasmRes.yu_boundary_violations.length > 0
+        ? wasmRes.yu_boundary_violations
+        : det.yu_ledger.boundary_violations;
+      const liveErrorCodes = Array.isArray(wasmRes.error_codes) && wasmRes.error_codes.length > 0
+        ? wasmRes.error_codes
+        : det.error_codes;
+
       return {
         ...det,
         canon_version: wasmRes.canon_version ?? det.canon_version,
         engine_mode: 'LIVE_SEED_WASM',
         overall_verdict: wasmRes.overall_verdict ?? wasmRes.epistemic_status ?? wasmRes.verdict ?? det.overall_verdict,
+        error_code: liveErrorCodes[0] ?? det.error_code,
+        error_codes: liveErrorCodes,
         wall_taint: topTaint,
         walls_active: wallLabels(topTaint),
         first_unreasonable_idx: typeof wasmRes.first_unreasonable_idx === 'number'
@@ -2477,6 +2898,16 @@ export function evaluateWen4Session(source, { callOp = null, sessionId = 'wen4-l
         transitions: mergedTransitions,
         turing_trace: turingTrace,
         f7_report: evaluateF7CalculusPanel(callOp, source),
+        focus_stack_summary: {
+          ...det.focus_stack_summary,
+          combinator_events: liveCombEvents,
+        },
+        yu_ledger: {
+          active: liveYuLedgers.length > 0 || liveYuViolations.length > 0 || det.yu_ledger.active,
+          ledgers: liveYuLedgers,
+          boundary_violations: liveYuViolations,
+          queries: det.yu_ledger.queries,
+        },
       };
     }
   } catch {
@@ -2493,7 +2924,7 @@ export function evaluateWen4Session(source, { callOp = null, sessionId = 'wen4-l
 }
 
 // ---------------------------------------------------------------------------
-// 5. §5.2 Read-Only 71-Glyph Kangxi Radical Lens (Physically Isolated!)
+// 5. §5.2 Read-Only 91-Glyph Kangxi Radical Lens (Physically Isolated!)
 //    NEVER imported or referenced by `evaluateDeterministicWen4` or `evaluateWen4Session`.
 // ---------------------------------------------------------------------------
 
@@ -2565,7 +2996,7 @@ export function lookupReadOnlyRadicalLens(kangxiSpec, glyphInput) {
 
   return {
     readonly_iron_wall: READONLY_RADICAL_BANNER,
-    status: 'mapped_79',
+    status: 'mapped_91',
     glyph: entry.glyph,
     traditional_glyph: entry.traditional_glyph,
     formation_kind: entry.formation_kind,
@@ -2575,7 +3006,9 @@ export function lookupReadOnlyRadicalLens(kangxiSpec, glyphInput) {
     operator_meaning_05: entry.operator_meaning_05,
     isomorphism_note: entry.isomorphism_note,
     is_jiajie_convention: isJiajie,
-    jiajie_badge: isJiajie ? '[假借约定 · 纯依公理定义算子，不作望形拆字]' : null,
+    jiajie_badge: isJiajie
+      ? '[假借约定 · 字形属六书假借，算子动力学纯依 05 公理显式赋予，绝非例外]'
+      : null,
     etymological_radical: etymRad
       ? `#${etymRad.id} ${etymRad.standard_glyph} (Tier ${etymRad.tier} · ${etymRad.linguistic_status})`
       : `#${entry.etymological_radical_id ?? entry.radical_id}`,
@@ -3064,6 +3497,157 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
         );
       }
     }
+
+    // I × 临 FocusStack & Combinator Dynamics (`所/者/使·令/以/于/其`)
+    const focusBadge = getEl('w4-focus-stack-badge');
+    const focusBody = getEl('w4-focus-stack-body');
+    if (focusBody) {
+      focusBody.replaceChildren();
+      const dc = tr.delta_change ?? {};
+      const di = tr.delta_info ?? {};
+      const stackFrames = Array.isArray(dc.focus_stack) && dc.focus_stack.length
+        ? dc.focus_stack
+        : (res.focus_stack_summary?.final_stack ?? []);
+      const stepEvents = Array.isArray(dc.combinator_events) && dc.combinator_events.length
+        ? dc.combinator_events
+        : (res.focus_stack_summary?.combinator_events ?? []);
+      const tieWarn = di.focus_tie_warning ?? res.focus_stack_summary?.ellipsis_warnings?.[0] ?? null;
+
+      if (focusBadge) {
+        if (tieWarn) {
+          focusBadge.className = 'w4-badge is-bad';
+          focusBadge.textContent = `平票告警: ${tieWarn.code}`;
+        } else if (stackFrames.length > 0) {
+          focusBadge.className = 'w4-badge is-ok';
+          focusBadge.textContent = `临 FocusStack: ${stackFrames.length} 帧${dc.active_anchor ? ` · 锚=${dc.active_anchor}` : ''}`;
+        } else {
+          focusBadge.className = 'w4-badge';
+          focusBadge.textContent = '焦点栈空';
+        }
+      }
+
+      if (tieWarn) {
+        focusBody.append(
+          el(
+            doc,
+            'div',
+            { class: 'w4-alarm-red' },
+            `[${tieWarn.code}] I × 临焦点栈平票告警：候选 [${(tieWarn.candidates ?? []).join('、') || '∅'}] (锚域=${tieWarn.anchor ?? '全栈'}) 同深同权，对称保留 fail-closed 返缺！`,
+          ),
+        );
+      }
+
+      if (stackFrames.length > 0) {
+        const compatFrames = dc.active_anchor
+          ? stackFrames.filter((f) => f.carrier === dc.active_anchor)
+          : stackFrames;
+        const maxDepth = compatFrames.length ? Math.max(...compatFrames.map((f) => f.scope_depth ?? 1)) : 1;
+        const atMaxDepth = compatFrames.filter((f) => (f.scope_depth ?? 1) === maxDepth);
+        const maxW = atMaxDepth.length ? Math.max(...atMaxDepth.map((f) => f.weight ?? 0)) : 0;
+        const topFrames = atMaxDepth.filter((f) => (f.weight ?? 0) === maxW);
+        const topIds = new Set(topFrames.map((f) => f.id));
+        const isTied = topFrames.length >= 2 || Boolean(tieWarn);
+
+        const row = el(doc, 'div', { class: 'w4-focus-stack-row' });
+        for (const f of stackFrames) {
+          const isTop = topIds.has(f.id);
+          const chipCls = isTop ? (isTied ? 'w4-focus-chip is-tied' : 'w4-focus-chip is-top') : 'w4-focus-chip';
+          row.append(
+            el(doc, 'span', { class: chipCls }, `[${f.origin ?? '临'}] ${f.id} : ${f.carrier} (深=${f.scope_depth ?? 1}, 权=${f.weight ?? 1})`),
+          );
+        }
+        focusBody.append(row);
+      } else {
+        focusBody.append(el(doc, 'div', { class: 'w4-kv-row' }, '当前字位 I × 临 FocusStack 栈帧为空。'));
+      }
+
+      for (const ev of stepEvents) {
+        const candsText = Array.isArray(ev.candidates) ? ev.candidates.join('、') : '';
+        const resText = ev.resolved ?? (candsText || '∅');
+        focusBody.append(
+          el(
+            doc,
+            'div',
+            { class: ev.action === 'resolve_ambiguous' ? 'w4-tree-node is-que' : 'w4-kv-row' },
+            `算子「${ev.origin ?? '临'}」· action=${ev.action ?? 'push'} -> ${resText} (候选=[${candsText}], 深=${ev.scope_depth ?? 1}, 权=${ev.weight ?? 1})`,
+          ),
+        );
+      }
+    }
+
+    // `喻` 保真—裂蕴双账卡 (`preserved_qi` vs `discarded_lieyun` + `喻逾其界` E-YU-BEYOND-BOUND red alarm)
+    const yuBadge = getEl('w4-yu-alarm-badge');
+    const yuAlarmBox = getEl('w4-yu-alarm-box');
+    const yuPresCol = getEl('w4-yu-preserved-col');
+    const yuDropCol = getEl('w4-yu-dropped-col');
+    if (yuAlarmBox && yuPresCol && yuDropCol) {
+      yuAlarmBox.replaceChildren();
+      yuPresCol.replaceChildren();
+      yuDropCol.replaceChildren();
+
+      const yuLedger = res.yu_ledger;
+      if (!yuLedger || !yuLedger.active) {
+        if (yuBadge) {
+          yuBadge.className = 'w4-badge';
+          yuBadge.textContent = '立喻未激活';
+        }
+        yuPresCol.append(el(doc, 'div', { class: 'w4-kv-row' }, '契账 (preserved_qi · 保真维度)：载入含「立喻曰」语料即显'));
+        yuDropCol.append(el(doc, 'div', { class: 'w4-kv-row' }, '裂账 (discarded_lieyun · 舍弃维度)：载入含「立喻曰」语料即显'));
+      } else {
+        const violations = yuLedger.boundary_violations ?? [];
+        const ledgers = yuLedger.ledgers ?? [];
+        if (yuBadge) {
+          if (violations.length > 0) {
+            yuBadge.className = 'w4-badge is-bad';
+            yuBadge.textContent = `红警: 喻逾其界 [E-YU-BEYOND-BOUND]`;
+          } else {
+            yuBadge.className = 'w4-badge is-ok';
+            yuBadge.textContent = `契裂双账 (${ledgers.length} 喻)`;
+          }
+        }
+
+        for (const v of violations) {
+          yuAlarmBox.append(
+            el(
+              doc,
+              'div',
+              { class: 'w4-alarm-red' },
+              `[悖 · ${v.error_code ?? 'E-YU-BEYOND-BOUND'}] ${v.label ?? '喻逾其界'}：依「${v.yu_name}」对「${v.target_entity}」越界强推裂蕴维度「${v.offending_dim}」，立即阻断！`,
+            ),
+          );
+        }
+        for (const q of yuLedger.queries ?? []) {
+          if (q.verdict === '定') {
+            yuAlarmBox.append(
+              el(doc, 'div', { class: 'w4-tree-node is-pass' }, `[定] 依「${q.analogy}」保真转移契维「${q.dim}」合法成立。`),
+            );
+          }
+        }
+
+        yuPresCol.append(el(doc, 'div', { class: 'w4-badge is-ok' }, '契账 (preserved_qi · 复合取交 ∩)'));
+        yuDropCol.append(el(doc, 'div', { class: 'w4-badge is-bad' }, '裂账 (discarded_lieyun · 复合取并 ∪)'));
+        for (const a of ledgers) {
+          const tag = a.composed_from ? ` [复合: ${a.composed_from.join(' 合 ')}]` : '';
+          const slackTag = a.lax_slack ? ` (量容=${a.lax_slack})` : '';
+          yuPresCol.append(
+            el(
+              doc,
+              'div',
+              { class: 'w4-kv-row' },
+              `${a.yu_name} (${a.source_domain}→${a.target_domain})${tag}${slackTag}:\n契 = [${(a.preserved_qi ?? []).join('、') || '∅'}]`,
+            ),
+          );
+          yuDropCol.append(
+            el(
+              doc,
+              'div',
+              { class: 'w4-kv-row' },
+              `${a.yu_name} (${a.source_domain}→${a.target_domain})${tag}:\n裂 = [${(a.discarded_lieyun ?? []).join('、') || '∅'}]`,
+            ),
+          );
+        }
+      }
+    }
   }
 
   function renderTopRightVerification(res) {
@@ -3320,7 +3904,7 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
           doc,
           'div',
           { class: 'w4-kv-row' },
-          `字元「${info.glyph}」: ${info.badge}\n遵 AGENTS.md 规则 2：未入 79 字已核验表者诚实留白为 unmapped_yet，绝不拼凑拆字亦绝不入逻辑核。`,
+          `字元「${info.glyph}」: ${info.badge}\n遵 AGENTS.md 规则 2：未入 91 字已核验表者诚实留白为 unmapped_yet，绝不拼凑拆字亦绝不入逻辑核。`,
         ),
       );
       return;
