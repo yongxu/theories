@@ -421,3 +421,21 @@ flowchart TD
 1. **Phase 1 · 剥离表皮与极简 Core Compression IR（Track A + Track C）**：建立表示无关 Core IR 与双射投影器（`单字《文》 ↔ Core IR ↔ 极简英文`），上线凝结门禁与 AST 节点计数。
 2. **Phase 2 · `Tier 0 → Tier 1 → Tier 2` 零黑盒、零拐杖真自证原型（PoC）**：在空白 `daoli_kernel_v2::Env`（零 `prelude.rs` 预装）内自证 `Nat -> OrderedScale`、`agreeRefutesClosedCert` 与 `neutralPairGfpViability`，验证双语皮肤同证等价切换并回填 §4.2 MDL 实测数据。
 3. **Phase 3 · 逐级上长至 `子 / 临 / 和 / RelationalGenesis`**：把 `Tier 2` 剩余核心 → `Tier 3`（`子 ↔ 蕴`、`临`、`喻`）→ `Tier 4`（`双盲`、`和`、`开维`）→ `Tier 5` 中全 `0` 公理的 [`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) 与 `Dao.Core.CausalCompression` 逐块迁入活《文》压缩树。**现状（Stage B）：** `Tier 1–5` 全部 `24` 个 `0`-ax 节点已各有一个 `(凝 ...)` 契约并实测，Lean 侧尚未重证的定律在各节点 `epistemic_detail` 与 §3 规格卡中逐条注明。
+
+---
+
+## 第七部分 · 原生《文》内核四层栈重构（`体 / 理 / 皮 / 证` `[已合龙]`）
+
+顺应“AST 与 μCIC 皆从《文》自身演化而出，而非先建外部 1D 核再套《文》壳”的原生路径，在保持既有 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/Cargo.toml) 与 [`daoli-wen-core`](../../../wen/crates/daoli-wen-core/Cargo.toml) 冻结基线零改动的前提下，新增四层原生《文》Rust 架构（全量 `#![no_std]` + `alloc`、`#![forbid(unsafe_code)]`、零浮点、零外部 crate 依赖，`wasm32-unknown-unknown` 全通过）：
+
+| 层级 | Crate | `src/` 实测行数 | 构造机制与边界 |
+| :--- | :--- | :---: | :--- |
+| **Layer 0 · 体** | [`daoli-wen-ti`](../../../wen/crates/daoli-wen-ti/Cargo.toml) | `1,692` | 逻辑盲、无字符串的细胞膜内容寻址容器：`Zi<N>` 双 SHA-256（`FaceId` 仅哈希 `Out` 签名与 `Shown` 体 / `RootId` 另封 `Hidden` 内部）、`Yun::close` 拓扑两带隔离、结构化 `TanView`/`Addr` 只读对外暴露、5-bit 格点递增壁格（`理/验/愿/闻/运/归`）、作用域沙箱 `Lin`、仅追加退役 `Delta::Tui`、确定性重放与 MDL 台账；通过 `Node::visit_items` 在 Layer 0 强制传播同单元 `ItemRef`/`ItemCtor`/`ItemRec` 壁污与层级。 |
+| **Layer 1 · 理** | [`daoli-wen-li`](../../../wen/crates/daoli-wen-li/Cargo.toml) | `2,216` | 可插拔判准律 `WenLiLaw`：`Xing` 无名图节点（de Bruijn `Var`、`Let` 共享、`Ind` 名义 `tag` + `SelfInd` + `ItemCtor/Rec`、`Fix` 严限 `Wall::YUN`）、基于 de Bruijn 层的无替换 NbE（`β + ζ + δ + ι + Π-η`，永不展开 `Hidden`/`Posited`/`Fix`）、Lean 4 严格正性与 Prop 单例大消去判准；采用持久共享 `Spine`（O(1) 克隆）与无递归迭代析构（`Edge` / `Spine` / `Env` `reap`），核心可信 TCB（`体 + 理`）合计 **`3,908` 行**。 |
+| **Layer 2 · 皮** | [`daoli-wen-skin`](../../../wen/crates/daoli-wen-skin/Cargo.toml) | `3,370` | 完全可逆表面皮肤（不依赖 `daoli-kernel-v2`）：解析顶层 `(子 …)` 封装的 `.wenz` 语法、外置双射名称边表 `SkinSideTable`、`zh ↔ en` 无损往返重编译产出逐比特相同的 `FaceId` 与 `RootId`；含线性括号深度预检（`MAX_PARSE_DEPTH = 64`）、全操作步数记账与非递归迭代 `Tm` 析构。 |
+| **独立裁判 · 证** | [`daoli-wen-referee`](../../../wen/crates/daoli-wen-referee/Cargo.toml) | `1,204` | 仅限纯 `理` 扇入的 Fail-Closed 桥接（拒绝一切 `验/愿/闻/运/归`、`Posited`、`Fix` 与隐藏归纳构造器）：保留 `Let` 共享线性化为 `DeclInputV2::{Def, Theorem, Inductive}`，运行冻结 `daoli-kernel-v2` `encode_dcert_v2` + `verify_dcert_v2_against_goal` 双重验证，并经 `export_v2_to_lean4` 导出零公理 Lean 4（`src/` 合计四层共 `8,482` 行）。 |
+
+### 7.1 全库自举与三方同构验证结果（`[实测]`）
+- **原生语料**：[`00_c0_bootstrap.wenz`](../../../wen/wen-native/00_c0_bootstrap.wenz)、[`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz)、[`02_c2_emergence_and_genesis.wenz`](../../../wen/wen-native/02_c2_emergence_and_genesis.wenz) 共 `13` 个封装 `子` 单元、`187` 条声明、`90` 条定理（`88` 条纯 `理` 定理 + `C1-FIREWALL-S2` `验` 与 `C1-FIREWALL-S3` `愿` 防火墙），全部从空 `Store::new(WenLiLaw)` 现场自举入库，并与 `zh ↔ en ↔ zh` 往返取得逐比特一致的 `FaceId` / `RootId`。
+- **独立裁判与零公理 Lean 4 核验**：[`native_corpus_e2e.rs`](../../../wen/crates/daoli-wen-referee/tests/native_corpus_e2e.rs) 在冻结 `daoli-kernel-v2` 中验证全部 `11` 个纯 `理` 单元（`181` 项对外目标、全部 `88` 条纯 `理` 定理），在 `C1-FIREWALL-S2`（`验`）与 `C1-FIREWALL-S3`（`愿`）严格 Fail-Closed 拦截；导出的全部 `88` 条独立纯 `理` 定理通过 `lean -DwarningAsError=true` 编译，`#print axioms` 核验 `210 / 210` 定理声明实例均为零公理。
+- **对抗式审计与定点加固**：经独立模型对抗式全文审计后，已修复并加测同单元壁污/层级传播（Layer 0 `visit_items` 封堵以 `闻` 公理伪证 `理` 定理）、NbE 持久共享脊与 `Edge`/`Spine`/`Env` 迭代析构、皮肤预算记账与扁平链迭代析构、构造器 `(@ I ...)` 宇宙参数核验以及 Lean 关键词与尺度上限加固。
