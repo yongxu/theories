@@ -113,6 +113,8 @@ class SeedOps(IntEnum):
     STEP_TURING_QUANTUM = 13
     DIFF_ARBITRARY_STEPS = 14
     SESSION_STATS_AND_GC = 15
+    EVAL_CAUSAL_POSET = 16
+    EVAL_QUANTUM_F6 = 17
 
 
 def resolve_node_bin(node_bin: str | None = None) -> str:
@@ -626,6 +628,34 @@ def session_stats_and_gc(
     return invoke_seed_op(SeedOps.SESSION_STATS_AND_GC, body, **bridge_opts)
 
 
+def eval_causal_poset(
+    payload: dict[str, Any],
+    *,
+    session_id: str = "default",
+    **opts: Any,
+) -> dict[str, Any]:
+    """Op 16: Evaluate Wave 1 causal poset (`先/隔`) or cyclic feedback (`互饲`) witness."""
+    bridge_opts = _extract_bridge_opts(opts)
+    body = dict(payload)
+    body.setdefault("session_id", session_id)
+    body.update(opts)
+    return invoke_seed_op(SeedOps.EVAL_CAUSAL_POSET, body, **bridge_opts)
+
+
+def eval_quantum_f6(
+    payload: dict[str, Any],
+    *,
+    session_id: str = "default",
+    **opts: Any,
+) -> dict[str, Any]:
+    """Op 17: Evaluate Wave 2 exact `Q(sqrt(2), i)` quantum `F6` witness."""
+    bridge_opts = _extract_bridge_opts(opts)
+    body = dict(payload)
+    body.setdefault("session_id", session_id)
+    body.update(opts)
+    return invoke_seed_op(SeedOps.EVAL_QUANTUM_F6, body, **bridge_opts)
+
+
 def query_full_glyph_delta(
     source_or_payload: str | dict[str, Any],
     step_idx: int = 0,
@@ -872,6 +902,16 @@ class SeedLiveSession:
         if action not in ("stats", "compact", "drop"):
             raise ValueError(f"Unsupported session action: {action!r}")
         return self.invoke(SeedOps.SESSION_STATS_AND_GC, {"session_id": self.session_id, "action": action})
+
+    def eval_causal_poset(self, payload: dict[str, Any]) -> dict[str, Any]:
+        body = dict(payload)
+        body.setdefault("session_id", self.session_id)
+        return self.invoke(SeedOps.EVAL_CAUSAL_POSET, body)
+
+    def eval_quantum_f6(self, payload: dict[str, Any]) -> dict[str, Any]:
+        body = dict(payload)
+        body.setdefault("session_id", self.session_id)
+        return self.invoke(SeedOps.EVAL_QUANTUM_F6, body)
 
     def close(self) -> None:
         if self._proc is not None:

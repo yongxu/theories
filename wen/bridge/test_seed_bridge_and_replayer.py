@@ -1035,6 +1035,97 @@ class SeedBridgeTests(unittest.TestCase):
         self.assertEqual([it["op"] for it in batch_calls[0]], [10, 11])
         self.assertEqual([it["op"] for it in batch_calls[1]], [10, 11, 11])
 
+    def test_wave1_causal_poset_cyclic_feedback_and_wave2_quantum_f6_replay_and_tampers(self) -> None:
+        # 1. Wave 1: causal_poset (spacelike verified + causal path refutation + footprints + proper_time)
+        sp_ok = {
+            "kind": "causal_poset",
+            "mode": "spacelike_claim",
+            "a": "e1",
+            "b": "e2",
+            "edges": [["e0", "e1"], ["e0", "e2"]],
+            "is_spacelike": True,
+            "verdict": "定",
+            "refuting_path": [],
+        }
+        self.assertTrue(verify_witness(sp_ok).ok)
+        tamper_sp = copy.deepcopy(sp_ok)
+        tamper_sp["edges"] = [["e1", "e2"]]
+        self.assertFalse(verify_witness(tamper_sp).ok)
+
+        sp_ref = {
+            "kind": "causal_poset",
+            "mode": "spacelike_claim",
+            "a": "e0",
+            "b": "e3",
+            "edges": [["e0", "e1"], ["e1", "e3"]],
+            "is_spacelike": False,
+            "verdict": "悖",
+            "refuting_path": ["e0", "e1", "e3"],
+        }
+        self.assertTrue(verify_witness(sp_ref).ok)
+        tamper_ref = copy.deepcopy(sp_ref)
+        tamper_ref["refuting_path"] = ["e0", "e3"]  # direct edge does not exist!
+        self.assertFalse(verify_witness(tamper_ref).ok)
+
+        # 2. Wave 1: cyclic_feedback contractive vs runaway (exact Fraction)
+        cyc_ok = {
+            "kind": "cyclic_feedback",
+            "gain_matrix": [["0", "1/2"], ["1/3", "0"]],
+            "drive": ["1", "1"],
+            "stable": True,
+            "verdict": "定",
+            "loop_gain_product": "1/6",
+            "fixed_point": ["9/5", "8/5"],
+        }
+        self.assertTrue(verify_witness(cyc_ok).ok)
+        tamper_fp = copy.deepcopy(cyc_ok)
+        tamper_fp["fixed_point"] = ["2", "8/5"]
+        self.assertFalse(verify_witness(tamper_fp).ok)
+
+        cyc_esc = {
+            "kind": "cyclic_feedback",
+            "gain_matrix": [["0", "2"], ["1", "0"]],
+            "drive": ["1", "1"],
+            "stable": False,
+            "verdict": "逾",
+            "loop_gain_product": "2",
+            "rollout_trace": [["1", "1"], ["3", "2"], ["5", "4"]],
+        }
+        self.assertTrue(verify_witness(cyc_esc).ok)
+        tamper_esc = copy.deepcopy(cyc_esc)
+        tamper_esc["rollout_trace"][1] = ["9", "2"]
+        self.assertFalse(verify_witness(tamper_esc).ok)
+
+        # 3. Wave 2: exact Q(sqrt(2), i) CHSH & Lüders back-action & Petz tamper checks
+        bell = {
+            "kind": "quantum_f6",
+            "mode": "bell_chsh",
+            "expectation": {"a": "0", "b": "2", "c": "0", "d": "0"},
+            "expectation_squared": "8",
+            "classical_bound_squared": "4",
+            "exceeds_classical_bound": True,
+        }
+        self.assertTrue(verify_witness(bell).ok)
+        tamper_bell = copy.deepcopy(bell)
+        tamper_bell["expectation"]["b"] = "1"
+        self.assertFalse(verify_witness(tamper_bell).ok)
+
+        lud = {
+            "kind": "quantum_f6",
+            "mode": "luders_measure",
+            "rho_before": [["1/2", "1/2"], ["1/2", "1/2"]],
+            "rho_after": [["1/2", "0"], ["0", "1/2"]],
+            "disturbance": [["0", "-1/2"], ["-1/2", "0"]],
+            "disturbed": True,
+            "includes_measurement_backaction": True,
+            "verdict": "缺",
+            "que_subkind": "NONCOMMUTING_NO_JOINT_POVM",
+        }
+        self.assertTrue(verify_witness(lud).ok)
+        tamper_lud = copy.deepcopy(lud)
+        tamper_lud["includes_measurement_backaction"] = False
+        self.assertFalse(verify_witness(tamper_lud).ok)
+
     def test_seed_live_session_context_manager(self) -> None:
         sent_lines: list[dict[str, Any]] = []
 
@@ -1132,6 +1223,54 @@ class LiveSeedWasmTests(unittest.TestCase):
                 tuple(seed_bridge.extract_full_glyph_accounts(step0).keys()),
                 seed_bridge.FOUR_ORTHOGONAL_ACCOUNTS,
             )
+
+        if 16 in supported_ops and 17 in supported_ops:
+            r16 = seed_bridge.eval_causal_poset({
+                "mode": "cyclic_feedback",
+                "g12": "1/2",
+                "g21": "1/3",
+                "b1": "1",
+                "b2": "1",
+            })
+            self.assertTrue(r16.get("ok"), str(r16))
+            self.assertTrue(r16.get("stable"))
+            self.assertEqual(r16.get("fixed_point"), ["9/5", "8/5"])
+            self.assertTrue(verify_witness(r16["witness"]).ok)
+
+            r17_xz = seed_bridge.eval_quantum_f6({"mode": "commute", "a": "X", "b": "Z"})
+            self.assertTrue(r17_xz.get("ok"), str(r17_xz))
+            self.assertFalse(r17_xz.get("commutes"))
+            self.assertTrue(verify_witness(r17_xz["witness"]).ok)
+
+            r17_lud = seed_bridge.eval_quantum_f6({"mode": "luders_measure", "rho": "plus"})
+            self.assertTrue(r17_lud.get("ok"), str(r17_lud))
+            self.assertTrue(r17_lud.get("disturbed"))
+            self.assertTrue(r17_lud.get("includes_measurement_backaction"))
+            self.assertTrue(verify_witness(r17_lud["witness"]).ok)
+
+            r17_comm = seed_bridge.eval_quantum_f6({"mode": "commutant_boundary"})
+            self.assertTrue(r17_comm.get("ok"), str(r17_comm))
+            self.assertEqual(r17_comm.get("code"), "COMMUTANT_DRAIN_BLIND_TO_LOCAL")
+            self.assertTrue(verify_witness(r17_comm["witness"]).ok)
+
+            r17_bell = seed_bridge.eval_quantum_f6({"mode": "bell_chsh"})
+            self.assertTrue(r17_bell.get("ok"), str(r17_bell))
+            self.assertTrue(r17_bell.get("exceeds_classical_bound"))
+            self.assertTrue(verify_witness(r17_bell["witness"]).ok)
+
+            r17_seq = seed_bridge.eval_quantum_f6({"mode": "seq_prod", "steps": 2})
+            self.assertTrue(r17_seq.get("ok"), str(r17_seq))
+            self.assertTrue(r17_seq.get("fixed_face_holds"))
+            self.assertTrue(verify_witness(r17_seq["witness"]).ok)
+
+            r17_petz = seed_bridge.eval_quantum_f6({
+                "mode": "petz_recovery",
+                "state_kind": "plus",
+                "request_classical_pinsker": True,
+            })
+            self.assertTrue(r17_petz.get("ok"), str(r17_petz))
+            self.assertEqual(r17_petz.get("error_code"), "E-QUANTUM-NO-CLASSICAL-PINSKER")
+            self.assertTrue(verify_witness(r17_petz["witness"]).ok)
 
 
 if __name__ == "__main__":

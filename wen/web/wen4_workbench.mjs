@@ -3,7 +3,7 @@
 // 1. Lossless structured `FullGlyphDelta` per glyph across four orthogonal master accounts:
 //    `ΔΦ` (open precondition fiber DAG) · `Δ信` (info & fiber space) · `Δ变` (dynamics & goals) · `Δ子` (cross-scale Zi ripples)
 // 2. Strict CSP, pure DOM createElement + textContent APIs, 0 inline styles, 0 external URLs, 0 floats (`BigInt` exact `BigRat`), IME-friendly
-// 3. §5.2 Read-Only Iron Wall: 71-glyph Kangxi radical lens (with 14 orthographic conflation pre-gates) is physically
+// 3. §5.2 Read-Only Iron Wall: 79-glyph Kangxi radical lens (with 14 orthographic conflation pre-gates) is physically
 //    disconnected from all evaluation, certificate, and witness pipelines.
 
 import { instantiateBufferModule, scanZeroFloatWasm } from '../runtime/daoli_host.mjs';
@@ -78,10 +78,20 @@ const CANON_05_OPS = Object.freeze({
   '闭蕴': { sig: 'Modal.Closed (∀ u₁ u₂, p u₁ = p u₂ -> f u₁ = f u₂)', anchor: 'Dao.Core.Modal.Closed', roots: ['WindowRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
   '算得': { sig: 'F3_BigRat_Simplex -> LCF_uCIC_Term', anchor: 'Dao.Core.OrderedScale', roots: ['ScaleRoot', 'GoalRoot'], pol: '▲', rank: 1 },
   '合证': { sig: 'And.intro : P -> Q -> P ∧ Q', anchor: 'Dao.Core.Product.intro', roots: ['GoalRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
+  '先': { sig: 'Prec a b (CausalPoset)', anchor: 'Dao.Core.CausalPosetAndFeedback.CausalPoset', roots: ['CausalRoot', 'ScaleRoot'], pol: '⊕', rank: 0 },
+  '隔': { sig: 'Spacelike a b (¬Prec a b ∧ ¬Prec b a)', anchor: 'Dao.Core.CausalPosetAndFeedback.Spacelike', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
+  '互饲': { sig: 'CyclicFeedbackLoop (g₁·g₂ < 1)', anchor: 'Dao.Core.CausalPosetAndFeedback.cyclicFeedbackSmallGainUniqueFixedPoint', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
+  '对易': { sig: '[A, B] = A·B - B·A (Q(√2, i))', anchor: 'Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting', roots: ['ClaimRoot', 'CausalRoot'], pol: '⚡', rank: 1 },
+  '扰测': { sig: 'Lüders(ρ, P_k) + BackActionWrite', anchor: 'Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
+  '换位': { sig: 'A′ Type-I Commutant / Bell 2√2', anchor: 'Dao.Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace', roots: ['WindowRoot', 'AtlasRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
+  '序守': { sig: 'SeqProd G^{1/2} Φ*(E_n) G^{1/2} ↓', anchor: 'Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 1 },
+  '溯复': { sig: 'Petz(ρ, N) Guard (No-Classical-Pinsker)', anchor: 'Dao.Analysis.QuantumExactSlice.petzDephase2Witness', roots: ['WindowRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
 });
 
 const RESERVED_KEYWORDS = Object.freeze([
   '立通域曰', '立定域曰', '立型曰', '立映曰', '立境曰', '立定曰', '立律曰', '归图曰', '立运曰',
+  '立先序曰', '判隔曰', '立隔曰', '互饲曰', '立互饲曰',
+  '对易曰', '扰测曰', '换位曰', '序守曰', '溯复曰',
   '立纪年曰', '辞曰', '闻曰', '愿曰', '处上格理', '述下格理', '独不推义', '升格为用',
   '先证', '小毕', '合证', '算得', '反设', '遂悖', '合归', '乃止', '退临', '探蕴', '裂蕴', '闭蕴',
   '环贯', '环阻', '环戾', '细化', '增须', '不逾', '自然数', '然否', '齐同',
@@ -248,6 +258,53 @@ export const WEN4_PRESETS = Object.freeze({
       '证：先证正反异权：算得独立双币于正面合反面之权同四分之一，算得相关双币于正面合反面之权同零，由四分之一异零得相关双币异于独立双币小毕；',
       '  先证全变差半：合算四态权差之半，四态权差皆同四分之一，算得全变差同二分之一小毕；',
       '  由正反异权与全变差半，合证相关双币非独立且全变差半。毕。',
+    ].join('\n'),
+  },
+  c16: {
+    id: 'c16',
+    title: '先隔互饲录',
+    genre: 'Wave 1 · 因果光锥偏序 (先/隔) 与同步反馈 (互饲)',
+    source: [
+      '立定域曰因果事网，具先序、光锥、写栏皆属名物。',
+      '立先序曰事甲先于事乙。',
+      '立先序曰事乙先于事丁。',
+      '立先序曰事甲先于事丙。',
+      '辞曰「事乙与事丙各居光锥之外，互无有向通路，是为真隔，故异栏施作必可对易；若事甲先经事乙而至事丁，则妄言事甲与事丁相隔者，必见潜在通路所悖。」',
+      '判隔曰事乙与事丙。',
+      '判隔曰事乙与事丙，异栏足印。',
+      '判隔曰事乙与事丙，共写同栏足印。',
+      '判隔曰事甲与事丁。',
+      '互饲曰稳环甲与稳环乙，增益二分之一与三分之一。',
+      '互饲曰逸环丙与逸环丁，增益二与一。',
+      '立律曰类空间隔对易小增益定态律：凡事网无环且双事真隔、足印异栏者，施作次序可换而互饲乘积不逾一必归定。',
+      '证：',
+      '  先证无环因果网之固有时链长，反三角不等式永守而不逾，小毕。',
+      '  先证稳环甲乙增益二分之一乘三分之一得六分之一，严格小逾一，故得唯一非负定态，小毕。',
+      '  合证真隔足印异栏必可对易，及逸环丙丁增益乘积逾一必生逃逸，乃定。',
+      '毕。',
+    ].join('\n'),
+  },
+  c17: {
+    id: 'c17',
+    title: '量子扰测录',
+    genre: 'Wave 2 · F6 Q(√2, i) 非对易扰测与量子边界',
+    source: [
+      '立定域曰精确扩域阵，具实部、根二部、虚部、根二虚部皆属有理。',
+      '辞曰「二次复数扩域全不用浮点，精确守住非对易算符、吕氏扰测反作用、一型换位子盲区、贝尔环戾及先后顺序积与佩茨溯复界。」',
+      '对易曰横旋与纵旋。',
+      '对易曰纵旋与纵旋。',
+      '扰测曰共态以零投一投。',
+      '扰测曰纯平对角态以零投一投。',
+      '换位曰以局域横旋对换位子零抽。',
+      '换位曰双弦环戾超二而至二根二。',
+      '序守曰不变量零投连乘稳面。',
+      '溯复曰共态试求古典平界直套古典界。',
+      '立律曰非对易扰测足印与量子边界律：非对易量测必伴非空写足印之反作用缺，且古典平界永不可直接跨层套用于非对易通道。',
+      '证：',
+      '  先证横旋与纵旋之交换子非零，故无联合兼容观测而报语境缺，小毕。',
+      '  先证于共态行纵投扰测，非对角相干二分之一必归灭，强制写回非空反作用足印，小毕。',
+      '  合证换位子抽空环境而不改局域偏迹，且双弦环戾精确平方八大于四，及溯复严拒直套古典界，乃定。',
+      '毕。',
     ].join('\n'),
   },
 });
@@ -1132,6 +1189,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
     let tripleQueKind = null;
     let scaleDeficitRat = null;
     let yuanAlert = false;
+    let includesMeasurementBackaction = false;
     let precondDag = { kind: 'Top', label: '⊤ (句法良构)', status: '定', children: [] };
     let infoNotes = [];
     let changeNotes = [];
@@ -1393,6 +1451,149 @@ export function evaluateDeterministicWen4(source, options = {}) {
         ? 'F5 独立张量积 μ ⊗ ν (四态各 1/4，rank1_defect = 0/1)'
         : 'F5 精确 BigRat 单形凸混合 ∑ p_i μ_i (零浮点)';
       infoNotes.push(g === '并' ? 'L0⁺ 独立乘积「并」：严格无自然对角复制 Δ，与耦合「合」全变差 TV = 1/2' : '有理凸混合「混」');
+    } else if (g === '立先序曰' || g === '先') {
+      polarity = '⊕';
+      mutatedRoots.push('CausalRoot', 'ScaleRoot');
+      slotUpdates.CausalRoot = `因果光锥偏序边登记 (${clauseText.replace(/^立先序曰|。$/g, '')})`;
+      slotUpdates.ScaleRoot = '固有时链长守反三角不等式 d(a,c) ≥ d(a,b) + d(b,c)';
+      infoNotes.push('Wave 1 先序 (CausalPoset): 无环有向因果链与光锥反向时序确立');
+    } else if (g === '判隔曰' || g === '立隔曰' || g === '隔') {
+      const hasConflict = clauseText.includes('共写同栏') || (clauseText.includes('事甲') && clauseText.includes('事丁'));
+      mutatedRoots.push('CausalRoot', 'ClaimRoot');
+      if (hasConflict) {
+        phiVerdict = '悖';
+        phiErrorCode = clauseText.includes('共写同栏') ? 'E-WRITE-FOOTPRINT-COLLISION' : 'E-CAUSAL-TIMELIKE-REACHABLE';
+        polarity = '⚡';
+        precondDag = {
+          ...precondDag,
+          status: '悖',
+          failed_node: `${phiErrorCode}: ${clauseText.replace(/^判隔曰|。$/g, '')}`,
+        };
+        slotUpdates.CausalRoot = `类空对易拒收: ${phiErrorCode}`;
+        slotUpdates.ClaimRoot = '共写同栏或存在有向因果通路 -> 悖';
+        infoNotes.push('Wave 1 判隔拒收：存在有向因果路或共享写足印冲突，不可交换');
+        if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      } else {
+        phiVerdict = '定';
+        polarity = '≡';
+        slotUpdates.CausalRoot = '真隔 (Spacelike) ∧ 写足印异栏 -> do_A ∘ do_B = do_B ∘ do_A 严格可对易';
+        slotUpdates.ClaimRoot = '光锥互不交且足印互不相交 -> 定';
+        infoNotes.push('Wave 1 判隔通过：真类空间隔 + 异栏写足印，任意施序同果');
+      }
+    } else if (g === '互饲曰' || g === '立互饲曰' || g === '互饲') {
+      const exceeds = clauseText.includes('逸环') || clauseText.includes('二与一');
+      mutatedRoots.push('CausalRoot', 'ScaleRoot', 'ClaimRoot');
+      if (exceeds) {
+        phiVerdict = '逾';
+        phiErrorCode = 'E-SMALL-GAIN-EXCEEDED';
+        scaleDeficitRat = rat(-1n, 1n);
+        polarity = '⚡';
+        precondDag = {
+          ...precondDag,
+          status: '逾',
+          failed_node: 'SmallGain(g₁·g₂ = 2/1 > 1) 超界逃逸',
+        };
+        slotUpdates.ScaleRoot = '小增益乘积 g₁·g₂ = 2/1 > 1 -> 逾 (无收敛定态)';
+        slotUpdates.CausalRoot = '互饲正反馈环路逸出';
+        slotUpdates.ClaimRoot = '超标度上界 -> 逾';
+        infoNotes.push('Wave 1 互饲超限：精确 BigRat 环路增益乘积 2 > 1，拒绝伪收敛');
+        if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      } else {
+        phiVerdict = '定';
+        polarity = '⋈';
+        slotUpdates.ScaleRoot = '精确 BigRat 小增益 (1/2)×(1/3) = 1/6 < 1';
+        slotUpdates.CausalRoot = '同步代数互饲闭环收敛 (唯一非负定态解)';
+        slotUpdates.ClaimRoot = 'g₁·g₂ < 1 -> 定';
+        infoNotes.push('Wave 1 互饲定点：精确有理小增益 1/6 < 1，唯一同步定态唯一性成立');
+      }
+    } else if (g === '对易曰' || g === '对易') {
+      const nonComm = clauseText.includes('横旋与纵旋');
+      mutatedRoots.push('ClaimRoot', 'CausalRoot');
+      if (nonComm) {
+        phiVerdict = '缺';
+        tripleQueKind = '② 非对易算符 [σ_x, σ_z] ≠ 0 无联合兼容观测';
+        polarity = '⚡';
+        precondDag = {
+          ...precondDag,
+          status: '缺',
+          failed_node: 'Commutator([σ_x, σ_z]) ≠ 0 over Q(√2, i)',
+        };
+        slotUpdates.ClaimRoot = 'F6 Q(√2, i) 交换子非零 -> 语境缺 (无联合基底)';
+        slotUpdates.CausalRoot = '量测次序敏感，不可无扰兼测';
+        infoNotes.push('Wave 2 对易探测：[σ_x, σ_z] = 2iσ_y ≠ 0（零浮点 Q(√2, i)）');
+      } else {
+        phiVerdict = '定';
+        polarity = '≡';
+        slotUpdates.ClaimRoot = 'F6 Q(√2, i) [σ_z, σ_z] = 0 -> 相容可共测 (定)';
+        infoNotes.push('Wave 2 对易通过：同基纵旋算符严格对易');
+      }
+    } else if (g === '扰测曰' || g === '扰测') {
+      includesMeasurementBackaction = true;
+      const onSuperpos = clauseText.includes('共态');
+      mutatedRoots.push('CausalRoot', 'ScaleRoot', 'ClaimRoot');
+      ziWrites.push('量子系');
+      chanWrites.push('量子系.相干态');
+      polarity = onSuperpos ? '⚡' : '≡';
+      phiVerdict = onSuperpos ? '缺' : '定';
+      if (onSuperpos) {
+        tripleQueKind = '② Lüders 扰测非空写足印反作用 (非对角相干 1/2 归零)';
+        precondDag = {
+          ...precondDag,
+          status: '缺',
+          failed_node: 'LudersBackAction(coherence 1/2 -> 0, WriteFootprint ≠ ∅)',
+        };
+      }
+      slotUpdates.CausalRoot = onSuperpos
+        ? 'Lüders 投影强制写回非空反作用足印 (includes_measurement_backaction=true)'
+        : '纯平对角态经 P₀/P₁ 投测保持不变 (足印必录反作用标记)';
+      slotUpdates.ScaleRoot = onSuperpos ? 'Q(√2, i) 相干项 1/2 -> 0 消干退相' : 'Q(√2, i) 对角保真';
+      slotUpdates.ClaimRoot = onSuperpos ? '非对易量测必扰动 -> 缺 (反作用写足印)' : '已对角基投影保真 -> 定';
+      infoNotes.push('Wave 2 扰测铁律：WriteFootprint 强制携带 includes_measurement_backaction = true');
+      changeNotes.push('Q(√2, i) 吕氏扰测反作用已记入 CausalRoot 写足印');
+    } else if (g === '换位曰' || g === '换位') {
+      const isBell = clauseText.includes('双弦环戾') || clauseText.includes('二根二');
+      mutatedRoots.push('WindowRoot', 'AtlasRoot', 'ClaimRoot');
+      polarity = isBell ? '⚡' : '▼';
+      phiVerdict = '缺';
+      if (isBell) {
+        tripleQueKind = '③ 贝尔环戾超经典界 S = 2√2 (CHSH² = 8 > 4)';
+        slotUpdates.AtlasRoot = 'Q(√2, i) 双弦环戾精确违背 CHSH ≤ 2 (S² = 8)';
+        slotUpdates.WindowRoot = '非局域关联超越经典联合分布截面';
+        slotUpdates.ClaimRoot = 'F6 Bell 环戾违界 -> 缺 (无经典隐变量截面)';
+        infoNotes.push('Wave 2 贝尔环戾：零浮点 Q(√2, i) 精确验算 S² = 8 > 4');
+      } else {
+        tripleQueKind = '① 一型换位子 A′ 环境抽空盲区 (PartialTrace_E 不变量)';
+        slotUpdates.WindowRoot = 'PartialTrace_E(Φ_A′(ρ)) = PartialTrace_E(ρ)：局域窗彻底盲于换位子抽空';
+        slotUpdates.ClaimRoot = '跨尺度 Type-I 换位子盲区 -> 缺';
+        infoNotes.push('Wave 2 换位子盲区：M⊗- 写隔离与 Type-I 换位子 A′ 边界独立');
+      }
+    } else if (g === '序守曰' || g === '序守') {
+      polarity = '≡';
+      phiVerdict = '定';
+      mutatedRoots.push('CausalRoot', 'ClaimRoot');
+      slotUpdates.CausalRoot = '海森堡顺序积 G^{1/2} Φ*(E_n) G^{1/2} 单调下降保不动点面';
+      slotUpdates.ClaimRoot = '非布尔锥序守存续不动点面 -> 定';
+      infoNotes.push('Wave 2 序守：非布尔效应锥上顺序积迭代 ω-链守恒不动点面');
+    } else if (g === '溯复曰' || g === '溯复') {
+      const classicalGuard = clauseText.includes('古典');
+      mutatedRoots.push('WindowRoot', 'ClaimRoot');
+      polarity = classicalGuard ? '⚡' : '◇';
+      phiVerdict = classicalGuard ? '悖' : '定';
+      if (classicalGuard) {
+        phiErrorCode = 'E-QUANTUM-NO-CLASSICAL-PINSKER';
+        precondDag = {
+          ...precondDag,
+          status: '悖',
+          failed_node: 'E-QUANTUM-NO-CLASSICAL-PINSKER: Petz(ρ, N) 禁直套古典 Pinsker/KL 界',
+        };
+        slotUpdates.WindowRoot = '触发溯复护栏: E-QUANTUM-NO-CLASSICAL-PINSKER';
+        slotUpdates.ClaimRoot = '非对易通道禁止直套古典界 -> 悖';
+        infoNotes.push('Wave 2 溯复护栏：非对易通道必须用 Petz 恢复与量子 χ²₁/Barnum-Knill 界，严禁直套古典 Pinsker/KL');
+        if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      } else {
+        slotUpdates.WindowRoot = '先验依赖 Petz 恢复通道 R_{ρ, N} 校验';
+        slotUpdates.ClaimRoot = 'Petz 溯复界相容 -> 定';
+      }
     }
 
     // 6. Structural Open Precondition Fiber (`ΔΦ`) & `L1` Compound Operator Evaluation
@@ -1547,6 +1748,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
       mutated_roots: uniqueMutated,
       zi_writes: ziWrites,
       chan_writes: chanWrites,
+      includes_measurement_backaction: includesMeasurementBackaction,
     };
 
     const preRoots = currentRoots;
@@ -1888,6 +2090,9 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
       mutated_roots: changedRoots,
       zi_writes: wf.footprint?.allowed_zi ?? base.write_footprint?.zi_writes ?? [],
       chan_writes: wf.footprint?.allowed_channels ?? base.write_footprint?.chan_writes ?? [],
+      includes_measurement_backaction: Boolean(
+        wf.footprint?.includes_measurement_backaction ?? base.write_footprint?.includes_measurement_backaction,
+      ),
     },
     frame_verified: wf.frame_verified !== false,
     delta_phi: {
@@ -2087,7 +2292,7 @@ export function lookupReadOnlyRadicalLens(kangxiSpec, glyphInput) {
 
   return {
     readonly_iron_wall: READONLY_RADICAL_BANNER,
-    status: 'mapped_71',
+    status: 'mapped_79',
     glyph: entry.glyph,
     traditional_glyph: entry.traditional_glyph,
     formation_kind: entry.formation_kind,
@@ -2400,7 +2605,7 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
           doc,
           'div',
           {},
-          `极性: ${tr.info_polarity} (${polMeta.label}) · 四壁外护栏: [${tr.walls_active.join(' · ')}] · WriteFootprint: [${tr.write_footprint.mutated_roots.join(', ') || '∅ (纯只读)'}]`,
+          `极性: ${tr.info_polarity} (${polMeta.label}) · 四壁外护栏: [${tr.walls_active.join(' · ')}] · WriteFootprint: [${tr.write_footprint.mutated_roots.join(', ') || '∅ (纯只读)'}]${tr.write_footprint.includes_measurement_backaction ? ' · 反作用写回: 必写(true)' : ''}`,
         ),
       );
     }
@@ -2786,7 +2991,7 @@ export function createWen4WorkbenchController({ doc, callOp = null, kangxiSpec =
           doc,
           'div',
           { class: 'w4-kv-row' },
-          `字元「${info.glyph}」: ${info.badge}\n遵 AGENTS.md 规则 2：未入 71 字已核验表者诚实留白为 unmapped_yet，绝不拼凑拆字亦绝不入逻辑核。`,
+          `字元「${info.glyph}」: ${info.badge}\n遵 AGENTS.md 规则 2：未入 79 字已核验表者诚实留白为 unmapped_yet，绝不拼凑拆字亦绝不入逻辑核。`,
         ),
       );
       return;

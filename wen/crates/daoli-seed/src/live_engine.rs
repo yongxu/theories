@@ -18,6 +18,9 @@ use crate::bigrat::BigRat;
 use crate::canon::{
     EpistemicVerdict, InfoPolarity, WallTaint, CANON_VERSION,
 };
+use crate::causal_poset::{
+    eval_cyclic_feedback, CausalPosetDag, CyclicFeedbackSpec, FramedActionSpec,
+};
 use crate::coprod_cover::{
     CoprodArm, CoverOverlap, CoverPatch, CoverSiteInput, OverlapConstraint,
 };
@@ -25,6 +28,11 @@ use crate::ops::{propose_delta, GlyphAction};
 use crate::precond::{
     adjudicate_precond, BridgeMorphism, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode,
     ScaleCmp, ScaleTerm, YuanStance,
+};
+use crate::quantum_f6::{
+    apply_luders_measurement, check_bell_chsh, check_commutant_boundary, check_commute,
+    check_petz_recovery, env_reset_kraus, mixed_a_with_env1, named_matrix, pauli_x, pauli_z,
+    plus_state, proj_z0, proj_z1, run_seq_prod_chain, QMat,
 };
 use crate::sealed_slab::{
     fnv1a_str,
@@ -801,6 +809,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
     let mut active_wall = WallTaint::pure_s1();
     let mut cover_patch_defs: Vec<(String, String, String, bool)> = Vec::new();
     let mut registered_zi_counter: u32 = 1;
+    let mut causal_dag_edges: Vec<(String, String)> = Vec::new();
 
     // Pre-scan explicit `立映曰` mediator field hints so unmediated objects are accurately initialized
     // with `FieldVal::Missing` on the field that a declared mediator explicitly establishes (`使客之<f>逾零`),
@@ -1430,6 +1439,401 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     merged_hegui: s.contains("合归") || !s.contains("或"),
                 },
             );
+        }
+        // 20a. Wave 1: `立先序曰<A>先于<B>` (causal precedence edge & proper-time check)
+        else if let Some(rest) = s.strip_prefix("立先序曰") {
+            let clean = trim_end_punct(rest);
+            let (a_s, b_s) = clean.split_once("先于").unwrap_or((clean, clean));
+            let a = a_s.trim().to_string();
+            let b = b_s.trim().to_string();
+            causal_dag_edges.push((a.clone(), b.clone()));
+            let dag = CausalPosetDag::new(Vec::new(), causal_dag_edges.clone());
+            let acyc = dag.validate_acyclic();
+            let (verdict, code, summary, witness) = match acyc {
+                Ok(()) => {
+                    let tau = dag.proper_time(&a, &b).unwrap_or(1);
+                    let cone_b = dag.past_cone(&b);
+                    let w = V::object(&[
+                        ("kind", V::from("causal_poset")),
+                        ("mode", V::from("precedence")),
+                        ("a", V::String(a.clone())),
+                        ("b", V::String(b.clone())),
+                        ("proper_time", V::Number(format!("{}", tau))),
+                        (
+                            "past_cone_b",
+                            V::Array(cone_b.into_iter().map(V::String).collect()),
+                        ),
+                    ]);
+                    (
+                        EpistemicVerdict::Ding,
+                        None,
+                        format!("{} 先于 {}（固有时 τ = {}）", a, b, tau),
+                        w,
+                    )
+                }
+                Err(cyc) => (
+                    EpistemicVerdict::Bei,
+                    Some(String::from(cyc.code)),
+                    format!("因果环路 {:?}", cyc.cycle_path),
+                    cyc.to_json(),
+                ),
+            };
+            run_action(
+                ws,
+                GlyphAction::CausalPosetCheck {
+                    glyph: String::from("先"),
+                    span,
+                    key: format!("先@{}", stmt_idx),
+                    verdict,
+                    polarity: if code.is_some() {
+                        InfoPolarity::ShockConflict
+                    } else {
+                        InfoPolarity::ModalDefer
+                    },
+                    summary,
+                    error_code: code,
+                    witness,
+                },
+            );
+        }
+        // 20b. Wave 1: `判隔曰<A>与<B>[，同足印...]` / `立隔曰...`
+        else if s.starts_with("判隔曰") || s.starts_with("立隔曰") {
+            let rest = s
+                .strip_prefix("判隔曰")
+                .or_else(|| s.strip_prefix("立隔曰"))
+                .unwrap_or("");
+            let (pair_part, foot_opt) = match rest.split_once('，') {
+                Some((p, f)) => (p, Some(f)),
+                None => (rest, None),
+            };
+            let (a_s, b_s) = trim_end_punct(pair_part).split_once('与').unwrap_or((pair_part, pair_part));
+            let a = a_s.trim().to_string();
+            let b = b_s.trim().to_string();
+            let dag = CausalPosetDag::new([a.clone(), b.clone()], causal_dag_edges.clone());
+            if let Some(foot_s) = foot_opt {
+                if foot_s.contains("足印") {
+                    let shared_conflict = foot_s.contains("同栏") || foot_s.contains("共写");
+                    let mut wa = BTreeSet::new();
+                    wa.insert(String::from("甲栏"));
+                    let mut wb = BTreeSet::new();
+                    wb.insert(String::from(if shared_conflict { "甲栏" } else { "乙栏" }));
+                    let act_a = FramedActionSpec {
+                        name: format!("施于{}", a),
+                        event: a.clone(),
+                        read_slots: BTreeSet::new(),
+                        write_slots: wa,
+                    };
+                    let act_b = FramedActionSpec {
+                        name: format!("施于{}", b),
+                        event: b.clone(),
+                        read_slots: BTreeSet::new(),
+                        write_slots: wb,
+                    };
+                    let res = dag.check_spacelike_footprints_commute(&act_a, &act_b);
+                    let code = if res.commutes {
+                        None
+                    } else {
+                        Some(String::from(res.code))
+                    };
+                    run_action(
+                        ws,
+                        GlyphAction::CausalPosetCheck {
+                            glyph: String::from("隔"),
+                            span,
+                            key: format!("隔足印@{}", stmt_idx),
+                            verdict: res.verdict,
+                            polarity: if res.commutes {
+                                InfoPolarity::Conservative
+                            } else {
+                                InfoPolarity::ShockConflict
+                            },
+                            summary: format!("{} 与 {} 足印对易判定: {}", a, b, res.code),
+                            error_code: code,
+                            witness: res.to_json(),
+                        },
+                    );
+                } else {
+                    let res = dag.check_spacelike_claim(&a, &b);
+                    let code = if res.is_spacelike {
+                        None
+                    } else {
+                        Some(String::from(res.code))
+                    };
+                    run_action(
+                        ws,
+                        GlyphAction::CausalPosetCheck {
+                            glyph: String::from("隔"),
+                            span,
+                            key: format!("隔@{}", stmt_idx),
+                            verdict: res.verdict,
+                            polarity: if res.is_spacelike {
+                                InfoPolarity::Conservative
+                            } else {
+                                InfoPolarity::ShockConflict
+                            },
+                            summary: format!("{} 与 {} 间隔判定: {}", a, b, res.code),
+                            error_code: code,
+                            witness: res.to_json(),
+                        },
+                    );
+                }
+            } else {
+                let res = dag.check_spacelike_claim(&a, &b);
+                let code = if res.is_spacelike {
+                    None
+                } else {
+                    Some(String::from(res.code))
+                };
+                run_action(
+                    ws,
+                    GlyphAction::CausalPosetCheck {
+                        glyph: String::from("隔"),
+                        span,
+                        key: format!("隔@{}", stmt_idx),
+                        verdict: res.verdict,
+                        polarity: if res.is_spacelike {
+                            InfoPolarity::Conservative
+                        } else {
+                            InfoPolarity::ShockConflict
+                        },
+                        summary: format!("{} 与 {} 间隔判定: {}", a, b, res.code),
+                        error_code: code,
+                        witness: res.to_json(),
+                    },
+                );
+            }
+        }
+        // 20c. Wave 1: `互饲曰<A>与<B>，增益<g12>与<g21>` (simultaneous cyclic feedback solver)
+        else if s.starts_with("互饲曰") || s.starts_with("立互饲曰") {
+            let rest = s
+                .strip_prefix("互饲曰")
+                .or_else(|| s.strip_prefix("立互饲曰"))
+                .unwrap_or("");
+            let (pair_part, gain_part) = rest.split_once("，增益").unwrap_or((rest, "二分之一与三分之一"));
+            let (l1_s, l2_s) = pair_part.split_once('与').unwrap_or((pair_part, "乙端"));
+            let (g1_s, g2_s) = trim_end_punct(gain_part)
+                .split_once('与')
+                .unwrap_or(("二分之一", "三分之一"));
+            let g12 = parse_cn_fraction(g1_s).unwrap_or_else(|| BigRat::from_decimal_or_frac("1/2").unwrap());
+            let g21 = parse_cn_fraction(g2_s).unwrap_or_else(|| BigRat::from_decimal_or_frac("1/3").unwrap());
+            let spec = CyclicFeedbackSpec::two_node(
+                trim_end_punct(l1_s),
+                trim_end_punct(l2_s),
+                g12,
+                g21,
+                BigRat::one(),
+                BigRat::one(),
+            );
+            if let Ok(res) = eval_cyclic_feedback(&spec) {
+                let code = if res.stable {
+                    None
+                } else {
+                    Some(String::from(res.code))
+                };
+                run_action(
+                    ws,
+                    GlyphAction::CyclicFeedbackCheck {
+                        glyph: String::from("互饲"),
+                        span,
+                        key: format!("互饲@{}", stmt_idx),
+                        stable: res.stable,
+                        verdict: res.verdict,
+                        summary: format!(
+                            "{} 与 {} 互饲闭环: {} (乘积={})",
+                            res.labels[0],
+                            res.labels[1],
+                            res.code,
+                            res.loop_gain_product
+                                .as_ref()
+                                .map(BigRat::to_display)
+                                .unwrap_or_else(|| String::from("?"))
+                        ),
+                        error_code: code,
+                        witness: res.to_json(),
+                    },
+                );
+            }
+        }
+        // 20d. Wave 2: `对易曰...` (exact Q(√2, i) commutator)
+        else if let Some(rest) = s.strip_prefix("对易曰") {
+            let clean = trim_end_punct(rest);
+            let (lhs_s, rhs_s) = clean.split_once('与').unwrap_or((clean, clean));
+            let mat_a = resolve_wen_qmat(lhs_s.trim());
+            let mat_b = resolve_wen_qmat(rhs_s.trim());
+            if let Ok(rep) = check_commute(&mat_a, &mat_b) {
+                let code = if rep.commutes {
+                    None
+                } else {
+                    Some(String::from(rep.code))
+                };
+                run_action(
+                    ws,
+                    GlyphAction::QuantumF6Eval {
+                        glyph: String::from("对易"),
+                        span,
+                        key: format!("对易@{}", stmt_idx),
+                        verdict: rep.verdict,
+                        polarity: if rep.commutes {
+                            InfoPolarity::Conservative
+                        } else {
+                            InfoPolarity::ShockConflict
+                        },
+                        que_subkind: rep.que_subkind,
+                        includes_measurement_backaction: false,
+                        touch_window_root: false,
+                        touch_causal_root: false,
+                        error_code: code,
+                        summary: format!("{} 与 {} 对易判定: {}", lhs_s.trim(), rhs_s.trim(), rep.code),
+                        witness: rep.to_json(),
+                    },
+                );
+            }
+        }
+        // 20e. Wave 2: `扰测曰...` (Lüders measurement + mandatory non-empty WriteFootprint on back-action)
+        else if let Some(rest) = s.strip_prefix("扰测曰") {
+            let rho = if rest.contains("纯平") || rest.contains("对角") {
+                crate::quantum_f6::diag_state(BigRat::from_decimal_or_frac("1/2").unwrap())
+                    .unwrap_or_else(|_| plus_state())
+            } else {
+                plus_state()
+            };
+            if let Ok(rep) = apply_luders_measurement(&rho, &proj_z0(), &proj_z1()) {
+                let code = if rep.disturbed {
+                    Some(String::from(rep.code))
+                } else {
+                    None
+                };
+                run_action(
+                    ws,
+                    GlyphAction::QuantumF6Eval {
+                        glyph: String::from("扰测"),
+                        span,
+                        key: format!("扰测@{}", stmt_idx),
+                        verdict: rep.verdict,
+                        polarity: if rep.disturbed {
+                            InfoPolarity::ShockConflict
+                        } else {
+                            InfoPolarity::Conservative
+                        },
+                        que_subkind: rep.que_subkind,
+                        includes_measurement_backaction: rep.includes_measurement_backaction,
+                        touch_window_root: true,
+                        touch_causal_root: rep.disturbed,
+                        error_code: code,
+                        summary: format!("Lüders 扰测判定: {} (反作用={})", rep.code, rep.disturbed),
+                        witness: rep.to_json(),
+                    },
+                );
+            }
+        }
+        // 20f. Wave 2: `换位曰...` (Type I commutant boundary & Bell CHSH 2√2 contextual holonomy)
+        else if let Some(rest) = s.strip_prefix("换位曰") {
+            if rest.contains("双弦") || rest.contains("环戾") {
+                if let Ok(rep) = check_bell_chsh() {
+                    run_action(
+                        ws,
+                        GlyphAction::QuantumF6Eval {
+                            glyph: String::from("换位"),
+                            span,
+                            key: format!("双弦环戾@{}", stmt_idx),
+                            verdict: rep.verdict,
+                            polarity: InfoPolarity::ShockConflict,
+                            que_subkind: Some(rep.que_subkind),
+                            includes_measurement_backaction: false,
+                            touch_window_root: true,
+                            touch_causal_root: false,
+                            error_code: Some(String::from(rep.code)),
+                            summary: format!("双域环戾期望 = {} (8 > 4)", rep.expectation.to_display()),
+                            witness: rep.to_json(),
+                        },
+                    );
+                }
+            } else if let Ok(kraus) = env_reset_kraus() {
+                if let Ok(rep) = check_commutant_boundary(&pauli_x(), &kraus, &mixed_a_with_env1()) {
+                    run_action(
+                        ws,
+                        GlyphAction::QuantumF6Eval {
+                            glyph: String::from("换位"),
+                            span,
+                            key: format!("换位@{}", stmt_idx),
+                            verdict: rep.verdict,
+                            polarity: InfoPolarity::ShockConflict,
+                            que_subkind: None,
+                            includes_measurement_backaction: false,
+                            touch_window_root: true,
+                            touch_causal_root: true,
+                            error_code: Some(String::from(rep.code)),
+                            summary: format!("换位子边界盲抽测: {}", rep.code),
+                            witness: rep.to_json(),
+                        },
+                    );
+                }
+            }
+        }
+        // 20g. Wave 2: `序守曰...` (Heisenberg sequential-product persistence)
+        else if s.starts_with("序守曰") {
+            let g = proj_z0();
+            let dual = vec![proj_z0(), proj_z1()];
+            if let Ok(rep) = run_seq_prod_chain(&g, &dual, &g, 2) {
+                run_action(
+                    ws,
+                    GlyphAction::QuantumF6Eval {
+                        glyph: String::from("序守"),
+                        span,
+                        key: format!("序守@{}", stmt_idx),
+                        verdict: rep.verdict,
+                        polarity: InfoPolarity::Conservative,
+                        que_subkind: None,
+                        includes_measurement_backaction: false,
+                        touch_window_root: false,
+                        touch_causal_root: true,
+                        error_code: None,
+                        summary: format!("顺序积不动面守恒: {}", rep.code),
+                        witness: rep.to_json(),
+                    },
+                );
+            }
+        }
+        // 20h. Wave 2: `溯复曰...` (prior-dependent Petz recovery + classical Pinsker-KL refusal)
+        else if let Some(rest) = s.strip_prefix("溯复曰") {
+            let req_pinsker = rest.contains("直套古典界") || rest.contains("古典平界");
+            let state_kind = if rest.contains("纯平") || rest.contains("对角") {
+                "diag"
+            } else {
+                "plus"
+            };
+            if let Ok(rep) = check_petz_recovery(
+                BigRat::from_decimal_or_frac("1/2").unwrap(),
+                state_kind,
+                req_pinsker,
+            ) {
+                let err = if rep.classical_pinsker_refused || !rep.exact_prior_fixed {
+                    Some(String::from(rep.error_code))
+                } else {
+                    None
+                };
+                run_action(
+                    ws,
+                    GlyphAction::QuantumF6Eval {
+                        glyph: String::from("溯复"),
+                        span,
+                        key: format!("溯复@{}", stmt_idx),
+                        verdict: rep.verdict,
+                        polarity: if rep.classical_pinsker_refused {
+                            InfoPolarity::ShockConflict
+                        } else {
+                            InfoPolarity::CoarsenForget
+                        },
+                        que_subkind: None,
+                        includes_measurement_backaction: false,
+                        touch_window_root: false,
+                        touch_causal_root: false,
+                        error_code: err,
+                        summary: format!("溯复判定: {}", rep.error_code),
+                        witness: rep.to_json(),
+                    },
+                );
+            }
         }
         // 20. `由...得...裂蕴` or general deduction clause
         else if s.contains("裂蕴") {
@@ -2418,6 +2822,8 @@ impl SeedEngine {
             13 => self.op13_step_turing_quantum(&session_id, &req),
             14 => self.op14_diff_arbitrary_steps(&session_id, &req),
             15 => self.op15_session_stats_and_tools(&session_id, &req),
+            16 => self.op16_eval_causal_poset_and_feedback(&session_id, &req),
+            17 => self.op17_eval_quantum_f6(&session_id, &req),
             _ => json::stringify(&V::object(&[
                 ("ok", V::Bool(false)),
                 ("error_code", V::from("UNSUPPORTED_OP")),
@@ -2873,6 +3279,568 @@ impl SeedEngine {
             ]))
             .into_bytes(),
         }
+    }
+
+    /// `Op 16`: Wave 1 Causal Poset (`先/隔`) & Algebraic Cyclic Feedback (`互饲`) evaluator.
+    fn op16_eval_causal_poset_and_feedback(&mut self, session_id: &str, req: &V) -> Vec<u8> {
+        let mode = req.str("mode").unwrap_or("spacelike_claim");
+        let ws = self.get_or_create_session(session_id);
+
+        match mode {
+            "spacelike_claim" => {
+                let dag = CausalPosetDag::from_json(req);
+                let a = req.str("a").unwrap_or("A");
+                let b = req.str("b").unwrap_or("B");
+                let res = dag.check_spacelike_claim(a, b);
+                let w_json = res.to_json();
+                run_action(
+                    ws,
+                    GlyphAction::CausalPosetCheck {
+                        glyph: String::from("隔"),
+                        span: (0, 0),
+                        key: format!("op16:{}:{}", a, b),
+                        verdict: res.verdict,
+                        polarity: if res.is_spacelike {
+                            InfoPolarity::Conservative
+                        } else {
+                            InfoPolarity::ShockConflict
+                        },
+                        summary: format!("{} ⊥ {} => {}", a, b, res.code),
+                        error_code: if res.is_spacelike {
+                            None
+                        } else {
+                            Some(String::from(res.code))
+                        },
+                        witness: w_json.clone(),
+                    },
+                );
+                json::stringify(&V::object(&[
+                    ("ok", V::Bool(true)),
+                    ("mode", V::from(mode)),
+                    ("is_spacelike", V::Bool(res.is_spacelike)),
+                    ("verdict", V::from(res.verdict.glyph())),
+                    ("code", V::from(res.code)),
+                    ("refuting_path", w_json.get("refuting_path").cloned().unwrap_or(V::Array(Vec::new()))),
+                    ("past_cone_a", w_json.get("past_cone_a").cloned().unwrap_or(V::Array(Vec::new()))),
+                    ("past_cone_b", w_json.get("past_cone_b").cloned().unwrap_or(V::Array(Vec::new()))),
+                    ("state_digest64", V::String(format!("{:016x}", ws.slab.view().state_digest64()))),
+                    ("witness", w_json),
+                ]))
+                .into_bytes()
+            }
+            "spacelike_footprints" => {
+                let dag = CausalPosetDag::from_json(req);
+                let act_a = req
+                    .get("action_a")
+                    .map(|v| FramedActionSpec::from_json(v, "actA"))
+                    .unwrap_or_else(|| FramedActionSpec {
+                        name: String::from("actA"),
+                        event: String::from("A"),
+                        read_slots: BTreeSet::new(),
+                        write_slots: BTreeSet::new(),
+                    });
+                let act_b = req
+                    .get("action_b")
+                    .map(|v| FramedActionSpec::from_json(v, "actB"))
+                    .unwrap_or_else(|| FramedActionSpec {
+                        name: String::from("actB"),
+                        event: String::from("B"),
+                        read_slots: BTreeSet::new(),
+                        write_slots: BTreeSet::new(),
+                    });
+                let res = dag.check_spacelike_footprints_commute(&act_a, &act_b);
+                let w_json = res.to_json();
+                run_action(
+                    ws,
+                    GlyphAction::CausalPosetCheck {
+                        glyph: String::from("隔"),
+                        span: (0, 0),
+                        key: format!("op16:foot:{}:{}", act_a.name, act_b.name),
+                        verdict: res.verdict,
+                        polarity: if res.commutes {
+                            InfoPolarity::Conservative
+                        } else {
+                            InfoPolarity::ShockConflict
+                        },
+                        summary: format!("{} / {} => {}", act_a.name, act_b.name, res.code),
+                        error_code: if res.commutes {
+                            None
+                        } else {
+                            Some(String::from(res.code))
+                        },
+                        witness: w_json.clone(),
+                    },
+                );
+                json::stringify(&V::object(&[
+                    ("ok", V::Bool(true)),
+                    ("mode", V::from(mode)),
+                    ("commutes", V::Bool(res.commutes)),
+                    ("spacelike_events", V::Bool(res.spacelike_events)),
+                    ("disjoint_footprints", V::Bool(res.disjoint_footprints)),
+                    ("verdict", V::from(res.verdict.glyph())),
+                    ("code", V::from(res.code)),
+                    ("state_digest64", V::String(format!("{:016x}", ws.slab.view().state_digest64()))),
+                    ("witness", w_json),
+                ]))
+                .into_bytes()
+            }
+            "proper_time" => {
+                let dag = CausalPosetDag::from_json(req);
+                let a = req.str("a").unwrap_or("A");
+                let b = req.str("b").unwrap_or("B");
+                let c = req.str("c").unwrap_or("C");
+                match dag.verify_reverse_triangle(a, b, c) {
+                    Some(pt) => {
+                        let w_json = pt.to_json();
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("verdict", V::from(if pt.holds { "定" } else { "悖" })),
+                            ("reverse_triangle_holds", V::Bool(pt.holds)),
+                            ("tau_ab", V::Number(format!("{}", pt.tau_ab))),
+                            ("tau_bc", V::Number(format!("{}", pt.tau_bc))),
+                            ("tau_ac", V::Number(format!("{}", pt.tau_ac))),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    None => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("verdict", V::from("缺")),
+                        ("error_code", V::from("PROPER_TIME_UNORDERED_OR_CYCLE")),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            "cyclic_feedback" => {
+                let spec = match CyclicFeedbackSpec::from_json(req) {
+                    Ok(s) => s,
+                    Err(code) => {
+                        return json::stringify(&V::object(&[
+                            ("ok", V::Bool(false)),
+                            ("error_code", V::from(code)),
+                        ]))
+                        .into_bytes();
+                    }
+                };
+                match eval_cyclic_feedback(&spec) {
+                    Ok(res) => {
+                        let w_json = res.to_json();
+                        run_action(
+                            ws,
+                            GlyphAction::CyclicFeedbackCheck {
+                                glyph: String::from("互饲"),
+                                span: (0, 0),
+                                key: String::from("op16:cyclic"),
+                                stable: res.stable,
+                                verdict: res.verdict,
+                                summary: format!("互饲求解 => {}", res.code),
+                                error_code: if res.stable {
+                                    None
+                                } else {
+                                    Some(String::from(res.code))
+                                },
+                                witness: w_json.clone(),
+                            },
+                        );
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("stable", V::Bool(res.stable)),
+                            ("verdict", V::from(res.verdict.glyph())),
+                            ("code", V::from(res.code)),
+                            (
+                                "fixed_point",
+                                w_json.get("fixed_point").cloned().unwrap_or(V::Null),
+                            ),
+                            ("state_digest64", V::String(format!("{:016x}", ws.slab.view().state_digest64()))),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            _ => json::stringify(&V::object(&[
+                ("ok", V::Bool(false)),
+                ("error_code", V::from("UNKNOWN_OP16_MODE")),
+            ]))
+            .into_bytes(),
+        }
+    }
+
+    /// `Op 17`: Wave 2 Exact `Q(√2, i)` Quantum `F6` evaluator (`对易/扰测/换位/序守/溯复`).
+    fn op17_eval_quantum_f6(&mut self, session_id: &str, req: &V) -> Vec<u8> {
+        let mode = req.str("mode").unwrap_or("commute");
+        let ws = self.get_or_create_session(session_id);
+
+        match mode {
+            "commute" => {
+                let a = req
+                    .get("a")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(pauli_x);
+                let b = req
+                    .get("b")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(pauli_z);
+                match check_commute(&a, &b) {
+                    Ok(rep) => {
+                        let w_json = rep.to_json();
+                        let rc = run_action(
+                            ws,
+                            GlyphAction::QuantumF6Eval {
+                                glyph: String::from("对易"),
+                                span: (0, 0),
+                                key: String::from("op17:commute"),
+                                verdict: rep.verdict,
+                                polarity: if rep.commutes {
+                                    InfoPolarity::Conservative
+                                } else {
+                                    InfoPolarity::ShockConflict
+                                },
+                                que_subkind: rep.que_subkind,
+                                includes_measurement_backaction: false,
+                                touch_window_root: false,
+                                touch_causal_root: false,
+                                error_code: if rep.commutes {
+                                    None
+                                } else {
+                                    Some(String::from(rep.code))
+                                },
+                                summary: format!("[A, B] => {}", rep.code),
+                                witness: w_json.clone(),
+                            },
+                        );
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("commutes", V::Bool(rep.commutes)),
+                            ("verdict", V::from(rep.verdict.glyph())),
+                            ("code", V::from(rep.code)),
+                            (
+                                "footprint",
+                                rc.map(|r| r.footprint.to_json()).unwrap_or(V::Null),
+                            ),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            "luders_measure" => {
+                let rho = req
+                    .get("rho")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(plus_state);
+                let p0 = req
+                    .get("proj0")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(proj_z0);
+                let p1 = req
+                    .get("proj1")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(proj_z1);
+                match apply_luders_measurement(&rho, &p0, &p1) {
+                    Ok(rep) => {
+                        let w_json = rep.to_json();
+                        let rc = run_action(
+                            ws,
+                            GlyphAction::QuantumF6Eval {
+                                glyph: String::from("扰测"),
+                                span: (0, 0),
+                                key: String::from("op17:luders"),
+                                verdict: rep.verdict,
+                                polarity: if rep.disturbed {
+                                    InfoPolarity::ShockConflict
+                                } else {
+                                    InfoPolarity::Conservative
+                                },
+                                que_subkind: rep.que_subkind,
+                                includes_measurement_backaction: rep.includes_measurement_backaction,
+                                touch_window_root: true,
+                                touch_causal_root: rep.disturbed,
+                                error_code: if rep.disturbed {
+                                    Some(String::from(rep.code))
+                                } else {
+                                    None
+                                },
+                                summary: format!("Lüders 扰测 => {}", rep.code),
+                                witness: w_json.clone(),
+                            },
+                        );
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("disturbed", V::Bool(rep.disturbed)),
+                            (
+                                "includes_measurement_backaction",
+                                V::Bool(rep.includes_measurement_backaction),
+                            ),
+                            ("verdict", V::from(rep.verdict.glyph())),
+                            ("code", V::from(rep.code)),
+                            (
+                                "que_subkind",
+                                rep.que_subkind
+                                    .map(|q| V::from(q.code()))
+                                    .unwrap_or(V::Null),
+                            ),
+                            (
+                                "footprint",
+                                rc.map(|r| r.footprint.to_json()).unwrap_or(V::Null),
+                            ),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            "commutant_boundary" => {
+                let local_op = req
+                    .get("local_op")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(pauli_x);
+                let rho4 = req
+                    .get("rho4")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(mixed_a_with_env1);
+                let kraus = {
+                    let raw = req.list("kraus");
+                    if raw.is_empty() {
+                        env_reset_kraus().unwrap_or_default()
+                    } else {
+                        let mut ks = Vec::with_capacity(raw.len());
+                        for k in raw {
+                            match QMat::from_json(k) {
+                                Ok(m) => ks.push(m),
+                                Err(c) => {
+                                    return json::stringify(&V::object(&[
+                                        ("ok", V::Bool(false)),
+                                        ("error_code", V::from(c)),
+                                    ]))
+                                    .into_bytes();
+                                }
+                            }
+                        }
+                        ks
+                    }
+                };
+                match check_commutant_boundary(&local_op, &kraus, &rho4) {
+                    Ok(rep) => {
+                        let w_json = rep.to_json();
+                        run_action(
+                            ws,
+                            GlyphAction::QuantumF6Eval {
+                                glyph: String::from("换位"),
+                                span: (0, 0),
+                                key: String::from("op17:commutant"),
+                                verdict: rep.verdict,
+                                polarity: InfoPolarity::ShockConflict,
+                                que_subkind: None,
+                                includes_measurement_backaction: false,
+                                touch_window_root: true,
+                                touch_causal_root: true,
+                                error_code: Some(String::from(rep.code)),
+                                summary: format!("换位子边界 => {}", rep.code),
+                                witness: w_json.clone(),
+                            },
+                        );
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("all_kraus_commute_with_local", V::Bool(rep.all_kraus_commute_with_local)),
+                            ("local_reduced_invariant", V::Bool(rep.local_reduced_invariant)),
+                            ("global_state_changed", V::Bool(rep.global_state_changed)),
+                            ("verdict", V::from(rep.verdict.glyph())),
+                            ("code", V::from(rep.code)),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            "bell_chsh" => match check_bell_chsh() {
+                Ok(rep) => {
+                    let w_json = rep.to_json();
+                    run_action(
+                        ws,
+                        GlyphAction::QuantumF6Eval {
+                            glyph: String::from("换位"),
+                            span: (0, 0),
+                            key: String::from("op17:bell_chsh"),
+                            verdict: rep.verdict,
+                            polarity: InfoPolarity::ShockConflict,
+                            que_subkind: Some(rep.que_subkind),
+                            includes_measurement_backaction: false,
+                            touch_window_root: true,
+                            touch_causal_root: false,
+                            error_code: Some(String::from(rep.code)),
+                            summary: format!("CHSH = {}", rep.expectation.to_display()),
+                            witness: w_json.clone(),
+                        },
+                    );
+                    json::stringify(&V::object(&[
+                        ("ok", V::Bool(true)),
+                        ("mode", V::from(mode)),
+                        ("exceeds_classical_bound", V::Bool(rep.exceeds_classical_bound)),
+                        ("verdict", V::from(rep.verdict.glyph())),
+                        ("code", V::from(rep.code)),
+                        ("witness", w_json),
+                    ]))
+                    .into_bytes()
+                }
+                Err(code) => json::stringify(&V::object(&[
+                    ("ok", V::Bool(false)),
+                    ("error_code", V::from(code)),
+                ]))
+                .into_bytes(),
+            },
+            "seq_prod" => {
+                let g = req
+                    .get("sqrt_g")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(proj_z0);
+                let e0 = req
+                    .get("e0")
+                    .and_then(|v| QMat::from_json(v).ok())
+                    .unwrap_or_else(|| g.clone());
+                let steps = req.get("steps").and_then(|v| v.usize().ok()).unwrap_or(2);
+                let dual = vec![proj_z0(), proj_z1()];
+                match run_seq_prod_chain(&g, &dual, &e0, steps) {
+                    Ok(rep) => {
+                        let w_json = rep.to_json();
+                        run_action(
+                            ws,
+                            GlyphAction::QuantumF6Eval {
+                                glyph: String::from("序守"),
+                                span: (0, 0),
+                                key: String::from("op17:seq_prod"),
+                                verdict: rep.verdict,
+                                polarity: InfoPolarity::Conservative,
+                                que_subkind: None,
+                                includes_measurement_backaction: false,
+                                touch_window_root: false,
+                                touch_causal_root: true,
+                                error_code: None,
+                                summary: format!("序守 => {}", rep.code),
+                                witness: w_json.clone(),
+                            },
+                        );
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("fixed_face_holds", V::Bool(rep.fixed_face_holds)),
+                            ("verdict", V::from(rep.verdict.glyph())),
+                            ("code", V::from(rep.code)),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            "petz_recovery" => {
+                let prior_p = BigRat::from_decimal_or_frac(req.str("prior_p").unwrap_or("1/2"))
+                    .unwrap_or_else(|_| BigRat::from_decimal_or_frac("1/2").unwrap());
+                let state_kind = req.str("state_kind").unwrap_or("plus");
+                let req_pinsker = req.flag("request_classical_pinsker");
+                match check_petz_recovery(prior_p, state_kind, req_pinsker) {
+                    Ok(rep) => {
+                        let w_json = rep.to_json();
+                        let err = if rep.classical_pinsker_refused || !rep.exact_prior_fixed {
+                            Some(String::from(rep.error_code))
+                        } else {
+                            None
+                        };
+                        run_action(
+                            ws,
+                            GlyphAction::QuantumF6Eval {
+                                glyph: String::from("溯复"),
+                                span: (0, 0),
+                                key: String::from("op17:petz"),
+                                verdict: rep.verdict,
+                                polarity: if rep.classical_pinsker_refused {
+                                    InfoPolarity::ShockConflict
+                                } else {
+                                    InfoPolarity::CoarsenForget
+                                },
+                                que_subkind: None,
+                                includes_measurement_backaction: false,
+                                touch_window_root: false,
+                                touch_causal_root: false,
+                                error_code: err,
+                                summary: format!("溯复 => {}", rep.error_code),
+                                witness: w_json.clone(),
+                            },
+                        );
+                        json::stringify(&V::object(&[
+                            ("ok", V::Bool(true)),
+                            ("mode", V::from(mode)),
+                            ("exact_prior_fixed", V::Bool(rep.exact_prior_fixed)),
+                            ("classical_pinsker_refused", V::Bool(rep.classical_pinsker_refused)),
+                            ("verdict", V::from(rep.verdict.glyph())),
+                            ("error_code", V::from(rep.error_code)),
+                            ("witness", w_json),
+                        ]))
+                        .into_bytes()
+                    }
+                    Err(code) => json::stringify(&V::object(&[
+                        ("ok", V::Bool(false)),
+                        ("error_code", V::from(code)),
+                    ]))
+                    .into_bytes(),
+                }
+            }
+            _ => json::stringify(&V::object(&[
+                ("ok", V::Bool(false)),
+                ("error_code", V::from("UNKNOWN_OP17_MODE")),
+            ]))
+            .into_bytes(),
+        }
+    }
+}
+
+fn resolve_wen_qmat(label: &str) -> QMat {
+    if let Some(m) = named_matrix(label) {
+        return m;
+    }
+    if label.contains("横") || label.contains("甲") {
+        pauli_x()
+    } else if label.contains("纵") || label.contains("丙") {
+        pauli_z()
+    } else if label.contains("中") || label.contains("乙") {
+        crate::quantum_f6::pauli_y()
+    } else if label.contains("分") {
+        crate::quantum_f6::hadamard()
+    } else if label.contains("零投") {
+        proj_z0()
+    } else if label.contains("一投") {
+        proj_z1()
+    } else {
+        QMat::identity(2)
     }
 }
 

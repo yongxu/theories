@@ -11,6 +11,8 @@ use alloc::string::String;
 use alloc::vec;
 use alloc::vec::Vec;
 
+use daoli_core::json::Value as V;
+
 use crate::bigrat::BigRat;
 use crate::canon::{
     dao_anchor_for_glyph, EpistemicVerdict, InfoPolarity, QueSubkind, StateRootSlot, WallTaint,
@@ -194,6 +196,43 @@ pub enum GlyphAction {
         glyph: String,
         span: (usize, usize),
         step: TuringStepRecord,
+    },
+    /// Wave 1 `先 / 隔`: asynchronous causal poset precedence & spacelike commutativity.
+    CausalPosetCheck {
+        glyph: String,
+        span: (usize, usize),
+        key: String,
+        verdict: EpistemicVerdict,
+        polarity: InfoPolarity,
+        summary: String,
+        error_code: Option<String>,
+        witness: V,
+    },
+    /// Wave 1 `互饲`: exact `BigRat` M-matrix cyclic feedback solver.
+    CyclicFeedbackCheck {
+        glyph: String,
+        span: (usize, usize),
+        key: String,
+        stable: bool,
+        verdict: EpistemicVerdict,
+        summary: String,
+        error_code: Option<String>,
+        witness: V,
+    },
+    /// Wave 2 `对易 / 扰测 / 换位 / 序守 / 溯复`: exact `Q(√2, i)` quantum `F6` evaluation.
+    QuantumF6Eval {
+        glyph: String,
+        span: (usize, usize),
+        key: String,
+        verdict: EpistemicVerdict,
+        polarity: InfoPolarity,
+        que_subkind: Option<QueSubkind>,
+        includes_measurement_backaction: bool,
+        touch_window_root: bool,
+        touch_causal_root: bool,
+        error_code: Option<String>,
+        summary: String,
+        witness: V,
     },
 }
 
@@ -1513,5 +1552,193 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
             unfold_rank: 0,
             zoom_micro_proposals: Vec::new(),
         },
+        GlyphAction::CausalPosetCheck {
+            glyph,
+            span,
+            key,
+            verdict,
+            polarity,
+            summary,
+            error_code,
+            witness,
+        } => ProposedDelta {
+            glyph: glyph.clone(),
+            utf8_span: *span,
+            operator_kind: format!("Wave1.CausalPoset({})", glyph),
+            dao_anchor: String::from(dao_anchor_for_glyph(glyph)),
+            pre_digest64,
+            polarity: *polarity,
+            verdict: *verdict,
+            footprint: WriteFootprint::empty()
+                .with_root(StateRootSlot::CausalRoot)
+                .with_root(StateRootSlot::ClaimRoot),
+            mutations: vec![
+                MutationAtom::RecordCausalPoset {
+                    key: key.clone(),
+                    summary: summary.clone(),
+                },
+                MutationAtom::RecordClaim(ClaimRecord {
+                    id: key.clone(),
+                    verdict: *verdict,
+                    detail: summary.clone(),
+                    fiber_split_pair: None,
+                }),
+            ],
+            delta_phi: DeltaPhiAccount::default(),
+            delta_info: DeltaInfoAccount {
+                wall_before,
+                wall_after: wall_before,
+                causal_poset_witness: Some(witness.clone()),
+                error_code: error_code.clone(),
+                notes: vec![summary.clone()],
+                ..DeltaInfoAccount::default()
+            },
+            delta_change: DeltaChangeAccount {
+                causal_action: Some(summary.clone()),
+                goal_stack_depth_before: goal_before,
+                goal_stack_depth_after: goal_before,
+                lin_depth_before: lin_before,
+                lin_depth_after: lin_before,
+                ..DeltaChangeAccount::default()
+            },
+            unfold_rank: 0,
+            zoom_micro_proposals: Vec::new(),
+        },
+        GlyphAction::CyclicFeedbackCheck {
+            glyph,
+            span,
+            key,
+            stable,
+            verdict,
+            summary,
+            error_code,
+            witness,
+        } => ProposedDelta {
+            glyph: glyph.clone(),
+            utf8_span: *span,
+            operator_kind: String::from("Wave1.CyclicFeedback(互饲)"),
+            dao_anchor: String::from(dao_anchor_for_glyph("互饲")),
+            pre_digest64,
+            polarity: if *stable {
+                InfoPolarity::IntroduceExtend
+            } else {
+                InfoPolarity::ShockConflict
+            },
+            verdict: *verdict,
+            footprint: WriteFootprint::empty()
+                .with_root(StateRootSlot::CausalRoot)
+                .with_root(StateRootSlot::ClaimRoot),
+            mutations: vec![
+                MutationAtom::RecordCausalPoset {
+                    key: key.clone(),
+                    summary: summary.clone(),
+                },
+                MutationAtom::RecordClaim(ClaimRecord {
+                    id: key.clone(),
+                    verdict: *verdict,
+                    detail: summary.clone(),
+                    fiber_split_pair: None,
+                }),
+            ],
+            delta_phi: DeltaPhiAccount::default(),
+            delta_info: DeltaInfoAccount {
+                wall_before,
+                wall_after: wall_before,
+                causal_poset_witness: Some(witness.clone()),
+                error_code: error_code.clone(),
+                notes: vec![summary.clone()],
+                ..DeltaInfoAccount::default()
+            },
+            delta_change: DeltaChangeAccount {
+                causal_action: Some(summary.clone()),
+                goal_stack_depth_before: goal_before,
+                goal_stack_depth_after: goal_before,
+                lin_depth_before: lin_before,
+                lin_depth_after: lin_before,
+                ..DeltaChangeAccount::default()
+            },
+            unfold_rank: 0,
+            zoom_micro_proposals: Vec::new(),
+        },
+        GlyphAction::QuantumF6Eval {
+            glyph,
+            span,
+            key,
+            verdict,
+            polarity,
+            que_subkind,
+            includes_measurement_backaction,
+            touch_window_root,
+            touch_causal_root,
+            error_code,
+            summary,
+            witness,
+        } => {
+            let mut footprint = WriteFootprint::empty()
+                .with_root(StateRootSlot::StochRoot)
+                .with_root(StateRootSlot::ClaimRoot);
+            if *touch_window_root {
+                footprint = footprint.with_root(StateRootSlot::WindowRoot);
+            }
+            if *touch_causal_root {
+                footprint = footprint.with_root(StateRootSlot::CausalRoot);
+            }
+            footprint.includes_measurement_backaction = *includes_measurement_backaction;
+
+            let mut mutations = vec![
+                MutationAtom::RecordQuantumF6 {
+                    key: key.clone(),
+                    summary: summary.clone(),
+                },
+                MutationAtom::RecordClaim(ClaimRecord {
+                    id: key.clone(),
+                    verdict: *verdict,
+                    detail: summary.clone(),
+                    fiber_split_pair: None,
+                }),
+            ];
+            if *touch_causal_root {
+                mutations.push(MutationAtom::RecordCausalPoset {
+                    key: format!("f6:{}", key),
+                    summary: summary.clone(),
+                });
+            }
+
+            ProposedDelta {
+                glyph: glyph.clone(),
+                utf8_span: *span,
+                operator_kind: format!("Wave2.QuantumF6({})", glyph),
+                dao_anchor: String::from(dao_anchor_for_glyph(glyph)),
+                pre_digest64,
+                polarity: *polarity,
+                verdict: *verdict,
+                footprint,
+                mutations,
+                delta_phi: DeltaPhiAccount::default(),
+                delta_info: DeltaInfoAccount {
+                    wall_before,
+                    wall_after: wall_before,
+                    que_subkind: *que_subkind,
+                    quantum_f6_witness: Some(witness.clone()),
+                    error_code: error_code.clone(),
+                    notes: vec![summary.clone()],
+                    ..DeltaInfoAccount::default()
+                },
+                delta_change: DeltaChangeAccount {
+                    causal_action: if *includes_measurement_backaction {
+                        Some(String::from("扰测强制回写足印"))
+                    } else {
+                        None
+                    },
+                    goal_stack_depth_before: goal_before,
+                    goal_stack_depth_after: goal_before,
+                    lin_depth_before: lin_before,
+                    lin_depth_after: lin_before,
+                    ..DeltaChangeAccount::default()
+                },
+                unfold_rank: 0,
+                zoom_micro_proposals: Vec::new(),
+            }
+        }
     }
 }

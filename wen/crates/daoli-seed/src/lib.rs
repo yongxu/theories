@@ -9,6 +9,7 @@ extern crate alloc;
 pub mod analogy;
 pub mod bigrat;
 pub mod canon;
+pub mod causal_poset;
 pub mod coprod_cover;
 pub mod dag;
 pub mod lex;
@@ -16,6 +17,7 @@ pub mod live_engine;
 pub mod ops;
 pub mod parser;
 pub mod precond;
+pub mod quantum_f6;
 pub mod sealed_slab;
 pub mod solver;
 pub mod stoch_f5;
@@ -30,8 +32,9 @@ use daoli_core::json::{self, Value as V};
 
 use crate::analogy::{parse_analogy_from_wen, parse_single_group_wen, run_analogy, GroupSpec};
 use crate::canon::{
-    unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, EXEC_SANDBOX_CHRONICLE_OPS, FOUR_WALLS,
-    FOUR_WALL_GUARDRAIL, L0_PLUS_ATOMS, S0_ATOMS, SCALE_SUBOPS, VERDICTS_05,
+    unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, CAUSAL_POSET_FEEDBACK_OPS,
+    EXEC_SANDBOX_CHRONICLE_OPS, FOUR_WALLS, FOUR_WALL_GUARDRAIL, L0_PLUS_ATOMS,
+    L0_PLUS_PLUS_QUANTUM_OPS, S0_ATOMS, SCALE_SUBOPS, VERDICTS_05,
 };
 use crate::live_engine::SeedEngine;
 use crate::parser::{parse_classical_wen, parse_track_b_prose};
@@ -99,7 +102,15 @@ pub(crate) fn invoke_legacy_op(op: u32, input: &[u8]) -> Vec<u8> {
             .collect();
         let verdicts_arr: Vec<V> = VERDICTS_05.iter().map(|&s| V::from(s)).collect();
         let scale_arr: Vec<V> = SCALE_SUBOPS.iter().map(|&s| V::from(s)).collect();
-        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        let wave1_arr: Vec<V> = CAUSAL_POSET_FEEDBACK_OPS
+            .iter()
+            .map(|&s| V::from(s))
+            .collect();
+        let wave2_arr: Vec<V> = L0_PLUS_PLUS_QUANTUM_OPS
+            .iter()
+            .map(|&s| V::from(s))
+            .collect();
+        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
             .iter()
             .map(|&n| V::number(n))
             .collect();
@@ -112,6 +123,8 @@ pub(crate) fn invoke_legacy_op(op: u32, input: &[u8]) -> Vec<u8> {
             ("axioms", V::number(0)),
             ("s0_atoms", V::Array(s0_arr)),
             ("l0_plus_atoms", V::Array(l0p_arr)),
+            ("causal_poset_feedback_ops", V::Array(wave1_arr)),
+            ("l0_plus_plus_quantum_ops", V::Array(wave2_arr)),
             ("four_walls", V::Array(walls_arr)),
             ("four_wall_guardrail", V::Array(guard_arr)),
             ("exec_ops", V::Array(exec_arr)),

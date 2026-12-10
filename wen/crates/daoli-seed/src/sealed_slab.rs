@@ -379,6 +379,14 @@ pub enum MutationAtom {
     AppendChronicle(ChronicleRecord),
     RetireWitness(RetiredWitnessRecord),
     RecordTuringStep(TuringStepRecord),
+    RecordCausalPoset {
+        key: String,
+        summary: String,
+    },
+    RecordQuantumF6 {
+        key: String,
+        summary: String,
+    },
 }
 
 impl MutationAtom {
@@ -391,10 +399,12 @@ impl MutationAtom {
             | Self::InternPrecondNode { .. } => StateRootSlot::EnvRoot,
             Self::RegisterWindow(_) => StateRootSlot::WindowRoot,
             Self::RecordClaim(_) | Self::RecordCoprod(_) => StateRootSlot::ClaimRoot,
-            Self::RegisterZi(_) | Self::MutateZi { .. } => StateRootSlot::CausalRoot,
+            Self::RegisterZi(_) | Self::MutateZi { .. } | Self::RecordCausalPoset { .. } => {
+                StateRootSlot::CausalRoot
+            }
             Self::UpdateScale(_) => StateRootSlot::ScaleRoot,
             Self::RecordAtlas { .. } => StateRootSlot::AtlasRoot,
-            Self::RecordStoch { .. } => StateRootSlot::StochRoot,
+            Self::RecordStoch { .. } | Self::RecordQuantumF6 { .. } => StateRootSlot::StochRoot,
             Self::UpdateTaint { .. } => StateRootSlot::TaintRoot,
             Self::PushGoal { .. }
             | Self::DischargeGoal { .. }
@@ -429,6 +439,8 @@ impl MutationAtom {
             Self::AppendChronicle(_) => "AppendChronicle",
             Self::RetireWitness(_) => "RetireWitness",
             Self::RecordTuringStep(_) => "RecordTuringStep",
+            Self::RecordCausalPoset { .. } => "RecordCausalPoset",
+            Self::RecordQuantumF6 { .. } => "RecordQuantumF6",
         }
     }
 
@@ -499,6 +511,8 @@ pub struct DeltaInfoAccount {
     pub coprod_event: Option<CoprodBranchResult>,
     pub cover_event: Option<CoverGlueResult>,
     pub stoch_event: Option<IndependenceReport>,
+    pub causal_poset_witness: Option<V>,
+    pub quantum_f6_witness: Option<V>,
     pub wall_before: WallTaint,
     pub wall_after: WallTaint,
     pub wall4_quote_check: Option<(u32, u32, bool)>,
@@ -547,6 +561,20 @@ impl DeltaInfoAccount {
                 "stoch_event",
                 match &self.stoch_event {
                     Some(s) => s.to_json(),
+                    None => V::Null,
+                },
+            ),
+            (
+                "causal_poset_witness",
+                match &self.causal_poset_witness {
+                    Some(w) => w.clone(),
+                    None => V::Null,
+                },
+            ),
+            (
+                "quantum_f6_witness",
+                match &self.quantum_f6_witness {
+                    Some(w) => w.clone(),
                     None => V::Null,
                 },
             ),
@@ -829,6 +857,8 @@ pub struct LiveWorldState {
     pub chronicle: Vec<ChronicleRecord>,
     pub retired_ledger: Vec<RetiredWitnessRecord>,
     pub turing_steps: Vec<TuringStepRecord>,
+    pub causal_poset_records: BTreeMap<String, String>,
+    pub quantum_f6_records: BTreeMap<String, String>,
 }
 
 impl Default for LiveWorldState {
@@ -859,6 +889,8 @@ impl LiveWorldState {
             chronicle: Vec::new(),
             retired_ledger: Vec::new(),
             turing_steps: Vec::new(),
+            causal_poset_records: BTreeMap::new(),
+            quantum_f6_records: BTreeMap::new(),
         }
     }
 
@@ -916,6 +948,10 @@ impl LiveWorldState {
                     h = fnv1a_mix(h, &zi.0.to_le_bytes());
                     h = fnv1a_mix(h, &u.state_digest64().to_le_bytes());
                 }
+                for (k, v) in &self.causal_poset_records {
+                    h = fnv1a_mix(h, k.as_bytes());
+                    h = fnv1a_mix(h, v.as_bytes());
+                }
             }
             StateRootSlot::ScaleRoot => {
                 for (k, s) in &self.scales {
@@ -940,6 +976,10 @@ impl LiveWorldState {
                     for w in &d.weights {
                         h = fnv1a_mix(h, w.to_display().as_bytes());
                     }
+                }
+                for (k, v) in &self.quantum_f6_records {
+                    h = fnv1a_mix(h, k.as_bytes());
+                    h = fnv1a_mix(h, v.as_bytes());
                 }
             }
             StateRootSlot::TaintRoot => {
@@ -1352,6 +1392,16 @@ pub mod sealed_slab {
                 }
                 MutationAtom::RecordTuringStep(ts) => {
                     candidate_world.turing_steps.push(ts.clone());
+                }
+                MutationAtom::RecordCausalPoset { key, summary } => {
+                    candidate_world
+                        .causal_poset_records
+                        .insert(key.clone(), summary.clone());
+                }
+                MutationAtom::RecordQuantumF6 { key, summary } => {
+                    candidate_world
+                        .quantum_f6_records
+                        .insert(key.clone(), summary.clone());
                 }
             }
         }

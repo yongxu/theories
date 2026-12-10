@@ -4,11 +4,11 @@
   "grammar_version": "wen4_grammar_v1",
   "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native 05/four-wall/yun/open-precond)",
   "trace_model": "FullGlyphDelta (lossless, arbitrarily nested structured ΔΦ · Δ信 · Δ变 · Δ子)",
-  "title": "文 4.0 五大体裁无括号微语料基准清单（15 主语料 + 1 零故事词 α-同构对照）",
+  "title": "文 4.0 五大体裁+Wave 1/2 无括号微语料基准清单（17 主语料 + 1 零故事词 α-同构对照）",
   "counts": {
-    "primary_corpus_count": 15,
+    "primary_corpus_count": 17,
     "alpha_isomorph_companion_count": 1,
-    "total_wen4_files": 16,
+    "total_wen4_files": 18,
     "genres": 5
   },
   "corpus": [
@@ -366,6 +366,46 @@
         "Δ子": ["守死词法三律唯一最近「其」绑定规则"]
       },
       "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "C16",
+      "file": "16_causal_poset_spacelike_feedback.wen4",
+      "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
+      "title": "先隔因果偏序与互饲小增益闭环",
+      "track": "Wave 1 (先/隔/互饲 · BigRat M-matrix)",
+      "expected_verdict": "定",
+      "expected_error_code": "CAUSAL_PATH_REFUTES_SPACELIKE / FEEDBACK_SMALL_GAIN_ESCAPE (on intermediate probes)",
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "Wave1 CausalPosetDag + exact BigRat M-matrix solver (Op 10 + Op 16)",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立先序曰…先于…", "判隔曰…与…", "互饲曰…增益…", "立律曰…证：…毕。"],
+      "expected_four_accounts": {
+        "ΔΦ": ["真隔异栏足印对易 -> 定；潜在因果通路乙/丁 refutes 妄隔 -> 悖", "互饲乘积 1/6 < 1 -> 唯一正定态 定；2 >= 1 -> 逾"],
+        "Δ信": ["CausalRoot 精确记录 refuting_path 与 BigRat (I-G)^-1 x* 见证"],
+        "Δ变": ["FullGlyphDelta 无损记录先序链长 τ(甲,丁)=2 与小增益迭代迹"],
+        "Δ子": ["锚定 Dao.Core.CausalPosetAndFeedback (0-ax Init)"]
+      },
+      "key_state_roots": ["CausalRoot", "ClaimRoot", "ScaleRoot", "GoalRoot"]
+    },
+    {
+      "id": "C17",
+      "file": "17_quantum_f6_noncommuting_backaction.wen4",
+      "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
+      "title": "F6 二次复扩域非对易扰测与溯复护栏",
+      "track": "Wave 2 (F6 Exact Q(sqrt(2), i) · 对易/扰测/换位/序守/溯复)",
+      "expected_verdict": "定",
+      "expected_error_code": "QUANTUM_MEASUREMENT_BACKACTION / COMMUTANT_DRAIN_BLIND_TO_LOCAL / E-QUANTUM-NO-CLASSICAL-PINSKER",
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "Wave2 QRoot2I F6 exact matrix engine (Op 10 + Op 17)",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["对易曰…与…", "扰测曰…", "换位曰…", "序守曰…", "溯复曰…", "立律曰…证：…毕。"],
+      "expected_four_accounts": {
+        "ΔΦ": ["[X, Z] ≠ 0 -> 语境不相容缺；共态纵投扰测强制写回 includes_measurement_backaction = true", "溯复直套古典平界 -> 悖 [E-QUANTUM-NO-CLASSICAL-PINSKER]"],
+        "Δ信": ["StochRoot/WindowRoot/ClaimRoot 捕获换位子盲抽(Tr_B 全等而 ρ4 改变)与 CHSH 2*sqrt(2) (8 > 4)"],
+        "Δ变": ["序守海森堡顺序积 √G Φ*(E) √G 在不变面精确守恒"],
+        "Δ子": ["锚定 Dao.Analysis.QuantumExactSlice (Rank 1 Mathlib)"]
+      },
+      "key_state_roots": ["StochRoot", "WindowRoot", "CausalRoot", "ClaimRoot"]
     }
   ]
 }

@@ -37,6 +37,12 @@ pub const VERDICTS_05: [&str; 6] = ["定", "闭", "缺", "悖", "退", "逾"];
 /// Additive ordered-scale sub-operators (`Dao.Core.OrderedScale`).
 pub const SCALE_SUBOPS: [&str; 4] = ["零", "益", "不逾", "一"];
 
+/// Wave 1 asynchronous causal poset (`先/隔`) & algebraic cyclic feedback (`互饲`) operators.
+pub const CAUSAL_POSET_FEEDBACK_OPS: [&str; 3] = ["先", "隔", "互饲"];
+
+/// Wave 2 `L0++` exact `ℚ(√2, i)` quantum `F6` operators (`对易/扰测/换位/序守/溯复`).
+pub const L0_PLUS_PLUS_QUANTUM_OPS: [&str; 5] = ["对易", "扰测", "换位", "序守", "溯复"];
+
 /// Legacy `04c` glyphs retired from active `05` canon (retained only for legacy `Ops 1..9` compat).
 pub const RETIRED_LEGACY_TOKENS: [&str; 6] = ["化", "称", "迭", "略", "谬", "并证"];
 
@@ -466,6 +472,16 @@ pub const CANON_TABLE: &[CanonDef] = &[
     CanonDef { glyph: "锁", layer: 5, rank: 4, stratum: StratumTag::S1, deps: &["盲", "可续", "守", "器", "非"], expr: "合(守(内境, 初态), 盲(内境, 可续), 非(可续(初态)))", s2_guard: "" },
     CanonDef { glyph: "和", layer: 5, rank: 5, stratum: StratumTag::S1, deps: &["齐同", "余", "逾", "器", "守", "止"], expr: "合(异蕴不齐同, 不逾(总耗, 总补), 守(底线, 共储), 有共余/\\超余则止耦)", s2_guard: "" },
     CanonDef { glyph: "镜", layer: 5, rank: 5, stratum: StratumTag::S1, deps: &["齐同", "余", "缺", "定", "逾", "止", "愿", "述"], expr: "合(缺非妄定, 他愿写隔离, 述上不缩齐同, 超共余止增幅)", s2_guard: "" },
+    // Wave 1 Causal Poset & Algebraic Feedback
+    CanonDef { glyph: "先", layer: 3, rank: 1, stratum: StratumTag::S1, deps: &["动", "极", "量"], expr: "CausalEventNet.prec(a, b) / properTime", s2_guard: "" },
+    CanonDef { glyph: "隔", layer: 3, rank: 2, stratum: StratumTag::S1, deps: &["先", "施", "非"], expr: "Spacelike(a, b) /\\ DisjointFootprints(a, b)", s2_guard: "" },
+    CanonDef { glyph: "互饲", layer: 3, rank: 2, stratum: StratumTag::S1, deps: &["动", "量", "极"], expr: "(I - G) x = b, gamma_prod < 1", s2_guard: "" },
+    // Wave 2 Exact Q(√2, i) Quantum F6
+    CanonDef { glyph: "对易", layer: 2, rank: 1, stratum: StratumTag::S1, deps: &["映", "同", "非"], expr: "[A, B] = A*B - B*A over QMat(Q(sqrt(2), i))", s2_guard: "" },
+    CanonDef { glyph: "扰测", layer: 3, rank: 2, stratum: StratumTag::S1, deps: &["境", "施", "对易"], expr: "Luders(P0, P1, rho) != rho => WriteFootprint != 0", s2_guard: "" },
+    CanonDef { glyph: "换位", layer: 3, rank: 2, stratum: StratumTag::S1, deps: &["域", "境", "对易", "盲"], expr: "A' commutant preserves partialTraceEnvQ", s2_guard: "" },
+    CanonDef { glyph: "序守", layer: 3, rank: 3, stratum: StratumTag::S1, deps: &["守", "极", "施"], expr: "Psi_G(E) = sqrt(G) * Phi*(E) * sqrt(G)", s2_guard: "" },
+    CanonDef { glyph: "溯复", layer: 3, rank: 3, stratum: StratumTag::S1, deps: &["映", "混", "对易"], expr: "Petz(sigma, Phi) (forbids naive classical Pinsker-KL)", s2_guard: "" },
 ];
 
 pub fn lookup_canon(glyph: &str) -> Option<&'static CanonDef> {
@@ -519,6 +535,14 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "裂蕴" => "Dao.Core.Observation.FiberSplit",
         "子" | "元子" | "合子" => "Dao.Core.ScaleUnit.Zi",
         "探蕴" => "Dao.Core.Observation.Refines",
+        "先" => "Dao.Core.CausalPosetAndFeedback.CausalEventNet",
+        "隔" => "Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute",
+        "互饲" => "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound",
+        "对易" => "Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting",
+        "扰测" => "Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs",
+        "换位" => "Dao.Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness",
+        "序守" => "Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness",
+        "溯复" => "Dao.Analysis.QuantumExactSlice.petzDephase2Witness",
         _ => "Dao.Core.OpenSymbol",
     }
 }

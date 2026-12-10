@@ -2630,6 +2630,417 @@ def replay_full_glyph_deltas(trace_payload: dict[str, Any] | str | bytes) -> Rep
 
 
 # ============================================================================
+# 6b. Wave 1 Causal Poset (`先/隔`) + Cyclic Feedback (`互饲`) + Wave 2 Exact `Q(√2, i)` (`F6`)
+# ============================================================================
+
+def _qr2i_parse(raw: Any) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    """Parse exact `a + b*sqrt(2) + c*i + d*sqrt(2)*i` over `Fraction` (zero float)."""
+    if isinstance(raw, (int, str, Fraction)) and not isinstance(raw, bool):
+        return (_parse_rat(raw), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+    if isinstance(raw, list):
+        vals = [_parse_rat(x) for x in raw[:4]]
+        while len(vals) < 4:
+            vals.append(Fraction(0, 1))
+        return (vals[0], vals[1], vals[2], vals[3])
+    if isinstance(raw, dict):
+        return (
+            _parse_rat(raw.get("a", "0")),
+            _parse_rat(raw.get("b", "0")),
+            _parse_rat(raw.get("c", "0")),
+            _parse_rat(raw.get("d", "0")),
+        )
+    raise ValueError(f"Invalid QRoot2I scalar: {raw!r}")
+
+
+def _qr2i_add(
+    x: tuple[Fraction, Fraction, Fraction, Fraction],
+    y: tuple[Fraction, Fraction, Fraction, Fraction],
+) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    return (x[0] + y[0], x[1] + y[1], x[2] + y[2], x[3] + y[3])
+
+
+def _qr2i_sub(
+    x: tuple[Fraction, Fraction, Fraction, Fraction],
+    y: tuple[Fraction, Fraction, Fraction, Fraction],
+) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    return (x[0] - y[0], x[1] - y[1], x[2] - y[2], x[3] - y[3])
+
+
+def _qr2i_conj(
+    x: tuple[Fraction, Fraction, Fraction, Fraction],
+) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    return (x[0], x[1], -x[2], -x[3])
+
+
+def _qr2i_mul(
+    x: tuple[Fraction, Fraction, Fraction, Fraction],
+    y: tuple[Fraction, Fraction, Fraction, Fraction],
+) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    a1, b1, c1, d1 = x
+    a2, b2, c2, d2 = y
+    return (
+        a1 * a2 + 2 * b1 * b2 - c1 * c2 - 2 * d1 * d2,
+        a1 * b2 + b1 * a2 - c1 * d2 - d1 * c2,
+        a1 * c2 + c1 * a2 + 2 * b1 * d2 + 2 * d1 * b2,
+        a1 * d2 + d1 * a2 + b1 * c2 + c1 * b2,
+    )
+
+
+def _qmat_parse(raw: Any) -> list[list[tuple[Fraction, Fraction, Fraction, Fraction]]]:
+    rows = raw.get("rows") if isinstance(raw, dict) else raw
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("QMat must have non-empty rows")
+    dim = len(rows)
+    out = []
+    for r in rows:
+        if not isinstance(r, list) or len(r) != dim:
+            raise ValueError("QMat must be square")
+        out.append([_qr2i_parse(c) for c in r])
+    return out
+
+
+def _qmat_mul(A: list[list[Any]], B: list[list[Any]]) -> list[list[Any]]:
+    n = len(A)
+    if len(B) != n:
+        raise ValueError("QMat dimension mismatch")
+    zero = (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+    out = [[zero for _ in range(n)] for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            acc = zero
+            for k in range(n):
+                acc = _qr2i_add(acc, _qr2i_mul(A[i][k], B[k][j]))
+            out[i][j] = acc
+    return out
+
+
+def _qmat_sub(A: list[list[Any]], B: list[list[Any]]) -> list[list[Any]]:
+    n = len(A)
+    if len(B) != n:
+        raise ValueError("QMat dimension mismatch")
+    return [[_qr2i_sub(A[i][j], B[i][j]) for j in range(n)] for i in range(n)]
+
+
+def _qmat_add(A: list[list[Any]], B: list[list[Any]]) -> list[list[Any]]:
+    n = len(A)
+    if len(B) != n:
+        raise ValueError("QMat dimension mismatch")
+    return [[_qr2i_add(A[i][j], B[i][j]) for j in range(n)] for i in range(n)]
+
+
+def _qmat_dagger(A: list[list[Any]]) -> list[list[Any]]:
+    n = len(A)
+    return [[_qr2i_conj(A[j][i]) for j in range(n)] for i in range(n)]
+
+
+def _qmat_trace(A: list[list[Any]]) -> tuple[Fraction, Fraction, Fraction, Fraction]:
+    acc = (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+    for i in range(len(A)):
+        acc = _qr2i_add(acc, A[i][i])
+    return acc
+
+
+def _qmat_is_zero(A: list[list[Any]]) -> bool:
+    zero = (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+    return all(cell == zero for row in A for cell in row)
+
+
+def _qmat_partial_trace_env_2x2(rho4: list[list[Any]]) -> list[list[Any]]:
+    if len(rho4) != 4:
+        raise ValueError("partial trace requires 4x4 matrix")
+    return [
+        [
+            _qr2i_add(rho4[2 * i][2 * j], rho4[2 * i + 1][2 * j + 1])
+            for j in range(2)
+        ]
+        for i in range(2)
+    ]
+
+
+def _qmat_embed_local_a(A: list[list[Any]]) -> list[list[Any]]:
+    zero = (Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1))
+    out = [[zero for _ in range(4)] for _ in range(4)]
+    for i in range(4):
+        for j in range(4):
+            if i % 2 == j % 2:
+                out[i][j] = A[i // 2][j // 2]
+    return out
+
+
+def _verify_causal_poset(w: dict[str, Any]) -> ReplayResult:
+    mode = str(w.get("mode") or "")
+    edges_raw = w.get("edges")
+    adj: dict[str, set[str]] = {}
+    if isinstance(edges_raw, list):
+        for item in edges_raw:
+            if isinstance(item, (list, tuple)) and len(item) >= 2:
+                u, v = str(item[0]), str(item[1])
+                adj.setdefault(u, set()).add(v)
+                adj.setdefault(v, set())
+
+    def _has_path(src: str, dst: str) -> bool:
+        if src == dst:
+            return False
+        seen = {src}
+        stack = [src]
+        while stack:
+            cur = stack.pop()
+            for nxt in adj.get(cur, ()):
+                if nxt == dst:
+                    return True
+                if nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+        return False
+
+    if mode == "spacelike_claim":
+        a, b = str(w["a"]), str(w["b"])
+        claimed_sp = bool(w["is_spacelike"])
+        verdict = str(w["verdict"])
+        ref_path = [str(x) for x in (w.get("refuting_path") or [])]
+        if claimed_sp:
+            if verdict != "定":
+                return ReplayResult(False, "causal_poset", f"spacelike claim verdict must be 定, got {verdict}")
+            if a == b:
+                return ReplayResult(False, "causal_poset", "identical event cannot be spacelike")
+            if ref_path:
+                return ReplayResult(False, "causal_poset", "spacelike claim cannot carry refuting_path")
+            if edges_raw is not None and (_has_path(a, b) or _has_path(b, a)):
+                return ReplayResult(False, "causal_poset", "edges contain causal path refuting spacelike claim")
+            return ReplayResult(True, "causal_poset", f"spacelike {a} ⊥ {b} verified")
+        else:
+            if verdict != "悖":
+                return ReplayResult(False, "causal_poset", f"refuted spacelike verdict must be 悖, got {verdict}")
+            if a != b and len(ref_path) < 2:
+                return ReplayResult(False, "causal_poset", "refuted spacelike must include causal path >= 2 nodes")
+            if edges_raw is not None and len(ref_path) >= 2:
+                for u, v in zip(ref_path, ref_path[1:]):
+                    if v not in adj.get(u, ()):
+                        return ReplayResult(False, "causal_poset", f"refuting_path edge {u}->{v} missing in edges")
+            return ReplayResult(True, "causal_poset", f"refuted spacelike via path {' -> '.join(ref_path)}")
+
+    if mode == "spacelike_footprints":
+        commutes = bool(w["commutes"])
+        sp = bool(w["spacelike_events"])
+        disj = bool(w["disjoint_footprints"])
+        verdict = str(w["verdict"])
+        conflicts = w.get("conflicting_slots") or []
+        if commutes != (sp and disj):
+            return ReplayResult(False, "causal_poset", "commutes != (spacelike_events and disjoint_footprints)")
+        if commutes and (verdict != "定" or conflicts):
+            return ReplayResult(False, "causal_poset", "commuting footprints must have verdict 定 and no conflicts")
+        if not commutes and verdict != "悖":
+            return ReplayResult(False, "causal_poset", "non-commuting footprints must have verdict 悖")
+        if not disj and not conflicts:
+            return ReplayResult(False, "causal_poset", "footprint conflict requires non-empty conflicting_slots")
+        return ReplayResult(True, "causal_poset", f"spacelike footprints check verified (commutes={commutes})")
+
+    if mode == "proper_time":
+        tau_ab = int(w["tau_ab"])
+        tau_bc = int(w["tau_bc"])
+        tau_ac = int(w["tau_ac"])
+        holds = bool(w["reverse_triangle_holds"])
+        if holds != (tau_ab + tau_bc <= tau_ac):
+            return ReplayResult(False, "causal_poset", "reverse_triangle_holds mismatch")
+        return ReplayResult(True, "causal_poset", f"proper_time {tau_ab}+{tau_bc} <= {tau_ac} verified")
+
+    if mode == "precedence":
+        if int(w.get("proper_time", 0)) < 1:
+            return ReplayResult(False, "causal_poset", "strict causal precedence must have proper_time >= 1")
+        return ReplayResult(True, "causal_poset", "causal precedence verified")
+
+    return ReplayResult(False, "causal_poset", f"unsupported causal_poset mode {mode!r}")
+
+
+def _verify_cyclic_feedback(w: dict[str, Any]) -> ReplayResult:
+    g_raw = w["gain_matrix"]
+    b_raw = w["drive"]
+    n = len(g_raw)
+    if n == 0 or len(b_raw) != n:
+        return ReplayResult(False, "cyclic_feedback", "invalid gain_matrix/drive dimensions")
+    G = [[_parse_rat(c) for c in row] for row in g_raw]
+    if any(len(row) != n for row in G):
+        return ReplayResult(False, "cyclic_feedback", "non-square gain_matrix")
+    for row in G:
+        for entry in row:
+            if entry < 0:
+                return ReplayResult(False, "cyclic_feedback", "negative gain forbidden")
+    b = [_parse_rat(c) for c in b_raw]
+    stable = bool(w["stable"])
+    verdict = str(w["verdict"])
+
+    if "loop_gain_product" in w and w["loop_gain_product"] is not None:
+        claimed_prod = _parse_rat(w["loop_gain_product"])
+        if n == 2 and G[0][0] == 0 and G[1][1] == 0:
+            actual_prod = G[0][1] * G[1][0]
+            if actual_prod != claimed_prod:
+                return ReplayResult(
+                    False,
+                    "cyclic_feedback",
+                    f"loop_gain_product mismatch: {claimed_prod} != {actual_prod}",
+                )
+
+    if stable:
+        if verdict != "定":
+            return ReplayResult(False, "cyclic_feedback", f"contractive feedback verdict must be 定, got {verdict}")
+        fp_raw = w.get("fixed_point")
+        if not isinstance(fp_raw, list) or len(fp_raw) != n:
+            return ReplayResult(False, "cyclic_feedback", "contractive feedback missing fixed_point")
+        x = [_parse_rat(v) for v in fp_raw]
+        if any(xi < 0 for xi in x):
+            return ReplayResult(False, "cyclic_feedback", "contractive fixed_point must be >= 0")
+        for i in range(n):
+            lhs = x[i] - sum((G[i][j] * x[j] for j in range(n)), Fraction(0, 1))
+            if lhs != b[i]:
+                return ReplayResult(
+                    False,
+                    "cyclic_feedback",
+                    f"(I-G)x* != b at row {i}: {lhs} != {b[i]}",
+                )
+        return ReplayResult(True, "cyclic_feedback", "exact Fraction (I-G)x* = b fixed point verified")
+
+    if verdict != "逾":
+        return ReplayResult(False, "cyclic_feedback", f"runaway feedback verdict must be 逾, got {verdict}")
+    trace = w.get("rollout_trace")
+    if not isinstance(trace, list) or len(trace) < 2:
+        return ReplayResult(False, "cyclic_feedback", "runaway feedback requires rollout_trace")
+    steps = [[_parse_rat(v) for v in st] for st in trace]
+    for k in range(len(steps) - 1):
+        expected_nxt = [
+            b[i] + sum((G[i][j] * steps[k][j] for j in range(n)), Fraction(0, 1))
+            for i in range(n)
+        ]
+        if steps[k + 1] != expected_nxt:
+            return ReplayResult(False, "cyclic_feedback", f"rollout_trace tampered at step {k + 1}")
+    # Independently confirm instability via Gaussian elimination of (I - G)
+    M = [
+        [(Fraction(1, 1) if i == j else Fraction(0, 1)) - G[i][j] for j in range(n)]
+        for i in range(n)
+    ]
+    all_pos = True
+    for k in range(n):
+        piv = M[k][k]
+        if piv <= 0:
+            all_pos = False
+            break
+        for i in range(k + 1, n):
+            fac = M[i][k] / piv
+            for j in range(k, n):
+                M[i][j] -= fac * M[k][j]
+    if all_pos:
+        return ReplayResult(False, "cyclic_feedback", "claimed runaway but (I-G) is M-matrix stable")
+    return ReplayResult(True, "cyclic_feedback", "runaway feedback instability + rollout verified")
+
+
+def _verify_quantum_f6(w: dict[str, Any]) -> ReplayResult:
+    mode = str(w.get("mode") or "")
+
+    if mode == "commute":
+        A = _qmat_parse(w["a"])
+        B = _qmat_parse(w["b"])
+        claimed_comm = _qmat_parse(w["commutator"])
+        actual_comm = _qmat_sub(_qmat_mul(A, B), _qmat_mul(B, A))
+        if actual_comm != claimed_comm:
+            return ReplayResult(False, "quantum_f6", "commutator [A, B] mismatch")
+        actual_zero = _qmat_is_zero(actual_comm)
+        if bool(w["commutes"]) != actual_zero:
+            return ReplayResult(False, "quantum_f6", "commutes flag contradicts [A, B]")
+        expected_v = "定" if actual_zero else "缺"
+        if str(w["verdict"]) != expected_v:
+            return ReplayResult(False, "quantum_f6", f"verdict must be {expected_v}")
+        return ReplayResult(True, "quantum_f6", f"exact Q(sqrt(2),i) commutator verified (commutes={actual_zero})")
+
+    if mode == "luders_measure":
+        rho0 = _qmat_parse(w["rho_before"])
+        rho1 = _qmat_parse(w["rho_after"])
+        claimed_dist = _qmat_parse(w["disturbance"])
+        actual_dist = _qmat_sub(rho1, rho0)
+        if actual_dist != claimed_dist:
+            return ReplayResult(False, "quantum_f6", "Lüders disturbance rho_after - rho_before mismatch")
+        actual_disturbed = not _qmat_is_zero(actual_dist)
+        if bool(w["disturbed"]) != actual_disturbed:
+            return ReplayResult(False, "quantum_f6", "disturbed flag contradicts disturbance matrix")
+        if bool(w["includes_measurement_backaction"]) != actual_disturbed:
+            return ReplayResult(
+                False,
+                "quantum_f6",
+                "back-action invariant violated: includes_measurement_backaction != disturbed",
+            )
+        if actual_disturbed:
+            if str(w["verdict"]) != "缺" or w.get("que_subkind") != "NONCOMMUTING_NO_JOINT_POVM":
+                return ReplayResult(False, "quantum_f6", "disturbed measurement must emit 缺 + NONCOMMUTING_NO_JOINT_POVM")
+        elif str(w["verdict"]) != "定":
+            return ReplayResult(False, "quantum_f6", "undisturbed measurement must emit 定")
+        return ReplayResult(True, "quantum_f6", f"Lüders back-action verified (disturbed={actual_disturbed})")
+
+    if mode == "commutant_boundary":
+        local_op = _qmat_parse(w["local_op"])
+        kraus = [_qmat_parse(k) for k in w["kraus"]]
+        rho_before = _qmat_parse(w["rho_before"])
+        rho_after = _qmat_parse(w["rho_after"])
+        a_emb = _qmat_embed_local_a(local_op)
+        all_comm = all(_qmat_is_zero(_qmat_sub(_qmat_mul(a_emb, k), _qmat_mul(k, a_emb))) for k in kraus)
+        if bool(w["all_kraus_commute_with_local"]) != all_comm:
+            return ReplayResult(False, "quantum_f6", "all_kraus_commute_with_local mismatch")
+        re_after = [[(Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)) for _ in range(4)] for _ in range(4)]
+        for k in kraus:
+            re_after = _qmat_add(re_after, _qmat_mul(_qmat_mul(k, rho_before), _qmat_dagger(k)))
+        if re_after != rho_after:
+            return ReplayResult(False, "quantum_f6", "Kraus post-state mismatch")
+        tr0 = _qmat_partial_trace_env_2x2(rho_before)
+        tr1 = _qmat_partial_trace_env_2x2(rho_after)
+        if tr0 != _qmat_parse(w["tr_env_before"]) or tr1 != _qmat_parse(w["tr_env_after"]):
+            return ReplayResult(False, "quantum_f6", "partial trace Tr_B mismatch")
+        inv_ok = (tr0 == tr1)
+        chg_ok = (rho_before != rho_after)
+        if bool(w["local_reduced_invariant"]) != inv_ok or bool(w["global_state_changed"]) != chg_ok:
+            return ReplayResult(False, "quantum_f6", "commutant invariance / global change flag mismatch")
+        return ReplayResult(True, "quantum_f6", "Type I commutant partial-trace blindness verified")
+
+    if mode == "bell_chsh":
+        exp = _qr2i_parse(w["expectation"])
+        sq = _parse_rat(w["expectation_squared"])
+        cls_sq = _parse_rat(w["classical_bound_squared"])
+        if exp != (Fraction(0, 1), Fraction(2, 1), Fraction(0, 1), Fraction(0, 1)):
+            return ReplayResult(False, "quantum_f6", f"CHSH expectation must be exact 2*sqrt(2), got {exp}")
+        if 2 * exp[1] * exp[1] != sq or sq != Fraction(8, 1) or cls_sq != Fraction(4, 1):
+            return ReplayResult(False, "quantum_f6", "CHSH squared comparison mismatch (8 > 4)")
+        if not bool(w["exceeds_classical_bound"]):
+            return ReplayResult(False, "quantum_f6", "CHSH must flag exceeds_classical_bound=True")
+        return ReplayResult(True, "quantum_f6", "exact Q(sqrt(2),i) Bell CHSH 2*sqrt(2) (8 > 4) verified")
+
+    if mode == "seq_prod":
+        g = _qmat_parse(w["sqrt_g"])
+        traj = [_qmat_parse(m) for m in w["trajectory"]]
+        if len(traj) < 2:
+            return ReplayResult(False, "quantum_f6", "seq_prod trajectory too short")
+        fixed = (traj[-1] == traj[-2])
+        if bool(w["fixed_face_holds"]) != fixed:
+            return ReplayResult(False, "quantum_f6", "fixed_face_holds mismatch")
+        exp = _qmat_trace(_qmat_mul(g, traj[-1]))
+        if exp != _qr2i_parse(w["face_expectation"]):
+            return ReplayResult(False, "quantum_f6", "seq_prod face_expectation trace mismatch")
+        return ReplayResult(True, "quantum_f6", "sequential-product fixed face verified")
+
+    if mode == "petz_recovery":
+        rho = _qmat_parse(w["input_state"])
+        rec = _qmat_parse(w["recovered_state"])
+        res = _qmat_parse(w["residual"])
+        if _qmat_sub(rec, rho) != res:
+            return ReplayResult(False, "quantum_f6", "Petz residual != recovered - input")
+        if bool(w["classical_pinsker_refused"]):
+            if str(w["verdict"]) != "悖" or w.get("error_code") != "E-QUANTUM-NO-CLASSICAL-PINSKER":
+                return ReplayResult(False, "quantum_f6", "classical Pinsker refusal must emit 悖 + E-QUANTUM-NO-CLASSICAL-PINSKER")
+            return ReplayResult(True, "quantum_f6", "Petz classical Pinsker-KL hard refusal verified")
+        exact_fixed = _qmat_is_zero(res)
+        if bool(w["exact_prior_fixed"]) != exact_fixed:
+            return ReplayResult(False, "quantum_f6", "exact_prior_fixed contradicts residual")
+        return ReplayResult(True, "quantum_f6", "exact Z-dephasing Petz recovery check verified")
+
+    return ReplayResult(False, "quantum_f6", f"unsupported quantum_f6 mode {mode!r}")
+
+
+# ============================================================================
 # 7. Top-Level Unified Entrypoint (`verify_witness`) & CLI
 # ============================================================================
 
@@ -2661,6 +3072,9 @@ def verify_witness(payload: dict[str, Any] | str | bytes) -> ReplayResult:
             "cover_gluing": _verify_cover_gluing,
             "stoch_simplex": _verify_stoch_simplex,
             "precond_compat": _verify_precond_compat,
+            "causal_poset": _verify_causal_poset,
+            "cyclic_feedback": _verify_cyclic_feedback,
+            "quantum_f6": _verify_quantum_f6,
         }
         fn = dispatch.get(kind)
         if fn is not None:

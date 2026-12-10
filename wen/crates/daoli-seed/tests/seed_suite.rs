@@ -27,7 +27,9 @@ fn op0_manifest() {
     assert_eq!(v.list("four_walls").len(), 4);
     assert_eq!(v.list("four_wall_guardrail").len(), 5);
     assert_eq!(v.list("scale_subops").len(), 4);
-    assert_eq!(v.list("ops").len(), 14);
+    assert_eq!(v.list("causal_poset_feedback_ops").len(), 3);
+    assert_eq!(v.list("l0_plus_plus_quantum_ops").len(), 5);
+    assert_eq!(v.list("ops").len(), 16);
 }
 
 #[test]

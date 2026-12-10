@@ -192,7 +192,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
-  // Test all 5 genres across 8 presets
+  // Test all 5 genres + Wave 1/2 across 10 presets
   const expectedChecks = [
     { id: 'c01', title: '器守不竭', verdictSub: '定', leanExport: true },
     { id: 'c05', title: '理二述理一', verdictSub: '定', leanExport: true },
@@ -202,6 +202,8 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c13', title: '拿之五态', verdictSub: '五态完备', leanExport: false },
     { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', leanExport: false },
     { id: 'c14', title: '混并硬币', verdictSub: '定', leanExport: true },
+    { id: 'c16', title: '先隔互饲录', verdictSub: '定', leanExport: true },
+    { id: 'c17', title: '量子扰测录', verdictSub: '定', leanExport: true },
   ];
 
   for (const item of expectedChecks) {
@@ -308,7 +310,33 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(evaluateDeterministicWen4(neg15).error_code, 'E-WEN4-PRONOUN-AMBIG');
   assert.equal(evaluateDeterministicWen4('立定域曰器(储)。').error_code, 'E-WEN4-BRACKET-FORBIDDEN');
 
-  console.log('PASS [2/6] 5 genres (8 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
+  // Verify Wave 1 (`c16`: 先/隔/互饲) & Wave 2 (`c17`: 对易/扰测/换位/序守/溯复)
+  doc.getElementById('w4-preset-c16').dispatch('click');
+  const res16 = ctrl.state.sessionResult;
+  assert.ok(res16.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '定'));
+  assert.ok(res16.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '悖'));
+  assert.ok(res16.transitions.some((t) => t.glyph === '互饲曰' && t.delta_phi.verdict === '逾'));
+
+  doc.getElementById('w4-preset-c17').dispatch('click');
+  const res17 = ctrl.state.sessionResult;
+  const ludersIdx = res17.transitions.findIndex((t) => t.glyph === '扰测曰');
+  assert.ok(ludersIdx >= 0, 'Must find 扰测曰 in c17');
+  assert.equal(
+    res17.transitions[ludersIdx].write_footprint.includes_measurement_backaction,
+    true,
+    'Wave 2 扰测曰 MUST mark write_footprint.includes_measurement_backaction === true',
+  );
+  ctrl.selectGlyphIndex(ludersIdx);
+  assert.ok(
+    doc.collectText(doc.getElementById('w4-transition-header')).includes('必写(true)'),
+    'Center waterfall header must display mandatory measurement back-action write',
+  );
+  assert.ok(
+    res17.transitions.some((t) => t.delta_phi.error_code === 'E-QUANTUM-NO-CLASSICAL-PINSKER'),
+    'Wave 2 c17 must expose E-QUANTUM-NO-CLASSICAL-PINSKER guardrail on 溯复曰',
+  );
+
+  console.log('PASS [2/6] 5 genres + Wave 1/2 (10 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
 }
 
 function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
@@ -363,13 +391,13 @@ function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
 }
 
 function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
-  assert.equal(kangxiSpec.canon_05_anatomy.length, 71, 'Expected 71 canonical glyphs in kangxi_214_operators.json');
+  assert.equal(kangxiSpec.canon_05_anatomy.length, 79, 'Expected 79 canonical glyphs in kangxi_214_operators.json');
   assert.equal(kangxiSpec.orthographic_conflations.length, 14, 'Expected 14 orthographic conflations');
 
-  // Verify all 71 glyphs resolve cleanly with role_kind & formation_kind
+  // Verify all 79 glyphs resolve cleanly with role_kind & formation_kind
   for (const item of kangxiSpec.canon_05_anatomy) {
     const res = lookupReadOnlyRadicalLens(kangxiSpec, item.glyph);
-    assert.equal(res.status, 'mapped_71', `Glyph ${item.glyph} failed to map`);
+    assert.equal(res.status, 'mapped_79', `Glyph ${item.glyph} failed to map`);
     assert.ok(res.role_kind && res.formation_kind, `Glyph ${item.glyph} missing role_kind or formation_kind`);
     assert.ok(res.readonly_iron_wall.includes('只读字源透视 · 绝不入逻辑核'));
   }
@@ -446,7 +474,7 @@ function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
   assert.ok(radDomText.includes('只读字源透视 · 绝不入逻辑核'));
   assert.ok(radDomText.includes('[假借约定'));
 
-  console.log('PASS [4/6] 71-glyph Kangxi lens (14 conflation pre-gates, 運/有/理/非/凡/而/不) & §5.2 tamper-proof isolation');
+  console.log('PASS [4/6] 79-glyph Kangxi lens (14 conflation pre-gates, 運/有/理/非/凡/而/不) & §5.2 tamper-proof isolation');
 }
 
 async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
@@ -509,6 +537,27 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     liveDoc.collectText(liveDoc.getElementById('w4-zoom-subtape')).includes('[L0#1]'),
     'Live WASM ZoomSpan atomic drilldown must render L0 micro-frames',
   );
+  // Verify live WASM Op 16 (Wave 1 Causal Poset / Feedback) & Op 17 (Wave 2 Q(√2, i) F6)
+  const op16 = liveCallOp(16, {
+    mode: 'cyclic_feedback',
+    g12: '1/2',
+    g21: '1/3',
+    b1: '1',
+    b2: '1',
+  });
+  assert.equal(op16.ok, true, 'Live WASM Op 16 cyclic_feedback must succeed');
+  assert.equal(op16.stable, true);
+  assert.deepEqual(op16.fixed_point, ['9/5', '8/5']);
+
+  const op17 = liveCallOp(17, { mode: 'luders_measure', rho: 'plus' });
+  assert.equal(op17.ok, true, 'Live WASM Op 17 luders_measure must succeed');
+  assert.equal(op17.includes_measurement_backaction, true);
+  assert.equal(op17.disturbed, true);
+
+  const op17Bell = liveCallOp(17, { mode: 'bell_chsh' });
+  assert.equal(op17Bell.ok, true, 'Live WASM Op 17 bell_chsh must succeed');
+  assert.equal(op17Bell.exceeds_classical_bound, true);
+
   const kernelV2WasmPath = path.join(WEB_DIR, 'dist/daoli_kernel_v2_wasm.wasm');
   let kv2Note = '';
   if (existsSync(kernelV2WasmPath)) {
@@ -516,7 +565,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 8-preset E2E + ZoomSpan atomic drilldown verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 10-preset + Op16/17 E2E + ZoomSpan atomic drilldown verified`);
 }
 
 async function main() {
