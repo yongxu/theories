@@ -1,0 +1,319 @@
+//! `wen_core_dump --out-dir <DIR>`: Kernel 1 of the Wen-Core 3-kernel gate.
+//!
+//! Elaborates `00..03.wenc` from an empty `Env::new()`, runs the strict coalescence gate, encodes
+//! `"DCERT\x02"` / `"DGOAL\x02"` for three roots (the Tier-6 spine master and the `S2` / `S3`
+//! firewalls) and verifies each natively with `daoli_kernel_v2::verify_dcert_v2_against_goal`,
+//! exports every pure-`S1` declaration to one `import Init` Lean 4 file, and writes `meta.json`
+//! so that Kernel 2 (zero-import WASM) and Kernel 3 (real Lean 4) can re-check the same bytes.
+//!
+//! Files written into `<DIR>`: `master.{dcert,dgoal}`, `s2_firewall.{dcert,dgoal}`,
+//! `s3_firewall.{dcert,dgoal}`, `exported_pure_s1.lean`, `meta.json`.
+
+#![forbid(unsafe_code)]
+
+use std::fmt::Write as _;
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+use daoli_kernel_v2::{
+    encode_dcert_v2, encode_goal_v2, verify_dcert_v2_against_goal, DeclKindV2, KernelBudget,
+    WallTaint,
+};
+use daoli_wen_core::{
+    export_workspace_pure_s1_with_report, parse_module, verify_coalescence_strict,
+    ElaboratedWorkspace, Elaborator, Module, Skin, WEN_CORE_EXPORT_NAMESPACE,
+};
+
+const C0_SRC: &str = include_str!("../../../../wen-core/00_c0_bootstrap.wenc");
+const C1_SRC: &str = include_str!("../../../../wen-core/01_c1_four_laws.wenc");
+const C2_SRC: &str = include_str!("../../../../wen-core/02_c2_emergence_and_genesis.wenc");
+const C3_SRC: &str = include_str!("../../../../wen-core/03_c3_compression_and_iso.wenc");
+
+/// Key pure-`S1` theorems that Kernel 3 must see as `does not depend on any axioms`.
+const KEY_THEOREMS: [&str; 20] = [
+    "tier6_full_spine_master",
+    "tier5_emergence_master",
+    "nat_scale_satisfies_laws",
+    "zeno_dyadic_never_zero",
+    "int_add_neg_equiv_zero",
+    "rat_add_le_add",
+    "interval_add_sound",
+    "quot_universal_factor",
+    "cover_glued_global_section",
+    "cover_mobius_holonomy_refutes_global",
+    "dynamic_shield_absorbs_fast_oscillation",
+    "micro_zi_composes_to_macro_zi",
+    "lin_rollback_preserves_reserve_and_wall",
+    "retire_no_false_contradiction",
+    "open_locus_no_silent_upgrade",
+    "minimal_causal_quotient_universal",
+    "alpha_bijection_invariance",
+    "coalescence_leverage_gain_iff",
+    // Downstream of the `立封` (opaque) barrier `sealed_nat_scale`.
+    "sealed_scale_cancel",
+    "sealed_scale_unit",
+];
+
+/// Which wall a bundle's root must carry.
+#[derive(Clone, Copy)]
+enum Wall {
+    S1,
+    S2,
+    S3,
+}
+
+impl Wall {
+    fn taint(self) -> WallTaint {
+        match self {
+            Wall::S1 => WallTaint::pure_s1(),
+            Wall::S2 => WallTaint::s2(),
+            Wall::S3 => WallTaint::s3(),
+        }
+    }
+}
+
+/// `(bundle key, root theorem, expected wall)`.
+const BUNDLES: [(&str, &str, Wall); 3] = [
+    ("master", "tier6_full_spine_master", Wall::S1),
+    ("s2_firewall", "finite_prefix_not_entails", Wall::S2),
+    ("s3_firewall", "param_indep_not_entails", Wall::S3),
+];
+
+struct BundleMeta {
+    key: &'static str,
+    root_name: &'static str,
+    sha256_hex: String,
+    bytes: usize,
+    goal_bytes: usize,
+    taint: WallTaint,
+    decl_count: usize,
+}
+
+fn usage() -> String {
+    "usage: wen_core_dump --out-dir <DIR>".to_string()
+}
+
+fn parse_out_dir() -> Result<PathBuf, String> {
+    let mut args = std::env::args().skip(1);
+    let mut out_dir: Option<PathBuf> = None;
+    while let Some(a) = args.next() {
+        if a == "--out-dir" {
+            let v = args.next().ok_or_else(|| format!("--out-dir needs a value\n{}", usage()))?;
+            out_dir = Some(PathBuf::from(v));
+        } else if let Some(v) = a.strip_prefix("--out-dir=") {
+            out_dir = Some(PathBuf::from(v));
+        } else if a == "-h" || a == "--help" {
+            return Err(usage());
+        } else {
+            return Err(format!("unknown argument `{}`\n{}", a, usage()));
+        }
+    }
+    out_dir.ok_or_else(usage)
+}
+
+fn hex(bytes: &[u8]) -> String {
+    let mut s = String::with_capacity(bytes.len() * 2);
+    for b in bytes {
+        let _ = write!(s, "{:02x}", b);
+    }
+    s
+}
+
+fn json_str(out: &mut String, s: &str) {
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if (c as u32) < 0x20 => {
+                let _ = write!(out, "\\u{:04x}", c as u32);
+            }
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+}
+
+fn write_file(dir: &Path, name: &str, bytes: &[u8]) -> Result<(), String> {
+    let p = dir.join(name);
+    std::fs::write(&p, bytes).map_err(|e| format!("write {}: {}", p.display(), e))
+}
+
+fn elaborate() -> Result<ElaboratedWorkspace, String> {
+    let sources = [
+        ("00_c0_bootstrap.wenc", C0_SRC),
+        ("01_c1_four_laws.wenc", C1_SRC),
+        ("02_c2_emergence_and_genesis.wenc", C2_SRC),
+        ("03_c3_compression_and_iso.wenc", C3_SRC),
+    ];
+    let mut modules: Vec<Module> = Vec::with_capacity(sources.len());
+    for (file, src) in sources {
+        modules.push(parse_module(src, Skin::Zh).map_err(|e| format!("parse {}: {}", file, e))?);
+    }
+    let refs: Vec<&Module> = modules.iter().collect();
+    let mut budget = KernelBudget::default();
+    // `elaborate_modules` starts from `Elaborator::new()`, i.e. an empty `Env::new()`.
+    Elaborator::elaborate_modules(&refs, &mut budget)
+        .map_err(|e| format!("elaborate C0..C3 from empty Env::new(): {}", e))
+}
+
+fn dump_bundle(
+    ws: &ElaboratedWorkspace,
+    dir: &Path,
+    key: &'static str,
+    root_name: &'static str,
+    wall: Wall,
+) -> Result<BundleMeta, String> {
+    let mut budget = KernelBudget::default();
+    let id = ws
+        .resolve_id(root_name)
+        .ok_or_else(|| format!("{}: missing theorem `{}`", key, root_name))?;
+    let (bundle, goal) = ws
+        .bundle_and_goal_for(id)
+        .map_err(|e| format!("{}: bundle_and_goal_for `{}`: {}", key, root_name, e))?;
+    let cert = encode_dcert_v2(&bundle, &mut budget)
+        .map_err(|e| format!("{}: encode_dcert_v2: {}", key, e))?;
+    let goal_bytes = encode_goal_v2(&goal, &mut budget)
+        .map_err(|e| format!("{}: encode_goal_v2: {}", key, e))?;
+    if !cert.starts_with(b"DCERT\x02") || !goal_bytes.starts_with(b"DGOAL\x02") {
+        return Err(format!("{}: wrong wire magic", key));
+    }
+
+    // Kernel 1: native Rust `daoli-kernel-v2`, goal-bound.
+    let verified = verify_dcert_v2_against_goal(&cert, &goal, &mut budget)
+        .map_err(|e| format!("{}: Kernel 1 verify_dcert_v2_against_goal: {}", key, e))?;
+    if verified.root_id != id {
+        return Err(format!("{}: verified root {} != {}", key, verified.root_id, id));
+    }
+    if verified.root_taint != wall.taint() {
+        return Err(format!(
+            "{}: root taint {} != expected {}",
+            key,
+            verified.root_taint.wall_label(),
+            wall.taint().wall_label()
+        ));
+    }
+    if verified.sha256[..] != cert[cert.len() - 32..] {
+        return Err(format!("{}: SHA-256 trailer mismatch", key));
+    }
+
+    write_file(dir, &format!("{}.dcert", key), &cert)?;
+    write_file(dir, &format!("{}.dgoal", key), &goal_bytes)?;
+    Ok(BundleMeta {
+        key,
+        root_name,
+        sha256_hex: hex(&verified.sha256),
+        bytes: cert.len(),
+        goal_bytes: goal_bytes.len(),
+        taint: verified.root_taint,
+        decl_count: verified.env.len(),
+    })
+}
+
+fn run() -> Result<(), String> {
+    let dir = parse_out_dir()?;
+    std::fs::create_dir_all(&dir).map_err(|e| format!("create {}: {}", dir.display(), e))?;
+
+    let ws = elaborate()?;
+    let coalescence =
+        verify_coalescence_strict(&ws).map_err(|e| format!("strict coalescence C0..C3: {}", e))?;
+
+    let mut bundles = Vec::with_capacity(BUNDLES.len());
+    for (key, root, wall) in BUNDLES {
+        bundles.push(dump_bundle(&ws, &dir, key, root, wall)?);
+    }
+
+    let mut budget = KernelBudget::default();
+    let export = export_workspace_pure_s1_with_report(&ws, &mut budget)
+        .map_err(|e| format!("export_workspace_pure_s1_with_report: {}", e))?;
+    let theorem_lines: Vec<&str> = export
+        .source
+        .lines()
+        .filter_map(|line| {
+            line.strip_prefix("theorem ").and_then(|rest| {
+                rest.split(|c: char| c.is_whitespace() || c == '.' || c == ':').next()
+            })
+        })
+        .collect();
+    for name in KEY_THEOREMS {
+        let id = ws
+            .resolve_id(name)
+            .ok_or_else(|| format!("key theorem `{}` missing from workspace", name))?;
+        let decl = ws.env.get(id).ok_or_else(|| format!("key theorem `{}` has no decl", name))?;
+        if !matches!(decl.kind, DeclKindV2::Theorem { .. }) || !decl.taint.is_pure_s1() {
+            return Err(format!("key theorem `{}` is not a pure-S1 theorem", name));
+        }
+        if !theorem_lines.contains(&name) {
+            return Err(format!("key theorem `{}` missing from the Lean export", name));
+        }
+    }
+    write_file(&dir, "exported_pure_s1.lean", export.source.as_bytes())?;
+
+    let mut meta = String::new();
+    meta.push_str("{\n  \"lean_namespace\": ");
+    json_str(&mut meta, WEN_CORE_EXPORT_NAMESPACE);
+    let _ = write!(
+        meta,
+        ",\n  \"exported_theorem_count\": {},\n  \"exported_decl_count\": {},\n  \"excluded_count\": {},\n  \"coalescence_nodes\": {},\n  \"key_theorems\": [",
+        theorem_lines.len(),
+        export.exported.len(),
+        export.excluded.len(),
+        coalescence.nodes.len()
+    );
+    for (i, name) in KEY_THEOREMS.iter().enumerate() {
+        meta.push_str(if i == 0 { "\n    " } else { ",\n    " });
+        json_str(&mut meta, name);
+    }
+    meta.push_str("\n  ],\n  \"bundles\": {");
+    for (i, b) in bundles.iter().enumerate() {
+        meta.push_str(if i == 0 { "\n    " } else { ",\n    " });
+        json_str(&mut meta, b.key);
+        meta.push_str(": { \"sha256\": ");
+        json_str(&mut meta, &b.sha256_hex);
+        let _ = write!(meta, ", \"bytes\": {}, \"goal_bytes\": {}, \"root_name\": ", b.bytes, b.goal_bytes);
+        json_str(&mut meta, b.root_name);
+        let _ = write!(
+            meta,
+            ", \"pure_s1\": {}, \"has_s2\": {}, \"has_s3\": {}, \"decl_count\": {}, \"wall\": ",
+            b.taint.is_pure_s1(),
+            b.taint.has_s2,
+            b.taint.has_s3,
+            b.decl_count
+        );
+        json_str(&mut meta, b.taint.wall_label());
+        meta.push_str(" }");
+    }
+    meta.push_str("\n  }\n}\n");
+    write_file(&dir, "meta.json", meta.as_bytes())?;
+
+    for b in &bundles {
+        println!(
+            "KERNEL1_VERIFIED {} root={} wall={} bytes={} sha256={}",
+            b.key,
+            b.root_name,
+            b.taint.wall_label(),
+            b.bytes,
+            b.sha256_hex
+        );
+    }
+    println!(
+        "EXPORTED_THEOREMS={} EXPORTED_DECLS={} KEY_THEOREMS={}",
+        theorem_lines.len(),
+        export.exported.len(),
+        KEY_THEOREMS.len()
+    );
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    match run() {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("wen_core_dump: {}", e);
+            ExitCode::FAILURE
+        }
+    }
+}

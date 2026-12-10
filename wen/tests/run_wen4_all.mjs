@@ -22,12 +22,13 @@ const args = new Set(process.argv.slice(2));
 const skipStage23 = args.has("--skip-stage23");
 
 function buildEnv(extra = {}) {
-  const cargoBin = path.join(os.homedir(), ".cargo", "bin");
-  const curPath = process.env.PATH || "";
-  const fullPath = curPath.includes(cargoBin) ? curPath : `${cargoBin}:${curPath}`;
+  const parts = (process.env.PATH || "").split(path.delimiter).filter(Boolean);
+  for (const bin of [path.join(os.homedir(), ".elan", "bin"), path.join(os.homedir(), ".cargo", "bin")]) {
+    if (!parts.includes(bin)) parts.unshift(bin);
+  }
   return {
     ...process.env,
-    PATH: fullPath,
+    PATH: parts.join(path.delimiter),
     PYTHONDONTWRITEBYTECODE: "1",
     ...extra,
   };
@@ -51,11 +52,6 @@ const steps = [
     name: "wen4-spec-gate",
     cmd: py,
     args: ["-B", "-O", "wen/spec/verify_wen4_spec.py"],
-  },
-  {
-    name: "compression-tree-spec-gate",
-    cmd: py,
-    args: ["-B", "-O", "wen/spec/verify_compression_tree.py"],
   },
   {
     name: "wen4-corpus-gate",
@@ -101,10 +97,22 @@ const steps = [
     extraEnv: { RUSTFLAGS: "-D warnings" },
   },
   {
+    name: "compression-tree-spec-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/spec/verify_compression_tree.py", "--check-links"],
+  },
+  {
     name: "cargo-test-daoli-wen-core",
     cmd: "cargo",
     args: ["test", "--manifest-path", "wen/Cargo.toml", "-p", "daoli-wen-core"],
-    extraEnv: { RUSTFLAGS: "-D warnings" },
+    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+  },
+  {
+    // Kernel 1 (Rust) -> Kernel 2 (zero-import WASM, 1-bit tamper) -> Kernel 3 (Lean 4, after Cargo).
+    name: "wen-core-3kernel-gate",
+    cmd: nodeBin,
+    args: ["--no-maglev", "wen/tests/test_wen_core_3kernel.mjs"],
+    extraEnv: { CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
   },
   {
     name: "cargo-test-daoli-kernel-v2-wasm",
