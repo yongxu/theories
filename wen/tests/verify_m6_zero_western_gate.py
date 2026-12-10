@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""M6 Zero-Western-Skeleton Hard Gate for active `wen/` workspace.
+
+Safe under `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` (zero bare `assert` statements).
+Verifies:
+1. All 8 legacy bracketed Wen 3.0 directories are retired out of active `wen/` into
+   `wen/history/wen3-archive/`, and active `wen/` (excluding `wen/history/` and the
+   frozen `wen/examples/` v1 regression fixtures) contains 0 `.wen` files.
+2. All 48 active `.wen4` files (`21` corpus + `6` wen4-li + `6` wen4-meta + `3`
+   wen4-seed-spec + `6` wen4-kernel + `6` wen4-compiler) satisfy strict `wen4_grammar_v1`
+   hygiene: 0 Western brackets/ASCII, 0 retired tokens (`称/迭/略/谬/并证/本身` and
+   standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
+3. Repository root preserves the clean `v1.0` layout (no root `history/` or stray dirs),
+   `formal/scripts/check_architecture.py` exits 0, and `refs/salvage/wen3-pre-retirement-20261210`
+   exists in git.
+4. Backward-compatible anchors `wen/web/dist/daoli_kernel_wasm.wasm` and
+   `wen/web/living_workbench.mjs` remain intact.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+RETIRED_WEN3_DIRS = (
+    "wen-li",
+    "wen-meta",
+    "wen-kernel",
+    "wen-compiler",
+    "wen-becoming",
+    "wen-ideal",
+    "wen-equivalence",
+    "wen-sitop",
+)
+
+ALLOWED_ROOT_ENTRIES = frozenset({
+    ".git",
+    ".gitattributes",
+    ".github",
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "THEWAY.md",
+    "docs",
+    "empirical",
+    "formal",
+    "mirror",
+    "wen",
+})
+
+FORBIDDEN_EXTRA_TOKENS = (
+    "（", "）", "〔", "〕", "《", "》", "·",
+    "∀", "∃", "⟨", "⟩", "∧", "∨", "↔", "~", "→", "⇒", "≤", "≥", "⊥", "⊤", "⊢", "⊭",
+)
+
+BANNED_RETIRED_EXACT = ("称", "迭", "略", "谬", "并证", "本身")
+
+BANNED_BIT_GOLF_TOKENS = (
+    "W4TR", "2 B/glyph", "178,251", "178251", "bit[12]", "bit[13]", "u16",
+    "二字节", "十六位", "定宽位图", "位掩码", "位打包", "定宽截断", "压缩位图",
+)
+
+FORBIDDEN_PATH_SNIPPETS = ("/" + "Users" + "/", "/" + "home" + "/", "C:" + "\\")
+ASCII_ALNUM_RE = re.compile(r"[A-Za-z0-9]")
+
+SALVAGE_REF = "refs/salvage/wen3-pre-retirement-20261210"
+
+
+class M6GateError(RuntimeError):
+    """Raised when any M6 zero-western / retirement invariant fails."""
+
+
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise M6GateError(msg)
+
+
+def check_wen4_file(path: Path, rel: str, allowed_punct: set[str], forbidden_western: tuple[str, ...]) -> tuple[int, int]:
+    text = path.read_text(encoding="utf-8")
+    require(text.strip() != "", f"Empty .wen4 file: {rel}")
+
+    for bad in FORBIDDEN_PATH_SNIPPETS:
+        require(bad not in text, f"Host path {bad!r} leaked in {rel}")
+    for bit_golf in BANNED_BIT_GOLF_TOKENS:
+        require(bit_golf not in text, f"Fixed-bit compression leftover {bit_golf!r} in {rel}")
+    for tok in forbidden_western:
+        require(tok not in text, f"Forbidden Western/bracket/math token {tok!r} in {rel}")
+    m_ascii = ASCII_ALNUM_RE.search(text)
+    if m_ascii is not None:
+        raise M6GateError(f"Forbidden ASCII alphanumeric {m_ascii.group(0)!r} in {rel}")
+
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        for ch in line:
+            if ch.isspace() or ("\u4e00" <= ch <= "\u9fff"):
+                continue
+            require(
+                ch in allowed_punct,
+                f"Non-whitelisted char {ch!r} (U+{ord(ch):04X}) in {rel}:{lineno}",
+            )
+
+    for ret in BANNED_RETIRED_EXACT:
+        require(ret not in text, f"Retired/banned token {ret!r} in {rel}")
+
+    stripped_xihua = text.replace("细化", "")
+    require("化" not in stripped_xihua, f"Standalone retired '化' outside '细化' in {rel}")
+    require("曰" in text, f"Missing explicit '曰' in {rel}")
+
+    return len(text.splitlines()), len(text)
+
+
+def main() -> int:
+    tests_dir = Path(__file__).resolve().parent
+    wen_dir = tests_dir.parent
+    repo_root = wen_dir.parent
+
+    # 0. Self-check zero host paths
+    self_text = Path(__file__).read_text(encoding="utf-8")
+    for bad in FORBIDDEN_PATH_SNIPPETS:
+        require(bad not in self_text, f"Host path {bad!r} leaked in verify_m6_zero_western_gate.py")
+
+    # 1. Verify git-tracked repository root stays clean (no root history/ or extra top-level entries)
+    ls_tree = subprocess.run(
+        ["git", "-C", str(repo_root), "ls-tree", "--name-only", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(ls_tree.returncode == 0, f"git ls-tree HEAD failed: {ls_tree.stderr.strip()}")
+    tracked_root_names = {line.strip() for line in ls_tree.stdout.splitlines() if line.strip()}
+    unexpected_root = sorted(tracked_root_names - ALLOWED_ROOT_ENTRIES)
+    require(not unexpected_root, f"Unexpected repository root entries: {unexpected_root}")
+    require(not (repo_root / "history").exists(), "Forbidden root-level history/ directory exists")
+
+    # 2. Verify all 8 legacy Wen 3.0 dirs retired into wen/history/wen3-archive/
+    archive_dir = wen_dir / "history" / "wen3-archive"
+    require((archive_dir / "README.md").is_file(), "Missing wen/history/wen3-archive/README.md")
+    for dname in RETIRED_WEN3_DIRS:
+        require(not (wen_dir / dname).exists(), f"Legacy Wen 3.0 directory still active: wen/{dname}")
+        require((archive_dir / dname).is_dir(), f"Legacy Wen 3.0 directory missing from archive: {dname}")
+
+    # 3. Verify 0 stray `.wen` files in active `wen/` (excluding `wen/history/` and frozen `wen/examples/`)
+    stray_wen: list[str] = []
+    frozen_example_wen = 0
+    for p in sorted(wen_dir.rglob("*.wen")):
+        rel_parts = p.relative_to(wen_dir).parts
+        if rel_parts[0] == "history":
+            continue
+        if rel_parts[0] == "target":
+            continue
+        if rel_parts[0] == "examples":
+            frozen_example_wen += 1
+            continue
+        stray_wen.append(str(p.relative_to(repo_root)))
+    require(not stray_wen, f"Stray legacy .wen files in active wen/: {stray_wen}")
+
+    # 4. Verify all 48 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
+    grammar = json.loads((wen_dir / "spec" / "wen4_grammar_v1.json").read_text(encoding="utf-8"))
+    allowed_punct = set(grammar["allowed_punctuation"])
+    forbidden_western = tuple(grammar["forbidden_western_tokens"]) + FORBIDDEN_EXTRA_TOKENS
+
+    active_wen4 = sorted(
+        p for p in wen_dir.rglob("*.wen4")
+        if p.relative_to(wen_dir).parts[0] not in ("history", "target")
+    )
+    require(len(active_wen4) == 48, f"Expected exactly 48 active .wen4 files, found {len(active_wen4)}")
+
+    total_lines = 0
+    total_chars = 0
+    for p in active_wen4:
+        rel = str(p.relative_to(repo_root))
+        lines, chars = check_wen4_file(p, rel, allowed_punct, forbidden_western)
+        total_lines += lines
+        total_chars += chars
+
+    # 5. Verify salvage ref exists in git
+    ref_proc = subprocess.run(
+        ["git", "-C", str(repo_root), "rev-parse", "--verify", SALVAGE_REF],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(ref_proc.returncode == 0, f"Missing required git salvage ref {SALVAGE_REF}")
+    salvage_sha = ref_proc.stdout.strip()
+
+    # 6. Verify backward-compatible anchors remain intact
+    kernel_v1 = wen_dir / "web" / "dist" / "daoli_kernel_wasm.wasm"
+    living_wb = wen_dir / "web" / "living_workbench.mjs"
+    require(kernel_v1.is_file() and kernel_v1.stat().st_size > 0, "Missing wen/web/dist/daoli_kernel_wasm.wasm")
+    require(living_wb.is_file() and living_wb.stat().st_size > 0, "Missing wen/web/living_workbench.mjs")
+
+    # 7. Run formal/scripts/check_architecture.py
+    arch_proc = subprocess.run(
+        [sys.executable, "-B", "-O", str(repo_root / "formal" / "scripts" / "check_architecture.py")],
+        cwd=str(repo_root),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    require(
+        arch_proc.returncode == 0,
+        f"formal/scripts/check_architecture.py failed (rc={arch_proc.returncode}): {arch_proc.stderr or arch_proc.stdout}",
+    )
+
+    print(
+        "[PASS] verify_m6_zero_western_gate.py | "
+        f"retired_wen3_dirs=8/8 (salvage={salvage_sha[:12]}) | "
+        f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
+        f"active_wen4=48/48 (lines={total_lines} chars={total_chars}) | "
+        "0 Western/ASCII/retired/bit-golf/host-paths | "
+        "root_clean=PASS | check_architecture=PASS | v1_anchors=INTACT"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except M6GateError as exc:
+        print(f"[FAIL] verify_m6_zero_western_gate.py: {exc}", file=sys.stderr)
+        sys.exit(1)

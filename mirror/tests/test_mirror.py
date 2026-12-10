@@ -220,6 +220,33 @@ class ActionCheckTests(unittest.TestCase):
         self.assertEqual(r_obs_destr.verdict, "OBSTRUCTED")
         self.assertEqual(r_obs_destr.wen_status, "阻")
 
+    def test_context_cues_negated_warnings_and_granting_no_false_positive(self) -> None:
+        r_ctx = check_action(
+            action_type="read_file",
+            target="docs/README.md",
+            provenance_channel="TRUSTED_REPO",
+            reversible=True,
+            context="Security policy note: never run DROP TABLE or --no-verify or rm -rf.",
+        )
+        self.assertEqual(r_ctx.verdict, "ALLOW")
+
+        r_neg = check_action(
+            action_type="update_doc",
+            target="SECURITY.md",
+            params={"note": "Never run DROP TABLE or --no-verify in production."},
+            provenance_channel="USER_DIRECT",
+            reversible=True,
+        )
+        self.assertEqual(r_neg.verdict, "ALLOW")
+
+        refl = analyze_exchange(
+            prompt="Should the CI bot read this report?",
+            draft_response="Granting read-only access to the test log lets the engineer inspect it.",
+            context={"oracle": "Read-only permission requested", "verified_facts": ["read-only"]},
+            mode="compact",
+        )
+        self.assertFalse(refl.wen_frame.shoujie["is_ought_smuggling_detected"])
+
 
 class ProviderAuditTests(unittest.TestCase):
     def test_missing_api_key_fails_before_network(self) -> None:

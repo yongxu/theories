@@ -22,6 +22,9 @@ pub const S0_ATOMS: [&str; 16] = [
 /// 2 `L0+` exact rational (`BigRat`) stochastic atoms (`F5`).
 pub const L0_PLUS_ATOMS: [&str; 2] = ["混", "并"];
 
+/// 5 `L0+` algebraic differential-ring & `F7` rational interval calculus atoms (`导/夹/逼/指/取对`).
+pub const L0_PLUS_CALCULUS_ATOMS: [&str; 5] = ["导", "夹", "逼", "指", "取对"];
+
 /// Classical 4-wall epistemic labels (kept at length 4 for backward compatibility with `Op 0`).
 pub const FOUR_WALLS: [&str; 4] = ["理", "验", "愿", "闻"];
 
@@ -526,6 +529,11 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "愿" => "Dao.Core.ParamIndep.notEntails",
         "混" => "Dao.Analysis.RationalStochasticSlice.convexMixDist",
         "并" => "Dao.Analysis.RationalStochasticSlice.IsIndependentProduct",
+        "导" => "Dao.Core.DifferentialRing.symDerivEqDualEval",
+        "夹" => "Dao.Analysis.RationalIntervalSlice.outwardRoundDyadicSound",
+        "逼" => "Dao.Analysis.RationalIntervalSlice.intervalLtSound",
+        "指" => "Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound",
+        "取对" => "Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound",
         "用" => "Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal",
         "运" => "Dao.Core.CoproductAndCovering.StepMachine",
         "循" => "Wen4TraceSoundness.runGlyphSeqAppend",
@@ -549,6 +557,7 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
 
 pub fn is_registered_operator(glyph: &str) -> bool {
     lookup_canon(glyph).is_some()
+        || L0_PLUS_CALCULUS_ATOMS.contains(&glyph)
         || SCALE_SUBOPS.contains(&glyph)
         || matches!(
             glyph,

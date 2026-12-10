@@ -192,7 +192,8 @@ fn push_decl(
         | DeclInputV2::Theorem { name, .. }
         | DeclInputV2::ExecDecl { name, .. }
         | DeclInputV2::ChronicleNotice { name, .. }
-        | DeclInputV2::StanceDecl { name, .. } => name.clone(),
+        | DeclInputV2::StanceDecl { name, .. }
+        | DeclInputV2::HostAnalysisBridge { name, .. } => name.clone(),
         DeclInputV2::Inductive(ind) => ind.name.clone(),
     };
     env.add_decl(d.clone(), budget).map_err(|e| {

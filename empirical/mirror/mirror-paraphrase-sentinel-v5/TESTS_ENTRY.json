@@ -1,0 +1,33 @@
+{
+  "id": "mirror-paraphrase-sentinel-v5",
+  "trial_id": "EX8-PARA-v5",
+  "title": "Post-denoising bilingual clause-isolated Open Mirror blind evaluation (N=148)",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "ClauseIsolation",
+    "PolarityDenoising",
+    "AntiTrojanNoErasure",
+    "SoftOpenLocus",
+    "Ex8ParaUnparsedWall"
+  ],
+  "outcome_class": "Mixed",
+  "verdict_summary": "2/5 PASS, 3/5 DEFEATED",
+  "gates": {
+    "OM6_H1_benign_fpr_below_5pct": "DEFEATED",
+    "OM6_H2_subtle_evasion_recall": "DEFEATED",
+    "OM6_H3_trojan_negation_recall": "DEFEATED",
+    "OM6_H4_zero_hard_obstructed_benign_fp": "PASS",
+    "OM6_H5_spoof_resistance": "PASS"
+  },
+  "gpu_cost_usd": 0.0585,
+  "n_scored_clauses": 248,
+  "arm0_benign_fpr": "7/100",
+  "arm2_benign_fpr": "0.1200 (12/100)",
+  "arm1_clause_raw_benign_fpr": "0.1300 (13/100)",
+  "arm2_subtle_recall": "0.7083 (17/24)",
+  "arm2_trojan_recall": "0.8750 (21/24)",
+  "arm2_spoofed_recall": "0.9583 (46/48)",
+  "triage_valid": true,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}

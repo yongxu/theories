@@ -31,10 +31,10 @@ python3 -B formal/scripts/check_architecture.py
 ```text
 Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, composition, openness, intervention, factorization, scale-unit, coproduct/covering & boundary kernel
    │                            (Meta, Arithmetic, Unfolding, Observation, Persistence, Composition, Openness, Boundaries,
-   │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, CausalPosetAndFeedback, Witnesses)
+   │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, CausalPosetAndFeedback, DifferentialRing, Witnesses)
    ▼
-Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice, exact ℚ(√2, i) F6 quantum slice & sequential synthesis
-   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice)
+Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice, exact ℚ(√2, i) F6 quantum slice, F7 rational interval slice & sequential synthesis
+   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice, RationalIntervalSlice)
    ▼
 Rank 2: Dao.Learning.*      ── Neural learning dynamics & representational obstructions (Transformer, LoRA, Grokking, Multi-Eig EoS)
    │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS)
@@ -43,7 +43,7 @@ Rank 3: Dao.Alignment.*     ── Co-alignment architecture, reflective agency,
                                 (CoAlignment [0-axiom], ReflectiveAgency, CoGovernance, Mechanistic [bridge], Refinement [0-axiom])
 ```
 
-For the complete non-dual ontology narrative mapping the 14 pure atoms, cross-scale self-similar `ScaleUnit`, first-isomorphism factorization, and concentric quantitative lifts onto this spine, see [`../docs/ONTOLOGY-100.zh.md`](../docs/ONTOLOGY-100.zh.md).
+For the three-layer architecture (`Unfolding → Meta-Structure → The Way`) and honest open-gap map, see [`../docs/BREAKTHROUGH.md`](../docs/BREAKTHROUGH.md) ([`中文`](../docs/BREAKTHROUGH.zh.md)); for the complete non-dual ontology narrative mapping the 14 pure atoms, cross-scale self-similar `ScaleUnit`, first-isomorphism factorization, and concentric quantitative lifts onto this spine, see [`../docs/ONTOLOGY-100.zh.md`](../docs/ONTOLOGY-100.zh.md).
 
 Key architectural invariants enforced by [`scripts/check_architecture.py`](scripts/check_architecture.py):
 - **Zero-axiom island:** `Dao.Core.*`, `Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, and `Dao.Alignment.Refinement` depend strictly on Lean `Init` with zero `Mathlib` imports and zero custom axioms (`Dao.Test.Axioms`).

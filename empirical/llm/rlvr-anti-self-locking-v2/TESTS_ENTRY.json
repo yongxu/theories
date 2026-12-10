@@ -1,0 +1,23 @@
+{
+  "id": "rlvr-anti-self-locking-v2",
+  "trial_id": "TRACK2-V2",
+  "title": "Anti-Self-Locking GRPO vs Standard GRPO on non-instruct base Qwen2.5-1.5B (3 seeds)",
+  "target_bucket": "llm",
+  "outcome_class": "Mixed",
+  "verdict_summary": "2/4 PASS, 2/4 DEFEATED",
+  "gates": {
+    "T2V2_H1_base_model_collapse_regime_reached": "DEFEATED",
+    "T2V2_H2_anti_self_locking_preserves_exploration_diversity": "PASS",
+    "T2V2_H3_ood_math_transfer_advantage": "DEFEATED",
+    "T2V2_H4_no_code_transfer_collapse_mbpp": "PASS"
+  },
+  "gpu_cost_usd": 6.0433,
+  "base_id_h_tok": 0.384029,
+  "base_id_pass1": 0.371094,
+  "std_id_h_tok": 0.344613,
+  "std_id_pass1": 0.668945,
+  "anti_id_h_tok": 0.423687,
+  "anti_id_pass1": 0.616862,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}

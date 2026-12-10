@@ -177,7 +177,7 @@ theorem reboundRaises : Raises Nat.le (fun g : Bool => g = true) reboundF := by
   exact Nat.le_succ x
 
 theorem reboundReadsShare : ReadsShare Nat.le reboundM reboundH := by
-  intro x y _ _ hxy hx
+  intro x y _ _ hxy _ hx
   unfold reboundH at hx ⊢
   exact (natBleTrueIff 3 y).mpr (Nat.le_trans ((natBleTrueIff 3 x).mp hx) hxy)
 

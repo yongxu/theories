@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HVW1 Human Validation Session Record",
+  "description": "Schema for external human-validation session records enforcing actor_type=='human', lean_anchors==[], NEVER_CERTIFIED_BY_FINITE_LOGS, and unmapped_edge capture.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "actor_type",
+    "participant_id",
+    "session_id",
+    "timestamp_utc",
+    "day_index",
+    "mode",
+    "user_kept_on",
+    "flag_count",
+    "open_locus_count",
+    "helped_spot_blindspot",
+    "too_verbose",
+    "unmapped_edge",
+    "verbatim_notes",
+    "lean_anchors",
+    "epistemic_firewalls",
+    "protocol_sha256",
+    "schema_sha256",
+    "payload_sha256"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "protocol_id": {
+      "type": "string",
+      "const": "HVW1-v1.0"
+    },
+    "actor_type": {
+      "type": "string",
+      "const": "human"
+    },
+    "participant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "day_index": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["compact", "deep"]
+    },
+    "user_kept_on": {
+      "type": "boolean"
+    },
+    "flag_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "open_locus_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "helped_spot_blindspot": {
+      "type": "boolean"
+    },
+    "too_verbose": {
+      "type": "boolean"
+    },
+    "unmapped_edge": {
+      "type": "string"
+    },
+    "verbatim_notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lean_anchors": {
+      "type": "array",
+      "maxItems": 0,
+      "items": {
+        "type": "string"
+      }
+    },
+    "epistemic_firewalls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_world", "is_ought"],
+      "properties": {
+        "model_world": {
+          "type": "string",
+          "const": "NEVER_CERTIFIED_BY_FINITE_LOGS"
+        },
+        "is_ought": {
+          "type": "string",
+          "const": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+        }
+      }
+    },
+    "protocol_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

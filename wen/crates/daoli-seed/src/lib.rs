@@ -12,6 +12,8 @@ pub mod canon;
 pub mod causal_poset;
 pub mod coprod_cover;
 pub mod dag;
+pub mod diff_ring;
+pub mod interval_f7;
 pub mod lex;
 pub mod live_engine;
 pub mod ops;
@@ -34,7 +36,7 @@ use crate::analogy::{parse_analogy_from_wen, parse_single_group_wen, run_analogy
 use crate::canon::{
     unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, CAUSAL_POSET_FEEDBACK_OPS,
     EXEC_SANDBOX_CHRONICLE_OPS, FOUR_WALLS, FOUR_WALL_GUARDRAIL, L0_PLUS_ATOMS,
-    L0_PLUS_PLUS_QUANTUM_OPS, S0_ATOMS, SCALE_SUBOPS, VERDICTS_05,
+    L0_PLUS_CALCULUS_ATOMS, L0_PLUS_PLUS_QUANTUM_OPS, S0_ATOMS, SCALE_SUBOPS, VERDICTS_05,
 };
 use crate::live_engine::SeedEngine;
 use crate::parser::{parse_classical_wen, parse_track_b_prose};
@@ -94,6 +96,7 @@ pub(crate) fn invoke_legacy_op(op: u32, input: &[u8]) -> Vec<u8> {
     if op == 0 {
         let s0_arr: Vec<V> = S0_ATOMS.iter().map(|&s| V::from(s)).collect();
         let l0p_arr: Vec<V> = L0_PLUS_ATOMS.iter().map(|&s| V::from(s)).collect();
+        let l0c_arr: Vec<V> = L0_PLUS_CALCULUS_ATOMS.iter().map(|&s| V::from(s)).collect();
         let walls_arr: Vec<V> = FOUR_WALLS.iter().map(|&s| V::from(s)).collect();
         let guard_arr: Vec<V> = FOUR_WALL_GUARDRAIL.iter().map(|&s| V::from(s)).collect();
         let exec_arr: Vec<V> = EXEC_SANDBOX_CHRONICLE_OPS
@@ -110,7 +113,7 @@ pub(crate) fn invoke_legacy_op(op: u32, input: &[u8]) -> Vec<u8> {
             .iter()
             .map(|&s| V::from(s))
             .collect();
-        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
             .iter()
             .map(|&n| V::number(n))
             .collect();
@@ -123,6 +126,7 @@ pub(crate) fn invoke_legacy_op(op: u32, input: &[u8]) -> Vec<u8> {
             ("axioms", V::number(0)),
             ("s0_atoms", V::Array(s0_arr)),
             ("l0_plus_atoms", V::Array(l0p_arr)),
+            ("l0_plus_calculus_atoms", V::Array(l0c_arr)),
             ("causal_poset_feedback_ops", V::Array(wave1_arr)),
             ("l0_plus_plus_quantum_ops", V::Array(wave2_arr)),
             ("four_walls", V::Array(walls_arr)),

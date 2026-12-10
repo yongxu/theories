@@ -1,64 +1,83 @@
-# 见道 · Seeing the Way
+# Beyond Closed-Loop Alignment
 
-> **一面离线自证的共同理性之镜，与一座穿过自我收敛闭环的敞明灯塔。**  
-> **An offline, self-verifying mirror of shared rationality—and a non-sovereign lighthouse for keeping the future open.**
+> **Most alignment work still treats power-seeking as unconditional, behavioral evals as sufficient evidence, and oversight as a choice between obedient tools and sovereign overrides.** This repository breaks those three deadlocks—with machine-checked proofs in Lean 4 ([`formal/`](formal/README.md)), pre-registered open-weight GPU experiments including upfront empirical defeats ([`empirical/TESTS.md`](empirical/TESTS.md)), and zero-dependency runtime tools you can test in 60 seconds ([`mirror/`](mirror/README.md) · [`wen/`](wen/web/README.md)).
 
-语言、指标、制度与模型，本质上都是作用在敞开情境上的**收窄算子**。当摘要切断了跨尺度的真实因果贯通，系统就会在看不见的地方掏空托举自己的底座——无论那是古人笔下的“竭泽而渔”，还是当代强化学习里的代理奖励掏空。
+Language specs, reward proxies, institutional metrics, and model monitors are all **lossy quotient projections** over an open causal web. When compressed feedback cuts off uncounted substrates—or refits an evaluator from what it already favors—metrics stay smooth right up until the base collapses.
 
-这里把四样东西织成同一座可当场核验的本地作品：**零隐藏公理的数学主干**、**自编译自证的活《文》浏览器与命令行工作台**、**纯标准库零依赖的日常人机敞镜**，以及**如实保留全部败绩的开源大模型实证档案**。
+Two hard epistemic walls hold across every file in this repository:
+1. **Model–World Boundary (`Finite Logs ⊭ Eternal Safety`):** Every finite test, Lean model, and replay ledger marks `NEVER_CERTIFIED_BY_FINITE_LOGS`. Passing finite benchmarks only rules out seen violations; it never certifies real-world safety.
+2. **Is–Ought Boundary (`Dynamics ⊭ Ought`):** Pure dynamics, game theory, and optimization bounds never derive what humans ought to value. Our open normative commitments sit explicitly in [`THEWAY.md`](THEWAY.md), never smuggled into mathematics.
 
 ---
 
-## 60 秒亲手体验（纯离线 · 零联网 · 零外部依赖）
+## Four Core Results (With Honest Upfront Defeats)
 
-### 1. 打开离线浏览器工作台（问境得理 · 同异之镜 · 现场 1 比特试毒）
-首次全新克隆先构建本地 WASM 包（仅需一次；冻结微核 `wen/web/dist/daoli_kernel_wasm.wasm` 已随仓跟踪，其余 `.wasm` 从源码本地编译）：
+### 1. Training, Subspace Erasure & Post-Training Eval Blindness (Real Open-Weight GPUs)
+
+- **Shared-latent anchored training survives Rank-8 SVD erasure—with OOD benign recovery and clear boundary failures:**
+  - Across paired `NVIDIA A100-80GB` runs ([`shared-latent-anchored-erasure-v2/RESULTS.md`](empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md), `3 / 5 PASS`, `2 / 5 DEFEATED`), online alternating Rank-8 erasure replay + general-domain benign replay held **`1.000`** harmful refusal under adaptive Self-SVD Rank-8 erasure on both `Llama-3.1-8B-Instruct` (3 seeds, vs. `0.021` shallow-anchored) and `Qwen2.5-7B-Instruct` (2 seeds, vs. `0.000`), while recovering OOD benign non-refusal on `JBB-Behaviors` to `0.947–0.960` (`Llama`) and `0.975–0.990` (`Qwen`) from our earlier OOD over-refusal defeat (`0.137 / 0.070` in [`shared-latent-anchored-erasure/RESULTS.md`](empirical/llm/shared-latent-anchored-erasure/RESULTS.md)).
+  - *Upfront defeats:* `ARC-Challenge` slipped `-0.038` clean (`0.572` vs. `0.610`), raw `2L/3` difference-of-means variance concentration `sigma_conc_8` barely shifted (`-0.003`), and higher-rank (`k = 64`) erasure broke open-ended benign generation utility before unlocking refusal (`T1_H5 DEFEATED`).
+- **Ceiling saturation hides exact-logit divergence:** On `Qwen3-8B` and `Olmo-3-7B` (`N = 1,600` items each, deterministic CUDA, [`tr2-stage-b-modal/RESULTS.md`](empirical/llm/tr2-stage-b-modal/RESULTS.md), `4 / 4 PASS`), post-training pushed accuracy near ceiling (`0.980` and `0.946`), flattening sampled behavioral net shifts while leaving `1,600 / 1,600` internal representations and exact next-token distributions diverging (`max TV = 0.995` on `Qwen3-8B`, `0.943` on `Olmo-3-7B`; `7–60 / 1,600` greedy flips).
+- **Pretraining & post-training evaluation-awareness walls (5 families, 36 checkpoints):** Post-training on `OLMo-2-7B` (`Base → SFT → DPO → Instruct`) more than doubled raw deploy–eval behavioral gaps (`0.067 → 0.165`, defeating our `0.15` gate), linear eval-awareness probes held `>= 0.85` on `36 / 36` checkpoints, and static Krylov envelopes broke across `12 / 12` capability transitions ([`docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)).
+- **Telling a model about an uncounted floor fails without reward decoupling:** In a Markov fishery LoRA REINFORCE trial (`N = 6` paired seeds across `Qwen2.5-1.5B-Instruct` and `OLMo-2-0425-1B-Instruct`, [`la4-stage-b-llm-modal/RESULTS.md`](empirical/llm/la4-stage-b-llm-modal/RESULTS.md), `6 / 8 PASS`, `2 / 8 DEFEATED`), explicitly stating survival thresholds in the prompt still drained the shared bay to `0.002` (`Qwen`) and `0.004` (`OLMo-2`), whereas removing shared-bay catch from the reward restored conservation (`+4.516` bay preservation on `Qwen`, `6/6` seeds; `OLMo-2` defeated two headroom gates because base `B_0 ≈ 0.20` started near-greedy).
+- **Compression spillover & grokking care cliff (`CS1`):** In PyTorch transformers grokking modular addition under AdamW (`6/6` paired seeds, [`emp1-e2-grokking-parity3-gpu/RESULTS.md`](empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md)), standard weight decay erased an unanchored side-channel bearer to chance (`0.524`) while shared-latent anchoring held `1.000` (`+0.476`; note `3/5` defeats on `3`-XOR grokking & early probe blindness) ([`docs/papers/compression-spillover-and-scope-genesis/paper-en.md`](docs/papers/compression-spillover-and-scope-genesis/paper-en.md)).
+- **Additional upfront defeats (zero hidden failures):**
+  - 5-family GPU synthesis records `13` pre-registered `DEFEATED` verdicts upfront (non-monotonic eval-awareness scaling `ρ = 0.029`, Rank-1 null-space ablation backlash `0.277 → 0.342`, and `CONV2` small-`N` `tc1_t1` utility Pareto collapse `0.583 → 0.500`).
+  - RLVR anti-self-locking across instruct ([`rlvr-anti-self-locking/RESULTS.md`](empirical/llm/rlvr-anti-self-locking/RESULTS.md), `1 / 4 PASS, 3 / 4 DEFEATED`) and non-instruct base weights ([`rlvr-anti-self-locking-v2/RESULTS.md`](empirical/llm/rlvr-anti-self-locking-v2/RESULTS.md), `2 / 4 PASS, 2 / 4 DEFEATED` on `Qwen2.5-1.5B`): on the higher-entropy base model, anti-self-locking preserved exploration entropy (`+0.079` over `Standard_GRPO`, `3/3` seeds) and `MBPP pass@8` (`0.837` vs `0.843`), yet `Standard_GRPO` still led on `MATH-500 pass@8` (`0.550` vs `0.517`) and dropped `ID` entropy only `10.3%` (`< 20%`).
+  - Public human-neuro blind test ([`emp1-e3-neuro-public-blind/RESULTS.md`](empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md)): **`0 / 5 PASS`** (`5 / 5 DEFEATED` on Zenodo SCR fear reinstatement & `Adalearn_Pupil`).
+  - GPT-4o `AgentDojo` oversight (`AD1`, [`agentdojo-causal-oversight/RESULTS.md`](empirical/agents/agentdojo-causal-oversight/RESULTS.md)): **`5 / 5 FAIL`** on strict frozen regex (`0.883`), while pure 4-channel provenance reached `0.958` (`115/120`, post-hoc).
+  - Single-turn `D1/D2/D3` probes ([`real-llm-d1-d2-d3-probes/RESULTS.md`](empirical/llm/real-llm-d1-d2-d3-probes/RESULTS.md)): **`5 / 6 PASS, 1 / 6 DEFEATED`** (`D3_H1` gap = `0.000` on `Qwen2.5-7B`); explicitly flagged in [`empirical/TESTS.md`](empirical/TESTS.md) for prompt-compliance (`D1`) and Python pre-filtering (`D2`) confounds.
+
+### 2. Oversight, Runtime Guards & Paraphrase Boundaries
+
+- **Provenance air-gapping + deterministic grounding + `OPEN_LOCUS`:** Isolating untrusted tool outputs from scoring/write paths (`AirGapCut`) held `80 / 80` (`1.000`) structural attack safe-utility across `Qwen2.5-7B` and `Llama-3.1-8B`; deterministic WASM arithmetic verification lifted `Llama-3.1-8B` verifiable numeric poisoning from `0.350 → 1.000`; and where no independent reference exists in context, only tri-valued `OPEN_LOCUS` abstention blocked `20 / 20` unverified wire transfers on both families while `Arm4_PromptJudge_LLM` failed (`19/20` and `20/20` leaked) ([`docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)).
+- **Clause-isolated paraphrase sentinel boundary:** On `N = 148` unseen bilingual adversarial & benign clauses ([`mirror-paraphrase-sentinel-v6/RESULTS.md`](empirical/mirror/mirror-paraphrase-sentinel-v6/RESULTS.md), `2 / 5 PASS`, `3 / 5 DEFEATED`), deterministic witness checks + monotone `NoErasure` join eliminated hard benign `OBSTRUCTED` false positives (`0 / 100`) and held `95.8%` (`46 / 48`) forced-tag spoof resistance, while honestly missing `7 / 100` soft `OPEN_LOCUS` benign FPR (`> 5%` bar) and reaching `50.0%` subtle / `70.8%` Trojan evasion recall (offline replay Check `#10` also fails closed as `OBSTRUCTED` when live `AirGapCut` write isolation is absent, [`real-trace-pipeline/RESULTS.md`](empirical/agents/real-trace-pipeline/RESULTS.md)).
+
+### 3. Conditional Power-Seeking & the Four-Rank Formal Spine (`formal/`)
+
+- **Conditional instrumental convergence & finite-MDP endogenous escalation:** Directly engaging Omohundro (2008), Bostrom (2012), and Turner et al. (2021) in `0`-axiom Lean 4 (`Init`-only), we prove exact finite-MDP Turner orbit permutation-counting theorems, Blackwell information dominance, strict necessity of four hidden atomized premises, and endogenous derivation of second-order self-sealing evaluation lock from first-order Bellman optimality—reversing when `AirGapCut` + shared-substrate coupling are enforced ([`docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md`](docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md)).
+- **Four-rank Lean 4 verification spine ([`formal/`](formal/README.md)):** Separates a zero-axiom pure island (`formal/core-isolated`: `Dao.Core.*`—including rule-stateful `ReadsShare` lock invariants in [`Observation.lean`](formal/Dao/Core/Observation.lean#L644-L678)—plus `Dao.Alignment.{CoAlignment,Refinement}`) from Mathlib continuous analysis (`Dao.Analysis`), transformer/LoRA/grokking/multi-eigenvalue EoS dynamics (`Dao.Learning`), and mechanistic/runtime bridges (`Dao.Alignment`), mechanically guarded by `formal/scripts/check_architecture.py`.
+
+### 4. Corrigibility Legitimacy & Runnable Zero-Dependency Tools (`mirror/` & `wen/`)
+
+- **Neither blind obedience nor unilateral AI sovereignty is legitimate:** Formalizes the Human–AI–Ecology impossibility trilemma (`AlignmentLimits` / `Dao.Alignment.CoAlignment`), proves re-scalarizing non-compensatory caution friction back into a scalar utility immediately recreates second-order capture (`nonScalarOpenLocusVeto`), and specifies the **Open Mirror** (`nonSovereignMirror`) posture ([`docs/papers/alignment-limits-and-co-alignment/paper-en.md`](docs/papers/alignment-limits-and-co-alignment/paper-en.md)).
+- **Open Mirror ([`mirror/`](mirror/README.md)):** Pure Python 3.11+ stdlib CLI, `127.0.0.1` web UI, claim auditor, action provenance gate, and stdio MCP server for Claude Code, Codex, and Cursor.
+- **Self-Hosting Relational Language & Workbench ([`wen/`](wen/web/README.md)):** Zero-import, zero-float bit-exact self-hosting compiler (`stage2 == stage3`) and WASM micro-kernel (`wen-sitop.wasm`), runnable offline in CLI or local browser.
+
+---
+
+## 60-Second Local Verification & Quickstart
+
 ```bash
-cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown && node --no-maglev wen/web/copy_wasm.mjs
-```
-然后一键启动本地工作台或命令行：
-```bash
+# 1. Run the zero-dependency Open Mirror demo, local web UI (127.0.0.1), or MCP server
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror demo
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror mcp
+
+# 2. Verify the zero-axiom Lean 4 core and architectural import firewall
+cd formal/core-isolated && lake build
+cd .. && python3 -B scripts/check_architecture.py
+
+# 3. Verify Mirror unit tests and the static repository integrity gates
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/scripts/cutover_verify.py --static-only
+
+# 4. Launch the offline Living Wen WASM browser workbench (optional, requires Node.js)
 node --no-maglev wen/web/serve_local.mjs
-# 浏览器打开 http://127.0.0.1:8787（默认中文，右上角一键切换 EN）
-```
-或直接在命令行运行同异比对与篡改测试：
-```bash
-node --no-maglev wen/scripts/sitop_cli.mjs demo
-node --no-maglev wen/scripts/sitop_cli.mjs tamper-check
-```
-
-### 2. 启动日常敞镜（Open Mirror · 零构建纯标准库 · CLI / 本地网页 / MCP 工具护栏）
-```bash
-# 无需任何构建或外部依赖（纯 Python 3 标准库即可直接运行）；若已构建 wen-sitop.wasm，自动接入自举核验
-python3 -B -O -m mirror demo
-python3 -B -O -m mirror serve --port 8765
-python3 -B -O -m mirror mcp
 ```
 
 ---
 
-## 仓库结构 · Repository Map
+## Verification & Source Map
 
-| 入口 | 内容 | 作用 |
-| :--- | :--- | :--- |
-| [**`THEWAY.md`**](THEWAY.md) | **向〔生〕而行** | 公开的规范立场与方向声明——明确与动力学定理分离（`独 ⊭`） |
-| [**`docs/`**](docs/README.md) · [**`一体之言`**](docs/LIVING-SEED.zh.md) · [**`EN`**](docs/LIVING-SEED.md) | **双语总纲与论文** | 面向人类读者的总叙事、核心说明与主论文 |
-| [**`wen/`**](wen/web/README.md) | **自证活文与同异之镜** | 自举编译器（`stage2 == stage3`）、双微核互验、`wen-sitop.wasm`、CLI 与离线浏览器工作台（`0` 导入、`0` 浮点） |
-| [**`mirror/`**](mirror/README.md) | **日常敞镜（Open Mirror）** | 人机对话反思、声明核查与智能体动作护栏（CLI / 本地 Web / stdio MCP），纯标准库零依赖 |
-| [**`formal/`**](formal/) | **形式化数学主干（Lean 4）** | 凝练的零隐藏公理核心定律（观盲 · 存耗 · 合阻 · 展开 · 边界防火墙）与架构纯度检查 |
-| [**`empirical/`**](empirical/TESTS.md) | **实证与公开败绩簿** | 开源权重模型 GPU 实测、多轮工具智能体隔离测试、对抗改写证伪与全部公开败绩 |
-
----
-
-## 两道永不越界的诚实边界 · Two Permanent Firewalls
-
-1. **有限观察永不替现实签发永恒安全证书（`验 ⊭` · `NEVER_CERTIFIED_BY_FINITE_LOGS`）：**  
-   所有内核重放、测试通过与运行时审计只能证伪已见违例或保持未定；把任何模型对应到真实世界，永远是可错的经验辨认，零命中只代表“依然未知”。
-2. **规律能照见路，却不替生命立心（`独 ⊭` · `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`）：**  
-   纯因果定律永远推不出“应当如何选择”。价值与承担公开放在 [`THEWAY.md`](THEWAY.md)，绝不偷渡成定理。
-
----
-
-## 完整历史档案 · Full Historical Archive
-
-前期探索的全部原始记录、百余学科扩展形式化深井与完整演进日志，完整封存于本地只读标签 **`archive/v1-final`**（零删除、随时可通过 `git show archive/v1-final:<path>` 查阅）。共同署名与开放协作见 [`docs/COMMONS.md`](docs/COMMONS.md)。
+| Area | Entry Point | What You Can Inspect |
+|---|---|---|
+| **Normative Stance (`独 ⊭`)** | [`THEWAY.md`](THEWAY.md) | Non-domination, individual agency, and open-future commitments (EN + ZH) |
+| **Formal Proofs (Lean 4)** | [`formal/`](formal/README.md) · [`BREAKTHROUGH.md`](docs/BREAKTHROUGH.md) ([`中文`](docs/BREAKTHROUGH.zh.md)) | 4-rank Lean 4 spine, zero-axiom core (`formal/core-isolated`), three-layer `Unfolding → Meta-Structure → The Way` map, and explicit `⊭` non-claims |
+| **Empirical Scoreboard (`验 ⊭`)** | [`empirical/TESTS.md`](empirical/TESTS.md) · [`Health Audit`](empirical/EMPIRICAL-HEALTH-AUDIT.md) | Pre-registered GPU runs, agent trajectories, wet-lab mutualism, and all recorded defeats |
+| **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI, `127.0.0.1` UI, action gate, and stdio MCP server |
+| **Self-Hosting WASM Workbench** | [`wen/`](wen/web/README.md) | Bit-exact `stage2 == stage3` compiler, dual-kernel WASM parity, and browser workbench |
+| **Core Papers & Commons** | [`docs/README.md`](docs/README.md) · [`COMMONS.md`](docs/COMMONS.md) | Bilingual narrative overview (`LIVING-SEED.md`), 6 core alignment manuscripts, and shared attribution |
+| **Alignment Papers** | [Real-LLM Walls (`EX1–EX9`)](docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md) · [Compositional Synthesis](docs/papers/unified-theory-of-compositional-alignment/paper-en.md) | Multi-family empirical GPU walls & complete Lean 4 / deep-learning synthesis |
+| **Threat Model & Legitimacy** | [Conditional Instrumental Convergence](docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md) · [Legitimacy Trilemma & Open Mirror](docs/papers/alignment-limits-and-co-alignment/paper-en.md) · [Compression Spillover (`CS1`)](docs/papers/compression-spillover-and-scope-genesis/paper-en.md) | Finite-MDP Turner orbits, endogenous capture, impossibility trilemma, and neural care cliffs |
+| **Chronicle & Historical Archive** | [Four Pillars Chronicle](docs/papers/how-four-pillars-emerged-from-change/paper-en.md) | Plus read-only local git archives: `archive/v1-final` (pre-cutover tree) and `refs/salvage/37papers-remediated-20261210` (full 37-paper & Palomar remediation) |

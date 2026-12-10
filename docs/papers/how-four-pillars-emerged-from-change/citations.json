@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "row": "FP1",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "receipts": {
+    "R_BECOMING": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
+      "package": "Becoming",
+      "axiom_tier": "0-axiom Init-only pure core (generated injEq lemmas unused by source declarations)"
+    },
+    "R_OP": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
+      "sha256": "6ac4be9ae4feffebedcb1284007013c9974dba9217d4abfd929d41eca26dd9ee",
+      "package": "OperationalSpace",
+      "axiom_tier": "Mathlib standard 3 axioms (Classical.choice, Quot.sound, propext)"
+    },
+    "R_UF": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+      "sha256": "d3667e33994b315190d243f595d078badd0bd70824645805a7baf81222341a70",
+      "package": "UnificationFrontiers",
+      "axiom_tier": "0-axiom Init-only L1-L3-constructive unification"
+    },
+    "R_CS": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "sha256": "e04ecc6523c3c1c7385d9dd3bf27bae82f40bd0d56f807477dfc8bc50b74bf05",
+      "package": "ConstructiveSynthesis",
+      "axiom_tier": "0-axiom Init-only L1-L3-constructive reflective capture"
+    }
+  },
+  "anchors": [
+    {
+      "id": "C01",
+      "stage": "A · Relational Root",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Grammar",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.«四相无自立»",
+      "line": 324,
+      "axioms": []
+    },
+    {
+      "id": "C02",
+      "stage": "A · Relational Root",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Grammar",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.«有常则续不尽»",
+      "line": 369,
+      "axioms": []
+    },
+    {
+      "id": "C03",
+      "stage": "A · Relational Root",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Grammar",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.«根»",
+      "line": 393,
+      "axioms": []
+    },
+    {
+      "id": "C04",
+      "stage": "A · Relational Root",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.GrammarLaws",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.«像定后当且仅当同行»",
+      "line": 2755,
+      "axioms": []
+    },
+    {
+      "id": "C05",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Modal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.merged_reads_alike",
+      "line": 207,
+      "axioms": []
+    },
+    {
+      "id": "C06",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Modal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "line": 133,
+      "axioms": []
+    },
+    {
+      "id": "C07",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Modal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.Closed.cannot_entail",
+      "line": 114,
+      "axioms": []
+    },
+    {
+      "id": "C08",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Modal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.ParamIndep.cannot_entail",
+      "line": 392,
+      "axioms": []
+    },
+    {
+      "id": "C09",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.FinitePrefixFirewall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier",
+      "line": 44,
+      "axioms": []
+    },
+    {
+      "id": "C10",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.PremiseWitnesses",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseWitnesses.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.ReadsNoOrder.not_entails",
+      "line": 166,
+      "axioms": []
+    },
+    {
+      "id": "C11",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_CS",
+      "module": "ConstructiveSynthesis.ReflectiveCapture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
+      "kind": "theorem",
+      "full_name": "ConstructiveSynthesis.ReflectiveCapture.stateful_turn_locked",
+      "line": 136,
+      "axioms": []
+    },
+    {
+      "id": "C12",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_CS",
+      "module": "ConstructiveSynthesis.ReflectiveCapture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
+      "kind": "theorem",
+      "full_name": "ConstructiveSynthesis.ReflectiveCapture.stateful_locked_stays",
+      "line": 150,
+      "axioms": []
+    },
+    {
+      "id": "C13",
+      "stage": "B · Pillar 1 & Firewalls",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.ClosedCapture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.ClosedCapture.unread_course",
+      "line": 192,
+      "axioms": []
+    },
+    {
+      "id": "C14",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Modal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.gfp_step_viability",
+      "line": 564,
+      "axioms": []
+    },
+    {
+      "id": "C15",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.DissipativeOpen",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant",
+      "line": 323,
+      "axioms": []
+    },
+    {
+      "id": "C16",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.DissipativeOpen",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+      "line": 495,
+      "axioms": []
+    },
+    {
+      "id": "C17",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Continuation",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Flow.family_deficit_while_met_ends",
+      "line": 578,
+      "axioms": []
+    },
+    {
+      "id": "C18",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.FiniteCounting",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.FiniteCounting.NoReturnAt.recoverable_iff",
+      "line": 307,
+      "axioms": []
+    },
+    {
+      "id": "C19",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.SeamLoop",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.SeamLoop.recognition_backedge_witness",
+      "line": 838,
+      "axioms": []
+    },
+    {
+      "id": "C20",
+      "stage": "C · Pillar 2 & Operational DPI",
+      "receipt": "R_OP",
+      "module": "OperationalSpace.DPIAsDissipation",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean",
+      "kind": "theorem",
+      "full_name": "OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity",
+      "line": 105,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "id": "C21",
+      "stage": "D · Pillar 3 (Gluing & Anti-Scalarity)",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Enriched",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
+      "line": 385,
+      "axioms": []
+    },
+    {
+      "id": "C22",
+      "stage": "D · Pillar 3 (Gluing & Anti-Scalarity)",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.FiniteCounting",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.FiniteCounting.coprime_phase_hit",
+      "line": 823,
+      "axioms": []
+    },
+    {
+      "id": "C23",
+      "stage": "D · Pillar 3 (Gluing & Anti-Scalarity)",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.PinwheelTwoThree",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.PinwheelTwoThree.no_two_three_collision",
+      "line": 29,
+      "axioms": []
+    },
+    {
+      "id": "C24",
+      "stage": "E · Pillar 4 (Diagonal & Unfolding)",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Diagonal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Diagonal.gap_unsaid",
+      "line": 44,
+      "axioms": []
+    },
+    {
+      "id": "C25",
+      "stage": "E · Pillar 4 (Diagonal & Unfolding)",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Diagonal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Diagonal.claims_incomplete",
+      "line": 72,
+      "axioms": []
+    },
+    {
+      "id": "C26",
+      "stage": "E · Pillar 4 (Diagonal & Unfolding)",
+      "receipt": "R_BECOMING",
+      "module": "Becoming.Kernel.Diagonal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Diagonal.Unfolds.never_returns",
+      "line": 139,
+      "axioms": []
+    },
+    {
+      "id": "C27",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.blindness_necessitates_modal_fiber_split",
+      "line": 178,
+      "axioms": []
+    },
+    {
+      "id": "C28",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.strict_drain_necessitates_dissipative_deficit",
+      "line": 299,
+      "axioms": []
+    },
+    {
+      "id": "C29",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.monotone_window_collapse_necessitates_cutAt",
+      "line": 346,
+      "axioms": []
+    },
+    {
+      "id": "C30",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.divergent_prefix_twin_necessitates_monitor_incompleteness",
+      "line": 370,
+      "axioms": []
+    },
+    {
+      "id": "C31",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.stance_invariant_dynamics_necessitates_param_indep",
+      "line": 415,
+      "axioms": []
+    },
+    {
+      "id": "C32",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.modal_pillar_indispensable",
+      "line": 456,
+      "axioms": []
+    },
+    {
+      "id": "C33",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.dissipative_pillar_indispensable",
+      "line": 478,
+      "axioms": []
+    },
+    {
+      "id": "C34",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.deadline_pillar_indispensable",
+      "line": 504,
+      "axioms": []
+    },
+    {
+      "id": "C35",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.prefix_pillar_indispensable",
+      "line": 527,
+      "axioms": []
+    },
+    {
+      "id": "C36",
+      "stage": "F · Converse Necessity & Minimality (UF1)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.RelationalNecessity",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.RelationalNecessity.stance_indep_pillar_indispensable",
+      "line": 546,
+      "axioms": []
+    },
+    {
+      "id": "C37",
+      "stage": "G · Single Moving Cut Core (UF2)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_movingCut_projects_all_four_pillars",
+      "line": 424,
+      "axioms": []
+    },
+    {
+      "id": "C38",
+      "stage": "G · Single Moving Cut Core (UF2)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_cross_cut_tension_synthesizes_new_feature",
+      "line": 477,
+      "axioms": []
+    },
+    {
+      "id": "C39",
+      "stage": "G · Single Moving Cut Core (UF2)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_soil_not_entails_orientation",
+      "line": 639,
+      "axioms": []
+    },
+    {
+      "id": "C40",
+      "stage": "G · Single Moving Cut Core (UF2)",
+      "receipt": "R_UF",
+      "module": "UnificationFrontiers.DynamicCutCore",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.DynamicCutCore.dc_finite_cut_log_not_certifies_viability",
+      "line": 700,
+      "axioms": []
+    }
+  ],
+  "historical_sources": [
+    "sources/00-early-2021-2022/recovered-text/2022-04-07_World-of-Possibilities.txt",
+    "sources/03-meta-attractor/2025-05-drafts-selected/2025-05-30-seed-meta-attractors-and-road-to-systemic-collapse.md",
+    "sources/05-alignment-and-moloch/2026-05-28-alignment-core-stance.md",
+    "sources/08-jian-wen-language/jian-repo/JIAN_FOUNDATION_NOTE_v0.3.md",
+    "sources/07-shengsheng-buxi/ssbx-repo/史料/真理/daoli-v12-lean-verifier.md",
+    "sources/15-codex-theory-conversations/2026-10-09-pure-core.md",
+    "sources/15-codex-theory-conversations/2026-10-17-ren-words-not-authority.md",
+    "sources/15-codex-theory-conversations/2026-10-17-registration-dualist-vocabulary.md",
+    "sources/15-codex-theory-conversations/2026-10-30-no-absolute-good-the-way-for-life.md",
+    "sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md",
+    "sources/15-codex-theory-conversations/2026-11-29-the-kernel-is-laws-with-cases.md",
+    "theories/becoming/chapters/01-ROOT.md",
+    "theories/becoming/chapters/08-METHOD.md",
+    "theories/becoming/history/KERNEL-2026-12-07.md",
+    "theories/becoming/KERNEL.md",
+    "theories/becoming/LIVING-LENSES.md",
+    "theories/LINEAGE.md",
+    "THEWAY.md",
+    "TESTS.md",
+    "drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md"
+  ]
+}

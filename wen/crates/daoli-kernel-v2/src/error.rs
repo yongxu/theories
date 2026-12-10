@@ -16,6 +16,7 @@ pub enum KernelErrorV2 {
     Wall4Strata { meta_stratum: u32, target_stratum: u32 },
     InvalidRankProof { decl_id: ConstId, reason: String },
     ExportTaintedDecl { id: ConstId, taint: WallTaint },
+    ExportHostAxioms { id: ConstId, host_anchor: String },
 
     // --- Open precondition fiber header gates ---
     PrecondRefineWeaken { decl_id: ConstId, parent_id: ConstId },
@@ -66,6 +67,7 @@ impl KernelErrorV2 {
             Self::Wall4Strata { .. } => "E-WALL4-STRATA",
             Self::InvalidRankProof { .. } => "E-RANK-PROOF-INVALID",
             Self::ExportTaintedDecl { .. } => "E-EXPORT-TAINTED",
+            Self::ExportHostAxioms { .. } => "E-EXPORT-HOST-AXIOMS",
             Self::PrecondRefineWeaken { .. } => "E-PRECOND-REFINE-WEAKEN",
             Self::CertPrecondMismatch { .. } => "E-CERT-PRECOND-MISMATCH",
             Self::CertBadMagic => "E-CERT-BAD-MAGIC",

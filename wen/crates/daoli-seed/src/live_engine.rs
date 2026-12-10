@@ -24,6 +24,11 @@ use crate::causal_poset::{
 use crate::coprod_cover::{
     CoprodArm, CoverOverlap, CoverPatch, CoverSiteInput, OverlapConstraint,
 };
+use crate::diff_ring::{parse_rat_env, verify_sym_eq_dual, DiffDomainError, DiffExpr};
+use crate::interval_f7::{
+    compare_intervals_adaptive, eval_expr_interval, parse_interval_env, rat_eta_star_interval,
+    rat_exp_interval, rat_kl_interval, rat_log_interval, RatInterval,
+};
 use crate::ops::{propose_delta, GlyphAction};
 use crate::precond::{
     adjudicate_precond, BridgeMorphism, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode,
@@ -2822,8 +2827,9 @@ impl SeedEngine {
             13 => self.op13_step_turing_quantum(&session_id, &req),
             14 => self.op14_diff_arbitrary_steps(&session_id, &req),
             15 => self.op15_session_stats_and_tools(&session_id, &req),
-            16 => self.op16_eval_causal_poset_and_feedback(&session_id, &req),
-            17 => self.op17_eval_quantum_f6(&session_id, &req),
+            16 => self.op16_f7_calculus_eval(&session_id, &req),
+            17 => self.op17_eval_causal_poset_and_feedback(&session_id, &req),
+            18 => self.op18_eval_quantum_f6(&session_id, &req),
             _ => json::stringify(&V::object(&[
                 ("ok", V::Bool(false)),
                 ("error_code", V::from("UNSUPPORTED_OP")),
@@ -3281,8 +3287,8 @@ impl SeedEngine {
         }
     }
 
-    /// `Op 16`: Wave 1 Causal Poset (`先/隔`) & Algebraic Cyclic Feedback (`互饲`) evaluator.
-    fn op16_eval_causal_poset_and_feedback(&mut self, session_id: &str, req: &V) -> Vec<u8> {
+    /// `Op 17`: Wave 1 Causal Poset (`先/隔`) & Algebraic Cyclic Feedback (`互饲`) evaluator.
+    fn op17_eval_causal_poset_and_feedback(&mut self, session_id: &str, req: &V) -> Vec<u8> {
         let mode = req.str("mode").unwrap_or("spacelike_claim");
         let ws = self.get_or_create_session(session_id);
 
@@ -3467,14 +3473,659 @@ impl SeedEngine {
             }
             _ => json::stringify(&V::object(&[
                 ("ok", V::Bool(false)),
+                ("error_code", V::from("UNKNOWN_OP17_MODE")),
+            ]))
+            .into_bytes(),
+        }
+    }
+
+    /// `Op 16`: `f7_calculus_eval` — algebraic differential ring (`导`) and outward-rounded `BigRat`
+    /// `F7` interval & transcendental bracketing (`夹 / 逼 / 指 / 取对`), committed via `sealed_slab`.
+    fn op16_f7_calculus_eval(&mut self, session_id: &str, req: &V) -> Vec<u8> {
+        let mode = req.str("mode").unwrap_or("diff_ring");
+        let terms = req
+            .get("terms")
+            .and_then(|v| v.usize().ok())
+            .unwrap_or(16) as u32;
+        let bits_p = req
+            .get("bits_p")
+            .and_then(|v| v.usize().ok())
+            .unwrap_or(48) as u32;
+        let max_steps = req
+            .get("max_steps")
+            .and_then(|v| v.usize().ok())
+            .unwrap_or(4);
+
+        let ws = self.get_or_create_session(session_id);
+
+        let parse_dist = |key: &str, fallback_labels: &[String]| -> Result<RatFinDist, DiffDomainError> {
+            let arr = req.list(key);
+            if arr.is_empty() {
+                return Err(DiffDomainError::new(
+                    "INVALID_DIST",
+                    format!("missing weight array '{}'", key),
+                ));
+            }
+            let labels: Vec<String> = if fallback_labels.len() == arr.len() {
+                fallback_labels.to_vec()
+            } else {
+                (0..arr.len()).map(|i| format!("s{}", i)).collect()
+            };
+            let mut weights = Vec::with_capacity(arr.len());
+            for item in arr {
+                weights.push(crate::diff_ring::parse_rat_json(item)?);
+            }
+            RatFinDist::new(labels, weights)
+                .map_err(|e| DiffDomainError::new(e, format!("invalid RatFinDist '{}'", key)))
+        };
+
+        let commit_and_reply =
+            |ws: &mut SessionWorkspace,
+             glyph: &str,
+             claim_id: &str,
+             verdict: EpistemicVerdict,
+             polarity: InfoPolarity,
+             scale_entry: Option<ScaleLedgerEntry>,
+             error_code: Option<String>,
+             detail: String,
+             notes: Vec<String>,
+             mut fields: Vec<(&'static str, V)>| {
+                let delta = run_action(
+                    ws,
+                    GlyphAction::F7CalculusEval {
+                        glyph: String::from(glyph),
+                        span: (0, 0),
+                        claim_id: String::from(claim_id),
+                        verdict,
+                        polarity,
+                        scale_entry,
+                        error_code,
+                        detail,
+                        notes,
+                    },
+                );
+                let view = ws.slab.view();
+                fields.push(("canon_version", V::from(CANON_VERSION)));
+                fields.push(("state_roots", view.roots().to_json()));
+                fields.push((
+                    "state_digest64",
+                    V::String(format!("{:016x}", view.state_digest64())),
+                ));
+                fields.push((
+                    "delta",
+                    match delta {
+                        Some(d) => d.to_json(false),
+                        None => V::Null,
+                    },
+                ));
+                json::stringify(&V::object(&fields)).into_bytes()
+            };
+
+        match mode {
+            "diff_ring" => {
+                let target = req.str("target").unwrap_or("x");
+                let res = (|| {
+                    let expr_v = req.get("expr").ok_or_else(|| {
+                        DiffDomainError::new("INVALID_EXPR", "diff_ring missing 'expr'")
+                    })?;
+                    let expr = DiffExpr::from_json(expr_v)?;
+                    let env = req
+                        .get("env")
+                        .map(parse_rat_env)
+                        .transpose()?
+                        .unwrap_or_default();
+                    verify_sym_eq_dual(&expr, target, &env)
+                })();
+                match res {
+                    Ok(rep) => {
+                        let detail = format!(
+                            "导_{}({}) = {} [val={}, eps={}]",
+                            rep.target_var,
+                            rep.expr_display,
+                            rep.deriv_display,
+                            rep.symbolic_val.to_display(),
+                            rep.symbolic_deriv_val.to_display()
+                        );
+                        commit_and_reply(
+                            ws,
+                            "导",
+                            "f7:diff_ring",
+                            EpistemicVerdict::Ding,
+                            InfoPolarity::Conservative,
+                            None,
+                            None,
+                            detail,
+                            vec![String::from("symDerivEqDualEval")],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("diff_ring")),
+                                ("verdict", V::from("定")),
+                                ("expr_display", V::String(rep.expr_display.clone())),
+                                ("deriv_display", V::String(rep.deriv_display.clone())),
+                                ("target_var", V::String(rep.target_var.clone())),
+                                ("symbolic_val", V::String(rep.symbolic_val.to_display())),
+                                (
+                                    "symbolic_deriv_val",
+                                    V::String(rep.symbolic_deriv_val.to_display()),
+                                ),
+                                ("dual", rep.dual.to_json()),
+                                ("eq_verified", V::Bool(rep.eq_verified)),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "导",
+                        "f7:diff_ring_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("diff_ring")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "exp" => {
+                let res = (|| {
+                    let x_v = req.get("x").or_else(|| req.get("arg")).ok_or_else(|| {
+                        DiffDomainError::new("INVALID_INTERVAL", "exp missing 'x'")
+                    })?;
+                    let x_iv = RatInterval::from_json(x_v)?;
+                    rat_exp_interval(&x_iv, terms, bits_p)
+                })();
+                match res {
+                    Ok(iv) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.指"),
+                            storage: iv.hi.clone(),
+                            supply: iv.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: true,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "指",
+                            "f7:exp",
+                            EpistemicVerdict::Ding,
+                            InfoPolarity::IntroduceExtend,
+                            Some(scale),
+                            None,
+                            format!("指 in [{}, {}]", iv.lo.to_display(), iv.hi.to_display()),
+                            vec![format!("terms={}, bits_p={}", terms, bits_p)],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("exp")),
+                                ("verdict", V::from("定")),
+                                ("interval", iv.to_json()),
+                                ("terms", V::number(terms as usize)),
+                                ("bits_p", V::number(bits_p as usize)),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "指",
+                        "f7:exp_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("exp")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "log" => {
+                let res = (|| {
+                    let x_v = req
+                        .get("x")
+                        .or_else(|| req.get("y"))
+                        .or_else(|| req.get("arg"))
+                        .ok_or_else(|| DiffDomainError::new("INVALID_INTERVAL", "log missing 'x'"))?;
+                    let x_iv = RatInterval::from_json(x_v)?;
+                    rat_log_interval(&x_iv, terms, bits_p)
+                })();
+                match res {
+                    Ok(iv) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.取对"),
+                            storage: iv.hi.clone(),
+                            supply: iv.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: true,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "取对",
+                            "f7:log",
+                            EpistemicVerdict::Ding,
+                            InfoPolarity::CoarsenForget,
+                            Some(scale),
+                            None,
+                            format!("取对 in [{}, {}]", iv.lo.to_display(), iv.hi.to_display()),
+                            vec![format!("terms={}, bits_p={}", terms, bits_p)],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("log")),
+                                ("verdict", V::from("定")),
+                                ("interval", iv.to_json()),
+                                ("terms", V::number(terms as usize)),
+                                ("bits_p", V::number(bits_p as usize)),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "取对",
+                        "f7:log_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("log")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "eta_star" => {
+                let res = (|| {
+                    let mu_v = req.get("mu").or_else(|| req.get("x")).ok_or_else(|| {
+                        DiffDomainError::new("INVALID_INTERVAL", "eta_star missing 'mu'")
+                    })?;
+                    let mu_iv = RatInterval::from_json(mu_v)?;
+                    rat_eta_star_interval(&mu_iv, terms, bits_p)
+                })();
+                match res {
+                    Ok(iv) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.eta_star"),
+                            storage: iv.hi.clone(),
+                            supply: iv.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: true,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "指",
+                            "f7:eta_star",
+                            EpistemicVerdict::Ding,
+                            InfoPolarity::IntroduceExtend,
+                            Some(scale),
+                            None,
+                            format!("η*(μ) in [{}, {}]", iv.lo.to_display(), iv.hi.to_display()),
+                            vec![String::from("ratEtaStarIntervalSound")],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("eta_star")),
+                                ("verdict", V::from("定")),
+                                ("interval", iv.to_json()),
+                                ("terms", V::number(terms as usize)),
+                                ("bits_p", V::number(bits_p as usize)),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "指",
+                        "f7:eta_star_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("eta_star")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "kl_div" => {
+                let res = (|| {
+                    let labels: Vec<String> = req
+                        .list("labels")
+                        .iter()
+                        .filter_map(|v| v.string().map(String::from))
+                        .collect();
+                    let p = parse_dist("p", &labels)?;
+                    let q = parse_dist("q", &p.labels)?;
+                    rat_kl_interval(&p, &q, terms, bits_p)
+                })();
+                match res {
+                    Ok(iv) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.kl_div"),
+                            storage: iv.hi.clone(),
+                            supply: iv.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: true,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "取对",
+                            "f7:kl_div",
+                            EpistemicVerdict::Ding,
+                            InfoPolarity::CoarsenForget,
+                            Some(scale),
+                            None,
+                            format!("D_KL in [{}, {}]", iv.lo.to_display(), iv.hi.to_display()),
+                            vec![String::from("ratKlIntervalSound")],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("kl_div")),
+                                ("verdict", V::from("定")),
+                                ("interval", iv.to_json()),
+                                ("terms", V::number(terms as usize)),
+                                ("bits_p", V::number(bits_p as usize)),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "取对",
+                        "f7:kl_div_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("kl_div")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "compare" => {
+                let relation = req.str("relation").unwrap_or("lt");
+                let res = (|| {
+                    let lhs_v = req.get("lhs").ok_or_else(|| {
+                        DiffDomainError::new("INVALID_EXPR", "compare missing 'lhs'")
+                    })?;
+                    let rhs_v = req.get("rhs").ok_or_else(|| {
+                        DiffDomainError::new("INVALID_EXPR", "compare missing 'rhs'")
+                    })?;
+                    let env = req
+                        .get("env")
+                        .map(parse_interval_env)
+                        .transpose()?
+                        .unwrap_or_default();
+                    let eval_side = |v: &V, t: u32, p: u32| -> Result<RatInterval, DiffDomainError> {
+                        if let Ok(iv) = RatInterval::from_json(v) {
+                            iv.outward_round_dyadic(p)
+                        } else {
+                            let expr = DiffExpr::from_json(v)?;
+                            eval_expr_interval(&expr, &env, t, p)
+                        }
+                    };
+                    compare_intervals_adaptive(
+                        relation,
+                        |t, p| Ok((eval_side(lhs_v, t, p)?, eval_side(rhs_v, t, p)?)),
+                        max_steps,
+                    )
+                })();
+                match res {
+                    Ok(rep) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.夹逼"),
+                            storage: rep.lhs_final.hi.clone(),
+                            supply: rep.rhs_final.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: rep.verdict == EpistemicVerdict::Ding,
+                        };
+                        let pol = match rep.verdict {
+                            EpistemicVerdict::Ding => InfoPolarity::RefineSplit,
+                            EpistemicVerdict::Yu => InfoPolarity::ShockConflict,
+                            _ => InfoPolarity::CoarsenForget,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "逼",
+                            "f7:compare",
+                            rep.verdict,
+                            pol,
+                            Some(scale),
+                            if rep.verdict == EpistemicVerdict::Que {
+                                Some(rep.subcode.clone())
+                            } else {
+                                None
+                            },
+                            format!("夹逼({}) -> {} [{}]", rep.relation, rep.verdict.glyph(), rep.subcode),
+                            vec![rep.subcode.clone()],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("compare")),
+                                ("verdict", V::from(rep.verdict.glyph())),
+                                ("report", rep.to_json()),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "逼",
+                        "f7:compare_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("compare")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "compare_eta_star" => {
+                let relation = req.str("relation").unwrap_or("lt");
+                let res = (|| {
+                    let mu_v = req.get("mu").ok_or_else(|| {
+                        DiffDomainError::new("INVALID_INTERVAL", "compare_eta_star missing 'mu'")
+                    })?;
+                    let eta_v = req.get("eta").ok_or_else(|| {
+                        DiffDomainError::new("INVALID_INTERVAL", "compare_eta_star missing 'eta'")
+                    })?;
+                    let mu_iv = RatInterval::from_json(mu_v)?;
+                    let eta_iv = RatInterval::from_json(eta_v)?;
+                    compare_intervals_adaptive(
+                        relation,
+                        |t, p| {
+                            Ok((
+                                eta_iv.outward_round_dyadic(p)?,
+                                rat_eta_star_interval(&mu_iv, t, p)?,
+                            ))
+                        },
+                        max_steps,
+                    )
+                })();
+                match res {
+                    Ok(rep) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.eta_star_cmp"),
+                            storage: rep.lhs_final.hi.clone(),
+                            supply: rep.rhs_final.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: rep.verdict == EpistemicVerdict::Ding,
+                        };
+                        let pol = match rep.verdict {
+                            EpistemicVerdict::Ding => InfoPolarity::RefineSplit,
+                            EpistemicVerdict::Yu => InfoPolarity::ShockConflict,
+                            _ => InfoPolarity::CoarsenForget,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "逼",
+                            "f7:compare_eta_star",
+                            rep.verdict,
+                            pol,
+                            Some(scale),
+                            if rep.verdict == EpistemicVerdict::Que {
+                                Some(rep.subcode.clone())
+                            } else {
+                                None
+                            },
+                            format!("η_star({}) -> {} [{}]", rep.relation, rep.verdict.glyph(), rep.subcode),
+                            vec![rep.subcode.clone()],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("compare_eta_star")),
+                                ("verdict", V::from(rep.verdict.glyph())),
+                                ("report", rep.to_json()),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "逼",
+                        "f7:compare_eta_star_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("compare_eta_star")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            "compare_kl" => {
+                let relation = req.str("relation").unwrap_or("le");
+                let res = (|| {
+                    let labels: Vec<String> = req
+                        .list("labels")
+                        .iter()
+                        .filter_map(|v| v.string().map(String::from))
+                        .collect();
+                    let p = parse_dist("p", &labels)?;
+                    let q = parse_dist("q", &p.labels)?;
+                    let rhs_v = req.get("threshold").or_else(|| req.get("rhs")).ok_or_else(|| {
+                        DiffDomainError::new("INVALID_INTERVAL", "compare_kl missing 'threshold'")
+                    })?;
+                    let rhs_iv = RatInterval::from_json(rhs_v)?;
+                    compare_intervals_adaptive(
+                        relation,
+                        |t, p_bits| {
+                            Ok((
+                                rat_kl_interval(&p, &q, t, p_bits)?,
+                                rhs_iv.outward_round_dyadic(p_bits)?,
+                            ))
+                        },
+                        max_steps,
+                    )
+                })();
+                match res {
+                    Ok(rep) => {
+                        let scale = ScaleLedgerEntry {
+                            entity: String::from("F7.kl_cmp"),
+                            storage: rep.lhs_final.hi.clone(),
+                            supply: rep.rhs_final.lo.clone(),
+                            drain: BigRat::zero(),
+                            floor: BigRat::zero(),
+                            within_bound: rep.verdict == EpistemicVerdict::Ding,
+                        };
+                        let pol = match rep.verdict {
+                            EpistemicVerdict::Ding => InfoPolarity::RefineSplit,
+                            EpistemicVerdict::Yu => InfoPolarity::ShockConflict,
+                            _ => InfoPolarity::CoarsenForget,
+                        };
+                        commit_and_reply(
+                            ws,
+                            "逼",
+                            "f7:compare_kl",
+                            rep.verdict,
+                            pol,
+                            Some(scale),
+                            if rep.verdict == EpistemicVerdict::Que {
+                                Some(rep.subcode.clone())
+                            } else {
+                                None
+                            },
+                            format!("kl_cmp({}) -> {} [{}]", rep.relation, rep.verdict.glyph(), rep.subcode),
+                            vec![rep.subcode.clone()],
+                            vec![
+                                ("ok", V::Bool(true)),
+                                ("mode", V::from("compare_kl")),
+                                ("verdict", V::from(rep.verdict.glyph())),
+                                ("report", rep.to_json()),
+                            ],
+                        )
+                    }
+                    Err(err) => commit_and_reply(
+                        ws,
+                        "逼",
+                        "f7:compare_kl_err",
+                        EpistemicVerdict::Bei,
+                        InfoPolarity::ShockConflict,
+                        None,
+                        Some(String::from(err.code)),
+                        err.detail.clone(),
+                        vec![String::from(err.code)],
+                        vec![
+                            ("ok", V::Bool(false)),
+                            ("mode", V::from("compare_kl")),
+                            ("verdict", V::from("悖")),
+                            ("error_code", V::from(err.code)),
+                            ("detail", V::String(err.detail)),
+                        ],
+                    ),
+                }
+            }
+            _ => json::stringify(&V::object(&[
+                ("ok", V::Bool(false)),
                 ("error_code", V::from("UNKNOWN_OP16_MODE")),
             ]))
             .into_bytes(),
         }
     }
 
-    /// `Op 17`: Wave 2 Exact `Q(√2, i)` Quantum `F6` evaluator (`对易/扰测/换位/序守/溯复`).
-    fn op17_eval_quantum_f6(&mut self, session_id: &str, req: &V) -> Vec<u8> {
+    /// `Op 18`: Wave 2 Exact `Q(√2, i)` Quantum `F6` evaluator (`对易/扰测/换位/序守/溯复`).
+    fn op18_eval_quantum_f6(&mut self, session_id: &str, req: &V) -> Vec<u8> {
         let mode = req.str("mode").unwrap_or("commute");
         let ws = self.get_or_create_session(session_id);
 
@@ -3816,7 +4467,7 @@ impl SeedEngine {
             }
             _ => json::stringify(&V::object(&[
                 ("ok", V::Bool(false)),
-                ("error_code", V::from("UNKNOWN_OP17_MODE")),
+                ("error_code", V::from("UNKNOWN_OP18_MODE")),
             ]))
             .into_bytes(),
         }

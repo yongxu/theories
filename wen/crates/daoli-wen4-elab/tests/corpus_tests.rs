@@ -323,6 +323,53 @@ fn c15_pronoun_ambiguity_probe() {
 }
 
 #[test]
+fn c16_diff_ring_leibniz_dual() {
+    assert_pure_s1_verified_and_exported("16_diff_ring_leibniz_dual.wen4", 3);
+}
+
+#[test]
+fn c17_f7_interval_eta_star_kl() {
+    assert_pure_s1_verified_and_exported("17_f7_interval_eta_star_kl.wen4", 1);
+}
+
+#[test]
+fn c18_guitu_smooth_descent_bridge() {
+    let src = load_corpus("18_guitu_smooth_descent_bridge.wen4");
+    let goal_rep = daoli_wen4_goal::decode_wen4_module(&src).unwrap();
+    let report = elaborate_wen4_module(&src).unwrap();
+    assert_eq!(report.host_bridges.len(), 1);
+    assert_eq!(report.theorems.len(), 1);
+    assert_eq!(goal_rep.all_goal_v2_bytes.len(), 1);
+
+    let thm = &report.theorems[0];
+    assert!(thm.wall_taint.is_pure_s1());
+    assert!(thm.uses_host_analysis, "18 must mark uses_host_analysis=true");
+    assert!(thm.lean4_source.is_none(), "strict import Init source must be None");
+    assert_eq!(thm.lean4_export_error.as_deref(), Some("E-EXPORT-HOST-AXIOMS"));
+    let analysis_src = thm
+        .analysis_lean4_source
+        .as_ref()
+        .expect("18 must provide anchored analysis_lean4_source");
+    assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
+    assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
+    assert!(!analysis_src.contains("sorry"));
+    let out_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");
+    fs::create_dir_all(&out_dir).unwrap();
+    fs::write(out_dir.join("18_guitu_smooth_descent_bridge.lean"), analysis_src).unwrap();
+
+    let mut b = KernelBudget::default();
+    let verified = verify_dcert_v2(
+        &thm.dcert_v2_bytes,
+        &goal_rep.all_goal_v2_bytes[0].1,
+        &mut b,
+    )
+    .unwrap();
+    assert!(verified.uses_host_analysis);
+    let err = export_v2_to_lean4(&verified.env, verified.root_id, &mut b).unwrap_err();
+    assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
+}
+
+#[test]
 fn negative_hygiene_wall3_and_g_atk_tamper_guards() {
     // 1. Western skeleton rejected
     let e_west = elaborate_wen4_module("立定域曰器(储)。").unwrap_err();
@@ -392,6 +439,8 @@ fn pure_s1_lean4_exports_compile_standalone_with_import_init() {
         "05_wall4_lift_clean.wen4",
         "09_ranked_exec_promote_yong.wen4",
         "14_stoch_mix_tensor_vs_coupled.wen4",
+        "16_diff_ring_leibniz_dual.wen4",
+        "17_f7_interval_eta_star_kl.wen4",
     ];
 
     let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");

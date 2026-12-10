@@ -163,6 +163,10 @@ pub enum ExecExpr {
         ctor: String,
         args: Vec<ExecExpr>,
     },
+    LoadU8(Box<ExecExpr>),
+    LoadI64(Box<ExecExpr>),
+    HeapAlloc(Box<ExecExpr>),
+    HeapTop,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -186,6 +190,14 @@ pub enum ExecStmt {
         base: String,
         field: String,
         expr: ExecExpr,
+    },
+    StoreU8 {
+        addr: ExecExpr,
+        val: ExecExpr,
+    },
+    StoreI64 {
+        addr: ExecExpr,
+        val: ExecExpr,
     },
     LoopUntil {
         stop_cond: ExecExpr,

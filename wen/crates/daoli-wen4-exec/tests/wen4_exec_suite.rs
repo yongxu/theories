@@ -189,8 +189,8 @@ fn test_wen4_compiler_6_files_compile_and_deterministic() {
     let first = compile_wen4_to_wasm(&refs).expect("compile wen4-compiler");
     assert_eq!(
         first.exported_fn_names.len(),
-        46,
-        "wen4-compiler should export all 46 立运曰 functions"
+        141,
+        "wen4-compiler should export all 141 立运曰 functions"
     );
     verify_zero_import_zero_float(&first.wasm_bytes).expect("zero-import zero-float compiler");
 

@@ -304,6 +304,58 @@
       "summary": "先验依赖 Petz 恢复与量子余弦护栏（在精确 Q(sqrt(2), i) 上追踪相干残差，硬拒非对易通道套用古典 Pinsker-KL 界）"
     }
   ],
+  "l0_plus_calculus_atoms": [
+    {
+      "id": "L0C-01",
+      "glyph": "导",
+      "sublayer": "differential_ring_and_f7_calculus",
+      "math_signature": "D : R -> R, DualNumber R = R[eps]/(eps^2=0)",
+      "dao_anchor": "Dao.Core.DifferentialRing.symDerivEqDualEval",
+      "default_polarity": "≡",
+      "write_roots": ["EnvRoot", "ClaimRoot"],
+      "summary": "零公理代数微分算子与一阶对偶切丛等价求值（带反演/对数定义域守卫）"
+    },
+    {
+      "id": "L0C-02",
+      "glyph": "夹",
+      "sublayer": "differential_ring_and_f7_calculus",
+      "math_signature": "[lo, hi] in RatInterval, outwardRoundDyadic p",
+      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.outwardRoundDyadicSound",
+      "default_polarity": "▼",
+      "write_roots": ["ScaleRoot", "ClaimRoot"],
+      "summary": "零浮点精确有理向外取整区间夹逼（重叠加项不盲判，宁吐「缺」）"
+    },
+    {
+      "id": "L0C-03",
+      "glyph": "逼",
+      "sublayer": "differential_ring_and_f7_calculus",
+      "math_signature": "refine(n, p) : RatInterval -> {定, 逾, 缺}",
+      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.intervalLtSound",
+      "default_polarity": "▲",
+      "write_roots": ["ScaleRoot", "ClaimRoot"],
+      "summary": "自适应增量级数与二进精度精化收敛求值（不收敛诚实吐「缺 [INTERVAL_UNRESOLVED]」）"
+    },
+    {
+      "id": "L0C-04",
+      "glyph": "指",
+      "sublayer": "differential_ring_and_f7_calculus",
+      "math_signature": "exp(x) in ratExpInterval([lo, hi], n), eta* = e^mu - 1",
+      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.ratExpIntervalSound",
+      "default_polarity": "⊕",
+      "write_roots": ["ScaleRoot"],
+      "summary": "归约至 [-1, 1] 的严格有理 Taylor 余项指数上/下界（支撑 η* = e^μ - 1）"
+    },
+    {
+      "id": "L0C-05",
+      "glyph": "取对",
+      "sublayer": "differential_ring_and_f7_calculus",
+      "math_signature": "ln(y) in ratLogInterval([lo, hi], n) (0 < lo)",
+      "dao_anchor": "Dao.Analysis.RationalIntervalSlice.ratLogIntervalSound",
+      "default_polarity": "▼",
+      "write_roots": ["ScaleRoot", "StochRoot"],
+      "summary": "2^m 归约与 Cayley 幂级数严格对数界（支撑 klDiv，守卫 y <= 0 禁入）"
+    }
+  ],
   "four_wall_guardrail": {
     "glyph": "格",
     "algebraic_lattice": "WallTaint { has_s2_yan: Bool, has_s3_yuan: Bool, has_u_wen: Bool, has_eff_yun: Bool }",

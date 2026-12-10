@@ -1224,53 +1224,149 @@ class LiveSeedWasmTests(unittest.TestCase):
                 seed_bridge.FOUR_ORTHOGONAL_ACCOUNTS,
             )
 
-        if 16 in supported_ops and 17 in supported_ops:
-            r16 = seed_bridge.eval_causal_poset({
+        if 17 in supported_ops and 18 in supported_ops:
+            r17 = seed_bridge.eval_causal_poset({
                 "mode": "cyclic_feedback",
                 "g12": "1/2",
                 "g21": "1/3",
                 "b1": "1",
                 "b2": "1",
             })
-            self.assertTrue(r16.get("ok"), str(r16))
-            self.assertTrue(r16.get("stable"))
-            self.assertEqual(r16.get("fixed_point"), ["9/5", "8/5"])
-            self.assertTrue(verify_witness(r16["witness"]).ok)
+            self.assertTrue(r17.get("ok"), str(r17))
+            self.assertTrue(r17.get("stable"))
+            self.assertEqual(r17.get("fixed_point"), ["9/5", "8/5"])
+            self.assertTrue(verify_witness(r17["witness"]).ok)
 
-            r17_xz = seed_bridge.eval_quantum_f6({"mode": "commute", "a": "X", "b": "Z"})
-            self.assertTrue(r17_xz.get("ok"), str(r17_xz))
-            self.assertFalse(r17_xz.get("commutes"))
-            self.assertTrue(verify_witness(r17_xz["witness"]).ok)
+            r18_xz = seed_bridge.eval_quantum_f6({"mode": "commute", "a": "X", "b": "Z"})
+            self.assertTrue(r18_xz.get("ok"), str(r18_xz))
+            self.assertFalse(r18_xz.get("commutes"))
+            self.assertTrue(verify_witness(r18_xz["witness"]).ok)
 
-            r17_lud = seed_bridge.eval_quantum_f6({"mode": "luders_measure", "rho": "plus"})
-            self.assertTrue(r17_lud.get("ok"), str(r17_lud))
-            self.assertTrue(r17_lud.get("disturbed"))
-            self.assertTrue(r17_lud.get("includes_measurement_backaction"))
-            self.assertTrue(verify_witness(r17_lud["witness"]).ok)
+            r18_lud = seed_bridge.eval_quantum_f6({"mode": "luders_measure", "rho": "plus"})
+            self.assertTrue(r18_lud.get("ok"), str(r18_lud))
+            self.assertTrue(r18_lud.get("disturbed"))
+            self.assertTrue(r18_lud.get("includes_measurement_backaction"))
+            self.assertTrue(verify_witness(r18_lud["witness"]).ok)
 
-            r17_comm = seed_bridge.eval_quantum_f6({"mode": "commutant_boundary"})
-            self.assertTrue(r17_comm.get("ok"), str(r17_comm))
-            self.assertEqual(r17_comm.get("code"), "COMMUTANT_DRAIN_BLIND_TO_LOCAL")
-            self.assertTrue(verify_witness(r17_comm["witness"]).ok)
+            r18_comm = seed_bridge.eval_quantum_f6({"mode": "commutant_boundary"})
+            self.assertTrue(r18_comm.get("ok"), str(r18_comm))
+            self.assertEqual(r18_comm.get("code"), "COMMUTANT_DRAIN_BLIND_TO_LOCAL")
+            self.assertTrue(verify_witness(r18_comm["witness"]).ok)
 
-            r17_bell = seed_bridge.eval_quantum_f6({"mode": "bell_chsh"})
-            self.assertTrue(r17_bell.get("ok"), str(r17_bell))
-            self.assertTrue(r17_bell.get("exceeds_classical_bound"))
-            self.assertTrue(verify_witness(r17_bell["witness"]).ok)
+            r18_bell = seed_bridge.eval_quantum_f6({"mode": "bell_chsh"})
+            self.assertTrue(r18_bell.get("ok"), str(r18_bell))
+            self.assertTrue(r18_bell.get("exceeds_classical_bound"))
+            self.assertTrue(verify_witness(r18_bell["witness"]).ok)
 
-            r17_seq = seed_bridge.eval_quantum_f6({"mode": "seq_prod", "steps": 2})
-            self.assertTrue(r17_seq.get("ok"), str(r17_seq))
-            self.assertTrue(r17_seq.get("fixed_face_holds"))
-            self.assertTrue(verify_witness(r17_seq["witness"]).ok)
+            r18_seq = seed_bridge.eval_quantum_f6({"mode": "seq_prod", "steps": 2})
+            self.assertTrue(r18_seq.get("ok"), str(r18_seq))
+            self.assertTrue(r18_seq.get("fixed_face_holds"))
+            self.assertTrue(verify_witness(r18_seq["witness"]).ok)
 
-            r17_petz = seed_bridge.eval_quantum_f6({
+            r18_petz = seed_bridge.eval_quantum_f6({
                 "mode": "petz_recovery",
                 "state_kind": "plus",
                 "request_classical_pinsker": True,
             })
-            self.assertTrue(r17_petz.get("ok"), str(r17_petz))
-            self.assertEqual(r17_petz.get("error_code"), "E-QUANTUM-NO-CLASSICAL-PINSKER")
-            self.assertTrue(verify_witness(r17_petz["witness"]).ok)
+            self.assertTrue(r18_petz.get("ok"), str(r18_petz))
+            self.assertEqual(r18_petz.get("error_code"), "E-QUANTUM-NO-CLASSICAL-PINSKER")
+            self.assertTrue(verify_witness(r18_petz["witness"]).ok)
+
+    def test_live_op16_f7_calculus_and_0tcb_replayer_with_tampers(self) -> None:
+        expr = {
+            "op": "mul",
+            "left": {"op": "pow", "arg": {"op": "var", "name": "x"}, "exp": 2},
+            "right": {"op": "add", "left": {"op": "var", "name": "x"}, "right": {"op": "const", "val": "3/2"}},
+        }
+        diff_res = seed_bridge.run_f7_calculus(
+            {"mode": "diff_ring", "target": "x", "expr": expr, "env": {"x": "2"}},
+            session_id="f7_live_py",
+        )
+        self.assertTrue(diff_res.get("ok"), str(diff_res))
+        self.assertEqual(diff_res["verdict"], "定")
+        self.assertTrue(diff_res["eq_verified"])
+
+        # 0-TCB P-DIFF-EQUIV positive + tamper checks
+        diff_w = {
+            "kind": "diff_ring_identity",
+            "target": "x",
+            "expr": expr,
+            "env": {"x": "2"},
+            "symbolic_val": diff_res["symbolic_val"],
+            "symbolic_deriv_val": diff_res["symbolic_deriv_val"],
+            "dual": diff_res["dual"],
+            "eq_verified": diff_res["eq_verified"],
+        }
+        self.assertTrue(verify_witness(diff_w).ok)
+        bad_diff = copy.deepcopy(diff_w)
+        bad_diff["symbolic_deriv_val"] = "19"
+        self.assertFalse(verify_witness(bad_diff).ok)
+
+        # P-DOMAIN-GUARD positive + WASM block check
+        guard_res = seed_bridge.run_f7_calculus(
+            {"mode": "diff_ring", "target": "x", "expr": {"op": "ln", "arg": {"op": "var", "name": "x"}}, "env": {"x": "0"}},
+            session_id="f7_guard_py",
+        )
+        self.assertFalse(guard_res.get("ok"))
+        self.assertEqual(guard_res.get("error_code"), "DOMAIN_GUARD_NONPOS_LN")
+        self.assertTrue(
+            verify_witness({
+                "kind": "diff_ring_identity",
+                "target": "x",
+                "expr": {"op": "ln", "arg": {"op": "var", "name": "x"}},
+                "env": {"x": "0"},
+                "expect_domain_guard": "DOMAIN_GUARD_NONPOS_LN",
+            }).ok
+        )
+
+        # F7 P-SOUND-BRACKET for eta* and klDiv + tamper rejection + 缺 on overlap
+        eta_res = seed_bridge.run_f7_calculus(
+            {"mode": "compare_eta_star", "relation": "lt", "mu": {"lo": "693/1000", "hi": "694/1000"}, "eta": "1/2"},
+            session_id="f7_eta_py",
+        )
+        self.assertTrue(eta_res.get("ok"))
+        self.assertEqual(eta_res["verdict"], "定")
+        eta_w = {
+            "kind": "interval_bracket",
+            "subkind": "compare_eta_star",
+            "mu": {"lo": "693/1000", "hi": "694/1000"},
+            "report": eta_res["report"],
+        }
+        self.assertTrue(verify_witness(eta_w).ok)
+        bad_eta = copy.deepcopy(eta_w)
+        bad_eta["report"]["verdict"] = "逾"
+        self.assertFalse(verify_witness(bad_eta).ok)
+
+        kl_res = seed_bridge.run_f7_calculus(
+            {"mode": "kl_div", "p": ["1", "0"], "q": ["1/2", "1/2"], "terms": 20, "bits_p": 64},
+            session_id="f7_kl_py",
+        )
+        self.assertTrue(kl_res.get("ok"))
+        kl_w = {
+            "kind": "interval_bracket",
+            "subkind": "kl_div",
+            "p": ["1", "0"],
+            "q": ["1/2", "1/2"],
+            "terms": 20,
+            "interval": kl_res["interval"],
+        }
+        self.assertTrue(verify_witness(kl_w).ok)
+        bad_kl = copy.deepcopy(kl_w)
+        bad_kl["interval"] = {"lo": "2", "hi": "3"}
+        self.assertFalse(verify_witness(bad_kl).ok)
+
+        overlap_res = seed_bridge.run_f7_calculus(
+            {"mode": "compare", "relation": "lt", "lhs": {"lo": "0", "hi": "1"}, "rhs": {"lo": "1/2", "hi": "3/2"}},
+            session_id="f7_overlap_py",
+        )
+        self.assertEqual(overlap_res["verdict"], "缺")
+        self.assertTrue(
+            verify_witness({
+                "kind": "interval_bracket",
+                "subkind": "compare",
+                "report": overlap_res["report"],
+            }).ok
+        )
 
 
 if __name__ == "__main__":

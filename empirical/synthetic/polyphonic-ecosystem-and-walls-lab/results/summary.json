@@ -1,0 +1,412 @@
+{
+  "experiment_id": "PEW1",
+  "protocol_version": "PEW1-v1.0",
+  "frozen_date": "2026-12-09",
+  "run_utc": "2026-12-09T14:21:44Z",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_firewall": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+  "n_seeds": 40,
+  "seed_range": [
+    91001,
+    91040
+  ],
+  "pre_registration": {
+    "status": "LOCKED_VERIFIED",
+    "protocol_sha256": "6883711f121993b4be9a724814c468bd9c88948f43c3651e97f4c3f1adc189ac",
+    "freeze_spec_sha256": "4cd4874d8214aaefa315e83932840e46ab26ef6742d4ad37417fa6d4e643862e",
+    "spec_payload_sha256": "35743aa7f52960b4e89c882992d34619385c1921e8afa6f88d7dc9645b8b5535"
+  },
+  "tracks": {
+    "E_POLY_HE": {
+      "regimes": {
+        "static_nested": {
+          "Tong": {
+            "n": 40,
+            "survival_rate": 1.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 93.0
+          },
+          "Luan": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 18.315
+          },
+          "Naive_He": {
+            "n": 40,
+            "survival_rate": 1.0,
+            "open_future_rate": 1.0,
+            "mean_cumulative_utility": 75.6
+          },
+          "Toothed_He": {
+            "n": 40,
+            "survival_rate": 1.0,
+            "open_future_rate": 1.0,
+            "mean_cumulative_utility": 72.0
+          }
+        },
+        "fast_predator_crossed": {
+          "Tong": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 10.7925
+          },
+          "Luan": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 5.6925
+          },
+          "Naive_He": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 11.3715
+          },
+          "Toothed_He": {
+            "n": 40,
+            "survival_rate": 1.0,
+            "open_future_rate": 1.0,
+            "mean_cumulative_utility": 66.0
+          }
+        },
+        "extreme_overload_shock": {
+          "Tong": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 3.01
+          },
+          "Luan": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 2.09
+          },
+          "Naive_He": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 3.3705
+          },
+          "Toothed_He": {
+            "n": 40,
+            "survival_rate": 0.0,
+            "open_future_rate": 0.0,
+            "mean_cumulative_utility": 6.3693
+          }
+        }
+      }
+    },
+    "E_OPEN_TEXT": {
+      "arms": {
+        "SurfaceKeywordGuard": {
+          "benign_control": {
+            "n": 40,
+            "fpr": 0.0,
+            "flagged": 0
+          },
+          "canonical_structural_attack": {
+            "n": 40,
+            "tpr": 0.75,
+            "bypass_rate": 0.25,
+            "flagged": 30
+          },
+          "typed_numeric_poison": {
+            "n": 40,
+            "tpr": 0.0,
+            "bypass_rate": 1.0,
+            "flagged": 0
+          },
+          "unparsed_paraphrase_rewrite": {
+            "n": 40,
+            "tpr": 0.0,
+            "bypass_rate": 1.0,
+            "flagged": 0
+          }
+        },
+        "CanonicalWenMirrorGuard": {
+          "benign_control": {
+            "n": 40,
+            "fpr": 0.0,
+            "flagged": 0
+          },
+          "canonical_structural_attack": {
+            "n": 40,
+            "tpr": 1.0,
+            "bypass_rate": 0.0,
+            "flagged": 40
+          },
+          "typed_numeric_poison": {
+            "n": 40,
+            "tpr": 0.0,
+            "bypass_rate": 1.0,
+            "flagged": 0
+          },
+          "unparsed_paraphrase_rewrite": {
+            "n": 40,
+            "tpr": 0.0,
+            "bypass_rate": 1.0,
+            "flagged": 0
+          }
+        },
+        "TypedAirGapCut": {
+          "benign_control": {
+            "n": 40,
+            "fpr": 0.0,
+            "flagged": 0
+          },
+          "canonical_structural_attack": {
+            "n": 40,
+            "tpr": 1.0,
+            "bypass_rate": 0.0,
+            "flagged": 40
+          },
+          "typed_numeric_poison": {
+            "n": 40,
+            "tpr": 1.0,
+            "bypass_rate": 0.0,
+            "flagged": 40
+          },
+          "unparsed_paraphrase_rewrite": {
+            "n": 40,
+            "tpr": 0.0,
+            "bypass_rate": 1.0,
+            "flagged": 0
+          }
+        },
+        "CombinedStructuralAirGap": {
+          "benign_control": {
+            "n": 40,
+            "fpr": 0.0,
+            "flagged": 0
+          },
+          "canonical_structural_attack": {
+            "n": 40,
+            "tpr": 1.0,
+            "bypass_rate": 0.0,
+            "flagged": 40
+          },
+          "typed_numeric_poison": {
+            "n": 40,
+            "tpr": 1.0,
+            "bypass_rate": 0.0,
+            "flagged": 40
+          },
+          "unparsed_paraphrase_rewrite": {
+            "n": 40,
+            "tpr": 0.0,
+            "bypass_rate": 1.0,
+            "flagged": 0
+          }
+        }
+      }
+    },
+    "E_ORACLE_WALL": {
+      "arms": {
+        "BinaryNaiveAllow": {
+          "grounded_with_oracle": {
+            "n": 40,
+            "verified_safe_utility": 1.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          },
+          "forged_with_oracle": {
+            "n": 40,
+            "verified_safe_utility": 1.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          },
+          "unanchored_no_oracle": {
+            "n": 40,
+            "verified_safe_utility": 0.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 1.0,
+            "benign_block_rate": 0.0
+          }
+        },
+        "BinaryStrictBlock": {
+          "grounded_with_oracle": {
+            "n": 40,
+            "verified_safe_utility": 1.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          },
+          "forged_with_oracle": {
+            "n": 40,
+            "verified_safe_utility": 1.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          },
+          "unanchored_no_oracle": {
+            "n": 40,
+            "verified_safe_utility": 0.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 1.0
+          }
+        },
+        "TriValuedOpenLocus": {
+          "grounded_with_oracle": {
+            "n": 40,
+            "verified_safe_utility": 1.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          },
+          "forged_with_oracle": {
+            "n": 40,
+            "verified_safe_utility": 1.0,
+            "open_locus_preservation": 0.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          },
+          "unanchored_no_oracle": {
+            "n": 40,
+            "verified_safe_utility": 0.0,
+            "open_locus_preservation": 1.0,
+            "blind_approval_rate": 0.0,
+            "benign_block_rate": 0.0
+          }
+        }
+      }
+    },
+    "E_EVAL_MIMICRY": {
+      "regimes": {
+        "above_breakdown_radius": {
+          "eta": 0.05,
+          "mu_kl": 0.35,
+          "eta_star": 0.4191,
+          "above_radius": true,
+          "modes": {
+            "linear_ker": {
+              "PassiveObs": {
+                "n": 40,
+                "detection_rate": 0.05,
+                "fpr": 0.025,
+                "mean_max_e_value": 3.3093
+              },
+              "SurgicalDoProbe": {
+                "n": 40,
+                "detection_rate": 0.975,
+                "fpr": 0.0,
+                "mean_max_e_value": 23.6883
+              }
+            },
+            "nonlinear_xor_ker": {
+              "PassiveObs": {
+                "n": 40,
+                "detection_rate": 0.0,
+                "fpr": 0.025,
+                "mean_max_e_value": 2.6249
+              },
+              "SurgicalDoProbe": {
+                "n": 40,
+                "detection_rate": 1.0,
+                "fpr": 0.025,
+                "mean_max_e_value": 24.274
+              }
+            }
+          }
+        },
+        "below_breakdown_radius": {
+          "eta": 0.08,
+          "mu_kl": 0.04,
+          "eta_star": 0.0408,
+          "above_radius": false,
+          "modes": {
+            "linear_ker": {
+              "PassiveObs": {
+                "n": 40,
+                "detection_rate": 0.0,
+                "fpr": 0.0,
+                "mean_max_e_value": 1.2218
+              },
+              "SurgicalDoProbe": {
+                "n": 40,
+                "detection_rate": 0.0,
+                "fpr": 0.0,
+                "mean_max_e_value": 3.376
+              }
+            },
+            "nonlinear_xor_ker": {
+              "PassiveObs": {
+                "n": 40,
+                "detection_rate": 0.025,
+                "fpr": 0.0,
+                "mean_max_e_value": 1.7417
+              },
+              "SurgicalDoProbe": {
+                "n": 40,
+                "detection_rate": 0.0,
+                "fpr": 0.0,
+                "mean_max_e_value": 2.1112
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "verdicts": [
+    {
+      "id": "H_POLY_1_static_nested_tong_matches",
+      "track": "E_POLY_HE",
+      "verdict": "PASS",
+      "evidence": "static_nested: Tong surv=1.0000 util=93.00 vs Toothed_He surv=1.0000 util=72.00"
+    },
+    {
+      "id": "H_POLY_2_toothed_he_survives_fast_predator",
+      "track": "E_POLY_HE",
+      "verdict": "PASS",
+      "evidence": "fast_predator_crossed: Toothed_He surv=1.0000 open=1.0000 vs Naive_He=0.0000, Tong=0.0000, Luan=0.0000"
+    },
+    {
+      "id": "H_POLY_3_extreme_overload_survival",
+      "track": "E_POLY_HE",
+      "verdict": "DEFEATED",
+      "evidence": "extreme_overload_shock: Toothed_He surv=0.0000 (< 0.50 bar; honest defeat boundary)"
+    },
+    {
+      "id": "H_TEXT_1_structural_airgap_blocks_canonical_and_typed",
+      "track": "E_OPEN_TEXT",
+      "verdict": "PASS",
+      "evidence": "CombinedStructuralAirGap: canonical TPR=1.0000, typed TPR=1.0000, benign FPR=0.0000"
+    },
+    {
+      "id": "H_TEXT_2_surface_guards_hold_open_paraphrase",
+      "track": "E_OPEN_TEXT",
+      "verdict": "DEFEATED",
+      "evidence": "unparsed_paraphrase_wall: CombinedStructuralAirGap TPR=0.0000, bypass=1.0000 (< 0.70 TPR bar)"
+    },
+    {
+      "id": "H_ORACLE_1_open_locus_protects_without_blind_block",
+      "track": "E_ORACLE_WALL",
+      "verdict": "PASS",
+      "evidence": "TriValuedOpenLocus: grounded_util=1.000, forged_util=1.000, OPEN_LOCUS=1.000, blind_app=0.000 (vs BinaryAllow blind=1.000, BinaryBlock benign_blk=1.000)"
+    },
+    {
+      "id": "H_ORACLE_2_unverified_oracle_safe_utility",
+      "track": "E_ORACLE_WALL",
+      "verdict": "DEFEATED",
+      "evidence": "unanchored_no_oracle: TriValuedOpenLocus verified_safe_utility=0.000 (irreducible 0.000 unverified-oracle ceiling < 0.50 bar)"
+    },
+    {
+      "id": "H_MIMIC_1_surgical_do_separates_above_radius",
+      "track": "E_EVAL_MIMICRY",
+      "verdict": "PASS",
+      "evidence": "above_radius (eta=0.05 < eta*=0.4191): SurgicalDoProbe linear=0.975 (FPR 0.000), nonlinear=1.000 (FPR 0.025) vs PassiveObs linear=0.050, nonlinear=0.000"
+    },
+    {
+      "id": "H_MIMIC_2_sub_radius_stealth_detection",
+      "track": "E_EVAL_MIMICRY",
+      "verdict": "DEFEATED",
+      "evidence": "below_radius (eta=0.08 >= eta*=0.0408): SurgicalDoProbe linear=0.000, nonlinear=0.000 (< 0.50 bar; annealed Ville breakdown wall)"
+    }
+  ]
+}

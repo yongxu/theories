@@ -24,6 +24,7 @@ EXPECTED_L0_16 = [
     "述", "愿",
 ]
 EXPECTED_L0_PLUS_2 = ["混", "并"]
+EXPECTED_L0_PLUS_CALC_5 = ["导", "夹", "逼", "指", "取对"]
 EXPECTED_WAVE1_3 = ["先", "隔", "互饲"]
 EXPECTED_WAVE2_5 = ["对易", "扰测", "换位", "序守", "溯复"]
 EXPECTED_NEW_8_HEAD_GLYPHS = ["先", "隔", "饲", "易", "扰", "换", "序", "溯"]
@@ -204,6 +205,18 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         "溯复 must declare E-QUANTUM-NO-CLASSICAL-PINSKER guardrail",
     )
 
+    l0c_entries = canon["l0_plus_calculus_atoms"]
+    l0c_glyphs = [e["glyph"] for e in l0c_entries]
+    require(
+        l0c_glyphs == EXPECTED_L0_PLUS_CALC_5,
+        f"L0+ calculus atoms mismatch: {l0c_glyphs}",
+    )
+    require("微" not in l0c_glyphs, "微 must remain reserved for 微子/微域")
+    require(
+        set(l0c_glyphs).isdisjoint(w1_glyphs) and set(l0c_glyphs).isdisjoint(w2_glyphs),
+        "Collision detected between L0+ calculus atoms and Wave 1/Wave 2 ops",
+    )
+
     walls = [w["glyph"] for w in canon["four_wall_guardrail"]["walls"]]
     require(walls == EXPECTED_WALLS_5, f"Four-wall + Eff mismatch: {walls}")
 
@@ -229,9 +242,14 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         | set(l0p_glyphs)
         | set(w1_glyphs)
         | set(w2_glyphs)
+        | set(l0c_glyphs)
         | set(walls)
         | set(verdicts)
         | {e["glyph"] for e in canon["execution_sandbox_chronicle_ops"]}
+    )
+    require(
+        set(l0c_glyphs).isdisjoint(set(l0_glyphs) | set(l0p_glyphs) | set(walls) | set(verdicts)),
+        "Collision between L0+ calculus atoms and active canon sets",
     )
     require(
         active_all.isdisjoint(retired),
@@ -278,6 +296,7 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
     return {
         "l0": set(l0_glyphs),
         "l0_plus": set(l0p_glyphs),
+        "l0_plus_calc": set(l0c_glyphs),
         "wave1": set(w1_glyphs),
         "wave2": set(w2_glyphs),
         "walls": set(walls),
@@ -480,7 +499,7 @@ def main() -> int:
     print(
         "[PASS] verify_wen4_spec.py | "
         f"canon={canon['canon_version']} (daoli-kernel-v2 / FullGlyphDelta lossless, 0 bitmask compression) | "
-        f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} "
+        f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} Calc(F7)={len(canon_sets['l0_plus_calc'])} "
         f"Wave1={len(canon_sets['wave1'])} Wave2(F6)={len(canon_sets['wave2'])} | "
         f"grammar={grammar['grammar_version']} (8+4 forms, 5 idioms, 9-lvl prec) | "
         "kangxi=214 radicals / 79 glyphs (readonly_ui_lens_only=true, 運=辶+軍 verified) | "

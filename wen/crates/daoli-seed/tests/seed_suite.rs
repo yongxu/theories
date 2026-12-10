@@ -24,12 +24,13 @@ fn op0_manifest() {
     assert_eq!(v.get("axioms").and_then(|x| x.usize().ok()), Some(0));
     assert_eq!(v.list("s0_atoms").len(), 16);
     assert_eq!(v.list("l0_plus_atoms").len(), 2);
+    assert_eq!(v.list("l0_plus_calculus_atoms").len(), 5);
     assert_eq!(v.list("four_walls").len(), 4);
     assert_eq!(v.list("four_wall_guardrail").len(), 5);
     assert_eq!(v.list("scale_subops").len(), 4);
     assert_eq!(v.list("causal_poset_feedback_ops").len(), 3);
     assert_eq!(v.list("l0_plus_plus_quantum_ops").len(), 5);
-    assert_eq!(v.list("ops").len(), 16);
+    assert_eq!(v.list("ops").len(), 17);
 }
 
 #[test]
@@ -360,4 +361,54 @@ fn seed_adv1_4bug_regressions() {
         vac_tx.get("report").and_then(|r| r.str("tear_code")),
         Some("VACUOUS_CONFLICT")
     );
+}
+
+#[test]
+fn op16_f7_calculus_and_domain_guards() {
+    let diff_ok = call(
+        16,
+        r#"{"mode":"diff_ring","target":"x","expr":{"op":"mul","left":{"op":"pow","arg":{"op":"var","name":"x"},"exp":2},"right":{"op":"add","left":{"op":"var","name":"x"},"right":{"op":"const","val":"3/2"}}},"env":{"x":"2"}}"#,
+    );
+    assert_eq!(diff_ok.get("ok"), Some(&V::Bool(true)), "{diff_ok:?}");
+    assert_eq!(diff_ok.str("verdict"), Some("定"));
+    assert_eq!(diff_ok.get("eq_verified"), Some(&V::Bool(true)));
+    assert_eq!(diff_ok.str("symbolic_val"), Some("14"));
+    assert_eq!(diff_ok.str("symbolic_deriv_val"), Some("18"));
+    assert!(diff_ok.get("delta").is_some());
+
+    let diff_guard = call(
+        16,
+        r#"{"mode":"diff_ring","target":"x","expr":{"op":"ln","arg":{"op":"var","name":"x"}},"env":{"x":"0"}}"#,
+    );
+    assert_eq!(diff_guard.get("ok"), Some(&V::Bool(false)), "{diff_guard:?}");
+    assert_eq!(diff_guard.str("error_code"), Some("DOMAIN_GUARD_NONPOS_LN"));
+    assert_eq!(diff_guard.str("verdict"), Some("悖"));
+
+    let eta_lt = call(
+        16,
+        r#"{"mode":"compare_eta_star","relation":"lt","mu":{"lo":"693/1000","hi":"694/1000"},"eta":"1/2"}"#,
+    );
+    assert_eq!(eta_lt.get("ok"), Some(&V::Bool(true)), "{eta_lt:?}");
+    assert_eq!(eta_lt.str("verdict"), Some("定"));
+
+    let eta_yu = call(
+        16,
+        r#"{"mode":"compare_eta_star","relation":"lt","mu":{"lo":"693/1000","hi":"694/1000"},"eta":"3/2"}"#,
+    );
+    assert_eq!(eta_yu.get("ok"), Some(&V::Bool(true)), "{eta_yu:?}");
+    assert_eq!(eta_yu.str("verdict"), Some("逾"));
+
+    let overlap_que = call(
+        16,
+        r#"{"mode":"compare","relation":"lt","lhs":{"lo":"0","hi":"1"},"rhs":{"lo":"1/2","hi":"3/2"}}"#,
+    );
+    assert_eq!(overlap_que.get("ok"), Some(&V::Bool(true)), "{overlap_que:?}");
+    assert_eq!(overlap_que.str("verdict"), Some("缺"));
+
+    let kl_ok = call(
+        16,
+        r#"{"mode":"kl_div","p":["1","0"],"q":["1/2","1/2"],"terms":20,"bits_p":64}"#,
+    );
+    assert_eq!(kl_ok.get("ok"), Some(&V::Bool(true)), "{kl_ok:?}");
+    assert_eq!(kl_ok.str("verdict"), Some("定"));
 }

@@ -202,8 +202,11 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c13', title: '拿之五态', verdictSub: '五态完备', leanExport: false },
     { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', leanExport: false },
     { id: 'c14', title: '混并硬币', verdictSub: '定', leanExport: true },
-    { id: 'c16', title: '先隔互饲录', verdictSub: '定', leanExport: true },
-    { id: 'c17', title: '量子扰测录', verdictSub: '定', leanExport: true },
+    { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
+    { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
+    { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
+    { id: 'c19', title: '先隔互饲录', verdictSub: '定', leanExport: true },
+    { id: 'c20', title: '量子扰测录', verdictSub: '定', leanExport: true },
   ];
 
   for (const item of expectedChecks) {
@@ -240,6 +243,23 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   const f5Text = doc.collectText(doc.getElementById('w4-f5-panel'));
   assert.ok(f5Text.includes('TV = 1/2'), 'F5 panel must display exact TV = 1/2');
   assert.ok(f5Text.includes('1/4') && f5Text.includes('0/1'), 'F5 panel must render exact BigRat fractions 1/4 and 0/1');
+
+  // Verify F7 Calculus & `归图` Provenance panel on c16 / c17 / c18
+  doc.getElementById('w4-preset-c16').dispatch('click');
+  doc.getElementById('w4-f7-eval-btn').dispatch('click');
+  const f7Text16 = doc.collectText(doc.getElementById('w4-f7-panel'));
+  assert.ok(f7Text16.includes('导(微分环)') && f7Text16.includes('INTERVAL_OVERLAP_UNSEPARATED'));
+  assert.ok(f7Text16.includes('DOMAIN_GUARD_NONPOS_LN'));
+
+  doc.getElementById('w4-preset-c18').dispatch('click');
+  const c18Res = ctrl.state.sessionResult;
+  assert.equal(c18Res.kernel_v2_cert.uses_host_analysis, true);
+  assert.equal(c18Res.kernel_v2_cert.lean4_export_error, 'E-EXPORT-HOST-AXIOMS');
+  const guituText18 = doc.collectText(doc.getElementById('w4-guitu-panel'));
+  assert.ok(guituText18.includes('uses_host_analysis=true') && guituText18.includes('E-EXPORT-HOST-AXIOMS'));
+  assert.ok(guituText18.includes('Dao.Analysis.Dynamics.smoothStepDescent'));
+  doc.getElementById('w4-export-lean-btn').dispatch('click');
+  assert.ok(doc.getElementById('w4-lean-out').textContent.includes('E-EXPORT-HOST-AXIOMS'));
 
   // Verify Turing step axis & fuel exhaustion on `更相减损运` (c08)
   doc.getElementById('w4-preset-c08').dispatch('click');
@@ -310,19 +330,19 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(evaluateDeterministicWen4(neg15).error_code, 'E-WEN4-PRONOUN-AMBIG');
   assert.equal(evaluateDeterministicWen4('立定域曰器(储)。').error_code, 'E-WEN4-BRACKET-FORBIDDEN');
 
-  // Verify Wave 1 (`c16`: 先/隔/互饲) & Wave 2 (`c17`: 对易/扰测/换位/序守/溯复)
-  doc.getElementById('w4-preset-c16').dispatch('click');
-  const res16 = ctrl.state.sessionResult;
-  assert.ok(res16.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '定'));
-  assert.ok(res16.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '悖'));
-  assert.ok(res16.transitions.some((t) => t.glyph === '互饲曰' && t.delta_phi.verdict === '逾'));
+  // Verify Wave 1 (`c19`: 先/隔/互饲) & Wave 2 (`c20`: 对易/扰测/换位/序守/溯复)
+  doc.getElementById('w4-preset-c19').dispatch('click');
+  const res19 = ctrl.state.sessionResult;
+  assert.ok(res19.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '定'));
+  assert.ok(res19.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '悖'));
+  assert.ok(res19.transitions.some((t) => t.glyph === '互饲曰' && t.delta_phi.verdict === '逾'));
 
-  doc.getElementById('w4-preset-c17').dispatch('click');
-  const res17 = ctrl.state.sessionResult;
-  const ludersIdx = res17.transitions.findIndex((t) => t.glyph === '扰测曰');
-  assert.ok(ludersIdx >= 0, 'Must find 扰测曰 in c17');
+  doc.getElementById('w4-preset-c20').dispatch('click');
+  const res20 = ctrl.state.sessionResult;
+  const ludersIdx = res20.transitions.findIndex((t) => t.glyph === '扰测曰');
+  assert.ok(ludersIdx >= 0, 'Must find 扰测曰 in c20');
   assert.equal(
-    res17.transitions[ludersIdx].write_footprint.includes_measurement_backaction,
+    res20.transitions[ludersIdx].write_footprint.includes_measurement_backaction,
     true,
     'Wave 2 扰测曰 MUST mark write_footprint.includes_measurement_backaction === true',
   );
@@ -332,11 +352,11 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     'Center waterfall header must display mandatory measurement back-action write',
   );
   assert.ok(
-    res17.transitions.some((t) => t.delta_phi.error_code === 'E-QUANTUM-NO-CLASSICAL-PINSKER'),
-    'Wave 2 c17 must expose E-QUANTUM-NO-CLASSICAL-PINSKER guardrail on 溯复曰',
+    res20.transitions.some((t) => t.delta_phi.error_code === 'E-QUANTUM-NO-CLASSICAL-PINSKER'),
+    'Wave 2 c20 must expose E-QUANTUM-NO-CLASSICAL-PINSKER guardrail on 溯复曰',
   );
 
-  console.log('PASS [2/6] 5 genres + Wave 1/2 (10 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
+  console.log('PASS [2/6] 5 genres + Wave 1/2/3 (13 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
 }
 
 function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
@@ -537,27 +557,31 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     liveDoc.collectText(liveDoc.getElementById('w4-zoom-subtape')).includes('[L0#1]'),
     'Live WASM ZoomSpan atomic drilldown must render L0 micro-frames',
   );
-  // Verify live WASM Op 16 (Wave 1 Causal Poset / Feedback) & Op 17 (Wave 2 Q(√2, i) F6)
-  const op16 = liveCallOp(16, {
+  // Verify live WASM Op 16 (F7/导), Op 17 (Wave 1 Causal Poset / Feedback) & Op 18 (Wave 2 Q(√2, i) F6)
+  const liveC17 = liveCtrl.loadPreset('c17');
+  assert.equal(liveC17.f7_report.source_mode, 'LIVE_SEED_WASM_OP16');
+  assert.equal(liveC17.f7_report.overlap_compare.verdict, '缺');
+  assert.equal(liveC17.f7_report.domain_guard.error_code, 'DOMAIN_GUARD_NONPOS_LN');
+
+  const op17 = liveCallOp(17, {
     mode: 'cyclic_feedback',
     g12: '1/2',
     g21: '1/3',
     b1: '1',
     b2: '1',
   });
-  assert.equal(op16.ok, true, 'Live WASM Op 16 cyclic_feedback must succeed');
-  assert.equal(op16.stable, true);
-  assert.deepEqual(op16.fixed_point, ['9/5', '8/5']);
+  assert.equal(op17.ok, true, 'Live WASM Op 17 cyclic_feedback must succeed');
+  assert.equal(op17.stable, true);
+  assert.deepEqual(op17.fixed_point, ['9/5', '8/5']);
 
-  const op17 = liveCallOp(17, { mode: 'luders_measure', rho: 'plus' });
-  assert.equal(op17.ok, true, 'Live WASM Op 17 luders_measure must succeed');
-  assert.equal(op17.includes_measurement_backaction, true);
-  assert.equal(op17.disturbed, true);
+  const op18 = liveCallOp(18, { mode: 'luders_measure', rho: 'plus' });
+  assert.equal(op18.ok, true, 'Live WASM Op 18 luders_measure must succeed');
+  assert.equal(op18.includes_measurement_backaction, true);
+  assert.equal(op18.disturbed, true);
 
-  const op17Bell = liveCallOp(17, { mode: 'bell_chsh' });
-  assert.equal(op17Bell.ok, true, 'Live WASM Op 17 bell_chsh must succeed');
-  assert.equal(op17Bell.exceeds_classical_bound, true);
-
+  const op18Bell = liveCallOp(18, { mode: 'bell_chsh' });
+  assert.equal(op18Bell.ok, true, 'Live WASM Op 18 bell_chsh must succeed');
+  assert.equal(op18Bell.exceeds_classical_bound, true);
   const kernelV2WasmPath = path.join(WEB_DIR, 'dist/daoli_kernel_v2_wasm.wasm');
   let kv2Note = '';
   if (existsSync(kernelV2WasmPath)) {
@@ -565,7 +589,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 10-preset + Op16/17 E2E + ZoomSpan atomic drilldown verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 13-preset E2E + F7/归图 + Op17/18 + ZoomSpan verified`);
 }
 
 async function main() {

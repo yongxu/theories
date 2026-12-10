@@ -261,10 +261,10 @@ fn wave2_quantum_f6_commute_backaction_commutant_chsh_seq_petz() {
 fn wave12_op16_op17_op10_bracketless_alpha_and_exact_replay() {
     let mut eng = SeedEngine::new();
 
-    // Op 16 alpha-renamed spacelike & cyclic feedback
+    // Op 17 alpha-renamed spacelike & cyclic feedback
     let r16_sp = call_engine(
         &mut eng,
-        16,
+        17,
         &V::object(&[
             ("session_id", V::from("w12")),
             ("mode", V::from("spacelike_claim")),
@@ -284,10 +284,10 @@ fn wave12_op16_op17_op10_bracketless_alpha_and_exact_replay() {
     assert_eq!(r16_sp.get("is_spacelike"), Some(&V::Bool(true)));
     assert_eq!(r16_sp.str("verdict"), Some("定"));
 
-    // Op 17 Lüders back-action footprint enforcement
+    // Op 18 Lüders back-action footprint enforcement
     let r17_lud = call_engine(
         &mut eng,
-        17,
+        18,
         &V::object(&[
             ("session_id", V::from("w12")),
             ("mode", V::from("luders_measure")),
@@ -307,17 +307,17 @@ fn wave12_op16_op17_op10_bracketless_alpha_and_exact_replay() {
         Some(&V::Bool(true))
     );
 
-    // Op 17 Bell CHSH + Petz refusal
+    // Op 18 Bell CHSH + Petz refusal
     let r17_bell = call_engine(
         &mut eng,
-        17,
+        18,
         &V::object(&[("session_id", V::from("w12")), ("mode", V::from("bell_chsh"))]),
     );
     assert_eq!(r17_bell.get("exceeds_classical_bound"), Some(&V::Bool(true)));
 
     let r17_petz = call_engine(
         &mut eng,
-        17,
+        18,
         &V::object(&[
             ("session_id", V::from("w12")),
             ("mode", V::from("petz_recovery")),

@@ -5,6 +5,7 @@ import Dao.Analysis.Synthesis
 import Dao.Analysis.QuantitativeLift
 import Dao.Analysis.RationalStochasticSlice
 import Dao.Analysis.QuantumExactSlice
+import Dao.Analysis.RationalIntervalSlice
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -34,4 +35,8 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   Type I commutant local-blind drain (`commutantKrausPreservesLocalPartialTrace`,
   `commutantDrainBlindToLocalWitness`), exact Bell CHSH `2√2` holonomy, sequential-product fixed
   face invariance, and Z-dephasing Petz recovery residual witness.
+- `Dao.Analysis.RationalIntervalSlice`: outward-rounded dyadic rational interval arithmetic (`F7`),
+  decidable interval separation & overlap obstruction, and computable Taylor bounds for `Real.exp`
+  (`指`), `Real.log` (`取对`), `η* = e^μ - 1`, and `klDiv` (`ratEtaStarIntervalSound`,
+  `ratKlIntervalSound`).
 -/

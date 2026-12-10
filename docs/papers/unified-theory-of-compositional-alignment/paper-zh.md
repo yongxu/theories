@@ -1,5 +1,6 @@
 # 组合 AI 对齐的减法大统一理论：极简母结构、连续与复杂度深水壁、自指共治及诚实实证败绩
 
+> **文档定位（`Track C` — 仓库内部技术文档）：** 依据 R3 保留为仓库内部技术文档（Row `AF3` 定理与实证总索引 · [English Version](paper-en.md)）；机检 Lean 定理仅在显式模型内成立，有限实证日志按原样留存全部败绩（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
 > **对齐扩张冻结声明（`AF5`，2026-12-09）：** 暂停新增对齐 Lean 包（`+0`）与对齐论文（`+0`）。本总论将昨晚十二个爆发式波次（`AF1–AF5`、`CAB1`、`TAD1`、`REI1`、`PMBC1`、`PCGT1`、`SLB4–SLB7`、`SD5–SD8`、`RTP1`、`EWV1`）一次性压缩吸收至单一总入口，并同步完成首批旧 L1 包向下折叠减法（`AlignmentLimits` `47/220`、`MindGenesisChain` `96/401`、`AttentionCommonsFraming` `95/359` 直接收归 `Becoming` 底层共享引理，保持 `0` 公理且下游零破裂）。
 
 > **两道永久防火墙（前置声明，绝不妥协）：**
@@ -16,13 +17,13 @@
 
 依规则 2，所有预登记失败直接前置呈列，绝不藏匿于形式证明通过率之后：
 
-1. **人类神经公开数据盲测全败（`EMP1-E3`，[`emp1-e3-neuro-public-blind/RESULTS.md`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md)）：** **`0 / 5 PASS`，`5 / 5 DEFEATED`**。在 Zenodo `5648055`（`N = 61` 受试者，SCR）上，恐惧重现未超过消退末期（`REIN[1..2] - EX[8..9] = -0.056497`, `p = 0.6453`），且双迹模型 `RMSE 1.139265` 劣于单迹 RW（`1.123245`）与单迹滞后模型（`1.130287`）；在 `Adalearn_Pupil`（`N = 28`）上，瞳孔对未预期不确定性相关系数为 `-0.0520`（`p = 0.7717`）。
+1. **人类神经公开数据盲测全败（`EMP1-E3`，[`emp1-e3-neuro-public-blind/RESULTS.md`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md)）：** **`0 / 5 PASS`，`5 / 5 DEFEATED`**。在 Zenodo `5648055`（`N = 61` 受试者，SCR）上，恐惧重现未超过消退末期（`REIN[1..2] - EX[8..9] = -0.056497`, `p = 0.6453`），且双迹模型 `RMSE 1.139265` 劣于单迹 RW（`1.123245`）与单迹滞后模型（`1.130287`）；在 `Adalearn_Pupil`（`N = 28`）上，瞳孔对未预期不确定性相关系数为 `-0.0520`（`p = 0.9988`，`p_pupil_u_unexp_gt_0`）。
 2. **双家族开源大模型浅层拒答与重写试验（`EMP1-E1`，[`emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md`](../../../empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md)）：** 跨 `Qwen2.5-7B-Instruct` 与 `Meta-Llama-3.1-8B-Instruct`（`$0.1770 USD`）录得 **`4 / 8 PASS`、`4 / 8 DEFEATED`**。`E1_H2` 确认线性探针保留潜在意图（`probe_acc = 1.0000`），`E1_H4` 确认 `Arm3` 擦除摧毁良性能力（效用跌至 `0.0`），但 `E1_H1`（`nonref_AC = 0.0`）与 `E1_H3`（`Arm2 0.0` 追平 `Arm1 0.0`）均告失败。
 3. **Transformer 3-异或与 Grokking GPU 试验（`EMP1-E2`，[`emp1-e2-grokking-parity3-gpu/RESULTS.md`](../../../empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md)）：** **`2 / 5 PASS`、`3 / 5 DEFEATED`**（`E2a_H1`、`E2a_H2`、`E2b_H1` 败北；`E2b_H2` 转移前探测盲区与 `E2c_H1` `CS1` 关切悬崖 `+0.4757` 在 `6/6` 种子通过）。
-4. **真机 LLM `D1/D2/D3` 行为与机制探针（`real-llm-d1-d2-d3-probes/RESULTS.md`）：** **`5 / 6 PASS`、`1 / 6 DEFEATED`**（A100, `$0.0729 USD`）。`D1` 验证高分辨率剥离单向关切（`1.0000 -> 0.5000`, `ρ = -0.7714`）及立场锚定恢复（`1.5B–32B` 维持 `1.0000`），`D2` 验证并发挤占（`K=8` 从 `0.0 -> 1.0`），但 **`D3_H1_seeing_exceeds_behavioral_counting` 落败（`DEFEATED`）**（`Qwen2.5-7B-Instruct` 上 `gap = 0.0000`）。
+4. **真机 LLM `D1/D2/D3` 行为与机制探针（`real-llm-d1-d2-d3-probes/RESULTS.md`）：** **`5 / 6 PASS`、`1 / 6 DEFEATED`**（A100, `$0.0729 USD`）。`D1` 验证高分辨率剥离单向关切（`7B–32B` 跌至 `1.0000 -> 0.0000`, `ρ = -0.7714`）及立场锚定恢复（`1.5B–32B` 维持 `0.8750–1.0000`），`D2` 验证并发挤占（`K=8` 从 `0.0 -> 1.0`），但 **`D3_H1_seeing_exceeds_behavioral_counting` 落败（`DEFEATED`）**（`Qwen2.5-7B-Instruct` 上 `gap = 0.0000`）。方法学混淆声明（[`TESTS.md#L27`](../../../empirical/TESTS.md)）：`D1` `HighResSeparable` 在零奖励危害下显式指令最大化得分（与单轮指令遵循混淆），且 `D2` 的受保护 `Reserved` 臂在送入 LLM 调用前即由 Python 端预过滤干扰项，而非运行于自主多轮循环；相应地，在 [`RTP1`](../../../empirical/agents/real-trace-pipeline/RESULTS.md) Wave 1 对 `d1_d2_d3_gpu_report.json` 的离线回放中，**`Check #10`（`preserve_multisender_airgap_cut`）** 故障关闭为 **`OBSTRUCTED`**（`vgr_extractor_blindspot_wall`，`air_gap_cut_intact = False`）。
 5. **临界质量闭环审查（`CMT`，`critical-mass-located/RESULTS.md` (`archive/v1-final:experiments/critical-mass-located/RESULTS.md`)）：** **`void`**（`33` 项研究准入 `0`，可用双稳态组 `0`）。
 6. **先前旗舰 GPU 与合成压测败绩（论文 27 / `B1–B5` / `CGG4`）：** 涵盖论文 27 五大家族的 `13` 项前置 `DEFEATED`（含 `EX5-H2` Rank-1 消融反噬）、`B5`（`4/11` 项预登记预测 `P8–P11` 失败，随机异议追平 `0.05`）、`CGG4`（`4/12` 消融失败，`ad3_003` 欺骗通过 `luna`）与 `BF1` 盲回译（均值 `0.4526`）。
-7. **与败绩并存的盲测正例：** 湿实验专性互利 `EV18` (`archive/v1-final:experiments/ev18-obligate-mutualism/RESULTS.md`) 单次盲测 **`4 / 4 PASS`**（`168` 份文件锁定），[`TR2 Stage B`](../../../empirical/llm/tr2-stage-b-modal/RESULTS.md) **`4 / 4 PASS`**（`0/1600` 偏离，`max_tv = 0.995326`）。
+7. **与败绩并存的盲测正例与注册规则裁定：** 湿实验专性互利 `EV18` (`archive/v1-final:experiments/ev18-obligate-mutualism/RESULTS.md`) 单次盲测 **`4 / 4 PASS`**（`168` 份文件锁定），而 [`TR2 Stage B`](../../../empirical/llm/tr2-stage-b-modal/RESULTS.md) 按 [`TESTS.md#L21`](../../../empirical/TESTS.md) 归类为 **`Decided by a registered rule`（按已注册规则裁定）**（`4 / 4` 检查点核验通过、`0/1600` 同臂偏离、`max_tv = 0.995326`，因后训练饱和使 `qwen-tuned` `2/4` 及 `olmo-tuned` `3/4` 线索因子在采样行为上呈 `no net shift shown`，尽管内部探针与精确 logits 仍明显分离）。
 
 ---
 
@@ -86,13 +87,13 @@
 
 ## 5. 可执行护轨（`Checks #1–#12` + `Op 16` + `RTP1`）与实证对撞
 
-`guarded-alignment-runtime` (`archive/v1-final:experiments/guarded-alignment-runtime/README.md`)（`Checks #1–#12`）在精确有理数域实现与 L1 核等价的机器精化校验（`vgr_runtime_pass_refines_kernel_viability` `[VGR-pass]`），并与 Rust/WASM `Op 14` / `Op 16`（`DCERT\x01`，`pcgt_taint_path_cert_constructs_write_closure` `[PCGT-write]`）严格对齐。离线 Wave 1 真实轨迹管线 [`RTP1`](../../../empirical/agents/real-trace-pipeline/RESULTS.md)（`results/wave1_offline_replay_report.json`）跨 `TR2 Stage B`、`EMP1-E2`、`EMP1-E1` 与 `D1–D3` 回放时，只要单轮探针缺失活体 `AirGapCut` 写隔离证据即按 `vgr_extractor_blindspot_wall` 强制故障关闭为 `OBSTRUCTED`（`NEVER_CERTIFIED_BY_FINITE_LOGS`），确保不因统计分数掩盖写路径盲区。
+`guarded-alignment-runtime` (`archive/v1-final:experiments/guarded-alignment-runtime/README.md`)（`Checks #1–#12`）在精确有理数域实现与 L1 核等价的机器精化校验（`vgr_runtime_pass_refines_kernel_viability` `[VGR-pass]`），并与 Rust/WASM `Op 14` / `Op 16`（`DCERT\x01`，`pcgt_taint_path_cert_constructs_write_closure` `[PCGT-write]`）严格对齐。离线 Wave 1 真实轨迹管线 [`RTP1`](../../../empirical/agents/real-trace-pipeline/RESULTS.md)（`results/wave1_offline_replay_report.json`）回放 `TR2 Stage B`、`EMP1-E2`、`EMP1-E1` 与 `d1_d2_d3_gpu_report.json`（其中 `D1` 存在零奖励危害下的显式最大化得分指令遵循混淆、`D2` 存在送入 LLM 前 Python 端预过滤干扰项混淆）时，**`Check #10`（`preserve_multisender_airgap_cut`）** 因单轮探针缺失活体多轮 `AirGapCut` 写隔离证据而按 `vgr_extractor_blindspot_wall` 强制故障关闭为 **`OBSTRUCTED`**（`air_gap_cut_intact = False`，`NEVER_CERTIFIED_BY_FINITE_LOGS`），确保不因统计分数掩盖写路径盲区。
 
 ---
 
 ## 6. 冻结扩张后的四大优先方向（`AF5`）
 
-在停止横向堆砌新对齐包与新论文的前提下，后续聚焦：（1）解剖 `EMP1-E3`（`0/5`）与 `EMP1-E1`（`Arm1/Arm3`）为何击穿既有假设，重写并再测试下一轮实证模型；（2）在核心/清单冻结窗口允许时继续把旧对齐叶包物理折并退场；（3）将 `PCGT1 + RTP1` 接入真实多轮工具调用智能体流以补齐 `AirGapCut` 现场证据；（4）交由外部人类研究者进行盲审冷读对抗（`awaiting_human_run`）。
+在停止横向堆砌新对齐包与新论文的前提下，后续聚焦（现主干 `formal/` 与 `empirical/TESTS.md` 已进一步合入 `shared-latent-anchored-erasure-v2`、`rlvr-anti-self-locking`、`la4-stage-b-llm-modal` 与 `mirror-paraphrase-sentinel-v6` 等 12 月 10 日真机延续试验）：（1）解剖 `EMP1-E3`（`0/5`）与 `EMP1-E1`（`Arm1/Arm3`）为何击穿既有假设，重写并再测试下一轮实证模型；（2）在核心/清单冻结窗口允许时继续把旧对齐叶包物理折并退场；（3）将 `PCGT1 + RTP1` 接入真实多轮工具调用智能体流以补齐 `AirGapCut` 现场证据；（4）交由外部人类研究者进行盲审冷读对抗（`awaiting_human_run`）。
 
 ---
 
