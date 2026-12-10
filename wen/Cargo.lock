@@ -127,6 +127,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-wen-core"
+version = "0.1.0"
+dependencies = [
+ "daoli-kernel-v2",
+]
+
+[[package]]
+name = "daoli-wen-ti"
+version = "0.1.0"
+
+[[package]]
 name = "daoli-wen4-elab"
 version = "0.1.0"
 dependencies = [

@@ -715,6 +715,37 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Witnesses.concurrentReserveDrain' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Witnesses.concurrentReserveDrain
 
+-- `Dao.Core.CausalCompression` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.CausalCompression.minimalCausalQuotientUniversal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.minimalCausalQuotientUniversal
+
+/-- info: 'Dao.Core.CausalCompression.paretoFrontierNoGlobalCodebook' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.paretoFrontierNoGlobalCodebook
+
+/-- info: 'Dao.Core.CausalCompression.coalescenceLeverageThresholdIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.coalescenceLeverageThresholdIff
+
+/-- info: 'Dao.Core.CausalCompression.hierarchicalCompressionBeatsFlat' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.hierarchicalCompressionBeatsFlat
+
+/-- info: 'Dao.Core.CausalCompression.alphaRepresentationInvariance' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.alphaRepresentationInvariance
+
+/-- info: 'Dao.Core.CausalCompression.noUltimateStaticCodebook' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.noUltimateStaticCodebook
+
+/-- info: 'Dao.Core.CausalCompression.degenerateConstantNotFaithful' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.degenerateConstantNotFaithful
+
+/-- info: 'Dao.Core.CausalCompression.coCauseCorrelationTornBySurgery' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.coCauseCorrelationTornBySurgery
+
+/-- info: 'Dao.Core.CausalCompression.zeroLeverageAliasNotOptimal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.zeroLeverageAliasNotOptimal
+
+/-- info: 'Dao.Core.CausalCompression.crossedContextNoSingleOptimalCodebook' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CausalCompression.crossedContextNoSingleOptimalCodebook
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1132,6 +1163,66 @@ info: 'Dao.Learning.MultiEigenvalueEoS.multiEosDynamicsNotEntailsNormative' depe
 -/
 #guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosDynamicsNotEntailsNormative
 
+-- `Dao.Learning.CompressionBridge`
+/--
+info: 'Dao.Learning.CompressionBridge.grokkingPhaseTransitionInstantiatesCausalQuotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.grokkingPhaseTransitionInstantiatesCausalQuotient
+
+/--
+info: 'Dao.Learning.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression
+
+/--
+info: 'Dao.Learning.CompressionBridge.superpositionOverloadTradeoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.superpositionOverloadTradeoff
+
+/--
+info: 'Dao.Learning.CompressionBridge.approxCausalQuotientZeroIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.approxCausalQuotientZeroIff
+
+/--
+info: 'Dao.Learning.CompressionBridge.approxCausalQuotientOfTendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.approxCausalQuotientOfTendsto
+
+/--
+info: 'Dao.Learning.CompressionBridge.approxWriteIsolatedZeroIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.approxWriteIsolatedZeroIff
+
+/--
+info: 'Dao.Learning.CompressionBridge.approxWriteIsolatedZeroIffReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.approxWriteIsolatedZeroIffReal
+
+/--
+info: 'Dao.Learning.CompressionBridge.superpositionApproxWriteIsolatedIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.superpositionApproxWriteIsolatedIff
+
+/--
+info: 'Dao.Learning.CompressionBridge.staircaseUnitCostDepthThreshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Learning.CompressionBridge.staircaseUnitCostDepthThreshold
+
 -- `Dao.Alignment.ReflectiveAgency`
 /--
 info: 'Dao.Alignment.ReflectiveAgency.reflectiveOracleAndLogicalInductionCoherence' depends on axioms: [propext,
@@ -1262,6 +1353,7 @@ run_cmd do
     `Dao.Core.ImpermanentBecoming,
     `Dao.Core.AdaptiveHorizons,
     `Dao.Core.Witnesses,
+    `Dao.Core.CausalCompression,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -1277,6 +1369,7 @@ run_cmd do
     `Dao.Learning.AttentionAndICL,
     `Dao.Learning.SuperpositionAndLoRA,
     `Dao.Learning.CompressionAndGrokking,
+    `Dao.Learning.CompressionBridge,
     `Dao.Alignment,
     `Dao.Alignment.CoAlignment,
     `Dao.Alignment.ReflectiveAgency,
@@ -1433,6 +1526,7 @@ run_cmd do
     "Dao.Learning.SuperpositionAndLoRA.",
     "Dao.Learning.CompressionAndGrokking.",
     "Dao.Learning.MultiEigenvalueEoS.",
+    "Dao.Learning.CompressionBridge.",
     "Dao.Alignment.CoAlignment.",
     "Dao.Alignment.ReflectiveAgency.",
     "Dao.Alignment.CoGovernance.",

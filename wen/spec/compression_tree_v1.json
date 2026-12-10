@@ -1,0 +1,813 @@
+{
+  "schema_version": "wen-compression-tree-v1",
+  "title": "极小种子 → 生长压缩树（Tier 0 → Tier 6 表示无关 Core Compression DAG）",
+  "canon_alignment": "05-wen4-first-principles",
+  "blueprint_doc": "docs/design/wen-compression-tree/BLUEPRINT.zh.md",
+  "mdl_accounting": {
+    "rule": "Dao.Core.CausalCompression.EarnsCoalescence: c_def + k * c_ref + c_drift < k * c_inline, with c_ref = 1, c_drift = 0",
+    "source": "wen/crates/daoli-wen-core/tests/bootstrap_gates.rs gate4_lean4_export_and_mdl_json_report (MDL_JSON)",
+    "gate": "daoli_wen_core::coalesce::verify_coalescence rejects a non-terminal contract with downstream_inline_cost <= downstream_uses (zero-leverage alias, Razor 3); verify_coalescence_strict rejects every non-terminal contract that does not earn leverage; gate1 and gate4 run the strict form over 00..03",
+    "def_cost": "c_def: raw kernel AST nodes of the contract's members, i.e. owned declarations and laws (inductives include constructor types)",
+    "downstream_uses": "k: Term::Const occurrences of a member (or of a member inductive's ctor/recursor) inside declarations outside the contract",
+    "downstream_inline_cost": "sum over the k sites of the member's contract-relative expansion: Def body, Theorem proof, Inductive declaration, Ctor/Recursor type, with nested member references expanded recursively and every non-member constant counted as 1",
+    "downstream_coalesced_cost": "def_cost + downstream_uses * c_ref",
+    "net_savings": "max(downstream_inline_cost - downstream_coalesced_cost, 0)",
+    "is_terminal": "downstream_uses == 0: nothing outside the contract cites it, so it is exempt from the strict gate (C2-FIREWALL: its laws are S2/S3-tainted and no pure-S1 theorem may cite them)",
+    "totals": {
+      "node_count": 17,
+      "earning_node_count": 16,
+      "terminal_node_count": 1,
+      "def_cost": 35296,
+      "downstream_uses": 6676,
+      "downstream_inline_cost": 491122,
+      "downstream_coalesced_cost": 41972,
+      "net_savings": 450130,
+      "workspace_kernel_nodes": 47592,
+      "workspace_expanded_nodes": 746249,
+      "workspace_expansion_ratio": "15.68"
+    }
+  },
+  "preformal_origin": {
+    "id": "L-1",
+    "zh_handle": "展开 ↔ 立界",
+    "en_handle": "Unfolding <-> Distinction",
+    "epistemic_status": "[论证]",
+    "witness_anchors": [
+      "Dao.Core.ImpermanentBecoming.livingImpermanenceCorridorWitness",
+      "Dao.Core.AdaptiveHorizons.cryptographicChaosForbidsQuotient",
+      "Dao.Core.AdaptiveHorizons.nflOffSampleInvolutionWall"
+    ]
+  },
+  "tiers": [
+    { "tier": 0, "zh_name": "极小种子（3+1 绝对底核）", "en_name": "Minimal Seed (3+1 Irreducible Kernel)" },
+    { "tier": 1, "zh_name": "基础构造与数→量创生", "en_name": "Foundational Constructions & Nat-to-Value Genesis" },
+    { "tier": 2, "zh_name": "四律母结构与二不推", "en_name": "Four Laws Mother Structures & Two Firewalls" },
+    { "tier": 3, "zh_name": "涌现活单元与内生心智", "en_name": "Emergent ScaleUnit & Endogenous Mind" },
+    { "tier": 4, "zh_name": "复调与生生不息", "en_name": "Polyphony & Open Becoming" },
+    { "tier": 5, "zh_name": "智能、压缩与对齐律", "en_name": "Intelligence, Compression & CoAlignment Laws" },
+    { "tier": 6, "zh_name": "开放生长与人机接口协议", "en_name": "Open Coalescence & Neuro-Symbolic Symbiosis" }
+  ],
+  "nodes": [
+    {
+      "id": "K0-SORT",
+      "tier": 0,
+      "zh_handle": "域阶/述",
+      "en_handle": "Sort/Quote",
+      "math_sig": "Sort u, Quote_{v<n} : Sort v -> Code_n",
+      "predecessors": [],
+      "zero_blackbox_ctor": "内置宇宙层级序列 Sort 0 (Prop), Sort 1 (Type 0), ... 与严格分层引用项 Quote(v < n)",
+      "coalescence_interface": [
+        "level_leq 无环层级序校验",
+        "target_stratum < meta_stratum 严序阻断同层自指"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Openness.gapUnsaid",
+        "Init.Prelude.Sort"
+      ],
+      "wen_core_module": "daoli_kernel_v2::term::Term (Sort / Quote)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "daoli-kernel-v2 Rust/WASM 零公理校验",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "K0-PI",
+      "tier": 0,
+      "zh_handle": "凡/映",
+      "en_handle": "Pi/Fun",
+      "math_sig": "Pi (x : A), B x / lam / App / Let",
+      "predecessors": [],
+      "zero_blackbox_ctor": "依赖函数类型、λ 抽象、应用与局部 Let 绑定 + beta/zeta/delta 归约转换规则",
+      "coalescence_interface": [
+        "is_def_eq_with_ctx 定义等价判定",
+        "归约合流、类型保持与替代引理"
+      ],
+      "lean_anchors": [
+        "Init.Prelude.Pi"
+      ],
+      "wen_core_module": "daoli_kernel_v2::check (Pi/Lam/App/Let)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "内核转换规则已真证；legacy 归约保义.wen4 尚有骨架占位",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "K0-IND",
+      "tier": 0,
+      "zh_handle": "归族",
+      "en_handle": "Ind/Rec",
+      "math_sig": "Strict-positive Inductive Family + Rec",
+      "predecessors": [],
+      "zero_blackbox_ctor": "声明严格正归纳族与构造子，内核自动生成归纳/分支消除器 Rec（单核大消去遵循 subsingleton 门禁）",
+      "coalescence_interface": [
+        "严格正性校验",
+        "iota-reduction 归约律",
+        "无交构造子分离"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CoproductAndCovering.HeytingFive"
+      ],
+      "wen_core_module": "daoli_kernel_v2::env::InductiveInputV2",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "daoli-kernel-v2 已核验；25_dep_tactics_list_tree_induction.wen4 真证",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "K0-WALL",
+      "tier": 0,
+      "zh_handle": "格壁",
+      "en_handle": "WallTaint/Precond",
+      "math_sig": "WallTaint({S1,S2,S3,U,Eff}) + PrecondHeader + RankProof",
+      "predecessors": [],
+      "zero_blackbox_ctor": "四维布尔并半格（理底 vs 验/愿/闻/运）+ 只升格不洗白规则（唯 RankProof 可消 运 -> 用）",
+      "coalescence_interface": [
+        "WallTaint.join 单调性",
+        "非纯理禁导 0-ax Init Lean 定理",
+        "RankProof 良基停机门控"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Boundaries.ParamIndep.notEntails",
+        "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
+        "Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal"
+      ],
+      "wen_core_module": "daoli_kernel_v2::taint::WallTaint + daoli_kernel_v2::precond::PrecondHeader + daoli_kernel_v2::env::RankProof",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "daoli-kernel-v2 零公理强制执行",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C1-LOGIC",
+      "tier": 1,
+      "zh_handle": "空单然否非分合有同",
+      "en_handle": "LogicPrimitives",
+      "math_sig": "False, True, Bool, Not, Sum/Or, Prod/And, Exists/Sigma, Eq",
+      "predecessors": ["K0-SORT", "K0-PI", "K0-IND"],
+      "zero_blackbox_ctor": "全由 K0-IND 生成：False(0造子)、True(1造子)、Bool(2造子)、Not P := P -> False、Sum/Or(2造子)、Prod/And/Exists/Sigma(1造子)、Eq A a b(1索引造子 refl)",
+      "coalescence_interface": [
+        "true != false 然否分离",
+        "Eq 对称/传递/替换律",
+        "Sum 左右单射且异枝（独立于 {And, Not}）"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CoproductAndCovering.HeytingFive"
+      ],
+      "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-LOGIC)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean Init 0-ax；wen-core 空白内核零预装自证通过",
+      "mdl_stats": { "def_cost": 657, "downstream_uses": 3303, "downstream_inline_cost": 84359, "downstream_coalesced_cost": 3960, "net_savings": 80399, "leverage_ratio": "21.30", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C1-NAT",
+      "tier": 1,
+      "zh_handle": "数",
+      "en_handle": "Nat",
+      "math_sig": "mu X. 1 + X (zero | succ), add, mul, DLe",
+      "predecessors": ["K0-IND", "C1-LOGIC"],
+      "zero_blackbox_ctor": "归纳定义 Nat := zero | succ Nat；用 Nat.rec 定义 add, mul, pred, sub；定义归纳序 DLe (不逾: refl | step) 与 dlt",
+      "coalescence_interface": [
+        "succ n != zero 与 succ 单射",
+        "add 结合/交换/右零与 add_le_add",
+        "leDest 与 existsAddOfLe"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Arithmetic.leDest",
+        "Dao.Core.Arithmetic.existsAddOfLe"
+      ],
+      "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-NAT)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核零预装自证通过",
+      "mdl_stats": { "def_cost": 1563, "downstream_uses": 1987, "downstream_inline_cost": 142239, "downstream_coalesced_cost": 3550, "net_savings": 138689, "leverage_ratio": "40.06", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C1-SCALE",
+      "tier": 1,
+      "zh_handle": "量",
+      "en_handle": "OrderedScale/Value",
+      "math_sig": "OrderedScale (Carrier, 0, +, <=, 1)",
+      "predecessors": ["C1-LOGIC", "C1-NAT"],
+      "zero_blackbox_ctor": "用 Sigma 构造接口结构 OrderedScale：载体 V、零元 零、加合 益、预序 不逾、最小正单位 一，及消去律/单调性/非零下界公理字段",
+      "coalescence_interface": [
+        "Nat 自证满足 OrderedScale（数成其量）",
+        "一 强制有限步耗竭（防 Zeno 无补半减假活）",
+        "加性不被偏序唯一决定"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Persistence.OrderedScale"
+      ],
+      "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-SCALE)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核自证 Nat -> OrderedScale",
+      "mdl_stats": { "def_cost": 1480, "downstream_uses": 134, "downstream_inline_cost": 84548, "downstream_coalesced_cost": 1614, "net_savings": 82934, "leverage_ratio": "52.38", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C1-INT-RAT",
+      "tier": 1,
+      "zh_handle": "整/理数/区间",
+      "en_handle": "Int/Rat/Interval",
+      "math_sig": "N x N / ~, Z x N+ / ~, [lo, hi], DualNumber R",
+      "predecessors": ["C1-NAT", "C1-SCALE"],
+      "zero_blackbox_ctor": "用商对构造 Int 与 Rat；构造二进向外取整区间 [lo, hi] 与双对偶环 DualNumber R",
+      "coalescence_interface": [
+        "Rat 满足 OrderedScale 除离散 一 外的有序可加律",
+        "Zeno 2^{-(t+1)} 在有理尺度下永不归零",
+        "DualNumber 满足 Leibniz 律 (symDerivEqDualEval)"
+      ],
+      "lean_anchors": [
+        "Dao.Core.DifferentialRing.symDerivEqDualEval",
+        "Dao.Core.DifferentialRing.diffDomainGuardBlocksZeroLn"
+      ],
+      "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C1-INT-RAT)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only (DifferentialRing)；daoli-wen-core 03 只覆盖两片：Nat 系数 DualNumber（dual_mul_leibniz 定义等式成立、dual_const_mul_der、dual_var_mul_const_der）与二进 Zeno（zeno_dyadic_never_zero）；Int/Rat 商对与区间尚未在 wen-core 构造",
+      "mdl_stats": { "def_cost": 957, "downstream_uses": 133, "downstream_inline_cost": 17044, "downstream_coalesced_cost": 1090, "net_savings": 15954, "leverage_ratio": "15.63", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C2-UNFOLD",
+      "tier": 2,
+      "zh_handle": "动/闭",
+      "en_handle": "Process/Closed",
+      "math_sig": "Process S A, Trace P s tr t, Reach, Box R P, Closed R P",
+      "predecessors": ["C1-LOGIC", "C1-NAT"],
+      "zero_blackbox_ctor": "定义 Process S A、Trace P s tr t (K0-IND)、Reach、Box R P x := forall y, R x y -> P y 与 Closed R P := forall x, P x -> Box R P x",
+      "coalescence_interface": [
+        "boxMono 单调性",
+        "closed_iff_postFixed 一步闭等价全程可达路径不变"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Unfolding.Process",
+        "Dao.Core.Observation.Box",
+        "Dao.Core.Observation.Closed"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C2-HORIZON",
+      "tier": 2,
+      "zh_handle": "境/蕴/裂蕴",
+      "en_handle": "Horizon/Fiber/FiberSplit",
+      "math_sig": "p : S -> B, Fiber(b) := {s | p s = b}, FiberSplit p P",
+      "predecessors": ["C1-LOGIC", "C2-UNFOLD"],
+      "zero_blackbox_ctor": "定义 Window p : S -> B、蕴(b) := {s | p s = b}、FiberSplit p P := exists s1 s2, p s1 = p s2 /\\ P s1 /\\ ~P s2",
+      "coalescence_interface": [
+        "agreeRefutesClosedCert 裂蕴见证彻底证伪 p-封闭证书",
+        "wideningRefinesSeparates 精窗破盲且不伤旧闭",
+        "realizedQuotientExistsIff 约化律存在等价一步保纤维"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Observation.agreeRefutesClosedCert",
+        "Dao.Core.Observation.wideningRefinesSeparates",
+        "Dao.Core.Observation.realizedQuotientExistsIff"
+      ],
+      "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-HORIZON)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核真证 agree_refutes_closed_cert 与 widening_refines_separates",
+      "mdl_stats": { "def_cost": 2701, "downstream_uses": 162, "downstream_inline_cost": 11903, "downstream_coalesced_cost": 2863, "net_savings": 9040, "leverage_ratio": "4.15", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C2-SURGERY",
+      "tier": 2,
+      "zh_handle": "施/写隔离",
+      "en_handle": "Surgery/WriteIsolated",
+      "math_sig": "do(a) : Sys -> Sys, CausalScope i j",
+      "predecessors": ["C2-HORIZON"],
+      "zero_blackbox_ctor": "定义多通道系统 (channel, mech, stepOf, CausalScope) 与外科覆写 override sys i m' 及写隔离谓词",
+      "coalescence_interface": [
+        "surgicalQuotientExistsIff 外科干预商存在充要条件",
+        "passiveClosedNotEntailsSurgicalQuotient 被动闭不蕴涵外科商"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff",
+        "Dao.Core.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C2-ISO",
+      "tier": 2,
+      "zh_handle": "归契属",
+      "en_handle": "QuotIsoEmbed",
+      "math_sig": "f = Embed o Iso o Quot (ker f)",
+      "predecessors": [
+        "C2-HORIZON",
+        "C2-SURGERY",
+        "C2-PERSIST"
+      ],
+      "zero_blackbox_ctor": "构造核等价 ker f、商满射 归、双射 契、单射 属 与 ModularWriteIsolated -> ReadoutIsolated 桥",
+      "coalescence_interface": [
+        "equivHomFactorizesGuiQiShu 第一同构双层分解与商泛性质",
+        "writeIsolatedShuTransfersLaw 律沿属迁入大环境充要条件",
+        "ambientSidechannelRefutesNaiveShuTransfer 旁道两步击穿反例"
+      ],
+      "lean_anchors": [
+        "Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu",
+        "Dao.Core.GroupFactorization.writeIsolatedShuTransfersLaw",
+        "Dao.Core.GroupFactorization.ambientSidechannelRefutesNaiveShuTransfer"
+      ],
+      "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C2-ISO)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 03 真证 quot_universal_factor（经核分解、唯一、核含则单射）与 write_isolated_shu_transfers_closed（读隔律沿 Closed 与 Gfp 迁入）；旁道两步反例尚未搬入",
+      "mdl_stats": { "def_cost": 1390, "downstream_uses": 21, "downstream_inline_cost": 3897, "downstream_coalesced_cost": 1411, "net_savings": 2486, "leverage_ratio": "2.76", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C2-PERSIST",
+      "tier": 2,
+      "zh_handle": "极/守耗",
+      "en_handle": "FixedPt/Viability",
+      "math_sig": "Gfp F x := exists K, PostFixed F K /\\ K x, Lfp, CutAt",
+      "predecessors": [
+        "C1-SCALE",
+        "C2-UNFOLD",
+        "C2-HORIZON"
+      ],
+      "zero_blackbox_ctor": "在 Sort 0 非直谓构造 Gfp 与 Lfp；构造 DiscreteDissipative 与 CutAt",
+      "coalescence_interface": [
+        "neutralPairGfpViability 耗<=补+留存律蕴涵永续 Gfp",
+        "lateMarginBreach 滞后超裕度必破底线",
+        "ziDiscreteUnfedExhausts 离散无补严耗有限步必竭"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Persistence.neutralPairGfpViability",
+        "Dao.Core.Persistence.lateMarginBreach",
+        "Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts"
+      ],
+      "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-PERSIST)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 neutral_pair_gfp_viability 与标尺加性独立性",
+      "mdl_stats": { "def_cost": 2963, "downstream_uses": 615, "downstream_inline_cost": 13570, "downstream_coalesced_cost": 3578, "net_savings": 9992, "leverage_ratio": "3.79", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C2-COVER",
+      "tier": 2,
+      "zh_handle": "覆/环贯环戾",
+      "en_handle": "Cover/Holonomy/AntiRank",
+      "math_sig": "CoverSite, QuasiDist, IsScaleDPI, NatPigeonhole",
+      "predecessors": [
+        "C1-SCALE",
+        "C2-HORIZON",
+        "C2-PERSIST"
+      ],
+      "zero_blackbox_ctor": "构造 CoverSite（多片局域证与余锥粘合）、QuasiDist（拟度量与树归纳 IsScaleDPI）与有限鸽笼计数",
+      "coalescence_interface": [
+        "globalGlueIffCompatCocone 与 coverTwistHolonomyRefutesGlue",
+        "totalRefutesCrossedRelations 四行反标量坍缩母定理",
+        "natPigeonholeBounded 鸽笼约束"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone",
+        "Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue",
+        "Dao.Core.Composition.totalRefutesCrossedRelations",
+        "Dao.Core.Composition.natPigeonholeBounded"
+      ],
+      "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-COVER)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 total_refutes_crossed_relations 与 ambient_sidechannel_tear",
+      "mdl_stats": { "def_cost": 1668, "downstream_uses": 15, "downstream_inline_cost": 3527, "downstream_coalesced_cost": 1683, "net_savings": 1844, "leverage_ratio": "2.09", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C2-POSET",
+      "tier": 2,
+      "zh_handle": "先/隔/互饲",
+      "en_handle": "CausalPoset/Feedback",
+      "math_sig": "CausalEventNet, Spacelike, CyclicNetwork",
+      "predecessors": ["C1-SCALE", "C2-PERSIST"],
+      "zero_blackbox_ctor": "构造严格前驱偏序 CausalEventNet、无因果路径类空 Spacelike 与互反馈环 CyclicNetwork",
+      "coalescence_interface": [
+        "properTimeReverseTriangle 离散固有时逆三角不等式",
+        "spacelikeDisjointFootprintsCommute 类空写足迹交换",
+        "discreteSmallGainUniformBound 小增益存续 vs 逾一逃逸"
+      ],
+      "lean_anchors": [
+        "Dao.Core.CausalPosetAndFeedback.properTimeReverseTriangle",
+        "Dao.Core.CausalPosetAndFeedback.spacelikeDisjointFootprintsCommute",
+        "Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；20_causal_poset_spacelike_feedback.wen4 验证",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C2-OPEN",
+      "tier": 2,
+      "zh_handle": "展/敞位",
+      "en_handle": "Openness/Unfolds",
+      "math_sig": "Says, Unfolds, OpenLocus, TriVerdict (定/缺/悖)",
+      "predecessors": ["C2-HORIZON"],
+      "zero_blackbox_ctor": "构造 Lawvere 自我陈述 Says、展开序列 Unfolds 与三值监督格 TriVerdict (定/缺/悖)",
+      "coalescence_interface": [
+        "gapUnsaid 任何有限词表必遗漏对角空位",
+        "Unfolds.neverReturns 展开序列恒生新隙",
+        "openLocusNotSilentUpgrade 禁把 缺 静默跳升为 定"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Openness.gapUnsaid",
+        "Dao.Core.Openness.Unfolds.neverReturns",
+        "Dao.Core.Openness.endogenousSigmaGenesis"
+      ],
+      "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-OPEN)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 lawvere_gap_unsaid 与 wall4_stratified_quote_witness",
+      "mdl_stats": { "def_cost": 367, "downstream_uses": 4, "downstream_inline_cost": 585, "downstream_coalesced_cost": 371, "net_savings": 214, "leverage_ratio": "1.57", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C2-FIREWALL",
+      "tier": 2,
+      "zh_handle": "二不推",
+      "en_handle": "Firewalls",
+      "math_sig": "FinitePrefix !=> Eternal, ParamIndep !=> Normative",
+      "predecessors": ["C2-HORIZON", "K0-WALL"],
+      "zero_blackbox_ctor": "把 agreeRefutesClosedCert 分别特化到有限时间前缀纤维与规范评价参数纤维",
+      "coalescence_interface": [
+        "soundPrefixMonitorPassesBad (验⊭) 有限观察永不签发永恒证书",
+        "ParamIndep.notEntails (独⊭) 纯动力学永不蕴涵规范立向"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
+        "Dao.Core.Boundaries.ParamIndep.notEntails"
+      ],
+      "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-FIREWALL)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证两道边界并硬拒导出纯理",
+      "mdl_stats": { "def_cost": 980, "downstream_uses": 0, "downstream_inline_cost": 0, "downstream_coalesced_cost": 980, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "is_terminal": true, "measured": true }
+    },
+    {
+      "id": "C3-ZI",
+      "tier": 3,
+      "zh_handle": "子",
+      "en_handle": "ScaleUnit",
+      "math_sig": "Zi (P1-P4 self-endofunctor & 3-scale composition)",
+      "predecessors": ["C2-ISO", "C2-PERSIST", "C2-COVER"],
+      "zero_blackbox_ctor": "构造带非退化闭蕴、写隔离、净余裕 Gfp、因果杠杆与蜕壳口的 Zi 结构，及多 Zi 复合算子",
+      "coalescence_interface": [
+        "ziCoherenceIffYunNoSplit (子 <-> 蕴精确对偶)",
+        "ziComposeEmergesMacroZi (P1-P3 涌现同类型大子)",
+        "三尺度静态充要 vs 动态绿盾不对称"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ScaleUnit.ziCoherenceIffYunNoSplit",
+        "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+        "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection"
+      ],
+      "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-ZI)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 zi_coherence_iff_yun_no_split 与 inner_split_penetrates_macro",
+      "mdl_stats": { "def_cost": 2314, "downstream_uses": 93, "downstream_inline_cost": 49980, "downstream_coalesced_cost": 2407, "net_savings": 47573, "leverage_ratio": "20.76", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C3-LIN",
+      "tier": 3,
+      "zh_handle": "临",
+      "en_handle": "FocusSandbox",
+      "math_sig": "RehearsalSection (P2 x P3 bounded cursor)",
+      "predecessors": ["C3-ZI", "C2-OPEN"],
+      "zero_blackbox_ctor": "在大子储备余裕与信道拥挤费内派生低耗快照栈 CursorLin，无需外部第五轴",
+      "coalescence_interface": [
+        "macroZiBoundedRehearsalSection (容量由 P2 x P3 导出)",
+        "linRollbackRestoresSnapshot (退临零损回滚，污点单调保留)",
+        "栈溢出确定性吸收为 缺"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection",
+        "Wen4TraceSoundness"
+      ],
+      "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-LIN)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only (ScaleUnit + Wen4TraceSoundness)；daoli-wen-core 03 真证 lin_rollback_restores_snapshot 与 nested_sandbox_preserves_stack（列表栈模型）；P2 x P3 容量与栈溢出吸收尚未搬入",
+      "mdl_stats": { "def_cost": 774, "downstream_uses": 9, "downstream_inline_cost": 2189, "downstream_coalesced_cost": 783, "net_savings": 1406, "leverage_ratio": "2.79", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C3-MING-YU",
+      "tier": 3,
+      "zh_handle": "名/喻",
+      "en_handle": "Name/LaxAnalogy",
+      "math_sig": "Refines, YuLaxFunctor(Qi, FiberSplit, Cap)",
+      "predecessors": ["C2-HORIZON", "C3-ZI"],
+      "zero_blackbox_ctor": "名为大子内与宏观象达成双射 契 的紧致子；喻为带 (契, 裂蕴, 量容) 双账本的松弛函子",
+      "coalescence_interface": [
+        "refinesLabelSwapEquiv (字形双射置换不改真值)",
+        "yuLabelSwapEquiv 与越界报错 E-YU-BEYOND-BOUND"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SituationOperator.refinesLabelSwapEquiv",
+        "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C3-TUI",
+      "tier": 3,
+      "zh_handle": "退",
+      "en_handle": "Epoch/Retire",
+      "math_sig": "TimeSliceFamily : Nat -> SliceFamily, RetireChronicle",
+      "predecessors": ["C2-PERSIST", "C2-HORIZON"],
+      "zero_blackbox_ctor": "时变切片族 Nat -> SliceFamily 与只增历史账本区间封存算子",
+      "coalescence_interface": [
+        "temporaryIsExactAtEpoch 与 impermanenceBreaksFrozenName",
+        "retireWitnessNoFalseContradiction (旧证退场不生假 ⊥)"
+      ],
+      "lean_anchors": [
+        "Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch",
+        "Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName",
+        "Wen4TraceSoundness"
+      ],
+      "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-TUI)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 03 真证 retire_no_false_contradiction（退场后不判悖）；TimeSliceFamily 与 impermanence 律尚未搬入",
+      "mdl_stats": { "def_cost": 574, "downstream_uses": 107, "downstream_inline_cost": 5475, "downstream_coalesced_cost": 681, "net_savings": 4794, "leverage_ratio": "8.03", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C4-DBLIND",
+      "tier": 4,
+      "zh_handle": "双盲",
+      "en_handle": "DoubleBlindness",
+      "math_sig": "OuterSplit x SelfDiag",
+      "predecessors": ["C3-ZI", "C2-OPEN"],
+      "zero_blackbox_ctor": "合并外盲（蕴_世 窗外暗耗 + 验⊭）与内盲（P4 对角线壁 + 有界耗散）",
+      "coalescence_interface": [
+        "fieldImageNeverEqualsExhaustiveField",
+        "gapUnsaid (同层自指必留盲角)"
+      ],
+      "lean_anchors": [
+        "Dao.Core.IntersubjectiveField.fieldImageNeverEqualsExhaustiveField",
+        "Dao.Core.Openness.gapUnsaid"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C4-HE",
+      "tier": 4,
+      "zh_handle": "和",
+      "en_handle": "PolyphonyVsUniformity",
+      "math_sig": "JointMirror + ReciprocityGate",
+      "predecessors": ["C4-DBLIND", "C2-COVER"],
+      "zero_blackbox_ctor": "多异质观察视角并置互照模型 + 可撤回互惠门控通道（反掠夺刹车）",
+      "coalescence_interface": [
+        "coerciveUniformityBlindsDistinctSlice (强求齐同必盲)",
+        "crossContextScalarCollapseRefutesHarmony (标量压平灭声)",
+        "intersubjectiveJointMirrorRestoresSharedBase 与 isolatedSilosFailSharedBase"
+      ],
+      "lean_anchors": [
+        "Dao.Core.IntersubjectiveField.coerciveUniformityBlindsDistinctSlice",
+        "Dao.Core.IntersubjectiveField.crossContextScalarCollapseRefutesHarmony",
+        "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
+        "Dao.Core.IntersubjectiveField.isolatedSilosFailSharedBase"
+      ],
+      "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C4-HE)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 coercive_uniformity_blinds",
+      "mdl_stats": { "def_cost": 1116, "downstream_uses": 52, "downstream_inline_cost": 4152, "downstream_coalesced_cost": 1168, "net_savings": 2984, "leverage_ratio": "3.55", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C4-KAIWEI",
+      "tier": 4,
+      "zh_handle": "开维",
+      "en_handle": "OpenDimExtension",
+      "math_sig": "StageOpenCert (3-ticket: embed, newSplit, P3-glue)",
+      "predecessors": ["C4-HE", "C2-OPEN"],
+      "zero_blackbox_ctor": "构造新维度升维扩展协议：保真嵌入截面 + 新盲区破裂见证 + P3 覆境粘合",
+      "coalescence_interface": [
+        "endogenousSigmaGenesis",
+        "openGenerativeRhythmInvariance",
+        "缺三票任一则拒绝入纯理"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Openness.endogenousSigmaGenesis",
+        "Dao.Core.IntersubjectiveField.openGenerativeRhythmInvariance"
+      ],
+      "wen_core_module": "daoli_kernel_v2::env::StageOpenCert",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only + daoli-kernel-v2 门控",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C4-YUAN",
+      "tier": 4,
+      "zh_handle": "愿",
+      "en_handle": "NormativeStance",
+      "math_sig": "StanceCap [S3] (Non-entailed by dynamics)",
+      "predecessors": ["C2-FIREWALL", "K0-WALL"],
+      "zero_blackbox_ctor": "严禁从动力学推导；仅作为显式 [S3] 端口承载 THEWAY.md 公开规范立场（向〔生〕）",
+      "coalescence_interface": [
+        "独 ⊭ (ParamIndep.notEntails) 硬锁规范立向不由动力学推出",
+        "THEWAY.md 公开自由承担端口"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Boundaries.ParamIndep.notEntails"
+      ],
+      "wen_core_module": "daoli_kernel_v2::taint::WallTaint::s3 + daoli_kernel_v2::env::DeclKindV2::StanceDecl",
+      "epistemic_status": "【立】",
+      "epistemic_detail": "THEWAY.md 公开规范立场；Lean 仅证不可推边界 独⊭",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C5-ATTN-COMP",
+      "tier": 5,
+      "zh_handle": "注/缩",
+      "en_handle": "AttentionAndCompression",
+      "math_sig": "SliceIntersection, PigeonholeLossyQuotient",
+      "predecessors": [
+        "C2-HORIZON",
+        "C2-COVER",
+        "C4-KAIWEI",
+        "C1-INT-RAT"
+      ],
+      "zero_blackbox_ctor": "把注意力焦点刻画为正交观察切片交集核；把有损压缩刻画为鸽笼容限约束下的商投影",
+      "coalescence_interface": [
+        "focusEmergesAtIntersection 与 orthogonalSliceRefinesFocus",
+        "pigeonholeForcesLossyCompression 与 cachedCompressionInducesAutomatedInattention",
+        "compressionPreservesExactFocusAtUnitCost 与 novelDriftRequiresEndogenousGenesis"
+      ],
+      "lean_anchors": [
+        "Dao.Core.AttentionAndCompression.focusEmergesAtIntersection",
+        "Dao.Core.AttentionAndCompression.pigeonholeForcesLossyCompression",
+        "Dao.Core.AttentionAndCompression.compressionPreservesExactFocusAtUnitCost",
+        "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
+        "Dao.Core.CausalCompression.coalescenceLeverageThresholdIff",
+        "Dao.Core.CausalCompression.hierarchicalCompressionBeatsFlat",
+        "Dao.Core.CausalCompression.alphaRepresentationInvariance",
+        "Dao.Core.CausalCompression.noUltimateStaticCodebook"
+      ],
+      "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-ATTN-COMP)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only (AttentionAndCompression + CausalCompression)；daoli-wen-core 03 真证 focus_emerges_at_intersection、minimal_causal_quotient_universal（经 Gfp）、alpha_bijection_invariance、coalescence_leverage_gain_iff、zero_leverage_alias_never_earns；pigeonhole、hierarchicalCompressionBeatsFlat、noUltimateStaticCodebook 尚未搬入",
+      "mdl_stats": { "def_cost": 9933, "downstream_uses": 35, "downstream_inline_cost": 59934, "downstream_coalesced_cost": 9968, "net_savings": 49966, "leverage_ratio": "6.01", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C5-ADAPT",
+      "tier": 5,
+      "zh_handle": "适/局组",
+      "en_handle": "LocalCompositionality",
+      "math_sig": "XOR-fold, SymmetryOrbit, ExternalScratchpad",
+      "predecessors": ["C5-ATTN-COMP", "C2-ISO"],
+      "zero_blackbox_ctor": "比较全局无约束映射 (2^n)、局部线性可组合结构、群轨道对称与外置草稿纸状态机",
+      "coalescence_interface": [
+        "localCompositionalityBeatsExponentialWall (n+1 < 2^n)",
+        "symmetryOrbitCollapsesSampleComplexity",
+        "externalizedScratchpadLiftsFixedDepth 与 frozenSlowStateDriftWallVsEmbodiedCoBecoming"
+      ],
+      "lean_anchors": [
+        "Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall",
+        "Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity",
+        "Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
+        "Dao.Core.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C5-ORGANS",
+      "tier": 5,
+      "zh_handle": "神经机官",
+      "en_handle": "NeuralOrgans",
+      "math_sig": "ResBus, DynAttn, MultiheadPolyphony, ExpandCutProject, SubstrateSurgery",
+      "predecessors": ["C5-ADAPT", "C3-ZI", "C4-HE"],
+      "zero_blackbox_ctor": "纯用 Init + Dao.Core 构造神经网络机官的关系模型：残差总线、动态注意力粘合、多头复调、MLP 扩切投",
+      "coalescence_interface": [
+        "pureChainDrainsVsResidualBusPreserves 与 unboundedResidualExplosionWall",
+        "fixedTopologyFiberSplitVsDynamicGluing 与 singleHeadCrossedObstructionVsMultihead",
+        "linearTransportBlindToParityVsExpandCut",
+        "dissipativePressureForcesCompression 与 entangledSubstrateSurgeryDilemma 与 anchoredCouplingSurvivesVsUnanchoredStripped"
+      ],
+      "lean_anchors": [
+        "Dao.Learning.RelationalGenesis.pureChainDrainsVsResidualBusPreserves",
+        "Dao.Learning.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
+        "Dao.Learning.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
+        "Dao.Learning.RelationalGenesis.dissipativePressureForcesCompression"
+      ],
+      "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C5-ORGANS)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only (RelationalGenesis 全模块零公理)；daoli-wen-core 真证 pure_chain_drains_vs_residual_preserves 与 tier5_emergence_master",
+      "mdl_stats": { "def_cost": 4462, "downstream_uses": 4, "downstream_inline_cost": 6232, "downstream_coalesced_cost": 4466, "net_savings": 1766, "leverage_ratio": "1.39", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C5-COALIGN",
+      "tier": 5,
+      "zh_handle": "敞镜/共齐",
+      "en_handle": "OpenMirror/CoAlignment",
+      "math_sig": "Trilemma, OpenLocus, DualClockSeamLoop",
+      "predecessors": [
+        "C4-HE",
+        "C3-LIN",
+        "C3-TUI"
+      ],
+      "zero_blackbox_ctor": "构造人机共在的护界-止助不篡权框架、OpenLocus 不重新标量化悬置、双钟反射切换 (6 单位见证)",
+      "coalescence_interface": [
+        "人机生态三难分离（顺从帮凶 vs 夺权锁未来 vs 敞镜止助）",
+        "sixUnitSeamLoopPlant（读储备及时救回 vs 观表象集体崩塌）"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoAlignment",
+        "Dao.Alignment.Refinement",
+        "Dao.Core.Witnesses.sixUnitSeamLoopPlant"
+      ],
+      "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-COALIGN)",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 03 真证 open_locus_no_silent_upgrade 与 open_locus_upgrade_needs_new_focus；三难分离与 seam loop 尚未搬入",
+      "mdl_stats": { "def_cost": 1397, "downstream_uses": 2, "downstream_inline_cost": 1488, "downstream_coalesced_cost": 1399, "net_savings": 89, "leverage_ratio": "1.06", "earns_leverage": true, "is_terminal": false, "measured": true }
+    },
+    {
+      "id": "C5-CONT-BRIDGE",
+      "tier": 5,
+      "zh_handle": "连续分析桥",
+      "en_handle": "ContinuousBridge",
+      "math_sig": "HostAnalysisBridge (归图, Mathlib 3-ax) / RationalSlices F5·F6·F7",
+      "predecessors": ["C1-INT-RAT", "C5-ORGANS"],
+      "zero_blackbox_ctor": "通过受控 HostAnalysisBridge (归图) 锚定连续实分析/测度/谱分析定理；可算有理边界归入 F5/F6/F7",
+      "coalescence_interface": [
+        "保留 归图 显式前提污点标记，严禁混入 0-ax 核心",
+        "F5/F6/F7 有理边界 (TV=1/2, eta*, CHSH=2*sqrt(2)) 在微核可算闭环内"
+      ],
+      "lean_anchors": [
+        "Dao.Analysis",
+        "Dao.Learning",
+        "Dao.Alignment",
+        "Dao.Learning.CompressionBridge.grokkingPhaseTransitionInstantiatesCausalQuotient",
+        "Dao.Learning.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression",
+        "Dao.Learning.CompressionBridge.superpositionOverloadTradeoff"
+      ],
+      "wen_core_module": "daoli_kernel_v2::env::DeclKindV2::HostAnalysisBridge",
+      "epistemic_status": "[条件]",
+      "epistemic_detail": "依赖标准 Mathlib 3 公理 (propext/Classical.choice/Quot.sound)，显式标注 归图",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C6-COALESCE",
+      "tier": 6,
+      "zh_handle": "凝结与退场",
+      "en_handle": "CoalesceAndFold",
+      "math_sig": "Admit(ctor, selfProof, mdlGain) & FoldDown(Rule 4)",
+      "predecessors": ["C5-ORGANS", "C2-OPEN"],
+      "zero_blackbox_ctor": "入树准入律（底层构造体 + 接口自证定理 + MDL 压缩增益）与向下折叠律（更深母结构收编旧节点并令其退场）",
+      "coalescence_interface": [
+        "C2-OPEN 保证码本永不封顶",
+        "无自证接口定理禁止晋升凝结节点",
+        "向下折叠保留只读历史锚点不生假矛盾"
+      ],
+      "lean_anchors": [
+        "Dao.Core.Openness.Unfolds.neverReturns",
+        "Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch",
+        "Dao.Core.CausalCompression.coalescenceLeverageThresholdIff",
+        "Dao.Core.CausalCompression.CompressionPoint.positiveNetSavings"
+      ],
+      "wen_core_module": "daoli_wen_core::coalesce::verify_coalescence",
+      "epistemic_status": "[论证]",
+      "epistemic_detail": "基于 C2-OPEN 与 AGENTS.md 原则 4 的工程架构协议",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C6-SKIN",
+      "tier": 6,
+      "zh_handle": "双射表皮",
+      "en_handle": "BijectiveSkin",
+      "math_sig": "CoreDAG <-> WenGlyph <-> MinimalEN (alpha-invariant bijection)",
+      "predecessors": ["K0-SORT", "K0-PI", "K0-IND", "K0-WALL", "C3-MING-YU"],
+      "zero_blackbox_ctor": "维护表示无关 Core Compression DAG IR 与多套表皮之间的严格双向无损双射投影",
+      "coalescence_interface": [
+        "refinesLabelSwapEquiv（字形双射置换不改核心构造与证明真值）",
+        "zh_handle 与 en_handle 与 node_id 1-to-1 双射无碰撞"
+      ],
+      "lean_anchors": [
+        "Dao.Core.SituationOperator.refinesLabelSwapEquiv",
+        "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv",
+        "Dao.Core.CausalCompression.alphaRepresentationInvariance"
+      ],
+      "wen_core_module": "daoli_wen_core::skin::SkinRegistry",
+      "epistemic_status": "[模内已证]",
+      "epistemic_detail": "Lean 证置换等价；Track A 实现双射投影器",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    },
+    {
+      "id": "C6-SYMBIOSIS",
+      "tier": 6,
+      "zh_handle": "神经-符号共生",
+      "en_handle": "NeuroSymbolicLoop",
+      "math_sig": "LLM(S2_UNTRUSTED_SKETCH) <-> WenCore(CausalSandbox + OpenLocus + Mirror)",
+      "predecessors": ["C5-COALIGN", "C3-LIN"],
+      "zero_blackbox_ctor": "连续神经网络担任高维感知与 S2 草案提案者；《文》Core DAG 担任透明因果骨架、临沙箱与 OpenLocus 裁决器",
+      "coalescence_interface": [
+        "S2_UNTRUSTED_SKETCH 草案必须经 K0-WALL 与零黑盒核验才能入理",
+        "与 mirror/ 日常敞镜护栏协同闭环"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.CoAlignment",
+        "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection"
+      ],
+      "wen_core_module": "planned (pending Stage 2)",
+      "epistemic_status": "[论证]",
+      "epistemic_detail": "结合 [模内已证] CoAlignment/Lin 与 [实测] 自由散文确定性 20/20 漏检边界",
+      "mdl_stats": { "def_cost": null, "downstream_uses": null, "downstream_inline_cost": null, "downstream_coalesced_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
+    }
+  ]
+}

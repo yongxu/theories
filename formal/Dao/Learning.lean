@@ -4,11 +4,12 @@ import Dao.Learning.AttentionAndICL
 import Dao.Learning.SuperpositionAndLoRA
 import Dao.Learning.CompressionAndGrokking
 import Dao.Learning.MultiEigenvalueEoS
+import Dao.Learning.CompressionBridge
 
 /-!
 # Neural Learning Dynamics & Representational Obstructions (`Dao.Learning`, Rank 2)
 
-Umbrella barrel re-exporting all six `Dao.Learning.*` modules:
+Umbrella barrel re-exporting all seven `Dao.Learning.*` modules:
 - `Dao.Learning.RelationalGenesis` (`0`-axiom `Init` + `Dao.Core.*` ONLY)
 - `Dao.Learning.ResidualAndNorm` (Pre-RMSNorm, AdamW spherical equilibrium, Edge of Stability, two-timescale retention)
 - `Dao.Learning.AttentionAndICL` (Dobrushin rank collapse, 1-layer bigram wall, 2-layer induction copy head, linear attention = 1-step GD, high-`β` gradient suffocation)
