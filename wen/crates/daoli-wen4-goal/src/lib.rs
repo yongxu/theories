@@ -22,6 +22,7 @@ pub mod compiler;
 pub mod dep_expr;
 pub mod diff_expr;
 pub mod lex;
+pub mod module_loader;
 pub mod prelude;
 pub mod universe_head;
 pub mod walls_and_fibers;
@@ -36,6 +37,7 @@ pub use combinator::{
     ParsedYuDecl, YuBridgeRecord,
 };
 
+pub use module_loader::{MapModuleResolver, ModuleResolver, NoopModuleResolver};
 pub use universe_head::{
     assign_universe_header, parse_chinese_nat, HeaderDirective, QuoteSeamBinding, UniverseHeader,
 };
@@ -93,11 +95,22 @@ pub struct Wen4GoalReport {
     pub open_operators: Vec<OpenOperatorDecl>,
     /// First-class `喻` lax functor dual-ledger bridges registered in this module (`立喻曰`).
     pub yu_bridges: Vec<YuBridgeRecord>,
+    /// Dependency modules (`引`) in exact deterministic topological load order.
+    pub imported_modules: Vec<String>,
 }
 
 /// Decode a Wen 4.0 module into its full lossless native `daoli-kernel-v2` `Wen4GoalReport`.
 pub fn decode_wen4_module(source: &str) -> Result<Wen4GoalReport, Wen4GoalError> {
-    compiler::GoalCompiler::new()?.compile_source(source)
+    decode_wen4_module_with_resolver(source, &NoopModuleResolver)
+}
+
+/// Decode a Wen 4.0 module whose `引` imports are resolved by `resolver`; only the root module's
+/// own theorems are emitted, after every dependency is compiled in topological load order.
+pub fn decode_wen4_module_with_resolver(
+    source: &str,
+    resolver: &dyn ModuleResolver,
+) -> Result<Wen4GoalReport, Wen4GoalError> {
+    compiler::GoalCompiler::new()?.compile_source_with_resolver(source, resolver)
 }
 
 /// Encode the root Track A `立律曰` of a Wen 4.0 module into native `"DGOAL\x02"` bytes.

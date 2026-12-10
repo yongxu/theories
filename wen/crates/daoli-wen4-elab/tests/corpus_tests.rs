@@ -1554,3 +1554,493 @@ fn c25_and_c26_dep_tactics_list_tree_logic_and_real_lean4_0ax() {
         "E-WEN4-TACTIC-INCOMPLETE-PROOF"
     );
 }
+
+#[test]
+fn srat_prelude_lemmas_verify_0ax_under_default_budget() {
+    use daoli_kernel_v2::{export_v2_to_lean4, Env, KernelBudget};
+    use daoli_wen4_elab::prelude::{
+        install_srat_lemmas_v2, install_wen4_prelude_v2, CID_DSRAT_EQ_OF_MUL_NONZERO,
+        CID_DSRAT_EQ_TRANS, CID_DSRAT_LT_NE_ZERO, CID_DSRAT_NONZERO_MUL,
+    };
+    use std::collections::BTreeMap;
+
+    let mut env = Env::new();
+    let mut names = BTreeMap::new();
+    let mut decls = Vec::new();
+    let mut budget_core = KernelBudget::default();
+    install_wen4_prelude_v2(&mut env, &mut names, &mut decls, &mut budget_core).unwrap();
+
+    let mut budget_srat = KernelBudget::default();
+    install_srat_lemmas_v2(&mut env, &mut decls, &mut budget_srat).unwrap();
+
+    for &cid in &[
+        CID_DSRAT_EQ_TRANS,
+        CID_DSRAT_EQ_OF_MUL_NONZERO,
+        CID_DSRAT_LT_NE_ZERO,
+        CID_DSRAT_NONZERO_MUL,
+    ] {
+        let mut exp_budget = KernelBudget::default();
+        let src = export_v2_to_lean4(&env, cid, &mut exp_budget).unwrap();
+        assert!(src.contains("import Init"));
+        assert!(!src.lines().any(|l| l.trim_start().starts_with("axiom ")));
+        assert!(!src.contains("sorry"));
+    }
+}
+
+#[test]
+fn step2_signed_int_rat_and_diff_quotient() {
+    let src12 = "立律曰整数消负：凡甲属整数，负甲益甲同零。\n\
+                 证：算得负甲益甲同零。毕。\n\
+                 立律曰有理分合：二分之一益三分之一同六分之五。\n\
+                 证：算得二分之一益三分之一同六分之五。毕。";
+    let g12 = daoli_wen4_goal::decode_wen4_module(src12).unwrap();
+    let e12 = elaborate_wen4_module(src12).unwrap();
+    for (i, thm) in e12.theorems.iter().enumerate() {
+        let mut b = KernelBudget::default();
+        verify_dcert_v2(&thm.dcert_v2_bytes, &g12.all_goal_v2_bytes[i].1, &mut b).unwrap();
+        lean_compile_0ax("step2_12", i, thm);
+    }
+
+    let src3 = "立律曰倒数求导：凡甲属有理，若甲非零则以甲导倒甲同负「倒「甲乘甲」」。\n\
+                证：算得导律恒同。毕。";
+    let g3 = daoli_wen4_goal::decode_wen4_module(src3).unwrap();
+    let e3 = elaborate_wen4_module(src3).unwrap();
+    let mut b3 = KernelBudget::default();
+    verify_dcert_v2(&e3.theorems[0].dcert_v2_bytes, &g3.all_goal_v2_bytes[0].1, &mut b3).unwrap();
+    lean_compile_0ax("step2_inv_deriv", 0, &e3.theorems[0]);
+
+    let src4 = "立律曰正商求导：凡甲属有理，若零严不及「甲益一」则以甲导「甲除「甲益一」」同倒「「甲益一」平方」。\n\
+                证：算得商律恒同。毕。";
+    let g4 = daoli_wen4_goal::decode_wen4_module(src4).unwrap();
+    let e4 = elaborate_wen4_module(src4).unwrap();
+    let mut b4 = KernelBudget::default();
+    verify_dcert_v2(&e4.theorems[0].dcert_v2_bytes, &g4.all_goal_v2_bytes[0].1, &mut b4).unwrap();
+    lean_compile_0ax("step2_quot_deriv", 0, &e4.theorems[0]);
+
+    // Fail-closed: zero rational literal `零分之一` -> `E-WEN4-DIFF-ZERO-DENOM`
+    let bad_zero_lit = "立律曰零母失：零分之一同零。\n证：算得零分之一同零。毕。";
+    assert_eq!(
+        elaborate_wen4_module(bad_zero_lit).unwrap_err().code,
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+    assert_eq!(
+        daoli_wen4_goal::decode_wen4_module(bad_zero_lit).unwrap_err().code,
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+
+    // Fail-closed: unguarded `倒甲` -> `E-WEN4-DIFF-ZERO-DENOM`
+    let bad_unguarded = "立律曰无据倒数：凡甲属有理，甲乘倒甲同一。\n证：算得甲乘倒甲同一。毕。";
+    assert_eq!(
+        elaborate_wen4_module(bad_unguarded).unwrap_err().code,
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+
+    // Fail-closed: false rational derivative -> `E-WEN4-TACTIC-ARITH-FAIL`
+    let bad_deriv = "立律曰伪导：凡甲属有理，若甲非零则以甲导倒甲同倒「甲乘甲」。\n证：算得伪导。毕。";
+    assert_eq!(
+        elaborate_wen4_module(bad_deriv).unwrap_err().code,
+        "E-WEN4-TACTIC-ARITH-FAIL"
+    );
+}
+
+/// Compile an exported theorem with the real `~/.elan/bin/lean` (when present) and require
+/// `#print axioms` to report no axioms; always require an axiom-free, `sorry`-free export.
+fn lean_compile_0ax(label: &str, idx: usize, thm: &daoli_wen4_elab::elab::VerifiedTheoremArtifact) {
+    let lean_src = thm
+        .lean4_source
+        .as_ref()
+        .unwrap_or_else(|| panic!("{label}#{idx}: pure theorem must export Lean 4"));
+    assert!(lean_src.contains("import Init"));
+    assert!(!lean_src.lines().any(|l| l.trim_start().starts_with("axiom ")));
+    assert!(!lean_src.contains("sorry"));
+    let Some(lean_path) = std::env::var_os("HOME")
+        .map(|h| PathBuf::from(h).join(".elan/bin/lean"))
+        .filter(|p| p.exists())
+    else {
+        return;
+    };
+    let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_step23_lean_check");
+    fs::create_dir_all(&tmp_dir).unwrap();
+    let out_file = tmp_dir.join(format!("{label}_{idx}.lean"));
+    fs::write(
+        &out_file,
+        format!("{lean_src}\n#print axioms DaoliKernelV2Export.w4_thm_{}\n", thm.root_id),
+    )
+    .unwrap();
+    let output = std::process::Command::new(lean_path)
+        .env("LEAN_NUM_THREADS", "1")
+        .arg(&out_file)
+        .output()
+        .expect("failed to invoke lean");
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    assert!(
+        output.status.success(),
+        "Lean 4 failed on {label}#{idx}:\nSTDOUT:\n{stdout}\nSTDERR:\n{stderr}"
+    );
+    assert!(
+        stdout.contains("does not depend on any axioms"),
+        "expected 0 axioms on {label}#{idx}, got:\n{stdout}"
+    );
+}
+
+#[test]
+fn step3_farkas_lcf_linear_ineq_and_countermodel() {
+    // Positive: multi-variable DSRat (non-strict, strict, weighted), DInt tightening, DNat chain,
+    // `算得悖` from linear hypotheses, constructive `反设…遂悖` (DSRat, DInt), and a nonzero
+    // denominator `甲益一` derived by Farkas from `0 < 甲` (no direct hypothesis about `甲益一`).
+    let src = "立律曰分界和：凡甲、乙属有理，若甲不逾三分之二且乙不逾二分之一则甲益乙不逾六分之七。\n\
+               证：算得甲益乙不逾六分之七。毕。\n\
+               立律曰严分界和：凡甲、乙属有理，若甲严不及三分之二且乙不逾二分之一则甲益乙严不及六分之七。\n\
+               证：算得甲益乙严不及六分之七。毕。\n\
+               立律曰权分界：凡甲、乙属有理，若甲不逾一且乙不逾二则二乘甲益三乘乙不逾八。\n\
+               证：算得二乘甲益三乘乙不逾八。毕。\n\
+               立律曰整严紧：凡甲、乙属整数，若甲严不及乙则甲益一不逾乙。\n\
+               证：算得甲益一不逾乙。毕。\n\
+               立律曰自然链：凡甲、乙属自然数，若甲严不及乙且乙不逾二则甲益乙不逾三。\n\
+               证：算得甲益乙不逾三。毕。\n\
+               立律曰正负悖：凡甲属有理，若零严不及甲且甲不逾零则悖。\n\
+               证：算得悖。毕。\n\
+               立律曰正非不正：凡甲属有理，若零严不及甲则非「甲不逾零」。\n\
+               证：反设甲不逾零：遂悖。毕。\n\
+               立律曰整正非负：凡甲属整数，若零严不及甲则非「甲不逾零」。\n\
+               证：反设甲不逾零：遂悖。毕。\n\
+               立律曰正移倒：凡甲属有理，若零严不及甲则「甲益一」乘倒「甲益一」同一。\n\
+               证：算得「甲益一」乘倒「甲益一」同一。毕。";
+    let goals = daoli_wen4_goal::decode_wen4_module(src).unwrap();
+    let elab = elaborate_wen4_module(src).unwrap();
+    assert_eq!(elab.theorems.len(), 9);
+    assert_eq!(goals.all_goal_v2_bytes.len(), 9);
+    for (i, thm) in elab.theorems.iter().enumerate() {
+        // Cross-crate parity: the elaborator's DCERT against the goal crate's DGOAL.
+        let mut b = KernelBudget::default();
+        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, &goals.all_goal_v2_bytes[i].1, &mut b)
+            .unwrap_or_else(|e| panic!("step3 theorem #{i} cross-verify failed: {e:?}"));
+        assert!(verified.root_taint.is_pure_s1());
+        lean_compile_0ax("step3", i, thm);
+    }
+
+    // Fail-closed: satisfiable negations report a countermodel, never a masked ARITH-FAIL.
+    let countermodels = [
+        ("rat", "立律曰伪分界：凡甲属有理，若甲不逾一则甲不逾零。\n证：算得甲不逾零。毕。"),
+        ("int", "立律曰伪整界：凡甲属整数，若零不逾甲则甲不逾三。\n证：算得甲不逾三。毕。"),
+        (
+            "nat",
+            "立律曰伪自然序：凡甲、乙属自然数，若甲不逾乙且乙不逾三则乙不逾甲。\n证：算得乙不逾甲。毕。",
+        ),
+        ("rat_false", "立律曰伪悖：凡甲属有理，若零不逾甲则悖。\n证：算得悖。毕。"),
+    ];
+    for (label, bad) in countermodels {
+        let err = elaborate_wen4_module(bad).unwrap_err();
+        assert_eq!(err.code, "E-WEN4-FARKAS-COUNTERMODEL", "{label}: {err:?}");
+        assert!(err.detail.contains("countermodel"), "{label}: {}", err.detail);
+    }
+
+    // Fail-closed: `反设` whose hypotheses are jointly satisfiable cannot derive `悖`.
+    let bad_refute = "立律曰伪非：凡甲属有理，若零不逾甲则非「甲不逾一」。\n证：反设甲不逾一：遂悖。毕。";
+    assert_eq!(
+        elaborate_wen4_module(bad_refute).unwrap_err().code,
+        "E-WEN4-TACTIC-REFUTATION-FAIL"
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Line C Steps 4–5: cross-file `引`, C27–C29, the diamond import and the nine fail-closed probes.
+// ---------------------------------------------------------------------------------------------
+
+use daoli_wen4_elab::{elaborate_wen4_module_with_resolver, MapModuleResolver, NoopModuleResolver};
+
+const WENLI_LIB: &str = "理数基库";
+
+fn read_wen_lib(name: &str) -> String {
+    let p = corpus_dir().join("../../lib").join(format!("{name}.wen4"));
+    fs::read_to_string(&p).unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e))
+}
+
+fn wenli_resolvers() -> (MapModuleResolver, daoli_wen4_goal::MapModuleResolver) {
+    let lib = read_wen_lib(WENLI_LIB);
+    (
+        MapModuleResolver::new().with_module(WENLI_LIB, lib.clone()),
+        daoli_wen4_goal::MapModuleResolver::new().with_module(WENLI_LIB, lib),
+    )
+}
+
+/// Elaborate `src` and decode its goals with the same imports; require theorem-for-theorem name
+/// parity, bit-exact `DGOAL` bytes, `verify_dcert_v2` of every elaborated DCERT against the goal
+/// crate's independent DGOAL, purity, and a 0-axiom Lean 4 export compiled by the real `lean`.
+fn assert_cross_crate_verified(
+    label: &str,
+    src: &str,
+    er: &MapModuleResolver,
+    gr: &daoli_wen4_goal::MapModuleResolver,
+    expected_theorems: usize,
+) -> daoli_wen4_elab::ElabReport {
+    let goals = daoli_wen4_goal::decode_wen4_module_with_resolver(src, gr)
+        .unwrap_or_else(|e| panic!("{label}: goal decode failed: {} ({})", e.code, e.detail));
+    let elab = elaborate_wen4_module_with_resolver(src, er)
+        .unwrap_or_else(|e| panic!("{label}: elaboration failed: {e}"));
+    assert_eq!(elab.theorems.len(), expected_theorems, "{label}");
+    assert_eq!(goals.all_goal_v2_bytes.len(), expected_theorems, "{label}");
+    assert_eq!(elab.imported_modules, goals.imported_modules, "{label}");
+    assert!(elab.module_taint.is_pure_s1() && goals.wall_taint.is_pure_s1(), "{label}");
+    for (i, thm) in elab.theorems.iter().enumerate() {
+        let (gname, gbytes) = &goals.all_goal_v2_bytes[i];
+        assert_eq!(&thm.name, gname, "{label}#{i}");
+        assert_eq!(&thm.dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
+        let mut b = KernelBudget::default();
+        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, gbytes, &mut b)
+            .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
+        assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
+        assert!(!verified.uses_host_analysis, "{label}#{i}");
+        lean_compile_0ax(label, i, thm);
+    }
+    elab
+}
+
+#[test]
+fn c27_c28_signed_rat_diff_and_farkas_corpus_verify_and_lean_0ax() {
+    let (er, gr) = wenli_resolvers();
+    for (label, file, n) in [
+        ("c27", "27_signed_rat_diff_quotient.wen4", 13usize),
+        ("c28", "28_farkas_linear_ineq_certs.wen4", 13),
+    ] {
+        let rep = assert_cross_crate_verified(label, &load_corpus(file), &er, &gr, n);
+        assert!(rep.imported_modules.is_empty(), "{label}");
+        // The plain entry points agree with the resolver path on import-free modules.
+        let plain = elaborate_wen4_module(&load_corpus(file)).unwrap();
+        let a: Vec<&Vec<u8>> = plain.theorems.iter().map(|t| &t.dcert_v2_bytes).collect();
+        let b: Vec<&Vec<u8>> = rep.theorems.iter().map(|t| &t.dcert_v2_bytes).collect();
+        assert_eq!(a, b, "{label}");
+    }
+}
+
+#[test]
+fn c29_cross_file_import_wenli_lib_verify_and_lean_0ax() {
+    let (er, gr) = wenli_resolvers();
+    let lib_src = read_wen_lib(WENLI_LIB);
+    let lib = assert_cross_crate_verified("wenli_lib", &lib_src, &er, &gr, 9);
+    let c29 = load_corpus("29_cross_file_import_wenli_lib.wen4");
+    let rep = assert_cross_crate_verified("c29", &c29, &er, &gr, 7);
+    assert_eq!(rep.imported_modules, vec![WENLI_LIB.to_string()]);
+
+    // The library elaborates to the same ids as a dependency as on its own, so each root
+    // certificate that cites `由<外部定理>` carries that very library theorem in its pruned cone.
+    let lib_id = |name: &str| lib.theorems.iter().find(|t| t.name == name).unwrap().root_id;
+    for (root_thm, cited) in [
+        ("翻向四周归原", "翻向二周归原"),
+        ("整数加零再述", "整数加零"),
+        ("正和再述", "有理正和"),
+        ("正和倍之", "有理正和"),
+        ("正和非负", "有理正和"),
+        ("倒数求导再述", "有理倒数求导"),
+        ("正移倒再述", "有理正移倒"),
+    ] {
+        let thm = rep.theorems.iter().find(|t| t.name == root_thm).unwrap();
+        let lean = thm.lean4_source.as_ref().unwrap();
+        let cited_decl = format!("w4_thm_{}", lib_id(cited));
+        assert!(lean.contains(&cited_decl), "{root_thm} must carry {cited} ({cited_decl})");
+        assert!(thm.root_id > lib.theorems.last().unwrap().root_id);
+    }
+    // Only root theorems are reported; the library's are not repeated.
+    assert!(rep.theorems.iter().all(|t| lib.theorems.iter().all(|l| l.name != t.name)));
+}
+
+const DIAMOND_BASE: &str = "立律曰基正和：凡甲、乙属有理，若零严不及甲且零严不及乙则零严不及甲益乙。\n\
+                            证：算得零严不及甲益乙。毕。";
+const DIAMOND_LEFT: &str = "引基库。\n立律曰左正倍：凡甲属有理，若零严不及甲则零严不及二乘甲。\n\
+                            证：算得零严不及二乘甲。毕。";
+const DIAMOND_RIGHT: &str = "引「基库」。\n立律曰右整进：凡甲、乙属整数，若甲严不及乙则甲益一不逾乙。\n\
+                             证：算得甲益一不逾乙。毕。";
+const DIAMOND_ROOT: &str = "引左库。\n引「右库」。\n\
+                            立律曰根用基：凡丙、丁属有理，若零严不及丙且零严不及丁则零严不及丙益丁。\n\
+                            证：由基正和。毕。\n\
+                            立律曰根用左：凡丙属有理，若零严不及丙则零严不及二乘丙。\n\
+                            证：由左正倍得零严不及二乘丙。毕。\n\
+                            立律曰根用右：凡丙、丁属整数，若丙严不及丁则丙益一不逾丁。\n\
+                            证：由右整进得丙益一不逾丁。毕。";
+
+fn diamond_resolvers() -> (MapModuleResolver, daoli_wen4_goal::MapModuleResolver) {
+    let mods = [("基库", DIAMOND_BASE), ("左库", DIAMOND_LEFT), ("右库", DIAMOND_RIGHT)];
+    let mut e = MapModuleResolver::new();
+    let mut g = daoli_wen4_goal::MapModuleResolver::new();
+    for (n, s) in mods {
+        e.insert(n, s);
+        g.insert(n, s);
+    }
+    (e, g)
+}
+
+#[test]
+fn import_diamond_base_once_parity_and_lean_0ax() {
+    let (er, gr) = diamond_resolvers();
+    let rep = assert_cross_crate_verified("diamond", DIAMOND_ROOT, &er, &gr, 3);
+    assert_eq!(rep.imported_modules, vec!["基库", "左库", "右库"]);
+    let names: Vec<&str> = rep.theorems.iter().map(|t| t.name.as_str()).collect();
+    assert_eq!(names, vec!["根用基", "根用左", "根用右"]);
+
+    // Base / Left / Right theorems are 200 / 201 / 202, each declared exactly once.
+    let thm_decls: Vec<String> = rep
+        .all_decls
+        .iter()
+        .filter_map(|d| match d {
+            DeclInputV2::Theorem { name, .. } => Some(name.clone()),
+            _ => None,
+        })
+        .collect();
+    for (id, cited_by) in [(200u32, "根用基"), (201, "根用左"), (202, "根用右")] {
+        let decl = format!("w4_thm_{id}");
+        assert_eq!(thm_decls.iter().filter(|n| **n == decl).count(), 1, "{decl}");
+        let thm = rep.theorems.iter().find(|t| t.name == cited_by).unwrap();
+        assert!(thm.lean4_source.as_ref().unwrap().contains(&decl), "{cited_by} must carry {decl}");
+    }
+    assert_eq!(
+        rep.theorems.iter().map(|t| t.root_id).collect::<Vec<_>>(),
+        vec![203, 204, 205]
+    );
+
+    let swapped = DIAMOND_ROOT.replacen("引左库。\n引「右库」。", "引「右库」。\n引左库。", 1);
+    let rep2 = elaborate_wen4_module_with_resolver(&swapped, &er).unwrap();
+    assert_eq!(rep2.imported_modules, vec!["基库", "右库", "左库"]);
+}
+
+#[test]
+fn nine_fail_closed_probes_rat_farkas_and_imports() {
+    let elab_code = |src: &str| elaborate_wen4_module(src).unwrap_err().code;
+
+    // 1. Literal zero denominator (`零分之三`, and division by the literal zero `除零`).
+    assert_eq!(
+        elab_code("立律曰零母失：零分之三同零。\n证：算得零分之三同零。毕。"),
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+    assert_eq!(
+        daoli_wen4_goal::decode_wen4_module("立律曰零母失：零分之三同零。\n证：算得零分之三同零。毕。")
+            .unwrap_err()
+            .code,
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+    assert_eq!(
+        elab_code("立律曰除零失：凡甲属有理，甲除零同零。\n证：算得甲除零同零。毕。"),
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+
+    // 2. Variable denominator with no `甲非零` / `零严不及甲` guard.
+    assert_eq!(
+        elab_code(
+            "立律曰无据导倒：凡甲属有理，以甲导倒甲同负「倒「甲乘甲」」。\n证：算得导律恒同。毕。"
+        ),
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+    // A guard on the wrong quantity does not help (`零不逾甲` admits 甲 = 0).
+    assert_eq!(
+        elab_code(
+            "立律曰弱据导倒：凡甲属有理，若零不逾甲则以甲导倒甲同负「倒「甲乘甲」」。\n证：算得导律恒同。毕。"
+        ),
+        "E-WEN4-DIFF-ZERO-DENOM"
+    );
+
+    // 3. False rational derivatives.
+    for bad in [
+        "立律曰伪导：凡甲属有理，若甲非零则以甲导倒甲同倒「甲乘甲」。\n证：算得伪导。毕。",
+        "立律曰伪平方导：凡甲属有理，以甲导「甲平方」同甲。\n证：算得幂律恒同。毕。",
+    ] {
+        assert_eq!(elab_code(bad), "E-WEN4-TACTIC-ARITH-FAIL", "{bad}");
+    }
+
+    // 4. / 5. Satisfiable negations: rational, integer and natural countermodels.
+    for bad in [
+        "立律曰伪有理界：凡甲、乙属有理，若甲不逾一且乙不逾一则甲益乙不逾一。\n证：算得甲益乙不逾一。毕。",
+        "立律曰伪整界：凡甲属整数，若零不逾甲则甲不逾三。\n证：算得甲不逾三。毕。",
+        "立律曰伪自然界：凡甲、乙属自然数，若甲严不及乙且乙不逾二则甲益乙不逾一。\n证：算得甲益乙不逾一。毕。",
+    ] {
+        let err = elaborate_wen4_module(bad).unwrap_err();
+        assert_eq!(err.code, "E-WEN4-FARKAS-COUNTERMODEL", "{bad}: {err:?}");
+        assert!(err.detail.contains("countermodel"), "{}", err.detail);
+    }
+
+    // 6. Satisfiable `反设…遂悖`.
+    assert_eq!(
+        elab_code("立律曰伪反设：凡甲、乙属有理，若甲不逾一且乙不逾一则非「一严不及甲益乙」。\n证：反设一严不及甲益乙：遂悖。毕。"),
+        "E-WEN4-TACTIC-REFUTATION-FAIL"
+    );
+
+    // 7. Missing imports (bare entry points on C29, an unknown module, a missing transitive one).
+    let c29 = load_corpus("29_cross_file_import_wenli_lib.wen4");
+    assert_eq!(elaborate_wen4_module(&c29).unwrap_err().code, "E-WEN4-IMPORT-NOT-FOUND");
+    assert_eq!(
+        elaborate_wen4_module_with_resolver(&c29, &NoopModuleResolver).unwrap_err().code,
+        "E-WEN4-IMPORT-NOT-FOUND"
+    );
+    assert_eq!(
+        daoli_wen4_goal::decode_wen4_module(&c29).unwrap_err().code,
+        "E-WEN4-IMPORT-NOT-FOUND"
+    );
+    let (er, _) = wenli_resolvers();
+    assert_eq!(elab_code("引无此库。"), "E-WEN4-IMPORT-NOT-FOUND");
+    assert_eq!(
+        elaborate_wen4_module_with_resolver("引无此库。", &er).unwrap_err().code,
+        "E-WEN4-IMPORT-NOT-FOUND"
+    );
+    let partial = MapModuleResolver::new().with_module("左库", DIAMOND_LEFT);
+    assert_eq!(
+        elaborate_wen4_module_with_resolver("引左库。", &partial).unwrap_err().code,
+        "E-WEN4-IMPORT-NOT-FOUND"
+    );
+
+    // 8. Cyclic import `甲 -> 乙 -> 甲`, in both crates.
+    let cyc_mods = [
+        ("甲", "引乙。\n立律曰甲律：凡甲属整数，甲益零同甲。\n证：算得甲益零同甲。毕。"),
+        ("乙", "引甲。"),
+    ];
+    let mut ce = MapModuleResolver::new();
+    let mut cg = daoli_wen4_goal::MapModuleResolver::new();
+    for (n, s) in cyc_mods {
+        ce.insert(n, s);
+        cg.insert(n, s);
+    }
+    let e_err = elaborate_wen4_module_with_resolver("引甲。", &ce).unwrap_err();
+    let g_err = daoli_wen4_goal::decode_wen4_module_with_resolver("引甲。", &cg).unwrap_err();
+    assert_eq!(e_err.code, "E-WEN4-IMPORT-CYCLE");
+    assert_eq!(g_err.code, "E-WEN4-IMPORT-CYCLE");
+    assert_eq!(e_err.detail, g_err.detail);
+    assert!(e_err.detail.contains("甲 → 乙 → 甲"), "{}", e_err.detail);
+
+    // 9. Tainted import into a pure 理 module, in both crates (闻 / 验 / 愿, direct and transitive).
+    let pure_thm = "立律曰整零：凡甲属整数，甲益零同甲。\n证：算得甲益零同甲。毕。";
+    let taint_mods = [
+        ("闻库", String::from("闻曰「或言此数恒正」，隶闻，附于传闻贴片。")),
+        ("验库", String::from("立纪年曰今岁，隶验，史源为田野记录。\n立律曰验整零：凡甲属整数，甲益零同甲。\n证：算得甲益零同甲。毕。")),
+        ("愿库", String::from("愿曰「当护生民」，隶愿，独不推义。")),
+        ("转库", String::from("引闻库。\n闻曰「转述之言」，隶闻，附于传闻贴片。")),
+        ("净库", format!("引闻库。\n{pure_thm}")),
+    ];
+    let mut te = MapModuleResolver::new();
+    let mut tg = daoli_wen4_goal::MapModuleResolver::new();
+    for (n, s) in &taint_mods {
+        te.insert(*n, s.clone());
+        tg.insert(*n, s.clone());
+    }
+    let mut roots: Vec<String> = Vec::new();
+    for dep in ["闻库", "验库", "愿库", "转库", "净库"] {
+        roots.push(format!("引{dep}。\n{pure_thm}"));
+        roots.push(format!("引「{dep}」。"));
+    }
+    // A pure root that cites the tainted 验 theorem directly.
+    roots.push(String::from(
+        "引验库。\n立律曰借验：凡乙属整数，乙益零同乙。\n证：由验整零得乙益零同乙。毕。",
+    ));
+    // Declaring 闻 does not license an imported 验.
+    roots.push(String::from("引验库。\n闻曰「复闻之」，隶闻，附于传闻贴片。"));
+    for root in &roots {
+        let e_err = elaborate_wen4_module_with_resolver(root, &te).unwrap_err();
+        let g_err = daoli_wen4_goal::decode_wen4_module_with_resolver(root, &tg).unwrap_err();
+        assert_eq!(e_err.code, "E-WEN4-IMPORT-TAINT-LEAK", "elab {root}: {}", e_err.detail);
+        assert_eq!(g_err.code, "E-WEN4-IMPORT-TAINT-LEAK", "goal {root}: {}", g_err.detail);
+    }
+    // Honest: a root declaring the same wall, with no pure 理 theorem, imports it and carries it.
+    let honest = "引闻库。\n闻曰「复闻之」，隶闻，附于传闻贴片。";
+    let e_ok = elaborate_wen4_module_with_resolver(honest, &te).unwrap();
+    let g_ok = daoli_wen4_goal::decode_wen4_module_with_resolver(honest, &tg).unwrap();
+    assert!(e_ok.module_taint.has_u && g_ok.wall_taint.has_u);
+    assert_eq!(e_ok.imported_modules, vec!["闻库"]);
+    assert_eq!(g_ok.imported_modules, vec!["闻库"]);
+}

@@ -920,3 +920,212 @@ fn corpus_c25_and_c26_dep_tactics_dgoal_v2() {
         assert!(f.expected_taint.is_pure_s1(), "C26::{} must be pure S1", name);
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// Line C Steps 4–5: cross-file `引`, `module_loader`, C27–C29 and the import fail-closed probes.
+// The proof-side half (DCERT parity, `verify_dcert_v2`, Lean 0-axiom) lives in
+// `daoli-wen4-elab/tests/corpus_tests.rs`; this crate never depends on the elaborator.
+// ---------------------------------------------------------------------------------------------
+
+use daoli_wen4_goal::{decode_wen4_module_with_resolver, MapModuleResolver, NoopModuleResolver};
+
+const WENLI_LIB: &str = "理数基库";
+
+fn read_wen_lib(name: &str) -> String {
+    let p = wen_root().join("lib").join(format!("{name}.wen4"));
+    std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("failed to read {}: {}", p.display(), e))
+}
+
+fn wenli_resolver() -> MapModuleResolver {
+    MapModuleResolver::new().with_module(WENLI_LIB, read_wen_lib(WENLI_LIB))
+}
+
+const DIAMOND_BASE: &str = "立律曰基正和：凡甲、乙属有理，若零严不及甲且零严不及乙则零严不及甲益乙。\n\
+                            证：算得零严不及甲益乙。毕。";
+const DIAMOND_LEFT: &str = "引基库。\n立律曰左正倍：凡甲属有理，若零严不及甲则零严不及二乘甲。\n\
+                            证：算得零严不及二乘甲。毕。";
+const DIAMOND_RIGHT: &str = "引「基库」。\n立律曰右整进：凡甲、乙属整数，若甲严不及乙则甲益一不逾乙。\n\
+                             证：算得甲益一不逾乙。毕。";
+const DIAMOND_ROOT: &str = "引左库。\n引「右库」。\n\
+                            立律曰根用基：凡丙、丁属有理，若零严不及丙且零严不及丁则零严不及丙益丁。\n\
+                            证：由基正和。毕。\n\
+                            立律曰根用左：凡丙属有理，若零严不及丙则零严不及二乘丙。\n\
+                            证：由左正倍得零严不及二乘丙。毕。\n\
+                            立律曰根用右：凡丙、丁属整数，若丙严不及丁则丙益一不逾丁。\n\
+                            证：由右整进得丙益一不逾丁。毕。";
+
+fn diamond_resolver() -> MapModuleResolver {
+    MapModuleResolver::new()
+        .with_module("基库", DIAMOND_BASE)
+        .with_module("左库", DIAMOND_LEFT)
+        .with_module("右库", DIAMOND_RIGHT)
+}
+
+#[test]
+fn module_loader_source_identical_in_both_crates() {
+    let here = include_str!("../src/module_loader.rs");
+    let there = include_str!("../../daoli-wen4-elab/src/module_loader.rs");
+    assert_eq!(here, there, "module_loader.rs drifted between daoli-wen4-goal and daoli-wen4-elab");
+    assert!(here.contains("#![forbid(unsafe_code)]"));
+    assert!(!here.contains("HashMap") && !here.contains("f32") && !here.contains("f64"));
+}
+
+#[test]
+fn corpus_c27_c28_c29_decode_dgoal_v2() {
+    for (file, n) in [
+        ("27_signed_rat_diff_quotient.wen4", 13usize),
+        ("28_farkas_linear_ineq_certs.wen4", 13),
+    ] {
+        let rep = decode_wen4_module(&read_corpus(file))
+            .unwrap_or_else(|e| panic!("{file}: {} ({})", e.code, e.detail));
+        assert_eq!(rep.all_goal_v2_bytes.len(), n, "{file}");
+        assert!(rep.wall_taint.is_pure_s1(), "{file}");
+        assert!(rep.imported_modules.is_empty(), "{file}");
+        for (name, frame) in &rep.all_goal_frames {
+            assert!(frame.expected_taint.is_pure_s1(), "{file}::{name}");
+        }
+        for (name, bytes) in &rep.all_goal_v2_bytes {
+            assert!(bytes.starts_with(DGOAL_V2_MAGIC), "{file}::{name}");
+            let mut b = KernelBudget::default();
+            decode_goal_v2(bytes, &mut b).unwrap_or_else(|e| panic!("{file}::{name}: {e:?}"));
+        }
+    }
+
+    // The library itself is a pure 理 module of nine theorems.
+    let lib = decode_wen4_module(&read_wen_lib(WENLI_LIB)).unwrap();
+    assert_eq!(lib.all_goal_v2_bytes.len(), 9);
+    assert!(lib.wall_taint.is_pure_s1());
+
+    // C29 emits only its own seven theorems; the library's nine are loaded, not re-emitted.
+    let c29 = read_corpus("29_cross_file_import_wenli_lib.wen4");
+    let rep = decode_wen4_module_with_resolver(&c29, &wenli_resolver()).unwrap();
+    assert_eq!(rep.imported_modules, vec![WENLI_LIB.to_string()]);
+    assert_eq!(rep.all_goal_v2_bytes.len(), 7);
+    assert!(rep.wall_taint.is_pure_s1());
+    assert!(rep.all_goal_frames.iter().all(|(_, f)| f.root_id >= 200));
+    // Root frames come after every library declaration: the library's own ids are all smaller.
+    let lib_max = lib.all_goal_frames.iter().map(|(_, f)| f.root_id).max().unwrap();
+    assert!(rep.all_goal_frames.iter().all(|(_, f)| f.root_id > lib_max));
+    // Deterministic: a second decode is byte-identical.
+    let again = decode_wen4_module_with_resolver(&c29, &wenli_resolver()).unwrap();
+    assert_eq!(rep.all_goal_v2_bytes, again.all_goal_v2_bytes);
+}
+
+#[test]
+fn import_diamond_loads_base_once_in_topological_order() {
+    let rep = decode_wen4_module_with_resolver(DIAMOND_ROOT, &diamond_resolver()).unwrap();
+    assert_eq!(rep.imported_modules, vec!["基库", "左库", "右库"]);
+    assert_eq!(rep.all_goal_v2_bytes.len(), 3);
+    let names: Vec<&str> = rep.all_goal_frames.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(names, vec!["根用基", "根用左", "根用右"]);
+    // Base, Left, Right each own exactly one theorem id (200, 201, 202): Base is never reloaded.
+    let ids: Vec<u32> = rep.all_goal_frames.iter().map(|(_, f)| f.root_id).collect();
+    assert_eq!(ids, vec![203, 204, 205]);
+
+    // Import order is source order: swapping the root's two `引` swaps Left and Right only.
+    let swapped = DIAMOND_ROOT.replacen("引左库。\n引「右库」。", "引「右库」。\n引左库。", 1);
+    let rep2 = decode_wen4_module_with_resolver(&swapped, &diamond_resolver()).unwrap();
+    assert_eq!(rep2.imported_modules, vec!["基库", "右库", "左库"]);
+
+    // A duplicated `引` is loaded once.
+    let dup = format!("引左库。\n{DIAMOND_ROOT}");
+    let rep3 = decode_wen4_module_with_resolver(&dup, &diamond_resolver()).unwrap();
+    assert_eq!(rep3.imported_modules, rep.imported_modules);
+    assert_eq!(rep3.all_goal_v2_bytes, rep.all_goal_v2_bytes);
+}
+
+#[test]
+fn import_probes_fail_closed_in_goal() {
+    // Probe 1: literal zero denominators.
+    for bad in [
+        "立律曰零母失：零分之三同零。\n证：算得零分之三同零。毕。",
+        "立律曰零母失二：凡甲属有理，甲益零分之一同甲。\n证：算得甲益零分之一同甲。毕。",
+    ] {
+        assert_eq!(decode_wen4_module(bad).unwrap_err().code, "E-WEN4-DIFF-ZERO-DENOM", "{bad}");
+    }
+
+    // Probe 7: missing imports.
+    let missing = "引无此库。\n立律曰整零：凡甲属整数，甲益零同甲。\n证：算得甲益零同甲。毕。";
+    assert_eq!(decode_wen4_module(missing).unwrap_err().code, "E-WEN4-IMPORT-NOT-FOUND");
+    assert_eq!(
+        decode_wen4_module_with_resolver(missing, &wenli_resolver()).unwrap_err().code,
+        "E-WEN4-IMPORT-NOT-FOUND"
+    );
+    let c29 = read_corpus("29_cross_file_import_wenli_lib.wen4");
+    let err = decode_wen4_module(&c29).unwrap_err();
+    assert_eq!(err.code, "E-WEN4-IMPORT-NOT-FOUND");
+    assert!(err.detail.contains(WENLI_LIB), "{}", err.detail);
+    assert_eq!(
+        decode_wen4_module_with_resolver(&c29, &NoopModuleResolver).unwrap_err().code,
+        "E-WEN4-IMPORT-NOT-FOUND"
+    );
+    // A transitive dependency that is missing fails the same way.
+    let partial = MapModuleResolver::new().with_module("左库", DIAMOND_LEFT);
+    let err = decode_wen4_module_with_resolver("引左库。", &partial).unwrap_err();
+    assert_eq!(err.code, "E-WEN4-IMPORT-NOT-FOUND");
+    assert!(err.detail.contains("基库"), "{}", err.detail);
+
+    // Probe 8: cycles (`甲 -> 乙 -> 甲`, and a self-import).
+    let cyc = MapModuleResolver::new()
+        .with_module("甲", "引乙。\n立律曰甲律：凡甲属整数，甲益零同甲。\n证：算得甲益零同甲。毕。")
+        .with_module("乙", "引甲。")
+        .with_module("丙", "引丙。");
+    let err = decode_wen4_module_with_resolver("引甲。", &cyc).unwrap_err();
+    assert_eq!(err.code, "E-WEN4-IMPORT-CYCLE");
+    assert!(err.detail.contains("甲 → 乙 → 甲"), "{}", err.detail);
+    assert_eq!(
+        decode_wen4_module_with_resolver("引丙。", &cyc).unwrap_err().code,
+        "E-WEN4-IMPORT-CYCLE"
+    );
+
+    // Probe 9: wall-taint firewall.
+    let tainted = MapModuleResolver::new()
+        .with_module("闻库", "闻曰「或言此数恒正」，隶闻，附于传闻贴片。")
+        .with_module("验库", "立纪年曰今岁，隶验，史源为田野记录。")
+        .with_module("愿库", "愿曰「当护生民」，隶愿，独不推义。")
+        .with_module("转库", "引闻库。\n闻曰「转述之言」，隶闻，附于传闻贴片。");
+    let pure_thm = "立律曰整零：凡甲属整数，甲益零同甲。\n证：算得甲益零同甲。毕。";
+    for dep in ["闻库", "验库", "愿库", "转库"] {
+        // Pure 理 root with a theorem, and a pure root with no theorem at all.
+        for root in [format!("引{dep}。\n{pure_thm}"), format!("引「{dep}」。")] {
+            let err = decode_wen4_module_with_resolver(&root, &tainted).unwrap_err();
+            assert_eq!(err.code, "E-WEN4-IMPORT-TAINT-LEAK", "{root}: {}", err.detail);
+        }
+    }
+    // A pure library importing a tainted module leaks even when the root is tainted itself.
+    let laundering = MapModuleResolver::new()
+        .with_module("闻库", "闻曰「或言此数恒正」，隶闻，附于传闻贴片。")
+        .with_module("净库", format!("引闻库。\n{pure_thm}"));
+    let root = "引净库。\n闻曰「根亦闻之」，隶闻，附于传闻贴片。";
+    assert_eq!(
+        decode_wen4_module_with_resolver(root, &laundering).unwrap_err().code,
+        "E-WEN4-IMPORT-TAINT-LEAK"
+    );
+    // A root that declares the same wall itself and states no pure 理 theorem may import it,
+    // and carries the joined taint; with a pure theorem beside it, it leaks again.
+    let honest = "引闻库。\n闻曰「复闻之」，隶闻，附于传闻贴片。";
+    let rep = decode_wen4_module_with_resolver(honest, &tainted).unwrap();
+    assert!(rep.wall_taint.has_u && !rep.wall_taint.is_pure_s1());
+    assert_eq!(rep.imported_modules, vec!["闻库"]);
+    assert_eq!(
+        decode_wen4_module_with_resolver(&format!("{honest}\n{pure_thm}"), &tainted)
+            .unwrap_err()
+            .code,
+        "E-WEN4-IMPORT-TAINT-LEAK"
+    );
+    // A different wall is not covered by the importer's own: 闻 does not license 验.
+    assert_eq!(
+        decode_wen4_module_with_resolver("引验库。\n闻曰「复闻之」，隶闻，附于传闻贴片。", &tainted)
+            .unwrap_err()
+            .code,
+        "E-WEN4-IMPORT-TAINT-LEAK"
+    );
+
+    // `引` must be a bare or quoted CJK name; other `引…` sentences keep their old meaning.
+    assert_eq!(
+        daoli_wen4_goal::lex::parse_import_sentence("引「理数基库」"),
+        Some(String::from("理数基库"))
+    );
+    assert_eq!(daoli_wen4_goal::lex::parse_import_sentence("引甲，乙"), None);
+    assert_eq!(daoli_wen4_goal::lex::parse_import_sentence("引"), None);
+}

@@ -13,7 +13,9 @@ use alloc::{
     vec,
     vec::Vec,
 };
-use daoli_kernel_v2::{is_def_eq_with_ctx, whnf_with_ctx, ConstId, Env, KernelBudget, Level, LocalEntry, Term};
+use daoli_kernel_v2::{
+    is_def_eq_with_ctx, ConstId, DeclKindV2, Env, KernelBudget, Level, LocalEntry, RoleSlot, Term,
+};
 
 use crate::error::Wen4ElabError;
 use crate::prelude::{
@@ -1480,6 +1482,13 @@ fn pf_poly_mul(
             EqP::known(dmul(dp1, zero()), zero(), refl(zero())),
         ));
     }
+    // Unit fast paths: one `mul_one` step instead of a full distribution pass.
+    if p1.as_slice() == [(1, vec![])] {
+        return Ok((p2.clone(), thm_mul_one_left(denote_poly(p2, aenv))));
+    }
+    if p2.as_slice() == [(1, vec![])] {
+        return Ok((p1.clone(), thm_mul_one_right(denote_poly(p1, aenv))));
+    }
     match p1.as_slice() {
         [] => unreachable!(),
         [t1] => pf_poly_mul_term(t1, p2, aenv),
@@ -1607,11 +1616,266 @@ fn intern_atom(
     Ok(idx)
 }
 
+fn factor_den_val_syntactic(arg: &Term) -> Option<Term> {
+    use crate::prelude::{
+        CID_SRAT_ADD, CID_SRAT_DEN_VAL, CID_SRAT_DIV, CID_SRAT_INV, CID_SRAT_MUL, CID_SRAT_NEG,
+        CID_SRAT_SUB,
+    };
+    let dv = |x: &Term| Term::app(Term::const_simple(CID_SRAT_DEN_VAL), x.clone());
+    let (hd, args) = arg.collect_app_spine();
+    match (hd, args.as_slice()) {
+        (Term::Const(CID_SRAT_ADD | CID_SRAT_SUB | CID_SRAT_MUL, _), [a, b]) => Some(dmul(dv(a), dv(b))),
+        // `a / b ≡ a * inv b`
+        (Term::Const(CID_SRAT_DIV, _), [a, b]) => Some(dmul(
+            dv(a),
+            dv(&Term::app(Term::const_simple(CID_SRAT_INV), (*b).clone())),
+        )),
+        (Term::Const(CID_SRAT_NEG, _), [a]) => Some(dv(a)),
+        _ => None,
+    }
+}
+
+fn whnf_preserving_semiring(
+    env: &Env,
+    ctx: &[LocalEntry],
+    term: &Term,
+    keep_var_den: bool,
+    budget: &mut KernelBudget,
+) -> Result<Term, Wen4ElabError> {
+    let mut cur = term.clone();
+    loop {
+        budget.charge_step()?;
+        match cur {
+            Term::Quote {
+                meta_stratum,
+                target_stratum,
+                inner,
+            } => {
+                if target_stratum >= meta_stratum {
+                    return Err(Wen4ElabError::new(
+                        "E-WALL4-STRATA",
+                        "Wall-4 stratification violation during semiring normalization",
+                    ));
+                }
+                cur = *inner;
+            }
+            Term::Let { val, body, .. } => {
+                cur = body.subst_var(0, &val, budget)?;
+            }
+            Term::Var(i) => {
+                let idx = i as usize;
+                if idx < ctx.len() {
+                    let entry = &ctx[ctx.len() - 1 - idx];
+                    if let Some(ref v) = entry.val {
+                        cur = v.shift(i + 1, 0, budget)?;
+                        continue;
+                    }
+                }
+                return Ok(Term::Var(i));
+            }
+            Term::Const(cid, ref lvls) => {
+                if matches!(cid, CID_ZERO | CID_SUCC | CID_ADD | CID_MUL | CID_DPOW) {
+                    return Ok(cur);
+                }
+                if let Some(decl) = env.get(cid) {
+                    match &decl.kind {
+                        DeclKindV2::Def {
+                            val,
+                            transparent: true,
+                        } => {
+                            cur = val.subst_levels(lvls, budget)?;
+                            continue;
+                        }
+                        DeclKindV2::PromotedExec { val, .. } => {
+                            cur = val.subst_levels(lvls, budget)?;
+                            continue;
+                        }
+                        DeclKindV2::StageOpen { cert, .. } => {
+                            cur = cert.embed_state.subst_levels(lvls, budget)?;
+                            continue;
+                        }
+                        _ => {}
+                    }
+                }
+                return Ok(cur);
+            }
+            Term::App(_, _) => {
+                let (head, args) = cur.collect_app_spine();
+                let args_owned: Vec<Term> = args.into_iter().cloned().collect();
+                if keep_var_den
+                    && args_owned.len() == 1
+                    && matches!(head, Term::Const(crate::prelude::CID_SRAT_DEN_VAL, _))
+                {
+                    let arg_r = whnf_preserving_semiring(
+                        env,
+                        ctx,
+                        &args_owned[0],
+                        keep_var_den,
+                        budget,
+                    )?;
+                    if matches!(arg_r, Term::Var(_)) {
+                        return Ok(Term::app(head.clone(), arg_r));
+                    }
+                    // `den_val (a ⊕ b) ≡ dmul (den_val a) (den_val b)` for `⊕ ∈ {add, sub, mul}` (and `div`
+                    // as `a * inv b`) and
+                    // `den_val (-a) ≡ den_val a` hold DEFINITIONALLY (`den_pred (a ⊕ b) =
+                    // den_val a * den_pred b + den_pred a`, `dmul`/`dadd` recurse on the right).
+                    // Factoring syntactically keeps every compound denominator a product of
+                    // atomic `den_val` factors instead of mixing `den_val`/`den_pred` atoms.
+                    if let Some(fac) = factor_den_val_syntactic(&args_owned[0]) {
+                        // Products are returned (their factors are normalized when the caller
+                        // recurses); `den_val a` from a negation keeps reducing here so a literal
+                        // `a` still computes to its numeral.
+                        if matches!(fac.collect_app_spine().0, Term::Const(CID_MUL, _)) {
+                            return Ok(fac);
+                        }
+                        cur = fac;
+                        continue;
+                    }
+                }
+                let head_whnf = whnf_preserving_semiring(env, ctx, head, keep_var_den, budget)?;
+                match head_whnf {
+                    Term::Lam { body, .. } => {
+                        let first = &args_owned[0];
+                        let reduced = body.subst_var(0, first, budget)?;
+                        cur = Term::app_many(reduced, args_owned.into_iter().skip(1));
+                        continue;
+                    }
+                    Term::Const(rec_id, rec_lvls) => {
+                        if let Some(reduced) = try_iota_preserving_semiring(
+                            env,
+                            ctx,
+                            rec_id,
+                            &rec_lvls,
+                            &args_owned,
+                            keep_var_den,
+                            budget,
+                        )? {
+                            cur = reduced;
+                            continue;
+                        }
+                        return Ok(Term::app_many(Term::Const(rec_id, rec_lvls), args_owned));
+                    }
+                    other => {
+                        return Ok(Term::app_many(other, args_owned));
+                    }
+                }
+            }
+            other => return Ok(other),
+        }
+    }
+}
+
+fn try_iota_preserving_semiring(
+    env: &Env,
+    ctx: &[LocalEntry],
+    rec_id: ConstId,
+    rec_lvls: &[Level],
+    args: &[Term],
+    keep_var_den: bool,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    let decl = match env.get(rec_id) {
+        Some(d) => d,
+        None => return Ok(None),
+    };
+    let rec_info = match &decl.kind {
+        DeclKindV2::Recursor(info) => info,
+        _ => return Ok(None),
+    };
+    if args.len() <= rec_info.major_arg_pos {
+        return Ok(None);
+    }
+    let major_whnf = whnf_preserving_semiring(
+        env,
+        ctx,
+        &args[rec_info.major_arg_pos],
+        keep_var_den,
+        budget,
+    )?;
+    let (ctor_head, ctor_args) = major_whnf.collect_app_spine();
+    let ctor_id = match ctor_head {
+        Term::Const(cid, _) => *cid,
+        _ => return Ok(None),
+    };
+    let ctor_decl = match env.get(ctor_id) {
+        Some(d) => d,
+        None => return Ok(None),
+    };
+    let ctor_info = match &ctor_decl.kind {
+        DeclKindV2::Ctor(info) if info.ind_id == rec_info.ind_id => info,
+        _ => return Ok(None),
+    };
+    let expected_ctor_args = (ctor_info.num_params + ctor_info.num_fields) as usize;
+    if ctor_args.len() != expected_ctor_args {
+        return Ok(None);
+    }
+    let num_params = rec_info.num_params as usize;
+    let minor_idx = num_params + 1 + ctor_info.ctor_idx as usize;
+    if minor_idx >= args.len() {
+        return Ok(None);
+    }
+    let mut result = args[minor_idx].clone();
+    let field_slice = &ctor_args[num_params..];
+    for &field_val in field_slice {
+        result = Term::app(result, field_val.clone());
+    }
+    let params_and_minors = &args[..num_params + 1 + rec_info.num_minors as usize];
+    for rf in &ctor_info.rec_fields {
+        let field_val = field_slice[rf.field_idx as usize].clone();
+        let k = rf.binder_count;
+        let mut ih = Term::Const(rec_id, rec_lvls.to_vec());
+        for a in params_and_minors {
+            ih = Term::app(ih, a.shift(k, 0, budget)?);
+        }
+        for idx_term in &rf.target_indices {
+            let mut inst = idx_term.clone();
+            let total_subst = num_params + rf.field_idx as usize;
+            for pos in (0..total_subst).rev() {
+                let replacement = if pos < num_params {
+                    args[pos].clone()
+                } else {
+                    field_slice[pos - num_params].clone()
+                };
+                let target_db = k + (total_subst - 1 - pos) as u32;
+                inst = inst.subst_var(target_db, &replacement, budget)?;
+            }
+            ih = Term::app(ih, inst);
+        }
+        let mut major_call = field_val.shift(k, 0, budget)?;
+        for b in (0..k).rev() {
+            major_call = Term::app(major_call, Term::Var(b));
+        }
+        ih = Term::app(ih, major_call);
+        for (rev_i, (role, dom_t)) in rf.binders.iter().enumerate().rev() {
+            let mut dom_inst = dom_t.clone();
+            let total_subst = num_params + rf.field_idx as usize;
+            let inner_depth = rev_i as u32;
+            for pos in (0..total_subst).rev() {
+                let replacement = if pos < num_params {
+                    args[pos].clone()
+                } else {
+                    field_slice[pos - num_params].clone()
+                };
+                let target_db = inner_depth + (total_subst - 1 - pos) as u32;
+                dom_inst = dom_inst.subst_var(target_db, &replacement, budget)?;
+            }
+            ih = Term::lam(*role, dom_inst, ih);
+        }
+        result = Term::app(result, ih);
+    }
+    for extra in &args[rec_info.major_arg_pos + 1..] {
+        result = Term::app(result, extra.clone());
+    }
+    Ok(Some(result))
+}
+
 fn term_to_poly_expr(
     env: &Env,
     ctx: &[LocalEntry],
     term: &Term,
     atoms: &mut Vec<Term>,
+    keep_var_den: bool,
     budget: &mut KernelBudget,
     depth: usize,
 ) -> Result<PolyExpr, Wen4ElabError> {
@@ -1619,7 +1883,8 @@ fn term_to_poly_expr(
         let idx = intern_atom(env, ctx, atoms, term, budget)?;
         return Ok(PolyExpr::Var(idx));
     }
-    // Head-reduce only if not already a recognized semiring constructor/op
+    // Head-reduce only if not already a recognized semiring constructor/op,
+    // and never unfold `dadd` / `dmul` / `dpow` / `0` / `succ` into `DNat.rec`.
     let head_term = {
         let (hd, _) = term.collect_app_spine();
         match hd {
@@ -1628,7 +1893,7 @@ fn term_to_poly_expr(
             | Term::Const(CID_ADD, _)
             | Term::Const(CID_MUL, _)
             | Term::Var(_) => term.clone(),
-            _ => whnf_with_ctx(env, ctx, term, budget)?,
+            _ => whnf_preserving_semiring(env, ctx, term, keep_var_den, budget)?,
         }
     };
     let (hd, args) = head_term.collect_app_spine();
@@ -1643,23 +1908,24 @@ fn term_to_poly_expr(
                     ctx,
                     a,
                     atoms,
+                    keep_var_den,
                     budget,
                     depth + 1,
                 )?)))
             }
         }
         (Term::Const(CID_ADD, _), [a, b]) => Ok(PolyExpr::Add(
-            Box::new(term_to_poly_expr(env, ctx, a, atoms, budget, depth + 1)?),
-            Box::new(term_to_poly_expr(env, ctx, b, atoms, budget, depth + 1)?),
+            Box::new(term_to_poly_expr(env, ctx, a, atoms, keep_var_den, budget, depth + 1)?),
+            Box::new(term_to_poly_expr(env, ctx, b, atoms, keep_var_den, budget, depth + 1)?),
         )),
         (Term::Const(CID_MUL, _), [a, b]) => Ok(PolyExpr::Mul(
-            Box::new(term_to_poly_expr(env, ctx, a, atoms, budget, depth + 1)?),
-            Box::new(term_to_poly_expr(env, ctx, b, atoms, budget, depth + 1)?),
+            Box::new(term_to_poly_expr(env, ctx, a, atoms, keep_var_den, budget, depth + 1)?),
+            Box::new(term_to_poly_expr(env, ctx, b, atoms, keep_var_den, budget, depth + 1)?),
         )),
         (Term::Const(CID_DPOW, _), [base, exp]) => {
             if let Some(k) = decompose_ground_lit(exp) {
                 if k <= MAX_DIFF_EXPONENT {
-                    let bp = term_to_poly_expr(env, ctx, base, atoms, budget, depth + 1)?;
+                    let bp = term_to_poly_expr(env, ctx, base, atoms, keep_var_den, budget, depth + 1)?;
                     let mut acc = PolyExpr::Lit(1);
                     for _ in 0..k {
                         acc = PolyExpr::Mul(Box::new(acc), Box::new(bp.clone()));
@@ -1677,6 +1943,98 @@ fn term_to_poly_expr(
     }
 }
 
+/// Fold every closed (atom-free) subexpression into its numeral, and drop right-hand zeros
+/// (`e + 0 ≡ e`, `e * 0 ≡ 0`). Sound by computation: every fold is a definitional
+/// reduction, so the kernel accepts the folded `lower_poly` against the original term.
+fn fold_ground(e: PolyExpr) -> PolyExpr {
+    let lit = |e: &PolyExpr| match e {
+        PolyExpr::Lit(n) => Some(*n),
+        _ => None,
+    };
+    let capped = |v: Option<u32>, orig: PolyExpr| match v {
+        Some(n) if n <= MAX_DIFF_LIT => PolyExpr::Lit(n),
+        _ => orig,
+    };
+    match e {
+        PolyExpr::Succ(a) => {
+            let a = fold_ground(*a);
+            let v = lit(&a).and_then(|n| n.checked_add(1));
+            capped(v, PolyExpr::Succ(Box::new(a)))
+        }
+        PolyExpr::Add(a, b) => {
+            let (a, b) = (fold_ground(*a), fold_ground(*b));
+            // `dadd e 0 ≡ e` (recursion on the right argument).
+            if lit(&b) == Some(0) {
+                return a;
+            }
+            let v = lit(&a).zip(lit(&b)).and_then(|(x, y)| x.checked_add(y));
+            capped(v, PolyExpr::Add(Box::new(a), Box::new(b)))
+        }
+        PolyExpr::Mul(a, b) => {
+            let (a, b) = (fold_ground(*a), fold_ground(*b));
+            // `dmul e 0 ≡ 0` (recursion on the right argument).
+            if lit(&b) == Some(0) {
+                return PolyExpr::Lit(0);
+            }
+            let v = lit(&a).zip(lit(&b)).and_then(|(x, y)| x.checked_mul(y));
+            capped(v, PolyExpr::Mul(Box::new(a), Box::new(b)))
+        }
+        other => other,
+    }
+}
+
+/// Slack form of the semiring prover: when the canonical polynomials satisfy
+/// `lhs = rhs + S` with `S` a NONZERO polynomial with nonnegative coefficients, return
+/// `(S, pf : DEq DNat lhs (dadd rhs S))`; `Ok(None)` otherwise. `den_val (Var _)` atoms are kept
+/// (`keep_var_den`), and a monomial made only of `den_val` atoms (or the constant term) is
+/// placed last in `S`, so that `S` head-reduces to `succ _` whenever such a monomial exists.
+pub fn prove_nat_eq_with_slack(
+    env: &Env,
+    ctx: &[LocalEntry],
+    lhs: &Term,
+    rhs: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<(Term, Term)>, Wen4ElabError> {
+    let mut atoms = Vec::new();
+    let poly_l = fold_ground(term_to_poly_expr(env, ctx, lhs, &mut atoms, true, budget, 0)?);
+    let poly_r = fold_ground(term_to_poly_expr(env, ctx, rhs, &mut atoms, true, budget, 0)?);
+    let k = atoms.len();
+    let vars: Vec<Term> = (0..k).map(|j| Term::Var((k - 1 - j) as u32)).collect();
+    let aenv = AtomEnv::Terms(&vars);
+    let (nf_l, _) = prove_poly_to_norm(&poly_l, aenv)?;
+    let (nf_r, _) = prove_poly_to_norm(&poly_r, aenv)?;
+    let mut diff: NormPoly = Vec::new();
+    for (c_l, m) in &nf_l {
+        let c_r = nf_r.iter().find(|(_, mr)| mr == m).map(|(c, _)| *c).unwrap_or(0);
+        if c_r > *c_l {
+            return Ok(None);
+        }
+        if c_r < *c_l {
+            diff.push((*c_l - c_r, m.clone()));
+        }
+    }
+    if nf_r.iter().any(|(_, mr)| !nf_l.iter().any(|(_, ml)| ml == mr)) || diff.is_empty() {
+        return Ok(None);
+    }
+    let is_pos_atom = |i: &usize| {
+        matches!(
+            atoms[*i].collect_app_spine().0,
+            Term::Const(crate::prelude::CID_SRAT_DEN_VAL, _)
+        )
+    };
+    if let Some(pos) = diff
+        .iter()
+        .position(|(_, m)| m.is_empty())
+        .or_else(|| diff.iter().position(|(_, m)| m.iter().all(is_pos_atom)))
+    {
+        let t = diff.remove(pos);
+        diff.push(t);
+    }
+    let s_term = denote_poly(&diff, AtomEnv::Terms(&atoms));
+    let target = dadd(rhs.clone(), s_term.clone());
+    Ok(prove_term_semiring_eq_opts(env, ctx, lhs, &target, true, budget)?.map(|pf| (s_term, pf)))
+}
+
 /// General zero-axiom `DNat` commutative-semiring prover over arbitrary kernel `Term`s
 /// with opaque atomic subterms (`表长于乙表`, `树节于左`, local variables, etc.).
 /// Returns `Ok(Some(proof))` proving `DEq.{1} DNat lhs rhs`, or `Ok(None)` if not semiring-equal.
@@ -1687,13 +2045,42 @@ pub fn prove_term_semiring_eq(
     rhs: &Term,
     budget: &mut KernelBudget,
 ) -> Result<Option<Term>, Wen4ElabError> {
+    prove_term_semiring_eq_opts(env, ctx, lhs, rhs, false, budget)
+}
+
+/// Variant of `prove_term_semiring_eq` that preserves `dsrat_den_val (Var _)` as an atomic factor,
+/// shrinking `DSRat` field proofs by keeping denominator variables unexpanded.
+pub fn prove_term_semiring_eq_keep_var_den(
+    env: &Env,
+    ctx: &[LocalEntry],
+    lhs: &Term,
+    rhs: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    prove_term_semiring_eq_opts(env, ctx, lhs, rhs, true, budget)
+}
+
+fn prove_term_semiring_eq_opts(
+    env: &Env,
+    ctx: &[LocalEntry],
+    lhs: &Term,
+    rhs: &Term,
+    keep_var_den: bool,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
     if is_def_eq_with_ctx(env, ctx, lhs, rhs, budget)? {
         return Ok(Some(refl(lhs.clone())));
     }
     let mut atoms = Vec::new();
-    let poly_l = term_to_poly_expr(env, ctx, lhs, &mut atoms, budget, 0)?;
-    let poly_r = term_to_poly_expr(env, ctx, rhs, &mut atoms, budget, 0)?;
-    let aenv = AtomEnv::Terms(&atoms);
+    let poly_l = fold_ground(term_to_poly_expr(env, ctx, lhs, &mut atoms, keep_var_den, budget, 0)?);
+    let poly_r = fold_ground(term_to_poly_expr(env, ctx, rhs, &mut atoms, keep_var_den, budget, 0)?);
+    // Build the rewrite chain over fresh `DNat` binders (one per atom) and apply it to the
+    // atoms once: every `trans`/`congr` node then mentions 1-node variables instead of
+    // repeating whole (whnf-reduced) atom terms, shrinking the kernel check by an order of
+    // magnitude. The application's type is `l_red = r_red` by plain substitution.
+    let k = atoms.len();
+    let vars: Vec<Term> = (0..k).map(|j| Term::Var((k - 1 - j) as u32)).collect();
+    let aenv = AtomEnv::Terms(&vars);
     let (nf_l, eq_l) = prove_poly_to_norm(&poly_l, aenv)?;
     let (nf_r, eq_r) = prove_poly_to_norm(&poly_r, aenv)?;
     if nf_l != nf_r {
@@ -1703,5 +2090,9 @@ pub fn prove_term_semiring_eq(
     let r_red = lower_poly(&poly_r, aenv);
     let norm_term = denote_poly(&nf_l, aenv);
     let sym_r = symm(r_red.clone(), norm_term.clone(), eq_r.pf);
-    Ok(Some(trans(l_red, norm_term, r_red, eq_l.pf, sym_r)))
+    let mut pf = trans(l_red, norm_term, r_red, eq_l.pf, sym_r);
+    for _ in 0..k {
+        pf = Term::lam(RoleSlot::Value, nat(), pf);
+    }
+    Ok(Some(Term::app_many(pf, atoms)))
 }

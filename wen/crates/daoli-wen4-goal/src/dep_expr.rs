@@ -10,9 +10,14 @@ use alloc::{
 use daoli_kernel_v2::{ConstId, Level, RoleSlot, Term};
 
 use crate::prelude::{
-    and_ty, apps, bool_ty, eq_ty, le_ty, lt_ty, nat, nat_lit, not_ty, succ, CID_ADD, CID_BFALSE,
-    CID_BNOT, CID_BOOL_REC, CID_BTRUE, CID_EXISTS, CID_FALSE, CID_MUL, CID_NAT_REC, CID_OR,
-    CID_SUB, CID_TRUE,
+    and_ty, apps, bool_ty, dint, dint_eq_ty, dint_le_ty, dint_lt_ty, dsrat, dsrat_eq_ty,
+    dsrat_le_ty, dsrat_lt_ty, eq_ty, le_ty, lt_ty, nat, nat_lit, not_ty, succ, zero, CID_ADD,
+    CID_BFALSE, CID_BNOT, CID_BOOL_REC, CID_BTRUE, CID_DPOW, CID_DUAL_Q_ADD, CID_DUAL_Q_INV,
+    CID_DUAL_Q_MUL, CID_DUAL_Q_NEG, CID_DUAL_Q_POW, CID_DUAL_Q_SND, CID_DUAL_Q_SUB, CID_EXISTS,
+    CID_FALSE, CID_INT_ADD, CID_INT_MK, CID_INT_MUL, CID_INT_NEG, CID_INT_OF_NAT, CID_INT_SUB,
+    CID_MUL, CID_NAT_REC, CID_OR, CID_PAIR0_MK, CID_SRAT_ADD, CID_SRAT_DIV, CID_SRAT_FRAC,
+    CID_SRAT_INV, CID_SRAT_MUL, CID_SRAT_NEG, CID_SRAT_OF_INT, CID_SRAT_OF_NAT, CID_SRAT_POW,
+    CID_SRAT_SUB, CID_SUB, CID_SUCC, CID_TRUE, CID_ZERO,
 };
 use crate::universe_head::parse_chinese_nat;
 use crate::Wen4GoalError;
@@ -60,6 +65,12 @@ pub fn resolve_carrier_term(name: &str, reg: &DepRegistry<'_>) -> Option<Term> {
     let n = name.trim();
     if n == "自然数" {
         return Some(nat());
+    }
+    if n == "整数" {
+        return Some(dint());
+    }
+    if n == "有理" {
+        return Some(dsrat());
     }
     if n == "然否" {
         return Some(bool_ty());
@@ -166,6 +177,234 @@ fn find_nat_lit(s: &str) -> Option<u32> {
     parse_chinese_nat(s)
 }
 
+fn is_cn_numeral_char(ch: char) -> bool {
+    matches!(
+        ch,
+        '零' | '一' | '二' | '三' | '四' | '五' | '六' | '七' | '八' | '九' | '十' | '百'
+    )
+}
+
+/// Fail closed with `E-WEN4-DIFF-ZERO-DENOM` whenever any rational literal in `s` has denominator 0 (`零分之…`).
+pub fn check_zero_denom_literal(s: &str) -> Result<(), Wen4GoalError> {
+    let mut rest = s;
+    while let Some(pos) = rest.find("分之") {
+        let before = &rest[..pos];
+        let trimmed = before.trim_end().trim_end_matches(|c| c == '」' || c == '』');
+        let num_start = trimmed
+            .char_indices()
+            .rev()
+            .take_while(|&(_, ch)| is_cn_numeral_char(ch))
+            .last()
+            .map(|(idx, _)| idx);
+        if let Some(ns) = num_start {
+            let denom_str = &trimmed[ns..];
+            if find_nat_lit(denom_str) == Some(0) {
+                return Err(Wen4GoalError::new(
+                    "E-WEN4-DIFF-ZERO-DENOM",
+                    format!("rational literal has zero denominator in '{}'", s),
+                ));
+            }
+        }
+        rest = &rest[pos + "分之".len()..];
+    }
+    Ok(())
+}
+
+fn is_nat_lit_term(t: &Term) -> bool {
+    let mut cur = t;
+    loop {
+        match cur {
+            Term::Const(CID_ZERO, _) => return true,
+            Term::App(f, a) if matches!(**f, Term::Const(CID_SUCC, _)) => cur = a,
+            _ => return false,
+        }
+    }
+}
+
+fn is_int_lit_term(t: &Term) -> bool {
+    match t {
+        Term::App(f, a) if matches!(**f, Term::Const(CID_INT_OF_NAT, _)) => is_nat_lit_term(a),
+        Term::App(f, a) if matches!(**f, Term::Const(CID_INT_NEG, _)) => is_int_lit_term(a),
+        _ => {
+            let (hd, args) = t.collect_app_spine();
+            matches!(hd, Term::Const(CID_INT_MK, _))
+                && args.len() == 2
+                && is_nat_lit_term(&args[0])
+                && is_nat_lit_term(&args[1])
+        }
+    }
+}
+
+fn promote_numeric_lit(t: &Term, src_ty: &Term, target_ty: &Term) -> Option<Term> {
+    if src_ty == target_ty {
+        return Some(t.clone());
+    }
+    if *src_ty == nat() && *target_ty == dint() && is_nat_lit_term(t) {
+        return Some(Term::app(Term::const_simple(CID_INT_OF_NAT), t.clone()));
+    }
+    if *src_ty == nat() && *target_ty == dsrat() && is_nat_lit_term(t) {
+        return Some(Term::app(Term::const_simple(CID_SRAT_OF_NAT), t.clone()));
+    }
+    if *src_ty == dint() && *target_ty == dsrat() && is_int_lit_term(t) {
+        return Some(Term::app(Term::const_simple(CID_SRAT_OF_INT), t.clone()));
+    }
+    None
+}
+
+fn align_numeric_pair(lt: Term, lty: Term, rt: Term, rty: Term) -> Option<(Term, Term, Term)> {
+    if lty == rty {
+        return Some((lt, rt, lty));
+    }
+    if let Some(rt_p) = promote_numeric_lit(&rt, &rty, &lty) {
+        return Some((lt, rt_p, lty));
+    }
+    if let Some(lt_p) = promote_numeric_lit(&lt, &lty, &rty) {
+        return Some((lt_p, rt, rty));
+    }
+    None
+}
+
+fn find_srat_lit(s: &str) -> Option<(u32, u32)> {
+    let (den_s, num_s) = s.split_once("分之")?;
+    let d = find_nat_lit(strip_outer_quotes(den_s))?;
+    if d == 0 {
+        return None;
+    }
+    let n = find_nat_lit(strip_outer_quotes(num_s))?;
+    Some((n, d))
+}
+
+fn term_mentions_var(t: &Term, target_db: u32) -> bool {
+    let mut stack: Vec<(&Term, u32)> = vec![(t, 0)];
+    while let Some((node, depth)) = stack.pop() {
+        match node {
+            Term::Var(v) if *v == target_db + depth => return true,
+            Term::Var(_) | Term::Sort(_) | Term::Const(_, _) => {}
+            Term::Pi { dom, cod, .. } => {
+                stack.push((dom, depth));
+                stack.push((cod, depth + 1));
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push((dom, depth));
+                stack.push((body, depth + 1));
+            }
+            Term::App(f, a) => {
+                stack.push((a, depth));
+                stack.push((f, depth));
+            }
+            Term::Let { dom, val, body } => {
+                stack.push((dom, depth));
+                stack.push((val, depth));
+                stack.push((body, depth + 1));
+            }
+            Term::Quote { inner, .. } => stack.push((inner, depth)),
+        }
+    }
+    false
+}
+
+fn lower_dsrat_term_to_dual_q(t: &Term, target_db: u32) -> Option<Term> {
+    let dq_zero = Term::app(Term::const_simple(CID_SRAT_OF_NAT), zero());
+    let dq_one = Term::app(Term::const_simple(CID_SRAT_OF_NAT), succ(zero()));
+    let mk_dq = |v: Term, dv: Term| {
+        apps(
+            Term::const_simple(CID_PAIR0_MK),
+            vec![dsrat(), dsrat(), v, dv],
+        )
+    };
+    if !term_mentions_var(t, target_db) {
+        return Some(mk_dq(t.clone(), dq_zero));
+    }
+    let (hd, args) = t.collect_app_spine();
+    match (hd, args.as_slice()) {
+        (Term::Var(v), []) if *v == target_db => Some(mk_dq(Term::Var(*v), dq_one)),
+        (Term::Const(CID_SRAT_ADD, _), [a, b]) => Some(apps(
+            Term::const_simple(CID_DUAL_Q_ADD),
+            vec![
+                lower_dsrat_term_to_dual_q(a, target_db)?,
+                lower_dsrat_term_to_dual_q(b, target_db)?,
+            ],
+        )),
+        (Term::Const(CID_SRAT_SUB, _), [a, b]) => Some(apps(
+            Term::const_simple(CID_DUAL_Q_SUB),
+            vec![
+                lower_dsrat_term_to_dual_q(a, target_db)?,
+                lower_dsrat_term_to_dual_q(b, target_db)?,
+            ],
+        )),
+        (Term::Const(CID_SRAT_NEG, _), [a]) => Some(Term::app(
+            Term::const_simple(CID_DUAL_Q_NEG),
+            lower_dsrat_term_to_dual_q(a, target_db)?,
+        )),
+        (Term::Const(CID_SRAT_MUL, _), [a, b]) => Some(apps(
+            Term::const_simple(CID_DUAL_Q_MUL),
+            vec![
+                lower_dsrat_term_to_dual_q(a, target_db)?,
+                lower_dsrat_term_to_dual_q(b, target_db)?,
+            ],
+        )),
+        (Term::Const(CID_SRAT_INV, _), [a]) => Some(Term::app(
+            Term::const_simple(CID_DUAL_Q_INV),
+            lower_dsrat_term_to_dual_q(a, target_db)?,
+        )),
+        (Term::Const(CID_SRAT_DIV, _), [a, b]) => {
+            let da = lower_dsrat_term_to_dual_q(a, target_db)?;
+            let db_inv = Term::app(
+                Term::const_simple(CID_DUAL_Q_INV),
+                lower_dsrat_term_to_dual_q(b, target_db)?,
+            );
+            Some(apps(Term::const_simple(CID_DUAL_Q_MUL), vec![da, db_inv]))
+        }
+        (Term::Const(CID_SRAT_POW, _), [a, n]) if !term_mentions_var(n, target_db) => Some(apps(
+            Term::const_simple(CID_DUAL_Q_POW),
+            vec![lower_dsrat_term_to_dual_q(a, target_db)?, (*n).clone()],
+        )),
+        _ => None,
+    }
+}
+
+fn try_parse_srat_deriv_prefix(
+    s: &str,
+    locals: &[(String, Term)],
+    reg: &DepRegistry<'_>,
+) -> Option<(Term, Term)> {
+    let mut best: Option<(u32, usize)> = None;
+    let (prefix_ch, follow_ch, rest_after_prefix) = if let Some(after) = s.strip_prefix('以') {
+        ('以', '导', after)
+    } else if let Some(after) = s.strip_prefix('导') {
+        ('导', '于', after)
+    } else {
+        return None;
+    };
+    let _ = prefix_ch;
+    for (rev_idx, (vname, vty)) in locals.iter().rev().enumerate() {
+        if *vty != dsrat() || vname.is_empty() {
+            continue;
+        }
+        if let Some(tail) = rest_after_prefix.strip_prefix(vname.as_str()) {
+            if tail.starts_with(follow_ch) {
+                let len = vname.len();
+                if best.map_or(true, |(_, blen)| len > blen) {
+                    best = Some((rev_idx as u32, len));
+                }
+            }
+        }
+    }
+    let (var_db, vlen) = best?;
+    let body_s = &rest_after_prefix[vlen + follow_ch.len_utf8()..];
+    if body_s.is_empty() {
+        return None;
+    }
+    let (inner_t, inner_ty) = parse_dep_term_clean(body_s, locals, reg)?;
+    let inner_rat = if inner_ty == dsrat() {
+        inner_t
+    } else {
+        promote_numeric_lit(&inner_t, &inner_ty, &dsrat())?
+    };
+    let dq = lower_dsrat_term_to_dual_q(&inner_rat, var_db)?;
+    Some((Term::app(Term::const_simple(CID_DUAL_Q_SND), dq), dsrat()))
+}
+
 fn carrier_slot(ty: &Term) -> RoleSlot {
     if *ty == Term::prop() {
         RoleSlot::Premise
@@ -200,19 +439,26 @@ fn parse_dep_term_clean(
         return Some((Term::Var(rev_idx as u32), ty.clone()));
     }
 
-    // 2. Addition / Subtraction (left-associative -> split rightmost top-level `益` / `损`).
-    let mut best_add_sub: Option<(usize, &'static str, ConstId)> = None;
+    // 1b. Rational prefix derivative `以<var>导<expr>` / `导<var>于<expr>` over `有理` (`Dual_Q`).
+    if let Some(deriv) = try_parse_srat_deriv_prefix(s, locals, reg) {
+        return Some(deriv);
+    }
+
+    // 2. Addition / Subtraction (left-associative -> split rightmost top-level `益` / `加` / `损` / `减`).
+    let mut add_sub_candidates: Vec<(usize, &'static str, bool)> = Vec::new();
     let mut q_depth = 0usize;
     for (idx, ch) in s.char_indices() {
         match ch {
             '「' | '『' => q_depth += 1,
             '」' | '』' => q_depth = q_depth.saturating_sub(1),
-            '益' if q_depth == 0 => best_add_sub = Some((idx, "益", CID_ADD)),
-            '损' if q_depth == 0 => best_add_sub = Some((idx, "损", CID_SUB)),
+            '益' if q_depth == 0 => add_sub_candidates.push((idx, "益", true)),
+            '加' if q_depth == 0 => add_sub_candidates.push((idx, "加", true)),
+            '损' if q_depth == 0 => add_sub_candidates.push((idx, "损", false)),
+            '减' if q_depth == 0 => add_sub_candidates.push((idx, "减", false)),
             _ => {}
         }
     }
-    if let Some((idx, sep, cid)) = best_add_sub {
+    for (idx, sep, is_add) in add_sub_candidates.into_iter().rev() {
         let lhs_s = &s[..idx];
         let rhs_s = &s[idx + sep.len()..];
         if !lhs_s.is_empty() && !rhs_s.is_empty() {
@@ -220,24 +466,108 @@ fn parse_dep_term_clean(
                 parse_dep_term_clean(lhs_s, locals, reg),
                 parse_dep_term_clean(rhs_s, locals, reg),
             ) {
-                if lty == nat() && rty == nat() {
-                    return Some((apps(Term::const_simple(cid), vec![lt, rt]), nat()));
+                if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                    if cty == nat() {
+                        let cid = if is_add { CID_ADD } else { CID_SUB };
+                        return Some((apps(Term::const_simple(cid), vec![lt_a, rt_a]), nat()));
+                    }
+                    if cty == dint() {
+                        let cid = if is_add { CID_INT_ADD } else { CID_INT_SUB };
+                        return Some((apps(Term::const_simple(cid), vec![lt_a, rt_a]), dint()));
+                    }
+                    if cty == dsrat() {
+                        let cid = if is_add { CID_SRAT_ADD } else { CID_SRAT_SUB };
+                        return Some((apps(Term::const_simple(cid), vec![lt_a, rt_a]), dsrat()));
+                    }
                 }
             }
         }
     }
 
-    // 3. Multiplication (`乘`, left-associative).
-    if let Some(idx) = find_top_level_pat(s, "乘", true) {
+    // 3. Multiplication / Division (`乘` / `除`, left-associative).
+    let mut mul_div_candidates: Vec<(usize, &'static str, bool)> = Vec::new();
+    let mut q_depth = 0usize;
+    for (idx, ch) in s.char_indices() {
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            '乘' if q_depth == 0 => mul_div_candidates.push((idx, "乘", true)),
+            '除' if q_depth == 0 => mul_div_candidates.push((idx, "除", false)),
+            _ => {}
+        }
+    }
+    for (idx, sep, is_mul) in mul_div_candidates.into_iter().rev() {
         let lhs_s = &s[..idx];
-        let rhs_s = &s[idx + "乘".len()..];
+        let rhs_s = &s[idx + sep.len()..];
         if !lhs_s.is_empty() && !rhs_s.is_empty() {
             if let (Some((lt, lty)), Some((rt, rty))) = (
                 parse_dep_term_clean(lhs_s, locals, reg),
                 parse_dep_term_clean(rhs_s, locals, reg),
             ) {
-                if lty == nat() && rty == nat() {
-                    return Some((apps(Term::const_simple(CID_MUL), vec![lt, rt]), nat()));
+                if is_mul {
+                    if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                        if cty == nat() {
+                            return Some((apps(Term::const_simple(CID_MUL), vec![lt_a, rt_a]), nat()));
+                        }
+                        if cty == dint() {
+                            return Some((apps(Term::const_simple(CID_INT_MUL), vec![lt_a, rt_a]), dint()));
+                        }
+                        if cty == dsrat() {
+                            return Some((apps(Term::const_simple(CID_SRAT_MUL), vec![lt_a, rt_a]), dsrat()));
+                        }
+                    }
+                } else if let (Some(lt_q), Some(rt_q)) = (
+                    promote_numeric_lit(&lt, &lty, &dsrat()),
+                    promote_numeric_lit(&rt, &rty, &dsrat()),
+                ) {
+                    return Some((apps(Term::const_simple(CID_SRAT_DIV), vec![lt_q, rt_q]), dsrat()));
+                }
+            }
+        }
+    }
+
+    // 3b. Exponentiation: `<base>平方`, `<base>立方`, `<base>之幂<k>`, `<base>幂<k>`.
+    for (suf, exp_val) in [("之平方", 2u32), ("平方", 2u32), ("之立方", 3u32), ("立方", 3u32)] {
+        if let Some(base_s) = s.strip_suffix(suf) {
+            if !base_s.is_empty() {
+                if let Some((bt, bty)) = parse_dep_term_clean(base_s, locals, reg) {
+                    if bty == dsrat() {
+                        return Some((
+                            apps(Term::const_simple(CID_SRAT_POW), vec![bt, nat_lit(exp_val)]),
+                            dsrat(),
+                        ));
+                    }
+                    if bty == nat() {
+                        return Some((
+                            apps(Term::const_simple(CID_DPOW), vec![bt, nat_lit(exp_val)]),
+                            nat(),
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    if let Some((idx, pat)) = find_top_level_pat(s, "之幂", true)
+        .map(|i| (i, "之幂"))
+        .or_else(|| find_top_level_pat(s, "幂", true).map(|i| (i, "幂")))
+    {
+        let base_s = &s[..idx];
+        let exp_s = strip_outer_quotes(&s[idx + pat.len()..]);
+        if !base_s.is_empty() {
+            if let Some(exp_val) = find_nat_lit(exp_s).filter(|&k| k <= 16) {
+                if let Some((bt, bty)) = parse_dep_term_clean(base_s, locals, reg) {
+                    if bty == dsrat() {
+                        return Some((
+                            apps(Term::const_simple(CID_SRAT_POW), vec![bt, nat_lit(exp_val)]),
+                            dsrat(),
+                        ));
+                    }
+                    if bty == nat() {
+                        return Some((
+                            apps(Term::const_simple(CID_DPOW), vec![bt, nat_lit(exp_val)]),
+                            nat(),
+                        ));
+                    }
                 }
             }
         }
@@ -349,7 +679,7 @@ fn parse_dep_term_clean(
         }
     }
 
-    // 6. Prefix unary operators: `继<nat>` (`DNat.succ`), `非<bool>` (`bnot`).
+    // 6. Prefix unary operators: `继<nat>`, `非<bool>`, `负<int|rat>`, `倒<rat>`.
     if let Some(rest) = s.strip_prefix('继') {
         if !rest.is_empty() {
             if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
@@ -364,6 +694,45 @@ fn parse_dep_term_clean(
             if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
                 if ty == bool_ty() {
                     return Some((Term::app(Term::const_simple(CID_BNOT), inner), bool_ty()));
+                }
+            }
+        }
+    }
+    if let Some(rest) = s.strip_prefix('负') {
+        if !rest.is_empty() {
+            if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
+                if ty == dsrat() {
+                    return Some((Term::app(Term::const_simple(CID_SRAT_NEG), inner), dsrat()));
+                }
+                if ty == dint() {
+                    return Some((Term::app(Term::const_simple(CID_INT_NEG), inner), dint()));
+                }
+                if ty == nat() {
+                    return Some((
+                        Term::app(
+                            Term::const_simple(CID_INT_NEG),
+                            Term::app(Term::const_simple(CID_INT_OF_NAT), inner),
+                        ),
+                        dint(),
+                    ));
+                }
+            }
+        }
+    }
+    if let Some(rest) = s.strip_prefix('倒') {
+        if !rest.is_empty() {
+            if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
+                if let Some(q_inner) = promote_numeric_lit(&inner, &ty, &dsrat()) {
+                    return Some((Term::app(Term::const_simple(CID_SRAT_INV), q_inner), dsrat()));
+                }
+            }
+        }
+    }
+    if let Some(base_s) = s.strip_suffix("之倒") {
+        if !base_s.is_empty() {
+            if let Some((inner, ty)) = parse_dep_term_clean(base_s, locals, reg) {
+                if let Some(q_inner) = promote_numeric_lit(&inner, &ty, &dsrat()) {
+                    return Some((Term::app(Term::const_simple(CID_SRAT_INV), q_inner), dsrat()));
                 }
             }
         }
@@ -393,12 +762,24 @@ fn parse_dep_term_clean(
         }
     }
 
-    // 8. Ground `DBool` and `DNat` literals (`然`/`否`, `真`/`假`? strictly `然`/`否` for DBool; `零`/`一`.. for DNat).
+    // 8. Ground `DBool`, `DSRat` (`<den>分之<num>`), and `DNat` literals.
     if s == "然" {
         return Some((Term::const_simple(CID_BTRUE), bool_ty()));
     }
     if s == "否" {
         return Some((Term::const_simple(CID_BFALSE), bool_ty()));
+    }
+    if let Some((num, den)) = find_srat_lit(s) {
+        return Some((
+            apps(
+                Term::const_simple(CID_SRAT_FRAC),
+                vec![
+                    Term::app(Term::const_simple(CID_INT_OF_NAT), nat_lit(num)),
+                    nat_lit(den - 1),
+                ],
+            ),
+            dsrat(),
+        ));
     }
     if let Some(n) = find_nat_lit(s) {
         return Some((nat_lit(n), nat()));
@@ -666,7 +1047,6 @@ fn parse_dep_formula_clean(
         }
     }
 
-    // Inequality: `异于` / `异`
     if let Some((idx, pat)) = find_top_level_pat(s, "异于", false)
         .map(|i| (i, "异于"))
         .or_else(|| find_top_level_pat(s, "异", false).map(|i| (i, "异")))
@@ -677,25 +1057,60 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(lhs, locals, reg),
             parse_dep_term_clean(rhs, locals, reg),
         ) {
-            if lty == rty {
-                let lvl = if lty == Term::prop() {
+            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                if cty == dsrat() {
+                    return Some(not_ty(dsrat_eq_ty(lt_a, rt_a)));
+                }
+                if cty == dint() {
+                    return Some(not_ty(dint_eq_ty(lt_a, rt_a)));
+                }
+                let lvl = if cty == Term::prop() {
                     Level::zero()
                 } else {
                     Level::one()
                 };
-                return Some(not_ty(eq_ty(lvl, lty, lt, rt)));
+                return Some(not_ty(eq_ty(lvl, cty, lt_a, rt_a)));
             }
         }
     }
 
-    // Ordering: `不逾`, `严不及`, `逾`
+    if let Some(inner_s) = s.strip_suffix("非零") {
+        if !inner_s.is_empty() {
+            if let Some((t, ty)) = parse_dep_term_clean(inner_s, locals, reg) {
+                if ty == dsrat() {
+                    return Some(not_ty(dsrat_eq_ty(
+                        t,
+                        Term::app(Term::const_simple(CID_SRAT_OF_NAT), zero()),
+                    )));
+                }
+                if ty == dint() {
+                    return Some(not_ty(dint_eq_ty(
+                        t,
+                        Term::app(Term::const_simple(CID_INT_OF_NAT), zero()),
+                    )));
+                }
+                if ty == nat() {
+                    return Some(not_ty(eq_ty(Level::one(), nat(), t, zero())));
+                }
+            }
+        }
+    }
+
     if let Some(idx) = find_top_level_pat(s, "不逾", false) {
         if let (Some((lt, lty)), Some((rt, rty))) = (
             parse_dep_term_clean(&s[..idx], locals, reg),
             parse_dep_term_clean(&s[idx + "不逾".len()..], locals, reg),
         ) {
-            if lty == nat() && rty == nat() {
-                return Some(le_ty(lt, rt));
+            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                if cty == nat() {
+                    return Some(le_ty(lt_a, rt_a));
+                }
+                if cty == dint() {
+                    return Some(dint_le_ty(lt_a, rt_a));
+                }
+                if cty == dsrat() {
+                    return Some(dsrat_le_ty(lt_a, rt_a));
+                }
             }
         }
     }
@@ -704,8 +1119,16 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(&s[..idx], locals, reg),
             parse_dep_term_clean(&s[idx + "严不及".len()..], locals, reg),
         ) {
-            if lty == nat() && rty == nat() {
-                return Some(lt_ty(lt, rt));
+            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                if cty == nat() {
+                    return Some(lt_ty(lt_a, rt_a));
+                }
+                if cty == dint() {
+                    return Some(dint_lt_ty(lt_a, rt_a));
+                }
+                if cty == dsrat() {
+                    return Some(dsrat_lt_ty(lt_a, rt_a));
+                }
             }
         }
     }
@@ -714,13 +1137,20 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(&s[..idx], locals, reg),
             parse_dep_term_clean(&s[idx + "逾".len()..], locals, reg),
         ) {
-            if lty == nat() && rty == nat() {
-                return Some(lt_ty(rt, lt));
+            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                if cty == nat() {
+                    return Some(lt_ty(rt_a, lt_a));
+                }
+                if cty == dint() {
+                    return Some(dint_lt_ty(rt_a, lt_a));
+                }
+                if cty == dsrat() {
+                    return Some(dsrat_lt_ty(rt_a, lt_a));
+                }
             }
         }
     }
 
-    // Equality: `<lhs>同<rhs>`
     if let Some(idx) = find_top_level_pat(s, "同", false) {
         let lhs = &s[..idx];
         let rhs = &s[idx + "同".len()..];
@@ -729,13 +1159,19 @@ fn parse_dep_formula_clean(
                 parse_dep_term_clean(lhs, locals, reg),
                 parse_dep_term_clean(rhs, locals, reg),
             ) {
-                if lty == rty {
-                    let lvl = if lty == Term::prop() {
+                if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                    if cty == dsrat() {
+                        return Some(dsrat_eq_ty(lt_a, rt_a));
+                    }
+                    if cty == dint() {
+                        return Some(dint_eq_ty(lt_a, rt_a));
+                    }
+                    let lvl = if cty == Term::prop() {
                         Level::zero()
                     } else {
                         Level::one()
                     };
-                    return Some(eq_ty(lvl, lty, lt, rt));
+                    return Some(eq_ty(lvl, cty, lt_a, rt_a));
                 }
             }
         }

@@ -25,20 +25,23 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
-    DepRegistry,
+    check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo,
+    DepFnInfo, DepRecordInfo, DepRegistry,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
     parse_diff_expr, should_route_to_diff_eq, DiffExpr, DiffFnDef,
 };
 use crate::lex::{segment_top_level_skip_bodies, RawTopItem};
+use crate::module_loader::{
+    check_import_taint, load_import_closure, ImportError, ModuleResolver, NoopModuleResolver,
+};
 use crate::prelude::{
-    and_ty, apps, bool_ty, eq_ty, install_goal_prelude_v2, le_ty, lt_ty, nat, nat_lit, not_ty,
-    succ, zero, CID_ADD, CID_BFALSE, CID_BNOT, CID_BOR, CID_BTRUE, CID_DUAL_ADD, CID_DUAL_MUL,
-    CID_DUAL_SND, CID_EXISTS, CID_FALSE, CID_FINDIST, CID_LE_REFL, CID_MUL, CID_OR, CID_PAIR0,
-    CID_PAIR0_MK, CID_RAT, CID_RAT_DEN, CID_RAT_EQUIV, CID_RAT_MK, CID_RAT_NUM, CID_SUB,
-    CID_TRUE, CID_TRUE_INTRO, USER_CONST_FLOOR,
+    and_ty, apps, bool_ty, dint, dsrat, eq_ty, install_goal_prelude_v2, le_ty, lt_ty, nat,
+    nat_lit, not_ty, succ, zero, CID_ADD, CID_BFALSE, CID_BNOT, CID_BOR, CID_BTRUE, CID_DUAL_ADD,
+    CID_DUAL_MUL, CID_DUAL_SND, CID_EXISTS, CID_FALSE, CID_FINDIST, CID_LE_REFL, CID_MUL, CID_OR,
+    CID_PAIR0, CID_PAIR0_MK, CID_RAT, CID_RAT_DEN, CID_RAT_EQUIV, CID_RAT_MK, CID_RAT_NUM,
+    CID_SUB, CID_TRUE, CID_TRUE_INTRO, USER_CONST_FLOOR,
 };
 use crate::universe_head::{
     assign_universe_header, parse_chinese_nat, HeaderDirective, UniverseHeader,
@@ -198,9 +201,112 @@ impl GoalCompiler {
         None
     }
 
-    pub fn compile_source(mut self, source: &str) -> Result<Wen4GoalReport, Wen4GoalError> {
-        let items = segment_top_level_skip_bodies(source)?;
+    /// Decode a module with zero resolvable imports (any `引` fails `E-WEN4-IMPORT-NOT-FOUND`).
+    pub fn compile_source(self, source: &str) -> Result<Wen4GoalReport, Wen4GoalError> {
+        self.compile_source_with_resolver(source, &NoopModuleResolver)
+    }
 
+    /// Decode a module whose `引` imports are resolved by `resolver`.
+    ///
+    /// Every dependency is compiled once, in the deterministic DFS post-order of
+    /// `module_loader::load_import_closure`, into this same `Env` (the `ConstId` sequence of
+    /// `daoli-wen4-elab`), so its definitions and types are in scope for the root goals. Only the
+    /// root module's own theorems are emitted as `"DGOAL\x02"` frames.
+    pub fn compile_source_with_resolver(
+        mut self,
+        source: &str,
+        resolver: &dyn ModuleResolver,
+    ) -> Result<Wen4GoalReport, Wen4GoalError> {
+        let root_items = segment_top_level_skip_bodies(source)?;
+        let root_imports = collect_item_imports(&root_items);
+        let deps = load_import_closure(&root_imports, resolver, |_, src| {
+            let items = segment_top_level_skip_bodies(src)?;
+            let imports = collect_item_imports(&items);
+            Ok::<_, Wen4GoalError>((items, imports))
+        })?;
+
+        let mut effective_taints: BTreeMap<String, WallTaint> = BTreeMap::new();
+        let mut imported_modules = Vec::with_capacity(deps.len());
+        for dep in deps {
+            let eff = self.compile_module_items(&dep.name, dep.parsed, &dep.imports, &effective_taints)?;
+            effective_taints.insert(dep.name.clone(), eff);
+            imported_modules.push(dep.name);
+        }
+        let root_frame_start = self.goal_frames.len();
+        let root_taint =
+            self.compile_module_items("", root_items, &root_imports, &effective_taints)?;
+        let root_frames = self.goal_frames.split_off(root_frame_start);
+
+        let has_logical = !root_frames.is_empty();
+        let track_classification = classify_declaration_track(root_taint, has_logical);
+        let root_goal_v2 = root_frames.last().map(|(_, _, b)| b.clone());
+        let root_goal_frame = root_frames.last().map(|(_, f, _)| f.clone());
+        let all_goal_v2 = root_frames
+            .iter()
+            .map(|(n, _, b)| (n.clone(), b.clone()))
+            .collect();
+        let all_goal_frames = root_frames
+            .iter()
+            .map(|(n, f, _)| (n.clone(), f.clone()))
+            .collect();
+
+        Ok(Wen4GoalReport {
+            goal_v2_bytes: root_goal_v2,
+            goal_frame: root_goal_frame,
+            all_goal_v2_bytes: all_goal_v2,
+            all_goal_frames,
+            universe_header: self.universe_header,
+            wall_taint: root_taint,
+            track_classification,
+            exec_decls: self.exec_decls,
+            chronicle_nodes: self.chronicle_nodes,
+            open_operators: self.open_operators,
+            yu_bridges: self.yu_bridges,
+            imported_modules,
+        })
+    }
+
+    /// Compile one module (a dependency, or the root when `module_name` is empty) and apply the
+    /// import wall firewall; returns its effective taint (own walls joined with its imports').
+    fn compile_module_items(
+        &mut self,
+        module_name: &str,
+        items: Vec<RawTopItem>,
+        imports: &[String],
+        effective_taints: &BTreeMap<String, WallTaint>,
+    ) -> Result<WallTaint, Wen4GoalError> {
+        // Per-module state (mirrored in `daoli-wen4-elab`): walls, focus and budget start fresh.
+        self.module_taint = WallTaint::pure_s1();
+        self.active_epoch_taint = WallTaint::pure_s1();
+        self.focus = FocusStack::new();
+        self.budget = KernelBudget::default();
+        let label = if module_name.is_empty() { "root" } else { module_name };
+        let dep_taints: Vec<(String, WallTaint)> = imports
+            .iter()
+            .map(|d| (d.clone(), effective_taints.get(d).copied().unwrap_or_default()))
+            .collect();
+
+        let frame_start = self.goal_frames.len();
+        if let Err(e) = self.compile_items(items) {
+            // A dependency wall the importer never declared is the root cause of any failure.
+            if let Err(leak) = check_import_taint(label, self.module_taint, false, &dep_taints) {
+                return Err(Wen4GoalError::new(
+                    leak.code,
+                    format!("{} (decoding then failed with {}: {})", leak.detail, e.code, e.detail),
+                ));
+            }
+            return Err(e);
+        }
+        let emits_pure_s1 = self.goal_frames[frame_start..]
+            .iter()
+            .any(|(_, f, _)| f.expected_taint.is_pure_s1());
+        check_import_taint(label, self.module_taint, emits_pure_s1, &dep_taints)?;
+        Ok(dep_taints
+            .iter()
+            .fold(self.module_taint, |acc, (_, t)| acc.join(*t)))
+    }
+
+    fn compile_items(&mut self, items: Vec<RawTopItem>) -> Result<(), Wen4GoalError> {
         // Pass 1: Shared 30-line stateless universe header rule (`E-WALL4-STRATA` enforced here!).
         let mut poly_names_seen: Vec<String> = Vec::new();
         let mut parsed_directives_data: Vec<(u8, String, Vec<(String, String)>, u32, u32)> =
@@ -274,40 +380,14 @@ impl GoalCompiler {
                 RawTopItem::Theorem { name, goal_clause } => {
                     self.compile_theorem_goal(&name, &goal_clause)?;
                 }
+                // Already resolved and compiled ahead of this module by `module_loader`.
+                RawTopItem::Import { .. } => {}
                 RawTopItem::Sentence(s) => {
                     self.process_sentence(&s)?;
                 }
             }
         }
-
-        let has_logical = !self.goal_frames.is_empty();
-        let track_classification = classify_declaration_track(self.module_taint, has_logical);
-        let root_goal_v2 = self.goal_frames.last().map(|(_, _, b)| b.clone());
-        let root_goal_frame = self.goal_frames.last().map(|(_, f, _)| f.clone());
-        let all_goal_v2 = self
-            .goal_frames
-            .iter()
-            .map(|(n, _, b)| (n.clone(), b.clone()))
-            .collect();
-        let all_goal_frames = self
-            .goal_frames
-            .iter()
-            .map(|(n, f, _)| (n.clone(), f.clone()))
-            .collect();
-
-        Ok(Wen4GoalReport {
-            goal_v2_bytes: root_goal_v2,
-            goal_frame: root_goal_frame,
-            all_goal_v2_bytes: all_goal_v2,
-            all_goal_frames,
-            universe_header: self.universe_header,
-            wall_taint: self.module_taint,
-            track_classification,
-            exec_decls: self.exec_decls,
-            chronicle_nodes: self.chronicle_nodes,
-            open_operators: self.open_operators,
-            yu_bridges: self.yu_bridges,
-        })
+        Ok(())
     }
 
     fn process_sentence(&mut self, s: &str) -> Result<(), Wen4GoalError> {
@@ -2260,6 +2340,9 @@ impl GoalCompiler {
             return Ok(None);
         }
 
+        // 0a0. Reject literal zero denominator `零分之…` fail-closed.
+        check_zero_denom_literal(body)?;
+
         // 0a. Bare contradiction `悖` / `假`
         if body == "悖" || body == "假" {
             return Ok(Some(self.wrap_concrete_binders(binders, Term::const_simple(CID_FALSE))));
@@ -2288,6 +2371,8 @@ impl GoalCompiler {
         // Helper: ensure every binder domain is a concrete known carrier for Nat/Bool/Record/ADT goals
         let all_concrete_binders = binders.iter().all(|(_, d)| {
             d == "自然数"
+                || d == "整数"
+                || d == "有理"
                 || d == "然否"
                 || self.records.contains_key(d)
                 || self.adts.get(d).map_or(false, |a| a.level_params == 0)
@@ -2325,13 +2410,14 @@ impl GoalCompiler {
             return Ok(Some(self.wrap_concrete_binders(binders, adt_ty_term)));
         }
 
-        // 0g. General dependent formula over custom/recursive ADTs, recursive `立定曰` fns, and compound propositions
+        // 0g. General dependent formula over custom/recursive ADTs, recursive `立定曰` fns, signed/rational ops, and compound propositions
         let allow_0g = !body.contains('其')
             && self.universe_header.quote_seams.is_empty()
             && self.yu_bridges.is_empty()
             && self.morphisms.is_empty()
             && self.poly_domains.is_empty()
             && (!self.dep_fns.is_empty()
+                || binders.iter().any(|(_, d)| d == "整数" || d == "有理")
                 || (!self.adts.is_empty()
                     && self.adts.values().all(|a| a.level_params == 0)
                     && self.records.is_empty())
@@ -2339,7 +2425,13 @@ impl GoalCompiler {
                     && (body.contains('且')
                         || body.contains('或')
                         || (body.contains('有') && body.contains('使'))
-                        || body.contains("非「"))));
+                        || body.contains("非「")
+                        || body.contains("整数")
+                        || body.contains("有理")
+                        || body.contains("分之")
+                        || body.contains('负')
+                        || body.contains('倒')
+                        || body.contains('除'))));
         if allow_0g {
             let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
             let reg = DepRegistry {
@@ -2362,6 +2454,10 @@ impl GoalCompiler {
                 (RoleSlot::Domain, Term::prop())
             } else if dom == "自然数" {
                 (RoleSlot::Value, nat())
+            } else if dom == "整数" {
+                (RoleSlot::Value, dint())
+            } else if dom == "有理" {
+                (RoleSlot::Value, dsrat())
             } else if dom == "然否" {
                 (RoleSlot::Value, bool_ty())
             } else if let Some(rec) = self.records.get(dom) {
@@ -4001,4 +4097,20 @@ fn build_relational_skeleton_ty(body: &str) -> Term {
         Term::prop(),
         Term::pi(RoleSlot::Premise, Term::Var(0), Term::Var(1)),
     )
+}
+
+fn collect_item_imports(items: &[RawTopItem]) -> Vec<String> {
+    items
+        .iter()
+        .filter_map(|it| match it {
+            RawTopItem::Import { module } => Some(module.clone()),
+            _ => None,
+        })
+        .collect()
+}
+
+impl From<ImportError> for Wen4GoalError {
+    fn from(e: ImportError) -> Self {
+        Wen4GoalError::new(e.code, e.detail)
+    }
 }

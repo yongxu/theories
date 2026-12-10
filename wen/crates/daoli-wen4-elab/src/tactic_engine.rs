@@ -21,10 +21,14 @@ use daoli_kernel_v2::{
 
 use crate::ast::ProofStep;
 use crate::dep_expr::{
-    carrier_slot, parse_dep_formula, parse_dep_term, resolve_carrier_term, DepRegistry,
+    carrier_slot, check_zero_denom_literal, parse_dep_formula, parse_dep_term,
+    resolve_carrier_term, DepRegistry,
 };
 use crate::diff_expr::prove_term_semiring_eq;
 use crate::error::Wen4ElabError;
+use crate::rat_diff_expr::{
+    decompose_dint_eq, decompose_dsrat_eq, prove_dint_eq_with_ctx, prove_dsrat_eq_with_ctx,
+};
 use crate::prelude::{
     apps, bool_ty, eq_refl, eq_ty, nat, nat_lit, succ, zero, CID_AND, CID_AND_CONJ,
     CID_AND_LEFT, CID_AND_RIGHT, CID_BFALSE, CID_BOOL, CID_BOOL_REC, CID_BTRUE, CID_EQ,
@@ -708,6 +712,13 @@ fn try_close_false_from_ctx(
             return Ok(Some(pf));
         }
     }
+    // 4. Linear arithmetic refutation (Farkas LCF, constructive, 0-axiom).
+    match crate::farkas_lcf::refute_ctx(env, &kctx, budget) {
+        Ok(Some(pf)) => return Ok(Some(pf)),
+        Ok(None) => {}
+        Err(e) if e.code == "E-WEN4-TACTIC-ARITH-FAIL" => {}
+        Err(e) => return Err(e),
+    }
     Ok(None)
 }
 
@@ -798,12 +809,17 @@ fn try_instantiate_to(
         return Ok(Some(head_term));
     }
 
-    // Peel outer Pi binders
+    // Peel outer Pi binders; each domain is sorted under the binders peeled before it.
     let mut cur = head_ty.clone();
     let mut binder_tys: Vec<(RoleSlot, Term, bool)> = Vec::new();
+    let mut binder_ctx = kctx.clone();
     while let Term::Pi { role, dom, cod } = cur {
-        let sort_t = infer_type_with_ctx(env, &kctx, &dom, budget);
+        let sort_t = infer_type_with_ctx(env, &binder_ctx, &dom, budget);
         let is_prop = matches!(sort_t, Ok(Term::Sort(l)) if l == Level::Zero);
+        binder_ctx.push(LocalEntry {
+            ty: dom.as_ref().clone(),
+            val: None,
+        });
         binder_tys.push((role, *dom, is_prop));
         cur = *cod;
     }
@@ -834,11 +850,13 @@ fn try_instantiate_to(
         if let Some(m) = &metas[idx] {
             applied_args.push(m.clone());
         } else if *is_prop {
-            // Substitute earlier args into dom
+            // Substitute earlier args into dom, innermost binder first: binder `j` is then
+            // `Var(0)` beneath the `j` binders still open, so its goal-context argument is
+            // shifted by `j` (sequential unshifted substitution would re-index earlier args).
             let mut inst_dom = dom.clone();
-            for j in 0..idx {
-                let target_db = (idx - 1 - j) as u32;
-                inst_dom = inst_dom.subst_var(target_db, &applied_args[j], budget)?;
+            for j in (0..idx).rev() {
+                let arg = applied_args[j].shift(j as u32, 0, budget)?;
+                inst_dom = inst_dom.subst_var(0, &arg, budget)?;
             }
             let mut found = None;
             for db in 0..goal.ctx.len() {
@@ -909,6 +927,16 @@ fn try_prove_arith_goal(
     budget: &mut KernelBudget,
 ) -> Result<Option<Term>, Wen4ElabError> {
     let kctx = goal.kernel_ctx();
+    if let Some((lhs, rhs)) = decompose_dsrat_eq(&goal.target) {
+        let pf = prove_dsrat_eq_with_ctx(env, &kctx, lhs, rhs, budget)?;
+        return Ok(Some(pf));
+    }
+    if let Some((lhs, rhs)) = decompose_dint_eq(&goal.target) {
+        if let Some(pf) = prove_dint_eq_with_ctx(env, &kctx, lhs, rhs, budget)? {
+            return Ok(Some(pf));
+        }
+        return Ok(None);
+    }
     let tw = if decompose_deq(&goal.target).is_some()
         || decompose_dle(&goal.target).is_some()
         || decompose_dlt(&goal.target).is_some()
@@ -917,6 +945,16 @@ fn try_prove_arith_goal(
     } else {
         whnf_with_ctx(env, &kctx, &goal.target, budget)?
     };
+    if let Some((lhs, rhs)) = decompose_dsrat_eq(&tw) {
+        let pf = prove_dsrat_eq_with_ctx(env, &kctx, lhs, rhs, budget)?;
+        return Ok(Some(pf));
+    }
+    if let Some((lhs, rhs)) = decompose_dint_eq(&tw) {
+        if let Some(pf) = prove_dint_eq_with_ctx(env, &kctx, lhs, rhs, budget)? {
+            return Ok(Some(pf));
+        }
+        return Ok(None);
+    }
     if let Some((_, ty, lhs, rhs)) = decompose_deq(&tw) {
         if whnf_with_ctx(env, &kctx, ty, budget)? == nat() {
             if let Some(pf) = prove_term_semiring_eq(env, &kctx, lhs, rhs, budget)? {
@@ -945,6 +983,13 @@ fn try_prove_arith_goal(
             }
         }
     }
+    // Farkas LCF: linear `≤`/`<` goals over DNat/DInt/DSRat and `DFalse` from linear hypotheses.
+    // A satisfiable negation fails closed with `E-WEN4-FARKAS-COUNTERMODEL` (propagated).
+    for cand in [&goal.target, &tw] {
+        if crate::farkas_lcf::is_linear_goal(cand) {
+            return crate::farkas_lcf::prove_linear_goal(env, &kctx, cand, budget);
+        }
+    }
     Ok(None)
 }
 
@@ -970,6 +1015,7 @@ fn solve_goal_steps(
 
     match step {
         ProofStep::LocalLet { var, expr } => {
+            check_zero_denom_literal(expr)?;
             let locals = goal.locals();
             let (val_t, val_ty) = parse_dep_term(expr, &locals, reg).ok_or_else(|| {
                 Wen4ElabError::new(
@@ -1019,8 +1065,9 @@ fn solve_goal_steps(
         }
 
         ProofStep::Arith { claim } => {
-            if let Some(pf) = try_prove_arith_goal(env, goal, budget)? {
-                if rest.is_empty() {
+            check_zero_denom_literal(claim)?;
+            if rest.is_empty() {
+                if let Some(pf) = try_prove_arith_goal(env, goal, budget)? {
                     return Ok(pf);
                 }
             }
@@ -2259,16 +2306,27 @@ pub fn prove_with_tactics(
         }
     }
 
-    // Also auto-introduce leading premise implications (`若<H>，则<C>`) unless first tactic is `反设`!
-    if !matches!(steps.first(), Some(ProofStep::Refutation { .. })) {
+    // Also auto-introduce leading premise implications (`若<H>，则<C>`). When the first tactic is
+    // `反设`, the innermost premise (the negated proposition `P → DFalse`) is left for `反设`.
+    let refutation_first = matches!(steps.first(), Some(ProofStep::Refutation { .. }));
+    {
         let mut prem_idx = 0usize;
         loop {
             let kctx: Vec<LocalEntry> = ctx.iter().map(|e| e.entry.clone()).collect();
             let cur_w = whnf_with_ctx(env, &kctx, &cur_ty, budget)?;
             if let Term::Pi { role, dom, cod } = cur_w {
                 let dom_sort = infer_type_with_ctx(env, &kctx, &dom, budget);
-                let is_prop_prem = matches!(dom_sort, Ok(Term::Sort(l)) if l == Level::Zero)
+                let mut is_prop_prem = matches!(dom_sort, Ok(Term::Sort(l)) if l == Level::Zero)
                     && matches!(role, RoleSlot::Premise);
+                if is_prop_prem && refutation_first {
+                    let mut kctx2 = kctx.clone();
+                    kctx2.push(LocalEntry {
+                        ty: dom.as_ref().clone(),
+                        val: None,
+                    });
+                    let cod_w = whnf_with_ctx(env, &kctx2, &cod, budget)?;
+                    is_prop_prem = matches!(cod_w, Term::Pi { .. });
+                }
                 if is_prop_prem {
                     prem_idx += 1;
                     let cn_num = match prem_idx {
@@ -2305,14 +2363,11 @@ pub fn prove_with_tactics(
         full_pf = Term::lam(role, dom, full_pf);
     }
 
-    // Final kernel self-check before leaving tactic engine
-    let inferred = infer_type_with_ctx(env, &[], &full_pf, budget)?;
-    if !is_def_eq_with_ctx(env, &[], &inferred, goal_ty, budget)? {
-        return Err(Wen4ElabError::new(
-            "E-WEN4-TACTIC-TYPE-MISMATCH",
-            "tactic-synthesized proof term failed final kernel type equality check",
-        ));
-    }
+    // No duplicate kernel pass here: the caller (`Elaborator::elaborate_theorem`) submits
+    // `full_pf : goal_ty` straight to `push_checked`, i.e. `Env::add_decl`, which performs the
+    // identical `infer` + `is_def_eq` check, followed by two independent `verify_dcert_v2` runs.
+    // Checking twice only doubled the kernel cost of large arithmetic certificates.
+    let _ = goal_ty;
 
     let _ = BTreeMap::<String, Term>::new;
     let _ = Box::<Term>::new;

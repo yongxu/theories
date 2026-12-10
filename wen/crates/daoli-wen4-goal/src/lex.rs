@@ -176,6 +176,10 @@ pub enum RawTopItem {
     CommentaryCi {
         text: String,
     },
+    /// `引<module>。` / `引「<module>」。` cross-file import.
+    Import {
+        module: String,
+    },
     /// Any other single top-level declaration or Track C sentence.
     Sentence(String),
 }
@@ -207,6 +211,22 @@ fn find_char_outside_quotes(s: &str, start: usize, target: char) -> Option<usize
         }
     }
     None
+}
+
+/// Recognize a top-level import sentence `引<module>` / `引「<module>」` (its `。` already cut).
+///
+/// The module name must be a non-empty run of CJK ideographs; any other sentence starting with
+/// `引` (e.g. one carrying `，` or `：`) is left to the ordinary sentence path unchanged.
+pub fn parse_import_sentence(sent: &str) -> Option<String> {
+    let rest = sent.strip_prefix('引')?.trim();
+    let name = match rest.strip_prefix('「').and_then(|r| r.strip_suffix('」')) {
+        Some(inner) => inner.trim(),
+        None => rest,
+    };
+    if name.is_empty() || !name.chars().all(is_cjk_ideograph) {
+        return None;
+    }
+    Some(String::from(name))
 }
 
 /// Segment source into top-level goal items, skipping proof bodies & exec bodies in $O(n)$.
@@ -307,6 +327,7 @@ pub fn segment_top_level_skip_bodies(source: &str) -> Result<Vec<RawTopItem>, We
         // 4. Generic top-level sentence (stopping at `。` or top-level `；<top_head>`).
         let mut depth = 0usize;
         let mut end_idx = None;
+        let mut ended_by_period = false;
         let mut next_idx = n;
         let mut branch_depth = 0usize;
         let mut pos = i;
@@ -325,6 +346,7 @@ pub fn segment_top_level_skip_bodies(source: &str) -> Result<Vec<RawTopItem>, We
                     if ch == '。' {
                         end_idx = Some(pos);
                         next_idx = pos + ch.len_utf8();
+                        ended_by_period = true;
                         break;
                     }
                     if ch == '；' && branch_depth == 0 && !rest.starts_with("立型曰") {
@@ -342,6 +364,13 @@ pub fn segment_top_level_skip_bodies(source: &str) -> Result<Vec<RawTopItem>, We
         }
         let end = end_idx.unwrap_or(n);
         let sent = source[i..end].trim();
+        if ended_by_period {
+            if let Some(module) = parse_import_sentence(sent) {
+                out.push(RawTopItem::Import { module });
+                i = next_idx;
+                continue;
+            }
+        }
         if !sent.is_empty() {
             out.push(RawTopItem::Sentence(String::from(sent)));
         }

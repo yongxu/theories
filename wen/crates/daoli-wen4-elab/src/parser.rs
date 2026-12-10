@@ -45,6 +45,7 @@ fn parse_top_item(item: RawTopItem) -> Result<TopDecl, Wen4ElabError> {
                 stmts,
             })
         }
+        RawTopItem::Import { module } => Ok(TopDecl::Import { module }),
         RawTopItem::Sentence(s) => parse_sentence(&s),
     }
 }

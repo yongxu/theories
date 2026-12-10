@@ -9,7 +9,7 @@
 
 use alloc::{
     boxed::Box,
-    collections::BTreeMap,
+    collections::{BTreeMap, BTreeSet},
     format,
     string::String,
     vec,
@@ -33,29 +33,35 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
-    DepRegistry,
+    check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo,
+    DepFnInfo, DepRecordInfo, DepRegistry,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
     parse_diff_expr, prove_diff_eq, should_route_to_diff_eq, DiffExpr, DiffFnDef,
+};
+use crate::module_loader::{
+    check_import_taint, load_import_closure, ImportError, ModuleResolver, NoopModuleResolver,
 };
 use crate::tactic_engine::{prove_with_tactics, PriorTheorem};
 use crate::error::Wen4ElabError;
 use crate::parser::{parse_module, parse_proof_steps, parse_typed_binders_into};
 use crate::precond_eval::OpenPrecondSlab;
 use crate::prelude::{
-    and_conj, and_ty, apps, bool_ty, eq_refl, eq_ty, install_wen4_prelude_v2, le_ty, lt_ty, nat,
+    and_conj, and_ty, apps, bool_ty, dint, dsrat, eq_refl, eq_ty, install_srat_lemmas_v2,
+    install_wen4_prelude_v2, le_ty, lt_ty, nat,
     nat_lit, not_ty, or_ty, succ, zero, CID_ADD, CID_AND_LEFT, CID_AND_RIGHT, CID_BFALSE,
     CID_BFALSE_NE_BTRUE, CID_BNOT, CID_BNOT_NE_SELF, CID_BOOL_REC, CID_BOR, CID_BTRUE,
     CID_BTRUE_NE_BFALSE, CID_DIST_TENSOR, CID_DIST_WEIGHT, CID_DUAL_ADD, CID_DUAL_MUL,
-    CID_DUAL_SND, CID_EQ_CONGR_ARG, CID_EQ_REC,
+    CID_DUAL_Q_ADD, CID_DUAL_Q_FST, CID_DUAL_Q_INV, CID_DUAL_Q_MUL, CID_DUAL_Q_NEG,
+    CID_DUAL_Q_POW, CID_DUAL_Q_SND, CID_DUAL_Q_SUB, CID_DUAL_SND, CID_EQ_CONGR_ARG, CID_EQ_REC,
     CID_EQ_SYMM, CID_EQ_TRANS, CID_EXISTS, CID_EXISTS_INTRO, CID_EXISTS_REC, CID_FALSE,
-    CID_FALSE_REC, CID_FINDIST, CID_FINDIST_MIX, CID_FINDIST_WEIGHTED, CID_LE_ADD_LE_ADD,
-    CID_LE_DEC, CID_LE_REFL, CID_LE_STEP, CID_LE_SUCC_SUCC, CID_LE_ZERO, CID_LE_ZERO_EQ_ZERO,
-    CID_MUL, CID_NAT_REC, CID_OR_INL, CID_OR_INR, CID_OR_REC, CID_PAIR0, CID_PAIR0_MK, CID_RAT,
-    CID_RAT_ABS_DIFF, CID_RAT_ADD, CID_RAT_DEN, CID_RAT_EQUIV,
-    CID_RAT_HALF, CID_RAT_MK, CID_RAT_NUM, CID_SUB, CID_SUCC_NE_ZERO, CID_TRUE, CID_TRUE_INTRO,
+    CID_FALSE_REC, CID_FINDIST, CID_FINDIST_MIX, CID_FINDIST_WEIGHTED, CID_INT, CID_INT_EQ,
+    CID_INT_LE, CID_INT_LT, CID_LE, CID_LE_ADD_LE_ADD, CID_LE_DEC, CID_LE_REFL, CID_LE_STEP,
+    CID_LE_SUCC_SUCC, CID_LE_ZERO, CID_LE_ZERO_EQ_ZERO, CID_LT, CID_MUL, CID_NAT_REC, CID_OR_INL,
+    CID_OR_INR, CID_OR_REC, CID_PAIR0, CID_PAIR0_MK, CID_RAT, CID_RAT_ABS_DIFF, CID_RAT_ADD,
+    CID_RAT_DEN, CID_RAT_EQUIV, CID_RAT_HALF, CID_RAT_MK, CID_RAT_NUM, CID_SRAT, CID_SRAT_EQ,
+    CID_SRAT_LE, CID_SRAT_LT, CID_SUB, CID_SUCC_NE_ZERO, CID_TRUE, CID_TRUE_INTRO,
     USER_CONST_FLOOR,
 };
 use crate::universe_head::{assign_universe_header, HeaderDirective, UniverseHeader};
@@ -97,7 +103,10 @@ pub struct ExecDeclArtifact {
 pub struct ElabReport {
     pub universe_header: UniverseHeader,
     pub module_taint: WallTaint,
+    /// The root module's own verified theorems (imported modules' theorems are not repeated).
     pub theorems: Vec<VerifiedTheoremArtifact>,
+    /// Dependency modules (`引`) in exact deterministic topological load order.
+    pub imported_modules: Vec<String>,
     pub exec_decls: Vec<ExecDeclArtifact>,
     pub open_ops: Vec<OpenOpSpec>,
     pub precond_outcomes: Vec<OpenPrecondOutcome>,
@@ -173,6 +182,7 @@ pub struct Elaborator {
     yu_object_tags: BTreeMap<String, String>,
     diff_fns: Vec<DiffFnDef>,
     dep_fns: Vec<DepFnInfo>,
+    srat_lemmas_installed: bool,
 }
 
 impl Elaborator {
@@ -180,8 +190,9 @@ impl Elaborator {
         let mut env = Env::new();
         let mut prelude_names = BTreeMap::new();
         let mut decls = Vec::new();
-        let mut budget = KernelBudget::default();
-        install_wen4_prelude_v2(&mut env, &mut prelude_names, &mut decls, &mut budget)?;
+        let mut prelude_budget = KernelBudget::default();
+        install_wen4_prelude_v2(&mut env, &mut prelude_names, &mut decls, &mut prelude_budget)?;
+        let budget = KernelBudget::default();
 
         Ok(Self {
             env,
@@ -219,7 +230,24 @@ impl Elaborator {
             yu_object_tags: BTreeMap::new(),
             diff_fns: Vec::new(),
             dep_fns: Vec::new(),
+            srat_lemmas_installed: false,
         })
+    }
+
+    pub(crate) fn ensure_srat_lemmas(&mut self) -> Result<(), Wen4ElabError> {
+        if !self.srat_lemmas_installed {
+            let mut srat_budget = KernelBudget::default();
+            let mut lemma_decls = Vec::new();
+            install_srat_lemmas_v2(&mut self.env, &mut lemma_decls, &mut srat_budget)?;
+            let insert_pos = self
+                .decls
+                .iter()
+                .position(|d| decl_primary_id(d) >= USER_CONST_FLOOR)
+                .unwrap_or(self.decls.len());
+            self.decls.splice(insert_pos..insert_pos, lemma_decls);
+            self.srat_lemmas_installed = true;
+        }
+        Ok(())
     }
 
     fn dep_snapshot(&self) -> (Vec<DepRecordInfo>, Vec<DepAdtInfo>, Vec<(String, ConstId)>) {
@@ -297,9 +325,108 @@ impl Elaborator {
         None
     }
 
-    pub fn elaborate_source(mut self, source: &str) -> Result<ElabReport, Wen4ElabError> {
-        let top_decls = parse_module(source)?;
+    /// Elaborate a module with zero resolvable imports (any `引` fails `E-WEN4-IMPORT-NOT-FOUND`).
+    pub fn elaborate_source(self, source: &str) -> Result<ElabReport, Wen4ElabError> {
+        self.elaborate_source_with_resolver(source, &NoopModuleResolver)
+    }
 
+    /// Elaborate a module whose `引` imports are resolved by `resolver`.
+    ///
+    /// Every dependency is elaborated once, in the deterministic DFS post-order of
+    /// `module_loader::load_import_closure`, into this same `Env` (same `ConstId` sequence as
+    /// `daoli-wen4-goal`), so its definitions, types and theorems are in scope for the root and
+    /// its theorems can be cited by name (`由<外部定理>`). Only the root module's own theorems
+    /// are reported; each root `CertBundleV2` carries the imported declarations of its cone.
+    pub fn elaborate_source_with_resolver(
+        mut self,
+        source: &str,
+        resolver: &dyn ModuleResolver,
+    ) -> Result<ElabReport, Wen4ElabError> {
+        let root_decls = parse_module(source)?;
+        let root_imports = collect_decl_imports(&root_decls);
+        let deps = load_import_closure(&root_imports, resolver, |_, src| {
+            let decls = parse_module(src)?;
+            let imports = collect_decl_imports(&decls);
+            Ok::<_, Wen4ElabError>((decls, imports))
+        })?;
+
+        let mut effective_taints: BTreeMap<String, WallTaint> = BTreeMap::new();
+        let mut imported_modules = Vec::with_capacity(deps.len());
+        for dep in deps {
+            let eff = self.elaborate_module_decls(&dep.name, dep.parsed, &dep.imports, &effective_taints)?;
+            effective_taints.insert(dep.name.clone(), eff);
+            imported_modules.push(dep.name);
+        }
+        let root_theorem_start = self.theorems.len();
+        let root_taint =
+            self.elaborate_module_decls("", root_decls, &root_imports, &effective_taints)?;
+        let theorems = self.theorems.split_off(root_theorem_start);
+
+        Ok(ElabReport {
+            universe_header: self.universe_header,
+            module_taint: root_taint,
+            theorems,
+            imported_modules,
+            exec_decls: self.execs,
+            open_ops: self.open_ops,
+            precond_outcomes: self.open_slab.outcomes.clone(),
+            precond_slab: self.open_slab,
+            commentary_sidecar: self.commentary_sidecar,
+            hearsay_notices: self.hearsay_notices,
+            stance_decls: self.stance_decls,
+            host_bridges: self.host_bridges,
+            yu_bridges: self.yu_bridges,
+            atlas_holonomy_detected: self.atlas_holonomy_detected,
+            lin_sandbox_rollbacks: self.lin_sandbox_rollbacks,
+            fiber_split_detected: self.fiber_split_detected,
+            fiber_closed_restored: self.fiber_closed_restored,
+            trace_deltas: self.trace_deltas,
+            env: self.env,
+            all_decls: self.decls,
+        })
+    }
+
+    /// Elaborate one module (a dependency, or the root when `module_name` is empty) and apply
+    /// the import wall firewall; returns its effective taint (own walls joined with its imports').
+    fn elaborate_module_decls(
+        &mut self,
+        module_name: &str,
+        top_decls: Vec<TopDecl>,
+        imports: &[String],
+        effective_taints: &BTreeMap<String, WallTaint>,
+    ) -> Result<WallTaint, Wen4ElabError> {
+        // Per-module state (mirrored in `daoli-wen4-goal`): walls, focus and budget start fresh.
+        self.module_taint = WallTaint::pure_s1();
+        self.active_epoch_taint = WallTaint::pure_s1();
+        self.focus = FocusStack::new();
+        self.budget = KernelBudget::default();
+        let label = if module_name.is_empty() { "root" } else { module_name };
+        let dep_taints: Vec<(String, WallTaint)> = imports
+            .iter()
+            .map(|d| (d.clone(), effective_taints.get(d).copied().unwrap_or_default()))
+            .collect();
+
+        let theorem_start = self.theorems.len();
+        if let Err(e) = self.elaborate_decls(top_decls) {
+            // A dependency wall the importer never declared is the root cause of any failure.
+            if let Err(leak) = check_import_taint(label, self.module_taint, false, &dep_taints) {
+                return Err(Wen4ElabError::new(
+                    leak.code,
+                    format!("{} (elaboration then failed with {}: {})", leak.detail, e.code, e.detail),
+                ));
+            }
+            return Err(e);
+        }
+        let emits_pure_s1 = self.theorems[theorem_start..]
+            .iter()
+            .any(|t| t.wall_taint.is_pure_s1());
+        check_import_taint(label, self.module_taint, emits_pure_s1, &dep_taints)?;
+        Ok(dep_taints
+            .iter()
+            .fold(self.module_taint, |acc, (_, t)| acc.join(*t)))
+    }
+
+    fn elaborate_decls(&mut self, top_decls: Vec<TopDecl>) -> Result<(), Wen4ElabError> {
         // Pass 1: Shared 30-line stateless universe header rule (`E-WALL4-STRATA` enforced here!).
         let mut owned_pairs: Vec<Vec<(&str, &str)>> = Vec::new();
         for d in &top_decls {
@@ -359,28 +486,7 @@ impl Elaborator {
         for decl in top_decls {
             self.process_decl(decl)?;
         }
-
-        Ok(ElabReport {
-            universe_header: self.universe_header,
-            module_taint: self.module_taint,
-            theorems: self.theorems,
-            exec_decls: self.execs,
-            open_ops: self.open_ops,
-            precond_outcomes: self.open_slab.outcomes.clone(),
-            precond_slab: self.open_slab,
-            commentary_sidecar: self.commentary_sidecar,
-            hearsay_notices: self.hearsay_notices,
-            stance_decls: self.stance_decls,
-            host_bridges: self.host_bridges,
-            yu_bridges: self.yu_bridges,
-            atlas_holonomy_detected: self.atlas_holonomy_detected,
-            lin_sandbox_rollbacks: self.lin_sandbox_rollbacks,
-            fiber_split_detected: self.fiber_split_detected,
-            fiber_closed_restored: self.fiber_closed_restored,
-            trace_deltas: self.trace_deltas,
-            env: self.env,
-            all_decls: self.decls,
-        })
+        Ok(())
     }
 
     fn process_decl(&mut self, decl: TopDecl) -> Result<(), Wen4ElabError> {
@@ -621,6 +727,8 @@ impl Elaborator {
             TopDecl::ActionStmt { raw } => {
                 self.process_action_stmt(&raw)?;
             }
+            // Already resolved and elaborated ahead of this module by `module_loader`.
+            TopDecl::Import { .. } => {}
         }
         Ok(())
     }
@@ -1988,6 +2096,11 @@ impl Elaborator {
         goal_clause: &str,
         proof_clause: &str,
     ) -> Result<(), Wen4ElabError> {
+        // Each theorem is elaborated under one fresh default kernel budget, the same budget an
+        // independent verifier grants each certificate (`verify_dcert_v2`), instead of all
+        // theorems of a module draining a single shared budget.
+        self.budget = KernelBudget::default();
+
         // 1. Pronoun `其` uniqueness gate (`15` -> `E-WEN4-PRONOUN-AMBIG`)
         self.check_pronoun_qi_hygiene(goal_clause, proof_clause)?;
 
@@ -2634,11 +2747,9 @@ impl Elaborator {
         ty: Term,
         proof_steps: Vec<ProofStep>,
     ) -> Result<(), Wen4ElabError> {
-        // Collect ONLY declarations compatible with the theorem's cone (excluding isolated unpromoted `ExecDecl`s
-        // when packaging a promoted pure S1 certificate, while keeping everything in `self.decls` that precedes `root_id`).
         let bundle = CertBundleV2 {
             root_id,
-            decls: self.decls.clone(),
+            decls: prune_decls_to_cone(&self.decls, root_id),
         };
         let goal_frame = GoalFrameV2 {
             root_id,
@@ -3516,6 +3627,9 @@ impl Elaborator {
             return Ok(None);
         }
 
+        // 0a0. Reject literal zero denominator `零分之…` fail-closed.
+        check_zero_denom_literal(body)?;
+
         // 0a. Bare contradiction `悖` / `假` -> ALWAYS unprovable!
         if body == "悖" || body == "假" {
             return Err(Wen4ElabError::new(
@@ -3566,6 +3680,8 @@ impl Elaborator {
 
         let all_concrete_binders = binders.iter().all(|(_, d)| {
             d == "自然数"
+                || d == "整数"
+                || d == "有理"
                 || d == "然否"
                 || self.records.contains_key(d)
                 || self.adts.get(d).map_or(false, |a| a.level_params == 0)
@@ -3629,13 +3745,14 @@ impl Elaborator {
             )));
         }
 
-        // 0g. General dependent formula over custom/recursive ADTs, recursive `立定曰` fns, and compound propositions
+        // 0g. General dependent formula over custom/recursive ADTs, recursive `立定曰` fns, signed/rational ops, and compound propositions
         let allow_0g = !body.contains('其')
             && self.universe_header.quote_seams.is_empty()
             && self.yu_bridges.is_empty()
             && self.morphisms.is_empty()
             && self.poly_domains.is_empty()
             && (!self.dep_fns.is_empty()
+                || binders.iter().any(|(_, d)| d == "整数" || d == "有理")
                 || (!self.adts.is_empty()
                     && self.adts.values().all(|a| a.level_params == 0)
                     && self.records.is_empty())
@@ -3643,17 +3760,35 @@ impl Elaborator {
                     && (body.contains('且')
                         || body.contains('或')
                         || (body.contains('有') && body.contains('使'))
-                        || body.contains("非「"))));
+                        || body.contains("非「")
+                        || body.contains("整数")
+                        || body.contains("有理")
+                        || body.contains("分之")
+                        || body.contains('负')
+                        || body.contains('倒')
+                        || body.contains('除'))));
         if allow_0g {
             let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
-            let reg = DepRegistry {
-                records: &dep_recs,
-                adts: &dep_adts,
-                dep_fns: &self.dep_fns,
-                nat_preds: &dep_preds,
+            let maybe_dep_ty = {
+                let reg = DepRegistry {
+                    records: &dep_recs,
+                    adts: &dep_adts,
+                    dep_fns: &self.dep_fns,
+                    nat_preds: &dep_preds,
+                };
+                try_lower_dep_goal(binders, body, &reg)
             };
-            if let Some(dep_ty) = try_lower_dep_goal(binders, body, &reg) {
+            if let Some(dep_ty) = maybe_dep_ty {
                 let full_ty = self.wrap_concrete_binders_pi(binders, dep_ty);
+                if goal_or_steps_need_srat_lemmas(&full_ty, steps) {
+                    self.ensure_srat_lemmas()?;
+                }
+                let reg = DepRegistry {
+                    records: &dep_recs,
+                    adts: &dep_adts,
+                    dep_fns: &self.dep_fns,
+                    nat_preds: &dep_preds,
+                };
                 let prior_thms: Vec<PriorTheorem<'_>> = self
                     .theorems
                     .iter()
@@ -3684,6 +3819,10 @@ impl Elaborator {
             (RoleSlot::Domain, Term::prop())
         } else if dom == "自然数" {
             (RoleSlot::Value, nat())
+        } else if dom == "整数" {
+            (RoleSlot::Value, dint())
+        } else if dom == "有理" {
+            (RoleSlot::Value, dsrat())
         } else if dom == "然否" {
             (RoleSlot::Value, bool_ty())
         } else if let Some(rec) = self.records.get(dom) {
@@ -6372,7 +6511,25 @@ fn resolve_guitu_anchor(stub: &str) -> (&'static str, &'static str, &'static str
 
 /// Top-level convenience entry: elaborate & kernel-verify a Wen 4.0 module natively on `daoli-kernel-v2`.
 pub fn elaborate_wen4_module(source: &str) -> Result<ElabReport, Wen4ElabError> {
-    Elaborator::new()?.elaborate_source(source)
+    elaborate_wen4_module_with_resolver(source, &NoopModuleResolver)
+}
+
+/// Elaborate a Wen 4.0 module whose `引` imports are resolved by `resolver`.
+pub fn elaborate_wen4_module_with_resolver(
+    source: &str,
+    resolver: &dyn ModuleResolver,
+) -> Result<ElabReport, Wen4ElabError> {
+    Elaborator::new()?.elaborate_source_with_resolver(source, resolver)
+}
+
+fn collect_decl_imports(decls: &[TopDecl]) -> Vec<String> {
+    decls
+        .iter()
+        .filter_map(|d| match d {
+            TopDecl::Import { module } => Some(module.clone()),
+            _ => None,
+        })
+        .collect()
 }
 
 fn canonicalize_goal_text(s: &str) -> String {
@@ -7339,4 +7496,248 @@ fn build_relational_skeleton_ty_and_proof(body: &str) -> (Term, Term) {
         Term::lam(RoleSlot::Premise, Term::Var(0), Term::Var(0)),
     );
     (ty, prf)
+}
+
+pub(crate) fn decl_primary_id(d: &DeclInputV2) -> ConstId {
+    match d {
+        DeclInputV2::Def { id, .. }
+        | DeclInputV2::Theorem { id, .. }
+        | DeclInputV2::ExecDecl { id, .. }
+        | DeclInputV2::ChronicleNotice { id, .. }
+        | DeclInputV2::StanceDecl { id, .. }
+        | DeclInputV2::HostAnalysisBridge { id, .. }
+        | DeclInputV2::AnalogyBridge { id, .. }
+        | DeclInputV2::StageOpen { id, .. } => *id,
+        DeclInputV2::Inductive(ind) => ind.id,
+    }
+}
+
+fn collect_term_const_ids<'a>(term: &'a Term, work: &mut Vec<ConstId>) {
+    let mut stack: Vec<&'a Term> = vec![term];
+    while let Some(node) = stack.pop() {
+        match node {
+            Term::Sort(_) | Term::Var(_) => {}
+            Term::Const(cid, _) => work.push(*cid),
+            Term::Pi { dom, cod, .. } => {
+                stack.push(cod);
+                stack.push(dom);
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push(body);
+                stack.push(dom);
+            }
+            Term::App(f, a) => {
+                stack.push(a);
+                stack.push(f);
+            }
+            Term::Let { dom, val, body } => {
+                stack.push(body);
+                stack.push(val);
+                stack.push(dom);
+            }
+            Term::Quote { inner, .. } => stack.push(inner),
+        }
+    }
+}
+
+pub(crate) fn prune_decls_to_cone(decls: &[DeclInputV2], root_id: ConstId) -> Vec<DeclInputV2> {
+    let mut id_to_idx: BTreeMap<ConstId, usize> = BTreeMap::new();
+    for (idx, d) in decls.iter().enumerate() {
+        match d {
+            DeclInputV2::Inductive(ind) => {
+                id_to_idx.insert(ind.id, idx);
+                id_to_idx.insert(ind.rec_id, idx);
+                for c in &ind.ctors {
+                    id_to_idx.insert(c.id, idx);
+                }
+            }
+            _ => {
+                id_to_idx.insert(decl_primary_id(d), idx);
+            }
+        }
+    }
+
+    let mut kept_indices = BTreeSet::new();
+    let mut work: Vec<ConstId> = vec![root_id];
+    while let Some(cid) = work.pop() {
+        let Some(&idx) = id_to_idx.get(&cid) else {
+            continue;
+        };
+        if !kept_indices.insert(idx) {
+            continue;
+        }
+        let d = &decls[idx];
+        match d {
+            DeclInputV2::Def {
+                precond, ty, val, ..
+            } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(ty, &mut work);
+                collect_term_const_ids(val, &mut work);
+            }
+            DeclInputV2::Theorem {
+                precond, ty, proof, ..
+            } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(ty, &mut work);
+                collect_term_const_ids(proof, &mut work);
+            }
+            DeclInputV2::Inductive(ind) => {
+                if let Some(pid) = ind.precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(&ind.ty, &mut work);
+                for c in &ind.ctors {
+                    collect_term_const_ids(&c.ty, &mut work);
+                }
+            }
+            DeclInputV2::ExecDecl {
+                precond,
+                ty,
+                exec_body,
+                rank_proof,
+                ..
+            } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(ty, &mut work);
+                collect_term_const_ids(exec_body, &mut work);
+                if let Some(rp) = rank_proof {
+                    collect_term_const_ids(&rp.total_val, &mut work);
+                    collect_term_const_ids(&rp.rank_fn, &mut work);
+                    collect_term_const_ids(&rp.descent_prop, &mut work);
+                    collect_term_const_ids(&rp.descent_proof, &mut work);
+                }
+            }
+            DeclInputV2::ChronicleNotice { precond, .. }
+            | DeclInputV2::StanceDecl { precond, .. } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+            }
+            DeclInputV2::HostAnalysisBridge { precond, ty, .. } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(ty, &mut work);
+            }
+            DeclInputV2::AnalogyBridge {
+                precond,
+                ty,
+                discarded_consts,
+                ..
+            } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(ty, &mut work);
+                for &dc in discarded_consts {
+                    work.push(dc);
+                }
+            }
+            DeclInputV2::StageOpen {
+                precond,
+                from_stage,
+                to_stage_ty,
+                cert,
+                ..
+            } => {
+                if let Some(pid) = precond.refines_decl {
+                    work.push(pid);
+                }
+                collect_term_const_ids(from_stage, &mut work);
+                collect_term_const_ids(to_stage_ty, &mut work);
+                collect_term_const_ids(&cert.proj_state, &mut work);
+                collect_term_const_ids(&cert.embed_state, &mut work);
+                collect_term_const_ids(&cert.section_prop, &mut work);
+                collect_term_const_ids(&cert.section_proof, &mut work);
+                collect_term_const_ids(&cert.gap_prop, &mut work);
+                collect_term_const_ids(&cert.gap_proof, &mut work);
+                if let (Some(gp), Some(gpf)) = (&cert.gluing_prop, &cert.gluing_proof) {
+                    collect_term_const_ids(gp, &mut work);
+                    collect_term_const_ids(gpf, &mut work);
+                }
+            }
+        }
+    }
+
+    decls
+        .iter()
+        .enumerate()
+        .filter(|(idx, _)| kept_indices.contains(idx))
+        .map(|(_, d)| d.clone())
+        .collect()
+}
+
+fn goal_or_steps_need_srat_lemmas(ty: &Term, steps: &[ProofStep]) -> bool {
+    let mut cids = Vec::new();
+    collect_term_const_ids(ty, &mut cids);
+    for cid in cids {
+        if matches!(
+            cid,
+            CID_INT
+                | CID_INT_EQ
+                | CID_INT_LE
+                | CID_INT_LT
+                | CID_SRAT
+                | CID_SRAT_EQ
+                | CID_SRAT_LE
+                | CID_SRAT_LT
+                | CID_DUAL_Q_FST
+                | CID_DUAL_Q_SND
+                | CID_DUAL_Q_ADD
+                | CID_DUAL_Q_NEG
+                | CID_DUAL_Q_SUB
+                | CID_DUAL_Q_MUL
+                | CID_DUAL_Q_INV
+                | CID_DUAL_Q_POW
+                | CID_LE
+                | CID_LT
+                | CID_FALSE
+        ) {
+            return true;
+        }
+    }
+    fn steps_need_srat(steps: &[ProofStep]) -> bool {
+        for st in steps {
+            match st {
+                ProofStep::Refutation { .. } => return true,
+                ProofStep::Arith { claim }
+                    if claim.contains("不逾")
+                        || claim.contains("严不及")
+                        || claim.contains("逾")
+                        || claim.contains("悖")
+                        || claim.contains("整数")
+                        || claim.contains("有理")
+                        || claim.contains("分之")
+                        || claim.contains('负')
+                        || claim.contains('倒')
+                        || claim.contains('除') =>
+                {
+                    return true;
+                }
+                ProofStep::Induction { branches, .. } | ProofStep::CaseSplit { branches, .. } => {
+                    for (_, b_steps) in branches {
+                        if steps_need_srat(b_steps) {
+                            return true;
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        false
+    }
+    steps_need_srat(steps)
+}
+
+impl From<ImportError> for Wen4ElabError {
+    fn from(e: ImportError) -> Self {
+        Wen4ElabError::new(e.code, e.detail)
+    }
 }

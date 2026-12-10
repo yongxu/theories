@@ -152,6 +152,10 @@ pub enum TopDecl {
         gap_clause: String,
         gluing_status: String,
     },
+    /// `引<module>。` / `引「<module>」。` cross-file import (resolved by `module_loader`).
+    Import {
+        module: String,
+    },
     /// Causal / atlas / sandbox / precond evaluation statement (`施/动/退/覆/临/分/令/由`).
     ActionStmt {
         raw: String,

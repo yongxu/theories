@@ -22,10 +22,14 @@ pub mod dep_expr;
 pub mod diff_expr;
 pub mod elab;
 pub mod error;
+pub mod farkas_lcf;
 pub mod lex;
+pub mod module_loader;
 pub mod parser;
 pub mod precond_eval;
 pub mod prelude;
+pub mod rat_diff_expr;
+pub mod srat_lemmas;
 pub mod tactic_engine;
 pub mod universe_head;
 
@@ -40,9 +44,11 @@ pub use combinator::{
     CombSymbolTable, FocusEntry, FocusError, FocusOrigin, FocusResolution, FocusStack,
     ParsedYuDecl, YuBridgeRecord,
 };
-pub use elab::{elaborate_wen4_module, ElabReport, Elaborator, ExecDeclArtifact, VerifiedTheoremArtifact};
+pub use elab::{
+    elaborate_wen4_module, elaborate_wen4_module_with_resolver, ElabReport, Elaborator, ExecDeclArtifact, VerifiedTheoremArtifact};
 pub use error::Wen4ElabError;
 pub use lex::{check_source_hygiene, segment_top_level, tokenize_expr, ExprTok, RawTopItem};
+pub use module_loader::{MapModuleResolver, ModuleResolver, NoopModuleResolver};
 pub use parser::{parse_exec_body, parse_module, parse_proof_steps};
 pub use precond_eval::{run_exec_stmts_with_fuel, ExecRunResult, OpenPrecondSlab};
 pub use universe_head::{

@@ -4,11 +4,11 @@
   "grammar_version": "wen4_grammar_v1",
   "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native 05/four-wall/yun/open-precond)",
   "trace_model": "FullGlyphDelta (lossless, arbitrarily nested structured ΔΦ · Δ信 · Δ变 · Δ子)",
-  "title": "文 4.0 五大体裁+Wave 1-4 无括号微语料基准清单（22 主语料 + 2 零故事词 α-同构对照）",
+  "title": "文 4.0 五大体裁+Wave 1-4 无括号微语料基准清单（27 主语料 + 2 零故事词 α-同构对照）",
   "counts": {
-    "primary_corpus_count": 22,
+    "primary_corpus_count": 27,
     "alpha_isomorph_companion_count": 2,
-    "total_wen4_files": 24,
+    "total_wen4_files": 29,
     "genres": 5
   },
   "corpus": [
@@ -565,6 +565,67 @@
         "Δ信": ["反设构造 I.rec.{1} 判别子与 DEq.rec 推翻异构等式"],
         "Δ变": ["先证引理剪枝入文并可经由名字复用既证定理"],
         "Δ子": ["七条正定定理全部直接导出独立零公理 Lean 4"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "C27",
+      "file": "27_signed_rat_diff_quotient.wen4",
+      "genre": "体裁一·纯理构造与整数有理对偶求导",
+      "title": "整数有理代数与对偶有理求导（倒数、正商、幂与负项导律）",
+      "track": "Track A (Route 0g · DInt/DSRat + Dual_Q differentiation)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 Route0g (dep_expr + tactic_engine) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["整数", "有理", "分之", "负", "倒", "除", "平方/立方", "以…导…", "若…非零则", "若零严不及…则", "算得"],
+      "expected_four_accounts": {
+        "ΔΦ": ["整数与有理之环律及对偶有理导律逐条闭合 -> 定"],
+        "Δ信": ["每一倒数分母皆经非零证据核验，缺证即 E-WEN4-DIFF-ZERO-DENOM"],
+        "Δ变": ["对偶有理数展开为加负乘倒四则并清分母归于多项式恒等"],
+        "Δ子": ["十三条定理全部直接导出零公理 Lean 4 并经真实 lean 验证"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "C28",
+      "file": "28_farkas_linear_ineq_certs.wen4",
+      "genre": "体裁一·纯理构造与线性不等证书",
+      "title": "有理整数自然数线性不等之法尔卡什证书、反设遂悖与非零分母",
+      "track": "Track A (Route 0g · Farkas LCF over DSRat/DInt/DNat)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 Route0g (dep_expr + tactic_engine) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["不逾", "严不及", "算得", "算得悖", "反设…遂悖", "先证…小毕", "合证", "倒", "除"],
+      "expected_four_accounts": {
+        "ΔΦ": ["线性前设加权合之即得所求或得悖 -> 定"],
+        "Δ信": ["否定可满足者必报反例 E-WEN4-FARKAS-COUNTERMODEL，绝不伪证"],
+        "Δ变": ["整数严不及收紧为益一不逾，非零分母由正前设经证书导出"],
+        "Δ子": ["十三条定理全部直接导出零公理 Lean 4 并经真实 lean 验证"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "C29",
+      "file": "29_cross_file_import_wenli_lib.wen4",
+      "genre": "体裁一·纯理构造与跨篇引库",
+      "title": "引理数基库：由他篇既证定理之名而用之",
+      "track": "Track A (Route 0g · cross-file 引 + module_loader + 由<外部定理>)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 Route0g (dep_expr + tactic_engine) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "requires_modules": ["理数基库"],
+      "grammar_features": ["引…", "由<外部定理>", "由…得…", "由…，易…为…", "反设…遂悖", "算得"],
+      "expected_four_accounts": {
+        "ΔΦ": ["所引之库按拓扑序先载一次，根篇只发己之定理 -> 定"],
+        "Δ信": ["引库之墙须纯理，带验愿闻者入纯理篇即 E-WEN4-IMPORT-TAINT-LEAK"],
+        "Δ变": ["根篇证书之锥自带所引库之定义与定理，独立核验"],
+        "Δ子": ["七条根定理各自连同所引库定理导出独立零公理 Lean 4 并经真实 lean 验证"]
       },
       "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
     }
