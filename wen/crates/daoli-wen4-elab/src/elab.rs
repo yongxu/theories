@@ -18,7 +18,7 @@ use alloc::{
 use daoli_kernel_v2::{
     encode_dcert_v2, encode_goal_v2, export_v2_to_lean4, export_v2_with_analysis_imports,
     verify_dcert_v2, verify_dcert_v2_against_goal, CertBundleV2, ConstId, CtorInputV2, DeclInputV2,
-    Env, GoalFrameV2, InductiveInputV2, KernelBudget, KernelErrorV2, Level, PrecondExpr,
+    Env, GoalFrameV2, InductiveInputV2, KernelBudget, KernelErrorV2, Level, LocalEntry, PrecondExpr,
     PrecondHeader, RankProof, RoleSlot, StageOpenCert, Term, Totality, WallTaint,
 };
 
@@ -3951,10 +3951,20 @@ impl Elaborator {
             } else if let Some(p2) = prove_nat_atom(&a2, binders.len(), 1) {
                 Term::lam(RoleSlot::Premise, t1, p2)
             } else {
-                return Err(Wen4ElabError::new(
-                    "E-WEN4-UNPROVABLE-GOAL",
-                    format!("Nat implication in '{}' ('{}') is unprovable", thm_name, body),
-                ));
+                // The conclusion may follow from the premise linearly (Farkas LCF over the
+                // binders and the premise); the lowered type is unchanged.
+                match self.prove_nat_conclusion_from_premise(binders, &t1, &ty)? {
+                    Ok(p2) => Term::lam(RoleSlot::Premise, t1, p2),
+                    Err(why) => {
+                        return Err(Wen4ElabError::new(
+                            "E-WEN4-UNPROVABLE-GOAL",
+                            format!(
+                                "Nat implication in '{}' ('{}') is unprovable: {}",
+                                thm_name, body, why
+                            ),
+                        ))
+                    }
+                }
             };
             return Ok(Some((ty, proof)));
         }
@@ -3978,6 +3988,45 @@ impl Elaborator {
             "E-WEN4-UNPROVABLE-GOAL",
             format!("Nat goal in '{}' ('{}') is false or unprovable", thm_name, body),
         ))
+    }
+
+    /// Prove the conclusion of `ty = Pi(Premise, t1, t2)` (binders, then the premise, in the
+    /// kernel context) by `farkas_lcf::prove_linear_goal`; `Ok(Err(detail))` when it does not
+    /// follow (the countermodel text, if any).
+    fn prove_nat_conclusion_from_premise(
+        &mut self,
+        binders: &[(String, String)],
+        t1: &Term,
+        ty: &Term,
+    ) -> Result<Result<Term, String>, Wen4ElabError> {
+        let Term::Pi { cod: t2, .. } = ty else {
+            return Ok(Err(String::from("not an implication")));
+        };
+        let mut ctx: Vec<LocalEntry> = binders
+            .iter()
+            .map(|(_, dom)| LocalEntry {
+                ty: self.concrete_binder_slot_and_ty(dom).1,
+                val: None,
+            })
+            .collect();
+        ctx.push(LocalEntry {
+            ty: t1.clone(),
+            val: None,
+        });
+        match crate::farkas_lcf::prove_linear_goal(&self.env, &ctx, t2, &mut self.budget) {
+            Ok(Some(pf)) => {
+                // The certificate cites the Farkas `DNat` lemmas (`dnat_le_mul_left`, …).
+                self.ensure_srat_lemmas()?;
+                Ok(Ok(pf))
+            }
+            Ok(None) => Ok(Err(String::from("the conclusion is not a linear relation"))),
+            Err(e)
+                if e.code == "E-WEN4-FARKAS-COUNTERMODEL" || e.code == "E-WEN4-TACTIC-ARITH-FAIL" =>
+            {
+                Ok(Err(e.detail))
+            }
+            Err(e) => Err(e),
+        }
     }
 
     fn parse_nat_atom(&self, binders: &[(String, String)], s: &str) -> Option<NatAtom> {

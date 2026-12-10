@@ -254,7 +254,7 @@ fn promote_numeric_lit(t: &Term, src_ty: &Term, target_ty: &Term) -> Option<Term
     None
 }
 
-fn align_numeric_pair(lt: Term, lty: Term, rt: Term, rty: Term) -> Option<(Term, Term, Term)> {
+pub(crate) fn align_numeric_pair(lt: Term, lty: Term, rt: Term, rty: Term) -> Option<(Term, Term, Term)> {
     if lty == rty {
         return Some((lt, rt, lty));
     }

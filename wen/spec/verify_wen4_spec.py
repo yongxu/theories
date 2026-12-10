@@ -444,6 +444,30 @@ def verify_grammar_v1(grammar: dict) -> None:
     for req_code in ("E-STAGE-OPEN-INVALID", "E-STAGE-NO-BLINDSPOT", "E-STAGE-GLUING-OBSTRUCTION"):
         require(req_code in err_codes, f"mandatory_error_codes missing Wave 4 code {req_code}")
 
+    import_forms = grammar.get("module_import_forms")
+    require(
+        isinstance(import_forms, list)
+        and len(import_forms) == 1
+        and import_forms[0].get("head") == "引"
+        and import_forms[0].get("shared_identically_by") == ["daoli-wen4-goal", "daoli-wen4-elab"],
+        "module_import_forms must declare the single cross-file form 引, shared by goal and elab",
+    )
+    import_codes = import_forms[0].get("error_codes", [])
+    require(
+        import_codes
+        == ["E-WEN4-IMPORT-NOT-FOUND", "E-WEN4-IMPORT-CYCLE", "E-WEN4-IMPORT-TAINT-LEAK"],
+        f"module_import_forms error_codes mismatch: {import_codes}",
+    )
+    crates_dir = Path(__file__).resolve().parent.parent / "crates"
+    loaders = [
+        (crates_dir / crate / "src" / "module_loader.rs").read_text(encoding="utf-8")
+        for crate in import_forms[0]["shared_identically_by"]
+    ]
+    require(loaders[0] == loaders[1], "module_loader.rs differs between daoli-wen4-goal and daoli-wen4-elab")
+    for code in import_codes:
+        require(code in err_codes, f"mandatory_error_codes missing import code {code}")
+        require(f'"{code}"' in loaders[0], f"module_loader.rs does not define import code {code}")
+
     decl04 = next(f for f in grammar["top_level_forms"] if f["id"] == "DECL-04")
     require(
         decl04.get("yu_alias_head") == "立喻曰",

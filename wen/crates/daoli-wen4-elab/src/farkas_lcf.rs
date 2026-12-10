@@ -34,7 +34,7 @@ use crate::prelude::{
     CID_DNAT_LE_MUL_LEFT, CID_EQ, CID_EQ_REC, CID_EQ_SYMM, CID_FALSE, CID_FALSE_REC, CID_INT_ADD,
     CID_INT_EQ, CID_INT_LE, CID_INT_LT, CID_INT_MK, CID_INT_MUL, CID_INT_NEG, CID_INT_NEG_PART,
     CID_INT_OF_NAT, CID_INT_POS, CID_INT_SUB, CID_LE, CID_LE_ADD_LE_ADD, CID_LE_DEC, CID_LE_REFL,
-    CID_LE_ZERO, CID_LT, CID_MUL, CID_OR_REC, CID_SRAT_ADD, CID_SRAT_DEN_VAL, CID_SRAT_DIV,
+    CID_DNAT_LE_ANTISYMM, CID_LE_ZERO, CID_LT, CID_MUL, CID_OR_REC, CID_SRAT_ADD, CID_SRAT_DEN_VAL, CID_SRAT_DIV,
     CID_SRAT_EQ, CID_SRAT_INV, CID_SRAT_LE, CID_SRAT_LT, CID_SRAT_MUL, CID_SRAT_NEG, CID_SRAT_NUM,
     CID_SRAT_OF_INT, CID_SRAT_OF_NAT, CID_SRAT_SUB, CID_SUCC, CID_ZERO,
 };
@@ -521,14 +521,14 @@ impl Lin {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Carrier {
+pub(crate) enum Carrier {
     Nat,
     Int,
     Rat,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Rel {
+pub(crate) enum Rel {
     Le,
     Lt,
     Eq,
@@ -919,7 +919,7 @@ fn decompose_nat_eq(t: &Term) -> Option<(Term, Term)> {
 }
 
 /// Syntactic carrier relation `(carrier, rel, lhs, rhs)` of a proposition.
-fn classify_rel(t: &Term) -> Option<(Carrier, Rel, Term, Term)> {
+pub(crate) fn classify_rel(t: &Term) -> Option<(Carrier, Rel, Term, Term)> {
     let (hd, args) = t.collect_app_spine();
     let (car, rel) = match hd {
         Term::Const(CID_LE, _) => (Carrier::Nat, Rel::Le),
@@ -1244,14 +1244,16 @@ pub fn refute_ctx(
     Ok(decide(&mut b, budget)?.ok())
 }
 
-/// `true` iff `goal` is a shape handled by [`prove_linear_goal`].
+/// `true` iff `goal` is a `≤`/`<`/`DFalse` shape handled by [`prove_linear_goal`]. Equalities are
+/// excluded on purpose: `算得` sends identities to the ring provers first.
 pub fn is_linear_goal(goal: &Term) -> bool {
     matches!(goal, Term::Const(CID_FALSE, _))
         || classify_rel(goal).is_some_and(|(_, rel, _, _)| rel != Rel::Eq)
 }
 
-/// Prove a linear goal (`DFalse`, `DLe`/`dlt`, `DIntLe`/`DIntLt`, `DSRatLe`/`DSRatLt`) from the
-/// linear hypotheses of `ctx`. Returns `Ok(None)` for unsupported goal shapes and fails closed
+/// Prove a linear goal (`DFalse`, `DLe`/`dlt`, `DIntLe`/`DIntLt`, `DSRatLe`/`DSRatLt`, and the
+/// equalities `DEq DNat`/`DIntEq`/`DSRatEq` by antisymmetry) from the linear hypotheses of
+/// `ctx`. Returns `Ok(None)` for unsupported goal shapes and fails closed
 /// with `E-WEN4-FARKAS-COUNTERMODEL` when hypotheses + negated goal are satisfiable.
 pub fn prove_linear_goal(
     env: &Env,
@@ -1271,7 +1273,7 @@ pub fn prove_linear_goal(
         return Ok(None);
     };
     if rel == Rel::Eq {
-        return Ok(None);
+        return prove_eq_goal(env, ctx, car, &a, &b, goal, budget);
     }
     let gw = whnf_with_ctx(env, ctx, goal, budget)?;
     let Some((ag, bg)) = decompose_le(&gw) else {
@@ -1339,4 +1341,70 @@ pub fn prove_linear_goal(
         vec![pos_ty, neg_ty, motive, l_pf, r_pf, scrut],
     );
     Ok(Some(crate::rat_diff_expr::ascribe(goal.clone(), pf)))
+}
+
+/// `a = b` over `DNat` / `DInt` / `DSRat` by antisymmetry: both `a ≤ b` and `b ≤ a` by Farkas,
+/// joined with `dnat_le_antisymm` on the head-reduced `DNat` sides. `DIntEq a b` unfolds to
+/// `DEq DNat (pos a + neg b) (pos b + neg a)` and `DIntLe a b` / `DIntLe b a` to `DLe` on exactly
+/// those sides in the two orders (`DSRat` goes through the same `DInt` cross-multiplication).
+fn prove_eq_goal(
+    env: &Env,
+    ctx: &[LocalEntry],
+    car: Carrier,
+    a: &Term,
+    b: &Term,
+    goal: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    let le = |x: &Term, y: &Term| {
+        let cid = match car {
+            Carrier::Nat => CID_LE,
+            Carrier::Int => CID_INT_LE,
+            Carrier::Rat => CID_SRAT_LE,
+        };
+        app_n(cid, vec![x.clone(), y.clone()])
+    };
+    let gw = whnf_with_ctx(env, ctx, goal, budget)?;
+    let Some((x, y)) = decompose_nat_eq(&gw) else {
+        return Ok(None);
+    };
+    let Some(p_ab) = prove_linear_goal(env, ctx, &le(a, b), budget)? else {
+        return Ok(None);
+    };
+    let Some(p_ba) = prove_linear_goal(env, ctx, &le(b, a), budget)? else {
+        return Ok(None);
+    };
+    let pf = app_n(CID_DNAT_LE_ANTISYMM, vec![x, y, p_ab, p_ba]);
+    Ok(Some(crate::rat_diff_expr::ascribe(goal.clone(), pf)))
+}
+
+/// Linear reasoning from extra facts: extend `ctx` with the propositions of `facts` (each given
+/// in `ctx`), prove `goal` (given in `ctx`) with [`prove_linear_goal`] there, and return
+/// `(λ facts. pf) proofs…`. Equalities among facts make this transitivity and transport.
+pub fn prove_linear_with_facts(
+    env: &Env,
+    ctx: &[LocalEntry],
+    facts: &[(Term, Term)],
+    goal: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    let mut ctx2 = ctx.to_vec();
+    let mut tys = Vec::with_capacity(facts.len());
+    for (i, (_, prop)) in facts.iter().enumerate() {
+        let ty = prop.shift(i as u32, 0, budget)?;
+        ctx2.push(LocalEntry {
+            ty: ty.clone(),
+            val: None,
+        });
+        tys.push(ty);
+    }
+    let goal_n = goal.shift(facts.len() as u32, 0, budget)?;
+    let Some(pf) = prove_linear_goal(env, &ctx2, &goal_n, budget)? else {
+        return Ok(None);
+    };
+    let mut lam = pf;
+    for ty in tys.into_iter().rev() {
+        lam = Term::lam(RoleSlot::Premise, ty, lam);
+    }
+    Ok(Some(apps(lam, facts.iter().map(|(p, _)| p.clone()).collect())))
 }

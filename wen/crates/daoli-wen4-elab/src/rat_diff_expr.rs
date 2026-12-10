@@ -40,7 +40,7 @@ fn srat_zero() -> Term {
 }
 
 #[inline]
-fn srat_one() -> Term {
+pub(crate) fn srat_one() -> Term {
     Term::app(Term::const_simple(CID_SRAT_OF_NAT), succ(zero()))
 }
 
@@ -55,22 +55,22 @@ fn srat_neg(a: Term) -> Term {
 }
 
 #[inline]
-fn srat_mul(a: Term, b: Term) -> Term {
+pub(crate) fn srat_mul(a: Term, b: Term) -> Term {
     apps(Term::const_simple(CID_SRAT_MUL), vec![a, b])
 }
 
 #[inline]
-fn srat_refl(a: Term) -> Term {
+pub(crate) fn srat_refl(a: Term) -> Term {
     Term::app(Term::const_simple(CID_DSRAT_EQ_REFL), a)
 }
 
 #[inline]
-fn srat_symm(a: Term, b: Term, h: Term) -> Term {
+pub(crate) fn srat_symm(a: Term, b: Term, h: Term) -> Term {
     apps(Term::const_simple(CID_DSRAT_EQ_SYMM), vec![a, b, h])
 }
 
 #[inline]
-fn srat_trans(a: Term, b: Term, c: Term, h1: Term, h2: Term) -> Term {
+pub(crate) fn srat_trans(a: Term, b: Term, c: Term, h1: Term, h2: Term) -> Term {
     apps(
         Term::const_simple(CID_DSRAT_EQ_TRANS),
         vec![a, b, c, h1, h2],
@@ -78,12 +78,12 @@ fn srat_trans(a: Term, b: Term, c: Term, h1: Term, h2: Term) -> Term {
 }
 
 #[inline]
-fn srat_congr_neg(a: Term, b: Term, h: Term) -> Term {
+pub(crate) fn srat_congr_neg(a: Term, b: Term, h: Term) -> Term {
     apps(Term::const_simple(CID_DSRAT_EQ_CONGR_NEG), vec![a, b, h])
 }
 
 #[inline]
-fn srat_congr_add(a1: Term, a2: Term, b1: Term, b2: Term, ha: Term, hb: Term) -> Term {
+pub(crate) fn srat_congr_add(a1: Term, a2: Term, b1: Term, b2: Term, ha: Term, hb: Term) -> Term {
     apps(
         Term::const_simple(CID_DSRAT_EQ_CONGR_ADD),
         vec![a1, a2, b1, b2, ha, hb],
@@ -91,7 +91,7 @@ fn srat_congr_add(a1: Term, a2: Term, b1: Term, b2: Term, ha: Term, hb: Term) ->
 }
 
 #[inline]
-fn srat_congr_mul(a1: Term, a2: Term, b1: Term, b2: Term, ha: Term, hb: Term) -> Term {
+pub(crate) fn srat_congr_mul(a1: Term, a2: Term, b1: Term, b2: Term, ha: Term, hb: Term) -> Term {
     apps(
         Term::const_simple(CID_DSRAT_EQ_CONGR_MUL),
         vec![a1, a2, b1, b2, ha, hb],
@@ -162,7 +162,7 @@ fn srat_eq_lhs_nat(a: &Term, b: &Term) -> Term {
     )
 }
 
-fn dint_eq_lhs_nat(a: &Term, b: &Term) -> Term {
+pub(crate) fn dint_eq_lhs_nat(a: &Term, b: &Term) -> Term {
     add_nat(
         Term::app(Term::const_simple(CID_INT_POS), a.clone()),
         Term::app(Term::const_simple(CID_INT_NEG_PART), b.clone()),
@@ -306,7 +306,7 @@ fn should_unfold_in_srat_norm(cid: ConstId) -> bool {
 
 /// Head-reduce β/Let/ι(DPair0.rec, DNat.rec)/δ(Dual_Q, sub, div, pow, user Defs) without unfolding
 /// `dsrat_add/neg/mul/inv` or `DSRat` constructors.
-fn whnf_srat_ops(
+pub(crate) fn whnf_srat_ops(
     env: &Env,
     ctx: &[LocalEntry],
     term: &Term,
@@ -536,7 +536,7 @@ fn decompose_dsrat_lt(t: &Term) -> Option<(&Term, &Term)> {
     }
 }
 
-fn lift_eq_to_nonzero(
+pub(crate) fn lift_eq_to_nonzero(
     _env: &Env,
     _ctx: &[LocalEntry],
     d: &Term,
@@ -849,7 +849,7 @@ pub fn try_prove_dsrat_nonzero(
 }
 
 #[inline]
-fn srat_inv(a: Term) -> Term {
+pub(crate) fn srat_inv(a: Term) -> Term {
     Term::app(Term::const_simple(CID_SRAT_INV), a)
 }
 

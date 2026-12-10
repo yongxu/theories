@@ -29,6 +29,7 @@ pub mod parser;
 pub mod precond_eval;
 pub mod prelude;
 pub mod rat_diff_expr;
+pub mod setoid_rewrite;
 pub mod srat_lemmas;
 pub mod tactic_engine;
 pub mod universe_head;

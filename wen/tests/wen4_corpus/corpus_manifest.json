@@ -628,6 +628,27 @@
         "Δ子": ["七条根定理各自连同所引库定理导出独立零公理 Lean 4 并经真实 lean 验证"]
       },
       "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "C30",
+      "file": "30_cross_file_setoid_rewrite_and_negation.wen4",
+      "genre": "体裁一·纯理构造与跨篇易同",
+      "title": "引库易同与非：整数有理等式之同余改写、非律闭悖与线性所蕴之同",
+      "track": "Track A (Route 0g · cross-file 引 + setoid 易 + Farkas LCF)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 Route0g (dep_expr + tactic_engine) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "requires_modules": ["理数基库"],
+      "grammar_features": ["引…", "由<外部定理>", "由…得非「…」", "由…，易…为…", "反设…遂悖", "算得", "得自同"],
+      "expected_four_accounts": {
+        "ΔΦ": ["整数有理之同为等价关系，易其项必经同余证据逐层回运 -> 定"],
+        "Δ信": ["倒下之项无非零证据即 E-WEN4-DIFF-ZERO-DENOM，不支之算子即 E-WEN4-TACTIC-REWRITE-UNSUPPORTED"],
+        "Δ变": ["所引非律之前设由境中假设合一而定，反设内所得之事遂悖时必在境中"],
+        "Δ子": ["九条根定理各自连同所引库定理导出独立零公理 Lean 4 并经真实 lean 验证"]
+      },
+      "key_state_roots": ["EnvRoot", "GoalRoot", "ClaimRoot"]
     }
   ]
 }

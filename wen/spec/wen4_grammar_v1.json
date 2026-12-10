@@ -341,6 +341,20 @@
       "s1_lean_export_requires": "环贯"
     }
   ],
+  "module_import_forms": [
+    {
+      "head": "引",
+      "pattern": "引<库名>。 | 引「<库名>」。",
+      "track": "Track A / Track C",
+      "module_name_rule": "非空之汉字串；余以「引」起首之句（如带「，」「：」者）仍循常句之径",
+      "goal_dfa_action": "RecordImportThenLoadClosure",
+      "load_order": "Deterministic 3-color depth-first post-order over the import graph, imports visited in source order; a diamond's shared base is loaded once",
+      "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
+      "env_effect": "Dependencies' declarations enter the shared Env before the root module in load order; only the root module's own theorems are emitted; imported theorems are citable by 由<外部定理>",
+      "wall_firewall": "A dependency carrying 验 / 愿 / 闻 may be imported only by a module that declares the same walls itself and emits no pure 理 theorem",
+      "error_codes": ["E-WEN4-IMPORT-NOT-FOUND", "E-WEN4-IMPORT-CYCLE", "E-WEN4-IMPORT-TAINT-LEAK"]
+    }
+  ],
   "mandatory_error_codes": [
     "E-TOTALITY-LEAK",
     "E-WEN4-PRONOUN-AMBIG",
@@ -353,6 +367,9 @@
     "ORTHOGONAL_DOMAIN_EMPTY",
     "E-STAGE-OPEN-INVALID",
     "E-STAGE-NO-BLINDSPOT",
-    "E-STAGE-GLUING-OBSTRUCTION"
+    "E-STAGE-GLUING-OBSTRUCTION",
+    "E-WEN4-IMPORT-NOT-FOUND",
+    "E-WEN4-IMPORT-CYCLE",
+    "E-WEN4-IMPORT-TAINT-LEAK"
   ]
 }

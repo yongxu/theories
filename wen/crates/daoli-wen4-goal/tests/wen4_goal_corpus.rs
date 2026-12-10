@@ -922,7 +922,7 @@ fn corpus_c25_and_c26_dep_tactics_dgoal_v2() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Line C Steps 4–5: cross-file `引`, `module_loader`, C27–C29 and the import fail-closed probes.
+// Line C Steps 4–5: cross-file `引`, `module_loader`, C27–C30 and the import fail-closed probes.
 // The proof-side half (DCERT parity, `verify_dcert_v2`, Lean 0-axiom) lives in
 // `daoli-wen4-elab/tests/corpus_tests.rs`; this crate never depends on the elaborator.
 // ---------------------------------------------------------------------------------------------
@@ -971,7 +971,7 @@ fn module_loader_source_identical_in_both_crates() {
 }
 
 #[test]
-fn corpus_c27_c28_c29_decode_dgoal_v2() {
+fn corpus_c27_to_c30_decode_dgoal_v2() {
     for (file, n) in [
         ("27_signed_rat_diff_quotient.wen4", 13usize),
         ("28_farkas_linear_ineq_certs.wen4", 13),
@@ -1009,6 +1009,15 @@ fn corpus_c27_c28_c29_decode_dgoal_v2() {
     // Deterministic: a second decode is byte-identical.
     let again = decode_wen4_module_with_resolver(&c29, &wenli_resolver()).unwrap();
     assert_eq!(rep.all_goal_v2_bytes, again.all_goal_v2_bytes);
+
+    // C30 (setoid 易 along imported 整数/有理 equations, 非 by citation): nine root theorems.
+    let c30 = read_corpus("30_cross_file_setoid_rewrite_and_negation.wen4");
+    let rep30 = decode_wen4_module_with_resolver(&c30, &wenli_resolver()).unwrap();
+    assert_eq!(rep30.imported_modules, vec![WENLI_LIB.to_string()]);
+    assert_eq!(rep30.all_goal_v2_bytes.len(), 9);
+    assert!(rep30.wall_taint.is_pure_s1());
+    assert!(rep30.all_goal_frames.iter().all(|(_, f)| f.root_id > lib_max));
+    assert_eq!(decode_wen4_module(&c30).unwrap_err().code, "E-WEN4-IMPORT-NOT-FOUND");
 }
 
 #[test]

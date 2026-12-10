@@ -2044,3 +2044,117 @@ fn nine_fail_closed_probes_rat_farkas_and_imports() {
     assert_eq!(e_ok.imported_modules, vec!["闻库"]);
     assert_eq!(g_ok.imported_modules, vec!["闻库"]);
 }
+
+// ---------------------------------------------------------------------------------------------
+// Line C closure: 非 by citation, `反设…遂悖` keeps its derived facts, single-premise natural
+// implications by Farkas, Farkas equalities under `算得`, and setoid `易` over 整数 / 有理.
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn c30_setoid_rewrite_and_negation_corpus_verify_and_lean_0ax() {
+    let (er, gr) = wenli_resolvers();
+    let lib_src = read_wen_lib(WENLI_LIB);
+    let lib = elaborate_wen4_module_with_resolver(&lib_src, &er).unwrap();
+    let c30 = load_corpus("30_cross_file_setoid_rewrite_and_negation.wen4");
+    let rep = assert_cross_crate_verified("c30", &c30, &er, &gr, 9);
+    assert_eq!(rep.imported_modules, vec![WENLI_LIB.to_string()]);
+    let lib_id = |name: &str| lib.theorems.iter().find(|t| t.name == name).unwrap().root_id;
+    for (root_thm, cited) in [
+        ("正非不正再述", "有理正非不正"),
+        ("正非不正得之", "有理正非不正"),
+        ("正移倒非负", "有理正移倒"),
+        ("消负于和", "整数消负"),
+        ("消负于积", "整数消负"),
+        ("加零于界", "整数加零"),
+        ("正移倒于积", "有理正移倒"),
+    ] {
+        let thm = rep.theorems.iter().find(|t| t.name == root_thm).unwrap();
+        let cited_decl = format!("w4_thm_{}", lib_id(cited));
+        assert!(
+            thm.lean4_source.as_ref().unwrap().contains(&cited_decl),
+            "{root_thm} must carry {cited} ({cited_decl})"
+        );
+    }
+    assert_eq!(elaborate_wen4_module(&c30).unwrap_err().code, "E-WEN4-IMPORT-NOT-FOUND");
+}
+
+#[test]
+fn line_c_closure_positive_rewrites_negations_and_linear_equalities() {
+    let (er, gr) = wenli_resolvers();
+    // 有理 equations: add / mul position, under 倒 with a guard, inside 不逾 (with a conjunct as
+    // the cited premise), and through an implication and a negation (先证 keeps them unintroduced).
+    // 算得 on 整数 / 有理 equalities that follow only from linear hypotheses; a natural-number
+    // implication whose conclusion needs its premise; both children of a product rewritten.
+    let src = "立律曰和中易：凡甲、乙、丙属有理，若甲同乙则甲益丙同乙益丙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立律曰积中易：凡甲、乙、丙属有理，若甲同乙则甲乘丙同乙乘丙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立律曰倒下易：凡甲、乙属有理，若零严不及甲且甲同乙则倒甲同倒乙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立律曰界中易：凡甲、乙、丙属有理，若甲同乙且甲不逾丙则乙不逾丙。\n\
+               证：由前设一，易乙为甲，由前设一得甲不逾丙。毕。\n\
+               立律曰蕴中易：凡甲、乙属有理，若甲同乙则零不逾零。\n\
+               证：先证引：若零严不及甲则零严不及乙：由前设一，易甲为乙；反设零严不及乙：算得零严不及乙。遂悖小毕；算得零不逾零。毕。\n\
+               立律曰非中易：凡甲、乙属有理，若甲同乙则零不逾零。\n\
+               证：先证引：非「乙严不及甲」：由前设一，易甲为乙；反设乙严不及乙：遂悖小毕；算得零不逾零。毕。\n\
+               立律曰有理夹同：凡甲、乙属有理，若甲不逾乙且乙不逾甲则甲同乙。\n\
+               证：算得甲同乙。毕。\n\
+               立律曰自然严进：凡甲、乙属自然数，若甲严不及乙则甲益一不逾乙。\n\
+               证：算得甲益一不逾乙。毕。";
+    assert_cross_crate_verified("closure_local", src, &er, &gr, 8);
+
+    let imported = "引理数基库。\n\
+                    立律曰两消负：凡甲、乙属整数，甲乘「负乙益乙」同「负甲益甲」乘乙。\n\
+                    证：由整数消负，易「负乙益乙」为零，由整数消负，易「负甲益甲」为零，算得甲乘零同零乘乙。毕。\n\
+                    立律曰自乘消负：凡甲属整数，「负甲益甲」乘「负甲益甲」同零。\n\
+                    证：由整数消负，易「负甲益甲」为零，算得零乘零同零。毕。\n\
+                    立律曰减中易：凡甲、乙属有理，若零严不及乙则「「乙益一」乘倒「乙益一」」减甲不逾一减甲。\n\
+                    证：由有理正移倒，易「「乙益一」乘倒「乙益一」」为一，算得一减甲不逾一减甲。毕。";
+    assert_cross_crate_verified("closure_imported", imported, &er, &gr, 3);
+}
+
+#[test]
+fn line_c_closure_fail_closed_probes() {
+    let (er, _) = wenli_resolvers();
+    let code = |src: &str| elaborate_wen4_module_with_resolver(src, &er).unwrap_err();
+
+    // `反设`: the cited fact is necessary — without it `遂悖` cannot close.
+    let err = code(
+        "引理数基库。\n立律曰无引不悖：凡乙属有理，若零严不及乙则非「「乙益一」乘倒「乙益一」不逾零」。\n\
+         证：反设「乙益一」乘倒「乙益一」不逾零：遂悖。毕。",
+    );
+    assert_eq!(err.code, "E-WEN4-TACTIC-REFUTATION-FAIL", "{}", err.detail);
+    // A failing step inside `反设` propagates its own error (no silent fallback).
+    let err = code(
+        "引理数基库。\n立律曰误引：凡乙属有理，若零严不及乙则非「「乙益一」乘倒「乙益一」不逾零」。\n\
+         证：反设「乙益一」乘倒「乙益一」不逾零：由无此律得「乙益一」乘倒「乙益一」同一。遂悖。毕。",
+    );
+    assert_eq!(err.code, "E-WEN4-TACTIC-UNKNOWN-PREMISE", "{}", err.detail);
+
+    // A false natural-number implication keeps its code and reports the countermodel.
+    let err = code("立律曰伪进：凡甲、乙属自然数，若甲不逾乙则甲益一不逾乙。\n证：算得甲益一不逾乙。毕。");
+    assert_eq!(err.code, "E-WEN4-UNPROVABLE-GOAL");
+    assert!(err.detail.contains("countermodel"), "{}", err.detail);
+
+    // `易` under `倒` without a nonzero guard.
+    let err = code("立律曰无据倒易：凡甲、乙属有理，若甲同乙则倒甲同倒乙。\n证：由前设一，易甲为乙，得自同。毕。");
+    assert_eq!(err.code, "E-WEN4-DIFF-ZERO-DENOM", "{}", err.detail);
+    // The rewritten term does not occur in the goal.
+    let err = code(
+        "立律曰无处可易：凡甲、乙属有理，若零严不及甲且甲同乙则零严不及乙。\n证：由前设一，易甲为乙，算得零严不及乙。毕。",
+    );
+    assert_eq!(err.code, "E-WEN4-TACTIC-REWRITE-NO-MATCH", "{}", err.detail);
+    // Under an operator without a congruence (the dual-number derivative).
+    let err = code(
+        "立律曰导下易：凡甲、乙属有理，若甲同乙则以甲导「甲乘甲」同以甲导「甲乘甲」。\n证：由前设一，易甲为乙，得自同。毕。",
+    );
+    assert_eq!(err.code, "E-WEN4-TACTIC-REWRITE-UNSUPPORTED", "{}", err.detail);
+    // The cited premise does not prove the equation.
+    let err = code(
+        "引理数基库。\n立律曰误据：凡甲、乙属整数，「负甲益甲」乘乙同零乘乙。\n证：由整数加零，易「负甲益甲」为零，得自同。毕。",
+    );
+    assert_eq!(err.code, "E-WEN4-TACTIC-REWRITE-MISMATCH", "{}", err.detail);
+    // A false 有理 identity still reports the field prover's failure (Farkas adds nothing).
+    let err = code("立律曰伪同：凡甲、乙属有理，若甲不逾乙则甲同乙。\n证：算得甲同乙。毕。");
+    assert_eq!(err.code, "E-WEN4-TACTIC-ARITH-FAIL", "{}", err.detail);
+}

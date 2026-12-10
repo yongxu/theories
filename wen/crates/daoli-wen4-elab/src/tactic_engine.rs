@@ -26,11 +26,13 @@ use crate::dep_expr::{
 };
 use crate::diff_expr::prove_term_semiring_eq;
 use crate::error::Wen4ElabError;
+use crate::farkas_lcf::Carrier;
+use crate::setoid_rewrite::{carrier_eq, dint_symm, transport_rewrite, Hole};
 use crate::rat_diff_expr::{
     decompose_dint_eq, decompose_dsrat_eq, prove_dint_eq_with_ctx, prove_dsrat_eq_with_ctx,
 };
 use crate::prelude::{
-    apps, bool_ty, eq_refl, eq_ty, nat, nat_lit, succ, zero, CID_AND, CID_AND_CONJ,
+    apps, bool_ty, dint, dsrat, eq_refl, eq_ty, nat, nat_lit, succ, zero, CID_AND, CID_AND_CONJ,
     CID_AND_LEFT, CID_AND_RIGHT, CID_BFALSE, CID_BOOL, CID_BOOL_REC, CID_BTRUE, CID_EQ,
     CID_EQ_REC, CID_EQ_SYMM, CID_EXISTS, CID_EXISTS_INTRO, CID_FALSE, CID_FALSE_REC, CID_LE,
     CID_LE_REFL, CID_LE_STEP, CID_LE_ZERO, CID_LT, CID_NAT, CID_NAT_REC, CID_OR, CID_OR_INL,
@@ -664,6 +666,17 @@ fn try_prove_ctor_clash(
     Ok(Some(pf))
 }
 
+/// Detail of the `E-WEN4-TACTIC-APPLY-FAIL` raised when a `由…得…` step finds no justification.
+fn deduce_fail_detail(premises: &[String], conclusion: &str) -> String {
+    format!("由{:?}得'{}' failed to justify conclusion", premises, conclusion)
+}
+
+/// That detail for the synthetic `遂悖` step (`Deduce { premises: [], conclusion: "悖" }`)
+/// appended to a `反设` block; `反设` recognises it to report `E-WEN4-TACTIC-REFUTATION-FAIL`.
+fn suibei_close_fail_detail() -> String {
+    deduce_fail_detail(&[], "悖")
+}
+
 fn try_close_false_from_ctx(
     env: &Env,
     goal: &Goal,
@@ -770,7 +783,12 @@ fn unify_pattern(
     }
     let (ph, pargs) = pat.collect_app_spine();
     let (ah, aargs) = actual.collect_app_spine();
-    if pargs.len() == aargs.len() && !pargs.is_empty() && ph == ah {
+    // A pattern head `Var(i)` beyond the metas is a goal-context variable, `num_metas` higher.
+    let heads_match = match (ph, ah) {
+        (Term::Var(i), Term::Var(j)) if *i >= depth + num_metas as u32 => *j == *i - num_metas as u32,
+        _ => ph == ah,
+    };
+    if pargs.len() == aargs.len() && !pargs.is_empty() && heads_match {
         for (pa, aa) in pargs.iter().zip(aargs.iter()) {
             if !unify_pattern(env, ctx, pa, depth, num_metas, aa, metas, budget)? {
                 return Ok(false);
@@ -788,12 +806,41 @@ fn unify_pattern(
             return unify_pattern(env, &ext, pc, depth + 1, num_metas, ac, metas, budget);
         }
     }
-    if !pat_mentions_meta(pat, depth, num_metas)
-        && is_def_eq_with_ctx(env, ctx, pat, actual, budget)?
-    {
-        return Ok(true);
+    if !pat_mentions_meta(pat, depth, num_metas) {
+        // Meta-free: lower the goal-context variables (which sit above the metas) into `ctx`.
+        let mut low = pat.clone();
+        if num_metas > 0 && crate::rat_diff_expr::has_loose_var(pat, depth + num_metas as u32) {
+            for _ in 0..num_metas {
+                low = low.subst_var(depth, &Term::Sort(Level::Zero), budget)?;
+            }
+        }
+        if is_def_eq_with_ctx(env, ctx, &low, actual, budget)? {
+            return Ok(true);
+        }
     }
     Ok(false)
+}
+
+/// `true` iff `t` (a pattern under `num_metas` metas, at binder depth `depth`) mentions a meta
+/// that is still unassigned in `metas`.
+fn mentions_unassigned_meta(t: &Term, depth: u32, metas: &[Option<Term>]) -> bool {
+    let n = metas.len();
+    match t {
+        Term::Sort(_) | Term::Const(_, _) => false,
+        Term::Var(i) => {
+            *i >= depth && ((*i - depth) as usize) < n && metas[n - 1 - (*i - depth) as usize].is_none()
+        }
+        Term::Pi { dom, cod, .. } | Term::Lam { dom, body: cod, .. } => {
+            mentions_unassigned_meta(dom, depth, metas) || mentions_unassigned_meta(cod, depth + 1, metas)
+        }
+        Term::App(f, a) => mentions_unassigned_meta(f, depth, metas) || mentions_unassigned_meta(a, depth, metas),
+        Term::Let { dom, val, body } => {
+            mentions_unassigned_meta(dom, depth, metas)
+                || mentions_unassigned_meta(val, depth, metas)
+                || mentions_unassigned_meta(body, depth + 1, metas)
+        }
+        Term::Quote { inner, .. } => mentions_unassigned_meta(inner, depth, metas),
+    }
 }
 
 fn try_instantiate_to(
@@ -809,79 +856,146 @@ fn try_instantiate_to(
         return Ok(Some(head_term));
     }
 
-    // Peel outer Pi binders; each domain is sorted under the binders peeled before it.
+    // Peel outer Pi binders (head-reducing a non-Pi rest such as `DNot P` to `P → DFalse`); each
+    // domain is sorted under the binders peeled before it. `suffixes[k]` is the type left after
+    // peeling `k` binders, in its unreduced form.
     let mut cur = head_ty.clone();
-    let mut binder_tys: Vec<(RoleSlot, Term, bool)> = Vec::new();
+    let mut binder_tys: Vec<(Term, bool)> = Vec::new();
+    let mut suffixes: Vec<Term> = vec![cur.clone()];
     let mut binder_ctx = kctx.clone();
-    while let Term::Pi { role, dom, cod } = cur {
+    loop {
+        let pi = if matches!(cur, Term::Pi { .. }) {
+            cur.clone()
+        } else {
+            let w = whnf_with_ctx(env, &binder_ctx, &cur, budget)?;
+            if !matches!(w, Term::Pi { .. }) {
+                break;
+            }
+            w
+        };
+        let Term::Pi { dom, cod, .. } = pi else {
+            break;
+        };
         let sort_t = infer_type_with_ctx(env, &binder_ctx, &dom, budget);
         let is_prop = matches!(sort_t, Ok(Term::Sort(l)) if l == Level::Zero);
         binder_ctx.push(LocalEntry {
             ty: dom.as_ref().clone(),
             val: None,
         });
-        binder_tys.push((role, *dom, is_prop));
+        binder_tys.push((*dom, is_prop));
         cur = *cod;
+        suffixes.push(cur.clone());
     }
     if binder_tys.is_empty() {
         return Ok(None);
     }
 
-    let num_binders = binder_tys.len();
-    let mut metas: Vec<Option<Term>> = vec![None; num_binders];
-
-    // Match pattern against expected_concl
-    if !unify_pattern(
-        env,
-        &kctx,
-        &cur,
-        0,
-        num_binders,
-        expected_concl,
-        &mut metas,
-        budget,
-    )? {
-        return Ok(None);
-    }
-
-    // Fill remaining Prop hypotheses from goal.ctx
-    let mut applied_args = Vec::with_capacity(num_binders);
-    for (idx, (_, dom, is_prop)) in binder_tys.iter().enumerate() {
-        if let Some(m) = &metas[idx] {
-            applied_args.push(m.clone());
-        } else if *is_prop {
-            // Substitute earlier args into dom, innermost binder first: binder `j` is then
-            // `Var(0)` beneath the `j` binders still open, so its goal-context argument is
-            // shifted by `j` (sequential unshifted substitution would re-index earlier args).
-            let mut inst_dom = dom.clone();
-            for j in (0..idx).rev() {
-                let arg = applied_args[j].shift(j as u32, 0, budget)?;
-                inst_dom = inst_dom.subst_var(0, &arg, budget)?;
-            }
-            let mut found = None;
-            for db in 0..goal.ctx.len() {
-                let h_ty = goal.var_ty(db as u32, budget)?;
-                if is_def_eq_with_ctx(env, &kctx, &h_ty, &inst_dom, budget)? {
-                    found = Some(Term::Var(db as u32));
-                    break;
-                }
-            }
-            let Some(wit) = found else {
-                return Ok(None);
-            };
-            applied_args.push(wit);
-        } else {
-            return Ok(None);
+    // Partial peeling: the conclusion pattern is the Pi-suffix after `k` binders, tried from all
+    // binders down to one (an expected `P → DFalse` matches a suffix, not the final `DFalse`).
+    for k in (1..=binder_tys.len()).rev() {
+        let mut metas: Vec<Option<Term>> = vec![None; k];
+        if !unify_pattern(env, &kctx, &suffixes[k], 0, k, expected_concl, &mut metas, budget)? {
+            continue;
+        }
+        if let Some(t) = fill_binders_from_ctx(
+            env,
+            goal,
+            &kctx,
+            &head_term,
+            &binder_tys[..k],
+            0,
+            &mut metas,
+            expected_concl,
+            budget,
+        )? {
+            return Ok(Some(t));
         }
     }
+    Ok(None)
+}
 
-    let inst_term = apps(head_term, applied_args);
-    let inst_ty = infer_type_with_ctx(env, &kctx, &inst_term, budget)?;
-    if is_def_eq_with_ctx(env, &kctx, &inst_ty, expected_concl, budget)? {
-        Ok(Some(inst_term))
-    } else {
-        Ok(None)
+/// Hypothesis-driven instantiation of the peeled binders `binders[idx..]`: a `Prop` binder not
+/// fixed by the conclusion is filled by a goal-context hypothesis whose type unifies with its
+/// domain (a pattern over the earlier binders), which may assign still-unknown value binders.
+/// Backtracks over hypotheses; the kernel's `infer_type` + `is_def_eq` on the applied term is
+/// the final arbiter.
+#[allow(clippy::too_many_arguments)]
+fn fill_binders_from_ctx(
+    env: &Env,
+    goal: &Goal,
+    kctx: &[LocalEntry],
+    head_term: &Term,
+    binders: &[(Term, bool)],
+    idx: usize,
+    metas: &mut Vec<Option<Term>>,
+    expected_concl: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    if idx == binders.len() {
+        let mut args = Vec::with_capacity(metas.len());
+        for m in metas.iter() {
+            let Some(a) = m else {
+                return Ok(None);
+            };
+            args.push(a.clone());
+        }
+        let inst_term = apps(head_term.clone(), args);
+        let Ok(inst_ty) = infer_type_with_ctx(env, kctx, &inst_term, budget) else {
+            return Ok(None);
+        };
+        return Ok(if is_def_eq_with_ctx(env, kctx, &inst_ty, expected_concl, budget)? {
+            Some(inst_term)
+        } else {
+            None
+        });
     }
+    let (dom, is_prop) = &binders[idx];
+    if metas[idx].is_some() || !*is_prop {
+        // Already fixed, or a value binder that a later `Prop` binder may still determine.
+        return fill_binders_from_ctx(env, goal, kctx, head_term, binders, idx + 1, metas, expected_concl, budget);
+    }
+    let fully_known = !mentions_unassigned_meta(dom, 0, &metas[..idx]);
+    let inst_dom = if fully_known {
+        // Substitute earlier args into dom, innermost binder first: binder `j` is then `Var(0)`
+        // beneath the `j` binders still open, so its goal-context argument is shifted by `j`.
+        let mut d = dom.clone();
+        for j in (0..idx).rev() {
+            let arg = match &metas[j] {
+                Some(a) => a.shift(j as u32, 0, budget)?,
+                None => Term::Sort(Level::Zero),
+            };
+            d = d.subst_var(0, &arg, budget)?;
+        }
+        Some(d)
+    } else {
+        None
+    };
+    for db in 0..goal.ctx.len() {
+        let h_ty = goal.var_ty(db as u32, budget)?;
+        let saved = metas.clone();
+        let ok = match &inst_dom {
+            Some(d) => is_def_eq_with_ctx(env, kctx, &h_ty, d, budget)?,
+            None => unify_pattern(env, kctx, dom, 0, idx, &h_ty, &mut metas[..idx], budget)?,
+        };
+        if ok {
+            metas[idx] = Some(Term::Var(db as u32));
+            if let Some(t) = fill_binders_from_ctx(
+                env,
+                goal,
+                kctx,
+                head_term,
+                binders,
+                idx + 1,
+                metas,
+                expected_concl,
+                budget,
+            )? {
+                return Ok(Some(t));
+            }
+        }
+        *metas = saved;
+    }
+    Ok(None)
 }
 
 fn find_hyp_or_thm(
@@ -921,6 +1035,38 @@ fn find_hyp_or_thm(
     Ok(None)
 }
 
+/// Farkas equality (antisymmetry of two linear `≤`) for an identity the ring provers rejected;
+/// `None` when it does not follow linearly, so the caller keeps the ring prover's outcome.
+fn try_farkas_eq(
+    env: &Env,
+    kctx: &[LocalEntry],
+    goal: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    // Any Farkas failure (countermodel, unsupported shape) leaves the ring outcome standing.
+    Ok(crate::farkas_lcf::prove_linear_goal(env, kctx, goal, budget).ok().flatten())
+}
+
+/// `DSRatEq lhs rhs` by the field prover, else (on `E-WEN4-TACTIC-ARITH-FAIL` only) by a linear
+/// derivation from the hypotheses; when neither works the field prover's error is returned.
+fn prove_srat_eq_ring_then_farkas(
+    env: &Env,
+    kctx: &[LocalEntry],
+    lhs: &Term,
+    rhs: &Term,
+    goal: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    match prove_dsrat_eq_with_ctx(env, kctx, lhs, rhs, budget) {
+        Ok(pf) => Ok(Some(pf)),
+        Err(e) if e.code == "E-WEN4-TACTIC-ARITH-FAIL" => match try_farkas_eq(env, kctx, goal, budget)? {
+            Some(pf) => Ok(Some(pf)),
+            None => Err(e),
+        },
+        Err(e) => Err(e),
+    }
+}
+
 fn try_prove_arith_goal(
     env: &Env,
     goal: &Goal,
@@ -928,14 +1074,13 @@ fn try_prove_arith_goal(
 ) -> Result<Option<Term>, Wen4ElabError> {
     let kctx = goal.kernel_ctx();
     if let Some((lhs, rhs)) = decompose_dsrat_eq(&goal.target) {
-        let pf = prove_dsrat_eq_with_ctx(env, &kctx, lhs, rhs, budget)?;
-        return Ok(Some(pf));
+        return prove_srat_eq_ring_then_farkas(env, &kctx, lhs, rhs, &goal.target, budget);
     }
     if let Some((lhs, rhs)) = decompose_dint_eq(&goal.target) {
         if let Some(pf) = prove_dint_eq_with_ctx(env, &kctx, lhs, rhs, budget)? {
             return Ok(Some(pf));
         }
-        return Ok(None);
+        return try_farkas_eq(env, &kctx, &goal.target, budget);
     }
     let tw = if decompose_deq(&goal.target).is_some()
         || decompose_dle(&goal.target).is_some()
@@ -946,18 +1091,20 @@ fn try_prove_arith_goal(
         whnf_with_ctx(env, &kctx, &goal.target, budget)?
     };
     if let Some((lhs, rhs)) = decompose_dsrat_eq(&tw) {
-        let pf = prove_dsrat_eq_with_ctx(env, &kctx, lhs, rhs, budget)?;
-        return Ok(Some(pf));
+        return prove_srat_eq_ring_then_farkas(env, &kctx, lhs, rhs, &tw, budget);
     }
     if let Some((lhs, rhs)) = decompose_dint_eq(&tw) {
         if let Some(pf) = prove_dint_eq_with_ctx(env, &kctx, lhs, rhs, budget)? {
             return Ok(Some(pf));
         }
-        return Ok(None);
+        return try_farkas_eq(env, &kctx, &tw, budget);
     }
     if let Some((_, ty, lhs, rhs)) = decompose_deq(&tw) {
         if whnf_with_ctx(env, &kctx, ty, budget)? == nat() {
             if let Some(pf) = prove_term_semiring_eq(env, &kctx, lhs, rhs, budget)? {
+                return Ok(Some(pf));
+            }
+            if let Some(pf) = try_farkas_eq(env, &kctx, &tw, budget)? {
                 return Ok(Some(pf));
             }
         }
@@ -1612,17 +1759,49 @@ fn solve_goal_steps(
                                 )
                             })?
                     } else {
-                        match solve_goal_steps(
-                            env, &sub_goal, inner, reg, prior_thms, budget, None,
-                        ) {
-                            Ok(pf) => pf,
-                            Err(_) => try_close_false_from_ctx(env, &sub_goal, reg, budget)?
-                                .ok_or_else(|| {
-                                    Wen4ElabError::new(
-                                        "E-WEN4-TACTIC-REFUTATION-FAIL",
-                                        format!("反设{} failed to derive 悖", hyp_label),
-                                    )
-                                })?,
+                        // `…遂悖`: when the inner steps end by deriving a fact (or run out of
+                        // steps), `遂悖` itself closes `悖` from the context they extended. Any
+                        // other inner failure propagates unchanged: no silent fallback that could
+                        // leave a cited fact unused.
+                        let last_derives_fact = matches!(
+                            inner.last(),
+                            Some(ProofStep::Deduce { conclusion, .. })
+                                if !conclusion.trim().is_empty() && conclusion.trim() != "悖"
+                        );
+                        let first = if last_derives_fact {
+                            None
+                        } else {
+                            match solve_goal_steps(env, &sub_goal, inner, reg, prior_thms, budget, None) {
+                                Ok(pf) => Some(pf),
+                                Err(e) if e.code == "E-WEN4-TACTIC-INCOMPLETE-PROOF" => None,
+                                Err(e) => return Err(e),
+                            }
+                        };
+                        match first {
+                            Some(pf) => pf,
+                            None => {
+                                let mut closed = inner.clone();
+                                closed.push(ProofStep::Deduce {
+                                    premises: vec![],
+                                    conclusion: String::from("悖"),
+                                });
+                                match solve_goal_steps(env, &sub_goal, &closed, reg, prior_thms, budget, None) {
+                                    Ok(pf) => pf,
+                                    Err(e)
+                                        if e.code == "E-WEN4-TACTIC-APPLY-FAIL"
+                                            && e.detail == suibei_close_fail_detail() =>
+                                    {
+                                        return Err(Wen4ElabError::new(
+                                            "E-WEN4-TACTIC-REFUTATION-FAIL",
+                                            format!(
+                                                "反设{}: 遂悖 failed to derive 悖 from the facts derived by the inner steps",
+                                                hyp_label
+                                            ),
+                                        ));
+                                    }
+                                    Err(e) => return Err(e),
+                                }
+                            }
                         }
                     };
                     Ok(Term::lam(role, *dom, body_pf))
@@ -2021,13 +2200,20 @@ fn solve_goal_steps(
             let Some((step_pf, step_ty)) = derived else {
                 return Err(Wen4ElabError::new(
                     "E-WEN4-TACTIC-APPLY-FAIL",
-                    format!("由{:?}得'{}' failed to justify conclusion", premises, conclusion),
+                    deduce_fail_detail(premises, conclusion),
                 ));
             };
 
             if closing_goal {
                 if is_def_eq_with_ctx(env, &kctx, &step_ty, &goal.target, budget)? {
                     return Ok(step_pf);
+                }
+                // The derived fact may still need context hypotheses, e.g. `非「P」` against the
+                // goal `悖` once `P` has been introduced as a premise.
+                if let Some(pf) =
+                    try_instantiate_to(env, goal, step_pf.clone(), &step_ty, &goal.target, budget)?
+                {
+                    return Ok(pf);
                 }
                 let stw = whnf_with_ctx(env, &kctx, &step_ty, budget)?;
                 if matches!(stw, Term::Const(CID_FALSE, _)) {
@@ -2085,11 +2271,49 @@ fn solve_goal_steps(
                     format!("failed to parse rewrite RHS '{}'", rhs),
                 )
             })?;
+            // A numeral side (`零`, `一`, …) takes the carrier of the other side, as in formulas.
+            let (from_t, from_ty, to_t, to_ty) = if from_ty != to_ty {
+                match crate::dep_expr::align_numeric_pair(
+                    from_t.clone(),
+                    from_ty.clone(),
+                    to_t.clone(),
+                    to_ty.clone(),
+                ) {
+                    Some((f, t, ty)) => (f, ty.clone(), t, ty),
+                    None => (from_t, from_ty, to_t, to_ty),
+                }
+            } else {
+                (from_t, from_ty, to_t, to_ty)
+            };
             if !is_def_eq_with_ctx(env, &kctx, &from_ty, &to_ty, budget)? {
                 return Err(Wen4ElabError::new(
                     "E-TYPE-MISMATCH",
                     format!("rewrite LHS '{}' and RHS '{}' have incompatible types", lhs, rhs),
                 ));
+            }
+
+            // 整数 / 有理: `同` is the setoid `DIntEq` / `DSRatEq`, rewritten by congruence.
+            let from_ty_w = whnf_with_ctx(env, &kctx, &from_ty, budget)?;
+            let setoid_car = if from_ty_w == dint() {
+                Some(Carrier::Int)
+            } else if from_ty_w == dsrat() {
+                Some(Carrier::Rat)
+            } else {
+                None
+            };
+            if let Some(car) = setoid_car {
+                return rewrite_setoid(
+                    env,
+                    goal,
+                    rest,
+                    reg,
+                    prior_thms,
+                    budget,
+                    pending_hint.as_deref(),
+                    car,
+                    (&from_t, &to_t),
+                    (lhs, rhs),
+                );
             }
 
             // Locate equational proof witness `eq_pf : DEq.{1} from_ty from_t to_t`
@@ -2260,6 +2484,144 @@ fn solve_goal_steps(
             format!("unsupported tactic step in dependent tactic engine: {:?}", other),
         )),
     }
+}
+
+/// `易A为B` along `A ≈ B` over 整数 / 有理 (see [`crate::setoid_rewrite`]): locate the witness
+/// (hinted premise, else context, prior theorems, then the ring provers), rewrite the goal
+/// `M[A]` to `M[B]`, solve it with `rest`, and transport back by congruence.
+#[allow(clippy::too_many_arguments)]
+fn rewrite_setoid(
+    env: &Env,
+    goal: &Goal,
+    rest: &[ProofStep],
+    reg: &DepRegistry<'_>,
+    prior_thms: &[PriorTheorem<'_>],
+    budget: &mut KernelBudget,
+    hint: Option<&str>,
+    car: Carrier,
+    (from_t, to_t): (&Term, &Term),
+    (lhs, rhs): (&str, &str),
+) -> Result<Term, Wen4ElabError> {
+    let kctx = goal.kernel_ctx();
+    let forward = carrier_eq(car, from_t.clone(), to_t.clone());
+    let backward = carrier_eq(car, to_t.clone(), from_t.clone());
+    let symm_back = |pf: Term| match car {
+        Carrier::Int => dint_symm(to_t, from_t, pf),
+        _ => crate::rat_diff_expr::srat_symm(to_t.clone(), from_t.clone(), pf),
+    };
+    // A candidate proves `A ≈ B` or `B ≈ A` after instantiation, possibly as a conjunct.
+    let match_cand = |cand_pf: Term, cand_ty: &Term, budget: &mut KernelBudget| -> Result<Option<Term>, Wen4ElabError> {
+        let mut cands = vec![(cand_pf.clone(), cand_ty.clone())];
+        let cw = whnf_with_ctx(env, &kctx, cand_ty, budget)?;
+        if let Some((a, b)) = decompose_dand(&cw) {
+            cands.push((apps(Term::const_simple(CID_AND_LEFT), vec![a.clone(), b.clone(), cand_pf.clone()]), a.clone()));
+            cands.push((apps(Term::const_simple(CID_AND_RIGHT), vec![a.clone(), b.clone(), cand_pf]), b.clone()));
+        }
+        for (pf, ty) in cands {
+            if let Some(p) = try_instantiate_to(env, goal, pf.clone(), &ty, &forward, budget)? {
+                return Ok(Some(p));
+            }
+            if let Some(p) = try_instantiate_to(env, goal, pf, &ty, &backward, budget)? {
+                return Ok(Some(symm_back(p)));
+            }
+        }
+        Ok(None)
+    };
+    let witness = if let Some(h_name) = hint {
+        let Some((ht, hty)) = find_hyp_or_thm(env, goal, h_name, prior_thms, budget)? else {
+            return Err(Wen4ElabError::new(
+                "E-WEN4-TACTIC-UNKNOWN-PREMISE",
+                format!("rewrite references unknown premise '{}'", h_name),
+            ));
+        };
+        match match_cand(ht, &hty, budget)? {
+            Some(p) => p,
+            None => {
+                return Err(Wen4ElabError::new(
+                    "E-WEN4-TACTIC-REWRITE-MISMATCH",
+                    format!(
+                        "premise '{}' does not prove equality between '{}' and '{}'",
+                        h_name, lhs, rhs
+                    ),
+                ))
+            }
+        }
+    } else {
+        let mut found = None;
+        for db in 0..goal.ctx.len() {
+            let h_ty = goal.var_ty(db as u32, budget)?;
+            if let Some(p) = match_cand(Term::Var(db as u32), &h_ty, budget)? {
+                found = Some(p);
+                break;
+            }
+        }
+        if found.is_none() {
+            for pt in prior_thms.iter().rev() {
+                let ty_in_ctx = pt.ty.shift(goal.ctx.len() as u32, 0, budget)?;
+                if let Some(p) = match_cand(Term::const_simple(pt.cid), &ty_in_ctx, budget)? {
+                    found = Some(p);
+                    break;
+                }
+            }
+        }
+        if found.is_none() {
+            found = match car {
+                Carrier::Int => prove_dint_eq_with_ctx(env, &kctx, from_t, to_t, budget)?,
+                _ => match prove_dsrat_eq_with_ctx(env, &kctx, from_t, to_t, budget) {
+                    Ok(p) => Some(p),
+                    Err(e) if e.code == "E-WEN4-TACTIC-ARITH-FAIL" || e.code == "E-WEN4-DIFF-ZERO-DENOM" => None,
+                    Err(e) => return Err(e),
+                },
+            };
+        }
+        found.ok_or_else(|| {
+            Wen4ElabError::new(
+                "E-WEN4-TACTIC-REWRITE-MISMATCH",
+                format!("no proof of '{} 同 {}' found for 易", lhs, rhs),
+            )
+        })?
+    };
+
+    let mut scratch = kctx.clone();
+    let (mut motive_body, mut count) =
+        abstract_subterm_for_motive(env, &mut scratch, &goal.target, from_t, 0, false, budget)?;
+    if count == 0 {
+        let mut sc2 = kctx.clone();
+        (motive_body, count) =
+            abstract_subterm_for_motive(env, &mut sc2, &goal.target, from_t, 0, true, budget)?;
+    }
+    if count == 0 {
+        return Err(Wen4ElabError::new(
+            "E-WEN4-TACTIC-REWRITE-NO-MATCH",
+            format!("易: term '{}' does not occur in current goal", lhs),
+        ));
+    }
+    let old_target = motive_body.subst_var(0, from_t, budget)?;
+    let new_target = motive_body.subst_var(0, to_t, budget)?;
+    let sub_pf = solve_goal_steps(
+        env,
+        &Goal {
+            ctx: goal.ctx.clone(),
+            target: new_target.clone(),
+        },
+        rest,
+        reg,
+        prior_thms,
+        budget,
+        None,
+    )?;
+    let hole = Hole {
+        car,
+        a: from_t.clone(),
+        b: to_t.clone(),
+        h: witness,
+    };
+    let pf = transport_rewrite(env, &kctx, &old_target, &new_target, sub_pf, &hole, budget)?;
+    Ok(if old_target == goal.target {
+        pf
+    } else {
+        crate::rat_diff_expr::ascribe(goal.target.clone(), pf)
+    })
 }
 
 /// Elaborate a dependent proposition (`goal_ty : Prop`) using explicit Classical Chinese tactics
