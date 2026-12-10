@@ -10,3 +10,4 @@ daoli-kernel-v2 = { path = "../daoli-kernel-v2" }
 
 [dev-dependencies]
 daoli-wen4-goal = { path = "../daoli-wen4-goal" }
+daoli-seed = { path = "../daoli-seed" }

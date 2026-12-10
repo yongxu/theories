@@ -202,6 +202,18 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Openness.dependentFiberOpenDimWitness' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Openness.dependentFiberOpenDimWitness
 
+/-- info: 'Dao.Core.Openness.endogenousSigmaGenesis' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.endogenousSigmaGenesis
+
+/-- info: 'Dao.Core.Openness.endogenousGenesisHealsSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.endogenousGenesisHealsSplit
+
+/-- info: 'Dao.Core.Openness.endogenousHistoryGenesis' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.endogenousHistoryGenesis
+
+/-- info: 'Dao.Core.Openness.endogenousDynamicsGenesisWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.endogenousDynamicsGenesisWitness
+
 -- `Dao.Core.Boundaries`
 /-- info: 'Dao.Core.Boundaries.agreeRefutesExactClassifier' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Boundaries.agreeRefutesExactClassifier

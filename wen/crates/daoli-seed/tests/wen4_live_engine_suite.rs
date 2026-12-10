@@ -1870,3 +1870,203 @@ fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
         }
     );
 }
+
+#[test]
+fn endogenous_genesis_detect_synthesize_commit_and_fold_replay() {
+    use daoli_seed::endogenous_genesis::{
+        detect_history_fiber_split, synthesize_endogenous_stage_open, EndogenousTransitionTrace,
+    };
+    use daoli_seed::sealed_slab::{StageGluingStatus, StageId};
+
+    let base_fields = vec![String::from("栏一"), String::from("栏二")];
+
+    // 1. Non-splitting traces MUST fail closed (`E-STAGE-NO-BLINDSPOT`).
+    let uniform_traces = vec![
+        EndogenousTransitionTrace {
+            state_label: String::from("甲态"),
+            coarse_obs: String::from("同观甲"),
+            action_history: vec![String::from("步一")],
+            outcome_live: true,
+        },
+        EndogenousTransitionTrace {
+            state_label: String::from("乙态"),
+            coarse_obs: String::from("同观甲"),
+            action_history: vec![String::from("步一")],
+            outcome_live: true,
+        },
+    ];
+    assert_eq!(
+        detect_history_fiber_split("甲域", &base_fields, &uniform_traces, None, true).unwrap_err(),
+        "E-STAGE-NO-BLINDSPOT"
+    );
+
+    // 2. Diverging traces sharing (coarse_obs, action_history) synthesize `立开维曰` with ZERO manual dimension name.
+    let split_traces = vec![
+        EndogenousTransitionTrace {
+            state_label: String::from("甲态"),
+            coarse_obs: String::from("同观甲"),
+            action_history: vec![String::from("步一")],
+            outcome_live: true,
+        },
+        EndogenousTransitionTrace {
+            state_label: String::from("乙态"),
+            coarse_obs: String::from("同观甲"),
+            action_history: vec![String::from("步一")],
+            outcome_live: false,
+        },
+    ];
+    let w1 = detect_history_fiber_split("甲域", &base_fields, &split_traces, None, true)
+        .expect("diverging rollout traces must yield endogenous split witness");
+    let synth1 = synthesize_endogenous_stage_open(&w1, 1)
+        .expect("consistent cover must synthesize pure S1 StageOpen");
+    assert_eq!(synth1.stage_name, "内生开维一");
+    assert_eq!(synth1.new_coord, "商维一");
+    assert_eq!(synth1.gluing_status, StageGluingStatus::Preserved);
+    assert!(!synth1.is_yan_s2);
+    assert!(synth1.wen4_source.contains("立开维曰内生开维一"));
+    assert!(synth1.wen4_source.contains("覆验环贯"));
+
+    // 3. Commit synthesized Stage 1 & chain Stage 2 (`StageId(0) -> StageId(1) -> StageId(2)`), then fold-replay!
+    let mut slab = SessionSlab::new();
+    step_ok(
+        &mut slab,
+        &GlyphAction::DeclareDomain {
+            glyph: String::from("域"),
+            span: (0, 2),
+            schema: DomainSchema {
+                name: String::from("甲域"),
+                fields: base_fields.clone(),
+                universe_level: Some(1),
+                is_polymorphic: false,
+            },
+        },
+    );
+    step_ok(
+        &mut slab,
+        &GlyphAction::DeclareOperator {
+            glyph: String::from("定"),
+            span: (2, 4),
+            name: String::from("旧算"),
+            refines_parent: None,
+            params: vec![(String::from("客"), String::from("甲域"))],
+            precond_nodes: vec![PrecondNode::DomainSub {
+                slot: String::from("客"),
+                target_domain: String::from("甲域"),
+            }],
+            target_field: None,
+            body_summary: String::from("旧规"),
+        },
+    );
+
+    let r1 = step_ok(&mut slab, &synth1.action);
+    assert_eq!(r1.delta.verdict, EpistemicVerdict::Ding);
+    assert!(r1.delta.wall_taint.is_pure_s1());
+    let sm1 = r1.delta.delta_change.stage_morph.as_ref().unwrap();
+    assert_eq!(sm1.from_stage_id, StageId(0));
+    assert_eq!(sm1.to_stage_id, StageId(1));
+    assert!(sm1.promoted_s1);
+    assert!(sm1.pulled_back_fibers.iter().any(|f| f == "π*(旧算)"));
+
+    let fields2 = vec![
+        String::from("栏一"),
+        String::from("栏二"),
+        synth1.new_coord.clone(),
+    ];
+    let split_traces2 = vec![
+        EndogenousTransitionTrace {
+            state_label: String::from("丙态"),
+            coarse_obs: String::from("同观乙"),
+            action_history: vec![String::from("步二")],
+            outcome_live: false,
+        },
+        EndogenousTransitionTrace {
+            state_label: String::from("丁态"),
+            coarse_obs: String::from("同观乙"),
+            action_history: vec![String::from("步二")],
+            outcome_live: true,
+        },
+    ];
+    let w2 = detect_history_fiber_split(&synth1.to_domain, &fields2, &split_traces2, None, true)
+        .expect("stage 2 split witness");
+    let synth2 = synthesize_endogenous_stage_open(&w2, 2).expect("stage 2 synthesis");
+    assert_eq!(synth2.stage_name, "内生开维二");
+    assert_eq!(synth2.new_coord, "商维二");
+
+    let r2 = step_ok(&mut slab, &synth2.action);
+    let sm2 = r2.delta.delta_change.stage_morph.as_ref().unwrap();
+    assert_eq!(sm2.from_stage_id, StageId(1));
+    assert_eq!(sm2.to_stage_id, StageId(2));
+    assert!(sm2.promoted_s1);
+
+    let frames: Vec<_> = slab.view().frames().to_vec();
+    let replayed = fold_replay_deltas(&frames).expect("endogenous 2-stage fold replay must pass");
+    assert_eq!(replayed, slab.view().roots());
+
+    // 4. 3-patch twisted holonomy cover blocks strict S1 (`E-STAGE-GLUING-OBSTRUCTION`) and parks in S2 when strict_s1=false!
+    let twisted_cover = CoverSiteInput {
+        atlas_id: String::from("三环扭转"),
+        patches: vec![
+            CoverPatch {
+                name: String::from("甲片"),
+                local_valid: vec![0, 1],
+                wall: WallTaint::pure_s1(),
+            },
+            CoverPatch {
+                name: String::from("乙片"),
+                local_valid: vec![0, 1],
+                wall: WallTaint::pure_s1(),
+            },
+            CoverPatch {
+                name: String::from("丙片"),
+                local_valid: vec![0, 1],
+                wall: WallTaint::pure_s1(),
+            },
+        ],
+        values: vec![String::from("态零"), String::from("态一")],
+        overlaps: vec![
+            CoverOverlap {
+                src: 0,
+                dst: 1,
+                constraint: OverlapConstraint::Equal,
+                label: String::from("甲乙同"),
+            },
+            CoverOverlap {
+                src: 1,
+                dst: 2,
+                constraint: OverlapConstraint::Equal,
+                label: String::from("乙丙同"),
+            },
+            CoverOverlap {
+                src: 2,
+                dst: 0,
+                constraint: OverlapConstraint::NotEqual,
+                label: String::from("丙甲异"),
+            },
+        ],
+    };
+    let w_strict = detect_history_fiber_split(
+        "甲域",
+        &base_fields,
+        &split_traces,
+        Some(twisted_cover.clone()),
+        true,
+    )
+    .unwrap();
+    assert_eq!(
+        synthesize_endogenous_stage_open(&w_strict, 3).unwrap_err(),
+        "E-STAGE-GLUING-OBSTRUCTION"
+    );
+
+    let w_s2 =
+        detect_history_fiber_split("甲域", &base_fields, &split_traces, Some(twisted_cover), false)
+            .unwrap();
+    let synth_s2 = synthesize_endogenous_stage_open(&w_s2, 3).unwrap();
+    assert!(synth_s2.is_yan_s2);
+    assert_eq!(synth_s2.gluing_status, StageGluingStatus::Obstructed);
+    assert!(synth_s2.wen4_source.contains("隶验"));
+    assert!(synth_s2.wen4_source.contains("覆验环戾"));
+    let r_s2 = step_ok(&mut slab, &synth_s2.action);
+    assert_eq!(r_s2.delta.verdict, EpistemicVerdict::Bei);
+    assert!(r_s2.delta.wall_taint.has_s2);
+    assert!(!r_s2.delta.delta_change.stage_morph.as_ref().unwrap().promoted_s1);
+}

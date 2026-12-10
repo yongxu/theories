@@ -1167,3 +1167,247 @@ fn c24_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
         "E-STAGE-GLUING-OBSTRUCTION"
     );
 }
+
+#[test]
+fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
+    use daoli_seed::canon::WallTaint as SeedWallTaint;
+    use daoli_seed::coprod_cover::{CoverOverlap, CoverPatch, CoverSiteInput, OverlapConstraint};
+    use daoli_seed::endogenous_genesis::{
+        detect_history_fiber_split, synthesize_endogenous_stage_open, EndogenousTransitionTrace,
+    };
+
+    let run_closed_loop = |domain: &str, f1: &str, f2: &str, obs: &str, act: &str, s1: &str, s2: &str| {
+        let fields = vec![String::from(f1), String::from(f2)];
+        let traces = vec![
+            EndogenousTransitionTrace {
+                state_label: String::from(s1),
+                coarse_obs: String::from(obs),
+                action_history: vec![String::from(act)],
+                outcome_live: true,
+            },
+            EndogenousTransitionTrace {
+                state_label: String::from(s2),
+                coarse_obs: String::from(obs),
+                action_history: vec![String::from(act)],
+                outcome_live: false,
+            },
+        ];
+        let witness = detect_history_fiber_split(domain, &fields, &traces, None, true)
+            .expect("split witness must be detected");
+        let synth = synthesize_endogenous_stage_open(&witness, 1)
+            .expect("StageOpen must synthesize automatically without manual dimension name");
+
+        // Verify strict zero-Western / zero-ASCII / zero-retired hygiene on synthesized `.wen4`!
+        for bad in ["(", ")", "[", "]", "{", "}", ":", ";", "（", "）", "称", "迭", "略", "谬", "并证", "本身"] {
+            assert!(!synth.wen4_source.contains(bad), "forbidden token '{}' in {}", bad, synth.wen4_source);
+        }
+        assert!(
+            !synth.wen4_source.chars().any(|c| c.is_ascii_alphanumeric()),
+            "ASCII alphanumeric forbidden in synthesized wen4: {}",
+            synth.wen4_source
+        );
+        assert!(
+            !synth.wen4_source.replace("细化", "").contains('化'),
+            "standalone retired '化' in synthesized wen4: {}",
+            synth.wen4_source
+        );
+
+        let goal_rep = daoli_wen4_goal::decode_wen4_module(&synth.wen4_source)
+            .expect("independent daoli-wen4-goal must decode synthesized StageOpen");
+        let elab_rep = elaborate_wen4_module(&synth.wen4_source)
+            .expect("daoli-wen4-elab must elaborate synthesized StageOpen");
+        assert_eq!(elab_rep.theorems.len(), 1);
+        assert_eq!(goal_rep.all_goal_v2_bytes.len(), 1);
+
+        let thm = &elab_rep.theorems[0];
+        assert!(thm.wall_taint.is_pure_s1());
+        let mut budget = KernelBudget::default();
+        let verified = verify_dcert_v2(
+            &thm.dcert_v2_bytes,
+            &goal_rep.all_goal_v2_bytes[0].1,
+            &mut budget,
+        )
+        .expect("daoli-kernel-v2 must cross-verify DCERT\\x02 against independent DGOAL\\x02");
+        assert!(verified.root_taint.is_pure_s1());
+
+        let kw_delta = elab_rep
+            .trace_deltas
+            .iter()
+            .find(|d| d.glyph == "开维")
+            .expect("FullGlyphDelta must contain 开维");
+        assert_eq!(kw_delta.account_tag, "Δ变");
+        assert_eq!(kw_delta.sub_frames.len(), 3);
+
+        let lean_src = thm
+            .lean4_source
+            .as_ref()
+            .expect("pure S1 synthesized StageOpen must export 0-ax Lean 4");
+        assert!(lean_src.contains("import Init"));
+        assert!(!lean_src.contains("\naxiom "));
+        assert!(!lean_src.contains("sorry"));
+
+        (elab_rep, synth)
+    };
+
+    // 1. Alpha-isomorphic domains with ZERO story words & ZERO manual new dimension names
+    let (rep_a, synth_a) = run_closed_loop("甲域", "栏一", "栏二", "观甲", "步甲", "态甲", "态乙");
+    let (rep_b, _synth_b) = run_closed_loop("戊域", "项一", "项二", "观戊", "步戊", "态丙", "态丁");
+    assert_eq!(rep_a.theorems[0].root_id, rep_b.theorems[0].root_id);
+    assert_eq!(
+        rep_a.theorems[0].goal_frame.expected_ty,
+        rep_b.theorems[0].goal_frame.expected_ty
+    );
+    assert_eq!(rep_a.theorems[0].wall_taint, rep_b.theorems[0].wall_taint);
+
+    // 2. Compile exported Lean 4 with real `lean` + check `#print axioms == []`
+    let lean_bin = std::env::var_os("HOME")
+        .map(|h| PathBuf::from(h).join(".elan/bin/lean"))
+        .filter(|p| p.exists());
+    if let Some(lean_path) = lean_bin {
+        let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_endogenous_lean_check");
+        fs::create_dir_all(&tmp_dir).unwrap();
+        let out_file = tmp_dir.join("endogenous_stage_open.lean");
+        let thm = &rep_a.theorems[0];
+        let lean_with_ax = format!(
+            "{0}\n\
+             #print axioms DaoliKernelV2Export.w4_stage_open_{1}\n\
+             #print axioms DaoliKernelV2Export.w4_stage_open_{1}_section\n\
+             #print axioms DaoliKernelV2Export.w4_stage_open_{1}_gap\n\
+             #print axioms DaoliKernelV2Export.w4_stage_open_{1}_gluing\n",
+            thm.lean4_source.as_ref().unwrap(),
+            thm.root_id
+        );
+        fs::write(&out_file, &lean_with_ax).unwrap();
+        let output = std::process::Command::new(&lean_path)
+            .env("LEAN_NUM_THREADS", "1")
+            .arg(&out_file)
+            .output()
+            .expect("failed to invoke lean");
+        let stdout = String::from_utf8_lossy(&output.stdout);
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(
+            output.status.success(),
+            "Lean 4 failed on endogenous StageOpen export:\nSTDOUT:\n{}\nSTDERR:\n{}",
+            stdout,
+            stderr
+        );
+        assert_eq!(
+            stdout.matches("does not depend on any axioms").count(),
+            4,
+            "Expected 0 axioms on all 4 exported StageOpen declarations, got:\n{}",
+            stdout
+        );
+    }
+
+    // 3. Twisted 3-patch cover (`strict_s1 = false`): parks cleanly in S2 (`隶验` + `覆验环戾`),
+    //    cross-verifies against S2 DGOAL\x02, and refuses Lean 4 export (`E-EXPORT-TAINTED`).
+    let twisted_cover = CoverSiteInput {
+        atlas_id: String::from("三环扭转"),
+        patches: vec![
+            CoverPatch {
+                name: String::from("甲片"),
+                local_valid: vec![0, 1],
+                wall: SeedWallTaint::pure_s1(),
+            },
+            CoverPatch {
+                name: String::from("乙片"),
+                local_valid: vec![0, 1],
+                wall: SeedWallTaint::pure_s1(),
+            },
+            CoverPatch {
+                name: String::from("丙片"),
+                local_valid: vec![0, 1],
+                wall: SeedWallTaint::pure_s1(),
+            },
+        ],
+        values: vec![String::from("态零"), String::from("态一")],
+        overlaps: vec![
+            CoverOverlap {
+                src: 0,
+                dst: 1,
+                constraint: OverlapConstraint::Equal,
+                label: String::from("甲乙同"),
+            },
+            CoverOverlap {
+                src: 1,
+                dst: 2,
+                constraint: OverlapConstraint::Equal,
+                label: String::from("乙丙同"),
+            },
+            CoverOverlap {
+                src: 2,
+                dst: 0,
+                constraint: OverlapConstraint::NotEqual,
+                label: String::from("丙甲异"),
+            },
+        ],
+    };
+    let s2_witness = detect_history_fiber_split(
+        "甲域",
+        &[String::from("栏一"), String::from("栏二")],
+        &[
+            EndogenousTransitionTrace {
+                state_label: String::from("态甲"),
+                coarse_obs: String::from("观甲"),
+                action_history: vec![String::from("步甲")],
+                outcome_live: true,
+            },
+            EndogenousTransitionTrace {
+                state_label: String::from("态乙"),
+                coarse_obs: String::from("观甲"),
+                action_history: vec![String::from("步甲")],
+                outcome_live: false,
+            },
+        ],
+        Some(twisted_cover),
+        false,
+    )
+    .unwrap();
+    let s2_synth = synthesize_endogenous_stage_open(&s2_witness, 2).unwrap();
+    assert!(s2_synth.wen4_source.contains("隶验"));
+    assert!(s2_synth.wen4_source.contains("覆验环戾"));
+    let s2_goal = daoli_wen4_goal::decode_wen4_module(&s2_synth.wen4_source).unwrap();
+    let s2_elab = elaborate_wen4_module(&s2_synth.wen4_source).unwrap();
+    assert!(s2_elab.theorems[0].wall_taint.has_s2);
+    assert!(s2_elab.theorems[0].lean4_source.is_none());
+    let mut b2 = KernelBudget::default();
+    verify_dcert_v2(
+        &s2_elab.theorems[0].dcert_v2_bytes,
+        &s2_goal.all_goal_v2_bytes[0].1,
+        &mut b2,
+    )
+    .unwrap();
+    assert_eq!(
+        export_v2_to_lean4(&s2_elab.env, s2_elab.theorems[0].root_id, &mut b2)
+            .unwrap_err()
+            .code(),
+        "E-EXPORT-TAINTED"
+    );
+
+    // 4. Non-splitting traces fail closed (`E-STAGE-NO-BLINDSPOT`).
+    assert_eq!(
+        detect_history_fiber_split(
+            "甲域",
+            &[String::from("栏一")],
+            &[
+                EndogenousTransitionTrace {
+                    state_label: String::from("态甲"),
+                    coarse_obs: String::from("观甲"),
+                    action_history: vec![String::from("步甲")],
+                    outcome_live: true,
+                },
+                EndogenousTransitionTrace {
+                    state_label: String::from("态乙"),
+                    coarse_obs: String::from("观甲"),
+                    action_history: vec![String::from("步甲")],
+                    outcome_live: true,
+                },
+            ],
+            None,
+            true,
+        )
+        .unwrap_err(),
+        "E-STAGE-NO-BLINDSPOT"
+    );
+    let _ = synth_a;
+}

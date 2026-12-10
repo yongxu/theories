@@ -14,6 +14,7 @@ pub mod combinator;
 pub mod coprod_cover;
 pub mod dag;
 pub mod diff_ring;
+pub mod endogenous_genesis;
 pub mod interval_f7;
 pub mod lex;
 pub mod live_engine;
