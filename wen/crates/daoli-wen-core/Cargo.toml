@@ -1,0 +1,8 @@
+[package]
+name = "daoli-wen-core"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+
+[dependencies]
+daoli-kernel-v2 = { path = "../daoli-kernel-v2" }

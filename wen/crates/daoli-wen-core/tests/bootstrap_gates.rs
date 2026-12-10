@@ -1,0 +1,1032 @@
+#![forbid(unsafe_code)]
+
+use std::collections::{BTreeMap, BTreeSet};
+
+use daoli_kernel_v2::{
+    encode_dcert_v2, encode_goal_v2, export_v2_to_lean4, verify_dcert_v2_against_goal, ConstId,
+    DeclKindV2, Env, KernelBudget, KernelErrorV2, Sha256, Term, WallTaint,
+};
+use daoli_wen_core::{
+    export_workspace_pure_s1_with_report, format_ratio_x100, parse_module, project_module,
+    verify_coalescence, verify_coalescence_strict, verify_keyword_bijection, ElaboratedWorkspace,
+    Elaborator, ExclusionReason, Module, Skin, WenCoreError,
+};
+
+/// Canonical contract IDs, in elaboration order; each must match one node `id` in
+/// `wen/spec/compression_tree_v1.json` (cross-checked by `wen/spec/verify_compression_tree.py`).
+const CONTRACT_IDS: [&str; 24] = [
+    // 00_c0_bootstrap.wenc
+    "C1-LOGIC",
+    "C1-NAT",
+    "C1-SCALE",
+    // 01_c1_four_laws.wenc
+    "C2-UNFOLD",
+    "C2-HORIZON",
+    "C2-PERSIST",
+    "C2-SURGERY",
+    "C2-COVER",
+    "C2-OPEN",
+    "C2-FIREWALL",
+    // 02_c2_emergence_and_genesis.wenc
+    "C3-ZI",
+    "C4-HE",
+    "C5-ADAPT",
+    "C5-ORGANS",
+    // 03_c3_compression_and_iso.wenc
+    "C1-INT-RAT",
+    "C2-ISO",
+    "C3-LIN",
+    "C3-TUI",
+    "C5-COALIGN",
+    "C5-ATTN-COMP",
+    // 04_c4_complete_tree.wenc
+    "C2-POSET",
+    "C3-MING-YU",
+    "C4-DBLIND",
+    "C4-KAIWEI",
+];
+
+/// The only theorems that may carry a taint other than pure `S1` (the two firewalls).
+const TAINTED_FIREWALLS: [&str; 2] = ["finite_prefix_not_entails", "param_indep_not_entails"];
+
+const C0_SRC: &str = include_str!("../../../wen-core/00_c0_bootstrap.wenc");
+const C1_SRC: &str = include_str!("../../../wen-core/01_c1_four_laws.wenc");
+const C2_SRC: &str = include_str!("../../../wen-core/02_c2_emergence_and_genesis.wenc");
+const C3_SRC: &str = include_str!("../../../wen-core/03_c3_compression_and_iso.wenc");
+const C4_SRC: &str = include_str!("../../../wen-core/04_c4_complete_tree.wenc");
+const SPEC_JSON: &str = include_str!("../../../spec/compression_tree_v1.json");
+
+fn parse_zh_modules() -> [Module; 5] {
+    [
+        parse_module(C0_SRC, Skin::Zh).expect("parse 00_c0_bootstrap.wenc"),
+        parse_module(C1_SRC, Skin::Zh).expect("parse 01_c1_four_laws.wenc"),
+        parse_module(C2_SRC, Skin::Zh).expect("parse 02_c2_emergence_and_genesis.wenc"),
+        parse_module(C3_SRC, Skin::Zh).expect("parse 03_c3_compression_and_iso.wenc"),
+        parse_module(C4_SRC, Skin::Zh).expect("parse 04_c4_complete_tree.wenc"),
+    ]
+}
+
+fn elaborate_zh() -> (ElaboratedWorkspace, KernelBudget) {
+    let [m0, m1, m2, m3, m4] = parse_zh_modules();
+    let mut budget = KernelBudget::default();
+    let ws = Elaborator::elaborate_modules(&[&m0, &m1, &m2, &m3, &m4], &mut budget)
+        .unwrap_or_else(|e| panic!("elaborate C0..C4 from empty Env::new(): {}", e));
+    (ws, budget)
+}
+
+fn verify_theorem(
+    ws: &ElaboratedWorkspace,
+    name: &str,
+    expected_taint: WallTaint,
+) -> Vec<u8> {
+    let mut budget = KernelBudget::default();
+    let id = ws
+        .resolve_id(name)
+        .unwrap_or_else(|| panic!("missing theorem `{}`", name));
+    let (bundle, goal) = ws
+        .bundle_and_goal_for(id)
+        .unwrap_or_else(|e| panic!("bundle_and_goal_for `{}` failed: {}", name, e));
+    let cert_bytes = encode_dcert_v2(&bundle, &mut budget)
+        .unwrap_or_else(|e| panic!("encode_dcert_v2 `{}` failed: {}", name, e));
+    let verified = verify_dcert_v2_against_goal(&cert_bytes, &goal, &mut budget)
+        .unwrap_or_else(|e| panic!("verify_dcert_v2_against_goal `{}` failed: {}", name, e));
+    assert_eq!(
+        verified.root_taint, expected_taint,
+        "unexpected WallTaint for `{}`",
+        name
+    );
+    cert_bytes
+}
+
+#[test]
+fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
+    let (ws, _elab_budget) = elaborate_zh();
+    let report = verify_coalescence(&ws).expect("coalesce C0..C4");
+    let ids: Vec<&str> = report.nodes.iter().map(|n| n.node_id.as_str()).collect();
+    assert_eq!(ids, CONTRACT_IDS);
+
+    let s1 = WallTaint::pure_s1();
+    let s2 = WallTaint::s2();
+    let s3 = WallTaint::s3();
+
+    // C0 (Tier 1)
+    for name in [
+        "false_elim_prop",
+        "eq_symm",
+        "eq_trans",
+        "eq_congr_arg",
+        "true_ne_false",
+        "succ_ne_zero",
+        "add_zero_right",
+        "add_succ_right",
+        "add_comm",
+        "le_refl",
+        "le_trans",
+        "le_add_right",
+        "add_le_add",
+        "nat_scale_satisfies_laws",
+        "gfp_coind",
+        "gfp_unfold",
+        "gfp_fold",
+    ] {
+        verify_theorem(&ws, name, s1);
+    }
+
+    // C1 (Tier 2: Unfolding, Four Laws, Surgery, Cover + Independence + Firewalls)
+    for name in [
+        "box_mono",
+        "closed_implies_reach_invariant",
+        "iterate_is_trace",
+        "agree_refutes_closed_cert",
+        "widening_refines_separates",
+        "h5_sub_closed_meet",
+        "h5_sub_closed_neg",
+        "h5_join_escapes",
+        "closed_implies_gfp",
+        "neutral_pair_gfp_viability",
+        "scale_add_not_determined_by_order",
+        "modular_step_write_isolated",
+        "surgical_quotient_sound",
+        "passive_closed_not_entails_surgical",
+        "total_refutes_crossed_relations",
+        "ambient_sidechannel_tear",
+        "global_glue_if_compat",
+        "bool_ne_neg_self",
+        "cover_twist_holonomy_refutes_glue",
+        "bool_three_some_eq",
+        "pigeonhole_3_into_2",
+        "lawvere_gap_unsaid",
+        "wall4_stratified_quote_witness",
+    ] {
+        verify_theorem(&ws, name, s1);
+    }
+    verify_theorem(&ws, "finite_prefix_not_entails", s2);
+    verify_theorem(&ws, "param_indep_not_entails", s3);
+
+    // C2 (Tier 3-5)
+    for name in [
+        "zi_coherence_iff_yun_no_split",
+        "inner_split_penetrates_macro",
+        "dynamic_green_shield_absorbs_oscillation",
+        "coercive_uniformity_blinds",
+        "focus_emerges_at_intersection",
+        "pow2_pos",
+        "lt_pow2",
+        "local_compositionality_beats_exponential",
+        "symmetry_orbit_collapses_complexity",
+        "pure_chain_drains_vs_residual_preserves",
+        "tier5_emergence_master",
+        "fixed_topology_split_vs_dynamic_gluing",
+        "single_head_obstruction_vs_multihead",
+        "linear_blind_to_xor_vs_mlp_cut",
+        "entangled_surgery_dilemma",
+    ] {
+        verify_theorem(&ws, name, s1);
+    }
+
+    // C3 (compression & isomorphism, Tier 1-5 contracts in 03_c3_compression_and_iso.wenc)
+    for name in [
+        "dual_mul_leibniz",
+        "dual_const_mul_der",
+        "dual_var_mul_const_der",
+        "zeno_dyadic_never_zero",
+        "quot_universal_factor",
+        "write_isolated_shu_transfers_closed",
+        "rollback_reads_stack",
+        "lin_rollback_restores_snapshot",
+        "nested_sandbox_preserves_stack",
+        "stack_preserving_comp",
+        "retire_no_false_contradiction",
+        "open_locus_no_silent_upgrade",
+        "open_locus_upgrade_needs_new_focus",
+        "causal_bisim_step_mono",
+        "causal_quotient_refines_equiv",
+        "causal_equiv_eval",
+        "causal_equiv_step",
+        "causal_equiv_do",
+        "minimal_causal_quotient_universal",
+        "alpha_bijection_invariance",
+        "coalescence_leverage_gain_iff",
+        "zero_leverage_alias_never_earns",
+        "dual_marginal_use_cost",
+    ] {
+        verify_theorem(&ws, name, s1);
+    }
+
+    // C4 (04_c4_complete_tree.wenc: C2-POSET, C3-MING-YU, C4-DBLIND, C4-KAIWEI)
+    for name in [
+        "prec_asymm",
+        "spacelike_symm",
+        "spacelike_disjoint_footprints_commute",
+        "cyclic_small_gain_bounded",
+        "double_lifts",
+        "cyclic_gain_gt_one_escapes",
+        "bij_bwd_fwd",
+        "bijection_preserves_fiber_split",
+        "yu_ledger_complete",
+        "yu_beyond_bound_refutes_transfer",
+        "field_image_never_equals_exhaustive_field",
+        "double_blindness_no_omniscient_zi",
+        "endogenous_sigma_genesis",
+    ] {
+        verify_theorem(&ws, name, s1);
+    }
+
+    // Sweep: every theorem in the workspace round-trips through DCERT, and only the two
+    // firewalls carry a taint other than pure S1.
+    let mut theorem_count = 0usize;
+    for &id in ws.env.decl_order() {
+        let d = ws.env.get(id).expect("decl");
+        if !matches!(d.kind, DeclKindV2::Theorem { .. }) {
+            continue;
+        }
+        theorem_count += 1;
+        let expected = match d.name.as_str() {
+            "finite_prefix_not_entails" => s2,
+            "param_indep_not_entails" => s3,
+            _ => s1,
+        };
+        verify_theorem(&ws, &d.name, expected);
+    }
+    println!("GATE1_THEOREMS_VERIFIED={}", theorem_count);
+}
+
+#[test]
+fn gate2_negative_fail_closed() {
+    // (a) Bad proof term rejected by kernel typechecker.
+    let bad_proof_src = r#"
+        (立型 空|False 空归|False.rec (理) () : 理境)
+        (立型 真|True 真归|True.rec (理) () : 理境
+          (构 真立|True.intro () : 真))
+        (立律 伪证|bad_thm (理) () : 空 := 真立)
+    "#;
+    let m_bad = parse_module(bad_proof_src, Skin::Zh).expect("parse bad_proof_src");
+    let mut budget = KernelBudget::default();
+    let err = Elaborator::elaborate_modules(&[&m_bad], &mut budget)
+        .err()
+        .expect("bad proof term must fail");
+    assert!(
+        matches!(
+            err,
+            WenCoreError::KernelInDecl {
+                err: KernelErrorV2::TypeMismatch { .. },
+                ..
+            }
+        ),
+        "expected TypeMismatch, got: {:?}",
+        err
+    );
+
+    // (b1) Unproved coalescence: missing required law theorem.
+    let missing_law_src = r#"
+        (立型 真|True 真归|True.rec (理) () : 理境
+          (构 真立|True.intro () : 真))
+        (凝 [C-MISS : "缺契" | "C-MISS"] (辖 真) (律 不存在之律))
+    "#;
+    let m_miss = parse_module(missing_law_src, Skin::Zh).expect("parse missing_law_src");
+    let ws_miss = Elaborator::elaborate_modules(&[&m_miss], &mut budget).expect("elab missing_law");
+    let err_miss = verify_coalescence(&ws_miss).expect_err("missing law must fail coalescence");
+    assert!(
+        matches!(err_miss, WenCoreError::Coalesce { .. }),
+        "expected Coalesce error, got: {:?}",
+        err_miss
+    );
+
+    // (b2) Unproved coalescence: Def posing as required interface theorem.
+    let def_as_law_src = r#"
+        (立型 真|True 真归|True.rec (理) () : 理境
+          (构 真立|True.intro () : 真))
+        (立定 伪律|fake_law (理) () : 真 := 真立)
+        (凝 [C-DEF : "定契" | "C-DEF"] (辖 真) (律 伪律))
+    "#;
+    let m_def_law = parse_module(def_as_law_src, Skin::Zh).expect("parse def_as_law_src");
+    let ws_def_law =
+        Elaborator::elaborate_modules(&[&m_def_law], &mut budget).expect("elab def_as_law");
+    let err_def_law = verify_coalescence(&ws_def_law).expect_err("Def as law must fail");
+    assert!(
+        matches!(err_def_law, WenCoreError::Coalesce { .. }),
+        "expected Coalesce error for Def law, got: {:?}",
+        err_def_law
+    );
+
+    // (c) Non-pure-S1 theorems rejected by export_v2_to_lean4.
+    let (ws, mut budget) = elaborate_zh();
+    for tainted_name in TAINTED_FIREWALLS {
+        let id = ws.resolve_id(tainted_name).expect("tainted theorem id");
+        let (bundle, goal) = ws.bundle_and_goal_for(id).expect("tainted bundle");
+        let bytes = encode_dcert_v2(&bundle, &mut budget).expect("encode tainted");
+        let verified = verify_dcert_v2_against_goal(&bytes, &goal, &mut budget)
+            .expect("verify tainted dcert");
+        let export_err = export_v2_to_lean4(&verified.env, id, &mut budget)
+            .expect_err("tainted theorem must fail Lean 4 export");
+        assert_eq!(export_err.code(), "E-EXPORT-TAINTED");
+    }
+
+    // (d) Skin bijection collision rejected.
+    verify_keyword_bijection().expect("keyword table must be bijective");
+    let collision_src = r#"
+        (立型 甲|dup_handle 甲归|dup.rec (理) () : (界 0))
+        (立型 乙|dup_handle 乙归|other.rec (理) () : (界 0))
+    "#;
+    let m_col = parse_module(collision_src, Skin::Zh).expect("parse collision_src");
+    let err_col = Elaborator::elaborate_modules(&[&m_col], &mut budget)
+        .err()
+        .expect("duplicate en handle must collide");
+    assert!(
+        matches!(err_col, WenCoreError::SkinCollision { .. }),
+        "expected SkinCollision, got: {:?}",
+        err_col
+    );
+
+    // (e) Wall-4 same/reverse-stratum Quote rejected with E-WALL4-STRATA.
+    let bad_wall4_src = r#"
+        (立型 真|True 真归|True.rec (理) () : 理境
+          (构 真立|True.intro () : 真))
+        (立律 客|obj (理) (格 2) () : 真 := 真立)
+        (立律 同层述|same_stratum (理) (格 2) () : 真 := (述 2 2 客))
+    "#;
+    let m_w4 = parse_module(bad_wall4_src, Skin::Zh).expect("parse bad_wall4_src");
+    let err_w4 = Elaborator::elaborate_modules(&[&m_w4], &mut budget)
+        .err()
+        .expect("same-stratum quote must fail");
+    match err_w4 {
+        WenCoreError::KernelInDecl { err, .. } => {
+            assert_eq!(err.code(), "E-WALL4-STRATA");
+        }
+        other => panic!("expected E-WALL4-STRATA, got: {:?}", other),
+    }
+}
+
+type ContractSignature = (String, String, String, Vec<ConstId>, Vec<ConstId>);
+
+/// Skin-independent view of every contract: `(node_id, zh_handle, en_handle, owns, laws)`.
+fn contract_signatures(ws: &ElaboratedWorkspace) -> Vec<ContractSignature> {
+    let ids = |syms: &[String]| -> Vec<ConstId> {
+        syms.iter()
+            .map(|s| ws.resolve_id(s).unwrap_or_else(|| panic!("unresolved member `{}`", s)))
+            .collect()
+    };
+    ws.coalesces
+        .iter()
+        .map(|c| {
+            (
+                c.node_id.clone(),
+                c.zh_handle.clone(),
+                c.en_handle.clone(),
+                ids(&c.owns),
+                ids(&c.laws),
+            )
+        })
+        .collect()
+}
+
+#[test]
+fn gate3_dual_skin_bijective_dcert_sha256_identity() {
+    verify_keyword_bijection().expect("keyword bijection");
+
+    let zh = parse_zh_modules();
+    let zh_refs: Vec<&Module> = zh.iter().collect();
+    let mut budget_zh = KernelBudget::default();
+    let ws_zh = Elaborator::elaborate_modules(&zh_refs, &mut budget_zh).expect("elaborate zh");
+
+    // Project zh -> en, parse under the en skin, elaborate.
+    let en: Vec<Module> = zh
+        .iter()
+        .enumerate()
+        .map(|(i, m)| {
+            let src = project_module(m, &ws_zh.skin_registry, Skin::En);
+            parse_module(&src, Skin::En).unwrap_or_else(|e| panic!("parse projected en{}: {}", i, e))
+        })
+        .collect();
+    let en_refs: Vec<&Module> = en.iter().collect();
+    let mut budget_en = KernelBudget::default();
+    let ws_en = Elaborator::elaborate_modules(&en_refs, &mut budget_en).expect("elaborate en");
+
+    // Round-trip en -> zh -> parse -> elaborate.
+    let rt: Vec<Module> = en
+        .iter()
+        .enumerate()
+        .map(|(i, m)| {
+            let src = project_module(m, &ws_en.skin_registry, Skin::Zh);
+            parse_module(&src, Skin::Zh).unwrap_or_else(|e| panic!("parse roundtrip zh{}: {}", i, e))
+        })
+        .collect();
+    let rt_refs: Vec<&Module> = rt.iter().collect();
+    let mut budget_rt = KernelBudget::default();
+    let ws_rt = Elaborator::elaborate_modules(&rt_refs, &mut budget_rt).expect("elaborate roundtrip zh");
+
+    // Same contracts (ID, both handles, members resolved to the same ConstIds) and the same
+    // declaration order under every skin; member names themselves follow the skin.
+    let sig_zh = contract_signatures(&ws_zh);
+    assert_eq!(sig_zh.len(), CONTRACT_IDS.len());
+    assert_eq!(sig_zh, contract_signatures(&ws_en), "coalescence contracts differ (zh vs en)");
+    assert_eq!(sig_zh, contract_signatures(&ws_rt), "coalescence contracts differ (zh vs rt)");
+    assert_eq!(ws_zh.coalesces, ws_rt.coalesces, "zh coalescence text differs after zh -> en -> zh");
+    assert_eq!(ws_zh.env.decl_order(), ws_en.env.decl_order());
+    assert_eq!(ws_zh.env.decl_order(), ws_rt.env.decl_order());
+
+    // Named roots from every module (00..04) and every contract added in Stage B.
+    for root in [
+        "nat_scale_satisfies_laws",
+        "closed_implies_reach_invariant",
+        "surgical_quotient_sound",
+        "cover_twist_holonomy_refutes_glue",
+        "pigeonhole_3_into_2",
+        "dynamic_green_shield_absorbs_oscillation",
+        "local_compositionality_beats_exponential",
+        "symmetry_orbit_collapses_complexity",
+        "linear_blind_to_xor_vs_mlp_cut",
+        "cyclic_gain_gt_one_escapes",
+        "bijection_preserves_fiber_split",
+        "yu_beyond_bound_refutes_transfer",
+        "double_blindness_no_omniscient_zi",
+        "endogenous_sigma_genesis",
+        "neutral_pair_gfp_viability",
+        "finite_prefix_not_entails",
+        "param_indep_not_entails",
+        "zi_coherence_iff_yun_no_split",
+        "coercive_uniformity_blinds",
+        "tier5_emergence_master",
+        "zeno_dyadic_never_zero",
+        "write_isolated_shu_transfers_closed",
+        "lin_rollback_restores_snapshot",
+        "retire_no_false_contradiction",
+        "open_locus_upgrade_needs_new_focus",
+        "minimal_causal_quotient_universal",
+        "alpha_bijection_invariance",
+        "coalescence_leverage_gain_iff",
+        "zero_leverage_alias_never_earns",
+        "dual_marginal_use_cost",
+    ] {
+        assert!(ws_zh.resolve_id(root).is_some(), "missing root `{}`", root);
+    }
+
+    // Every theorem: bit-for-bit DCERT, SHA-256 and goal identity across zh -> en -> zh.
+    let mut checked = 0usize;
+    for &id in ws_zh.env.decl_order() {
+        let d = ws_zh.env.get(id).expect("decl");
+        if !matches!(d.kind, DeclKindV2::Theorem { .. }) {
+            continue;
+        }
+        let root = d.name.as_str();
+        let id_en = ws_en.resolve_id(root).expect("en id");
+        let id_rt = ws_rt.resolve_id(root).expect("rt id");
+        assert_eq!(id, id_en, "ConstId differs for `{}` (zh vs en)", root);
+        assert_eq!(id, id_rt, "ConstId differs for `{}` (zh vs rt)", root);
+
+        let (b_zh, g_zh) = ws_zh.bundle_and_goal_for(id).expect("zh bundle");
+        let (b_en, g_en) = ws_en.bundle_and_goal_for(id_en).expect("en bundle");
+        let (b_rt, g_rt) = ws_rt.bundle_and_goal_for(id_rt).expect("rt bundle");
+
+        let cert_zh = encode_dcert_v2(&b_zh, &mut budget_zh).expect("encode zh cert");
+        let cert_en = encode_dcert_v2(&b_en, &mut budget_en).expect("encode en cert");
+        let cert_rt = encode_dcert_v2(&b_rt, &mut budget_rt).expect("encode rt cert");
+
+        assert_eq!(cert_zh, cert_en, "DCERT bytes differ for `{}` (zh vs en)", root);
+        assert_eq!(cert_zh, cert_rt, "DCERT bytes differ for `{}` (zh vs rt)", root);
+
+        let sha_zh = Sha256::digest(&cert_zh);
+        assert_eq!(sha_zh, Sha256::digest(&cert_en), "SHA-256 differs for `{}` (zh vs en)", root);
+        assert_eq!(sha_zh, Sha256::digest(&cert_rt), "SHA-256 differs for `{}` (zh vs rt)", root);
+
+        let goal_zh = encode_goal_v2(&g_zh, &mut budget_zh).expect("encode zh goal");
+        let goal_en = encode_goal_v2(&g_en, &mut budget_en).expect("encode en goal");
+        let goal_rt = encode_goal_v2(&g_rt, &mut budget_rt).expect("encode rt goal");
+        assert_eq!(goal_zh, goal_en, "goal differs for `{}` (zh vs en)", root);
+        assert_eq!(goal_zh, goal_rt, "goal differs for `{}` (zh vs rt)", root);
+        checked += 1;
+    }
+    println!("GATE3_DCERT_IDENTICAL_THEOREMS={}", checked);
+}
+
+fn json_escape(s: &str) -> String {
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push('"');
+    for ch in s.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+/// Check the leverage identities of every contract (mirrors `EarnsCoalescence` with
+/// `c_ref = 1`, `c_drift = 0`).
+fn assert_leverage_identities(n: &daoli_wen_core::VerifiedCoalesceNode) {
+    assert_eq!(n.def_cost, n.raw_kernel_nodes, "{}: c_def", n.node_id);
+    assert_eq!(n.downstream_coalesced_cost, n.def_cost + n.downstream_uses, "{}: coalesced", n.node_id);
+    assert_eq!(
+        n.earns_leverage,
+        n.downstream_coalesced_cost < n.downstream_inline_cost,
+        "{}: earns_leverage",
+        n.node_id
+    );
+    assert_eq!(
+        n.net_savings,
+        n.downstream_inline_cost.saturating_sub(n.downstream_coalesced_cost),
+        "{}: net_savings",
+        n.node_id
+    );
+    assert_eq!(n.earns_leverage, n.net_savings > 0, "{}: savings sign", n.node_id);
+    if n.downstream_coalesced_cost > 0 {
+        assert_eq!(
+            n.leverage_ratio_x100,
+            n.downstream_inline_cost * 100 / n.downstream_coalesced_cost,
+            "{}: ratio",
+            n.node_id
+        );
+    }
+    if n.downstream_uses <= 1 {
+        assert!(!n.earns_leverage, "{}: <= 1 use cannot earn leverage", n.node_id);
+        assert_eq!(n.net_savings, 0, "{}: <= 1 use has no savings", n.node_id);
+    }
+}
+
+/// Print the leverage report as JSON (the source of `compression_tree_v1.json` `mdl_stats`).
+fn print_mdl_json(report: &daoli_wen_core::CoalescenceReport) {
+    let mut json = String::from("{\n  \"nodes\": [\n");
+    for (idx, n) in report.nodes.iter().enumerate() {
+        let comma = if idx + 1 < report.nodes.len() { "," } else { "" };
+        json.push_str(&format!(
+            "    {{\"node_id\": {}, \"zh_handle\": {}, \"en_handle\": {}, \"owned_const_count\": {}, \"law_count\": {}, \"c_def\": {}, \"uses\": {}, \"inline_total_cost\": {}, \"coalesced_total_cost\": {}, \"net_savings\": {}, \"leverage_ratio\": {}, \"earns_leverage\": {}, \"raw_expanded_nodes\": {}}}{}\n",
+            json_escape(&n.node_id),
+            json_escape(&n.zh_handle),
+            json_escape(&n.en_handle),
+            n.owned_ids.len(),
+            n.law_ids.len(),
+            n.def_cost,
+            n.downstream_uses,
+            n.downstream_inline_cost,
+            n.downstream_coalesced_cost,
+            n.net_savings,
+            json_escape(&format_ratio_x100(n.leverage_ratio_x100)),
+            n.earns_leverage,
+            n.raw_expanded_nodes,
+            comma
+        ));
+    }
+    json.push_str(&format!(
+        "  ],\n  \"totals\": {{\n    \"node_count\": {},\n    \"earning_node_count\": {},\n    \"c_def\": {},\n    \"uses\": {},\n    \"inline_total_cost\": {},\n    \"coalesced_total_cost\": {},\n    \"net_savings\": {},\n    \"workspace_kernel_nodes\": {},\n    \"workspace_expanded_nodes\": {},\n    \"workspace_expansion_ratio\": {}\n  }}\n}}",
+        report.nodes.len(),
+        report.earning_node_count,
+        report.total_def_cost,
+        report.total_downstream_uses,
+        report.total_downstream_inline_cost,
+        report.total_downstream_coalesced_cost,
+        report.total_net_savings,
+        report.total_kernel_nodes,
+        report.total_expanded_nodes,
+        json_escape(&format_ratio_x100(report.total_expansion_ratio_x100))
+    ));
+    println!("MDL_JSON_START\n{}\nMDL_JSON_END", json);
+}
+
+#[test]
+fn gate4_lean4_export_and_mdl_json_report() {
+    let (ws, mut budget) = elaborate_zh();
+
+    // --- Workspace-level pure S1 Lean 4 export ---
+    let export = export_workspace_pure_s1_with_report(&ws, &mut budget)
+        .expect("export workspace pure S1 Lean 4");
+    let lean_src = &export.source;
+    assert!(lean_src.starts_with("-- Auto-generated by daoli-wen-core"));
+    assert!(lean_src.contains("\nimport Init\n"));
+    assert!(lean_src.contains("namespace WenCoreExport"));
+    assert!(lean_src.trim_end().ends_with("end WenCoreExport"));
+    assert!(!lean_src.contains("\naxiom "));
+    assert!(!lean_src.contains("sorry"));
+
+    let exported_theorems: Vec<&str> = lean_src
+        .lines()
+        .filter_map(|line| {
+            line.strip_prefix("theorem ").and_then(|rest| {
+                rest.split(|c: char| c.is_whitespace() || c == '.' || c == ':').next()
+            })
+        })
+        .collect();
+
+    // Tainted firewalls stay out; every pure-S1 theorem goes in.
+    for tainted in TAINTED_FIREWALLS {
+        assert!(!exported_theorems.contains(&tainted), "{} exported", tainted);
+        assert!(
+            export
+                .excluded
+                .iter()
+                .any(|(n, r)| n == tainted && *r == ExclusionReason::Tainted),
+            "{} not excluded as tainted",
+            tainted
+        );
+    }
+    assert_eq!(
+        export.excluded.len(),
+        2,
+        "only the two firewalls may be excluded: {:?}",
+        export.excluded
+    );
+    let mut pure_theorem_count = 0usize;
+    for &id in ws.env.decl_order() {
+        let d = ws.env.get(id).expect("decl");
+        if matches!(d.kind, daoli_kernel_v2::DeclKindV2::Theorem { .. }) && d.taint.is_pure_s1() {
+            pure_theorem_count += 1;
+            assert!(
+                exported_theorems.contains(&d.name.as_str()),
+                "pure S1 theorem `{}` missing from export",
+                d.name
+            );
+        }
+    }
+    assert_eq!(exported_theorems.len(), pure_theorem_count);
+    for name in ["tier5_emergence_master", "zi_coherence_iff_yun_no_split", "add_comm"] {
+        assert!(exported_theorems.contains(&name), "{} not exported", name);
+    }
+    println!(
+        "EXPORTED_DECLS={} EXPORTED_THEOREMS={} EXCLUDED={:?}",
+        export.exported.len(),
+        exported_theorems.len(),
+        export.excluded
+    );
+
+    if let Some(export_path) = std::env::var_os("WEN_CORE_EXPORT_PATH") {
+        std::fs::write(&export_path, lean_src).expect("write WEN_CORE_EXPORT_PATH");
+        // Compile the exported file when a `lean` binary is available.
+        match std::process::Command::new("lean")
+            .env("LEAN_NUM_THREADS", "1")
+            .arg("-DwarningAsError=true")
+            .arg(&export_path)
+            .output()
+        {
+            Ok(out) => {
+                assert!(
+                    out.status.success(),
+                    "lean rejected the export:\n{}\n{}",
+                    String::from_utf8_lossy(&out.stdout),
+                    String::from_utf8_lossy(&out.stderr)
+                );
+                println!("LEAN_CHECK=PASS");
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+                println!("LEAN_CHECK=SKIPPED (no `lean` on PATH)");
+            }
+            Err(e) => panic!("failed to run lean: {}", e),
+        }
+    }
+
+    // --- Leverage-based MDL report ---
+    let report = verify_coalescence(&ws).expect("coalesce C0..C4");
+    print_mdl_json(&report);
+    let ids: Vec<&str> = report.nodes.iter().map(|n| n.node_id.as_str()).collect();
+    assert_eq!(ids, CONTRACT_IDS);
+    for n in &report.nodes {
+        assert_leverage_identities(n);
+    }
+    let earning: Vec<&str> = report
+        .nodes
+        .iter()
+        .filter(|n| n.earns_leverage)
+        .map(|n| n.node_id.as_str())
+        .collect();
+    println!("EARNING_NODES={:?}", earning);
+    // Honest outcome: the foundations reused across the workspace (logic, Nat, scale, process
+    // unfolding with Box/Closed/Trace, horizon with its focus fibers, Gfp, ScaleUnit, pow2,
+    // dual/dyadic numbers, 归契属) earn leverage. Capstones nothing else cites yet are terminals
+    // (k = 0). Five contracts are cited but too rarely, or only through one-node handles, to pay
+    // for their definitions (c_def + k >= k * c_inline): C2-SURGERY (do_ch1 in C5-ORGANS),
+    // C2-COVER (bool lemmas in C3-ZI / C5-ORGANS), C2-OPEN (lawvere_gap_unsaid in C4-DBLIND),
+    // C3-TUI (verdict constructors), C4-DBLIND (field_image lemma in C4-KAIWEI).
+    assert_eq!(
+        earning,
+        [
+            "C1-LOGIC",
+            "C1-NAT",
+            "C1-SCALE",
+            "C2-UNFOLD",
+            "C2-HORIZON",
+            "C2-PERSIST",
+            "C3-ZI",
+            "C5-ADAPT",
+            "C1-INT-RAT",
+            "C2-ISO"
+        ]
+    );
+    for unused in [
+        "C2-FIREWALL",
+        "C4-HE",
+        "C5-ORGANS",
+        "C3-LIN",
+        "C5-COALIGN",
+        "C5-ATTN-COMP",
+        "C2-POSET",
+        "C3-MING-YU",
+        "C4-KAIWEI",
+    ] {
+        let n = report.nodes.iter().find(|n| n.node_id == unused).expect("node");
+        assert!(n.is_terminal, "{} gained outside uses; update the spec", unused);
+    }
+    for cited in ["C2-SURGERY", "C2-COVER", "C2-OPEN", "C3-TUI", "C4-DBLIND"] {
+        let n = report.nodes.iter().find(|n| n.node_id == cited).expect("node");
+        assert!(!n.is_terminal && !n.earns_leverage, "{} leverage status changed; update the spec", cited);
+    }
+
+    // The spec JSON must carry exactly these measurements.
+    for n in &report.nodes {
+        let id_key = format!("\"id\": \"{}\"", n.node_id);
+        let at = SPEC_JSON
+            .find(&id_key)
+            .unwrap_or_else(|| panic!("{} missing from compression_tree_v1.json", n.node_id));
+        let expected = format!(
+            "\"mdl_stats\": {{ \"c_def\": {}, \"uses\": {}, \"inline_total_cost\": {}, \"coalesced_total_cost\": {}, \"net_savings\": {}, \"leverage_ratio\": \"{}\", \"earns_leverage\": {}, \"measured\": true }}",
+            n.def_cost,
+            n.downstream_uses,
+            n.downstream_inline_cost,
+            n.downstream_coalesced_cost,
+            n.net_savings,
+            format_ratio_x100(n.leverage_ratio_x100),
+            n.earns_leverage
+        );
+        let node_text = &SPEC_JSON[at..];
+        let node_end = node_text.find("\n    }").unwrap_or(node_text.len());
+        assert!(
+            node_text[..node_end].contains(&expected),
+            "compression_tree_v1.json mdl_stats for {} is stale; expected {}",
+            n.node_id,
+            expected
+        );
+    }
+
+    assert_eq!(
+        report.total_expansion_ratio_x100,
+        report.total_expanded_nodes * 100 / report.total_kernel_nodes
+    );
+    assert!(report.total_expanded_nodes >= report.total_kernel_nodes);
+    assert_eq!(report.earning_node_count as usize, earning.len());
+
+    // ... and exactly these workspace totals.
+    let expected_totals = format!(
+        "\"totals\": {{\n      \"node_count\": {},\n      \"earning_node_count\": {},\n      \"c_def\": {},\n      \"uses\": {},\n      \"inline_total_cost\": {},\n      \"coalesced_total_cost\": {},\n      \"net_savings\": {},\n      \"workspace_kernel_nodes\": {},\n      \"workspace_expanded_nodes\": {},\n      \"workspace_expansion_ratio\": \"{}\"\n    }}",
+        report.nodes.len(),
+        report.earning_node_count,
+        report.total_def_cost,
+        report.total_downstream_uses,
+        report.total_downstream_inline_cost,
+        report.total_downstream_coalesced_cost,
+        report.total_net_savings,
+        report.total_kernel_nodes,
+        report.total_expanded_nodes,
+        format_ratio_x100(report.total_expansion_ratio_x100)
+    );
+    assert!(
+        SPEC_JSON.contains(&expected_totals),
+        "compression_tree_v1.json mdl_accounting.totals is stale; expected {}",
+        expected_totals
+    );
+}
+
+/// Razor (`Dao.Core.CausalCompression.zeroLeverageAliasNotOptimal` and `EarnsCoalescence`):
+/// (a) a trivial alias whose every use inlines to `c_inline <= c_ref = 1` node is rejected
+///     fail-closed, however often it is used (an unused one is a terminal and admitted);
+/// (b) a real (non-alias) contract with 0 or 1 outside use never earns:
+///     `c_def + k >= Σ c_inline`;
+/// (c) the same body reused often enough does earn.
+#[test]
+fn gate5_zero_leverage_alias_razor() {
+    const TRUE_SRC: &str = r#"
+        (立型 真|True 真归|True.rec (理) () : 理境
+          (构 真立|True.intro () : 真))
+    "#;
+    let elab = |src: String| {
+        let m = parse_module(&src, Skin::Zh).expect("parse razor module");
+        let mut budget = KernelBudget::default();
+        Elaborator::elaborate_modules(&[&m], &mut budget).expect("elab razor module")
+    };
+
+    // (a) Trivial alias: `别名 := 真` and its law's proof is the single node `真立`.
+    const ALIAS: &str = r#"
+        (立定 别名|alias (理) () : 理境 := 真)
+        (立律 别名立|alias_intro (理) () : 别名 := 真立)
+        (凝 [C-ALIAS : "别" | "C-ALIAS"] (辖 别名) (律 别名立))
+    "#;
+    let unused = verify_coalescence(&elab(format!("{}{}", TRUE_SRC, ALIAS)))
+        .expect("an unused alias is a terminal, not a defect")
+        .nodes[0]
+        .clone();
+    assert_leverage_identities(&unused);
+    assert!(unused.is_terminal);
+    assert_eq!(unused.downstream_uses, 0);
+    assert!(!unused.earns_leverage);
+    for uses in [
+        "(立律 用一|use_once (理) () : 真 := 别名立)",
+        "(立律 用甲|use_a (理) () : 真 := 别名立)
+         (立律 用乙|use_b (理) () : 真 := 别名立)
+         (立律 用丙|use_c (理) () : 真 := 别名立)
+         (立律 用丁|use_d (理) () : 真 := 别名立)
+         (立律 用戊|use_e (理) () : 真 := 别名立)
+         (立律 用己|use_f (理) () : 真 := 别名立)",
+    ] {
+        let ws = elab(format!("{}{}{}", TRUE_SRC, ALIAS, uses));
+        match verify_coalescence(&ws) {
+            Err(WenCoreError::Coalesce { node_id, msg }) => {
+                assert_eq!(node_id, "C-ALIAS");
+                assert!(msg.contains("zero-leverage alias"), "unexpected message: {}", msg);
+            }
+            other => panic!("trivial alias must fail closed, got: {:?}", other),
+        }
+    }
+
+    // (b), (c) A body worth naming: `大` is a 6-ary arrow, `大立` its 5-binder proof.
+    const BIG: &str = r#"
+        (立定 大|big (理) () : 理境 := (箭 真 真 真 真 真 真))
+        (立律 大立|big_intro (理) () : 大 := (函 ([a : 真] [b : 真] [c : 真] [d : 真] [e : 真]) 真立))
+        (凝 [C-BIG : "大契" | "C-BIG"] (辖 大) (律 大立))
+    "#;
+    let big_with = |uses: &str| {
+        let ws = elab(format!("{}{}{}", TRUE_SRC, BIG, uses));
+        let n = verify_coalescence(&ws).expect("coalesce big").nodes[0].clone();
+        assert_leverage_identities(&n);
+        assert!(n.downstream_uses == 0 || n.downstream_inline_cost > n.downstream_uses, "not an alias");
+        (ws, n)
+    };
+
+    // (b) 0 uses: terminal, no leverage.
+    let (_, zero) = big_with("");
+    assert!(zero.is_terminal);
+    assert_eq!(zero.downstream_uses, 0);
+    assert!(!zero.earns_leverage);
+    assert_eq!(zero.net_savings, 0);
+
+    // (b) 1 use: c_def + 1 >= c_inline, no leverage; the strict gate rejects it.
+    let (ws_once, once) = big_with("(立律 用一|use_once (理) () : (箭 真 真 真 真 真 真) := 大立)");
+    assert_eq!(once.downstream_uses, 1);
+    assert!(!once.is_terminal);
+    assert!(once.def_cost + once.downstream_uses >= once.downstream_inline_cost);
+    assert!(!once.earns_leverage);
+    assert_eq!(once.net_savings, 0);
+    assert!(matches!(
+        verify_coalescence_strict(&ws_once),
+        Err(WenCoreError::Coalesce { .. })
+    ));
+
+    // (c) Reused often enough, the same contract earns.
+    let (ws_many, many) = big_with(
+        "(立律 用甲|use_a (理) () : (箭 真 真 真 真 真 真) := 大立)
+         (立律 用乙|use_b (理) () : (箭 真 真 真 真 真 真) := 大立)
+         (立律 用丙|use_c (理) () : (箭 真 真 真 真 真 真) := 大立)
+         (立律 用丁|use_d (理) () : (箭 真 真 真 真 真 真) := 大立)
+         (立定 甲|ka (理) () : 理境 := (箭 大 大))
+         (立定 乙|kb (理) () : 理境 := (箭 大 大 大))",
+    );
+    assert_eq!(many.downstream_uses, 9);
+    assert!(many.earns_leverage, "{:?}", many);
+    assert!(many.net_savings > 0);
+    assert!(many.def_cost + many.downstream_uses < many.downstream_inline_cost);
+    verify_coalescence_strict(&ws_many).expect("an earning contract passes the strict gate");
+}
+
+/// Constants cited by a declaration's source (type + body / proof / constructor types).
+fn decl_consts(env: &Env, id: ConstId) -> Vec<ConstId> {
+    let Some(d) = env.get(id) else {
+        return Vec::new();
+    };
+    let mut terms: Vec<&Term> = vec![&d.ty];
+    match &d.kind {
+        DeclKindV2::Def { val, .. } => terms.push(val),
+        DeclKindV2::Theorem { proof } => terms.push(proof),
+        DeclKindV2::Inductive(info) => {
+            for &cid in &info.ctor_ids {
+                if let Some(cd) = env.get(cid) {
+                    terms.push(&cd.ty);
+                }
+            }
+        }
+        _ => {}
+    }
+    let mut out = Vec::new();
+    let mut stack = terms;
+    while let Some(t) = stack.pop() {
+        match t {
+            Term::Const(c, _) => out.push(*c),
+            Term::Sort(_) | Term::Var(_) => {}
+            Term::Pi { dom, cod, .. } => {
+                stack.push(dom);
+                stack.push(cod);
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push(dom);
+                stack.push(body);
+            }
+            Term::App(f, a) => {
+                stack.push(f);
+                stack.push(a);
+            }
+            Term::Let { dom, val, body } => {
+                stack.push(dom);
+                stack.push(val);
+                stack.push(body);
+            }
+            Term::Quote { inner, .. } => stack.push(inner),
+        }
+    }
+    out
+}
+
+/// `"predecessors"` of node `id` in `compression_tree_v1.json` (string scan, no JSON crate).
+fn spec_predecessors(id: &str) -> Vec<String> {
+    let key = format!("\"id\": \"{}\"", id);
+    let at = SPEC_JSON
+        .find(&key)
+        .unwrap_or_else(|| panic!("{} missing from compression_tree_v1.json", id));
+    let node = &SPEC_JSON[at..];
+    let node = &node[..node.find("\n    }").unwrap_or(node.len())];
+    let p = node
+        .find("\"predecessors\": [")
+        .unwrap_or_else(|| panic!("{} has no predecessors list", id));
+    let rest = &node[p + "\"predecessors\": [".len()..];
+    rest[..rest.find(']').expect("closing ]")]
+        .split(',')
+        .map(|x| x.trim().trim_matches('"').to_string())
+        .filter(|x| !x.is_empty())
+        .collect()
+}
+
+/// Every cross-contract dependency of the `.wenc` workspace (through any chain of
+/// uncontracted helpers) points to a strict ancestor in the spec DAG, so the contract
+/// dependency graph is a sub-order of `compression_tree_v1.json`'s topological order.
+#[test]
+fn gate6_contract_dependency_dag_matches_spec() {
+    let (ws, _) = elaborate_zh();
+
+    // Owner of every member (and every member inductive's ctors/recursor); no double ownership.
+    let mut owner: BTreeMap<ConstId, &str> = BTreeMap::new();
+    let mut members: BTreeMap<&str, Vec<ConstId>> = BTreeMap::new();
+    for c in &ws.coalesces {
+        let mut ms = Vec::new();
+        for sym in c.owns.iter().chain(c.laws.iter()) {
+            let id = ws.resolve_id(sym).expect("member");
+            ms.push(id);
+            if let Some(DeclKindV2::Inductive(info)) = ws.env.get(id).map(|d| &d.kind) {
+                ms.extend(info.ctor_ids.iter().copied());
+                ms.push(info.rec_id);
+            }
+        }
+        for &id in &ms {
+            if let Some(prev) = owner.insert(id, c.node_id.as_str()) {
+                assert_eq!(prev, c.node_id, "ConstId {} owned by both {} and {}", id, prev, c.node_id);
+            }
+        }
+        members.insert(c.node_id.as_str(), ms);
+    }
+
+    let mut violations = Vec::new();
+    for c in &ws.coalesces {
+        let me = c.node_id.as_str();
+        let mut deps: BTreeSet<&str> = BTreeSet::new();
+        let mut seen: BTreeSet<ConstId> = BTreeSet::new();
+        let mut work: Vec<ConstId> = members[me].clone();
+        while let Some(id) = work.pop() {
+            for target in decl_consts(&ws.env, id) {
+                match owner.get(&target) {
+                    Some(&o) if o != me => {
+                        deps.insert(o);
+                    }
+                    Some(_) => {}
+                    None => {
+                        if seen.insert(target) {
+                            work.push(target);
+                        }
+                    }
+                }
+            }
+        }
+
+        let mut ancestors: BTreeSet<String> = BTreeSet::new();
+        let mut frontier = spec_predecessors(me);
+        while let Some(a) = frontier.pop() {
+            if ancestors.insert(a.clone()) {
+                frontier.extend(spec_predecessors(&a));
+            }
+        }
+        assert!(!ancestors.contains(me), "{} is its own ancestor in the spec", me);
+        for &d in &deps {
+            if !ancestors.contains(d) {
+                violations.push(format!("{} -> {}", me, d));
+            }
+        }
+        println!("CONTRACT_DEPS {} -> {:?}", me, deps);
+        if me == "C4-HE" {
+            assert!(
+                !deps.contains("C5-ATTN-COMP"),
+                "C4-HE must not depend backwards on C5-ATTN-COMP"
+            );
+        }
+    }
+    assert!(
+        violations.is_empty(),
+        "contract dependencies outside the spec DAG's ancestor order: {:?}",
+        violations
+    );
+}

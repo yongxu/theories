@@ -1,0 +1,405 @@
+# 极小种子 → 生长压缩树：理想《文》第一性原理重构蓝图
+
+> **定位与机器事实源（SSOT）：** 本蓝图系统阐明如何把当前《文 4.0》从“拟古文言语法解析器 + 混合内置原语栈”，重构为一套**表示无关（Representation-Agnostic）的最优世界压缩 DAG（生长压缩树）**；并从第一性原理同时打通 **B（前形式本体张力）→ A（绝对不可约 `3+1` 构造内核）**，沿着严格无环的 **7 级依赖梯（`Tier 0 → Tier 6`）**，零黑盒地长出 `数 → 量（Value）→ 四律 → 子/蕴/临 → 生生不息 → 智能与压缩律`。
+>
+> - **机器 DAG 注册表（SSOT）：** [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json)（33 节点 `Tier 0 → Tier 6` 全量无环结构、双射句柄、`lean_anchors` 与 `mdl_stats` 实测数据）
+> - **零依赖静态核验器：** [`verify_compression_tree.py`](../../../wen/spec/verify_compression_tree.py)（在 `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` 下运行无裸 `assert`）
+> - **已合龙并行交付件（Track A / Track B）：**
+>   - **Track A（`Wen-Core` 空白核表示无关引擎与双射皮肤）：** [`daoli-wen-core`](../../../wen/crates/daoli-wen-core/Cargo.toml)、[`wen/wen-core/`](../../../wen/wen-core/00_c0_bootstrap.wenc)（`00..04` 五个 `.wenc` 模块；`6/6` Gate 验收全通、`135` 条纯 `S1` 定理整库导出 0 公理 Lean 4 并通过 `lean -DwarningAsError=true` + `2` 条 `S2/S3` 防火墙定理 + `24` 个凝结契约 `[模内已证]` + `[实测]`，契约依赖与本 DAG 祖先序一致；**`Tier 1–5` 全部 `24` 个 `0`-ax 节点已在 `Wen-Core` 内真证并实测**，`C4-YUAN`（`【立】` `S3`）与 `C5-CONT-BRIDGE`（`[条件]` `3`-ax `归图`）按设计留在纯 `S1` 之外）
+>   - **Track B（因果压缩与学习桥 Lean 形式化）：** [`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean)（`0`-ax `Init`-only，4 剃刀 + 5 母定理）、[`CompressionBridge.lean`](../../../formal/Dao/Learning/CompressionBridge.lean)（Rank 2 神经网络学习桥 `[模内已证]`）
+>
+> **认识论地板（依 [`AGENTS.md`](../../../AGENTS.md) 规则 1、2、4）：** 全文严格标注每条判断的真实地位——**`[模内已证]`**（Lean 4 或 `daoli-kernel-v2` 机器核验，明注零公理或 Mathlib 3 公理）、**`[实测]`**、**`[条件]`**、**`[论证]`**、**`[开放]`** 与 **`【立】`**（[`THEWAY.md`](../../../THEWAY.md) 公开规范立场）。**诚实是地板，不是目标。**
+
+---
+
+## 导言：定位、核心判准与仓内诚实基线
+
+### 1. 理想《文》是什么？
+我们寻找的《文》，不是古人使用过的自然文言，也不是一套固定死的词典。它的真实本体是一张**随世界因果展开而生长的、表示无关的最优压缩有向无环图（Core Compression DAG）**：
+- **压缩点（Compression Point）才是实体**：图上的每个节点是一条经过构造并自证接口的跨尺度规律或结构枢纽。
+- **字词只是指针句柄（Handle）**：单字汉字（如 `数`、`量`、`境`、`蕴`、`子`、`和`）、极简英文词或数学记号，只是贴在同一个压缩点上的**双射可换标签（α-invariant skin）**——把所有中文标签双射置换成英文，底下的构造、依赖与证明 100% 不变。
+
+### 2. 三步凝结律：什么才有资格“变成一个新字”？
+在《文》里，一个概念不是因为好听或常见就单占一个字位，而是必须走完三步闭环：
+1. **零黑盒构造（Zero-Blackbox Genesis）**：只能由低层已凝结节点构造出来，绝不从宿主编程语言（Rust/Python）或外部常识词典偷渡语义；
+2. **凝结自证接口（Self-Proved Interface）**：必须在核心内真证出它所承诺的泛性质、不变量或代数公理（例如：只有当自己构造出来的 `自然数` 被证成满足 `量` 的全部公理时，它才真正“变成”一个合法的 `value / 量`）；
+3. **压缩增益与复用（MDL Coalescence）**：封成节点后，上层无需再重复展开其内部构造细节，带来显著的描述长度下降与跨领域扇入复用。
+
+这在信息论上是最小描述长度（MDL）凝结，在我们的本体论里恰好就是 **`闭蕴成象 → 涌现之子`**。**“造一个新字”与“涌现一个活单元 `子`”是同一枚构造规律的两面。** `[论证]`
+
+### 3. 仓内现状的诚实基线（直接核对源码）
+在设计重构蓝图前，先把今天仓库里真正落地与尚未打通的边界摊开：
+- **100% 已真证的主干（Lean 4）**：[`Dao.Core`](../../../formal/Dao/Core.lean) 全部模块、[`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) 与 [`Dao.Alignment.CoAlignment`](../../../formal/Dao/Alignment/CoAlignment.lean) 均为 **`0` 公理（仅 `Init`）** 机器核验通过；[`Dao.Analysis`](../../../formal/Dao/Analysis.lean) 及连续学习/对齐模块在标准 Mathlib `3` 公理下核验通过。
+- **100% 真实的 0 公理微核（Rust/WASM）**：[`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/term.rs) 与 [`env.rs`](../../../wen/crates/daoli-kernel-v2/src/env.rs) 已经是一套货真价实的 `0` 公理 `μCIC + Quote(述) + WallTaint(格) + PrecondHeader` 校验器；[`tactic_engine.rs`](../../../wen/crates/daoli-wen4-elab/src/tactic_engine.rs) 已能让如 [`25_dep_tactics_list_tree_induction.wen4`](../../../wen/tests/wen4_corpus/25_dep_tactics_list_tree_induction.wen4) 与 [`26_dep_tactics_logic_cut_cases.wen4`](../../../wen/tests/wen4_corpus/26_dep_tactics_logic_cut_cases.wen4) 走通真实依赖类型归纳证明。
+- **传统 `wen4` 栈还卡住的两处真缺口（绝不粉饰）**：
+  1. **内置黑盒预装**：[`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 在 Rust 外壳里预装了 `Bool`、`Nat`、`DLe`、`Rat` 等类型与引理，尚未交还给《文》源文件自身从极小种子白手构造；
+  2. **古文壳拖慢通用证明器，导致骨架退化**：[`elab.rs`](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L4119) 在处理 [`文理四律.wen4`](../../../wen/wen4-li/文理四律.wen4)、[`文理子蕴.wen4`](../../../wen/wen4-li/文理子蕴.wen4)、[`归约保义.wen4`](../../../wen/wen4-meta/归约保义.wen4) 等多态高阶/记录投影定理时，大量退回到 [`build_relational_skeleton_ty_and_proof`](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L7165-L7260)——把命题压成恒真连接词骨架（如 `(P <-> Q) -> (P <-> Q)`），再用恒等函项过核。
+
+**本蓝图的使命，就是从最底层的 `B → A` 重立骨架，让《文》卸掉古文虚词包袱与 Rust 黑盒拐杖，走通一条干干净净的自证生长之路。**
+
+---
+
+## 第一部分 · 寻底（`B → A`）：从前形式母张力到不可约 `3 + 1` 最底核
+
+### 1.1 `L_{-1}` 前形式母张力（`B` · 一元出发点） `[论证]` + `[开放]`
+
+在任何语法、数字与公理出现之前，复杂适应系统与宇宙展开只有一道原初张力（即总纲所称 **`一动`** 的两面）：
+
+> **流变展开（Unfolding · 关联贯通、生成变化） $\;\longleftrightarrow\;$ 有限立界（Distinction · 切分划界、驻留成象）**
+
+为什么既不能只有“无边界的混一”，也不能只有“无关联的碎裂”？我们自己在零公理内核里已经给出了两端的冷硬反例 `[模内已证]`：
+- **纯无边界混一（退化单点 / `const`）**：所有态塌成同一个点，信息熵与因果杠杆均为零，无法区分彼此，无规律可压缩；
+- **纯无关联乱序（加密混沌 `scramblingBitCubeWitness`）**：在 [`Dao.Core.AdaptiveHorizons`](../../../formal/Dao/Core/AdaptiveHorizons.lean) 里，`cryptographicChaosForbidsQuotient` 与 `nflOffSampleInvolutionWall` 证明：一旦微观动力学把所有观察切片彻底打散，任何有限宏观商空间都不存在，任何局部样本都零可压缩性；
+- **唯中间窄廊才有“活的压缩”**：[`Dao.Core.ImpermanentBecoming`](../../../formal/Dao/Core/ImpermanentBecoming.lean) 中的 `livingImpermanenceCorridorWitness` 刻画了夹在“绝对死僵（`恒僵`）”与“纯随机乱序（`纯乱`）”之间的窄廊——**既有局部可保持的边界（区分），又有跨边界的关系迁移（展开）**。这正是“世界为什么可压缩”的前形式起点。
+
+### 1.2 从 `B` 投影到 `A`：为何“区分 + 展开”必然投影为 `3 + 1` 最底核？ `[论证]` + `[模内已证]`
+
+把前形式张力 `立界 × 展开` 落到可由机器零公理核验的构造形式底座上，我们会发现一个令人惊喜的收缩：**连“5–6 个基础原语”（`Sort / Π / Σ / μ-ν / Eq / ¬`）其实还可以继续向下压扁——一直压到恰好 `3` 个不可约构造内核机制 + `1` 个不可约外部认识论隔离壳（记作 `3 + 1` 绝对底核）**，而这 `3 + 1` 个机制，恰好与 [`daoli-kernel-v2`](../../../wen/crates/daoli-kernel-v2/src/term.rs) 的底层数据结构一一严丝合缝。
+
+```mermaid
+flowchart TB
+  L_NEG1["L₋₁ 前形式母张力: 展开(流变贯通) ↔ 立界(有限切分)"]
+  L_NEG1 -->|"承载区分域 + 阻断同层自指"| K0_SORT["K0-SORT: 宇宙分层 Sort u & 严序述 Quote(v < n)"]
+  L_NEG1 -->|"展开为依赖态射与抽象应用"| K0_PI["K0-PI: 依赖函数 Π / λ / App / Let"]
+  L_NEG1 -->|"有界生成与枝分归纳基底"| K0_IND["K0-IND: 严格正归纳族 Ind / Rec"]
+  L_NEG1 -->|"有限主体无法从纯推理自封真伪与善恶"| K0_WALL["K0-WALL: 四壁正交护栏 WallTaint(理·验·愿·闻·运) + PrecondHeader"]
+```
+
+这 `3 + 1` 个底层机制的数学本质如下：
+
+1. **`K0-SORT` · 宇宙分层与跨层引用（`Sort u` + `述: v < n`）**
+   - **来自何处**：“立界”首先把**世界载体/对象（`Type u = Sort (u+1)`）**与**关于对象的判断/证明（`Prop = Sort 0`）**区分开来；而当一个系统要把“判断与证明本身”也当成对象来讨论时，Lawvere 笛卡尔对角化（[`Dao.Core.Openness`](../../../formal/Dao/Core/Openness.lean) `gapUnsaid`）和 Girard 悖论强制要求层级必须严格递增（`v < n`）。
+   - **对应硬件**：[`Term::Sort(Level)`](../../../wen/crates/daoli-kernel-v2/src/term.rs#L61) 与 [`Term::Quote { meta_stratum, target_stratum, .. }`](../../../wen/crates/daoli-kernel-v2/src/term.rs#L82-L86)。
+
+2. **`K0-PI` · 依赖函数与局域绑定（`Π / λ / App / Let`）**
+   - **来自何处**：“展开”在单步里就是态射 `A → B`；当目标域本身依赖前提或情境状态 `x : A` 时，自然推广为**依赖积 `Π (x : A), B x`**。
+   - **一刀吞并五件表层词**：它同时就是静态映射（`映`）、全称量化（`凡`）、条件蕴涵（`若…则`）、函数抽象（`λ`）与施用（`App`）——无需单独给 `者` 或 `投` 设原语。
+
+3. **`K0-IND` · 严格正归纳族（`Ind / Rec`）**
+   - **来自何处**：一切离散分枝、构造配对、等同见证与良基有穷展开，本质上都是“按构造规则生成最小闭合族”。只要底层提供**严格正归纳定义与消除器（`InductiveInputV2`）**，加上 `Sort 0` 的非直谓性（impredicativity），下面 `7` 个看似独立的“原语”**全部自动退化为 `K0-IND` 的特例**：
+     - **`⊥`（`False`）** = `0` 个构造子的归纳族；于是 **`非 P`（`¬P`）直接定义为 `P → ⊥`**，零单独原语！
+     - **`⊤`（`Unit / True`）** = `1` 个无参构造子的归纳族；
+     - **`然否`（`Bool`）** = `2` 个无参构造子的归纳族（`1 + 1`）；
+     - **`分`（`A + B / P ∨ Q`）** = `2` 个单参构造子的参数化归纳族（注：[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean) 已用 `HeytingFive` 证出 `分` 不能由 `{⊥, ⊤, ∧, →, ¬}` 定义，但**`K0-IND` 统一生成了 `分` 与 `合` 双方**！）；
+     - **`合 / 有`（`Σ (x:A), B x` / `A × B` / `∃ x, P x`）** = `1` 个多参构造子的归纳族；
+     - **`同`（`Eq A x y`）** = `1` 个索引构造子 `refl` 的归纳族（等价于 Lawvere 对角左伴随 $\Sigma_\Delta(\top)$）；
+     - **`数`（`Nat`）、`表`（`List`）、`树`（`Tree`）、`轨`（`Trace`）、`可达`（`Acc`）、`不逾`（`DLe`）** = 带递归参数的归纳族；
+     - **惊人的减法——连 `Gfp`（`极_ν`，最大不动点）都不需要单独的余归纳内核原语！** 在 [`Persistence.lean`](../../../formal/Dao/Core/Persistence.lean) 中，`Gfp F x := ∃ K : S → Prop, (∀ y, K y → F K y) ∧ K x` 是直接用 **`K0-SORT(Prop) + K0-PI + K0-IND(Exists/And)`** 零公理构造出来的！
+
+4. **`K0-WALL` · 外部四壁正交格与开放条件头（`WallTaint` + `PrecondHeader`）**
+   - **为什么无法从前 3 个逻辑机制里推导出来？** 因为纯构造类型论内部没有“有限观测经验”、“非强迫规范价值”、“外来未经核传闻”和“可能不停机的一般计算”的概念。
+   - **硬件落地**：[`WallTaint`](../../../wen/crates/daoli-seed/src/canon.rs#L75-L81) 四比特正交并半格（`理` 纯底 vs `验 [S2] / 愿 [S3] / 闻 [U] / 运 [Eff]`）以及只能经核检 `RankProof` 才放行的 [`RankProof`](../../../wen/crates/daoli-kernel-v2/src/env.rs#L27-L37)（`运 → 用`）。
+
+### 1.3 不可约性反证：为什么不能再少于 `3 + 1`？ `[论证]` + `[模内已证]`
+
+| 试图删去哪一根 | 立刻塌成什么病态 | 依据与见证 |
+| :--- | :--- | :--- |
+| 删 **`K0-SORT`**（变成无类型 $\lambda$ / SKI） | 出现不动点自指悖论 $Y (\neg)$，一切命题皆可证（`悖`） | Curry 悖论 / 无层阶同格对角自指 |
+| 删 **`K0-PI`**（只剩静态代数和） | 无法表达依赖上下文的条件转化、高阶映射与全称量化 | 无法写出状态转移函子或泛性质 |
+| 删 **`K0-IND`**（退化为纯 System F 多态 $\lambda$ 演算） | Church 编码无法证明归纳原理与 Peano 第三公理 `0 ≠ succ n`，也就造不出真正的 `数` 与 `分` | 构造类型论标准边界（`HeytingFive` 分离亦见于 [`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)） |
+| 删 **`K0-WALL`**（纯裸类型论） | 有限样本 `验` 冒充永恒安全、价值偏好 `愿` 冒充物理定理、无穷死循环 `运` 借 `⊥` 搞假证明 | [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)（`验 ⊭`、`独 ⊭`）与停机壁垒 |
+
+> **诚实边界 `[开放]`：** 以上 `3 + 1` 极小性是在**构造性依赖类型论 / 纤维超教义（`μCIC`）**范式内的结论。至于现实物理世界中的“时空局域性、量子非对易性以及逻辑区分本身”是否还能从一个更深的前几何物理底座涌现，依然属于真正的基础科学 **`[开放]`** 问题。
+
+---
+
+## 第二部分 · 种子层减法审计：解剖现有 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 全量算子
+
+现有 `05-wen4-first-principles` 正典把 **底核机制、已构造数学对象、物理/数值切片、以及中文表面组合子** 混排在同一个平面里。按第一性原理重新分层审计如下：
+
+### Group A · 真正的 `Tier 0` 不可约内核机制（`3 + 1`）
+
+| 现正典符号 | 现分类 | 新归属 | 裁定理由 |
+| :--- | :--- | :--- | :--- |
+| **`域`** (`Sort u`) · **`述`** (`Quote_{v<n}`) | `L0` | **`K0-SORT`** | 载体宇宙分层与严格跨层引用，`v < n` 阻断自指。`域` 是 `Sort u` 载体的表层词 |
+| **`映`** (`f:X→Y`) · **`凡`** (`Π / ∀`) | `L0` | **`K0-PI`** | 依赖积同时覆盖静态态射与全称量化，合为同一内核构造 |
+| **`合 / 有 / 分 / 同 / 极_μ`** | `L0` | **`K0-IND`** | 全部由单一严格正归纳机制统一生成，无需分别写死为多套独立内核规则 |
+| **`理 / 验 / 愿 / 闻 / 运`** | `格` 四壁 | **`K0-WALL`** | 不可约认识论与停机隔离半格，硬锁 `验 ⊭`、`独 ⊭`、`闻不入理`、`运` 隔离 |
+
+### Group B · 从旧 `L0` 下放为“在《文》内构造出的压缩点”（`Tier 1–3`）
+
+| 现 `L0` 符号 | 新归属 | 如何从 `Tier 0` 零黑盒构造出来？ |
+| :--- | :--- | :--- |
+| **`非`** (`~P`) | **`Tier 1`** (`C1-LOGIC`) | `K0-IND` 构造空类型 `⊥`，再由 `K0-PI` 定义 `P → ⊥`，零独立原语 |
+| **`极_ν`** (`Gfp`) | **`Tier 2`** (`C2-PERSIST`) | 在 `Sort 0` 上由 `∃ K, (∀ y, K y → F K y) ∧ K x` 构造，零独立余归纳原语 |
+| **`量`** (`OrderedScale`) + `(零, 益, 不逾, 一)` | **`Tier 1`** (`C1-SCALE`) | 用 `Σ` 构造带公理包的结构体（载体 + 零 + 加法 + 预序 + 单位 `一`），并由 `自然数` 自证实例化 |
+| **`境`** (`p : S → B`) + **`蕴`** | **`Tier 2`** (`C2-HORIZON`) | 任意 `K0-PI` 映射 `p : S → B` 自动诱导出核等价 `p s₁ = p s₂` 与原像纤维 `Σ s, p s = b`（即 `蕴`） |
+| **`动`** (`T : S → S` / `R : S → S → Prop`) | **`Tier 2`** (`C2-UNFOLD`) | `S → S → Prop` 关系及其自反传递闭包 `Trace`（`K0-IND`） |
+| **`施`** (`do(a)`) | **`Tier 2`** (`C2-SURGERY`) | 带通道映射与写足迹隔离谓词 `¬ CausalScope i j` 的结构化算子记录 |
+| **`覆`** (`CoverSite`) | **`Tier 2`** (`C2-COVER`) | 局部贴片族、相容条件与余锥粘合结构（[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)） |
+
+### Group C · 特定数值/物理切片压缩点（驻留 `Tier 1.5 / 2.5` 或显式 `归图` 桥，绝不进 `Tier 0`）
+
+| 现正典符号 | 新归属 | 真实地位拆分 |
+| :--- | :--- | :--- |
+| **`先 · 隔 · 互饲`** | **`Tier 2`** (`C2-POSET`) | 100% 零公理构造于偏序与有理小增益之上（[`CausalPosetAndFeedback.lean`](../../../formal/Dao/Core/CausalPosetAndFeedback.lean)），属标准 `Tier 2` 异步因果压缩点 |
+| **`混 · 并`**（`F5`） | **`Tier 1.5` + `归图`** | 有限有理单形混合与张量积在 `C1-INT-RAT` 上 **0 公理完全可构**；与测度论实值 KL/Pinsker 的等度对齐通过 `归图` 接 [`RationalStochasticSlice.lean`](../../../formal/Dao/Analysis/RationalStochasticSlice.lean) |
+| **`导 · 夹 · 逼 · 指 · 取对`**（`F7`） | **`Tier 1.5` + `归图`** | 代数对偶环 `导`（[`DifferentialRing.lean`](../../../formal/Dao/Core/DifferentialRing.lean)）与有理区间 `夹/逼` 为 **0 公理纯构造**；超越函数 `指 (e^x)` / `取对 (ln y)` 严格有理界接 [`RationalIntervalSlice.lean`](../../../formal/Dao/Analysis/RationalIntervalSlice.lean) |
+| **`对易 · 扰测 · 换位 · 序守 · 溯复`**（`F6`） | **`Tier 2.5` + `归图`** | 基于 `C1-INT-RAT` 的 4 元扩域 `ℚ(√2, i)` 有限矩阵代数可纯构造；无限维 Hilbert 空间/量子信息定理通过 `归图` 接 [`QuantumExactSlice.lean`](../../../formal/Dao/Analysis/QuantumExactSlice.lean) |
+
+### Group D · 表面语法皮肤 vs 内生高阶压缩点（彻底剥离“古文解析税”）
+
+- **剥离到 `Tier 6` 表面投影皮肤（不入 Core DAG）**：`所 · 者 · 使/令 · 以 · 于 · 其 · 倒装`（以及词法糖 `且/或/若…则`）。它们是“如何用优雅无括号古典文言把 Core DAG 念出来”的**双射表面组合子（中文皮肤）**；换用极简英文皮肤（`such_that`, `who`, `cause`, `via`, `at`, `it`），底层节点零变化。
+- **保留为真高阶构造/机制的节点**：
+  - `用` = 内核原生的 `RankProof` 升格门控（`Tier 0/2`）；
+  - `循` = `Ind.rec`（证明内良基归纳）与 `Exec` 有界循环（`Tier 0`）；
+  - `临` = `Tier 3` 涌现大 `子` 的有界低耗反事实沙箱；
+  - `退` = `Tier 3` 只增纪年退场账本；
+  - `喻` = `Tier 3` 带双账本 `(契, 裂蕴, 量容)` 的松弛函子；
+  - `开维` = `Tier 4` 三票跨阶升维协议（`StageOpenCert`）；
+  - 六裁决 `定 · 闭 · 缺 · 悖 · 退 · 逾` = 纤维求解器与 `PrecondNode` 对话界面输出标签。
+
+---
+
+## 第三部分 · 七级生长压缩树（`Tier 0 → Tier 6`）全景依赖图与规格卡
+
+> 以下 33 节点结构、前驱有向边与 `zh_handle ↔ en_handle` 双射映射均以 [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json) 为机器单一事实源（SSOT）。
+
+### 3.1 全景无环依赖图（`L_{-1} → Tier 0 → Tier 6`）
+
+```mermaid
+flowchart TD
+  L_NEG1["L₋₁: 展开 ↔ 立界"] --> T0["Tier 0 · 3+1 极小种子 (K0-SORT · K0-PI · K0-IND · K0-WALL)"]
+
+  T0 --> C1_LOG["C1-LOGIC: ⊥/⊤/然否/非/分/合/有/同"]
+  C1_LOG --> C1_NAT["C1-NAT: 数 (Peano 零/继 · 算术 · 不逾)"]
+  C1_NAT --> C1_SCALE["C1-SCALE: 量 (OrderedScale + 单位一 · 数自证入量)"]
+  C1_SCALE --> C1_RAT["C1-INT-RAT: 整/有理数/二进区间"]
+
+  C1_LOG --> C2_UNF["C2-UNFOLD: 动 (Process/Trace/Box/Closed)"]
+  C1_NAT --> C2_UNF
+  C1_LOG --> C2_HOR["C2-HORIZON: 境/蕴/裂蕴 (FiberSplit)"]
+  C2_UNF --> C2_HOR
+  C2_HOR --> C2_SURG["C2-SURGERY: 施 (写隔离干预)"]
+  C2_HOR --> C2_ISO["C2-ISO: 归·契·属 (第一同构与迁律)"]
+  C2_SURG --> C2_ISO
+  C2_PER --> C2_ISO
+  C1_SCALE --> C2_PER["C2-PERSIST: 极/守耗 (Gfp/Lfp/CutAt)"]
+  C2_UNF --> C2_PER
+  C2_HOR --> C2_PER
+  C1_SCALE --> C2_COV["C2-COVER: 覆/环贯/环戾/反排序/鸽笼"]
+  C2_HOR --> C2_COV
+  C2_PER --> C2_COV
+  C2_PER --> C2_POSET["C2-POSET: 先/隔/互饲 (类空与小增益)"]
+  C1_SCALE --> C2_POSET
+  C2_HOR --> C2_OPEN["C2-OPEN: 展 (Lawvere 对角/OpenLocus)"]
+  C2_HOR --> C2_FW["C2-FIREWALL: 二不推 (验 ⊭ · 独 ⊭)"]
+  T0 --> C2_FW
+
+  C2_PER --> C3_ZI["C3-ZI: 子 (五判准活单元 · 自相似嵌套)"]
+  C2_COV --> C3_ZI
+  C2_ISO --> C3_ZI
+  C3_ZI --> C3_LIN["C3-LIN: 临 (P2×P3 界内生反事实沙箱)"]
+  C2_OPEN --> C3_LIN
+  C2_HOR --> C3_MING["C3-MING-YU: 名/喻 (α-不变量名 & 双账松弛函子)"]
+  C3_ZI --> C3_MING
+  C2_PER --> C3_TUI["C3-TUI: 退 (时序退场 · 纪年不生假悖)"]
+  C2_HOR --> C3_TUI
+
+  C3_ZI --> C4_DB["C4-DBLIND: 双盲 (蕴_世 × 蕴_心)"]
+  C2_OPEN --> C4_DB
+  C4_DB --> C4_HE["C4-HE: 和 vs 齐同 (复调互镜 · 带牙护界)"]
+  C2_COV --> C4_HE
+  C4_HE --> C4_KW["C4-KAIWEI: 开维 (三票开放升维)"]
+  C2_OPEN --> C4_KW
+  C2_FW --> C4_YUAN["C4-YUAN: 愿 【立】 (THEWAY.md 自由承担)"]
+
+  C2_HOR --> C5_AC["C5-ATTN-COMP: 注/缩 (切面交集 · 容迫压缩)"]
+  C2_COV --> C5_AC
+  C4_KW --> C5_AC
+  C1_RAT --> C5_AC
+  C5_AC --> C5_AD["C5-ADAPT: 适/局组 (局组破指数墙 · 轨道降维)"]
+  C2_ISO --> C5_AD
+  C5_AD --> C5_ORG["C5-ORGANS: 神经机官 (RelationalGenesis 0-ax)"]
+  C3_ZI --> C5_ORG
+  C4_HE --> C5_ORG
+  C4_HE --> C5_COAL["C5-COALIGN: 敞镜/三难 (CoAlignment 0-ax)"]
+  C3_LIN --> C5_COAL
+  C3_TUI --> C5_COAL
+  C1_RAT --> C5_BR["C5-CONT-BRIDGE: 连续分析桥 [归图] (Mathlib 3-ax)"]
+  C5_ORG --> C5_BR
+
+  C5_ORG --> C6_CO["C6-COALESCE: 凝结入树与向下折叠协议"]
+  C2_OPEN --> C6_CO
+  C5_COAL --> C6_SYM["C6-SYMBIOSIS: 神经提案 × 《文》因果沙箱共生"]
+  C3_LIN --> C6_SYM
+  T0 --> C6_SKIN["C6-SKIN: Core DAG ↔ 单字《文》 ↔ 极简英文双射皮肤"]
+  C3_MING --> C6_SKIN
+```
+
+### 3.2 `Tier 0` · 极小种子（4 个内核机制）
+
+| ID + 双射标签 | 前驱 | 零黑盒构造 | 凝结自证接口 | 压缩增益 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`K0-SORT`**<br>`文`: 域阶/述<br>`EN`: `Sort/Quote`<br>`Math`: `Sort u`, `Quote_{v<n}` | `L_{-1}` | 内核内置宇宙层级序列 `Sort 0 (Prop), Sort 1 (Type 0), ...` 与严格分层引用项 `Quote(v < n)` | 类型检查器强制层级无环 `level_leq` 与 `target_stratum < meta_stratum` | 以 1 条宇宙规律防止一切同层自指悖论，同时提供通用跨层元理论接口 | `daoli-kernel-v2` ([`term.rs`](../../../wen/crates/daoli-kernel-v2/src/term.rs#L61-L86), [`level.rs`](../../../wen/crates/daoli-kernel-v2/src/level.rs))；`[模内已证]` |
+| **`K0-PI`**<br>`文`: 凡/映<br>`EN`: `Pi/Fun`<br>`Math`: `Π(x:A), B x` | `L_{-1}` | 依赖函数类型、λ 抽象、应用与局部 `Let` 绑定 + 归约转换规则（$\beta/\zeta/\delta$） | 归约合流、类型保持、替代引理（内核判定 `is_def_eq_with_ctx`） | 单一原语吞并态射 `映`、全称 `凡`、条件 `→`、抽象 `λ` 与施用 `App` | `daoli-kernel-v2` ([`check.rs`](../../../wen/crates/daoli-kernel-v2/src/check.rs))；[`归约保义.wen4`](../../../wen/wen4-meta/归约保义.wen4) 暂仍部分 `骨架占位` |
+| **`K0-IND`**<br>`文`: 归族<br>`EN`: `Ind/Rec`<br>`Math`: Strict-pos Inductive | `L_{-1}` | 声明严格正归纳族与构造子，内核自动生成归纳/分支消除器 `Rec`（单核大消去遵循 subsingleton 门禁） | 严格正性校验 + 归约律 `ι`-reduction + 无交造子分离（构造子不等） | 统一生成逻辑联结词、余积 `分`、依和 `合/有`、等式 `同`、以及 `数` 与所有树表 | `daoli-kernel-v2` ([`env.rs`](../../../wen/crates/daoli-kernel-v2/src/env.rs))；[`25_dep_tactics_list_tree_induction.wen4`](../../../wen/tests/wen4_corpus/25_dep_tactics_list_tree_induction.wen4) `[模内已证]` |
+| **`K0-WALL`**<br>`文`: 格壁<br>`EN`: `WallTaint/Precond`<br>`Math`: `(S1..Eff)` + `PrecondHeader` | `L_{-1}` | 四维布尔并半格 `{理, 验, 愿, 闻, 运}` + 只升格不洗白规则（唯 `RankProof` 可消 `运 → 用`） | `WallTaint.join` 单调性；非 `纯理` 禁导 `0`-ax `Init` Lean 定理 | 把认识论出处、规范边界与停机隔离直接焊死在证明证书信封内 | `daoli-kernel-v2` ([`taint.rs`](../../../wen/crates/daoli-kernel-v2/src/taint.rs), [`precond.rs`](../../../wen/crates/daoli-kernel-v2/src/precond.rs))；`[模内已证]` |
+
+### 3.3 `Tier 1` · 基础构造与“数 → 量（Value）”创生
+
+数（步数/计数）和量（可比广延 `value`）在 `C1-NAT → C1-SCALE` 之间完成一次**构造跃迁**：
+
+| ID + 双射标签 | 前驱 | 零黑盒构造 | 凝结自证接口 | 压缩增益 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`C1-LOGIC`**<br>`文`: 空单然否非分合有同<br>`EN`: `LogicPrimitives`<br>`Math`: `False, True, Bool, ¬, ∨/+, ∧/×, ∃/Σ, =` | `K0-SORT`<br>`K0-PI`<br>`K0-IND` | 全由 `K0-IND` 生成：`False`(0造子)、`True`(1造子)、`Bool`(2造子)、`Not P := P → False`、`Sum/Or`(2造子)、`Prod/And/Exists/Sigma`(1造子)、`Eq A a b`(1索引造子 `refl`) | ① `true ≠ false`（然否分离）<br>② `Eq` 对称/传递/替换律<br>③ `Sum` 左右单射且异枝（独立于 `{∧,¬}`） | 提供全部构造性逻辑与数据结构积木，同时零依赖宿主 `bool`/`==` | Lean `Init` 全证；[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean) (`HeytingFive`)；Track A `wen-core` 替代 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) |
+| **`C1-NAT`**<br>`文`: 数<br>`EN`: `Nat`<br>`Math`: `μX. 1 + X` (`zero \| succ`) | `K0-IND`<br>`C1-LOGIC` | 归纳定义 `Nat := zero \| succ Nat`；用 `Nat.rec` 定义 `add, mul, pred, sub`；定义归纳序 `DLe` (`不逾`: `refl \| step`) 与 `dlt` (`严不及`) | ① `succ n ≠ zero` & `succ` 单射<br>② `add` 结合/交换/右零 & `add_le_add`<br>③ 良基数学归纳原则（无循环） | 把“同一展开步的有限重复计数”凝结为离散步数载体；彻底脱离 `i64/u64` 位宽截断 | [`Arithmetic.lean`](../../../formal/Dao/Core/Arithmetic.lean) (`leDest`, `existsAddOfLe`)；Track A 空白内核零预装自证 |
+| **`C1-SCALE`**<br>`文`: 量<br>`EN`: `OrderedScale/Value`<br>`Math`: `(Carrier, 0, +, ≤, 1)` | `C1-LOGIC`<br>`C1-NAT` | 用 `Σ` 构造接口结构 `OrderedScale`：载体 `V`、零元 `零`、加合 `益`、预序 `不逾`、最小正单位 `一`，及消去律/单调性/非零下界公理字段 | ① **`Nat` 满足 `OrderedScale`（`数` 自证入 `量`！）**<br>② `一` 强制有限步耗竭（防 Zeno 无补半减假活）<br>③ 证出**加性不被偏序唯一决定**（饱和加 ≠ `max`） | **Value 创生枢纽**：任何新造对象只要证成满足 `C1-SCALE` 接口，就瞬间继承所有 `P2/P3` 存耗、DPI 与余量定理 | [`Persistence.lean`](../../../formal/Dao/Core/Persistence.lean) (`OrderedScale`)；[`文理四律.wen4`](../../../wen/wen4-li/文理四律.wen4) 暂占位；Track A 在空白内核自证入量 |
+| **`C1-INT-RAT`**<br>`文`: 整/理数/区间<br>`EN`: `Int/Rat/Interval`<br>`Math`: `ℕ×ℕ/~`, `ℤ×ℕ⁺/~`, `[lo,hi]` | `C1-NAT`<br>`C1-SCALE` | 用商对 `(a, b)` 构造 `Int` 与 `Rat`；构造二进向外取整区间 `[lo, hi]` 与双对偶环 `DualNumber R` | ① `Rat` 满足 `OrderedScale` 除离散 `一` 外的有序可加律<br>② Zeno $2^{-(t+1)}$ 在有理尺度下永不归零（反向证 `一` 不可省）<br>③ `DualNumber` 满足 Leibniz 律 | 零浮点承载概率单形 `F5`、精确微导 `导`、区间 `F7` 与复扩域 `F6` | [`DifferentialRing.lean`](../../../formal/Dao/Core/DifferentialRing.lean) (`0`-ax)；[`文理子蕴.wen4`](../../../wen/wen4-li/文理子蕴.wen4) 暂占位 |
+
+> **关键点破：** 在上述构造中，“`数` 变成 `value`”不是同义反复，而是一次精确的**对象凝结**：
+> - `C1-NAT` 是**展开节拍的计数**（`极_μ` 的自由生成元）；
+> - `C1-SCALE` 是**可叠加比较的价值/代价结构**（`合 + 境` 下的有序幺半群接口）；
+> - 当 `C1-NAT` 证明自己实现了 `C1-SCALE` 的全套公理时，离散步数才真正获得了**不可逆消耗与可加衡量的“值”**。反过来，只要另一种载体（如区间、有理概率质量、多维向量锥）同样自证接入 `C1-SCALE`（或 `QuasiDist`），它就同样成了《文》里的合法 `value`。
+
+### 3.4 `Tier 2` · 四律母结构与 `二不推`（全仓 `0`-ax 定理底座）
+
+| ID + 双射标签 | 前驱 | 零黑盒构造 | 凝结自证接口 | 压缩增益 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`C2-UNFOLD`**<br>`文`: 动/闭<br>`EN`: `Process/Closed`<br>`Math`: `R:S→S→Prop`, `Box R P` | `C1-LOGIC`<br>`C1-NAT` | 定义 `Process S A`、`Trace P s tr t`（`K0-IND`）、`Reach`、`Box R P x := ∀ y, R x y → P y`、`Closed R P := ∀ x, P x → Box R P x` | ① `boxMono` 单调性<br>② `closed_iff_postFixed`：一步闭 ⇒ 全程可达路径不变 | 把“所有沿时间轨迹的不变量归纳”折叠为一步 `Closed R P` 检验 | [`Unfolding.lean`](../../../formal/Dao/Core/Unfolding.lean)、[`Observation.lean`](../../../formal/Dao/Core/Observation.lean) (`0`-ax `[模内已证]`)；**Track A** [`01_c1_four_laws.wenc`](../../../wen/wen-core/01_c1_four_laws.wenc) 真证 `box_mono`、`closed_implies_reach_invariant`（对 `Trace` 归纳）、`iterate_is_trace`；`Box / Closed` 自 `C2-HORIZON` 移入本契 |
+| **`C2-HORIZON`**<br>`文`: 境/蕴/裂蕴<br>`EN`: `Horizon/Fiber/FiberSplit`<br>`Math`: `p:S→B`, `p⁻¹(b)` | `C1-LOGIC`<br>`C2-UNFOLD` | 定义 `Window p : S → B`、`蕴(b) := {s \| p s = b}`、`FiberSplit p P := ∃ s₁ s₂, p s₁ = p s₂ ∧ P s₁ ∧ ¬ P s₂` | ① **`agreeRefutesClosedCert`**：一对裂蕴见证彻底证伪一切 `p`-封闭证书<br>② **`wideningRefinesSeparates`**：精窗破盲且不伤旧闭<br>③ **`realizedQuotientExistsIff`**：约化律存在 ⟺ 一步保纤维 | **全仓第一大扇入枢纽**：用两态见证瞬间击穿任意宏观黑箱抽象 | [`Observation.lean`](../../../formal/Dao/Core/Observation.lean) (`0`-ax)；[`文理四律.wen4`](../../../wen/wen4-li/文理四律.wen4) 暂占位；Track A 核心里程碑 |
+| **`C2-SURGERY`**<br>`文`: 施/写隔离<br>`EN`: `Surgery/WriteIsolated`<br>`Math`: `do(a)`, `¬ CausalScope i j` | `C2-HORIZON` | 定义多通道系统 `(channel, mech, stepOf, CausalScope)` 与外科覆写 `override sys i m'` 及写隔离谓词 | ① **`surgicalQuotientExistsIff`**：外科干预商存在充要条件<br>② **`passiveClosedNotEntailsSurgicalQuotient`**：晨鸡日出见证（被动闭 ⊭ 外科商） | 彻底分清“观察相关性”与“可干预因果机制” | [`SurgicalIntervention.lean`](../../../formal/Dao/Core/SurgicalIntervention.lean) (`0`-ax `[模内已证]`)；**Track A** [`01_c1_four_laws.wenc`](../../../wen/wen-core/01_c1_four_laws.wenc) 真证 `modular_step_write_isolated`、`surgical_quotient_sound`（充分方向：通道 2 机制沿商下降时干预与商交换且不改通道 2 写入）、`passive_closed_not_entails_surgical`（自 `C2-PERSIST` 移入）；`surgicalQuotientExistsIff` 的必要方向未在 Wen-Core 内重证 |
+| **`C2-ISO`**<br>`文`: 归契属<br>`EN`: `QuotIsoEmbed`<br>`Math`: `f = 属 ∘ 契 ∘ 归` | `C2-HORIZON`<br>`C2-SURGERY`<br>`C2-PERSIST` | 构造核等价 `ker f`、商满射 `归`、双射 `契`、单射 `属` 与 `ModularWriteIsolated → ReadoutIsolated` 桥 | ① **`equivHomFactorizesGuiQiShu`**：第一同构双层分解 + 商泛性质<br>② **`writeIsolatedShuTransfersLaw`**：律沿 `属` 迁入大环境充要条件<br>③ **`ambientSidechannelRefutesNaiveShuTransfer`**：旁道 2 步击穿反例 | 统一一切“降维抽象”与“子系统嵌回大环境”的安全判准 | [`GroupFactorization.lean`](../../../formal/Dao/Core/GroupFactorization.lean) (`0`-ax `[模内已证]`)；[`文理归契属.wen4`](../../../wen/wen4-li/文理归契属.wen4) 暂占位 |
+| **`C2-PERSIST`**<br>`文`: 极/守耗<br>`EN`: `FixedPt/Viability`<br>`Math`: `Gfp / Lfp / CutAt` | `C1-SCALE`<br>`C2-UNFOLD`<br>`C2-HORIZON` | 非直谓构造 `Gfp F x := ∃ K, PostFixed F K ∧ K x` 与 `Lfp`；构造 `DiscreteDissipative` 与 `CutAt` | ① **`neutralPairGfpViability`**：`耗 ≤ 补` + 留存律 ⇒ 永续 `Gfp`<br>② **`lateMarginBreach`**：滞后超裕度必破底线<br>③ **`ziDiscreteUnfedExhausts`**：离散无补严耗有限步必竭 | 用 1 个不变量盆折叠无穷时间步的生死判定 | [`Persistence.lean`](../../../formal/Dao/Core/Persistence.lean) (`0`-ax)；[`01_vessel_retentive_safe.wen4`](../../../wen/tests/wen4_corpus/01_vessel_retentive_safe.wen4) 已在 `wen4` 真证 |
+| **`C2-COVER`**<br>`文`: 覆/环贯环戾<br>`EN`: `Cover/Holonomy/AntiRank`<br>`Math`: `CoverSite`, `QuasiDist` | `C1-SCALE`<br>`C2-HORIZON`<br>`C2-PERSIST` | 构造 `CoverSite`（多片局域证与余锥粘合）、`QuasiDist`（拟度量与树归纳 `IsScaleDPI`）与有限鸽笼计数 | ① **`globalGlueIffCompatCocone`** & **`coverTwistHolonomyRefutesGlue`**（环戾破粘合）<br>② **`totalRefutesCrossedRelations`**（四行反标量坍缩母定理）<br>③ **`natPigeonholeBounded`** & 并发吸干 vs 串行保底 | 从第一性原理证死“局域都对 ≠ 全局可行”与“不能无损压成单一标量分数” | [`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)、[`Composition.lean`](../../../formal/Dao/Core/Composition.lean) (`0`-ax `[模内已证]`)；**Track A** [`01_c1_four_laws.wenc`](../../../wen/wen-core/01_c1_four_laws.wenc) 真证 `global_glue_if_compat`（二片粘合）、`cover_twist_holonomy_refutes_glue`（三片 Möbius 扭：两两可满足、整体无截面）、`pigeonhole_3_into_2`、`total_refutes_crossed_relations`、`ambient_sidechannel_tear`；`QuasiDist / IsScaleDPI` 未构造 |
+| **`C2-POSET`**<br>`文`: 先/隔/互饲<br>`EN`: `CausalPoset/Feedback`<br>`Math`: `CausalEventNet`, `M-matrix` | `C1-SCALE`<br>`C2-PERSIST` | 构造严格前驱偏序 `CausalEventNet`、无因果路径类空 `Spacelike` 与互反馈环 `CyclicNetwork` | ① **`properTimeReverseTriangle`**：离散固有时逆三角不等式<br>② **`spacelikeDisjointFootprintsCommute`**：类空不相交写足迹交换<br>③ **`discreteSmallGainUniformBound`**：`n₁·n₂ < d²` 存续 vs 逾一逃逸 | 把异步并发时空观与同步闭环稳定判准统一成 3 个简洁算子 | [`CausalPosetAndFeedback.lean`](../../../formal/Dao/Core/CausalPosetAndFeedback.lean) (`0`-ax)；[`20_causal_poset_spacelike_feedback.wen4`](../../../wen/tests/wen4_corpus/20_causal_poset_spacelike_feedback.wen4) 已验证；**Track A** [`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc) 真证 `prec_asymm`、`spacelike_symm`、`spacelike_disjoint_footprints_commute`、`cyclic_small_gain_bounded`（不放大则永留初始盒）、`cyclic_gain_gt_one_escapes`（双链倍增无一致上界）；`properTimeReverseTriangle` 未重证 |
+| **`C2-OPEN`**<br>`文`: 展/敞位<br>`EN`: `Openness/Unfolds`<br>`Math`: Lawvere Diag, `OpenLocus` | `C2-HORIZON` | 构造 Lawvere 自我陈述 `Says`、展开序列 `Unfolds` 与三值监督格 `TriVerdict (定 / 缺 / 悖)` | ① **`gapUnsaid`**：任何有限词表必遗漏对角空位<br>② **`Unfolds.neverReturns`**：展开序列恒生新隙<br>③ **`openLocusNotSilentUpgrade`**：禁把 `缺` 静默跳升为 `定` | 奠定“任何最优压缩码本必永远敞开生长”的数学铁律 | [`Openness.lean`](../../../formal/Dao/Core/Openness.lean) (`0`-ax `[模内已证]`) |
+| **`C2-FIREWALL`**<br>`文`: 二不推<br>`EN`: `Firewalls`<br>`Math`: `FinitePrefix`, `ParamIndep` | `C2-HORIZON`<br>`K0-WALL` | 把 `agreeRefutesClosedCert` 分别特化到“有限时间前缀纤维”与“规范评价参数纤维” | ① **`soundPrefixMonitorPassesBad`** (`验 ⊭`)：有限观察永不签发永恒证书<br>② **`ParamIndep.notEntails`** (`独 ⊭`)：纯动力学永不蕴涵规范立向 | 在内核顶部立起两道永久防火墙，防止科学/数学滑向独断 | [`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean) (`0`-ax `[模内已证]`) |
+
+### 3.5 `Tier 3` · 涌现活单元与内生心智（为什么不需第五轴）
+
+| ID + 双射标签 | 前驱 | 零黑盒构造 | 凝结自证接口 | 压缩增益 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`C3-ZI`**<br>`文`: 子<br>`EN`: `ScaleUnit`<br>`Math`: `Zi` (`P1–P4` self-endo) | `C2-ISO`<br>`C2-PERSIST`<br>`C2-COVER` | 构造带“非退化闭蕴 + 写隔离 + 净余裕 `Gfp` + 因果杠杆 + 蜕壳口”的 `Zi` 结构，及多 `Zi` 复合算子 | ① **`ziCoherenceIffYunNoSplit`**（`子 ↔ 蕴` 精确对偶）<br>② **`ziComposeEmergesMacroZi`**（满足 `P1–P3` 涌现同类型大 `子`）<br>③ 三尺度静态充要 vs **动态绿盾不对称**（快微振荡被中层吸收） | **跨尺度递归引擎**：细胞、心智、组织、概念统归同一自相似类型，不用逐层重写定律 | [`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean) (`0`-ax `[模内已证]`)；[`文理子蕴.wen4`](../../../wen/wen4-li/文理子蕴.wen4) 暂占位；**Track A** [`02_c2_emergence_and_genesis.wenc`](../../../wen/wen-core/02_c2_emergence_and_genesis.wenc) 真证 `zi_coherence_iff_yun_no_split`、`inner_split_penetrates_macro`、`dynamic_green_shield_absorbs_oscillation`（微观每步翻相、中观负载严格不变且窗口 `Closed`、宏观守卫为 `Gfp`） |
+| **`C3-LIN`**<br>`文`: 临<br>`EN`: `FocusSandbox`<br>`Math`: `RehearsalSection` (`P2×P3`) | `C3-ZI`<br>`C2-OPEN` | 在大 `子` 储备余裕与信道拥挤费内派生低耗快照栈 `CursorLin`，无需独立外部第五轴 | ① **`macroZiBoundedRehearsalSection`**（容量由 `P2×P3` 导出）<br>② **`linRollbackRestoresSnapshot`**（退临零损回滚，污点单调保留）<br>③ 栈溢出确定性吸收为 `缺` | 解释“注意力工作记忆与反事实思想推演”如何以有限代价内生于高阶 `子` | [`ScaleUnit.lean`](../../../formal/Dao/Core/ScaleUnit.lean)、[`Wen4TraceSoundness.lean`](../../../wen/proofs/Wen4TraceSoundness.lean) (`0`-ax `[模内已证]`) |
+| **`C3-MING-YU`**<br>`文`: 名/喻<br>`EN`: `Name/LaxAnalogy`<br>`Math`: `Refines`, `YuLaxFunctor` | `C2-HORIZON`<br>`C3-ZI` | `名` 为大 `子` 内与宏观象达成双射 `契` 的紧致子 `子`；`喻` 为带 `(契, 裂蕴, 量容)` 双账本的松弛函子 | ① **`refinesLabelSwapEquiv`**（字形双射置换不改真值）<br>② **`yuLabelSwapEquiv`** & 越界引用 `裂蕴` 必实时报错 `E-YU-BEYOND-BOUND` | 保证跨语言翻译与跨学科类比“哪里保真、哪里失真”全程可审计 | [`SituationOperator.lean`](../../../formal/Dao/Core/SituationOperator.lean)、[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean) (`0`-ax `[模内已证]`)；**Track A** [`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc) 真证 `bijection_preserves_fiber_split`（名：双射改名不生灭裂蕴）、`yu_ledger_complete`、`yu_beyond_bound_refutes_transfer`（喻：保留账相同而不变量分离则迁移失败，分歧必在舍弃账）；量容 `lax_slack` 未引入，以双账合并无损 `complete` 代之 |
+| **`C3-TUI`**<br>`文`: 退<br>`EN`: `Epoch/Retire`<br>`Math`: `TimeSliceFamily`, `Retire` | `C2-PERSIST`<br>`C2-HORIZON` | 时变切片族 `Nat → SliceFamily` 与只增历史账本区间封存算子 | ① **`temporaryIsExactAtEpoch`** & **`impermanenceBreaksFrozenName`**（时变撕裂冻名）<br>② **`retireWitnessNoFalseContradiction`**（旧证退场不生假 `⊥`） | 解决“旧真理在世变后退场却不炸毁整个逻辑库”的演进难题 | [`ImpermanentBecoming.lean`](../../../formal/Dao/Core/ImpermanentBecoming.lean)、[`Wen4TraceSoundness.lean`](../../../wen/proofs/Wen4TraceSoundness.lean) (`0`-ax `[模内已证]`) |
+
+### 3.6 `Tier 4` · 复调与生生不息（双盲 → 和 → 开维 → 愿）
+
+| ID + 双射标签 | 前驱 | 零黑盒构造 | 凝结自证接口 | 压缩增益 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`C4-DBLIND`**<br>`文`: 双盲<br>`EN`: `DoubleBlindness`<br>`Math`: `OuterSplit × SelfDiag` | `C3-ZI`<br>`C2-OPEN` | 合并外盲（`蕴_世` 窗外暗耗 + `验 ⊭`）与内盲（`P4` 对角线壁 + 有界耗散） | ① **`fieldImageNeverEqualsExhaustiveField`**<br>② **`gapUnsaid`**（同层自指必留盲角） | 一举击碎“单一全知超级智能体”的笛卡尔幻觉 | [`IntersubjectiveField.lean`](../../../formal/Dao/Core/IntersubjectiveField.lean)、[`Openness.lean`](../../../formal/Dao/Core/Openness.lean) (`0`-ax `[模内已证]`)；**Track A** [`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc) 真证 `field_image_never_equals_exhaustive_field` 与 `double_blindness_no_omniscient_zi`（同一 `子` 外盲与内盲同时成立，内盲直接调用 `lawvere_gap_unsaid`） |
+| **`C4-HE`**<br>`文`: 和<br>`EN`: `PolyphonyVsUniformity`<br>`Math`: `JointMirror + Reciprocity` | `C4-DBLIND`<br>`C2-COVER` | 多异质观察视角并置互照模型 + 可撤回互惠门控通道（反掠夺刹车） | ① **`coerciveUniformityBlindsDistinctSlice`**（强求齐同必盲）<br>② **`crossContextScalarCollapseRefutesHarmony`**（标量压平灭声）<br>③ **`intersubjectiveJointMirrorRestoresSharedBase`** & **`isolatedSilosFailSharedBase`** | 在不造单边主宰的前提下，证明“复调互镜 + 带牙护界”是打开双盲、护住共享底座的结构性出路 | [`IntersubjectiveField.lean`](../../../formal/Dao/Core/IntersubjectiveField.lean) (`0`-ax `[模内已证]`) |
+| **`C4-KAIWEI`**<br>`文`: 开维<br>`EN`: `OpenDimExtension`<br>`Math`: `StageOpenCert` (3-ticket) | `C4-HE`<br>`C2-OPEN` | 构造新维度升维扩展协议：保真嵌入截面 + 新盲区破裂见证 + `P3` 覆境粘合 | ① **`endogenousSigmaGenesis`**<br>② **`openGenerativeRhythmInvariance`**<br>③ 缺三票任一则拒绝入纯 `理` | 让“生生不息”从文学赞美变成严格的“升维保旧、破盲纳新”结构算子 | [`Openness.lean`](../../../formal/Dao/Core/Openness.lean)、[`IntersubjectiveField.lean`](../../../formal/Dao/Core/IntersubjectiveField.lean)、[`env.rs`](../../../wen/crates/daoli-kernel-v2/src/env.rs#L41-L60)；**Track A** [`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc) 真证 `endogenous_sigma_genesis`（新可观测裂开旧纤维、不能由 `proj` 封闭证书定义、扩张保守、在新阶 `Closed`）；三票门控仍由内核 `StageOpenCert` 承担 |
+| **`C4-YUAN`**<br>`文`: 愿 `【立】`<br>`EN`: `NormativeStance`<br>`Math`: `StanceCap [S3]` | `C2-FIREWALL`<br>`K0-WALL` | 严禁从动力学推导；仅作为显式 `[S3]` 端口承载 [`THEWAY.md`](../../../THEWAY.md)“生其所未生，而不绝其所由生” | 反向证明 **`独 ⊭`**：动力学看清自锁与生生两面地形后，如何选择仍由自由承担 | 守住整套系统最高诚实线：机器只照亮地形，绝不替人立法 | [`THEWAY.md`](../../../THEWAY.md)（`【立】`）；[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean) 仅证负向边界 `独 ⊭` |
+
+### 3.7 `Tier 5` · 智能、压缩与对齐律（核心大发现：`RelationalGenesis` 全 `0` 公理！）
+
+这一层揭示了一个极其关键的仓内事实：**“智能与神经网络到底在干什么”的骨架级数学定律，在 Lean 里绝大多数已经是 `0` 公理证明，完全不需要先重写一套 Mathlib 就能在《文》内自证！**
+
+| ID + 双射标签 | 前驱 | 零黑盒构造 | 凝结自证接口 | 压缩增益 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`C5-ATTN-COMP`**<br>`文`: 注/缩<br>`EN`: `AttentionAndCompression`<br>`Math`: `SliceIntersection`, `Pigeonhole` | `C2-HORIZON`<br>`C2-COVER`<br>`C4-KAIWEI`<br>`C1-INT-RAT` | 把注意力焦点刻画为多个正交观察切片 `dims` 的交集核；把有损压缩刻画为鸽笼容限约束下的商投影 | ① **`focusEmergesAtIntersection`** & **`orthogonalSliceRefinesFocus`**<br>② **`pigeonholeForcesLossyCompression`** & **`cachedCompressionInducesAutomatedInattention`**<br>③ **`minimalCausalQuotientUniversal`** & **`coalescenceLeverageThresholdIff`** & **`noUltimateStaticCodebook`** | 直接将“注意力 = 动态切面交集、缓存压缩 = 自动化失明”统一进 `P1/P4` 与因果压缩母定理 | [`AttentionAndCompression.lean`](../../../formal/Dao/Core/AttentionAndCompression.lean)、[`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean) (`0`-ax `[模内已证]`)；Track A [`03_c3_compression_and_iso.wenc`](../../../wen/wen-core/03_c3_compression_and_iso.wenc) 已真证 `focus_emerges_at_intersection`、`minimal_causal_quotient_universal`、`alpha_bijection_invariance`、`coalescence_leverage_gain_iff`、`zero_leverage_alias_never_earns`、`dual_marginal_use_cost` |
+| **`C5-ADAPT`**<br>`文`: 适/局组<br>`EN`: `LocalCompositionality`<br>`Math`: `XOR-fold`, `Orbit`, `Scratchpad` | `C5-ATTN-COMP`<br>`C2-ISO` | 比较全局无约束映射（$2^n$ 复杂度）、局部线性可组合结构、群轨道对称与外置草稿纸状态机 | ① **`localCompositionalityBeatsExponentialWall`**（$n+1 < 2^n$）<br>② **`symmetryOrbitCollapsesSampleComplexity`**<br>③ **`externalizedScratchpadLiftsFixedDepth`** & **`frozenSlowStateDriftWallVsEmbodiedCoBecoming`** | 解释“为什么有限智力能学会看似指数复杂度的世界”（因为世界具有局部组合与对称压缩结构） | [`AdaptiveHorizons.lean`](../../../formal/Dao/Core/AdaptiveHorizons.lean) (`0`-ax `[模内已证]`)；**Track A** [`02_c2_emergence_and_genesis.wenc`](../../../wen/wen-core/02_c2_emergence_and_genesis.wenc) 真证 `local_compositionality_beats_exponential`（`n ≥ 2 ⇒ n + 2 ≤ 2^n`）、`symmetry_orbit_collapses_complexity`；`二幂` 由本契持有供 `C5-ORGANS` 引用；草稿纸与慢态漂移两律未重证 |
+| **`C5-ORGANS`**<br>`文`: 神经机官<br>`EN`: `NeuralOrgans`<br>`Math`: `ResBus`, `DynAttn`, `MLP`, `Surgery` | `C5-ADAPT`<br>`C3-ZI`<br>`C4-HE` | 纯用 `Init + Dao.Core` 构造神经网络机官的关系模型：残差总线、动态注意力粘合、多头复调、MLP 扩切投 | ① **`pureChainDrainsVsResidualBusPreserves`**（纯链收缩抽干 vs 残差保底）& **`unboundedResidualExplosionWall`**<br>② **`fixedTopologyFiberSplitVsDynamicGluing`** & **`singleHeadCrossedObstructionVsMultihead`**<br>③ **`linearTransportBlindToParityVsExpandCut`**（线性盲异或 vs MLP）<br>④ **`dissipativePressureForcesCompression`** & **`entangledSubstrateSurgeryDilemma`** & **`anchoredCouplingSurvivesVsUnanchoredStripped`** | **重大发现：** 整部解释神经网络为何有效与何时失明的 [`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) **全部 `0` 公理！可整块迁入《文》内真证** | [`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) (`0`-ax `[模内已证]`)；**Track A** [`02_c2_emergence_and_genesis.wenc`](../../../wen/wen-core/02_c2_emergence_and_genesis.wenc) 真证 `pure_chain_drains_vs_residual_preserves`、`fixed_topology_split_vs_dynamic_gluing`、`single_head_obstruction_vs_multihead`、`linear_blind_to_xor_vs_mlp_cut`（带符号权重单阈元不能算 XOR，两隐阈元加 OR 精确计算）、`entangled_surgery_dilemma`；`dissipativePressureForcesCompression` 与 `unboundedResidualExplosionWall` 未重证 |
+| **`C5-COALIGN`**<br>`文`: 敞镜/共齐<br>`EN`: `OpenMirror/CoAlignment`<br>`Math`: `Trilemma`, `SeamLoop` | `C4-HE`<br>`C3-LIN`<br>`C3-TUI` | 构造人机共在的护界-止助不篡权框架、`OpenLocus` 不重新标量化悬置、双钟反射切换 (`6` 单位见证) | ① 人机生态三难（顺从帮凶 vs 夺权锁未来 vs 敞镜止助）<br>② **`sixUnitSeamLoopPlant`**（读储备及时救回 vs 观表象集体崩塌） | 把 AI 对齐收束为与 `P1–P4` 同根的透明共生结构 | [`CoAlignment.lean`](../../../formal/Dao/Alignment/CoAlignment.lean)、[`Refinement.lean`](../../../formal/Dao/Alignment/Refinement.lean)、[`Witnesses.lean`](../../../formal/Dao/Core/Witnesses.lean) (`0`-ax) |
+| **`C5-CONT-BRIDGE`**<br>`文`: 连续分析桥<br>`EN`: `ContinuousBridge`<br>`Math`: `Mathlib 3-ax` / `F5·F6·F7` | `C1-INT-RAT`<br>`C5-ORGANS` | 通过受控 `HostAnalysisBridge` (`归图`) 接口锚定需要实数完备性/测度/谱分析的连续定理；可算有理切片归入 `F5/F6/F7` | **诚实划界 `[条件]`：** 保留 `归图` 显式前提污点标记；唯 `F5/F6/F7` 有理边界（`TV=1/2`, `η*`, `CHSH=2√2`）已在微核可算闭环内 | 拒绝虚荣抄写 Mathlib，同时用 `F5/F6/F7` 守住精确可审计核心 | [`Dao.Analysis`](../../../formal/Dao/Analysis.lean)、[`Dao.Learning`](../../../formal/Dao/Learning.lean)（`3`-ax）、[`CompressionBridge.lean`](../../../formal/Dao/Learning/CompressionBridge.lean) (`grokkingPhaseTransitionInstantiatesCausalQuotient`, `leapStaircaseInstantiatesHierarchicalCompression`, `superpositionOverloadTradeoff`) |
+
+### 3.8 `Tier 6` · 开放生长与人机接口协议（活《文》的运行形态）
+
+| ID + 双射标签 | 前驱 | 构造机制与核心规则 | 现状诚实锚点 |
+| :--- | :--- | :--- | :--- |
+| **`C6-COALESCE`**<br>`文`: 凝结与退场<br>`EN`: `CoalesceAndFold` | `C5-ORGANS`<br>`C2-OPEN` | **入树准入律**：新概念必须提交「底层构造体 + 接口自证定理 + 跨节点引用计数/MDL 压缩增益」；<br>**向下折叠律（Rule 4）**：若出现更深母结构能把多个旧节点收为特例，旧节点在保存历史只读锚点后退场（`退`），绝不并列堆叠 | `C2-OPEN` 保证永不封顶；机制由 Track A `wen-core` 接入实现 `[论证]` |
+| **`C6-SKIN`**<br>`文`: 双射表皮<br>`EN`: `BijectiveSkin` | `K0-SORT..K0-WALL`<br>`C3-MING-YU` | 维护**Core Compression DAG IR** 与多套表皮之间的严格双向无损投影：`Core DAG ↔ 单字《文》 ↔ 极简英文 ↔ 交互图谱`；证明任何皮肤重命名满足 `α`-等价保真（[`SituationOperator.lean`](../../../formal/Dao/Core/SituationOperator.lean) `refinesLabelSwapEquiv`） | 现 `wen4` 仍把古文词法/倒装耦死在 [`daoli-wen4-elab`](../../../wen/crates/daoli-wen4-elab/src/parser.rs)；Track A `wen-core` 完成解耦双射 `[模内已证]` |
+| **`C6-SYMBIOSIS`**<br>`文`: 神经-符号共生<br>`EN`: `NeuroSymbolicLoop` | `C5-COALIGN`<br>`C3-LIN` | **永久分工（非权宜之计）**：连续神经网络/大模型担任高维感知与 `S2_UNTRUSTED_SKETCH` 草案提案者；《文》Core DAG 担任透明因果骨架、`临` 反事实沙箱、`OpenLocus` 诚实裁决器与 [`mirror/`](../../../mirror/README.md) 护栏 | 我们已在真机实测过纯确定性规则面对自由散文会 `20/20` 全漏（[`LIVING-SEED.zh.md`](../../LIVING-SEED.zh.md) `[实测]`），故共生是必然形态 `[论证]` |
+
+---
+
+## 第四部分 · 仓内实证扇入审计与定量压缩增益（MDL）
+
+### 4.1 跨领域扇入实证榜（基于 [`formal/Dao/Core.lean`](../../../formal/Dao/Core.lean) 机检 `[refines]` 图）
+
+为什么敢断言“找出来的是世界的真实压缩点，而不只是我们编的术语”？直接统计 [`Dao.Core.lean`](../../../formal/Dao/Core.lean#L36-L37) 编译时 `#guard_msgs in #eval Dao.Core.Meta.formatPillarIndex` 打印出的全仓跨模块 `[refines]` 精化边（**实测代码图谱统计** `[实测]`）：
+
+| 压缩枢纽节点 | 对应核心定理锚点 | 直接/间接扇入规模 | 横跨的真实领域（已机检落地） |
+| :--- | :--- | :---: | :--- |
+| **`C2-HORIZON` · `境/裂蕴`** | `agreeRefutesClosedCert` & `wideningRefinesSeparates` | **19 直接 + 5 经由精窗 = 24 边** | 生态渔场、大模型评测伪装、注意力压缩失明、无常时变冻名、强行齐同盲区、语义比较、自由适应墙、三尺度宏子 |
+| **`C2-FIREWALL` · `二不推`** | `ParamIndep.notEntails` (`独⊭`) & `soundPrefixMonitorPassesBad` (`验⊭`) | **10 直接边**（各 `5` 边） | 训练有限数据、注意力优先级、无常动力学、人机场共在、自由适应架构全部受此二界硬锁 |
+| **`C2-PERSIST` · `极/守耗`** | `neutralPairGfpViability` | **4 直接边**（+ 诸多 `RelationalGenesis` 引用） | 耗散开放器、单极枯竭 vs 共轭循环、多微子涌现大 `子`、场象引导、残差总线与耦合共生 |
+| **`C2-OPEN` · `展/开维`** | `gapUnsaid` & `endogenousSigmaGenesis` | **7 直接边**（相互级联） | 对角开放、无常生存窄廊、新漂移内生造轴、复合冲突辟新维、开放生成节律 |
+| **`C2-COVER` · `覆/反序/鸽笼`** | `totalRefutesCrossedRelations` & `natPigeonholeBounded` & `coverTwistHolonomyRefutesGlue` | 多域枢纽（含 `Learning`） | 复调和谐反标量坍缩、有界容迫特征碰撞、多片图册莫比乌斯环戾 |
+
+### 4.2 代表性定律与全量凝结节点复用杠杆实测审计（MDL Audit `[实测]`）
+
+> **机测说明（`measured: true` 已回填）：** 下表由 Track A（[`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/coalesce.rs) `gate4_lean4_export_and_mdl_json_report`）在空白 `Env::new()` 上实际统计，并与 [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json) 同步（`cargo test` 与 `verify_compression_tree.py` 双向核对）。口径即 [`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean) 的 `EarnsCoalescence`：`c_def + k·c_ref < k·c_inline`，取 `c_ref = 1`、`c_drift = 0`。`c_def` = 契约成员（辖 + 律）的原始核 AST 节点；`k`（`uses`）= 契约外声明对成员（含成员归纳型的构子/递归子）的全部 `Const` 引用位点；`c_inline` = 把**这一个**契约从码本中移除后每个位点的内联代价（`Def` 取其体、`Theorem` 取其证明项，其中引用的同契约成员逐层再展开；归纳型取整条声明、构子/递归子取其类型）；其他契约的句柄仍记 `1` 个节点，避免把别的契约的节省记到本契约名下。若一个非终端契约的全部位点都只内联为 `c_inline ≤ c_ref = 1` 个节点，`verify_coalescence` 按 `zeroLeverageAliasNotOptimal` 直接拒收（零杠杆别名）。
+
+> **为何旧表作废：** 旧表把「完全展开 AST」除以「1 + 辖数 + 律数」，分母与复用无关，任何契约都显得压缩百倍以上；旧 `tier5_emergence_master` 中 17 条从未使用的 `若` 绑定只为把各定理拉进单根导出锥，现已删除，改由整库导出覆盖全部纯 `S1` 定理。新口径下未被外部使用的契约 `k = 0`，诚实记为未挣得杠杆（对应 `zeroLeverageAliasNotOptimal`）。
+
+| 代表定律（及所属 `Wen-Core` 凝结契约） | `Tier 0` 原生展开估算 | 凝结后 Tier 调用估算 | 折叠了哪几重结构复杂度？ | 所属契约实测 `c_def + k` / `k·c_inline` | 所属契约杠杆比（`x100` 无浮点） |
+| :--- | :---: | :---: | :--- | :---: | :---: |
+| **1. `器守不竭`**<br>(`neutral_pair_gfp_viability` ∈ `C2-PERSIST` `极/守耗`) | 约 180–300 AST 节点 | `Tier 2`：~15–25 节点<br>（`C1-SCALE` $\Rightarrow$ `C2-PERSIST.Gfp`） | 折叠了 `Nat` 算术细节 + `OrderedScale` 消去律 + Knaster–Tarski 非直谓存在见证生成 | `2,921 / 11,374` | **`3.89×`** 挣得 |
+| **2. `子蕴精确对偶`**<br>(`zi_coherence_iff_yun_no_split` ∈ `C3-ZI` `子`) | 约 400–700 AST 节点 | `Tier 3`：~20–30 节点<br>（`子连贯` $\leftrightarrow$ `子蕴无裂`） | 折叠了 `C2-HORIZON` 裂蕴反证构造 + `C2-PERSIST` 存续双射 + 五判准结构包 | `3,310 / 25,782` | **`7.78×`** 挣得 |
+| **3. `三尺度内蕴上透`**<br>(`inner_split_penetrates_macro` ∈ `C3-ZI` `子`) | 约 800–1500 AST 节点 | `Tier 3`：~30–45 节点<br>（复合商窗裂蕴穿透） | 折叠了两级商空间复合 + 嵌套原像因子分解与跨尺度裂蕴见证 | `3,310 / 25,782` | **`7.78×`** 挣得 |
+| **4. `残差总线 vs 收缩抽干`**<br>(`pure_chain_drains_vs_residual_preserves` ∈ `C5-ORGANS` `神经机官`) | 约 1000–2000 AST 节点 | `Tier 5`：~25–40 节点<br>（`单收缩链 ⊥极` vs `残差 ∈ 守耗`） | 一次性复用 `C1-NAT` 归零引理 + `C2-UNFOLD` 轨迹 + `C2-PERSIST` 存续核 | `9,773 / 0` | `0.00×` 未挣得 |
+
+**`Wen-Core` 24 个已凝结契约全量实测总账（`gate4_lean4_export_and_mdl_json_report`；`00..04` 五个 `.wenc` 模块，即 `Tier 1–5` 全部 `0`-ax 节点）：**
+
+| 契约 ID（= 树节点 ID） | `zh_handle` | `en_handle` | `owned / laws` | `c_def` | `uses` (`k`) | `inline_total_cost` | `coalesced_total_cost` | `net_savings` | 杠杆比 | 挣得杠杆 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C1-LOGIC` | `空单然否非分合有同` | `LogicPrimitives` | `11 / 8` | `588` | `5,777` | `109,438` | `6,365` | `103,073` | `17.19×` | 是 |
+| `C1-NAT` | `数` | `Nat` | `7 / 11` | `1,563` | `2,659` | `184,497` | `4,222` | `180,275` | `43.69×` | 是 |
+| `C1-SCALE` | `量` | `OrderedScale/Value` | `8 / 4` | `1,480` | `114` | `71,991` | `1,594` | `70,397` | `45.16×` | 是 |
+| `C2-UNFOLD` | `动/闭` | `Process/Closed` | `6 / 3` | `633` | `153` | `7,399` | `786` | `6,613` | `9.41×` | 是 |
+| `C2-HORIZON` | `境/蕴/裂蕴` | `Horizon/Fiber/FiberSplit` | `12 / 8` | `3,114` | `239` | `21,644` | `3,353` | `18,291` | `6.45×` | 是 |
+| `C2-PERSIST` | `极/守耗` | `FixedPt/Viability` | `10 / 9` | `2,344` | `577` | `11,374` | `2,921` | `8,453` | `3.89×` | 是 |
+| `C2-SURGERY` | `施/写隔离` | `Surgery/WriteIsolated` | `6 / 3` | `1,493` | `6` | `258` | `1,499` | `0` | `0.17×` | 否 |
+| `C2-COVER` | `覆/环贯环戾` | `Cover/Holonomy/AntiRank` | `9 / 7` | `4,552` | `2` | `502` | `4,554` | `0` | `0.11×` | 否 |
+| `C2-OPEN` | `展/敞位` | `Openness/Unfolds` | `1 / 2` | `367` | `3` | `293` | `370` | `0` | `0.79×` | 否 |
+| `C2-FIREWALL` | `二不推` | `Firewalls` | `1 / 2` | `980` | `0` | `0` | `980` | `0` | `0.00×` | 否 |
+| `C3-ZI` | `子` | `ScaleUnit` | `9 / 4` | `3,219` | `91` | `25,782` | `3,310` | `22,472` | `7.78×` | 是 |
+| `C4-HE` | `和` | `PolyphonyVsUniformity` | `0 / 1` | `692` | `0` | `0` | `692` | `0` | `0.00×` | 否 |
+| `C5-ADAPT` | `适/局组` | `LocalCompositionality` | `1 / 4` | `712` | `42` | `1,310` | `754` | `556` | `1.73×` | 是 |
+| `C5-ORGANS` | `神经机官` | `NeuralOrgans` | `10 / 10` | `9,773` | `0` | `0` | `9,773` | `0` | `0.00×` | 否 |
+| `C1-INT-RAT` | `整/理数/区间` | `Int/Rat/Interval` | `12 / 4` | `957` | `86` | `8,598` | `1,043` | `7,555` | `8.24×` | 是 |
+| `C2-ISO` | `归契属` | `QuotIsoEmbed` | `4 / 2` | `1,390` | `13` | `2,211` | `1,403` | `808` | `1.57×` | 是 |
+| `C3-LIN` | `临` | `FocusSandbox` | `6 / 4` | `774` | `0` | `0` | `774` | `0` | `0.00×` | 否 |
+| `C3-TUI` | `退` | `Epoch/Retire` | `8 / 1` | `574` | `64` | `244` | `638` | `0` | `0.38×` | 否 |
+| `C5-COALIGN` | `敞镜/共齐` | `OpenMirror/CoAlignment` | `0 / 2` | `1,397` | `0` | `0` | `1,397` | `0` | `0.00×` | 否 |
+| `C5-ATTN-COMP` | `注/缩` | `AttentionAndCompression` | `14 / 11` | `9,933` | `0` | `0` | `9,933` | `0` | `0.00×` | 否 |
+| `C2-POSET` | `先/隔/互饲` | `CausalPoset/Feedback` | `6 / 6` | `2,247` | `0` | `0` | `2,247` | `0` | `0.00×` | 否 |
+| `C3-MING-YU` | `名/喻` | `Name/LaxAnalogy` | `6 / 4` | `3,012` | `0` | `0` | `3,012` | `0` | `0.00×` | 否 |
+| `C4-DBLIND` | `双盲` | `DoubleBlindness` | `0 / 2` | `1,160` | `1` | `685` | `1,161` | `0` | `0.59×` | 否 |
+| `C4-KAIWEI` | `开维` | `OpenDimExtension` | `1 / 1` | `703` | `0` | `0` | `703` | `0` | `0.00×` | 否 |
+| **全部契约合计** | — | — | — | `53,657` | `9,827` | `446,226` | `63,484` | `418,493` | — | `10 / 24` |
+
+**读法：** 挣得杠杆的是被全库反复引用的底座：`C1-LOGIC`、`C1-NAT`、`C1-SCALE`、`C2-UNFOLD`（`Box / Closed / Trace / iterate` 被 `C2-PERSIST`、`C3-ZI`、`C2-POSET` 等复用）、`C2-HORIZON`、`C2-PERSIST`、`C3-ZI`、`C5-ADAPT`（`二幂` 被 `C5-ORGANS` 的纯链幂界复用）、`C1-INT-RAT` 与 `C2-ISO`。五个契约被引用但复用太薄、未挣得（`c_def + k ≥ k·c_inline`）：`C2-SURGERY`（`do_ch1` 仅被 `C5-ORGANS` 的缠施两难引用）、`C2-COVER`（布尔鸽笼引理被 `C3-ZI` / `C5-ORGANS` 引用 `2` 次）、`C2-OPEN`（`lawvere_gap_unsaid` 被 `C4-DBLIND` 引用）、`C3-TUI`（裁决构子，每处内联只有 `1` 个节点）、`C4-DBLIND`（`field_image_never_equals_exhaustive_field` 被 `C4-KAIWEI` 引用 `1` 次）。`C2-FIREWALL`、`C4-HE`、`C5-ORGANS`、`C3-LIN`、`C5-COALIGN`、`C5-ATTN-COMP`、`C2-POSET`、`C3-MING-YU`、`C4-KAIWEI` 目前是无外部引用的终端（`k = 0`），诚实记为未挣得。Stage B 的结构调整：`Box / Closed` 从 `C2-HORIZON` 移入新契 `C2-UNFOLD`；二通道反例 `passive_closed_not_entails_surgical` 从 `C2-PERSIST` 移入新契 `C2-SURGERY`；`二幂 / 二幂正 / 幂大于己` 从 `C5-ORGANS` 移入 `C5-ADAPT`（`C5-ADAPT` 是 `C5-ORGANS` 的前驱，`二幂` 若留在 `C5-ORGANS` 则 `C5-ADAPT` 无法合法引用），`C5-ADAPT` 因而写在 `02` 中紧贴 `C5-ORGANS` 之前。`gate6_contract_dependency_dag_matches_spec` 核对每条跨契约依赖（含经由无契约辅助声明的传递依赖）都指向本 DAG 中的祖先；本轮无需改动任何 `predecessors`。全库声明 `60,833` 个原始核节点，完全展开透明定义后 `351,474` 个（展开比 `5.77×`）。
+
+---
+
+## 第五部分 · 协调冲刺协同架构（Track A · Track B · Track C）
+
+为同时打通**纯正引擎实现（Track A）**、**压缩母定理形式化（Track B）**与**压缩树设计及机器注册表（Track C）**，本轮重构按严格互不重叠的路径边界协同推进：
+
+### 5.1 Track A · `Wen-Core` 空白核引擎与双射皮肤（*已合龙交付件*）
+- **交付路径**：[`wen/crates/daoli-wen-core/`](../../../wen/crates/daoli-wen-core/Cargo.toml)、[`00_c0_bootstrap.wenc`](../../../wen/wen-core/00_c0_bootstrap.wenc)、[`01_c1_four_laws.wenc`](../../../wen/wen-core/01_c1_four_laws.wenc)、[`02_c2_emergence_and_genesis.wenc`](../../../wen/wen-core/02_c2_emergence_and_genesis.wenc)、[`03_c3_compression_and_iso.wenc`](../../../wen/wen-core/03_c3_compression_and_iso.wenc)、[`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc)（*不改动 `daoli-kernel-v2` 冻结基线语义*）。
+- **核心构造**：
+  1. **零预装空白 `daoli_kernel_v2::Env` 启动**：彻底绕开 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 的宿主内置 `Nat/Bool/DLe`，直接从 `K0-SORT + K0-PI + K0-IND + K0-WALL` 现场构造并验证 `135` 条纯 `S1` 定理（由 `export_workspace_pure_s1_to_lean4` 整库导出为单个零公理 `import Init` Lean 4 文件并通过 `lean -DwarningAsError=true`）与 `2` 条 `S2/S3` 防火墙定理（含 `nat_scale_satisfies_laws`、`agree_refutes_closed_cert`、`neutral_pair_gfp_viability`、`zi_coherence_iff_yun_no_split`、`pure_chain_drains_vs_residual_preserves`、`minimal_causal_quotient_universal`、`coalescence_leverage_gain_iff`）。
+  2. **表示无关 Core Compression IR**：每个凝结节点必须通过自证接口门禁（`verify_coalescence`）方可进入符号表，同时零浮点精确统计复用杠杆 `c_def / uses / inline_total_cost / coalesced_total_cost / net_savings / earns_leverage`（已回填 §4.2 与 `compression_tree_v1.json`）。
+  3. **严格双向双射皮肤（`zh ↔ Core IR ↔ en`）**：中文单字句柄与极简英文句柄同态对应同一 Core 节点，同一份 Core 构造在双语皮肤下产生**逐比特一致**的 `"DCERT\x02"` 证书与 SHA-256 哈希。
+
+### 5.2 Track B · 因果压缩与学习桥 Lean 形式化（*已合龙交付件*）
+- **交付路径**：[`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean)（`0`-ax `Init`-only）、[`CompressionBridge.lean`](../../../formal/Dao/Learning/CompressionBridge.lean)（*经 `check_architecture.py` 架构纯度守护*）。
+- **核心定理**：
+  1. [`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean) 零公理证成 **4 条反例剃刀**（`degenerateConstantNotFaithful`、`coCauseCorrelationTornBySurgery`、`zeroLeverageAliasNotOptimal`、`crossedContextNoSingleOptimalCodebook`）与 **5 大母定理**（`minimalCausalQuotientUniversal` + `paretoFrontierNoGlobalCodebook`、`coalescenceLeverageThresholdIff`、`hierarchicalCompressionBeatsFlat`、`alphaRepresentationInvariance`、`noUltimateStaticCodebook`）。
+  2. [`CompressionBridge.lean`](../../../formal/Dao/Learning/CompressionBridge.lean) 证成神经网络学习桥接定理（`grokkingPhaseTransitionInstantiatesCausalQuotient`、`leapStaircaseInstantiatesHierarchicalCompression`、`superpositionOverloadTradeoff`），明确标定 `0`-ax 结构定理与 `3`-ax 连续分析边界。
+
+### 5.3 Track C · 本蓝图与机器 DAG 事实源（本交付件）
+- **交付路径**：本文档（`docs/design/wen-compression-tree/BLUEPRINT.zh.md`）、[`docs/design/README.md`](../README.md) 索引入口、[`wen/spec/compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json) 与 [`wen/spec/verify_compression_tree.py`](../../../wen/spec/verify_compression_tree.py)。
+
+---
+
+## 第六部分 · 依赖反查、诚实红线与施工门禁
+
+### 6.1 四项架构反查清单（施工门禁）
+
+1. **零循环依赖反查**：整张树严格满足拓扑序 `pred.tier <= node.tier` 且全图严格无环（`verify_compression_tree.py` 通过 Kahn 拓扑排序硬校验）。
+2. **零内置黑盒反查**：目标状态下，[`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 不再向证明环境预装 `Nat / Bool / DLe / Rat` 或任何算术引理——全部由 `Tier 1` 源文件用 `K0-SORT + K0-PI + K0-IND` 现场生成并入库。
+3. **零骨架拐杖反查**：彻底删掉或硬禁用 [`elab.rs`](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L7165) 的 `build_relational_skeleton_ty_and_proof`；任何一条定理都必须以**完整未降维的目标类型**送入 `daoli-kernel-v2` 做独立核验。
+4. **双防火墙硬锁反查**：任何涉及经验前缀（`验`）、价值立向（`愿`）、传闻（`闻`）、未证停运行（`运`）或分析桥（`归图`）的声明，必须保留对应 `WallTaint` 比特，绝不导出为 `0` 公理 `理 [S1]` 定理。
+
+### 6.2 三阶段最小施工路线
+
+1. **Phase 1 · 剥离表皮与极简 Core Compression IR（Track A + Track C）**：建立表示无关 Core IR 与双射投影器（`单字《文》 ↔ Core IR ↔ 极简英文`），上线凝结门禁与 AST 节点计数。
+2. **Phase 2 · `Tier 0 → Tier 1 → Tier 2` 零黑盒、零拐杖真自证原型（PoC）**：在空白 `daoli_kernel_v2::Env`（零 `prelude.rs` 预装）内自证 `Nat -> OrderedScale`、`agreeRefutesClosedCert` 与 `neutralPairGfpViability`，验证双语皮肤同证等价切换并回填 §4.2 MDL 实测数据。
+3. **Phase 3 · 逐级上长至 `子 / 临 / 和 / RelationalGenesis`**：把 `Tier 2` 剩余核心 → `Tier 3`（`子 ↔ 蕴`、`临`、`喻`）→ `Tier 4`（`双盲`、`和`、`开维`）→ `Tier 5` 中全 `0` 公理的 [`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) 与 `Dao.Core.CausalCompression` 逐块迁入活《文》压缩树。**现状（Stage B）：** `Tier 1–5` 全部 `24` 个 `0`-ax 节点已各有一个 `(凝 ...)` 契约并实测，Lean 侧尚未重证的定律在各节点 `epistemic_detail` 与 §3 规格卡中逐条注明。

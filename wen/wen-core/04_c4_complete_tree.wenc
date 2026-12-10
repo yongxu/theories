@@ -1,0 +1,308 @@
+; ============================================================================
+; Tier 2-4 completion (C4): C2-POSET · C3-MING-YU · C4-DBLIND · C4-KAIWEI
+; ============================================================================
+
+; --- 1. C2-POSET: strict causal order, spacelike pairs, disjoint write footprints, cyclic gain ---
+
+(立定 因网|CausalEventNet [u] (理) ([E : (型 u)] [prec : (箭 E E 理境)]) : 理境 :=
+  (合 (全 ([e : E]) (非 (prec e e)))
+      (全 ([a : E] [b : E] [c : E]) (箭 (prec a b) (prec b c) (prec a c)))))
+
+(立定 类空|Spacelike [u] (理) ([E : (型 u)] [prec : (箭 E E 理境)] [a : E] [b : E]) : 理境 :=
+  (合 (非 (prec a b)) (非 (prec b a))))
+
+(立律 先不逆|prec_asymm [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [hNet : ((@ 因网 u) E prec)] [a : E] [b : E] [hab : (prec a b)]) :
+  (非 (prec b a)) :=
+  (函 ([hba : (prec b a)])
+    ((合左 (全 ([e : E]) (非 (prec e e)))
+           (全 ([x : E] [y : E] [z : E]) (箭 (prec x y) (prec y z) (prec x z))) hNet)
+      a
+      ((合右 (全 ([e : E]) (非 (prec e e)))
+             (全 ([x : E] [y : E] [z : E]) (箭 (prec x y) (prec y z) (prec x z))) hNet)
+        a b a hab hba))))
+
+(立律 类空对称|spacelike_symm [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [a : E] [b : E] [h : ((@ 类空 u) E prec a b)]) :
+  ((@ 类空 u) E prec b a) :=
+  (合立 (非 (prec b a)) (非 (prec a b))
+    (合右 (非 (prec a b)) (非 (prec b a)) h)
+    (合左 (非 (prec a b)) (非 (prec b a)) h)))
+
+; Two events whose write footprints are disjoint channels commute: the reason spacelike events
+; may be scheduled in either order.
+(立定 写一|write_ch1 [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [f : (箭 A A)] [s : ((@ 积 u v) A B)]) : ((@ 积 u v) A B) :=
+  ((@ 积立 u v) A B (f ((@ 积首 u v) A B s)) ((@ 积次 u v) A B s)))
+
+(立定 写二|write_ch2 [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [g : (箭 B B)] [s : ((@ 积 u v) A B)]) : ((@ 积 u v) A B) :=
+  ((@ 积立 u v) A B ((@ 积首 u v) A B s) (g ((@ 积次 u v) A B s))))
+
+(立律 隔足交换|spacelike_disjoint_footprints_commute [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [f : (箭 A A)] [g : (箭 B B)] [s : ((@ 积 u v) A B)]) :
+  ((@ 同 (升 (大 u v))) ((@ 积 u v) A B)
+    ((@ 写一 u v) A B f ((@ 写二 u v) A B g s))
+    ((@ 写二 u v) A B g ((@ 写一 u v) A B f s))) :=
+  ((@ 同反 (升 (大 u v))) ((@ 积 u v) A B) ((@ 写一 u v) A B f ((@ 写二 u v) A B g s))))
+
+; Two-node cyclic feedback over Nat: node A is driven by node B through gab, B by A through gba.
+(立定 互饲步|cyclic_step (理) ([gab : (箭 数 数)] [gba : (箭 数 数)] [s : ((@ 积 零 零) 数 数)]) : ((@ 积 零 零) 数 数) :=
+  ((@ 积立 零 零) 数 数 (gab ((@ 积次 零 零) 数 数 s)) (gba ((@ 积首 零 零) 数 数 s))))
+
+(立定 倍|nat_double (理) ([x : 数]) : 数 :=
+  (数加 x x))
+
+; Small gain: if neither link amplifies (g x <= x), the loop stays inside the initial box forever
+; (one-step closure of the box, then C2-UNFOLD's whole-run invariant along the trace).
+(立律 小增益存|cyclic_small_gain_bounded (理)
+  ([gab : (箭 数 数)] [gba : (箭 数 数)]
+   [hAB : (全 ([x : 数]) (不逾 (gab x) x))] [hBA : (全 ([x : 数]) (不逾 (gba x) x))]
+   [M : 数] [s0 : ((@ 积 零 零) 数 数)] [h0 : (合 (不逾 ((@ 积首 零 零) 数 数 s0) M) (不逾 ((@ 积次 零 零) 数 数 s0) M))] [t : 数]) :
+  (合 (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) t s0)) M) (不逾 ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) t s0)) M)) :=
+  ((@ 闭守迹 零) ((@ 积 零 零) 数 数) ((@ 图动 零) ((@ 积 零 零) 数 数) (互饲步 gab gba))
+    (函 ([s : ((@ 积 零 零) 数 数)]) (合 (不逾 ((@ 积首 零 零) 数 数 s) M) (不逾 ((@ 积次 零 零) 数 数 s) M)))
+    (函 ([x : ((@ 积 零 零) 数 数)] [hx : (合 (不逾 ((@ 积首 零 零) 数 数 x) M) (不逾 ((@ 积次 零 零) 数 数 x) M))] [y : ((@ 积 零 零) 数 数)] [hy : ((@ 同 1) ((@ 积 零 零) 数 数) y (互饲步 gab gba x))])
+      ((@ 同延 1) ((@ 积 零 零) 数 数) (函 ([z : ((@ 积 零 零) 数 数)]) (合 (不逾 ((@ 积首 零 零) 数 数 z) M) (不逾 ((@ 积次 零 零) 数 数 z) M)))
+        (互饲步 gab gba x) y ((@ 同对 1) ((@ 积 零 零) 数 数) y (互饲步 gab gba x) hy)
+        (合立 (不逾 (gab ((@ 积次 零 零) 数 数 x)) M) (不逾 (gba ((@ 积首 零 零) 数 数 x)) M)
+          (逾传 (gab ((@ 积次 零 零) 数 数 x)) ((@ 积次 零 零) 数 数 x) M (hAB ((@ 积次 零 零) 数 数 x)) (合右 (不逾 ((@ 积首 零 零) 数 数 x) M) (不逾 ((@ 积次 零 零) 数 数 x) M) hx))
+          (逾传 (gba ((@ 积首 零 零) 数 数 x)) ((@ 积首 零 零) 数 数 x) M (hBA ((@ 积首 零 零) 数 数 x)) (合左 (不逾 ((@ 积首 零 零) 数 数 x) M) (不逾 ((@ 积次 零 零) 数 数 x) M) hx)))))
+    s0 h0 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) t s0)
+    ((@ 迭成迹 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) s0 t)))
+
+(立律 倍升|double_lifts (理) ([k : 数] [y : 数] [h : (不逾 (数继 k) y)]) :
+  (不逾 (数继 (数继 k)) (倍 y)) :=
+  (加保逾 (数继 数零) y (数继 k) y
+    (逾传 (数继 数零) (数继 k) y (继保逾 数零 k (零不逾 k)) h)
+    h))
+
+; Gain > 1: with both links doubling and both nodes >= 1, at time t both nodes exceed t, so the
+; loop escapes every threshold M (at time M) and admits no uniform bound.
+(立律 逾一逃逸|cyclic_gain_gt_one_escapes (理)
+  ([s0 : ((@ 积 零 零) 数 数)] [h0 : (合 (不逾 (数继 数零) ((@ 积首 零 零) 数 数 s0)) (不逾 (数继 数零) ((@ 积次 零 零) 数 数 s0)))]) :
+  (合 (全 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)))))
+      (非 ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M)))))) :=
+  (若 [hEsc : (全 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))))) :=
+        ((@ 数归 零) (函 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)))))
+          h0
+          (函 ([k : 数] [ih : (合 (不逾 (数继 k) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) (不逾 (数继 k) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))))])
+            (合立 (不逾 (数继 (数继 k)) (倍 ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0)))) (不逾 (数继 (数继 k)) (倍 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))))
+              (倍升 k ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0)) (合右 (不逾 (数继 k) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) (不逾 (数继 k) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) ih))
+              (倍升 k ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0)) (合左 (不逾 (数继 k) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) (不逾 (数继 k) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) ih)))))]
+    (合立
+      (全 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)))))
+      (非 ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M)))))
+      hEsc
+      (函 ([hB : ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M))))])
+        (析 hB : (函 ([_ : ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M))))]) 空)
+          [有立 (M hM) =>
+            (继不自逾 M
+              (逾传 (数继 M) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0)) M
+                (合左 (不逾 (数继 M) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0))) (不逾 (数继 M) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0))) (hEsc M))
+                (hM M)))])))))
+
+(凝 [C2-POSET : "先/隔/互饲" | "CausalPoset/Feedback"]
+  (辖 因网 类空 写一 写二 互饲步 倍)
+  (律 先不逆 类空对称 隔足交换 小增益存 倍升 逾一逃逸))
+
+; --- 2. C3-MING-YU: 名 (a bijective relabeling preserves fiber splits) and 喻 (a lax analogy's
+; dual ledger: what it keeps, what it discards; a split it cannot see refutes transfer) ---
+
+(立型 双射|Bijection 双射归|Bijection.rec [u v] (理) ([A : (型 u)] [B : (型 v)]) : (型 (大 u v))
+  (构 双射立|Bijection.mk
+    ([fwd : (箭 A B)] [bwd : (箭 B A)]
+     [bwd_fwd : (全 ([a : A]) ((@ 同 (升 u)) A (bwd (fwd a)) a))]
+     [fwd_bwd : (全 ([b : B]) ((@ 同 (升 v)) B (fwd (bwd b)) b))]) :
+    (双射 A B)))
+
+(立定 射前|bij_fwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)]) : (箭 A B) :=
+  (析 e : (函 ([_ : ((@ 双射 u v) A B)]) (箭 A B))
+    [双射立 (f g gf fg) => f]))
+
+(立定 射后|bij_bwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)]) : (箭 B A) :=
+  (析 e : (函 ([_ : ((@ 双射 u v) A B)]) (箭 B A))
+    [双射立 (f g gf fg) => g]))
+
+(立律 射回|bij_bwd_fwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)] [a : A]) :
+  ((@ 同 (升 u)) A ((@ 射后 u v) A B e ((@ 射前 u v) A B e a)) a) :=
+  (析 e : (函 ([d : ((@ 双射 u v) A B)]) ((@ 同 (升 u)) A ((@ 射后 u v) A B d ((@ 射前 u v) A B d a)) a))
+    [双射立 (f g gf fg) => (gf a)]))
+
+; 名: relabeling the observation through a bijection neither creates nor removes a fiber split
+; (the label/alpha-renaming invariance of 裂蕴).
+(立律 名换保裂|bijection_preserves_fiber_split [u v w] (理)
+  ([S : (型 u)] [B : (型 v)] [B2 : (型 w)] [e : ((@ 双射 v w) B B2)]
+   [proj : (箭 S B)] [P : (箭 S 理境)]) :
+  (合 (箭 ((@ 裂蕴 u v) S B proj P) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P))
+      (箭 ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P) ((@ 裂蕴 u v) S B proj P))) :=
+  (合立 (箭 ((@ 裂蕴 u v) S B proj P) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P)) (箭 ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P) ((@ 裂蕴 u v) S B proj P))
+    (函 ([h : ((@ 裂蕴 u v) S B proj P)])
+      (析 h : (函 ([_ : ((@ 有 (升 u)) S (函 ([x : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))))))))]) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P))
+          [有立 (x hx) =>
+            (析 hx : (函 ([_ : ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))))))]) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P))
+              [有立 (y hxy) =>
+                ((@ 有立 (升 u)) S (函 ([x0 : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x0) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x0) (非 (P y)))))))
+              x
+              ((@ 有立 (升 u)) S (函 ([y0 : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y0)) (合 (P x) (非 (P y0)))))
+                y
+                (合立 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y)))
+                  ((@ 同映 (升 v) (升 w)) B B2 ((@ 射前 v w) B B2 e) (proj x) (proj y) (合左 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))) hxy)) (合右 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))) hxy))))])]))
+    (函 ([h : ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P)])
+      (析 h : (函 ([_ : ((@ 有 (升 u)) S (函 ([x : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))))))))]) ((@ 裂蕴 u v) S B proj P))
+          [有立 (x hx) =>
+            (析 hx : (函 ([_ : ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))))))]) ((@ 裂蕴 u v) S B proj P))
+              [有立 (y hxy) =>
+                ((@ 有立 (升 u)) S (函 ([x0 : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) B (proj x0) (proj y)) (合 (P x0) (非 (P y)))))))
+              x
+              ((@ 有立 (升 u)) S (函 ([y0 : S]) (合 ((@ 同 (升 v)) B (proj x) (proj y0)) (合 (P x) (非 (P y0)))))
+                y
+                (合立 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y)))
+                  ((@ 同传 (升 v)) B (proj x) (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x))) (proj y)
+                    ((@ 同对 (升 v)) B (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x))) (proj x) ((@ 射回 v w) B B2 e (proj x)))
+                    ((@ 同传 (升 v)) B (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x))) (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj y))) (proj y)
+                      ((@ 同映 (升 w) (升 v)) B2 B ((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x)) (((@ 射前 v w) B B2 e) (proj y)) (合左 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))) hxy))
+                      ((@ 射回 v w) B B2 e (proj y)))) (合右 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))) hxy))))])]))))
+
+; 喻 dual ledger: an analogy keeps preserved_qi and discards discarded_lieyun; the ledger is
+; complete when the two together lose nothing (equal on both => the same source state).
+(立型 喻簿|YuDualLedger 喻簿归|YuDualLedger.rec [u v w] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)]) : (型 (大 u (大 v w)))
+  (构 喻簿立|YuDualLedger.mk
+    ([preserved_qi : (箭 S Q)] [discarded_lieyun : (箭 S D)]
+     [complete : (全 ([s : S] [t : S])
+       (箭 ((@ 同 (升 v)) Q (preserved_qi s) (preserved_qi t))
+           ((@ 同 (升 w)) D (discarded_lieyun s) (discarded_lieyun t))
+           ((@ 同 (升 u)) S s t)))]) :
+    (喻簿 S Q D)))
+
+(立定 喻存|yu_kept [u v w] (理) ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)]) : (箭 S Q) :=
+  (析 L : (函 ([_ : ((@ 喻簿 u v w) S Q D)]) (箭 S Q))
+    [喻簿立 (k d c) => k]))
+
+(立定 喻弃|yu_dropped [u v w] (理) ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)]) : (箭 S D) :=
+  (析 L : (函 ([_ : ((@ 喻簿 u v w) S Q D)]) (箭 S D))
+    [喻簿立 (k d c) => d]))
+
+(立律 喻簿全|yu_ledger_complete [u v w] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)] [s : S] [t : S]
+   [hk : ((@ 同 (升 v)) Q ((@ 喻存 u v w) S Q D L s) ((@ 喻存 u v w) S Q D L t))]
+   [hd : ((@ 同 (升 w)) D ((@ 喻弃 u v w) S Q D L s) ((@ 喻弃 u v w) S Q D L t))]) :
+  ((@ 同 (升 u)) S s t) :=
+  ((析 L : (函 ([M : ((@ 喻簿 u v w) S Q D)])
+             (箭 ((@ 同 (升 v)) Q ((@ 喻存 u v w) S Q D M s) ((@ 喻存 u v w) S Q D M t))
+                 ((@ 同 (升 w)) D ((@ 喻弃 u v w) S Q D M s) ((@ 喻弃 u v w) S Q D M t))
+                 ((@ 同 (升 u)) S s t)))
+    [喻簿立 (k d c) => (c s t)])
+   hk hd))
+
+; If two sources agree on everything the analogy keeps but an invariant separates them, no
+; target-side predicate transfers the invariant (fail closed), and the disagreement provably
+; lives in the discarded ledger.
+(立律 喻逾界破迁|yu_beyond_bound_refutes_transfer [u v w] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)] [Inv : (箭 S 理境)]
+   [s1 : S] [s2 : S] [hKept : ((@ 同 (升 v)) Q (((@ 喻存 u v w) S Q D L) s1) (((@ 喻存 u v w) S Q D L) s2))]
+   [hYes : (Inv s1)] [hNo : (非 (Inv s2))]) :
+  (合 (非 ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s)))))))
+      (非 ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2)))) :=
+  (合立 (非 ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s))))))) (非 ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2)))
+    (函 ([hT : ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s))))))])
+      (析 hT : (函 ([_ : ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s))))))]) 空)
+        [有立 (T hTr) =>
+          (hNo
+            ((合右 (箭 (Inv s2) (T (((@ 喻存 u v w) S Q D L) s2))) (箭 (T (((@ 喻存 u v w) S Q D L) s2)) (Inv s2)) (hTr s2))
+              ((@ 同延 (升 v)) Q T (((@ 喻存 u v w) S Q D L) s1) (((@ 喻存 u v w) S Q D L) s2) hKept
+                ((合左 (箭 (Inv s1) (T (((@ 喻存 u v w) S Q D L) s1))) (箭 (T (((@ 喻存 u v w) S Q D L) s1)) (Inv s1)) (hTr s1)) hYes))))]))
+    (函 ([hD : ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2))])
+      (hNo ((@ 同延 (升 u)) S Inv s1 s2 ((@ 喻簿全 u v w) S Q D L s1 s2 hKept hD) hYes)))))
+
+(凝 [C3-MING-YU : "名/喻" | "Name/LaxAnalogy"]
+  (辖 双射 射前 射后 喻簿 喻存 喻弃)
+  (律 射回 名换保裂 喻簿全 喻逾界破迁))
+
+; --- 3. C4-DBLIND: outer field-image blindness + inner diagonal blindness ---
+
+; Outer: no predicate closed under the field image's fibers equals a target the image splits.
+(立律 场像不尽|field_image_never_equals_exhaustive_field [u v] (理)
+  ([S : (型 u)] [O : (型 v)] [img : (箭 S O)] [P : (箭 S 理境)] [hSplit : ((@ 裂蕴 u v) S O img P)]) :
+  (非 ((@ 有 (升 u)) (箭 S 理境) (函 ([cert : (箭 S 理境)]) (合 ((@ 闭 u) S (函 ([a : S] [b : S]) ((@ 同 (升 v)) O (img a) (img b))) cert) (全 ([s : S]) (合 (箭 (cert s) (P s)) (箭 (P s) (cert s)))))))) :=
+  (函 ([hC : ((@ 有 (升 u)) (箭 S 理境) (函 ([cert : (箭 S 理境)]) (合 ((@ 闭 u) S (函 ([a : S] [b : S]) ((@ 同 (升 v)) O (img a) (img b))) cert) (全 ([s : S]) (合 (箭 (cert s) (P s)) (箭 (P s) (cert s)))))))])
+    (析 hC : (函 ([_ : ((@ 有 (升 u)) (箭 S 理境) (函 ([cert : (箭 S 理境)]) (合 ((@ 闭 u) S (函 ([a : S] [b : S]) ((@ 同 (升 v)) O (img a) (img b))) cert) (全 ([s : S]) (合 (箭 (cert s) (P s)) (箭 (P s) (cert s)))))))]) 空)
+      [有立 (cert hc) =>
+        (析 hSplit : (函 ([_ : ((@ 裂蕴 u v) S O img P)]) 空)
+          [有立 (x hx) =>
+            (析 hx : (函 ([_ : ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) O (img x) (img y)) (合 (P x) (非 (P y))))))]) 空)
+              [有立 (y hxy) =>
+                (若 [hPxy : (合 (P x) (非 (P y))) :=
+                      (合右 ((@ 同 (升 v)) O (img x) (img y)) (合 (P x) (非 (P y))) hxy)]
+                  (若 [hEq : (全 ([s : S]) (合 (箭 (cert s) (P s)) (箭 (P s) (cert s)))) :=
+                        (合右 ((@ 闭 u) S (函 ([a : S] [b : S]) ((@ 同 (升 v)) O (img a) (img b))) cert) (全 ([s : S]) (合 (箭 (cert s) (P s)) (箭 (P s) (cert s)))) hc)]
+                    ((合右 (P x) (非 (P y)) hPxy)
+                      ((合左 (箭 (cert y) (P y)) (箭 (P y) (cert y)) (hEq y))
+                        ((合左 ((@ 闭 u) S (函 ([a : S] [b : S]) ((@ 同 (升 v)) O (img a) (img b))) cert) (全 ([s : S]) (合 (箭 (cert s) (P s)) (箭 (P s) (cert s)))) hc)
+                          x
+                          ((合右 (箭 (cert x) (P x)) (箭 (P x) (cert x)) (hEq x)) (合左 (P x) (非 (P y)) hPxy))
+                          y
+                          (合左 ((@ 同 (升 v)) O (img x) (img y)) (合 (P x) (非 (P y))) hxy))))))])])])))
+
+; A single 子 (C3-ZI) with a finite horizon and a bounded internal language is blind twice: its
+; horizon cannot certify a Fate it splits (outer), and its language cannot say its own
+; diagonal (inner, C2-OPEN's lawvere_gap_unsaid). Both hold at once, so no such 子 is omniscient.
+(立律 双盲|double_blindness_no_omniscient_zi [u v w q m n] (理)
+  ([State : (型 u)] [Outer : (型 v)] [Act : (型 w)] [V : (型 q)]
+   [Z : ((@ 子 u v w q) State Outer Act V)] [Fate : (箭 State 理境)]
+   [hSplit : ((@ 裂蕴 u v) State Outer ((@ 子境 u v w q) State Outer Act V Z) Fate)]
+   [A : (型 m)] [B : (型 n)] [same : (箭 B B 理境)] [f : (箭 B B)]
+   [hMoves : (全 ([b : B]) (非 (same b (f b))))] [psi : (箭 A A B)]) :
+  (合 (非 ((@ 有 (升 u)) (箭 State 理境) (函 ([cert : (箭 State 理境)]) (合 ((@ 闭 u) State (函 ([a : State] [b : State]) ((@ 同 (升 v)) Outer (((@ 子境 u v w q) State Outer Act V Z) a) (((@ 子境 u v w q) State Outer Act V Z) b))) cert) (全 ([s : State]) (合 (箭 (cert s) (Fate s)) (箭 (Fate s) (cert s))))))))
+      (非 ((@ 有 (升 m)) A (函 ([a : A]) (全 ([x : A]) (same (psi a x) ((@ 展隙算 m n) A B f psi x))))))) :=
+  (合立 (非 ((@ 有 (升 u)) (箭 State 理境) (函 ([cert : (箭 State 理境)]) (合 ((@ 闭 u) State (函 ([a : State] [b : State]) ((@ 同 (升 v)) Outer (((@ 子境 u v w q) State Outer Act V Z) a) (((@ 子境 u v w q) State Outer Act V Z) b))) cert) (全 ([s : State]) (合 (箭 (cert s) (Fate s)) (箭 (Fate s) (cert s)))))))) (非 ((@ 有 (升 m)) A (函 ([a : A]) (全 ([x : A]) (same (psi a x) ((@ 展隙算 m n) A B f psi x))))))
+    ((@ 场像不尽 u v) State Outer ((@ 子境 u v w q) State Outer Act V Z) Fate hSplit)
+    ((@ 展隙 m n) A B same f hMoves psi)))
+
+(凝 [C4-DBLIND : "双盲" | "DoubleBlindness"]
+  (辖)
+  (律 场像不尽 双盲))
+
+; --- 4. C4-KAIWEI: opening a dimension (stage S0 -> S1 with a section) ---
+
+(立定 开维台|StageOpen [u v] (理)
+  ([S0 : (型 u)] [S1 : (型 v)] [proj : (箭 S1 S0)] [embed : (箭 S0 S1)]) : 理境 :=
+  (全 ([s : S0]) ((@ 同 (升 u)) S0 (proj (embed s)) s)))
+
+; A new observable gap on S1 that splits an old fiber: (1) the coarse stage is blind to it,
+; (2) it is not definable from S0 by any proj-closed certificate (C4-DBLIND), (3) the extension is
+; conservative (every S0 fact survives the round trip embed/proj), (4) at S1 resolution it is
+; Closed, i.e. the blindspot is broken from inside, not by an outside oracle.
+(立律 内生开维|endogenous_sigma_genesis [u v] (理)
+  ([S0 : (型 u)] [S1 : (型 v)] [proj : (箭 S1 S0)] [embed : (箭 S0 S1)]
+   [hStage : ((@ 开维台 u v) S0 S1 proj embed)]
+   [gap : (箭 S1 理境)] [s1 : S1] [s2 : S1]
+   [hProj : ((@ 同 (升 u)) S0 (proj s1) (proj s2))] [hYes : (gap s1)] [hNo : (非 (gap s2))]) :
+  (合 ((@ 裂蕴 v u) S1 S0 proj gap)
+      (合 (非 ((@ 有 (升 v)) (箭 S1 理境) (函 ([cert : (箭 S1 理境)]) (合 ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 u)) S0 (proj a) (proj b))) cert) (全 ([s : S1]) (合 (箭 (cert s) (gap s)) (箭 (gap s) (cert s))))))))
+          (合 (全 ([Q : (箭 S0 理境)] [s : S0]) (箭 (Q s) (Q (proj (embed s)))))
+              ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 v)) S1 a b)) gap)))) :=
+  (若 [hSplit : ((@ 裂蕴 v u) S1 S0 proj gap) :=
+        ((@ 有立 (升 v)) S1
+          (函 ([x : S1]) ((@ 有 (升 v)) S1 (函 ([y : S1]) (合 ((@ 同 (升 u)) S0 (proj x) (proj y)) (合 (gap x) (非 (gap y)))))))
+          s1
+          ((@ 有立 (升 v)) S1
+            (函 ([y : S1]) (合 ((@ 同 (升 u)) S0 (proj s1) (proj y)) (合 (gap s1) (非 (gap y)))))
+            s2
+            (合立 ((@ 同 (升 u)) S0 (proj s1) (proj s2)) (合 (gap s1) (非 (gap s2)))
+              hProj (合立 (gap s1) (非 (gap s2)) hYes hNo))))]
+    (合立 ((@ 裂蕴 v u) S1 S0 proj gap)
+      (合 (非 ((@ 有 (升 v)) (箭 S1 理境) (函 ([cert : (箭 S1 理境)]) (合 ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 u)) S0 (proj a) (proj b))) cert) (全 ([s : S1]) (合 (箭 (cert s) (gap s)) (箭 (gap s) (cert s)))))))) (合 (全 ([Q : (箭 S0 理境)] [s : S0]) (箭 (Q s) (Q (proj (embed s))))) ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 v)) S1 a b)) gap)))
+      hSplit
+      (合立 (非 ((@ 有 (升 v)) (箭 S1 理境) (函 ([cert : (箭 S1 理境)]) (合 ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 u)) S0 (proj a) (proj b))) cert) (全 ([s : S1]) (合 (箭 (cert s) (gap s)) (箭 (gap s) (cert s)))))))) (合 (全 ([Q : (箭 S0 理境)] [s : S0]) (箭 (Q s) (Q (proj (embed s))))) ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 v)) S1 a b)) gap))
+        ((@ 场像不尽 v u) S1 S0 proj gap hSplit)
+        (合立 (全 ([Q : (箭 S0 理境)] [s : S0]) (箭 (Q s) (Q (proj (embed s))))) ((@ 闭 v) S1 (函 ([a : S1] [b : S1]) ((@ 同 (升 v)) S1 a b)) gap)
+          (函 ([Q : (箭 S0 理境)] [s : S0] [hq : (Q s)])
+            ((@ 同延 (升 u)) S0 Q s (proj (embed s)) ((@ 同对 (升 u)) S0 (proj (embed s)) s (hStage s)) hq))
+          (函 ([x : S1] [hx : (gap x)] [y : S1] [hxy : ((@ 同 (升 v)) S1 x y)])
+            ((@ 同延 (升 v)) S1 gap x y hxy hx)))))))
+
+(凝 [C4-KAIWEI : "开维" | "OpenDimExtension"]
+  (辖 开维台)
+  (律 内生开维))

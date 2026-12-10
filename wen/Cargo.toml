@@ -16,6 +16,7 @@ members = [
     "crates/daoli-goal",
     "crates/daoli-wen4-goal",
     "crates/daoli-wen4-elab",
+    "crates/daoli-wen-core",
     "crates/daoli-seed",
     "crates/daoli-seed-wasm",
     "cgg/daoli-cgg",

@@ -1,0 +1,981 @@
+; ============================================================================
+; Tier 1-6 Compression & Isomorphism (C3): DualNumber + dyadic Zeno, 归契属 universal quotient,
+; write-isolated 属 transfer, 临 rollback, 退 append-only retirement, OpenLocus no-silent-upgrade,
+; and Dao.Core.CausalCompression re-proved inside Wen-Core itself.
+;
+; Every declaration below is checked by daoli-kernel-v2 in the Env grown from an empty
+; Env::new() by 00..02 (no prelude.rs, no skeleton fallback). Carriers are monomorphic at
+; (型 零) (Lean `Type`); the Lean originals are universe-polymorphic.
+; ============================================================================
+
+; --- 0. Shared helpers (no contract: infrastructure, not compression points) ---
+
+(立律 二元迁|rel_transport (理)
+  ([S : (型 零)] [R : (箭 S S 理境)] [a : S] [a1 : S] [b : S] [b1 : S]
+   [ha : ((@ 同 1) S a a1)] [hb : ((@ 同 1) S b b1)] [h : (R a b)]) :
+  (R a1 b1) :=
+  ((@ 同延 1) S (函 ([y : S]) (R a1 y)) b b1 hb
+    ((@ 同延 1) S (函 ([x : S]) (R x b)) a a1 ha h)))
+
+(立律 乘加左分|mul_add_left_dist (理) ([k : 数] [a : 数] [b : 数]) :
+  ((@ 同 1) 数 (数乘 k (数加 a b)) (数加 (数乘 k a) (数乘 k b))) :=
+  ((@ 数归 零)
+    (函 ([j : 数]) ((@ 同 1) 数 (数乘 j (数加 a b)) (数加 (数乘 j a) (数乘 j b))))
+    ((@ 同反 1) 数 数零)
+    (函 ([j : 数] [ih : ((@ 同 1) 数 (数乘 j (数加 a b)) (数加 (数乘 j a) (数乘 j b)))])
+      ((@ 同传 1) 数
+        (数加 (数加 a b) (数乘 j (数加 a b)))
+        (数加 (数加 a b) (数加 (数乘 j a) (数乘 j b)))
+        (数加 (数加 a (数乘 j a)) (数加 b (数乘 j b)))
+        ((@ 同映 1 1) 数 数 (数加 (数加 a b)) (数乘 j (数加 a b)) (数加 (数乘 j a) (数乘 j b)) ih)
+        (加互换 a b (数乘 j a) (数乘 j b))))
+    k))
+
+; --- 1. C1-INT-RAT: DualNumber over 数 (value + derivative) and dyadic Zeno half-steps ---
+
+(立型 双数|DualNumber 双数归|DualNumber.rec (理) () : (型 零)
+  (构 双数立|DualNumber.mk ([val : 数] [der : 数]) : 双数))
+
+(立定 双值|dual_val (理) ([x : 双数]) : 数 :=
+  (析 x : (函 ([_ : 双数]) 数)
+    [双数立 (a da) => a]))
+
+(立定 双导|dual_der (理) ([x : 双数]) : 数 :=
+  (析 x : (函 ([_ : 双数]) 数)
+    [双数立 (a da) => da]))
+
+(立定 双常|dual_const (理) ([c : 数]) : 双数 :=
+  (双数立 c 数零))
+
+(立定 双变|dual_var (理) ([a : 数]) : 双数 :=
+  (双数立 a (数继 数零)))
+
+(立定 双加|dual_add (理) ([x : 双数] [y : 双数]) : 双数 :=
+  (双数立 (数加 (双值 x) (双值 y)) (数加 (双导 x) (双导 y))))
+
+(立定 双乘|dual_mul (理) ([x : 双数] [y : 双数]) : 双数 :=
+  (双数立 (数乘 (双值 x) (双值 y))
+    (数加 (数乘 (双值 x) (双导 y)) (数乘 (双导 x) (双值 y)))))
+
+; Leibniz: the derivative part of a product is x·y' + x'·y, the value part is x·y.
+(立律 双乘莱布尼茨|dual_mul_leibniz (理) ([x : 双数] [y : 双数]) :
+  (合 ((@ 同 1) 数 (双值 (双乘 x y)) (数乘 (双值 x) (双值 y)))
+      ((@ 同 1) 数 (双导 (双乘 x y))
+        (数加 (数乘 (双值 x) (双导 y)) (数乘 (双导 x) (双值 y))))) :=
+  (合立
+    ((@ 同 1) 数 (双值 (双乘 x y)) (数乘 (双值 x) (双值 y)))
+    ((@ 同 1) 数 (双导 (双乘 x y))
+      (数加 (数乘 (双值 x) (双导 y)) (数乘 (双导 x) (双值 y))))
+    ((@ 同反 1) 数 (数乘 (双值 x) (双值 y)))
+    ((@ 同反 1) 数 (数加 (数乘 (双值 x) (双导 y)) (数乘 (双导 x) (双值 y))))))
+
+; Constants are flat: (c · x)' = c · x'.
+(立律 双常乘导|dual_const_mul_der (理) ([c : 数] [x : 双数]) :
+  ((@ 同 1) 数 (双导 (双乘 (双常 c) x)) (数乘 c (双导 x))) :=
+  (加零右 (数乘 c (双导 x))))
+
+; The variable has unit derivative: (k · c)' = c at the variable k.
+(立律 双变常导|dual_var_mul_const_der (理) ([k : 数] [c : 数]) :
+  ((@ 同 1) 数 (双导 (双乘 (双变 k) (双常 c))) c) :=
+  ((@ 同传 1) 数
+    (数加 (数乘 k 数零) (数加 c 数零))
+    (数加 c 数零)
+    c
+    ((@ 同映 1 1) 数 数 (函 ([z : 数]) (数加 z (数加 c 数零))) (数乘 k 数零) 数零 (乘零右 k))
+    (加零右 c)))
+
+(立型 二进|Dyadic 二进归|Dyadic.rec (理) () : (型 零)
+  (构 二进立|Dyadic.mk ([num : 数] [exp2 : 数]) : 二进))
+
+(立定 二进子|dyadic_num (理) ([d : 二进]) : 数 :=
+  (析 d : (函 ([_ : 二进]) 数)
+    [二进立 (n e) => n]))
+
+(立定 二进指|dyadic_exp (理) ([d : 二进]) : 数 :=
+  (析 d : (函 ([_ : 二进]) 数)
+    [二进立 (n e) => e]))
+
+; num / 2^exp  ↦  num / 2^(exp+1).
+(立定 半步|zeno_half (理) ([d : 二进]) : 二进 :=
+  (二进立 (二进子 d) (数继 (二进指 d))))
+
+(立定 芝诺迭|zeno_iter (理) ([k : 数] [d : 二进]) : 二进 :=
+  ((@ 数归 1) (函 ([_ : 数]) 二进) d (函 ([_ : 数] [acc : 二进]) (半步 acc)) k))
+
+; Zeno: k half-steps from (n+1)/2^e reach (n+1)/2^(k+e), whose numerator is never 0.
+(立律 芝诺不归零|zeno_dyadic_never_zero (理) ([n : 数] [e : 数] [k : 数]) :
+  (合 ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) (数继 n))
+      (合 ((@ 同 1) 数 (二进指 (芝诺迭 k (二进立 (数继 n) e))) (数加 k e))
+          (非 ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) 数零)))) :=
+  (若 [hNum : ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) (数继 n)) :=
+        ((@ 数归 零)
+          (函 ([j : 数]) ((@ 同 1) 数 (二进子 (芝诺迭 j (二进立 (数继 n) e))) (数继 n)))
+          ((@ 同反 1) 数 (数继 n))
+          (函 ([j : 数] [ih : ((@ 同 1) 数 (二进子 (芝诺迭 j (二进立 (数继 n) e))) (数继 n))]) ih)
+          k)]
+    (合立
+      ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) (数继 n))
+      (合 ((@ 同 1) 数 (二进指 (芝诺迭 k (二进立 (数继 n) e))) (数加 k e))
+          (非 ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) 数零)))
+      hNum
+      (合立
+        ((@ 同 1) 数 (二进指 (芝诺迭 k (二进立 (数继 n) e))) (数加 k e))
+        (非 ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) 数零))
+        ((@ 数归 零)
+          (函 ([j : 数]) ((@ 同 1) 数 (二进指 (芝诺迭 j (二进立 (数继 n) e))) (数加 j e)))
+          ((@ 同反 1) 数 e)
+          (函 ([j : 数] [ih : ((@ 同 1) 数 (二进指 (芝诺迭 j (二进立 (数继 n) e))) (数加 j e))])
+            ((@ 同映 1 1) 数 数 数继 (二进指 (芝诺迭 j (二进立 (数继 n) e))) (数加 j e) ih))
+          k)
+        (函 ([h0 : ((@ 同 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) 数零)])
+          (继非零 n
+            ((@ 同传 1) 数 (数继 n) (二进子 (芝诺迭 k (二进立 (数继 n) e))) 数零
+              ((@ 同对 1) 数 (二进子 (芝诺迭 k (二进立 (数继 n) e))) (数继 n) hNum)
+              h0)))))))
+
+(凝 [C1-INT-RAT : "整/理数/区间" | "Int/Rat/Interval"]
+  (辖 双数 双值 双导 双常 双变 双加 双乘 二进 二进子 二进指 半步 芝诺迭)
+  (律 双乘莱布尼茨 双常乘导 双变常导 芝诺不归零))
+
+; --- 2. C2-ISO: 归 ∘ 契 ∘ 属 universal quotient and write-isolated 属 transfer ---
+
+(立定 核同|KerRel (理) ([S : (型 零)] [B : (型 零)] [f : (箭 S B)] [s : S] [t : S]) : 理境 :=
+  ((@ 同 1) B (f s) (f t)))
+
+(立定 有段|HasSection (理) ([S : (型 零)] [Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)]) : 理境 :=
+  (全 ([k : Q]) ((@ 同 1) Q (q (sec k)) k)))
+
+(立定 顺核|RespectsKer (理)
+  ([S : (型 零)] [Q : (型 零)] [B : (型 零)] [q : (箭 S Q)] [f : (箭 S B)]) : 理境 :=
+  (全 ([s : S] [t : S]) (箭 (核同 S Q q s t) (核同 S B f s t))))
+
+; 归 = q (onto: it has a section), 契 ∘ 属 = f ∘ sec. f factors through q, the factor is unique,
+; and it is injective (an embedding 属) exactly when f merges no more than q does.
+(立律 归契属泛|quot_universal_factor (理)
+  ([S : (型 零)] [Q : (型 零)] [B : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)] [f : (箭 S B)]
+   [hSec : (有段 S Q q sec)] [hResp : (顺核 S Q B q f)]) :
+  (合 (全 ([s : S]) ((@ 同 1) B (f s) (f (sec (q s)))))
+      (合 (全 ([g : (箭 Q B)])
+            (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
+                (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
+          (箭 (顺核 S B Q f q)
+              (全 ([k1 : Q] [k2 : Q])
+                (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2)))))) :=
+  (合立
+    (全 ([s : S]) ((@ 同 1) B (f s) (f (sec (q s)))))
+    (合 (全 ([g : (箭 Q B)])
+          (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
+              (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
+        (箭 (顺核 S B Q f q)
+            (全 ([k1 : Q] [k2 : Q])
+              (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2)))))
+    (函 ([s : S])
+      (hResp s (sec (q s)) ((@ 同对 1) Q (q (sec (q s))) (q s) (hSec (q s)))))
+    (合立
+      (全 ([g : (箭 Q B)])
+        (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
+            (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
+      (箭 (顺核 S B Q f q)
+          (全 ([k1 : Q] [k2 : Q])
+            (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2))))
+      (函 ([g : (箭 Q B)] [hg : (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))] [k : Q])
+        ((@ 同对 1) B (f (sec k)) (g k)
+          ((@ 同传 1) B (f (sec k)) (g (q (sec k))) (g k)
+            (hg (sec k))
+            ((@ 同映 1 1) Q B g (q (sec k)) k (hSec k)))))
+      (函 ([hBack : (顺核 S B Q f q)] [k1 : Q] [k2 : Q]
+           [h : ((@ 同 1) B (f (sec k1)) (f (sec k2)))])
+        ((@ 同传 1) Q k1 (q (sec k1)) k2
+          ((@ 同对 1) Q (q (sec k1)) k1 (hSec k1))
+          ((@ 同传 1) Q (q (sec k1)) (q (sec k2)) k2
+            (hBack (sec k1) (sec k2) h)
+            (hSec k2)))))))
+
+(立定 读隔|ReadoutIsolated (理)
+  ([S : (型 零)] [T : (型 零)] [stepS : (箭 S S 理境)] [stepT : (箭 T T 理境)] [read : (箭 T S)]) : 理境 :=
+  (全 ([t : T] [t1 : T]) (箭 (stepT t t1) (stepS (read t) (read t1)))))
+
+; 属 embeds S into a larger T with readout `read` (read ∘ emb = id). If every T-step reads as an
+; S-step, closed laws and guarded viability (Gfp) transfer from S into T.
+(立律 写隔属迁|write_isolated_shu_transfers_closed (理)
+  ([S : (型 零)] [T : (型 零)] [emb : (箭 S T)] [read : (箭 T S)]
+   [hReadEmb : (全 ([s : S]) ((@ 同 1) S (read (emb s)) s))]
+   [stepS : (箭 S S 理境)] [stepT : (箭 T T 理境)]
+   [hIso : (读隔 S T stepS stepT read)]) :
+  (合 (全 ([P : (箭 S 理境)])
+        (箭 ((@ 闭 零) S stepS P) ((@ 闭 零) T stepT (函 ([t : T]) (P (read t))))))
+      (全 ([guard : (箭 S 理境)] [s : S])
+        (箭 ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)
+            ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s))))) :=
+  (合立
+    (全 ([P : (箭 S 理境)])
+      (箭 ((@ 闭 零) S stepS P) ((@ 闭 零) T stepT (函 ([t : T]) (P (read t))))))
+    (全 ([guard : (箭 S 理境)] [s : S])
+      (箭 ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)
+          ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s))))
+    (函 ([P : (箭 S 理境)] [hP : ((@ 闭 零) S stepS P)] [t : T] [ht : (P (read t))]
+         [t1 : T] [hStep : (stepT t t1)])
+      (hP (read t) ht (read t1) (hIso t t1 hStep)))
+    (函 ([guard : (箭 S 理境)] [s : S] [hG : ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)])
+      (析 hG : (函 ([_ : ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)])
+                 ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s)))
+        [有立 (K hAnd) =>
+          ((@ 后不动入极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t))))
+            (函 ([t : T]) (K (read t)))
+            (函 ([t : T] [ht : (K (read t))])
+              (合立 (guard (read t)) ((@ 框 零) T stepT (函 ([t2 : T]) (K (read t2))) t)
+                (合左 (guard (read t)) ((@ 框 零) S stepS K (read t))
+                  ((合左 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd) (read t) ht))
+                (函 ([t1 : T] [hStep : (stepT t t1)])
+                  ((合右 (guard (read t)) ((@ 框 零) S stepS K (read t))
+                    ((合左 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd) (read t) ht))
+                    (read t1) (hIso t t1 hStep)))))
+            (emb s)
+            ((@ 同延 1) S K s (read (emb s)) ((@ 同对 1) S (read (emb s)) s (hReadEmb s))
+              (合右 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd)))]))))
+
+(凝 [C2-ISO : "归契属" | "QuotIsoEmbed"]
+  (辖 核同 有段 顺核 读隔)
+  (律 归契属泛 写隔属迁))
+
+; --- 3. C3-LIN: 临 counterfactual sandbox (snapshot stack) ---
+
+(立型 临态|LinState 临态归|LinState.rec (理) ([S : (型 零)]) : (型 零)
+  (构 临态立|LinState.mk ([core : S] [stack : ((@ 列表 零) S)]) : (临态 S)))
+
+(立定 临核|lin_core (理) ([S : (型 零)] [x : (临态 S)]) : S :=
+  (析 x : (函 ([_ : (临态 S)]) S)
+    [临态立 (c st) => c]))
+
+(立定 临栈|lin_stack (理) ([S : (型 零)] [x : (临态 S)]) : ((@ 列表 零) S) :=
+  (析 x : (函 ([_ : (临态 S)]) ((@ 列表 零) S))
+    [临态立 (c st) => st]))
+
+; Enter: push a snapshot of the current core.
+(立定 入临|lin_enter (理) ([S : (型 零)] [x : (临态 S)]) : (临态 S) :=
+  (临态立 S (临核 S x) ((@ 接表 零) S (临核 S x) (临栈 S x))))
+
+; Rollback: pop the snapshot back into the core; with no snapshot the state is left as is.
+(立定 退临|lin_rollback (理) ([S : (型 零)] [x : (临态 S)]) : (临态 S) :=
+  (析 (临栈 S x) : (函 ([_ : ((@ 列表 零) S)]) (临态 S))
+    [空表 () => x]
+    [接表 (h rest ih) => (临态立 S h rest)]))
+
+; A sandbox body may rewrite the core freely but must leave the snapshot stack as it found it.
+(立定 栈不动|StackPreserving (理) ([S : (型 零)] [g : (箭 (临态 S) (临态 S))]) : 理境 :=
+  (全 ([x : (临态 S)]) ((@ 同 1) ((@ 列表 零) S) (临栈 S (g x)) (临栈 S x))))
+
+(立律 退临读栈|rollback_reads_stack (理)
+  ([S : (型 零)] [y : (临态 S)] [c : S] [st : ((@ 列表 零) S)]
+   [h : ((@ 同 1) ((@ 列表 零) S) (临栈 S y) ((@ 接表 零) S c st))]) :
+  ((@ 同 1) (临态 S) (退临 S y) (临态立 S c st)) :=
+  ((@ 同延 1) ((@ 列表 零) S)
+    (函 ([L : ((@ 列表 零) S)])
+      ((@ 同 1) (临态 S)
+        (析 L : (函 ([_ : ((@ 列表 零) S)]) (临态 S))
+          [空表 () => y]
+          [接表 (hd rest ih) => (临态立 S hd rest)])
+        (临态立 S c st)))
+    ((@ 接表 零) S c st) (临栈 S y)
+    ((@ 同对 1) ((@ 列表 零) S) (临栈 S y) ((@ 接表 零) S c st) h)
+    ((@ 同反 1) (临态 S) (临态立 S c st))))
+
+; 退临 ∘ body ∘ 入临 restores the exact pre-sandbox state, for every stack-preserving body.
+(立律 退临复原|lin_rollback_restores_snapshot (理)
+  ([S : (型 零)] [g : (箭 (临态 S) (临态 S))] [hg : (栈不动 S g)] [c : S] [st : ((@ 列表 零) S)]) :
+  ((@ 同 1) (临态 S) (退临 S (g (入临 S (临态立 S c st)))) (临态立 S c st)) :=
+  (退临读栈 S (g (入临 S (临态立 S c st))) c st (hg (入临 S (临态立 S c st)))))
+
+; Balanced nesting: a whole sandbox (enter, stack-preserving body, rollback) is itself stack-preserving.
+(立律 嵌临保栈|nested_sandbox_preserves_stack (理)
+  ([S : (型 零)] [g : (箭 (临态 S) (临态 S))] [hg : (栈不动 S g)]) :
+  (栈不动 S (函 ([x : (临态 S)]) (退临 S (g (入临 S x))))) :=
+  (函 ([x : (临态 S)])
+    ((@ 同映 1 1) (临态 S) ((@ 列表 零) S) (临栈 S)
+      (退临 S (g (入临 S x))) (临态立 S (临核 S x) (临栈 S x))
+      (退临读栈 S (g (入临 S x)) (临核 S x) (临栈 S x) (hg (入临 S x))))))
+
+; Sequencing two stack-preserving bodies is stack-preserving.
+(立律 栈不动合|stack_preserving_comp (理)
+  ([S : (型 零)] [g1 : (箭 (临态 S) (临态 S))] [g2 : (箭 (临态 S) (临态 S))]
+   [h1 : (栈不动 S g1)] [h2 : (栈不动 S g2)]) :
+  (栈不动 S (函 ([x : (临态 S)]) (g2 (g1 x)))) :=
+  (函 ([x : (临态 S)])
+    ((@ 同传 1) ((@ 列表 零) S) (临栈 S (g2 (g1 x))) (临栈 S (g1 x)) (临栈 S x)
+      (h2 (g1 x)) (h1 x))))
+
+(凝 [C3-LIN : "临" | "FocusSandbox"]
+  (辖 临态 临核 临栈 入临 退临 栈不动)
+  (律 退临读栈 退临复原 嵌临保栈 栈不动合))
+
+; --- 4. C3-TUI: 退 append-only retirement chronicle ---
+
+(立型 判|Verdict 判归|Verdict.rec (理) () : (型 零)
+  (构 判允|Verdict.allow () : 判)
+  (构 判敞|Verdict.open_locus () : 判)
+  (构 判拒|Verdict.reject () : 判)
+  (构 判退|Verdict.tui () : 判)
+  (构 判悖|Verdict.bei () : 判))
+
+(立定 判是悖|verdict_is_bei (理) ([v : 判]) : 理境 :=
+  (析 v : (函 ([_ : 判]) 理境)
+    [判允 () => 空]
+    [判敞 () => 空]
+    [判拒 () => 空]
+    [判退 () => 空]
+    [判悖 () => 真]))
+
+(立型 录|ChronicleEntry 录归|ChronicleEntry.rec (理) () : (型 零)
+  (构 录立|ChronicleEntry.mk ([witness : 数] [retired_at : 数]) : 录))
+
+(立型 退态|TuiState 退态归|TuiState.rec (理) () : (型 零)
+  (构 退态立|TuiState.mk ([verdict : 判] [ledger : ((@ 列表 零) 录)] [taint : 数]) : 退态))
+
+(立定 退判|tui_verdict (理) ([s : 退态]) : 判 :=
+  (析 s : (函 ([_ : 退态]) 判)
+    [退态立 (v l t) => v]))
+
+(立定 退账|tui_ledger (理) ([s : 退态]) : ((@ 列表 零) 录) :=
+  (析 s : (函 ([_ : 退态]) ((@ 列表 零) 录))
+    [退态立 (v l t) => l]))
+
+(立定 退污|tui_taint (理) ([s : 退态]) : 数 :=
+  (析 s : (函 ([_ : 退态]) 数)
+    [退态立 (v l t) => t]))
+
+; Retire witness `wid` at epoch `ep`: verdict 退, the record is appended, taint is untouched.
+(立定 退场|tui_retire (理) ([wid : 数] [ep : 数] [s : 退态]) : 退态 :=
+  (退态立 判退 ((@ 接表 零) 录 (录立 wid ep) (退账 s)) (退污 s)))
+
+(立律 退无假悖|retire_no_false_contradiction (理) ([wid : 数] [ep : 数] [s : 退态]) :
+  (合 (非 ((@ 同 1) 判 (退判 (退场 wid ep s)) 判悖))
+      (合 ((@ 在表 零) 录 (录立 wid ep) (退账 (退场 wid ep s)))
+          (合 (全 ([e : 录])
+                (箭 ((@ 在表 零) 录 e (退账 s)) ((@ 在表 零) 录 e (退账 (退场 wid ep s)))))
+              ((@ 同 1) 数 (退污 (退场 wid ep s)) (退污 s))))) :=
+  (合立
+    (非 ((@ 同 1) 判 (退判 (退场 wid ep s)) 判悖))
+    (合 ((@ 在表 零) 录 (录立 wid ep) (退账 (退场 wid ep s)))
+        (合 (全 ([e : 录])
+              (箭 ((@ 在表 零) 录 e (退账 s)) ((@ 在表 零) 录 e (退账 (退场 wid ep s)))))
+            ((@ 同 1) 数 (退污 (退场 wid ep s)) (退污 s))))
+    (函 ([h : ((@ 同 1) 判 判退 判悖)])
+      ((@ 同延 1) 判 判是悖 判悖 判退 ((@ 同对 1) 判 判退 判悖 h) 真立))
+    (合立
+      ((@ 在表 零) 录 (录立 wid ep) (退账 (退场 wid ep s)))
+      (合 (全 ([e : 录])
+            (箭 ((@ 在表 零) 录 e (退账 s)) ((@ 在表 零) 录 e (退账 (退场 wid ep s)))))
+          ((@ 同 1) 数 (退污 (退场 wid ep s)) (退污 s)))
+      (分命左 ((@ 同 1) 录 (录立 wid ep) (录立 wid ep)) ((@ 在表 零) 录 (录立 wid ep) (退账 s))
+        ((@ 同反 1) 录 (录立 wid ep)))
+      (合立
+        (全 ([e : 录])
+          (箭 ((@ 在表 零) 录 e (退账 s)) ((@ 在表 零) 录 e (退账 (退场 wid ep s)))))
+        ((@ 同 1) 数 (退污 (退场 wid ep s)) (退污 s))
+        (函 ([e : 录] [he : ((@ 在表 零) 录 e (退账 s))])
+          (分命右 ((@ 同 1) 录 e (录立 wid ep)) ((@ 在表 零) 录 e (退账 s)) he))
+        ((@ 同反 1) 数 (退污 s))))))
+
+(凝 [C3-TUI : "退" | "Epoch/Retire"]
+  (辖 判 判是悖 录 退态 退判 退账 退污 退场)
+  (律 退无假悖))
+
+; --- 5. C5-COALIGN: OpenLocus no-silent-upgrade and the attention-widening corollary ---
+
+; (i) a sound rule closed under the coarse agreement cannot allow the open locus u1;
+; (ii) any sound upgrade needs a strictly finer agreement that separates u1 from u2;
+; (iii) hence the coarse view really merged two states the finer view tells apart.
+(立律 敞位不默升|open_locus_no_silent_upgrade (理)
+  ([U : (型 零)] [Agree : (箭 U U 理境)] [Safe : (箭 U 理境)]
+   [base : (箭 U 判)] [upgraded : (箭 U 判)] [u1 : U] [u2 : U]
+   [hAgree : (Agree u1 u2)] [hOpen : ((@ 同 1) 判 (base u1) 判敞)] [hNo : (非 (Safe u2))]
+   [hSound : (全 ([u : U]) (箭 ((@ 同 1) 判 (upgraded u) 判允) (Safe u)))]) :
+  (合 (箭 ((@ 闭 零) U Agree (函 ([u : U]) ((@ 同 1) 判 (upgraded u) 判允)))
+          (非 ((@ 同 1) 判 (upgraded u1) 判允)))
+      (全 ([AgreeFine : (箭 U U 理境)])
+        (箭 (全 ([x : U] [y : U]) (箭 (AgreeFine x y) (Agree x y)))
+            ((@ 闭 零) U AgreeFine (函 ([u : U]) ((@ 同 1) 判 (upgraded u) 判允)))
+            ((@ 同 1) 判 (upgraded u1) 判允)
+            (合 (非 (AgreeFine u1 u2))
+                ((@ 有 1) U (函 ([x : U])
+                  ((@ 有 1) U (函 ([y : U]) (合 (Agree x y) (非 (AgreeFine x y))))))))))) :=
+  (合立
+    (箭 ((@ 闭 零) U Agree (函 ([u : U]) ((@ 同 1) 判 (upgraded u) 判允)))
+        (非 ((@ 同 1) 判 (upgraded u1) 判允)))
+    (全 ([AgreeFine : (箭 U U 理境)])
+      (箭 (全 ([x : U] [y : U]) (箭 (AgreeFine x y) (Agree x y)))
+          ((@ 闭 零) U AgreeFine (函 ([u : U]) ((@ 同 1) 判 (upgraded u) 判允)))
+          ((@ 同 1) 判 (upgraded u1) 判允)
+          (合 (非 (AgreeFine u1 u2))
+              ((@ 有 1) U (函 ([x : U])
+                ((@ 有 1) U (函 ([y : U]) (合 (Agree x y) (非 (AgreeFine x y))))))))))
+    (函 ([hClosed : ((@ 闭 零) U Agree (函 ([u : U]) ((@ 同 1) 判 (upgraded u) 判允)))]
+         [hAllow : ((@ 同 1) 判 (upgraded u1) 判允)])
+      (hNo (hSound u2 (hClosed u1 hAllow u2 hAgree))))
+    (函 ([AgreeFine : (箭 U U 理境)]
+         [hRef : (全 ([x : U] [y : U]) (箭 (AgreeFine x y) (Agree x y)))]
+         [hClosedFine : ((@ 闭 零) U AgreeFine (函 ([u : U]) ((@ 同 1) 判 (upgraded u) 判允)))]
+         [hAllow : ((@ 同 1) 判 (upgraded u1) 判允)])
+      (若 [hSep : (非 (AgreeFine u1 u2)) :=
+            (函 ([hF : (AgreeFine u1 u2)]) (hNo (hSound u2 (hClosedFine u1 hAllow u2 hF))))]
+        (合立
+          (非 (AgreeFine u1 u2))
+          ((@ 有 1) U (函 ([x : U])
+            ((@ 有 1) U (函 ([y : U]) (合 (Agree x y) (非 (AgreeFine x y)))))))
+          hSep
+          ((@ 有立 1) U
+            (函 ([x : U]) ((@ 有 1) U (函 ([y : U]) (合 (Agree x y) (非 (AgreeFine x y))))))
+            u1
+            ((@ 有立 1) U (函 ([y : U]) (合 (Agree u1 y) (非 (AgreeFine u1 y))))
+              u2
+              (合立 (Agree u1 u2) (非 (AgreeFine u1 u2)) hAgree hSep))))))))
+
+; With agreement = the focus fiber over attended slices `dims`, an open locus can only be upgraded
+; by attending to a new slice `d` that actually separates the two states.
+(立律 敞位需新焦|open_locus_upgrade_needs_new_focus (理)
+  ([S : (型 零)] [I : (型 零)] [Obs : (型 零)] [F : ((@ 切片族 零 零 零) S I Obs)]
+   [dims : ((@ 列表 零) I)] [d : I] [Safe : (箭 S 理境)] [base : (箭 S 判)] [upgraded : (箭 S 判)]
+   [s1 : S] [s2 : S]
+   [hAgree : ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)]
+   [hOpen : ((@ 同 1) 判 (base s1) 判敞)] [hNo : (非 (Safe s2))]
+   [hSound : (全 ([u : S]) (箭 ((@ 同 1) 判 (upgraded u) 判允) (Safe u)))]
+   [hClosedFine : ((@ 闭 零) S ((@ 焦蕴 零 零 零) S I Obs F ((@ 接表 零) I d dims))
+                    (函 ([u : S]) ((@ 同 1) 判 (upgraded u) 判允)))]
+   [hAllow : ((@ 同 1) 判 (upgraded s1) 判允)]) :
+  (非 ((@ 同 1) Obs (F d s2) (F d s1))) :=
+  (函 ([hd : ((@ 同 1) Obs (F d s2) (F d s1))])
+    ((合左
+       (非 ((@ 焦蕴 零 零 零) S I Obs F ((@ 接表 零) I d dims) s1 s2))
+       ((@ 有 1) S (函 ([x : S])
+         ((@ 有 1) S (函 ([y : S])
+           (合 ((@ 焦蕴 零 零 零) S I Obs F dims x y)
+               (非 ((@ 焦蕴 零 零 零) S I Obs F ((@ 接表 零) I d dims) x y)))))))
+       ((合右
+          (箭 ((@ 闭 零) S ((@ 焦蕴 零 零 零) S I Obs F dims) (函 ([u : S]) ((@ 同 1) 判 (upgraded u) 判允)))
+              (非 ((@ 同 1) 判 (upgraded s1) 判允)))
+          (全 ([AgreeFine : (箭 S S 理境)])
+            (箭 (全 ([x : S] [y : S]) (箭 (AgreeFine x y) ((@ 焦蕴 零 零 零) S I Obs F dims x y)))
+                ((@ 闭 零) S AgreeFine (函 ([u : S]) ((@ 同 1) 判 (upgraded u) 判允)))
+                ((@ 同 1) 判 (upgraded s1) 判允)
+                (合 (非 (AgreeFine s1 s2))
+                    ((@ 有 1) S (函 ([x : S])
+                      ((@ 有 1) S (函 ([y : S])
+                        (合 ((@ 焦蕴 零 零 零) S I Obs F dims x y) (非 (AgreeFine x y))))))))))
+          (敞位不默升 S ((@ 焦蕴 零 零 零) S I Obs F dims) Safe base upgraded s1 s2
+            hAgree hOpen hNo hSound))
+        ((@ 焦蕴 零 零 零) S I Obs F ((@ 接表 零) I d dims))
+        (函 ([x : S] [y : S] [h : ((@ 焦蕴 零 零 零) S I Obs F ((@ 接表 零) I d dims) x y)])
+          ((@ 焦蕴收窄 零 零 零) S I Obs F d dims x y h))
+        hClosedFine
+        hAllow))
+     (函 ([i : I] [hi : ((@ 在表 零) I i ((@ 接表 零) I d dims))])
+       (析 hi : (函 ([_ : ((@ 在表 零) I i ((@ 接表 零) I d dims))]) ((@ 同 1) Obs (F i s2) (F i s1)))
+         [分命左 (e) =>
+           ((@ 同延 1) I (函 ([j : I]) ((@ 同 1) Obs (F j s2) (F j s1))) d i
+             ((@ 同对 1) I i d e) hd)]
+         [分命右 (hm) => (hAgree i hm)])))))
+
+(凝 [C5-COALIGN : "敞镜/共齐" | "OpenMirror/CoAlignment"]
+  (辖)
+  (律 敞位不默升 敞位需新焦))
+
+; --- 6. C5-ATTN-COMP: Dao.Core.CausalCompression inside Wen-Core ---
+; A system is (ev : S → Out, passive step st : S → S, surgical interventions dos : I → S → S).
+
+(立定 双态|StatePair (理) ([S : (型 零)]) : (型 零) :=
+  ((@ 积 零 零) S S))
+
+(立定 前态|pair_fst (理) ([S : (型 零)] [p : (双态 S)]) : S :=
+  ((@ 积首 零 零) S S p))
+
+(立定 后态|pair_snd (理) ([S : (型 零)] [p : (双态 S)]) : S :=
+  ((@ 积次 零 零) S S p))
+
+(立定 配|pair_mk (理) ([S : (型 零)] [a : S] [b : S]) : (双态 S) :=
+  ((@ 积立 零 零) S S a b))
+
+; One bisimulation step: same readout, and R-related after the passive step and after every do(i).
+(立定 因果步|causal_bisim_step (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [R : (箭 (双态 S) 理境)] [p : (双态 S)]) : 理境 :=
+  (合 ((@ 同 1) Out (ev (前态 S p)) (ev (后态 S p)))
+      (合 (R (配 S (st (前态 S p)) (st (后态 S p))))
+          (全 ([i : I]) (R (配 S (dos i (前态 S p)) (dos i (后态 S p))))))))
+
+; Causal equivalence = the greatest causal-and-surgical bisimulation (Gfp of C2-PERSIST).
+(立定 因果等|CausalEquiv (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [s : S] [t : S]) : 理境 :=
+  ((@ 大极 零) (双态 S) (因果步 S Out I ev st dos) (配 S s t)))
+
+(立定 因果商|IsCausalQuotient (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [Q : (型 零)]
+   [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)] [q : (箭 S Q)]) : 理境 :=
+  (全 ([s : S] [t : S])
+    (箭 ((@ 同 1) Q (q s) (q t))
+        (合 ((@ 同 1) Out (ev s) (ev t))
+            (合 ((@ 同 1) Q (q (st s)) (q (st t)))
+                (全 ([i : I]) ((@ 同 1) Q (q (dos i s)) (q (dos i t)))))))))
+
+(立律 因果步单调|causal_bisim_step_mono (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]) :
+  ((@ 单调算子 零) (双态 S) (因果步 S Out I ev st dos)) :=
+  (函 ([P : (箭 (双态 S) 理境)] [P2 : (箭 (双态 S) 理境)]
+       [hPQ : (全 ([x : (双态 S)]) (箭 (P x) (P2 x)))]
+       [p : (双态 S)] [hp : (因果步 S Out I ev st dos P p)])
+    (合立
+      ((@ 同 1) Out (ev (前态 S p)) (ev (后态 S p)))
+      (合 (P2 (配 S (st (前态 S p)) (st (后态 S p))))
+          (全 ([i : I]) (P2 (配 S (dos i (前态 S p)) (dos i (后态 S p))))))
+      (合左 ((@ 同 1) Out (ev (前态 S p)) (ev (后态 S p)))
+            (合 (P (配 S (st (前态 S p)) (st (后态 S p))))
+                (全 ([i : I]) (P (配 S (dos i (前态 S p)) (dos i (后态 S p))))))
+            hp)
+      (合立
+        (P2 (配 S (st (前态 S p)) (st (后态 S p))))
+        (全 ([i : I]) (P2 (配 S (dos i (前态 S p)) (dos i (后态 S p)))))
+        (hPQ (配 S (st (前态 S p)) (st (后态 S p)))
+          (合左 (P (配 S (st (前态 S p)) (st (后态 S p))))
+                (全 ([i : I]) (P (配 S (dos i (前态 S p)) (dos i (后态 S p)))))
+                (合右 ((@ 同 1) Out (ev (前态 S p)) (ev (后态 S p)))
+                      (合 (P (配 S (st (前态 S p)) (st (后态 S p))))
+                          (全 ([i : I]) (P (配 S (dos i (前态 S p)) (dos i (后态 S p))))))
+                      hp)))
+        (函 ([i : I])
+          (hPQ (配 S (dos i (前态 S p)) (dos i (后态 S p)))
+            ((合右 (P (配 S (st (前态 S p)) (st (后态 S p))))
+                   (全 ([j : I]) (P (配 S (dos j (前态 S p)) (dos j (后态 S p)))))
+                   (合右 ((@ 同 1) Out (ev (前态 S p)) (ev (后态 S p)))
+                         (合 (P (配 S (st (前态 S p)) (st (后态 S p))))
+                             (全 ([j : I]) (P (配 S (dos j (前态 S p)) (dos j (后态 S p))))))
+                         hp))
+             i)))))))
+
+; Every causally closed quotient refines causal equivalence.
+(立律 商入因果等|causal_quotient_refines_equiv (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [Q : (型 零)]
+   [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)] [q : (箭 S Q)]
+   [hq : (因果商 S Out I Q ev st dos q)] [s : S] [t : S] [h : ((@ 同 1) Q (q s) (q t))]) :
+  (因果等 S Out I ev st dos s t) :=
+  ((@ 后不动入极 零) (双态 S) (因果步 S Out I ev st dos)
+    (函 ([p : (双态 S)]) ((@ 同 1) Q (q (前态 S p)) (q (后态 S p))))
+    (函 ([p : (双态 S)] [hp : ((@ 同 1) Q (q (前态 S p)) (q (后态 S p)))])
+      (hq (前态 S p) (后态 S p) hp))
+    (配 S s t)
+    h))
+
+; Causal equivalence is itself closed: same readout, and preserved by st and by every do(i).
+(立律 因果等读|causal_equiv_eval (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [s : S] [t : S] [h : (因果等 S Out I ev st dos s t)]) :
+  ((@ 同 1) Out (ev s) (ev t)) :=
+  (合左 ((@ 同 1) Out (ev s) (ev t))
+        (合 (因果等 S Out I ev st dos (st s) (st t))
+            (全 ([i : I]) (因果等 S Out I ev st dos (dos i s) (dos i t))))
+        ((@ 大极展 零) (双态 S) (因果步 S Out I ev st dos) (因果步单调 S Out I ev st dos) (配 S s t) h)))
+
+(立律 因果等步|causal_equiv_step (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [s : S] [t : S] [h : (因果等 S Out I ev st dos s t)]) :
+  (因果等 S Out I ev st dos (st s) (st t)) :=
+  (合左 (因果等 S Out I ev st dos (st s) (st t))
+        (全 ([i : I]) (因果等 S Out I ev st dos (dos i s) (dos i t)))
+        (合右 ((@ 同 1) Out (ev s) (ev t))
+              (合 (因果等 S Out I ev st dos (st s) (st t))
+                  (全 ([i : I]) (因果等 S Out I ev st dos (dos i s) (dos i t))))
+              ((@ 大极展 零) (双态 S) (因果步 S Out I ev st dos) (因果步单调 S Out I ev st dos) (配 S s t) h))))
+
+(立律 因果等施|causal_equiv_do (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [s : S] [t : S] [h : (因果等 S Out I ev st dos s t)]) :
+  (全 ([i : I]) (因果等 S Out I ev st dos (dos i s) (dos i t))) :=
+  (合右 (因果等 S Out I ev st dos (st s) (st t))
+        (全 ([i : I]) (因果等 S Out I ev st dos (dos i s) (dos i t)))
+        (合右 ((@ 同 1) Out (ev s) (ev t))
+              (合 (因果等 S Out I ev st dos (st s) (st t))
+                  (全 ([i : I]) (因果等 S Out I ev st dos (dos i s) (dos i t))))
+              ((@ 大极展 零) (双态 S) (因果步 S Out I ev st dos) (因果步单调 S Out I ev st dos) (配 S s t) h))))
+
+; Mother theorem 1a: any qMin realizing causal equivalence is (1) the coarsest causally closed
+; quotient, (2) itself causally closed, and (3) factors uniquely through every causally closed
+; quotient with a section (via the 归契属 universal property of C2-ISO).
+(立律 极小因果商|minimal_causal_quotient_universal (理)
+  ([S : (型 零)] [Out : (型 零)] [I : (型 零)] [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [QMin : (型 零)] [qMin : (箭 S QMin)]
+   [hReal : (全 ([s : S] [t : S])
+     (合 (箭 ((@ 同 1) QMin (qMin s) (qMin t)) (因果等 S Out I ev st dos s t))
+         (箭 (因果等 S Out I ev st dos s t) ((@ 同 1) QMin (qMin s) (qMin t)))))]) :
+  (合 (全 ([Q : (型 零)] [q : (箭 S Q)])
+        (箭 (因果商 S Out I Q ev st dos q) (顺核 S Q QMin q qMin)))
+      (合 (因果商 S Out I QMin ev st dos qMin)
+          (全 ([Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)])
+            (箭 (因果商 S Out I Q ev st dos q) (有段 S Q q sec)
+              (合 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (qMin (sec (q s)))))
+                  (全 ([g : (箭 Q QMin)])
+                    (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                        (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k))))))))))) :=
+  (若 [hCoarse : (全 ([Q : (型 零)] [q : (箭 S Q)])
+                  (箭 (因果商 S Out I Q ev st dos q) (顺核 S Q QMin q qMin))) :=
+        (函 ([Q : (型 零)] [q : (箭 S Q)] [hq : (因果商 S Out I Q ev st dos q)] [s : S] [t : S]
+             [h : (核同 S Q q s t)])
+          ((合右 (箭 ((@ 同 1) QMin (qMin s) (qMin t)) (因果等 S Out I ev st dos s t))
+                 (箭 (因果等 S Out I ev st dos s t) ((@ 同 1) QMin (qMin s) (qMin t)))
+                 (hReal s t))
+           (商入因果等 S Out I Q ev st dos q hq s t h)))]
+    (合立
+      (全 ([Q : (型 零)] [q : (箭 S Q)])
+        (箭 (因果商 S Out I Q ev st dos q) (顺核 S Q QMin q qMin)))
+      (合 (因果商 S Out I QMin ev st dos qMin)
+          (全 ([Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)])
+            (箭 (因果商 S Out I Q ev st dos q) (有段 S Q q sec)
+              (合 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (qMin (sec (q s)))))
+                  (全 ([g : (箭 Q QMin)])
+                    (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                        (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k))))))))))
+      hCoarse
+      (合立
+        (因果商 S Out I QMin ev st dos qMin)
+        (全 ([Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)])
+          (箭 (因果商 S Out I Q ev st dos q) (有段 S Q q sec)
+            (合 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (qMin (sec (q s)))))
+                (全 ([g : (箭 Q QMin)])
+                  (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                      (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k)))))))))
+        (函 ([s : S] [t : S] [h : ((@ 同 1) QMin (qMin s) (qMin t))])
+          (若 [e : (因果等 S Out I ev st dos s t) :=
+                ((合左 (箭 ((@ 同 1) QMin (qMin s) (qMin t)) (因果等 S Out I ev st dos s t))
+                       (箭 (因果等 S Out I ev st dos s t) ((@ 同 1) QMin (qMin s) (qMin t)))
+                       (hReal s t))
+                 h)]
+            (合立
+              ((@ 同 1) Out (ev s) (ev t))
+              (合 ((@ 同 1) QMin (qMin (st s)) (qMin (st t)))
+                  (全 ([i : I]) ((@ 同 1) QMin (qMin (dos i s)) (qMin (dos i t)))))
+              (因果等读 S Out I ev st dos s t e)
+              (合立
+                ((@ 同 1) QMin (qMin (st s)) (qMin (st t)))
+                (全 ([i : I]) ((@ 同 1) QMin (qMin (dos i s)) (qMin (dos i t))))
+                ((合右 (箭 ((@ 同 1) QMin (qMin (st s)) (qMin (st t))) (因果等 S Out I ev st dos (st s) (st t)))
+                       (箭 (因果等 S Out I ev st dos (st s) (st t)) ((@ 同 1) QMin (qMin (st s)) (qMin (st t))))
+                       (hReal (st s) (st t)))
+                 (因果等步 S Out I ev st dos s t e))
+                (函 ([i : I])
+                  ((合右 (箭 ((@ 同 1) QMin (qMin (dos i s)) (qMin (dos i t))) (因果等 S Out I ev st dos (dos i s) (dos i t)))
+                         (箭 (因果等 S Out I ev st dos (dos i s) (dos i t)) ((@ 同 1) QMin (qMin (dos i s)) (qMin (dos i t))))
+                         (hReal (dos i s) (dos i t)))
+                   (因果等施 S Out I ev st dos s t e i)))))))
+        (函 ([Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)]
+             [hq : (因果商 S Out I Q ev st dos q)] [hSec : (有段 S Q q sec)])
+          (合立
+            (全 ([s : S]) ((@ 同 1) QMin (qMin s) (qMin (sec (q s)))))
+            (全 ([g : (箭 Q QMin)])
+              (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                  (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k))))))
+            (合左
+              (全 ([s : S]) ((@ 同 1) QMin (qMin s) (qMin (sec (q s)))))
+              (合 (全 ([g : (箭 Q QMin)])
+                    (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                        (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k))))))
+                  (箭 (顺核 S QMin Q qMin q)
+                      (全 ([k1 : Q] [k2 : Q])
+                        (箭 ((@ 同 1) QMin (qMin (sec k1)) (qMin (sec k2))) ((@ 同 1) Q k1 k2)))))
+              (归契属泛 S Q QMin q sec qMin hSec (hCoarse Q q hq)))
+            (合左
+              (全 ([g : (箭 Q QMin)])
+                (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                    (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k))))))
+              (箭 (顺核 S QMin Q qMin q)
+                  (全 ([k1 : Q] [k2 : Q])
+                    (箭 ((@ 同 1) QMin (qMin (sec k1)) (qMin (sec k2))) ((@ 同 1) Q k1 k2))))
+              (合右
+                (全 ([s : S]) ((@ 同 1) QMin (qMin s) (qMin (sec (q s)))))
+                (合 (全 ([g : (箭 Q QMin)])
+                      (箭 (全 ([s : S]) ((@ 同 1) QMin (qMin s) (g (q s))))
+                          (全 ([k : Q]) ((@ 同 1) QMin (g k) (qMin (sec k))))))
+                    (箭 (顺核 S QMin Q qMin q)
+                        (全 ([k1 : Q] [k2 : Q])
+                          (箭 ((@ 同 1) QMin (qMin (sec k1)) (qMin (sec k2))) ((@ 同 1) Q k1 k2)))))
+                (归契属泛 S Q QMin q sec qMin hSec (hCoarse Q q hq))))))))))
+
+; Relabelling the states by `to` with left inverse `inv` (in particular any bijection).
+(立定 换读|relabel_eval (理)
+  ([S : (型 零)] [S1 : (型 零)] [Out : (型 零)] [ev : (箭 S Out)] [inv : (箭 S1 S)] [x : S1]) : Out :=
+  (ev (inv x)))
+
+(立定 换步|relabel_step (理)
+  ([S : (型 零)] [S1 : (型 零)] [st : (箭 S S)] [to : (箭 S S1)] [inv : (箭 S1 S)] [x : S1]) : S1 :=
+  (to (st (inv x))))
+
+(立定 换施|relabel_do (理)
+  ([S : (型 零)] [S1 : (型 零)] [I : (型 零)] [dos : (箭 I S S)] [to : (箭 S S1)] [inv : (箭 S1 S)]
+   [i : I] [x : S1]) : S1 :=
+  (to (dos i (inv x))))
+
+; Mother theorem 4 (states): relabelling preserves causal closure of quotients and causal
+; equivalence in both directions; only the left inverse inv ∘ to = id is needed.
+(立律 名换不变|alpha_bijection_invariance (理)
+  ([S : (型 零)] [S1 : (型 零)] [Out : (型 零)] [I : (型 零)]
+   [ev : (箭 S Out)] [st : (箭 S S)] [dos : (箭 I S S)]
+   [to : (箭 S S1)] [inv : (箭 S1 S)]
+   [hl : (全 ([s : S]) ((@ 同 1) S (inv (to s)) s))]) :
+  (合 (全 ([Q : (型 零)] [q : (箭 S Q)])
+        (箭 (因果商 S Out I Q ev st dos q)
+            (因果商 S1 Out I Q (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+              (函 ([x : S1]) (q (inv x))))))
+      (全 ([s : S] [t : S])
+        (合 (箭 (因果等 S Out I ev st dos s t)
+                (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                  (to s) (to t)))
+            (箭 (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                  (to s) (to t))
+                (因果等 S Out I ev st dos s t))))) :=
+  (合立
+    (全 ([Q : (型 零)] [q : (箭 S Q)])
+      (箭 (因果商 S Out I Q ev st dos q)
+          (因果商 S1 Out I Q (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+            (函 ([x : S1]) (q (inv x))))))
+    (全 ([s : S] [t : S])
+      (合 (箭 (因果等 S Out I ev st dos s t)
+              (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                (to s) (to t)))
+          (箭 (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                (to s) (to t))
+              (因果等 S Out I ev st dos s t))))
+    (函 ([Q : (型 零)] [q : (箭 S Q)] [hq : (因果商 S Out I Q ev st dos q)] [x : S1] [y : S1]
+         [h : ((@ 同 1) Q (q (inv x)) (q (inv y)))])
+      (合立
+        ((@ 同 1) Out (ev (inv x)) (ev (inv y)))
+        (合 ((@ 同 1) Q (q (inv (to (st (inv x))))) (q (inv (to (st (inv y))))))
+            (全 ([i : I]) ((@ 同 1) Q (q (inv (to (dos i (inv x))))) (q (inv (to (dos i (inv y))))))))
+        (合左 ((@ 同 1) Out (ev (inv x)) (ev (inv y)))
+              (合 ((@ 同 1) Q (q (st (inv x))) (q (st (inv y))))
+                  (全 ([i : I]) ((@ 同 1) Q (q (dos i (inv x))) (q (dos i (inv y))))))
+              (hq (inv x) (inv y) h))
+        (合立
+          ((@ 同 1) Q (q (inv (to (st (inv x))))) (q (inv (to (st (inv y))))))
+          (全 ([i : I]) ((@ 同 1) Q (q (inv (to (dos i (inv x))))) (q (inv (to (dos i (inv y)))))))
+          (二元迁 S (函 ([a : S] [b : S]) ((@ 同 1) Q (q a) (q b)))
+            (st (inv x)) (inv (to (st (inv x)))) (st (inv y)) (inv (to (st (inv y))))
+            ((@ 同对 1) S (inv (to (st (inv x)))) (st (inv x)) (hl (st (inv x))))
+            ((@ 同对 1) S (inv (to (st (inv y)))) (st (inv y)) (hl (st (inv y))))
+            (合左 ((@ 同 1) Q (q (st (inv x))) (q (st (inv y))))
+                  (全 ([i : I]) ((@ 同 1) Q (q (dos i (inv x))) (q (dos i (inv y)))))
+                  (合右 ((@ 同 1) Out (ev (inv x)) (ev (inv y)))
+                        (合 ((@ 同 1) Q (q (st (inv x))) (q (st (inv y))))
+                            (全 ([i : I]) ((@ 同 1) Q (q (dos i (inv x))) (q (dos i (inv y))))))
+                        (hq (inv x) (inv y) h))))
+          (函 ([i : I])
+            (二元迁 S (函 ([a : S] [b : S]) ((@ 同 1) Q (q a) (q b)))
+              (dos i (inv x)) (inv (to (dos i (inv x)))) (dos i (inv y)) (inv (to (dos i (inv y))))
+              ((@ 同对 1) S (inv (to (dos i (inv x)))) (dos i (inv x)) (hl (dos i (inv x))))
+              ((@ 同对 1) S (inv (to (dos i (inv y)))) (dos i (inv y)) (hl (dos i (inv y))))
+              ((合右 ((@ 同 1) Q (q (st (inv x))) (q (st (inv y))))
+                     (全 ([j : I]) ((@ 同 1) Q (q (dos j (inv x))) (q (dos j (inv y)))))
+                     (合右 ((@ 同 1) Out (ev (inv x)) (ev (inv y)))
+                           (合 ((@ 同 1) Q (q (st (inv x))) (q (st (inv y))))
+                               (全 ([j : I]) ((@ 同 1) Q (q (dos j (inv x))) (q (dos j (inv y))))))
+                           (hq (inv x) (inv y) h)))
+               i))))))
+    (函 ([s : S] [t : S])
+      (合立
+        (箭 (因果等 S Out I ev st dos s t)
+            (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+              (to s) (to t)))
+        (箭 (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+              (to s) (to t))
+            (因果等 S Out I ev st dos s t))
+        (函 ([h : (因果等 S Out I ev st dos s t)])
+          ((@ 后不动入极 零) (双态 S1)
+            (因果步 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv))
+            (函 ([p : (双态 S1)]) (因果等 S Out I ev st dos (inv (前态 S1 p)) (inv (后态 S1 p))))
+            (函 ([p : (双态 S1)] [hp : (因果等 S Out I ev st dos (inv (前态 S1 p)) (inv (后态 S1 p)))])
+              (合立
+                ((@ 同 1) Out (ev (inv (前态 S1 p))) (ev (inv (后态 S1 p))))
+                (合 (因果等 S Out I ev st dos (inv (to (st (inv (前态 S1 p))))) (inv (to (st (inv (后态 S1 p))))))
+                    (全 ([i : I]) (因果等 S Out I ev st dos
+                      (inv (to (dos i (inv (前态 S1 p))))) (inv (to (dos i (inv (后态 S1 p))))))))
+                (因果等读 S Out I ev st dos (inv (前态 S1 p)) (inv (后态 S1 p)) hp)
+                (合立
+                  (因果等 S Out I ev st dos (inv (to (st (inv (前态 S1 p))))) (inv (to (st (inv (后态 S1 p))))))
+                  (全 ([i : I]) (因果等 S Out I ev st dos
+                    (inv (to (dos i (inv (前态 S1 p))))) (inv (to (dos i (inv (后态 S1 p)))))))
+                  (二元迁 S (因果等 S Out I ev st dos)
+                    (st (inv (前态 S1 p))) (inv (to (st (inv (前态 S1 p)))))
+                    (st (inv (后态 S1 p))) (inv (to (st (inv (后态 S1 p)))))
+                    ((@ 同对 1) S (inv (to (st (inv (前态 S1 p))))) (st (inv (前态 S1 p))) (hl (st (inv (前态 S1 p)))))
+                    ((@ 同对 1) S (inv (to (st (inv (后态 S1 p))))) (st (inv (后态 S1 p))) (hl (st (inv (后态 S1 p)))))
+                    (因果等步 S Out I ev st dos (inv (前态 S1 p)) (inv (后态 S1 p)) hp))
+                  (函 ([i : I])
+                    (二元迁 S (因果等 S Out I ev st dos)
+                      (dos i (inv (前态 S1 p))) (inv (to (dos i (inv (前态 S1 p)))))
+                      (dos i (inv (后态 S1 p))) (inv (to (dos i (inv (后态 S1 p)))))
+                      ((@ 同对 1) S (inv (to (dos i (inv (前态 S1 p))))) (dos i (inv (前态 S1 p))) (hl (dos i (inv (前态 S1 p)))))
+                      ((@ 同对 1) S (inv (to (dos i (inv (后态 S1 p))))) (dos i (inv (后态 S1 p))) (hl (dos i (inv (后态 S1 p)))))
+                      (因果等施 S Out I ev st dos (inv (前态 S1 p)) (inv (后态 S1 p)) hp i))))))
+            (配 S1 (to s) (to t))
+            (二元迁 S (因果等 S Out I ev st dos) s (inv (to s)) t (inv (to t))
+              ((@ 同对 1) S (inv (to s)) s (hl s)) ((@ 同对 1) S (inv (to t)) t (hl t)) h)))
+        (函 ([h : (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                   (to s) (to t))])
+          ((@ 后不动入极 零) (双态 S) (因果步 S Out I ev st dos)
+            (函 ([p : (双态 S)])
+              (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                (to (前态 S p)) (to (后态 S p))))
+            (函 ([p : (双态 S)]
+                 [hp : (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                         (to (前态 S p)) (to (后态 S p)))])
+              (合立
+                ((@ 同 1) Out (ev (前态 S p)) (ev (后态 S p)))
+                (合 (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                      (to (st (前态 S p))) (to (st (后态 S p))))
+                    (全 ([i : I]) (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                      (to (dos i (前态 S p))) (to (dos i (后态 S p))))))
+                (二元迁 S (函 ([a : S] [b : S]) ((@ 同 1) Out (ev a) (ev b)))
+                  (inv (to (前态 S p))) (前态 S p) (inv (to (后态 S p))) (后态 S p)
+                  (hl (前态 S p)) (hl (后态 S p))
+                  (因果等读 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                    (to (前态 S p)) (to (后态 S p)) hp))
+                (合立
+                  (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                    (to (st (前态 S p))) (to (st (后态 S p))))
+                  (全 ([i : I]) (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                    (to (dos i (前态 S p))) (to (dos i (后态 S p)))))
+                  (二元迁 S
+                    (函 ([a : S] [b : S])
+                      (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                        (to (st a)) (to (st b))))
+                    (inv (to (前态 S p))) (前态 S p) (inv (to (后态 S p))) (后态 S p)
+                    (hl (前态 S p)) (hl (后态 S p))
+                    (因果等步 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                      (to (前态 S p)) (to (后态 S p)) hp))
+                  (函 ([i : I])
+                    (二元迁 S
+                      (函 ([a : S] [b : S])
+                        (因果等 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                          (to (dos i a)) (to (dos i b))))
+                      (inv (to (前态 S p))) (前态 S p) (inv (to (后态 S p))) (后态 S p)
+                      (hl (前态 S p)) (hl (后态 S p))
+                      (因果等施 S1 Out I (换读 S S1 Out ev inv) (换步 S S1 st to inv) (换施 S S1 I dos to inv)
+                        (to (前态 S p)) (to (后态 S p)) hp i))))))
+            (配 S s t)
+            h))))))
+
+; EarnsCoalescence (c_def + k·c_ref + c_drift < k·c_inline) over 数, zero floats.
+(立定 严小|nat_lt (理) ([a : 数] [b : 数]) : 理境 :=
+  (不逾 (数继 a) b))
+
+(立定 凝价|coalesced_total_cost (理) ([cDef : 数] [k : 数] [cRef : 数] [cDrift : 数]) : 数 :=
+  (数加 (数加 cDef (数乘 k cRef)) cDrift))
+
+(立定 展价|inline_total_cost (理) ([k : 数] [cInline : 数]) : 数 :=
+  (数乘 k cInline))
+
+(立定 凝得|EarnsCoalescence (理) ([k : 数] [cInline : 数] [cDef : 数] [cRef : 数] [cDrift : 数]) : 理境 :=
+  (严小 (凝价 cDef k cRef cDrift) (展价 k cInline)))
+
+; Mother theorem 2 (subtraction-free): writing c_inline = c_ref + g, the handle pays exactly when
+; c_def + c_drift < k·g.
+(立律 凝利充要|coalescence_leverage_gain_iff (理)
+  ([k : 数] [cDef : 数] [cRef : 数] [g : 数] [cDrift : 数]) :
+  (合 (箭 (凝得 k (数加 cRef g) cDef cRef cDrift) (严小 (数加 cDef cDrift) (数乘 k g)))
+      (箭 (严小 (数加 cDef cDrift) (数乘 k g)) (凝得 k (数加 cRef g) cDef cRef cDrift))) :=
+  (若 [eqA : ((@ 同 1) 数 (数加 (数加 cDef (数乘 k cRef)) cDrift) (数加 (数加 cDef cDrift) (数乘 k cRef))) :=
+        ((@ 同传 1) 数
+          (数加 (数加 cDef (数乘 k cRef)) cDrift)
+          (数加 cDef (数加 (数乘 k cRef) cDrift))
+          (数加 (数加 cDef cDrift) (数乘 k cRef))
+          (加结 cDef (数乘 k cRef) cDrift)
+          ((@ 同传 1) 数
+            (数加 cDef (数加 (数乘 k cRef) cDrift))
+            (数加 cDef (数加 cDrift (数乘 k cRef)))
+            (数加 (数加 cDef cDrift) (数乘 k cRef))
+            ((@ 同映 1 1) 数 数 (数加 cDef) (数加 (数乘 k cRef) cDrift) (数加 cDrift (数乘 k cRef))
+              (加换 (数乘 k cRef) cDrift))
+            ((@ 同对 1) 数 (数加 (数加 cDef cDrift) (数乘 k cRef)) (数加 cDef (数加 cDrift (数乘 k cRef)))
+              (加结 cDef cDrift (数乘 k cRef)))))]
+    (若 [eqB : ((@ 同 1) 数 (数乘 k (数加 cRef g)) (数加 (数乘 k g) (数乘 k cRef))) :=
+          ((@ 同传 1) 数 (数乘 k (数加 cRef g)) (数加 (数乘 k cRef) (数乘 k g)) (数加 (数乘 k g) (数乘 k cRef))
+            (乘加左分 k cRef g)
+            (加换 (数乘 k cRef) (数乘 k g)))]
+      (合立
+        (箭 (凝得 k (数加 cRef g) cDef cRef cDrift) (严小 (数加 cDef cDrift) (数乘 k g)))
+        (箭 (严小 (数加 cDef cDrift) (数乘 k g)) (凝得 k (数加 cRef g) cDef cRef cDrift))
+        (函 ([h : (凝得 k (数加 cRef g) cDef cRef cDrift)])
+          (逾右消 (数继 (数加 cDef cDrift)) (数乘 k g) (数乘 k cRef)
+            ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 (数加 (数加 cDef cDrift) (数乘 k cRef))) z))
+              (数乘 k (数加 cRef g)) (数加 (数乘 k g) (数乘 k cRef)) eqB
+              ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 z) (数乘 k (数加 cRef g))))
+                (数加 (数加 cDef (数乘 k cRef)) cDrift) (数加 (数加 cDef cDrift) (数乘 k cRef)) eqA h))))
+        (函 ([h : (严小 (数加 cDef cDrift) (数乘 k g))])
+          ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 z) (数乘 k (数加 cRef g))))
+            (数加 (数加 cDef cDrift) (数乘 k cRef)) (数加 (数加 cDef (数乘 k cRef)) cDrift)
+            ((@ 同对 1) 数 (数加 (数加 cDef (数乘 k cRef)) cDrift) (数加 (数加 cDef cDrift) (数乘 k cRef)) eqA)
+            ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 (数加 (数加 cDef cDrift) (数乘 k cRef))) z))
+              (数加 (数乘 k g) (数乘 k cRef)) (数乘 k (数加 cRef g))
+              ((@ 同对 1) 数 (数乘 k (数加 cRef g)) (数加 (数乘 k g) (数乘 k cRef)) eqB)
+              (加保逾 (数继 (数加 cDef cDrift)) (数乘 k g) (数乘 k cRef) (数乘 k cRef) h
+                (逾反 (数乘 k cRef))))))))))
+
+; Razor 3: if c_inline <= c_ref the inline total never exceeds the coalesced total, so the
+; handle never earns, however large k is.
+(立律 零利别名|zero_leverage_alias_never_earns (理)
+  ([k : 数] [cInline : 数] [cDef : 数] [cRef : 数] [cDrift : 数] [hLe : (不逾 cInline cRef)]) :
+  (合 (不逾 (展价 k cInline) (凝价 cDef k cRef cDrift))
+      (非 (凝得 k cInline cDef cRef cDrift))) :=
+  (若 [hDom : (不逾 (数乘 k cInline) (数加 (数加 cDef (数乘 k cRef)) cDrift)) :=
+        (逾传 (数乘 k cInline) (数加 cDef (数乘 k cRef)) (数加 (数加 cDef (数乘 k cRef)) cDrift)
+          (逾传 (数乘 k cInline) (数乘 k cRef) (数加 cDef (数乘 k cRef))
+            (乘保逾左 k cInline cRef hLe)
+            ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数乘 k cRef) z))
+              (数加 (数乘 k cRef) cDef) (数加 cDef (数乘 k cRef))
+              (加换 (数乘 k cRef) cDef)
+              (逾加右 (数乘 k cRef) cDef)))
+          (逾加右 (数加 cDef (数乘 k cRef)) cDrift))]
+    (合立
+      (不逾 (展价 k cInline) (凝价 cDef k cRef cDrift))
+      (非 (凝得 k cInline cDef cRef cDrift))
+      hDom
+      (函 ([h : (凝得 k cInline cDef cRef cDrift)])
+        (继不自逾 (数加 (数加 cDef (数乘 k cRef)) cDrift)
+          (逾传 (数继 (数加 (数加 cDef (数乘 k cRef)) cDrift)) (数乘 k cInline)
+            (数加 (数加 cDef (数乘 k cRef)) cDrift) h hDom))))))
+
+; Forward-mode differentiation of the two cost curves in the use count k (C1-INT-RAT dual numbers):
+; one more use costs c_inline when inlined and c_ref through the handle.
+(立律 边际用价|dual_marginal_use_cost (理)
+  ([k : 数] [cInline : 数] [cDef : 数] [cRef : 数] [cDrift : 数]) :
+  (合 (合 ((@ 同 1) 数 (双值 (双乘 (双变 k) (双常 cInline))) (展价 k cInline))
+          ((@ 同 1) 数 (双导 (双乘 (双变 k) (双常 cInline))) cInline))
+      (合 ((@ 同 1) 数 (双值 (双加 (双加 (双常 cDef) (双乘 (双变 k) (双常 cRef))) (双常 cDrift)))
+             (凝价 cDef k cRef cDrift))
+          ((@ 同 1) 数 (双导 (双加 (双加 (双常 cDef) (双乘 (双变 k) (双常 cRef))) (双常 cDrift)))
+             cRef))) :=
+  (合立
+    (合 ((@ 同 1) 数 (双值 (双乘 (双变 k) (双常 cInline))) (展价 k cInline))
+        ((@ 同 1) 数 (双导 (双乘 (双变 k) (双常 cInline))) cInline))
+    (合 ((@ 同 1) 数 (双值 (双加 (双加 (双常 cDef) (双乘 (双变 k) (双常 cRef))) (双常 cDrift)))
+           (凝价 cDef k cRef cDrift))
+        ((@ 同 1) 数 (双导 (双加 (双加 (双常 cDef) (双乘 (双变 k) (双常 cRef))) (双常 cDrift)))
+           cRef))
+    (合立
+      ((@ 同 1) 数 (双值 (双乘 (双变 k) (双常 cInline))) (展价 k cInline))
+      ((@ 同 1) 数 (双导 (双乘 (双变 k) (双常 cInline))) cInline)
+      ((@ 同反 1) 数 (展价 k cInline))
+      (双变常导 k cInline))
+    (合立
+      ((@ 同 1) 数 (双值 (双加 (双加 (双常 cDef) (双乘 (双变 k) (双常 cRef))) (双常 cDrift)))
+         (凝价 cDef k cRef cDrift))
+      ((@ 同 1) 数 (双导 (双加 (双加 (双常 cDef) (双乘 (双变 k) (双常 cRef))) (双常 cDrift)))
+         cRef)
+      ((@ 同反 1) 数 (凝价 cDef k cRef cDrift))
+      ((@ 同传 1) 数
+        (数加 (双导 (双乘 (双变 k) (双常 cRef))) 数零)
+        (双导 (双乘 (双变 k) (双常 cRef)))
+        cRef
+        (加零右 (双导 (双乘 (双变 k) (双常 cRef))))
+        (双变常导 k cRef)))))
+
+(凝 [C5-ATTN-COMP : "注/缩" | "AttentionAndCompression"]
+  (辖 双态 前态 后态 配 因果步 因果等 因果商 换读 换步 换施 严小 凝价 展价 凝得)
+  (律 汇线成焦 因果步单调 商入因果等 因果等读 因果等步 因果等施 极小因果商 名换不变
+      凝利充要 零利别名 边际用价))
