@@ -1,0 +1,7576 @@
+{
+  "meta": {
+    "title": "汉字偏旁部首算子规律全集（Kangxi 214 Radicals & Cognate Operator Atlas）",
+    "version": "1.0.0-04c",
+    "canon_alignment": "04c-first-principles",
+    "epistemic_boundary": "本全集属具身认知同构地图与可选字形透视注解层，严格遵循古文字学与汉字构形规律（说文/甲骨金文/三书说/王力同源字典），绝不作为 L0 零公理形式内核的自动解析或逻辑推出公理。",
+    "counts": {
+      "total_radicals": 214,
+      "tier_counts": {
+        "A": 75,
+        "B": 125,
+        "C": 14
+      },
+      "family_counts": {
+        "0": 14,
+        "1": 18,
+        "2": 20,
+        "3": 25,
+        "4": 36,
+        "5": 70,
+        "6": 31
+      },
+      "radical_status_counts": {
+        "会意/义符": 92,
+        "假借约定": 2,
+        "具身类符": 106,
+        "检字笔画": 13,
+        "隶变混并": 1
+      },
+      "cognate_roots": 28,
+      "canon_04c_and_seed_glyphs": 62,
+      "canon_formation_counts": {
+        "会意同构": 39,
+        "假借约定": 4,
+        "形声归类": 11,
+        "象形引申": 8
+      },
+      "orthographic_conflations": 14
+    }
+  },
+  "families": [
+    {
+      "id": 1,
+      "name": "边界、容器与窗口算子族",
+      "short_name": "界窗域",
+      "dao_correspondence": "境（观察窗与域界）、子之写隔离护毯、图册/覆境",
+      "core_mechanism": "划定内外拓扑边界、提供遮蔽/容纳/门控/层级梯度的空间与域界算子"
+    },
+    {
+      "id": 2,
+      "name": "轨迹、流变与迭代算子族",
+      "short_name": "轨迭域",
+      "dao_correspondence": "迭（演化、步进与收敛）、动（单步转移）、退（动态退场）",
+      "core_mechanism": "刻画状态在时间与空间路径上的移动、往复、交会、越界与止息"
+    },
+    {
+      "id": 3,
+      "name": "具身感知、心智沙箱与信号编码算子族",
+      "short_name": "心感讯域",
+      "dao_correspondence": "临（内生低耗反事实沙箱）、闻（外部输入）、理/验（认知校核）、名（符号锚定）",
+      "core_mechanism": "把世界动态投影到注意、情绪、视听观测、言语表征与内部推演通道"
+    },
+    {
+      "id": 4,
+      "name": "能动施为、工具与外科切割算子族",
+      "short_name": "施切器域",
+      "dao_correspondence": "施（do(a) 外科干预）、衡（辨析与权衡）、略/裂（切分与边界分离）",
+      "core_mechanism": "施加有向动作、物理切分、力矩驱动、器具约束与局部改造"
+    },
+    {
+      "id": 5,
+      "name": "物质媒介、拓扑连结与生命代谢算子族",
+      "short_name": "媒生连域",
+      "dao_correspondence": "蕴（原像聚合与纤维）、量（耗散储备与热力学底线）、生生、P3 贯阻戾",
+      "core_mechanism": "通过流体/热力/纤维/有机生长/地貌与天时媒介承载连续变化、储备耗散与生命代谢"
+    },
+    {
+      "id": 6,
+      "name": "价值核算、主体位格与礼制容器算子族",
+      "short_name": "值位礼域",
+      "dao_correspondence": "愿（价值立场与不可推边界）、和/齐同/乱（多主体耦合秩序）、量（核算度量）",
+      "core_mechanism": "承载主体身份、价值交换账本、规范礼序、庇护衣装与补给器皿"
+    },
+    {
+      "id": 0,
+      "name": "检字笔画与隶变索引桶",
+      "short_name": "检字索引",
+      "dao_correspondence": "（无直接本体对应；属文字学与字典检索之字形/隶变索引结构）",
+      "core_mechanism": "因笔画简化或隶变楷化并入同一检字桶的部件，或单纯按笔画形态归部的检字标记"
+    }
+  ],
+  "radicals": [
+    {
+      "id": 1,
+      "kangxi_glyph": "⼀",
+      "standard_glyph": "一",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F00",
+      "unicode_name": "KANGXI RADICAL ONE",
+      "strokes": 1,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "横画指事，亦表数之始、天地统一基准线",
+      "operator_role": "检字横画基准部；少数合体字中作地平/天顶/全一界线（如旦、天、立）",
+      "examples": [
+        "丁",
+        "七",
+        "三",
+        "上",
+        "下"
+      ],
+      "dao_mapping": "标尺离散单位“一”（在量纲语境下借用）"
+    },
+    {
+      "id": 2,
+      "kangxi_glyph": "⼁",
+      "standard_glyph": "丨",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F01",
+      "unicode_name": "KANGXI RADICAL LINE",
+      "strokes": 1,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "竖画，象上下贯通之形（《说文》：上下通也）",
+      "operator_role": "纯粹检字竖画部首，不独立充当跨字域算子",
+      "examples": [
+        "丫",
+        "中",
+        "丰",
+        "串"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 3,
+      "kangxi_glyph": "⼂",
+      "standard_glyph": "丶",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F02",
+      "unicode_name": "KANGXI RADICAL DOT",
+      "strokes": 1,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "点画（主之古文为灯芯火点）",
+      "operator_role": "检字点画索引部；在少数字中标记焦点/火珠（如丸、丹、主）",
+      "examples": [
+        "丸",
+        "丹",
+        "主"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 4,
+      "kangxi_glyph": "⼃",
+      "standard_glyph": "丿",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F03",
+      "unicode_name": "KANGXI RADICAL SLASH",
+      "strokes": 1,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "左撇笔画（《说文》：右戾也）",
+      "operator_role": "纯粹检字撇画部首，在字形拆解中常作斜向延展笔画",
+      "examples": [
+        "乃",
+        "久",
+        "么",
+        "之"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 5,
+      "kangxi_glyph": "⼄",
+      "standard_glyph": "乙",
+      "simplified_glyph": null,
+      "variants": [
+        "乚",
+        "⺄"
+      ],
+      "unicode": "U+2F04",
+      "unicode_name": "KANGXI RADICAL SECOND",
+      "strokes": 1,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "曲笔或燕子/草木萌芽曲出之象",
+      "operator_role": "主要作检字曲钩部首（干支第二，偶表弯曲生发）",
+      "examples": [
+        "九",
+        "乞",
+        "也",
+        "习",
+        "乱"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 6,
+      "kangxi_glyph": "⼅",
+      "standard_glyph": "亅",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F05",
+      "unicode_name": "KANGXI RADICAL HOOK",
+      "strokes": 1,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "竖钩笔画（《说文》：钩逆者谓之亅）",
+      "operator_role": "纯粹检字竖钩部首（了、予、事归此多因笔画索引）",
+      "examples": [
+        "了",
+        "予",
+        "事"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 7,
+      "kangxi_glyph": "⼆",
+      "standard_glyph": "二",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F06",
+      "unicode_name": "KANGXI RADICAL TWO",
+      "strokes": 2,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "两横并列指事（地之数，或天地两界）",
+      "operator_role": "检字部首；在“亚、亟、亘”中偶作上下边界基线",
+      "examples": [
+        "于",
+        "五",
+        "井",
+        "亚",
+        "些"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 8,
+      "kangxi_glyph": "⼇",
+      "standard_glyph": "亠",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F07",
+      "unicode_name": "KANGXI RADICAL LID",
+      "strokes": 2,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "清代《康熙字典》为归并“亡、交、京、高”等字顶部析出的纯检字部件",
+      "operator_role": "纯检字部首（无独立甲骨文单字本义，不可望文生义）",
+      "examples": [
+        "亡",
+        "交",
+        "亥",
+        "亦",
+        "京",
+        "亮"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 9,
+      "kangxi_glyph": "⼈",
+      "standard_glyph": "人",
+      "simplified_glyph": null,
+      "variants": [
+        "亻",
+        "𠆢"
+      ],
+      "unicode": "U+2F08",
+      "unicode_name": "KANGXI RADICAL MAN",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "侧立人形（甲骨文像俯身劳作之人）",
+      "operator_role": "主体算子：将一般行为、关系或属性投射到“人格化/人类行动者与人际关系”域",
+      "examples": [
+        "仁",
+        "信",
+        "伦",
+        "休",
+        "伴",
+        "位",
+        "作",
+        "依"
+      ],
+      "dao_mapping": "主体“子”在人类尺度与人际耦合中的典型承载者"
+    },
+    {
+      "id": 10,
+      "kangxi_glyph": "⼉",
+      "standard_glyph": "儿",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F09",
+      "unicode_name": "KANGXI RADICAL LEGS",
+      "strokes": 2,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "古文“人”在下部之变体（甲骨文人字楷化于下方者，非“儿童”之简）",
+      "operator_role": "楷化检字部，偶承人形底座意象（如见、元、兄、先、光）",
+      "examples": [
+        "元",
+        "兄",
+        "先",
+        "光",
+        "克",
+        "免"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 11,
+      "kangxi_glyph": "⼊",
+      "standard_glyph": "入",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F0A",
+      "unicode_name": "KANGXI RADICAL ENTER",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "尖端深入或覆合之象（与“出”对反）",
+      "operator_role": "内向穿透/进入算子：标记由外向内渗透、纳入或全盘包含",
+      "examples": [
+        "内",
+        "全",
+        "两"
+      ],
+      "dao_mapping": "由表入里之趋向（蕴内探查）"
+    },
+    {
+      "id": 12,
+      "kangxi_glyph": "⼋",
+      "standard_glyph": "八",
+      "simplified_glyph": null,
+      "variants": [
+        "丷"
+      ],
+      "unicode": "U+2F0B",
+      "unicode_name": "KANGXI RADICAL EIGHT",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "两画相背而别（《说文》：别也，象分别相背之形）",
+      "operator_role": "切分/辨别算子：标记离散分割、对称分流与正交区分（公、分、半皆从八）",
+      "examples": [
+        "公",
+        "六",
+        "共",
+        "兵",
+        "其",
+        "具",
+        "兼"
+      ],
+      "dao_mapping": "衡（辨异与切分）：正交区分“同/非”"
+    },
+    {
+      "id": 13,
+      "kangxi_glyph": "⼌",
+      "standard_glyph": "冂",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F0C",
+      "unicode_name": "KANGXI RADICAL DOWN BOX",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "象远郊空旷或倒覆之界框（《说文》：邑外谓之郊，郊外谓之野，野外谓之林，林外谓之冂）",
+      "operator_role": "半封闭外框或空间覆罩部件（兼作“同、网、周”等构形外壳）",
+      "examples": [
+        "内",
+        "冈",
+        "冉",
+        "册",
+        "再"
+      ],
+      "dao_mapping": "覆境之半开放外框"
+    },
+    {
+      "id": 14,
+      "kangxi_glyph": "⼍",
+      "standard_glyph": "冖",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F0D",
+      "unicode_name": "KANGXI RADICAL COVER",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "布巾覆盖物上之象（秃宝盖，《说文》：覆也）",
+      "operator_role": "遮蔽/覆罩算子：在物体上方施加无形或有形遮盖（冥、冤、冠皆有覆盖意）",
+      "examples": [
+        "冗",
+        "写",
+        "军",
+        "农",
+        "冠",
+        "冤",
+        "冥"
+      ],
+      "dao_mapping": "境之遮蔽与封装层"
+    },
+    {
+      "id": 15,
+      "kangxi_glyph": "⼎",
+      "standard_glyph": "冫",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F0E",
+      "unicode_name": "KANGXI RADICAL ICE",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "象水凝结成冰凌之纹（《说文》：冻也）",
+      "operator_role": "相变冻结算子：将物理介质或状态行为锁定为低温、凝固、严冽与停滞态",
+      "examples": [
+        "冰",
+        "冷",
+        "冻",
+        "凉",
+        "凝",
+        "净",
+        "准",
+        "减"
+      ],
+      "dao_mapping": "态之冻结与降耗锁定（切忌与“氵”混淆）"
+    },
+    {
+      "id": 16,
+      "kangxi_glyph": "⼏",
+      "standard_glyph": "几",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F0F",
+      "unicode_name": "KANGXI RADICAL TABLE",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "古人所凭之矮几（象形）；在“机/凡”中多作声符或借形",
+      "operator_role": "器具类符，表依托平面或承载台面",
+      "examples": [
+        "凡",
+        "凤",
+        "凭",
+        "凯",
+        "凳"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 17,
+      "kangxi_glyph": "⼐",
+      "standard_glyph": "凵",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F10",
+      "unicode_name": "KANGXI RADICAL OPEN BOX",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "张口容器或陷坑之象（《说文》：张口也）",
+      "operator_role": "开口凹槽/陷落容器算子（凶、凹、出、击底层含坑槽或出腔象）",
+      "examples": [
+        "凶",
+        "凸",
+        "凹",
+        "出",
+        "击",
+        "函"
+      ],
+      "dao_mapping": "局部势阱/凹域"
+    },
+    {
+      "id": 18,
+      "kangxi_glyph": "⼑",
+      "standard_glyph": "刀",
+      "simplified_glyph": null,
+      "variants": [
+        "刂",
+        "⺈"
+      ],
+      "unicode": "U+2F11",
+      "unicode_name": "KANGXI RADICAL KNIFE",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "侧刃利刀之象形（立刀旁刂用于合体右侧）",
+      "operator_role": "精密外科切割与边界划分算子：在连续体或关系网上实行干脆切分、删削、剖断与定制规约",
+      "examples": [
+        "切",
+        "分",
+        "割",
+        "剖",
+        "判",
+        "别",
+        "删",
+        "制",
+        "刻"
+      ],
+      "dao_mapping": "裂（边界剖分）、略（删削从简）与施（外科介入）"
+    },
+    {
+      "id": 19,
+      "kangxi_glyph": "⼒",
+      "standard_glyph": "力",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F12",
+      "unicode_name": "KANGXI RADICAL POWER",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "古农具“耒”或筋脉绷紧之形（学界两说并存，皆表肌理做功）",
+      "operator_role": "做功与驱动算子：表外力施加、因果效力、推动克服阻障与效能结果",
+      "examples": [
+        "动",
+        "功",
+        "助",
+        "努",
+        "劲",
+        "劳",
+        "势",
+        "胜",
+        "勒"
+      ],
+      "dao_mapping": "动（单步因果驱动）与作功耗散"
+    },
+    {
+      "id": 20,
+      "kangxi_glyph": "⼓",
+      "standard_glyph": "勹",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F13",
+      "unicode_name": "KANGXI RADICAL WRAP",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "象人弯腰曲臂怀抱包裹之形（裹也）",
+      "operator_role": "包裹/环抱算子：将分散物聚拢环绕成闭合整体（包、勾、勿、匀皆携环绕意）",
+      "examples": [
+        "勺",
+        "勾",
+        "勿",
+        "匀",
+        "包",
+        "匆",
+        "匈"
+      ],
+      "dao_mapping": "原像“蕴”的物理包藏雏形"
+    },
+    {
+      "id": 21,
+      "kangxi_glyph": "⼔",
+      "standard_glyph": "匕",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F14",
+      "unicode_name": "KANGXI RADICAL SPOON",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "古代舀食之匙或短剑（亦为倒“人”之变，故“化、死”从之）",
+      "operator_role": "翻倒转换（倒人）或勺匙器具部件",
+      "examples": [
+        "化",
+        "北",
+        "匙"
+      ],
+      "dao_mapping": "“化”（逆转倒变生新态）之构形部件"
+    },
+    {
+      "id": 22,
+      "kangxi_glyph": "⼕",
+      "standard_glyph": "匚",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F15",
+      "unicode_name": "KANGXI RADICAL RIGHT OPEN BOX",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "侧放受物之方形竹木匣（《说文》：受物之器）",
+      "operator_role": "单向开口收纳匣：在三面封闭空间内盛放器物或藏匿样本（匠、匣、医、匮）",
+      "examples": [
+        "匠",
+        "匡",
+        "匣",
+        "匪",
+        "匮",
+        "匹"
+      ],
+      "dao_mapping": "有界局部容器"
+    },
+    {
+      "id": 23,
+      "kangxi_glyph": "⼖",
+      "standard_glyph": "匸",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F16",
+      "unicode_name": "KANGXI RADICAL HIDING ENCLOSURE",
+      "strokes": 2,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "藏匿之形，后世楷化几乎与“匚”完全混并",
+      "operator_role": "隶变混并检字部，现代规范多归入“匚”",
+      "examples": [
+        "匹",
+        "区",
+        "医",
+        "匿"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 24,
+      "kangxi_glyph": "⼗",
+      "standard_glyph": "十",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F17",
+      "unicode_name": "KANGXI RADICAL TEN",
+      "strokes": 2,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "一纵一横交贯（数之具也，东西南北中具足）",
+      "operator_role": "检字部首及数目满十符号；少数合体字中表四方交汇/完足（协、博、华）",
+      "examples": [
+        "千",
+        "升",
+        "午",
+        "半",
+        "博",
+        "协"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 25,
+      "kangxi_glyph": "⼘",
+      "standard_glyph": "卜",
+      "simplified_glyph": null,
+      "variants": [
+        "⺊"
+      ],
+      "unicode": "U+2F18",
+      "unicode_name": "KANGXI RADICAL DIVINATION",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "甲骨灼裂之兆纹（象纵横裂痕）",
+      "operator_role": "征兆观测/探询符号：通过外显裂纹推读未显内部状态",
+      "examples": [
+        "占",
+        "卡",
+        "卢",
+        "卦",
+        "卧"
+      ],
+      "dao_mapping": "探蕴（由外兆窥内实）"
+    },
+    {
+      "id": 26,
+      "kangxi_glyph": "⼙",
+      "standard_glyph": "卩",
+      "simplified_glyph": null,
+      "variants": [
+        "㔾"
+      ],
+      "unicode": "U+2F19",
+      "unicode_name": "KANGXI RADICAL SEAL",
+      "strokes": 2,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "跪坐之人（甲骨文像跽坐侧视）及符节合契",
+      "operator_role": "位格节制与符契部件（印、令、即、却皆含受命或符节咬合之义）",
+      "examples": [
+        "印",
+        "危",
+        "即",
+        "却",
+        "卵",
+        "卷",
+        "卸"
+      ],
+      "dao_mapping": "“契”（符节咬合同构）与“名”的礼制源头"
+    },
+    {
+      "id": 27,
+      "kangxi_glyph": "⼚",
+      "standard_glyph": "厂",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F1A",
+      "unicode_name": "KANGXI RADICAL CLIFF",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "突出悬空可居之山崖（《说文》：山石之厓岩，人可居）",
+      "operator_role": "天然半开放崖壁边界：提供单侧依凭与上方遮蔽，但不设人工门墙（厚、原、厌、厄）",
+      "examples": [
+        "厅",
+        "历",
+        "压",
+        "厌",
+        "原",
+        "厚",
+        "厦"
+      ],
+      "dao_mapping": "境（半开放自然环境边界；简化字中亦作“廠/廣”替代）"
+    },
+    {
+      "id": 28,
+      "kangxi_glyph": "⼛",
+      "standard_glyph": "厶",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F1B",
+      "unicode_name": "KANGXI RADICAL PRIVATE",
+      "strokes": 2,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "古“私”字（盘曲围己之形），后世在合体字中多作声符或简化替代构件",
+      "operator_role": "极少数表自环私己（私），多数为纯检字部件（去、参、台、牟）",
+      "examples": [
+        "去",
+        "县",
+        "参",
+        "私"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 29,
+      "kangxi_glyph": "⼜",
+      "standard_glyph": "又",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F1C",
+      "unicode_name": "KANGXI RADICAL AGAIN",
+      "strokes": 2,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "右手五指简象（甲骨文常见三指右手）",
+      "operator_role": "直接抓握与重复操作算子：表亲手施为、交叠重复、取予与及物触达",
+      "examples": [
+        "友",
+        "反",
+        "取",
+        "受",
+        "叙",
+        "叔",
+        "双",
+        "及"
+      ],
+      "dao_mapping": "施（手动干预）与迭（再一次、复加）"
+    },
+    {
+      "id": 30,
+      "kangxi_glyph": "⼝",
+      "standard_glyph": "口",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F1D",
+      "unicode_name": "KANGXI RADICAL MOUTH",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "张嘴之形，兼表言语出入、饮食呼吸及器物孔窍",
+      "operator_role": "通道吞吐与语言/边界接口算子：司言说发声（吟、问、命）、代谢摄入（吞、吐、呼吸）与拓扑孔洞（洞、向、周）",
+      "examples": [
+        "问",
+        "言",
+        "名",
+        "和",
+        "同",
+        "否",
+        "启",
+        "品",
+        "吞",
+        "呼"
+      ],
+      "dao_mapping": "闻/名之发声口道，“和/同”之协调与共识通道"
+    },
+    {
+      "id": 31,
+      "kangxi_glyph": "⼞",
+      "standard_glyph": "囗",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F1E",
+      "unicode_name": "KANGXI RADICAL ENCLOSURE",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "四周完整合围之城郭圈界（音 wéi，古“围”字）",
+      "operator_role": "全封闭边界算子：把内部域完全包夹隔离，生成严格内外部划分（国、园、圈、固、困、因）",
+      "examples": [
+        "国",
+        "园",
+        "圈",
+        "围",
+        "固",
+        "困",
+        "因",
+        "图",
+        "圆"
+      ],
+      "dao_mapping": "境（严格闭合边界）与“图”（内部投影摹绘）"
+    },
+    {
+      "id": 32,
+      "kangxi_glyph": "⼟",
+      "standard_glyph": "土",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F1F",
+      "unicode_name": "KANGXI RADICAL EARTH",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "地面之上土堆凸起之形（甲骨文像土块）",
+      "operator_role": "基底疆域与沉积负载算子：定位空间地域边界（域、境、场、地）、筑基结构（基、城、壁）与物理支撑底座",
+      "examples": [
+        "域",
+        "境",
+        "地",
+        "场",
+        "基",
+        "城",
+        "壁",
+        "均",
+        "增",
+        "垂"
+      ],
+      "dao_mapping": "域（载体空间）、境（边界）与底座（支撑基盘）"
+    },
+    {
+      "id": 33,
+      "kangxi_glyph": "⼠",
+      "standard_glyph": "士",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F20",
+      "unicode_name": "KANGXI RADICAL SCHOLAR",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "古之斧钺或男子立位，演为专职知识/武职身份",
+      "operator_role": "社会职能角色类符（慎与“土”区辨：士上横长下横短）",
+      "examples": [
+        "壬",
+        "壮",
+        "声",
+        "壳",
+        "壶",
+        "寿"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 34,
+      "kangxi_glyph": "⼡",
+      "standard_glyph": "夂",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F21",
+      "unicode_name": "KANGXI RADICAL GO",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "倒止（脚趾朝下），象人自后追赶或足步下行",
+      "operator_role": "滞后/下行步态构形部件（古文字中与“夊”本异而楷化混用）",
+      "examples": [
+        "处",
+        "备",
+        "复",
+        "夏"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 35,
+      "kangxi_glyph": "⼢",
+      "standard_glyph": "夊",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F22",
+      "unicode_name": "KANGXI RADICAL GO SLOWLY",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "足步拖沓迟缓下行（《说文》：行迟曳夊夊）",
+      "operator_role": "缓行拖曳部件（常作底部支撑构形，如复、爱、夏）",
+      "examples": [
+        "复",
+        "夏",
+        "夔"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 36,
+      "kangxi_glyph": "⼣",
+      "standard_glyph": "夕",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F23",
+      "unicode_name": "KANGXI RADICAL EVENING",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "半月微明、黄昏薄暮之象",
+      "operator_role": "时相微明算子：标记黄昏、夜间及时空外部余隙（夜、梦、多、外）",
+      "examples": [
+        "外",
+        "多",
+        "夜",
+        "够",
+        "梦"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 37,
+      "kangxi_glyph": "⼤",
+      "standard_glyph": "大",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F24",
+      "unicode_name": "KANGXI RADICAL BIG",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "正面站立伸展四肢之人（《说文》：天大，地大，人亦大）",
+      "operator_role": "尺度宏阔与全张展开算子：表高尺度扩张、宏大位格与主体极化状态",
+      "examples": [
+        "天",
+        "太",
+        "夫",
+        "央",
+        "奇",
+        "奉",
+        "套",
+        "奥"
+      ],
+      "dao_mapping": "宏尺度“大子/母”展开"
+    },
+    {
+      "id": 38,
+      "kangxi_glyph": "⼥",
+      "standard_glyph": "女",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F25",
+      "unicode_name": "KANGXI RADICAL WOMAN",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "敛手跽坐之女性象形",
+      "operator_role": "亲族血缘、婚配连结与阴柔生成算子：标记谱系繁衍（姓、始、孕、好）、伦理礼俗与柔韧适配（妥、安、妙）",
+      "examples": [
+        "姓",
+        "始",
+        "好",
+        "安",
+        "妥",
+        "妙",
+        "婚",
+        "威"
+      ],
+      "dao_mapping": "契合调柔（妥/安）与代际“生生”谱系"
+    },
+    {
+      "id": 39,
+      "kangxi_glyph": "⼦",
+      "standard_glyph": "子",
+      "simplified_glyph": null,
+      "variants": [
+        "孑",
+        "孨"
+      ],
+      "unicode": "U+2F26",
+      "unicode_name": "KANGXI RADICAL CHILD",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "襁褓中头大身小、挥舞双臂之初生婴儿（《说文》：十一月阳气动，万物滋）",
+      "operator_role": "本体核心与代际单元算子：表跨尺度活单元、孳乳生成、传承载体与可聚焦个体（子、字、孕、存、学、季）",
+      "examples": [
+        "字",
+        "存",
+        "学",
+        "孝",
+        "季",
+        "孙",
+        "孤",
+        "孕"
+      ],
+      "dao_mapping": "核心本体“子”（跨尺度自相似活算子单元）"
+    },
+    {
+      "id": 40,
+      "kangxi_glyph": "⼧",
+      "standard_glyph": "宀",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F27",
+      "unicode_name": "KANGXI RADICAL ROOF",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "深屋覆顶之象形（宝盖头，《说文》：交覆深屋也）",
+      "operator_role": "定域护育算子：为内部元素提供稳定屋檐、固定焦点与受保护的内部状态域（字、定、守、安、实、容、官、室）",
+      "examples": [
+        "字",
+        "定",
+        "守",
+        "安",
+        "实",
+        "容",
+        "官",
+        "室",
+        "家",
+        "密"
+      ],
+      "dao_mapping": "子之稳定写隔离护毯、定（表里闭合）与守（边界护持）"
+    },
+    {
+      "id": 41,
+      "kangxi_glyph": "⼨",
+      "standard_glyph": "寸",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F28",
+      "unicode_name": "KANGXI RADICAL INCH",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "手腕下端一寸动脉搏动处（《说文》：十分也，人手却一寸动脉谓之寸口）",
+      "operator_role": "尺度规范与精密手持操作算子：兼“法度底线”（守、度、法意）与“精微施控”（射、导、对、专、寻）",
+      "examples": [
+        "守",
+        "对",
+        "导",
+        "专",
+        "寻",
+        "封",
+        "射",
+        "将",
+        "耐"
+      ],
+      "dao_mapping": "守（持守底线不逾）、衡之度规"
+    },
+    {
+      "id": 42,
+      "kangxi_glyph": "⼩",
+      "standard_glyph": "小",
+      "simplified_glyph": null,
+      "variants": [
+        "⺌",
+        "⺍"
+      ],
+      "unicode": "U+2F29",
+      "unicode_name": "KANGXI RADICAL SMALL",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "三粒微沙细点之象（《说文》：物之微也）",
+      "operator_role": "微尺度辨析与收敛算子：降格缩微或析出细微差异（少、尖、尘、尚、省）",
+      "examples": [
+        "少",
+        "尖",
+        "尘",
+        "尚",
+        "尝",
+        "省"
+      ],
+      "dao_mapping": "微尺度“微子”方向（下/微）"
+    },
+    {
+      "id": 43,
+      "kangxi_glyph": "⼪",
+      "standard_glyph": "尢",
+      "simplified_glyph": null,
+      "variants": [
+        "尣"
+      ],
+      "unicode": "U+2F2A",
+      "unicode_name": "KANGXI RADICAL LAME",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "跛足曲胫之人（与“大”微异，脚部弯曲）",
+      "operator_role": "特殊体态/偏斜失衡类符（尤、就、尴、尬；现代多因“尤”归部）",
+      "examples": [
+        "尤",
+        "就",
+        "尴",
+        "尬"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 44,
+      "kangxi_glyph": "⼫",
+      "standard_glyph": "尸",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F2B",
+      "unicode_name": "KANGXI RADICAL CORPSE",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "侧卧或跽坐充当祭祀替身之人（本非死尸，后引申为身形与房室/排泄之依傍）",
+      "operator_role": "身躯姿态或庇护覆盖部件（居、屋、层、属、局、展、履）",
+      "examples": [
+        "居",
+        "屋",
+        "层",
+        "属",
+        "局",
+        "展",
+        "尾",
+        "届"
+      ],
+      "dao_mapping": "“属”（单射归附连缀）之古构形部件"
+    },
+    {
+      "id": 45,
+      "kangxi_glyph": "⼬",
+      "standard_glyph": "屮",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F2C",
+      "unicode_name": "KANGXI RADICAL SPROUT",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "草木初生微芽破土之象",
+      "operator_role": "微观萌芽部件（独立成部较少，双屮为艸/艹）",
+      "examples": [
+        "屯",
+        "出"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 46,
+      "kangxi_glyph": "⼭",
+      "standard_glyph": "山",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F2D",
+      "unicode_name": "KANGXI RADICAL MOUNTAIN",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "三峰并峙之远山象形",
+      "operator_role": "高维地形屏障与稳固孤立算子：标记拓扑高地、分隔壁垒、稳固不可移或高耸出群（峰、岭、岩、崩、崇、岂）",
+      "examples": [
+        "峰",
+        "岭",
+        "岩",
+        "岸",
+        "崩",
+        "崇",
+        "峻",
+        "岛"
+      ],
+      "dao_mapping": "固定拓扑阻障与势垒"
+    },
+    {
+      "id": 47,
+      "kangxi_glyph": "⼮",
+      "standard_glyph": "巛",
+      "simplified_glyph": null,
+      "variants": [
+        "川"
+      ],
+      "unicode": "U+2F2E",
+      "unicode_name": "KANGXI RADICAL RIVER",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "奔流不息之大川水脉象形",
+      "operator_role": "干流与连续拓扑通量部件（川、州、巡、巢）",
+      "examples": [
+        "川",
+        "州",
+        "巡",
+        "巢"
+      ],
+      "dao_mapping": "“贯”（连续畅通流道）之物理原型"
+    },
+    {
+      "id": 48,
+      "kangxi_glyph": "⼯",
+      "standard_glyph": "工",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F2F",
+      "unicode_name": "KANGXI RADICAL WORK",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "古代规矩准绳或筑夯/木工曲尺之象",
+      "operator_role": "规整建构与技巧作坊算子：表按严格法度加工、对接匹配与精巧构造（巧、巨、差、左、式）",
+      "examples": [
+        "巧",
+        "巨",
+        "差",
+        "左",
+        "巫",
+        "式"
+      ],
+      "dao_mapping": "规矩法度建构（与“格”之尺度规约呼应）"
+    },
+    {
+      "id": 49,
+      "kangxi_glyph": "⼰",
+      "standard_glyph": "己",
+      "simplified_glyph": null,
+      "variants": [
+        "已",
+        "巳"
+      ],
+      "unicode": "U+2F30",
+      "unicode_name": "KANGXI RADICAL ONESELF",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "屈曲纪绳之象（假借为自身“自己”及第六天干）",
+      "operator_role": "反身指代与编织纪纲类符（纪、起、改、记等作声符兼含理顺编次义）",
+      "examples": [
+        "已",
+        "巳",
+        "巴",
+        "巷",
+        "异",
+        "巽"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 50,
+      "kangxi_glyph": "⼱",
+      "standard_glyph": "巾",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F31",
+      "unicode_name": "KANGXI RADICAL TURBAN",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "垂挂佩带之布帛（《说文》：佩巾也）",
+      "operator_role": "织物片幕/遮覆介质类符：生成帐幔、旗帜、巾帕等柔性覆盖层（布、市、帅、师、希、帐、幕、常、幅）",
+      "examples": [
+        "布",
+        "市",
+        "师",
+        "希",
+        "帐",
+        "幕",
+        "幅",
+        "带",
+        "常"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 51,
+      "kangxi_glyph": "⼲",
+      "standard_glyph": "干",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F32",
+      "unicode_name": "KANGXI RADICAL DRY",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "分叉树杈制成的武器盾牌或捣杵（犯也、盾也）",
+      "operator_role": "干犯冲击与相抵界牌类符（平、年、并、幸归部多为楷化整理）",
+      "examples": [
+        "平",
+        "年",
+        "并",
+        "幸",
+        "幹"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 52,
+      "kangxi_glyph": "⼳",
+      "standard_glyph": "幺",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F33",
+      "unicode_name": "KANGXI RADICAL SHORT THREAD",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "一束极细微丝线之头端（象小丝之形）",
+      "operator_role": "极微纤维与起始细链算子（幼、幽、几、兹皆从此析出“微细/暗藏”义）",
+      "examples": [
+        "幻",
+        "幼",
+        "幽",
+        "几",
+        "兹"
+      ],
+      "dao_mapping": "微观隐伏丝缕（与“糸”同源）"
+    },
+    {
+      "id": 53,
+      "kangxi_glyph": "⼴",
+      "standard_glyph": "广",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F34",
+      "unicode_name": "KANGXI RADICAL DOTTED CLIFF",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "依山崖搭出之敞开式廊屋（严别于简体字“廣”：部首“广”读 yǎn）",
+      "operator_role": "半敞开人造庇护边界：一侧开放交互、上方覆盖，常表厅堂、廊舍、库房与尺度展开（度、库、底、序、庭、庄、府、康）",
+      "examples": [
+        "度",
+        "库",
+        "底",
+        "序",
+        "庭",
+        "府",
+        "庄",
+        "应",
+        "座"
+      ],
+      "dao_mapping": "半开放容器边界与尺度空间（如“底、序、度”）"
+    },
+    {
+      "id": 54,
+      "kangxi_glyph": "⼵",
+      "standard_glyph": "廴",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F35",
+      "unicode_name": "KANGXI RADICAL LONG STRIDE",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "长行不止（《说文》：长行也，象人引长步履，与“辶”相近而无点）",
+      "operator_role": "长程延展与连续建构算子：标记持续推进、绵延建构与周期延续（延、建、廷）",
+      "examples": [
+        "延",
+        "廷",
+        "建"
+      ],
+      "dao_mapping": "“迭”之长周期连续延展（谨防与“辶”混写）"
+    },
+    {
+      "id": 55,
+      "kangxi_glyph": "⼶",
+      "standard_glyph": "廾",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F36",
+      "unicode_name": "KANGXI RADICAL TWO HANDS",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "双手向上捧持之形（音 gǒng，“共”的下部构件）",
+      "operator_role": "双手并举协同操作部件（弄、弈、弊、异、戒）",
+      "examples": [
+        "廿",
+        "开",
+        "异",
+        "弄",
+        "弈",
+        "弊"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 56,
+      "kangxi_glyph": "⼷",
+      "standard_glyph": "弋",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F37",
+      "unicode_name": "KANGXI RADICAL SHOOT",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "带系绳射鸟之木桩/短矢（古以绳系矢免丢失）",
+      "operator_role": "系留式投射与标记规范部件（式、弑、代）",
+      "examples": [
+        "式",
+        "代",
+        "弑"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 57,
+      "kangxi_glyph": "⼸",
+      "standard_glyph": "弓",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F38",
+      "unicode_name": "KANGXI RADICAL BOW",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "曲木张弦之弓象形",
+      "operator_role": "张力蓄能与弹性曲张算子：表蓄势、弯曲、拉长、发射与张弛调节（引、张、弛、弦、弹、强、弯、弱）",
+      "examples": [
+        "引",
+        "张",
+        "弛",
+        "弦",
+        "弹",
+        "强",
+        "弱",
+        "弯"
+      ],
+      "dao_mapping": "系统张力、势能蓄积与强弱调节"
+    },
+    {
+      "id": 58,
+      "kangxi_glyph": "⼹",
+      "standard_glyph": "彐",
+      "simplified_glyph": null,
+      "variants": [
+        "彑"
+      ],
+      "unicode": "U+2F39",
+      "unicode_name": "KANGXI RADICAL SNOUT",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "猪头形或手持扫帚/豕首楷化残件",
+      "operator_role": "检字与古象形残片部（归、录、雪、寻含手握或简化部件）",
+      "examples": [
+        "归",
+        "当",
+        "录",
+        "彗",
+        "寻"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 59,
+      "kangxi_glyph": "⼺",
+      "standard_glyph": "彡",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F3A",
+      "unicode_name": "KANGXI RADICAL BRISTLE",
+      "strokes": 3,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "三撇并列，象毛羽修饰或光影纹饰（《说文》：毛饰画文也）",
+      "operator_role": "表层纹理/修饰与光影外显算子（形、影、彩、彰、须、修）",
+      "examples": [
+        "形",
+        "影",
+        "彩",
+        "彰",
+        "修",
+        "须"
+      ],
+      "dao_mapping": "表象纹理修饰"
+    },
+    {
+      "id": 60,
+      "kangxi_glyph": "⼻",
+      "standard_glyph": "彳",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F3B",
+      "unicode_name": "KANGXI RADICAL STEP",
+      "strokes": 3,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "十字路口左半边之象（《说文》：小步也，象人胫三属相连）",
+      "operator_role": "微观步进与制度通道算子：表循迹而行、逐小步前进、徘徊、等待与可循律径（行、律、循、往、复、彼、待、微、德）",
+      "examples": [
+        "律",
+        "循",
+        "往",
+        "复",
+        "彼",
+        "待",
+        "微",
+        "得",
+        "德"
+      ],
+      "dao_mapping": "迭（微观步进），“律”（可循行为之微径）"
+    },
+    {
+      "id": 61,
+      "kangxi_glyph": "⼼",
+      "standard_glyph": "心",
+      "simplified_glyph": null,
+      "variants": [
+        "忄",
+        "⺗"
+      ],
+      "unicode": "U+2F3C",
+      "unicode_name": "KANGXI RADICAL HEART",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "解剖心脏之象形（古人视心为思虑与情绪之中枢；左偏旁为忄，底为⺗）",
+      "operator_role": "心智状态与内生情感沙箱算子：将外部事件或抽象结构投影进动机、意志、认知、注意与情绪域（情、念、思、志、愿、感、悟、恒、惑、虑、性）",
+      "examples": [
+        "情",
+        "念",
+        "思",
+        "志",
+        "愿",
+        "感",
+        "悟",
+        "恒",
+        "惑",
+        "态",
+        "忠"
+      ],
+      "dao_mapping": "愿（自主立场）、临（内生注意与反事实思虑）"
+    },
+    {
+      "id": 62,
+      "kangxi_glyph": "⼽",
+      "standard_glyph": "戈",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F3D",
+      "unicode_name": "KANGXI RADICAL HALBERD",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "长柄横刃啄击之青铜古兵器",
+      "operator_role": "冲突裁断与武装守卫算子：表防卫界线（戒、戍、或）、战争冲突（战、伐、戮）与强力破立（成、截、戏）",
+      "examples": [
+        "或",
+        "戒",
+        "战",
+        "伐",
+        "成",
+        "载",
+        "截",
+        "戏",
+        "我"
+      ],
+      "dao_mapping": "“或/域”之守卫边界与强制破局"
+    },
+    {
+      "id": 63,
+      "kangxi_glyph": "⼾",
+      "standard_glyph": "戶",
+      "simplified_glyph": "户",
+      "variants": [
+        "户"
+      ],
+      "unicode": "U+2F3E",
+      "unicode_name": "KANGXI RADICAL DOOR",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "单扇木门之象（双扇为“門”，单扇为“戶”）",
+      "operator_role": "单通道局部开关算子：守门户出入、局部居室边界与启闭权衡（房、所、启、扇、扁、戾）",
+      "examples": [
+        "房",
+        "所",
+        "启",
+        "扇",
+        "扁",
+        "戾",
+        "顾"
+      ],
+      "dao_mapping": "“戾”（门下犬受阻扭曲，P3 和乐扭结）、局部覆境出口"
+    },
+    {
+      "id": 64,
+      "kangxi_glyph": "⼿",
+      "standard_glyph": "手",
+      "simplified_glyph": null,
+      "variants": [
+        "扌",
+        "龵"
+      ],
+      "unicode": "U+2F3F",
+      "unicode_name": "KANGXI RADICAL HAND",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "五指张开之手形（左偏旁作提手旁扌）",
+      "operator_role": "直接可控施动算子：把抽象算子具象化为抓、持、推、拉、拆、合、探、护等物理交互动作（探、推、持、守、操、折、排、拓、接）",
+      "examples": [
+        "探",
+        "推",
+        "持",
+        "操",
+        "提",
+        "折",
+        "排",
+        "拓",
+        "接",
+        "抱"
+      ],
+      "dao_mapping": "施（显式物理干预）、探蕴（主动探测原像）"
+    },
+    {
+      "id": 65,
+      "kangxi_glyph": "⽀",
+      "standard_glyph": "支",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F40",
+      "unicode_name": "KANGXI RADICAL BRANCH",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "手持半截竹枝之形（《说文》：去竹之枝也）",
+      "operator_role": "分叉派生与支撑算子：标记主干上的分支派流与撑持力",
+      "examples": [
+        "支",
+        "歧",
+        "攱"
+      ],
+      "dao_mapping": "分叉路径"
+    },
+    {
+      "id": 66,
+      "kangxi_glyph": "⽁",
+      "standard_glyph": "攴",
+      "simplified_glyph": null,
+      "variants": [
+        "攵"
+      ],
+      "unicode": "U+2F41",
+      "unicode_name": "KANGXI RADICAL RAP",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "右手（又）持木杖/教鞭敲击（卜形实为枝杖，非占卜；作反文旁攵）",
+      "operator_role": "外向驱动、治理与改变状态算子：表达施加外力纠正、驱动演化、收纳整合与教化施行（改、攻、放、收、效、政、故、教、散、数）",
+      "examples": [
+        "改",
+        "攻",
+        "放",
+        "收",
+        "效",
+        "政",
+        "故",
+        "教",
+        "散",
+        "数"
+      ],
+      "dao_mapping": "施（主动改变与纠偏动作；谨防与“夂/夊”混淆）"
+    },
+    {
+      "id": 67,
+      "kangxi_glyph": "⽂",
+      "standard_glyph": "文",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F42",
+      "unicode_name": "KANGXI RADICAL SCRIPT",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "正面人形胸前刻画纹身之象（交叉纹饰，引申为纹理与文字）",
+      "operator_role": "纹理符号与文明图案算子",
+      "examples": [
+        "文",
+        "斌",
+        "斐",
+        "斑"
+      ],
+      "dao_mapping": "“文”（符号系统与跨尺度纹理同构）"
+    },
+    {
+      "id": 68,
+      "kangxi_glyph": "⽃",
+      "standard_glyph": "斗",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F43",
+      "unicode_name": "KANGXI RADICAL DIPPER",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "长柄舀粮食之古代标准量器（十升为一斗）",
+      "operator_role": "容量定量与倾注比较类符（料、斜、斟、斡）",
+      "examples": [
+        "料",
+        "斜",
+        "斟",
+        "斡"
+      ],
+      "dao_mapping": "定量比较容器"
+    },
+    {
+      "id": 69,
+      "kangxi_glyph": "⽄",
+      "standard_glyph": "斤",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F44",
+      "unicode_name": "KANGXI RADICAL AXE",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "曲柄横刃之伐木石斧/铜斧（后借为重量单位）",
+      "operator_role": "重斧劈断与精确折半算子：表斩截切断、剖析分离与断然决策（断、析、斩、斯、新、所、斥）",
+      "examples": [
+        "断",
+        "析",
+        "斩",
+        "斯",
+        "新",
+        "所",
+        "斥"
+      ],
+      "dao_mapping": "断（切断耦合）、析（剖析结构）"
+    },
+    {
+      "id": 70,
+      "kangxi_glyph": "⽅",
+      "standard_glyph": "方",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F45",
+      "unicode_name": "KANGXI RADICAL SQUARE",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "两船并系或古代方国边界旗帜之象",
+      "operator_role": "并列定向与域方边界算子（旁、旅、旗、族、旋多与旌旗阵列相关）",
+      "examples": [
+        "方",
+        "旁",
+        "旅",
+        "旗",
+        "族",
+        "旋",
+        "施"
+      ],
+      "dao_mapping": "方域定向与旌旗序列"
+    },
+    {
+      "id": 71,
+      "kangxi_glyph": "⽆",
+      "standard_glyph": "无",
+      "simplified_glyph": null,
+      "variants": [
+        "旡"
+      ],
+      "unicode": "U+2F46",
+      "unicode_name": "KANGXI RADICAL NOT",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "古“既”之右半“旡”（人张口吞噎回气），今用作“無”之简化字",
+      "operator_role": "匮乏/虚空否定算子（现代汉语“无”主表空缺、不存在）",
+      "examples": [
+        "无",
+        "既"
+      ],
+      "dao_mapping": "空/缺（存在性为零）"
+    },
+    {
+      "id": 72,
+      "kangxi_glyph": "⽇",
+      "standard_glyph": "日",
+      "simplified_glyph": null,
+      "variants": [
+        "⺜"
+      ],
+      "unicode": "U+2F47",
+      "unicode_name": "KANGXI RADICAL SUN",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "圆形太阳中有一点之象（实为日体圆满）",
+      "operator_role": "节律周期与明晰显影算子：标记时间节拍（时、昼、旬、历、旧）、光明清晰（明、晴、显、昭、易）与状态曝光",
+      "examples": [
+        "时",
+        "明",
+        "晴",
+        "显",
+        "昭",
+        "易",
+        "昼",
+        "早",
+        "映",
+        "晶"
+      ],
+      "dao_mapping": "历时迭代节律与窗口明晰度（慎与“曰”区别）"
+    },
+    {
+      "id": 73,
+      "kangxi_glyph": "⽈",
+      "standard_glyph": "曰",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F48",
+      "unicode_name": "KANGXI RADICAL SAY",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "口上一横表气息言辞吐出（上开口或扁宽，“言也”）",
+      "operator_role": "引用/陈述标牌算子（如“子曰”，在合体中常与“日”混形：曹、曾、最、替）",
+      "examples": [
+        "曲",
+        "更",
+        "书",
+        "曹",
+        "曾",
+        "最",
+        "替"
+      ],
+      "dao_mapping": "直接陈述标记"
+    },
+    {
+      "id": 74,
+      "kangxi_glyph": "⽉",
+      "standard_glyph": "月",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F49",
+      "unicode_name": "KANGXI RADICAL MOON",
+      "strokes": 4,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "隶变混并",
+      "original_form": "极关键之隶变混并部！实同时吞并三源：①月（月亮：明、期、朗）；②肉⺼（身体脏腑：肝、胞、胜）；③舟（船只：服、朕、胜局部演变）",
+      "operator_role": "【隶变混并检字桶】不可一概而论：表天体时序属“月亮”；表机体组织属“肉⺼”（Family 5）；表乘具多为古“舟”讹变",
+      "examples": [
+        "明",
+        "期",
+        "朗",
+        "肝",
+        "胞",
+        "能",
+        "服",
+        "胜"
+      ],
+      "dao_mapping": "切记拆回三源（月亮/肉/舟）后再读算子"
+    },
+    {
+      "id": 75,
+      "kangxi_glyph": "⽊",
+      "standard_glyph": "木",
+      "simplified_glyph": null,
+      "variants": [
+        "朩"
+      ],
+      "unicode": "U+2F4A",
+      "unicode_name": "KANGXI RADICAL TREE",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "上有枝杈下有根须之直立树木象形",
+      "operator_role": "结构骨架、有根生长与木质器具算子：既表植物本原（根、本、末、枝、果、林），又表框架支架与制式构件（格、机、标、模、柱、桥、构）",
+      "examples": [
+        "本",
+        "末",
+        "根",
+        "枝",
+        "格",
+        "机",
+        "标",
+        "构",
+        "析",
+        "样"
+      ],
+      "dao_mapping": "格（层级枝干框格）、机（木制触发枢机）"
+    },
+    {
+      "id": 76,
+      "kangxi_glyph": "⽋",
+      "standard_glyph": "欠",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F4B",
+      "unicode_name": "KANGXI RADICAL LACK",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "人张口向上哈气呼出之象（非直接表欠债，乃口出气息）",
+      "operator_role": "呼气情绪与缺口需求算子：表叹息欲求、气息抒发（欲、欢、欣、歌、欺、歇、次）",
+      "examples": [
+        "次",
+        "欣",
+        "欲",
+        "欢",
+        "歌",
+        "歇",
+        "欺"
+      ],
+      "dao_mapping": "缺失与向往张力（缺/欲）"
+    },
+    {
+      "id": 77,
+      "kangxi_glyph": "⽌",
+      "standard_glyph": "止",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F4C",
+      "unicode_name": "KANGXI RADICAL STOP",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "向前踩地之脚掌（古“趾”字；后引申为停驻与基准边界）",
+      "operator_role": "状态驻定与步履原点算子：既可表脚步行动原点（步、正、此、历、归），也可表运动终止点（止、停、定界）",
+      "examples": [
+        "正",
+        "步",
+        "此",
+        "历",
+        "归",
+        "武",
+        "歧",
+        "肯"
+      ],
+      "dao_mapping": "定（正而止）、归（商化归趋落点）、迭之终止不动点"
+    },
+    {
+      "id": 78,
+      "kangxi_glyph": "⽍",
+      "standard_glyph": "歹",
+      "simplified_glyph": null,
+      "variants": [
+        "歺"
+      ],
+      "unicode": "U+2F4D",
+      "unicode_name": "KANGXI RADICAL DEATH",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "残裂之人畜白骨（《说文》：列骨之残也）",
+      "operator_role": "衰败、损毁与死亡临界态算子：表不可逆溃败或系统坏死（死、残、殆、殊、殖、殃）",
+      "examples": [
+        "死",
+        "残",
+        "殆",
+        "殊",
+        "殖",
+        "殃"
+      ],
+      "dao_mapping": "不可逆溃灭（底线击穿态）"
+    },
+    {
+      "id": 79,
+      "kangxi_glyph": "⽎",
+      "standard_glyph": "殳",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F4E",
+      "unicode_name": "KANGXI RADICAL WEAPON",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "手持长柄无刃撞击棒（古代兵杖）",
+      "operator_role": "击打、摧毁与强力驱动部件（段、杀、毁、殿、毅、殷）",
+      "examples": [
+        "段",
+        "杀",
+        "毁",
+        "殿",
+        "毅",
+        "般"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 80,
+      "kangxi_glyph": "⽏",
+      "standard_glyph": "毋",
+      "simplified_glyph": null,
+      "variants": [
+        "母"
+      ],
+      "unicode": "U+2F4F",
+      "unicode_name": "KANGXI RADICAL DO NOT",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "“女”胸前加两点表哺育之母；“毋”乃贯穿奸禁之义，表禁止勿为",
+      "operator_role": "双义部：作为“母”表大尺度孕育源头；作为“毋”表绝对禁止约束算子",
+      "examples": [
+        "母",
+        "每",
+        "毒",
+        "贯"
+      ],
+      "dao_mapping": "“母”（高阶大子相对称谓）、“贯”之部件"
+    },
+    {
+      "id": 81,
+      "kangxi_glyph": "⽐",
+      "standard_glyph": "比",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F50",
+      "unicode_name": "KANGXI RADICAL COMPARE",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "两人紧挨着同向并排而立（甲骨文从二人相并）",
+      "operator_role": "紧邻并置与对照比较算子：表横向并列、等价校验与贴近协同（比、皆、毕、毗）",
+      "examples": [
+        "比",
+        "皆",
+        "毕",
+        "毗"
+      ],
+      "dao_mapping": "衡（并置对比与等价检测）"
+    },
+    {
+      "id": 82,
+      "kangxi_glyph": "⽑",
+      "standard_glyph": "毛",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F51",
+      "unicode_name": "KANGXI RADICAL FUR",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "动物皮表绒毛之象形",
+      "operator_role": "表面纤维物态/微末覆盖类符（毫、毯、毡、耗局部受声兼微末义）",
+      "examples": [
+        "毫",
+        "毡",
+        "毯",
+        "耗"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 83,
+      "kangxi_glyph": "⽒",
+      "standard_glyph": "氏",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F52",
+      "unicode_name": "KANGXI RADICAL CLAN",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "分枝宗族谱系或倾侧支撑基座",
+      "operator_role": "宗族分支与族源谱系标记（氏、民、氐）",
+      "examples": [
+        "民",
+        "氐",
+        "氓"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 84,
+      "kangxi_glyph": "⽓",
+      "standard_glyph": "气",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F53",
+      "unicode_name": "KANGXI RADICAL STEAM",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "三道流动云气升腾弯曲之象",
+      "operator_role": "无形弥散场与气态流变算子：标记弥散势场、氛围、热力交换与生命呼吸势能（氛、氧、氢、氮）",
+      "examples": [
+        "氛",
+        "氧",
+        "氢",
+        "氨",
+        "氯"
+      ],
+      "dao_mapping": "连续弥散介质"
+    },
+    {
+      "id": 85,
+      "kangxi_glyph": "⽔",
+      "standard_glyph": "水",
+      "simplified_glyph": null,
+      "variants": [
+        "氵",
+        "氺"
+      ],
+      "unicode": "U+2F54",
+      "unicode_name": "KANGXI RADICAL WATER",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "中间主水脉加两侧波纹之象（左偏旁作三点水氵）",
+      "operator_role": "连续流体动力与信息弥散媒介算子：表流动、渗透、测度、清洗、消融、汇流与波纹传播（流、清、测、演、法、活、波、深、消、汇）",
+      "examples": [
+        "法",
+        "演",
+        "测",
+        "清",
+        "流",
+        "活",
+        "波",
+        "深",
+        "消",
+        "汇"
+      ],
+      "dao_mapping": "定量概率流（Lift 2）、流变“演”与通达之流"
+    },
+    {
+      "id": 86,
+      "kangxi_glyph": "⽕",
+      "standard_glyph": "火",
+      "simplified_glyph": null,
+      "variants": [
+        "灬"
+      ],
+      "unicode": "U+2F55",
+      "unicode_name": "KANGXI RADICAL FIRE",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "火焰升腾左右窜动之象（作底常变四点底灬；注意少数灬实为动物尾足讹变！）",
+      "operator_role": "高耗散热力相变与激化算子：表燃烧、发光、加热、猛烈不可逆转化与能量急剧耗散（燃、烧、炎、热、照、炼、灭、灯、焦）",
+      "examples": [
+        "燃",
+        "烧",
+        "炎",
+        "热",
+        "照",
+        "炼",
+        "灭",
+        "灯",
+        "焦"
+      ],
+      "dao_mapping": "高能耗耗散（量之急遽损耗）与光热激发"
+    },
+    {
+      "id": 87,
+      "kangxi_glyph": "⽖",
+      "standard_glyph": "爪",
+      "simplified_glyph": null,
+      "variants": [
+        "爫"
+      ],
+      "unicode": "U+2F56",
+      "unicode_name": "KANGXI RADICAL CLAW",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "手掌覆下抓握之象（常置于字顶作爫）",
+      "operator_role": "自上而下抓取控制与交接部件（采、受、争、爱、觅、为）",
+      "examples": [
+        "采",
+        "受",
+        "争",
+        "爱",
+        "觅",
+        "为",
+        "妥"
+      ],
+      "dao_mapping": "抓握接引"
+    },
+    {
+      "id": 88,
+      "kangxi_glyph": "⽗",
+      "standard_glyph": "父",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F57",
+      "unicode_name": "KANGXI RADICAL FATHER",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "右手举起石斧（权杖与劳作之具）",
+      "operator_role": "代际长辈与执掌权威类符（爷、爸、爹）",
+      "examples": [
+        "爸",
+        "爷",
+        "爹"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 89,
+      "kangxi_glyph": "⽘",
+      "standard_glyph": "爻",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F58",
+      "unicode_name": "KANGXI RADICAL DOUBLE X",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "《易》算筹交错叠架之象（阴阳交变符号）",
+      "operator_role": "离散组合变换与交错编码部件（爽、尔、驳局部）",
+      "examples": [
+        "爽",
+        "尔"
+      ],
+      "dao_mapping": "二元状态交错符号"
+    },
+    {
+      "id": 90,
+      "kangxi_glyph": "⽙",
+      "standard_glyph": "爿",
+      "simplified_glyph": null,
+      "variants": [
+        "丬"
+      ],
+      "unicode": "U+2F59",
+      "unicode_name": "KANGXI RADICAL HALF TREE TRUNK",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "剖成两半之木板的左半片（与“片”左右相对）",
+      "operator_role": "剖木支撑侧板类符（版、墙、壮、状；现代简体多作“丬”）",
+      "examples": [
+        "壮",
+        "状",
+        "将",
+        "版",
+        "墙"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 91,
+      "kangxi_glyph": "⽚",
+      "standard_glyph": "片",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F5A",
+      "unicode_name": "KANGXI RADICAL SLICE",
+      "strokes": 4,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "剖成两半之木板的右半片（《说文》：判木也）",
+      "operator_role": "薄层切片与局部视图算子：表扁平截面、局部碎片、记录薄片与单向侧剖（版、牌、牒、牍、片）",
+      "examples": [
+        "版",
+        "牌",
+        "牒",
+        "牍"
+      ],
+      "dao_mapping": "覆境“图册”之单片局部截面"
+    },
+    {
+      "id": 92,
+      "kangxi_glyph": "⽛",
+      "standard_glyph": "牙",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F5B",
+      "unicode_name": "KANGXI RADICAL FANG",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "上下臼齿交错咬合之象形",
+      "operator_role": "咬合错齿实体类符（亦常作声符，如穿、雅、邪）",
+      "examples": [
+        "邪",
+        "雅",
+        "鸦"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 93,
+      "kangxi_glyph": "⽜",
+      "standard_glyph": "牛",
+      "simplified_glyph": null,
+      "variants": [
+        "牜",
+        "⺧"
+      ],
+      "unicode": "U+2F5C",
+      "unicode_name": "KANGXI RADICAL COW",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "正面牛头双角弯曲之象形",
+      "operator_role": "大型耕畜类符；因古代祭祀农耕重要地位，引申出“物”（杂色牛→万物）与“特/件/牧”",
+      "examples": [
+        "物",
+        "特",
+        "牧",
+        "牲",
+        "牢",
+        "牵",
+        "解"
+      ],
+      "dao_mapping": "“物”（早期载体实体总称之一）"
+    },
+    {
+      "id": 94,
+      "kangxi_glyph": "⽝",
+      "standard_glyph": "犬",
+      "simplified_glyph": null,
+      "variants": [
+        "犭"
+      ],
+      "unicode": "U+2F5D",
+      "unicode_name": "KANGXI RADICAL DOG",
+      "strokes": 4,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "蹲坐或奔跑之狗象形（左偏旁作反犬旁犭）",
+      "operator_role": "哺乳野兽与猛烈状态类符：表犬兽习性、猎捕、狂暴失序或敏捷（狗、狼、狂、猛、犯、独、犹、获、猜）",
+      "examples": [
+        "狂",
+        "猛",
+        "犯",
+        "独",
+        "犹",
+        "获",
+        "猜",
+        "狭",
+        "狱"
+      ],
+      "dao_mapping": "狂乱偏离（与“戾”同有犬象）、“独”（单只孤立不推）"
+    },
+    {
+      "id": 95,
+      "kangxi_glyph": "⽞",
+      "standard_glyph": "玄",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F5E",
+      "unicode_name": "KANGXI RADICAL PROFOUND",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "双绞黑赤之绳结（极细幽深之丝结）",
+      "operator_role": "幽微深奥与混成不可显析部件（率、兹局部）",
+      "examples": [
+        "率",
+        "兹"
+      ],
+      "dao_mapping": "微观深层隐含之象"
+    },
+    {
+      "id": 96,
+      "kangxi_glyph": "⽟",
+      "standard_glyph": "玉",
+      "simplified_glyph": null,
+      "variants": [
+        "⺩",
+        "王"
+      ],
+      "unicode": "U+2F5F",
+      "unicode_name": "KANGXI RADICAL JADE",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "以绳贯串多块美玉之形；作左偏旁必省去一点成“⺩”（称斜玉旁，绝非“王”！）",
+      "operator_role": "本征结构肌理与高纯度对称算子：表温润晶体纹路（理）、结构秩序、珍稀价值与圆融致密（理、环、现、球、珍、珠、瑞、琢）",
+      "examples": [
+        "理",
+        "环",
+        "现",
+        "球",
+        "珍",
+        "珠",
+        "瑞",
+        "琢",
+        "班"
+      ],
+      "dao_mapping": "“理”（顺玉内部固有纹理剖析，非人为强加）"
+    },
+    {
+      "id": 97,
+      "kangxi_glyph": "⽠",
+      "standard_glyph": "瓜",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F60",
+      "unicode_name": "KANGXI RADICAL MELON",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "藤蔓上垂挂大瓜之象",
+      "operator_role": "蔓生瓜果具体植物类符（瓣、瓢、瓤）",
+      "examples": [
+        "瓣",
+        "瓢",
+        "瓤"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 98,
+      "kangxi_glyph": "⽡",
+      "standard_glyph": "瓦",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F61",
+      "unicode_name": "KANGXI RADICAL TILE",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "相互扣合覆顶之陶瓦或纺锤陶器",
+      "operator_role": "烧制陶器与屋瓦材料类符（瓶、瓷、瓮、甄）",
+      "examples": [
+        "瓶",
+        "瓷",
+        "瓮",
+        "甄"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 99,
+      "kangxi_glyph": "⽢",
+      "standard_glyph": "甘",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F62",
+      "unicode_name": "KANGXI RADICAL SWEET",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "口中含一横（美味食物之甘甜）",
+      "operator_role": "味觉正向反馈与甘美接纳部件（甜、甚、某）",
+      "examples": [
+        "甜",
+        "甚",
+        "某"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 100,
+      "kangxi_glyph": "⽣",
+      "standard_glyph": "生",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F63",
+      "unicode_name": "KANGXI RADICAL LIFE",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "草木破土而出、日渐滋长之象（上为枝叶下为地平）",
+      "operator_role": "净生成与自维持演化算子：表萌发、诞生、增殖、活态延续与非静态涌现（产、生、甥、苏、胜）",
+      "examples": [
+        "产",
+        "甥",
+        "苏",
+        "姓",
+        "性"
+      ],
+      "dao_mapping": "“生生”（动态存续与跨代际涌现之核心意象）"
+    },
+    {
+      "id": 101,
+      "kangxi_glyph": "⽤",
+      "standard_glyph": "用",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F64",
+      "unicode_name": "KANGXI RADICAL USE",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "古木桶或卜兆可施行之形（可施用之器）",
+      "operator_role": "工具效用与施展算子：表功用落实与现实部署（甫、甬、备、宁）",
+      "examples": [
+        "甩",
+        "甫",
+        "甬",
+        "备"
+      ],
+      "dao_mapping": "“用”（现实化落地效用，与“理”对应）"
+    },
+    {
+      "id": 102,
+      "kangxi_glyph": "⽥",
+      "standard_glyph": "田",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F65",
+      "unicode_name": "KANGXI RADICAL FIELD",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "井然划分之耕地网格象形",
+      "operator_role": "可划分区域网格与生态底座算子：表二维规整分区、疆界划定与耕作承载域（界、留、略、番、画、异、当、畅）",
+      "examples": [
+        "界",
+        "留",
+        "略",
+        "番",
+        "画",
+        "异",
+        "当",
+        "男"
+      ],
+      "dao_mapping": "“略”（划定边界后取大略）、“界”（边界分区）"
+    },
+    {
+      "id": 103,
+      "kangxi_glyph": "⽦",
+      "standard_glyph": "疋",
+      "simplified_glyph": null,
+      "variants": [
+        "⺪"
+      ],
+      "unicode": "U+2F66",
+      "unicode_name": "KANGXI RADICAL BOLT OF CLOTH",
+      "strokes": 5,
+      "tier": "C",
+      "family_id": 0,
+      "linguistic_status": "检字笔画",
+      "original_form": "“止”下加形或腿足，又借表布匹单位；合体多作“疏、疑、蛋”构形部件",
+      "operator_role": "楷化混用部件（可表足行如“疏”，或布匹度量如“匹”）",
+      "examples": [
+        "疏",
+        "疑",
+        "蛋"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 104,
+      "kangxi_glyph": "⽧",
+      "standard_glyph": "疒",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F67",
+      "unicode_name": "KANGXI RADICAL SICKNESS",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "“爿”（床榻）旁倚着生病之人流汗之象（病字头）",
+      "operator_role": "稳态失衡与系统病理算子：专门标记机体或系统出现亏损、阻塞、痛痒、病变与失调态（病、疾、痛、痕、疗、疲、症、痴）",
+      "examples": [
+        "病",
+        "疾",
+        "痛",
+        "痕",
+        "疗",
+        "疲",
+        "症",
+        "瘫"
+      ],
+      "dao_mapping": "“缺/裂蕴”在生命载体上显化的故障/失稳态"
+    },
+    {
+      "id": 105,
+      "kangxi_glyph": "⽨",
+      "standard_glyph": "癶",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F68",
+      "unicode_name": "KANGXI RADICAL DOTTED TENT",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "两足左右分开向前蹬踏之象（登、发之顶部）",
+      "operator_role": "双足发力跃出/登攀部件（登、发、癸）",
+      "examples": [
+        "登",
+        "发",
+        "癸"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 106,
+      "kangxi_glyph": "⽩",
+      "standard_glyph": "白",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F69",
+      "unicode_name": "KANGXI RADICAL WHITE",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "大拇指指甲或微亮日光之象（古作白色与明亮）",
+      "operator_role": "洁净明晰与显白表征算子（的、皆、百、皇、皓多因“明亮/显白”或假借归此）",
+      "examples": [
+        "百",
+        "的",
+        "皆",
+        "皇",
+        "皓",
+        "魄"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 107,
+      "kangxi_glyph": "⽪",
+      "standard_glyph": "皮",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F6A",
+      "unicode_name": "KANGXI RADICAL SKIN",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "以手（又）剥下兽皮之形",
+      "operator_role": "表皮边界与剥离包裹层类符（皱、破、彼、被、波同源组含“被覆/剥离”义）",
+      "examples": [
+        "皱",
+        "颇",
+        "破"
+      ],
+      "dao_mapping": "表层包裹膜"
+    },
+    {
+      "id": 108,
+      "kangxi_glyph": "⽫",
+      "standard_glyph": "皿",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F6B",
+      "unicode_name": "KANGXI RADICAL DISH",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "敞口高足之古代盛器（象形）",
+      "operator_role": "承装汇聚与定量检验容器算子：标记物理与隐喻意义上的装盛、满溢、盈亏、调和与监审（盛、盈、益、监、盘、盟、盖、尽）",
+      "examples": [
+        "盛",
+        "盈",
+        "益",
+        "监",
+        "盘",
+        "盟",
+        "盖",
+        "尽"
+      ],
+      "dao_mapping": "“益”（器满加增，“量”之加法）、“盈/尽”（储备满竭）"
+    },
+    {
+      "id": 109,
+      "kangxi_glyph": "⽬",
+      "standard_glyph": "目",
+      "simplified_glyph": null,
+      "variants": [
+        "罒"
+      ],
+      "unicode": "U+2F6C",
+      "unicode_name": "KANGXI RADICAL EYE",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "人眼轮廓及瞳仁之象（横置作罒时注意极易与“网”混！）",
+      "operator_role": "高带宽观测投影算子：将现实状态映射进视觉采样、注意聚焦、对比观察与盲区判别（眼、看、见、相、省、直、真、盲、眠、瞬）",
+      "examples": [
+        "看",
+        "相",
+        "省",
+        "直",
+        "真",
+        "盲",
+        "眠",
+        "瞬",
+        "眉"
+      ],
+      "dao_mapping": "“境”（局部视觉观测窗口）、“直”（正视无蔽）"
+    },
+    {
+      "id": 110,
+      "kangxi_glyph": "⽭",
+      "standard_glyph": "矛",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F6D",
+      "unicode_name": "KANGXI RADICAL SPEAR",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "带锋刃勾刺之长柄刺兵",
+      "operator_role": "穿刺冲突与对抗类符（矛、柔、矜、予同系兼声）",
+      "examples": [
+        "矜",
+        "柔",
+        "矞"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 111,
+      "kangxi_glyph": "⽮",
+      "standard_glyph": "矢",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F6E",
+      "unicode_name": "KANGXI RADICAL ARROW",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "箭簇、箭杆、箭羽具足之箭矢象形",
+      "operator_role": "有向直射度量与规准算子：表方向矢捷、直捷到达、短距衡量与知行契合（知、短、矩、矫、矣、矮）",
+      "examples": [
+        "知",
+        "短",
+        "矩",
+        "矫",
+        "矣",
+        "矮"
+      ],
+      "dao_mapping": "“矩/知”（规矩方正、以矢定准）"
+    },
+    {
+      "id": 112,
+      "kangxi_glyph": "⽯",
+      "standard_glyph": "石",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F6F",
+      "unicode_name": "KANGXI RADICAL STONE",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "悬崖（厂）之下坠落或独立之石块（口）",
+      "operator_role": "高刚性不可压缩底座与磨砺算子：表坚硬阻隔、碎裂离散、稳固基础与精细研磨（破、碎、确、研、磨、硬、基础、碑、磁）",
+      "examples": [
+        "破",
+        "碎",
+        "确",
+        "研",
+        "磨",
+        "硬",
+        "磁",
+        "碑",
+        "砖"
+      ],
+      "dao_mapping": "“确/研”（坚确可核、细研微构）、刚性边界"
+    },
+    {
+      "id": 113,
+      "kangxi_glyph": "⽰",
+      "standard_glyph": "示",
+      "simplified_glyph": null,
+      "variants": [
+        "礻"
+      ],
+      "unicode": "U+2F70",
+      "unicode_name": "KANGXI RADICAL SPIRIT",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "古代祭台桌面（上二横为桌面，下垂三柱或为神主牌位与祭品垂饰）",
+      "operator_role": "规范秩序、公共宣示与不可推敬畏场算子：表礼制规范、祭祀祈愿、不可亵渎的价值敬畏与祸福警示（礼、祝、祈、福、祸、社、祖、禁、神、祥）",
+      "examples": [
+        "礼",
+        "祝",
+        "祈",
+        "福",
+        "祸",
+        "社",
+        "祖",
+        "禁",
+        "神",
+        "祥"
+      ],
+      "dao_mapping": "“愿”（独不推之价值立志）与公共礼制边界"
+    },
+    {
+      "id": 114,
+      "kangxi_glyph": "⽱",
+      "standard_glyph": "禸",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F71",
+      "unicode_name": "KANGXI RADICAL TRACK",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "野兽踩地留下的足印或爪痕（非单独常用字）",
+      "operator_role": "兽足践踏踪迹部件（禽、禹、离、禺、偶等字底藏足印象）",
+      "examples": [
+        "禹",
+        "禺",
+        "离",
+        "禽"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 115,
+      "kangxi_glyph": "⽲",
+      "standard_glyph": "禾",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F72",
+      "unicode_name": "KANGXI RADICAL GRAIN",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "垂穗成熟之谷物单株象形",
+      "operator_role": "可再生资源产流、节季周期与均衡分配算子：表农产储备（积、稼、租、税）、秋成周期（秋、季、年）、均衡调剂（和、称、科、程、种）",
+      "examples": [
+        "和",
+        "称",
+        "科",
+        "程",
+        "积",
+        "种",
+        "秋",
+        "季",
+        "税",
+        "秘"
+      ],
+      "dao_mapping": "“和”（众声/万物调适谐和）、“称”（权衡计量）、“积”（储备累积）"
+    },
+    {
+      "id": 116,
+      "kangxi_glyph": "⽳",
+      "standard_glyph": "穴",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F73",
+      "unicode_name": "KANGXI RADICAL CAVE",
+      "strokes": 5,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "宝盖（宀）下加“八”（凿开之孔隙），表人工或天然洞穴",
+      "operator_role": "穿透孔隙与深层封闭空腔算子：在封闭边界内开凿出深陷空隙、穿透路径或隐蔽内部原像（空、穷、究、穿、突、窗、窥、窑、窃）",
+      "examples": [
+        "空",
+        "穷",
+        "究",
+        "穿",
+        "突",
+        "窗",
+        "窥",
+        "窑",
+        "窄"
+      ],
+      "dao_mapping": "“空”（空集无实）、“究/窥”（刺穿表层探入微蕴）"
+    },
+    {
+      "id": 117,
+      "kangxi_glyph": "⽴",
+      "standard_glyph": "立",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F74",
+      "unicode_name": "KANGXI RADICAL STAND",
+      "strokes": 5,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "正面“大”（人）稳稳站立于“一”（大地）之上",
+      "operator_role": "确立基准与稳态定位算子：表立足成立、建立规范与并行并立（站、端、竞、章、童、竭、亲）",
+      "examples": [
+        "站",
+        "端",
+        "竞",
+        "章",
+        "童",
+        "竭",
+        "亲"
+      ],
+      "dao_mapping": "“立”（立定公开立场【立】）、“竭”（耗尽立竭）"
+    },
+    {
+      "id": 118,
+      "kangxi_glyph": "⽵",
+      "standard_glyph": "竹",
+      "simplified_glyph": null,
+      "variants": [
+        "⺮"
+      ],
+      "unicode": "U+2F75",
+      "unicode_name": "KANGXI RADICAL BAMBOO",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "两枝并垂之竹叶象形（作字头时作竹字头⺮）",
+      "operator_role": "有节分段与符号载体算子：竹天生有“节”且中空，故极善表规则刻度、编码简牍、算法算筹与层级编组（符、策、算、第、简、篇、节、管、等、范）",
+      "examples": [
+        "符",
+        "策",
+        "算",
+        "第",
+        "简",
+        "篇",
+        "节",
+        "管",
+        "等",
+        "范"
+      ],
+      "dao_mapping": "“格/节”（有节分层）、符号简册载体（契合之符）"
+    },
+    {
+      "id": 119,
+      "kangxi_glyph": "⽶",
+      "standard_glyph": "米",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F76",
+      "unicode_name": "KANGXI RADICAL RICE",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "中间分隔出粒粒米粒之象形",
+      "operator_role": "离散颗粒与精微尺度类符：表碎粒离散（粒、粉、精、粗、粹）及食物储备（粮、粘、糖、类）",
+      "examples": [
+        "粒",
+        "粉",
+        "精",
+        "粗",
+        "粹",
+        "粮",
+        "类",
+        "糖"
+      ],
+      "dao_mapping": "“精/粹”（去粗取精的提纯粒态）"
+    },
+    {
+      "id": 120,
+      "kangxi_glyph": "⽷",
+      "standard_glyph": "糸",
+      "simplified_glyph": null,
+      "variants": [
+        "纟",
+        "糹"
+      ],
+      "unicode": "U+2F77",
+      "unicode_name": "KANGXI RADICAL SILK",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "一束捻合缠绕之精细丝线（音 mì；左偏旁作绞丝旁纟/糹）",
+      "operator_role": "拓扑连结、纤维捆扎与连续历史脉络算子：表纤维聚合（蕴）、网络维系（维、系、经、纬、结、络、织、统）、因果延续（继、续、终）与约束纠缠（约、纠、纷、紊）",
+      "examples": [
+        "蕴",
+        "维",
+        "系",
+        "经",
+        "纬",
+        "结",
+        "络",
+        "织",
+        "统",
+        "继",
+        "约"
+      ],
+      "dao_mapping": "“蕴”（缠绕蓄积原像）、“P3 贯/维系”（局部纤维编织成网）"
+    },
+    {
+      "id": 121,
+      "kangxi_glyph": "⽸",
+      "standard_glyph": "缶",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F78",
+      "unicode_name": "KANGXI RADICAL JAR",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "大腹小口有盖之瓦制盛器",
+      "operator_role": "封闭储藏陶瓷容器类符（缸、缺、罐、陶；注意“缺”即缶器破损裂开！）",
+      "examples": [
+        "缸",
+        "缺",
+        "罐",
+        "陶"
+      ],
+      "dao_mapping": "“缺”（容器破裂漏失→裂蕴之缺）"
+    },
+    {
+      "id": 122,
+      "kangxi_glyph": "⽹",
+      "standard_glyph": "网",
+      "simplified_glyph": null,
+      "variants": [
+        "罒",
+        "⺳",
+        "罓"
+      ],
+      "unicode": "U+2F79",
+      "unicode_name": "KANGXI RADICAL NET",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "交叉编织之捕网象形（作字头常平化作罒，常与横目相混）",
+      "operator_role": "多维拓扑捕获与法网约束算子：表笼罩捕捉、分布罗列与制度规限（罗、置、署、罚、罪、罩、羁）",
+      "examples": [
+        "罗",
+        "置",
+        "署",
+        "罚",
+        "罪",
+        "罩",
+        "羁"
+      ],
+      "dao_mapping": "“罗/置”（多节点网罗部署，谨防与横“目”混同）"
+    },
+    {
+      "id": 123,
+      "kangxi_glyph": "⽺",
+      "standard_glyph": "羊",
+      "simplified_glyph": null,
+      "variants": [
+        "⺷",
+        "𦍌"
+      ],
+      "unicode": "U+2F7A",
+      "unicode_name": "KANGXI RADICAL SHEEP",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "正面羊头双角弯曲垂耳之象",
+      "operator_role": "温和群聚动物与吉祥美善价值类符（美、善、义、群、祥、鲜、养多借“羊”之丰美群性立义）",
+      "examples": [
+        "美",
+        "善",
+        "义",
+        "群",
+        "祥",
+        "鲜",
+        "养"
+      ],
+      "dao_mapping": "“群”（多体聚合）；道德价值符号如“善/义”"
+    },
+    {
+      "id": 124,
+      "kangxi_glyph": "⽻",
+      "standard_glyph": "羽",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F7B",
+      "unicode_name": "KANGXI RADICAL FEATHER",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "两片并列鸟羽及羽管羽支之象",
+      "operator_role": "双翼升力与振颤飞翔类符（飞、翔、翼、习、翻、翠、扇）",
+      "examples": [
+        "翼",
+        "翔",
+        "习",
+        "翻",
+        "翠",
+        "扇"
+      ],
+      "dao_mapping": "“习”（雏鸟反复振翅演练→迭之复演）"
+    },
+    {
+      "id": 125,
+      "kangxi_glyph": "⽼",
+      "standard_glyph": "老",
+      "simplified_glyph": null,
+      "variants": [
+        "耂"
+      ],
+      "unicode": "U+2F7C",
+      "unicode_name": "KANGXI RADICAL OLD",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "披发驼背拄杖之人",
+      "operator_role": "高龄历时与谱系考究类符（考、者、孝、耆）",
+      "examples": [
+        "考",
+        "者",
+        "孝",
+        "耆"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 126,
+      "kangxi_glyph": "⽽",
+      "standard_glyph": "而",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F7D",
+      "unicode_name": "KANGXI RADICAL AND",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "假借约定",
+      "original_form": "本象面部颊须之形，早周即长期假借为连接连词",
+      "operator_role": "本体序贯算子（转借为顺序连接词）：标示非交换时间/逻辑衔接",
+      "examples": [
+        "耐",
+        "耍"
+      ],
+      "dao_mapping": "“而”（非交换串行复合 `;`）"
+    },
+    {
+      "id": 127,
+      "kangxi_glyph": "⽾",
+      "standard_glyph": "耒",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F7E",
+      "unicode_name": "KANGXI RADICAL PLOW",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "古代曲柄分叉翻土之农具",
+      "operator_role": "耕作翻扰地面劳动类符（耕、耘、耗、耦）",
+      "examples": [
+        "耕",
+        "耘",
+        "耗",
+        "耦"
+      ],
+      "dao_mapping": "“耗”（最初指谷物耗损减少→量之净耗）"
+    },
+    {
+      "id": 128,
+      "kangxi_glyph": "⽿",
+      "standard_glyph": "耳",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F7F",
+      "unicode_name": "KANGXI RADICAL EAR",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "人耳外廓与耳孔之侧视象形",
+      "operator_role": "高频信号接收与审听校验算子：表听觉采样、内部核查、联通传递与受命倾听（闻、听、声、职、联、聪、聘、取）",
+      "examples": [
+        "闻",
+        "听",
+        "声",
+        "职",
+        "联",
+        "聪",
+        "聘",
+        "取"
+      ],
+      "dao_mapping": "“闻”（外来信息接听）、“联”（跨体信号耦合）"
+    },
+    {
+      "id": 129,
+      "kangxi_glyph": "⾀",
+      "standard_glyph": "聿",
+      "simplified_glyph": null,
+      "variants": [
+        "⺻"
+      ],
+      "unicode": "U+2F80",
+      "unicode_name": "KANGXI RADICAL BRUSH",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "手持毛笔竹管书写之形（“笔”之初文）",
+      "operator_role": "书写刻画与法度记录部件（律、书、画、建、肃、肆皆含以聿定法画界之意）",
+      "examples": [
+        "肃",
+        "肆",
+        "肇"
+      ],
+      "dao_mapping": "“律”（以笔沿微径定下行为规范）"
+    },
+    {
+      "id": 130,
+      "kangxi_glyph": "⾁",
+      "standard_glyph": "肉",
+      "simplified_glyph": null,
+      "variants": [
+        "⺼"
+      ],
+      "unicode": "U+2F81",
+      "unicode_name": "KANGXI RADICAL MEAT",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "切下带有纹理之肉块象形（作左/下偏旁楷化为⺼，极易与天体“月”相混！）",
+      "operator_role": "有机组织与具身代谢载体算子：表生物体结构器官、内部实质内容、生命孕育与有机能动（肌、肝、肺、肠、胞、孕、育、能、腐、胖、胜）",
+      "examples": [
+        "肌",
+        "肝",
+        "胞",
+        "育",
+        "能",
+        "腐",
+        "胖",
+        "胜",
+        "背",
+        "肩"
+      ],
+      "dao_mapping": "活载体内部有机耗散构造（隶变并入“月”字部，阅读须剥离！）"
+    },
+    {
+      "id": 131,
+      "kangxi_glyph": "⾂",
+      "standard_glyph": "臣",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F82",
+      "unicode_name": "KANGXI RADICAL MINISTER",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "俯首低目竖视之奴仆/臣僚之目",
+      "operator_role": "仰俯臣服与监控视角部件（卧、临、监皆含有“俯视察看”之古目象）",
+      "examples": [
+        "卧",
+        "临",
+        "监"
+      ],
+      "dao_mapping": "“临”（俯身向下审视全局→内生反事实沙箱视野）"
+    },
+    {
+      "id": 132,
+      "kangxi_glyph": "⾃",
+      "standard_glyph": "自",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F83",
+      "unicode_name": "KANGXI RADICAL SELF",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "正面鼻子之象形（人称自己常指鼻子，故借为“自己”，又表“从……出发”）",
+      "operator_role": "内生起点与自我指代算子：表因果出发原点与自我反思本位（息、臭、鼻；自发、自然）",
+      "examples": [
+        "息",
+        "臭"
+      ],
+      "dao_mapping": "内生自维持原点"
+    },
+    {
+      "id": 133,
+      "kangxi_glyph": "⾄",
+      "standard_glyph": "至",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F84",
+      "unicode_name": "KANGXI RADICAL ARRIVE",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "一矢从上射入大地“一”之形",
+      "operator_role": "终端到达与极限逼近算子：表状态迁移抵达终界、极点边界与收敛达成（到、致、致、臻、室、台）",
+      "examples": [
+        "到",
+        "致",
+        "臻",
+        "台"
+      ],
+      "dao_mapping": "收敛到达点（稳态吸引子）"
+    },
+    {
+      "id": 134,
+      "kangxi_glyph": "⾅",
+      "standard_glyph": "臼",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F85",
+      "unicode_name": "KANGXI RADICAL MORTAR",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "舂米所用凹陷石臼之象（亦常借为双手相对凹陷之“𦥑”）",
+      "operator_role": "臼器研磨或双向拱合构形部件（舀、春、旧、鼠、陷、插、儿）",
+      "examples": [
+        "舀",
+        "臾",
+        "插",
+        "旧"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 135,
+      "kangxi_glyph": "⾆",
+      "standard_glyph": "舌",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F86",
+      "unicode_name": "KANGXI RADICAL TONGUE",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "口中伸出分叉或舌体之象",
+      "operator_role": "吞咽尝味与口头言辞媒介类符（乱从乚以舌理丝或受扰；甜、辞、话、敌）",
+      "examples": [
+        "乱",
+        "甜",
+        "辞",
+        "话"
+      ],
+      "dao_mapping": "“辞”（理顺言辞）；“乱”（以手理乱丝而反生扰动）"
+    },
+    {
+      "id": 136,
+      "kangxi_glyph": "⾇",
+      "standard_glyph": "舛",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F87",
+      "unicode_name": "KANGXI RADICAL OPPOSE",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "左右两只脚（夂）反向背道而驰",
+      "operator_role": "方向相悖与局部环路冲突算子：精确表征相反背离、失序不合（违舛）",
+      "examples": [
+        "舞",
+        "瞬",
+        "桀"
+      ],
+      "dao_mapping": "反向失配（环戾冲突之象）"
+    },
+    {
+      "id": 137,
+      "kangxi_glyph": "⾈",
+      "standard_glyph": "舟",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F88",
+      "unicode_name": "KANGXI RADICAL BOAT",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "一叶独木舟首尾两头翘起之象（在“服、朕、前、朝”等字中隶变讹化作月或偏旁）",
+      "operator_role": "水上承载航渡工具类符：跨水域边界转移承载（航、船、般、盘）",
+      "examples": [
+        "航",
+        "船",
+        "般",
+        "舰",
+        "舱"
+      ],
+      "dao_mapping": "跨界承载运输器（慎防混入“月”）"
+    },
+    {
+      "id": 138,
+      "kangxi_glyph": "⾉",
+      "standard_glyph": "艮",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F89",
+      "unicode_name": "KANGXI RADICAL STOPPING",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "大“目”下有反“人”（回头怒目而视，不敢前进）",
+      "operator_role": "驻足界限与刚硬止步算子：极高频右文根！表停驻边界、坚硬抗阻、限界回望与深痕（限、根、很、狠、恨、恳、退、眼、艰）",
+      "examples": [
+        "良",
+        "艰"
+      ],
+      "dao_mapping": "“退”（回视而却步）；作为右文核心象主“限界/止阻”"
+    },
+    {
+      "id": 139,
+      "kangxi_glyph": "⾊",
+      "standard_glyph": "色",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F8A",
+      "unicode_name": "KANGXI RADICAL COLOR",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "古构形为跪人覆于另一人之上（神色、面容）",
+      "operator_role": "表层显相、光彩与情态显现类符（艳）",
+      "examples": [
+        "艳"
+      ],
+      "dao_mapping": "表层显色（表之属性）"
+    },
+    {
+      "id": 140,
+      "kangxi_glyph": "⾋",
+      "standard_glyph": "艸",
+      "simplified_glyph": null,
+      "variants": [
+        "艹",
+        "草"
+      ],
+      "unicode": "U+2F8B",
+      "unicode_name": "KANGXI RADICAL GRASS",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "两株小草并立（双屮，楷化作草字头艹）",
+      "operator_role": "生态群落、覆被蕴积与滋生耗散算子：表草本生态（花、叶、芽、根、荣、枯）、蓄积聚藏（蕴、藏、蓄、萌）及覆盖边界（盖、蒙、蔽）",
+      "examples": [
+        "蕴",
+        "花",
+        "叶",
+        "芽",
+        "萌",
+        "荣",
+        "枯",
+        "蒙",
+        "蔽",
+        "藏"
+      ],
+      "dao_mapping": "“蕴”（蓄聚多态草蕴之底基）；生态底座荣枯与遮蔽"
+    },
+    {
+      "id": 141,
+      "kangxi_glyph": "⾌",
+      "standard_glyph": "虍",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F8C",
+      "unicode_name": "KANGXI RADICAL TIGER",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "猛虎头部斑纹张口之形（虎字头）",
+      "operator_role": "猛烈、深虚与威严态势类符（虎、虚、处、虑、虐、号）",
+      "examples": [
+        "虎",
+        "虚",
+        "虑",
+        "虐",
+        "号"
+      ],
+      "dao_mapping": "“虑”（内心深思如虎行密密筹度）"
+    },
+    {
+      "id": 142,
+      "kangxi_glyph": "⾍",
+      "standard_glyph": "虫",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F8D",
+      "unicode_name": "KANGXI RADICAL INSECT",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "盘曲毒蛇之象（《说文》本音 huǐ，即虺；后用作昆虫爬虫总称）",
+      "operator_role": "低阶小型节肢/爬行生物类符（蛇、蚁、蜂、蝶、融、虽、强）",
+      "examples": [
+        "蛇",
+        "蚁",
+        "蜂",
+        "蝶",
+        "融",
+        "虽",
+        "蛮"
+      ],
+      "dao_mapping": "微观生态群落个体"
+    },
+    {
+      "id": 143,
+      "kangxi_glyph": "⾎",
+      "standard_glyph": "血",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F8E",
+      "unicode_name": "KANGXI RADICAL BLOOD",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "祭祀盛皿（皿）中盛满牲血之点",
+      "operator_role": "核心生命循环流质与盟誓代价类符（衅、众字头实为血或日下多人讹变）",
+      "examples": [
+        "衅",
+        "众"
+      ],
+      "dao_mapping": "高代价生命维续耗散介质"
+    },
+    {
+      "id": 144,
+      "kangxi_glyph": "⾏",
+      "standard_glyph": "行",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F8F",
+      "unicode_name": "KANGXI RADICAL WALK ENCLOSURE",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "四通八达之十字街巷（左右为彳与亍拼合）",
+      "operator_role": "开放通道网络与全域运演算子：与“彳”仅取半巷不同，“行”包夹于左右两端，专门表达渠道通行、规则平衡、状态衍生与街道流通（衡、街、道、衍、衔、卫、冲）",
+      "examples": [
+        "衡",
+        "街",
+        "衍",
+        "衔",
+        "卫",
+        "冲"
+      ],
+      "dao_mapping": "“衡”（街道中央架衡器以校平）、“衍”（水在巷道溢流展开）"
+    },
+    {
+      "id": 145,
+      "kangxi_glyph": "⾐",
+      "standard_glyph": "衣",
+      "simplified_glyph": null,
+      "variants": [
+        "衤"
+      ],
+      "unicode": "U+2F90",
+      "unicode_name": "KANGXI RADICAL CLOTHES",
+      "strokes": 6,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "上领下摆交襟覆盖全身之外衣象形（作左偏旁作衤，谨防少一点成礻！）",
+      "operator_role": "外在包裹边界与表层封装算子：表包裹遮蔽、层叠包装、外部装束与内里对举（表、里、装、袋、裂、裁、补、初、裕）",
+      "examples": [
+        "表",
+        "里",
+        "裂",
+        "补",
+        "装",
+        "袋",
+        "裁",
+        "初",
+        "裕"
+      ],
+      "dao_mapping": "“表/里”（外衣之表与内衬之里）、“裂”（破衣分裂→裂蕴）、“补”（修补耗损储备）"
+    },
+    {
+      "id": 146,
+      "kangxi_glyph": "⾑",
+      "standard_glyph": "襾",
+      "simplified_glyph": null,
+      "variants": [
+        "西",
+        "覀"
+      ],
+      "unicode": "U+2F91",
+      "unicode_name": "KANGXI RADICAL WEST",
+      "strokes": 6,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "反覆覆盖扣合之形（或作栖鸟之巢“西”）",
+      "operator_role": "盖覆扣合部（覆、要、覃、票、西；简体常见西字头覀）",
+      "examples": [
+        "西",
+        "要",
+        "覆",
+        "覃"
+      ],
+      "dao_mapping": "“覆”（覆境覆盖）之核心部首"
+    },
+    {
+      "id": 147,
+      "kangxi_glyph": "⾒",
+      "standard_glyph": "見",
+      "simplified_glyph": "见",
+      "variants": [
+        "见"
+      ],
+      "unicode": "U+2F92",
+      "unicode_name": "KANGXI RADICAL SEE",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "“人”头顶长出一只大“目”（专注张目向外看）",
+      "operator_role": "主观显现与注意观测完成算子：区别于“目”之器官采样，“见”强调“信息真正进入视域并被辨识出来”（观、视、察、觉、览、规、现）",
+      "examples": [
+        "观",
+        "视",
+        "察",
+        "觉",
+        "览",
+        "规",
+        "现"
+      ],
+      "dao_mapping": "视域显露与“观”（主动聚焦检验）"
+    },
+    {
+      "id": 148,
+      "kangxi_glyph": "⾓",
+      "standard_glyph": "角",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F93",
+      "unicode_name": "KANGXI RADICAL HORN",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "尖锐弯曲兽角之象形",
+      "operator_role": "尖角抵触、角量容器与解构类符（解：以刀剖牛角；触、觚）",
+      "examples": [
+        "解",
+        "触",
+        "觚"
+      ],
+      "dao_mapping": "“解”（剖分耦合结构，如以刀解牛角）"
+    },
+    {
+      "id": 149,
+      "kangxi_glyph": "⾔",
+      "standard_glyph": "言",
+      "simplified_glyph": null,
+      "variants": [
+        "讠"
+      ],
+      "unicode": "U+2F94",
+      "unicode_name": "KANGXI RADICAL SPEECH",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "口（口）上伸出三道发声或舌端定约符号（作左偏旁简作讠）",
+      "operator_role": "命理编码、信息通信与认知协议算子：专司语义陈述、论证证明、询问、契约命名与心智符号传递（说、语、论、证、名、识、计、议、信、诗、诚、误、译）",
+      "examples": [
+        "说",
+        "语",
+        "论",
+        "证",
+        "识",
+        "计",
+        "议",
+        "信",
+        "诚",
+        "误"
+      ],
+      "dao_mapping": "“理/名”之语言外壳载体，需严防与实“验”混淆（闻而不自证）"
+    },
+    {
+      "id": 150,
+      "kangxi_glyph": "⾕",
+      "standard_glyph": "谷",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F95",
+      "unicode_name": "KANGXI RADICAL VALLEY",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "山泉（八八）流出汇入山谷豁口（口）之形",
+      "operator_role": "虚空容纳山谷部件（豁、欲、容均取虚怀深谷能纳水之象）",
+      "examples": [
+        "豁",
+        "欲"
+      ],
+      "dao_mapping": "“容”（宝盖下有虚谷可纳万象）"
+    },
+    {
+      "id": 151,
+      "kangxi_glyph": "⾖",
+      "standard_glyph": "豆",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F96",
+      "unicode_name": "KANGXI RADICAL BEAN",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "高圈足有盖之古代盛肉食器（后借作豆类植物）",
+      "operator_role": "礼制高脚盛器类符（岂、丰本皆为礼器盛满，后各演变）",
+      "examples": [
+        "岂",
+        "豉",
+        "登",
+        "豌"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 152,
+      "kangxi_glyph": "⾗",
+      "standard_glyph": "豕",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F97",
+      "unicode_name": "KANGXI RADICAL PIG",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "大腹四足垂尾之猪象形",
+      "operator_role": "家猪或大型兽类类符（家从宀下豕为古代圈养；象、豪、豫等字底部多为声符或异源混形）",
+      "examples": [
+        "象",
+        "豪",
+        "豫",
+        "豚",
+        "逐"
+      ],
+      "dao_mapping": "注意“象”独成大兽之形，并非“豕”加顶，隶变归豕部"
+    },
+    {
+      "id": 153,
+      "kangxi_glyph": "⾘",
+      "standard_glyph": "豸",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F98",
+      "unicode_name": "KANGXI RADICAL BADGER",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "长脊猛兽或猫科掠食兽之侧象",
+      "operator_role": "长脊肉食兽类符（豹、貌、豺、猫）",
+      "examples": [
+        "豹",
+        "豺",
+        "貌",
+        "貂"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 154,
+      "kangxi_glyph": "⾙",
+      "standard_glyph": "貝",
+      "simplified_glyph": "贝",
+      "variants": [
+        "贝"
+      ],
+      "unicode": "U+2F99",
+      "unicode_name": "KANGXI RADICAL SHELL",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "古代用作一般等价物（货币）之海贝背壳象形",
+      "operator_role": "价值核算、不可逆成本与交换账本算子：将一般行动或关系映射到“价值度量、稀缺成本、奖赏激励、赠予交易与损耗账簿”（资、费、贵、贱、财、货、赏、赔、赠、贡、质）",
+      "examples": [
+        "资",
+        "费",
+        "贵",
+        "贱",
+        "财",
+        "货",
+        "赏",
+        "赔",
+        "质",
+        "赖"
+      ],
+      "dao_mapping": "不可逆代价与储备账本（量之经济学域投影）"
+    },
+    {
+      "id": 155,
+      "kangxi_glyph": "⾚",
+      "standard_glyph": "赤",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F9A",
+      "unicode_name": "KANGXI RADICAL RED",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "“大”（人）站立在“火”上被烤得通红",
+      "operator_role": "赤红显色与炽烈无遮蔽类符（赦、赫）",
+      "examples": [
+        "赦",
+        "赫"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 156,
+      "kangxi_glyph": "⾛",
+      "standard_glyph": "走",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F9B",
+      "unicode_name": "KANGXI RADICAL RUN",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "挥动双臂摆腿大步奔跑之人（“夭”为跑动摆臂，“止”为脚；古代“走”即跑！）",
+      "operator_role": "快速状态跃迁与趋赶算子：表高速迭代、追赶趋向、越界跨步或起势启动（超、越、赶、趋、起、赴、趣、趁）",
+      "examples": [
+        "超",
+        "越",
+        "赶",
+        "趋",
+        "起",
+        "赴",
+        "趣",
+        "趁"
+      ],
+      "dao_mapping": "“越”（跨界跃迁，故区分“越界”与“不逾”）"
+    },
+    {
+      "id": 157,
+      "kangxi_glyph": "⾜",
+      "standard_glyph": "足",
+      "simplified_glyph": null,
+      "variants": [
+        "⻊"
+      ],
+      "unicode": "U+2F9C",
+      "unicode_name": "KANGXI RADICAL FOOT",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "小腿（口实为膝盖或腿肚）加脚掌（止）之全腿形",
+      "operator_role": "动力学支撑、落地路径与充足度规算子：既表行走跳跃触地动作（跳、跑、践、踏、跨、跃、路、距），又表条件充沛与驻足不前（足、滞）",
+      "examples": [
+        "路",
+        "距",
+        "跳",
+        "跑",
+        "践",
+        "跨",
+        "跃",
+        "跟",
+        "迹"
+      ],
+      "dao_mapping": "物理轨迹足迹（迹、路）与充足性（满足）"
+    },
+    {
+      "id": 158,
+      "kangxi_glyph": "⾝",
+      "standard_glyph": "身",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F9D",
+      "unicode_name": "KANGXI RADICAL BODY",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "大腹便便之孕妇侧面象形（后泛指身躯）",
+      "operator_role": "具身载体与本体实体类符（射原像手持弓之身，躲、躯、躬）",
+      "examples": [
+        "躬",
+        "躯",
+        "躲",
+        "射"
+      ],
+      "dao_mapping": "物理具身载体之整体身躯"
+    },
+    {
+      "id": 159,
+      "kangxi_glyph": "⾞",
+      "standard_glyph": "車",
+      "simplified_glyph": "车",
+      "variants": [
+        "车"
+      ],
+      "unicode": "U+2F9E",
+      "unicode_name": "KANGXI RADICAL CART",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "俯视两轮一轴一辕一厢之战车/马车象形",
+      "operator_role": "轮轴耦合、周期旋转与载重传递算子：表旋转往复（转、轮、轴）、协同载运（载、输、辆、轻、重）与轨道制约（轨、较、辅）",
+      "examples": [
+        "轮",
+        "转",
+        "轴",
+        "轨",
+        "载",
+        "输",
+        "轻",
+        "重",
+        "较",
+        "辅"
+      ],
+      "dao_mapping": "周期运转与对称载荷传导（较、轮、轨）"
+    },
+    {
+      "id": 160,
+      "kangxi_glyph": "⾟",
+      "standard_glyph": "辛",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2F9F",
+      "unicode_name": "KANGXI RADICAL BITTER",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "古代在罪人面部刺字之平头曲柄凿刀（非“辛苦”之本，乃刑具刻刀）",
+      "operator_role": "刻凿裁断与刑罚辞辩之底座部件（辞、辩、辨、辟、宰皆由此定下“判决/切分”骨架！）",
+      "examples": [
+        "辞",
+        "辩",
+        "辨",
+        "辟",
+        "宰",
+        "辣"
+      ],
+      "dao_mapping": "“辩/辨”（以言/以刀立于两辛之间剖分是非）"
+    },
+    {
+      "id": 161,
+      "kangxi_glyph": "⾠",
+      "standard_glyph": "辰",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FA0",
+      "unicode_name": "KANGXI RADICAL MORNING",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "大蛤蜊壳制成的农具镰刀（古人用以铲草割谷，又称星宿名）",
+      "operator_role": "农时震动与天时节令部件（农、振、震、晨、辱）",
+      "examples": [
+        "辱",
+        "农",
+        "晨",
+        "震"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 162,
+      "kangxi_glyph": "⾡",
+      "standard_glyph": "辵",
+      "simplified_glyph": null,
+      "variants": [
+        "辶"
+      ],
+      "unicode": "U+2FA1",
+      "unicode_name": "KANGXI RADICAL WALK",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "“彳”（大道小步）与“止”（足印）上下合一（作左下半包偏旁称走之旁辶）",
+      "operator_role": "最核心宏观路径、演化与迭代算子！专司因果展开、状态迁移、距离调节、往复与边界穿越（道、迭、退、逾、通、违、逆、过、达、追、速、迟、循、运、遍、边）",
+      "examples": [
+        "道",
+        "迭",
+        "退",
+        "逾",
+        "通",
+        "违",
+        "逆",
+        "过",
+        "达",
+        "运",
+        "边"
+      ],
+      "dao_mapping": "全系统级“迭”（迭代演化）与“道”（大因果通路）之母符"
+    },
+    {
+      "id": 163,
+      "kangxi_glyph": "⾢",
+      "standard_glyph": "邑",
+      "simplified_glyph": null,
+      "variants": [
+        "阝(右)"
+      ],
+      "unicode": "U+2FA2",
+      "unicode_name": "KANGXI RADICAL CITY",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "圈界（囗）下跪坐之人（卩），表示聚落城邑（作右偏旁必写成右耳旁阝，绝非左阝“阜”！）",
+      "operator_role": "社会政治域与宏观聚落边界算子：划定人居共同体、行政区划与社会边界（邦、都、郡、郊、部、邻、邪、那）",
+      "examples": [
+        "邦",
+        "都",
+        "郡",
+        "郊",
+        "部",
+        "邻",
+        "邮"
+      ],
+      "dao_mapping": "社会群落级“域”与共同体边界（仅居字右！）"
+    },
+    {
+      "id": 164,
+      "kangxi_glyph": "⾣",
+      "standard_glyph": "酉",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FA3",
+      "unicode_name": "KANGXI RADICAL WINE",
+      "strokes": 7,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "尖底酿酒陶尊坛之象形（实为酒坛，非时间酉时之本）",
+      "operator_role": "发酵化学相变与微态酝酿算子：表长时间封闭转化、浓缩提纯与化学/神经作用（酒、酿、酵、醒、醉、酸、酷、配、医、酬）",
+      "examples": [
+        "酒",
+        "酿",
+        "酵",
+        "醒",
+        "醉",
+        "酸",
+        "配",
+        "医",
+        "酬"
+      ],
+      "dao_mapping": "密闭“蕴”内部进行的慢相变发酵过程"
+    },
+    {
+      "id": 165,
+      "kangxi_glyph": "⾤",
+      "standard_glyph": "釆",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FA4",
+      "unicode_name": "KANGXI RADICAL DISTINGUISH",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "野兽清晰分辨之掌纹爪印（读 biàn，谨防混同“采”）",
+      "operator_role": "精密辨识分疏算子（悉、审、番、释皆以此“详察分辨微印”为核心意象！）",
+      "examples": [
+        "悉",
+        "审",
+        "番",
+        "释",
+        "釉"
+      ],
+      "dao_mapping": "“审/悉/释”（明察微观原像、析出条理）"
+    },
+    {
+      "id": 166,
+      "kangxi_glyph": "⾥",
+      "standard_glyph": "里",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FA5",
+      "unicode_name": "KANGXI RADICAL VILLAGE",
+      "strokes": 7,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "“田”（耕地）与“土”（土地）合一，指乡里居处与内里",
+      "operator_role": "内部度量与乡里域界类符（重、野、量；注：本系统作“表/里”之“里”）",
+      "examples": [
+        "重",
+        "野",
+        "量"
+      ],
+      "dao_mapping": "“里”（底层全空间 $S$）与“量”（权重度规）"
+    },
+    {
+      "id": 167,
+      "kangxi_glyph": "⾦",
+      "standard_glyph": "金",
+      "simplified_glyph": null,
+      "variants": [
+        "钅"
+      ],
+      "unicode": "U+2FA6",
+      "unicode_name": "KANGXI RADICAL GOLD",
+      "strokes": 8,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "两块金属块（两点）埋于土中，上覆覆盖物（今为声亦表覆）",
+      "operator_role": "高熔点硬质媒介、精密器械与价值硬通货算子：表金属物质、锋利加工、精确铸造、锁闭与刚性度量（铁、钢、铜、针、铸、错、锁、钟、镜、锐、鉴）",
+      "examples": [
+        "铁",
+        "铜",
+        "针",
+        "铸",
+        "错",
+        "锁",
+        "镜",
+        "锐",
+        "鉴",
+        "铭"
+      ],
+      "dao_mapping": "“镜”（敞镜：高保真反射而不吞吐失真）、刚性锁闭（锁）"
+    },
+    {
+      "id": 168,
+      "kangxi_glyph": "⾧",
+      "standard_glyph": "長",
+      "simplified_glyph": "长",
+      "variants": [
+        "长",
+        "镸"
+      ],
+      "unicode": "U+2FA7",
+      "unicode_name": "KANGXI RADICAL LONG",
+      "strokes": 8,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "老人垂肩飘逸之长发",
+      "operator_role": "时间与空间尺度延展算子（表长期、生长、长主位格）",
+      "examples": [
+        "张",
+        "账",
+        "涨"
+      ],
+      "dao_mapping": "长尺度展开"
+    },
+    {
+      "id": 169,
+      "kangxi_glyph": "⾨",
+      "standard_glyph": "門",
+      "simplified_glyph": "门",
+      "variants": [
+        "门"
+      ],
+      "unicode": "U+2FA8",
+      "unicode_name": "KANGXI RADICAL GATE",
+      "strokes": 8,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "两扇对开之双开门扉象形",
+      "operator_role": "双向显式门控与信息/边界阈值算子：精准把控内外域之开闭、准入、隔绝、监听与跨界（开、关、闭、间、问、闻、闲、闯、阅、阈）",
+      "examples": [
+        "开",
+        "关",
+        "闭",
+        "间",
+        "问",
+        "闻",
+        "阅",
+        "阈",
+        "闪",
+        "阔"
+      ],
+      "dao_mapping": "“闻”（门内侧耳）、“闭”（闭蕴不泄）、“阈”（边界门限）"
+    },
+    {
+      "id": 170,
+      "kangxi_glyph": "⾩",
+      "standard_glyph": "阜",
+      "simplified_glyph": null,
+      "variants": [
+        "阝(左)"
+      ],
+      "unicode": "U+2FA9",
+      "unicode_name": "KANGXI RADICAL MOUND",
+      "strokes": 8,
+      "tier": "A",
+      "family_id": 1,
+      "linguistic_status": "会意/义符",
+      "original_form": "山坡层层而上之土阶石级（作左偏旁必写成左耳旁阝，绝非右阝“邑”！）",
+      "operator_role": "连续梯度与非对称势垒算子：表高度阶梯、防阻障壁、升迁降落、阵势边界与险阻（防、阻、险、障、阶、升、降、际、限、随、隐、院）",
+      "examples": [
+        "防",
+        "阻",
+        "险",
+        "障",
+        "阶",
+        "降",
+        "际",
+        "限",
+        "随",
+        "隐"
+      ],
+      "dao_mapping": "“阻”（阶梯障壁→P3 环阻）、“限/际”（边界势垒；仅居字左！）"
+    },
+    {
+      "id": 171,
+      "kangxi_glyph": "⾪",
+      "standard_glyph": "隶",
+      "simplified_glyph": null,
+      "variants": [
+        "𨽻"
+      ],
+      "unicode": "U+2FAA",
+      "unicode_name": "KANGXI RADICAL SLAVE",
+      "strokes": 8,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "右手（又）从后抓住兽尾/人尾（追及逮住之形）",
+      "operator_role": "追及归属与附属连带算子（逮、康；今“隶属”借此表单射附着）",
+      "examples": [
+        "隶",
+        "逮",
+        "康"
+      ],
+      "dao_mapping": "“属”之语义近邻（从属捕获）"
+    },
+    {
+      "id": 172,
+      "kangxi_glyph": "⾫",
+      "standard_glyph": "隹",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FAB",
+      "unicode_name": "KANGXI RADICAL SHORT TAILED BIRD",
+      "strokes": 8,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "短尾肥鸟侧立之象（音 zhuī，非“佳”字）",
+      "operator_role": "短尾飞禽及集群飞聚类符（集、难、雄、雌、虽、雕、雅、雇、雀；集=佳在木上聚集）",
+      "examples": [
+        "集",
+        "雄",
+        "雌",
+        "雀",
+        "雅",
+        "虽",
+        "难",
+        "雇"
+      ],
+      "dao_mapping": "“集”（高维聚集）"
+    },
+    {
+      "id": 173,
+      "kangxi_glyph": "⾬",
+      "standard_glyph": "雨",
+      "simplified_glyph": null,
+      "variants": [
+        "⻗"
+      ],
+      "unicode": "U+2FAC",
+      "unicode_name": "KANGXI RADICAL RAIN",
+      "strokes": 8,
+      "tier": "A",
+      "family_id": 5,
+      "linguistic_status": "会意/义符",
+      "original_form": "天顶一横下有云气覆冒（冂），内藏下落雨点（常作雨字头⻗）",
+      "operator_role": "大气相变、大尺场域降临与气象覆盖算子：表自上而下普遍覆盖的物理场与周期震荡（雷、电、云、雪、霜、雾、震、需、灵、露、霍）",
+      "examples": [
+        "雷",
+        "电",
+        "云",
+        "雪",
+        "雾",
+        "震",
+        "需",
+        "灵",
+        "露",
+        "霸"
+      ],
+      "dao_mapping": "宏场覆盖效应（如“震”动与“灵”敏感应）"
+    },
+    {
+      "id": 174,
+      "kangxi_glyph": "⾭",
+      "standard_glyph": "靑",
+      "simplified_glyph": "青",
+      "variants": [
+        "青"
+      ],
+      "unicode": "U+2FAD",
+      "unicode_name": "KANGXI RADICAL BLUE",
+      "strokes": 8,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "“生”（草木萌生）下加“井/丹”（矿井或丹砂矿色），本表草木生发或矿石青绿本色",
+      "operator_role": "生机、精纯与清明之极强同源右文根！（单独成部主收“青/静/靖/靓”，跨偏旁则生出庞大“青”族结构象！）",
+      "examples": [
+        "青",
+        "靖",
+        "静",
+        "靛"
+      ],
+      "dao_mapping": "核心右文同源根（见第三编“青”族矩阵：清精晴情睛静）"
+    },
+    {
+      "id": 175,
+      "kangxi_glyph": "⾮",
+      "standard_glyph": "非",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FAE",
+      "unicode_name": "KANGXI RADICAL WRONG",
+      "strokes": 8,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "假借约定",
+      "original_form": "左右两片鸟翼相背张开（甲骨文从二羽相背，本义违背相斥，借作逻辑否定）",
+      "operator_role": "正交互斥与逻辑否定算子（排、悲、罪、靠、靡常以此“相背分叉”表结构冲突或依托）",
+      "examples": [
+        "靠",
+        "靡",
+        "排",
+        "罪",
+        "悲"
+      ],
+      "dao_mapping": "“非”（衡律逻辑否定 ¬），结构相背"
+    },
+    {
+      "id": 176,
+      "kangxi_glyph": "⾯",
+      "standard_glyph": "面",
+      "simplified_glyph": null,
+      "variants": [
+        "靣"
+      ],
+      "unicode": "U+2FAF",
+      "unicode_name": "KANGXI RADICAL FACE",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "外围轮廓包围正中“目”（整张人脸正面之象）",
+      "operator_role": "正向朝向与二维接触界面类符（面、腆）",
+      "examples": [
+        "面",
+        "腼",
+        "靥"
+      ],
+      "dao_mapping": "“面”（界面切面）"
+    },
+    {
+      "id": 177,
+      "kangxi_glyph": "⾰",
+      "standard_glyph": "革",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FB0",
+      "unicode_name": "KANGXI RADICAL LEATHER",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "会意/义符",
+      "original_form": "剥下兽皮、张开拉平刮去毛绒之象（已脱原貌而改制）",
+      "operator_role": "韧性隔离皮膜与彻底重塑算子：既表皮革材质（鞋、靴、鞭），更深刻表“脱胎革故”（变革、改革）",
+      "examples": [
+        "革",
+        "鞋",
+        "靴",
+        "鞭",
+        "勒",
+        "霸"
+      ],
+      "dao_mapping": "范式蜕壳更革（变革）"
+    },
+    {
+      "id": 178,
+      "kangxi_glyph": "⾱",
+      "standard_glyph": "韋",
+      "simplified_glyph": "韦",
+      "variants": [
+        "韦"
+      ],
+      "unicode": "U+2FB1",
+      "unicode_name": "KANGXI RADICAL TANNED LEATHER",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "具身类符",
+      "original_form": "“囗”（城邑）上下两足（止/夂）反向绕行守卫（即“围/违”之初文，后借为熟牛皮）",
+      "operator_role": "环绕守卫与柔韧牵制部件（违、围、伟、韧、韩）",
+      "examples": [
+        "韧",
+        "韩",
+        "韬"
+      ],
+      "dao_mapping": "“违”（绕城背行相忤）"
+    },
+    {
+      "id": 179,
+      "kangxi_glyph": "⾲",
+      "standard_glyph": "韭",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FB2",
+      "unicode_name": "KANGXI RADICAL LEEK",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "生长于大地“一”上成簇可复割之韭菜叶",
+      "operator_role": "具体农植作物类符",
+      "examples": [
+        "韭"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 180,
+      "kangxi_glyph": "⾳",
+      "standard_glyph": "音",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FB3",
+      "unicode_name": "KANGXI RADICAL SOUND",
+      "strokes": 9,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "“言”内口中含一横（发声有别于语言语义之纯声响频率）",
+      "operator_role": "物理频谱信号与声波振律算子：区别于“言”之离散命题，“音”直指连续频率、共鸣、节奏与信息载荷（响、韵、韶、章、意）",
+      "examples": [
+        "响",
+        "韵",
+        "韶",
+        "章",
+        "意",
+        "暗"
+      ],
+      "dao_mapping": "“和”（复调谐振共鸣）、声波信号媒介"
+    },
+    {
+      "id": 181,
+      "kangxi_glyph": "⾴",
+      "standard_glyph": "頁",
+      "simplified_glyph": "页",
+      "variants": [
+        "页"
+      ],
+      "unicode": "U+2FB4",
+      "unicode_name": "KANGXI RADICAL LEAF",
+      "strokes": 9,
+      "tier": "A",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "“首”（人头面）下加“人”（“页”古音 xié，乃“人头”之专字，明清以作简册一页乃假借！）",
+      "operator_role": "头部朝向、心智认知聚焦与首领位格算子：在正字中全关涉头部与思维导向（顾、顶、顺、领、题、须、烦、预、额、顿、显、类）",
+      "examples": [
+        "顾",
+        "顶",
+        "顺",
+        "领",
+        "题",
+        "须",
+        "烦",
+        "预",
+        "显",
+        "类"
+      ],
+      "dao_mapping": "注意朝向（顾：回头看）、秩序顺应（顺）、显化（显）"
+    },
+    {
+      "id": 182,
+      "kangxi_glyph": "⾵",
+      "standard_glyph": "風",
+      "simplified_glyph": "风",
+      "variants": [
+        "风"
+      ],
+      "unicode": "U+2FB5",
+      "unicode_name": "KANGXI RADICAL WIND",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "高飞之凤鸟借表无形空气流动（古文凤、风同字，后加虫/凡）",
+      "operator_role": "无界大尺度扰动与弥散流场算子（飘、飒、飓、飙、讽）",
+      "examples": [
+        "飘",
+        "飒",
+        "飓",
+        "飙",
+        "讽"
+      ],
+      "dao_mapping": "外在环境弥散扰动流"
+    },
+    {
+      "id": 183,
+      "kangxi_glyph": "⾶",
+      "standard_glyph": "飛",
+      "simplified_glyph": "飞",
+      "variants": [
+        "飞"
+      ],
+      "unicode": "U+2FB6",
+      "unicode_name": "KANGXI RADICAL FLY",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 2,
+      "linguistic_status": "会意/义符",
+      "original_form": "鸟展双翅高飞腾空之形",
+      "operator_role": "脱离基底跃迁算子：解除重力/地面接触的跨距运动",
+      "examples": [
+        "飞"
+      ],
+      "dao_mapping": "跨尺度跃升"
+    },
+    {
+      "id": 184,
+      "kangxi_glyph": "⾷",
+      "standard_glyph": "食",
+      "simplified_glyph": null,
+      "variants": [
+        "飠",
+        "饣"
+      ],
+      "unicode": "U+2FB7",
+      "unicode_name": "KANGXI RADICAL EAT",
+      "strokes": 9,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "高脚盖碗（皀）内盛谷物食物（人/亼加皀），表进食养分摄入",
+      "operator_role": "低层能量补给与生态摄取算子：直指耗散系统维持存续必需的“外部补给（补）”与营养循环（养、饱、饥、饿、饭、饮、馆、饲、饰、余）",
+      "examples": [
+        "养",
+        "饱",
+        "饥",
+        "饿",
+        "饭",
+        "饮",
+        "馆",
+        "饲",
+        "余"
+      ],
+      "dao_mapping": "“量”之耗散生态“补给 / 余”（喂养、储备盈余与饥竭）"
+    },
+    {
+      "id": 185,
+      "kangxi_glyph": "⾸",
+      "standard_glyph": "首",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FB8",
+      "unicode_name": "KANGXI RADICAL HEAD",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "人头（面、目）加顶部毛发之形",
+      "operator_role": "系统首端与因果引领端类符（道字实为“辶+首”！）",
+      "examples": [
+        "首",
+        "馗",
+        "道"
+      ],
+      "dao_mapping": "“道”（首领行进在大路辶上→因果展开首轴）"
+    },
+    {
+      "id": 186,
+      "kangxi_glyph": "⾹",
+      "standard_glyph": "香",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FB9",
+      "unicode_name": "KANGXI RADICAL FRAGRANT",
+      "strokes": 9,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "“禾”（谷物）下有“日/甘”（酿造谷酒散发芳香）",
+      "operator_role": "扩散性气味信号与正相吸引类符（馨、馥）",
+      "examples": [
+        "馨",
+        "馥"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 187,
+      "kangxi_glyph": "⾺",
+      "standard_glyph": "馬",
+      "simplified_glyph": "马",
+      "variants": [
+        "马"
+      ],
+      "unicode": "U+2FBA",
+      "unicode_name": "KANGXI RADICAL HORSE",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "长鬃四足有尾奔马侧面象形",
+      "operator_role": "高速陆地承载工具与机动动力类符（驱、驰、驾、骑、验、骤、驻、驳、骚、骄）",
+      "examples": [
+        "验",
+        "驱",
+        "驰",
+        "驾",
+        "骑",
+        "骤",
+        "驻",
+        "驳"
+      ],
+      "dao_mapping": "“验”（本义验马名实相符，今借指有限实证观测）"
+    },
+    {
+      "id": 188,
+      "kangxi_glyph": "⾻",
+      "standard_glyph": "骨",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FBB",
+      "unicode_name": "KANGXI RADICAL BONE",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "去肉之关节骨骼连接肉（⺼）之形",
+      "operator_role": "内生刚性力学支架与硬节点类符（体、髓、骸、骷、骼）",
+      "examples": [
+        "体",
+        "髓",
+        "骸",
+        "骷",
+        "骼"
+      ],
+      "dao_mapping": "内部支撑骨架"
+    },
+    {
+      "id": 189,
+      "kangxi_glyph": "⾼",
+      "standard_glyph": "高",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FBC",
+      "unicode_name": "KANGXI RADICAL TALL",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 1,
+      "linguistic_status": "具身类符",
+      "original_form": "台基之上有高耸亭楼重屋之象",
+      "operator_role": "高阶尺度、势位顶层与崇高空间量标类符",
+      "examples": [
+        "高",
+        "毫"
+      ],
+      "dao_mapping": "高格位“上”之具象"
+    },
+    {
+      "id": 190,
+      "kangxi_glyph": "⾽",
+      "standard_glyph": "髟",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FBD",
+      "unicode_name": "KANGXI RADICAL HAIR",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "长发（长）加须毛（彡）垂下之形",
+      "operator_role": "毛发外饰具体物理部件（发、须、松、鬓、髯）",
+      "examples": [
+        "发",
+        "须",
+        "松",
+        "鬓",
+        "髯"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 191,
+      "kangxi_glyph": "⾾",
+      "standard_glyph": "鬥",
+      "simplified_glyph": "斗",
+      "variants": [
+        "鬬"
+      ],
+      "unicode": "U+2FBE",
+      "unicode_name": "KANGXI RADICAL FIGHT",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 4,
+      "linguistic_status": "具身类符",
+      "original_form": "两人（反向手肘）徒手搏斗抓扯之象（切忌与“斗量器”混为一字）",
+      "operator_role": "双方近身博弈冲突算子（闹、哄、鬬等，繁简合并后易与#68量器“斗”混淆）",
+      "examples": [
+        "闹",
+        "哄",
+        "鬬"
+      ],
+      "dao_mapping": "博弈冲突态"
+    },
+    {
+      "id": 192,
+      "kangxi_glyph": "⾿",
+      "standard_glyph": "鬯",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FBF",
+      "unicode_name": "KANGXI RADICAL SACRIFICIAL WINE",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "祭祀盛满郁金香草黑黍酒之专器（加小匕）",
+      "operator_role": "古礼香酒祭器专域类符（郁）",
+      "examples": [
+        "郁"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 193,
+      "kangxi_glyph": "⿀",
+      "standard_glyph": "鬲",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FC0",
+      "unicode_name": "KANGXI RADICAL CAULDRON",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "三条空心袋状足相联之古代煮食器（读 lì / gé）",
+      "operator_role": "三足空心分流鼎器部件（隔、融、鬻多承其“隔开/通融”意脉）",
+      "examples": [
+        "融",
+        "隔",
+        "鬻"
+      ],
+      "dao_mapping": "三足分合之具象容器"
+    },
+    {
+      "id": 194,
+      "kangxi_glyph": "⿁",
+      "standard_glyph": "鬼",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FC1",
+      "unicode_name": "KANGXI RADICAL GHOST",
+      "strokes": 10,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "人身大头怪面（畏怖之貌）",
+      "operator_role": "超常幻象、不可见异态与畏慑情绪类符（魂、魄、魅、魔、傀、魏）",
+      "examples": [
+        "魂",
+        "魄",
+        "魅",
+        "魔",
+        "傀",
+        "魏"
+      ],
+      "dao_mapping": "未明暗域表象"
+    },
+    {
+      "id": 195,
+      "kangxi_glyph": "⿂",
+      "standard_glyph": "魚",
+      "simplified_glyph": "鱼",
+      "variants": [
+        "鱼"
+      ],
+      "unicode": "U+2FC2",
+      "unicode_name": "KANGXI RADICAL FISH",
+      "strokes": 11,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "鱼头鳞尾具全之鱼形",
+      "operator_role": "水生鱼类动物实体类符（鲜、鲸、鲁、鲤、鳞）",
+      "examples": [
+        "鲜",
+        "鲸",
+        "鲁",
+        "鲤",
+        "鳞"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 196,
+      "kangxi_glyph": "⿃",
+      "standard_glyph": "鳥",
+      "simplified_glyph": "鸟",
+      "variants": [
+        "鸟"
+      ],
+      "unicode": "U+2FC3",
+      "unicode_name": "KANGXI RADICAL BIRD",
+      "strokes": 11,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "长尾飞禽侧面之象",
+      "operator_role": "长尾鸟类动物实体类符（凤、鸣、鸡、鸭、鸿、鹤、鹏）",
+      "examples": [
+        "鸣",
+        "凤",
+        "鸡",
+        "鸿",
+        "鹏",
+        "鹤"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 197,
+      "kangxi_glyph": "⿄",
+      "standard_glyph": "鹵",
+      "simplified_glyph": "卤",
+      "variants": [
+        "卤"
+      ],
+      "unicode": "U+2FC4",
+      "unicode_name": "KANGXI RADICAL SALT",
+      "strokes": 11,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "西方盐池结晶池中点点盐粒之象",
+      "operator_role": "天然盐碱结晶化学介质类符（盐、碱、咸）",
+      "examples": [
+        "盐",
+        "碱",
+        "咸"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 198,
+      "kangxi_glyph": "⿅",
+      "standard_glyph": "鹿",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FC5",
+      "unicode_name": "KANGXI RADICAL DEER",
+      "strokes": 11,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "长角斑纹四足跃鹿之象",
+      "operator_role": "鹿科走兽实体类符（丽、麓、尘之古体、麒、麟）",
+      "examples": [
+        "丽",
+        "麓",
+        "麒",
+        "麟"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 199,
+      "kangxi_glyph": "⿆",
+      "standard_glyph": "麥",
+      "simplified_glyph": "麦",
+      "variants": [
+        "麦"
+      ],
+      "unicode": "U+2FC6",
+      "unicode_name": "KANGXI RADICAL WHEAT",
+      "strokes": 11,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "带芒麦穗（来）下加下行（夂）之形（表天降麦种）",
+      "operator_role": "谷物小麦及相关面食类符（面、麸、麹）",
+      "examples": [
+        "面",
+        "麸",
+        "麹"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 200,
+      "kangxi_glyph": "⿇",
+      "standard_glyph": "麻",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FC7",
+      "unicode_name": "KANGXI RADICAL HEMP",
+      "strokes": 11,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "“广”（屋舍）下剥取并晾晒大麻纤维（林实为麻茎剥皮象）",
+      "operator_role": "韧皮植物纤维加工与繁杂纠缠类符（磨、魔、靡皆借麻之声与碎细纠结义）",
+      "examples": [
+        "磨",
+        "魔",
+        "靡"
+      ],
+      "dao_mapping": "细碎纠缠介质"
+    },
+    {
+      "id": 201,
+      "kangxi_glyph": "⿈",
+      "standard_glyph": "黃",
+      "simplified_glyph": "黄",
+      "variants": [
+        "黄"
+      ],
+      "unicode": "U+2FC8",
+      "unicode_name": "KANGXI RADICAL YELLOW",
+      "strokes": 12,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "人身佩玉（古作佩玉光色，亦指黄土地色）",
+      "operator_role": "黄色色度谱域类符",
+      "examples": [
+        "横",
+        "广"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 202,
+      "kangxi_glyph": "⿉",
+      "standard_glyph": "黍",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FC9",
+      "unicode_name": "KANGXI RADICAL MILLET",
+      "strokes": 12,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "黏性黄米禾株下加水滴（酿酒之黄米）",
+      "operator_role": "黏性谷物与粘合剂类符（黎、黏）",
+      "examples": [
+        "黎",
+        "黏"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 203,
+      "kangxi_glyph": "⿊",
+      "standard_glyph": "黑",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FCA",
+      "unicode_name": "KANGXI RADICAL BLACK",
+      "strokes": 12,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "烟囱（囱）下“炎”（火焰熏烤）生出之黑色烟煤",
+      "operator_role": "暗度、烟熏遮蔽与潜隐色彩算子（默、墨、点、黛、黯）",
+      "examples": [
+        "默",
+        "墨",
+        "点",
+        "黛",
+        "黯"
+      ],
+      "dao_mapping": "暗蔽低可见性态"
+    },
+    {
+      "id": 204,
+      "kangxi_glyph": "⿋",
+      "standard_glyph": "黹",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FCB",
+      "unicode_name": "KANGXI RADICAL EMBROIDERY",
+      "strokes": 12,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "具身类符",
+      "original_form": "细密针线交叉刺绣之纹（读 zhǐ）",
+      "operator_role": "古代礼服刺绣专类符（黻、黼）",
+      "examples": [
+        "黻",
+        "黼"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 205,
+      "kangxi_glyph": "⿌",
+      "standard_glyph": "黽",
+      "simplified_glyph": "黾",
+      "variants": [
+        "黾"
+      ],
+      "unicode": "U+2FCC",
+      "unicode_name": "KANGXI RADICAL FROG",
+      "strokes": 13,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "大腹四足蛙鳖之俯视象形",
+      "operator_role": "两栖蛙龟类动物类符（蝇、鼋）",
+      "examples": [
+        "鼋",
+        "蝇"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 206,
+      "kangxi_glyph": "⿍",
+      "standard_glyph": "鼎",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FCD",
+      "unicode_name": "KANGXI RADICAL TRIPOD",
+      "strokes": 13,
+      "tier": "B",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "双耳三足（四足）厚重青铜礼器，上盛烹饪（片/爿象劈柴）",
+      "operator_role": "政权稳固与重器承载之象征类符（“革故鼎新”与“革”对称立表重立秩序）",
+      "examples": [
+        "鼎",
+        "鼐"
+      ],
+      "dao_mapping": "稳态大尺度新序确立（鼎新）"
+    },
+    {
+      "id": 207,
+      "kangxi_glyph": "⿎",
+      "standard_glyph": "鼓",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FCE",
+      "unicode_name": "KANGXI RADICAL DRUM",
+      "strokes": 13,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "会意/义符",
+      "original_form": "左边立鼓（壴）右边手持鼓槌（攴）敲击",
+      "operator_role": "节律激发与共鸣广播算子：以机械敲击激发大尺度节奏信号",
+      "examples": [
+        "鼓",
+        "鼕",
+        "鼙"
+      ],
+      "dao_mapping": "节律广播激发"
+    },
+    {
+      "id": 208,
+      "kangxi_glyph": "⿏",
+      "standard_glyph": "鼠",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FCF",
+      "unicode_name": "KANGXI RADICAL RAT",
+      "strokes": 13,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "尖嘴多须长尾窃齿鼠之象",
+      "operator_role": "啮齿小兽类符（鼬、鼹）",
+      "examples": [
+        "鼬",
+        "鼹"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 209,
+      "kangxi_glyph": "⿐",
+      "standard_glyph": "鼻",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FD0",
+      "unicode_name": "KANGXI RADICAL NOSE",
+      "strokes": 14,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "“自”（鼻形）下加“畀”声，专司呼吸嗅觉之器官",
+      "operator_role": "嗅觉与呼吸通道具身类符（鼾、嗅）",
+      "examples": [
+        "鼾",
+        "嗅"
+      ],
+      "dao_mapping": "气息出入感知孔道"
+    },
+    {
+      "id": 210,
+      "kangxi_glyph": "⿑",
+      "standard_glyph": "齊",
+      "simplified_glyph": "齐",
+      "variants": [
+        "齐"
+      ],
+      "unicode": "U+2FD1",
+      "unicode_name": "KANGXI RADICAL EVEN",
+      "strokes": 14,
+      "tier": "A",
+      "family_id": 6,
+      "linguistic_status": "会意/义符",
+      "original_form": "三株长势完全一般高的麦穗（或古代发笄并列）",
+      "operator_role": "强匀质化与对齐整平算子：正反两面皆重要——一面表修齐有序（整），另一面若强行抹去“异”则成失生机之“齐同”！",
+      "examples": [
+        "齐",
+        "剂",
+        "济",
+        "挤"
+      ],
+      "dao_mapping": "“齐同”（强行抹平差异令复调坍缩为单调死稳）"
+    },
+    {
+      "id": 211,
+      "kangxi_glyph": "⿒",
+      "standard_glyph": "齒",
+      "simplified_glyph": "齿",
+      "variants": [
+        "齿"
+      ],
+      "unicode": "U+2FD2",
+      "unicode_name": "KANGXI RADICAL TOOTH",
+      "strokes": 15,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "张口上下排列整齐之牙齿象形",
+      "operator_role": "牙齿啃啮与年岁序次类符（龄、咬、龃、龉）",
+      "examples": [
+        "龄",
+        "龃",
+        "龉",
+        "龈"
+      ],
+      "dao_mapping": "序齿离散刻度"
+    },
+    {
+      "id": 212,
+      "kangxi_glyph": "⿓",
+      "standard_glyph": "龍",
+      "simplified_glyph": "龙",
+      "variants": [
+        "龙"
+      ],
+      "unicode": "U+2FD3",
+      "unicode_name": "KANGXI RADICAL DRAGON",
+      "strokes": 16,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "角尾蜿蜒腾跃之神话图腾龙象",
+      "operator_role": "神话高维图腾动物类符（庞、龚、袭、笼局部或借声形）",
+      "examples": [
+        "庞",
+        "龚",
+        "袭",
+        "龛"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 213,
+      "kangxi_glyph": "⿔",
+      "standard_glyph": "龜",
+      "simplified_glyph": "龟",
+      "variants": [
+        "龟"
+      ],
+      "unicode": "U+2FD4",
+      "unicode_name": "KANGXI RADICAL TURTLE",
+      "strokes": 16,
+      "tier": "B",
+      "family_id": 5,
+      "linguistic_status": "具身类符",
+      "original_form": "甲壳长颈四足乌龟侧象",
+      "operator_role": "龟鳖长寿与甲骨占卜载体类符（虽今多独用，罕作合体部首）",
+      "examples": [
+        "龟"
+      ],
+      "dao_mapping": null
+    },
+    {
+      "id": 214,
+      "kangxi_glyph": "⿕",
+      "standard_glyph": "龠",
+      "simplified_glyph": null,
+      "variants": [],
+      "unicode": "U+2FD5",
+      "unicode_name": "KANGXI RADICAL FLUTE",
+      "strokes": 17,
+      "tier": "B",
+      "family_id": 3,
+      "linguistic_status": "具身类符",
+      "original_form": "顶部三孔（品）齐列之多管编排竹笛（象形，读 yuè）",
+      "operator_role": "复调律管乐器原型（“和”之古从龠禾声！直通多管和鸣之“和”）",
+      "examples": [
+        "和(古作龢)",
+        "籥"
+      ],
+      "dao_mapping": "“和”（古代多管编排齐鸣生发复调之“和”的源头）"
+    }
+  ],
+  "cognate_roots": [
+    {
+      "root": "青",
+      "abstract_xiang": "生发至纯、去浊显明、清澈精粹之象",
+      "linguistic_status": "同源右文（王力《同源字典》定系）",
+      "projections": [
+        {
+          "glyph": "清",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体媒介",
+          "meaning": "去浊留澄、无混杂的透明流态",
+          "is_cognate": true
+        },
+        {
+          "glyph": "精",
+          "radical": "米",
+          "family_id": 5,
+          "domain": "离散颗粒",
+          "meaning": "筛去粗糠后留下的最纯颗粒与核心活力",
+          "is_cognate": true
+        },
+        {
+          "glyph": "晴",
+          "radical": "日",
+          "family_id": 5,
+          "domain": "天时视界",
+          "meaning": "云翳消散、光照通透的无遮气象",
+          "is_cognate": true
+        },
+        {
+          "glyph": "睛",
+          "radical": "目",
+          "family_id": 3,
+          "domain": "视觉窗口",
+          "meaning": "眼中透光定焦的黑珠子",
+          "is_cognate": true
+        },
+        {
+          "glyph": "情",
+          "radical": "忄",
+          "family_id": 3,
+          "domain": "心智沙箱",
+          "meaning": "心域中被触发且真实流露的本然状态（实情、情感）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "静",
+          "radical": "争+青",
+          "family_id": 3,
+          "domain": "动态稳态",
+          "meaning": "澄清波动后归于明彻安稳（构形含青义脉）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "请",
+          "radical": "讠",
+          "family_id": 3,
+          "domain": "言语通道",
+          "meaning": "以恭敬澄清之言请求接纳（音义兼涉）",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "仑(侖)",
+      "abstract_xiang": "竹简编排有序、按层级条理环扣排列之象（亼+册）",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "伦",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体位格",
+          "meaning": "人与人之间不乱的秩序与辈分等级",
+          "is_cognate": true
+        },
+        {
+          "glyph": "论",
+          "radical": "讠",
+          "family_id": 3,
+          "domain": "言语推证",
+          "meaning": "把离散命题排成有条理次序的推论",
+          "is_cognate": true
+        },
+        {
+          "glyph": "轮",
+          "radical": "车",
+          "family_id": 4,
+          "domain": "机械轮轴",
+          "meaning": "辐条绕轴心按等分秩序排布而成的圆转器",
+          "is_cognate": true
+        },
+        {
+          "glyph": "纶",
+          "radical": "纟",
+          "family_id": 5,
+          "domain": "纤维拓扑",
+          "meaning": "经梳理合并后具有条理的丝缕纲纪",
+          "is_cognate": true
+        },
+        {
+          "glyph": "沦",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体涡旋",
+          "meaning": "水波成圈纹层层陷落旋转（亦携秩序下沉义）",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "包",
+      "abstract_xiang": "外膜环绕、内裹未分之“蕴”与潜在容纳体之象（勹+巳/子）",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "胞",
+          "radical": "⺼",
+          "family_id": 5,
+          "domain": "生命组织",
+          "meaning": "包裹新生命的膜囊；现代译作“细胞”（最小闭蕴活子）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "泡",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体界面",
+          "meaning": "水膜包裹气体形成的不稳定局部边界囊",
+          "is_cognate": true
+        },
+        {
+          "glyph": "抱",
+          "radical": "扌",
+          "family_id": 4,
+          "domain": "手动施为",
+          "meaning": "双臂伸开环合把对象包入怀护边界",
+          "is_cognate": true
+        },
+        {
+          "glyph": "饱",
+          "radical": "饣",
+          "family_id": 6,
+          "domain": "能量补给",
+          "meaning": "腹中容器被补给物质填满至阈值不再饥",
+          "is_cognate": true
+        },
+        {
+          "glyph": "袍",
+          "radical": "衤",
+          "family_id": 6,
+          "domain": "衣装表层",
+          "meaning": "整体裹覆周身的宽大外衣边界",
+          "is_cognate": true
+        },
+        {
+          "glyph": "炮",
+          "radical": "火",
+          "family_id": 5,
+          "domain": "热力相变",
+          "meaning": "火药包覆骤然爆破释放能量（古多作“炰/砲”）",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "分",
+      "abstract_xiang": "以刀(刀)作对称两别(八)，使整体一分为二、划清界限之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "纷",
+          "radical": "纟",
+          "family_id": 5,
+          "domain": "纤维网络",
+          "meaning": "丝线分岔散乱而繁多（纷纭）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "粉",
+          "radical": "米",
+          "family_id": 5,
+          "domain": "颗粒物质",
+          "meaning": "谷粒碎分为极微细的离散微粒",
+          "is_cognate": true
+        },
+        {
+          "glyph": "氛",
+          "radical": "气",
+          "family_id": 5,
+          "domain": "弥散场域",
+          "meaning": "分溢布散于空气中的气候与局势",
+          "is_cognate": true
+        },
+        {
+          "glyph": "份",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体分配",
+          "meaning": "划归到具体个人名下的配额一份",
+          "is_cognate": true
+        },
+        {
+          "glyph": "盼",
+          "radical": "目",
+          "family_id": 3,
+          "domain": "视觉窗口",
+          "meaning": "黑白眼珠分明而切望注视（《诗》美目盼兮）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "贫",
+          "radical": "贝",
+          "family_id": 6,
+          "domain": "价值核算",
+          "meaning": "财贝分散耗尽而匮乏",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "正",
+      "abstract_xiang": "向确定界碑/方城(口/一)端直行止(止)，不偏不斜之基准象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "定",
+          "radical": "宀",
+          "family_id": 1,
+          "domain": "边界护持",
+          "meaning": "安置于边界屋宇内且端正不动，表里如一",
+          "is_cognate": true
+        },
+        {
+          "glyph": "证",
+          "radical": "讠",
+          "family_id": 3,
+          "domain": "言语推证",
+          "meaning": "以无可偏斜的言辞/依据确立事实为真",
+          "is_cognate": true
+        },
+        {
+          "glyph": "政",
+          "radical": "攵",
+          "family_id": 4,
+          "domain": "治理施动",
+          "meaning": "手持节杖施加校正力，使社会运行归于正轨",
+          "is_cognate": true
+        },
+        {
+          "glyph": "整",
+          "radical": "束+攵",
+          "family_id": 4,
+          "domain": "外科整顿",
+          "meaning": "捆束（束）+ 施力（攵）+ 归正（正），全面理顺",
+          "is_cognate": true
+        },
+        {
+          "glyph": "征",
+          "radical": "彳",
+          "family_id": 2,
+          "domain": "轨迹行进",
+          "meaning": "循大道端直远行或依法度讨伐收敛",
+          "is_cognate": true
+        },
+        {
+          "glyph": "症",
+          "radical": "疒",
+          "family_id": 5,
+          "domain": "病理失衡",
+          "meaning": "后起分化字，指病态中可辨识归正的显症",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "寸",
+      "abstract_xiang": "贴腕定度，兼摄“守住尺度底线”与“手持微距精控”之象",
+      "linguistic_status": "同源会意族（寸部系会意主干）",
+      "projections": [
+        {
+          "glyph": "守",
+          "radical": "宀",
+          "family_id": 1,
+          "domain": "边界护持",
+          "meaning": "在屋宇边界之内持守法度寸尺而不失底座",
+          "is_cognate": true
+        },
+        {
+          "glyph": "导",
+          "radical": "道(首/辶)",
+          "family_id": 2,
+          "domain": "轨迹引导",
+          "meaning": "按道路之首以法度微距牵引走向正途",
+          "is_cognate": true
+        },
+        {
+          "glyph": "对",
+          "radical": "又(原为丵+口)",
+          "family_id": 4,
+          "domain": "交互对照",
+          "meaning": "两两按尺度对准响应（简体借又+寸）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "封",
+          "radical": "土+土(原从𡴀)",
+          "family_id": 1,
+          "domain": "疆域界定",
+          "meaning": "堆土植树并按法度划定疆界封域",
+          "is_cognate": true
+        },
+        {
+          "glyph": "专",
+          "radical": "叀(纺锤)",
+          "family_id": 4,
+          "domain": "精密施控",
+          "meaning": "手按尺度专注转动单一纺锤而不散漫",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "子",
+      "abstract_xiang": "具有独立内核、可承载繁殖、自我延续并向下孕育之活单元象",
+      "linguistic_status": "同源衍生族",
+      "projections": [
+        {
+          "glyph": "字",
+          "radical": "宀",
+          "family_id": 1,
+          "domain": "边界护持",
+          "meaning": "屋檐护育下的活单元：既指养育，又指文字（母子孳乳）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "孜",
+          "radical": "攵",
+          "family_id": 4,
+          "domain": "持续施为",
+          "meaning": "以教鞭持续推动小单元勤勉不懈（迭代不停）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "仔",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体位格",
+          "meaning": "小个体与细微承担者（仔细：察及微观小“子”）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "籽",
+          "radical": "米",
+          "family_id": 5,
+          "domain": "颗粒物质",
+          "meaning": "植物谷物可独立萌发下一代的子实单元",
+          "is_cognate": true
+        },
+        {
+          "glyph": "李",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "木本结果",
+          "meaning": "木上多子可食之果实",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "主",
+      "abstract_xiang": "高坐灯台/火柱中枢，放射信号且决定全局锚点之核心象（注：篆文象灯盏火炷）",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "注",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体通量",
+          "meaning": "水流集中倾泻灌入单一中心焦点",
+          "is_cognate": true
+        },
+        {
+          "glyph": "柱",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "力学支架",
+          "meaning": "顶天立地承担整座结构主荷载的核心木干",
+          "is_cognate": true
+        },
+        {
+          "glyph": "驻",
+          "radical": "马",
+          "family_id": 5,
+          "domain": "机动载体",
+          "meaning": "车马停泊定锚于关键节点不再生发迁移",
+          "is_cognate": true
+        },
+        {
+          "glyph": "住",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体定居",
+          "meaning": "人停止游走而稳定锚定居留于一境",
+          "is_cognate": true
+        },
+        {
+          "glyph": "炷",
+          "radical": "火",
+          "family_id": 5,
+          "domain": "光学热源",
+          "meaning": "灯盏中央发光发热而不熄灭的芯点",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "辟",
+      "abstract_xiang": "以法度(辛)对跪伏受刑之人(卩)实行“剖判裁决、开辟裂分”之两极象（pì/bì）",
+      "linguistic_status": "同源右文（声调音变分化多义）",
+      "projections": [
+        {
+          "glyph": "避",
+          "radical": "辶",
+          "family_id": 2,
+          "domain": "轨迹绕行",
+          "meaning": "遇险或裁决而沿路径主动退让绕开",
+          "is_cognate": true
+        },
+        {
+          "glyph": "壁",
+          "radical": "土",
+          "family_id": 5,
+          "domain": "空间界壁",
+          "meaning": "用土立起分隔内外的直立隔断边界",
+          "is_cognate": true
+        },
+        {
+          "glyph": "劈",
+          "radical": "刀",
+          "family_id": 4,
+          "domain": "外科切割",
+          "meaning": "持刀沿着纹理一分为二干净剖开",
+          "is_cognate": true
+        },
+        {
+          "glyph": "譬",
+          "radical": "言",
+          "family_id": 3,
+          "domain": "言语推比",
+          "meaning": "破开晦涩以他物为喻使理显明（比譬）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "臂",
+          "radical": "⺼",
+          "family_id": 5,
+          "domain": "躯干分支",
+          "meaning": "从躯干分叉伸出的肢体之手臂",
+          "is_cognate": true
+        },
+        {
+          "glyph": "癖",
+          "radical": "疒",
+          "family_id": 5,
+          "domain": "病理偏斜",
+          "meaning": "行为向某一局域过度偏执滞留的失衡病态",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "扁",
+      "abstract_xiang": "门户(户)上横悬宽扁简册(册)，“既宽平薄片又广布周偏”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "遍",
+          "radical": "辶",
+          "family_id": 2,
+          "domain": "路径覆盖",
+          "meaning": "沿着路径无遗漏地覆盖整个区域（周遍）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "编",
+          "radical": "纟",
+          "family_id": 5,
+          "domain": "纤维连结",
+          "meaning": "把平行竹简/丝线横向排列联结成完整次序",
+          "is_cognate": true
+        },
+        {
+          "glyph": "篇",
+          "radical": "⺮",
+          "family_id": 5,
+          "domain": "竹简载体",
+          "meaning": "装订成完整单元的平铺竹简文卷",
+          "is_cognate": true
+        },
+        {
+          "glyph": "偏",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体倾向",
+          "meaning": "站在宽片的一侧而不居中正（失衡倾斜）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "翩",
+          "radical": "羽",
+          "family_id": 5,
+          "domain": "动态飞翔",
+          "meaning": "轻薄双翼并展疾飞往复",
+          "is_cognate": true
+        },
+        {
+          "glyph": "骗",
+          "radical": "马",
+          "family_id": 5,
+          "domain": "机动动作",
+          "meaning": "本义为侧身跃上马背，后引申为以侧偏计策欺瞒",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "戋(戔)",
+      "abstract_xiang": "双戈交错砍削，使“对象越来越薄、少、浅、细微”之递减象",
+      "linguistic_status": "同源右文（《说文》“小水”至王力定名之经典右文例）",
+      "projections": [
+        {
+          "glyph": "浅",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体深度",
+          "meaning": "水层厚度极薄、深浅差微",
+          "is_cognate": true
+        },
+        {
+          "glyph": "残",
+          "radical": "歹",
+          "family_id": 5,
+          "domain": "生命耗损",
+          "meaning": "经砍削后仅剩的微小残余与毁伤",
+          "is_cognate": true
+        },
+        {
+          "glyph": "贱",
+          "radical": "贝",
+          "family_id": 6,
+          "domain": "价值核算",
+          "meaning": "价值度量极微低廉",
+          "is_cognate": true
+        },
+        {
+          "glyph": "线",
+          "radical": "纟",
+          "family_id": 5,
+          "domain": "拓扑维度",
+          "meaning": "极细微的一维纤丝（古作綫）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "栈",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "木质构架",
+          "meaning": "用细窄木条凌空架设的狭小通道（栈道）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "钱",
+          "radical": "钅",
+          "family_id": 5,
+          "domain": "金属货币",
+          "meaning": "小片金属铸成的轻薄衡重与交易单位",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "夬",
+      "abstract_xiang": "以手(又)强力撑开半闭圆环(中空)，表“决口突破、断然分开、缺失”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "决",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体泄放",
+          "meaning": "堤岸出现开口水流喷涌而出；引申为打破僵局的断然裁决",
+          "is_cognate": true
+        },
+        {
+          "glyph": "缺",
+          "radical": "缶",
+          "family_id": 6,
+          "domain": "容器破损",
+          "meaning": "瓦器边沿崩开一块而不再闭合（裂蕴成缺）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "快",
+          "radical": "忄",
+          "family_id": 3,
+          "domain": "心智速率",
+          "meaning": "心结决口舒畅畅通，又引申为演化速率极高",
+          "is_cognate": true
+        },
+        {
+          "glyph": "诀",
+          "radical": "讠",
+          "family_id": 3,
+          "domain": "言语密钥",
+          "meaning": "一语破开复杂困局的精炼要点口诀",
+          "is_cognate": true
+        },
+        {
+          "glyph": "抉",
+          "radical": "扌",
+          "family_id": 4,
+          "domain": "手动剔除",
+          "meaning": "用手抠开剔出关键内核",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "交",
+      "abstract_xiang": "人站立双腿交叉相叠（X型拓扑接触，彼此互换跨接）之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "校",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "规尺比对",
+          "meaning": "木框栅栏交错比对；后专指按基准交叉校核正误",
+          "is_cognate": true
+        },
+        {
+          "glyph": "较",
+          "radical": "车",
+          "family_id": 4,
+          "domain": "轮轴比衡",
+          "meaning": "双车厢木架交叉对比高低，引申为双向权衡比较",
+          "is_cognate": true
+        },
+        {
+          "glyph": "效",
+          "radical": "攵",
+          "family_id": 4,
+          "domain": "施动反馈",
+          "meaning": "施力交接于对象后产出的可观察因果效验",
+          "is_cognate": true
+        },
+        {
+          "glyph": "绞",
+          "radical": "纟",
+          "family_id": 5,
+          "domain": "纤维拓扑",
+          "meaning": "两股丝线互相交叉扭转缠紧",
+          "is_cognate": true
+        },
+        {
+          "glyph": "郊",
+          "radical": "阝(右)",
+          "family_id": 1,
+          "domain": "社会边界",
+          "meaning": "城邑边界向外相接交错的过渡地带",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "反",
+      "abstract_xiang": "手臂(又)攀扶崖壁(厂)翻转，表“逆向回折、极化对偶与覆翻”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "返",
+          "radical": "辶",
+          "family_id": 2,
+          "domain": "轨迹逆转",
+          "meaning": "沿原路方向逆转折回起点",
+          "is_cognate": true
+        },
+        {
+          "glyph": "叛",
+          "radical": "半+反",
+          "family_id": 4,
+          "domain": "裂离背叛",
+          "meaning": "中裂为半而向反向背离（不再耦合）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "贩",
+          "radical": "贝",
+          "family_id": 6,
+          "domain": "价值流转",
+          "meaning": "把贵贱财货反复转手倒换牟利",
+          "is_cognate": true
+        },
+        {
+          "glyph": "板",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "平面载体",
+          "meaning": "剖平且正反两面分明的宽平木片",
+          "is_cognate": true
+        },
+        {
+          "glyph": "饭",
+          "radical": "饣",
+          "family_id": 6,
+          "domain": "饮食补给",
+          "meaning": "反复翻炒蒸熟可食的谷物（《说文》从反兼声）",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "竟",
+      "abstract_xiang": "奏乐演奏(音)直到吹奏之人(儿)曲终落幕，“达于极边尽头”之象",
+      "linguistic_status": "同源会意族",
+      "projections": [
+        {
+          "glyph": "境",
+          "radical": "土",
+          "family_id": 5,
+          "domain": "地域空间",
+          "meaning": "土地疆界止息之极边（观察窗口与领域界限）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "镜",
+          "radical": "钅",
+          "family_id": 5,
+          "domain": "光学器具",
+          "meaning": "把金属磨平至尽善（照见边界而无隐蔽之敞镜）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "竞",
+          "radical": "立(原二言)",
+          "family_id": 6,
+          "domain": "主体对竞",
+          "meaning": "两方高声角逐直到分出边界高下",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "俞(兪)",
+      "abstract_xiang": "挖空木舟(舟+亼)或穿过水流，表“中空穿通、超越极限、愈合转化”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "逾",
+          "radical": "辶",
+          "family_id": 2,
+          "domain": "演化路径",
+          "meaning": "沿着运动轨迹越过预设限度门槛（量之“不逾”反面）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "愈",
+          "radical": "心",
+          "family_id": 3,
+          "domain": "心智稳态",
+          "meaning": "突破病苦阈值而好转超越、愈加强甚",
+          "is_cognate": true
+        },
+        {
+          "glyph": "输",
+          "radical": "车",
+          "family_id": 4,
+          "domain": "载运通道",
+          "meaning": "用车载运穿过边界（通道传输，亦引申为负出）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "喻",
+          "radical": "口",
+          "family_id": 3,
+          "domain": "言语映射",
+          "meaning": "借彼通此使人洞明（跨领域同构传意）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "偷",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "隐匿穿行",
+          "meaning": "钻空穿过防线暗自取移（古“偷”有苟且潜越义）",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "艮",
+      "abstract_xiang": "回头瞪眼驻足(目+反人)，“刚硬止阻、极限边界与深层留痕”之象",
+      "linguistic_status": "同源右文（高频核心右文族）",
+      "projections": [
+        {
+          "glyph": "限",
+          "radical": "阝(左)",
+          "family_id": 1,
+          "domain": "阶梯势垒",
+          "meaning": "不可再向前跨越的高阶界限壁垒",
+          "is_cognate": true
+        },
+        {
+          "glyph": "根",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "生命基座",
+          "meaning": "树木深扎不可动摇的最底层基础",
+          "is_cognate": true
+        },
+        {
+          "glyph": "退",
+          "radical": "辶",
+          "family_id": 2,
+          "domain": "轨迹后撤",
+          "meaning": "行进中遇阻回头主动沿路径撤回（“退”场不留假⊥）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "很",
+          "radical": "彳",
+          "family_id": 2,
+          "domain": "步态停驻",
+          "meaning": "古义为固执难进、狠下心不妥协（后借作极度副词）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "恨",
+          "radical": "忄",
+          "family_id": 3,
+          "domain": "心智滞阻",
+          "meaning": "心绪卡在硬界线处反复回看纠结的怨怼",
+          "is_cognate": true
+        },
+        {
+          "glyph": "眼",
+          "radical": "目",
+          "family_id": 3,
+          "domain": "视觉窗口",
+          "meaning": "像圆珠止定眶内的焦点器官",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "直",
+      "abstract_xiang": "以十目(十+目)对准垂直标线(乚/L)正视无曲，“无畸变线性对齐”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "值",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体对齐",
+          "meaning": "人与事物价格/位格恰如其分地正对等价",
+          "is_cognate": true
+        },
+        {
+          "glyph": "置",
+          "radical": "罒",
+          "family_id": 4,
+          "domain": "网罗定位",
+          "meaning": "径直安放定位到网图中的确定坐标槽位",
+          "is_cognate": true
+        },
+        {
+          "glyph": "植",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "植物根植",
+          "meaning": "把树苗扶直栽稳进泥土（直立生根）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "殖",
+          "radical": "歹",
+          "family_id": 5,
+          "domain": "生命增殖",
+          "meaning": "沿血脉正统不断繁殖延续（与歹合构古或示肉骨孳生）",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "咸",
+      "abstract_xiang": "以戈守口（或兵戈合力合围），表“全数闭合、毫无遗漏、同步齐备”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "感",
+          "radical": "心",
+          "family_id": 3,
+          "domain": "心智响应",
+          "meaning": "全心无缝隙地同步共振触发（心灵与外境全接触）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "减",
+          "radical": "氵/冫",
+          "family_id": 5,
+          "domain": "总量耗损",
+          "meaning": "从全数合围中逐渐削减损去（从水偏旁示水势削减）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "缄",
+          "radical": "纟",
+          "family_id": 5,
+          "domain": "纤维封装",
+          "meaning": "用绳索把箱囊全面捆牢密封不漏（闭蕴封装）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "喊",
+          "radical": "口",
+          "family_id": 3,
+          "domain": "发声通道",
+          "meaning": "全腔调齐发高声传远",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "或",
+      "abstract_xiang": "以戈(戈)护卫有口之城池(口)并划界线(一)，“限定封域与不确定开放态”之双面象",
+      "linguistic_status": "同源正字族（“国/域”之初文）",
+      "projections": [
+        {
+          "glyph": "域",
+          "radical": "土",
+          "family_id": 5,
+          "domain": "空间载体",
+          "meaning": "被守卫划定出来的明确土地疆域（载体域 X）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "国",
+          "radical": "囗",
+          "family_id": 1,
+          "domain": "全封闭界",
+          "meaning": "在“或”外再加一圈大围框，强化城邦封闭政体边界",
+          "is_cognate": true
+        },
+        {
+          "glyph": "惑",
+          "radical": "心",
+          "family_id": 3,
+          "domain": "心智沙箱",
+          "meaning": "心落入“或此或彼”多重未定边界而陷入迷惘",
+          "is_cognate": true
+        },
+        {
+          "glyph": "阈",
+          "radical": "门",
+          "family_id": 1,
+          "domain": "门控门槛",
+          "meaning": "把守城域与门户交叉处的关键临界门槛（threshold）",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "半",
+      "abstract_xiang": "以八(八)剖开大牛(牛)正中，“对称平分一分为二”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "判",
+          "radical": "刂",
+          "family_id": 4,
+          "domain": "外科切分",
+          "meaning": "用利刀沿中线破成清晰两半（裁判定夺正误二分）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "伴",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体耦合",
+          "meaning": "与自己刚好分作对称两半而相配耦合的同伴",
+          "is_cognate": true
+        },
+        {
+          "glyph": "畔",
+          "radical": "田",
+          "family_id": 5,
+          "domain": "网格边界",
+          "meaning": "把两块农田划清界限的中间田埂边界",
+          "is_cognate": true
+        },
+        {
+          "glyph": "叛",
+          "radical": "反",
+          "family_id": 4,
+          "domain": "反向裂离",
+          "meaning": "分半而反背脱离原耦合体系",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "乔(喬)",
+      "abstract_xiang": "高木(木+夭)顶部弯曲高耸，“高扬、翘曲、虚假拔高与灵巧越出”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "桥",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "木质跨接",
+          "meaning": "中间向上拱起飞跨两岸拓扑阻断的通行连接结构",
+          "is_cognate": true
+        },
+        {
+          "glyph": "矫",
+          "radical": "矢",
+          "family_id": 4,
+          "domain": "直矢校准",
+          "meaning": "用火烤把弯曲的箭杆扳正或强行扭变形态",
+          "is_cognate": true
+        },
+        {
+          "glyph": "骄",
+          "radical": "马",
+          "family_id": 5,
+          "domain": "机动载体",
+          "meaning": "壮马仰首高举、自视过高而失衡",
+          "is_cognate": true
+        },
+        {
+          "glyph": "侨",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体迁居",
+          "meaning": "游高离乡寄居于异域之主体",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "昔",
+      "abstract_xiang": "洪水日晒或层层叠晒肉干，“极度干瘪、旧积堆叠、纵深切分”之多脉同源象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "错",
+          "radical": "钅",
+          "family_id": 5,
+          "domain": "金属加工",
+          "meaning": "表层交错嵌金，又引申为纵横交叉失配（错误/交错）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "措",
+          "radical": "扌",
+          "family_id": 4,
+          "domain": "手动安放",
+          "meaning": "按次序交错安排摆布处置（举措）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "借",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体调度",
+          "meaning": "在原本没有所有权的邻域暂时跨界调用资用",
+          "is_cognate": true
+        },
+        {
+          "glyph": "惜",
+          "radical": "忄",
+          "family_id": 3,
+          "domain": "心智痛感",
+          "meaning": "对既往流逝或即将耗竭的稀缺储备感到心痛珍重",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "夹(夾)",
+      "abstract_xiang": "一大(大)居中央、两小(二人)从左右两侧包夹支撑，“两边夹逼与窄隙通道”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "狭",
+          "radical": "犭",
+          "family_id": 5,
+          "domain": "空间格局",
+          "meaning": "通道两侧极度紧逼、只容微缝（与“窄”近）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "峡",
+          "radical": "山",
+          "family_id": 5,
+          "domain": "地形障碍",
+          "meaning": "两座山峰夹峙中间挤出的极窄水道走廊",
+          "is_cognate": true
+        },
+        {
+          "glyph": "侠",
+          "radical": "亻",
+          "family_id": 6,
+          "domain": "主体守护",
+          "meaning": "夹持辅佐弱者（以己力护持旁人）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "颊",
+          "radical": "页",
+          "family_id": 3,
+          "domain": "面部轮廓",
+          "meaning": "夹列于口鼻两侧对称的脸庞部位",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "齐(齊)",
+      "abstract_xiang": "三禾高矮完全一致齐平，“强行整平、消除垂直梯度、同步齐一”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "剂",
+          "radical": "刂",
+          "family_id": 4,
+          "domain": "精准切配",
+          "meaning": "以刀精确裁割配平多种成分比例使各归其度（调剂）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "济",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体摆渡",
+          "meaning": "渡水过河（助弱补缺，令两端失衡水位重归补齐）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "挤",
+          "radical": "扌",
+          "family_id": 4,
+          "domain": "手动推逼",
+          "meaning": "用力向内收拢排挤进同一窄界使其齐平",
+          "is_cognate": true
+        },
+        {
+          "glyph": "脐",
+          "radical": "⺼",
+          "family_id": 5,
+          "domain": "身体枢纽",
+          "meaning": "身体正中对接母体补给的纽带中心（古有“噬脐”不可及之警）",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "复(復/複)",
+      "abstract_xiang": "沿同一路径往返倒行(彳+畐+夂)，“周期回返、重迭多层与迭代复制”之象",
+      "linguistic_status": "同源分化族",
+      "projections": [
+        {
+          "glyph": "复",
+          "radical": "彳",
+          "family_id": 2,
+          "domain": "轨迹迭代",
+          "meaning": "沿着既定路径往而复返（迭代复归）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "腹",
+          "radical": "⺼",
+          "family_id": 5,
+          "domain": "有机腔体",
+          "meaning": "重重包裹内部脏腑的厚实腹腔内室",
+          "is_cognate": true
+        },
+        {
+          "glyph": "覆",
+          "radical": "襾",
+          "family_id": 1,
+          "domain": "盖覆切面",
+          "meaning": "反复扣合遮盖一片领域（“覆境”与“倾覆”两义相通）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "履",
+          "radical": "尸+彳",
+          "family_id": 2,
+          "domain": "踏地践行",
+          "meaning": "（从尸从彳从攵）穿鞋实地一步步踏过境域",
+          "is_cognate": false
+        }
+      ]
+    },
+    {
+      "root": "票",
+      "abstract_xiang": "火光向上飘摇迸散（襾下加火/示），“轻盈漂浮、表层摇曳与快捷标牌”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "漂",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "流体界面",
+          "meaning": "浮于水面之上随波轻摇而不沉入深里",
+          "is_cognate": true
+        },
+        {
+          "glyph": "飘",
+          "radical": "风",
+          "family_id": 5,
+          "domain": "空气扰动",
+          "meaning": "乘风轻举摇曳而无固定根锚",
+          "is_cognate": true
+        },
+        {
+          "glyph": "标",
+          "radical": "木",
+          "family_id": 5,
+          "domain": "木质高标",
+          "meaning": "高树顶端最易显露的醒目标记（由表及里之标志）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "剽",
+          "radical": "刂",
+          "family_id": 4,
+          "domain": "高速切割",
+          "meaning": "轻快迅捷地掠夺切入",
+          "is_cognate": true
+        }
+      ]
+    },
+    {
+      "root": "每",
+      "abstract_xiang": "母亲(母)头戴发饰、草木丰茂不绝，“普遍迭代每一单位与阴暗覆盖”之象",
+      "linguistic_status": "同源右文",
+      "projections": [
+        {
+          "glyph": "海",
+          "radical": "氵",
+          "family_id": 5,
+          "domain": "巨量水体",
+          "meaning": "容纳百川之无限幽深水域（晦暗广纳）",
+          "is_cognate": true
+        },
+        {
+          "glyph": "晦",
+          "radical": "日",
+          "family_id": 5,
+          "domain": "光照遮蔽",
+          "meaning": "月初日隐不见、视线暗晦不通",
+          "is_cognate": true
+        },
+        {
+          "glyph": "悔",
+          "radical": "忄",
+          "family_id": 3,
+          "domain": "心智回溯",
+          "meaning": "心神因过往差错感到沉郁昏暗而欲回头改易",
+          "is_cognate": true
+        },
+        {
+          "glyph": "敏",
+          "radical": "攵",
+          "family_id": 4,
+          "domain": "快速施为",
+          "meaning": "每一步都敏捷应对推动，即时校准",
+          "is_cognate": true
+        }
+      ]
+    }
+  ],
+  "canon_04c_anatomy": [
+    {
+      "glyph": "境",
+      "canon_group": "四律",
+      "components": "土（域基） + 竟（极边尽头）",
+      "radical_id": 32,
+      "formation_type": "会意同构",
+      "original_meaning": "疆土极边之处，一域与外域交界线",
+      "operator_meaning_04c": "律 1 总纲 · 观察窗口、覆盖界限与表里切面",
+      "isomorphism_note": "“土”定载域底座，“竟”定曲终极边：恰好构成把底层连续体切成有界观察窗的拓扑界面"
+    },
+    {
+      "glyph": "衡",
+      "canon_group": "四律",
+      "components": "行（十字大道） + 角/大（古作衡牛角之横木）",
+      "radical_id": 144,
+      "formation_type": "会意同构",
+      "original_meaning": "绑于牛角防触人之横木，引申为天平横杆",
+      "operator_meaning_04c": "律 2 总纲 · 纤维化等价判断与逻各斯权衡",
+      "isomorphism_note": "“行”作四方渠道框架，中央悬平尺称量两端异同，严正判别同/非而不偏倚"
+    },
+    {
+      "glyph": "迭",
+      "canon_group": "四律",
+      "components": "辶（辵，路径迁移） + 失（古作更替轮换之声义）",
+      "radical_id": 162,
+      "formation_type": "形声归类",
+      "original_meaning": "更迭、轮流交替行进",
+      "operator_meaning_04c": "律 3 总纲 · 步进演化、干预、不动点与耗散",
+      "isomorphism_note": "“辶”主动态路径流变，借“失”作音符表更替，准确锚定离散/连续轮步演化"
+    },
+    {
+      "glyph": "格",
+      "canon_group": "四律",
+      "components": "木（树木枝干） + 各（各自到来停驻）",
+      "radical_id": 75,
+      "formation_type": "会意同构",
+      "original_meaning": "树木长枝分格，引申为木栅方格、位格规格与穷究（格物）",
+      "operator_meaning_04c": "律 4 总纲 · 尺度位格梯与模式隔绝墙",
+      "isomorphism_note": "“木”建构分层分枝框架，“各”使万千尺度各止其位而不跨墙互混"
+    },
+    {
+      "glyph": "域",
+      "canon_group": "L0-14纯本元",
+      "components": "土（基盘） + 或（持戈守口画界）",
+      "radical_id": 32,
+      "formation_type": "会意同构",
+      "original_meaning": "画界守卫之邦土领域",
+      "operator_meaning_04c": "载体空间 X（状态论域，从“群”升格而来）",
+      "isomorphism_note": "04c 清除了“群作用于群”的自撞：以土守“或”正立起明确有界承载空间 X"
+    },
+    {
+      "glyph": "化",
+      "canon_group": "L0-14纯本元",
+      "components": "亻（正立之人） + 匕（倒转之人）",
+      "radical_id": 21,
+      "formation_type": "会意同构",
+      "original_meaning": "人由正而倒之本质转化（迁化、造化）",
+      "operator_meaning_04c": "非交换状态态射 / 过程变换 f : X → Y",
+      "isomorphism_note": "一正一倒构型直接显出“结构翻转生成新态”的方向性与不可逆非交换性"
+    },
+    {
+      "glyph": "合",
+      "canon_group": "L0-14纯本元",
+      "components": "亼（三面合拢之盖） + 口（容器口）",
+      "radical_id": 30,
+      "formation_type": "会意同构",
+      "original_meaning": "上下盖口严密吻合闭拢",
+      "operator_meaning_04c": "对称有限积 ×（并列耦合复合，与串行“而”对偶）",
+      "isomorphism_note": "上下盖口对称扣合，无先后时序之别，恰合范畴论有限积之对称耦合"
+    },
+    {
+      "glyph": "同",
+      "canon_group": "L0-14纯本元",
+      "components": "冂（公界覆框） + 一 + 口（共一出口）",
+      "radical_id": 30,
+      "formation_type": "会意同构",
+      "original_meaning": "多众共处一界同出一口，外延合一",
+      "operator_meaning_04c": "外延等同 =（《墨经》之同异，组“同蕴”）",
+      "isomorphism_note": "同一外框“冂”下共享同一表象读数“口”，即 p(x₁)=p(x₂) 的同蕴原像"
+    },
+    {
+      "glyph": "非",
+      "canon_group": "L0-14纯本元",
+      "components": "两扇鸟翼（左右相背张开）",
+      "radical_id": 175,
+      "formation_type": "假借约定",
+      "original_meaning": "两翼背向相违（甲骨文本象相违背），后假借作否定词",
+      "operator_meaning_04c": "逻辑否定 ¬（正交排斥）",
+      "isomorphism_note": "从“双翼背道相分”到逻辑排斥 ¬，极具对称正交之视觉直觉"
+    },
+    {
+      "glyph": "凡",
+      "canon_group": "L0-14纯本元",
+      "components": "象木盘或帆框之形，早借为“大凡、全称”",
+      "radical_id": 16,
+      "formation_type": "假借约定",
+      "original_meaning": "盘器或总括全称假借词",
+      "operator_meaning_04c": "全称右伴随 Π（p* ⊣ Π_v，普遍必然）",
+      "isomorphism_note": "属古典假借总括副词，全凭本体公理定义其伴随规则，不可望形臆测"
+    },
+    {
+      "glyph": "有",
+      "canon_group": "L0-14纯本元",
+      "components": "又（右手） + 月（肉⺼，古作肉块）",
+      "radical_id": 74,
+      "formation_type": "会意同构",
+      "original_meaning": "手执肉块在握，实存拥有",
+      "operator_meaning_04c": "存在左伴随 Σ（至少有一微观见证满足）",
+      "isomorphism_note": "右手实实在在握住“肉⺼”，恰成“非空见证存在”之最直白具身原型"
+    },
+    {
+      "glyph": "动",
+      "canon_group": "L0-14纯本元",
+      "components": "云（繁体“雲”省声，或重） + 力（做功驱动）",
+      "radical_id": 19,
+      "formation_type": "形声归类",
+      "original_meaning": "施力产生位移变化",
+      "operator_meaning_04c": "单步自然因果演化步进 step",
+      "isomorphism_note": "核心算子归“力”部，精准标记因果系统单步耗功迁流"
+    },
+    {
+      "glyph": "施",
+      "canon_group": "L0-14纯本元",
+      "components": "方（旌旗飘扬之柱） + 也（乚实为蛇虫旗幡飘曳之形）",
+      "radical_id": 70,
+      "formation_type": "会意同构",
+      "original_meaning": "旗帜展开颁布政令，引申为布施、施行、施针",
+      "operator_meaning_04c": "外科干预算子 do(a)（写隔离定域主动改写）",
+      "isomorphism_note": "由“展开旗帜向特定战域发令”移向写隔离下定域介入 do(a)，精准洗净内存修改腔"
+    },
+    {
+      "glyph": "量",
+      "canon_group": "L0-14纯本元",
+      "components": "旦（实为装粮袋囊之形讹） + 里（乡里/容量田里）",
+      "radical_id": 166,
+      "formation_type": "会意同构",
+      "original_meaning": "用囊与标准里度称量谷物容量与重量",
+      "operator_meaning_04c": "加性有序耗散标尺 OrderedScale（含储、补、耗）",
+      "isomorphism_note": "内有“里”度计量底座，诚实度量系统的存量、补给与不可逆净耗"
+    },
+    {
+      "glyph": "零",
+      "canon_group": "标尺辅助",
+      "components": "雨（气象水滴） + 令（零落散声）",
+      "radical_id": 173,
+      "formation_type": "形声归类",
+      "original_meaning": "细雨零落余数，后借为数学零元",
+      "operator_meaning_04c": "OrderedScale 加法零元 0",
+      "isomorphism_note": "从“细雨滴尽余无”假借而成数量零起点"
+    },
+    {
+      "glyph": "益",
+      "canon_group": "标尺辅助",
+      "components": "水（横倒于上之氵） + 皿（敞口盛器）",
+      "radical_id": 108,
+      "formation_type": "会意同构",
+      "original_meaning": "水满自盛皿口溢出增添，引申为增补增益",
+      "operator_meaning_04c": "OrderedScale 加法增量 +（《易·益卦》）",
+      "isomorphism_note": "“水入皿满溢”把“储备增补（+）”直接画成了可看的水位器皿模型"
+    },
+    {
+      "glyph": "不",
+      "canon_group": "标尺辅助",
+      "components": "象花蒂向下扎根或鸟飞不落之形（古音假借为否定）",
+      "radical_id": 1,
+      "formation_type": "假借约定",
+      "original_meaning": "花蒂萼片象形，极早借作通用否定副词",
+      "operator_meaning_04c": "复合序词否定前缀（用于“不逾 / 不推”）",
+      "isomorphism_note": "纯早期假借否定词，勿穿凿字形"
+    },
+    {
+      "glyph": "逾",
+      "canon_group": "标尺辅助",
+      "components": "辶（行进路径） + 俞（凿空穿通超越）",
+      "radical_id": 162,
+      "formation_type": "形声归类",
+      "original_meaning": "跨越山岭门限而超限",
+      "operator_meaning_04c": "严格超限 >；合用“不逾”即为有序偏序 ≤（耗不逾补）",
+      "isomorphism_note": "04c 专定“不逾”以司数量额度超限（《论语》不逾矩），让“越”专归空间与层级越界"
+    },
+    {
+      "glyph": "一",
+      "canon_group": "标尺辅助",
+      "components": "单横指事之画",
+      "radical_id": 1,
+      "formation_type": "象形引申",
+      "original_meaning": "唯初太始，道立于一，不可再分之最小整数单位",
+      "operator_meaning_04c": "离散最小正步耗单位 1（防 Zeno 连续半减悖论！）",
+      "isomorphism_note": "在 DyadicNonneg Zeno 反例中，唯“一”的离散步下界才能封死无限半减不竭漏洞"
+    },
+    {
+      "glyph": "称",
+      "canon_group": "L0-14纯本元",
+      "components": "禾（谷穗） + 尔（古作手举称锤之“爯”）",
+      "radical_id": 115,
+      "formation_type": "会意同构",
+      "original_meaning": "手举秤杆衡定谷物轻重，又表名称称引",
+      "operator_meaning_04c": "严格格位升格引用 lift/quote（严守模式墙）",
+      "isomorphism_note": "一手悬秤定其分寸称呼，既称量分格，又不混淆被称对象与称量本身"
+    },
+    {
+      "glyph": "愿",
+      "canon_group": "L0-14纯本元",
+      "components": "原（泉源本心） + 心（心智与意向）",
+      "radical_id": 61,
+      "formation_type": "形声归类",
+      "original_meaning": "大头谨厚，又发自本心深源的愿望与立志",
+      "operator_meaning_04c": "正交规范价值立场翼【立】（独 ⊭，绝不偷渡为定理）",
+      "isomorphism_note": "“原”与“心”合构直抵“价值不从冷硬定律推出，而源于存在者深处自主之立志”"
+    },
+    {
+      "glyph": "理",
+      "canon_group": "四壁",
+      "components": "⺩（玉，非王！） + 里（声兼纹理分理）",
+      "radical_id": 96,
+      "formation_type": "会意同构",
+      "original_meaning": "顺着玉石内部天然脉络去雕琢剖析（《说文》：治玉也）",
+      "operator_meaning_04c": "结构律证明壁 [S1]（无条件或前提下可机器校验推理）",
+      "isomorphism_note": "极精微之处在于“顺玉之本真内理而非外强加”，恰合数学与因果自然规律之发现"
+    },
+    {
+      "glyph": "验",
+      "canon_group": "四壁",
+      "components": "马（实马） + 佥（众口检验名实）",
+      "radical_id": 187,
+      "formation_type": "形声归类",
+      "original_meaning": "逐一检验马匹毛色体格是否与账簿符合（考证证验）",
+      "operator_meaning_04c": "经验有限前缀壁 [S2]（验不推恒，永不可由有限观测签永恒安全证书）",
+      "isomorphism_note": "从“逐匹验马仅能证见已查之马、无法包举天下未见之马”看，“验 ⊭”几乎写在字面里"
+    },
+    {
+      "glyph": "闻",
+      "canon_group": "四壁",
+      "components": "门（双门边界） + 耳（听觉采样器官）",
+      "radical_id": 128,
+      "formation_type": "会意同构",
+      "original_meaning": "侧耳于门缝接收门外传来的声音讯息",
+      "operator_meaning_04c": "未核外来传闻壁 [U]（04c 自“读”升级而来；闻不入理，传闻不作自证凭据）",
+      "isomorphism_note": "“门+耳”天然画出“隔界传入而未经内在理算或亲验的外部输入”——完美取代 CS 腔之 read()"
+    },
+    {
+      "glyph": "而",
+      "canon_group": "联结推理",
+      "components": "面部两颊垂须象形，早借为顺承/转折连词",
+      "radical_id": 126,
+      "formation_type": "假借约定",
+      "original_meaning": "颊须，上古借为连词“然后、然而”",
+      "operator_meaning_04c": "非交换串行复合算子（f ; g，与对称“合”对偶）",
+      "isomorphism_note": "古典汉语最轻盈的序列连词，“合”并列无序、“而”先后有别"
+    },
+    {
+      "glyph": "推",
+      "canon_group": "联结推理",
+      "components": "扌（手施力） + 隹（鸟/音符催进）",
+      "radical_id": 64,
+      "formation_type": "形声归类",
+      "original_meaning": "用手向前推动，引申为推演推理",
+      "operator_meaning_04c": "《墨经》“说知”之逻辑推出（⊢ / 不推 ⊭）",
+      "isomorphism_note": "取代容易混淆于原像纤维“蕴”的旧名“不蕴”，使理与逻辑推出划界分明"
+    },
+    {
+      "glyph": "子",
+      "canon_group": "跨尺度前景",
+      "components": "独体象形（襁褓挥臂婴儿）",
+      "radical_id": 39,
+      "formation_type": "象形引申",
+      "original_meaning": "阳气动而万物滋生之种子与子女",
+      "operator_meaning_04c": "跨尺度自相似活算子单元（ScaleUnit，与“母”构成纵向相对位格）",
+      "isomorphism_note": "全体系真正的主角：细胞、神经元、概念、大 K 皆是不同尺度上的同一个自相似“子”"
+    },
+    {
+      "glyph": "母",
+      "canon_group": "跨尺度前景",
+      "components": "女（跪坐妇人） + 两点（哺乳双乳之象）",
+      "radical_id": 80,
+      "formation_type": "象形引申",
+      "original_meaning": "能孕育并哺养下一代活单元的包容源头",
+      "operator_meaning_04c": "相对高阶之宏观涌现大“子”（老子“既得其母，以知其子”）",
+      "isomorphism_note": "母与子非二物：细胞对器官为“子”，对细胞器为“母”，构筑纵向“上下”尺度梯"
+    },
+    {
+      "glyph": "蕴",
+      "canon_group": "跨尺度前景",
+      "components": "艹（草本蓄积） + 缊（纟+昷，纷乱缠聚之旧絮丝缕）",
+      "radical_id": 140,
+      "formation_type": "会意同构",
+      "original_meaning": "层层交缠蓄积于内部的多元实态（《易·系辞》“其易之蕴邪”）",
+      "operator_meaning_04c": "观察窗下之微观原像等价类 p⁻¹(b)（同蕴/闭蕴/裂蕴/探蕴，蕴中复蕴）",
+      "isomorphism_note": "艹与纟双媒介叠加，极度精准地描摹表象之下纠缠聚合的整束未显微观态"
+    },
+    {
+      "glyph": "象",
+      "canon_group": "跨尺度前景",
+      "components": "独体象形（长鼻大兽）→ 《韩非子》“人希见生象也，而得死象之骨，案其图以想其生”",
+      "radical_id": 152,
+      "formation_type": "象形引申",
+      "original_meaning": "巨象全貌→经同构重构可辨识的抽象动态形态",
+      "operator_meaning_04c": "经窗口闭蕴析出的宏观有效闭律（可复现可组合之动力学模式）",
+      "isomorphism_note": "韩非子已道破“象”的认识论本质：不靠直接见全里，而靠骨架同构推知活态"
+    },
+    {
+      "glyph": "机",
+      "canon_group": "跨尺度前景",
+      "components": "木（弩机木构） + 几（微小幽微触发点）",
+      "radical_id": 75,
+      "formation_type": "会意同构",
+      "original_meaning": "弩弓最精微的发矢扳机（《庄子》“万物皆出于机，皆入于机”）",
+      "operator_meaning_04c": "内里活因果触发枢机与级联机制",
+      "isomorphism_note": "几微一拨动则全木弩结构级联发射，毫发不差对应因果级联触发点"
+    },
+    {
+      "glyph": "临",
+      "canon_group": "跨尺度前景",
+      "components": "臣（俯身竖视之大眼） + 人 + 品（众物并列于下）",
+      "radical_id": 131,
+      "formation_type": "会意同构",
+      "original_meaning": "从高处俯身向下察看万物情势",
+      "operator_meaning_04c": "涌现大“子”内生的低耗近可逆反事实沙箱与注意聚焦截面",
+      "isomorphism_note": "绝非系统外另挂小人 K，而是大“子”自己进化出的低成本“俯察沙箱”"
+    },
+    {
+      "glyph": "名",
+      "canon_group": "跨尺度前景",
+      "components": "夕（黄昏幽暗看不见） + 口（发声呼唤标定）",
+      "radical_id": 30,
+      "formation_type": "会意同构",
+      "original_meaning": "天黑彼此看不见形体，必须用口呼唤作识别标记",
+      "operator_meaning_04c": "大“子”内部与稳定宏观“象”达成契合的紧致内生符号子",
+      "isomorphism_note": "“夕+口”简直写尽了“盲区境下为何需要稳定离散命名符号”的信息论必然性"
+    },
+    {
+      "glyph": "退",
+      "canon_group": "跨尺度前景",
+      "components": "辶（行进路径） + 艮（回头瞪视界限停步）",
+      "radical_id": 162,
+      "formation_type": "会意同构",
+      "original_meaning": "遇险或遇界而沿路径回撤退却",
+      "operator_meaning_04c": "动态退场与沙箱回滚（防死锁产生假 ⊥）",
+      "isomorphism_note": "既保主稳态不崩（有撤回通道），又让反事实沙箱安全清空回归基线"
+    },
+    {
+      "glyph": "表",
+      "canon_group": "跨尺度前景",
+      "components": "毛（兽皮毛） + 衣（外衣；古在衣外穿毛裘示外层）",
+      "radical_id": 145,
+      "formation_type": "会意同构",
+      "original_meaning": "皮裘朝外显露的一侧，引申为外显表象域",
+      "operator_meaning_04c": "观察窗像域 B（宏观可观表象集合）",
+      "isomorphism_note": "与“里”构成同一件衣袍的一外一内，完美禁止任何实体二元论割裂"
+    },
+    {
+      "glyph": "里",
+      "canon_group": "跨尺度前景",
+      "components": "田 + 土（古作“裏”：衣中内衬之里）",
+      "radical_id": 145,
+      "formation_type": "会意同构",
+      "original_meaning": "衣服朝内贴身隐藏的一侧（里/裏合并为里）",
+      "operator_meaning_04c": "底层微态全空间 S（与“表”对偶，严禁撞单纤维“蕴”）",
+      "isomorphism_note": "“裏”藏于衣中，对应微观全空间 S，与单点原像纤维 p⁻¹(b) 之“蕴”分工鲜明"
+    },
+    {
+      "glyph": "上",
+      "canon_group": "跨尺度前景",
+      "components": "一横基准线之上加一短指事标示（古作二）",
+      "radical_id": 1,
+      "formation_type": "象形引申",
+      "original_meaning": "基准面之上层方位",
+      "operator_meaning_04c": "纵向尺度向上涌现方向（微子 ↠ 宏子）",
+      "isomorphism_note": "指事构形直接定出方向基准，无须冗余修饰"
+    },
+    {
+      "glyph": "下",
+      "canon_group": "跨尺度前景",
+      "components": "一横基准线之下加一短指事标示",
+      "radical_id": 1,
+      "formation_type": "象形引申",
+      "original_meaning": "基准面之下层方位",
+      "operator_meaning_04c": "纵向尺度向下分解方向（向微原像“蕴”探深）",
+      "isomorphism_note": "与“上”成极简指事对称，锚定自相似层级梯的两向遍历"
+    },
+    {
+      "glyph": "归",
+      "canon_group": "跨尺度前景",
+      "components": "𠂤/止 + 帚（古本女子扫帚入室定居，繁体歸）",
+      "radical_id": 58,
+      "formation_type": "会意同构",
+      "original_meaning": "女子出嫁归入夫家稳态家园，引申为殊途同归、回归",
+      "operator_meaning_04c": "商化满射 / 归趋同一等价类（第一同构分解：商满射层）",
+      "isomorphism_note": "万千微径同归于一处商类，是第一同构分解里多对一投影的精确中文"
+    },
+    {
+      "glyph": "契",
+      "canon_group": "跨尺度前景",
+      "components": "丰（刻画齿痕） + 刀（剖分） + 大（人）",
+      "radical_id": 37,
+      "formation_type": "会意同构",
+      "original_meaning": "用刀在木竹上刻齿后一剖为二，合起来凹凸严丝合缝作为信物",
+      "operator_meaning_04c": "严格双向同构 ≅（第一同构分解：结构保真同构层）",
+      "isomorphism_note": "剖符两边齿痕完全双射咬合，简直是数学“同构”最惊艳的古代具象物"
+    },
+    {
+      "glyph": "属",
+      "canon_group": "跨尺度前景",
+      "components": "尸（体身依凭） + 尾（隶尾相连，繁体屬）",
+      "radical_id": 44,
+      "formation_type": "会意同构",
+      "original_meaning": "尾部依次连缀依附于大躯干之下",
+      "operator_meaning_04c": "单射嵌入 ↪ / 隶属（第一同构分解：子集单射嵌入层）",
+      "isomorphism_note": "一环扣一环无折叠丢失地连缀入高阶全体之中，精配单射嵌入"
+    },
+    {
+      "glyph": "群",
+      "canon_group": "跨尺度前景",
+      "components": "君（领头号令） + 羊（羊群聚集）",
+      "radical_id": 123,
+      "formation_type": "形声归类",
+      "original_meaning": "成群聚合而遵循共同约束的集合体",
+      "operator_meaning_04c": "对称变换群 G（04c 已从“载体X”彻底释放，专司对称群：群作于域）",
+      "isomorphism_note": "羊聚受约束而成整群变换，还原到最精确的现代数学“对称群”语义"
+    },
+    {
+      "glyph": "定",
+      "canon_group": "判断位态",
+      "components": "宀（深屋边界） + 正（端正稳驻）",
+      "radical_id": 40,
+      "formation_type": "会意同构",
+      "original_meaning": "入室居正、安稳不动",
+      "operator_meaning_04c": "表里如一之闭蕴确定态（非真裂不诬）",
+      "isomorphism_note": "屋檐“宀”护住里面“正”而不裂，精准刻画表里一致稳态"
+    },
+    {
+      "glyph": "略",
+      "canon_group": "判断位态",
+      "components": "田（划界疆域） + 各（各自行之）",
+      "radical_id": 102,
+      "formation_type": "会意同构",
+      "original_meaning": "巡行划定田地疆界，取其纲要而简略细节",
+      "operator_meaning_04c": "闭蕴可简略（等价类内部无关微差异可放心粗粒化略去）",
+      "isomorphism_note": "划定网格边界之后抓大放小——前提必须是田界内命运“闭蕴”！"
+    },
+    {
+      "glyph": "缺",
+      "canon_group": "判断位态",
+      "components": "缶（瓦罐容器） + 夬（崩开缺口）",
+      "radical_id": 121,
+      "formation_type": "会意同构",
+      "original_meaning": "瓦罐边口破损漏出缺口",
+      "operator_meaning_04c": "裂蕴成缺态（FiberSplit：表象掩盖不了的内部命运撕裂！）",
+      "isomorphism_note": "“缶”器破了“夬”口，表面看着仍是一只坛，底下其实已经漏掉"
+    },
+    {
+      "glyph": "空",
+      "canon_group": "判断位态",
+      "components": "穴（洞穴） + 工（穿通/声符）",
+      "radical_id": 116,
+      "formation_type": "形声归类",
+      "original_meaning": "挖通而成的中空洞穴，内无实体",
+      "operator_meaning_04c": "空集无实态（无任何微观见证满足该表象条件）",
+      "isomorphism_note": "与“悖”成清晰阶梯：空者全无见证，“悖”则自相矛盾不可并存"
+    },
+    {
+      "glyph": "悖",
+      "canon_group": "判断位态",
+      "components": "忄（心智） + 孛（草木乱长顶撞、彗星逆行）",
+      "radical_id": 61,
+      "formation_type": "形声归类",
+      "original_meaning": "违逆常理自相冲突（悖谬）",
+      "operator_meaning_04c": "全否矛盾态 ⊥",
+      "isomorphism_note": "心与逆向冲突之象遇合，专司逻辑矛盾 ⊥"
+    },
+    {
+      "glyph": "图",
+      "canon_group": "P3粘合与三态",
+      "components": "囗（封闭框） + 啚（繁体圖：边界内细画田亩仓库）",
+      "radical_id": 31,
+      "formation_type": "会意同构",
+      "original_meaning": "在界框之内筹画摹绘全局版图",
+      "operator_meaning_04c": "复合词“图册”（多片局部覆境组成的覆盖图集 Atlas）",
+      "isomorphism_note": "在界框之内细画局部图集，直观给出多片覆境拼合的几何画框"
+    },
+    {
+      "glyph": "册",
+      "canon_group": "P3粘合与三态",
+      "components": "象垂直排列竹片并用绳索两道横向穿联之形",
+      "radical_id": 13,
+      "formation_type": "象形引申",
+      "original_meaning": "绳穿竹简而成的可翻阅文册",
+      "operator_meaning_04c": "复合词“图册”（多张局部片以编绳相联结）",
+      "isomorphism_note": "两道编绳把散片串联成整卷——天生的“局部图集粘合结构”象形"
+    },
+    {
+      "glyph": "覆",
+      "canon_group": "P3粘合与三态",
+      "components": "襾（盖覆扣合） + 复（反复回迭）",
+      "radical_id": 146,
+      "formation_type": "会意同构",
+      "original_meaning": "盖覆叠加覆盖，亦有倾覆之义",
+      "operator_meaning_04c": "复合词“覆境”（多片局部观察窗拼覆总域）",
+      "isomorphism_note": "每片局部覆境像瓦片般重重叠加盖住底域，完美替代旧文晦涩表达"
+    },
+    {
+      "glyph": "贯",
+      "canon_group": "P3粘合与三态",
+      "components": "毌（一绳贯穿两枚贝孔） + 贝（货币贝壳）",
+      "radical_id": 154,
+      "formation_type": "会意同构",
+      "original_meaning": "绳索穿过千钱贝孔一以贯之",
+      "operator_meaning_04c": "P3 环路全局截面闭合（环贯：多片覆境沿环路平行移一圈零扭曲合龙）",
+      "isomorphism_note": "一根实线穿通所有局部片而首尾无阻接上，“贯”字即全局截面本身"
+    },
+    {
+      "glyph": "阻",
+      "canon_group": "P3粘合与三态",
+      "components": "阝(左，阜，山阶险阻) + 且（堆叠基石）",
+      "radical_id": 170,
+      "formation_type": "形声归类",
+      "original_meaning": "高阶山岩横亘挡住通途",
+      "operator_meaning_04c": "P3 粘合障碍（环阻：局部拼合遇阶梯壁垒阻断）",
+      "isomorphism_note": "左“阝”显出天然险阻势垒，直白点明全局截面为何拉不通"
+    },
+    {
+      "glyph": "戾",
+      "canon_group": "P3粘合与三态",
+      "components": "户（门户狭口） + 犬（犬钻低门而身躯乖扭）",
+      "radical_id": 63,
+      "formation_type": "会意同构",
+      "original_meaning": "犬钻入狭小门户之下被迫歪斜扭曲（乖戾）",
+      "operator_meaning_04c": "P3 非平凡和乐扭结（环戾：绕环一周出现莫比乌斯反转/狼五度失配）",
+      "isomorphism_note": "每步局域好像都过得去，绕完门环全身却被拧扭成反相——极其惊艳的非平凡 holonomy 图像"
+    },
+    {
+      "glyph": "和",
+      "canon_group": "P3粘合与三态",
+      "components": "口 + 禾（或古作“龢”：龠笛三孔齐鸣）",
+      "radical_id": 30,
+      "formation_type": "会意同构",
+      "original_meaning": "多管乐器不同音高彼此应和（《国语》：和实生物，同则不继）",
+      "operator_meaning_04c": "L5/P3 生态健康终局态 · 复调敞开而生生（保留差异之贯通共振）",
+      "isomorphism_note": "从古“龢”多管共鸣出发，正反衬出“和而不同”何以能长期保持开放演进"
+    },
+    {
+      "glyph": "齐",
+      "canon_group": "P3粘合与三态",
+      "components": "三穗麦株顶部齐平之象形",
+      "radical_id": 210,
+      "formation_type": "象形引申",
+      "original_meaning": "谷穗高矮绝对整齐划一",
+      "operator_meaning_04c": "复合词“齐同”（强行抹去差异令系统坍缩为单调死锁）",
+      "isomorphism_note": "04c 精辟地将坏态命名为“齐同”：既保留“同”之纯等号，又以“齐”刺破强行拉平多声部之死局"
+    },
+    {
+      "glyph": "乱",
+      "canon_group": "P3粘合与三态",
+      "components": "爫/爪 + 糸 + 又 + 乚（繁体亂：双手理一团缠丝反致纠结；简体“舌”实为手爪讹省）",
+      "radical_id": 5,
+      "formation_type": "会意同构",
+      "original_meaning": "本兼含治理与纷乱两极（理乱丝），后定为失序耗散",
+      "operator_meaning_04c": "L5/P3 耗散崩解态 · 环路失序且无结构留存",
+      "isomorphism_note": "注意简体“舌+乚”乃草书楷化讹变，真源在繁体“爫+丝+又”纠缠失控"
+    },
+    {
+      "glyph": "字",
+      "canon_group": "源头拓例(字官道律法器)",
+      "components": "宀（深屋边界） + 子（活算子单元）",
+      "radical_id": 39,
+      "formation_type": "会意同构",
+      "original_meaning": "在屋檐护育下不断孳乳生发子嗣（引申为汉字合体孳乳）",
+      "operator_meaning_04c": "本探讨核心隐喻：被边界容器“宀”定域护育住的一个“子”",
+      "isomorphism_note": "正是 Ren 觉察之起点：字并非死笔画，而是把活的“子”稳妥纳入一重“境”"
+    },
+    {
+      "glyph": "官",
+      "canon_group": "源头拓例(字官道律法器)",
+      "components": "宀（屋宇治理界） + 𠂤（众人聚集之土山堆垒或驻防营盘）",
+      "radical_id": 40,
+      "formation_type": "会意同构",
+      "original_meaning": "屋宇界限下众人分职守治之所（官员、器官之通能信道）",
+      "operator_meaning_04c": "有界域内被划定职能的分工信道 / 器官",
+      "isomorphism_note": "与“字”共享“宀”之定域界，转入“𠂤”之有序集群功能区，遂生五官与百官"
+    },
+    {
+      "glyph": "道",
+      "canon_group": "源头拓例(字官道律法器)",
+      "components": "辶（辵，大路行进） + 首（头颅引领朝向）",
+      "radical_id": 162,
+      "formation_type": "会意同构",
+      "original_meaning": "有明确首脑/朝向引领通达的大路（行而有首）",
+      "operator_meaning_04c": "整张相互贯通的因果大展开与通行之理",
+      "isomorphism_note": "绝非无向乱走，“首”在“辶”上给出整条路径之方向性与贯通起点"
+    },
+    {
+      "glyph": "律",
+      "canon_group": "源头拓例(字官道律法器)",
+      "components": "彳（小步微径） + 聿（手持毛笔）",
+      "radical_id": 60,
+      "formation_type": "会意同构",
+      "original_meaning": "以笔循微径刻画并限定音高标准（六律，后引申为法则）",
+      "operator_meaning_04c": "可被精准刻画并沿微步验证的形式不变律（四律之律）",
+      "isomorphism_note": "微步轨迹“彳”与精确记录刻画“聿”合构，天然契合可验证、有节律之法则"
+    },
+    {
+      "glyph": "法",
+      "canon_group": "源头拓例(字官道律法器)",
+      "components": "氵（水，平如水准） + 廌（能辨是非的独角神兽） + 去（除去不直者）",
+      "radical_id": 85,
+      "formation_type": "会意同构",
+      "original_meaning": "繁体“灋”：取水之绝对水平为度，以廌辨异并去掉不直",
+      "operator_meaning_04c": "去私平准之公共规范与操作法则（算法/方法之法）",
+      "isomorphism_note": "“氵”提供水准平直度规，合“去”之除偏纠错，极其诚实地体现“平水不偏”"
+    },
+    {
+      "glyph": "器",
+      "canon_group": "源头拓例(字官道律法器)",
+      "components": "四个“口”（众多器皿口） + 犬（守器看犬）",
+      "radical_id": 30,
+      "formation_type": "会意同构",
+      "original_meaning": "众器齐陈有犬看守之固定物器集合",
+      "operator_meaning_04c": "无自主新陈代谢、功能固化的静态器具（与活“子”对照：君子不器）",
+      "isomorphism_note": "对比活“子”在四律内持续生发蜕壳，“器”乃多口固化之工具载体"
+    }
+  ],
+  "orthographic_conflations": [
+    {
+      "surface_form": "月",
+      "conflated_sources": [
+        "月（月亮，康熙#74）",
+        "肉⺼（肌肉脏腑，康熙#130）",
+        "舟（古船只讹变，康熙#137）"
+      ],
+      "how_to_distinguish": "① 涉天时周期光明（明、期、朗、朝）为“月亮”；② 涉有机组织躯体（肝、胞、能、育、胜部分）必为“肉⺼”（Family 5）；③ 涉穿戴/器乘（服、朕、前、俞）源出“舟”或“盘”（Family 4）。",
+      "examples_by_source": {
+        "月": [
+          "明",
+          "朗",
+          "期"
+        ],
+        "肉⺼": [
+          "肝",
+          "胞",
+          "肌",
+          "育",
+          "腐"
+        ],
+        "舟": [
+          "服",
+          "朕",
+          "前",
+          "俞"
+        ]
+      },
+      "pitfall_warning": "切忌把“胞/肝/腐”的偏旁当成天上的月亮去玄学解字！"
+    },
+    {
+      "surface_form": "阝（双耳旁）",
+      "conflated_sources": [
+        "左阝 = 阜（土山台阶险阻，康熙#170）",
+        "右阝 = 邑（城池聚落疆域，康熙#163）"
+      ],
+      "how_to_distinguish": "100% 依左右位置严格二分：在字左侧永远是“阜”（阶梯/阻障/高度梯度）；在字右侧永远是“邑”（邦国/城市/群落界）。楷书写法完全同形。",
+      "examples_by_source": {
+        "左阜": [
+          "阻",
+          "险",
+          "障",
+          "阶",
+          "限",
+          "降",
+          "际"
+        ],
+        "右邑": [
+          "邦",
+          "都",
+          "郡",
+          "郊",
+          "部",
+          "邻"
+        ]
+      },
+      "pitfall_warning": "左主地形势垒“阻”，右主社会政区“域”，左右颠倒则意义全错。"
+    },
+    {
+      "surface_form": "⺩（斜玉旁）vs 王",
+      "conflated_sources": [
+        "玉（美玉，康熙#96）",
+        "王（君王，非康熙独立部首，旧归玉部）"
+      ],
+      "how_to_distinguish": "作左偏旁下横变提画者，古文字99%以上实为“玉”字省去一点（如理、环、珠、现、球、瑞），唯“望/皇/闰”等从君王或星象讹变。",
+      "examples_by_source": {
+        "玉⺩": [
+          "理",
+          "环",
+          "现",
+          "球",
+          "珍",
+          "珠",
+          "琢"
+        ],
+        "王": [
+          "皇",
+          "圣(音)",
+          "闰"
+        ]
+      },
+      "pitfall_warning": "“理”不是“大王在乡里”，而是顺着“玉”的天然纹理剖析！这是全书最重要的经典正误辨析之一。"
+    },
+    {
+      "surface_form": "灬（四点底）",
+      "conflated_sources": [
+        "火（火焰热力，康熙#86）",
+        "动物尾足（燕、鱼、马、鹿等底脚楷化）",
+        "心或肉讹省"
+      ],
+      "how_to_distinguish": "涉燃烧热量（热、烈、照、煮、焦、煎、烹、然）归“火”；在整体象形动物底部（燕尾、鱼尾、马四蹄、乌鸦爪）时，实为肢体尾足的楷书笔画化！",
+      "examples_by_source": {
+        "火": [
+          "热",
+          "照",
+          "焦",
+          "煮",
+          "烈"
+        ],
+        "尾足象形": [
+          "燕",
+          "鱼",
+          "马",
+          "乌",
+          "羔(略似)"
+        ]
+      },
+      "pitfall_warning": "不可望文生义认为“鱼/马”底部的四点是在火上烤鱼烤马！"
+    },
+    {
+      "surface_form": "艹（草字头）",
+      "conflated_sources": [
+        "艸（双草植物，康熙#140）",
+        "羊角/兽角楷化（如敬、苟、若部分、获、夔）",
+        "雀鸟头冠（如萑、旧）"
+      ],
+      "how_to_distinguish": "绝大多数花草蕴藏（花、叶、蕴、芽、落、药、蒙）归“艸”；但“敬/苟（jì）/旧/劝/欢”等字顶部的艹乃猫头鹰角羽、羊角或雚鸟头饰隶变。",
+      "examples_by_source": {
+        "艸": [
+          "蕴",
+          "花",
+          "芽",
+          "萌",
+          "藏",
+          "蔽"
+        ],
+        "兽角/鸟冠": [
+          "敬",
+          "旧",
+          "获",
+          "鹳"
+        ]
+      },
+      "pitfall_warning": "不可用植物生长算子强解“恭敬”或“新旧”。"
+    },
+    {
+      "surface_form": "辶（辵）vs 廴",
+      "conflated_sources": [
+        "辵辶（康熙#162，三画）",
+        "廴（长行，康熙#54，两画）"
+      ],
+      "how_to_distinguish": "辶头顶一点且折曲两折（道、迭、退、逾、通）；廴无点且一笔顺延拉长（建、延、廷）。",
+      "examples_by_source": {
+        "辶": [
+          "道",
+          "迭",
+          "退",
+          "逾",
+          "进"
+        ],
+        "廴": [
+          "建",
+          "延",
+          "廷"
+        ]
+      },
+      "pitfall_warning": "二部语义同属轨迹与长行家族，但字形书写与检字归部绝对不同，仅有“建/延/廷”族归廴。"
+    },
+    {
+      "surface_form": "攵（攴）vs 夂 vs 夊",
+      "conflated_sources": [
+        "攴攵（手持杖敲击，康熙#66）",
+        "夂（倒足下行，康熙#34）",
+        "夊（缓行拖脚，康熙#35）"
+      ],
+      "how_to_distinguish": "攵（反文旁）常居字右，表手杖施动作（改、攻、放、效、政、数）；夂/夊常居上下结构顶底（处、备、复、夏、爱），表足步下行缓行。",
+      "examples_by_source": {
+        "攵": [
+          "改",
+          "攻",
+          "放",
+          "效",
+          "政"
+        ],
+        "夂/夊": [
+          "处",
+          "复",
+          "夏",
+          "备"
+        ]
+      },
+      "pitfall_warning": "手执木杖之“施为算子（Family 4）”与脚趾向下之“轨迹步态（Family 2）”不可互混。"
+    },
+    {
+      "surface_form": "礻（示）vs 衤（衣）",
+      "conflated_sources": [
+        "示礻（祭台神明，康熙#113，一点）",
+        "衣衤（服饰包裹，康熙#145，两点）"
+      ],
+      "how_to_distinguish": "礻仅一点，涉祭祀礼制祈愿禁忌（礼、祝、祈、福、祸、社、禁）；衤必有两点，涉衣物裁补内外（袖、衫、补、初、裕、被）。",
+      "examples_by_source": {
+        "示礻": [
+          "礼",
+          "祝",
+          "祈",
+          "福",
+          "禁"
+        ],
+        "衣衤": [
+          "补",
+          "初",
+          "裕",
+          "被",
+          "袖"
+        ]
+      },
+      "pitfall_warning": "一字之差隔着“规范敬畏【愿】”与“物理边界封装【衣】”两个完全不同的家族！"
+    },
+    {
+      "surface_form": "氵（水）vs 冫（冰）",
+      "conflated_sources": [
+        "水氵（流体媒介，康熙#85，三点）",
+        "冫（寒冰凝结，康熙#15，两点）"
+      ],
+      "how_to_distinguish": "氵表连续流动性（流、法、清、演、测）；冫表低温相变凝冻结实（冰、冷、冻、凝、减、净、准）。",
+      "examples_by_source": {
+        "氵": [
+          "流",
+          "清",
+          "法",
+          "演",
+          "测"
+        ],
+        "冫": [
+          "冰",
+          "冷",
+          "冻",
+          "凝",
+          "准"
+        ]
+      },
+      "pitfall_warning": "恰恰相反！氵是自由流动与连续通量，冫是锁死冻结（唯有少数异体如“净/减/冲”俗简混通）。"
+    },
+    {
+      "surface_form": "土 vs 士",
+      "conflated_sources": [
+        "土（土地基座，康熙#32，上短下长）",
+        "士（武士/学者身份，康熙#33，上长下短）"
+      ],
+      "how_to_distinguish": "土主基底空间疆域（域、境、地、基、城）；士主身份角色或古器形变（壮、声、壳、壶、吉上部多归士）。",
+      "examples_by_source": {
+        "土": [
+          "域",
+          "境",
+          "地",
+          "基",
+          "场"
+        ],
+        "士": [
+          "壮",
+          "声",
+          "壶",
+          "志(上部)"
+        ]
+      },
+      "pitfall_warning": "注意“吉/喜/嘉/壹”上部实为“鼓/器/壴”简省而非真士人，检字归士/口部。"
+    },
+    {
+      "surface_form": "日 vs 曰",
+      "conflated_sources": [
+        "日（太阳节律，康熙#72，窄长）",
+        "曰（开口言说，康熙#73，扁宽）"
+      ],
+      "how_to_distinguish": "太阳为窄长形（明、时、晴、显）；曰（yuē）为扁宽形（书、更、曾、最、曲）；但在“普/智/春/替”等楷书中常外观混近，需溯源。",
+      "examples_by_source": {
+        "日": [
+          "明",
+          "时",
+          "晴",
+          "易"
+        ],
+        "曰": [
+          "书",
+          "曾",
+          "最",
+          "更"
+        ]
+      },
+      "pitfall_warning": "太阳时间节律算子 vs 开口吐气陈述标牌，几何形状一窄一扁。"
+    },
+    {
+      "surface_form": "罒（网）vs 横目 vs 田/西",
+      "conflated_sources": [
+        "网罒（捕网，康熙#122）",
+        "目横置（如曼、蔑、德心上、相部分）",
+        "覀（襾，康熙#146）"
+      ],
+      "how_to_distinguish": "罗、置、署、罚、罪、罩顶上乃捕网；德字“十+四”实为直目横置省变（眼目直视内省）；覆、要顶上为“襾”。",
+      "examples_by_source": {
+        "网罒": [
+          "罗",
+          "置",
+          "署",
+          "罚",
+          "罪"
+        ],
+        "横目": [
+          "德(心上)",
+          "曼",
+          "蔑"
+        ]
+      },
+      "pitfall_warning": "“德”字右侧上方是“横目直视内心（直+心）”，切勿错读成“被网罩住”。"
+    },
+    {
+      "surface_form": "⺮（竹）vs 艹（草）",
+      "conflated_sources": [
+        "竹⺮（竹木简策有节，康熙#118）",
+        "艸艹（双草蓄积，康熙#140）"
+      ],
+      "how_to_distinguish": "⺮总作两簇倒撇（符、策、算、第、简、等、篇、节）；艹为连横双竖（蕴、萌、藏、英、落）。",
+      "examples_by_source": {
+        "⺮": [
+          "符",
+          "策",
+          "算",
+          "简",
+          "节",
+          "范"
+        ],
+        "艹": [
+          "蕴",
+          "芽",
+          "萌",
+          "藏",
+          "蔽"
+        ]
+      },
+      "pitfall_warning": "竹“⺮”专司刚性刻度、简册与符号计算编码（如符/策/算）；草“艹”专司生态滋长与聚合蓄积（如蕴/萌）。"
+    },
+    {
+      "surface_form": "扌（手）vs 才（单字与作旁混形）",
+      "conflated_sources": [
+        "手扌（手动施为，康熙#64）",
+        "才（草木初生才干，独体字）"
+      ],
+      "how_to_distinguish": "扌三笔且右勾为提（推、探、操、持），永作偏旁；“才”三笔竖带钩仅作声符或独字（财、材、闭），绝不可用“才能”硬解“推探”偏旁。",
+      "examples_by_source": {
+        "扌": [
+          "推",
+          "探",
+          "持",
+          "操",
+          "接"
+        ],
+        "才": [
+          "财",
+          "材",
+          "闭"
+        ]
+      },
+      "pitfall_warning": "儿童与初学极易把提手旁写如“才”，混失“施”之手操作本质。"
+    }
+  ]
+}

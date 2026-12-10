@@ -1,0 +1,16 @@
+{
+  "title": "Starting From Nothing But Change and Structure: How Four Irreducible Pillars Emerged, Why They Are Necessary, and What Actually Happened Along the Way (FP1)",
+  "language": "zh+en",
+  "row": "FP1",
+  "status": "on_main",
+  "directory": "papers/how-four-pillars-emerged-from-change",
+  "manuscripts": [
+    "papers/how-four-pillars-emerged-from-change/paper-zh.md",
+    "papers/how-four-pillars-emerged-from-change/paper-en.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/how-four-pillars-emerged-from-change/citations.json",
+  "verifier": "papers/how-four-pillars-emerged-from-change/verify_citations.py",
+  "core_topics": "从无前提的变化与结构到四根不可约支柱（观与盲 P1 · 存与耗 P2 · 合与阻 P3 · 展与开 P4）的真实演化纪实、八大历史转折点、证明依赖图坍缩、逆表示必然性与单一动态切口统一（含 LA2/UE31b/WE1-PNG/EX1–EX9 诚实败绩与双不推边界 验 ⊭ / 独 ⊭）（`FP1`）",
+  "notes": "FP1 intellectual chronicle and structural necessity essay-paper tracing the 2022–2026 evolution from World of Possibilities and 0-axiom Becoming.Grammar through eight historical turning points, empirical defeats (LA2, UE31b, WE1-PNG, EX1–EX9), proof-term audit collapse into Four Orthogonal Pillars (P1–P4) + Constructive Dual, UF1 converse necessity & pillar-minimality witnesses, and UF2 single MovingCut projection (40 verified Lean 4 anchors across becoming, operational-space, and unification-frontiers receipts; NEVER_CERTIFIED_BY_FINITE_LOGS 验 ⊭ and ParamIndep 独 ⊭ enforced)."
+}

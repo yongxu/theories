@@ -14,6 +14,7 @@
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱母结构（观盲 · 存耗 · 合阻 · 展开）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | **多特征值 EoS 锥投影与亚矫顽稳定管**：非渐近 `k`-模态 EoS 收缩、纯三次发散、交叉硬化壁垒与 PyTorch 实证对照 |
+| [**`design/README.md`**](design/README.md) | 中文 · EN | **架构与演化设计档案（8 卷）**：《文4》总纲、道之本理分卷、深层因果梳、活文种机、算子纤维全景与 214 部首算子全集 |
 
 ## 主论文 · Primary Papers
 
@@ -21,6 +22,8 @@
   [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
 - **组合对齐的统一形式化理论（Unified Theory of Compositional Alignment）：**  
   [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md)
+- **从无前提的变化与结构到四根不可约支柱（How Four Irreducible Pillars Emerged From Nothing But Change and Structure）：**  
+  [`papers/how-four-pillars-emerged-from-change/paper-zh.md`](papers/how-four-pillars-emerged-from-change/paper-zh.md) · [`EN`](papers/how-four-pillars-emerged-from-change/paper-en.md) · [`README`](papers/how-four-pillars-emerged-from-change/README.md)
 
 ## 现场核验入口 · Verify Offline Yourself
 
