@@ -497,6 +497,12 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Analysis.Dynamics.metastableEscapeLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Dynamics.metastableEscapeLowerBound
 
+/-- info: 'Dao.Analysis.Dynamics.turPositiveEntropyRateFloor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.turPositiveEntropyRateFloor
+
+/-- info: 'Dao.Analysis.Dynamics.threeRazorDissipativeSeparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Dynamics.threeRazorDissipativeSeparation
+
 -- `Dao.Analysis.Synthesis`
 /-- info: 'Dao.Analysis.Synthesis.anytimeVilleInequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.Synthesis.anytimeVilleInequality

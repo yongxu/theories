@@ -1668,4 +1668,276 @@ theorem metastableEscapeLowerBound {N aWell sSaddle : ℕ}
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' hLowLim hUpLim hLowEv hUpEv
   exact ⟨hPoisson, hLower, hUpper, hLimit⟩
 
+/-! ## 7. Continuous Non-Equilibrium Entropy-Rate Floor & Three-Razor Dissipative Separation -/
+
+/-- Exact logarithmic thermodynamic-uncertainty inequality for strictly positive edge fluxes
+`a, b > 0`: `2 * (a - b) ^ 2 / (a + b) ≤ (a - b) * Real.log (a / b)`. -/
+theorem turEdgeLogInequality {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
+    2 * (a - b) ^ 2 / (a + b) ≤ (a - b) * Real.log (a / b) := by
+  let g : ℝ → ℝ := fun t => Real.log t - 2 * (t - 1) / (t + 1)
+  have hgDeriv : ∀ t ∈ Set.Ioi (0 : ℝ),
+      HasDerivAt g ((t - 1) ^ 2 / (t * (t + 1) ^ 2)) t := by
+    intro t ht
+    have htPos : 0 < t := ht
+    have htpPos : 0 < t + 1 := by linarith
+    have hLog := Real.hasDerivAt_log htPos.ne'
+    have hNum : HasDerivAt (fun s => 2 * (s - 1)) 2 t := by
+      simpa using ((hasDerivAt_id t).sub_const 1).const_mul 2
+    have hDen : HasDerivAt (fun s => s + 1) 1 t := by
+      simpa using (hasDerivAt_id t).add_const 1
+    have hQuot := hNum.div hDen htpPos.ne'
+    have hComb := hLog.sub hQuot
+    have hEqDeriv : t⁻¹ - (2 * (t + 1) - 2 * (t - 1) * 1) / (t + 1) ^ 2 =
+        (t - 1) ^ 2 / (t * (t + 1) ^ 2) := by
+      field_simp [htPos.ne', htpPos.ne']
+      ring
+    rwa [hEqDeriv] at hComb
+  have hgMono : MonotoneOn g (Set.Ioi 0) := by
+    refine monotoneOn_of_deriv_nonneg (convex_Ioi (0 : ℝ)) ?_ ?_ ?_
+    · exact fun t ht => (hgDeriv t ht).continuousAt.continuousWithinAt
+    · intro t ht
+      exact (hgDeriv t (interior_subset ht)).differentiableAt.differentiableWithinAt
+    · intro t ht
+      have htPos : 0 < t := interior_subset ht
+      rw [(hgDeriv t htPos).deriv]
+      positivity
+  have hgOne : g 1 = 0 := by
+    dsimp only [g]
+    norm_num [Real.log_one]
+  let x : ℝ := a / b
+  have hxPos : 0 < x := div_pos ha hb
+  have hxNonneg : 0 ≤ (x - 1) * g x := by
+    rcases le_or_gt 1 x with hGe | hLt
+    · have hG : 0 ≤ g x := by
+        simpa [hgOne] using hgMono (by norm_num : (1 : ℝ) ∈ Set.Ioi 0) hxPos hGe
+      exact mul_nonneg (sub_nonneg.mpr hGe) hG
+    · have hG : g x ≤ 0 := by
+        simpa [hgOne] using hgMono hxPos (by norm_num : (1 : ℝ) ∈ Set.Ioi 0) hLt.le
+      exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hLt.le) hG
+  have hDiffNonneg : 0 ≤ (a - b) * Real.log (a / b) - 2 * (a - b) ^ 2 / (a + b) := by
+    have hScaled : 0 ≤ b * ((x - 1) * g x) := mul_nonneg hb.le hxNonneg
+    have hIdentity :
+        b * ((x - 1) * g x) = (a - b) * Real.log (a / b) - 2 * (a - b) ^ 2 / (a + b) := by
+      dsimp only [g, x]
+      have habPos : 0 < a + b := add_pos ha hb
+      field_simp [hb.ne', habPos.ne']
+    linarith
+  linarith
+
+/-- Finite oriented continuous-time Markov jump flux network with strictly positive forward and
+backward transition fluxes on each edge. -/
+structure FluxNetwork (ι : Type*) [Fintype ι] where
+  fwd : ι → ℝ
+  bwd : ι → ℝ
+  fwdPos : ∀ e : ι, 0 < fwd e
+  bwdPos : ∀ e : ι, 0 < bwd e
+
+/-- Total continuous entropy-production rate `Σ = ∑ e, (fwd e - bwd e) log(fwd e / bwd e)`. -/
+noncomputable def networkEntropyRate {ι : Type*} [Fintype ι] (F : FluxNetwork ι) : ℝ :=
+  ∑ e : ι, (F.fwd e - F.bwd e) * Real.log (F.fwd e / F.bwd e)
+
+/-- Weighted steady-state probability current `J = ∑ e, wt e * (fwd e - bwd e)`. -/
+def networkCurrent {ι : Type*} [Fintype ι] (F : FluxNetwork ι) (wt : ι → ℝ) : ℝ :=
+  ∑ e : ι, wt e * (F.fwd e - F.bwd e)
+
+/-- Weighted dynamical activity variance proxy `D = ∑ e, wt e ^ 2 * (fwd e + bwd e) / 2`. -/
+noncomputable def networkActivityVar {ι : Type*} [Fintype ι] (F : FluxNetwork ι) (wt : ι → ℝ) : ℝ :=
+  ∑ e : ι, (wt e) ^ 2 * (F.fwd e + F.bwd e) / 2
+
+/-- **Continuous Thermodynamic Uncertainty Entropy-Rate Floor (`turPositiveEntropyRateFloor`, P2 construction):**
+For every finite flux network `F` and edge weight `wt`:
+1. `0 ≤ networkEntropyRate F` (continuous second law);
+2. `(networkCurrent F wt) ^ 2 ≤ networkEntropyRate F * networkActivityVar F wt` (exact Cauchy–Schwarz +
+   `turEdgeLogInequality` TUR bound);
+3. Any non-zero sustained current (`networkCurrent F wt ≠ 0`) forces `0 < networkActivityVar F wt`
+   and a strictly positive entropy-production rate floor `0 < J ^ 2 / D ≤ networkEntropyRate F`. -/
+@[pillar P2 construction]
+theorem turPositiveEntropyRateFloor {ι : Type*} [Fintype ι]
+    (F : FluxNetwork ι) (wt : ι → ℝ) :
+    0 ≤ networkEntropyRate F ∧
+    (networkCurrent F wt) ^ 2 ≤ networkEntropyRate F * networkActivityVar F wt ∧
+    (networkCurrent F wt ≠ 0 →
+      0 < networkActivityVar F wt ∧
+      0 < (networkCurrent F wt) ^ 2 / networkActivityVar F wt ∧
+      (networkCurrent F wt) ^ 2 / networkActivityVar F wt ≤ networkEntropyRate F) := by
+  have hEdgeNonneg : ∀ e : ι,
+      0 ≤ (F.fwd e - F.bwd e) * Real.log (F.fwd e / F.bwd e) := by
+    intro e
+    have hTur := turEdgeLogInequality (F.fwdPos e) (F.bwdPos e)
+    have hDen : 0 < F.fwd e + F.bwd e := add_pos (F.fwdPos e) (F.bwdPos e)
+    have hSq : 0 ≤ 2 * (F.fwd e - F.bwd e) ^ 2 / (F.fwd e + F.bwd e) := by positivity
+    linarith
+  have hSigmaNonneg : 0 ≤ networkEntropyRate F :=
+    Finset.sum_nonneg fun e _ => hEdgeNonneg e
+  let halfAct : ι → ℝ := fun e => (F.fwd e + F.bwd e) / 2
+  have hHalfPos : ∀ e : ι, 0 < halfAct e := fun e => by
+    dsimp only [halfAct]
+    linarith [F.fwdPos e, F.bwdPos e]
+  let u : ι → ℝ := fun e => wt e * Real.sqrt (halfAct e)
+  let v : ι → ℝ := fun e => (F.fwd e - F.bwd e) / Real.sqrt (halfAct e)
+  have hCS := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ u v
+  have hSumUV : ∑ e : ι, u e * v e = networkCurrent F wt := by
+    unfold networkCurrent
+    refine Finset.sum_congr rfl fun e _ => ?_
+    have hSqrtNe : Real.sqrt (halfAct e) ≠ 0 := (Real.sqrt_pos.mpr (hHalfPos e)).ne'
+    dsimp only [u, v]
+    field_simp [hSqrtNe]
+  have hSumU : ∑ e : ι, u e ^ 2 = networkActivityVar F wt := by
+    unfold networkActivityVar
+    refine Finset.sum_congr rfl fun e _ => ?_
+    dsimp only [u, halfAct]
+    rw [mul_pow, Real.sq_sqrt (by linarith [F.fwdPos e, F.bwdPos e])]
+    ring
+  have hSumV : ∑ e : ι, v e ^ 2 ≤ networkEntropyRate F := by
+    unfold networkEntropyRate
+    refine Finset.sum_le_sum fun e _ => ?_
+    have hTur := turEdgeLogInequality (F.fwdPos e) (F.bwdPos e)
+    have hEqV : v e ^ 2 = 2 * (F.fwd e - F.bwd e) ^ 2 / (F.fwd e + F.bwd e) := by
+      dsimp only [v, halfAct]
+      rw [div_pow, Real.sq_sqrt (by linarith [F.fwdPos e, F.bwdPos e])]
+      have hSumNe : F.fwd e + F.bwd e ≠ 0 := (add_pos (F.fwdPos e) (F.bwdPos e)).ne'
+      field_simp [hSumNe]
+    linarith
+  have hActNonneg : 0 ≤ networkActivityVar F wt := by
+    unfold networkActivityVar
+    refine Finset.sum_nonneg fun e _ => ?_
+    have hSumPos : 0 < F.fwd e + F.bwd e := add_pos (F.fwdPos e) (F.bwdPos e)
+    positivity
+  have hBound : (networkCurrent F wt) ^ 2 ≤ networkEntropyRate F * networkActivityVar F wt := by
+    rw [hSumUV, hSumU] at hCS
+    calc (networkCurrent F wt) ^ 2
+        ≤ networkActivityVar F wt * ∑ e : ι, v e ^ 2 := hCS
+      _ ≤ networkActivityVar F wt * networkEntropyRate F :=
+          mul_le_mul_of_nonneg_left hSumV hActNonneg
+      _ = networkEntropyRate F * networkActivityVar F wt := mul_comm _ _
+  refine ⟨hSigmaNonneg, hBound, ?_⟩
+  intro hJNe
+  have hJ2Pos : 0 < (networkCurrent F wt) ^ 2 := sq_pos_of_ne_zero hJNe
+  have hActPos : 0 < networkActivityVar F wt := by
+    by_contra hLe
+    have hZero : networkActivityVar F wt = 0 := le_antisymm (not_lt.mp hLe) hActNonneg
+    rw [hZero, mul_zero] at hBound
+    linarith
+  refine ⟨hActPos, div_pos hJ2Pos hActPos, (div_le_iff₀ hActPos).mpr hBound⟩
+
+/-- generalized free-energy viability predicate combining external drive `wExt` and information
+feedback margin `infoGain` (`kT * I_fb`) against maintenance dissipation rate `sigmaDiss`. -/
+def dissipativeViable (wExt sigmaDiss infoGain : ℝ) : Prop :=
+  sigmaDiss ≤ wExt + infoGain
+
+/-- **Three-Razor Separation of Equilibrium, Passive Dissipative Attractors, and Feedback-Sustained Metastable Systems
+(`threeRazorDissipativeSeparation`, P2 construction, refines `Dao.Analysis.Dynamics.metastableEscapeLowerBound`):**
+1. **Equilibrium Regime (`fwd = bwd`):** `networkCurrent = 0` and `networkEntropyRate = 0`;
+2. **Passive Dissipative Regime (`infoGain = 0`, `J ≠ 0`):** pays positive TUR entropy floor
+   `0 < J ^ 2 / D ≤ Σ`, yet fails `dissipativeViable wExt sigmaDiss 0` for any sub-threshold drive
+   `wExt < sigmaDiss`;
+3. **Feedback-Sustained Metastable Regime (`infoGain > 0`, `J ≠ 0`, positive barrier `ΔV > 0`):**
+   - Strictly expands viable drive across `[sigmaDiss - infoGain, sigmaDiss)` relative to `infoGain = 0`;
+   - Achieves metastable timescale separation `τRelax < τCtrl < birthDeathHitTime N V β 0` for all
+     inverse temperatures `β ≥ max 1 (Real.log (max 1 τCtrl) / ΔV)`;
+   - Still obeys the positive TUR entropy floor `0 < J ^ 2 / D ≤ Σ` (ruling out zero-dissipation
+     feedback mechanisms);
+4. **Explicit Disjoint Concrete Witness** separating equilibrium, passive dissipative, and
+   feedback-sustained regimes on `Unit` with `N = 2`. -/
+@[pillar P2 construction, refines Dao.Analysis.Dynamics.metastableEscapeLowerBound]
+theorem threeRazorDissipativeSeparation {ι : Type*} [Fintype ι]
+    (FEq FAct : FluxNetwork ι) (wt : ι → ℝ)
+    (hEq : ∀ e : ι, FEq.fwd e = FEq.bwd e) (hActJ : networkCurrent FAct wt ≠ 0)
+    {N aWell sSaddle : ℕ} (V : ℕ → ℝ) (hN : 0 < N) (haLe : aWell ≤ sSaddle) (hsLt : sSaddle < N)
+    (hMin : ∀ j : ℕ, j < N → V aWell ≤ V j)
+    (hMax : ∀ k : ℕ, k < N → edgeBarrier V k ≤ edgeBarrier V sSaddle)
+    (hBarrierPos : 0 < edgeBarrier V sSaddle - V aWell)
+    (tauRelax tauCtrl sigmaDiss infoGain : ℝ)
+    (hTauOrder : 0 < tauRelax ∧ tauRelax < tauCtrl) (hInfoPos : 0 < infoGain) :
+    (networkCurrent FEq wt = 0 ∧ networkEntropyRate FEq = 0) ∧
+    (0 < (networkCurrent FAct wt) ^ 2 / networkActivityVar FAct wt ∧
+     (networkCurrent FAct wt) ^ 2 / networkActivityVar FAct wt ≤ networkEntropyRate FAct) ∧
+    (∀ wExt : ℝ, sigmaDiss - infoGain ≤ wExt → wExt < sigmaDiss →
+      ¬ dissipativeViable wExt sigmaDiss 0 ∧ dissipativeViable wExt sigmaDiss infoGain) ∧
+    (∃ wExt : ℝ, sigmaDiss - infoGain ≤ wExt ∧ wExt < sigmaDiss ∧
+      ¬ dissipativeViable wExt sigmaDiss 0 ∧ dissipativeViable wExt sigmaDiss infoGain) ∧
+    (let ΔV : ℝ := edgeBarrier V sSaddle - V aWell
+     let betaThresh : ℝ := max 1 (Real.log (max 1 tauCtrl) / ΔV)
+     ∀ β : ℝ, betaThresh ≤ β →
+       tauRelax < tauCtrl ∧ tauCtrl < birthDeathHitTime N V β 0) ∧
+    (∃ (f0 f1 : FluxNetwork Unit) (w0 : Unit → ℝ) (v2 : ℕ → ℝ),
+      (networkCurrent f0 w0 = 0 ∧ networkEntropyRate f0 = 0) ∧
+      (networkCurrent f1 w0 ≠ 0 ∧ 0 < networkEntropyRate f1) ∧
+      (¬ dissipativeViable 3 4 0 ∧ dissipativeViable 3 4 2) ∧
+      (1 : ℝ) < birthDeathHitTime 2 v2 2 0) := by
+  have hTur := turPositiveEntropyRateFloor FAct wt
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · constructor
+    · unfold networkCurrent
+      refine Finset.sum_eq_zero fun e _ => ?_
+      rw [hEq e, sub_self, mul_zero]
+    · unfold networkEntropyRate
+      refine Finset.sum_eq_zero fun e _ => ?_
+      rw [hEq e, sub_self, zero_mul]
+  · obtain ⟨_, hFloorPos, hFloorLe⟩ := hTur.2.2 hActJ
+    exact ⟨hFloorPos, hFloorLe⟩
+  · intro wExt hLow hHigh
+    unfold dissipativeViable
+    constructor <;> linarith
+  · refine ⟨sigmaDiss - infoGain / 2, by linarith, by linarith, ?_, ?_⟩ <;>
+      · unfold dissipativeViable; linarith
+  · intro ΔV betaThresh β hBeta
+    have hTauPos : 0 < tauCtrl := lt_trans hTauOrder.1 hTauOrder.2
+    have hBetaNonneg : 0 ≤ β := by
+      have h1 : (1 : ℝ) ≤ betaThresh := le_max_left _ _
+      linarith
+    have hLogBound : Real.log (max 1 tauCtrl) / ΔV ≤ β :=
+      le_trans (le_max_right _ _) hBeta
+    have hProdBound : Real.log (max 1 tauCtrl) ≤ β * ΔV :=
+      (div_le_iff₀ hBarrierPos).mp hLogBound
+    have hExpBound : max 1 tauCtrl ≤ Real.exp (β * ΔV) := by
+      calc max 1 tauCtrl
+          = Real.exp (Real.log (max 1 tauCtrl)) :=
+            (Real.exp_log (lt_of_lt_of_le (by norm_num) (le_max_left 1 tauCtrl))).symm
+        _ ≤ Real.exp (β * ΔV) := Real.exp_le_exp.mpr hProdBound
+    have hEsc := (metastableEscapeLowerBound V hN haLe hsLt hMin hMax).2.1 β hBetaNonneg
+    have hTauLeExp : tauCtrl ≤ Real.exp (β * ΔV) := le_trans (le_max_right 1 tauCtrl) hExpBound
+    refine ⟨hTauOrder.2, ?_⟩
+    linarith
+  · let f0 : FluxNetwork Unit := ⟨fun _ => 1, fun _ => 1, fun _ => by norm_num, fun _ => by norm_num⟩
+    let f1 : FluxNetwork Unit := ⟨fun _ => 2, fun _ => 1, fun _ => by norm_num, fun _ => by norm_num⟩
+    let w0 : Unit → ℝ := fun _ => 1
+    let v2 : ℕ → ℝ := fun k => if k = 0 then 0 else 1
+    have hf1J : networkCurrent f1 w0 ≠ 0 := by
+      simp [networkCurrent, f1, w0]
+      norm_num
+    have hf1Tur := (turPositiveEntropyRateFloor f1 w0).2.2 hf1J
+    have hHitGt : (1 : ℝ) < birthDeathHitTime 2 v2 2 0 := by
+      have hv0 : v2 0 = 0 := if_pos rfl
+      have hvLe : ∀ n : ℕ, v2 n ≤ 1 := fun n => by
+        dsimp only [v2]
+        split_ifs <;> norm_num
+      have hvNonneg : ∀ n : ℕ, 0 ≤ v2 n := fun n => by
+        dsimp only [v2]
+        split_ifs <;> norm_num
+      have hvMin : ∀ j : ℕ, j < 2 → v2 0 ≤ v2 j := fun j _ => by
+        rw [hv0]
+        exact hvNonneg j
+      have hEb1 : edgeBarrier v2 1 = 1 := by
+        unfold edgeBarrier
+        have h1 : v2 1 = 1 := by dsimp only [v2]; simp
+        have h2 : v2 2 = 1 := by dsimp only [v2]; simp
+        rw [h1, h2, max_self]
+      have hvMax : ∀ k : ℕ, k < 2 → edgeBarrier v2 k ≤ edgeBarrier v2 1 := fun k _ => by
+        rw [hEb1]
+        exact max_le (hvLe k) (hvLe (k + 1))
+      have hEsc := (metastableEscapeLowerBound v2 (by norm_num) (by omega) (by omega) hvMin hvMax).2.1
+        2 (by norm_num)
+      have hDelta : (0 : ℝ) ≤ 2 * (edgeBarrier v2 1 - v2 0) := by
+        rw [hEb1, hv0]
+        norm_num
+      have hExpGe : (1 : ℝ) ≤ Real.exp (2 * (edgeBarrier v2 1 - v2 0)) := Real.one_le_exp hDelta
+      linarith
+    refine ⟨f0, f1, w0, v2, ?_, ⟨hf1J, ?_⟩, ?_, hHitGt⟩
+    · constructor
+      · simp [networkCurrent, f0, w0]
+      · simp [networkEntropyRate, f0]
+    · exact lt_of_lt_of_le hf1Tur.2.1 hf1Tur.2.2
+    · unfold dissipativeViable; constructor <;> norm_num
+
 end Dao.Analysis.Dynamics
