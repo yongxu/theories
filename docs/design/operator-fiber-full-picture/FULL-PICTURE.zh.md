@@ -317,7 +317,7 @@ flowchart LR
 
 ### 附表 B：`[B1]–[B6]` 形式证明与实证锚点总账（全部路径与声明名已直验）
 
-以下均链至 [`experiments/integrated-correction/general-framework/generative-basis/lean/`](../../../experiments/integrated-correction/general-framework/generative-basis/lean)；默认 `0`-ax `Init` 核心，凡依赖 Mathlib 3 公理均注明 `(Mathlib)`。
+以下均链至 `experiments/integrated-correction/general-framework/generative-basis/lean/`（已归档于只读标签 `archive/v1-final`，用 `git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/<文件>` 查看）；默认 `0`-ax `Init` 核心，凡依赖 Mathlib 3 公理均注明 `(Mathlib)`。
 
 #### `[B1]` 双箭骨架与系统级 `理`（第一幕）
 - **商算子与纤维盲区（`Modal.lean` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean`)）：** `realized_quotient_exists_iff`（*显式前提：须有右逆满射截面 `sectionMap`，否则仅于可达像集 `Set.range` 良定*）、`quotRel_functional_iff`、`reads_off_iff_fibers`、`fiberSplit_refutes_reads_off`、`fiberSplit_map_coarsen`、`Closed.not_entails`、`ParamIndep.not_entails`、`gfp_step_viability_iff_cert`（*1-bit 存续边界证书，区别于多态商同余*）、`closed_iff_process_invariant`。
