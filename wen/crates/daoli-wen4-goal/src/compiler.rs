@@ -19,6 +19,11 @@ use daoli_kernel_v2::{
     RoleSlot, Term, WallTaint,
 };
 
+use crate::combinator::{
+    build_yu_precond_header, compile_suo_or_zhe_to_ucic, find_yu_discarded_violation,
+    lower_to_comb_expr, parse_yu_decl, CombExpr, CombSymbolTable, FocusOrigin, FocusResolution,
+    FocusStack, YuBridgeRecord,
+};
 use crate::lex::{segment_top_level_skip_bodies, RawTopItem};
 use crate::prelude::{
     and_ty, apps, bool_ty, eq_ty, install_goal_prelude_v2, le_ty, lt_ty, nat, nat_lit, not_ty,
@@ -73,6 +78,10 @@ pub struct GoalCompiler {
     module_taint: WallTaint,
     active_epoch_taint: WallTaint,
     goal_frames: Vec<(String, GoalFrameV2, Vec<u8>)>,
+    comb_syms: CombSymbolTable,
+    focus: FocusStack,
+    yu_bridges: Vec<YuBridgeRecord>,
+    yu_object_tags: BTreeMap<String, String>,
 }
 
 impl GoalCompiler {
@@ -100,6 +109,10 @@ impl GoalCompiler {
             module_taint: WallTaint::pure_s1(),
             active_epoch_taint: WallTaint::pure_s1(),
             goal_frames: Vec::new(),
+            comb_syms: CombSymbolTable::default(),
+            focus: FocusStack::new(),
+            yu_bridges: Vec::new(),
+            yu_object_tags: BTreeMap::new(),
         })
     }
 
@@ -232,6 +245,7 @@ impl GoalCompiler {
             exec_decls: self.exec_decls,
             chronicle_nodes: self.chronicle_nodes,
             open_operators: self.open_operators,
+            yu_bridges: self.yu_bridges,
         })
     }
 
@@ -285,9 +299,24 @@ impl GoalCompiler {
             return Ok(());
         }
         if let Some(rest) = s.strip_prefix("立映曰").or_else(|| s.strip_prefix("立境曰")) {
-            let name = String::from(rest.split('，').next().unwrap_or("").trim());
+            let mut parts = rest.split('，');
+            let name = String::from(parts.next().unwrap_or("").trim());
+            let mut dom = String::new();
+            let mut cod = String::new();
+            for p in parts {
+                if let Some(after_zi) = p.trim().strip_prefix('自') {
+                    if let Some(zhi) = after_zi.find('至') {
+                        dom = String::from(after_zi[..zhi].trim());
+                        cod = String::from(after_zi[zhi + '至'.len_utf8()..].trim());
+                    }
+                }
+            }
+            self.comb_syms.register_morphism(&name, &dom, &cod);
             self.morphisms.push(name);
             return Ok(());
+        }
+        if let Some(rest) = s.strip_prefix("立喻曰") {
+            return self.register_yu_bridge(rest);
         }
         if let Some(rest) = s.strip_prefix("立定曰") {
             return self.register_def(rest);
@@ -410,10 +439,11 @@ impl GoalCompiler {
             return Ok(());
         }
 
-        // Track C causal / atlas / sandbox sentence
+        // Track C causal / atlas / sandbox / `喻` application sentence
         if s.contains("隶验") {
             self.module_taint = self.module_taint.join(WallTaint::s2());
         }
+        self.process_combinator_action_sentence(s)?;
         let kind = if s.starts_with('覆') {
             ChronicleNodeKind::AtlasCover
         } else {
@@ -425,6 +455,143 @@ impl GoalCompiler {
             head_label: String::from("行"),
             body: String::from(s),
         });
+        Ok(())
+    }
+
+    fn register_yu_bridge(&mut self, rest: &str) -> Result<(), Wen4GoalError> {
+        let parsed = parse_yu_decl(rest, self.active_epoch_taint).map_err(|code| {
+            Wen4GoalError::new(code, format!("malformed 立喻曰 declaration: {}", rest))
+        })?;
+        let bridge_id = self.alloc_id();
+        let src_ty = self
+            .resolve_carrier_term(&parsed.source_domain)
+            .unwrap_or_else(nat);
+        let tgt_ty = self
+            .resolve_carrier_term(&parsed.target_domain)
+            .unwrap_or_else(nat);
+        let bridge_ty = Term::arrow(src_ty, tgt_ty);
+
+        // Populate `discarded_consts` from declared record projections and defs so `daoli-kernel-v2`
+        // enforces `E-YU-BEYOND-BOUND` structurally independent of α-renaming!
+        let mut discarded_consts: Vec<ConstId> = Vec::new();
+        for dim in &parsed.discarded_lieyun {
+            for dom_name in [&parsed.source_domain, &parsed.target_domain] {
+                if let Some(rec) = self.records.get(dom_name) {
+                    for (fname, _, proj_cid) in &rec.fields {
+                        if fname == dim && !discarded_consts.contains(proj_cid) {
+                            discarded_consts.push(*proj_cid);
+                        }
+                    }
+                }
+            }
+            if let Some(def) = self.defs.get(dim) {
+                if let Some(cid) = def.cid {
+                    if !discarded_consts.contains(&cid) {
+                        discarded_consts.push(cid);
+                    }
+                }
+            }
+        }
+
+        let record = YuBridgeRecord {
+            id: bridge_id,
+            name: parsed.name.clone(),
+            source_domain: parsed.source_domain.clone(),
+            target_domain: parsed.target_domain.clone(),
+            preserved_qi: parsed.preserved_qi.clone(),
+            discarded_lieyun: parsed.discarded_lieyun.clone(),
+            discarded_consts: discarded_consts.clone(),
+            lax_slack: parsed.lax_slack.clone(),
+            taint: parsed.wall_taint,
+        };
+        let precond = build_yu_precond_header(&record);
+
+        self.env.add_decl(
+            DeclInputV2::AnalogyBridge {
+                id: bridge_id,
+                name: format!("w4_yu_{}", bridge_id),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: parsed.wall_taint,
+                precond,
+                ty: bridge_ty,
+                source_domain: parsed.source_domain,
+                target_domain: parsed.target_domain,
+                preserved_qi: parsed.preserved_qi,
+                discarded_lieyun: parsed.discarded_lieyun,
+                discarded_consts,
+            },
+            &mut self.budget,
+        )?;
+
+        self.module_taint = self.module_taint.join(parsed.wall_taint);
+        self.comb_syms.register_yu(&record.name);
+        self.yu_bridges.push(record);
+        Ok(())
+    }
+
+    fn process_combinator_action_sentence(&mut self, raw: &str) -> Result<(), Wen4GoalError> {
+        let comb = lower_to_comb_expr(raw, &self.comb_syms, false);
+        self.apply_comb_action_effects(&comb, raw)
+    }
+
+    fn apply_comb_action_effects(&mut self, expr: &CombExpr, raw: &str) -> Result<(), Wen4GoalError> {
+        match expr {
+            CombExpr::Seq(steps) => {
+                for st in steps {
+                    self.apply_comb_action_effects(st, raw)?;
+                }
+            }
+            CombExpr::YuApply {
+                yu_name,
+                target_alias,
+                ..
+            } => {
+                if let Some(yu) = self.yu_bridges.iter().find(|y| &y.name == yu_name).cloned() {
+                    if let Some(alias) = target_alias {
+                        self.yu_object_tags.insert(alias.clone(), yu.name.clone());
+                        self.focus.push_entry(
+                            alias.clone(),
+                            yu.target_domain.clone(),
+                            1,
+                            FocusOrigin::MediatedResult,
+                        );
+                        self.comb_syms.register_atom(alias);
+                    }
+                }
+            }
+            CombExpr::LocalLet { name, value } => {
+                if let CombExpr::Atom(src_name) = value.as_ref() {
+                    if let Some(yu_name) = self.yu_object_tags.get(src_name).cloned() {
+                        self.yu_object_tags.insert(name.clone(), yu_name);
+                    }
+                }
+                self.focus.push_entry(
+                    name.clone(),
+                    String::new(),
+                    1,
+                    FocusOrigin::LocalLet,
+                );
+                self.comb_syms.register_atom(name);
+            }
+            _ => {}
+        }
+        // Check action-level `喻逾其界` on any tagged target object `<obj>之<discarded_dim>`!
+        for (obj, yu_name) in &self.yu_object_tags {
+            if raw.contains(obj.as_str()) {
+                if let Some(yu) = self.yu_bridges.iter().find(|y| &y.name == yu_name) {
+                    if let Some(dim) = find_yu_discarded_violation(raw, yu) {
+                        return Err(Wen4GoalError::new(
+                            "E-YU-BEYOND-BOUND",
+                            format!(
+                                "喻逾其界: '{}' governed by '{}' referenced discarded fiber '{}'",
+                                obj, yu.name, dim
+                            ),
+                        ));
+                    }
+                }
+            }
+        }
         Ok(())
     }
 
@@ -511,6 +678,7 @@ impl GoalCompiler {
             field_infos.push((fname.clone(), fty_name.clone(), proj_id));
         }
 
+        self.comb_syms.register_record(name, fields);
         self.records.insert(
             String::from(name),
             RecordInfo {
@@ -716,6 +884,7 @@ impl GoalCompiler {
                 },
                 &mut self.budget,
             )?;
+            self.comb_syms.register_operator(&name, &params);
             self.open_operators.push(OpenOperatorDecl {
                 decl_id: id,
                 name: name.clone(),
@@ -727,6 +896,22 @@ impl GoalCompiler {
             });
             self.defs.insert(name, DefInfo { body, cid: Some(id) });
             return Ok(());
+        }
+
+        if body.is_none() {
+            if let Some(ref ty_name) = explicit_ty {
+                self.focus.push_entry(
+                    name.clone(),
+                    ty_name.clone(),
+                    1,
+                    FocusOrigin::ObjectDecl,
+                );
+            }
+        }
+        if !params.is_empty() {
+            self.comb_syms.register_operator(&name, &params);
+        } else {
+            self.comb_syms.register_atom(&name);
         }
 
         // Match exact `ConstId` allocation of `daoli-wen4-elab` for concrete vocabulary defs!
@@ -1183,9 +1368,12 @@ impl GoalCompiler {
         Ok(())
     }
 
-    /// Enforce explicit `之` projection (`G-ATK-7` `E-WEN4-MISSING-ZHI`) and unique `其` resolution (`E-WEN4-PRONOUN-AMBIG`).
-    fn check_goal_lexical_laws(&self, goal_clause: &str) -> Result<(), Wen4GoalError> {
+    /// Enforce explicit `之` projection (`G-ATK-7` `E-WEN4-MISSING-ZHI`) and unique `其` resolution
+    /// via deterministic `FocusStack` (`临`, `E-WEN4-PRONOUN-AMBIG`).
+    fn check_goal_lexical_laws(&mut self, goal_clause: &str) -> Result<(), Wen4GoalError> {
         let mut domain_binders: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        self.focus.push_frame();
+
         let mut rest = goal_clause;
         while let Some(pos) = rest.find('凡') {
             let after = &rest[pos + '凡'.len_utf8()..];
@@ -1195,6 +1383,8 @@ impl GoalCompiler {
             let clause = after[..end].trim();
             let mut parsed = Vec::new();
             parse_typed_binders_into(clause, &mut parsed);
+            self.focus
+                .push_equal_weight_group(&parsed, FocusOrigin::QuantifierBinder);
             for (v, d) in parsed {
                 domain_binders.entry(d).or_default().push(v);
             }
@@ -1208,6 +1398,7 @@ impl GoalCompiler {
                     for (fname, _, _) in &rec_info.fields {
                         let bad_compound = format!("{}{}", v, fname);
                         if goal_clause.contains(&bad_compound) {
+                            self.focus.pop_frame();
                             return Err(Wen4GoalError::new(
                                 "E-WEN4-MISSING-ZHI",
                                 format!("implicit field compound '{}' requires explicit '之'", bad_compound),
@@ -1218,42 +1409,50 @@ impl GoalCompiler {
             }
         }
 
-        // Law 3 (`E-WEN4-PRONOUN-AMBIG`): `其之<field>` must match a unique preceding same-domain binder.
+        // Law 3 (`E-WEN4-PRONOUN-AMBIG`): resolve `其之<field>` deterministically against `临` (`FocusStack`).
         let mut cursor = goal_clause;
         while let Some(qi_pos) = cursor.find("其之") {
             let after = &cursor[qi_pos + "其之".len()..];
-            let mut candidates: Vec<String> = Vec::new();
-            let mut field_is_declared = false;
-            for (rec_name, rec_info) in &self.records {
-                if rec_info
-                    .fields
-                    .iter()
-                    .any(|(f, _, _)| after.starts_with(f.as_str()))
+            let matched_field: Option<String> = self
+                .comb_syms
+                .records
+                .values()
+                .flat_map(|fs| fs.iter())
+                .filter(|f| after.starts_with(f.as_str()))
+                .max_by_key(|f| f.len())
+                .cloned();
+            if let Some(fname) = matched_field {
+                match self
+                    .focus
+                    .resolve_focus(None, Some(fname.as_str()), &self.comb_syms.records)
                 {
-                    field_is_declared = true;
-                    if let Some(vars) = domain_binders.get(rec_name) {
-                        candidates.extend(vars.iter().cloned());
+                    FocusResolution::Unique(_) => {}
+                    FocusResolution::Ambiguous(cands) => {
+                        let names: Vec<String> = cands.into_iter().map(|c| c.name).collect();
+                        self.focus.pop_frame();
+                        return Err(Wen4GoalError::new(
+                            "E-WEN4-PRONOUN-AMBIG",
+                            format!(
+                                "pronoun '其' ambiguously matches {} equal-weight binders ({:?})",
+                                names.len(),
+                                names
+                            ),
+                        ));
+                    }
+                    FocusResolution::Missing => {
+                        if !goal_clause.contains('凡') {
+                            self.focus.pop_frame();
+                            return Err(Wen4GoalError::new(
+                                "E-WEN4-PRONOUN-AMBIG",
+                                "pronoun '其' has zero matching preceding binders",
+                            ));
+                        }
                     }
                 }
             }
-            if candidates.len() >= 2 {
-                return Err(Wen4GoalError::new(
-                    "E-WEN4-PRONOUN-AMBIG",
-                    format!(
-                        "pronoun '其' ambiguously matches {} same-domain binders ({:?})",
-                        candidates.len(),
-                        candidates
-                    ),
-                ));
-            }
-            if field_is_declared && candidates.is_empty() && !goal_clause.contains('凡') {
-                return Err(Wen4GoalError::new(
-                    "E-WEN4-PRONOUN-AMBIG",
-                    "pronoun '其' has zero matching preceding binders",
-                ));
-            }
             cursor = after;
         }
+        self.focus.pop_frame();
         Ok(())
     }
 
@@ -1354,6 +1553,50 @@ impl GoalCompiler {
             );
         }
 
+        // Check first-class `喻` lax functor bridge reference & `E-YU-BEYOND-BOUND` enforcement
+        if let Some(yu) = self.find_referenced_yu_bridge(goal_clause) {
+            if let Some(bad_dim) = find_yu_discarded_violation(goal_clause, &yu) {
+                return Err(Wen4GoalError::new(
+                    "E-YU-BEYOND-BOUND",
+                    format!(
+                        "喻逾其界: theorem '{}' via '{}' touches discarded fiber '{}'",
+                        name, yu.name, bad_dim
+                    ),
+                ));
+            }
+            let yu_precond = PrecondHeader::with_expr(PrecondExpr::and(vec![
+                expected_precond.expr,
+                PrecondExpr::yu_dual_ledger(
+                    yu.name.clone(),
+                    yu.preserved_qi.clone(),
+                    yu.discarded_lieyun.clone(),
+                ),
+            ]));
+            let expected_ty = self.build_yu_goal_type(&yu, goal_clause);
+            let root_id = self.alloc_id();
+            return self.emit_checked_goal_frame(
+                name,
+                root_id,
+                0,
+                yu.taint.join(self.active_epoch_taint),
+                yu_precond,
+                expected_ty,
+            );
+        }
+
+        // Check `所` / `者` combinator theorem goal (`SuoAdjoint` / `ZheCompress`)
+        if let Some(comb_ty) = self.try_build_suo_zhe_goal_type(goal_clause) {
+            let root_id = self.alloc_id();
+            return self.emit_checked_goal_frame(
+                name,
+                root_id,
+                0,
+                self.active_epoch_taint,
+                expected_precond,
+                comb_ty,
+            );
+        }
+
         let (level_params, taint, expected_ty) = self.build_goal_type(goal_clause)?;
         let root_id = self.alloc_id();
         self.emit_checked_goal_frame(
@@ -1364,6 +1607,94 @@ impl GoalCompiler {
             expected_precond,
             expected_ty,
         )
+    }
+
+    fn find_referenced_yu_bridge(&self, text: &str) -> Option<YuBridgeRecord> {
+        for yu in &self.yu_bridges {
+            if text.contains(yu.name.as_str()) {
+                return Some(yu.clone());
+            }
+        }
+        for (obj, yu_name) in &self.yu_object_tags {
+            if text.contains(obj.as_str()) {
+                if let Some(yu) = self.yu_bridges.iter().find(|y| &y.name == yu_name) {
+                    return Some(yu.clone());
+                }
+            }
+        }
+        None
+    }
+
+    fn build_yu_goal_type(&self, yu: &YuBridgeRecord, goal_clause: &str) -> Term {
+        let src_ty = self
+            .resolve_carrier_term(&yu.source_domain)
+            .unwrap_or_else(nat);
+        let tgt_ty = self
+            .resolve_carrier_term(&yu.target_domain)
+            .unwrap_or_else(nat);
+        let bridge_app = Term::app(Term::const_simple(yu.id), Term::Var(0));
+
+        if let Some(rec) = self.records.get(&yu.target_domain) {
+            // Find the longest matching field name mentioned in `goal_clause`
+            let mut matched: Option<&(String, String, ConstId)> = None;
+            for f in &rec.fields {
+                if goal_clause.contains(f.0.as_str())
+                    && matched.map_or(true, |m| f.0.len() > m.0.len())
+                {
+                    matched = Some(f);
+                }
+            }
+            if let Some((_, fty_name, proj_cid)) = matched {
+                let f_ty = self.resolve_carrier_term(fty_name).unwrap_or_else(nat);
+                let proj_app = Term::app(Term::const_simple(*proj_cid), bridge_app);
+                let body = if goal_clause.contains("不逾") && f_ty == nat() {
+                    le_ty(proj_app.clone(), proj_app)
+                } else {
+                    eq_ty(Level::one(), f_ty, proj_app.clone(), proj_app)
+                };
+                return Term::pi(RoleSlot::Value, src_ty, body);
+            }
+        }
+
+        // Default pure `AnalogyBridge` image reflexivity: `∀ (x : Src), DEq Tgt (yu x) (yu x)`
+        Term::pi(
+            RoleSlot::Value,
+            src_ty,
+            eq_ty(Level::one(), tgt_ty, bridge_app.clone(), bridge_app),
+        )
+    }
+
+    fn try_build_suo_zhe_goal_type(&self, goal_clause: &str) -> Option<Term> {
+        let (binders, body) = parse_leading_binders_and_body(goal_clause);
+        // Only activate for explicit `所<V>` or `<P>者` combinator goals outside standard M0-M5 forms
+        if binders.len() != 1 || self.universe_header.quote_seams.first().is_some() {
+            return None;
+        }
+        let (_, dom_name) = &binders[0];
+        let carrier_ty = self.resolve_carrier_term(dom_name)?;
+        // Check for `<P>者` matching a registered unary predicate def or `所<V>` matching a morphism/pred
+        if let Some((def_name, def_info)) = self.defs.iter().find(|(dn, di)| {
+            di.cid.is_some()
+                && (body.contains(&format!("{}者", dn)) || body.contains(&format!("所{}", dn)))
+        }) {
+            let pred_cid = def_info.cid?;
+            let comb = if body.contains(&format!("{}者", def_name)) {
+                lower_to_comb_expr(&format!("{}者", def_name), &self.comb_syms, false)
+            } else {
+                lower_to_comb_expr(&format!("所{}", def_name), &self.comb_syms, false)
+            };
+            let pred_term = Term::const_simple(pred_cid);
+            let exists_prop =
+                compile_suo_or_zhe_to_ucic(&comb, carrier_ty.clone(), pred_term.clone(), CID_EXISTS);
+            // `∀ (x : Carrier), P x -> Exists Carrier P`
+            let hyp_ty = Term::app(pred_term, Term::Var(0));
+            return Some(Term::pi(
+                RoleSlot::Value,
+                carrier_ty,
+                Term::pi(RoleSlot::Premise, hyp_ty, exists_prop),
+            ));
+        }
+        None
     }
 
     fn emit_checked_goal_frame(

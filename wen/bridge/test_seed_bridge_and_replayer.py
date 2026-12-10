@@ -13,6 +13,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import random
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,7 @@ _WEN_ROOT: Path = _SELF_PATH.parents[1]
 _REPO_ROOT: Path = _SELF_PATH.parents[2]
 _BRIDGE_PATH: Path = _WEN_ROOT / "bridge" / "seed_bridge.py"
 _REPLAYER_PATH: Path = _WEN_ROOT / "referee-py" / "wen_witness_replay.py"
+_ALGEBRA_YU_VERIFIER_PATH: Path = _WEN_ROOT / "tests" / "wen4_algebra_yu_corpus" / "verify_wen4_algebra_yu_corpus.py"
 _HOME_PREFIX: str = "/" + "Users" + "/"
 _BANNED_WORDS: tuple[str, ...] = (
     "\u821f", "\u8231", "\u706f\u6cb9", "\u5b98\u7c3f", "\u4e09\u4ead", "\u6668\u949f",
@@ -99,6 +101,8 @@ class StaticHygieneTests(unittest.TestCase):
         self._check_python_file(_BRIDGE_PATH)
         self._check_python_file(_REPLAYER_PATH)
         self._check_python_file(_SELF_PATH)
+        if _ALGEBRA_YU_VERIFIER_PATH.is_file():
+            self._check_python_file(_ALGEBRA_YU_VERIFIER_PATH)
 
 
 class LegacyWitnessCompatibilityTests(unittest.TestCase):
@@ -1158,6 +1162,665 @@ class SeedBridgeTests(unittest.TestCase):
                     r15 = sess.stats("stats")
                     self.assertEqual((r10["op"], r11["op"], r15["op"]), (10, 11, 15))
         self.assertEqual([it["op"] for it in sent_lines], [10, 11, 15])
+
+
+class CombinatorAndYuParityTests(unittest.TestCase):
+    """Positive, tamper, 20-round α-invariance, and exact-Fraction tests for Combinator & `喻`."""
+
+    def test_combinator_eval_positive_and_tamper(self) -> None:
+        # 1. Unique max-(scope_depth, weight) resolution (`定`) for `qi`
+        unique_qi = {
+            "kind": "combinator_eval",
+            "comb_op": "CausativeLift",
+            "domain_fields": {"DomForce": ["supply_line", "reserve"], "DomVessel": ["cap"]},
+            "focus_stack": [
+                [{"name": "outer_force", "domain": "DomForce", "weight": 1, "scope_depth": 0}],
+                [{"name": "inner_force", "domain": "DomForce", "weight": 1, "scope_depth": 1}],
+            ],
+            "query": {"kind": "qi", "domain_hint": "DomForce", "field_hint": "supply_line"},
+            "expected_verdict": "定",
+            "expected_resolved": "inner_force",
+            "expected_candidates": ["inner_force"],
+            "expected_error_code": None,
+            "write_footprint": {"allowed_roots": ["GoalRoot", "CausalRoot"]},
+        }
+        res_u = verify_witness(unique_qi)
+        self.assertTrue(res_u.ok, res_u.reason)
+
+        # 2. Unique higher-weight within same scope (`定`) for `ellipsis`
+        unique_ellipsis = {
+            "kind": "combinator_eval",
+            "comb_op": "ZeroEllipsis",
+            "focus_stack": [
+                [
+                    {"name": "vessel_low", "domain": "DomVessel", "weight": 1, "scope_depth": 1},
+                    {"name": "vessel_high", "domain": "DomVessel", "weight": 2, "scope_depth": 1},
+                ]
+            ],
+            "query": {"kind": "ellipsis", "domain_hint": "DomVessel", "field_hint": None},
+            "expected_verdict": "定",
+            "expected_resolved": "vessel_high",
+            "expected_candidates": ["vessel_high"],
+            "write_footprint": {"allowed_roots": ["GoalRoot"]},
+        }
+        self.assertTrue(verify_witness(unique_ellipsis).ok)
+
+        # 3. Equal-weight same-scope tie (`凡甲器、乙器属器`) -> honest `缺 [E-WEN4-PRONOUN-AMBIG]`
+        tied_qi = {
+            "kind": "combinator_eval",
+            "comb_op": "AnaphorQi",
+            "focus_stack": [
+                [
+                    {"name": "vessel_a", "domain": "DomVessel", "weight": 1, "scope_depth": 1},
+                    {"name": "vessel_b", "domain": "DomVessel", "weight": 1, "scope_depth": 1},
+                ]
+            ],
+            "query": {"kind": "qi", "domain_hint": "DomVessel", "field_hint": None},
+            "expected_verdict": "缺",
+            "expected_resolved": None,
+            "expected_candidates": ["vessel_a", "vessel_b"],
+            "expected_error_code": "E-WEN4-PRONOUN-AMBIG",
+            "write_footprint": {"allowed_roots": ["GoalRoot", "ClaimRoot"]},
+        }
+        res_t = verify_witness(tied_qi)
+        self.assertTrue(res_t.ok, res_t.reason)
+
+        # 4. Missing candidate -> `缺`
+        missing_ellipsis = {
+            "kind": "combinator_eval",
+            "comb_op": "ZeroEllipsis",
+            "focus_stack": [[{"name": "other_ent", "domain": "DomOther", "weight": 1, "scope_depth": 0}]],
+            "query": {"kind": "ellipsis", "domain_hint": "DomVessel", "field_hint": None},
+            "expected_verdict": "缺",
+            "expected_resolved": None,
+            "expected_candidates": [],
+            "expected_error_code": "MISSING_ELLIPSIS_TARGET",
+            "write_footprint": {"allowed_roots": ["GoalRoot", "ClaimRoot"]},
+        }
+        self.assertTrue(verify_witness(missing_ellipsis).ok)
+
+        # Tamper A: breaking equal-weight tie by order (`定` + picking first candidate) -> REJECT!
+        tie_broken = {
+            **tied_qi,
+            "expected_verdict": "定",
+            "expected_resolved": "vessel_a",
+            "expected_candidates": ["vessel_a"],
+            "expected_error_code": None,
+        }
+        self.assertFalse(verify_witness(tie_broken).ok)
+
+        # Tamper B: claiming `缺` on unique max-tier focus -> REJECT!
+        false_ambig = {**unique_qi, "expected_verdict": "缺", "expected_resolved": None}
+        self.assertFalse(verify_witness(false_ambig).ok)
+
+        # Tamper C: wrong candidate list -> REJECT!
+        wrong_cands = {**tied_qi, "expected_candidates": ["vessel_a", "vessel_c"]}
+        self.assertFalse(verify_witness(wrong_cands).ok)
+
+        # Tamper D: unknown StateRoot or opaque bitmask in write_footprint -> REJECT!
+        bad_root = {**unique_qi, "write_footprint": {"allowed_roots": ["BogusRoot"]}}
+        self.assertFalse(verify_witness(bad_root).ok)
+        opaque_fp = {**unique_qi, "write_footprint": {"root_mask10": 5}}
+        self.assertFalse(verify_witness(opaque_fp).ok)
+
+        # Tamper E: float smuggled into weight -> REJECT!
+        float_weight = copy.deepcopy(unique_qi)
+        float_weight["focus_stack"][1][0]["weight"] = int("3") / int("2")
+        self.assertFalse(verify_witness(float_weight).ok)
+
+        # Tamper F: wrong error code on tied `缺` -> REJECT!
+        bad_ec = {**tied_qi, "expected_error_code": "MISSING_ELLIPSIS_TARGET"}
+        self.assertFalse(verify_witness(bad_ec).ok)
+
+    def test_yu_lax_functor_three_regimes_composition_and_tamper(self) -> None:
+        # All 3 canonical regimes + composition monotonicity (`yu2 ∘ yu1`)
+        three_regimes = {
+            "kind": "yu_lax_functor",
+            "ledgers": [
+                {
+                    "yu_name": "yu_continuum",
+                    "source_domain": "MicroGasDom",
+                    "target_domain": "ContinuumDom",
+                    "preserved_qi": ["macro_pv", "momentum_scale"],
+                    "discarded_lieyun": ["discrete_collision", "viscous_drain"],
+                    "lax_slack": "1/100",
+                    "info_polarity": "▼",
+                },
+                {
+                    "yu_name": "yu_commons_rl",
+                    "source_domain": "CommonsDom",
+                    "target_domain": "PolicyRewardDom",
+                    "preserved_qi": ["p2_drain_floor", "reserve_bound"],
+                    "discarded_lieyun": ["bio_regen_limit", "irreversible_collapse"],
+                    "lax_slack": "1/10",
+                    "info_polarity": "▼",
+                },
+                {
+                    "yu_name": "yu_affect_flame",
+                    "source_domain": "FlameDom",
+                    "target_domain": "AffectDom",
+                    "preserved_qi": ["intensity", "cooling_trend"],
+                    "discarded_lieyun": ["mass_conservation", "physical_ash"],
+                    "lax_slack": "1/10",
+                    "info_polarity": "▼",
+                },
+            ],
+            "compose_pair": None,
+            "downstream_queries": [
+                {"yu_name": "yu_continuum", "dim": "macro_pv", "expected_verdict": "定", "expected_error_code": None},
+                {"yu_name": "yu_continuum", "dim": "discrete_collision", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+                {"yu_name": "yu_commons_rl", "dim": "p2_drain_floor", "expected_verdict": "定", "expected_error_code": None},
+                {"yu_name": "yu_commons_rl", "dim": "bio_regen_limit", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+                {"yu_name": "yu_affect_flame", "dim": "intensity", "expected_verdict": "定", "expected_error_code": None},
+                {"yu_name": "yu_affect_flame", "dim": "mass_conservation", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+            ],
+        }
+        res_3 = verify_witness(three_regimes)
+        self.assertTrue(res_3.ok, res_3.reason)
+
+        # Composition witness: yu2 ∘ yu1 with shrinking preserved_qi, monotonic discarded union, subadditive Fraction slack
+        comp_witness = {
+            "kind": "yu_lax_functor",
+            "ledgers": [
+                {
+                    "yu_name": "yu_step1",
+                    "source_domain": "DomA",
+                    "target_domain": "DomB",
+                    "preserved_qi": ["inv_p1", "inv_p2"],
+                    "discarded_lieyun": ["loss_d1"],
+                    "lax_slack": "1/10",
+                    "dim_map": [["inv_p1", "mid_p1"], ["inv_p2", "mid_p2"]],
+                },
+                {
+                    "yu_name": "yu_step2",
+                    "source_domain": "DomB",
+                    "target_domain": "DomC",
+                    "preserved_qi": ["mid_p1"],
+                    "discarded_lieyun": ["mid_p2", "loss_d2"],
+                    "lax_slack": "1/10",
+                },
+                {
+                    "yu_name": "yu_comp",
+                    "source_domain": "DomA",
+                    "target_domain": "DomC",
+                    "preserved_qi": ["inv_p1"],
+                    "discarded_lieyun": ["loss_d1", "inv_p2", "loss_d2"],
+                    "lax_slack": "1/5",
+                },
+            ],
+            "compose_pair": ["yu_step1", "yu_step2"],
+            "composed_name": "yu_comp",
+            "downstream_queries": [
+                {"yu_name": "yu_comp", "dim": "inv_p1", "expected_verdict": "定", "expected_error_code": None},
+                {"yu_name": "yu_comp", "dim": "loss_d1", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+                {"yu_name": "yu_comp", "dim": "inv_p2", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+                {"yu_name": "yu_comp", "dim": "loss_d2", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+            ],
+        }
+        res_c = verify_witness(comp_witness)
+        self.assertTrue(res_c.ok, res_c.reason)
+
+        # Tamper 1: bypass `喻逾其界` by claiming `定` on discarded dimension -> REJECT!
+        bypass_yu = copy.deepcopy(three_regimes)
+        bypass_yu["downstream_queries"][5]["expected_verdict"] = "定"
+        bypass_yu["downstream_queries"][5]["expected_error_code"] = None
+        self.assertFalse(verify_witness(bypass_yu).ok)
+
+        # Tamper 2: `悖` without `E-YU-BEYOND-BOUND` on discarded dimension -> REJECT!
+        wrong_err = copy.deepcopy(three_regimes)
+        wrong_err["downstream_queries"][1]["expected_error_code"] = "SOME_OTHER_ERR"
+        self.assertFalse(verify_witness(wrong_err).ok)
+
+        # Tamper 3: overlap between preserved_qi and discarded_lieyun -> REJECT!
+        overlap_led = copy.deepcopy(three_regimes)
+        overlap_led["ledgers"][0]["discarded_lieyun"].append("macro_pv")
+        self.assertFalse(verify_witness(overlap_led).ok)
+
+        # Tamper 4: composition drops `loss_d1` (violates monotonic union) -> REJECT!
+        dropped_loss = copy.deepcopy(comp_witness)
+        dropped_loss["ledgers"][2]["discarded_lieyun"] = ["inv_p2", "loss_d2"]
+        dropped_loss["downstream_queries"] = [q for q in dropped_loss["downstream_queries"] if q["dim"] != "loss_d1"]
+        self.assertFalse(verify_witness(dropped_loss).ok)
+
+        # Tamper 5: composition inflates preserved_qi (`inv_p2` smuggled back) -> REJECT!
+        inflated_qi = copy.deepcopy(comp_witness)
+        inflated_qi["ledgers"][2]["preserved_qi"] = ["inv_p1", "inv_p2"]
+        inflated_qi["ledgers"][2]["discarded_lieyun"] = ["loss_d1", "loss_d2"]
+        self.assertFalse(verify_witness(inflated_qi).ok)
+
+        # Tamper 6: composition violates subadditive Fraction slack (`1/4 > 1/10 + 1/10 = 1/5`) -> REJECT!
+        over_slack = copy.deepcopy(comp_witness)
+        over_slack["ledgers"][2]["lax_slack"] = "1/4"
+        self.assertFalse(verify_witness(over_slack).ok)
+
+        # Tamper 7: decimal float string `"0.1"` or negative slack -> REJECT!
+        dec_slack = copy.deepcopy(three_regimes)
+        dec_slack["ledgers"][0]["lax_slack"] = "0.01"
+        self.assertFalse(verify_witness(dec_slack).ok)
+        neg_slack = copy.deepcopy(three_regimes)
+        neg_slack["ledgers"][0]["lax_slack"] = "-1/10"
+        self.assertFalse(verify_witness(neg_slack).ok)
+
+        # Tamper 8: lossy ledger pretending to be conservative `"≡"` -> REJECT!
+        fake_cons = copy.deepcopy(three_regimes)
+        fake_cons["ledgers"][0]["info_polarity"] = "≡"
+        self.assertFalse(verify_witness(fake_cons).ok)
+
+        # Tamper 9: non-composable domain mismatch -> REJECT!
+        bad_comp_dom = copy.deepcopy(comp_witness)
+        bad_comp_dom["ledgers"][1]["source_domain"] = "DomMismatch"
+        self.assertFalse(verify_witness(bad_comp_dom).ok)
+
+    def test_replay_full_glyph_deltas_yu_and_combinator_extensions_positive_and_tamper(self) -> None:
+        s0 = {
+            "roots": {r: {} for r in wen_witness_replay.CANONICAL_STATE_ROOTS_10},
+            "zi_channels": {},
+            "lin_stack": [],
+        }
+        s1 = copy.deepcopy(s0)
+        s1["roots"]["EnvRoot"] = {"yu": "yu_alpha"}
+        s1["roots"]["GoalRoot"] = {"focus": ["ent_target"]}
+        s2 = copy.deepcopy(s1)
+        s2["roots"]["ClaimRoot"] = {"verdict": "悖", "error_code": "E-YU-BEYOND-BOUND"}
+        s3 = copy.deepcopy(s2)
+        s3["roots"]["ClaimRoot"] = {"verdict": "缺", "error_code": "E-WEN4-PRONOUN-AMBIG"}
+
+        step0_register = {
+            "glyph": "喻",
+            "info_polarity": "▼",
+            "pre_hash": compute_state_sha256(s0),
+            "post_hash": compute_state_sha256(s1),
+            "footprint": {"roots": ["EnvRoot", "GoalRoot"], "zi_writes": [], "chan_writes": []},
+            "accounts": {
+                "ΔΦ": {"verdict": "定"},
+                "Δ信": {
+                    "yu_ledger": {
+                        "yu_name": "yu_alpha",
+                        "source_domain": "DomSrc",
+                        "target_domain": "DomDst",
+                        "preserved_qi": ["dim_keep"],
+                        "discarded_lieyun": ["dim_drop"],
+                        "lax_slack": "1/10",
+                        "dim_map": [["dim_keep", "dim_keep"]],
+                    },
+                    "yu_boundary_violation": None,
+                },
+                "Δ变": {
+                    "combinator_focus_events": [
+                        {
+                            "action": "push",
+                            "origin": "MediatedResult",
+                            "candidates": ["ent_target"],
+                            "resolved": "ent_target",
+                            "scope_depth": 1,
+                            "weight": 1,
+                        },
+                        {
+                            "action": "resolve_unique",
+                            "origin": "AnaphorQi",
+                            "candidates": ["ent_target"],
+                            "resolved": "ent_target",
+                            "scope_depth": 1,
+                            "weight": 1,
+                        },
+                    ]
+                },
+                "Δ子": {"shielded_peers": []},
+            },
+            "root_updates": {
+                "EnvRoot": {"yu": "yu_alpha"},
+                "GoalRoot": {"focus": ["ent_target"]},
+            },
+        }
+        step1_violation = {
+            "glyph": "喻",
+            "info_polarity": "⚡",
+            "pre_hash": compute_state_sha256(s1),
+            "post_hash": compute_state_sha256(s2),
+            "footprint": {"roots": ["ClaimRoot"], "zi_writes": [], "chan_writes": []},
+            "accounts": {
+                "ΔΦ": {"verdict": "悖"},
+                "Δ信": {
+                    "error_code": "E-YU-BEYOND-BOUND",
+                    "yu_ledger": None,
+                    "yu_boundary_violation": {
+                        "error_code": "E-YU-BEYOND-BOUND",
+                        "label": "喻逾其界",
+                        "yu_name": "yu_alpha",
+                        "target_entity": "ent_target",
+                        "offending_dim": "dim_drop",
+                        "discarded_lieyun": ["dim_drop"],
+                        "preserved_qi": ["dim_keep"],
+                    },
+                },
+                "Δ变": {"combinator_focus_events": []},
+                "Δ子": {"shielded_peers": []},
+            },
+            "root_updates": {
+                "ClaimRoot": {"verdict": "悖", "error_code": "E-YU-BEYOND-BOUND"},
+            },
+        }
+        step2_ambig = {
+            "glyph": "其",
+            "info_polarity": "◇",
+            "pre_hash": compute_state_sha256(s2),
+            "post_hash": compute_state_sha256(s3),
+            "footprint": {"roots": ["ClaimRoot"], "zi_writes": [], "chan_writes": []},
+            "accounts": {
+                "ΔΦ": {"verdict": "缺"},
+                "Δ信": {"error_code": "E-WEN4-PRONOUN-AMBIG"},
+                "Δ变": {
+                    "combinator_focus_events": [
+                        {
+                            "action": "resolve_ambiguous",
+                            "origin": "QuantifierBinder",
+                            "candidates": ["ent_x", "ent_y"],
+                            "resolved": None,
+                            "scope_depth": 1,
+                            "weight": 1,
+                        }
+                    ]
+                },
+                "Δ子": {"shielded_peers": []},
+            },
+            "root_updates": {
+                "ClaimRoot": {"verdict": "缺", "error_code": "E-WEN4-PRONOUN-AMBIG"},
+            },
+        }
+
+        trace = {
+            "kind": "full_glyph_deltas",
+            "initial_state": s0,
+            "deltas": [step0_register, step1_violation, step2_ambig],
+            "final_state": s3,
+            "final_hash": compute_state_sha256(s3),
+        }
+        res_ok = replay_full_glyph_deltas(trace)
+        self.assertTrue(res_ok.ok, res_ok.reason)
+
+        # Tamper 1: lossy yu_ledger claiming conservative polarity `"≡"` -> REJECT!
+        t_pol = copy.deepcopy(trace)
+        t_pol["deltas"][0]["info_polarity"] = "≡"
+        self.assertFalse(replay_full_glyph_deltas(t_pol).ok)
+
+        # Tamper 2: yu_boundary_violation claiming verdict `"定"` -> REJECT!
+        t_v = copy.deepcopy(trace)
+        t_v["deltas"][1]["accounts"]["ΔΦ"]["verdict"] = "定"
+        self.assertFalse(replay_full_glyph_deltas(t_v).ok)
+
+        # Tamper 3: yu_boundary_violation with offending_dim not in active ledger discarded_lieyun -> REJECT!
+        t_dim = copy.deepcopy(trace)
+        t_dim["deltas"][1]["accounts"]["Δ信"]["yu_boundary_violation"]["offending_dim"] = "dim_other"
+        t_dim["deltas"][1]["accounts"]["Δ信"]["yu_boundary_violation"]["discarded_lieyun"] = ["dim_other"]
+        self.assertFalse(replay_full_glyph_deltas(t_dim).ok)
+
+        # Tamper 4: resolve_ambiguous guessing a resolved target -> REJECT!
+        t_guess = copy.deepcopy(trace)
+        t_guess["deltas"][2]["accounts"]["Δ变"]["combinator_focus_events"][0]["resolved"] = "ent_x"
+        self.assertFalse(replay_full_glyph_deltas(t_guess).ok)
+
+        # Tamper 5: resolve_ambiguous coexisting with verdict `"定"` -> REJECT!
+        t_amb_ding = copy.deepcopy(trace)
+        t_amb_ding["deltas"][2]["accounts"]["ΔΦ"]["verdict"] = "定"
+        self.assertFalse(replay_full_glyph_deltas(t_amb_ding).ok)
+
+        # Mode B (SessionSlab frames stream) with yu_ledger + yu_boundary_violation + combinator_focus_events
+        r0_raw = {r: 0 for r in wen_witness_replay.CANONICAL_STATE_ROOTS_10}
+        r0 = {**r0_raw, "state_digest64": wen_witness_replay.compute_roots_fnv1a64(r0_raw)}
+        r1_raw = {**r0_raw, "EnvRoot": 1, "ClaimRoot": 1}
+        r1 = {**r1_raw, "state_digest64": wen_witness_replay.compute_roots_fnv1a64(r1_raw)}
+        slab_trace = {
+            "frames": [
+                {
+                    "glyph": "喻",
+                    "verdict": "悖",
+                    "polarity_symbol": "⚡",
+                    "pre_roots": r0,
+                    "post_roots": r1,
+                    "changed_roots": ["EnvRoot", "ClaimRoot"],
+                    "footprint": {"allowed_roots": ["EnvRoot", "ClaimRoot"], "allowed_zi": [], "allowed_channels": []},
+                    "mutations": [
+                        {"root": "EnvRoot", "kind": "RegisterYuLedger"},
+                        {"root": "ClaimRoot", "kind": "RecordClaim"},
+                    ],
+                    "delta_phi": {"verdict": "悖"},
+                    "delta_info": {
+                        "error_code": "E-YU-BEYOND-BOUND",
+                        "yu_ledger": step0_register["accounts"]["Δ信"]["yu_ledger"],
+                        "yu_boundary_violation": step1_violation["accounts"]["Δ信"]["yu_boundary_violation"],
+                    },
+                    "delta_change": {
+                        "combinator_focus_events": step0_register["accounts"]["Δ变"]["combinator_focus_events"],
+                    },
+                    "delta_zi": {"vertical_chain": []},
+                }
+            ],
+            "state_roots": r1,
+            "state_digest64": r1["state_digest64"],
+        }
+        res_slab = replay_full_glyph_deltas(slab_trace)
+        self.assertTrue(res_slab.ok, res_slab.reason)
+
+        # Mode B tamper: corrupt violation label -> REJECT!
+        bad_slab = copy.deepcopy(slab_trace)
+        bad_slab["frames"][0]["delta_info"]["yu_boundary_violation"]["label"] = "错标"
+        self.assertFalse(replay_full_glyph_deltas(bad_slab).ok)
+
+    def test_twenty_round_random_alpha_permutation_invariance(self) -> None:
+        rng = random.Random(20261210)
+        base_comb_unique = {
+            "kind": "combinator_eval",
+            "comb_op": "CausativeLift",
+            "domain_fields": {"D_main": ["f_chan", "f_aux"], "D_side": ["f_other"]},
+            "focus_stack": [
+                [{"name": "x_outer", "domain": "D_main", "weight": 1, "scope_depth": 0}],
+                [{"name": "x_inner", "domain": "D_main", "weight": 1, "scope_depth": 1}],
+            ],
+            "query": {"kind": "qi", "domain_hint": "D_main", "field_hint": "f_chan"},
+            "expected_verdict": "定",
+            "expected_resolved": "x_inner",
+            "expected_candidates": ["x_inner"],
+            "expected_error_code": None,
+            "write_footprint": {"allowed_roots": ["GoalRoot", "CausalRoot"]},
+        }
+        base_comb_tied = {
+            "kind": "combinator_eval",
+            "comb_op": "AnaphorQi",
+            "focus_stack": [
+                [
+                    {"name": "x_left", "domain": "D_main", "weight": 2, "scope_depth": 1},
+                    {"name": "x_right", "domain": "D_main", "weight": 2, "scope_depth": 1},
+                ]
+            ],
+            "query": {"kind": "qi", "domain_hint": "D_main", "field_hint": None},
+            "expected_verdict": "缺",
+            "expected_resolved": None,
+            "expected_candidates": ["x_left", "x_right"],
+            "expected_error_code": "E-WEN4-PRONOUN-AMBIG",
+            "write_footprint": {"allowed_roots": ["GoalRoot", "ClaimRoot"]},
+        }
+        base_yu = {
+            "kind": "yu_lax_functor",
+            "ledgers": [
+                {
+                    "yu_name": "Y_one",
+                    "source_domain": "D_src",
+                    "target_domain": "D_mid",
+                    "preserved_qi": ["k_one", "k_two"],
+                    "discarded_lieyun": ["l_one"],
+                    "lax_slack": "1/7",
+                },
+                {
+                    "yu_name": "Y_two",
+                    "source_domain": "D_mid",
+                    "target_domain": "D_dst",
+                    "preserved_qi": ["k_one"],
+                    "discarded_lieyun": ["k_two", "l_two"],
+                    "lax_slack": "2/7",
+                },
+                {
+                    "yu_name": "Y_comp",
+                    "source_domain": "D_src",
+                    "target_domain": "D_dst",
+                    "preserved_qi": ["k_one"],
+                    "discarded_lieyun": ["l_one", "k_two", "l_two"],
+                    "lax_slack": "3/7",
+                },
+            ],
+            "compose_pair": ["Y_one", "Y_two"],
+            "composed_name": "Y_comp",
+            "downstream_queries": [
+                {"yu_name": "Y_comp", "dim": "k_one", "expected_verdict": "定", "expected_error_code": None},
+                {"yu_name": "Y_comp", "dim": "l_one", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+                {"yu_name": "Y_comp", "dim": "k_two", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+                {"yu_name": "Y_comp", "dim": "l_two", "expected_verdict": "悖", "expected_error_code": "E-YU-BEYOND-BOUND"},
+            ],
+        }
+
+        symbols = [
+            "D_main", "D_side", "f_chan", "f_aux", "f_other",
+            "x_outer", "x_inner", "x_left", "x_right",
+            "Y_one", "Y_two", "Y_comp", "D_src", "D_mid", "D_dst",
+            "k_one", "k_two", "l_one", "l_two",
+        ]
+        glyph_pool = [chr(0x4E00 + i * 7) for i in range(60)]
+
+        for r_idx in range(20):
+            chosen = rng.sample(glyph_pool, len(symbols))
+            alpha_map = {sym: f"符{chosen[i]}轮{r_idx}" for i, sym in enumerate(symbols)}
+
+            p_unique = _alpha_permute_obj(base_comb_unique, alpha_map)
+            p_tied = _alpha_permute_obj(base_comb_tied, alpha_map)
+            p_yu = _alpha_permute_obj(base_yu, alpha_map)
+
+            self.assertTrue(verify_witness(p_unique).ok, f"round {r_idx} unique combinator failed")
+            self.assertTrue(verify_witness(p_tied).ok, f"round {r_idx} tied combinator failed")
+            self.assertTrue(verify_witness(p_yu).ok, f"round {r_idx} yu lax functor failed")
+
+            # Tampered permuted witnesses must still fail closed!
+            p_tied_bad = {**p_tied, "expected_verdict": "定", "expected_resolved": alpha_map["x_left"]}
+            self.assertFalse(verify_witness(p_tied_bad).ok, f"round {r_idx} tampered tie accepted")
+
+            p_yu_bad = copy.deepcopy(p_yu)
+            p_yu_bad["downstream_queries"][2]["expected_verdict"] = "定"
+            p_yu_bad["downstream_queries"][2]["expected_error_code"] = None
+            self.assertFalse(verify_witness(p_yu_bad).ok, f"round {r_idx} tampered yu accepted")
+
+    def test_seed_bridge_yu_and_combinator_exact_fraction_extractors(self) -> None:
+        op10_resp = {
+            "ok": True,
+            "frames": [
+                {
+                    "step_idx": 0,
+                    "delta_phi": {"verdict": "定"},
+                    "delta_info": {
+                        "yu_ledger": {
+                            "yu_name": "yu_bridge_test",
+                            "source_domain": "DomA",
+                            "target_domain": "DomB",
+                            "preserved_qi": ["p1", "p2"],
+                            "discarded_lieyun": ["d1"],
+                            "lax_slack": "3/20",
+                            "dim_map": [["p1", "q1"]],
+                        },
+                        "yu_boundary_violation": None,
+                    },
+                    "delta_change": {
+                        "combinator_focus_events": [
+                            {
+                                "action": "push",
+                                "origin": "SuoImage",
+                                "candidates": ["img_v"],
+                                "resolved": "img_v",
+                                "scope_depth": 1,
+                                "weight": 1,
+                            }
+                        ]
+                    },
+                    "delta_zi": {},
+                },
+                {
+                    "step_idx": 1,
+                    "delta_phi": {"verdict": "悖"},
+                    "delta_info": {
+                        "yu_ledger": None,
+                        "yu_boundary_violation": {
+                            "error_code": "E-YU-BEYOND-BOUND",
+                            "label": "喻逾其界",
+                            "yu_name": "yu_bridge_test",
+                            "target_entity": "ent_b",
+                            "offending_dim": "d1",
+                            "discarded_lieyun": ["d1"],
+                            "preserved_qi": ["p1", "p2"],
+                        },
+                    },
+                    "delta_change": {
+                        "combinator_focus_events": [
+                            {
+                                "action": "resolve_ambiguous",
+                                "origin": "QuantifierBinder",
+                                "candidates": ["c1", "c2"],
+                                "resolved": None,
+                                "scope_depth": 2,
+                                "weight": 1,
+                            }
+                        ]
+                    },
+                    "delta_zi": {},
+                },
+            ],
+        }
+
+        ledgers = seed_bridge.extract_yu_ledgers(op10_resp)
+        self.assertEqual(len(ledgers), 1)
+        self.assertEqual(ledgers[0]["yu_name"], "yu_bridge_test")
+        self.assertIsInstance(ledgers[0]["lax_slack"], Fraction)
+        self.assertEqual(ledgers[0]["lax_slack"], Fraction(3, 20))
+        self.assertEqual(ledgers[0]["dim_map"], [["p1", "q1"]])
+
+        viols = seed_bridge.extract_yu_boundary_violations(op10_resp)
+        self.assertEqual(len(viols), 1)
+        self.assertEqual(viols[0]["error_code"], "E-YU-BEYOND-BOUND")
+        self.assertEqual(viols[0]["label"], "喻逾其界")
+        self.assertEqual(viols[0]["offending_dim"], "d1")
+
+        events = seed_bridge.extract_combinator_focus_events(op10_resp)
+        self.assertEqual(len(events), 2)
+        self.assertEqual([e["action"] for e in events], ["push", "resolve_ambiguous"])
+        self.assertEqual(events[1]["candidates"], ["c1", "c2"])
+        self.assertIsNone(events[1]["resolved"])
+
+        # Float rejection across all three extractors (in-memory float + decimal string)
+        float_resp = copy.deepcopy(op10_resp)
+        float_resp["frames"][0]["delta_info"]["yu_ledger"]["lax_slack"] = int("3") / int("20")
+        with self.assertRaises(ValueError):
+            seed_bridge.extract_yu_ledgers(float_resp)
+        with self.assertRaises(ValueError):
+            seed_bridge.extract_yu_boundary_violations(float_resp)
+        with self.assertRaises(ValueError):
+            seed_bridge.extract_combinator_focus_events(float_resp)
+
+        dec_str_resp = copy.deepcopy(op10_resp)
+        dec_str_resp["frames"][0]["delta_info"]["yu_ledger"]["lax_slack"] = "0.15"
+        with self.assertRaises(ValueError):
+            seed_bridge.extract_yu_ledgers(dec_str_resp)
+
+        # Invalid violation error_code rejected
+        bad_viol = copy.deepcopy(op10_resp)
+        bad_viol["frames"][1]["delta_info"]["yu_boundary_violation"]["error_code"] = "WRONG"
+        with self.assertRaises(seed_bridge.SeedBridgeError):
+            seed_bridge.extract_yu_boundary_violations(bad_viol)
+
+        # Invalid focus event action & bool scope_depth rejected
+        bad_ev = copy.deepcopy(op10_resp)
+        bad_ev["frames"][0]["delta_change"]["combinator_focus_events"][0]["action"] = "guess_first"
+        with self.assertRaises(seed_bridge.SeedBridgeError):
+            seed_bridge.extract_combinator_focus_events(bad_ev)
+
+        bool_ev = copy.deepcopy(op10_resp)
+        bool_ev["frames"][0]["delta_change"]["combinator_focus_events"][0]["scope_depth"] = True
+        with self.assertRaises(seed_bridge.SeedBridgeError):
+            seed_bridge.extract_combinator_focus_events(bool_ev)
 
 
 def _seed_wasm_exists() -> bool:

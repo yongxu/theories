@@ -203,3 +203,25 @@ fn test_wen4_compiler_6_files_compile_and_deterministic() {
         );
     }
 }
+
+#[test]
+fn test_combinator_lowering_and_yu_skip_compile_to_zero_import_zero_float_wasm() {
+    let src = r#"
+立定域曰微粒气，具宏量、离散分子碰撞皆属自然数。
+立定域曰连续流，具宏量、离散分子碰撞皆属自然数。
+立喻曰连续近似，自微粒气至连续流，契宏量，裂离散分子碰撞。
+立运曰加一，入甲属自然数：
+  返甲益一。乃止。
+立运曰合算，入甲、乙皆属自然数：
+  返甲益乙。乃止。
+立运曰组合子探针，入初值属自然数：
+  令甲为唯初值是加一；
+  使甲为以甲合算二；
+  令乙为加一于甲；
+  返乙。乃止。
+"#;
+    let art = compile_wen4_to_wasm(&[("comb_yu_probe.wen4", src)])
+        .expect("combinator lowering & 立喻曰 skip must compile cleanly");
+    assert_eq!(art.exported_fn_names, vec!["加一", "合算", "组合子探针"]);
+    verify_zero_import_zero_float(&art.wasm_bytes).expect("zero-import zero-float comb probe");
+}

@@ -22,6 +22,9 @@ pub enum KernelErrorV2 {
     PrecondRefineWeaken { decl_id: ConstId, parent_id: ConstId },
     CertPrecondMismatch { root_id: ConstId },
 
+    // --- First-class `喻` lax functor boundary gate (`喻逾其界`) ---
+    YuBeyondBound { yu_name: String, dim: String },
+
     // --- Certificate & goal frame integrity gates ---
     CertBadMagic,
     CertUnsupportedVersion { version: u32 },
@@ -70,6 +73,7 @@ impl KernelErrorV2 {
             Self::ExportHostAxioms { .. } => "E-EXPORT-HOST-AXIOMS",
             Self::PrecondRefineWeaken { .. } => "E-PRECOND-REFINE-WEAKEN",
             Self::CertPrecondMismatch { .. } => "E-CERT-PRECOND-MISMATCH",
+            Self::YuBeyondBound { .. } => "E-YU-BEYOND-BOUND",
             Self::CertBadMagic => "E-CERT-BAD-MAGIC",
             Self::CertUnsupportedVersion { .. } => "E-CERT-UNSUPPORTED-VERSION",
             Self::CertBadChecksum => "E-CERT-BAD-CHECKSUM",

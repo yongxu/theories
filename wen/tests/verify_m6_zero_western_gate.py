@@ -6,7 +6,7 @@ Verifies:
 1. All 8 legacy bracketed Wen 3.0 directories are retired out of active `wen/` into
    `wen/history/wen3-archive/`, and active `wen/` (excluding `wen/history/` and the
    frozen `wen/examples/` v1 regression fixtures) contains 0 `.wen` files.
-2. All 48 active `.wen4` files (`21` corpus + `6` wen4-li + `6` wen4-meta + `3`
+2. All 58 active `.wen4` files (`21` corpus + `10` `wen4_algebra_yu_corpus` + `6` wen4-li + `6` wen4-meta + `3`
    wen4-seed-spec + `6` wen4-kernel + `6` wen4-compiler) satisfy strict `wen4_grammar_v1`
    hygiene: 0 Western brackets/ASCII, 0 retired tokens (`称/迭/略/谬/并证/本身` and
    standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
@@ -165,7 +165,7 @@ def main() -> int:
         p for p in wen_dir.rglob("*.wen4")
         if p.relative_to(wen_dir).parts[0] not in ("history", "target")
     )
-    require(len(active_wen4) == 48, f"Expected exactly 48 active .wen4 files, found {len(active_wen4)}")
+    require(len(active_wen4) == 58, f"Expected exactly 58 active .wen4 files, found {len(active_wen4)}")
 
     total_lines = 0
     total_chars = 0
@@ -208,7 +208,7 @@ def main() -> int:
         "[PASS] verify_m6_zero_western_gate.py | "
         f"retired_wen3_dirs=8/8 (salvage={salvage_sha[:12]}) | "
         f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
-        f"active_wen4=48/48 (lines={total_lines} chars={total_chars}) | "
+        f"active_wen4=58/58 (lines={total_lines} chars={total_chars}) | "
         "0 Western/ASCII/retired/bit-golf/host-paths | "
         "root_clean=PASS | check_architecture=PASS | v1_anchors=INTACT"
     )

@@ -19,6 +19,7 @@ pub const TOP_LEVEL_HEADS: &[&str] = &[
     "立型曰",
     "立映曰",
     "立境曰",
+    "立喻曰",
     "立定曰",
     "立律曰",
     "归图曰",
@@ -32,6 +33,7 @@ pub const TOP_LEVEL_HEADS: &[&str] = &[
 
 /// Reserved structural & operator keywords of `wen4_grammar_v1` (zero domain story words).
 pub const RESERVED_KEYWORDS: &[&str] = &[
+    "立喻曰",
     "升格为用",
     "下格理",
     "上格理",
@@ -42,6 +44,10 @@ pub const RESERVED_KEYWORDS: &[&str] = &[
     "为单射",
     "不然则",
     "良基秩",
+    "施喻",
+    "量容",
+    "裂蕴",
+    "契合",
     "皆有",
     "皆属",
     "不逾",
@@ -114,6 +120,13 @@ pub const RESERVED_KEYWORDS: &[&str] = &[
     "闻",
     "运",
     "用",
+    "喻",
+    "契",
+    "裂",
+    "所",
+    "者",
+    "唯",
+    "是",
 ];
 
 #[inline]

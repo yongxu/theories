@@ -21,6 +21,10 @@ use crate::canon::{
 use crate::causal_poset::{
     eval_cyclic_feedback, CausalPosetDag, CyclicFeedbackSpec, FramedActionSpec,
 };
+use crate::combinator::{
+    lower_to_comb_expr, resolve_focus, CombExpr, CombinatorFocusEvent, FocusEntry, FocusOrigin,
+    FocusResolution, ERROR_PRONOUN_AMBIG,
+};
 use crate::coprod_cover::{
     CoprodArm, CoverOverlap, CoverPatch, CoverSiteInput, OverlapConstraint,
 };
@@ -41,11 +45,16 @@ use crate::quantum_f6::{
 };
 use crate::sealed_slab::{
     fnv1a_str,
-    sealed_slab::{commit_delta, SessionSlab},
+    sealed_slab::commit_delta,
+    sealed_slab::SessionSlab,
     ChronicleRecord, DomainSchema, FullGlyphDelta, RetiredWitnessRecord, ScaleLedgerEntry,
     StateRoots, TuringStepRecord, WindowRecord,
 };
 use crate::stoch_f5::{RatFinDist, RatFinKernel};
+use crate::yu_functor::{
+    scan_clause_yu_boundary, scan_clause_yu_preserved, YuActionKind, YuDualLedger,
+    ERROR_YU_BEYOND_BOUND,
+};
 use crate::zi_ripple::{ZiId, ZiUnit};
 
 /// Maximum checkpoint slots in the logarithmic stride-doubling Turing ring (`256` slots).
@@ -572,19 +581,48 @@ fn parse_cn_int_small(s: &str) -> Option<u32> {
     if let Ok(n) = s.parse::<u32>() {
         return Some(n);
     }
-    match s {
-        "零" | "〇" => Some(0),
-        "一" => Some(1),
-        "二" | "两" => Some(2),
-        "三" => Some(3),
-        "四" => Some(4),
-        "五" => Some(5),
-        "六" => Some(6),
-        "七" => Some(7),
-        "八" => Some(8),
-        "九" => Some(9),
-        "十" => Some(10),
-        _ => None,
+    let digit = |c: char| -> Option<u32> {
+        match c {
+            '零' | '〇' => Some(0),
+            '一' => Some(1),
+            '二' | '两' => Some(2),
+            '三' => Some(3),
+            '四' => Some(4),
+            '五' => Some(5),
+            '六' => Some(6),
+            '七' => Some(7),
+            '八' => Some(8),
+            '九' => Some(9),
+            _ => None,
+        }
+    };
+    let mut total: u32 = 0;
+    let mut cur: Option<u32> = None;
+    let mut matched_any = false;
+    for ch in s.chars() {
+        if let Some(d) = digit(ch) {
+            cur = Some(d);
+            matched_any = true;
+        } else {
+            let mult = match ch {
+                '十' => 10,
+                '百' => 100,
+                '千' => 1000,
+                '万' => 10000,
+                _ => return None,
+            };
+            let factor = cur.take().unwrap_or(1);
+            total = total.checked_add(factor.checked_mul(mult)?)?;
+            matched_any = true;
+        }
+    }
+    if let Some(rem) = cur {
+        total = total.checked_add(rem)?;
+    }
+    if matched_any {
+        Some(total)
+    } else {
+        None
     }
 }
 
@@ -1031,6 +1069,42 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 },
             );
         }
+        // 4b. `立喻曰<名>，自<源域>至<靶域>，契<保真表>，裂<失真表>（，量容<宽容>）？（，谓<体>）？。`
+        else if let Some(rest) = s.strip_prefix("立喻曰") {
+            handle_liyu(ws, rest, span, &mut write_syms);
+        }
+        // 4c. `合喻<新名>为<喻一>合<喻二>` or `合喻<喻一>与<喻二>`
+        else if let Some(rest) = s.strip_prefix("合喻") {
+            let clean = trim_end_punct(rest);
+            let (composed_name, pair_s) = match clean.split_once('为') {
+                Some((n, p)) => (Some(trim_end_punct(n).to_string()), trim_end_punct(p)),
+                None => (None, clean),
+            };
+            let pair = pair_s
+                .split_once('合')
+                .or_else(|| pair_s.split_once('与'));
+            if let Some((y1, y2)) = pair {
+                let yu1_name = trim_end_punct(y1).to_string();
+                let yu2_name = trim_end_punct(y2).to_string();
+                if let Some(ref cn) = composed_name {
+                    write_syms.insert(cn.clone());
+                }
+                read_syms.insert(yu1_name.clone());
+                read_syms.insert(yu2_name.clone());
+                run_action(
+                    ws,
+                    GlyphAction::YuAnalogy {
+                        glyph: String::from("喻"),
+                        span,
+                        op: YuActionKind::Compose {
+                            yu1_name,
+                            yu2_name,
+                            composed_name,
+                        },
+                    },
+                );
+            }
+        }
         // 5. `立境曰<名>，自<里>至<表>`
         else if let Some(rest) = s.strip_prefix("立境曰") {
             let (name_s, sig_s) = rest.split_once("，自").unwrap_or((rest, ""));
@@ -1271,45 +1345,124 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 },
             );
         }
-        // 14. `令<名>为<映>于<实参>` (bridge / mediator application)
+        // 14. `令<名>为...` (Yu apply | Yu compose | bridge apply | ANF local let) OR causative `令<靶><谓>`
         else if let Some(rest) = s.strip_prefix("令") {
             if let Some((dst_s, rhs)) = rest.split_once('为') {
                 let dst = trim_end_punct(dst_s).to_string();
-                let rhs_head = rhs.split('，').next().unwrap_or(rhs).trim();
-                // Match registered bridge longest-first (handles bridge names containing `于`!),
-                // falling back to `rsplit_once('于')`.
-                let matched_bridge = ws
+                let rhs_head = trim_end_punct(rhs.split('，').next().unwrap_or(rhs));
+
+                // 14a. `令<靶象>为<喻名>喻<源象>` strictly by longest-match against registered `yu_ledgers`
+                // (never split an object name containing `喻` like `申喻1`!).
+                let matched_yu = ws
                     .slab
                     .view()
                     .world()
-                    .bridges
-                    .iter()
-                    .filter_map(|b| {
-                        let pref = format!("{}于", b.name);
+                    .yu_ledgers
+                    .keys()
+                    .filter_map(|yn| {
+                        let pref = format!("{}喻", yn);
                         rhs_head
                             .strip_prefix(&pref)
-                            .map(|src_s| (b.name.clone(), trim_end_punct(src_s).to_string()))
+                            .map(|src_s| (yn.clone(), trim_end_punct(src_s).to_string()))
                     })
-                    .max_by_key(|(bn, _)| bn.len())
-                    .or_else(|| {
-                        rhs_head.rsplit_once('于').map(|(b_s, src_s)| {
-                            (trim_end_punct(b_s).to_string(), trim_end_punct(src_s).to_string())
-                        })
-                    });
-                if let Some((bridge, src)) = matched_bridge {
-                    read_syms.insert(bridge.clone());
+                    .max_by_key(|(yn, _)| yn.len());
+
+                // 14b. `令<新喻>为<喻一>合<喻二>` when both sides are registered `yu_ledgers`
+                let matched_yu_compose = if matched_yu.is_none() {
+                    rhs_head.split_once('合').and_then(|(y1, y2)| {
+                        let y1t = trim_end_punct(y1);
+                        let y2t = trim_end_punct(y2);
+                        let world = ws.slab.view().world();
+                        if world.yu_ledgers.contains_key(y1t) && world.yu_ledgers.contains_key(y2t) {
+                            Some((y1t.to_string(), y2t.to_string()))
+                        } else {
+                            None
+                        }
+                    })
+                } else {
+                    None
+                };
+
+                if let Some((yu_name, src)) = matched_yu {
+                    read_syms.insert(yu_name.clone());
                     read_syms.insert(src.clone());
                     write_syms.insert(dst.clone());
                     run_action(
                         ws,
-                        GlyphAction::ApplyBridge {
-                            glyph: String::from("映"),
+                        GlyphAction::YuAnalogy {
+                            glyph: String::from("喻"),
                             span,
-                            dst_name: dst,
-                            bridge_name: bridge,
-                            src_name: src,
+                            op: YuActionKind::Apply {
+                                yu_name,
+                                source_entity: src,
+                                target_alias: Some(dst),
+                            },
                         },
                     );
+                } else if let Some((yu1_name, yu2_name)) = matched_yu_compose {
+                    read_syms.insert(yu1_name.clone());
+                    read_syms.insert(yu2_name.clone());
+                    write_syms.insert(dst.clone());
+                    run_action(
+                        ws,
+                        GlyphAction::YuAnalogy {
+                            glyph: String::from("喻"),
+                            span,
+                            op: YuActionKind::Compose {
+                                yu1_name,
+                                yu2_name,
+                                composed_name: Some(dst),
+                            },
+                        },
+                    );
+                } else {
+                    // 14c. Registered bridge longest-match (preserving M0–M5 `令水器为盛水于器于散水`)
+                    let matched_bridge = ws
+                        .slab
+                        .view()
+                        .world()
+                        .bridges
+                        .iter()
+                        .filter_map(|b| {
+                            let pref = format!("{}于", b.name);
+                            rhs_head
+                                .strip_prefix(&pref)
+                                .map(|src_s| (b.name.clone(), trim_end_punct(src_s).to_string()))
+                        })
+                        .max_by_key(|(bn, _)| bn.len())
+                        .or_else(|| {
+                            rhs_head.rsplit_once('于').map(|(b_s, src_s)| {
+                                (trim_end_punct(b_s).to_string(), trim_end_punct(src_s).to_string())
+                            })
+                        });
+                    if let Some((bridge, src)) = matched_bridge {
+                        read_syms.insert(bridge.clone());
+                        read_syms.insert(src.clone());
+                        write_syms.insert(dst.clone());
+                        run_action(
+                            ws,
+                            GlyphAction::ApplyBridge {
+                                glyph: String::from("映"),
+                                span,
+                                dst_name: dst,
+                                bridge_name: bridge,
+                                src_name: src,
+                            },
+                        );
+                    } else {
+                        // 14d. ANF local let / alias / combinator RHS (`令<alias>为<expr>`)
+                        write_syms.insert(dst.clone());
+                        let head_clause = format!("令{}为{}", dst, rhs_head);
+                        let expr = lower_to_comb_expr(&head_clause, &ws.slab.view());
+                        run_action(
+                            ws,
+                            GlyphAction::CombLower {
+                                glyph: String::from("令"),
+                                span,
+                                expr,
+                            },
+                        );
+                    }
                 }
                 // Check if the same sentence continues with `，施<op>以...`
                 if let Some(pos) = rhs.find("，施") {
@@ -1323,11 +1476,49 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                         &mut registered_zi_counter,
                     );
                 }
+            } else {
+                // Causative `令<Target><Pred>` lowered through combinator algebra
+                let expr = lower_to_comb_expr(s, &ws.slab.view());
+                run_action(
+                    ws,
+                    GlyphAction::CombLower {
+                        glyph: String::from("令"),
+                        span,
+                        expr,
+                    },
+                );
             }
+        }
+        // 14e. `施喻<喻名>于<源象>（为<靶象>）？`
+        else if s.starts_with("施喻") {
+            let expr = lower_to_comb_expr(s, &ws.slab.view());
+            run_action(
+                ws,
+                GlyphAction::CombLower {
+                    glyph: String::from("喻"),
+                    span,
+                    expr,
+                },
+            );
         }
         // 15. `施...` (Composite L1 open-precondition operator OR surgical intervention on `子`)
         else if s.starts_with("施") {
-            handle_shi_statement(ws, s, span, opts, &mut read_syms, &mut registered_zi_counter);
+            if let Some(viol) = scan_clause_yu_boundary(ws.slab.view().world(), s) {
+                run_action(
+                    ws,
+                    GlyphAction::YuAnalogy {
+                        glyph: String::from("喻"),
+                        span,
+                        op: YuActionKind::CheckBoundary {
+                            target_entity: viol.target_entity,
+                            queried_dim: viol.offending_dim,
+                            claim_id: format!("施喻界@{}", stmt_idx),
+                        },
+                    },
+                );
+            } else {
+                handle_shi_statement(ws, s, span, opts, &mut read_syms, &mut registered_zi_counter);
+            }
         }
         // 16. `退...` (Append-only chronicle retirement without false `悖`)
         else if let Some(rest) = s.strip_prefix("退") {
@@ -1840,8 +2031,35 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 );
             }
         }
-        // 20. `由...得...裂蕴` or general deduction clause
-        else if s.contains("裂蕴") {
+        // 20b. Real-time `喻逾其界` / combinator lowering / `裂蕴` deduction clause
+        else if let Some(viol) = scan_clause_yu_boundary(ws.slab.view().world(), s) {
+            run_action(
+                ws,
+                GlyphAction::YuAnalogy {
+                    glyph: String::from("喻"),
+                    span,
+                    op: YuActionKind::CheckBoundary {
+                        target_entity: viol.target_entity,
+                        queried_dim: viol.offending_dim,
+                        claim_id: format!("喻逾其界@{}", stmt_idx),
+                    },
+                },
+            );
+        } else if s.starts_with("由") && scan_clause_yu_preserved(ws.slab.view().world(), s).is_some() {
+            let (_, ent, dim) = scan_clause_yu_preserved(ws.slab.view().world(), s).unwrap();
+            run_action(
+                ws,
+                GlyphAction::YuAnalogy {
+                    glyph: String::from("契"),
+                    span,
+                    op: YuActionKind::CheckBoundary {
+                        target_entity: ent,
+                        queried_dim: dim,
+                        claim_id: format!("契推@{}", stmt_idx),
+                    },
+                },
+            );
+        } else if s.contains("裂蕴") {
             let win_name = ws
                 .slab
                 .view()
@@ -1868,21 +2086,71 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 },
             );
         } else {
-            run_action(
-                ws,
-                GlyphAction::ClaimOrGoal {
-                    glyph: s.chars().next().map(|c| c.to_string()).unwrap_or_else(|| String::from("理")),
-                    span,
-                    claim_id: format!("句@{}", stmt_idx),
-                    verdict: EpistemicVerdict::Ding,
-                    polarity: InfoPolarity::Conservative,
-                    detail: s.to_string(),
-                    push_goal: None,
-                    discharge_goal: None,
-                    error_code: None,
-                    pronoun_candidates: Vec::new(),
-                },
-            );
+            let lowered = lower_to_comb_expr(s, &ws.slab.view());
+            match lowered {
+                CombExpr::Seq(steps) => {
+                    for step_expr in steps {
+                        let g = s
+                            .chars()
+                            .next()
+                            .map(|c| c.to_string())
+                            .unwrap_or_else(|| String::from("理"));
+                        run_action(
+                            ws,
+                            GlyphAction::CombLower {
+                                glyph: g,
+                                span,
+                                expr: step_expr,
+                            },
+                        );
+                    }
+                }
+                CombExpr::Atom(_) => {
+                    run_action(
+                        ws,
+                        GlyphAction::ClaimOrGoal {
+                            glyph: s
+                                .chars()
+                                .next()
+                                .map(|c| c.to_string())
+                                .unwrap_or_else(|| String::from("理")),
+                            span,
+                            claim_id: format!("句@{}", stmt_idx),
+                            verdict: EpistemicVerdict::Ding,
+                            polarity: InfoPolarity::Conservative,
+                            detail: s.to_string(),
+                            push_goal: None,
+                            discharge_goal: None,
+                            error_code: None,
+                            pronoun_candidates: Vec::new(),
+                        },
+                    );
+                }
+                comb_expr => {
+                    let g = match &comb_expr {
+                        CombExpr::SuoAdjoint { .. } => String::from("所"),
+                        CombExpr::ZheCompress { .. } => String::from("者"),
+                        CombExpr::CausativeLift { .. } => String::from("使"),
+                        CombExpr::InstrumentBind { .. } => String::from("以"),
+                        CombExpr::CarrierAnchor { .. } => String::from("于"),
+                        CombExpr::RoleFlipApply { .. } => String::from("倒装"),
+                        CombExpr::YuApply { .. } => String::from("喻"),
+                        _ => s
+                            .chars()
+                            .next()
+                            .map(|c| c.to_string())
+                            .unwrap_or_else(|| String::from("施")),
+                    };
+                    run_action(
+                        ws,
+                        GlyphAction::CombLower {
+                            glyph: g,
+                            span,
+                            expr: comb_expr,
+                        },
+                    );
+                }
+            }
         }
 
         let end_d = ws.slab.view().state_digest64();
@@ -2194,6 +2462,21 @@ fn handle_shi_statement(
                     .map(|x| trim_end_punct(x).to_string())
                     .filter(|x| !x.is_empty())
                     .collect();
+                // Deterministic arity-driven `ZeroEllipsis`: if fewer args supplied than declared
+                // parameters (`arg_names.len() < op_def.params.len()`), route through combinator lowering!
+                if arg_names.len() < op_def.params.len() {
+                    let head_only = s.split('，').next().unwrap_or(s);
+                    let expr = lower_to_comb_expr(head_only, &ws.slab.view());
+                    run_action(
+                        ws,
+                        GlyphAction::CombLower {
+                            glyph: op_name,
+                            span,
+                            expr,
+                        },
+                    );
+                    return;
+                }
                 let mut bindings = Vec::new();
                 for (i, (slot, _)) in op_def.params.iter().enumerate() {
                     if let Some(aname) = arg_names.get(i) {
@@ -2554,6 +2837,106 @@ fn handle_fu_cover(
     );
 }
 
+fn handle_liyu(
+    ws: &mut SessionWorkspace,
+    rest: &str,
+    span: (usize, usize),
+    write_syms: &mut BTreeSet<String>,
+) {
+    let clean = trim_end_punct(rest);
+    // Strip optional trailing `，谓<体>`
+    let head = match clean.split_once("，谓") {
+        Some((h, _)) => h,
+        None => clean,
+    };
+
+    let mut segs = head.split('，');
+    let yu_name = trim_end_punct(segs.next().unwrap_or("")).to_string();
+    write_syms.insert(yu_name.clone());
+
+    let rest_segs: Vec<&str> = segs.map(trim_end_punct).filter(|x| !x.is_empty()).collect();
+
+    // Check `立喻曰<名>，合<喻一>与<喻二>` composition shorthand
+    if let Some(comp_seg) = rest_segs.first().and_then(|x| x.strip_prefix('合')) {
+        if let Some((y1, y2)) = comp_seg.split_once('与').or_else(|| comp_seg.split_once('合')) {
+            run_action(
+                ws,
+                GlyphAction::YuAnalogy {
+                    glyph: String::from("喻"),
+                    span,
+                    op: YuActionKind::Compose {
+                        yu1_name: trim_end_punct(y1).to_string(),
+                        yu2_name: trim_end_punct(y2).to_string(),
+                        composed_name: Some(yu_name),
+                    },
+                },
+            );
+            return;
+        }
+    }
+
+    let mut source_domain = String::new();
+    let mut target_domain = String::new();
+    let mut preserved_qi = Vec::new();
+    let mut discarded_lieyun = Vec::new();
+    let mut lax_slack: Option<BigRat> = None;
+    let mut dim_map: Vec<(String, String)> = Vec::new();
+
+    for seg in rest_segs {
+        if let Some(sig) = seg.strip_prefix('自') {
+            if let Some((src, dst)) = sig.split_once('至') {
+                source_domain = trim_end_punct(src).to_string();
+                target_domain = trim_end_punct(dst).to_string();
+            }
+        } else if let Some(qi_s) = seg.strip_prefix('契') {
+            for item in qi_s.split(&['、', '与', '且'][..]) {
+                let it = trim_end_punct(item);
+                if !it.is_empty() && !preserved_qi.iter().any(|x| x == it) {
+                    preserved_qi.push(it.to_string());
+                }
+            }
+        } else if let Some(lie_s) = seg.strip_prefix('裂') {
+            let trimmed = lie_s.strip_prefix('蕴').unwrap_or(lie_s);
+            for item in trimmed.split(&['、', '与', '且'][..]) {
+                let it = trim_end_punct(item);
+                if !it.is_empty() && !discarded_lieyun.iter().any(|x| x == it) {
+                    discarded_lieyun.push(it.to_string());
+                }
+            }
+        } else if let Some(slack_s) = seg.strip_prefix("量容") {
+            lax_slack = parse_cn_fraction(slack_s);
+        } else if let Some(map_s) = seg.strip_prefix('映') {
+            for pair in map_s.split(&['、', '与'][..]) {
+                if let Some((s_dim, t_dim)) = pair.split_once('为') {
+                    let sd = trim_end_punct(s_dim);
+                    let td = trim_end_punct(t_dim);
+                    if !sd.is_empty() && !td.is_empty() {
+                        dim_map.push((sd.to_string(), td.to_string()));
+                    }
+                }
+            }
+        }
+    }
+
+    let ledger = YuDualLedger {
+        yu_name,
+        source_domain,
+        target_domain,
+        preserved_qi,
+        discarded_lieyun,
+        lax_slack,
+        dim_map,
+    };
+    run_action(
+        ws,
+        GlyphAction::YuAnalogy {
+            glyph: String::from("喻"),
+            span,
+            op: YuActionKind::Declare(ledger),
+        },
+    );
+}
+
 fn handle_lilu(
     ws: &mut SessionWorkspace,
     rest: &str,
@@ -2568,44 +2951,202 @@ fn handle_lilu(
     let name = trim_end_punct(name_s).to_string();
     write_syms.insert(name.clone());
 
-    // 1. Check unique-nearest `其` pronoun ambiguity (`E-WEN4-PRONOUN-AMBIG` / C15)
+    // 0. Real-time `喻逾其界` enforcement on theorem statement & proof body!
+    if let Some(viol) = scan_clause_yu_boundary(ws.slab.view().world(), prop_s)
+        .or_else(|| scan_clause_yu_boundary(ws.slab.view().world(), proof_body))
+    {
+        run_action(
+            ws,
+            GlyphAction::YuAnalogy {
+                glyph: String::from("喻"),
+                span,
+                op: YuActionKind::CheckBoundary {
+                    target_entity: viol.target_entity,
+                    queried_dim: viol.offending_dim,
+                    claim_id: name,
+                },
+            },
+        );
+        return;
+    }
+
+    // 1. Deterministic `临` FocusStack declaration-boundary check for `其` (`E-WEN4-PRONOUN-AMBIG` / C15)
     if prop_s.contains('其') || proof_body.contains('其') {
-        let mut by_domain: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let next_depth = ws.slab.view().world().focus_stack.current_scope_depth() + 1;
+        let mut order_cursor = ws.slab.view().world().focus_stack.next_order_idx;
+        let mut binders: Vec<FocusEntry> = Vec::new();
+        let mut push_events: Vec<CombinatorFocusEvent> = Vec::new();
+
         for clause in prop_s.split(&['，', '。', '且'][..]) {
             let cl = clause.trim();
-            if let Some(after_fan) = cl.strip_prefix("凡") {
-                if let Some((vars_s, dom_s)) = after_fan.split_once('属') {
+            if let Some(after_q) = cl.strip_prefix('凡').or_else(|| cl.strip_prefix('有')) {
+                if let Some((vars_s, dom_s)) = after_q.split_once('属') {
                     let dom = trim_end_punct(dom_s.split('，').next().unwrap_or(dom_s)).to_string();
                     for v in vars_s.split('、') {
                         let vn = v.trim();
                         if !vn.is_empty() {
-                            by_domain.entry(dom.clone()).or_default().push(vn.to_string());
+                            binders.push(FocusEntry {
+                                name: vn.to_string(),
+                                domain: dom.clone(),
+                                weight: 1,
+                                scope_depth: next_depth,
+                                order_idx: order_cursor,
+                                origin: FocusOrigin::QuantifierBinder,
+                            });
+                            push_events.push(CombinatorFocusEvent {
+                                action: String::from("push"),
+                                origin: String::from(FocusOrigin::QuantifierBinder.as_str()),
+                                candidates: vec![vn.to_string()],
+                                resolved: Some(vn.to_string()),
+                                scope_depth: next_depth,
+                                weight: 1,
+                            });
+                            order_cursor += 1;
                         }
                     }
                 }
             }
         }
-        if let Some((_, cands)) = by_domain.iter().find(|(_, vs)| vs.len() >= 2) {
-            run_action(
-                ws,
-                GlyphAction::ClaimOrGoal {
-                    glyph: String::from("其"),
-                    span,
-                    claim_id: name,
-                    verdict: EpistemicVerdict::Que,
-                    polarity: InfoPolarity::ShockConflict,
-                    detail: format!(
-                        "代词「其」命中 {} 个同域前序变元 {:?} -> fail-closed 缺 [E-WEN4-PRONOUN-AMBIG]",
-                        cands.len(),
-                        cands
-                    ),
-                    push_goal: None,
-                    discharge_goal: None,
-                    error_code: Some(String::from("E-WEN4-PRONOUN-AMBIG")),
-                    pronoun_candidates: cands.clone(),
-                },
-            );
-            return;
+
+        // Push fresh lexical scope frame onto `临` (`GoalRoot`)
+        run_action(
+            ws,
+            GlyphAction::FocusScope {
+                glyph: String::from("临"),
+                span,
+                push_frame: true,
+                pop_frame: false,
+                entries: binders,
+                verdict: EpistemicVerdict::Ding,
+                events: push_events,
+            },
+        );
+
+        let field_hint = prop_s
+            .split_once("其之")
+            .or_else(|| proof_body.split_once("其之"))
+            .map(|(_, tail)| {
+                tail.split(&['逾', '不', '同', '异', '，', '。', '且', '则', '为'][..])
+                    .next()
+                    .unwrap_or("")
+                    .trim()
+            })
+            .filter(|f| !f.is_empty());
+
+        let resolution = {
+            let w = ws.slab.view().world();
+            resolve_focus(&w.focus_stack, None, field_hint, &w.domains, &w.objects)
+        };
+
+        match resolution {
+            FocusResolution::Ambiguous(cands) => {
+                let names: Vec<String> = cands.iter().map(|c| c.name.clone()).collect();
+                let sd = cands[0].scope_depth;
+                let w = cands[0].weight;
+                run_action(
+                    ws,
+                    GlyphAction::ClaimOrGoal {
+                        glyph: String::from("其"),
+                        span,
+                        claim_id: name,
+                        verdict: EpistemicVerdict::Que,
+                        polarity: InfoPolarity::ShockConflict,
+                        detail: format!(
+                            "代词「其」命中 {} 个同权同层前序变元 {:?} -> fail-closed 缺 [{}]",
+                            names.len(),
+                            names,
+                            ERROR_PRONOUN_AMBIG
+                        ),
+                        push_goal: None,
+                        discharge_goal: None,
+                        error_code: Some(String::from(ERROR_PRONOUN_AMBIG)),
+                        pronoun_candidates: names.clone(),
+                    },
+                );
+                // Cleanly pop declaration-boundary lexical scope frame (`GoalRoot`)
+                run_action(
+                    ws,
+                    GlyphAction::FocusScope {
+                        glyph: String::from("退临"),
+                        span,
+                        push_frame: false,
+                        pop_frame: true,
+                        entries: Vec::new(),
+                        verdict: EpistemicVerdict::Que,
+                        events: vec![CombinatorFocusEvent {
+                            action: String::from("resolve_ambiguous"),
+                            origin: String::from("QuantifierBinder"),
+                            candidates: names,
+                            resolved: None,
+                            scope_depth: sd,
+                            weight: w,
+                        }],
+                    },
+                );
+                return;
+            }
+            FocusResolution::Missing => {
+                run_action(
+                    ws,
+                    GlyphAction::ClaimOrGoal {
+                        glyph: String::from("其"),
+                        span,
+                        claim_id: name,
+                        verdict: EpistemicVerdict::Que,
+                        polarity: InfoPolarity::ShockConflict,
+                        detail: format!(
+                            "代词「其」于临焦点栈无匹配候选 -> fail-closed 缺 [{}]",
+                            ERROR_PRONOUN_AMBIG
+                        ),
+                        push_goal: None,
+                        discharge_goal: None,
+                        error_code: Some(String::from(ERROR_PRONOUN_AMBIG)),
+                        pronoun_candidates: Vec::new(),
+                    },
+                );
+                run_action(
+                    ws,
+                    GlyphAction::FocusScope {
+                        glyph: String::from("退临"),
+                        span,
+                        push_frame: false,
+                        pop_frame: true,
+                        entries: Vec::new(),
+                        verdict: EpistemicVerdict::Que,
+                        events: vec![CombinatorFocusEvent {
+                            action: String::from("resolve_missing"),
+                            origin: String::from("QuantifierBinder"),
+                            candidates: Vec::new(),
+                            resolved: None,
+                            scope_depth: next_depth,
+                            weight: 0,
+                        }],
+                    },
+                );
+                return;
+            }
+            FocusResolution::Unique(e) => {
+                // Pop lexical scope cleanly after recording unique resolution
+                run_action(
+                    ws,
+                    GlyphAction::FocusScope {
+                        glyph: String::from("退临"),
+                        span,
+                        push_frame: false,
+                        pop_frame: true,
+                        entries: Vec::new(),
+                        verdict: EpistemicVerdict::Ding,
+                        events: vec![CombinatorFocusEvent {
+                            action: String::from("resolve_unique"),
+                            origin: String::from(e.origin.as_str()),
+                            candidates: vec![e.name.clone()],
+                            resolved: Some(e.name),
+                            scope_depth: e.scope_depth,
+                            weight: e.weight,
+                        }],
+                    },
+                );
+            }
         }
     }
 
@@ -2892,6 +3433,23 @@ impl SeedEngine {
             .map(|a| a.to_json())
             .collect();
 
+        let yu_ledgers: Vec<V> = view
+            .world()
+            .yu_ledgers
+            .values()
+            .map(|l| l.to_json())
+            .collect();
+
+        let yu_boundary_violations: Vec<V> = frames
+            .iter()
+            .filter_map(|f| f.delta_info.yu_boundary_violation.as_ref().map(|v| v.to_json()))
+            .collect();
+
+        let combinator_focus_events: Vec<V> = frames
+            .iter()
+            .flat_map(|f| f.delta_change.combinator_focus_events.iter().map(|e| e.to_json()))
+            .collect();
+
         let turing_execs: Vec<V> = ws
             .exec_decls
             .values()
@@ -2949,6 +3507,9 @@ impl SeedEngine {
             ("stoch_summary", V::Array(stoch_summary)),
             ("cover_summary", V::Array(cover_summary)),
             ("turing_execs", V::Array(turing_execs)),
+            ("yu_ledgers", V::Array(yu_ledgers)),
+            ("yu_boundary_violations", V::Array(yu_boundary_violations)),
+            ("combinator_focus_events", V::Array(combinator_focus_events)),
         ]))
         .into_bytes()
     }
@@ -4496,10 +5057,9 @@ fn resolve_wen_qmat(label: &str) -> QMat {
 }
 
 fn compute_overall_verdict(frames: &[FullGlyphDelta], error_codes: &[String]) -> EpistemicVerdict {
-    if error_codes
-        .iter()
-        .any(|c| c == "E-WALL4-STRATA" || c == "E-TOTALITY-LEAK")
-    {
+    if error_codes.iter().any(|c| {
+        c == "E-WALL4-STRATA" || c == "E-TOTALITY-LEAK" || c == ERROR_YU_BEYOND_BOUND
+    }) {
         return EpistemicVerdict::Bei;
     }
     if error_codes.iter().any(|c| c == "E-WEN4-PRONOUN-AMBIG") {

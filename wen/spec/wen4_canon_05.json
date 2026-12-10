@@ -356,6 +356,105 @@
       "summary": "2^m 归约与 Cayley 幂级数严格对数界（支撑 klDiv，守卫 y <= 0 禁入）"
     }
   ],
+  "l1_first_class_derived_operators": [
+    {
+      "id": "L1-YU-01",
+      "glyph": "喻",
+      "layer": 1,
+      "rank": 2,
+      "deps": ["映", "境", "覆", "分", "量"],
+      "math_signature": "(F, 契, ▼ 裂蕴, ε_lax) : Dom_src ~> Dom_tgt (Lax Functor with Fidelity-Loss Dual Ledger)",
+      "dao_anchor": "Dao.Core.CoproductAndCovering.YuLaxFunctor",
+      "default_polarity": "▼",
+      "write_roots": ["EnvRoot", "ClaimRoot"],
+      "dual_ledger": {
+        "preserved_field": "preserved_qi",
+        "preserved_glyph": "契",
+        "discarded_field": "discarded_lieyun",
+        "discarded_glyph": "▼ 裂蕴",
+        "lax_slack_field": "lax_slack",
+        "lax_slack_glyph": "量容",
+        "composition_laws": {
+          "preserved": "preserved_qi(yu2 o yu1) = { inv in yu1.preserved_qi | mapped(inv) in yu2.preserved_qi }",
+          "discarded": "discarded_lieyun(yu2 o yu1) = yu1.discarded_lieyun U preimage(yu2.discarded_lieyun)",
+          "lax_slack": "lax_slack(yu2 o yu1) = yu1.lax_slack + yu2.lax_slack (exact BigRat)"
+        }
+      },
+      "boundary_enforcement": {
+        "label": "喻逾其界",
+        "error_code": "E-YU-BEYOND-BOUND",
+        "verdict": "悖",
+        "polarity": "⚡",
+        "rule": "Any downstream deduction, field projection, or PrecondNode referencing a dimension d in discarded_lieyun fails closed in real time with E-YU-BEYOND-BOUND.",
+        "alpha_invariance": "Dao.Core.CoproductAndCovering.yuLabelSwapEquiv"
+      },
+      "summary": "一等松弛函子算子（保真「契」与失真「▼ 裂蕴」双账本及实时越界阻断「喻逾其界」），构造归约于映·境·覆·分·量，不增 L0 原子"
+    }
+  ],
+  "combinator_algebra_on_i_lin": {
+    "state_carrier": "I x 临 (LiveWorldState x FocusStack)",
+    "focus_stack_root": "GoalRoot (O_lin_sandbox_stack)",
+    "tie_resolution_rule": "Equal-(scope_depth, weight) top candidates NEVER break ties via order_idx; >=2 tied candidates or 0 candidates emit 缺 (E-WEN4-PRONOUN-AMBIG).",
+    "dao_anchors": [
+      "Dao.Core.CoproductAndCovering.resolveFocus",
+      "Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff",
+      "Dao.Core.CoproductAndCovering.zheCompressFiberUniversal",
+      "Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation",
+      "Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp",
+      "Wen4TraceSoundness.lowerCombDeterministic"
+    ],
+    "combinators": [
+      {
+        "glyph": "所",
+        "comb_op": "SuoAdjoint",
+        "math_signature": "Im(V) = { y : Dom_patient | exists x, V(x, y) }",
+        "focus_origin": "SuoImage",
+        "summary": "受事值域伴随转置算子，将动词/态射转为其受事像域并推入 临"
+      },
+      {
+        "glyph": "者",
+        "comb_op": "ZheCompress",
+        "math_signature": "{ x : Carrier | P x } (Sigma subtype compression)",
+        "focus_origin": "ZheCarrier",
+        "summary": "谓词纤维子集压缩算子，凝聚满足谓词之载体并保持 Refines 反单调性"
+      },
+      {
+        "glyph": "使",
+        "comb_op": "CausativeLift",
+        "paired_glyph": "令",
+        "math_signature": "lift(target, pred) -> SurgicalDo(施)",
+        "disambiguation": "有<x>属<T>使<P> / 谓...使<P> 保留为存在/述体分隔；令<x>为<e> 区分 ANF 局令、桥接映与喻应用；其余动作/使役位抬升为 施(使 target pred)",
+        "summary": "使役抬升组合子，将静态谓词/状态抬升为写隔离外科干预 施"
+      },
+      {
+        "glyph": "以",
+        "comb_op": "InstrumentBind",
+        "math_signature": "bind(inst, verb, obj) : resolves MISSING_CLOSURE_MEDIATOR",
+        "focus_origin": "MediatedResult",
+        "summary": "工具/中介绑定组合子（如「以杯盛水」补全刚性中介，使 缺 转 定）"
+      },
+      {
+        "glyph": "于",
+        "comb_op": "CarrierAnchor",
+        "math_signature": "anchor(expr, target_carrier_or_zi_channel) -> WriteFootprint",
+        "summary": "载体/通道/视界场域锚定组合子，精确生成 WriteFootprint"
+      },
+      {
+        "glyph": "其",
+        "comb_op": "AnaphorQi",
+        "paired_mechanism": "ZeroEllipsis",
+        "math_signature": "resolve_focus(临, domain_hint, field_hint) : Unique | Missing | Ambiguous",
+        "error_code_on_tie_or_missing": "E-WEN4-PRONOUN-AMBIG",
+        "summary": "临 注意力焦点栈零猜测指代与声明目数驱动零省略解析，同权同层并列严格报 缺"
+      },
+      {
+        "glyph": "倒装",
+        "comb_op": "RoleFlipApply",
+        "surface_forms": ["<Patient>所<Verb>", "唯<Patient>是<Verb>", "<Patient>，<Agent><Verb>之", "以<Inst><Verb><Obj>"],
+        "summary": "古典宾语前置、受事提前与工具前置句式确定性角色置换组合子"
+      }
+    ]
+  },
   "four_wall_guardrail": {
     "glyph": "格",
     "algebraic_lattice": "WallTaint { has_s2_yan: Bool, has_s3_yuan: Bool, has_u_wen: Bool, has_eff_yun: Bool }",
@@ -482,7 +581,8 @@
       "YuanPermitted",
       "All",
       "Any",
-      "Refines"
+      "Refines",
+      "YuDualLedger"
     ],
     "anti_monotonic_refinement_law": "g_coarse ~> g_fine ==> (Phi_fine => Phi_coarse) /\\ (Dom(g_fine) <= Dom(g_coarse))",
     "composition_outcomes": [

@@ -538,6 +538,58 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         }
     }
 
+    // 0d. Combinator lowering for Track B expressions:
+    //     - OVS inversion `唯<arg>是<fn>` -> Call(fn, [arg])
+    //     - Preposed instrument `以<inst><fn>[<obj>]` -> Call(fn, [inst, obj?])
+    //     - Carrier anchor `<fn>于<arg>` -> Call(fn, [arg])
+    if let Some(after_wei) = s.strip_prefix('唯') {
+        if let Some((arg_s, fn_s)) = after_wei.split_once('是') {
+            let fn_name = fn_s.trim();
+            if !arg_s.trim().is_empty() && env.known_fns.iter().any(|f| f == fn_name) {
+                return ExecExpr::Call {
+                    callee: fn_name.to_string(),
+                    args: vec![parse_expr_env(arg_s, env)],
+                };
+            }
+        }
+    }
+    if let Some(after_yi) = s.strip_prefix('以') {
+        let mut best: Option<(usize, &str)> = None;
+        for f in env.known_fns {
+            if let Some(pos) = after_yi.find(f.as_str()) {
+                if pos > 0
+                    && best.map_or(true, |(bp, bf)| {
+                        pos < bp || (pos == bp && f.len() > bf.len())
+                    })
+                {
+                    best = Some((pos, f.as_str()));
+                }
+            }
+        }
+        if let Some((pos, fn_name)) = best {
+            let inst_s = after_yi[..pos].trim();
+            let obj_s = after_yi[pos + fn_name.len()..].trim();
+            let mut args = vec![parse_expr_env(inst_s, env)];
+            if !obj_s.is_empty() {
+                args.push(parse_expr_env(obj_s, env));
+            }
+            return ExecExpr::Call {
+                callee: fn_name.to_string(),
+                args,
+            };
+        }
+    }
+    if let Some((head_s, anchor_s)) = s.split_once('于') {
+        let head = head_s.trim();
+        let anchor = anchor_s.trim();
+        if !head.is_empty() && !anchor.is_empty() && env.known_fns.iter().any(|f| f == head) {
+            return ExecExpr::Call {
+                callee: head.to_string(),
+                args: vec![parse_expr_env(anchor, env)],
+            };
+        }
+    }
+
     // 1. Lowest precedence: logical `或`
     if let Some((l, r)) = split_top_op(s, "或") {
         return ExecExpr::BinOp {
@@ -866,7 +918,7 @@ fn parse_simple_stmts(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                 continue;
             }
         }
-        if let Some(rest) = p.strip_prefix('易') {
+        if let Some(rest) = p.strip_prefix('易').or_else(|| p.strip_prefix('使')) {
             if let Some((lhs, rhs)) = split_once_unquoted(rest, "为") {
                 let lhs_t = lhs.trim();
                 let expr = parse_expr_env(rhs, env);
@@ -936,6 +988,7 @@ fn split_comma_respecting_quotes(s: &str) -> Vec<String> {
             let nt = next_str.trim_start();
             if nt.starts_with('令')
                 || nt.starts_with('易')
+                || nt.starts_with('使')
                 || nt.starts_with('返')
                 || nt.starts_with('若')
                 || nt.starts_with("辞曰")
@@ -1261,6 +1314,8 @@ pub fn parse_wen4_sources(sources: &[(&str, &str)]) -> Result<ParsedModule, Exec
                 text: extract_quoted(blk).unwrap_or_else(|| blk.clone()),
                 wall: WallTaint::s3(),
             });
+        } else if blk.starts_with("立喻曰") {
+            // Track A / L1 first-class `喻` lax functor bridge: cleanly skipped in Track B WASM erasure.
         } else if blk.starts_with("立纪年曰") {
             let wall = if blk.contains("隶验") {
                 WallTaint::s2()

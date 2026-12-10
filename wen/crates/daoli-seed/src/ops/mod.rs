@@ -17,6 +17,9 @@ use crate::bigrat::BigRat;
 use crate::canon::{
     dao_anchor_for_glyph, EpistemicVerdict, InfoPolarity, QueSubkind, StateRootSlot, WallTaint,
 };
+use crate::combinator::{
+    propose_comb_expr, CombExpr, CombinatorFocusEvent, FocusEntry, FocusOrigin,
+};
 use crate::coprod_cover::{solve_coproduct_split, solve_cover_site, CoprodArm, CoverSiteInput};
 use crate::precond::{
     adjudicate_precond, BridgeMorphism, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode,
@@ -28,6 +31,7 @@ use crate::sealed_slab::{
     RetiredWitnessRecord, ScaleLedgerEntry, TuringStepRecord, WindowRecord, WriteFootprint,
 };
 use crate::stoch_f5::{IndependenceReport, RatFinDist};
+use crate::yu_functor::{propose_yu_action, resolve_yu_ledger_for_entity, YuActionKind};
 use crate::zi_ripple::{ZiId, ZiUnit};
 
 /// Typed operator actions covering all `05-wen4-first-principles` L0, L0+, execution, sandbox,
@@ -246,6 +250,28 @@ pub enum GlyphAction {
         detail: String,
         notes: Vec<String>,
     },
+    /// Deterministic combinator algebra lowering & execution over `I × 临`.
+    CombLower {
+        glyph: String,
+        span: (usize, usize),
+        expr: CombExpr,
+    },
+    /// First-class `喻` lax functor declaration, application, composition & `喻逾其界` check.
+    YuAnalogy {
+        glyph: String,
+        span: (usize, usize),
+        op: YuActionKind,
+    },
+    /// Explicit lexical scope frame push/pop on `临` (`GoalRoot`) for declaration boundaries.
+    FocusScope {
+        glyph: String,
+        span: (usize, usize),
+        push_frame: bool,
+        pop_frame: bool,
+        entries: Vec<FocusEntry>,
+        verdict: EpistemicVerdict,
+        events: Vec<CombinatorFocusEvent>,
+    },
 }
 
 /// Canonical read-only operator evaluation signature (physically cannot mutate `SessionSlab`).
@@ -301,35 +327,69 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 zoom_micro_proposals: Vec::new(),
             }
         }
-        GlyphAction::DeclareObject { glyph, span, obj } => ProposedDelta {
-            glyph: glyph.clone(),
-            utf8_span: *span,
-            operator_kind: String::from("L1.ObjectInstance(立定)"),
-            dao_anchor: String::from("Dao.Core.Carrier"),
-            pre_digest64,
-            polarity: InfoPolarity::IntroduceExtend,
-            verdict: EpistemicVerdict::Ding,
-            footprint: WriteFootprint::empty().with_root(StateRootSlot::EnvRoot),
-            mutations: vec![MutationAtom::RegisterObject(obj.clone())],
-            delta_phi: DeltaPhiAccount {
-                notes: vec![format!("注册客体 {} : {}", obj.name, obj.domain)],
-                ..DeltaPhiAccount::default()
-            },
-            delta_info: DeltaInfoAccount {
-                wall_before,
-                wall_after: wall_before,
-                ..DeltaInfoAccount::default()
-            },
-            delta_change: DeltaChangeAccount {
-                goal_stack_depth_before: goal_before,
-                goal_stack_depth_after: goal_before,
-                lin_depth_before: lin_before,
-                lin_depth_after: lin_before,
-                ..DeltaChangeAccount::default()
-            },
-            unfold_rank: 0,
-            zoom_micro_proposals: Vec::new(),
-        },
+        GlyphAction::DeclareObject { glyph, span, obj } => {
+            let scope_depth = world.focus_stack.current_scope_depth();
+            let order_idx = world.focus_stack.next_order_idx;
+            let focus_entry = FocusEntry {
+                name: obj.name.clone(),
+                domain: obj.domain.clone(),
+                weight: 1,
+                scope_depth,
+                order_idx,
+                origin: FocusOrigin::ObjectDecl,
+            };
+            let focus_event = CombinatorFocusEvent {
+                action: String::from("push"),
+                origin: String::from(FocusOrigin::ObjectDecl.as_str()),
+                candidates: vec![obj.name.clone()],
+                resolved: Some(obj.name.clone()),
+                scope_depth,
+                weight: 1,
+            };
+            let mut mutations = vec![MutationAtom::RegisterObject(obj.clone())];
+            if let Some(yu_name) = world.yu_object_tags.get(&obj.domain) {
+                mutations.push(MutationAtom::TagYuObject {
+                    entity: obj.name.clone(),
+                    yu_name: yu_name.clone(),
+                });
+            }
+            mutations.push(MutationAtom::PushFocus {
+                entry: Some(focus_entry),
+                new_frame: false,
+            });
+            ProposedDelta {
+                glyph: glyph.clone(),
+                utf8_span: *span,
+                operator_kind: String::from("L1.ObjectInstance(立定)"),
+                dao_anchor: String::from("Dao.Core.Carrier"),
+                pre_digest64,
+                polarity: InfoPolarity::IntroduceExtend,
+                verdict: EpistemicVerdict::Ding,
+                footprint: WriteFootprint::empty()
+                    .with_root(StateRootSlot::EnvRoot)
+                    .with_root(StateRootSlot::GoalRoot),
+                mutations,
+                delta_phi: DeltaPhiAccount {
+                    notes: vec![format!("注册客体 {} : {}", obj.name, obj.domain)],
+                    ..DeltaPhiAccount::default()
+                },
+                delta_info: DeltaInfoAccount {
+                    wall_before,
+                    wall_after: wall_before,
+                    ..DeltaInfoAccount::default()
+                },
+                delta_change: DeltaChangeAccount {
+                    goal_stack_depth_before: goal_before,
+                    goal_stack_depth_after: goal_before,
+                    lin_depth_before: lin_before,
+                    lin_depth_after: lin_before,
+                    combinator_focus_events: vec![focus_event],
+                    ..DeltaChangeAccount::default()
+                },
+                unfold_rank: 0,
+                zoom_micro_proposals: Vec::new(),
+            }
+        }
         GlyphAction::DeclareBridge {
             glyph,
             span,
@@ -534,6 +594,36 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 }
             }
             let is_cross = new_obj.bridged_from.is_some();
+            let dst_domain = new_obj.domain.clone();
+            let scope_depth = world.focus_stack.current_scope_depth();
+            let order_idx = world.focus_stack.next_order_idx;
+            let focus_entry = FocusEntry {
+                name: dst_name.clone(),
+                domain: dst_domain,
+                weight: 1,
+                scope_depth,
+                order_idx,
+                origin: FocusOrigin::MediatedResult,
+            };
+            let focus_event = CombinatorFocusEvent {
+                action: String::from("push"),
+                origin: String::from(FocusOrigin::MediatedResult.as_str()),
+                candidates: vec![dst_name.clone()],
+                resolved: Some(dst_name.clone()),
+                scope_depth,
+                weight: 1,
+            };
+            let mut mutations = vec![MutationAtom::RegisterObject(new_obj)];
+            if let Some(yu_ledger) = resolve_yu_ledger_for_entity(world, src_name) {
+                mutations.push(MutationAtom::TagYuObject {
+                    entity: dst_name.clone(),
+                    yu_name: yu_ledger.yu_name.clone(),
+                });
+            }
+            mutations.push(MutationAtom::PushFocus {
+                entry: Some(focus_entry),
+                new_frame: false,
+            });
             ProposedDelta {
                 glyph: glyph.clone(),
                 utf8_span: *span,
@@ -546,8 +636,10 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                     InfoPolarity::RefineSplit
                 },
                 verdict: EpistemicVerdict::Ding,
-                footprint: WriteFootprint::empty().with_root(StateRootSlot::EnvRoot),
-                mutations: vec![MutationAtom::RegisterObject(new_obj)],
+                footprint: WriteFootprint::empty()
+                    .with_root(StateRootSlot::EnvRoot)
+                    .with_root(StateRootSlot::GoalRoot),
+                mutations,
                 delta_phi: DeltaPhiAccount {
                     notes: vec![format!(
                         "{} := {}({})",
@@ -570,6 +662,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                     goal_stack_depth_after: goal_before,
                     lin_depth_before: lin_before,
                     lin_depth_after: lin_before,
+                    combinator_focus_events: vec![focus_event],
                     ..DeltaChangeAccount::default()
                 },
                 unfold_rank: 0,
@@ -1814,6 +1907,61 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                     goal_stack_depth_after: goal_before,
                     lin_depth_before: lin_before,
                     lin_depth_after: lin_before,
+                    ..DeltaChangeAccount::default()
+                },
+                unfold_rank: 0,
+                zoom_micro_proposals: Vec::new(),
+            }
+        }
+        GlyphAction::CombLower { glyph, span, expr } => propose_comb_expr(glyph, *span, expr, view),
+        GlyphAction::YuAnalogy { glyph, span, op } => propose_yu_action(glyph, *span, op, view),
+        GlyphAction::FocusScope {
+            glyph,
+            span,
+            push_frame,
+            pop_frame,
+            entries,
+            verdict,
+            events,
+        } => {
+            let mut mutations = Vec::new();
+            if *push_frame {
+                mutations.push(MutationAtom::PushFocus {
+                    entry: None,
+                    new_frame: true,
+                });
+            }
+            for e in entries {
+                mutations.push(MutationAtom::PushFocus {
+                    entry: Some(e.clone()),
+                    new_frame: false,
+                });
+            }
+            if *pop_frame {
+                mutations.push(MutationAtom::PopFocus { pop_frame: true });
+            }
+            ProposedDelta {
+                glyph: glyph.clone(),
+                utf8_span: *span,
+                operator_kind: String::from("Comb.FocusScope(临域)"),
+                dao_anchor: String::from(dao_anchor_for_glyph("其")),
+                pre_digest64,
+                polarity: InfoPolarity::Conservative,
+                verdict: *verdict,
+                footprint: WriteFootprint::empty().with_root(StateRootSlot::GoalRoot),
+                mutations,
+                delta_phi: DeltaPhiAccount::default(),
+                delta_info: DeltaInfoAccount {
+                    wall_before,
+                    wall_after: wall_before,
+                    ..DeltaInfoAccount::default()
+                },
+                delta_change: DeltaChangeAccount {
+                    goal_stack_depth_before: goal_before,
+                    goal_stack_depth_after: goal_before,
+                    lin_depth_before: lin_before,
+                    lin_depth_after: lin_before,
+                    combinator_focus_events: events.clone(),
                     ..DeltaChangeAccount::default()
                 },
                 unfold_rank: 0,

@@ -18,6 +18,9 @@ use crate::arith_f3::BigRat;
 use crate::ast::{
     AlphaCanonicalOutcome, EpistemicVerdict, ExecStmt, OpenOpSpec, OpenPrecondOutcome,
 };
+use crate::combinator::{
+    lower_to_comb_expr, CombExpr, CombSymbolTable, FocusOrigin, FocusStack, YuBridgeRecord,
+};
 use crate::error::Wen4ElabError;
 
 /// Structural morphism signature registered from `立映曰` / `立境曰`.
@@ -52,12 +55,17 @@ pub struct OpenPrecondSlab {
     pub instances: BTreeMap<String, InstanceState>,
     pub active_stances: Vec<String>,
     pub outcomes: Vec<OpenPrecondOutcome>,
+    pub comb_syms: CombSymbolTable,
+    pub focus: FocusStack,
+    pub yu_bridges: BTreeMap<String, YuBridgeRecord>,
+    pub yu_object_tags: BTreeMap<String, String>,
 }
 
 impl OpenPrecondSlab {
     pub fn register_record(&mut self, name: &str, fields: &[(String, String)]) {
         let fnames = fields.iter().map(|(f, _)| f.clone()).collect();
         self.records.insert(String::from(name), fnames);
+        self.comb_syms.register_record(name, fields);
     }
 
     pub fn register_morphism(
@@ -79,6 +87,7 @@ impl OpenPrecondSlab {
                 is_window,
             },
         );
+        self.comb_syms.register_morphism(name, dom, cod);
     }
 
     pub fn register_instance(&mut self, name: &str, carrier: &str) {
@@ -92,6 +101,14 @@ impl OpenPrecondSlab {
                 missing_mediator: false,
             },
         );
+        self.comb_syms.register_atom(name);
+        self.focus
+            .push_entry(name, carrier, 1, FocusOrigin::ObjectDecl);
+    }
+
+    pub fn register_yu_bridge(&mut self, yu: YuBridgeRecord) {
+        self.comb_syms.register_yu(&yu.name);
+        self.yu_bridges.insert(yu.name.clone(), yu);
     }
 
     /// Build a native `daoli_kernel_v2::PrecondHeader` for `立定曰<op>（，细化<parent>）...`
@@ -143,6 +160,7 @@ impl OpenPrecondSlab {
             precond_expr: final_expr,
             added_constraints: precond_clauses.to_vec(),
         };
+        self.comb_syms.register_operator(name, params);
         self.operators.insert(String::from(name), spec.clone());
         Ok(spec)
     }
@@ -171,10 +189,82 @@ impl OpenPrecondSlab {
             for sc in sub_clauses {
                 if let Some(after_ling) = sc.strip_prefix('令') {
                     self.eval_let_morphism(after_ling);
+                } else if sc.starts_with("施喻") {
+                    self.eval_comb_action(sc);
                 } else if let Some(after_shi) = sc.strip_prefix('施') {
                     self.eval_apply_operator(after_shi);
+                } else if sc.starts_with('以') || sc.starts_with('使') || sc.starts_with('唯') {
+                    self.eval_comb_action(sc);
                 }
             }
+        }
+    }
+
+    fn eval_comb_action(&mut self, clause: &str) {
+        let comb = lower_to_comb_expr(clause, &self.comb_syms, false);
+        match comb {
+            CombExpr::InstrumentBind {
+                instrument,
+                verb,
+                object,
+            } => {
+                // `以<Inst><Verb><Obj>` binds closure mediator onto `<Obj>` (upgrading 缺 -> 定!)
+                let inst_name = match *instrument {
+                    CombExpr::Atom(s) => s,
+                    _ => String::new(),
+                };
+                let verb_name = match *verb {
+                    CombExpr::Atom(s) => s,
+                    _ => String::new(),
+                };
+                let obj_name = match object.as_deref() {
+                    Some(CombExpr::Atom(s)) => s.clone(),
+                    _ => String::new(),
+                };
+                // Look up positive field established by matching morphism or default mediator token
+                let pos_field = self
+                    .morphisms
+                    .get(&verb_name)
+                    .and_then(|m| m.establishes_positive_field.clone())
+                    .or_else(|| {
+                        self.morphisms
+                            .values()
+                            .find(|m| m.name.contains(verb_name.as_str()))
+                            .and_then(|m| m.establishes_positive_field.clone())
+                    })
+                    .unwrap_or_else(|| inst_name.clone());
+                if !obj_name.is_empty() {
+                    if let Some(inst_state) = self.instances.get_mut(&obj_name) {
+                        if !pos_field.is_empty() && !inst_state.positive_fields.contains(&pos_field)
+                        {
+                            inst_state.positive_fields.push(pos_field);
+                        }
+                        inst_state.missing_mediator = false;
+                    }
+                    self.outcomes.push(OpenPrecondOutcome {
+                        op_name: verb_name,
+                        agent_name: inst_name,
+                        target_name: obj_name,
+                        physical_verdict: EpistemicVerdict::Ding,
+                        error_code: None,
+                        has_s3_yuan_warning: false,
+                        scale_deficit: None,
+                    });
+                }
+            }
+            CombExpr::YuApply {
+                yu_name,
+                target_alias,
+                ..
+            } => {
+                if let Some(yu) = self.yu_bridges.get(&yu_name).cloned() {
+                    if let Some(alias) = target_alias {
+                        self.yu_object_tags.insert(alias.clone(), yu.name.clone());
+                        self.register_instance(&alias, &yu.target_domain);
+                    }
+                }
+            }
+            _ => {}
         }
     }
 

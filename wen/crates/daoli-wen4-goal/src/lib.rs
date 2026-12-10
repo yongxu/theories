@@ -17,6 +17,7 @@
 
 extern crate alloc;
 
+pub mod combinator;
 pub mod compiler;
 pub mod lex;
 pub mod prelude;
@@ -25,6 +26,13 @@ pub mod walls_and_fibers;
 
 use alloc::{format, string::String, vec::Vec};
 use daoli_kernel_v2::{GoalFrameV2, KernelErrorV2, WallTaint};
+
+pub use combinator::{
+    build_yu_precond_header, compile_suo_or_zhe_to_ucic, compose_yu_ledgers,
+    find_yu_discarded_violation, lower_to_comb_expr, parse_yu_decl, resolve_comb_expr, CombExpr,
+    CombSymbolTable, FocusEntry, FocusError, FocusOrigin, FocusResolution, FocusStack,
+    ParsedYuDecl, YuBridgeRecord,
+};
 
 pub use universe_head::{
     assign_universe_header, parse_chinese_nat, HeaderDirective, QuoteSeamBinding, UniverseHeader,
@@ -81,6 +89,8 @@ pub struct Wen4GoalReport {
     pub chronicle_nodes: Vec<ChronicleNode>,
     /// Open anti-monotonically refined L1 operator precondition fibers (`PrecondHeader`).
     pub open_operators: Vec<OpenOperatorDecl>,
+    /// First-class `喻` lax functor dual-ledger bridges registered in this module (`立喻曰`).
+    pub yu_bridges: Vec<YuBridgeRecord>,
 }
 
 /// Decode a Wen 4.0 module into its full lossless native `daoli-kernel-v2` `Wen4GoalReport`.

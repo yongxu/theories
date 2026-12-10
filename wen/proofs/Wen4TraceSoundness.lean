@@ -1009,4 +1009,689 @@ theorem applyDeltaListEqCommitList :
   | [], _ => rfl
   | d :: ds, s => applyDeltaListEqCommitList ds (applyDelta s d)
 
+-- ============================================================================
+-- Section 3: Deterministic Combinator Algebra & `临` FocusStack Trace Laws
+-- ============================================================================
+
+/-- Origin tag of an attention focus entry on `临`. -/
+inductive FocusOriginTrace where
+  | quantifierBinder
+  | localLet
+  | paramBinder
+  | objectDecl
+  | suoImage
+  | zheCarrier
+  | mediatedResult
+
+/-- Attention focus entry on `临`. -/
+structure FocusEntryTrace where
+  ident : Nat
+  domainId : Nat
+  weight : Nat
+  scopeDepth : Nat
+  origin : FocusOriginTrace
+
+/-- Active `临` focus stack frame entries. -/
+abbrev FocusState := List FocusEntryTrace
+
+/-- Deterministic three-way `临` focus resolution outcome. -/
+inductive FocusResolutionTrace where
+  | unique (entry : FocusEntryTrace)
+  | missing
+  | ambiguous (candidates : List FocusEntryTrace)
+
+/-- Maps a `FocusResolutionTrace` to its Wen 4.0 epistemic verdict (`定` vs `缺`). -/
+def FocusResolutionTrace.toVerdict : FocusResolutionTrace → Verdict
+  | .unique _ => .ding
+  | .missing => .que
+  | .ambiguous _ => .que
+
+private def matchesDomainHint (hint : Option Nat) (e : FocusEntryTrace) : Bool :=
+  match hint with
+  | none => true
+  | some d => Nat.beq e.domainId d
+
+private def filterFocusTrace (hint : Option Nat) : FocusState → FocusState
+  | [] => []
+  | e :: rest =>
+    match matchesDomainHint hint e with
+    | true => e :: filterFocusTrace hint rest
+    | false => filterFocusTrace hint rest
+
+private def keepMaxFocusTrace (e : FocusEntryTrace) : FocusState → FocusState
+  | [] => [e]
+  | head :: tail =>
+    match Nat.blt head.scopeDepth e.scopeDepth with
+    | true => [e]
+    | false =>
+      match Nat.beq head.scopeDepth e.scopeDepth with
+      | false => head :: tail
+      | true =>
+        match Nat.blt head.weight e.weight with
+        | true => [e]
+        | false =>
+          match Nat.beq head.weight e.weight with
+          | true => e :: head :: tail
+          | false => head :: tail
+
+private def collectTopFocusTrace : FocusState → FocusState → FocusState
+  | [], acc => acc
+  | e :: rest, acc => collectTopFocusTrace rest (keepMaxFocusTrace e acc)
+
+/-- Pure deterministic `临` focus-stack resolver (equal-weight same-scope ties are never guessed). -/
+def resolveFocusTrace (hint : Option Nat) (focus : FocusState) : FocusResolutionTrace :=
+  match collectTopFocusTrace (filterFocusTrace hint focus) [] with
+  | [] => .missing
+  | [e] => .unique e
+  | e₁ :: e₂ :: rest => .ambiguous (e₁ :: e₂ :: rest)
+
+/-- Higher-order Wen 4.0 combinator operators lowering into `I × 临` transitions. -/
+inductive CombOp where
+  | suo (verbId : Nat) (patientDomId : Nat)
+  | zhe (predId : Nat) (carrierId : Nat)
+  | shiLift (targetId : Nat) (predId : Nat)
+  | yiBind (instId : Nat) (verbId : Nat) (objId : Nat)
+  | yuAnchor (exprId : Nat) (anchorRoot : StateChannel)
+  | qiResolve (domainHint : Option Nat)
+  | inversionFlip (verbId : Nat) (patientId : Nat) (agentId : Option Nat)
+  | linEnterComb
+  | linRollbackComb
+
+/-- Extended live state `I × 临` carrying both `StatePayload` and the active `FocusState` inside
+the `临` sandbox stack. -/
+structure CombLiveState where
+  core : StatePayload
+  focus : FocusState
+  linStack : List (StatePayload × FocusState)
+
+/-- Sandbox operation on `CombLiveState`. -/
+inductive CombStackDelta where
+  | unchanged
+  | push (snapCore : StatePayload) (snapFocus : FocusState)
+  | popRestore
+
+/-- Structured transition differential for `CombOp` over `I × 临`. -/
+structure CombDelta where
+  op : CombOp
+  sig : InfoSig
+  stackDelta : CombStackDelta
+  focusPush : Option FocusEntryTrace
+  envNext : Option Nat
+  windowNext : Option Nat
+  claimNext : Option Nat
+  causalNext : Option Nat
+  scaleNext : Option Nat
+  atlasNext : Option Nat
+  stochNext : Option Nat
+  goalNext : Option Nat
+  verdictNext : Option Verdict
+
+private def noopCombDelta (op : CombOp) (sig : InfoSig) : CombDelta :=
+  { op := op
+    sig := sig
+    stackDelta := .unchanged
+    focusPush := none
+    envNext := none
+    windowNext := none
+    claimNext := none
+    causalNext := none
+    scaleNext := none
+    atlasNext := none
+    stochNext := none
+    goalNext := none
+    verdictNext := none }
+
+/-- Identity differential for `combFramedMachine`. -/
+def emptyCombDelta : CombDelta :=
+  noopCombDelta (.qiResolve none) .eqFiber
+
+/-- Pure deterministic combinator lowering over `(CombOp, FocusState)`. -/
+def lowerComb (op : CombOp) (focus : FocusState) : CombOp × FocusResolutionTrace :=
+  match op with
+  | .qiResolve hint => (op, resolveFocusTrace hint focus)
+  | .suo verbId patDom =>
+    (op, .unique { ident := verbId, domainId := patDom, weight := 1, scopeDepth := 1, origin := .suoImage })
+  | .zhe predId carId =>
+    (op, .unique { ident := predId, domainId := carId, weight := 1, scopeDepth := 1, origin := .zheCarrier })
+  | .shiLift _ _ =>
+    (op, resolveFocusTrace none focus)
+  | .yiBind instId _ objId =>
+    (op, .unique { ident := instId, domainId := objId, weight := 1, scopeDepth := 1, origin := .mediatedResult })
+  | .yuAnchor _ _ =>
+    (op, resolveFocusTrace none focus)
+  | .inversionFlip verbId patId agentOpt =>
+    match agentOpt with
+    | some _ =>
+      (op, .unique { ident := verbId, domainId := patId, weight := 1, scopeDepth := 1, origin := .paramBinder })
+    | none => (op, resolveFocusTrace none focus)
+  | .linEnterComb => (op, .missing)
+  | .linRollbackComb => (op, .missing)
+
+/-- **Combinator Lowering Determinism (`lowerCombDeterministic`, `0` axioms):**
+Lowering is a 100% pure deterministic function of `(op, focus)` with zero heuristic guessing. -/
+theorem lowerCombDeterministic {op₁ op₂ : CombOp} {f₁ f₂ : FocusState}
+    (hOp : op₁ = op₂) (hFocus : f₁ = f₂) :
+    lowerComb op₁ f₁ = lowerComb op₂ f₂ := by
+  subst hOp
+  subst hFocus
+  rfl
+
+/-- Pure read-only combinator differential proposal (`proposeComb : CombOp → CombLiveState → CombDelta`). -/
+def proposeComb (op : CombOp) (s : CombLiveState) : CombDelta :=
+  match op with
+  | .suo verbId patDom =>
+    { noopCombDelta op .branchSum with
+      envNext := some (s.core.envRoot + 1)
+      goalNext := some (s.core.goalRoot + 1)
+      focusPush := some { ident := verbId, domainId := patDom, weight := 1, scopeDepth := 1, origin := .suoImage } }
+  | .zhe predId carId =>
+    { noopCombDelta op .branchSum with
+      envNext := some (s.core.envRoot + 1)
+      goalNext := some (s.core.goalRoot + 1)
+      focusPush := some { ident := predId, domainId := carId, weight := 1, scopeDepth := 1, origin := .zheCarrier } }
+  | .shiLift _ _ =>
+    { noopCombDelta op .faultObs with
+      causalNext := some (s.core.causalRoot + 1)
+      verdictNext := some .ding }
+  | .yiBind instId _ objId =>
+    { noopCombDelta op .splitRefine with
+      envNext := some (s.core.envRoot + 1)
+      claimNext := some (s.core.claimRoot + 1)
+      goalNext := some (s.core.goalRoot + 1)
+      focusPush := some { ident := instId, domainId := objId, weight := 1, scopeDepth := 1, origin := .mediatedResult }
+      verdictNext := some .ding }
+  | .yuAnchor _ anchorRoot =>
+    match anchorRoot with
+    | .env => { noopCombDelta op .eqFiber with envNext := some (s.core.envRoot + 1) }
+    | .window => { noopCombDelta op .eqFiber with windowNext := some (s.core.windowRoot + 1) }
+    | .claim => { noopCombDelta op .eqFiber with claimNext := some (s.core.claimRoot + 1) }
+    | .causal => { noopCombDelta op .eqFiber with causalNext := some (s.core.causalRoot + 1) }
+    | .scale => { noopCombDelta op .eqFiber with scaleNext := some (s.core.scaleRoot + 1) }
+    | .atlas => { noopCombDelta op .eqFiber with atlasNext := some (s.core.atlasRoot + 1) }
+    | .stoch => { noopCombDelta op .eqFiber with stochNext := some (s.core.stochRoot + 1) }
+    | .taint => { noopCombDelta op .eqFiber with claimNext := some (s.core.claimRoot + 1) }
+    | .goal => { noopCombDelta op .eqFiber with goalNext := some (s.core.goalRoot + 1) }
+    | .ledger => { noopCombDelta op .eqFiber with claimNext := some (s.core.claimRoot + 1) }
+  | .qiResolve hint =>
+    let res := resolveFocusTrace hint s.focus
+    match res with
+    | .unique _ =>
+      { noopCombDelta op .eqFiber with
+        claimNext := some (s.core.claimRoot + 1)
+        verdictNext := some .ding }
+    | .missing =>
+      { noopCombDelta op .openLocus with
+        claimNext := some (s.core.claimRoot + 1)
+        verdictNext := some .que }
+    | .ambiguous _ =>
+      { noopCombDelta op .openLocus with
+        claimNext := some (s.core.claimRoot + 1)
+        verdictNext := some .que }
+  | .inversionFlip _ _ _ =>
+    { noopCombDelta op .eqFiber with
+      causalNext := some (s.core.causalRoot + 1)
+      claimNext := some (s.core.claimRoot + 1) }
+  | .linEnterComb =>
+    { noopCombDelta op .openLocus with stackDelta := .push s.core s.focus }
+  | .linRollbackComb =>
+    { noopCombDelta op .eqFiber with stackDelta := .popRestore }
+
+/-- Sole pure commit function for `CombLiveState`. -/
+def applyCombDelta (s : CombLiveState) (d : CombDelta) : CombLiveState :=
+  match d.stackDelta with
+  | .popRestore =>
+    match s.linStack with
+    | [] =>
+      { core := { s.core with verdict := optOr s.core.verdict d.verdictNext }
+        focus := s.focus
+        linStack := [] }
+    | (snapCore, snapFocus) :: rest =>
+      { core := snapCore, focus := snapFocus, linStack := rest }
+  | .push snapCore snapFocus =>
+    { core := s.core, focus := s.focus, linStack := (snapCore, snapFocus) :: s.linStack }
+  | .unchanged =>
+    let c := s.core
+    let c' : StatePayload := {
+      envRoot := optOr c.envRoot d.envNext
+      windowRoot := optOr c.windowRoot d.windowNext
+      claimRoot := optOr c.claimRoot d.claimNext
+      causalRoot := optOr c.causalRoot d.causalNext
+      scaleRoot := optOr c.scaleRoot d.scaleNext
+      atlasRoot := optOr c.atlasRoot d.atlasNext
+      stochRoot := optOr c.stochRoot d.stochNext
+      taint := c.taint
+      stratum := c.stratum
+      goalRoot := optOr c.goalRoot d.goalNext
+      retiredLedger := c.retiredLedger
+      execSteps := c.execSteps
+      verdict := optOr c.verdict d.verdictNext
+      wall4Fault := c.wall4Fault
+    }
+    let f' :=
+      match d.focusPush with
+      | none => s.focus
+      | some entry => entry :: s.focus
+    { core := c', focus := f', linStack := s.linStack }
+
+/-- Single-step combinator transition `T_comb : I × 临 → (I' × 临') × Δ`. -/
+def stepComb (op : CombOp) (s : CombLiveState) : CombLiveState × CombDelta :=
+  let d := proposeComb op s
+  (applyCombDelta s d, d)
+
+/-- Sequential execution of combinator stream. -/
+def runCombSeq : List CombOp → CombLiveState → CombLiveState × List CombDelta
+  | [], s => (s, [])
+  | op :: ops, s =>
+    let r1 := stepComb op s
+    let r2 := runCombSeq ops r1.1
+    (r2.1, r1.2 :: r2.2)
+
+theorem runCombSeqAppendFst :
+    ∀ (xs ys : List CombOp) (s : CombLiveState),
+      (runCombSeq (xs ++ ys) s).1 = (runCombSeq ys (runCombSeq xs s).1).1
+  | [], _, _ => rfl
+  | op :: xs, ys, s => runCombSeqAppendFst xs ys (stepComb op s).1
+
+/-- Channel observables for `combFramedMachine` across the 10 persistent `StateRoots` channels. -/
+inductive CombChannelVal where
+  | root (n : Nat)
+  | claimVal (n : Nat) (verdict : Verdict)
+  | taintVal (t : WallTaint) (stratum : Nat) (fault : Bool)
+  | goalVal (depth : Nat) (focus : FocusState) (linDepth : Nat)
+  | ledgerVal (entries : List ChronicleEntry) (execSteps : Nat)
+
+/-- Read-only channel projection on `CombLiveState`. -/
+def readCombChannel (s : CombLiveState) : StateChannel → CombChannelVal
+  | .env => .root s.core.envRoot
+  | .window => .root s.core.windowRoot
+  | .claim => .claimVal s.core.claimRoot s.core.verdict
+  | .causal => .root s.core.causalRoot
+  | .scale => .root s.core.scaleRoot
+  | .atlas => .root s.core.atlasRoot
+  | .stoch => .root s.core.stochRoot
+  | .taint => .taintVal s.core.taint s.core.stratum s.core.wall4Fault
+  | .goal => .goalVal s.core.goalRoot s.focus s.linStack.length
+  | .ledger => .ledgerVal s.core.retiredLedger s.core.execSteps
+
+/-- Exact minimal write footprint of a `CombDelta`. -/
+def combFootprint (d : CombDelta) (c : StateChannel) : Prop :=
+  match d.stackDelta with
+  | .popRestore => True
+  | .push _ _ => c = StateChannel.goal
+  | .unchanged =>
+    match c with
+    | .env => d.envNext ≠ none
+    | .window => d.windowNext ≠ none
+    | .claim => d.claimNext ≠ none ∨ d.verdictNext ≠ none
+    | .causal => d.causalNext ≠ none
+    | .scale => d.scaleNext ≠ none
+    | .atlas => d.atlasNext ≠ none
+    | .stoch => d.stochNext ≠ none
+    | .taint => False
+    | .goal => d.goalNext ≠ none ∨ d.focusPush ≠ none
+    | .ledger => False
+
+private theorem applyEmptyCombDelta (s : CombLiveState) :
+    applyCombDelta s emptyCombDelta = s := by
+  cases s with
+  | mk c foc stk =>
+    cases c with
+    | mk e w cl ca sc atRoot st tnt str gl led ex v w4 => rfl
+
+private theorem applyCombDeltaPreservesOutside (s : CombLiveState) (d : CombDelta) (c : StateChannel)
+    (hOut : ¬ combFootprint d c) :
+    readCombChannel (applyCombDelta s d) c = readCombChannel s c := by
+  cases d with
+  | mk _ _ stk fPush envN winN clmN cauN sclN atlN stoN glN vrdN =>
+    cases stk with
+    | popRestore => exact False.elim (hOut True.intro)
+    | push _ _ =>
+      cases c with
+      | goal => exact False.elim (hOut rfl)
+      | env => rfl
+      | window => rfl
+      | claim => rfl
+      | causal => rfl
+      | scale => rfl
+      | atlas => rfl
+      | stoch => rfl
+      | taint => rfl
+      | ledger => rfl
+    | unchanged =>
+      cases c with
+      | env =>
+        cases envN with
+        | none => rfl
+        | some _ => exact False.elim (hOut (fun h => by cases h))
+      | window =>
+        cases winN with
+        | none => rfl
+        | some _ => exact False.elim (hOut (fun h => by cases h))
+      | claim =>
+        cases clmN with
+        | some _ => exact False.elim (hOut (Or.inl (fun h => by cases h)))
+        | none =>
+          cases vrdN with
+          | none => rfl
+          | some _ => exact False.elim (hOut (Or.inr (fun h => by cases h)))
+      | causal =>
+        cases cauN with
+        | none => rfl
+        | some _ => exact False.elim (hOut (fun h => by cases h))
+      | scale =>
+        cases sclN with
+        | none => rfl
+        | some _ => exact False.elim (hOut (fun h => by cases h))
+      | atlas =>
+        cases atlN with
+        | none => rfl
+        | some _ => exact False.elim (hOut (fun h => by cases h))
+      | stoch =>
+        cases stoN with
+        | none => rfl
+        | some _ => exact False.elim (hOut (fun h => by cases h))
+      | taint => rfl
+      | goal =>
+        cases glN with
+        | some _ => exact False.elim (hOut (Or.inl (fun h => by cases h)))
+        | none =>
+          cases fPush with
+          | none => rfl
+          | some _ => exact False.elim (hOut (Or.inr (fun h => by cases h)))
+      | ledger => rfl
+
+/-- Concrete `FramedMachine` witness for the Wen 4.0 combinator algebra over `I × 临`. -/
+def combFramedMachine : FramedMachine CombLiveState StateChannel CombChannelVal CombDelta :=
+  { read := readCombChannel
+    emptyDelta := emptyCombDelta
+    footprint := combFootprint
+    commit := applyCombDelta
+    commitEmpty := applyEmptyCombDelta
+    framePreserved := applyCombDeltaPreservesOutside }
+
+/-- **Combinator Frame Preservation (`combFramePreserved`, `0` axioms):**
+Every combinator step preserves all persistent channels outside its declared `combFootprint`. -/
+theorem combFramePreserved (op : CombOp) (s : CombLiveState) (c : StateChannel)
+    (hOut : ¬ combFootprint (proposeComb op s) c) :
+    readCombChannel (stepComb op s).1 c = readCombChannel s c :=
+  combFramedMachine.framePreserved s (proposeComb op s) c hOut
+
+private theorem natBeqSelf : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => natBeqSelf n
+
+private theorem natBltSelfFalse : ∀ n : Nat, Nat.blt n n = false
+  | 0 => rfl
+  | n + 1 => natBltSelfFalse n
+
+private theorem keepMaxFocusTraceTie (e₁ e₂ : FocusEntryTrace) (tl : FocusState)
+    (hSd : e₁.scopeDepth = e₂.scopeDepth) (hW : e₁.weight = e₂.weight) :
+    keepMaxFocusTrace e₂ (e₁ :: tl) = e₂ :: e₁ :: tl := by
+  dsimp only [keepMaxFocusTrace]
+  have hBltSd : Nat.blt e₁.scopeDepth e₂.scopeDepth = false := by
+    rw [hSd]
+    exact natBltSelfFalse e₂.scopeDepth
+  have hBeqSd : Nat.beq e₁.scopeDepth e₂.scopeDepth = true := by
+    rw [hSd]
+    exact natBeqSelf e₂.scopeDepth
+  have hBltW : Nat.blt e₁.weight e₂.weight = false := by
+    rw [hW]
+    exact natBltSelfFalse e₂.weight
+  have hBeqW : Nat.beq e₁.weight e₂.weight = true := by
+    rw [hW]
+    exact natBeqSelf e₂.weight
+  rw [hBltSd, hBeqSd, hBltW, hBeqW]
+
+/-- **Tied Focus Emits `缺` (`tiedFocusEmitsQue`, `0` axioms):**
+When two matching candidates `e₁` and `e₂` tie with identical `(scopeDepth, weight)` on `临`,
+`resolveFocusTrace` emits `.ambiguous` (`Verdict.que`), and `stepComb (.qiResolve hint) s`
+records `verdict = Verdict.que` (`缺`) without guessing. -/
+theorem tiedFocusEmitsQue (hint : Option Nat) (e₁ e₂ : FocusEntryTrace)
+    (hMatch₁ : matchesDomainHint hint e₁ = true)
+    (hMatch₂ : matchesDomainHint hint e₂ = true)
+    (hSd : e₁.scopeDepth = e₂.scopeDepth) (hW : e₁.weight = e₂.weight)
+    (s : CombLiveState) (hFocus : s.focus = [e₁, e₂]) :
+    ∃ cands : List FocusEntryTrace,
+      resolveFocusTrace hint s.focus = .ambiguous cands ∧
+      (resolveFocusTrace hint s.focus).toVerdict = .que ∧
+      (stepComb (.qiResolve hint) s).1.core.verdict = .que := by
+  have hFilt : filterFocusTrace hint [e₁, e₂] = [e₁, e₂] := by
+    dsimp only [filterFocusTrace]
+    rw [hMatch₁, hMatch₂]
+  have hCol : collectTopFocusTrace [e₁, e₂] [] = [e₂, e₁] := by
+    dsimp only [collectTopFocusTrace]
+    exact keepMaxFocusTraceTie e₁ e₂ [] hSd hW
+  have hRes : resolveFocusTrace hint s.focus = .ambiguous [e₂, e₁] := by
+    rw [hFocus]
+    unfold resolveFocusTrace
+    rw [hFilt, hCol]
+  refine ⟨[e₂, e₁], hRes, by rw [hRes]; rfl, ?_⟩
+  dsimp only [stepComb, proposeComb]
+  rw [hRes]
+  rfl
+
+/-- Structural balanced-`临` bracket characterization for combinator streams. -/
+inductive BalancedLinComb : List CombOp → Prop where
+  | nil : BalancedLinComb []
+  | single (op : CombOp) (hNoEnter : op ≠ CombOp.linEnterComb)
+      (hNoRoll : op ≠ CombOp.linRollbackComb) : BalancedLinComb [op]
+  | append (xs ys : List CombOp) (hx : BalancedLinComb xs) (hy : BalancedLinComb ys) :
+      BalancedLinComb (xs ++ ys)
+  | bracket (body : List CombOp) (hBody : BalancedLinComb body) :
+      BalancedLinComb (CombOp.linEnterComb :: (body ++ [CombOp.linRollbackComb]))
+
+private theorem stepCombNonLinPreservesStack (op : CombOp) (s : CombLiveState)
+    (hNoEnter : op ≠ CombOp.linEnterComb) (hNoRoll : op ≠ CombOp.linRollbackComb) :
+    (stepComb op s).1.linStack = s.linStack := by
+  cases op with
+  | linEnterComb => exact False.elim (hNoEnter rfl)
+  | linRollbackComb => exact False.elim (hNoRoll rfl)
+  | suo _ _ => rfl
+  | zhe _ _ => rfl
+  | shiLift _ _ => rfl
+  | yiBind _ _ _ => rfl
+  | yuAnchor _ ch =>
+    cases ch with
+    | env => rfl
+    | window => rfl
+    | claim => rfl
+    | causal => rfl
+    | scale => rfl
+    | atlas => rfl
+    | stoch => rfl
+    | taint => rfl
+    | goal => rfl
+    | ledger => rfl
+  | qiResolve hint =>
+    dsimp only [stepComb, proposeComb]
+    cases resolveFocusTrace hint s.focus with
+    | unique _ => rfl
+    | missing => rfl
+    | ambiguous _ => rfl
+  | inversionFlip _ _ _ => rfl
+
+private theorem stepCombLinRollbackCons (m : CombLiveState)
+    (snapCore : StatePayload) (snapFocus : FocusState)
+    (tail : List (StatePayload × FocusState))
+    (hStack : m.linStack = (snapCore, snapFocus) :: tail) :
+    (stepComb CombOp.linRollbackComb m).1 =
+      { core := snapCore, focus := snapFocus, linStack := tail } := by
+  cases m with
+  | mk _ _ stk =>
+    dsimp only at hStack
+    subst hStack
+    rfl
+
+private theorem runCombSeqBalancedPreservesStack
+    {body : List CombOp} (hBal : BalancedLinComb body) :
+    ∀ (s : CombLiveState), (runCombSeq body s).1.linStack = s.linStack := by
+  induction hBal with
+  | nil => intro _; rfl
+  | single op hNoEnter hNoRoll =>
+    intro s
+    exact stepCombNonLinPreservesStack op s hNoEnter hNoRoll
+  | append xs ys _ _ ihx ihy =>
+    intro s
+    exact Eq.trans (congrArg CombLiveState.linStack (runCombSeqAppendFst xs ys s))
+      (Eq.trans (ihy (runCombSeq xs s).1) (ihx s))
+  | bracket body _ ihBody =>
+    intro s
+    let s1 : CombLiveState := (stepComb CombOp.linEnterComb s).1
+    have hApp : (runCombSeq (body ++ [CombOp.linRollbackComb]) s1).1 =
+        (stepComb CombOp.linRollbackComb (runCombSeq body s1).1).1 :=
+      runCombSeqAppendFst body [CombOp.linRollbackComb] s1
+    have hMid : (runCombSeq body s1).1.linStack = (s.core, s.focus) :: s.linStack :=
+      ihBody s1
+    have hRest : (stepComb CombOp.linRollbackComb (runCombSeq body s1).1).1 = s :=
+      stepCombLinRollbackCons (runCombSeq body s1).1 s.core s.focus s.linStack hMid
+    exact congrArg CombLiveState.linStack (Eq.trans hApp hRest)
+
+/-- **`临` Counterfactual Sandbox Restores `FocusState` (`linRollbackRestoresFocus`, `0` axioms):**
+After entering `临`, any balanced combinator sequence (arbitrary `所`/`者`/`使`/`以`/`于`/`其`/nested `临`)
+followed by `linRollbackComb` restores BOTH `StatePayload` and `FocusState` bit-for-bit. -/
+theorem linRollbackRestoresFocus (s : CombLiveState) (body : List CombOp)
+    (hBal : BalancedLinComb body) :
+    (runCombSeq (CombOp.linEnterComb :: (body ++ [CombOp.linRollbackComb])) s).1 = s :=
+  let s1 : CombLiveState := (stepComb CombOp.linEnterComb s).1
+  have hApp : (runCombSeq (body ++ [CombOp.linRollbackComb]) s1).1 =
+      (stepComb CombOp.linRollbackComb (runCombSeq body s1).1).1 :=
+    runCombSeqAppendFst body [CombOp.linRollbackComb] s1
+  have hMid : (runCombSeq body s1).1.linStack = (s.core, s.focus) :: s.linStack :=
+    runCombSeqBalancedPreservesStack hBal s1
+  have hRest : (stepComb CombOp.linRollbackComb (runCombSeq body s1).1).1 = s :=
+    stepCombLinRollbackCons (runCombSeq body s1).1 s.core s.focus s.linStack hMid
+  Eq.trans hApp hRest
+
+-- ============================================================================
+-- Section 4: First-Class `喻` Dual Ledger & `喻逾其界` Trace Soundness
+-- ============================================================================
+
+/-- Operational trace representation of a `喻` fidelity-loss dual ledger (`契` vs `▼ 裂蕴`). -/
+structure YuTraceLedger where
+  yuId : Nat
+  mapDim : Nat → Nat
+  isPreserved : Nat → Bool
+  isDiscarded : Nat → Bool
+  disjoint : ∀ d : Nat, isDiscarded d = true → isPreserved d = false
+  laxSlack : Nat
+
+/-- Operational composition `L₂ ∘ L₁` of two `YuTraceLedger` bridges:
+preserves only invariants kept across both stages, monotonically accumulates discarded micro-fibers,
+and adds exact `laxSlack` bounds. -/
+def yuComposeTrace (L₁ L₂ : YuTraceLedger) : YuTraceLedger where
+  yuId := L₂.yuId
+  mapDim d := L₂.mapDim (L₁.mapDim d)
+  isPreserved d := L₁.isPreserved d && L₂.isPreserved (L₁.mapDim d)
+  isDiscarded d := L₁.isDiscarded d || L₂.isDiscarded (L₁.mapDim d)
+  disjoint d hDisc := by
+    cases hD1 : L₁.isDiscarded d with
+    | true =>
+      rw [L₁.disjoint d hD1]
+      rfl
+    | false =>
+      rw [hD1] at hDisc
+      rw [L₂.disjoint (L₁.mapDim d) hDisc]
+      cases L₁.isPreserved d with
+      | false => rfl
+      | true => rfl
+  laxSlack := L₁.laxSlack + L₂.laxSlack
+
+/-- **Operational `喻` Composition Monotonicity (`yuComposeTraceMonotone`, `0` axioms):**
+1. Preserved dimensions (`契`) require preservation in BOTH `L₁` and `L₂`;
+2. Discarded micro-fibers (`▼ 裂蕴`) are monotonically retained from both `L₁` and `L₂`-preimages;
+3. `laxSlack` is exact-additive. -/
+theorem yuComposeTraceMonotone (L₁ L₂ : YuTraceLedger) (d : Nat) :
+    ((yuComposeTrace L₁ L₂).isPreserved d = true →
+      L₁.isPreserved d = true ∧ L₂.isPreserved (L₁.mapDim d) = true) ∧
+    (L₁.isDiscarded d = true → (yuComposeTrace L₁ L₂).isDiscarded d = true) ∧
+    (L₂.isDiscarded (L₁.mapDim d) = true → (yuComposeTrace L₁ L₂).isDiscarded d = true) ∧
+    (yuComposeTrace L₁ L₂).laxSlack = L₁.laxSlack + L₂.laxSlack := by
+  refine ⟨fun hP => ?_, fun hD1 => ?_, fun hD2 => ?_, rfl⟩
+  · dsimp only [yuComposeTrace] at hP
+    cases h1 : L₁.isPreserved d with
+    | false => rw [h1] at hP; exact False.elim (Bool.noConfusion hP)
+    | true =>
+      rw [h1] at hP
+      exact ⟨rfl, hP⟩
+  · dsimp only [yuComposeTrace]
+    rw [hD1]
+    rfl
+  · dsimp only [yuComposeTrace]
+    rw [hD2]
+    cases L₁.isDiscarded d with
+    | false => rfl
+    | true => rfl
+
+/-- Pure read-only differential proposal for querying dimension `dim` through `YuTraceLedger`. -/
+def proposeYuQuery (L : YuTraceLedger) (dim : Nat) (s : LiveInfoState) : GlyphDelta :=
+  match L.isDiscarded dim with
+  | true =>
+    { noopDelta (.yingMorphism L.yuId) .faultObs with
+      claimNext := some (s.core.claimRoot + 1)
+      verdictNext := some .bei }
+  | false =>
+    match L.isPreserved dim with
+    | true =>
+      { noopDelta (.yingMorphism L.yuId) .eqFiber with
+        claimNext := some (s.core.claimRoot + 1)
+        verdictNext := some .ding }
+    | false =>
+      { noopDelta (.yingMorphism L.yuId) .openLocus with
+        claimNext := some (s.core.claimRoot + 1)
+        verdictNext := some .que }
+
+/-- Operational `喻` query transition inside `wen4FramedMachine`. -/
+def stepYuQuery (L : YuTraceLedger) (dim : Nat) (s : LiveInfoState) : LiveInfoState × GlyphDelta :=
+  let d := proposeYuQuery L dim s
+  (applyDelta s d, d)
+
+/-- **Real-Time `喻逾其界` Trace Soundness (`yuBeyondBoundRejectsDiscarded`, `0` axioms):**
+Whenever downstream reasoning queries any dimension `dim` marked discarded (`L.isDiscarded dim = true`),
+`stepYuQuery` immediately blocks with `verdict = Verdict.bei` (`悖`, `E-YU-BEYOND-BOUND`),
+`sig = InfoSig.faultObs` (`⚡`), and preserves every `StateChannel` outside `WriteFootprint`
+(`StateChannel.claim`) identically. -/
+theorem yuBeyondBoundRejectsDiscarded (L : YuTraceLedger) (dim : Nat) (s : LiveInfoState)
+    (hDisc : L.isDiscarded dim = true) :
+    (stepYuQuery L dim s).1.core.verdict = .bei ∧
+    (stepYuQuery L dim s).2.sig = .faultObs ∧
+    (∀ c : StateChannel, c ≠ StateChannel.claim →
+      wen4FramedMachine.read (stepYuQuery L dim s).1 c = wen4FramedMachine.read s c) := by
+  have hProp : proposeYuQuery L dim s =
+      { noopDelta (.yingMorphism L.yuId) .faultObs with
+        claimNext := some (s.core.claimRoot + 1)
+        verdictNext := some .bei } := by
+    unfold proposeYuQuery
+    rw [hDisc]
+  refine ⟨?_, ?_, ?_⟩
+  · dsimp only [stepYuQuery]
+    rw [hProp]
+    rfl
+  · dsimp only [stepYuQuery]
+    rw [hProp]
+    rfl
+  · intro c hNe
+    dsimp only [stepYuQuery]
+    rw [hProp]
+    apply wen4FramedMachine.framePreserved
+    dsimp only [wen4FramedMachine, deltaFootprint]
+    cases c with
+    | claim => exact False.elim (hNe rfl)
+    | env => exact fun h => h rfl
+    | window => exact fun h => h rfl
+    | causal => exact fun h => h rfl
+    | scale => exact fun h => h rfl
+    | atlas => exact fun h => h rfl
+    | stoch => exact fun h => h rfl
+    | taint =>
+      intro hT
+      cases hT with
+      | inl hNP => exact Bool.noConfusion hNP
+      | inr hW4 => exact hW4 rfl
+    | goal => exact fun h => h rfl
+    | ledger =>
+      intro hL
+      cases hL with
+      | inl hRet => exact hRet rfl
+      | inr hEx => exact hEx rfl
+
 end Wen4TraceSoundness

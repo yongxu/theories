@@ -362,6 +362,36 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CausalPosetAndFeedback.positiveFeedbackGainGtOneEscapes
 
+/-- info: 'Dao.Core.CoproductAndCovering.focusResolveUniqueIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.focusResolveUniqueIff
+
+/-- info: 'Dao.Core.CoproductAndCovering.focusResolveAmbiguousEmitsQue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.focusResolveAmbiguousEmitsQue
+
+/-- info: 'Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff
+
+/-- info: 'Dao.Core.CoproductAndCovering.zheCompressFiberUniversal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.zheCompressFiberUniversal
+
+/-- info: 'Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.causativeLiftPreservesIsolation
+
+/-- info: 'Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yiBindMediatorRestoresComp
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuCompPreservedSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuCompPreservedSound
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuCompDiscardedMonotone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuCompDiscardedMonotone
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuBeyondBoundBlocked' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuBeyondBoundBlocked
+
+/-- info: 'Dao.Core.CoproductAndCovering.yuLabelSwapEquiv' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuLabelSwapEquiv
+
 -- `Dao.Core.Witnesses`
 /-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Witnesses.twoLakeFishery

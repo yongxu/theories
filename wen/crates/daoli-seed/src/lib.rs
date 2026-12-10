@@ -10,6 +10,7 @@ pub mod analogy;
 pub mod bigrat;
 pub mod canon;
 pub mod causal_poset;
+pub mod combinator;
 pub mod coprod_cover;
 pub mod dag;
 pub mod diff_ring;
@@ -24,6 +25,7 @@ pub mod sealed_slab;
 pub mod solver;
 pub mod stoch_f5;
 pub mod trace;
+pub mod yu_functor;
 pub mod zi_ripple;
 
 use alloc::collections::BTreeMap;
