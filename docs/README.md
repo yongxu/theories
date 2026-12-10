@@ -21,9 +21,15 @@
 
 - **Real-LLM Alignment Walls & Resident Guard (5 open-weight families, 36 checkpoints, honest defeats included):**  
   [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
-- **组合对齐的统一形式化理论（Unified Theory of Compositional Alignment）：**  
-  [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md)
-- **从无前提的变化与结构到四根不可约支柱（How Four Irreducible Pillars Emerged From Nothing But Change and Structure）：**  
+- **Beyond Instrumental Convergence & Second-Order Capture (finite-MDP Turner orbits, Blackwell refinement, and endogenous escalation):**  
+  [`papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md`](papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md)
+- **Theoretical Limits of Alignment, the Open Mirror, and Human–AI–Ecology Co-Alignment:**  
+  [`papers/alignment-limits-and-co-alignment/paper-en.md`](papers/alignment-limits-and-co-alignment/paper-en.md)
+- **Compression Spillover, Finite-Prefix Undecidability, and Neural Care Cliffs:**  
+  [`papers/compression-spillover-and-scope-genesis/paper-en.md`](papers/compression-spillover-and-scope-genesis/paper-en.md)
+- **Unified Compositional Alignment Synthesis (Master Index — `EN` / `中文`):**  
+  [`papers/unified-theory-of-compositional-alignment/paper-en.md`](papers/unified-theory-of-compositional-alignment/paper-en.md) · [`paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md)
+- **从无前提的变化与结构到四根不可约支柱（How Four Irreducible Pillars Emerged From Nothing But Change and Structure — Internal Chronicle):**  
   [`papers/how-four-pillars-emerged-from-change/paper-zh.md`](papers/how-four-pillars-emerged-from-change/paper-zh.md) · [`EN`](papers/how-four-pillars-emerged-from-change/paper-en.md) · [`README`](papers/how-four-pillars-emerged-from-change/README.md)
 
 ## 现场核验入口 · Verify Offline Yourself
@@ -33,4 +39,4 @@
 - **日常敞镜（Open Mirror）CLI / Web / MCP：** [`../mirror/README.md`](../mirror/README.md)
 - **凝练 Lean 4 零隐藏公理主干：** [`../formal/`](../formal/)
 - **实证与公开败绩总簿：** [`../empirical/TESTS.md`](../empirical/TESTS.md) · [`../empirical/TESTS.zh.md`](../empirical/TESTS.zh.md)
-- **完整历史档案：** 封存于本地只读 git 标签 `archive/v1-final`（零删除，随时可通过 `git show archive/v1-final:<path>` 核查）。
+- **完整历史档案：** 封存于本地只读 git 标签 `archive/v1-final` 与 `refs/salvage/37papers-remediated-20261210`（零删除，随时可通过 `git show archive/v1-final:<path>` 核查）。

@@ -4,7 +4,7 @@
 
 - **中文主稿：** [paper-zh.md](paper-zh.md)
 - **English Companion:** [paper-en.md](paper-en.md)
-- **机检声明清单：** [citations.json](citations.json)（`40` 条 Lean 4 锚点 `C01`–`C40`，绑定 `Becoming`、`OperationalSpace` 与 `UnificationFrontiers` 三份 SHA-256 验证收据，外加 `20` 份历史一手文献溯源）
+- **机检声明清单：** [citations.json](citations.json)（`40` 条 Lean 4 锚点 `C01`–`C40`，绑定 `Becoming`、`OperationalSpace`、`UnificationFrontiers` 与 `ConstructiveSynthesis` 四份 SHA-256 验证收据，外加 `20` 份历史一手文献溯源；`C11–C12` 已迁移至规则状态单调的 `StatefulReadsShare`，当前 `main` 上的 [`Dao.Core.Observation.ReadsShare`](../../../formal/Dao/Core/Observation.lean#L644-L678) 亦已同步升级）
 - **独立核查脚本：** [verify_citations.py](verify_citations.py)
 
 ## 核心问题

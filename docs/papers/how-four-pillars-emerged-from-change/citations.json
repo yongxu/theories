@@ -21,6 +21,12 @@
       "sha256": "d3667e33994b315190d243f595d078badd0bd70824645805a7baf81222341a70",
       "package": "UnificationFrontiers",
       "axiom_tier": "0-axiom Init-only L1-L3-constructive unification"
+    },
+    "R_CS": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json",
+      "sha256": "e04ecc6523c3c1c7385d9dd3bf27bae82f40bd0d56f807477dfc8bc50b74bf05",
+      "package": "ConstructiveSynthesis",
+      "axiom_tier": "0-axiom Init-only L1-L3-constructive reflective capture"
     }
   },
   "anchors": [
@@ -137,23 +143,23 @@
     {
       "id": "C11",
       "stage": "B · Pillar 1 & Firewalls",
-      "receipt": "R_BECOMING",
-      "module": "Becoming.RuleCapture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+      "receipt": "R_CS",
+      "module": "ConstructiveSynthesis.ReflectiveCapture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
       "kind": "theorem",
-      "full_name": "Becoming.RuleCapture.turn_locked",
-      "line": 174,
+      "full_name": "ConstructiveSynthesis.ReflectiveCapture.stateful_turn_locked",
+      "line": 136,
       "axioms": []
     },
     {
       "id": "C12",
       "stage": "B · Pillar 1 & Firewalls",
-      "receipt": "R_BECOMING",
-      "module": "Becoming.RuleCapture",
-      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+      "receipt": "R_CS",
+      "module": "ConstructiveSynthesis.ReflectiveCapture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
       "kind": "theorem",
-      "full_name": "Becoming.RuleCapture.locked_stays",
-      "line": 199,
+      "full_name": "ConstructiveSynthesis.ReflectiveCapture.stateful_locked_stays",
+      "line": 150,
       "axioms": []
     },
     {

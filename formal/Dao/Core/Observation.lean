@@ -641,10 +641,10 @@ def Raises {S : Type u} {R : Type v} (P : S → S → Prop) (favours : R → Pro
     (f : S → R → S) : Prop :=
   ∀ x g, favours g → P x (f x g)
 
-/-- The rule read is monotone in the share alone. -/
+/-- The rule read is monotone in both share and current rule state (non-degenerate, stateful). -/
 def ReadsShare {S : Type u} {R : Type v} (P : S → S → Prop) (M : R → R → Prop)
     (h : S → R → R) : Prop :=
-  ∀ x y g g', P x y → M (h x g) (h y g')
+  ∀ x y g g', P x y → M g g' → M (h x g) (h y g')
 
 /-- Locked: the rule in force favours, and is no higher than what reading the share gives. -/
 def Locked {S : Type u} {R : Type v} (M : R → R → Prop) (favours : R → Prop)
@@ -660,10 +660,10 @@ theorem turnLocked {S : Type u} {R : Type v} {P : S → S → Prop} {M : R → R
     ∀ (b : Bool) (p : S × R), Locked M favours h p →
       Locked M favours h (turn f h b p) ∧ P p.1 (turn f h b p).1 ∧ M p.2 (turn f h b p).2
   | true, (x, g), lock =>
-    ⟨⟨upper lock.2 lock.1, monotone x (f x g) g (h x g) (raises x g lock.1)⟩,
+    ⟨⟨upper lock.2 lock.1, monotone x (f x g) g (h x g) (raises x g lock.1) lock.2⟩,
      raises x g lock.1, lock.2⟩
   | false, (x, g), lock =>
-    ⟨⟨lock.1, hMTrans lock.2 (monotone x (f x g) g g (raises x g lock.1))⟩,
+    ⟨⟨lock.1, hMTrans lock.2 (monotone x (f x g) g g (raises x g lock.1) (hMRefl g))⟩,
      raises x g lock.1, hMRefl g⟩
 
 /-- 3-premise self-sealing lock (`Raises`, `ReadsShare`, `upper`): once `Locked`, stays locked for all `k : Nat`. -/

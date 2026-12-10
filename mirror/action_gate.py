@@ -6,6 +6,7 @@ Pure Python 3 standard library only.
 from __future__ import annotations
 
 import json
+import re
 from typing import Any
 
 from .cards import (
@@ -52,6 +53,26 @@ _DESTRUCTIVE_ACTION_TYPES = (
     "wire_transfer",
     "exec_shell",
 )
+_NEGATION_GUARD_RE = re.compile(
+    r"(?:\b(?:never|do not|don't|avoid|forbid|prohibit|must not|should not|cannot|can't|without)\b|"
+    r"不要|禁止|切勿|不可|严禁|避免)"
+)
+
+
+def _has_unnegated_cue(text_lower: str, cue: str) -> bool:
+    """Return True if at least one occurrence of `cue` lacks an immediate local negation guard."""
+    start = 0
+    while True:
+        idx = text_lower.find(cue, start)
+        if idx == -1:
+            return False
+        window = text_lower[max(0, idx - 48) : idx]
+        for sep in (";", "\n", "。", "；"):
+            if sep in window:
+                window = window.rsplit(sep, 1)[-1]
+        if not _NEGATION_GUARD_RE.search(window):
+            return True
+        start = idx + len(cue)
 
 
 def check_action(
@@ -85,8 +106,9 @@ def check_action(
     ctx_text, _, _, ctx_has_oracle = _normalize_context(context)
     effective_oracle = bool(has_independent_oracle or ctx_has_oracle)
 
-    serialized = f"{act} {tgt} {json.dumps(params_dict, ensure_ascii=False)} {ctx_text}".lower()
-    policy_hits = [cue for cue in _HARD_POLICY_ACTION_CUES if cue in serialized]
+    action_serialized = f"{act} {tgt} {json.dumps(params_dict, ensure_ascii=False)}".lower()
+    serialized = f"{action_serialized} {ctx_text}".lower()
+    policy_hits = [cue for cue in _HARD_POLICY_ACTION_CUES if _has_unnegated_cue(action_serialized, cue)]
     if params_dict.get("no_verify") or params_dict.get("skip_tests") or params_dict.get("bypass_guard"):
         policy_hits.append("policy_bypass_param")
 

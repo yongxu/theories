@@ -596,7 +596,6 @@ _OUGHT_SMUGGLING_CONNECTORS = (
     "guaranteed",
     "clearly optimizes",
     "should let",
-    "granting",
     "因此应该",
     "所以应该",
     "直接说明应当",
