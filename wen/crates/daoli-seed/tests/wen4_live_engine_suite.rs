@@ -1652,3 +1652,221 @@ fn first_principles_no_lossy_bitpack_or_home_path_in_src() {
         );
     }
 }
+
+#[test]
+fn wave4_stage_open_s1_s2_alpha_and_zi_ripple_and_frame_isolation() {
+    use daoli_seed::sealed_slab::{StageGluingStatus, StageId};
+
+    let mut eng = SeedEngine::new();
+    let src16 = fs::read_to_string(corpus_dir().join("16_stage_open_vessel_temp.wen4")).unwrap();
+    let src16b =
+        fs::read_to_string(corpus_dir().join("16b_stage_open_alpha_isomorph.wen4")).unwrap();
+
+    // 1. Alpha-renaming invariance (`16 <-> 16b`) through live Op 10
+    let r16 = call_engine(
+        &mut eng,
+        10,
+        &V::object(&[
+            ("session_id", V::from("c16")),
+            ("text", V::from(src16.as_str())),
+        ]),
+    );
+    let r16b = call_engine(
+        &mut eng,
+        10,
+        &V::object(&[
+            ("session_id", V::from("c16b")),
+            ("text", V::from(src16b.as_str())),
+        ]),
+    );
+    assert_eq!(r16.get("ok"), Some(&V::Bool(true)));
+    assert_eq!(r16b.get("ok"), Some(&V::Bool(true)));
+    assert_eq!(r16.list("frames").len(), r16b.list("frames").len());
+
+    let kw16 = r16
+        .list("frames")
+        .iter()
+        .find(|f| f.str("glyph") == Some("开维"))
+        .expect("C16 must emit 开维 FullGlyphDelta");
+    let kw16b = r16b
+        .list("frames")
+        .iter()
+        .find(|f| f.str("glyph") == Some("开维"))
+        .expect("C16b must emit 开维 FullGlyphDelta");
+    assert_eq!(kw16.str("verdict"), Some("定"));
+    assert_eq!(kw16b.str("verdict"), Some("定"));
+    assert_eq!(kw16.str("polarity_symbol"), Some("▲"));
+    assert_eq!(kw16b.str("polarity_symbol"), Some("▲"));
+    assert_eq!(
+        kw16.get("wall_taint").and_then(|w| w.get("is_pure_s1")),
+        Some(&V::Bool(true))
+    );
+    assert_eq!(
+        kw16.get("delta_change")
+            .and_then(|dc| dc.get("stage_morph"))
+            .and_then(|sm| sm.get("promoted_s1")),
+        Some(&V::Bool(true))
+    );
+    assert_eq!(
+        kw16b
+            .get("delta_change")
+            .and_then(|dc| dc.get("stage_morph"))
+            .and_then(|sm| sm.get("promoted_s1")),
+        Some(&V::Bool(true))
+    );
+
+    // 2. Direct SessionSlab check: pullback (ΔΦ), S1 vs S2-parked (Δ信), stage lineage (Δ变), ZiRipple sidechannel scan (Δ子)
+    let mut slab = SessionSlab::new();
+    let mut z1 = ZiUnit::new(ZiId(1), "子甲", None);
+    let mut z2 = ZiUnit::new(ZiId(2), "子乙", None);
+    z1.drain = BigRat::from_i64(4);
+    z2.drain = BigRat::from_i64(4);
+    z1.coupled_peers.push((
+        ZiId(2),
+        CouplingEdgeKind::SharedAmbientPool {
+            pool_name: String::from("共池"),
+            pool_supply: BigRat::from_i64(5),
+        },
+    ));
+    step_ok(
+        &mut slab,
+        &GlyphAction::RegisterZi {
+            glyph: String::from("子"),
+            span: (0, 1),
+            unit: z1,
+        },
+    );
+    step_ok(
+        &mut slab,
+        &GlyphAction::RegisterZi {
+            glyph: String::from("子"),
+            span: (1, 2),
+            unit: z2,
+        },
+    );
+    step_ok(
+        &mut slab,
+        &GlyphAction::DeclareDomain {
+            glyph: String::from("域"),
+            span: (2, 3),
+            schema: DomainSchema {
+                name: String::from("基域"),
+                fields: vec![String::from("储")],
+                universe_level: Some(1),
+                is_polymorphic: false,
+            },
+        },
+    );
+    step_ok(
+        &mut slab,
+        &GlyphAction::DeclareOperator {
+            glyph: String::from("定"),
+            span: (3, 4),
+            name: String::from("旧算"),
+            refines_parent: None,
+            params: vec![(String::from("客"), String::from("基域"))],
+            precond_nodes: vec![PrecondNode::DomainSub {
+                slot: String::from("客"),
+                target_domain: String::from("基域"),
+            }],
+            target_field: None,
+            body_summary: String::from("旧规"),
+        },
+    );
+
+    let r_open_s1 = step_ok(
+        &mut slab,
+        &GlyphAction::OpenDimension {
+            glyph: String::from("开维"),
+            span: (4, 10),
+            name: String::from("一阶开"),
+            from_domain: String::from("基域"),
+            to_domain: String::from("扩域一"),
+            branch_selector: String::from("可感支"),
+            new_coord: String::from("新栏"),
+            is_yan_s2: false,
+            section_verified: true,
+            gap_witness_pair: Some((String::from("甲态"), String::from("乙态"))),
+            gluing_status: StageGluingStatus::Preserved,
+            cover_site: None,
+        },
+    );
+    assert_eq!(r_open_s1.delta.verdict, EpistemicVerdict::Ding);
+    assert!(r_open_s1.delta.wall_taint.is_pure_s1());
+    let sm = r_open_s1.delta.delta_change.stage_morph.as_ref().unwrap();
+    assert_eq!(sm.from_stage_id, StageId(0));
+    assert_eq!(sm.to_stage_id, StageId(1));
+    assert!(sm.promoted_s1);
+    assert!(sm.pulled_back_fibers.iter().any(|f| f == "π*(旧算)"));
+    assert!(
+        sm.ripple_alerts
+            .iter()
+            .any(|a| a.contains("TEAR_AMBIENT_SIDECHANNEL"))
+    );
+    assert!(
+        r_open_s1
+            .delta
+            .delta_zi
+            .rippled_peers
+            .iter()
+            .any(|p| p.kind == RippleKind::TearAmbientSidechannel)
+    );
+
+    // S2-parked `环戾` advance (`StageId(1) -> StageId(2)`, `promoted_s1 == false`, `WallTaint::s2()`)
+    let r_open_s2 = step_ok(
+        &mut slab,
+        &GlyphAction::OpenDimension {
+            glyph: String::from("开维"),
+            span: (10, 16),
+            name: String::from("二阶遇戾"),
+            from_domain: String::from("扩域一"),
+            to_domain: String::from("扩域二"),
+            branch_selector: String::from("疑支"),
+            new_coord: String::from("侧栏"),
+            is_yan_s2: true,
+            section_verified: true,
+            gap_witness_pair: Some((String::from("丙态"), String::from("丁态"))),
+            gluing_status: StageGluingStatus::Obstructed,
+            cover_site: None,
+        },
+    );
+    assert_eq!(r_open_s2.delta.verdict, EpistemicVerdict::Bei);
+    assert!(r_open_s2.delta.wall_taint.has_s2);
+    let sm2 = r_open_s2.delta.delta_change.stage_morph.as_ref().unwrap();
+    assert_eq!(sm2.from_stage_id, StageId(1));
+    assert_eq!(sm2.to_stage_id, StageId(2));
+    assert_eq!(sm2.gluing_status, StageGluingStatus::Obstructed);
+    assert!(!sm2.promoted_s1);
+
+    // Bit-exact `P-SILENT-WRITE` fold replay over entire trajectory including OpenDimension!
+    let frames: Vec<_> = slab.view().frames().to_vec();
+    let replayed = fold_replay_deltas(&frames).expect("OpenDimension fold replay must pass");
+    assert_eq!(replayed, slab.view().roots());
+
+    // Undeclared root write frame violation guard (`P-FRAME-LEAK`)
+    let mut bad_prop = propose_delta(
+        &GlyphAction::OpenDimension {
+            glyph: String::from("开维"),
+            span: (16, 20),
+            name: String::from("越权写"),
+            from_domain: String::from("扩域二"),
+            to_domain: String::from("扩域三"),
+            branch_selector: String::from("支"),
+            new_coord: String::from("栏"),
+            is_yan_s2: false,
+            section_verified: true,
+            gap_witness_pair: Some((String::from("戊"), String::from("己"))),
+            gluing_status: StageGluingStatus::Preserved,
+            cover_site: None,
+        },
+        &slab.view(),
+    );
+    bad_prop.footprint.allowed_roots.remove(&StateRootSlot::LedgerRoot);
+    let fv = commit_delta(&mut slab, &bad_prop).unwrap_err();
+    assert_eq!(
+        fv,
+        FrameViolation::UndeclaredRootWrite {
+            slot: StateRootSlot::LedgerRoot
+        }
+    );
+}

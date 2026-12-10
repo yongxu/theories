@@ -322,6 +322,118 @@ pub struct TuringStepRecord {
     pub status: String,
 }
 
+#[repr(transparent)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+pub struct StageId(pub u32);
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum StageGluingStatus {
+    Preserved,
+    Obstructed,
+}
+
+impl StageGluingStatus {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Preserved => "Preserved",
+            Self::Obstructed => "Obstructed",
+        }
+    }
+
+    pub const fn glyph(self) -> &'static str {
+        match self {
+            Self::Preserved => "环贯",
+            Self::Obstructed => "环戾",
+        }
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct StageLineageRecord {
+    pub stage_id: StageId,
+    pub parent_stage_id: StageId,
+    pub name: String,
+    pub from_domain: String,
+    pub to_domain: String,
+    pub branch_selector: String,
+    pub new_coord: String,
+    pub section_verified: bool,
+    pub gap_witness_pair: Option<(String, String)>,
+    pub gluing_status: StageGluingStatus,
+    pub promoted_s1: bool,
+    pub pulled_back_fibers: Vec<String>,
+    pub ripple_alerts: Vec<String>,
+}
+
+impl StageLineageRecord {
+    pub fn to_json(&self) -> V {
+        V::object(&[
+            ("stage_id", V::number(self.stage_id.0 as usize)),
+            ("parent_stage_id", V::number(self.parent_stage_id.0 as usize)),
+            ("name", V::String(self.name.clone())),
+            ("from_domain", V::String(self.from_domain.clone())),
+            ("to_domain", V::String(self.to_domain.clone())),
+            ("branch_selector", V::String(self.branch_selector.clone())),
+            ("new_coord", V::String(self.new_coord.clone())),
+            ("section_verified", V::Bool(self.section_verified)),
+            (
+                "gap_witness_pair",
+                match &self.gap_witness_pair {
+                    Some((a, b)) => V::Array(vec![V::String(a.clone()), V::String(b.clone())]),
+                    None => V::Null,
+                },
+            ),
+            ("gluing_status", V::from(self.gluing_status.glyph())),
+            ("promoted_s1", V::Bool(self.promoted_s1)),
+            (
+                "pulled_back_fibers",
+                V::Array(self.pulled_back_fibers.iter().cloned().map(V::String).collect()),
+            ),
+            (
+                "ripple_alerts",
+                V::Array(self.ripple_alerts.iter().cloned().map(V::String).collect()),
+            ),
+        ])
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct StageMorphDelta {
+    pub from_stage_id: StageId,
+    pub to_stage_id: StageId,
+    pub from_domain: String,
+    pub to_domain: String,
+    pub branch_selector: String,
+    pub new_coord: String,
+    pub gluing_status: StageGluingStatus,
+    pub promoted_s1: bool,
+    pub pulled_back_fibers: Vec<String>,
+    pub ripple_alerts: Vec<String>,
+}
+
+impl StageMorphDelta {
+    pub fn to_json(&self) -> V {
+        V::object(&[
+            ("from_stage_id", V::number(self.from_stage_id.0 as usize)),
+            ("to_stage_id", V::number(self.to_stage_id.0 as usize)),
+            ("from_domain", V::String(self.from_domain.clone())),
+            ("to_domain", V::String(self.to_domain.clone())),
+            ("branch_selector", V::String(self.branch_selector.clone())),
+            ("new_coord", V::String(self.new_coord.clone())),
+            ("gluing_status", V::from(self.gluing_status.glyph())),
+            ("promoted_s1", V::Bool(self.promoted_s1)),
+            (
+                "pulled_back_fibers",
+                V::Array(self.pulled_back_fibers.iter().cloned().map(V::String).collect()),
+            ),
+            (
+                "ripple_alerts",
+                V::Array(self.ripple_alerts.iter().cloned().map(V::String).collect()),
+            ),
+        ])
+    }
+}
+
 /// Single typed atomic mutation targeting one exact `StateRootSlot`.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MutationAtom {
@@ -379,6 +491,7 @@ pub enum MutationAtom {
     AppendChronicle(ChronicleRecord),
     RetireWitness(RetiredWitnessRecord),
     RecordTuringStep(TuringStepRecord),
+    OpenStage(StageLineageRecord),
 }
 
 impl MutationAtom {
@@ -402,7 +515,8 @@ impl MutationAtom {
             | Self::PopLinSandbox => StateRootSlot::GoalRoot,
             Self::AppendChronicle(_)
             | Self::RetireWitness(_)
-            | Self::RecordTuringStep(_) => StateRootSlot::LedgerRoot,
+            | Self::RecordTuringStep(_)
+            | Self::OpenStage(_) => StateRootSlot::LedgerRoot,
         }
     }
 
@@ -429,6 +543,7 @@ impl MutationAtom {
             Self::AppendChronicle(_) => "AppendChronicle",
             Self::RetireWitness(_) => "RetireWitness",
             Self::RecordTuringStep(_) => "RecordTuringStep",
+            Self::OpenStage(_) => "OpenStage",
         }
     }
 
@@ -599,6 +714,7 @@ pub struct DeltaChangeAccount {
     pub lin_depth_after: usize,
     pub retired_witnesses: Vec<String>,
     pub turing_tick: Option<u64>,
+    pub stage_morph: Option<StageMorphDelta>,
     pub notes: Vec<String>,
 }
 
@@ -642,6 +758,13 @@ impl DeltaChangeAccount {
                 "turing_tick",
                 match self.turing_tick {
                     Some(t) => V::Number(format!("{}", t)),
+                    None => V::Null,
+                },
+            ),
+            (
+                "stage_morph",
+                match &self.stage_morph {
+                    Some(sm) => sm.to_json(),
                     None => V::Null,
                 },
             ),
@@ -829,6 +952,8 @@ pub struct LiveWorldState {
     pub chronicle: Vec<ChronicleRecord>,
     pub retired_ledger: Vec<RetiredWitnessRecord>,
     pub turing_steps: Vec<TuringStepRecord>,
+    pub active_stage_id: StageId,
+    pub stage_lineage: Vec<StageLineageRecord>,
 }
 
 impl Default for LiveWorldState {
@@ -859,6 +984,8 @@ impl LiveWorldState {
             chronicle: Vec::new(),
             retired_ledger: Vec::new(),
             turing_steps: Vec::new(),
+            active_stage_id: StageId(0),
+            stage_lineage: Vec::new(),
         }
     }
 
@@ -975,6 +1102,13 @@ impl LiveWorldState {
                 for t in &self.turing_steps {
                     h = fnv1a_mix(h, t.exec_name.as_bytes());
                     h = fnv1a_mix(h, &t.tick.to_le_bytes());
+                }
+                h = fnv1a_mix(h, &self.active_stage_id.0.to_le_bytes());
+                for st in &self.stage_lineage {
+                    h = fnv1a_mix(h, &st.stage_id.0.to_le_bytes());
+                    h = fnv1a_mix(h, st.name.as_bytes());
+                    h = fnv1a_mix(h, st.to_domain.as_bytes());
+                    h = fnv1a_mix(h, &[st.promoted_s1 as u8]);
                 }
             }
         }
@@ -1352,6 +1486,19 @@ pub mod sealed_slab {
                 }
                 MutationAtom::RecordTuringStep(ts) => {
                     candidate_world.turing_steps.push(ts.clone());
+                }
+                MutationAtom::OpenStage(rec) => {
+                    candidate_world.active_stage_id = rec.stage_id;
+                    candidate_world.stage_lineage.push(rec.clone());
+                    // Trigger non-mutating ZiRipple scan across existing ZiUnits (zero silent writes!).
+                    for (&zi_id, u) in &candidate_world.zi_index.units {
+                        if !u.closed_in_parent_window
+                            || u.inter_yun_fate_mismatch
+                            || !u.coupled_peers.is_empty()
+                        {
+                            dirty_zis.insert(zi_id);
+                        }
+                    }
                 }
             }
         }

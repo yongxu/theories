@@ -263,6 +263,20 @@
     { "syntax": "循至<止条件>乃止：<体>", "wasm_lowering": "Structured wasm32 block/loop or tail return_call" },
     { "syntax": "返<流>。", "wasm_lowering": "Structured function return" }
   ],
+  "cross_stage_meta_forms": [
+    {
+      "head": "立开维曰",
+      "operator": "开维",
+      "clauses": [
+        "自旧域至新域",
+        "增维名",
+        "投射回旧",
+        "破盲见证",
+        "覆境核验（环贯入理 / 环戾隶验）"
+      ],
+      "s1_lean_export_requires": "环贯"
+    }
+  ],
   "mandatory_error_codes": [
     "E-TOTALITY-LEAK",
     "E-WEN4-PRONOUN-AMBIG",
@@ -271,6 +285,9 @@
     "E-CERT-ROOT-MISMATCH",
     "F5_BIGRAT_PRECISION_CAP",
     "MISSING_CLOSURE_MEDIATOR",
-    "ORTHOGONAL_DOMAIN_EMPTY"
+    "ORTHOGONAL_DOMAIN_EMPTY",
+    "E-STAGE-OPEN-INVALID",
+    "E-STAGE-NO-BLINDSPOT",
+    "E-STAGE-GLUING-OBSTRUCTION"
   ]
 }

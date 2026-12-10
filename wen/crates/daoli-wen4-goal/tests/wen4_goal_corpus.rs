@@ -564,3 +564,41 @@ fn blocker1_concrete_false_goals_lower_to_non_tautology_and_m3_tamper_changes_dg
     let mut_g = &mut_rep.all_goal_v2_bytes.iter().find(|(n, _)| n == "子蕴精确对偶主律").unwrap().1;
     assert_ne!(orig_g, mut_g, "G-ATK-1: M3 goal mutation must change DGOAL v2");
 }
+
+#[test]
+fn corpus_c16_stage_open_goal_frame_and_g_atk2_isolation() {
+    let mut budget = KernelBudget::default();
+    let src16 = read_corpus("16_stage_open_vessel_temp.wen4");
+    let src16b = read_corpus("16b_stage_open_alpha_isomorph.wen4");
+
+    let rep16 = decode_wen4_module(&src16).expect("C16 goal decode");
+    let rep16b = decode_wen4_module(&src16b).expect("C16b goal decode");
+    assert_eq!(rep16.all_goal_v2_bytes.len(), 1);
+    assert_eq!(rep16b.all_goal_v2_bytes.len(), 1);
+    assert_eq!(rep16.wall_taint, WallTaint::pure_s1());
+    assert_eq!(rep16b.wall_taint, WallTaint::pure_s1());
+
+    let f16 = &rep16.all_goal_frames[0].1;
+    let f16b = &rep16b.all_goal_frames[0].1;
+    assert_eq!(f16.root_id, f16b.root_id);
+    assert_eq!(f16.expected_ty, f16b.expected_ty);
+    assert_eq!(f16.expected_taint, f16b.expected_taint);
+
+    // G-ATK-2 proof isolation: changing 截面/破盲/覆验 clauses leaves DGOAL\x02 bit-for-bit identical!
+    let mutated_proof = src16.replace("破盲同器异温", "破盲空").replace("覆验环贯", "覆验环戾");
+    let rep_mut = decode_wen4_module(&mutated_proof).expect("C16 goal with altered proof");
+    assert_eq!(
+        rep16.all_goal_v2_bytes[0].1,
+        rep_mut.all_goal_v2_bytes[0].1,
+        "DGOAL v2 must ignore StageOpen proof witnesses"
+    );
+
+    // S2-parked StageOpen (`隶验`) reflects `WallTaint::s2()` in GoalFrameV2
+    let s2_src = "立定域曰器，具储、耗皆属自然数。\n\
+                  立开维曰试开，隶验，由器开维至热器域，唯于可感支增温，截面恒保，破盲同器异温，覆验环戾。";
+    let rep_s2 = decode_wen4_module(s2_src).expect("S2 StageOpen goal decode");
+    assert_eq!(rep_s2.wall_taint, WallTaint::s2());
+    let g_s2 = decode_goal_v2(&rep_s2.all_goal_v2_bytes[0].1, &mut budget).unwrap();
+    assert!(g_s2.expected_taint.has_s2);
+    assert!(!g_s2.expected_taint.is_pure_s1());
+}

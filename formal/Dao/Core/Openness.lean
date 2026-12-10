@@ -397,4 +397,171 @@ theorem sealingBlocksDiagonalExtension {O₁ : OntologyStage.{u}} {O₂ : Ontolo
           (fun h => Bool.noConfusion h)
       · rfl
 
+/-! ## 5. Open-Ended Stage-Morphing Dimension Creation (`开维`) -/
+
+/-- Constructive cross-stage dimension-creation extension (`开维`) from `O₁` to `O₂`:
+bundles (1) a `RefiningExtension O₁ O₂` plus a section `embedState` witnessing `projState (embedState s) = s`
+(conservative embedding of all `O₁` invariants), and (2) an explicit non-vacuous blindspot-breaking
+witness (`breakCtx`, `breakA`, `breakB`) whose states merge under `O₁.obs`, split `O₁.live`, and
+are separated by `O₂.obs` (refuting empty dimension stacking). -/
+structure OpenDimExtension (O₁ : OntologyStage.{u}) (O₂ : OntologyStage.{v}) :
+    Type (max u v) where
+  base : RefiningExtension O₁ O₂
+  embedState : O₁.State → O₂.State
+  sectionEq : ∀ s : O₁.State, base.projState (embedState s) = s
+  breakCtx : O₁.Ctx
+  breakA : O₂.State
+  breakB : O₂.State
+  breakOldObsEq : O₁.obs (base.projState breakA) = O₁.obs (base.projState breakB)
+  breakNewObsNe : O₂.obs breakA ≠ O₂.obs breakB
+  breakLiveA : O₁.live breakCtx (base.projState breakA)
+  breakNotLiveB : ¬ O₁.live breakCtx (base.projState breakB)
+
+/-- Every `OpenDimExtension` breaks `SealingConstraint` on its underlying `RefiningExtension`. -/
+theorem OpenDimExtension.breaksSealing {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (ext : OpenDimExtension O₁ O₂) : ¬ SealingConstraint ext.base :=
+  fun hSeal => ext.breakNewObsNe (hSeal ext.breakA ext.breakB ext.breakOldObsEq)
+
+/-- A sealed extension cannot support any `OpenDimExtension` (`开维` rejects vacuous extensions). -/
+theorem sealedExtensionCannotOpenDim {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (r : RefiningExtension O₁ O₂) (hSeal : SealingConstraint r) :
+    ¬ Nonempty { e : OpenDimExtension O₁ O₂ // e.base = r } :=
+  fun ⟨⟨e, hEq⟩⟩ => e.breaksSealing (hEq ▸ hSeal)
+
+/-- Ticket 1 (Conservative Embedding): every universal invariant on `O₁.State` lifts losslessly
+along `ext.base.projState` (and drops back via `ext.embedState` using `ext.sectionEq`). -/
+theorem OpenDimExtension.conservativeTheoremLift {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (ext : OpenDimExtension O₁ O₂) (P : O₁.State → Prop) :
+    (∀ s₁ : O₁.State, P s₁) ↔ (∀ s₂ : O₂.State, P (ext.base.projState s₂)) :=
+  ⟨fun h s₂ => h (ext.base.projState s₂),
+   fun h s₁ => (ext.sectionEq s₁) ▸ h (ext.embedState s₁)⟩
+
+/-- Conservative lifting of `O₁.live c₁` across an `OpenDimExtension`. -/
+theorem OpenDimExtension.conservativeLiveLift {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (ext : OpenDimExtension O₁ O₂) (c₁ : O₁.Ctx) :
+    (∀ s₁ : O₁.State, O₁.live c₁ s₁) ↔
+      (∀ s₂ : O₂.State, O₂.live (ext.base.embedCtx c₁) s₂) :=
+  ⟨fun h s₂ => (ext.base.ctxFaithful c₁ s₂).mpr (h (ext.base.projState s₂)),
+   fun h s₁ => (ext.sectionEq s₁) ▸ ((ext.base.ctxFaithful c₁ (ext.embedState s₁)).mp (h (ext.embedState s₁)))⟩
+
+/-- Sequential composition of two `OpenDimExtension` transitions preserves the section and
+lifts the earlier blindspot-breaking witness into `O₃`. -/
+def OpenDimExtension.comp {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    {O₃ : OntologyStage.{w}} (e₁₂ : OpenDimExtension O₁ O₂)
+    (e₂₃ : OpenDimExtension O₂ O₃) : OpenDimExtension O₁ O₃ where
+  base := e₁₂.base.comp e₂₃.base
+  embedState s₁ := e₂₃.embedState (e₁₂.embedState s₁)
+  sectionEq s₁ :=
+    (congrArg e₁₂.base.projState (e₂₃.sectionEq (e₁₂.embedState s₁))).trans (e₁₂.sectionEq s₁)
+  breakCtx := e₁₂.breakCtx
+  breakA := e₂₃.embedState e₁₂.breakA
+  breakB := e₂₃.embedState e₁₂.breakB
+  breakOldObsEq :=
+    (congrArg (fun x => O₁.obs (e₁₂.base.projState x)) (e₂₃.sectionEq e₁₂.breakA)).trans
+      (e₁₂.breakOldObsEq.trans
+        (congrArg (fun x => O₁.obs (e₁₂.base.projState x)) (e₂₃.sectionEq e₁₂.breakB)).symm)
+  breakNewObsNe hObs3 :=
+    have hObs2Proj :
+        O₂.obs (e₂₃.base.projState (e₂₃.embedState e₁₂.breakA)) =
+        O₂.obs (e₂₃.base.projState (e₂₃.embedState e₁₂.breakB)) :=
+      e₂₃.base.obsRefines _ _ hObs3
+    have hA : O₂.obs (e₂₃.base.projState (e₂₃.embedState e₁₂.breakA)) = O₂.obs e₁₂.breakA :=
+      congrArg O₂.obs (e₂₃.sectionEq e₁₂.breakA)
+    have hB : O₂.obs (e₂₃.base.projState (e₂₃.embedState e₁₂.breakB)) = O₂.obs e₁₂.breakB :=
+      congrArg O₂.obs (e₂₃.sectionEq e₁₂.breakB)
+    e₁₂.breakNewObsNe (hA.symm.trans (hObs2Proj.trans hB))
+  breakLiveA :=
+    Eq.mpr (congrArg (fun x => O₁.live e₁₂.breakCtx (e₁₂.base.projState x))
+      (e₂₃.sectionEq e₁₂.breakA)) e₁₂.breakLiveA
+  breakNotLiveB h :=
+    e₁₂.breakNotLiveB (Eq.mp (congrArg (fun x => O₁.live e₁₂.breakCtx (e₁₂.base.projState x))
+      (e₂₃.sectionEq e₁₂.breakB)) h)
+
+/-- Dependent Sigma-fiber stage extension (`Σ (s : O.State), Coord s`), adjoining a new
+coordinate family `Coord` only where needed rather than forming a flat global product. -/
+def sigmaStage (O : OntologyStage.{u}) (Coord : O.State → Type u) (B : Type u)
+    (obsExtra : (s : O.State) → Coord s → B)
+    (liveExtra : (s : O.State) → Coord s → Prop) : OntologyStage.{u} where
+  State := Sigma Coord
+  Obs := O.Obs × B
+  Ctx := Option O.Ctx
+  obs p := (O.obs p.1, obsExtra p.1 p.2)
+  live
+    | some c, p => O.live c p.1
+    | none, p => liveExtra p.1 p.2
+
+/-- Base `RefiningExtension` from `O` to `sigmaStage O Coord B obsExtra liveExtra`. -/
+def sigmaRefiningExtension (O : OntologyStage.{u}) (Coord : O.State → Type u) (B : Type u)
+    (obsExtra : (s : O.State) → Coord s → B)
+    (liveExtra : (s : O.State) → Coord s → Prop) :
+    RefiningExtension O (sigmaStage O Coord B obsExtra liveExtra) where
+  projState p := p.1
+  obsRefines _ _ h := congrArg Prod.fst h
+  embedCtx := Option.some
+  ctxFaithful _ _ := Iff.rfl
+
+/-- Constructive `OpenDimExtension` onto a dependent Sigma fiber given a section `defaultCoord`
+and two base-merged, witness-separated Sigma points. -/
+def sigmaOpenDimExtension (O : OntologyStage.{u}) (Coord : O.State → Type u) (B : Type u)
+    (obsExtra : (s : O.State) → Coord s → B)
+    (liveExtra : (s : O.State) → Coord s → Prop)
+    (defaultCoord : (s : O.State) → Coord s)
+    (breakCtx : O.Ctx) (breakA breakB : Sigma Coord)
+    (hOldObsEq : O.obs breakA.1 = O.obs breakB.1)
+    (hNewObsNe : (O.obs breakA.1, obsExtra breakA.1 breakA.2) ≠
+                 (O.obs breakB.1, obsExtra breakB.1 breakB.2))
+    (hLiveA : O.live breakCtx breakA.1)
+    (hNotLiveB : ¬ O.live breakCtx breakB.1) :
+    OpenDimExtension O (sigmaStage O Coord B obsExtra liveExtra) where
+  base := sigmaRefiningExtension O Coord B obsExtra liveExtra
+  embedState s := ⟨s, defaultCoord s⟩
+  sectionEq _ := rfl
+  breakCtx := breakCtx
+  breakA := breakA
+  breakB := breakB
+  breakOldObsEq := hOldObsEq
+  breakNewObsNe := hNewObsNe
+  breakLiveA := hLiveA
+  breakNotLiveB := hNotLiveB
+
+private def depBranchCoord : Bool → Type
+  | true => Bool
+  | false => PUnit
+
+private def depBranchDefault : (b : Bool) → depBranchCoord b
+  | true => false
+  | false => PUnit.unit
+
+private def depBranchObsExtra : (b : Bool) → depBranchCoord b → Bool
+  | true, c => c
+  | false, _ => false
+
+private def depBranchLiveExtra : (b : Bool) → depBranchCoord b → Prop
+  | true, c => c = true
+  | false, _ => True
+
+private def depBlindStage : OntologyStage.{0} where
+  State := Bool
+  Obs := Bool
+  Ctx := PUnit
+  obs _ := false
+  live _ b := b = true
+
+private theorem depSigmaObsNe :
+    (depBlindStage.obs true, depBranchObsExtra true true) ≠
+    (depBlindStage.obs false, depBranchObsExtra false PUnit.unit) := by
+  intro h
+  have hSnd : (true : Bool) = false := congrArg Prod.snd h
+  exact Bool.noConfusion hSnd
+
+/-- Finite `0`-axiom witness of dependent Sigma-fiber `开维`: only the `true` branch spawns
+a `Bool` coordinate (`false` stays `PUnit`), breaking `depBlindStage`'s blindspot. -/
+def dependentFiberOpenDimWitness :
+    OpenDimExtension depBlindStage
+      (sigmaStage depBlindStage depBranchCoord Bool depBranchObsExtra depBranchLiveExtra) :=
+  sigmaOpenDimExtension depBlindStage depBranchCoord Bool depBranchObsExtra depBranchLiveExtra
+    depBranchDefault PUnit.unit
+    ⟨true, true⟩ ⟨false, PUnit.unit⟩
+    rfl depSigmaObsNe rfl (fun h => Bool.noConfusion h)
+
 end Dao.Core.Openness

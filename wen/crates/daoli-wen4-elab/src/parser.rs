@@ -125,6 +125,10 @@ fn parse_sentence(s: &str) -> Result<TopDecl, Wen4ElabError> {
         return parse_def_decl(rest);
     }
 
+    if let Some(rest) = s.strip_prefix("立开维曰") {
+        return parse_stage_open_decl(rest);
+    }
+
     if let Some(rest) = s.strip_prefix("归图曰") {
         let mut name = String::new();
         let mut stub = String::new();
@@ -205,6 +209,70 @@ fn parse_sentence(s: &str) -> Result<TopDecl, Wen4ElabError> {
 
     Ok(TopDecl::ActionStmt {
         raw: String::from(s),
+    })
+}
+
+fn parse_stage_open_decl(rest: &str) -> Result<TopDecl, Wen4ElabError> {
+    let mut name = String::new();
+    let mut is_yan_s2 = false;
+    let mut from_domain = String::new();
+    let mut to_domain = String::new();
+    let mut sub_domain = String::new();
+    let mut new_coord = String::new();
+    let mut section_clause = String::new();
+    let mut gap_clause = String::new();
+    let mut gluing_status = String::new();
+
+    for (idx, part) in rest.split('，').enumerate() {
+        let p = part.trim();
+        if idx == 0 {
+            name = String::from(p);
+        } else if p == "隶验" {
+            is_yan_s2 = true;
+        } else if let Some(after_you) = p.strip_prefix('由') {
+            if let Some(pos) = after_you.find("开维至") {
+                from_domain = String::from(after_you[..pos].trim());
+                to_domain = String::from(after_you[pos + "开维至".len()..].trim());
+            }
+        } else if let Some(after_wy) = p.strip_prefix("唯于") {
+            if let Some(pos) = after_wy.find('增') {
+                sub_domain = String::from(after_wy[..pos].trim());
+                new_coord = String::from(after_wy[pos + '增'.len_utf8()..].trim());
+            }
+        } else if let Some(sec) = p.strip_prefix("截面") {
+            section_clause = String::from(sec.trim());
+        } else if let Some(gap) = p.strip_prefix("破盲") {
+            gap_clause = String::from(gap.trim());
+        } else if let Some(glue) = p.strip_prefix("覆验") {
+            gluing_status = String::from(glue.trim());
+        }
+    }
+
+    if name.is_empty()
+        || from_domain.is_empty()
+        || to_domain.is_empty()
+        || sub_domain.is_empty()
+        || new_coord.is_empty()
+        || section_clause.is_empty()
+        || gap_clause.is_empty()
+        || gluing_status.is_empty()
+    {
+        return Err(Wen4ElabError::new(
+            "E-WEN4-SYNTAX",
+            format!("incomplete 立开维曰 declaration '{}'", rest),
+        ));
+    }
+
+    Ok(TopDecl::StageOpen {
+        name,
+        is_yan_s2,
+        from_domain,
+        to_domain,
+        sub_domain,
+        new_coord,
+        section_clause,
+        gap_clause,
+        gluing_status,
     })
 }
 

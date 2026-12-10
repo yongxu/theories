@@ -4,11 +4,11 @@
   "grammar_version": "wen4_grammar_v1",
   "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native 05/four-wall/yun/open-precond)",
   "trace_model": "FullGlyphDelta (lossless, arbitrarily nested structured ΔΦ · Δ信 · Δ变 · Δ子)",
-  "title": "文 4.0 五大体裁无括号微语料基准清单（15 主语料 + 1 零故事词 α-同构对照）",
+  "title": "文 4.0 五大体裁无括号微语料基准清单（16 主语料 + 2 零故事词 α-同构对照）",
   "counts": {
-    "primary_corpus_count": 15,
-    "alpha_isomorph_companion_count": 1,
-    "total_wen4_files": 16,
+    "primary_corpus_count": 16,
+    "alpha_isomorph_companion_count": 2,
+    "total_wen4_files": 18,
     "genres": 5
   },
   "corpus": [
@@ -366,6 +366,47 @@
         "Δ子": ["守死词法三律唯一最近「其」绑定规则"]
       },
       "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "C16",
+      "file": "16_stage_open_vessel_temp.wen4",
+      "genre": "体裁五·开放条件纤维与跨阶段开维",
+      "title": "器开温维（跨阶段依赖 Σ-纤维创维）",
+      "track": "Track A (Cross-Stage 开维)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 StageOpen (tag 6) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立定域曰", "立开维曰", "由…开维至…", "唯于…增…", "截面恒保", "破盲同器异温", "覆验环贯"],
+      "expected_four_accounts": {
+        "ΔΦ": ["依赖 Σ-纤维嵌入截面恒保，原有条件纤维经 π* 拉回无损继承 -> 定"],
+        "Δ信": ["gapNew 破盲同器异温见证成立，P3 覆图环贯入理 [S1]"],
+        "Δ变": ["阶段跃迁 Stage_t ↪ Stage_{t+1} 记录完整谱系与 0-ax Lean 4 导出"],
+        "Δ子": ["锚定 Dao.Core.Openness.OpenDimExtension 与 DependentSigmaFiber，扫描无未隔离旁道泄漏"]
+      },
+      "key_state_roots": ["EnvRoot", "WindowRoot", "AtlasRoot", "LedgerRoot", "GoalRoot"]
+    },
+    {
+      "id": "C16b",
+      "file": "16b_stage_open_alpha_isomorph.wen4",
+      "genre": "体裁五·开放条件纤维与跨阶段开维 (α-同构对照)",
+      "title": "甲开戊维（零域词 α-同构对照）",
+      "track": "Track A (Cross-Stage 开维 α-Isomorph)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 StageOpen (tag 6) -> DCERT\\x02 isomorphic to C16",
+      "allows_lean_0ax_export": true,
+      "alpha_isomorph_pair": "C16",
+      "grammar_features": ["零故事词 α-双射", "立开维曰", "由…开维至…", "唯于…增…", "覆验环贯"],
+      "expected_four_accounts": {
+        "ΔΦ": ["与 C16 产生完全同构之依赖 Σ-纤维与保守截面验证"],
+        "Δ信": ["gapNew 与 P3 环贯同构入理 [S1]"],
+        "Δ变": ["阶段跃迁与 Lean 4 导出结构与 C16 逐声明同构"],
+        "Δ子": ["全文件零实物故事词，证实开维三硬票纯粹基于结构"]
+      },
+      "key_state_roots": ["EnvRoot", "WindowRoot", "AtlasRoot", "LedgerRoot", "GoalRoot"]
     }
   ]
 }

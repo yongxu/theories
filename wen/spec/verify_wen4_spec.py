@@ -242,6 +242,19 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         "InfoPolarity 7-tuple mismatch",
     )
 
+    stage_ops = canon.get("cross_stage_meta_operators")
+    require(
+        isinstance(stage_ops, list)
+        and any(
+            op.get("glyph") == "开维"
+            and op.get("head") == "立开维曰"
+            and op.get("dao_anchor") == "Dao.Core.Openness.OpenDimExtension"
+            and op.get("l0_preserved_16") is True
+            for op in stage_ops
+        ),
+        "cross_stage_meta_operators must register 开维 / 立开维曰 anchored to Dao.Core.Openness.OpenDimExtension",
+    )
+
     return {
         "l0": set(l0_glyphs),
         "l0_plus": set(l0p_glyphs),
@@ -312,6 +325,16 @@ def verify_grammar_v1(grammar: dict) -> None:
         and univ.get("zero_constraint_unification") is True,
         "Shared stateless universe header rule invariant mismatch",
     )
+
+    stage_forms = grammar.get("cross_stage_meta_forms")
+    require(
+        isinstance(stage_forms, list)
+        and any(f.get("head") == "立开维曰" and f.get("operator") == "开维" for f in stage_forms),
+        "cross_stage_meta_forms must include 立开维曰 (开维)",
+    )
+    err_codes = set(grammar.get("mandatory_error_codes", []))
+    for req_code in ("E-STAGE-OPEN-INVALID", "E-STAGE-NO-BLINDSPOT", "E-STAGE-GLUING-OBSTRUCTION"):
+        require(req_code in err_codes, f"mandatory_error_codes missing Wave 4 code {req_code}")
 
 
 def verify_kangxi_71(kangxi: dict, canon_sets: dict[str, set[str]]) -> None:

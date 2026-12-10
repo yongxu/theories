@@ -516,6 +516,21 @@
     { "code": 5, "symbol": "⚡", "name": "shock_conflict", "meaning": "外科干预「施」、裂蕴暴露、否定排斥或环戾冲突" },
     { "code": 6, "symbol": "◇", "name": "modal_defer", "meaning": "步进演化「动」、跨层「述」、未核「闻」、立向「愿」或图灵「运」" }
   ],
+  "cross_stage_meta_operators": [
+    {
+      "glyph": "开维",
+      "head": "立开维曰",
+      "dao_anchor": "Dao.Core.Openness.OpenDimExtension",
+      "cover_anchor": "Dao.Core.CoproductAndCovering.CoverStageExpansion",
+      "three_tickets": [
+        "conservative_sigma_embedding_and_section",
+        "non_vacuous_gapNew_blindspot_witness",
+        "p3_cover_gluing_huanguan_or_s2_parked_huanli"
+      ],
+      "l0_preserved_16": true,
+      "role": "Cross-stage Sigma-fiber dimension expansion with conservative projection pullback and P3 cover gluing"
+    }
+  ],
   "engineering_purity_invariants": {
     "forbid_unsafe_code": true,
     "zero_floating_point": true,

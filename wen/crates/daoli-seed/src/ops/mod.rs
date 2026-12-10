@@ -15,7 +15,10 @@ use crate::bigrat::BigRat;
 use crate::canon::{
     dao_anchor_for_glyph, EpistemicVerdict, InfoPolarity, QueSubkind, StateRootSlot, WallTaint,
 };
-use crate::coprod_cover::{solve_coproduct_split, solve_cover_site, CoprodArm, CoverSiteInput};
+use crate::coprod_cover::{
+    solve_coproduct_split, solve_cover_site, CoprodArm, CoverGlueStatus, CoverOverlap, CoverPatch,
+    CoverSiteInput, OverlapConstraint,
+};
 use crate::precond::{
     adjudicate_precond, BridgeMorphism, FieldVal, ObjectVal, PrecondEvalCtx, PrecondNode,
     YuanStance,
@@ -23,10 +26,11 @@ use crate::precond::{
 use crate::sealed_slab::{
     sealed_slab::ReadOnlyStateView, ChronicleRecord, ClaimRecord, DeltaChangeAccount,
     DeltaInfoAccount, DeltaPhiAccount, DomainSchema, MutationAtom, OperatorDef, ProposedDelta,
-    RetiredWitnessRecord, ScaleLedgerEntry, TuringStepRecord, WindowRecord, WriteFootprint,
+    RetiredWitnessRecord, ScaleLedgerEntry, StageGluingStatus, StageId, StageLineageRecord,
+    StageMorphDelta, TuringStepRecord, WindowRecord, WriteFootprint,
 };
 use crate::stoch_f5::{IndependenceReport, RatFinDist};
-use crate::zi_ripple::{ZiId, ZiUnit};
+use crate::zi_ripple::{CouplingEdgeKind, ZiId, ZiUnit};
 
 /// Typed operator actions covering all `05-wen4-first-principles` L0, L0+, execution, sandbox,
 /// chronicle, and dynamically-defined composite L1 operators.
@@ -194,6 +198,21 @@ pub enum GlyphAction {
         glyph: String,
         span: (usize, usize),
         step: TuringStepRecord,
+    },
+    /// `开维`: Cross-stage dependent Sigma-fiber dimension expansion across all 4 accounts (`ΔΦ · Δ信 · Δ变 · Δ子`).
+    OpenDimension {
+        glyph: String,
+        span: (usize, usize),
+        name: String,
+        from_domain: String,
+        to_domain: String,
+        branch_selector: String,
+        new_coord: String,
+        is_yan_s2: bool,
+        section_verified: bool,
+        gap_witness_pair: Option<(String, String)>,
+        gluing_status: StageGluingStatus,
+        cover_site: Option<CoverSiteInput>,
     },
 }
 
@@ -1513,5 +1532,320 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
             unfold_rank: 0,
             zoom_micro_proposals: Vec::new(),
         },
+        GlyphAction::OpenDimension {
+            glyph,
+            span,
+            name,
+            from_domain,
+            to_domain,
+            branch_selector,
+            new_coord,
+            is_yan_s2,
+            section_verified,
+            gap_witness_pair,
+            gluing_status,
+            cover_site,
+        } => {
+            let from_stage_id = world.active_stage_id;
+            let to_stage_id = StageId((world.stage_lineage.len() as u32) + 1);
+
+            // 1. `ΔΦ`: Pull back open PrecondNode fibers from `from_domain` onto expanded `to_domain` via `π*`.
+            let mut pulled_back_fibers = Vec::new();
+            let mut delta_phi = DeltaPhiAccount::default();
+            for (op_name, op_def) in &world.operators {
+                let touches_from = op_def.params.iter().any(|(_, d)| d == from_domain);
+                if touches_from || op_def.params.is_empty() {
+                    pulled_back_fibers.push(format!("π*({})", op_name));
+                }
+            }
+            delta_phi.notes.push(format!(
+                "截面保守嵌入({}): {} -> {} (π* 回拉 {} 条条件纤维)",
+                if *section_verified { "定" } else { "悖" },
+                from_domain,
+                to_domain,
+                pulled_back_fibers.len()
+            ));
+
+            // 2. `Δ信`: P3 CoverSite check + gapNew window refinement + WallTaint gate (`S1` vs `S2`-parked).
+            let site_input = match cover_site {
+                Some(s) => s.clone(),
+                None => {
+                    if *gluing_status == StageGluingStatus::Preserved {
+                        CoverSiteInput {
+                            atlas_id: format!("开维覆图::{}", name),
+                            patches: vec![
+                                CoverPatch {
+                                    name: String::from("旧阶截面片"),
+                                    local_valid: vec![0, 1],
+                                    wall: WallTaint::pure_s1(),
+                                },
+                                CoverPatch {
+                                    name: String::from("新维扩展片"),
+                                    local_valid: vec![0, 1],
+                                    wall: if *is_yan_s2 {
+                                        WallTaint::s2()
+                                    } else {
+                                        WallTaint::pure_s1()
+                                    },
+                                },
+                            ],
+                            values: vec![String::from("态零"), String::from("态一")],
+                            overlaps: vec![CoverOverlap {
+                                src: 0,
+                                dst: 1,
+                                constraint: OverlapConstraint::Equal,
+                                label: String::from("截面交叠恒同"),
+                            }],
+                        }
+                    } else {
+                        CoverSiteInput {
+                            atlas_id: format!("开维覆图::{}", name),
+                            patches: vec![
+                                CoverPatch {
+                                    name: String::from("源片甲"),
+                                    local_valid: vec![0, 1],
+                                    wall: WallTaint::s2(),
+                                },
+                                CoverPatch {
+                                    name: String::from("源片乙"),
+                                    local_valid: vec![0, 1],
+                                    wall: WallTaint::s2(),
+                                },
+                                CoverPatch {
+                                    name: String::from("源片丙"),
+                                    local_valid: vec![0, 1],
+                                    wall: WallTaint::s2(),
+                                },
+                            ],
+                            values: vec![String::from("态零"), String::from("态一")],
+                            overlaps: vec![
+                                CoverOverlap {
+                                    src: 0,
+                                    dst: 1,
+                                    constraint: OverlapConstraint::Equal,
+                                    label: String::from("甲乙同"),
+                                },
+                                CoverOverlap {
+                                    src: 1,
+                                    dst: 2,
+                                    constraint: OverlapConstraint::Equal,
+                                    label: String::from("乙丙同"),
+                                },
+                                CoverOverlap {
+                                    src: 2,
+                                    dst: 0,
+                                    constraint: OverlapConstraint::NotEqual,
+                                    label: String::from("丙甲捩"),
+                                },
+                            ],
+                        }
+                    }
+                }
+            };
+            let cover_res = solve_cover_site(&site_input);
+            let resolved_gluing = match cover_res.status {
+                CoverGlueStatus::HuanGuan => StageGluingStatus::Preserved,
+                CoverGlueStatus::HuanZu | CoverGlueStatus::HuanLi => StageGluingStatus::Obstructed,
+            };
+            let promoted_s1 = !*is_yan_s2
+                && *section_verified
+                && gap_witness_pair.is_some()
+                && resolved_gluing == StageGluingStatus::Preserved;
+
+            let added_wall = if *is_yan_s2 || resolved_gluing == StageGluingStatus::Obstructed {
+                WallTaint::s2()
+            } else {
+                WallTaint::pure_s1()
+            };
+            let wall_after = wall_before.join(added_wall);
+
+            let (verdict, polarity, error_code) = if !*section_verified {
+                (
+                    EpistemicVerdict::Bei,
+                    InfoPolarity::ShockConflict,
+                    Some(String::from("E-STAGE-OPEN-INVALID")),
+                )
+            } else if gap_witness_pair.is_none() {
+                (
+                    EpistemicVerdict::Bei,
+                    InfoPolarity::ShockConflict,
+                    Some(String::from("E-STAGE-NO-BLINDSPOT")),
+                )
+            } else if resolved_gluing == StageGluingStatus::Obstructed && !*is_yan_s2 {
+                (
+                    EpistemicVerdict::Bei,
+                    InfoPolarity::ShockConflict,
+                    Some(String::from("E-STAGE-GLUING-OBSTRUCTION")),
+                )
+            } else if resolved_gluing == StageGluingStatus::Obstructed {
+                (EpistemicVerdict::Bei, InfoPolarity::ShockConflict, None)
+            } else {
+                (EpistemicVerdict::Ding, InfoPolarity::RefineSplit, None)
+            };
+
+            let mut expanded_fields = world
+                .domains
+                .get(from_domain)
+                .map(|d| d.fields.clone())
+                .unwrap_or_default();
+            if !expanded_fields.contains(new_coord) {
+                expanded_fields.push(new_coord.clone());
+            }
+            let expanded_schema = DomainSchema {
+                name: to_domain.clone(),
+                fields: expanded_fields,
+                universe_level: Some(1),
+                is_polymorphic: false,
+            };
+
+            let blocks_before = world.windows.values().map(|w| w.blocks.len()).max().unwrap_or(1);
+            let blocks_after = if gap_witness_pair.is_some() {
+                blocks_before + 1
+            } else {
+                blocks_before
+            };
+            let (ga, gb) = gap_witness_pair
+                .clone()
+                .unwrap_or_else(|| (String::from("未辨甲"), String::from("未辨乙")));
+            let window_rec = WindowRecord {
+                name: format!("开维窗::{}", name),
+                inner_domain: from_domain.clone(),
+                outer_domain: to_domain.clone(),
+                blocks: vec![vec![ga], vec![gb]],
+                is_closed: promoted_s1,
+            };
+
+            let mut delta_info = DeltaInfoAccount {
+                window_event: Some(format!(
+                    "开维破盲({}于{}增{})",
+                    branch_selector, to_domain, new_coord
+                )),
+                fiber_blocks_before: blocks_before,
+                fiber_blocks_after: blocks_after,
+                cover_event: Some(cover_res.clone()),
+                wall_before,
+                wall_after,
+                error_code,
+                ..DeltaInfoAccount::default()
+            };
+            delta_info.notes.push(format!(
+                "P3 覆验={}, 入理升格S1={}",
+                resolved_gluing.glyph(),
+                promoted_s1
+            ));
+
+            // 3. `Δ子`: Ambient cross-scale sidechannel pre-scan over existing ZiUnits.
+            let mut ripple_alerts = Vec::new();
+            for zi in world.zi_index.units.values() {
+                if !zi.closed_in_parent_window {
+                    ripple_alerts.push(format!("INTRA_YUN_LEAKAGE:{}", zi.name));
+                }
+                if zi.inter_yun_fate_mismatch {
+                    ripple_alerts.push(format!("INTER_YUN_AGGREGATION_LEAKAGE:{}", zi.name));
+                }
+                for (peer_id, edge_kind) in &zi.coupled_peers {
+                    if let CouplingEdgeKind::SharedAmbientPool {
+                        pool_name,
+                        pool_supply,
+                    } = edge_kind
+                    {
+                        if let Some(peer) = world.zi_index.get(*peer_id) {
+                            let total_drain = zi
+                                .drain
+                                .add(&peer.drain)
+                                .unwrap_or_else(|_| BigRat::zero());
+                            if &total_drain > pool_supply {
+                                ripple_alerts.push(format!(
+                                    "TEAR_AMBIENT_SIDECHANNEL:{}∩{}@{}",
+                                    zi.name, peer.name, pool_name
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 4. `Δ变`: Append-only stage lineage transition (`Stage_t ↪ Stage_{t+1}`).
+            let lineage = StageLineageRecord {
+                stage_id: to_stage_id,
+                parent_stage_id: from_stage_id,
+                name: name.clone(),
+                from_domain: from_domain.clone(),
+                to_domain: to_domain.clone(),
+                branch_selector: branch_selector.clone(),
+                new_coord: new_coord.clone(),
+                section_verified: *section_verified,
+                gap_witness_pair: gap_witness_pair.clone(),
+                gluing_status: resolved_gluing,
+                promoted_s1,
+                pulled_back_fibers: pulled_back_fibers.clone(),
+                ripple_alerts: ripple_alerts.clone(),
+            };
+            let stage_morph = StageMorphDelta {
+                from_stage_id,
+                to_stage_id,
+                from_domain: from_domain.clone(),
+                to_domain: to_domain.clone(),
+                branch_selector: branch_selector.clone(),
+                new_coord: new_coord.clone(),
+                gluing_status: resolved_gluing,
+                promoted_s1,
+                pulled_back_fibers,
+                ripple_alerts,
+            };
+
+            let footprint = WriteFootprint::empty()
+                .with_root(StateRootSlot::EnvRoot)
+                .with_root(StateRootSlot::WindowRoot)
+                .with_root(StateRootSlot::AtlasRoot)
+                .with_root(StateRootSlot::TaintRoot)
+                .with_root(StateRootSlot::LedgerRoot);
+
+            let mutations = vec![
+                MutationAtom::RegisterDomain(expanded_schema),
+                MutationAtom::RegisterWindow(window_rec),
+                MutationAtom::RecordAtlas {
+                    atlas_id: site_input.atlas_id,
+                    result: cover_res,
+                },
+                MutationAtom::UpdateTaint {
+                    added: added_wall,
+                    discharge_eff: false,
+                    meta_stratum: None,
+                    quote_stratum: None,
+                    yuan_stance: None,
+                },
+                MutationAtom::OpenStage(lineage),
+            ];
+
+            ProposedDelta {
+                glyph: glyph.clone(),
+                utf8_span: *span,
+                operator_kind: String::from("Meta.OpenDimension(开维)"),
+                dao_anchor: String::from(dao_anchor_for_glyph("开维")),
+                pre_digest64,
+                polarity,
+                verdict,
+                footprint,
+                mutations,
+                delta_phi,
+                delta_info,
+                delta_change: DeltaChangeAccount {
+                    causal_action: Some(format!(
+                        "Stage({}) ↪ Stage({}): {} -> {} (+{})",
+                        from_stage_id.0, to_stage_id.0, from_domain, to_domain, new_coord
+                    )),
+                    goal_stack_depth_before: goal_before,
+                    goal_stack_depth_after: goal_before,
+                    lin_depth_before: lin_before,
+                    lin_depth_after: lin_before,
+                    stage_morph: Some(stage_morph),
+                    notes: vec![format!("开维谱系跃迁 #{}", to_stage_id.0)],
+                    ..DeltaChangeAccount::default()
+                },
+                unfold_rank: 1,
+                zoom_micro_proposals: Vec::new(),
+            }
+        }
     }
 }

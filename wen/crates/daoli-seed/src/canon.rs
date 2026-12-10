@@ -519,6 +519,7 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "裂蕴" => "Dao.Core.Observation.FiberSplit",
         "子" | "元子" | "合子" => "Dao.Core.ScaleUnit.Zi",
         "探蕴" => "Dao.Core.Observation.Refines",
+        "开维" => "Dao.Core.Openness.OpenDimExtension",
         _ => "Dao.Core.OpenSymbol",
     }
 }
@@ -528,7 +529,7 @@ pub fn is_registered_operator(glyph: &str) -> bool {
         || SCALE_SUBOPS.contains(&glyph)
         || matches!(
             glyph,
-            "蕴" | "闭蕴" | "异蕴" | "探蕴" | "子" | "元子" | "合子" | "活子" | "临" | "暂临" | "退临" | "临境" | "临文" | "理" | "不及"
+            "蕴" | "闭蕴" | "异蕴" | "探蕴" | "开维" | "子" | "元子" | "合子" | "活子" | "临" | "暂临" | "退临" | "临境" | "临文" | "理" | "不及"
         )
 }
 

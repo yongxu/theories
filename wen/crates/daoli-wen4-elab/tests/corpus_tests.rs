@@ -711,3 +711,90 @@ fn blocker1_m3_and_promoted_exec_g_atk1_tamper_and_swap_rejected() {
         "G-ATK-2: mutating M3 proof body must leave DGOAL v2 bit-for-bit identical"
     );
 }
+
+#[test]
+fn c16_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
+    // 1. Both C16 and zero-story-word C16b verify cleanly across goal + elab + export 0-ax Lean 4!
+    assert_pure_s1_verified_and_exported("16_stage_open_vessel_temp.wen4", 1);
+    assert_pure_s1_verified_and_exported("16b_stage_open_alpha_isomorph.wen4", 1);
+
+    let rep16 = elaborate_wen4_module(&load_corpus("16_stage_open_vessel_temp.wen4")).unwrap();
+    let rep16b = elaborate_wen4_module(&load_corpus("16b_stage_open_alpha_isomorph.wen4")).unwrap();
+    assert_eq!(rep16.theorems[0].root_id, rep16b.theorems[0].root_id);
+    assert_eq!(
+        rep16.theorems[0].goal_frame.expected_ty,
+        rep16b.theorems[0].goal_frame.expected_ty
+    );
+    assert_eq!(rep16.theorems[0].wall_taint, WallTaint::pure_s1());
+
+    // Verify lossless FullGlyphDelta trace captured `开维` + 3 nested sub-frames (`映`, `境`, `覆`)
+    let kw_delta = rep16
+        .trace_deltas
+        .iter()
+        .find(|d| d.glyph == "开维")
+        .expect("trace_deltas must contain 开维 FullGlyphDelta");
+    assert_eq!(kw_delta.account_tag, "Δ变");
+    assert_eq!(kw_delta.sub_frames.len(), 3);
+
+    // 2. Real Lean 4 compilation check on exported 16_stage_open_vessel_temp!
+    let lean_bin = std::env::var_os("HOME")
+        .map(|h| PathBuf::from(h).join(".elan/bin/lean"))
+        .filter(|p| p.exists());
+    if let Some(lean_path) = lean_bin {
+        let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_c16_lean_check");
+        fs::create_dir_all(&tmp_dir).unwrap();
+        let out_file = tmp_dir.join("c16_stage_open.lean");
+        let lean_src = rep16.theorems[0].lean4_source.as_ref().unwrap();
+        fs::write(&out_file, lean_src).unwrap();
+        let output = std::process::Command::new(&lean_path)
+            .arg(&out_file)
+            .output()
+            .expect("failed to invoke lean");
+        assert!(
+            output.status.success(),
+            "Lean 4 failed on C16 StageOpen export:\nSTDOUT:\n{}\nSTDERR:\n{}\nCODE:\n{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr),
+            lean_src
+        );
+    }
+
+    // 3. S2-parked `隶验` + `覆验环戾` succeeds in `Env` (refused from Lean export, cross-verifies against S2 goal)
+    let s2_src = "立定域曰器，具储、耗皆属自然数。\n\
+                  立开维曰试开，隶验，由器开维至热器域，唯于可感支增温，截面恒保，破盲同器异温，覆验环戾。";
+    let s2_elab = elaborate_wen4_module(s2_src).expect("S2-parked StageOpen must succeed");
+    let s2_goal = daoli_wen4_goal::decode_wen4_module(s2_src).expect("S2-parked goal decode");
+    assert!(s2_elab.theorems[0].wall_taint.has_s2);
+    assert!(s2_elab.theorems[0].lean4_source.is_none());
+    let mut b = KernelBudget::default();
+    verify_dcert_v2(
+        &s2_elab.theorems[0].dcert_v2_bytes,
+        &s2_goal.all_goal_v2_bytes[0].1,
+        &mut b,
+    )
+    .expect("S2 StageOpen cross-verify");
+    let exp_err = export_v2_to_lean4(&s2_elab.env, s2_elab.theorems[0].root_id, &mut b).unwrap_err();
+    assert_eq!(exp_err.code(), "E-EXPORT-TAINTED");
+
+    // 4. Negative probes enforcing all 3 StageOpen iron gates!
+    let bad_section_src = "立定域曰器，具储、耗皆属自然数。\n\
+                           立开维曰伪截面，由器开维至热器域，唯于可感支增温，截面悖，破盲同器异温，覆验环贯。";
+    assert_eq!(
+        elaborate_wen4_module(bad_section_src).unwrap_err().code,
+        "E-STAGE-OPEN-INVALID"
+    );
+
+    let fake_gap_src = "立定域曰器，具储、耗皆属自然数。\n\
+                        立开维曰空盲，由器开维至热器域，唯于可感支增温，截面恒保，破盲空，覆验环贯。";
+    assert_eq!(
+        elaborate_wen4_module(fake_gap_src).unwrap_err().code,
+        "E-STAGE-NO-BLINDSPOT"
+    );
+
+    let s1_obstructed_src = "立定域曰器，具储、耗皆属自然数。\n\
+                             立开维曰纯理遇戾，由器开维至热器域，唯于可感支增温，截面恒保，破盲同器异温，覆验环戾。";
+    assert_eq!(
+        elaborate_wen4_module(s1_obstructed_src).unwrap_err().code,
+        "E-STAGE-GLUING-OBSTRUCTION"
+    );
+}

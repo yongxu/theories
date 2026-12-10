@@ -1021,4 +1021,63 @@ theorem physicalCompatOrthogonalToNormative :
   ⟨Bool, fun b => b = true, fun b => b = true, fun b => b = false, true,
    fun _ h => h, rfl, rfl, fun h => Bool.noConfusion h⟩
 
+/-! ## 5. Cross-Stage P3 Cover Gluing Re-Verification & Precondition Pullback (`开维`) -/
+
+open Dao.Core.Openness
+
+/-- Outcome of re-verifying a `CoverSite` after an `OpenDimExtension` (`开维`):
+either global gluing is preserved (`环贯`) or a twisted holonomy cycle obstructs promotion (`环戾`). -/
+inductive GluingOutcome (Patch : Type u) (Point : Type v) (Val : Type w)
+    (C : CoverSite Patch Point Val) : Type (max u v w) where
+  | preserved (cocone : CompatCocone C)
+  | obstructed (twist : CoverTwistHolonomy C)
+
+/-- Complete 3-ticket cross-stage expansion (`开维`):
+(1)+(2) `ext : OpenDimExtension O₁ O₂` (conservative section + blindspot-breaking witness)
+and (3) explicit P3 `CoverSite` re-verification outcome `gluing` on the new stage `O₂.State`. -/
+structure CoverStageExpansion (O₁ : OntologyStage.{u}) (O₂ : OntologyStage.{v})
+    (Patch : Type u) (Val : Type w) : Type (max (u + 1) (v + 1) (w + 1)) where
+  ext : OpenDimExtension O₁ O₂
+  cover₂ : CoverSite Patch O₂.State Val
+  gluing : GluingOutcome Patch O₂.State Val cover₂
+
+/-- Ticket 3 (Preserved `环贯`): when `gluing = .preserved cocone`, `cover₂` admits a
+globally valid glued section, permitting promotion to pure `理 [S1]`. -/
+theorem coverStagePreservedCertifiesGlue {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    {Patch : Type u} {Val : Type w}
+    (exp : CoverStageExpansion O₁ O₂ Patch Val)
+    (cocone : CompatCocone exp.cover₂)
+    (_hPres : exp.gluing = GluingOutcome.preserved cocone) :
+    GlobalGlue exp.cover₂ :=
+  (globalGlueIffCompatCocone exp.cover₂).mpr ⟨cocone⟩
+
+/-- Ticket 3 (Obstructed `环戾`): when `gluing = .obstructed twist`, global gluing on
+`cover₂` is refuted, blocking silent promotion to `理 [S1]`. -/
+theorem coverStageObstructedRefutesPromotion {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    {Patch : Type u} {Val : Type w}
+    (exp : CoverStageExpansion O₁ O₂ Patch Val)
+    (twist : CoverTwistHolonomy exp.cover₂)
+    (_hObs : exp.gluing = GluingOutcome.obstructed twist) :
+    ¬ GlobalGlue exp.cover₂ :=
+  coverTwistHolonomyRefutesGlue twist
+
+/-- Pull back an open precondition fiber `p : PrecondFiber O₁.State` along `ext.base.projState`
+into the expanded stage `O₂.State`. -/
+def PrecondFiber.pullback {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (ext : OpenDimExtension O₁ O₂) (p : PrecondFiber O₁.State) :
+    PrecondFiber O₂.State :=
+  ⟨fun s₂ => p.holds (ext.base.projState s₂)⟩
+
+theorem precondPullbackPreservesRefines {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (ext : OpenDimExtension O₁ O₂) {fine coarse : PrecondFiber O₁.State}
+    (hRef : fine.refines coarse) :
+    (fine.pullback ext).refines (coarse.pullback ext) :=
+  fun s₂ hFine => hRef (ext.base.projState s₂) hFine
+
+theorem precondPullbackSectionIff {O₁ : OntologyStage.{u}} {O₂ : OntologyStage.{v}}
+    (ext : OpenDimExtension O₁ O₂) (p : PrecondFiber O₁.State) (s₁ : O₁.State) :
+    (p.pullback ext).holds (ext.embedState s₁) ↔ p.holds s₁ :=
+  ⟨fun h => Eq.mp (congrArg p.holds (ext.sectionEq s₁)) h,
+   fun h => Eq.mpr (congrArg p.holds (ext.sectionEq s₁)) h⟩
+
 end Dao.Core.CoproductAndCovering

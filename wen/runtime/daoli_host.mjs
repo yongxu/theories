@@ -673,6 +673,18 @@ async function maybeRunMain() {
   if (typeof process === 'undefined' || !process.versions?.node || !process.argv?.[1]) {
     return;
   }
+  const hasEvalFlag = process.execArgv?.some(
+    (arg) =>
+      arg === '-e' ||
+      arg === '--eval' ||
+      arg.startsWith('--eval=') ||
+      arg === '-p' ||
+      arg === '--print' ||
+      arg.startsWith('--print='),
+  );
+  if (hasEvalFlag) {
+    return;
+  }
   const { pathToFileURL } = await import('node:url');
   const { realpathSync } = await import('node:fs');
   let invokedUrl;

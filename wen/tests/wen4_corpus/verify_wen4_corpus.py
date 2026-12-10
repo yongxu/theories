@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency static verifier for Wen 4.0 M1 15+1 micro-corpus.
+"""Zero-dependency static verifier for Wen 4.0 M1+Wave4 16+2 micro-corpus.
 
 Safe under `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` (no bare `assert`).
 """
@@ -55,7 +55,7 @@ def main() -> int:
     )
 
     entries = manifest["corpus"]
-    require(len(entries) == 16, f"Expected 16 manifest entries (15 primary + 1 alpha), got {len(entries)}")
+    require(len(entries) == 18, f"Expected 18 manifest entries (16 primary + 2 alpha), got {len(entries)}")
     actual_files = sorted(p.name for p in corpus_dir.glob("*.wen4"))
     manifest_files = sorted(e["file"] for e in entries)
     require(actual_files == manifest_files, f"Disk vs manifest mismatch: {actual_files} != {manifest_files}")
@@ -115,13 +115,23 @@ def main() -> int:
                 f"C13 vs C13b line count mismatch: {len(c13_lines)} != {len(c13b_lines)}",
             )
 
+        if entry["id"] == "C16b":
+            for sw in ("器", "温", "储", "耗", "冷", "热", *STORY_WORDS_FOR_ALPHA_CHECK):
+                require(sw not in text, f"Story word {sw!r} leaked in alpha-isomorph {fname}")
+            c16_lines = (corpus_dir / "16_stage_open_vessel_temp.wen4").read_text(encoding="utf-8").splitlines()
+            c16b_lines = text.splitlines()
+            require(
+                len(c16_lines) == len(c16b_lines),
+                f"C16 vs C16b line count mismatch: {len(c16_lines)} != {len(c16b_lines)}",
+            )
+
     print(
         "[PASS] verify_wen4_corpus.py | "
-        f"files={len(entries)} (15 primary + 1 alpha-isomorph) | "
+        f"files={len(entries)} (16 primary + 2 alpha-isomorph) | "
         f"lines={total_lines} chars={total_chars} | "
         "0 Western/bracket/ASCII | 0 host paths | "
         f"0 retired tokens (DECL-05 keyword '细化' occurrences={xihua_count} in C13/C13b only) | "
-        "C13<->C13b zero-story-word line-isomorph PASS"
+        "C13<->C13b & C16<->C16b zero-story-word line-isomorph PASS"
     )
     return 0
 
