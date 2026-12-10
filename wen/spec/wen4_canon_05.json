@@ -1,0 +1,527 @@
+{
+  "schema_version": "wen4-canon-v2",
+  "canon_version": "05-wen4-first-principles",
+  "title": "文 4.0 第一性原理算子正典与全量无损结构化信息流契约（05-wen4-first-principles）",
+  "master_equation": "T_g : (I | Phi_g(I)) -> (I', Delta_g), I' = commit(I, Delta_g), Delta_g : FullGlyphDelta",
+  "kernel_evolution_contract": {
+    "target_kernel_generation": "daoli-kernel-v2",
+    "native_wire_format": "DCERT\\x02",
+    "evolution_principle": "反旧物教条：以数学极简、逻辑清晰、零 unsafe、零浮点、可审计与零公理可靠为唯一准绳；彻底废除任何人为字节数或代码行数上限。daoli-kernel v2 原生承载 05 正典、开放条件纤维头、四壁代数格 WallTaint 与运[Eff] 单向停机屏障。",
+    "historical_regression_baseline": {
+      "v1_wasm_rel_path": "wen/web/dist/daoli_kernel_wasm.wasm",
+      "role": "Historical v1.1 regression baseline only; never an architectural ceiling or freeze constraint on Wen 4.0."
+    }
+  },
+  "l0_pure_atoms": [
+    {
+      "id": "L0-01",
+      "glyph": "域",
+      "sublayer": "structure",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "X : Sort u",
+      "dao_anchor": "Dao.Core.Carrier",
+      "default_polarity": "⊕",
+      "write_roots": ["EnvRoot"],
+      "summary": "载体类型与状态论域对象"
+    },
+    {
+      "id": "L0-02",
+      "glyph": "映",
+      "sublayer": "structure",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "f : X -> Y",
+      "dao_anchor": "Dao.Core.Morphism",
+      "default_polarity": "⊕",
+      "write_roots": ["EnvRoot"],
+      "summary": "静态态射与确定性函数映射（拆离旧「化」之静态义）"
+    },
+    {
+      "id": "L0-03",
+      "glyph": "境",
+      "sublayer": "structure",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "p : S -> B",
+      "dao_anchor": "Dao.Core.Observation",
+      "default_polarity": "▼",
+      "write_roots": ["WindowRoot"],
+      "summary": "商化观察窗口（里 -> 表），诱导纤维划分 p⁻¹(b)"
+    },
+    {
+      "id": "L0-04",
+      "glyph": "合",
+      "sublayer": "structure",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "X x Y / P /\\ Q",
+      "dao_anchor": "Dao.Core.Product",
+      "default_polarity": "⊕",
+      "write_roots": ["EnvRoot", "ClaimRoot"],
+      "summary": "对称有限积与合取（对象级对角复制 Δ 属退相干与交换限制下之经典涌现）"
+    },
+    {
+      "id": "L0-05",
+      "glyph": "分",
+      "sublayer": "structure",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "X + Y / P \\/ Q",
+      "dao_anchor": "Dao.Core.CoproductAndCovering.HeytingFive",
+      "default_polarity": "⋈",
+      "write_roots": ["ClaimRoot", "GoalRoot"],
+      "summary": "余积与构造性析取（在 5 元 Heyting 代数 H_5 上独立于「合」与「非」）"
+    },
+    {
+      "id": "L0-06",
+      "glyph": "覆",
+      "sublayer": "structure",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "colim_{i in I} U_i (CoverSite(localValid, chartOf))",
+      "dao_anchor": "Dao.Core.CoproductAndCovering.CoverSite",
+      "default_polarity": "▲",
+      "write_roots": ["AtlasRoot", "ClaimRoot"],
+      "summary": "局部贴片覆盖图册与相容余锥粘合余极限（吸收 HorizonAtlas，粘合为环贯，扭结为环戾）"
+    },
+    {
+      "id": "L0-07",
+      "glyph": "同",
+      "sublayer": "logic",
+      "mother_genus": "II_fiber_duality_and_coinductive_scale",
+      "math_signature": "x =_X y",
+      "dao_anchor": "Dao.Core.Identity",
+      "default_polarity": "≡",
+      "write_roots": ["ClaimRoot"],
+      "summary": "同域相等与纤维外延等同（Lawvere 对角左伴随 Σ_Δ(⊤)）"
+    },
+    {
+      "id": "L0-08",
+      "glyph": "非",
+      "sublayer": "logic",
+      "mother_genus": "II_fiber_duality_and_coinductive_scale",
+      "math_signature": "~P := (P -> False)",
+      "dao_anchor": "Dao.Core.Negation",
+      "default_polarity": "⚡",
+      "write_roots": ["ClaimRoot"],
+      "summary": "纯构造性否定排斥（μCIC 内不隐含排中律，严守 Wall-3）"
+    },
+    {
+      "id": "L0-09",
+      "glyph": "凡",
+      "sublayer": "logic",
+      "mother_genus": "II_fiber_duality_and_coinductive_scale",
+      "math_signature": "forall (x : X), P x / Pi_p",
+      "dao_anchor": "Dao.Core.Modal.Forall",
+      "default_polarity": "≡",
+      "write_roots": ["ClaimRoot", "GoalRoot"],
+      "summary": "全称量词与依赖积右伴随（p* -| Π_p）"
+    },
+    {
+      "id": "L0-10",
+      "glyph": "有",
+      "sublayer": "logic",
+      "mother_genus": "II_fiber_duality_and_coinductive_scale",
+      "math_signature": "exists (x : X), P x / Sigma_p",
+      "dao_anchor": "Dao.Core.Modal.Exists",
+      "default_polarity": "⊕",
+      "write_roots": ["ClaimRoot", "GoalRoot"],
+      "summary": "构造性存在量词与依赖和左伴随（Σ_p -| p*，须携微观见证）"
+    },
+    {
+      "id": "L0-11",
+      "glyph": "动",
+      "sublayer": "causality_and_scale",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "T : X -> X",
+      "dao_anchor": "Dao.Core.Dynamics",
+      "default_polarity": "◇",
+      "write_roots": ["CausalRoot"],
+      "summary": "自然内生转移演化步进（拆离旧「化」之动态义）"
+    },
+    {
+      "id": "L0-12",
+      "glyph": "施",
+      "sublayer": "causality_and_scale",
+      "mother_genus": "I_causal_process_and_comb",
+      "math_signature": "do(a) : Sys -> Sys",
+      "dao_anchor": "Dao.Core.SurgicalIntervention",
+      "default_polarity": "⚡",
+      "write_roots": ["CausalRoot"],
+      "summary": "定域写隔离外科因果干预（切断目标入边并校验旁道零扰动）"
+    },
+    {
+      "id": "L0-13",
+      "glyph": "极",
+      "sublayer": "causality_and_scale",
+      "mother_genus": "II_fiber_duality_and_coinductive_scale",
+      "math_signature": "mu F / nu F (Lfp / Gfp)",
+      "dao_anchor": "Dao.Core.FixedPoint",
+      "default_polarity": "≡",
+      "write_roots": ["CausalRoot", "ClaimRoot"],
+      "summary": "良基归纳最小不动点与余归纳维续最大不动点（与无界循环「运/循」物理切离）"
+    },
+    {
+      "id": "L0-14",
+      "glyph": "量",
+      "sublayer": "causality_and_scale",
+      "mother_genus": "II_fiber_duality_and_coinductive_scale",
+      "math_signature": "OrderedScale (0, +, <=, 1)",
+      "dao_anchor": "Dao.Core.OrderedScale",
+      "default_polarity": "≡",
+      "write_roots": ["ScaleRoot"],
+      "scale_suboperators": [
+        { "glyph": "零", "math": "0", "role": "additive_zero" },
+        { "glyph": "益", "math": "+", "role": "additive_increment", "paired_inverse_syntax": "损" },
+        { "glyph": "不逾", "math": "<=", "role": "preorder_leq", "strict_exceed_glyph": "逾" },
+        { "glyph": "一", "math": "1", "role": "discrete_min_positive_unit" }
+      ],
+      "summary": "加性有序耗散标尺（防 Zeno 连续半减假活，支撑 F3 精确有理线性算术）"
+    },
+    {
+      "id": "L0-15",
+      "glyph": "述",
+      "sublayer": "stratification_and_stance",
+      "mother_genus": "III_irreducible_four_wall_grading",
+      "math_signature": "Quote_{v < n} : Sort v -> Code_n",
+      "dao_anchor": "Dao.Core.QuoteSeam.wellStratified",
+      "default_polarity": "◇",
+      "write_roots": ["TaintRoot", "ClaimRoot"],
+      "summary": "严格分层跨宇宙引用（强制 v < n 严序校验，取代旧「称」，防同层自指悖论）"
+    },
+    {
+      "id": "L0-16",
+      "glyph": "愿",
+      "sublayer": "stratification_and_stance",
+      "mother_genus": "III_irreducible_four_wall_grading",
+      "math_signature": "StanceCap [S3]",
+      "dao_anchor": "Dao.Core.ParamIndep.notEntails",
+      "default_polarity": "◇",
+      "write_roots": ["TaintRoot", "ClaimRoot"],
+      "summary": "公开规范立向通道 [S3]（严守「独 ⊭ 义」，绝不从纯动力学偷渡为无条件定理）"
+    }
+  ],
+  "l0_plus_stochastic_atoms": [
+    {
+      "id": "L0P-01",
+      "glyph": "混",
+      "sublayer": "rational_stochastic_f5",
+      "math_signature": "sum_i p_i * mu_i (p_i in BigRat, p_i >= 0, sum p_i = 1)",
+      "dao_anchor": "Dao.Analysis.RationalStochasticSlice.convexMixDist",
+      "default_polarity": "▼",
+      "write_roots": ["StochRoot"],
+      "summary": "有限精确有理单形凸混合（零浮点 BigRat F5 切片）"
+    },
+    {
+      "id": "L0P-02",
+      "glyph": "并",
+      "sublayer": "rational_stochastic_f5",
+      "math_signature": "mu (x) nu / K_1 (x) K_2",
+      "dao_anchor": "Dao.Analysis.RationalStochasticSlice.IsIndependentProduct",
+      "default_polarity": "⊕",
+      "write_roots": ["StochRoot"],
+      "summary": "概率独立张量乘积与核张量（与耦合积「合」严格分离，见证 TV = 1/2；无自然复制态射 Δ）"
+    }
+  ],
+  "four_wall_guardrail": {
+    "glyph": "格",
+    "algebraic_lattice": "WallTaint { has_s2_yan: Bool, has_s3_yuan: Bool, has_u_wen: Bool, has_eff_yun: Bool }",
+    "dao_anchor": "Dao.Core.CoproductAndCovering.WallTaint",
+    "decoupling_law": "四壁外护栏作为一等代数并半格由 daoli-kernel v2 原生检验，仅管认识论来源与停机隔离，绝不压缩或替代具体算子开放条件纤维 Phi_g。",
+    "walls": [
+      {
+        "glyph": "理",
+        "stratum": "S1",
+        "lattice_predicate": "WallTaint.pureS1 (all four flags false)",
+        "lean_0ax_export": true,
+        "boundary_law": "纯构造证明核（零经验与价值污点，可导出无条件 0-ax Lean 4 定理）"
+      },
+      {
+        "glyph": "验",
+        "stratum": "S2",
+        "lattice_predicate": "has_s2_yan = true",
+        "lean_0ax_export": false,
+        "boundary_law": "模世之界（验 ⊭ 常：有限前缀观测可作有前提条件推演，永不签发无条件永恒定理）"
+      },
+      {
+        "glyph": "愿",
+        "stratum": "S3",
+        "lattice_predicate": "has_s3_yuan = true",
+        "lean_0ax_export": false,
+        "boundary_law": "律义之界（独 ⊭ 义：价值立向显式保留完整来源集合，禁导无条件 0-ax 定理）"
+      },
+      {
+        "glyph": "闻",
+        "stratum": "U",
+        "lattice_predicate": "has_u_wen = true",
+        "lean_0ax_export": false,
+        "boundary_law": "闻不入理（未核传闻在 daoli-kernel v2 与史叙图册中与 S1/S2/S3 严格隔离）"
+      },
+      {
+        "glyph": "运",
+        "stratum": "Eff",
+        "lattice_predicate": "has_eff_yun = true",
+        "lean_0ax_export": false,
+        "boundary_law": "单向停机屏障（未证停一般递归物理隔离于纯 S1 之外，引用即报 E-TOTALITY-LEAK；唯经 rankedExecPromotesToTotal 或定燃料界证停升格为「用」后方可入理）"
+      }
+    ]
+  },
+  "execution_sandbox_chronicle_ops": [
+    {
+      "glyph": "用",
+      "role": "verified_total_exec",
+      "track": "Track A <-> Track B verified bridge",
+      "dao_anchor": "Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal",
+      "summary": "已补齐良基秩证明或定燃料界的可证停机计算，合法入理 [S1]"
+    },
+    {
+      "glyph": "运",
+      "role": "turing_general_exec",
+      "track": "Track B",
+      "dao_anchor": "Dao.Core.CoproductAndCovering.StepMachine",
+      "summary": "图灵完备一般递归执行体（立运曰…乃止，配对数检查点时间旅行）"
+    },
+    {
+      "glyph": "循",
+      "role": "step_loop_and_induction",
+      "track": "Track A (循…而归) / Track B (循至…乃止)",
+      "dao_anchor": "Wen4TraceSoundness.runGlyphSeqAppend",
+      "summary": "证明内良基结构归纳与执行体内状态步进循环"
+    },
+    {
+      "glyph": "临",
+      "role": "counterfactual_sandbox",
+      "track": "Track C / Seed F2",
+      "dao_anchor": "Wen4TraceSoundness.linRollbackRestoresSnapshot",
+      "summary": "低耗可逆反事实沙箱推演，退出时无痕恢复完整持久化根快照"
+    },
+    {
+      "glyph": "退",
+      "role": "append_only_chronicle_retirement",
+      "track": "Track C / ScaleUnit",
+      "dao_anchor": "Wen4TraceSoundness.retireWitnessNoFalseContradiction",
+      "summary": "只增历史账本区间封存与失稳「子」解体退场（不生伪逻辑矛盾 ⊥）"
+    }
+  ],
+  "epistemic_verdicts": {
+    "primary_verdicts": [
+      { "code": 0, "glyph": "定", "meaning": "已证成立或开放条件纤维完全满足" },
+      { "code": 1, "glyph": "闭", "compound_alias": "闭蕴", "meaning": "商窗纤维对目标性质或演化步闭合（Modal.Closed，取代旧「略」）" },
+      { "code": 2, "glyph": "缺", "meaning": "条件不足、缺闭合中介或欠定（含三重缺完整结构见证）" },
+      { "code": 3, "glyph": "悖", "meaning": "逻辑矛盾 ⊥、覆盖环路扭结（环戾）或承载域正交空交（取代旧「谬」）" },
+      { "code": 4, "glyph": "退", "meaning": "时序见证或跨尺度「子」有效区间终结退场" }
+    ],
+    "scale_refinement_subverdict": {
+      "code": 5,
+      "glyph": "逾",
+      "meaning": "同承载域内超出有序标尺「量」边界，输出精确 BigRat 亏格对象（不混同域正交之「悖」）"
+    },
+    "triple_que_subkinds": [
+      {
+        "id": "que_fiber_split",
+        "label": "纤维盲区缺",
+        "diagnostic_code": "MISSING_CLOSURE_MEDIATOR",
+        "mechanism": "同表异命（FiberSplit / 裂蕴）或复合算子缺刚性/闭合中介（如「拿散水」）"
+      },
+      {
+        "id": "que_stoch_intermediate",
+        "label": "概率模糊缺",
+        "diagnostic_code": "STOCH_EXPECTATION_INTERMEDIATE",
+        "mechanism": "L0+ 有理随机核期望落在开区间 (0, 1)，既非必然定亦非必然悖"
+      },
+      {
+        "id": "que_context_incompatible",
+        "label": "语境不相容缺",
+        "diagnostic_code": "NONCOMMUTING_NO_JOINT_POVM",
+        "mechanism": "非对易观测语境不存在联合边缘分布/联合 POVM，强拼即触发测量反作用回写"
+      }
+    ]
+  },
+  "open_precondition_fiber_spec": {
+    "anti_cyc_invariant": "L0 零公理核严禁硬编码任何常识名词或动词词典；具体对象与细化算子（如「持/拿」）全部驻留 L1 开放条件纤维 DAG，且对任意 α-标签置换 100% 裁决不变（SituationOperator.refinesLabelSwapEquiv）。",
+    "zero_fixed_bit_ceiling": true,
+    "precond_node_kinds": [
+      "DomainSub",
+      "HorizonClosed",
+      "ScaleInEq",
+      "SurgicalIso",
+      "CoverGlued",
+      "YuanPermitted",
+      "All",
+      "Any",
+      "Refines"
+    ],
+    "anti_monotonic_refinement_law": "g_coarse ~> g_fine ==> (Phi_fine => Phi_coarse) /\\ (Dom(g_fine) <= Dom(g_coarse))",
+    "composition_outcomes": [
+      { "outcome": "定", "condition": "Im(g1) cap Dom(g2) non-empty and all PrecondNode constraints satisfied" },
+      { "outcome": "缺", "condition": "Carrier compatible & scale within bounds, but closure/mediator fiber unsatisfied (MISSING_CLOSURE_MEDIATOR)" },
+      { "outcome": "逾", "condition": "Carrier compatible, but ScaleInEq violated; F3 emits exact BigRat deficit" },
+      { "outcome": "悖", "condition": "Carrier domains orthogonal/disjoint with no explicit 映 bridge (ORTHOGONAL_DOMAIN_EMPTY)" },
+      { "outcome": "物理定_且_S3愿警", "condition": "Physical PrecondNodes all 定, while YuanPermitted violated; keeps 独 ⊭ separation" }
+    ],
+    "five_completeness_laws": [
+      {
+        "law_id": 1,
+        "name": "差分即执行（Delta-IS-Execution）",
+        "lean_anchor": "Wen4TraceSoundness.deltaIsExecutionDeterministic",
+        "rust_enforcement": "mod sealed_slab keeps SessionSlab private; OperatorEvalFn takes &ReadOnlyStateView<'_> and proposes FullGlyphDelta; commit_delta is sole mutator"
+      },
+      {
+        "law_id": 2,
+        "name": "四维正交完备账（ΔΦ · Δ信 · Δ变 · Δ子）",
+        "lean_anchor": "Dao.Core.ScaleUnit",
+        "rust_enforcement": "FullGlyphDelta carries lossless structured payloads for all 4 accounts across all 14 logical state dimensions and 10 StateRoots"
+      },
+      {
+        "law_id": 3,
+        "name": "写隔离框定定理（Frame Theorem & Back-Action）",
+        "lean_anchor": "Wen4TraceSoundness.commitListPreservesAllOutside",
+        "rust_enforcement": "Pre-commit WriteFootprint gate + post-commit structural NodeId Frame assertion (including non-classical measurement back-action when applicable)"
+      },
+      {
+        "law_id": 4,
+        "name": "无环可缩放组合封闭（Lossless Nested FullGlyphDelta）",
+        "lean_anchor": "Wen4TraceSoundness.ZoomClosure",
+        "rust_enforcement": "FullGlyphDelta carries recursive sub_deltas : Vec<FullGlyphDelta> for arbitrary-depth lossless L1 -> L0 expansion without bitmask truncation"
+      },
+      {
+        "law_id": 5,
+        "name": "诚实模世边界（模内 100% vs 模外敞开）",
+        "lean_anchor": "Dao.Core.SoundPrefixMonitor",
+        "rust_enforcement": "Empirical S2 FiberSplit dynamically appends PrecondNode::Refines leaves without mutating L0"
+      }
+    ]
+  },
+  "full_glyph_delta_contract": {
+    "type_name": "FullGlyphDelta",
+    "zero_bitmask_truncation": true,
+    "arbitrary_nesting_allowed": true,
+    "rationale": "算子对信息、变化与跨尺度「子」的全部影响是一等开放数学结构，绝不用 u16 / 2 B/glyph 位掩码去削足适履；依靠持久化 DAG 结构共享实现按需检视。",
+    "fields": [
+      {
+        "field": "glyph_span_and_op",
+        "type": "GlyphProvenance",
+        "carries": "源码字位区间、算子符号、所属语法角色与主导极性 InfoPolarity"
+      },
+      {
+        "field": "write_footprint",
+        "type": "WriteFootprint",
+        "carries": "显式声明受写 StateRoots 集合、(ZiId, ChannelId) 最小写足迹及非对易测量反作用通道"
+      },
+      {
+        "field": "delta_phi",
+        "type": "PrecondDeltaPayload",
+        "carries": "开放条件纤维 PrecondNode DAG 求值轨迹、Im(g1) ∩ Dom(g2) 交集见证、精确 BigRat 亏格、缺中介建议与独立 S3 愿警"
+      },
+      {
+        "field": "delta_xin",
+        "type": "EpistemicInfoPayload",
+        "carries": "商窗纤维划分变更（并纤/破纤双见证对）、三重缺结构分类、覆贴片余锥与环戾扭结环路、F5 BigRat 分布/TV 距离、WallTaint 代数格与述层阶序"
+      },
+      {
+        "field": "delta_bian",
+        "type": "CausalExecPayload",
+        "carries": "动/施因果图变更、极不动点与量耗散界、证明目标栈推演树差分、临沙箱快照句柄、退历史区间封存与运对数检查点"
+      },
+      {
+        "field": "delta_zi",
+        "type": "ZiRippleReport",
+        "carries": "本「子」五判准健康向量、横向因果光锥（写隔离邻子 vs 受波及邻子）、纵向母子链（动振荡屏蔽绿盾早停 vs 内蕴上透/跨蕴合透完整红链）"
+      },
+      {
+        "field": "sub_deltas",
+        "type": "Vec<FullGlyphDelta>",
+        "carries": "L1 复合字向底层 L0 算子链无损递归展开的完整子跃迁序列，满足 commit(s, aggregate(sub_deltas)) == commitList(s, sub_deltas)"
+      }
+    ]
+  },
+  "retired_legacy_tokens": [
+    {
+      "token": "化",
+      "retired_from": "L0_primitive",
+      "replacements": ["映", "动"],
+      "reason": "静态态射归「映」，动态演化归「动」，消除一字两义"
+    },
+    {
+      "token": "称",
+      "retired_from": "L0_primitive",
+      "replacements": ["述", "曰"],
+      "reason": "跨层引用收归「述」，符号引入收归「立…曰」"
+    },
+    {
+      "token": "迭",
+      "retired_from": "L0_primitive",
+      "kept_only_as": "Law-3 chapter/axis title",
+      "replacements": ["极", "运", "循"],
+      "reason": "物理切开良基不动点「极」与无界一般递归「运/循」，守死停机屏障"
+    },
+    {
+      "token": "略",
+      "retired_from": "epistemic_verdict",
+      "replacements": ["闭"],
+      "reason": "防止把商窗闭合「闭蕴」误读为可跳过证明"
+    },
+    {
+      "token": "谬",
+      "retired_from": "epistemic_verdict",
+      "replacements": ["悖"],
+      "reason": "统一逻辑矛盾、环路扭结「环戾」与正交域空交裁决为「悖」"
+    },
+    {
+      "token": "并证",
+      "retired_from": "proof_idiom",
+      "replacements": ["合证"],
+      "reason": "彻底消除与 L0+ 概率独立张量积算子「并」的字面碰撞"
+    }
+  ],
+  "three_mother_genera": [
+    {
+      "genus_id": "I_causal_process_and_comb",
+      "name": "因果过程与梳基母属",
+      "members": ["域", "映", "境", "合", "分", "覆", "动", "施"],
+      "classical_emergence_note": "对象级自由复制「合」(Δ) 与同构对角沿 CPTP -> CommCPTP ~= Stoch_diag -> Stoch -> Det -> L0 在退相干与交换限制下经典涌现；Dao.Core 保持纯粹 0-ax 关系核。"
+    },
+    {
+      "genus_id": "II_fiber_duality_and_coinductive_scale",
+      "name": "纤维态-效对偶与余归纳标尺母属",
+      "members": ["同", "非", "凡", "有", "极", "量"],
+      "classical_emergence_note": "非布尔「守」在量子/随机层对应 Willems 凸子水平核（F5 可判）与顺序积 ω-下降链（Rank 1），零新增 L0 原子。"
+    },
+    {
+      "genus_id": "III_irreducible_four_wall_grading",
+      "name": "外部不可约四壁分格母属",
+      "members": ["述", "愿", "理", "验", "闻", "运"],
+      "classical_emergence_note": "支撑验 ⊭ 常、独 ⊭ 义、闻不入理、Wall-4 严序与单向停机屏障。"
+    }
+  ],
+  "four_orthogonal_accounts": [
+    { "id": "ΔΦ", "name": "开放条件纤维相容账", "tracks": "PrecondNode DAG 求值、定/缺/逾/悖四裁决与正交愿[S3]告警" },
+    { "id": "Δ信", "name": "认识论与观察纤维信息账", "tracks": "境/蕴并纤裂纤、三重缺、覆粘合/环戾、混·并有理分布与四壁污点" },
+    { "id": "Δ变", "name": "因果演化与目标执行账", "tracks": "动/施因果迁移、极/量耗散边界、证明目标栈消解、临沙箱与退/运检查点" },
+    { "id": "Δ子", "name": "跨尺度活单元涟漪账", "tracks": "本子五判准健康度、横向光锥写隔离/旁道波及、纵向母子屏蔽绿盾与裂蕴上透红链" }
+  ],
+  "state_roots_10": [
+    { "slot": 0, "name": "EnvRoot", "accounts": ["ΔΦ", "Δ信"], "logical_dims": ["D_domains_and_phi_dag", "F_morphisms"] },
+    { "slot": 1, "name": "WindowRoot", "accounts": ["Δ信"], "logical_dims": ["W_quotient_windows"] },
+    { "slot": 2, "name": "ClaimRoot", "accounts": ["ΔΦ", "Δ信"], "logical_dims": ["P_claims_and_fiber_verdicts"] },
+    { "slot": 3, "name": "CausalRoot", "accounts": ["Δ变", "Δ子"], "logical_dims": ["M_dynamics_interventions_zi_topology"] },
+    { "slot": 4, "name": "ScaleRoot", "accounts": ["Δ变", "ΔΦ"], "logical_dims": ["Q_ordered_scales_and_deficits"] },
+    { "slot": 5, "name": "AtlasRoot", "accounts": ["Δ信"], "logical_dims": ["A_covering_charts_and_holonomy"] },
+    { "slot": 6, "name": "StochRoot", "accounts": ["Δ信"], "logical_dims": ["R_f5_rational_distributions"] },
+    { "slot": 7, "name": "TaintRoot", "accounts": ["Δ信"], "logical_dims": ["G_four_wall_lattice", "L_wall4_strata"] },
+    { "slot": 8, "name": "GoalRoot", "accounts": ["Δ变"], "logical_dims": ["V_proof_goal_stack", "O_lin_sandbox_stack"] },
+    { "slot": 9, "name": "LedgerRoot", "accounts": ["Δ变", "Δ子"], "logical_dims": ["H_append_only_tui_chronicle", "E_yun_log_checkpoints"] }
+  ],
+  "info_polarities_7": [
+    { "code": 0, "symbol": "≡", "name": "conservative", "meaning": "保真守恒变换或等价改写" },
+    { "code": 1, "symbol": "▼", "name": "coarsen_forget", "meaning": "商化粗粒化、并纤丢信息或凸混合熵增" },
+    { "code": 2, "symbol": "▲", "name": "refine_split", "meaning": "窗口精化破盲、探蕴长叶或覆贴片合龙增信" },
+    { "code": 3, "symbol": "⊕", "name": "introduce_extend", "meaning": "新域/新见证/独立乘积张量引入" },
+    { "code": 4, "symbol": "⋈", "name": "branch_fork", "meaning": "余积「分」分枝或条件案例分流" },
+    { "code": 5, "symbol": "⚡", "name": "shock_conflict", "meaning": "外科干预「施」、裂蕴暴露、否定排斥或环戾冲突" },
+    { "code": 6, "symbol": "◇", "name": "modal_defer", "meaning": "步进演化「动」、跨层「述」、未核「闻」、立向「愿」或图灵「运」" }
+  ],
+  "engineering_purity_invariants": {
+    "forbid_unsafe_code": true,
+    "zero_floating_point": true,
+    "delta_is_execution_sealed_slab": true,
+    "zero_lossy_bitmask_compression": true,
+    "persistent_dag_structural_sharing": true,
+    "zero_artificial_byte_or_loc_ceilings": true
+  }
+}

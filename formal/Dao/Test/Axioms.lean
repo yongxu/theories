@@ -7,15 +7,16 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all 14 `Dao.Core` modules plus the 3
+Enforces the `0`-axiom `Init`-only contract across all 15 `Dao.Core` modules plus the 3
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all 6 `Dao.Analysis`
+`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all 7 `Dao.Analysis`
 modules and the 7 Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory module
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
-   `Witnesses`), every analysis module
-   (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`), every `0`-axiom domain module
+   `CoproductAndCovering`, `Witnesses`), every analysis module
+   (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
+   `RationalStochasticSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
@@ -302,6 +303,49 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection
 
+-- `Dao.Core.CoproductAndCovering`
+/-- info: 'Dao.Core.CoproductAndCovering.heytingFiveAdjunction' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.heytingFiveAdjunction
+
+/-- info: 'Dao.Core.CoproductAndCovering.intuitionisticDeductionSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.intuitionisticDeductionSound
+
+/-- info: 'Dao.Core.CoproductAndCovering.coproductNotDefinableFromNegAndProd' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coproductNotDefinableFromNegAndProd
+
+/-- info: 'Dao.Core.CoproductAndCovering.coproductNotDerivableInIpcFromNegAndProd' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coproductNotDerivableInIpcFromNegAndProd
+
+/-- info: 'Dao.Core.CoproductAndCovering.coproductUniversalIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coproductUniversalIff
+
+/-- info: 'Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone
+
+/-- info: 'Dao.Core.CoproductAndCovering.horizonAtlasGlobalIffCoverGlue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.horizonAtlasGlobalIffCoverGlue
+
+/-- info: 'Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue
+
+/-- info: 'Dao.Core.CoproductAndCovering.partialExecBlockedFromPureS1' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.partialExecBlockedFromPureS1
+
+/-- info: 'Dao.Core.CoproductAndCovering.boundedFuelExecTotalInS1' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.boundedFuelExecTotalInS1
+
+/-- info: 'Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal
+
+/-- info: 'Dao.Core.CoproductAndCovering.precondFiberAddConstraintRefines' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.precondFiberAddConstraintRefines
+
+/-- info: 'Dao.Core.CoproductAndCovering.orthoDisjointRefutesDirectComp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.orthoDisjointRefutesDirectComp
+
+/-- info: 'Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.bridgeMorphismRestoresComp
+
 -- `Dao.Core.Witnesses`
 /-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Witnesses.twoLakeFishery
@@ -408,6 +452,38 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Analysis.QuantitativeLift.concreteEtaStarPhaseWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.concreteEtaStarPhaseWitness
+
+-- `Dao.Analysis.RationalStochasticSlice`
+/--
+info: 'Dao.Analysis.RationalStochasticSlice.corrJointNotIndependentProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.corrJointNotIndependentProduct
+
+/--
+info: 'Dao.Analysis.RationalStochasticSlice.corrJointTvToProductEqHalf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.corrJointTvToProductEqHalf
+
+/--
+info: 'Dao.Analysis.RationalStochasticSlice.ratEpsQuotientCheckSound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratEpsQuotientCheckSound
+
+/--
+info: 'Dao.Analysis.RationalStochasticSlice.ratSupermartingaleCheckSound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratSupermartingaleCheckSound
+
+/-- info: 'Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.RationalStochasticSlice.ratBayesRecoverSound
 
 /-! ## 3. Flagship `#guard_msgs in #print axioms` Checks Across Zero-Axiom Domain Modules -/
 
@@ -738,6 +814,7 @@ run_cmd do
     `Dao.Core.SurgicalIntervention,
     `Dao.Core.GroupFactorization,
     `Dao.Core.ScaleUnit,
+    `Dao.Core.CoproductAndCovering,
     `Dao.Core.Witnesses,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
@@ -745,6 +822,7 @@ run_cmd do
     `Dao.Analysis.Dynamics,
     `Dao.Analysis.Synthesis,
     `Dao.Analysis.QuantitativeLift,
+    `Dao.Analysis.RationalStochasticSlice,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,
@@ -892,7 +970,8 @@ run_cmd do
     "Dao.Analysis.Probability.",
     "Dao.Analysis.Dynamics.",
     "Dao.Analysis.Synthesis.",
-    "Dao.Analysis.QuantitativeLift."
+    "Dao.Analysis.QuantitativeLift.",
+    "Dao.Analysis.RationalStochasticSlice."
   ]
   for pref in analysisPrefixes do
     unless pillarLines.any (fun l => (l.splitOn pref).length ≥ 2) do
