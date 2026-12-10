@@ -199,20 +199,63 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         canon["open_precondition_fiber_spec"].get("zero_fixed_bit_ceiling") is True,
         "open_precondition_fiber_spec must enforce zero_fixed_bit_ceiling=true",
     )
+    require(
+        "YuDualLedger" in canon["open_precondition_fiber_spec"].get("precond_node_kinds", []),
+        "open_precondition_fiber_spec.precond_node_kinds must include YuDualLedger",
+    )
 
+    l1_ops = canon.get("l1_first_class_derived_operators", [])
+    yu_entry = next((e for e in l1_ops if e.get("glyph") == "喻"), None)
+    require(yu_entry is not None, "l1_first_class_derived_operators must register '喻'")
+    require(
+        yu_entry.get("layer") == 1
+        and yu_entry.get("rank") == 2
+        and yu_entry.get("deps") == ["映", "境", "覆", "分", "量"],
+        f"L1 '喻' metadata mismatch: {yu_entry}",
+    )
+    require(
+        yu_entry.get("boundary_enforcement", {}).get("error_code") == "E-YU-BEYOND-BOUND"
+        and yu_entry.get("boundary_enforcement", {}).get("label") == "喻逾其界",
+        "L1 '喻' must declare 喻逾其界 / E-YU-BEYOND-BOUND boundary enforcement",
+    )
+    require(
+        yu_entry.get("dual_ledger", {}).get("preserved_glyph") == "契"
+        and yu_entry.get("dual_ledger", {}).get("discarded_glyph") == "▼ 裂蕴",
+        "L1 '喻' dual_ledger must specify 契 and ▼ 裂蕴",
+    )
+
+    comb_alg = canon.get("combinator_algebra_on_i_lin", {})
+    comb_glyphs = [c.get("glyph") for c in comb_alg.get("combinators", [])]
+    for req_comb in ("所", "者", "使", "以", "于", "其", "倒装"):
+        require(req_comb in comb_glyphs, f"combinator_algebra_on_i_lin missing combinator {req_comb!r}")
+    shi_comb = next(c for c in comb_alg["combinators"] if c["glyph"] == "使")
+    require(shi_comb.get("paired_glyph") == "令", "Combinator '使' must pair with '令'")
+    qi_comb = next(c for c in comb_alg["combinators"] if c["glyph"] == "其")
+    require(
+        qi_comb.get("paired_mechanism") == "ZeroEllipsis"
+        and qi_comb.get("error_code_on_tie_or_missing") == "E-WEN4-PRONOUN-AMBIG",
+        "Combinator '其' must pair with ZeroEllipsis and E-WEN4-PRONOUN-AMBIG",
+    )
+
+    l1_yu_glyphs = [e["glyph"] for e in l1_ops]
     retired = {r["token"] for r in canon["retired_legacy_tokens"]}
     require(retired == EXPECTED_RETIRED_6, f"Retired token set mismatch: {retired}")
     active_all = (
         set(l0_glyphs)
         | set(l0p_glyphs)
         | set(l0c_glyphs)
+        | set(l1_yu_glyphs)
         | set(walls)
         | set(verdicts)
         | {e["glyph"] for e in canon["execution_sandbox_chronicle_ops"]}
     )
     require(
-        set(l0c_glyphs).isdisjoint(set(l0_glyphs) | set(l0p_glyphs) | set(walls) | set(verdicts)),
+        set(l0c_glyphs).isdisjoint(set(l0_glyphs) | set(l0p_glyphs) | set(l1_yu_glyphs) | set(walls) | set(verdicts)),
         "Collision between L0+ calculus atoms and active canon sets",
+    )
+    require(
+        set(l1_yu_glyphs).isdisjoint(set(l0_glyphs) | set(l0p_glyphs) | set(l0c_glyphs) | set(walls) | set(verdicts)),
+        "Collision between L1 analogy ops and active canon sets",
     )
     require(
         active_all.isdisjoint(retired),
@@ -325,6 +368,28 @@ def verify_grammar_v1(grammar: dict) -> None:
         univ.get("deterministic_stateless_rule") is True
         and univ.get("zero_constraint_unification") is True,
         "Shared stateless universe header rule invariant mismatch",
+    )
+
+    decl04 = next(f for f in grammar["top_level_forms"] if f["id"] == "DECL-04")
+    require(
+        decl04.get("yu_alias_head") == "立喻曰",
+        "DECL-04 must declare yu_alias_head == '立喻曰'",
+    )
+    comb_forms = grammar.get("combinator_algebra_forms", [])
+    require(len(comb_forms) >= 6, f"Expected >= 6 combinator_algebra_forms, got {len(comb_forms)}")
+    comb_ops_str = " ".join(c.get("operator", "") for c in comb_forms)
+    for tok in ("所", "者", "使", "令", "以", "于", "其", "零省略", "倒装"):
+        require(tok in comb_ops_str, f"combinator_algebra_forms missing {tok!r}")
+
+    yu_forms = grammar.get("yu_lax_functor_forms", [])
+    yu_heads_str = " ".join(y.get("head", "") for y in yu_forms)
+    require(
+        "立喻曰" in yu_heads_str and "施喻" in yu_heads_str,
+        "yu_lax_functor_forms must declare 立喻曰 and 施喻",
+    )
+    require(
+        "E-YU-BEYOND-BOUND" in grammar.get("mandatory_error_codes", []),
+        "mandatory_error_codes must include E-YU-BEYOND-BOUND",
     )
 
 
@@ -453,8 +518,8 @@ def main() -> int:
     print(
         "[PASS] verify_wen4_spec.py | "
         f"canon={canon['canon_version']} (daoli-kernel-v2 / FullGlyphDelta lossless, 0 bitmask compression) | "
-        f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} | "
-        f"grammar={grammar['grammar_version']} (8+4 forms, 5 idioms, 9-lvl prec) | "
+        f"L0={len(canon_sets['l0'])} L0+={len(canon_sets['l0_plus'])} L1_yu=1 | "
+        f"grammar={grammar['grammar_version']} (8+4 forms, 5 idioms, 9-lvl prec, combinators+立喻曰+施喻) | "
         "kangxi=214 radicals / 71 glyphs (readonly_ui_lens_only=true, 運=辶+軍 verified) | "
         f"spec_files_clean={checked_files} (0 host paths, 0 collisions, 0 byte/LOC ceilings)"
     )
