@@ -205,6 +205,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
     { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
     { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
+    { id: 'c19', title: '复合链式导', verdictSub: '定', leanExport: true },
   ];
 
   for (const item of expectedChecks) {

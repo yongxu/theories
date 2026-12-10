@@ -426,6 +426,26 @@
         "Δ子": ["锚定 Dao.Analysis.Dynamics.smoothStepDescent"]
       },
       "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C19",
+      "file": "19_general_composite_diff_chain.wen4",
+      "genre": "体裁五·通用无括号复合微分环与高阶偏导",
+      "title": "任意复合多项式微分、乘法展导、链式法则与二阶混偏导可换（零公理交换半环归约）",
+      "track": "Track A (Pure 理 S1 · 0 axioms)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::DiffExpr -> zero-axiom DNat semiring normalization + export_v2_to_lean4",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立定曰可微函", "以甲导…", "「…」括组", "幂", "高阶混偏导可换"],
+      "expected_four_accounts": {
+        "ΔΦ": ["四条通用复合微分律经 daoli-kernel-v2 与交换半环归约全过 -> 定"],
+        "Δ信": ["全浮点禁用，零公理半环正规形不合即报 E-WEN4-UNPROVABLE-GOAL 闭拒"],
+        "Δ变": ["多项式导·乘积展导·复合链式导·二阶混偏导可换全部导出零公理 Lean 4"],
+        "Δ子": ["可微函立定曰并立值域与一阶对偶函 w4_diff_val / w4_diff_dual，严格互锁"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot", "ScaleRoot"]
     }
   ]
 }

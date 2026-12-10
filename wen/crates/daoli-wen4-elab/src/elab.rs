@@ -32,6 +32,10 @@ use crate::combinator::{
     lower_to_comb_expr, parse_yu_decl, CombExpr, CombSymbolTable, FocusOrigin, FocusResolution,
     FocusStack, YuBridgeRecord,
 };
+use crate::diff_expr::{
+    check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
+    parse_diff_expr, prove_diff_eq, should_route_to_diff_eq, DiffExpr, DiffFnDef,
+};
 use crate::error::Wen4ElabError;
 use crate::parser::{parse_module, parse_proof_steps, parse_typed_binders_into};
 use crate::precond_eval::OpenPrecondSlab;
@@ -39,12 +43,13 @@ use crate::prelude::{
     and_conj, and_ty, apps, bool_ty, eq_refl, eq_ty, install_wen4_prelude_v2, le_ty, lt_ty, nat,
     nat_lit, not_ty, or_ty, succ, zero, CID_ADD, CID_AND_LEFT, CID_AND_RIGHT, CID_BFALSE,
     CID_BFALSE_NE_BTRUE, CID_BNOT, CID_BNOT_NE_SELF, CID_BOOL_REC, CID_BOR, CID_BTRUE,
-    CID_BTRUE_NE_BFALSE, CID_DIST_TENSOR, CID_DIST_WEIGHT, CID_EQ_CONGR_ARG, CID_EQ_REC,
+    CID_BTRUE_NE_BFALSE, CID_DIST_TENSOR, CID_DIST_WEIGHT, CID_DUAL_ADD, CID_DUAL_MUL,
+    CID_DUAL_SND, CID_EQ_CONGR_ARG, CID_EQ_REC,
     CID_EQ_SYMM, CID_EQ_TRANS, CID_EXISTS, CID_EXISTS_INTRO, CID_EXISTS_REC, CID_FALSE,
     CID_FALSE_REC, CID_FINDIST, CID_FINDIST_MIX, CID_FINDIST_WEIGHTED, CID_LE_ADD_LE_ADD,
     CID_LE_DEC, CID_LE_REFL, CID_LE_STEP, CID_LE_SUCC_SUCC, CID_LE_ZERO, CID_LE_ZERO_EQ_ZERO,
-    CID_MUL, CID_NAT_REC, CID_OR_INL, CID_OR_INR, CID_OR_REC, CID_PAIR0, CID_PAIR0_MK,
-    CID_PAIR0_REC, CID_RAT, CID_RAT_ABS_DIFF, CID_RAT_ADD, CID_RAT_DEN, CID_RAT_EQUIV,
+    CID_MUL, CID_NAT_REC, CID_OR_INL, CID_OR_INR, CID_OR_REC, CID_PAIR0, CID_PAIR0_MK, CID_RAT,
+    CID_RAT_ABS_DIFF, CID_RAT_ADD, CID_RAT_DEN, CID_RAT_EQUIV,
     CID_RAT_HALF, CID_RAT_MK, CID_RAT_NUM, CID_SUB, CID_SUCC_NE_ZERO, CID_TRUE, CID_TRUE_INTRO,
     USER_CONST_FLOOR,
 };
@@ -148,7 +153,6 @@ pub struct Elaborator {
     stance_decls: Vec<(ConstId, String)>,
     host_bridges: Vec<(String, String)>,
     host_bridge_entries: Vec<(String, String, ConstId, ConstId)>,
-    dual_helper_ids: Option<(ConstId, ConstId, ConstId)>,
     trace_deltas: Vec<FullGlyphDelta>,
     universe_header: UniverseHeader,
     module_taint: WallTaint,
@@ -161,6 +165,7 @@ pub struct Elaborator {
     focus: FocusStack,
     yu_bridges: Vec<YuBridgeRecord>,
     yu_object_tags: BTreeMap<String, String>,
+    diff_fns: Vec<DiffFnDef>,
 }
 
 impl Elaborator {
@@ -192,7 +197,6 @@ impl Elaborator {
             stance_decls: Vec::new(),
             host_bridges: Vec::new(),
             host_bridge_entries: Vec::new(),
-            dual_helper_ids: None,
             trace_deltas: Vec::new(),
             universe_header: UniverseHeader::default(),
             module_taint: WallTaint::pure_s1(),
@@ -205,6 +209,7 @@ impl Elaborator {
             focus: FocusStack::new(),
             yu_bridges: Vec::new(),
             yu_object_tags: BTreeMap::new(),
+            diff_fns: Vec::new(),
         })
     }
 
@@ -1101,11 +1106,98 @@ impl Elaborator {
                     transparent: true,
                 })?;
                 cid = Some(id);
+            } else {
+                cid = self.try_elaborate_diff_fn_def(&name, &params, b)?;
             }
         }
 
         self.defs.insert(name, DefRaw { body, cid });
         Ok(())
+    }
+
+    fn try_elaborate_diff_fn_def(
+        &mut self,
+        name: &str,
+        params: &[(String, String)],
+        body: &str,
+    ) -> Result<Option<ConstId>, Wen4ElabError> {
+        fn has_deriv(e: &DiffExpr) -> bool {
+            match e {
+                DiffExpr::Lit(_) | DiffExpr::Var(_) => false,
+                DiffExpr::Succ(a) | DiffExpr::Pow(a, _) => has_deriv(a),
+                DiffExpr::Add(a, b) | DiffExpr::Mul(a, b) => has_deriv(a) || has_deriv(b),
+                DiffExpr::Call { args, .. } => args.iter().any(has_deriv),
+                DiffExpr::Deriv { .. } => true,
+            }
+        }
+        if params.is_empty()
+            || !params.iter().all(|(_, ty)| ty == "自然数")
+            || body.contains('同')
+            || body.contains("不逾")
+            || body.contains("严不及")
+            || body.contains('循')
+            || body.contains('若')
+            || body.contains("为枝：")
+        {
+            return Ok(None);
+        }
+        let param_names: Vec<String> = params.iter().map(|(p, _)| p.clone()).collect();
+        let Some(ast) = parse_diff_expr(body, &param_names, &self.diff_fns)? else {
+            return Ok(None);
+        };
+        if has_deriv(&ast) {
+            return Ok(None);
+        }
+
+        let val_cid = self.alloc_id();
+        let mut val_ty = nat();
+        let mut val_body = lower_val(&ast, param_names.len(), 0, &self.diff_fns);
+        for _ in 0..param_names.len() {
+            val_ty = Term::arrow(nat(), val_ty);
+            val_body = Term::lam(RoleSlot::Value, nat(), val_body);
+        }
+        self.push_checked(DeclInputV2::Def {
+            id: val_cid,
+            name: format!("w4_diff_val_{}", val_cid),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: val_ty,
+            val: val_body,
+            transparent: true,
+        })?;
+
+        let dual_cid = self.alloc_id();
+        let dual_ty = apps(Term::const_simple(CID_PAIR0), vec![nat(), nat()]);
+        let mut dual_fn_ty = dual_ty.clone();
+        let mut dual_body = lower_dual_from_dual_params(&ast, param_names.len(), &self.diff_fns);
+        for _ in 0..param_names.len() {
+            dual_fn_ty = Term::arrow(dual_ty.clone(), dual_fn_ty);
+            dual_body = Term::lam(RoleSlot::Value, dual_ty.clone(), dual_body);
+        }
+        self.push_checked(DeclInputV2::Def {
+            id: dual_cid,
+            name: format!("w4_diff_dual_{}", dual_cid),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: dual_fn_ty,
+            val: dual_body,
+            transparent: true,
+        })?;
+
+        self.diff_fns.push(DiffFnDef {
+            name: String::from(name),
+            params: param_names,
+            body: ast,
+            val_cid,
+            dual_cid,
+        });
+        Ok(Some(val_cid))
     }
 
     fn try_elaborate_record_pred_def(
@@ -2769,6 +2861,31 @@ impl Elaborator {
             )));
         }
 
+        // 0d-diff. General composite differential & polynomial expressions over `自然数`
+        if !binders.is_empty() && binders.iter().all(|(_, d)| d == "自然数") {
+            check_diff_domain_guard(body)?;
+            if should_route_to_diff_eq(body, &self.diff_fns) {
+                let var_names: Vec<String> = binders.iter().map(|(v, _)| v.clone()).collect();
+                if let Some((lhs_ast, rhs_ast)) = parse_diff_equation(body, &var_names, &self.diff_fns)? {
+                    let lhs_t = lower_val(&lhs_ast, var_names.len(), 0, &self.diff_fns);
+                    let rhs_t = lower_val(&rhs_ast, var_names.len(), 0, &self.diff_fns);
+                    let eq_prop = eq_ty(Level::one(), nat(), lhs_t, rhs_t);
+                    let pf = prove_diff_eq(
+                        thm_name,
+                        &lhs_ast,
+                        &rhs_ast,
+                        var_names.len(),
+                        0,
+                        &self.diff_fns,
+                    )?;
+                    return Ok(Some((
+                        self.wrap_concrete_binders_pi(binders, eq_prop),
+                        self.wrap_concrete_binders_lam(binders, pf),
+                    )));
+                }
+            }
+        }
+
         // 0e. Concrete `DNat` & Record-field (`自然数`) equality / inequality / order / implication
         if let Some((ty_inner, proof_inner)) =
             self.try_elaborate_concrete_nat_goal(thm_name, binders, body)?
@@ -2937,13 +3054,21 @@ impl Elaborator {
             return Ok(None);
         };
         let ty = lower_nat_atom(&atom, binders.len(), 0);
-        let proof = prove_nat_atom(&atom, binders.len(), 0).ok_or_else(|| {
-            Wen4ElabError::new(
-                "E-WEN4-UNPROVABLE-GOAL",
-                format!("Nat goal in '{}' ('{}') is false or unprovable", thm_name, body),
-            )
-        })?;
-        Ok(Some((ty, proof)))
+        if let Some(proof) = prove_nat_atom(&atom, binders.len(), 0) {
+            return Ok(Some((ty, proof)));
+        }
+        if let NatAtom::Eq(ref a, ref b) = atom {
+            if binders.iter().all(|(_, d)| d == "自然数") {
+                if let (Some(da), Some(db)) = (nat_expr_to_diff_expr(a), nat_expr_to_diff_expr(b)) {
+                    let pf = prove_diff_eq(thm_name, &da, &db, binders.len(), 0, &self.diff_fns)?;
+                    return Ok(Some((ty, pf)));
+                }
+            }
+        }
+        Err(Wen4ElabError::new(
+            "E-WEN4-UNPROVABLE-GOAL",
+            format!("Nat goal in '{}' ('{}') is false or unprovable", thm_name, body),
+        ))
     }
 
     fn parse_nat_atom(&self, binders: &[(String, String)], s: &str) -> Option<NatAtom> {
@@ -5253,191 +5378,10 @@ impl Elaborator {
         Ok((0, vec![], WallTaint::pure_s1(), None, full_ty, full_proof))
     }
 
-    fn ensure_dual_helpers(&mut self) -> Result<(ConstId, ConstId, ConstId), Wen4ElabError> {
-        if let Some(ids) = self.dual_helper_ids {
-            return Ok(ids);
-        }
-        let dual_ty = apps(Term::const_simple(CID_PAIR0), vec![nat(), nat()]);
-        let pair_rec = Term::const_with(CID_PAIR0_REC, vec![Level::one()]);
-
-        let dual_snd_id = self.alloc_id();
-        let snd_val = Term::lam(
-            RoleSlot::Value,
-            dual_ty.clone(),
-            apps(
-                pair_rec.clone(),
-                vec![
-                    nat(),
-                    nat(),
-                    Term::lam(RoleSlot::Value, dual_ty.clone(), nat()),
-                    Term::lam(
-                        RoleSlot::Value,
-                        nat(),
-                        Term::lam(RoleSlot::Value, nat(), Term::Var(0)),
-                    ),
-                    Term::Var(0),
-                ],
-            ),
-        );
-        self.push_checked(DeclInputV2::Def {
-            id: dual_snd_id,
-            name: format!("w4_dual_snd_{}", dual_snd_id),
-            level_params: 0,
-            level_constraints: vec![],
-            taint: WallTaint::pure_s1(),
-            precond: PrecondHeader::top(),
-            stratum: None,
-            ty: Term::arrow(dual_ty.clone(), nat()),
-            val: snd_val,
-            transparent: true,
-        })?;
-
-        let dual_add_id = self.alloc_id();
-        let add_val = Term::lam(
-            RoleSlot::Value,
-            dual_ty.clone(),
-            Term::lam(
-                RoleSlot::Value,
-                dual_ty.clone(),
-                apps(
-                    pair_rec.clone(),
-                    vec![
-                        nat(),
-                        nat(),
-                        Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
-                        Term::lam(
-                            RoleSlot::Value,
-                            nat(),
-                            Term::lam(
-                                RoleSlot::Value,
-                                nat(),
-                                apps(
-                                    pair_rec.clone(),
-                                    vec![
-                                        nat(),
-                                        nat(),
-                                        Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
-                                        Term::lam(
-                                            RoleSlot::Value,
-                                            nat(),
-                                            Term::lam(
-                                                RoleSlot::Value,
-                                                nat(),
-                                                apps(
-                                                    Term::const_simple(CID_PAIR0_MK),
-                                                    vec![
-                                                        nat(),
-                                                        nat(),
-                                                        apps(Term::const_simple(CID_ADD), vec![Term::Var(3), Term::Var(1)]),
-                                                        apps(Term::const_simple(CID_ADD), vec![Term::Var(2), Term::Var(0)]),
-                                                    ],
-                                                ),
-                                            ),
-                                        ),
-                                        Term::Var(2),
-                                    ],
-                                ),
-                            ),
-                        ),
-                        Term::Var(1),
-                    ],
-                ),
-            ),
-        );
-        self.push_checked(DeclInputV2::Def {
-            id: dual_add_id,
-            name: format!("w4_dual_add_{}", dual_add_id),
-            level_params: 0,
-            level_constraints: vec![],
-            taint: WallTaint::pure_s1(),
-            precond: PrecondHeader::top(),
-            stratum: None,
-            ty: Term::arrow(dual_ty.clone(), Term::arrow(dual_ty.clone(), dual_ty.clone())),
-            val: add_val,
-            transparent: true,
-        })?;
-
-        let dual_mul_id = self.alloc_id();
-        let mul_val = Term::lam(
-            RoleSlot::Value,
-            dual_ty.clone(),
-            Term::lam(
-                RoleSlot::Value,
-                dual_ty.clone(),
-                apps(
-                    pair_rec.clone(),
-                    vec![
-                        nat(),
-                        nat(),
-                        Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
-                        Term::lam(
-                            RoleSlot::Value,
-                            nat(),
-                            Term::lam(
-                                RoleSlot::Value,
-                                nat(),
-                                apps(
-                                    pair_rec,
-                                    vec![
-                                        nat(),
-                                        nat(),
-                                        Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
-                                        Term::lam(
-                                            RoleSlot::Value,
-                                            nat(),
-                                            Term::lam(
-                                                RoleSlot::Value,
-                                                nat(),
-                                                apps(
-                                                    Term::const_simple(CID_PAIR0_MK),
-                                                    vec![
-                                                        nat(),
-                                                        nat(),
-                                                        apps(Term::const_simple(CID_MUL), vec![Term::Var(3), Term::Var(1)]),
-                                                        apps(
-                                                            Term::const_simple(CID_ADD),
-                                                            vec![
-                                                                apps(Term::const_simple(CID_MUL), vec![Term::Var(3), Term::Var(0)]),
-                                                                apps(Term::const_simple(CID_MUL), vec![Term::Var(2), Term::Var(1)]),
-                                                            ],
-                                                        ),
-                                                    ],
-                                                ),
-                                            ),
-                                        ),
-                                        Term::Var(2),
-                                    ],
-                                ),
-                            ),
-                        ),
-                        Term::Var(1),
-                    ],
-                ),
-            ),
-        );
-        self.push_checked(DeclInputV2::Def {
-            id: dual_mul_id,
-            name: format!("w4_dual_mul_{}", dual_mul_id),
-            level_params: 0,
-            level_constraints: vec![],
-            taint: WallTaint::pure_s1(),
-            precond: PrecondHeader::top(),
-            stratum: None,
-            ty: Term::arrow(dual_ty.clone(), Term::arrow(dual_ty.clone(), dual_ty)),
-            val: mul_val,
-            transparent: true,
-        })?;
-
-        let ids = (dual_snd_id, dual_add_id, dual_mul_id);
-        self.dual_helper_ids = Some(ids);
-        Ok(ids)
-    }
-
     fn synthesize_symbolic_diff_ring_theorem(
         &mut self,
         goal_clause: &str,
     ) -> Result<(u32, Vec<(u32, Level)>, WallTaint, Option<u32>, Term, Term), Wen4ElabError> {
-        let (dual_snd_id, dual_add_id, dual_mul_id) = self.ensure_dual_helpers()?;
         let mk_dual = |v: Term, dv: Term| {
             apps(
                 Term::const_simple(CID_PAIR0_MK),
@@ -5446,7 +5390,7 @@ impl Elaborator {
         };
         if goal_clause.contains("导常") {
             let lhs = Term::app(
-                Term::const_simple(dual_snd_id),
+                Term::const_simple(CID_DUAL_SND),
                 mk_dual(Term::Var(0), zero()),
             );
             let ty = Term::pi(RoleSlot::Value, nat(), eq_ty(Level::one(), nat(), lhs, zero()));
@@ -5459,9 +5403,9 @@ impl Elaborator {
         }
         if goal_clause.contains("导加") {
             let lhs = Term::app(
-                Term::const_simple(dual_snd_id),
+                Term::const_simple(CID_DUAL_SND),
                 apps(
-                    Term::const_simple(dual_add_id),
+                    Term::const_simple(CID_DUAL_ADD),
                     vec![mk_dual(Term::Var(3), Term::Var(2)), mk_dual(Term::Var(1), Term::Var(0))],
                 ),
             );
@@ -5500,9 +5444,9 @@ impl Elaborator {
         }
         // Leibniz product derivative law (`导乘`)
         let lhs = Term::app(
-            Term::const_simple(dual_snd_id),
+            Term::const_simple(CID_DUAL_SND),
             apps(
-                Term::const_simple(dual_mul_id),
+                Term::const_simple(CID_DUAL_MUL),
                 vec![mk_dual(Term::Var(3), Term::Var(2)), mk_dual(Term::Var(1), Term::Var(0))],
             ),
         );
@@ -6185,6 +6129,23 @@ enum NatExpr {
     Add(Box<NatExpr>, Box<NatExpr>),
     Sub(Box<NatExpr>, Box<NatExpr>),
     Mul(Box<NatExpr>, Box<NatExpr>),
+}
+
+fn nat_expr_to_diff_expr(e: &NatExpr) -> Option<DiffExpr> {
+    match e {
+        NatExpr::Lit(n) => Some(DiffExpr::Lit(*n)),
+        NatExpr::Var(idx) => Some(DiffExpr::Var(*idx)),
+        NatExpr::RecField { .. } | NatExpr::Sub(_, _) => None,
+        NatExpr::Succ(a) => Some(DiffExpr::Succ(Box::new(nat_expr_to_diff_expr(a)?))),
+        NatExpr::Add(a, b) => Some(DiffExpr::Add(
+            Box::new(nat_expr_to_diff_expr(a)?),
+            Box::new(nat_expr_to_diff_expr(b)?),
+        )),
+        NatExpr::Mul(a, b) => Some(DiffExpr::Mul(
+            Box::new(nat_expr_to_diff_expr(a)?),
+            Box::new(nat_expr_to_diff_expr(b)?),
+        )),
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]

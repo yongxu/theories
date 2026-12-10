@@ -165,7 +165,7 @@ def main() -> int:
         p for p in wen_dir.rglob("*.wen4")
         if p.relative_to(wen_dir).parts[0] not in ("history", "target")
     )
-    require(len(active_wen4) == 56, f"Expected exactly 56 active .wen4 files, found {len(active_wen4)}")
+    require(len(active_wen4) == 57, f"Expected exactly 57 active .wen4 files, found {len(active_wen4)}")
 
     total_lines = 0
     total_chars = 0
@@ -208,7 +208,7 @@ def main() -> int:
         "[PASS] verify_m6_zero_western_gate.py | "
         f"retired_wen3_dirs=8/8 (salvage={salvage_sha[:12]}) | "
         f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
-        f"active_wen4=56/56 (lines={total_lines} chars={total_chars}) | "
+        f"active_wen4=57/57 (lines={total_lines} chars={total_chars}) | "
         "0 Western/ASCII/retired/bit-golf/host-paths | "
         "root_clean=PASS | check_architecture=PASS | v1_anchors=INTACT"
     )

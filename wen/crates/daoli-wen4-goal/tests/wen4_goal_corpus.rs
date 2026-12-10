@@ -811,3 +811,40 @@ fn yu_three_regimes_composition_and_20_alpha_permutations_in_goal() {
         assert_eq!(decode_wen4_module(&bad_src).unwrap_err().code, "E-YU-BEYOND-BOUND");
     }
 }
+
+#[test]
+fn c19_general_composite_diff_dgoal_v2_and_tamper() {
+    let orig = read_corpus("19_general_composite_diff_chain.wen4");
+    let rep = decode_wen4_module(&orig).expect("19_general_composite_diff_chain.wen4 must decode");
+    assert_eq!(rep.all_goal_v2_bytes.len(), 4);
+    assert_eq!(
+        rep.track_classification,
+        SemanticTrackClassification::TrackALogical {
+            wall_taint: WallTaint::pure_s1(),
+            allows_lean_0ax_export: true,
+        }
+    );
+    let mut budget = KernelBudget::default();
+    for (name, bytes) in &rep.all_goal_v2_bytes {
+        let frame = decode_goal_v2(bytes, &mut budget)
+            .unwrap_or_else(|e| panic!("failed to decode {}: {:?}", name, e));
+        assert!(frame.expected_taint.is_pure_s1());
+    }
+
+    // Mutating any derivative coefficient changes `"DGOAL\x02"` root digest (G-ATK-1 tamper sensitivity)
+    let mut_src = orig.replace("十乘甲", "九乘甲");
+    let mut_rep = decode_wen4_module(&mut_src).unwrap();
+    assert_ne!(
+        rep.all_goal_v2_bytes[2].1,
+        mut_rep.all_goal_v2_bytes[2].1,
+        "mutating chain-rule RHS must alter DGOAL v2 bytes"
+    );
+
+    // Domain guard fails closed even inside goal scanner
+    assert_eq!(
+        decode_wen4_module("立律曰禁：凡甲属自然数，以甲导取对零同零。证：合证禁。毕。")
+            .unwrap_err()
+            .code,
+        "E-WEN4-DIFF-DOMAIN-GUARD"
+    );
+}
