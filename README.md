@@ -42,7 +42,7 @@ python3 -B -O -m mirror mcp
 | 入口 | 内容 | 作用 |
 | :--- | :--- | :--- |
 | [**`THEWAY.md`**](THEWAY.md) | **向〔生〕而行** | 公开的规范立场与方向声明——明确与动力学定理分离（`独 ⊭`） |
-| [**`docs/`**](docs/README.md) · [**`一体之言`**](docs/LIVING-SEED.zh.md) · [**`EN`**](docs/LIVING-SEED.md) | **双语总纲与论文** | 面向人类读者的总叙事、核心说明与主论文 |
+| [**`docs/`**](docs/README.md) · [**`一动·元·道`**](docs/BREAKTHROUGH.zh.md) ([`EN`](docs/BREAKTHROUGH.md)) · [**`一体之言`**](docs/LIVING-SEED.zh.md) ([`EN`](docs/LIVING-SEED.md)) | **双语总纲与论文** | 核心突破版图（`一动 → 元 → 道`）、一体之言、形式导览与主论文 |
 | [**`wen/`**](wen/web/README.md) | **自证活文与同异之镜** | 自举编译器（`stage2 == stage3`）、双微核互验、`wen-sitop.wasm`、CLI 与离线浏览器工作台（`0` 导入、`0` 浮点） |
 | [**`mirror/`**](mirror/README.md) | **日常敞镜（Open Mirror）** | 人机对话反思、声明核查与智能体动作护栏（CLI / 本地 Web / stdio MCP），纯标准库零依赖 |
 | [**`formal/`**](formal/) | **形式化数学主干（Lean 4）** | 凝练的零隐藏公理核心定律（观盲 · 存耗 · 合阻 · 展开 · 边界防火墙）与架构纯度检查 |
