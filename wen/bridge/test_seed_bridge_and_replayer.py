@@ -1935,6 +1935,79 @@ class LiveSeedWasmTests(unittest.TestCase):
             self.assertEqual(r18_petz.get("error_code"), "E-QUANTUM-NO-CLASSICAL-PINSKER")
             self.assertTrue(verify_witness(r18_petz["witness"]).ok)
 
+    def test_stage_open_0_tcb_verifier_and_tamper_guards(self) -> None:
+        glued_cover = {
+            "kind": "cover_gluing",
+            "outcome": "环贯",
+            "points": ["y0", "y1"],
+            "values": [False, True],
+            "chartOf": {"y0": "P0", "y1": "P1"},
+            "patches": {
+                "P0": {"covers": ["y0", "y1"], "constraints": [{"lhs": "y0", "rhs": "y1", "rel": "eq"}], "section": {"y0": True, "y1": True}},
+                "P1": {"covers": ["y0", "y1"], "constraints": [{"lhs": "y0", "rhs": "y1", "rel": "eq"}], "section": {"y0": True, "y1": True}},
+            },
+            "global_section": {"y0": True, "y1": True},
+        }
+        valid_s1 = {
+            "kind": "stage_open",
+            "from_states": ["s0", "s1"],
+            "embed_map": {"s0": "e0_a", "s1": "e1_u"},
+            "proj_map": {"e0_a": "s0", "e0_b": "s0", "e1_u": "s1"},
+            "branch_coords": {"e0_a": "k0", "e0_b": "k1", "e1_u": "unit"},
+            "disabled_states": ["s1"],
+            "unit_coord": "unit",
+            "old_obs": {"s0": "obs0", "s1": "obs1"},
+            "new_obs": {"e0_a": "n0", "e0_b": "n1", "e1_u": "n_u"},
+            "live": {"e0_a": True, "e0_b": False, "e1_u": True},
+            "gap_pair": {"a": "e0_a", "b": "e0_b"},
+            "cover_site": glued_cover,
+            "wall": "理",
+            "promoted_s1": True,
+        }
+        r_ok = verify_witness(valid_s1)
+        self.assertTrue(r_ok.ok, r_ok.reason)
+
+        # Tamper 1: Broken conservative section -> reject!
+        bad_sec = copy.deepcopy(valid_s1)
+        bad_sec["proj_map"]["e0_a"] = "s1"
+        self.assertFalse(verify_witness(bad_sec).ok)
+
+        # Tamper 2: Vacuous gap_pair (does not separate new_obs) -> reject!
+        bad_gap = copy.deepcopy(valid_s1)
+        bad_gap["new_obs"]["e0_b"] = "n0"
+        self.assertFalse(verify_witness(bad_gap).ok)
+
+        # Tamper 3: Disabled branch leaking coordinate != unit -> reject!
+        bad_dep = copy.deepcopy(valid_s1)
+        bad_dep["branch_coords"]["e1_u"] = "leaked_k"
+        self.assertFalse(verify_witness(bad_dep).ok)
+
+        # Positive S2-parked obstructed stage_open + negative S1 claim on 环戾
+        twisted_cover = {
+            "kind": "cover_gluing",
+            "outcome": "环戾",
+            "points": ["y0", "y1", "y2"],
+            "values": [False, True],
+            "pairwise_compatible": True,
+            "chartOf": {"y0": "Pa", "y1": "Pb", "y2": "Pc"},
+            "patches": {
+                "Pa": {"covers": ["y0", "y1"], "constraints": [{"lhs": "y0", "rhs": "y1", "rel": "eq"}], "section": {"y0": True, "y1": True}},
+                "Pb": {"covers": ["y1", "y2"], "constraints": [{"lhs": "y1", "rhs": "y2", "rel": "eq"}], "section": {"y1": True, "y2": True}},
+                "Pc": {"covers": ["y2", "y0"], "constraints": [{"lhs": "y2", "rhs": "y0", "rel": "neq"}], "section": {"y2": True, "y0": False}},
+            },
+        }
+        valid_s2_parked = {
+            **valid_s1,
+            "cover_site": twisted_cover,
+            "wall": "验",
+            "promoted_s1": False,
+        }
+        r_s2 = verify_witness(valid_s2_parked)
+        self.assertTrue(r_s2.ok, r_s2.reason)
+
+        bad_s1_huanli = {**valid_s2_parked, "wall": "理"}
+        self.assertFalse(verify_witness(bad_s1_huanli).ok)
+
     def test_live_op16_f7_calculus_and_0tcb_replayer_with_tampers(self) -> None:
         expr = {
             "op": "mul",

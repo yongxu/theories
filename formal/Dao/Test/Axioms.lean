@@ -187,6 +187,21 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Openness.sealingBlocksDiagonalExtension' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Openness.sealingBlocksDiagonalExtension
 
+/-- info: 'Dao.Core.Openness.OpenDimExtension.breaksSealing' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.OpenDimExtension.breaksSealing
+
+/-- info: 'Dao.Core.Openness.sealedExtensionCannotOpenDim' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.sealedExtensionCannotOpenDim
+
+/-- info: 'Dao.Core.Openness.OpenDimExtension.conservativeTheoremLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.OpenDimExtension.conservativeTheoremLift
+
+/-- info: 'Dao.Core.Openness.OpenDimExtension.comp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.OpenDimExtension.comp
+
+/-- info: 'Dao.Core.Openness.dependentFiberOpenDimWitness' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Openness.dependentFiberOpenDimWitness
+
 -- `Dao.Core.Boundaries`
 /-- info: 'Dao.Core.Boundaries.agreeRefutesExactClassifier' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Boundaries.agreeRefutesExactClassifier
@@ -391,6 +406,18 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.CoproductAndCovering.yuLabelSwapEquiv' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CoproductAndCovering.yuLabelSwapEquiv
+
+/-- info: 'Dao.Core.CoproductAndCovering.coverStagePreservedCertifiesGlue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coverStagePreservedCertifiesGlue
+
+/-- info: 'Dao.Core.CoproductAndCovering.coverStageObstructedRefutesPromotion' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.coverStageObstructedRefutesPromotion
+
+/-- info: 'Dao.Core.CoproductAndCovering.precondPullbackPreservesRefines' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.precondPullbackPreservesRefines
+
+/-- info: 'Dao.Core.CoproductAndCovering.precondPullbackSectionIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CoproductAndCovering.precondPullbackSectionIff
 
 -- `Dao.Core.Witnesses`
 /-- info: 'Dao.Core.Witnesses.twoLakeFishery' does not depend on any axioms -/

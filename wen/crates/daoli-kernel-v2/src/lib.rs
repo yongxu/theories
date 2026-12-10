@@ -41,7 +41,7 @@ pub use dcert::{
 };
 pub use env::{
     CtorInfo, CtorInputV2, DeclInputV2, DeclKindV2, DeclV2, Env, InductiveInfo, InductiveInputV2,
-    RankProof, RecFieldInfo, RecInfo,
+    RankProof, RecFieldInfo, RecInfo, StageOpenCert,
 };
 pub use error::KernelErrorV2;
 pub use lean_export::{export_v2_to_lean4, export_v2_with_analysis_imports};
@@ -1640,5 +1640,335 @@ mod tests {
         .unwrap();
         let exp_err = export_v2_to_lean4(&env, 40, &mut budget).unwrap_err();
         assert_eq!(exp_err.code(), "E-EXPORT-TAINTED");
+    }
+
+    #[test]
+    fn test_stage_open_s1_s2_and_three_ticket_rejections() {
+        let mut budget = KernelBudget::default();
+        let nat_id = 1;
+        let zero_id = 2;
+        let succ_id = 3;
+        let nat_rec = 4;
+        let true_id = 5;
+        let true_intro = 6;
+        let true_rec = 7;
+        let eq_id = 8;
+        let eq_refl = 9;
+        let eq_rec = 10;
+        let pair_id = 11;
+        let pair_mk = 12;
+        let pair_rec = 13;
+        let fst_id = 14;
+        let snd_id = 15;
+
+        let nat = Term::const_simple(nat_id);
+        let pair = Term::const_simple(pair_id);
+        let one = Term::app(Term::const_simple(succ_id), Term::const_simple(zero_id));
+
+        let pair_ind = DeclInputV2::Inductive(InductiveInputV2 {
+            id: pair_id,
+            name: String::from("StagePair"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            num_params: 0,
+            ty: Term::type0(),
+            ctors: vec![CtorInputV2 {
+                id: pair_mk,
+                name: String::from("StagePair.mk"),
+                ty: Term::arrow(nat.clone(), Term::arrow(nat.clone(), pair.clone())),
+            }],
+            rec_id: pair_rec,
+            rec_name: String::from("StagePair.rec"),
+        });
+
+        let fst_def = DeclInputV2::Def {
+            id: fst_id,
+            name: String::from("stageFst"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::arrow(pair.clone(), nat.clone()),
+            val: Term::lam(
+                RoleSlot::Value,
+                pair.clone(),
+                Term::app_many(
+                    Term::const_with(pair_rec, vec![Level::one()]),
+                    vec![
+                        Term::lam(RoleSlot::Motive, pair.clone(), nat.clone()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat.clone(),
+                            Term::lam(RoleSlot::Value, nat.clone(), Term::Var(1)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+            transparent: true,
+        };
+
+        let snd_def = DeclInputV2::Def {
+            id: snd_id,
+            name: String::from("stageSnd"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::arrow(pair.clone(), nat.clone()),
+            val: Term::lam(
+                RoleSlot::Value,
+                pair.clone(),
+                Term::app_many(
+                    Term::const_with(pair_rec, vec![Level::one()]),
+                    vec![
+                        Term::lam(RoleSlot::Motive, pair.clone(), nat.clone()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat.clone(),
+                            Term::lam(RoleSlot::Value, nat.clone(), Term::Var(0)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+            transparent: true,
+        };
+
+        let eq_nat = |lhs: Term, rhs: Term| {
+            Term::app_many(
+                Term::const_with(eq_id, vec![Level::one()]),
+                vec![nat.clone(), lhs, rhs],
+            )
+        };
+        let eq_refl_nat = |x: Term| {
+            Term::app_many(
+                Term::const_with(eq_refl, vec![Level::one()]),
+                vec![nat.clone(), x],
+            )
+        };
+
+        let embed_state = Term::lam(
+            RoleSlot::Value,
+            nat.clone(),
+            Term::app_many(
+                Term::const_simple(pair_mk),
+                vec![Term::Var(0), Term::const_simple(zero_id)],
+            ),
+        );
+        let proj_state = Term::const_simple(fst_id);
+
+        // ∀ (s : Nat), Eq.{1} Nat (stageFst (embed_state s)) s
+        let section_prop = Term::pi(
+            RoleSlot::Value,
+            nat.clone(),
+            eq_nat(
+                Term::app(
+                    Term::const_simple(fst_id),
+                    Term::app(embed_state.clone(), Term::Var(0)),
+                ),
+                Term::Var(0),
+            ),
+        );
+        let section_proof = Term::lam(RoleSlot::Value, nat.clone(), eq_refl_nat(Term::Var(0)));
+
+        // Non-vacuous gapNew proposition: stageSnd separates (mk 0 1) from 0 while stageFst agrees
+        let mk_0_1 = Term::app_many(
+            Term::const_simple(pair_mk),
+            vec![Term::const_simple(zero_id), one.clone()],
+        );
+        let gap_prop = eq_nat(Term::app(Term::const_simple(snd_id), mk_0_1), one.clone());
+        let gap_proof = eq_refl_nat(one.clone());
+
+        let gluing_prop = Term::pi(
+            RoleSlot::Value,
+            nat.clone(),
+            eq_nat(
+                Term::app(
+                    Term::const_simple(fst_id),
+                    Term::app_many(
+                        Term::const_simple(pair_mk),
+                        vec![Term::Var(0), one.clone()],
+                    ),
+                ),
+                Term::Var(0),
+            ),
+        );
+        let gluing_proof = Term::lam(RoleSlot::Value, nat.clone(), eq_refl_nat(Term::Var(0)));
+
+        let base_decls = vec![
+            nat_inductive_decl(nat_id, zero_id, succ_id, nat_rec),
+            true_inductive_decl(true_id, true_intro, true_rec),
+            eq_inductive_decl(eq_id, eq_refl, eq_rec),
+            pair_ind,
+            fst_def,
+            snd_def,
+        ];
+
+        // 1. Valid pure S1 StageOpen + DCERT\x02 roundtrip + Lean 4 zero-axiom export
+        let valid_cert = StageOpenCert {
+            proj_state: proj_state.clone(),
+            embed_state: embed_state.clone(),
+            section_prop: section_prop.clone(),
+            section_proof: section_proof.clone(),
+            gap_prop: gap_prop.clone(),
+            gap_proof: gap_proof.clone(),
+            gluing_prop: Some(gluing_prop.clone()),
+            gluing_proof: Some(gluing_proof.clone()),
+        };
+        let mut s1_decls = base_decls.clone();
+        s1_decls.push(DeclInputV2::StageOpen {
+            id: 20,
+            name: String::from("kaiweiVesselTemp"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            from_stage: nat.clone(),
+            to_stage_ty: pair.clone(),
+            cert: valid_cert.clone(),
+        });
+        let bundle = CertBundleV2 {
+            root_id: 20,
+            decls: s1_decls,
+        };
+        let cert_bytes = encode_dcert_v2(&bundle, &mut budget).expect("encode StageOpen");
+        let (decoded, _) = decode_dcert_v2(&cert_bytes, &mut budget).expect("decode StageOpen");
+        assert_eq!(decoded, bundle);
+
+        let goal = GoalFrameV2 {
+            root_id: 20,
+            expected_level_params: 0,
+            expected_taint: WallTaint::pure_s1(),
+            expected_precond: PrecondHeader::top(),
+            expected_ty: Term::arrow(nat.clone(), pair.clone()),
+        };
+        let goal_bytes = encode_goal_v2(&goal, &mut budget).expect("encode StageOpen goal");
+        let verified = verify_dcert_v2(&cert_bytes, &goal_bytes, &mut budget).expect("verify S1 StageOpen");
+        assert!(verified.root_taint.is_pure_s1());
+        let lean_src = export_v2_to_lean4(&verified.env, 20, &mut budget).expect("export S1 StageOpen");
+        assert!(lean_src.contains("def kaiweiVesselTemp"));
+        assert!(lean_src.contains("theorem kaiweiVesselTemp_section"));
+        assert!(lean_src.contains("theorem kaiweiVesselTemp_gap"));
+        assert!(lean_src.contains("theorem kaiweiVesselTemp_gluing"));
+
+        // 2. Bad section proof -> E-STAGE-OPEN-INVALID
+        let mut bad_sec_env = Env::new();
+        for d in &base_decls {
+            bad_sec_env.add_decl(d.clone(), &mut budget).unwrap();
+        }
+        let mut bad_sec_cert = valid_cert.clone();
+        bad_sec_cert.section_prop = Term::pi(
+            RoleSlot::Value,
+            nat.clone(),
+            eq_nat(Term::Var(0), one.clone()),
+        );
+        let err_sec = bad_sec_env
+            .add_decl(
+                DeclInputV2::StageOpen {
+                    id: 20,
+                    name: String::from("badSec"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    from_stage: nat.clone(),
+                    to_stage_ty: pair.clone(),
+                    cert: bad_sec_cert,
+                },
+                &mut budget,
+            )
+            .unwrap_err();
+        assert_eq!(err_sec.code(), "E-STAGE-OPEN-INVALID");
+
+        // 3. Fake bare True blindspot -> E-STAGE-NO-BLINDSPOT
+        let mut fake_gap_env = Env::new();
+        for d in &base_decls {
+            fake_gap_env.add_decl(d.clone(), &mut budget).unwrap();
+        }
+        let mut fake_gap_cert = valid_cert.clone();
+        fake_gap_cert.gap_prop = Term::const_simple(true_id);
+        fake_gap_cert.gap_proof = Term::const_simple(true_intro);
+        let err_gap = fake_gap_env
+            .add_decl(
+                DeclInputV2::StageOpen {
+                    id: 20,
+                    name: String::from("fakeGap"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    from_stage: nat.clone(),
+                    to_stage_ty: pair.clone(),
+                    cert: fake_gap_cert,
+                },
+                &mut budget,
+            )
+            .unwrap_err();
+        assert_eq!(err_gap.code(), "E-STAGE-NO-BLINDSPOT");
+
+        // 4. Pure S1 missing P3 gluing -> E-STAGE-GLUING-OBSTRUCTION
+        let mut no_glue_env = Env::new();
+        for d in &base_decls {
+            no_glue_env.add_decl(d.clone(), &mut budget).unwrap();
+        }
+        let mut no_glue_cert = valid_cert.clone();
+        no_glue_cert.gluing_prop = None;
+        no_glue_cert.gluing_proof = None;
+        let err_glue = no_glue_env
+            .add_decl(
+                DeclInputV2::StageOpen {
+                    id: 20,
+                    name: String::from("missingGlueS1"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    from_stage: nat.clone(),
+                    to_stage_ty: pair.clone(),
+                    cert: no_glue_cert.clone(),
+                },
+                &mut budget,
+            )
+            .unwrap_err();
+        assert_eq!(err_glue.code(), "E-STAGE-GLUING-OBSTRUCTION");
+
+        // 5. S2-parked StageOpen (`promoted_s1 == false`): accepted in Env, refused from Lean export!
+        let mut s2_env = Env::new();
+        for d in &base_decls {
+            s2_env.add_decl(d.clone(), &mut budget).unwrap();
+        }
+        s2_env
+            .add_decl(
+                DeclInputV2::StageOpen {
+                    id: 20,
+                    name: String::from("parkedS2"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::s2(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    from_stage: nat,
+                    to_stage_ty: pair,
+                    cert: no_glue_cert,
+                },
+                &mut budget,
+            )
+            .expect("S2-parked StageOpen must succeed");
+        match &s2_env.get(20).unwrap().kind {
+            DeclKindV2::StageOpen { promoted_s1, .. } => assert!(!promoted_s1),
+            other => panic!("expected StageOpen, got {:?}", other),
+        }
+        let export_err = export_v2_to_lean4(&s2_env, 20, &mut budget).unwrap_err();
+        assert_eq!(export_err.code(), "E-EXPORT-TAINTED");
     }
 }

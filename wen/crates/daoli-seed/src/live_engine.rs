@@ -48,7 +48,7 @@ use crate::sealed_slab::{
     sealed_slab::commit_delta,
     sealed_slab::SessionSlab,
     ChronicleRecord, DomainSchema, FullGlyphDelta, RetiredWitnessRecord, ScaleLedgerEntry,
-    StateRoots, TuringStepRecord, WindowRecord,
+    StageGluingStatus, StateRoots, TuringStepRecord, WindowRecord,
 };
 use crate::stoch_f5::{RatFinDist, RatFinKernel};
 use crate::yu_functor::{
@@ -1133,6 +1133,74 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                     fiber_split_pair: None,
                 },
             );
+        }
+        // 5b. `立开维曰<名>[，隶验]，由<旧域>开维至<新域>，唯于<子域>增<新维>，截面<截>，破盲<证>，覆验<环贯|环戾>`
+        else if let Some(rest) = s.strip_prefix("立开维曰") {
+            let clean = trim_end_punct(rest);
+            let mut name = String::new();
+            let mut is_yan_s2 = false;
+            let mut from_domain = String::new();
+            let mut to_domain = String::new();
+            let mut branch_selector = String::new();
+            let mut new_coord = String::new();
+            let mut section_verified = true;
+            let mut gap_witness_pair = Some((String::from("盲态零"), String::from("盲态一")));
+            let mut gluing_status = StageGluingStatus::Preserved;
+
+            for (idx, seg) in clean.split('，').enumerate() {
+                let p = trim_end_punct(seg);
+                if idx == 0 {
+                    name = p.to_string();
+                } else if p == "隶验" {
+                    is_yan_s2 = true;
+                } else if let Some(after_you) = p.strip_prefix('由') {
+                    if let Some((f, t)) = after_you.split_once("开维至") {
+                        from_domain = f.trim().to_string();
+                        to_domain = t.trim().to_string();
+                    }
+                } else if let Some(after_wy) = p.strip_prefix("唯于") {
+                    if let Some((sub, nc)) = after_wy.split_once('增') {
+                        branch_selector = sub.trim().to_string();
+                        new_coord = nc.trim().to_string();
+                    }
+                } else if let Some(sec) = p.strip_prefix("截面") {
+                    if sec.trim() == "悖" {
+                        section_verified = false;
+                    }
+                } else if let Some(gap) = p.strip_prefix("破盲") {
+                    let gp = gap.trim();
+                    if gp == "空" {
+                        gap_witness_pair = None;
+                    } else if !gp.is_empty() {
+                        gap_witness_pair = Some((format!("{}::态零", gp), format!("{}::态一", gp)));
+                    }
+                } else if let Some(glue) = p.strip_prefix("覆验") {
+                    if glue.trim() == "环戾" {
+                        gluing_status = StageGluingStatus::Obstructed;
+                    }
+                }
+            }
+            if !name.is_empty() && !from_domain.is_empty() && !to_domain.is_empty() {
+                write_syms.insert(name.clone());
+                write_syms.insert(to_domain.clone());
+                run_action(
+                    ws,
+                    GlyphAction::OpenDimension {
+                        glyph: String::from("开维"),
+                        span,
+                        name,
+                        from_domain,
+                        to_domain,
+                        branch_selector,
+                        new_coord,
+                        is_yan_s2,
+                        section_verified,
+                        gap_witness_pair,
+                        gluing_status,
+                        cover_site: None,
+                    },
+                );
+            }
         }
         // 6. `立定曰...` (Object instance | Stochastic `混`/`并`/`合` | Cover patch | Open `L1` operator)
         else if let Some(rest) = s.strip_prefix("立定曰") {

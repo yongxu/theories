@@ -3483,6 +3483,16 @@ def _replay_slab_frame_stream(
         if has_retire and str(frame.get("verdict")) == "悖":
             raise ValueError(f"{step_label}: RetireWitness ('退') must never set verdict to '悖'")
 
+        stage_morph = d_chg.get("stage_morph")
+        if isinstance(stage_morph, dict):
+            sm_glue = str(stage_morph.get("gluing_status", ""))
+            sm_prom = stage_morph.get("promoted_s1")
+            if sm_prom is True:
+                if sm_glue != "环贯":
+                    raise ValueError(f"{step_label}: stage_morph promoted_s1=true requires 环贯")
+                if isinstance(wa, dict) and any(wa.get(k) for k in ("has_s2", "has_s3", "has_u", "has_eff")):
+                    raise ValueError(f"{step_label}: stage_morph promoted_s1=true requires pure S1 wall")
+
         # Vertical `Δ子` shielding sanity check
         v_chain = d_zi.get("vertical_chain", [])
         if isinstance(v_chain, list):
@@ -4042,6 +4052,115 @@ def _verify_quantum_f6(w: dict[str, Any]) -> ReplayResult:
 # 7. Top-Level Unified Entrypoint (`verify_witness`) & CLI
 # ============================================================================
 
+def _verify_stage_open(w: dict[str, Any]) -> ReplayResult:
+    """Exact 0-TCB verifier for cross-stage `开维` (`stage_open`) three-ticket certificates."""
+    kind = "stage_open"
+    from_states = w.get("from_states")
+    embed_map = w.get("embed_map")
+    proj_map = w.get("proj_map")
+    old_obs = w.get("old_obs")
+    new_obs = w.get("new_obs")
+    live = w.get("live")
+    if (
+        not isinstance(from_states, list)
+        or not from_states
+        or not isinstance(embed_map, dict)
+        or not isinstance(proj_map, dict)
+        or not isinstance(old_obs, dict)
+        or not isinstance(new_obs, dict)
+        or not isinstance(live, dict)
+    ):
+        return ReplayResult(False, kind, "stage_open requires non-empty from_states, embed_map, proj_map, old_obs, new_obs, live")
+
+    # Ticket 1: Conservative embedding & section `proj(embed(s)) == s`
+    for s in from_states:
+        s_key = str(s)
+        if s_key not in embed_map:
+            return ReplayResult(False, kind, f"missing embed_map[{s_key!r}]")
+        emb = str(embed_map[s_key])
+        if emb not in proj_map:
+            return ReplayResult(False, kind, f"missing proj_map[{emb!r}]")
+        if str(proj_map[emb]) != s_key:
+            return ReplayResult(
+                False,
+                kind,
+                f"section violated at {s_key!r}: proj(embed(s))={proj_map[emb]!r} != {s_key!r}",
+            )
+
+    # Optional dependent Sigma branch check (`disabled_branches` map to uniform unit coordinate)
+    branch_coords = w.get("branch_coords")
+    disabled_states = w.get("disabled_states")
+    if isinstance(branch_coords, dict) and isinstance(disabled_states, list):
+        for ds in disabled_states:
+            ds_key = str(ds)
+            emb = str(embed_map.get(ds_key, ""))
+            if branch_coords.get(emb) != w.get("unit_coord", "unit"):
+                return ReplayResult(
+                    False,
+                    kind,
+                    f"disabled branch state {ds_key!r} failed dependent unit coordinate check",
+                )
+
+    # Ticket 2: Non-vacuous `gapNew` blindspot break pair
+    gap_pair = w.get("gap_pair")
+    if not isinstance(gap_pair, dict) or "a" not in gap_pair or "b" not in gap_pair:
+        return ReplayResult(False, kind, "missing gap_pair {a, b}")
+    pa = str(gap_pair["a"])
+    pb = str(gap_pair["b"])
+    if pa not in proj_map or pb not in proj_map:
+        return ReplayResult(False, kind, "gap_pair endpoints missing in proj_map")
+    old_a = str(proj_map[pa])
+    old_b = str(proj_map[pb])
+    if old_a not in old_obs or old_b not in old_obs:
+        return ReplayResult(False, kind, "projected gap_pair endpoints missing in old_obs")
+    if old_obs[old_a] != old_obs[old_b]:
+        return ReplayResult(False, kind, "gap_pair does not share old observation fiber")
+    if pa not in new_obs or pb not in new_obs or pa not in live or pb not in live:
+        return ReplayResult(False, kind, "gap_pair endpoints missing in new_obs or live")
+    if new_obs[pa] == new_obs[pb]:
+        return ReplayResult(False, kind, "gap_pair failed to separate new_obs")
+    if bool(live[pa]) == bool(live[pb]):
+        return ReplayResult(False, kind, "gap_pair failed to separate live viability")
+
+    # Ticket 3: P3 CoverSite gluing + S1/S2 promotion gate
+    cover_site = w.get("cover_site")
+    if not isinstance(cover_site, dict):
+        return ReplayResult(False, kind, "missing cover_site")
+    cover_res = _verify_cover_gluing(cover_site)
+    if not cover_res.ok:
+        return ReplayResult(False, kind, f"cover_site rejected: {cover_res.reason}")
+
+    gluing_outcome = str(cover_site.get("outcome") or cover_site.get("verdict") or "")
+    wall = str(w.get("wall") or "理")
+    promoted_s1 = w.get("promoted_s1")
+    if not isinstance(promoted_s1, bool):
+        return ReplayResult(False, kind, "promoted_s1 must be a boolean")
+
+    if gluing_outcome == "环贯":
+        expected_promoted = wall in ("理", "S1")
+        if promoted_s1 != expected_promoted:
+            return ReplayResult(
+                False,
+                kind,
+                f"promoted_s1={promoted_s1} inconsistent with wall={wall!r} and outcome=环贯",
+            )
+    elif gluing_outcome == "环戾":
+        if wall in ("理", "S1"):
+            return ReplayResult(False, kind, "E-STAGE-GLUING-OBSTRUCTION: S1 cannot promote 环戾")
+        if promoted_s1:
+            return ReplayResult(False, kind, "obstructed 环戾 cannot set promoted_s1=True")
+        if wall not in ("验", "S2"):
+            return ReplayResult(False, kind, f"obstructed expansion must park in 验/S2, got {wall!r}")
+    else:
+        return ReplayResult(False, kind, f"unsupported stage_open gluing outcome {gluing_outcome!r}")
+
+    return ReplayResult(
+        True,
+        kind,
+        f"stage_open 3 tickets verified (gluing={gluing_outcome}, wall={wall}, promoted_s1={promoted_s1})",
+    )
+
+
 def verify_witness(payload: dict[str, Any] | str | bytes) -> ReplayResult:
     """Independently verify any `daoli_seed_wasm.wasm` (`04c` or `05`) witness or trace."""
     try:
@@ -4062,6 +4181,8 @@ def verify_witness(payload: dict[str, Any] | str | bytes) -> ReplayResult:
             return replay_full_glyph_deltas(w)
         if kind in ("coproduct_branch", "coprod_branch"):
             return _verify_coproduct_branch(w, kind=kind)
+        if kind == "stage_open":
+            return _verify_stage_open(w)
         dispatch = {
             "finite_countermodel": _verify_finite_countermodel,
             "yun_split_pair": _verify_yun_split_pair,

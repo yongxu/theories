@@ -192,7 +192,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
-  // Test all 5 genres + Wave 1/2 across 10 presets
+  // Test all 5 genres + Wave 1-4 across 15 presets
   const expectedChecks = [
     { id: 'c01', title: '器守不竭', verdictSub: '定', leanExport: true },
     { id: 'c05', title: '理二述理一', verdictSub: '定', leanExport: true },
@@ -208,6 +208,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c19', title: '复合链式导', verdictSub: '定', leanExport: true },
     { id: 'c20', title: '先隔互饲录', verdictSub: '定', leanExport: true },
     { id: 'c21', title: '量子扰测录', verdictSub: '定', leanExport: true },
+    { id: 'c24', title: '瓷杯开温维', verdictSub: '定', leanExport: true },
   ];
 
   for (const item of expectedChecks) {
@@ -236,6 +237,13 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
           `Broken commit_delta state digest chain at ${item.id} step ${i}`,
         );
       }
+    }
+    if (item.id === 'c24') {
+      const stageTr = res.transitions.find(
+        (t) => (t.glyph === '立开维曰' || t.glyph === '开维') && t.delta_change?.stage_morph,
+      );
+      assert.ok(stageTr, 'Preset c24 must emit stage_morph transition');
+      assert.equal(stageTr.delta_change.stage_morph.promoted_s1, true);
     }
   }
 
@@ -548,7 +556,13 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     liveCtrl.selectGlyphIndex(0);
     liveCtrl.selectGlyphIndex(liveRes.transitions.length - 1);
   }
-  // Drill down ZoomSpan on live WASM `c13` (`拿之五态`)
+  // Drill down ZoomSpan on live WASM `c13` (`拿之五态`) and verify live `c24` stage_morph
+  const liveC24 = liveCtrl.loadPreset('c24');
+  const liveStageTr = liveC24.transitions.find(
+    (t) => (t.glyph === '立开维曰' || t.glyph === '开维') && t.delta_change?.stage_morph,
+  );
+  assert.ok(liveStageTr, 'Live WASM c24 must emit stage_morph transition');
+  assert.equal(liveStageTr.delta_change.stage_morph.promoted_s1, true);
   const liveC13 = liveCtrl.loadPreset('c13');
   const liveZoomIdx = liveC13.transitions.findIndex((t) => t.zoom_span?.has_subtape);
   assert.ok(liveZoomIdx >= 0, 'Live WASM c13 must expose compound L1 ZoomSpan frame');
@@ -590,7 +604,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 14-preset E2E + F7/归图/Diff + Op17/18 + ZoomSpan verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 15-preset E2E + F7/归图/Diff + 开维 + Op17/18 + ZoomSpan verified`);
 }
 
 async function main() {

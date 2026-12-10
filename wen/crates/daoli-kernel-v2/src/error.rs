@@ -18,6 +18,11 @@ pub enum KernelErrorV2 {
     ExportTaintedDecl { id: ConstId, taint: WallTaint },
     ExportHostAxioms { id: ConstId, host_anchor: String },
 
+    // --- Cross-stage dimension expansion (`开维`) gates ---
+    InvalidStageOpen { decl_id: ConstId, reason: String },
+    StageOpenNoBlindspot { decl_id: ConstId, reason: String },
+    StageGluingObstruction { decl_id: ConstId, reason: String },
+
     // --- Open precondition fiber header gates ---
     PrecondRefineWeaken { decl_id: ConstId, parent_id: ConstId },
     CertPrecondMismatch { root_id: ConstId },
@@ -70,6 +75,9 @@ impl KernelErrorV2 {
             Self::Wall4Strata { .. } => "E-WALL4-STRATA",
             Self::InvalidRankProof { .. } => "E-RANK-PROOF-INVALID",
             Self::ExportTaintedDecl { .. } => "E-EXPORT-TAINTED",
+            Self::InvalidStageOpen { .. } => "E-STAGE-OPEN-INVALID",
+            Self::StageOpenNoBlindspot { .. } => "E-STAGE-NO-BLINDSPOT",
+            Self::StageGluingObstruction { .. } => "E-STAGE-GLUING-OBSTRUCTION",
             Self::ExportHostAxioms { .. } => "E-EXPORT-HOST-AXIOMS",
             Self::PrecondRefineWeaken { .. } => "E-PRECOND-REFINE-WEAKEN",
             Self::CertPrecondMismatch { .. } => "E-CERT-PRECOND-MISMATCH",

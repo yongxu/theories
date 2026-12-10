@@ -86,6 +86,8 @@ const CANON_05_OPS = Object.freeze({
   '换位': { sig: 'A′ Type-I Commutant / Bell 2√2', anchor: 'Dao.Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace', roots: ['WindowRoot', 'AtlasRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
   '序守': { sig: 'SeqProd G^{1/2} Φ*(E_n) G^{1/2} ↓', anchor: 'Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 1 },
   '溯复': { sig: 'Petz(ρ, N) Guard (No-Classical-Pinsker)', anchor: 'Dao.Analysis.QuantumExactSlice.petzDephase2Witness', roots: ['WindowRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
+  '开维': { sig: 'OpenDimExtension (Sigma 纤维扩维 · 截面恒保 · 破盲见证 · P3 覆验)', anchor: 'Dao.Core.Openness.OpenDimExtension', roots: ['EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot'], pol: '▲', rank: 2 },
+  '立开维曰': { sig: 'OpenDimExtension (Sigma 纤维扩维 · 截面恒保 · 破盲见证 · P3 覆验)', anchor: 'Dao.Core.Openness.OpenDimExtension', roots: ['EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot'], pol: '▲', rank: 2 },
   '导': { sig: 'd : DiffRing R -> Dual (R[ε]/ε²)', anchor: 'Dao.Core.DifferentialRing.symDerivEqDualEval', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 0 },
   '夹': { sig: 'RatInterval.mk lo hi (lo ≤ hi)', anchor: 'Dao.Analysis.RationalIntervalSlice.RatInterval', roots: ['ScaleRoot'], pol: '≡', rank: 1 },
   '逼': { sig: 'adaptiveBracketCompare(lhs, rhs)', anchor: 'Dao.Analysis.RationalIntervalSlice.intervalOverlapNotSepWitness', roots: ['ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
@@ -98,9 +100,9 @@ const RESERVED_KEYWORDS = Object.freeze([
   '立通域曰', '立定域曰', '立型曰', '立映曰', '立境曰', '立定曰', '立律曰', '归图曰', '立运曰',
   '立先序曰', '判隔曰', '立隔曰', '互饲曰', '立互饲曰',
   '对易曰', '扰测曰', '换位曰', '序守曰', '溯复曰',
-  '立纪年曰', '辞曰', '闻曰', '愿曰', '处上格理', '述下格理', '独不推义', '升格为用',
+  '立纪年曰', '辞曰', '闻曰', '愿曰', '立开维曰', '处上格理', '述下格理', '独不推义', '升格为用',
   '先证', '小毕', '合证', '算得', '反设', '遂悖', '合归', '乃止', '退临', '探蕴', '裂蕴', '闭蕴',
-  '环贯', '环阻', '环戾', '细化', '增须', '不逾', '自然数', '然否', '齐同',
+  '环贯', '环阻', '环戾', '细化', '增须', '不逾', '自然数', '然否', '齐同', '开维',
 ]);
 
 const FORBIDDEN_WESTERN_TOKENS = Object.freeze([
@@ -364,6 +366,17 @@ export const WEN4_PRESETS = Object.freeze({
       '毕。',
     ].join('\n'),
   },
+  c24: {
+    id: 'c24',
+    title: '瓷杯开温维',
+    genre: '跨阶开维 · 开维',
+    source: [
+      '立定域曰器，具储、耗、位皆属自然数。',
+      '立定曰热温度，属自然数。',
+      '辞曰「旧域唯记储耗与位，不辨冷热；今跨阶段开维增温于可感器支，保持截面投影恒同、实破同储异温盲区，且经覆图环贯验证入理。」',
+      '立开维曰器开温维，由器开维至温器域，唯于可感器支增温，截面恒保，破盲同器异温，覆验环贯。',
+    ].join('\n'),
+  },
 });
 
 // ---------------------------------------------------------------------------
@@ -564,6 +577,7 @@ function extractStructuralDeclarations(source) {
     defs: new Map(), // name -> { name, carrier, params: [{name, dom}], refines, scaleCond, extraCond, rank, body }
     theorems: new Map(), // name -> { name, goal, citesExec }
     execDecls: new Map(), // name -> { name, params, promotedToYong }
+    stageOpens: [], // { name, text, hasTwist, s2Parked, promotedS1 }
     chronicles: [],
     stances: [],
     rumors: [],
@@ -746,6 +760,19 @@ function extractStructuralDeclarations(source) {
         }
       }
       if (name) env.theorems.set(name, { name, goal, citesExec });
+    } else if (t.startsWith('立开维曰')) {
+      const rest = t.slice(4).replace(/。$/, '');
+      const parts = rest.split('，').map((s) => s.trim()).filter(Boolean);
+      const name = registerSym(parts[0] ?? '开维');
+      const hasTwist = t.includes('环戾');
+      const s2Parked = t.includes('隶验');
+      env.stageOpens.push({
+        name,
+        text: t,
+        hasTwist,
+        s2Parked,
+        promotedS1: !hasTwist,
+      });
     } else if (t.startsWith('立纪年曰')) {
       const rest = t.slice(4).replace(/。$/, '');
       const parts = rest.split('，');
@@ -1247,6 +1274,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
     let scaleDeficitRat = null;
     let yuanAlert = false;
     let includesMeasurementBackaction = false;
+    let mutStageMorph = null;
     let precondDag = { kind: 'Top', label: '⊤ (句法良构)', status: '定', children: [] };
     let infoNotes = [];
     let changeNotes = [];
@@ -1464,6 +1492,52 @@ export function evaluateDeterministicWen4(source, options = {}) {
         criteria_after: ['已退场封存 (退 · 零伪矛盾)'],
       };
       chronicleEntries.push({ kind: '退账', epoch: activeEpoch ?? '变迁点', text: `退：${retiredTarget}`, wall: '验 [S2]' });
+    } else if (g === '立开维曰' || g === '开维') {
+      const hasTwist = clauseText.includes('环戾') || (env.stageOpens.some((s) => s.hasTwist));
+      const s2Parked = clauseText.includes('隶验') || (env.stageOpens.some((s) => s.s2Parked));
+      const missingSection = clauseText.includes('无截面');
+      const missingGap = clauseText.includes('无盲点');
+      mutatedRoots.push('EnvRoot', 'WindowRoot', 'AtlasRoot', 'LedgerRoot', 'TaintRoot');
+      if (missingSection) {
+        phiVerdict = '悖';
+        phiErrorCode = 'E-STAGE-OPEN-INVALID';
+        globalErrorCode = globalErrorCode ?? 'E-STAGE-OPEN-INVALID';
+        polarity = '⚡';
+        if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      } else if (missingGap) {
+        phiVerdict = '悖';
+        phiErrorCode = 'E-STAGE-NO-BLINDSPOT';
+        globalErrorCode = globalErrorCode ?? 'E-STAGE-NO-BLINDSPOT';
+        polarity = '⚡';
+        if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      } else if (hasTwist && !s2Parked) {
+        phiVerdict = '悖';
+        phiErrorCode = 'E-STAGE-GLUING-OBSTRUCTION';
+        globalErrorCode = globalErrorCode ?? 'E-STAGE-GLUING-OBSTRUCTION';
+        polarity = '⚡';
+        if (firstUnreasonableIdx === -1) firstUnreasonableIdx = idx;
+      } else if (hasTwist && s2Parked) {
+        activeTaint = joinWallTaint(activeTaint, makeWallTaint({ has_s2: true }));
+        polarity = '◇';
+        phiVerdict = '缺';
+      } else {
+        polarity = '▲';
+        phiVerdict = '定';
+      }
+      mutStageMorph = {
+        from_stage: 0,
+        to_stage: 1,
+        gluing: hasTwist ? '环戾' : '环贯',
+        promoted_s1: !hasTwist && !missingSection && !missingGap,
+      };
+      slotUpdates.EnvRoot = `跨阶 Sigma 纤维扩维 (${env.stageOpens[0]?.name ?? '开维'})`;
+      slotUpdates.WindowRoot = 'π* 截面投影恒保 (∀ s, proj(embed s) = s)';
+      slotUpdates.AtlasRoot = hasTwist ? 'P3 覆验环戾 (仅隶验驻留 S2)' : 'P3 覆验环贯 (全局粘合升理 S1)';
+      slotUpdates.LedgerRoot = `阶段谱系登记: Stage 0 -> Stage 1 (promoted_s1=${mutStageMorph.promoted_s1})`;
+      slotUpdates.TaintRoot = `四壁格位: [${wallLabels(activeTaint).join('·')}]`;
+      infoNotes.push('三票据核验：保守 Sigma 嵌入 + 非空 gapNew 破盲见证 + P3 覆图环贯粘合');
+      changeNotes.push('LedgerRoot 登记 StageMorphDelta，触发 ZiRippleEngine 全场零写扫描');
+      shieldedPeers = ['既有全息子单元 (写隔离零变更扫描)'];
     } else if (g === '覆' || g === '环戾') {
       const hasTwist = clauseText.includes('环戾') || source.includes('环戾');
       polarity = hasTwist ? '⚡' : '▲';
@@ -1856,6 +1930,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
         lin_sandbox_depth: linDepth,
         retired_count: retiredIntervals.length,
         turing_active: hasTuring,
+        stage_morph: mutStageMorph,
         notes: changeNotes.length ? changeNotes : (uniqueMutated.length ? uniqueMutated.map((r) => `${r}: ${slotUpdates[r]}`) : ['零状态写入 (WriteFootprint = ∅)']),
       },
       delta_zi: {
@@ -1883,8 +1958,9 @@ export function evaluateDeterministicWen4(source, options = {}) {
     overallVerdict = '五态完备 (定/缺/逾/悖/愿警)';
   }
 
-  const pureS1Theorem = env.theorems.size > 0 && isPureS1(activeTaint) && !globalErrorCode && syntaxIssues.length === 0;
-  const thmNames = [...env.theorems.keys()];
+  const pureS1Theorem = (env.theorems.size > 0 || env.stageOpens.some((s) => s.promotedS1))
+    && isPureS1(activeTaint) && !globalErrorCode && syntaxIssues.length === 0;
+  const thmNames = [...env.theorems.keys(), ...env.stageOpens.filter((s) => s.promotedS1).map((s) => s.name)];
   const guituBridges = [];
   for (const rawLine of String(source ?? '').split('\n')) {
     const trimmed = rawLine.trim();
@@ -2314,6 +2390,7 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
         ? wf.delta_change.retired_witnesses.length
         : (base.delta_change?.retired_count ?? 0),
       turing_active: Boolean(wf.delta_change?.turing_tick !== null && wf.delta_change?.turing_tick !== undefined),
+      stage_morph: wf.delta_change?.stage_morph ?? base.delta_change?.stage_morph ?? null,
       notes: changeNotes.length > 0 ? changeNotes : ['零状态写入 (WriteFootprint = ∅)'],
     },
     delta_zi: {

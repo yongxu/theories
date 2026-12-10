@@ -813,6 +813,44 @@ fn yu_three_regimes_composition_and_20_alpha_permutations_in_goal() {
 }
 
 #[test]
+fn corpus_c24_stage_open_goal_frame_and_g_atk2_isolation() {
+    let mut budget = KernelBudget::default();
+    let src24 = read_corpus("24_stage_open_vessel_temp.wen4");
+    let src24b = read_corpus("24b_stage_open_alpha_isomorph.wen4");
+
+    let rep24 = decode_wen4_module(&src24).expect("C24 goal decode");
+    let rep24b = decode_wen4_module(&src24b).expect("C24b goal decode");
+    assert_eq!(rep24.all_goal_v2_bytes.len(), 1);
+    assert_eq!(rep24b.all_goal_v2_bytes.len(), 1);
+    assert_eq!(rep24.wall_taint, WallTaint::pure_s1());
+    assert_eq!(rep24b.wall_taint, WallTaint::pure_s1());
+
+    let f24 = &rep24.all_goal_frames[0].1;
+    let f24b = &rep24b.all_goal_frames[0].1;
+    assert_eq!(f24.root_id, f24b.root_id);
+    assert_eq!(f24.expected_ty, f24b.expected_ty);
+    assert_eq!(f24.expected_taint, f24b.expected_taint);
+
+    // G-ATK-2 proof isolation: changing 截面/破盲/覆验 clauses leaves DGOAL\x02 bit-for-bit identical!
+    let mutated_proof = src24.replace("破盲同器异温", "破盲空").replace("覆验环贯", "覆验环戾");
+    let rep_mut = decode_wen4_module(&mutated_proof).expect("C24 goal with altered proof");
+    assert_eq!(
+        rep24.all_goal_v2_bytes[0].1,
+        rep_mut.all_goal_v2_bytes[0].1,
+        "DGOAL v2 must ignore StageOpen proof witnesses"
+    );
+
+    // S2-parked StageOpen (`隶验`) reflects `WallTaint::s2()` in GoalFrameV2
+    let s2_src = "立定域曰器，具储、耗皆属自然数。\n\
+                  立开维曰试开，隶验，由器开维至热器域，唯于可感支增温，截面恒保，破盲同器异温，覆验环戾。";
+    let rep_s2 = decode_wen4_module(s2_src).expect("S2 StageOpen goal decode");
+    assert_eq!(rep_s2.wall_taint, WallTaint::s2());
+    let g_s2 = decode_goal_v2(&rep_s2.all_goal_v2_bytes[0].1, &mut budget).unwrap();
+    assert!(g_s2.expected_taint.has_s2);
+    assert!(!g_s2.expected_taint.is_pure_s1());
+}
+
+#[test]
 fn c19_general_composite_diff_dgoal_v2_and_tamper() {
     let orig = read_corpus("19_general_composite_diff_chain.wen4");
     let rep = decode_wen4_module(&orig).expect("19_general_composite_diff_chain.wen4 must decode");

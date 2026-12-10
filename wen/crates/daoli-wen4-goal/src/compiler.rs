@@ -72,6 +72,7 @@ pub struct GoalCompiler {
     poly_domains: Vec<String>,
     records: BTreeMap<String, RecordInfo>,
     adts: BTreeMap<String, AdtInfo>,
+    stage_carriers: BTreeMap<String, ConstId>,
     morphisms: Vec<String>,
     defs: BTreeMap<String, DefInfo>,
     exec_decls: Vec<ExecDeclHeader>,
@@ -103,6 +104,7 @@ impl GoalCompiler {
             poly_domains: Vec::new(),
             records: BTreeMap::new(),
             adts: BTreeMap::new(),
+            stage_carriers: BTreeMap::new(),
             morphisms: Vec::new(),
             defs: BTreeMap::new(),
             exec_decls: Vec::new(),
@@ -133,6 +135,9 @@ impl GoalCompiler {
         }
         if let Some(rec) = self.records.get(name) {
             return Some(Term::const_simple(rec.ind_id));
+        }
+        if let Some(&cid) = self.stage_carriers.get(name) {
+            return Some(Term::const_simple(cid));
         }
         if let Some(adt) = self.adts.get(name) {
             if adt.level_params == 0 {
@@ -325,6 +330,9 @@ impl GoalCompiler {
         }
         if let Some(rest) = s.strip_prefix("立定曰") {
             return self.register_def(rest);
+        }
+        if let Some(rest) = s.strip_prefix("立开维曰") {
+            return self.register_stage_open(rest);
         }
         if let Some(rest) = s.strip_prefix("立纪年曰") {
             let mut wall = WallTaint::s2();
@@ -1823,6 +1831,202 @@ impl GoalCompiler {
         let bytes = encode_goal_v2(&frame, &mut self.budget)?;
         self.goal_frames.push((String::from(name), frame, bytes));
         Ok(())
+    }
+
+    fn emit_checked_stage_open_goal_frame(
+        &mut self,
+        name: &str,
+        root_id: ConstId,
+        expected_taint: WallTaint,
+        expected_ty: Term,
+    ) -> Result<(), Wen4GoalError> {
+        let _sort_lvl = check_term_is_sort(&self.env, &[], &expected_ty, &mut self.budget)?;
+        let frame = GoalFrameV2 {
+            root_id,
+            expected_level_params: 0,
+            expected_taint,
+            expected_precond: PrecondHeader::top(),
+            expected_ty,
+        };
+        let bytes = encode_goal_v2(&frame, &mut self.budget)?;
+        self.goal_frames.push((String::from(name), frame, bytes));
+        Ok(())
+    }
+
+    fn register_stage_open(&mut self, rest: &str) -> Result<(), Wen4GoalError> {
+        let mut name = String::new();
+        let mut is_yan_s2 = false;
+        let mut from_domain = String::new();
+        let mut to_domain = String::new();
+        let mut sub_domain = String::new();
+        let mut new_coord = String::new();
+
+        for (idx, part) in rest.split('，').enumerate() {
+            let p = part.trim();
+            if idx == 0 {
+                name = String::from(p);
+            } else if p == "隶验" {
+                is_yan_s2 = true;
+            } else if let Some(after_you) = p.strip_prefix('由') {
+                if let Some(pos) = after_you.find("开维至") {
+                    from_domain = String::from(after_you[..pos].trim());
+                    to_domain = String::from(after_you[pos + "开维至".len()..].trim());
+                }
+            } else if let Some(after_wy) = p.strip_prefix("唯于") {
+                if let Some(pos) = after_wy.find('增') {
+                    sub_domain = String::from(after_wy[..pos].trim());
+                    new_coord = String::from(after_wy[pos + '增'.len_utf8()..].trim());
+                }
+            }
+        }
+        if name.is_empty() || from_domain.is_empty() || to_domain.is_empty() {
+            return Err(Wen4GoalError::new(
+                "E-WEN4-SYNTAX",
+                format!("invalid 立开维曰 signature in '{}'", rest),
+            ));
+        }
+        let _ = sub_domain;
+
+        let from_ty = self.resolve_carrier_term(&from_domain).unwrap_or_else(nat);
+        let new_coord_ty = self.resolve_carrier_term(&new_coord).unwrap_or_else(nat);
+
+        // Allocate identical ConstId sequence as `daoli-wen4-elab`:
+        // 1. W4StageUnit (3 IDs)
+        let unit_id = self.alloc_id();
+        let unit_star_id = self.alloc_id();
+        let unit_rec_id = self.alloc_id();
+        let unit_name = format!("W4StageUnit_{}", unit_id);
+        self.env.add_decl(
+            DeclInputV2::Inductive(InductiveInputV2 {
+                id: unit_id,
+                name: unit_name.clone(),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                num_params: 0,
+                ty: Term::type0(),
+                ctors: vec![CtorInputV2 {
+                    id: unit_star_id,
+                    name: format!("{}.star", unit_name),
+                    ty: Term::const_simple(unit_id),
+                }],
+                rec_id: unit_rec_id,
+                rec_name: format!("{}.rec", unit_name),
+            }),
+            &mut self.budget,
+        )?;
+
+        // 2. Dependent branch selector `sel : from_ty -> DBool` (1 ID)
+        let sel_id = self.alloc_id();
+        let sel_val = Term::lam(
+            RoleSlot::Value,
+            from_ty.clone(),
+            Term::const_simple(CID_BTRUE),
+        );
+        self.env.add_decl(
+            DeclInputV2::Def {
+                id: sel_id,
+                name: format!("w4_stage_sel_{}", sel_id),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                ty: Term::arrow(from_ty.clone(), bool_ty()),
+                val: sel_val,
+                transparent: true,
+            },
+            &mut self.budget,
+        )?;
+
+        // 3. Dependent fiber coordinate family `coord : DBool -> Type 0` (1 ID)
+        let coord_id = self.alloc_id();
+        let coord_val = Term::lam(
+            RoleSlot::Value,
+            bool_ty(),
+            apps(
+                Term::const_with(
+                    crate::prelude::CID_BOOL_REC,
+                    vec![Level::succ(Level::one())],
+                ),
+                vec![
+                    Term::lam(RoleSlot::Motive, bool_ty(), Term::type0()),
+                    Term::const_simple(unit_id),
+                    new_coord_ty,
+                    Term::Var(0),
+                ],
+            ),
+        );
+        self.env.add_decl(
+            DeclInputV2::Def {
+                id: coord_id,
+                name: format!("w4_stage_coord_{}", coord_id),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                ty: Term::arrow(bool_ty(), Term::type0()),
+                val: coord_val,
+                transparent: true,
+            },
+            &mut self.budget,
+        )?;
+
+        // 4. Dependent Sigma-fiber expanded carrier `W4StageSigma` (3 IDs)
+        let sigma_id = self.alloc_id();
+        let sigma_mk_id = self.alloc_id();
+        let sigma_rec_id = self.alloc_id();
+        let sigma_name = format!("W4StageSigma_{}", sigma_id);
+        let mk_ty = Term::pi(
+            RoleSlot::Value,
+            from_ty.clone(),
+            Term::pi(
+                RoleSlot::Value,
+                Term::app(
+                    Term::const_simple(coord_id),
+                    Term::app(Term::const_simple(sel_id), Term::Var(0)),
+                ),
+                Term::const_simple(sigma_id),
+            ),
+        );
+        self.env.add_decl(
+            DeclInputV2::Inductive(InductiveInputV2 {
+                id: sigma_id,
+                name: sigma_name.clone(),
+                level_params: 0,
+                level_constraints: vec![],
+                taint: WallTaint::pure_s1(),
+                precond: PrecondHeader::top(),
+                stratum: None,
+                num_params: 0,
+                ty: Term::type0(),
+                ctors: vec![CtorInputV2 {
+                    id: sigma_mk_id,
+                    name: format!("{}.mk", sigma_name),
+                    ty: mk_ty,
+                }],
+                rec_id: sigma_rec_id,
+                rec_name: format!("{}.rec", sigma_name),
+            }),
+            &mut self.budget,
+        )?;
+
+        self.stage_carriers.insert(to_domain, sigma_id);
+
+        // 5. StageOpen declaration ID (1 ID)
+        let root_id = self.alloc_id();
+        let taint = if is_yan_s2 {
+            WallTaint::s2()
+        } else {
+            WallTaint::pure_s1()
+        };
+        self.module_taint = self.module_taint.join(taint);
+
+        let expected_ty = Term::arrow(from_ty, Term::const_simple(sigma_id));
+        self.emit_checked_stage_open_goal_frame(&name, root_id, taint, expected_ty)
     }
 
     /// Lower goal clause deterministically into `expected_ty : Prop` (100% proof-body-independent!).

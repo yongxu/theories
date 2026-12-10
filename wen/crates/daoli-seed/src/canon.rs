@@ -559,6 +559,7 @@ pub fn dao_anchor_for_glyph(glyph: &str) -> &'static str {
         "换位" => "Dao.Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness",
         "序守" => "Dao.Analysis.QuantumExactSlice.seqProdFixedFaceWitness",
         "溯复" => "Dao.Analysis.QuantumExactSlice.petzDephase2Witness",
+        "开维" => "Dao.Core.Openness.OpenDimExtension",
         "喻" | "施喻" | "立喻曰" => "Dao.Core.CoproductAndCovering.YuLaxFunctor",
         "所" => "Dao.Core.CoproductAndCovering.suoAdjointPatientImageIff",
         "者" => "Dao.Core.CoproductAndCovering.zheCompressFiberUniversal",
@@ -575,7 +576,7 @@ pub fn is_registered_operator(glyph: &str) -> bool {
         || SCALE_SUBOPS.contains(&glyph)
         || matches!(
             glyph,
-            "蕴" | "闭蕴" | "异蕴" | "探蕴" | "子" | "元子" | "合子" | "活子" | "临" | "暂临" | "退临" | "临境" | "临文" | "理" | "不及" | "其" | "施喻" | "立喻曰"
+            "蕴" | "闭蕴" | "异蕴" | "探蕴" | "开维" | "子" | "元子" | "合子" | "活子" | "临" | "暂临" | "退临" | "临境" | "临文" | "理" | "不及" | "其" | "施喻" | "立喻曰"
         )
 }
 

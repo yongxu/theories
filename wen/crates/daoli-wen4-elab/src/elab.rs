@@ -19,7 +19,7 @@ use daoli_kernel_v2::{
     encode_dcert_v2, encode_goal_v2, export_v2_to_lean4, export_v2_with_analysis_imports,
     verify_dcert_v2, verify_dcert_v2_against_goal, CertBundleV2, ConstId, CtorInputV2, DeclInputV2,
     Env, GoalFrameV2, InductiveInputV2, KernelBudget, KernelErrorV2, Level, PrecondExpr,
-    PrecondHeader, RankProof, RoleSlot, Term, Totality, WallTaint,
+    PrecondHeader, RankProof, RoleSlot, StageOpenCert, Term, Totality, WallTaint,
 };
 
 use crate::arith_f3::{exact_tv_distance, BigRat, F3LcfReconstructor};
@@ -141,6 +141,7 @@ pub struct Elaborator {
     poly_domains: Vec<String>,
     records: BTreeMap<String, RecordInfo>,
     adts: BTreeMap<String, AdtInfo>,
+    stage_carriers: BTreeMap<String, ConstId>,
     morphisms: Vec<String>,
     defs: BTreeMap<String, DefRaw>,
     execs: Vec<ExecDeclArtifact>,
@@ -185,6 +186,7 @@ impl Elaborator {
             poly_domains: Vec::new(),
             records: BTreeMap::new(),
             adts: BTreeMap::new(),
+            stage_carriers: BTreeMap::new(),
             morphisms: Vec::new(),
             defs: BTreeMap::new(),
             execs: Vec::new(),
@@ -231,6 +233,9 @@ impl Elaborator {
         }
         if let Some(rec) = self.records.get(name) {
             return Some(Term::const_simple(rec.ind_id));
+        }
+        if let Some(&cid) = self.stage_carriers.get(name) {
+            return Some(Term::const_simple(cid));
         }
         if let Some(adt) = self.adts.get(name) {
             if adt.level_params == 0 && adt.param_domains.is_empty() {
@@ -537,6 +542,29 @@ impl Elaborator {
                     note: format!("Wall-4 QuoteSeam {} < {}: {}", object_rank, meta_rank, quoted_claim),
                     sub_frames: Vec::new(),
                 });
+            }
+            TopDecl::StageOpen {
+                name,
+                is_yan_s2,
+                from_domain,
+                to_domain,
+                sub_domain,
+                new_coord,
+                section_clause,
+                gap_clause,
+                gluing_status,
+            } => {
+                self.elaborate_stage_open(
+                    &name,
+                    is_yan_s2,
+                    &from_domain,
+                    &to_domain,
+                    &sub_domain,
+                    &new_coord,
+                    &section_clause,
+                    &gap_clause,
+                    &gluing_status,
+                )?;
             }
             TopDecl::ActionStmt { raw } => {
                 self.process_action_stmt(&raw)?;
@@ -2610,6 +2638,621 @@ impl Elaborator {
         });
 
         Ok(())
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn elaborate_stage_open(
+        &mut self,
+        name: &str,
+        is_yan_s2: bool,
+        from_domain: &str,
+        to_domain: &str,
+        sub_domain: &str,
+        new_coord: &str,
+        section_clause: &str,
+        gap_clause: &str,
+        gluing_status: &str,
+    ) -> Result<(), Wen4ElabError> {
+        let from_ty = self.resolve_carrier_term(from_domain).unwrap_or_else(nat);
+        let new_coord_ty = self.resolve_carrier_term(new_coord).unwrap_or_else(nat);
+
+        // 1. Degenerate fiber coordinate unit type `W4StageUnit` (3 IDs — matches `daoli-wen4-goal`!).
+        let unit_id = self.alloc_id();
+        let unit_star_id = self.alloc_id();
+        let unit_rec_id = self.alloc_id();
+        let unit_name = format!("W4StageUnit_{}", unit_id);
+        self.push_checked(DeclInputV2::Inductive(InductiveInputV2 {
+            id: unit_id,
+            name: unit_name.clone(),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            num_params: 0,
+            ty: Term::type0(),
+            ctors: vec![CtorInputV2 {
+                id: unit_star_id,
+                name: format!("{}.star", unit_name),
+                ty: Term::const_simple(unit_id),
+            }],
+            rec_id: unit_rec_id,
+            rec_name: format!("{}.rec", unit_name),
+        }))?;
+
+        // 2. Constructive domain selector `sel : from_ty -> DBool` and witness element `s_branch : from_ty` (1 ID).
+        let (sel_val, s_branch) = self.build_stage_selector_and_branch(from_domain, &from_ty);
+        let sel_id = self.alloc_id();
+        self.push_checked(DeclInputV2::Def {
+            id: sel_id,
+            name: format!("w4_stage_sel_{}", sel_id),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::arrow(from_ty.clone(), bool_ty()),
+            val: sel_val,
+            transparent: true,
+        })?;
+
+        // 3. Dependent fiber coordinate family `coord : DBool -> Type 0` (1 ID).
+        // `bfalse` collapses to `W4StageUnit`; `btrue` spawns `new_coord_ty` (default `DNat`).
+        let coord_id = self.alloc_id();
+        let coord_val = Term::lam(
+            RoleSlot::Value,
+            bool_ty(),
+            apps(
+                Term::const_with(
+                    crate::prelude::CID_BOOL_REC,
+                    vec![Level::succ(Level::one())],
+                ),
+                vec![
+                    Term::lam(RoleSlot::Motive, bool_ty(), Term::type0()),
+                    Term::const_simple(unit_id),
+                    new_coord_ty.clone(),
+                    Term::Var(0),
+                ],
+            ),
+        );
+        self.push_checked(DeclInputV2::Def {
+            id: coord_id,
+            name: format!("w4_stage_coord_{}", coord_id),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::arrow(bool_ty(), Term::type0()),
+            val: coord_val,
+            transparent: true,
+        })?;
+
+        // 4. Dependent Sigma-fiber expanded carrier `W4StageSigma` (3 IDs).
+        let sigma_id = self.alloc_id();
+        let sigma_mk_id = self.alloc_id();
+        let sigma_rec_id = self.alloc_id();
+        let sigma_name = format!("W4StageSigma_{}", sigma_id);
+        let sigma_ty = Term::const_simple(sigma_id);
+        let mk_ty = Term::pi(
+            RoleSlot::Value,
+            from_ty.clone(),
+            Term::pi(
+                RoleSlot::Value,
+                Term::app(
+                    Term::const_simple(coord_id),
+                    Term::app(Term::const_simple(sel_id), Term::Var(0)),
+                ),
+                sigma_ty.clone(),
+            ),
+        );
+        self.push_checked(DeclInputV2::Inductive(InductiveInputV2 {
+            id: sigma_id,
+            name: sigma_name.clone(),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            num_params: 0,
+            ty: Term::type0(),
+            ctors: vec![CtorInputV2 {
+                id: sigma_mk_id,
+                name: format!("{}.mk", sigma_name),
+                ty: mk_ty,
+            }],
+            rec_id: sigma_rec_id,
+            rec_name: format!("{}.rec", sigma_name),
+        }))?;
+        self.stage_carriers.insert(String::from(to_domain), sigma_id);
+
+        // 5. Build StageOpenCert (3 tickets: section, gapNew, P3 gluing).
+        let proj_state = Term::lam(
+            RoleSlot::Value,
+            sigma_ty.clone(),
+            apps(
+                Term::const_with(sigma_rec_id, vec![Level::one()]),
+                vec![
+                    Term::lam(RoleSlot::Motive, sigma_ty.clone(), from_ty.clone()),
+                    Term::lam(
+                        RoleSlot::Value,
+                        from_ty.clone(),
+                        Term::lam(
+                            RoleSlot::Value,
+                            Term::app(
+                                Term::const_simple(coord_id),
+                                Term::app(Term::const_simple(sel_id), Term::Var(0)),
+                            ),
+                            Term::Var(1),
+                        ),
+                    ),
+                    Term::Var(0),
+                ],
+            ),
+        );
+
+        let default_new_val = self.build_default_val(&new_coord, &new_coord_ty);
+        let default_coord_on = |sel_term: Term| {
+            apps(
+                Term::const_with(crate::prelude::CID_BOOL_REC, vec![Level::one()]),
+                vec![
+                    Term::lam(
+                        RoleSlot::Motive,
+                        bool_ty(),
+                        Term::app(Term::const_simple(coord_id), Term::Var(0)),
+                    ),
+                    Term::const_simple(unit_star_id),
+                    default_new_val.clone(),
+                    sel_term,
+                ],
+            )
+        };
+        let embed_state = Term::lam(
+            RoleSlot::Value,
+            from_ty.clone(),
+            apps(
+                Term::const_simple(sigma_mk_id),
+                vec![
+                    Term::Var(0),
+                    default_coord_on(Term::app(Term::const_simple(sel_id), Term::Var(0))),
+                ],
+            ),
+        );
+
+        // Ticket 1: Section proposition (`∀ s, proj(embed s) = s`, or broken if `截面悖`)
+        let (section_prop, section_proof) = if section_clause == "悖" {
+            (
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    eq_ty(Level::one(), nat(), Term::Var(0), succ(zero())),
+                ),
+                Term::lam(RoleSlot::Value, nat(), eq_refl(Level::one(), nat(), Term::Var(0))),
+            )
+        } else {
+            (
+                Term::pi(
+                    RoleSlot::Value,
+                    from_ty.clone(),
+                    eq_ty(
+                        Level::one(),
+                        from_ty.clone(),
+                        Term::app(proj_state.clone(), Term::app(embed_state.clone(), Term::Var(0))),
+                        Term::Var(0),
+                    ),
+                ),
+                Term::lam(
+                    RoleSlot::Value,
+                    from_ty.clone(),
+                    eq_refl(Level::one(), from_ty.clone(), Term::Var(0)),
+                ),
+            )
+        };
+
+        // Ticket 2: Non-vacuous `gapNew` blindspot-break witness (or bare `True` if `破盲空`)
+        let (gap_prop, gap_proof) = if gap_clause == "空" {
+            (
+                Term::const_simple(CID_TRUE),
+                Term::const_simple(CID_TRUE_INTRO),
+            )
+        } else {
+            let (coord_to_nat_branch, val_zero, val_succ, _is_bool_coord) =
+                if new_coord_ty == bool_ty() {
+                    let b_to_nat = Term::lam(
+                        RoleSlot::Value,
+                        bool_ty(),
+                        apps(
+                            Term::const_with(crate::prelude::CID_BOOL_REC, vec![Level::one()]),
+                            vec![
+                                Term::lam(RoleSlot::Motive, bool_ty(), nat()),
+                                zero(),
+                                succ(zero()),
+                                Term::Var(0),
+                            ],
+                        ),
+                    );
+                    (
+                        b_to_nat,
+                        Term::const_simple(CID_BFALSE),
+                        Term::const_simple(CID_BTRUE),
+                        true,
+                    )
+                } else {
+                    (
+                        Term::lam(RoleSlot::Value, new_coord_ty.clone(), Term::Var(0)),
+                        zero(),
+                        succ(zero()),
+                        false,
+                    )
+                };
+            // `read_coord : W4StageSigma -> DNat`
+            let read_coord = Term::lam(
+                RoleSlot::Value,
+                sigma_ty.clone(),
+                apps(
+                    Term::const_with(sigma_rec_id, vec![Level::one()]),
+                    vec![
+                        Term::lam(RoleSlot::Motive, sigma_ty.clone(), nat()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            from_ty.clone(),
+                            Term::lam(
+                                RoleSlot::Value,
+                                Term::app(
+                                    Term::const_simple(coord_id),
+                                    Term::app(Term::const_simple(sel_id), Term::Var(0)),
+                                ),
+                                apps(
+                                    Term::const_with(
+                                        crate::prelude::CID_BOOL_REC,
+                                        vec![Level::one()],
+                                    ),
+                                    vec![
+                                        Term::lam(
+                                            RoleSlot::Motive,
+                                            bool_ty(),
+                                            Term::arrow(
+                                                Term::app(
+                                                    Term::const_simple(coord_id),
+                                                    Term::Var(0),
+                                                ),
+                                                nat(),
+                                            ),
+                                        ),
+                                        Term::lam(
+                                            RoleSlot::Value,
+                                            Term::const_simple(unit_id),
+                                            zero(),
+                                        ),
+                                        coord_to_nat_branch,
+                                        Term::app(Term::const_simple(sel_id), Term::Var(1)),
+                                        Term::Var(0),
+                                    ],
+                                ),
+                            ),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            );
+            let pt_a = apps(
+                Term::const_simple(sigma_mk_id),
+                vec![s_branch.clone(), val_zero],
+            );
+            let pt_b = apps(
+                Term::const_simple(sigma_mk_id),
+                vec![s_branch.clone(), val_succ],
+            );
+            let same_proj = eq_ty(
+                Level::one(),
+                from_ty.clone(),
+                Term::app(proj_state.clone(), pt_a.clone()),
+                Term::app(proj_state.clone(), pt_b.clone()),
+            );
+            let neq_coord = not_ty(eq_ty(
+                Level::one(),
+                nat(),
+                Term::app(read_coord.clone(), pt_a),
+                Term::app(read_coord, pt_b),
+            ));
+            let gap_p = and_ty(same_proj.clone(), neq_coord.clone());
+            // Proof: `(DEq.refl s_branch, fun h : zero = succ zero => DSuccNeZero zero (DEq.symm zero (succ zero) h))`
+            let zero_eq_one = eq_ty(Level::one(), nat(), zero(), succ(zero()));
+            let one_eq_zero_of_h = apps(
+                Term::const_with(CID_EQ_SYMM, vec![Level::one()]),
+                vec![nat(), zero(), succ(zero()), Term::Var(0)],
+            );
+            let not_zero_eq_one = Term::lam(
+                RoleSlot::Premise,
+                zero_eq_one,
+                apps(
+                    Term::const_simple(CID_SUCC_NE_ZERO),
+                    vec![zero(), one_eq_zero_of_h],
+                ),
+            );
+            let gap_prf = and_conj(
+                same_proj,
+                neq_coord,
+                eq_refl(Level::one(), from_ty.clone(), s_branch),
+                not_zero_eq_one,
+            );
+            (gap_p, gap_prf)
+        };
+
+        // Ticket 3: P3 covering gluing check (`环贯` vs `环戾`)
+        let (gluing_prop, gluing_proof) = match gluing_status {
+            "环贯" => {
+                let gp = Term::pi(
+                    RoleSlot::Value,
+                    sigma_ty.clone(),
+                    eq_ty(
+                        Level::one(),
+                        from_ty.clone(),
+                        Term::app(
+                            proj_state.clone(),
+                            Term::app(embed_state.clone(), Term::app(proj_state.clone(), Term::Var(0))),
+                        ),
+                        Term::app(proj_state.clone(), Term::Var(0)),
+                    ),
+                );
+                let gpf = Term::lam(
+                    RoleSlot::Value,
+                    sigma_ty.clone(),
+                    apps(
+                        Term::const_with(sigma_rec_id, vec![Level::Zero]),
+                        vec![
+                            Term::lam(
+                                RoleSlot::Motive,
+                                sigma_ty.clone(),
+                                eq_ty(
+                                    Level::one(),
+                                    from_ty.clone(),
+                                    Term::app(
+                                        proj_state.clone(),
+                                        Term::app(
+                                            embed_state.clone(),
+                                            Term::app(proj_state.clone(), Term::Var(0)),
+                                        ),
+                                    ),
+                                    Term::app(proj_state.clone(), Term::Var(0)),
+                                ),
+                            ),
+                            Term::lam(
+                                RoleSlot::Value,
+                                from_ty.clone(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    Term::app(
+                                        Term::const_simple(coord_id),
+                                        Term::app(Term::const_simple(sel_id), Term::Var(0)),
+                                    ),
+                                    eq_refl(Level::one(), from_ty.clone(), Term::Var(1)),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                );
+                (Some(gp), Some(gpf))
+            }
+            "环戾" => (None, None),
+            other => {
+                return Err(Wen4ElabError::new(
+                    "E-WEN4-SYNTAX",
+                    format!("expected 覆验环贯 or 覆验环戾, got 覆验{}", other),
+                ));
+            }
+        };
+
+        let taint = if is_yan_s2 {
+            WallTaint::s2()
+        } else {
+            WallTaint::pure_s1()
+        };
+        let root_id = self.alloc_id();
+        let stage_decl = DeclInputV2::StageOpen {
+            id: root_id,
+            name: format!("w4_stage_open_{}", root_id),
+            level_params: 0,
+            level_constraints: vec![],
+            taint,
+            precond: PrecondHeader::top(),
+            stratum: None,
+            from_stage: from_ty.clone(),
+            to_stage_ty: sigma_ty.clone(),
+            cert: StageOpenCert {
+                proj_state,
+                embed_state,
+                section_prop,
+                section_proof,
+                gap_prop,
+                gap_proof,
+                gluing_prop,
+                gluing_proof,
+            },
+        };
+        self.push_checked(stage_decl)?;
+        self.module_taint = self.module_taint.join(taint);
+
+        let gluing_delta = FullGlyphDelta {
+            glyph: String::from(if gluing_status == "环贯" {
+                "覆"
+            } else {
+                "戾"
+            }),
+            polarity: if gluing_status == "环贯" {
+                InfoPolarity::RefineSplit
+            } else {
+                InfoPolarity::ShockConflict
+            },
+            wall_taint: taint,
+            verdict: if gluing_status == "环贯" {
+                EpistemicVerdict::Ding
+            } else {
+                EpistemicVerdict::Bei
+            },
+            account_tag: "Δ信",
+            note: format!("P3 cover check ({}) on {}", gluing_status, to_domain),
+            sub_frames: Vec::new(),
+        };
+        self.trace_deltas.push(FullGlyphDelta {
+            glyph: String::from("开维"),
+            polarity: if gluing_status == "环贯" {
+                InfoPolarity::RefineSplit
+            } else {
+                InfoPolarity::ShockConflict
+            },
+            wall_taint: taint,
+            verdict: if gluing_status == "环贯" {
+                EpistemicVerdict::Ding
+            } else {
+                EpistemicVerdict::Bei
+            },
+            account_tag: "Δ变",
+            note: format!(
+                "{}: {} -> {} (on {}, +{})",
+                name, from_domain, to_domain, sub_domain, new_coord
+            ),
+            sub_frames: vec![
+                FullGlyphDelta {
+                    glyph: String::from("映"),
+                    polarity: InfoPolarity::Conservative,
+                    wall_taint: WallTaint::pure_s1(),
+                    verdict: EpistemicVerdict::Ding,
+                    account_tag: "ΔΦ",
+                    note: format!("conservative Sigma-fiber embedding ({})", section_clause),
+                    sub_frames: Vec::new(),
+                },
+                FullGlyphDelta {
+                    glyph: String::from("境"),
+                    polarity: InfoPolarity::RefineSplit,
+                    wall_taint: WallTaint::pure_s1(),
+                    verdict: EpistemicVerdict::Ding,
+                    account_tag: "Δ信",
+                    note: format!("gapNew blindspot break ({})", gap_clause),
+                    sub_frames: Vec::new(),
+                },
+                gluing_delta,
+            ],
+        });
+
+        let expected_ty = Term::arrow(from_ty, sigma_ty);
+        self.finalize_and_verify_theorem(
+            name,
+            root_id,
+            0,
+            taint,
+            PrecondHeader::top(),
+            expected_ty,
+            Vec::new(),
+        )
+    }
+
+    fn build_default_val(&self, domain: &str, ty_term: &Term) -> Term {
+        if *ty_term == bool_ty() || domain == "然否" {
+            return Term::const_simple(CID_BFALSE);
+        }
+        if *ty_term == nat() || domain == "自然数" {
+            return zero();
+        }
+        if let Some(rec) = self.records.get(domain) {
+            let mut app = Term::const_simple(rec.ind_id + 1); // ctor_id = ind_id + 1
+            for (_, fty, _) in &rec.fields {
+                let ft = self.resolve_carrier_term(fty).unwrap_or_else(nat);
+                app = Term::app(app, self.build_default_val(fty, &ft));
+            }
+            return app;
+        }
+        if let Some(adt) = self.adts.get(domain) {
+            if let Some((_, cid, fields)) = adt.ctors.first() {
+                let mut app = Term::const_simple(*cid);
+                for (_, fty) in fields {
+                    let ft = self.resolve_carrier_term(fty).unwrap_or_else(nat);
+                    app = Term::app(app, self.build_default_val(fty, &ft));
+                }
+                return app;
+            }
+        }
+        zero()
+    }
+
+    fn build_stage_selector_and_branch(&self, from_domain: &str, from_ty: &Term) -> (Term, Term) {
+        if let Some(rec) = self.records.get(from_domain) {
+            if let Some((_, fty, fproj)) = rec.fields.first() {
+                let mut mk_app = Term::const_simple(rec.ind_id + 1);
+                for (i, (_, field_ty, _)) in rec.fields.iter().enumerate() {
+                    let ft = self.resolve_carrier_term(field_ty).unwrap_or_else(nat);
+                    let v = if i == 0 && field_ty == "然否" {
+                        Term::const_simple(CID_BTRUE)
+                    } else if i == 0 && field_ty == "自然数" {
+                        zero()
+                    } else {
+                        self.build_default_val(field_ty, &ft)
+                    };
+                    mk_app = Term::app(mk_app, v);
+                }
+                let sel_val = if fty == "然否" {
+                    Term::const_simple(*fproj)
+                } else {
+                    Term::lam(
+                        RoleSlot::Value,
+                        from_ty.clone(),
+                        apps(
+                            Term::const_with(CID_NAT_REC, vec![Level::one()]),
+                            vec![
+                                Term::lam(RoleSlot::Motive, nat(), bool_ty()),
+                                Term::const_simple(CID_BTRUE),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    Term::lam(
+                                        RoleSlot::Premise,
+                                        bool_ty(),
+                                        Term::const_simple(CID_BFALSE),
+                                    ),
+                                ),
+                                Term::app(Term::const_simple(*fproj), Term::Var(0)),
+                            ],
+                        ),
+                    )
+                };
+                return (sel_val, mk_app);
+            }
+        }
+        if *from_ty == bool_ty() || from_domain == "然否" {
+            return (
+                Term::lam(RoleSlot::Value, bool_ty(), Term::Var(0)),
+                Term::const_simple(CID_BTRUE),
+            );
+        }
+        if *from_ty == nat() || from_domain == "自然数" {
+            let sel_val = Term::lam(
+                RoleSlot::Value,
+                nat(),
+                apps(
+                    Term::const_with(CID_NAT_REC, vec![Level::one()]),
+                    vec![
+                        Term::lam(RoleSlot::Motive, nat(), bool_ty()),
+                        Term::const_simple(CID_BTRUE),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(
+                                RoleSlot::Premise,
+                                bool_ty(),
+                                Term::const_simple(CID_BFALSE),
+                            ),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            );
+            return (sel_val, zero());
+        }
+        (
+            Term::lam(RoleSlot::Value, from_ty.clone(), Term::const_simple(CID_BTRUE)),
+            self.build_default_val(from_domain, from_ty),
+        )
     }
 
     /// Synthesize genuine zero-axiom μCIC `(level_params, constraints, taint, stratum, ty, proof)`

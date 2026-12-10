@@ -140,6 +140,18 @@ pub enum TopDecl {
         object_rank: u32,
         quoted_claim: String,
     },
+    /// `立开维曰<name>[，隶验]，由<from_domain>开维至<to_domain>，唯于<sub_domain>增<new_coord>，截面<sec>，破盲<gap>，覆验<环贯|环戾>。`
+    StageOpen {
+        name: String,
+        is_yan_s2: bool,
+        from_domain: String,
+        to_domain: String,
+        sub_domain: String,
+        new_coord: String,
+        section_clause: String,
+        gap_clause: String,
+        gluing_status: String,
+    },
     /// Causal / atlas / sandbox / precond evaluation statement (`施/动/退/覆/临/分/令/由`).
     ActionStmt {
         raw: String,
