@@ -1,0 +1,371 @@
+{
+  "schema_version": "wen4-corpus-manifest-v2",
+  "canon_version": "05-wen4-first-principles",
+  "grammar_version": "wen4_grammar_v1",
+  "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native 05/four-wall/yun/open-precond)",
+  "trace_model": "FullGlyphDelta (lossless, arbitrarily nested structured ΔΦ · Δ信 · Δ变 · Δ子)",
+  "title": "文 4.0 五大体裁无括号微语料基准清单（15 主语料 + 1 零故事词 α-同构对照）",
+  "counts": {
+    "primary_corpus_count": 15,
+    "alpha_isomorph_companion_count": 1,
+    "total_wen4_files": 16,
+    "genres": 5
+  },
+  "corpus": [
+    {
+      "id": "C01",
+      "file": "01_vessel_retentive_safe.wen4",
+      "genre": "体裁一·归纳与结构证明",
+      "title": "器守不竭",
+      "track": "Track A",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立定域曰", "立定曰", "立律曰", "先证…小毕", "循…而归", "算得", "显式之投影"],
+      "expected_four_accounts": {
+        "ΔΦ": ["注册定域「器」(储/耗/补 : Nat)", "留存步进条件完全满足 -> 定"],
+        "Δ信": ["四壁外护栏保持纯净「理」", "零裂蕴，标度保守推进 ≡"],
+        "Δ变": ["循步归纳分裂零基与继步两子目标", "F3 算得单步保底并重建 μCIC 证明树，目标栈清零"],
+        "Δ子": ["本「子」P2 储不低于底线，ViableBasin Gfp 守恒"]
+      },
+      "key_state_roots": ["EnvRoot", "ScaleRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C02",
+      "file": "02_vessel_unfed_exhausts.wen4",
+      "genre": "体裁一·归纳与结构证明",
+      "title": "断补必竭",
+      "track": "Track A",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立定域曰", "立定曰", "立律曰", "令", "循…而归", "先证…小毕", "算得", "合证"],
+      "expected_four_accounts": {
+        "ΔΦ": ["注册断补步进与离散正耗界(耗 > 0)", "无补耗散单调递减 -> 定"],
+        "Δ信": ["四壁保持纯净「理」", "存在量词竭步附构造性自然数见证 ⊕"],
+        "Δ变": ["初储良基归纳，F3 算得次储不逾旧，移轨合证继后竭步"],
+        "Δ子": ["断补必竭定理阻断无补永续假活，锚定 Dao.Core.ScaleUnit.ziDiscreteUnfedExhausts"]
+      },
+      "key_state_roots": ["EnvRoot", "ScaleRoot", "GoalRoot", "CausalRoot"]
+    },
+    {
+      "id": "C03",
+      "file": "03_first_iso_gui_qi_shu.wen4",
+      "genre": "体裁一·归纳与结构证明",
+      "title": "第一同构归契属",
+      "track": "Track A",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立通域曰", "显式宇宙阶约束(且甲域阶不逾乙域阶)", "立映曰", "立境曰", "合证", "反设…遂悖", "易…为…"],
+      "expected_four_accounts": {
+        "ΔΦ": ["按共享宇宙阶头规则顺序分配 Level::Param(0..3) 与 Leq(0,1)", "三步分解前提满足 -> 定"],
+        "Δ信": ["归商诱导同蕴核 p⁻¹(b) ▼", "契合保双射 ≡", "属入单射嵌入，反设非单射左逆触发 ⚡ 悖"],
+        "Δ变": ["先合证归契属逐点相等，再反设左逆代换消去目标栈"],
+        "Δ子": ["锚定 Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu 与 nonInjectiveNoLeftInverse"]
+      },
+      "key_state_roots": ["EnvRoot", "WindowRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "C04",
+      "file": "04_coproduct_branch_hezheng.wen4",
+      "genre": "体裁一·归纳与结构证明",
+      "title": "余积分枝合证",
+      "track": "Track A",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立通域曰", "立型曰", "立映曰", "立定曰", "分…为枝…合归", "先证…小毕", "合证"],
+      "expected_four_accounts": {
+        "ΔΦ": ["余积「二枝」构造性引入，无排中律依赖 -> 定"],
+        "Δ信": ["分枝算子 ⋈ 纯构造展开左枝与右枝，零经典假定"],
+        "Δ变": ["先后消解左右自同子引理，合证余积泛性质唯一性"],
+        "Δ子": ["锚定 Dao.Core.CoproductAndCovering.coproductUniversalIff，验证退役并证→合证"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C05",
+      "file": "05_wall4_lift_clean.wen4",
+      "genre": "体裁二·Wall-4 升格自证与四壁负向探针",
+      "title": "理二述理一清净律",
+      "track": "Track A",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 -> DCERT\\x02 (native Wall-4 QuoteSeam) + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立通域曰", "处上格理二，述下格理一曰「…」", "立型曰", "循…而归", "合证"],
+      "expected_four_accounts": {
+        "ΔΦ": ["Wall-4 严序校验 v=1 < n=2 通过 -> 定"],
+        "Δ信": ["FullGlyphDelta 记录完整 QuoteSeam(v=1, n=2) 结构，绑定客层 Param(u) 与元层 Succ(Param(u))"],
+        "Δ变": ["按合构造子结构归纳证四壁半格并算单调且无闻愿渗入"],
+        "Δ子": ["锚定 QuoteSeam.wellStratified 与上格核下格自省闭环"]
+      },
+      "key_state_roots": ["EnvRoot", "TaintRoot", "GoalRoot", "ClaimRoot"]
+    },
+    {
+      "id": "C06",
+      "file": "06_wall4_same_stratum_refuted.wen4",
+      "genre": "体裁二·Wall-4 升格自证与四壁负向探针",
+      "title": "同格自述必悖（负向探针）",
+      "track": "Track A (Negative Probe)",
+      "expected_verdict": "悖",
+      "expected_error_code": "E-WALL4-STRATA",
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "Rejected natively by daoli-kernel-v2 Wall-4 QuoteSeam check",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立通域曰", "处上格理二，述下格理二曰「…」", "反设…遂悖"],
+      "expected_four_accounts": {
+        "ΔΦ": ["Wall-4 严序校验 v=2 < n=2 失败 -> 立刻阻断报 E-WALL4-STRATA"],
+        "Δ信": ["FullGlyphDelta 在「述」字精准挂出 ⚡ 冲突与同格自指见证 QuoteSeam(2, 2)"],
+        "Δ变": ["拒绝生成同层自指 DCERT\\x02，防 Lawvere 对角悖论"],
+        "Δ子": ["阻断元层与客层坍塌，守住 P4 破格边界"]
+      },
+      "key_state_roots": ["TaintRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "C07",
+      "file": "07_cross_wall_totality_leak.wen4",
+      "genre": "体裁二·Wall-4 升格自证与四壁负向探针",
+      "title": "跨壁调用立运（负向探针）",
+      "track": "Track B -> Track A Leak Probe",
+      "expected_verdict": "悖",
+      "expected_error_code": "E-TOTALITY-LEAK",
+      "expected_walls": ["运"],
+      "expected_kernel_v2_route": "Rejected natively by daoli-kernel-v2 one-way totality barrier",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立运曰…乃止。", "循至…乃止：", "跨壁于立律曰引用立运"],
+      "expected_four_accounts": {
+        "ΔΦ": ["daoli-wen4-goal 与 daoli-kernel-v2 原生识别 Track B「运」体；立律曰企图引用未证停「运」-> E-TOTALITY-LEAK"],
+        "Δ信": ["TaintRoot 触发「运 -> 理」单向停机防火墙 ⚡，FullGlyphDelta 完整记下越壁调用链"],
+        "Δ变": ["阻断不终结循环伪造 False 证明"],
+        "Δ子": ["锚定 Dao.Core.CoproductAndCovering.partialExecBlockedFromPureS1"]
+      },
+      "key_state_roots": ["TaintRoot", "GoalRoot", "LedgerRoot"]
+    },
+    {
+      "id": "C08",
+      "file": "08_turing_gcd_subtractive.wen4",
+      "genre": "体裁三·图灵完备执行",
+      "title": "更相减损求等数运",
+      "track": "Track B",
+      "expected_verdict": "运可执行(限燃内得等数/燃尽吐缺)",
+      "expected_error_code": null,
+      "expected_walls": ["运"],
+      "expected_kernel_v2_route": "TrackB::TuringExec (native isolation from pure S1)",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立运曰…乃止。", "令", "循至…乃止：", "分…合归", "易…为…", "返"],
+      "expected_four_accounts": {
+        "ΔΦ": ["Track B 执行体独立校验通过，原生与 Track A S1 环境隔离"],
+        "Δ信": ["TaintRoot 标记「运」◇，FullGlyphDelta 无损记录每轮分枝比较 ⋈"],
+        "Δ变": ["LedgerRoot 持久化每步执行帧与检查点，每轮减损势能左器+右器并递减余燃"],
+        "Δ子": ["写隔离保证单边施减不干扰对侧寄存器，燃尽时 fail-closed 返缺"]
+      },
+      "key_state_roots": ["LedgerRoot", "ScaleRoot", "TaintRoot", "CausalRoot"]
+    },
+    {
+      "id": "C09",
+      "file": "09_ranked_exec_promote_yong.wen4",
+      "genre": "体裁三·图灵完备执行",
+      "title": "带良基秩升格为用",
+      "track": "Track B -> Track A Promotion",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["运", "理"],
+      "expected_kernel_v2_route": "TrackB::TuringExec -> TrackA::VerifiedTotal(用) -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立运曰…乃止。", "立律曰…证：…毕。", "算得", "合证", "升格为用"],
+      "expected_four_accounts": {
+        "ΔΦ": ["先隔离立运体，再由定耗 > 0 与良基秩「现储」严格递减证明停机 -> 原生升格为「用」(定)"],
+        "Δ信": ["单向升格桥接后于 S1 侧净除未证停污点，安全导 0-ax Lean 4"],
+        "Δ变": ["F3 算得每步现储严损，调用 rankedExecPromotesToTotal 闭合目标栈"],
+        "Δ子": ["锚定 Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal，贯通计算与证明"]
+      },
+      "key_state_roots": ["LedgerRoot", "ScaleRoot", "GoalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C10",
+      "file": "10_chronicle_changping_grain.wen4",
+      "genre": "体裁四·春秋经传双织写史与因果叙事",
+      "title": "长平绝粮纪",
+      "track": "Track C",
+      "expected_verdict": "闭(验账)+环戾留缺(疑贴片)+愿[S3]披露",
+      "expected_error_code": null,
+      "expected_walls": ["验", "闻", "愿"],
+      "expected_kernel_v2_route": "TrackC::ChronicleLedger (native S2/U/S3 wall separation)",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立定域曰", "立纪年曰", "辞曰「…」", "施", "动", "退", "闻曰「…」，隶闻", "覆", "愿曰「…」，隶愿，独不推义"],
+      "expected_four_accounts": {
+        "ΔΦ": ["施切日补归零通过 SurgicalIso；退封存旧围势零假悖；闻/愿原生隔离不入纯理证书"],
+        "Δ信": ["史记两传交叠出环贯 ▲，闻疑贴片与正史于坑卒之数生环戾 ⚡ 留缺；三壁 验/闻/愿 严格分槽"],
+        "Δ变": ["LedgerRoot 追加纪年与退场区间，ScaleRoot 记录断补耗竭曲线"],
+        "Δ子": ["赵军「子」补给归零触发纵向内蕴上透红链至国力母「子」；旧围势子单元优雅退场"]
+      },
+      "key_state_roots": ["CausalRoot", "ScaleRoot", "AtlasRoot", "TaintRoot", "LedgerRoot"]
+    },
+    {
+      "id": "C11",
+      "file": "11_narrative_cold_inn_hearth.wen4",
+      "genre": "体裁四·春秋经传双织写史与因果叙事",
+      "title": "寒驿共炉",
+      "track": "Track C",
+      "expected_verdict": "先裂蕴(缺)->临回滚->探蕴归闭蕴与和(定)",
+      "expected_error_code": null,
+      "expected_walls": ["理", "验"],
+      "expected_kernel_v2_route": "TrackC::NarrativeCausalFlow (dual windows + Lin sandbox)",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立定域曰", "立境曰", "辞曰「…」", "分…为枝", "裂蕴", "临", "退临", "施探蕴", "闭蕴", "和/齐同"],
+      "expected_four_accounts": {
+        "ΔΦ": ["官使窗对比全知窗暴露同表异实(裂蕴)，临沙箱内推演两枝撞底线后无损回滚"],
+        "Δ信": ["WindowRoot 捕获戏剧反讽 FiberSplit ⚡ -> 探蕴精进官使窗至全知窗 ▲ 归闭蕴"],
+        "Δ变": ["GoalRoot 压栈临沙箱快照并精确退临回滚(零损实储)，随后实世界合池互养"],
+        "Δ子": ["打破齐同独霸死局，二「子」网内互养使总耗不逾总补，守住 ViableBasin 归复调之和"]
+      },
+      "key_state_roots": ["WindowRoot", "ClaimRoot", "GoalRoot", "ScaleRoot", "CausalRoot"]
+    },
+    {
+      "id": "C12",
+      "file": "12_chronicle_three_sources_holonomy.wen4",
+      "genre": "体裁四·春秋经传双织写史与因果叙事",
+      "title": "三史对勘环戾",
+      "track": "Track A + Track C",
+      "expected_verdict": "定(环戾无全截已证) / 全局扁平覆图裁决悖",
+      "expected_error_code": null,
+      "expected_walls": ["理", "验"],
+      "expected_kernel_v2_route": "TrackA::ConditionalS2 (DCERT\\x02 with S2 observation guard) + TrackC::Atlas",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立定域曰", "立定曰", "立纪年曰", "辞曰「…」", "覆", "环戾", "立律曰", "反设…遂悖"],
+      "expected_four_accounts": {
+        "ΔΦ": ["三贴片两两局部交叠皆定，三环绕回反相扭结触发 CoverGlued 失败 -> 全局悖"],
+        "Δ信": ["AtlasRoot 检出 3-cycle 莫比乌斯环戾 ⚡(初年->次年->终年->非初年)，完整保留各局部贴片"],
+        "Δ变": ["立律曰反设全纪存在，经二次代换导出初年同非初年遂悖，证明无全局截面"],
+        "Δ子": ["锚定 Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue 与 ScaleUnit P3 环戾"]
+      },
+      "key_state_roots": ["AtlasRoot", "ClaimRoot", "GoalRoot", "LedgerRoot"]
+    },
+    {
+      "id": "C13",
+      "file": "13_open_precond_na_five_states.wen4",
+      "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
+      "title": "拿之五态开放条件纤维",
+      "track": "Seed F0-F3 + Track C",
+      "expected_verdict": "五态并呈[定, 缺->定, 逾, 悖->定, 物理定且S3愿警]",
+      "expected_error_code": "MISSING_CLOSURE_MEDIATOR / ORTHOGONAL_DOMAIN_EMPTY (on intermediate unbridged ops)",
+      "expected_walls": ["理", "愿"],
+      "expected_kernel_v2_route": "Native Open PrecondFiber DAG + FullGlyphDelta lossless nested expansion",
+      "allows_lean_0ax_export": false,
+      "alpha_isomorph_pair": "C13b",
+      "grammar_features": ["立定域曰", "立定曰…细化…增须…", "立映曰", "令", "辞曰「…」", "愿曰「…」，隶愿，独不推义"],
+      "expected_four_accounts": {
+        "ΔΦ": [
+          "反单调细化链 持 ~> 拿 ~> 稳拿 注册于 EnvRoot 开放 PrecondNode DAG(无固定位宽上限)",
+          "拿瓷杯 -> 定；拿散水 -> 缺(MISSING_CLOSURE_MEDIATOR)，经盛水于器转定",
+          "拿巨山 -> 逾(F3 精确 BigRat 亏格)；拿离情 -> 悖(ORTHOGONAL_DOMAIN_EMPTY)，经寄情于佩显式映桥转定",
+          "未许拿他杯 -> 物理定 ∧ 独立 S3 愿警(严守独 ⊭)"
+        ],
+        "Δ信": ["寄情于佩跨域映标并纤投影 ▼；愿壁独立记录于 TaintRoot(愿[S3])"],
+        "Δ变": ["FullGlyphDelta 原生嵌套携带「拿」的 L1 聚合跃迁与全部底层 L0 微帧(无损可缩放)"],
+        "Δ子": ["执甲与客体交互满足 WriteFootprint 写隔离，运行时可借探蕴挂叶「稳拿」而不改 L0"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "ScaleRoot", "CausalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C13b",
+      "file": "13b_open_precond_alpha_isomorph.wen4",
+      "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
+      "title": "零故事词 α-置换同构族（C13 严格双射对照）",
+      "track": "Seed F0-F3 + Track C (Anti-Cyc Alpha-Invariance Pair)",
+      "expected_verdict": "五态并呈[定, 缺->定, 逾, 悖->定, 物理定且S3愿警]",
+      "expected_error_code": "MISSING_CLOSURE_MEDIATOR / ORTHOGONAL_DOMAIN_EMPTY (exact α-bijection with C13)",
+      "expected_walls": ["理", "愿"],
+      "expected_kernel_v2_route": "Native Open PrecondFiber DAG + FullGlyphDelta lossless nested expansion",
+      "allows_lean_0ax_export": false,
+      "alpha_isomorph_pair": "C13",
+      "alpha_bijection_from_C13": {
+        "质物": "甲域",
+        "心境": "乙域",
+        "执者": "丙域",
+        "重": "甲栏",
+        "刚界": "乙栏",
+        "温": "丙栏",
+        "位": "丁栏",
+        "悲欢": "戊栏",
+        "握力": "己栏",
+        "耐温": "庚栏",
+        "掌位": "辛栏",
+        "持": "粗算",
+        "拿": "细算",
+        "稳拿": "严细算",
+        "执甲": "主体一",
+        "瓷杯": "例一",
+        "散水": "例二",
+        "巨山": "例三",
+        "离情": "例四",
+        "他杯": "例五",
+        "盛器": "中介器",
+        "玉佩": "转载体",
+        "盛水于器": "补介映",
+        "寄情于佩": "跨域映",
+        "水器": "介果",
+        "情佩": "跨果"
+      },
+      "grammar_features": ["零故事词 α-双射", "立定曰…细化…增须…", "立映曰", "令", "辞曰「…」", "愿曰"],
+      "expected_four_accounts": {
+        "ΔΦ": ["与 C13 产出 100% 同构之五态裁决与错误码，验证 SituationOperator.refinesLabelSwapEquiv 与反 Cyc 铁律"],
+        "Δ信": ["跨域映标 ▼，愿壁独立标 S3，与 C13 零偏差"],
+        "Δ变": ["FullGlyphDelta 原生嵌套微帧结构与 C13 严格双射同构"],
+        "Δ子": ["全文件零故事词(无杯/水/山/情/拿/玉佩)，证明机制纯系形式结构而非词典白名单"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "ScaleRoot", "CausalRoot", "TaintRoot"]
+    },
+    {
+      "id": "C14",
+      "file": "14_stoch_mix_tensor_vs_coupled.wen4",
+      "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
+      "title": "混并独立张量与相关耦合（TV = 1/2）",
+      "track": "Track A + Seed F5 (BigRat)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::PureS1 + Seed F5 BigRat -> DCERT\\x02 + 0-ax Lean 4 export",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立型曰", "立定域曰", "混", "并", "合", "立律曰", "先证…小毕", "算得", "合证"],
+      "expected_four_accounts": {
+        "ΔΦ": ["F5 零浮点精确 BigRat 分布运算合法 -> 定"],
+        "Δ信": ["StochRoot 精确区分独立张量「并」(四分之一均分)与相关耦合「合」(正反权 0)，证明 TV = 1/2"],
+        "Δ变": ["F5/F3 算得正反权差与全变差精确有理相等并合证收官"],
+        "Δ子": ["锚定 Dao.Analysis.RationalStochasticSlice.corrJointNotIndependentProduct 与 corrJointTvToProductEqHalf"]
+      },
+      "key_state_roots": ["StochRoot", "ScaleRoot", "ClaimRoot", "GoalRoot"]
+    },
+    {
+      "id": "C15",
+      "file": "15_pronoun_ambiguity_probe.wen4",
+      "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
+      "title": "双同域「其」歧义探针（负向探针）",
+      "track": "Track A (Negative Lexer/Binder Probe)",
+      "expected_verdict": "缺",
+      "expected_error_code": "E-WEN4-PRONOUN-AMBIG",
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "Rejected fail-closed as 缺 [E-WEN4-PRONOUN-AMBIG]",
+      "allows_lean_0ax_export": false,
+      "grammar_features": ["立定域曰", "双同域前序变元(甲器、乙器)", "代词「其」歧义触发 fail-closed 缺"],
+      "expected_four_accounts": {
+        "ΔΦ": ["「其之储」匹配到 2 个同域前序约束变元(甲器、乙器) -> 严禁瞎猜，立即 fail-closed 报 缺 [E-WEN4-PRONOUN-AMBIG]"],
+        "Δ信": ["FullGlyphDelta 在「其」字完整记录 2 候选冲突列表，绝不丢弃歧义信息"],
+        "Δ变": ["阻断目标进入求证/证书流水线"],
+        "Δ子": ["守死词法三律唯一最近「其」绑定规则"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot"]
+    }
+  ]
+}

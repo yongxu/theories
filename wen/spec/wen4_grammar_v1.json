@@ -1,0 +1,276 @@
+{
+  "schema_version": "wen4-grammar-v1",
+  "grammar_version": "wen4_grammar_v1",
+  "canon_version": "05-wen4-first-principles",
+  "title": "文 4.0 无括号古典经传双织统一形式文法（wen4_grammar_v1）",
+  "design_invariants": {
+    "zero_western_skeleton": true,
+    "zero_nlp_dictionary_segmentation": true,
+    "zero_story_word_whitelist": true,
+    "parser_class": "Deterministic longest-match lexer + LL(1) declaration spine + 9-level Pratt expression parser",
+    "goal_scanner_isolation": "daoli-wen4-goal (#![no_std]) has zero dependency on elab/seed/smt and skips proof/exec bodies in O(n) via single-counter SkipProofBody / SkipExecDecl DFAs."
+  },
+  "top_level_forms": [
+    {
+      "id": "DECL-01",
+      "head": "立通域曰",
+      "pattern": "立通域曰<名>（，且<甲>阶不逾<乙>阶）？。",
+      "track": "Track A",
+      "goal_dfa_action": "ParseHeaderAssignParamLevel",
+      "universe_rule": "Assigns Level::Param(0..k) left-to-right in declaration header order"
+    },
+    {
+      "id": "DECL-02",
+      "head": "立定域曰",
+      "pattern": "立定域曰<名>（，具<栏表>皆属<型>）*。",
+      "track": "Track A / Track C",
+      "goal_dfa_action": "ParseFixedRecordCarrier",
+      "universe_rule": "Fixed Sort(1) (Level::Succ(Level::Zero))"
+    },
+    {
+      "id": "DECL-03",
+      "head": "立型曰",
+      "pattern": "立型曰<名>：或曰<造子一>…；或曰<造子二>…。",
+      "track": "Track A",
+      "goal_dfa_action": "ParseInductiveADT",
+      "universe_rule": "Fixed Sort(1) unless explicitly parameterized via 立通域曰"
+    },
+    {
+      "id": "DECL-04",
+      "head": "立映曰",
+      "pattern": "立映曰<名>，自<源>至<靶>（，谓<体>）？。",
+      "window_alias_head": "立境曰",
+      "window_alias_pattern": "立境曰<名>，自<里域>至<表域>。",
+      "track": "Track A / Seed F0",
+      "goal_dfa_action": "ParseMorphismOrWindowSig",
+      "universe_rule": "Inherits carrier levels deterministically without unification"
+    },
+    {
+      "id": "DECL-05",
+      "head": "立定曰",
+      "pattern": "立定曰<名>（，细化<粗算子>）？（，入<参表>）？（，须<条件>|，增须<纤维条件>）？（：|，谓）<体>。 | 立定曰<名>，属<型>。",
+      "track": "Track A / L1 PrecondNode DAG",
+      "goal_dfa_action": "ParseDefinitionOrRefinement",
+      "universe_rule": "Registers symbol via 曰 and optional anti-monotonic PrecondNode::Refines edge"
+    },
+    {
+      "id": "DECL-06",
+      "head": "立律曰",
+      "pattern": "立律曰<名>：<目标命题>。证：<步骤>毕。",
+      "local_sublemma_pattern": "先证<子命题>：<步骤>小毕；",
+      "track": "Track A",
+      "goal_dfa_action": "ParseGoalThenSkipProofBody",
+      "skip_proof_body_dfa": "Enter on 「证：」(depth=1); increment on nested 「先证」; decrement on 「小毕」; close on 「毕。」 when depth==1"
+    },
+    {
+      "id": "DECL-07",
+      "head": "归图曰",
+      "pattern": "归图曰<名>，隶理，寄宿主，验于<桩名>。",
+      "track": "Track A -> Lean 4 / Mathlib external anchor",
+      "goal_dfa_action": "RecordExplicitHostBridgeStub",
+      "universe_rule": "Honest external Mathlib bridge for continuous/transcendental analysis; never mocked by floats"
+    },
+    {
+      "id": "DECL-08",
+      "head": "立运曰",
+      "pattern": "立运曰<名>，入<参表>：<执行体>乃止。",
+      "track": "Track B (Eff)",
+      "goal_dfa_action": "SkipExecDecl",
+      "skip_exec_decl_dfa": "Enter on 「立运曰」; scan tokens maintaining loop counter for 「循至…乃止：」 if nested, terminating declaration at outer 「乃止。」; physically excluded from pure S1 Env unless promoted to 用 via rankedExecPromotesToTotal"
+    }
+  ],
+  "chronicle_and_narrative_forms": [
+    {
+      "head": "立纪年曰",
+      "pattern": "立纪年曰<名>，隶<壁>，史源为<源名>。",
+      "track": "Track C",
+      "taint_effect": "Binds active chronicle epoch and source provenance on LedgerRoot"
+    },
+    {
+      "head": "辞曰",
+      "pattern": "辞曰「<原文或文学叙述>」",
+      "track": "Track C (MetadataSidecar)",
+      "taint_effect": "Chunqiu/Zuozhuan commentary channel; preserves literary/historical verbatim text with zero implicit S1 claim injection"
+    },
+    {
+      "head": "闻曰",
+      "pattern": "闻曰「<传闻内容>」，隶闻（，附于<覆图>之疑贴片）*。",
+      "track": "Track C (U-isolated)",
+      "taint_effect": "Marks WallTaint.has_u_wen = true; isolated from S1/S2/S3 logical theorems"
+    },
+    {
+      "head": "愿曰",
+      "pattern": "愿曰「<立向内容>」，隶愿，独不推义。",
+      "track": "Track C (S3 bodiless stance)",
+      "taint_effect": "Marks WallTaint.has_s3_yuan = true; recorded on Stance ledger without entering pure S1 theorems"
+    }
+  ],
+  "five_proof_idioms": [
+    {
+      "id": "IDIOM-1",
+      "name": "induction",
+      "pattern": "循<名>而归：于<造子一>，…；于<造子二>，…；合归。",
+      "dcert_lowering": "Eliminator / structural recursor application over inductive ADT"
+    },
+    {
+      "id": "IDIOM-2",
+      "name": "case_split",
+      "pattern": "分<名>为枝：或属<左>，…；或属<右>，…；合归。",
+      "dcert_lowering": "Coproduct (分) case analysis / finite fiber split analysis"
+    },
+    {
+      "id": "IDIOM-3",
+      "name": "constructive_refutation",
+      "pattern": "反设<名>：…遂悖。",
+      "wall3_guard": "Negation intro (P -> False) always allowed; double-negation elimination permitted ONLY with explicit decidability witness, else fails with E-WALL3-NO-DEC-DNE",
+      "dcert_lowering": "Lambda abstraction into False / constructive Decidable case split"
+    },
+    {
+      "id": "IDIOM-4",
+      "name": "deduction_rewrite_arith",
+      "pattern": "由<因表>，得<果> | 易<甲>为<乙> | 合证<左>与<右> | 算得<线性不等式>",
+      "retired_collision_note": "「并证」永久废止并改为「合证」，消除与 L0+ 独立乘积算子「并」碰撞",
+      "f3_lcf_reconstruction": "「算得」 invokes F3 BigRat simplex/Fourier-Motzkin and reconstructs step-by-step μCIC proof terms; zero trusted omega axiom in kernel"
+    },
+    {
+      "id": "IDIOM-5",
+      "name": "wall4_stratified_quote",
+      "pattern": "处上格理<n>，述下格理<v>曰「<命题>」",
+      "wall4_guard": "Strictly checks v < n; any v >= n immediately fails with E-WALL4-STRATA",
+      "dcert_lowering": "Stratified QuoteSeam reflection from Sort(v) into Sort(n)"
+    }
+  ],
+  "lexical_three_laws": {
+    "explicit_symbol_binders": ["曰", "具", "入", "凡", "有", "令"],
+    "tokenizer_rule": "Deterministic longest-match over (registered_symbol_table U reserved_operator_keywords); unknown unregistered multi-char words rejected without guessing",
+    "mandatory_field_projection_particle": "之",
+    "forbid_implicit_field_compounds": true,
+    "pronoun_binding": {
+      "allowed_pronoun": "其",
+      "banned_pronouns": ["本身"],
+      "resolution": "Binds unique innermost preceding bound variable of compatible carrier domain in active clause/declaration",
+      "on_zero_or_multiple_candidates": {
+        "verdict": "缺",
+        "error_code": "E-WEN4-PRONOUN-AMBIG"
+      }
+    }
+  },
+  "allowed_punctuation": [
+    "。",
+    "，",
+    "、",
+    "；",
+    "：",
+    "？",
+    "！",
+    "「",
+    "」",
+    "『",
+    "』"
+  ],
+  "forbidden_western_tokens": [
+    "(",
+    ")",
+    "[",
+    "]",
+    "{",
+    "}",
+    "->",
+    "=>",
+    ":",
+    ";",
+    "@",
+    ".{",
+    "——"
+  ],
+  "operator_precedence_9": [
+    {
+      "level": 1,
+      "tightness": "tightest",
+      "operators": ["之"],
+      "associativity": "left",
+      "category": "field_and_namespace_projection"
+    },
+    {
+      "level": 2,
+      "operators": ["继"],
+      "associativity": "prefix_right",
+      "category": "unary_successor"
+    },
+    {
+      "level": 3,
+      "operators": ["以", "于", "自", "至", "与"],
+      "associativity": "left",
+      "category": "argument_application_and_morphism_prepositions"
+    },
+    {
+      "level": 4,
+      "operators": ["乘"],
+      "associativity": "left",
+      "category": "multiplicative_scale_arithmetic"
+    },
+    {
+      "level": 5,
+      "operators": ["益", "损"],
+      "associativity": "left",
+      "category": "additive_scale_arithmetic"
+    },
+    {
+      "level": 6,
+      "operators": ["同", "异", "逾", "不逾", "属"],
+      "associativity": "nonassoc",
+      "category": "relational_and_scale_predicates"
+    },
+    {
+      "level": 7,
+      "operators": ["非"],
+      "associativity": "prefix_right",
+      "category": "constructive_negation"
+    },
+    {
+      "level": 8,
+      "operators": ["合", "且", "并", "混", "或"],
+      "sub_precedence": "（合 / 且 / 并）紧于（混 / 或）",
+      "associativity": "right",
+      "category": "conjunction_tensor_and_disjunction"
+    },
+    {
+      "level": 9,
+      "tightness": "loosest",
+      "operators": ["若…则…", "凡…，", "有…，"],
+      "sub_precedence": "（若…则…）紧于量词（凡…， / 有…，），量词右界以中文逗号「，」引导体部",
+      "associativity": "right",
+      "category": "implication_and_quantifiers"
+    }
+  ],
+  "shared_universe_header_rule": {
+    "deterministic_stateless_rule": true,
+    "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
+    "zero_constraint_unification": true,
+    "rules": [
+      "1. Scan top-level 立通域曰<名> declarations in source order 0..k-1 and assign deterministic Level::Param(0)..Level::Param(k-1).",
+      "2. Assign every 立定域曰<名> and monomorphic 立型曰<名> fixed Sort(1) = Level::Succ(Level::Zero).",
+      "3. For Wall-4 处上格理<n>，述下格理<v>曰「…」, verify v < n (else E-WALL4-STRATA) and bind object level Level::Param(u) and meta level Level::Succ(Level::Param(u)).",
+      "4. Lower explicit header clauses 且<甲>阶不逾<乙>阶 directly to LevelConstraint::Leq(Param(a), Param(b)) so GoalRoot and CertBundle hashes match bit-for-bit (0 E-CERT-ROOT-MISMATCH)."
+    ]
+  },
+  "system_primitives_wasm32": [
+    { "syntax": "定整", "wasm_lowering": "i32 / i64 exact two's-complement integer (0 floats)" },
+    { "syntax": "位与 / 位或 / 位异或 / 左移 / 右移", "wasm_lowering": "i32.and / or / xor / shl / shr_u (i64 equivalents)" },
+    { "syntax": "字列", "wasm_lowering": "Linear-memory UTF-8 / byte slice view" },
+    { "syntax": "序阵", "wasm_lowering": "Arena-backed growable array / EnvMap backing buffer" },
+    { "syntax": "令<名>为<流>。", "wasm_lowering": "ANF local slot binding eliminating nested parentheses" },
+    { "syntax": "循至<止条件>乃止：<体>", "wasm_lowering": "Structured wasm32 block/loop or tail return_call" },
+    { "syntax": "返<流>。", "wasm_lowering": "Structured function return" }
+  ],
+  "mandatory_error_codes": [
+    "E-TOTALITY-LEAK",
+    "E-WEN4-PRONOUN-AMBIG",
+    "E-WALL4-STRATA",
+    "E-WALL3-NO-DEC-DNE",
+    "E-CERT-ROOT-MISMATCH",
+    "F5_BIGRAT_PRECISION_CAP",
+    "MISSING_CLOSURE_MEDIATOR",
+    "ORTHOGONAL_DOMAIN_EMPTY"
+  ]
+}

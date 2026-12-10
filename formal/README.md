@@ -29,12 +29,12 @@ python3 -B formal/scripts/check_architecture.py
 ## 2. Four-Rank Architecture Map
 
 ```text
-Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, composition, openness, intervention, factorization, scale-unit & boundary kernel
+Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, composition, openness, intervention, factorization, scale-unit, coproduct/covering & boundary kernel
    │                            (Meta, Arithmetic, Unfolding, Observation, Persistence, Composition, Openness, Boundaries,
-   │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, Witnesses)
+   │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, Witnesses)
    ▼
-Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts & sequential synthesis
-   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift)
+Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice & sequential synthesis
+   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice)
    ▼
 Rank 2: Dao.Learning.*      ── Neural learning dynamics & representational obstructions (Transformer, LoRA, Grokking, Multi-Eig EoS)
    │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS)

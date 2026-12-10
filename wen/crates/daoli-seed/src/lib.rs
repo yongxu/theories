@@ -1,5 +1,5 @@
 //! `#![no_std]` + `#![forbid(unsafe_code)]`, zero-float, zero-import
-//! Single-Source-of-Truth (SSOT) Seed Engine (`daoli-seed`).
+//! Single-Source-of-Truth (SSOT) Wen 4.0 Live Engine & Seed Engine (`daoli-seed`).
 
 #![no_std]
 #![forbid(unsafe_code)]
@@ -9,11 +9,18 @@ extern crate alloc;
 pub mod analogy;
 pub mod bigrat;
 pub mod canon;
+pub mod coprod_cover;
 pub mod dag;
 pub mod lex;
+pub mod live_engine;
+pub mod ops;
 pub mod parser;
+pub mod precond;
+pub mod sealed_slab;
 pub mod solver;
+pub mod stoch_f5;
 pub mod trace;
+pub mod zi_ripple;
 
 use alloc::collections::BTreeMap;
 use alloc::format;
@@ -23,8 +30,10 @@ use daoli_core::json::{self, Value as V};
 
 use crate::analogy::{parse_analogy_from_wen, parse_single_group_wen, run_analogy, GroupSpec};
 use crate::canon::{
-    unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, FOUR_WALLS, S0_ATOMS, SCALE_SUBOPS,
+    unfold_glyph_tree, UnfoldTreeNode, CANON_VERSION, EXEC_SANDBOX_CHRONICLE_OPS, FOUR_WALLS,
+    FOUR_WALL_GUARDRAIL, L0_PLUS_ATOMS, S0_ATOMS, SCALE_SUBOPS, VERDICTS_05,
 };
+use crate::live_engine::SeedEngine;
 use crate::parser::{parse_classical_wen, parse_track_b_prose};
 use crate::solver::{solve_ir, AtlasEdgeIR, AtlasRel, SeedFlowIR};
 use crate::trace::run_step_trace;
@@ -68,23 +77,45 @@ fn parse_s2_edges(v: &V) -> Vec<AtlasEdgeIR> {
     out
 }
 
+/// Stateless dispatch for `Ops 0..9` (preserved 100% compatible) and single-shot `Ops 10..15`.
+/// For persistent multi-call sessions across `Ops 10..15`, use `live_engine::SeedEngine`.
 pub fn invoke_op(op: u32, input: &[u8]) -> Vec<u8> {
+    if op >= 10 {
+        let mut ephemeral = SeedEngine::new();
+        return ephemeral.invoke_op(op, input);
+    }
+    invoke_legacy_op(op, input)
+}
+
+pub(crate) fn invoke_legacy_op(op: u32, input: &[u8]) -> Vec<u8> {
     if op == 0 {
         let s0_arr: Vec<V> = S0_ATOMS.iter().map(|&s| V::from(s)).collect();
+        let l0p_arr: Vec<V> = L0_PLUS_ATOMS.iter().map(|&s| V::from(s)).collect();
         let walls_arr: Vec<V> = FOUR_WALLS.iter().map(|&s| V::from(s)).collect();
+        let guard_arr: Vec<V> = FOUR_WALL_GUARDRAIL.iter().map(|&s| V::from(s)).collect();
+        let exec_arr: Vec<V> = EXEC_SANDBOX_CHRONICLE_OPS
+            .iter()
+            .map(|&s| V::from(s))
+            .collect();
+        let verdicts_arr: Vec<V> = VERDICTS_05.iter().map(|&s| V::from(s)).collect();
         let scale_arr: Vec<V> = SCALE_SUBOPS.iter().map(|&s| V::from(s)).collect();
-        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9]
+        let ops_arr: Vec<V> = [0usize, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
             .iter()
             .map(|&n| V::number(n))
             .collect();
         return json::stringify(&V::object(&[
             ("ok", V::Bool(true)),
             ("engine", V::from("daoli-seed")),
-            ("version", V::from("1.0.0")),
+            ("version", V::from("4.0.0")),
             ("canon_version", V::from(CANON_VERSION)),
+            ("trace_model", V::from("FullGlyphDelta")),
             ("axioms", V::number(0)),
             ("s0_atoms", V::Array(s0_arr)),
+            ("l0_plus_atoms", V::Array(l0p_arr)),
             ("four_walls", V::Array(walls_arr)),
+            ("four_wall_guardrail", V::Array(guard_arr)),
+            ("exec_ops", V::Array(exec_arr)),
+            ("verdicts", V::Array(verdicts_arr)),
             ("scale_subops", V::Array(scale_arr)),
             ("canon_layers", V::number(5)),
             ("ops", V::Array(ops_arr)),

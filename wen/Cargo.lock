@@ -65,6 +65,10 @@ name = "daoli-kernel"
 version = "0.1.0"
 
 [[package]]
+name = "daoli-kernel-v2"
+version = "2.0.0"
+
+[[package]]
 name = "daoli-kernel-wasm"
 version = "0.1.0"
 dependencies = [
@@ -120,4 +124,19 @@ version = "0.1.0"
 dependencies = [
  "daoli-core",
  "daoli-stage0",
+]
+
+[[package]]
+name = "daoli-wen4-elab"
+version = "0.1.0"
+dependencies = [
+ "daoli-kernel-v2",
+ "daoli-wen4-goal",
+]
+
+[[package]]
+name = "daoli-wen4-goal"
+version = "0.1.0"
+dependencies = [
+ "daoli-kernel-v2",
 ]

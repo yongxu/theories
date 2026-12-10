@@ -1,0 +1,1269 @@
+//! Native multi-track logical & execution environment (`Env`), inductive / coproduct
+//! (`Sum`) strict positivity + recursor synthesis, antitone `PrecondHeader` enforcement,
+//! and kernel-checked `RankProof` promotion (`运` -> `用`).
+
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use crate::budget::KernelBudget;
+use crate::check::{
+    check_closed_term, check_term_is_sort, infer_type_with_ctx, is_def_eq_with_ctx, is_prop_type,
+    scan_term_walls_and_scope, whnf_with_ctx, LocalEntry,
+};
+use crate::error::KernelErrorV2;
+use crate::level::{
+    check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
+};
+use crate::precond::PrecondHeader;
+use crate::taint::{Totality, WallTaint};
+use crate::term::{ConstId, RoleSlot, Term};
+
+/// Explicit kernel-checked well-founded rank proof promoting a Turing `ExecDecl` (`运`)
+/// to a total pure `理 [S1]` definition (`用`).
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RankProof {
+    /// Total μCIC body implementing the promoted definition (`total_val : ty`).
+    pub total_val: Term,
+    /// Well-founded rank measure term (checked well-typed in pure `理 [S1]`).
+    pub rank_fn: Term,
+    /// Strict rank descent proposition (must live in `Prop = Sort 0`).
+    pub descent_prop: Term,
+    /// Kernel-checked proof term witnessing `descent_prop` in pure `理 [S1]`.
+    pub descent_proof: Term,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CtorInputV2 {
+    pub id: ConstId,
+    pub name: String,
+    pub ty: Term,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InductiveInputV2 {
+    pub id: ConstId,
+    pub name: String,
+    pub level_params: u32,
+    pub level_constraints: Vec<(u32, Level)>,
+    pub taint: WallTaint,
+    pub precond: PrecondHeader,
+    pub stratum: Option<u32>,
+    pub num_params: u32,
+    pub ty: Term,
+    pub ctors: Vec<CtorInputV2>,
+    pub rec_id: ConstId,
+    pub rec_name: String,
+}
+
+/// Incoming v2 declaration covering all Wen 4.0 tracks natively.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum DeclInputV2 {
+    /// Total definition (`立定曰` / `立映曰`).
+    Def {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        stratum: Option<u32>,
+        ty: Term,
+        val: Term,
+        transparent: bool,
+    },
+    /// Verified theorem (`立律曰…证：…毕。`).
+    Theorem {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        stratum: Option<u32>,
+        ty: Term,
+        proof: Term,
+    },
+    /// Inductive / algebraic type including coproduct `Sum` (`分`), `Nat`, `Eq`, `Acc`, etc.
+    Inductive(InductiveInputV2),
+    /// Native Turing-complete execution declaration (`立运曰`).
+    /// - With `rank_proof = None`: registered as `Totality::PartialExec` with `has_eff = true`;
+    ///   any `理 [S1]` declaration referencing it fails with `E-TOTALITY-LEAK`.
+    /// - With `rank_proof = Some(rp)`: kernel verifies `rp` in pure `理 [S1]` and lawfully
+    ///   promotes the declaration to `Totality::Total` (`用`), discharging `has_eff`.
+    ExecDecl {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        ty: Term,
+        exec_body: Term,
+        rank_proof: Option<RankProof>,
+    },
+    /// Native Track-C chronicle / rumor / narrative notice (`闻[U]` / `辞曰「…」`).
+    /// Strictly isolated with `WallTaint::u()`; any logical reference fails with `E-READ-IMPORT`.
+    ChronicleNotice {
+        id: ConstId,
+        name: String,
+        precond: PrecondHeader,
+        summary: String,
+        source_tag: String,
+    },
+    /// Native normative stance declaration (`愿[S3]`, guarding `独 ⊭ 义`).
+    /// Strictly isolated with `WallTaint::s3()`; any pure `S1` reference fails with `E-FW2-SMUGGLE`.
+    StanceDecl {
+        id: ConstId,
+        name: String,
+        precond: PrecondHeader,
+        summary: String,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RecFieldInfo {
+    pub field_idx: u32,
+    pub binder_count: u32,
+    pub binders: Vec<(RoleSlot, Term)>,
+    pub target_indices: Vec<Term>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CtorInfo {
+    pub ind_id: ConstId,
+    pub ctor_idx: u32,
+    pub num_params: u32,
+    pub num_fields: u32,
+    pub fields: Vec<(RoleSlot, Term)>,
+    pub rec_fields: Vec<RecFieldInfo>,
+    pub ret_indices: Vec<Term>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct InductiveInfo {
+    pub num_params: u32,
+    pub num_indices: u32,
+    pub result_level: Level,
+    pub allows_large_elim: bool,
+    pub ctor_ids: Vec<ConstId>,
+    pub rec_id: ConstId,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct RecInfo {
+    pub ind_id: ConstId,
+    pub num_params: u32,
+    pub num_indices: u32,
+    pub num_minors: u32,
+    pub allows_large_elim: bool,
+    pub major_arg_pos: usize,
+    pub ctor_ids: Vec<ConstId>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum DeclKindV2 {
+    Def {
+        val: Term,
+        transparent: bool,
+    },
+    Theorem {
+        proof: Term,
+    },
+    Inductive(InductiveInfo),
+    Ctor(CtorInfo),
+    Recursor(RecInfo),
+    /// Unpromoted Turing execution declaration (`运`, `has_eff = true`).
+    ExecDecl {
+        exec_body: Term,
+    },
+    /// Kernel-verified promoted execution declaration (`用`, `Totality::Total`, `has_eff = false`).
+    PromotedExec {
+        val: Term,
+        rank_fn: Term,
+        descent_prop: Term,
+        descent_proof: Term,
+    },
+    /// Isolated Track-C chronicle notice (`闻[U]`).
+    ChronicleNotice {
+        summary: String,
+        source_tag: String,
+    },
+    /// Isolated Track-C normative stance (`愿[S3]`).
+    StanceDecl {
+        summary: String,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct DeclV2 {
+    pub id: ConstId,
+    pub name: String,
+    pub level_params: u32,
+    pub level_constraints: Vec<(u32, Level)>,
+    pub taint: WallTaint,
+    pub totality: Totality,
+    pub precond: PrecondHeader,
+    pub stratum: Option<u32>,
+    pub ty: Term,
+    pub kind: DeclKindV2,
+}
+
+/// Verified v2 multi-track environment.
+#[derive(Clone, Debug, Default)]
+pub struct Env {
+    decls: Vec<DeclV2>,
+    order: Vec<ConstId>,
+}
+
+impl Env {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn get(&self, id: ConstId) -> Option<&DeclV2> {
+        self.decls
+            .binary_search_by_key(&id, |d| d.id)
+            .ok()
+            .map(|idx| &self.decls[idx])
+    }
+
+    pub fn decl_order(&self) -> &[ConstId] {
+        &self.order
+    }
+
+    pub fn len(&self) -> usize {
+        self.decls.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.decls.is_empty()
+    }
+
+    fn insert_raw(&mut self, decl: DeclV2) -> Result<(), KernelErrorV2> {
+        match self.decls.binary_search_by_key(&decl.id, |d| d.id) {
+            Ok(_) => Err(KernelErrorV2::DuplicateConst { id: decl.id }),
+            Err(pos) => {
+                let id = decl.id;
+                self.decls.insert(pos, decl);
+                self.order.push(id);
+                Ok(())
+            }
+        }
+    }
+
+    fn check_level_params(
+        level_params: u32,
+        constraints: &[(u32, Level)],
+        budget: &mut KernelBudget,
+    ) -> Result<(), KernelErrorV2> {
+        for (p, rhs) in constraints {
+            Level::Param(*p).check_scope(level_params, budget)?;
+            rhs.check_scope(level_params, budget)?;
+        }
+        check_constraints_acyclic(constraints, budget)
+    }
+
+    fn check_precond_header(
+        &self,
+        decl_id: ConstId,
+        precond: &PrecondHeader,
+        budget: &mut KernelBudget,
+    ) -> Result<(), KernelErrorV2> {
+        precond.validate(budget)?;
+        if let Some(parent_id) = precond.refines_decl {
+            let parent = self
+                .get(parent_id)
+                .ok_or(KernelErrorV2::UnknownConst { id: parent_id })?;
+            if !precond.expr.strengthens(&parent.precond.expr, budget)? {
+                return Err(KernelErrorV2::PrecondRefineWeaken { decl_id, parent_id });
+            }
+        }
+        Ok(())
+    }
+
+    /// Typecheck and insert any `DeclInputV2` into the verified environment.
+    pub fn add_decl(
+        &mut self,
+        input: DeclInputV2,
+        budget: &mut KernelBudget,
+    ) -> Result<(), KernelErrorV2> {
+        match input {
+            DeclInputV2::Def {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                ty,
+                val,
+                transparent,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                if taint.has_eff {
+                    return Err(KernelErrorV2::TotalityLeak {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if taint.has_u {
+                    return Err(KernelErrorV2::ReadImport {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+
+                let ty_taint = scan_term_walls_and_scope(
+                    self,
+                    &ty,
+                    id,
+                    Totality::Total,
+                    taint,
+                    stratum,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                let val_taint = scan_term_walls_and_scope(
+                    self,
+                    &val,
+                    id,
+                    Totality::Total,
+                    taint,
+                    stratum,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                let inferred = ty_taint.join(val_taint);
+                if !inferred.le(taint) {
+                    return Err(KernelErrorV2::Fw2TaintDrop {
+                        declared: taint,
+                        inferred,
+                    });
+                }
+
+                let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                check_closed_term(self, &val, &ty, budget)?;
+
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params,
+                    level_constraints,
+                    taint,
+                    totality: Totality::Total,
+                    precond,
+                    stratum,
+                    ty,
+                    kind: DeclKindV2::Def { val, transparent },
+                })
+            }
+
+            DeclInputV2::Theorem {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                ty,
+                proof,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                if taint.has_eff {
+                    return Err(KernelErrorV2::TotalityLeak {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if taint.has_u {
+                    return Err(KernelErrorV2::ReadImport {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+
+                let ty_taint = scan_term_walls_and_scope(
+                    self,
+                    &ty,
+                    id,
+                    Totality::Total,
+                    taint,
+                    stratum,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                let proof_taint = scan_term_walls_and_scope(
+                    self,
+                    &proof,
+                    id,
+                    Totality::Total,
+                    taint,
+                    stratum,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                let inferred = ty_taint.join(proof_taint);
+                if !inferred.le(taint) {
+                    return Err(KernelErrorV2::Fw2TaintDrop {
+                        declared: taint,
+                        inferred,
+                    });
+                }
+
+                let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                check_closed_term(self, &proof, &ty, budget)?;
+
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params,
+                    level_constraints,
+                    taint,
+                    totality: Totality::Total,
+                    precond,
+                    stratum,
+                    ty,
+                    kind: DeclKindV2::Theorem { proof },
+                })
+            }
+
+            DeclInputV2::ExecDecl {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                ty,
+                exec_body,
+                rank_proof,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+
+                match rank_proof {
+                    None => {
+                        // Unpromoted Turing execution declaration (`运`): natively registered with `has_eff = true`.
+                        let eff_taint = taint.join(WallTaint::eff());
+                        let _ = scan_term_walls_and_scope(
+                            self,
+                            &ty,
+                            id,
+                            Totality::PartialExec,
+                            eff_taint,
+                            None,
+                            level_params,
+                            None,
+                            budget,
+                        )?;
+                        let _ = scan_term_walls_and_scope(
+                            self,
+                            &exec_body,
+                            id,
+                            Totality::PartialExec,
+                            eff_taint,
+                            None,
+                            level_params,
+                            Some(id), // general recursion self-reference permitted in `运`!
+                            budget,
+                        )?;
+                        let _ = check_term_is_sort(self, &[], &ty, budget)?;
+
+                        self.insert_raw(DeclV2 {
+                            id,
+                            name,
+                            level_params,
+                            level_constraints,
+                            taint: eff_taint,
+                            totality: Totality::PartialExec,
+                            precond,
+                            stratum: None,
+                            ty,
+                            kind: DeclKindV2::ExecDecl { exec_body },
+                        })
+                    }
+                    Some(rp) => {
+                        // Lawful promotion (`运 -> 用`) via kernel-checked `RankProof` in pure `理 [S1]`.
+                        let promoted_taint = taint.discharge_eff();
+                        if !promoted_taint.is_pure_s1() {
+                            return Err(KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("promoted exec must be pure S1 after discharging eff"),
+                            });
+                        }
+                        // 0. Scan `exec_body` itself under `PartialExec` + `WallTaint::eff()` (allowing self-recursion `Some(id)`):
+                        //    blocks out-of-scope Level params, unknown ConstIds, `闻[U]` / `愿[S3]` / `验[S2]` smuggling,
+                        //    and illegal Wall-4 `Quote(v >= n)` inside `exec_body`!
+                        let _ = scan_term_walls_and_scope(
+                            self,
+                            &exec_body,
+                            id,
+                            Totality::PartialExec,
+                            WallTaint::eff(),
+                            None,
+                            level_params,
+                            Some(id),
+                            budget,
+                        )?;
+                        // Scan all rank-proof terms in strict Total pure S1 mode (zero self-ref, zero eff/u/s2/s3).
+                        for t in [&ty, &rp.total_val, &rp.rank_fn, &rp.descent_prop, &rp.descent_proof] {
+                            let _ = scan_term_walls_and_scope(
+                                self,
+                                t,
+                                id,
+                                Totality::Total,
+                                WallTaint::pure_s1(),
+                                None,
+                                level_params,
+                                None,
+                                budget,
+                            )?;
+                        }
+                        // 1. Type `ty` is a valid Sort.
+                        let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                        // 2. `rank_fn` is well-typed AND must have a function type (`Term::Pi`).
+                        let rank_fn_ty = infer_type_with_ctx(self, &[], &rp.rank_fn, budget).map_err(|_| {
+                            KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("rank_fn failed type inference"),
+                            }
+                        })?;
+                        let rank_fn_ty_whnf = whnf_with_ctx(self, &[], &rank_fn_ty, budget)?;
+                        if !matches!(rank_fn_ty_whnf, Term::Pi { .. }) {
+                            return Err(KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("rank_fn must have function type (Pi)"),
+                            });
+                        }
+                        // 3. `descent_prop` is a non-vacuous universally quantified / conditional `Prop` (`Term::Pi`, forbidding bare `True`).
+                        if !is_prop_type(self, &[], &rp.descent_prop, budget).unwrap_or(false) {
+                            return Err(KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("descent_prop is not in Prop (Sort 0)"),
+                            });
+                        }
+                        let desc_whnf = whnf_with_ctx(self, &[], &rp.descent_prop, budget)?;
+                        if !matches!(desc_whnf, Term::Pi { .. }) {
+                            return Err(KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("descent_prop must be a quantified/conditional relation (Pi), not a bare constant like True"),
+                            });
+                        }
+                        // 4. `descent_proof : descent_prop`.
+                        check_closed_term(self, &rp.descent_proof, &rp.descent_prop, budget)
+                            .map_err(|_| KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("descent_proof does not inhabit descent_prop"),
+                            })?;
+                        // 5. `total_val : ty`.
+                        check_closed_term(self, &rp.total_val, &ty, budget).map_err(|_| {
+                            KernelErrorV2::InvalidRankProof {
+                                decl_id: id,
+                                reason: format!("total_val does not match declared type"),
+                            }
+                        })?;
+
+                        self.insert_raw(DeclV2 {
+                            id,
+                            name,
+                            level_params,
+                            level_constraints,
+                            taint: WallTaint::pure_s1(),
+                            totality: Totality::Total,
+                            precond,
+                            stratum: None,
+                            ty,
+                            kind: DeclKindV2::PromotedExec {
+                                val: rp.total_val,
+                                rank_fn: rp.rank_fn,
+                                descent_prop: rp.descent_prop,
+                                descent_proof: rp.descent_proof,
+                            },
+                        })
+                    }
+                }
+            }
+
+            DeclInputV2::ChronicleNotice {
+                id,
+                name,
+                precond,
+                summary,
+                source_tag,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                self.check_precond_header(id, &precond, budget)?;
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params: 0,
+                    level_constraints: Vec::new(),
+                    taint: WallTaint::u(),
+                    totality: Totality::Total,
+                    precond,
+                    stratum: None,
+                    ty: Term::prop(),
+                    kind: DeclKindV2::ChronicleNotice {
+                        summary,
+                        source_tag,
+                    },
+                })
+            }
+
+            DeclInputV2::StanceDecl {
+                id,
+                name,
+                precond,
+                summary,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                self.check_precond_header(id, &precond, budget)?;
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params: 0,
+                    level_constraints: Vec::new(),
+                    taint: WallTaint::s3(),
+                    totality: Totality::Total,
+                    precond,
+                    stratum: None,
+                    ty: Term::prop(),
+                    kind: DeclKindV2::StanceDecl { summary },
+                })
+            }
+
+            DeclInputV2::Inductive(ind) => self.add_inductive(ind, budget),
+        }
+    }
+
+    fn add_inductive(
+        &mut self,
+        ind: InductiveInputV2,
+        budget: &mut KernelBudget,
+    ) -> Result<(), KernelErrorV2> {
+        if self.get(ind.id).is_some() {
+            return Err(KernelErrorV2::DuplicateConst { id: ind.id });
+        }
+        if ind.taint.has_eff {
+            return Err(KernelErrorV2::TotalityLeak {
+                caller: ind.id,
+                target: ind.id,
+            });
+        }
+        if ind.taint.has_u {
+            return Err(KernelErrorV2::ReadImport {
+                caller: ind.id,
+                target: ind.id,
+            });
+        }
+        Self::check_level_params(ind.level_params, &ind.level_constraints, budget)?;
+        self.check_precond_header(ind.id, &ind.precond, budget)?;
+
+        let ty_taint = scan_term_walls_and_scope(
+            self,
+            &ind.ty,
+            ind.id,
+            Totality::Total,
+            ind.taint,
+            ind.stratum,
+            ind.level_params,
+            None,
+            budget,
+        )?;
+        if !ty_taint.le(ind.taint) {
+            return Err(KernelErrorV2::Fw2TaintDrop {
+                declared: ind.taint,
+                inferred: ty_taint,
+            });
+        }
+
+        // Check inductive type header is a telescope of `num_params` params + `num_indices` indices ending in `Sort result_level`.
+        let _ = check_term_is_sort(self, &[], &ind.ty, budget)?;
+        let (ind_binders, result_level) = split_pi_to_sort(self, &ind.ty, budget)?;
+        if ind_binders.len() < ind.num_params as usize {
+            return Err(KernelErrorV2::InvalidInductive {
+                id: ind.id,
+                detail: format!("num_params exceeds Pi arity"),
+            });
+        }
+        let num_params = ind.num_params as usize;
+        let param_binders = &ind_binders[..num_params];
+        let index_binders = &ind_binders[num_params..];
+        let num_indices = index_binders.len() as u32;
+
+        // Temporarily register the inductive type in a working copy so constructor types can reference `ind.id`.
+        let mut temp_env = self.clone();
+        let ctor_ids: Vec<ConstId> = ind.ctors.iter().map(|c| c.id).collect();
+        temp_env.insert_raw(DeclV2 {
+            id: ind.id,
+            name: ind.name.clone(),
+            level_params: ind.level_params,
+            level_constraints: ind.level_constraints.clone(),
+            taint: ind.taint,
+            totality: Totality::Total,
+            precond: ind.precond.clone(),
+            stratum: ind.stratum,
+            ty: ind.ty.clone(),
+            kind: DeclKindV2::Inductive(InductiveInfo {
+                num_params: ind.num_params,
+                num_indices,
+                result_level: result_level.clone(),
+                allows_large_elim: true,
+                ctor_ids: ctor_ids.clone(),
+                rec_id: ind.rec_id,
+            }),
+        })?;
+
+        let ind_is_always_prop = level_is_always_zero(&result_level, budget)?;
+        let ind_can_be_prop = level_can_be_zero(&result_level, budget)?;
+
+        let mut parsed_ctors: Vec<(CtorInputV2, CtorInfo, bool)> = Vec::new();
+        for (ctor_idx, ctor) in ind.ctors.iter().enumerate() {
+            let ct_taint = scan_term_walls_and_scope(
+                &temp_env,
+                &ctor.ty,
+                ctor.id,
+                Totality::Total,
+                ind.taint,
+                ind.stratum,
+                ind.level_params,
+                None,
+                budget,
+            )?;
+            if !ct_taint.le(ind.taint) {
+                return Err(KernelErrorV2::Fw2TaintDrop {
+                    declared: ind.taint,
+                    inferred: ct_taint,
+                });
+            }
+            let _ = check_term_is_sort(&temp_env, &[], &ctor.ty, budget)?;
+
+            let (ctor_binders, ret_ty) = split_all_pis(&temp_env, &ctor.ty, budget)?;
+            if ctor_binders.len() < num_params {
+                return Err(KernelErrorV2::InvalidCtor {
+                    id: ctor.id,
+                    detail: format!("constructor has fewer Pi binders than num_params"),
+                });
+            }
+
+            // Verify parameter binders match inductive parameter binders definitionally.
+            let mut ctx = Vec::new();
+            for p_i in 0..num_params {
+                if !is_def_eq_with_ctx(
+                    &temp_env,
+                    &ctx,
+                    &ctor_binders[p_i].1,
+                    &param_binders[p_i].1,
+                    budget,
+                )? {
+                    return Err(KernelErrorV2::InvalidCtor {
+                        id: ctor.id,
+                        detail: format!("constructor param binder {} mismatches inductive param", p_i),
+                    });
+                }
+                ctx.push(LocalEntry {
+                    ty: param_binders[p_i].1.clone(),
+                    val: None,
+                });
+            }
+
+            // Check non-param fields for universe level bound, strict positivity, and Prop subsingleton eligibility.
+            let field_binders = &ctor_binders[num_params..];
+            let mut rec_fields = Vec::new();
+            let mut has_non_prop_non_param_field = false;
+
+            for (f_idx, (_role, f_ty)) in field_binders.iter().enumerate() {
+                let f_lvl = check_term_is_sort(&temp_env, &ctx, f_ty, budget)?;
+                // Impredicative Prop allows arbitrary field universes; predicative Type u requires f_lvl <= result_level.
+                if !ind_is_always_prop && !level_leq(&f_lvl, &result_level, budget)? {
+                    return Err(KernelErrorV2::InvalidCtor {
+                        id: ctor.id,
+                        detail: format!("field {} universe exceeds inductive result universe", f_idx),
+                    });
+                }
+                if !level_is_always_zero(&f_lvl, budget)? {
+                    has_non_prop_non_param_field = true;
+                }
+
+                // Strict positivity check.
+                if let Some(rf) = check_strict_positivity(
+                    &temp_env,
+                    &ctx,
+                    ind.id,
+                    ctor.id,
+                    ind.level_params,
+                    num_params,
+                    num_indices,
+                    f_idx as u32,
+                    f_ty,
+                    budget,
+                )? {
+                    rec_fields.push(rf);
+                }
+
+                ctx.push(LocalEntry {
+                    ty: f_ty.clone(),
+                    val: None,
+                });
+            }
+
+            // Check return type is `I.{Param(0), ...} param_0 ... param_{p-1} idx_0 ... idx_{m-1}`.
+            let ret_whnf = whnf_with_ctx(&temp_env, &ctx, &ret_ty, budget)?;
+            let (ret_head, ret_args) = ret_whnf.collect_app_spine();
+            match ret_head {
+                Term::Const(cid, lvls) if *cid == ind.id => {
+                    if lvls.len() != ind.level_params as usize {
+                        return Err(KernelErrorV2::InvalidCtor {
+                            id: ctor.id,
+                            detail: format!("constructor return level arity mismatch"),
+                        });
+                    }
+                    for (lp_i, l) in lvls.iter().enumerate() {
+                        if !level_eq(l, &Level::Param(lp_i as u32), budget)? {
+                            return Err(KernelErrorV2::InvalidCtor {
+                                id: ctor.id,
+                                detail: format!("constructor return level must be Param({})", lp_i),
+                            });
+                        }
+                    }
+                }
+                _ => {
+                    return Err(KernelErrorV2::InvalidCtor {
+                        id: ctor.id,
+                        detail: format!("constructor return head must be inductive {}", ind.id),
+                    });
+                }
+            }
+            if ret_args.len() != num_params + num_indices as usize {
+                return Err(KernelErrorV2::InvalidCtor {
+                    id: ctor.id,
+                    detail: format!("constructor return arg count mismatch"),
+                });
+            }
+            let num_fields = field_binders.len();
+            for p_i in 0..num_params {
+                let expected_var = Term::Var((num_fields + (num_params - 1 - p_i)) as u32);
+                if !is_def_eq_with_ctx(&temp_env, &ctx, ret_args[p_i], &expected_var, budget)? {
+                    return Err(KernelErrorV2::InvalidCtor {
+                        id: ctor.id,
+                        detail: format!("constructor return param {} does not match binder", p_i),
+                    });
+                }
+            }
+            let ret_indices: Vec<Term> = ret_args[num_params..].iter().map(|&t| t.clone()).collect();
+
+            let info = CtorInfo {
+                ind_id: ind.id,
+                ctor_idx: ctor_idx as u32,
+                num_params: ind.num_params,
+                num_fields: field_binders.len() as u32,
+                fields: field_binders.to_vec(),
+                rec_fields,
+                ret_indices,
+            };
+            parsed_ctors.push((ctor.clone(), info, has_non_prop_non_param_field));
+        }
+
+        // Lean-4-aligned large elimination criterion:
+        // If `result_level` can be `0` (`Prop`), large elimination is allowed ONLY for
+        // subsingletons (0 constructors, or 1 constructor whose non-param fields are all Props).
+        let allows_large_elim = if !ind_can_be_prop {
+            true
+        } else if parsed_ctors.is_empty() {
+            true
+        } else if parsed_ctors.len() == 1 {
+            !parsed_ctors[0].2
+        } else {
+            false
+        };
+
+        // Synthesize recursor type `I.rec`.
+        let (rec_level_params, rec_ty) = synthesize_recursor_type(
+            &ind,
+            param_binders,
+            index_binders,
+            &parsed_ctors,
+            allows_large_elim,
+            budget,
+        )?;
+
+        // Commit inductive, constructors, and recursor into `self`.
+        self.insert_raw(DeclV2 {
+            id: ind.id,
+            name: ind.name.clone(),
+            level_params: ind.level_params,
+            level_constraints: ind.level_constraints.clone(),
+            taint: ind.taint,
+            totality: Totality::Total,
+            precond: ind.precond.clone(),
+            stratum: ind.stratum,
+            ty: ind.ty.clone(),
+            kind: DeclKindV2::Inductive(InductiveInfo {
+                num_params: ind.num_params,
+                num_indices,
+                result_level,
+                allows_large_elim,
+                ctor_ids: ctor_ids.clone(),
+                rec_id: ind.rec_id,
+            }),
+        })?;
+
+        for (ctor, cinfo, _) in parsed_ctors {
+            self.insert_raw(DeclV2 {
+                id: ctor.id,
+                name: ctor.name,
+                level_params: ind.level_params,
+                level_constraints: ind.level_constraints.clone(),
+                taint: ind.taint,
+                totality: Totality::Total,
+                precond: ind.precond.clone(),
+                stratum: ind.stratum,
+                ty: ctor.ty,
+                kind: DeclKindV2::Ctor(cinfo),
+            })?;
+        }
+
+        let major_arg_pos = num_params + 1 + ctor_ids.len() + num_indices as usize;
+        self.insert_raw(DeclV2 {
+            id: ind.rec_id,
+            name: ind.rec_name,
+            level_params: rec_level_params,
+            level_constraints: ind.level_constraints,
+            taint: ind.taint,
+            totality: Totality::Total,
+            precond: ind.precond,
+            stratum: ind.stratum,
+            ty: rec_ty,
+            kind: DeclKindV2::Recursor(RecInfo {
+                ind_id: ind.id,
+                num_params: ind.num_params,
+                num_indices,
+                num_minors: ctor_ids.len() as u32,
+                allows_large_elim,
+                major_arg_pos,
+                ctor_ids,
+            }),
+        })?;
+
+        Ok(())
+    }
+}
+
+fn split_pi_to_sort(
+    env: &Env,
+    ty: &Term,
+    budget: &mut KernelBudget,
+) -> Result<(Vec<(RoleSlot, Term)>, Level), KernelErrorV2> {
+    let mut binders = Vec::new();
+    let mut ctx = Vec::new();
+    let mut cur = ty.clone();
+    loop {
+        match whnf_with_ctx(env, &ctx, &cur, budget)? {
+            Term::Pi { role, dom, cod } => {
+                binders.push((role, (*dom).clone()));
+                ctx.push(LocalEntry {
+                    ty: (*dom).clone(),
+                    val: None,
+                });
+                cur = *cod;
+            }
+            Term::Sort(l) => return Ok((binders, l)),
+            _ => return Err(KernelErrorV2::NotASort),
+        }
+    }
+}
+
+fn split_all_pis(
+    env: &Env,
+    ty: &Term,
+    budget: &mut KernelBudget,
+) -> Result<(Vec<(RoleSlot, Term)>, Term), KernelErrorV2> {
+    let mut binders = Vec::new();
+    let mut ctx = Vec::new();
+    let mut cur = ty.clone();
+    loop {
+        match whnf_with_ctx(env, &ctx, &cur, budget)? {
+            Term::Pi { role, dom, cod } => {
+                binders.push((role, (*dom).clone()));
+                ctx.push(LocalEntry {
+                    ty: (*dom).clone(),
+                    val: None,
+                });
+                cur = *cod;
+            }
+            other => return Ok((binders, other)),
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn check_strict_positivity(
+    env: &Env,
+    ctx: &[LocalEntry],
+    ind_id: ConstId,
+    ctor_id: ConstId,
+    ind_level_params: u32,
+    num_params: usize,
+    num_indices: u32,
+    field_idx: u32,
+    field_ty: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<RecFieldInfo>, KernelErrorV2> {
+    let mut inner_binders: Vec<(RoleSlot, Term)> = Vec::new();
+    let mut local_ctx = ctx.to_vec();
+    let mut cur = field_ty.clone();
+
+    loop {
+        let w = whnf_with_ctx(env, &local_ctx, &cur, budget)?;
+        match w {
+            Term::Pi { role, dom, cod } => {
+                // `ind_id` MUST NOT appear negatively (in any domain of a field's Pi telescope).
+                if dom.mentions_const(ind_id, budget)? {
+                    return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+                }
+                inner_binders.push((role, (*dom).clone()));
+                local_ctx.push(LocalEntry {
+                    ty: (*dom).clone(),
+                    val: None,
+                });
+                cur = *cod;
+            }
+            other => {
+                let (head, args) = other.collect_app_spine();
+                match head {
+                    Term::Const(cid, lvls) if *cid == ind_id => {
+                        if lvls.len() != ind_level_params as usize
+                            || args.len() != num_params + num_indices as usize
+                        {
+                            return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+                        }
+                        for &arg in &args {
+                            if arg.mentions_const(ind_id, budget)? {
+                                return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+                            }
+                        }
+                        let target_indices: Vec<Term> =
+                            args[num_params..].iter().map(|&t| t.clone()).collect();
+                        return Ok(Some(RecFieldInfo {
+                            field_idx,
+                            binder_count: inner_binders.len() as u32,
+                            binders: inner_binders,
+                            target_indices,
+                        }));
+                    }
+                    _ => {
+                        if other.mentions_const(ind_id, budget)? {
+                            return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+                        }
+                        return Ok(None);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Synthesize the full dependent recursor type `I.rec` (supporting `Sum`, `Nat`, `Eq`, etc.).
+fn synthesize_recursor_type(
+    ind: &InductiveInputV2,
+    param_binders: &[(RoleSlot, Term)],
+    index_binders: &[(RoleSlot, Term)],
+    parsed_ctors: &[(CtorInputV2, CtorInfo, bool)],
+    allows_large_elim: bool,
+    budget: &mut KernelBudget,
+) -> Result<(u32, Term), KernelErrorV2> {
+    let num_params = param_binders.len();
+    let num_indices = index_binders.len();
+    let num_minors = parsed_ctors.len();
+
+    // If large elimination is allowed, add one extra motive universe parameter at index `0`
+    // and shift the inductive's universe parameters by `+1`.
+    let (rec_level_params, motive_lvl, ind_lvls): (u32, Level, Vec<Level>) = if allows_large_elim {
+        let ls = (0..ind.level_params)
+            .map(|i| Level::Param(i + 1))
+            .collect();
+        (ind.level_params + 1, Level::Param(0), ls)
+    } else {
+        let ls = (0..ind.level_params).map(Level::Param).collect();
+        (ind.level_params, Level::Zero, ls)
+    };
+
+    let lift_levels = |t: &Term, b: &mut KernelBudget| -> Result<Term, KernelErrorV2> {
+        if allows_large_elim && ind.level_params > 0 {
+            t.subst_levels(&ind_lvls, b)
+        } else {
+            Ok(t.clone())
+        }
+    };
+
+    // Context layout inside final return type:
+    // `[params (P), motive (1), minors (C), indices (M), major (1)]`
+    // Target: `motive idx_0 ... idx_{M-1} major`
+    let motive_db_in_ret = (num_minors + num_indices + 1) as u32;
+    let mut ret_app = Term::Var(motive_db_in_ret);
+    for m_i in 0..num_indices {
+        ret_app = Term::app(ret_app, Term::Var((num_indices - m_i) as u32));
+    }
+    ret_app = Term::app(ret_app, Term::Var(0));
+
+    // Major premise type in context `[params (P), motive (1), minors (C), indices (M)]`:
+    // `I.{ind_lvls} p_0 ... p_{P-1} idx_0 ... idx_{M-1}`
+    let mut major_ty = Term::Const(ind.id, ind_lvls.clone());
+    for p_i in 0..num_params {
+        let db = (num_indices + num_minors + 1 + (num_params - 1 - p_i)) as u32;
+        major_ty = Term::app(major_ty, Term::Var(db));
+    }
+    for m_i in 0..num_indices {
+        let db = (num_indices - 1 - m_i) as u32;
+        major_ty = Term::app(major_ty, Term::Var(db));
+    }
+
+    let mut body = Term::pi(RoleSlot::Elim, major_ty, ret_app);
+
+    // Wrap index binders `idx_0 ... idx_{M-1}` (shifted past `motive (1) + minors (C)`).
+    for m_i in (0..num_indices).rev() {
+        let (role, ref idx_dom) = index_binders[m_i];
+        let lifted = lift_levels(idx_dom, budget)?;
+        let shifted = lifted.shift((1 + num_minors) as u32, m_i as u32, budget)?;
+        body = Term::pi(role, shifted, body);
+    }
+
+    // Wrap minor premise binders `minor_0 ... minor_{C-1}` in reverse order.
+    for c_i in (0..num_minors).rev() {
+        let (ref ctor, ref cinfo, _) = parsed_ctors[c_i];
+        let num_fields = cinfo.fields.len();
+        let num_rec = cinfo.rec_fields.len();
+        let prior_minors = c_i; // binders between params and this minor: `motive (1) + prior_minors`
+        let shift_past_motive_minors = (1 + prior_minors) as u32;
+
+        // Inside minor_c, context is `[params (P), motive (1), minors (c_i), fields (F), ihs (R)]`.
+        // Minor return type: `motive ret_idx_0 ... ret_idx_{M-1} (Ctor params fields)`
+        let motive_db = (num_rec + num_fields + prior_minors) as u32;
+        let mut minor_ret = Term::Var(motive_db);
+        for ret_idx in &cinfo.ret_indices {
+            let lifted = lift_levels(ret_idx, budget)?;
+            // `ret_idx` lives in `[params, fields]`; shift params past `motive + prior_minors`, then shift all past `ihs`.
+            let s1 = lifted.shift(shift_past_motive_minors, num_fields as u32, budget)?;
+            let s2 = s1.shift(num_rec as u32, 0, budget)?;
+            minor_ret = Term::app(minor_ret, s2);
+        }
+        let mut ctor_app = Term::Const(ctor.id, ind_lvls.clone());
+        for p_i in 0..num_params {
+            let db = (num_rec + num_fields + prior_minors + 1 + (num_params - 1 - p_i)) as u32;
+            ctor_app = Term::app(ctor_app, Term::Var(db));
+        }
+        for f_i in 0..num_fields {
+            let db = (num_rec + (num_fields - 1 - f_i)) as u32;
+            ctor_app = Term::app(ctor_app, Term::Var(db));
+        }
+        minor_ret = Term::app(minor_ret, ctor_app);
+
+        // Wrap IH binders for each recursive field in reverse order.
+        let mut minor_ty = minor_ret;
+        for (r_pos, rf) in cinfo.rec_fields.iter().enumerate().rev() {
+            let k = rf.binder_count as usize;
+            // Inside IH type, context is `[params, motive, prior_minors, fields, prev_ihs (r_pos), inner_binders (k)]`.
+            let motive_db_ih = (k + r_pos + num_fields + prior_minors) as u32;
+            let mut ih_ret = Term::Var(motive_db_ih);
+            for t_idx in &rf.target_indices {
+                let lifted = lift_levels(t_idx, budget)?;
+                // `t_idx` lives in `[params, fields_0..field_idx, inner_binders]`.
+                // Shift `fields_before` past `fields_after + prev_ihs`, shift `params` past `motive + prior_minors`.
+                let fields_after = num_fields - (rf.field_idx as usize);
+                let s0 = lifted.shift(
+                    (fields_after + r_pos) as u32,
+                    k as u32,
+                    budget,
+                )?;
+                let s1 = s0.shift(
+                    shift_past_motive_minors,
+                    (k + r_pos + num_fields) as u32,
+                    budget,
+                )?;
+                ih_ret = Term::app(ih_ret, s1);
+            }
+            let field_db = (k + r_pos + (num_fields - 1 - rf.field_idx as usize)) as u32;
+            let mut field_call = Term::Var(field_db);
+            for b in (0..k).rev() {
+                field_call = Term::app(field_call, Term::Var(b as u32));
+            }
+            ih_ret = Term::app(ih_ret, field_call);
+
+            // Wrap inner binders of the recursive field.
+            let mut ih_ty = ih_ret;
+            for (b_i, (b_role, b_dom)) in rf.binders.iter().enumerate().rev() {
+                let lifted = lift_levels(b_dom, budget)?;
+                let fields_after = num_fields - (rf.field_idx as usize);
+                let s0 = lifted.shift((fields_after + r_pos) as u32, b_i as u32, budget)?;
+                let s1 = s0.shift(
+                    shift_past_motive_minors,
+                    (b_i + r_pos + num_fields) as u32,
+                    budget,
+                )?;
+                ih_ty = Term::pi(*b_role, s1, ih_ty);
+            }
+            minor_ty = Term::pi(RoleSlot::Premise, ih_ty, minor_ty);
+        }
+
+        // Wrap field binders `f_0 ... f_{F-1}` in reverse order.
+        for f_i in (0..num_fields).rev() {
+            let (f_role, ref f_dom) = cinfo.fields[f_i];
+            let lifted = lift_levels(f_dom, budget)?;
+            let shifted = lifted.shift(shift_past_motive_minors, f_i as u32, budget)?;
+            minor_ty = Term::pi(f_role, shifted, minor_ty);
+        }
+
+        body = Term::pi(RoleSlot::Premise, minor_ty, body);
+    }
+
+    // Build motive type in context `[params (P)]`:
+    // `Pi idx_0 ... idx_{M-1}, (I.{ind_lvls} params indices) -> Sort motive_lvl`.
+    let mut ind_app_for_motive = Term::Const(ind.id, ind_lvls.clone());
+    for p_i in 0..num_params {
+        let db = (num_indices + (num_params - 1 - p_i)) as u32;
+        ind_app_for_motive = Term::app(ind_app_for_motive, Term::Var(db));
+    }
+    for m_i in 0..num_indices {
+        let db = (num_indices - 1 - m_i) as u32;
+        ind_app_for_motive = Term::app(ind_app_for_motive, Term::Var(db));
+    }
+    let mut motive_ty = Term::pi(RoleSlot::Elim, ind_app_for_motive, Term::Sort(motive_lvl));
+    for m_i in (0..num_indices).rev() {
+        let (role, ref idx_dom) = index_binders[m_i];
+        let lifted = lift_levels(idx_dom, budget)?;
+        motive_ty = Term::pi(role, lifted, motive_ty);
+    }
+
+    body = Term::pi(RoleSlot::Motive, motive_ty, body);
+
+    // Wrap parameter binders `p_0 ... p_{P-1}` in reverse order.
+    for p_i in (0..num_params).rev() {
+        let (role, ref p_dom) = param_binders[p_i];
+        let lifted = lift_levels(p_dom, budget)?;
+        body = Term::pi(role, lifted, body);
+    }
+
+    Ok((rec_level_params, body))
+}

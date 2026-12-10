@@ -19,12 +19,15 @@ fn op0_manifest() {
     let v = call(0, "{}");
     assert_eq!(v.get("ok"), Some(&V::Bool(true)));
     assert_eq!(v.str("engine"), Some("daoli-seed"));
-    assert_eq!(v.str("canon_version"), Some("04c-first-principles"));
+    assert_eq!(v.str("canon_version"), Some("05-wen4-first-principles"));
+    assert_eq!(v.str("trace_model"), Some("FullGlyphDelta"));
     assert_eq!(v.get("axioms").and_then(|x| x.usize().ok()), Some(0));
-    assert_eq!(v.list("s0_atoms").len(), 14);
+    assert_eq!(v.list("s0_atoms").len(), 16);
+    assert_eq!(v.list("l0_plus_atoms").len(), 2);
     assert_eq!(v.list("four_walls").len(), 4);
+    assert_eq!(v.list("four_wall_guardrail").len(), 5);
     assert_eq!(v.list("scale_subops").len(), 4);
-    assert_eq!(v.list("ops").len(), 8);
+    assert_eq!(v.list("ops").len(), 14);
 }
 
 #[test]

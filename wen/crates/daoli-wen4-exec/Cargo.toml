@@ -1,0 +1,11 @@
+[workspace]
+
+[package]
+name = "daoli-wen4-exec"
+version = "4.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Bracketless Wen 4.0 Track B (立运曰) compiler to deterministic zero-import, zero-float wasm32"
+
+[lib]
+crate-type = ["rlib"]

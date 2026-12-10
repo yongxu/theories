@@ -3,6 +3,7 @@ import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
 import Dao.Analysis.Synthesis
 import Dao.Analysis.QuantitativeLift
+import Dao.Analysis.RationalStochasticSlice
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -23,4 +24,8 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   enrichment (Lift 1) vs. finite Markov kernel enrichment (Lift 2: copy non-naturality,
   Chapman–Kolmogorov vs. idempotent max-product, `ε`-approximate quotients & `ε = 0` exact collapse,
   annealed Ville reserve radius `η* = e^μ - 1`, and dual non-entailment boundaries).
+- `Dao.Analysis.RationalStochasticSlice`: independent tensor vs. correlated joint separation
+  (exact `TV = 1/2`), exact rational finite-simplex `F5` soundness bridge (`ratPushKernelSound`,
+  `ratProdDistSound`, `ratTvDistSound`, `ratEpsQuotientCheckSound`, `ratSupermartingaleCheckSound`),
+  and exact rational classical Bayesian recovery (`ratBayesRecoverSound`).
 -/
