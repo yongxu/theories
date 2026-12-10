@@ -147,6 +147,11 @@ const steps = [
     args: ["--no-maglev", "wen/tests/test_wen4_workbench.mjs"],
   },
   {
+    name: "wen4-split-witness-drift-ladder",
+    cmd: nodeBin,
+    args: ["--test", "wen/tests/test_split_witness_workbench.mjs"],
+  },
+  {
     name: "daoli-wen4-exec-node-wasm",
     cmd: nodeBin,
     args: ["--no-maglev", "wen/crates/daoli-wen4-exec/tests/verify_node_wasm.mjs"],

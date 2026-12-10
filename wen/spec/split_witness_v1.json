@@ -1,0 +1,225 @@
+{
+  "schema_version": "split_witness_v1",
+  "title": "分裂见证线格式 v1（同观异果 · 只提不写）· split_witness_v1 proposal-only wire format",
+  "status": "proposal_only_wire_contract",
+  "epistemic_status": "unmapped_yet",
+  "purpose": "One shared wire format for a pair of observations that agree on the coarse view and on the action history yet differ in whether the outcome stays live. Producers (mirror open locus, compound lens, MAB1 private monitor, a person) nominate such a pair; stateless Op 15 `drift_ladder` reads it as caller data and answers with a proposal. Nothing is ever written into a session, the kernel or the solver.",
+  "invariants": {
+    "proposal_only": true,
+    "never_auto_commits_to_session": true,
+    "never_enters_kernel_or_solver": true,
+    "consumer": "daoli-seed live_engine Op 15 action `drift_ladder` (stateless; gluing cover passed as None, so Op 15 solves its default consistent cover)",
+    "rust_mirror_types": [
+      "daoli_seed::endogenous_genesis::SlicedTransitionTrace",
+      "daoli_seed::endogenous_genesis::EndogenousSplitWitness"
+    ],
+    "lean_reading": [
+      "Dao.Core.Observation.agreeRefutesClosedCert",
+      "Dao.Core.AttentionAndCompression.decompressionRestoresLostDistinction",
+      "Dao.Core.AttentionAndCompression.novelDriftRequiresEndogenousGenesis"
+    ],
+    "lean_anchor": "Dao.Core.Openness.endogenousGenesisOfAgreeWitness",
+    "lean_anchor_reading": "from one agreeRefutesClosedCert triple and a sound probe: every coarse-closed certificate fails, endogenousSigmaGenesis breaks SealingConstraint, and the opened stage separates the pair; Op 15's ESCALATE_ENDOGENOUS_GENESIS proposal is a reading of this theorem, not a check of its premises",
+    "lean_reading_status": "names only: the wire format does not check these theorems' premises; applying a theorem to a logged pair is a recognition, never a certificate",
+    "boundary_guards_required": [
+      "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "schema_version",
+      "proposal_only",
+      "never_auto_commits_to_session",
+      "source",
+      "epistemic_status",
+      "boundary_guards",
+      "trace_a",
+      "trace_b",
+      "context_note"
+    ],
+    "properties": {
+      "schema_version": { "const": "split_witness_v1" },
+      "proposal_only": { "const": true },
+      "never_auto_commits_to_session": { "const": true },
+      "source": { "enum": ["mirror_open_locus", "compound_lens", "mab1_private_monitor", "manual"] },
+      "epistemic_status": { "const": "unmapped_yet" },
+      "boundary_guards": {
+        "type": "array",
+        "items": { "enum": ["NEVER_CERTIFIED_BY_FINITE_LOGS", "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"] },
+        "minItems": 2,
+        "maxItems": 2,
+        "uniqueItems": true
+      },
+      "trace_a": { "$ref": "#/definitions/sliced_trace" },
+      "trace_b": { "$ref": "#/definitions/sliced_trace" },
+      "context_note": { "type": "string" },
+      "from_domain": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional. Domain name Op 15 uses when it drafts a 立开维曰 clause; the adapter defaults it to 观域."
+      }
+    },
+    "definitions": {
+      "sliced_trace": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["coarse_obs", "action_history", "constituent_slices", "outcome_live"],
+        "properties": {
+          "coarse_obs": { "type": "string", "minLength": 1 },
+          "action_history": { "type": "array", "items": { "type": "string" } },
+          "constituent_slices": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": "string" }
+          },
+          "outcome_live": { "type": "boolean" },
+          "state_label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Optional. SlicedTransitionTrace needs distinct non-empty labels; the adapter fills 迹甲 / 迹乙 when absent."
+          }
+        }
+      }
+    }
+  },
+  "split_conditions": {
+    "description": "Beyond the schema, a witness must actually be a split, matching the pair test in run_drift_escalation_ladder.",
+    "rules": [
+      "trace_a.coarse_obs == trace_b.coarse_obs",
+      "trace_a.action_history == trace_b.action_history (same length, same order)",
+      "trace_a.outcome_live != trace_b.outcome_live",
+      "if both state_label are given they differ"
+    ],
+    "reject_codes": {
+      "E-SPLIT-WITNESS-PARSE": "input is not valid JSON",
+      "E-SPLIT-WITNESS-INVALID": "schema violation: wrong version, flipped proposal/commit flags, unknown source, missing or extra boundary guards, wrong types, unknown fields",
+      "E-SPLIT-WITNESS-NOT-A-SPLIT": "views or histories differ, or outcomes agree"
+    }
+  },
+  "adapter_to_op15": {
+    "action": "drift_ladder",
+    "from_domain": "witness.from_domain, else the caller's value, else 观域",
+    "base_fields": "caller's list, else the sorted union of constituent_slices keys of both traces",
+    "traces": "[trace_a, trace_b] with state_label filled (迹甲 / 迹乙) when absent",
+    "strict_s1": true,
+    "next_stage_index": "caller's value, at least 1",
+    "outcomes": {
+      "DECOMPRESS_LOCALIZED": "some existing constituent slice differs: the split is localized by decompression; no dimension is proposed",
+      "ESCALATE_ENDOGENOUS_GENESIS": "every existing slice agrees yet the outcomes differ: Op 15 drafts a 立开维曰 clause, returned as a proposal for a person to copy in or ignore"
+    },
+    "without_wasm": "verified: false, engine_mode: WASM_UNAVAILABLE, epistemic_status: unmapped_yet; the JS pair comparison is shown as an unverified reading, gluing_status is 'unverified' and never 'preserved'"
+  },
+  "canonical_examples": [
+    {
+      "id": "SW1-mirror-open-locus",
+      "expected_stage": "ESCALATE_ENDOGENOUS_GENESIS",
+      "witness": {
+        "schema_version": "split_witness_v1",
+        "proposal_only": true,
+        "never_auto_commits_to_session": true,
+        "source": "mirror_open_locus",
+        "epistemic_status": "unmapped_yet",
+        "boundary_guards": ["NEVER_CERTIFIED_BY_FINITE_LOGS", "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"],
+        "from_domain": "器",
+        "trace_a": {
+          "state_label": "冷瓷杯",
+          "coarse_obs": "同储同耗",
+          "action_history": ["握"],
+          "constituent_slices": { "储": "足", "耗": "稳", "位": "正" },
+          "outcome_live": true
+        },
+        "trace_b": {
+          "state_label": "烫瓷杯",
+          "coarse_obs": "同储同耗",
+          "action_history": ["握"],
+          "constituent_slices": { "储": "足", "耗": "稳", "位": "正" },
+          "outcome_live": false
+        },
+        "context_note": "mirror reported an open locus: every slice it reads agrees, the outcomes do not; no existing slice explains the split."
+      }
+    },
+    {
+      "id": "SW2-compound-lens-order-pair",
+      "expected_stage": "DECOMPRESS_LOCALIZED",
+      "expected_drifted_slices": ["序"],
+      "witness": {
+        "schema_version": "split_witness_v1",
+        "proposal_only": true,
+        "never_auto_commits_to_session": true,
+        "source": "compound_lens",
+        "epistemic_status": "unmapped_yet",
+        "boundary_guards": ["NEVER_CERTIFIED_BY_FINITE_LOGS", "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"],
+        "trace_a": {
+          "state_label": "牛奶",
+          "coarse_obs": "字集:奶·牛",
+          "action_history": ["读"],
+          "constituent_slices": { "字": "奶·牛", "序": "牛奶" },
+          "outcome_live": true
+        },
+        "trace_b": {
+          "state_label": "奶牛",
+          "coarse_obs": "字集:奶·牛",
+          "action_history": ["读"],
+          "constituent_slices": { "字": "奶·牛", "序": "奶牛" },
+          "outcome_live": false
+        },
+        "context_note": "the read-only lens nominated an AB/BA pair and a person confirmed the outcomes; order is an existing slice, so the split is localized, not a new dimension."
+      }
+    },
+    {
+      "id": "SW3-mab1-private-monitor",
+      "expected_stage": "ESCALATE_ENDOGENOUS_GENESIS",
+      "witness": {
+        "schema_version": "split_witness_v1",
+        "proposal_only": true,
+        "never_auto_commits_to_session": true,
+        "source": "mab1_private_monitor",
+        "epistemic_status": "unmapped_yet",
+        "boundary_guards": ["NEVER_CERTIFIED_BY_FINITE_LOGS", "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"],
+        "from_domain": "共治",
+        "trace_a": {
+          "coarse_obs": "公报皆合规",
+          "action_history": ["察", "报"],
+          "constituent_slices": { "公察": "合规", "账": "平" },
+          "outcome_live": true
+        },
+        "trace_b": {
+          "coarse_obs": "公报皆合规",
+          "action_history": ["察", "报"],
+          "constituent_slices": { "公察": "合规", "账": "平" },
+          "outcome_live": false
+        },
+        "context_note": "the public monitor sees the same reports and books in both runs, yet one run collapses; a private correlation probe is a candidate new dimension, proposed only."
+      }
+    }
+  ],
+  "tampered_example": {
+    "id": "SW-T1-flipped-commit-flag",
+    "expected_reject_code": "E-SPLIT-WITNESS-INVALID",
+    "note": "SW1 with never_auto_commits_to_session set to false and one boundary guard dropped",
+    "witness": {
+      "schema_version": "split_witness_v1",
+      "proposal_only": true,
+      "never_auto_commits_to_session": false,
+      "source": "mirror_open_locus",
+      "epistemic_status": "unmapped_yet",
+      "boundary_guards": ["NEVER_CERTIFIED_BY_FINITE_LOGS"],
+      "trace_a": {
+        "coarse_obs": "同储同耗",
+        "action_history": ["握"],
+        "constituent_slices": { "储": "足", "耗": "稳", "位": "正" },
+        "outcome_live": true
+      },
+      "trace_b": {
+        "coarse_obs": "同储同耗",
+        "action_history": ["握"],
+        "constituent_slices": { "储": "足", "耗": "稳", "位": "正" },
+        "outcome_live": "false"
+      },
+      "context_note": "tampered"
+    }
+  }
+}

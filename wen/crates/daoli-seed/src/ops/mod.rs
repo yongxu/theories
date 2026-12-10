@@ -956,7 +956,7 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
                 glyph: glyph.clone(),
                 utf8_span: *span,
                 operator_kind: String::from("L1.TanYunGrowLeaf(探蕴长叶)"),
-                dao_anchor: String::from("Dao.Core.Observation.Refines"),
+                dao_anchor: String::from("Dao.Core.Observation.wideningRefinesSeparates"),
                 pre_digest64,
                 polarity: InfoPolarity::RefineSplit,
                 verdict: EpistemicVerdict::Ding,

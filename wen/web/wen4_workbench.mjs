@@ -62,14 +62,15 @@ const CANON_05_OPS = Object.freeze({
   '益': { sig: '(+) : Scale -> Scale -> Scale', anchor: 'Dao.Core.OrderedScale.add', roots: ['ScaleRoot'], pol: '≡', rank: 0 },
   '损': { sig: '(-) : Nat/Scale truncated sub', anchor: 'Dao.Core.OrderedScale.sub', roots: ['ScaleRoot'], pol: '▼', rank: 0 },
   '不逾': { sig: '(≤) : Scale -> Scale -> Prop', anchor: 'Dao.Core.OrderedScale.le', roots: ['ScaleRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
-  '逾': { sig: '(>) : Scale -> Scale -> Prop', anchor: 'Dao.Core.OrderedScale.lt', roots: ['ScaleRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
+  // 逾 is strict over a possibly non-total order (canon.rs: 合(不逾(乙, 甲), 异(甲, 乙))), not ¬(a ≤ b); OrderedScale has no lt field.
+  '逾': { sig: '逾 a b := b ≤ a ∧ a ≠ b : Scale -> Scale -> Prop', anchor: 'Dao.Core.Persistence.OrderedScale.le', roots: ['ScaleRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
   '一': { sig: '1 : DiscreteMinUnit', anchor: 'Dao.Core.OrderedScale.one', roots: ['ScaleRoot'], pol: '≡', rank: 0 },
   '述': { sig: 'Quote_{v < n} : Sort v -> Code_n', anchor: 'Dao.Core.QuoteSeam.wellStratified', roots: ['TaintRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
   '愿': { sig: 'StanceCap [S3]', anchor: 'Dao.Core.ParamIndep.notEntails', roots: ['TaintRoot', 'ClaimRoot'], pol: '◇', rank: 0 },
   '混': { sig: '∑ p_i μ_i (p_i ∈ BigRat)', anchor: 'Dao.Analysis.RationalStochasticSlice.convexMixDist', roots: ['StochRoot'], pol: '▼', rank: 0 },
   '并': { sig: 'μ ⊗ ν (IsIndependentProduct)', anchor: 'Dao.Analysis.RationalStochasticSlice.IsIndependentProduct', roots: ['StochRoot'], pol: '⊕', rank: 0 },
   '理': { sig: 'WallTaint::PureS1', anchor: 'Dao.Core.CoproductAndCovering.WallTaint', roots: ['TaintRoot'], pol: '≡', rank: 0 },
-  '验': { sig: 'WallTaint::S2 (验 ⊭ 常)', anchor: 'Dao.Core.SoundPrefixMonitor', roots: ['TaintRoot'], pol: '◇', rank: 0 },
+  '验': { sig: 'WallTaint::S2 (验 ⊭ 常)', anchor: 'Dao.Core.Boundaries.soundPrefixMonitorPassesBad', roots: ['TaintRoot'], pol: '◇', rank: 0 },
   '闻': { sig: 'WallTaint::U (闻不入理)', anchor: 'Dao.Core.CoproductAndCovering.WallTaint', roots: ['TaintRoot', 'LedgerRoot'], pol: '◇', rank: 0 },
   '用': { sig: 'rankedExecPromotesToTotal', anchor: 'Dao.Core.CoproductAndCovering.rankedExecPromotesToTotal', roots: ['GoalRoot', 'TaintRoot'], pol: '▲', rank: 1 },
   '运': { sig: 'StepMachine [Eff]', anchor: 'Dao.Core.CoproductAndCovering.StepMachine', roots: ['LedgerRoot', 'TaintRoot'], pol: '◇', rank: 0 },
@@ -77,14 +78,14 @@ const CANON_05_OPS = Object.freeze({
   '临': { sig: 'CounterfactualPush (Snapshot)', anchor: 'Wen4TraceSoundness.linRollbackRestoresSnapshot', roots: ['GoalRoot'], pol: '⊕', rank: 0 },
   '退临': { sig: 'CounterfactualRollback (Exact)', anchor: 'Wen4TraceSoundness.linRollbackRestoresSnapshot', roots: ['GoalRoot'], pol: '≡', rank: 1 },
   '退': { sig: 'AppendOnlyRetire (NoFalseBot)', anchor: 'Wen4TraceSoundness.retireWitnessNoFalseContradiction', roots: ['LedgerRoot', 'CausalRoot'], pol: '≡', rank: 0 },
-  '探蕴': { sig: 'RefineWindow / GrowPrecondLeaf', anchor: 'Dao.Core.Observation.refine', roots: ['WindowRoot', 'EnvRoot'], pol: '▲', rank: 1 },
-  '裂蕴': { sig: 'FiberSplit (∃ u₁ u₂, p u₁ = p u₂ ∧ f u₁ ≠ f u₂)', anchor: 'Dao.Core.Modal.FiberSplit', roots: ['WindowRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
-  '闭蕴': { sig: 'Modal.Closed (∀ u₁ u₂, p u₁ = p u₂ -> f u₁ = f u₂)', anchor: 'Dao.Core.Modal.Closed', roots: ['WindowRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
+  '探蕴': { sig: 'RefineWindow / GrowPrecondLeaf (AgreeWide ⊑ AgreeCoarse 分离裂对)', anchor: 'Dao.Core.Observation.wideningRefinesSeparates', roots: ['WindowRoot', 'EnvRoot'], pol: '▲', rank: 1 },
+  '裂蕴': { sig: 'FiberSplit (∃ u₁ u₂, p u₁ = p u₂ ∧ f u₁ ≠ f u₂)', anchor: 'Dao.Core.Observation.FiberSplit', roots: ['WindowRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
+  '闭蕴': { sig: 'Closed (∀ u₁ u₂, p u₁ = p u₂ -> f u₁ = f u₂)', anchor: 'Dao.Core.Observation.Closed', roots: ['WindowRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
   '算得': { sig: 'F3_BigRat_Simplex -> LCF_uCIC_Term', anchor: 'Dao.Core.OrderedScale', roots: ['ScaleRoot', 'GoalRoot'], pol: '▲', rank: 1 },
   '合证': { sig: 'And.intro : P -> Q -> P ∧ Q', anchor: 'Dao.Core.Product.intro', roots: ['GoalRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
-  '先': { sig: 'Prec a b (CausalPoset)', anchor: 'Dao.Core.CausalPosetAndFeedback.CausalPoset', roots: ['CausalRoot', 'ScaleRoot'], pol: '⊕', rank: 0 },
+  '先': { sig: 'Prec a b (CausalPoset)', anchor: 'Dao.Core.CausalPosetAndFeedback.CausalEventNet', roots: ['CausalRoot', 'ScaleRoot'], pol: '⊕', rank: 0 },
   '隔': { sig: 'Spacelike a b (¬Prec a b ∧ ¬Prec b a)', anchor: 'Dao.Core.CausalPosetAndFeedback.Spacelike', roots: ['CausalRoot', 'ClaimRoot'], pol: '≡', rank: 0 },
-  '互饲': { sig: 'CyclicFeedbackLoop (g₁·g₂ < 1)', anchor: 'Dao.Core.CausalPosetAndFeedback.cyclicFeedbackSmallGainUniqueFixedPoint', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
+  '互饲': { sig: 'IntGainFeedback (n₁·n₂ < d²) -> 一致先验上界', anchor: 'Dao.Core.CausalPosetAndFeedback.discreteSmallGainUniformBound', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
   '对易': { sig: '[A, B] = A·B - B·A (Q(√2, i))', anchor: 'Dao.Analysis.QuantumExactSlice.pauliXZNonCommuting', roots: ['ClaimRoot', 'CausalRoot'], pol: '⚡', rank: 1 },
   '扰测': { sig: 'Lüders(ρ, P_k) + BackActionWrite', anchor: 'Dao.Analysis.QuantumExactSlice.nonCommutingLudersDisturbs', roots: ['CausalRoot', 'ScaleRoot', 'ClaimRoot'], pol: '⚡', rank: 1 },
   '换位': { sig: 'A′ Type-I Commutant / Bell 2√2', anchor: 'Dao.Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace', roots: ['WindowRoot', 'AtlasRoot', 'ClaimRoot'], pol: '▼', rank: 1 },
@@ -101,10 +102,10 @@ const CANON_05_OPS = Object.freeze({
   '所': { sig: 'ImAdj(f : X -> Y) -> I × 临 push', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
   '者': { sig: 'ComprehendFiber {x // P x} -> I × 临 push', anchor: 'Dao.Core.Modal', roots: ['EnvRoot', 'ClaimRoot'], pol: '⊕', rank: 1 },
   '使': { sig: 'DoEffect(t := v) -> CausalRoot ⊗ WriteFootprint', anchor: 'Dao.Core.CausalPosetAndFeedback', roots: ['CausalRoot', 'GoalRoot'], pol: '⚡', rank: 1 },
-  '令': { sig: 'LetBindANF(x := expr) -> I × 临 local', anchor: 'Wen4TraceSoundness.FocusStack', roots: ['EnvRoot', 'CausalRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
+  '令': { sig: 'LetBindANF(x := expr) -> I × 临 local', anchor: 'SeedMachineSoundness.FocusStack', roots: ['EnvRoot', 'CausalRoot', 'GoalRoot'], pol: '⊕', rank: 1 },
   '以': { sig: 'MediateWith(介/器) -> CloseHorizon', anchor: 'Dao.Core.Product', roots: ['EnvRoot', 'ClaimRoot'], pol: '▲', rank: 1 },
   '于': { sig: 'CarrierAnchor(域/境) -> WriteFootprint', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'WindowRoot'], pol: '≡', rank: 1 },
-  '其': { sig: 'ResolveFocus(I × 临) -> UniqueTop | 缺', anchor: 'Wen4TraceSoundness.FocusStack', roots: ['GoalRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
+  '其': { sig: 'ResolveFocus(I × 临) -> UniqueTop | 缺', anchor: 'SeedMachineSoundness.FocusStack', roots: ['GoalRoot', 'ClaimRoot'], pol: '◇', rank: 1 },
   '喻': { sig: 'LaxFunctor(源 -> 靶, 契 ∩, 裂 ∪, 量容)', anchor: 'Dao.Core.Observation', roots: ['EnvRoot', 'WindowRoot', 'ClaimRoot'], pol: '⋈', rank: 1 },
 });
 
@@ -1885,9 +1886,9 @@ export function evaluateDeterministicWen4(source, options = {}) {
         phiVerdict = '定';
         polarity = '⋈';
         slotUpdates.ScaleRoot = '精确 BigRat 小增益 (1/2)×(1/3) = 1/6 < 1';
-        slotUpdates.CausalRoot = '同步代数互饲闭环收敛 (唯一非负定态解)';
+        slotUpdates.CausalRoot = '同步代数互饲闭环有界 (一致先验上界 · discreteSmallGainUniformBound)';
         slotUpdates.ClaimRoot = 'g₁·g₂ < 1 -> 定';
-        infoNotes.push('Wave 1 互饲定点：精确有理小增益 1/6 < 1，唯一同步定态唯一性成立');
+        infoNotes.push('Wave 1 互饲小增益：精确有理增益乘积 1/6 < 1，得一致先验上界 (Lean 证有界；定态唯一性 unmapped_yet)');
       }
     } else if (g === '对易曰' || g === '对易') {
       const nonComm = clauseText.includes('横旋与纵旋');
@@ -2939,6 +2940,22 @@ function usizeToZhNumeral(n) {
   return [...String(n)].map((ch) => digits[Number(ch)]).join('');
 }
 
+// Every drift-ladder answer is a proposal only: Op 15 is stateless and nothing here writes into a session.
+const DRIFT_LADDER_PROPOSAL_FLAGS = Object.freeze({
+  proposal_only: true,
+  never_auto_commits_to_session: true,
+});
+
+// Without WASM Op 15 the pair comparison below is a JS reading of caller data, not a verified result:
+// it never claims a gluing status or an S2 taint, and its 立开维曰 text is an unverified draft.
+const DRIFT_LADDER_UNVERIFIED_FLAGS = Object.freeze({
+  ...DRIFT_LADDER_PROPOSAL_FLAGS,
+  verified: false,
+  engine_mode: 'WASM_UNAVAILABLE',
+  wasm_unavailable: true,
+  epistemic_status: 'unmapped_yet',
+});
+
 export function evaluateDriftEscalationLadder({
   from_domain,
   base_fields,
@@ -2947,6 +2964,7 @@ export function evaluateDriftEscalationLadder({
   next_stage_index = 1,
   callOp = null,
 }) {
+  let wasmError = null;
   if (typeof callOp === 'function') {
     try {
       const resp = callOp(15, {
@@ -2957,16 +2975,24 @@ export function evaluateDriftEscalationLadder({
         strict_s1,
         next_stage_index,
       });
-      if (resp && resp.ok === true && resp.stage) return resp;
+      if (resp && resp.ok === true && resp.stage) {
+        return { ...resp, ...DRIFT_LADDER_PROPOSAL_FLAGS, verified: true, engine_mode: 'LIVE_SEED_WASM_OP15' };
+      }
+      if (resp && resp.ok === false && resp.error_code) {
+        // A refusal from Op 15 is reported as is, but nothing in it was verified.
+        return { ...resp, ...DRIFT_LADDER_PROPOSAL_FLAGS, verified: false, engine_mode: 'LIVE_SEED_WASM_OP15' };
+      }
+      wasmError = 'E-OP15-MALFORMED-RESPONSE';
     } catch {
-      // Deterministic mirror fallback below
+      wasmError = 'E-OP15-CALL-FAILED';
     }
   }
+  const unverified = wasmError ? { ...DRIFT_LADDER_UNVERIFIED_FLAGS, wasm_error: wasmError } : DRIFT_LADDER_UNVERIFIED_FLAGS;
 
   const dom = String(from_domain ?? '').trim();
   const fields = Array.isArray(base_fields) ? base_fields.map((f) => String(f).trim()) : [];
   if (!dom || !fields.length || fields.some((f) => !f)) {
-    return { ok: false, error_code: 'E-STAGE-OPEN-INVALID' };
+    return { ok: false, error_code: 'E-STAGE-OPEN-INVALID', ...unverified };
   }
 
   const list = Array.isArray(traces) ? traces : [];
@@ -3008,6 +3034,7 @@ export function evaluateDriftEscalationLadder({
       is_yan_s2: null,
       certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
       normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+      ...unverified,
     };
   }
 
@@ -3041,6 +3068,7 @@ export function evaluateDriftEscalationLadder({
       is_yan_s2: null,
       certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
       normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+      ...unverified,
     };
   }
 
@@ -3064,10 +3092,253 @@ export function evaluateDriftEscalationLadder({
     all_old_slices_blind: true,
     split_pair: splitPair,
     synthesized_wen4: wen4Source,
-    gluing_status: 'preserved',
-    is_yan_s2: false,
+    synthesized_wen4_status: 'unverified_draft',
+    gluing_status: 'unverified',
+    is_yan_s2: null,
     certification_boundary: 'NEVER_CERTIFIED_BY_FINITE_LOGS',
     normative_boundary: 'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+    ...unverified,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// split_witness_v1 (wen/spec/split_witness_v1.json): proposal-only wire format for an
+// observed "same view, different outcome" pair. It is caller data for stateless Op 15
+// `drift_ladder`; it never enters the kernel and never commits into a session.
+// ---------------------------------------------------------------------------
+export const SPLIT_WITNESS_V1_SCHEMA_VERSION = 'split_witness_v1';
+export const SPLIT_WITNESS_V1_SOURCES = Object.freeze([
+  'mirror_open_locus',
+  'compound_lens',
+  'mab1_private_monitor',
+  'manual',
+]);
+export const SPLIT_WITNESS_V1_BOUNDARY_GUARDS = Object.freeze([
+  'NEVER_CERTIFIED_BY_FINITE_LOGS',
+  'NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS',
+]);
+const SPLIT_WITNESS_V1_REQUIRED_KEYS = Object.freeze([
+  'schema_version',
+  'proposal_only',
+  'never_auto_commits_to_session',
+  'source',
+  'epistemic_status',
+  'boundary_guards',
+  'trace_a',
+  'trace_b',
+  'context_note',
+]);
+const SPLIT_WITNESS_V1_OPTIONAL_KEYS = Object.freeze(['from_domain']);
+const SPLIT_TRACE_REQUIRED_KEYS = Object.freeze(['coarse_obs', 'action_history', 'constituent_slices', 'outcome_live']);
+const SPLIT_TRACE_OPTIONAL_KEYS = Object.freeze(['state_label']);
+export const SPLIT_WITNESS_DEFAULT_FROM_DOMAIN = '观域';
+const SPLIT_WITNESS_DEFAULT_LABELS = Object.freeze(['迹甲', '迹乙']);
+
+function isPlainRecord(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
+}
+
+function checkKeys(obj, required, optional, where, errors) {
+  for (const k of required) {
+    if (!Object.prototype.hasOwnProperty.call(obj, k)) errors.push(`${where}: missing required field '${k}'`);
+  }
+  for (const k of Object.keys(obj)) {
+    if (!required.includes(k) && !optional.includes(k)) errors.push(`${where}: unknown field '${k}'`);
+  }
+}
+
+function validateSplitTrace(tr, where, errors) {
+  if (!isPlainRecord(tr)) {
+    errors.push(`${where}: must be an object`);
+    return;
+  }
+  checkKeys(tr, SPLIT_TRACE_REQUIRED_KEYS, SPLIT_TRACE_OPTIONAL_KEYS, where, errors);
+  if (typeof tr.coarse_obs !== 'string' || !tr.coarse_obs.trim()) {
+    errors.push(`${where}.coarse_obs: must be a non-empty string`);
+  }
+  if (!Array.isArray(tr.action_history) || tr.action_history.some((a) => typeof a !== 'string')) {
+    errors.push(`${where}.action_history: must be an array of strings`);
+  }
+  if (!isPlainRecord(tr.constituent_slices)) {
+    errors.push(`${where}.constituent_slices: must be an object of string -> string`);
+  } else {
+    const entries = Object.entries(tr.constituent_slices);
+    if (!entries.length) errors.push(`${where}.constituent_slices: must name at least one slice`);
+    for (const [k, v] of entries) {
+      if (!k.trim()) errors.push(`${where}.constituent_slices: slice names must be non-empty`);
+      if (typeof v !== 'string') errors.push(`${where}.constituent_slices['${k}']: must be a string`);
+    }
+  }
+  if (typeof tr.outcome_live !== 'boolean') errors.push(`${where}.outcome_live: must be a boolean`);
+  if (Object.prototype.hasOwnProperty.call(tr, 'state_label')
+    && (typeof tr.state_label !== 'string' || !tr.state_label.trim())) {
+    errors.push(`${where}.state_label: when given, must be a non-empty string`);
+  }
+}
+
+/**
+ * Validate a `split_witness_v1` object (or its JSON text). Rejects malformed or tampered input:
+ * wrong version, flipped proposal/commit flags, unknown source, missing/extra boundary guards,
+ * wrong types, unknown fields, and pairs that are not a split (views or histories differ, or
+ * outcomes agree).
+ */
+export function validateSplitWitnessV1(input) {
+  let obj = input;
+  if (typeof input === 'string') {
+    try {
+      obj = JSON.parse(input);
+    } catch {
+      return { ok: false, error_code: 'E-SPLIT-WITNESS-PARSE', errors: ['input is not valid JSON'] };
+    }
+  }
+  const errors = [];
+  if (!isPlainRecord(obj)) {
+    return { ok: false, error_code: 'E-SPLIT-WITNESS-INVALID', errors: ['witness must be a JSON object'] };
+  }
+  checkKeys(obj, SPLIT_WITNESS_V1_REQUIRED_KEYS, SPLIT_WITNESS_V1_OPTIONAL_KEYS, 'witness', errors);
+  if (obj.schema_version !== SPLIT_WITNESS_V1_SCHEMA_VERSION) {
+    errors.push(`schema_version: must be '${SPLIT_WITNESS_V1_SCHEMA_VERSION}'`);
+  }
+  if (obj.proposal_only !== true) errors.push('proposal_only: must be true');
+  if (obj.never_auto_commits_to_session !== true) errors.push('never_auto_commits_to_session: must be true');
+  if (!SPLIT_WITNESS_V1_SOURCES.includes(obj.source)) {
+    errors.push(`source: must be one of ${SPLIT_WITNESS_V1_SOURCES.join(' | ')}`);
+  }
+  if (obj.epistemic_status !== 'unmapped_yet') errors.push("epistemic_status: must be 'unmapped_yet'");
+  const guards = obj.boundary_guards;
+  if (
+    !Array.isArray(guards)
+    || guards.length !== SPLIT_WITNESS_V1_BOUNDARY_GUARDS.length
+    || new Set(guards).size !== guards.length
+    || !SPLIT_WITNESS_V1_BOUNDARY_GUARDS.every((g) => guards.includes(g))
+  ) {
+    errors.push(`boundary_guards: must be exactly [${SPLIT_WITNESS_V1_BOUNDARY_GUARDS.join(', ')}]`);
+  }
+  if (typeof obj.context_note !== 'string') errors.push('context_note: must be a string');
+  if (Object.prototype.hasOwnProperty.call(obj, 'from_domain')
+    && (typeof obj.from_domain !== 'string' || !obj.from_domain.trim())) {
+    errors.push('from_domain: when given, must be a non-empty string');
+  }
+  validateSplitTrace(obj.trace_a, 'trace_a', errors);
+  validateSplitTrace(obj.trace_b, 'trace_b', errors);
+  if (errors.length) return { ok: false, error_code: 'E-SPLIT-WITNESS-INVALID', errors };
+
+  const a = obj.trace_a;
+  const b = obj.trace_b;
+  const splitErrors = [];
+  if (a.coarse_obs !== b.coarse_obs) splitErrors.push('trace_a.coarse_obs and trace_b.coarse_obs differ');
+  if (a.action_history.length !== b.action_history.length
+    || a.action_history.some((x, i) => x !== b.action_history[i])) {
+    splitErrors.push('trace_a.action_history and trace_b.action_history differ');
+  }
+  if (a.outcome_live === b.outcome_live) splitErrors.push('outcome_live agrees: no split to witness');
+  if (a.state_label !== undefined && a.state_label === b.state_label) {
+    splitErrors.push('trace_a.state_label and trace_b.state_label must differ');
+  }
+  if (splitErrors.length) return { ok: false, error_code: 'E-SPLIT-WITNESS-NOT-A-SPLIT', errors: splitErrors };
+  return { ok: true, witness: obj };
+}
+
+/** Lower a validated witness into the Op 15 `drift_ladder` request (fields of `SlicedTransitionTrace`). */
+export function splitWitnessToDriftLadderRequest(witness, { from_domain, base_fields, next_stage_index = 1 } = {}) {
+  const toTrace = (tr, fallbackLabel) => ({
+    state_label: tr.state_label ?? fallbackLabel,
+    coarse_obs: tr.coarse_obs,
+    constituent_slices: { ...tr.constituent_slices },
+    action_history: [...tr.action_history],
+    outcome_live: tr.outcome_live,
+  });
+  const fields = Array.isArray(base_fields) && base_fields.length
+    ? base_fields.map((f) => String(f))
+    : [...new Set([
+      ...Object.keys(witness.trace_a.constituent_slices),
+      ...Object.keys(witness.trace_b.constituent_slices),
+    ])].sort();
+  return {
+    from_domain: String(from_domain ?? witness.from_domain ?? SPLIT_WITNESS_DEFAULT_FROM_DOMAIN),
+    base_fields: fields,
+    traces: [
+      toTrace(witness.trace_a, SPLIT_WITNESS_DEFAULT_LABELS[0]),
+      toTrace(witness.trace_b, SPLIT_WITNESS_DEFAULT_LABELS[1]),
+    ],
+    strict_s1: true,
+    next_stage_index: Math.max(1, Number(next_stage_index) || 1),
+  };
+}
+
+/**
+ * Build a `split_witness_v1` from a compound-lens candidate pair (e.g. an AB/BA order pair) that a
+ * person has confirmed, with the outcomes they observed. The lens only nominates; without
+ * `user_confirmed: true` nothing is built. The pair shares its glyph multiset (the coarse view) and
+ * differs in the `序` slice, so Op 15 localizes it (DECOMPRESS_LOCALIZED) rather than opening a dimension.
+ */
+export function splitWitnessFromCompoundPair({ word_a, word_b, live_a, live_b, user_confirmed = false, context_note = '' } = {}) {
+  if (user_confirmed !== true) {
+    return { ok: false, error_code: 'E-SPLIT-WITNESS-UNCONFIRMED', errors: ['compound-lens pair needs user_confirmed: true'] };
+  }
+  const a = typeof word_a === 'string' ? word_a.trim() : '';
+  const b = typeof word_b === 'string' ? word_b.trim() : '';
+  if (!a || !b || a === b || typeof live_a !== 'boolean' || typeof live_b !== 'boolean') {
+    return { ok: false, error_code: 'E-SPLIT-WITNESS-INVALID', errors: ['need two distinct words and two boolean outcomes'] };
+  }
+  const multiset = (w) => [...w].sort().join('·');
+  if (multiset(a) !== multiset(b)) {
+    return { ok: false, error_code: 'E-SPLIT-WITNESS-NOT-A-SPLIT', errors: ['words do not share one glyph multiset'] };
+  }
+  const coarse = `字集:${multiset(a)}`;
+  const witness = {
+    schema_version: SPLIT_WITNESS_V1_SCHEMA_VERSION,
+    proposal_only: true,
+    never_auto_commits_to_session: true,
+    source: 'compound_lens',
+    epistemic_status: 'unmapped_yet',
+    boundary_guards: [...SPLIT_WITNESS_V1_BOUNDARY_GUARDS],
+    trace_a: { state_label: a, coarse_obs: coarse, action_history: ['读'], constituent_slices: { '字': multiset(a), '序': a }, outcome_live: live_a },
+    trace_b: { state_label: b, coarse_obs: coarse, action_history: ['读'], constituent_slices: { '字': multiset(b), '序': b }, outcome_live: live_b },
+    context_note: String(context_note ?? ''),
+  };
+  const checked = validateSplitWitnessV1(witness);
+  return checked.ok ? { ok: true, witness } : checked;
+}
+
+/**
+ * Proposal-only drift-ladder action over a `split_witness_v1` (object or JSON text).
+ * Calls stateless Op 15 when `callOp` is present; otherwise returns the unverified JS reading.
+ * The result is never written into any session: callers show it and a person decides.
+ */
+export function proposeDriftLadderFromSplitWitness(input, { callOp = null, from_domain, base_fields, next_stage_index = 1 } = {}) {
+  const checked = validateSplitWitnessV1(input);
+  if (!checked.ok) {
+    return {
+      ok: false,
+      rejected: true,
+      error_code: checked.error_code,
+      errors: checked.errors,
+      ...DRIFT_LADDER_PROPOSAL_FLAGS,
+      epistemic_status: 'unmapped_yet',
+    };
+  }
+  const w = checked.witness;
+  const request = splitWitnessToDriftLadderRequest(w, { from_domain, base_fields, next_stage_index });
+  const ladder = evaluateDriftEscalationLadder({ ...request, callOp });
+  const proposesOpen = ladder.ok === true && ladder.stage === 'ESCALATE_ENDOGENOUS_GENESIS';
+  return {
+    ok: ladder.ok === true,
+    rejected: false,
+    ...DRIFT_LADDER_PROPOSAL_FLAGS,
+    schema_version: SPLIT_WITNESS_V1_SCHEMA_VERSION,
+    source: w.source,
+    context_note: w.context_note,
+    epistemic_status: 'unmapped_yet',
+    boundary_guards: [...SPLIT_WITNESS_V1_BOUNDARY_GUARDS],
+    verified: ladder.verified === true,
+    engine_mode: ladder.engine_mode,
+    stage: ladder.stage ?? null,
+    drifted_slices: ladder.drifted_slices ?? [],
+    proposed_glyph: proposesOpen ? '立开维曰' : null,
+    proposed_wen4_source: proposesOpen ? (ladder.synthesized_wen4 ?? null) : null,
+    request,
+    ladder,
   };
 }
 
@@ -3183,11 +3454,17 @@ export function evaluateIntersubjectiveMirror({
     regimeZh = '覆图环戾阻断互镜';
     leanAnchor = 'Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue';
     tailClause = '覆验环戾。';
+  } else if (list.length < 2) {
+    // One view agrees with itself trivially: not coerced uniformity, and not a joint mirror.
+    regime = 'SINGLE_AGENT_NO_COMPARISON';
+    regimeZh = '单主体无互镜可比';
+    leanAnchor = remainingBlind.length === 0 ? '' : 'Dao.Core.Observation.agreeRefutesClosedCert';
+    tailClause = remainingBlind.length === 0 ? '单主体无互镜可比，独观无盲。' : '单主体无互镜可比，独观仍缺。';
   } else if (remainingBlind.length === 0) {
     regime = 'JOINT_MIRROR_RESTORED';
     regimeZh = '异质互镜照亮底座';
     leanAnchor = 'Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase';
-    strictLift = allSoloBlind && list.length >= 2;
+    strictLift = allSoloBlind;
     tailClause = '互镜无盲，覆验环贯。';
   } else if (distinctViews.size === 1) {
     regime = 'COERCIVE_UNIFORMITY_BLIND';
@@ -3689,6 +3966,8 @@ export function createWen4WorkbenchController({
     slotAtlasSpec,
     compoundSpec,
     sessionResult: null,
+    // Proposal-only drift-ladder output: kept apart from sessionResult and never merged into it.
+    driftProposal: null,
   };
 
   function getEl(id) {
@@ -4608,7 +4887,7 @@ export function createWen4WorkbenchController({
     const ladderList = Array.isArray(state.compoundSpec?.multiscale_ladder) ? state.compoundSpec.multiscale_ladder : [];
     if (ladderList.length > 0) {
       const summary = ladderList
-        .map((s) => `S${s.scale_index} ${s.zh_name}: ${s.core_mechanism}`)
+        .map((s) => `透镜 L${s.scale_index} ${s.zh_name}: ${s.core_mechanism}`)
         .join('\n');
       ladderBox.append(el(doc, 'div', { class: 'w4-kv-row' }, summary));
     }
@@ -4651,8 +4930,8 @@ export function createWen4WorkbenchController({
           'div',
           { class: 'w4-kv-row' },
           `词条「${info.word}」: ${info.badge}\n` +
-            `S0 部首透视: ${s0Summary || '—'}\n` +
-            `S1 槽位纤维: ${s1Summary || '—'}\n` +
+            `透镜 L0 部首透视: ${s0Summary || '—'}\n` +
+            `透镜 L1 槽位纤维: ${s1Summary || '—'}\n` +
             `遵 AGENTS.md 规则 2：未入 38 经典词例者诚实标为 unmapped_yet，绝不强行拆解亦绝不入逻辑核。`,
         ),
       );
@@ -4665,10 +4944,10 @@ export function createWen4WorkbenchController({
         'div',
         { class: 'w4-kv-row' },
         `词条: 「${info.word}」 (${info.glyphs.join(' + ')}) · 机制: ${info.mechanism_zh} (${info.mechanism_id})\n` +
-          (info.asymmetry_axis_zh ? `S2 非对称轴: ${info.asymmetry_axis_zh}\n` : '') +
+          (info.asymmetry_axis_zh ? `透镜 L2 非对称轴: ${info.asymmetry_axis_zh}\n` : '') +
           `结构解读: ${info.structural_reading}\n` +
-          `S0 部首透视: ${s0Summary || '—'}\n` +
-          `S1 槽位纤维: ${s1Summary || '—'}\n` +
+          `透镜 L0 部首透视: ${s0Summary || '—'}\n` +
+          `透镜 L1 槽位纤维: ${s1Summary || '—'}\n` +
           `Lean 4 零公理锚点: ${(info.lean_anchors ?? []).join(', ') || '—'}\n` +
           `当前源码命中词例: ${scan.matched_exemplars.join('、') || '无'}`,
       ),
@@ -4771,7 +5050,91 @@ export function createWen4WorkbenchController({
     return runEvaluation();
   }
 
+  const driftUi = { panel: null, input: null, button: null, out: null };
+
+  function renderDriftProposal() {
+    const out = driftUi.out ?? getEl('w4-drift-proposal-out');
+    if (!out) return;
+    out.replaceChildren();
+    const p = state.driftProposal;
+    if (!p) {
+      out.append(el(doc, 'div', { class: 'w4-kv-row' }, '尚无提案。粘贴 split_witness_v1 JSON 后点「提案」；结果只供阅读，不写入当前会话。'));
+      return;
+    }
+    if (p.rejected) {
+      out.append(el(doc, 'div', { class: 'w4-tree-node is-bei' }, `【拒收 ${p.error_code}】\n${(p.errors ?? []).join('\n')}`));
+      return;
+    }
+    const engineLine = p.verified
+      ? 'Op 15 drift_ladder (daoli_seed_wasm) 已核算'
+      : '未核验 · WASM Op 15 不可用：仅 JS 读数，不作判定 (unmapped_yet)';
+    out.append(
+      el(
+        doc,
+        'div',
+        { class: p.verified ? 'w4-tree-node is-pass' : 'w4-tree-node is-que' },
+        `【提案 · ${p.source}】${engineLine}\n` +
+          `阶段: ${p.stage ?? p.ladder?.error_code ?? '—'}` +
+          (p.drifted_slices?.length ? ` · 漂移切面: ${p.drifted_slices.join('、')}` : '') +
+          `\n只提不写 (proposal_only · never_auto_commits_to_session) · ${p.boundary_guards.join(' · ')}`,
+      ),
+    );
+    if (p.proposed_glyph) {
+      out.append(
+        el(
+          doc,
+          'div',
+          { class: 'w4-kv-row' },
+          `提议 ${p.proposed_glyph}${p.verified ? '' : '（未核验草稿）'}，采纳须人工抄入源码：\n${p.proposed_wen4_source ?? ''}`,
+        ),
+      );
+    }
+  }
+
+  function ensureDriftProposalPanel() {
+    if (driftUi.panel) return driftUi;
+    const existing = getEl('w4-drift-proposal-panel');
+    if (existing) {
+      driftUi.panel = existing;
+      driftUi.input = getEl('w4-split-witness-input');
+      driftUi.button = getEl('w4-drift-propose-btn');
+      driftUi.out = getEl('w4-drift-proposal-out');
+      return driftUi;
+    }
+    driftUi.panel = el(doc, 'div', { id: 'w4-drift-proposal-panel', class: 'w4-list', 'aria-label': '漂移三阶梯提案 (只提不写)' });
+    driftUi.input = el(doc, 'textarea', {
+      id: 'w4-split-witness-input',
+      spellcheck: 'false',
+      autocapitalize: 'off',
+      'aria-label': 'split_witness_v1 JSON',
+      placeholder: '{"schema_version":"split_witness_v1", ...}',
+    });
+    driftUi.button = el(doc, 'button', { id: 'w4-drift-propose-btn', type: 'button' }, '提案 (不写入会话)');
+    driftUi.out = el(doc, 'div', { id: 'w4-drift-proposal-out', class: 'w4-list' });
+    driftUi.panel.append(
+      el(doc, 'div', { class: 'w4-kv-row' }, '漂移三阶梯提案 · split_witness_v1 → Op 15 drift_ladder（无状态，只提不写）'),
+      driftUi.input,
+      driftUi.button,
+      driftUi.out,
+    );
+    const ladderBox = getEl('w4-drift-ladder-box');
+    if (ladderBox && typeof ladderBox.after === 'function') ladderBox.after(driftUi.panel);
+    return driftUi;
+  }
+
+  function proposeDriftLadder(input) {
+    // Reads caller data only; state.sessionResult is neither read for input nor written.
+    state.driftProposal = proposeDriftLadderFromSplitWitness(input, { callOp });
+    renderDriftProposal();
+    return state.driftProposal;
+  }
+
   function bindEvents() {
+    ensureDriftProposalPanel();
+    renderDriftProposal();
+    driftUi.button?.addEventListener('click', () => {
+      proposeDriftLadder(driftUi.input?.value ?? '');
+    });
     for (const key of Object.keys(WEN4_PRESETS)) {
       getEl(`w4-preset-${key}`)?.addEventListener('click', () => loadPreset(key));
     }
@@ -4914,6 +5277,7 @@ export function createWen4WorkbenchController({
     setSlotAtlasSpec,
     setCompoundSpec,
     growRuntimeRefinesLeaf,
+    proposeDriftLadder,
     inspectRadicalGlyph(g) {
       state.focusedRadicalGlyph = g;
       renderRadicalLensOnly();

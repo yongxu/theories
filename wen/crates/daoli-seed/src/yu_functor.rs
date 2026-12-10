@@ -1220,6 +1220,9 @@ pub enum IntersubjectiveRegime {
     CoerciveUniformityBlind,
     IsolatedSilosBlind,
     CoverHolonomyObstructed,
+    /// Fewer than two agents: no second perspective exists, so neither coercive uniformity
+    /// nor a joint mirror can be read off; only the single view's own blind dims are reported.
+    SingleAgentNoComparison,
 }
 
 impl IntersubjectiveRegime {
@@ -1229,6 +1232,7 @@ impl IntersubjectiveRegime {
             Self::CoerciveUniformityBlind => "COERCIVE_UNIFORMITY_BLIND",
             Self::IsolatedSilosBlind => "ISOLATED_SILOS_BLIND",
             Self::CoverHolonomyObstructed => "COVER_HOLONOMY_OBSTRUCTED",
+            Self::SingleAgentNoComparison => "SINGLE_AGENT_NO_COMPARISON",
         }
     }
 
@@ -1238,6 +1242,7 @@ impl IntersubjectiveRegime {
             Self::CoerciveUniformityBlind => "强迫齐同致盲",
             Self::IsolatedSilosBlind => "私域孤立漏失底座",
             Self::CoverHolonomyObstructed => "覆图环戾阻断互镜",
+            Self::SingleAgentNoComparison => "单主体无互镜可比",
         }
     }
 }
@@ -1417,11 +1422,29 @@ pub fn calibrate_intersubjective_mirror(
             false,
             "覆验环戾。",
         )
+    } else if agents.len() < 2 {
+        // A lone view agrees with itself trivially: that is not coerced uniformity, and one
+        // view covering everything is not a joint mirror. Only its own blindness is named.
+        if remaining_blind_dims.is_empty() {
+            (
+                IntersubjectiveRegime::SingleAgentNoComparison,
+                "",
+                false,
+                "单主体无互镜可比，独观无盲。",
+            )
+        } else {
+            (
+                IntersubjectiveRegime::SingleAgentNoComparison,
+                "Dao.Core.Observation.agreeRefutesClosedCert",
+                false,
+                "单主体无互镜可比，独观仍缺。",
+            )
+        }
     } else if remaining_blind_dims.is_empty() {
         (
             IntersubjectiveRegime::JointMirrorRestored,
             "Dao.Core.IntersubjectiveField.intersubjectiveJointMirrorRestoresSharedBase",
-            all_solo_blind && agents.len() >= 2,
+            all_solo_blind,
             "互镜无盲，覆验环贯。",
         )
     } else if all_same_view {
@@ -1538,6 +1561,27 @@ mod intersubjective_tests {
         assert_eq!(rep.regime, IntersubjectiveRegime::CoerciveUniformityBlind);
         assert!(!rep.strict_complementary_lift);
         assert_eq!(rep.remaining_blind_dims, vec![String::from("底二")]);
+    }
+
+    #[test]
+    fn test_intersubjective_single_agent_is_not_coercive_uniformity() {
+        let base = vec![String::from("底一"), String::from("底二")];
+        let solo_blind = vec![mk_bridge("甲", "独观甲", &["底一"], &["底二"])];
+        let rep = calibrate_intersubjective_mirror(&base, &solo_blind, None).unwrap();
+        assert_eq!(rep.regime, IntersubjectiveRegime::SingleAgentNoComparison);
+        assert_ne!(rep.regime, IntersubjectiveRegime::CoerciveUniformityBlind);
+        assert_eq!(rep.regime.as_str(), "SINGLE_AGENT_NO_COMPARISON");
+        assert_eq!(rep.lean_anchor, "Dao.Core.Observation.agreeRefutesClosedCert");
+        assert!(!rep.strict_complementary_lift);
+        assert_eq!(rep.remaining_blind_dims, vec![String::from("底二")]);
+        assert!(!rep.synthesized_wen4.contains("齐同"));
+
+        let solo_full = vec![mk_bridge("甲", "全观甲", &["底一", "底二"], &[])];
+        let rep_full = calibrate_intersubjective_mirror(&base, &solo_full, None).unwrap();
+        assert_eq!(rep_full.regime, IntersubjectiveRegime::SingleAgentNoComparison);
+        assert!(!rep_full.strict_complementary_lift);
+        assert!(rep_full.remaining_blind_dims.is_empty());
+        assert!(!rep_full.synthesized_wen4.contains("互镜无盲"));
     }
 
     #[test]
