@@ -24,7 +24,7 @@
 * **无免费午餐与密码学混淆的彻底盲区 `[0-axiom]`：**
   [`nflOffSampleInvolutionWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L281) 表明，只要对未观测点 `u` 施加翻转对合 `flipAt u`，观测摘要 `obsSeen` 完全不变而真相彻底颠倒；而 [`cryptographicChaosForbidsQuotient`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L337)（连同 `3`-bit 构造见证 [`scramblingBitCubeWitness`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L369)）进一步说明：在强混淆单步动力学下，连宏观层面的一步商更新规则都根本不存在。
 * **可组合性与对称性的指数红利 `[0-axiom]`：**
-  一旦世界满足局域加性/可分结构（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L500)），只需 $n$ 条正交探测即可锁死全空间 $2^n$ 种未见组合；一旦满足群等变性（[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L524)），单锚观测即可覆盖整条对称轨道。连续分析侧 [`conditionalSpacetimeWindow3Plus1`](../../../formal/Dao/Analysis/Operational.lean#L1843) 与 [`ehrenfestRadialStabilityDichotomy`](../../../formal/Dao/Analysis/Operational.lean#L1739) 亦仅是在给定维度与微分结构前提下的条件结果。
+  一旦世界满足局域加性/可分结构（[`localCompositionalityBeatsExponentialWall`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L500)），只需 $n$ 条正交探测即可锁死全部 $2^n$ 个二元组合输入（指数级超越观测数 $n$）；一旦满足群等变性（[`symmetryOrbitCollapsesSampleComplexity`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L524)），单锚观测即可覆盖整条对称轨道。连续分析侧 [`conditionalSpacetimeWindow3Plus1`](../../../formal/Dao/Analysis/Operational.lean#L1843) 与 [`ehrenfestRadialStabilityDichotomy`](../../../formal/Dao/Analysis/Operational.lean#L1739) 亦仅是在给定维度与微分结构前提下的条件结果。
 * **可压缩先验的自证不可能 `[0-axiom]`：**
   [`compressibilityPriorUncertifiableByFiniteData`](../../../formal/Dao/Core/AdaptiveHorizons.lean#L547) 用同一翻转机制直接证明：**哪怕观测序列截至当前呈现完美的局域低秩压缩律，下一位未见坐标 `u` 仍可随时打破一切先验假设**；任何只读有限历史的先验认证器都会给出假肯定。
 
@@ -53,7 +53,7 @@
 
 这里是最容易产生自欺、也最需要诚实的地方：
 
-- 在抽象合成模拟里（`N1–N4` `4/6`、`N5–N7` `4/7`、[`N8–N10`](../../../empirical/ecological/neuro-executive-allostasis-lab/RESULTS.md) `3/6`），我们清晰复现了单网顺序覆盖 `50/50` 遗忘崩盘 vs. 海马锚定间插重放 `0/50` 崩溃，以及缺失全局工作空间广播时局部协调 `0/50` 失败的精确边界。
+- 在抽象合成模拟里（`N1–N4` `4/6`、`N5–N7` `4/7`、[`N8–N10`](../../../empirical/ecological/neuro-executive-allostasis-lab/RESULTS.md) `3/6`），我们清晰复现了单网顺序覆盖 `50/50` 遗忘崩盘 vs. 海马锚定间插重放 `0/50` 崩溃，以及全密集 IIT 耦合的 `50/50` 级联溃败（`H7 DEFEATED`）与窄阈值 GNW 塌陷（`50/50`）——同时同样忠实记录了未启用全局广播的局部点对点协调（`N7_gnw_unmonitored_local_coord`）反而取得 **`0/50` 崩溃**，直接否决了“GNW 全局广播为多模块协调严格必要”的预注册假说（`H5 DEFEATED`）。
 - **但当我们把同一批神经桥梁假说直接拉到公开真实人类生理数据集做一次性盲测时，真实世界狠狠亮出了红灯：**
   - [`EMP1-E3`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md) 在人类皮肤电反应（Zenodo `5648055`，$N=61$）与瞳孔不确定性跟踪（`Adalearn_Pupil`，$N=28$）上全军覆没——**`0 / 5 PASS, 5 / 5 DEFEATED`**（双痕迹重巩固模型在盲测 RMSE 上输给简单单一 RW 模型）；
   - [`EMP1-E3 v3`](../../../empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md) 对 18 个月人类杏仁核随访数据集（Zenodo `5014942`）在预冻结阶段要求唯一无可争议主键指标，因原表同时包含 `ReturnOfFearRangeCorrectedSCR` 与 `ReturnOfFearRawSCR` 且未事前唯一指定，分析器拒绝对结果作事后挑选，依法依冻结规则输出 **`0 PASS, 0 DEFEATED, 2 VOID`**；
@@ -79,7 +79,7 @@
 
 ### 3.2 实证对照与标度律警钟 `[已测 / Empirical]`
 
-- **CoT 阶数降维的戏剧性实证：** [`parity-order-reduction-lab`](../../../empirical/TESTS.md#L206) 上，端到端 MLP 在高阶奇偶任务仅得 `0.5930 ± 0.0259`（`0/12` 达标），启用逐步思维链分解后准确率跳至 **`0.9954 ± 0.0032`**（`12/12` 全胜，$p = 2.44\times 10^{-4}$）。
+- **CoT 阶数降维的戏剧性实证：** [`parity-order-reduction-lab`](../../../empirical/TESTS.md#L207) 上，端到端 MLP 在高阶奇偶任务仅得 `0.5930 ± 0.0259`（`0/12` 达标），启用逐步思维链分解后准确率跳至 **`0.9954 ± 0.0032`**（`12/12` 全胜，$p = 2.44\times 10^{-4}$）。
 - **多特征值 EoS 细粒度分化与 `A4` 败绩：** [`MEOS1`](../../../empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md) 取得 `6 / 7 VERIFIED, 1 / 7 DEFEATED`，`tanh`（`+0.28586`）与 `GELU`（`-0.45155`）清晰分化，LCP 锥投影将漂移误差腰斩（`0.002849` vs. `0.005467`），但 **`A4`（400 步一维切片比约束与全模态逃逸的耦合预设）遭证伪**。
 - **真实 0.5B–32B 跨尺度实测给标度律敲响警钟：** [`EX2-GPU..EX6-GPU`](../../../empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md) 与主论文 [`real-llm-alignment-walls-and-resident-guard`](../real-llm-alignment-walls-and-resident-guard/paper-en.md) 中，虽然表征分离与 Krylov 漂移普遍出现，**但跨 0.5B 至 32B 的 `EX3-H1` 深度/尺度幂律不变性假说直接录得 `DEFEATED`（Spearman 秩相关仅 `ρ = 0.028571`）**，且 `EX7-H3` / `CONV2-H3` 上的 3-XOR 低秩微调同样触及高阶壁垒。
 

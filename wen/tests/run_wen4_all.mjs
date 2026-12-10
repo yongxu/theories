@@ -53,6 +53,11 @@ const steps = [
     args: ["-B", "-O", "wen/spec/verify_wen4_spec.py"],
   },
   {
+    name: "compression-tree-spec-gate",
+    cmd: py,
+    args: ["-B", "-O", "wen/spec/verify_compression_tree.py"],
+  },
+  {
     name: "wen4-corpus-gate",
     cmd: py,
     args: ["-B", "-O", "wen/tests/wen4_corpus/verify_wen4_corpus.py"],
@@ -93,6 +98,12 @@ const steps = [
       "-p",
       "daoli-seed",
     ],
+    extraEnv: { RUSTFLAGS: "-D warnings" },
+  },
+  {
+    name: "cargo-test-daoli-wen-core",
+    cmd: "cargo",
+    args: ["test", "--manifest-path", "wen/Cargo.toml", "-p", "daoli-wen-core"],
     extraEnv: { RUSTFLAGS: "-D warnings" },
   },
   {

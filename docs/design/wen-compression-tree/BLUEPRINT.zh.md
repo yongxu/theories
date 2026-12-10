@@ -5,7 +5,7 @@
 > - **机器 DAG 注册表（SSOT）：** [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json)（33 节点 `Tier 0 → Tier 6` 全量无环结构、双射句柄、`lean_anchors` 与 `mdl_stats` 实测数据）
 > - **零依赖静态核验器：** [`verify_compression_tree.py`](../../../wen/spec/verify_compression_tree.py)（在 `PYTHONDONTWRITEBYTECODE=1 python3 -B -O` 下运行无裸 `assert`）
 > - **已合龙并行交付件（Track A / Track B）：**
->   - **Track A（`Wen-Core` 空白核表示无关引擎与双射皮肤）：** [`daoli-wen-core`](../../../wen/crates/daoli-wen-core/Cargo.toml)、[`wen/wen-core/`](../../../wen/wen-core/00_c0_bootstrap.wenc)（`00..04` 五个 `.wenc` 模块；`6/6` Gate 验收全通、`135` 条纯 `S1` 定理整库导出 0 公理 Lean 4 并通过 `lean -DwarningAsError=true` + `2` 条 `S2/S3` 防火墙定理 + `24` 个凝结契约 `[模内已证]` + `[实测]`，契约依赖与本 DAG 祖先序一致；**`Tier 1–5` 全部 `24` 个 `0`-ax 节点已在 `Wen-Core` 内真证并实测**，`C4-YUAN`（`【立】` `S3`）与 `C5-CONT-BRIDGE`（`[条件]` `3`-ax `归图`）按设计留在纯 `S1` 之外）
+>   - **Track A（`Wen-Core` 空白核表示无关引擎与双射皮肤）：** [`daoli-wen-core`](../../../wen/crates/daoli-wen-core/Cargo.toml)、[`wen/wen-core/`](../../../wen/wen-core/00_c0_bootstrap.wenc)（`00..04` 五个 `.wenc` 模块；`6/6` Gate 验收全通、`153` 条纯 `S1` 定理（含 `tier6_full_spine_master`）整库导出 0 公理 Lean 4 并通过 `lean -DwarningAsError=true` + `2` 条 `S2/S3` 防火墙定理 + `24` 个凝结契约 `[模内已证]` + `[实测]`，契约依赖与本 DAG 祖先序一致；**`Tier 1–5` 全部 `24` 个 `0`-ax 节点已在 `Wen-Core` 内真证并实测**，`C4-YUAN`（`【立】` `S3`）与 `C5-CONT-BRIDGE`（`[条件]` `3`-ax `归图`）按设计留在纯 `S1` 之外）
 >   - **Track B（因果压缩与学习桥 Lean 形式化）：** [`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean)（`0`-ax `Init`-only，4 剃刀 + 5 母定理）、[`CompressionBridge.lean`](../../../formal/Dao/Learning/CompressionBridge.lean)（Rank 2 神经网络学习桥 `[模内已证]`）
 >
 > **认识论地板（依 [`AGENTS.md`](../../../AGENTS.md) 规则 1、2、4）：** 全文严格标注每条判断的真实地位——**`[模内已证]`**（Lean 4 或 `daoli-kernel-v2` 机器核验，明注零公理或 Mathlib 3 公理）、**`[实测]`**、**`[条件]`**、**`[论证]`**、**`[开放]`** 与 **`【立】`**（[`THEWAY.md`](../../../THEWAY.md) 公开规范立场）。**诚实是地板，不是目标。**
@@ -245,7 +245,7 @@ flowchart TD
 | **`C1-LOGIC`**<br>`文`: 空单然否非分合有同<br>`EN`: `LogicPrimitives`<br>`Math`: `False, True, Bool, ¬, ∨/+, ∧/×, ∃/Σ, =` | `K0-SORT`<br>`K0-PI`<br>`K0-IND` | 全由 `K0-IND` 生成：`False`(0造子)、`True`(1造子)、`Bool`(2造子)、`Not P := P → False`、`Sum/Or`(2造子)、`Prod/And/Exists/Sigma`(1造子)、`Eq A a b`(1索引造子 `refl`) | ① `true ≠ false`（然否分离）<br>② `Eq` 对称/传递/替换律<br>③ `Sum` 左右单射且异枝（独立于 `{∧,¬}`） | 提供全部构造性逻辑与数据结构积木，同时零依赖宿主 `bool`/`==` | Lean `Init` 全证；[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean) (`HeytingFive`)；Track A `wen-core` 替代 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) |
 | **`C1-NAT`**<br>`文`: 数<br>`EN`: `Nat`<br>`Math`: `μX. 1 + X` (`zero \| succ`) | `K0-IND`<br>`C1-LOGIC` | 归纳定义 `Nat := zero \| succ Nat`；用 `Nat.rec` 定义 `add, mul, pred, sub`；定义归纳序 `DLe` (`不逾`: `refl \| step`) 与 `dlt` (`严不及`) | ① `succ n ≠ zero` & `succ` 单射<br>② `add` 结合/交换/右零 & `add_le_add`<br>③ 良基数学归纳原则（无循环） | 把“同一展开步的有限重复计数”凝结为离散步数载体；彻底脱离 `i64/u64` 位宽截断 | [`Arithmetic.lean`](../../../formal/Dao/Core/Arithmetic.lean) (`leDest`, `existsAddOfLe`)；Track A 空白内核零预装自证 |
 | **`C1-SCALE`**<br>`文`: 量<br>`EN`: `OrderedScale/Value`<br>`Math`: `(Carrier, 0, +, ≤, 1)` | `C1-LOGIC`<br>`C1-NAT` | 用 `Σ` 构造接口结构 `OrderedScale`：载体 `V`、零元 `零`、加合 `益`、预序 `不逾`、最小正单位 `一`，及消去律/单调性/非零下界公理字段 | ① **`Nat` 满足 `OrderedScale`（`数` 自证入 `量`！）**<br>② `一` 强制有限步耗竭（防 Zeno 无补半减假活）<br>③ 证出**加性不被偏序唯一决定**（饱和加 ≠ `max`） | **Value 创生枢纽**：任何新造对象只要证成满足 `C1-SCALE` 接口，就瞬间继承所有 `P2/P3` 存耗、DPI 与余量定理 | [`Persistence.lean`](../../../formal/Dao/Core/Persistence.lean) (`OrderedScale`)；[`文理四律.wen4`](../../../wen/wen4-li/文理四律.wen4) 暂占位；Track A 在空白内核自证入量 |
-| **`C1-INT-RAT`**<br>`文`: 整/理数/区间<br>`EN`: `Int/Rat/Interval`<br>`Math`: `ℕ×ℕ/~`, `ℤ×ℕ⁺/~`, `[lo,hi]` | `C1-NAT`<br>`C1-SCALE` | 用商对 `(a, b)` 构造 `Int` 与 `Rat`；构造二进向外取整区间 `[lo, hi]` 与双对偶环 `DualNumber R` | ① `Rat` 满足 `OrderedScale` 除离散 `一` 外的有序可加律<br>② Zeno $2^{-(t+1)}$ 在有理尺度下永不归零（反向证 `一` 不可省）<br>③ `DualNumber` 满足 Leibniz 律 | 零浮点承载概率单形 `F5`、精确微导 `导`、区间 `F7` 与复扩域 `F6` | [`DifferentialRing.lean`](../../../formal/Dao/Core/DifferentialRing.lean) (`0`-ax)；[`文理子蕴.wen4`](../../../wen/wen4-li/文理子蕴.wen4) 暂占位 |
+| **`C1-INT-RAT`**<br>`文`: 整/理数/区间<br>`EN`: `Int/Rat/Interval`<br>`Math`: `ℕ×ℕ/~`, `ℕ×ℕ⁺/~`（非负）, `[lo,hi]` | `C1-NAT`<br>`C1-SCALE` | 用差对 `(pos, neg)` 构造 `Int`（`(a,b) ~ (c,d)` ⇔ `a + d = c + b`）；用比对 `(num, den_pred)` 构造非负 `Rat`（分母恒为 `den_pred + 1`，写不出除以零；和的 `den_pred` 取 `d₂ + d₁·(d₂+1)`，其后继按计算即 `(d₁+1)·(d₂+1)`）；以自带 `lo ≤ hi` 见证的 `[lo, hi]` 构造 `RatInterval`；另构造 `Nat` 系数 `DualNumber` 与二进 Zeno 半步 | ① `Int`：`x + (−x) ~ 0`（`int_add_neg_equiv_zero`），`~` 传递（`int_eq_trans`）<br>② 非负 `Rat` 交叉乘序：自反、由 `rat_eq` 得序、加法双侧同时保序（`rat_add_le_add`）<br>③ 区间加法可靠：`x ∈ I`、`y ∈ J` ⇒ `x + y ∈ I + J`（`interval_add_sound`）<br>④ Zeno $2^{-(t+1)}$ 永不归零（反向证 `一` 不可省）<br>⑤ `DualNumber` 满足 Leibniz 律 | 零浮点承载概率单形 `F5`、精确微导 `导`、区间 `F7` 与复扩域 `F6` | [`DifferentialRing.lean`](../../../formal/Dao/Core/DifferentialRing.lean) (`0`-ax)；[`文理子蕴.wen4`](../../../wen/wen4-li/文理子蕴.wen4) 暂占位；Track A [`03_c3_compression_and_iso.wenc`](../../../wen/wen-core/03_c3_compression_and_iso.wenc) 真证 `int_add_neg_equiv_zero`、`int_eq_trans`、`rat_le_refl`、`rat_le_of_eq`、`rat_add_le_add`、`interval_wf`、`interval_add_sound`、`dual_mul_leibniz` 与 `zeno_dyadic_never_zero`（`Rat` 取非负；有符号 `Rat` 与 `Rat` 乘除未建） |
 
 > **关键点破：** 在上述构造中，“`数` 变成 `value`”不是同义反复，而是一次精确的**对象凝结**：
 > - `C1-NAT` 是**展开节拍的计数**（`极_μ` 的自由生成元）；
@@ -322,48 +322,62 @@ flowchart TD
 
 ### 4.2 代表性定律与全量凝结节点复用杠杆实测审计（MDL Audit `[实测]`）
 
-> **机测说明（`measured: true` 已回填）：** 下表由 Track A（[`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/coalesce.rs) `gate4_lean4_export_and_mdl_json_report`）在空白 `Env::new()` 上实际统计，并与 [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json) 同步（`cargo test` 与 `verify_compression_tree.py` 双向核对）。口径即 [`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean) 的 `EarnsCoalescence`：`c_def + k·c_ref < k·c_inline`，取 `c_ref = 1`、`c_drift = 0`。`c_def` = 契约成员（辖 + 律）的原始核 AST 节点；`k`（`uses`）= 契约外声明对成员（含成员归纳型的构子/递归子）的全部 `Const` 引用位点；`c_inline` = 把**这一个**契约从码本中移除后每个位点的内联代价（`Def` 取其体、`Theorem` 取其证明项，其中引用的同契约成员逐层再展开；归纳型取整条声明、构子/递归子取其类型）；其他契约的句柄仍记 `1` 个节点，避免把别的契约的节省记到本契约名下。若一个非终端契约的全部位点都只内联为 `c_inline ≤ c_ref = 1` 个节点，`verify_coalescence` 按 `zeroLeverageAliasNotOptimal` 直接拒收（零杠杆别名）。
+> **机测说明（`measured: true` 已回填）：** 下表由 Track A（[`daoli-wen-core`](../../../wen/crates/daoli-wen-core/src/coalesce.rs) `gate4_lean4_export_and_mdl_json_report`）在空白 `Env::new()` 上对 `00..04` 五个 `.wenc` 文件实际统计，并与 [`compression_tree_v1.json`](../../../wen/spec/compression_tree_v1.json) 同步（`cargo test` 逐节点比对 JSON 文本，`verify_compression_tree.py` 复核全部恒等式与合计）。口径即 [`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean) 的 `EarnsCoalescence`：`c_def + k·c_ref + c_drift < k·c_inline`，取 `c_ref = 1`、`c_drift = 0`。
+>
+> - `c_def` = 契约成员（辖 + 律）的原始核 AST 节点（归纳型含构子类型）。律也计入：引用律而不为律付费会低估定义代价。
+> - `uses`（`k`）= 契约外声明对成员（含成员归纳型的构子/递归子）的全部 `Const` 引用位点。
+> - `inline_total_cost`（`Σ c_inline`）= 把**这一个**契约从码本中移除后每个位点的内联代价：`Def` 取其体、`Theorem` 取其证明项、归纳型取整条声明、构子/递归子取其类型，其中对**本契约其他成员**的引用逐层再展开，对**契约外**常量一律记 `1`，避免把别的契约的节省记到本契约名下。
+> - `coalesced_total_cost` = `c_def + k`；`net_savings` = `max(inline − coalesced, 0)`；`is_terminal` ⇔ `k = 0`。
+>
+> **门禁（fail-closed）：** `verify_coalescence` 拒绝任何非终端的**零杠杆别名**（`inline ≤ k`，即每位点展开不超过 `c_ref = 1`，由 `zeroLeverageAliasNotOptimal` 永不挣得）；被引用而未挣得的契约照实报告、不拒收。`gate1` 与 `gate4` 对 `00..04` 跑这一形式；严格形式 `verify_coalescence_strict`（任何未挣得的非终端契约皆拒）由 `gate5` 在小例上检验：三次引用的 `别名 := 真` 两道门均拒，只被引一次的实体契约普通门放行而严格门拒绝，被引九次的同一契约挣得并过严格门。
 
-> **为何旧表作废：** 旧表把「完全展开 AST」除以「1 + 辖数 + 律数」，分母与复用无关，任何契约都显得压缩百倍以上；旧 `tier5_emergence_master` 中 17 条从未使用的 `若` 绑定只为把各定理拉进单根导出锥，现已删除，改由整库导出覆盖全部纯 `S1` 定理。新口径下未被外部使用的契约 `k = 0`，诚实记为未挣得杠杆（对应 `zeroLeverageAliasNotOptimal`）。
+> **为何旧表作废：** 旧表把「完全展开 AST」除以「1 + 辖数 + 律数」，分母与复用无关，任何契约都显得压缩百倍以上；旧 `tier5_emergence_master` 中 17 条从未使用的 `若` 绑定只为把各定理拉进单根导出锥，现已删除，改由整库导出覆盖全部纯 `S1` 定理。
 
-| 代表定律（及所属 `Wen-Core` 凝结契约） | `Tier 0` 原生展开估算 | 凝结后 Tier 调用估算 | 折叠了哪几重结构复杂度？ | 所属契约实测 `c_def + k` / `k·c_inline` | 所属契约杠杆比（`x100` 无浮点） |
+| 代表定律（及所属 `Wen-Core` 凝结契约） | `Tier 0` 原生展开估算 | 凝结后 Tier 调用估算 | 折叠了哪几重结构复杂度？ | 所属契约实测 `c_def + k` / `Σ c_inline` | 所属契约杠杆比（`x100` 无浮点） |
 | :--- | :---: | :---: | :--- | :---: | :---: |
-| **1. `器守不竭`**<br>(`neutral_pair_gfp_viability` ∈ `C2-PERSIST` `极/守耗`) | 约 180–300 AST 节点 | `Tier 2`：~15–25 节点<br>（`C1-SCALE` $\Rightarrow$ `C2-PERSIST.Gfp`） | 折叠了 `Nat` 算术细节 + `OrderedScale` 消去律 + Knaster–Tarski 非直谓存在见证生成 | `2,921 / 11,374` | **`3.89×`** 挣得 |
-| **2. `子蕴精确对偶`**<br>(`zi_coherence_iff_yun_no_split` ∈ `C3-ZI` `子`) | 约 400–700 AST 节点 | `Tier 3`：~20–30 节点<br>（`子连贯` $\leftrightarrow$ `子蕴无裂`） | 折叠了 `C2-HORIZON` 裂蕴反证构造 + `C2-PERSIST` 存续双射 + 五判准结构包 | `3,310 / 25,782` | **`7.78×`** 挣得 |
-| **3. `三尺度内蕴上透`**<br>(`inner_split_penetrates_macro` ∈ `C3-ZI` `子`) | 约 800–1500 AST 节点 | `Tier 3`：~30–45 节点<br>（复合商窗裂蕴穿透） | 折叠了两级商空间复合 + 嵌套原像因子分解与跨尺度裂蕴见证 | `3,310 / 25,782` | **`7.78×`** 挣得 |
-| **4. `残差总线 vs 收缩抽干`**<br>(`pure_chain_drains_vs_residual_preserves` ∈ `C5-ORGANS` `神经机官`) | 约 1000–2000 AST 节点 | `Tier 5`：~25–40 节点<br>（`单收缩链 ⊥极` vs `残差 ∈ 守耗`） | 一次性复用 `C1-NAT` 归零引理 + `C2-UNFOLD` 轨迹 + `C2-PERSIST` 存续核 | `9,773 / 0` | `0.00×` 未挣得 |
+| **1. `器守不竭`**<br>(`neutral_pair_gfp_viability` ∈ `C2-PERSIST` `极/守耗`) | 约 180–300 AST 节点 | `Tier 2`：~15–25 节点<br>（`C1-SCALE` $\Rightarrow$ `C2-PERSIST.Gfp`） | 折叠了 `Nat` 算术细节 + `OrderedScale` 消去律 + Knaster–Tarski 非直谓存在见证生成 | `2,961 / 13,031` | **`4.40×`** 挣得 |
+| **2. `子蕴精确对偶`**<br>(`zi_coherence_iff_yun_no_split` ∈ `C3-ZI` `子`) | 约 400–700 AST 节点 | `Tier 3`：~20–30 节点<br>（`子连贯` $\leftrightarrow$ `子蕴无裂`） | 折叠了 `C2-HORIZON` 裂蕴反证构造 + `C2-PERSIST` 存续双射 + 五判准结构包 | `3,321 / 54,385` | **`16.37×`** 挣得 |
+| **3. `三尺度内蕴上透`**<br>(`inner_split_penetrates_macro` ∈ `C3-ZI` `子`) | 约 800–1500 AST 节点 | `Tier 3`：~30–45 节点<br>（复合商窗裂蕴穿透） | 折叠了两级商空间复合 + 嵌套原像因子分解与跨尺度裂蕴见证 | `3,321 / 54,385` | **`16.37×`** 挣得 |
+| **4. `残差总线 vs 收缩抽干`**<br>(`pure_chain_drains_vs_residual_preserves` ∈ `C5-ORGANS` `神经机官`) | 约 1000–2000 AST 节点 | `Tier 5`：~25–40 节点<br>（`单收缩链 ⊥极` vs `残差 ∈ 守耗`） | 一次性复用 `C1-NAT` 归零引理 + `C2-UNFOLD` 轨迹 + `C2-PERSIST` 存续核 | `9,777 / 4,986` | `0.50×` 未挣得（仅被总契引用，见读法） |
+| **5. `极小因果商`**<br>(`minimal_causal_quotient_universal` ∈ `C5-ATTN-COMP` `注/缩`) | — | `Tier 5`：经 `Gfp` 的双模拟商 | 折叠了 `C2-PERSIST` 大不动点 + `C2-ISO` 商泛性质 + 读/步/施三重一致 | `9,968 / 59,934` | **`6.01×`** 挣得（仅经总契，见读法） |
 
 **`Wen-Core` 24 个已凝结契约全量实测总账（`gate4_lean4_export_and_mdl_json_report`；`00..04` 五个 `.wenc` 模块，即 `Tier 1–5` 全部 `0`-ax 节点）：**
 
-| 契约 ID（= 树节点 ID） | `zh_handle` | `en_handle` | `owned / laws` | `c_def` | `uses` (`k`) | `inline_total_cost` | `coalesced_total_cost` | `net_savings` | 杠杆比 | 挣得杠杆 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `C1-LOGIC` | `空单然否非分合有同` | `LogicPrimitives` | `11 / 8` | `588` | `5,777` | `109,438` | `6,365` | `103,073` | `17.19×` | 是 |
-| `C1-NAT` | `数` | `Nat` | `7 / 11` | `1,563` | `2,659` | `184,497` | `4,222` | `180,275` | `43.69×` | 是 |
-| `C1-SCALE` | `量` | `OrderedScale/Value` | `8 / 4` | `1,480` | `114` | `71,991` | `1,594` | `70,397` | `45.16×` | 是 |
-| `C2-UNFOLD` | `动/闭` | `Process/Closed` | `6 / 3` | `633` | `153` | `7,399` | `786` | `6,613` | `9.41×` | 是 |
-| `C2-HORIZON` | `境/蕴/裂蕴` | `Horizon/Fiber/FiberSplit` | `12 / 8` | `3,114` | `239` | `21,644` | `3,353` | `18,291` | `6.45×` | 是 |
-| `C2-PERSIST` | `极/守耗` | `FixedPt/Viability` | `10 / 9` | `2,344` | `577` | `11,374` | `2,921` | `8,453` | `3.89×` | 是 |
-| `C2-SURGERY` | `施/写隔离` | `Surgery/WriteIsolated` | `6 / 3` | `1,493` | `6` | `258` | `1,499` | `0` | `0.17×` | 否 |
-| `C2-COVER` | `覆/环贯环戾` | `Cover/Holonomy/AntiRank` | `9 / 7` | `4,552` | `2` | `502` | `4,554` | `0` | `0.11×` | 否 |
-| `C2-OPEN` | `展/敞位` | `Openness/Unfolds` | `1 / 2` | `367` | `3` | `293` | `370` | `0` | `0.79×` | 否 |
-| `C2-FIREWALL` | `二不推` | `Firewalls` | `1 / 2` | `980` | `0` | `0` | `980` | `0` | `0.00×` | 否 |
-| `C3-ZI` | `子` | `ScaleUnit` | `9 / 4` | `3,219` | `91` | `25,782` | `3,310` | `22,472` | `7.78×` | 是 |
-| `C4-HE` | `和` | `PolyphonyVsUniformity` | `0 / 1` | `692` | `0` | `0` | `692` | `0` | `0.00×` | 否 |
-| `C5-ADAPT` | `适/局组` | `LocalCompositionality` | `1 / 4` | `712` | `42` | `1,310` | `754` | `556` | `1.73×` | 是 |
-| `C5-ORGANS` | `神经机官` | `NeuralOrgans` | `10 / 10` | `9,773` | `0` | `0` | `9,773` | `0` | `0.00×` | 否 |
-| `C1-INT-RAT` | `整/理数/区间` | `Int/Rat/Interval` | `12 / 4` | `957` | `86` | `8,598` | `1,043` | `7,555` | `8.24×` | 是 |
-| `C2-ISO` | `归契属` | `QuotIsoEmbed` | `4 / 2` | `1,390` | `13` | `2,211` | `1,403` | `808` | `1.57×` | 是 |
-| `C3-LIN` | `临` | `FocusSandbox` | `6 / 4` | `774` | `0` | `0` | `774` | `0` | `0.00×` | 否 |
-| `C3-TUI` | `退` | `Epoch/Retire` | `8 / 1` | `574` | `64` | `244` | `638` | `0` | `0.38×` | 否 |
-| `C5-COALIGN` | `敞镜/共齐` | `OpenMirror/CoAlignment` | `0 / 2` | `1,397` | `0` | `0` | `1,397` | `0` | `0.00×` | 否 |
-| `C5-ATTN-COMP` | `注/缩` | `AttentionAndCompression` | `14 / 11` | `9,933` | `0` | `0` | `9,933` | `0` | `0.00×` | 否 |
-| `C2-POSET` | `先/隔/互饲` | `CausalPoset/Feedback` | `6 / 6` | `2,247` | `0` | `0` | `2,247` | `0` | `0.00×` | 否 |
-| `C3-MING-YU` | `名/喻` | `Name/LaxAnalogy` | `6 / 4` | `3,012` | `0` | `0` | `3,012` | `0` | `0.00×` | 否 |
-| `C4-DBLIND` | `双盲` | `DoubleBlindness` | `0 / 2` | `1,160` | `1` | `685` | `1,161` | `0` | `0.59×` | 否 |
-| `C4-KAIWEI` | `开维` | `OpenDimExtension` | `1 / 1` | `703` | `0` | `0` | `703` | `0` | `0.00×` | 否 |
-| **全部契约合计** | — | — | — | `53,657` | `9,827` | `446,226` | `63,484` | `418,493` | — | `10 / 24` |
+| 契约 ID（= 树节点 ID） | `zh_handle` | `en_handle` | `owned / laws` | `c_def` | `uses` (`k`) | `inline_total_cost` | `coalesced_total_cost` | `net_savings` | 杠杆比 | 挣得杠杆 | 终端 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `C1-LOGIC` | `空单然否非分合有同` | `LogicPrimitives` | `11 / 8` | `588` | `6,634` | `133,517` | `7,222` | `126,295` | `18.48×` | 是 | 否 |
+| `C1-NAT` | `数` | `Nat` | `7 / 11` | `1,563` | `3,475` | `258,377` | `5,038` | `253,339` | `51.28×` | 是 | 否 |
+| `C1-SCALE` | `量` | `OrderedScale/Value` | `8 / 4` | `1,480` | `134` | `84,548` | `1,614` | `82,934` | `52.38×` | 是 | 否 |
+| `C2-UNFOLD` | `动/闭` | `Process/Closed` | `6 / 3` | `633` | `169` | `8,215` | `802` | `7,413` | `10.24×` | 是 | 否 |
+| `C2-HORIZON` | `境/蕴/裂蕴` | `Horizon/Fiber/FiberSplit` | `12 / 8` | `3,114` | `279` | `26,988` | `3,393` | `23,595` | `7.95×` | 是 | 否 |
+| `C2-PERSIST` | `极/守耗` | `FixedPt/Viability` | `10 / 9` | `2,344` | `617` | `13,031` | `2,961` | `10,070` | `4.40×` | 是 | 否 |
+| `C2-SURGERY` | `施/写隔离` | `Surgery/WriteIsolated` | `6 / 3` | `1,493` | `13` | `1,430` | `1,506` | `0` | `0.94×` | 否 | 否 |
+| `C2-COVER` | `覆/环贯环戾` | `Cover/Holonomy/AntiRank` | `9 / 7` | `4,552` | `17` | `4,029` | `4,569` | `0` | `0.88×` | 否 | 否 |
+| `C2-OPEN` | `展/敞位` | `Openness/Unfolds` | `1 / 2` | `367` | `7` | `878` | `374` | `504` | `2.34×` | 是 | 否 |
+| `C2-FIREWALL` | `二不推` | `Firewalls` | `1 / 2` | `980` | `0` | `0` | `980` | `0` | `0.00×` | 否 | 是 |
+| `C3-ZI` | `子` | `ScaleUnit` | `9 / 4` | `3,219` | `102` | `54,385` | `3,321` | `51,064` | `16.37×` | 是 | 否 |
+| `C4-HE` | `和` | `PolyphonyVsUniformity` | `0 / 1` | `692` | `1` | `505` | `693` | `0` | `0.72×` | 否 | 否 |
+| `C5-ADAPT` | `适/局组` | `LocalCompositionality` | `1 / 4` | `712` | `42` | `1,310` | `754` | `556` | `1.73×` | 是 | 否 |
+| `C5-ORGANS` | `神经机官` | `NeuralOrgans` | `10 / 10` | `9,773` | `4` | `4,986` | `9,777` | `0` | `0.50×` | 否 | 否 |
+| `C1-INT-RAT` | `整/理数/区间` | `Int/Rat/Interval` | `31 / 11` | `1,955` | `174` | `47,380` | `2,129` | `45,251` | `22.25×` | 是 | 否 |
+| `C2-ISO` | `归契属` | `QuotIsoEmbed` | `4 / 2` | `1,390` | `21` | `3,897` | `1,411` | `2,486` | `2.76×` | 是 | 否 |
+| `C3-LIN` | `临` | `FocusSandbox` | `6 / 4` | `774` | `9` | `2,189` | `783` | `1,406` | `2.79×` | 是 | 否 |
+| `C3-TUI` | `退` | `Epoch/Retire` | `8 / 1` | `574` | `107` | `5,475` | `681` | `4,794` | `8.03×` | 是 | 否 |
+| `C5-COALIGN` | `敞镜/共齐` | `OpenMirror/CoAlignment` | `0 / 2` | `1,397` | `2` | `1,488` | `1,399` | `89` | `1.06×` | 是 | 否 |
+| `C5-ATTN-COMP` | `注/缩` | `AttentionAndCompression` | `14 / 11` | `9,933` | `35` | `59,934` | `9,968` | `49,966` | `6.01×` | 是 | 否 |
+| `C2-POSET` | `先/隔/互饲` | `CausalPoset/Feedback` | `6 / 6` | `2,247` | `0` | `0` | `2,247` | `0` | `0.00×` | 否 | 是 |
+| `C3-MING-YU` | `名/喻` | `Name/LaxAnalogy` | `6 / 4` | `3,012` | `0` | `0` | `3,012` | `0` | `0.00×` | 否 | 是 |
+| `C4-DBLIND` | `双盲` | `DoubleBlindness` | `0 / 2` | `1,160` | `1` | `685` | `1,161` | `0` | `0.59×` | 否 | 否 |
+| `C4-KAIWEI` | `开维` | `OpenDimExtension` | `1 / 1` | `703` | `0` | `0` | `703` | `0` | `0.00×` | 否 | 是 |
+| **全部契约合计** | — | — | — | `54,655` | `11,843` | `713,247` | `66,498` | `659,762` | — | `15 / 24` | `4` |
 
-**读法：** 挣得杠杆的是被全库反复引用的底座：`C1-LOGIC`、`C1-NAT`、`C1-SCALE`、`C2-UNFOLD`（`Box / Closed / Trace / iterate` 被 `C2-PERSIST`、`C3-ZI`、`C2-POSET` 等复用）、`C2-HORIZON`、`C2-PERSIST`、`C3-ZI`、`C5-ADAPT`（`二幂` 被 `C5-ORGANS` 的纯链幂界复用）、`C1-INT-RAT` 与 `C2-ISO`。五个契约被引用但复用太薄、未挣得（`c_def + k ≥ k·c_inline`）：`C2-SURGERY`（`do_ch1` 仅被 `C5-ORGANS` 的缠施两难引用）、`C2-COVER`（布尔鸽笼引理被 `C3-ZI` / `C5-ORGANS` 引用 `2` 次）、`C2-OPEN`（`lawvere_gap_unsaid` 被 `C4-DBLIND` 引用）、`C3-TUI`（裁决构子，每处内联只有 `1` 个节点）、`C4-DBLIND`（`field_image_never_equals_exhaustive_field` 被 `C4-KAIWEI` 引用 `1` 次）。`C2-FIREWALL`、`C4-HE`、`C5-ORGANS`、`C3-LIN`、`C5-COALIGN`、`C5-ATTN-COMP`、`C2-POSET`、`C3-MING-YU`、`C4-KAIWEI` 目前是无外部引用的终端（`k = 0`），诚实记为未挣得。Stage B 的结构调整：`Box / Closed` 从 `C2-HORIZON` 移入新契 `C2-UNFOLD`；二通道反例 `passive_closed_not_entails_surgical` 从 `C2-PERSIST` 移入新契 `C2-SURGERY`；`二幂 / 二幂正 / 幂大于己` 从 `C5-ORGANS` 移入 `C5-ADAPT`（`C5-ADAPT` 是 `C5-ORGANS` 的前驱，`二幂` 若留在 `C5-ORGANS` 则 `C5-ADAPT` 无法合法引用），`C5-ADAPT` 因而写在 `02` 中紧贴 `C5-ORGANS` 之前。`gate6_contract_dependency_dag_matches_spec` 核对每条跨契约依赖（含经由无契约辅助声明的传递依赖）都指向本 DAG 中的祖先；本轮无需改动任何 `predecessors`。全库声明 `60,833` 个原始核节点，完全展开透明定义后 `351,474` 个（展开比 `5.77×`）。
+**读法：**
+- **底座真实挣得。** `C1-LOGIC`、`C1-NAT`、`C1-SCALE`、`C2-UNFOLD`（`Box / Closed / Trace / iterate` 被 `C2-PERSIST`、`C3-ZI`、`C2-POSET` 等复用）、`C2-HORIZON`、`C2-PERSIST`、`C3-ZI`、`C5-ADAPT`（`二幂` 被 `C5-ORGANS` 的纯链幂界复用）、`C1-INT-RAT` 与 `C2-ISO` 被其他证明独立引用；去掉总契后它们仍全部挣得。`C1-INT-RAT` 现含 `Int` 差对、非负 `Rat` 比对与 `RatInterval`，连同其 `Nat` 辅助引理（`mul_comm`、`mul_interchange`、`add_right_cancel` 等）新增了对 `C1-NAT`、`C1-LOGIC` 的大量引用。
+- **五个契约只经总契挣得（诚实注记）。** `03` 末的 `tier6_full_spine_master` 以一条 `柱…` 命题定义逐条复述 `00..03` 每条纯 `S1` 律的陈述，于是每条律都算其契约的一次外部引用。2026-12-10 截去总契实测：`C3-LIN`、`C5-COALIGN`、`C5-ATTN-COMP` 变为终端（`k = 0`），`C2-OPEN`、`C3-TUI` 被引用而未挣得；带上总契后这五个全部“挣得”。这在口径内成立，但“把各律合陈于一条总契”算不算真正的下游复用，是口径之外的问题 `[开放]`；余量最薄的是 `C5-COALIGN`（`89` 节点，`1.06×`）与 `C2-OPEN`（`504` 节点）。
+- **被引用而未挣得（`c_def + k ≥ k·c_inline`）。** `C2-SURGERY`（`do_ch1` 被 `C5-ORGANS` 的缠施两难引用）、`C2-COVER`（布尔鸽笼引理被 `C3-ZI` / `C5-ORGANS` 引用）、`C4-DBLIND`（`field_image_never_equals_exhaustive_field` 被 `C4-KAIWEI` 引用 `1` 次），以及只被总契引用的 `C4-HE` 与 `C5-ORGANS`。
+- **终端（`k = 0`）。** `C2-FIREWALL` 的两条律带 `S2/S3` 污点，任何纯 `S1` 定理（含总契）都不得引用；`04` 的 `C2-POSET`、`C3-MING-YU`、`C4-KAIWEI` 尚无外部引用，总契也只覆盖 `00..03`。
+- **结构调整（Stage B）。** `Box / Closed` 从 `C2-HORIZON` 移入新契 `C2-UNFOLD`；二通道反例 `passive_closed_not_entails_surgical` 从 `C2-PERSIST` 移入新契 `C2-SURGERY`；`二幂 / 二幂正 / 幂大于己` 从 `C5-ORGANS` 移入 `C5-ADAPT`（`C5-ADAPT` 是 `C5-ORGANS` 的前驱，`二幂` 若留在 `C5-ORGANS` 则 `C5-ADAPT` 无法合法引用），`C5-ADAPT` 因而写在 `02` 中紧贴 `C5-ORGANS` 之前；`列表 / 在表 / 切片族 / 焦蕴` 归 `C2-HORIZON`，`继不自逾` 归 `C1-NAT`，`C5-ATTN-COMP` 契约在 `03`，原 `C4-HE ↔ C5-ATTN-COMP` 互依不再存在。`gate6_contract_dependency_dag_matches_spec` 核对每条跨契约依赖（含经由无契约辅助声明的传递依赖）都指向本 DAG 中的祖先。
+- 全库声明 `70,819` 个原始核节点，完全展开透明定义后 `1,129,020` 个（展开比 `15.94×`）。
 
 ---
 
@@ -374,8 +388,8 @@ flowchart TD
 ### 5.1 Track A · `Wen-Core` 空白核引擎与双射皮肤（*已合龙交付件*）
 - **交付路径**：[`wen/crates/daoli-wen-core/`](../../../wen/crates/daoli-wen-core/Cargo.toml)、[`00_c0_bootstrap.wenc`](../../../wen/wen-core/00_c0_bootstrap.wenc)、[`01_c1_four_laws.wenc`](../../../wen/wen-core/01_c1_four_laws.wenc)、[`02_c2_emergence_and_genesis.wenc`](../../../wen/wen-core/02_c2_emergence_and_genesis.wenc)、[`03_c3_compression_and_iso.wenc`](../../../wen/wen-core/03_c3_compression_and_iso.wenc)、[`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc)（*不改动 `daoli-kernel-v2` 冻结基线语义*）。
 - **核心构造**：
-  1. **零预装空白 `daoli_kernel_v2::Env` 启动**：彻底绕开 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 的宿主内置 `Nat/Bool/DLe`，直接从 `K0-SORT + K0-PI + K0-IND + K0-WALL` 现场构造并验证 `135` 条纯 `S1` 定理（由 `export_workspace_pure_s1_to_lean4` 整库导出为单个零公理 `import Init` Lean 4 文件并通过 `lean -DwarningAsError=true`）与 `2` 条 `S2/S3` 防火墙定理（含 `nat_scale_satisfies_laws`、`agree_refutes_closed_cert`、`neutral_pair_gfp_viability`、`zi_coherence_iff_yun_no_split`、`pure_chain_drains_vs_residual_preserves`、`minimal_causal_quotient_universal`、`coalescence_leverage_gain_iff`）。
-  2. **表示无关 Core Compression IR**：每个凝结节点必须通过自证接口门禁（`verify_coalescence`）方可进入符号表，同时零浮点精确统计复用杠杆 `c_def / uses / inline_total_cost / coalesced_total_cost / net_savings / earns_leverage`（已回填 §4.2 与 `compression_tree_v1.json`）。
+  1. **零预装空白 `daoli_kernel_v2::Env` 启动**：彻底绕开 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 的宿主内置 `Nat/Bool/DLe`，直接从 `K0-SORT + K0-PI + K0-IND + K0-WALL` 现场构造并验证 `153` 条纯 `S1` 定理（以 `tier6_full_spine_master` 合陈 `00..03` 全部支柱，由 `export_workspace_pure_s1_to_lean4` 整库导出为单个零公理 `import Init` Lean 4 文件并通过 `lean -DwarningAsError=true`）与 `2` 条 `S2/S3` 防火墙定理（含 `nat_scale_satisfies_laws`、`agree_refutes_closed_cert`、`neutral_pair_gfp_viability`、`zi_coherence_iff_yun_no_split`、`pure_chain_drains_vs_residual_preserves`、`minimal_causal_quotient_universal`、`coalescence_leverage_gain_iff`）。
+  2. **表示无关 Core Compression IR**：每个凝结节点必须通过自证接口门禁（`verify_coalescence`）方可进入符号表，同时零浮点精确统计复用杠杆 `c_def / uses / inline_total_cost / coalesced_total_cost / net_savings / earns_leverage / is_terminal`（已回填 §4.2 与 `compression_tree_v1.json`）。
   3. **严格双向双射皮肤（`zh ↔ Core IR ↔ en`）**：中文单字句柄与极简英文句柄同态对应同一 Core 节点，同一份 Core 构造在双语皮肤下产生**逐比特一致**的 `"DCERT\x02"` 证书与 SHA-256 哈希。
 
 ### 5.2 Track B · 因果压缩与学习桥 Lean 形式化（*已合龙交付件*）

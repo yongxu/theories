@@ -116,6 +116,12 @@ from .mirror_core import (
     verify_sentinel_findings,
     verify_sketch_proposals,
 )
+from .wen4_bridge import (
+    certify_action_via_wen4,
+    certify_mirror_proposal_via_wen4,
+    lower_footprints_to_wen4,
+    verify_mirror_witness_integrity,
+)
 
 __all__ = [
     "AIRGAP_CROSSED_BOUNDARY_TARGET",
@@ -218,13 +224,17 @@ __all__ = [
     "has_unnegated_destructive_footprint",
     "invoke_wen_sitop_wasm",
     "is_negated_quoted_mention",
+    "lower_footprints_to_wen4",
     "mirror_grow_candidates",
     "probe_wen_sitop_verifier",
     "propose_unmapped_edge_candidate",
     "reflect_with_provider",
     "split_atomic_clauses_for_sentinel",
     "split_subclauses",
+    "certify_action_via_wen4",
+    "certify_mirror_proposal_via_wen4",
     "verify_mirror_golden_vectors",
+    "verify_mirror_witness_integrity",
     "verify_sentinel_findings",
     "verify_sketch_proposals",
 ]

@@ -9,17 +9,22 @@
     "c_def": "raw kernel AST nodes of the contract's owned declarations and laws (inductives include constructor types)",
     "uses": "Term::Const occurrences of a member (or of a member inductive's ctor/recursor) inside declarations outside the contract",
     "inline_total_cost": "sum over those sites of the inline cost with this one contract removed from the codebook: a Def becomes its body and a Theorem its proof, with every member of the same contract cited inside expanded in turn; an Inductive costs its declaration, a Ctor/Recursor its type; handles of other contracts stay one node",
+    "gate": "gate1 and gate4 run daoli_wen_core::coalesce::verify_coalescence over 00..04: it rejects a non-terminal contract with inline_total_cost <= uses (zero-leverage alias, Razor 3) but admits contracts that are cited without earning, and reports them; verify_coalescence_strict (every non-terminal contract must earn) is exercised by gate5 only",
+    "net_savings": "max(inline_total_cost - coalesced_total_cost, 0), with coalesced_total_cost = c_def + uses * c_ref",
+    "is_terminal": "uses == 0: nothing outside the contract cites it (the S2/S3 firewalls, which no pure-S1 declaration may cite, and capstones not yet reused)",
+    "spine_citations": "tier6_full_spine_master in 03 cites one 柱 pillar def per S1 law of 00..03, and each pillar restates its law, so it counts as uses of that law's contract; C2-OPEN, C3-LIN, C3-TUI, C5-COALIGN and C5-ATTN-COMP earn only through these citations, and C4-HE and C5-ORGANS are cited only by them (measured 2026-12-10 with the spine removed)",
     "totals": {
       "node_count": 24,
-      "earning_node_count": 10,
-      "c_def": 53657,
-      "uses": 9827,
-      "inline_total_cost": 446226,
-      "coalesced_total_cost": 63484,
-      "net_savings": 418493,
-      "workspace_kernel_nodes": 60833,
-      "workspace_expanded_nodes": 351474,
-      "workspace_expansion_ratio": "5.77"
+      "earning_node_count": 15,
+      "terminal_node_count": 4,
+      "c_def": 54655,
+      "uses": 11843,
+      "inline_total_cost": 713247,
+      "coalesced_total_cost": 66498,
+      "net_savings": 659762,
+      "workspace_kernel_nodes": 70819,
+      "workspace_expanded_nodes": 1129020,
+      "workspace_expansion_ratio": "15.94"
     }
   },
   "preformal_origin": {
@@ -62,7 +67,7 @@
       "wen_core_module": "daoli_kernel_v2::term::Term (Sort / Quote)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "daoli-kernel-v2 Rust/WASM 零公理校验",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "K0-PI",
@@ -82,7 +87,7 @@
       "wen_core_module": "daoli_kernel_v2::check (Pi/Lam/App/Let)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "内核转换规则已真证；legacy 归约保义.wen4 尚有骨架占位",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "K0-IND",
@@ -103,7 +108,7 @@
       "wen_core_module": "daoli_kernel_v2::env::InductiveInputV2",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "daoli-kernel-v2 已核验；25_dep_tactics_list_tree_induction.wen4 真证",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "K0-WALL",
@@ -126,7 +131,7 @@
       "wen_core_module": "daoli_kernel_v2::taint::WallTaint + daoli_kernel_v2::precond::PrecondHeader + daoli_kernel_v2::env::RankProof",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "daoli-kernel-v2 零公理强制执行",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "C1-LOGIC",
@@ -147,7 +152,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-LOGIC)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean Init 0-ax；wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "c_def": 588, "uses": 5777, "inline_total_cost": 109438, "coalesced_total_cost": 6365, "net_savings": 103073, "leverage_ratio": "17.19", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 588, "uses": 6634, "inline_total_cost": 133517, "coalesced_total_cost": 7222, "net_savings": 126295, "leverage_ratio": "18.48", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-NAT",
@@ -169,7 +174,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-NAT)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "c_def": 1563, "uses": 2659, "inline_total_cost": 184497, "coalesced_total_cost": 4222, "net_savings": 180275, "leverage_ratio": "43.69", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 1563, "uses": 3475, "inline_total_cost": 258377, "coalesced_total_cost": 5038, "net_savings": 253339, "leverage_ratio": "51.28", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-SCALE",
@@ -190,19 +195,21 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-SCALE)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核自证 Nat -> OrderedScale",
-      "mdl_stats": { "c_def": 1480, "uses": 114, "inline_total_cost": 71991, "coalesced_total_cost": 1594, "net_savings": 70397, "leverage_ratio": "45.16", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 1480, "uses": 134, "inline_total_cost": 84548, "coalesced_total_cost": 1614, "net_savings": 82934, "leverage_ratio": "52.38", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-INT-RAT",
       "tier": 1,
       "zh_handle": "整/理数/区间",
       "en_handle": "Int/Rat/Interval",
-      "math_sig": "N x N / ~, Z x N+ / ~, [lo, hi], DualNumber R",
+      "math_sig": "Int = N x N / ~, Rat>=0 = N x N+ / ~, RatInterval [lo, hi] with lo <= hi, DualNumber N, dyadic N / 2^e",
       "predecessors": ["C1-NAT", "C1-SCALE"],
-      "zero_blackbox_ctor": "用商对构造 Int 与 Rat；构造二进向外取整区间 [lo, hi] 与双对偶环 DualNumber R",
+      "zero_blackbox_ctor": "用差对 (pos, neg) 构造 Int（(a, b) ~ (c, d) 当 a + d = c + b）；用比对 (num, den_pred) 构造非负 Rat（分母恒为 den_pred + 1，写不出除以零；和的 den_pred 取 d2 + d1·(d2+1)，其后继按计算即 (d1+1)·(d2+1)）；以自带 lo ≤ hi 见证的 [lo, hi] 构造 RatInterval；另构造 Nat 系数 DualNumber 与二进 Zeno 半步",
       "coalescence_interface": [
-        "Rat 满足 OrderedScale 除离散 一 外的有序可加律",
-        "Zeno 2^{-(t+1)} 在有理尺度下永不归零",
+        "Int 差对：x + (-x) ~ 0 (int_add_neg_equiv_zero)，~ 传递 (int_eq_trans)，故 Int 是 N x N 的真商",
+        "非负 Rat 交叉乘序：自反 (rat_le_refl)、由 rat_eq 得序 (rat_le_of_eq)、加法双侧同时保序 (rat_add_le_add)",
+        "RatInterval 加法可靠：x ∈ I、y ∈ J 推出 x + y ∈ I + J (interval_add_sound)",
+        "Zeno 2^{-(t+1)} 在二进尺度下永不归零 (zeno_dyadic_never_zero)",
         "DualNumber 满足 Leibniz 律 (symDerivEqDualEval)"
       ],
       "lean_anchors": [
@@ -211,8 +218,8 @@
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C1-INT-RAT)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only (DifferentialRing)；daoli-wen-core 空白内核真证 dual_mul_leibniz、dual_const_mul_der、dual_var_mul_const_der 与 zeno_dyadic_never_zero（数 上的 DualNumber 与二进 Zeno 半步；Int / Rat / 区间尚未构造）",
-      "mdl_stats": { "c_def": 957, "uses": 86, "inline_total_cost": 8598, "coalesced_total_cost": 1043, "net_savings": 7555, "leverage_ratio": "8.24", "earns_leverage": true, "measured": true }
+      "epistemic_detail": "Lean 4 0-ax Init-only (DifferentialRing)；daoli-wen-core 03 真证 Int 差对（int_add_neg_equiv_zero、int_eq_trans）、非负 Rat 比对（rat_le_refl、rat_le_of_eq、rat_add_le_add）、RatInterval（interval_wf、interval_add_sound）、Nat 系数 DualNumber（dual_mul_leibniz、dual_const_mul_der、dual_var_mul_const_der）与二进 Zeno（zeno_dyadic_never_zero）；Rat 取非负（有符号 Rat 与 Rat 的乘、除未建）",
+      "mdl_stats": { "c_def": 1955, "uses": 174, "inline_total_cost": 47380, "coalesced_total_cost": 2129, "net_savings": 45251, "leverage_ratio": "22.25", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-UNFOLD",
@@ -235,7 +242,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-UNFOLD)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核真证 box_mono、closed_implies_reach_invariant、iterate_is_trace（Box / Closed 自 C2-HORIZON 移入本契）",
-      "mdl_stats": { "c_def": 633, "uses": 153, "inline_total_cost": 7399, "coalesced_total_cost": 786, "net_savings": 6613, "leverage_ratio": "9.41", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 633, "uses": 169, "inline_total_cost": 8215, "coalesced_total_cost": 802, "net_savings": 7413, "leverage_ratio": "10.24", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-HORIZON",
@@ -258,7 +265,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-HORIZON)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核真证 agree_refutes_closed_cert、widening_refines_separates 与焦蕴三律（focus_fiber_refl / symm、slice_intersection_monotone；切片族 / 列表 / 焦蕴 由 C3-LIN、C3-TUI、C4-HE、C5-* 共用）",
-      "mdl_stats": { "c_def": 3114, "uses": 239, "inline_total_cost": 21644, "coalesced_total_cost": 3353, "net_savings": 18291, "leverage_ratio": "6.45", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 3114, "uses": 279, "inline_total_cost": 26988, "coalesced_total_cost": 3393, "net_savings": 23595, "leverage_ratio": "7.95", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-SURGERY",
@@ -280,7 +287,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-SURGERY)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 surgical_quotient_sound 的可靠方向（商存在的充分条件）与 passive_closed_not_entails_surgical；Lean 侧 surgicalQuotientExistsIff 的必要方向未在 Wen-Core 内重证",
-      "mdl_stats": { "c_def": 1493, "uses": 6, "inline_total_cost": 258, "coalesced_total_cost": 1499, "net_savings": 0, "leverage_ratio": "0.17", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 1493, "uses": 13, "inline_total_cost": 1430, "coalesced_total_cost": 1506, "net_savings": 0, "leverage_ratio": "0.94", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-ISO",
@@ -303,7 +310,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C2-ISO)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 quot_universal_factor（归·契·属 泛性质）与 write_isolated_shu_transfers_closed（闭律与 Gfp 守护沿属迁入）；旁道反例见 C2-COVER ambient_sidechannel_tear",
-      "mdl_stats": { "c_def": 1390, "uses": 13, "inline_total_cost": 2211, "coalesced_total_cost": 1403, "net_savings": 808, "leverage_ratio": "1.57", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 1390, "uses": 21, "inline_total_cost": 3897, "coalesced_total_cost": 1411, "net_savings": 2486, "leverage_ratio": "2.76", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-PERSIST",
@@ -326,7 +333,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-PERSIST)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 neutral_pair_gfp_viability 与标尺加性独立性",
-      "mdl_stats": { "c_def": 2344, "uses": 577, "inline_total_cost": 11374, "coalesced_total_cost": 2921, "net_savings": 8453, "leverage_ratio": "3.89", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 2344, "uses": 617, "inline_total_cost": 13031, "coalesced_total_cost": 2961, "net_savings": 10070, "leverage_ratio": "4.40", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-COVER",
@@ -351,7 +358,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-COVER)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 total_refutes_crossed_relations、ambient_sidechannel_tear、global_glue_if_compat、cover_twist_holonomy_refutes_glue、pigeonhole_3_into_2；QuasiDist / IsScaleDPI 未在 Wen-Core 内构造",
-      "mdl_stats": { "c_def": 4552, "uses": 2, "inline_total_cost": 502, "coalesced_total_cost": 4554, "net_savings": 0, "leverage_ratio": "0.11", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 4552, "uses": 17, "inline_total_cost": 4029, "coalesced_total_cost": 4569, "net_savings": 0, "leverage_ratio": "0.88", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-POSET",
@@ -375,7 +382,7 @@
       "wen_core_module": "wen/wen-core/04_c4_complete_tree.wenc (C2-POSET)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证上述六律；properTimeReverseTriangle 未在 Wen-Core 内重证",
-      "mdl_stats": { "c_def": 2247, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 2247, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 2247, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 2247, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "is_terminal": true, "measured": true }
     },
     {
       "id": "C2-OPEN",
@@ -398,7 +405,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-OPEN)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 lawvere_gap_unsaid 与 wall4_stratified_quote_witness",
-      "mdl_stats": { "c_def": 367, "uses": 3, "inline_total_cost": 293, "coalesced_total_cost": 370, "net_savings": 0, "leverage_ratio": "0.79", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 367, "uses": 7, "inline_total_cost": 878, "coalesced_total_cost": 374, "net_savings": 504, "leverage_ratio": "2.34", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-FIREWALL",
@@ -419,7 +426,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-FIREWALL)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证两道边界并硬拒导出纯理",
-      "mdl_stats": { "c_def": 980, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 980, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 980, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 980, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "is_terminal": true, "measured": true }
     },
     {
       "id": "C3-ZI",
@@ -442,7 +449,7 @@
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-ZI)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 zi_coherence_iff_yun_no_split、inner_split_penetrates_macro 与 dynamic_green_shield_absorbs_oscillation（微观相位每步翻转，中观负载严格不变且窗口 Closed，宏观守卫为 Gfp）；ziComposeEmergesMacroZi 未在 Wen-Core 内重证",
-      "mdl_stats": { "c_def": 3219, "uses": 91, "inline_total_cost": 25782, "coalesced_total_cost": 3310, "net_savings": 22472, "leverage_ratio": "7.78", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 3219, "uses": 102, "inline_total_cost": 54385, "coalesced_total_cost": 3321, "net_savings": 51064, "leverage_ratio": "16.37", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C3-LIN",
@@ -464,7 +471,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-LIN)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only (ScaleUnit + Wen4TraceSoundness)；daoli-wen-core 真证 lin_rollback_restores_snapshot、nested_sandbox_preserves_stack、stack_preserving_comp（快照栈零损回滚；P2×P3 容量界尚未移植）",
-      "mdl_stats": { "c_def": 774, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 774, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 774, "uses": 9, "inline_total_cost": 2189, "coalesced_total_cost": 783, "net_savings": 1406, "leverage_ratio": "2.79", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C3-MING-YU",
@@ -485,7 +492,7 @@
       "wen_core_module": "wen/wen-core/04_c4_complete_tree.wenc (C3-MING-YU)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 bijection_preserves_fiber_split、yu_ledger_complete、yu_beyond_bound_refutes_transfer；原设想的 lax_slack 量容字段未引入，以 complete（双账合并无损）代之，越界由定理而非报错码表达",
-      "mdl_stats": { "c_def": 3012, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 3012, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 3012, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 3012, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "is_terminal": true, "measured": true }
     },
     {
       "id": "C3-TUI",
@@ -507,7 +514,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-TUI)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 retire_no_false_contradiction（只增账本退场不生假悖；时变切片族尚未移植）",
-      "mdl_stats": { "c_def": 574, "uses": 64, "inline_total_cost": 244, "coalesced_total_cost": 638, "net_savings": 0, "leverage_ratio": "0.38", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 574, "uses": 107, "inline_total_cost": 5475, "coalesced_total_cost": 681, "net_savings": 4794, "leverage_ratio": "8.03", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C4-DBLIND",
@@ -528,7 +535,7 @@
       "wen_core_module": "wen/wen-core/04_c4_complete_tree.wenc (C4-DBLIND)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 field_image_never_equals_exhaustive_field 与 double_blindness_no_omniscient_zi（内盲部分直接调用 C2-OPEN 的 lawvere_gap_unsaid，结论为两盲之合取）",
-      "mdl_stats": { "c_def": 1160, "uses": 1, "inline_total_cost": 685, "coalesced_total_cost": 1161, "net_savings": 0, "leverage_ratio": "0.59", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 1160, "uses": 1, "inline_total_cost": 685, "coalesced_total_cost": 1161, "net_savings": 0, "leverage_ratio": "0.59", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
       "id": "C4-HE",
@@ -552,7 +559,7 @@
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C4-HE)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 coercive_uniformity_blinds",
-      "mdl_stats": { "c_def": 692, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 692, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 692, "uses": 1, "inline_total_cost": 505, "coalesced_total_cost": 693, "net_savings": 0, "leverage_ratio": "0.72", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
       "id": "C4-KAIWEI",
@@ -572,7 +579,7 @@
       "wen_core_module": "wen/wen-core/04_c4_complete_tree.wenc (C4-KAIWEI)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 endogenous_sigma_genesis；daoli-kernel-v2 的 StageOpenCert 三票门控（含 P3 覆境粘合票）仍由内核侧承担，未在本契内重述；openGenerativeRhythmInvariance 未在 Wen-Core 内重证",
-      "mdl_stats": { "c_def": 703, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 703, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 703, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 703, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "is_terminal": true, "measured": true }
     },
     {
       "id": "C4-YUAN",
@@ -592,7 +599,7 @@
       "wen_core_module": "daoli_kernel_v2::taint::WallTaint::s3 + daoli_kernel_v2::env::DeclKindV2::StanceDecl",
       "epistemic_status": "【立】",
       "epistemic_detail": "THEWAY.md 公开规范立场；Lean 仅证不可推边界 独⊭",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "C5-ATTN-COMP",
@@ -620,7 +627,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-ATTN-COMP)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only (AttentionAndCompression + CausalCompression)；daoli-wen-core 真证 focus_emerges_at_intersection、minimal_causal_quotient_universal、alpha_bijection_invariance、coalescence_leverage_gain_iff、zero_leverage_alias_never_earns 与 dual_marginal_use_cost（鸽笼有损压缩、层级压缩与 noUltimateStaticCodebook 尚未移植）",
-      "mdl_stats": { "c_def": 9933, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 9933, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 9933, "uses": 35, "inline_total_cost": 59934, "coalesced_total_cost": 9968, "net_savings": 49966, "leverage_ratio": "6.01", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C5-ADAPT",
@@ -644,7 +651,7 @@
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C5-ADAPT)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 local_compositionality_beats_exponential 与 symmetry_orbit_collapses_complexity；externalizedScratchpadLiftsFixedDepth 与 frozenSlowStateDriftWallVsEmbodiedCoBecoming 未在 Wen-Core 内重证",
-      "mdl_stats": { "c_def": 712, "uses": 42, "inline_total_cost": 1310, "coalesced_total_cost": 754, "net_savings": 556, "leverage_ratio": "1.73", "earns_leverage": true, "measured": true }
+      "mdl_stats": { "c_def": 712, "uses": 42, "inline_total_cost": 1310, "coalesced_total_cost": 754, "net_savings": 556, "leverage_ratio": "1.73", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C5-ORGANS",
@@ -669,7 +676,7 @@
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C5-ORGANS)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only (RelationalGenesis 全模块零公理)；daoli-wen-core 真证 pure_chain_drains_vs_residual_preserves、tier5_emergence_master、fixed_topology_split_vs_dynamic_gluing、single_head_obstruction_vs_multihead（任意单个 1 比特头皆不能承载交叉路由）、linear_blind_to_xor_vs_mlp_cut（带符号权重的单阈元不能算 XOR，两个隐阈元加 OR 精确计算）、entangled_surgery_dilemma；dissipativePressureForcesCompression 与 unboundedResidualExplosionWall 未在 Wen-Core 内重证",
-      "mdl_stats": { "c_def": 9773, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 9773, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 9773, "uses": 4, "inline_total_cost": 4986, "coalesced_total_cost": 9777, "net_savings": 0, "leverage_ratio": "0.50", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
       "id": "C5-COALIGN",
@@ -691,7 +698,7 @@
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-COALIGN)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 open_locus_no_silent_upgrade 与 open_locus_upgrade_needs_new_focus（OpenLocus 不默升、升级需新焦切片；三难与双钟尚未移植）",
-      "mdl_stats": { "c_def": 1397, "uses": 0, "inline_total_cost": 0, "coalesced_total_cost": 1397, "net_savings": 0, "leverage_ratio": "0.00", "earns_leverage": false, "measured": true }
+      "mdl_stats": { "c_def": 1397, "uses": 2, "inline_total_cost": 1488, "coalesced_total_cost": 1399, "net_savings": 89, "leverage_ratio": "1.06", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C5-CONT-BRIDGE",
@@ -716,7 +723,7 @@
       "wen_core_module": "daoli_kernel_v2::env::DeclKindV2::HostAnalysisBridge",
       "epistemic_status": "[条件]",
       "epistemic_detail": "依赖标准 Mathlib 3 公理 (propext/Classical.choice/Quot.sound)，显式标注 归图",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "C6-COALESCE",
@@ -740,7 +747,7 @@
       "wen_core_module": "daoli_wen_core::coalesce::verify_coalescence",
       "epistemic_status": "[论证]",
       "epistemic_detail": "基于 C2-OPEN 与 AGENTS.md 原则 4 的工程架构协议",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "C6-SKIN",
@@ -762,7 +769,7 @@
       "wen_core_module": "daoli_wen_core::skin::SkinRegistry",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 证置换等价；Track A 实现双射投影器",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     },
     {
       "id": "C6-SYMBIOSIS",
@@ -783,7 +790,7 @@
       "wen_core_module": "wen/wen-core/ + mirror/ (Track A + Open Mirror)",
       "epistemic_status": "[论证]",
       "epistemic_detail": "结合 [模内已证] CoAlignment/Lin 与 [实测] 自由散文确定性 20/20 漏检边界",
-      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "measured": false }
+      "mdl_stats": { "c_def": null, "uses": null, "inline_total_cost": null, "coalesced_total_cost": null, "net_savings": null, "leverage_ratio": null, "earns_leverage": null, "is_terminal": null, "measured": false }
     }
   ]
 }

@@ -56,7 +56,7 @@ structural boundaries across the three open horizons of adaptive systems:
      every depth-`D` binary-fan-in feedforward circuit over `N > 2^D` wires constructively omits at least
      `N - 2^D` wires and suffers `FiberSplit` on sequential parity `seqParity N`.
    - `boundedHopCausalChainWall` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
-     every `H`-hop-local evaluator (including parallel `H = 2^D`) collapses `(chainGood H, chainBad H)`
+     every `H`-hop-local evaluator (including parallel `H = 2^D`) collapses `(chainGood, chainBad H)`
      while splitting `(H + 1)`-hop reachability.
    - `externalizedScratchpadLiftsFixedDepth` (`@[pillar P4 construction]`):
      feeding fixed depth-`1` intermediate state back onto an external symbolic tape solves arbitrary-length
@@ -519,7 +519,7 @@ theorem localCompositionalityBeatsExponentialWall :
 /-- **Symmetry Orbit Collapses Sample Complexity (`symmetryOrbitCollapsesSampleComplexity`, P1 construction, `0` axioms):**
 under an equivariant map `f : EquivHom A B`, observing `f.onState x₀` at a single anchor determines
 every unseen orbit point `A.act g x₀`; breaking equivariance at some `A.act g x₀` splits the
-orbit-anchor fiber and refutes every symmetry-closed certificate. -/
+anchor-agreement fiber `fun p => p x₀`. -/
 @[pillar P1 construction, refines Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu]
 theorem symmetryOrbitCollapsesSampleComplexity
     {G₁ : Type u} {X₁ : Type v} {G₂ : Type w} {X₂ : Type z}

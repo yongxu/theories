@@ -12,10 +12,14 @@ import {
   createWasmClient,
   createWen4WorkbenchController,
   evaluateDeterministicWen4,
+  evaluateDriftEscalationLadder,
+  evaluateIntersubjectiveMirror,
+  lookupReadOnlyCompoundLens,
   lookupReadOnlyRadicalLens,
   rat,
   ratAdd,
   ratStr,
+  scanSourceCompoundLens,
   verifyKernelV2WasmContract,
 } from '../web/wen4_workbench.mjs';
 
@@ -542,7 +546,308 @@ function runRadicalLensAndTamperIsolationChecks(html, kangxiSpec) {
   assert.ok(radDomText.includes('只读字源透视 · 绝不入逻辑核'));
   assert.ok(radDomText.includes('[假借约定'));
 
-  console.log('PASS [4/6] 91-glyph Kangxi lens (14 conflation pre-gates, 運/有/理/導/喻/非/凡/而/不/于/其) & §5.2 tamper-proof isolation');
+  console.log('PASS [4/7] 91-glyph Kangxi lens (14 conflation pre-gates, 運/有/理/導/喻/非/凡/而/不/于/其) & §5.2 tamper-proof isolation');
+}
+
+function runFourScaleCompoundLensAndIsolationChecks(html, kangxiSpec, slotAtlasSpec, compoundSpec) {
+  // 1. Compositional Wen 4.0 exemplars across 4 scales
+  for (const w of ['探蕴', '环贯', '扰测']) {
+    const info = lookupReadOnlyCompoundLens(compoundSpec, w, kangxiSpec, slotAtlasSpec);
+    assert.equal(info.status, 'mapped_exemplar', `${w} must resolve as mapped_exemplar`);
+    assert.equal(info.readonly_ui_lens_only, true);
+    assert.equal(info.never_enters_kernel_or_solver, true);
+    assert.equal(info.is_compositional, true);
+    assert.ok(info.lean_anchors.length > 0, `${w} must include Lean anchors`);
+  }
+
+  // 2. AB/BA order-asymmetry pairs
+  for (const [ab, ba] of [['牛奶', '奶牛'], ['生产', '产生'], ['现实', '实现']]) {
+    const aInfo = lookupReadOnlyCompoundLens(compoundSpec, ab, kangxiSpec, slotAtlasSpec);
+    assert.ok(aInfo.order_reversal_alert, `${ab} must surface order_reversal_alert against ${ba}`);
+    assert.equal(aInfo.order_reversal_alert.reverse_word, ba);
+    assert.ok(
+      aInfo.order_reversal_alert.lean_theorems.some((t) => t.endsWith('headedCompositionSeparatesSwap')),
+      `${ab} lean_theorems must include headedCompositionSeparatesSwap`,
+    );
+  }
+
+  // 3. Honest H6 DEFEATED opaque boundary
+  for (const opaque of ['东西', '沙发']) {
+    const oInfo = lookupReadOnlyCompoundLens(compoundSpec, opaque, kangxiSpec, slotAtlasSpec);
+    assert.equal(oInfo.status, 'mapped_exemplar');
+    assert.equal(oInfo.non_compositional_alert, true);
+    assert.ok(oInfo.boundary_badge.includes('H6 DEFEATED'));
+    assert.ok(oInfo.boundary_badge.includes('blackBoxSealBlindsInternalDrift'));
+  }
+
+  // 4. Honest unmapped_yet Wen 4.0 identifiers (Rule 2 fidelity) + Scale-0 per-char fallback
+  for (const u of ['数表', '表长']) {
+    const uInfo = lookupReadOnlyCompoundLens(compoundSpec, u, kangxiSpec, slotAtlasSpec);
+    assert.equal(uInfo.status, 'unmapped_yet');
+    assert.ok(uInfo.badge.includes('unmapped_yet'));
+    assert.ok(['mapped_91', 'unmapped_yet'].includes(uInfo.scales.s0.a.status));
+    assert.ok(['mapped_91', 'unmapped_yet'].includes(uInfo.scales.s0.b.status));
+  }
+  const shubiao = lookupReadOnlyCompoundLens(compoundSpec, '数表', kangxiSpec, slotAtlasSpec);
+  assert.equal(shubiao.scales.s0.a.status, 'unmapped_yet');
+  assert.equal(shubiao.scales.s0.b.status, 'mapped_91');
+
+  // 5. Source AB/BA reversal lint
+  const lintScan = scanSourceCompoundLens(
+    '立定曰表长，属自然数。\n立定曰长表，属自然数。',
+    compoundSpec,
+  );
+  assert.equal(lintScan.source_reversal_lints.length, 1, 'Must flag 表长 vs 长表 reverse-order pair');
+
+  // 6. §5.2 Tamper-Proof Isolation across presets c01/c13/c24/yu/syntax
+  const snapshotResult = (r) => JSON.stringify({
+    overall_verdict: r.overall_verdict,
+    error_codes: r.error_codes,
+    transitions: r.transitions.map((t) => [t.glyph, t.delta_phi.verdict, t.state_digest64]),
+  });
+
+  const docClean = createMockDocumentFromHtml(html);
+  const ctrlClean = createWen4WorkbenchController({
+    doc: docClean,
+    kangxiSpec,
+    slotAtlasSpec,
+    compoundSpec,
+  });
+  ctrlClean.bindEvents();
+
+  const poisonedCompound = JSON.parse(JSON.stringify(compoundSpec));
+  for (const ex of poisonedCompound.canonical_exemplars) {
+    ex.is_compositional = false;
+    ex.mechanism = 'opaque_non_compositional';
+    ex.structural_reading = 'POISONED';
+  }
+  const poisonedAtlas = JSON.parse(JSON.stringify(slotAtlasSpec));
+  poisonedAtlas.glyphs = {};
+
+  const docPoison = createMockDocumentFromHtml(html);
+  const ctrlPoison = createWen4WorkbenchController({
+    doc: docPoison,
+    kangxiSpec,
+    slotAtlasSpec: poisonedAtlas,
+    compoundSpec: poisonedCompound,
+  });
+  ctrlPoison.bindEvents();
+
+  for (const pid of ['c01', 'c13', 'c24', 'yu', 'syntax']) {
+    const base = snapshotResult(ctrlClean.loadPreset(pid));
+    const poison = snapshotResult(ctrlPoison.loadPreset(pid));
+    assert.equal(poison, base, `§5.2 failure: poisoned 4-scale lens altered ${pid} evaluation!`);
+  }
+
+  // Toggling UI switch or inspecting words must produce 0 bits of diff on evaluation
+  const beforeToggle = snapshotResult(ctrlClean.loadPreset('c13'));
+  ctrlClean.inspectCompoundWord('东西');
+  docClean.getElementById('w4-compound-toggle').checked = false;
+  docClean.getElementById('w4-compound-toggle').dispatch('change');
+  assert.equal(
+    snapshotResult(ctrlClean.state.sessionResult),
+    beforeToggle,
+    '§5.2 failure: toggling 4-scale lens mutated sessionResult!',
+  );
+
+  // Verify card DOM shows read-only banner + opaque H6 DEFEATED alert when inspecting 东西
+  docClean.getElementById('w4-compound-toggle').checked = true;
+  docClean.getElementById('w4-compound-toggle').dispatch('change');
+  ctrlClean.inspectCompoundWord('东西');
+  const compDomText = [
+    docClean.collectText(docClean.getElementById('w4-compound-ladder-box')),
+    docClean.collectText(docClean.getElementById('w4-compound-detail-box')),
+  ].join('\n');
+  assert.ok(compDomText.includes('绝不入逻辑核'));
+  assert.ok(compDomText.includes('H6 DEFEATED'));
+
+  console.log('PASS [5/7] 4-scale compound lens (探蕴/环贯/扰测, AB/BA pairs, 东西/沙发 H6 boundary, 数表 unmapped_yet) & §5.2 isolation');
+}
+
+function runDriftEscalationLadderChecks(html, kangxiSpec) {
+  const baseFields = ['储', '耗', '位'];
+  // Stage 1: UseCached (unit lookup cost)
+  const r1 = evaluateDriftEscalationLadder({
+    from_domain: '器',
+    base_fields: baseFields,
+    traces: [
+      {
+        state_label: '器甲',
+        coarse_obs: '稳',
+        constituent_slices: { '储': '充', '耗': '低', '位': '正' },
+        action_history: ['守'],
+        outcome_live: true,
+      },
+      {
+        state_label: '器乙',
+        coarse_obs: '稳',
+        constituent_slices: { '储': '充', '耗': '低', '位': '正' },
+        action_history: ['守'],
+        outcome_live: true,
+      },
+    ],
+  });
+  assert.equal(r1.ok, true);
+  assert.equal(r1.stage, 'USE_CACHED');
+  assert.equal(r1.compiled_lookup_cost, 1);
+  assert.equal(r1.decompressed_eval_cost, 3);
+  assert.equal(r1.synthesized_wen4, null);
+
+  // Stage 2: DecompressLocalized (slice drift localized; avoids spurious genesis)
+  const r2 = evaluateDriftEscalationLadder({
+    from_domain: '器',
+    base_fields: baseFields,
+    traces: [
+      {
+        state_label: '器真满',
+        coarse_obs: '同象',
+        constituent_slices: { '储': '高', '耗': '低', '位': '正' },
+        action_history: ['行'],
+        outcome_live: true,
+      },
+      {
+        state_label: '器暗漏',
+        coarse_obs: '同象',
+        constituent_slices: { '储': '低', '耗': '低', '位': '正' },
+        action_history: ['行'],
+        outcome_live: false,
+      },
+    ],
+  });
+  assert.equal(r2.ok, true);
+  assert.equal(r2.stage, 'DECOMPRESS_LOCALIZED');
+  assert.deepEqual(r2.drifted_slices, ['储']);
+  assert.equal(r2.all_old_slices_blind, false);
+  assert.equal(r2.synthesized_wen4, null);
+  assert.ok(r2.lean_anchor.includes('decompressionRestoresLostDistinction'));
+
+  // Stage 3: EscalateEndogenousGenesis (all existing slices agree yet outcomes diverge)
+  const r3 = evaluateDriftEscalationLadder({
+    from_domain: '器',
+    base_fields: baseFields,
+    traces: [
+      {
+        state_label: '冷瓷杯',
+        coarse_obs: '同储同耗',
+        constituent_slices: { '储': '足', '耗': '稳', '位': '正' },
+        action_history: ['握'],
+        outcome_live: true,
+      },
+      {
+        state_label: '烫瓷杯',
+        coarse_obs: '同储同耗',
+        constituent_slices: { '储': '足', '耗': '稳', '位': '正' },
+        action_history: ['握'],
+        outcome_live: false,
+      },
+    ],
+  });
+  assert.equal(r3.ok, true);
+  assert.equal(r3.stage, 'ESCALATE_ENDOGENOUS_GENESIS');
+  assert.equal(r3.all_old_slices_blind, true);
+  assert.ok(r3.synthesized_wen4.includes('立开维曰') && r3.synthesized_wen4.includes('截面恒保'));
+  assert.ok(!r3.synthesized_wen4.includes('(') && !r3.synthesized_wen4.includes(')'));
+  assert.ok(r3.lean_anchor.includes('novelDriftRequiresEndogenousGenesis'));
+
+  // UI integration check on c13 (Stage 2 DECOMPRESS_LOCALIZED) and c24 (Stage 3 ESCALATE_ENDOGENOUS_GENESIS)
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  ctrl.bindEvents();
+  const res13 = ctrl.loadPreset('c13');
+  const tearZoomIdx = res13.transitions.findIndex(
+    (t) => t.zoom_span?.has_subtape && ['悖', '缺', '逾'].includes(t.delta_phi?.verdict),
+  );
+  assert.ok(tearZoomIdx >= 0);
+  ctrl.selectGlyphIndex(tearZoomIdx);
+  assert.ok(
+    doc.collectText(doc.getElementById('w4-drift-ladder-box')).includes('DECOMPRESS_LOCALIZED'),
+    'Folded tear frame must display DECOMPRESS_LOCALIZED',
+  );
+
+  const res24 = ctrl.loadPreset('c24');
+  const morphIdx = res24.transitions.findIndex((t) => Boolean(t.delta_change?.stage_morph));
+  assert.ok(morphIdx >= 0);
+  ctrl.selectGlyphIndex(morphIdx);
+  assert.ok(
+    doc.collectText(doc.getElementById('w4-drift-ladder-box')).includes('ESCALATE_ENDOGENOUS_GENESIS'),
+    'Stage morph frame must display ESCALATE_ENDOGENOUS_GENESIS',
+  );
+
+  console.log('PASS [Wave2] Drift-escalation ladder (USE_CACHED -> DECOMPRESS_LOCALIZED -> ESCALATE_ENDOGENOUS_GENESIS)');
+}
+
+function runIntersubjectiveMirrorChecks(html, kangxiSpec) {
+  // 1. Complementary agents restore shared base without coercive uniformity
+  const restored = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二'],
+    agents: [
+      { agent_id: '甲', yu_name: '甲观喻', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+      { agent_id: '乙', yu_name: '乙观喻', preserved_qi: ['底二'], discarded_lieyun: ['底一'] },
+    ],
+  });
+  assert.equal(restored.ok, true);
+  assert.equal(restored.regime, 'JOINT_MIRROR_RESTORED');
+  assert.equal(restored.all_solo_blind, true);
+  assert.equal(restored.strict_complementary_lift, true);
+  assert.deepEqual(restored.remaining_blind_dims, []);
+  assert.ok(!restored.synthesized_wen4.includes('(') && !restored.synthesized_wen4.includes(')'));
+  assert.ok(restored.lean_anchor.includes('intersubjectiveJointMirrorRestoresSharedBase'));
+
+  // 2. Coercive uniformity blinds shared base
+  const blind = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二'],
+    agents: [
+      { agent_id: '甲', yu_name: '同甲', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+      { agent_id: '乙', yu_name: '同乙', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+    ],
+  });
+  assert.equal(blind.regime, 'COERCIVE_UNIFORMITY_BLIND');
+  assert.deepEqual(blind.remaining_blind_dims, ['底二']);
+  assert.ok(blind.lean_anchor.includes('coerciveUniformityBlindsDistinctSlice'));
+
+  // 3. Isolated silos still miss uncovered 3rd dim
+  const silos = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二', '底三'],
+    agents: [
+      { agent_id: '甲', yu_name: '偏甲', preserved_qi: ['底一'], discarded_lieyun: ['底二', '底三'] },
+      { agent_id: '乙', yu_name: '偏乙', preserved_qi: ['底二'], discarded_lieyun: ['底一', '底三'] },
+    ],
+  });
+  assert.equal(silos.regime, 'ISOLATED_SILOS_BLIND');
+  assert.deepEqual(silos.remaining_blind_dims, ['底三']);
+
+  // 4. Cover holonomy twist obstructs gluing even when union covers dims
+  const obstr = evaluateIntersubjectiveMirror({
+    shared_base_dims: ['底一', '底二'],
+    agents: [
+      { agent_id: '甲', yu_name: '甲观喻', preserved_qi: ['底一'], discarded_lieyun: ['底二'] },
+      { agent_id: '乙', yu_name: '乙观喻', preserved_qi: ['底二'], discarded_lieyun: ['底一'] },
+    ],
+    gluing_cover: {
+      atlas_id: '覆::扭曲',
+      values: ['态零', '态一'],
+      patches: [
+        { name: '片甲', local_valid: [0] },
+        { name: '片乙', local_valid: [0] },
+      ],
+      overlaps: [{ src: 0, dst: 1, constraint: 'neq', label: '扭曲' }],
+    },
+  });
+  assert.equal(obstr.regime, 'COVER_HOLONOMY_OBSTRUCTED');
+  assert.equal(obstr.gluing_status, 'obstructed');
+
+  // 5. Workbench DOM renders #w4-yu-intersubjective-box on `yu` preset
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  ctrl.bindEvents();
+  ctrl.loadPreset('yu');
+  const interText = doc.collectText(doc.getElementById('w4-yu-intersubjective-box'));
+  assert.ok(
+    interText.includes('多主体互镜校准') && interText.includes('离散分子碰撞'),
+    'Yu preset must render IntersubjectiveField coverage summary',
+  );
+
+  console.log('PASS [Wave3] Intersubjective multi-agent mirror calibration (all 4 regimes & DOM integration)');
 }
 
 async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
@@ -663,9 +968,14 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
 async function main() {
   const html = runStaticPurityAndCspChecks();
   const kangxiSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'kangxi_214_operators.json'), 'utf8'));
+  const slotAtlasSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'slot_fiber_atlas.json'), 'utf8'));
+  const compoundSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'compound_dynamics_v1.json'), 'utf8'));
   runFiveGenresAndTimeTravelChecks(html, kangxiSpec);
   runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec);
   runRadicalLensAndTamperIsolationChecks(html, kangxiSpec);
+  runFourScaleCompoundLensAndIsolationChecks(html, kangxiSpec, slotAtlasSpec, compoundSpec);
+  runDriftEscalationLadderChecks(html, kangxiSpec);
+  runIntersubjectiveMirrorChecks(html, kangxiSpec);
   await runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec);
   console.log('ALL_WEN4_WORKBENCH_TESTS_PASSED');
 }

@@ -17,8 +17,11 @@ Checks:
 7. Optional `--check-links` to verify every relative Markdown link in
    `BLUEPRINT.zh.md` resolves to an existing repository target.
 8. Honest leverage `mdl_stats` (`Dao.Core.CausalCompression.EarnsCoalescence` with
-   `c_ref = 1`): identities per measured node, all-null for unmeasured nodes, and
-   per-node sums equal to `mdl_accounting.totals`.
+   `c_ref = 1`, `c_drift = 0`): identities per measured node, `is_terminal` iff no
+   use, a terminal has no inline cost, Razor 3 (a cited contract must inline to more
+   than `c_ref` per use), all-null for unmeasured nodes, per-node sums equal to
+   `mdl_accounting.totals`, and the workspace expansion ratio. A cited contract that
+   does not earn is reported, not rejected (the gates run the non-strict form).
 9. Cross-check against `wen/wen-core/*.wenc` on disk: every `(凝 [NODE_ID ...])` contract
    ID is unique across files, exists in the JSON with identical zh/en handles, and is
    pointed to exactly by `wen_core_module`; every measured node has a contract.
@@ -92,6 +95,7 @@ MDL_VALUE_KEYS = (
     "net_savings",
     "leverage_ratio",
     "earns_leverage",
+    "is_terminal",
 )
 REQUIRED_MDL_KEYS = set(MDL_VALUE_KEYS) | {"measured"}
 MDL_TOTAL_KEYS = (
@@ -314,7 +318,8 @@ def verify_mdl_stats(nid: str, mdl: dict) -> None:
         return
     for k in ("c_def", "uses", "inline_total_cost", "coalesced_total_cost", "net_savings"):
         require(_is_nat(mdl[k]), f"Node {nid} mdl_stats.{k} must be a natural number")
-    require(isinstance(mdl["earns_leverage"], bool), f"Node {nid} earns_leverage must be bool")
+    for k in ("earns_leverage", "is_terminal"):
+        require(isinstance(mdl[k], bool), f"Node {nid} {k} must be bool")
     require(isinstance(mdl["leverage_ratio"], str), f"Node {nid} leverage_ratio must be a string")
     c_def, uses, inline = mdl["c_def"], mdl["uses"], mdl["inline_total_cost"]
     coalesced = mdl["coalesced_total_cost"]
@@ -337,6 +342,18 @@ def verify_mdl_stats(nid: str, mdl: dict) -> None:
             not mdl["earns_leverage"],
             f"Node {nid}: a contract with uses <= 1 cannot earn leverage",
         )
+    require(
+        mdl["is_terminal"] == (uses == 0),
+        f"Node {nid}: is_terminal must hold exactly when uses == 0",
+    )
+    if mdl["is_terminal"]:
+        require(inline == 0, f"Node {nid}: a terminal contract has no inline cost")
+    else:
+        # Razor 3 (`zeroLeverageAliasNotOptimal`): at most c_ref = 1 node per use never pays.
+        require(
+            inline > uses,
+            f"Node {nid}: zero-leverage alias (inline {inline} <= uses {uses})",
+        )
 
 
 def verify_mdl_totals(data: dict) -> int:
@@ -358,6 +375,19 @@ def verify_mdl_totals(data: dict) -> int:
             totals.get(total_key) == sum(m[node_key] for m in measured),
             f"mdl_accounting.totals.{total_key} != sum of per-node {node_key}",
         )
+    require(
+        totals.get("terminal_node_count") == sum(1 for m in measured if m["is_terminal"]),
+        "mdl_accounting.totals.terminal_node_count disagrees with per-node is_terminal",
+    )
+    kernel, expanded = totals.get("workspace_kernel_nodes"), totals.get("workspace_expanded_nodes")
+    require(
+        _is_nat(kernel) and _is_nat(expanded) and kernel > 0 and expanded >= kernel,
+        "mdl_accounting.totals.workspace_* node counts must be naturals with expanded >= kernel > 0",
+    )
+    require(
+        totals.get("workspace_expansion_ratio") == format_ratio_x100(expanded * 100 // kernel),
+        "mdl_accounting.totals.workspace_expansion_ratio != expanded / kernel",
+    )
     return len(measured)
 
 
