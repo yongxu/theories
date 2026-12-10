@@ -119,6 +119,19 @@ pub enum DeclInputV2 {
         precond: PrecondHeader,
         summary: String,
     },
+    HostAnalysisBridge {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        stratum: Option<u32>,
+        ty: Term,
+        host_module: String,
+        host_theorem: String,
+        axiom_profile: String,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -193,6 +206,11 @@ pub enum DeclKindV2 {
     StanceDecl {
         summary: String,
     },
+    HostAnalysisBridge {
+        host_module: String,
+        host_theorem: String,
+        axiom_profile: String,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -207,6 +225,7 @@ pub struct DeclV2 {
     pub stratum: Option<u32>,
     pub ty: Term,
     pub kind: DeclKindV2,
+    pub uses_host_analysis: bool,
 }
 
 /// Verified v2 multi-track environment.
@@ -351,6 +370,8 @@ impl Env {
 
                 let _ = check_term_is_sort(self, &[], &ty, budget)?;
                 check_closed_term(self, &val, &ty, budget)?;
+                let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                    || term_uses_host_analysis(self, &val, budget)?;
 
                 self.insert_raw(DeclV2 {
                     id,
@@ -363,6 +384,7 @@ impl Env {
                     stratum,
                     ty,
                     kind: DeclKindV2::Def { val, transparent },
+                    uses_host_analysis,
                 })
             }
 
@@ -427,6 +449,8 @@ impl Env {
 
                 let _ = check_term_is_sort(self, &[], &ty, budget)?;
                 check_closed_term(self, &proof, &ty, budget)?;
+                let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                    || term_uses_host_analysis(self, &proof, budget)?;
 
                 self.insert_raw(DeclV2 {
                     id,
@@ -439,6 +463,7 @@ impl Env {
                     stratum,
                     ty,
                     kind: DeclKindV2::Theorem { proof },
+                    uses_host_analysis,
                 })
             }
 
@@ -486,6 +511,8 @@ impl Env {
                             budget,
                         )?;
                         let _ = check_term_is_sort(self, &[], &ty, budget)?;
+                        let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                            || term_uses_host_analysis(self, &exec_body, budget)?;
 
                         self.insert_raw(DeclV2 {
                             id,
@@ -498,6 +525,7 @@ impl Env {
                             stratum: None,
                             ty,
                             kind: DeclKindV2::ExecDecl { exec_body },
+                            uses_host_analysis,
                         })
                     }
                     Some(rp) => {
@@ -580,6 +608,12 @@ impl Env {
                                 reason: format!("total_val does not match declared type"),
                             }
                         })?;
+                        let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?
+                            || term_uses_host_analysis(self, &exec_body, budget)?
+                            || term_uses_host_analysis(self, &rp.total_val, budget)?
+                            || term_uses_host_analysis(self, &rp.rank_fn, budget)?
+                            || term_uses_host_analysis(self, &rp.descent_prop, budget)?
+                            || term_uses_host_analysis(self, &rp.descent_proof, budget)?;
 
                         self.insert_raw(DeclV2 {
                             id,
@@ -597,6 +631,7 @@ impl Env {
                                 descent_prop: rp.descent_prop,
                                 descent_proof: rp.descent_proof,
                             },
+                            uses_host_analysis,
                         })
                     }
                 }
@@ -627,6 +662,7 @@ impl Env {
                         summary,
                         source_tag,
                     },
+                    uses_host_analysis: false,
                 })
             }
 
@@ -651,6 +687,83 @@ impl Env {
                     stratum: None,
                     ty: Term::prop(),
                     kind: DeclKindV2::StanceDecl { summary },
+                    uses_host_analysis: false,
+                })
+            }
+
+            DeclInputV2::HostAnalysisBridge {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                ty,
+                host_module,
+                host_theorem,
+                axiom_profile,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                if taint.has_eff {
+                    return Err(KernelErrorV2::TotalityLeak {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if taint.has_u {
+                    return Err(KernelErrorV2::ReadImport {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if host_module.trim().is_empty() || host_theorem.trim().is_empty() {
+                    return Err(KernelErrorV2::ExportHostAxioms {
+                        id,
+                        host_anchor: format!("{}.{}", host_module, host_theorem),
+                    });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+
+                let ty_taint = scan_term_walls_and_scope(
+                    self,
+                    &ty,
+                    id,
+                    Totality::Total,
+                    taint,
+                    stratum,
+                    level_params,
+                    None,
+                    budget,
+                )?;
+                if !ty_taint.le(taint) {
+                    return Err(KernelErrorV2::Fw2TaintDrop {
+                        declared: taint,
+                        inferred: ty_taint,
+                    });
+                }
+
+                let _ = check_term_is_sort(self, &[], &ty, budget)?;
+
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params,
+                    level_constraints,
+                    taint,
+                    totality: Totality::Total,
+                    precond,
+                    stratum,
+                    ty,
+                    kind: DeclKindV2::HostAnalysisBridge {
+                        host_module,
+                        host_theorem,
+                        axiom_profile,
+                    },
+                    uses_host_analysis: true,
                 })
             }
 
@@ -714,6 +827,7 @@ impl Env {
         let num_indices = index_binders.len() as u32;
 
         // Temporarily register the inductive type in a working copy so constructor types can reference `ind.id`.
+        let mut uses_host_analysis = term_uses_host_analysis(self, &ind.ty, budget)?;
         let mut temp_env = self.clone();
         let ctor_ids: Vec<ConstId> = ind.ctors.iter().map(|c| c.id).collect();
         temp_env.insert_raw(DeclV2 {
@@ -734,6 +848,7 @@ impl Env {
                 ctor_ids: ctor_ids.clone(),
                 rec_id: ind.rec_id,
             }),
+            uses_host_analysis,
         })?;
 
         let ind_is_always_prop = level_is_always_zero(&result_level, budget)?;
@@ -910,6 +1025,11 @@ impl Env {
         )?;
 
         // Commit inductive, constructors, and recursor into `self`.
+        for (ctor, _, _) in &parsed_ctors {
+            if term_uses_host_analysis(&temp_env, &ctor.ty, budget)? {
+                uses_host_analysis = true;
+            }
+        }
         self.insert_raw(DeclV2 {
             id: ind.id,
             name: ind.name.clone(),
@@ -928,6 +1048,7 @@ impl Env {
                 ctor_ids: ctor_ids.clone(),
                 rec_id: ind.rec_id,
             }),
+            uses_host_analysis,
         })?;
 
         for (ctor, cinfo, _) in parsed_ctors {
@@ -942,6 +1063,7 @@ impl Env {
                 stratum: ind.stratum,
                 ty: ctor.ty,
                 kind: DeclKindV2::Ctor(cinfo),
+                uses_host_analysis,
             })?;
         }
 
@@ -965,10 +1087,50 @@ impl Env {
                 major_arg_pos,
                 ctor_ids,
             }),
+            uses_host_analysis,
         })?;
 
         Ok(())
     }
+}
+
+fn term_uses_host_analysis(
+    env: &Env,
+    term: &Term,
+    budget: &mut KernelBudget,
+) -> Result<bool, KernelErrorV2> {
+    let mut stack: Vec<(&Term, u32)> = alloc::vec![(term, 0)];
+    while let Some((node, depth)) = stack.pop() {
+        budget.check_depth(depth)?;
+        budget.charge_traversal()?;
+        match node {
+            Term::Sort(_) | Term::Var(_) => {}
+            Term::Const(cid, _) => {
+                if env.get(*cid).map(|d| d.uses_host_analysis).unwrap_or(false) {
+                    return Ok(true);
+                }
+            }
+            Term::Pi { dom, cod, .. } => {
+                stack.push((cod, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push((body, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::App(f, a) => {
+                stack.push((a, depth + 1));
+                stack.push((f, depth + 1));
+            }
+            Term::Let { dom, val, body } => {
+                stack.push((body, depth + 1));
+                stack.push((val, depth + 1));
+                stack.push((dom, depth + 1));
+            }
+            Term::Quote { inner, .. } => stack.push((inner, depth + 1)),
+        }
+    }
+    Ok(false)
 }
 
 fn split_pi_to_sort(

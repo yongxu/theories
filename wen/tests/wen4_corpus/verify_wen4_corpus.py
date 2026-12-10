@@ -55,7 +55,7 @@ def main() -> int:
     )
 
     entries = manifest["corpus"]
-    require(len(entries) == 16, f"Expected 16 manifest entries (15 primary + 1 alpha), got {len(entries)}")
+    require(len(entries) == 19, f"Expected 19 manifest entries (18 primary + 1 alpha), got {len(entries)}")
     actual_files = sorted(p.name for p in corpus_dir.glob("*.wen4"))
     manifest_files = sorted(e["file"] for e in entries)
     require(actual_files == manifest_files, f"Disk vs manifest mismatch: {actual_files} != {manifest_files}")
@@ -117,7 +117,7 @@ def main() -> int:
 
     print(
         "[PASS] verify_wen4_corpus.py | "
-        f"files={len(entries)} (15 primary + 1 alpha-isomorph) | "
+        f"files={len(entries)} (18 primary + 1 alpha-isomorph) | "
         f"lines={total_lines} chars={total_chars} | "
         "0 Western/bracket/ASCII | 0 host paths | "
         f"0 retired tokens (DECL-05 keyword '细化' occurrences={xihua_count} in C13/C13b only) | "

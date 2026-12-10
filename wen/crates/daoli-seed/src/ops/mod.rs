@@ -195,6 +195,18 @@ pub enum GlyphAction {
         span: (usize, usize),
         step: TuringStepRecord,
     },
+    /// `导 / 夹 / 逼 / 指 / 取对`: algebraic differential ring & `F7` interval calculus evaluation.
+    F7CalculusEval {
+        glyph: String,
+        span: (usize, usize),
+        claim_id: String,
+        verdict: EpistemicVerdict,
+        polarity: InfoPolarity,
+        scale_entry: Option<ScaleLedgerEntry>,
+        error_code: Option<String>,
+        detail: String,
+        notes: Vec<String>,
+    },
 }
 
 /// Canonical read-only operator evaluation signature (physically cannot mutate `SessionSlab`).
@@ -1513,5 +1525,73 @@ pub fn propose_delta(action: &GlyphAction, view: &ReadOnlyStateView<'_>) -> Prop
             unfold_rank: 0,
             zoom_micro_proposals: Vec::new(),
         },
+        GlyphAction::F7CalculusEval {
+            glyph,
+            span,
+            claim_id,
+            verdict,
+            polarity,
+            scale_entry,
+            error_code,
+            detail,
+            notes,
+        } => {
+            let mut footprint = WriteFootprint::empty().with_root(StateRootSlot::ClaimRoot);
+            let mut mutations = vec![MutationAtom::RecordClaim(ClaimRecord {
+                id: claim_id.clone(),
+                verdict: *verdict,
+                detail: detail.clone(),
+                fiber_split_pair: None,
+            })];
+            let mut scale_delta = None;
+            if let Some(entry) = scale_entry {
+                let pre_s = world
+                    .scales
+                    .get(&entry.entity)
+                    .map(|s| s.storage.to_display())
+                    .unwrap_or_else(|| String::from("0"));
+                footprint = footprint.with_root(StateRootSlot::ScaleRoot);
+                mutations.push(MutationAtom::UpdateScale(entry.clone()));
+                scale_delta = Some((
+                    entry.entity.clone(),
+                    pre_s,
+                    entry.storage.to_display(),
+                    entry.within_bound,
+                ));
+            }
+            ProposedDelta {
+                glyph: glyph.clone(),
+                utf8_span: *span,
+                operator_kind: format!("F7.CalculusEval({})", glyph),
+                dao_anchor: String::from(dao_anchor_for_glyph(glyph)),
+                pre_digest64,
+                polarity: *polarity,
+                verdict: *verdict,
+                footprint,
+                mutations,
+                delta_phi: DeltaPhiAccount {
+                    notes: notes.clone(),
+                    ..DeltaPhiAccount::default()
+                },
+                delta_info: DeltaInfoAccount {
+                    wall_before,
+                    wall_after: wall_before,
+                    error_code: error_code.clone(),
+                    notes: notes.clone(),
+                    ..DeltaInfoAccount::default()
+                },
+                delta_change: DeltaChangeAccount {
+                    scale_delta,
+                    causal_action: Some(detail.clone()),
+                    goal_stack_depth_before: goal_before,
+                    goal_stack_depth_after: goal_before,
+                    lin_depth_before: lin_before,
+                    lin_depth_after: lin_before,
+                    ..DeltaChangeAccount::default()
+                },
+                unfold_rank: 0,
+                zoom_micro_proposals: Vec::new(),
+            }
+        }
     }
 }

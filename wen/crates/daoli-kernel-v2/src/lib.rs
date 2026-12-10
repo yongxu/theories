@@ -44,7 +44,7 @@ pub use env::{
     RankProof, RecFieldInfo, RecInfo,
 };
 pub use error::KernelErrorV2;
-pub use lean_export::export_v2_to_lean4;
+pub use lean_export::{export_v2_to_lean4, export_v2_with_analysis_imports};
 pub use level::{
     check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
 };
@@ -1289,5 +1289,76 @@ mod tests {
         let goal_bytes = encode_goal_v2(&goal, &mut budget).unwrap();
         let verified = verify_dcert_v2(&cert_bytes, &goal_bytes, &mut budget).unwrap();
         assert_eq!(verified.root_precond, header);
+        assert!(!verified.uses_host_analysis);
+    }
+
+    #[test]
+    fn test_host_analysis_bridge_honest_export_and_dcert_roundtrip() {
+        let mut budget = KernelBudget::default();
+        let bridge_prop = DeclInputV2::HostAnalysisBridge {
+            id: 100,
+            name: String::from("smoothDescentProp"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::prop(),
+            host_module: String::from("Dao.Analysis.Dynamics"),
+            host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+            axiom_profile: String::from("mathlib_classical_standard"),
+        };
+        let bridge_wit = DeclInputV2::HostAnalysisBridge {
+            id: 101,
+            name: String::from("smoothDescentWit"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::const_simple(100),
+            host_module: String::from("Dao.Analysis.Dynamics"),
+            host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+            axiom_profile: String::from("mathlib_classical_standard"),
+        };
+        let thm = DeclInputV2::Theorem {
+            id: 102,
+            name: String::from("derivedDescentClaim"),
+            level_params: 0,
+            level_constraints: vec![],
+            taint: WallTaint::pure_s1(),
+            precond: PrecondHeader::top(),
+            stratum: None,
+            ty: Term::const_simple(100),
+            proof: Term::const_simple(101),
+        };
+        let bundle = CertBundleV2 {
+            root_id: 102,
+            decls: vec![bridge_prop, bridge_wit, thm],
+        };
+        let goal = GoalFrameV2 {
+            root_id: 102,
+            expected_level_params: 0,
+            expected_taint: WallTaint::pure_s1(),
+            expected_precond: PrecondHeader::top(),
+            expected_ty: Term::const_simple(100),
+        };
+        let cert_bytes = encode_dcert_v2(&bundle, &mut budget).unwrap();
+        let goal_bytes = encode_goal_v2(&goal, &mut budget).unwrap();
+        let verified = verify_dcert_v2(&cert_bytes, &goal_bytes, &mut budget).unwrap();
+        assert!(verified.uses_host_analysis);
+        assert!(verified.root_taint.is_pure_s1());
+
+        // P-GUITU-HONEST: `import Init` zero-axiom exporter MUST fail closed.
+        let err = export_v2_to_lean4(&verified.env, 102, &mut budget).unwrap_err();
+        assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
+
+        // Anchored analysis exporter emits `import Dao.Analysis.Dynamics` with ZERO `axiom` / `sorry`.
+        let analysis_src =
+            export_v2_with_analysis_imports(&verified.env, 102, &mut budget).unwrap();
+        assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
+        assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
+        assert!(!analysis_src.contains("axiom "));
+        assert!(!analysis_src.contains("sorry"));
     }
 }

@@ -54,6 +54,7 @@ pub struct VerifiedCertV2 {
     pub root_id: ConstId,
     pub root_taint: WallTaint,
     pub root_precond: PrecondHeader,
+    pub uses_host_analysis: bool,
     pub sha256: [u8; 32],
     pub steps_used: u64,
     pub env: Env,
@@ -399,6 +400,32 @@ fn encode_decl(
             write_str(out, name);
             encode_precond_header(out, precond, budget)?;
             write_str(out, summary);
+        }
+        DeclInputV2::HostAnalysisBridge {
+            id,
+            name,
+            level_params,
+            level_constraints,
+            taint,
+            precond,
+            stratum,
+            ty,
+            host_module,
+            host_theorem,
+            axiom_profile,
+        } => {
+            out.push(6);
+            write_u32(out, *id);
+            write_str(out, name);
+            write_u32(out, *level_params);
+            encode_level_constraints(out, level_constraints, budget)?;
+            encode_taint(out, *taint);
+            encode_precond_header(out, precond, budget)?;
+            write_opt_u32(out, *stratum);
+            encode_term(out, ty, 0, budget)?;
+            write_str(out, host_module);
+            write_str(out, host_theorem);
+            write_str(out, axiom_profile);
         }
     }
     Ok(())
@@ -791,6 +818,32 @@ fn decode_decl(
             precond: decode_precond_header(r, budget)?,
             summary: r.read_str()?,
         }),
+        6 => {
+            let id = r.read_u32()?;
+            let name = r.read_str()?;
+            let level_params = r.read_u32()?;
+            let level_constraints = decode_level_constraints(r, budget)?;
+            let taint = decode_taint(r)?;
+            let precond = decode_precond_header(r, budget)?;
+            let stratum = r.read_opt_u32()?;
+            let ty = decode_term(r, 0, budget)?;
+            let host_module = r.read_str()?;
+            let host_theorem = r.read_str()?;
+            let axiom_profile = r.read_str()?;
+            Ok(DeclInputV2::HostAnalysisBridge {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                ty,
+                host_module,
+                host_theorem,
+                axiom_profile,
+            })
+        }
         _ => Err(KernelErrorV2::CertInvalidTag { tag }),
     }
 }
@@ -954,6 +1007,7 @@ pub fn verify_dcert_v2_against_goal(
         root_id: root.id,
         root_taint: root.taint,
         root_precond: root.precond,
+        uses_host_analysis: root.uses_host_analysis,
         sha256,
         steps_used: budget.steps,
         env,

@@ -202,6 +202,9 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c13', title: '拿之五态', verdictSub: '五态完备', leanExport: false },
     { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', leanExport: false },
     { id: 'c14', title: '混并硬币', verdictSub: '定', leanExport: true },
+    { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
+    { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
+    { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
   ];
 
   for (const item of expectedChecks) {
@@ -238,6 +241,23 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   const f5Text = doc.collectText(doc.getElementById('w4-f5-panel'));
   assert.ok(f5Text.includes('TV = 1/2'), 'F5 panel must display exact TV = 1/2');
   assert.ok(f5Text.includes('1/4') && f5Text.includes('0/1'), 'F5 panel must render exact BigRat fractions 1/4 and 0/1');
+
+  // Verify F7 Calculus & `归图` Provenance panel on c16 / c17 / c18
+  doc.getElementById('w4-preset-c16').dispatch('click');
+  doc.getElementById('w4-f7-eval-btn').dispatch('click');
+  const f7Text16 = doc.collectText(doc.getElementById('w4-f7-panel'));
+  assert.ok(f7Text16.includes('导(微分环)') && f7Text16.includes('INTERVAL_OVERLAP_UNSEPARATED'));
+  assert.ok(f7Text16.includes('DOMAIN_GUARD_NONPOS_LN'));
+
+  doc.getElementById('w4-preset-c18').dispatch('click');
+  const c18Res = ctrl.state.sessionResult;
+  assert.equal(c18Res.kernel_v2_cert.uses_host_analysis, true);
+  assert.equal(c18Res.kernel_v2_cert.lean4_export_error, 'E-EXPORT-HOST-AXIOMS');
+  const guituText18 = doc.collectText(doc.getElementById('w4-guitu-panel'));
+  assert.ok(guituText18.includes('uses_host_analysis=true') && guituText18.includes('E-EXPORT-HOST-AXIOMS'));
+  assert.ok(guituText18.includes('Dao.Analysis.Dynamics.smoothStepDescent'));
+  doc.getElementById('w4-export-lean-btn').dispatch('click');
+  assert.ok(doc.getElementById('w4-lean-out').textContent.includes('E-EXPORT-HOST-AXIOMS'));
 
   // Verify Turing step axis & fuel exhaustion on `更相减损运` (c08)
   doc.getElementById('w4-preset-c08').dispatch('click');
@@ -509,6 +529,10 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     liveDoc.collectText(liveDoc.getElementById('w4-zoom-subtape')).includes('[L0#1]'),
     'Live WASM ZoomSpan atomic drilldown must render L0 micro-frames',
   );
+  const liveC17 = liveCtrl.loadPreset('c17');
+  assert.equal(liveC17.f7_report.source_mode, 'LIVE_SEED_WASM_OP16');
+  assert.equal(liveC17.f7_report.overlap_compare.verdict, '缺');
+  assert.equal(liveC17.f7_report.domain_guard.error_code, 'DOMAIN_GUARD_NONPOS_LN');
   const kernelV2WasmPath = path.join(WEB_DIR, 'dist/daoli_kernel_v2_wasm.wasm');
   let kv2Note = '';
   if (existsSync(kernelV2WasmPath)) {
@@ -516,7 +540,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 8-preset E2E + ZoomSpan atomic drilldown verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 11-preset E2E + F7/归图 + ZoomSpan verified`);
 }
 
 async function main() {

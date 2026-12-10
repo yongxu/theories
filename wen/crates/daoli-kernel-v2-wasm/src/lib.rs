@@ -19,8 +19,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_kernel_v2::{
-    decode_dcert_v2, export_v2_to_lean4, verify_dcert_v2, Env, KernelBudget, KernelErrorV2,
-    WallTaint, DCERT_V2_VERSION,
+    decode_dcert_v2, export_v2_to_lean4, export_v2_with_analysis_imports, verify_dcert_v2, Env,
+    KernelBudget, KernelErrorV2, WallTaint, DCERT_V2_VERSION,
 };
 
 fn escape_json_str(out: &mut String, s: &str) {
@@ -105,6 +105,12 @@ pub fn verify_dcert_json(cert_bytes: &[u8], goal_bytes: &[u8]) -> Vec<u8> {
         } else {
             "false"
         });
+        out.push_str(",\"uses_host_analysis\":");
+        out.push_str(if verified.uses_host_analysis {
+            "true"
+        } else {
+            "false"
+        });
         out.push_str(",\"wall_taint\":");
         push_taint_json(&mut out, verified.root_taint);
         out.push_str(",\"decl_count\":");
@@ -150,6 +156,12 @@ pub fn verify_dcert_json(cert_bytes: &[u8], goal_bytes: &[u8]) -> Vec<u8> {
     } else {
         "false"
     });
+    out.push_str(",\"uses_host_analysis\":");
+    out.push_str(if root.uses_host_analysis {
+        "true"
+    } else {
+        "false"
+    });
     out.push_str(",\"wall_taint\":");
     push_taint_json(&mut out, root.taint);
     out.push_str(",\"decl_count\":");
@@ -186,6 +198,42 @@ pub fn export_lean4_json(cert_bytes: &[u8]) -> Vec<u8> {
     out.push_str("{\"ok\":true,\"wire_magic\":\"DCERT\\\\x02\",\"root_id\":");
     out.push_str(&format!("{}", bundle.root_id));
     out.push_str(",\"pure_s1\":true,\"sha256\":");
+    escape_json_str(&mut out, &sha_hex);
+    out.push_str(",\"lean4_source\":");
+    escape_json_str(&mut out, &lean_src);
+    out.push('}');
+    out.into_bytes()
+}
+
+/// Verify a `"DCERT\x02"` certificate and export its pure `理 [S1]` cone with anchored
+/// `Dao.Analysis.*` imports when `HostAnalysisBridge` (`归图`) nodes are present.
+pub fn export_lean4_analysis_json(cert_bytes: &[u8]) -> Vec<u8> {
+    let mut budget = KernelBudget::default();
+    let (bundle, sha256) = match decode_dcert_v2(cert_bytes, &mut budget) {
+        Ok(x) => x,
+        Err(e) => return err_json(&e),
+    };
+    let mut env = Env::new();
+    for decl in bundle.decls {
+        if let Err(e) = env.add_decl(decl, &mut budget) {
+            return err_json(&e);
+        }
+    }
+    let uses_host_analysis = env
+        .get(bundle.root_id)
+        .map(|d| d.uses_host_analysis)
+        .unwrap_or(false);
+    let lean_src = match export_v2_with_analysis_imports(&env, bundle.root_id, &mut budget) {
+        Ok(src) => src,
+        Err(e) => return err_json(&e),
+    };
+    let sha_hex = hex_sha256(&sha256);
+    let mut out = String::new();
+    out.push_str("{\"ok\":true,\"wire_magic\":\"DCERT\\\\x02\",\"root_id\":");
+    out.push_str(&format!("{}", bundle.root_id));
+    out.push_str(",\"pure_s1\":true,\"uses_host_analysis\":");
+    out.push_str(if uses_host_analysis { "true" } else { "false" });
+    out.push_str(",\"sha256\":");
     escape_json_str(&mut out, &sha_hex);
     out.push_str(",\"lean4_source\":");
     escape_json_str(&mut out, &lean_src);
@@ -366,6 +414,13 @@ mod wasm_runtime {
         };
         pack_output(super::export_lean4_json(cert))
     }
+
+    pub unsafe fn export_lean4_analysis(dcert_ptr: u32, dcert_len: u32) -> u64 {
+        let Some(cert) = slice_from_wasm(dcert_ptr, dcert_len) else {
+            return 0;
+        };
+        pack_output(super::export_lean4_analysis_json(cert))
+    }
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -395,6 +450,12 @@ pub extern "C" fn daoli_v2_verify_dcert(
 #[no_mangle]
 pub extern "C" fn daoli_v2_export_lean4(dcert_ptr: u32, dcert_len: u32) -> u64 {
     unsafe { wasm_runtime::export_lean4(dcert_ptr, dcert_len) }
+}
+
+#[cfg(target_arch = "wasm32")]
+#[no_mangle]
+pub extern "C" fn daoli_v2_export_lean4_analysis(dcert_ptr: u32, dcert_len: u32) -> u64 {
+    unsafe { wasm_runtime::export_lean4_analysis(dcert_ptr, dcert_len) }
 }
 
 #[cfg(test)]
@@ -585,5 +646,53 @@ mod tests {
         std::println!("V2_HEX_BAD_GOAL={}", to_hex(&bad_precond_goal));
         std::println!("V2_HEX_S2_CERT={}", to_hex(&s2_cert));
         std::println!("V2_HEX_S2_GOAL={}", to_hex(&s2_goal));
+    }
+
+    #[test]
+    fn host_analysis_bridge_wasm_json_honesty() {
+        let mut budget = KernelBudget::default();
+        let bundle = CertBundleV2 {
+            root_id: 2,
+            decls: vec![
+                DeclInputV2::HostAnalysisBridge {
+                    id: 1,
+                    name: String::from("smoothBridgeProp"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: Term::prop(),
+                    host_module: String::from("Dao.Analysis.Dynamics"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    axiom_profile: String::from("mathlib_classical_standard"),
+                },
+                DeclInputV2::HostAnalysisBridge {
+                    id: 2,
+                    name: String::from("smoothBridgeWit"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: Term::const_simple(1),
+                    host_module: String::from("Dao.Analysis.Dynamics"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    axiom_profile: String::from("mathlib_classical_standard"),
+                },
+            ],
+        };
+        let cert = encode_dcert_v2(&bundle, &mut budget).unwrap();
+        let v = String::from_utf8(verify_dcert_json(&cert, &[])).unwrap();
+        assert!(v.contains("\"ok\":true"), "{v}");
+        assert!(v.contains("\"uses_host_analysis\":true"), "{v}");
+
+        let strict_export = String::from_utf8(export_lean4_json(&cert)).unwrap();
+        assert!(strict_export.contains("\"ok\":false"), "{strict_export}");
+        assert!(strict_export.contains("E-EXPORT-HOST-AXIOMS"), "{strict_export}");
+
+        let analysis_export = String::from_utf8(export_lean4_analysis_json(&cert)).unwrap();
+        assert!(analysis_export.contains("\"ok\":true"), "{analysis_export}");
+        assert!(analysis_export.contains("Dao.Analysis.Dynamics.smoothStepDescent"), "{analysis_export}");
     }
 }

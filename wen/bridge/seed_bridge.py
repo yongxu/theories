@@ -51,7 +51,8 @@ _NODE_SNIPPET: str = (
     "import { readFileSync } from 'node:fs';\n"
     "import { pathToFileURL } from 'node:url';\n"
     "const [hostPath, wasmPath, opStr] = process.argv.slice(1);\n"
-    "const { instantiateBufferModule } = await import(pathToFileURL(hostPath).href);\n"
+    "const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;\n"
+    "const { instantiateBufferModule } = await import(hostUrl);\n"
     "const invoke = await instantiateBufferModule(new Uint8Array(readFileSync(wasmPath)), "
     "{ label: 'daoli_seed_wasm', strictExports: false });\n"
     "process.stdout.write(invoke(Number(opStr), new Uint8Array(readFileSync(0))));\n"
@@ -61,7 +62,8 @@ _NODE_BATCH_SNIPPET: str = (
     "import { readFileSync } from 'node:fs';\n"
     "import { pathToFileURL } from 'node:url';\n"
     "const [hostPath, wasmPath] = process.argv.slice(1);\n"
-    "const { instantiateBufferModule } = await import(pathToFileURL(hostPath).href);\n"
+    "const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;\n"
+    "const { instantiateBufferModule } = await import(hostUrl);\n"
     "const invoke = await instantiateBufferModule(new Uint8Array(readFileSync(wasmPath)), "
     "{ label: 'daoli_seed_wasm', strictExports: false });\n"
     "const batch = JSON.parse(readFileSync(0, 'utf8'));\n"
@@ -74,7 +76,8 @@ _NODE_STREAM_SERVER_SNIPPET: str = (
     "import { createInterface } from 'node:readline';\n"
     "import { pathToFileURL } from 'node:url';\n"
     "const [hostPath, wasmPath] = process.argv.slice(1);\n"
-    "const { instantiateBufferModule } = await import(pathToFileURL(hostPath).href);\n"
+    "const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;\n"
+    "const { instantiateBufferModule } = await import(hostUrl);\n"
     "const invoke = await instantiateBufferModule(new Uint8Array(readFileSync(wasmPath)), "
     "{ label: 'daoli_seed_wasm', strictExports: false });\n"
     "const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });\n"
@@ -113,6 +116,7 @@ class SeedOps(IntEnum):
     STEP_TURING_QUANTUM = 13
     DIFF_ARBITRARY_STEPS = 14
     SESSION_STATS_AND_GC = 15
+    F7_CALCULUS_EVAL = 16
 
 
 def resolve_node_bin(node_bin: str | None = None) -> str:
@@ -249,7 +253,7 @@ def invoke_seed_op(
             "--input-type=module",
             "-e",
             _NODE_SNIPPET,
-            str(_HOST_MJS),
+            _HOST_MJS.as_uri(),
             str(resolve_seed_wasm_path(wasm_path)),
             str(int(op)),
         ],
@@ -297,7 +301,7 @@ def invoke_seed_batch(
             "--input-type=module",
             "-e",
             _NODE_BATCH_SNIPPET,
-            str(_HOST_MJS),
+            _HOST_MJS.as_uri(),
             str(resolve_seed_wasm_path(wasm_path)),
         ],
         input=encode_payload_no_floats(wire_items),
@@ -626,6 +630,22 @@ def session_stats_and_gc(
     return invoke_seed_op(SeedOps.SESSION_STATS_AND_GC, body, **bridge_opts)
 
 
+def run_f7_calculus(
+    payload: dict[str, Any],
+    *,
+    session_id: str = "default",
+    **opts: Any,
+) -> dict[str, Any]:
+    """Op 16: Evaluate `导` differential ring / `F7` zero-float `BigRat` interval bracketing."""
+    if not isinstance(payload, dict):
+        raise TypeError("payload must be a JSON object")
+    bridge_opts = _extract_bridge_opts(opts)
+    body = dict(payload)
+    body.setdefault("session_id", session_id)
+    body.update(opts)
+    return invoke_seed_op(SeedOps.F7_CALCULUS_EVAL, body, **bridge_opts)
+
+
 def query_full_glyph_delta(
     source_or_payload: str | dict[str, Any],
     step_idx: int = 0,
@@ -766,7 +786,7 @@ class SeedLiveSession:
                 "--input-type=module",
                 "-e",
                 _NODE_STREAM_SERVER_SNIPPET,
-                str(_HOST_MJS),
+                _HOST_MJS.as_uri(),
                 str(resolved_wasm),
             ],
             stdin=subprocess.PIPE,
@@ -872,6 +892,11 @@ class SeedLiveSession:
         if action not in ("stats", "compact", "drop"):
             raise ValueError(f"Unsupported session action: {action!r}")
         return self.invoke(SeedOps.SESSION_STATS_AND_GC, {"session_id": self.session_id, "action": action})
+
+    def f7_calculus(self, payload: dict[str, Any]) -> dict[str, Any]:
+        body = dict(payload)
+        body.setdefault("session_id", self.session_id)
+        return self.invoke(SeedOps.F7_CALCULUS_EVAL, body)
 
     def close(self) -> None:
         if self._proc is not None:

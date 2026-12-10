@@ -1133,6 +1133,102 @@ class LiveSeedWasmTests(unittest.TestCase):
                 seed_bridge.FOUR_ORTHOGONAL_ACCOUNTS,
             )
 
+    def test_live_op16_f7_calculus_and_0tcb_replayer_with_tampers(self) -> None:
+        expr = {
+            "op": "mul",
+            "left": {"op": "pow", "arg": {"op": "var", "name": "x"}, "exp": 2},
+            "right": {"op": "add", "left": {"op": "var", "name": "x"}, "right": {"op": "const", "val": "3/2"}},
+        }
+        diff_res = seed_bridge.run_f7_calculus(
+            {"mode": "diff_ring", "target": "x", "expr": expr, "env": {"x": "2"}},
+            session_id="f7_live_py",
+        )
+        self.assertTrue(diff_res.get("ok"), str(diff_res))
+        self.assertEqual(diff_res["verdict"], "定")
+        self.assertTrue(diff_res["eq_verified"])
+
+        # 0-TCB P-DIFF-EQUIV positive + tamper checks
+        diff_w = {
+            "kind": "diff_ring_identity",
+            "target": "x",
+            "expr": expr,
+            "env": {"x": "2"},
+            "symbolic_val": diff_res["symbolic_val"],
+            "symbolic_deriv_val": diff_res["symbolic_deriv_val"],
+            "dual": diff_res["dual"],
+            "eq_verified": diff_res["eq_verified"],
+        }
+        self.assertTrue(verify_witness(diff_w).ok)
+        bad_diff = copy.deepcopy(diff_w)
+        bad_diff["symbolic_deriv_val"] = "19"
+        self.assertFalse(verify_witness(bad_diff).ok)
+
+        # P-DOMAIN-GUARD positive + WASM block check
+        guard_res = seed_bridge.run_f7_calculus(
+            {"mode": "diff_ring", "target": "x", "expr": {"op": "ln", "arg": {"op": "var", "name": "x"}}, "env": {"x": "0"}},
+            session_id="f7_guard_py",
+        )
+        self.assertFalse(guard_res.get("ok"))
+        self.assertEqual(guard_res.get("error_code"), "DOMAIN_GUARD_NONPOS_LN")
+        self.assertTrue(
+            verify_witness({
+                "kind": "diff_ring_identity",
+                "target": "x",
+                "expr": {"op": "ln", "arg": {"op": "var", "name": "x"}},
+                "env": {"x": "0"},
+                "expect_domain_guard": "DOMAIN_GUARD_NONPOS_LN",
+            }).ok
+        )
+
+        # F7 P-SOUND-BRACKET for eta* and klDiv + tamper rejection + 缺 on overlap
+        eta_res = seed_bridge.run_f7_calculus(
+            {"mode": "compare_eta_star", "relation": "lt", "mu": {"lo": "693/1000", "hi": "694/1000"}, "eta": "1/2"},
+            session_id="f7_eta_py",
+        )
+        self.assertTrue(eta_res.get("ok"))
+        self.assertEqual(eta_res["verdict"], "定")
+        eta_w = {
+            "kind": "interval_bracket",
+            "subkind": "compare_eta_star",
+            "mu": {"lo": "693/1000", "hi": "694/1000"},
+            "report": eta_res["report"],
+        }
+        self.assertTrue(verify_witness(eta_w).ok)
+        bad_eta = copy.deepcopy(eta_w)
+        bad_eta["report"]["verdict"] = "逾"
+        self.assertFalse(verify_witness(bad_eta).ok)
+
+        kl_res = seed_bridge.run_f7_calculus(
+            {"mode": "kl_div", "p": ["1", "0"], "q": ["1/2", "1/2"], "terms": 20, "bits_p": 64},
+            session_id="f7_kl_py",
+        )
+        self.assertTrue(kl_res.get("ok"))
+        kl_w = {
+            "kind": "interval_bracket",
+            "subkind": "kl_div",
+            "p": ["1", "0"],
+            "q": ["1/2", "1/2"],
+            "terms": 20,
+            "interval": kl_res["interval"],
+        }
+        self.assertTrue(verify_witness(kl_w).ok)
+        bad_kl = copy.deepcopy(kl_w)
+        bad_kl["interval"] = {"lo": "2", "hi": "3"}
+        self.assertFalse(verify_witness(bad_kl).ok)
+
+        overlap_res = seed_bridge.run_f7_calculus(
+            {"mode": "compare", "relation": "lt", "lhs": {"lo": "0", "hi": "1"}, "rhs": {"lo": "1/2", "hi": "3/2"}},
+            session_id="f7_overlap_py",
+        )
+        self.assertEqual(overlap_res["verdict"], "缺")
+        self.assertTrue(
+            verify_witness({
+                "kind": "interval_bracket",
+                "subkind": "compare",
+                "report": overlap_res["report"],
+            }).ok
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

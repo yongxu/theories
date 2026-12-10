@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 import hashlib
 import json
+import math
 import operator
 import sys
 from typing import Any
@@ -2015,6 +2016,355 @@ def _verify_precond_compat(w: dict[str, Any]) -> ReplayResult:
 
 
 # ============================================================================
+# 5b. `导` Differential Ring & `F7` Outward-Rounded Interval Verifiers (0-TCB)
+# ============================================================================
+
+def _parse_diff_expr(raw: Any) -> tuple[str, Any]:
+    """Parse canonical `DiffExpr` JSON AST using exact `Fraction` constants only."""
+    if isinstance(raw, (int, str, Fraction)) and not isinstance(raw, bool):
+        try:
+            return ("const", _parse_rat(raw))
+        except ValueError:
+            if isinstance(raw, str) and raw.strip():
+                return ("var", raw.strip())
+            raise
+    if isinstance(raw, list) and len(raw) == 2:
+        return ("const", _parse_rat(raw))
+    if not isinstance(raw, dict):
+        raise ValueError(f"DiffExpr must be dict/scalar/var, got {type(raw).__name__}")
+    op = str(raw.get("op", ""))
+    if op == "const":
+        val = raw.get("val", raw.get("value"))
+        return ("const", _parse_rat(val))
+    if op == "var":
+        name = str(raw.get("name", ""))
+        if not name:
+            raise ValueError("var DiffExpr missing 'name'")
+        return ("var", name)
+    if op in ("add", "sub", "mul"):
+        args = raw.get("args")
+        if isinstance(args, list) and len(args) == 2:
+            l_raw, r_raw = args[0], args[1]
+        else:
+            l_raw, r_raw = raw["left"], raw["right"]
+        return (op, (_parse_diff_expr(l_raw), _parse_diff_expr(r_raw)))
+    if op in ("neg", "inv", "exp", "ln"):
+        arg_raw = raw.get("arg", raw.get("x"))
+        return (op, _parse_diff_expr(arg_raw))
+    if op == "pow":
+        arg_raw = raw.get("arg", raw.get("base"))
+        exp_val = raw.get("exp")
+        if isinstance(exp_val, bool) or not isinstance(exp_val, int) or exp_val < 0:
+            raise ValueError(f"pow exp must be non-negative int, got {exp_val!r}")
+        return ("pow", (_parse_diff_expr(arg_raw), exp_val))
+    raise ValueError(f"Unsupported DiffExpr op: {op!r}")
+
+
+def _eval_dual_rat(node: tuple[str, Any], target: str, env: dict[str, Fraction]) -> tuple[Fraction, Fraction]:
+    """Evaluate pure algebraic `DiffExpr` in `Fraction[ε]/(ε²=0)` with domain guards."""
+    tag, payload = node
+    if tag == "const":
+        return (payload, Fraction(0, 1))
+    if tag == "var":
+        if payload not in env:
+            raise ValueError(f"Unbound variable {payload!r} in DiffExpr")
+        return (env[payload], Fraction(1, 1) if payload == target else Fraction(0, 1))
+    if tag == "neg":
+        v, dv = _eval_dual_rat(payload, target, env)
+        return (-v, -dv)
+    if tag in ("add", "sub", "mul"):
+        a, b = payload
+        va, da = _eval_dual_rat(a, target, env)
+        vb, db = _eval_dual_rat(b, target, env)
+        if tag == "add":
+            return (va + vb, da + db)
+        if tag == "sub":
+            return (va - vb, da - db)
+        return (va * vb, da * vb + va * db)
+    if tag == "pow":
+        base, k = payload
+        vb, db = _eval_dual_rat(base, target, env)
+        if k == 0:
+            return (Fraction(1, 1), Fraction(0, 1))
+        return (vb ** k, Fraction(k, 1) * (vb ** (k - 1)) * db)
+    if tag == "inv":
+        va, da = _eval_dual_rat(payload, target, env)
+        if va == 0:
+            raise ValueError("DOMAIN_GUARD_ZERO_INV")
+        return (Fraction(1, 1) / va, -da / (va * va))
+    if tag == "ln":
+        va, _ = _eval_dual_rat(payload, target, env)
+        if va <= 0:
+            raise ValueError("DOMAIN_GUARD_NONPOS_LN")
+        raise ValueError("TRANSCENDENTAL_REQUIRES_F7")
+    raise ValueError("TRANSCENDENTAL_REQUIRES_F7")
+
+
+def _sym_deriv_ast(node: tuple[str, Any], target: str) -> tuple[str, Any]:
+    """Symbolic derivation AST matching `symDerivRing` / `sym_deriv`."""
+    tag, payload = node
+    if tag == "const":
+        return ("const", Fraction(0, 1))
+    if tag == "var":
+        return ("const", Fraction(1, 1) if payload == target else Fraction(0, 1))
+    if tag == "neg":
+        return ("neg", _sym_deriv_ast(payload, target))
+    if tag in ("add", "sub"):
+        a, b = payload
+        return (tag, (_sym_deriv_ast(a, target), _sym_deriv_ast(b, target)))
+    if tag == "mul":
+        a, b = payload
+        return ("add", (("mul", (_sym_deriv_ast(a, target), b)), ("mul", (a, _sym_deriv_ast(b, target)))))
+    if tag == "pow":
+        a, k = payload
+        if k == 0:
+            return ("const", Fraction(0, 1))
+        return ("mul", (("mul", (("const", Fraction(k, 1)), ("pow", (a, k - 1)))), _sym_deriv_ast(a, target)))
+    if tag == "inv":
+        if payload[0] == "const" and payload[1] == 0:
+            raise ValueError("DOMAIN_GUARD_ZERO_INV")
+        return ("neg", ("mul", (_sym_deriv_ast(payload, target), ("inv", ("mul", (payload, payload))))))
+    if tag == "ln":
+        if payload[0] == "const" and payload[1] <= 0:
+            raise ValueError("DOMAIN_GUARD_NONPOS_LN")
+        return ("mul", (_sym_deriv_ast(payload, target), ("inv", payload)))
+    raise ValueError("TRANSCENDENTAL_REQUIRES_F7")
+
+
+def _verify_diff_ring_identity(w: dict[str, Any]) -> ReplayResult:
+    """0-TCB verifier for `symDerivEqDualEval` (`P-DIFF-EQUIV`) & `diffDomainGuardBlocksZeroLn` (`P-DOMAIN-GUARD`)."""
+    target = str(w.get("target") or w.get("target_var") or "x")
+    ast_node = _parse_diff_expr(w["expr"])
+    raw_env = w.get("env") or {}
+    if not isinstance(raw_env, dict):
+        return ReplayResult(False, "diff_ring_identity", "env must be a JSON object")
+    env = {str(k): _parse_rat(v) for k, v in raw_env.items()}
+    expect_blocked = w.get("expect_domain_guard")
+    try:
+        dual_val, dual_eps = _eval_dual_rat(ast_node, target, env)
+        deriv_ast = _sym_deriv_ast(ast_node, target)
+        sym_val, _ = _eval_dual_rat(ast_node, target, env)
+        sym_deriv_val, _ = _eval_dual_rat(deriv_ast, target, env)
+    except ValueError as exc:
+        code = str(exc)
+        if expect_blocked and code == str(expect_blocked):
+            return ReplayResult(True, "diff_ring_identity", f"domain guard verified: {code}")
+        return ReplayResult(False, "diff_ring_identity", f"evaluation rejected: {code}")
+
+    if expect_blocked:
+        return ReplayResult(False, "diff_ring_identity", f"expected domain guard {expect_blocked!r} did not trigger")
+    if dual_val != sym_val or dual_eps != sym_deriv_val:
+        return ReplayResult(False, "diff_ring_identity", "internal symbolic vs dual mismatch")
+    if w.get("eq_verified") is not True:
+        return ReplayResult(False, "diff_ring_identity", "eq_verified must be True")
+    claimed_val = _parse_rat(w["symbolic_val"])
+    claimed_eps = _parse_rat(w["symbolic_deriv_val"])
+    if claimed_val != sym_val or claimed_eps != sym_deriv_val:
+        return ReplayResult(
+            False,
+            "diff_ring_identity",
+            f"claimed ({claimed_val}, {claimed_eps}) != recomputed ({sym_val}, {sym_deriv_val})",
+        )
+    if isinstance(w.get("dual"), dict):
+        dv = _parse_rat(w["dual"]["val"])
+        de = _parse_rat(w["dual"]["eps"])
+        if dv != sym_val or de != sym_deriv_val:
+            return ReplayResult(False, "diff_ring_identity", "dual object mismatches recomputed tangent")
+    return ReplayResult(True, "diff_ring_identity", f"symDeriv == evalDual verified: ({sym_val}, {sym_deriv_val})")
+
+
+def _frac_interval_add(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+    return (a[0] + b[0], a[1] + b[1])
+
+
+def _frac_interval_sub(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+    return (a[0] - b[1], a[1] - b[0])
+
+
+def _frac_interval_mul(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+    corners = (a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1])
+    return (min(corners), max(corners))
+
+
+def _frac_interval_pow_nonneg(a: tuple[Fraction, Fraction], k: int) -> tuple[Fraction, Fraction]:
+    if a[0] < 0:
+        raise ValueError("expected non-negative lower endpoint")
+    return (a[0] ** k, a[1] ** k)
+
+
+def _frac_exp_pt(x: Fraction, terms: int) -> tuple[Fraction, Fraction]:
+    """Exact `Fraction` bracket matching `Dao.Analysis.RationalIntervalSlice.ratExpPt`."""
+    if x == 0:
+        return (Fraction(1, 1), Fraction(1, 1))
+    n = max(1, min(64, int(terms)))
+    k = abs(x.numerator) + 1
+    u = x / Fraction(k, 1)
+    poly = Fraction(0, 1)
+    u_pow = Fraction(1, 1)
+    fact = 1
+    for m in range(n):
+        if m > 0:
+            fact *= m
+            u_pow *= u
+        poly += u_pow / Fraction(fact, 1)
+    rem_fact = fact * n if n > 0 else 1
+    if n > 0 and len(range(n)) == n:
+        rem_fact = math.factorial(n)
+    err = (abs(u) ** n) * Fraction(n + 1, rem_fact * n)
+    lo_u = max(Fraction(0, 1), poly - err)
+    hi_u = poly + err
+    return _frac_interval_pow_nonneg((lo_u, hi_u), k)
+
+
+def _frac_log_pt_direct(y: Fraction, terms: int) -> tuple[Fraction, Fraction]:
+    """Exact `Fraction` bracket matching `Dao.Analysis.RationalIntervalSlice.ratLogPt`."""
+    if y <= 0:
+        raise ValueError("DOMAIN_GUARD_NONPOS_LN")
+    if y == 1:
+        return (Fraction(0, 1), Fraction(0, 1))
+    n = max(1, min(64, int(terms)))
+    u = (y - 1) / (y + 1)
+    center = Fraction(0, 1)
+    for i in range(n):
+        idx = i + 1
+        center += (u ** idx - ((-u) ** idx)) / Fraction(idx, 1)
+    rad = Fraction(2, 1) * ((abs(u) ** (n + 1)) / (Fraction(1, 1) - abs(u)))
+    return (center - rad, center + rad)
+
+
+def _frac_log_pt(y: Fraction, terms: int) -> tuple[Fraction, Fraction]:
+    if y <= 0:
+        raise ValueError("DOMAIN_GUARD_NONPOS_LN")
+    if y == 1:
+        return (Fraction(0, 1), Fraction(0, 1))
+    y_red = y
+    m = 0
+    three_halves = Fraction(3, 2)
+    three_quarters = Fraction(3, 4)
+    while y_red > three_halves:
+        y_red /= 2
+        m += 1
+    while y_red < three_quarters:
+        y_red *= 2
+        m -= 1
+    iv = _frac_log_pt_direct(y_red, terms)
+    if m == 0:
+        return iv
+    ln2 = _frac_interval_add(
+        _frac_log_pt_direct(Fraction(4, 3), terms + 4),
+        _frac_log_pt_direct(three_halves, terms + 4),
+    )
+    m_iv = (Fraction(m, 1) * ln2[0], Fraction(m, 1) * ln2[1])
+    if m < 0:
+        m_iv = (m_iv[1], m_iv[0])
+    return _frac_interval_add(m_iv, iv)
+
+
+def _parse_rat_interval(raw: Any) -> tuple[Fraction, Fraction]:
+    if not isinstance(raw, dict):
+        q = _parse_rat(raw)
+        return (q, q)
+    lo = _parse_rat(raw["lo"])
+    hi = _parse_rat(raw["hi"])
+    if lo > hi:
+        raise ValueError(f"invalid interval [{lo}, {hi}]")
+    return (lo, hi)
+
+
+def _intervals_overlap(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> bool:
+    return a[0] <= b[1] and b[0] <= a[1]
+
+
+def _verify_interval_bracket(w: dict[str, Any]) -> ReplayResult:
+    """0-TCB verifier for `F7` outward-rounded brackets (`exp`/`log`/`eta_star`/`kl_div`/`compare`)."""
+    subkind = str(w.get("subkind") or w.get("mode") or "")
+    terms = int(w.get("terms", 16))
+    ref_terms = max(terms + 4, 24)
+    if subkind == "exp":
+        x_lo, x_hi = _parse_rat_interval(w["x"])
+        c_lo, c_hi = _parse_rat_interval(w["interval"])
+        r_lo, _ = _frac_exp_pt(x_lo, ref_terms)
+        _, r_hi = _frac_exp_pt(x_hi, ref_terms)
+        if not (c_lo <= r_hi and r_lo <= c_hi and c_lo <= _frac_exp_pt(x_lo, ref_terms)[1] and _frac_exp_pt(x_hi, ref_terms)[0] <= c_hi):
+            return ReplayResult(False, "interval_bracket", f"exp bracket [{c_lo}, {c_hi}] misses reference [{r_lo}, {r_hi}]")
+        return ReplayResult(True, "interval_bracket", "exp bracket intersection verified")
+
+    if subkind == "log":
+        x_lo, x_hi = _parse_rat_interval(w["x"])
+        if x_lo <= 0:
+            if w.get("expect_domain_guard") == "DOMAIN_GUARD_NONPOS_LN":
+                return ReplayResult(True, "interval_bracket", "log <= 0 domain guard verified")
+            return ReplayResult(False, "interval_bracket", "log requires strictly positive interval")
+        c_lo, c_hi = _parse_rat_interval(w["interval"])
+        r_lo, _ = _frac_log_pt(x_lo, ref_terms)
+        _, r_hi = _frac_log_pt(x_hi, ref_terms)
+        if not _intervals_overlap((c_lo, c_hi), (r_lo, r_hi)):
+            return ReplayResult(False, "interval_bracket", f"log bracket [{c_lo}, {c_hi}] disjoint from reference [{r_lo}, {r_hi}]")
+        return ReplayResult(True, "interval_bracket", "log bracket soundness verified")
+
+    if subkind == "eta_star":
+        mu_lo, mu_hi = _parse_rat_interval(w["mu"])
+        c_lo, c_hi = _parse_rat_interval(w["interval"])
+        e_lo, _ = _frac_exp_pt(mu_lo, ref_terms)
+        _, e_hi = _frac_exp_pt(mu_hi, ref_terms)
+        ref = (e_lo - Fraction(1, 1), e_hi - Fraction(1, 1))
+        if not _intervals_overlap((c_lo, c_hi), ref):
+            return ReplayResult(False, "interval_bracket", f"eta* bracket [{c_lo}, {c_hi}] disjoint from reference {ref}")
+        return ReplayResult(True, "interval_bracket", "eta* bracket soundness verified")
+
+    if subkind == "kl_div":
+        p_raw = [_parse_rat(x) for x in w["p"]]
+        q_raw = [_parse_rat(x) for x in w["q"]]
+        if len(p_raw) != len(q_raw) or sum(p_raw, Fraction(0, 1)) != 1 or sum(q_raw, Fraction(0, 1)) != 1:
+            return ReplayResult(False, "interval_bracket", "kl_div inputs must be valid simplex weights")
+        ref = (Fraction(0, 1), Fraction(0, 1))
+        for pi, qi in zip(p_raw, q_raw):
+            if pi < 0 or qi < 0:
+                return ReplayResult(False, "interval_bracket", "negative weight in kl_div")
+            if pi == 0:
+                continue
+            if qi == 0:
+                return ReplayResult(False, "interval_bracket", "DOMAIN_GUARD_NONPOS_LN in kl_div")
+            lp = _frac_log_pt(pi, ref_terms)
+            lq = _frac_log_pt(qi, ref_terms)
+            ref = _frac_interval_add(ref, _frac_interval_mul((pi, pi), _frac_interval_sub(lp, lq)))
+        c_lo, c_hi = _parse_rat_interval(w["interval"])
+        if not _intervals_overlap((c_lo, c_hi), ref):
+            return ReplayResult(False, "interval_bracket", f"kl_div bracket [{c_lo}, {c_hi}] disjoint from reference {ref}")
+        return ReplayResult(True, "interval_bracket", "kl_div bracket soundness verified")
+
+    if subkind in ("compare", "compare_eta_star", "compare_kl"):
+        rep = w.get("report") if isinstance(w.get("report"), dict) else w
+        lhs = _parse_rat_interval(rep["lhs"])
+        rhs = _parse_rat_interval(rep["rhs"])
+        rel = str(rep.get("relation", "lt"))
+        verdict = str(rep["verdict"])
+        if rel == "lt":
+            if verdict == "定" and not (lhs[1] < rhs[0]):
+                return ReplayResult(False, "interval_bracket", f"false 定: lhs.hi {lhs[1]} >= rhs.lo {rhs[0]}")
+            if verdict == "逾" and not (rhs[1] <= lhs[0]):
+                return ReplayResult(False, "interval_bracket", f"false 逾: rhs.hi {rhs[1]} > lhs.lo {lhs[0]}")
+            if verdict == "缺" and ((lhs[1] < rhs[0]) or (rhs[1] <= lhs[0])):
+                return ReplayResult(False, "interval_bracket", "false 缺 when intervals already separated")
+        elif rel == "le":
+            if verdict == "定" and not (lhs[1] <= rhs[0]):
+                return ReplayResult(False, "interval_bracket", "false 定 for le")
+            if verdict == "逾" and not (rhs[1] < lhs[0]):
+                return ReplayResult(False, "interval_bracket", "false 逾 for le")
+            if verdict == "缺" and ((lhs[1] <= rhs[0]) or (rhs[1] < lhs[0])):
+                return ReplayResult(False, "interval_bracket", "false 缺 for already separated le")
+        if subkind == "compare_eta_star" and "mu" in w:
+            mu_lo, mu_hi = _parse_rat_interval(w["mu"])
+            e_lo, _ = _frac_exp_pt(mu_lo, ref_terms)
+            _, e_hi = _frac_exp_pt(mu_hi, ref_terms)
+            if not _intervals_overlap(rhs, (e_lo - Fraction(1, 1), e_hi - Fraction(1, 1))):
+                return ReplayResult(False, "interval_bracket", "compare_eta_star rhs bracket misses true e^mu - 1")
+        return ReplayResult(True, "interval_bracket", f"{subkind} separation verdict {verdict!r} verified")
+
+    return ReplayResult(False, "interval_bracket", f"unsupported interval_bracket subkind: {subkind!r}")
+
+
+# ============================================================================
 # 6. Wen 4.0 (`05`) `FullGlyphDelta` Trajectory & Frame Verifier
 # ============================================================================
 
@@ -2661,6 +3011,8 @@ def verify_witness(payload: dict[str, Any] | str | bytes) -> ReplayResult:
             "cover_gluing": _verify_cover_gluing,
             "stoch_simplex": _verify_stoch_simplex,
             "precond_compat": _verify_precond_compat,
+            "diff_ring_identity": _verify_diff_ring_identity,
+            "interval_bracket": _verify_interval_bracket,
         }
         fn = dispatch.get(kind)
         if fn is not None:
