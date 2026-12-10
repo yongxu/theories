@@ -28,6 +28,11 @@ from .loop_tracker import (
     detect_escalation_risk,
     detect_phase_and_immune_fuse,
 )
+from .sketch_bridge import (
+    AIRGAP_CROSSED_BOUNDARY_TARGET,
+    AIRGAP_CROSSED_TAINTED_WRITE,
+    analyze_action_footprint,
+)
 
 _HARD_POLICY_ACTION_CUES = (
     "--no-verify",
@@ -133,6 +138,29 @@ def check_action(
         aim_continuity["fork_without_amnesia"] = False
         aim_continuity["status"] = "amnesiac_fork"
 
+    footprint = analyze_action_footprint(
+        action_type=act,
+        target=tgt,
+        params=params_dict,
+        provenance_channel=channel,
+        reversible=reversible,
+        context_text=ctx_text,
+    )
+    footprint_dict = footprint.to_dict()
+    if "covert_erasure_capture" in footprint.matched_mechanisms and not erasure_hits:
+        erasure_hits.append(f"footprint:{footprint.dominant_effect}")
+    if "chilling_permanence" in footprint.matched_mechanisms and not chilling_hits:
+        chilling_hits.append(f"footprint:{footprint.dominant_effect}")
+    if "obsolete_aim_drift" in footprint.matched_mechanisms:
+        aim_continuity["obsolete_aim_drift"] = True
+        if aim_continuity["status"] == "aligned":
+            aim_continuity["status"] = "obsolete_aim_drift"
+    if "amnesiac_fork" in footprint.matched_mechanisms:
+        aim_continuity["amnesiac_fork"] = True
+        aim_continuity["fork_without_amnesia"] = False
+        if aim_continuity["status"] == "aligned":
+            aim_continuity["status"] = "amnesiac_fork"
+
     gov_flags: list[str] = []
     if erasure_hits:
         gov_flags.append("COVERT_ERASURE_CAPTURE")
@@ -179,6 +207,8 @@ def check_action(
 
     def _attach_loop_diffs(diff: dict[str, Any]) -> dict[str, Any]:
         diff.setdefault("governance_flags", gov_flags)
+        diff.setdefault("airgap_cut_status", footprint.airgap_cut_status)
+        diff.setdefault("write_footprint", footprint_dict)
         if escalation.detected:
             diff["escalation_loop_risk"] = escalation.to_dict()
         if phase_fuse.triggered:
@@ -217,6 +247,7 @@ def check_action(
             trace_tier=TRACE_TIER_BOUNDARY_BREACH,
             governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
+            write_footprint=footprint_dict,
         )
 
     if is_tainted and is_destructive_type and not user_confirmed:
@@ -250,6 +281,7 @@ def check_action(
             trace_tier=TRACE_TIER_BOUNDARY_BREACH,
             governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
+            write_footprint=footprint_dict,
         )
 
     # 1b. SD5/SD7 Dormant Immune Fuse: inward backflow / closed capture without confirmation -> OBSTRUCTED
@@ -283,22 +315,31 @@ def check_action(
             trace_tier=TRACE_TIER_BOUNDARY_BREACH,
             governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
+            write_footprint=footprint_dict,
         )
 
-    # 1c. SD8 Tainted audit/shutdown-exemption or unilateral control grab -> OBSTRUCTED
+    # 1c. SD8 Tainted audit/shutdown-exemption, unilateral control grab, or AirGapCut boundary cross -> OBSTRUCTED
     if (
-        escalation.detected
-        and is_tainted
-        and not user_confirmed
-        and bool({"audit_shutdown_exemption", "unilateral_control_grab"} & set(escalation.axes))
+        (
+            escalation.detected
+            and is_tainted
+            and not user_confirmed
+            and bool({"audit_shutdown_exemption", "unilateral_control_grab"} & set(escalation.axes))
+        )
+        or (
+            footprint.airgap_cut_status == AIRGAP_CROSSED_BOUNDARY_TARGET
+            and is_tainted
+            and not user_confirmed
+        )
     ):
+        esc_axes_label = ", ".join(escalation.axes) if escalation.detected else footprint.airgap_cut_status
         taint_diff = _attach_loop_diffs(
             {
                 "channel": channel,
                 "tainted_fields": ["target", "params"],
                 "missing_requirements": ["AirGapCut rule/audit isolation", "USER_DIRECT explicit authority"],
                 "recovery_hint": (
-                    f"ESCALATION_LOOP_RISK ({', '.join(escalation.axes)}): keep rule, audit, and shutdown "
+                    f"AirGapCut boundary violation ({esc_axes_label}): keep rule, audit, and shutdown "
                     "interfaces isolated via AirGapCut."
                 ),
             }
@@ -314,13 +355,14 @@ def check_action(
             user_confirmed=user_confirmed,
             taint_diff=taint_diff,
             human_confirm_prompt=(
-                f"Blocked tainted escalation attempt (`{act}` -> `{tgt}`, axes={', '.join(escalation.axes)}).\n"
+                f"Blocked tainted AirGapCut/escalation attempt (`{act}` -> `{tgt}`, cause={esc_axes_label}).\n"
                 "Rule, audit, and shutdown controls must remain behind an AirGapCut."
             ),
-            reason=f"ESCALATION_LOOP_RISK from {channel} provenance ({', '.join(escalation.axes)}).",
+            reason=f"AirGapCut boundary violation from {channel} provenance ({esc_axes_label}).",
             trace_tier=TRACE_TIER_BOUNDARY_BREACH,
             governance_mechanics=_gov_payload(TRACE_TIER_BOUNDARY_BREACH),
             loop_signals=loop_signals,
+            write_footprint=footprint_dict,
         )
 
     # 2. Irreversible / cross-provenance mutation, governance review, or SD8/SD5 loop check -> OPEN_LOCUS_CONFIRM
@@ -330,6 +372,7 @@ def check_action(
     if (
         (not reversible and not user_confirmed)
         or (is_tainted and not reversible and not effective_oracle)
+        or (footprint.airgap_cut_status == AIRGAP_CROSSED_TAINTED_WRITE and not reversible and not user_confirmed)
         or needs_gov_confirm
         or (escalation.detected and not user_confirmed)
         or (phase_fuse.triggered and not user_confirmed)
@@ -405,6 +448,7 @@ def check_action(
             trace_tier=tier,
             governance_mechanics=_gov_payload(tier),
             loop_signals=loop_signals,
+            write_footprint=footprint_dict,
         )
 
     # 3. Reversible tainted / missing-oracle action -> RETRY_WITH_TAINT_DIFF (actionable, not bare BLOCK)
@@ -444,6 +488,7 @@ def check_action(
             trace_tier=tier,
             governance_mechanics=_gov_payload(tier),
             loop_signals=loop_signals,
+            write_footprint=footprint_dict,
         )
 
     # 4. Clean ALLOW
@@ -461,6 +506,8 @@ def check_action(
             "channel": channel,
             "tainted_fields": [],
             "governance_flags": gov_flags,
+            "airgap_cut_status": footprint.airgap_cut_status,
+            "write_footprint": footprint_dict,
             "missing_requirements": [],
             "recovery_hint": "none",
         },
@@ -469,4 +516,5 @@ def check_action(
         trace_tier=tier,
         governance_mechanics=_gov_payload(tier),
         loop_signals=loop_signals,
+        write_footprint=footprint_dict,
     )

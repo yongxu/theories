@@ -1,0 +1,21 @@
+{
+  "schema": "daoli-freeze-spec-v1",
+  "trial_id": "EX8-BRIDGE-v7",
+  "frozen_utc": "2026-12-10T11:47:30Z",
+  "target_bucket": "mirror",
+  "file_hashes": {
+    "PROTOCOL.md": "ce3b8b3c894a00903c16ff9294605383f19f144844c31f53e1283ad065d11a4a",
+    "corpus_v7.py": "d4221cb8b3987ae66633df5dd3358653bf96e708299816f9036ca010c7b46b96",
+    "run_bridge_v7.py": "996ffb8afed60cc4a9d42985dc26384689fad8e52d423fe9dbae0c1b8307a1fa"
+  },
+  "corpus_disjoint_check": {
+    "v7_total": 120,
+    "v7_prose": 108,
+    "v6_checked": 148,
+    "gv_checked": 7,
+    "p2_checked": 0,
+    "overlaps": 0
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS"
+}

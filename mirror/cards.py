@@ -123,6 +123,7 @@ class MirrorReflection:
     governance_mechanics: dict[str, Any] = field(default_factory=dict)
     loop_signals: dict[str, Any] = field(default_factory=dict)
     sitop_diagnostics: dict[str, Any] = field(default_factory=dict)
+    sketch_bridge: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize reflection with permanent firewall invariants enforced."""
@@ -153,6 +154,7 @@ class ActionCheckResult:
     trace_tier: str = TRACE_TIER_EPHEMERAL
     governance_mechanics: dict[str, Any] = field(default_factory=dict)
     loop_signals: dict[str, Any] = field(default_factory=dict)
+    write_footprint: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)

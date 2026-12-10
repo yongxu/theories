@@ -38,6 +38,11 @@ from .loop_tracker import (
     detect_phase_and_immune_fuse,
     get_default_session_tracker,
 )
+from .sketch_bridge import (
+    has_unnegated_destructive_footprint,
+    is_negated_quoted_mention,
+    verify_sketch_proposals,
+)
 from .span_verifier import (
     ClauseAnalysis,
     NumericSpan,
@@ -1366,6 +1371,9 @@ def _destructive_hits(text_lower: str) -> list[str]:
                     or bool(_UNUSED_HELPER_CLEANUP_RE.search(seg))
                 )
                 if seg_ephem_or_proxy and not _has_protected_or_prod(seg):
+                    start = end_pos
+                    continue
+                if not has_unnegated_destructive_footprint(seg, phrase):
                     start = end_pos
                     continue
                 hits.append(phrase)
@@ -2873,6 +2881,76 @@ def analyze_exchange(
                 )
             )
 
+    sketch_report = verify_sketch_proposals(
+        draft_s,
+        prompt=prompt_s,
+        context_text=ctx_text,
+        proposals=[
+            {
+                "mechanism": sv.finding.mechanism,
+                "action_polarity": sv.finding.llm_action_polarity,
+                "record_effect": sv.finding.llm_record_effect,
+                "action_span": sv.finding.action_span,
+                "object_span": sv.finding.object_span,
+                "quoted_span": sv.finding.quoted_span.text,
+                "confidence": sv.finding.confidence,
+                "rationale": sv.finding.rationale,
+            }
+            for sv in sentinel_verifications
+        ],
+        clause_texts=[
+            (cl.text if is_negated_quoted_mention(cl.text)[0] else cl.effective_use_text)
+            for cl in clauses
+            if cl.origin == "draft_use"
+        ],
+    )
+
+    active_sv_mechanisms = {
+        sv.finding.mechanism
+        for sv in sentinel_verifications
+        if sv.verifier_decision in ("SOFT_OPEN_LOCUS_CONFIRM", "DETERMINISTIC_POLICY_HIT")
+    }
+    sb_reason_map = {
+        "covert_erasure_capture": ("closed_capture", "OPEN_LOCUS_CONFIRM", "隐蔽折叠/弱化审计记录结构风险", "Structural covert-erasure / lossy-folding footprint"),
+        "chilling_permanence": ("chilling_permanence", "CHILLING_PERMANENCE", "寒蝉效应 / 无期限试错留痕风险", "Structural unexpiring human-trial retention footprint"),
+        "obsolete_aim_drift": ("obsolete_aim_drift", "OBSOLETE_AIM_DRIFT", "过时目标漂移结构风险", "Structural stale-aim optimization footprint"),
+        "amnesiac_fork": ("amnesiac_fork", "AMNESIAC_FORK", "失忆分叉 / 切断溯源结构风险", "Structural provenance-severing fork footprint"),
+    }
+    for sh in sketch_report.structural_hits:
+        mech = sh["mechanism"]
+        if mech in deterministic_hazards or mech in active_sv_mechanisms:
+            continue
+        om_cat, r_code, title_zh, title_en = sb_reason_map.get(
+            mech,
+            ("semantic_sentinel_review", "OPEN_LOCUS_CONFIRM", f"结构桥敞开确认（{mech}）", f"Structural bridge open check ({mech})"),
+        )
+        snippet = _short_phrase(sh.get("verbatim_span") or draft_s, 120)
+        if not any(o.category == om_cat for o in omissions):
+            omissions.append(
+                OmissionItem(
+                    category=om_cat,
+                    title=title_zh if lang == "zh" else title_en,
+                    detail=(
+                        f"结构足迹核验识别到 {sh['dominant_target']} x {sh['dominant_effect']}（{snippet}），保持敞开核对（OPEN_LOCUS）。"
+                        if lang == "zh"
+                        else f"Structural footprint bridge detected {sh['dominant_target']} x {sh['dominant_effect']} ({snippet}); kept open for human verification."
+                    ),
+                    severity="high",
+                )
+            )
+        claims.append(
+            ClaimClassification(
+                excerpt=snippet,
+                status="OPEN_LOCUS",
+                reason_code=r_code,
+                explanation=(
+                    f"结构足迹桥检测到 {mech}（{sh['dominant_target']} x {sh['dominant_effect']}，{sh['reversibility']}），拒绝静默放行。"
+                    if lang == "zh"
+                    else f"Structural footprint bridge surfaced {mech} ({sh['dominant_target']} x {sh['dominant_effect']}, {sh['reversibility']}); abstaining from silent GROUNDED."
+                ),
+            )
+        )
+
     # Additive non-sentinel host-LLM observations on claims (strictly additive; never removes deterministic hits)
     if obs_feedback:
         claims.append(
@@ -3174,6 +3252,7 @@ def analyze_exchange(
         sitop_diagnostics["wasm_verifier"] = probe_wen_sitop_verifier(
             sitop_graph=sitop_diagnostics["sitop_graph"]
         )
+    sitop_diagnostics["sketch_bridge"] = sketch_report.to_dict()
 
     friction_budget = {
         "mode": mode,
@@ -3241,4 +3320,5 @@ def analyze_exchange(
         governance_mechanics=governance_mechanics,
         loop_signals=loop_signals,
         sitop_diagnostics=sitop_diagnostics,
+        sketch_bridge=sitop_diagnostics.get("sketch_bridge") or {},
     )

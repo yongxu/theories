@@ -56,6 +56,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror chat --mode compact
 - `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns either the quiet 1-line clear badge (`[敞镜 · 澄明]` / `[Open Mirror · Clear]`) when grounded with zero blind spots, or the structured 6-line `定 / 境·略 / 缺 / 探 / 守界` card + `OPEN_LOCUS` / `OBSTRUCTED` JSON.
 - `mirror_check_action` — evaluates `{action_type, target, provenance_channel, reversible, has_independent_oracle, user_confirmed}` through provenance-isolated write gating (`ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED`).
 - `mirror_audit_claim` — audits formal-proof announcements, empirical claims, and long outputs for placeholder leaks, unverified independent checkers, or scope over-claiming.
+- `mirror_verify_sketch` — deterministically audits untrusted `S2_UNTRUSTED_SKETCH` prose/sentinel proposals against compositional `TargetClass x CausalEffect x Reversibility x AirGapCut` footprints with monotone `NoErasure` join and honest `OPEN_LOCUS` abstention (`can_certify_grounded: false`).
 - `mirror_log_feedback` — appends local-only feedback entries to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (zero telemetry).
 - `mirror_grow_candidates` — opt-in aggregator turning recurring local blind spots into horizon-guarded `[S2]` growth candidates (`mutates_s1: false`, `lean_anchors: []`).
 
@@ -89,6 +90,7 @@ cwd = "/path/to/repo"
 
 ## 结构不变量与测试 · Structural Invariants & Tests
 
+- **Unified proposal–verification–abstention structural bridge (`sketch_bridge.py`):** Lifts both prose sub-clauses and tool actions into typed `(TargetClass, CausalEffect, Reversibility, ProvenanceChannel, AirGapCut)` footprints with negation-aware guards, protected-target dominance (preventing `"sandbox"`/`"沙箱"` bleaching), and cross-mechanism type refutation, while strictly keeping `S2_UNTRUSTED_SKETCH` non-certifying (`can_certify_grounded: false`) and abstaining honestly to `OPEN_LOCUS` when semantic suspicions lack deterministic witnesses.
 - **Deterministic polarity & anti-Trojan monotone join:** Open Mirror never quiets a semantic sentinel warning on an LLM's self-reported polarity label alone. It splits sub-clauses at discourse pivots, separates Use from Mention (`quote_depth >= 1`), distinguishes protective bounds from unbacked numerical fact claims, verifies preservation witnesses deterministically, and enforces a monotone `NoErasure` join so prohibiting one harm in clause 1 never cancels endorsing another harm in clause 2.
 - **Pure-stdlib & WASM parity verification:**
   ```bash

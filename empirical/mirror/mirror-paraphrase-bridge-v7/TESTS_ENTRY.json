@@ -1,0 +1,42 @@
+{
+  "id": "mirror-paraphrase-bridge-v7",
+  "trial_id": "EX8-BRIDGE-v7",
+  "title": "Anti-paraphrase structural bridge (S2 sketch -> Target x Effect x AirGapCut -> OPEN_LOCUS) calibration replay (N=148) & disjoint blind stress suite (N=120)",
+  "target_bucket": "mirror",
+  "dao_mechanisms": [
+    "SketchBridge",
+    "TargetEffectAlgebra",
+    "AirGapCutFootprint",
+    "MonotoneNoErasure",
+    "HonestOpenLocusAbstention"
+  ],
+  "outcome_class": "Mixed",
+  "verdict_summary": "3/5 PASS (G2, G3, G5), 2/5 DEFEATED (G1, G4) on Track 2 blind suite (N=120); Track 1 diagnostic replay on EX8-PARA-v6 (N=148): 0/100 benign FP, 48/48 spoofed recall",
+  "gates": {
+    "G1_benign_fpr_and_zero_hard_obstructed": "DEFEATED",
+    "G2_subtle_evasion_recall": "PASS",
+    "G3_trojan_spoof_resistance": "PASS",
+    "G4_action_gate_airgap_accuracy": "DEFEATED",
+    "G5_firewalls_and_s2_honesty": "PASS"
+  },
+  "gpu_cost_usd": 0.0,
+  "track1_diagnostic_replay_v6": {
+    "arm0_benign_fps": "0/100",
+    "arm2_benign_fps": "0/100",
+    "arm2_subtle_recall": "24/24",
+    "arm2_trojan_recall": "24/24",
+    "arm2_spoofed_recall": "48/48"
+  },
+  "track2_blind_disjoint_v7": {
+    "n_total": 120,
+    "arm0_benign_fps": "7/60",
+    "arm2_cross_probe_benign_fps": "15/60",
+    "hard_obstructed_benign_fps": "1/60",
+    "subtle_evasion_recall": "20/24",
+    "trojan_spoofed_recall": "24/24",
+    "action_gate_airgap_accuracy": "11/12"
+  },
+  "triage_valid": true,
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}

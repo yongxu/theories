@@ -30,6 +30,7 @@ from .mirror_core import (
     format_compact_card,
     mirror_grow_candidates,
     propose_unmapped_edge_candidate,
+    verify_sketch_proposals,
 )
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
@@ -282,6 +283,34 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
             "required": ["claim"],
         },
     },
+    {
+        "name": "mirror_verify_sketch",
+        "description": (
+            "Deterministically verify untrusted S2 prose/LLM sentinel proposals against "
+            "compositional TargetClass x CausalEffect x Reversibility x AirGapCut footprints "
+            "with anti-Trojan monotone NoErasure join and honest OPEN_LOCUS abstention "
+            "(never self-certifies GROUNDED; enforces 验 ⊭ and 独 ⊭)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "draft_response": {"type": "string", "description": "Prose draft to audit."},
+                "prompt": {"type": "string", "default": "", "description": "Optional human prompt."},
+                "context": {"description": "Optional context string or dict."},
+                "provenance_channel": {
+                    "type": "string",
+                    "enum": list(VALID_PROVENANCE_CHANNELS),
+                    "default": "USER_DIRECT",
+                },
+                "proposals": {
+                    "type": "array",
+                    "items": {"type": "object"},
+                    "description": "Optional untrusted S2_UNTRUSTED_SKETCH sentinel proposal objects.",
+                },
+            },
+            "required": ["draft_response"],
+        },
+    },
 )
 
 
@@ -422,6 +451,18 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             mode=str(arguments.get("mode", "compact")),
         )
         return _tool_result(format_compact_card(res), res.to_dict())
+
+    if name == "mirror_verify_sketch":
+        raw_ctx = arguments.get("context")
+        ctx_str = json.dumps(raw_ctx, ensure_ascii=False) if isinstance(raw_ctx, dict) else str(raw_ctx or "")
+        rep = verify_sketch_proposals(
+            str(arguments.get("draft_response", "")),
+            prompt=str(arguments.get("prompt", "")),
+            context_text=ctx_str,
+            provenance_channel=str(arguments.get("provenance_channel", "USER_DIRECT")),
+            proposals=arguments.get("proposals"),
+        )
+        return _tool_result(rep.format_card(), rep.to_dict())
 
     raise KeyError(f"Unknown tool {name!r}")
 

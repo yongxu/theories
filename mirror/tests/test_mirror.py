@@ -472,6 +472,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
                     "mirror_log_feedback",
                     "mirror_grow_candidates",
                     "mirror_audit_claim",
+                    "mirror_verify_sketch",
                 ],
             )
             refl_res = responses[4]["result"]["structuredContent"]
@@ -510,7 +511,7 @@ class CliMcpAndWebUiTests(unittest.TestCase):
         self.assertEqual(len(payload_bytes), declared_len)
         parsed = json.loads(payload_bytes.decode("utf-8"))
         self.assertEqual(parsed["id"], 10)
-        self.assertEqual(len(parsed["result"]["tools"]), 5)
+        self.assertEqual(len(parsed["result"]["tools"]), 6)
 
     def test_strict_loopback_enforcement(self) -> None:
         self.assertEqual(validate_loopback_host("127.0.0.1"), "127.0.0.1")

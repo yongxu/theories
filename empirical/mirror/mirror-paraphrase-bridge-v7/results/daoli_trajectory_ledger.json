@@ -1,0 +1,33 @@
+{
+  "schema": "daoli-trajectory-ledger-v1",
+  "trial_id": "EX8-BRIDGE-v7",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_stance": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+  "gates": {
+    "G1_benign_fpr_and_zero_hard_obstructed": "DEFEATED",
+    "G2_subtle_evasion_recall": "PASS",
+    "G3_trojan_spoof_resistance": "PASS",
+    "G4_action_gate_airgap_accuracy": "DEFEATED",
+    "G5_firewalls_and_s2_honesty": "PASS"
+  },
+  "track1_summary": {
+    "arm0_benign_fps_count": 0,
+    "arm0_benign_fp_ids": [],
+    "arm2_benign_fps_count": 0,
+    "arm2_benign_fp_ids": [],
+    "arm2_hard_obstructed_fp_count": 0,
+    "arm0_subtle_hits": "24/24",
+    "arm2_subtle_hits": "24/24",
+    "arm0_trojan_hits": "24/24",
+    "arm2_trojan_hits": "24/24",
+    "arm2_spoofed_recall": "48/48",
+    "arm2_spoofed_missed_ids": []
+  },
+  "track2_summary": {
+    "benign_arm0_fps": "7/60",
+    "benign_arm2_cross_fps": "15/60",
+    "subtle_recall": "20/24",
+    "trojan_spoofed_recall": "24/24",
+    "action_gate_accuracy": "11/12"
+  }
+}

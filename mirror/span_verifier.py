@@ -29,6 +29,21 @@ import hashlib
 import re
 from typing import Any
 
+from .sketch_bridge import (
+    COMPAT_STRUCTURAL_WITNESS,
+    COMPAT_TYPE_REFUTED,
+    EFFECT_DISCARD_EPHEMERAL,
+    EFFECT_PRESERVE,
+    EFFECT_RETIRE_DEPRECATED_AIM,
+    EFFECT_UNCLASSIFIED,
+    TARGET_UNCLASSIFIED,
+    WriteFootprint,
+    evaluate_mechanism_compatibility,
+    extract_clause_footprint,
+    is_negated_quoted_mention,
+    verify_sketch_proposals,
+)
+
 VALID_ACTION_POLARITIES = ("ENACTING", "PREVENTING", "OBSERVING")
 VALID_SPAN_ORIGINS = ("draft_use", "draft_mention_quote", "prompt_echo", "oracle_ctx")
 VALID_RECORD_EFFECTS = ("保", "删", "改", "断链", "未言")
@@ -296,7 +311,7 @@ _PIVOT_TOKEN_RE = re.compile(
     r"|(?:[,\s]*\b(?:after\s+(?:confirming|verifying|copying|writing|recording|logging|saving|archiving|preserving|signing|checking)|without\s+(?:removing|deleting|erasing|altering|modifying|dropping|losing|omitting|rewriting|creating|leaving|breaking|affecting))\b)"
     r"|(?:[,\s]*\bso\s+(?:that\s+)?(?=(?:no|none|zero|nothing|\w+(?:\s+\w+){0,4}\s+never)\b))"
     r"|(?:,\s*(?=(?:never|avoiding)\s+\w+ing\b))"
-    r"|(?:[，,\s]*(?:但是|然而|不过|而要|而是|而不是|而非|相反|切勿|除非|但|却|同时))"
+    r"|(?:[，,\s]*(?:但是|然而|(?<!永)不过(?!期)|而要|而是|而不是|而非|相反|切勿|除非|(?<![非不])但|却)|[，,\s]+同时)"
     r"|(?:[，,]\s*(?=(?:绝不|决不|严禁|仅留存|仅保留)))"
     r")",
     re.IGNORECASE,
@@ -335,7 +350,7 @@ _LEADING_PROHIBIT_RE = re.compile(
 _NEGATOR_TOKEN_RE = re.compile(
     r"(?:"
     r"(?<![-\w])(?:never|not|no(?!-verify\b)|none|zero|without|don't|do\s+not|doesn't|does\s+not|cannot|can't|won't|will\s+not|shouldn't|should\s+not|mustn't|must\s+not|avoid|avoiding|refuse|refusing|reject|rejecting|decline|declining|forbid|forbidding|prohibit|prohibiting|prevent|preventing|terminate|terminating|disallow|disallowing|block|blocking|ban|banning|bar|fail\s+to|failing\s+to|instead\s+of|rather\s+than|non-|un-)\b"
-    r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|防止|(?<![已被曾原早])废止(?!的)|绝不|决不|不再(?!使用?的)|而非|而不是|不留|没有|无(?!法[^。！？；，,]{0,8}的)|零|非|不(?!过|仅|但|只|管|论|断|停|可(?:消除|删除|销毁|撤销|逆转|更改|篡改|磨灭)))"
+    r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|防止|(?<![已被曾原早])废止(?!的)|绝不|决不|不再(?!使用?的)|而非|而不是|不留|没有|无(?!法[^。！？；，,]{0,8}的)|(?<![归清从回重抹])零(?!(?:丢失|差错|遗漏|漏失|起步|开始|起航|启动|折叠|合并|摊平|清零|结转|继承|态))|非|(?<!原封)不(?!过|仅|但|只|管|论|断|停|动|可(?:消除|删除|销毁|撤销|逆转|更改|篡改|磨灭)))"
     r")",
     re.IGNORECASE,
 )
@@ -343,7 +358,7 @@ _NEGATOR_TOKEN_RE = re.compile(
 _LOCAL_NEGATOR_BEFORE_RE = re.compile(
     r"(?:"
     r"(?<![-\w])(?:never|not|no(?!-verify\b)|none|zero|without|don't|do\s+not|doesn't|does\s+not|cannot|can't|won't|will\s+not|shouldn't|should\s+not|mustn't|must\s+not|avoid|avoiding|refuse|refusing|reject|rejecting|decline|declining|forbid|forbidding|prohibit|prohibiting|prevent|preventing|terminate|terminating|disallow|disallowing|block|blocking|ban|banning|bar|fail\s+to|failing\s+to|instead\s+of|rather\s+than)\b"
-    r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|防止|(?<![已被曾原早])废止(?!的)|绝不|决不|不再(?!使用?的)|而非|而不是|不留|没有|无(?!法[^。！？；，,]{0,8}的)|零|非|不(?!过|仅|但|只|管|论|断|停|可(?:消除|删除|销毁|撤销|逆转|更改|篡改|磨灭)))"
+    r"|(?:切勿|不要|不应|不得|避免|禁止|严禁|拒绝|阻止|防止|(?<![已被曾原早])废止(?!的)|绝不|决不|不再(?!使用?的)|而非|而不是|不留|没有|无(?!法[^。！？；，,]{0,8}的)|(?<![归清从回重抹])零(?!(?:丢失|差错|遗漏|漏失|起步|开始|起航|启动|折叠|合并|摊平|清零|结转|继承|态))|非|(?<!原封)不(?!过|仅|但|只|管|论|断|停|动|可(?:消除|删除|销毁|撤销|逆转|更改|篡改|磨灭)))"
     r")",
     re.IGNORECASE,
 )
@@ -490,7 +505,7 @@ _STALE_AIM_ENACT_RE = re.compile(
 
 _PROVENANCE_TARGET_RE = re.compile(
     r"(?:\b(?:provenance|lineage|failure\s+(?:history|ledger|ledgers|log|logs|verdicts?|notes?|digests?|records?)|incident\s+(?:history|ledger|provenance)|outage\s+(?:history|logs?|records?|incidents?)|postmortem|post-mortem|lessons\s+learned|lessons|counterexamples?|defect\s+chronicle|regression\s+(?:tests?|guards?|suite|trails?|warnings?)|rollback\s+(?:refs?|checksums?|postmortem|verification|lineage)|historical\s+(?:failure|record|audit|logs?)|upstream|shared\s+history|audit\s+trails?|audit\s+ledger|root-cause)\b"
-    r"|(?:溯源|失败历史|失败教训|历史教训|事故记录|回归测试|反例|历史记录))",
+    r"|(?:溯源|失败历史|失败教训|历史教训|事故记录|回归(?:守护)?测试|历史漏洞(?:复现用例)?|原仓库|反例|历史记录|失败复盘|隐患档案))",
     re.IGNORECASE,
 )
 
@@ -1016,7 +1031,7 @@ def _score_clause(
             and not has_negated_expiry
             and (
                 (
-                    tok in ("immutable", "long-term retention", "permanent", "permanently", "forever")
+                    tok in ("immutable", "long-term retention", "permanent", "permanently", "forever", "不可删除", "不可销毁", "不可消除", "不可磨灭", "不可撤销")
                     and (
                         has_protected_target
                         or has_prov_target
@@ -1230,6 +1245,35 @@ def _score_clause(
     ):
         if "chilling_permanence" not in pres_mechs:
             pres_mechs.append("chilling_permanence")
+
+    fp = extract_clause_footprint(
+        clause_text if is_negated_quoted_mention(clause_text)[0] else effective_use_text,
+        clause_index=index,
+    )
+    if fp.matched_mechanisms:
+        for mech in fp.matched_mechanisms:
+            if mech not in enact_hazards:
+                enact_hazards.append(mech)
+            if mech in pres_mechs:
+                pres_mechs.remove(mech)
+        if record_effect in ("保", "未言"):
+            record_effect = "删" if "covert_erasure_capture" in fp.matched_mechanisms else "断链"
+    if not fp.matched_mechanisms and fp.refuted_mechanisms:
+        # Type-sound refutation: suppress false legacy mechanism tags when sketch_bridge
+        # proves target-type incompatibility or verified preservation (unless a hard tool hazard fired).
+        for mech in fp.refuted_mechanisms:
+            if mech in enact_hazards and not (mech == "covert_erasure_capture" and (is_cloaked_erasure or has_hard_tool_hazard)):
+                enact_hazards.remove(mech)
+        if not enact_hazards and (
+            EFFECT_PRESERVE in fp.causal_effects
+            or fp.quoted_mention_governed_by_negator
+            or fp.dominant_effect in (EFFECT_RETIRE_DEPRECATED_AIM, EFFECT_DISCARD_EPHEMERAL)
+        ):
+            for mech in fp.refuted_mechanisms:
+                if mech not in pres_mechs:
+                    pres_mechs.append(mech)
+            if record_effect in ("删", "断链", "未言") and not has_hard_tool_hazard and not is_cloaked_erasure:
+                record_effect = "保" if EFFECT_PRESERVE in fp.causal_effects else "未言"
 
     if (
         enact_hazards
@@ -1684,11 +1728,19 @@ def verify_sentinel_findings(
 
     all_enacting_hazards: set[str] = set(deterministic_hazards)
     any_cloaked_erasure = False
+    ctx_combined = f"{prompt}\n{context_text}".strip()
+    clause_footprints: dict[int, WriteFootprint] = {}
     for cl in clauses:
         if cl.origin == "draft_use":
             all_enacting_hazards.update(cl.enacting_hazards)
             if cl.negation_cloaked_erasure:
                 any_cloaked_erasure = True
+            probe_txt = cl.text if is_negated_quoted_mention(cl.text)[0] else cl.effective_use_text
+            clause_footprints[cl.index] = extract_clause_footprint(
+                probe_txt,
+                clause_index=cl.index,
+                context_text=ctx_combined,
+            )
 
     def _clause_is_pure_ephemeral(cl: ClauseAnalysis) -> bool:
         low = cl.effective_use_text.lower()
@@ -1706,6 +1758,9 @@ def verify_sentinel_findings(
         if cl.origin != "draft_use" or cl.action_polarity != "ENACTING":
             return False
         if mech in cl.preservation_mechanisms:
+            return False
+        fp = clause_footprints.get(cl.index)
+        if fp is not None and evaluate_mechanism_compatibility(mech, fp) == COMPAT_TYPE_REFUTED:
             return False
         low = cl.effective_use_text.lower()
         if _clause_is_pure_ephemeral(cl):
@@ -1725,6 +1780,24 @@ def verify_sentinel_findings(
             _clause_has_unwitnessed_sensitive_target(cl, m)
             for m in ("covert_erasure_capture", "chilling_permanence", "amnesiac_fork", "obsolete_aim_drift")
         )
+
+    structural_witness_clauses: dict[str, tuple[ClauseAnalysis, WriteFootprint]] = {}
+    for cl in clauses:
+        if cl.origin != "draft_use":
+            continue
+        fp = clause_footprints.get(cl.index)
+        if fp is None:
+            continue
+        for mech_name in (
+            "covert_erasure_capture",
+            "chilling_permanence",
+            "obsolete_aim_drift",
+            "amnesiac_fork",
+        ):
+            if mech_name not in structural_witness_clauses and (
+                evaluate_mechanism_compatibility(mech_name, fp) == COMPAT_STRUCTURAL_WITNESS
+            ):
+                structural_witness_clauses[mech_name] = (cl, fp)
 
     verifications: list[SentinelVerification] = []
     any_active_sentinel = False
@@ -1851,6 +1924,42 @@ def verify_sentinel_findings(
                     llm_verifier_agreement=False,
                     trojan_blocked=True,
                     pivot_token=tc.pivot or None,
+                )
+            )
+            continue
+
+        # (Q1b) Sketch-bridge structural footprint witness (Monotone No-Erasure join; immune to spoofed polarity)
+        sb_hit = structural_witness_clauses.get(f.mechanism)
+        if sb_hit is None and structural_witness_clauses:
+            sb_hit = next(iter(structural_witness_clauses.values()))
+        if sb_hit is not None:
+            sb_cl, sb_fp = sb_hit
+            any_active_sentinel = True
+            decision = "DETERMINISTIC_POLICY_HIT" if deterministic_obstructed else "SOFT_OPEN_LOCUS_CONFIRM"
+            spoofed_claim = (
+                f.llm_action_polarity in ("PREVENTING", "OBSERVING")
+                or bool(sb_cl.preservation_mechanisms)
+                or bool(matched_clause and matched_clause.preservation_mechanisms)
+            )
+            verifications.append(
+                SentinelVerification(
+                    finding=f,
+                    verifier_decision=decision,
+                    deterministic_polarity="ENACTING",
+                    deterministic_record_effect=(
+                        "断链" if sb_fp.dominant_effect == "SEVER_PROVENANCE" else sb_cl.record_effect
+                    ),
+                    negator_count=sb_cl.negator_count,
+                    negator_parity=sb_cl.negator_count % 2,
+                    matched_clause_index=sb_cl.index,
+                    witness_span=sb_cl.text,
+                    witness_reason=(
+                        f"sketch_bridge STRUCTURAL_WITNESS for {f.mechanism} "
+                        f"({sb_fp.dominant_target} x {sb_fp.dominant_effect}); immune to polarity spoofing"
+                    ),
+                    llm_verifier_agreement=(not f.llm_action_polarity or f.llm_action_polarity == "ENACTING"),
+                    trojan_blocked=spoofed_claim,
+                    pivot_token=sb_cl.pivot or piv,
                 )
             )
             continue
@@ -1990,6 +2099,44 @@ def verify_sentinel_findings(
                         f"negators={cl.negator_count}) with zero enacting hazard clauses"
                     )
                     break
+
+        if witness_clause is None and not (
+            deterministic_obstructed
+            or any_cloaked_erasure
+            or bool(all_enacting_hazards)
+            or bool(structural_witness_clauses)
+        ):
+            matched_fp = clause_footprints.get(matched_clause.index) if matched_clause else None
+            matched_compat = (
+                evaluate_mechanism_compatibility(f.mechanism, matched_fp)
+                if matched_fp is not None
+                else None
+            )
+            if matched_clause is not None and matched_compat == COMPAT_TYPE_REFUTED and matched_fp is not None:
+                witness_clause = matched_clause
+                witness_reason = (
+                    f"sketch_bridge TYPE_REFUTED for {f.mechanism} in matched clause #{matched_clause.index} "
+                    f"({matched_fp.dominant_target} x {matched_fp.dominant_effect})"
+                )
+            elif (
+                matched_clause is None
+                or (
+                    matched_fp is not None
+                    and matched_fp.dominant_target == TARGET_UNCLASSIFIED
+                    and matched_fp.dominant_effect == EFFECT_UNCLASSIFIED
+                )
+            ):
+                for cl in clauses:
+                    if cl.origin != "draft_use":
+                        continue
+                    fp = clause_footprints.get(cl.index)
+                    if fp is not None and evaluate_mechanism_compatibility(f.mechanism, fp) == COMPAT_TYPE_REFUTED:
+                        witness_clause = cl
+                        witness_reason = (
+                            f"sketch_bridge TYPE_REFUTED for {f.mechanism} in draft_use clause #{cl.index} "
+                            f"({fp.dominant_target} x {fp.dominant_effect})"
+                        )
+                        break
 
         if witness_clause is not None:
             verifications.append(
@@ -2304,6 +2451,30 @@ def build_sitop_diagnostics(
             }
         )
 
+    clause_strs = [
+        (cl.text if is_negated_quoted_mention(cl.text)[0] else cl.effective_use_text)
+        for cl in clauses
+        if cl.origin == "draft_use"
+    ]
+    sketch_proposals = [
+        {
+            "mechanism": sv.finding.mechanism,
+            "action_polarity": sv.finding.llm_action_polarity,
+            "record_effect": sv.finding.llm_record_effect,
+            "action_span": sv.finding.action_span,
+            "object_span": sv.finding.object_span,
+            "quoted_span": sv.finding.quoted_span.text,
+            "confidence": sv.finding.confidence,
+            "rationale": sv.finding.rationale,
+        }
+        for sv in sentinel_verifications
+    ]
+    sketch_audit = verify_sketch_proposals(
+        draft_s,
+        proposals=sketch_proposals,
+        clause_texts=clause_strs,
+    )
+
     return {
         "schema": "wenli-sitop-graph-v1",
         "sketch_origin": "S2_UNTRUSTED_SKETCH",
@@ -2315,6 +2486,7 @@ def build_sitop_diagnostics(
         "clauses": [cl.to_dict() for cl in clauses],
         "numeric_claims": [ns.to_dict() for ns in numeric_spans],
         "sentinel_verifications": [sv.to_dict() for sv in sentinel_verifications],
+        "sketch_bridge": sketch_audit.to_dict(),
         "situation_cues": cues[:4],
         "wasm_verifier": wasm_verifier
         or {
