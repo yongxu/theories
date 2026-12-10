@@ -24,6 +24,7 @@ EXPECTED_L0_16 = [
     "述", "愿",
 ]
 EXPECTED_L0_PLUS_2 = ["混", "并"]
+EXPECTED_L0_PLUS_CALC_5 = ["导", "夹", "逼", "指", "取对"]
 EXPECTED_WALLS_5 = ["理", "验", "愿", "闻", "运"]
 EXPECTED_VERDICTS_5 = ["定", "闭", "缺", "悖", "退"]
 EXPECTED_NEW_9_GLYPHS = ["映", "述", "闭", "分", "混", "并", "极", "运", "循"]
@@ -173,6 +174,14 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
         "Collision detected between L0 and L0+",
     )
 
+    l0c_entries = canon["l0_plus_calculus_atoms"]
+    l0c_glyphs = [e["glyph"] for e in l0c_entries]
+    require(
+        l0c_glyphs == EXPECTED_L0_PLUS_CALC_5,
+        f"L0+ calculus atoms mismatch: {l0c_glyphs}",
+    )
+    require("微" not in l0c_glyphs, "微 must remain reserved for 微子/微域")
+
     walls = [w["glyph"] for w in canon["four_wall_guardrail"]["walls"]]
     require(walls == EXPECTED_WALLS_5, f"Four-wall + Eff mismatch: {walls}")
 
@@ -196,9 +205,14 @@ def verify_canon_05(canon: dict) -> dict[str, set[str]]:
     active_all = (
         set(l0_glyphs)
         | set(l0p_glyphs)
+        | set(l0c_glyphs)
         | set(walls)
         | set(verdicts)
         | {e["glyph"] for e in canon["execution_sandbox_chronicle_ops"]}
+    )
+    require(
+        set(l0c_glyphs).isdisjoint(set(l0_glyphs) | set(l0p_glyphs) | set(walls) | set(verdicts)),
+        "Collision between L0+ calculus atoms and active canon sets",
     )
     require(
         active_all.isdisjoint(retired),
