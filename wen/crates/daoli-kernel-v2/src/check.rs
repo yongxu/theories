@@ -215,6 +215,10 @@ pub fn whnf_with_ctx(
                             cur = val.subst_levels(lvls, budget)?;
                             continue;
                         }
+                        DeclKindV2::StageOpen { cert, .. } => {
+                            cur = cert.embed_state.subst_levels(lvls, budget)?;
+                            continue;
+                        }
                         _ => {}
                     }
                 }

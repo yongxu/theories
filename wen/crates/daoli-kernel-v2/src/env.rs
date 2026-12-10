@@ -29,8 +29,31 @@ pub struct RankProof {
     pub rank_fn: Term,
     /// Strict rank descent proposition (must live in `Prop = Sort 0`).
     pub descent_prop: Term,
-    /// Kernel-checked proof term witnessing `descent_prop` in pure `理 [S1]`.
+    /// Explicit kernel-checked proof term witnessing `descent_prop` in pure `理 [S1]`.
     pub descent_proof: Term,
+}
+
+/// Three-ticket kernel certificate for cross-stage dimension expansion (`开维`).
+/// Mirrors `ExecDecl + RankProof`: open proposals are screened by conservative
+/// section embedding, non-vacuous `gapNew` blindspot break, and `P3` covering gluing.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct StageOpenCert {
+    /// Projection `proj_state : to_stage_ty -> from_stage`.
+    pub proj_state: Term,
+    /// Conservative embedding `embed_state : from_stage -> to_stage_ty`.
+    pub embed_state: Term,
+    /// Universally quantified section proposition (`∀ s, proj (embed s) = s` in `Prop`).
+    pub section_prop: Term,
+    /// Kernel-checked proof term inhabiting `section_prop`.
+    pub section_proof: Term,
+    /// Non-vacuous `gapNew` blindspot-break proposition (`Prop`).
+    pub gap_prop: Term,
+    /// Kernel-checked proof term inhabiting `gap_prop`.
+    pub gap_proof: Term,
+    /// Optional `P3` covering gluing proposition (`Prop`); mandatory for pure `理 [S1]`.
+    pub gluing_prop: Option<Term>,
+    /// Optional kernel-checked proof term inhabiting `gluing_prop`.
+    pub gluing_proof: Option<Term>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -119,6 +142,22 @@ pub enum DeclInputV2 {
         precond: PrecondHeader,
         summary: String,
     },
+    /// Cross-stage dimension expansion declaration (`开维`, tag `6`).
+    /// Registers verified conservative embedding `embed_state : from_stage -> to_stage_ty`.
+    /// Pure `S1` requires a kernel-checked `P3` gluing proof; `S2` (`验`) may park an
+    /// obstructed expansion (`promoted_s1 = false`), which is refused from Lean 4 export.
+    StageOpen {
+        id: ConstId,
+        name: String,
+        level_params: u32,
+        level_constraints: Vec<(u32, Level)>,
+        taint: WallTaint,
+        precond: PrecondHeader,
+        stratum: Option<u32>,
+        from_stage: Term,
+        to_stage_ty: Term,
+        cert: StageOpenCert,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -192,6 +231,13 @@ pub enum DeclKindV2 {
     /// Isolated Track-C normative stance (`愿[S3]`).
     StanceDecl {
         summary: String,
+    },
+    /// Verified cross-stage dimension expansion (`开维`).
+    StageOpen {
+        from_stage: Term,
+        to_stage_ty: Term,
+        promoted_s1: bool,
+        cert: StageOpenCert,
     },
 }
 
@@ -651,6 +697,205 @@ impl Env {
                     stratum: None,
                     ty: Term::prop(),
                     kind: DeclKindV2::StanceDecl { summary },
+                })
+            }
+
+            DeclInputV2::StageOpen {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                from_stage,
+                to_stage_ty,
+                cert,
+            } => {
+                if self.get(id).is_some() {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+                if taint.has_eff {
+                    return Err(KernelErrorV2::TotalityLeak {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if taint.has_u {
+                    return Err(KernelErrorV2::ReadImport {
+                        caller: id,
+                        target: id,
+                    });
+                }
+                if cert.gluing_prop.is_some() != cert.gluing_proof.is_some() {
+                    return Err(KernelErrorV2::InvalidStageOpen {
+                        decl_id: id,
+                        reason: format!("gluing_prop and gluing_proof must be both Some or both None"),
+                    });
+                }
+                Self::check_level_params(level_params, &level_constraints, budget)?;
+                self.check_precond_header(id, &precond, budget)?;
+
+                // Scan all StageOpen carrier, section, gapNew, and gluing terms under Four-Wall & Wall-4 gates.
+                let mut inferred_taint = WallTaint::pure_s1();
+                for t in [
+                    &from_stage,
+                    &to_stage_ty,
+                    &cert.proj_state,
+                    &cert.embed_state,
+                    &cert.section_prop,
+                    &cert.section_proof,
+                    &cert.gap_prop,
+                    &cert.gap_proof,
+                ] {
+                    let wt = scan_term_walls_and_scope(
+                        self,
+                        t,
+                        id,
+                        Totality::Total,
+                        taint,
+                        stratum,
+                        level_params,
+                        None,
+                        budget,
+                    )?;
+                    inferred_taint = inferred_taint.join(wt);
+                }
+                if let (Some(gp), Some(gpf)) = (&cert.gluing_prop, &cert.gluing_proof) {
+                    for t in [gp, gpf] {
+                        let wt = scan_term_walls_and_scope(
+                            self,
+                            t,
+                            id,
+                            Totality::Total,
+                            taint,
+                            stratum,
+                            level_params,
+                            None,
+                            budget,
+                        )?;
+                        inferred_taint = inferred_taint.join(wt);
+                    }
+                }
+                if !inferred_taint.le(taint) {
+                    return Err(KernelErrorV2::Fw2TaintDrop {
+                        declared: taint,
+                        inferred: inferred_taint,
+                    });
+                }
+
+                // Check both stage carrier types live in valid Sorts.
+                let _ = check_term_is_sort(self, &[], &from_stage, budget)?;
+                let _ = check_term_is_sort(self, &[], &to_stage_ty, budget)?;
+
+                // Ticket 1: Conservative embedding & projection + non-vacuous section proposition (`∀ s, proj(embed s) = s`).
+                let proj_expected =
+                    Term::arrow(to_stage_ty.clone(), from_stage.shift(1, 0, budget)?);
+                let embed_expected =
+                    Term::arrow(from_stage.clone(), to_stage_ty.shift(1, 0, budget)?);
+                check_closed_term(self, &cert.proj_state, &proj_expected, budget).map_err(
+                    |_| KernelErrorV2::InvalidStageOpen {
+                        decl_id: id,
+                        reason: format!("proj_state does not have type to_stage -> from_stage"),
+                    },
+                )?;
+                check_closed_term(self, &cert.embed_state, &embed_expected, budget).map_err(
+                    |_| KernelErrorV2::InvalidStageOpen {
+                        decl_id: id,
+                        reason: format!("embed_state does not have type from_stage -> to_stage"),
+                    },
+                )?;
+                if !is_prop_type(self, &[], &cert.section_prop, budget).unwrap_or(false) {
+                    return Err(KernelErrorV2::InvalidStageOpen {
+                        decl_id: id,
+                        reason: format!("section_prop is not in Prop (Sort 0)"),
+                    });
+                }
+                let sec_whnf = whnf_with_ctx(self, &[], &cert.section_prop, budget)?;
+                if !matches!(sec_whnf, Term::Pi { .. }) {
+                    return Err(KernelErrorV2::InvalidStageOpen {
+                        decl_id: id,
+                        reason: format!("section_prop must be a quantified Prop (Pi), not a bare constant"),
+                    });
+                }
+                check_closed_term(self, &cert.section_proof, &cert.section_prop, budget)
+                    .map_err(|_| KernelErrorV2::InvalidStageOpen {
+                        decl_id: id,
+                        reason: format!("section_proof does not inhabit section_prop"),
+                    })?;
+
+                // Ticket 2: Non-vacuous `gapNew` blindspot break proposition (`Prop`, forbidding bare constant like True).
+                if !is_prop_type(self, &[], &cert.gap_prop, budget).unwrap_or(false) {
+                    return Err(KernelErrorV2::StageOpenNoBlindspot {
+                        decl_id: id,
+                        reason: format!("gap_prop is not in Prop (Sort 0)"),
+                    });
+                }
+                let gap_whnf = whnf_with_ctx(self, &[], &cert.gap_prop, budget)?;
+                if !matches!(gap_whnf, Term::Pi { .. } | Term::App(_, _)) {
+                    return Err(KernelErrorV2::StageOpenNoBlindspot {
+                        decl_id: id,
+                        reason: format!("gap_prop must be non-vacuous (Pi or App relation), not a bare constant"),
+                    });
+                }
+                check_closed_term(self, &cert.gap_proof, &cert.gap_prop, budget).map_err(|_| {
+                    KernelErrorV2::StageOpenNoBlindspot {
+                        decl_id: id,
+                        reason: format!("gap_proof does not inhabit gap_prop"),
+                    }
+                })?;
+
+                // Ticket 3: P3 covering gluing check (`环贯` required for pure S1; obstructed `环戾` may park in S2).
+                match (&cert.gluing_prop, &cert.gluing_proof) {
+                    (Some(gp), Some(gpf)) => {
+                        if !is_prop_type(self, &[], gp, budget).unwrap_or(false) {
+                            return Err(KernelErrorV2::StageGluingObstruction {
+                                decl_id: id,
+                                reason: format!("gluing_prop is not in Prop (Sort 0)"),
+                            });
+                        }
+                        let gp_whnf = whnf_with_ctx(self, &[], gp, budget)?;
+                        if !matches!(gp_whnf, Term::Pi { .. } | Term::App(_, _)) {
+                            return Err(KernelErrorV2::StageGluingObstruction {
+                                decl_id: id,
+                                reason: format!("gluing_prop must be non-vacuous (Pi or App), not a bare constant"),
+                            });
+                        }
+                        check_closed_term(self, gpf, gp, budget).map_err(|_| {
+                            KernelErrorV2::StageGluingObstruction {
+                                decl_id: id,
+                                reason: format!("gluing_proof does not inhabit gluing_prop"),
+                            }
+                        })?;
+                    }
+                    (None, None) => {
+                        if taint.is_pure_s1() {
+                            return Err(KernelErrorV2::StageGluingObstruction {
+                                decl_id: id,
+                                reason: format!("pure S1 StageOpen requires P3 gluing proof (环贯)"),
+                            });
+                        }
+                    }
+                    _ => unreachable!(),
+                }
+
+                let promoted_s1 = taint.is_pure_s1() && cert.gluing_proof.is_some();
+                self.insert_raw(DeclV2 {
+                    id,
+                    name,
+                    level_params,
+                    level_constraints,
+                    taint,
+                    totality: Totality::Total,
+                    precond,
+                    stratum,
+                    ty: embed_expected,
+                    kind: DeclKindV2::StageOpen {
+                        from_stage,
+                        to_stage_ty,
+                        promoted_s1,
+                        cert,
+                    },
                 })
             }
 

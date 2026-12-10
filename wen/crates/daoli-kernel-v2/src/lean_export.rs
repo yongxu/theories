@@ -40,7 +40,10 @@ pub fn export_v2_to_lean4(
         match decl.kind {
             DeclKindV2::ExecDecl { .. }
             | DeclKindV2::ChronicleNotice { .. }
-            | DeclKindV2::StanceDecl { .. } => {
+            | DeclKindV2::StanceDecl { .. }
+            | DeclKindV2::StageOpen {
+                promoted_s1: false, ..
+            } => {
                 return Err(KernelErrorV2::ExportTaintedDecl {
                     id,
                     taint: decl.taint,
@@ -114,9 +117,64 @@ pub fn export_v2_to_lean4(
                 out.push_str("\n\n");
             }
             DeclKindV2::Ctor(_) | DeclKindV2::Recursor(_) => {}
+            DeclKindV2::StageOpen {
+                from_stage,
+                to_stage_ty,
+                promoted_s1: true,
+                cert,
+            } => {
+                out.push_str("-- Verified cross-stage dimension expansion (开维)\n");
+                out.push_str("def ");
+                out.push_str(&lean_name);
+                emit_level_params(&mut out, decl.level_params);
+                out.push_str(" : ");
+                emit_term(&mut out, env, &decl.ty, 0, None, budget)?;
+                out.push_str(" :=\n  ");
+                emit_term(&mut out, env, &cert.embed_state, 0, None, budget)?;
+                out.push_str("\n\ndef ");
+                out.push_str(&lean_name);
+                out.push_str("_proj");
+                emit_level_params(&mut out, decl.level_params);
+                out.push_str(" : (");
+                emit_term(&mut out, env, to_stage_ty, 0, None, budget)?;
+                out.push_str(") → (");
+                emit_term(&mut out, env, from_stage, 0, None, budget)?;
+                out.push_str(") :=\n  ");
+                emit_term(&mut out, env, &cert.proj_state, 0, None, budget)?;
+                out.push_str("\n\ntheorem ");
+                out.push_str(&lean_name);
+                out.push_str("_section");
+                emit_level_params(&mut out, decl.level_params);
+                out.push_str(" : ");
+                emit_term(&mut out, env, &cert.section_prop, 0, None, budget)?;
+                out.push_str(" :=\n  ");
+                emit_term(&mut out, env, &cert.section_proof, 0, None, budget)?;
+                out.push_str("\n\ntheorem ");
+                out.push_str(&lean_name);
+                out.push_str("_gap");
+                emit_level_params(&mut out, decl.level_params);
+                out.push_str(" : ");
+                emit_term(&mut out, env, &cert.gap_prop, 0, None, budget)?;
+                out.push_str(" :=\n  ");
+                emit_term(&mut out, env, &cert.gap_proof, 0, None, budget)?;
+                if let (Some(gp), Some(gpf)) = (&cert.gluing_prop, &cert.gluing_proof) {
+                    out.push_str("\n\ntheorem ");
+                    out.push_str(&lean_name);
+                    out.push_str("_gluing");
+                    emit_level_params(&mut out, decl.level_params);
+                    out.push_str(" : ");
+                    emit_term(&mut out, env, gp, 0, None, budget)?;
+                    out.push_str(" :=\n  ");
+                    emit_term(&mut out, env, gpf, 0, None, budget)?;
+                }
+                out.push_str("\n\n");
+            }
             DeclKindV2::ExecDecl { .. }
             | DeclKindV2::ChronicleNotice { .. }
-            | DeclKindV2::StanceDecl { .. } => {
+            | DeclKindV2::StanceDecl { .. }
+            | DeclKindV2::StageOpen {
+                promoted_s1: false, ..
+            } => {
                 return Err(KernelErrorV2::ExportTaintedDecl {
                     id,
                     taint: decl.taint,
@@ -229,6 +287,25 @@ fn collect_cone(
                 collect_term_consts(exec_body, &mut seen, &mut work, budget)?;
             }
             DeclKindV2::ChronicleNotice { .. } | DeclKindV2::StanceDecl { .. } => {}
+            DeclKindV2::StageOpen {
+                from_stage,
+                to_stage_ty,
+                cert,
+                ..
+            } => {
+                collect_term_consts(from_stage, &mut seen, &mut work, budget)?;
+                collect_term_consts(to_stage_ty, &mut seen, &mut work, budget)?;
+                collect_term_consts(&cert.proj_state, &mut seen, &mut work, budget)?;
+                collect_term_consts(&cert.embed_state, &mut seen, &mut work, budget)?;
+                collect_term_consts(&cert.section_prop, &mut seen, &mut work, budget)?;
+                collect_term_consts(&cert.section_proof, &mut seen, &mut work, budget)?;
+                collect_term_consts(&cert.gap_prop, &mut seen, &mut work, budget)?;
+                collect_term_consts(&cert.gap_proof, &mut seen, &mut work, budget)?;
+                if let (Some(gp), Some(gpf)) = (&cert.gluing_prop, &cert.gluing_proof) {
+                    collect_term_consts(gp, &mut seen, &mut work, budget)?;
+                    collect_term_consts(gpf, &mut seen, &mut work, budget)?;
+                }
+            }
         }
     }
 

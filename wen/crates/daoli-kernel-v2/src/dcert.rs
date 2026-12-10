@@ -19,7 +19,7 @@ use alloc::vec::Vec;
 
 use crate::budget::KernelBudget;
 use crate::check::is_def_eq_with_ctx;
-use crate::env::{CtorInputV2, DeclInputV2, Env, InductiveInputV2, RankProof};
+use crate::env::{CtorInputV2, DeclInputV2, Env, InductiveInputV2, RankProof, StageOpenCert};
 use crate::error::KernelErrorV2;
 use crate::level::Level;
 use crate::precond::{PrecondExpr, PrecondHeader};
@@ -399,6 +399,51 @@ fn encode_decl(
             write_str(out, name);
             encode_precond_header(out, precond, budget)?;
             write_str(out, summary);
+        }
+        DeclInputV2::StageOpen {
+            id,
+            name,
+            level_params,
+            level_constraints,
+            taint,
+            precond,
+            stratum,
+            from_stage,
+            to_stage_ty,
+            cert,
+        } => {
+            out.push(6);
+            write_u32(out, *id);
+            write_str(out, name);
+            write_u32(out, *level_params);
+            encode_level_constraints(out, level_constraints, budget)?;
+            encode_taint(out, *taint);
+            encode_precond_header(out, precond, budget)?;
+            write_opt_u32(out, *stratum);
+            encode_term(out, from_stage, 0, budget)?;
+            encode_term(out, to_stage_ty, 0, budget)?;
+            encode_term(out, &cert.proj_state, 0, budget)?;
+            encode_term(out, &cert.embed_state, 0, budget)?;
+            encode_term(out, &cert.section_prop, 0, budget)?;
+            encode_term(out, &cert.section_proof, 0, budget)?;
+            encode_term(out, &cert.gap_prop, 0, budget)?;
+            encode_term(out, &cert.gap_proof, 0, budget)?;
+            match (&cert.gluing_prop, &cert.gluing_proof) {
+                (None, None) => out.push(0),
+                (Some(gp), Some(gpf)) => {
+                    out.push(1);
+                    encode_term(out, gp, 0, budget)?;
+                    encode_term(out, gpf, 0, budget)?;
+                }
+                _ => {
+                    return Err(KernelErrorV2::InvalidStageOpen {
+                        decl_id: *id,
+                        reason: alloc::string::String::from(
+                            "gluing_prop and gluing_proof must match",
+                        ),
+                    });
+                }
+            }
         }
     }
     Ok(())
@@ -791,6 +836,52 @@ fn decode_decl(
             precond: decode_precond_header(r, budget)?,
             summary: r.read_str()?,
         }),
+        6 => {
+            let id = r.read_u32()?;
+            let name = r.read_str()?;
+            let level_params = r.read_u32()?;
+            let level_constraints = decode_level_constraints(r, budget)?;
+            let taint = decode_taint(r)?;
+            let precond = decode_precond_header(r, budget)?;
+            let stratum = r.read_opt_u32()?;
+            let from_stage = decode_term(r, 0, budget)?;
+            let to_stage_ty = decode_term(r, 0, budget)?;
+            let proj_state = decode_term(r, 0, budget)?;
+            let embed_state = decode_term(r, 0, budget)?;
+            let section_prop = decode_term(r, 0, budget)?;
+            let section_proof = decode_term(r, 0, budget)?;
+            let gap_prop = decode_term(r, 0, budget)?;
+            let gap_proof = decode_term(r, 0, budget)?;
+            let (gluing_prop, gluing_proof) = match r.read_u8()? {
+                0 => (None, None),
+                1 => (
+                    Some(decode_term(r, 0, budget)?),
+                    Some(decode_term(r, 0, budget)?),
+                ),
+                other => return Err(KernelErrorV2::CertInvalidTag { tag: other }),
+            };
+            Ok(DeclInputV2::StageOpen {
+                id,
+                name,
+                level_params,
+                level_constraints,
+                taint,
+                precond,
+                stratum,
+                from_stage,
+                to_stage_ty,
+                cert: StageOpenCert {
+                    proj_state,
+                    embed_state,
+                    section_prop,
+                    section_proof,
+                    gap_prop,
+                    gap_proof,
+                    gluing_prop,
+                    gluing_proof,
+                },
+            })
+        }
         _ => Err(KernelErrorV2::CertInvalidTag { tag }),
     }
 }
