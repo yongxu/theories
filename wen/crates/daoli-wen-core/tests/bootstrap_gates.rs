@@ -34,7 +34,14 @@ const CONTRACT_IDS: [&str; 17] = [
 
 /// The key pure-`S1` theorems of `03_c3_compression_and_iso.wenc` (plus `not_succ_le_self`,
 /// moved into `C1-NAT` so that `zero_leverage_alias_never_earns` can cite it).
-const C3_KEY_THEOREMS: [&str; 20] = [
+const C3_KEY_THEOREMS: [&str; 27] = [
+    "int_add_neg_equiv_zero",
+    "int_eq_trans",
+    "rat_le_refl",
+    "rat_le_of_eq",
+    "rat_add_le_add",
+    "interval_wf",
+    "interval_add_sound",
     "dual_mul_leibniz",
     "dual_const_mul_der",
     "dual_var_mul_const_der",

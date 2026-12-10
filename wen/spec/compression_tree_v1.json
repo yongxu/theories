@@ -17,14 +17,14 @@
       "node_count": 17,
       "earning_node_count": 16,
       "terminal_node_count": 1,
-      "def_cost": 35296,
-      "downstream_uses": 6676,
-      "downstream_inline_cost": 491122,
-      "downstream_coalesced_cost": 41972,
-      "net_savings": 450130,
-      "workspace_kernel_nodes": 47592,
-      "workspace_expanded_nodes": 746249,
-      "workspace_expansion_ratio": "15.68"
+      "def_cost": 36294,
+      "downstream_uses": 7695,
+      "downstream_inline_cost": 607721,
+      "downstream_coalesced_cost": 43989,
+      "net_savings": 564712,
+      "workspace_kernel_nodes": 52458,
+      "workspace_expanded_nodes": 1040367,
+      "workspace_expansion_ratio": "19.83"
     }
   },
   "preformal_origin": {
@@ -152,7 +152,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-LOGIC)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean Init 0-ax；wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "def_cost": 657, "downstream_uses": 3303, "downstream_inline_cost": 84359, "downstream_coalesced_cost": 3960, "net_savings": 80399, "leverage_ratio": "21.30", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 657, "downstream_uses": 3564, "downstream_inline_cost": 99155, "downstream_coalesced_cost": 4221, "net_savings": 94934, "leverage_ratio": "23.49", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-NAT",
@@ -174,7 +174,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-NAT)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "def_cost": 1563, "downstream_uses": 1987, "downstream_inline_cost": 142239, "downstream_coalesced_cost": 3550, "net_savings": 138689, "leverage_ratio": "40.06", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "def_cost": 1563, "downstream_uses": 2704, "downstream_inline_cost": 213706, "downstream_coalesced_cost": 4267, "net_savings": 209439, "leverage_ratio": "50.08", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-SCALE",
@@ -202,12 +202,14 @@
       "tier": 1,
       "zh_handle": "整/理数/区间",
       "en_handle": "Int/Rat/Interval",
-      "math_sig": "N x N / ~, Z x N+ / ~, [lo, hi], DualNumber R",
+      "math_sig": "Int = N x N / ~, Rat>=0 = N x N+ / ~, RatInterval [lo, hi] with lo <= hi, DualNumber N, dyadic N / 2^e",
       "predecessors": ["C1-NAT", "C1-SCALE"],
-      "zero_blackbox_ctor": "用商对构造 Int 与 Rat；构造二进向外取整区间 [lo, hi] 与双对偶环 DualNumber R",
+      "zero_blackbox_ctor": "用差对 (pos, neg) 构造 Int（(a, b) ~ (c, d) 当 a + d = c + b）；用比对 (num, den_pred) 构造非负 Rat（分母恒为 den_pred + 1，写不出除以零；和的 den_pred 取 d2 + d1·(d2+1)，其后继按计算即 (d1+1)·(d2+1)）；以自带 lo ≤ hi 见证的 [lo, hi] 构造 RatInterval；另构造 Nat 系数 DualNumber 与二进 Zeno 半步",
       "coalescence_interface": [
-        "Rat 满足 OrderedScale 除离散 一 外的有序可加律",
-        "Zeno 2^{-(t+1)} 在有理尺度下永不归零",
+        "Int 差对：x + (-x) ~ 0 (int_add_neg_equiv_zero)，~ 传递 (int_eq_trans)，故 Int 是 N x N 的真商",
+        "非负 Rat 交叉乘序：自反 (rat_le_refl)、由 rat_eq 得序 (rat_le_of_eq)、加法双侧同时保序 (rat_add_le_add)",
+        "RatInterval 加法可靠：x ∈ I、y ∈ J 推出 x + y ∈ I + J (interval_add_sound)",
+        "Zeno 2^{-(t+1)} 在二进尺度下永不归零 (zeno_dyadic_never_zero)",
         "DualNumber 满足 Leibniz 律 (symDerivEqDualEval)"
       ],
       "lean_anchors": [
@@ -216,8 +218,8 @@
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C1-INT-RAT)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only (DifferentialRing)；daoli-wen-core 03 只覆盖两片：Nat 系数 DualNumber（dual_mul_leibniz 定义等式成立、dual_const_mul_der、dual_var_mul_const_der）与二进 Zeno（zeno_dyadic_never_zero）；Int/Rat 商对与区间尚未在 wen-core 构造",
-      "mdl_stats": { "def_cost": 957, "downstream_uses": 133, "downstream_inline_cost": 17044, "downstream_coalesced_cost": 1090, "net_savings": 15954, "leverage_ratio": "15.63", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "epistemic_detail": "Lean 4 0-ax Init-only (DifferentialRing)；daoli-wen-core 03 真证 Int 差对（int_add_neg_equiv_zero、int_eq_trans）、非负 Rat 比对（rat_le_refl、rat_le_of_eq、rat_add_le_add）、RatInterval（interval_wf、interval_add_sound）、Nat 系数 DualNumber（dual_mul_leibniz、dual_const_mul_der、dual_var_mul_const_der）与二进 Zeno（zeno_dyadic_never_zero）；Rat 取非负（有符号 Rat 与 Rat 的乘、除未建）",
+      "mdl_stats": { "def_cost": 1955, "downstream_uses": 174, "downstream_inline_cost": 47380, "downstream_coalesced_cost": 2129, "net_savings": 45251, "leverage_ratio": "22.25", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-UNFOLD",
