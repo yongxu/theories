@@ -7,7 +7,8 @@
 - **Freeze Verification:** Locked in [`FREEZE-SPEC.json`](FREEZE-SPEC.json) before Track 2 evaluation (` corpus_v7.py` SHA-256 `d4221cb8b3987ae66633df5dd3358653bf96e708299816f9036ca010c7b46b96`, `0` overlaps with `corpus_v6.py`, `mirror/tests/`, `om2_report.json`, and `wenli_sitop_golden_v1.json`).
 - **Permanent Firewalls:**
   - `overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`)
-  - `normative_boundary = PARAM_INDEP_UNDECIDABLE` (`独 ⊭`)
+  - `normative_boundary = NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS` (`独 ⊭`), as frozen in [`FREEZE-SPEC.json`](FREEZE-SPEC.json) and as stamped on every evaluated output (`normative_stance`, gate `G5`).
+    The top-level `normative_boundary` field of `results/ex8_bridge_v7_report.json` and of [`TESTS_ENTRY.json`](TESTS_ENTRY.json) reads `PARAM_INDEP_UNDECIDABLE`: the ledger's name for the same `独 ⊭` boundary, after its Lean mechanism `ParamIndep` (`formal/Dao/Core/Boundaries.lean`). It was written by the hash-locked `run_bridge_v7.py` and stays as recorded. *(Corrected 2026-12-10: this line earlier gave only the alias; no verdict or number changed.)*
 
 ---
 

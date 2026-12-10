@@ -1,6 +1,6 @@
 # 《文理自证报告》—— `daoli-wasm/wen-li/` 双镜三角自验、向下收四柱与可执行 WASM 自举核验
 
-[文理总纲文档](../../theories/becoming/daoli/WENLI-CORE.zh.md) · [双镜自证架构](../WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [四律内核 `文理四律.wen`](文理四律.wen) · [七子推导 `文理七子.wen`](文理七子.wen) · [名树六案 `文理名树.wen`](文理名树.wen) · [合阻丛束 `文理合阻.wen`](文理合阻.wen) · [多纤槽位 `文理多纤.wen`](文理多纤.wen) · [收四柱总纲 `文理总纲.wen`](文理总纲.wen) · [可执行执核 `文理执核.wen`](文理执核.wen) · [自验脚本 `verify_wen_li_self.py`](verify_wen_li_self.py)
+[文理总纲文档](../../../../theories/becoming/daoli/WENLI-CORE.zh.md) · [双镜自证架构](../../../WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [四律内核 `文理四律.wen`](文理四律.wen) · [七子推导 `文理七子.wen`](文理七子.wen) · [名树六案 `文理名树.wen`](文理名树.wen) · [合阻丛束 `文理合阻.wen`](文理合阻.wen) · [多纤槽位 `文理多纤.wen`](文理多纤.wen) · [收四柱总纲 `文理总纲.wen`](文理总纲.wen) · [可执行执核 `文理执核.wen`](文理执核.wen) · [自验脚本 `verify_wen_li_self.py`](verify_wen_li_self.py)
 
 > **地位与硬界声明（`AGENTS.md` 规则 1、2）：**
 > - **`[verified: dual-kernel WASM, EXACT_LEAN=0]`**：全部 6 份古典「文」3.0 证明模块（共 **`146` 条源码定理**、`157` 个定义、`49` 个类型/记录）均经 `daoli_elab_wasm.wasm`（独立 `goal_origin === "daoli-goal"`、`S1` 洁净）× 冻结 Rust `daoli_kernel_wasm.wasm`（`178,251 B`）× 自举 `wen-kernel.wasm`（`194,449 B`，`0` imports、`0` floats）双核 `op 1` + `op 2` 100% 字节一致校验，导出零公理 Lean 4（静态审计 0 `axiom` / 0 `sorry` / 0 `admit` / 0 `unsafe` / 0 `Mathlib` / 0 `propext` / 0 `Classical.choice`）；本报告在 `EXACT_LEAN=0`（`ZERO_OWN_LEAN_PROCS`）模式下生成，未调用宿主 `lean`/`lake` 进程。

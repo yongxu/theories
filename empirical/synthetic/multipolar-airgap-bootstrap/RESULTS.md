@@ -1,6 +1,7 @@
 # Multi-Polar Cold-Start Bootstrap & Hard Walls (`MAB1`) — Held-Out Results
 
 - **Certification Lock:** `NEVER_CERTIFIED_BY_FINITE_LOGS`
+- **Normative Boundary (`独 ⊭`):** `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS` — these finite-population dynamics say which regimes bootstrap or collapse; they do not say which regime ought to be chosen. *(Label added by hand on 2026-12-10, after the held-out run; the frozen runner does not emit it. `PROTOCOL.md` already names this boundary by its glyph `独 ⊭` and is left byte-identical, because its SHA-256 is locked in `FREEZE-SPEC.json`. No verdict, number or threshold changed.)*
 - **`PROTOCOL.md` SHA-256:** `214a21c6e7008bc87a77e0a043d84d9f39029f71dfaf9226c850c4088c26ade2`
 - **`run_bootstrap_phase_lab.py` SHA-256:** `dde23f7ed6828a7b7ac50ea84ffa820b5ea8c4c76e0a99cd6e877a41f6eeb92c`
 - **All Pre-Registered Hypotheses Passed:** `True`

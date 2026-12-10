@@ -13,7 +13,7 @@ This quickstart covers both the zero-dependency terminal REPL / M5 offline cold-
 Every Unified Wen 3.0 submission passes through the same independent triangle before acceptance:
 1. **Elaboration & Independent Goal Framing:** `daoli_elab_wasm.wasm` elaborates source text and emits `DCERT\x01` alongside an independent `daoli-goal` frame (`goal_origin === "daoli-goal"`).
 2. **Mirror A — Frozen Rust Kernel v1.1:** `daoli_kernel_wasm.wasm` (`178,251 B`, `0` imports, `0` floats, pinned SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`).
-3. **Mirror B — Self-Hosted Classical Wen Kernel:** `wen-kernel.wasm` (`194,449 B`, compiled from [`wen-kernel/bundle.mjs`](wen-kernel/bundle.mjs) via `wen-stage2.wasm`, `WebAssembly.validate === true`, `0` imports, `0` floats).
+3. **Mirror B — Self-Hosted Classical Wen Kernel:** `wen-kernel.wasm` (`194,449 B`, compiled from [`wen-kernel/bundle.mjs`](history/wen3-archive/wen-kernel/bundle.mjs) via `wen-stage2.wasm`, `WebAssembly.validate === true`, `0` imports, `0` floats).
 4. **Parity & Deterministic `op 2` Export:** Both kernels must agree on `op 1` (`root_id`, `stratum`, `sha256`, error code) and produce byte-identical `0`-axiom / `0`-`sorry` Lean 4 source on `op 2` when `stratum === "S1"`.
 
 ---
@@ -49,7 +49,7 @@ node --no-maglev daoli-wasm/scripts/wen3_repl.mjs --audit-m5
 | `:preset <name>` | Elaborate & Dual-Mirror verify a built-in preset |
 | `:load <path>` | Elaborate & Dual-Mirror verify a `.wen` file from disk |
 | `:tamper` | Mutate the latest verified `.dcert`/`goal_dcert` and confirm identical rejection on both kernels |
-| `:inspect` | Read-only inventory of [`wen-becoming/`](wen-becoming/验界.wen) and [`wen-meta/`](wen-meta/层次代数.wen) |
+| `:inspect` | Read-only inventory of [`wen-becoming/`](history/wen3-archive/wen-becoming/验界.wen) and [`wen-meta/`](history/wen3-archive/wen-meta/层次代数.wen) |
 | `:audit` | Run the full offline M5 cold-read suite (`--audit-m5`) |
 | `:boundaries` | Display Rule 2, `验 ⊭`, `独 ⊭`, and WASM memory-budget limits |
 | `:quit` | Exit REPL |

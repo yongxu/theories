@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""Lean anchor registry gate: every Lean name cited by wen/ and docs/papers must resolve.
+
+Pure Python 3 standard library only, zero Lean compilation, safe under `python3 -B -O`
+(zero bare `assert` statements; errors are accumulated explicitly).
+
+Consumers (`wen/spec`, `wen/bridge`, `wen/crates`, `wen/web`, `wen/referee-py`,
+`docs/papers/*/citations.json`) cite names such as `Dao.Core.Observation.agreeRefutesClosedCert`
+or `Wen4TraceSoundness.runGlyphSeqAppend`. Each cited name is resolved against declarations
+parsed from `formal/Dao/**/*.lean` and `wen/proofs/*.lean`:
+
+1. `exact`         - the full name is declared (theorem, def, structure, constructor, field, ...);
+2. `module`        - the name is a module (`Dao.Core.Observation`) or a namespace prefix;
+3. `module_elided` - the consumer convention `Dao.<Layer>.<Rest>` names `Dao.<Layer>.<Module>.<Rest>`
+                     for exactly one module of that layer (e.g. `Dao.Core.OrderedScale.le` is the
+                     field `Dao.Core.Persistence.OrderedScale.le`).
+
+Anything else is unresolved and fails the gate (exit 1), unless it is in `ALLOWLIST` below: a short,
+reviewed list of names that are deliberately not Lean declarations (abstract type-theory canon
+markers) or that are recorded `unmapped_yet` placeholders still owed a Lean counterpart. Allowlisted
+names are reported and written to the registry under `allowlisted`, never as resolved. An allowlist
+entry that starts to resolve or is no longer cited is a warning (remove it).
+
+Rust `#[cfg(test)]` items are not scanned: their strings are test inputs (deliberately malformed
+names included), not production citations.
+
+Resolved theorems/defs under
+`formal/Dao/**` that `formal/Dao/Test/Axioms.lean` does not spot-check with `#print axioms` are
+reported as warnings (`--strict-axioms` turns them into failures). `--write-registry` writes the
+canonical `wen/spec/lean_anchor_registry.json`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+CONSUMER_GLOBS: tuple[str, ...] = (
+    "wen/spec/*.json",
+    "wen/bridge/*.py",
+    "wen/crates/*/src/**/*.rs",
+    "wen/web/*.mjs",
+    "wen/referee-py/*.py",
+    "docs/papers/*/citations.json",
+)
+LEAN_GLOBS: tuple[str, ...] = ("formal/Dao/**/*.lean", "wen/proofs/*.lean")
+REGISTRY_REL = "wen/spec/lean_anchor_registry.json"
+SINGLE_QUOTE_SUFFIXES = frozenset({".mjs", ".js", ".py"})
+AXIOMS_REL = "formal/Dao/Test/Axioms.lean"
+ANCHOR_ROOTS: tuple[str, ...] = ("Dao", "Wen4TraceSoundness", "SeedMachineSoundness")
+
+# Names cited on purpose without a Lean declaration of that name. Each entry: (category, rationale).
+CANON_MARKER = "abstract_canon_marker"
+UNMAPPED_YET = "unmapped_yet"
+ALLOWLIST: dict[str, tuple[str, str]] = {
+    "Dao.Core.Carrier": (CANON_MARKER, "域: a carrier type `X : Sort u`; Lean's universe of types, no Dao declaration"),
+    "Dao.Core.Morphism": (CANON_MARKER, "映: a function type `X -> Y`; Lean's built-in arrow"),
+    "Dao.Core.Product": (CANON_MARKER, "合/以: `X × Y` / `P ∧ Q`; Lean core `Prod` / `And`"),
+    "Dao.Core.Product.intro": (CANON_MARKER, "合证: `And.intro : P -> Q -> P ∧ Q`; Lean core"),
+    "Dao.Core.Identity": (CANON_MARKER, "同: `x = y`; Lean core `Eq`"),
+    "Dao.Core.Negation": (CANON_MARKER, "非: `¬P := P -> False`; Lean core `Not`"),
+    "Dao.Core.Dynamics": (CANON_MARKER, "动: an endomap `T : X -> X`; no single Dao declaration (not `Dao.Analysis.Dynamics`)"),
+    "Dao.Core.FixedPoint": (CANON_MARKER, "极: least/greatest fixed points as a family; stated per use in the Lean, no one declaration"),
+    "Dao.Core.Modal": (CANON_MARKER, "者: the quantifier/comprehension family `{x // P x}`; Lean core `Subtype`, no Dao module"),
+    "Dao.Core.Modal.Forall": (CANON_MARKER, "凡: `∀ x : X, P x` (Π); Lean's dependent function type"),
+    "Dao.Core.Modal.Exists": (CANON_MARKER, "有: `∃ x : X, P x` (Σ); Lean core `Exists`"),
+    "Dao.Core.OpenSymbol": (CANON_MARKER, "fallback for a glyph with no canon entry: names the open boundary, no declaration by design"),
+    "Dao.Core.OrderedScale.sub": (UNMAPPED_YET, "损: `Dao.Core.Persistence.OrderedScale` has no `sub` field yet (fields: zero, add, le, ...)"),
+    "Dao.Core.OrderedScale.one": (UNMAPPED_YET, "一: `Dao.Core.Persistence.OrderedScale` has no `one` field yet"),
+}
+CFG_TEST_RE = re.compile(r"^(\s*)#\[cfg\(test\)\]\s*$")
+
+ANCHOR_RE = re.compile(
+    r"(?<![A-Za-z0-9_.])(?:" + "|".join(ANCHOR_ROOTS) + r")(?:\.[A-Za-z_][A-Za-z0-9_']*)+"
+)
+IDENT = r"[A-Za-z_][A-Za-z0-9_'!?]*"
+MODIFIERS = r"(?:(?:private|protected|noncomputable|partial|unsafe|nonrec|scoped|local|public)\s+)*"
+DECL_RE = re.compile(
+    r"^\s*(?:@\[[^\]]*\]\s*)*" + MODIFIERS
+    + r"(theorem|lemma|def|abbrev|structure|class\s+inductive|class|inductive|axiom|opaque|instance)"
+    + r"\s+(?:\(priority\s*:=[^)]*\)\s*)?([^\s:(\[{⦃]+)"
+)
+NAMESPACE_RE = re.compile(r"^namespace\s+(\S+)")
+SECTION_RE = re.compile(r"^(?:noncomputable\s+)?section\b|^mutual\b")
+END_RE = re.compile(r"^end\b")
+CTOR_RE = re.compile(r"\|\s*(" + IDENT + r")")
+STRUCT_CTOR_RE = re.compile(r"^\s+(" + IDENT + r")\s*::\s*$")
+FIELD_RE = re.compile(r"^\s+(" + IDENT + r"(?:\s+" + IDENT + r")*)\s*(?::=|:|\(|\{|\[|⦃)")
+PRINT_AXIOMS_RE = re.compile(r"#print\s+axioms\s+(\S+)")
+AXIOM_CHECKED_KINDS = frozenset({"theorem", "lemma", "def", "abbrev"})
+
+
+def strip_lean_comments(text: str) -> str:
+    """Blank out `--` and nested `/- -/` comments (docstrings included), keeping newlines."""
+    out: list[str] = []
+    i, n, depth, in_str = 0, len(text), 0, False
+    while i < n:
+        ch, nxt = text[i], text[i + 1] if i + 1 < n else ""
+        if depth:
+            if ch == "/" and nxt == "-":
+                depth, i = depth + 1, i + 2
+                out.append("  ")
+            elif ch == "-" and nxt == "/":
+                depth, i = depth - 1, i + 2
+                out.append("  ")
+            else:
+                out.append("\n" if ch == "\n" else " ")
+                i += 1
+        elif in_str:
+            out.append(text[i : i + 2] if ch == "\\" else ch)
+            i += 2 if ch == "\\" else 1
+            in_str = ch != '"'
+        elif ch == '"':
+            in_str = True
+            out.append(ch)
+            i += 1
+        elif ch == "/" and nxt == "-":
+            depth, i = 1, i + 2
+            out.append("  ")
+        elif ch == "-" and nxt == "-":
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def module_name(root: Path, path: Path) -> str:
+    rel = path.relative_to(root).with_suffix("")
+    parts = rel.parts[1:] if rel.parts[0] == "formal" else rel.parts[-1:]
+    return ".".join(parts)
+
+
+class LeanIndex:
+    """Declarations (`full name -> (kind, file, line)`), module names and namespace prefixes."""
+
+    def __init__(self) -> None:
+        self.decls: dict[str, tuple[str, str, int]] = {}
+        self.modules: dict[str, str] = {}  # module name -> file
+        self.namespaces: set[str] = set()
+
+    def add(self, name: str, kind: str, rel: str, line: int) -> None:
+        self.decls.setdefault(name, (kind, rel, line))
+        parts = name.split(".")
+        for k in range(1, len(parts)):
+            self.namespaces.add(".".join(parts[:k]))
+
+    def parse_file(self, root: Path, path: Path) -> None:
+        rel = path.relative_to(root).as_posix()
+        self.modules[module_name(root, path)] = rel
+        lines = strip_lean_comments(path.read_text(encoding="utf-8")).splitlines()
+        stack: list[list[str]] = []  # namespace frames; sections/mutual push []
+        body: tuple[str, str] | None = None  # ("fields"|"ctors", owner) while inside a decl body
+        seen_where, field_indent = False, -1
+
+        def ns() -> list[str]:
+            return [p for frame in stack for p in frame]
+
+        for lineno, line in enumerate(lines, 1):
+            if not line.strip():
+                continue
+            top = not line[0].isspace() and not line.startswith("|")
+            if top:
+                body = None
+            if top and (m := NAMESPACE_RE.match(line)):
+                stack.append(m.group(1).split("."))
+                self.namespaces.add(".".join(ns()))
+                continue
+            if top and SECTION_RE.match(line):
+                stack.append([])
+                continue
+            if top and END_RE.match(line):
+                if stack:
+                    stack.pop()
+                continue
+            if m := DECL_RE.match(line):
+                kind = re.sub(r"\s+", " ", m.group(1))
+                raw = m.group(2)
+                if kind == "instance" and not re.match(IDENT, raw):
+                    continue
+                full = raw[len("_root_."):] if raw.startswith("_root_.") else ".".join(ns() + [raw])
+                self.add(full, kind, rel, lineno)
+                header = line[m.end():]
+                if kind in ("structure", "class"):
+                    body, seen_where, field_indent = ("fields", full), " where" in f" {header} ", -1
+                    self.add(f"{full}.mk", "constructor", rel, lineno)
+                elif kind in ("inductive", "class inductive"):
+                    body = ("ctors", full)
+                    for c in CTOR_RE.finditer(header):
+                        self.add(f"{full}.{c.group(1)}", "constructor", rel, lineno)
+                continue
+            if body is None:
+                continue
+            mode, owner = body
+            if mode == "ctors":
+                if line.lstrip().startswith("|"):
+                    for c in CTOR_RE.finditer(line):
+                        self.add(f"{owner}.{c.group(1)}", "constructor", rel, lineno)
+                continue
+            if not seen_where:
+                seen_where = bool(re.search(r"(?:^|\s)where\s*$", line))
+                continue
+            indent = len(line) - len(line.lstrip())
+            if field_indent < 0:
+                field_indent = indent
+            if indent != field_indent:
+                continue
+            if m := STRUCT_CTOR_RE.match(line):
+                self.decls.pop(f"{owner}.mk", None)
+                self.add(f"{owner}.{m.group(1)}", "constructor", rel, lineno)
+            elif m := FIELD_RE.match(line):
+                for fname in m.group(1).split():
+                    self.add(f"{owner}.{fname}", "field", rel, lineno)
+
+    def resolve(self, anchor: str) -> tuple[str, str] | None:
+        """Return (resolution, full_name) or None."""
+        if anchor in self.decls:
+            return "exact", anchor
+        if anchor in self.modules or anchor in self.namespaces:
+            return "module", anchor
+        decl_hits, ns_hits = set(), set()
+        for mod in self.modules:
+            prefix = mod.rpartition(".")[0]
+            if prefix and anchor.startswith(prefix + "."):
+                cand = f"{mod}.{anchor[len(prefix) + 1:]}"
+                if cand in self.decls:
+                    decl_hits.add(cand)
+                elif cand in self.namespaces:
+                    ns_hits.add(cand)
+        # A declaration beats a namespace that merely extends it (`Persistence.OrderedScale` vs
+        # `Composition.OrderedScale.iterMapMono`); two candidates of the same rank stay unresolved.
+        hits = decl_hits or ns_hits
+        if len(hits) == 1:
+            return "module_elided", hits.pop()
+        return None
+
+
+def rust_test_lines(lines: list[str]) -> set[int]:
+    """0-based indices of lines inside `#[cfg(test)]` items (rustfmt layout: a one-line item ending
+    in `;`, or a block closed by `}` at the attribute's indentation)."""
+    skip: set[int] = set()
+    i = 0
+    while i < len(lines):
+        m = CFG_TEST_RE.match(lines[i])
+        if not m:
+            i += 1
+            continue
+        indent, j = m.group(1), i + 1
+        while j < len(lines) and lines[j].strip().startswith("#["):
+            j += 1
+        code = lines[j].split("//", 1)[0].rstrip() if j < len(lines) else ""
+        if code.endswith(";") or ("{" in code and code.count("{") == code.count("}")):
+            end = j  # one-line item: `use ...;`, `const ...;`, `fn f() { ... }`
+        else:
+            end = j
+            while end < len(lines) and lines[end].rstrip() != indent + "}":
+                end += 1
+        skip.update(range(i, min(end, len(lines) - 1) + 1))
+        i = end + 1
+    return skip
+
+
+def scan_consumers(root: Path) -> dict[str, set[str]]:
+    """Map each cited anchor to the set of `path:line` locations citing it."""
+    found: dict[str, set[str]] = defaultdict(set)
+    for pattern in CONSUMER_GLOBS:
+        for path in sorted(root.glob(pattern)):
+            if "target" in path.parts or not path.is_file() or path.name == Path(REGISTRY_REL).name:
+                continue
+            rel = path.relative_to(root).as_posix()
+            single_quoted = path.suffix in SINGLE_QUOTE_SUFFIXES
+            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            skip = rust_test_lines(lines) if path.suffix == ".rs" else set()
+            for lineno, line in enumerate(lines, 1):
+                if lineno - 1 in skip:
+                    continue
+                for m in ANCHOR_RE.finditer(line):
+                    name = m.group(0)
+                    # Inside a JS/Python '...' string the trailing quote closes it; it is no Lean prime.
+                    if single_quoted and name.endswith("'") and line[: m.start()].count("'") % 2:
+                        name = name[:-1]
+                    if "." in name:
+                        found[name].add(f"{rel}:{lineno}")
+    return found
+
+
+def build_index(root: Path) -> LeanIndex:
+    index = LeanIndex()
+    for pattern in LEAN_GLOBS:
+        for path in sorted(root.glob(pattern)):
+            if ".lake" not in path.parts:
+                index.parse_file(root, path)
+    return index
+
+
+def axioms_registered(root: Path) -> set[str]:
+    path = root / AXIOMS_REL
+    if not path.is_file():
+        return set()
+    return set(PRINT_AXIOMS_RE.findall(path.read_text(encoding="utf-8")))
+
+
+def location_key(loc: str) -> tuple[str, int]:
+    path, _, line = loc.rpartition(":")
+    return path, int(line)
+
+
+def check(root: Path) -> dict:
+    index = build_index(root)
+    registered = axioms_registered(root)
+    resolved, unresolved, unregistered, allowlisted, stale = [], [], [], [], []
+    cited = scan_consumers(root)
+    for anchor, locs in sorted(cited.items()):
+        consumers = sorted(locs, key=location_key)
+        hit = index.resolve(anchor)
+        if hit is None:
+            if anchor in ALLOWLIST:
+                category, rationale = ALLOWLIST[anchor]
+                allowlisted.append({"anchor": anchor, "category": category, "rationale": rationale,
+                                    "consumers": consumers})
+            else:
+                unresolved.append({"anchor": anchor, "consumers": consumers})
+            continue
+        if anchor in ALLOWLIST:
+            stale.append(f"{anchor} now resolves to {hit[1]}")
+        resolution, full = hit
+        if full in index.decls:
+            kind, lean_file, lean_line = index.decls[full]
+        elif full in index.modules:
+            kind, lean_file, lean_line = "module", index.modules[full], 1
+        else:
+            kind, lean_file, lean_line = "namespace", "", 0
+        entry = {
+            "anchor": anchor,
+            "lean_name": full,
+            "kind": kind,
+            "resolution": resolution,
+            "lean_file": lean_file,
+            "lean_line": lean_line,
+            "axioms_registered": full in registered,
+            "consumers": consumers,
+        }
+        resolved.append(entry)
+        if kind in AXIOM_CHECKED_KINDS and lean_file.startswith("formal/Dao/") and full not in registered:
+            unregistered.append(entry)
+    return {
+        "lean_declarations": len(index.decls),
+        "resolved": resolved,
+        "unresolved": unresolved,
+        "unregistered": unregistered,
+        "allowlisted": allowlisted,
+        "stale_allowlist": stale + [f"{a} is no longer cited" for a in sorted(ALLOWLIST) if a not in cited],
+    }
+
+
+def write_registry(root: Path, report: dict) -> Path:
+    registry = {
+        "schema": "lean_anchor_registry/v1",
+        "generator": "formal/scripts/check_anchor_registry.py --write-registry",
+        "consumer_globs": list(CONSUMER_GLOBS),
+        "lean_globs": list(LEAN_GLOBS),
+        "anchors": report["resolved"],
+        "allowlisted": report["allowlisted"],
+        "unresolved": report["unresolved"],
+    }
+    path = root / REGISTRY_REL
+    path.write_text(json.dumps(registry, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return path
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--write-registry", action="store_true", help=f"write {REGISTRY_REL}")
+    parser.add_argument("--strict-axioms", action="store_true",
+                        help="fail when a cited formal/Dao theorem/def is not spot-checked in Axioms.lean")
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+
+    report = check(root)
+    resolved, unresolved, unregistered = report["resolved"], report["unresolved"], report["unregistered"]
+    by_resolution: dict[str, int] = defaultdict(int)
+    for entry in resolved:
+        by_resolution[entry["resolution"]] += 1
+    print(f"anchor-registry: {len(resolved) + len(report['allowlisted']) + len(unresolved)} cited anchors, "
+          f"{report['lean_declarations']} Lean declarations indexed")
+    print("  resolved: " + ", ".join(f"{k}={v}" for k, v in sorted(by_resolution.items())))
+    for entry in report["allowlisted"]:
+        print(f"ALLOWLISTED [{entry['category']}] {entry['anchor']}: {entry['rationale']}")
+    for note in report["stale_allowlist"]:
+        print(f"WARNING stale allowlist entry: {note}")
+    for entry in unregistered:
+        tag = "ERROR" if args.strict_axioms else "WARNING"
+        print(f"{tag} not in {AXIOMS_REL}: {entry['lean_name']} ({entry['kind']}, "
+              f"{entry['lean_file']}:{entry['lean_line']})")
+    if args.write_registry:
+        print(f"wrote {write_registry(root, report).relative_to(root).as_posix()}")
+    # Unresolved anchors print last so a tail-truncated gate log still shows them.
+    for entry in unresolved:
+        print(f"UNRESOLVED {entry['anchor']}  <- {', '.join(entry['consumers'])}")
+
+    failed = bool(unresolved) or (args.strict_axioms and bool(unregistered))
+    print(f"anchor-registry: {'FAIL' if failed else 'PASS'} "
+          f"(unresolved={len(unresolved)}, allowlisted={len(report['allowlisted'])}, "
+          f"axioms_unregistered={len(unregistered)})")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,55 @@
+{
+  "schema": "daoli-freeze-spec-v1",
+  "trial_id": "CCD1",
+  "protocol_version": "ccd1-protocol-v1",
+  "retroactive_post_hoc_freeze": true,
+  "freeze_written_utc": "2026-12-10T15:48:21Z",
+  "provenance": {
+    "commit": "946187e48c8c0e78e6ea7cdd696188dd9f932b6e",
+    "commit_short": "946187e48c",
+    "commit_time": "2026-12-10T20:30:09+07:00",
+    "pre_registration_evidence_in_git": false,
+    "note": "PROTOCOL.md, run_audit.py, the corpus, results.json and RESULTS.md entered git together in this one commit, and no commit touched them since. Nothing in git fixes the protocol or the H1-H6 thresholds before the results were computed. This file pins the bytes of that commit after the fact: it is not evidence of pre-registration and cannot make it so. It only makes later edits detectable from now on."
+  },
+  "file_hashes": {
+    "PROTOCOL.md": "772925ff3a3bd2f0805a0857bbafc5d97c3b5ffc8d15e1ca51021949b11594a4",
+    "corpus_compounds_v1.json": "0efdc7086c830813e9a63c7004564f717df4a70f0dbbd05d860cae93a7d2864c",
+    "run_audit.py": "206e68b624790024896d00c1c6b6281c15343e7dc2eb82228113464c04144b1c"
+  },
+  "result_hashes": {
+    "results.json": "02e6d3b9cf299c03f56413e75886b132f4fb8181db5e2ec8b539a8db47bcb1ab",
+    "RESULTS.md": "f5f266e27ade399bc6501506284c88b77cca3e472148d64d9b0570712b7556e3"
+  },
+  "historical_outcome_unchanged": {
+    "total_hypotheses": 6,
+    "pass": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5"
+    ],
+    "defeated": [
+      "H6"
+    ],
+    "outcome": "mixed"
+  },
+  "epistemic_alignment": {
+    "non_compositional_entries_S1_to_S4": 21,
+    "by_mechanism": {
+      "phonetic_loan": 4,
+      "monomorphemic_lianmian": 5,
+      "opaque_lexicalized": 12
+    },
+    "lens_status": "unmapped_yet",
+    "note": "These 21 entries are where the read-only surface-decomposition lens recovers no meaning from A and B. The lens records them as unmapped_yet (still unknown to this lens), not as proof that no account of them exists. The 30 S5 monosyllabic baseline entries are not compounds and are outside this count."
+  },
+  "architecture_isolation": {
+    "readonly_empirical_corpus": true,
+    "never_enters_kernel_or_solver": true,
+    "readonly_ui_lens_only": true
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS",
+  "reproduce": "python3 -B -O empirical/linguistic/chinese-compound-dynamics/run_audit.py --check"
+}
