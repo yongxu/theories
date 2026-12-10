@@ -115,6 +115,29 @@ pub const CID_FINDIST_REC: ConstId = 94;
 pub const CID_DIST_TENSOR: ConstId = 95;
 pub const CID_DIST_WEIGHT: ConstId = 96;
 
+// Shared algebraic differential & dual-number vocabulary (`导`, `幂`)
+pub const CID_DPOW: ConstId = 100;
+pub const CID_DUAL_FST: ConstId = 101;
+pub const CID_DUAL_SND: ConstId = 102;
+pub const CID_DUAL_ADD: ConstId = 103;
+pub const CID_DUAL_MUL: ConstId = 104;
+pub const CID_DUAL_POW: ConstId = 105;
+
+// Zero-axiom commutative semiring lemmas over `DNat` (proof-side only)
+pub const CID_ADD_ZERO_LEFT: ConstId = 107;
+pub const CID_ADD_SUCC_LEFT: ConstId = 108;
+pub const CID_ADD_ASSOC: ConstId = 109;
+pub const CID_ADD_COMM: ConstId = 110;
+pub const CID_MUL_ZERO_LEFT: ConstId = 111;
+pub const CID_MUL_SUCC_LEFT: ConstId = 112;
+pub const CID_MUL_COMM: ConstId = 113;
+pub const CID_MUL_LEFT_DISTRIB: ConstId = 114;
+pub const CID_MUL_RIGHT_DISTRIB: ConstId = 115;
+pub const CID_MUL_ASSOC: ConstId = 116;
+pub const CID_MUL_ONE_LEFT: ConstId = 117;
+pub const CID_MUL_ONE_RIGHT: ConstId = 118;
+pub const CID_NAT_CONGR2: ConstId = 119;
+
 pub const USER_CONST_FLOOR: ConstId = 120;
 
 #[inline]
@@ -996,6 +1019,10 @@ pub fn install_wen4_prelude_v2(
 
     // 7. F5 exact zero-float `DRat` & `DFinDist`
     install_f5_rat_stoch(env, decls, budget)?;
+
+    // 8. Zero-axiom algebraic differential / dual-number & commutative semiring lemmas (`CID 100..119`)
+    install_diff_dual_defs(env, decls, budget)?;
+    install_diff_semiring_lemmas(env, decls, budget)?;
 
     // Register Wen 4.0 surface prelude names
     names.insert(String::from("然否"), CID_BOOL);
@@ -3697,6 +3724,1167 @@ fn install_f5_rat_stoch(
                             ),
                         ),
                     ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    Ok(())
+}
+
+fn install_diff_dual_defs(
+    env: &mut Env,
+    decls: &mut Vec<DeclInputV2>,
+    budget: &mut KernelBudget,
+) -> Result<(), Wen4ElabError> {
+    let nat_rec_t1 = Term::const_with(CID_NAT_REC, vec![Level::one()]);
+    let pair_rec_t1 = Term::const_with(CID_PAIR0_REC, vec![Level::one()]);
+    let dual_ty = apps(Term::const_simple(CID_PAIR0), vec![nat(), nat()]);
+    let mk_dual = |v: Term, dv: Term| {
+        apps(
+            Term::const_simple(CID_PAIR0_MK),
+            vec![nat(), nat(), v, dv],
+        )
+    };
+
+    // dpow : DNat -> DNat -> DNat
+    push_decl(
+        env,
+        decls,
+        pure_def(
+            CID_DPOW,
+            "dpow",
+            0,
+            Term::arrow(nat(), Term::arrow(nat(), nat())),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_t1.clone(),
+                        vec![
+                            Term::lam(RoleSlot::Value, nat(), nat()),
+                            succ(zero()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    apps(Term::const_simple(CID_MUL), vec![Term::Var(0), Term::Var(3)]),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_fst : DPair0 DNat DNat -> DNat
+    push_decl(
+        env,
+        decls,
+        pure_def(
+            CID_DUAL_FST,
+            "dual_fst",
+            0,
+            Term::arrow(dual_ty.clone(), nat()),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                apps(
+                    pair_rec_t1.clone(),
+                    vec![
+                        nat(),
+                        nat(),
+                        Term::lam(RoleSlot::Value, dual_ty.clone(), nat()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(RoleSlot::Value, nat(), Term::Var(1)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_snd : DPair0 DNat DNat -> DNat
+    push_decl(
+        env,
+        decls,
+        pure_def(
+            CID_DUAL_SND,
+            "dual_snd",
+            0,
+            Term::arrow(dual_ty.clone(), nat()),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                apps(
+                    pair_rec_t1.clone(),
+                    vec![
+                        nat(),
+                        nat(),
+                        Term::lam(RoleSlot::Value, dual_ty.clone(), nat()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(RoleSlot::Value, nat(), Term::Var(0)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_add : Dual -> Dual -> Dual
+    push_decl(
+        env,
+        decls,
+        pure_def(
+            CID_DUAL_ADD,
+            "dual_add",
+            0,
+            Term::arrow(dual_ty.clone(), Term::arrow(dual_ty.clone(), dual_ty.clone())),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                Term::lam(
+                    RoleSlot::Value,
+                    dual_ty.clone(),
+                    apps(
+                        pair_rec_t1.clone(),
+                        vec![
+                            nat(),
+                            nat(),
+                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    apps(
+                                        pair_rec_t1.clone(),
+                                        vec![
+                                            nat(),
+                                            nat(),
+                                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                                            Term::lam(
+                                                RoleSlot::Value,
+                                                nat(),
+                                                Term::lam(
+                                                    RoleSlot::Value,
+                                                    nat(),
+                                                    mk_dual(
+                                                        apps(Term::const_simple(CID_ADD), vec![Term::Var(3), Term::Var(1)]),
+                                                        apps(Term::const_simple(CID_ADD), vec![Term::Var(2), Term::Var(0)]),
+                                                    ),
+                                                ),
+                                            ),
+                                            Term::Var(2),
+                                        ],
+                                    ),
+                                ),
+                            ),
+                            Term::Var(1),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_mul : Dual -> Dual -> Dual
+    push_decl(
+        env,
+        decls,
+        pure_def(
+            CID_DUAL_MUL,
+            "dual_mul",
+            0,
+            Term::arrow(dual_ty.clone(), Term::arrow(dual_ty.clone(), dual_ty.clone())),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                Term::lam(
+                    RoleSlot::Value,
+                    dual_ty.clone(),
+                    apps(
+                        pair_rec_t1.clone(),
+                        vec![
+                            nat(),
+                            nat(),
+                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    apps(
+                                        pair_rec_t1,
+                                        vec![
+                                            nat(),
+                                            nat(),
+                                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                                            Term::lam(
+                                                RoleSlot::Value,
+                                                nat(),
+                                                Term::lam(
+                                                    RoleSlot::Value,
+                                                    nat(),
+                                                    mk_dual(
+                                                        apps(Term::const_simple(CID_MUL), vec![Term::Var(3), Term::Var(1)]),
+                                                        apps(
+                                                            Term::const_simple(CID_ADD),
+                                                            vec![
+                                                                apps(Term::const_simple(CID_MUL), vec![Term::Var(3), Term::Var(0)]),
+                                                                apps(Term::const_simple(CID_MUL), vec![Term::Var(2), Term::Var(1)]),
+                                                            ],
+                                                        ),
+                                                    ),
+                                                ),
+                                            ),
+                                            Term::Var(2),
+                                        ],
+                                    ),
+                                ),
+                            ),
+                            Term::Var(1),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_pow : Dual -> DNat -> Dual
+    push_decl(
+        env,
+        decls,
+        pure_def(
+            CID_DUAL_POW,
+            "dual_pow",
+            0,
+            Term::arrow(dual_ty.clone(), Term::arrow(nat(), dual_ty.clone())),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_t1,
+                        vec![
+                            Term::lam(RoleSlot::Value, nat(), dual_ty),
+                            mk_dual(succ(zero()), zero()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    apps(Term::const_simple(CID_PAIR0), vec![nat(), nat()]),
+                                    apps(Term::const_simple(CID_DUAL_MUL), vec![Term::Var(0), Term::Var(3)]),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    Ok(())
+}
+
+fn install_diff_semiring_lemmas(
+    env: &mut Env,
+    decls: &mut Vec<DeclInputV2>,
+    budget: &mut KernelBudget,
+) -> Result<(), Wen4ElabError> {
+    let nat_rec_p0 = Term::const_with(CID_NAT_REC, vec![Level::Zero]);
+    let eq_nat = |l: Term, r: Term| eq_ty(Level::one(), nat(), l, r);
+    let refl_nat = |x: Term| eq_refl(Level::one(), nat(), x);
+    let symm_nat = |x: Term, y: Term, h: Term| {
+        apps(
+            Term::const_with(CID_EQ_SYMM, vec![Level::one()]),
+            vec![nat(), x, y, h],
+        )
+    };
+    let trans_nat = |x: Term, y: Term, z: Term, h1: Term, h2: Term| {
+        apps(
+            Term::const_with(CID_EQ_TRANS, vec![Level::one()]),
+            vec![nat(), x, y, z, h1, h2],
+        )
+    };
+    let congr_nat = |f: Term, x: Term, y: Term, h: Term| {
+        apps(
+            Term::const_with(CID_EQ_CONGR_ARG, vec![Level::one(), Level::one()]),
+            vec![nat(), nat(), f, x, y, h],
+        )
+    };
+    let congr_succ = |x: Term, y: Term, h: Term| {
+        congr_nat(
+            Term::lam(RoleSlot::Value, nat(), succ(Term::Var(0))),
+            x,
+            y,
+            h,
+        )
+    };
+    let add = |a: Term, b: Term| apps(Term::const_simple(CID_ADD), vec![a, b]);
+    let mul = |a: Term, b: Term| apps(Term::const_simple(CID_MUL), vec![a, b]);
+
+    // 1. dadd_zero_left : ∀ a, DEq DNat (dadd 0 a) a
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_ADD_ZERO_LEFT,
+            "dadd_zero_left",
+            0,
+            Term::pi(RoleSlot::Value, nat(), eq_nat(add(zero(), Term::Var(0)), Term::Var(0))),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                apps(
+                    nat_rec_p0.clone(),
+                    vec![
+                        Term::lam(RoleSlot::Value, nat(), eq_nat(add(zero(), Term::Var(0)), Term::Var(0))),
+                        refl_nat(zero()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(
+                                RoleSlot::Premise,
+                                eq_nat(add(zero(), Term::Var(0)), Term::Var(0)),
+                                congr_succ(add(zero(), Term::Var(1)), Term::Var(1), Term::Var(0)),
+                            ),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 2. dadd_succ_left : ∀ a b, DEq DNat (dadd (succ a) b) (succ (dadd a b))
+    // Inside rec step [a(3), b(2), n(1), ih(0)]
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_ADD_SUCC_LEFT,
+            "dadd_succ_left",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    eq_nat(add(succ(Term::Var(1)), Term::Var(0)), succ(add(Term::Var(1), Term::Var(0)))),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_p0.clone(),
+                        vec![
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                eq_nat(add(succ(Term::Var(2)), Term::Var(0)), succ(add(Term::Var(2), Term::Var(0)))),
+                            ),
+                            refl_nat(succ(Term::Var(1))),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Premise,
+                                    eq_nat(add(succ(Term::Var(2)), Term::Var(0)), succ(add(Term::Var(2), Term::Var(0)))),
+                                    congr_succ(
+                                        add(succ(Term::Var(3)), Term::Var(1)),
+                                        succ(add(Term::Var(3), Term::Var(1))),
+                                        Term::Var(0),
+                                    ),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 3. dadd_assoc : ∀ a b c, DEq DNat (dadd (dadd a b) c) (dadd a (dadd b c))
+    // Inside rec step [a(4), b(3), c(2), n(1), ih(0)]
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_ADD_ASSOC,
+            "dadd_assoc",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::pi(
+                        RoleSlot::Value,
+                        nat(),
+                        eq_nat(
+                            add(add(Term::Var(2), Term::Var(1)), Term::Var(0)),
+                            add(Term::Var(2), add(Term::Var(1), Term::Var(0))),
+                        ),
+                    ),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::lam(
+                        RoleSlot::Value,
+                        nat(),
+                        apps(
+                            nat_rec_p0.clone(),
+                            vec![
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    eq_nat(
+                                        add(add(Term::Var(3), Term::Var(2)), Term::Var(0)),
+                                        add(Term::Var(3), add(Term::Var(2), Term::Var(0))),
+                                    ),
+                                ),
+                                refl_nat(add(Term::Var(2), Term::Var(1))),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    Term::lam(
+                                        RoleSlot::Premise,
+                                        eq_nat(
+                                            add(add(Term::Var(3), Term::Var(2)), Term::Var(0)),
+                                            add(Term::Var(3), add(Term::Var(2), Term::Var(0))),
+                                        ),
+                                        congr_succ(
+                                            add(add(Term::Var(4), Term::Var(3)), Term::Var(1)),
+                                            add(Term::Var(4), add(Term::Var(3), Term::Var(1))),
+                                            Term::Var(0),
+                                        ),
+                                    ),
+                                ),
+                                Term::Var(0),
+                            ],
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 4. dadd_comm : ∀ a b, DEq DNat (dadd a b) (dadd b a)
+    // Inside rec step [a(3), b(2), n(1), ih(0)]
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_ADD_COMM,
+            "dadd_comm",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    eq_nat(add(Term::Var(1), Term::Var(0)), add(Term::Var(0), Term::Var(1))),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_p0.clone(),
+                        vec![
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                eq_nat(add(Term::Var(2), Term::Var(0)), add(Term::Var(0), Term::Var(2))),
+                            ),
+                            symm_nat(
+                                add(zero(), Term::Var(1)),
+                                Term::Var(1),
+                                Term::app(Term::const_simple(CID_ADD_ZERO_LEFT), Term::Var(1)),
+                            ),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Premise,
+                                    eq_nat(add(Term::Var(2), Term::Var(0)), add(Term::Var(0), Term::Var(2))),
+                                    trans_nat(
+                                        succ(add(Term::Var(3), Term::Var(1))),
+                                        succ(add(Term::Var(1), Term::Var(3))),
+                                        add(succ(Term::Var(1)), Term::Var(3)),
+                                        congr_succ(
+                                            add(Term::Var(3), Term::Var(1)),
+                                            add(Term::Var(1), Term::Var(3)),
+                                            Term::Var(0),
+                                        ),
+                                        symm_nat(
+                                            add(succ(Term::Var(1)), Term::Var(3)),
+                                            succ(add(Term::Var(1), Term::Var(3))),
+                                            apps(Term::const_simple(CID_ADD_SUCC_LEFT), vec![Term::Var(1), Term::Var(3)]),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 5. dmul_zero_left : ∀ a, DEq DNat (dmul 0 a) 0
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_ZERO_LEFT,
+            "dmul_zero_left",
+            0,
+            Term::pi(RoleSlot::Value, nat(), eq_nat(mul(zero(), Term::Var(0)), zero())),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                apps(
+                    nat_rec_p0.clone(),
+                    vec![
+                        Term::lam(RoleSlot::Value, nat(), eq_nat(mul(zero(), Term::Var(0)), zero())),
+                        refl_nat(zero()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(
+                                RoleSlot::Premise,
+                                eq_nat(mul(zero(), Term::Var(0)), zero()),
+                                Term::Var(0),
+                            ),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 6. dnat_congr2 : ∀ (f : DNat -> DNat -> DNat) a1 a2 b1 b2, DEq DNat a1 a2 -> DEq DNat b1 b2 -> DEq DNat (f a1 b1) (f a2 b2)
+    // ctx: [f(6), a1(5), a2(4), b1(3), b2(2), ha(1), hb(0)]
+    let bin_nat = Term::arrow(nat(), Term::arrow(nat(), nat()));
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_NAT_CONGR2,
+            "dnat_congr2",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                bin_nat.clone(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::pi(
+                        RoleSlot::Value,
+                        nat(),
+                        Term::pi(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::pi(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::pi(
+                                    RoleSlot::Premise,
+                                    eq_nat(Term::Var(3), Term::Var(2)),
+                                    Term::pi(
+                                        RoleSlot::Premise,
+                                        eq_nat(Term::Var(2), Term::Var(1)),
+                                        eq_nat(
+                                            apps(Term::Var(6), vec![Term::Var(5), Term::Var(3)]),
+                                            apps(Term::Var(6), vec![Term::Var(4), Term::Var(2)]),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                bin_nat,
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::lam(
+                        RoleSlot::Value,
+                        nat(),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Premise,
+                                    eq_nat(Term::Var(3), Term::Var(2)),
+                                    Term::lam(
+                                        RoleSlot::Premise,
+                                        eq_nat(Term::Var(2), Term::Var(1)),
+                                        trans_nat(
+                                            apps(Term::Var(6), vec![Term::Var(5), Term::Var(3)]),
+                                            apps(Term::Var(6), vec![Term::Var(4), Term::Var(3)]),
+                                            apps(Term::Var(6), vec![Term::Var(4), Term::Var(2)]),
+                                            congr_nat(
+                                                Term::lam(
+                                                    RoleSlot::Value,
+                                                    nat(),
+                                                    apps(Term::Var(7), vec![Term::Var(0), Term::Var(4)]),
+                                                ),
+                                                Term::Var(5),
+                                                Term::Var(4),
+                                                Term::Var(1),
+                                            ),
+                                            congr_nat(
+                                                Term::app(Term::Var(6), Term::Var(4)),
+                                                Term::Var(3),
+                                                Term::Var(2),
+                                                Term::Var(0),
+                                            ),
+                                        ),
+                                    ),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    let congr2_add = |a1: Term, a2: Term, b1: Term, b2: Term, ha: Term, hb: Term| {
+        apps(
+            Term::const_simple(CID_NAT_CONGR2),
+            vec![Term::const_simple(CID_ADD), a1, a2, b1, b2, ha, hb],
+        )
+    };
+
+    // 7. dmul_succ_left : ∀ a b, DEq DNat (dmul (succ a) b) (dadd (dmul a b) b)
+    // Inside rec step [a(3), b(2), n(1), ih(0)]:
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_SUCC_LEFT,
+            "dmul_succ_left",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    eq_nat(mul(succ(Term::Var(1)), Term::Var(0)), add(mul(Term::Var(1), Term::Var(0)), Term::Var(0))),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_p0.clone(),
+                        vec![
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                eq_nat(
+                                    mul(succ(Term::Var(2)), Term::Var(0)),
+                                    add(mul(Term::Var(2), Term::Var(0)), Term::Var(0)),
+                                ),
+                            ),
+                            refl_nat(zero()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Premise,
+                                    eq_nat(
+                                        mul(succ(Term::Var(2)), Term::Var(0)),
+                                        add(mul(Term::Var(2), Term::Var(0)), Term::Var(0)),
+                                    ),
+                                    {
+                                        let a = Term::Var(3);
+                                        let n = Term::Var(1);
+                                        let ih = Term::Var(0);
+                                        let m_sa_n = mul(succ(a.clone()), n.clone());
+                                        let m_a_n = mul(a.clone(), n.clone());
+                                        let t0 = add(m_sa_n.clone(), a.clone());
+                                        let t1 = add(add(m_a_n.clone(), n.clone()), a.clone());
+                                        let t2 = add(m_a_n.clone(), add(n.clone(), a.clone()));
+                                        let t3 = add(m_a_n.clone(), add(a.clone(), n.clone()));
+                                        let t4 = add(add(m_a_n.clone(), a.clone()), n.clone());
+                                        let p1 = congr2_add(
+                                            m_sa_n,
+                                            add(m_a_n.clone(), n.clone()),
+                                            a.clone(),
+                                            a.clone(),
+                                            ih,
+                                            refl_nat(a.clone()),
+                                        );
+                                        let p2 = apps(
+                                            Term::const_simple(CID_ADD_ASSOC),
+                                            vec![m_a_n.clone(), n.clone(), a.clone()],
+                                        );
+                                        let p3 = congr_nat(
+                                            Term::app(Term::const_simple(CID_ADD), m_a_n.clone()),
+                                            add(n.clone(), a.clone()),
+                                            add(a.clone(), n.clone()),
+                                            apps(Term::const_simple(CID_ADD_COMM), vec![n.clone(), a.clone()]),
+                                        );
+                                        let p4 = symm_nat(
+                                            t4.clone(),
+                                            t3.clone(),
+                                            apps(Term::const_simple(CID_ADD_ASSOC), vec![m_a_n, a, n]),
+                                        );
+                                        let chain = trans_nat(
+                                            t0.clone(),
+                                            t1.clone(),
+                                            t4.clone(),
+                                            p1,
+                                            trans_nat(t1, t2.clone(), t4.clone(), p2, trans_nat(t2, t3, t4.clone(), p3, p4)),
+                                        );
+                                        congr_succ(t0, t4, chain)
+                                    },
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 8. dmul_comm : ∀ a b, DEq DNat (dmul a b) (dmul b a)
+    // Inside rec step [a(3), b(2), n(1), ih(0)]:
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_COMM,
+            "dmul_comm",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    eq_nat(mul(Term::Var(1), Term::Var(0)), mul(Term::Var(0), Term::Var(1))),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_p0.clone(),
+                        vec![
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                eq_nat(mul(Term::Var(2), Term::Var(0)), mul(Term::Var(0), Term::Var(2))),
+                            ),
+                            symm_nat(
+                                mul(zero(), Term::Var(1)),
+                                zero(),
+                                Term::app(Term::const_simple(CID_MUL_ZERO_LEFT), Term::Var(1)),
+                            ),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Premise,
+                                    eq_nat(mul(Term::Var(2), Term::Var(0)), mul(Term::Var(0), Term::Var(2))),
+                                    {
+                                        let a = Term::Var(3);
+                                        let n = Term::Var(1);
+                                        let ih = Term::Var(0);
+                                        trans_nat(
+                                            add(mul(a.clone(), n.clone()), a.clone()),
+                                            add(mul(n.clone(), a.clone()), a.clone()),
+                                            mul(succ(n.clone()), a.clone()),
+                                            congr_nat(
+                                                Term::lam(
+                                                    RoleSlot::Value,
+                                                    nat(),
+                                                    add(Term::Var(0), Term::Var(4)),
+                                                ),
+                                                mul(a.clone(), n.clone()),
+                                                mul(n.clone(), a.clone()),
+                                                ih,
+                                            ),
+                                            symm_nat(
+                                                mul(succ(n.clone()), a.clone()),
+                                                add(mul(n.clone(), a.clone()), a.clone()),
+                                                apps(Term::const_simple(CID_MUL_SUCC_LEFT), vec![n, a]),
+                                            ),
+                                        )
+                                    },
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 9. dmul_left_distrib : ∀ a b c, DEq DNat (dmul a (dadd b c)) (dadd (dmul a b) (dmul a c))
+    // Inside rec step [a(4), b(3), c(2), n(1), ih(0)]:
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_LEFT_DISTRIB,
+            "dmul_left_distrib",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::pi(
+                        RoleSlot::Value,
+                        nat(),
+                        eq_nat(
+                            mul(Term::Var(2), add(Term::Var(1), Term::Var(0))),
+                            add(mul(Term::Var(2), Term::Var(1)), mul(Term::Var(2), Term::Var(0))),
+                        ),
+                    ),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::lam(
+                        RoleSlot::Value,
+                        nat(),
+                        apps(
+                            nat_rec_p0.clone(),
+                            vec![
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    eq_nat(
+                                        mul(Term::Var(3), add(Term::Var(2), Term::Var(0))),
+                                        add(mul(Term::Var(3), Term::Var(2)), mul(Term::Var(3), Term::Var(0))),
+                                    ),
+                                ),
+                                refl_nat(mul(Term::Var(2), Term::Var(1))),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    Term::lam(
+                                        RoleSlot::Premise,
+                                        eq_nat(
+                                            mul(Term::Var(3), add(Term::Var(2), Term::Var(0))),
+                                            add(mul(Term::Var(3), Term::Var(2)), mul(Term::Var(3), Term::Var(0))),
+                                        ),
+                                        {
+                                            let a = Term::Var(4);
+                                            let b = Term::Var(3);
+                                            let n = Term::Var(1);
+                                            let ih = Term::Var(0);
+                                            let lhs = add(mul(a.clone(), add(b.clone(), n.clone())), a.clone());
+                                            let mid = add(add(mul(a.clone(), b.clone()), mul(a.clone(), n.clone())), a.clone());
+                                            let rhs = add(mul(a.clone(), b.clone()), add(mul(a.clone(), n.clone()), a.clone()));
+                                            trans_nat(
+                                                lhs,
+                                                mid.clone(),
+                                                rhs,
+                                                congr_nat(
+                                                    Term::lam(
+                                                        RoleSlot::Value,
+                                                        nat(),
+                                                        add(Term::Var(0), Term::Var(5)),
+                                                    ),
+                                                    mul(a.clone(), add(b.clone(), n.clone())),
+                                                    add(mul(a.clone(), b.clone()), mul(a.clone(), n.clone())),
+                                                    ih,
+                                                ),
+                                                apps(
+                                                    Term::const_simple(CID_ADD_ASSOC),
+                                                    vec![mul(a.clone(), b), mul(a.clone(), n), a],
+                                                ),
+                                            )
+                                        },
+                                    ),
+                                ),
+                                Term::Var(0),
+                            ],
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 10. dmul_right_distrib : ∀ a b c, DEq DNat (dmul (dadd a b) c) (dadd (dmul a c) (dmul b c))
+    // ctx: [a(2), b(1), c(0)]
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_RIGHT_DISTRIB,
+            "dmul_right_distrib",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::pi(
+                        RoleSlot::Value,
+                        nat(),
+                        eq_nat(
+                            mul(add(Term::Var(2), Term::Var(1)), Term::Var(0)),
+                            add(mul(Term::Var(2), Term::Var(0)), mul(Term::Var(1), Term::Var(0))),
+                        ),
+                    ),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::lam(
+                        RoleSlot::Value,
+                        nat(),
+                        {
+                            let a = Term::Var(2);
+                            let b = Term::Var(1);
+                            let c = Term::Var(0);
+                            let t0 = mul(add(a.clone(), b.clone()), c.clone());
+                            let t1 = mul(c.clone(), add(a.clone(), b.clone()));
+                            let t2 = add(mul(c.clone(), a.clone()), mul(c.clone(), b.clone()));
+                            let t3 = add(mul(a.clone(), c.clone()), mul(b.clone(), c.clone()));
+                            let p1 = apps(Term::const_simple(CID_MUL_COMM), vec![add(a.clone(), b.clone()), c.clone()]);
+                            let p2 = apps(Term::const_simple(CID_MUL_LEFT_DISTRIB), vec![c.clone(), a.clone(), b.clone()]);
+                            let p3 = congr2_add(
+                                mul(c.clone(), a.clone()),
+                                mul(a.clone(), c.clone()),
+                                mul(c.clone(), b.clone()),
+                                mul(b.clone(), c.clone()),
+                                apps(Term::const_simple(CID_MUL_COMM), vec![c.clone(), a]),
+                                apps(Term::const_simple(CID_MUL_COMM), vec![c, b]),
+                            );
+                            trans_nat(t0, t1.clone(), t3.clone(), p1, trans_nat(t1, t2, t3, p2, p3))
+                        },
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 11. dmul_assoc : ∀ a b c, DEq DNat (dmul (dmul a b) c) (dmul a (dmul b c))
+    // Inside rec step [a(4), b(3), c(2), n(1), ih(0)]:
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_ASSOC,
+            "dmul_assoc",
+            0,
+            Term::pi(
+                RoleSlot::Value,
+                nat(),
+                Term::pi(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::pi(
+                        RoleSlot::Value,
+                        nat(),
+                        eq_nat(
+                            mul(mul(Term::Var(2), Term::Var(1)), Term::Var(0)),
+                            mul(Term::Var(2), mul(Term::Var(1), Term::Var(0))),
+                        ),
+                    ),
+                ),
+            ),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    Term::lam(
+                        RoleSlot::Value,
+                        nat(),
+                        apps(
+                            nat_rec_p0,
+                            vec![
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    eq_nat(
+                                        mul(mul(Term::Var(3), Term::Var(2)), Term::Var(0)),
+                                        mul(Term::Var(3), mul(Term::Var(2), Term::Var(0))),
+                                    ),
+                                ),
+                                refl_nat(zero()),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    Term::lam(
+                                        RoleSlot::Premise,
+                                        eq_nat(
+                                            mul(mul(Term::Var(3), Term::Var(2)), Term::Var(0)),
+                                            mul(Term::Var(3), mul(Term::Var(2), Term::Var(0))),
+                                        ),
+                                        {
+                                            let a = Term::Var(4);
+                                            let b = Term::Var(3);
+                                            let n = Term::Var(1);
+                                            let ih = Term::Var(0);
+                                            let lhs = add(mul(mul(a.clone(), b.clone()), n.clone()), mul(a.clone(), b.clone()));
+                                            let mid = add(mul(a.clone(), mul(b.clone(), n.clone())), mul(a.clone(), b.clone()));
+                                            let rhs = mul(a.clone(), add(mul(b.clone(), n.clone()), b.clone()));
+                                            trans_nat(
+                                                lhs,
+                                                mid.clone(),
+                                                rhs.clone(),
+                                                congr_nat(
+                                                    Term::lam(
+                                                        RoleSlot::Value,
+                                                        nat(),
+                                                        add(Term::Var(0), mul(Term::Var(5), Term::Var(4))),
+                                                    ),
+                                                    mul(mul(a.clone(), b.clone()), n.clone()),
+                                                    mul(a.clone(), mul(b.clone(), n.clone())),
+                                                    ih,
+                                                ),
+                                                symm_nat(
+                                                    rhs,
+                                                    mid,
+                                                    apps(
+                                                        Term::const_simple(CID_MUL_LEFT_DISTRIB),
+                                                        vec![a, mul(b.clone(), n), b],
+                                                    ),
+                                                ),
+                                            )
+                                        },
+                                    ),
+                                ),
+                                Term::Var(0),
+                            ],
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 12. dmul_one_right : ∀ a, DEq DNat (dmul a 1) a
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_ONE_RIGHT,
+            "dmul_one_right",
+            0,
+            Term::pi(RoleSlot::Value, nat(), eq_nat(mul(Term::Var(0), succ(zero())), Term::Var(0))),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::app(Term::const_simple(CID_ADD_ZERO_LEFT), Term::Var(0)),
+            ),
+        ),
+        budget,
+    )?;
+
+    // 13. dmul_one_left : ∀ a, DEq DNat (dmul 1 a) a
+    push_decl(
+        env,
+        decls,
+        pure_thm(
+            CID_MUL_ONE_LEFT,
+            "dmul_one_left",
+            0,
+            Term::pi(RoleSlot::Value, nat(), eq_nat(mul(succ(zero()), Term::Var(0)), Term::Var(0))),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                trans_nat(
+                    mul(succ(zero()), Term::Var(0)),
+                    mul(Term::Var(0), succ(zero())),
+                    Term::Var(0),
+                    apps(Term::const_simple(CID_MUL_COMM), vec![succ(zero()), Term::Var(0)]),
+                    Term::app(Term::const_simple(CID_MUL_ONE_RIGHT), Term::Var(0)),
                 ),
             ),
         ),

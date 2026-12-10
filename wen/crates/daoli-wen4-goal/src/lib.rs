@@ -19,6 +19,7 @@ extern crate alloc;
 
 pub mod combinator;
 pub mod compiler;
+pub mod diff_expr;
 pub mod lex;
 pub mod prelude;
 pub mod universe_head;

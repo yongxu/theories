@@ -371,6 +371,110 @@ fn c18_guitu_smooth_descent_bridge() {
 }
 
 #[test]
+fn c19_general_composite_diff_chain() {
+    assert_pure_s1_verified_and_exported("19_general_composite_diff_chain.wen4", 4);
+}
+
+#[test]
+fn c19_general_diff_rejects_false_derivatives_and_domain_guard() {
+    let orig = load_corpus("19_general_composite_diff_chain.wen4");
+
+    // 1. Wrong chain-rule coefficient (`十乘甲` -> `九乘甲`): MUST fail closed!
+    let bad_chain = orig.replace("十乘甲", "九乘甲");
+    assert_ne!(orig, bad_chain);
+    assert_eq!(
+        elaborate_wen4_module(&bad_chain).unwrap_err().code,
+        "E-WEN4-UNPROVABLE-GOAL",
+        "false chain-rule derivative must fail closed"
+    );
+
+    // 2. Wrong partial-derivative coefficient (`二乘乙` -> `三乘乙`): MUST fail closed!
+    let bad_partial = orig.replace("四乘甲益二乘乙益三", "四乘甲益三乘乙益三");
+    assert_ne!(orig, bad_partial);
+    assert_eq!(
+        elaborate_wen4_module(&bad_partial).unwrap_err().code,
+        "E-WEN4-UNPROVABLE-GOAL",
+        "false partial derivative must fail closed"
+    );
+
+    // 3. Wrong mixed-partial exponent (`乙幂三` -> `乙幂二` on RHS): MUST fail closed!
+    let bad_schwarz = orig.replace(
+        "同以甲导「以乙导甲幂二乘乙幂三」",
+        "同以甲导「以乙导甲幂二乘乙幂二」",
+    );
+    assert_ne!(orig, bad_schwarz);
+    assert_eq!(
+        elaborate_wen4_module(&bad_schwarz).unwrap_err().code,
+        "E-WEN4-UNPROVABLE-GOAL",
+        "mismatched mixed partial derivative must fail closed"
+    );
+
+    // 4. Independent goal-frame mismatch caught natively by `daoli_kernel_v2::verify_dcert_v2`!
+    let elab_ok = elaborate_wen4_module(&orig).unwrap();
+    let goal_mut = daoli_wen4_goal::decode_wen4_module(&bad_chain).unwrap();
+    let mut budget = KernelBudget::default();
+    let err = verify_dcert_v2(
+        &elab_ok.theorems[2].dcert_v2_bytes,
+        &goal_mut.all_goal_v2_bytes[2].1,
+        &mut budget,
+    )
+    .unwrap_err();
+    assert!(
+        err.code() == "E-CERT-ROOT-MISMATCH" || err.code() == "E-CERT-PRECOND-MISMATCH",
+        "mismatched goal type must be rejected natively, got {:?}",
+        err
+    );
+
+    // 5. Domain-guard singularity (`导取对零` / `导倒零`): MUST reject!
+    let ln_zero_src = "立律曰禁零对数：凡甲属自然数，以甲导取对零同零。证：合证禁零对数。毕。";
+    assert_eq!(
+        elaborate_wen4_module(ln_zero_src).unwrap_err().code,
+        "E-WEN4-DIFF-DOMAIN-GUARD"
+    );
+    let inv_zero_src = "立律曰禁零倒数：凡甲属自然数，以甲导倒零同零。证：合证禁零倒数。毕。";
+    assert_eq!(
+        elaborate_wen4_module(inv_zero_src).unwrap_err().code,
+        "E-WEN4-DIFF-DOMAIN-GUARD"
+    );
+
+    // 6. Factored RHS vs expanded RHS equivalence: both verify natively with 0 axioms!
+    for factored_rhs in ["四乘甲乘「甲幂二益一」", "四乘甲幂三益四乘甲"] {
+        let src = format!(
+            "立律曰因式同解：凡甲属自然数，以甲导「甲幂二益一」幂二同{}。\n\
+             证：由交换半环归约即得。毕。",
+            factored_rhs
+        );
+        let goal_r = daoli_wen4_goal::decode_wen4_module(&src).unwrap();
+        let elab_r = elaborate_wen4_module(&src).unwrap();
+        assert!(elab_r.theorems[0].lean4_source.is_some());
+        let mut b = KernelBudget::default();
+        verify_dcert_v2(
+            &elab_r.theorems[0].dcert_v2_bytes,
+            &goal_r.all_goal_v2_bytes[0].1,
+            &mut b,
+        )
+        .unwrap();
+    }
+
+    // 7. Symbolic multivariate `DNat` polynomial identity & commutativity (with and without quotes)
+    for id_src in [
+        "立律曰二项平方展：凡甲、乙属自然数，「甲益乙」幂二同甲幂二益二乘甲乘乙益乙幂二。\n证：由交换半环即得。毕。",
+        "立律曰加法交换律：凡甲、乙属自然数，甲益乙同乙益甲。\n证：由交换律即得。毕。",
+    ] {
+        let goal_r = daoli_wen4_goal::decode_wen4_module(id_src).unwrap();
+        let elab_r = elaborate_wen4_module(id_src).unwrap();
+        assert!(elab_r.theorems[0].lean4_source.is_some());
+        let mut b = KernelBudget::default();
+        verify_dcert_v2(
+            &elab_r.theorems[0].dcert_v2_bytes,
+            &goal_r.all_goal_v2_bytes[0].1,
+            &mut b,
+        )
+        .unwrap();
+    }
+}
+
+#[test]
 fn negative_hygiene_wall3_and_g_atk_tamper_guards() {
     // 1. Western skeleton rejected
     let e_west = elaborate_wen4_module("立定域曰器(储)。").unwrap_err();
@@ -442,6 +546,7 @@ fn pure_s1_lean4_exports_compile_standalone_with_import_init() {
         "14_stoch_mix_tensor_vs_coupled.wen4",
         "16_diff_ring_leibniz_dual.wen4",
         "17_f7_interval_eta_star_kl.wen4",
+        "19_general_composite_diff_chain.wen4",
     ];
 
     let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_lean_check");

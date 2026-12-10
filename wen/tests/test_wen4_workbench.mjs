@@ -192,7 +192,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(ratStr(ratAdd(rat(1n, 4n), rat(1n, 4n))), '1/2');
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
-  // Test all 5 genres across 12 presets
+  // Test all 5 genres across 13 presets
   const expectedChecks = [
     { id: 'c01', title: '器守不竭', verdictSub: '定', leanExport: true },
     { id: 'c05', title: '理二述理一', verdictSub: '定', leanExport: true },
@@ -205,6 +205,7 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
     { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
     { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
+    { id: 'c19', title: '复合链式导', verdictSub: '定', leanExport: true },
     { id: 'c24', title: '瓷杯开温维', verdictSub: '定', leanExport: true },
   ];
 
@@ -554,7 +555,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 12-preset E2E + F7/归图 + 开维 + ZoomSpan verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 13-preset E2E + F7/归图 + 复合导 + 开维 + ZoomSpan verified`);
 }
 
 async function main() {
