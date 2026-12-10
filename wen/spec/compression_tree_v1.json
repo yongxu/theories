@@ -17,14 +17,14 @@
       "node_count": 24,
       "earning_node_count": 16,
       "terminal_node_count": 4,
-      "c_def": 62864,
-      "uses": 13905,
-      "inline_total_cost": 881388,
-      "coalesced_total_cost": 76769,
-      "net_savings": 817092,
-      "workspace_kernel_nodes": 81632,
-      "workspace_expanded_nodes": 1852673,
-      "workspace_expansion_ratio": "22.69",
+      "c_def": 62492,
+      "uses": 13793,
+      "inline_total_cost": 879325,
+      "coalesced_total_cost": 76285,
+      "net_savings": 815513,
+      "workspace_kernel_nodes": 81260,
+      "workspace_expanded_nodes": 1855315,
+      "workspace_expansion_ratio": "22.83",
       "opaque_barriers": 1
     }
   },
@@ -153,7 +153,7 @@
       "wen_core_module": "wen/wen-core/00_c0_bootstrap.wenc (C1-LOGIC)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean Init 0-ax；wen-core 空白内核零预装自证通过",
-      "mdl_stats": { "c_def": 588, "uses": 8011, "inline_total_cost": 155166, "coalesced_total_cost": 8599, "net_savings": 146567, "leverage_ratio": "18.04", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "c_def": 588, "uses": 7899, "inline_total_cost": 152953, "coalesced_total_cost": 8487, "net_savings": 144466, "leverage_ratio": "18.02", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C1-NAT",
@@ -347,10 +347,10 @@
       "zero_blackbox_ctor": "构造 CoverSite（多片局域证与余锥粘合）、QuasiDist（拟度量与树归纳 IsScaleDPI）与有限鸽笼计数",
       "coalescence_interface": [
         "global_glue_if_compat：二片覆盖（图卡选择子）上重叠处相容的局域截面粘成一个全局截面",
-        "cover_twist_holonomy_refutes_glue：三片 Möbius 扭（id, id, flip）两两条件皆可满足而三者无全局截面（奇环和乐）",
         "pigeonhole_3_into_2 与 bool_three_some_eq：三入二鸽笼，任何 1 比特摘要不能单射三片",
         "total_refutes_crossed_relations 与 ambient_sidechannel_tear",
-        "CoverSite 三图卡环：cover_glued_global_section（重叠处相容的图卡粘成全局截面）、cover_section_fixes_holonomy（全局截面是和乐的不动点）、cover_mobius_holonomy_refutes_global（莫比乌斯扭和乐为 然反，无不动点，故无全局截面）"
+        "CoverSite 三图卡环：cover_glued_global_section（重叠处相容的图卡粘成全局截面）、cover_section_fixes_holonomy（全局截面是和乐的不动点）、cover_mobius_holonomy_refutes_global（莫比乌斯扭和乐为 然反，无不动点，故无全局截面）",
+        "cover_twist_holonomy_refutes_glue：同一 CoverSite 莫比乌斯扭（id, id, flip）上，三个重叠条件 OverlapAgrees 任取两个皆有公共截面，三者齐备则无（末一合取即 cover_mobius_holonomy_refutes_global）：局域相容推不出全局截面"
       ],
       "lean_anchors": [
         "Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone",
@@ -361,7 +361,7 @@
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-COVER)",
       "epistemic_status": "[模内已证]",
       "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 total_refutes_crossed_relations、ambient_sidechannel_tear、global_glue_if_compat、cover_twist_holonomy_refutes_glue、pigeonhole_3_into_2，并以 CoverSite 粘合真证 cover_glued_global_section、cover_section_fixes_holonomy 与莫比乌斯环戾 cover_mobius_holonomy_refutes_global（扭转环贯不容全局截面）；两条 Möbius 证明（三片 Fin3 与 CoverSite）共用一条 bool_ne_neg_self；QuasiDist / IsScaleDPI 未在 Wen-Core 内构造",
-      "mdl_stats": { "c_def": 5226, "uses": 29, "inline_total_cost": 6107, "coalesced_total_cost": 5255, "net_savings": 852, "leverage_ratio": "1.16", "earns_leverage": true, "is_terminal": false, "measured": true }
+      "mdl_stats": { "c_def": 4854, "uses": 29, "inline_total_cost": 6257, "coalesced_total_cost": 4883, "net_savings": 1374, "leverage_ratio": "1.28", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
       "id": "C2-POSET",
