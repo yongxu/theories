@@ -205,8 +205,9 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
     { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
     { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
-    { id: 'c19', title: '先隔互饲录', verdictSub: '定', leanExport: true },
-    { id: 'c20', title: '量子扰测录', verdictSub: '定', leanExport: true },
+    { id: 'c19', title: '复合链式导', verdictSub: '定', leanExport: true },
+    { id: 'c20', title: '先隔互饲录', verdictSub: '定', leanExport: true },
+    { id: 'c21', title: '量子扰测录', verdictSub: '定', leanExport: true },
   ];
 
   for (const item of expectedChecks) {
@@ -330,19 +331,19 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(evaluateDeterministicWen4(neg15).error_code, 'E-WEN4-PRONOUN-AMBIG');
   assert.equal(evaluateDeterministicWen4('立定域曰器(储)。').error_code, 'E-WEN4-BRACKET-FORBIDDEN');
 
-  // Verify Wave 1 (`c19`: 先/隔/互饲) & Wave 2 (`c20`: 对易/扰测/换位/序守/溯复)
-  doc.getElementById('w4-preset-c19').dispatch('click');
-  const res19 = ctrl.state.sessionResult;
-  assert.ok(res19.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '定'));
-  assert.ok(res19.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '悖'));
-  assert.ok(res19.transitions.some((t) => t.glyph === '互饲曰' && t.delta_phi.verdict === '逾'));
-
+  // Verify Wave 1 (`c20`: 先/隔/互饲) & Wave 2 (`c21`: 对易/扰测/换位/序守/溯复)
   doc.getElementById('w4-preset-c20').dispatch('click');
   const res20 = ctrl.state.sessionResult;
-  const ludersIdx = res20.transitions.findIndex((t) => t.glyph === '扰测曰');
-  assert.ok(ludersIdx >= 0, 'Must find 扰测曰 in c20');
+  assert.ok(res20.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '定'));
+  assert.ok(res20.transitions.some((t) => t.glyph === '判隔曰' && t.delta_phi.verdict === '悖'));
+  assert.ok(res20.transitions.some((t) => t.glyph === '互饲曰' && t.delta_phi.verdict === '逾'));
+
+  doc.getElementById('w4-preset-c21').dispatch('click');
+  const res21 = ctrl.state.sessionResult;
+  const ludersIdx = res21.transitions.findIndex((t) => t.glyph === '扰测曰');
+  assert.ok(ludersIdx >= 0, 'Must find 扰测曰 in c21');
   assert.equal(
-    res20.transitions[ludersIdx].write_footprint.includes_measurement_backaction,
+    res21.transitions[ludersIdx].write_footprint.includes_measurement_backaction,
     true,
     'Wave 2 扰测曰 MUST mark write_footprint.includes_measurement_backaction === true',
   );
@@ -352,11 +353,11 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
     'Center waterfall header must display mandatory measurement back-action write',
   );
   assert.ok(
-    res20.transitions.some((t) => t.delta_phi.error_code === 'E-QUANTUM-NO-CLASSICAL-PINSKER'),
-    'Wave 2 c20 must expose E-QUANTUM-NO-CLASSICAL-PINSKER guardrail on 溯复曰',
+    res21.transitions.some((t) => t.delta_phi.error_code === 'E-QUANTUM-NO-CLASSICAL-PINSKER'),
+    'Wave 2 c21 must expose E-QUANTUM-NO-CLASSICAL-PINSKER guardrail on 溯复曰',
   );
 
-  console.log('PASS [2/6] 5 genres + Wave 1/2/3 (13 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
+  console.log('PASS [2/6] 5 genres + Wave 1/2/3 + Diff (14 presets), cursor time-travel 4-account updates, F5 BigRat, Turing axis, IME & firewall probes');
 }
 
 function runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec) {
@@ -589,7 +590,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
     assert.equal(kv2Res.ok, true);
     kv2Note = ` + daoli_kernel_v2_wasm.wasm (${kv2Res.byteLength} B, 0-import, 0-float)`;
   }
-  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 13-preset E2E + F7/归图 + Op17/18 + ZoomSpan verified`);
+  console.log(`PASS [6/6] Live daoli_seed_wasm.wasm (${bytes.byteLength} B)${kv2Note} 14-preset E2E + F7/归图/Diff + Op17/18 + ZoomSpan verified`);
 }
 
 async function main() {

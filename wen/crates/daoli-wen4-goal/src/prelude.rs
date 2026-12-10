@@ -76,6 +76,14 @@ pub const CID_FINDIST_WEIGHTED: ConstId = 92;
 pub const CID_FINDIST_MIX: ConstId = 93;
 pub const CID_FINDIST_REC: ConstId = 94;
 
+// Shared algebraic differential & dual-number vocabulary (`导`, `幂`)
+pub const CID_DPOW: ConstId = 100;
+pub const CID_DUAL_FST: ConstId = 101;
+pub const CID_DUAL_SND: ConstId = 102;
+pub const CID_DUAL_ADD: ConstId = 103;
+pub const CID_DUAL_MUL: ConstId = 104;
+pub const CID_DUAL_POW: ConstId = 105;
+
 pub const USER_CONST_FLOOR: ConstId = 120;
 
 #[inline]
@@ -932,5 +940,264 @@ pub fn install_goal_prelude_v2(
     names.insert(String::from("自然数"), CID_NAT);
     names.insert(String::from("有理数"), CID_RAT);
     names.insert(String::from("混分布"), CID_FINDIST);
+    install_diff_dual_defs(env, budget)?;
+    Ok(())
+}
+
+fn install_diff_dual_defs(env: &mut Env, budget: &mut KernelBudget) -> Result<(), Wen4GoalError> {
+    let nat_rec_t1 = Term::const_with(CID_NAT_REC, vec![Level::one()]);
+    let pair_rec_t1 = Term::const_with(CID_PAIR0_REC, vec![Level::one()]);
+    let dual_ty = apps(Term::const_simple(CID_PAIR0), vec![nat(), nat()]);
+    let mk_dual = |v: Term, dv: Term| {
+        apps(
+            Term::const_simple(CID_PAIR0_MK),
+            vec![nat(), nat(), v, dv],
+        )
+    };
+
+    // dpow : DNat -> DNat -> DNat
+    env.add_decl(
+        pure_def(
+            CID_DPOW,
+            "dpow",
+            Term::arrow(nat(), Term::arrow(nat(), nat())),
+            Term::lam(
+                RoleSlot::Value,
+                nat(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_t1.clone(),
+                        vec![
+                            Term::lam(RoleSlot::Value, nat(), nat()),
+                            succ(zero()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    apps(Term::const_simple(CID_MUL), vec![Term::Var(0), Term::Var(3)]),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_fst : DPair0 DNat DNat -> DNat
+    env.add_decl(
+        pure_def(
+            CID_DUAL_FST,
+            "dual_fst",
+            Term::arrow(dual_ty.clone(), nat()),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                apps(
+                    pair_rec_t1.clone(),
+                    vec![
+                        nat(),
+                        nat(),
+                        Term::lam(RoleSlot::Value, dual_ty.clone(), nat()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(RoleSlot::Value, nat(), Term::Var(1)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_snd : DPair0 DNat DNat -> DNat
+    env.add_decl(
+        pure_def(
+            CID_DUAL_SND,
+            "dual_snd",
+            Term::arrow(dual_ty.clone(), nat()),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                apps(
+                    pair_rec_t1.clone(),
+                    vec![
+                        nat(),
+                        nat(),
+                        Term::lam(RoleSlot::Value, dual_ty.clone(), nat()),
+                        Term::lam(
+                            RoleSlot::Value,
+                            nat(),
+                            Term::lam(RoleSlot::Value, nat(), Term::Var(0)),
+                        ),
+                        Term::Var(0),
+                    ],
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_add : Dual -> Dual -> Dual
+    env.add_decl(
+        pure_def(
+            CID_DUAL_ADD,
+            "dual_add",
+            Term::arrow(dual_ty.clone(), Term::arrow(dual_ty.clone(), dual_ty.clone())),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                Term::lam(
+                    RoleSlot::Value,
+                    dual_ty.clone(),
+                    apps(
+                        pair_rec_t1.clone(),
+                        vec![
+                            nat(),
+                            nat(),
+                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    apps(
+                                        pair_rec_t1.clone(),
+                                        vec![
+                                            nat(),
+                                            nat(),
+                                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                                            Term::lam(
+                                                RoleSlot::Value,
+                                                nat(),
+                                                Term::lam(
+                                                    RoleSlot::Value,
+                                                    nat(),
+                                                    mk_dual(
+                                                        apps(Term::const_simple(CID_ADD), vec![Term::Var(3), Term::Var(1)]),
+                                                        apps(Term::const_simple(CID_ADD), vec![Term::Var(2), Term::Var(0)]),
+                                                    ),
+                                                ),
+                                            ),
+                                            Term::Var(2),
+                                        ],
+                                    ),
+                                ),
+                            ),
+                            Term::Var(1),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_mul : Dual -> Dual -> Dual
+    env.add_decl(
+        pure_def(
+            CID_DUAL_MUL,
+            "dual_mul",
+            Term::arrow(dual_ty.clone(), Term::arrow(dual_ty.clone(), dual_ty.clone())),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                Term::lam(
+                    RoleSlot::Value,
+                    dual_ty.clone(),
+                    apps(
+                        pair_rec_t1.clone(),
+                        vec![
+                            nat(),
+                            nat(),
+                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    nat(),
+                                    apps(
+                                        pair_rec_t1,
+                                        vec![
+                                            nat(),
+                                            nat(),
+                                            Term::lam(RoleSlot::Value, dual_ty.clone(), dual_ty.clone()),
+                                            Term::lam(
+                                                RoleSlot::Value,
+                                                nat(),
+                                                Term::lam(
+                                                    RoleSlot::Value,
+                                                    nat(),
+                                                    mk_dual(
+                                                        apps(Term::const_simple(CID_MUL), vec![Term::Var(3), Term::Var(1)]),
+                                                        apps(
+                                                            Term::const_simple(CID_ADD),
+                                                            vec![
+                                                                apps(Term::const_simple(CID_MUL), vec![Term::Var(3), Term::Var(0)]),
+                                                                apps(Term::const_simple(CID_MUL), vec![Term::Var(2), Term::Var(1)]),
+                                                            ],
+                                                        ),
+                                                    ),
+                                                ),
+                                            ),
+                                            Term::Var(2),
+                                        ],
+                                    ),
+                                ),
+                            ),
+                            Term::Var(1),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
+    // dual_pow : Dual -> DNat -> Dual
+    env.add_decl(
+        pure_def(
+            CID_DUAL_POW,
+            "dual_pow",
+            Term::arrow(dual_ty.clone(), Term::arrow(nat(), dual_ty.clone())),
+            Term::lam(
+                RoleSlot::Value,
+                dual_ty.clone(),
+                Term::lam(
+                    RoleSlot::Value,
+                    nat(),
+                    apps(
+                        nat_rec_t1,
+                        vec![
+                            Term::lam(RoleSlot::Value, nat(), dual_ty),
+                            mk_dual(succ(zero()), zero()),
+                            Term::lam(
+                                RoleSlot::Value,
+                                nat(),
+                                Term::lam(
+                                    RoleSlot::Value,
+                                    apps(Term::const_simple(CID_PAIR0), vec![nat(), nat()]),
+                                    apps(Term::const_simple(CID_DUAL_MUL), vec![Term::Var(0), Term::Var(3)]),
+                                ),
+                            ),
+                            Term::Var(0),
+                        ],
+                    ),
+                ),
+            ),
+        ),
+        budget,
+    )?;
+
     Ok(())
 }

@@ -4,11 +4,11 @@
   "grammar_version": "wen4_grammar_v1",
   "kernel_target": "daoli-kernel-v2 (DCERT\\x02 native 05/four-wall/yun/open-precond)",
   "trace_model": "FullGlyphDelta (lossless, arbitrarily nested structured ΔΦ · Δ信 · Δ变 · Δ子)",
-  "title": "文 4.0 五大体裁+Wave 1/2/3 无括号微语料基准清单（20 主语料 + 1 零故事词 α-同构对照）",
+  "title": "文 4.0 五大体裁+Wave 1/2/3+复合微分 无括号微语料基准清单（21 主语料 + 1 零故事词 α-同构对照）",
   "counts": {
-    "primary_corpus_count": 20,
+    "primary_corpus_count": 21,
     "alpha_isomorph_companion_count": 1,
-    "total_wen4_files": 21,
+    "total_wen4_files": 22,
     "genres": 5
   },
   "corpus": [
@@ -429,7 +429,27 @@
     },
     {
       "id": "C19",
-      "file": "19_causal_poset_spacelike_feedback.wen4",
+      "file": "19_general_composite_diff_chain.wen4",
+      "genre": "体裁五·通用无括号复合微分环与高阶偏导",
+      "title": "任意复合多项式微分、乘法展导、链式法则与二阶混偏导可换（零公理交换半环归约）",
+      "track": "Track A (Pure 理 S1 · 0 axioms)",
+      "expected_verdict": "定",
+      "expected_error_code": null,
+      "expected_walls": ["理"],
+      "expected_kernel_v2_route": "TrackA::DiffExpr -> zero-axiom DNat semiring normalization + export_v2_to_lean4",
+      "allows_lean_0ax_export": true,
+      "grammar_features": ["立定曰可微函", "以甲导…", "「…」括组", "幂", "高阶混偏导可换"],
+      "expected_four_accounts": {
+        "ΔΦ": ["四条通用复合微分律经 daoli-kernel-v2 与交换半环归约全过 -> 定"],
+        "Δ信": ["全浮点禁用，零公理半环正规形不合即报 E-WEN4-UNPROVABLE-GOAL 闭拒"],
+        "Δ变": ["多项式导·乘积展导·复合链式导·二阶混偏导可换全部导出零公理 Lean 4"],
+        "Δ子": ["可微函立定曰并立值域与一阶对偶函 w4_diff_val / w4_diff_dual，严格互锁"]
+      },
+      "key_state_roots": ["EnvRoot", "ClaimRoot", "GoalRoot", "ScaleRoot"]
+    },
+    {
+      "id": "C20",
+      "file": "20_causal_poset_spacelike_feedback.wen4",
       "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
       "title": "先隔因果偏序与互饲小增益闭环",
       "track": "Wave 1 (先/隔/互饲 · BigRat M-matrix)",
@@ -448,8 +468,8 @@
       "key_state_roots": ["CausalRoot", "ClaimRoot", "ScaleRoot", "GoalRoot"]
     },
     {
-      "id": "C20",
-      "file": "20_quantum_f6_noncommuting_backaction.wen4",
+      "id": "C21",
+      "file": "21_quantum_f6_noncommuting_backaction.wen4",
       "genre": "体裁五·开放条件纤维与 F5 有理随机耦合",
       "title": "F6 二次复扩域非对易扰测与溯复护栏",
       "track": "Wave 2 (F6 Exact Q(sqrt(2), i) · 对易/扰测/换位/序守/溯复)",

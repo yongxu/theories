@@ -18,6 +18,7 @@ extern crate alloc;
 pub mod arith_f3;
 pub mod ast;
 pub mod combinator;
+pub mod diff_expr;
 pub mod elab;
 pub mod error;
 pub mod lex;
