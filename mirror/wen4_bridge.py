@@ -241,7 +241,9 @@ def _replay_wen4_via_seed(
     wall = res.get("wall_taint") or {}
     return {
         "engine_mode": "LIVE_SEED_WASM_OP10",
-        "s2_wall_enforced": bool(wall.get("has_s2", False)) and not bool(wall.get("is_pure_s1", True)),
+        "s2_wall_enforced": bool(wall.get("has_s2", False) or wall.get("has_u", False))
+        and not bool(wall.get("is_pure_s1", True)),
+        "active_walls": list(wall.get("active_walls") or []),
         "frame_count": int(res.get("frame_count", len(res.get("frames") or []))),
         "state_digest64": str(res.get("state_digest64", "")),
         "verdict": res.get("verdict"),
