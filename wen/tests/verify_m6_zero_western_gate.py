@@ -6,7 +6,7 @@ Verifies:
 1. All 8 legacy bracketed Wen 3.0 directories are retired out of active `wen/` into
    `wen/history/wen3-archive/`, and active `wen/` (excluding `wen/history/` and the
    frozen `wen/examples/` v1 regression fixtures) contains 0 `.wen` files.
-2. All 43 active `.wen4` files (`16` corpus + `6` wen4-li + `6` wen4-meta + `3`
+2. All 46 active `.wen4` files (`19` corpus + `6` wen4-li + `6` wen4-meta + `3`
    wen4-seed-spec + `6` wen4-kernel + `6` wen4-compiler) satisfy strict `wen4_grammar_v1`
    hygiene: 0 Western brackets/ASCII, 0 retired tokens (`称/迭/略/谬/并证/本身` and
    standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
@@ -156,7 +156,7 @@ def main() -> int:
         stray_wen.append(str(p.relative_to(repo_root)))
     require(not stray_wen, f"Stray legacy .wen files in active wen/: {stray_wen}")
 
-    # 4. Verify all 43 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
+    # 4. Verify all 46 active `.wen4` files pass strict zero-Western/zero-retired/zero-bitgolf hygiene
     grammar = json.loads((wen_dir / "spec" / "wen4_grammar_v1.json").read_text(encoding="utf-8"))
     allowed_punct = set(grammar["allowed_punctuation"])
     forbidden_western = tuple(grammar["forbidden_western_tokens"]) + FORBIDDEN_EXTRA_TOKENS
@@ -165,7 +165,7 @@ def main() -> int:
         p for p in wen_dir.rglob("*.wen4")
         if p.relative_to(wen_dir).parts[0] not in ("history", "target")
     )
-    require(len(active_wen4) == 43, f"Expected exactly 43 active .wen4 files, found {len(active_wen4)}")
+    require(len(active_wen4) == 46, f"Expected exactly 46 active .wen4 files, found {len(active_wen4)}")
 
     total_lines = 0
     total_chars = 0
@@ -208,7 +208,7 @@ def main() -> int:
         "[PASS] verify_m6_zero_western_gate.py | "
         f"retired_wen3_dirs=8/8 (salvage={salvage_sha[:12]}) | "
         f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
-        f"active_wen4=43/43 (lines={total_lines} chars={total_chars}) | "
+        f"active_wen4=46/46 (lines={total_lines} chars={total_chars}) | "
         "0 Western/ASCII/retired/bit-golf/host-paths | "
         "root_clean=PASS | check_architecture=PASS | v1_anchors=INTACT"
     )
