@@ -5,7 +5,8 @@
 > - **Bracketless Classical「文 4.0」Goal Decoder, Elaborator & Turing Compiler**: `daoli-wen4-goal` (`#![no_std]`, zero elab/seed/smt dependency, native `"DGOAL\x02"`), `daoli-wen4-elab` (`"DCERT\x02"` covering all 16 corpus files & all 15 M3 modules / `155` theorems), and `daoli-wen4-exec` (Turing-complete `立运曰` → zero-import, zero-float `wasm32`, producing `wen4_kernel.wasm` `16,224 B` & `wen4_compiler_stage1.wasm` `11,112 B`).
 > - **Live Holographic Information-Flow Engine (`daoli-seed` & `daoli_seed_wasm.wasm`, `605,910 B`, `0` imports, `0` floats)**: `05` canon upgrade with compiler-enforced Delta-IS-Execution (`mod sealed_slab`), unbounded open `PrecondNode` DAG, lossless four-account `FullGlyphDelta` (`ΔΦ · Δ信 · Δ变 · Δ子` + recursive `ZoomSpan`), cross-scale `ZiRippleEngine`, exact `BigRat` `F5` (`混/并`), and offline four-pane [`web/wen4_workbench.html`](web/wen4_workbench.html) with read-only 71-glyph Kangxi radical lens ([`spec/kangxi_214_operators.json`](spec/kangxi_214_operators.json)).
 > - **27 Pure Bracketless Classical「文 4.0」Modules**: `wen4-li/` (6) · `wen4-meta/` (6 Wall-4 `理二 > 理一`) · `wen4-seed-spec/` (3) · `wen4-kernel/` (6) · `wen4-compiler/` (6) — `0` Western brackets/ASCII, `0` retired tokens, `0` fixed-bit compression.
-> - **Canonical Specs & Anchors**: [`spec/wen4_canon_05.json`](spec/wen4_canon_05.json) · [`spec/wen4_grammar_v1.json`](spec/wen4_grammar_v1.json) · [`proofs/Wen4TraceSoundness.lean`](proofs/Wen4TraceSoundness.lean) (`import Init`, `0`-ax) · [`../formal/Dao/Core/CoproductAndCovering.lean`](../formal/Dao/Core/CoproductAndCovering.lean) · [`../formal/Dao/Analysis/RationalStochasticSlice.lean`](../formal/Dao/Analysis/RationalStochasticSlice.lean) · [`DESIGN.md`](DESIGN.md) · [`WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`](WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [`wen-li/WENLI-SELF-VERIFICATION-REPORT.md`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md).
+> - **M6 Legacy Retirement & Salvage Anchor**: All 8 bracketed Wen 3.0 directories (`wen-li`, `wen-meta`, `wen-kernel`, `wen-compiler`, `wen-becoming`, `wen-ideal`, `wen-equivalence`, `wen-sitop`) are cleanly archived under [`history/wen3-archive/`](history/wen3-archive/README.md) (pre-retirement git snapshot at `refs/salvage/wen3-pre-retirement-20261210`), verified by [`tests/verify_m6_zero_western_gate.py`](tests/verify_m6_zero_western_gate.py) (`43/43` active `.wen4` files, `0` Western skeleton, `0` new root entries) and unified runner [`tests/run_wen4_all.mjs`](tests/run_wen4_all.mjs).
+> - **Canonical Specs & Anchors**: [`spec/wen4_canon_05.json`](spec/wen4_canon_05.json) · [`spec/wen4_grammar_v1.json`](spec/wen4_grammar_v1.json) · [`proofs/Wen4TraceSoundness.lean`](proofs/Wen4TraceSoundness.lean) (`import Init`, `0`-ax) · [`../formal/Dao/Core/CoproductAndCovering.lean`](../formal/Dao/Core/CoproductAndCovering.lean) · [`../formal/Dao/Analysis/RationalStochasticSlice.lean`](../formal/Dao/Analysis/RationalStochasticSlice.lean) · [`DESIGN.md`](DESIGN.md) · [`WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md`](WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) · [`history/wen3-archive/wen-li/WENLI-SELF-VERIFICATION-REPORT.md`](history/wen3-archive/wen-li/WENLI-SELF-VERIFICATION-REPORT.md).
 
 ---
 
@@ -45,7 +46,7 @@
 | **`wen4-li/` & `wen4-meta/` & `wen4-seed-spec/`** | **Wen 4.0 (`05` M3)** | Pure bracketless 4-law core (`6`), Wall-4 `理二 > 理一` self-proofs (`6`), & Seed specs (`3`) ([`verify_wen4_port.py`](wen4-li/verify_wen4_port.py)) | `15` modules (`1,658` lines, `155` main theorems / `134` sublemmas), `0` Western/ASCII/retired tokens, `6/6` Wall-4 strict stratification |
 | **`wen4-kernel/` & `wen4-compiler/`** | **Wen 4.0 (`05` M5)** | Pure bracketless self-hosted kernel (`6`, [`verify_wen4_kernel_src.py`](wen4-kernel/verify_wen4_kernel_src.py)) & 6-stage compiler (`6`, [`verify_wen4_compiler_src.py`](wen4-compiler/verify_wen4_compiler_src.py)) | `12` modules (`1,579` lines, `121` `立运曰` routines, `66/66` kernel-v2 + `43/43` compiler pipeline coverage) |
 | **`crates/daoli-kernel` (v1 frozen) & `daoli-goal/elab/core/stage0/smt`** | Phase 4A/4B + `WEN1–9` | Frozen v1 dual-referee anchor (`daoli_kernel_wasm.wasm`, `0` imports) + historical three-surface Wen 3.0 stack ([`STEP4.md`](STEP4.md), [`STEP6A.md`](STEP6A.md), [`STEP6B.md`](STEP6B.md)) | Permanent frozen v1 dual-referee & backward-compatible regression anchor |
-| **`wen-li/` · `wen-meta/` · `wen-becoming/` · `wen-ideal/` · `wen-kernel/` · `wen-compiler/`** | Wen 3.0 (`WEN5–9`, `WENLI1–5`) | Historical bracketed Wen 3.0 modules & WASM self-hosting archive ([`WENLI-SELF-VERIFICATION-REPORT.md`](wen-li/WENLI-SELF-VERIFICATION-REPORT.md), [`M4-SELF-PROOF-REPORT.md`](wen-meta/M4-SELF-PROOF-REPORT.md)) | Preserved intact for provenance and differential continuity |
+| **`history/wen3-archive/`** | Wen 3.0 Archive (M6) | Retired bracketed Wen 3.0 stack (`8` directories) ([`history/wen3-archive/README.md`](history/wen3-archive/README.md), [`WENLI-SELF-VERIFICATION-REPORT.md`](history/wen3-archive/wen-li/WENLI-SELF-VERIFICATION-REPORT.md), [`M4-SELF-PROOF-REPORT.md`](history/wen3-archive/wen-meta/M4-SELF-PROOF-REPORT.md)) | Preserved intact for provenance (`refs/salvage/wen3-pre-retirement-20261210`); zero active `.wen` leakage |
 
 ---
 
@@ -54,7 +55,13 @@
 Run from the repository root:
 
 ```sh
-# 1. Spec, 16-file micro-corpus, 15-module M3 port & 12-module M5 self-hosted source gates
+# 0. One-command unified Wen 4.0 M0–M6 full-stack acceptance suite
+node --no-maglev wen/tests/run_wen4_all.mjs
+# (Or run without the stage2==stage3 bootstrap step via: --skip-stage23)
+
+# 1. Architecture, M6 zero-Western retirement, spec, corpus, M3 port & M5 self-hosted source gates
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O formal/scripts/check_architecture.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/tests/verify_m6_zero_western_gate.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/spec/verify_wen4_spec.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/tests/wen4_corpus/verify_wen4_corpus.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen4-li/verify_wen4_port.py
@@ -75,7 +82,7 @@ node --no-maglev wen/tests/test_seed_engine_7gates.mjs --require-wasm
 node --no-maglev wen/tests/test_gate7_holdout.mjs
 node --no-maglev wen/tests/test_seed_workbench.mjs
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridge/test_seed_bridge_and_replayer.py
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest wen/referee-py/test_referee_py.py
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s wen/referee-py -p test_referee_py.py
 
 # 5. Launch the offline Wen 4.0 four-pane workbench locally (strict CSP + 71-glyph Kangxi lens)
 node wen/web/serve_local.mjs
@@ -95,7 +102,7 @@ For legacy Wen 3.0 (`WEN5–WEN9`, `WFB2`, `WENLI1–5`) regression suites (`EXA
 ```sh
 EXACT_LEAN=0 node --no-maglev wen/tests/run_all.mjs --only 24
 EXACT_LEAN=0 node --no-maglev wen/tests/run_all.mjs --tier inner
-EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen-li/verify_wen_li_self.py
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/history/wen3-archive/wen-li/verify_wen_li_self.py
 ```
 
 *(See [`tests/run_all.mjs`](tests/run_all.mjs), [`bridge/wasm_backend.py`](bridge/wasm_backend.py), [`bridge/seed_bridge.py`](bridge/seed_bridge.py), and [`referee-py/wen_witness_replay.py`](referee-py/wen_witness_replay.py) for Python integration entry points.)*
