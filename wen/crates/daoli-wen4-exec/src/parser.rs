@@ -8,6 +8,8 @@
 
 use alloc::boxed::Box;
 use alloc::collections::BTreeMap;
+use alloc::format;
+use core::cell::RefCell;
 use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
@@ -18,6 +20,7 @@ use crate::ast::{
 };
 use crate::error::ExecError;
 use crate::hygiene::check_wen4_hygiene;
+use crate::wasm_emit::{FallbackKind, FallbackRead};
 
 fn trim_punct(s: &str) -> &str {
     s.trim().trim_end_matches(&['。', '；', '，', '：', '、'][..])
@@ -325,6 +328,24 @@ struct ParseEnv<'a> {
     known_ctors: &'a BTreeMap<String, i64>,
     known_records: &'a BTreeMap<String, Vec<String>>,
     known_fns: &'a [String],
+    /// Diagnostics side channel: body clauses the structured parser stepped over without
+    /// producing any statement (they never reach the AST). Recording here does not change parsing.
+    skipped: RefCell<Vec<String>>,
+    /// Diagnostics side channel: expression fallbacks the AST no longer shows (record literal
+    /// padding/truncation, empty expressions). Recording here does not change parsing.
+    expr_fallbacks: RefCell<Vec<FallbackRead>>,
+    /// The outermost simple clause being parsed (context text for `EmptyExpr`), or empty.
+    cur_clause: RefCell<String>,
+}
+
+impl ParseEnv<'_> {
+    fn note_fallback(&self, kind: FallbackKind, text: String) {
+        self.expr_fallbacks.borrow_mut().push(FallbackRead {
+            kind,
+            text,
+            fresh_slot: false,
+        });
+    }
 }
 
 /// Split a `立运曰` body into `(indent, clause)` entries at `；` / `。` / line-ending `：`,
@@ -425,6 +446,9 @@ pub fn parse_expr(raw: &str, known_ctors: &BTreeMap<String, i64>, known_fns: &[S
         known_ctors,
         known_records: &empty_recs,
         known_fns,
+        skipped: RefCell::new(Vec::new()),
+        expr_fallbacks: RefCell::new(Vec::new()),
+        cur_clause: RefCell::new(String::new()),
     };
     parse_expr_env(raw, &env)
 }
@@ -432,6 +456,8 @@ pub fn parse_expr(raw: &str, known_ctors: &BTreeMap<String, i64>, known_fns: &[S
 fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
     let s = trim_punct(raw);
     if s.is_empty() {
+        let ctx = env.cur_clause.borrow().clone();
+        env.note_fallback(FallbackKind::EmptyExpr, ctx);
         return ExecExpr::IntLit(0);
     }
 
@@ -470,16 +496,28 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
                 let mut field_map: BTreeMap<&str, ExecExpr> = BTreeMap::new();
                 for part in init_s.split('、') {
                     if let Some((fn_s, val_s)) = part.trim().split_once('同') {
-                        field_map.insert(fn_s.trim(), parse_expr_env(val_s, env));
+                        let fname = fn_s.trim();
+                        let known = field_names.iter().any(|f| f == fname);
+                        let val = parse_expr_env(val_s, env);
+                        if !known || field_map.insert(fname, val).is_some() {
+                            env.note_fallback(
+                                FallbackKind::RecordTruncate,
+                                format!("{}之{}", rec_name, fname),
+                            );
+                        }
+                    } else {
+                        env.note_fallback(
+                            FallbackKind::RecordTruncate,
+                            format!("{}之{}", rec_name, part.trim()),
+                        );
                     }
                 }
                 let mut values = Vec::with_capacity(field_names.len());
                 for fname in field_names {
-                    values.push(
-                        field_map
-                            .remove(fname.as_str())
-                            .unwrap_or(ExecExpr::IntLit(0)),
-                    );
+                    values.push(field_map.remove(fname.as_str()).unwrap_or_else(|| {
+                        env.note_fallback(FallbackKind::RecordPad, format!("{}之{}", rec_name, fname));
+                        ExecExpr::IntLit(0)
+                    }));
                 }
                 return ExecExpr::RecordLit {
                     record: rec_name.to_string(),
@@ -510,6 +548,14 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
                 .into_iter()
                 .map(|a| parse_expr_env(&a, env))
                 .collect();
+            if values.len() != field_names.len() {
+                let kind = if values.len() < field_names.len() {
+                    FallbackKind::RecordPad
+                } else {
+                    FallbackKind::RecordTruncate
+                };
+                env.note_fallback(kind, format!("{}:{}/{}", head, values.len(), field_names.len()));
+            }
             values.resize(field_names.len(), ExecExpr::IntLit(0));
             return ExecExpr::RecordLit {
                 record: head.to_string(),
@@ -843,6 +889,18 @@ fn split_once_unquoted<'a>(s: &'a str, pat: &str) -> Option<(&'a str, &'a str)> 
 
 /// Parse a sequence of simple comma-separated statements (e.g. `令左器为甲数，令右器为乙数`).
 fn parse_simple_stmts(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
+    let outermost = env.cur_clause.borrow().is_empty();
+    if outermost {
+        *env.cur_clause.borrow_mut() = clause.trim().to_string();
+    }
+    let out = parse_simple_stmts_inner(clause, env);
+    if outermost {
+        env.cur_clause.borrow_mut().clear();
+    }
+    out
+}
+
+fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
     let mut out = Vec::new();
     let trimmed = clause.trim();
     if trimmed.is_empty() {
@@ -1116,6 +1174,11 @@ fn parse_branch_block(
                 if !prefix_s.trim().is_empty() {
                     body.extend(parse_simple_stmts(prefix_s, env));
                 }
+                if loop_part.split_once("乃止：").is_none() {
+                    env.skipped
+                        .borrow_mut()
+                        .push(format!("循至{}", loop_part.trim()));
+                }
                 if let Some((stop_s, inline_tail)) = loop_part.split_once("乃止：") {
                     let stop_cond = parse_expr_env(stop_s, env);
                     let loop_body = if !inline_tail.trim().is_empty() {
@@ -1160,21 +1223,44 @@ fn parse_branch_block(
             continue;
         }
         // Unexpected non-arm clause inside branch: skip cleanly to avoid stalling
+        env.skipped.borrow_mut().push(text.to_string());
         *pos += 1;
     }
 
     ExecStmt::Branch { subject, arms }
 }
 
+/// Per-`立运曰` side information recorded while parsing, aligned with `ParsedModule::exec_fns`.
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub(crate) struct ParseTrace {
+    /// Index into the `sources` slice of the file each routine came from.
+    pub fn_sources: Vec<usize>,
+    /// Body clauses consumed without producing any statement (absent from the AST).
+    pub fn_skipped: Vec<Vec<String>>,
+    /// Expression fallbacks recorded by the parser (record padding/truncation, empty expressions).
+    pub fn_expr_fallbacks: Vec<Vec<FallbackRead>>,
+}
+
 /// Parse one or more pure bracketless Wen 4.0 source files into a unified `ParsedModule`.
 pub fn parse_wen4_sources(sources: &[(&str, &str)]) -> Result<ParsedModule, ExecError> {
-    let mut module = ParsedModule::default();
-    let mut raw_blocks: Vec<String> = Vec::new();
+    parse_wen4_sources_traced(sources).map(|(module, _)| module)
+}
 
-    for &(mod_name, src) in sources {
+/// Same parse as [`parse_wen4_sources`], plus the per-routine [`ParseTrace`].
+pub(crate) fn parse_wen4_sources_traced(
+    sources: &[(&str, &str)],
+) -> Result<(ParsedModule, ParseTrace), ExecError> {
+    let mut module = ParsedModule::default();
+    let mut trace = ParseTrace::default();
+    let mut raw_blocks: Vec<String> = Vec::new();
+    let mut block_sources: Vec<usize> = Vec::new();
+
+    for (src_idx, &(mod_name, src)) in sources.iter().enumerate() {
         check_wen4_hygiene(src)?;
         module.module_names.push(mod_name.to_string());
-        raw_blocks.extend(split_top_level(src)?);
+        let blocks = split_top_level(src)?;
+        block_sources.extend(core::iter::repeat(src_idx).take(blocks.len()));
+        raw_blocks.extend(blocks);
     }
 
     // Pass 1: collect records, ADTs (with deterministic constructor tags), and `立运曰` function names.
@@ -1236,10 +1322,13 @@ pub fn parse_wen4_sources(sources: &[(&str, &str)]) -> Result<ParsedModule, Exec
         known_ctors: &known_ctors,
         known_records: &known_records,
         known_fns: &known_fns,
+        skipped: RefCell::new(Vec::new()),
+        expr_fallbacks: RefCell::new(Vec::new()),
+        cur_clause: RefCell::new(String::new()),
     };
 
     // Pass 2: parse all `立运曰`, `立律曰`, and Track C `辞曰`/`闻曰`/`愿曰` blocks.
-    for blk in &raw_blocks {
+    for (blk_idx, blk) in raw_blocks.iter().enumerate() {
         if let Some(rest) = blk.strip_prefix("立运曰") {
             let (head, body_with_end) = rest.split_once('：').ok_or_else(|| {
                 ExecError::SyntaxError {
@@ -1259,7 +1348,18 @@ pub fn parse_wen4_sources(sources: &[(&str, &str)]) -> Result<ParsedModule, Exec
                 .unwrap_or(body_with_end.trim_end());
             let clauses = split_body_clauses(body_raw);
             let mut pos = 0usize;
+            env.skipped.borrow_mut().clear();
+            env.expr_fallbacks.borrow_mut().clear();
+            env.cur_clause.borrow_mut().clear();
             let body = parse_stmt_stream(&clauses, &mut pos, &env, 0);
+            let mut skipped = core::mem::take(&mut *env.skipped.borrow_mut());
+            // A top-level `合归` (or anything after it) ends the stream early; the rest is never parsed.
+            skipped.extend(clauses[pos..].iter().map(|cl| cl.text.trim().to_string()));
+            trace.fn_sources.push(block_sources[blk_idx]);
+            trace.fn_skipped.push(skipped);
+            trace
+                .fn_expr_fallbacks
+                .push(core::mem::take(&mut *env.expr_fallbacks.borrow_mut()));
             module.exec_fns.push(ExecFnDecl {
                 name: name_s.to_string(),
                 params,
@@ -1334,5 +1434,5 @@ pub fn parse_wen4_sources(sources: &[(&str, &str)]) -> Result<ParsedModule, Exec
         }
     }
 
-    Ok(module)
+    Ok((module, trace))
 }
