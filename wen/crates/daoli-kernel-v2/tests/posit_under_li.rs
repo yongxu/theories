@@ -274,9 +274,9 @@ fn host_bridge_cone_is_never_a_pure_badge() {
 }
 
 /// A pure `viaParent : Nat := Nat.zero` whose precondition refines `parent`.
-fn refining_def(parent: ConstId) -> DeclInputV2 {
+fn refining_def(id: ConstId, parent: ConstId) -> DeclInputV2 {
     DeclInputV2::Def {
-        id: ROOT,
+        id,
         name: "viaParent".into(),
         level_params: 0,
         level_constraints: vec![],
@@ -311,7 +311,7 @@ fn verify_refining(decls: Vec<DeclInputV2>, parent: ConstId) -> Result<VerifiedC
 fn refinement_parent_is_in_the_badge_cone() {
     let nat = Term::const_simple(NAT);
     // A host bridge, reached only through the parent edge.
-    let decls = vec![nat_decl(), host(nat.clone()), refining_def(BRIDGE)];
+    let decls = vec![nat_decl(), host(nat.clone()), refining_def(ROOT, BRIDGE)];
     let env = add_all(&decls).unwrap();
     assert!(!env.get(ROOT).unwrap().uses_host_analysis);
     assert!(!env_root_pure_badge(&env, ROOT, &mut KernelBudget::default()));
@@ -320,7 +320,7 @@ fn refinement_parent_is_in_the_badge_cone() {
     assert!(!v.is_pure_badge());
 
     // A tainted posit (验 [S2]) as the parent.
-    let decls = vec![nat_decl(), analogy("observedParent", WallTaint::s2(), nat.clone()), refining_def(BRIDGE)];
+    let decls = vec![nat_decl(), analogy("observedParent", WallTaint::s2(), nat.clone()), refining_def(ROOT, BRIDGE)];
     let env = add_all(&decls).unwrap();
     assert!(!env_root_pure_badge(&env, ROOT, &mut KernelBudget::default()));
     let v = verify_refining(decls, BRIDGE).unwrap();
@@ -328,8 +328,47 @@ fn refinement_parent_is_in_the_badge_cone() {
     assert!(!v.is_pure_badge());
 
     // Control: a pure, inhabited parent leaves the badge pure.
-    let decls = vec![nat_decl(), analogy("pureParent", WallTaint::pure_s1(), nat.clone()), refining_def(BRIDGE)];
+    let decls = vec![nat_decl(), analogy("pureParent", WallTaint::pure_s1(), nat.clone()), refining_def(ROOT, BRIDGE)];
     let env = add_all(&decls).unwrap();
     assert!(env_root_pure_badge(&env, ROOT, &mut KernelBudget::default()));
     assert!(verify_refining(decls, BRIDGE).unwrap().is_pure_badge());
+}
+
+/// Only the original execution body names the helper. Its value, the total
+/// replacement and the rank evidence are all free of host constants.
+#[test]
+fn promoted_badge_follows_the_original_body_through_a_refinement() {
+    const HELPER: ConstId = 21;
+    let nat = Term::const_simple(NAT);
+    let empty = Term::const_simple(EMPTY);
+    let promoted = DeclInputV2::ExecDecl {
+        id: ROOT,
+        name: "promoted".into(),
+        level_params: 0,
+        level_constraints: vec![],
+        taint: WallTaint::eff(),
+        precond: PrecondHeader::top(),
+        ty: nat.clone(),
+        exec_body: Term::const_simple(HELPER),
+        rank_proof: Some(RankProof {
+            total_val: Term::const_simple(NAT_ZERO),
+            rank_fn: Term::lam(RoleSlot::Value, nat.clone(), Term::Var(0)),
+            descent_prop: Term::pi(RoleSlot::Value, empty.clone(), empty.clone()),
+            descent_proof: Term::lam(RoleSlot::Value, empty, Term::Var(0)),
+        }),
+    };
+    for (parent, pure) in [
+        (host(nat.clone()), false),
+        (analogy("pureParent", WallTaint::pure_s1(), nat.clone()), true),
+    ] {
+        let decls = vec![empty_prop(), nat_decl(), parent, refining_def(HELPER, BRIDGE), promoted.clone()];
+        let v = verify(decls, WallTaint::pure_s1(), nat.clone()).unwrap();
+        assert!(!v.env.get(HELPER).unwrap().uses_host_analysis);
+        assert_eq!(v.is_pure_badge(), pure);
+        assert_eq!(env_root_pure_badge(&v.env, ROOT, &mut KernelBudget::default()), pure);
+        if pure {
+            let lean = export_v2_to_lean4(&v.env, ROOT, &mut KernelBudget::default()).unwrap();
+            assert!(lean.contains("def viaParent"), "missing original execution dependency");
+        }
+    }
 }

@@ -1,20 +1,21 @@
 //! Kernel-v2 parity: DCERTv2 certificates checked against face-band goals, and
 //! the gated Lean 4 export.
 
-use alloc::collections::BTreeSet;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::string::String;
 use alloc::vec::Vec;
 
+use daoli_kernel_v2::dcert::verify_dcert_v2_against_goal_with;
 use daoli_kernel_v2::{
     check_term_is_sort, encode_dcert_v2, export_v2_to_lean4, is_def_eq_with_ctx,
-    verify_dcert_v2_against_goal, CertBundleV2, ConstId, Env, GoalFrameV2, KernelBudget,
+    level_is_always_zero, CertBundleV2, ConstId, Env, GoalFrameV2, KernelBudget,
     KernelErrorV2, Level, PrecondHeader, Term, VerifiedCertV2, WallTaint,
 };
 use daoli_wen_li::Xing;
-use daoli_wen_ti::{FaceId, ItemIdx, Reach};
+use daoli_wen_ti::{FaceId, ItemIdx, Reach, Role};
 
 use crate::error::RefereeError;
-use crate::linearize::{fetch, linearize_with, measure, Limits, Linearization, Tr};
+use crate::linearize::{fetch, linearize_with, measure, InductiveSignature, Limits, Linearization, Tr};
 use crate::names::SymbolNames;
 use crate::source::ZiSource;
 
@@ -75,7 +76,7 @@ pub fn face_goal<S: ZiSource + ?Sized>(
 }
 
 /// Encode the whole linearization as one `DCERT\x02` rooted at `goal.root_id`,
-/// verify it against `goal`, then re-check inductive signatures.
+/// check the inductive signatures, and verify the root against the face goal.
 fn certify(
     linear: &Linearization,
     goal: &GoalFrameV2,
@@ -83,7 +84,9 @@ fn certify(
 ) -> Result<(Vec<u8>, VerifiedCertV2), RefereeError> {
     let bundle = CertBundleV2 { root_id: goal.root_id, decls: linear.decls.clone() };
     let bytes = encode_dcert_v2(&bundle, budget)?;
-    let verified = verify_dcert_v2_against_goal(&bytes, goal, budget)?;
+    let verified = verify_dcert_v2_against_goal_with(&bytes, goal, budget, |env, budget| {
+        check_signatures(env, &linear.sig_checks, budget)
+    })?;
     if verified.root_id != goal.root_id {
         return Err(RefereeError::RootMismatch { expected: goal.root_id, got: verified.root_id });
     }
@@ -92,32 +95,49 @@ fn certify(
     if !verified.is_pure_badge() {
         return Err(RefereeError::ImpureRoot { id: verified.root_id });
     }
-    for (id, sig) in &linear.sig_checks {
-        let d = verified.env.get(*id).ok_or(RefereeError::SignatureMismatch { id: *id })?;
+    Ok((bytes, verified))
+}
+
+fn check_signatures(
+    env: &Env,
+    checks: &[InductiveSignature],
+    budget: &mut KernelBudget,
+) -> Result<(), RefereeError> {
+    if checks.is_empty() {
+        return Ok(());
+    }
+    let positions: BTreeMap<ConstId, usize> =
+        env.decl_order().iter().enumerate().map(|(pos, &id)| (id, pos)).collect();
+    for InductiveSignature { id, sig, role } in checks {
+        let mismatch = RefereeError::SignatureMismatch { id: *id };
+        let d = env.get(*id).ok_or(mismatch.clone())?;
         // The separate signature is itself a closed type (as daoli-wen-li checks), before it
         // is compared with the admitted arity: definitional equality alone can erase an
         // ill-typed part (`let x : Nat := Type in Type` ζ-reduces to `Type`). A budget error
         // passes through; any other failure is a signature mismatch.
         //
         // daoli-wen-li checks it in the environment before the item, with the item's level
-        // parameters in scope. `verified.env` holds the whole unit, so first require that the
+        // parameters in scope. `env` holds the whole unit, so first require that the
         // signature names only declarations admitted strictly before the item and only level
         // parameters below the item's count. Admission only appends and every admitted
         // declaration's cone is earlier still, so on such a term checking in the whole
         // environment is checking in the prefix.
-        if !sig_within_prefix(&verified.env, *id, d.level_params, sig, budget)? {
-            return Err(RefereeError::SignatureMismatch { id: *id });
+        if !sig_within_prefix(&positions, *id, d.level_params, sig, budget)? {
+            return Err(mismatch);
         }
-        match check_term_is_sort(&verified.env, &[], sig, budget) {
-            Ok(_) => {}
+        let sort = match check_term_is_sort(env, &[], sig, budget) {
+            Ok(sort) => sort,
             Err(e) if is_budget_error(&e) => return Err(e.into()),
-            Err(_) => return Err(RefereeError::SignatureMismatch { id: *id }),
+            Err(_) => return Err(mismatch),
+        };
+        if *role == Role::Lv && !level_is_always_zero(&sort, budget)? {
+            return Err(mismatch);
         }
-        if !is_def_eq_with_ctx(&verified.env, &[], &d.ty, sig, budget)? {
-            return Err(RefereeError::SignatureMismatch { id: *id });
+        if !is_def_eq_with_ctx(env, &[], &d.ty, sig, budget)? {
+            return Err(mismatch);
         }
     }
-    Ok((bytes, verified))
+    Ok(())
 }
 
 fn is_budget_error(e: &KernelErrorV2) -> bool {
@@ -133,17 +153,15 @@ fn is_budget_error(e: &KernelErrorV2) -> bool {
 /// True iff every constant `sig` names was admitted strictly before `item` in `env`'s
 /// declaration order, and every universe level in it is in scope of `level_params`.
 fn sig_within_prefix(
-    env: &Env,
+    positions: &BTreeMap<ConstId, usize>,
     item: ConstId,
     level_params: u32,
     sig: &Term,
     budget: &mut KernelBudget,
 ) -> Result<bool, RefereeError> {
-    let order = env.decl_order();
-    let Some(item_pos) = order.iter().position(|&c| c == item) else {
+    let Some(item_pos) = positions.get(&item) else {
         return Ok(false);
     };
-    let earlier: BTreeSet<ConstId> = order[..item_pos].iter().copied().collect();
     let level_ok = |l: &Level, budget: &mut KernelBudget| -> Result<bool, RefereeError> {
         match l.check_scope(level_params, budget) {
             Ok(()) => Ok(true),
@@ -163,7 +181,7 @@ fn sig_within_prefix(
             }
             Term::Var(_) => {}
             Term::Const(c, lvls) => {
-                if !earlier.contains(c) {
+                if !positions.get(c).is_some_and(|pos| pos < item_pos) {
                     return Ok(false);
                 }
                 for l in lvls {
@@ -288,7 +306,17 @@ pub fn verify_unit_cone<S: ZiSource + ?Sized>(
     targets: &[FaceId],
     names: Option<&SymbolNames>,
 ) -> Result<ConeVerdict, RefereeError> {
-    let linear = linearize_with(src, targets, names, &Limits::default())?;
+    verify_unit_cone_with(src, targets, names, &Limits::default())
+}
+
+/// [`verify_unit_cone`] with caller-supplied linearization limits.
+pub fn verify_unit_cone_with<S: ZiSource + ?Sized>(
+    src: &S,
+    targets: &[FaceId],
+    names: Option<&SymbolNames>,
+    limits: &Limits,
+) -> Result<ConeVerdict, RefereeError> {
+    let linear = linearize_with(src, targets, names, limits)?;
     let mut seen = BTreeSet::new();
     let mut goals = Vec::new();
     for &face in targets {

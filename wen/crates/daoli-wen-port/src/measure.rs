@@ -6,18 +6,18 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::time::{Duration, Instant};
 
 use daoli_kernel_v2::{
-    encode_dcert_v2, is_def_eq_with_ctx, verify_dcert_v2_against_goal, CertBundleV2, ConstId, DeclKindV2, DeclV2,
+    is_def_eq_with_ctx, ConstId, DeclKindV2, DeclV2,
     Env, PrecondHeader, RoleSlot, Term,
 };
 use daoli_wen4_elab::ElabReport;
 use daoli_wen_li::{WenLiLaw, Xing};
 use daoli_wen_referee::{
-    face_goal, generous_budget, linearize_with, verify_unit_cone, ConeVerdict, ItemConsts, ItemGoal, Limits,
+    generous_budget, verify_unit_cone, ConeVerdict, ItemConsts, Limits,
     RefereeError,
 };
 use daoli_wen_skin::classical::unit_signatures_to_classical;
 use daoli_wen_skin::{CtorNames, DualName, ItemNames, SkinSideTable, UnitNames};
-use daoli_wen_ti::{FaceId, ItemIdx, Reach, Store, Wall};
+use daoli_wen_ti::{FaceId, ItemIdx, Store, Wall};
 
 use crate::corpus::{is_prelude, primary_id, theorem_keys, Corpus, Prelude};
 use crate::port::{PortState, Refusal, Status, UnitRecord};
@@ -376,51 +376,14 @@ pub fn raised_limits() -> Limits {
     Limits { max_term_size: d.max_term_size * 16, max_total_size: d.max_total_size * 16, ..d }
 }
 
-/// `verify_unit_cone` under other limits. The referee exposes no such entry point; this is its
-/// `verify_unit_cone` and `certify` (`daoli-wen-referee/src/verify.rs`) rebuilt from public
-/// pieces: `linearize_with`, `face_goal`, and kernel-v2's certificate encoder and verifier.
+/// Verify one unit with the referee's usual checks and the supplied limits.
 pub fn verify_unit_cone_with(
     store: &Store<Xing, WenLiLaw>,
     face: FaceId,
     limits: &Limits,
 ) -> Result<ConeVerdict, String> {
-    let e = |x: &dyn core::fmt::Debug| scrub_faces(&format!("{:?}", x));
-    let linear = linearize_with(store, &[face], None, limits).map_err(|x| e(&x))?;
-    let zi = store.get(face).ok_or("unit not in store")?;
-    let mut goals = Vec::new();
-    for (i, m) in zi.items().iter().enumerate() {
-        if m.reach == Reach::Out {
-            let item = ItemIdx(i as u16);
-            goals.push((item, face_goal(store, &linear, face, item).map_err(|x| e(&x))?));
-        }
-    }
-    let (_, root_goal) = goals.last().ok_or("no Out item")?;
-    let mut budget = generous_budget();
-    let bundle = CertBundleV2 { root_id: root_goal.root_id, decls: linear.decls.clone() };
-    let bytes = encode_dcert_v2(&bundle, &mut budget).map_err(|x| e(&x))?;
-    let verified = verify_dcert_v2_against_goal(&bytes, root_goal, &mut budget).map_err(|x| e(&x))?;
-    if verified.root_id != root_goal.root_id || !verified.root_taint.is_pure_s1() || verified.uses_host_analysis {
-        return Err(String::from("impure or wrong root"));
-    }
-    for (id, sig) in &linear.sig_checks {
-        let d = verified.env.get(*id).ok_or("signature missing")?;
-        if !is_def_eq_with_ctx(&verified.env, &[], &d.ty, sig, &mut budget).map_err(|x| e(&x))? {
-            return Err(format!("SignatureMismatch {{ id: {id} }}"));
-        }
-    }
-    let mut out = Vec::new();
-    for (item, g) in &goals {
-        let d = verified.env.get(g.root_id).ok_or("goal missing")?;
-        if d.level_params != g.expected_level_params
-            || !d.taint.is_pure_s1()
-            || d.uses_host_analysis
-            || !is_def_eq_with_ctx(&verified.env, &[], &d.ty, &g.expected_ty, &mut budget).map_err(|x| e(&x))?
-        {
-            return Err(format!("SignatureMismatch {{ id: {} }}", g.root_id));
-        }
-        out.push(ItemGoal { face, item: *item, id: g.root_id, name: d.name.clone() });
-    }
-    Ok(ConeVerdict { linear, root_id: root_goal.root_id, cert_bytes: bytes, verified, goals: out })
+    daoli_wen_referee::verify_unit_cone_with(store, &[face], None, limits)
+        .map_err(|e| scrub_faces(&format!("{e:?}")))
 }
 
 /// Second key and faithfulness for one pure unit.

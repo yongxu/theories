@@ -250,6 +250,8 @@ pub enum DeclKindV2 {
     },
     /// Kernel-verified promoted execution declaration (`用`, `Totality::Total`, `has_eff = false`).
     PromotedExec {
+        /// Retained for dependency walks. Reduction uses the checked total value.
+        exec_body: Term,
         val: Term,
         rank_fn: Term,
         descent_prop: Term,
@@ -464,12 +466,14 @@ impl Env {
                     collect_term_const_ids(proof, &mut cone, &mut work, budget)?;
                 }
                 DeclKindV2::PromotedExec {
+                    exec_body,
                     val,
                     rank_fn,
                     descent_prop,
                     descent_proof,
                 } => {
                     collect_term_const_ids(val, &mut cone, &mut work, budget)?;
+                    collect_term_const_ids(exec_body, &mut cone, &mut work, budget)?;
                     collect_term_const_ids(rank_fn, &mut cone, &mut work, budget)?;
                     collect_term_const_ids(descent_prop, &mut cone, &mut work, budget)?;
                     collect_term_const_ids(descent_proof, &mut cone, &mut work, budget)?;
@@ -937,6 +941,7 @@ impl Env {
                             stratum: None,
                             ty,
                             kind: DeclKindV2::PromotedExec {
+                                exec_body,
                                 val: rp.total_val,
                                 rank_fn: rp.rank_fn,
                                 descent_prop: rp.descent_prop,

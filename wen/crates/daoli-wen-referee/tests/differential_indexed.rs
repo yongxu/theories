@@ -198,13 +198,13 @@ impl U {
     }
     /// An inductive whose item signature `sig` is supplied separately from its arity
     /// (`ind` uses the arity's own node as the signature).
-    fn ind_sig(&mut self, univ: u8, num_params: u16, sig: N, arity: N, ctors: Vec<N>) -> u16 {
+    fn ind_sig(&mut self, role: Role, univ: u8, num_params: u16, sig: N, arity: N, ctors: Vec<N>) -> u16 {
         let s = self.c(&sig);
         let a = self.c(&arity);
         let cs: Vec<Local> = ctors.iter().map(|t| self.c(t)).collect();
         self.tag += 1;
         let b = self.y.push_node(Xing::Ind { tag: self.tag, num_params, arity: a, ctor_tys: cs.into() });
-        self.item(Role::Ti, univ, s, Body::Shown(b))
+        self.item(role, univ, s, Body::Shown(b))
     }
     fn def(&mut self, sig: N, val: N) -> u16 {
         self.def_u(0, sig, val)
@@ -1984,7 +1984,7 @@ fn lit_shifted_params_under_inner_binder_accepted_by_both() {
 /// and `d : Type := K` after it. Returns the unit, `K`'s item and `d`'s.
 fn ill_typed_sig_case(sig: N) -> (CandidateZi<Xing>, u16, u16) {
     let mut u = prefix();
-    let kk = u.ind_sig(0, 0, sig, ty(), vec![s()]);
+    let kk = u.ind_sig(Role::Ti, 0, 0, sig, ty(), vec![s()]);
     let d = u.def(ty(), N::I(kk, vec![]));
     (u.close(), kk, d)
 }
@@ -1999,6 +1999,35 @@ fn sig_ill_typed_let_refused_by_both() {
             assert_eq!(k, Err(RefereeError::SignatureMismatch { id }), "kernel-v2 at K");
         } else {
             assert!(matches!(k, Err(RefereeError::SignatureMismatch { .. })), "kernel-v2 at d: {k:?}");
+        }
+    }
+}
+
+/// The public goal reads the same malformed signature when K is the root.
+#[test]
+fn sig_invalid_application_is_a_signature_mismatch_for_either_root() {
+    let (c, kk, d) = ill_typed_sig_case(ap(prop(), vec![prop()]));
+    assert_eq!(wen_li(&c), Err(Rejection { item: Some(ItemIdx(kk)), error: LiError::NotAFunction }));
+    let (at_k, id, _) = kernel(&c, kk);
+    let (at_d, _, _) = kernel(&c, d);
+    let mismatch = Err(RefereeError::SignatureMismatch { id });
+    assert_eq!([at_k, at_d], [mismatch.clone(), mismatch]);
+}
+
+#[test]
+fn sig_law_inductive_requires_a_proposition() {
+    for sig in [let_("P", ty(), prop(), ty()), ty()] {
+        for role in [Role::Ti, Role::Lv] {
+            let mut u = U::new();
+            let kk = u.ind_sig(role, 0, 0, sig.clone(), ty(), vec![s()]);
+            let c = u.close();
+            if role == Role::Ti {
+                both_accept(&c, kk);
+            } else {
+                assert_eq!(wen_li(&c), Err(Rejection { item: Some(ItemIdx(kk)), error: LiError::LvNotProp }));
+                let (k, id, _) = kernel(&c, kk);
+                assert_eq!(k, Err(RefereeError::SignatureMismatch { id }));
+            }
         }
     }
 }

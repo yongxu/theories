@@ -75,6 +75,14 @@ pub struct ItemConsts {
     pub role: Role,
 }
 
+/// An inductive item signature with an obligation beyond kernel arity admission.
+#[derive(Clone, Debug)]
+pub struct InductiveSignature {
+    pub id: ConstId,
+    pub sig: Term,
+    pub role: Role,
+}
+
 /// A cone of units as kernel-v2 declarations, dependencies first.
 #[derive(Clone, Debug)]
 pub struct Linearization {
@@ -84,9 +92,8 @@ pub struct Linearization {
     pub decls: Vec<DeclInputV2>,
     /// `(FaceId, ItemIdx) ↦` constants, for every item of every unit.
     pub items: BTreeMap<(FaceId, ItemIdx), ItemConsts>,
-    /// Inductives whose signature node differs from their arity node:
-    /// `(ind id, translated signature)`, checked ≡ after verification.
-    pub sig_checks: Vec<(ConstId, Term)>,
+    /// Separate signatures and law-role families, checked before goal conversion.
+    pub sig_checks: Vec<InductiveSignature>,
     /// Sum of the tree sizes of all emitted terms.
     pub total_size: u64,
     pub limits: Limits,
@@ -198,7 +205,9 @@ pub fn linearize_with<S: ZiSource + ?Sized>(
                         ty: tr.term(ct, item, Some(&self_ind))?,
                     });
                 }
-                let sig_check = (sig != ty).then_some((id, sig));
+                if sig != ty || meta.role == Role::Lv {
+                    lin.sig_checks.push(InductiveSignature { id, sig, role: meta.role });
+                }
                 lin.decls.push(DeclInputV2::Inductive(InductiveInputV2 {
                     id,
                     name: name.clone(),
@@ -213,7 +222,6 @@ pub fn linearize_with<S: ZiSource + ?Sized>(
                     rec_id: rec,
                     rec_name: format!("{}.rec", name),
                 }));
-                lin.sig_checks.extend(sig_check);
                 ItemConsts {
                     face,
                     item,

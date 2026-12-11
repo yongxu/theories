@@ -425,12 +425,14 @@ pub(crate) fn collect_cone(
                 collect_term_consts(proof, &mut seen, &mut work, budget)?;
             }
             DeclKindV2::PromotedExec {
+                exec_body,
                 val,
                 rank_fn,
                 descent_prop,
                 descent_proof,
             } => {
                 collect_term_consts(val, &mut seen, &mut work, budget)?;
+                collect_term_consts(exec_body, &mut seen, &mut work, budget)?;
                 collect_term_consts(rank_fn, &mut seen, &mut work, budget)?;
                 collect_term_consts(descent_prop, &mut seen, &mut work, budget)?;
                 collect_term_consts(descent_proof, &mut seen, &mut work, budget)?;

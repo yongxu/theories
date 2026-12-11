@@ -1191,12 +1191,24 @@ pub fn verify_dcert_v2_against_goal(
     goal: &GoalFrameV2,
     budget: &mut KernelBudget,
 ) -> Result<VerifiedCertV2, KernelErrorV2> {
+    verify_dcert_v2_against_goal_with(cert_bytes, goal, budget, |_, _| Ok(()))
+}
+
+/// As [`verify_dcert_v2_against_goal`], with an additional check in the admitted
+/// environment before the goal is used in conversion. The check can only refuse.
+pub fn verify_dcert_v2_against_goal_with<E: From<KernelErrorV2>>(
+    cert_bytes: &[u8],
+    goal: &GoalFrameV2,
+    budget: &mut KernelBudget,
+    check_signatures: impl FnOnce(&Env, &mut KernelBudget) -> Result<(), E>,
+) -> Result<VerifiedCertV2, E> {
     let (bundle, sha256) = decode_dcert_v2(cert_bytes, budget)?;
     if bundle.root_id != goal.root_id {
         return Err(KernelErrorV2::CertRootMismatch {
             expected_root: goal.root_id,
             got_root: bundle.root_id,
-        });
+        }
+        .into());
     }
 
     let mut env = Env::new();
@@ -1204,17 +1216,23 @@ pub fn verify_dcert_v2_against_goal(
         env.add_decl(decl, budget)?;
     }
 
-    let root = env
-        .get(bundle.root_id)
-        .ok_or(KernelErrorV2::CertMissingRoot {
-            root_id: bundle.root_id,
-        })?
-        .clone();
+    check_signatures(&env, budget)?;
+    verify_root_goal(env, bundle.root_id, sha256, goal, budget).map_err(E::from)
+}
+
+fn verify_root_goal(
+    env: Env,
+    root_id: ConstId,
+    sha256: [u8; 32],
+    goal: &GoalFrameV2,
+    budget: &mut KernelBudget,
+) -> Result<VerifiedCertV2, KernelErrorV2> {
+    let root = env.get(root_id).ok_or(KernelErrorV2::CertMissingRoot { root_id })?;
 
     if root.level_params != goal.expected_level_params {
         return Err(KernelErrorV2::CertRootMismatch {
             expected_root: goal.root_id,
-            got_root: bundle.root_id,
+            got_root: root_id,
         });
     }
 
@@ -1246,16 +1264,14 @@ pub fn verify_dcert_v2_against_goal(
 
     // Open PrecondHeader gate (defeats G-ATK precondition tampering!).
     if !root.precond.matches_goal(&goal.expected_precond) {
-        return Err(KernelErrorV2::CertPrecondMismatch {
-            root_id: bundle.root_id,
-        });
+        return Err(KernelErrorV2::CertPrecondMismatch { root_id });
     }
 
     // Exact definitional equality on root type.
     if !is_def_eq_with_ctx(&env, &[], &root.ty, &goal.expected_ty, budget)? {
         return Err(KernelErrorV2::CertRootMismatch {
             expected_root: goal.root_id,
-            got_root: bundle.root_id,
+            got_root: root_id,
         });
     }
 
@@ -1273,7 +1289,7 @@ pub fn verify_dcert_v2_against_goal(
     Ok(VerifiedCertV2 {
         root_id: root.id,
         root_taint: root.taint,
-        root_precond: root.precond,
+        root_precond: root.precond.clone(),
         uses_host_analysis: root.uses_host_analysis,
         sha256,
         steps_used,

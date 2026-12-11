@@ -66,10 +66,10 @@ pub use cones::{
     EnglishItem, ExportedCone, CONE_NAMESPACE,
 };
 pub use error::RefereeError;
-pub use linearize::{linearize, linearize_with, ItemConsts, ItemKind, Limits, Linearization};
+pub use linearize::{linearize, linearize_with, InductiveSignature, ItemConsts, ItemKind, Limits, Linearization};
 pub use names::{is_lean_ident, synthetic_item_name, SymbolNames};
 pub use source::ZiSource;
 pub use verify::{
     export_pure_li_to_lean4, face_goal, generous_budget, referee_verify_zi, referee_verify_zi_with,
-    verify_unit_cone, ConeVerdict, ItemGoal, RefereeVerdict,
+    verify_unit_cone, verify_unit_cone_with, ConeVerdict, ItemGoal, RefereeVerdict,
 };

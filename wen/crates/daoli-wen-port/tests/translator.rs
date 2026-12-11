@@ -289,6 +289,7 @@ fn every_construct_without_a_native_form_is_refused_by_name() {
             raw(
                 101,
                 DeclKindV2::PromotedExec {
+                    exec_body: p.clone(),
                     val: p.clone(),
                     rank_fn: p.clone(),
                     descent_prop: p.clone(),

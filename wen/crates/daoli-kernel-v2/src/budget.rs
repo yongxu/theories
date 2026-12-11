@@ -33,7 +33,7 @@ impl Default for KernelBudget {
 
 impl KernelBudget {
     pub fn charge_step(&mut self) -> Result<(), KernelErrorV2> {
-        self.steps = self.steps.saturating_add(1);
+        self.steps = self.steps.checked_add(1).ok_or(KernelErrorV2::BudgetStepsExceeded)?;
         if self.steps > self.max_steps {
             return Err(KernelErrorV2::BudgetStepsExceeded);
         }
@@ -41,7 +41,7 @@ impl KernelBudget {
     }
 
     pub fn charge_traversal(&mut self) -> Result<(), KernelErrorV2> {
-        self.traversals = self.traversals.saturating_add(1);
+        self.traversals = self.traversals.checked_add(1).ok_or(KernelErrorV2::BudgetTraversalsExceeded)?;
         if self.traversals > self.max_traversals {
             return Err(KernelErrorV2::BudgetTraversalsExceeded);
         }
@@ -49,7 +49,7 @@ impl KernelBudget {
     }
 
     pub fn charge_level_branch(&mut self) -> Result<(), KernelErrorV2> {
-        self.level_branches = self.level_branches.saturating_add(1);
+        self.level_branches = self.level_branches.checked_add(1).ok_or(KernelErrorV2::BudgetLevelBranchesExceeded)?;
         if self.level_branches > self.max_level_branches {
             return Err(KernelErrorV2::BudgetLevelBranchesExceeded);
         }
@@ -61,5 +61,32 @@ impl KernelBudget {
             return Err(KernelErrorV2::BudgetDepthExceeded);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn last_representable_charge_is_available_exactly_once() {
+        let mut b = KernelBudget {
+            steps: u64::MAX - 1,
+            traversals: u64::MAX - 1,
+            level_branches: u64::MAX - 1,
+            max_steps: u64::MAX,
+            max_traversals: u64::MAX,
+            max_level_branches: u64::MAX,
+            ..KernelBudget::default()
+        };
+        assert_eq!([b.charge_step(), b.charge_traversal(), b.charge_level_branch()], [Ok(()), Ok(()), Ok(())]);
+        assert_eq!(
+            [b.charge_step(), b.charge_traversal(), b.charge_level_branch()],
+            [
+                Err(KernelErrorV2::BudgetStepsExceeded),
+                Err(KernelErrorV2::BudgetTraversalsExceeded),
+                Err(KernelErrorV2::BudgetLevelBranchesExceeded),
+            ]
+        );
     }
 }
