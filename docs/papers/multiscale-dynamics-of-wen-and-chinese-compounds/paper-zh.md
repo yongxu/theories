@@ -15,7 +15,7 @@
    - **`AB ≠ BA` 序敏不可交换性：** 可逆双音节对中 **`24/30`（`80.00%`）** 呈非对称语义/体貌/所指分化（覆盖基域-切面、过程-吸引子、干预-涌现与词化漂移四轴，`H3 PASS`）；
    - **极性张成（`∨`）与共轭双相（`Gfp`）异于逻辑否定 `非`：** 证明交集收窄（`∧`）与并集张成（`∨`）的格包含分离，以及单极耗竭 vs. 共轭双相常驻 `Gfp`（[`monopolarFlowExhaustsWhileConjugateCycles`](../../../formal/Dao/Core/CompoundDynamics.lean#L280)）与“逻辑否定不生共轭回补步”（[`negationDoesNotSpawnConjugate`](../../../formal/Dao/Core/CompoundDynamics.lean#L349)）；
    - **互克冲突借域升维：** 将 `矛盾 / 危机` 等并存撕裂接入 `endogenousSigmaGenesis`，证明冲突重投影自动生成新坐标轴而不扰动无关稳态（[`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/CompoundDynamics.lean#L382)）；
-   - **黑箱致盲与非对称护伴的张力：** 证明词化封箱隐藏内部漂移且使 `unpack` 无法无损还原（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L447)），而更粗糙的伴生域框可在主槽同音混叠下与降质主信号联合精确恢复（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/CompoundDynamics.lean#L512)）。
+   - **黑箱致盲与非对称护伴的张力：** 证明词化封箱隐藏内部漂移且使 `unpack` 无法无损还原（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L442)），而更粗糙的伴生域框可在主槽同音混叠下与降质主信号联合精确恢复（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/CompoundDynamics.lean#L507)）。
 
 最后，预注册反确认偏误控制假说 **`H6`**（“95% 以上现代双音节词可线性组合拆解”）在 `CCD1` 上被如实证伪（**`DEFEATED`**：`S1` 预注册反偏误配额中不可拆 `15/60 = 25.00%`，`S1–S4` 总不可拆 `21/180 = 11.67%`）。这一诚实败绩与形式致盲定理共同把双字动力学严格锁定在**只读透视铁壁（`readonly_ui_lens_only = true` · `never_enters_kernel_or_solver = true`）**之内，为 [`mirror/`](../../../mirror/README.md) 自然语言敞镜与《文 4.0》[`wen/`](../../../wen/README.md) 划清永不僭越的界线。
 
@@ -144,16 +144,16 @@ flowchart TB
 
 这暴露了一个结构洞察：当两个原先在同一粗糙观察窗里打架的状态无法平息时，强行不换窗只会导致震荡或假 `⊥`；正确的出路是**把冲突见证本身当成引信，内生出一条正交新轴**，把原本挤在一起的张力摊开到更高维纤维上去。
 
-结合主干同期刚合龙的 `开维` 核心定理 [`Dao.Core.Openness.endogenousSigmaGenesis`](../../../formal/Dao/Core/Openness.lean#L660)，我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 证成了：
-- [`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/CompoundDynamics.lean#L382) 与有限见证 [`conflictAxisWitness`](../../../formal/Dao/Core/CompoundDynamics.lean#L426) `[模内已证]`：只要粗窗 `O.obs` 将矛盾双极（`poleSharp`, `poleShield`）混为同像而活性探针将二者切开，冲突重投影 `ConflictReprojection` 就自动诱导一个合法的 `OpenDimExtension`（满足保守嵌入 `sectionEq` 与打破封壳 `breaksSealing`），仅在冲突等价类上生长出新纤维坐标 `ULift Bool`，而让不相关的稳态载体 `unrelatedStable` 纹丝不动地留在 `PUnit` 上！
+结合主干同期刚合龙的 `开维` 核心定理 [`Dao.Core.Openness.endogenousSigmaGenesis`](../../../formal/Dao/Core/Openness.lean#L665)，我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 证成了：
+- [`conflictReprojectionSpawnsAxis`](../../../formal/Dao/Core/CompoundDynamics.lean#L382) 与有限见证 [`conflictAxisWitness`](../../../formal/Dao/Core/CompoundDynamics.lean#L421) `[模内已证]`：只要粗窗 `O.obs` 将矛盾双极（`poleSharp`, `poleShield`）混为同像而活性探针将二者切开，冲突重投影 `ConflictReprojection` 就自动诱导一个合法的 `OpenDimExtension`（满足保守嵌入 `sectionEq` 与打破封壳 `breaksSealing`），仅在冲突等价类上生长出新纤维坐标 `ULift Bool`，而让不相关的稳态载体 `unrelatedStable` 纹丝不动地留在 `PUnit` 上！
 
 ### 4.5 体检五（`RST-05`）：词化黑箱致盲 vs. 非对称粗糙域框的混叠消歧双面性
 
 双字词还有生命周期。刚创制时，`经济`（经世济民）等词的内部连线清晰可见；高频使用后，大脑为了省认知能耗（`P2`）把 `(A, B)` 打包封壳成单一黑箱标签——此时人谈“经济”会忘掉“济民”，谈“齐同”会忘掉“抹杀异”。同时，汉语里又存在一批**偏义复词**（`忘记` 偏 `忘`、`动静` 偏 `动`、`国家` 偏 `国`、`干净` 偏 `净`、`窗户` 偏 `窗`）：其中一字在现时指称中几乎不再充当独立核心，为何历经千年没有被砍掉？
 
 我们在 [`Dao.Core.CompoundDynamics`](../../../formal/Dao/Core/CompoundDynamics.lean) 证成了这枚硬币的两面 `[模内已证]`（同时诚实区分“词内非对称域框消歧”与现代历史漂白结果）：
-1. **黑箱封壳致盲（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L447)）：** 将内部对 `(a, b)` 压入不透明商 `CompositeSeal` 后，任何只读封装外壳的下游证书都会对内部偏离（`(a, b₁)` 健康 vs `(a, b₂)` 溃败）彻底失明，且任何 `unpack` 解码器都绝对无法再无损反演复原 `pack`（必须改用未封箱的透明窗口，即日常敞镜的“探蕴”）；
-2. **非对称粗糙域框消歧（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/CompoundDynamics.lean#L512)）：** 设无噪主信号 `exactPrimary` 本身即可无损分辨三态 `FrameItem`（`targetA, distractorB, neutralC`），此时伴生域框 `domainFrame`（仅粗分 `targetA -> true`，把 `distractorB` 与 `neutralC` 合并为 `false`）在无噪时冗余；但当主信号因同音/噪声退化为 `noisyPrimary`（将 `targetA` 与 `distractorB` 撞在一起）时，单独无力分辨的粗伴生框与退化主信号联立 `(noisyPrimary s, domainFrame s)` 竟能 **`100%` 无损恢复原态 `some s`**！这比对称重复编码更贴近“伴生字提供大类域框防止主字同音混叠”的机理。
+1. **黑箱封壳致盲（[`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L442)）：** 将内部对 `(a, b)` 压入不透明商 `CompositeSeal` 后，任何只读封装外壳的下游证书都会对内部偏离（`(a, b₁)` 健康 vs `(a, b₂)` 溃败）彻底失明，且任何 `unpack` 解码器都绝对无法再无损反演复原 `pack`（必须改用未封箱的透明窗口，即日常敞镜的“探蕴”）；
+2. **非对称粗糙域框消歧（[`asymmetricCompanionPreservesRecovery`](../../../formal/Dao/Core/CompoundDynamics.lean#L507)）：** 设无噪主信号 `exactPrimary` 本身即可无损分辨三态 `FrameItem`（`targetA, distractorB, neutralC`），此时伴生域框 `domainFrame`（仅粗分 `targetA -> true`，把 `distractorB` 与 `neutralC` 合并为 `false`）在无噪时冗余；但当主信号因同音/噪声退化为 `noisyPrimary`（将 `targetA` 与 `distractorB` 撞在一起）时，单独无力分辨的粗伴生框与退化主信号联立 `(noisyPrimary s, domainFrame s)` 竟能 **`100%` 无损恢复原态 `some s`**！这比对称重复编码更贴近“伴生字提供大类域框防止主字同音混叠”的机理。
 
 ---
 
@@ -187,7 +187,7 @@ flowchart TB
 1. **为什么《文 4.0》`L0` 必须坚守单字正典，而 `L1` 却长出了双字概念族？**
    在 [`ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md#L55-L68) 中，我们曾竭力把核心词压缩为单字正典，结果正文叙事一离开受控句法槽，立刻自然写回 **`同蕴 / 闭蕴 / 裂蕴 / 探蕴 / 微子 / 大子 / 环贯 / 环阻 / 环戾 / 齐同 / 生生`** 等双字词；而在 [`wen4_canon_05.json`](../../../wen/spec/wen4_canon_05.json) 里，Wave 1–2 新进算子也出现了 **`互饲 / 对易 / 扰测 / 换位 / 序守 / 溯复`**。
    本文第 4 节的五项体检把这层张力彻底讲透了：
-   - **`L0` 原子（`16` 纯本元 + `2` 随机双子 + 五壁 `理·验·愿·闻·运`）** 必须保持**零黑箱裸单字**（反 [`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L447)），依靠 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) 显式句法槽消歧；
+   - **`L0` 原子（`16` 纯本元 + `2` 随机双子 + 五壁 `理·验·愿·闻·运`）** 必须保持**零黑箱裸单字**（反 [`blackBoxSealBlindsInternalDrift`](../../../formal/Dao/Core/CompoundDynamics.lean#L442)），依靠 [`slot_fiber_atlas.json`](../../../wen/spec/slot_fiber_atlas.json) 显式句法槽消歧；
    - **`L1` 跨语境概念（`S4` 24 词）** 则天然涌现为**可移植的双字 `子`**，但必须在文档与工作台透视镜中永远保留透明展开索引（“探蕴”），禁止将 `齐同`、`同蕴` 误当成不可追问内部前提的神秘黑箱。
 2. **对日常敞镜 [`mirror/`](../../../mirror/README.md) 的拟议无侵入启发增益 `[拟议 / 论证]`：**
    *（注：[`mirror/`](../../../mirror/README.md) 当前代码尚未在运行时加载 [`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json)；以下为基于本文机制的拟议增强方向。）* 在严格遵守防火墙（零改写 `daoli-wen4-*` / `daoli-seed` / `daoli-kernel` / `wen4-kernel`）的前提下，[`compound_dynamics_v1.json`](../../../wen/spec/compound_dynamics_v1.json) 未来可为敞镜处理自由汉语对话提供四项只读警示线索：
