@@ -485,8 +485,13 @@
   (函 ([i : I] [hi : ((@ 在表 v) I i dims)])
     (h i (分命右 ((@ 同 (升 v)) I i d) ((@ 在表 v) I i dims) hi))))
 
+; Decided membership of a natural number in a list of naturals (by 数判同).
+(立定 判在表|nat_list_mem_b (理) ([k : 数] [xs : ((@ 列表 零) 数)]) : 然否 :=
+  ((@ 列表归 1 零) 数 (函 ([_ : ((@ 列表 零) 数)]) 然否) 假然
+    (函 ([hd : 数] [_ : ((@ 列表 零) 数)] [acc : 然否]) (然或 (数判同 hd k) acc)) xs))
+
 (凝 [C2-HORIZON : "境/蕴/裂蕴" | "Horizon/Fiber/FiberSplit"]
-  (辖 窗 裂蕴 顺 五值海廷 五值合 五值分 五值非 四子集 列表 在表 切片族 焦蕴 表长 表接 表映)
+  (辖 窗 裂蕴 顺 五值海廷 五值合 五值分 五值非 四子集 列表 在表 切片族 焦蕴 表长 表接 表映 判在表)
   (律 闭蕴破证 扩窗分异 五值交闭 五值非闭 五值并逸 焦蕴自反 焦蕴对称 焦蕴收窄 在并左 在并右 在映 映在))
 
 ; --- 3. C2-PERSIST (P2): impredicative Knaster-Tarski Lfp and Gfp ---
@@ -879,9 +884,51 @@
         (函 ([hf : ((@ 量序 零) 三阶 三阶饱量 ((@ 量益 零) 三阶 三阶饱量 三中 三中) 三中)])
           (真异假 ((@ 同对 1) 然否 假然 真然 hf)))))))
 
+; The cyclic coupled pair (Lean Persistence.coupledPair and cyclicPairDissipativeInvariant): two
+; components, each dissipative on 数 storage (storage after plus out-rate never exceeds storage
+; before plus in-rate); when every allowed joint input is cyclically neutral (the in-rates sum to at
+; most the out-rates), the joint sublevel {st1 + st2 <= R} is closed, in its viability kernel and in
+; the Gfp of the guarded box.
+(立定 耦步关|coupled_step_rel (理)
+  ([X1 : (型 零)] [X2 : (型 零)] [U1 : (型 零)] [U2 : (型 零)]
+   [Allowed : (箭 ((@ 积 零 零) X1 X2) ((@ 积 零 零) U1 U2) 理境)] [step1 : (箭 X1 U1 X1 理境)] [step2 : (箭 X2 U2 X2 理境)]
+   [a : ((@ 积 零 零) X1 X2)] [b : ((@ 积 零 零) X1 X2)]) : 理境 :=
+  ((@ 有 1) ((@ 积 零 零) U1 U2) (函 ([us : ((@ 积 零 零) U1 U2)]) (合 (Allowed a us) (合 (step1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b)) (step2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b)))))))
+
+(立定 耦储守|coupled_storage_guard (理)
+  ([X1 : (型 零)] [X2 : (型 零)] [st1 : (箭 X1 数)] [st2 : (箭 X2 数)] [R : 数] [p : ((@ 积 零 零) X1 X2)]) : 理境 :=
+  (不逾 (数加 (st1 ((@ 积首 零 零) X1 X2 p)) (st2 ((@ 积次 零 零) X1 X2 p))) R))
+
+(立律 环对耗存|cyclic_pair_dissipative_invariant (理)
+  ([X1 : (型 零)] [X2 : (型 零)] [U1 : (型 零)] [U2 : (型 零)]
+   [step1 : (箭 X1 U1 X1 理境)] [step2 : (箭 X2 U2 X2 理境)]
+   [st1 : (箭 X1 数)] [st2 : (箭 X2 数)]
+   [in1 : (箭 X1 U1 数)] [out1 : (箭 X1 U1 数)] [in2 : (箭 X2 U2 数)] [out2 : (箭 X2 U2 数)]
+   [hD1 : (全 ([x : X1] [u0 : U1] [x1 : X1]) (箭 (step1 x u0 x1) (不逾 (数加 (st1 x1) (out1 x u0)) (数加 (st1 x) (in1 x u0)))))]
+   [hD2 : (全 ([x : X2] [u0 : U2] [x1 : X2]) (箭 (step2 x u0 x1) (不逾 (数加 (st2 x1) (out2 x u0)) (数加 (st2 x) (in2 x u0)))))]
+   [Allowed : (箭 ((@ 积 零 零) X1 X2) ((@ 积 零 零) U1 U2) 理境)]
+   [hCyc : (全 ([p : ((@ 积 零 零) X1 X2)] [us : ((@ 积 零 零) U1 U2)]) (箭 (Allowed p us) (不逾 (数加 (in1 ((@ 积首 零 零) X1 X2 p) ((@ 积首 零 零) U1 U2 us)) (in2 ((@ 积次 零 零) X1 X2 p) ((@ 积次 零 零) U1 U2 us))) (数加 (out1 ((@ 积首 零 零) X1 X2 p) ((@ 积首 零 零) U1 U2 us)) (out2 ((@ 积次 零 零) X1 X2 p) ((@ 积次 零 零) U1 U2 us))))))]
+   [R : 数]) :
+  (合 ((@ 闭 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R))
+      (合 (全 ([p : ((@ 积 零 零) X1 X2)]) (箭 ((耦储守 X1 X2 st1 st2 R) p) ((@ 大极 零) ((@ 积 零 零) X1 X2) ((@ 守框算 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R)) p)))
+          (全 ([p : ((@ 积 零 零) X1 X2)] [q : ((@ 积 零 零) X1 X2)]) (箭 ((耦储守 X1 X2 st1 st2 R) p) ((@ 迹 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) p q) ((耦储守 X1 X2 st1 st2 R) q))))) :=
+  (若 [hClosed : ((@ 闭 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R)) :=
+        (函 ([a : ((@ 积 零 零) X1 X2)] [ha : ((耦储守 X1 X2 st1 st2 R) a)] [b : ((@ 积 零 零) X1 X2)] [hr : ((耦步关 X1 X2 U1 U2 Allowed step1 step2) a b)])
+          (析 hr : (函 ([_ : ((耦步关 X1 X2 U1 U2 Allowed step1 step2) a b)]) ((耦储守 X1 X2 st1 st2 R) b))
+            [有立 (us h) =>
+              (逾传 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (st2 ((@ 积次 零 零) X1 X2 b))) (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) R (逾右消 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (st2 ((@ 积次 零 零) X1 X2 b))) (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) (逾传 (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (st2 ((@ 积次 零 零) X1 X2 b))) (数加 (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))))) (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us))) (数加 (st2 ((@ 积次 零 零) X1 X2 b)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (st2 ((@ 积次 零 零) X1 X2 b))) (数加 (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) (加互换 (st1 ((@ 积首 零 零) X1 X2 b)) (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (st2 ((@ 积次 零 零) X1 X2 b)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us))) (数加 (st2 ((@ 积次 零 零) X1 X2 b)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) z)) (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us))) (数加 (st2 ((@ 积次 零 零) X1 X2 a)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) (数加 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us)))) (加互换 (st1 ((@ 积首 零 零) X1 X2 a)) (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (st2 ((@ 积次 零 零) X1 X2 a)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) (加保逾 (数加 (st1 ((@ 积首 零 零) X1 X2 b)) (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us))) (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us))) (数加 (st2 ((@ 积次 零 零) X1 X2 b)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) (数加 (st2 ((@ 积次 零 零) X1 X2 a)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) (hD1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b) (合左 (step1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b)) (step2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b)) (合右 (Allowed a us) (合 (step1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b)) (step2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b))) h))) (hD2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b) (合右 (step1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b)) (step2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b)) (合右 (Allowed a us) (合 (step1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b)) (step2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b))) h)))))) (加保逾 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a))) (数加 (in1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (in2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) (数加 (out1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us)) (out2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us))) (逾反 (数加 (st1 ((@ 积首 零 零) X1 X2 a)) (st2 ((@ 积次 零 零) X1 X2 a)))) (hCyc a us (合左 (Allowed a us) (合 (step1 ((@ 积首 零 零) X1 X2 a) ((@ 积首 零 零) U1 U2 us) ((@ 积首 零 零) X1 X2 b)) (step2 ((@ 积次 零 零) X1 X2 a) ((@ 积次 零 零) U1 U2 us) ((@ 积次 零 零) X1 X2 b))) h))))) ha)]))]
+    (合立 ((@ 闭 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R)) (合 (全 ([p : ((@ 积 零 零) X1 X2)]) (箭 ((耦储守 X1 X2 st1 st2 R) p) ((@ 大极 零) ((@ 积 零 零) X1 X2) ((@ 守框算 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R)) p)))
+          (全 ([p : ((@ 积 零 零) X1 X2)] [q : ((@ 积 零 零) X1 X2)]) (箭 ((耦储守 X1 X2 st1 st2 R) p) ((@ 迹 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) p q) ((耦储守 X1 X2 st1 st2 R) q))))
+      hClosed
+      (合立 (全 ([p : ((@ 积 零 零) X1 X2)]) (箭 ((耦储守 X1 X2 st1 st2 R) p) ((@ 大极 零) ((@ 积 零 零) X1 X2) ((@ 守框算 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R)) p))) (全 ([p : ((@ 积 零 零) X1 X2)] [q : ((@ 积 零 零) X1 X2)]) (箭 ((耦储守 X1 X2 st1 st2 R) p) ((@ 迹 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) p q) ((耦储守 X1 X2 st1 st2 R) q)))
+        (函 ([p : ((@ 积 零 零) X1 X2)] [hp : ((耦储守 X1 X2 st1 st2 R) p)])
+          ((@ 闭蕴入极 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R) (耦储守 X1 X2 st1 st2 R) (函 ([x : ((@ 积 零 零) X1 X2)] [hx : ((耦储守 X1 X2 st1 st2 R) x)]) hx) hClosed p hp))
+        (函 ([p : ((@ 积 零 零) X1 X2)] [q : ((@ 积 零 零) X1 X2)] [hp : ((耦储守 X1 X2 st1 st2 R) p)] [tr : ((@ 迹 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) p q)])
+          ((@ 闭守迹 零) ((@ 积 零 零) X1 X2) (耦步关 X1 X2 U1 U2 Allowed step1 step2) (耦储守 X1 X2 st1 st2 R) hClosed p hp q tr))))))
+
 (凝 [C2-PERSIST : "极/守耗" | "FixedPt/Viability"]
-  (辖 单调算子 后不动 前不动 大极 小极 守框算 步保 三阶 三阶饱量 三阶并量)
-  (律 后不动入极 大极展 大极敛 小极归 小极敛 小极展 闭蕴入极 衡对极存 量不依序))
+  (辖 单调算子 后不动 前不动 大极 小极 守框算 步保 三阶 三阶饱量 三阶并量 耦步关 耦储守)
+  (律 后不动入极 大极展 大极敛 小极归 小极敛 小极展 闭蕴入极 衡对极存 量不依序 环对耗存))
 
 ; --- 4. C2-SURGERY: modular two-channel systems, surgical do on channel 1, and the
 ; passive-vs-surgical independence countermodel ---
