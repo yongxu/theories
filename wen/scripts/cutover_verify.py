@@ -577,6 +577,58 @@ def check_secrets(root: Path) -> dict[str, Any]:
     }
 
 
+def check_bridges_ledger(root: Path) -> dict[str, Any]:
+    """wen/spec/bridges_ledger.json against the committed files it was written from (no cargo, no
+    lean): the export's sha256, every Dao source's sha256, every bridge's source file."""
+    ledger_rel = "wen/spec/bridges_ledger.json"
+    rerun = "rerun python3 -B -O wen/bridges/verify_bridges.py (then commit the ledger)"
+    lp = root / ledger_rel
+    if not lp.is_file():
+        return {"ok": False, "error": f"missing {ledger_rel}"}
+    try:
+        ledger = json.loads(lp.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {"ok": False, "error": f"cannot read {ledger_rel}: {exc}"}
+
+    def digest(rel: str) -> str | None:
+        p = root / rel
+        return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+
+    moved: list[str] = []
+    export = ledger.get("export", {})
+    export_rel = export.get("path", "wen/bridges/export/NativeCorpus.lean")
+    export_sha = digest(export_rel)
+    recorded = {export.get("sha256")} | {b.get("export_sha256") for b in ledger.get("bridges", [])}
+    if export_sha is None:
+        moved.append(f"{export_rel} is missing")
+    elif recorded != {export_sha}:
+        moved.append(f"{export_rel} moved: its sha256 differs from the ledger's")
+    dao = dict(ledger.get("dao_sources_sha256", {}))
+    for b in ledger.get("bridges", []):
+        d = b.get("dao", {})
+        if d.get("file") and d.get("source_sha256"):
+            if dao.setdefault(d["file"], d["source_sha256"]) != d["source_sha256"]:
+                moved.append(f"{d['file']}: the ledger records two different sha256")
+    for rel, sha in sorted(dao.items()):
+        now = digest(rel)
+        if now is None:
+            moved.append(f"{rel} is missing")
+        elif now != sha:
+            moved.append(f"{rel} moved: its sha256 differs from the ledger's")
+    sources = [b.get("source", "") for b in ledger.get("bridges", [])]
+    for rel in sources:
+        if not rel or not (root / rel).is_file():
+            moved.append(f"bridge source {rel or '(none recorded)'} is missing")
+    return {
+        "ok": len(moved) == 0,
+        "bridges": len(sources),
+        "dao_sources_checked": len(dao),
+        "export_sha256": export_sha,
+        "failures": moved,
+        "hint": rerun if moved else "",
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Standalone clean-root verification gate for Seeing the Way v1.0."
@@ -647,6 +699,9 @@ def main(argv: list[str] | None = None) -> int:
         gates["anchor_registry"] = {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
     else:
         gates["anchor_registry"] = {"ok": False, "error": f"missing {anchor_script}"}
+
+    # Wen <-> Dao bridges: the ledger's sha256s against the committed export and Dao sources
+    gates["wen_bridges_ledger"] = check_bridges_ledger(root)
 
     if not args.static_only:
         node_bin = find_node()

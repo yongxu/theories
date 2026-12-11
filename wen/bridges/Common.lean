@@ -16,9 +16,10 @@ Two halves, kept apart:
   `WenBridges.Guard.run`).
 
 The Wen side is the referee's export `WenBridges.Export.NativeCorpus` (`wen/bridges/export/`). The
-referee writes every exported cone into its own namespace `WenExtraN.DaoliKernelV2Export` with its
-own copies of `False`, `Not`, `And`, …; a data bridge is therefore per namespace. The unit
-`C1-OBS-P1` (law 闭蕴破证 `agree_refutes_closed_cert`) lands in `WenExtra11`.
+referee writes the cone of every exported theorem into its own namespace
+`WenCone.<theorem>.DaoliKernelV2Export`, named by the theorem's English name, with its own copies of
+`False`, `Not`, `And`, …; a data bridge is therefore per namespace. The law 闭蕴破证
+`agree_refutes_closed_cert` (unit `C1-OBS-P1`) has its cone in `WenCone.agree_refutes_closed_cert`.
 -/
 
 namespace WenBridges
@@ -45,52 +46,52 @@ theorem andCongr {a a' b b' : Prop} (ha : a ↔ a') (hb : b ↔ b') : (a ∧ b) 
 theorem notCongr {a a' : Prop} (h : a ↔ a') : ¬ a ↔ ¬ a' :=
   ⟨fun f x => f (h.mpr x), fun f x => f (h.mp x)⟩
 
-/-! ## Data bridges for the cone of unit C1-OBS-P1 (`WenExtra11.DaoliKernelV2Export`) -/
+/-! ## Data bridges for the cone of 闭蕴破证, unit C1-OBS-P1 (`WenCone.agree_refutes_closed_cert`) -/
 
 namespace C1ObsP1
 
 /-- Wen `False` (an inductive with no constructor) is Lean's `False`. -/
-theorem falseIff : WenExtra11.DaoliKernelV2Export.False ↔ False :=
-  ⟨fun h => WenExtra11.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
-   fun h => False.rec (motive := fun _ => WenExtra11.DaoliKernelV2Export.False) h⟩
+theorem falseIff : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False ↔ False :=
+  ⟨fun h => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
+   fun h => False.rec (motive := fun _ => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False) h⟩
 
 /-- Wen `Not p` (`p → Wen False`) is Lean's `¬ p`. -/
-theorem notIff (p : Prop) : WenExtra11.DaoliKernelV2Export.Not p ↔ ¬ p :=
+theorem notIff (p : Prop) : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not p ↔ ¬ p :=
   ⟨fun h x => falseIff.mp (h x), fun h x => falseIff.mpr (h x)⟩
 
 /-- Wen `And` (its own two-field inductive) is Lean's `And`. -/
-theorem andIff (a b : Prop) : WenExtra11.DaoliKernelV2Export.And a b ↔ (a ∧ b) :=
-  ⟨fun h => WenExtra11.DaoliKernelV2Export.And.rec (motive := fun _ => a ∧ b)
+theorem andIff (a b : Prop) : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b ↔ (a ∧ b) :=
+  ⟨fun h => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.rec (motive := fun _ => a ∧ b)
       (fun x y => And.intro x y) h,
-   fun h => And.rec (motive := fun _ => WenExtra11.DaoliKernelV2Export.And a b)
-      (fun x y => WenExtra11.DaoliKernelV2Export.And.intro a b x y) h⟩
+   fun h => And.rec (motive := fun _ => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b)
+      (fun x y => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.intro a b x y) h⟩
 
 /-- Wen 框 `Box` is `Dao.Core.Observation.Box`. -/
 theorem boxIff {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) :
-    WenExtra11.DaoliKernelV2Export.Box S R P x ↔ Dao.Core.Observation.Box R P x :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box S R P x ↔ Dao.Core.Observation.Box R P x :=
   ⟨fun h y hxy => h y hxy, fun h y hxy => h y hxy⟩
 
 /-- Wen 闭 `Closed` is `Dao.Core.Observation.Closed`. -/
 theorem closedIff {S : Type u} (R : S → S → Prop) (P : S → Prop) :
-    WenExtra11.DaoliKernelV2Export.Closed S R P ↔ Dao.Core.Observation.Closed R P :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed S R P ↔ Dao.Core.Observation.Closed R P :=
   ⟨fun h x hx => (boxIff R P x).mp (h x hx), fun h x hx => (boxIff R P x).mpr (h x hx)⟩
 
 /-- Congruence form of `notIff`. -/
-theorem notBridge {p p' : Prop} (h : p ↔ p') : WenExtra11.DaoliKernelV2Export.Not p ↔ ¬ p' :=
+theorem notBridge {p p' : Prop} (h : p ↔ p') : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not p ↔ ¬ p' :=
   iffTrans (notIff p) (notCongr h)
 
 /-- Congruence form of `andIff`. -/
 theorem andBridge {a a' b b' : Prop} (ha : a ↔ a') (hb : b ↔ b') :
-    WenExtra11.DaoliKernelV2Export.And a b ↔ (a' ∧ b') :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b ↔ (a' ∧ b') :=
   iffTrans (andIff a b) (andCongr ha hb)
 
 /-- The data bridges of this cone, as recorded in the ledger: (Wen name, Lean/Dao name, theorem). -/
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
-  (``WenExtra11.DaoliKernelV2Export.False, ``False, ``falseIff),
-  (``WenExtra11.DaoliKernelV2Export.Not, ``Not, ``notIff),
-  (``WenExtra11.DaoliKernelV2Export.And, ``And, ``andIff),
-  (``WenExtra11.DaoliKernelV2Export.Box, ``Dao.Core.Observation.Box, ``boxIff),
-  (``WenExtra11.DaoliKernelV2Export.Closed, ``Dao.Core.Observation.Closed, ``closedIff)]
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False, ``False, ``falseIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not, ``Not, ``notIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And, ``And, ``andIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box, ``Dao.Core.Observation.Box, ``boxIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed, ``Dao.Core.Observation.Closed, ``closedIff)]
 
 /-- Congruence helpers used by the entry-wise equivalences (also axiom-checked). -/
 def helpers : List Lean.Name := [``notBridge, ``andBridge]

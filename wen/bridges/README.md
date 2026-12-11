@@ -41,7 +41,8 @@ so a bridge is made of the following parts, all in Lean, all zero-axiom.
    - every entry-wise equivalence, data bridge and helper reaches no theorem (through the transitive
      closure of the constants in types and values, any module) declared outside the bridge file and
      `WenBridges.Common`, structure projections such as `Iff.mp` excepted. This excludes both
-     bridged theorems, their copies in other export namespaces (`WenExtra12/38/39` carry copies of
+     bridged theorems, their copies in other laws' cones (`WenCone.widening_refines_separates`,
+     `WenCone.coercive_uniformity_blinds`, `WenCone.focus_emerges_at_intersection` carry copies of
      闭蕴破证) and every Dao lemma; together with the axiom check it is the mechanical part of
      "proved from constructors and recursors";
    - every bridge theorem has no axioms (`collectAxioms`; the `#print axioms` lines are also checked
@@ -64,7 +65,7 @@ so a bridge is made of the following parts, all in Lean, all zero-axiom.
 
 | file | what |
 |---|---|
-| `export/NativeCorpus.lean` | committed copy of the native referee's Init-only export of the pure cone of `wen/wen-native/*.wenz` (module `WenBridges.Export.NativeCorpus`). Each exported cone lives in its own namespace `WenNativeMaster` / `WenExtraN` with an inner `DaoliKernelV2Export`, and its own copies of `False`, `Not`, `And`, …; names are the skin's English halves (`闭蕴破证|agree_refutes_closed_cert` → `agree_refutes_closed_cert`), binders are `x0, x1, …` |
+| `export/NativeCorpus.lean` | committed copy of the native referee's Init-only export of the pure cone of `wen/wen-native/*.wenz` (module `WenBridges.Export.NativeCorpus`). Each exported cone lives in the namespace of the theorem it is the cone of, `WenCone.<theorem>` (40 cones: `WenCone.tier5_emergence_master` first, then every pure theorem that cone does not already declare), with an inner `DaoliKernelV2Export` and its own copies of `False`, `Not`, `And`, …; names are the skin's English halves (`闭蕴破证|agree_refutes_closed_cert` → `agree_refutes_closed_cert`), binders are `x0, x1, …`. Assembled by `daoli_wen_referee::export_named_cones`; the naming rule (missing English half, collisions) is in `wen/crates/daoli-wen-referee/src/cones.rs` |
 | `Common.lean` | congruences, data bridges per exported namespace, the guard |
 | `AgreeRefutesClosedCert.lean` | first bridge |
 | `verify_bridges.py` | the verifier |
@@ -99,10 +100,12 @@ Freshness, both sides:
 
   and fails when the result differs byte for byte from `export/NativeCorpus.lean`. Without cargo
   (or with `--no-regen`) the final line says `export freshness NOT checked`; `--require-fresh` makes
-  that a failure. It also checks that each record's `exported_as` is the last theorem of its export
-  namespace (the law's own cone, not a dependency copy inside another law's cone) and names the
-  namespace the law moved to otherwise, and that the Wen source contains the `中文|english` name
-  pair and states the law with the recorded binder names.
+  that a failure. It also checks, by name, that each record's `exported_as` is the law's own cone:
+  exactly `WenCone.<law>.DaoliKernelV2Export.<law>` for the law's English name, a namespace that
+  the export has and that ends with that theorem (a copy inside another law's cone is named after
+  that law and is refused; when the own cone is missing the message lists where copies are), and
+  that the Wen source contains the `中文|english` name pair and states the law with the recorded
+  binder names.
 - **Dao.** For every Dao module the bridges import or name, with its `import Dao.*` closure: the
   source in the formal directory compiled against must be byte-identical to this tree's
   `formal/` source (so a worktree that restates a Dao theorem cannot verify against main's old
@@ -111,18 +114,24 @@ Freshness, both sides:
 
 A whole run takes about fifteen seconds on an idle machine once the referee is compiled.
 
-**Nothing runs the verifier yet.** No gate calls it: after a merge, an edit to
-`wen/wen-native/*.wenz` changes the referee's export and the committed copy goes stale with nothing
-turning red, and so does an edit to a bridged Dao theorem. Follow-ups outside this directory: the
-static gate (`cutover_verify.py --static-only`) compares `bridges_ledger.json`'s `export.sha256`
-and `dao_sources_sha256` with the committed files (cheap); the phase-end gate runs
-`verify_bridges.py --check --require-fresh`; the referee names each exported cone by its theorem
-(for example `WenCone.agree_refutes_closed_cert`) instead of by position (`WenExtra11`), so that
-adding or removing a pure theorem upstream does not rename about 25 places per bridge.
+**Gates.** `cutover_verify.py --static-only` has a cheap section `wen_bridges_ledger` (no cargo,
+no Lean): the ledger's `export.sha256` (and each bridge's `export_sha256`) equals the sha256 of
+`export/NativeCorpus.lean`, each recorded Dao source sha256 equals that `formal/` file in the tree,
+and each bridge's source file exists; a mismatch names the file that moved and says to rerun the
+verifier. That catches a committed export or Dao source that moved without the ledger, not a
+`.wenz` edit whose export was never regenerated: that is caught by the runner gate
+`wen-bridges-verify` of `wen/tests/run_wen4_all.mjs` (`verify_bridges.py --check --require-fresh`,
+cargo and Lean, a phase-end gate), beside `cargo-test-wen-native-crates` (the tests of
+`daoli-wen-ti`, `daoli-wen-li`, `daoli-wen-skin`, `daoli-wen-referee`).
+
+Cone namespaces are named by theorem, so adding or removing a pure theorem upstream renames no
+bridge; a bridge's names change only when its own law is renamed, or when the law stops having a
+cone of its own (it becomes declared by `WenCone.tier5_emergence_master`), which the `exported_as`
+check reports.
 
 Adding a bridge: copy `AgreeRefutesClosedCert.lean`, add data bridges for the exported namespace of
-the Wen unit to `Common.lean` if it is a new one (the namespace index `WenExtraN` is fixed by the
-referee's export order; a change shows up as a stale export, then as the `exported_as` check),
+the Wen law's cone to `Common.lean` if it is a new one (the namespace is `WenCone.<law>`, the law's
+English name; a law without a cone of its own shows up in the `exported_as` check),
 restate both statements with named binders (the Wen statement's binder names are the Wen source's),
 fill the entries and the `spec`, run the verifier.
 
@@ -151,7 +160,7 @@ ledger once a bridge needs a grade other than (b). Not implemented yet.
 
 | bridge | Wen law | Dao theorem | status |
 |---|---|---|---|
-| `AgreeRefutesClosedCert` | 闭蕴破证 `agree_refutes_closed_cert`, unit `C1-OBS-P1`, `wen/wen-native/01_c1_four_laws.wenz` (export `WenExtra11.DaoliKernelV2Export`) | `Dao.Core.Observation.agreeRefutesClosedCert` | verified (export freshness checked; Dao sources match): 5 data bridges, 5 entry-wise equivalences with their types checked against the entries, both transports with their provenance checked, 21 theorems axiom-free by `collectAxioms` (16 `#print axioms` lines); usage cross-check agrees (no unused premise; leaves `1` {hAgree, hNo, hClosed}, `21` {hAgree, hYes, hClosed}, `22` all four) |
+| `AgreeRefutesClosedCert` | 闭蕴破证 `agree_refutes_closed_cert`, unit `C1-OBS-P1`, `wen/wen-native/01_c1_four_laws.wenz` (export `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export`) | `Dao.Core.Observation.agreeRefutesClosedCert` | verified (export freshness checked; Dao sources match): 5 data bridges, 5 entry-wise equivalences with their types checked against the entries, both transports with their provenance checked, 21 theorems axiom-free by `collectAxioms` (16 `#print axioms` lines); usage cross-check agrees (no unused premise; leaves `1` {hAgree, hNo, hClosed}, `21` {hAgree, hYes, hClosed}, `22` all four) |
 | — | none found | `Dao.Core.Observation.readsOffIffFibers` | no counterpart: neither `wen/wen-native/*.wenz` nor `wen/wen-core/*.wenc` states "a `Q → Prop` decoder exists iff `P` respects the fibers of `q`". Nearest relatives (not the same sentence): `场像不尽|field_image_never_equals_exhaustive_field` (wen-core `04_c4_complete_tree.wenc`, the negative half phrased with `Closed` certificates, close to `fiberSplitRefutesReadsOff`), `归契属泛|quot_universal_factor` (wen-core `03_c3_compression_and_iso.wenc`, function factorization through a quotient with a section, `Type 0`), `编精|ct_exact_factor` (wen-core `03_c3_compression_and_iso.wenc`, code equality iff fibre agreement, a structure field at `Type 0`) |
 
 Negative controls (run by hand, not committed; each a one-edit mutation of
@@ -161,7 +170,7 @@ Negative controls (run by hand, not committed; each a one-edit mutation of
 |---|---|
 | every `…Iff` of `hAgree`, `hYes` stated as `True ↔ True`, transports replaced by the two theorems | guard: "left side of hAgreeIff is not WenEntry.hAgree" |
 | `daoFromWen := daoStatementIsDao` | guard: "transport daoFromWen does not use" the Wen theorem |
-| `hAgreeIff` routed through a helper using the `WenExtra12` copy of the law | guard: reaches a theorem declared outside the bridge |
+| `hAgreeIff` routed through a helper using the copy of the law in the cone then named `WenExtra12` (now `WenCone.widening_refines_separates`) | guard: reaches a theorem declared outside the bridge |
 | `hAgreeIff` routed through `Dao.Core.Observation.wideningPreservesClosed` | guard: same |
 | `hYesIff` stated under a hypothesis `(h : Agree u1 u2)` | guard: "has a hypothesis binder" (and the transports) |
 | `equiv := .anonymous` for `hNo` | guard: "entry hNo has no equivalence" |
@@ -172,8 +181,11 @@ Negative controls (run by hand, not committed; each a one-edit mutation of
 | `sorry` in `hNoIff` | Lean (`warningAsError`) and guard |
 
 Outside Lean (by calling the verifier's functions on altered inputs): a worktree `formal/` source
-that differs from the compiled one, an `.olean` older than its `.lean`, `exported_as` pointing at the
-`WenExtra12` copy (the message names `WenExtra11` as the law's own cone), a Wen binder name that
-differs from the `.wenz` source: each fails with its message. The earlier controls (Dao `hYes`
+that differs from the compiled one, an `.olean` older than its `.lean`, a Wen binder name that
+differs from the `.wenz` source: each fails with its message. After the cones were named by
+theorem: `exported_as` pointing at the copy in `WenCone.widening_refines_separates` (the message
+names `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert`), and an
+export whose `WenCone.agree_refutes_closed_cert` block is renamed away (the message lists the four
+namespaces holding copies): both fail. The earlier controls (Dao `hYes`
 changed to `PropU u2`, a Dao conjunct changed to `cert u1`, `hNoIff` proved through the Dao theorem)
 were run by the first lane.

@@ -3,7 +3,8 @@ use std::path::Path;
 
 use daoli_wen_li::{LiError, Rejection, WenLiLaw, Xing};
 use daoli_wen_referee::{
-    is_lean_ident, referee_verify_zi, verify_unit_cone, RefereeError, SymbolNames,
+    cone_namespace, english_symbol_names, export_named_cones, referee_verify_zi,
+    verify_unit_cone, EnglishItem, RefereeError, SymbolNames,
 };
 use daoli_wen_skin::{admit_source, Skin, SkinError, SkinSideTable, UnitNames};
 use daoli_wen_ti::{CommitError, FaceId, Fuel, ItemIdx, Reach, Role, Store, Wall};
@@ -33,87 +34,22 @@ fn load_native_corpus() -> (Store<daoli_wen_li::Xing, WenLiLaw>, SkinSideTable) 
     (store, table)
 }
 
-fn sanitize_lean_base(raw: &str, fallback_idx: usize) -> String {
-    let mut s = String::new();
-    for ch in raw.chars() {
-        if ch.is_ascii_alphanumeric() || ch == '_' {
-            s.push(ch);
-        } else if matches!(ch, '.' | '-' | ' ') {
-            s.push('_');
-        }
-    }
-    if s.is_empty() || !is_lean_ident(&s) {
-        format!("w_{}_{}", fallback_idx, s)
-    } else {
-        s
-    }
-}
-
+/// The referee's English-half names for the items of the pure units.
 fn build_symbol_names(table: &SkinSideTable, pure_unit_faces: &BTreeSet<FaceId>) -> SymbolNames {
-    let mut names = SymbolNames::new();
-    let mut used_items: BTreeSet<String> = BTreeSet::new();
-    let mut counter = 0usize;
-
-    for u in table.units() {
-        if !pure_unit_faces.contains(&u.face) {
-            continue;
-        }
-        for (i, item_names) in u.items.iter().enumerate() {
-            counter += 1;
-            let idx = ItemIdx(i as u16);
-            let mut cand = sanitize_lean_base(&item_names.name.en, counter);
-            if !is_lean_ident(&cand) || used_items.contains(&cand) {
-                cand = format!("w_{}_{}", counter, cand);
-            }
-            while !is_lean_ident(&cand) || !used_items.insert(cand.clone()) {
-                counter += 1;
-                cand = format!("w_u_{}", counter);
-            }
-            names.set_item(u.face, idx, &cand);
-
-            if !item_names.ctors.is_empty() {
-                let mut used_ctors = BTreeSet::new();
-                for (ci, ctor) in item_names.ctors.iter().enumerate() {
-                    let leaf_raw = ctor
-                        .name
-                        .en
-                        .rsplit('.')
-                        .next()
-                        .unwrap_or(&ctor.name.en);
-                    let mut leaf = sanitize_lean_base(leaf_raw, ci);
-                    // Avoid reserved ctor leaves like `rec`, `casesOn`, `inj`, etc.
-                    // by letting `c<k>` or prefix `mk_<leaf>` when needed.
-                    let mut test_names = SymbolNames::new();
-                    test_names.set_item(u.face, idx, &cand);
-                    let invalid_leaf = matches!(
-                        leaf.as_str(),
-                        "below"
-                            | "binductionOn"
-                            | "brecOn"
-                            | "casesOn"
-                            | "ctorIdx"
-                            | "ibelow"
-                            | "inj"
-                            | "injEq"
-                            | "noConfusion"
-                            | "noConfusionType"
-                            | "rec"
-                            | "recOn"
-                            | "sizeOf_spec"
-                    ) || !is_lean_ident(&leaf);
-                    if invalid_leaf {
-                        leaf = format!("ctor_{}", leaf);
-                    }
-                    if !is_lean_ident(&leaf) || !used_ctors.insert(leaf.clone()) {
-                        leaf = format!("c{}", ci);
-                        used_ctors.insert(leaf.clone());
-                    }
-                    names.set_ctor(u.face, idx, ci as u16, &leaf);
-                }
-            }
-        }
-    }
-    names
+    english_symbol_names(
+        table
+            .units()
+            .iter()
+            .filter(|u| pure_unit_faces.contains(&u.face))
+            .flat_map(|u| {
+                u.items.iter().enumerate().map(move |(i, it)| EnglishItem {
+                    face: u.face,
+                    item: ItemIdx(i as u16),
+                    name: it.name.en.as_str(),
+                    ctors: it.ctors.iter().map(|c| c.name.en.as_str()).collect(),
+                })
+            }),
+    )
 }
 
 fn find_unit<'a>(table: &'a SkinSideTable, id: &str) -> &'a UnitNames {
@@ -181,7 +117,9 @@ fn native_corpus_90_theorems_triple_referee_parity_and_firewall() {
         );
     }
 
-    // 2. Locate C2-GENESIS's final theorem (`tier5_emergence_master`) and export it to Lean 4.
+    // 2. Export every pure theorem's cone into one Init-only Lean 4 file, each in
+    // `WenCone.<theorem>`: C2-GENESIS's final theorem (`tier5_emergence_master`) first,
+    // then every pure theorem its cone does not already declare.
     let c2_genesis = find_unit(&table, "C2-GENESIS");
     let master_idx = ItemIdx(
         c2_genesis
@@ -190,54 +128,58 @@ fn native_corpus_90_theorems_triple_referee_parity_and_firewall() {
             .position(|it| it.name.en == "tier5_emergence_master")
             .expect("tier5_emergence_master present") as u16,
     );
-    let master_verdict = referee_verify_zi(&store, c2_genesis.face, master_idx, Some(&names))
-        .expect("tier5_emergence_master passes standalone DCERTv2 verification");
-    let master_lean = master_verdict
-        .export_lean4()
-        .expect("tier5_emergence_master exports to clean import Init Lean 4");
-    assert!(master_lean.starts_with("import Init\n"));
-    assert!(!master_lean.contains("sorry"));
-    assert!(!master_lean.contains("axiom "));
+    let theorem_keys: Vec<(FaceId, ItemIdx)> =
+        pure_theorems.iter().map(|(f, i, _)| (*f, *i)).collect();
+    let export = export_named_cones(
+        &store,
+        &cone,
+        &names,
+        Some((c2_genesis.face, master_idx)),
+        &theorem_keys,
+    )
+    .expect("every pure theorem cone exports to clean import Init Lean 4");
+    let combined_lean = &export.lean;
+    assert!(combined_lean.starts_with("import Init\n"));
+    assert!(!combined_lean.contains("sorry"));
+    assert!(!combined_lean.contains("axiom "));
+    assert_eq!(export.cones[0].namespace, "WenCone.tier5_emergence_master");
+    assert_eq!(export.cones.len() + export.covered.len(), 88, "every pure theorem placed once");
 
-    // 3. Also export every standalone pure theorem cone that isn't in `master_lean`
-    // into isolated namespaces in a combined Lean verification bundle so all 88 pure
-    // theorems can be machine-checked by `lean -DwarningAsError=true`!
-    let mut covered_count = 0usize;
-    let mut combined_lean = String::from("import Init\n\nnamespace WenNativeMaster\n");
-    combined_lean.push_str(master_lean.strip_prefix("import Init\n").unwrap());
-    combined_lean.push_str("\nend WenNativeMaster\n");
-
-    let mut extra_idx = 0usize;
-    for (face, idx, _raw_name) in &pure_theorems {
-        let thm_name = names.item(*face, *idx).expect("named pure theorem");
-        if master_lean.contains(&format!("theorem {} ", thm_name))
-            || master_lean.contains(&format!("theorem {}.", thm_name))
-            || master_lean.contains(&format!("{} :", thm_name))
-        {
-            covered_count += 1;
-            continue;
-        }
-        let thm_lean = cone
-            .export_lean4(*face, *idx)
-            .unwrap_or_else(|e| panic!("failed to export theorem {}: {:?}", thm_name, e));
-        assert!(thm_lean.starts_with("import Init\n"));
-        assert!(!thm_lean.contains("sorry"));
-        assert!(!thm_lean.contains("axiom "));
-        extra_idx += 1;
-        combined_lean.push_str(&format!("\nnamespace WenExtra{}\n", extra_idx));
-        combined_lean.push_str(thm_lean.strip_prefix("import Init\n").unwrap());
-        combined_lean.push_str(&format!("\nend WenExtra{}\n", extra_idx));
+    // 3. Each cone's namespace is its theorem's name, and it ends with that theorem.
+    let mut namespaces = BTreeSet::new();
+    for c in &export.cones {
+        assert_eq!(c.namespace, cone_namespace(&c.theorem));
+        assert!(namespaces.insert(c.namespace.clone()), "duplicate {}", c.namespace);
+        let open = format!("\nnamespace {}\n", c.namespace);
+        let start = combined_lean.find(&open).expect("cone namespace opened");
+        let end = combined_lean[start..]
+            .find(&format!("\nend {}\n", c.namespace))
+            .expect("cone namespace closed");
+        let block = &combined_lean[start..start + end];
+        let last = block
+            .lines()
+            .filter_map(|l| l.strip_prefix("theorem ").or_else(|| l.strip_prefix("def ")))
+            .last()
+            .expect("cone declares something");
+        assert!(
+            last.starts_with(&format!("{} ", c.theorem))
+                || last.starts_with(&format!("{}.{{", c.theorem)),
+            "cone {} ends with `{}`",
+            c.namespace,
+            &last[..last.len().min(60)]
+        );
     }
+    assert!(namespaces.contains("WenCone.agree_refutes_closed_cert"));
 
     println!(
-        "Verified 11 pure units ({} Out goals verified in kernel-v2); {} pure theorems in tier5_emergence_master cone, {} extra standalone theorem cones exported (total 88 pure theorems).",
+        "Verified 11 pure units ({} Out goals verified in kernel-v2); {} cones exported as WenCone.<theorem>, {} pure theorems covered by the tier5_emergence_master cone (total 88 pure theorems).",
         cone.goals.len(),
-        covered_count,
-        extra_idx
+        export.cones.len(),
+        export.covered.len()
     );
 
     if let Some(out_path) = std::env::var_os("WEN_NATIVE_EXPORT_PATH") {
-        std::fs::write(&out_path, &combined_lean).expect("write WEN_NATIVE_EXPORT_PATH");
+        std::fs::write(&out_path, combined_lean).expect("write WEN_NATIVE_EXPORT_PATH");
         println!("Wrote Lean 4 export ({} bytes) to {:?}", combined_lean.len(), out_path);
     }
 

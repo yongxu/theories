@@ -1,6 +1,6 @@
 import Init
 
-namespace WenNativeMaster
+namespace WenCone.tier5_emergence_master
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -288,9 +288,9 @@ theorem tier5_emergence_master : (@And (@And (@RightCancellative.{0} @Nat @nat_i
 end
 end DaoliKernelV2Export
 
-end WenNativeMaster
+end WenCone.tier5_emergence_master
 
-namespace WenExtra1
+namespace WenCone.false_elim_prop
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -309,9 +309,9 @@ theorem false_elim_prop : (∀ (x0 : (Sort 0)), (∀ (x1 : @False), x0)) :=
 end
 end DaoliKernelV2Export
 
-end WenExtra1
+end WenCone.false_elim_prop
 
-namespace WenExtra2
+namespace WenCone.mul_zero_right
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -338,9 +338,9 @@ theorem mul_zero_right : (∀ (x0 : @Nat), (@Eq.{((0) + 1)} @Nat (@mul x0 @Nat.z
 end
 end DaoliKernelV2Export
 
-end WenExtra2
+end WenCone.mul_zero_right
 
-namespace WenExtra3
+namespace WenCone.scale_le_refl
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -363,9 +363,9 @@ theorem scale_le_refl.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (@Ordered
 end
 end DaoliKernelV2Export
 
-end WenExtra3
+end WenCone.scale_le_refl
 
-namespace WenExtra4
+namespace WenCone.scale_le_trans
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -388,9 +388,9 @@ theorem scale_le_trans.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (@Ordere
 end
 end DaoliKernelV2Export
 
-end WenExtra4
+end WenCone.scale_le_trans
 
-namespace WenExtra5
+namespace WenCone.scale_add_le_add
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -416,9 +416,9 @@ theorem scale_add_le_add.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (@Orde
 end
 end DaoliKernelV2Export
 
-end WenExtra5
+end WenCone.scale_add_le_add
 
-namespace WenExtra6
+namespace WenCone.gfp_unfold
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -456,9 +456,9 @@ theorem gfp_unfold.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (∀ (x1 : (
 end
 end DaoliKernelV2Export
 
-end WenExtra6
+end WenCone.gfp_unfold
 
-namespace WenExtra7
+namespace WenCone.gfp_fold
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -499,9 +499,9 @@ theorem gfp_fold.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (∀ (x1 : (�
 end
 end DaoliKernelV2Export
 
-end WenExtra7
+end WenCone.gfp_fold
 
-namespace WenExtra8
+namespace WenCone.lfp_ind
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -521,9 +521,9 @@ theorem lfp_ind.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (∀ (x1 : (∀
 end
 end DaoliKernelV2Export
 
-end WenExtra8
+end WenCone.lfp_ind
 
-namespace WenExtra9
+namespace WenCone.lfp_fold
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -546,9 +546,9 @@ theorem lfp_fold.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (∀ (x1 : (�
 end
 end DaoliKernelV2Export
 
-end WenExtra9
+end WenCone.lfp_fold
 
-namespace WenExtra10
+namespace WenCone.lfp_unfold
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -577,9 +577,9 @@ theorem lfp_unfold.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (∀ (x1 : (
 end
 end DaoliKernelV2Export
 
-end WenExtra10
+end WenCone.lfp_unfold
 
-namespace WenExtra11
+namespace WenCone.agree_refutes_closed_cert
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -613,9 +613,9 @@ theorem agree_refutes_closed_cert.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1
 end
 end DaoliKernelV2Export
 
-end WenExtra11
+end WenCone.agree_refutes_closed_cert
 
-namespace WenExtra12
+namespace WenCone.widening_refines_separates
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -655,9 +655,9 @@ theorem widening_refines_separates.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x
 end
 end DaoliKernelV2Export
 
-end WenExtra12
+end WenCone.widening_refines_separates
 
-namespace WenExtra13
+namespace WenCone.h5_not_mid_of_sub
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -695,9 +695,9 @@ theorem h5_not_mid_of_sub : (∀ (x0 : @HeytingFive), (∀ (x1 : (@H5Sub x0)), (
 end
 end DaoliKernelV2Export
 
-end WenExtra13
+end WenCone.h5_not_mid_of_sub
 
-namespace WenExtra14
+namespace WenCone.h5_sub_closed_meet
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -750,9 +750,9 @@ theorem h5_sub_closed_meet : (∀ (x0 : @HeytingFive), (∀ (x1 : @HeytingFive),
 end
 end DaoliKernelV2Export
 
-end WenExtra14
+end WenCone.h5_sub_closed_meet
 
-namespace WenExtra15
+namespace WenCone.h5_sub_closed_neg
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -805,9 +805,9 @@ theorem h5_sub_closed_neg : (∀ (x0 : @HeytingFive), (∀ (x1 : (@H5Sub x0)), (
 end
 end DaoliKernelV2Export
 
-end WenExtra15
+end WenCone.h5_sub_closed_neg
 
-namespace WenExtra16
+namespace WenCone.neutral_pair_gfp_viability
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -878,9 +878,9 @@ theorem neutral_pair_gfp_viability.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1))),
 end
 end DaoliKernelV2Export
 
-end WenExtra16
+end WenCone.neutral_pair_gfp_viability
 
-namespace WenExtra17
+namespace WenCone.passive_closed_not_entails_surgical
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -945,9 +945,9 @@ theorem passive_closed_not_entails_surgical : (@And (∀ (x0 : (@Prod.{0, 0} @Bo
 end
 end DaoliKernelV2Export
 
-end WenExtra17
+end WenCone.passive_closed_not_entails_surgical
 
-namespace WenExtra18
+namespace WenCone.total_refutes_crossed_relations
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -970,9 +970,9 @@ theorem total_refutes_crossed_relations.{u0, u1} : (∀ (x0 : (Sort ((u0) + 1)))
 end
 end DaoliKernelV2Export
 
-end WenExtra18
+end WenCone.total_refutes_crossed_relations
 
-namespace WenExtra19
+namespace WenCone.ambient_sidechannel_tear
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1082,9 +1082,9 @@ theorem ambient_sidechannel_tear : (@And (∀ (x0 : @Bool), (∀ (x1 : @Bool), (
 end
 end DaoliKernelV2Export
 
-end WenExtra19
+end WenCone.ambient_sidechannel_tear
 
-namespace WenExtra20
+namespace WenCone.bool_ne_neg_self
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1128,9 +1128,9 @@ theorem bool_ne_neg_self : (∀ (x0 : @Bool), (@Not (@Eq.{((0) + 1)} @Bool x0 (@
 end
 end DaoliKernelV2Export
 
-end WenExtra20
+end WenCone.bool_ne_neg_self
 
-namespace WenExtra21
+namespace WenCone.cover_glued_global_section
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1186,9 +1186,9 @@ theorem cover_glued_global_section : (∀ (x0 : (∀ (x0 : @CoverSite), (@Prod.{
 end
 end DaoliKernelV2Export
 
-end WenExtra21
+end WenCone.cover_glued_global_section
 
-namespace WenExtra22
+namespace WenCone.cover_section_fixes_holonomy
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1238,9 +1238,9 @@ theorem cover_section_fixes_holonomy : (∀ (x0 : (∀ (x0 : @CoverSite), @Bool)
 end
 end DaoliKernelV2Export
 
-end WenExtra22
+end WenCone.cover_section_fixes_holonomy
 
-namespace WenExtra23
+namespace WenCone.cover_mobius_holonomy_refutes_global
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1319,9 +1319,9 @@ theorem cover_mobius_holonomy_refutes_global : (@Not (@Exists.{((0) + 1)} (∀ (
 end
 end DaoliKernelV2Export
 
-end WenExtra23
+end WenCone.cover_mobius_holonomy_refutes_global
 
-namespace WenExtra24
+namespace WenCone.lawvere_gap_unsaid
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1346,9 +1346,9 @@ theorem lawvere_gap_unsaid.{u0, u1} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : 
 end
 end DaoliKernelV2Export
 
-end WenExtra24
+end WenCone.lawvere_gap_unsaid
 
-namespace WenExtra25
+namespace WenCone.wall4_stratified_quote_witness
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1434,9 +1434,9 @@ theorem wall4_stratified_quote_witness.{u0, u1} : (∀ (x0 : (Sort ((u0) + 1))),
 end
 end DaoliKernelV2Export
 
-end WenExtra25
+end WenCone.wall4_stratified_quote_witness
 
-namespace WenExtra26
+namespace WenCone.dx_equivariant
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1465,9 +1465,9 @@ theorem dx_equivariant.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : 
 end
 end DaoliKernelV2Export
 
-end WenExtra26
+end WenCone.dx_equivariant
 
-namespace WenExtra27
+namespace WenCone.zi_coherence_to_yun_no_split
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1564,9 +1564,9 @@ theorem zi_coherence_to_yun_no_split.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) +
 end
 end DaoliKernelV2Export
 
-end WenExtra27
+end WenCone.zi_coherence_to_yun_no_split
 
-namespace WenExtra28
+namespace WenCone.yun_no_split_to_zi_coherence
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1658,9 +1658,9 @@ theorem yun_no_split_to_zi_coherence.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) +
 end
 end DaoliKernelV2Export
 
-end WenExtra28
+end WenCone.yun_no_split_to_zi_coherence
 
-namespace WenExtra29
+namespace WenCone.zi_coherence_iff_yun_no_split
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1770,9 +1770,9 @@ theorem zi_coherence_iff_yun_no_split.{u0, u1, u2, u3} : (∀ (x0 : (Sort ((u0) 
 end
 end DaoliKernelV2Export
 
-end WenExtra29
+end WenCone.zi_coherence_iff_yun_no_split
 
-namespace WenExtra30
+namespace WenCone.inner_split_penetrates_macro
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1833,9 +1833,9 @@ theorem inner_split_penetrates_macro.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1))
 end
 end DaoliKernelV2Export
 
-end WenExtra30
+end WenCone.inner_split_penetrates_macro
 
-namespace WenExtra31
+namespace WenCone.scale_zero_add
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1861,9 +1861,9 @@ theorem scale_zero_add.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (@Ordere
 end
 end DaoliKernelV2Export
 
-end WenExtra31
+end WenCone.scale_zero_add
 
-namespace WenExtra32
+namespace WenCone.scale_add_zero
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1889,9 +1889,9 @@ theorem scale_add_zero.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 : (@Ordere
 end
 end DaoliKernelV2Export
 
-end WenExtra32
+end WenCone.scale_add_zero
 
-namespace WenExtra33
+namespace WenCone.dynamic_shield_absorbs_fast_oscillation
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -1975,9 +1975,9 @@ theorem dynamic_shield_absorbs_fast_oscillation : (@And (∀ (x0 : (@Prod.{0, 0}
 end
 end DaoliKernelV2Export
 
-end WenExtra33
+end WenCone.dynamic_shield_absorbs_fast_oscillation
 
-namespace WenExtra34
+namespace WenCone.micro_zi_composes_to_macro_zi
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -2072,9 +2072,9 @@ theorem micro_zi_composes_to_macro_zi.{u0} : (∀ (x0 : (Sort ((u0) + 1))), (∀
 end
 end DaoliKernelV2Export
 
-end WenExtra34
+end WenCone.micro_zi_composes_to_macro_zi
 
-namespace WenExtra35
+namespace WenCone.focus_fiber_refl
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -2110,9 +2110,9 @@ theorem focus_fiber_refl.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 
 end
 end DaoliKernelV2Export
 
-end WenExtra35
+end WenCone.focus_fiber_refl
 
-namespace WenExtra36
+namespace WenCone.focus_fiber_symm
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -2154,9 +2154,9 @@ theorem focus_fiber_symm.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1))), (∀ (x1 
 end
 end DaoliKernelV2Export
 
-end WenExtra36
+end WenCone.focus_fiber_symm
 
-namespace WenExtra37
+namespace WenCone.slice_intersection_monotone
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -2192,9 +2192,9 @@ theorem slice_intersection_monotone.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1)))
 end
 end DaoliKernelV2Export
 
-end WenExtra37
+end WenCone.slice_intersection_monotone
 
-namespace WenExtra38
+namespace WenCone.coercive_uniformity_blinds
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -2254,9 +2254,9 @@ theorem coercive_uniformity_blinds.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1))),
 end
 end DaoliKernelV2Export
 
-end WenExtra38
+end WenCone.coercive_uniformity_blinds
 
-namespace WenExtra39
+namespace WenCone.focus_emerges_at_intersection
 set_option autoImplicit false
 set_option genInjectivity false
 set_option linter.unusedVariables false
@@ -2328,4 +2328,4 @@ theorem focus_emerges_at_intersection.{u0, u1, u2} : (∀ (x0 : (Sort ((u0) + 1)
 end
 end DaoliKernelV2Export
 
-end WenExtra39
+end WenCone.focus_emerges_at_intersection

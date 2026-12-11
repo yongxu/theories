@@ -26,7 +26,7 @@ const LEAN_KEYWORDS: &[&str] = &[
 ];
 
 /// Names Lean 4 generates under an inductive (`I.rec`, `I.casesOn`, …).
-const RESERVED_CTOR_LEAVES: &[&str] = &[
+pub(crate) const RESERVED_CTOR_LEAVES: &[&str] = &[
     "below", "binductionOn", "brecOn", "casesOn", "ctorIdx", "ibelow", "inj", "injEq",
     "noConfusion", "noConfusionType", "rec", "recOn", "sizeOf_spec",
 ];

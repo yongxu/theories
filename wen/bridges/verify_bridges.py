@@ -13,8 +13,8 @@ Steps:
      formal/);
   4. fail on any Lean error or warning, on any axiom printed by `#print axioms`, or when a bridge's
      guard (`WenBridges.Guard.run`) does not pass; check that each record's `exported_as` is the
-     last theorem of its export namespace and that the Wen source states the law with the recorded
-     binder names;
+     law's own cone by name (`WenCone.<law>.DaoliKernelV2Export.<law>`, a cone that ends with the
+     law) and that the Wen source states the law with the recorded binder names;
   5. write wen/spec/bridges_ledger.json, or with --check compare it with what is committed.
 
 Usage:
@@ -182,31 +182,47 @@ def check_axiom_lines(module, out):
     return clean
 
 
-def export_last_theorems(text):
-    """{top-level export namespace: name of its last theorem (inner namespace stripped)}."""
+CONE_NS = "WenCone"
+INNER_NS = "DaoliKernelV2Export"
+
+
+def export_cones(text):
+    """{top-level export namespace: names of its theorems in order (inner namespace stripped)}."""
     out, ns = {}, None
     for line in text.splitlines():
         m = re.match(r"^namespace (\S+)$", line)
         if m and ns is None:
             ns = m.group(1)
+            out.setdefault(ns, [])
             continue
         if ns is not None and line == "end " + ns:
             ns = None
             continue
         m = re.match(r"^theorem (\S+?)(?:\.\{[^}]*\})? :", line)
         if m and ns is not None:
-            out[ns] = m.group(1)
+            out[ns].append(m.group(1))
     return out
 
 
 def check_exported_as(rec, export_text):
+    """The recorded export name is the law's own cone, by name: the referee puts the cone of the
+    law `L` into `WenCone.L`, and that cone ends with `L` itself. Copies of `L` inside other laws'
+    cones are named after those laws, so they cannot be mistaken for it."""
+    law = rec["wen"]["name_en"]
+    home = CONE_NS + "." + law
+    expected = home + "." + INNER_NS + "." + law
     full = rec["wen"]["exported_as"]
-    top, law = full.split(".")[0], full.split(".")[-1]
-    last = export_last_theorems(export_text)
-    if last.get(top) != law:
-        homes = sorted(ns for ns, t in last.items() if t == law)
-        fail(rec["id"] + ": " + full + " is not the last theorem of " + top + " in the export"
-             + (" (the law's own cone is now in " + ", ".join(homes) + ")" if homes else "")
+    cones = export_cones(export_text)
+    copies = sorted(ns for ns, thms in cones.items() if law in thms and ns != home)
+    if home not in cones:
+        fail(rec["id"] + ": the export has no cone " + home + " (the law's own cone)"
+             + ("; the law occurs only inside " + ", ".join(copies) if copies else "")
+             + ". Either the referee no longer exports it on its own (it is declared by an earlier"
+             " cone) or its English name is not the Lean name the referee gave it")
+    if not cones[home] or cones[home][-1] != law:
+        fail(rec["id"] + ": " + home + " does not end with the theorem " + law)
+    if full != expected:
+        fail(rec["id"] + ": exported_as is " + full + ", the law's own cone is " + expected
              + "; update the bridge's namespace")
 
 

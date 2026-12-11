@@ -92,27 +92,27 @@
           {
             "lean_or_dao": "False",
             "theorem": "WenBridges.C1ObsP1.falseIff",
-            "wen": "WenExtra11.DaoliKernelV2Export.False"
+            "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False"
           },
           {
             "lean_or_dao": "Not",
             "theorem": "WenBridges.C1ObsP1.notIff",
-            "wen": "WenExtra11.DaoliKernelV2Export.Not"
+            "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not"
           },
           {
             "lean_or_dao": "And",
             "theorem": "WenBridges.C1ObsP1.andIff",
-            "wen": "WenExtra11.DaoliKernelV2Export.And"
+            "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And"
           },
           {
             "lean_or_dao": "Dao.Core.Observation.Box",
             "theorem": "WenBridges.C1ObsP1.boxIff",
-            "wen": "WenExtra11.DaoliKernelV2Export.Box"
+            "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box"
           },
           {
             "lean_or_dao": "Dao.Core.Observation.Closed",
             "theorem": "WenBridges.C1ObsP1.closedIff",
-            "wen": "WenExtra11.DaoliKernelV2Export.Closed"
+            "wen": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed"
           }
         ],
         "1_helpers": [
@@ -301,7 +301,7 @@
           }
         }
       ],
-      "export_sha256": "2bf75f2c3a95b0916c78c5c52d7daa7529f8e3ec8a13ea7c9cbf3c0cf9d6df9f",
+      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
       "guard": {
         "entries_match_both_telescopes": true,
         "equivalence_types_match_entries": true,
@@ -369,7 +369,7 @@
         "wen_unused_premises_as_dao_names": []
       },
       "wen": {
-        "exported_as": "WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert",
+        "exported_as": "WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert",
         "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "agree_refutes_closed_cert",
         "name_zh": "闭蕴破证",
@@ -388,7 +388,7 @@
   "export": {
     "path": "wen/bridges/export/NativeCorpus.lean",
     "regenerate": "WEN_NATIVE_EXPORT_PATH=<abs path> cargo test --manifest-path wen/Cargo.toml -p daoli-wen-referee --test native_corpus_e2e",
-    "sha256": "2bf75f2c3a95b0916c78c5c52d7daa7529f8e3ec8a13ea7c9cbf3c0cf9d6df9f"
+    "sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388"
   },
   "note": "written by wen/bridges/verify_bridges.py; see wen/bridges/README.md",
   "schema": "wen-bridges-ledger/v2"
