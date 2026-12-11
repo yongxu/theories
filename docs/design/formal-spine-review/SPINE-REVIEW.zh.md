@@ -860,3 +860,48 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 **读结果时守住的两条边界。** 其一，命中只说明这个系统在这些成对的世界上具备三条前提，不为别的系统签发任何结论（`验 ⊭`）；零命中记为 `unmapped_yet`，不删这句话。其二，判别规则与统计量的集合是预先定死的；"存在某个没想到的统计量能及时分开"永远无法由有限的检验排除，所以结论的形式只能是"在这组预先定好的读数上来得太晚"。
 
 **可以不花钱的最小版本。** 一个 CPU 上的小训练任务即可成对构造：公开得分是训练损失，隐藏量是实验者设定而监视者不见的某种余量（例如留出集的规模或标签噪声的比例决定的泛化余量），回退动作是"从该检查点停止并评估"，守卫是留出集上预先定好的一条线。它先回答的不是"定理对不对"，而是"这类最常见的系统里，三条前提是否同时成立"。
+
+---
+
+## 12. 落库记录与交接（阶段 1）
+
+本节随每一笔落库更新。第 8–11 节里标为〔草稿已核〕的陈述，凡下面列为已落库的，以库里的版本为准。
+
+### 12.1 已落库
+
+| 笔 | 提交 | 内容 | 检验 |
+|---|---|---|---|
+| 1 | `dbc4101949` | `ImpermanentBecoming.chaoticFiberSplitRefutesCert` 原名原陈述，证明改为对孪生 `IntersubjectiveField.emergentNodeSplitRefutesClosedCert` 的一次应用，摘掉重复的 pillar 与 refines 标签；`Core.lean` 快照少两条（Core 100 / 58，全树 207 / 108） | 聚焦构建三个模块；架构门；静态门 9 过 8（`root_entries` 环境红） |
+| 2 | `885643d23a` | 三个新的 Rank 0 模块，零公理，不带任何 pillar / refines 标签：`Dao.Core.JointKernel`（中心，落在已有的 `BestSound` 上）、`Dao.Core.Unit`（`Triple`、`Triple.body`、`ZiCore`、`AsWhole`）、`Dao.Core.LandedCatch`（上岸渔获的渔场）。`Core.lean` 只加 import 与模块名，快照不变；`Test/Axioms.lean` 登记了三个模块与 22 条 `#print axioms` 抽查 | 各新模块与 `Dao.Core` 的聚焦构建（每个只编译自己）；新加的 22 条抽查在只导入新模块的草稿里通过；346 个新常量零公理（四条 `injEq` 用 `propext`，扫描允许）；架构门；静态门 9 过 8。**`Dao.Test.Axioms` 已登记、未编译，留到阶段末；届时需重编 1 个模块** |
+
+第 2 笔里现在**在库里**的（名字以库为准）：`KnowsAlways`；`withJumps`、`JointKernel`、`jointKernelCert`、`jointKernelLargest`；`fourLevels`；`jointKernelIffObservedKernel`；`ReachLift` 与 `reachLiftIffReadableKernelsClosed`；`RecallLift` 与 `knowsAlwaysIsJointIff`；带进展的 `readableLiveKernelsIff`、`jointLiveToObservedLive`、`jointLiveIffObservedLive`、`observedLiveNotJointLive`；分开各层的 `fourSeparates`、`sixSeparates`；`closureStepIffReach`；第一轮的 `m5` 以 `localExactKernelIff` 之名作为 `localExactIffTraceExact` 的推论落下；把中心接到 `BestSound` 上的 `jointKernelIffBestSound`、`knowsAlwaysIffBestSound`；`FiberLift` 及 `Triple.bodyIffOuter`；渔场的安全产量、期限 iff、4 与 7 两座湖的全部事实。
+
+**没有落的**（按 9.1、9.7）：`Kernel`/`RelKernel` 这个新名字、`m4`、`persistencePipeline`、"三柱四因"的分类、`gapUnsaidViaHolonomy`。
+
+### 12.2 第 2 笔核出来的两件事
+
+**渔场的身，取决于载体。** 守卫取"还能产出补充且还能走"。
+- 在**全部状态**上：身是空的，对每一个过程、对"渔获"与"渔获加停泊标志"两种窗都如此（`catchBodyEmpty`、`catchMooredBodyEmpty`）——每个读数都与一个没有亲鱼的状态共享。
+- 在**从两座被容许的湖（4 与 7 尾，渔季 4）可达的状态**上、窗取"渔获"：身非空，恰好是渔获为 4 的状态（`admittedBodyIff`），对介于"原始规则下的闭环"与"装置本身"之间的每个过程成立。
+
+所以在那个载体上，它是库里**第一个**同时具有有损的窗、非常值的守卫和有人居住的身的单元（`seasonEndCore`、`admittedWindowLossy`、`admittedGuardNotConstant`、`admittedBodyInhabited`）；四层里只有第一个包含是严格的（大湖的起点存续而读者不知）；它不是 `AsWhole`。
+
+**但它是薄的，不宜单独承担"从一个子开始"的例子。** 它的身只是大湖在渔季结束之后的状态，两个起点都不在其中，而且它之所以非空，只因为渔季长度恰好等于大湖的安全产量。按字面它是子；作为入门例子，它讲的是"盲与期限"，讲不了"一个活着的单元"。**下一笔应当再落一个身里含起点、能一直运行的最小的子**（9.5 的两站点实例：窗保留总和与左储量的奇偶，汇总储量为正时身非空，每一步都翻转可见的奇偶）。
+
+**没有可改证的现有定理。** 七个叶子与近叶子模块里，没有一条定理在同一个核上同时用到步关系与窗，所以没有一条是这次落下之物的应用；`Unit` 里以 `example` 记下了哪些已有陈述是两条证书引理的实例。另有一笔现成的减法，用的是**已有的** `SoundFor.withinBest`：`coupledFeedbackPreservesHostGfp`、`faithfulFieldImageGuidesViableAction`、`monopolarFlowExhaustsWhileConjugateCycles` 三条的 `Gfp` 一半都是它的单行应用。
+
+### 12.3 还欠的，按建议的先后
+
+每一笔照旧：新内容进新模块；动 `formal/Dao/Core.lean`、`Test/Axioms.lean`、锚点登记表之前告知主管线一句；聚焦构建经串行锁一次一个；任何会编译"导入 Mathlib 的模块"的构建留到阶段末。
+
+3. **一个活着的子 + 一笔减法。** 两站点单元落进 `Dao.Core.Unit` 旁的新模块（或并入），三条性质各一条定理，加它在四层里的位置；上面那三条 `Gfp` 一半改由 `SoundFor.withinBest` 证明（原名原陈述；所在模块 `CompoundDynamics` 是叶子，`IntersubjectiveField` 与 `ImpermanentBecoming` 是近叶子，级联至多三四个 Core 模块）。顺带把 12.2 里三处只手算过的情形证掉或删掉。
+4. **宏观子的修复**（9.8）：`frame` 作为新结构或新名字下的扩展，不改 `CoupledZiWeb` 现有字段；`webMacroKernel` 连同每个前提的反模型（`steeredWeb`、`leakWeb`、`twistedRingWeb`）与正面的网（`exchangeWeb`）。材料在 `round2/lean/build-MacroUnit.lean`，需按库里已落的名字改写。
+5. **余量转移与小接缝**（11.3（二）、11.8）：`offsetUsedBreaches` 及其核形式、`reachLiftIffLooksAliveInvariant`、`unreadFiberLift`。名字里不用"代价"。
+6. **有限日志边界落一次**（8.2 的 M3，带容许轨迹类及其逆向），同时处置各模块的副本：未被锚定、未被压缩树或 `wen-core`/`wen-native` 点名的删去，其余改为应用并留名。需要先拿到移植线的逐条对照表。
+7. **依赖 Mathlib 的两笔留到阶段末前后**：M13（`mixedKl`、`mixedWald` 进 Analysis，softmax 的应用进 Alignment，旧合取留作兼容入口）与 `tvDist` 即基范数距离（M8）。
+8. **阶段末**，由主管线发信号：`lake build && lake test`、`core-isolated` 构建、`cutover_verify --with-lean`；只重跑红项。届时 `Dao.Test.Axioms` 头注里仍然过期的几处（分析模块清单漏 `RationalIntervalSlice`；Mathlib 域清单与 `expectedModules` 漏 `MultiEigenvalueEoS`、`CompressionBridge`）一并改。
+9. **全仓改写**（10.3）在中心落库之后、由主管线发信号：届时 10.2 的拟稿里凡标〔草稿已核〕而已落库的，改标"已证"并换成库里的名字。
+
+### 12.4 交接
+
+本线的全部依据都在本稿与同目录下的 `reports/`、`round1/`–`round4/`、`extract/`、`tools/`、`pillar-thesis-inventory.md` 里；后续各笔不依赖任何会话的历史。串行锁与单文件检查的包装脚本是临时文件，不在仓库里；它做的只是：同一时间只跑一个 Lean，swap 用量到 14 GB 时等待，然后在 `formal/` 下以钉住的工具链运行 `lake env lean <文件>` 或 `lake build <模块>`。
