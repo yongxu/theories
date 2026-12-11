@@ -71,7 +71,7 @@ Mathematically, both non-entailments rest on **`P1`'s `Closed` geometry**: `独 
 ## 4. From Formal Core to Runnable Guard & Full Indexes
 
 - **Executable Runtime & Chinese Language:** the live self-verifying Wen language and zero-import WASM kernel are in [`wen/`](../wen/web/README.md); the zero-dependency daily mirror, claim auditor and agent action guard are in [`mirror/`](../mirror/README.md). The pre-v1.0 `tools/daoli.py` CLI and ALIGNMENT-FOUNDATION.md are archived (`archive/v1-final:tools/daoli.py`, `archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.md`).
-- **Quick formal check:** `cd formal/core-isolated && lake build` (zero-axiom core) · `cd formal && lake build && lake test` · `python3 -B formal/scripts/check_architecture.py` ([`formal/README.md`](../formal/README.md) §1)
+- **Formal check:** per change, `python3 -B formal/scripts/check_architecture.py` and `cd formal && lake build Dao.<Rank>.<Module>` for the module touched; at the end of a big phase, `cd formal/core-isolated && lake build` (zero-axiom core) and the full `cd formal && lake build && lake test` ([`formal/README.md`](../formal/README.md) §1)
 - **Full Ledger & History:**
   - Live four-rank map and pillar theorem atlas: **[`formal/README.md`](../formal/README.md)**
   - Four-Pillar Warp & Open Situational Weft (`139` extended domains classified by actual imports): **LIVING-LENSES.md (`archive/v1-final:theories/becoming/LIVING-LENSES.md`)**

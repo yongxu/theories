@@ -39,6 +39,7 @@
    - **一律从最新 `main`（post-v1.0）派生：** 所有新 worktree / 分支必须基于当前 `main` 拉出，严禁从 cutover 前旧 worktree 或旧分支继续 fork；发现旧路径时先核对 `main` 状态。
    - **守护 7 入口洁净结构：** 根目录只保留 `wen/`、`mirror/`、`formal/`、`empirical/`、`docs/`、`README.md`、`THEWAY.md`（外加 `AGENTS.md`、`.github/`）；合入前跑 `python3 -B -O wen/scripts/cutover_verify.py --static-only` 确认无漂移、无断裂链接、无隐私泄露。
    - **互不踩踏与顺序合入：** 并发 session 各自在独立域工作并保留清晰路径边界；合入 `main` 前先 `git merge-tree` / `rebase main` 检查并完成对应单测；涉及公共热点（`empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/Dao/Core.lean`、`formal/Dao/Analysis.lean`、`formal/Dao/Test/Axioms.lean`、`docs/README.md`）时按先后顺序串行落盘。
+   - **检验随改动而定，全量只在大阶段末：** 每次改动只跑所动之处的聚焦检验——所改模块的编译（`lake build Dao.<Module>`）、所改 crate 或测试文件（Wen 单门用 `run_wen4_all.mjs --only <gate>`），合入前加上面的静态门；多分支汇合时编译一次，再跑各分支聚焦检验的并集。全量（`formal` 的 `lake build && lake test`、完整 `run_wen4_all.mjs`、`cutover_verify.py --with-lean` / `--with-cargo`）只在大阶段最后一次合入之后、以及 push 或发布之前各跑一次，其后只重跑红项与聚焦检验。负载下的红项先单独重跑再定性；开跑重型任务前先看是否已有同一任务在跑。汇报写明跑了哪些检验、全量留待阶段末——聚焦证据不称作全量通过。*理由：* 这台机器由许多 session 共用，全量一跑数小时并拖慢所有人；聚焦检验已是该改动的证据。
    - **严禁擅自删除其他 session 的 worktree：** 默认只做抢救（`refs/salvage/…`）、合入与汇报，绝不凭 `ps` 无构建进程或“已合并/基线旧”就对其他 worktree 执行 `git worktree remove`（尤其是当天新建或 24 小时内有活动的 worktree）；确需清理时须先列出清单经 Ren 逐项确认。
    - **算力与内存水位：** Lean 重型编译前检查系统内存与 swap 水位（swap ≥ 14 GB 时控制并发槽位）；实质结论经独立跨模型审阅。
 7. **默认本地；对外发布与付费算力须授权。** 未经 Ren 明确同意，不 push、不外发、不设许可；付费算力（如 GPU 试验）须经 Ren 明确授权；始终权衡 token、内存与 Lean 编译槽位。
@@ -50,4 +51,4 @@
 - 代码与核验：[`formal/README.md`](formal/README.md) · [`wen/web/README.md`](wen/web/README.md) · [`mirror/README.md`](mirror/README.md) · [`empirical/TESTS.md`](empirical/TESTS.md) · [`THEWAY.md`](THEWAY.md)
 - 完整历史档案：`git show archive/v1-final:<path>`
 
-*版本说明（2026-12-10）：在保持 2026-12-06 思想内核与七项原则不变的前提下，随 v1.0 极简 7 入口切仓更新路径引用与轻量单 `main` 协同协议；cutover 前全部旧版完整归档于 `archive/v1-final`。*
+*版本说明（2026-12-10）：在保持 2026-12-06 思想内核与七项原则不变的前提下，随 v1.0 极简 7 入口切仓更新路径引用与轻量单 `main` 协同协议；cutover 前全部旧版完整归档于 `archive/v1-final`。2026-12-11 经 Ren 授权，第 6 条增补检验尺度（聚焦检验为常，全量只在大阶段末）。*

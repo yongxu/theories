@@ -15,10 +15,16 @@ Formal Lean 4 verification spine for structural alignment, learning-dynamics obs
 Run from the repository root:
 
 ```bash
+# Per change: the architecture audit and the module you touched
+python3 -B formal/scripts/check_architecture.py
+cd formal && lake build Dao.<Rank>.<Module>
+
+# End of a big phase, or before a push or release: everything, once
 cd formal/core-isolated && lake build
 cd formal && lake build && lake test
-python3 -B formal/scripts/check_architecture.py
 ```
+
+The full build is thousands of jobs; which checks a change needs is set in [`AGENTS.md`](../AGENTS.md) rule 6.
 
 - `formal/core-isolated` builds the **`0`-axiom pure core (`Init` + `Dao.Core.*` + pure `Dao.Alignment.{CoAlignment,Refinement}`)** with zero Mathlib dependency.
 - `formal` builds all four ranks (`Dao.Core`, `Dao.Analysis`, `Dao.Learning`, `Dao.Alignment`) plus `Dao.Test.Axioms` (`#print axioms` regression checks).

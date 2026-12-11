@@ -72,7 +72,7 @@
 ## 4. 走向可运行护轨与完整索引
 
 - **可执行介质与中文语义接口**：现行可自证的《文》语言与零导入 WASM 微核见 [`wen/`](../wen/web/README.md)；零依赖日常敞镜、声明核查与智能体动作护栏见 [`mirror/`](../mirror/README.md)。v1.0 前的 `tools/daoli.py` 与 ALIGNMENT-FOUNDATION.zh.md 已归档（`archive/v1-final:tools/daoli.py`、`archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.zh.md`）。
-- **形式核快速检验**：`cd formal/core-isolated && lake build`（零公理核）· `cd formal && lake build && lake test` · `python3 -B formal/scripts/check_architecture.py`（[`formal/README.md`](../formal/README.md) §1）
+- **形式核检验**：每次改动跑 `python3 -B formal/scripts/check_architecture.py` 与所改模块的 `cd formal && lake build Dao.<Rank>.<Module>`；大阶段末再跑 `cd formal/core-isolated && lake build`（零公理核）与全量 `cd formal && lake build && lake test`（[`formal/README.md`](../formal/README.md) §1）
 - **完整索引与历史归档**：
   - 现行四层分层图与按柱定理总图：**[`formal/README.md`](../formal/README.md)**
   - 经纬活镜（一动四柱 × 139 活跃扩展域实扫工具箱）：**LIVING-LENSES.zh.md (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)**
