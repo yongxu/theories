@@ -4,6 +4,8 @@
 > **来历。** Ren（12-11）：「我们要的是一个动力学，这个动力学在一定程度上也是这个语法，也是这个 program，也是这个 language，可以被 interpreted、executed，可以被 reasoned、explained。」他的观察是：`.wen4`、`.wenc`、`.wenz` 仍是几种语法，不是一个完整的动力学。
 > **读过的：** [`KERNEL-0.zh.md`](../wen-unification/KERNEL-0.zh.md) 第 0、3、4、5、6 节，[`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md) 第 0 节与 M5，[`ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md) 第 1、2、7 至 10 节，[`ROUTE.zh.md`](../wen-unification/ROUTE.zh.md) 第 1、2 节，[`Dao.Core.Unit`](../../../formal/Dao/Core/Unit.lean) 的开头。没有读 `SPEC-0` 和规划的其余部分，所以下面有可能重复了那里已定的事。
 
+> **用字（12-11 晚，Ren 定；由统一线补记）。** 本页的「走」定为 `动`，「封」定为 `成`（反方向是 `展`）；两种东西叫 `波`（怎么动）与 `粒`（窗分辨出来的那一个），在波里守得住的粒是 `子`。正文保留写时的用字。并入规划的方式见 [`KERNEL-0-PLAN.zh.md`](../wen-unification/KERNEL-0-PLAN.zh.md) 第 2 节 C9。
+
 ## 1. 一句话
 
 《文》里发生的每一件事，都是同一种东西走了一步：一台带窗和守卫的步进机，也就是库里的单元（`Triple`：过程、窗、守卫）加上「走一步是全函数」。动作只有两个：**走**，在一个开着的处境里前进一步；**封**，把一段走完的迹收成上一层的一个条目。文本是这两个动作的记法：一个句子要么记一步，要么记一次封口。语法因此不是动力学之外的一层，它是这台机的窗。
