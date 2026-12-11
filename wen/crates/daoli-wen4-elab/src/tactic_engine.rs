@@ -1146,6 +1146,16 @@ fn try_prove_arith_goal(
     goal: &Goal,
     budget: &mut KernelBudget,
 ) -> Result<Option<Term>, Wen4ElabError> {
+    // A goal headed by a defined predicate is proved as the proposition its body states (the
+    // kernel accepts the proof at the goal by δ; for bodies headed by an inductive relation this
+    // is exactly the target the `whnf` below reached before).
+    if let Some(body) = crate::farkas_lcf::unfold_defined_prop(env, &goal.target, budget)? {
+        let unfolded = Goal {
+            ctx: goal.ctx.clone(),
+            target: body,
+        };
+        return try_prove_arith_goal(env, &unfolded, budget);
+    }
     let kctx = goal.kernel_ctx();
     if let Some((lhs, rhs)) = decompose_dsrat_eq(&goal.target) {
         return prove_srat_eq_ring_then_farkas(env, &kctx, lhs, rhs, &goal.target, budget);

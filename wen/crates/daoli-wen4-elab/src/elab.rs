@@ -33,8 +33,8 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo,
-    DepFnInfo, DepRecordInfo, DepRegistry,
+    applied_predicate, check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal,
+    DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo, DepRegistry,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
@@ -1275,25 +1275,6 @@ impl Elaborator {
                 cid = self.try_elaborate_record_pred_def(&name, &params[0], b)?;
             } else if params.len() == 2 && params[0].1 == params[1].1 && self.records.contains_key(&params[0].1) {
                 cid = self.try_elaborate_binary_record_pred_def(&name, &params[0], &params[1], b)?;
-            } else if params.len() == 1 && params[0].1 == "自然数" && b.contains("同零") {
-                let id = self.alloc_id();
-                self.push_checked(DeclInputV2::Def {
-                    id,
-                    name: format!("w4_nat_pred_{}", id),
-                    level_params: 0,
-                    level_constraints: vec![],
-                    taint: WallTaint::pure_s1(),
-                    precond: PrecondHeader::top(),
-                    stratum: None,
-                    ty: Term::pi(RoleSlot::Value, nat(), Term::prop()),
-                    val: Term::lam(
-                        RoleSlot::Value,
-                        nat(),
-                        eq_ty(Level::one(), nat(), Term::Var(0), zero()),
-                    ),
-                    transparent: true,
-                })?;
-                cid = Some(id);
             } else {
                 cid = self.try_elaborate_diff_fn_def(&name, &params, b)?;
                 if cid.is_none() {
@@ -3641,7 +3622,9 @@ impl Elaborator {
         // 0b. Unary Nat predicate call `<def>于零`
         if binders.iter().all(|(_, d)| d == "自然数") {
             if let Some((_, def_info)) = self.defs.iter().find(|(k, d)| {
-                d.cid.is_some() && body == format!("{}于零", k)
+                d.cid.is_some()
+                    && body == format!("{}于零", k)
+                    && !self.dep_fns.iter().any(|f| f.name == **k && f.ret_ty == Term::prop())
             }) {
                 let cid = def_info.cid.unwrap();
                 let ty = self.wrap_concrete_binders_pi(
@@ -3777,7 +3760,19 @@ impl Elaborator {
                     dep_fns: &self.dep_fns,
                     nat_preds: &dep_preds,
                 };
-                try_lower_dep_goal(binders, body, &reg)
+                let lowered = try_lower_dep_goal(binders, body, &reg);
+                if lowered.is_none() {
+                    if let Some(pred) = applied_predicate(body, &reg) {
+                        return Err(Wen4ElabError::new(
+                            "E-TYPE-MISMATCH",
+                            format!(
+                                "statement applying predicate '{}' does not type-check: '{}'",
+                                pred, body
+                            ),
+                        ));
+                    }
+                }
+                lowered
             };
             if let Some(dep_ty) = maybe_dep_ty {
                 let full_ty = self.wrap_concrete_binders_pi(binders, dep_ty);

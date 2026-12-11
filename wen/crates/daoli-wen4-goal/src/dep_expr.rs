@@ -1170,6 +1170,19 @@ fn parse_dep_formula_clean(
         }
     }
 
+    // A defined predicate (a `立定曰` whose body is a proposition) applied:
+    // `<名>于<实参>（与<实参>）*`, each argument at its parameter's carrier.
+    if reg.dep_fns.iter().any(|f| {
+        f.ret_ty == Term::prop()
+            && s.strip_prefix(f.name.as_str()).is_some_and(|r| r.starts_with('于'))
+    }) {
+        if let Some((t, ty)) = parse_dep_term_clean(s, locals, reg) {
+            if ty == Term::prop() {
+                return Some(t);
+            }
+        }
+    }
+
     None
 }
 
@@ -1279,12 +1292,20 @@ pub fn lower_dep_fn_def(
     body: &str,
     reg: &DepRegistry<'_>,
 ) -> Result<Option<(Term, Term, String, Term)>, Wen4GoalError> {
-    let Some(ret_ty_name) = explicit_ty else {
+    // A predicate: a definition with parameters whose body is a proposition, declared `属命题`.
+    // Without `属<型>` only the original form is one: a single `自然数` parameter and a body
+    // stating `…同零` (every other untyped definition keeps lowering to nothing, as before).
+    let untyped = explicit_ty.is_none();
+    let legacy_nat_pred =
+        untyped && params.len() == 1 && params[0].1 == "自然数" && body.contains("同零");
+    if untyped && !legacy_nat_pred {
         return Ok(None);
-    };
+    }
+    let ret_ty_name = explicit_ty.unwrap_or("命题");
     let Some(ret_ty) = resolve_carrier_term(ret_ty_name, reg) else {
         return Ok(None);
     };
+    let is_pred = ret_ty == Term::prop() && !params.is_empty();
 
     let mut outer_locals = Vec::with_capacity(params.len());
     for (pname, pty_name) in params {
@@ -1295,7 +1316,7 @@ pub fn lower_dep_fn_def(
     }
 
     let trimmed = body.trim().trim_end_matches('。').trim();
-    if let Some(after_xun) = trimmed.strip_prefix('循') {
+    if let Some(after_xun) = trimmed.strip_prefix('循').filter(|_| !untyped) {
         if let Some(er_gui) = after_xun.find("而归：") {
             let rec_var = after_xun[..er_gui].trim();
             let rest = after_xun[er_gui + "而归：".len()..].trim();
@@ -1399,7 +1420,13 @@ pub fn lower_dep_fn_def(
                     binder_tys.push((RoleSlot::Premise, ret_ty.clone()));
                 }
                 // Parse branch expression in minor context.
-                let (rhs_term, rhs_ty) = parse_dep_term(rhs_str, &minor_locals, reg)
+                let rhs_prop = if is_pred {
+                    parse_dep_formula(rhs_str, &minor_locals, reg).map(|p| (p, Term::prop()))
+                } else {
+                    None
+                };
+                let (rhs_term, rhs_ty) = rhs_prop
+                    .or_else(|| parse_dep_term(rhs_str, &minor_locals, reg))
                     .ok_or_else(|| {
                         Wen4GoalError::new(
                             "E-WEN4-DEF-REC-BODY",
@@ -1442,6 +1469,20 @@ pub fn lower_dep_fn_def(
     }
 
     // Form 2: non-recursive closed expression `立定曰<name>，[入…]，属<RetTy>，谓<expr>`
+    if is_pred {
+        if let Some(prop) = parse_dep_formula(trimmed, &outer_locals, reg) {
+            let mut fn_val = prop;
+            let mut fn_ty = Term::prop();
+            for (_, pty) in outer_locals.iter().rev() {
+                fn_val = Term::lam(carrier_slot(pty), pty.clone(), fn_val);
+                fn_ty = Term::pi(carrier_slot(pty), pty.clone(), fn_ty);
+            }
+            return Ok(Some((fn_ty, fn_val, String::from(ret_ty_name), ret_ty)));
+        }
+    }
+    if untyped {
+        return Ok(None);
+    }
     let (body_term, body_ty) = match parse_dep_term(trimmed, &outer_locals, reg) {
         Some(v) => v,
         None => return Ok(None),
@@ -1510,6 +1551,20 @@ pub fn find_non_nat_power_exponent(
         }
     }
     None
+}
+
+/// The name of a defined predicate (a `立定曰` whose body is a proposition) that `body` applies
+/// as `<名>于…`. A statement doing so that did not lower is a type error (an argument off its
+/// parameter's carrier), never left to a later, weaker route.
+pub fn applied_predicate<'r>(body: &str, reg: &DepRegistry<'r>) -> Option<&'r str> {
+    reg.dep_fns
+        .iter()
+        .filter(|f| f.ret_ty == Term::prop())
+        .find(|f| {
+            body.match_indices(f.name.as_str())
+                .any(|(i, m)| body[i + m.len()..].starts_with('于'))
+        })
+        .map(|f| f.name.as_str())
 }
 
 /// Lower a concrete dependent goal `body` under `binders` using Route 0g.

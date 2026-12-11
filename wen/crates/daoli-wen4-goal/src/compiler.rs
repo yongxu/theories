@@ -25,8 +25,8 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo,
-    DepFnInfo, DepRecordInfo, DepRegistry,
+    applied_predicate, check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal,
+    DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo, DepRegistry,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
@@ -1072,28 +1072,6 @@ impl GoalCompiler {
                 && self.records.contains_key(&params[0].1)
             {
                 cid = self.try_register_binary_record_pred(&params[0], &params[1], b)?;
-            } else if params.len() == 1 && params[0].1 == "自然数" && b.contains("同零") {
-                let id = self.alloc_id();
-                self.env.add_decl(
-                    DeclInputV2::Def {
-                        id,
-                        name: format!("w4_nat_pred_{}", id),
-                        level_params: 0,
-                        level_constraints: vec![],
-                        taint: WallTaint::pure_s1(),
-                        precond: PrecondHeader::top(),
-                        stratum: None,
-                        ty: Term::pi(RoleSlot::Value, nat(), Term::prop()),
-                        val: Term::lam(
-                            RoleSlot::Value,
-                            nat(),
-                            eq_ty(Level::one(), nat(), Term::Var(0), zero()),
-                        ),
-                        transparent: true,
-                    },
-                    &mut self.budget,
-                )?;
-                cid = Some(id);
             } else {
                 cid = self.try_register_diff_fn_def(&name, &params, b)?;
                 if cid.is_none() {
@@ -2351,7 +2329,9 @@ impl GoalCompiler {
         // 0b. Unary Nat predicate call `<def>于零`
         if binders.iter().all(|(_, d)| d == "自然数") {
             if let Some((_, def_info)) = self.defs.iter().find(|(k, d)| {
-                d.cid.is_some() && body == format!("{}于零", k)
+                d.cid.is_some()
+                    && body == format!("{}于零", k)
+                    && !self.dep_fns.iter().any(|f| f.name == **k && f.ret_ty == Term::prop())
             }) {
                 let cid = def_info.cid.unwrap();
                 let inner = Term::app(Term::const_simple(cid), zero());
@@ -2451,6 +2431,15 @@ impl GoalCompiler {
                         format!("exponent '{}' of 幂 is not a 自然数", exp),
                     ));
                 }
+            }
+            if let Some(pred) = applied_predicate(body, &reg) {
+                return Err(Wen4GoalError::new(
+                    "E-TYPE-MISMATCH",
+                    format!(
+                        "statement applying predicate '{}' does not type-check: '{}'",
+                        pred, body
+                    ),
+                ));
             }
         }
 

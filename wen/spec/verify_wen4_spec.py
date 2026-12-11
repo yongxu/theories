@@ -488,6 +488,24 @@ def verify_grammar_v1(grammar: dict) -> None:
             f"{crate}/src/dep_expr.rs still restricts 幂 to a literal exponent",
         )
     require(power["non_nat_exponent_error"] in err_codes, "mandatory_error_codes missing the power exponent code")
+    decl05 = next(f for f in grammar["top_level_forms"] if f["id"] == "DECL-05")
+    pred = decl05.get("predicate_rule", {})
+    require(
+        "（，属<型>）？" in decl05["pattern"]
+        and pred.get("form") == "立定曰<名>，入<参表>，属命题，谓<命题>。"
+        and all(c in pred.get("parameter_carriers", []) for c in ("自然数", "整数", "有理"))
+        and pred.get("type_error_code") == "E-TYPE-MISMATCH",
+        "DECL-05 must declare the result sort slot and the predicate rule over 自然数/整数/有理",
+    )
+    dep_exprs = [
+        (crates_dir / crate / "src" / "dep_expr.rs").read_text(encoding="utf-8")
+        for crate in ("daoli-wen4-goal", "daoli-wen4-elab")
+    ]
+    for src in dep_exprs:
+        require(
+            "pub fn applied_predicate" in src and "let is_pred = ret_ty == Term::prop()" in src,
+            "dep_expr.rs of both crates must lower predicates and guard their application",
+        )
 
     decl04 = next(f for f in grammar["top_level_forms"] if f["id"] == "DECL-04")
     require(
