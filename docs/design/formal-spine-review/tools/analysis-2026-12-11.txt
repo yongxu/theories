@@ -1,0 +1,476 @@
+== totals ==
+primary decls 3726: theorems 1769, defs/structures 1957
+
+== per module ==
+module	thm	def	thm_use_no_Dao_thm	thm_unused_anywhere	isolated(both)	thm_used_other_module	dead_defs
+Core.AdaptiveHorizons	20	33	4	13	2	0	0
+Core.Arithmetic	177	23	88	62	32	58	1
+Core.AttentionAndCompression	29	25	11	14	1	9	0
+Core.Boundaries	25	1	11	10	3	10	0
+Core.CausalCompression	28	38	13	13	5	9	2
+Core.CausalPosetAndFeedback	21	24	11	9	2	0	0
+Core.Composition	116	81	43	29	6	14	5
+Core.CompoundDynamics	11	59	8	10	7	0	16
+Core.CoproductAndCovering	78	90	53	43	25	0	8
+Core.DifferentialRing	28	29	16	11	6	0	3
+Core.GroupFactorization	44	51	24	25	14	1	0
+Core.ImpermanentBecoming	22	15	4	10	0	0	0
+Core.IntersubjectiveField	19	10	1	15	0	0	0
+Core.Observation	66	29	28	21	9	28	0
+Core.Openness	51	58	27	10	4	19	7
+Core.Persistence	113	82	42	31	7	33	5
+Core.ScaleUnit	65	162	38	23	12	1	9
+Core.SituationOperator	43	170	26	25	13	5	47
+Core.SurgicalIntervention	15	21	10	8	6	6	0
+Core.Unfolding	37	18	15	16	6	11	1
+Core.Witnesses	14	22	5	5	0	0	3
+Analysis.Dynamics	39	40	14	9	2	8	1
+Analysis.Operational	131	67	36	32	3	31	4
+Analysis.Probability	70	35	24	14	1	31	0
+Analysis.QuantitativeLift	66	57	21	14	5	1	1
+Analysis.QuantumExactSlice	33	54	13	15	6	0	3
+Analysis.RationalIntervalSlice	25	31	15	11	6	0	0
+Analysis.RationalStochasticSlice	29	24	7	6	0	1	1
+Analysis.Synthesis	144	76	50	19	5	8	0
+Learning.AttentionAndICL	17	17	2	5	0	2	0
+Learning.CompressionAndGrokking	12	8	5	5	1	4	0
+Learning.CompressionBridge	16	4	4	6	0	0	0
+Learning.MultiEigenvalueEoS	32	25	14	19	6	0	0
+Learning.RelationalGenesis	13	71	1	1	0	2	1
+Learning.ResidualAndNorm	9	14	1	9	1	0	1
+Learning.SuperpositionAndLoRA	14	9	6	2	0	5	3
+Alignment.CoAlignment	15	110	3	6	0	4	20
+Alignment.CoGovernance	12	42	4	9	3	0	0
+Alignment.Mechanistic	8	2	0	8	0	0	0
+Alignment.Refinement	53	209	15	21	8	0	13
+Alignment.ReflectiveAgency	9	21	5	7	3	0	3
+TOTAL	1769	1957	718	621	210	301	158
+
+== module -> module use (decl pairs): stmt-def / proof-thm / proof-def ==
+Core.AdaptiveHorizons -> Core.Arithmetic	3/0/0
+Core.AdaptiveHorizons -> Core.AttentionAndCompression	2/2/2
+Core.AdaptiveHorizons -> Core.Boundaries	2/7/1
+Core.AdaptiveHorizons -> Core.GroupFactorization	5/1/0
+Core.AdaptiveHorizons -> Core.Observation	16/11/5
+Core.AdaptiveHorizons -> Core.Persistence	7/2/1
+Core.AdaptiveHorizons -> Core.Unfolding	4/0/3
+Core.AttentionAndCompression -> Core.Boundaries	1/2/0
+Core.AttentionAndCompression -> Core.Composition	0/2/0
+Core.AttentionAndCompression -> Core.Observation	8/7/0
+Core.AttentionAndCompression -> Core.Openness	33/5/7
+Core.Boundaries -> Core.Observation	4/7/4
+Core.Boundaries -> Core.Unfolding	3/0/0
+Core.CausalCompression -> Core.Arithmetic	1/5/0
+Core.CausalCompression -> Core.AttentionAndCompression	0/1/0
+Core.CausalCompression -> Core.Boundaries	0/1/0
+Core.CausalCompression -> Core.Composition	2/3/0
+Core.CausalCompression -> Core.Observation	8/3/0
+Core.CausalCompression -> Core.Openness	14/5/0
+Core.CausalCompression -> Core.Persistence	2/1/8
+Core.CausalCompression -> Core.SituationOperator	9/4/3
+Core.CausalCompression -> Core.SurgicalIntervention	24/8/42
+Core.CausalPosetAndFeedback -> Core.Arithmetic	0/2/0
+Core.Composition -> Core.Arithmetic	2/59/2
+Core.Composition -> Core.Observation	3/0/5
+Core.Composition -> Core.Persistence	94/25/20
+Core.Composition -> Core.Unfolding	30/0/13
+Core.CompoundDynamics -> Core.Observation	2/2/1
+Core.CompoundDynamics -> Core.Openness	13/0/7
+Core.CompoundDynamics -> Core.Persistence	2/2/1
+Core.CoproductAndCovering -> Core.Arithmetic	0/1/0
+Core.CoproductAndCovering -> Core.Openness	25/1/8
+Core.CoproductAndCovering -> Core.ScaleUnit	8/1/3
+Core.CoproductAndCovering -> Core.SituationOperator	5/1/3
+Core.CoproductAndCovering -> Core.SurgicalIntervention	6/0/1
+Core.GroupFactorization -> Core.Boundaries	1/0/0
+Core.GroupFactorization -> Core.Observation	8/3/5
+Core.GroupFactorization -> Core.Persistence	13/0/4
+Core.GroupFactorization -> Core.SituationOperator	2/1/0
+Core.GroupFactorization -> Core.SurgicalIntervention	14/2/12
+Core.ImpermanentBecoming -> Core.AttentionAndCompression	32/5/8
+Core.ImpermanentBecoming -> Core.Boundaries	1/2/0
+Core.ImpermanentBecoming -> Core.Observation	20/8/6
+Core.ImpermanentBecoming -> Core.Openness	10/1/0
+Core.ImpermanentBecoming -> Core.Persistence	6/2/2
+Core.IntersubjectiveField -> Core.AttentionAndCompression	31/8/7
+Core.IntersubjectiveField -> Core.Boundaries	1/2/0
+Core.IntersubjectiveField -> Core.Composition	0/1/0
+Core.IntersubjectiveField -> Core.Observation	16/5/1
+Core.IntersubjectiveField -> Core.Openness	34/7/6
+Core.IntersubjectiveField -> Core.Persistence	2/2/1
+Core.Observation -> Core.Arithmetic	2/2/0
+Core.Observation -> Core.Unfolding	3/0/1
+Core.Openness -> Core.Observation	7/5/2
+Core.Persistence -> Core.Arithmetic	7/10/3
+Core.Persistence -> Core.Observation	12/3/15
+Core.Persistence -> Core.Unfolding	41/8/24
+Core.ScaleUnit -> Core.Arithmetic	0/3/0
+Core.ScaleUnit -> Core.Observation	4/5/5
+Core.ScaleUnit -> Core.Openness	5/1/2
+Core.ScaleUnit -> Core.Persistence	18/23/53
+Core.ScaleUnit -> Core.SituationOperator	28/3/17
+Core.ScaleUnit -> Core.Unfolding	2/2/11
+Core.SituationOperator -> Core.Arithmetic	0/11/2
+Core.SituationOperator -> Core.Observation	3/0/0
+Core.SituationOperator -> Core.Openness	2/1/0
+Core.SituationOperator -> Core.Unfolding	4/2/0
+Core.SurgicalIntervention -> Core.Observation	2/2/2
+Core.Witnesses -> Core.Arithmetic	0/6/2
+Core.Witnesses -> Core.Composition	5/6/3
+Core.Witnesses -> Core.Observation	10/6/2
+Core.Witnesses -> Core.Persistence	17/2/2
+Analysis.Dynamics -> Analysis.Operational	20/35/14
+Analysis.Dynamics -> Analysis.Probability	28/14/6
+Analysis.Dynamics -> Core.Observation	0/0/1
+Analysis.Dynamics -> Core.Persistence	6/4/1
+Analysis.Dynamics -> Core.Unfolding	10/4/3
+Analysis.Operational -> Core.Composition	10/3/6
+Analysis.Operational -> Core.Observation	1/1/1
+Analysis.Operational -> Core.Persistence	17/10/16
+Analysis.Operational -> Core.Unfolding	26/7/8
+Analysis.Probability -> Core.Composition	2/0/1
+Analysis.Probability -> Core.Observation	6/6/0
+Analysis.Probability -> Core.Persistence	8/0/0
+Analysis.QuantitativeLift -> Analysis.Operational	13/15/20
+Analysis.QuantitativeLift -> Analysis.Probability	89/28/77
+Analysis.QuantitativeLift -> Analysis.Synthesis	26/8/11
+Analysis.QuantitativeLift -> Core.Boundaries	0/6/2
+Analysis.QuantitativeLift -> Core.Composition	13/5/3
+Analysis.QuantitativeLift -> Core.Observation	4/1/2
+Analysis.QuantitativeLift -> Core.Persistence	5/1/13
+Analysis.QuantitativeLift -> Core.SurgicalIntervention	9/0/3
+Analysis.QuantitativeLift -> Core.Unfolding	2/3/2
+Analysis.RationalIntervalSlice -> Analysis.Probability	2/0/1
+Analysis.RationalIntervalSlice -> Analysis.RationalStochasticSlice	3/1/2
+Analysis.RationalStochasticSlice -> Analysis.Probability	53/17/45
+Analysis.RationalStochasticSlice -> Analysis.QuantitativeLift	1/1/0
+Analysis.RationalStochasticSlice -> Analysis.Synthesis	3/1/1
+Analysis.RationalStochasticSlice -> Core.Observation	0/0/2
+Analysis.Synthesis -> Analysis.Probability	108/34/61
+Analysis.Synthesis -> Core.Persistence	5/4/2
+Analysis.Synthesis -> Core.Unfolding	9/0/2
+Learning.AttentionAndICL -> Analysis.Dynamics	3/0/0
+Learning.AttentionAndICL -> Analysis.Operational	3/3/9
+Learning.AttentionAndICL -> Analysis.Probability	9/4/2
+Learning.AttentionAndICL -> Core.Boundaries	0/3/0
+Learning.AttentionAndICL -> Core.Observation	2/2/0
+Learning.CompressionAndGrokking -> Analysis.Dynamics	2/1/2
+Learning.CompressionAndGrokking -> Analysis.Probability	12/3/1
+Learning.CompressionAndGrokking -> Core.Boundaries	0/2/0
+Learning.CompressionAndGrokking -> Core.Observation	6/5/1
+Learning.CompressionAndGrokking -> Core.Persistence	1/1/3
+Learning.CompressionAndGrokking -> Core.Unfolding	1/0/3
+Learning.CompressionBridge -> Analysis.Dynamics	1/0/1
+Learning.CompressionBridge -> Analysis.Operational	4/0/2
+Learning.CompressionBridge -> Analysis.Probability	3/0/6
+Learning.CompressionBridge -> Core.Arithmetic	0/0/1
+Learning.CompressionBridge -> Core.AttentionAndCompression	0/1/0
+Learning.CompressionBridge -> Core.CausalCompression	40/10/5
+Learning.CompressionBridge -> Core.Composition	0/0/1
+Learning.CompressionBridge -> Core.Observation	3/0/4
+Learning.CompressionBridge -> Core.Persistence	1/0/1
+Learning.CompressionBridge -> Core.SurgicalIntervention	18/2/23
+Learning.CompressionBridge -> Core.Unfolding	1/0/0
+Learning.CompressionBridge -> Learning.CompressionAndGrokking	4/4/2
+Learning.CompressionBridge -> Learning.RelationalGenesis	4/1/5
+Learning.CompressionBridge -> Learning.SuperpositionAndLoRA	1/3/3
+Learning.MultiEigenvalueEoS -> Analysis.Dynamics	1/0/0
+Learning.MultiEigenvalueEoS -> Analysis.Operational	25/59/19
+Learning.MultiEigenvalueEoS -> Core.Boundaries	1/3/0
+Learning.MultiEigenvalueEoS -> Core.Observation	1/0/0
+Learning.MultiEigenvalueEoS -> Core.Persistence	3/1/0
+Learning.MultiEigenvalueEoS -> Core.Unfolding	3/0/1
+Learning.RelationalGenesis -> Core.Arithmetic	5/12/6
+Learning.RelationalGenesis -> Core.Boundaries	1/4/1
+Learning.RelationalGenesis -> Core.Composition	0/1/0
+Learning.RelationalGenesis -> Core.Observation	14/10/2
+Learning.RelationalGenesis -> Core.Openness	1/1/1
+Learning.RelationalGenesis -> Core.Persistence	27/10/24
+Learning.RelationalGenesis -> Core.Unfolding	11/3/10
+Learning.ResidualAndNorm -> Analysis.Dynamics	13/9/2
+Learning.ResidualAndNorm -> Analysis.Operational	9/4/4
+Learning.ResidualAndNorm -> Analysis.Probability	0/0/2
+Learning.ResidualAndNorm -> Core.Boundaries	1/3/0
+Learning.ResidualAndNorm -> Core.Observation	1/0/0
+Learning.ResidualAndNorm -> Core.Persistence	4/0/0
+Learning.ResidualAndNorm -> Core.Unfolding	2/0/0
+Learning.SuperpositionAndLoRA -> Analysis.Dynamics	1/0/1
+Learning.SuperpositionAndLoRA -> Analysis.Operational	11/7/4
+Learning.SuperpositionAndLoRA -> Core.Boundaries	0/2/0
+Learning.SuperpositionAndLoRA -> Core.Observation	2/2/0
+Alignment.CoAlignment -> Core.Arithmetic	0/4/0
+Alignment.CoAlignment -> Core.Boundaries	1/3/0
+Alignment.CoAlignment -> Core.Composition	7/3/0
+Alignment.CoAlignment -> Core.Observation	9/5/0
+Alignment.CoAlignment -> Core.Openness	1/1/2
+Alignment.CoAlignment -> Core.Persistence	9/0/0
+Alignment.CoAlignment -> Core.Unfolding	10/10/11
+Alignment.CoGovernance -> Alignment.CoAlignment	10/2/0
+Alignment.CoGovernance -> Analysis.Probability	9/2/11
+Alignment.CoGovernance -> Analysis.Synthesis	6/1/0
+Alignment.CoGovernance -> Core.Boundaries	1/2/0
+Alignment.CoGovernance -> Core.Observation	8/1/4
+Alignment.CoGovernance -> Core.Openness	20/4/5
+Alignment.CoGovernance -> Core.Persistence	4/0/0
+Alignment.Mechanistic -> Alignment.CoAlignment	14/2/1
+Alignment.Mechanistic -> Analysis.Dynamics	1/0/3
+Alignment.Mechanistic -> Analysis.Operational	10/2/1
+Alignment.Mechanistic -> Analysis.Probability	2/0/0
+Alignment.Mechanistic -> Analysis.Synthesis	8/2/0
+Alignment.Mechanistic -> Core.Boundaries	1/5/0
+Alignment.Mechanistic -> Core.Observation	11/2/2
+Alignment.Mechanistic -> Core.Openness	0/0/1
+Alignment.Mechanistic -> Core.Persistence	3/2/7
+Alignment.Mechanistic -> Core.Unfolding	1/0/1
+Alignment.Mechanistic -> Learning.AttentionAndICL	4/3/3
+Alignment.Mechanistic -> Learning.RelationalGenesis	14/2/7
+Alignment.Mechanistic -> Learning.SuperpositionAndLoRA	4/5/1
+Alignment.Refinement -> Alignment.CoAlignment	2/0/18
+Alignment.Refinement -> Core.Arithmetic	0/40/0
+Alignment.Refinement -> Core.Boundaries	1/4/0
+Alignment.Refinement -> Core.Composition	1/0/15
+Alignment.Refinement -> Core.Observation	3/1/1
+Alignment.Refinement -> Core.Openness	1/0/0
+Alignment.Refinement -> Core.Persistence	2/1/0
+Alignment.Refinement -> Core.Unfolding	2/0/0
+Alignment.ReflectiveAgency -> Alignment.CoAlignment	8/1/0
+Alignment.ReflectiveAgency -> Analysis.Probability	5/1/0
+Alignment.ReflectiveAgency -> Core.Observation	13/1/6
+Alignment.ReflectiveAgency -> Core.Openness	7/3/0
+Alignment.ReflectiveAgency -> Core.Persistence	4/0/0
+Alignment.ReflectiveAgency -> Core.Unfolding	2/2/3
+
+== imports with ZERO declaration-level use ==
+Core.AdaptiveHorizons imports Core.Composition
+Core.AdaptiveHorizons imports Core.Openness
+Core.AdaptiveHorizons imports Core.ScaleUnit
+Core.AdaptiveHorizons imports Core.ImpermanentBecoming
+Core.AttentionAndCompression imports Core.Persistence
+Core.AttentionAndCompression imports Core.ScaleUnit
+Core.Boundaries imports Core.Arithmetic
+Core.CausalCompression imports Core.Unfolding
+Core.CausalPosetAndFeedback imports Core.ScaleUnit
+Core.CausalPosetAndFeedback imports Core.CoproductAndCovering
+Core.CompoundDynamics imports Core.Composition
+Core.CompoundDynamics imports Core.ScaleUnit
+Core.CompoundDynamics imports Core.SituationOperator
+Core.DifferentialRing imports Core.Arithmetic
+Core.DifferentialRing imports Core.Boundaries
+Core.ImpermanentBecoming imports Core.Arithmetic
+Core.ImpermanentBecoming imports Core.Unfolding
+Core.ImpermanentBecoming imports Core.Composition
+Core.ImpermanentBecoming imports Core.ScaleUnit
+Core.ImpermanentBecoming imports Core.IntersubjectiveField
+Core.Openness imports Core.Arithmetic
+Core.SituationOperator imports Core.Persistence
+Core.SituationOperator imports Core.Boundaries
+Core.Unfolding imports Core.Arithmetic
+Core.Witnesses imports Core.Unfolding
+Core.Witnesses imports Core.Openness
+Core.Witnesses imports Core.Boundaries
+Core.Witnesses imports Core.SituationOperator
+Analysis.QuantumExactSlice imports Analysis.Operational
+Analysis.QuantumExactSlice imports Analysis.Probability
+Analysis.QuantumExactSlice imports Analysis.RationalStochasticSlice
+Analysis.RationalIntervalSlice imports Core.Observation
+Analysis.RationalIntervalSlice imports Analysis.QuantitativeLift
+Analysis.Synthesis imports Analysis.Dynamics
+Learning.CompressionBridge imports Core.Boundaries
+Learning.CompressionBridge imports Learning.AttentionAndICL
+Alignment.CoGovernance imports Core.Composition
+Alignment.CoGovernance imports Analysis.Operational
+Alignment.Mechanistic imports Core.Composition
+Alignment.Mechanistic imports Learning.ResidualAndNorm
+Alignment.Mechanistic imports Learning.CompressionAndGrokking
+Alignment.ReflectiveAgency imports Core.Boundaries
+Alignment.ReflectiveAgency imports Analysis.Operational
+Alignment.ReflectiveAgency imports Analysis.Dynamics
+Alignment.ReflectiveAgency imports Analysis.Synthesis
+count 45 of 230 non-Meta imports
+
+== imports used only through definitions (no theorem of the import is applied) ==
+Core.AdaptiveHorizons imports Core.Arithmetic	stmt-def 3 proof-def 0
+Core.AdaptiveHorizons imports Core.Unfolding	stmt-def 4 proof-def 3
+Core.Boundaries imports Core.Unfolding	stmt-def 3 proof-def 0
+Core.Composition imports Core.Unfolding	stmt-def 30 proof-def 13
+Core.Composition imports Core.Observation	stmt-def 3 proof-def 5
+Core.CompoundDynamics imports Core.Openness	stmt-def 13 proof-def 7
+Core.CoproductAndCovering imports Core.SurgicalIntervention	stmt-def 6 proof-def 1
+Core.GroupFactorization imports Core.Persistence	stmt-def 13 proof-def 4
+Core.GroupFactorization imports Core.Boundaries	stmt-def 1 proof-def 0
+Core.Observation imports Core.Unfolding	stmt-def 3 proof-def 1
+Core.SituationOperator imports Core.Observation	stmt-def 3 proof-def 0
+Analysis.Probability imports Core.Composition	stmt-def 2 proof-def 1
+Analysis.QuantitativeLift imports Core.SurgicalIntervention	stmt-def 9 proof-def 3
+Analysis.RationalIntervalSlice imports Analysis.Probability	stmt-def 2 proof-def 1
+Analysis.Synthesis imports Core.Unfolding	stmt-def 9 proof-def 2
+Learning.AttentionAndICL imports Analysis.Dynamics	stmt-def 3 proof-def 0
+Learning.CompressionBridge imports Core.Observation	stmt-def 3 proof-def 4
+Learning.CompressionBridge imports Core.Persistence	stmt-def 1 proof-def 1
+Learning.CompressionBridge imports Core.Composition	stmt-def 0 proof-def 1
+Learning.CompressionBridge imports Analysis.Operational	stmt-def 4 proof-def 2
+Learning.CompressionBridge imports Analysis.Probability	stmt-def 3 proof-def 6
+Learning.CompressionBridge imports Analysis.Dynamics	stmt-def 1 proof-def 1
+Learning.MultiEigenvalueEoS imports Core.Unfolding	stmt-def 3 proof-def 1
+Learning.MultiEigenvalueEoS imports Analysis.Dynamics	stmt-def 1 proof-def 0
+Learning.ResidualAndNorm imports Core.Unfolding	stmt-def 2 proof-def 0
+Learning.ResidualAndNorm imports Core.Persistence	stmt-def 4 proof-def 0
+Learning.SuperpositionAndLoRA imports Analysis.Dynamics	stmt-def 1 proof-def 1
+Alignment.CoAlignment imports Core.Persistence	stmt-def 9 proof-def 0
+Alignment.CoGovernance imports Core.Persistence	stmt-def 4 proof-def 0
+Alignment.Mechanistic imports Analysis.Probability	stmt-def 2 proof-def 0
+Alignment.Mechanistic imports Analysis.Dynamics	stmt-def 1 proof-def 3
+Alignment.Refinement imports Core.Unfolding	stmt-def 2 proof-def 0
+Alignment.Refinement imports Core.Composition	stmt-def 1 proof-def 15
+Alignment.Refinement imports Core.Openness	stmt-def 1 proof-def 0
+Alignment.Refinement imports Alignment.CoAlignment	stmt-def 2 proof-def 18
+Alignment.ReflectiveAgency imports Core.Persistence	stmt-def 4 proof-def 0
+
+== vertical descent: share of theorems in each upper module whose proof (transitively) rests on ... ==
+module	thms	any_Core_def	any_Core_thm	any_lower_rank_thm	none(no Dao thm outside own module)
+Analysis.Dynamics	39	3	3	3	14
+Analysis.Operational	131	29	22	22	109
+Analysis.Probability	70	4	3	3	67
+Analysis.QuantitativeLift	66	17	14	14	19
+Analysis.QuantumExactSlice	33	0	0	0	33
+Analysis.RationalIntervalSlice	25	0	0	0	24
+Analysis.RationalStochasticSlice	29	2	2	2	8
+Analysis.Synthesis	144	4	1	1	89
+Learning.AttentionAndICL	17	4	4	9	8
+Learning.CompressionAndGrokking	12	5	5	6	6
+Learning.CompressionBridge	16	16	6	8	8
+Learning.MultiEigenvalueEoS	32	4	3	15	17
+Learning.RelationalGenesis	13	13	12	12	1
+Learning.ResidualAndNorm	9	3	3	8	1
+Learning.SuperpositionAndLoRA	14	3	3	9	5
+Alignment.CoAlignment	15	14	11	11	4
+Alignment.CoGovernance	12	6	6	7	5
+Alignment.Mechanistic	8	7	7	8	0
+Alignment.Refinement	53	38	35	35	18
+Alignment.ReflectiveAgency	9	5	3	4	5
+
+== Core modules: theorems used from outside Core (by rank>=1), and Core->Core ==
+Core.AdaptiveHorizons	thm 20: used by upper ranks 0, by other Core 0	def 33: upper 0, other Core 0
+Core.Arithmetic	thm 177: used by upper ranks 16, by other Core 51	def 23: upper 7, other Core 8
+Core.AttentionAndCompression	thm 29: used by upper ranks 1, by other Core 9	def 25: upper 0, other Core 15
+Core.Boundaries	thm 25: used by upper ranks 8, by other Core 6	def 1: upper 1, other Core 1
+Core.CausalCompression	thm 28: used by upper ranks 9, by other Core 0	def 38: upper 15, other Core 0
+Core.CausalPosetAndFeedback	thm 21: used by upper ranks 0, by other Core 0	def 24: upper 0, other Core 0
+Core.Composition	thm 116: used by upper ranks 8, by other Core 10	def 81: upper 14, other Core 9
+Core.CompoundDynamics	thm 11: used by upper ranks 0, by other Core 0	def 59: upper 0, other Core 0
+Core.CoproductAndCovering	thm 78: used by upper ranks 0, by other Core 0	def 90: upper 0, other Core 0
+Core.DifferentialRing	thm 28: used by upper ranks 0, by other Core 0	def 29: upper 0, other Core 0
+Core.GroupFactorization	thm 44: used by upper ranks 0, by other Core 1	def 51: upper 0, other Core 5
+Core.ImpermanentBecoming	thm 22: used by upper ranks 0, by other Core 0	def 15: upper 0, other Core 0
+Core.IntersubjectiveField	thm 19: used by upper ranks 0, by other Core 0	def 10: upper 0, other Core 0
+Core.Observation	thm 66: used by upper ranks 11, by other Core 23	def 29: upper 11, other Core 17
+Core.Openness	thm 51: used by upper ranks 7, by other Core 15	def 58: upper 18, other Core 28
+Core.Persistence	thm 113: used by upper ranks 18, by other Core 21	def 82: upper 30, other Core 32
+Core.ScaleUnit	thm 65: used by upper ranks 0, by other Core 1	def 162: upper 0, other Core 6
+Core.SituationOperator	thm 43: used by upper ranks 0, by other Core 5	def 170: upper 0, other Core 18
+Core.SurgicalIntervention	thm 15: used by upper ranks 1, by other Core 6	def 21: upper 9, other Core 16
+Core.Unfolding	thm 37: used by upper ranks 7, by other Core 8	def 18: upper 11, other Core 10
+Core.Witnesses	thm 14: used by upper ranks 0, by other Core 0	def 22: upper 0, other Core 0
+
+== hub declarations: used by most distinct modules (outside own) ==
+27 modules	143 users	def	Dao.Core.Observation.Closed
+17 modules	118 users	ind	Dao.Core.Unfolding.Process
+17 modules	44 users	def	Dao.Core.Persistence.ViabilityKernel
+16 modules	60 users	def	Dao.Core.Observation.FiberSplit
+16 modules	56 users	def	Dao.Core.Persistence.Gfp
+16 modules	18 users	thm	Dao.Core.Boundaries.soundPrefixMonitorPassesBad
+15 modules	36 users	thm	Dao.Core.Observation.agreeRefutesClosedCert
+14 modules	84 users	def	Dao.Core.Unfolding.Process.step
+14 modules	51 users	def	Dao.Core.Persistence.guardBoxOp
+13 modules	32 users	def	Dao.Core.Boundaries.ParamIndep
+12 modules	38 users	def	Dao.Core.Unfolding.stepRel
+11 modules	244 users	ind	Dao.Analysis.Probability.FinDist
+11 modules	168 users	def	Dao.Analysis.Probability.FinDist.w
+10 modules	34 users	def	Dao.Core.Unfolding.Reach
+9 modules	33 users	def	Dao.Core.Observation.Box
+9 modules	31 users	def	Dao.Core.Persistence.PostFixed
+9 modules	11 users	thm	Dao.Core.Boundaries.ParamIndep.cannotEntail
+8 modules	105 users	def	Dao.Analysis.Operational.eucDot
+8 modules	79 users	def	Dao.Analysis.Operational.eucSqNorm
+8 modules	55 users	ind	Dao.Core.Unfolding.Trace
+8 modules	21 users	ind	Dao.Core.Persistence.ViabilityCert
+8 modules	19 users	def	Dao.Core.Unfolding.Invariant
+8 modules	10 users	thm	Dao.Core.Unfolding.Reach.refl
+7 modules	91 users	def	Dao.Core.Persistence.OrderedScale.le
+7 modules	85 users	ind	Dao.Core.Openness.OntologyStage
+7 modules	72 users	def	Dao.Core.Persistence.OrderedScale.add
+7 modules	64 users	def	Dao.Analysis.Probability.tvDist
+7 modules	44 users	def	Dao.Analysis.Operational.eucNorm
+7 modules	29 users	ind	Dao.Core.Openness.TriVerdict
+7 modules	11 users	thm	Dao.Core.Persistence.kernelIffGfp
+7 modules	8 users	thm	Dao.Core.Boundaries.ParamIndep.notEntails
+6 modules	145 users	ind	Dao.Core.Persistence.OrderedScale
+6 modules	46 users	def	Dao.Core.Openness.OntologyStage.Obs
+6 modules	45 users	def	Dao.Core.Openness.OntologyStage.obs
+6 modules	24 users	def	Dao.Core.Openness.OpenDimExtension.base
+6 modules	21 users	thm	Dao.Core.Arithmetic.subAddCancel
+6 modules	20 users	def	Dao.Core.Openness.DynamicFiberSplit.stateA
+6 modules	18 users	def	Dao.Core.Openness.endogenousSigmaStage
+6 modules	12 users	def	Dao.Core.Unfolding.detProcess
+6 modules	11 users	thm	Dao.Core.Persistence.ViabilityCert.kernel
+6 modules	11 users	thm	Dao.Core.Observation.fiberSplitRefutesReadsOff
+6 modules	9 users	thm	Dao.Core.Unfolding.Reach.ofStep
+6 modules	6 users	thm	Dao.Core.Unfolding.Reach.trans
+5 modules	56 users	def	Dao.Core.Openness.OntologyStage.State
+5 modules	40 users	def	Dao.Analysis.Probability.pushMap
+
+== pillars: 208 entries; refines links: 109 ==
+{('P3', 'obstruction'): 15, ('P1', 'obstruction'): 63, ('P2', 'construction'): 45, ('P3', 'construction'): 16, ('P4', 'obstruction'): 9, ('P4', 'construction'): 19, ('P2', 'obstruction'): 15, ('P1', 'construction'): 26}
+by rank {'Alignment': 30, 'Analysis': 36, 'Core': 101, 'Learning': 41}
+
+-- refines links: does the declaration's proof/statement reach the target? --
+69	direct use of target
+17	no use; statements share a Dao definition
+11	no use; nothing shared
+11	transitive use of target
+1	no use; share something deeper only
+
+-- refines links whose declaration never uses the target --
+Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension -> Core.Openness.endogenousGenesisOfAgreeWitness	[no use; statements share a Dao definition]	Core.Openness.OntologyStage.Obs,Core.Openness.OntologyStage.obs,Core.Openness.OpenDimExtension.base,Core.Openness.OpenDimExtension.embedState
+Analysis.Operational.baseSeminormDpi -> Core.Composition.dpiScaleComp	[no use; nothing shared]	
+Analysis.Synthesis.memSelfGenIffPpe -> Core.Persistence.gfpFixed	[no use; nothing shared]	
+Analysis.Synthesis.winningBeliefIffSafePolicy -> Core.Persistence.kernelIffGfp	[no use; nothing shared]	
+Core.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming -> Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf	[no use; nothing shared]	
+Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall -> Core.Composition.noInjectiveIntoShorterList	[no use; nothing shared]	
+Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity -> Core.GroupFactorization.equivHomFactorizesGuiQiShu	[no use; statements share a Dao definition]	Core.GroupFactorization.CarrierGroupSys,Core.GroupFactorization.CarrierGroupSys.act,Core.GroupFactorization.EquivHom,Core.GroupFactorization.EquivHom.onGroup
+Core.AttentionAndCompression.focusEmergesAtIntersection -> Core.Observation.wideningRefinesSeparates	[no use; statements share a Dao definition]	Core.Observation.Closed
+Core.CausalCompression.alphaRepresentationInvariance -> Core.SituationOperator.refinesLabelSwapEquiv	[no use; statements share a Dao definition]	Core.SituationOperator.CarrierBijection,Core.SituationOperator.CarrierBijection.invFun,Core.SituationOperator.CarrierBijection.toFun
+Core.CausalCompression.hierarchicalCompressionBeatsFlat -> Core.ScaleUnit.ziComposeEmergesMacroZi	[no use; nothing shared]	
+Core.CompoundDynamics.binaryKernelIntersectionSeparates -> Core.Observation.wideningRefinesSeparates	[no use; nothing shared]	
+Core.CompoundDynamics.monopolarFlowExhaustsWhileConjugateCycles -> Core.Persistence.neutralPairGfpViability	[no use; statements share a Dao definition]	Core.Persistence.Gfp,Core.Persistence.guardBoxOp
+Core.CompoundDynamics.symmetricProductBlindToOrder -> Core.Observation.agreeRefutesClosedCert	[no use; nothing shared]	
+Core.CoproductAndCovering.horizonAtlasGlobalIffCoverGlue -> Core.ScaleUnit.HorizonAtlas.globalIffPairwiseAgree	[no use; statements share a Dao definition]	Core.ScaleUnit.AtlasLocal,Core.ScaleUnit.GlobalSection,Core.ScaleUnit.HorizonAtlas,Core.ScaleUnit.HorizonAtlas.covers
+Core.ImpermanentBecoming.coupledFeedbackPreservesHostGfp -> Core.Persistence.neutralPairGfpViability	[no use; statements share a Dao definition]	Core.Persistence.Gfp,Core.Persistence.guardBoxOp
+Core.ImpermanentBecoming.decoupledProliferationExhaustsHostAndSelf -> Core.ScaleUnit.ziDiscreteUnfedExhausts	[no use; nothing shared]	
+Core.IntersubjectiveField.faithfulFieldImageGuidesViableAction -> Core.Persistence.neutralPairGfpViability	[no use; statements share a Dao definition]	Core.Persistence.Gfp,Core.Persistence.guardBoxOp
+Core.IntersubjectiveField.openGenerativeRhythmInvariance -> Core.Openness.endogenousSigmaGenesis	[no use; statements share a Dao definition]	Core.Openness.OntologyStage
+Core.Openness.endogenousSigmaGenesis -> Core.Openness.gapUnsaid	[no use; nothing shared]	
+Core.ScaleUnit.ziCoherenceIffYunNoSplit -> Core.Observation.agreeRefutesClosedCert	[no use; share something deeper only]	
+Core.ScaleUnit.ziComposeEmergesMacroZi -> Core.Persistence.neutralPairGfpViability	[no use; statements share a Dao definition]	Core.Persistence.OrderedScale.le
+Core.SituationOperator.compareVerdictEquivFiberSplit -> Core.Observation.agreeRefutesClosedCert	[no use; nothing shared]	
+Learning.AttentionAndICL.softmaxDobrushinRankCollapse -> Analysis.Dynamics.dobrushinContraction	[no use; statements share a Dao definition]	Analysis.Probability.FinDist,Analysis.Probability.FinKernel,Analysis.Probability.iterKernel,Analysis.Probability.tvDist
+Learning.CompressionBridge.approxCausalQuotientOfTendsto -> Core.CausalCompression.minimalCausalQuotientUniversal	[no use; statements share a Dao definition]	Core.CausalCompression.CausalCompressionSystem
+Learning.CompressionBridge.approxCausalQuotientZeroIff -> Core.CausalCompression.minimalCausalQuotientUniversal	[no use; statements share a Dao definition]	Core.CausalCompression.CausalCompressionSystem,Core.CausalCompression.IsCausalQuotient
+Learning.CompressionBridge.approxWriteIsolatedZeroIff -> Core.SurgicalIntervention.surgicalQuotientExistsIff	[no use; statements share a Dao definition]	Core.SurgicalIntervention.ModularSystem,Core.SurgicalIntervention.ModularWriteIsolated
+Learning.CompressionBridge.approxWriteIsolatedZeroIffReal -> Core.SurgicalIntervention.surgicalQuotientExistsIff	[no use; statements share a Dao definition]	Core.SurgicalIntervention.ModularSystem,Core.SurgicalIntervention.ModularWriteIsolated
+Learning.CompressionBridge.superpositionOverloadTradeoff -> Core.CausalCompression.noUltimateStaticCodebook	[no use; statements share a Dao definition]	Core.Observation.Closed,Core.Observation.FiberSplit
+Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall -> Analysis.Dynamics.twoTimescaleDecouplingBound	[no use; statements share a Dao definition]	Core.Persistence.ViabilityKernel,Core.Unfolding.Process
+
+== pillar theorems: Dao theorems applied in proof (direct), users downstream ==
+pillar thms using NO Dao theorem in proof: 30 of 208
+pillar thms using a theorem from another module: 123 of 208
+pillar thms used by any later declaration: 92 of 208
+
+== weakly connected components of the declaration graph ==
+components: 60 largest: [3322, 87, 56, 51, 35, 21] singletons: 33
+declarations outside the giant component, by module: {'Analysis.QuantumExactSlice': 87, 'Core.DifferentialRing': 57, 'Core.Composition': 51, 'Core.CoproductAndCovering': 49, 'Core.CompoundDynamics': 44, 'Core.CausalPosetAndFeedback': 33, 'Core.Arithmetic': 24, 'Core.ImpermanentBecoming': 14, 'Alignment.CoGovernance': 10, 'Core.AttentionAndCompression': 9, 'Core.ScaleUnit': 9, 'Alignment.ReflectiveAgency': 5, 'Core.GroupFactorization': 5, 'Learning.SuperpositionAndLoRA': 4, 'Analysis.Operational': 1, 'Learning.CompressionAndGrokking': 1, 'Core.Observation': 1}
+theorem-applies-theorem graph: components 284 largest [1290, 30, 27, 22, 20, 14, 9, 7] singletons 233
+giant theorem component by rank: {'Learning': 103, 'Analysis': 461, 'Core': 647, 'Alignment': 79}
+theorem components spanning >1 module: 5 ; spanning >1 rank: 2
+cross-module theorem applications by (user rank, used rank): {(0, 0): 294, (1, 0): 52, (1, 1): 149, (2, 0): 74, (2, 1): 90, (2, 2): 8, (3, 0): 94, (3, 1): 8, (3, 2): 10, (3, 3): 5}
+intra-module theorem applications: 1641
