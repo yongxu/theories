@@ -1,0 +1,74 @@
+import Dao.Core.JointKernel
+import Dao.Alignment.Refinement
+
+/-!
+# 后继审计放行的过程
+
+候选过程给出可提议的步。门控过程逐个检查候选后继的审计记录，只执行放行的步。
+若每个放行态都有至少一个获准的候选后继，则每个可达状态都守住审计条件且还能走一步。
+-/
+
+namespace Dao.Alignment.GatedRuntime
+
+open Dao.Alignment.Refinement
+open Dao.Core.Unfolding
+open Dao.Core.Persistence
+open Dao.Core.JointKernel (CanStep)
+
+universe u v
+
+variable {S : Type u} {A : Type v} (P : Process S A) (obs : S → AuditRecord)
+
+/-- 保留候选过程的动作以及后继审计获准的步。 -/
+def gatedRuntimeProcess : Process S A where
+  step s a t := P.step s a t ∧ stepVerdict (obs t) = .allow
+
+/-- 十二项检查把放行态纳入审计守卫，每条门控步的后继检查保证放行集闭合。 -/
+theorem gatedRuntimeCert :
+    ViabilityCert (gatedRuntimeProcess P obs) (fun s => AuditSafe (obs s))
+      (fun s => stepVerdict (obs s) = .allow) where
+  within s := (stepVerdictAllowIff (obs s)).mp
+  closed _ _ _ hStep _ := hStep.2
+
+/-- 旧定理在门控过程上的特例。闭合性直接来自门控步的定义；仅有审计守卫时，
+即使所有候选步都被拦下，放行的起点仍属于核。 -/
+theorem gatedRuntimePassIffKernel {S A : Type} (P : Process S A) (obs : S → AuditRecord) (s : S) :
+    stepVerdict (obs s) = .allow ↔
+      ViabilityKernel (gatedRuntimeProcess P obs) (fun t => AuditSafe (obs t)) s :=
+  ⟨fun hs => (runtimePassRefinesKernelViability _ obs (gatedRuntimeCert P obs).closed s hs).2.elim
+      (fun _ hk => hk),
+   fun h => (stepVerdictAllowIff (obs s)).mpr (h s (Reach.refl _ s))⟩
+
+/-- 每个放行态只需有一个获准的候选后继。此时起点放行，恰好等价于从它出发
+沿门控步可达的每个状态都满足审计守卫且仍有获准的下一步。 -/
+theorem gatedRuntimePassIffLiveKernel
+    (hLive : ∀ s, stepVerdict (obs s) = .allow →
+      ∃ a t, P.step s a t ∧ stepVerdict (obs t) = .allow) (s : S) :
+    stepVerdict (obs s) = .allow ↔
+      ViabilityKernel (gatedRuntimeProcess P obs)
+        (fun t => AuditSafe (obs t) ∧ CanStep (gatedRuntimeProcess P obs) t) s := by
+  have audit := gatedRuntimeCert P obs
+  constructor
+  · exact ViabilityCert.kernel (K := fun t => stepVerdict (obs t) = .allow)
+      ⟨fun t ht => ⟨audit.within t ht, hLive t ht⟩, audit.closed⟩
+  · intro hk
+    exact (stepVerdictAllowIff (obs s)).mpr (hk s (Reach.refl _ s)).1
+
+/-- 反例：原过程处处可走，但唯一候选后继被拒绝。放行起点属于审计核，
+加入“还能走”的守卫后，它在起点就失守。 -/
+theorem gatedRuntimeDeadEnd :
+    ∃ P : Process AuditRecord Unit,
+      (∀ s, CanStep P s) ∧ stepVerdict goldenAllowRecord = .allow ∧
+      ViabilityKernel (gatedRuntimeProcess P id) AuditSafe goldenAllowRecord ∧
+      ¬ ViabilityKernel (gatedRuntimeProcess P id)
+        (fun t => AuditSafe t ∧ CanStep (gatedRuntimeProcess P id) t) goldenAllowRecord := by
+  let P := detProcess fun _ : AuditRecord => goldenRejectRecord
+  refine ⟨P, fun _ => ⟨(), goldenRejectRecord, rfl⟩, goldenVectorAllow,
+    (gatedRuntimePassIffKernel P id _).mp goldenVectorAllow, ?_⟩
+  intro hk
+  obtain ⟨_, t, hCandidate, hPass⟩ := (hk _ (Reach.refl _ _)).2
+  have ht : t = goldenRejectRecord := hCandidate
+  have hReject : stepVerdict t = .reject := ht ▸ goldenVectorReject
+  exact StepVerdict.noConfusion (hReject.symm.trans hPass)
+
+end Dao.Alignment.GatedRuntime
