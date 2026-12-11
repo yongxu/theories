@@ -13,13 +13,25 @@
 //!   wen-li having accepted the unit; then linearised by the referee and checked
 //!   by `referee_verify_zi` against the case item's face goal.
 //!
-//! Every case asserts both verdicts, with the error kind on refusal, and that they
-//! agree. The one place they do not (the `J` declaration) is asserted as such and
-//! explained there.
+//! Every case asserts both verdicts, with the error kind on refusal. Where they
+//! disagree today the test asserts today's behaviour and says which verdict is
+//! wrong: kernel-v2 still reads constructor types up to weak-head reduction where
+//! the ruling asks for a literal reading (section "The literal reading of a
+//! constructor type"), and kernel-v2's ι leaves a family's universe parameters
+//! uninstantiated (section "ι at a concrete universe"; a known defect).
 //!
-//! Sensitivity: with kernel-v2's `src/check.rs` reverted to 5c66dc3d92^ the
-//! seven valid-reduct cases (len, map, plen, PT coercion, tsz, qsz, and the `J`
-//! refusal) fail on the kernel-v2 side only; daoli-wen-li's verdicts do not move.
+//! **One of the disagreements is a kernel-v2 soundness defect.** kernel-v2 does
+//! not check that a recursive occurrence of the family carries the constructor's
+//! own parameters (`check_strict_positivity`, daoli-kernel-v2/src/env.rs); with
+//! the non-uniform `nest : (A : Type) → P Nat → P A` it accepts a closed term of
+//! an empty type (`lit_nonuniform_param_kernel_proves_empty_today`). wen-li
+//! refuses the family, so the two-key path is protected; a kernel-v2-only path
+//! is not. The assertion pins today's behaviour and must flip with the fix.
+//!
+//! Sensitivity (measured when the file was written, before the cases added for
+//! the literal reading): with kernel-v2's `src/check.rs` reverted to 5c66dc3d92^
+//! the seven valid-reduct cases (len, map, plen, PT coercion, tsz, qsz, and the
+//! `J` refusal) fail on the kernel-v2 side only; daoli-wen-li's verdicts do not move.
 //!
 //! The families (as in the kernel test):
 //! * `Vec (A : Type) : Nat → Type` — `cons A n a (v : Vec A n) : Vec A (succ n)`;
@@ -66,6 +78,8 @@ enum N {
     App(Box<N>, Box<N>),
     Lam(&'static str, Box<N>, Box<N>),
     Pi(&'static str, Box<N>, Box<N>),
+    /// `let x : ty := val in body`.
+    Let(&'static str, Box<N>, Box<N>, Box<N>),
     S(Level),
     /// The inductive being declared (only inside constructor types).
     SelfI,
@@ -82,6 +96,9 @@ fn lam(x: &'static str, dom: N, body: N) -> N {
 }
 fn pi(x: &'static str, dom: N, cod: N) -> N {
     N::Pi(x, Box::new(dom), Box::new(cod))
+}
+fn let_(x: &'static str, t: N, val: N, body: N) -> N {
+    N::Let(x, Box::new(t), Box::new(val), Box::new(body))
 }
 fn arr(dom: N, cod: N) -> N {
     pi("_", dom, cod)
@@ -125,6 +142,14 @@ impl N {
                     Xing::Pi { dom, cod: body }
                 }
             }
+            N::Let(x, t, val, b) => {
+                let ty = t.compile(y, names);
+                let val = val.compile(y, names);
+                names.push(x);
+                let body = b.compile(y, names);
+                names.pop();
+                Xing::Let { ty, val, body }
+            }
             N::S(l) => Xing::Sort(l.clone()),
             N::SelfI => Xing::SelfInd,
         };
@@ -161,12 +186,20 @@ impl U {
         self.item(Role::Ti, univ, a, Body::Shown(b))
     }
     fn def(&mut self, sig: N, val: N) -> u16 {
+        self.def_u(0, sig, val)
+    }
+    /// A definition with `univ` universe parameters.
+    fn def_u(&mut self, univ: u8, sig: N, val: N) -> u16 {
         let (t, b) = (self.c(&sig), self.c(&val));
-        self.item(Role::Yong, 0, t, Body::Shown(b))
+        self.item(Role::Yong, univ, t, Body::Shown(b))
     }
     fn thm(&mut self, sig: N, proof: N) -> u16 {
+        self.thm_u(0, sig, proof)
+    }
+    /// A theorem with `univ` universe parameters.
+    fn thm_u(&mut self, univ: u8, sig: N, proof: N) -> u16 {
         let (t, b) = (self.c(&sig), self.c(&proof));
-        self.item(Role::Lv, 0, t, Body::Hidden(b))
+        self.item(Role::Lv, univ, t, Body::Hidden(b))
     }
     fn close(self) -> CandidateZi<Xing> {
         self.y.close(1, WenLiLaw::LAW_ID).expect("close")
@@ -987,27 +1020,31 @@ fn p_indexed_strictly_positive_accepted() {
 ///
 /// `J : Type`, `J.mk : (c a h : Nat) → (p : Path zero c) → PT a c (step a B c h p) → J`
 /// with `B = (fun T : Type => zero) J`. The field type computes (δ PT, ι on `step`) to
-/// the stuck IH `Path.rec .. B c p`.
+/// the stuck IH `Path.rec .. B c p`, and is convertible to `PT a c (step a zero c h p)`,
+/// in which `J` does not occur.
 ///
-/// * kernel-v2 (after 5c66dc3d92) weak-head normalises the field type and looks
-///   for `J` *syntactically*: the unreduced argument `B` still mentions `J`, so it
-///   refuses with `NonPositiveInductive` (before the fix the defective reduct
-///   dropped `B` and it accepted).
-/// * daoli-wen-li evaluates to values (NbE): `B` is evaluated, so the β-redex
-///   `(fun T => zero) J` is already `zero` when `mentions` walks the stuck
-///   recursor's spine (src/inductive.rs, `positivity` → `mentions`), and it
-///   accepts.
+/// Both refuse it, for the same reason: `J` occurs in the field's type other than as
+/// the head of its final codomain (inside the β-redex `B`).
 ///
-/// The disagreement is on the side of caution and is not a soundness defect: the
-/// field type is convertible to `PT a c (step a zero c h p)`, in which `J` does not
-/// occur, so the declaration has no real non-positive occurrence; wen-li decides
-/// positivity up to conversion, kernel-v2 (like Lean 4) on the weak-head normal
-/// form's syntax. The referee fails closed on it (no receipt from kernel-v2), so a
-/// pure theorem resting on such a declaration gets no second receipt.
+/// * kernel-v2 (after 5c66dc3d92) weak-head normalises the field type; the stuck
+///   recursor's unreduced argument `B` still mentions `J` syntactically.
+/// * daoli-wen-li reads the field type literally, with no reduction
+///   (src/inductive.rs, `positivity` → `mentions_self`).
+///
+/// Before the literal reading, daoli-wen-li evaluated the field type to a value
+/// first (NbE evaluates arguments eagerly, so `B` was already `zero`) and accepted:
+/// it was the more permissive of the two, deciding positivity up to conversion
+/// where kernel-v2, like Lean 4, decides it on syntax. The ruling is that the
+/// stricter, literal reading wins; see the section on the literal reading below
+/// for the places where kernel-v2 is still the more permissive one.
 #[test]
-fn p_j_spurious_occurrence_checkers_disagree() {
+fn p_j_spurious_occurrence_refused_by_both() {
     let (c, i) = j_case(ap(lam("T", ty(), zero()), vec![s()]));
-    assert_eq!(wen_li(&c), Ok(()), "daoli-wen-li: positivity up to conversion");
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(i)), error: LiError::NonPositive { ctor: 0, field: 4 } }),
+        "daoli-wen-li"
+    );
     let (k, id, ctors) = kernel(&c, i);
     assert_eq!(k, Err(RefereeError::Kernel(KernelErrorV2::NonPositiveInductive { ind_id: id, ctor_id: ctors[0] })));
 }
@@ -1244,4 +1281,551 @@ fn l_ex_large_elim_refused() {
 fn case_item_index_is_after_prefix() {
     let (_, i) = case(|u| u.def(nat(), zero()));
     assert_eq!(i, CASE);
+}
+
+// ---------------------------------------------------------------------------
+// The literal reading of a constructor type
+// ---------------------------------------------------------------------------
+//
+// The ruling: a constructor type is read as a literal Π-telescope, with no
+// reduction while reading it, and positivity is decided on that syntax: the
+// family may occur in a field's type only as the head of the final codomain of
+// that field's own literal telescope (parameters uniform). The stricter reading
+// wins; a checker that could read more must refuse the rest.
+//
+// daoli-wen-li reads this way (src/inductive.rs, `admit_ctor` / `positivity` /
+// `self_app` / `mentions_self`). kernel-v2 does not yet: `split_all_pis` and
+// `check_strict_positivity` (daoli-kernel-v2/src/env.rs) weak-head normalise the
+// constructor type and each field type before looking, and the parameter
+// binders are compared up to conversion. So every case below where reduction
+// would erase, produce or hide the family is refused by wen-li and accepted by
+// kernel-v2. Each is asserted as today's behaviour; under the ruling the
+// kernel-v2 verdict is wrong (it should refuse) and the assertion on the kernel
+// side is meant to flip when kernel-v2 is brought to the literal reading.
+//
+// The last two cases are of another kind: kernel-v2 does not compare the
+// parameter arguments of a recursive occurrence with the constructor's
+// parameters at all, and that admits a closed proof of an empty type (a
+// soundness defect, not only a reading that differs).
+
+/// `K : Type` with the single constructor type `ctor`.
+fn kk_case(ctor: N) -> (CandidateZi<Xing>, u16) {
+    case(|u| u.ind(0, 0, ty(), vec![ctor]))
+}
+
+/// Today's disagreement: wen-li refuses with `error` at the case item, kernel-v2
+/// accepts. Under the ruling kernel-v2 should refuse too.
+fn li_refuses_kernel_accepts(c: &CandidateZi<Xing>, item: u16, error: LiError) {
+    assert_eq!(wen_li(c), Err(Rejection { item: Some(ItemIdx(item)), error }), "daoli-wen-li");
+    let (k, _, _) = kernel(c, item);
+    assert_eq!(k, Ok(()), "kernel-v2 (today; the ruling says it should refuse)");
+}
+
+/// A β-redex that erases the family: `mk : ((fun T : Type => Nat) K) → K`.
+#[test]
+fn lit_field_redex_erasing_family() {
+    let (c, i) = kk_case(arr(ap(lam("T", ty(), nat()), vec![s()]), s()));
+    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
+}
+
+/// A `let` that erases the family: `mk : (let X : Type := K in Nat) → K`.
+#[test]
+fn lit_field_let_erasing_family() {
+    let (c, i) = kk_case(arr(let_("X", ty(), s(), nat()), s()));
+    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
+}
+
+/// A β-redex that reduces *to* the family: `mk : ((fun T : Type => T) K) → K`
+/// (kernel-v2 reads the field as recursive).
+#[test]
+fn lit_field_redex_reducing_to_family() {
+    let (c, i) = kk_case(arr(ap(lam("T", ty(), v("T")), vec![s()]), s()));
+    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
+}
+
+/// A parameter binder whose domain names the family inside a redex:
+/// `P (A : Type) : Type`, `mk : (A : (fun T : Type → Type => Type) P) → P A`.
+#[test]
+fn lit_param_domain_redex() {
+    let (c, i) = case(|u| {
+        let dom = ap(lam("T", arr(ty(), ty()), ty()), vec![s()]);
+        u.ind(0, 1, arr(ty(), ty()), vec![pi("A", dom, ap(s(), vec![v("A")]))])
+    });
+    li_refuses_kernel_accepts(&c, i, LiError::CtorParamMismatch { ctor: 0, param: 0 });
+}
+
+/// The constructor type is not a literal telescope:
+/// `mk : let A : Type := Nat in (A → K)`. wen-li walks the literal Π-telescope,
+/// finds none and refuses the return (`BadCtorReturn`; it did so before this
+/// change as well); kernel-v2 ζ-reduces and accepts a one-field constructor.
+#[test]
+fn lit_ctor_type_under_let() {
+    let (c, i) = kk_case(let_("A", ty(), nat(), arr(v("A"), s())));
+    li_refuses_kernel_accepts(&c, i, LiError::BadCtorReturn);
+}
+
+/// The final codomain is a redex that reduces to the family:
+/// `mk : Nat → (fun T : Type => T) K`.
+#[test]
+fn lit_return_redex() {
+    let (c, i) = kk_case(arr(nat(), ap(lam("T", ty(), v("T")), vec![s()])));
+    li_refuses_kernel_accepts(&c, i, LiError::BadCtorReturn);
+}
+
+/// `P (A : Type) : Type` with `mk : (A : Type) → A → P A` and the non-uniform
+/// `nest : (A : Type) → P Nat → P A`: a recursive occurrence whose parameter
+/// argument is not the constructor's parameter.
+fn nonuniform_p(u: &mut U) -> u16 {
+    u.ind(
+        0,
+        1,
+        arr(ty(), ty()),
+        vec![
+            pi("A", ty(), arr(v("A"), ap(s(), vec![v("A")]))),
+            pi("A", ty(), arr(ap(s(), vec![nat()]), ap(s(), vec![v("A")]))),
+        ],
+    )
+}
+
+/// The non-uniform family alone. wen-li refuses `nest`'s field (parameters are
+/// compared at every recursive occurrence). kernel-v2 accepts it today:
+/// `check_strict_positivity` (daoli-kernel-v2/src/env.rs) checks the argument
+/// count and that no argument names the family, keeps `args[num_params..]` as
+/// the indices, and never compares `args[..num_params]` with the constructor's
+/// parameters. Under the law kernel-v2 must refuse (see the next case for why
+/// this is a soundness defect, not only a disagreement).
+#[test]
+fn lit_nonuniform_param_at_recursive_occurrence() {
+    let (c, i) = case(nonuniform_p);
+    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 1, field: 0 });
+}
+
+/// The soundness consequence of the previous case. With `E : Type` empty,
+/// `e : E := P.rec.{1} E (fun _ => E) (fun a => a) (fun x ih => ih) (nest E (mk Nat zero))`.
+/// Every expected minor type β-reduces to `E` (the IH for `x : P Nat` gets the
+/// motive of `P E`, because the recursor was synthesised from the uniform
+/// telescope), so kernel-v2 accepts a closed inhabitant of an empty type.
+/// wen-li refuses the unit at `P`.
+///
+/// SOUNDNESS DEFECT in kernel-v2 (asserted as today's behaviour; it must flip):
+/// a kernel-v2-only path proves `E`. The two-key path is protected only because
+/// wen-li refuses `P`. The fix belongs to kernel-v2: compare the parameter
+/// arguments of a recursive occurrence with the constructor's parameter
+/// variables (and require the family's own level parameters there).
+#[test]
+fn lit_nonuniform_param_kernel_proves_empty_today() {
+    let (c, p, d) = nonuniform_empty_case(false);
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(p)), error: LiError::NonPositive { ctor: 1, field: 0 } }),
+        "daoli-wen-li"
+    );
+    let (k, _, _) = kernel(&c, d);
+    assert_eq!(k, Ok(()), "kernel-v2 (today: a closed proof of an empty type; a soundness defect)");
+    // Control: the same term at the signature `Nat` is refused by kernel-v2, so
+    // the acceptance above is a real type check of `: E`, not a skipped item.
+    let (c, _, d) = nonuniform_empty_case(true);
+    let (k, _, _) = kernel(&c, d);
+    assert!(
+        matches!(&k, Err(RefereeError::Kernel(KernelErrorV2::TypeMismatch { .. }))),
+        "kernel-v2 control: {k:?}"
+    );
+}
+
+/// The unit of the case above: `E`, `P`, then the definition (at signature `E`,
+/// or at `Nat` for the control). Returns the unit, `P`'s item and the definition's.
+fn nonuniform_empty_case(sig_nat: bool) -> (CandidateZi<Xing>, u16, u16) {
+    let mut u = prefix();
+    let e = u.ind(0, 0, ty(), vec![]);
+    let p = nonuniform_p(&mut u);
+    let ee = || N::I(e, vec![]);
+    let pp = |a: N| ap(N::I(p, vec![]), vec![a]);
+    let major = ap(N::C(p, 1, vec![]), vec![ee(), ap(N::C(p, 0, vec![]), vec![nat(), zero()])]);
+    let val = ap(
+        N::R(p, vec![Level::one()]),
+        vec![
+            ee(),
+            lam("t", pp(ee()), ee()),
+            lam("a", ee(), v("a")),
+            lam("x", pp(nat()), lam("ih", ee(), v("ih"))),
+            major,
+        ],
+    );
+    let d = u.def(if sig_nat { nat() } else { ee() }, val);
+    (u.close(), p, d)
+}
+
+// ---------------------------------------------------------------------------
+// ι at a concrete universe: kernel-v2 leaves the family's level parameters in
+// ---------------------------------------------------------------------------
+
+/// The universe-polymorphic family of the iota-levels cases. With `dom` the
+/// recursive field's inner binder domain is `Sort u` (else `Nat`); with `idx` the
+/// family is indexed by `Sort (u+1)` and the field's target index is `Sort u`:
+///
+/// `H.{u} : [Sort (u+1) →] Type (u+1)`, `mk : (f : D → H [Sort u]) → H [Sort u]`.
+#[derive(Clone, Copy)]
+struct Hu {
+    dom: bool,
+    idx: bool,
+}
+
+impl Hu {
+    fn d(self, l: &Level) -> N {
+        if self.dom {
+            N::S(l.clone())
+        } else {
+            nat()
+        }
+    }
+    /// `H [x]` with `h` the head (`SelfInd` or `H.{l}`).
+    fn app(self, h: N, x: N) -> N {
+        if self.idx {
+            ap(h, vec![x])
+        } else {
+            h
+        }
+    }
+    fn ind(self, u: &mut U) -> u16 {
+        let p0 = Level::Param(0);
+        let top = N::S(Level::succ(Level::succ(p0.clone())));
+        let arity = if self.idx { arr(N::S(Level::succ(p0.clone())), top) } else { top };
+        let ret = || self.app(s(), N::S(p0.clone()));
+        u.ind(1, 0, arity, vec![arr(arr(self.d(&p0), ret()), ret())])
+    }
+}
+
+/// `sz G [x] (mk f) = G (fun b => sz G [Sort w] (f b))` at `H.{w}`, with `w = 0` in a
+/// monomorphic theorem (`poly = false`) or `w` the theorem's own level parameter
+/// (`poly = true`, which is the level the kernel's stored terms happen to name).
+/// `false_rhs` puts `G (fun b => zero)` on the right instead.
+fn u_case(hu: Hu, poly: bool, false_rhs: bool) -> (CandidateZi<Xing>, u16) {
+    case(|u| {
+        let h = hu.ind(u);
+        let w = if poly { Level::Param(0) } else { Level::Zero };
+        let lv = || if poly { vec![Level::Param(0)] } else { vec![] };
+        let sw = || N::S(w.clone());
+        let sw1 = || N::S(Level::succ(w.clone()));
+        let hw = |x: N| hu.app(N::I(h, vec![w.clone()]), x);
+        let g_ty = || arr(arr(hu.d(&w), nat()), nat());
+        // sz : (G : (D → Nat) → Nat) → [(x : Sort (w+1)) →] H.{w} [x] → Nat
+        let (sig_t, motive, val_t) = if hu.idx {
+            (
+                pi("x", sw1(), arr(hw(v("x")), nat())),
+                lam("x", sw1(), lam("t", hw(v("x")), nat())),
+                ("x", sw1()),
+            )
+        } else {
+            (arr(hw(sw()), nat()), lam("t", hw(sw()), nat()), ("x", nat()))
+        };
+        let minor = lam("f", arr(hu.d(&w), hw(sw())), lam("ih", arr(hu.d(&w), nat()), ap(v("G"), vec![v("ih")])));
+        let mut rec_args = vec![motive, minor];
+        if hu.idx {
+            rec_args.push(v("x"));
+        }
+        rec_args.push(v("t"));
+        let rec = ap(N::R(h, vec![Level::one(), w.clone()]), rec_args);
+        let body = if hu.idx {
+            lam(val_t.0, val_t.1, lam("t", hw(v("x")), rec))
+        } else {
+            lam("t", hw(sw()), rec)
+        };
+        let sz = u.def_u(poly as u8, pi("G", g_ty(), sig_t), lam("G", g_ty(), body));
+        let szr = |t: N| {
+            let mut a = vec![v("G")];
+            if hu.idx {
+                a.push(sw());
+            }
+            a.push(t);
+            ap(N::I(sz, lv()), a)
+        };
+        let lhs = szr(ap(N::C(h, 0, vec![w.clone()]), vec![v("f")]));
+        let rhs = if false_rhs {
+            ap(v("G"), vec![lam("b", hu.d(&w), zero())])
+        } else {
+            ap(v("G"), vec![lam("b", hu.d(&w), szr(ap(v("f"), vec![v("b")])))])
+        };
+        let doms = || [("G", g_ty()), ("f", arr(hu.d(&w), hw(sw())))];
+        let stmt = doms().into_iter().rev().fold(eq1(nat(), lhs.clone(), rhs), |b, (x, d)| pi(x, d, b));
+        let proof = doms().into_iter().rev().fold(refl1(nat(), lhs), |b, (x, d)| lam(x, d, b));
+        u.thm_u(poly as u8, stmt, proof)
+    })
+}
+
+/// `T2 : Nat → Type`, `leaf : T2 zero`,
+/// `two : (n : Nat) → T2 (succ n) → (m : Nat) → (v : Vec Nat m) → T2 (len Nat m v) → T2 n`.
+fn t2_case(which: u8) -> (CandidateZi<Xing>, u16) {
+    case(|u| {
+        let t2 = u.ind(
+            0,
+            0,
+            arr(nat(), ty()),
+            vec![
+                ap(s(), vec![zero()]),
+                pi(
+                    "n",
+                    nat(),
+                    arr(
+                        ap(s(), vec![succ(v("n"))]),
+                        pi(
+                            "m",
+                            nat(),
+                            pi(
+                                "v",
+                                vec_(nat(), v("m")),
+                                arr(
+                                    ap(s(), vec![ap(N::I(LEN, vec![]), vec![nat(), v("m"), v("v")])]),
+                                    ap(s(), vec![v("n")]),
+                                ),
+                            ),
+                        ),
+                    ),
+                ),
+            ],
+        );
+        let t2_ = |x: N| ap(N::I(t2, vec![]), vec![x]);
+        let lenv = || ap(N::I(LEN, vec![]), vec![nat(), v("m"), v("v")]);
+        let g_ty = || arr(nat(), arr(nat(), nat()));
+        let tw = u.def(
+            pi("G", g_ty(), pi("x", nat(), arr(t2_(v("x")), nat()))),
+            lam(
+                "G",
+                g_ty(),
+                lam(
+                    "x",
+                    nat(),
+                    lam(
+                        "t",
+                        t2_(v("x")),
+                        rec1(
+                            t2,
+                            vec![
+                                lam("x", nat(), lam("t", t2_(v("x")), nat())),
+                                zero(),
+                                lam(
+                                    "n",
+                                    nat(),
+                                    lam(
+                                        "x",
+                                        t2_(succ(v("n"))),
+                                        lam(
+                                            "m",
+                                            nat(),
+                                            lam(
+                                                "v",
+                                                vec_(nat(), v("m")),
+                                                lam(
+                                                    "y",
+                                                    t2_(lenv()),
+                                                    lam(
+                                                        "ihx",
+                                                        nat(),
+                                                        lam("ihy", nat(), ap(v("G"), vec![v("ihx"), v("ihy")])),
+                                                    ),
+                                                ),
+                                            ),
+                                        ),
+                                    ),
+                                ),
+                                v("x"),
+                                v("t"),
+                            ],
+                        ),
+                    ),
+                ),
+            ),
+        );
+        let twr = |x: N, t: N| ap(N::I(tw, vec![]), vec![v("G"), x, t]);
+        let doms = || {
+            [
+                ("G", g_ty()),
+                ("n", nat()),
+                ("x", t2_(succ(v("n")))),
+                ("m", nat()),
+                ("v", vec_(nat(), v("m"))),
+                ("y", t2_(lenv())),
+            ]
+        };
+        let lhs = twr(v("n"), ap(N::C(t2, 1, vec![]), vec![v("n"), v("x"), v("m"), v("v"), v("y")]));
+        let ihx = twr(succ(v("n")), v("x"));
+        let ihy = twr(lenv(), v("y"));
+        let rhs = match which {
+            0 => ap(v("G"), vec![ihx, ihy]),
+            1 => ap(v("G"), vec![ihy, ihx]),
+            2 => ap(v("G"), vec![ihx, zero()]),
+            _ => ap(v("G"), vec![twr(v("n"), v("x")), ihy]),
+        };
+        let stmt = doms().into_iter().rev().fold(eq1(nat(), lhs.clone(), rhs), |b, (x, d)| pi(x, d, b));
+        let proof = doms().into_iter().rev().fold(refl1(nat(), lhs), |b, (x, d)| lam(x, d, b));
+        u.thm(stmt, proof)
+    })
+}
+
+/// Same-typed capture: `plen a b (step a b b zero q) = succ (plen b b q)` with an extra
+/// `z : Nat` innermost (0), the IH index written as `z` (1, ill-typed), and `z := b`
+/// let-bound with the IH index written as `z` (2).
+fn cap_case(which: u8) -> (CandidateZi<Xing>, u16) {
+    case(|u| {
+        let lhs = ap(N::I(PLEN, vec![]), vec![v("a"), v("b"), pstep(v("a"), v("b"), v("b"), zero(), v("q"))]);
+        let ih = |j: N| succ(ap(N::I(PLEN, vec![]), vec![v("b"), j, v("q")]));
+        let outer = || [("a", nat()), ("b", nat()), ("q", path(v("b"), v("b")))];
+        let (body_t, body_p) = match which {
+            0 => (pi("z", nat(), eq1(nat(), lhs.clone(), ih(v("b")))), lam("z", nat(), refl1(nat(), lhs.clone()))),
+            1 => (pi("z", nat(), eq1(nat(), lhs.clone(), ih(v("z")))), lam("z", nat(), refl1(nat(), lhs.clone()))),
+            _ => (
+                let_("z", nat(), v("b"), eq1(nat(), lhs.clone(), ih(v("z")))),
+                let_("z", nat(), v("b"), refl1(nat(), lhs.clone())),
+            ),
+        };
+        let stmt = outer().into_iter().rev().fold(body_t, |b, (x, d)| pi(x, d, b));
+        let proof = outer().into_iter().rev().fold(body_p, |b, (x, d)| lam(x, d, b));
+        u.thm(stmt, proof)
+    })
+}
+
+/// `tsz G (node m n f) = G m (fun b => tsz G zero (f b))`: the wrong IH index makes the
+/// statement itself ill-typed.
+fn tsz_wrong_ih_case() -> (CandidateZi<Xing>, u16) {
+    case(|u| {
+        let rhs = ap(
+            v("G"),
+            vec![
+                v("m"),
+                lam("b", vec_(nat(), v("m")), ap(N::I(TSZ, vec![]), vec![v("G"), zero(), ap(v("f"), vec![v("b")])])),
+            ],
+        );
+        u.thm(tsz_node_stmt(rhs), tsz_node_proof())
+    })
+}
+
+const HU_BOTH: Hu = Hu { dom: true, idx: true };
+const HU_DOM: Hu = Hu { dom: true, idx: false };
+const HU_IDX: Hu = Hu { dom: false, idx: true };
+const HU_NONE: Hu = Hu { dom: false, idx: false };
+
+/// The valid reflexivity proof at `H.{0}` in a monomorphic theorem. This is what
+/// both checkers should do; kernel-v2 does not (see the next test).
+#[test]
+#[ignore = "known defect: kernel-v2 ι (daoli-kernel-v2/src/check.rs:330 and :342) instantiates the stored \
+            target indices and inner binder domains of a recursive field with `instantiate_prefix`, \
+            which substitutes term variables only; the family's universe parameters are never \
+            replaced by the recursor's levels, so the reduct of `H.rec.{1,0}` still says `Sort u`"]
+fn u_iota_at_concrete_universe_both_accept() {
+    for hu in [HU_BOTH, HU_DOM, HU_IDX] {
+        let (c, i) = u_case(hu, false, false);
+        both_accept(&c, i);
+    }
+}
+
+/// Today's verdicts on the same valid proofs: wen-li accepts; kernel-v2 refuses it
+/// as a type mismatch, whether `Sort u` sits only in the inner binder domain
+/// (`HU_DOM`), only in the target index (`HU_IDX`) or in both. The kernel's
+/// reduct carries `Sort (Param 0)`, a level parameter of `H`, into a context
+/// where it means nothing (or something else), and `Sort (Param 0)` is not
+/// `Sort 0`. This is a completeness defect (a valid proof without a second
+/// receipt); no false statement was found that it makes kernel-v2 accept: every
+/// false variant below is refused by both, and a user term that names the
+/// wrong level does not type-check.
+#[test]
+fn u_iota_at_concrete_universe_kernel_defect_today() {
+    for hu in [HU_BOTH, HU_DOM, HU_IDX] {
+        let (c, i) = u_case(hu, false, false);
+        assert_eq!(wen_li(&c), Ok(()), "daoli-wen-li");
+        let (k, _, _) = kernel(&c, i);
+        assert!(
+            matches!(&k, Err(RefereeError::Kernel(KernelErrorV2::TypeMismatch { detail }))
+                if detail == "closed term type mismatch"),
+            "kernel-v2 (known defect): {k:?}"
+        );
+    }
+}
+
+/// Controls for the defect: with no `Sort u` in the stored terms (`HU_NONE`) both
+/// accept at the concrete universe; and at `H.{u}` inside a theorem whose own level
+/// parameter 0 is that `u`, the leftover `Param 0` happens to name the right level,
+/// so both accept every variant (this is why a polymorphic test does not see it).
+#[test]
+fn u_iota_controls_accepted_by_both() {
+    let (c, i) = u_case(HU_NONE, false, false);
+    both_accept(&c, i);
+    for hu in [HU_BOTH, HU_DOM, HU_IDX, HU_NONE] {
+        let (c, i) = u_case(hu, true, false);
+        both_accept(&c, i);
+    }
+}
+
+/// False: `sz G (mk f) = G (fun b => zero)`, refused by both at either level.
+#[test]
+fn u_iota_false_refused_by_both() {
+    for hu in [HU_BOTH, HU_DOM, HU_IDX, HU_NONE] {
+        for poly in [false, true] {
+            let (c, i) = u_case(hu, poly, true);
+            both_mismatch(&c, i);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// More recursive-field shapes (cases the first review named as uncovered)
+// ---------------------------------------------------------------------------
+
+/// Both refuse a statement that is itself ill-typed (wen-li `TypeMismatch` at the
+/// item; kernel-v2 `TypeMismatch { "argument type mismatch in App" }`).
+fn both_ill_typed(c: &CandidateZi<Xing>, item: u16) {
+    assert_eq!(wen_li(c), Err(Rejection { item: Some(ItemIdx(item)), error: LiError::TypeMismatch }), "daoli-wen-li");
+    let (k, _, _) = kernel(c, item);
+    assert!(
+        matches!(&k, Err(RefereeError::Kernel(KernelErrorV2::TypeMismatch { detail }))
+            if detail == "argument type mismatch in App"),
+        "kernel-v2: {k:?}"
+    );
+}
+
+/// Two recursive fields; the second one's index `len Nat m v` is a function
+/// application over fields `m`, `v` bound between the two; the first one's index
+/// is `succ n`, not a bare variable:
+/// `tw G n (two n x m v y) = G (tw G (succ n) x) (tw G (len Nat m v) y)` by reflexivity.
+#[test]
+fn c3_two_recursive_fields_nonvariable_indices_by_refl() {
+    let (c, i) = t2_case(0);
+    both_accept(&c, i);
+}
+
+/// False (and well-typed): the two IHs swapped, and the second replaced by `zero`.
+#[test]
+fn c3_false_two_recursive_fields_refused() {
+    for which in [1, 2] {
+        let (c, i) = t2_case(which);
+        both_mismatch(&c, i);
+    }
+}
+
+/// A wrong IH index (`tw G n x` with `x : T2 (succ n)`) makes the statement
+/// ill-typed; both refuse it.
+#[test]
+fn c3_wrong_ih_index_ill_typed() {
+    let (c, i) = t2_case(3);
+    both_ill_typed(&c, i);
+}
+
+/// `iota_indexed_ih.rs::x_same_type_capture` as theorems: with `q : Path b b` and an
+/// innermost `z : Nat` of the same type as the index, the true reduct is accepted
+/// by both; naming `z` as the IH index is ill-typed and refused by both; with
+/// `z := b` let-bound, naming `z` is the right index and accepted by both.
+#[test]
+fn x_same_type_capture_as_theorems() {
+    let (c, i) = cap_case(0);
+    both_accept(&c, i);
+    let (c, i) = cap_case(1);
+    both_ill_typed(&c, i);
+    let (c, i) = cap_case(2);
+    both_accept(&c, i);
+}
+
+/// The last assertion of `iota_indexed_ih.rs::x_false_equations_rejected`:
+/// `tsz G (node m n f) = G m (fun b => tsz G zero (f b))` is ill-typed; both refuse.
+#[test]
+fn x_wrong_ih_index_statement_ill_typed() {
+    let (c, i) = tsz_wrong_ih_case();
+    both_ill_typed(&c, i);
 }

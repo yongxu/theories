@@ -10,10 +10,11 @@
 //! `motive indices major`. A minor for constructor `c` is
 //! `Π fields, Π (ih for each recursive field), motive ret_indices (c params fields)`.
 
+use alloc::collections::BTreeSet;
 use alloc::rc::Rc;
 use alloc::vec::Vec;
 
-use daoli_wen_ti::{Body, Local};
+use daoli_wen_ti::{Body, Local, Node};
 
 use crate::check::Ctx;
 use crate::level::{level_can_be_zero, level_is_always_zero, level_leq, Level};
@@ -189,6 +190,11 @@ impl<'a, 'f> Li<'a, 'f> {
             let Xing::Pi { dom, cod } = self.node(key.seg, node)? else {
                 return Err(LiError::BadCtor { ctor });
             };
+            // Read literally: a parameter's domain may not name the family, even
+            // where evaluation would erase it.
+            if self.mentions_self(key, dom)? {
+                return Err(LiError::CtorParamMismatch { ctor, param });
+            }
             let dv = self.eval_in(&cx, dom)?;
             let Val::Pi(ad, ac) = self.whnf(at)? else {
                 return Err(LiError::BadArity);
@@ -211,116 +217,109 @@ impl<'a, 'f> Li<'a, 'f> {
             all_prop &= level_is_always_zero(&fl, self.fuel)?;
             let dv = self.eval_in(&cx, dom)?;
             let pos = (ctor, fields);
-            if let Some(k) = self.positivity(key, cx.depth, dv.clone(), &params, p + m, pos)? {
+            if let Some(k) = self.positivity(key, &cx, dom, &params, p + m, pos)? {
                 rec.push((fields, k));
             }
             cx = cx.bind(dv);
             node = cod;
             fields += 1;
         }
-        let ret = self.eval_in(&cx, node)?;
-        let Val::Neu(Head::Const(k, _), args) = self.whnf(ret)? else {
+        // The final codomain, read literally: `SelfInd params indices`, the
+        // family nowhere in the arguments.
+        let Some(args) = self.self_app(key, node, p + m)? else {
             return Err(LiError::BadCtorReturn);
         };
-        let args = args.to_vec();
-        if k != key || args.len() != p + m {
-            return Err(LiError::BadCtorReturn);
-        }
-        for (a, x) in args.iter().zip(&params) {
-            if !self.conv(cx.depth, a.clone(), x.clone())? {
-                return Err(LiError::BadCtorReturn);
-            }
-        }
-        for a in &args[p..] {
-            if self.mentions(cx.depth, a, key)? {
+        for (&a, x) in args.iter().zip(&params) {
+            let a_val = self.eval_in(&cx, a)?;
+            if !self.conv(cx.depth, a_val, x.clone())? {
                 return Err(LiError::BadCtorReturn);
             }
         }
         Ok((CtorInfo { fields, rec }, all_prop))
     }
 
-    /// Strict positivity of a field type; `Some(k)` for a recursive field
-    /// `Π (b₁ … b_k), I params indices` (parameters uniform, `I` nowhere else).
+    /// Strict positivity of a field type, read as written (no reduction):
+    /// `Some(k)` for a recursive field whose literal telescope is
+    /// `Π (b₁ … b_k), SelfInd params indices` (parameters uniform); `None` for a
+    /// field in which `SelfInd` does not occur at all. Any other occurrence of the
+    /// family — in a binder domain, in an argument, inside a redex or under a
+    /// `let` that evaluation would erase — is a refusal.
     fn positivity(
         &mut self,
         key: Key,
-        mut d: u32,
-        mut t: Val,
+        cx: &Ctx,
+        mut node: Local,
         params: &[Val],
         n_args: usize,
         (ctor, field): (usize, usize),
     ) -> R<Option<usize>> {
+        // A field that never names the family is not recursive; decide that
+        // before evaluating any inner binder domain.
+        if !self.mentions_self(key, node)? {
+            return Ok(None);
+        }
         let bad = LiError::NonPositive { ctor, field };
+        let mut cx = cx.clone();
         let mut k = 0;
-        loop {
-            match self.whnf(t)? {
-                Val::Pi(dom, c) => {
-                    if self.mentions(d, &dom, key)? {
-                        return Err(bad);
-                    }
-                    t = self.inst(&c, fresh(d))?;
-                    d += 1;
-                    k += 1;
-                }
-                Val::Neu(Head::Const(h, _), args) if h == key => {
-                    if args.len() != n_args {
-                        return Err(bad);
-                    }
-                    let args = args.to_vec();
-                    for (a, x) in args.iter().zip(params) {
-                        if !self.conv(d, a.clone(), x.clone())? {
-                            return Err(bad);
-                        }
-                    }
-                    for a in &args {
-                        if self.mentions(d, a, key)? {
-                            return Err(bad);
-                        }
-                    }
-                    return Ok(Some(k));
-                }
-                other => {
-                    return if self.mentions(d, &other, key)? { Err(bad) } else { Ok(None) };
-                }
+        // The family occurs somewhere; no domain may hold it, so it is in the
+        // final codomain of the literal telescope.
+        while let Xing::Pi { dom, cod } = self.node(key.seg, node)? {
+            if self.mentions_self(key, dom)? {
+                return Err(bad);
+            }
+            let dv = self.eval_in(&cx, dom)?;
+            cx = cx.bind(dv);
+            node = cod;
+            k += 1;
+        }
+        let Some(args) = self.self_app(key, node, n_args)? else {
+            return Err(bad);
+        };
+        for (&a, x) in args.iter().zip(params) {
+            let av = self.eval_in(&cx, a)?;
+            if !self.conv(cx.depth, av, x.clone())? {
+                return Err(bad);
             }
         }
+        Ok(Some(k))
     }
 
-    /// Does item `key` (as type, constructor or recursor) occur in `v`?
-    fn mentions(&mut self, d: u32, v: &Val, key: Key) -> R<bool> {
-        nest!(self, self.mentions_(d, v, key))
-    }
-
-    fn mentions_(&mut self, d: u32, v: &Val, key: Key) -> R<bool> {
-        match v {
-            Val::Sort(_) => Ok(false),
-            Val::Pi(a, c) | Val::Lam(a, c) => {
-                if self.mentions(d, a, key)? {
-                    return Ok(true);
-                }
-                let b = self.inst(c, fresh(d))?;
-                self.mentions(d + 1, &b, key)
-            }
-            Val::Neu(h, sp) => {
-                let hit = match h {
-                    Head::Var(_) => false,
-                    Head::Const(k, _) | Head::Ctor(k, _, _) | Head::Rec(k, _) => *k == key,
-                    Head::Fix(fx) => {
-                        let b = self.inst(&fx.1, fresh(d))?;
-                        self.mentions(d, &fx.0, key)? || self.mentions(d + 1, &b, key)?
-                    }
-                };
-                if hit {
-                    return Ok(true);
-                }
-                for a in &sp.to_vec() {
-                    if self.mentions(d, a, key)? {
-                        return Ok(true);
-                    }
-                }
-                Ok(false)
+    /// `node` is literally `SelfInd a₁ … a_n` with `SelfInd` in no `aᵢ`: its arguments.
+    fn self_app(&mut self, key: Key, mut node: Local, n: usize) -> R<Option<Vec<Local>>> {
+        let mut args = Vec::new();
+        while let Xing::App { fun, arg } = self.node(key.seg, node)? {
+            args.push(arg);
+            node = fun;
+        }
+        if !matches!(self.node(key.seg, node)?, Xing::SelfInd) || args.len() != n {
+            return Ok(None);
+        }
+        args.reverse();
+        for &a in &args {
+            if self.mentions_self(key, a)? {
+                return Ok(None);
             }
         }
+        Ok(Some(args))
+    }
+
+    /// Does `SelfInd` occur in the syntax under `node` (of item `key`'s segment)?
+    /// Nodes are shared, so each is visited once.
+    fn mentions_self(&mut self, key: Key, node: Local) -> R<bool> {
+        let mut seen = BTreeSet::new();
+        let mut todo = alloc::vec![node];
+        while let Some(l) = todo.pop() {
+            if !seen.insert(l.0) {
+                continue;
+            }
+            self.tick()?;
+            let x = self.node(key.seg, l)?;
+            if matches!(x, Xing::SelfInd) {
+                return Ok(true);
+            }
+            x.visit_locals(&mut |c| todo.push(c));
+        }
+        Ok(false)
     }
 
     // ------------------------------------------------------------ telescopes
