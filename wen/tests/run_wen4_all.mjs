@@ -203,7 +203,8 @@ const steps = [
     },
   },
   {
-    // Native Wen layers: 体 (store), 理 (law), 皮 (skin), 证 (referee, with the native corpus e2e).
+    // Native Wen layers: 体 (store), 理 (law), 皮 (skin), 证 (referee, with the native corpus e2e),
+    // 懂 (understand / recognise / speak over checked terms).
     name: "cargo-test-wen-native-crates",
     cmd: "cargo",
     args: [
@@ -218,6 +219,8 @@ const steps = [
       "daoli-wen-skin",
       "-p",
       "daoli-wen-referee",
+      "-p",
+      "daoli-wen-dong",
     ],
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
   },
