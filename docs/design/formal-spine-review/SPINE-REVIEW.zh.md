@@ -6,7 +6,7 @@
 > - 一路是八个只读的 Opus，各读一片（Core 三片、Analysis 两片、Learning、Alignment 与守卫、讲述对照 Lean），外加一份从已编译环境抽出的声明级依赖图；
 > - 另一路是 Codex Astra（ultra），自带子代理。
 >
-> 本稿由 Fable 综合。第 1–7 节是发现，第 8 节起是方向（两轮共同思考之后写入）。
+> 本稿由 Fable 综合。第 1–7 节是发现；第 8 节是第一轮共同思考的结论；**第 9 节是第二轮对第 8 节的攻、建、查，凡与第 8 节冲突处以第 9 节为准**；第 10 节是"子即核"的精确陈述、中心表述拟稿与全仓改动清单。
 >
 > **证据的地位。** 没有跑构建或测试；`lake build`、`lake test` 与公理扫描当天已另行通过（[`docs/REVIEW-2026-12-11.md`](../../REVIEW-2026-12-11.md)），所以"能不能编译、有没有 sorry"不是这里的问题。下文每条事实标一种地位：
 > - 〔机械〕：对已编译环境的计数，可用 [`tools/`](tools/) 重跑；它只说明谁引用了谁，不判断陈述强弱；
@@ -368,7 +368,7 @@ One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh
 - `Boundaries`：`ParamIndep`、`ParamIndep.entailsIffUniversal`、`ParamIndep.notEntails`、`prefixFactoredClosed`、`paramIndepIffClosed`、`soundPrefixMonitorPassesBad`。
 - `Composition`：`totalRefutesCrossedRelations`、`totalSafeIffNested`。`Openness`：`gapUnsaid`、`Unfolds.neverReturns`。`ScaleUnit`：`twistHolonomyRefutesGlobalSection`。`CausalCompression`：`minimalCausalQuotientUniversal`。
 
-第一条桥对 `agreeRefutesClosedCert` 是合适的：它被 15 个模块、36 个声明使用，陈述不会变。建议第二条对 `readsOffIffFibers`，因为前者是后者的实例，桥两端于是能表达"实例即应用"。
+第一条桥对 `agreeRefutesClosedCert` 是合适的：它被 15 个模块、36 个声明使用，陈述不会变。建议第二条对 `readsOffIffFibers`。**更正（第二轮）：前者不是后者的实例。** `agreeRefutesClosedCert` 对任意关系 `Agree` 成立，`readsOffIffFibers` 只谈一个函数的等值纤维；连接二者的是取 `Agree := ker q` 的特化（`fiberSplitRefutesClosedCert` 一族），接第二条桥时应把这个特化显式写出。抽取数据也显示前者的证明应用的是 `Closed.notEntails`，不是后者。
 
 **"说"所依赖的八个结果，逐个的状况。**
 
@@ -397,3 +397,302 @@ One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh
 - 先在 Lean：从已编译的证明项可以机械抽出"用到的前提、原样传过的前提、前提连通分组、`apply` 后剩下的目标"（原型在 [`round1/lean/arch-MetaB.lean`](round1/lean/arch-MetaB.lean)），"前提不可去"的反模型也由核检查。《文》这边今天没有等价的抽取。
 - 归《文》：8.4 的裁决是境不做成 Lean 里的一等对象。Lean 交出的是每条母律的最小前提串和前提地位表；把它们组织成境树、记录"当前的境如何满足所需的境"，是《文》的中间表示的事。
 - 只存在于《文》的律，就地做。
+
+---
+
+## 9. 第二轮：一攻、一建、一查
+
+第二轮让一位 Fable 用本稿第 3 节给现有库定的同一把筛子去筛第 8 节（[`round2/02-fable-attack.md`](round2/02-fable-attack.md)），让 Codex 像查库那样去试着打破两位 Fable 的结果并把 M13 证出来（[`round2/01-codex-astra-ultra.md`](round2/01-codex-astra-ultra.md)），另有一位 Fable 在真实的 `CoupledZiWeb` 上兑现欠着的修复定理（[`round2/03-fable-build.md`](round2/03-fable-build.md)，见 9.8）。草稿 Lean 在 [`round2/lean/`](round2/lean/)，综合时全部重跑通过。
+
+**一句话：第 8 节的方向保留，强度要降，中心要改口。** 中心不是"发现了一个算子"，而是：库里本来就有的那个算子，用在两种关系上时**不交换**，不交换的两个缺口各有精确判据；这是"转移系统上的知识与时间"的标准理论，本库把它零公理地形式化了，并用它修好了自己。
+
+### 9.1 第 8.2 节逐条过筛
+
+| 第一轮的陈述 | 过筛结果 |
+|---|---|
+| `Kernel R G` | 与 `Persistence.BestSound R G` 相等，证明是 `rfl`。"一个算子、两种关系"是 `Persistence.lean` 已有的设计，不是这次的发现 |
+| `kernelIffCert`、`kernelUnionIffCert` | 定义的展开；后者是"对并闭 ⇔ 对各自闭"，只是一种关系上的话 |
+| `kernelIffReach`、`kernelKerIffFibre`、`reachIffRelClosure` | `gfpStepViability` 的小推广，真而小 |
+| `m4` | 绑定元换序：`relClosure` 本来就定义为"保所有闭谓词"。内容在 `closureStepIffReach`，且只对过程成立。**不宜当共同锚点** |
+| `m5` | `localExactIffTraceExact` 加 `ViabilityKernel` 的定义。作为搬运引理有用；它查出了宏观子缺"可用动作下降"这一前提 |
+| 两条核迁移 iff | 在 `Reach` 层面陈述，近于定义 |
+| `JointKernel` 及其证书、最大性 | `kernelCert` 与 `ViabilityCert.kernel` 用在加了跳的过程上。**"最大的、对步与窗都闭的不变量"这条泛性质是真的**；见 9.2 |
+| `exactReadableCertIff` | 对任意谓词成立，就是 `readsOffIffFibers` |
+| `reachLiftIffReadableKernelsClosed`（U2） | **真定理，且是唯一一条讲两种关系如何相互作用的**；逆向有内容（取守卫为"从 s 可达的读数"） |
+| `persistencePipeline`（U4） | 对固定过程，"底线不变 ∧ 底线之上有步"与"每个底线态属于'底线且能走'的核"等价（`pipelinePremisesAreTheCert`）。微观一半是结论在前提里，宏观一半是 `m5`。只配做引理 |
+| `globalSectionIffFlatStaticXiang` | 已有的 `globalIffPairwiseAgree` 换了编码；作为"粘合失败即纤维分裂"的说法还需要先有一族局部截面 |
+| `gapUnsaidViaHolonomy` | 双关：单图块图册上，和乐定理返回的就是自己的假设 `Moves Eq f`。真正该留的 P3×P4 接缝是 `unfoldsStageNeedsMembers` |
+| `floorInvariantByDual` | 一个实例；它需要第二份账本记录，现有系统都没有 |
+| "六个接缝里五个是真定理" | 撤回这个数字。有的是：一条精确判据、一条粘合等价、两个不可能性论证共用的最后一步、若干具体反模型、一个没做完的细化计划 |
+
+### 9.2 真正的内容：四个核，两条交换定理
+
+对三元组（过程 `P`、窗 `q`、守卫 `G`），有四个逐层包含的集合，在一个六状态的例子上两两不同（〔草稿已核〕[`round3/lean/zi-Zi.lean`](round3/lean/zi-Zi.lean) 的 `fourLevels`、`sixSeparates`）：
+
+```
+JointKernel P q G  ⊆  ViabilityKernel P (KnowsAlways P q G)  ⊆  KnowsAlways P q G  ⊆  ViabilityKernel P G
+```
+
+- `ViabilityKernel P G`：它会一直守住（**存续**；没有窗）。
+- `KnowsAlways P q G s := ∀ t, q s = q t → ViabilityKernel P G t`：读数与它相同的每个状态都会一直守住（**读者此刻知道它存续**）。这才是"只读窗、一次性签发"的最好证书。
+- `JointKernel P q G`：守卫之内对步和窗同时闭的最大部分（**最大的可读不变量**）。等价地（无假设，〔草稿已核〕`jointKernelIffObservedKernel`）：它是**被观察过程**的存续核经窗的拉回——从外面看到的那个单元的盆。
+
+两处缺口各有精确判据（〔草稿已核〕）：
+
+```lean
+-- 致盲：存续而读者不知。对每个可读守卫都无此缺口，当且仅当可达性沿纤维提升（"不学习"）
+theorem reachLiftIffReadableKernelsClosed :
+  ReachLift P q ↔ ∀ g : Q → Prop, Closed (Ker q) (ViabilityKernel P (fun s => g (q s)))
+-- 遗忘：读者此刻知道，却不是不变的。对每个守卫都无此缺口，当且仅当"完美回忆"
+def RecallLift (P) (q) : Prop := ∀ s s' t', Reach P s s' → q s' = q t' → ∃ t, q s = q t ∧ Reach P t t'
+theorem knowsAlwaysIsJointIff :
+  RecallLift P q ↔ ∀ (G : S → Prop) (s : S), KnowsAlways P q G s → JointKernel P q G s
+```
+
+**"不变"二字不能省。** 两路各给了四状态反例（`unionKernelIsNotBestCertificate`）：状态 `x, m1, m2, bad`，读数 `0,1,1,2`，步 `x→m1`、`m1→m1`、`m2→bad`，守卫"不是 bad"。读数与 `x` 相同的状态都存续，一次性的读者可以签发 `x`；联合核却拒绝它（步、跳、步到达 bad）。所以第 8.2 节把 U1 叫作"透过一扇窗能签发的最好的存续证书"是**错的**，8.3 里"恰在步核之内、并核之外时致盲"也是错的。
+
+带进展时判据要换（〔草稿已核〕[`round2/lean/codex-M13.lean`](round2/lean/codex-M13.lean) 的 `readableLiveKernelsIff`）：每个可读守卫的"且能走"的核可读，当且仅当：对同读数的 `s, t`，若从 `s` 可达的每个状态都能走，则从 `t` 可达的每个状态也能走，且其读数都能从 `s` 达到。匹配义务只从"一直能走"的代表出发；无条件的 `ReachLift` 在这里过强。
+
+### 9.3 这是标准理论
+
+两路各自独立地给出同一判断。下表的文献对应由两个模型凭记忆给出，Codex 给了出处链接（在它的报告里），**写进任何对外文档之前需要逐条核对**。
+
+| 本稿的陈述 | 最接近的已知结果 | 本库添了什么 |
+|---|---|---|
+| 一个算子用在两种关系上；`JointKernel` | 关系动态逻辑里的 `[R*]G`，即 `X = G ∧ [R]X` 的最大解；不可分辨等价上的知识算子；粗糙集的下近似；共同知识作为最大不动点（Halpern–Moses；Fagin–Halpern–Moses–Vardi）；存在抽象下对 `AG` 的可靠模型检验；监督控制里的上确界正规不变子谓词 | 在"一次性可读的安全判断"与"可读的归纳证书"之间作出精确区分，用的是库里已有的对象 |
+| `ReachLift`（U2）与 `RecallLift` | 交换公理 `□K p → K□ p` 及其镜像的框架条件，即解释系统里的"不学习"与"完美回忆"（Halpern–Vardi）；划分对 `EF`/`AG` 的强保持（Ranzato–Tapparo）；Paige–Tarjan 稳定性 | 任意载体上的构造性逆向；带进展的版本区分了哪些纤维真的需要比较 |
+| M4 | Alexandrov 空间之间的映射连续 ⇔ 对特化预序单调 | 对本项目"单步当且仅当"说法的精确更正 |
+| M5 | 模态真值在有界态射（函数互模拟）下不变；其前提是强可聚合性的非概率形式 | 对本库的 `Process`/`Trace`/`ViabilityKernel` 的一条短搬运定理，并查出宏观子缺的前提 |
+
+邻近而**不**相同的：强可聚合性比较的是落入每个块的总转移概率，M5 比较的是带标签后继的集合；观测确定性与不透明性量化的是迹，不是可达端点的集合；监督控制的可观性涉及使能决策的一致，只可类比。
+
+**这对讲述的要求：** 中心表述应当说"这是转移系统上知识与时间的标准理论，在这里被零公理地形式化并成为主干的组织原则"，不应当把它说成新的数学发现。两路都没有找到超出形式化本身的新数学。
+
+### 9.4 被推翻或要改口的说法
+
+- **"三柱四因"的分类（8.3）不成立。** 它的正面形式是 `JointKernel P q G s ↔ ∀ t, Reach (withJumps P q) s t → G t`，证明是 `Iff.rfl`。把它反过来说成"得不到证书当且仅当有一条路径到达破线"，在零公理下不是定理：对所有三元组成立的逆向蕴含双重否定消去（`classificationConverseIsClassical`）；即使只在固定时钟 `n → n+1` 上对可判定的布尔守卫，一个通用的坏端点抽取器也蕴含 Markov 原理（〔草稿已核〕）。四个"因"的类型也不同：跳是解释里的一条边，破线与卡死是端点的性质，饿死与冲突是对卡死的可能解释。"P4 不在其中"只是记录了并里放了哪些关系、守卫怎么选。
+- **`ReachLift` 的名字。** 不叫"观盲的精确触发条件"，叫"每个可读守卫的全可达安全判断都可读的精确条件"。个别守卫（如 `True`）在它失败时仍可读；它成立时迹仍可不同（两个三元环，读数 `0,1,2` 与 `0,2,1`）。
+- **"律与柱之间没有双射"**按字面是假的（两个四元集当然有双射）。站得住的说法是：现有文档里的用法不诱导一个保持含义的典范对应。
+- **14、4、3 是"同一份签名的三种分组"**也说重了：两翼算不算、`迭` 如何拆，三张表并不一致，在定下来之前它们不是同一个集合的划分。
+- **8.9 里"`agreeRefutesClosedCert` 是 `readsOffIffFibers` 的实例"**是错的，已在 8.9 原处更正。
+- **8.3 的"P1 的触发条件是目标性质在某条纤维上分裂"**只是把阻障的定义说了一遍。
+
+### 9.5 第二轮新增的草稿已核结果
+
+- **M13 证完了**（`codex-M13.lean`；公理为分析层通常的三条）：
+  ```lean
+  def Mixed (w : ℝ) (B Q P : FinDist Ω) : Prop := ∀ o, P.w o = (1 - w) * B.w o + w * Q.w o
+  theorem mixedKl (hw : 0 < w) (hw1 : w ≤ 1) (h₁ : Mixed w B Q₁ P₁) (h₀ : Mixed w B Q₀ P₀)
+      (hQ : AbsCont Q₁ Q₀) : klDiv P₁ P₀ ≤ w * klDiv Q₁ Q₀
+  theorem attentionMixtureWald … :
+      (1 + (N : ℝ) * Real.exp (sB - sH)) * (binaryKl (1 - βBar) αBar / maxActionKl Q₁ Q₀)
+        ≤ expectedStop P₁ test [] T
+  ```
+  对这些分数，注意力权重的倒数恰为 `1 + N·exp(s_B − s_H)`；`N = 0` 给出不稀释的 Wald 界。它可以整条替换 `continuousAttentionCrowdingVsReservedHarmSlot`。实质性的建模前提是 `Mixed`：槽权重必须真的决定探测器看到的观测律。它给满足误差目标的检验一个下界，不给上界，也不保证这样的检验在给定视界存在。
+- **一个两站点的正面实例**（零公理）：两个站点各持自然数储量，须就转移方向与拟议余额达成一致。汇总储量为正**构造**出整体截面；两条局部平衡方程推出总和守恒；窗保留总和与左储量的奇偶，确实合并状态；每个宏观步都提升、每个物理步都投影。于是 `persistencePipeline` 的前提由局部规则**推出**。这是一个可用的机制样例，不是对任意 `CoupledZiWeb` 的定理。
+- **独立性见证要换。** `brokenPillarTwoSafeDeadlock` 到达的是一个满足底线而卡死的状态，它违反的是 `hLive`，不能用来隔离 `hInv` 的失败。干净的去前提例子：去 `hInv` 用带"好到坏"边的活过程的恒等投影；去 `hLive` 用守卫内死锁；去 `hExact` 用微观自环配宏观死锁。
+- **整数刚性**：`m < k → LipBound k m f → f (x + 1) = f x`（用了 `omega`，需改写）。
+- **一笔现成的净减法**：`Composition.concurrentDrainBreachesFloor` 原名、原陈述、原标签，破线一支的手证换成已导入的 `Arithmetic.positiveFloor`，去掉分情形、消去与重结合，不新增任何声明（零公理，〔草稿已核〕）。
+
+### 9.6 提议的机械检查只能作参考
+
+用第一轮自己的元程序跑：
+
+- **`@[instance_of M]`（"应用了 M，且不是每个前提都原样传过"）** 两个方向都能被骗过：把一个前提经一个 iff 或一次 η 展开重述的改名会通过；两个完全相同的边界副本会通过；而第一轮自己的示范 `realizedQuotientExistsIff_asInstance` 被判为别名；没有命题绑定元的 iff 定律让规则无物可数。
+- **合取准则** 同样：从一个混入里取投影、一个打包的假设、一个命名成结构的拼接、`persistencePipeline` 都通过；`kernelLargest` 被标成两组；"每个关键前提有反模型"每个拼接都满足。
+- **站得住的做法**：比较**陈述**而不是证明（把母律的类型与实例的类型做合一，分成改名／在数据处特化／消去了一个前提）；在依赖图上找重复；按字段粒度报告合取支与前提的关联而不下判断；对"综合"要求**一个原子结论**加每个机制一个反模型。证明项里找到母律的应用是"被使用"的证据，不能证明数学上的特化或前提的最小性。
+
+`extract/stable-laws.json` 正是这种"只报告、不判断"的数据，口径不变。
+
+### 9.7 路径修订：每一笔都是减法
+
+第 8.7 节的"阶段 1 纯加法"与总纲第 4 条（向下概括、一事只说一次）在五处相抵：按构造并列添加、"加法在先"、保留别名、丢掉了第 5 节 M3 删副本的那一步、标签无限期保留。它还会先添约五十个声明和约十二个平行原语（`Kernel` 之于 `BestSound`、`observedProcess` 之于 `quotRel`、`Live` 之于 `Enabled`……）。另有两处成本第 8 节没提：改根模块会重建整棵树；`Dao/Core.lean` 里有每个标签与链接的逐字快照，每次标签变动都撞上一个串行热点。
+
+1,769 条定理里只有 168 条被锚定，所以"已有陈述不能在原名下改"只约束十分之一；其余可以直接合并或删除。
+
+修订后的阶段 1（与主管线"中心先落"的裁决合并）：
+
+1. **第一笔**：`concurrentDrainBreachesFloor` 的换证（9.5），或把未被锚定的孪生 `chaoticFiberSplitRefutesCert` 并入被锚定的那一份。净减，不撞热点。
+2. **中心落在已有的名字上，不另立 `Kernel`。** 就在 `BestSound`、`kernelIffGfp` 旁边落：`KnowsAlways`、`JointKernel` 及其最大性、四层包含、`jointKernelIffObservedKernel`、U2 与 `RecallLift` 两条交换判据、带进展的版本，**连同四状态与六状态反例**。同一次改动里把一个现有的使用者改由它们证明，再添下一个名字。`SoundFor`/`BestSound` 那一段今天无人使用，中心落下时它第一次有了使用者。
+3. **M3 落一次，同时删掉未被锚定的各模块副本**（约 16 份）；对被锚定的副本保留原名并改为应用。陈述要区分"纤维上正面一致"与"仅仅否定了一个给出的分裂"、命题值的解码器与可计算的布尔监视器。
+4. **`m5` 作为 `localExactIffTraceExact` 的具名推论落下；`m4` 不落为锚点**，落 `closureStepIffReach`。
+5. **汇总安全、可用动作下降、一个正面的合成实例**先落，再谈抬高宏观子的说法。
+6. **M13 可独立进行**：`mixedKl` 与 `mixedWald` 进 Analysis，softmax 的应用进 Alignment，旧合取留作兼容入口。
+7. "Core 十七个模块"的目标先放下，等调用点表明哪些边界站得住。
+
+移植线一侧：给它的消息里 M3–M5 被说成"下一批共同锚点"，而它们尚未入库；M4 不应当作共同锚点；M5 与 `localExactIffTraceExact` 重复；整数刚性的重述还没有 Core 风格的草稿。这些已由主管线接手，此处记录以备它修正。
+
+### 9.8 建方的结果：修复后的宏观子定理
+
+建方 Fable 在写完 9.1–9.7 之后返回（[`round2/03-fable-build.md`](round2/03-fable-build.md)；三个候选文件在 [`round2/lean/`](round2/lean/) 的 `build-Kernel.lean`、`build-Seams.lean`、`build-MacroUnit.lean`）。后两个文件导入尚不存在的 `Dao.Core.Kernel`，所以检查方式是把三个文件拼成一个只导入 Core 的草稿文件；综合时按此重跑：通过，290 个新声明（115 条定理）全部零公理，与 `Dao.Core.*` 现有的短名无一冲突，第一轮用过 `omega`/`decide` 的证明都已改写。
+
+**修复后的定理**〔草稿已核〕。`CoupledZiWeb` 没有任何字段把图册与动作系起来，所以要让图册约束动力学，必须多给一个数据：`frame : JointS → Act → Claim → AtlasVal`，即一次动作写下的截面。变体过程只在两处不同于 `toMacroZi`：`step` 里的 `GlobalSection W.atlas` 换成"`frame s a` 处处被图册许可"，`guard` 里的换成"存在一步"。
+
+```lean
+theorem webMacroKernel
+    (W : CoupledZiWeb Idx MicroS MicroOut JointS MacroOut Act Chan ChanVal Patch Claim AtlasVal V)
+    (frame : JointS → Act → Claim → AtlasVal)
+    (hP1 : ExactHorizon W frame) (hP2 : PooledBudget W frame) (hP3 : LocalStepsGlue W frame)
+    (g : MacroOut → Prop) (s : JointS) :
+    (ViabilityKernel (macroProcess W frame)
+        (fun z => (macroFloor W z ∧ g z) ∧ Live (macroProcess W frame) z) (W.macroHorizon s) ↔
+      ViabilityKernel (gluedProcess W frame)
+        (fun x => (AboveFloor W x ∧ g (W.macroHorizon x)) ∧ Live (gluedProcess W frame) x) s) ∧
+    (ViabilityKernel (gluedProcess W frame)
+        (fun x => (AboveFloor W x ∧ g (W.macroHorizon x)) ∧ Live (gluedProcess W frame) x) s ↔
+      AboveFloor W s ∧ ViabilityKernel (gluedProcess W frame) (fun x => g (W.macroHorizon x)) s)
+```
+
+三条前提都是网与 `frame` 的性质：**P1 `ExactHorizon`**（可用动作、它们被观察到的效果、底线，在窗的纤维上一致；前两项等价于被观察过程是精确的带标签投影）；**P2 `PooledBudget`**（每个可用动作处汇总的耗不逾汇总的补；底线不变由 `floorInvariantByDual` 用在已有的 `coupledZiWebMacroRetentive` 上得到，没有重证；上界耗散律对守底线不需要）；**P3 `LocalStepsGlue`**（图册局部、动作可粘合、底线之上每个图块有一个被许可且在重叠处一致的动作）。
+
+它自己指出的四点：
+- **只对"底线且能走"这一个守卫，核的相等不需要精确性**（`webFloorKernel`：P2、P3 加可读的底线即可）。精确性只在加上任意可观察守卫 `g` 时才做功，这就是定理带着 `g` 的原因。
+- **`gatedWeb` 不是干净的反模型**：它同时不满足活性。改用 `steeredWeb`。
+- **P3 的状态层字段在其两条结构字段之下等价于一步活性**（`localMovesAgreeIffLive`）。它按图块、按对检查，但一般并不比活性容易；和乐的逆命题（M11）没有证。
+- **底线不变的推导本来就在旧的 `ziComposeEmergesMacroZi` 里**；新的只是：它现在逐字是 Persistence 的构造用在反序上，网的账本逐字是一个 `Persistence.Network`。
+
+每个前提一个反模型，都是真实的 `CoupledZiWeb`，满足其余前提而整条结论失败：P1（可用动作在纤维上一致）`steeredWeb`；P1（动作尊重纤维）Core 的 `brokenPillarOneWeb`；P2 `leakWeb`；P3 `twistedRingWeb`（在 Core 的 `mobiusAtlas` 上：每个图块、每一对都能走，三者合起来不能）。正面的网：`exchangeWeb`（两个代币库，窗取总和；预算只在汇总后成立，窗合并 `(2,1)` 与 `(1,2)`，图册拒绝一个旧 `toMacroZi` 会走到底线之下的"倾倒"动作）与 `exchangeRingWeb`（三条前提同时做功）。后者是形式见证，不是任何东西的模型。
+
+**没有做的**：观察一侧没有 `Zi`（宏观对象是一个过程加一个底线谓词，商上没有账本）；P4 不是前提，通道没有碰，不主张"涌现"；活性不是由各单元自己的 `step` 推出的（`CoupledZiWeb` 只给"被许可 ⇒ 单元走一步"）；P1 的底线可读、P3 的图册局部与合并三个字段各自没有单独的反模型。
+
+**对候选文件的保留**（按 9.1 与 9.7）：`build-Kernel.lean` 以新名字 `RelKernel` 立核，并注明 `BestSound = RelKernel` 是 `rfl`；它的 42 条里包含 9.1 判为展开或换序的那些。落库时应当落在已有的 `BestSound` 上，只取过了筛的那些。这三个文件是阶段 1 的材料，不是可以原样落下的模块。
+
+### 9.9 第二轮指出、两轮都没做的
+
+- 第 3.1 节里 **Lean 一侧**的错误（`klDiv` 的支撑语义、`residualStackUniformFloor`、`ambBind` 的 "monadic"、docstring 里的"精确阈值"与 "exact c² drop"）还没有处置；阶段 0 只改了文档。
+- Rank 1–3 所有"名字宽于陈述"的发现、`ziComposeEmergesMacroZi` 之外的拼接、3.5 表里约七行平行原语、各孤岛、以及 **Rank 1–3 是否属于主干**，第 8 节都没有给出处置。
+- **`docs/papers/`**：有一篇论文（`how-four-pillars-emerged-from-change`）的标题与摘要就断言四柱的必然与正交，它引用的是切仓前的旧名，锚点门不检查。见 10.3。
+- **本项目自己的定理更可能在哪里。** 攻方的建议：在被库归为"独立结果"的那组动力学里——**在一扇窗上求优，会把状态推进看不见的区域**（`leastOfRoom`/`optimaLackIffBounded`、闭合俘获锁 `lockedStays`、双钟对照）。这正是总纲开头说的"在看不见处掏空支撑自己的底座"。标准理论给出"哪里看不见"（9.2 的两个缺口）；"优化会把系统赶进那里"是另一句话，库里已有它的片段，还没有把它与两个缺口接起来的定理。〔论证〕〔开放〕
+
+---
+
+## 10. 中心：一个算子，从一个子开始
+
+Ren 的决定（2026-12-11，经主管线转达并在其记录里核对过原话）：中心是一个算子，从一个子开始；四柱降为从它看出去的一张条件图谱；"四柱的必然性"是研究问题。主管线随之要三样东西，分列于下。
+
+### 10.1 "子即核"的精确陈述与地位
+
+记号：对 `Z : Zi …`，`P := Z.toProcess`，`q := Z.horizon`，`G := Z.guard`。以下除注明者外均为〔草稿已核〕（[`round3/lean/zi-Zi.lean`](round3/lean/zi-Zi.lean)，59 个声明，零公理，综合时重跑通过）；它们不在库里。完整论证见 [`round3/01-fable-zi-kernel.md`](round3/01-fable-zi-kernel.md)。
+
+**更正后的一句话。** 一个子，是一个单元（过程、窗、守卫）连同它的**身**里的一个点；身是"守卫且还能走"之内、对单元自己的步和自己的窗同时封闭的最大集合，它等于**从外面看到的同一个单元的盆**经窗的拉回。这说的是"持久不裂"，而且只是它。"成象"（存在一个精确的宏观过程）和"作为整体耦合外界"是另外两个条件，核看不见它们。
+
+**读法"子 = 守卫之内、对窗和步同时封闭的最大部分"哪里对、哪里不对：**
+
+| 断言 | 地位 |
+|---|---|
+| `Z.ViableBasin s ↔ ViabilityKernel Z.toProcess Z.guard s`；且 `Z.ViableBasin s = BestSound Z.stepRel Z.guard s` 是 `rfl` | 已核。`ViableBasin` 只是步关系上的算子，**窗不出现在其中** |
+| 联合核 ⊆ 盆，一般是严格的（`hiddenDrainDemoZi`：`(true,2)` 在盆里，联合核为空） | 已核 |
+| `(∀ s, Z.ViableBasin s ↔ JointKernel P q G s) ↔ StaticXiang Z.horizon Z.ViableBasin`（`ziBasinIsJointIff`） | 已核。**盆就是联合核，当且仅当盆本身可经窗读出**；此时四层全部相等 |
+| "无蕴裂 ⇒ 盆可读" | 只有双重否定的形式（`noSplitIffStable`）；盆一般不可判定 |
+| "联合核是经窗可读的最大子盆" | **假。** 那个集合是 `KnowsAlways`；联合核是其中还被步保持的最大者 |
+| `JointKernel P q (g ∘ q) s ↔ ViabilityKernel (observedProcess P q) g (q s)`，无假设 | 已核。四层里只有联合核本身又是上一格的一个盆——这是把局部化到一个状态的"持久不裂"读作联合不变量（而非 `KnowsAlways`）的理由〔论证〕 |
+| `ZiMacroCoherent` 给出"成象" | 只在加上两条它自己不含的系结时：步服从约化更新，可用性可经窗读出（`fiberLiftOfDynamicXiang`）；不加则不然（`gatedCoherentNoLift`）。蕴含链单向：`ZiMacroCoherent` + 两条系结 ⇒ `FiberLift`（= M5 的带标签精确）⇒ `ReachLift` ⇒ 盆可读；每一步的逆向都不成立 |
+| 带进展：身 `ziBody Z := JointKernel P q (G ∧ CanStep P)` | 已核。此时"里 = 外"不再白给：身总在被观察单元的活核之下，相等需要可用性可经窗读出（`jointLiveIffObservedLive`）；否则外面能看到一个永远运行的单元，而里面没有一个状态有活证书（`observedLiveNotJointLive`） |
+| 账本开始起作用 | 已核：自然数标尺上零补给、每步至少耗一的单元，活盆为空（`unfedLiveBasinEmpty`） |
+
+**`Zi` 的十二个字段里哪些与核无关。** 任何三元组都是某个留存的、写隔离的 `Zi` 的三元组（`ofTriple`），所以其余九个字段作为约束是空的：
+- `stratum`：惰性，没有定律读它。
+- `scale`、`storage`、`floor`、`guardFloor`、`supply`、`draw`（连同不是字段的 `ZiRetentive`）：它们是**给出守卫并证明它不变的一种方式**，即核的一张证书（已有引理 `ziViableBasinKeepsFloor`、`ziRetentiveReplenishPreservesFloor`）。
+- `dissipativeUpper`：没有任何盆的证书用到它；它只让活盆变空。
+- `channels`：本意是"作为整体耦合外界"，形式上是惰性的——没有定律把它与步、窗、守卫系起来；`CoupledZiWeb` 的耦合走的是动作字母表，`toMacroZi` 没有用 `liftSiteChannels`。
+
+**"从一个子开始"的最小诚实对象**（已核）：
+
+```lean
+structure Triple (S A O) where proc : Process S A; window : S → O; guard : S → Prop
+def Triple.body (T) : S → Prop := JointKernel T.proc T.window T.liveGuard   -- liveGuard := guard ∧ CanStep
+structure ZiCore (S A O) extends Triple S A O where seed : S; alive : toTriple.body seed
+def Triple.AsWhole (T) : Prop := FiberLift T.proc T.window
+```
+
+不带 `CanStep` 不行：`brokenPillarTwoWeb.toMacroZi` 的 `(1,3)` 在一个等于其联合核的盆里，而活盆为空。现有的 `Zi` 比这既多（标签、未系结的通道、账本）又少（不要求有人居住，不要求窗与步或守卫有关，没有进展）。
+
+**库里的一个缺口。** 现有的 `Zi` 实例里，**没有一个**同时具有有损的窗、非常值的守卫和非空的联合核（多数已核，四个读源码判断）；库里承载"临"的宿主 `inhabitedHostMacroZi` 经它自己的窗，联合核也是空的。`stageOneWeb.toMacroZi` 是一个 `ZiCore`，但它的守卫恒真，是薄的。也就是说，**新意义上的一个非平凡的子，库里今天举不出例子**。9.5 的两站点实例是现成的候选，阶段 1 应当落一个。
+
+**合成**：经自己的窗，`ziBasinDescendsIff` 用在 `W.toMacroZi` 上是精确形式，`webBasinDescends` 是它的充分情形；各站点盆之积在图册可粘合时落在宏观盆之内，且是严格的（宏观守卫是汇总后的底线）；叠窗时联合核是上层单元联合核的拉回（`jointKernelVertical`，无假设）。微观的窗不出现在 `CoupledZiWeb` 的任何定律里，所以没有新前提就没有什么把微观联合核与宏观的联系起来。
+
+**对 `AGENTS.md` 现句的意见**（措辞归主管线拟、Ren 点头）。现句："一个子，是在自己的守卫之内、对「看」和「走」同时封闭的最大部分。"需要三处修正才与上面一致：守卫要带"还能走"；子是单元连同身里的一点，那个集合是它的身；这句话只说了"持久不裂"，没有说"成象"与"耦合外界"。"地位"一段里"同时用到两种关系的定理草稿已核"成立，但应补一句：这是标准理论的形式化（9.3），以及联合核是最大的可读**不变量**而非最好的一次性证书。
+
+### 10.2 新的中心表述（拟稿）
+
+只点名已在库里或草稿已核的定理；每句后标地位。**在阶段 1 落库之前不进任何对外文档。**
+
+**中文。**
+
+> 一个系统，连同一扇看它的窗和一条它要守的线，是一个**单元**。〔定义〕
+>
+> 对一个单元可以问三件事，答案是三个逐层包含的集合：它会不会一直守住（存续）；只看窗的人此刻知不知道它会一直守住；以及这份知道本身能不能一直保持。〔草稿已核：`fourLevels`；其中第一个是库里的 `ViabilityKernel`，已证〕
+>
+> 这三个集合是同一个算子给出的："线之内，对某种关系封闭的最大部分"。关系取"走一步"，得到存续；取"看起来一样"，得到读者的所知；两种都取，得到最大的可读不变量，它恰好是从外面看到的那个单元自己的存续。〔`BestSound` 按定义；`kernelIffGfp` 已证；后一句草稿已核：`jointKernelIffObservedKernel`〕
+>
+> 三者之间的两个缺口各有名字和精确判据。存续而读者不知，是**盲**：对每条能用窗说出的线都没有盲，当且仅当同读数的状态能到达同样的读数。读者此刻知道、却保持不住，是**忘**：对每条线都没有忘，当且仅当到达某读数的状态，其来处与同读数者的来处读数相同。〔草稿已核：`reachLiftIffReadableKernelsClosed`、`knowsAlwaysIsJointIff`〕
+>
+> 一个**子**，是这样一个单元连同它"守线且还能走"的最大可读不变量里的一个点：它持久，而且从外面看不裂。〔草稿已核：`ZiCore`、`ziBasinIsJointIff`；"还能走"不可省，见 `brokenTwoBasinNotLive`〕
+>
+> 这是转移系统上关于知识与时间的标准理论；这里做的是把它不依赖任何公理地形式化，并用它来组织其余结果。〔论证；文献对应待核，见 9.3〕
+>
+> 其余结果是从这里看出去的一张图，每一处各有自己的前提：
+> - **观与存**是上面这个算子用在两种关系上，以及二者不交换的两个缺口。
+> - **合**不是这个算子的实例。它问的是一族单元能否合成一个单元、合成后守的是哪条线：相容的共同一步是否存在（粘合、和乐），以及账怎么汇总。算子在合成里出现的地方是它的函子性：拉回、下降、嵌套。〔和乐阻碍、`staticShieldingIffTwoLevelClosed`、汇总不等式已证；`jointKernelVertical`、`ziBasinDescendsIff` 草稿已核〕
+> - **展**也不是这个算子的实例。算子是固定单元上的一个闭包，从不离开载体；对角线论证与"没有最后一层"的陈述里既没有关系、也没有守卫、也没有不动点。二者唯一的接点在窗这个参数上：窗越细，可读不变量越大，窗取恒等时就是存续本身。能治好一处盲的细化是否存在、是否有尽头，不由这个不动点推出。〔`gapUnsaid`、`Unfolds.neverReturns` 已证；`jointKernelFinerWindow`、`jointKernelIdWindow` 草稿已核〕
+> - 两条边界是"看"这一种关系上的特例：有限日志签不出永远，恰在被容许的轨迹对每个时刻都有前缀相同而去向不同的一对之处；只凭与取向无关的律推不出取向。〔`prefixFactoredClosed`、`paramIndepIffClosed`、`ParamIndep.entailsIffUniversal` 已证；带容许类的 M3 草稿已核〕
+>
+> 四柱是否必然、是否穷尽，是研究问题。库里没有这样的定理。〔开放〕
+
+**English.**
+
+> A system, together with a window through which it is seen and a line it must hold, is a **unit**. [definition]
+>
+> Of a unit one can ask three things, and the answers are three nested sets: whether it will keep holding the line (persistence); whether someone who sees only the window knows, now, that it will; and whether that knowledge is itself kept. [checked in scratch: `fourLevels`; the first is the library's `ViabilityKernel`, proved]
+>
+> All three come from one operator: the largest part inside the line that is closed under a relation. With the relation "one step" it gives persistence; with "looks the same", what the reader knows; with both, the greatest readable invariant — which is exactly the persistence of the same unit as seen from outside. [`BestSound` by definition; `kernelIffGfp` proved; the last clause checked in scratch: `jointKernelIffObservedKernel`]
+>
+> The two gaps between them have names and exact criteria. Persisting without the reader knowing is **blindness**: no line expressible through the window is blind exactly when states with the same reading can reach the same readings. Knowing now but not keeping it is **forgetting**: no line is forgotten exactly when a state reached at some reading came from a reading shared by whatever else arrives there. [checked in scratch: `reachLiftIffReadableKernelsClosed`, `knowsAlwaysIsJointIff`]
+>
+> A **子** is such a unit together with a point of its greatest readable invariant for "holds the line and can still step": it lasts, and from outside it does not split. [checked in scratch: `ZiCore`, `ziBasinIsJointIff`; "can still step" cannot be dropped: `brokenTwoBasinNotLive`]
+>
+> This is the standard theory of knowledge and time over a transition system. What is done here is to formalise it without axioms and to organise the rest around it. [argued; the correspondences to the literature are to be checked, §9.3]
+>
+> The other results are a map seen from here, each with its own premises:
+> - **Observation and persistence** are this operator at two relations, with the two gaps where they fail to commute.
+> - **Composition** is not an instance of the operator. It asks whether a family of units makes a unit and which line the composite holds: whether a compatible joint step exists (gluing, holonomy) and how the ledgers pool. The operator enters composition as functoriality: pull-back, descent, nesting. [holonomy obstruction, `staticShieldingIffTwoLevelClosed`, pooling proved; `jointKernelVertical`, `ziBasinDescendsIff` checked in scratch]
+> - **Unfolding** is not an instance either. The operator is a closure on a fixed unit and never leaves its carrier; the diagonal argument and "no stage is last" mention no relation, no guard and no fixed point. Their one point of contact is the window as a parameter: a finer window gives a larger readable invariant, and the identity window gives persistence itself. Whether a refinement that heals a blindness exists, and whether refinement ends, does not follow from the fixed point. [`gapUnsaid`, `Unfolds.neverReturns` proved; `jointKernelFinerWindow`, `jointKernelIdWindow` checked in scratch]
+> - The two boundaries are special cases at the relation "looks the same": a finite log cannot certify forever exactly where the admitted trajectories contain, for every time, two that share a prefix and then part; and a law that does not depend on orientation cannot entail one. [`prefixFactoredClosed`, `paramIndepIffClosed`, `ParamIndep.entailsIffUniversal` proved; M3 with an admitted class checked in scratch]
+>
+> Whether the four pillars are necessary or exhaustive is a research question. The library has no such theorem. [open]
+
+拟稿里有意没有写的：新颖性的声明；"三柱四因"；"最好的证书"；任何 Rank 1–3 的结果（它们进图谱而不进中心）；以及 9.9 末尾那条"求优把系统赶进盲区"——它若被证出来，才是这段话里属于本项目自己的一句。
+
+### 10.3 全仓清单：凡陈述四柱论题、到时要一起改的地方
+
+完整清单在 [`pillar-thesis-inventory.md`](pillar-thesis-inventory.md)（约 120 个文件、约 1,010 条标注，分 THESIS／STATUS／ORGANISER／MACHINE／NAME 五类，逐条给出 `路径:行` 与原文；其中论文、设计稿与《文》三部分的计数是近似值）。这里给处置与先后。**不含 `AGENTS.md`**（它的第 23 行仍陈述旧论题，由主管线拟）。
+
+| 组 | 在哪里 | 现在的说法 | 拟改为 | 何时 |
+|---|---|---|---|---|
+| A 状态词 | `BREAKTHROUGH(.zh).md` 34–35、51；`ONTOLOGY-100.zh.md` 30、41、105、253 | "证明了必然涌现四柱"、`[模内已证]` 的范畴骨架与 14 原子、"三柱缺一必败"、过期的索引计数 | 只把状态改到与 Lean 相符，不写入新表述 | **现在**（阶段 0，进行中） |
+| B 论题正文 | `BREAKTHROUGH(.zh).md` 16、28、33–35、51–53、80、90；`KERNEL(.zh).md` 标题行与 24–28、47–49；`ONTOLOGY-100.zh.md` 1–20、26–51、103–131、234；`docs/README.md` 14–15、32；`formal/README.md` 53、61–68 | "四根不可约／正交母柱"、"一动生四柱"、"3 个不可约母结构"、"四律之外无第五轴"、"100% 收束" | 10.2 的中心表述；四柱小节改为"从中心看出去的图谱"，每柱写明自己的触发前提；`formal/README.md` §3 的图谱表保留为检索表，表头不再称 pillar 为母结构 | 阶段 1 落库之后，**全仓一遍**，由主管线发信号 |
+| C 论文与设计稿 | `docs/papers/how-four-pillars-emerged-from-change/*`（整篇即论题；引用切仓前旧名，锚点门不查）；另四篇部分依赖；`docs/design/` 下 `dao-ontology-100`、`deep-comb-probe`、`operator-fiber-full-picture`、`wen-bootstrapping-seed-design`、`wenli-*`、`wen4-master-plan` | 必然性、正交性、极小性见证 | **不改写**：它们是有日期的记录。在各自的 README 顶部加一行说明：其中心论题已由 2026-12-11 的理解取代，必然性的断言所依据的 Lean 在归档标签里、不在 `main`。目录名不改（`README.md:84`、`docs/README.md:33` 的链接受静态门检查） | 与 B 同一遍 |
+| D Lean 的 docstring | `Meta.lean:16`（"The four structural pillars"）；`ScaleUnit.lean:54–55`（"prove each pillar essential"）；各模块头里 122 处属性的抄本；约 300 行散文里的 P 标记 | 论题只在前两句里 | 前两句改为所证之事（标签是检索面；三个反模型各证一个前提独立于另两个）；122 处抄本删去（属性本身即事实，抄本无门检查、一改即过期） | 阶段 1 之后，按模块随该模块的下一次改动做，避免为注释重建整棵树 |
+| E `@[pillar]` 机制 | `Meta.lean`（`PillarId`、属性 `pillar`、`formatPillarIndex`）；208 处标签；`Core.lean:37–41` 的逐字快照；`Test/Axioms.lean:1551–1645` 的覆盖检查 | 标签即"柱" | **名字、标签字符串、输出格式第一遍都不动**（改名会让 37 个模块 208 处不能展开，并同时撞两个热点）。语义上降为编辑性的检索面。改名、换成更细的面（一般定律／特化／见证／反模型）放到最后，届时 `Core.lean` 快照与 `Axioms.lean` 的检查在同一次提交里改 | 最后 |
+| F 标签的增删 | 9.1、3.4 判为改名、别名、玩具的那些 pillar 标签 | 约 27 个无新内容 | 随阶段 1 各笔减法逐个摘；每摘一个 Core 标签就要更新一次 `Core.lean` 快照，所以按批做，动之前告知主管线 | 阶段 1–2 |
+| G 名字 | `pillarOne/Two/ThreeDefeatsMacroZi`、`brokenPillar*Web`（`ONTOLOGY-100.zh.md:270` 与数篇设计稿按名引用，不在锚点登记表）；`SeedLawTag.l1GuanMang…`、`seedLawWire` 的 `LAW_P1_GUAN_MANG…` | 以柱命名 | 前一组可在新名字下重述、旧名留别名；**线格式字符串不改**——它们是标识符不是断言，且与 `wen/spec/parent_laws_v1.json`、黄金向量由奇偶门绑定（CI 与静态门都查） | 新名字随 B；线格式不动 |
+| H 门与配置 | `check_architecture.py`（没有任何与柱相关的正则或标题检查；只有 THEWAY 防火墙与 `Meta` 的 import 例外）；`layers.toml:13`；`verify_sitop_wire_parity.py`；`cutover_verify.py` 的链接检查 | — | 第一遍无需改。若 `Meta` 改名或移动，`layers.toml` 与两处调用点同改 | 随 E |
+| I 相关的数与口号 | "14 原子"（文档）对"16"（《文》正典与 `verify_wen4_spec.py`）；第三律"迭"（文档、规格）对"极"（`文理四律.wen4`）；"3 母属"（`wen4_canon_05.json`，有门）；"3+1 底核" | 互不一致 | 需要一次裁决（哪一个为准），不属于本线；在 B 那一遍里至少让同一份文档内部一致 | 主管线定 |
+
+**《文》一侧与 Lean 对应的名字**（由移植线负责，此处只指出对应）：
+
+| 《文》里的名字 | 指向的 Lean |
+|---|---|
+| `parent_laws_v1.json` 的 `LAW_P1_GUAN_MANG` … `LAW_P4_ZHAN_KAI` 及其 `"pillar"` 字段 | `Dao.Core.SituationOperator.seedLawWire`、`seedParentLawCatalog`（其 `lean_anchors` 仍指向旧名 `Becoming.Kernel.*`） |
+| 压缩树 `C2-HORIZON`／`C2-PERSIST`／`C2-UNFOLD`／`C2-COVER`／`C2-OPEN`／`C2-FIREWALL`／`C2-SURGERY`，第 2 层名"四律母结构与二不推" | `Observation.{agreeRefutesClosedCert, wideningRefinesSeparates, realizedQuotientExistsIff}`；`Persistence.{neutralPairGfpViability, lateMarginBreach}`、`ScaleUnit.ziDiscreteUnfedExhausts`；`Unfolding.Process`、`Observation.{Box, Closed}`；`CoproductAndCovering.{globalGlueIffCompatCocone, coverTwistHolonomyRefutesGlue}`、`Composition.{totalRefutesCrossedRelations, natPigeonholeBounded}`；`Openness.{gapUnsaid, Unfolds.neverReturns, endogenousSigmaGenesis}`；`Boundaries.*`；`SurgicalIntervention.*` |
+| `wen-core/01_c1_four_laws.wenc`、`wen-native/01_c1_four_laws.wenz` 的 `C1-OBS-P1`／`C1-DISS-P2`／`C1-COVER-P3`／`C1-OPEN-P4` | 同上各模块 |
+| `wen4-li/文理四律.wen4` 的"文理收四柱总律"、`文理子蕴.wen4` 的"三柱俱全涌现且缺一必败" | `ScaleUnit.ziComposeEmergesMacroZi` 与三个 `pillar…DefeatsMacroZi` |
+| `wen4-seed-spec/种机五律.wen4` 的"四柱态"、`wen/proofs/SeedMachineSoundness.lean` 的 `meta3_four_pillar_soundness`、`P1Coherent…P4Obstructed` | 不在 `formal/Dao`；`SeedMachineSoundness` 是锚点根之一 |
+| `compression_macros.json` 的 `观盲`/`ObsBlind` 宏与 `"pillar"` 字段 | 表层宏关键字，受 `daoli-spec/build.rs` 的 SHA 戳约束 |
+| 第 6 层的 `柱…`/`pillar_*` 脊定义（每条 S1 律一个） | 与 P1–P4 无关，只是用了"柱"字 |
+
+其中 `C2-COVER` 的两个锚点正是 3.4 判为副本的那一对（`CoverSite` 之于 `HorizonAtlas`），`C2-PERSIST` 的 `lateMarginBreach` 是 3.2 说的那条自然数事实，`C2-OPEN` 的 `endogenousSigmaGenesis` 是读者判为近于恒真的那条。
+
+**建议的先后。** ① 状态词（现在）。② 阶段 1 按 9.7 落库，连同 10.1 要的一个非平凡的子。③ B、C 与 G 的新名字，全仓一遍，文档只引已落库的名字。④ D 随各模块的下一次改动。⑤ F 按批，每批更新一次快照。⑥ E 最后。I 需要先有裁决。
+
+**一改就红的地方**（清单第 (i) 节有完整十二条）最要紧的三处：`formal/Dao/Core.lean:37–41` 的逐字快照；`formal/Dao/Test/Axioms.lean:1551–1645` 对 `P1 `–`P4 ` 行首、20 个模块前缀与 30 个链接目标的要求；`seedLawWire` 与 `parent_laws_v1.json` 的奇偶门。

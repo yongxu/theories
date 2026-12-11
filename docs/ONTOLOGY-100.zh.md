@@ -27,7 +27,7 @@
 
 ### 1.1 精确范畴骨架：为何不是四律直积，而是纤维化松弛结合？
 
-四律绝非可随意调换次序的笛卡尔直积 `境 × 衡 × 迭 × 格`，其精确数学结构是一个由内向外层层锁扣的范畴对象 `[模内已证]` + `[论证]` `[B1]`：
+四律绝非可随意调换次序的笛卡尔直积 `境 × 衡 × 迭 × 格`，其精确数学结构是一个由内向外层层锁扣的范畴对象 `[论证]` `[B1]`：
 
 $$\mathcal{O} \;=\; \mathbf{Gr}_{\text{格}}\!\Big(\;\underbrace{\int_{\text{境}} \text{衡}}_{\text{带覆盖纤维超教义 / CwF}} \;\bowtie_{\mathrm{lax}}\; \underbrace{\text{迭}_{(\mathrm{Coalg},\,\mathrm{do},\,\mu/\nu,\,\mathrm{OrderedScale})}}_{\text{单步与外科透镜 + 双极不动点 + 耗散量}}\;\Big)$$
 
@@ -38,7 +38,7 @@ $$\mathcal{O} \;=\; \mathbf{Gr}_{\text{格}}\!\Big(\;\underbrace{\int_{\text{境
 
 ### 1.2 纯净十四原子 + 两模式翼（彻底清除 `者 / 谓` 编译器污染）
 
-在零公理一阶量化下，以下 `14` 枚本体原子删一即不可约（四条核心独立性均已由有限零公理反模型证成 `[模内已证]` `[B1]`）：
+在零公理一阶量化下，以下 `14` 枚本体原子删一即不可约 `[论证]`（其中四条核心独立性已由有限零公理反模型证成 `[模内已证]` `[B1]`）：
 
 | 四律轴 | 纯净原子（共 `14`） | 唯一数学本质（零 AST · 零符号表） | 不可约性与分离见证 |
 | :---: | :---: | :--- | :--- |
@@ -102,7 +102,7 @@ $$X_1 \;\xrightarrow{\;\text{归}\;(\text{核商满射})\;}\; X_1 / \ker(f) \;\x
 
 在四律内部，**`子` 具备严格的自同态接口**：一族微 `子` 若同时满足 **`P1` 闭蕴**（步进保宏观窗口等价）、**`P2` 耗不逾补**（合池净补覆盖净耗，容许网内互养抵消单点消耗）、**`P3` 合而环贯**（耦合图册无环戾、存在全局截面）与 **`P4` 提格**，则它们相合涌现出的宏观体**与底层微 `子` 拥有完全相同的类型 `Zi`**（且耦合通道的写隔离同样可跨层提升），可原封不动送入下一层耦合，实现 `微子 [0] ↠ 中子 [1] ↠ 宏子 [2]` 的无限纵向迭代 `[模内已证]` `[B3]`！
 
-这正是《老子》五十二章**“既得其母，以知其子；既知其子，复守其母”**的精确代数真身：`母` 与 `子` 不是两类静态物种，而是同一条自相似尺度梯上的相对上下位格（细胞对器官为 `子`，对细胞器为 `母`）。而 `P1`（裂蕴）、`P2`（无补枯竭）、`P3`（莫比乌斯三环环戾和乐）三个各自独立的零公理反模型，证明了**三柱缺一，大 `子` 必败** `[模内已证]`。
+这正是《老子》五十二章**“既得其母，以知其子；既知其子，复守其母”**的精确代数真身：`母` 与 `子` 不是两类静态物种，而是同一条自相似尺度梯上的相对上下位格（细胞对器官为 `子`，对细胞器为 `母`）。而 `P1`（裂蕴）、`P2`（无补枯竭）、`P3`（莫比乌斯三环环戾和乐）三个零公理反模型（每个前提各一），证明了**三前提中每一条都不由其余两条推出** `[模内已证]`。
 
 更精微的是纵向三尺度 $S_0 \xrightarrow{p_1} S_1 \xrightarrow{p_2} S_2$ 上的**嵌套原像法则** $(p_2 \circ p_1)^{-1}(c) = \bigsqcup_{b \in p_2^{-1}(c)} p_1^{-1}(b)$ `[模内已证]` `[B3]`：
 
@@ -143,7 +143,7 @@ flowchart BT
 | **`境`** | 确定性投影窗 $q$ | **原样不动**：拟度量沿窗自然拉回，复合非扩张等价 | **必须改写**：公平硬币核证破自然复制（$\Delta \circ f \neq (f \otimes f) \circ \Delta$，`0 ≠ 1/4`）；两扇含噪窗联合读数**必须显式写明耦合假设**，否则只能吐 `缺` |
 | **`迭`** | 步关系与外科 `施` | **原样不动**：DPI 沿原步迭代，零改结构 | **必须改写**：两条 `1/2` 互斥路径证破模糊格 `max`（`1/2 + 1/2 = 1 ≠ max(1/2, 1/2)`）；步复合须升格为 **Chapman–Kolmogorov 线性核积分** |
 | **`衡`** | 布尔分辨 `Bool` | 离散拟度量保守嵌入 $\mathcal{C}_0 \hookrightarrow \mathcal{C}_{\mathrm{scale}}$ | 全变差距离 TV 使每个随机核自动成为第一升非扩张映射（**同心嵌套，不另立高塔**） |
-| **`格`** | 双不推与严格提格 | 全部声明 `[]` 零公理 | 在 **$\varepsilon = 0$（Dirac 核）** 时精确无损双条件退回交换商与逐点外科隔离；保留 $T\cdot\varepsilon$ 漂移、退火 Ville 击穿半径 **$\eta^* = e^\mu - 1$**、**`验 ⊭`** 与 **`独 ⊭`** |
+| **`格`** | 双不推与严格提格 | 全部声明 `[]` 零公理 | 在 **$\varepsilon = 0$（Dirac 核）** 时精确无损双条件退回交换商与逐点外科隔离；保留 $T\cdot\varepsilon$ 漂移、折减 e 过程期望对数增长变号的半径 **$\eta^* = e^\mu - 1$**、**`验 ⊭`** 与 **`独 ⊭`** |
 
 这两条机检反例直击治理与对齐要害 `[论证]`：**复制不自然**说明两位带噪听者的联合共识不能凭各自边缘分布凭空拼出，多中心敞镜必须公开独立性/耦合假设；**CK 加法拒斥模糊 `max`** 说明“只听最响的那一声”会直接吞掉一半证据质量——模糊 `max` 正是量化形态的 **`齐同`**，而把沉默弱声部的证据如实相加才是建模级的公正（但选择珍视弱声部仍属 `【立】`，非概率论强迫）。
 
@@ -244,13 +244,13 @@ flowchart TB
 | [`Dao.Core.SurgicalIntervention`](../formal/Dao/Core/SurgicalIntervention.lean) | Rank 0 · `0`-ax `Init` | `452` 行；模块化通道外科干预 `doStep`、横向读写同构、鸡鸣共因与旁道破隔离反例、初等增根公式 |
 | [`Dao.Core.GroupFactorization`](../formal/Dao/Core/GroupFactorization.lean) | Rank 0 · `0`-ax `Init` | `778` 行；群层与态射层 `归∘契∘属`、商泛性质、纵向第三同构、**闭合 `ModularWriteIsolated ⟹ ReadoutIsolated` 桥**、`TEAR_AMBIENT_SIDECHANNEL` 反例与四条 `L0` 原子分离见证 |
 | [`Dao.Core.ScaleUnit`](../formal/Dao/Core/ScaleUnit.lean) | Rank 0 · `0`-ax `Init` | `2,279` 行；非二元四律 `Zi`（`子`）、Zeno $2^{-(t+1)}$ 反例、`子 ↔ 蕴` 对偶、嵌套原像静态充要 vs 动态护盾不对称、**耦合通道写隔离提升**、两阶纵向自同态涌现 + 三柱败例、内生 `临` 与 `名`（`M1–M5`） |
-| [`Dao.Analysis.QuantitativeLift`](../formal/Dao/Analysis/QuantitativeLift.lean) | Rank 1 · Lift 1 `0`-ax / Lift 2 Mathlib 3-ax | `1,652` 行；合一 Lift 1 保守有序标度（`5/5` 声明实测 `[]`）与 Lift 2 马尔可夫核（复制不自然、CK 非 `max`、$\varepsilon=0$ 无损双条件退回、$T\cdot\varepsilon$ 漂移、退火 Ville 击穿半径 $\eta^*=e^\mu-1$、`验⊭`、`独⊭`） |
+| [`Dao.Analysis.QuantitativeLift`](../formal/Dao/Analysis/QuantitativeLift.lean) | Rank 1 · Lift 1 `0`-ax / Lift 2 Mathlib 3-ax | `1,652` 行；合一 Lift 1 保守有序标度（`5/5` 声明实测 `[]`）与 Lift 2 马尔可夫核（复制不自然、CK 非 `max`、$\varepsilon=0$ 无损双条件退回、$T\cdot\varepsilon$ 漂移、折减 e 过程期望对数增长变号的半径 $\eta^*=e^\mu-1$、`验⊭`、`独⊭`） |
 | [`wen/proofs/SeedMachineSoundness.lean`](../wen/proofs/SeedMachineSoundness.lean) | 独立 `import Init` · `0`-ax（隔离于 `formal/Dao/Core/` 外） | `3,048` 行，`72` 定理，`282/282` 常元 `#print axioms` = `[]`；专证 `daoli-seed` 执行机与游标语义（`meta1–meta5`、假言卫生律、溢出吸收），保持 `Dao.Core` 零 AST 纯度 |
 
 **全量序列化构建与测试实录（`LEAN_NUM_THREADS=1`）：**
 - `formal/core-isolated` `lake build`：`20 jobs`，`0` 警告（`EXIT=0`）；
 - `formal` `lake build`：**`3,390 jobs`**，`0` 警告（`EXIT=0`）；
-- `formal` `lake test`（[`Dao.Test.Axioms`](../formal/Dao/Test/Axioms.lean)）：**`7,471` 常元全扫通过**（`3,901` `Core` 严格 `[]` + `138` `Meta` + `1,342` `Analysis` + `272` `LearningZero` + `435` `LearningMathlib` + `1,229` `AlignmentZero` + `154` `AlignmentMathlib`；`101` `[pillar]` / `44` `[refines]` 锁死一致）；
+- `formal` `lake test`（[`Dao.Test.Axioms`](../formal/Dao/Test/Axioms.lean)）：**`7,471` 常元全扫通过**（`3,901` `Core` 严格 `[]` + `138` `Meta` + `1,342` `Analysis` + `272` `LearningZero` + `435` `LearningMathlib` + `1,229` `AlignmentZero` + `154` `AlignmentMathlib`；`Core` `100` `[pillar]` / `58` `[refines]`，全树 `207` / `108` 锁死一致）；
 - `wen/` 零故事 `04c` 栈：`SeedMachineSoundness.lean` `lean -DwarningAsError=true` `EXIT=0`（`282/282` `[]`）、`cargo test -p daoli-seed` `11/11`、`daoli_seed_wasm.wasm` `277,600 B`（`0` 浮点/`0` 导入）、Gates `1–7`（`12/12` 盲测保留集 `0` 假 `定`）、`seed_workbench` E2E/SLA、`seed_bridge` & `wen_witness_replay` `11/11`、`test_referee_py` `6/6` 全绿。
 
 ### 附表 C：`[B1]–[B5]` 机检证明与实证锚点总账（全部 `v1.0` 路径与行号已直验）
