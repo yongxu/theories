@@ -6,6 +6,11 @@ import Dao.Analysis.QuantitativeLift
 import Dao.Analysis.RationalStochasticSlice
 import Dao.Analysis.QuantumExactSlice
 import Dao.Analysis.RationalIntervalSlice
+import Dao.Analysis.AffineEnvelope
+import Dao.Analysis.GeometricIncrement
+import Dao.Analysis.OvershootEscape
+import Dao.Analysis.QuotientLaw
+import Dao.Analysis.QuotientRollout
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -39,4 +44,14 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   decidable interval separation & overlap obstruction, and computable Taylor bounds for `Real.exp`
   (`指`), `Real.log` (`取对`), `η* = e^μ - 1`, and `klDiv` (`ratEtaStarIntervalSound`,
   `ratKlIntervalSound`).
+- `Dao.Analysis.AffineEnvelope`: the real closed form `ρⁿ e₀ + δ Σ_{k<n} ρᵏ` of the Core time
+  envelope (`affineEnvelopeRun`, `geometricEnvelopeRun`).
+- `Dao.Analysis.GeometricIncrement`: a ratio `q > 1` as a uniform storage increment for the Core
+  escape law (`geometricUniformIncrement`).
+- `Dao.Analysis.OvershootEscape`: the overshooting quadratic gradient step leaves every norm ball's
+  viability kernel (`overshootNormBallEscape`, `overshootInstabilityNotViable`).
+- `Dao.Analysis.QuotientLaw`: same-fibre push-forward laws within `2ε`, and `2ε < 1` forcing a
+  functional quotient relation through `quotRelFunctionalIff` (`fiberTvLe`, `diracQuotRelFunctional`).
+- `Dao.Analysis.QuotientRollout`: the `T`-step bound and `2Tε < 1` forcing a functional `T`-step
+  quotient relation (`rolloutTvBound`, `rolloutQuotRelFunctional`).
 -/
