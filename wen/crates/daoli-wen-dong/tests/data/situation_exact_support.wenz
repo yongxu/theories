@@ -1,0 +1,19 @@
+; A situation for `tests/read_ask_exact_support.rs`: observations (验) about
+; one carrier, enough to fill every premise of 闭蕴破证, plus a second
+; observation of the same type as hYes (hYesAlt) and one unrelated
+; observation (seen, hSeen). Every item is a posit: a type and no body.
+(子 SIT-EXACT|"处境·恰"|"SituationExact"
+(出 用 立 U|U (验) () : (型 零))
+(出 用 立 Agree|Agree (验) () : (箭 U U 理境))
+(出 用 立 PropU|PropU (验) () : (箭 U 理境))
+(出 用 立 u1|u1 (验) () : U)
+(出 用 立 u2|u2 (验) () : U)
+(出 用 立 cert|cert (验) () : (箭 U 理境))
+(出 用 立 hAgree|hAgree (验) () : (Agree u1 u2))
+(出 用 立 hNo|hNo (验) () : (非 (PropU u2)))
+(出 用 立 hClosed|hClosed (验) () : ((@ 闭 零) U Agree cert))
+(出 用 立 hYes|hYes (验) () : (PropU u1))
+(出 用 立 hYesAlt|hYesAlt (验) () : (PropU u1))
+(出 用 立 seen|seen (验) () : U)
+(出 用 立 hSeen|hSeen (验) () : (Agree seen seen))
+) ; end 子 SIT-EXACT

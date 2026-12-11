@@ -1,0 +1,4 @@
+; The observation the question asked for, arriving after it.
+(子 SIT-CLOSED-CERT-YES|"处境·闭证·补"|"SituationClosedCertYes"
+(出 用 立 hYes|hYes (验) () : (PropU u1))
+) ; end 子 SIT-CLOSED-CERT-YES

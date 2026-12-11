@@ -12,6 +12,11 @@
 //!   as a weaker law the law itself checks;
 //! * [`recognize`] (辨认) matches a law's 境 against a given context, in whole
 //!   or in part, and states what is still missing as a checked residual law;
+//! * [`situation`] (处境) asks a law about posits in the store: the answer
+//!   over the posits (定) or the residual law (未), the exact posits an
+//!   answer stands on, and the closed conditional law they abstract to;
+//! * [`proofs`] keeps several checked proofs of one face apart: each reading
+//!   names the root it read;
 //! * [`speak`] (说) runs recognition over every law of a store and returns
 //!   candidates and frontiers, never a winner.
 //!
@@ -42,8 +47,10 @@ extern crate alloc;
 
 pub mod ask;
 pub mod pool;
+pub mod proofs;
 pub mod recognize;
 pub mod shift;
+pub mod situation;
 pub mod speak;
 pub mod telescope;
 pub mod usage;
@@ -54,12 +61,14 @@ use daoli_wen_ti::{BudgetExhausted, FaceId, ItemIdx, Store, StoreView, TiError};
 
 pub use pool::{Draft, DraftBody, Home, Pool, Shape, Sub, Tm};
 pub use recognize::{Context, ContextEntry, Limits, MatchRule, Recognition, Report, Sigma};
+pub use proofs::{AnswerEvidence, Conjunct, Evidence, EvidenceError, Parts, Proofs, Shared};
 pub use shift::{DropClass, Hole, Shifted};
+pub use situation::{Answer, Posit, Situation, Support};
 pub use speak::{Candidate, Spoken};
 pub use telescope::{telescope, Entry, EntryKind, Split, Telescope};
 pub use usage::{Citation, EntryUse, Frame, Path, Site, Usage};
 pub use verdict::{
-    attest_bei, attest_ding, attest_que, attest_yu, is_falsum, seal_checked, Checked, Claim, Floor,
+    attest_bei, attest_ding, attest_que, attest_yu, is_falsum, seal_checked, twin_gates, Checked, Claim, Floor,
     Obligation, Refusal, Residue, ShapeError, Source, Verdict, Witness,
 };
 
@@ -131,6 +140,13 @@ pub enum DongError {
     NotFalsum(ItemAt),
     /// The law refused a witness this crate built for itself.
     Refused(Refusal),
+    /// Not a posit: unknown, interior, with a body, under `理`, or with
+    /// universe parameters (a situation holds monomorphic posits only).
+    NotAPosit(ItemAt),
+    /// A posit given twice to one situation.
+    PositRepeated(ItemAt),
+    /// A posit whose type cites a posit that does not come before it.
+    PositOrder(ItemAt),
     /// A stage that is designed (see `DESIGN.md`) and not built yet.
     NotYet(&'static str),
 }

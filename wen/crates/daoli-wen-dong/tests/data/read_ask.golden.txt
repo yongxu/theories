@@ -1,0 +1,137 @@
+# 闭蕴破证: look, read, verify, ask, answer
+
+## 1. The law, in the classical skin (printed from its checked nodes)
+
+立律曰闭蕴破证。
+设阶甲。
+凡乙属甲阶之型，丙属自乙至乙至理境之映，丁属自乙至理境之映，戊、己属乙，
+若丙于戊与己且丁于戊且非于丁于己，
+凡庚属自乙至理境之映，
+若甲阶之闭于乙与丙与庚，
+令辛为若凡壬属乙，若庚于壬则丁于壬；则非于庚于戊；
+令壬为若凡癸属乙，若丁于癸则庚于癸；则庚于己；
+令癸为凡丑属乙，若丁于丑则庚于丑；
+则合于辛与合于壬与非于合于癸与凡丑属乙，若庚于丑则丁于丑。
+
+item C2-HORIZON#3 of unit C2-HORIZON [face d39bf3b15d7d], wall 理 (empty), 10 entries: U Agree PropU u1 u2 hAgree hYes hNo cert hClosed
+
+## 2. The proof, part by part
+
+proofs of this face admitted (each checked by the law; the receipt names the root it checked):
+  A  root 7c86eff92070  the corpus's own
+  B  root 0c119802ec98  tests/data/closed_cert_proof_b.wenz (the step cert u1 → cert u2 shared)
+selected: A; receipt: face d39bf3b15d7d, root 7c86eff92070, wall 理 (empty), face held by the store: true
+
+the selected proof, bracketed:
+
+(出 律 藏 闭蕴破证|agree_refutes_closed_cert [u] (理) ([U : (型 u)] [Agree : (箭 U U 理境)] [PropU : (箭 U 理境)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (非 (PropU u2))] [cert : (箭 U 理境)] [hClosed : ((@ 闭 u) U Agree cert)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
+  (合立 (箭 (全 ([x4 : U]) (箭 (cert x4) (PropU x4))) (非 (cert u1))) (合 (箭 (全 ([x5 : U]) (箭 (PropU x5) (cert x5))) (cert u2)) (非 (合 (全 ([x6 : U]) (箭 (PropU x6) (cert x6))) (全 ([x7 : U]) (箭 (cert x7) (PropU x7)))))) (函 ([x8 : (全 ([x9 : U]) (箭 (cert x9) (PropU x9)))] [x10 : (cert u1)]) (hNo (x8 u2 (hClosed u1 x10 u2 hAgree)))) (合立 (箭 (全 ([x11 : U]) (箭 (PropU x11) (cert x11))) (cert u2)) (非 (合 (全 ([x12 : U]) (箭 (PropU x12) (cert x12))) (全 ([x13 : U]) (箭 (cert x13) (PropU x13))))) (函 ([x14 : (全 ([x15 : U]) (箭 (PropU x15) (cert x15)))]) (hClosed u1 (x14 u1 hYes) u2 hAgree)) (函 ([x16 : (合 (全 ([x17 : U]) (箭 (PropU x17) (cert x17))) (全 ([x18 : U]) (箭 (cert x18) (PropU x18))))]) (hNo (合右 (全 ([x19 : U]) (箭 (PropU x19) (cert x19))) (全 ([x20 : U]) (箭 (cert x20) (PropU x20))) x16 u2 (hClosed u1 (合左 (全 ([x21 : U]) (箭 (PropU x21) (cert x21))) (全 ([x22 : U]) (箭 (cert x22) (PropU x22))) x16 u1 hYes) u2 hAgree)))))))
+
+which premises each conjunct of the conclusion uses (read off the selected proof):
+  conjunct 1     cites hAgree hNo hClosed
+  conjunct 2.1   cites hAgree hYes hClosed
+  conjunct 2.2   cites hAgree hYes hNo hClosed
+  sites per premise: hAgree 3, hYes 2, hNo 2, hClosed 3
+
+## 3. A situation, and the question
+
+posits (each an item with a type and no body; label = its wall):
+  SIT-CLOSED-CERT#0 U [41a72fbc6c6b]  (出 用 立 U (验) () : (型 零))
+  SIT-CLOSED-CERT#1 Agree [41a72fbc6c6b]  (出 用 立 Agree (验) () : (箭 U U 理境))
+  SIT-CLOSED-CERT#2 PropU [41a72fbc6c6b]  (出 用 立 PropU (验) () : (箭 U 理境))
+  SIT-CLOSED-CERT#3 u1 [41a72fbc6c6b]  (出 用 立 u1 (验) () : U)
+  SIT-CLOSED-CERT#4 u2 [41a72fbc6c6b]  (出 用 立 u2 (验) () : U)
+  SIT-CLOSED-CERT#5 cert [41a72fbc6c6b]  (出 用 立 cert (验) () : (箭 U 理境))
+  SIT-CLOSED-CERT#6 hAgree [41a72fbc6c6b]  (出 用 立 hAgree (验) () : (Agree u1 u2))
+  SIT-CLOSED-CERT#7 hNo [41a72fbc6c6b]  (出 用 立 hNo (验) () : (非 (PropU u2)))
+  SIT-CLOSED-CERT#8 hClosed [41a72fbc6c6b]  (出 用 立 hClosed (验) () : ((@ 闭 零) U Agree cert))
+
+question: does 闭蕴破证 say something about this certificate here? readings found: 1
+  verdict 未  matched hNo←hNo hClosed←hClosed hAgree←hAgree  missing hYes
+
+  the system asks (the residual law, checked: root a8c2c33e416a, wall 验):
+
+    (出 律 藏 余律|residual (验) ([hYes : (PropU u1)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
+      ((@ 闭蕴破证 零) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
+
+  it stands on 9 posits: U PropU u1 cert u2 Agree hAgree hNo hClosed
+
+## 4. hYes observed: the answer
+
+new posit: SIT-CLOSED-CERT-YES#0 hYes [f73a10e35fc9]
+readings found: 1, settled: 1
+verdict 定
+proof root 6e7f5c651ec5 (face 490ee0f68642), checked by the law, wall 验
+
+    (出 律 藏 解|answer (验) () : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
+      ((@ 闭蕴破证 零) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
+
+it cites 闭蕴破证 by face; the proof of that face read for it: A, root 7c86eff92070 (the wrapper's root is the same for every proof of the face)
+it stands on exactly 10 posits (read off its cone through that proof; an untrusted analysis):
+  SIT-CLOSED-CERT#0 U [41a72fbc6c6b]
+  SIT-CLOSED-CERT#5 cert [41a72fbc6c6b]
+  SIT-CLOSED-CERT#2 PropU [41a72fbc6c6b]
+  SIT-CLOSED-CERT#3 u1 [41a72fbc6c6b]
+  SIT-CLOSED-CERT#4 u2 [41a72fbc6c6b]
+  SIT-CLOSED-CERT#1 Agree [41a72fbc6c6b]
+  SIT-CLOSED-CERT#6 hAgree [41a72fbc6c6b]
+  SIT-CLOSED-CERT-YES#0 hYes [f73a10e35fc9]
+  SIT-CLOSED-CERT#7 hNo [41a72fbc6c6b]
+  SIT-CLOSED-CERT#8 hClosed [41a72fbc6c6b]
+and on 8 items of the library: 合 空 非 框 闭 合右 合左 闭蕴破证
+evidence (wrapper root 6e7f5c651ec5, selected root 7c86eff92070): verified; with only the selected root swapped for B's: refused, Mismatch("support")
+
+## 5. The posits abstracted: 道理 = 理 + 境
+
+binders in the law's own order (each posit at the entry the checked substitution put it): U Agree PropU u1 u2 hAgree hYes hNo cert hClosed
+the conditional law, re-checked: root d4d320e98610 (face e54e585fea45), wall 理 (empty)
+compared with 闭蕴破证's own statement at u := 零, binder for binder (one term of the pool, names aside): the same
+limitation: the observation U : 型 零 fixes the universe, so what is recovered is the law at level 零, not the law over every universe u
+
+    (出 律 藏 闭证之律|closed_cert_conditional (理) ([U : (型 零)] [Agree : (箭 U U 理境)] [PropU : (箭 U 理境)] [u1 : U] [u2 : U] [hAgree : (Agree u1 u2)] [hYes : (PropU u1)] [hNo : (非 (PropU u2))] [cert : (箭 U 理境)] [hClosed : ((@ 闭 零) U Agree cert)]) : (合 (箭 (全 ([x0 : U]) (箭 (cert x0) (PropU x0))) (非 (cert u1))) (合 (箭 (全 ([x1 : U]) (箭 (PropU x1) (cert x1))) (cert u2)) (非 (合 (全 ([x2 : U]) (箭 (PropU x2) (cert x2))) (全 ([x3 : U]) (箭 (cert x3) (PropU x3))))))) :=
+      ((@ 闭蕴破证 零) U Agree PropU u1 u2 hAgree hYes hNo cert hClosed))
+
+in the classical skin:
+
+立律曰闭证之律。
+凡甲属零阶之型，乙属自甲至甲至理境之映，丙属自甲至理境之映，丁、戊属甲，
+若乙于丁与戊且丙于丁且非于丙于戊，
+凡己属自甲至理境之映，
+若零阶之闭于甲与乙与己，
+令庚为若凡辛属甲，若己于辛则丙于辛；则非于己于丁；
+令辛为若凡壬属甲，若丙于壬则己于壬；则己于戊；
+令壬为凡癸属甲，若丙于癸则己于癸；
+则合于庚与合于辛与非于合于壬与凡癸属甲，若己于癸则丙于癸。
+
+## 6. Beside it, Lean
+
+bridge wen/bridges/AgreeRefutesClosedCert.lean (wen/spec/bridges_ledger.json, id agree_refutes_closed_cert)
+grade b · equivalent sentence · direction both · status verified
+Lean theorem Dao.Core.Observation.agreeRefutesClosedCert (formal/Dao/Core/Observation.lean)
+
+the Lean statement (the bridge's DaoStatement), and the Wen sentence of §1 side by side:
+
+    def DaoStatement.{w} : Prop :=
+      ∀ (U : Type w) (Agree : U → U → Prop) (PropU : U → Prop) (u1 u2 : U),
+        DaoEntry.hAgree U Agree PropU u1 u2 →
+        DaoEntry.hYes U Agree PropU u1 u2 →
+        DaoEntry.hNo U Agree PropU u1 u2 →
+        ∀ (cert : U → Prop),
+        DaoEntry.hClosed U Agree PropU u1 u2 cert →
+        DaoEntry.conclusion U Agree PropU u1 u2 cert
+
+    立律曰闭蕴破证。
+    设阶甲。
+    凡乙属甲阶之型，丙属自乙至乙至理境之映，丁属自乙至理境之映，戊、己属乙，
+    若丙于戊与己且丁于戊且非于丁于己，
+    凡庚属自乙至理境之映，
+    若甲阶之闭于乙与丙与庚，
+    令辛为若凡壬属乙，若庚于壬则丁于壬；则非于庚于戊；
+    令壬为若凡癸属乙，若丁于癸则庚于癸；则庚于己；
+    令癸为凡丑属乙，若丁于丑则庚于丑；
+    则合于辛与合于壬与非于合于癸与凡丑属乙，若庚于丑则丁于丑。
+
+the ledger's usage cross-check, per conjunct, beside §2:
+  conjunct 1     Lean hAgree hNo hClosed           Wen (A) hAgree hNo hClosed
+  conjunct 2.1   Lean hAgree hYes hClosed          Wen (A) hAgree hYes hClosed
+  conjunct 2.2   Lean hAgree hYes hNo hClosed      Wen (A) hAgree hYes hNo hClosed

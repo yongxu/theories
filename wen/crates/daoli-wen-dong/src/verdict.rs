@@ -16,8 +16,11 @@
 //! (`Store::lin`), so it passes the membrane's structural gates (walls,
 //! strata, imports) and `WenLiLaw` exactly as a corpus unit would, and the
 //! store is left bit-for-bit as it was. (A unit that restates one the store
-//! already holds has that unit's face and cannot be rehearsed; its proofs go
-//! before the law directly and the answer says `held`.) What the law then vouches for is the
+//! already holds has that unit's face and cannot be rehearsed; it goes
+//! through the same gates but the duplicate face ([`twin_gates`]), on its own
+//! nodes, and then before the law, and the answer says `held`, with the
+//! witness's own root: what was checked is the witness, not the stored unit.) What
+//! the law then vouches for is the
 //! witness item's own statement; [`Verdict::recheck`] also checks that the
 //! statement has the form its verdict needs (a refutation ends in an empty
 //! proposition; the two halves of a `缺` oppose each other). Everything else
@@ -32,6 +35,7 @@ use alloc::vec;
 use alloc::vec::Vec;
 
 use daoli_wen_li::{Level, Rejection, Xing};
+use daoli_wen_li::WenLiLaw;
 use daoli_wen_ti::{
     Body, CandidateZi, CommitError, Delta, FaceId, Fuel, ItemIdx, Law, Reach, Role, RootId, Wall,
 };
@@ -52,17 +56,19 @@ pub struct Witness {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Checked {
     pub face: FaceId,
-    /// The root of the unit that was checked: the witness's own when it was
-    /// rehearsed, the store's when the face was already `held`.
+    /// The root of the unit that was checked: always the witness's own. When
+    /// the face was already `held` the store's unit may have another root
+    /// (another proof of the same statements); this is not that root.
     pub root: RootId,
     pub item: ItemIdx,
     /// The wall the statement stands under (the store checked it is not
     /// narrower than what the proof cites).
     pub wall: Wall,
     pub stratum: u16,
-    /// The store already held a unit with this very face (the same public
-    /// statements). The witness's proofs were checked by the law; the
-    /// membrane's gates were those its twin in the store passed.
+    /// The face is held: the store already holds a unit with this very face
+    /// (the same public statements). This says nothing about the proofs: the
+    /// witness's own nodes went through [`twin_gates`] and the law, and
+    /// `root` is still the witness's own.
     pub held: bool,
 }
 
@@ -91,6 +97,114 @@ pub enum Refusal {
     /// The witness names no `Out` item of its unit.
     NoSuchItem(ItemIdx),
     Shape(ShapeError),
+    /// Offered as another proof of a face the store does not hold.
+    NoTwin(FaceId),
+    /// Read as a proof, but the item has no body: a posit proves nothing.
+    NoProof(ItemIdx),
+}
+
+/// The store's gates for a unit whose face it already holds: every check of
+/// `Store::commit` on a `宁` except the duplicate face and the law, in the
+/// same order, on the unit's own imports and nodes (`daoli-wen-ti`'s
+/// `admit_ning`, which is private; this is a copy of it, to be replaced by
+/// a public entry of that crate). The face fixes each item's declared wall
+/// and stratum; the hidden bodies, and the imports only they use, are the
+/// unit's own, so what they cite is checked here against what is declared.
+pub fn twin_gates(
+    view: View<'_>,
+    cand: &CandidateZi<Xing>,
+    fuel: &mut Fuel,
+) -> Result<(), CommitError<Rejection>> {
+    use daoli_wen_ti::{EpochState, ImportIdx, Node};
+    let (nodes, items, imports) = (cand.nodes(), cand.items(), cand.imports());
+    fuel.charge((nodes.len() + items.len() + imports.len()) as u64)?;
+    if cand.law_id() != <WenLiLaw as Law<Xing>>::LAW_ID {
+        return Err(CommitError::LawMismatch {
+            expected: <WenLiLaw as Law<Xing>>::LAW_ID,
+            found: cand.law_id(),
+        });
+    }
+    if !items.iter().any(|m| m.reach == Reach::Out) {
+        return Err(CommitError::NoOutItem);
+    }
+    let mut imp_wall = Vec::with_capacity(imports.len());
+    let mut imp_stratum = Vec::with_capacity(imports.len());
+    for (k, imp) in imports.iter().enumerate() {
+        let import = ImportIdx(k as u16);
+        let dep = view.get(imp.face).ok_or(CommitError::DepMissing { import, face: imp.face })?;
+        if dep.epoch() != EpochState::Active {
+            return Err(CommitError::DepRetired { import, face: imp.face });
+        }
+        let meta = dep.items().get(imp.item.0 as usize).ok_or(CommitError::DepItemMissing { import })?;
+        if meta.reach != Reach::Out {
+            return Err(CommitError::ImportOfInItem { import });
+        }
+        if meta.wall.contains(Wall::WEN) {
+            return Err(CommitError::ImportOfWen { import });
+        }
+        imp_wall.push(meta.wall);
+        imp_stratum.push(meta.stratum);
+    }
+    let mut cone_wall = vec![Wall::LI; nodes.len()];
+    let mut cone_stratum = vec![0u16; nodes.len()];
+    let mut cone_bad: Vec<Option<ItemIdx>> = vec![None; nodes.len()];
+    for (i, node) in nodes.iter().enumerate() {
+        let (mut w, mut s, mut bad) = (Wall::LI, 0u16, None);
+        node.visit_imports(&mut |k| {
+            let k = k.0 as usize;
+            w = w.join(imp_wall.get(k).copied().unwrap_or(Wall::LI));
+            s = s.max(imp_stratum.get(k).copied().unwrap_or(0));
+        });
+        node.visit_items(&mut |t| match items.get(t.0 as usize) {
+            Some(target) => {
+                w = w.join(target.wall);
+                s = s.max(target.stratum);
+            }
+            None => bad = bad.or(Some(t)),
+        });
+        node.visit_locals(&mut |l| {
+            let c = l.0 as usize;
+            if c < i {
+                w = w.join(cone_wall[c]);
+                s = s.max(cone_stratum[c]);
+                bad = bad.or(cone_bad[c]);
+            }
+        });
+        cone_wall[i] = w;
+        cone_stratum[i] = s;
+        cone_bad[i] = bad;
+    }
+    for (i, m) in items.iter().enumerate() {
+        let item = ItemIdx(i as u16);
+        let at = |l: daoli_wen_ti::Local| l.0 as usize;
+        let mut inferred = cone_wall[at(m.sig)];
+        let mut dep_stratum = cone_stratum[at(m.sig)];
+        let mut bad = cone_bad[at(m.sig)];
+        if let Body::Shown(b) | Body::Hidden(b) = m.body {
+            inferred = inferred.join(cone_wall[at(b)]);
+            dep_stratum = dep_stratum.max(cone_stratum[at(b)]);
+            bad = bad.or(cone_bad[at(b)]);
+        }
+        if let Some(target) = bad {
+            return Err(CommitError::SameUnitDepOutOfRange { item, target });
+        }
+        if dep_stratum > m.stratum {
+            return Err(CommitError::StratumViolation { item, dep_stratum, item_stratum: m.stratum });
+        }
+        if !inferred.le(m.wall) {
+            return Err(CommitError::TaintDropped { item, inferred, declared: m.wall });
+        }
+        if m.wall.is_pure_li() && m.body == Body::Posited {
+            return Err(CommitError::PositedUnderLi { item });
+        }
+        if m.wall.contains(Wall::WEN) && m.body != Body::Posited {
+            return Err(CommitError::WenNotPosited { item });
+        }
+        if m.wall.contains(Wall::YUN) && m.role == Role::Lv && matches!(m.body, Body::Hidden(_)) {
+            return Err(CommitError::YunHiddenLv { item });
+        }
+    }
+    Ok(())
 }
 
 impl Witness {
@@ -108,22 +222,25 @@ impl Witness {
     /// bodies, walls and strata), and the store holds one unit per face. A
     /// derived unit that restates a corpus unit has that unit's face: the
     /// instance of a one-law unit at its own context, a bridge to items that
-    /// already state the claim. It cannot be rehearsed (the store would refuse
-    /// a duplicate face), so it is put before the law directly: its own proofs
-    /// are type-checked by `WenLiLaw`, and its standing (walls, strata) is
-    /// that of the store's twin, which declares the same statements and
-    /// passed the membrane's gates. The answer then says `held: true` and
-    /// gives the store's root.
+    /// already state the claim, another proof of the same statements. It
+    /// cannot be rehearsed (the store would refuse a duplicate face), so it
+    /// goes through [`twin_gates`] (every gate of the store but the duplicate
+    /// face, run on the witness's own imports and nodes, hidden bodies
+    /// included: what a hidden body cites can differ between twins) and then
+    /// before the law. The answer then says `held: true` and gives the
+    /// witness's own root: the proofs checked are the witness's, which can
+    /// differ from the store's (`crate::proofs`).
     pub fn recheck(&self, store: &mut WenStore, fuel: &mut Fuel) -> Result<Checked, Refusal> {
         let meta = self.meta()?;
         let face = self.unit.face_hash();
         let checked = |root, held| Checked { face, root, item: self.item, wall: meta.wall, stratum: meta.stratum, held };
-        if let Some(zi) = store.get(face) {
+        if store.get(face).is_some() {
+            twin_gates(store.view(), &self.unit, fuel).map_err(Refusal::Commit)?;
             store
                 .law()
                 .admit(&store.view(), &self.unit, fuel)
                 .map_err(|rejection| Refusal::Commit(CommitError::Law(rejection)))?;
-            return Ok(checked(zi.root(), true));
+            return Ok(checked(self.unit.root(), true));
         }
         let mut lin = store.lin();
         lin.commit(Delta::Ning(self.unit.clone()), fuel).map_err(Refusal::Commit)?;

@@ -1,0 +1,21 @@
+; Fixtures for `tests/support_order.rs`: the order in which a support is printed.
+;
+; SO-OBS holds two observations (验): a proposition P and p : P. SO-A and
+; SO-B each hold one helper proving P from p (shown bodies, two terms, so
+; that the two units have two faces). The test proves P by a term that
+; cites kB before kA, and in variants adds unrelated posits to SO-A after
+; kA, which changes SO-A's face and nothing the answer stands on.
+(子 SO-OBS|"撑序·验"|"SupportOrderObs"
+(出 用 立 P|P (验) () : 理境)
+(出 用 立 p|p (验) () : P)
+) ; end 子 SO-OBS
+
+(子 SO-A|"撑序·甲"|"SupportOrderA"
+(出 用 透 kA|kA (验) () : P :=
+  p)
+) ; end 子 SO-A
+
+(子 SO-B|"撑序·乙"|"SupportOrderB"
+(出 用 透 kB|kB (验) () : P :=
+  ((函 ([x : P]) x) p))
+) ; end 子 SO-B

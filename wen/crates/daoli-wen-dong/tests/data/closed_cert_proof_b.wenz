@@ -1,0 +1,28 @@
+; A second proof of 闭蕴破证 (wen/wen-native/01_c1_four_laws.wenz, unit
+; C2-HORIZON), for `tests/two_roots_one_face.rs` and `examples/read_ask`.
+; The step "cert u1 → cert u2" (hClosed at u1, u2 by hAgree) is proved once,
+; as a shared `若`, and each conjunct uses it: hClosed and hAgree are cited
+; once instead of three times each, and no conjunct cites them itself.
+(若 [step : (箭 (cert u1) (cert u2)) := (函 ([h : (cert u1)]) (hClosed u1 h u2 hAgree))]
+  (合立
+    (箭 (全 ([w : U]) (箭 (cert w) (PropU w))) (非 (cert u1)))
+    (合 (箭 (全 ([w : U]) (箭 (PropU w) (cert w))) (cert u2))
+        (非 (合 (全 ([w : U]) (箭 (PropU w) (cert w)))
+                (全 ([w : U]) (箭 (cert w) (PropU w))))))
+    (函 ([hSound : (全 ([w : U]) (箭 (cert w) (PropU w)))] [hc1 : (cert u1)])
+      (hNo (hSound u2 (step hc1))))
+    (合立
+      (箭 (全 ([w : U]) (箭 (PropU w) (cert w))) (cert u2))
+      (非 (合 (全 ([w : U]) (箭 (PropU w) (cert w)))
+              (全 ([w : U]) (箭 (cert w) (PropU w)))))
+      (函 ([hComp : (全 ([w : U]) (箭 (PropU w) (cert w)))])
+        (step (hComp u1 hYes)))
+      (函 ([hPair : (合 (全 ([w : U]) (箭 (PropU w) (cert w)))
+                        (全 ([w : U]) (箭 (cert w) (PropU w))))])
+        (hNo
+          ((合右 (全 ([w : U]) (箭 (PropU w) (cert w)))
+                 (全 ([w : U]) (箭 (cert w) (PropU w))) hPair)
+            u2
+            (step
+              ((合左 (全 ([w : U]) (箭 (PropU w) (cert w)))
+                     (全 ([w : U]) (箭 (cert w) (PropU w))) hPair) u1 hYes))))))))

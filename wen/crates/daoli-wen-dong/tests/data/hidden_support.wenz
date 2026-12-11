@@ -1,0 +1,25 @@
+; Fixtures for `tests/hidden_support.rs`: what a hidden body reaches.
+;
+; HS-OBS holds observations (验). HS-LAW proves P from the observation p1
+; inside a hidden body, so the posit is reachable only through the helper
+; `known`; a twin of HS-LAW (same face) proves it from p2 instead. HS-LAW
+; also holds a posit `r` beside the proved item. HS-PURE states a law under
+; 理; a twin of it that proves the same from the observation `ax` is well
+; typed but cites 验 under a wall that says 理.
+(子 HS-OBS|"隐撑·验"|"HiddenSupportObs"
+(出 用 立 P|P (验) () : 理境)
+(出 用 立 p1|p1 (验) () : P)
+(出 用 立 p2|p2 (验) () : P)
+(出 用 立 ax|ax (验) () : (全 ([A : 理境]) (箭 A A)))
+) ; end 子 HS-OBS
+
+(子 HS-LAW|"隐撑·律"|"HiddenSupportLaw"
+(出 用 立 r|r (验) () : P)
+(出 律 藏 known|known (验) () : P :=
+  p1)
+) ; end 子 HS-LAW
+
+(子 HS-PURE|"隐撑·理"|"HiddenSupportPure"
+(出 律 藏 idp|idp (理) () : (全 ([A : 理境]) (箭 A A)) :=
+  (函 ([A : 理境] [a : A]) a))
+) ; end 子 HS-PURE

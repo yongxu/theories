@@ -19,9 +19,9 @@
 use alloc::vec::Vec;
 
 use daoli_wen_li::{Level, Xing};
-use daoli_wen_ti::{Body, Fuel, Role};
+use daoli_wen_ti::{Body, CandidateZi, Fuel, ItemIdx, Role};
 
-use crate::pool::{Pool, Shape, Tm};
+use crate::pool::{Home, Pool, Shape, Tm};
 use crate::telescope::{Split, Telescope};
 use crate::{DongError, ItemAt, View, MAX_DEPTH};
 
@@ -139,13 +139,44 @@ pub fn usage(
     fuel: &mut Fuel,
 ) -> Result<Usage, DongError> {
     let telescope = crate::telescope::telescope(view, pool, at, split, fuel)?;
-    let n = telescope.len();
     let zi = view.get(at.face).ok_or(DongError::UnknownItem(at))?;
     let body = match telescope.meta.body {
         Body::Shown(l) | Body::Hidden(l) => Some(pool.graft_zi(zi, l)?),
         Body::Posited => None,
     };
+    read(view, pool, telescope, body, fuel)
+}
 
+/// Read the usage of item `item` of `unit`, a sealed unit whose face the store
+/// holds: the store's own unit, or a *twin* with the same face (the same
+/// public statements) and another root, that is, another proof
+/// ([`crate::proofs::Proofs`]). The body read is `unit`'s own.
+pub fn usage_in(
+    view: View<'_>,
+    pool: &mut Pool,
+    unit: &CandidateZi<Xing>,
+    item: ItemIdx,
+    split: Split,
+    fuel: &mut Fuel,
+) -> Result<Usage, DongError> {
+    let face = unit.face_hash();
+    let at = ItemAt::new(face, item);
+    if view.get(face).is_none() {
+        return Err(DongError::UnknownItem(at));
+    }
+    let meta = *unit.items().get(item.0 as usize).ok_or(DongError::UnknownItem(at))?;
+    let home = Home::Unit(face);
+    let signature = pool.graft(unit.nodes(), unit.imports(), home, meta.sig)?;
+    let telescope = Telescope::of_signature(view, pool, at, meta, signature, split, fuel)?;
+    let body = match meta.body {
+        Body::Shown(l) | Body::Hidden(l) => Some(pool.graft(unit.nodes(), unit.imports(), home, l)?),
+        Body::Posited => None,
+    };
+    read(view, pool, telescope, body, fuel)
+}
+
+fn read(view: View<'_>, pool: &mut Pool, telescope: Telescope, body: Option<Tm>, fuel: &mut Fuel) -> Result<Usage, DongError> {
+    let n = telescope.len();
     // Statement side, read whether or not there is a proof.
     let in_conclusion = telescope.in_conclusion(pool)?;
     let mut uses: Vec<EntryUse> = (0..n)

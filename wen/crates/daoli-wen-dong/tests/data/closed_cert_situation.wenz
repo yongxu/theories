@@ -1,0 +1,14 @@
+; The situation of `examples/read_ask`: nine observations (验) about one
+; carrier. The tenth, hYes, arrives later as a unit of its own
+; (`closed_cert_situation_yes.wenz`).
+(子 SIT-CLOSED-CERT|"处境·闭证"|"SituationClosedCert"
+(出 用 立 U|U (验) () : (型 零))
+(出 用 立 Agree|Agree (验) () : (箭 U U 理境))
+(出 用 立 PropU|PropU (验) () : (箭 U 理境))
+(出 用 立 u1|u1 (验) () : U)
+(出 用 立 u2|u2 (验) () : U)
+(出 用 立 cert|cert (验) () : (箭 U 理境))
+(出 用 立 hAgree|hAgree (验) () : (Agree u1 u2))
+(出 用 立 hNo|hNo (验) () : (非 (PropU u2)))
+(出 用 立 hClosed|hClosed (验) () : ((@ 闭 零) U Agree cert))
+) ; end 子 SIT-CLOSED-CERT

@@ -178,7 +178,8 @@ const ONE_LAW_UNIT: &str = r#"
 
 /// V3. A face is a unit's public statements, and the store holds one unit per
 /// face. A derived unit that restates a held unit cannot be rehearsed; its
-/// proofs go before the law directly and the answer says `held`.
+/// proofs go before the law directly and the answer says `held`, with the
+/// witness's own root.
 #[test]
 fn a_face_the_store_holds_stands_by_the_store() {
     let (mut store, mut table) = load_corpus();
@@ -195,7 +196,9 @@ fn a_face_the_store_holds_stands_by_the_store() {
     assert_ne!(restated.unit.root(), corpus_root);
     let before = state(&store);
     let checked = restated.recheck(&mut store, &mut fuel()).unwrap();
-    assert_eq!((checked.held, checked.root, checked.wall), (true, corpus_root, Wall::YAN));
+    // The receipt names the root that was checked (the witness's), not the
+    // stored twin's (KERNEL-0-PLAN step 1.3; `tests/two_roots_one_face.rs`).
+    assert_eq!((checked.held, checked.root, checked.wall), (true, restated.unit.root(), Wall::YAN));
     assert_eq!(state(&store), before);
 
     // A held face lends its standing to no other proof: the witness's own
