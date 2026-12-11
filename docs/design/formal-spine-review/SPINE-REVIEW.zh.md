@@ -914,6 +914,10 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 - **论文的行号锚点已经漂了，与这两笔无关。** 合入后在主检出里跑七篇论文的严格引用验证：`three-open-horizons` 通过，其余六篇不通过，报的都是这两笔没有动过的模块里的行号（如 `AttentionAndCompression`、`CompoundDynamics`、`Openness`），是更早的落库移了行。非严格模式通过，静态门里按声明名解析的锚点登记也通过。行号锚点在阶段末统一刷新一次。
 - **`AGENTS.md` 模世之界一条**已按事先的同意改为带条件的说法（条件：带容许轨迹类的有限日志边界落库，现已满足）。
 
+### 12.7 Rank 1–3 接核的第一批（2026-12-11 晚）
+
+逐条分类（[`rank13-classification.zh.md`](rank13-classification.zh.md)）之后，Ren 定下：主干的上层部分是由证明接到核上的定理。按分类第 6 节的三件，三条并行的线落了 `Dao.Core.TimeEnvelope`（M7 的正确形状：随时间变化的包络，不是固定的球）、`Dao.Core.StorageEscape`（一致增量的逃逸律及其反模型）与 ε 提升的四个上层模块；8 条旧定理改由它们证明，5 条按原陈述接不上的保留原证、以新名字落下接核版本。细节、复核与读数变化见该稿第 8 节。第 5 节 M7 的设想（让 `ContractiveSublevel` 有实例即可收掉手证）以此为准改正。
+
 ### 12.3 还欠的，按建议的先后
 
 每一笔照旧：新内容进新模块；动 `formal/Dao/Core.lean`、`Test/Axioms.lean`、锚点登记表之前告知主管线一句；聚焦构建经串行锁一次一个；任何会编译"导入 Mathlib 的模块"的构建留到阶段末。

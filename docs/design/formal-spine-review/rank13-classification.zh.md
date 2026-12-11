@@ -1,6 +1,6 @@
 # Rank 1–3 接核分类清单
 
-> **状态：清单与依据；没有改动任何 Lean。** 2026-12-11，对象是 `main` 的 `6e246ca9d3`（自审阅快照 `802c0538b7` 以来 Rank 1–3 没有变动）。
+> **状态：清单与依据。第 1–7 节是落库之前的读数；第 8 节记三件事落库之后的变化。** 2026-12-11，对象是 `main` 的 `6e246ca9d3`（自审阅快照 `802c0538b7` 以来 Rank 1–3 没有变动）。
 >
 > **为什么做。** 审阅稿 [`SPINE-REVIEW.zh.md`](SPINE-REVIEW.zh.md) 9.9 留下一问：Rank 1–3（`Dao.Analysis`、`Dao.Learning`、`Dao.Alignment`）算不算主干。按层整体回答有两种错法：整层算主干，会逼出名义的桥；整层退为应用库，会扔掉已有的真桥。所以改为逐条判断一条定理有没有**由证明**接到 Rank 0（`Dao.Core`）上。这份清单就是逐条判断的结果。是否、以及怎样据此定主干，由 Ren 决定。
 >
@@ -142,3 +142,29 @@ Rank 3：
 - `Refinement.cutMaskAndTaintPathMutex` 的污点分句没有用到 `checkTaintPath`。
 - `Synthesis.selfGenSetIffCoreGfp` 已证却没有任何使用者（见 4.3）。
 - 审阅时的依赖图工具不收私有声明，所以私有辅助定理里对 Core 的使用此前都没有计入；新工具已补上，审阅稿第 2 节的计数没有重算。
+
+---
+
+## 8. 落库之后（2026-12-11 晚）
+
+第 6 节"最值得先做的三件"按 Ren 的话由三条 Codex Astra 线并行完成，各在自己的 worktree 里；每条线交回后由一位没写它的 Opus 读者只读审阅，按审阅意见修订，再串行合入 `main`（`0db40e7681` 时间包络、`cf887c2be6` 储能逃逸、`f2939a46a8` ε 提升），登记一笔另提交。原则照旧：新内容进新模块；旧定理只换证明，名字与陈述逐字节不变；标签一个没动。
+
+**新落的母定理（Core，零公理）**
+- `Dao.Core.TimeEnvelope`：带时钟的过程 `(时刻, 状态)` 上，守卫 `e t s ≤ b t` 在每步受单调更新 `g t` 控制且 `g t (b t) ≤ b (t+1)` 时闭合（`envelopeCert`），沿每条运行成立（`envelopeRun`）；常值包络就是原来的 `ContractiveSublevel` 球（`constantSublevelCert`，由 `ContractiveSublevel.closed` 推出）。这是 M7 的正确形状。
+- `Dao.Core.StorageEscape`：守卫内每一步（确定过程）或某一步（一般过程）把储量抬高一致的 δ、守卫给储量设上界、加一条阿基米德前提，则起点不在存续核里（`uniformIncrementNotViable`、`detUniformIncrementNotViable`；否定式不需要守卫可判定）；比较引理 `boundedStorageEscape` 容纳乘性增长；反模型 `strictFractionGrowthViable`（`n/(n+1)`）说明"严格增长"不够，要"一致增量"。
+
+**新落的提升与辨认（Rank 1–2）**
+- `Dao.Analysis.QuotientLaw`、`QuotientRollout`：`2ε < 1` 已经迫使确定核的商关系有函数性（经 `quotRelFunctionalIff`），T 步版本要 `2Tε < 1`；ε = 0 是特例。〔提升〕`fiberTvLe`（同纤维两条律相距不过 2ε）是薄提升。
+- `Dao.Learning.CausalReadout`：ε 近似因果商给出同码状态的 ε 读出双模拟（经 `causalQuotientRefinesCausalEquiv`），ε = 0 时就是 `CausalEquiv`，极限读出等于 `C.eval` 时给出原系统的 `CausalEquiv`。〔提升；动力学须精确闭合，只有读出带 ε，内容偏薄〕
+- `Dao.Learning.SurgicalReadout`：带截面与闭合手术纤维时，同一个 `reducedDo` 既满足交换方格又保留 ε 界，零误差即 `ModularSurgicalQuotient`（经 `surgicalQuotientExistsIff`）。〔提升〕`writeIsolationOfReadoutMargin` 是薄提升。
+- `Dao.Analysis.AffineEnvelope`（`ρⁿ e₀ + δ Σ ρᵏ` 的闭式）、`GeometricIncrement`（倍率 q>1 化为一致增量）、`OvershootEscape`（`overshootInstabilityNotViable`：实际的二次梯度步离开每个范数球的存续核）。
+
+**旧定理的去向**（`rank13/classification.json` 中 13 行带 `class_before_landing` 与 `landing` 字段）
+- 改由母定理证明、转为辨认的 6 条：`dobrushinContraction`、`storageExpDecayRun`、`softmaxDobrushinRankCollapse`（残差坐标分句仍是拼上的）、`smallGainGtOneEscapes`、`multiEosCrossModeHardeningEscapeWall`、`overExpansionBreaksViabilityCone`（第三合取仍靠闭式，整条偏薄）。
+- 转为提升的 2 条：`epsZeroRecoversExactQuotient`（`diracQuotRelFunctional` 的零点特例）、`concreteEpsQuotientZeroVsPosWitness`（提升的具体见证）。
+- 原证明保留、改记独立的 5 条：`epsQuotientTStepTvBound`、`approxCausalQuotientZeroIff`、`approxCausalQuotientOfTendsto`、`approxWriteIsolatedZeroIff`、`overshootInstabilityWall`。审阅发现按原陈述没有 Core 定理能做功（Astra 起初把其中两条改证成"绕一圈回到原处"，已撤回）；接核的版本以新名字落在上面的新模块里。
+- 没动的：`rmsTrackingBallInvariant`（两个分句不共享收缩，η=0 时因子为 1）。
+
+**读数的变化**（读过的 186 条）：辨认 15 → 21，弱辨认 3 → 0，提升 0 → 2，差一步 17 → 7，独立 84 → 89，其余不变。公开的 144 条里由证明接上的从 11 条到 15 条（Rank 1：3 → 5，Rank 2：6 → 8，Rank 3：2 → 2）；另有新落的 17 条上层定理按构造接核，加上 10 条 Core 母定理。剩下的 7 条差一步：`zeroTvReadoutSplitGeneral`、`liftTwoZeroEpsRecoversExactQuotient`（M14）、`commutantDrainBlindToLocalWitness`、`memSelfGenIffPpe`、`winningBeliefIffSafePolicy`、`oodFlatnessFiberSplitWall`、`runtimePassRefinesKernelViability`。Rank 3 还没有动。
+
+**检验**：各线在自己的 worktree 里逐个构建了所动模块；合入后在主检出跑了一次四个秩的汇合构建（`lake build Dao.Core Dao.Analysis Dao.Learning Dao.Alignment`，3,416 个作业，通过）、`Dao.Test.Axioms` 的构建（新加 34 条 `#print axioms` 检查：Core 的全部零公理，上层只用标准三条）、架构门。`lake test`、`core-isolated` 构建与论文行号锚点的刷新留到阶段末。

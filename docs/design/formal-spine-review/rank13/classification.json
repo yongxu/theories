@@ -45,8 +45,10 @@
   "reader_class": "差一步",
   "astra": "agree",
   "astra_why": "从全一初态出发的梯度迭代范数已证趋于无穷，把同一迭代写成 detProcess 的 Run 后，Run.reach 就把越过每个给定半径的时刻变成反驳该初态入核的见证。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "原证明保留：陈述不是关于 Core 对象的；Core 版本是新定理 OvershootEscape.overshootInstabilityNotViable"
  },
  {
   "rank": "Analysis",
@@ -71,8 +73,10 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "certifiesGfp 能从给定半径内的初态证明固定球不变，而第三项对任意初态给出含 ρ^t 的逐时界，需让半径也按 b↦ρb+δ 演化才能由不变性推出原式。",
-  "class": "差一步",
-  "note": ""
+  "class": "辨认",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "两条多步界经 Core.TimeEnvelope（时间包络，经 ViabilityCert.kernel）得出"
  },
  {
   "rank": "Analysis",
@@ -485,8 +489,10 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "证明只假设 γ≤1，容许 γ<0 时因子 1−γ 大于 1，固定储量次水平集未必不变，要收回原结论需沿 Run 传播随步数变化的上界。",
-  "class": "差一步",
-  "note": ""
+  "class": "辨认",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "经 Core.TimeEnvelope 得出，且覆盖 γ<0"
  },
  {
   "rank": "Analysis",
@@ -716,8 +722,10 @@
   "reader_class": "辨认",
   "astra": "agree",
   "astra_why": "显式两步公式给出越界时刻 2k，Run.reach 将这个时刻接回同一反馈过程的初态，所得可达见证直接反驳存续核。",
-  "class": "弱辨认",
-  "note": "与 multiEos 同一规则：只用 Core 的定义与 Reach，改记弱辨认。"
+  "class": "辨认",
+  "note": "与 multiEos 同一规则：只用 Core 的定义与 Reach，改记弱辨认。",
+  "class_before_landing": "弱辨认",
+  "landing": "每两步倍率 q>1 化为一致增量，经 Core.StorageEscape 的一致增量律"
  },
  {
   "rank": "Analysis",
@@ -1131,8 +1139,10 @@
   "reader_class": "提升",
   "astra": "down:差一步",
   "astra_why": "本条只在 ε=0 时用 quotRelFunctionalIff 的一个方向推出确定性商关系有函数性，需把正误差的纤维偏差界与零点的函数性判据接成同一条定量命题。",
-  "class": "差一步",
-  "note": ""
+  "class": "提升",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "是 QuotientLaw.diracQuotRelFunctional（2ε<1 即函数性）的零点特例，经 quotRelFunctionalIff"
  },
  {
   "rank": "Analysis",
@@ -1156,8 +1166,10 @@
   "reader_class": "差一步",
   "astra": "agree",
   "astra_why": "epsqIterTvBound 已给出任意 ε 的 Tε 界，所缺的恢复引理可在 Dirac 初态与确定性核上识别 T 步交换式，并在 T=1、给定截面且量化宏观步时接到 realizedQuotientExistsIff。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "原证明保留；接核的 T 步版本是新定理 QuotientRollout.rolloutQuotRelFunctional"
  },
  {
   "rank": "Analysis",
@@ -1242,8 +1254,10 @@
   "reader_class": "辨认",
   "astra": "agree",
   "astra_why": "noiseExpandStep 的字段演算给出具体越界步数，iterMapSuccApply 与 Reach.trans 再逐步证明同一越界态可达，使核对所有可达态的保证直接产生矛盾。",
-  "class": "弱辨认",
-  "note": "同上。"
+  "class": "辨认",
+  "note": "同上。",
+  "class_before_landing": "弱辨认",
+  "landing": "逃逸分支经 Core.StorageEscape；第三合取仍靠闭式取整，整条偏薄"
  },
  {
   "rank": "Analysis",
@@ -1284,8 +1298,10 @@
   "reader_class": "辨认",
   "astra": "down:差一步",
   "astra_why": "Core 只证明恒等转移的商关系有函数性，区分零误差与 1/4 的结论全由 TV 算出，可用同纤维状态 1、2 的不同扰动推前反驳任何精确宏观解码。",
-  "class": "差一步",
-  "note": ""
+  "class": "提升",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "经 QuotientLaw 的同纤维律相等，排除任何零误差宏观核：提升的具体见证"
  },
  {
   "rank": "Analysis",
@@ -2163,8 +2179,10 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "有界 logits 给出一步 TV 收缩，按 M7 做数值归纳可得 ρ^n，但固定半径的 ContractiveSublevel 与 M8 的距离等式都推不出这个速率，需在双轨道上同时传播递减的误差预算。",
-  "class": "差一步",
-  "note": ""
+  "class": "辨认",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "几何收缩经 dobrushinContraction 走时间包络；残差坐标分句仍是拼上的"
  },
  {
   "rank": "Learning",
@@ -2497,8 +2515,10 @@
   "reader_class": "提升",
   "astra": "down:差一步",
   "astra_why": "本条以绝对值为零还原 IsCausalQuotient 的读出字段并照传两个动力学字段，需补任意 ε 下的轨迹读出界并在零点恢复相应的 Core 因果等价结论。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "原证明保留：按原陈述只有读数相等，没有 Core 定理能做功；接核版本是新定理 CausalReadout.fiberCausalEquivOfZero"
  },
  {
   "rank": "Learning",
@@ -2522,8 +2542,10 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "令极限读出等于 C.eval 再接 ZeroIff 只能得到 IsCausalQuotient 这个谓词，要让 Core 定理参与主结论，还需例如用 causalQuotientRefinesCausalEquiv 推出同纤维状态因果等价。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "原证明保留；接核版本是 CausalReadout.fiberCausalEquivOfTendsto（加前提 predLim = C.eval）"
  },
  {
   "rank": "Learning",
@@ -2547,8 +2569,10 @@
   "reader_class": "提升",
   "astra": "down:差一步",
   "astra_why": "本条仅以读出单射把零串扰还原成 ModularWriteIsolated，正容差的 Welch 界另证，要提升 surgicalQuotientExistsIff 还须把 ε 隔离放进带截面的商存在性等价。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "landing": "原证明保留：前提里没有商映射、截面与手术纤维闭合；接核版本是 SurgicalReadout.surgicalQuotientOfZeroWrite"
  },
  {
   "rank": "Learning",
@@ -2875,8 +2899,10 @@
   "reader_class": "差一步",
   "astra": "up:辨认",
   "astra_why": "私有逃逸证明以 Reach.trans 和 Reach.ofStep 证明每个实际迭代态可达，逐时调用假设的核取得管内界并推出统一正增量 epsStep，最终与上界 R 矛盾。",
-  "class": "弱辨认",
-  "note": "读者判差一步，Astra 判辨认；裁决为弱辨认：Core 对象由具体系统构造、结论以 Core 的核陈述，但没有 Core 定理做功（只用 Reach 记账）。"
+  "class": "辨认",
+  "note": "读者判差一步，Astra 判辨认；裁决为弱辨认：Core 对象由具体系统构造、结论以 Core 的核陈述，但没有 Core 定理做功（只用 Reach 记账）。",
+  "class_before_landing": "弱辨认",
+  "landing": "守卫内 Hamiltonian 一致正增量，经 Core.StorageEscape"
  },
  {
   "rank": "Learning",
