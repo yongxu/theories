@@ -1,5 +1,6 @@
 ; ============================================================================
-; Tier 2 Four Laws (C1): P1 (境/蕴/裂蕴) · P2 (动/守耗) · P3 (覆/反排序) · P4 (展/二不推)
+; Tier 2 Four Laws (C1): P1 (境/蕴/裂蕴) · P2 (动/守耗, Lfp/Gfp) · P3 (覆/反排序) · P4 (展/二不推)
+; · 归契属 universal quotient and write-isolated 属 transfer (C2-ISO)
 ; ============================================================================
 
 ; --- 1. C2-UNFOLD: Process (step relation), Trace (reachability), iterate, Box, Closed ---
@@ -488,7 +489,87 @@
   (辖 窗 裂蕴 顺 五值海廷 五值合 五值分 五值非 四子集 列表 在表 切片族 焦蕴 表长 表接 表映)
   (律 闭蕴破证 扩窗分异 五值交闭 五值非闭 五值并逸 焦蕴自反 焦蕴对称 焦蕴收窄 在并左 在并右 在映 映在))
 
-; --- 3. P2: Guarded Box, StepRetentive, Neutral-Pair Gfp Viability, Lv3 Scale vs Order ---
+; --- 3. C2-PERSIST (P2): impredicative Knaster-Tarski Lfp and Gfp ---
+
+(立定 单调算子|MonotoneOp [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]) : 理境 :=
+  (全 ([P : (箭 S 理境)] [Q : (箭 S 理境)])
+    (箭 (全 ([x : S]) (箭 (P x) (Q x)))
+        (全 ([x : S]) (箭 (F P x) (F Q x))))))
+
+(立定 后不动|PostFixed [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]) : 理境 :=
+  (全 ([x : S]) (箭 (K x) (F K x))))
+
+(立定 前不动|PreFixed [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]) : 理境 :=
+  (全 ([x : S]) (箭 (F K x) (K x))))
+
+(立定 大极|Gfp [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [x : S]) : 理境 :=
+  ((@ 有 (升 u)) (箭 S 理境) (函 ([K : (箭 S 理境)]) (合 ((@ 后不动 u) S F K) (K x)))))
+
+(立定 小极|Lfp [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [x : S]) : 理境 :=
+  (全 ([K : (箭 S 理境)]) (箭 ((@ 前不动 u) S F K) (K x))))
+
+(立律 后不动入极|gfp_coind [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]
+   [hPost : ((@ 后不动 u) S F K)] [x : S] [hx : (K x)]) :
+  ((@ 大极 u) S F x) :=
+  ((@ 有立 (升 u)) (箭 S 理境)
+    (函 ([M : (箭 S 理境)]) (合 ((@ 后不动 u) S F M) (M x)))
+    K
+    (合立 ((@ 后不动 u) S F K) (K x) hPost hx)))
+
+(立律 大极展|gfp_unfold [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
+   [hMono : ((@ 单调算子 u) S F)] [x : S] [hx : ((@ 大极 u) S F x)]) :
+  (F ((@ 大极 u) S F) x) :=
+  (析 hx : (函 ([_ : ((@ 大极 u) S F x)]) (F ((@ 大极 u) S F) x))
+    [有立 (K hAnd) =>
+      (hMono K ((@ 大极 u) S F)
+        (函 ([y : S] [hy : (K y)])
+          ((@ 后不动入极 u) S F K (合左 ((@ 后不动 u) S F K) (K x) hAnd) y hy))
+        x
+        ((合左 ((@ 后不动 u) S F K) (K x) hAnd) x (合右 ((@ 后不动 u) S F K) (K x) hAnd)))]))
+
+(立律 大极敛|gfp_fold [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
+   [hMono : ((@ 单调算子 u) S F)] [x : S] [hfx : (F ((@ 大极 u) S F) x)]) :
+  ((@ 大极 u) S F x) :=
+  ((@ 后不动入极 u) S F (F ((@ 大极 u) S F))
+    (函 ([y : S] [hy : (F ((@ 大极 u) S F) y)])
+      (hMono ((@ 大极 u) S F) (F ((@ 大极 u) S F))
+        (函 ([z : S] [hz : ((@ 大极 u) S F z)]) ((@ 大极展 u) S F hMono z hz))
+        y hy))
+    x hfx))
+
+(立律 小极归|lfp_ind [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]
+   [hPre : ((@ 前不动 u) S F K)] [x : S] [hx : ((@ 小极 u) S F x)]) :
+  (K x) :=
+  (hx K hPre))
+
+(立律 小极敛|lfp_fold [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
+   [hMono : ((@ 单调算子 u) S F)] [x : S] [hfx : (F ((@ 小极 u) S F) x)]) :
+  ((@ 小极 u) S F x) :=
+  (函 ([K : (箭 S 理境)] [hPre : ((@ 前不动 u) S F K)])
+    (hPre x (hMono ((@ 小极 u) S F) K (函 ([y : S] [hy : ((@ 小极 u) S F y)]) (hy K hPre)) x hfx))))
+
+(立律 小极展|lfp_unfold [u] (理)
+  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
+   [hMono : ((@ 单调算子 u) S F)] [x : S] [hx : ((@ 小极 u) S F x)]) :
+  (F ((@ 小极 u) S F) x) :=
+  ((@ 小极归 u) S F (F ((@ 小极 u) S F))
+    (函 ([y : S] [hy : (F (F ((@ 小极 u) S F)) y)])
+      (hMono (F ((@ 小极 u) S F)) ((@ 小极 u) S F)
+        (函 ([z : S] [hz : (F ((@ 小极 u) S F) z)]) ((@ 小极敛 u) S F hMono z hz))
+        y hy))
+    x hx))
+
+; --- 3b. P2: Guarded Box, StepRetentive, Neutral-Pair Gfp Viability, Lv3 Scale vs Order ---
 
 (立定 守框算|guardBoxOp [u] (理)
   ([S : (型 u)] [R : (箭 S S 理境)] [guard : (箭 S 理境)] [K : (箭 S 理境)] [x : S]) : 理境 :=
@@ -1788,3 +1869,104 @@
 (凝 [C2-FIREWALL : "二不推" | "Firewalls"]
   (辖 参无关)
   (律 验不推常 独不推义))
+
+; --- 7. C2-ISO: 归 ∘ 契 ∘ 属 universal quotient and write-isolated 属 transfer ---
+
+(立定 核同|KerRel (理) ([S : (型 零)] [B : (型 零)] [f : (箭 S B)] [s : S] [t : S]) : 理境 :=
+  ((@ 同 1) B (f s) (f t)))
+
+(立定 有段|HasSection (理) ([S : (型 零)] [Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)]) : 理境 :=
+  (全 ([k : Q]) ((@ 同 1) Q (q (sec k)) k)))
+
+(立定 顺核|RespectsKer (理)
+  ([S : (型 零)] [Q : (型 零)] [B : (型 零)] [q : (箭 S Q)] [f : (箭 S B)]) : 理境 :=
+  (全 ([s : S] [t : S]) (箭 (核同 S Q q s t) (核同 S B f s t))))
+
+; 归 = q (onto: it has a section), 契 ∘ 属 = f ∘ sec. f factors through q, the factor is unique,
+; and it is injective (an embedding 属) exactly when f merges no more than q does.
+(立律 归契属泛|quot_universal_factor (理)
+  ([S : (型 零)] [Q : (型 零)] [B : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)] [f : (箭 S B)]
+   [hSec : (有段 S Q q sec)] [hResp : (顺核 S Q B q f)]) :
+  (合 (全 ([s : S]) ((@ 同 1) B (f s) (f (sec (q s)))))
+      (合 (全 ([g : (箭 Q B)])
+            (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
+                (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
+          (箭 (顺核 S B Q f q)
+              (全 ([k1 : Q] [k2 : Q])
+                (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2)))))) :=
+  (合立
+    (全 ([s : S]) ((@ 同 1) B (f s) (f (sec (q s)))))
+    (合 (全 ([g : (箭 Q B)])
+          (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
+              (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
+        (箭 (顺核 S B Q f q)
+            (全 ([k1 : Q] [k2 : Q])
+              (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2)))))
+    (函 ([s : S])
+      (hResp s (sec (q s)) ((@ 同对 1) Q (q (sec (q s))) (q s) (hSec (q s)))))
+    (合立
+      (全 ([g : (箭 Q B)])
+        (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
+            (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
+      (箭 (顺核 S B Q f q)
+          (全 ([k1 : Q] [k2 : Q])
+            (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2))))
+      (函 ([g : (箭 Q B)] [hg : (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))] [k : Q])
+        ((@ 同对 1) B (f (sec k)) (g k)
+          ((@ 同传 1) B (f (sec k)) (g (q (sec k))) (g k)
+            (hg (sec k))
+            ((@ 同映 1 1) Q B g (q (sec k)) k (hSec k)))))
+      (函 ([hBack : (顺核 S B Q f q)] [k1 : Q] [k2 : Q]
+           [h : ((@ 同 1) B (f (sec k1)) (f (sec k2)))])
+        ((@ 同传 1) Q k1 (q (sec k1)) k2
+          ((@ 同对 1) Q (q (sec k1)) k1 (hSec k1))
+          ((@ 同传 1) Q (q (sec k1)) (q (sec k2)) k2
+            (hBack (sec k1) (sec k2) h)
+            (hSec k2)))))))
+
+(立定 读隔|ReadoutIsolated (理)
+  ([S : (型 零)] [T : (型 零)] [stepS : (箭 S S 理境)] [stepT : (箭 T T 理境)] [read : (箭 T S)]) : 理境 :=
+  (全 ([t : T] [t1 : T]) (箭 (stepT t t1) (stepS (read t) (read t1)))))
+
+; 属 embeds S into a larger T with readout `read` (read ∘ emb = id). If every T-step reads as an
+; S-step, closed laws and guarded viability (Gfp) transfer from S into T.
+(立律 写隔属迁|write_isolated_shu_transfers_closed (理)
+  ([S : (型 零)] [T : (型 零)] [emb : (箭 S T)] [read : (箭 T S)]
+   [hReadEmb : (全 ([s : S]) ((@ 同 1) S (read (emb s)) s))]
+   [stepS : (箭 S S 理境)] [stepT : (箭 T T 理境)]
+   [hIso : (读隔 S T stepS stepT read)]) :
+  (合 (全 ([P : (箭 S 理境)])
+        (箭 ((@ 闭 零) S stepS P) ((@ 闭 零) T stepT (函 ([t : T]) (P (read t))))))
+      (全 ([guard : (箭 S 理境)] [s : S])
+        (箭 ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)
+            ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s))))) :=
+  (合立
+    (全 ([P : (箭 S 理境)])
+      (箭 ((@ 闭 零) S stepS P) ((@ 闭 零) T stepT (函 ([t : T]) (P (read t))))))
+    (全 ([guard : (箭 S 理境)] [s : S])
+      (箭 ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)
+          ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s))))
+    (函 ([P : (箭 S 理境)] [hP : ((@ 闭 零) S stepS P)] [t : T] [ht : (P (read t))]
+         [t1 : T] [hStep : (stepT t t1)])
+      (hP (read t) ht (read t1) (hIso t t1 hStep)))
+    (函 ([guard : (箭 S 理境)] [s : S] [hG : ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)])
+      (析 hG : (函 ([_ : ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)])
+                 ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s)))
+        [有立 (K hAnd) =>
+          ((@ 后不动入极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t))))
+            (函 ([t : T]) (K (read t)))
+            (函 ([t : T] [ht : (K (read t))])
+              (合立 (guard (read t)) ((@ 框 零) T stepT (函 ([t2 : T]) (K (read t2))) t)
+                (合左 (guard (read t)) ((@ 框 零) S stepS K (read t))
+                  ((合左 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd) (read t) ht))
+                (函 ([t1 : T] [hStep : (stepT t t1)])
+                  ((合右 (guard (read t)) ((@ 框 零) S stepS K (read t))
+                    ((合左 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd) (read t) ht))
+                    (read t1) (hIso t t1 hStep)))))
+            (emb s)
+            ((@ 同延 1) S K s (read (emb s)) ((@ 同对 1) S (read (emb s)) s (hReadEmb s))
+              (合右 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd)))]))))
+
+(凝 [C2-ISO : "归契属" | "QuotIsoEmbed"]
+  (辖 核同 有段 顺核 读隔)
+  (律 归契属泛 写隔属迁))

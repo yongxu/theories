@@ -13,8 +13,9 @@ use daoli_wen_core::{
     ExclusionReason, Module, Skin, SkinMap, SkinRegistry, WenCoreError,
 };
 
-/// Canonical contract IDs, in elaboration order; each must match one node `id` in
-/// `wen/spec/compression_tree_v1.json` (cross-checked by `wen/spec/verify_compression_tree.py`).
+/// Canonical contract IDs, in elaboration order (a topological order of the spec DAG, checked by
+/// gate6); each must match one node `id` in `wen/spec/compression_tree_v1.json` (cross-checked by
+/// `wen/spec/verify_compression_tree.py`).
 const CONTRACT_IDS: [&str; 24] = [
     // 00_c0_bootstrap.wenc
     "C1-LOGIC",
@@ -28,23 +29,23 @@ const CONTRACT_IDS: [&str; 24] = [
     "C2-COVER",
     "C2-OPEN",
     "C2-FIREWALL",
+    "C2-ISO",
     // 02_c2_emergence_and_genesis.wenc
     "C3-ZI",
+    "C4-DBLIND",
     "C4-HE",
-    "C5-ADAPT",
-    "C5-ORGANS",
+    "C4-KAIWEI",
     // 03_c3_compression_and_iso.wenc
     "C1-INT-RAT",
-    "C2-ISO",
     "C3-LIN",
     "C3-TUI",
     "C5-COALIGN",
     "C5-ATTN-COMP",
+    "C5-ADAPT",
+    "C5-ORGANS",
     // 04_c4_complete_tree.wenc
     "C2-POSET",
     "C3-MING-YU",
-    "C4-DBLIND",
-    "C4-KAIWEI",
 ];
 
 /// The only theorems that may carry a taint other than pure `S1` (the two firewalls).
@@ -111,7 +112,7 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
     let s2 = WallTaint::s2();
     let s3 = WallTaint::s3();
 
-    // C0 (Tier 1)
+    // 00_c0_bootstrap.wenc (C1-LOGIC, C1-NAT, C1-SCALE)
     for name in [
         "false_elim_prop",
         "eq_symm",
@@ -127,15 +128,17 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "le_add_right",
         "add_le_add",
         "nat_scale_satisfies_laws",
-        "gfp_coind",
-        "gfp_unfold",
-        "gfp_fold",
+        "bool_ne_neg_self",
+        "not_succ_le_self",
     ] {
         verify_theorem(&ws, name, s1);
     }
 
-    // C1 (Tier 2: Unfolding, Four Laws, Surgery, Cover + Independence + Firewalls)
+    // 01_c1_four_laws.wenc (C2-UNFOLD, C2-HORIZON, C2-PERSIST, C2-SURGERY, C2-COVER, C2-OPEN, C2-FIREWALL, C2-ISO)
     for name in [
+        "gfp_coind",
+        "gfp_unfold",
+        "gfp_fold",
         "box_mono",
         "closed_implies_reach_invariant",
         "iterate_is_trace",
@@ -153,7 +156,6 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "total_refutes_crossed_relations",
         "ambient_sidechannel_tear",
         "global_glue_if_compat",
-        "bool_ne_neg_self",
         "cover_twist_holonomy_refutes_glue",
         "bool_three_some_eq",
         "pigeonhole_3_into_2",
@@ -166,18 +168,38 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "dpi_scale_comp",
         "dpi_scale_iter",
         "nat_pigeonhole_bounded",
+        "quot_universal_factor",
+        "write_isolated_shu_transfers_closed",
+        "unfolds_gap_new",
+        "unfolds_gaps_differ",
+        "unfolding_unfolds",
+        "unfolding_never_returns",
     ] {
         verify_theorem(&ws, name, s1);
     }
     verify_theorem(&ws, "finite_prefix_not_entails", s2);
     verify_theorem(&ws, "param_indep_not_entails", s3);
 
-    // C2 (Tier 3-5)
+    // 02_c2_emergence_and_genesis.wenc (C3-ZI, C4-DBLIND, C4-HE, C4-KAIWEI)
     for name in [
         "zi_coherence_iff_yun_no_split",
         "inner_split_penetrates_macro",
         "dynamic_green_shield_absorbs_oscillation",
         "coercive_uniformity_blinds",
+        "isolated_silos_fail_shared_base",
+        "joint_mirror_restores_shared_base",
+        "cross_context_scalar_collapse_refutes_harmony",
+        "field_image_never_equals_exhaustive_field",
+        "double_blindness_no_omniscient_zi",
+        "endogenous_sigma_genesis",
+        "field_image_policy_blind",
+        "open_generative_rhythm_invariance",
+    ] {
+        verify_theorem(&ws, name, s1);
+    }
+
+    // 03_c3_compression_and_iso.wenc (C1-INT-RAT, C3-LIN, C3-TUI, C5-COALIGN, C5-ATTN-COMP, C5-ADAPT, C5-ORGANS, Tier-6 spine)
+    for name in [
         "focus_emerges_at_intersection",
         "pow2_pos",
         "lt_pow2",
@@ -189,19 +211,10 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "single_head_obstruction_vs_multihead",
         "linear_blind_to_xor_vs_mlp_cut",
         "entangled_surgery_dilemma",
-        "isolated_silos_fail_shared_base",
-        "joint_mirror_restores_shared_base",
-        "cross_context_scalar_collapse_refutes_harmony",
         "frozen_slow_drift_wall_vs_embodied",
         "externalized_scratchpad_lifts_fixed_depth",
         "unbounded_residual_explosion_wall",
         "dissipative_pressure_forces_compression",
-    ] {
-        verify_theorem(&ws, name, s1);
-    }
-
-    // C3 (compression & isomorphism, Tier 1-6 in 03_c3_compression_and_iso.wenc)
-    for name in [
         "int_add_neg_equiv_zero",
         "int_eq_trans",
         "rat_le_refl",
@@ -213,8 +226,6 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "dual_const_mul_der",
         "dual_var_mul_const_der",
         "zeno_dyadic_never_zero",
-        "quot_universal_factor",
-        "write_isolated_shu_transfers_closed",
         "rollback_reads_stack",
         "lin_rollback_restores_snapshot",
         "nested_sandbox_preserves_stack",
@@ -232,7 +243,6 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "coalescence_leverage_gain_iff",
         "zero_leverage_alias_never_earns",
         "dual_marginal_use_cost",
-        "not_succ_le_self",
         "lin_headroom_bounds_rehearsal_depth",
         "lin_crowding_bounds_branch_width",
         "lin_rollback_rehearsal_restores",
@@ -252,11 +262,21 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "degenerate_constant_not_faithful",
         "co_cause_correlation_torn_by_surgery",
         "tier6_full_spine_master",
+        "monitor_plant_early_saves_vs_blind_collapse",
+        "six_unit_seam_loop_plant",
+        "cached_compression_induces_automated_inattention",
+        "decompression_restores_lost_distinction",
+        "orthogonal_slice_refines_focus",
+        "all_old_slices_fail_on_novel_split",
+        "compression_attention_capacity_wall",
+        "srat_mul_inv_equiv_one",
+        "srat_le_total",
+        "srat_zero_ne_one",
     ] {
         verify_theorem(&ws, name, s1);
     }
 
-    // C4 (04_c4_complete_tree.wenc: C2-POSET, C3-MING-YU, C4-DBLIND, C4-KAIWEI)
+    // 04_c4_complete_tree.wenc (C2-POSET, C3-MING-YU)
     for name in [
         "prec_asymm",
         "spacelike_symm",
@@ -268,16 +288,11 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "bijection_preserves_fiber_split",
         "yu_ledger_complete",
         "yu_beyond_bound_refutes_transfer",
-        "field_image_never_equals_exhaustive_field",
-        "double_blindness_no_omniscient_zi",
-        "endogenous_sigma_genesis",
         "proper_time_reverse_triangle",
         "framed_disjoint_footprints_commute",
         "discrete_small_gain_uniform_bound",
         "refines_label_swap_equiv",
         "yu_label_swap_equiv",
-        "field_image_policy_blind",
-        "open_generative_rhythm_invariance",
     ] {
         verify_theorem(&ws, name, s1);
     }
@@ -1307,6 +1322,9 @@ fn spec_predecessors(id: &str) -> Vec<String> {
 /// Every cross-contract dependency of the `.wenc` workspace (through any chain of
 /// uncontracted helpers) points to a strict ancestor in the spec DAG, so the contract
 /// dependency graph is a sub-order of `compression_tree_v1.json`'s topological order.
+/// And the written order is itself a topological order of that DAG: every spec predecessor's
+/// `凝` block comes before the node's, and every member of a predecessor is declared before
+/// every member of the node (so a successor can always cite what its predecessors own).
 #[test]
 fn gate6_contract_dependency_dag_matches_spec() {
     let (ws, _) = elaborate_zh();
@@ -1379,5 +1397,45 @@ fn gate6_contract_dependency_dag_matches_spec() {
         violations.is_empty(),
         "contract dependencies outside the spec DAG's ancestor order: {:?}",
         violations
+    );
+
+    // Declaration order against the DAG. Kernel-level predecessors (K0-*) are not written in
+    // `.wenc` and are skipped.
+    let written: BTreeMap<&str, usize> = ws
+        .coalesces
+        .iter()
+        .enumerate()
+        .map(|(i, c)| (c.node_id.as_str(), i))
+        .collect();
+    let rank: BTreeMap<ConstId, usize> = ws
+        .env
+        .decl_order()
+        .iter()
+        .enumerate()
+        .map(|(i, &id)| (id, i))
+        .collect();
+    let first = |n: &str| members[n].iter().filter_map(|id| rank.get(id)).min().copied();
+    let last = |n: &str| members[n].iter().filter_map(|id| rank.get(id)).max().copied();
+    let mut order_violations = Vec::new();
+    for c in &ws.coalesces {
+        let me = c.node_id.as_str();
+        for p in spec_predecessors(me) {
+            let Some(&pi) = written.get(p.as_str()) else {
+                continue;
+            };
+            if pi >= written[me] {
+                order_violations.push(format!("{} (predecessor) is written after {}", p, me));
+            } else if last(p.as_str()) >= first(me) {
+                order_violations.push(format!(
+                    "a member of {} (predecessor) is declared after a member of {}",
+                    p, me
+                ));
+            }
+        }
+    }
+    assert!(
+        order_violations.is_empty(),
+        "declaration order is not a topological order of the spec DAG: {:?}",
+        order_violations
     );
 }

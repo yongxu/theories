@@ -1,5 +1,5 @@
 ; ============================================================================
-; Tier 1 Bootstrap (C0): Empty Env::new() -> Logic, Eq, Bool, Nat, OrderedScale, Lfp/Gfp
+; Tier 1 Bootstrap (C0): Empty Env::new() -> Logic, Eq, Bool, Nat, OrderedScale
 ; Local binder names never reuse a global symbol name, so the pure single-skin projections
 ; (`project_module_pure`) carry no cross-language leak.
 ; ============================================================================
@@ -983,84 +983,3 @@
 (凝 [C1-SCALE : "量" | "OrderedScale/Value"]
   (辖 量 量立 量零 量益 量序 量一 右消 数自证入量)
   (律 量序反 量序传 量加保序 数入量律))
-
-; --- 7. Impredicative Knaster-Tarski Lfp and Gfp ---
-
-(立定 单调算子|MonotoneOp [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]) : 理境 :=
-  (全 ([P : (箭 S 理境)] [Q : (箭 S 理境)])
-    (箭 (全 ([x : S]) (箭 (P x) (Q x)))
-        (全 ([x : S]) (箭 (F P x) (F Q x))))))
-
-(立定 后不动|PostFixed [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]) : 理境 :=
-  (全 ([x : S]) (箭 (K x) (F K x))))
-
-(立定 前不动|PreFixed [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]) : 理境 :=
-  (全 ([x : S]) (箭 (F K x) (K x))))
-
-(立定 大极|Gfp [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [x : S]) : 理境 :=
-  ((@ 有 (升 u)) (箭 S 理境) (函 ([K : (箭 S 理境)]) (合 ((@ 后不动 u) S F K) (K x)))))
-
-(立定 小极|Lfp [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [x : S]) : 理境 :=
-  (全 ([K : (箭 S 理境)]) (箭 ((@ 前不动 u) S F K) (K x))))
-
-(立律 后不动入极|gfp_coind [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]
-   [hPost : ((@ 后不动 u) S F K)] [x : S] [hx : (K x)]) :
-  ((@ 大极 u) S F x) :=
-  ((@ 有立 (升 u)) (箭 S 理境)
-    (函 ([M : (箭 S 理境)]) (合 ((@ 后不动 u) S F M) (M x)))
-    K
-    (合立 ((@ 后不动 u) S F K) (K x) hPost hx)))
-
-(立律 大极展|gfp_unfold [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
-   [hMono : ((@ 单调算子 u) S F)] [x : S] [hx : ((@ 大极 u) S F x)]) :
-  (F ((@ 大极 u) S F) x) :=
-  (析 hx : (函 ([_ : ((@ 大极 u) S F x)]) (F ((@ 大极 u) S F) x))
-    [有立 (K hAnd) =>
-      (hMono K ((@ 大极 u) S F)
-        (函 ([y : S] [hy : (K y)])
-          ((@ 后不动入极 u) S F K (合左 ((@ 后不动 u) S F K) (K x) hAnd) y hy))
-        x
-        ((合左 ((@ 后不动 u) S F K) (K x) hAnd) x (合右 ((@ 后不动 u) S F K) (K x) hAnd)))]))
-
-(立律 大极敛|gfp_fold [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
-   [hMono : ((@ 单调算子 u) S F)] [x : S] [hfx : (F ((@ 大极 u) S F) x)]) :
-  ((@ 大极 u) S F x) :=
-  ((@ 后不动入极 u) S F (F ((@ 大极 u) S F))
-    (函 ([y : S] [hy : (F ((@ 大极 u) S F) y)])
-      (hMono ((@ 大极 u) S F) (F ((@ 大极 u) S F))
-        (函 ([z : S] [hz : ((@ 大极 u) S F z)]) ((@ 大极展 u) S F hMono z hz))
-        y hy))
-    x hfx))
-
-(立律 小极归|lfp_ind [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))] [K : (箭 S 理境)]
-   [hPre : ((@ 前不动 u) S F K)] [x : S] [hx : ((@ 小极 u) S F x)]) :
-  (K x) :=
-  (hx K hPre))
-
-(立律 小极敛|lfp_fold [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
-   [hMono : ((@ 单调算子 u) S F)] [x : S] [hfx : (F ((@ 小极 u) S F) x)]) :
-  ((@ 小极 u) S F x) :=
-  (函 ([K : (箭 S 理境)] [hPre : ((@ 前不动 u) S F K)])
-    (hPre x (hMono ((@ 小极 u) S F) K (函 ([y : S] [hy : ((@ 小极 u) S F y)]) (hy K hPre)) x hfx))))
-
-(立律 小极展|lfp_unfold [u] (理)
-  ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]
-   [hMono : ((@ 单调算子 u) S F)] [x : S] [hx : ((@ 小极 u) S F x)]) :
-  (F ((@ 小极 u) S F) x) :=
-  ((@ 小极归 u) S F (F ((@ 小极 u) S F))
-    (函 ([y : S] [hy : (F (F ((@ 小极 u) S F)) y)])
-      (hMono (F ((@ 小极 u) S F)) ((@ 小极 u) S F)
-        (函 ([z : S] [hz : (F ((@ 小极 u) S F) z)]) ((@ 小极敛 u) S F hMono z hz))
-        y hy))
-    x hx))
-

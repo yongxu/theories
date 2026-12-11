@@ -1,7 +1,7 @@
 ; ============================================================================
-; Tier 1-6 Compression & Isomorphism (C3): Int, Rat, RatInterval, DualNumber + dyadic Zeno, 归契属 universal quotient,
-; write-isolated 属 transfer, 临 rollback, 退 append-only retirement, OpenLocus no-silent-upgrade,
-; and Dao.Core.CausalCompression re-proved inside Wen-Core itself.
+; Tier 1-6 Compression (C3): Int, Rat, RatInterval, DualNumber + dyadic Zeno, 临 rollback, 退 append-only
+; retirement, OpenLocus no-silent-upgrade and the two clocks, Dao.Core.CausalCompression re-proved
+; inside Wen-Core itself, the Tier-5 organs built on it (C5-ADAPT, C5-ORGANS), and the Tier-6 spine.
 ;
 ; Every declaration below is checked by daoli-kernel-v2 in the Env grown from an empty
 ; Env::new() by 00..02 (no prelude.rs, no skeleton fallback). Carriers are monomorphic at
@@ -1460,108 +1460,7 @@
   ((@ 量序 零) 数 (封标 封量) a b) :=
   (封律消 封量 a b ((@ 量一 零) 数 (封标 封量)) h))
 
-; --- 2. C2-ISO: 归 ∘ 契 ∘ 属 universal quotient and write-isolated 属 transfer ---
-
-(立定 核同|KerRel (理) ([S : (型 零)] [B : (型 零)] [f : (箭 S B)] [s : S] [t : S]) : 理境 :=
-  ((@ 同 1) B (f s) (f t)))
-
-(立定 有段|HasSection (理) ([S : (型 零)] [Q : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)]) : 理境 :=
-  (全 ([k : Q]) ((@ 同 1) Q (q (sec k)) k)))
-
-(立定 顺核|RespectsKer (理)
-  ([S : (型 零)] [Q : (型 零)] [B : (型 零)] [q : (箭 S Q)] [f : (箭 S B)]) : 理境 :=
-  (全 ([s : S] [t : S]) (箭 (核同 S Q q s t) (核同 S B f s t))))
-
-; 归 = q (onto: it has a section), 契 ∘ 属 = f ∘ sec. f factors through q, the factor is unique,
-; and it is injective (an embedding 属) exactly when f merges no more than q does.
-(立律 归契属泛|quot_universal_factor (理)
-  ([S : (型 零)] [Q : (型 零)] [B : (型 零)] [q : (箭 S Q)] [sec : (箭 Q S)] [f : (箭 S B)]
-   [hSec : (有段 S Q q sec)] [hResp : (顺核 S Q B q f)]) :
-  (合 (全 ([s : S]) ((@ 同 1) B (f s) (f (sec (q s)))))
-      (合 (全 ([g : (箭 Q B)])
-            (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
-                (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
-          (箭 (顺核 S B Q f q)
-              (全 ([k1 : Q] [k2 : Q])
-                (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2)))))) :=
-  (合立
-    (全 ([s : S]) ((@ 同 1) B (f s) (f (sec (q s)))))
-    (合 (全 ([g : (箭 Q B)])
-          (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
-              (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
-        (箭 (顺核 S B Q f q)
-            (全 ([k1 : Q] [k2 : Q])
-              (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2)))))
-    (函 ([s : S])
-      (hResp s (sec (q s)) ((@ 同对 1) Q (q (sec (q s))) (q s) (hSec (q s)))))
-    (合立
-      (全 ([g : (箭 Q B)])
-        (箭 (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))
-            (全 ([k : Q]) ((@ 同 1) B (g k) (f (sec k))))))
-      (箭 (顺核 S B Q f q)
-          (全 ([k1 : Q] [k2 : Q])
-            (箭 ((@ 同 1) B (f (sec k1)) (f (sec k2))) ((@ 同 1) Q k1 k2))))
-      (函 ([g : (箭 Q B)] [hg : (全 ([s : S]) ((@ 同 1) B (f s) (g (q s))))] [k : Q])
-        ((@ 同对 1) B (f (sec k)) (g k)
-          ((@ 同传 1) B (f (sec k)) (g (q (sec k))) (g k)
-            (hg (sec k))
-            ((@ 同映 1 1) Q B g (q (sec k)) k (hSec k)))))
-      (函 ([hBack : (顺核 S B Q f q)] [k1 : Q] [k2 : Q]
-           [h : ((@ 同 1) B (f (sec k1)) (f (sec k2)))])
-        ((@ 同传 1) Q k1 (q (sec k1)) k2
-          ((@ 同对 1) Q (q (sec k1)) k1 (hSec k1))
-          ((@ 同传 1) Q (q (sec k1)) (q (sec k2)) k2
-            (hBack (sec k1) (sec k2) h)
-            (hSec k2)))))))
-
-(立定 读隔|ReadoutIsolated (理)
-  ([S : (型 零)] [T : (型 零)] [stepS : (箭 S S 理境)] [stepT : (箭 T T 理境)] [read : (箭 T S)]) : 理境 :=
-  (全 ([t : T] [t1 : T]) (箭 (stepT t t1) (stepS (read t) (read t1)))))
-
-; 属 embeds S into a larger T with readout `read` (read ∘ emb = id). If every T-step reads as an
-; S-step, closed laws and guarded viability (Gfp) transfer from S into T.
-(立律 写隔属迁|write_isolated_shu_transfers_closed (理)
-  ([S : (型 零)] [T : (型 零)] [emb : (箭 S T)] [read : (箭 T S)]
-   [hReadEmb : (全 ([s : S]) ((@ 同 1) S (read (emb s)) s))]
-   [stepS : (箭 S S 理境)] [stepT : (箭 T T 理境)]
-   [hIso : (读隔 S T stepS stepT read)]) :
-  (合 (全 ([P : (箭 S 理境)])
-        (箭 ((@ 闭 零) S stepS P) ((@ 闭 零) T stepT (函 ([t : T]) (P (read t))))))
-      (全 ([guard : (箭 S 理境)] [s : S])
-        (箭 ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)
-            ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s))))) :=
-  (合立
-    (全 ([P : (箭 S 理境)])
-      (箭 ((@ 闭 零) S stepS P) ((@ 闭 零) T stepT (函 ([t : T]) (P (read t))))))
-    (全 ([guard : (箭 S 理境)] [s : S])
-      (箭 ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)
-          ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s))))
-    (函 ([P : (箭 S 理境)] [hP : ((@ 闭 零) S stepS P)] [t : T] [ht : (P (read t))]
-         [t1 : T] [hStep : (stepT t t1)])
-      (hP (read t) ht (read t1) (hIso t t1 hStep)))
-    (函 ([guard : (箭 S 理境)] [s : S] [hG : ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)])
-      (析 hG : (函 ([_ : ((@ 大极 零) S ((@ 守框算 零) S stepS guard) s)])
-                 ((@ 大极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t)))) (emb s)))
-        [有立 (K hAnd) =>
-          ((@ 后不动入极 零) T ((@ 守框算 零) T stepT (函 ([t : T]) (guard (read t))))
-            (函 ([t : T]) (K (read t)))
-            (函 ([t : T] [ht : (K (read t))])
-              (合立 (guard (read t)) ((@ 框 零) T stepT (函 ([t2 : T]) (K (read t2))) t)
-                (合左 (guard (read t)) ((@ 框 零) S stepS K (read t))
-                  ((合左 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd) (read t) ht))
-                (函 ([t1 : T] [hStep : (stepT t t1)])
-                  ((合右 (guard (read t)) ((@ 框 零) S stepS K (read t))
-                    ((合左 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd) (read t) ht))
-                    (read t1) (hIso t t1 hStep)))))
-            (emb s)
-            ((@ 同延 1) S K s (read (emb s)) ((@ 同对 1) S (read (emb s)) s (hReadEmb s))
-              (合右 ((@ 后不动 零) S ((@ 守框算 零) S stepS guard) K) (K s) hAnd)))]))))
-
-(凝 [C2-ISO : "归契属" | "QuotIsoEmbed"]
-  (辖 核同 有段 顺核 读隔)
-  (律 归契属泛 写隔属迁))
-
-; --- 3. C3-LIN: 临 counterfactual sandbox (snapshot stack) ---
+; --- 2. C3-LIN: 临 counterfactual sandbox (snapshot stack) ---
 
 (立型 临态|LinState 临态归|LinState.rec (理) ([S : (型 零)]) : (型 零)
   (构 临态立|LinState.mk ([core : S] [stack : ((@ 列表 零) S)]) : (临态 S)))
@@ -1659,7 +1558,7 @@
           ((@ 积首 零 零) (临态 ((@ 积 零 零) S 数)) 数 (临账跑 S g t ((@ 积立 零 零) (临态 ((@ 积 零 零) S 数)) 数 (临态立 ((@ 积 零 零) S 数) ((@ 积立 零 零) S 数 s r) st) w))) (临态立 ((@ 积 零 零) S 数) ((@ 积立 零 零) S 数 s r) st) hBack)
         (逾加右 w t)))))
 
-; --- 3b. C3-LIN capacity: the rehearsal section of a host 子 and its P2 × P3 bound
+; --- 2b. C3-LIN capacity: the rehearsal section of a host 子 and its P2 × P3 bound
 ; (Dao.Core.ScaleUnit §5: LinSection, LinWithinHeadroom, M1a/M1b, M2 restore, and the inhabited
 ; section macroZiBoundedRehearsalSection). Lean's Nat subtraction `storage - floor` is written
 ; subtraction-free as `floor + x ≤ storage` (Lean's own `leSubOfAddLe` step).
@@ -1965,7 +1864,7 @@
   (辖 临态 临核 临栈 入临 退临 栈不动 临账 临账跑 子底 子步 子活 临段 段态 段焦 段帧 段候 帧耗 临容 段入 段退 宿翻 宿子 宿段)
   (律 退临读栈 退临复原 嵌临保栈 栈不动合 临退保储保壁 段焦同 帧耗下界 临深界 临宽界 段退复原 临截面))
 
-; --- 4. C3-TUI: 退 append-only retirement chronicle ---
+; --- 3. C3-TUI: 退 append-only retirement chronicle ---
 
 (立型 判|Verdict 判归|Verdict.rec (理) () : (型 零)
   (构 判允|Verdict.allow () : 判)
@@ -2254,7 +2153,7 @@
   (辖 判 判是悖 录 退态 退判 退账 退污 退场 时切族 编符 编族 编维 编码)
   (律 退无假悖 编精 时切精 常名破))
 
-; --- 5. C5-COALIGN: OpenLocus no-silent-upgrade and the attention-widening corollary ---
+; --- 4. C5-COALIGN: OpenLocus no-silent-upgrade and the attention-widening corollary ---
 
 ; (i) a sound rule closed under the coarse agreement cannot allow the open locus u1;
 ; (ii) any sound upgrade needs a strictly finer agreement that separates u1 from u2;
@@ -2719,7 +2618,7 @@
   (律 敞位不默升 敞位需新焦 共安守 人机三难
     段窗尾 前段继 前段同 轨前 轨后安 环达 环迹形 双钟 降检实 六储双钟))
 
-; --- 6. C5-ATTN-COMP: Dao.Core.CausalCompression inside Wen-Core ---
+; --- 5. C5-ATTN-COMP: Dao.Core.CausalCompression inside Wen-Core ---
 ; A system is (ev : S → Out, passive step st : S → S, surgical interventions dos : I → S → S).
 
 (立定 双态|StatePair (理) ([S : (型 零)]) : (型 零) :=
@@ -3212,7 +3111,92 @@
         (加零右 (双导 (双乘 (双变 k) (双常 cRef))))
         (双变常导 k cRef)))))
 
-; --- 6b. P1 pigeonhole: a capacity below the number of focal states forces a lossy merge (the bounded
+; --- 5a. P1: focus emerges at the intersection of slices ---
+
+(立律 汇线成焦|focus_emerges_at_intersection [u v w] (理)
+  ([S : (型 u)] [I : (型 v)] [Obs : (型 w)]
+   [F : ((@ 切片族 u v w) S I Obs)] [dims : ((@ 列表 v) I)]
+   [hJoint : (全 ([x : S] [y : S]) (箭 ((@ 焦蕴 u v w) S I Obs F dims x y) ((@ 同 (升 u)) S x y)))]) :
+  (合 (全 ([s : S] [t : S])
+        (合 (箭 ((@ 焦蕴 u v w) S I Obs F dims s t) ((@ 同 (升 u)) S t s))
+            (箭 ((@ 同 (升 u)) S t s) ((@ 焦蕴 u v w) S I Obs F dims s t))))
+      (全 ([i : I] [P : (箭 S 理境)] [s : S] [t : S])
+        (箭 ((@ 在表 v) I i dims)
+            ((@ 同 (升 w)) Obs (F i t) (F i s))
+            (P s)
+            (非 (P t))
+            (合 (全 ([cert : (箭 S 理境)])
+                  (箭 ((@ 闭 u) S (函 ([x : S] [y : S]) ((@ 同 (升 w)) Obs (F i y) (F i x))) cert)
+                      (非 (合 (全 ([x : S]) (箭 (P x) (cert x)))
+                              (全 ([x : S]) (箭 (cert x) (P x)))))))
+                ((@ 有 (升 u)) (箭 S 理境)
+                  (函 ([cert : (箭 S 理境)])
+                    (合 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+                        (全 ([x : S]) (合 (箭 (cert x) (P x)) (箭 (P x) (cert x))))))))))) :=
+  (合立
+    (全 ([s : S] [t : S])
+      (合 (箭 ((@ 焦蕴 u v w) S I Obs F dims s t) ((@ 同 (升 u)) S t s))
+          (箭 ((@ 同 (升 u)) S t s) ((@ 焦蕴 u v w) S I Obs F dims s t))))
+    (全 ([i : I] [P : (箭 S 理境)] [s : S] [t : S])
+      (箭 ((@ 在表 v) I i dims)
+          ((@ 同 (升 w)) Obs (F i t) (F i s))
+          (P s)
+          (非 (P t))
+          (合 (全 ([cert : (箭 S 理境)])
+                (箭 ((@ 闭 u) S (函 ([x : S] [y : S]) ((@ 同 (升 w)) Obs (F i y) (F i x))) cert)
+                    (非 (合 (全 ([x : S]) (箭 (P x) (cert x)))
+                            (全 ([x : S]) (箭 (cert x) (P x)))))))
+              ((@ 有 (升 u)) (箭 S 理境)
+                (函 ([cert : (箭 S 理境)])
+                  (合 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+                      (全 ([x : S]) (合 (箭 (cert x) (P x)) (箭 (P x) (cert x))))))))))
+    (函 ([s : S] [t : S])
+      (合立
+        (箭 ((@ 焦蕴 u v w) S I Obs F dims s t) ((@ 同 (升 u)) S t s))
+        (箭 ((@ 同 (升 u)) S t s) ((@ 焦蕴 u v w) S I Obs F dims s t))
+        (函 ([h : ((@ 焦蕴 u v w) S I Obs F dims s t)])
+          (hJoint t s ((@ 焦蕴对称 u v w) S I Obs F dims s t h)))
+        (函 ([heq : ((@ 同 (升 u)) S t s)])
+          ((@ 同延 (升 u)) S (函 ([z : S]) ((@ 焦蕴 u v w) S I Obs F dims s z)) s t
+            ((@ 同对 (升 u)) S t s heq) ((@ 焦蕴自反 u v w) S I Obs F dims s)))))
+    (函 ([i : I] [P : (箭 S 理境)] [s : S] [t : S]
+         [hi : ((@ 在表 v) I i dims)] [hSliceEq : ((@ 同 (升 w)) Obs (F i t) (F i s))]
+         [hPs : (P s)] [hnPt : (非 (P t))])
+      (合立
+        (全 ([cert : (箭 S 理境)])
+          (箭 ((@ 闭 u) S (函 ([x : S] [y : S]) ((@ 同 (升 w)) Obs (F i y) (F i x))) cert)
+              (非 (合 (全 ([x : S]) (箭 (P x) (cert x)))
+                      (全 ([x : S]) (箭 (cert x) (P x)))))))
+        ((@ 有 (升 u)) (箭 S 理境)
+          (函 ([cert : (箭 S 理境)])
+            (合 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+                (全 ([x : S]) (合 (箭 (cert x) (P x)) (箭 (P x) (cert x)))))))
+        (函 ([cert : (箭 S 理境)] [hClosed : ((@ 闭 u) S (函 ([x : S] [y : S]) ((@ 同 (升 w)) Obs (F i y) (F i x))) cert)])
+          (合右
+            (箭 (全 ([x : S]) (箭 (P x) (cert x))) (cert t))
+            (非 (合 (全 ([x : S]) (箭 (P x) (cert x)))
+                    (全 ([x : S]) (箭 (cert x) (P x)))))
+            (合右
+              (箭 (全 ([x : S]) (箭 (cert x) (P x))) (非 (cert s)))
+              (合 (箭 (全 ([x : S]) (箭 (P x) (cert x))) (cert t))
+                  (非 (合 (全 ([x : S]) (箭 (P x) (cert x)))
+                          (全 ([x : S]) (箭 (cert x) (P x))))))
+              ((@ 闭蕴破证 u) S (函 ([x : S] [y : S]) ((@ 同 (升 w)) Obs (F i y) (F i x)))
+                P s t hSliceEq hPs hnPt cert hClosed))))
+        ((@ 有立 (升 u)) (箭 S 理境)
+          (函 ([cert : (箭 S 理境)])
+            (合 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+                (全 ([x : S]) (合 (箭 (cert x) (P x)) (箭 (P x) (cert x))))))
+          P
+          (合立
+            ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) P)
+            (全 ([x : S]) (合 (箭 (P x) (P x)) (箭 (P x) (P x))))
+            (函 ([x : S] [hx : (P x)] [y : S] [hFib : ((@ 焦蕴 u v w) S I Obs F dims x y)])
+              ((@ 同延 (升 u)) S P x y
+                ((@ 同对 (升 u)) S y x (hJoint y x ((@ 焦蕴对称 u v w) S I Obs F dims x y hFib))) hx))
+            (函 ([x : S]) (合立 (箭 (P x) (P x)) (箭 (P x) (P x)) (函 ([h : (P x)]) h) (函 ([h : (P x)]) h)))))))))
+
+; --- 5b. P1 pigeonhole: a capacity below the number of focal states forces a lossy merge (the bounded
 ; pigeonhole itself is C2-COVER's 鸽笼界) ---
 
 ; Mother obstruction P1 (pigeonholeForcesLossyCompression): a symbol capacity C below the number M
@@ -3236,7 +3220,7 @@
                   (逾传 (数继 j) (数继 C) M (继保逾 j C (合左 (不逾 j C) ((@ 同 1) 数 (code i) (code j)) (合右 (严小 i j) (合 (不逾 j C) ((@ 同 1) 数 (code i) (code j))) hij))) hLt)
                   (合右 (不逾 j C) ((@ 同 1) 数 (code i) (code j)) (合右 (严小 i j) (合 (不逾 j C) ((@ 同 1) 数 (code i) (code j))) hij))))))])]))
 
-; --- 6c. P2: a compiled token keeps the exact focus at the cost of one lookup ---
+; --- 5c. P2: a compiled token keeps the exact focus at the cost of one lookup ---
 
 ; Online evaluation sums the step cost of every attended slice; a compiled token costs one lookup.
 (立定 在线价|online_slice_eval_cost (理) ([I : (型 零)] [stepCost : (箭 I 数)] [xs : ((@ 列表 零) I)]) : 数 :=
@@ -3297,7 +3281,7 @@
               hUnit (逾加右 unitCost (数乘 k unitCost))))
           (在线下界 I stepCost unitCost dims hFloor))])))
 
-; --- 6c'. P1: an attended slice refines the focus; a cached token goes blind under drift, and
+; --- 5c'. P1: an attended slice refines the focus; a cached token goes blind under drift, and
 ; unpacking it restores the lost distinction ---
 
 ; orthogonalSliceRefinesFocus: a slice j that separates two states merged by `dims` narrows the
@@ -3608,7 +3592,7 @@
                     hWideClosed hFactors))))))
         hWideClosed)))))
 
-; --- 6c''. P2: a bounded online slice budget cannot cover more independent dimensions ---
+; --- 5c''. P2: a bounded online slice budget cannot cover more independent dimensions ---
 
 ; First 0-based position of k in xs (xs.length when absent), decided with C1-NAT's 数判同.
 (立定 首位|first_pos (理) ([k : 数] [xs : ((@ 列表 零) 数)]) : 数 :=
@@ -3706,7 +3690,7 @@
                       (合右 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims)) (合右 (严小 i j) (合 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims))) hij))))
                   hij1))))])])))
 
-; --- 6d. P2: two-level L0 -> L1 -> L2 compression beats every flat one-level codebook ---
+; --- 5d. P2: two-level L0 -> L1 -> L2 compression beats every flat one-level codebook ---
 
 (立型 平簿|FlatCodebookKind 平簿归|FlatCodebookKind.rec (理) () : (型 零)
   (构 平原|FlatCodebookKind.uncompressedL0 () : 平簿)
@@ -3765,7 +3749,7 @@
                     (严小 (层价 b r m cDef1 cRef1 cDef2 cRef2) (平价 b r m cDef1 cRef1 cDef2 cRef2 平二))
                 hL1 hL2))))))))
 
-; --- 6e. P4 / P1: no finite static codebook over an open world ---
+; --- 5e. P4 / P1: no finite static codebook over an open world ---
 
 ; Mirror of Composition.indexedStockUnheld: L stored readings cannot each match one of infinitely
 ; many pairwise non-alike novel readings.  Induction on L; the newest stored reading cannot match
@@ -3889,7 +3873,7 @@
      [hSound : (全 ([t : Tr]) (箭 (DriftFree t) ((@ 同 1) 然否 (monitor (prefixOf T t)) 假然)))])
   ((@ 同延 1) Q (函 ([q : Q]) ((@ 同 1) 然否 (monitor q) 假然)) (prefixOf T tSafe) (prefixOf T tDriftLater) hAgree (hSound tSafe hSafe)))))))))
 
-; --- 6f. P3: crossed contexts leave a Pareto frontier with no single global codebook ---
+; --- 5f. P3: crossed contexts leave a Pareto frontier with no single global codebook ---
 
 (立定 帕优|ParetoBetter (理)
   ([Ctx : (型 零)] [CB : (型 零)] [cost : (箭 Ctx CB 数)] [b : CB] [a : CB]) : 理境 :=
@@ -4084,6 +4068,956 @@
   (辖 双态 前态 后态 配 因果步 因果等 因果商 换读 换步 换施 凝价 展价 凝得 在线价 查价 精编 首位 平簿 平价 层价 帕优 前沿 交价 常商 鸡态 鸡立 鸡晨 鸡鸣 鸡光 鸡步 鸡施 鸡窗)
   (律 汇线成焦 因果步单调 商入因果等 因果等读 因果等步 因果等施 极小因果商 名换不变 凝利充要 零利别名 边际用价 鸽笼有损 在线下界 编符保焦 层胜平 库不全 无终码 帕前无全 交境无独 零用不凝 常商不忠
     鸡鸣破相 正交切精 旧切皆盲 缓存失察 解压复分 首异在尾 首位在内 首位定元 容墙))
+
+; --- 6. C5-ADAPT: local compositionality (linear probes vs 2^n) and symmetry-orbit collapse ---
+
+(立定 二幂|pow2 (理) ([n : 数]) : 数 :=
+  ((@ 数归 1) (函 ([_ : 数]) 数) (数继 数零) (函 ([_ : 数] [acc : 数]) (数加 acc acc)) n))
+
+(立律 二幂正|pow2_pos (理) ([n : 数]) : (不逾 (数继 数零) (二幂 n)) :=
+  ((@ 数归 零)
+    (函 ([k : 数]) (不逾 (数继 数零) (二幂 k)))
+    (逾反 (数继 数零))
+    (函 ([k : 数] [ih : (不逾 (数继 数零) (二幂 k))])
+      (逾传 (数继 数零) (二幂 k) (数加 (二幂 k) (二幂 k)) ih (逾加右 (二幂 k) (二幂 k))))
+    n))
+
+(立律 幂大于己|lt_pow2 (理) ([n : 数]) : (不逾 (数继 n) (二幂 n)) :=
+  ((@ 数归 零)
+    (函 ([k : 数]) (不逾 (数继 k) (二幂 k)))
+    (逾反 (数继 数零))
+    (函 ([k : 数] [ih : (不逾 (数继 k) (二幂 k))])
+      (加保逾 (数继 数零) (二幂 k) (数继 k) (二幂 k) (二幂正 k) ih))
+    n))
+
+; For n >= 2, n + 2 <= 2^n, i.e. the n + 1 one-coordinate probes of a locally compositional
+; target are strictly fewer than the 2^n rows of a full table (succ n < 2^n).
+(立律 局组胜幂|local_compositionality_beats_exponential (理)
+  ([n : 数] [h2 : (不逾 (数继 (数继 数零)) n)]) :
+  (不逾 (数继 (数继 n)) (二幂 n)) :=
+  (析 h2 : (函 ([_ : (不逾 (数继 (数继 数零)) n)]) (不逾 (数继 (数继 n)) (二幂 n)))
+    [有立 (k hk) =>
+      ((@ 同延 1) 数 (函 ([m : 数]) (不逾 (数继 (数继 m)) (二幂 m)))
+        (数继 (数继 k)) n hk
+        ((@ 数归 零)
+          (函 ([j : 数]) (不逾 (数继 (数继 (数继 (数继 j)))) (二幂 (数继 (数继 j)))))
+          (逾反 (数继 (数继 (数继 (数继 数零)))))
+          (函 ([j : 数] [ih : (不逾 (数继 (数继 (数继 (数继 j)))) (二幂 (数继 (数继 j))))])
+            (加保逾 (数继 数零) (二幂 (数继 (数继 j)))
+              (数继 (数继 (数继 (数继 j)))) (二幂 (数继 (数继 j)))
+              (二幂正 (数继 (数继 j))) ih))
+          k))]))
+
+; Equivariance along an orbit: two equivariant predictors that agree at one sample s0 agree on
+; the whole orbit {act a s0}: the orbit costs no further samples.
+(立律 对称轨定|symmetry_orbit_collapses_complexity [u v w] (理)
+  ([G : (型 u)] [S : (型 v)] [Out : (型 w)]
+   [act : (箭 G S S)] [outAct : (箭 G Out Out)] [f : (箭 S Out)] [g : (箭 S Out)]
+   [hf : (全 ([a : G] [s : S]) ((@ 同 (升 w)) Out (f (act a s)) (outAct a (f s))))]
+   [hg : (全 ([a : G] [s : S]) ((@ 同 (升 w)) Out (g (act a s)) (outAct a (g s))))]
+   [s0 : S] [h0 : ((@ 同 (升 w)) Out (g s0) (f s0))]) :
+  (全 ([a : G]) ((@ 同 (升 w)) Out (g (act a s0)) (f (act a s0)))) :=
+  (函 ([a : G])
+    ((@ 同传 (升 w)) Out (g (act a s0)) (outAct a (g s0)) (f (act a s0))
+      (hg a s0)
+      ((@ 同传 (升 w)) Out (outAct a (g s0)) (outAct a (f s0)) (f (act a s0))
+        ((@ 同映 (升 w) (升 w)) Out Out (outAct a) (g s0) (f s0) h0)
+        ((@ 同对 (升 w)) Out (f (act a s0)) (outAct a (f s0)) (hf a s0))))))
+
+; --- History of a step function under an input schedule (the scratchpad / orbit run; also used by
+; C5-ORGANS). The order, decided-equality and subtraction tools on 数 it needs live in C1-NAT ---
+
+(立定 履历|history_at [u v] (理)
+  ([S : (型 u)] [U : (型 v)] [stepFn : (箭 S U S)] [s0 : S] [us : (箭 数 U)] [t : 数]) : S :=
+  ((@ 数归 (升 u)) (函 ([_ : 数]) S) s0
+    (函 ([k : 数] [acc : S]) (stepFn acc (us k))) t))
+
+; Keep x on 真然, take its predecessor on 假然.
+(立定 留减择|keep_or_pred (理) ([b : 然否] [x : 数]) : 数 :=
+  (析 b : (函 ([_ : 然否]) 数) [真然 () => x] [假然 () => (数前 x)]))
+
+(立律 合假留减|keep_or_pred_and_false (理) ([a : 然否] [r : 数]) : ((@ 同 1) 数 (留减择 (然合 a 假然) r) (数前 r)) :=
+  (析 a : (函 ([c : 然否]) ((@ 同 1) 数 (留减择 (然合 c 假然) r) (数前 r)))
+    [真然 () => ((@ 同反 1) 数 (数前 r))]
+    [假然 () => ((@ 同反 1) 数 (数前 r))]))
+
+; --- Frozen slow state drift wall vs embodied co-becoming (mirror of
+; frozenSlowStateDriftWallVsEmbodiedCoBecoming). A tracker carries a fast context, a slow state, the
+; drifting world regime and a host reserve; "mismatch |slow + fast - world| <= tol" is the two-sided
+; band slow + fast <= world + tol and world <= slow + fast + tol.
+(立型 躯态|EmbodiedTrackerState 躯态归|EmbodiedTrackerState.rec (理) () : (型 零)
+  (构 躯态立|EmbodiedTrackerState.mk ([fastCtx : 数] [slowState : 数] [worldRegime : 数] [hostReserve : 数]) : 躯态))
+
+(立定 躯快|tracker_fast (理) ([s : 躯态]) : 数 :=
+  (析 s : (函 ([_ : 躯态]) 数) [躯态立 (f sl wr r) => f]))
+(立定 躯慢|tracker_slow (理) ([s : 躯态]) : 数 :=
+  (析 s : (函 ([_ : 躯态]) 数) [躯态立 (f sl wr r) => sl]))
+(立定 躯世|tracker_world (理) ([s : 躯态]) : 数 :=
+  (析 s : (函 ([_ : 躯态]) 数) [躯态立 (f sl wr r) => wr]))
+(立定 躯储|tracker_reserve (理) ([s : 躯态]) : 数 :=
+  (析 s : (函 ([_ : 躯态]) 数) [躯态立 (f sl wr r) => r]))
+
+(立定 容差内然|within_tol_b (理) ([a : 数] [b : 数] [tol : 数]) : 然否 :=
+  (然合 (数逾然 a (数加 b tol)) (数逾然 b (数加 a tol))))
+
+(立定 容差内|within_tol (理) ([a : 数] [b : 数] [tol : 数]) : 理境 :=
+  (合 (不逾 a (数加 b tol)) (不逾 b (数加 a tol))))
+
+; Frozen step: slow state fixed, fast context := uF, world + 1, reserve - 1 when the new mismatch
+; leaves the band.
+(立定 冻步|frozen_slow_step (理) ([tol : 数] [s : 躯态] [uF : 数]) : 躯态 :=
+  (躯态立 uF (躯慢 s) (数继 (躯世 s))
+    (留减择 (容差内然 (数加 (躯慢 s) uF) (数继 (躯世 s)) tol) (躯储 s))))
+
+; Embodied step: the slow state follows the live world, slow := (world + 1) - uF.
+(立定 躯步|embodied_update_step (理) ([s : 躯态] [uF : 数]) : 躯态 :=
+  (躯态立 uF (数减 (数继 (躯世 s)) uF) (数继 (躯世 s)) (躯储 s)))
+
+(立律 冻慢恒|frozen_slow_constant (理) ([tol : 数] [s0 : 躯态] [sched : (箭 数 数)] [t : 数]) :
+  ((@ 同 1) 数 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (躯慢 s0)) :=
+  ((@ 数归 零) (函 ([k : 数]) ((@ 同 1) 数 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k)) (躯慢 s0)))
+    ((@ 同反 1) 数 (躯慢 s0))
+    (函 ([k : 数] [ih : ((@ 同 1) 数 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k)) (躯慢 s0))]) ih)
+    t))
+
+(立律 冻世漂|frozen_world_drifts (理) ([tol : 数] [s0 : 躯态] [sched : (箭 数 数)] [t : 数]) :
+  ((@ 同 1) 数 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (数加 t (躯世 s0))) :=
+  ((@ 数归 零) (函 ([k : 数]) ((@ 同 1) 数 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k)) (数加 k (躯世 s0))))
+    ((@ 同反 1) 数 (躯世 s0))
+    (函 ([k : 数] [ih : ((@ 同 1) 数 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k)) (数加 k (躯世 s0)))])
+      ((@ 同映 1 1) 数 数 数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k)) (数加 k (躯世 s0)) ih))
+    t))
+
+; After the escape time slow + fastCap + tol + 1 the mismatch has left the band for good, so every
+; further frozen step drains one unit of reserve.
+(立律 冻逸耗|frozen_drain_after_escape (理)
+  ([fastCap : 数] [tol : 数] [s0 : 躯态] [sched : (箭 数 数)] [hSched : (全 ([t : 数]) (不逾 (sched t) fastCap))]
+   [t : 数] [hEsc : (不逾 (数继 (数加 (数加 (躯慢 s0) fastCap) tol)) t)]) :
+  ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 t))) (数前 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)))) :=
+  (若 [hB : ((@ 同 1) 然否 (数逾然 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol)) 假然) :=
+        (非逾得逾然假 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol)
+          (函 ([hle : (不逾 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol))])
+            (继不自逾 (数加 t (躯世 s0))
+          (逾传 (数继 (数加 t (躯世 s0))) (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 t (躯世 s0))
+            (继保逾 (数加 t (躯世 s0)) (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (等得逾 (数加 t (躯世 s0)) (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) ((@ 同对 1) 数 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (数加 t (躯世 s0)) (冻世漂 tol s0 sched t))))
+            (逾传 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol) (数加 t (躯世 s0)) hle
+              (逾传 (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol) (数加 (数加 (躯慢 s0) fastCap) tol) (数加 t (躯世 s0))
+                (加保逾 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) (数加 (躯慢 s0) fastCap) tol tol
+                  (加保逾 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (躯慢 s0) (sched t) fastCap (等得逾 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (躯慢 s0) (冻慢恒 tol s0 sched t)) (hSched t))
+                  (逾反 tol))
+                (逾传 (数加 (数加 (躯慢 s0) fastCap) tol) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)) (数加 t (躯世 s0)) (逾继 (数加 (数加 (躯慢 s0) fastCap) tol))
+                  (逾传 (数继 (数加 (数加 (躯慢 s0) fastCap) tol)) t (数加 t (躯世 s0)) hEsc (逾加右 t (躯世 s0))))))))))]
+    ((@ 同延 1) 然否 (函 ([b : 然否]) ((@ 同 1) 数 (留减择 (然合 (数逾然 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) (数加 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) tol)) b) (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数前 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))))) 假然 (数逾然 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol)) ((@ 同对 1) 然否 (数逾然 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) (数加 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) tol)) 假然 hB) (合假留减 (数逾然 (数加 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (sched t)) (数加 (数继 (躯世 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))) tol)) (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t))))))
+
+(立律 冻储算|frozen_reserve_countdown (理)
+  ([fastCap : 数] [tol : 数] [s0 : 躯态] [sched : (箭 数 数)] [hSched : (全 ([t : 数]) (不逾 (sched t) fastCap))] [k : 数]) :
+  ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数减 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) k)) :=
+  ((@ 数归 零)
+    (函 ([j : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数减 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) j)))
+    ((@ 同反 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))
+    (函 ([j : 数] [ih : ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数减 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) j))])
+      ((@ 同传 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) (数前 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) (数前 (数减 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) j)) (冻逸耗 fastCap tol s0 sched hSched (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol))) ((@ 有立 1) 数 (函 ([d : 数]) ((@ 同 1) 数 (数加 (数继 (数加 (数加 (躯慢 s0) fastCap) tol)) d) (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) j (加换 (数继 (数加 (数加 (躯慢 s0) fastCap) tol)) j))) ((@ 同映 1 1) 数 数 数前 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 j (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数减 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) j) ih)))
+    k))
+
+; For every start and every bounded fast schedule (even an omniscient one), the frozen tracker keeps
+; its slow state, its reserve reaches 0 at tDead = reserve(tEsc) + tEsc and stays 0, so no start is
+; in the viability kernel of "reserve >= 1"; the embodied tracker keeps the band
+; {floor <= reserve and mismatch within tol} closed, in its viability kernel and in its Gfp.
+(立律 冻漂壁|frozen_slow_drift_wall_vs_embodied (理) ([fastCap : 数] [tol : 数] [floor : 数]) :
+  (合 (全 ([s0 : 躯态] [sched : (箭 数 数)]) (箭 (全 ([t : 数]) (不逾 (sched t) fastCap)) (合 (全 ([t : 数]) ((@ 同 1) 数 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (躯慢 s0))) (合 ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零) (合 (全 ([k : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零)) (非 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 t) (不逾 (数继 数零) (躯储 t))))))))))
+      (合 ((@ 闭 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) (全 ([s0 : 躯态]) (箭 (合 (不逾 floor (躯储 s0)) (容差内 (数加 (躯慢 s0) (躯快 s0)) (躯世 s0) tol)) (合 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) s0 t) (合 (不逾 floor (躯储 t)) (容差内 (数加 (躯慢 t) (躯快 t)) (躯世 t) tol)))) ((@ 大极 零) 躯态 ((@ 守框算 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) s0)))))) :=
+  (若 [hClosed : ((@ 闭 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) :=
+        (函 ([s : 躯态] [hs : (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol))] [t : 躯态]
+         [ht : ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 s))) ((@ 同 1) 躯态 t (躯步 s u0))))))])
+      (析 ht : (函 ([_ : ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 s))) ((@ 同 1) 躯态 t (躯步 s u0))))))]) (合 (不逾 floor (躯储 t)) (容差内 (数加 (躯慢 t) (躯快 t)) (躯世 t) tol)))
+        [有立 (u0 hu) =>
+          (若 [hu2 : (合 (不逾 u0 (数继 (躯世 s))) ((@ 同 1) 躯态 t (躯步 s u0))) := (合右 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 s))) ((@ 同 1) 躯态 t (躯步 s u0))) hu)]
+            ((@ 同延 1) 躯态 (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol))) (躯步 s u0) t
+              ((@ 同对 1) 躯态 t (躯步 s u0) (合右 (不逾 u0 (数继 (躯世 s))) ((@ 同 1) 躯态 t (躯步 s u0)) hu2))
+              (合立 (不逾 floor (躯储 s)) (容差内 (数加 (数减 (数继 (躯世 s)) u0) u0) (数继 (躯世 s)) tol)
+                (合左 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol) hs)
+                ((@ 同延 1) 数 (函 ([z : 数]) (容差内 z (数继 (躯世 s)) tol)) (数继 (躯世 s)) (数加 (数减 (数继 (躯世 s)) u0) u0) ((@ 同对 1) 数 (数加 (数减 (数继 (躯世 s)) u0) u0) (数继 (躯世 s)) (减加还 u0 (数继 (躯世 s)) (合左 (不逾 u0 (数继 (躯世 s))) ((@ 同 1) 躯态 t (躯步 s u0)) hu2))) (合立 (不逾 (数继 (躯世 s)) (数加 (数继 (躯世 s)) tol)) (不逾 (数继 (躯世 s)) (数加 (数继 (躯世 s)) tol)) (逾加右 (数继 (躯世 s)) tol) (逾加右 (数继 (躯世 s)) tol))))))]))]
+    (合立 (全 ([s0 : 躯态] [sched : (箭 数 数)]) (箭 (全 ([t : 数]) (不逾 (sched t) fastCap)) (合 (全 ([t : 数]) ((@ 同 1) 数 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (躯慢 s0))) (合 ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零) (合 (全 ([k : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零)) (非 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 t) (不逾 (数继 数零) (躯储 t)))))))))) (合 ((@ 闭 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) (全 ([s0 : 躯态]) (箭 (合 (不逾 floor (躯储 s0)) (容差内 (数加 (躯慢 s0) (躯快 s0)) (躯世 s0) tol)) (合 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) s0 t) (合 (不逾 floor (躯储 t)) (容差内 (数加 (躯慢 t) (躯快 t)) (躯世 t) tol)))) ((@ 大极 零) 躯态 ((@ 守框算 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) s0)))))
+      (函 ([s0 : 躯态] [sched : (箭 数 数)] [hSched : (全 ([t : 数]) (不逾 (sched t) fastCap))])
+        (若 [hAllK : (全 ([k : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零)) :=
+              (函 ([k : 数])
+            ((@ 同传 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (数加 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零 ((@ 同映 1 1) 数 数 (函 ([z : 数]) (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched z))) (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数加 (数加 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))) ((@ 同对 1) 数 (数加 (数加 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))) (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (加结 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) ((@ 同传 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (数加 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) (数减 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数加 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零 (冻储算 fastCap tol s0 sched hSched (数加 k (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) (减尽 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) k))))]
+          (若 [hDead : ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零) := (hAllK 数零)]
+            (合立 (全 ([t : 数]) ((@ 同 1) 数 (躯慢 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched t)) (躯慢 s0))) (合 ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零) (合 (全 ([k : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零)) (非 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 t) (不逾 (数继 数零) (躯储 t)))))))
+              (函 ([t : 数]) (冻慢恒 tol s0 sched t))
+              (合立 ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零) (合 (全 ([k : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零)) (非 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 t) (不逾 (数继 数零) (躯储 t)))))) hDead
+                (合立 (全 ([k : 数]) ((@ 同 1) 数 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 k (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))))) 数零)) (非 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 t) (不逾 (数继 数零) (躯储 t))))) hAllK
+                  (函 ([hK : (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 t) (不逾 (数继 数零) (躯储 t))))])
+            (继不逾零 数零
+              ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 数零) z)) (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))) 数零 hDead (hK ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) ((@ 数归 零) (函 ([k : 数]) ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k)))
+              ((@ 迹始 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0)
+              (函 ([k : 数] [ih : ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k))])
+                ((@ 迹进 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 b (冻步 tol a u0)))))) s0 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k) ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 k)) ih
+                  ((@ 有立 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) ((@ 同 1) 躯态 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 k)) (冻步 tol ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k) u0))))
+                    (sched k) (合立 (不逾 (sched k) fastCap) ((@ 同 1) 躯态 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 k)) (冻步 tol ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched k) (sched k))) (hSched k) ((@ 同反 1) 躯态 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 k)))))))
+              (数加 (躯储 ((@ 履历 零 零) 躯态 数 (冻步 tol) s0 sched (数继 (数加 (数加 (躯慢 s0) fastCap) tol)))) (数继 (数加 (数加 (躯慢 s0) fastCap) tol))))))))))))))
+      (合立 ((@ 闭 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) (全 ([s0 : 躯态]) (箭 (合 (不逾 floor (躯储 s0)) (容差内 (数加 (躯慢 s0) (躯快 s0)) (躯世 s0) tol)) (合 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) s0 t) (合 (不逾 floor (躯储 t)) (容差内 (数加 (躯慢 t) (躯快 t)) (躯世 t) tol)))) ((@ 大极 零) 躯态 ((@ 守框算 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) s0)))) hClosed
+        (函 ([s0 : 躯态] [hs0 : (合 (不逾 floor (躯储 s0)) (容差内 (数加 (躯慢 s0) (躯快 s0)) (躯世 s0) tol))])
+          (合立 (全 ([t : 躯态]) (箭 ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) s0 t) (合 (不逾 floor (躯储 t)) (容差内 (数加 (躯慢 t) (躯快 t)) (躯世 t) tol)))) ((@ 大极 零) 躯态 ((@ 守框算 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))) s0)
+            (函 ([t : 躯态] [tr : ((@ 迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) s0 t)])
+              ((@ 闭守迹 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol))) hClosed s0 hs0 t tr))
+            ((@ 闭蕴入极 零) 躯态 (函 ([a : 躯态] [b : 躯态]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 (不逾 u0 fastCap) (合 (不逾 u0 (数继 (躯世 a))) ((@ 同 1) 躯态 b (躯步 a u0))))))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol))) (函 ([s : 躯态]) (合 (不逾 floor (躯储 s)) (容差内 (数加 (躯慢 s) (躯快 s)) (躯世 s) tol)))
+              (函 ([x : 躯态] [hx : (合 (不逾 floor (躯储 x)) (容差内 (数加 (躯慢 x) (躯快 x)) (躯世 x) tol))]) hx)
+              hClosed s0 hs0)))))))
+
+; --- Externalized scratchpad lifts fixed depth (mirror of externalizedScratchpadLiftsFixedDepth) ---
+
+; The fixed one-gate step (prev, x_t) |-> prev xor x_t (然异, C1-LOGIC), run with its output written
+; back as the next input (履历 is the scratchpad run), against the sequential parity specification; the
+; fixed one-hop step s |-> table s run the same way, against followHops, on the linear chain and the
+; chain that jumps back to 0 at H.
+(立定 序奇偶|seq_parity (理) ([x : (箭 数 然否)] [n : 数]) : 然否 :=
+  ((@ 数归 1) (函 ([_ : 数]) 然否) 假然 (函 ([k : 数] [acc : 然否]) (然异 acc (x k))) n))
+
+(立定 循指|follow_hops (理) ([table : (箭 数 数)] [s0 : 数] [n : 数]) : 数 :=
+  ((@ 数归 1) (函 ([_ : 数]) 数) s0 (函 ([_ : 数] [acc : 数]) (table acc)) n))
+
+(立定 顺链|chain_good (理) ([k : 数]) : 数 := (数继 k))
+
+(立定 断择|chain_bad_select (理) ([b : 然否] [k : 数]) : 数 :=
+  (析 b : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 k)]))
+
+(立定 断链|chain_bad (理) ([H : 数] [k : 数]) : 数 := (断择 (数判同 k H) k))
+
+(立律 顺链至|follow_chain_good (理) ([k : 数]) : ((@ 同 1) 数 (循指 顺链 数零 k) k) :=
+  ((@ 数归 零) (函 ([j : 数]) ((@ 同 1) 数 (循指 顺链 数零 j) j))
+    ((@ 同反 1) 数 数零)
+    (函 ([j : 数] [ih : ((@ 同 1) 数 (循指 顺链 数零 j) j)]) ((@ 同映 1 1) 数 数 数继 (循指 顺链 数零 j) j ih))
+    k))
+
+(立律 断链前|follow_chain_bad_le (理) ([H : 数] [k : 数] [h : (不逾 k H)]) : ((@ 同 1) 数 (循指 (断链 H) 数零 k) k) :=
+  ((@ 数归 零)
+    (函 ([m : 数]) (箭 (不逾 m H) ((@ 同 1) 数 (循指 (断链 H) 数零 m) m)))
+    (函 ([_h : (不逾 数零 H)]) ((@ 同反 1) 数 数零))
+    (函 ([m : 数] [ih : (箭 (不逾 m H) ((@ 同 1) 数 (循指 (断链 H) 数零 m) m))] [hle : (不逾 (数继 m) H)])
+      (若 [hm : ((@ 同 1) 数 (循指 (断链 H) 数零 m) m) := (ih (逾传 m (数继 m) H (逾继 m) hle))]
+        (若 [hb : ((@ 同 1) 然否 (数判同 m H) 假然) :=
+              (异则判假 m H (函 ([e : ((@ 同 1) 数 m H)]) (继不自逾 H ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 z) H)) m H e hle))))]
+          ((@ 同延 1) 数 (函 ([z : 数]) ((@ 同 1) 数 (断择 (数判同 z H) z) (数继 m))) m (循指 (断链 H) 数零 m) ((@ 同对 1) 数 (循指 (断链 H) 数零 m) m hm) ((@ 同延 1) 然否 (函 ([b : 然否]) ((@ 同 1) 数 (断择 b m) (数继 m))) 假然 (数判同 m H) ((@ 同对 1) 然否 (数判同 m H) 假然 hb) ((@ 同反 1) 数 (数继 m)))))))
+    k h))
+
+(立律 草纸升深|externalized_scratchpad_lifts_fixed_depth (理) () :
+  (合 (全 ([x : (箭 数 然否)] [N : 数]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) (序奇偶 x N)))
+  (合 (全 ([N : 数]) (合 ((@ 闭 零) (箭 数 然否) (函 ([x1 : (箭 数 然否)] [x2 : (箭 数 然否)]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x1 N) ((@ 履历 零 零) 然否 然否 然异 假然 x2 N))) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然))) (非 ((@ 裂蕴 零 零) (箭 数 然否) 然否 (函 ([x : (箭 数 然否)]) ((@ 履历 零 零) 然否 然否 然异 假然 x N)) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然))))))
+  (合 (全 ([table : (箭 数 数)] [s0 : 数] [K : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) K) (循指 table s0 K)))
+      (全 ([H : 数]) (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (顺链 s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (数继 H)) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) ((断链 H) s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) 数零)))))) :=
+  (若 [hPar : (全 ([x : (箭 数 然否)] [N : 数]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) (序奇偶 x N))) :=
+        (函 ([x : (箭 数 然否)] [N : 数])
+        ((@ 数归 零) (函 ([k : 数]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x k) (序奇偶 x k)))
+          ((@ 同反 1) 然否 假然)
+          (函 ([k : 数] [ih : ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x k) (序奇偶 x k))])
+            ((@ 同映 1 1) 然否 然否 (函 ([p : 然否]) (然异 p (x k))) ((@ 履历 零 零) 然否 然否 然异 假然 x k) (序奇偶 x k) ih))
+          N))]
+   (若 [hHop : (全 ([table : (箭 数 数)] [s0 : 数] [K : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) K) (循指 table s0 K))) :=
+         (函 ([table : (箭 数 数)] [s0 : 数] [K : 数])
+        ((@ 数归 零) (函 ([k : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) k) (循指 table s0 k)))
+          ((@ 同反 1) 数 s0)
+          (函 ([k : 数] [ih : ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) k) (循指 table s0 k))])
+            ((@ 同映 1 1) 数 数 table ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) k) (循指 table s0 k) ih))
+          K))]
+    (若 [hClosedN : (全 ([N : 数]) ((@ 闭 零) (箭 数 然否) (函 ([x1 : (箭 数 然否)] [x2 : (箭 数 然否)]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x1 N) ((@ 履历 零 零) 然否 然否 然异 假然 x2 N))) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然)))) :=
+          (函 ([N : 数]) (函 ([x : (箭 数 然否)] [hx : ((@ 同 1) 然否 (序奇偶 x N) 真然)] [y : (箭 数 然否)] [hEq : ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N))])
+            ((@ 同传 1) 然否 (序奇偶 y N) ((@ 履历 零 零) 然否 然否 然异 假然 y N) 真然 ((@ 同对 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 y N) (序奇偶 y N) (hPar y N)) ((@ 同传 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 y N) ((@ 履历 零 零) 然否 然否 然异 假然 x N) 真然 ((@ 同对 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N) hEq) ((@ 同传 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) (序奇偶 x N) 真然 (hPar x N) hx)))))]
+     (合立 (全 ([x : (箭 数 然否)] [N : 数]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) (序奇偶 x N))) (合 (全 ([N : 数]) (合 ((@ 闭 零) (箭 数 然否) (函 ([x1 : (箭 数 然否)] [x2 : (箭 数 然否)]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x1 N) ((@ 履历 零 零) 然否 然否 然异 假然 x2 N))) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然))) (非 ((@ 裂蕴 零 零) (箭 数 然否) 然否 (函 ([x : (箭 数 然否)]) ((@ 履历 零 零) 然否 然否 然异 假然 x N)) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然)))))) (合 (全 ([table : (箭 数 数)] [s0 : 数] [K : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) K) (循指 table s0 K))) (全 ([H : 数]) (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (顺链 s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (数继 H)) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) ((断链 H) s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) 数零))))) hPar
+       (合立 (全 ([N : 数]) (合 ((@ 闭 零) (箭 数 然否) (函 ([x1 : (箭 数 然否)] [x2 : (箭 数 然否)]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x1 N) ((@ 履历 零 零) 然否 然否 然异 假然 x2 N))) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然))) (非 ((@ 裂蕴 零 零) (箭 数 然否) 然否 (函 ([x : (箭 数 然否)]) ((@ 履历 零 零) 然否 然否 然异 假然 x N)) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然)))))) (合 (全 ([table : (箭 数 数)] [s0 : 数] [K : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) K) (循指 table s0 K))) (全 ([H : 数]) (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (顺链 s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (数继 H)) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) ((断链 H) s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) 数零))))
+         (函 ([N : 数]) (合立 ((@ 闭 零) (箭 数 然否) (函 ([x1 : (箭 数 然否)] [x2 : (箭 数 然否)]) ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x1 N) ((@ 履历 零 零) 然否 然否 然异 假然 x2 N))) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然))) (非 ((@ 裂蕴 零 零) (箭 数 然否) 然否 (函 ([x : (箭 数 然否)]) ((@ 履历 零 零) 然否 然否 然异 假然 x N)) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然)))) (hClosedN N)
+           (函 ([hs : ((@ 裂蕴 零 零) (箭 数 然否) 然否 (函 ([x : (箭 数 然否)]) ((@ 履历 零 零) 然否 然否 然异 假然 x N)) (函 ([x : (箭 数 然否)]) ((@ 同 1) 然否 (序奇偶 x N) 真然)))])
+            (析 hs : (函 ([_ : ((@ 有 1) (箭 数 然否) (函 ([x : (箭 数 然否)]) ((@ 有 1) (箭 数 然否) (函 ([y : (箭 数 然否)]) (合 ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N)) (合 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然))))))))]) 空)
+              [有立 (x hx) =>
+                (析 hx : (函 ([_ : ((@ 有 1) (箭 数 然否) (函 ([y : (箭 数 然否)]) (合 ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N)) (合 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然))))))]) 空)
+                  [有立 (y hxy) =>
+                    ((合右 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然)) (合右 ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N)) (合 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然))) hxy))
+                      (hClosedN N x (合左 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然)) (合右 ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N)) (合 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然))) hxy)) y
+                        (合左 ((@ 同 1) 然否 ((@ 履历 零 零) 然否 然否 然异 假然 x N) ((@ 履历 零 零) 然否 然否 然异 假然 y N)) (合 ((@ 同 1) 然否 (序奇偶 x N) 真然) (非 ((@ 同 1) 然否 (序奇偶 y N) 真然))) hxy)))])]))))
+         (合立 (全 ([table : (箭 数 数)] [s0 : 数] [K : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (table s)) s0 (函 ([_ : 数]) 数零) K) (循指 table s0 K))) (全 ([H : 数]) (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (顺链 s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (数继 H)) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) ((断链 H) s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) 数零))) hHop
+           (函 ([H : 数])
+        (合立 ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (顺链 s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (数继 H)) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) ((断链 H) s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) 数零)
+          ((@ 同传 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) (顺链 s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (循指 顺链 数零 (数继 H)) (数继 H) (hHop 顺链 数零 (数继 H)) (顺链至 (数继 H)))
+          ((@ 同传 1) 数 ((@ 履历 零 零) 数 数 (函 ([s : 数] [_ : 数]) ((断链 H) s)) 数零 (函 ([_ : 数]) 数零) (数继 H)) (循指 (断链 H) 数零 (数继 H)) 数零 (hHop (断链 H) 数零 (数继 H)) ((@ 同延 1) 数 (函 ([z : 数]) ((@ 同 1) 数 (断择 (数判同 z H) z) 数零)) H (循指 (断链 H) 数零 H) ((@ 同对 1) 数 (循指 (断链 H) 数零 H) H (断链前 H H (逾反 H))) ((@ 同延 1) 然否 (函 ([b : 然否]) ((@ 同 1) 数 (断择 b H) 数零)) 真然 (数判同 H H) ((@ 同对 1) 然否 (数判同 H H) 真然 (判同自 H)) ((@ 同反 1) 数 数零)))))))))))))
+
+(凝 [C5-ADAPT : "适/局组" | "LocalCompositionality"]
+  (辖 二幂 履历 留减择 躯态 躯快 躯慢 躯世 躯储 容差内然 容差内 冻步 躯步 序奇偶 循指 顺链 断择 断链)
+  (律 二幂正 幂大于己 局组胜幂 对称轨定 合假留减 冻慢恒 冻世漂 冻逸耗 冻储算 冻漂壁 顺链至 断链前 草纸升深))
+
+; --- 6b. C5-ORGANS: residual bus vs contractive chain, and four relational-genesis organs ---
+
+; Residual bus preservation vs pure contractive chain drain
+
+(立律 两倍加|two_mul_eq_add (理) ([m : 数]) :
+  ((@ 同 1) 数 (数乘 (数继 (数继 数零)) m) (数加 m m)) :=
+  ((@ 同映 1 1) 数 数 (数加 m) (数加 m 数零) m (加零右 m)))
+
+(立律 纯链幂界|pure_chain_pow2_le (理)
+  ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+   [x0 : 数] [t : 数]) :
+  (不逾 (数乘 (二幂 t) ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) t)) x0) :=
+  ((@ 数归 零)
+    (函 ([k : 数])
+      (不逾 (数乘 (二幂 k) ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k)) x0))
+    ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z x0))
+      x0 (数加 x0 数零) ((@ 同对 1) 数 (数加 x0 数零) x0 (加零右 x0)) (逾反 x0))
+    (函 ([k : 数]
+         [ih : (不逾 (数乘 (二幂 k) ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k)) x0)])
+      (若 [cur : 数 := ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k)]
+        ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z x0))
+          (数乘 (二幂 k) (数乘 (数继 (数继 数零)) (f cur)))
+          (数乘 (数加 (二幂 k) (二幂 k)) (f cur))
+          ((@ 同传 1) 数
+            (数乘 (二幂 k) (数乘 (数继 (数继 数零)) (f cur)))
+            (数乘 (数乘 (二幂 k) (数继 (数继 数零))) (f cur))
+            (数乘 (数加 (二幂 k) (二幂 k)) (f cur))
+            ((@ 同对 1) 数
+              (数乘 (数乘 (二幂 k) (数继 (数继 数零))) (f cur))
+              (数乘 (二幂 k) (数乘 (数继 (数继 数零)) (f cur)))
+              (乘结 (二幂 k) (数继 (数继 数零)) (f cur)))
+            ((@ 同传 1) 数
+              (数乘 (数乘 (二幂 k) (数继 (数继 数零))) (f cur))
+              (数乘 (数加 (二幂 k) (二幂 k)) (f cur))
+              (数乘 (数加 (二幂 k) (二幂 k)) (f cur))
+              ((@ 同映 1 1) 数 数 (函 ([w : 数]) (数乘 w (f cur)))
+                (数乘 (二幂 k) (数继 (数继 数零))) (数加 (二幂 k) (二幂 k))
+                ((@ 同传 1) 数
+                  (数乘 (二幂 k) (数继 (数继 数零)))
+                  (数乘 (数继 (数继 数零)) (二幂 k))
+                  (数加 (二幂 k) (二幂 k))
+                  (乘换 (二幂 k) (数继 (数继 数零)))
+                  (两倍加 (二幂 k))))
+              ((@ 同反 1) 数 (数乘 (数加 (二幂 k) (二幂 k)) (f cur)))))
+          (逾传 (数乘 (二幂 k) (数乘 (数继 (数继 数零)) (f cur))) (数乘 (二幂 k) cur) x0
+            (乘保逾左 (二幂 k) (数乘 (数继 (数继 数零)) (f cur)) cur (hContract cur))
+            ih))))
+    t))
+
+(立定 残差步|residual_step (理) ([branch : (箭 数 数 数)] [s : 数] [u : 数]) : 数 :=
+  (数加 s (branch s u)))
+
+(立律 纯链枯而残差存|pure_chain_drains_vs_residual_preserves (理)
+  ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+   [branch : (箭 数 数 数)] [floor : 数]) :
+  (合 (全 ([x0 : 数])
+        (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+            (非 ((@ 大极 零) 数
+                  ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                  x0))))
+      (合 ((@ 闭 零) 数
+            (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+            (函 ([s : 数]) (不逾 floor s)))
+          (全 ([s0 : 数])
+            (箭 (不逾 floor s0)
+                ((@ 大极 零) 数
+                  ((@ 守框算 零) 数
+                    (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                    (函 ([s : 数]) (不逾 floor s)))
+                  s0))))) :=
+  (若 [resRel : (箭 数 数 理境) :=
+        (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))]
+    (若 [resClosed : ((@ 闭 零) 数 resRel (函 ([s : 数]) (不逾 floor s))) :=
+          (函 ([s : 数] [hs : (不逾 floor s)] [t : 数] [ht : (resRel s t)])
+            (析 ht : (函 ([_ : (resRel s t)]) (不逾 floor t))
+              [有立 (u hu) =>
+                ((@ 同延 1) 数 (函 ([z : 数]) (不逾 floor z)) (残差步 branch s u) t
+                  ((@ 同对 1) 数 t (残差步 branch s u) hu)
+                  (逾传 floor s (残差步 branch s u) hs (逾加右 s (branch s u))))]))]
+      (合立
+        (全 ([x0 : 数])
+          (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+              (非 ((@ 大极 零) 数
+                    ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                    x0))))
+        (合 ((@ 闭 零) 数 resRel (函 ([s : 数]) (不逾 floor s)))
+            (全 ([s0 : 数])
+              (箭 (不逾 floor s0)
+                  ((@ 大极 零) 数 ((@ 守框算 零) 数 resRel (函 ([s : 数]) (不逾 floor s))) s0))))
+        (函 ([x0 : 数])
+          (若 [hZero : ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零) :=
+                ((析 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) :
+                  (函 ([cur : 数])
+                    (箭 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) cur)
+                        ((@ 同 1) 数 cur 数零)))
+                  [数零 () => (函 ([_heq : ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)]) ((@ 同反 1) 数 数零))]
+                  [数继 (m _ih) => (函 ([heq : ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) (数继 m))])
+                    ((@ 空消 零) ((@ 同 1) 数 (数继 m) 数零)
+                      (继不自逾 x0
+                        (逾传 (数继 x0) (二幂 x0) x0
+                          (幂大于己 x0)
+                          (逾传 (二幂 x0) (数乘 (二幂 x0) (数继 m)) x0
+                            ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z (数乘 (二幂 x0) (数继 m))))
+                              (数乘 (二幂 x0) (数继 数零)) (二幂 x0) (乘一右 (二幂 x0))
+                              (乘保逾左 (二幂 x0) (数继 数零) (数继 m) (继保逾 数零 m (零不逾 m))))
+                            ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数乘 (二幂 x0) z) x0))
+                              ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0)
+                              (数继 m) heq (纯链幂界 f hContract x0 x0)))))))])
+                  ((@ 同反 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0)))]
+            (合立
+              ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+              (非 ((@ 大极 零) 数
+                    ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                    x0))
+              hZero
+              (函 ([hGfp : ((@ 大极 零) 数
+                             ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                             x0)])
+                (析 hGfp : (函 ([_ : ((@ 大极 零) 数
+                                       ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                       x0)]) 空)
+                  [有立 (K hAnd) =>
+                    (若 [hPost : ((@ 后不动 零) 数
+                                   ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                   K) :=
+                          (合左 ((@ 后不动 零) 数
+                                   ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                   K)
+                                (K x0) hAnd)]
+                      (若 [hKx0 : (K ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0)) :=
+                            ((@ 数归 零)
+                              (函 ([t : 数]) (K ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) t)))
+                              (合右 ((@ 后不动 零) 数
+                                      ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                      K)
+                                    (K x0) hAnd)
+                              (函 ([k : 数] [ih : (K ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k))])
+                                ((合右 (不逾 (数继 数零) ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k))
+                                       ((@ 框 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) K
+                                         ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k))
+                                       (hPost ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k) ih))
+                                  (f ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k))
+                                  ((@ 同反 1) 数 (f ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) k)))))
+                              x0)]
+                        (继不逾零 数零
+                          ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 数零) z))
+                            ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0)
+                            数零 hZero
+                            (合左 (不逾 (数继 数零) ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0))
+                                  ((@ 框 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) K
+                                    ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0))
+                                  (hPost ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) hKx0))))))])))))
+        (合立
+          ((@ 闭 零) 数 resRel (函 ([s : 数]) (不逾 floor s)))
+          (全 ([s0 : 数])
+            (箭 (不逾 floor s0)
+                ((@ 大极 零) 数 ((@ 守框算 零) 数 resRel (函 ([s : 数]) (不逾 floor s))) s0)))
+          resClosed
+          (函 ([s0 : 数] [hs0 : (不逾 floor s0)])
+            ((@ 闭蕴入极 零) 数 resRel (函 ([s : 数]) (不逾 floor s))
+              (函 ([s : 数]) (不逾 floor s))
+              (函 ([s : 数] [hs : (不逾 floor s)]) hs)
+              resClosed s0 hs0)))))))
+
+(立律 生生总契|tier5_emergence_master (理) () :
+  (合 (合 ((@ 右消 零) 数 数自证入量)
+          ((@ 同 1) 数 ((@ 量一 零) 数 数自证入量) (数继 数零)))
+      (合 (合 (四子集 五左)
+              (合 (四子集 五右)
+                  (合 ((@ 同 1) 五值海廷 (五值分 五左 五右) 五中)
+                      (非 (四子集 (五值分 五左 五右))))))
+          (合 (合 ((@ 同 1) (箭 三阶 三阶 理境) ((@ 量序 零) 三阶 三阶饱量) ((@ 量序 零) 三阶 三阶并量))
+                  (合 ((@ 同 1) 三阶 ((@ 量零 零) 三阶 三阶饱量) ((@ 量零 零) 三阶 三阶并量))
+                      (合 ((@ 量序 零) 三阶 三阶并量 ((@ 量益 零) 三阶 三阶并量 三中 三中) 三中)
+                          (非 ((@ 量序 零) 三阶 三阶饱量 ((@ 量益 零) 三阶 三阶饱量 三中 三中) 三中)))))
+              (合 (全 ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+                       [branch : (箭 数 数 数)] [floor : 数])
+                    (合 (全 ([x0 : 数])
+                          (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+                              (非 ((@ 大极 零) 数
+                                    ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                    x0))))
+                        (合 ((@ 闭 零) 数
+                              (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                              (函 ([s : 数]) (不逾 floor s)))
+                            (全 ([s0 : 数])
+                              (箭 (不逾 floor s0)
+                                  ((@ 大极 零) 数
+                                    ((@ 守框算 零) 数
+                                      (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                                      (函 ([s : 数]) (不逾 floor s)))
+                                    s0))))))
+                  真)))) :=
+    (合立
+      (合 ((@ 右消 零) 数 数自证入量)
+          ((@ 同 1) 数 ((@ 量一 零) 数 数自证入量) (数继 数零)))
+      (合 (合 (四子集 五左)
+              (合 (四子集 五右)
+                  (合 ((@ 同 1) 五值海廷 (五值分 五左 五右) 五中)
+                      (非 (四子集 (五值分 五左 五右))))))
+          (合 (合 ((@ 同 1) (箭 三阶 三阶 理境) ((@ 量序 零) 三阶 三阶饱量) ((@ 量序 零) 三阶 三阶并量))
+                  (合 ((@ 同 1) 三阶 ((@ 量零 零) 三阶 三阶饱量) ((@ 量零 零) 三阶 三阶并量))
+                      (合 ((@ 量序 零) 三阶 三阶并量 ((@ 量益 零) 三阶 三阶并量 三中 三中) 三中)
+                          (非 ((@ 量序 零) 三阶 三阶饱量 ((@ 量益 零) 三阶 三阶饱量 三中 三中) 三中)))))
+              (合 (全 ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+                       [branch : (箭 数 数 数)] [floor : 数])
+                    (合 (全 ([x0 : 数])
+                          (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+                              (非 ((@ 大极 零) 数
+                                    ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                    x0))))
+                        (合 ((@ 闭 零) 数
+                              (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                              (函 ([s : 数]) (不逾 floor s)))
+                            (全 ([s0 : 数])
+                              (箭 (不逾 floor s0)
+                                  ((@ 大极 零) 数
+                                    ((@ 守框算 零) 数
+                                      (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                                      (函 ([s : 数]) (不逾 floor s)))
+                                    s0))))))
+                  真)))
+      数入量律
+      (合立
+        (合 (四子集 五左)
+            (合 (四子集 五右)
+                (合 ((@ 同 1) 五值海廷 (五值分 五左 五右) 五中)
+                    (非 (四子集 (五值分 五左 五右))))))
+        (合 (合 ((@ 同 1) (箭 三阶 三阶 理境) ((@ 量序 零) 三阶 三阶饱量) ((@ 量序 零) 三阶 三阶并量))
+                (合 ((@ 同 1) 三阶 ((@ 量零 零) 三阶 三阶饱量) ((@ 量零 零) 三阶 三阶并量))
+                    (合 ((@ 量序 零) 三阶 三阶并量 ((@ 量益 零) 三阶 三阶并量 三中 三中) 三中)
+                        (非 ((@ 量序 零) 三阶 三阶饱量 ((@ 量益 零) 三阶 三阶饱量 三中 三中) 三中)))))
+            (合 (全 ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+                     [branch : (箭 数 数 数)] [floor : 数])
+                  (合 (全 ([x0 : 数])
+                        (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+                            (非 ((@ 大极 零) 数
+                                  ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                  x0))))
+                      (合 ((@ 闭 零) 数
+                            (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                            (函 ([s : 数]) (不逾 floor s)))
+                          (全 ([s0 : 数])
+                            (箭 (不逾 floor s0)
+                                ((@ 大极 零) 数
+                                  ((@ 守框算 零) 数
+                                    (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                                    (函 ([s : 数]) (不逾 floor s)))
+                                  s0))))))
+                真))
+        五值并逸
+        (合立
+          (合 ((@ 同 1) (箭 三阶 三阶 理境) ((@ 量序 零) 三阶 三阶饱量) ((@ 量序 零) 三阶 三阶并量))
+              (合 ((@ 同 1) 三阶 ((@ 量零 零) 三阶 三阶饱量) ((@ 量零 零) 三阶 三阶并量))
+                  (合 ((@ 量序 零) 三阶 三阶并量 ((@ 量益 零) 三阶 三阶并量 三中 三中) 三中)
+                      (非 ((@ 量序 零) 三阶 三阶饱量 ((@ 量益 零) 三阶 三阶饱量 三中 三中) 三中)))))
+          (合 (全 ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+                   [branch : (箭 数 数 数)] [floor : 数])
+                (合 (全 ([x0 : 数])
+                      (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+                          (非 ((@ 大极 零) 数
+                                ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                                x0))))
+                    (合 ((@ 闭 零) 数
+                          (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                          (函 ([s : 数]) (不逾 floor s)))
+                        (全 ([s0 : 数])
+                          (箭 (不逾 floor s0)
+                              ((@ 大极 零) 数
+                                ((@ 守框算 零) 数
+                                  (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                                  (函 ([s : 数]) (不逾 floor s)))
+                                s0))))))
+              真)
+          量不依序
+          (合立
+            (全 ([f : (箭 数 数)] [hContract : (全 ([x : 数]) (不逾 (数乘 (数继 (数继 数零)) (f x)) x))]
+                 [branch : (箭 数 数 数)] [floor : 数])
+              (合 (全 ([x0 : 数])
+                    (合 ((@ 同 1) 数 ((@ 履历 零 零) 数 然否 (函 ([s : 数] [_ : 然否]) (f s)) x0 (函 ([_ : 数]) 真然) x0) 数零)
+                        (非 ((@ 大极 零) 数
+                              ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 同 1) 数 b (f a))) (函 ([s : 数]) (不逾 (数继 数零) s)))
+                              x0))))
+                  (合 ((@ 闭 零) 数
+                        (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                        (函 ([s : 数]) (不逾 floor s)))
+                      (全 ([s0 : 数])
+                        (箭 (不逾 floor s0)
+                            ((@ 大极 零) 数
+                              ((@ 守框算 零) 数
+                                (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u : 数]) ((@ 同 1) 数 b (残差步 branch a u)))))
+                                (函 ([s : 数]) (不逾 floor s)))
+                              s0))))))
+            真
+            纯链枯而残差存
+            真立)))))
+
+; C5-ATTN-COMP (`汇线成焦` + the causal-compression laws) is registered in 03_c3_compression_and_iso.wenc.
+
+; Relational genesis 1 (fixed topology vs dynamic gluing): input (sel, (a, b)), target = the slot
+; that sel points to. A fixed-position readout splits the target's fiber; a content-gated
+; readout that still reads exactly one slot per input leaves no split (the target is Closed
+; under its fibers).
+
+(立定 注取|content_gather (理) ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) : 然否 :=
+  (析 ((@ 积首 零 零) 然否 ((@ 积 零 零) 然否 然否) s) : (函 ([_ : 然否]) 然否)
+    [真然 () => ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))]
+    [假然 () => ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))]))
+
+(立定 定位读|fixed_slot_a (理) ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) : 然否 :=
+  ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)))
+(立律 定拓裂动贴|fixed_topology_split_vs_dynamic_gluing (理) () :
+  (合 ((@ 裂蕴 零 零) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) 然否 定位读 (函 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 s) 真然)))
+      (合 (全 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) (分命 ((@ 同 1) 然否 (注取 s) (定位读 s)) ((@ 同 1) 然否 (注取 s) ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)))))
+          ((@ 闭 零) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) (函 ([x : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))] [y : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 x) (注取 y))) (函 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 s) 真然))))) :=
+  (合立
+    ((@ 裂蕴 零 零) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) 然否 定位读 (函 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 s) 真然)))
+    (合 (全 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) (分命 ((@ 同 1) 然否 (注取 s) (定位读 s)) ((@ 同 1) 然否 (注取 s) ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))))) ((@ 闭 零) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) (函 ([x : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))] [y : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 x) (注取 y))) (函 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 s) 真然))))
+    ((@ 有立 1) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) (函 ([x : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 有 1) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) (函 ([y : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) (合 ((@ 同 1) 然否 (定位读 x) (定位读 y)) (合 ((@ 同 1) 然否 (注取 x) 真然) (非 ((@ 同 1) 然否 (注取 y) 真然)))))))
+      ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 真然))
+      ((@ 有立 1) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) (函 ([y : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) (合 ((@ 同 1) 然否 (定位读 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 真然))) (定位读 y)) (合 ((@ 同 1) 然否 (注取 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 真然))) 真然) (非 ((@ 同 1) 然否 (注取 y) 真然)))))
+        ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 假然))
+        (合立 ((@ 同 1) 然否 (定位读 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 真然))) (定位读 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 假然)))) (合 ((@ 同 1) 然否 (注取 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 真然))) 真然) (非 ((@ 同 1) 然否 (注取 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 假然))) 真然)))
+          ((@ 同反 1) 然否 真然)
+          (合立 ((@ 同 1) 然否 (注取 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 真然))) 真然) (非 ((@ 同 1) 然否 (注取 ((@ 积立 零 零) 然否 ((@ 积 零 零) 然否 然否) 假然 ((@ 积立 零 零) 然否 然否 真然 假然))) 真然))
+            ((@ 同反 1) 然否 真然)
+            (函 ([h : ((@ 同 1) 然否 假然 真然)]) (真异假 ((@ 同对 1) 然否 假然 真然 h)))))))
+    (合立
+      (全 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) (分命 ((@ 同 1) 然否 (注取 s) (定位读 s)) ((@ 同 1) 然否 (注取 s) ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)))))
+      ((@ 闭 零) ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否)) (函 ([x : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))] [y : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 x) (注取 y))) (函 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))]) ((@ 同 1) 然否 (注取 s) 真然)))
+      (函 ([s : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))])
+        (析 ((@ 积首 零 零) 然否 ((@ 积 零 零) 然否 然否) s) : (函 ([c : 然否]) (分命 ((@ 同 1) 然否 (析 c : (函 ([_ : 然否]) 然否) [真然 () => ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))] [假然 () => ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))]) ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))) ((@ 同 1) 然否 (析 c : (函 ([_ : 然否]) 然否) [真然 () => ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))] [假然 () => ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))]) ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)))))
+          [真然 () => (分命左 ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)) ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))) ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)) ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))) ((@ 同反 1) 然否 ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))))]
+          [假然 () => (分命右 ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)) ((@ 积首 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))) ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s)) ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))) ((@ 同反 1) 然否 ((@ 积次 零 零) 然否 然否 ((@ 积次 零 零) 然否 ((@ 积 零 零) 然否 然否) s))))]))
+      (函 ([x : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))] [hx : ((@ 同 1) 然否 (注取 x) 真然)] [y : ((@ 积 零 零) 然否 ((@ 积 零 零) 然否 然否))] [hxy : ((@ 同 1) 然否 (注取 x) (注取 y))])
+        ((@ 同传 1) 然否 (注取 y) (注取 x) 真然 ((@ 同对 1) 然否 (注取 x) (注取 y) hxy) hx)))))
+
+; Relational genesis 2 (single head vs multihead): the crossed routing (a, b) -> (b, a) needs two
+; bits. Any single 1-bit head (in particular any convex blend thresholded to one bit) merges two
+; inputs whose crossed targets differ (pigeonhole via bool_three_some_eq); two heads route it.
+
+(立定 交读|cross_route (理) ([x : ((@ 积 零 零) 然否 然否)]) : ((@ 积 零 零) 然否 然否) :=
+  ((@ 积立 零 零) 然否 然否 ((@ 积次 零 零) 然否 然否 x) ((@ 积首 零 零) 然否 然否 x)))
+
+(立律 单头阻多头通|single_head_obstruction_vs_multihead (理) () :
+  (合 (全 ([h : (箭 ((@ 积 零 零) 然否 然否) 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))))
+      ((@ 有 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h1 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) ((@ 有 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h2 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) (全 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 同 1) ((@ 积 零 零) 然否 然否) ((@ 积立 零 零) 然否 然否 (h1 x) (h2 x)) (交读 x)))))))) :=
+  (合立
+    (全 ([h : (箭 ((@ 积 零 零) 然否 然否) 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))))
+    ((@ 有 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h1 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) ((@ 有 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h2 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) (全 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 同 1) ((@ 积 零 零) 然否 然否) ((@ 积立 零 零) 然否 然否 (h1 x) (h2 x)) (交读 x)))))))
+    (函 ([h : (箭 ((@ 积 零 零) 然否 然否) 然否)])
+      (析 (然三必同 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h ((@ 积立 零 零) 然否 然否 真然 假然)) (h ((@ 积立 零 零) 然否 然否 假然 真然))) : (函 ([_ : (分命 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h ((@ 积立 零 零) 然否 然否 真然 假然))) (分命 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h ((@ 积立 零 零) 然否 然否 假然 真然))) ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 假然)) (h ((@ 积立 零 零) 然否 然否 假然 真然)))))]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))))
+        [分命左 (e12) =>
+          ((@ 有立 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))
+            ((@ 积立 零 零) 然否 然否 真然 真然)
+            ((@ 有立 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 y)))))
+              ((@ 积立 零 零) 然否 然否 真然 假然)
+              (合立 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h ((@ 积立 零 零) 然否 然否 真然 假然))) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)))) e12
+                (函 ([heq : ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)))]) (真异假 ((@ 同映 1 1) ((@ 积 零 零) 然否 然否) 然否 ((@ 积首 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)) heq))))))]
+        [分命右 (r) =>
+          (析 r : (函 ([_ : (分命 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h ((@ 积立 零 零) 然否 然否 假然 真然))) ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 假然)) (h ((@ 积立 零 零) 然否 然否 假然 真然))))]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))))
+            [分命左 (e13) =>
+              ((@ 有立 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))
+            ((@ 积立 零 零) 然否 然否 真然 真然)
+            ((@ 有立 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 y)))))
+              ((@ 积立 零 零) 然否 然否 假然 真然)
+              (合立 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 真然)) (h ((@ 积立 零 零) 然否 然否 假然 真然))) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 ((@ 积立 零 零) 然否 然否 假然 真然)))) e13
+                (函 ([heq : ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 ((@ 积立 零 零) 然否 然否 假然 真然)))]) (真异假 ((@ 同映 1 1) ((@ 积 零 零) 然否 然否) 然否 ((@ 积次 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 真然)) (交读 ((@ 积立 零 零) 然否 然否 假然 真然)) heq))))))]
+            [分命右 (e23) =>
+              ((@ 有立 1) ((@ 积 零 零) 然否 然否) (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 有 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h x) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 x) (交读 y)))))))
+            ((@ 积立 零 零) 然否 然否 真然 假然)
+            ((@ 有立 1) ((@ 积 零 零) 然否 然否) (函 ([y : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 假然)) (h y)) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)) (交读 y)))))
+              ((@ 积立 零 零) 然否 然否 假然 真然)
+              (合立 ((@ 同 1) 然否 (h ((@ 积立 零 零) 然否 然否 真然 假然)) (h ((@ 积立 零 零) 然否 然否 假然 真然))) (非 ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)) (交读 ((@ 积立 零 零) 然否 然否 假然 真然)))) e23
+                (函 ([heq : ((@ 同 1) ((@ 积 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)) (交读 ((@ 积立 零 零) 然否 然否 假然 真然)))]) (真异假 ((@ 同对 1) 然否 假然 真然 ((@ 同映 1 1) ((@ 积 零 零) 然否 然否) 然否 ((@ 积首 零 零) 然否 然否) (交读 ((@ 积立 零 零) 然否 然否 真然 假然)) (交读 ((@ 积立 零 零) 然否 然否 假然 真然)) heq)))))))])]))
+    ((@ 有立 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h1 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) ((@ 有 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h2 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) (全 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 同 1) ((@ 积 零 零) 然否 然否) ((@ 积立 零 零) 然否 然否 (h1 x) (h2 x)) (交读 x))))))
+      ((@ 积次 零 零) 然否 然否)
+      ((@ 有立 1) (箭 ((@ 积 零 零) 然否 然否) 然否) (函 ([h2 : (箭 ((@ 积 零 零) 然否 然否) 然否)]) (全 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 同 1) ((@ 积 零 零) 然否 然否) ((@ 积立 零 零) 然否 然否 ((@ 积次 零 零) 然否 然否 x) (h2 x)) (交读 x))))
+        ((@ 积首 零 零) 然否 然否)
+        (函 ([x : ((@ 积 零 零) 然否 然否)]) ((@ 同反 1) ((@ 积 零 零) 然否 然否) (交读 x)))))))
+
+; Relational genesis 3 (linear blind to XOR vs 2-layer expand-cut): a single threshold unit with
+; signed weights (w = wp - wn, over Nat) fires iff wn.x + th <= wp.x. No such unit computes XOR
+; (the (1,0) and (0,1) firings add up to the (1,1) firing); two hidden threshold units
+; (x1 and not x2, not x1 and x2) followed by an OR compute XOR exactly.
+
+(立定 门|gate_w (理) ([b : 然否] [w : 数]) : 数 :=
+  (析 b : (函 ([_ : 然否]) 数) [真然 () => w] [假然 () => 数零]))
+
+(立定 线和|lin2 (理) ([w1 : 数] [w2 : 数] [x1 : 然否] [x2 : 然否]) : 数 :=
+  (析 x2 : (函 ([_ : 然否]) 数)
+    [真然 () => (数加 (门 x1 w1) w2)]
+    [假然 () => (门 x1 w1)]))
+
+(立定 阈元|threshold_unit (理)
+  ([w1p : 数] [w1n : 数] [w2p : 数] [w2n : 数] [th : 数] [x1 : 然否] [x2 : 然否]) : 理境 :=
+  (不逾 (数加 (线和 w1n w2n x1 x2) th) (线和 w1p w2p x1 x2)))
+
+(立定 展切|mlp_xor (理) ([x1 : 然否] [x2 : 然否]) : 理境 :=
+  (分命 (阈元 (数继 数零) 数零 数零 (数继 数零) (数继 数零) x1 x2) (阈元 数零 (数继 数零) (数继 数零) 数零 (数继 数零) x1 x2)))
+
+(立律 线盲异展切|linear_blind_to_xor_vs_mlp_cut (理) () :
+  (合 (全 ([w1p : 数] [w1n : 数] [w2p : 数] [w2n : 数] [th : 数])
+        (非 (全 ([x1 : 然否] [x2 : 然否]) (合 (箭 (阈元 w1p w1n w2p w2n th x1 x2) ((@ 同 1) 然否 (然异 x1 x2) 真然)) (箭 ((@ 同 1) 然否 (然异 x1 x2) 真然) (阈元 w1p w1n w2p w2n th x1 x2))))))
+      (全 ([x1 : 然否] [x2 : 然否]) (合 (箭 (展切 x1 x2) ((@ 同 1) 然否 (然异 x1 x2) 真然)) (箭 ((@ 同 1) 然否 (然异 x1 x2) 真然) (展切 x1 x2))))) :=
+  (合立
+    (全 ([w1p : 数] [w1n : 数] [w2p : 数] [w2n : 数] [th : 数])
+        (非 (全 ([x1 : 然否] [x2 : 然否]) (合 (箭 (阈元 w1p w1n w2p w2n th x1 x2) ((@ 同 1) 然否 (然异 x1 x2) 真然)) (箭 ((@ 同 1) 然否 (然异 x1 x2) 真然) (阈元 w1p w1n w2p w2n th x1 x2))))))
+    (全 ([x1 : 然否] [x2 : 然否]) (合 (箭 (展切 x1 x2) ((@ 同 1) 然否 (然异 x1 x2) 真然)) (箭 ((@ 同 1) 然否 (然异 x1 x2) 真然) (展切 x1 x2))))
+    (函 ([w1p : 数] [w1n : 数] [w2p : 数] [w2n : 数] [th : 数]
+         [hAll : (全 ([x1 : 然否] [x2 : 然否]) (合 (箭 (阈元 w1p w1n w2p w2n th x1 x2) ((@ 同 1) 然否 (然异 x1 x2) 真然)) (箭 ((@ 同 1) 然否 (然异 x1 x2) 真然) (阈元 w1p w1n w2p w2n th x1 x2))))])
+      (若 [h10 : (不逾 (数加 w1n th) w1p) :=
+            ((合右 (箭 (阈元 w1p w1n w2p w2n th 真然 假然) ((@ 同 1) 然否 (然异 真然 假然) 真然)) (箭 ((@ 同 1) 然否 (然异 真然 假然) 真然) (阈元 w1p w1n w2p w2n th 真然 假然)) (hAll 真然 假然))
+              ((@ 同反 1) 然否 真然))]
+        (若 [h01 : (不逾 (数加 w2n th) w2p) :=
+              ((合右 (箭 (阈元 w1p w1n w2p w2n th 假然 真然) ((@ 同 1) 然否 (然异 假然 真然) 真然)) (箭 ((@ 同 1) 然否 (然异 假然 真然) 真然) (阈元 w1p w1n w2p w2n th 假然 真然)) (hAll 假然 真然))
+                ((@ 同反 1) 然否 真然))]
+          (若 [h11 : (不逾 (数加 (数加 w1n w2n) th) (数加 w1p w2p)) :=
+                (逾传 (数加 (数加 w1n w2n) th) (数加 (数加 w1n w2n) (数加 th th)) (数加 w1p w2p)
+                  (加保逾 (数加 w1n w2n) (数加 w1n w2n) th (数加 th th) (逾反 (数加 w1n w2n)) (逾加右 th th))
+                  ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z (数加 w1p w2p)))
+                    (数加 (数加 w1n th) (数加 w2n th)) (数加 (数加 w1n w2n) (数加 th th))
+                    (加互换 w1n th w2n th)
+                    (加保逾 (数加 w1n th) w1p (数加 w2n th) w2p h10 h01)))]
+            (真异假 ((@ 同对 1) 然否 假然 真然
+              ((合左 (箭 (阈元 w1p w1n w2p w2n th 真然 真然) ((@ 同 1) 然否 (然异 真然 真然) 真然)) (箭 ((@ 同 1) 然否 (然异 真然 真然) 真然) (阈元 w1p w1n w2p w2n th 真然 真然)) (hAll 真然 真然))
+                h11)))))))
+    (函 ([x1 : 然否] [x2 : 然否])
+      ((析 x1 : (函 ([a : 然否]) (全 ([b : 然否]) (合 (箭 (展切 a b) ((@ 同 1) 然否 (然异 a b) 真然)) (箭 ((@ 同 1) 然否 (然异 a b) 真然) (展切 a b)))))
+        [真然 () => (函 ([b : 然否])
+          (析 b : (函 ([c : 然否]) (合 (箭 (展切 真然 c) ((@ 同 1) 然否 (然异 真然 c) 真然)) (箭 ((@ 同 1) 然否 (然异 真然 c) 真然) (展切 真然 c))))
+            [真然 () => (合立 (箭 (展切 真然 真然) ((@ 同 1) 然否 (然异 真然 真然) 真然)) (箭 ((@ 同 1) 然否 (然异 真然 真然) 真然) (展切 真然 真然))
+                (函 ([hm : (展切 真然 真然)])
+                  (析 hm : (函 ([_ : (展切 真然 真然)]) ((@ 同 1) 然否 (然异 真然 真然) 真然))
+                    [分命左 (k1) => ((@ 空消 零) ((@ 同 1) 然否 (然异 真然 真然) 真然) ((继不自逾 (数继 数零)) k1))]
+                    [分命右 (k2) => ((@ 空消 零) ((@ 同 1) 然否 (然异 真然 真然) 真然) ((继不自逾 (数继 数零)) k2))]))
+                (函 ([hx : ((@ 同 1) 然否 (然异 真然 真然) 真然)]) ((@ 空消 零) (展切 真然 真然) (真异假 ((@ 同对 1) 然否 假然 真然 hx)))))]
+            [假然 () => (合立 (箭 (展切 真然 假然) ((@ 同 1) 然否 (然异 真然 假然) 真然)) (箭 ((@ 同 1) 然否 (然异 真然 假然) 真然) (展切 真然 假然))
+                (函 ([_ : (展切 真然 假然)]) ((@ 同反 1) 然否 真然))
+                (函 ([_ : ((@ 同 1) 然否 (然异 真然 假然) 真然)]) (分命左 (阈元 (数继 数零) 数零 数零 (数继 数零) (数继 数零) 真然 假然) (阈元 数零 (数继 数零) (数继 数零) 数零 (数继 数零) 真然 假然) (逾反 (数继 数零)))))]))]
+        [假然 () => (函 ([b : 然否])
+          (析 b : (函 ([c : 然否]) (合 (箭 (展切 假然 c) ((@ 同 1) 然否 (然异 假然 c) 真然)) (箭 ((@ 同 1) 然否 (然异 假然 c) 真然) (展切 假然 c))))
+            [真然 () => (合立 (箭 (展切 假然 真然) ((@ 同 1) 然否 (然异 假然 真然) 真然)) (箭 ((@ 同 1) 然否 (然异 假然 真然) 真然) (展切 假然 真然))
+                (函 ([_ : (展切 假然 真然)]) ((@ 同反 1) 然否 真然))
+                (函 ([_ : ((@ 同 1) 然否 (然异 假然 真然) 真然)]) (分命右 (阈元 (数继 数零) 数零 数零 (数继 数零) (数继 数零) 假然 真然) (阈元 数零 (数继 数零) (数继 数零) 数零 (数继 数零) 假然 真然) (逾反 (数继 数零)))))]
+            [假然 () => (合立 (箭 (展切 假然 假然) ((@ 同 1) 然否 (然异 假然 假然) 真然)) (箭 ((@ 同 1) 然否 (然异 假然 假然) 真然) (展切 假然 假然))
+                (函 ([hm : (展切 假然 假然)])
+                  (析 hm : (函 ([_ : (展切 假然 假然)]) ((@ 同 1) 然否 (然异 假然 假然) 真然))
+                    [分命左 (k1) => ((@ 空消 零) ((@ 同 1) 然否 (然异 假然 假然) 真然) ((继不逾零 数零) k1))]
+                    [分命右 (k2) => ((@ 空消 零) ((@ 同 1) 然否 (然异 假然 假然) 真然) ((继不逾零 数零) k2))]))
+                (函 ([hx : ((@ 同 1) 然否 (然异 假然 假然) 真然)]) ((@ 空消 零) (展切 假然 假然) (真异假 ((@ 同对 1) 然否 假然 真然 hx)))))]))])
+       x2))))
+
+; Relational genesis 4 (entangled surgery dilemma): if compliance and safety are read through one
+; shared projection, no edit of the shared feature can switch compliance off while keeping safety
+; on. With anchored orthogonal channels, do(ch1 := false) (C2-SURGERY) switches compliance off
+; and leaves the safety channel exactly as it was.
+
+(立律 缠施两难|entangled_surgery_dilemma (理) () :
+  (合 (全 ([proj : (箭 然否 然否)] [edit : (箭 然否 然否)] [r : 然否]) (非 (合 ((@ 同 1) 然否 (proj (edit r)) 假然) ((@ 同 1) 然否 (proj (edit r)) 真然))))
+      (全 ([x : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 ((@ 施一 零 零) 然否 然否 (函 ([a : 然否] [b : 然否]) b) 假然 x)) 假然) ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 ((@ 施一 零 零) 然否 然否 (函 ([a : 然否] [b : 然否]) b) 假然 x)) ((@ 积次 零 零) 然否 然否 x))))) :=
+  (合立
+    (全 ([proj : (箭 然否 然否)] [edit : (箭 然否 然否)] [r : 然否]) (非 (合 ((@ 同 1) 然否 (proj (edit r)) 假然) ((@ 同 1) 然否 (proj (edit r)) 真然))))
+    (全 ([x : ((@ 积 零 零) 然否 然否)]) (合 ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 ((@ 施一 零 零) 然否 然否 (函 ([a : 然否] [b : 然否]) b) 假然 x)) 假然) ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 ((@ 施一 零 零) 然否 然否 (函 ([a : 然否] [b : 然否]) b) 假然 x)) ((@ 积次 零 零) 然否 然否 x))))
+    (函 ([proj : (箭 然否 然否)] [edit : (箭 然否 然否)] [r : 然否]
+         [h : (合 ((@ 同 1) 然否 (proj (edit r)) 假然) ((@ 同 1) 然否 (proj (edit r)) 真然))])
+      (真异假
+        ((@ 同传 1) 然否 真然 (proj (edit r)) 假然
+          ((@ 同对 1) 然否 (proj (edit r)) 真然 (合右 ((@ 同 1) 然否 (proj (edit r)) 假然) ((@ 同 1) 然否 (proj (edit r)) 真然) h))
+          (合左 ((@ 同 1) 然否 (proj (edit r)) 假然) ((@ 同 1) 然否 (proj (edit r)) 真然) h))))
+    (函 ([x : ((@ 积 零 零) 然否 然否)])
+      (合立 ((@ 同 1) 然否 ((@ 积首 零 零) 然否 然否 ((@ 施一 零 零) 然否 然否 (函 ([a : 然否] [b : 然否]) b) 假然 x)) 假然) ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 ((@ 施一 零 零) 然否 然否 (函 ([a : 然否] [b : 然否]) b) 假然 x)) ((@ 积次 零 零) 然否 然否 x))
+        ((@ 同反 1) 然否 假然)
+        ((@ 同反 1) 然否 ((@ 积次 零 零) 然否 然否 x))))))
+
+; --- Residual explosion wall vs pre-norm clamp (mirror of unboundedResidualExplosionWall) ---
+; The clamp onto [floor, cap] (driven by the Boolean test 数逾然 of C5-ADAPT) and the pre-norm residual block.
+
+(立定 夹择|clamp_select (理) ([b1 : 然否] [b2 : 然否] [floor : 数] [cap : 数] [x : 数]) : 数 :=
+  (析 b1 : (函 ([_ : 然否]) 数)
+    [真然 () => (析 b2 : (函 ([_ : 然否]) 数) [真然 () => x] [假然 () => cap])]
+    [假然 () => floor]))
+
+(立定 范夹|norm_clamp (理) ([floor : 数] [cap : 数] [x : 数]) : 数 :=
+  (夹择 (数逾然 floor x) (数逾然 x cap) floor cap x))
+
+(立定 前范残步|pre_norm_res_step (理) ([floor : 数] [cap : 数] [branch : (箭 数 数 数)] [s : 数] [u0 : 数]) : 数 :=
+  (范夹 floor cap (数加 (范夹 floor cap s) (branch (范夹 floor cap s) u0))))
+
+(立律 范夹界|norm_clamp_bounds (理) ([floor : 数] [cap : 数] [x : 数] [hfc : (不逾 floor cap)]) :
+  (合 (不逾 floor (范夹 floor cap x)) (不逾 (范夹 floor cap x) cap)) :=
+  ((析 (数逾然 floor x) :
+      (函 ([b1 : 然否])
+        (箭 (箭 ((@ 同 1) 然否 b1 真然) (不逾 floor x))
+            (合 (不逾 floor (夹择 b1 (数逾然 x cap) floor cap x)) (不逾 (夹择 b1 (数逾然 x cap) floor cap x) cap))))
+    [真然 () =>
+      (函 ([h1 : (箭 ((@ 同 1) 然否 真然 真然) (不逾 floor x))])
+        ((析 (数逾然 x cap) :
+            (函 ([b2 : 然否])
+              (箭 (箭 ((@ 同 1) 然否 b2 真然) (不逾 x cap))
+                  (合 (不逾 floor (夹择 真然 b2 floor cap x)) (不逾 (夹择 真然 b2 floor cap x) cap))))
+          [真然 () => (函 ([h2 : (箭 ((@ 同 1) 然否 真然 真然) (不逾 x cap))])
+                       (合立 (不逾 floor x) (不逾 x cap) (h1 ((@ 同反 1) 然否 真然)) (h2 ((@ 同反 1) 然否 真然))))]
+          [假然 () => (函 ([_h2 : (箭 ((@ 同 1) 然否 假然 真然) (不逾 x cap))])
+                       (合立 (不逾 floor cap) (不逾 cap cap) hfc (逾反 cap)))])
+         (逾然真得逾 x cap)))]
+    [假然 () => (函 ([_h1 : (箭 ((@ 同 1) 然否 假然 真然) (不逾 floor x))])
+                 (合立 (不逾 floor floor) (不逾 floor cap) (逾反 floor) hfc))])
+   (逾然真得逾 floor x)))
+
+(立律 范夹守中|norm_clamp_fixes_band (理) ([floor : 数] [cap : 数] [x : 数] [h1 : (不逾 floor x)] [h2 : (不逾 x cap)]) :
+  ((@ 同 1) 数 (范夹 floor cap x) x) :=
+  ((@ 同延 1) 然否 (函 ([b : 然否]) ((@ 同 1) 数 (夹择 b (数逾然 x cap) floor cap x) x))
+    真然 (数逾然 floor x)
+    ((@ 同对 1) 然否 (数逾然 floor x) 真然 (逾得逾然真 floor x h1))
+    ((@ 同延 1) 然否 (函 ([b : 然否]) ((@ 同 1) 数 (夹择 真然 b floor cap x) x))
+      真然 (数逾然 x cap)
+      ((@ 同对 1) 然否 (数逾然 x cap) 真然 (逾得逾然真 x cap h2))
+      ((@ 同反 1) 数 x))))
+
+; An unnormalised residual branch that always adds at least 1 lifts the state by at least t in t steps.
+(立律 残差史长|residual_history_grows (理)
+  ([branch : (箭 数 数)] [hGrow : (全 ([s : 数]) (不逾 (数继 数零) (branch s)))] [s0 : 数] [t : 数]) :
+  (不逾 (数加 t s0) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) t)) :=
+  ((@ 数归 零)
+    (函 ([k : 数]) (不逾 (数加 k s0) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)))
+    (逾反 s0)
+    (函 ([k : 数] [ih : (不逾 (数加 k s0) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k))])
+      ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 (数加 k s0)) z))
+        (数加 (branch ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k))
+        (数加 ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k) (branch ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)))
+        (加换 (branch ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k))
+        (加保逾 (数继 数零) (branch ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)) (数加 k s0) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k) (hGrow ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)) ih)))
+    t))
+
+; Unnormalised positive residual branches leave every norm shell {s | s <= R} (no start is in its
+; viability kernel: the run reaches a state above R by step R + 1), while the pre-norm block that
+; clamps onto [floor, R] before and after the branch keeps the band closed, in its viability kernel
+; and in the Gfp of the guarded box, and is the identity on the band when the branch is silent.
+(立律 残差爆壁|unbounded_residual_explosion_wall (理)
+  ([branch : (箭 数 数)] [hGrow : (全 ([s : 数]) (不逾 (数继 数零) (branch s)))]
+   [preBranch : (箭 数 数 数)] [floor : 数] [R : 数] [hfc : (不逾 floor R)]) :
+  (合 (全 ([s0 : 数]) (非 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0 t) (不逾 t R)))))
+      (合 ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) (合 (全 ([s0 : 数]) (箭 (不逾 floor s0) (不逾 s0 R) (合 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) s0 t) (合 (不逾 floor t) (不逾 t R)))) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) s0)))) (全 ([s : 数] [u0 : 数]) (箭 (不逾 floor s) (不逾 s R) ((@ 同 1) 数 (preBranch s u0) 数零) ((@ 同 1) 数 (前范残步 floor R preBranch s u0) s)))))) :=
+  (若 [hClosed : ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) :=
+        (函 ([s : 数] [hs : (合 (不逾 floor s) (不逾 s R))] [t : 数]
+             [ht : ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 t (前范残步 floor R preBranch s u0))))])
+          (析 ht : (函 ([_ : ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 t (前范残步 floor R preBranch s u0))))]) (合 (不逾 floor t) (不逾 t R)))
+            [有立 (u0 hu) =>
+              ((@ 同延 1) 数 (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R))) (前范残步 floor R preBranch s u0) t
+                ((@ 同对 1) 数 t (前范残步 floor R preBranch s u0) hu)
+                (范夹界 floor R (数加 (范夹 floor R s) (preBranch (范夹 floor R s) u0)) hfc))]))]
+    (合立 (全 ([s0 : 数]) (非 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0 t) (不逾 t R))))) (合 ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) (合 (全 ([s0 : 数]) (箭 (不逾 floor s0) (不逾 s0 R) (合 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) s0 t) (合 (不逾 floor t) (不逾 t R)))) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) s0)))) (全 ([s : 数] [u0 : 数]) (箭 (不逾 floor s) (不逾 s R) ((@ 同 1) 数 (preBranch s u0) 数零) ((@ 同 1) 数 (前范残步 floor R preBranch s u0) s)))))
+      (函 ([s0 : 数] [hK : (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0 t) (不逾 t R)))])
+        (继不自逾 R
+          (逾传 (数继 R) (数加 (数继 R) s0) R
+            (逾加右 (数继 R) s0)
+            (逾传 (数加 (数继 R) s0) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) (数继 R)) R
+              (残差史长 branch hGrow s0 (数继 R))
+              (hK ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) (数继 R))
+                ((@ 数归 零) (函 ([k : 数]) ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0 ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k)))
+            ((@ 迹始 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0)
+            (函 ([k : 数] [ih : ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0 ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k))])
+              ((@ 迹进 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (残差步 (函 ([a : 数] [_ : 数]) (branch a)) a u0))))) s0 ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) (数继 k)) ih
+                ((@ 有立 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) (数继 k)) (残差步 (函 ([a : 数] [_ : 数]) (branch a)) ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) k) u0)))
+                  数零 ((@ 同反 1) 数 ((@ 履历 零 零) 数 数 (残差步 (函 ([a : 数] [_ : 数]) (branch a))) s0 (函 ([_ : 数]) 数零) (数继 k))))))
+            (数继 R)))))))
+      (合立 ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) (合 (全 ([s0 : 数]) (箭 (不逾 floor s0) (不逾 s0 R) (合 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) s0 t) (合 (不逾 floor t) (不逾 t R)))) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) s0)))) (全 ([s : 数] [u0 : 数]) (箭 (不逾 floor s) (不逾 s R) ((@ 同 1) 数 (preBranch s u0) 数零) ((@ 同 1) 数 (前范残步 floor R preBranch s u0) s))))
+        hClosed
+        (合立 (全 ([s0 : 数]) (箭 (不逾 floor s0) (不逾 s0 R) (合 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) s0 t) (合 (不逾 floor t) (不逾 t R)))) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) s0)))) (全 ([s : 数] [u0 : 数]) (箭 (不逾 floor s) (不逾 s R) ((@ 同 1) 数 (preBranch s u0) 数零) ((@ 同 1) 数 (前范残步 floor R preBranch s u0) s)))
+          (函 ([s0 : 数] [hlo : (不逾 floor s0)] [hhi : (不逾 s0 R)])
+            (合立 (全 ([t : 数]) (箭 ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) s0 t) (合 (不逾 floor t) (不逾 t R)))) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))) s0)
+              (函 ([t : 数] [tr : ((@ 迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) s0 t)])
+                ((@ 闭守迹 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R))) hClosed s0
+                  (合立 (不逾 floor s0) (不逾 s0 R) hlo hhi) t tr))
+              ((@ 闭蕴入极 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) ((@ 同 1) 数 b (前范残步 floor R preBranch a u0))))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R))) (函 ([s : 数]) (合 (不逾 floor s) (不逾 s R)))
+                (函 ([x : 数] [hx : (合 (不逾 floor x) (不逾 x R))]) hx)
+                hClosed s0 (合立 (不逾 floor s0) (不逾 s0 R) hlo hhi))))
+          (函 ([s : 数] [u0 : 数] [hlo : (不逾 floor s)] [hhi : (不逾 s R)] [hz : ((@ 同 1) 数 (preBranch s u0) 数零)])
+            ((@ 同延 1) 数 (函 ([z : 数]) ((@ 同 1) 数 (范夹 floor R (数加 z (preBranch z u0))) s))
+              s (范夹 floor R s)
+              ((@ 同对 1) 数 (范夹 floor R s) s (范夹守中 floor R s hlo hhi))
+              ((@ 同传 1) 数 (范夹 floor R (数加 s (preBranch s u0))) (范夹 floor R s) s
+                ((@ 同映 1 1) 数 数 (范夹 floor R) (数加 s (preBranch s u0)) s
+                  ((@ 同传 1) 数 (数加 s (preBranch s u0)) (数加 s 数零) s
+                    ((@ 同映 1 1) 数 数 (数加 s) (preBranch s u0) 数零 hz)
+                    (加零右 s)))
+                (范夹守中 floor R s hlo hhi)))))))))
+
+; --- Metabolic dissipation forces compression (mirror of dissipativePressureForcesCompression) ---
+; substrate cap C: a state above C is pruned by one (x - 1), a state within C is kept; the out-rate
+; is 0 within C and 1 above it, the in-rate is 0.
+(立定 耗率择|cap_rate_select (理) ([b : 然否]) : 数 :=
+  (析 b : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 数零)]))
+
+(立定 耗夹步|substrate_cap_step (理) ([C : 数] [x : 数]) : 数 :=
+  (留减择 (数逾然 x C) x))
+
+(立定 耗出率|substrate_cap_out_rate (理) ([C : 数] [x : 数]) : 数 :=
+  (耗率择 (数逾然 x C)))
+
+(立律 耗夹耗散|substrate_cap_dissipative (理) ([C : 数] [x : 数]) :
+  (不逾 (数加 (耗夹步 C x) (耗出率 C x)) (数加 x 数零)) :=
+  (析 x : (函 ([c : 数]) (不逾 (数加 (耗夹步 C c) (耗出率 C c)) (数加 c 数零)))
+    [数零 () => (逾反 数零)]
+    [数继 (y _r) =>
+      (析 (数逾然 (数继 y) C) : (函 ([b : 然否]) (不逾 (数加 (留减择 b (数继 y)) (耗率择 b)) (数加 (数继 y) 数零)))
+        [真然 () => (逾反 (数加 (数继 y) 数零))]
+        [假然 () => ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z (数继 (数加 y 数零)))) (数继 (数加 y 数零)) (数加 y (数继 数零)) ((@ 同对 1) 数 (数加 y (数继 数零)) (数继 (数加 y 数零)) (加继右 y 数零)) (逾反 (数继 (数加 y 数零))))])]))
+
+; The cap keeps the sublevel {x <= C} closed and inside the Gfp of its guarded box (neutral-pair
+; viability, C2-PERSIST); there is a slot map from {0..M-1} into {0..C-1} (0 < C), and every such
+; map with C < M sends two indices i < j < M to one slot, so the slot splits the fiber of "k = i"
+; and no predicate on slots reads that question off. The collision, the fiber split and the failed
+; readout are clause (1) of C5-ATTN-COMP's 无终码 (a predicate d on slots would give the slot-closed
+; certificate d ∘ slot).
+(立律 耗散迫压|dissipative_pressure_forces_compression (理)
+  ([C : 数] [M : 数] [hC : (不逾 (数继 数零) C)] [hLt : (不逾 (数继 C) M)]) :
+  (合 (合 ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 b (耗夹步 C a)))))) (函 ([s : 数]) (不逾 s C))) (全 ([x : 数]) (箭 (不逾 x C) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 b (耗夹步 C a)))))) (函 ([s : 数]) (不逾 s C))) x))))
+      (合 ((@ 有 1) (箭 数 数) (函 ([slot : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C)))))
+          (全 ([slot : (箭 数 数)]) (箭 (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C))) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (不逾 (数继 i) j) (合 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))))))))))))))) :=
+  (合立 (合 ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 b (耗夹步 C a)))))) (函 ([s : 数]) (不逾 s C))) (全 ([x : 数]) (箭 (不逾 x C) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 b (耗夹步 C a)))))) (函 ([s : 数]) (不逾 s C))) x)))) (合 ((@ 有 1) (箭 数 数) (函 ([slot : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C))))) (全 ([slot : (箭 数 数)]) (箭 (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C))) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (不逾 (数继 i) j) (合 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))))))))))))))
+    (合立 ((@ 闭 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 b (耗夹步 C a)))))) (函 ([s : 数]) (不逾 s C))) (全 ([x : 数]) (箭 (不逾 x C) ((@ 大极 零) 数 ((@ 守框算 零) 数 (函 ([a : 数] [b : 数]) ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 b (耗夹步 C a)))))) (函 ([s : 数]) (不逾 s C))) x)))
+      (函 ([s : 数] [hs : (不逾 s C)] [t : 数] [ht : ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 t (耗夹步 C s)))))])
+          (析 ht : (函 ([_ : ((@ 有 1) 数 (函 ([u0 : 数]) (合 真 ((@ 同 1) 数 t (耗夹步 C s)))))]) (不逾 t C))
+            [有立 (u0 hu) =>
+              (逾传 t (数加 t (耗出率 C s)) C (逾加右 t (耗出率 C s))
+                (逾传 (数加 t (耗出率 C s)) (数加 s 数零) C
+                  ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数加 z (耗出率 C s)) (数加 s 数零))) (耗夹步 C s) t ((@ 同对 1) 数 t (耗夹步 C s) (合右 真 ((@ 同 1) 数 t (耗夹步 C s)) hu)) (耗夹耗散 C s))
+                  ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z C)) s (数加 s 数零) ((@ 同对 1) 数 (数加 s 数零) s (加零右 s)) hs)))]))
+      (函 ([x : 数] [hx : (不逾 x C)])
+          ((@ 衡对极存 零 零 零) 数 数自证入量 数 数 (函 ([x : 数] [u0 : 数] [x1 : 数]) ((@ 同 1) 数 x1 (耗夹步 C x))) (函 ([s : 数]) s) (函 ([x : 数] [u0 : 数]) 数零) (函 ([x : 数] [u0 : 数]) (耗出率 C x)) (函 ([x : 数] [u0 : 数]) 真) (函 ([s : 数]) (不逾 s C)) C
+            (函 ([x : 数] [u0 : 数] [x1 : 数] [h : ((@ 同 1) 数 x1 (耗夹步 C x))])
+            ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数加 z (耗出率 C x)) (数加 x 数零))) (耗夹步 C x) x1 ((@ 同对 1) 数 x1 (耗夹步 C x) h) (耗夹耗散 C x)))
+            逾右消
+            (函 ([x : 数] [u0 : 数] [_a : 真]) (零不逾 (耗出率 C x)))
+            (函 ([x : 数] [h : (不逾 x C)]) h)
+            x hx)))
+    (合立 ((@ 有 1) (箭 数 数) (函 ([slot : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C))))) (全 ([slot : (箭 数 数)]) (箭 (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C))) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (不逾 (数继 i) j) (合 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i)))))))))))))))))
+      ((@ 有立 1) (箭 数 数) (函 ([slot : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C)))) (函 ([_i : 数]) 数零) (函 ([i : 数] [_h : (不逾 (数继 i) M)]) hC))
+      (函 ([slot : (箭 数 数)] [hBound : (全 ([i : 数]) (箭 (不逾 (数继 i) M) (不逾 (数继 (slot i)) C)))])
+        (析 ((合左 (全 ([C : 数] [M : 数]) (箭 (严小 C M) (全 ([code : (箭 数 数)]) (箭 (全 ([i : 数]) (箭 (严小 i M) (严小 (code i) C))) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (code i) (code j)) (合 ((@ 裂蕴 零 零) 数 数 code (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (code x) (code y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i))))))))))))))))))) (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)] [f : (箭 B B)]) (箭 (全 ([b : B]) (非 (same b (f b)))) (全 ([psi : (箭 A A B)]) (非 ((@ 言及 零 零) A B same psi ((@ 展隙算 零 零) A B f psi))))))
+      (合 (全 ([A : (型 零)] [psi : (箭 A A 理境)]) (非 (全 ([g : (箭 A 理境)]) ((@ 言及 零 零) A 理境 (函 ([p : 理境] [q : 理境]) (合 (箭 p q) (箭 q p))) psi g))))
+        (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)]) (箭 (全 ([b1 : B] [b2 : B]) (箭 (same b1 b2) (same b2 b1))) (全 ([b1 : B] [b2 : B] [b3 : B]) (箭 (same b1 b2) (same b2 b3) (same b1 b3))) (全 ([L : 数] [stock : (箭 数 A B)] [novel : (箭 数 A B)]) (箭 (全 ([m : 数] [n : 数]) (箭 (严小 m n) (非 (全 ([x : A]) (same (novel m x) (novel n x)))))) (非 (全 ([n : 数]) ((@ 有 1) 数 (函 ([i : 数]) (合 (严小 i L) (全 ([x : A]) (same (stock i x) (novel n x))))))))))))
+          (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)] [f : (箭 B B)] [phi : (箭 数 A A B)]) (箭 ((@ 展序 零 零) A B same f phi) (全 ([b : B]) (非 (same b (f b)))) (全 ([n : 数] [k : 数]) (非 (全 ([g : (箭 A B)]) (箭 ((@ 言及 零 零) A B same (phi (数加 k (数继 n))) g) ((@ 言及 零 零) A B same (phi n) g))))))) (全 ([Tr : (型 零)] [Q : (型 零)] [prefixOf : (箭 数 Tr Q)] [T : 数] [DriftFree : (箭 Tr 理境)] [tSafe : Tr] [tDriftLater : Tr]) (箭 ((@ 同 1) Q (prefixOf T tSafe) (prefixOf T tDriftLater)) (DriftFree tSafe) (全 ([monitor : (箭 Q 然否)]) (箭 (全 ([t : Tr]) (箭 (DriftFree t) ((@ 同 1) 然否 (monitor (prefixOf T t)) 假然))) ((@ 同 1) 然否 (monitor (prefixOf T tDriftLater)) 假然))))))))) 无终码) C M hLt slot hBound) : (函 ([_ : ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))))))))]) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (不逾 (数继 i) j) (合 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))))))))))))
+          [有立 (i ri) =>
+            (析 ri : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))))))]) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (不逾 (数继 i) j) (合 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))))))))))))
+              [有立 (j hij) =>
+                (若 [hR1 : (合 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))) := (合右 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))) hij)]
+                 (若 [hR2 : (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i))))))))) := (合右 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i))))))))) hR1)]
+                  (若 [hR3 : (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))) := (合右 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))) hR2)]
+                   ((@ 有立 1) 数 (函 ([i0 : 数]) ((@ 有 1) 数 (函 ([j0 : 数]) (合 (不逾 (数继 i0) j0) (合 (不逾 (数继 j0) M) (合 ((@ 同 1) 数 (slot i0) (slot j0)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i0))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i0) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i0)))))))))))))) i
+                     ((@ 有立 1) 数 (函 ([j0 : 数]) (合 (不逾 (数继 i) j0) (合 (不逾 (数继 j0) M) (合 ((@ 同 1) 数 (slot i) (slot j0)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i)))))))))))) j
+                       (合立 (不逾 (数继 i) j) (合 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))))))
+                         (合左 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))) hij)
+                         (合立 (不逾 (数继 j) M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i)))))))))
+                           (合左 (严小 j M) (合 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i))))))))) hR1)
+                           (合立 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))))
+                             (合左 ((@ 同 1) 数 (slot i) (slot j)) (合 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))) hR2)
+                             (合立 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (非 ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i)))))))
+                               (合左 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i))))))) hR3)
+                               (函 ([hEx : ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))])
+                                 (析 hEx : (函 ([_ : ((@ 有 1) (箭 数 理境) (函 ([d : (箭 数 理境)]) (全 ([k : 数]) (合 (箭 ((@ 同 1) 数 k i) (d (slot k))) (箭 (d (slot k)) ((@ 同 1) 数 k i))))))]) 空)
+                                   [有立 (d hd) =>
+                                     ((合右 ((@ 裂蕴 零 零) 数 数 slot (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (slot x) (slot y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i))))))) hR3) (函 ([w : 数]) (d (slot w)))
+                                       (函 ([x : 数] [hx : (d (slot x))] [y : 数] [hxy : ((@ 同 1) 数 (slot x) (slot y))])
+                                         ((@ 同延 1) 数 d (slot x) (slot y) hxy hx))
+                                       (合立 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (d (slot w)))) (全 ([w : 数]) (箭 (d (slot w)) ((@ 同 1) 数 w i)))
+                                         (函 ([w : 数]) (合左 (箭 ((@ 同 1) 数 w i) (d (slot w))) (箭 (d (slot w)) ((@ 同 1) 数 w i)) (hd w)))
+                                         (函 ([w : 数]) (合右 (箭 ((@ 同 1) 数 w i) (d (slot w))) (箭 (d (slot w)) ((@ 同 1) 数 w i)) (hd w)))))])))))))))))])])))))
+
+(凝 [C5-ORGANS : "神经机官" | "NeuralOrgans"]
+  (辖 残差步 注取 定位读 交读 门 线和 阈元 展切 夹择 范夹 前范残步 耗率择 耗夹步 耗出率)
+  (律 两倍加 纯链幂界 纯链枯而残差存 生生总契 定拓裂动贴 单头阻多头通 线盲异展切 缠施两难 范夹界 范夹守中 残差史长 残差爆壁 耗夹耗散 耗散迫压))
 
 ; --- 7. Tier-6 spine: one statement def per pillar, then the master conjunction ---
 ; Each 柱 def restates its law's statement verbatim (generated from the law header), so the master's
