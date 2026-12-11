@@ -2,21 +2,22 @@
 
 <a id="形式数学最小核最小双核与建设性综合层"></a>
 
-[English](KERNEL.md) · [首页](../README.md) · **形式数学核** · 经纬活镜 (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`) · 内核模块总索引 (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`) · 对齐基础 (`archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.zh.md`) · 人工审计指南 (`archive/v1-final:theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md`) · [检验](../empirical/TESTS.zh.md)
+[English](KERNEL.md) · [首页](../README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [检验](../empirical/TESTS.zh.md)
 
-*本版落后于英文版：它依 2026 年 12 月 9 日的[英文版](KERNEL.md)译出，英文版此后有改动，本版尚未随之修订；有出入处，以英文版为准。*
+*本版与[英文版](KERNEL.md)内容一致（截至 2026-12-11）。*
 
-*一动四柱版（2026 年 12 月 7 日，约 15–20 分钟读完；与 经纬活镜 LIVING-LENSES.zh.md (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`) 对齐）。完整定理清单、模块扇入排行与减法账本已拆入机器生成的 KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)，历史原文完整归档于 KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)。*
+*一动四柱版（2026 年 12 月 7 日，约 15–20 分钟读完），于 2026 年 12 月 11 日 v1.0 切仓后对齐 Lean 4 主干 `formal/Dao`。现行定理总图、分层图与确切前提见 [`formal/README.md`](../formal/README.md) §2–§4；切仓前的模块总索引与 12 月 7 日历史原文归档于 KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`) 与 KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)。*
 
 > **什么经得起连续组合与尺度切换？摘要抹平差异时哪里会失明？警报必须多快到达才来得及转向？**
 
-把两步过程接在一起，只要每步都不放大两个输入的间距，合起来同样不会放大——这条规律只需要 `≤` 的传递性。进一步落到有限经典分布与有限维量子信道，保正与保迹即推出总变差距离和迹距离不增（`Kernel.Enriched`、`OperationalSpace.Base` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Base.lean`)）。换用宏观商空间时，只要微观步皆可投影且宏观路径可从每个代表元提升，开放未来可达性（`AG EF`）就在双尺度上严格一致。
+把两步过程接在一起，只要每步都不放大两个输入的间距，合起来同样不会放大——这条规律只需要 `≤` 的传递性（[`dpiScaleComp`](../formal/Dao/Core/Composition.lean#L76)）。在任意基范空间上，保正保单位的线性映射使基距离不增（[`baseSeminormDpi`](../formal/Dao/Analysis/Operational.lean#L450)）；在有限单形上基半范即 ℓ¹ 范数（[`simplexBaseSeminormEqL1`](../formal/Dao/Analysis/Operational.lean#L617)），而马尔可夫核下总变差（½ℓ¹）不增另有独立证明（[`tvDistDpi`](../formal/Dao/Analysis/Probability.lean#L339)）。换用宏观商空间时，只要微观步皆可投影且宏观步可从每个代表元提升，有限轨迹——连同可达性——就在双尺度上严格一致（[`projectionExactIff`](../formal/Dao/Core/Unfolding.lean#L242)）。
 
-| 数学分层 | Lean 入口 / 包 | 公理配置 | 核心职能（动态计数见 KERNEL-INDEX (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)） |
+| 数学分层 | Lean 入口 / 包 | 公理配置 | 核心职能（现行总图见 [`formal/README.md`](../formal/README.md) §2–§3） |
 |---|---|---|---|
-| **关系素核**（`⊢₀`） | `Becoming.Kernel.*` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean`) | **`0` 公理**（仅 `Init`） | 模态闭包与 `Gfp`、耗散平衡、纤维分裂、`not_entails`、对角化、有限计数 |
-| **操作算核**（`⊢_op`） | `OperationalSpace` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean`) | 标准 `3` 公理（`Mathlib`） | 无矩阵基范空间、`SimplexBase`、Willems 小增益、对偶锥、量子混态不可广播 |
-| **构造法层**（`构`） | `ConstructiveSynthesis` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean`) | 支柱 3 **`0` 公理**；其余标准 `3` 公理 | 横贯 `P1`–`P4` 的正交构策面：部分观测综合、无主 APS 均衡、`AG EF` 反射时钟、Ville 与 Wald–Chernoff 界 |
+| **关系素核**（`⊢₀`） | [`Dao.Core`](../formal/Dao/Core.lean) | **`0` 公理**（仅 `Init`；`Dao.Core.Meta` 工具层除外） | 模态闭包与 `Gfp`、耗散平衡、纤维分裂、`ParamIndep.notEntails`、对角化、有限计数 |
+| **操作算核**（`⊢_op`） | [`Dao.Analysis`](../formal/Dao/Analysis.lean) | 标准 `3` 公理（`Mathlib`） | 基范收缩、单形（ℓ¹）实例、总变差 DPI、Hahn–Banach 序单位对偶、Willems 小增益、KL / Donsker–Varadhan、Dobrushin 收缩 |
+| **构造法层**（`构`） | [`Dao.Analysis.Synthesis`](../formal/Dao/Analysis/Synthesis.lean) 加 [`Dao.Core.Persistence`](../formal/Dao/Core/Persistence.lean) 中的 `AG EF` 赛跑 | `AG EF` 赛跑 **`0` 公理**；其余标准 `3` 公理 | 横贯 `P1`–`P4` 的正交构策面：部分观测综合、无主 APS 均衡、`AG EF` 反射时钟、Ville 与 Wald–Chernoff 界 |
+| **学习层与对齐层** | [`Dao.Learning`](../formal/Dao/Learning.lean)、[`Dao.Alignment`](../formal/Dao/Alignment.lean) | `RelationalGenesis`、`CoAlignment`、`Refinement` **`0` 公理**；其余标准 `3` 公理 | 神经学习动力学失灵墙与共对齐 / 运行时精化，按柱分列于 [`formal/README.md`](../formal/README.md) §3 |
 
 ---
 
@@ -24,56 +25,57 @@
 <a id="1-最小双核架构"></a>
 ## 1. 一动生四柱，配正交构策面
 
-全仓数学核都从**同一根张力（`一动`）**自然展开：**有限立界**（*成物·成类·成象·成我*）↔ **无尽因果缘网**（*流·续·外缘·他者*）。一条定律只有在不同领域被反复调用、且不能退化成另一条规律的特例时，才留入经轴主干；各学科/跨文化情境工具箱则挂在开放的纬轴（经纬活镜 (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)），其余派生推论与具体模块详情收归 KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)。经轴共收敛为 **四条正交母柱（`P1`–`P4`）** 并配一条横贯四柱的 **正交构策面（`ConstructiveSynthesis`）**：
+全仓数学核都从**同一根张力（`一动`）**自然展开：**有限立界**（*成物·成类·成象·成我*）↔ **无尽因果缘网**（*流·续·外缘·他者*）。一条定律只有在不同领域被反复调用、且不能退化成另一条规律的特例时，才留入经轴主干；各学科/跨文化情境工具箱则挂在开放的纬轴（经纬活镜 (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)），按层按柱的定理表见 [`formal/README.md`](../formal/README.md) §3。经轴共收敛为 **四条正交母柱（`P1`–`P4`）** 并配一条横贯四柱的 **正交构策面**：
 
 <a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
 <a id="quotient-blindness"></a>
-1. **柱一（`P1`）· 观与盲（`Becoming.Kernel.Modal`、`Becoming.Soundness`、`Becoming.ClosedCapture`、`Becoming.RuleCapture`）：**
-   凡摘要所合并的两个状态，经此摘要所作的任何判别都相同（`merged_reads_alike` 统一收束至 `respecting_reads_alike`）；商转移函数性等价于步进保持商等价（`quotRel_functional_iff` 接通 `GrammarLaws.«像定后当且仅当同行»`），而由截面支撑的约化律 `Q → A → Q` 存在**当且仅当**一步转移保持 `q`-纤维一致（`realized_quotient_exists_iff` 接通 `Laws.ProjectedLaws.reduced_law_exists_iff`）。只要存在关系不可分辨却性质相异的一对见证，即同时证伪一切封闭证书的“兼顾可靠与完备”（`agree_refutes_closed_cert`）；而在存在权衡余地（`room`）时，随所耦合者递增之序的每个最优解，都让每个未耦合条件处在任一可选结果所留的最低处（`Optimum`）。将同一套 `Closed.cannot_entail` 几何落到“时间前缀纤维”（`FinitePrefixFirewall`）与“评价参数纤维”（`ParamIndep.cannot_entail`），即得出第二节的两道不可推边界（`验 ⊭` 与 `独 ⊭`）。进一步，在三条清晰前提下——选择不压低既得份额、更高份额不弱化既偏规则、更高规则仍偏好同一份额——自重设规则构成闭不变集（`turn_locked`），一旦锁入即步步维持，不管外界未读损失增长到多大（`locked_stays`），唯开放噪声与跨信道扰动才能打穿这层闭锁。
+1. **柱一（`P1`）· 观与盲（`Dao.Core.Observation`、`Dao.Core.Boundaries`）：**
+   凡摘要所合并的两个状态，经此摘要所作的任何判别都相同（[`mergedReadsAlike`](../formal/Dao/Core/Observation.lean#L211) 统一收束至 [`respectingReadsAlike`](../formal/Dao/Core/Observation.lean#L71)）；商转移函数性等价于步进保持商等价（[`quotRelFunctionalIff`](../formal/Dao/Core/Observation.lean#L376)），而给定 `q` 的截面，约化律 `Q → A → Q` 存在**当且仅当**一步转移保持 `q`-纤维一致（[`realizedQuotientExistsIff`](../formal/Dao/Core/Observation.lean#L385)）。只要存在关系不可分辨却性质相异的一对见证，即证伪一切封闭证书的“兼顾可靠与完备”（[`agreeRefutesClosedCert`](../formal/Dao/Core/Observation.lean#L258)）；而在存在权衡余地（`Room`）时，随所耦合者递增之序的每个最优解，都让每个未耦合条件处在任一可选结果所留的最低处（[`leastOfRoom`](../formal/Dao/Core/Observation.lean#L454)、[`optimumEndsBeyond`](../formal/Dao/Core/Observation.lean#L544)）。第二节的两道不可推边界都立在这套 `Closed` 几何上：`独 ⊭` 落在“评价参数纤维”上，经 [`Closed.notEntails`](../formal/Dao/Core/Observation.lean#L81) 与 [`paramIndepIffClosed`](../formal/Dao/Core/Boundaries.lean#L152)；`验 ⊭` 落在“时间前缀纤维”上，经 [`prefixFactoredClosed`](../formal/Dao/Core/Boundaries.lean#L59) 与 `agreeRefutesClosedCert`（[`prefixMonitorRefutesClosedCert`](../formal/Dao/Core/Boundaries.lean#L79)）。进一步，在 `M` 为预序且满足三条清晰前提时——选择不压低既得份额（`Raises`）、规则读数随份额与规则单调（`ReadsShare`）、更高规则仍偏好同一份额——一轮转移保持自重设规则的闭锁态 `Locked`（[`turnLocked`](../formal/Dao/Core/Observation.lean#L655)），一旦锁入，在任何读取节奏下都步步维持（[`lockedStays`](../formal/Dao/Core/Observation.lean#L670)）；而份额与规则若不读未耦合分量，其轨迹与该分量如何变化全然无关（[`unreadCourse`](../formal/Dao/Core/Observation.lean#L610)）。
 
 <a id="dissipative-open"></a>
 <a id="12-core-kernel-ii--操作基范空间与统一周期表operationalspace"></a>
-2. **柱二（`P2`）· 存与耗（`Becoming.Kernel.Modal`、`Becoming.Viability`、`Becoming.Kernel.PredicateIteration`、`Becoming.Kernel.DissipativeOpen`、`Becoming.Continuation`、`Becoming.Amounts`、`Becoming.Kernel.FiniteCounting`、`OperationalSpace`、`ProbabilityCore`）：**
+2. **柱二（`P2`）· 存与耗（`Dao.Core.Persistence`、`Dao.Core.Composition`、`Dao.Analysis.Operational`、`Dao.Analysis.Probability`）：**
    $$\mathrm{Box}_R(P)(x) \equiv \forall y,\, R(x,y) \to P(y), \qquad \mathrm{Gfp}(F)(x) \equiv \exists K,\, K \subseteq F(K) \wedge K(x).$$
-   在一步关系 `R` 下封闭的谓词必沿可达闭包的每一步保持（`closed_iff_postFixed`）。Knaster–Tarski `Gfp` 不需假设有限状态或迭代收敛，直接刻画守卫内最大安全域（`gfp_step_viability` 统一收束至 `Kernel.Modal.gfp_step_viability_iff_cert`），把存续核、控制核（`ObservedControl`）与有限列表迭代（`PredicateIteration.iter_largest`、`Iteration.iter_iff_stages`）统归于一体；对偶最小不动点 `Lfp (Box R)` 直接确立全局不再现（`lfp_box_nonrecurrent`、`lfp_box_closure_nonrecurrent` 支撑 `Amounts.rests`），双载体时间归纳统一收束于 `Frame.runs_related` 与 `Flow.levelRun`。在无需减法与负数的可消去预序加法标度（`OrderedScale`，`Amounts.toOrderedScale` 直接下沉至 `Kernel.DissipativeOpen`）上，满足 `storage x' + supply ≤ storage x + draw` 的开放组件在成对中性（`draw ≤ supply`）时维持子水平不变（`neutral_pair_invariant`）、跨区间望远镜求和（`nat_stretch_balance` 收束至 `stretch_paired_le`、`OrderedScale.sum_le`）、经 `orderedScale_times_lfp` 刻画有限预算耗竭（`Amounts.falls_end`），并随环路耦合保持不变量（`cyclic_pair_dissipative_invariant`）；当多方共取而整体净亏损、只有存量仍在门槛 `m` 之上才活跃时，所有依赖 `m` 的形成必在有限步内停止（`Flow.family_deficit_while_met_ends`）。有向拟度量（`QuasiDist`）、非扩张收缩（`IsScaleDPI`）与松弛模拟 `VSimulation` 经同一套树归纳（`SealTree.gain_le`）把安全余裕传过链式、并行与嵌套封装；`OperationalSpace`（`DPIAsDissipation`、`OperationalSpace.Base`）证明正保迹线性映射在概率单形（总变差）与量子信道（迹距离）上的普适收缩——等价于状态对上的零供给 Willems 耗散——并接通 KL/Donsker–Varadhan（`ProbabilityCore`）与 Willems 小增益；而下沉至 `Kernel.FiniteCounting` 的转折死线结构（`CutAt`、`NoReturnAt`、`reserve_margin_viable_iff`、`late_margin_breach`）全程 `[]` 公理刻画何时转向尚来得及。*（注：无死锁进展性由正交构策面的 `PartialObs.AdmissibleAct` 另行约束。）*
+   一个谓词是守卫模态算子的后不动点，当且仅当它落在守卫之内且在 `R` 下封闭（[`postFixedGuardBoxOpIff`](../formal/Dao/Core/Persistence.lean#L135)）。Knaster–Tarski `Gfp` 不需假设有限状态，直接刻画守卫内最大安全域——每个轨迹可达状态都满足守卫（[`gfpStepViability`](../formal/Dao/Core/Persistence.lean#L174)），等价于存在含于守卫的不变证书（[`gfpStepViabilityIffCert`](../formal/Dao/Core/Persistence.lean#L185)）——由此刻画存续核（[`kernelIffGfp`](../formal/Dao/Core/Persistence.lean#L279)）；部分观测下的受控安全（[`winningBeliefIffSafePolicy`](../formal/Dao/Analysis/Synthesis.lean#L2154)，经 Mathlib 的 `OrderHom.gfp`，标准 `3` 公理）与之平行并加以精化；对偶最小不动点 `Lfp (Box R)` 直接确立全局不再现（[`lfpBoxNonrecurrent`](../formal/Dao/Core/Persistence.lean#L244)、[`lfpBoxClosureNonrecurrent`](../formal/Dao/Core/Persistence.lean#L258)），双载体上相关的两条运行逐步保持相关（[`runsRelated`](../formal/Dao/Core/Unfolding.lean#L360)）。在无需减法与负数的预序加法标度（`OrderedScale`）上，满足 `storage x' + outRate ≤ storage x + inRate` 的开放组件在 `inRate ≤ outRate` 且右消去（`RightCancellative`）时维持子水平不变（[`neutralPairInvariant`](../formal/Dao/Core/Persistence.lean#L592)）、在四项交换律（`Interchange`）下跨区间望远镜求和（[`DiscreteDissipative.stretchPairedLe`](../formal/Dao/Core/Persistence.lean#L823)，`Nat` 上为 [`natStretchBalance`](../formal/Dao/Core/Persistence.lean#L859)，配 [`OrderedScale.sumLe`](../formal/Dao/Core/Persistence.lean#L442)）、刻画有限预算耗竭——设 `zero` 为最小元（`zero ≤ x`），存量 `a` 满足 `¬ (m·ε ≤ a)` 时不可能无尽地每步跌落 `ε`（[`orderedScaleTimesLfp`](../formal/Dao/Core/Persistence.lean#L424)）——并仅在 `Nat` 上、于联合流入不超过联合流出时，在环路耦合的一对组件上保持不变量（[`cyclicPairDissipativeInvariant`](../formal/Dao/Core/Persistence.lean#L744)）。*（多方共取、整体净亏损时依赖门槛 `m` 的取用者必在 `T + n` 步内停止，即 `Flow.family_deficit_while_met_ends`，仅在 v1.0 前旧树中证明：`archive/v1-final`。）* 有向拟度量（`QuasiDist`）、非扩张收缩（`IsScaleDPI`）与松弛模拟 `VSimulation` 可以复合：增益非负的模拟串成一条（[`VSimulation.compAdd`](../formal/Dao/Core/Composition.lean#L304)）；另一方面，当增益吸收某半径（`hAbsorb`）且守卫在半径内可传（`hGuardTransfer`）时，`Gfp` 存续由抽象过程传到具体过程（[`VSimulation.absorbingRadiusTransfer`](../formal/Dao/Core/Composition.lean#L237)）；并行与嵌套封装的树归纳增益界 `SealTree.gain_le` 仅存于 v1.0 前旧树（`archive/v1-final`）。`Dao.Analysis.Operational` 证明保正保单位线性映射使基范距离不增（[`baseSeminormDpi`](../formal/Dao/Analysis/Operational.lean#L450)；在概率单形上即 ℓ¹），由此得到一个以基距离为存储的零供给成对耗散系统（[`dpiIsZeroSupplyDissipativity`](../formal/Dao/Analysis/Operational.lean#L1238)），并接通 KL / Donsker–Varadhan（[`klDivDpi`](../formal/Dao/Analysis/Probability.lean#L1142)、[`donskerVaradhanBound`](../formal/Dao/Analysis/Probability.lean#L778)）与 Willems 小增益（[`quadraticSmallGain`](../formal/Dao/Analysis/Operational.lean#L1076)）；而 `Dao.Core.Persistence` 中的转折死线结构（[`CutAt`](../formal/Dao/Core/Persistence.lean#L904)、[`NoReturnAt`](../formal/Dao/Core/Persistence.lean#L970)、[`reserveMarginViableIff`](../formal/Dao/Core/Persistence.lean#L936)、[`lateMarginBreach`](../formal/Dao/Core/Persistence.lean#L946)）全程 `[]` 公理刻画何时转向尚来得及。*（注：无死锁进展性由 [`AdmissibleAct`](../formal/Dao/Analysis/Synthesis.lean#L1917) 另行约束。）*
 
 <a id="13-跨尺度的组合"></a>
-3. **柱三（`P3`）· 合与阻（`Becoming.Kernel.Enriched`、`Becoming.Kernel.FiniteCounting`、`Becoming.LinearGluing`、`CrossScaleUnification`、`MultiObserverNoGo`）：**
-   `Kernel.Enriched` 的四行反排序母定理（`total_refutes_crossed_relations`）证死交叉语境绝不可无损压成单一标量全序（奠定 **`和而不流`** 之数学底），并由 `BoundedRankChain.stabilizes_within_slack` 界定有界秩稳定步数。Euclid/Bézout 算法、鸽笼原理、`(2, 3)` 相位碰撞定理（`no_two_three_collision`、`coprime_phase_hits_overlap_from`、`FiniteCycles.hasPredecessors_iff_reached_from_cycle`）、线性/奇偶粘合阻障（`LinearGluing`）、多观察者 No-Go（`MultiObserverNoGo`）与跨尺度窗序提升（`CrossScaleUnification`），精准刻画局域皆安之组分何以在全局互相阻挫、甚至并发共毁。
+3. **柱三（`P3`）· 合与阻（`Dao.Core.Composition`）：**
+   四行反排序母定理 [`totalRefutesCrossedRelations`](../formal/Dao/Core/Composition.lean#L345) 证明：语境交叉时，任何全关系都无法在所有语境下一致保持存活（奠定 **`和而不流`** 之数学底；全序安全当且仅当各语境存活轮廓彼此嵌套，[`totalSafeIffNested`](../formal/Dao/Core/Composition.lean#L355)），并由 [`BoundedRankChain.stabilizesWithinSlack`](../formal/Dao/Core/Composition.lean#L449) 界定有界秩稳定步数。构造性鸽笼（[`stockUnheld`](../formal/Dao/Core/Composition.lean#L504)）、限燃料 Euclid/Bézout（[`bezoutEuclidGcd`](../formal/Dao/Core/Composition.lean#L837)）、`(2, 3)` 风车阻障与相位碰撞（[`noTwoThreeCollision`](../formal/Dao/Core/Composition.lean#L1096)、[`coprimePhaseHitsOverlapFrom`](../formal/Dao/Core/Composition.lean#L1154)）、环路闭合（[`hasPredecessorsIffReachedFromCycle`](../formal/Dao/Core/Composition.lean#L664)）、线性粘合阻障（[`contradictsNoGlobal`](../formal/Dao/Core/Composition.lean#L1421)）与并发/串行储备耗竭二分（[`concurrentDrainBreachesFloor`](../formal/Dao/Core/Composition.lean#L1571)），刻画局域皆安之组分何以在全局互相阻挫、甚至并发共毁。*（多观察者 No-Go `MultiObserverNoGo` 与跨尺度窗序提升 `CrossScaleUnification` 仅存于 v1.0 前旧树：`archive/v1-final`。）*
 
-4. **柱四（`P4`）· 展与开（`Becoming.Kernel.Diagonal`、`Becoming.OpenOntology`）：**
-   Lawvere 笛卡尔对角化（`gap_unsaid`、`claims_incomplete`）刻画系统内部自指全图断言的必然遗漏；其构造性展开序列（`Unfolds`，桥接至 `GrammarLaws.«延»`）证明有限词表与静态地图必不断涌出未言之缝（`OPEN_LOCUS`），唯保持外部残差敞开与载体升维方得持续生成。
+4. **柱四（`P4`）· 展与开（`Dao.Core.Openness`）：**
+   Lawvere（笛卡尔）对角化（[`gapUnsaid`](../formal/Dao/Core/Openness.lean#L60)）证明：只要 `f` 在 `same` 意义下无不动点（`Moves same f`），任一内部读数族 `ψ` 都说不出自己的对角之缝；[`claimsIncomplete`](../formal/Dao/Core/Openness.lean#L86) 是其 `Prop` 实例，那里 `Moves Iff Not` 自动成立。在同一 `Moves` 前提下，其构造性展开序列（[`Unfolds`](../formal/Dao/Core/Openness.lean#L122)）逐级补入该级之缝，且永不回到更早一级的表达范围（[`Unfolds.neverReturns`](../formal/Dao/Core/Openness.lean#L156)）。对三值 `OPEN_LOCUS` 判定（[`openLocusNotSilentUpgrade`](../formal/Dao/Core/Openness.lean#L242)）：若 `Agree` 把一个开放态与一个违反 `Safe` 的反例态合并，则任何 `allow` 集在 `Agree` 下封闭的可靠升级规则都不能把它升为 `allow`；可靠升级须有一个把这两态分开的严格更细关系。*解读：*有限词表与静态地图须对外部残差与尺度/维度提升保持敞开。
 
-5. **正交构策面（`ConstructiveSynthesis` — 横贯 `P1`–`P4` 的七支柱构造性综合）：**
-   构策面不是并列于四柱之外的独立规律，而是把四柱边界转化为可执行策略的工具总纲：（1）有限部分观测综合（含 `PartialObs.AdmissibleAct`）；（2）无执宰 APS 自协均衡；（3）零公理 `AG EF` 反射时钟切换（`SeamLoop`）；（4）Ville 随时鞅审计；（5）Hoeffding–Azuma 尾界；（6）Wald–Chernoff 主动探针下界；（7）非平稳 SGD 遗忘-窗口权衡。
+5. **正交构策面（`Dao.Analysis.Synthesis`，连同 `Dao.Core.Persistence` 与 `Dao.Analysis.Dynamics` — 横贯 `P1`–`P4` 的七支柱构造性综合）：**
+   构策面不是并列于四柱之外的独立规律，而是把四柱边界转化为可执行策略的工具总纲：（1）部分观测信念综合（[`winningBeliefIffSafePolicy`](../formal/Dao/Analysis/Synthesis.lean#L2154)，含 `AdmissibleAct`）；（2）无执宰 APS 自生成均衡（[`memSelfGenIffPpe`](../formal/Dao/Analysis/Synthesis.lean#L1875)）；（3）零公理 `AG EF` 反射时钟切换（[`monitorPlantEarlySavesVsBlindCollapse`](../formal/Dao/Core/Persistence.lean#L1290)）；（4）Ville 随时上鞅界（[`anytimeVilleInequality`](../formal/Dao/Analysis/Synthesis.lean#L321)）；（5）Donsker–Varadhan 指数越障界（[`crossingLeExpOfDv`](../formal/Dao/Analysis/Synthesis.lean#L527)）；（6）Wald–Chernoff 主动探针下界（[`waldChernoffLowerBound`](../formal/Dao/Analysis/Synthesis.lean#L1267)）；（7）收缩跟踪球存续，含非平稳 SGD 漂移跟踪稳定界（[`rmsTrackingBallInvariant`](../formal/Dao/Analysis/Dynamics.lean#L1218)）。*（Hoeffding–Azuma 尾界仅存于 v1.0 前旧树；SGD 方面，main 上只保留漂移跟踪稳定界，遗忘-窗口权衡仅存于 v1.0 前旧树：`archive/v1-final`。）*
 
 ---
 
 ## 2. 两道已证不可推边界（`⊭`）
 
 <a id="param-indep-not-entails"></a>
-在数学证明上，以下两界皆是 **柱一 `P1`（`Closed.cannot_entail`）** 分别在时间前缀纤维与评价参数纤维上的直接推论；而在认识论与伦理护栏上，二者居全仓最高置顶位置：
+在数学证明上，以下两界都立在 **柱一 `P1` 的 `Closed` 几何** 上：`独 ⊭` 经 [`Closed.notEntails`](../formal/Dao/Core/Observation.lean#L81) 与 [`paramIndepIffClosed`](../formal/Dao/Core/Boundaries.lean#L152) 落在评价参数纤维上，`验 ⊭` 经 [`prefixFactoredClosed`](../formal/Dao/Core/Boundaries.lean#L59) 与 `agreeRefutesClosedCert`（[`prefixMonitorRefutesClosedCert`](../formal/Dao/Core/Boundaries.lean#L79)）落在时间前缀纤维上；而在认识论与伦理护栏上，二者居全仓最高置顶位置：
 
-1. **模世之界（`验 ⊭`，`FinitePrefixFirewall` / 规则 2）：** 有限观察只能证伪已见违例或维持 `UNDECIDED`，永不能替现实系统签发“永恒安全证书”。任何定理应用于现实时，前提匹配本身仍属可证伪假设。
-2. **律义之界（`独 ⊭`，`ParamIndep.cannot_entail`）：** 不随评价参数变化的动力学律，只要在某处成立且同一动力学下存在反参数使规范目标失败，就永不蕴涵该规范目标。规范立向（**生生**，[`THEWAY.md`](../THEWAY.md)）与动力学公开并列、硬锁零 `lean_anchors`。
+1. **模世之界（`验 ⊭`，[`soundPrefixMonitorPassesBad`](../formal/Dao/Core/Boundaries.lean#L69) / 规则 2）：** 可靠的前缀监视器必须放行一切在前缀上与好轨迹一致的轨迹，故有限观察只能证伪已见违例或维持 `UNDECIDED`，永不能替现实系统签发“永恒安全证书”。任何定理应用于现实时，前提匹配本身仍属可证伪假设。
+2. **律义之界（`独 ⊭`，[`ParamIndep.cannotEntail`](../formal/Dao/Core/Boundaries.lean#L197)）：** 不随评价参数变化的动力学律，只要在某处成立且存在使目标失败的反参数，就永不蕴涵该目标；若真蕴涵，该律便处处不成立（[`ParamIndep.notEntails`](../formal/Dao/Core/Boundaries.lean#L174)）。规范立向（**生生**，[`THEWAY.md`](../THEWAY.md)）与动力学公开并列、硬锁零 `lean_anchors`。
 
 ---
 
 ## 3. 四条直击人心的反例与真实失败墙
 
-1. **只看报表分不出死活（`Optimum` / 两湖渔场）：** 两湖存量同为 60 吨、配额同为 50 吨、渔获完全相同，但甲湖贻贝床存活而乙湖在 `< 70` 吨处死去（实跑：`python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`）。
-2. **门控前提不可省（`WhatLasts.renewed_without_gating`）：** 只要有一个自己不需该条件却仍供给的更新者，哪怕满足其余全部前提，流也能在偶数步反复回弹，证实 `DrawGate` 门控前提严格紧致。
-3. **双钟赛跑 6 单位见证（`SeamLoop.sharedFacadePlant`）：** 在初值 6、每步耗 2、底线 1 的系统上，读储备监视器第 1 步安全切换，所有仅观表象的可靠监视器在第 3 步集体归零崩塌（SeamLoop.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean`)）。
-4. **真实神经网络与开源权重 LLM 失灵边界（`WE1-PNG` & `EX2–EX9`）：** 对齐护轨可在闭环与自奖 LoRA 下保住 `0/30` 崩塌与 `1.0` 效用（`EX2`），但 `10` 步动作滞后和 `96%` 探针混叠各自 `30/30` 击穿护轨，且 `EX3`/`EX5` 实测撞上**非线性语义墙**（`EX5` 线性 gap 0.1292 无法隔离权重级 sandbagging）。全部败绩留存于 [`TESTS.zh.md`](../empirical/TESTS.zh.md)。
+1. **只看报表分不出死活（两湖渔场，[`twoLakeFishery`](../formal/Dao/Core/Witnesses.lean#L134)）：** 只计 `store` 的代理最优化把无人监测的 `source` 抽到所需水平之下，而仅看 `store` 的摘要分不开一存一亡两种配置，故任何只读 `store` 的封闭证书都不可能精确。60 吨叙事版（渔获报表相同，乙湖贻贝床在 `< 70` 吨处死去）由 v1.0 前命令行工具实跑（`archive/v1-final:tools/daoli.py`）。
+2. **份额过阈后的捕获闭锁（[`ungatedRebound`](../formal/Dao/Core/Witnesses.lean#L202)）：** 取份额阈值 3（`CutAt (· < 3) 3`），从 `(1, false)` 出发的轨迹起初未锁，且在从不读取的节奏下永远低于 `3`；从 `(3, true)` 出发则规则已 `Locked`，在任何读取节奏下此后每一步都保持闭锁、份额 `≥ 3`。*（证明 `DrawGate` 门控前提严格紧致的旧流量回弹见证 `WhatLasts.renewed_without_gating` 仅存于 v1.0 前旧树：`archive/v1-final`。）*
+3. **双钟赛跑 6 单位见证（[`sixUnitSeamLoopPlant`](../formal/Dao/Core/Witnesses.lean#L257)）：** 在初值 6、每步耗 2、底线 1 的系统上，读储备监视器第 1 步证伪并切换、此后永远安全，所有仅观表象的可靠监视器直到第 3 步都只能判“未定”、来不及切换，并在第 3 步归零崩塌。
+4. **真实神经网络与开源权重 LLM 失灵边界（`WE1-PNG` & `EX2–EX9`）：** 护轨化对齐可防捕获（`WE1-PNG` 中 `0/30` 对 `30/30` 崩塌；`EX2` 中 `AirGapCut` + Ville 保持 `1.0`，而自奖 LoRA 崩塌），但 `10` 步动作滞后和 `96%` 探针混叠各自 `30/30` 击穿护轨，且 `EX3`/`EX5` 实测撞上**非线性语义墙**（`EX5` 线性 gap 0.1292 无法隔离权重级 sandbagging）。全部败绩留存于 [`TESTS.zh.md`](../empirical/TESTS.zh.md)。
 
 ---
 
 ## 4. 走向可运行护轨与完整索引
 
-- **零依赖 WASM 与中文语义接口**：无导入 `wasm32` 内核（`daoli-kernel` v1.1 零公理校验、`daoli-smt`、`daoli-cgg` `Op 14`/`Op 15` 四态中文解析器，严格保留 `OPEN_LOCUS` 未知词）支撑 `tools/daoli.py` (`archive/v1-final:tools/daoli.py`) 与 ALIGNMENT-FOUNDATION.zh.md (`archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.zh.md`)。
-- **10 秒上手检验**：`python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`
+- **可执行介质与中文语义接口**：现行可自证的《文》语言与零导入 WASM 微核见 [`wen/`](../wen/web/README.md)；零依赖日常敞镜、声明核查与智能体动作护栏见 [`mirror/`](../mirror/README.md)。v1.0 前的 `tools/daoli.py` 与 ALIGNMENT-FOUNDATION.zh.md 已归档（`archive/v1-final:tools/daoli.py`、`archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.zh.md`）。
+- **形式核快速检验**：`cd formal/core-isolated && lake build`（零公理核）· `cd formal && lake build && lake test` · `python3 -B formal/scripts/check_architecture.py`（[`formal/README.md`](../formal/README.md) §1）
 - **完整索引与历史归档**：
+  - 现行四层分层图与按柱定理总图：**[`formal/README.md`](../formal/README.md)**
   - 经纬活镜（一动四柱 × 139 活跃扩展域实扫工具箱）：**LIVING-LENSES.zh.md (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)**
-  - 全量 `Becoming.*` 逻辑分层、扇入榜与待折叠清单：**KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)**
+  - 切仓前 `Becoming` 逻辑分层、扇入榜与待折叠清单：**KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)**
   - 三层分级 825 条结果登记（792 项已核验）：**RESULTS.md (`archive/v1-final:RESULTS.md`)** · 理论关联图：**THEORY-GRAPH.zh.md (`archive/v1-final:theories/becoming/results/THEORY-GRAPH.zh.md`)**
   - 2026 年 12 月 7 日瘦身前全文完整归档：**history/KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)**
