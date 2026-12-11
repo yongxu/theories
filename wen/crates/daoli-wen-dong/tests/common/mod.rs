@@ -18,13 +18,13 @@ use daoli_wen_ti::{Fuel, Store};
 /// tests print (`-- --nocapture`) before re-freezing these numbers.
 pub mod corpus {
     /// Committed units of the native corpus.
-    pub const UNITS: usize = 28;
+    pub const UNITS: usize = 31;
     /// Items over all units.
-    pub const ITEMS: usize = 929;
+    pub const ITEMS: usize = 1097;
     /// `出 律` items (`speak::laws`).
-    pub const LAWS: usize = 437;
+    pub const LAWS: usize = 541;
     /// Entries over the telescopes of those laws (split at declared binders).
-    pub const ENTRIES: usize = 2224;
+    pub const ENTRIES: usize = 2703;
     /// The message every corpus-count assertion carries.
     pub const REFREEZE: &str = "the native corpus changed; re-read the printed tables before re-freezing tests/common/mod.rs `corpus`";
 }

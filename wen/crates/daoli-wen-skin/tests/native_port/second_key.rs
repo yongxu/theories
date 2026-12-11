@@ -29,27 +29,30 @@ const fn v(unit: &'static str, own_cones: usize, covered_by_primary: usize) -> U
 pub const SECOND_KEY: &[UnitKeys] = &[
     v("C1-LOGIC", 4, 8),
     v("F00-S4", 0, 0),
-    v("C1-NAT", 40, 25),
+    v("C1-NAT", 42, 25),
     v("C1-SCALE", 3, 1),
-    v("C2-UNFOLD", 4, 0),
-    v("C2-HORIZON", 16, 2),
-    v("C2-PERSIST", 7, 10),
+    v("C2-UNFOLD", 7, 0),
+    v("C2-HORIZON", 31, 2),
+    v("C2-PERSIST", 19, 10),
+    v("C2-JOINT", 36, 0),
     v("C2-SURGERY", 5, 0),
     v("C2-COVER", 37, 0),
     v("C2-OPEN", 12, 0),
-    v("C2-FIREWALL", 2, 0),
+    v("C2-FIREWALL", 6, 0),
     UnitKeys { unit: "C2-FIREWALL-WALLED", second_key: "refused: PositedBody at 验录样", own_cones: 0, covered_by_primary: 0 },
     v("C2-ISO", 2, 0),
     v("C3-ZI", 10, 0),
     v("C4-DBLIND", 3, 0),
     v("C4-HE", 4, 0),
     v("C4-KAIWEI", 8, 0),
+    v("C3-UNIT", 4, 0),
+    v("C3-POOL", 25, 0),
     v("C1-INT-RAT", 90, 0),
     v("F03-S1b", 2, 0),
     v("C3-LIN", 28, 0),
     v("C3-TUI", 4, 0),
     v("C5-COALIGN", 14, 0),
-    v("C5-ATTN-COMP", 38, 0),
+    v("C5-ATTN-COMP", 41, 0),
     v("C5-ADAPT", 11, 2),
     v("C5-ORGANS", 18, 3),
     v("F03-S7", 1, 0),
@@ -59,12 +62,10 @@ pub const SECOND_KEY: &[UnitKeys] = &[
 
 /// The measured run of the second key and the export (recorded by hand; a clock
 /// reading cannot be part of a byte-for-byte regenerated file).
-pub const RECORDED_REFEREE: &str = "kernel-v2 through daoli-wen-referee verified the 925 Out items of the 27 pure units \
-     (435 pure laws) in one certificate in 3.5 s; the Lean export of their cones (384 cones, 51 laws covered by the \
-     first, 6876665 bytes) took 2.4 s; the whole test, admission (2.9 s) included, 9.5 s, debug build \
-     (native_corpus_both_keys_and_lean_export, 2026-12-11, load average about 5 on a shared 12-core Mac)";
+pub const RECORDED_REFEREE: &str = "kernel-v2 verified 1093 Out goals in 30 pure units (539 laws) in 4.03 s; \
+     exporting 488 cones with 51 laws covered by the primary took 2.75 s (8088774 bytes). Admission took 3.26 s, \
+     total 10.97 s (native_corpus_both_keys_and_lean_export, debug build, 2026-12-11)";
 
-/// Lean on the export (recorded by hand from `wen/bridges/verify_bridges.py`).
-pub const RECORDED_LEAN: &str = "Lean v4.30.0-rc2 compiled wen/bridges/export/NativeCorpus.lean in 28.9 s, one thread \
-     (verify_bridges.py --update-export --require-fresh, 2026-12-11; peak memory not re-measured, about 2.6 GB at the \
-     previous export); the six bridges then compile in about 2 s each";
+/// Measured by the fresh-export bridge verifier.
+pub const RECORDED_LEAN: &str = "Lean v4.30.0-rc2 compiled the 8088774-byte NativeCorpus.lean in 51.2 s, one thread \
+     (verify_bridges.py --update-export --require-fresh, 2026-12-11)";

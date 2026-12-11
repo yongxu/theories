@@ -1,6 +1,7 @@
 import WenBridges.Export.NativeCorpus
 import Dao.Core.Observation
 import Dao.Core.Persistence
+import Dao.Core.JointKernel
 import Dao.Core.Openness
 import Dao.Core.Composition
 import Dao.Core.ScaleUnit
@@ -314,6 +315,114 @@ them. -/
 def sharedHelpers : List Lean.Name :=
   [``iffRefl, ``iffTrans, ``impCongr, ``forallCongr, ``andCongr, ``notCongr, ``orCongr, ``existsCongr,
    ``negBridge, ``binBridge, ``existsBridge, ``gfpBridge, ``gfpSub]
+
+/-! ## Reading an unlabelled Wen path as a Dao process trace
+
+Each exported cone owns its path inductive. Its three constructor/induction laws suffice for
+the same translation into a labelled process whenever a Wen edge admits exactly the endpoints
+of a Dao step. The label is retained in the constructed Dao trace. -/
+
+namespace PathReading
+
+universe w
+
+open Dao.Core.Unfolding
+
+structure Rules {S : Type u} (edge path : S → S → Prop) : Prop where
+  nil : ∀ x, path x x
+  snoc : ∀ {x y z}, path x y → edge y z → path x z
+  carry : ∀ {x y}, path x y → ∀ (K : S → Prop), K x →
+    (∀ a b, K a → edge a b → K b) → K y
+
+def oneAction {S : Type u} (R : S → S → Prop) : Process S Unit :=
+  ⟨fun x _ y => R x y⟩
+
+theorem oneStep {S : Type u} (R : S → S → Prop) (s t : S) :
+    R s t ↔ ∃ a, (oneAction R).step s a t :=
+  ⟨fun h => ⟨(), h⟩, fun ⟨_, h⟩ => h⟩
+
+private theorem appendEdge {S : Type u} {A : Type v} {P : Process S A}
+    {s m t : S} {as : List A} (p : Trace P s as m) {a : A} (h : P.step m a t) :
+    Reach P s t := by
+  induction p with
+  | nil => exact ⟨[a], .cons h (.nil _)⟩
+  | cons e _ ih =>
+    obtain ⟨word, tail⟩ := ih h
+    exact ⟨_ :: word, .cons e tail⟩
+
+theorem reachIff {S : Type u} {A : Type v} {P : Process S A}
+    {edge path : S → S → Prop} (rules : Rules edge path)
+    (step : ∀ x y, edge x y ↔ ∃ a, P.step x a y) (s t : S) :
+    path s t ↔ Reach P s t := by
+  constructor
+  · intro h
+    apply rules.carry h (Reach P s) ⟨[], .nil s⟩
+    intro x y prior e
+    obtain ⟨as, tr⟩ := prior
+    obtain ⟨a, ha⟩ := (step x y).mp e
+    exact appendEdge tr ha
+  · rintro ⟨as, h⟩
+    suffices k : ∀ start, path start s → path start t from k s (rules.nil s)
+    induction h with
+    | nil => exact fun _ hs => hs
+    | cons e _ ih => exact fun start hs => ih start (rules.snoc hs ((step _ _).mpr ⟨_, e⟩))
+
+/-- A step or a jump has a labelled witness: `some a` for a process step and `none` for
+equality of the readings. -/
+theorem jumpStep {S : Type u} {A : Type v} {O : Type w} (P : Process S A) (q : S → O) (x y : S) :
+    ((∃ a, P.step x a y) ∨ q x = q y) ↔ ∃ a, (Dao.Core.JointKernel.withJumps P q).step x a y :=
+  ⟨fun h => Or.rec (motive := fun _ => ∃ a, (Dao.Core.JointKernel.withJumps P q).step x a y)
+      (fun ⟨a, edge⟩ => ⟨some a, edge⟩) (fun same => ⟨none, same⟩) h,
+   fun ⟨a, h⟩ => Option.rec
+      (motive := fun a => (Dao.Core.JointKernel.withJumps P q).step x a y →
+        (∃ a, P.step x a y) ∨ q x = q y)
+      Or.inr (fun a edge => Or.inl ⟨a, edge⟩) a h⟩
+
+theorem kernelIff {S : Type u} {A : Type v} {P : Process S A} {path : S → S → Prop}
+    (reach : ∀ x y, path x y ↔ Reach P x y) {G H : S → Prop} (guard : ∀ x, G x ↔ H x)
+    (s : S) : (∀ t, path s t → G t) ↔ Dao.Core.Persistence.ViabilityKernel P H s :=
+  ⟨fun h t p => (guard t).mp (h t ((reach s t).mpr p)),
+   fun h t p => (guard t).mpr (h t ((reach s t).mp p))⟩
+
+end PathReading
+
+/-! ## Pointwise transport of allocations
+
+The image of an eligibility predicate retains the original allocation and a pointwise witness.
+The translated order compares all related representatives.
+These definitions also apply to the converse relation. -/
+
+namespace AllocationReading
+
+def imagePred {X : Type u} {Y : Type v} (rel : X → Y → Prop) (p : X → Prop) (y : Y) : Prop :=
+  ∃ x, p x ∧ rel x y
+
+def imageOrder {X : Type u} {Y : Type v} (rel : X → Y → Prop) (r : X → X → Prop) (a b : Y) : Prop :=
+  ∀ i j, rel i a → rel j b → r i j
+
+theorem mapEq {α : Sort u} {β : Sort v} (f : α → β) {x y : α} (h : x = y) : f x = f y :=
+  Eq.rec (motive := fun z _ => f x = f z) rfl h
+
+theorem reverseEq {α : Sort u} {x y : α} (h : x = y) : y = x :=
+  Eq.rec (motive := fun z _ => z = x) rfl h
+
+theorem joinEq {α : Sort u} {x y z : α} (h : x = y) (k : y = z) : x = z :=
+  Eq.rec (motive := fun z _ => x = z) h k
+
+theorem succAdd (a b : Nat) : a.succ + b = (a + b).succ :=
+  Nat.rec (motive := fun b => a.succ + b = (a + b).succ) rfl (fun _ h => mapEq Nat.succ h) b
+
+theorem leOffset (a b : Nat) : (∃ k, a + k = b) ↔ a ≤ b := by
+  constructor
+  · rintro ⟨k, hk⟩
+    exact Eq.rec (motive := fun z _ => a ≤ z)
+      (Nat.rec (motive := fun k => a ≤ a + k) Nat.le.refl (fun _ h => Nat.le.step h) k) hk
+  · intro h
+    induction h with
+    | refl => exact ⟨0, rfl⟩
+    | step _ ih => obtain ⟨k, hk⟩ := ih; exact ⟨k.succ, mapEq Nat.succ hk⟩
+
+end AllocationReading
 
 /-! ## Guard (meta; reads the environment, proves nothing) -/
 

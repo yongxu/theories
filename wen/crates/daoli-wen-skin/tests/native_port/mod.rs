@@ -1199,8 +1199,8 @@ fn counts_json(c: &Counts) -> String {
 /// The measured admission time, recorded by hand from the full admission test
 /// (`native_port_full_admission_wenli`), since a clock reading cannot be part of
 /// a byte-for-byte regenerated file.
-pub const RECORDED_ADMISSION: &str = "all 28 units (929 items, 437 laws) committed by WenLiLaw in 2.7 s wall clock, debug build \
-     (native_port_full_admission_wenli, 2026-12-11, load average about 4 on a shared 12-core Mac)";
+pub const RECORDED_ADMISSION: &str = "all 31 units (1097 items, 541 laws) committed by WenLiLaw in 3.1 s wall clock, debug build \
+     (native_port_full_admission_wenli, 2026-12-11, load average about 11 on a shared 12-core Mac)";
 
 pub fn ledger_json(p: &Port) -> String {
     let mut s = String::new();

@@ -62,7 +62,7 @@ fn keyword_table_is_a_bijection() {
 fn native_corpus_admits_from_an_empty_store() {
     let l = load(&CORPUS, Skin::Zh).expect("native corpus admits");
     let units = l.table.units();
-    assert_eq!(units.len(), 28, "Zi units");
+    assert_eq!(units.len(), 31, "Zi units");
     let mut decls = 0;
     let mut theorems = 0;
     for u in units {
@@ -78,9 +78,9 @@ fn native_corpus_admits_from_an_empty_store() {
             hex(&u.root.0)
         );
     }
-    assert_eq!(decls, 929, "declarations");
-    assert_eq!(theorems, 437, "theorems");
-    assert_eq!(l.store.len(), 28);
+    assert_eq!(decls, 1097, "declarations");
+    assert_eq!(theorems, 541, "theorems");
+    assert_eq!(l.store.len(), 31);
     // Imports name only earlier, committed units' `Out` items.
     let order: Vec<FaceId> = units.iter().map(|u| u.face).collect();
     for (k, u) in units.iter().enumerate() {
@@ -142,7 +142,7 @@ fn every_unit_round_trips_zh_en_zh_bit_identically() {
     let s3 = load(&[zh_text.as_str()], Skin::Zh).expect("printed zh admits");
 
     let (a, b, c) = (ids(&s1), ids(&s2), ids(&s3));
-    assert_eq!(a.len(), 28);
+    assert_eq!(a.len(), 31);
     for ((x, y), z) in a.iter().zip(&b).zip(&c) {
         assert_eq!(x.0, y.0);
         assert_eq!(x.0, z.0);

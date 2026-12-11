@@ -30,13 +30,13 @@ use daoli_wen_ti::{CommitError, FaceId, Fuel, ItemIdx, Reach, Role, Store, Wall}
 /// Figures of the regenerated corpus (stage 1 of the port; re-read the printed
 /// table before re-freezing them).
 mod corpus {
-    pub const UNITS: usize = 28;
-    pub const ITEMS: usize = 929;
-    pub const LAWS: usize = 437;
-    pub const PURE_LAWS: usize = 435;
-    pub const PURE_UNITS: usize = 27;
+    pub const UNITS: usize = 31;
+    pub const ITEMS: usize = 1097;
+    pub const LAWS: usize = 541;
+    pub const PURE_LAWS: usize = 539;
+    pub const PURE_UNITS: usize = 30;
     /// Own cones in the export (the primary first) and pure laws covered by the primary.
-    pub const CONES: usize = 384;
+    pub const CONES: usize = 488;
     pub const COVERED: usize = 51;
     /// The unit of the two walled specimens and the two laws citing them.
     pub const SPECIMENS: &str = "C2-FIREWALL-WALLED";
@@ -261,6 +261,26 @@ fn native_corpus_both_keys_and_lean_export() {
         "gfp_unfold",
         "gfp_fold",
         "cover_mobius_holonomy_refutes_global",
+        "joint_kernel_largest",
+        "four_levels",
+        "reach_lift_iff_readable_kernels_closed",
+        "knows_always_is_joint_iff",
+        "triple_body_largest",
+        "kernel_iff_gfp_rel",
+        "kernel_iff_cert",
+        "closed_iff_not_fiber_split",
+        "reads_off_iff_fibers",
+        "exact_summary_iff_fibers",
+        "realized_quotient_exists_iff",
+        "least_of_room",
+        "optima_lack_iff_bounded",
+        "param_indep_entails_iff_universal",
+        "prefix_factored_closed",
+        "param_indep_iff_closed",
+        "sound_prefix_monitor_passes_bad",
+        "projection_exact_iff",
+        "local_exact_iff_trace_exact",
+        "total_safe_iff_nested",
     ] {
         assert!(namespaces.contains(&cone_namespace(law)), "{law} has no cone of its own");
     }

@@ -145,8 +145,9 @@ function main() {
     assert(Array.isArray(meta.key_theorems) && meta.key_theorems.length > 0, "key_theorems empty");
     assert(Number.isInteger(meta.exported_theorem_count) && meta.exported_theorem_count >= meta.key_theorems.length,
       `exported_theorem_count=${meta.exported_theorem_count}`);
-    // The unified 00..04 workspace: 24 contracts, every one measured; no zero-leverage alias got in.
-    assert(meta.coalescence_nodes === 24, `coalescence_nodes=${meta.coalescence_nodes} (want 24 for 00..04)`);
+    assert(meta.exported_theorem_count === 539, `exported_theorem_count=${meta.exported_theorem_count}`);
+    // The unified 00..04 workspace: 27 contracts, every one measured; no zero-leverage alias got in.
+    assert(meta.coalescence_nodes === 27, `coalescence_nodes=${meta.coalescence_nodes} (want 27 for 00..04)`);
     assert(meta.earning_nodes + meta.terminal_nodes + meta.cited_not_earning_nodes === meta.coalescence_nodes,
       `earning ${meta.earning_nodes} + terminal ${meta.terminal_nodes} + cited ${meta.cited_not_earning_nodes} != ${meta.coalescence_nodes}`);
     assert(Number.isInteger(meta.opaque_barriers) && meta.opaque_barriers >= 1, `opaque_barriers=${meta.opaque_barriers}`);

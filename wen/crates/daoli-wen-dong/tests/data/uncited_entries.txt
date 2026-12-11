@@ -1,7 +1,7 @@
 # Entries of a 出 律 telescope that no step of the law's own proof cites.
 # Frozen by tests/dong_usage.rs (corpus_uncited_entries_are_frozen) over the
-# native corpus wen/wen-native/*.wenz (generated from wen/wen-core): 437 laws
-# with a readable body, 2224 entries.
+# native corpus wen/wen-native/*.wenz (generated from wen/wen-core): 541 laws
+# with a readable body, 2703 entries.
 # Columns: law <TAB> entry index <TAB> declared name <TAB> kind (D data, H hypothesis)
 #          <TAB> class (derived from usage; idle = in neither proof nor statement).
 # One hypothesis is idle, a finding about the library: 敞位不默升 hOpen (wen-core
@@ -22,7 +22,17 @@
 小极归	0	S	D	data-in-types-only
 小极归	1	F	D	data-in-types-only
 小极归	4	x	D	data-in-conclusion
+核内	2	G	D	data-in-conclusion
+证入核	2	G	D	data-in-conclusion
+核单调	2	G	D	data-in-types-only
+核单调	3	G2	D	data-in-conclusion
+合核入存	4	G	D	data-in-conclusion
+恒知极	2	R	D	data-in-conclusion
+恒知极	4	G	D	data-in-conclusion
+恒知极	5	C	D	data-in-types-only
+合核观反	4	g	D	data-in-conclusion
 模步写隔	2	m1	D	data-in-conclusion
+验过坏	4	TailProp	D	data-in-types-only
 歧溢左吸	0	A	D	data-in-conclusion
 歧溢左吸	2	cap	D	data-in-conclusion
 歧溢左吸	4	k	D	data-in-conclusion

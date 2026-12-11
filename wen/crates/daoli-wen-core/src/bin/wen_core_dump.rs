@@ -36,7 +36,7 @@ const C3_SRC: &str = include_str!("../../../../wen-core/03_c3_compression_and_is
 const C4_SRC: &str = include_str!("../../../../wen-core/04_c4_complete_tree.wenc");
 
 /// Key pure-`S1` theorems that Kernel 3 must see as `does not depend on any axioms`.
-const KEY_THEOREMS: [&str; 104] = [
+const KEY_THEOREMS: [&str; 136] = [
     "tier6_full_spine_master",
     "tier5_emergence_master",
     "nat_scale_satisfies_laws",
@@ -151,6 +151,39 @@ const KEY_THEOREMS: [&str; 104] = [
     "struct_ming_tracks_macro_xiang",
     "anchored_coupling_survives_vs_unanchored_stripped",
     "missing_dims_count_lower_bound",
+    // Joint kernels, units, the five-state pool and the stable-list ports.
+    "joint_kernel_iff_best_sound",
+    "joint_kernel_largest",
+    "four_levels",
+    "reach_lift_iff_readable_kernels_closed",
+    "knows_always_is_joint_iff",
+    "joint_kernel_iff_observed_kernel",
+    "readable_live_kernels_iff",
+    "triple_body_largest",
+    "triple_body_iff_outer",
+    "pool_runs_forever",
+    "pool_body_strict",
+    "pool_guard_lost",
+    "four_separates",
+    "six_separates",
+    "local_exact_kernel_iff",
+    "labelled_local_exact_kernel_iff",
+    "fiber_lift_trace",
+    "closed_iff_not_fiber_split",
+    "reads_off_iff_fibers",
+    "exact_summary_iff_fibers",
+    "realized_quotient_exists_iff",
+    "least_of_room",
+    "optima_lack_iff_bounded",
+    "projection_exact_iff",
+    "local_exact_iff_trace_exact",
+    "kernel_iff_gfp_rel",
+    "kernel_iff_cert",
+    "param_indep_entails_iff_universal",
+    "prefix_factored_closed",
+    "param_indep_iff_closed",
+    "sound_prefix_monitor_passes_bad",
+    "total_safe_iff_nested",
 ];
 
 /// The two boundary theorems of C2-FIREWALL (pure; also in `KEY_THEOREMS`).

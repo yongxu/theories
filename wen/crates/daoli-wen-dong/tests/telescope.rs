@@ -40,7 +40,7 @@ fn every_signature_splits_and_rebuilds() {
     let all = laws(&store);
     assert_eq!(all.len(), corpus::LAWS, "{}", corpus::REFREEZE);
     let wall = |at: &ItemAt| store.view().item_meta(at.face, at.item).unwrap().wall;
-    assert_eq!(all.iter().filter(|a| wall(a) == Wall::LI).count(), 435);
+    assert_eq!(all.iter().filter(|a| wall(a) == Wall::LI).count(), 539);
     // The two walled laws are the specimens' (unit C2-FIREWALL-WALLED).
     assert_eq!(all.iter().filter(|a| wall(a) == Wall::YAN).collect::<Vec<_>>(), [&item(&table, "验录二值样")]);
     assert_eq!(all.iter().filter(|a| wall(a) == Wall::YUAN).collect::<Vec<_>>(), [&item(&table, "愿向样不推")]);

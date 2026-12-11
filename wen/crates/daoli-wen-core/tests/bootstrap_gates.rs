@@ -16,7 +16,7 @@ use daoli_wen_core::{
 /// Canonical contract IDs, in elaboration order (a topological order of the spec DAG, checked by
 /// gate6); each must match one node `id` in `wen/spec/compression_tree_v1.json` (cross-checked by
 /// `wen/spec/verify_compression_tree.py`).
-const CONTRACT_IDS: [&str; 24] = [
+const CONTRACT_IDS: [&str; 27] = [
     // 00_c0_bootstrap.wenc
     "C1-LOGIC",
     "C1-NAT",
@@ -25,6 +25,7 @@ const CONTRACT_IDS: [&str; 24] = [
     "C2-UNFOLD",
     "C2-HORIZON",
     "C2-PERSIST",
+    "C2-JOINT",
     "C2-SURGERY",
     "C2-COVER",
     "C2-OPEN",
@@ -35,6 +36,8 @@ const CONTRACT_IDS: [&str; 24] = [
     "C4-DBLIND",
     "C4-HE",
     "C4-KAIWEI",
+    "C3-UNIT",
+    "C3-POOL",
     // 03_c3_compression_and_iso.wenc
     "C1-INT-RAT",
     "C3-LIN",
@@ -341,6 +344,7 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         };
         verify_theorem(&ws, &d.name, expected);
     }
+    assert_eq!(theorem_count, 541);
     println!("GATE1_THEOREMS_VERIFIED={}", theorem_count);
 }
 
@@ -1030,6 +1034,7 @@ fn gate4_lean4_export_and_mdl_json_report() {
         }
     }
     assert_eq!(exported_theorems.len(), pure_theorem_count);
+    assert_eq!(pure_theorem_count, 539);
     for name in [
         "tier6_full_spine_master",
         "tier5_emergence_master",
@@ -1107,26 +1112,8 @@ fn gate4_lean4_export_and_mdl_json_report() {
         .map(|n| n.node_id.as_str())
         .collect();
     println!("EARNING_NODES={:?}", earning);
-    // Honest outcome (measured 11 Dec 2026, after the second-round lanes, the reordering of the
-    // contracts into a topological order of the spec DAG, and the third-round fragments): thirteen
-    // contracts earn. Ten of them still earn with the Tier-6 spine cut off: logic, Nat, scale,
-    // process unfolding, horizon, Gfp, C2-OPEN (Says / Unfolds and the unfolding witness, cited by
-    // C5-ATTN-COMP), 归契属, C3-ZI, and C4-KAIWEI (its endogenous Sigma genesis is cited by
-    // C5-ATTN-COMP's clause (7) and cached-compression opening; written before it since the
-    // reordering).
-    //
-    // Three more earn only through the spine master (`tier6_full_spine_master`), whose `柱…`
-    // pillar defs restate each S1 law's statement written when the spine was built: C1-INT-RAT,
-    // C3-TUI and C5-ATTN-COMP (cited but not earning without it; C5-ORGANS now cites
-    // C5-ATTN-COMP's clause (1)). Read these as "earning via the spine", not as foundations.
-    //
-    // Cited but too rarely, or too cheaply per site, to pay for their definitions
-    // (c_def + k >= k * c_inline): C2-SURGERY, C2-COVER (its viability family and list
-    // pigeonholes raised c_def; C5-ORGANS no longer cites its pigeonhole directly), C4-DBLIND,
-    // C4-HE, C3-LIN, C5-COALIGN, C5-ADAPT and C5-ORGANS (the last four, and C4-HE, cited only by the
-    // spine). Terminals (k = 0): C2-FIREWALL (its two boundary theorems are pure, but no contract
-    // that descends from it cites them; its walled specimens no S1 declaration may cite), and the
-    // 04 capstones C2-POSET and C3-MING-YU, which nothing cites.
+    // Measured contract leverage, including the Tier-6 spine. See BLUEPRINT §4.2
+    // for the independent measurement with the spine removed.
     assert_eq!(
         earning,
         [
@@ -1140,16 +1127,18 @@ fn gate4_lean4_export_and_mdl_json_report() {
             "C2-ISO",
             "C3-ZI",
             "C4-KAIWEI",
+            "C3-UNIT",
             "C1-INT-RAT",
             "C3-TUI",
             "C5-ATTN-COMP"
         ]
     );
-    for unused in ["C2-FIREWALL", "C2-POSET", "C3-MING-YU"] {
+    for unused in ["C2-FIREWALL", "C3-POOL", "C2-POSET", "C3-MING-YU"] {
         let n = report.nodes.iter().find(|n| n.node_id == unused).expect("node");
         assert!(n.is_terminal, "{} gained outside uses; update the spec", unused);
     }
     for cited in [
+        "C2-JOINT",
         "C2-SURGERY",
         "C2-COVER",
         "C4-DBLIND",
