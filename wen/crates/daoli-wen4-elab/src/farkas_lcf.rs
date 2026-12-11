@@ -24,7 +24,8 @@
 use alloc::{collections::BTreeMap, format, string::String, vec, vec::Vec};
 use core::cmp::Ordering;
 use daoli_kernel_v2::{
-    is_def_eq_with_ctx, whnf_with_ctx, Env, KernelBudget, Level, LocalEntry, RoleSlot, Term,
+    is_def_eq_with_ctx, whnf_with_ctx, DeclKindV2, Env, KernelBudget, Level, LocalEntry, RoleSlot,
+    Term,
 };
 
 use crate::diff_expr::prove_nat_eq_with_slack;
@@ -36,7 +37,7 @@ use crate::prelude::{
     CID_INT_OF_NAT, CID_INT_POS, CID_INT_SUB, CID_LE, CID_LE_ADD_LE_ADD, CID_LE_DEC, CID_LE_REFL,
     CID_DNAT_LE_ANTISYMM, CID_LE_ZERO, CID_LT, CID_MUL, CID_OR_REC, CID_SRAT_ADD, CID_SRAT_DEN_VAL, CID_SRAT_DIV,
     CID_SRAT_EQ, CID_SRAT_INV, CID_SRAT_LE, CID_SRAT_LT, CID_SRAT_MUL, CID_SRAT_NEG, CID_SRAT_NUM,
-    CID_SRAT_OF_INT, CID_SRAT_OF_NAT, CID_SRAT_SUB, CID_SUCC, CID_ZERO,
+    CID_SRAT_OF_INT, CID_SRAT_OF_NAT, CID_SRAT_SUB, CID_SUCC, CID_ZERO, USER_CONST_FLOOR,
 };
 use crate::rat_diff_expr::has_loose_var;
 
@@ -49,6 +50,49 @@ const MAX_GROUND: u64 = 1 << 20;
 
 const E_COUNTERMODEL: &str = "E-WEN4-FARKAS-COUNTERMODEL";
 const E_ARITH: &str = "E-WEN4-TACTIC-ARITH-FAIL";
+
+/// δβ-unfold a proposition headed by a user predicate — a transparent `立定曰` definition
+/// (`cid ≥ USER_CONST_FLOOR`) of type `Π params, Prop`, fully applied — repeatedly, to the
+/// proposition its body states; `None` when `t` is not so headed. Only those definitions are
+/// unfolded: the carrier relations the body uses (`DIntLe`, `DSRatEq`, …) keep their heads, which
+/// is what the provers classify (a full `whnf` would unfold them too).
+pub(crate) fn unfold_defined_prop(
+    env: &Env,
+    t: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    let mut cur = t.clone();
+    let mut unfolded = false;
+    loop {
+        budget.charge_step()?;
+        let (hd, args) = cur.collect_app_spine();
+        let Term::Const(cid, lvls) = hd else { break };
+        if *cid < USER_CONST_FLOOR {
+            break;
+        }
+        let Some(decl) = env.get(*cid) else { break };
+        let DeclKindV2::Def { val, transparent: true } = &decl.kind else { break };
+        let mut arity = 0usize;
+        let mut cod = &decl.ty;
+        while let Term::Pi { cod: c, .. } = cod {
+            arity += 1;
+            cod = c;
+        }
+        if arity != args.len() || *cod != Term::prop() {
+            break;
+        }
+        let mut next = val.subst_levels(lvls, budget)?;
+        for a in args {
+            next = match next {
+                Term::Lam { body, .. } => body.subst_var(0, a, budget)?,
+                other => Term::app(other, a.clone()),
+            };
+        }
+        cur = next;
+        unfolded = true;
+    }
+    Ok(unfolded.then_some(cur))
+}
 
 // ---------------------------------------------------------------------------------------------
 // Exact arithmetic: sign-magnitude `BigInt`, reduced `BigRat`, lexicographic `InfRat`.
@@ -798,6 +842,9 @@ impl<'a> Builder<'a> {
 
     /// Register the hypothesis `proof : ty` (`ty` a recognized carrier relation in `self.ctx`).
     fn add_hyp(&mut self, ty: &Term, proof: Term, budget: &mut KernelBudget) -> Result<(), Wen4ElabError> {
+        if let Some(body) = unfold_defined_prop(self.env, ty, budget)? {
+            return self.add_hyp(&body, proof, budget);
+        }
         let conj = match ty.collect_app_spine() {
             (Term::Const(CID_AND, _), args) if args.len() == 2 => Some((args[0].clone(), args[1].clone())),
             _ => None,
@@ -1261,6 +1308,10 @@ pub fn prove_linear_goal(
     goal: &Term,
     budget: &mut KernelBudget,
 ) -> Result<Option<Term>, Wen4ElabError> {
+    if let Some(body) = unfold_defined_prop(env, goal, budget)? {
+        let pf = prove_linear_goal(env, ctx, &body, budget)?;
+        return Ok(pf.map(|pf| crate::rat_diff_expr::ascribe(goal.clone(), pf)));
+    }
     if matches!(goal, Term::Const(CID_FALSE, _)) {
         let mut b = Builder::new(env, ctx);
         b.add_ctx_hyps(0, budget)?;
