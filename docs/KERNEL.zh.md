@@ -62,7 +62,7 @@
 
 ## 3. 四条直击人心的反例与真实失败墙
 
-1. **只看报表分不出死活（两湖渔场，[`twoLakeFishery`](../formal/Dao/Core/Witnesses.lean#L134)）：** 只计 `store` 的代理最优化把无人监测的 `source` 抽到所需水平之下，而仅看 `store` 的摘要分不开一存一亡两种配置，故任何只读 `store` 的封闭证书都不可能精确。60 吨叙事版（渔获报表相同，乙湖贻贝床在 `< 70` 吨处死去）由 v1.0 前命令行工具实跑（`archive/v1-final:tools/daoli.py`）。
+1. **只看报表分不出死活（两湖渔场，[`twoLakeFishery`](../formal/Dao/Core/Witnesses.lean#L134)）：** 在 `source + store = 3` 的定总额渔场上，只计 `store` 的代理最优化把无人监测的 `source` 抽到所需水平 2 之下；而当读者不知总额（全体配置 `FisheryPlace → Nat`）时，`fisheryKept = (2,1)` 与 `fisheryBad = (0,1)` 同 `store` 而一存一亡，故此处任何只读 `store` 的封闭证书都不可能精确——若总额固定为 3，`store ≤ 1` 恰与存续等价，报表本身即可判死活。60 吨叙事版（渔获报表相同，乙湖贻贝床在 `< 70` 吨处死去）由 v1.0 前命令行工具实跑（`archive/v1-final:tools/daoli.py`）。
 2. **份额过阈后的捕获闭锁（[`ungatedRebound`](../formal/Dao/Core/Witnesses.lean#L202)）：** 取份额阈值 3（`CutAt (· < 3) 3`），从 `(1, false)` 出发的轨迹起初未锁，且在从不读取的节奏下永远低于 `3`；从 `(3, true)` 出发则规则已 `Locked`，在任何读取节奏下此后每一步都保持闭锁、份额 `≥ 3`。*（证明 `DrawGate` 门控前提严格紧致的旧流量回弹见证 `WhatLasts.renewed_without_gating` 仅存于 v1.0 前旧树：`archive/v1-final`。）*
 3. **双钟赛跑 6 单位见证（[`sixUnitSeamLoopPlant`](../formal/Dao/Core/Witnesses.lean#L257)）：** 在初值 6、每步耗 2、底线 1 的系统上，读储备监视器第 1 步证伪并切换、此后永远安全，所有仅观表象的可靠监视器直到第 3 步都只能判“未定”、来不及切换，并在第 3 步归零崩塌。
 4. **真实神经网络与开源权重 LLM 失灵边界（`WE1-PNG` & `EX2–EX9`）：** 护轨化对齐可防捕获（`WE1-PNG` 中 `0/30` 对 `30/30` 崩塌；`EX2` 中 `AirGapCut` + Ville 保持 `1.0`，而自奖 LoRA 崩塌），但 `10` 步动作滞后和 `96%` 探针混叠各自 `30/30` 击穿护轨，且 `EX3`/`EX5` 实测撞上**非线性语义墙**（`EX5` 线性 gap 0.1292 无法隔离权重级 sandbagging）。全部败绩留存于 [`TESTS.zh.md`](../empirical/TESTS.zh.md)。
