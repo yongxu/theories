@@ -11,6 +11,8 @@ import Dao.Analysis.GeometricIncrement
 import Dao.Analysis.OvershootEscape
 import Dao.Analysis.QuotientLaw
 import Dao.Analysis.QuotientRollout
+import Dao.Analysis.SurgicalQuotient
+import Dao.Analysis.CommutantDrain
 
 /-!
 # Canonical `Dao.Analysis` Mathlib Substrate Barrel (`Rank 1`)
@@ -54,4 +56,8 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
   functional quotient relation through `quotRelFunctionalIff` (`fiberTvLe`, `diracQuotRelFunctional`).
 - `Dao.Analysis.QuotientRollout`: the `T`-step bound and `2Tε < 1` forcing a functional `T`-step
   quotient relation (`rolloutTvBound`, `rolloutQuotRelFunctional`).
+- `Dao.Analysis.SurgicalQuotient`: `2ε < 1` forcing an exact surgical quotient through
+  `surgicalQuotientExistsIff`, tight at `ε = 1/2` (`modularSurgicalQuotientOfTvLtHalf`).
+- `Dao.Analysis.CommutantDrain`: the environment reset as a fibre split of the local partial trace;
+  no local certificate for the environment witness (`commutantDrainNoLocalCert`).
 -/

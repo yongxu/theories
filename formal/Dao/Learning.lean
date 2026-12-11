@@ -7,11 +7,12 @@ import Dao.Learning.MultiEigenvalueEoS
 import Dao.Learning.CompressionBridge
 import Dao.Learning.CausalReadout
 import Dao.Learning.SurgicalReadout
+import Dao.Learning.QuarticFlatness
 
 /-!
 # Neural Learning Dynamics & Representational Obstructions (`Dao.Learning`, Rank 2)
 
-Umbrella barrel re-exporting all nine `Dao.Learning.*` modules:
+Umbrella barrel re-exporting all ten `Dao.Learning.*` modules:
 - `Dao.Learning.RelationalGenesis` (`0`-axiom `Init` + `Dao.Core.*` ONLY)
 - `Dao.Learning.ResidualAndNorm` (Pre-RMSNorm, AdamW spherical equilibrium, Edge of Stability, two-timescale retention)
 - `Dao.Learning.AttentionAndICL` (Dobrushin rank collapse, 1-layer bigram wall, 2-layer induction copy head, linear attention = 1-step GD, high-`β` gradient suffocation)
@@ -21,4 +22,5 @@ Umbrella barrel re-exporting all nine `Dao.Learning.*` modules:
 - `Dao.Learning.CompressionBridge` (ε-approximate causal quotients, ε-approximate write isolation, grokking and staircase bridges)
 - `Dao.Learning.CausalReadout` (an ε-approximate causal quotient gives an ε-readout bisimulation of same-code states; `CausalEquiv` at ε = 0 and in the limit `predLim = C.eval`)
 - `Dao.Learning.SurgicalReadout` (an ε write error with a readout margin isolates a protected label; one `reducedDo` carries the commuting square and the ε bound; zero error gives `ModularSurgicalQuotient`)
+- `Dao.Learning.QuarticFlatness` (the flatness window computed from a loss with Mathlib derivatives; same fibres as the hand-written window; Core refutes exact decoders of it)
 -/
