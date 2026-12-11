@@ -8,6 +8,7 @@ const allowedExternal=new Map([
   ['/spec/kangxi_214_operators.json',await realpath(path.join(root,'../spec/kangxi_214_operators.json'))],
   ['/spec/slot_fiber_atlas.json',await realpath(path.join(root,'../spec/slot_fiber_atlas.json'))],
   ['/spec/compound_dynamics_v1.json',await realpath(path.join(root,'../spec/compound_dynamics_v1.json'))],
+  ['/spec/statement_fidelity_ledger.json',await realpath(path.join(root,'../spec/statement_fidelity_ledger.json'))],
 ]);
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.wasm':'application/wasm'};
 const server=createServer(async(req,res)=>{try{const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);const file=allowedExternal.get(pathname)??await realpath(path.join(root,pathname==='/'?'index.html':pathname));if(!allowedExternal.has(pathname)&&!file.startsWith(root+path.sep))throw new Error('outside root');const bytes=await readFile(file);res.writeHead(200,{'content-type':types[path.extname(file)]??'application/octet-stream','cache-control':'no-store','x-content-type-options':'nosniff','content-security-policy':"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"});res.end(bytes);}catch{res.writeHead(404,{'content-type':'text/plain'});res.end('Not found');}});

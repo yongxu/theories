@@ -2365,7 +2365,9 @@ export function evaluateDeterministicWen4(source, options = {}) {
     overallVerdict = '缺 (证明体未闭)';
   }
 
-  const pureS1Theorem = (env.theorems.size > 0 || env.stageOpens.some((s) => s.promotedS1))
+  // Walls only: whether the source's theorem-bearing text stays inside pure 理 [S1]. It says
+  // nothing about whether a sentence is formalised (see annotateStatementFidelity).
+  const pureS1Walls = (env.theorems.size > 0 || env.stageOpens.some((s) => s.promotedS1))
     && isPureS1(activeTaint) && !globalErrorCode && syntaxIssues.length === 0;
   const thmNames = [...env.theorems.keys(), ...env.stageOpens.filter((s) => s.promotedS1).map((s) => s.name)];
   const guituBridges = [];
@@ -2433,7 +2435,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
             ? 'Track A (HostAnalysisBridge 归图)'
             : (isPureS1(activeTaint) && env.theorems.size > 0 ? 'Track A (Pure 理 [S1])' : 'Track C / Conditional Guarded')),
       theorem_names: thmNames,
-      pure_s1_theorem: pureS1Theorem && !usesHostAnalysis,
+      pure_s1_walls: pureS1Walls && !usesHostAnalysis,
       uses_host_analysis: usesHostAnalysis,
       host_analysis_block: usesHostAnalysis ? 'E-EXPORT-HOST-AXIOMS' : null,
       guitu_bridges: guituBridges,
@@ -2798,7 +2800,69 @@ function normalizeWasmFrame(wf, idx, fallbackTr) {
   };
 }
 
-export function evaluateWen4Session(source, { callOp = null, sessionId = 'wen4-live', runtimeRefines = [], turingArgs } = {}) {
+// ---------------------------------------------------------------------------
+// Statement fidelity (wen/spec/statement_fidelity_ledger.json). The checked path
+// (`cargo test -p daoli-wen4-elab`) reports a theorem whose kernel certificate checks a template
+// or a tautological skeleton as "not yet formalised". This page runs no elaborator, so it reads
+// that verdict from the ledger by theorem name and never shows 定 over it.
+// ---------------------------------------------------------------------------
+
+export const FIDELITY_LABELS = Object.freeze({
+  checks_the_written_sentence: '台账：所写之句经核检查（本页未核）',
+  not_yet_formalised: '尚未形式化',
+  not_in_ledger: '不在台账（未经检查）',
+  ledger_not_loaded: '台账未载（未经检查）',
+});
+
+/** Index the fidelity ledger's rows by theorem name (a key `名#2` is the second `名` of a file). */
+export function indexStatementFidelity(ledger) {
+  const byName = new Map();
+  for (const [file, entry] of Object.entries(ledger?.files ?? {})) {
+    for (const [key, row] of Object.entries(entry?.theorems ?? {})) {
+      const name = key.replace(/#\d+$/u, '');
+      if (!byName.has(name)) byName.set(name, []);
+      byName.get(name).push({ file, key, disposition: row.disposition });
+    }
+  }
+  return byName;
+}
+
+/**
+ * Attach, per theorem name of the source analysis, the ledger's disposition. A name the ledger
+ * lists as not_yet_formalised anywhere reads 尚未形式化 (conservative: the page cannot tell
+ * which file the text came from). If any theorem of the source is not yet formalised, an
+ * engine verdict 定 is replaced: the engine's own word stays in `engine_verdict`.
+ */
+export function annotateStatementFidelity(res, ledger) {
+  const sa = res?.source_analysis;
+  if (!sa) return res;
+  const index = ledger ? indexStatementFidelity(ledger) : null;
+  const theoremFidelity = sa.theorem_names.map((name) => {
+    let disposition = 'ledger_not_loaded';
+    if (index) {
+      const rows = index.get(name) ?? [];
+      if (rows.length === 0) disposition = 'not_in_ledger';
+      else if (rows.some((r) => r.disposition === 'not_yet_formalised')) disposition = 'not_yet_formalised';
+      else disposition = 'checks_the_written_sentence';
+    }
+    return { name, disposition, label_zh: FIDELITY_LABELS[disposition] };
+  });
+  const unformalised = theoremFidelity.filter((t) => t.disposition === 'not_yet_formalised').map((t) => t.name);
+  const verdict = String(res.overall_verdict ?? '');
+  const overrides = unformalised.length > 0 && verdict.startsWith('定');
+  return {
+    ...res,
+    engine_verdict: res.overall_verdict,
+    overall_verdict: overrides ? `尚未形式化（台账：${unformalised.join('、')}）` : res.overall_verdict,
+    source_analysis: { ...sa, theorem_fidelity: theoremFidelity },
+  };
+}
+
+export function evaluateWen4Session(source, options = {}) {
+  return annotateStatementFidelity(evaluateWen4SessionEngine(source, options), options.fidelityLedger ?? null);
+}
+
+function evaluateWen4SessionEngine(source, { callOp = null, sessionId = 'wen4-live', runtimeRefines = [], turingArgs } = {}) {
   const det = evaluateDeterministicWen4(source, { runtimeRefines, turingArgs });
   if (typeof callOp !== 'function') {
     return det;
@@ -3930,6 +3994,7 @@ export function createWen4WorkbenchController({
   kangxiSpec = null,
   slotAtlasSpec = null,
   compoundSpec = null,
+  fidelityLedger = null,
   elements = {},
 }) {
   const state = {
@@ -3950,6 +4015,7 @@ export function createWen4WorkbenchController({
     kangxiSpec,
     slotAtlasSpec,
     compoundSpec,
+    fidelityLedger,
     sessionResult: null,
     // Proposal-only drift-ladder output: kept apart from sessionResult and never merged into it.
     driftProposal: null,
@@ -3970,6 +4036,11 @@ export function createWen4WorkbenchController({
     // §5.2 Read-Only Iron Wall: updates ONLY the read-only slot atlas lens, never triggers or touches evaluation!
     state.slotAtlasSpec = nextSpec;
     renderCompoundLensOnly();
+  }
+
+  function setFidelityLedger(nextLedger) {
+    state.fidelityLedger = nextLedger;
+    if (state.sessionResult) runEvaluation();
   }
 
   function setCompoundSpec(nextSpec) {
@@ -4563,10 +4634,11 @@ export function createWen4WorkbenchController({
           'div',
           { class: 'w4-kv-row' },
           `${kc.reason}\n` +
-            `引擎判词 (非核检查): ${res.overall_verdict}${res.error_code ? ` [${res.error_code}]` : ''}\n` +
+            `判词 (非核检查): ${res.overall_verdict}${res.engine_verdict !== undefined && res.engine_verdict !== res.overall_verdict ? ` · 引擎原判 ${res.engine_verdict}` : ''}${res.error_code ? ` [${res.error_code}]` : ''}\n` +
             `语义轨 (JS 源文分析): ${sa.semantic_track}\n` +
             `定理名: ${sa.theorem_names.length > 0 ? sa.theorem_names.join(', ') : '(无)'}\n` +
-            `四壁: ${sa.pure_s1_theorem ? '纯理 S1 定理' : (sa.uses_host_analysis ? `含归图宿主桥 [${sa.host_analysis_block}]` : '含 S2/S3/U/Eff 或无定理')}`,
+            `四壁 (只言壁，不言成立): ${sa.pure_s1_walls ? '纯理 S1' : (sa.uses_host_analysis ? `含归图宿主桥 [${sa.host_analysis_block}]` : '含 S2/S3/U/Eff 或无定理')}\n` +
+            `形式化 (保真台账): ${(sa.theorem_fidelity ?? []).length > 0 ? sa.theorem_fidelity.map((t) => `${t.name} ${t.label_zh}`).join('; ') : '(无定理)'}`,
         ),
       );
     }
@@ -4979,6 +5051,7 @@ export function createWen4WorkbenchController({
       callOp,
       runtimeRefines: state.runtimeRefines,
       turingArgs: state.turingArgs,
+      fidelityLedger: state.fidelityLedger,
     });
     const total = state.sessionResult.transitions.length;
     if (state.cursorIdx >= total) state.cursorIdx = Math.max(0, total - 1);
@@ -5248,6 +5321,7 @@ export function createWen4WorkbenchController({
     setZoomMode,
     setKangxiSpec,
     setSlotAtlasSpec,
+    setFidelityLedger,
     setCompoundSpec,
     growRuntimeRefinesLeaf,
     proposeDriftLadder,
@@ -5307,12 +5381,19 @@ async function bootBrowser() {
     './spec/compound_dynamics_v1.json',
   ]);
 
+  const fidelityLedger = await tryFetchJson([
+    '/spec/statement_fidelity_ledger.json',
+    '../spec/statement_fidelity_ledger.json',
+    './spec/statement_fidelity_ledger.json',
+  ]);
+
   const ctrl = createWen4WorkbenchController({
     doc: document,
     callOp,
     kangxiSpec,
     slotAtlasSpec,
     compoundSpec,
+    fidelityLedger,
   });
   ctrl.bindEvents();
   ctrl.loadPreset('c01');

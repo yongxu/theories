@@ -3,40 +3,58 @@
     "lib/理数基库.wen4": {
       "theorems": {
         "整数严进": {
+          "source": "立律曰整数严进：凡甲、乙属整数，若甲严不及乙则甲益一不逾乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数加零": {
+          "source": "立律曰整数加零：凡甲属整数，甲益零同甲。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数消负": {
+          "source": "立律曰整数消负：凡甲属整数，负甲益甲同零。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理倒数求导": {
+          "source": "立律曰有理倒数求导：凡甲属有理，若甲非零则以甲导倒甲同负「倒「甲乘甲」」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理均界": {
+          "source": "立律曰有理均界：凡甲、乙属有理，若甲不逾一且乙不逾一则二分之一乘甲益二分之一乘乙不逾一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理正和": {
+          "source": "立律曰有理正和：凡甲、乙属有理，若零严不及甲且零严不及乙则零严不及甲益乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理正移倒": {
+          "source": "立律曰有理正移倒：凡甲属有理，若零严不及甲则「甲益一」乘倒「甲益一」同一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理正非不正": {
+          "source": "立律曰有理正非不正：凡甲属有理，若零严不及甲则非「甲不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "翻向二周归原": {
+          "source": "立律曰翻向二周归原：凡甲向属符向，翻向于「翻向于甲向」同甲向。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -44,8 +62,13 @@
     "tests/wen4_algebra_yu_corpus/01_comb_suo_zhe_adjoint.wen4": {
       "theorems": {
         "所见者保显度": {
+          "source": "立律曰所见者保显度：凡甲属所见者，甲之显度逾零。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "所见者",
+          "triage": {"kind": "missing_trunk_item", "detail": "所见者须有带显度投影的受事子类型。"}
         }
       },
       "true_typed_open_ops": [
@@ -59,8 +82,10 @@
     "tests/wen4_algebra_yu_corpus/02_comb_causative_shi_ling.wen4": {
       "theorems": {
         "有步使储尽": {
+          "source": "立律曰有步使储尽：凡军属军势，若军之日补同零，则有步属自然数使军之现储不逾步。",
           "class": "typed",
-          "route": "RelationalGateTyped"
+          "route": "RelationalGateTyped",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -101,8 +126,12 @@
     "tests/wen4_corpus/01_vessel_retentive_safe.wen4": {
       "theorems": {
         "器守不竭": {
+          "source": "立律曰器守不竭：凡轨属自然数至器之映，若底线不逾轨于零之储且凡步属自然数皆有轨于步之耗不逾轨于步之补且留存步进以轨于步与轨于继步，则凡步属自然数皆有底线不逾轨于步之储。",
           "class": "template",
-          "route": "RetentiveSafe"
+          "route": "RetentiveSafe",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the RetentiveSafe template.",
+          "first_unread_expression": "自然数至器之映"
         }
       },
       "true_typed_open_ops": []
@@ -110,8 +139,12 @@
     "tests/wen4_corpus/02_vessel_unfed_exhausts.wen4": {
       "theorems": {
         "断补必竭": {
+          "source": "立律曰断补必竭：凡轨属自然数至器之映，若凡步属自然数皆有轨于步之补同零且轨于步之耗逾零且步进以轨于步与轨于继步，则有竭步属自然数使轨于竭步之储同零。",
           "class": "template",
-          "route": "UnfedExhaustion"
+          "route": "UnfedExhaustion",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the UnfedExhaustion template.",
+          "first_unread_expression": "自然数至器之映"
         }
       },
       "true_typed_open_ops": []
@@ -119,12 +152,20 @@
     "tests/wen4_corpus/03_first_iso_gui_qi_shu.wen4": {
       "theorems": {
         "归契属合映": {
+          "source": "立律曰归契属合映：若凡态属甲域皆有属入于契合于归商于态同正映于态且凡态甲、态乙属甲域皆有归商于态甲同归商于态乙同于同蕴核以态甲与态乙且凡像甲、像乙属像域若属入于像甲同属入于像乙则像甲同像乙，则凡态属甲域皆有正映经归商、契合、属入三步同于正映且属入为单射。",
           "class": "template",
-          "route": "MorphismFactorization"
+          "route": "MorphismFactorization",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the MorphismFactorization template.",
+          "first_unread_expression": "态属甲域"
         },
         "非单射无左逆": {
+          "source": "立律曰非单射无左逆：凡态甲、态乙属甲域，若正映于态甲同正映于态乙且态甲异态乙，则非有左逆属乙域至甲域之映使凡态属甲域皆有左逆于正映于态同态。",
           "class": "template",
-          "route": "MorphismFactorization"
+          "route": "MorphismFactorization",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the MorphismFactorization template.",
+          "first_unread_expression": "甲域"
         }
       },
       "true_typed_open_ops": []
@@ -132,12 +173,20 @@
     "tests/wen4_corpus/04_coproduct_branch_hezheng.wen4": {
       "theorems": {
         "余积分枝合证": {
+          "source": "立律曰余积分枝合证：凡左值属左域且凡右值属右域，分映于左枝以左值同左映于左值且分映于右枝以右值同右映于右值。",
           "class": "template",
-          "route": "PolyCoproduct"
+          "route": "PolyCoproduct",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the PolyCoproduct template.",
+          "first_unread_expression": "左域且凡右值属右域"
         },
         "余积唯一性": {
+          "source": "立律曰余积唯一性：凡合映属二枝至靶域之映，若凡左值属左域皆有合映于左枝以左值同左映于左值且凡右值属右域皆有合映于右枝以右值同右映于右值，则凡此枝属二枝皆有合映于此枝同分映于此枝。",
           "class": "template",
-          "route": "PolyCoproduct"
+          "route": "PolyCoproduct",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the PolyCoproduct template.",
+          "first_unread_expression": "二枝至靶域之映"
         }
       },
       "true_typed_open_ops": []
@@ -145,8 +194,12 @@
     "tests/wen4_corpus/05_wall4_lift_clean.wen4": {
       "theorems": {
         "理二述理一清净律": {
+          "source": "立律曰理二述理一清净律：凡项甲、项乙属下格理一之语式，若项甲之污点逾理且核验以项甲与项乙合构，则合构之污点必不回落于理且无闻入理亦无愿渗理。",
           "class": "template",
-          "route": "Wall4Reflection"
+          "route": "Wall4Reflection",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the Wall4Reflection template.",
+          "first_unread_expression": "下格理一之语式"
         }
       },
       "true_typed_open_ops": []
@@ -160,8 +213,12 @@
     "tests/wen4_corpus/09_ranked_exec_promote_yong.wen4": {
       "theorems": {
         "带良基秩升格为用": {
+          "source": "立律曰带良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器历步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。",
           "class": "template",
-          "route": "RankedPromotion"
+          "route": "RankedPromotion",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the RankedPromotion template.",
+          "first_unread_expression": "算器历步以初储与定耗以现储为良基秩必停于"
         }
       },
       "true_typed_open_ops": []
@@ -169,8 +226,12 @@
     "tests/wen4_corpus/12_chronicle_three_sources_holonomy.wen4": {
       "theorems": {
         "三史环戾无全截": {
+          "source": "立律曰三史环戾无全截：非有全纪属三纪使甲史贴片于全纪且乙史贴片于全纪且丙史贴片于全纪。",
           "class": "template",
-          "route": "ThreeSourceHolonomy"
+          "route": "ThreeSourceHolonomy",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the ThreeSourceHolonomy template.",
+          "first_unread_expression": "甲史贴片于全纪"
         }
       },
       "true_typed_open_ops": []
@@ -218,8 +279,12 @@
     "tests/wen4_corpus/14_stoch_mix_tensor_vs_coupled.wen4": {
       "theorems": {
         "相关双币非独立且全变差半": {
+          "source": "立律曰相关双币非独立且全变差半：相关双币异于独立双币，且相关双币与独立双币之全变差同二分之一。",
           "class": "template",
-          "route": "F5StochasticTv"
+          "route": "F5StochasticTv",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the F5StochasticTv template.",
+          "first_unread_expression": "相关双币"
         }
       },
       "true_typed_open_ops": []
@@ -230,16 +295,28 @@
     "tests/wen4_corpus/16_diff_ring_leibniz_dual.wen4": {
       "theorems": {
         "对偶乘莱布尼茨律": {
+          "source": "立律曰对偶乘莱布尼茨律：凡甲、甲导、乙、乙导属自然数，导乘得交叉积和。",
           "class": "template",
-          "route": "SymbolicDiffRing"
+          "route": "SymbolicDiffRing",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the SymbolicDiffRing template.",
+          "first_unread_expression": "导乘得交叉积和"
         },
         "对偶加线性": {
+          "source": "立律曰对偶加线性：凡甲、甲导、乙、乙导属自然数，导加得微和。",
           "class": "template",
-          "route": "SymbolicDiffRing"
+          "route": "SymbolicDiffRing",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the SymbolicDiffRing template.",
+          "first_unread_expression": "导加得微和"
         },
         "对偶常导归零": {
+          "source": "立律曰对偶常导归零：凡常属自然数，导常归零。",
           "class": "template",
-          "route": "SymbolicDiffRing"
+          "route": "SymbolicDiffRing",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the SymbolicDiffRing template.",
+          "first_unread_expression": "导常归零"
         }
       },
       "true_typed_open_ops": []
@@ -247,8 +324,12 @@
     "tests/wen4_corpus/17_f7_interval_eta_star_kl.wen4": {
       "theorems": {
         "有理区间夹逼与取对护栏": {
+          "source": "立律曰有理区间夹逼与取对护栏：有理区间夹逼重叠加项未分吐缺，且取对正域护栏不逾零乃悖。",
           "class": "template",
-          "route": "F7Interval"
+          "route": "F7Interval",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the F7Interval template.",
+          "first_unread_expression": "有理区间夹逼重叠加项未分吐缺，"
         }
       },
       "true_typed_open_ops": []
@@ -256,8 +337,12 @@
     "tests/wen4_corpus/18_guitu_smooth_descent_bridge.wen4": {
       "theorems": {
         "平滑下降单步收敛": {
+          "source": "立律曰平滑下降单步收敛：依平滑下降桥，必得平滑下降。",
           "class": "template",
-          "route": "HostAnalysisBridge"
+          "route": "HostAnalysisBridge",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the HostAnalysisBridge template.",
+          "first_unread_expression": "依平滑下降桥，必得平滑下降"
         }
       },
       "true_typed_open_ops": []
@@ -265,20 +350,28 @@
     "tests/wen4_corpus/19_general_composite_diff_chain.wen4": {
       "theorems": {
         "乘积展导": {
+          "source": "立律曰乘积展导：凡甲、乙属自然数，以甲导「甲益乙」乘「二乘甲益三」同四乘甲益二乘乙益三。",
           "class": "typed",
-          "route": "ConcreteDiffPolynomial"
+          "route": "ConcreteDiffPolynomial",
+          "disposition": "checks_the_written_sentence"
         },
         "复合链式导": {
+          "source": "立律曰复合链式导：凡甲属自然数，以甲导外函于内函于甲同六乘甲幂五益十二乘甲幂三益十乘甲。",
           "class": "typed",
-          "route": "ConcreteDiffPolynomial"
+          "route": "ConcreteDiffPolynomial",
+          "disposition": "checks_the_written_sentence"
         },
         "多项式复合导": {
+          "source": "立律曰多项式复合导：凡甲属自然数，以甲导二乘甲幂三益三乘甲幂二益四乘甲益五同六乘甲幂二益六乘甲益四。",
           "class": "typed",
-          "route": "ConcreteDiffPolynomial"
+          "route": "ConcreteDiffPolynomial",
+          "disposition": "checks_the_written_sentence"
         },
         "高阶混偏导可换": {
+          "source": "立律曰高阶混偏导可换：凡甲、乙属自然数，以乙导「以甲导甲幂二乘乙幂三」同以甲导「以乙导甲幂二乘乙幂三」。",
           "class": "typed",
-          "route": "ConcreteDiffPolynomial"
+          "route": "ConcreteDiffPolynomial",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -286,8 +379,13 @@
     "tests/wen4_corpus/20_causal_poset_spacelike_feedback.wen4": {
       "theorems": {
         "类空间隔对易小增益定态律": {
+          "source": "立律曰类空间隔对易小增益定态律：凡事网无环且双事真隔、足印异栏者，施作次序可换而互饲乘积不逾一必归定。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡事网无环",
+          "triage": {"kind": "missing_trunk_item", "detail": "需把事网的读写隔离、施作对易和增益收敛条件接到同一动力系统上。"}
         }
       },
       "true_typed_open_ops": []
@@ -295,8 +393,13 @@
     "tests/wen4_corpus/21_quantum_f6_noncommuting_backaction.wen4": {
       "theorems": {
         "非对易扰测足印与量子边界律": {
+          "source": "立律曰非对易扰测足印与量子边界律：非对易量测必伴非空写足印之反作用缺，且古典平界永不可直接跨层套用于非对易通道。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "对易量测必伴非空写足印之反作用缺，",
+          "triage": {"kind": "parked_prose", "detail": "停放。原句未给出量测模型、写足印或可检验的跨层界限。"}
         }
       },
       "true_typed_open_ops": []
@@ -304,8 +407,11 @@
     "tests/wen4_corpus/24_stage_open_vessel_temp.wen4": {
       "theorems": {
         "器开温维": {
+          "source": "立开维曰器开温维，由器开维至温器域，唯于可感器支增温，截面恒保，破盲同器异温，覆验环贯。",
           "class": "template",
-          "route": "StageOpenEmbedding"
+          "route": "StageOpenEmbedding",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the StageOpenEmbedding template."
         }
       },
       "true_typed_open_ops": []
@@ -313,8 +419,11 @@
     "tests/wen4_corpus/24b_stage_open_alpha_isomorph.wen4": {
       "theorems": {
         "甲开戊维": {
+          "source": "立开维曰甲开戊维，由甲域开维至乙域，唯于甲支增戊维，截面恒保，破盲同甲异戊，覆验环贯。",
           "class": "template",
-          "route": "StageOpenEmbedding"
+          "route": "StageOpenEmbedding",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the StageOpenEmbedding template."
         }
       },
       "true_typed_open_ops": []
@@ -322,24 +431,34 @@
     "tests/wen4_corpus/25_dep_tactics_list_tree_induction.wen4": {
       "theorems": {
         "表接右空": {
+          "source": "立律曰表接右空：凡甲表属数表，表接于甲表与空表同甲表。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "表接结合": {
+          "source": "立律曰表接结合：凡甲表、乙表、丙表皆属数表，表接于「表接于甲表与乙表」与丙表同表接于甲表与「表接于乙表与丙表」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "表接长和": {
+          "source": "立律曰表接长和：凡甲表、乙表皆属数表，表长于「表接于甲表与乙表」同表长于甲表益表长于乙表。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "镜树保节数": {
+          "source": "立律曰镜树保节数：凡甲树属二叉树，树节于「镜树于甲树」同树节于甲树。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "镜树双反归原": {
+          "source": "立律曰镜树双反归原：凡甲树属二叉树，镜树于「镜树于甲树」同甲树。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -347,32 +466,46 @@
     "tests/wen4_corpus/26_dep_tactics_logic_cut_cases.wen4": {
       "theorems": {
         "三态全转且非终": {
+          "source": "立律曰三态全转且非终：凡甲态属三态，态转于「态转于「态转于甲态」」同甲态且非「启同终」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "启或终必分": {
+          "source": "立律曰启或终必分：凡甲态属三态，态转于甲态同中或「甲态同中或甲态同终」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "启终必异": {
+          "source": "立律曰启终必异：非「启同终」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "态转三周归原": {
+          "source": "立律曰态转三周归原：凡甲态属三态，态转于「态转于「态转于甲态」」同甲态。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "析取交换": {
+          "source": "立律曰析取交换：凡甲态属三态，若「甲态同启或甲态同终」，则「甲态同终或甲态同启」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "空接必异": {
+          "source": "立律曰空接必异：凡头属自然数、尾属数表，非「空表同接表以头与尾」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "表存独枝": {
+          "source": "立律曰表存独枝：有甲表属数表，使表长于甲表同继零。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -380,56 +513,82 @@
     "tests/wen4_corpus/27_signed_rat_diff_quotient.wen4": {
       "theorems": {
         "倒数求导": {
+          "source": "立律曰倒数求导：凡甲属有理，若甲非零则以甲导倒甲同负「倒「甲乘甲」」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "倒正求导": {
+          "source": "立律曰倒正求导：凡甲属有理，若零严不及甲则以甲导倒「甲益一」同负「倒「「甲益一」平方」」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "平方求导": {
+          "source": "立律曰平方求导：凡甲属有理，以甲导「甲平方」同二乘甲。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数分配": {
+          "source": "立律曰整数分配：凡甲、乙、丙属整数，甲乘「乙益丙」同甲乘乙益甲乘丙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数差和": {
+          "source": "立律曰整数差和：凡甲、乙属整数，「甲减乙」益乙同甲。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数负负": {
+          "source": "立律曰整数负负：凡甲属整数，负「负甲」同甲。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理分合": {
+          "source": "立律曰有理分合：二分之一益三分之一同六分之五。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理平方展": {
+          "source": "立律曰有理平方展：凡甲、乙属有理，「甲益乙」平方同甲平方益二乘甲乘乙益乙平方。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理约分": {
+          "source": "立律曰有理约分：四分之二同二分之一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "有理负分": {
+          "source": "立律曰有理负分：负三分之一益三分之一同零。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正商求导": {
+          "source": "立律曰正商求导：凡甲属有理，若零严不及「甲益一」则以甲导「甲除「甲益一」」同倒「「甲益一」平方」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "立方求导": {
+          "source": "立律曰立方求导：凡甲属有理，以甲导「甲立方」同三乘「甲平方」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "负项求导": {
+          "source": "立律曰负项求导：凡甲属有理，以甲导负「甲乘甲」同负「二乘甲」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -437,56 +596,82 @@
     "tests/wen4_corpus/28_farkas_linear_ineq_certs.wen4": {
       "theorems": {
         "三元权合": {
+          "source": "立律曰三元权合：凡甲、乙、丙属有理，若甲不逾一且乙不逾二且丙不逾三则二乘甲益三乘乙益丙不逾十一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "严分界和": {
+          "source": "立律曰严分界和：凡甲、乙属有理，若甲严不及三分之二且乙不逾二分之一则甲益乙严不及六分之七。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "分界和": {
+          "source": "立律曰分界和：凡甲、乙属有理，若甲不逾三分之二且乙不逾二分之一则甲益乙不逾六分之七。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "和界反设": {
+          "source": "立律曰和界反设：凡甲、乙属有理，若甲不逾一且乙不逾一则非「三严不及甲益乙」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "夹逼传递": {
+          "source": "立律曰夹逼传递：凡甲、乙、丙属有理，若甲不逾乙且乙严不及丙则甲严不及丙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整严紧": {
+          "source": "立律曰整严紧：凡甲、乙属整数，若甲严不及乙则甲益一不逾乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数夹一": {
+          "source": "立律曰整数夹一：凡甲属整数，若零严不及甲且甲严不及二则一不逾甲且甲不逾一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整正非负": {
+          "source": "立律曰整正非负：凡甲属整数，若零严不及甲则非「甲不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正移倒": {
+          "source": "立律曰正移倒：凡甲属有理，若零严不及甲则「甲益一」乘倒「甲益一」同一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正移商": {
+          "source": "立律曰正移商：凡甲属有理，若零严不及甲则「甲益一」除「甲益一」同一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正负悖": {
+          "source": "立律曰正负悖：凡甲属有理，若零严不及甲且甲不逾零则悖。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正非不正": {
+          "source": "立律曰正非不正：凡甲属有理，若零严不及甲则非「甲不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "自然链": {
+          "source": "立律曰自然链：凡甲、乙属自然数，若甲严不及乙且乙不逾二则甲益乙不逾三。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -494,32 +679,46 @@
     "tests/wen4_corpus/29_cross_file_import_wenli_lib.wen4": {
       "theorems": {
         "倒数求导再述": {
+          "source": "立律曰倒数求导再述：凡甲属有理，若甲非零则以甲导倒甲同负「倒「甲乘甲」」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整数加零再述": {
+          "source": "立律曰整数加零再述：凡乙属整数，乙益零同乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正和倍之": {
+          "source": "立律曰正和倍之：凡甲、乙属有理，若零严不及甲且零严不及乙则零严不及二乘「甲益乙」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正和再述": {
+          "source": "立律曰正和再述：凡甲、乙属有理，若零严不及甲且零严不及乙则零严不及甲益乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正和非负": {
+          "source": "立律曰正和非负：凡甲、乙属有理，若零严不及甲且零严不及乙则非「甲益乙不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正移倒再述": {
+          "source": "立律曰正移倒再述：凡乙属有理，若零严不及乙则「乙益一」乘倒「乙益一」同一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "翻向四周归原": {
+          "source": "立律曰翻向四周归原：凡甲向属符向，翻向于「翻向于「翻向于「翻向于甲向」」」同甲向。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -527,92 +726,136 @@
     "tests/wen4_corpus/30_cross_file_setoid_rewrite_and_negation.wen4": {
       "theorems": {
         "凡中严进": {
+          "source": "立律曰凡中严进：凡甲、乙属整数，若甲同乙则凡丁属整数，若丁严不及甲则丁益一不逾乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "凡中易": {
+          "source": "立律曰凡中易：凡甲属有理，若甲同零则凡丁属有理，甲益丁同丁。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "函中易": {
+          "source": "立律曰函中易：凡甲、乙属有理，若甲同乙则升值于甲同升值于乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "加零于界": {
+          "source": "立律曰加零于界：凡甲、乙属整数，若甲不逾乙则甲益零不逾乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "奇反同": {
+          "source": "立律曰奇反同：负「负「负一」」同负一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "存中易": {
+          "source": "立律曰存中易：凡甲、乙属有理，若甲同乙则有丙属有理，使丙同甲益一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "导常易": {
+          "source": "立律曰导常易：凡甲、乙、丙属有理，若乙同丙则以甲导「乙乘甲」同丙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "导点易": {
+          "source": "立律曰导点易：凡甲、乙属有理，若甲同乙则以甲导「甲乘甲」同以乙导「乙乘乙」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "或中易": {
+          "source": "立律曰或中易：凡甲、乙属有理，若甲同乙则零严不及甲或甲同乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整函中易": {
+          "source": "立律曰整函中易：凡甲、乙属整数，若甲同乙则整增于甲同整增于乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整函界易": {
+          "source": "立律曰整函界易：凡甲、乙属整数，若甲同乙且整增于乙不逾零则整增于甲不逾零。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "整夹而同": {
+          "source": "立律曰整夹而同：凡甲、乙属整数，若甲不逾乙且乙不逾甲则甲同乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "方底易": {
+          "source": "立律曰方底易：凡次属自然数，凡甲、乙属有理，若甲同乙则乘方于次与甲同乘方于次与乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正移倒于积": {
+          "source": "立律曰正移倒于积：凡乙、丙属有理，若零严不及乙则「「乙益一」乘倒「乙益一」」乘丙同丙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正移倒非负": {
+          "source": "立律曰正移倒非负：凡乙属有理，若零严不及乙则非「「乙益一」乘倒「乙益一」不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正非不正再述": {
+          "source": "立律曰正非不正再述：凡乙属有理，若零严不及乙则非「乙不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "正非不正得之": {
+          "source": "立律曰正非不正得之：凡丙属有理，若零严不及丙则非「丙不逾零」。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "消负于和": {
+          "source": "立律曰消负于和：凡甲、乙属整数，「负甲益甲」益乙同零益乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "消负于积": {
+          "source": "立律曰消负于积：凡甲、乙属整数，「负甲益甲」乘乙同零乘乙。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "自然严进": {
+          "source": "立律曰自然严进：凡甲、乙属自然数，若甲严不及乙则甲益一不逾乙。",
           "class": "typed",
-          "route": "ConcreteNat"
+          "route": "ConcreteNat",
+          "disposition": "checks_the_written_sentence"
         },
         "铸中易": {
+          "source": "立律曰铸中易：负一益二分之一同负「负「负一」」益二分之一。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         },
         "零加": {
+          "source": "立律曰零加：凡丁属有理，零益丁同丁。",
           "class": "typed",
-          "route": "TypedFormula"
+          "route": "TypedFormula",
+          "disposition": "checks_the_written_sentence"
         }
       },
       "true_typed_open_ops": []
@@ -638,72 +881,153 @@
     "wen4-li/文理四律.wen4": {
       "theorems": {
         "七子尽归四律": {
+          "source": "立律曰七子尽归四律：凡构属微核七子，必有源属四律源使七子归律以构同源。",
           "class": "template",
-          "route": "PolyCoproduct"
+          "route": "PolyCoproduct",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the PolyCoproduct template.",
+          "first_unread_expression": "必有源属四律源使七子归律以构"
         },
         "余积分越出正四元集": {
+          "source": "立律曰余积分越出正四元集：正四元集以海左且正四元集以海右，然非正四元集以海分算于海左与海右。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "正四元集以海左",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰正四元集尚无对应的核定义。"}
         },
         "余积左右单射与异枝": {
+          "source": "立律曰余积左右单射与异枝：凡左甲、左乙属左域且凡右甲、右乙属右域，若左枝以左甲同左枝以左乙则左甲同左乙，若右枝以右甲同右枝以右乙则右甲同右乙，且左枝以左甲异于右枝以右甲。",
           "class": "template",
-          "route": "PolyCoproduct"
+          "route": "PolyCoproduct",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the PolyCoproduct template.",
+          "first_unread_expression": "左域且凡右甲"
         },
         "余积泛性质存在且唯一": {
+          "source": "立律曰余积泛性质存在且唯一：凡合映属二枝余积至靶域之映，合映于左枝与右枝分别同左靶映与右靶映，当且仅当凡此枝属二枝余积皆有合映于此枝同分枝合映于此枝。",
           "class": "template",
-          "route": "PolyCoproduct"
+          "route": "PolyCoproduct",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the PolyCoproduct template.",
+          "first_unread_expression": "二枝余积至靶域之映"
         },
         "十六纯原子完备归三属": {
+          "source": "立律曰十六纯原子完备归三属：凡原子属纯原子，或原子归属以原子同因果梳基属，或原子归属以原子同纤维标尺属，或原子归属以原子同四壁分格属。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "或原子归属以原子",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "原子归属的分枝映写在立映曰中，类型读者没有其分枝函数。"}
         },
         "反拉伴随夹逼序": {
+          "source": "立律曰反拉伴随夹逼序：凡表态属表域，若凡里态属里域若主窗于里态同表态则里命于里态同然，且有里态属里域使主窗于里态同表态，则有里态属里域使主窗于里态同表态且里命于里态同然。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "表域",
+          "triage": {"kind": "missing_trunk_item", "detail": "需给主窗的纤维、纤维上全称判定与存在见证一个共同的类型。"}
         },
         "四壁并算保纯底上行": {
+          "source": "立律曰四壁并算保纯底上行：凡甲壁、乙壁属四壁格，壁不逾以甲壁与壁并以甲壁与乙壁，且壁不逾以乙壁与壁并以甲壁与乙壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "壁",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰壁不逾、壁并尚无对应的核定义。"}
         },
         "定裁异于缺裁与悖裁": {
+          "source": "立律曰定裁异于缺裁与悖裁：凡夹属纤维夹逼，若夹之已退场同否且夹之全纤皆然同然，则衡判以夹同定裁且衡判以夹异缺裁且衡判以夹异悖裁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "衡判以夹",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰衡判尚无对应的核定义。"}
         },
         "文理收四柱总律": {
+          "source": "立律曰文理收四柱总律：由境律收观盲与裂蕴、由衡律收夹逼与余积、由极与量律收存耗与不动点、由格律收四壁与严序，则四律完备统摄四柱与十六纯原子。",
           "class": "template",
-          "route": "PolyCoproduct"
+          "route": "PolyCoproduct",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the PolyCoproduct template.",
+          "first_unread_expression": "由境律收观盲与裂蕴、由衡律收夹逼与余积、由极与量律收存耗与不动点、由格律收四壁与严序，则四律完备统摄四柱与十六纯原子"
         },
         "极守不竭母律": {
+          "source": "立律曰极守不竭母律：凡轨属自然数至耗散器之映，若轨于零之底线不逾轨于零之储且凡步属自然数皆有轨于步之耗不逾轨于步之补且单步留存以轨于步与轨于继步，则凡步属自然数皆有轨于步之底线不逾轨于步之储。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "自然数至耗散器之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰单步留存尚无对应的核定义。"}
         },
         "标尺加性独立于序": {
+          "source": "立律曰标尺加性独立于序：存在同序三阶标尺饱和加与取大加，饱和加于中阶与中阶同高阶而取大加于中阶与中阶同中阶，故二者相异。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "存在同序三阶标尺饱和加与取大加，饱和加于中阶与中阶同高阶而取大加于中阶与中阶同中阶，故二者相",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "饱和加与取大加是由文字指定的立映曰，类型读者没有二者的运算体。"}
         },
         "正四元集对合与非封闭": {
+          "source": "立律曰正四元集对合与非封闭：凡甲元、乙元属五元海廷，若正四元集以甲元且正四元集以乙元，则正四元集以海合算于甲元与乙元且正四元集以海非算于甲元。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "正四元集以甲元",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰正四元集尚无对应的核定义。"}
         },
         "精窗保闭蕴": {
+          "source": "立律曰精窗保闭蕴：若窗精于粗且表里如一以主窗与里命，则表里如一以精窗与里命。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "窗精于粗",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰窗精于粗、表里如一尚无对应的核定义。"}
         },
         "纤维盲区致缺不致悖": {
+          "source": "立律曰纤维盲区致缺不致悖：凡夹属纤维夹逼，若夹之已退场同否、夹之全纤皆然同否、夹之全纤皆否同否且夹之有纤为然同然，则衡判以夹同缺裁且非悖裁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "否、夹之全纤皆然同否、夹之全纤皆否同否",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰衡判尚无对应的核定义。"}
         },
         "裂蕴击破表判完备": {
+          "source": "立律曰裂蕴击破表判完备：若裂蕴见证以主窗与里命，则非有表判属表域至然否之映使凡态属里域皆有表判于主窗于态同里命于态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "裂蕴见证以主窗与里命",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰裂蕴见证尚无对应的核定义。"}
         },
         "闭蕴与裂蕴互斥": {
+          "source": "立律曰闭蕴与裂蕴互斥：凡窗属里域至表域之映、命属里域至然否之映，若表里如一以窗与命，则非有裂蕴见证以窗与命。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "里域至表域之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰表里如一、裂蕴见证尚无对应的核定义。"}
         },
         "非纯四壁永不回落纯理": {
+          "source": "立律曰非纯四壁永不回落纯理：凡甲壁、乙壁属四壁格，若甲壁之含验同然或甲壁之含愿同然或甲壁之含闻同然或甲壁之含运同然，则壁并以甲壁与乙壁异于纯理壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "壁并以甲壁与乙壁",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰壁并、纯理壁尚无对应的核定义。"}
         }
       },
       "true_typed_open_ops": []
@@ -711,60 +1035,130 @@
     "wen4-li/文理子蕴.wen4": {
       "theorems": {
         "三柱俱全涌现且缺一必败": {
+          "source": "立律曰三柱俱全涌现且缺一必败：凡网属耦合双子网，若柱一闭蕴、柱二留存、柱三环贯皆然则涌现宏子成立；反之任一柱为否皆必败宏子。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "柱一闭蕴、柱二留存、柱三环贯皆然",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰涌现宏子尚无对应的核定义。"}
         },
         "临退回滚无痕保储保壁": {
+          "source": "立律曰临退回滚无痕保储保壁：凡态属沙箱态，退临回滚于入临于态之实储同态之实储，且退临回滚于入临于态之实壁同态之实壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "退临回滚于入临于态之实储",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰退临回滚、入临尚无对应的核定义。"}
         },
         "内蕴上透不可屏蔽": {
+          "source": "立律曰内蕴上透不可屏蔽：凡中值属中态，若低窗于中值处对微命生裂蕴，则合窗于高窗于中值处对微命必生裂蕴。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "中态",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "两处阻碍。其一（定义）：合窗是带谓的立境曰（高窗复低窗），生裂蕴之谓最近于本文件的立定曰蕴裂于表，二者尚无对应的核定义（与嵌套原像因子分解同）。其二（主干）：缺沿高窗复合传递裂蕴见证的带类型关系。"}
         },
         "动振荡屏蔽绿盾律": {
+          "source": "立律曰动振荡屏蔽绿盾律：凡态属振荡微态，快相振荡步使快相逐拍翻转而异于前拍，然中层稳窗于步前步后恒同，宏层稳窗于步前步后亦恒同，故微观快振荡被中层闭合吸收而不漏泄至宏层。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "快相振荡步使快相逐拍翻转而",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰快相振荡步尚无对应的核定义。"}
         },
         "动相保蕴必致商窗闭合": {
+          "source": "立律曰动相保蕴必致商窗闭合：凡微步属微态至动作域至微态之映、窗属微态至中态之映、中步属中态至动作域至中态之映，若动相保蕴以微步、窗与中步，则商窗步闭合以微步与窗。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "微态至动作域至微态之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰动相保蕴、商窗步闭合尚无对应的核定义。"}
         },
         "子蕴精确对偶主律": {
+          "source": "立律曰子蕴精确对偶主律：宏子连贯当且仅当子蕴无裂。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "宏子连贯当",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰宏子连贯、子蕴无裂尚无对应的核定义。"}
         },
         "嵌套原像因子分解": {
+          "source": "立律曰嵌套原像因子分解：凡态属微态、凡宏值属宏态，合窗于态同宏值当且仅当有中值属中态使低窗于态同中值且高窗于中值同宏值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "微态",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "合窗由两窗复合定义，类型读者没有可应用的合窗定义。"}
         },
         "离散断补必竭": {
+          "source": "立律曰离散断补必竭：凡轨属自然数至活子态之映，若凡步属自然数皆有离散断补步以轨于步与轨于继步，则有竭步属自然数使轨于竭步之内储同零。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "自然数至活子态之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰离散断补步尚无对应的核定义。"}
         },
         "芝诺折半无限假活反例": {
+          "source": "立律曰芝诺折半无限假活反例：于无离散最小正单位一之二进非负数标尺上，凡步属自然数，芝诺折半轨于步之分子为一而严逾零，且每步损耗同于次步所余亦严逾零，然非有竭步属自然数使芝诺折半轨于竭步同零。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "于无离散最小正单位一之二进非负数标尺上，凡步属自然数，芝诺折半轨于步之分子为一而严",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰芝诺折半轨尚无对应的核定义。"}
         },
         "跨蕴合透律": {
+          "source": "立律曰跨蕴合透律：若高窗对中命生裂蕴，且低窗于所涉两中值处皆有微态原像，且微命经低窗与中命一致，则合窗对微命必生裂蕴。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "高窗对中命生裂蕴，",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺沿低窗提升两份原像并经合窗传递裂蕴见证的关系。"}
         },
         "退场封存不生假悖": {
+          "source": "立律曰退场封存不生假悖：凡账属纪年账，若账之悖标同否，则退场封存以账之悖标同否。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "退场封存以账之悖标",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰退场封存尚无对应的核定义。"}
         },
         "隐耗裂蕴击穿宏子": {
+          "source": "立律曰隐耗裂蕴击穿宏子：暗漏甲态与暗漏乙态于显标窗口同表为然，然一步后暗漏甲态守储为二而暗漏乙态失漏归零，故显标窗口生裂蕴且宏子连贯必不成立。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "暗漏甲态与暗漏乙态于显标窗口",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰暗漏甲态、暗漏乙态尚无对应的核定义。"}
         },
         "静屏蔽等价双层闭蕴": {
+          "source": "立律曰静屏蔽等价双层闭蕴：合窗对微命表里如一，当且仅当低窗对微命表里如一且高窗对推前中命表里如一。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "合窗对微命表里如一，当",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "两处阻碍。其一（定义）：句子以表里如一为谓，表里如一在文理四律为立定曰、尚无对应的核定义（与精窗保闭蕴、闭蕴与裂蕴互斥同），且本文件未引入它。其二（主干）：缺推前中命及两层纤维上闭蕴的类型。"}
         },
         "静相闭蕴等价无裂蕴": {
+          "source": "立律曰静相闭蕴等价无裂蕴：凡窗属微态至中态之映、命属微态至然否之映，表里如一等价于无裂蕴以窗与命。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "微态至中态之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰无裂蕴尚无对应的核定义。"}
         }
       },
       "true_typed_open_ops": []
@@ -772,52 +1166,110 @@
     "wen4-li/文理归契属.wen4": {
       "theorems": {
         "写隔离属入无损传律": {
+          "source": "立律曰写隔离属入无损传律：凡内守属内子态至然否之映，若凡前内、后内属内子态若内守于前内同然且内步以前内与后内则内守于后内同然，且模块写隔离成立，则凡前外、后外属外大态，若内守于读出于前外同然且外步以前外与后外，则内守于读出于后外同然。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "内子态至然否之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰内步、模块写隔离尚无对应的核定义。"}
         },
         "同槽碰撞破译码且忘槽生缺": {
+          "source": "立律曰同槽碰撞破译码且忘槽生缺：若甲槽异乙槽而映于甲槽同映于乙槽，则非有反译可辨甲槽与乙槽；且忘去如字四槽之裸字窗必对异义生裂蕴而致缺裁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "甲槽",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺四槽编码纤维与反译映存在性的联系。"}
         },
         "复合裂蕴定位律": {
+          "source": "立律曰复合裂蕴定位律：凡态甲、态乙属甲域，若合映于态甲同合映于态乙且态甲异态乙，则或正映于态甲同正映于态乙而裂于内层，或正映于态甲异正映于态乙而次映于正映于态甲同次映于正映于态乙而裂于外层。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "甲域",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺复合映的纤维及内外两层碰撞见证的析取。"}
         },
         "属入嵌入必为单射": {
+          "source": "立律曰属入嵌入必为单射：若属入收回成立，则凡内甲、内乙属内子态，若嵌入于内甲同嵌入于内乙则内甲同内乙。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "属入收回成立",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰属入收回尚无对应的核定义。"}
         },
         "归商泛性质等价核涵": {
+          "source": "立律曰归商泛性质等价核涵：凡外映属甲域至丙域之映，存在经归商下降映属商域至丙域之映使凡态属甲域皆有下降映于归商于态同外映于态，当且仅当凡态甲、态乙属甲域若同蕴核以态甲与态乙则外映于态甲同外映于态乙。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "甲域至丙域之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰同蕴核尚无对应的核定义。"}
         },
         "旁道耦合破素朴属入": {
+          "source": "立律曰旁道耦合破素朴属入：存在前外、后外属外大态，满足旁道耦合外步且读出于前外之内值同然，然读出于后外之内值同否，击穿内恒守步之然值守恒。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "存在前外、后外属外大态，满足旁道耦合外步",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰旁道耦合外步、内恒守步尚无对应的核定义。"}
         },
         "槽译精确当且仅当槽纤互斥": {
+          "source": "立律曰槽译精确当且仅当槽纤互斥：凡映属如字四槽至自然数之映，存在反译映属自然数至如字四槽之映使凡槽属如字四槽皆有反译于映于槽同槽，当且仅当槽纤互斥以映。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "如字四槽至自然数之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰槽纤互斥尚无对应的核定义。"}
         },
         "模块写隔离推读出隔离": {
+          "source": "立律曰模块写隔离推读出隔离：若模块写隔离成立，则读出隔离必成立。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "模块写隔离成立",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰模块写隔离、读出隔离尚无对应的核定义。"}
         },
         "第一同构归契属三步分解": {
+          "source": "立律曰第一同构归契属三步分解：若凡态属甲域皆有属入于契合于归商于态同正映于态，且凡态甲、态乙属甲域皆有归商于态甲同归商于态乙当且仅当同蕴核以态甲与态乙，且凡像甲、像乙属像域若属入于像甲同属入于像乙则像甲同像乙，且凡商甲、商乙属商域若契合于商甲同契合于商乙则商甲同商乙，则正映唯一分解为满射归商、双射契合与单射属入三步复合。",
           "class": "template",
-          "route": "MorphismFactorization"
+          "route": "MorphismFactorization",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the MorphismFactorization template.",
+          "first_unread_expression": "态属甲域"
         },
         "第三同构归链提举": {
+          "source": "立律曰第三同构归链提举：若凡态属甲域皆有商提举于归商于态同总归商于态，且凡态甲、态乙属甲域皆有总归商于态甲同总归商于态乙当且仅当合映于态甲同合映于态乙，则商提举于商域上诱导之核恰同于次映经像域之核，且两级归商复合等价于一级总归商。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "态属甲域",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺商提举、其核以及迭代商之间的同构。"}
         },
         "隔离洁净外步守内律见证": {
+          "source": "立律曰隔离洁净外步守内律见证：凡前外、后外属外大态，若隔离洁净外步以前外与后外且读出于前外之内值同然，则读出于后外之内值同然。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "隔离洁净外步以前外与后外",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰隔离洁净外步尚无对应的核定义。"}
         },
         "非单射必无左逆": {
+          "source": "立律曰非单射必无左逆：凡态甲、态乙属甲域，若正映于态甲同正映于态乙且态甲异态乙，则非有左逆属乙域至甲域之映使凡态属甲域皆有左逆于正映于态同态。",
           "class": "template",
-          "route": "MorphismFactorization"
+          "route": "MorphismFactorization",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the MorphismFactorization template.",
+          "first_unread_expression": "甲域"
         }
       },
       "true_typed_open_ops": []
@@ -825,40 +1277,85 @@
     "wen4-li/文理施域.wen4": {
       "theorems": {
         "增严细化必缩减适用域": {
+          "source": "立律曰增严细化必缩减适用域：凡基纤、增纤属条件纤维，细化纤以基纤与增纤满足纤细于以细化纤与基纤，故细算子适用域恒为粗算子适用域之子集。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "细化纤以基纤与增纤满足纤细于以细化纤与基纤，故细算子适用域恒为粗算子适用域之子集",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰纤细于尚无对应的核定义。"}
         },
         "折翼鸟退场与企鹅验裂不伤理一": {
+          "source": "立律曰折翼鸟退场与企鹅验裂不伤理一：折翼鸟因尚存续退场转为否而不生逻辑伪悖，企鹅因验二裂为然令校准边重开为施缺，二者均严守理一结构边清净无损。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "折翼鸟因尚存续退场转为否而不生逻辑伪悖，企鹅因验二裂为然令校准边重开为施缺，二者均严守理一结构边清净无损",
+          "triage": {"kind": "parked_prose", "detail": "停放。原句以两例叙述校准重开和结构清净，未写出相比较的状态与结构不变量。"}
         },
         "换名双射保施域裁决不变": {
+          "source": "立律曰换名双射保施域裁决不变：若物转素与素转物互为双射逆映且主域亦行双射换名，则凡主属执主、凡客属物器，拿于主与客之施域裁决精确同于素细算于换名后主与客之施域裁决。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "物转素与素转物互为双射逆映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "拿与素细算的条件头没有作为裁决谓词进入类型读者。"}
         },
         "条件纤维细化自反与传递": {
+          "source": "立律曰条件纤维细化自反与传递：凡甲纤、乙纤、丙纤属条件纤维，纤细于以甲纤与甲纤成立；且若纤细于以甲纤与乙纤且纤细于以乙纤与丙纤，则纤细于以甲纤与丙纤。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "纤细于以甲纤与甲纤成立；",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰纤细于尚无对应的核定义。"}
         },
         "标尺逾界严异于域正交悖": {
+          "source": "立律曰标尺逾界严异于域正交悖：若巨山属物器且巨山之重逾执甲之握力，则拿于巨山裁决为施逾并生精确亏格，而非承载域正交之施悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "巨山属物器",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "拿只携条件头，未给类型读者一个区分量界与域正交的裁决谓词。"}
         },
         "物理相容正交于规范愿警": {
+          "source": "立律曰物理相容正交于规范愿警：若他杯属物器且重不逾握力、刚界逾零，则拿于他杯于物理条件账裁决为施定，纵规范立向愿许纤未满亦仅于规范账独立亮愿警，绝不伪造物理施悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "他杯属物器",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "拿的物理条件账没有降为作用于他杯的带类型谓词。"}
         },
         "石雕鸟粗窗缺而探蕴复定": {
+          "source": "立律曰石雕鸟粗窗缺而探蕴复定：设石雕鸟未探质时尚存续同然、验二裂同否、无翼承重同然、已探质同否，则崖判得施缺；施探蕴使已探质易为然后，崖判得施定，且理一结构律未受毫发改动。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "设石雕鸟未探质时尚存续",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰崖判尚无对应的核定义。"}
         },
         "稳拿细化持之反单调链": {
+          "source": "立律曰稳拿细化持之反单调链：凡主属执主、客属物器，若稳拿之条件纤维满足于主与客，则拿之条件纤维亦满足于主与客，且持之条件纤维亦满足于主与客。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "稳拿之条件纤维满足于主与客",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "稳拿、拿、持的前提存于条件头；类型读者没有三者的适用谓词。"}
         },
         "缺中介复定与跨域映桥复定": {
+          "source": "立律曰缺中介复定与跨域映桥复定：若拿于散水因刚界同零而得施缺，施盛水于器后刚界逾零且重不逾握力，则拿于盛水于器于散水得施定；若拿于离情因心绪与物器承载域正交空交而得施悖，施寄情于佩后转入物器域且刚界逾零重不逾握力，则拿于寄情于佩于离情得施定。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "拿于散水因刚界同零而得施缺，施盛水于器后刚界",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "拿只携条件头，类型读者没有可施于散水或离情的裁决谓词。"}
         }
       },
       "true_typed_open_ops": [
@@ -892,44 +1389,93 @@
     "wen4-li/文理混并.wen4": {
       "theorems": {
         "均币总权为一": {
+          "source": "立律曰均币总权为一：均币于正面之权益均币于反面之权同自然数一。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "均币于正面之权益均币于反面之权",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺把均币的核表示读作币面两点权重之和的投影。"}
         },
         "张量核推前保独立积": {
+          "source": "立律曰张量核推前保独立积：核甲并核乙推前于均币并均币，同于核甲推前于均币并核乙推前于均币。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "核甲并核乙推前于均币并均币，",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺混分布上张量积与核推前的带类型运算。"}
         },
         "有理贝叶斯逆推先验不动点": {
+          "source": "立律曰有理贝叶斯逆推先验不动点：凡先验、正核使凡果态之果边缘权皆严逾零，且凡因态之正核出权之和同自然数一，则以贝叶斯逆核推前果边缘分布必精确还原原先验分布。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡先验、正核使凡果态之果边缘权皆严",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰果边缘权、贝叶斯逆核尚无对应的核定义。"}
         },
         "有理贝叶斯逆推联合恒等": {
+          "source": "立律曰有理贝叶斯逆推联合恒等：凡先验、正核、因态、果态，若果边缘权以先验、正核与果态严逾零，则果边缘权乘贝叶斯逆核以先验、正核、果态与因态同正联合权以先验、正核、因态与果态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡先验、正核、因态、果态，若果边缘权以先验、正核与果态严",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰果边缘权、贝叶斯逆核尚无对应的核定义。"}
         },
         "独立张量边缘还原": {
+          "source": "立律曰独立张量边缘还原：凡左值、右值属币面，左边缘以独立双币与左值同均币于左值，且右边缘以独立双币与右值同均币于右值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "左边缘以独立双币与左值",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰左边缘、右边缘尚无对应的核定义。"}
         },
         "相关双币与独立双币全变差同二分之一": {
+          "source": "立律曰相关双币与独立双币全变差同二分之一：相关双币异于独立双币，且相关双币与独立双币之全变差同二分之一。",
           "class": "template",
-          "route": "F5StochasticTv"
+          "route": "F5StochasticTv",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the F5StochasticTv template.",
+          "first_unread_expression": "相关双币"
         },
         "相关双币具同均币边缘": {
+          "source": "立律曰相关双币具同均币边缘：凡左值、右值属币面，左边缘以相关双币与左值同均币于左值，且右边缘以相关双币与右值同均币于右值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "左边缘以相关双币与左值",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰左边缘、右边缘尚无对应的核定义。"}
         },
         "相关双币非独立张量积": {
+          "source": "立律曰相关双币非独立张量积：非有为独立张量积以相关双币。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "有为独立张量积以相关双币",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰为独立张量积尚无对应的核定义。"}
         },
         "随机对角复制破独立张量": {
+          "source": "立律曰随机对角复制破独立张量：令对角映自币面至双面，谓将单面映为同面合己面；则对角映推前于均币同相关双币，故异于独立双币。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "令对角映自币面至双面，谓将单面映为同面合己面；则对角映推前于均币同相关双币，故",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺币面对角映的推前及其与独立积的外延相等。"}
         },
         "零边缘与支撑逾限必退缺不误定": {
+          "source": "立律曰零边缘与支撑逾限必退缺不误定：若果边缘权同零，则贝叶斯逆核返缺而不生零除悖；若并张量惰性联合支撑逾最大联合支撑，则有理引擎返缺而不以浮点近似偷代。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "果边缘权",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰果边缘权、贝叶斯逆核尚无对应的核定义。"}
         }
       },
       "true_typed_open_ops": []
@@ -937,44 +1483,90 @@
     "wen4-li/文理覆贯.wen4": {
       "theorems": {
         "二片交叠一致等价二片全域粘合": {
+          "source": "立律曰二片交叠一致等价二片全域粘合：于仅含甲片、乙片之二覆图册上，存在二片全域粘合当且仅当甲截与乙截于交叠处逐点相等。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "于仅含甲片、乙片之二覆图册上，存在二片全域粘合当",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰全域粘合尚无对应的核定义。"}
         },
         "全域粘合等价存在相容余锥": {
+          "source": "立律曰全域粘合等价存在相容余锥：若全覆完备且局部容许仅依覆域上取值决定，则存在全映满足全域粘合，当且仅当存在局族满足相容余锥。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "全覆完备",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰全覆完备、全域粘合尚无对应的核定义。"}
         },
         "扭结图册破去境扁平闭蕴": {
+          "source": "立律曰扭结图册破去境扁平闭蕴：设忘片商窗将三环片与三环点压扁为单一全局表值而忘去贴片索引，则三环覆图于忘片商窗下生裂蕴，击破去境扁平闭蕴假设。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "设忘片商窗将三环片与三环点压扁为单一全局表值而忘去贴片索引，则三环覆图于忘片商窗下生裂蕴，击破去境扁平闭蕴假设",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺忘片商窗的类型以及该商窗上的裂蕴见证。"}
         },
         "然否反转永异己身": {
+          "source": "立律曰然否反转永异己身：凡值属然否，非值异于值。",
           "class": "typed",
-          "route": "ConcreteBool"
+          "route": "ConcreteBool",
+          "disposition": "checks_the_written_sentence"
         },
         "环戾必破全域粘合": {
+          "source": "立律曰环戾必破全域粘合：凡全映属论点域至取值域之映，若存在环路传输链使每步皆由局部容许强制传输且绕环一周强制全映于起点异于全映于起点，则非有全映满足全域粘合。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "论点域至取值域之映",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰全域粘合尚无对应的核定义。"}
         },
         "相容余锥粘合全域有效且唯一": {
+          "source": "立律曰相容余锥粘合全域有效且唯一：若全覆完备且相容余锥以局族，则余锥粘合映以局族满足全域粘合，且凡全映属论点域至取值域之映若对凡片、凡点于覆域皆同局族于片于点，则凡点属论点域皆有全映于点同余锥粘合映以局族与点。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "全覆完备",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰全覆完备、相容余锥尚无对应的核定义。"}
         },
         "相容余锥粘合限于任片同局截": {
+          "source": "立律曰相容余锥粘合限于任片同局截：若全覆完备且相容余锥以局族，则凡片属贴片域、凡点属论点域，若贴片覆点以片与点则余锥粘合映以局族与点同局族于片于点。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "全覆完备",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰全覆完备、相容余锥尚无对应的核定义。"}
         },
         "莫比乌斯三环两两交叠皆相容": {
+          "source": "立律曰莫比乌斯三环两两交叠皆相容：甲乙两片共存全值见证，乙丙两片共存全值见证，丙甲两片共存全值见证。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "甲乙两片共存全值见证，乙丙两片共存全值见证，丙甲两片共存全值见证",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺把同一全值限制到两片、同时满足两片容许条件的见证。"}
         },
         "莫比乌斯三环局部皆有效": {
+          "source": "立律曰莫比乌斯三环局部皆有效：存在满足甲片容许之局值、满足乙片容许之局值与满足丙片容许之局值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "存在满足甲片容许之局值、满足乙片容许之局值与满足丙片容许之局值",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺逐片存在的局部截面见证与容许条件的绑定。"}
         },
         "莫比乌斯三环环戾无全域粘合": {
+          "source": "立律曰莫比乌斯三环环戾无全域粘合：非有全值属三环全值使甲片容许以全值且乙片容许以全值且丙片容许以全值。",
           "class": "template",
-          "route": "ThreeSourceHolonomy"
+          "route": "ThreeSourceHolonomy",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the ThreeSourceHolonomy template.",
+          "first_unread_expression": "甲片容许以全值"
         }
       },
       "true_typed_open_ops": []
@@ -982,44 +1574,84 @@
     "wen4-meta/停机升格可靠.wen4": {
       "theorems": {
         "上格理二述证停机升格且同格自述必悖": {
+          "source": "立律曰上格理二述证停机升格且同格自述必悖：上格理二述下格理一之停机屏障与秩证升格守一严不及二；若反设理二于同格自述其停机全备，则违格缝严序而遂悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "上格理二述下格理一之停机屏障与秩证升格守一"
         },
         "伪秩或污秩证必遭拒斥": {
+          "source": "立律曰伪秩或污秩证必遭拒斥：凡证项属良基秩证，若秩映纯理一同否或严降证纯理一同否或实现体良型同否，则秩证合格以证项同否，绝不准卸去含运壁标。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "秩映纯理一"
         },
         "定燃单步单调律": {
+          "source": "立律曰定燃单步单调律：凡机属步进机、凡燃属自然数、凡初态、终态属机态域，若定燃运行以机、燃与初态同已停得态以终态，则定燃运行以机、继燃与初态亦同已停得态以终态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "机态域"
         },
         "定燃多步单调与结果确定律": {
+          "source": "立律曰定燃多步单调与结果确定律：凡机属步进机、凡甲燃、乙燃属自然数、凡初态、甲终、乙终属机态域，若定燃运行以机、甲燃与初态同已停得态以甲终且甲燃不逾乙燃，则定燃运行以机、乙燃与初态同已停得态以甲终；且若另于乙燃停得乙终，则甲终同乙终。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "机态域"
         },
         "定燃料界限必总定停机": {
+          "source": "立律曰定燃料界限必总定停机：凡机属步进机、凡定燃属自然数、凡初态属机态域，定燃运行以机、定燃与初态必于有限步返未停耗尽或已停得态，永不发散，故配定燃界之执行函数合法归入纯理一总定用。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "机态域"
         },
         "已停稳态单燃不变": {
+          "source": "立律曰已停稳态单燃不变：凡机属步进机、凡燃属自然数、凡态属机态域，若机之停态判于态同然，则定燃运行以机、燃与态同已停得态以态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "机态域"
         },
         "未证停立运永阻入纯理一": {
+          "source": "立律曰未证停立运永阻入纯理一：凡宣属执行声明，若宣之具秩证同否，则声明停格以宣同偏执运且声明含运以宣同然，故任何总定纯理一定理直接引用宣必触发停机屏障拒斥。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "宣之具秩证"
         },
         "秩证合格合法升格为用且保余壁正交": {
+          "source": "立律曰秩证合格合法升格为用且保余壁正交：凡宣属执行声明、凡证项属良基秩证，若秩证合格以证项，则宣合法升格为总定用并卸去含运壁标，且升格后之含验、含愿、含闻三通道与宣原壁逐栏全等。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "秩证合格以证项"
         },
         "算器步凭现储良基秩升格为用": {
+          "source": "立律曰算器步凭现储良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。",
           "class": "template",
-          "route": "RankedPromotion"
+          "route": "RankedPromotion",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked the RankedPromotion template.",
+          "first_unread_expression": "算器步以初储与定耗以现储为良基秩必停于"
         },
         "良基秩降必有限步停机": {
+          "source": "立律曰良基秩降必有限步停机：凡机属步进机、凡秩映属机态域至自然数之映，若凡态属机态域若机之停态判于态同否皆有秩映于机之单步移于态严不及秩映于态，则凡初态属机态域皆有终态属机态域使定燃运行以机、秩映于初态与初态同已停得态以终态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "机态域至自然数之映"
         }
       },
       "true_typed_open_ops": []
@@ -1027,40 +1659,76 @@
     "wen4-meta/全息轨迹完备.wen4": {
       "theorems": {
         "上格理二述证全息轨迹且同格自述必悖": {
+          "source": "立律曰上格理二述证全息轨迹且同格自述必悖：上格理二述下格理一之全息轨迹五大完备律严守一严不及二；若反设理二于同格自述其轨迹全备，则二严不及二而遂悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "上格理二述下格理一之全息轨迹五大完备律严守一"
         },
         "双层嵌套缩放组合封闭": {
+          "source": "立律曰双层嵌套缩放组合封闭：设甲跨与乙跨皆满缩放闭合于机，将甲跨之聚合差与乙跨之聚合差顺序提交，精确等价于将甲跨之微帧差列与乙跨之微帧差列拼接后施列提交。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "设甲跨与乙跨皆满缩放闭合于机，将甲跨之聚合差与乙跨之聚合差顺序提交，精确等价于将甲跨之微帧差列与乙跨之微帧差列拼接后施列提交"
         },
         "只增退场无假悖且模世边界敞开": {
+          "source": "立律曰只增退场无假悖且模世边界敞开：于纪年根追加退场条目以终结旧见证有效区间时，断定根不生新逻辑悖；且当经验验二发现新裂蕴时，仅于域纤根追加细化叶节点而不改易底层十六纯原子核。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "于纪年根追加退场条目以终结旧见证有效区间时，断定根不生新逻辑悖；"
         },
         "完备律一差分即执行确定性": {
+          "source": "立律曰完备律一差分即执行确定性：凡机属活态机、凡态属全态域，单字步进所得后态精确同于以唯一提交映重放单字步进之留存差分；且任取两段字列先后执行，先后执行之终态精确同于两段差分拼接后施列提交之终态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "全态域"
         },
         "完备律三单步与多步写隔离框定定理": {
+          "source": "立律曰完备律三单步与多步写隔离框定定理：若单步框定契约以机成立，则凡初态属全态域、凡差列属差分域之序列、凡道属通道域，若差列中每一差分皆不含写足迹于道，则机之读通道映于列提交以机、初态与差列与道同机之读通道映于初态与道。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "单步框定契约以机成立"
         },
         "完备律二四维正交全量账覆十根通道": {
+          "source": "立律曰完备律二四维正交全量账覆十根通道：十根通道无一遗漏归属四维正交账，且活跃执行路径上四壁根通道之污点随步进单调不降。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "十根通道无一遗漏归属四维正交账，"
         },
         "平衡临沙箱回滚逐位恢复快照": {
+          "source": "立律曰平衡临沙箱回滚逐位恢复快照：凡初态属全态域、凡平衡列属平衡临列，入临压栈记录快照、于临内执行平衡列后退临弹栈回滚，所得全态与初态逐位全等，且零污染四壁根与实储根。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "全态域"
         },
         "缩放聚合保写足迹外全通道不变": {
+          "source": "立律曰缩放聚合保写足迹外全通道不变：若单步框定契约以机成立且缩放闭合以机与跨，则凡态属全态域、凡道属通道域，若非有写足迹以跨之聚合差与道，则微帧差列逐帧提交前后道之读值亦必全等不变。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "单步框定契约以机成立"
         },
         "逆否通道变动必落写足迹": {
+          "source": "立律曰逆否通道变动必落写足迹：若单步框定契约以机成立，且机之读通道映于机之唯一提交映于态与差与道异于机之读通道映于态与道，则必非非有写足迹以差与道；非对易观测反作用一旦改动他道亦必显记于写足迹。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "单步框定契约以机成立，"
         }
       },
       "true_typed_open_ops": []
@@ -1068,52 +1736,100 @@
     "wen4-meta/层次代数.wen4": {
       "theorems": {
         "三色深搜判环健全": {
+          "source": "立律曰三色深搜判环健全：凡有限阶约束图经三色深度遍历未见灰边回指，则图必无有向环，从而存在无环拓扑序与构造性可满足赋值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "凡有限阶约束图经三色深度遍历未见灰边回指，则图必无有向环，从而存在无环拓扑序与构造性可满足赋值"
         },
         "互环严序约束不可满足": {
+          "source": "立律曰互环严序约束不可满足：非有赋属自然数至自然数之映同时满足赋于零不逾赋于一且继赋于一不逾赋于零。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "有赋属自然数至自然数之映同时满足赋于零"
         },
         "作用域内估值仅依域内参": {
+          "source": "立律曰作用域内估值仅依域内参：凡界属自然数、凡阶属宇宙阶、凡甲赋、乙赋属自然数至自然数之映，若阶中所现一切参号皆严不及界，且凡参号严不及界皆有甲赋于参号同乙赋于参号，则阶估值于阶与甲赋同阶估值于阶与乙赋。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "自然数至自然数之映"
         },
         "双枝分流规整判定健全": {
+          "source": "立律曰双枝分流规整判定健全：凡甲阶、乙阶属宇宙阶，若对右阶极中所现诸阶参分取参取零与参取正一切组合，所得规整阶形皆满规整不逾，则全估值不逾以甲阶与乙阶成立；若双侧规整不逾皆满，则全估值相等以甲阶与乙阶成立。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "对右阶极中所现诸阶参分取参取零与参取正一切组合，所得规整阶形皆满规整"
         },
         "常零判定与可零判定健全": {
+          "source": "立律曰常零判定与可零判定健全：凡阶属宇宙阶，全估值相等以阶与阶零等价于一切赋下阶估值皆为零；而全参赋零时阶估值为零，当且仅当存在某赋使阶估值为零。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "全估值相等以阶与阶零等价于一切赋下阶估值皆为零；而全参赋零时阶估值为零，当"
         },
         "攻击探针自环必悖": {
+          "source": "立律曰攻击探针自环必悖：凡参号属自然数，非有全估值相等以阶参以参号与阶继以阶参以参号；亦非有全估值相等以阶大以阶参以参号与阶继以阶零与阶继以阶零。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "有全估值相等以阶参以参号与阶继以阶参以参号；亦非有全估值相等以阶大以阶参以参号与阶继以阶零与阶继以阶零"
         },
         "有界无环约束构造性可满足": {
+          "source": "立律曰有界无环约束构造性可满足：凡参界属自然数，若一族阶约束中每条左参号皆严不及参界且右阶所现一切参号皆严不及左参号或属无环拓序前驱，则必存在估值赋同时满足全部约束。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "一族阶约束中每条左参号皆"
         },
         "源码头部赋阶确定且同格自述必悖": {
+          "source": "立律曰源码头部赋阶确定且同格自述必悖：依源码立通域曰出现次序自零递赋参号且立定域曰定赋一阶，则目标帧与证明证书之宇宙阶束逐位一致；且处上格理二述下格理一守一严不及二，若反设同格理二述理二则二严不及二而遂悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "依源码立通域曰出现次序自零递赋参号"
         },
         "阶大交换与幂等律": {
+          "source": "立律曰阶大交换与幂等律：凡甲阶、乙阶属宇宙阶、凡赋属自然数至自然数之映，阶估值于阶大以甲阶与乙阶与赋同阶估值于阶大以乙阶与甲阶与赋，且阶估值于阶大以甲阶与甲阶与赋同阶估值于甲阶与赋。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "自然数至自然数之映"
         },
         "阶大结合与零单位律": {
+          "source": "立律曰阶大结合与零单位律：凡甲阶、乙阶、丙阶属宇宙阶、凡赋属自然数至自然数之映，阶大以阶大以甲阶与乙阶与丙阶与阶大以甲阶与阶大以乙阶与丙阶同估值，且阶大以甲阶与阶零与甲阶同估值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "自然数至自然数之映"
         },
         "阶极右侧双枝归约律": {
+          "source": "立律曰阶极右侧双枝归约律：凡甲阶、乙阶属宇宙阶、凡赋属自然数至自然数之映，若阶估值于乙阶与赋同零则阶估值于阶极以甲阶与乙阶与赋同零；若阶估值于乙阶与赋逾零则阶估值于阶极以甲阶与乙阶与赋同阶估值于阶大以甲阶与乙阶与赋。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "自然数至自然数之映"
         },
         "阶继分配于阶大": {
+          "source": "立律曰阶继分配于阶大：凡甲阶、乙阶属宇宙阶、凡赋属自然数至自然数之映，阶估值于阶继以阶大以甲阶与乙阶与赋同阶估值于阶大以阶继以甲阶与阶继以乙阶与赋。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "自然数至自然数之映"
         }
       },
       "true_typed_open_ops": []
@@ -1121,48 +1837,92 @@
     "wen4-meta/归约保义.wen4": {
       "theorems": {
         "上格理二述证归约保义且同格自述必悖": {
+          "source": "立律曰上格理二述证归约保义且同格自述必悖：上格理二述下格理一之归约保型保壁与一致性严守一严不及二；若反设理二于同格自证其全局一致，则违格缝严序而遂悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "上格理二述下格理一之归约保型保壁与一致性严守一"
         },
         "主语归约保型与保壁主律": {
+          "source": "立律曰主语归约保型与保壁主律：若前项于洁净环境中具型与宣壁，且单步归约以前项与后项，则后项仍具同型且后项之四壁不逾前项之宣壁；由递推知任意多步归约皆保型且壁标绝不增。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "前项于洁净环境中具型与宣壁，"
         },
         "代换保型且保四壁不增": {
+          "source": "立律曰代换保型且保四壁不增：若原项于含绑语境下具靶型且四壁为原壁，代项于缩减语境下具参型且四壁为代壁，则代换以零、代项与原项仍具代换后靶型，且代换结果之四壁不逾原壁与代壁之格并。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "原项于含绑语境下具靶型"
         },
         "余积分约塔消解精确律": {
+          "source": "立律曰余积分约塔消解精确律：凡左支、右支、左实参、右实参属微核语项，余积归约子施于左支、右支与左枝以左实参单步归约至左支施于左实参；施于左支、右支与右枝以右实参单步归约至右支施于右实参。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "余积归约子施于左支、右支与左枝以左实参单步归约至左支施于左实参；施于左支、右支与右枝以右实参单步归约至右支施于右实参"
         },
         "单步与多步归约确定性": {
+          "source": "立律曰单步与多步归约确定性：凡前项、甲后、乙后皆属微核语项，若单步归约以前项与甲后且单步归约以前项与乙后，则甲后同乙后；由此若前项经多步归约至值项甲值与值项乙值，则甲值同乙值。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "单步归约以前项与甲后"
         },
         "洁净理一环境受限一致性": {
+          "source": "立律曰洁净理一环境受限一致性：于合法洁净理一环境中，非有闭合项具空型。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "于合法洁净理一环境中，非有闭合项具空型"
         },
         "移位一代换零消去律": {
+          "source": "立律曰移位一代换零消去律：凡靶位属自然数、凡代项、原项皆属微核语项，代换以靶位、代项与移位以一、靶位与原项同原项。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "代换以靶位、代项与移位以一、靶位与原项"
         },
         "自然数约塔消解精确律": {
+          "source": "立律曰自然数约塔消解精确律：凡零支、继支、旧数属微核语项，自然数归约子施于零支、继支与数零单步归约至零支；施于零支、继支与数继以旧数单步归约至继支先后施于旧数与归约子于旧数之递归果。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "自然数归约子施于零支、继支与数零单步归约至零支；施于零支、继支与数继以旧数单步归约至继支先后施于旧数与归约子于旧数之递归果"
         },
         "跨述严序透视且同格阻断": {
+          "source": "立律曰跨述严序透视且同格阻断：凡上格、下格属自然数、凡内项属微核语项，若下格严不及上格则跨述项以上格、下格与内项单步透视至内项；若下格不小于上格则归约立拒并报格缝严序错误。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "跨述项以上格、下格与内项单步透视至内项；若下格不小于上格则归约立拒并报格缝严序错误"
         },
         "闭合良型项进展与正规形等价值": {
+          "source": "立律曰闭合良型项进展与正规形等价值：于无未升格偏执运且无公理悬空之洁净理一环境中，凡闭合良型项或已是值项，或必存在后项使单步归约成立；故闭合良型项不可再归约当且仅当其为值项。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "于无未升格偏执运"
         },
         "零增量移位恒等律": {
+          "source": "立律曰零增量移位恒等律：凡截界属自然数、凡项属微核语项，移位以零、截界与项同项。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "移位以零、截界与项"
         }
       },
       "true_typed_open_ops": []
@@ -1170,36 +1930,68 @@
     "wen4-meta/施域单调细化.wen4": {
       "theorems": {
         "上格理二述证施域细化且同格自述必悖": {
+          "source": "立律曰上格理二述证施域细化且同格自述必悖：上格理二述下格理一之条件纤维收紧与根目标绑定严守一严不及二；若反设理二于同格自述其防篡全备，则二严不及二而遂悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "上格理二述下格理一之条件纤维收紧与根目标绑定严守一"
         },
         "右合取与右细化收紧分解": {
+          "source": "立律曰右合取与右细化收紧分解：凡释属纤树至状态域至然否之映、凡子纤、基纤、增纤属纤树，语义收紧以释、子纤与细化纤以基纤与增纤，当且仅当语义收紧以释、子纤与基纤且语义收紧以释、子纤与增纤。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "纤树至状态域至然否之映"
         },
         "左细化增严必收紧基纤": {
+          "source": "立律曰左细化增严必收紧基纤：凡释属纤树至状态域至然否之映、凡基纤、增纤属纤树，构造收紧判以细化纤以基纤与增纤与基纤同然，且语义收紧以释、细化纤以基纤与增纤与基纤成立。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "纤树至状态域至然否之映"
         },
         "放松细化必遭核验拒斥": {
+          "source": "立律曰放松细化必遭核验拒斥：设父声明之纤式为细化纤以量界纤与闭蕴纤，子声明妄言细化父声明而仅携量界纤并舍闭蕴纤，则构造收紧判以子纤与父纤同否，核验器必拒该子声明入环境。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "设父声明之纤式为细化纤以量界纤与闭蕴纤，子声明妄言细化父声明而仅携量界纤并舍闭蕴纤，则构造收紧判以子纤与父纤"
         },
         "构造收紧判语义健全主律": {
+          "source": "立律曰构造收紧判语义健全主律：凡释属纤树至状态域至然否之映、凡子纤、父纤属纤树，若构造收紧判以子纤与父纤同然，则语义收紧以释、子纤与父纤必成立。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "纤树至状态域至然否之映"
         },
         "篡改施域头或互换目标帧必遭拒斥": {
+          "source": "立律曰篡改施域头或互换目标帧必遭拒斥：凡证包属证书二版、凡目帧属独立目标帧，若证包之根施域头异于目帧之期施域头，或证包之根号异于目帧之期根号，或证包之无尾赘字节同否，或证包之校验和完整同否，则非有证书验签通过以证包与目帧。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "证包之根施域头"
         },
         "顶纤与自反构造收紧健全": {
+          "source": "立律曰顶纤与自反构造收紧健全：凡释属纤树至状态域至然否之映、凡纤属纤树，构造收紧判以纤与顶纤同然且语义收紧以释、纤与顶纤成立；构造收紧判以纤与纤同然且语义收紧以释、纤与纤成立。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "纤树至状态域至然否之映"
         },
         "验签通过必保五重契约": {
+          "source": "立律曰验签通过必保五重契约：凡证包属证书二版、凡目帧属独立目标帧，若证书验签通过以证包与目帧，则无载荷篡改与尾赘、根号吻合、四壁不降阶、开放条件纤维头完全一致且根型与独立目标帧吻合。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "证书验签通过以证包与目帧"
         }
       },
       "true_typed_open_ops": []
@@ -1207,44 +1999,84 @@
     "wen4-meta/格壁不干涉.wen4": {
       "theorems": {
         "上格理二述证格壁清净且同格自述必悖": {
+          "source": "立律曰上格理二述证格壁清净且同格自述必悖：上格理二述下格理一之四壁正交格严守一严不及二，闻、愿、运三壁于理一内零渗入；若反设理二于同格自述其全壁清净，则违格缝严序而遂悖。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "上格理二述下格理一之四壁正交格严守一"
         },
         "单壁渗入必遭对应铁门拒斥": {
+          "source": "立律曰单壁渗入必遭对应铁门拒斥：若查之主停格同总定用且是纯理一以查之主宣壁，则靶壁含运违铁门一，靶壁含闻违铁门二，靶壁含愿违铁门三，靶壁含验违铁门四，四者皆必拒斥。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "查之主停格"
         },
         "合构树扫描单调覆盖全叶": {
+          "source": "立律曰合构树扫描单调覆盖全叶：凡树属合构树、凡宣壁属四壁标，若树中每一常叶之叶壁皆满格不逾以叶壁与宣壁，则格不逾以扫描壁于树与宣壁；反之若任一常叶含闻、含愿或含运，则扫描壁于树必非纯理一。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "树中每一常叶之叶壁皆满格"
         },
         "四壁格序偏序三律": {
+          "source": "立律曰四壁格序偏序三律：凡甲壁、乙壁、丙壁属四壁标，格不逾以甲壁与甲壁自反成立；若格不逾以甲壁与乙壁且格不逾以乙壁与甲壁则甲壁同乙壁；若格不逾以甲壁与乙壁且格不逾以乙壁与丙壁则格不逾以甲壁与丙壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "格"
         },
         "格并半格代数律": {
+          "source": "立律曰格并半格代数律：凡甲壁、乙壁、丙壁属四壁标，格并以甲壁与乙壁同格并以乙壁与甲壁，格并以格并以甲壁与乙壁与丙壁同格并以甲壁与格并以乙壁与丙壁，格并以甲壁与甲壁同甲壁，且格并以甲壁与纯理一同甲壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "格并以甲壁与乙壁"
         },
         "格并单调与最小上界泛性质": {
+          "source": "立律曰格并单调与最小上界泛性质：凡甲壁、乙壁、丙壁属四壁标，格不逾以甲壁与格并以甲壁与乙壁且格不逾以乙壁与格并以甲壁与乙壁；且若格不逾以甲壁与丙壁且格不逾以乙壁与丙壁，则格不逾以格并以甲壁与乙壁与丙壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "格"
         },
         "死定与证参擦除不降壁标": {
+          "source": "立律曰死定与证参擦除不降壁标：令擦除前语项带壁标甲壁，擦除死定或证参后保留甲壁记录为乙壁且满足格不逾以甲壁与乙壁，则凡甲壁含验或含愿皆于乙壁完整留存，绝不借擦除偷洗壁标。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "令擦除前语项带壁标甲壁，擦除死定"
         },
         "纯理一为唯一纯底且非纯永不回落": {
+          "source": "立律曰纯理一为唯一纯底且非纯永不回落：凡甲壁、乙壁属四壁标，格不逾以纯理一与甲壁恒成立；且若非是纯理一以甲壁，则非是纯理一以格并以甲壁与乙壁。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "格"
         },
         "纯理一判式独立于验愿增删": {
+          "source": "立律曰纯理一判式独立于验愿增删：凡主树属合构树，若扫描壁于主树同纯理一，则主树中不引用任何含验、含愿、含闻或含运常叶；故于环境中增删任意验壁观测或愿壁立向，主树之核验结果与扫描壁皆恒定不变。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "扫描壁于主树"
         },
         "闻愿运三壁零渗入纯理一": {
+          "source": "立律曰闻愿运三壁零渗入纯理一：凡查属调用核查，若查之主停格同总定用且是纯理一以查之主宣壁且过五铁门以查，则查之靶壁必同纯理一，绝无闻壁、愿壁、验壁或运壁渗入。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a quoted tautological skeleton.",
+          "first_unread_expression": "查之主停格"
         }
       },
       "true_typed_open_ops": []
@@ -1252,36 +2084,76 @@
     "wen4-seed-spec/全息差分机.wen4": {
       "theorems": {
         "写足迹前置门与提交后框定断言": {
+          "source": "立律曰写足迹前置门与提交后框定断言：凡仓属密闭态仓、凡差属全量字跃差分、凡槽属根槽名，若槽不在差之写足迹内，则读根槽于唯一提交门以仓与差之当前十根与槽精确同于读根槽于仓之当前十根与槽；反之若某槽句柄于提交后有变，则该槽必在差之写足迹内。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "槽不在差之写足迹内",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰读根槽、唯一提交门尚无对应的核定义。"}
         },
         "只读提议零变态仓且摘要确定": {
+          "source": "立律曰只读提议零变态仓且摘要确定：凡仓属密闭态仓、凡字属微帧域，执行只读提议以仓与字前后，仓之当前十根逐槽全等不变；且凡甲根、乙根属十根句柄，若十根逐槽全等则算摘要于甲根同算摘要于乙根。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "微帧域",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰只读提议、算摘要尚无对应的核定义。"}
         },
         "四账正交全量完备无损记录": {
+          "source": "立律曰四账正交全量完备无损记录：凡全量字跃差分同时承载施域条件账、观察信息账、因果演进账、活子涟漪账四维正交变更及递归子差分列，任一有效状态变迁必落入十根之一并显式记于对应正交账，零丢弃、零压损。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡全量字跃差分",
+          "triage": {"kind": "parked_prose", "detail": "停放。原句宣称四账对任一有效变迁零压损，未给出有效变迁的域或无损的判据。"}
         },
         "差分即执行单步与序列确定性": {
+          "source": "立律曰差分即执行单步与序列确定性：凡仓属密闭态仓、凡字属微帧域，经只读提议生差分再经唯一提交门落账所得后仓，与单字执行后仓逐槽全等；且任取两段字列顺序执行所得后仓，精确同于先后提交两段全量差分序列之终仓。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "微帧域",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰只读提议、唯一提交门尚无对应的核定义。"}
         },
         "无损缩放跨度框定与嵌套组合封闭": {
+          "source": "立律曰无损缩放跨度框定与嵌套组合封闭：凡仓属密闭态仓、凡甲包、乙包属缩放跨度包，若跨度等价以仓与甲包成立且对中仓跨度等价以乙包成立，则顺序提交甲包与乙包之聚合差精确等价于拼接两包微帧子差分列连续提交；且凡不在两包聚合写足迹并集内之根槽，在缩放展开前后皆逐位全等不变。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "跨度等价以仓与甲包成立",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰跨度等价尚无对应的核定义。"}
         },
         "本子健康充要且缺一显报": {
+          "source": "立律曰本子健康充要且缺一显报：凡准属本子五判准，本子健康成立当且仅当五判准无一为否；反之凡任一判准为否，健康必败且缺损清单必非空。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "本子健康成立当",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰本子健康尚无对应的核定义。"}
         },
         "横向光锥隔离屏蔽与旁道揭露": {
+          "source": "立律曰横向光锥隔离屏蔽与旁道揭露：凡同侪满足通道写隔离且无共享环境池耦合，横向光锥判必得绿盾零扰而免于波及；反之凡存在共享环境池耦合，纵表面声明写隔离仍必触发旁道撕裂警。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰横向光锥判尚无对应的核定义。"}
         },
         "纵向振荡绿盾早停与裂蕴红链穿透": {
+          "source": "立律曰纵向振荡绿盾早停与裂蕴红链穿透：凡微子振荡于母窗内闭合、净储守底且无跨蕴裂分，纵向涟漪判必得动振荡绿盾早停，零脏祖辈母子；反之凡母窗未闭合、净储破底或生跨蕴裂分，必发红链穿透直达根母子。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡微子振荡于母窗内闭合、净储守底",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰纵向涟漪判尚无对应的核定义。"}
         }
       },
       "true_typed_open_ops": []
@@ -1289,32 +2161,67 @@
     "wen4-seed-spec/开放施域机.wen4": {
       "theorems": {
         "反单调细化展开缩域主律": {
+          "source": "立律曰反单调细化展开缩域主律：凡粗纤、增纤属开放纤节，细化节经无环展开后等价于粗纤与增纤合取，故必满足适用域含于以细化节与粗纤；且连续多步细化满足偏序传递性。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "细化节经无环展开后等价于粗纤与增纤合取，故必满足适用域含于以细化节与粗纤；",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰适用域含于尚无对应的核定义。"}
         },
         "四物理裁决互斥且优先序确切": {
+          "source": "立律曰四物理裁决互斥且优先序确切：凡对象输入于开放纤节图，若域属节违正交空交且无显式映桥则裁物理悖；若域属皆通而量界节越界则裁物理逾并输出精确有理亏格；若域属与量界皆通而闭蕴节未满则裁物理缺；若诸物理节点皆满则裁物理定；四裁决两两互斥。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡对象输入于开放纤节图，若域属节违正交空交且无显式映桥则裁物理悖；若域属皆通而量界节越界则裁物理",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺开放纤节图的带类型求值关系及其四种裁决分支。"}
         },
         "换名双射保开放纤节语义与五态裁决不变": {
+          "source": "立律曰换名双射保开放纤节语义与五态裁决不变：凡表属双射换名表、凡节属开放纤节、凡象属对象域，若是双射表以表，则图内求值于换名纤节与换名对象之五态裁决果精确同于图内求值于原纤节与原对象之五态裁决果，且细化偏序在换名下双向等价。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "对象域",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰是双射表、图内求值尚无对应的核定义。"}
         },
         "探蕴动态细化零改底层纯核": {
+          "source": "立律曰探蕴动态细化零改底层纯核：凡图属施域图态、凡粗纤号属自然数、凡新增节属开放纤节，若图之底层纯核未改同然，则探蕴增细化以图、粗纤号与新增节之底层纯核未改仍同然，且原图既有节点内容逐一不变。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "图之底层纯核未改",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰探蕴增细化尚无对应的核定义。"}
         },
         "物理定与规范愿警正交分离": {
+          "source": "立律曰物理定与规范愿警正交分离：凡五态裁决果，若全部物理节点皆满而愿许节未满，则裁决果之物理果同物理定且裁决果之亮愿警同然；物理定不被愿警篡改为物理悖，愿警亦不被物理定淹没消除。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡五态裁决果，若全部物理节点皆满而愿许节未满，则裁决果之物理果",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺物理纤节和愿许纤节分别投影到五态裁决果的求值规则。"}
         },
         "缺中介补介与悖正交补映桥恢复": {
+          "source": "立律曰缺中介补介与悖正交补映桥恢复：若某象于细化算子下仅因闭蕴节未满得物理缺，施闭合中介映使闭蕴节满足且不破量界与域属，则复合后裁决恢复物理定；若某象因承载域正交得物理悖，施显式跨域映桥将其转入靶域且满全部物理节点，则复合后裁决恢复物理定。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "某象于细化算子下仅因闭蕴节未满得物理缺，施闭合中介映使闭蕴节满足",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺闭合中介与跨域映桥复合后的裁决规则。"}
         },
         "逾裁精确有理亏格零浮点律": {
+          "source": "立律曰逾裁精确有理亏格零浮点律：凡左量、右量经有理量式求值得精确有理数且左量逾右量，则物理裁决为物理逾，且亏格同于左量损右量之精确有理正差，绝不回退浮点近似。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "凡左量、右量经有理量式求值得精确有理数",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺将有理量式求值与逾裁结果、精确差值相连的关系。"}
         }
       },
       "true_typed_open_ops": []
@@ -1322,45 +2229,87 @@
     "wen4-seed-spec/种机五律.wen4": {
       "theorems": {
         "元律一种机求值保良构": {
+          "source": "立律曰元律一种机求值保良构：凡式属种机语式、凡态属语境态，若语境良构以态且容许语式以式与态，则语境良构以种机求值于式与态。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "语境良构以态",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰语境良构、容许语式尚无对应的核定义。"}
         },
         "元律三四柱健全与合理不合理互斥": {
+          "source": "立律曰元律三四柱健全与合理不合理互斥：凡柱属四柱态，若四柱皆然则系统合理，若任柱为否则系统不合理，且非有系统合理以柱且系统不合理以柱。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "四柱皆然",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰系统合理、系统不合理尚无对应的核定义。"}
         },
         "元律二内步数据处理单调与裂蕴不可内消": {
+          "source": "立律曰元律二内步数据处理单调与裂蕴不可内消：凡式属种机语式、凡态属语境态，若语境良构以态且内步不精窗以式，则前视界窗精于后视界窗；凡旧视界存在裂蕴见证，经约映映射于后视界仍为裂蕴见证；且后视界任一裂蕴见证必击破一切外层自命健全完备之证书。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "语境良构以态",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰语境良构、内步不精窗尚无对应的核定义。"}
         },
         "元律五自举保守展开与封嵌互逆": {
+          "source": "立律曰元律五自举保守展开与封嵌互逆：于无环定义环境中，凡纯理一文式必无环展开得核式且文式求值精确同于种机求值；凡依赖验二校准定义之文式必返验二守卫而绝不漏入纯理一；且任一层级之封存与嵌入复合恒还原原洁净项。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "于无环定义环境中，凡纯理一文式必无环展开得核式",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰纯理一文式、种机求值尚无对应的核定义。"}
         },
         "元律四双防火墙与换名等变律": {
+          "source": "立律曰元律四双防火墙与换名等变律：一者，凡态经含验之式求值后，其之模壁永不自动回落纯理且有限前缀裂蕴必破永恒证书；二者，若初态无愿且式不含立愿式，则求值后必仍无愿，纯动力学永不推演规范立向；三者，凡换名双射作用于式与语境态后再求值，精确同于先求值再施换名双射。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "一者，凡态经含验之式求值后，其之模壁永不自动回落纯理",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰换名双射尚无对应的核定义。"}
         },
         "游标歧义溢出严格吸收律": {
+          "source": "立律曰游标歧义溢出严格吸收律：若前态之歧义池宽逾自然数四，则游标串接立返歧义溢出而不执行后继命令；且凡前段游标已返歧义溢出，则任意后继串接皆必返歧义溢出。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "前态之歧义池宽",
+          "triage": {"kind": "missing_trunk_item", "detail": "缺游标串接的短路求值及溢出分支。"}
         },
         "游标设临作用域零泄漏卫生律": {
+          "source": "立律曰游标设临作用域零泄漏卫生律：凡前态、后态属语境态，若设临执行以前态返游标成与后态，则后态之模壁良构同前态之模壁良构、后态之定义无环同前态之定义无环、后态之视界层数同前态之视界层数、后态之焦点深同前态之焦点深且后态之纤维账数同前态之纤维账数。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "设临执行以前态返游标成与后态",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰设临执行尚无对应的核定义。"}
         },
         "瞬时镜复原与持久移境重开验二": {
+          "source": "立律曰瞬时镜复原与持久移境重开验二：凡前态属语境态，瞬时镜审视以前态之后态视界层数同前态之视界层数，且不触动旧验二校准边；持久移境以前态之后态视界层数同继前态之视界层数，旧验二校准边重开为缺而理一结构边丝毫无损。",
           "class": "skeleton",
-          "route": "RelationalSkeleton"
+          "route": "RelationalSkeleton",
+          "disposition": "not_yet_formalised",
+          "reason": "Kernel checked a tautological skeleton.",
+          "first_unread_expression": "瞬时镜审视以前态之后态视界层数",
+          "triage": {"kind": "definition_has_no_typed_form", "detail": "立定曰瞬时镜审视、持久移境尚无对应的核定义。"}
         }
       },
       "true_typed_open_ops": []
     }
   },
-  "schema": "wen4-statement-fidelity-ledger/v1",
+  "schema": "wen4-statement-fidelity-ledger/v2",
   "totals": {
     "by_directory": {
       "lib": {
+        "checks_the_written_sentence": 9,
+        "not_yet_formalised": 0,
         "files": 1,
         "files_failed": 0,
         "skeleton": 0,
@@ -1369,6 +2318,8 @@
         "typed": 9
       },
       "tests/wen4_algebra_yu_corpus": {
+        "checks_the_written_sentence": 1,
+        "not_yet_formalised": 1,
         "files": 9,
         "files_failed": 6,
         "skeleton": 1,
@@ -1377,6 +2328,8 @@
         "typed": 1
       },
       "tests/wen4_corpus": {
+        "checks_the_written_sentence": 71,
+        "not_yet_formalised": 19,
         "files": 27,
         "files_failed": 3,
         "skeleton": 2,
@@ -1385,6 +2338,8 @@
         "typed": 71
       },
       "wen4-compiler": {
+        "checks_the_written_sentence": 0,
+        "not_yet_formalised": 0,
         "files": 3,
         "files_failed": 3,
         "skeleton": 0,
@@ -1393,6 +2348,8 @@
         "typed": 0
       },
       "wen4-kernel": {
+        "checks_the_written_sentence": 0,
+        "not_yet_formalised": 0,
         "files": 3,
         "files_failed": 3,
         "skeleton": 0,
@@ -1401,6 +2358,8 @@
         "typed": 0
       },
       "wen4-li": {
+        "checks_the_written_sentence": 1,
+        "not_yet_formalised": 71,
         "files": 6,
         "files_failed": 0,
         "skeleton": 63,
@@ -1409,6 +2368,8 @@
         "typed": 1
       },
       "wen4-meta": {
+        "checks_the_written_sentence": 0,
+        "not_yet_formalised": 60,
         "files": 6,
         "files_failed": 0,
         "skeleton": 59,
@@ -1417,6 +2378,8 @@
         "typed": 0
       },
       "wen4-seed-spec": {
+        "checks_the_written_sentence": 0,
+        "not_yet_formalised": 23,
         "files": 3,
         "files_failed": 0,
         "skeleton": 23,
@@ -1446,6 +2409,8 @@
       "Wall4Reflection": 1
     },
     "overall": {
+      "checks_the_written_sentence": 82,
+      "not_yet_formalised": 174,
       "files": 58,
       "files_failed": 15,
       "skeleton": 148,

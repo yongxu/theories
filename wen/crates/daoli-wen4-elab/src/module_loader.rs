@@ -208,11 +208,11 @@ pub const fn epistemic_walls(t: WallTaint) -> WallTaint {
 /// Wall firewall for one importer against the effective taints of its direct imports.
 ///
 /// `own_taint` is the importer's own declared taint (imports excluded) and
-/// `emits_pure_s1_theorem` whether it declares any pure `理 [S1]` Track A theorem.
+/// `emits_pure_s1_certificate` whether it emits a pure `理 [S1]` certificate, including historical ones.
 pub fn check_import_taint(
     importer: &str,
     own_taint: WallTaint,
-    emits_pure_s1_theorem: bool,
+    emits_pure_s1_certificate: bool,
     deps: &[(String, WallTaint)],
 ) -> Result<(), ImportError> {
     let own = epistemic_walls(own_taint);
@@ -221,14 +221,14 @@ pub fn check_import_taint(
         if walls.is_pure_s1() {
             continue;
         }
-        if emits_pure_s1_theorem || own.is_pure_s1() || !walls.le(own) {
+        if emits_pure_s1_certificate || own.is_pure_s1() || !walls.le(own) {
             return Err(ImportError::new(
                 E_IMPORT_TAINT_LEAK,
                 format!(
                     "module '{}' ({}) imports '{}' carrying {}: walls 验/愿/闻 never flow into 理",
                     importer,
-                    if emits_pure_s1_theorem {
-                        "declares pure 理 theorems"
+                    if emits_pure_s1_certificate {
+                        "emits pure 理 certificates"
                     } else {
                         own_taint.wall_label()
                     },

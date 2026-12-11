@@ -7,7 +7,7 @@ use crate::measure::{DeclRec, Faith, FileRec, Limit, Measurement, ThmRec, ASPECT
 use crate::port::Refusal;
 use crate::util::J;
 
-pub const SCHEMA: &str = "wen4-elab-native-ledger/v2";
+pub const SCHEMA: &str = "wen4-elab-native-ledger/v3";
 
 fn n(x: usize) -> J {
     J::N(x as u64)
@@ -40,6 +40,16 @@ pub fn refusal_text(r: &Refusal, name_of: &dyn Fn(u32) -> String) -> (&'static s
     }
 }
 
+/// The kernel declaration kind as the ledger names it. A kernel `Theorem` declaration is a
+/// certificate, not a count of theorems: historical certificates of sentences that are not yet
+/// formalised are kernel theorem declarations too, so the ledger never calls them `theorem`.
+pub fn ledger_kind(kind: &str) -> &str {
+    match kind {
+        "theorem" => "kernel_theorem_declaration",
+        k => k,
+    }
+}
+
 /// Counts over a group of declaration records.
 #[derive(Clone, Debug, Default)]
 pub struct Counts {
@@ -69,7 +79,7 @@ pub struct Counts {
 impl Counts {
     pub fn add(&mut self, d: &DeclRec) {
         self.declarations += 1;
-        bump(&mut self.by_kind, d.kind);
+        bump(&mut self.by_kind, ledger_kind(d.kind));
         self.translated += d.translated as usize;
         if d.admitted() {
             self.admitted += 1;
@@ -122,7 +132,7 @@ impl Counts {
     pub fn json(&self) -> J {
         let mut o = J::obj();
         o.set("declarations", n(self.declarations))
-            .set("by_kind", map_j(&self.by_kind))
+            .set("by_kernel_declaration_kind", map_j(&self.by_kind))
             .set("translated", n(self.translated))
             .set("admitted_by_wen_li", n(self.admitted))
             .set("admitted_pure", n(self.pure_admitted))
@@ -155,8 +165,10 @@ pub struct ThmCounts {
     pub by_class: BTreeMap<String, BTreeMap<String, usize>>,
 }
 
-pub const STAGES: [&str; 8] = [
+pub const STAGES: [&str; 10] = [
+    "certificates",
     "theorems",
+    "not_yet_formalised",
     "translated",
     "admitted_by_wen_li",
     "through_referee",
@@ -167,12 +179,14 @@ pub const STAGES: [&str; 8] = [
 ];
 
 impl ThmCounts {
-    pub fn add(&mut self, class: &str, d: &DeclRec) {
-        let m = self.by_class.entry(String::from(class)).or_insert_with(|| {
+    pub fn add(&mut self, t: &ThmRec, d: &DeclRec) {
+        let m = self.by_class.entry(String::from(t.class)).or_insert_with(|| {
             STAGES.iter().map(|s| (String::from(*s), 0)).collect()
         });
         let hits = [
             true,
+            t.disposition == "checks_the_written_sentence",
+            t.disposition == "not_yet_formalised",
             d.translated,
             d.admitted(),
             d.refereed(),
@@ -216,7 +230,7 @@ fn refusals(recs: &[DeclRec], name_of: &dyn Fn(u32) -> String) -> J {
             let mut o = J::obj();
             o.set("id", J::N(u64::from(d.id)))
                 .set("name", s(&d.name))
-                .set("decl_kind", s(d.kind))
+                .set("decl_kind", s(ledger_kind(d.kind)))
                 .set("stage", s(stage))
                 .set("refusal", s(kind))
                 .set("detail", J::S(detail));
@@ -256,7 +270,7 @@ fn group_json(recs: &[DeclRec], name_of: &dyn Fn(u32) -> String) -> J {
 fn thm_counts(ts: &[ThmRec], set_aside: bool) -> ThmCounts {
     let mut c = ThmCounts::default();
     for t in ts {
-        c.add(t.class, if set_aside { &t.set_aside } else { &t.strict });
+        c.add(t, if set_aside { &t.set_aside } else { &t.strict });
     }
     c
 }
@@ -274,13 +288,13 @@ pub fn file_json(f: &FileRec) -> J {
             o.set("strict", group_json(&b.strict, &name_of))
                 .set("precondition_set_aside", group_json(&b.set_aside, &name_of))
                 .set(
-                    "theorems_with_precondition_header",
+                    "certificates_with_precondition_header",
                     n(b.theorems.iter().filter(|t| t.precond_header).count()),
                 );
             let mut th = J::obj();
             th.set("strict", thm_counts(&b.theorems, false).json())
                 .set("precondition_set_aside", thm_counts(&b.theorems, true).json());
-            o.set("theorems", th);
+            o.set("kernel_certificates", th);
         }
     }
     o
@@ -334,8 +348,8 @@ pub fn ledger(m: &Measurement) -> J {
         .set("files_failed", n(failed))
         .set("file_declarations_strict", strict.json())
         .set("file_declarations_precondition_set_aside", aside.json())
-        .set("theorems", thm)
-        .set("theorems_with_precondition_header", n(hdr));
+        .set("kernel_certificates", thm)
+        .set("certificates_with_precondition_header", n(hdr));
     let mut o = J::obj();
     o.set("faithfulness_compares", J::Arr(ASPECTS.iter().map(|a| s(a)).collect()));
     o.set("schema", s(SCHEMA)).set("prelude", prelude_json(m)).set("files", files).set("totals", tot);
@@ -364,6 +378,23 @@ fn fate(d: &DeclRec) -> String {
     }
 }
 
+/// The classical text of a theorem row. The skin says every kernel theorem declaration with the
+/// heading `立律曰`, which announces a law; a historical certificate of a sentence that is not
+/// yet formalised gets a heading that says what it is instead.
+fn said_thm(t: &ThmRec) -> (String, String) {
+    let fix = |c: &Option<Result<String, String>>| -> String {
+        let text = said(c);
+        if t.disposition != "not_yet_formalised" {
+            return text;
+        }
+        let Some(rest) = text.strip_prefix("立律曰历史证") else { return text };
+        let Some((name, body)) = rest.split_once('。') else { return text };
+        let what = if t.class == "template" { "模板" } else { "恒真骨架" };
+        format!("历史证书曰{name}，所证者为{what}，非所写之句，尚未形式化：{}", body.trim_start())
+    };
+    (fix(&t.set_aside.classical), fix(&t.set_aside.classical_ph))
+}
+
 fn said(c: &Option<Result<String, String>>) -> String {
     match c {
         Some(Ok(t)) => cell(t.trim_end()),
@@ -372,7 +403,7 @@ fn said(c: &Option<Result<String, String>>) -> String {
     }
 }
 
-pub const TSV_HEADER: &str = "file\ttheorem\tfidelity_class\troute\tadmitted_strict\tadmitted_precondition_set_aside\tclassical_elaborator_names\tclassical_with_placeholders\n";
+pub const TSV_HEADER: &str = "file\tstatement\tfidelity_class\troute\tdisposition\tcertificate_admitted_strict\tcertificate_admitted_precondition_set_aside\tcertificate_classical_elaborator_names\tcertificate_classical_with_placeholders\n";
 
 /// The statement table: one row per theorem of the fidelity ledger. Texts come from the run
 /// with precondition headers set aside (the strict run admits no theorem with a header).
@@ -381,16 +412,18 @@ pub fn statements_tsv(m: &Measurement) -> String {
     for f in &m.files {
         let Ok(b) = &f.body else { continue };
         for t in &b.theorems {
+            let (said_names, said_ph) = said_thm(t);
             o.push_str(&format!(
-                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
+                "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\n",
                 f.rel,
                 t.key,
                 t.class,
                 t.route,
+                t.disposition,
                 cell(&fate(&t.strict)),
                 cell(&fate(&t.set_aside)),
-                said(&t.set_aside.classical),
-                said(&t.set_aside.classical_ph),
+                said_names,
+                said_ph,
             ));
         }
     }

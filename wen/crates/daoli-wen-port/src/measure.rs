@@ -100,6 +100,7 @@ impl DeclRec {
 pub struct ThmRec {
     pub key: String,
     pub root: ConstId,
+    pub disposition: &'static str,
     pub class: &'static str,
     pub route: &'static str,
     /// The theorem's kernel declaration carries a non-top precondition header.
@@ -720,7 +721,10 @@ impl Measurement {
         let mut zh_map: BTreeMap<ConstId, String> =
             self.prelude.names.iter().map(|(k, v)| (*v, k.clone())).collect();
         for t in &report.theorems {
-            zh_map.entry(t.root_id).or_insert_with(|| t.name.clone());
+            zh_map.entry(t.root_id).or_insert_with(|| match &t.status {
+                daoli_wen4_elab::StatementStatus::ChecksTheWrittenSentence { .. } => t.name.clone(),
+                daoli_wen4_elab::StatementStatus::NotYetFormalised { .. } => format!("历史证{}", t.name),
+            });
         }
         for (id, s) in report.hearsay_notices.iter().chain(&report.stance_decls) {
             zh_map.entry(*id).or_insert_with(|| s.clone());
@@ -776,6 +780,7 @@ impl Measurement {
             .map(|(t, key)| ThmRec {
                 key,
                 root: t.root_id,
+                disposition: t.status.as_str(),
                 class: t.route.class().as_str(),
                 route: t.route.as_str(),
                 precond_header: t.precond != daoli_kernel_v2::PrecondHeader::top(),

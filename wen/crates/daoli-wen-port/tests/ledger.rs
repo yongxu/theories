@@ -62,9 +62,9 @@ fn num(v: &V, k: &str) -> u64 {
     field(v, k).as_u64().unwrap_or_else(|| panic!("{k} is not a whole number"))
 }
 
-/// The fidelity ledger's rows `(file, key, class, route)` and its failing files.
+/// The fidelity ledger's rows `(file, key, class, route, disposition)` and its failing files.
 struct Fidelity {
-    rows: BTreeSet<(String, String, String, String)>,
+    rows: BTreeSet<(String, String, String, String, String)>,
     failed: BTreeSet<String>,
 }
 
@@ -80,7 +80,7 @@ fn fidelity() -> Fidelity {
         for (key, t) in field(e, "theorems").as_obj().expect("theorems") {
             let class = field(t, "class").as_str().expect("class");
             let route = field(t, "route").as_str().expect("route");
-            rows.insert((file.clone(), key.clone(), String::from(class), String::from(route)));
+            rows.insert((file.clone(), key.clone(), String::from(class), String::from(route), String::from(field(t, "disposition").as_str().unwrap())));
         }
     }
     Fidelity { rows, failed }
@@ -102,10 +102,10 @@ fn prelude_and_two_files_match_the_ledger() {
     let fid = fidelity();
     for f in &m.files {
         let Ok(b) = &f.body else { panic!("{} elaborates in the fidelity ledger", f.rel) };
-        let ours: BTreeSet<(String, String, String)> =
-            b.theorems.iter().map(|t| (t.key.clone(), String::from(t.class), String::from(t.route))).collect();
-        let theirs: BTreeSet<(String, String, String)> =
-            fid.rows.iter().filter(|r| r.0 == f.rel).map(|r| (r.1.clone(), r.2.clone(), r.3.clone())).collect();
+        let ours: BTreeSet<(String, String, String, String)> =
+            b.theorems.iter().map(|t| (t.key.clone(), String::from(t.class), String::from(t.route), String::from(t.disposition))).collect();
+        let theirs: BTreeSet<(String, String, String, String)> =
+            fid.rows.iter().filter(|r| r.0 == f.rel).map(|r| (r.1.clone(), r.2.clone(), r.3.clone(), r.4.clone())).collect();
         assert_eq!(ours, theirs, "{}: theorem keys, classes or routes differ from the fidelity ledger", f.rel);
     }
 }
@@ -116,11 +116,11 @@ fn ledger_theorems_are_the_fidelity_ledgers() {
     let tsv = fs::read_to_string(data("elab_native_statements.tsv")).expect("read the statement table");
     let mut lines = tsv.lines();
     assert_eq!(Some(TSV_HEADER.trim_end()), lines.next(), "statement table header");
-    let rows: Vec<(String, String, String, String)> = lines
+    let rows: Vec<(String, String, String, String, String)> = lines
         .map(|l| {
             let c: Vec<&str> = l.split('\t').collect();
-            assert_eq!(c.len(), 8, "a statement row has eight columns: {l}");
-            (String::from(c[0]), String::from(c[1]), String::from(c[2]), String::from(c[3]))
+            assert_eq!(c.len(), 9, "a statement row has nine columns: {l}");
+            (String::from(c[0]), String::from(c[1]), String::from(c[2]), String::from(c[3]), String::from(c[4]))
         })
         .collect();
     let set: BTreeSet<_> = rows.iter().cloned().collect();
@@ -171,21 +171,26 @@ fn ledger_totals_are_the_sums_of_its_entries() {
         let mine = sums(ok.iter().map(|e| field(e, entry)));
         assert_eq!(sums([field(tot, total)].into_iter()), mine, "LEDGER STALE: totals.{total} is not the sum");
     }
-    let thm = field(tot, "theorems");
+    let fid = fidelity();
+    let checked = fid.rows.iter().filter(|row| row.4 == "checks_the_written_sentence").count();
+    let thm = field(tot, "kernel_certificates");
     for run in ["strict", "precondition_set_aside"] {
-        let mine = sums(ok.iter().map(|e| field(field(e, "theorems"), run)));
+        let mine = sums(ok.iter().map(|e| field(field(e, "kernel_certificates"), run)));
         assert_eq!(sums([field(thm, run)].into_iter()), mine, "LEDGER STALE: totals.theorems.{run} is not the sum");
+        let all = field(field(thm, run), "all");
+        assert_eq!(num(all, "theorems"), checked as u64);
+        assert_eq!(num(all, "not_yet_formalised"), (fid.rows.len() - checked) as u64);
         let classes = field(thm, run).as_obj().expect("classes");
         let parts = sums(classes.iter().filter(|(k, _)| *k != "all").map(|(_, v)| v));
         assert_eq!(sums([&classes["all"]].into_iter()), parts, "theorems.{run}.all is the sum of its classes");
     }
-    let hdr: u64 = ok.iter().map(|e| num(e, "theorems_with_precondition_header")).sum();
-    assert_eq!(num(tot, "theorems_with_precondition_header"), hdr);
+    let hdr: u64 = ok.iter().map(|e| num(e, "certificates_with_precondition_header")).sum();
+    assert_eq!(num(tot, "certificates_with_precondition_header"), hdr);
     let p = field(&j, "prelude");
     let secs = field(p, "sections").as_obj().expect("sections");
     assert_eq!(sums([field(p, "totals")].into_iter()), sums(secs.values()), "prelude totals are the sum of its sections");
     let rows = fs::read_to_string(data("elab_native_statements.tsv")).expect("statement table").lines().count() - 1;
-    assert_eq!(rows as u64, num(field(field(thm, "strict"), "all"), "theorems"), "one statement row per theorem");
+    assert_eq!(rows as u64, num(field(field(thm, "strict"), "all"), "certificates"), "one row per certificate");
 }
 
 #[test]

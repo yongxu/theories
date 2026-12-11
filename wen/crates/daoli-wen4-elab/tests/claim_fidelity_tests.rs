@@ -14,6 +14,7 @@ use daoli_kernel_v2::{verify_dcert_v2, KernelBudget};
 use daoli_wen4_elab::elaborate_wen4_module;
 
 const CLAIM_MISMATCH: &str = "E-WEN4-CLAIM-MISMATCH";
+const CITES_UNFORMALISED: &str = "E-WEN4-TACTIC-CITES-UNFORMALISED";
 
 /// Elaborate, then check every theorem's certificate against the goal crate's independent
 /// DGOAL; returns the DCERT bytes of the theorem `name`.
@@ -23,12 +24,12 @@ fn ok(src: &str, name: &str) -> Vec<u8> {
         .unwrap_or_else(|e| panic!("goal crate: {} {}", e.code, e.detail));
     for t in &rep.theorems {
         let (_, g) = goal.all_goal_v2_bytes.iter().find(|(n, _)| n == &t.name).unwrap();
-        assert_eq!(g, &t.dgoal_v2_bytes, "DGOAL of {} differs from the goal crate", t.name);
+        assert_eq!(g, &t.status.certificate().dgoal_v2_bytes, "DGOAL of {} differs from the goal crate", t.name);
         let mut b = KernelBudget::default();
-        verify_dcert_v2(&t.dcert_v2_bytes, g, &mut b)
+        verify_dcert_v2(&t.status.certificate().dcert_v2_bytes, g, &mut b)
             .unwrap_or_else(|e| panic!("verify_dcert_v2 on {}: {}", t.name, e.code()));
     }
-    rep.theorems.iter().find(|t| t.name == name).unwrap().dcert_v2_bytes.clone()
+    rep.theorems.iter().find(|t| t.name == name).unwrap().status.certificate().dcert_v2_bytes.clone()
 }
 
 fn err(src: &str) -> (String, String) {
@@ -219,4 +220,29 @@ fn steps_after_a_closing_refutation_are_refused() {
     let st = "立律曰正非不正：凡甲属有理，若零严不及甲则非「甲不逾零」。\n";
     let (code, detail) = err(&format!("{st}证：反设甲不逾零：算得悖。遂悖；算得零同一。毕。"));
     assert_eq!(code, "E-WEN4-TACTIC-EXTRA-STEPS", "{detail}");
+}
+
+#[test]
+fn unresolved_sentence_cannot_be_cited_as_a_prior_theorem() {
+    let src = "立定域曰器，具储、耗皆属自然数。\n\
+               立律曰器守：凡甲属器，若甲稳则甲长存。证：由前设一。毕。\n\
+               立律曰自界：凡甲属有理，甲不逾甲益一。证：由器守，算得甲不逾甲益一。毕。";
+    let (code, detail) = err(src);
+    assert_eq!(code, CITES_UNFORMALISED, "{detail}");
+    assert!(detail.contains("器守"), "{detail}");
+}
+
+#[test]
+fn citation_does_not_fall_back_past_an_unformalised_sentence_of_the_same_name() {
+    // An earlier checked `器守`, then a skeleton under the same name: the most recent
+    // declaration carrying the name is the one a reader means, and it is not yet formalised.
+    // Before, the lookup skipped it and silently cited the older checked theorem.
+    let checked = "立律曰器守：零严不及二分之一。\n证：算得零严不及二分之一。毕。\n";
+    let skeleton = "立定域曰器，具储、耗皆属自然数。\n\
+                    立律曰器守：凡甲属器，若甲稳则甲长存。证：由前设一。毕。\n";
+    let cite = "立律曰自界：凡甲属有理，甲不逾甲益一。证：由器守，算得甲不逾甲益一。毕。";
+    // The checked theorem alone can be cited.
+    ok(&format!("{checked}{cite}"), "自界");
+    let (code, detail) = err(&format!("{checked}{skeleton}{cite}"));
+    assert_eq!(code, CITES_UNFORMALISED, "{detail}");
 }

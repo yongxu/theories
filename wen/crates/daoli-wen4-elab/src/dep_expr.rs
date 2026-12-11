@@ -854,13 +854,31 @@ pub fn parse_dep_formula(
     reg: &DepRegistry<'_>,
 ) -> Option<Term> {
     let owned = clean_ws(raw);
-    parse_dep_formula_clean(owned.as_str(), locals, reg)
+    parse_dep_formula_clean(owned.as_str(), locals, reg, &mut None)
 }
 
-fn parse_dep_formula_clean(
-    raw: &str,
+/// A successful alternative discards any misses from its speculative parses.
+fn parse_dep_formula_clean<'a>(
+    raw: &'a str,
     locals: &[(String, Term)],
     reg: &DepRegistry<'_>,
+    first: &mut Option<&'a str>,
+) -> Option<Term> {
+    let previous = *first;
+    let result = parse_formula_parts(raw, locals, reg, first);
+    if result.is_some() {
+        *first = previous;
+    } else {
+        first.get_or_insert(raw);
+    }
+    result
+}
+
+fn parse_formula_parts<'a>(
+    raw: &'a str,
+    locals: &[(String, Term)],
+    reg: &DepRegistry<'_>,
+    first: &mut Option<&'a str>,
 ) -> Option<Term> {
     let s = strip_outer_quotes(raw);
     if s.is_empty() {
@@ -884,11 +902,14 @@ fn parse_dep_formula_clean(
                 let mut sub_locals = locals.to_vec();
                 let mut binder_terms = Vec::with_capacity(parsed.len());
                 for (v, dom) in parsed {
-                    let dom_ty = resolve_carrier_term(&dom, reg)?;
+                    let dom_ty = resolve_carrier_term(&dom, reg).or_else(|| {
+                        first.get_or_insert(clause);
+                        None
+                    })?;
                     binder_terms.push((carrier_slot(&dom_ty), dom_ty.clone()));
                     sub_locals.push((v, dom_ty));
                 }
-                let mut inner = parse_dep_formula_clean(body_s, &sub_locals, reg)?;
+                let mut inner = parse_dep_formula_clean(body_s, &sub_locals, reg, first)?;
                 for (slot, dom_ty) in binder_terms.into_iter().rev() {
                     inner = Term::pi(slot, dom_ty, inner);
                 }
@@ -919,7 +940,7 @@ fn parse_dep_formula_clean(
                         };
                         let mut sub_locals = locals.to_vec();
                         sub_locals.push((String::from(v), dom_ty.clone()));
-                        if let Some(body_term) = parse_dep_formula_clean(body_s, &sub_locals, reg) {
+                        if let Some(body_term) = parse_dep_formula_clean(body_s, &sub_locals, reg, first) {
                             return Some(apps(
                                 Term::const_with(CID_EXISTS, vec![lvl]),
                                 vec![
@@ -928,6 +949,8 @@ fn parse_dep_formula_clean(
                                 ],
                             ));
                         }
+                    } else {
+                        first.get_or_insert(dom);
                     }
                 }
             }
@@ -961,10 +984,10 @@ fn parse_dep_formula_clean(
             let ant_raw = after_ruo[..ze_pos].trim_end_matches('，');
             let con_raw = &after_ruo[ze_pos + ze_len..];
             if !ant_raw.is_empty() && !con_raw.is_empty() {
-                if let Some(ant) = parse_dep_formula_clean(ant_raw, locals, reg) {
+                if let Some(ant) = parse_dep_formula_clean(ant_raw, locals, reg, first) {
                     let mut sub_locals = locals.to_vec();
                     sub_locals.push((String::from("_hyp"), ant.clone()));
-                    if let Some(con) = parse_dep_formula_clean(con_raw, &sub_locals, reg) {
+                    if let Some(con) = parse_dep_formula_clean(con_raw, &sub_locals, reg, first) {
                         return Some(Term::pi(RoleSlot::Premise, ant, con));
                     }
                 }
@@ -992,8 +1015,8 @@ fn parse_dep_formula_clean(
             let rhs = &s[idx + '或'.len_utf8()..];
             if !lhs.is_empty() && !rhs.is_empty() {
                 if let (Some(lt), Some(rt)) = (
-                    parse_dep_formula_clean(lhs, locals, reg),
-                    parse_dep_formula_clean(rhs, locals, reg),
+                    parse_dep_formula_clean(lhs, locals, reg, first),
+                    parse_dep_formula_clean(rhs, locals, reg, first),
                 ) {
                     return Some(apps(Term::const_simple(CID_OR), vec![lt, rt]));
                 }
@@ -1021,8 +1044,8 @@ fn parse_dep_formula_clean(
             let rhs = &s[idx + '且'.len_utf8()..];
             if !lhs.is_empty() && !rhs.is_empty() {
                 if let (Some(lt), Some(rt)) = (
-                    parse_dep_formula_clean(lhs, locals, reg),
-                    parse_dep_formula_clean(rhs, locals, reg),
+                    parse_dep_formula_clean(lhs, locals, reg, first),
+                    parse_dep_formula_clean(rhs, locals, reg, first),
                 ) {
                     return Some(and_ty(lt, rt));
                 }
@@ -1033,11 +1056,19 @@ fn parse_dep_formula_clean(
     // 6. Negation `非<P>` / `非「<P>」`
     if let Some(rest) = s.strip_prefix('非') {
         if !rest.is_empty() {
-            if let Some(inner) = parse_dep_formula_clean(rest, locals, reg) {
+            if let Some(inner) = parse_dep_formula_clean(rest, locals, reg, first) {
                 return Some(not_ty(inner));
             }
         }
     }
+
+    let mut read_operand = |operand: &'a str| {
+        let term = parse_dep_term_clean(operand, locals, reg);
+        if term.is_none() {
+            first.get_or_insert(operand);
+        }
+        term
+    };
 
     // 7. Atomic propositions
     if s == "悖" || s == "假" {
@@ -1059,8 +1090,8 @@ fn parse_dep_formula_clean(
         let lhs = &s[..idx];
         let rhs = &s[idx + pat.len()..];
         if let (Some((lt, lty)), Some((rt, rty))) = (
-            parse_dep_term_clean(lhs, locals, reg),
-            parse_dep_term_clean(rhs, locals, reg),
+            read_operand(lhs),
+            read_operand(rhs),
         ) {
             if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == dsrat() {
@@ -1081,7 +1112,7 @@ fn parse_dep_formula_clean(
 
     if let Some(inner_s) = s.strip_suffix("非零") {
         if !inner_s.is_empty() {
-            if let Some((t, ty)) = parse_dep_term_clean(inner_s, locals, reg) {
+            if let Some((t, ty)) = read_operand(inner_s) {
                 if ty == dsrat() {
                     return Some(not_ty(dsrat_eq_ty(
                         t,
@@ -1103,8 +1134,8 @@ fn parse_dep_formula_clean(
 
     if let Some(idx) = find_top_level_pat(s, "不逾", false) {
         if let (Some((lt, lty)), Some((rt, rty))) = (
-            parse_dep_term_clean(&s[..idx], locals, reg),
-            parse_dep_term_clean(&s[idx + "不逾".len()..], locals, reg),
+            read_operand(&s[..idx]),
+            read_operand(&s[idx + "不逾".len()..]),
         ) {
             if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == nat() {
@@ -1124,8 +1155,8 @@ fn parse_dep_formula_clean(
     }
     if let Some(idx) = find_top_level_pat(s, "严不及", false) {
         if let (Some((lt, lty)), Some((rt, rty))) = (
-            parse_dep_term_clean(&s[..idx], locals, reg),
-            parse_dep_term_clean(&s[idx + "严不及".len()..], locals, reg),
+            read_operand(&s[..idx]),
+            read_operand(&s[idx + "严不及".len()..]),
         ) {
             if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == nat() {
@@ -1145,8 +1176,8 @@ fn parse_dep_formula_clean(
     }
     if let Some(idx) = find_top_level_pat(s, "逾", false) {
         if let (Some((lt, lty)), Some((rt, rty))) = (
-            parse_dep_term_clean(&s[..idx], locals, reg),
-            parse_dep_term_clean(&s[idx + "逾".len()..], locals, reg),
+            read_operand(&s[..idx]),
+            read_operand(&s[idx + "逾".len()..]),
         ) {
             if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == nat() {
@@ -1170,8 +1201,8 @@ fn parse_dep_formula_clean(
         let rhs = &s[idx + "同".len()..];
         if !lhs.is_empty() && !rhs.is_empty() {
             if let (Some((lt, lty)), Some((rt, rty))) = (
-                parse_dep_term_clean(lhs, locals, reg),
-                parse_dep_term_clean(rhs, locals, reg),
+                read_operand(lhs),
+                read_operand(rhs),
             ) {
                 if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                     if cty == dsrat() {
@@ -1196,7 +1227,7 @@ fn parse_dep_formula_clean(
             .strip_prefix(pname.as_str())
             .and_then(|r| r.strip_prefix('于'))
         {
-            if let Some((at, aty)) = parse_dep_term_clean(arg_s, locals, reg) {
+            if let Some((at, aty)) = read_operand(arg_s) {
                 if aty == nat() || reg.lax {
                     return Some(Term::app(Term::const_simple(*pcid), at));
                 }
@@ -1210,7 +1241,7 @@ fn parse_dep_formula_clean(
         f.ret_ty == Term::prop()
             && s.strip_prefix(f.name.as_str()).is_some_and(|r| r.starts_with('于'))
     }) {
-        if let Some((t, ty)) = parse_dep_term_clean(s, locals, reg) {
+        if let Some((t, ty)) = read_operand(s) {
             if ty == Term::prop() {
                 return Some(t);
             }
@@ -1610,6 +1641,22 @@ pub fn try_lower_dep_goal(
         locals.push((v.clone(), ty));
     }
     parse_dep_formula(body, &locals, reg)
+}
+
+/// Probe the strict reader in the same declaration environment. Return its first failed
+/// carrier, operand or subformula; a fully readable statement has no failed expression.
+pub(crate) fn first_unread_expression(
+    binders: &[(String, String)], body: &str, reg: &DepRegistry<'_>,
+) -> Option<String> {
+    let mut locals = Vec::new();
+    for (name, dom) in binders {
+        let Some(ty) = resolve_carrier_term(dom, reg) else { return Some(dom.clone()) };
+        locals.push((name.clone(), ty));
+    }
+    let body = clean_ws(body.trim().trim_matches('，').trim_matches('。'));
+    let mut first = None;
+    parse_dep_formula_clean(&body, &locals, reg, &mut first);
+    first.map(String::from)
 }
 
 /// Where a statement that no earlier route lowered stands with respect to the typed language.

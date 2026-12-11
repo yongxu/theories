@@ -47,7 +47,7 @@ pub use combinator::{
 };
 pub use elab::{
     elaborate_wen4_module, elaborate_wen4_module_with_resolver, ElabReport, Elaborator, ExecDeclArtifact,
-    FidelityClass, TheoremRoute, TrueTypedOpenOp, VerifiedTheoremArtifact,
+    FidelityClass, KernelCertificate, StatementStatus, TheoremArtifact, TheoremRoute, TrueTypedOpenOp, VerifiedTheoremArtifact,
 };
 pub use error::Wen4ElabError;
 pub use lex::{check_source_hygiene, segment_top_level, tokenize_expr, ExprTok, RawTopItem};

@@ -12,7 +12,7 @@ use daoli_kernel_v2::{
 };
 use daoli_wen4_elab::{
     elaborate_wen4_module, lower_to_comb_expr, resolve_comb_expr, run_exec_stmts_with_fuel,
-    CombExpr, CombSymbolTable, EpistemicVerdict, ExecRunResult, FocusOrigin, FocusStack, ProofStep,
+    CombExpr, CombSymbolTable, StatementStatus, TheoremArtifact, EpistemicVerdict, ExecRunResult, FocusOrigin, FocusStack, ProofStep,
 };
 
 fn corpus_dir() -> PathBuf {
@@ -26,7 +26,23 @@ fn load_corpus(filename: &str) -> String {
         .unwrap_or_else(|e| panic!("failed to read {}: {}", path.display(), e))
 }
 
-fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
+/// The source export for a typed sentence, or a fresh export of the historical kernel goal.
+fn certificate_lean(t: &TheoremArtifact) -> String {
+    match &t.status {
+        StatementStatus::ChecksTheWrittenSentence { .. } => {
+            assert!(t.pure_badge);
+            t.lean4_source.clone().expect("written sentence exports")
+        }
+        StatementStatus::NotYetFormalised { historical_certificate: c } => {
+            assert!(!t.pure_badge);
+            assert!(t.lean4_source.is_none() && t.analysis_lean4_source.is_none());
+            let v = verify_dcert_v2(&c.dcert_v2_bytes, &c.dgoal_v2_bytes, &mut KernelBudget::default()).unwrap();
+            export_v2_to_lean4(&v.env, v.root_id, &mut KernelBudget::default()).unwrap()
+        }
+    }
+}
+
+fn assert_kernel_certificates_replay_and_export(filename: &str, min_certificates: usize) {
     let src = load_corpus(filename);
     // Independent goal decode via `daoli-wen4-goal` (strips proof bodies via `SkipProofBody`,
     // zero dependency on `daoli-wen4-elab`).
@@ -35,10 +51,10 @@ fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
     let report = elaborate_wen4_module(&src)
         .unwrap_or_else(|e| panic!("{} failed elaboration: {}", filename, e));
     assert!(
-        report.theorems.len() >= min_theorems,
-        "{}: expected at least {} verified theorems, got {}",
+        report.theorems.len() >= min_certificates,
+        "{}: expected at least {} kernel certificates, got {}",
         filename,
-        min_theorems,
+        min_certificates,
         report.theorems.len()
     );
     assert_eq!(
@@ -51,7 +67,7 @@ fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
         let (goal_name, indep_goal_bytes) = &goal_rep.all_goal_v2_bytes[idx];
         let (_, indep_goal_frame) = &goal_rep.all_goal_frames[idx];
         assert_eq!(goal_name, &thm.name);
-        assert_eq!(&thm.dcert_v2_bytes[..6], DCERT_V2_MAGIC);
+        assert_eq!(&thm.status.certificate().dcert_v2_bytes[..6], DCERT_V2_MAGIC);
         assert_eq!(&indep_goal_bytes[..6], DGOAL_V2_MAGIC);
         assert!(
             thm.wall_taint.is_pure_s1(),
@@ -64,7 +80,7 @@ fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
         // TRUE INDEPENDENT CROSS-CRATE VERIFICATION:
         // `daoli-wen4-elab` `"DCERT\x02"` verified directly against `daoli-wen4-goal` `"DGOAL\x02"`!
         let mut b1 = KernelBudget::default();
-        let v1 = verify_dcert_v2(&thm.dcert_v2_bytes, indep_goal_bytes, &mut b1)
+        let v1 = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, indep_goal_bytes, &mut b1)
             .unwrap_or_else(|e| {
                 panic!(
                     "{}::{} cross-crate verify_dcert_v2(elab, goal) failed: {:?}",
@@ -72,7 +88,7 @@ fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
                 )
             });
         let mut b2 = KernelBudget::default();
-        let _v2 = verify_dcert_v2_against_goal(&thm.dcert_v2_bytes, indep_goal_frame, &mut b2)
+        let _v2 = verify_dcert_v2_against_goal(&thm.status.certificate().dcert_v2_bytes, indep_goal_frame, &mut b2)
             .unwrap_or_else(|e| {
                 panic!(
                     "{}::{} cross-crate verify_dcert_v2_against_goal failed: {:?}",
@@ -81,10 +97,7 @@ fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
             });
 
         // Native zero-rewrite `daoli_kernel_v2::export_v2_to_lean4` output!
-        let lean = thm
-            .lean4_source
-            .as_ref()
-            .unwrap_or_else(|| panic!("{}::{} missing pure S1 Lean 4 export", filename, thm.name));
+        let lean = certificate_lean(thm);
         assert!(lean.contains("import Init"));
         assert!(!lean.contains("\naxiom "));
         assert!(!lean.contains("sorry"));
@@ -92,23 +105,34 @@ fn assert_pure_s1_verified_and_exported(filename: &str, min_theorems: usize) {
         let mut b3 = KernelBudget::default();
         let lean_direct = export_v2_to_lean4(&v1.env, v1.root_id, &mut b3)
             .expect("direct export_v2_to_lean4 must succeed");
-        assert_eq!(lean, &lean_direct);
+        assert_eq!(lean, lean_direct);
     }
 }
 
 #[test]
 fn c01_vessel_retentive_safe() {
-    assert_pure_s1_verified_and_exported("01_vessel_retentive_safe.wen4", 1);
-    let rep = elaborate_wen4_module(&load_corpus("01_vessel_retentive_safe.wen4")).unwrap();
+    let report = elaborate_wen4_module(&load_corpus("01_vessel_retentive_safe.wen4")).unwrap();
+    assert_eq!(report.checked_theorems().count(), 0);
+    let vessel = &report.theorems[0];
+    assert_eq!(vessel.name, "器守不竭");
+    assert!(!vessel.pure_badge, "the written vessel sentence has no proof");
+    assert!(vessel.lean4_source.is_none() && vessel.analysis_lean4_source.is_none());
+    let StatementStatus::NotYetFormalised { historical_certificate } = &vessel.status else {
+        panic!("器守不竭 must report not yet formalised");
+    };
+    assert_eq!(vessel.first_unread_expression.as_deref(), Some("自然数至器之映"));
+    verify_dcert_v2(&historical_certificate.dcert_v2_bytes, &historical_certificate.dgoal_v2_bytes,
+        &mut KernelBudget::default()).expect("historical RetentiveSafe certificate replays");
+    assert_kernel_certificates_replay_and_export("01_vessel_retentive_safe.wen4", 1);
     assert!(matches!(
-        rep.theorems[0].proof_steps.first(),
+        vessel.proof_steps.first(),
         Some(ProofStep::Induction { .. })
     ));
 }
 
 #[test]
 fn c02_vessel_unfed_exhausts() {
-    assert_pure_s1_verified_and_exported("02_vessel_unfed_exhausts.wen4", 1);
+    assert_kernel_certificates_replay_and_export("02_vessel_unfed_exhausts.wen4", 1);
     let rep = elaborate_wen4_module(&load_corpus("02_vessel_unfed_exhausts.wen4")).unwrap();
     assert!(rep.theorems[0]
         .proof_steps
@@ -122,7 +146,7 @@ fn c02_vessel_unfed_exhausts() {
 
 #[test]
 fn c03_first_iso_gui_qi_shu() {
-    assert_pure_s1_verified_and_exported("03_first_iso_gui_qi_shu.wen4", 2);
+    assert_kernel_certificates_replay_and_export("03_first_iso_gui_qi_shu.wen4", 2);
     let rep = elaborate_wen4_module(&load_corpus("03_first_iso_gui_qi_shu.wen4")).unwrap();
     // Shared 30-line universe header assigns Level::Param(0..3) and Leq(0, 1)
     assert_eq!(rep.universe_header.param_names.len(), 4);
@@ -135,7 +159,7 @@ fn c03_first_iso_gui_qi_shu() {
 
 #[test]
 fn c04_coproduct_branch_hezheng() {
-    assert_pure_s1_verified_and_exported("04_coproduct_branch_hezheng.wen4", 2);
+    assert_kernel_certificates_replay_and_export("04_coproduct_branch_hezheng.wen4", 2);
     let rep = elaborate_wen4_module(&load_corpus("04_coproduct_branch_hezheng.wen4")).unwrap();
     assert!(matches!(
         rep.theorems[1].proof_steps.first(),
@@ -145,7 +169,7 @@ fn c04_coproduct_branch_hezheng() {
 
 #[test]
 fn c05_wall4_lift_clean() {
-    assert_pure_s1_verified_and_exported("05_wall4_lift_clean.wen4", 1);
+    assert_kernel_certificates_replay_and_export("05_wall4_lift_clean.wen4", 1);
     let rep = elaborate_wen4_module(&load_corpus("05_wall4_lift_clean.wen4")).unwrap();
     assert_eq!(rep.universe_header.quote_seams.len(), 1);
     let seam = &rep.universe_header.quote_seams[0];
@@ -191,7 +215,7 @@ fn c08_turing_gcd_subtractive() {
 
 #[test]
 fn c09_ranked_exec_promote_yong() {
-    assert_pure_s1_verified_and_exported("09_ranked_exec_promote_yong.wen4", 1);
+    assert_kernel_certificates_replay_and_export("09_ranked_exec_promote_yong.wen4", 1);
     let rep = elaborate_wen4_module(&load_corpus("09_ranked_exec_promote_yong.wen4")).unwrap();
     assert_eq!(rep.exec_decls.len(), 1);
     let promoted_id = rep.exec_decls[0]
@@ -200,7 +224,7 @@ fn c09_ranked_exec_promote_yong() {
     let p_decl = rep.env.get(promoted_id).unwrap();
     assert_eq!(p_decl.totality, Totality::Total);
     assert!(p_decl.taint.is_pure_s1());
-    let lean = rep.theorems[0].lean4_source.as_ref().unwrap();
+    let lean = certificate_lean(&rep.theorems[0]);
     assert!(lean.contains("Lawfully promoted from ExecDecl via kernel-verified RankProof"));
 }
 
@@ -266,7 +290,7 @@ fn c12_chronicle_three_sources_holonomy() {
     );
 
     let mut b = KernelBudget::default();
-    let v = verify_dcert_v2(&thm.dcert_v2_bytes, indep_goal_bytes, &mut b)
+    let v = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, indep_goal_bytes, &mut b)
         .expect("S2 holonomy theorem must pass independent cross-crate DGOAL v2 verification");
     assert!(v.root_taint.has_s2);
     assert_eq!(
@@ -313,7 +337,7 @@ fn c13_and_c13b_open_precond_five_states_and_strict_alpha_invariance() {
 
 #[test]
 fn c14_stoch_mix_tensor_vs_coupled() {
-    assert_pure_s1_verified_and_exported("14_stoch_mix_tensor_vs_coupled.wen4", 1);
+    assert_kernel_certificates_replay_and_export("14_stoch_mix_tensor_vs_coupled.wen4", 1);
 }
 
 #[test]
@@ -325,12 +349,12 @@ fn c15_pronoun_ambiguity_probe() {
 
 #[test]
 fn c16_diff_ring_leibniz_dual() {
-    assert_pure_s1_verified_and_exported("16_diff_ring_leibniz_dual.wen4", 3);
+    assert_kernel_certificates_replay_and_export("16_diff_ring_leibniz_dual.wen4", 3);
 }
 
 #[test]
 fn c17_f7_interval_eta_star_kl() {
-    assert_pure_s1_verified_and_exported("17_f7_interval_eta_star_kl.wen4", 1);
+    assert_kernel_certificates_replay_and_export("17_f7_interval_eta_star_kl.wen4", 1);
 }
 
 #[test]
@@ -347,11 +371,11 @@ fn c18_guitu_smooth_descent_bridge() {
     assert!(thm.uses_host_analysis, "18 must mark uses_host_analysis=true");
     assert!(!thm.pure_badge, "18: a 归图 cone has pure taint but is never a pure badge");
     assert!(thm.lean4_source.is_none(), "strict import Init source must be None");
-    assert_eq!(thm.lean4_export_error.as_deref(), Some("E-EXPORT-HOST-AXIOMS"));
-    let analysis_src = thm
-        .analysis_lean4_source
-        .as_ref()
-        .expect("18 must provide anchored analysis_lean4_source");
+    assert!(matches!(thm.status, StatementStatus::NotYetFormalised { .. }));
+    assert!(thm.lean4_export_error.is_none() && thm.analysis_lean4_source.is_none());
+    let analysis_src = daoli_kernel_v2::export_v2_with_analysis_imports(
+        &report.env, thm.root_id, &mut KernelBudget::default(),
+    ).expect("the historical host-bridge certificate exports with anchors");
     assert!(analysis_src.contains("import Dao.Analysis.Dynamics"));
     assert!(analysis_src.contains("@Dao.Analysis.Dynamics.smoothStepDescent"));
     assert!(!analysis_src.contains("sorry"));
@@ -361,7 +385,7 @@ fn c18_guitu_smooth_descent_bridge() {
 
     let mut b = KernelBudget::default();
     let verified = verify_dcert_v2(
-        &thm.dcert_v2_bytes,
+        &thm.status.certificate().dcert_v2_bytes,
         &goal_rep.all_goal_v2_bytes[0].1,
         &mut b,
     )
@@ -372,9 +396,31 @@ fn c18_guitu_smooth_descent_bridge() {
     assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
 }
 
+/// The source-facing host-axiom path (`lean4_export_error == E-EXPORT-HOST-AXIOMS` with an
+/// `analysis_lean4_source`, set in `finalize_and_verify_theorem` for a sentence that checks the
+/// written sentence) has no test, because no honest `.wen4` fixture reaches it today: the only
+/// way into a `归图` cone is the `HostAnalysisBridge` route, whose kernel goal is the bridge's
+/// opaque proposition and not the written sentence (a template, so not yet formalised), and a
+/// typed proof can neither cite that theorem nor the bridge itself. This test pins both refusals,
+/// so that the day one of them opens, the uncovered path gets its fixture.
+#[test]
+fn c18_no_checked_sentence_reaches_a_host_bridge_cone() {
+    let src = load_corpus("18_guitu_smooth_descent_bridge.wen4");
+    let via_theorem = format!(
+        "{src}\n立律曰引桥：凡甲属有理，甲不逾甲益一。证：由平滑下降单步收敛，算得甲不逾甲益一。毕。"
+    );
+    let err = elaborate_wen4_module(&via_theorem).unwrap_err();
+    assert_eq!(err.code, "E-WEN4-TACTIC-CITES-UNFORMALISED", "{}", err.detail);
+    let via_bridge = format!(
+        "{src}\n立律曰引桥：凡甲属有理，甲不逾甲益一。证：由平滑下降桥，算得甲不逾甲益一。毕。"
+    );
+    let err = elaborate_wen4_module(&via_bridge).unwrap_err();
+    assert_eq!(err.code, "E-WEN4-TACTIC-UNKNOWN-PREMISE", "{}", err.detail);
+}
+
 #[test]
 fn c19_general_composite_diff_chain() {
-    assert_pure_s1_verified_and_exported("19_general_composite_diff_chain.wen4", 4);
+    assert_kernel_certificates_replay_and_export("19_general_composite_diff_chain.wen4", 4);
 }
 
 #[test]
@@ -416,7 +462,7 @@ fn c19_general_diff_rejects_false_derivatives_and_domain_guard() {
     let goal_mut = daoli_wen4_goal::decode_wen4_module(&bad_chain).unwrap();
     let mut budget = KernelBudget::default();
     let err = verify_dcert_v2(
-        &elab_ok.theorems[2].dcert_v2_bytes,
+        &elab_ok.theorems[2].status.certificate().dcert_v2_bytes,
         &goal_mut.all_goal_v2_bytes[2].1,
         &mut budget,
     )
@@ -451,7 +497,7 @@ fn c19_general_diff_rejects_false_derivatives_and_domain_guard() {
         assert!(elab_r.theorems[0].lean4_source.is_some());
         let mut b = KernelBudget::default();
         verify_dcert_v2(
-            &elab_r.theorems[0].dcert_v2_bytes,
+            &elab_r.theorems[0].status.certificate().dcert_v2_bytes,
             &goal_r.all_goal_v2_bytes[0].1,
             &mut b,
         )
@@ -468,7 +514,7 @@ fn c19_general_diff_rejects_false_derivatives_and_domain_guard() {
         assert!(elab_r.theorems[0].lean4_source.is_some());
         let mut b = KernelBudget::default();
         verify_dcert_v2(
-            &elab_r.theorems[0].dcert_v2_bytes,
+            &elab_r.theorems[0].status.certificate().dcert_v2_bytes,
             &goal_r.all_goal_v2_bytes[0].1,
             &mut b,
         )
@@ -506,10 +552,10 @@ fn negative_hygiene_wall3_and_g_atk_tamper_guards() {
     let thm = &rep.theorems[0];
     let tampered_goal = GoalFrameV2 {
         expected_precond: PrecondHeader::with_expr(PrecondExpr::cover_glued("forged")),
-        ..thm.goal_frame.clone()
+        ..thm.status.certificate().goal_frame.clone()
     };
     let mut b = KernelBudget::default();
-    let g_err = verify_dcert_v2_against_goal(&thm.dcert_v2_bytes, &tampered_goal, &mut b).unwrap_err();
+    let g_err = verify_dcert_v2_against_goal(&thm.status.certificate().dcert_v2_bytes, &tampered_goal, &mut b).unwrap_err();
     assert_eq!(g_err.code(), "E-CERT-PRECOND-MISMATCH");
 
     // 6. Native `daoli-kernel-v2` Wall-4 `Term::Quote(2, 2, ...)` rejected with `E-WALL4-STRATA`!
@@ -559,12 +605,9 @@ fn pure_s1_lean4_exports_compile_standalone_with_import_init() {
     for filename in pure_s1_files {
         let rep = elaborate_wen4_module(&load_corpus(filename)).unwrap();
         for (idx, thm) in rep.theorems.iter().enumerate() {
-            let lean_src = thm
-                .lean4_source
-                .as_ref()
-                .unwrap_or_else(|| panic!("{}::{} missing lean4_source", filename, thm.name));
+            let lean_src = certificate_lean(thm);
             let out_file = tmp_dir.join(format!("{}_{}.lean", filename.replace('.', "_"), idx));
-            fs::write(&out_file, lean_src).unwrap();
+            fs::write(&out_file, &lean_src).unwrap();
             let output = std::process::Command::new(&lean_path)
                 .arg(&out_file)
                 .output()
@@ -587,7 +630,8 @@ fn m3_all_15_modules_cross_verified_goal_x_elab_and_g_atk_rejected() {
     let wen_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
     let dirs = ["wen4-li", "wen4-meta", "wen4-seed-spec"];
     let mut total_files = 0usize;
-    let mut total_theorems = 0usize;
+    let mut total_certificates = 0usize;
+    let mut checked_sentences = 0usize;
     let mut wall4_meta_files = 0usize;
     let mut promoted_exec_count = 0usize;
 
@@ -642,7 +686,7 @@ fn m3_all_15_modules_cross_verified_goal_x_elab_and_g_atk_rejected() {
                 assert_eq!(goal_name, &thm.name);
 
                 let mut b1 = KernelBudget::default();
-                let v = verify_dcert_v2(&thm.dcert_v2_bytes, indep_goal_bytes, &mut b1)
+                let v = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, indep_goal_bytes, &mut b1)
                     .unwrap_or_else(|e| {
                         panic!(
                             "M3 cross-verify failed on {}::{}: {:?}",
@@ -652,10 +696,10 @@ fn m3_all_15_modules_cross_verified_goal_x_elab_and_g_atk_rejected() {
                         )
                     });
                 let mut b2 = KernelBudget::default();
-                let _ = verify_dcert_v2_against_goal(&thm.dcert_v2_bytes, indep_goal_frame, &mut b2)
+                let _ = verify_dcert_v2_against_goal(&thm.status.certificate().dcert_v2_bytes, indep_goal_frame, &mut b2)
                     .unwrap();
                 assert!(v.root_taint.is_pure_s1());
-                assert!(thm.lean4_source.as_ref().unwrap().contains("import Init"));
+                assert!(certificate_lean(thm).contains("import Init"));
             }
 
             // G-ATK tamper check on the root certificate of each M3 module:
@@ -666,18 +710,20 @@ fn m3_all_15_modules_cross_verified_goal_x_elab_and_g_atk_rejected() {
                 ..last_goal_frame.clone()
             };
             let mut tb = KernelBudget::default();
-            let err = verify_dcert_v2_against_goal(&last_thm.dcert_v2_bytes, &tampered, &mut tb)
+            let err = verify_dcert_v2_against_goal(&last_thm.status.certificate().dcert_v2_bytes, &tampered, &mut tb)
                 .unwrap_err();
             assert_eq!(err.code(), "E-CERT-PRECOND-MISMATCH");
 
             total_files += 1;
-            total_theorems += elab_rep.theorems.len();
+            total_certificates += elab_rep.theorems.len();
+            checked_sentences += elab_rep.checked_theorems().count();
         }
     }
 
     assert_eq!(total_files, 15, "must cover all 15 M3 .wen4 modules");
     assert_eq!(wall4_meta_files, 6, "must cover all 6/6 Wall-4 wen4-meta modules");
-    assert_eq!(total_theorems, 155, "must cross-verify all 155 M3 main theorems");
+    assert_eq!(total_certificates, 155);
+    assert_eq!(checked_sentences, 1);
     assert_eq!(promoted_exec_count, 1, "停机升格可靠.wen4 must lawfully promote 算器步 -> 用");
 
     // Also compile a representative M3 Wall-4 meta theorem & promoted exec theorem with real Lean 4!
@@ -692,7 +738,7 @@ fn m3_all_15_modules_cross_verified_goal_x_elab_and_g_atk_rejected() {
             let rep = elaborate_wen4_module(&src).unwrap();
             let last = rep.theorems.last().unwrap();
             let out_file = tmp_dir.join(format!("{}.lean", rel.replace(['/', '.'], "_")));
-            fs::write(&out_file, last.lean4_source.as_ref().unwrap()).unwrap();
+            fs::write(&out_file, certificate_lean(last)).unwrap();
             let output = std::process::Command::new(&lean_path)
                 .arg(&out_file)
                 .output()
@@ -787,9 +833,9 @@ fn blocker1_false_theorems_fail_closed_and_positive_concrete_theorems_cross_veri
             .unwrap_or_else(|e| panic!("true case '{}' goal failed: {} ({})", label, e.code, e.detail));
         let thm = &elab_rep.theorems[0];
         let mut b = KernelBudget::default();
-        verify_dcert_v2(&thm.dcert_v2_bytes, &goal_rep.all_goal_v2_bytes[0].1, &mut b)
+        verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, &goal_rep.all_goal_v2_bytes[0].1, &mut b)
             .unwrap_or_else(|e| panic!("true case '{}' cross-verify failed: {:?}", label, e));
-        assert!(thm.lean4_source.as_ref().unwrap().contains("import Init"));
+        assert!(certificate_lean(thm).contains("import Init"));
     }
 }
 
@@ -810,7 +856,7 @@ fn blocker1_m3_and_promoted_exec_g_atk1_tamper_and_swap_rejected() {
         .unwrap();
     let mut b = KernelBudget::default();
     let err = verify_dcert_v2(
-        &elab_ziyun.theorems[idx].dcert_v2_bytes,
+        &elab_ziyun.theorems[idx].status.certificate().dcert_v2_bytes,
         &goal_mut_ziyun.all_goal_v2_bytes[idx].1,
         &mut b,
     )
@@ -825,7 +871,7 @@ fn blocker1_m3_and_promoted_exec_g_atk1_tamper_and_swap_rejected() {
     let goal_orig_ziyun = daoli_wen4_goal::decode_wen4_module(&src_ziyun).unwrap();
     let mut b_swap = KernelBudget::default();
     let swap_err = verify_dcert_v2(
-        &elab_ziyun.theorems[0].dcert_v2_bytes,
+        &elab_ziyun.theorems[0].status.certificate().dcert_v2_bytes,
         &goal_orig_ziyun.all_goal_v2_bytes[1].1,
         &mut b_swap,
     )
@@ -849,7 +895,7 @@ fn blocker1_m3_and_promoted_exec_g_atk1_tamper_and_swap_rejected() {
         .unwrap();
     let mut b_halt = KernelBudget::default();
     let halt_err = verify_dcert_v2(
-        &elab_halt.theorems[p_idx].dcert_v2_bytes,
+        &elab_halt.theorems[p_idx].status.certificate().dcert_v2_bytes,
         &goal_mut_halt.all_goal_v2_bytes[p_idx].1,
         &mut b_halt,
     )
@@ -902,13 +948,13 @@ fn combinator_algebra_suo_zhe_yi_mediator_and_cross_crate_parity() {
     let e_rep = elaborate_wen4_module(zhe_src).unwrap();
     let mut b = KernelBudget::default();
     let v = verify_dcert_v2(
-        &e_rep.theorems[0].dcert_v2_bytes,
+        &e_rep.theorems[0].status.certificate().dcert_v2_bytes,
         &g_rep.all_goal_v2_bytes[0].1,
         &mut b,
     )
     .expect("ZheCompress cross-crate verify_dcert_v2 must succeed");
     assert!(v.root_taint.is_pure_s1());
-    let lean_zhe = e_rep.theorems[0].lean4_source.as_ref().unwrap();
+    let lean_zhe = certificate_lean(&e_rep.theorems[0]);
     assert!(lean_zhe.contains("import Init"));
     assert!(!lean_zhe.contains("\naxiom "));
 
@@ -921,7 +967,7 @@ fn combinator_algebra_suo_zhe_yi_mediator_and_cross_crate_parity() {
     let e_suo = elaborate_wen4_module(suo_src).unwrap();
     let mut b2 = KernelBudget::default();
     verify_dcert_v2(
-        &e_suo.theorems[0].dcert_v2_bytes,
+        &e_suo.theorems[0].status.certificate().dcert_v2_bytes,
         &g_suo.all_goal_v2_bytes[0].1,
         &mut b2,
     )
@@ -989,11 +1035,11 @@ fn yu_three_regimes_cross_verified_lean_0ax_and_alpha_invariance() {
 
         let thm = &elab_rep.theorems[0];
         let mut b = KernelBudget::default();
-        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, &goal_rep.all_goal_v2_bytes[0].1, &mut b)
+        let verified = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, &goal_rep.all_goal_v2_bytes[0].1, &mut b)
             .unwrap_or_else(|e| panic!("{} cross-verify failed: {:?}", label, e));
         assert!(verified.root_taint.is_pure_s1());
 
-        let lean_src = thm.lean4_source.as_ref().expect("pure S1 Yu must export Lean 4");
+        let lean_src = certificate_lean(thm);
         assert!(lean_src.contains("import Init"));
         assert!(!lean_src.contains("\naxiom "));
         assert!(!lean_src.contains("sorry"));
@@ -1072,7 +1118,7 @@ fn yu_three_regimes_cross_verified_lean_0ax_and_alpha_invariance() {
         let g = daoli_wen4_goal::decode_wen4_module(&ok_src).unwrap();
         let e = elaborate_wen4_module(&ok_src).unwrap();
         let mut b = KernelBudget::default();
-        verify_dcert_v2(&e.theorems[0].dcert_v2_bytes, &g.all_goal_v2_bytes[0].1, &mut b).unwrap();
+        verify_dcert_v2(&e.theorems[0].status.certificate().dcert_v2_bytes, &g.all_goal_v2_bytes[0].1, &mut b).unwrap();
 
         let bad_src = format!(
             "立定域曰{s_dom}，具{kept}、{disc}皆属自然数。\n\
@@ -1088,15 +1134,15 @@ fn yu_three_regimes_cross_verified_lean_0ax_and_alpha_invariance() {
 #[test]
 fn c24_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
     // 1. Both C24 and zero-story-word C24b verify cleanly across goal + elab + export 0-ax Lean 4!
-    assert_pure_s1_verified_and_exported("24_stage_open_vessel_temp.wen4", 1);
-    assert_pure_s1_verified_and_exported("24b_stage_open_alpha_isomorph.wen4", 1);
+    assert_kernel_certificates_replay_and_export("24_stage_open_vessel_temp.wen4", 1);
+    assert_kernel_certificates_replay_and_export("24b_stage_open_alpha_isomorph.wen4", 1);
 
     let rep24 = elaborate_wen4_module(&load_corpus("24_stage_open_vessel_temp.wen4")).unwrap();
     let rep24b = elaborate_wen4_module(&load_corpus("24b_stage_open_alpha_isomorph.wen4")).unwrap();
     assert_eq!(rep24.theorems[0].root_id, rep24b.theorems[0].root_id);
     assert_eq!(
-        rep24.theorems[0].goal_frame.expected_ty,
-        rep24b.theorems[0].goal_frame.expected_ty
+        rep24.theorems[0].status.certificate().goal_frame.expected_ty,
+        rep24b.theorems[0].status.certificate().goal_frame.expected_ty
     );
     assert_eq!(rep24.theorems[0].wall_taint, WallTaint::pure_s1());
 
@@ -1117,8 +1163,8 @@ fn c24_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
         let tmp_dir = std::env::temp_dir().join("daoli_wen4_elab_c24_lean_check");
         fs::create_dir_all(&tmp_dir).unwrap();
         let out_file = tmp_dir.join("c24_stage_open.lean");
-        let lean_src = rep24.theorems[0].lean4_source.as_ref().unwrap();
-        fs::write(&out_file, lean_src).unwrap();
+        let lean_src = certificate_lean(&rep24.theorems[0]);
+        fs::write(&out_file, &lean_src).unwrap();
         let output = std::process::Command::new(&lean_path)
             .arg(&out_file)
             .output()
@@ -1141,7 +1187,7 @@ fn c24_wave4_stage_open_s1_s2_alpha_and_real_lean4_compile() {
     assert!(s2_elab.theorems[0].lean4_source.is_none());
     let mut b = KernelBudget::default();
     verify_dcert_v2(
-        &s2_elab.theorems[0].dcert_v2_bytes,
+        &s2_elab.theorems[0].status.certificate().dcert_v2_bytes,
         &s2_goal.all_goal_v2_bytes[0].1,
         &mut b,
     )
@@ -1227,7 +1273,7 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
         assert!(thm.wall_taint.is_pure_s1());
         let mut budget = KernelBudget::default();
         let verified = verify_dcert_v2(
-            &thm.dcert_v2_bytes,
+            &thm.status.certificate().dcert_v2_bytes,
             &goal_rep.all_goal_v2_bytes[0].1,
             &mut budget,
         )
@@ -1242,10 +1288,7 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
         assert_eq!(kw_delta.account_tag, "Δ变");
         assert_eq!(kw_delta.sub_frames.len(), 3);
 
-        let lean_src = thm
-            .lean4_source
-            .as_ref()
-            .expect("pure S1 synthesized StageOpen must export 0-ax Lean 4");
+        let lean_src = certificate_lean(thm);
         assert!(lean_src.contains("import Init"));
         assert!(!lean_src.contains("\naxiom "));
         assert!(!lean_src.contains("sorry"));
@@ -1258,8 +1301,8 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
     let (rep_b, _synth_b) = run_closed_loop("戊域", "项一", "项二", "观戊", "步戊", "态丙", "态丁");
     assert_eq!(rep_a.theorems[0].root_id, rep_b.theorems[0].root_id);
     assert_eq!(
-        rep_a.theorems[0].goal_frame.expected_ty,
-        rep_b.theorems[0].goal_frame.expected_ty
+        rep_a.theorems[0].status.certificate().goal_frame.expected_ty,
+        rep_b.theorems[0].status.certificate().goal_frame.expected_ty
     );
     assert_eq!(rep_a.theorems[0].wall_taint, rep_b.theorems[0].wall_taint);
 
@@ -1278,7 +1321,7 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
              #print axioms DaoliKernelV2Export.w4_stage_open_{1}_section\n\
              #print axioms DaoliKernelV2Export.w4_stage_open_{1}_gap\n\
              #print axioms DaoliKernelV2Export.w4_stage_open_{1}_gluing\n",
-            thm.lean4_source.as_ref().unwrap(),
+            certificate_lean(thm),
             thm.root_id
         );
         fs::write(&out_file, &lean_with_ax).unwrap();
@@ -1376,7 +1419,7 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
     assert!(s2_elab.theorems[0].lean4_source.is_none());
     let mut b2 = KernelBudget::default();
     verify_dcert_v2(
-        &s2_elab.theorems[0].dcert_v2_bytes,
+        &s2_elab.theorems[0].status.certificate().dcert_v2_bytes,
         &s2_goal.all_goal_v2_bytes[0].1,
         &mut b2,
     )
@@ -1418,8 +1461,8 @@ fn endogenous_sigma_genesis_auto_synthesized_closed_loop() {
 
 #[test]
 fn c25_and_c26_dep_tactics_list_tree_logic_and_real_lean4_0ax() {
-    assert_pure_s1_verified_and_exported("25_dep_tactics_list_tree_induction.wen4", 5);
-    assert_pure_s1_verified_and_exported("26_dep_tactics_logic_cut_cases.wen4", 7);
+    assert_kernel_certificates_replay_and_export("25_dep_tactics_list_tree_induction.wen4", 5);
+    assert_kernel_certificates_replay_and_export("26_dep_tactics_logic_cut_cases.wen4", 7);
 
     // Real Lean 4 compilation + `#print axioms` = 0 axioms on EVERY theorem of C25 & C26!
     let lean_bin = std::env::var_os("HOME")
@@ -1538,7 +1581,7 @@ fn c25_and_c26_dep_tactics_list_tree_logic_and_real_lean4_0ax() {
     let mut b = KernelBudget::default();
     assert!(
         verify_dcert_v2(
-            &rep25.theorems[3].dcert_v2_bytes,
+            &rep25.theorems[3].status.certificate().dcert_v2_bytes,
             &tampered_goal_25.all_goal_v2_bytes[3].1,
             &mut b,
         )
@@ -1599,7 +1642,7 @@ fn step2_signed_int_rat_and_diff_quotient() {
     let e12 = elaborate_wen4_module(src12).unwrap();
     for (i, thm) in e12.theorems.iter().enumerate() {
         let mut b = KernelBudget::default();
-        verify_dcert_v2(&thm.dcert_v2_bytes, &g12.all_goal_v2_bytes[i].1, &mut b).unwrap();
+        verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, &g12.all_goal_v2_bytes[i].1, &mut b).unwrap();
         lean_compile_0ax("step2_12", i, thm);
     }
 
@@ -1608,7 +1651,7 @@ fn step2_signed_int_rat_and_diff_quotient() {
     let g3 = daoli_wen4_goal::decode_wen4_module(src3).unwrap();
     let e3 = elaborate_wen4_module(src3).unwrap();
     let mut b3 = KernelBudget::default();
-    verify_dcert_v2(&e3.theorems[0].dcert_v2_bytes, &g3.all_goal_v2_bytes[0].1, &mut b3).unwrap();
+    verify_dcert_v2(&e3.theorems[0].status.certificate().dcert_v2_bytes, &g3.all_goal_v2_bytes[0].1, &mut b3).unwrap();
     lean_compile_0ax("step2_inv_deriv", 0, &e3.theorems[0]);
 
     let src4 = "立律曰正商求导：凡甲属有理，若零严不及「甲益一」则以甲导「甲除「甲益一」」同倒「「甲益一」平方」。\n\
@@ -1616,7 +1659,7 @@ fn step2_signed_int_rat_and_diff_quotient() {
     let g4 = daoli_wen4_goal::decode_wen4_module(src4).unwrap();
     let e4 = elaborate_wen4_module(src4).unwrap();
     let mut b4 = KernelBudget::default();
-    verify_dcert_v2(&e4.theorems[0].dcert_v2_bytes, &g4.all_goal_v2_bytes[0].1, &mut b4).unwrap();
+    verify_dcert_v2(&e4.theorems[0].status.certificate().dcert_v2_bytes, &g4.all_goal_v2_bytes[0].1, &mut b4).unwrap();
     lean_compile_0ax("step2_quot_deriv", 0, &e4.theorems[0]);
 
     // Fail-closed: zero rational literal `零分之一` -> `E-WEN4-DIFF-ZERO-DENOM`
@@ -1716,7 +1759,7 @@ fn step3_farkas_lcf_linear_ineq_and_countermodel() {
     for (i, thm) in elab.theorems.iter().enumerate() {
         // Cross-crate parity: the elaborator's DCERT against the goal crate's DGOAL.
         let mut b = KernelBudget::default();
-        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, &goals.all_goal_v2_bytes[i].1, &mut b)
+        let verified = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, &goals.all_goal_v2_bytes[i].1, &mut b)
             .unwrap_or_else(|e| panic!("step3 theorem #{i} cross-verify failed: {e:?}"));
         assert!(verified.root_taint.is_pure_s1());
         lean_compile_0ax("step3", i, thm);
@@ -1788,9 +1831,9 @@ fn assert_cross_crate_verified(
     for (i, thm) in elab.theorems.iter().enumerate() {
         let (gname, gbytes) = &goals.all_goal_v2_bytes[i];
         assert_eq!(&thm.name, gname, "{label}#{i}");
-        assert_eq!(&thm.dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
+        assert_eq!(&thm.status.certificate().dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
         let mut b = KernelBudget::default();
-        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, gbytes, &mut b)
+        let verified = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, gbytes, &mut b)
             .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
         assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
         assert!(!verified.uses_host_analysis, "{label}#{i}");
@@ -1811,8 +1854,8 @@ fn c27_c28_signed_rat_diff_and_farkas_corpus_verify_and_lean_0ax() {
         assert!(rep.imported_modules.is_empty(), "{label}");
         // The plain entry points agree with the resolver path on import-free modules.
         let plain = elaborate_wen4_module(&load_corpus(file)).unwrap();
-        let a: Vec<&Vec<u8>> = plain.theorems.iter().map(|t| &t.dcert_v2_bytes).collect();
-        let b: Vec<&Vec<u8>> = rep.theorems.iter().map(|t| &t.dcert_v2_bytes).collect();
+        let a: Vec<&Vec<u8>> = plain.theorems.iter().map(|t| &t.status.certificate().dcert_v2_bytes).collect();
+        let b: Vec<&Vec<u8>> = rep.theorems.iter().map(|t| &t.status.certificate().dcert_v2_bytes).collect();
         assert_eq!(a, b, "{label}");
     }
 }

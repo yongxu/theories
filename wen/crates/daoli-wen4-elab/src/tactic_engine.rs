@@ -86,6 +86,10 @@ pub struct PriorTheorem<'a> {
     pub name: &'a str,
     pub cid: ConstId,
     pub ty: &'a Term,
+    /// The declaration checks the sentence that was written. A sentence that is not yet
+    /// formalised stays in the list only so that a citation of its name is refused instead of
+    /// falling back to an older theorem of the same name; it is never used as a premise.
+    pub checked: bool,
 }
 
 struct IndData {
@@ -1333,6 +1337,19 @@ fn find_hyp_or_thm(
         }
     }
     if let Some(pt) = prior_thms.iter().rev().find(|t| t.name == n) {
+        // The most recent declaration carrying the name is the one a reader means. If it is
+        // not yet formalised, the citation is refused: it must not resolve silently to an
+        // older (or imported) checked theorem of the same name.
+        if !pt.checked {
+            return Err(Wen4ElabError::new(
+                "E-WEN4-TACTIC-CITES-UNFORMALISED",
+                format!(
+                    "a proof cites '{}', a sentence that is not yet formalised (its kernel \
+                     certificate checks a template or skeleton, not the written sentence)",
+                    n
+                ),
+            ));
+        }
         // Closed theorem type shifts seamlessly into any context
         let ty_in_ctx = pt.ty.shift(goal.ctx.len() as u32, 0, budget)?;
         return Ok(Some((Term::const_simple(pt.cid), ty_in_ctx)));
@@ -2743,7 +2760,7 @@ fn solve_goal_steps(
                     }
                 }
                 if eq_witness.is_none() {
-                    for pt in prior_thms.iter().rev() {
+                    for pt in prior_thms.iter().rev().filter(|t| t.checked) {
                         let ty_in_ctx = pt.ty.shift(goal.ctx.len() as u32, 0, budget)?;
                         if let Some(pf) = try_match_eq(
                             Term::const_simple(pt.cid),
@@ -2924,7 +2941,7 @@ fn rewrite_setoid(
             }
         }
         if found.is_none() {
-            for pt in prior_thms.iter().rev() {
+            for pt in prior_thms.iter().rev().filter(|t| t.checked) {
                 let ty_in_ctx = pt.ty.shift(goal.ctx.len() as u32, 0, budget)?;
                 if let Some(p) = match_cand(Term::const_simple(pt.cid), &ty_in_ctx, budget)? {
                     found = Some(p);

@@ -223,6 +223,19 @@ function assertHonestKernelState(doc, res, label) {
   assert.ok(doc.collectText(verdictEl).includes('引擎判词·非核检查'), `${label}: verdict badge must be labelled as engine verdict`);
 }
 
+function runFidelityLedgerAbsentCheck(html, kangxiSpec) {
+  // Without the ledger the page cannot say which sentences are formalised: it says so per
+  // theorem and leaves the engine's word as it is (still labelled as the engine's, not a check).
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  ctrl.bindEvents();
+  const res = ctrl.loadPreset('c01');
+  assert.deepEqual(res.source_analysis.theorem_fidelity.map((t) => t.disposition), ['ledger_not_loaded']);
+  assert.ok(doc.collectText(doc.getElementById('w4-kernel-v2-panel')).includes('台账未载'));
+  assertHonestKernelState(doc, res, 'c01 without ledger');
+  console.log('PASS fidelity ledger absent: every theorem reads 台账未载');
+}
+
 function runProofBodyDeletionChecks(html, kangxiSpec) {
   // REVIEW-2026-12-11 "Wen 4 workbench": deleting the proof body of the first preset left a green badge.
   const doc = createMockDocumentFromHtml(html);
@@ -242,9 +255,9 @@ function runProofBodyDeletionChecks(html, kangxiSpec) {
   console.log('PASS proof-body deletion: no kernel-checked state, no green verdict badge, engine verdict not 定');
 }
 
-function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
+function runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger) {
   const doc = createMockDocumentFromHtml(html);
-  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec, fidelityLedger });
   ctrl.bindEvents();
 
   // Exact BigRat zero-float sanity
@@ -252,24 +265,30 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   assert.equal(CANON_VERSION, '05-wen4-first-principles');
 
   // Test all 5 genres + Wave 1-4 + Syntax Combinators & `喻` across 17 presets
+  // `verdictSub` is what the page shows given the statement-fidelity ledger: a preset with a
+  // sentence the checked path reports as not yet formalised never reads 定, whatever the
+  // engine says (`engineSub`). `pureS1` is about walls only; `fidelity` is the ledger's word.
+  const NYF = 'not_yet_formalised';
+  const CHK = 'checks_the_written_sentence';
+  const NIL = 'not_in_ledger';
   const expectedChecks = [
-    { id: 'c01', title: '器守不竭', verdictSub: '定', pureS1: true },
-    { id: 'c05', title: '理二述理一', verdictSub: '定', pureS1: true },
-    { id: 'c08', title: '更相减损运', verdictSub: '定', pureS1: false },
-    { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', pureS1: false },
-    { id: 'c11', title: '寒驿共炉', verdictSub: '定', pureS1: false },
-    { id: 'c13', title: '拿之五态', verdictSub: '五态完备', pureS1: false },
-    { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', pureS1: false },
-    { id: 'c14', title: '混并硬币', verdictSub: '定', pureS1: true },
-    { id: 'c16', title: '对偶三律', verdictSub: '定', pureS1: true },
-    { id: 'c17', title: '夹逼与取对', verdictSub: '定', pureS1: true },
-    { id: 'c18', title: '平滑下降桥', verdictSub: '定', pureS1: false },
-    { id: 'c19', title: '复合链式导', verdictSub: '定', pureS1: true },
-    { id: 'c20', title: '先隔互饲录', verdictSub: '定', pureS1: true },
-    { id: 'c21', title: '量子扰测录', verdictSub: '定', pureS1: true },
-    { id: 'c24', title: '瓷杯开温维', verdictSub: '定', pureS1: true },
-    { id: 'syntax', title: '虚词算子其歧义', verdictSub: '缺', pureS1: false },
-    { id: 'yu', title: '连续介质契裂双账', verdictSub: '悖', pureS1: false },
+    { id: 'c01', title: '器守不竭', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c05', title: '理二述理一', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c08', title: '更相减损运', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [] },
+    { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', engineSub: '闭', pureS1: false, fidelity: [] },
+    { id: 'c11', title: '寒驿共炉', verdictSub: '定', engineSub: '定', pureS1: false, fidelity: [] },
+    { id: 'c13', title: '拿之五态', verdictSub: '五态完备', engineSub: '五态完备', pureS1: false, fidelity: [] },
+    { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', engineSub: '五态完备', pureS1: false, fidelity: [] },
+    { id: 'c14', title: '混并硬币', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c16', title: '对偶三律', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF, NYF, NYF] },
+    { id: 'c17', title: '夹逼与取对', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c18', title: '平滑下降桥', verdictSub: '尚未形式化', engineSub: '定', pureS1: false, fidelity: [NYF] },
+    { id: 'c19', title: '复合链式导', verdictSub: '定', engineSub: '定', pureS1: true, fidelity: [CHK, CHK, CHK, CHK] },
+    { id: 'c20', title: '先隔互饲录', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c21', title: '量子扰测录', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'c24', title: '瓷杯开温维', verdictSub: '尚未形式化', engineSub: '定', pureS1: true, fidelity: [NYF] },
+    { id: 'syntax', title: '虚词算子其歧义', verdictSub: '缺', engineSub: '缺', pureS1: false, fidelity: [NIL, NIL] },
+    { id: 'yu', title: '连续介质契裂双账', verdictSub: '悖', engineSub: '悖', pureS1: false, fidelity: [NIL, NIL] },
   ];
 
   for (const item of expectedChecks) {
@@ -280,11 +299,27 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
       res.overall_verdict.includes(item.verdictSub),
       `Preset ${item.id} verdict mismatch: got ${res.overall_verdict}, expected ${item.verdictSub}`,
     );
-    assert.equal(
-      res.source_analysis.pure_s1_theorem,
-      item.pureS1,
-      `Preset ${item.id} pure-S1 source analysis mismatch`,
+    assert.ok(
+      res.engine_verdict.includes(item.engineSub),
+      `Preset ${item.id} engine verdict mismatch: got ${res.engine_verdict}, expected ${item.engineSub}`,
     );
+    assert.equal(
+      res.source_analysis.pure_s1_walls,
+      item.pureS1,
+      `Preset ${item.id} pure-S1 wall analysis mismatch`,
+    );
+    assert.deepEqual(
+      res.source_analysis.theorem_fidelity.map((t) => t.disposition),
+      item.fidelity,
+      `Preset ${item.id} statement-fidelity mismatch`,
+    );
+    const panelText = doc.collectText(doc.getElementById('w4-kernel-v2-panel'));
+    assert.ok(!panelText.includes('纯理 S1 定理'), `Preset ${item.id}: the wall line must not call the text a theorem`);
+    assert.ok(panelText.includes('四壁 (只言壁，不言成立)'), `Preset ${item.id}: the wall line must say it describes walls only`);
+    if (item.fidelity.includes(NYF)) {
+      assert.ok(!res.overall_verdict.startsWith('定'), `Preset ${item.id}: an unformalised sentence must not read 定`);
+      assert.ok(panelText.includes('尚未形式化'), `Preset ${item.id}: the panel must show 尚未形式化`);
+    }
     assertHonestKernelState(doc, res, item.id);
 
     // Verify lossless sequential `commit_delta` digest chain & FrameAssertion across 100% of glyphs
@@ -1026,7 +1061,9 @@ async function main() {
   const kangxiSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'kangxi_214_operators.json'), 'utf8'));
   const slotAtlasSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'slot_fiber_atlas.json'), 'utf8'));
   const compoundSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'compound_dynamics_v1.json'), 'utf8'));
-  runFiveGenresAndTimeTravelChecks(html, kangxiSpec);
+  const fidelityLedger = JSON.parse(readFileSync(path.join(SPEC_DIR, 'statement_fidelity_ledger.json'), 'utf8'));
+  runFiveGenresAndTimeTravelChecks(html, kangxiSpec, fidelityLedger);
+  runFidelityLedgerAbsentCheck(html, kangxiSpec);
   runProofBodyDeletionChecks(html, kangxiSpec);
   runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec);
   runRadicalLensAndTamperIsolationChecks(html, kangxiSpec);

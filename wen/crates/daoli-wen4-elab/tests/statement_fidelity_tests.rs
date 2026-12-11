@@ -69,9 +69,9 @@ fn assert_cross_crate_verified(label: &str, src: &str, expected_theorems: usize)
     for (i, thm) in elab.theorems.iter().enumerate() {
         let (gname, gbytes) = &goals.all_goal_v2_bytes[i];
         assert_eq!(&thm.name, gname, "{label}#{i}");
-        assert_eq!(&thm.dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
+        assert_eq!(&thm.status.certificate().dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
         let mut b = KernelBudget::default();
-        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, gbytes, &mut b)
+        let verified = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, gbytes, &mut b)
             .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
         assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
         lean_compile_0ax(label, i, thm);
@@ -117,7 +117,7 @@ fn nat_nested_forall_after_implication_states_what_is_written() {
             Term::pi(RoleSlot::Value, nat(), eq_ty(Level::one(), nat(), add(0, 2), add(2, 0))),
         ),
     );
-    assert_eq!(rep.theorems[1].goal_frame.expected_ty, expected);
+    assert_eq!(rep.theorems[1].status.certificate().goal_frame.expected_ty, expected);
     let expected_swapped = Term::pi(
         RoleSlot::Value,
         nat(),
@@ -127,7 +127,7 @@ fn nat_nested_forall_after_implication_states_what_is_written() {
             Term::pi(RoleSlot::Value, nat(), eq_ty(Level::one(), nat(), add(2, 0), add(0, 2))),
         ),
     );
-    assert_eq!(rep.theorems[2].goal_frame.expected_ty, expected_swapped);
+    assert_eq!(rep.theorems[2].status.certificate().goal_frame.expected_ty, expected_swapped);
     // And a false one is refuted, not proved.
     let (e, _) = codes(
         "立律曰自加交：凡甲、乙属自然数，甲益乙同乙益甲。\n证：算得甲益乙同乙益甲。毕。\n\
@@ -190,9 +190,14 @@ fn intended_relational_skeleton_still_lowers_as_before() {
     let goals = daoli_wen4_goal::decode_wen4_module(&src).unwrap();
     let thm = rep.theorems.iter().find(|t| t.name == "闭蕴与裂蕴互斥").unwrap();
     let (_, gbytes) = goals.all_goal_v2_bytes.iter().find(|(n, _)| n == "闭蕴与裂蕴互斥").unwrap();
-    assert_eq!(&thm.dgoal_v2_bytes, gbytes);
+    assert_eq!(&thm.status.certificate().dgoal_v2_bytes, gbytes);
     // ∀ 窗 命, ∀ H P : Prop, (H → ¬P) → H → ¬P   (`Prop` is printed `Sort 0`)
-    let stmt = thm.lean4_source.as_deref().unwrap_or_default();
+    assert!(thm.lean4_source.is_none() && !thm.pure_badge);
+    let daoli_wen4_elab::StatementStatus::NotYetFormalised { historical_certificate } = &thm.status else {
+        panic!("relational skeleton should only have a historical certificate")
+    };
+    let v = verify_dcert_v2(&historical_certificate.dcert_v2_bytes, gbytes, &mut KernelBudget::default()).unwrap();
+    let stmt = daoli_kernel_v2::export_v2_to_lean4(&v.env, v.root_id, &mut KernelBudget::default()).unwrap();
     let stmt = stmt.lines().find(|l| l.starts_with("theorem w4_thm")).unwrap_or_default();
     assert!(stmt.contains("(x4 : (Sort 0))") && stmt.contains("@dnot"), "{stmt}");
     // An inline relational statement over a declared record: same skeleton in both crates.
@@ -200,7 +205,8 @@ fn intended_relational_skeleton_still_lowers_as_before() {
                立律曰器守：凡甲属器，若甲稳则甲长存。\n证：由前设一。毕。";
     let e = elaborate_wen4_module(rel).unwrap();
     let g = daoli_wen4_goal::decode_wen4_module(rel).unwrap();
-    assert_eq!(e.theorems[0].dgoal_v2_bytes, g.all_goal_v2_bytes[0].1);
+    assert_eq!(e.theorems[0].status.certificate().dgoal_v2_bytes, g.all_goal_v2_bytes[0].1);
+    assert_eq!(e.theorems[0].first_unread_expression.as_deref(), Some("甲稳"));
 }
 
 #[test]
@@ -214,8 +220,8 @@ fn record_projection_witness_closes_typed_existential() {
     let rep = assert_cross_crate_verified("yu02_shi_ling", &src, 1);
     let thm = &rep.theorems[0];
     assert_eq!(thm.name, "有步使储尽");
-    let Term::Pi { role: RoleSlot::Value, cod: prem, .. } = &thm.goal_frame.expected_ty else {
-        panic!("expected ∀ 军, got {:?}", thm.goal_frame.expected_ty)
+    let Term::Pi { role: RoleSlot::Value, cod: prem, .. } = &thm.status.certificate().goal_frame.expected_ty else {
+        panic!("expected ∀ 军, got {:?}", thm.status.certificate().goal_frame.expected_ty)
     };
     let Term::Pi { role: RoleSlot::Premise, dom: hyp, cod: concl } = prem.as_ref() else {
         panic!("expected premise 军之日补同零, got {prem:?}")

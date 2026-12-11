@@ -68,9 +68,9 @@ fn assert_cross_crate_verified(label: &str, src: &str, expected_theorems: usize,
     for (i, thm) in elab.theorems.iter().enumerate() {
         let (gname, gbytes) = &goals.all_goal_v2_bytes[i];
         assert_eq!(&thm.name, gname, "{label}#{i}");
-        assert_eq!(&thm.dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
+        assert_eq!(&thm.status.certificate().dgoal_v2_bytes, gbytes, "{label}#{i} {}: DGOAL not bit-exact", thm.name);
         let mut b = KernelBudget::default();
-        let verified = verify_dcert_v2(&thm.dcert_v2_bytes, gbytes, &mut b)
+        let verified = verify_dcert_v2(&thm.status.certificate().dcert_v2_bytes, gbytes, &mut b)
             .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
         assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
         assert!(!verified.uses_host_analysis, "{label}#{i}");

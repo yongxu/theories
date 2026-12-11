@@ -233,33 +233,67 @@ pub struct TrueTypedOpenOp {
     pub precond_clauses: Vec<String>,
 }
 
-/// Verified Track A theorem artifact backed by native `"DCERT\x02"` + `"DGOAL\x02"`.
+/// The exact pair accepted by the kernel for this route.
 #[derive(Clone, Debug)]
-pub struct VerifiedTheoremArtifact {
+pub struct KernelCertificate {
+    pub dcert_v2_bytes: Vec<u8>,
+    pub dgoal_v2_bytes: Vec<u8>,
+    pub goal_frame: GoalFrameV2,
+}
+
+#[derive(Clone, Debug)]
+pub enum StatementStatus {
+    ChecksTheWrittenSentence { certificate: KernelCertificate },
+    NotYetFormalised { historical_certificate: KernelCertificate },
+}
+
+impl StatementStatus {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::ChecksTheWrittenSentence { .. } => "checks_the_written_sentence",
+            Self::NotYetFormalised { .. } => "not_yet_formalised",
+        }
+    }
+
+    /// Kernel evidence, including replay of the historical route.
+    pub fn certificate(&self) -> &KernelCertificate {
+        match self {
+            Self::ChecksTheWrittenSentence { certificate } => certificate,
+            Self::NotYetFormalised { historical_certificate } => historical_certificate,
+        }
+    }
+}
+
+/// Source declaration and the disposition of its written sentence.
+#[derive(Clone, Debug)]
+pub struct TheoremArtifact {
     pub name: String,
     pub root_id: ConstId,
     pub wall_taint: WallTaint,
     pub precond: PrecondHeader,
     pub proof_steps: Vec<ProofStep>,
-    pub dcert_v2_bytes: Vec<u8>,
-    pub dgoal_v2_bytes: Vec<u8>,
-    pub goal_frame: GoalFrameV2,
+    pub status: StatementStatus,
+    /// First carrier, formula or operand rejected by the strict statement reader, if probed.
+    pub first_unread_expression: Option<String>,
     pub sha256: [u8; 32],
     /// True iff any dependency in the theorem's transitive cone uses a `HostAnalysisBridge` (`归图`).
     pub uses_host_analysis: bool,
-    /// The kernel's pure badge (`VerifiedCertV2::is_pure_badge`): pure `理 [S1]` taint and no
+    /// For a checked sentence, the kernel's pure badge (`VerifiedCertV2::is_pure_badge`): pure `理 [S1]` taint and no
     /// `HostAnalysisBridge` or uninhabited bridge in the cone. Decide "pure" with this, never
     /// with `wall_taint.is_pure_s1()` alone (a `归图` cone has pure taint).
     pub pure_badge: bool,
-    /// Present iff `wall_taint.is_pure_s1()` and zero `HostAnalysisBridge` in cone — `import Init` zero-axiom Lean 4 export.
+    /// For a checked sentence, present iff `wall_taint.is_pure_s1()` and zero `HostAnalysisBridge` in cone — `import Init` zero-axiom Lean 4 export.
     pub lean4_source: Option<String>,
     /// Present when strict `import Init` export failed closed (e.g., `"E-EXPORT-HOST-AXIOMS"` on `归图`).
     pub lean4_export_error: Option<String>,
-    /// Present when `uses_host_analysis == true` — anchored Rank-1 `Dao.Analysis.*` Lean 4 export.
+    /// For a checked sentence, present when `uses_host_analysis == true` — anchored Rank-1 `Dao.Analysis.*` Lean 4 export.
     pub analysis_lean4_source: Option<String>,
     /// The route that produced the kernel `(type, proof)`; `route.class()` is its fidelity.
     pub route: TheoremRoute,
 }
+
+/// Compatibility name for callers of the original elaborator.
+pub type VerifiedTheoremArtifact = TheoremArtifact;
 
 /// Registered Track B (`立运曰`) declaration metadata.
 #[derive(Clone, Debug)]
@@ -276,8 +310,9 @@ pub struct ExecDeclArtifact {
 pub struct ElabReport {
     pub universe_header: UniverseHeader,
     pub module_taint: WallTaint,
-    /// The root module's own verified theorems (imported modules' theorems are not repeated).
-    pub theorems: Vec<VerifiedTheoremArtifact>,
+    /// The root module's theorem and stage declarations, in source order.
+    /// Use `checked_theorems()` to count proofs of written sentences.
+    pub theorems: Vec<TheoremArtifact>,
     /// Dependency modules (`引`) in exact deterministic topological load order.
     pub imported_modules: Vec<String>,
     pub exec_decls: Vec<ExecDeclArtifact>,
@@ -298,6 +333,13 @@ pub struct ElabReport {
     pub trace_deltas: Vec<FullGlyphDelta>,
     pub env: Env,
     pub all_decls: Vec<DeclInputV2>,
+}
+
+impl ElabReport {
+    /// Only proofs whose kernel goal checks the written sentence.
+    pub fn checked_theorems(&self) -> impl Iterator<Item = &TheoremArtifact> {
+        self.theorems.iter().filter(|t| matches!(t.status, StatementStatus::ChecksTheWrittenSentence { .. }))
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -338,7 +380,7 @@ pub struct Elaborator {
     open_slab: OpenPrecondSlab,
     open_ops: Vec<OpenOpSpec>,
     true_typed_open_ops: Vec<TrueTypedOpenOp>,
-    theorems: Vec<VerifiedTheoremArtifact>,
+    theorems: Vec<TheoremArtifact>,
     commentary_sidecar: Vec<String>,
     hearsay_notices: Vec<(ConstId, String)>,
     stance_decls: Vec<(ConstId, String)>,
@@ -512,7 +554,9 @@ impl Elaborator {
     /// Every dependency is elaborated once, in the deterministic DFS post-order of
     /// `module_loader::load_import_closure`, into this same `Env` (same `ConstId` sequence as
     /// `daoli-wen4-goal`), so its definitions, types and theorems are in scope for the root and
-    /// its theorems can be cited by name (`由<外部定理>`). Only the root module's own theorems
+    /// its theorems that check the written sentence can be cited by name (`由<外部定理>`); citing a
+    /// name whose most recent declaration is not yet formalised fails
+    /// `E-WEN4-TACTIC-CITES-UNFORMALISED`. Only the root module's own theorems
     /// are reported; each root `CertBundleV2` carries the imported declarations of its cone.
     pub fn elaborate_source_with_resolver(
         mut self,
@@ -735,6 +779,19 @@ impl Elaborator {
                 proof_clause,
             } => {
                 self.elaborate_theorem(&name, &goal_clause, &proof_clause)?;
+                if matches!(self.theorems.last().unwrap().status, StatementStatus::NotYetFormalised { .. }) {
+                    let (binders, body) = parse_leading_binders_and_body(&goal_clause);
+                    let (records, adts, nat_preds) = self.dep_snapshot();
+                    let reg = DepRegistry {
+                        records: &records,
+                        adts: &adts,
+                        dep_fns: &self.dep_fns,
+                        nat_preds: &nat_preds,
+                        lax: false,
+                    };
+                    self.theorems.last_mut().unwrap().first_unread_expression =
+                        crate::dep_expr::first_unread_expression(&binders, &body, &reg);
+                }
             }
             TopDecl::ExecDecl {
                 name,
@@ -2953,7 +3010,8 @@ impl Elaborator {
         let mut lean4_source = None;
         let mut lean4_export_error = None;
         let mut analysis_lean4_source = None;
-        if verified.root_taint.is_pure_s1() {
+        let checks_sentence = route.class() == FidelityClass::Typed;
+        if checks_sentence && verified.root_taint.is_pure_s1() {
             let mut exp_budget = KernelBudget::default();
             match export_v2_to_lean4(&verified.env, verified.root_id, &mut exp_budget) {
                 Ok(src) => {
@@ -2975,18 +3033,23 @@ impl Elaborator {
             }
         }
 
-        self.theorems.push(VerifiedTheoremArtifact {
+        let certificate = KernelCertificate { dcert_v2_bytes, dgoal_v2_bytes, goal_frame };
+        let status = if checks_sentence {
+            StatementStatus::ChecksTheWrittenSentence { certificate }
+        } else {
+            StatementStatus::NotYetFormalised { historical_certificate: certificate }
+        };
+        self.theorems.push(TheoremArtifact {
             name: String::from(name),
             root_id,
             wall_taint: verified.root_taint,
             precond,
             proof_steps,
-            dcert_v2_bytes,
-            dgoal_v2_bytes,
-            goal_frame,
+            status,
+            first_unread_expression: None,
             sha256: verified.sha256,
             uses_host_analysis: verified.uses_host_analysis,
-            pure_badge: verified.is_pure_badge(),
+            pure_badge: checks_sentence && verified.is_pure_badge(),
             lean4_source,
             lean4_export_error,
             analysis_lean4_source,
@@ -2997,9 +3060,13 @@ impl Elaborator {
             glyph: String::from("律"),
             polarity: InfoPolarity::Conservative,
             wall_taint: taint,
-            verdict: EpistemicVerdict::Ding,
+            verdict: if checks_sentence { EpistemicVerdict::Ding } else { EpistemicVerdict::Que },
             account_tag: "Δ变",
-            note: format!("verified theorem {} (root_id={})", name, root_id),
+            note: if checks_sentence {
+                format!("verified theorem {} (root_id={})", name, root_id)
+            } else {
+                format!("{}: not yet formalised (historical {} certificate, root_id={})", name, route.as_str(), root_id)
+            },
             sub_frames: Vec::new(),
         });
 
@@ -4470,7 +4537,8 @@ impl Elaborator {
             .map(|t| PriorTheorem {
                 name: t.name.as_str(),
                 cid: t.root_id,
-                ty: &t.goal_frame.expected_ty,
+                ty: &t.status.certificate().goal_frame.expected_ty,
+                checked: matches!(t.status, StatementStatus::ChecksTheWrittenSentence { .. }),
             })
             .collect();
         let full_proof = prove_with_tactics(

@@ -377,7 +377,7 @@ def segment_and_audit_file(path: Path, is_meta: bool, grammar: dict) -> dict:
             )
             wall4_seams.append((meta_rank, obj_rank))
 
-    require(len(theorem_names) >= 5, f"{fname}: expected substantial theorems (>=5), got {len(theorem_names)}")
+    require(len(theorem_names) >= 5, f"{fname}: expected theorem declarations (>=5), got {len(theorem_names)}")
 
     if is_meta:
         require(
@@ -393,7 +393,7 @@ def segment_and_audit_file(path: Path, is_meta: bool, grammar: dict) -> dict:
         "file": fname,
         "lines": len(text.splitlines()),
         "chars": len(text),
-        "theorems": len(theorem_names),
+        "declarations": len(theorem_names),
         "sublemmas": sublemma_count,
         "defs": def_count,
         "carriers": carrier_count,
@@ -441,7 +441,7 @@ def main() -> int:
 
     total_lines = sum(r["lines"] for r in results)
     total_chars = sum(r["chars"] for r in results)
-    total_theorems = sum(r["theorems"] for r in results)
+    total_declarations = sum(r["declarations"] for r in results)
     total_sublemmas = sum(r["sublemmas"] for r in results)
     total_defs = sum(r["defs"] for r in results)
     total_carriers = sum(r["carriers"] for r in results)
@@ -453,14 +453,14 @@ def main() -> int:
     for r in results:
         seams = ",".join(f"理{m}>理{v}" for m, v in r["wall4_seams"]) if r["wall4_seams"] else "-"
         print(
-            f"  [OK] {r['file']:<28} | lines={r['lines']:>3} | thm={r['theorems']:>2} "
+            f"  [OK] {r['file']:<28} | lines={r['lines']:>3} | declared={r['declarations']:>2} "
             f"(sub={r['sublemmas']:>2}) | def={r['defs']:>2} | car={r['carriers']:>2} | wall4={seams}"
         )
     print("=" * 84)
     print(
         "[PASS] verify_wen4_port.py | files=15 (6 wen4-li + 6 wen4-meta + 3 wen4-seed-spec) | "
         f"lines={total_lines} chars={total_chars} | "
-        f"theorems={total_theorems} (sublemmas={total_sublemmas}) | "
+        f"theorem_declarations={total_declarations} (sublemmas={total_sublemmas}) | "
         f"defs={total_defs} carriers={total_carriers} execs={total_execs} | "
         f"0 Western/brackets/ASCII | 0 retired tokens (DECL-05 '细化'={total_xihua}) | "
         "0 fixed-bit leftovers | 0 host paths | 6/6 Wall-4 理二>理一 PASS"
