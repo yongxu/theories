@@ -67,6 +67,172 @@ use crate::prelude::{
 };
 use crate::universe_head::{assign_universe_header, HeaderDirective, UniverseHeader};
 
+/// How faithfully a theorem's kernel goal renders its written statement.
+///
+/// Ordered from most to least faithful: a class greater than another is worse.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+pub enum FidelityClass {
+    /// The kernel goal is the whole written statement (binders, operands, conclusion),
+    /// lowered as a typed formula.
+    Typed,
+    /// A hand-written theorem chosen by module shape or goal substrings: the written statement
+    /// body is not what is checked, or only part of it is.
+    Template,
+    /// A connective tautology over the statement's binders.
+    Skeleton,
+}
+
+impl FidelityClass {
+    /// Stable lowercase name (`typed` / `template` / `skeleton`).
+    pub fn as_str(self) -> &'static str {
+        match self {
+            FidelityClass::Typed => "typed",
+            FidelityClass::Template => "template",
+            FidelityClass::Skeleton => "skeleton",
+        }
+    }
+}
+
+/// The elaboration route that produced a theorem's kernel `(type, proof)`.
+///
+/// One variant per route present in `Elaborator::elaborate_theorem`,
+/// `synthesize_theorem_term` and `try_elaborate_concrete_goal`, named for what it does.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
+pub enum TheoremRoute {
+    /// Route 0b: `<def>于零` over `自然数` binders, lowered to `def 0`. The statement is read
+    /// whole by an exact pattern; the proof is `Eq.refl 0` (the written steps are validated but
+    /// do not build the term).
+    ConcreteNatPredicateAtZero,
+    /// Route 0c: propositional formula over `命题` binders, lowered whole; the proof is found by
+    /// a bounded intuitionistic search, not built from the written steps.
+    ConcretePropositional,
+    /// Route 0d: `然否` equality / inequality / implication, lowered whole by an exact parser;
+    /// proof by evaluation, not from the written steps.
+    ConcreteBool,
+    /// Route 0d-diff: composite differential / polynomial equation over `自然数`, lowered whole;
+    /// proof by normalisation, not from the written steps.
+    ConcreteDiffPolynomial,
+    /// Route 0e: `自然数` / record-field atom or atom implication, lowered whole by an exact
+    /// parser; proof by decision, not from the written steps.
+    ConcreteNat,
+    /// Route 0f: constructor equality / inequality of a declared monomorphic type, lowered
+    /// whole; proof by decision, not from the written steps.
+    ConcreteAdtCtor,
+    /// Route 0g: the statement is read by `dep_expr::read_statement` as a typed formula and
+    /// proved by the tactic engine from the written steps.
+    TypedFormula,
+    /// Route 7 (or Route 1 under a quote seam): the relational gate read the statement as a
+    /// typed formula, so it is lowered to what it says and proved from the written steps.
+    RelationalGateTyped,
+    /// Route 7 (or Route 1 under a quote seam): statement outside the typed language; the kernel
+    /// goal is a connective tautology chosen by keywords, over the statement's binders.
+    RelationalSkeleton,
+    /// Route 1: Wall-4 stratified reflection theorem, chosen by the shape of a declared
+    /// polymorphic type when a quote seam is active; the written statement is not read.
+    Wall4Reflection,
+    /// Route 2: exact rational total-variation theorem, chosen by the substring `全变差`.
+    F5StochasticTv,
+    /// Route 2b: dual-number derivative rule, chosen by `导常` / `导加` / `导乘` substrings.
+    SymbolicDiffRing,
+    /// Route 2c: rational interval overlap / squeeze theorem, chosen by goal substrings.
+    F7Interval,
+    /// Route 3: coproduct elimination / uniqueness theorem for a 2-constructor polymorphic type.
+    PolyCoproduct,
+    /// Route 4: morphism factorisation / no-left-inverse theorem, chosen by `三步` / `左逆`.
+    MorphismFactorization,
+    /// Route 5: three-source holonomy refutation over a 3-field `然否` record (`非有…`).
+    ThreeSourceHolonomy,
+    /// Route 6: unfed-exhaustion trajectory theorem over a `自然数` record (`则有` / `使`).
+    UnfedExhaustion,
+    /// Route 6: retentive-safety trajectory induction over a `自然数` record; receives only the
+    /// record, so neither the written statement nor its steps reach the kernel term.
+    RetentiveSafe,
+    /// Route 6b: the goal names a `归图` host bridge; the kernel goal is the bridge's anchored
+    /// proposition constant, proved by its witness constant.
+    HostAnalysisBridge,
+    /// `09` ranked promotion (`升格为用`): a hand-built step-bound theorem about the promoted
+    /// function.
+    RankedPromotion,
+    /// `喻` bridge theorem: reflexivity (`=` or `≤`) of the bridge image or of one projected
+    /// field matched by substring; the rest of the statement is not lowered.
+    YuBridgeReflexivity,
+    /// `所` / `者` combinator theorem: `∀x, P x → ∃…` built from the first definition named in
+    /// the goal; the rest of the statement is not lowered.
+    SuoZheCombinator,
+    /// `开维` stage opening: the embedding `from → Σ` built from the stage declaration.
+    StageOpenEmbedding,
+}
+
+impl TheoremRoute {
+    /// The fidelity class of this route.
+    pub fn class(self) -> FidelityClass {
+        match self {
+            TheoremRoute::ConcreteNatPredicateAtZero
+            | TheoremRoute::ConcretePropositional
+            | TheoremRoute::ConcreteBool
+            | TheoremRoute::ConcreteDiffPolynomial
+            | TheoremRoute::ConcreteNat
+            | TheoremRoute::ConcreteAdtCtor
+            | TheoremRoute::TypedFormula
+            | TheoremRoute::RelationalGateTyped => FidelityClass::Typed,
+            TheoremRoute::RelationalSkeleton => FidelityClass::Skeleton,
+            TheoremRoute::Wall4Reflection
+            | TheoremRoute::F5StochasticTv
+            | TheoremRoute::SymbolicDiffRing
+            | TheoremRoute::F7Interval
+            | TheoremRoute::PolyCoproduct
+            | TheoremRoute::MorphismFactorization
+            | TheoremRoute::ThreeSourceHolonomy
+            | TheoremRoute::UnfedExhaustion
+            | TheoremRoute::RetentiveSafe
+            | TheoremRoute::HostAnalysisBridge
+            | TheoremRoute::RankedPromotion
+            | TheoremRoute::YuBridgeReflexivity
+            | TheoremRoute::SuoZheCombinator
+            | TheoremRoute::StageOpenEmbedding => FidelityClass::Template,
+        }
+    }
+
+    /// Stable name of the route (the variant name).
+    pub fn as_str(self) -> &'static str {
+        match self {
+            TheoremRoute::ConcreteNatPredicateAtZero => "ConcreteNatPredicateAtZero",
+            TheoremRoute::ConcretePropositional => "ConcretePropositional",
+            TheoremRoute::ConcreteBool => "ConcreteBool",
+            TheoremRoute::ConcreteDiffPolynomial => "ConcreteDiffPolynomial",
+            TheoremRoute::ConcreteNat => "ConcreteNat",
+            TheoremRoute::ConcreteAdtCtor => "ConcreteAdtCtor",
+            TheoremRoute::TypedFormula => "TypedFormula",
+            TheoremRoute::RelationalGateTyped => "RelationalGateTyped",
+            TheoremRoute::RelationalSkeleton => "RelationalSkeleton",
+            TheoremRoute::Wall4Reflection => "Wall4Reflection",
+            TheoremRoute::F5StochasticTv => "F5StochasticTv",
+            TheoremRoute::SymbolicDiffRing => "SymbolicDiffRing",
+            TheoremRoute::F7Interval => "F7Interval",
+            TheoremRoute::PolyCoproduct => "PolyCoproduct",
+            TheoremRoute::MorphismFactorization => "MorphismFactorization",
+            TheoremRoute::ThreeSourceHolonomy => "ThreeSourceHolonomy",
+            TheoremRoute::UnfedExhaustion => "UnfedExhaustion",
+            TheoremRoute::RetentiveSafe => "RetentiveSafe",
+            TheoremRoute::HostAnalysisBridge => "HostAnalysisBridge",
+            TheoremRoute::RankedPromotion => "RankedPromotion",
+            TheoremRoute::YuBridgeReflexivity => "YuBridgeReflexivity",
+            TheoremRoute::SuoZheCombinator => "SuoZheCombinator",
+            TheoremRoute::StageOpenEmbedding => "StageOpenEmbedding",
+        }
+    }
+}
+
+/// An open operator (`须` / `增须` / `细化`) registered in the kernel as a theorem of type
+/// `True`, carrying its preconditions only in the precondition header.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct TrueTypedOpenOp {
+    pub name: String,
+    pub refines: Option<String>,
+    /// The written precondition clauses, in source order.
+    pub precond_clauses: Vec<String>,
+}
+
 /// Verified Track A theorem artifact backed by native `"DCERT\x02"` + `"DGOAL\x02"`.
 #[derive(Clone, Debug)]
 pub struct VerifiedTheoremArtifact {
@@ -87,6 +253,8 @@ pub struct VerifiedTheoremArtifact {
     pub lean4_export_error: Option<String>,
     /// Present when `uses_host_analysis == true` — anchored Rank-1 `Dao.Analysis.*` Lean 4 export.
     pub analysis_lean4_source: Option<String>,
+    /// The route that produced the kernel `(type, proof)`; `route.class()` is its fidelity.
+    pub route: TheoremRoute,
 }
 
 /// Registered Track B (`立运曰`) declaration metadata.
@@ -110,6 +278,8 @@ pub struct ElabReport {
     pub imported_modules: Vec<String>,
     pub exec_decls: Vec<ExecDeclArtifact>,
     pub open_ops: Vec<OpenOpSpec>,
+    /// The root module's own open operators registered with kernel type `True`.
+    pub true_typed_open_ops: Vec<TrueTypedOpenOp>,
     pub precond_outcomes: Vec<OpenPrecondOutcome>,
     pub precond_slab: OpenPrecondSlab,
     pub commentary_sidecar: Vec<String>,
@@ -163,6 +333,7 @@ pub struct Elaborator {
     exec_by_name: BTreeMap<String, usize>,
     open_slab: OpenPrecondSlab,
     open_ops: Vec<OpenOpSpec>,
+    true_typed_open_ops: Vec<TrueTypedOpenOp>,
     theorems: Vec<VerifiedTheoremArtifact>,
     commentary_sidecar: Vec<String>,
     hearsay_notices: Vec<(ConstId, String)>,
@@ -211,6 +382,7 @@ impl Elaborator {
             exec_by_name: BTreeMap::new(),
             open_slab: OpenPrecondSlab::default(),
             open_ops: Vec::new(),
+            true_typed_open_ops: Vec::new(),
             theorems: Vec::new(),
             commentary_sidecar: Vec::new(),
             hearsay_notices: Vec::new(),
@@ -359,9 +531,11 @@ impl Elaborator {
             imported_modules.push(dep.name);
         }
         let root_theorem_start = self.theorems.len();
+        let root_true_op_start = self.true_typed_open_ops.len();
         let root_taint =
             self.elaborate_module_decls("", root_decls, &root_imports, &effective_taints)?;
         let theorems = self.theorems.split_off(root_theorem_start);
+        let true_typed_open_ops = self.true_typed_open_ops.split_off(root_true_op_start);
 
         Ok(ElabReport {
             universe_header: self.universe_header,
@@ -370,6 +544,7 @@ impl Elaborator {
             imported_modules,
             exec_decls: self.execs,
             open_ops: self.open_ops,
+            true_typed_open_ops,
             precond_outcomes: self.open_slab.outcomes.clone(),
             precond_slab: self.open_slab,
             commentary_sidecar: self.commentary_sidecar,
@@ -1225,6 +1400,11 @@ impl Elaborator {
                 ty: Term::const_simple(CID_TRUE),
                 proof: Term::const_simple(CID_TRUE_INTRO),
             })?;
+            self.true_typed_open_ops.push(TrueTypedOpenOp {
+                name: name.clone(),
+                refines: refines.clone(),
+                precond_clauses: precond_clauses.clone(),
+            });
             self.comb_syms.register_operator(&name, &params);
             self.open_ops.push(spec);
             self.defs.insert(
@@ -2173,12 +2353,13 @@ impl Elaborator {
                 goal_precond,
                 comb_ty,
                 proof_steps,
+                TheoremRoute::SuoZheCombinator,
             );
         }
 
         // 4. Dispatch genuine constructive zero-axiom μCIC elaboration by structural declaration form
         //    (strictly based on declared types/records/ADTs/seams, ZERO hardcoded domain words!)
-        let (level_params, level_constraints, thm_taint, thm_stratum, ty, proof) =
+        let (level_params, level_constraints, thm_taint, thm_stratum, ty, proof, route) =
             self.synthesize_theorem_term(name, goal_clause, proof_clause, &proof_steps)?;
 
         let root_id = self.alloc_id();
@@ -2203,6 +2384,7 @@ impl Elaborator {
             goal_precond,
             ty,
             proof_steps,
+            route,
         )
     }
 
@@ -2343,6 +2525,7 @@ impl Elaborator {
             yu_precond,
             ty,
             proof_steps,
+            TheoremRoute::YuBridgeReflexivity,
         )
     }
 
@@ -2717,6 +2900,7 @@ impl Elaborator {
             precond,
             thm_ty,
             proof_steps,
+            TheoremRoute::RankedPromotion,
         )
     }
 
@@ -2729,6 +2913,7 @@ impl Elaborator {
         precond: PrecondHeader,
         ty: Term,
         proof_steps: Vec<ProofStep>,
+        route: TheoremRoute,
     ) -> Result<(), Wen4ElabError> {
         let bundle = CertBundleV2 {
             root_id,
@@ -2798,6 +2983,7 @@ impl Elaborator {
             lean4_source,
             lean4_export_error,
             analysis_lean4_source,
+            route,
         });
 
         self.trace_deltas.push(FullGlyphDelta {
@@ -3318,6 +3504,7 @@ impl Elaborator {
             PrecondHeader::top(),
             expected_ty,
             Vec::new(),
+            TheoremRoute::StageOpenEmbedding,
         )
     }
 
@@ -3437,14 +3624,17 @@ impl Elaborator {
         goal_clause: &str,
         proof_clause: &str,
         steps: &[ProofStep],
-    ) -> Result<(u32, Vec<(u32, Level)>, WallTaint, Option<u32>, Term, Term), Wen4ElabError> {
+    ) -> Result<
+        (u32, Vec<(u32, Level)>, WallTaint, Option<u32>, Term, Term, TheoremRoute),
+        Wen4ElabError,
+    > {
         let (binders, body) = parse_leading_binders_and_body(goal_clause);
         let active_seam = self.universe_header.quote_seams.first().cloned();
 
         // Route 0: Concrete decidable / atomic / propositional goals (`[BLOCKER-1]`):
         //          ALWAYS lowered to genuine `DEq / DLe / DNot / Pi / DFalse` types and proved
         //          constructively or FAILED CLOSED with `E-WEN4-UNPROVABLE-GOAL`!
-        if let Some((concrete_ty, concrete_proof)) =
+        if let Some((concrete_ty, concrete_proof, route)) =
             self.try_elaborate_concrete_goal(thm_name, &binders, &body, steps)?
         {
             if let Some(seam) = active_seam {
@@ -3455,6 +3645,7 @@ impl Elaborator {
                     Some(seam.meta_rank),
                     Term::quote(seam.meta_rank, seam.object_rank, concrete_ty),
                     Term::quote(seam.meta_rank, seam.object_rank, concrete_proof),
+                    route,
                 ));
             }
             return Ok((
@@ -3464,6 +3655,7 @@ impl Elaborator {
                 None,
                 concrete_ty,
                 concrete_proof,
+                route,
             ));
         }
 
@@ -3475,9 +3667,12 @@ impl Elaborator {
                     && a.ctors[0].2.len() == 1
                     && a.ctors[1].2.len() == 2
             }) {
-                return self.synthesize_wall4_reflection_theorem(seam.meta_rank, seam.object_rank);
+                return with_route(
+                    self.synthesize_wall4_reflection_theorem(seam.meta_rank, seam.object_rank),
+                    TheoremRoute::Wall4Reflection,
+                );
             }
-            let (inner_ty, inner_proof) = self.synthesize_m3_relational_theorem(
+            let (inner_ty, inner_proof, inner_route) = self.synthesize_m3_relational_theorem(
                 thm_name,
                 goal_clause,
                 proof_clause,
@@ -3492,22 +3687,26 @@ impl Elaborator {
                 Some(seam.meta_rank),
                 Term::quote(seam.meta_rank, seam.object_rank, inner_ty),
                 Term::quote(seam.meta_rank, seam.object_rank, inner_proof),
+                inner_route,
             ));
         }
 
         // Route 2: F5 exact rational stochastic distribution theorem (`14`)
         if goal_clause.contains("全变差") {
-            return self.synthesize_f5_stoch_tv_theorem();
+            return with_route(self.synthesize_f5_stoch_tv_theorem(), TheoremRoute::F5StochasticTv);
         }
 
         // Route 2b: Symbolic `导` (`DifferentialRing` / Dual Numbers, 0-ax pure S1)
         if is_symbolic_diff_goal(goal_clause) {
-            return self.synthesize_symbolic_diff_ring_theorem(goal_clause);
+            return with_route(
+                self.synthesize_symbolic_diff_ring_theorem(goal_clause),
+                TheoremRoute::SymbolicDiffRing,
+            );
         }
 
         // Route 2c: F7 outward-rounded rational interval overlap & domain guard (`17`)
         if is_f7_interval_goal(goal_clause) {
-            return self.synthesize_f7_interval_theorem();
+            return with_route(self.synthesize_f7_interval_theorem(), TheoremRoute::F7Interval);
         }
 
         // Route 3: Polymorphic coproduct theorems (`04` — 2-ctor polymorphic ADT)
@@ -3524,7 +3723,10 @@ impl Elaborator {
                 .and_then(|d| d.cid)
             {
                 let is_uniqueness = goal_clause.contains("之映");
-                return self.synthesize_coproduct_theorem(&adt, elim_cid, is_uniqueness);
+                return with_route(
+                    self.synthesize_coproduct_theorem(&adt, elim_cid, is_uniqueness),
+                    TheoremRoute::PolyCoproduct,
+                );
             }
         }
 
@@ -3534,7 +3736,10 @@ impl Elaborator {
             && (goal_clause.contains("三步") || goal_clause.contains("左逆"))
         {
             let is_refutation = goal_clause.contains("则非有") || goal_clause.starts_with("非有");
-            return self.synthesize_morphism_factorization_theorem(is_refutation);
+            return with_route(
+                self.synthesize_morphism_factorization_theorem(is_refutation),
+                TheoremRoute::MorphismFactorization,
+            );
         }
 
         // Route 5: 3-field Bool record holonomy refutation (`12` & `文理覆贯`)
@@ -3545,7 +3750,10 @@ impl Elaborator {
             .cloned();
         if let Some(rec) = bool_rec {
             if goal_clause.starts_with("非有") {
-                return self.synthesize_three_source_holonomy_theorem(&rec);
+                return with_route(
+                    self.synthesize_three_source_holonomy_theorem(&rec),
+                    TheoremRoute::ThreeSourceHolonomy,
+                );
             }
         }
 
@@ -3560,9 +3768,15 @@ impl Elaborator {
                 if self.defs.values().any(|d| d.cid.is_some()) {
                     let has_existential = goal_clause.contains("则有") || goal_clause.contains("使");
                     if has_existential {
-                        return self.synthesize_unfed_exhaustion_theorem(&rec);
+                        return with_route(
+                            self.synthesize_unfed_exhaustion_theorem(&rec),
+                            TheoremRoute::UnfedExhaustion,
+                        );
                     } else {
-                        return self.synthesize_retentive_safe_theorem(&rec);
+                        return with_route(
+                            self.synthesize_retentive_safe_theorem(&rec),
+                            TheoremRoute::RetentiveSafe,
+                        );
                     }
                 }
             }
@@ -3582,12 +3796,13 @@ impl Elaborator {
                 None,
                 Term::const_simple(prop_id),
                 Term::const_simple(wit_id),
+                TheoremRoute::HostAnalysisBridge,
             ));
         }
 
         // Route 7: General M3 relational theorem with real carrier binders + connective skeleton
         //          and verified non-empty proof steps (NEVER falls back to bare tautology!)
-        let (rel_ty, rel_proof) = self.synthesize_m3_relational_theorem(
+        let (rel_ty, rel_proof, rel_route) = self.synthesize_m3_relational_theorem(
             thm_name,
             goal_clause,
             proof_clause,
@@ -3595,7 +3810,7 @@ impl Elaborator {
             &binders,
             &body,
         )?;
-        Ok((0, vec![], self.active_epoch_taint, None, rel_ty, rel_proof))
+        Ok((0, vec![], self.active_epoch_taint, None, rel_ty, rel_proof, rel_route))
     }
 
     fn try_elaborate_concrete_goal(
@@ -3604,7 +3819,7 @@ impl Elaborator {
         binders: &[(String, String)],
         body: &str,
         steps: &[ProofStep],
-    ) -> Result<Option<(Term, Term)>, Wen4ElabError> {
+    ) -> Result<Option<(Term, Term, TheoremRoute)>, Wen4ElabError> {
         let body = body.trim().trim_matches('，').trim_matches('。');
         if body.is_empty() {
             return Ok(None);
@@ -3637,7 +3852,7 @@ impl Elaborator {
                     binders,
                     eq_refl(Level::one(), nat(), zero()),
                 );
-                return Ok(Some((ty, proof)));
+                return Ok(Some((ty, proof, TheoremRoute::ConcreteNatPredicateAtZero)));
             }
         }
 
@@ -3659,7 +3874,7 @@ impl Elaborator {
                         })?;
                 let ty = self.wrap_concrete_binders_pi(binders, ty_inner);
                 let proof = self.wrap_concrete_binders_lam(binders, proof_inner);
-                return Ok(Some((ty, proof)));
+                return Ok(Some((ty, proof, TheoremRoute::ConcretePropositional)));
             }
         }
 
@@ -3682,6 +3897,7 @@ impl Elaborator {
             return Ok(Some((
                 self.wrap_concrete_binders_pi(binders, ty_inner),
                 self.wrap_concrete_binders_lam(binders, proof_inner),
+                TheoremRoute::ConcreteBool,
             )));
         }
 
@@ -3705,6 +3921,7 @@ impl Elaborator {
                     return Ok(Some((
                         self.wrap_concrete_binders_pi(binders, eq_prop),
                         self.wrap_concrete_binders_lam(binders, pf),
+                        TheoremRoute::ConcreteDiffPolynomial,
                     )));
                 }
             }
@@ -3717,6 +3934,7 @@ impl Elaborator {
             return Ok(Some((
                 self.wrap_concrete_binders_pi(binders, ty_inner),
                 self.wrap_concrete_binders_lam(binders, proof_inner),
+                TheoremRoute::ConcreteNat,
             )));
         }
 
@@ -3727,6 +3945,7 @@ impl Elaborator {
             return Ok(Some((
                 self.wrap_concrete_binders_pi(binders, ty_inner),
                 self.wrap_concrete_binders_lam(binders, proof_inner),
+                TheoremRoute::ConcreteAdtCtor,
             )));
         }
 
@@ -3755,7 +3974,9 @@ impl Elaborator {
                         || body.contains('幂'))));
         if allow_0g {
             if let StatementReading::Typed(dep_ty) = self.read_statement_here(binders, body) {
-                return self.prove_typed_statement(binders, dep_ty, steps).map(Some);
+                return self
+                    .prove_typed_statement(binders, dep_ty, steps)
+                    .map(|(ty, proof)| Some((ty, proof, TheoremRoute::TypedFormula)));
             }
         }
 
@@ -4291,7 +4512,7 @@ impl Elaborator {
         steps: &[ProofStep],
         binders: &[(String, String)],
         body: &str,
-    ) -> Result<(Term, Term), Wen4ElabError> {
+    ) -> Result<(Term, Term, TheoremRoute), Wen4ElabError> {
         if steps.is_empty() {
             return Err(Wen4ElabError::new(
                 "E-WEN4-EMPTY-PROOF",
@@ -4303,7 +4524,9 @@ impl Elaborator {
         // is a formula only when carriers are ignored is a type error.
         match self.read_statement_here(binders, body) {
             StatementReading::Typed(dep_ty) => {
-                return self.prove_typed_statement(binders, dep_ty, steps);
+                return self
+                    .prove_typed_statement(binders, dep_ty, steps)
+                    .map(|(ty, proof)| (ty, proof, TheoremRoute::RelationalGateTyped));
             }
             StatementReading::IllTyped => {
                 return Err(Wen4ElabError::new(
@@ -4352,7 +4575,7 @@ impl Elaborator {
             ty = Term::pi(RoleSlot::Domain, Term::type0(), ty);
             proof = Term::lam(RoleSlot::Domain, Term::type0(), proof);
         }
-        Ok((ty, proof))
+        Ok((ty, proof, TheoremRoute::RelationalSkeleton))
     }
 
     fn collect_poly_params_from_dom(&self, dom: &str, poly_params: &mut Vec<String>) {
@@ -7397,6 +7620,18 @@ fn parse_small_nat_lit(s: &str) -> Option<u32> {
         "十" => Some(10),
         _ => None,
     }
+}
+
+/// Attach the producing route to a synthesized theorem term.
+#[allow(clippy::type_complexity)]
+fn with_route(
+    r: Result<(u32, Vec<(u32, Level)>, WallTaint, Option<u32>, Term, Term), Wen4ElabError>,
+    route: TheoremRoute,
+) -> Result<
+    (u32, Vec<(u32, Level)>, WallTaint, Option<u32>, Term, Term, TheoremRoute),
+    Wen4ElabError,
+> {
+    r.map(|(lp, lc, taint, stratum, ty, proof)| (lp, lc, taint, stratum, ty, proof, route))
 }
 
 /// Deterministic connective skeleton & matching proof term mirroring `daoli-wen4-goal` bit-for-bit.
