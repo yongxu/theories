@@ -1138,12 +1138,6 @@
     [覆乙 () => 覆丙]
     [覆丙 () => 覆甲]))
 
-; Transition across an overlap: identity (`假然`) or the flip (`真然`).
-(立定 覆转|cover_transport (理) ([t : 然否] [x : 然否]) : 然否 :=
-  (析 t : (函 ([_ : 然否]) 然否)
-    [真然 () => (然反 x)]
-    [假然 () => x]))
-
 (立定 覆容|ChartsAgree (理) ([charts : (箭 覆位 ((@ 积 零 零) 然否 然否))]) : 理境 :=
   (全 ([i : 覆位])
     ((@ 同 1) 然否 ((@ 积次 零 零) 然否 然否 (charts i)) ((@ 积首 零 零) 然否 然否 (charts (覆次 i))))))
@@ -1153,15 +1147,16 @@
     (合 ((@ 同 1) 然否 (g i) ((@ 积首 零 零) 然否 然否 (charts i)))
         ((@ 同 1) 然否 (g (覆次 i)) ((@ 积次 零 零) 然否 然否 (charts i))))))
 
-; 覆接: the gluing condition on the single overlap between chart i and chart (next i).
+; 覆接: the gluing condition on the single overlap between chart i and chart (next i). The transition
+; across an overlap is C1-LOGIC's 然异 with the twist bit: identity (`假然`) or the flip (`真然`).
 (立定 覆接|OverlapAgrees (理) ([twist : (箭 覆位 然否)] [g : (箭 覆位 然否)] [i : 覆位]) : 理境 :=
-  ((@ 同 1) 然否 (g (覆次 i)) (覆转 (twist i) (g i))))
+  ((@ 同 1) 然否 (g (覆次 i)) (然异 (twist i) (g i))))
 
 (立定 覆全|GlobalSection (理) ([twist : (箭 覆位 然否)] [g : (箭 覆位 然否)]) : 理境 :=
   (全 ([i : 覆位]) (覆接 twist g i)))
 
 (立定 覆环|cover_holonomy (理) ([twist : (箭 覆位 然否)] [x : 然否]) : 然否 :=
-  (覆转 (twist 覆丙) (覆转 (twist 覆乙) (覆转 (twist 覆甲) x))))
+  (然异 (twist 覆丙) (然异 (twist 覆乙) (然异 (twist 覆甲) x))))
 
 (立定 莫比乌斯扭|mobius_twist (理) ([i : 覆位]) : 然否 :=
   (析 i : (函 ([_ : 覆位]) 然否)
@@ -1188,13 +1183,13 @@
 (立律 环行定点|cover_section_fixes_holonomy (理)
   ([twist : (箭 覆位 然否)] [g : (箭 覆位 然否)] [h : (覆全 twist g)]) :
   ((@ 同 1) 然否 (g 覆甲) (覆环 twist (g 覆甲))) :=
-  ((@ 同传 1) 然否 (g 覆甲) (覆转 (twist 覆丙) (g 覆丙)) (覆环 twist (g 覆甲))
+  ((@ 同传 1) 然否 (g 覆甲) (然异 (twist 覆丙) (g 覆丙)) (覆环 twist (g 覆甲))
     (h 覆丙)
-    ((@ 同传 1) 然否 (覆转 (twist 覆丙) (g 覆丙)) (覆转 (twist 覆丙) (覆转 (twist 覆乙) (g 覆乙)))
+    ((@ 同传 1) 然否 (然异 (twist 覆丙) (g 覆丙)) (然异 (twist 覆丙) (然异 (twist 覆乙) (g 覆乙)))
       (覆环 twist (g 覆甲))
-      ((@ 同映 1 1) 然否 然否 (覆转 (twist 覆丙)) (g 覆丙) (覆转 (twist 覆乙) (g 覆乙)) (h 覆乙))
-      ((@ 同映 1 1) 然否 然否 (函 ([y : 然否]) (覆转 (twist 覆丙) (覆转 (twist 覆乙) y)))
-        (g 覆乙) (覆转 (twist 覆甲) (g 覆甲)) (h 覆甲)))))
+      ((@ 同映 1 1) 然否 然否 (然异 (twist 覆丙)) (g 覆丙) (然异 (twist 覆乙) (g 覆乙)) (h 覆乙))
+      ((@ 同映 1 1) 然否 然否 (函 ([y : 然否]) (然异 (twist 覆丙) (然异 (twist 覆乙) y)))
+        (g 覆乙) (然异 (twist 覆甲) (g 覆甲)) (h 覆甲)))))
 
 (立律 环戾拒全局|cover_mobius_holonomy_refutes_global (理) () :
   (非 ((@ 有 1) (箭 覆位 然否) (函 ([g : (箭 覆位 然否)]) (覆全 莫比乌斯扭 g)))) :=
@@ -1532,7 +1527,7 @@
     n))
 
 (凝 [C2-COVER : "覆/环贯环戾" | "Cover/Holonomy/AntiRank"]
-  (辖 侧步源 侧步境 侧嵌 侧读 侧守 覆位 覆次 覆转 覆容 覆粘 覆接 覆全 覆环 莫比乌斯扭 二贴 三片 片同 拟距 拟距值 距不增 择数 换值 撞对 界撞)
+  (辖 侧步源 侧步境 侧嵌 侧读 侧守 覆位 覆次 覆容 覆粘 覆接 覆全 覆环 莫比乌斯扭 二贴 三片 片同 拟距 拟距值 距不增 择数 换值 撞对 界撞)
   (律 全序破交 旁道破属 环贯成全局 环行定点 环戾拒全局 二片贴合 然不自反 扭贴破全 然三必同 三入二鸽 鸽笼界 距恒不增 距合不增 距迭不增 换值中 换值外))
 
 ; --- 6. P4: Lawvere Diagonalization, Wall-4 Quote, and Dual Non-Entailment Firewalls ---
@@ -1593,6 +1588,129 @@
       (back ((@ 展隙算 u v) A B f (phi n))
         ((@ 展留 u v) A B same f phi U ((@ 展隙算 u v) A B f (phi n)) (数继 n) k
           ((合右 (全 ([n : 数] [g : (箭 A B)]) (箭 ((@ 言及 u v) A B same (phi n) g) ((@ 言及 u v) A B same (phi (数继 n)) g))) (全 ([n : 数]) ((@ 言及 u v) A B same (phi (数继 n)) ((@ 展隙算 u v) A B f (phi n)))) U) n))))))
+
+; Says.congr: saying carries over to a pointwise-alike reading when `same` is transitive.
+(立律 言及迁|says_congr [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [same : (箭 B B 理境)]
+   [tr : (全 ([b1 : B] [b2 : B] [b3 : B]) (箭 (same b1 b2) (same b2 b3) (same b1 b3)))]
+   [psi : (箭 A A B)] [g : (箭 A B)] [g2 : (箭 A B)]
+   [h : ((@ 言及 u v) A B same psi g)] [e : (全 ([x : A]) (same (g x) (g2 x)))]) :
+  ((@ 言及 u v) A B same psi g2) :=
+  (析 h : (函 ([_ : ((@ 有 (升 u)) A (函 ([a : A]) (全 ([x : A]) (same (psi a x) (g x)))))]) ((@ 言及 u v) A B same psi g2))
+    [有立 (a ha) =>
+      ((@ 有立 (升 u)) A (函 ([a1 : A]) (全 ([x : A]) (same (psi a1 x) (g2 x)))) a
+        (函 ([x : A]) (tr (psi a x) (g x) (g2 x) (ha x) (e x))))]))
+
+; gapNew: the gap of stage k + m is unsaid already at stage m (stage m's sayings survive to k + m).
+(立律 展隙新|unfolds_gap_new [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [same : (箭 B B 理境)] [f : (箭 B B)] [hMoves : (全 ([b : B]) (非 (same b (f b))))] [phi : (箭 数 A A B)]
+   [U : ((@ 展序 u v) A B same f phi)] [m : 数] [k : 数]) :
+  (非 ((@ 言及 u v) A B same (phi m) ((@ 展隙算 u v) A B f (phi (数加 k m))))) :=
+  (函 ([h : ((@ 言及 u v) A B same (phi m) ((@ 展隙算 u v) A B f (phi (数加 k m))))])
+    ((@ 展隙 u v) A B same f hMoves (phi (数加 k m))
+      ((@ 展留 u v) A B same f phi U ((@ 展隙算 u v) A B f (phi (数加 k m))) m k h))))
+
+; gapsDiffer: under a transitive `same`, the gap of stage m and the gap of any later stage k + (m + 1)
+; are not alike everywhere (else the later stage, which says stage m's gap, would say its own).
+(立律 展隙异|unfolds_gaps_differ [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [same : (箭 B B 理境)] [f : (箭 B B)] [hMoves : (全 ([b : B]) (非 (same b (f b))))]
+   [tr : (全 ([b1 : B] [b2 : B] [b3 : B]) (箭 (same b1 b2) (same b2 b3) (same b1 b3)))]
+   [phi : (箭 数 A A B)] [U : ((@ 展序 u v) A B same f phi)] [m : 数] [k : 数]) :
+  (非 (全 ([x : A]) (same ((@ 展隙算 u v) A B f (phi m) x) ((@ 展隙算 u v) A B f (phi (数加 k (数继 m))) x)))) :=
+  (函 ([e : (全 ([x : A]) (same ((@ 展隙算 u v) A B f (phi m) x) ((@ 展隙算 u v) A B f (phi (数加 k (数继 m))) x)))])
+    ((@ 展隙 u v) A B same f hMoves (phi (数加 k (数继 m)))
+      ((@ 言及迁 u v) A B same tr (phi (数加 k (数继 m)))
+        ((@ 展隙算 u v) A B f (phi m)) ((@ 展隙算 u v) A B f (phi (数加 k (数继 m))))
+        ((@ 展留 u v) A B same f phi U ((@ 展隙算 u v) A B f (phi m)) (数继 m) k
+          ((合右 (全 ([n : 数] [g : (箭 A B)]) (箭 ((@ 言及 u v) A B same (phi n) g) ((@ 言及 u v) A B same (phi (数继 n)) g))) (全 ([n : 数]) ((@ 言及 u v) A B same (phi (数继 n)) ((@ 展隙算 u v) A B f (phi n)))) U) m))
+        e))))
+
+; The Boolean unfolding on Nat (Lean `Openness.unfolding`): stage 0 reads 假然 everywhere; stage n+1 gives
+; slot n+1 stage n's diagonal gap (然反 of stage n's self-reading) and keeps every other slot of stage n.
+(立定 展例|unfolding (理) ([n : 数] [a : 数] [x : 数]) : 然否 :=
+  ((@ 数归 1) (函 ([_ : 数]) (箭 数 数 然否))
+    (函 ([_ : 数] [_ : 数]) 假然)
+    (函 ([m : 数] [rec : (箭 数 数 然否)] [b : 数] [y : 数])
+      (析 (数判同 b (数继 m)) : (函 ([_ : 然否]) 然否)
+        [真然 () => (然反 (rec y y))]
+        [假然 () => (rec b y)]))
+    n a x))
+
+; One step of 展例, read off the decided test `数判同 a (n+1)`.
+(立律 展例步|unfolding_step (理)
+  ([n : 数] [a : 数] [x : 数] [b : 然否] [h : ((@ 同 1) 然否 (数判同 a (数继 n)) b)]) :
+  ((@ 同 1) 然否 (展例 (数继 n) a x)
+    (析 b : (函 ([_ : 然否]) 然否) [真然 () => (然反 (展例 n x x))] [假然 () => (展例 n a x)])) :=
+  ((@ 同延 1) 然否
+    (函 ([c : 然否]) ((@ 同 1) 然否 (展例 (数继 n) a x)
+      (析 c : (函 ([_ : 然否]) 然否) [真然 () => (然反 (展例 n x x))] [假然 () => (展例 n a x)])))
+    (数判同 a (数继 n)) b h
+    ((@ 同反 1) 然否 (展例 (数继 n) a x))))
+
+; Slot 0 is never assigned: every stage reads 假然 there (Lean `unfoldingZero`).
+(立律 展例零位|unfolding_slot_zero (理) ([n : 数] [x : 数]) : ((@ 同 1) 然否 (展例 n 数零 x) 假然) :=
+  ((@ 数归 零) (函 ([m : 数]) ((@ 同 1) 然否 (展例 m 数零 x) 假然))
+    ((@ 同反 1) 然否 假然)
+    (函 ([m : 数] [ih : ((@ 同 1) 然否 (展例 m 数零 x) 假然)]) ih)
+    n))
+
+; Slots above n are not yet assigned at stage n: they read 假然 (Lean `unfoldingFresh`).
+(立律 展例新位|unfolding_fresh (理) ([n : 数] [a : 数] [h : (严小 n a)] [x : 数]) :
+  ((@ 同 1) 然否 (展例 n a x) 假然) :=
+  (((@ 数归 零) (函 ([m : 数]) (全 ([c : 数]) (箭 (严小 m c) ((@ 同 1) 然否 (展例 m c x) 假然))))
+     (函 ([c : 数] [_ : (严小 数零 c)]) ((@ 同反 1) 然否 假然))
+     (函 ([m : 数] [ih : (全 ([c : 数]) (箭 (严小 m c) ((@ 同 1) 然否 (展例 m c x) 假然)))] [c : 数] [hc : (严小 (数继 m) c)])
+       ((@ 同传 1) 然否 (展例 (数继 m) c x) (展例 m c x) 假然
+         (展例步 m c x 假然
+           (异则判假 c (数继 m)
+             (函 ([e : ((@ 同 1) 数 c (数继 m))])
+               (继不自逾 (数继 m) ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 (数继 m)) z)) c (数继 m) e hc)))))
+         (ih c (逾传 (数继 m) (数继 (数继 m)) c (逾继 (数继 m)) hc))))
+     n)
+   a h))
+
+; Lean `unfoldingUnfolds`: 展例 unfolds under equality and Boolean negation. keeps: a reading said by
+; slot a at stage n is said at stage n+1 by slot a (a ≠ n+1, untouched) or, if a = n+1 (a fresh slot,
+; so the reading is constantly 假然), by slot 0. chases: slot n+1 of stage n+1 says stage n's gap.
+(立律 展例展|unfolding_unfolds (理) () :
+  ((@ 展序 零 零) 数 然否 ((@ 同 1) 然否) 然反 展例) :=
+  (合立
+    (全 ([n : 数] [g : (箭 数 然否)]) (箭 ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 n) g) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数继 n)) g)))
+    (全 ([n : 数]) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数继 n)) ((@ 展隙算 零 零) 数 然否 然反 (展例 n))))
+    (函 ([n : 数] [g : (箭 数 然否)] [hs : ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 n) g)])
+      (析 hs : (函 ([_ : ((@ 有 1) 数 (函 ([c : 数]) (全 ([x : 数]) ((@ 同 1) 然否 (展例 n c x) (g x)))))]) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数继 n)) g))
+        [有立 (a ha) =>
+          (析 (数判分 a (数继 n)) : (函 ([_ : (分命 ((@ 同 1) 数 a (数继 n)) (非 ((@ 同 1) 数 a (数继 n))))]) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数继 n)) g))
+            [分命左 (e) =>
+              ((@ 有立 1) 数 (函 ([c : 数]) (全 ([x : 数]) ((@ 同 1) 然否 (展例 (数继 n) c x) (g x)))) 数零
+                (函 ([x : 数])
+                  ((@ 同传 1) 然否 (展例 (数继 n) 数零 x) 假然 (g x)
+                    (展例零位 (数继 n) x)
+                    ((@ 同传 1) 然否 假然 (展例 n a x) (g x)
+                      ((@ 同对 1) 然否 (展例 n a x) 假然
+                        (展例新位 n a (等得逾 (数继 n) a ((@ 同对 1) 数 a (数继 n) e)) x))
+                      (ha x)))))]
+            [分命右 (ne) =>
+              ((@ 有立 1) 数 (函 ([c : 数]) (全 ([x : 数]) ((@ 同 1) 然否 (展例 (数继 n) c x) (g x)))) a
+                (函 ([x : 数])
+                  ((@ 同传 1) 然否 (展例 (数继 n) a x) (展例 n a x) (g x)
+                    (展例步 n a x 假然 (异则判假 a (数继 n) ne))
+                    (ha x))))])]))
+    (函 ([n : 数])
+      ((@ 有立 1) 数 (函 ([c : 数]) (全 ([x : 数]) ((@ 同 1) 然否 (展例 (数继 n) c x) ((@ 展隙算 零 零) 数 然否 然反 (展例 n) x)))) (数继 n)
+        (函 ([x : 数]) (展例步 n (数继 n) x 真然 (判同自 (数继 n))))))))
+
+; The concrete unfolding never returns: no stage k + (n+1) of 展例 falls back inside stage n's scope.
+; (然反 moves every Boolean; that fact is C2-COVER's 然不自反, not an ancestor of C2-OPEN, so it is
+; proved in place here.)
+(立律 展例不归|unfolding_never_returns (理) ([n : 数] [k : 数]) :
+  (非 (全 ([g : (箭 数 然否)]) (箭 ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数加 k (数继 n))) g) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 n) g)))) :=
+  ((@ 展不归 零 零) 数 然否 ((@ 同 1) 然否) 然反
+    (函 ([b : 然否])
+      (析 b : (函 ([y : 然否]) (非 ((@ 同 1) 然否 y (然反 y))))
+        [真然 () => 真异假]
+        [假然 () => (函 ([hf : ((@ 同 1) 然否 假然 真然)]) (真异假 ((@ 同对 1) 然否 假然 真然 hf)))]))
+    展例 展例展 n k))
 
 ; 验 ⊭ (WallTaint::s2): Finite-prefix monitor cannot certify future tail truth + witness
 
@@ -1679,8 +1797,8 @@
         (真异假 ((@ 同对 1) 然否 假然 真然 (hBad 真然 假然 真立)))))))
 
 (凝 [C2-OPEN : "展/敞位" | "Openness/Unfolds"]
-  (辖 展隙算 言及 展序)
-  (律 展隙 四壁分层证 展留 展不归))
+  (辖 展隙算 言及 展序 展例)
+  (律 展隙 四壁分层证 展留 展不归 言及迁 展隙新 展隙异 展例步 展例零位 展例新位 展例展 展例不归))
 
 (凝 [C2-FIREWALL : "二不推" | "Firewalls"]
   (辖 参无关)
