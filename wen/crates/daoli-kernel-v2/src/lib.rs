@@ -36,9 +36,9 @@ pub use check::{
     LocalEntry,
 };
 pub use dcert::{
-    decode_dcert_v2, decode_goal_v2, encode_dcert_v2, encode_goal_v2, verify_dcert_v2,
-    verify_dcert_v2_against_goal, CertBundleV2, GoalFrameV2, VerifiedCertV2, DCERT_V2_MAGIC,
-    DCERT_V2_VERSION, DGOAL_V2_MAGIC,
+    decode_dcert_v2, decode_goal_v2, encode_dcert_v2, encode_goal_v2, env_root_pure_badge,
+    verify_dcert_v2, verify_dcert_v2_against_goal, CertBundleV2, GoalFrameV2, VerifiedCertV2,
+    DCERT_V2_MAGIC, DCERT_V2_VERSION, DGOAL_V2_MAGIC,
 };
 pub use env::{
     CtorInfo, CtorInputV2, DeclInputV2, DeclKindV2, DeclV2, Env, InductiveInfo, InductiveInputV2,

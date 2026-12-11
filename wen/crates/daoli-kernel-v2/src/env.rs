@@ -16,7 +16,7 @@ use crate::check::{
 use crate::error::KernelErrorV2;
 use crate::inhabit::construct_posit_inhabitant;
 use crate::level::{
-    check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
+    check_constraints_acyclic, level_can_be_zero, level_is_always_zero, level_leq, Level,
 };
 use crate::precond::{PrecondExpr, PrecondHeader};
 use crate::taint::{Totality, WallTaint};
@@ -1383,8 +1383,20 @@ impl Env {
         ind: InductiveInputV2,
         budget: &mut KernelBudget,
     ) -> Result<(), KernelErrorV2> {
-        if self.get(ind.id).is_some() {
-            return Err(KernelErrorV2::DuplicateConst { id: ind.id });
+        // Admission is atomic: every id the declaration introduces (the family, its
+        // constructors, its recursor) is checked against the environment and against the
+        // others before anything is inserted, so the commit below cannot fail half-way and
+        // leave a family without its recursor behind.
+        {
+            let mut ids = BTreeSet::new();
+            let all = core::iter::once(ind.id)
+                .chain(ind.ctors.iter().map(|c| c.id))
+                .chain(core::iter::once(ind.rec_id));
+            for id in all {
+                if self.get(id).is_some() || !ids.insert(id) {
+                    return Err(KernelErrorV2::DuplicateConst { id });
+                }
+            }
         }
         if ind.taint.has_eff {
             return Err(KernelErrorV2::TotalityLeak {
@@ -1482,7 +1494,9 @@ impl Env {
             }
             let _ = check_term_is_sort(&temp_env, &[], &ctor.ty, budget)?;
 
-            let (ctor_binders, ret_ty) = split_all_pis(&temp_env, &ctor.ty, budget)?;
+            // SPEC-0 rule 3.2: the constructor type is read as a literal Π-telescope; nothing
+            // is reduced while reading it.
+            let (ctor_binders, ret_ty) = split_all_pis(&ctor.ty);
             if ctor_binders.len() < num_params {
                 return Err(KernelErrorV2::InvalidCtor {
                     id: ctor.id,
@@ -1490,9 +1504,17 @@ impl Env {
                 });
             }
 
-            // Verify parameter binders match inductive parameter binders definitionally.
+            // Verify parameter binders match inductive parameter binders definitionally
+            // (rule 3.3). A parameter domain may not mention the family (rule 3.1: the arity
+            // has no self-reference; no reduction may erase an occurrence).
             let mut ctx = Vec::new();
             for p_i in 0..num_params {
+                if ctor_binders[p_i].1.mentions_const(ind.id, budget)? {
+                    return Err(KernelErrorV2::NonPositiveInductive {
+                        ind_id: ind.id,
+                        ctor_id: ctor.id,
+                    });
+                }
                 if !is_def_eq_with_ctx(
                     &temp_env,
                     &ctx,
@@ -1529,10 +1551,8 @@ impl Env {
                     has_non_prop_non_param_field = true;
                 }
 
-                // Strict positivity check.
+                // Strict positivity, on the literal field type (rule 3.5).
                 if let Some(rf) = check_strict_positivity(
-                    &temp_env,
-                    &ctx,
                     ind.id,
                     ctor.id,
                     ind.level_params,
@@ -1551,32 +1571,17 @@ impl Env {
                 });
             }
 
-            // Check return type is `I.{Param(0), ...} param_0 ... param_{p-1} idx_0 ... idx_{m-1}`.
-            let ret_whnf = whnf_with_ctx(&temp_env, &ctx, &ret_ty, budget)?;
-            let (ret_head, ret_args) = ret_whnf.collect_app_spine();
-            match ret_head {
-                Term::Const(cid, lvls) if *cid == ind.id => {
-                    if lvls.len() != ind.level_params as usize {
-                        return Err(KernelErrorV2::InvalidCtor {
-                            id: ctor.id,
-                            detail: format!("constructor return level arity mismatch"),
-                        });
-                    }
-                    for (lp_i, l) in lvls.iter().enumerate() {
-                        if !level_eq(l, &Level::Param(lp_i as u32), budget)? {
-                            return Err(KernelErrorV2::InvalidCtor {
-                                id: ctor.id,
-                                detail: format!("constructor return level must be Param({})", lp_i),
-                            });
-                        }
-                    }
-                }
-                _ => {
-                    return Err(KernelErrorV2::InvalidCtor {
-                        id: ctor.id,
-                        detail: format!("constructor return head must be inductive {}", ind.id),
-                    });
-                }
+            // The conclusion must literally be `I.{Param(0), ...} param_0 ... param_{p-1}
+            // idx_0 ... idx_{m-1}` (rules 3.2, 3.4), read with no reduction.
+            let (ret_head, ret_args) = ret_ty.collect_app_spine();
+            if !matches!(ret_head, Term::Const(cid, _) if *cid == ind.id) {
+                return Err(KernelErrorV2::CtorNotLiteral {
+                    id: ctor.id,
+                    detail: format!(
+                        "constructor type is not a literal Pi-telescope ending in a literal application of inductive {}",
+                        ind.id
+                    ),
+                });
             }
             if ret_args.len() != num_params + num_indices as usize {
                 return Err(KernelErrorV2::InvalidCtor {
@@ -1585,12 +1590,22 @@ impl Env {
                 });
             }
             let num_fields = field_binders.len();
-            for p_i in 0..num_params {
-                let expected_var = Term::Var((num_fields + (num_params - 1 - p_i)) as u32);
-                if !is_def_eq_with_ctx(&temp_env, &ctx, ret_args[p_i], &expected_var, budget)? {
-                    return Err(KernelErrorV2::InvalidCtor {
-                        id: ctor.id,
-                        detail: format!("constructor return param {} does not match binder", p_i),
+            check_uniform_self_reference(
+                ind.id,
+                ctor.id,
+                ind.level_params,
+                num_params,
+                num_fields,
+                ret_head,
+                &ret_args,
+                "conclusion",
+            )?;
+            // The conclusion's index arguments may not mention the family (rule 3.4).
+            for &idx in &ret_args[num_params..] {
+                if idx.mentions_const(ind.id, budget)? {
+                    return Err(KernelErrorV2::NonPositiveInductive {
+                        ind_id: ind.id,
+                        ctor_id: ctor.id,
                     });
                 }
             }
@@ -1631,13 +1646,57 @@ impl Env {
             budget,
         )?;
 
-        // Commit inductive, constructors, and recursor into `self`.
+        // SPEC-0 rule 3.10: the synthesised recursor type must itself be a well-formed type
+        // in the environment extended with the family and its constructors. Defence in depth:
+        // admission above is meant to make this hold; if it does not, refuse. The constructors
+        // go into the working copy (no constructor type can name a constructor, so nothing
+        // read from `temp_env` below changes).
+        {
+            for (ctor, cinfo, _) in &parsed_ctors {
+                temp_env.insert_raw(DeclV2 {
+                    id: ctor.id,
+                    name: ctor.name.clone(),
+                    level_params: ind.level_params,
+                    level_constraints: ind.level_constraints.clone(),
+                    taint: ind.taint,
+                    totality: Totality::Total,
+                    precond: ind.precond.clone(),
+                    stratum: ind.stratum,
+                    ty: ctor.ty.clone(),
+                    kind: DeclKindV2::Ctor(cinfo.clone()),
+                    uses_host_analysis: false,
+                })?;
+            }
+            check_synthesized_recursor_type(&temp_env, ind.id, &rec_ty, budget)?;
+        }
+
+        // Everything fallible is done before the first insert into `self`: the host-analysis
+        // scan of the constructors and the shift of the recursor's level constraints (which
+        // charges the budget). What follows builds the declarations and inserts them; the ids
+        // were checked at the top, so no insert can fail and admission stays atomic on every
+        // error path, budget exhaustion included.
         for (ctor, _, _) in &parsed_ctors {
             if term_uses_host_analysis(&temp_env, &ctor.ty, budget)? {
                 uses_host_analysis = true;
             }
         }
-        self.insert_raw(DeclV2 {
+        // The recursor's level constraints name the recursor's level parameters: a large
+        // eliminator puts the motive level in front, so the family's parameter `i` is the
+        // recursor's `i + 1` (as in `synthesize_recursor_type`).
+        let rec_level_constraints = if rec_level_params == ind.level_params {
+            ind.level_constraints.clone()
+        } else {
+            let shifted: Vec<Level> = (0..ind.level_params).map(|i| Level::Param(i + 1)).collect();
+            let mut cs = Vec::with_capacity(ind.level_constraints.len());
+            for (p, rhs) in &ind.level_constraints {
+                cs.push((p + 1, rhs.subst(&shifted, budget)?));
+            }
+            cs
+        };
+
+        let major_arg_pos = num_params + 1 + ctor_ids.len() + num_indices as usize;
+        let mut decls: Vec<DeclV2> = Vec::with_capacity(parsed_ctors.len() + 2);
+        decls.push(DeclV2 {
             id: ind.id,
             name: ind.name.clone(),
             level_params: ind.level_params,
@@ -1656,10 +1715,9 @@ impl Env {
                 rec_id: ind.rec_id,
             }),
             uses_host_analysis,
-        })?;
-
+        });
         for (ctor, cinfo, _) in parsed_ctors {
-            self.insert_raw(DeclV2 {
+            decls.push(DeclV2 {
                 id: ctor.id,
                 name: ctor.name,
                 level_params: ind.level_params,
@@ -1671,15 +1729,13 @@ impl Env {
                 ty: ctor.ty,
                 kind: DeclKindV2::Ctor(cinfo),
                 uses_host_analysis,
-            })?;
+            });
         }
-
-        let major_arg_pos = num_params + 1 + ctor_ids.len() + num_indices as usize;
-        self.insert_raw(DeclV2 {
+        decls.push(DeclV2 {
             id: ind.rec_id,
             name: ind.rec_name,
             level_params: rec_level_params,
-            level_constraints: ind.level_constraints,
+            level_constraints: rec_level_constraints,
             taint: ind.taint,
             totality: Totality::Total,
             precond: ind.precond,
@@ -1695,7 +1751,14 @@ impl Env {
                 ctor_ids,
             }),
             uses_host_analysis,
-        })?;
+        });
+
+        // Commit. Cannot fail: every id was checked absent and pairwise distinct above.
+        for decl in decls {
+            let inserted = self.insert_raw(decl);
+            debug_assert!(inserted.is_ok(), "ids were pre-checked; insert cannot collide");
+            inserted?;
+        }
 
         Ok(())
     }
@@ -1764,33 +1827,97 @@ fn split_pi_to_sort(
     }
 }
 
-fn split_all_pis(
-    env: &Env,
-    ty: &Term,
-    budget: &mut KernelBudget,
-) -> Result<(Vec<(RoleSlot, Term)>, Term), KernelErrorV2> {
+fn split_all_pis(ty: &Term) -> (Vec<(RoleSlot, Term)>, Term) {
+    // SPEC-0 rule 3.2: a node is a binder iff it is itself a `Pi` node. A `Let`, a λ applied
+    // to arguments, or a transparent definition that unfolds to a Π does not count.
     let mut binders = Vec::new();
-    let mut ctx = Vec::new();
-    let mut cur = ty.clone();
-    loop {
-        match whnf_with_ctx(env, &ctx, &cur, budget)? {
-            Term::Pi { role, dom, cod } => {
-                binders.push((role, (*dom).clone()));
-                ctx.push(LocalEntry {
-                    ty: (*dom).clone(),
-                    val: None,
-                });
-                cur = *cod;
-            }
-            other => return Ok((binders, other)),
-        }
+    let mut cur = ty;
+    while let Term::Pi { role, dom, cod } = cur {
+        binders.push((*role, (**dom).clone()));
+        cur = cod;
+    }
+    (binders, cur.clone())
+}
+
+/// SPEC-0 rule 3.10: the synthesised recursor type is a type (`⊢ rec_ty : Sort ℓ`) in an
+/// environment holding the family and its constructors. A budget error passes through
+/// unchanged; any other failure refuses the declaration as `InvalidInductive`.
+fn check_synthesized_recursor_type(
+    rec_env: &Env,
+    ind_id: ConstId,
+    rec_ty: &Term,
+    budget: &mut KernelBudget,
+) -> Result<(), KernelErrorV2> {
+    match check_term_is_sort(rec_env, &[], rec_ty, budget) {
+        Ok(_) => Ok(()),
+        Err(
+            e @ (KernelErrorV2::BudgetStepsExceeded
+            | KernelErrorV2::BudgetTraversalsExceeded
+            | KernelErrorV2::BudgetDepthExceeded
+            | KernelErrorV2::BudgetLevelBranchesExceeded),
+        ) => Err(e),
+        Err(e) => Err(KernelErrorV2::InvalidInductive {
+            id: ind_id,
+            detail: format!("synthesised recursor type is not well-typed ({})", e.code()),
+        }),
     }
 }
 
+/// SPEC-0 rule 3.4: a self-reference `I.{ls} args` (in a recursive field or in the
+/// conclusion) carries exactly the family's own level parameters `Param(0) .. Param(n-1)`, in
+/// order, and its first `num_params` arguments are exactly the constructor's parameter
+/// variables, in order, read literally (not up to conversion). `binders_inside` counts the
+/// binders between the last parameter and the occurrence (earlier fields, plus a recursive
+/// field's inner binders).
+#[allow(clippy::too_many_arguments)]
+fn check_uniform_self_reference(
+    ind_id: ConstId,
+    ctor_id: ConstId,
+    ind_level_params: u32,
+    num_params: usize,
+    binders_inside: usize,
+    head: &Term,
+    args: &[&Term],
+    place: &str,
+) -> Result<(), KernelErrorV2> {
+    let Term::Const(_, lvls) = head else {
+        return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+    };
+    let levels_uniform = lvls.len() == ind_level_params as usize
+        && lvls
+            .iter()
+            .enumerate()
+            .all(|(i, l)| *l == Level::Param(i as u32));
+    if !levels_uniform {
+        return Err(KernelErrorV2::NonUniformInductive {
+            ind_id,
+            ctor_id,
+            detail: format!(
+                "{place}: level arguments must be exactly the family's level parameters in order"
+            ),
+        });
+    }
+    for p_i in 0..num_params {
+        let expected = Term::Var((binders_inside + (num_params - 1 - p_i)) as u32);
+        if *args[p_i] != expected {
+            return Err(KernelErrorV2::NonUniformInductive {
+                ind_id,
+                ctor_id,
+                detail: format!(
+                    "{place}: parameter argument {p_i} must be exactly the constructor's parameter variable"
+                ),
+            });
+        }
+    }
+    Ok(())
+}
+
+/// Strict positivity on the literal field type (SPEC-0 rule 3.5). The field either does not
+/// mention the family at all, or is literally `Π (b_1 : B_1) … (b_k : B_k), I params indices`
+/// with no `B` and no index mentioning the family, and the self-reference uniform (rule 3.4).
+/// Nothing is reduced: an occurrence that a reduction would erase still counts.
 #[allow(clippy::too_many_arguments)]
 fn check_strict_positivity(
-    env: &Env,
-    ctx: &[LocalEntry],
     ind_id: ConstId,
     ctor_id: ConstId,
     ind_level_params: u32,
@@ -1800,58 +1927,46 @@ fn check_strict_positivity(
     field_ty: &Term,
     budget: &mut KernelBudget,
 ) -> Result<Option<RecFieldInfo>, KernelErrorV2> {
-    let mut inner_binders: Vec<(RoleSlot, Term)> = Vec::new();
-    let mut local_ctx = ctx.to_vec();
-    let mut cur = field_ty.clone();
-
-    loop {
-        let w = whnf_with_ctx(env, &local_ctx, &cur, budget)?;
-        match w {
-            Term::Pi { role, dom, cod } => {
-                // `ind_id` MUST NOT appear negatively (in any domain of a field's Pi telescope).
-                if dom.mentions_const(ind_id, budget)? {
-                    return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
-                }
-                inner_binders.push((role, (*dom).clone()));
-                local_ctx.push(LocalEntry {
-                    ty: (*dom).clone(),
-                    val: None,
-                });
-                cur = *cod;
-            }
-            other => {
-                let (head, args) = other.collect_app_spine();
-                match head {
-                    Term::Const(cid, lvls) if *cid == ind_id => {
-                        if lvls.len() != ind_level_params as usize
-                            || args.len() != num_params + num_indices as usize
-                        {
-                            return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
-                        }
-                        for &arg in &args {
-                            if arg.mentions_const(ind_id, budget)? {
-                                return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
-                            }
-                        }
-                        let target_indices: Vec<Term> =
-                            args[num_params..].iter().map(|&t| t.clone()).collect();
-                        return Ok(Some(RecFieldInfo {
-                            field_idx,
-                            binder_count: inner_binders.len() as u32,
-                            binders: inner_binders,
-                            target_indices,
-                        }));
-                    }
-                    _ => {
-                        if other.mentions_const(ind_id, budget)? {
-                            return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
-                        }
-                        return Ok(None);
-                    }
-                }
-            }
+    if !field_ty.mentions_const(ind_id, budget)? {
+        return Ok(None);
+    }
+    let (inner_binders, target) = split_all_pis(field_ty);
+    for (_, dom) in &inner_binders {
+        // `ind_id` MUST NOT appear negatively (in any domain of a field's Pi telescope).
+        if dom.mentions_const(ind_id, budget)? {
+            return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
         }
     }
+    let (head, args) = target.collect_app_spine();
+    if !matches!(head, Term::Const(cid, _) if *cid == ind_id) {
+        // The family occurs, but not as the head of the field's literal final codomain.
+        return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+    }
+    if args.len() != num_params + num_indices as usize {
+        return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+    }
+    for &arg in &args {
+        if arg.mentions_const(ind_id, budget)? {
+            return Err(KernelErrorV2::NonPositiveInductive { ind_id, ctor_id });
+        }
+    }
+    check_uniform_self_reference(
+        ind_id,
+        ctor_id,
+        ind_level_params,
+        num_params,
+        field_idx as usize + inner_binders.len(),
+        head,
+        &args,
+        "recursive field",
+    )?;
+    let target_indices: Vec<Term> = args[num_params..].iter().map(|&t| t.clone()).collect();
+    Ok(Some(RecFieldInfo {
+        field_idx,
+        binder_count: inner_binders.len() as u32,
+        binders: inner_binders,
+        target_indices,
+    }))
 }
 
 /// Synthesize the full dependent recursor type `I.rec` (supporting `Sum`, `Nat`, `Eq`, etc.).
@@ -2250,5 +2365,41 @@ mod host_anchor_tests {
         ] {
             assert!(!admits(module, theorem), "must reject {module:?} / {theorem:?}");
         }
+    }
+}
+
+#[cfg(test)]
+mod recursor_type_check_tests {
+    use super::*;
+
+    /// SPEC-0 rule 3.10 (E): the check refuses an ill-formed recursor type with
+    /// `InvalidInductive` and accepts a well-formed one. Since A–D landed, admission no
+    /// longer produces an ill-typed recursor for any family found, so the check is
+    /// exercised directly here. (With only this check in place and A not yet fixed, it
+    /// refused the non-uniform families of `tests/inductive_admission.rs` as
+    /// `InvalidInductive`, which closed the empty-type proof on its own.)
+    #[test]
+    fn synthesized_recursor_type_is_type_checked() {
+        let env = Env::new();
+        let mut b = KernelBudget::default();
+        // `Π (x : Sort 0), x x` is not a type: `x` is not a function.
+        let bad = Term::pi(RoleSlot::Any, Term::prop(), Term::app(Term::Var(0), Term::Var(0)));
+        let r = check_synthesized_recursor_type(&env, 9, &bad, &mut b);
+        assert!(
+            matches!(&r, Err(KernelErrorV2::InvalidInductive { id: 9, detail }) if detail.contains("recursor")),
+            "{r:?}"
+        );
+        // `Π (x : Sort 0), x` is.
+        let good = Term::pi(RoleSlot::Any, Term::prop(), Term::Var(0));
+        assert_eq!(check_synthesized_recursor_type(&env, 9, &good, &mut b), Ok(()));
+        // A budget error is passed through, not turned into a refusal of the family.
+        let mut tiny = KernelBudget {
+            max_steps: 0,
+            ..KernelBudget::default()
+        };
+        assert_eq!(
+            check_synthesized_recursor_type(&env, 9, &good, &mut tiny),
+            Err(KernelErrorV2::BudgetStepsExceeded)
+        );
     }
 }

@@ -6,9 +6,9 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_kernel_v2::{
-    encode_dcert_v2, export_v2_to_lean4, is_def_eq_with_ctx, verify_dcert_v2_against_goal,
-    CertBundleV2, ConstId, Env, GoalFrameV2, KernelBudget, PrecondHeader, VerifiedCertV2,
-    WallTaint,
+    check_term_is_sort, encode_dcert_v2, export_v2_to_lean4, is_def_eq_with_ctx,
+    verify_dcert_v2_against_goal, CertBundleV2, ConstId, Env, GoalFrameV2, KernelBudget,
+    KernelErrorV2, Level, PrecondHeader, Term, VerifiedCertV2, WallTaint,
 };
 use daoli_wen_li::Xing;
 use daoli_wen_ti::{FaceId, ItemIdx, Reach};
@@ -87,16 +87,112 @@ fn certify(
     if verified.root_id != goal.root_id {
         return Err(RefereeError::RootMismatch { expected: goal.root_id, got: verified.root_id });
     }
-    if !verified.root_taint.is_pure_s1() || verified.uses_host_analysis {
+    // The kernel's pure badge: pure root taint, no host analysis, and a pure cone (no
+    // `HostAnalysisBridge`, no uninhabited `AnalogyBridge`), decided once by the verifier.
+    if !verified.is_pure_badge() {
         return Err(RefereeError::ImpureRoot { id: verified.root_id });
     }
     for (id, sig) in &linear.sig_checks {
         let d = verified.env.get(*id).ok_or(RefereeError::SignatureMismatch { id: *id })?;
+        // The separate signature is itself a closed type (as daoli-wen-li checks), before it
+        // is compared with the admitted arity: definitional equality alone can erase an
+        // ill-typed part (`let x : Nat := Type in Type` ζ-reduces to `Type`). A budget error
+        // passes through; any other failure is a signature mismatch.
+        //
+        // daoli-wen-li checks it in the environment before the item, with the item's level
+        // parameters in scope. `verified.env` holds the whole unit, so first require that the
+        // signature names only declarations admitted strictly before the item and only level
+        // parameters below the item's count. Admission only appends and every admitted
+        // declaration's cone is earlier still, so on such a term checking in the whole
+        // environment is checking in the prefix.
+        if !sig_within_prefix(&verified.env, *id, d.level_params, sig, budget)? {
+            return Err(RefereeError::SignatureMismatch { id: *id });
+        }
+        match check_term_is_sort(&verified.env, &[], sig, budget) {
+            Ok(_) => {}
+            Err(e) if is_budget_error(&e) => return Err(e.into()),
+            Err(_) => return Err(RefereeError::SignatureMismatch { id: *id }),
+        }
         if !is_def_eq_with_ctx(&verified.env, &[], &d.ty, sig, budget)? {
             return Err(RefereeError::SignatureMismatch { id: *id });
         }
     }
     Ok((bytes, verified))
+}
+
+fn is_budget_error(e: &KernelErrorV2) -> bool {
+    matches!(
+        e,
+        KernelErrorV2::BudgetStepsExceeded
+            | KernelErrorV2::BudgetTraversalsExceeded
+            | KernelErrorV2::BudgetDepthExceeded
+            | KernelErrorV2::BudgetLevelBranchesExceeded
+    )
+}
+
+/// True iff every constant `sig` names was admitted strictly before `item` in `env`'s
+/// declaration order, and every universe level in it is in scope of `level_params`.
+fn sig_within_prefix(
+    env: &Env,
+    item: ConstId,
+    level_params: u32,
+    sig: &Term,
+    budget: &mut KernelBudget,
+) -> Result<bool, RefereeError> {
+    let order = env.decl_order();
+    let Some(item_pos) = order.iter().position(|&c| c == item) else {
+        return Ok(false);
+    };
+    let earlier: BTreeSet<ConstId> = order[..item_pos].iter().copied().collect();
+    let level_ok = |l: &Level, budget: &mut KernelBudget| -> Result<bool, RefereeError> {
+        match l.check_scope(level_params, budget) {
+            Ok(()) => Ok(true),
+            Err(e) if is_budget_error(&e) => Err(e.into()),
+            Err(_) => Ok(false),
+        }
+    };
+    let mut stack: Vec<&Term> = Vec::new();
+    stack.push(sig);
+    while let Some(node) = stack.pop() {
+        budget.charge_traversal()?;
+        match node {
+            Term::Sort(l) => {
+                if !level_ok(l, budget)? {
+                    return Ok(false);
+                }
+            }
+            Term::Var(_) => {}
+            Term::Const(c, lvls) => {
+                if !earlier.contains(c) {
+                    return Ok(false);
+                }
+                for l in lvls {
+                    if !level_ok(l, budget)? {
+                        return Ok(false);
+                    }
+                }
+            }
+            Term::Pi { dom, cod, .. } => {
+                stack.push(cod);
+                stack.push(dom);
+            }
+            Term::Lam { dom, body, .. } => {
+                stack.push(body);
+                stack.push(dom);
+            }
+            Term::App(f, a) => {
+                stack.push(a);
+                stack.push(f);
+            }
+            Term::Let { dom, val, body } => {
+                stack.push(body);
+                stack.push(val);
+                stack.push(dom);
+            }
+            Term::Quote { inner, .. } => stack.push(inner),
+        }
+    }
+    Ok(true)
 }
 
 /// One item verified by the frozen kernel.

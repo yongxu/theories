@@ -13,20 +13,31 @@
 //!   wen-li having accepted the unit; then linearised by the referee and checked
 //!   by `referee_verify_zi` against the case item's face goal.
 //!
-//! Every case asserts both verdicts, with the error kind on refusal. Where they
-//! disagree today the test asserts today's behaviour and says which verdict is
-//! wrong: kernel-v2 still reads constructor types up to weak-head reduction where
-//! the ruling asks for a literal reading (section "The literal reading of a
-//! constructor type"), and kernel-v2's ι leaves a family's universe parameters
-//! uninstantiated (section "ι at a concrete universe"; a known defect).
+//! Every case asserts both verdicts, with the error kind on refusal. The two
+//! checkers agree on every case in this file, with one pinned exception that is
+//! not a disagreement: an implementation limit of daoli-wen-li (a level deeper
+//! than its cap), which SPEC-0 §2.3 classes as "unsupported", not as a verdict
+//! (section "Implementation limits").
 //!
-//! **One of the disagreements is a kernel-v2 soundness defect.** kernel-v2 does
-//! not check that a recursive occurrence of the family carries the constructor's
-//! own parameters (`check_strict_positivity`, daoli-kernel-v2/src/env.rs); with
-//! the non-uniform `nest : (A : Type) → P Nat → P A` it accepts a closed term of
-//! an empty type (`lit_nonuniform_param_kernel_proves_empty_today`). wen-li
-//! refuses the family, so the two-key path is protected; a kernel-v2-only path
-//! is not. The assertion pins today's behaviour and must flip with the fix.
+//! They did not always agree, in either direction. After the kernel-v2 hardening,
+//! daoli-wen-li still compared the parameter arguments at a self-reference with the
+//! parameters up to conversion, where SPEC-0 rule 3.12 丁 is decided as literal; it
+//! accepted `mk : (A : Type) → I ((fun X => X) A)` (and the same redex in a
+//! recursive field under a binder) that kernel-v2 refuses. It now reads them as
+//! written (section "Parameters at a self-reference are compared as written"). And
+//! the referee compared an inductive's separately supplied signature with the
+//! arity only by definitional equality, where daoli-wen-li first checks it is a
+//! type (section "An inductive's separate signature is checked as a type").
+//!
+//! Until the kernel-v2 hardening of SPEC-0 §3, kernel-v2 read constructor types up to weak-head
+//! reduction where the ruling asks for a literal reading (section "The literal
+//! reading of a constructor type"), its ι left a family's universe parameters
+//! uninstantiated (section "ι at a concrete universe"), and it did not compare
+//! the parameter arguments of a recursive occurrence with the constructor's own
+//! parameters — a soundness defect: with the non-uniform
+//! `nest : (A : Type) → P Nat → P A` it accepted a closed term of an empty type
+//! (`lit_nonuniform_param_kernel_refuses_empty_proof`). Those assertions now say
+//! that both refuse (or both accept), with kernel-v2's error.
 //!
 //! Sensitivity (measured when the file was written, before the cases added for
 //! the literal reading): with kernel-v2's `src/check.rs` reverted to 5c66dc3d92^
@@ -184,6 +195,16 @@ impl U {
         self.tag += 1;
         let b = self.y.push_node(Xing::Ind { tag: self.tag, num_params, arity: a, ctor_tys: cs.into() });
         self.item(Role::Ti, univ, a, Body::Shown(b))
+    }
+    /// An inductive whose item signature `sig` is supplied separately from its arity
+    /// (`ind` uses the arity's own node as the signature).
+    fn ind_sig(&mut self, univ: u8, num_params: u16, sig: N, arity: N, ctors: Vec<N>) -> u16 {
+        let s = self.c(&sig);
+        let a = self.c(&arity);
+        let cs: Vec<Local> = ctors.iter().map(|t| self.c(t)).collect();
+        self.tag += 1;
+        let b = self.y.push_node(Xing::Ind { tag: self.tag, num_params, arity: a, ctor_tys: cs.into() });
+        self.item(Role::Ti, univ, s, Body::Shown(b))
     }
     fn def(&mut self, sig: N, val: N) -> u16 {
         self.def_u(0, sig, val)
@@ -1287,81 +1308,110 @@ fn case_item_index_is_after_prefix() {
 // The literal reading of a constructor type
 // ---------------------------------------------------------------------------
 //
-// The ruling: a constructor type is read as a literal Π-telescope, with no
-// reduction while reading it, and positivity is decided on that syntax: the
-// family may occur in a field's type only as the head of the final codomain of
-// that field's own literal telescope (parameters uniform). The stricter reading
-// wins; a checker that could read more must refuse the rest.
+// The ruling (SPEC-0 rules 3.2–3.5): a constructor type is read as a literal
+// Π-telescope, with no reduction while reading it, and positivity is decided on
+// that syntax: the family may occur in a field's type only as the head of the
+// final codomain of that field's own literal telescope, and every occurrence
+// carries the constructor's own parameter variables (uniform). The stricter
+// reading wins; a checker that could read more must refuse the rest.
 //
 // daoli-wen-li reads this way (src/inductive.rs, `admit_ctor` / `positivity` /
-// `self_app` / `mentions_self`). kernel-v2 does not yet: `split_all_pis` and
-// `check_strict_positivity` (daoli-kernel-v2/src/env.rs) weak-head normalise the
-// constructor type and each field type before looking, and the parameter
-// binders are compared up to conversion. So every case below where reduction
-// would erase, produce or hide the family is refused by wen-li and accepted by
-// kernel-v2. Each is asserted as today's behaviour; under the ruling the
-// kernel-v2 verdict is wrong (it should refuse) and the assertion on the kernel
-// side is meant to flip when kernel-v2 is brought to the literal reading.
+// `self_app` / `mentions_self`). kernel-v2 does too since its SPEC-0 §3
+// hardening (daoli-kernel-v2/src/env.rs: `split_all_pis` reads literal `Pi`
+// nodes only, `check_strict_positivity` looks at the unreduced field type,
+// `check_uniform_self_reference` compares parameters and levels literally, a
+// parameter domain may not mention the family). Before it, kernel-v2 weak-head
+// normalised the constructor type and each field type before looking and
+// accepted every case below; each now is refused by both. kernel-v2's error:
+// `NonPositiveInductive` when the family occurs outside the permitted position,
+// `CtorNotLiteral` when the constructor type is not a literal telescope ending
+// in a literal application of the family, `NonUniformInductive` when an
+// occurrence's parameters (or levels) are not the constructor's own.
 //
-// The last two cases are of another kind: kernel-v2 does not compare the
+// The last two cases were of another kind: kernel-v2 did not compare the
 // parameter arguments of a recursive occurrence with the constructor's
-// parameters at all, and that admits a closed proof of an empty type (a
-// soundness defect, not only a reading that differs).
+// parameters at all, and that admitted a closed proof of an empty type (a
+// soundness defect, not only a reading that differed).
 
 /// `K : Type` with the single constructor type `ctor`.
 fn kk_case(ctor: N) -> (CandidateZi<Xing>, u16) {
     case(|u| u.ind(0, 0, ty(), vec![ctor]))
 }
 
-/// Today's disagreement: wen-li refuses with `error` at the case item, kernel-v2
-/// accepts. Under the ruling kernel-v2 should refuse too.
-fn li_refuses_kernel_accepts(c: &CandidateZi<Xing>, item: u16, error: LiError) {
+/// Both refuse: wen-li with `error` at the case item, kernel-v2 with the error
+/// `kernel_err` computes from the item's kernel id and constructor ids.
+fn both_refuse(
+    c: &CandidateZi<Xing>,
+    item: u16,
+    error: LiError,
+    kernel_err: impl FnOnce(u32, &[u32]) -> KernelErrorV2,
+) {
     assert_eq!(wen_li(c), Err(Rejection { item: Some(ItemIdx(item)), error }), "daoli-wen-li");
-    let (k, _, _) = kernel(c, item);
-    assert_eq!(k, Ok(()), "kernel-v2 (today; the ruling says it should refuse)");
+    let (k, id, ctors) = kernel(c, item);
+    assert_eq!(k, Err(RefereeError::Kernel(kernel_err(id, &ctors))), "kernel-v2");
+}
+
+/// Both refuse; kernel-v2 because the family occurs outside the permitted
+/// position in constructor 0.
+fn both_refuse_nonpositive(c: &CandidateZi<Xing>, item: u16, error: LiError) {
+    both_refuse(c, item, error, |id, ctors| KernelErrorV2::NonPositiveInductive { ind_id: id, ctor_id: ctors[0] });
+}
+
+/// Both refuse; kernel-v2 because constructor 0's type is not a literal
+/// telescope ending in a literal application of the family.
+fn both_refuse_not_literal(c: &CandidateZi<Xing>, item: u16, error: LiError) {
+    assert_eq!(wen_li(c), Err(Rejection { item: Some(ItemIdx(item)), error }), "daoli-wen-li");
+    let (k, _, ctors) = kernel(c, item);
+    assert!(
+        matches!(&k, Err(RefereeError::Kernel(KernelErrorV2::CtorNotLiteral { id, .. })) if *id == ctors[0]),
+        "kernel-v2: {k:?}"
+    );
 }
 
 /// A β-redex that erases the family: `mk : ((fun T : Type => Nat) K) → K`.
+/// kernel-v2 accepted it before reading literally (it reduced the field to `Nat`).
 #[test]
 fn lit_field_redex_erasing_family() {
     let (c, i) = kk_case(arr(ap(lam("T", ty(), nat()), vec![s()]), s()));
-    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
+    both_refuse_nonpositive(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
 }
 
 /// A `let` that erases the family: `mk : (let X : Type := K in Nat) → K`.
 #[test]
 fn lit_field_let_erasing_family() {
     let (c, i) = kk_case(arr(let_("X", ty(), s(), nat()), s()));
-    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
+    both_refuse_nonpositive(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
 }
 
 /// A β-redex that reduces *to* the family: `mk : ((fun T : Type => T) K) → K`
-/// (kernel-v2 reads the field as recursive).
+/// (kernel-v2 used to read the field as recursive).
 #[test]
 fn lit_field_redex_reducing_to_family() {
     let (c, i) = kk_case(arr(ap(lam("T", ty(), v("T")), vec![s()]), s()));
-    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
+    both_refuse_nonpositive(&c, i, LiError::NonPositive { ctor: 0, field: 0 });
 }
 
 /// A parameter binder whose domain names the family inside a redex:
 /// `P (A : Type) : Type`, `mk : (A : (fun T : Type → Type => Type) P) → P A`.
+/// wen-li: the parameter domain is not the arity's; kernel-v2: a parameter
+/// domain may not mention the family (it used to compare up to conversion).
 #[test]
 fn lit_param_domain_redex() {
     let (c, i) = case(|u| {
         let dom = ap(lam("T", arr(ty(), ty()), ty()), vec![s()]);
         u.ind(0, 1, arr(ty(), ty()), vec![pi("A", dom, ap(s(), vec![v("A")]))])
     });
-    li_refuses_kernel_accepts(&c, i, LiError::CtorParamMismatch { ctor: 0, param: 0 });
+    both_refuse_nonpositive(&c, i, LiError::CtorParamMismatch { ctor: 0, param: 0 });
 }
 
 /// The constructor type is not a literal telescope:
 /// `mk : let A : Type := Nat in (A → K)`. wen-li walks the literal Π-telescope,
-/// finds none and refuses the return (`BadCtorReturn`; it did so before this
-/// change as well); kernel-v2 ζ-reduces and accepts a one-field constructor.
+/// finds none and refuses the return (`BadCtorReturn`); kernel-v2 now does the
+/// same (`CtorNotLiteral`; it used to ζ-reduce and accept a one-field constructor).
 #[test]
 fn lit_ctor_type_under_let() {
     let (c, i) = kk_case(let_("A", ty(), nat(), arr(v("A"), s())));
-    li_refuses_kernel_accepts(&c, i, LiError::BadCtorReturn);
+    both_refuse_not_literal(&c, i, LiError::BadCtorReturn);
 }
 
 /// The final codomain is a redex that reduces to the family:
@@ -1369,7 +1419,7 @@ fn lit_ctor_type_under_let() {
 #[test]
 fn lit_return_redex() {
     let (c, i) = kk_case(arr(nat(), ap(lam("T", ty(), v("T")), vec![s()])));
-    li_refuses_kernel_accepts(&c, i, LiError::BadCtorReturn);
+    both_refuse_not_literal(&c, i, LiError::BadCtorReturn);
 }
 
 /// `P (A : Type) : Type` with `mk : (A : Type) → A → P A` and the non-uniform
@@ -1387,54 +1437,54 @@ fn nonuniform_p(u: &mut U) -> u16 {
     )
 }
 
-/// The non-uniform family alone. wen-li refuses `nest`'s field (parameters are
-/// compared at every recursive occurrence). kernel-v2 accepts it today:
-/// `check_strict_positivity` (daoli-kernel-v2/src/env.rs) checks the argument
-/// count and that no argument names the family, keeps `args[num_params..]` as
-/// the indices, and never compares `args[..num_params]` with the constructor's
-/// parameters. Under the law kernel-v2 must refuse (see the next case for why
-/// this is a soundness defect, not only a disagreement).
+fn is_nonuniform_at(k: &Result<(), RefereeError>, id: u32, ctor: u32) -> bool {
+    matches!(k, Err(RefereeError::Kernel(KernelErrorV2::NonUniformInductive { ind_id, ctor_id, .. }))
+        if *ind_id == id && *ctor_id == ctor)
+}
+
+/// The non-uniform family alone. Both refuse `nest`: wen-li compares the
+/// parameters at every recursive occurrence; kernel-v2's
+/// `check_uniform_self_reference` (daoli-kernel-v2/src/env.rs) now requires them
+/// to be literally the constructor's parameter variables. Before, kernel-v2
+/// checked only the argument count and that no argument names the family, and
+/// accepted it (see the next case for why that was a soundness defect).
 #[test]
 fn lit_nonuniform_param_at_recursive_occurrence() {
     let (c, i) = case(nonuniform_p);
-    li_refuses_kernel_accepts(&c, i, LiError::NonPositive { ctor: 1, field: 0 });
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(i)), error: LiError::NonPositive { ctor: 1, field: 0 } }),
+        "daoli-wen-li"
+    );
+    let (k, id, ctors) = kernel(&c, i);
+    assert!(is_nonuniform_at(&k, id, ctors[1]), "kernel-v2: {k:?}");
 }
 
 /// The soundness consequence of the previous case. With `E : Type` empty,
 /// `e : E := P.rec.{1} E (fun _ => E) (fun a => a) (fun x ih => ih) (nest E (mk Nat zero))`.
 /// Every expected minor type β-reduces to `E` (the IH for `x : P Nat` gets the
 /// motive of `P E`, because the recursor was synthesised from the uniform
-/// telescope), so kernel-v2 accepts a closed inhabitant of an empty type.
-/// wen-li refuses the unit at `P`.
-///
-/// SOUNDNESS DEFECT in kernel-v2 (asserted as today's behaviour; it must flip):
-/// a kernel-v2-only path proves `E`. The two-key path is protected only because
-/// wen-li refuses `P`. The fix belongs to kernel-v2: compare the parameter
-/// arguments of a recursive occurrence with the constructor's parameter
-/// variables (and require the family's own level parameters there).
+/// telescope), so kernel-v2 used to accept a closed inhabitant of an empty type
+/// on a kernel-v2-only path. Both now refuse the unit at `P`: kernel-v2 with
+/// `NonUniformInductive` (and, independently, its synthesised recursor type
+/// would no longer type-check: SPEC-0 rule 3.10).
 #[test]
-fn lit_nonuniform_param_kernel_proves_empty_today() {
-    let (c, p, d) = nonuniform_empty_case(false);
+fn lit_nonuniform_param_kernel_refuses_empty_proof() {
+    let (c, p, d) = nonuniform_empty_case();
     assert_eq!(
         wen_li(&c),
         Err(Rejection { item: Some(ItemIdx(p)), error: LiError::NonPositive { ctor: 1, field: 0 } }),
         "daoli-wen-li"
     );
+    let (kp, pid, pctors) = kernel(&c, p);
+    assert!(is_nonuniform_at(&kp, pid, pctors[1]), "kernel-v2 at P: {kp:?}");
     let (k, _, _) = kernel(&c, d);
-    assert_eq!(k, Ok(()), "kernel-v2 (today: a closed proof of an empty type; a soundness defect)");
-    // Control: the same term at the signature `Nat` is refused by kernel-v2, so
-    // the acceptance above is a real type check of `: E`, not a skipped item.
-    let (c, _, d) = nonuniform_empty_case(true);
-    let (k, _, _) = kernel(&c, d);
-    assert!(
-        matches!(&k, Err(RefereeError::Kernel(KernelErrorV2::TypeMismatch { .. }))),
-        "kernel-v2 control: {k:?}"
-    );
+    assert!(is_nonuniform_at(&k, pid, pctors[1]), "kernel-v2 at the definition: {k:?}");
 }
 
-/// The unit of the case above: `E`, `P`, then the definition (at signature `E`,
-/// or at `Nat` for the control). Returns the unit, `P`'s item and the definition's.
-fn nonuniform_empty_case(sig_nat: bool) -> (CandidateZi<Xing>, u16, u16) {
+/// The unit of the case above: `E`, `P`, then the definition at signature `E`.
+/// Returns the unit, `P`'s item and the definition's.
+fn nonuniform_empty_case() -> (CandidateZi<Xing>, u16, u16) {
     let mut u = prefix();
     let e = u.ind(0, 0, ty(), vec![]);
     let p = nonuniform_p(&mut u);
@@ -1451,12 +1501,12 @@ fn nonuniform_empty_case(sig_nat: bool) -> (CandidateZi<Xing>, u16, u16) {
             major,
         ],
     );
-    let d = u.def(if sig_nat { nat() } else { ee() }, val);
+    let d = u.def(ee(), val);
     (u.close(), p, d)
 }
 
 // ---------------------------------------------------------------------------
-// ι at a concrete universe: kernel-v2 leaves the family's level parameters in
+// ι at a concrete universe: the family's level parameters are instantiated
 // ---------------------------------------------------------------------------
 
 /// The universe-polymorphic family of the iota-levels cases. With `dom` the
@@ -1703,13 +1753,14 @@ const HU_DOM: Hu = Hu { dom: true, idx: false };
 const HU_IDX: Hu = Hu { dom: false, idx: true };
 const HU_NONE: Hu = Hu { dom: false, idx: false };
 
-/// The valid reflexivity proof at `H.{0}` in a monomorphic theorem. This is what
-/// both checkers should do; kernel-v2 does not (see the next test).
+/// The valid reflexivity proof at `H.{0}` in a monomorphic theorem, accepted by
+/// both. kernel-v2 used to refuse it (`TypeMismatch`): its ι instantiated the
+/// stored IH index terms and inner binder domains of a recursive field with term
+/// variables only, so the reduct of `H.rec.{1,0}` still said `Sort (Param 0)`.
+/// It now substitutes the family's level arguments (the recursor's, without the
+/// motive level) into them too (SPEC-0 rule 3.9; daoli-kernel-v2/src/check.rs,
+/// `try_iota_reduce`).
 #[test]
-#[ignore = "known defect: kernel-v2 ι (daoli-kernel-v2/src/check.rs:330 and :342) instantiates the stored \
-            target indices and inner binder domains of a recursive field with `instantiate_prefix`, \
-            which substitutes term variables only; the family's universe parameters are never \
-            replaced by the recursor's levels, so the reduct of `H.rec.{1,0}` still says `Sort u`"]
 fn u_iota_at_concrete_universe_both_accept() {
     for hu in [HU_BOTH, HU_DOM, HU_IDX] {
         let (c, i) = u_case(hu, false, false);
@@ -1717,33 +1768,11 @@ fn u_iota_at_concrete_universe_both_accept() {
     }
 }
 
-/// Today's verdicts on the same valid proofs: wen-li accepts; kernel-v2 refuses it
-/// as a type mismatch, whether `Sort u` sits only in the inner binder domain
-/// (`HU_DOM`), only in the target index (`HU_IDX`) or in both. The kernel's
-/// reduct carries `Sort (Param 0)`, a level parameter of `H`, into a context
-/// where it means nothing (or something else), and `Sort (Param 0)` is not
-/// `Sort 0`. This is a completeness defect (a valid proof without a second
-/// receipt); no false statement was found that it makes kernel-v2 accept: every
-/// false variant below is refused by both, and a user term that names the
-/// wrong level does not type-check.
-#[test]
-fn u_iota_at_concrete_universe_kernel_defect_today() {
-    for hu in [HU_BOTH, HU_DOM, HU_IDX] {
-        let (c, i) = u_case(hu, false, false);
-        assert_eq!(wen_li(&c), Ok(()), "daoli-wen-li");
-        let (k, _, _) = kernel(&c, i);
-        assert!(
-            matches!(&k, Err(RefereeError::Kernel(KernelErrorV2::TypeMismatch { detail }))
-                if detail == "closed term type mismatch"),
-            "kernel-v2 (known defect): {k:?}"
-        );
-    }
-}
-
-/// Controls for the defect: with no `Sort u` in the stored terms (`HU_NONE`) both
-/// accept at the concrete universe; and at `H.{u}` inside a theorem whose own level
-/// parameter 0 is that `u`, the leftover `Param 0` happens to name the right level,
-/// so both accept every variant (this is why a polymorphic test does not see it).
+/// Controls: with no `Sort u` in the stored terms (`HU_NONE`) both accept at the
+/// concrete universe; and at `H.{u}` inside a theorem whose own level parameter 0
+/// is that `u` both accept every variant (there the old, uninstantiated `Param 0`
+/// happened to name the right level, which is why a polymorphic test did not see
+/// the defect).
 #[test]
 fn u_iota_controls_accepted_by_both() {
     let (c, i) = u_case(HU_NONE, false, false);
@@ -1828,4 +1857,207 @@ fn x_same_type_capture_as_theorems() {
 fn x_wrong_ih_index_statement_ill_typed() {
     let (c, i) = tsz_wrong_ih_case();
     both_ill_typed(&c, i);
+}
+
+// ---------------------------------------------------------------------------
+// Parameters at a self-reference are compared as written (SPEC-0 rule 3.12 丁)
+// ---------------------------------------------------------------------------
+//
+// The ruling: where the family names itself (the conclusion and every recursive
+// occurrence, also under the inner binders of a function-typed field), its parameter
+// arguments are exactly the constructor's parameter variables in order, compared as
+// written, not up to conversion. daoli-wen-li used to evaluate the argument and
+// compare it with the parameter by conversion, and accepted both cases below where
+// kernel-v2 refused (the two checkers disagreed). `a := (fun X : Type => X) A`.
+
+/// `I (A : Type) : Type` with the given constructor types.
+fn one_param_case(ctors: Vec<N>) -> (CandidateZi<Xing>, u16) {
+    case(|u| u.ind(0, 1, arr(ty(), ty()), ctors))
+}
+
+fn redex_a() -> N {
+    ap(lam("X", ty(), v("X")), vec![v("A")])
+}
+
+/// The conclusion: `mk : (A : Type) → I ((fun X => X) A)`.
+#[test]
+fn lit_conclusion_param_redex_refused_by_both() {
+    let (c, i) = one_param_case(vec![pi("A", ty(), ap(s(), vec![redex_a()]))]);
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(i)), error: LiError::BadCtorReturn }),
+        "daoli-wen-li"
+    );
+    let (k, id, ctors) = kernel(&c, i);
+    assert!(is_nonuniform_at(&k, id, ctors[0]), "kernel-v2: {k:?}");
+}
+
+/// A recursive field under a binder: `mk : (A : Type) → (Nat → I ((fun X => X) A)) → I A`.
+#[test]
+fn lit_recursive_field_param_redex_under_binder_refused_by_both() {
+    let (c, i) =
+        one_param_case(vec![pi("A", ty(), arr(arr(nat(), ap(s(), vec![redex_a()])), ap(s(), vec![v("A")])))]);
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(i)), error: LiError::NonPositive { ctor: 0, field: 0 } }),
+        "daoli-wen-li"
+    );
+    let (k, id, ctors) = kernel(&c, i);
+    assert!(is_nonuniform_at(&k, id, ctors[0]), "kernel-v2: {k:?}");
+}
+
+/// Controls: the same two shapes with the parameter variable itself are accepted by both.
+#[test]
+fn lit_literal_param_controls_accepted_by_both() {
+    let (c, i) = one_param_case(vec![
+        pi("A", ty(), ap(s(), vec![v("A")])),
+        pi("A", ty(), arr(arr(nat(), ap(s(), vec![v("A")])), ap(s(), vec![v("A")]))),
+    ]);
+    both_accept(&c, i);
+}
+
+/// `I (A B : Type) : Type` with the given constructor types.
+fn two_param_case(ctors: Vec<N>) -> (CandidateZi<Xing>, u16) {
+    case(|u| u.ind(0, 2, arr(ty(), arr(ty(), ty())), ctors))
+}
+
+/// The wrong de Bruijn index under an inner binder: in the recursive field
+/// `(n : Nat) → I B A` every argument is a variable in scope and the occurrence is
+/// well-typed, but the parameters are `B, A` where the constructor's are `A, B` (under the
+/// binder `n`, `A` is index 2 and `B` index 1, so the field carries `Var 1, Var 2` where
+/// `Var 2, Var 1` is required). This exercises daoli-wen-li's index arithmetic for the
+/// literal parameters under an inner binder negatively. (The binder is `Nat`, not `Type`,
+/// so the field stays in `Type` and the family's own universe check does not fire first.)
+#[test]
+fn lit_wrong_variable_under_inner_binder_refused_by_both() {
+    let (c, i) = two_param_case(vec![pi(
+        "A",
+        ty(),
+        pi("B", ty(), arr(pi("n", nat(), ap(s(), vec![v("B"), v("A")])), ap(s(), vec![v("A"), v("B")]))),
+    )]);
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(i)), error: LiError::NonPositive { ctor: 0, field: 0 } }),
+        "daoli-wen-li"
+    );
+    let (k, id, ctors) = kernel(&c, i);
+    assert!(is_nonuniform_at(&k, id, ctors[0]), "kernel-v2: {k:?}");
+}
+
+/// The conclusion with the parameters swapped: `mk : (A B : Type) → I B A`.
+#[test]
+fn lit_swapped_params_in_conclusion_refused_by_both() {
+    let (c, i) = two_param_case(vec![pi("A", ty(), pi("B", ty(), ap(s(), vec![v("B"), v("A")])))]);
+    assert_eq!(
+        wen_li(&c),
+        Err(Rejection { item: Some(ItemIdx(i)), error: LiError::BadCtorReturn }),
+        "daoli-wen-li"
+    );
+    let (k, id, ctors) = kernel(&c, i);
+    assert!(is_nonuniform_at(&k, id, ctors[0]), "kernel-v2: {k:?}");
+}
+
+/// Control: the correctly shifted field `(n : Nat) → I A B` is accepted by both.
+#[test]
+fn lit_shifted_params_under_inner_binder_accepted_by_both() {
+    let (c, i) = two_param_case(vec![pi(
+        "A",
+        ty(),
+        pi("B", ty(), arr(pi("n", nat(), ap(s(), vec![v("A"), v("B")])), ap(s(), vec![v("A"), v("B")]))),
+    )]);
+    both_accept(&c, i);
+}
+
+// ---------------------------------------------------------------------------
+// An inductive's separate signature is checked as a type
+// ---------------------------------------------------------------------------
+//
+// An inductive item carries its signature apart from the arity in its body.
+// daoli-wen-li checks that signature is a type and then that it is convertible with
+// the arity. The referee submitted only the arity to kernel-v2 and compared the
+// signature with it by definitional equality, which can erase an ill-typed part: a
+// signature `let x : Nat := Type in Type` ζ-reduces to the arity `Type` though the
+// `let` binds a value of the wrong type. The referee now checks the signature as a
+// closed type first.
+
+/// `K : Type` (one constructor `mk : K`) whose signature is `let x : Nat := Type in Type`,
+/// and `d : Type := K` after it. Returns the unit, `K`'s item and `d`'s.
+fn ill_typed_sig_case(sig: N) -> (CandidateZi<Xing>, u16, u16) {
+    let mut u = prefix();
+    let kk = u.ind_sig(0, 0, sig, ty(), vec![s()]);
+    let d = u.def(ty(), N::I(kk, vec![]));
+    (u.close(), kk, d)
+}
+
+#[test]
+fn sig_ill_typed_let_refused_by_both() {
+    let (c, kk, d) = ill_typed_sig_case(let_("x", nat(), ty(), ty()));
+    assert_eq!(wen_li(&c), Err(Rejection { item: Some(ItemIdx(kk)), error: LiError::TypeMismatch }), "daoli-wen-li");
+    for root in [kk, d] {
+        let (k, id, _) = kernel(&c, root);
+        if root == kk {
+            assert_eq!(k, Err(RefereeError::SignatureMismatch { id }), "kernel-v2 at K");
+        } else {
+            assert!(matches!(k, Err(RefereeError::SignatureMismatch { .. })), "kernel-v2 at d: {k:?}");
+        }
+    }
+}
+
+/// Control: a well-typed signature that differs from the arity only by a ζ-redex
+/// (`let x : Nat := zero in Type`) is accepted by both.
+#[test]
+fn sig_well_typed_let_accepted_by_both() {
+    let (c, kk, d) = ill_typed_sig_case(let_("x", nat(), zero(), ty()));
+    both_accept(&c, kk);
+    both_accept(&c, d);
+}
+
+// ---------------------------------------------------------------------------
+// Implementation limits: "unsupported", not a verdict (SPEC-0 §2.3, rule 2.5)
+// ---------------------------------------------------------------------------
+//
+// A difference here is not a disagreement between the checkers: an outcome of
+// "unsupported" says nothing about whether the input is right.
+
+/// An empty family in `Sort (succ^256 0)`. kernel-v2 admits it; daoli-wen-li's
+/// level-depth cap of 256 gives `LevelTooDeep`, which SPEC-0 §2.3 classes as
+/// "unsupported" (an implementation limit), not as a refusal. The referee's
+/// linearizer has a cap of its own and stops before kernel-v2 sees the unit
+/// (also "unsupported"), so kernel-v2's verdict is taken on the declaration directly.
+#[test]
+fn unsupported_deep_level_is_not_a_disagreement() {
+    use daoli_kernel_v2 as k2;
+    let mut l = Level::Zero;
+    let mut kl = k2::Level::Zero;
+    for _ in 0..256 {
+        l = Level::succ(l);
+        kl = k2::Level::succ(kl);
+    }
+    let (c, i) = case(|u| u.ind(0, 0, N::S(l), vec![]));
+    // The cap is applied to the unit's levels before any item is read: no item is named.
+    assert_eq!(wen_li(&c), Err(Rejection { item: None, error: LiError::LevelTooDeep }), "daoli-wen-li");
+
+    let mut st = Store::new(NoLaw);
+    let face = st.commit(Delta::Ning(c), &mut Fuel::new(FUEL)).expect("commit (no law)").face;
+    assert!(
+        matches!(linearize(&st, &[face], None), Err(RefereeError::LevelTooDeep { item, .. }) if item == ItemIdx(i)),
+        "referee linearizer"
+    );
+
+    let mut env = k2::Env::new();
+    let decl = k2::DeclInputV2::Inductive(k2::InductiveInputV2 {
+        id: 1,
+        name: "Deep".into(),
+        level_params: 0,
+        level_constraints: vec![],
+        taint: k2::WallTaint::pure_s1(),
+        precond: k2::PrecondHeader::top(),
+        stratum: None,
+        num_params: 0,
+        ty: k2::Term::Sort(kl),
+        ctors: vec![],
+        rec_id: 2,
+        rec_name: "Deep.rec".into(),
+    });
+    assert_eq!(env.add_decl(decl, &mut k2::KernelBudget::default()), Ok(()), "kernel-v2");
 }

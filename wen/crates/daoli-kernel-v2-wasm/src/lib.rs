@@ -19,8 +19,8 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_kernel_v2::{
-    decode_dcert_v2, export_v2_to_lean4, export_v2_with_analysis_imports, verify_dcert_v2, Env,
-    KernelBudget, KernelErrorV2, WallTaint, DCERT_V2_VERSION,
+    decode_dcert_v2, env_root_pure_badge, export_v2_to_lean4, export_v2_with_analysis_imports,
+    verify_dcert_v2, Env, KernelBudget, KernelErrorV2, WallTaint, DCERT_V2_VERSION,
 };
 
 fn escape_json_str(out: &mut String, s: &str) {
@@ -117,6 +117,13 @@ pub fn verify_dcert_json(cert_bytes: &[u8], goal_bytes: &[u8]) -> Vec<u8> {
         } else {
             "false"
         });
+        // The kernel's one answer to "is this a pure 理 [S1] result?" (cone included).
+        out.push_str(",\"pure_badge\":");
+        out.push_str(if verified.is_pure_badge() {
+            "true"
+        } else {
+            "false"
+        });
         out.push_str(",\"wall_taint\":");
         push_taint_json(&mut out, verified.root_taint);
         out.push_str(",\"decl_count\":");
@@ -164,6 +171,14 @@ pub fn verify_dcert_json(cert_bytes: &[u8], goal_bytes: &[u8]) -> Vec<u8> {
     });
     out.push_str(",\"uses_host_analysis\":");
     out.push_str(if root.uses_host_analysis {
+        "true"
+    } else {
+        "false"
+    });
+    // Scanned on a fresh budget so that `steps_used` below reports verification alone.
+    let mut badge_budget = KernelBudget::default();
+    out.push_str(",\"pure_badge\":");
+    out.push_str(if env_root_pure_badge(&env, root.id, &mut badge_budget) {
         "true"
     } else {
         "false"
@@ -239,6 +254,13 @@ pub fn export_lean4_analysis_json(cert_bytes: &[u8]) -> Vec<u8> {
     out.push_str(&format!("{}", bundle.root_id));
     out.push_str(",\"pure_s1\":true,\"uses_host_analysis\":");
     out.push_str(if uses_host_analysis { "true" } else { "false" });
+    let mut badge_budget = KernelBudget::default();
+    out.push_str(",\"pure_badge\":");
+    out.push_str(if env_root_pure_badge(&env, bundle.root_id, &mut badge_budget) {
+        "true"
+    } else {
+        "false"
+    });
     out.push_str(",\"sha256\":");
     escape_json_str(&mut out, &sha_hex);
     out.push_str(",\"lean4_source\":");
@@ -564,11 +586,13 @@ mod tests {
         assert!(v_ok.contains("\"ok\":true"), "{v_ok}");
         assert!(v_ok.contains("\"goal_bound\":true"), "{v_ok}");
         assert!(v_ok.contains("\"pure_s1\":true"), "{v_ok}");
+        assert!(v_ok.contains("\"pure_badge\":true"), "{v_ok}");
 
         // 2. Cert-only verification succeeds
         let v_cert = String::from_utf8(verify_dcert_json(&cert, &[])).unwrap();
         assert!(v_cert.contains("\"ok\":true"), "{v_cert}");
         assert!(v_cert.contains("\"goal_bound\":false"), "{v_cert}");
+        assert!(v_cert.contains("\"pure_badge\":true"), "{v_cert}");
 
         // 3. Pure S1 Lean 4 export succeeds with `import Init` and 0 axioms
         let l_ok = String::from_utf8(export_lean4_json(&cert)).unwrap();
@@ -608,6 +632,7 @@ mod tests {
         let v_s2 = String::from_utf8(verify_dcert_json(&s2_cert, &s2_goal)).unwrap();
         assert!(v_s2.contains("\"ok\":true"), "{v_s2}");
         assert!(v_s2.contains("\"pure_s1\":false"), "{v_s2}");
+        assert!(v_s2.contains("\"pure_badge\":false"), "{v_s2}");
         let l_s2 = String::from_utf8(export_lean4_json(&s2_cert)).unwrap();
         assert!(l_s2.contains("\"ok\":false"), "{l_s2}");
         assert!(l_s2.contains("E-EXPORT-TAINTED"), "{l_s2}");
@@ -860,6 +885,9 @@ mod tests {
         let v = String::from_utf8(verify_dcert_json(&cert, &[])).unwrap();
         assert!(v.contains("\"ok\":true"), "{v}");
         assert!(v.contains("\"uses_host_analysis\":true"), "{v}");
+        // Pure taint at the root, yet not a pure result: the badge says so.
+        assert!(v.contains("\"pure_s1\":true"), "{v}");
+        assert!(v.contains("\"pure_badge\":false"), "{v}");
 
         let strict_export = String::from_utf8(export_lean4_json(&cert)).unwrap();
         assert!(strict_export.contains("\"ok\":false"), "{strict_export}");
@@ -867,6 +895,58 @@ mod tests {
 
         let analysis_export = String::from_utf8(export_lean4_analysis_json(&cert)).unwrap();
         assert!(analysis_export.contains("\"ok\":true"), "{analysis_export}");
+        assert!(analysis_export.contains("\"pure_badge\":false"), "{analysis_export}");
         assert!(analysis_export.contains("Dao.Analysis.Dynamics.smoothStepDescent"), "{analysis_export}");
+    }
+
+    /// A pure root reaches a host bridge only through its refinement parent
+    /// (`PrecondHeader::refines_decl`). The cone behind all three outputs follows that
+    /// edge, as admission does: no pure badge, and the strict export refuses.
+    #[test]
+    fn refinement_parent_host_bridge_wasm_json_honesty() {
+        let mut budget = KernelBudget::default();
+        let bundle = CertBundleV2 {
+            root_id: 2,
+            decls: vec![
+                DeclInputV2::HostAnalysisBridge {
+                    id: 1,
+                    name: String::from("smoothBridgeProp"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::top(),
+                    stratum: None,
+                    ty: Term::prop(),
+                    host_module: String::from("Dao.Analysis.Dynamics"),
+                    host_theorem: String::from("Dao.Analysis.Dynamics.smoothStepDescent"),
+                    axiom_profile: String::from("mathlib_classical_standard"),
+                },
+                DeclInputV2::Def {
+                    id: 2,
+                    name: String::from("viaParent"),
+                    level_params: 0,
+                    level_constraints: vec![],
+                    taint: WallTaint::pure_s1(),
+                    precond: PrecondHeader::refining(1, PrecondExpr::Top),
+                    stratum: None,
+                    ty: Term::type0(),
+                    val: Term::prop(),
+                    transparent: true,
+                },
+            ],
+        };
+        let cert = encode_dcert_v2(&bundle, &mut budget).unwrap();
+        let v = String::from_utf8(verify_dcert_json(&cert, &[])).unwrap();
+        assert!(v.contains("\"ok\":true"), "{v}");
+        assert!(v.contains("\"pure_s1\":true"), "{v}");
+        assert!(v.contains("\"uses_host_analysis\":false"), "{v}");
+        assert!(v.contains("\"pure_badge\":false"), "{v}");
+
+        let strict_export = String::from_utf8(export_lean4_json(&cert)).unwrap();
+        assert!(strict_export.contains("\"ok\":false"), "{strict_export}");
+        assert!(strict_export.contains("E-EXPORT-HOST-AXIOMS"), "{strict_export}");
+
+        let analysis_export = String::from_utf8(export_lean4_analysis_json(&cert)).unwrap();
+        assert!(analysis_export.contains("\"pure_badge\":false"), "{analysis_export}");
     }
 }

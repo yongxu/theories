@@ -229,18 +229,32 @@ impl<'a, 'f> Li<'a, 'f> {
         let Some(args) = self.self_app(key, node, p + m)? else {
             return Err(LiError::BadCtorReturn);
         };
-        for (&a, x) in args.iter().zip(&params) {
-            let a_val = self.eval_in(&cx, a)?;
-            if !self.conv(cx.depth, a_val, x.clone())? {
-                return Err(LiError::BadCtorReturn);
-            }
+        if !self.literal_params(key, &args[..p], cx.depth)? {
+            return Err(LiError::BadCtorReturn);
         }
         Ok((CtorInfo { fields, rec }, all_prop))
     }
 
+    /// SPEC-0 rule 3.12 丁: at a self-reference, the parameter arguments are exactly the
+    /// constructor's parameter variables in order, compared as written (not up to
+    /// conversion). At binder depth `depth` (the parameters bound at depths `0 .. p`),
+    /// parameter `i` is the de Bruijn index `depth - 1 - i`. `SelfInd` carries no level
+    /// arguments, so its levels are the family's own by construction.
+    fn literal_params(&mut self, key: Key, args: &[Local], depth: u32) -> R<bool> {
+        for (i, &a) in args.iter().enumerate() {
+            let want = depth.checked_sub(1 + i as u32);
+            match self.node(key.seg, a)? {
+                Xing::Var(j) if Some(u32::from(j)) == want => {}
+                _ => return Ok(false),
+            }
+        }
+        Ok(true)
+    }
+
     /// Strict positivity of a field type, read as written (no reduction):
     /// `Some(k)` for a recursive field whose literal telescope is
-    /// `Π (b₁ … b_k), SelfInd params indices` (parameters uniform); `None` for a
+    /// `Π (b₁ … b_k), SelfInd params indices` (the parameters literally the
+    /// constructor's parameter variables, see [`Self::literal_params`]); `None` for a
     /// field in which `SelfInd` does not occur at all. Any other occurrence of the
     /// family — in a binder domain, in an argument, inside a redex or under a
     /// `let` that evaluation would erase — is a refusal.
@@ -275,11 +289,8 @@ impl<'a, 'f> Li<'a, 'f> {
         let Some(args) = self.self_app(key, node, n_args)? else {
             return Err(bad);
         };
-        for (&a, x) in args.iter().zip(params) {
-            let av = self.eval_in(&cx, a)?;
-            if !self.conv(cx.depth, av, x.clone())? {
-                return Err(bad);
-            }
+        if !self.literal_params(key, &args[..params.len()], cx.depth)? {
+            return Err(bad);
         }
         Ok(Some(k))
     }

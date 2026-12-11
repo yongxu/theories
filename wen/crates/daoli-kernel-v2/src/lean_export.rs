@@ -396,6 +396,9 @@ fn collect_term_consts(
     Ok(())
 }
 
+/// The transitive cone of `root_id`: every declaration reached through types, bodies, the
+/// members of inductive families, and refinement parents (`PrecondHeader::refines_decl`, the
+/// edge admission follows too). The pure badge and the Lean export both read this one cone.
 pub(crate) fn collect_cone(
     env: &Env,
     root_id: ConstId,
@@ -408,6 +411,11 @@ pub(crate) fn collect_cone(
 
     while let Some(id) = work.pop() {
         let decl = env.get(id).ok_or(KernelErrorV2::UnknownConst { id })?;
+        if let Some(parent) = decl.precond.refines_decl {
+            if seen.insert(parent) {
+                work.push(parent);
+            }
+        }
         collect_term_consts(&decl.ty, &mut seen, &mut work, budget)?;
         match &decl.kind {
             DeclKindV2::Def { val, .. } => {

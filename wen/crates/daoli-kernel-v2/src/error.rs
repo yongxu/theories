@@ -56,6 +56,13 @@ pub enum KernelErrorV2 {
     NotAFunction,
     NotASort,
     NonPositiveInductive { ind_id: ConstId, ctor_id: ConstId },
+    /// An occurrence of the family whose parameter arguments are not exactly the
+    /// constructor's own parameter variables in order, or whose level arguments are not
+    /// exactly the family's own level parameters in order (SPEC-0 rule 3.4).
+    NonUniformInductive { ind_id: ConstId, ctor_id: ConstId, detail: String },
+    /// A constructor type that is not a literal Π-telescope ending in a literal
+    /// application of the family (SPEC-0 rule 3.2): nothing is reduced while reading it.
+    CtorNotLiteral { id: ConstId, detail: String },
     LargeElimForbidden { ind_id: ConstId },
     InvalidInductive { id: ConstId, detail: String },
     InvalidCtor { id: ConstId, detail: String },
@@ -106,6 +113,8 @@ impl KernelErrorV2 {
             Self::NotAFunction => "E-NOT-A-FUNCTION",
             Self::NotASort => "E-NOT-A-SORT",
             Self::NonPositiveInductive { .. } => "E-NON-POSITIVE-INDUCTIVE",
+            Self::NonUniformInductive { .. } => "E-NON-UNIFORM-INDUCTIVE",
+            Self::CtorNotLiteral { .. } => "E-CTOR-NOT-LITERAL",
             Self::LargeElimForbidden { .. } => "E-LARGE-ELIM-FORBIDDEN",
             Self::InvalidInductive { .. } => "E-INVALID-INDUCTIVE",
             Self::InvalidCtor { .. } => "E-INVALID-CTOR",

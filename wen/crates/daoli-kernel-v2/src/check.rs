@@ -247,6 +247,21 @@ pub fn whnf_with_ctx(
                             args_owned,
                         ));
                     }
+                    // The head unfolded (δ or ζ) to an application, e.g. `r := Nat.rec M z`
+                    // in `r s (succ n)`: rejoin the arguments and go on, so that ι is tried
+                    // on the whole spine `Nat.rec M z s (succ n)`.
+                    //
+                    // Termination: `head_whnf` is in weak-head normal form, so its own head is
+                    // neither a λ nor a `let`, nor a constant or let-bound variable that
+                    // unfolds. On the next turn the rejoined spine's head reduces to itself;
+                    // the loop then either fires β/ι (a genuine reduction, charged to the
+                    // budget as every other one) or returns. It cannot come back to this arm
+                    // with the same spine, since the head is now not an application. Every turn
+                    // charges a step, so the budget bounds the loop in any case.
+                    app @ Term::App(_, _) => {
+                        cur = Term::app_many(app, args_owned);
+                        continue;
+                    }
                     other => {
                         return Ok(Term::app_many(other, args_owned));
                     }
@@ -277,6 +292,17 @@ fn try_iota_reduce(
     if args.len() <= rec_info.major_arg_pos {
         return Ok(None);
     }
+    // The family's own level arguments: the recursor's, without the motive level when the
+    // eliminator is large (SPEC-0 rule 3.7). The stored IH index terms and inner binder
+    // domains name the family's level parameters and are instantiated with these (rule 3.9).
+    if rec_lvls.len() != decl.level_params as usize {
+        return Ok(None);
+    }
+    let ind_lvls: &[Level] = if rec_info.allows_large_elim {
+        &rec_lvls[1..]
+    } else {
+        rec_lvls
+    };
 
     let major_whnf = whnf_with_ctx(env, ctx, &args[rec_info.major_arg_pos], budget)?;
     let (ctor_head, ctor_args) = major_whnf.collect_app_spine();
@@ -325,9 +351,11 @@ fn try_iota_reduce(
         let mut prefix: Vec<Term> = Vec::with_capacity(num_params + rf.field_idx as usize);
         prefix.extend(args[..num_params].iter().cloned());
         prefix.extend(field_slice[..rf.field_idx as usize].iter().map(|t| (*t).clone()));
-        // Substitute params and earlier fields into target_indices (under the `k` inner binders).
+        // Substitute the family's levels, params and earlier fields into target_indices
+        // (under the `k` inner binders).
         for idx_term in &rf.target_indices {
-            let inst = instantiate_prefix(idx_term, k, &prefix, budget)?;
+            let lv = idx_term.subst_levels(ind_lvls, budget)?;
+            let inst = instantiate_prefix(&lv, k, &prefix, budget)?;
             ih = Term::app(ih, inst);
         }
         let mut major_call = field_val.shift(k, 0, budget)?;
@@ -339,7 +367,8 @@ fn try_iota_reduce(
         // Wrap in lambdas for higher-order recursive fields (k > 0).
         // The domain of inner binder `b_i` lives under the `i` binders before it.
         for (b_i, (role, dom_t)) in rf.binders.iter().enumerate().rev() {
-            let dom_inst = instantiate_prefix(dom_t, b_i as u32, &prefix, budget)?;
+            let dom_lv = dom_t.subst_levels(ind_lvls, budget)?;
+            let dom_inst = instantiate_prefix(&dom_lv, b_i as u32, &prefix, budget)?;
             ih = Term::lam(*role, dom_inst, ih);
         }
         result = Term::app(result, ih);

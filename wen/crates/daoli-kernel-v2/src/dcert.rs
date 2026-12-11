@@ -102,6 +102,18 @@ fn cone_is_pure_badge(env: &Env, root_id: ConstId, budget: &mut KernelBudget) ->
     true
 }
 
+/// The pure badge of `root_id` in an environment admitted without a goal frame (the same
+/// answer [`VerifiedCertV2::is_pure_badge`] gives after goal-bound verification): pure root
+/// taint, no host analysis at the root, and a pure cone. Fail-closed: an unknown root, or a
+/// scan that runs out of `budget`, is not pure. Run it on a fresh budget if the caller reports
+/// the verification's own step count.
+pub fn env_root_pure_badge(env: &Env, root_id: ConstId, budget: &mut KernelBudget) -> bool {
+    let Some(root) = env.get(root_id) else {
+        return false;
+    };
+    root.taint.is_pure_s1() && !root.uses_host_analysis && cone_is_pure_badge(env, root_id, budget)
+}
+
 // ============================================================================
 // Low-level lossless binary writer / reader
 // ============================================================================
@@ -1256,9 +1268,7 @@ pub fn verify_dcert_v2_against_goal(
         level_branches: 0,
         ..budget.clone()
     };
-    let pure_badge = root.taint.is_pure_s1()
-        && !root.uses_host_analysis
-        && cone_is_pure_badge(&env, root.id, &mut badge_budget);
+    let pure_badge = env_root_pure_badge(&env, root.id, &mut badge_budget);
 
     Ok(VerifiedCertV2 {
         root_id: root.id,

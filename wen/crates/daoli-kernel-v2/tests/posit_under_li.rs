@@ -272,3 +272,64 @@ fn host_bridge_cone_is_never_a_pure_badge() {
     let v = verify(vec![nat_decl(), host(nat.clone()), use_it], WallTaint::pure_s1(), nat).unwrap();
     assert!(v.root_taint.is_pure_s1() && v.uses_host_analysis && !v.is_pure_badge());
 }
+
+/// A pure `viaParent : Nat := Nat.zero` whose precondition refines `parent`.
+fn refining_def(parent: ConstId) -> DeclInputV2 {
+    DeclInputV2::Def {
+        id: ROOT,
+        name: "viaParent".into(),
+        level_params: 0,
+        level_constraints: vec![],
+        taint: WallTaint::pure_s1(),
+        precond: PrecondHeader::refining(parent, PrecondExpr::Top),
+        stratum: None,
+        ty: Term::const_simple(NAT),
+        val: Term::const_simple(NAT_ZERO),
+        transparent: true,
+    }
+}
+
+fn verify_refining(decls: Vec<DeclInputV2>, parent: ConstId) -> Result<VerifiedCertV2, KernelErrorV2> {
+    let mut b = KernelBudget::default();
+    let bundle = CertBundleV2 { root_id: ROOT, decls };
+    let goal = GoalFrameV2 {
+        root_id: ROOT,
+        expected_level_params: 0,
+        expected_taint: WallTaint::pure_s1(),
+        expected_precond: PrecondHeader::refining(parent, PrecondExpr::Top),
+        expected_ty: Term::const_simple(NAT),
+    };
+    let cb = encode_dcert_v2(&bundle, &mut b).unwrap();
+    let gb = encode_goal_v2(&goal, &mut b).unwrap();
+    verify_dcert_v2(&cb, &gb, &mut KernelBudget::default())
+}
+
+/// The cone behind the pure badge follows a declaration's refinement parent, as admission does:
+/// a definition whose own value is pure is not a pure badge when the declaration it refines is a
+/// host bridge or a tainted posit. The goal-bound and the goal-free badge agree.
+#[test]
+fn refinement_parent_is_in_the_badge_cone() {
+    let nat = Term::const_simple(NAT);
+    // A host bridge, reached only through the parent edge.
+    let decls = vec![nat_decl(), host(nat.clone()), refining_def(BRIDGE)];
+    let env = add_all(&decls).unwrap();
+    assert!(!env.get(ROOT).unwrap().uses_host_analysis);
+    assert!(!env_root_pure_badge(&env, ROOT, &mut KernelBudget::default()));
+    let v = verify_refining(decls, BRIDGE).unwrap();
+    assert!(v.root_taint.is_pure_s1());
+    assert!(!v.is_pure_badge());
+
+    // A tainted posit (验 [S2]) as the parent.
+    let decls = vec![nat_decl(), analogy("observedParent", WallTaint::s2(), nat.clone()), refining_def(BRIDGE)];
+    let env = add_all(&decls).unwrap();
+    assert!(!env_root_pure_badge(&env, ROOT, &mut KernelBudget::default()));
+    let v = verify_refining(decls, BRIDGE).unwrap();
+    assert!(v.root_taint.is_pure_s1());
+    assert!(!v.is_pure_badge());
+
+    // Control: a pure, inhabited parent leaves the badge pure.
+    let decls = vec![nat_decl(), analogy("pureParent", WallTaint::pure_s1(), nat.clone()), refining_def(BRIDGE)];
+    let env = add_all(&decls).unwrap();
+    assert!(env_root_pure_badge(&env, ROOT, &mut KernelBudget::default()));
+    assert!(verify_refining(decls, BRIDGE).unwrap().is_pure_badge());
+}
