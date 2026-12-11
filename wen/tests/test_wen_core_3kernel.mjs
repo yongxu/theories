@@ -35,7 +35,17 @@ const wasmPath = path.join(
   "release",
   "daoli_kernel_v2_wasm.wasm",
 );
-const BUNDLE_KEYS = ["master", "s2_firewall", "s3_firewall"];
+const BUNDLE_KEYS = ["master", "s2_walled_specimen", "s3_walled_specimen"];
+// C2-FIREWALL: two walled specimens (a 立封 datum standing on an observation 验 / a stance 愿, each
+// with one law citing it) must be refused by the pure export; the two boundary theorems, which are
+// theorems about the walls with complete proofs, must be exported and axiom-free.
+const WALLED_SPECIMENS = [
+  "observed_verdict_specimen",
+  "observed_verdict_specimen_bivalent",
+  "stance_target_specimen",
+  "stance_target_specimen_not_entailed",
+];
+const BOUNDARY_THEOREMS = ["finite_prefix_not_entails", "param_indep_not_entails"];
 
 function toolEnv(extra = {}) {
   const parts = (process.env.PATH || "").split(path.delimiter).filter(Boolean);
@@ -153,8 +163,21 @@ function main() {
     }
     assert(meta.bundles.master.root_name === "tier6_full_spine_master" && meta.bundles.master.pure_s1 === true,
       "master bundle must be pure-S1 tier6_full_spine_master");
-    assert(meta.bundles.s2_firewall.has_s2 === true && meta.bundles.s2_firewall.pure_s1 === false, "s2_firewall must carry S2");
-    assert(meta.bundles.s3_firewall.has_s3 === true && meta.bundles.s3_firewall.pure_s1 === false, "s3_firewall must carry S3");
+    assert(meta.bundles.s2_walled_specimen.has_s2 === true && meta.bundles.s2_walled_specimen.pure_s1 === false,
+      "s2_walled_specimen must carry S2");
+    assert(meta.bundles.s3_walled_specimen.has_s3 === true && meta.bundles.s3_walled_specimen.pure_s1 === false,
+      "s3_walled_specimen must carry S3");
+    // Fail-closed: exactly the walled specimens are left out of the pure export, each as Tainted.
+    assert(Array.isArray(meta.excluded), "meta.excluded missing");
+    const excludedNames = meta.excluded.map((e) => e.name).sort();
+    assert(JSON.stringify(excludedNames) === JSON.stringify([...WALLED_SPECIMENS].sort()),
+      `excluded ${JSON.stringify(excludedNames)} != walled specimens ${JSON.stringify(WALLED_SPECIMENS)}`);
+    assert(meta.excluded.every((e) => e.reason === "Tainted"), `excluded reasons ${JSON.stringify(meta.excluded)}`);
+    assert(meta.excluded_count === WALLED_SPECIMENS.length, `excluded_count=${meta.excluded_count}`);
+    // The boundary theorems are pure: key theorems, so Kernel 3 checks them axiom-free below.
+    for (const thm of BOUNDARY_THEOREMS) {
+      assert(meta.boundary_theorems.includes(thm) && meta.key_theorems.includes(thm), `${thm} not a key theorem`);
+    }
 
     // ---- Step C: Kernel 2 (zero-import WASM) -----------------------------------------------
     const wasmMod = new WebAssembly.Module(fs.readFileSync(wasmPath));
@@ -205,7 +228,8 @@ function main() {
     console.log(
       `[PASS] test_wen_core_3kernel | bundles=${BUNDLE_KEYS.length} (K1 Rust + K2 WASM, 0 imports, ` +
         `1-bit tamper rejected: ${tampered.error_code}) | lean exported_theorems=${meta.exported_theorem_count} ` +
-        `key_theorems_axiom_free=${meta.key_theorems.length}/${meta.key_theorems.length} | ` +
+        `key_theorems_axiom_free=${meta.key_theorems.length}/${meta.key_theorems.length} ` +
+        `(boundary theorems ${BOUNDARY_THEOREMS.length} in) | excluded=${meta.excluded_count} walled specimens | ` +
         `master ${m.root_name} ${m.bytes} B sha256=${m.sha256} | ` +
         `contracts=${meta.coalescence_nodes} earning=${meta.earning_nodes} terminal=${meta.terminal_nodes} ` +
         `cited_not_earning=${meta.cited_not_earning_nodes} opaque_barriers=${meta.opaque_barriers} | ` +

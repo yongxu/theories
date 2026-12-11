@@ -48,8 +48,15 @@ const CONTRACT_IDS: [&str; 24] = [
     "C3-MING-YU",
 ];
 
-/// The only theorems that may carry a taint other than pure `S1` (the two firewalls).
-const TAINTED_FIREWALLS: [&str; 2] = ["finite_prefix_not_entails", "param_indep_not_entails"];
+/// The only declarations that may carry a taint other than pure `S1`: the walled specimens of
+/// C2-FIREWALL, a `立封` datum that stands on an observation (`验`) and one that stands on a stance
+/// (`愿`), each with one law that cites it. They are specimens for the fail-closed gates, not results.
+const WALLED_SPECIMEN_DATA: [&str; 2] = ["observed_verdict_specimen", "stance_target_specimen"];
+/// The specimen laws that cite them (and so carry the same wall).
+const WALLED_SPECIMEN_LAWS: [&str; 2] =
+    ["observed_verdict_specimen_bivalent", "stance_target_specimen_not_entailed"];
+/// The two boundary theorems of C2-FIREWALL: theorems about the walls with complete proofs, pure `S1`.
+const BOUNDARY_THEOREMS: [&str; 2] = ["finite_prefix_not_entails", "param_indep_not_entails"];
 
 const C0_SRC: &str = include_str!("../../../wen-core/00_c0_bootstrap.wenc");
 const C1_SRC: &str = include_str!("../../../wen-core/01_c1_four_laws.wenc");
@@ -181,11 +188,14 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "unfolds_gaps_differ",
         "unfolding_unfolds",
         "unfolding_never_returns",
+        "finite_prefix_not_entails",
+        "param_indep_not_entails",
     ] {
         verify_theorem(&ws, name, s1);
     }
-    verify_theorem(&ws, "finite_prefix_not_entails", s2);
-    verify_theorem(&ws, "param_indep_not_entails", s3);
+    // The walled specimens of C2-FIREWALL: each cites a 立封 datum that stands on a wall.
+    verify_theorem(&ws, "observed_verdict_specimen_bivalent", s2);
+    verify_theorem(&ws, "stance_target_specimen_not_entailed", s3);
 
     // 02_c2_emergence_and_genesis.wenc (C3-ZI, C4-DBLIND, C4-HE, C4-KAIWEI)
     for name in [
@@ -315,8 +325,8 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         verify_theorem(&ws, name, s1);
     }
 
-    // Sweep: every theorem in the workspace round-trips through DCERT, and only the two
-    // firewalls carry a taint other than pure S1.
+    // Sweep: every theorem in the workspace round-trips through DCERT, and only the two walled
+    // specimen laws carry a taint other than pure S1.
     let mut theorem_count = 0usize;
     for &id in ws.env.decl_order() {
         let d = ws.env.get(id).expect("decl");
@@ -325,8 +335,8 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         }
         theorem_count += 1;
         let expected = match d.name.as_str() {
-            "finite_prefix_not_entails" => s2,
-            "param_indep_not_entails" => s3,
+            "observed_verdict_specimen_bivalent" => s2,
+            "stance_target_specimen_not_entailed" => s3,
             _ => s1,
         };
         verify_theorem(&ws, &d.name, expected);
@@ -392,11 +402,12 @@ fn gate2_negative_fail_closed() {
         err_def_law
     );
 
-    // (c) Non-pure-S1 theorems rejected by export_v2_to_lean4.
+    // (c) Walled specimen laws rejected by export_v2_to_lean4; the two boundary theorems, pure,
+    // are accepted.
     let (ws, _) = elaborate_zh();
-    for tainted_name in TAINTED_FIREWALLS {
-        // A fresh budget per firewall: the elaboration budget of the whole 00..04 workspace is
-        // spent work, not a bound on these two checks.
+    for tainted_name in WALLED_SPECIMEN_LAWS {
+        // A fresh budget per law: the elaboration budget of the whole 00..04 workspace is
+        // spent work, not a bound on these checks.
         let mut budget = KernelBudget::default();
         let id = ws.resolve_id(tainted_name).expect("tainted theorem id");
         let (bundle, goal) = ws.bundle_and_goal_for(id).expect("tainted bundle");
@@ -406,6 +417,39 @@ fn gate2_negative_fail_closed() {
         let export_err = export_v2_to_lean4(&verified.env, id, &mut budget)
             .expect_err("tainted theorem must fail Lean 4 export");
         assert_eq!(export_err.code(), "E-EXPORT-TAINTED");
+    }
+    for pure_name in BOUNDARY_THEOREMS {
+        let mut budget = KernelBudget::default();
+        let id = ws.resolve_id(pure_name).expect("boundary theorem id");
+        let (bundle, goal) = ws.bundle_and_goal_for(id).expect("boundary bundle");
+        let bytes = encode_dcert_v2(&bundle, &mut budget).expect("encode boundary");
+        let verified = verify_dcert_v2_against_goal(&bytes, &goal, &mut budget)
+            .expect("verify boundary dcert");
+        assert!(verified.root_taint.is_pure_s1(), "{} is not pure S1", pure_name);
+        let lean = export_v2_to_lean4(&verified.env, id, &mut budget)
+            .unwrap_or_else(|e| panic!("boundary theorem {} must export: {:?}", pure_name, e));
+        assert!(lean.contains(pure_name), "{} missing from its own export", pure_name);
+    }
+
+    // (c2) A `理` declaration citing a walled specimen is refused by the kernel: the wall cannot
+    // be dropped by citing (E-FW2-TAINT-DROP for 验, E-FW2-SMUGGLE for 愿).
+    for (citer_src, code) in [
+        (
+            "(立律 洗验|launder_observed (理) () : ((@ 同 1) 然否 验录样 验录样) := ((@ 同反 1) 然否 验录样))",
+            "E-FW2-TAINT-DROP",
+        ),
+        (
+            "(立律 洗愿|launder_stance (理) () : (箭 (愿向样 真然) (愿向样 真然)) := (函 ([h : (愿向样 真然)]) h))",
+            "E-FW2-SMUGGLE",
+        ),
+    ] {
+        let [m0, m1, m2, m3, m4] = parse_zh_modules();
+        let m_cite = parse_module(citer_src, Skin::Zh).expect("parse citer");
+        let mut budget = KernelBudget::default();
+        match Elaborator::elaborate_modules(&[&m0, &m1, &m2, &m3, &m4, &m_cite], &mut budget) {
+            Err(WenCoreError::KernelInDecl { err, .. }) => assert_eq!(err.code(), code),
+            other => panic!("a 理 law citing a walled specimen must fail with {}, got: {:?}", code, other.err()),
+        }
     }
 
     // (d) Skin bijection collision rejected.
@@ -564,6 +608,8 @@ fn gate3_dual_skin_bijective_dcert_sha256_identity() {
         "neutral_pair_gfp_viability",
         "finite_prefix_not_entails",
         "param_indep_not_entails",
+        "observed_verdict_specimen_bivalent",
+        "stance_target_specimen_not_entailed",
         "zi_coherence_iff_yun_no_split",
         "coercive_uniformity_blinds",
         "tier5_emergence_master",
@@ -949,8 +995,9 @@ fn gate4_lean4_export_and_mdl_json_report() {
         })
         .collect();
 
-    // Tainted firewalls stay out; every pure-S1 theorem goes in.
-    for tainted in TAINTED_FIREWALLS {
+    // The walled specimens and the laws citing them stay out (fail-closed); the two boundary
+    // theorems, pure, go in, with every other pure-S1 theorem.
+    for tainted in WALLED_SPECIMEN_DATA.iter().chain(WALLED_SPECIMEN_LAWS.iter()).copied() {
         assert!(!exported_theorems.contains(&tainted), "{} exported", tainted);
         assert!(
             export
@@ -963,10 +1010,13 @@ fn gate4_lean4_export_and_mdl_json_report() {
     }
     assert_eq!(
         export.excluded.len(),
-        2,
-        "only the two firewalls may be excluded: {:?}",
+        4,
+        "only the four walled specimens may be excluded: {:?}",
         export.excluded
     );
+    for name in BOUNDARY_THEOREMS {
+        assert!(exported_theorems.contains(&name), "boundary theorem {} not exported", name);
+    }
     let mut pure_theorem_count = 0usize;
     for &id in ws.env.decl_order() {
         let d = ws.env.get(id).expect("decl");
@@ -1074,8 +1124,9 @@ fn gate4_lean4_export_and_mdl_json_report() {
     // (c_def + k >= k * c_inline): C2-SURGERY, C2-COVER (its viability family and list
     // pigeonholes raised c_def; C5-ORGANS no longer cites its pigeonhole directly), C4-DBLIND,
     // C4-HE, C3-LIN, C5-COALIGN, C5-ADAPT and C5-ORGANS (the last four, and C4-HE, cited only by the
-    // spine). Terminals (k = 0): the S2/S3 firewalls, which no S1 declaration may cite, and the 04
-    // capstones C2-POSET and C3-MING-YU, which nothing cites.
+    // spine). Terminals (k = 0): C2-FIREWALL (its two boundary theorems are pure, but no contract
+    // that descends from it cites them; its walled specimens no S1 declaration may cite), and the
+    // 04 capstones C2-POSET and C3-MING-YU, which nothing cites.
     assert_eq!(
         earning,
         [

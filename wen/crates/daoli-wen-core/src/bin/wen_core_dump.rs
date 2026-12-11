@@ -4,12 +4,15 @@
 //! zero-leverage aliases; cited-but-not-earning contracts are measured and reported, as in
 //! `bootstrap_gates` gate4, since the honest 24-node tree has some), encodes
 //! `"DCERT\x02"` / `"DGOAL\x02"` for three roots (the Tier-6 spine master and the `S2` / `S3`
-//! firewalls) and verifies each natively with `daoli_kernel_v2::verify_dcert_v2_against_goal`,
+//! walled specimen laws of C2-FIREWALL) and verifies each natively with `daoli_kernel_v2::verify_dcert_v2_against_goal`,
 //! exports every pure-`S1` declaration to one `import Init` Lean 4 file, and writes `meta.json`
 //! so that Kernel 2 (zero-import WASM) and Kernel 3 (real Lean 4) can re-check the same bytes.
 //!
-//! Files written into `<DIR>`: `master.{dcert,dgoal}`, `s2_firewall.{dcert,dgoal}`,
-//! `s3_firewall.{dcert,dgoal}`, `exported_pure_s1.lean`, `meta.json`.
+//! Files written into `<DIR>`: `master.{dcert,dgoal}`, `s2_walled_specimen.{dcert,dgoal}`,
+//! `s3_walled_specimen.{dcert,dgoal}`, `exported_pure_s1.lean`, `meta.json`.
+//!
+//! `meta.json` also lists what the pure export left out (`excluded`, with the reason) and the two
+//! boundary theorems of C2-FIREWALL, which are pure and must be among the key theorems.
 
 #![forbid(unsafe_code)]
 
@@ -33,7 +36,7 @@ const C3_SRC: &str = include_str!("../../../../wen-core/03_c3_compression_and_is
 const C4_SRC: &str = include_str!("../../../../wen-core/04_c4_complete_tree.wenc");
 
 /// Key pure-`S1` theorems that Kernel 3 must see as `does not depend on any axioms`.
-const KEY_THEOREMS: [&str; 102] = [
+const KEY_THEOREMS: [&str; 104] = [
     "tier6_full_spine_master",
     "tier5_emergence_master",
     "nat_scale_satisfies_laws",
@@ -42,6 +45,9 @@ const KEY_THEOREMS: [&str; 102] = [
     "rat_add_le_add",
     "interval_add_sound",
     "quot_universal_factor",
+    // The two boundary theorems of C2-FIREWALL: theorems about the walls, with complete proofs.
+    "finite_prefix_not_entails",
+    "param_indep_not_entails",
     "cover_glued_global_section",
     "cover_mobius_holonomy_refutes_global",
     "dynamic_shield_absorbs_fast_oscillation",
@@ -147,6 +153,9 @@ const KEY_THEOREMS: [&str; 102] = [
     "missing_dims_count_lower_bound",
 ];
 
+/// The two boundary theorems of C2-FIREWALL (pure; also in `KEY_THEOREMS`).
+const BOUNDARY_THEOREMS: [&str; 2] = ["finite_prefix_not_entails", "param_indep_not_entails"];
+
 /// Which wall a bundle's root must carry.
 #[derive(Clone, Copy)]
 enum Wall {
@@ -168,8 +177,10 @@ impl Wall {
 /// `(bundle key, root theorem, expected wall)`.
 const BUNDLES: [(&str, &str, Wall); 3] = [
     ("master", "tier6_full_spine_master", Wall::S1),
-    ("s2_firewall", "finite_prefix_not_entails", Wall::S2),
-    ("s3_firewall", "param_indep_not_entails", Wall::S3),
+    // Walled specimens (not results): laws citing a 立封 datum that stands on an observation (验)
+    // or on a stance (愿).
+    ("s2_walled_specimen", "observed_verdict_specimen_bivalent", Wall::S2),
+    ("s3_walled_specimen", "stance_target_specimen_not_entailed", Wall::S3),
 ];
 
 struct BundleMeta {
@@ -338,6 +349,11 @@ fn run() -> Result<(), String> {
             })
         })
         .collect();
+    for name in BOUNDARY_THEOREMS {
+        if !KEY_THEOREMS.contains(&name) {
+            return Err(format!("boundary theorem `{}` is not a key theorem", name));
+        }
+    }
     for name in KEY_THEOREMS {
         let id = ws
             .resolve_id(name)
@@ -368,6 +384,20 @@ fn run() -> Result<(), String> {
         coalescence.total_opaque_barriers
     );
     for (i, name) in KEY_THEOREMS.iter().enumerate() {
+        meta.push_str(if i == 0 { "\n    " } else { ",\n    " });
+        json_str(&mut meta, name);
+    }
+    meta.push_str("\n  ],\n  \"excluded\": [");
+    for (i, (name, reason)) in export.excluded.iter().enumerate() {
+        meta.push_str(if i == 0 { "\n    " } else { ",\n    " });
+        meta.push_str("{ \"name\": ");
+        json_str(&mut meta, name);
+        meta.push_str(", \"reason\": ");
+        json_str(&mut meta, &format!("{:?}", reason));
+        meta.push_str(" }");
+    }
+    meta.push_str("\n  ],\n  \"boundary_theorems\": [");
+    for (i, name) in BOUNDARY_THEOREMS.iter().enumerate() {
         meta.push_str(if i == 0 { "\n    " } else { ",\n    " });
         json_str(&mut meta, name);
     }

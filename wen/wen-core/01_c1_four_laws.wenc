@@ -2524,9 +2524,14 @@
   (非 (全 ([g : (箭 数 然否)]) (箭 ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数加 k (数继 n))) g) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 n) g)))) :=
   ((@ 展不归 零 零) 数 然否 ((@ 同 1) 然否) 然反 然不自反 展例 展例展 n k))
 
-; 验 ⊭ (WallTaint::s2): Finite-prefix monitor cannot certify future tail truth + witness
+; 验 ⊭, a theorem ABOUT the observation boundary: a classifier that reads only the length-T prefix
+; cannot decide a tail property that separates two traces with the same prefix, plus a concrete
+; witness (the constant-真然 run agrees with the slot-0 indicator at slot 0 but not everywhere).
+; It is proved from its explicit hypotheses, so it is pure 理: a wall marks a way an item stands
+; without proof (observation, stance, hearsay, unproved termination, an analysis bridge), not the
+; boundary a theorem talks about. The walled specimens at the end of this section stand on walls.
 
-(立律 验不推常|finite_prefix_not_entails [u v] (验)
+(立律 验不推常|finite_prefix_not_entails [u v] (理)
   ([Tr : (型 u)] [Q : (型 v)] [prefixOf : (箭 数 Tr Q)] [T : 数]
    [TailProp : (箭 Tr 理境)] [tGood : Tr] [tBad : Tr]
    [hAgree : ((@ 同 (升 v)) Q (prefixOf T tGood) (prefixOf T tBad))]
@@ -2581,13 +2586,15 @@
                        真然))])
         (真异假 ((@ 同对 1) 然否 假然 真然 (hBad (数继 数零))))))))
 
-; 独 ⊭ (WallTaint::s3): Parameter-independent laws cannot entail evaluative targets
+; 独 ⊭, a theorem ABOUT the normative boundary: a law that does not depend on its value parameter
+; cannot entail an evaluative target that fails somewhere, plus a concrete witness. Proved from its
+; explicit hypotheses, hence pure 理 like 验不推常.
 
 (立定 参无关|ParamIndep [u v] (理)
   ([D : (型 u)] [V : (型 v)] [law : (箭 D V 理境)]) : 理境 :=
   (全 ([d : D] [v1 : V] [v2 : V]) (箭 (law d v1) (law d v2))))
 
-(立律 独不推义|param_indep_not_entails [u v] (愿)
+(立律 独不推义|param_indep_not_entails [u v] (理)
   ([D : (型 u)] [V : (型 v)] [law : (箭 D V 理境)]
    [hInd : ((@ 参无关 u v) D V law)]
    [Target : (箭 V 理境)] [v0 : V] [hFails : (非 (Target v0))]
@@ -2612,9 +2619,46 @@
   (辖 展隙算 言及 展序 展例)
   (律 展隙 四壁分层证 展留 展不归 言及迁 展隙新 展隙异 展例步 展例零位 展例新位 展例展 展例不归))
 
+; Walled specimens, not results. They exist so that the gates test the fail-closed firewall on items
+; that really stand on a wall. The .wenc surface has no axiom or posit form, and no form for the
+; kernel's StanceDecl, so an item that stands without proof is written here as a 立封 datum whose
+; value is posited, not derived: what it is rests on an observation (验) or on a chosen stance (愿),
+; and the seal keeps every proof from looking inside. Each specimen has one small law that cites it
+; and so must carry the same wall (the kernel refuses a 理 declaration citing it: E-FW2-TAINT-DROP
+; for 验, E-FW2-SMUGGLE for 愿). The pure Lean export refuses all four.
+
+; 验 specimen: the verdict one finite run of a monitor returned, recorded as observed.
+(立封 验录样|observed_verdict_specimen (验) () : 然否 := 真然)
+
+; Cites the observed verdict: whatever was recorded is one of the two Booleans. The case split is
+; pure; the conclusion is about the record, so it stands on the observation as the record does.
+(立律 验录二值样|observed_verdict_specimen_bivalent (验) () :
+  (分命 ((@ 同 1) 然否 验录样 真然) ((@ 同 1) 然否 验录样 假然)) :=
+  ((函 ([b : 然否])
+     (析 b : (函 ([x : 然否]) (分命 ((@ 同 1) 然否 x 真然) ((@ 同 1) 然否 x 假然)))
+       [真然 () => (分命左 ((@ 同 1) 然否 真然 真然) ((@ 同 1) 然否 真然 假然) ((@ 同反 1) 然否 真然))]
+       [假然 () => (分命右 ((@ 同 1) 然否 假然 真然) ((@ 同 1) 然否 假然 假然) ((@ 同反 1) 然否 假然))]))
+   验录样))
+
+; 愿 specimen: an evaluative target chosen as a stance (which Boolean outcomes count as acceptable).
+(立封 愿向样|stance_target_specimen (愿) () : (箭 然否 理境) :=
+  (函 ([b : 然否]) ((@ 同 1) 然否 b 真然)))
+
+; Cites the stance: the pure boundary theorem 独不推义 instantiated at the chosen target. The
+; instance is walled because its statement names the stance, not because the boundary theorem is.
+(立律 愿向样不推|stance_target_specimen_not_entailed [u] (愿)
+  ([D : (型 u)] [law : (箭 D 然否 理境)] [hInd : ((@ 参无关 u 零) D 然否 law)]
+   [v0 : 然否] [hFails : (非 (愿向样 v0))] [d : D] [v1 : 然否] [hHolds : (law d v1)]) :
+  (非 (全 ([x : D] [y : 然否]) (箭 (law x y) (愿向样 y)))) :=
+  (合左
+    (非 (全 ([x : D] [y : 然否]) (箭 (law x y) (愿向样 y))))
+    (合 ((@ 参无关 零 零) 然否 然否 (函 ([_ : 然否] [_ : 然否]) 真))
+        (非 (全 ([_ : 然否] [b : 然否]) (箭 真 ((@ 同 1) 然否 b 真然)))))
+    ((@ 独不推义 u 零) D 然否 law hInd 愿向样 v0 hFails d v1 hHolds)))
+
 (凝 [C2-FIREWALL : "二不推" | "Firewalls"]
-  (辖 参无关)
-  (律 验不推常 独不推义))
+  (辖 参无关 验录样 愿向样)
+  (律 验不推常 独不推义 验录二值样 愿向样不推))
 
 ; --- 7. C2-ISO: 归 ∘ 契 ∘ 属 universal quotient and write-isolated 属 transfer ---
 
