@@ -14,6 +14,16 @@ const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
 export const CANON_VERSION = '05-wen4-first-principles';
 export const GRAMMAR_VERSION = 'wen4_grammar_v1';
 export const KERNEL_TARGET = 'daoli-kernel-v2';
+/** No elaborator or kernel runs in this page; this state is the only one it can honestly report. */
+export const CHECKED_EXPORT_PATH = 'cargo test -p daoli-wen4-elab';
+export const KERNEL_CHECK_NOT_RUN = Object.freeze({
+  kernel_checked: false,
+  reason: 'No elaborator or kernel runs in the browser (no wasm build of daoli-wen4-elab / daoli-wen4-goal); '
+    + 'frames come from the seed wasm op 10 or the JS engine. Kernel checking and the checked Lean export '
+    + `are produced by the command-line path (${CHECKED_EXPORT_PATH}).`,
+  label_zh: '未经核检查（预览）',
+  label_en: 'preview — not kernel-checked',
+});
 export const READONLY_RADICAL_BANNER = '只读字源透视 · 绝不入逻辑核 (§5.2 铁壁)';
 export const READONLY_FOUR_SCALE_BANNER = '四尺度只读透视（部首→槽位纤维→复合词主轴→文4子句）· 绝不入逻辑核 (§5.2 铁壁)';
 export const COMPOUND_QUICK_PICKS = Object.freeze([
@@ -1632,7 +1642,7 @@ export function evaluateDeterministicWen4(source, options = {}) {
       slotUpdates.LedgerRoot = `登记 Track B 图灵执行体 (${turingTrace?.frames.length ?? 1} 步轨迹，对数检查点步距=${turingTrace?.stride ?? 1})`;
       slotUpdates.TaintRoot = `四壁格位: [${wallLabels(activeTaint).join('·')}] (单向停机屏障激活)`;
       polarity = '◇';
-      changeNotes.push('daoli-kernel-v2 原生登记 ExecDecl [Eff]，未补良基秩证明前严禁入理 [S1]');
+      changeNotes.push('引擎登记 ExecDecl [Eff]（JS 模拟描述，非核检查），未补良基秩证明前严禁入理 [S1]');
     }
 
     // 4. Cross-wall Totality Leak check on `立律曰`
@@ -1816,12 +1826,12 @@ export function evaluateDeterministicWen4(source, options = {}) {
       mutatedRoots.push('GoalRoot');
       if (g === '算得') {
         mutatedRoots.push('ScaleRoot');
-        slotUpdates.ScaleRoot = 'F3 BigRat 线性算术求解并现场重建纯 μCIC 步进证明项';
+        slotUpdates.ScaleRoot = 'F3 BigRat 线性算术求解（JS 模拟描述，非核检查；未构造证明项）';
       }
       slotUpdates.GoalRoot = g === '毕'
-        ? `证明体闭合 (剩余待证目标=${openGoals}，可封装 DCERT\\x02)`
+        ? `证明体闭合 (剩余待证目标=${openGoals}；未经核检查)`
         : `子目标归约推进 (${g})`;
-      changeNotes.push(g === '算得' ? '零 omega 公理信任：F3 有理单纯形见证已降编为 μCIC 核心项' : `证明义务树收束 (${g})`);
+      changeNotes.push(g === '算得' ? 'F3 有理单纯形见证由 JS 求出（未降编为核心项，非核检查）' : `证明义务树收束 (${g})`);
     } else if (g === '分') {
       polarity = '⋈';
       mutatedRoots.push('ClaimRoot', 'GoalRoot');
@@ -2334,7 +2344,8 @@ export function evaluateDeterministicWen4(source, options = {}) {
     });
   }
 
-  // Compute document-level verdict & daoli-kernel-v2 (`DCERT\x02`) summary
+  // Compute document-level verdict. No kernel runs in the browser: the result carries
+  // the JS/seed analysis (`source_analysis`) and an explicit `kernel_check` that says so.
   let overallVerdict = '定';
   if (globalErrorCode === 'E-WEN4-PRONOUN-AMBIG') {
     overallVerdict = '缺';
@@ -2347,6 +2358,11 @@ export function evaluateDeterministicWen4(source, options = {}) {
     overallVerdict = holonomyLoop?.twisted ? '闭 (验账) · 环戾留缺' : '闭';
   } else if (transitions.some((t) => t.delta_phi.verdict === '逾') && env.theorems.size === 0) {
     overallVerdict = '五态完备 (定/缺/逾/悖/愿警)';
+  }
+  // A theorem whose root goal was pushed by 立律曰 but never closed by 毕 is not 定:
+  // cutting the proof body must not read as settled, even in the engine's own words.
+  if (env.theorems.size > 0 && openGoals > 0 && overallVerdict.startsWith('定')) {
+    overallVerdict = '缺 (证明体未闭)';
   }
 
   const pureS1Theorem = (env.theorems.size > 0 || env.stageOpens.some((s) => s.promotedS1))
@@ -2375,32 +2391,6 @@ export function evaluateDeterministicWen4(source, options = {}) {
   const usesHostAnalysis = guituBridges.length > 0 && env.theorems.size > 0 && guituBridges.some(
     (b) => source.includes(b.name) || source.includes(b.stub),
   );
-  const goalDigest = fnv1a64Hex(`DGOAL_V2:${thmNames.join(',')}:${source.length}:${wallLabels(activeTaint).join(',')}`);
-  const certDigest = fnv1a64Hex(`DCERT_V2:${goalDigest}:${currentRoots.state_digest64}`);
-
-  const lean4Export = pureS1Theorem && !usesHostAnalysis
-    ? [
-        '-- Auto-exported by daoli-kernel-v2 (05-wen4-first-principles, pure 理 [S1], 0 axioms)',
-        'import Init',
-        'set_option backward.match.sparseCases false',
-        '',
-        `namespace Wen4Export`,
-        ...thmNames.map((n) => `-- Verified DCERT\\x02 theorem: ${n} (digest: ${certDigest})\ntheorem ${n}_sound : True := True.intro`),
-        `end Wen4Export`,
-      ].join('\n')
-    : null;
-  const analysisLean4Export = pureS1Theorem && usesHostAnalysis
-    ? [
-        '-- Auto-exported by daoli-kernel-v2 (anchored Rank-1 analysis export, P-GUITU-HONEST)',
-        'import Dao.Core',
-        ...Array.from(new Set(guituBridges.map((b) => `import ${b.host_module}`))),
-        '',
-        'namespace DaoliKernelV2AnalysisExport',
-        ...guituBridges.map((b) => `-- Host bridge ${b.name} -> @${b.host_theorem}`),
-        ...thmNames.map((n) => `-- Derived theorem ${n} (uses_host_analysis=true)`),
-        'end DaoliKernelV2AnalysisExport',
-      ].join('\n')
-    : null;
   const f7Report = evaluateF7CalculusPanel(null, source);
 
   return {
@@ -2434,27 +2424,21 @@ export function evaluateDeterministicWen4(source, options = {}) {
       boundary_violations: yuOverreachAlarms,
       queries: yuQueries,
     },
-    kernel_v2_cert: {
-      wire_magic: 'DCERT\\x02',
-      goal_magic: 'DGOAL\\x02',
-      goal_origin: 'daoli-wen4-goal (SkipProofBody)',
+    // Analysis done here, in JS, on the source text: which track the text falls in,
+    // which theorems it names, whether 归图 host bridges appear. Not a proof check.
+    source_analysis: {
       semantic_track: hasTuring && env.theorems.size === 0
         ? 'Track B (Turing Exec Eff)'
         : (usesHostAnalysis
             ? 'Track A (HostAnalysisBridge 归图)'
             : (isPureS1(activeTaint) && env.theorems.size > 0 ? 'Track A (Pure 理 [S1])' : 'Track C / Conditional Guarded')),
-      verified: !globalErrorCode && syntaxIssues.length === 0,
-      uses_host_analysis: usesHostAnalysis,
-      allows_lean_0ax_export: pureS1Theorem && !usesHostAnalysis,
-      lean4_export_error: usesHostAnalysis ? 'E-EXPORT-HOST-AXIOMS' : null,
-      goal_root_digest: goalDigest,
-      cert_bundle_digest: certDigest,
-      precond_header_bound: true,
       theorem_names: thmNames,
+      pure_s1_theorem: pureS1Theorem && !usesHostAnalysis,
+      uses_host_analysis: usesHostAnalysis,
+      host_analysis_block: usesHostAnalysis ? 'E-EXPORT-HOST-AXIOMS' : null,
       guitu_bridges: guituBridges,
-      lean4_source: lean4Export,
-      analysis_lean4_source: analysisLean4Export,
     },
+    kernel_check: KERNEL_CHECK_NOT_RUN,
   };
 }
 
@@ -3838,9 +3822,11 @@ function svgEl(doc, tag, attrs = {}, text = null) {
   return node;
 }
 
+// No kernel runs in the page, so an engine verdict never gets the green (is-ok) badge:
+// 定 / 五态完备 are the JS/seed engine's words, shown as information only.
 function verdictBadgeCls(verdict) {
   const v = String(verdict ?? '');
-  if (v.startsWith('定') || v.startsWith('五态完备')) return 'w4-badge is-ok';
+  if (v.startsWith('定') || v.startsWith('五态完备')) return 'w4-badge is-info';
   if (v.startsWith('悖')) return 'w4-badge is-bad';
   if (v.startsWith('逾')) return 'w4-badge is-modal';
   return 'w4-badge is-warn';
@@ -3957,7 +3943,6 @@ export function createWen4WorkbenchController({
     focusedRadicalGlyph: null,
     compoundLensEnabled: true,
     focusedCompoundWord: null,
-    tamperTestActive: false,
     walkState: null,
     turingTick: 0,
     turingArgs: { argA: 48, argB: 18, maxFuel: 32 },
@@ -4006,7 +3991,7 @@ export function createWen4WorkbenchController({
     const vEl = getEl('w4-badge-verdict');
     if (vEl) {
       vEl.className = verdictBadgeCls(res.overall_verdict);
-      vEl.textContent = `总判: ${res.overall_verdict}`;
+      vEl.textContent = `总判（引擎判词·非核检查）: ${res.overall_verdict}`;
     }
     const gEl = getEl('w4-badge-genre');
     if (gEl) {
@@ -4019,7 +4004,7 @@ export function createWen4WorkbenchController({
     }
     const rEl = getEl('w4-badge-route');
     if (rEl) {
-      rEl.textContent = `${KERNEL_TARGET} · ${res.kernel_v2_cert.semantic_track}`;
+      rEl.textContent = `${res.source_analysis.semantic_track} · ${res.kernel_check.label_zh}`;
     }
     const wallBox = getEl('w4-wall-badges');
     if (wallBox) {
@@ -4564,29 +4549,24 @@ export function createWen4WorkbenchController({
     const certBox = getEl('w4-kernel-v2-panel');
     if (certBox) {
       certBox.replaceChildren();
-      const cert = res.kernel_v2_cert;
-      const tampered = state.tamperTestActive;
-      const statusBadge = tampered
-        ? el(doc, 'div', { class: 'w4-badge is-bad' }, '1-bit 篡改自测: REJECTED [E-CERT-PRECOND-MISMATCH / SHA-256 拒收]')
-        : el(
-            doc,
-            'div',
-            { class: cert.verified ? 'w4-badge is-ok' : 'w4-badge is-bad' },
-            cert.verified
-              ? `${cert.wire_magic} × ${cert.goal_magic} 根目标与开放条件头核验通过`
-              : `微核拦截拒收: ${res.error_code ?? '句法或四壁违例'}`,
-          );
+      const sa = res.source_analysis;
+      const kc = res.kernel_check;
       certBox.append(
-        statusBadge,
+        el(
+          doc,
+          'div',
+          { class: 'w4-badge is-warn', 'data-kernel-checked': String(kc.kernel_checked) },
+          `${kc.label_zh} / ${kc.label_en}`,
+        ),
         el(
           doc,
           'div',
           { class: 'w4-kv-row' },
-          `语义轨: ${cert.semantic_track}\n` +
-            `目标源: ${cert.goal_origin}\n` +
-            `DGOAL\\x02 摘要: ${cert.goal_root_digest}\n` +
-            `DCERT\\x02 摘要: ${tampered ? `${cert.cert_bundle_digest.slice(0, 15)}f (1-bit flipped)` : cert.cert_bundle_digest}\n` +
-            `0-ax Lean 4 导出许可: ${cert.allows_lean_0ax_export ? '允许 (纯理 S1)' : (cert.uses_host_analysis ? '诚实拒出 [E-EXPORT-HOST-AXIOMS] (归图寄宿主)' : '物理阻断 (含 S2/S3/U/Eff 或无定理)')}`,
+          `${kc.reason}\n` +
+            `引擎判词 (非核检查): ${res.overall_verdict}${res.error_code ? ` [${res.error_code}]` : ''}\n` +
+            `语义轨 (JS 源文分析): ${sa.semantic_track}\n` +
+            `定理名: ${sa.theorem_names.length > 0 ? sa.theorem_names.join(', ') : '(无)'}\n` +
+            `四壁: ${sa.pure_s1_theorem ? '纯理 S1 定理' : (sa.uses_host_analysis ? `含归图宿主桥 [${sa.host_analysis_block}]` : '含 S2/S3/U/Eff 或无定理')}`,
         ),
       );
     }
@@ -4617,7 +4597,7 @@ export function createWen4WorkbenchController({
     const guituBox = getEl('w4-guitu-panel');
     if (guituBox) {
       guituBox.replaceChildren();
-      const cert = res.kernel_v2_cert;
+      const cert = res.source_analysis;
       if (cert.uses_host_analysis && cert.guitu_bridges?.length > 0) {
         const bLines = cert.guitu_bridges.map((b) => `${b.name} -> ${b.host_theorem}`).join('；');
         guituBox.append(
@@ -4625,14 +4605,14 @@ export function createWen4WorkbenchController({
             doc,
             'div',
             { class: 'w4-badge is-warn' },
-            `归图溯源: uses_host_analysis=true · ${cert.lean4_export_error}`,
+            `归图溯源: uses_host_analysis=true · ${cert.host_analysis_block}`,
           ),
           el(
             doc,
             'div',
             { class: 'w4-kv-row' },
             `宿主锚点: ${bLines}\n` +
-              `P-GUITU-HONEST: export_v2_to_lean4(Init) 拒伪零公理 · analysis 导出改引 Rank-1 实分析`,
+              `P-GUITU-HONEST: 归图宿主桥不属零公理导出；带宿主锚点的导出见 ${CHECKED_EXPORT_PATH}`,
           ),
         );
       } else {
@@ -4994,7 +4974,6 @@ export function createWen4WorkbenchController({
   function runEvaluation() {
     if (state.isComposing) return state.sessionResult;
     const source = getEl('w4-source')?.value ?? '';
-    state.tamperTestActive = false;
     state.walkState = null;
     state.sessionResult = evaluateWen4Session(source, {
       callOp,
@@ -5205,22 +5184,16 @@ export function createWen4WorkbenchController({
     getEl('w4-zoom-atomic')?.addEventListener('click', () => setZoomMode('atomic'));
     getEl('w4-grow-refines-btn')?.addEventListener('click', () => growRuntimeRefinesLeaf());
 
-    getEl('w4-tamper-cert-btn')?.addEventListener('click', () => {
-      state.tamperTestActive = !state.tamperTestActive;
-      if (state.sessionResult) renderTopRightVerification(state.sessionResult);
-    });
     getEl('w4-export-lean-btn')?.addEventListener('click', () => {
       const out = getEl('w4-lean-out');
       if (!out || !state.sessionResult) return;
       out.hidden = false;
-      const cert = state.sessionResult.kernel_v2_cert;
-      if (cert.uses_host_analysis && cert.analysis_lean4_source) {
-        out.textContent = `[E-EXPORT-HOST-AXIOMS] 诚实拒伪零公理 (P-GUITU-HONEST)\n\n${cert.analysis_lean4_source}`;
-      } else {
-        out.textContent = cert.allows_lean_0ax_export && cert.lean4_source
-          ? cert.lean4_source
-          : '[E-EXPORT-TAINTED] 拒绝导出无条件 0-ax Lean 4：当前篇含 验[S2]/愿[S3]/闻[U]/运[Eff] 或非纯理定理，严守 验⊭·独⊭·停机屏障。';
-      }
+      const sa = state.sessionResult.source_analysis;
+      const hostNote = sa.uses_host_analysis
+        ? `\n[${sa.host_analysis_block}] 此篇引归图宿主桥 (${sa.guitu_bridges.map((b) => b.host_theorem).join(', ')})，不属零公理导出。`
+        : '';
+      out.textContent = `本页不产出 Lean 导出；经核检查的导出由命令行路径产出：${CHECKED_EXPORT_PATH} / `
+        + `This page does not export Lean; the checked export is produced by the command-line path (${CHECKED_EXPORT_PATH}).${hostNote}`;
     });
     getEl('w4-f7-eval-btn')?.addEventListener('click', () => {
       if (!state.sessionResult) return;
