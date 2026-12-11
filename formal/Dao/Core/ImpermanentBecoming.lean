@@ -41,8 +41,8 @@ across 6 theorem clusters:
      a fixed reflex sustains `Gfp` viability forever with zero need for adaptation.
    - `pureChaosDestroysSlicePolicy` (`@[pillar P1 obstruction]`): under observation-blind chaotic
      transitions, no `focusFiber`-respecting policy keeps `Safe` for even 1 step.
-   - `chaoticFiberSplitRefutesCert` (`@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]`):
-     fiber splits in `Box` refute all `focusFiber`-closed certificates.
+   - `chaoticFiberSplitRefutesCert`: an alias of `IntersubjectiveField.emergentNodeSplitRefutesClosedCert`
+     (fiber splits in `Box` refute all `focusFiber`-closed certificates), kept for a paper's citations.
    - `pureChaosWitness` & `livingImpermanenceCorridorWitness` (`@[pillar P4 construction, refines Dao.Core.Openness.endogenousSigmaGenesis]`):
      concrete `0`-axiom witnesses isolating pure chaos vs. structured impermanence with compression
      leverage (`t = 0`), drift blindness (`t = 1`), decompression recovery, and open genesis.
@@ -420,10 +420,8 @@ theorem pureChaosDestroysSlicePolicy
   have hDynU : dyn u (π u) u' := hAct.symm ▸ hDyn
   exact hnSafeU' (hSafePol u hSafeU u' hDynU)
 
-/-- **Chaotic Fiber Split Refutes Closed Certificates (`chaoticFiberSplitRefutesCert`, P1 obstruction, `0` axioms):**
-refines `Dao.Core.Observation.agreeRefutesClosedCert`: whenever a transition splits `Box dyn Safe`
-inside the same `focusFiber F dims`, every `focusFiber F dims`-closed certificate fails. -/
-@[pillar P1 obstruction, refines Dao.Core.Observation.agreeRefutesClosedCert]
+/-- The same statement as `IntersubjectiveField.emergentNodeSplitRefutesClosedCert`, proved by
+applying it; kept under this name because a paper's citation list uses it. -/
 theorem chaoticFiberSplitRefutesCert
     {S : Type u} {I : Type v} {Obs : Type w}
     (F : SliceFamily S I Obs) (dims : List I)
@@ -432,9 +430,7 @@ theorem chaoticFiberSplitRefutesCert
     (hBox1 : Box dyn Safe s₁) (hnBox2 : ¬ Box dyn Safe s₂) :
     ∀ cert : S → Prop, Closed (focusFiber F dims) cert →
       ¬ ((∀ u, Box dyn Safe u → cert u) ∧ (∀ u, cert u → Box dyn Safe u)) :=
-  fun cert hClosed =>
-    (agreeRefutesClosedCert (Agree := focusFiber F dims) (PropU := Box dyn Safe)
-      hFib hBox1 hnBox2 cert hClosed).2.2
+  emergentNodeSplitRefutesClosedCert F dims dyn Safe hFib hBox1 hnBox2
 
 private def chaosDyn (s : Bool × Bool) (act : Bool) (s' : Bool × Bool) : Prop :=
   match s.2, act with

@@ -250,7 +250,7 @@ flowchart TB
 **全量序列化构建与测试实录（`LEAN_NUM_THREADS=1`）：**
 - `formal/core-isolated` `lake build`：`20 jobs`，`0` 警告（`EXIT=0`）；
 - `formal` `lake build`：**`3,390 jobs`**，`0` 警告（`EXIT=0`）；
-- `formal` `lake test`（[`Dao.Test.Axioms`](../formal/Dao/Test/Axioms.lean)）：**`7,471` 常元全扫通过**（`3,901` `Core` 严格 `[]` + `138` `Meta` + `1,342` `Analysis` + `272` `LearningZero` + `435` `LearningMathlib` + `1,229` `AlignmentZero` + `154` `AlignmentMathlib`；`Core` `101` `[pillar]` / `59` `[refines]`，全树 `208` / `109` 锁死一致）；
+- `formal` `lake test`（[`Dao.Test.Axioms`](../formal/Dao/Test/Axioms.lean)）：**`7,471` 常元全扫通过**（`3,901` `Core` 严格 `[]` + `138` `Meta` + `1,342` `Analysis` + `272` `LearningZero` + `435` `LearningMathlib` + `1,229` `AlignmentZero` + `154` `AlignmentMathlib`；`Core` `100` `[pillar]` / `58` `[refines]`，全树 `207` / `108` 锁死一致）；
 - `wen/` 零故事 `04c` 栈：`SeedMachineSoundness.lean` `lean -DwarningAsError=true` `EXIT=0`（`282/282` `[]`）、`cargo test -p daoli-seed` `11/11`、`daoli_seed_wasm.wasm` `277,600 B`（`0` 浮点/`0` 导入）、Gates `1–7`（`12/12` 盲测保留集 `0` 假 `定`）、`seed_workbench` E2E/SLA、`seed_bridge` & `wen_witness_replay` `11/11`、`test_referee_py` `6/6` 全绿。
 
 ### 附表 C：`[B1]–[B5]` 机检证明与实证锚点总账（全部 `v1.0` 路径与行号已直验）
