@@ -2056,7 +2056,7 @@ fn c30_setoid_rewrite_and_negation_corpus_verify_and_lean_0ax() {
     let lib_src = read_wen_lib(WENLI_LIB);
     let lib = elaborate_wen4_module_with_resolver(&lib_src, &er).unwrap();
     let c30 = load_corpus("30_cross_file_setoid_rewrite_and_negation.wen4");
-    let rep = assert_cross_crate_verified("c30", &c30, &er, &gr, 9);
+    let rep = assert_cross_crate_verified("c30", &c30, &er, &gr, 21);
     assert_eq!(rep.imported_modules, vec![WENLI_LIB.to_string()]);
     let lib_id = |name: &str| lib.theorems.iter().find(|t| t.name == name).unwrap().root_id;
     for (root_thm, cited) in [
@@ -2144,11 +2144,9 @@ fn line_c_closure_fail_closed_probes() {
         "立律曰无处可易：凡甲、乙属有理，若零严不及甲且甲同乙则零严不及乙。\n证：由前设一，易甲为乙，算得零严不及乙。毕。",
     );
     assert_eq!(err.code, "E-WEN4-TACTIC-REWRITE-NO-MATCH", "{}", err.detail);
-    // Under an operator without a congruence (the dual-number derivative).
-    let err = code(
-        "立律曰导下易：凡甲、乙属有理，若甲同乙则以甲导「甲乘甲」同以甲导「甲乘甲」。\n证：由前设一，易甲为乙，得自同。毕。",
-    );
-    assert_eq!(err.code, "E-WEN4-TACTIC-REWRITE-UNSUPPORTED", "{}", err.detail);
+    // A recursion stuck on a symbolic 自然数 is now proved by induction (see
+    // `setoid_rewrite_through_definitions_and_connectives_positive`); the non-congruences that
+    // remain cannot be stated in `.wen4` and are unit tests in `setoid_rewrite.rs`.
     // The cited premise does not prove the equation.
     let err = code(
         "引理数基库。\n立律曰误据：凡甲、乙属整数，「负甲益甲」乘乙同零乘乙。\n证：由整数加零，易「负甲益甲」为零，得自同。毕。",
@@ -2157,4 +2155,112 @@ fn line_c_closure_fail_closed_probes() {
     // A false 有理 identity still reports the field prover's failure (Farkas adds nothing).
     let err = code("立律曰伪同：凡甲、乙属有理，若甲不逾乙则甲同乙。\n证：算得甲同乙。毕。");
     assert_eq!(err.code, "E-WEN4-TACTIC-ARITH-FAIL", "{}", err.detail);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Setoid `易` by one rule: primitives by lemma, definitions (casts, 立定曰 functions, the dual
+// numbers of `导`) by unfolding, connectives (`或`, `有`, `凡`) by their eliminators. C30 carries
+// one theorem per shape; these are further variants, each kernel- and real-Lean-checked.
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn setoid_rewrite_through_definitions_and_connectives_positive() {
+    let (er, gr) = wenli_resolvers();
+    // A cast inside a linear relation; nested user functions; `导` of an inverse (nonzero from the
+    // conjunct); `或` by its left branch; `有` over 整数; `凡` over 整数; a user 整数 function
+    // inside 不逾 (linear transport over the unfolded atoms).
+    let src = "立律曰奇反同：负「负「负一」」同负一。\n\
+               证：算得负「负「负一」」同负一。毕。\n\
+               立律曰铸界易：负一益二分之一不逾负「负「负一」」益三分之二。\n\
+               证：由奇反同，易「负「负「负一」」」为负一，算得负一益二分之一不逾负一益三分之二。毕。\n\
+               立定曰升值，入甲属有理，属有理，谓甲乘甲益一。\n\
+               立定曰再升，入甲属有理，属有理，谓升值于甲益升值于甲。\n\
+               立律曰重函易：凡甲、乙属有理，若甲同乙则再升于甲同再升于乙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立律曰导倒易：凡甲、乙属有理，若零严不及甲且甲同乙则以甲导倒甲同以乙导倒乙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立律曰或左易：凡甲、乙属有理，若甲同乙则甲同乙或零严不及甲。\n\
+               证：由前设一，易甲为乙，得左枝，得自同。毕。\n\
+               立律曰整存易：凡甲、乙属整数，若甲同乙则有丙属整数，使丙同甲乘甲。\n\
+               证：由前设一，易甲为乙，取丙同乙乘乙，得自同。毕。\n\
+               立律曰整零加：凡丁属整数，零益丁同丁。\n\
+               证：算得零益丁同丁。毕。\n\
+               立律曰整凡易：凡甲属整数，若甲同零则凡丁属整数，甲益丁同丁。\n\
+               证：由前设一，易甲为零，由整零加得「凡丁属整数，零益丁同丁」。毕。\n\
+               立定曰累，入次属自然数、乙属有理，属有理，谓循次而归：于零，乙；于继，前归益乙；合归。\n\
+               立律曰累中易：凡次属自然数，凡甲、乙属有理，若甲同乙则累于次与甲同累于次与乙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立定曰整累，入次属自然数、乙属整数，属整数，谓循次而归：于零，乙；于继，前归乘乙益乙；合归。\n\
+               立律曰整累易：凡次属自然数，凡甲、乙属整数，若甲同乙则整累于次与甲同整累于次与乙。\n\
+               证：由前设一，易甲为乙，得自同。毕。\n\
+               立定曰择，入真假属然否、乙属有理，属有理，谓循真假而归：于否，乙；于然，乙乘乙；合归。\n\
+               立律曰择中易：凡真假属然否，凡甲、乙属有理，若甲同乙则择于真假与甲同择于真假与乙。\n\
+               证：由前设一，易甲为乙，得自同。毕。";
+    // The last three are recursions stuck on a symbolic 自然数 / 然否: induction at the recursor,
+    // the step's hole inside a sum, a product (整数), and a case split.
+    assert_cross_crate_verified("setoid_unfold_connectives", src, &er, &gr, 11);
+}
+
+#[test]
+fn setoid_rewrite_false_statements_in_each_new_shape_rejected() {
+    let (er, _) = wenli_resolvers();
+    let code = |src: &str| elaborate_wen4_module_with_resolver(src, &er).unwrap_err().code;
+    // Each statement is false; the rewrite goes through and the remaining step must fail.
+    for (label, src, expected) in [
+        (
+            "cast",
+            "立律曰奇反同：负「负「负一」」同负一。\n证：算得负「负「负一」」同负一。毕。\n\
+             立律曰伪铸：负一益二分之一同负「负「负一」」益三分之一。\n\
+             证：由奇反同，易「负「负「负一」」」为负一，得自同。毕。",
+            "E-WEN4-TACTIC-REFL-FAIL",
+        ),
+        (
+            "function",
+            "立定曰升值，入甲属有理，属有理，谓甲乘甲益一。\n\
+             立律曰伪函：凡甲、乙属有理，若甲同乙则升值于甲同升值于乙益一。\n\
+             证：由前设一，易甲为乙，算得升值于乙同升值于乙益一。毕。",
+            "E-WEN4-TACTIC-ARITH-FAIL",
+        ),
+        (
+            "derivative",
+            "立律曰伪导：凡甲、乙属有理，若甲同乙则以甲导「甲乘甲」同乙。\n\
+             证：由前设一，易甲为乙，算得以乙导「乙乘乙」同乙。毕。",
+            "E-WEN4-TACTIC-ARITH-FAIL",
+        ),
+        (
+            "disjunction",
+            "立律曰伪或：凡甲、乙属有理，若甲同乙则零严不及甲或零严不及乙。\n\
+             证：由前设一，易甲为乙，得右枝，算得零严不及乙。毕。",
+            "E-WEN4-FARKAS-COUNTERMODEL",
+        ),
+        (
+            "existential",
+            "立律曰伪整存：凡甲、乙属整数，若甲同乙则有丙属整数，使丙同甲乘甲且丙同甲。\n\
+             证：由前设一，易甲为乙，取丙同乙乘乙，算得乙乘乙同乙乘乙且乙乘乙同乙。毕。",
+            "E-WEN4-TACTIC-ARITH-FAIL",
+        ),
+        (
+            "forall",
+            "立律曰零加：凡丁属有理，零益丁同丁。\n证：算得零益丁同丁。毕。\n\
+             立律曰伪凡：凡甲属有理，若甲同零则凡丁属有理，甲益丁同零。\n\
+             证：由前设一，易甲为零，由零加得「凡丁属有理，零益丁同零」。毕。",
+            "E-WEN4-TACTIC-APPLY-FAIL",
+        ),
+        (
+            "recursion",
+            "立定曰乘方，入次属自然数、乙属有理，属有理，谓循次而归：于零，一分之一；于继，前归乘乙；合归。\n\
+             立律曰伪方底：凡次属自然数，凡甲、乙属有理，若甲同乙则乘方于次与甲同乘方于次与乙益一分之一。\n\
+             证：由前设一，易甲为乙，得自同。毕。",
+            "E-WEN4-TACTIC-REFL-FAIL",
+        ),
+        (
+            "recursion_without_equation",
+            "立定曰乘方，入次属自然数、乙属有理，属有理，谓循次而归：于零，一分之一；于继，前归乘乙；合归。\n\
+             立律曰伪方界：凡次属自然数，凡甲、乙属有理，若甲不逾乙则乘方于次与甲同乘方于次与乙。\n\
+             证：由前设一，易甲为乙，得自同。毕。",
+            "E-WEN4-TACTIC-REWRITE-MISMATCH",
+        ),
+    ] {
+        assert_eq!(code(src), expected, "{label}");
+    }
 }
