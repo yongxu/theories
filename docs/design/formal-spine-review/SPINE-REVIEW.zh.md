@@ -876,6 +876,8 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 | 5 | `f37435824a` | `Dao.Core.MarginTransfer`（22 条定理）：`PaidFromMargin`、`offsetUsedBreaches` 及核形式 `blindSafetyLeavesOffset`；两个界限作为定理落下（`oneShotNothingForgone`：偏移 3 而无所放弃；`ringsHistoriesApart`：比对的是端点不是历史）；`reachLiftIffLooksAliveInvariant`、`looksAliveOutNotInvariant`；`unreadIffFiberLift`；`noExit`（库里此前没有）。名字与注释里不用"代价" | 在克隆了 `.lake` 的 worktree 里聚焦构建（只编译自己与 barrel）；新模块 78 个常量零公理；架构门；独立审读后合入；合入后在主检出重建通过 |
 | 4 | `9c877bd2d5` | `Dao.Core.MacroUnit`（41 条定理）：`FramedWeb` 扩展 `CoupledZiWeb`，多一个 `frame`；`webMacroKernel`（窗精确、汇总预算、局部步可粘合 ⇒ 宏观与联合两侧"底线且能走"的核相等）；四个反模型（P1 的两个字段各一、P2、P3）；正面的网 `exchangeWeb`；`macroZiBasinDescends` 等把现有 `ziComposeEmergesMacroZi` 与修复后的陈述联系起来 | 同上；独立审读的两点保留意见见 12.5 |
 | 3 | `1f769360d8` | `Dao.Core.LivingUnit`（两站点单元：`stationCore` 种子 (2,0)，`stationBodyIff`、`stationWindowLossy`、`stationGuardKept`、`stationRunsForever`、`stationAsWhole`、`stationLevels`；一般引理 `bodyLives`、`bodyOfLiveKernel`）；三条现有定理的 `Gfp` 一半改为 `SoundFor.withinBest` 的一次应用（原名原陈述，净减 13 行，重建 4 个模块）；`LandedCatch` 把渔季变成参数（`seasonBodyInhabitedIff`、`admittedStartsOutsideBody`） | 同上；审读的一处较大问题已在落库前改掉，见 12.5 |
+| 7 | `d1751c382d` | `Dao.Core.LosableUnit`（五个状态的水池单元 `poolUnit`，种子 `high`，载体是一个弱连通块 `poolLinked`）：身含起点并永远运行；身严格小于活的守卫（`poolBodyStrict`：`ebb` 守着线、还能走，却不在身里，一步到 `dry` 就丢了守卫）；窗在身上有损；守卫会因走一步而失去；四层里 `KnowsAlways` 严格小于存续核（盲的缺口，`poolLevels`）；不是 `AsWhole`。全部是这一个模型上的事实，没有一般结果。零公理，无标签，快照不变。 |
+| 6 | `9ae8bb13b1` | `Dao.Core.FiniteLog`：容许轨迹类 `D` 作显式参数；`PrefixSplit`、`ExactPrefixCert`、`SoundAlarm`；有分裂则任何可靠的警报都放过一条坏轨迹，且没有精确证书（`splitPassesBad`、`splitRefutesExactCert`）；`Safe` 对双重否定稳定时，无分裂则有精确证书，于是「有精确证书当且仅当无分裂」（`exactRange`）；`noSplitConverseIsClassical` 说明这个前提去不掉；在 K 步后定下来的流上范围是具体的（`settledByCertifiedIff`：有证书当且仅当 K ≤ T）。`Boundaries` 的三条陈述是「全部容许」的情形，用按现有声明取类型的 `example` 表明。零公理，无标签，快照不变。**副本一处未动**，原因见 12.6。 |
 
 
 第 2 笔里现在**在库里**的（名字以库为准）：`KnowsAlways`；`withJumps`、`JointKernel`、`jointKernelCert`、`jointKernelLargest`；`fourLevels`；`jointKernelIffObservedKernel`；`ReachLift` 与 `reachLiftIffReadableKernelsClosed`；`RecallLift` 与 `knowsAlwaysIsJointIff`；带进展的 `readableLiveKernelsIff`、`jointLiveToObservedLive`、`jointLiveIffObservedLive`、`observedLiveNotJointLive`；分开各层的 `fourSeparates`、`sixSeparates`；`closureStepIffReach`；第一轮的 `m5` 以 `localExactKernelIff` 之名作为 `localExactIffTraceExact` 的推论落下；把中心接到 `BestSound` 上的 `jointKernelIffBestSound`、`knowsAlwaysIffBestSound`；`FiberLift` 及 `Triple.bodyIffOuter`；渔场的安全产量、期限 iff、4 与 7 两座湖的全部事实。
@@ -902,6 +904,15 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 - **12.2 关于渔场的那句话要改准。** 对 4 尾与 7 尾两座湖：身非空当且仅当渔季不超过 1 或恰为 4（`seasonBodyInhabitedIff`）。渔季不超过 1 时两座湖都伤不到，守卫恒真；4 既是小湖的尾数也是大湖的安全产量，这些陈述分不开两种读法，对别的湖没有断言。
 - **宏观子定理是一条装配引理。** 按本稿 3.2 的标准：第一个 iff 只用 P1，第二个只用 P2 与 P3，每个前提都只通过它的抽象推论进入。正面的网 `exchangeWeb` 上读数不动（唯一的动作守恒总量），守卫不做功。库里还没有一张满足三条前提、读数会动、守卫非常值的网。P1 的 floor 字段、P3 的 `atlasLocal` 与 `merge` 字段没有各自的反模型。9.8 说 P2 的底线不变来自 `floorInvariantByDual`，库里没有这条，落库的证明用的是已有的 `ziRetentiveReplenishPreservesFloor`。
 - **余量转移。** `offsetUsedBreaches` 是模块里唯一不止一步的陈述；模块里没有"每个前提不可去"的反模型（11.5 的 `evaporationBreaksTransfer` 系在渔场上，按任务未落）。`Unread` 是 `unreadCourse` 的前提，不是 `lockedStays` 的；本稿 11.8 与 12.3 第 5 条里的说法以此为准。`unreadIffFiberLift` 对固定的一位调度成立，锁的实际进程是混合调度，库里没有东西用到这条接缝。
+
+### 12.6 第 6、7 笔核出来的（2026-12-11 傍晚）
+
+- **「只说一次」这一笔还没有做到，而且现在不该硬做。** 初稿把五个 Core 模块里的六处副本改为新定理的应用，陈述逐字节不变。审读实际跑了论文的引用验证器：五个被大量引用的模块每一行都移了位，`three-open-horizons` 的严格验证从通过变成 92 处错误；而这六处在 `main` 上本来就已经是 `soundPrefixMonitorPassesBad` 的一行应用，改道没有减少任何东西。修正阶段把五个模块逐字节恢复到 `main`。Core 里没有一个副本能删：每一个都被某篇论文的 `citations.json` 引用。
+- **因此欠到阶段末、与锚点刷新一起做的：** 把 `FiniteLog` 的一般部分移到 `Boundaries` 与 `Persistence` 之下；`Boundaries` 的三条与 `Persistence.noGreenLightFromAgreement` 用它按原名重证；`runPrefixMonitorPassesBad` 退役（它是同一条引理取 `prefixOf := fun k r => r.window 0 k`，没有任何登记或引用）；六处应用改指新定理；`memStepsOfBetween`、`mapEqOnMem` 挪到 `Arithmetic`、`Persistence` 里各自的逆命题旁边；依赖 Mathlib 的模块里的十处副本（处置建议在该笔的记录里，其中 `mechanisticPrefixNeverCertifies` 用的是 `Fin` 下标的前缀，要从 `splitPassesBad` 与 `splitRefutesExactCert` 重证，而不是作为 `finiteLogNeverCertifies` 的实例）。
+- **边界的准确范围，如实的说法。** 证了的是「有精确证书当且仅当无分裂」，前提是 `Safe` 对双重否定稳定；由「无证书」只能得到「并非无分裂」。布尔警报那一形只证了一个方向。不带那个前提时，构造性成立的是 `exactCertIffFibers`（它就是 `readsOffIffFibers` 用在子类型 `{x // D x}` 上）。
+- **一个守卫会失去的子，能展示什么、不能展示什么。** 六件事都在同一个单元、同一个连通块上。审读指出四点，均为措辞，尚未改，记在此处：(1) 模块头说库里已有「两个」字面的子，其实是三个（还有 `MacroUnit.exchangeCore`）；(2) 头里把「会流失的状态从起点到不了」列为这个单元的局限，其实它在每个单元里都是必然的：身对走与看都封闭，身外的状态从任何起点都到不了；真正没列出的局限是窗在身上取常值；(3) `Linked` 是之字形的弱连通，是最弱的一种，这个单元实际上有更强的事实（每个活着的状态都能走到起点）；`Linked` 作为一般概念放在了一个模型文件里；(4) `filledReadable` 证了没有用，它本可以推出：身是外面看到的过程的活核的原像，虽然这个单元不是 `AsWhole`。
+- **论文的行号锚点已经漂了，与这两笔无关。** 合入后在主检出里跑七篇论文的严格引用验证：`three-open-horizons` 通过，其余六篇不通过，报的都是这两笔没有动过的模块里的行号（如 `AttentionAndCompression`、`CompoundDynamics`、`Openness`），是更早的落库移了行。非严格模式通过，静态门里按声明名解析的锚点登记也通过。行号锚点在阶段末统一刷新一次。
+- **`AGENTS.md` 模世之界一条**已按事先的同意改为带条件的说法（条件：带容许轨迹类的有限日志边界落库，现已满足）。
 
 ### 12.3 还欠的，按建议的先后
 
