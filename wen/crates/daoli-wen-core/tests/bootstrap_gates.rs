@@ -159,6 +159,13 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "pigeonhole_3_into_2",
         "lawvere_gap_unsaid",
         "wall4_stratified_quote_witness",
+        "surgical_quotient_exists_iff",
+        "unfolds_keeps_on",
+        "unfolds_never_returns",
+        "dpi_scale_id",
+        "dpi_scale_comp",
+        "dpi_scale_iter",
+        "nat_pigeonhole_bounded",
     ] {
         verify_theorem(&ws, name, s1);
     }
@@ -182,6 +189,13 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "single_head_obstruction_vs_multihead",
         "linear_blind_to_xor_vs_mlp_cut",
         "entangled_surgery_dilemma",
+        "isolated_silos_fail_shared_base",
+        "joint_mirror_restores_shared_base",
+        "cross_context_scalar_collapse_refutes_harmony",
+        "frozen_slow_drift_wall_vs_embodied",
+        "externalized_scratchpad_lifts_fixed_depth",
+        "unbounded_residual_explosion_wall",
+        "dissipative_pressure_forces_compression",
     ] {
         verify_theorem(&ws, name, s1);
     }
@@ -219,6 +233,24 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "zero_leverage_alias_never_earns",
         "dual_marginal_use_cost",
         "not_succ_le_self",
+        "lin_headroom_bounds_rehearsal_depth",
+        "lin_crowding_bounds_branch_width",
+        "lin_rollback_rehearsal_restores",
+        "macro_zi_bounded_rehearsal_section",
+        "temporary_is_exact_at_epoch",
+        "impermanence_breaks_frozen_name",
+        "co_align_safe_invariant",
+        "human_ai_ecology_trilemma_and_remediation",
+        "pigeonhole_forces_lossy_compression",
+        "compression_preserves_exact_focus_at_unit_cost",
+        "hierarchical_compression_beats_flat",
+        "indexed_stock_unheld",
+        "no_ultimate_static_codebook",
+        "pareto_frontier_no_global_codebook",
+        "crossed_context_no_single_optimal_codebook",
+        "zero_uses_never_earn",
+        "degenerate_constant_not_faithful",
+        "co_cause_correlation_torn_by_surgery",
         "tier6_full_spine_master",
     ] {
         verify_theorem(&ws, name, s1);
@@ -239,6 +271,13 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "field_image_never_equals_exhaustive_field",
         "double_blindness_no_omniscient_zi",
         "endogenous_sigma_genesis",
+        "proper_time_reverse_triangle",
+        "framed_disjoint_footprints_commute",
+        "discrete_small_gain_uniform_bound",
+        "refines_label_swap_equiv",
+        "yu_label_swap_equiv",
+        "field_image_policy_blind",
+        "open_generative_rhythm_invariance",
     ] {
         verify_theorem(&ws, name, s1);
     }
@@ -321,8 +360,11 @@ fn gate2_negative_fail_closed() {
     );
 
     // (c) Non-pure-S1 theorems rejected by export_v2_to_lean4.
-    let (ws, mut budget) = elaborate_zh();
+    let (ws, _) = elaborate_zh();
     for tainted_name in TAINTED_FIREWALLS {
+        // A fresh budget per firewall: the elaboration budget of the whole 00..04 workspace is
+        // spent work, not a bound on these two checks.
+        let mut budget = KernelBudget::default();
         let id = ws.resolve_id(tainted_name).expect("tainted theorem id");
         let (bundle, goal) = ws.bundle_and_goal_for(id).expect("tainted bundle");
         let bytes = encode_dcert_v2(&bundle, &mut budget).expect("encode tainted");
@@ -505,6 +547,46 @@ fn gate3_dual_skin_bijective_dcert_sha256_identity() {
         "coalescence_leverage_gain_iff",
         "zero_leverage_alias_never_earns",
         "dual_marginal_use_cost",
+        // Mother laws of the five completion lanes (one per Lean anchor ported in this round).
+        "surgical_quotient_exists_iff",
+        "unfolds_keeps_on",
+        "unfolds_never_returns",
+        "dpi_scale_id",
+        "dpi_scale_comp",
+        "dpi_scale_iter",
+        "nat_pigeonhole_bounded",
+        "isolated_silos_fail_shared_base",
+        "joint_mirror_restores_shared_base",
+        "cross_context_scalar_collapse_refutes_harmony",
+        "frozen_slow_drift_wall_vs_embodied",
+        "externalized_scratchpad_lifts_fixed_depth",
+        "unbounded_residual_explosion_wall",
+        "dissipative_pressure_forces_compression",
+        "lin_headroom_bounds_rehearsal_depth",
+        "lin_crowding_bounds_branch_width",
+        "lin_rollback_rehearsal_restores",
+        "macro_zi_bounded_rehearsal_section",
+        "temporary_is_exact_at_epoch",
+        "impermanence_breaks_frozen_name",
+        "co_align_safe_invariant",
+        "human_ai_ecology_trilemma_and_remediation",
+        "pigeonhole_forces_lossy_compression",
+        "compression_preserves_exact_focus_at_unit_cost",
+        "hierarchical_compression_beats_flat",
+        "indexed_stock_unheld",
+        "no_ultimate_static_codebook",
+        "pareto_frontier_no_global_codebook",
+        "crossed_context_no_single_optimal_codebook",
+        "zero_uses_never_earn",
+        "degenerate_constant_not_faithful",
+        "co_cause_correlation_torn_by_surgery",
+        "proper_time_reverse_triangle",
+        "framed_disjoint_footprints_commute",
+        "discrete_small_gain_uniform_bound",
+        "refines_label_swap_equiv",
+        "yu_label_swap_equiv",
+        "field_image_policy_blind",
+        "open_generative_rhythm_invariance",
         "tier6_full_spine_master",
     ] {
         assert!(ws_zh.resolve_id(root).is_some(), "missing root `{}`", root);
@@ -527,6 +609,11 @@ fn gate3_dual_skin_bijective_dcert_sha256_identity() {
         let (b_en, g_en) = ws_en.bundle_and_goal_for(id_en).expect("en bundle");
         let (b_rt, g_rt) = ws_rt.bundle_and_goal_for(id_rt).expect("rt bundle");
 
+        // One fresh traversal budget per theorem and per skin: a shared budget meters the sum over
+        // all theorems, which outgrew `KernelBudget::default()` at ~290 theorems; it meters work,
+        // not soundness.
+        let [mut budget_zh, mut budget_en, mut budget_rt] =
+            core::array::from_fn::<KernelBudget, 3, _>(|_| KernelBudget::default());
         let cert_zh = encode_dcert_v2(&b_zh, &mut budget_zh).expect("encode zh cert");
         let cert_en = encode_dcert_v2(&b_en, &mut budget_en).expect("encode en cert");
         let cert_rt = encode_dcert_v2(&b_rt, &mut budget_rt).expect("encode rt cert");
@@ -638,7 +725,7 @@ fn gate3_dual_skin_bijective_dcert_sha256_identity() {
         let (b2, g2) = ws_pen.bundle_and_goal_for(id).expect("pure en bundle");
         let (b3, g3) = ws_prt.bundle_and_goal_for(id).expect("pure rt bundle");
         // One fresh traversal budget per theorem and per route: the inline loop above has already
-        // spent `budget_zh` on all 167 theorems, and the budget meters work, not soundness.
+        // spent a budget on every theorem, and the budget meters work, not soundness.
         let [mut budget_izh, mut budget_pzh, mut budget_pen, mut budget_prt] =
             core::array::from_fn::<KernelBudget, 4, _>(|_| KernelBudget::default());
         let c0 = encode_dcert_v2(&b0, &mut budget_izh).expect("encode inline zh");
@@ -673,7 +760,7 @@ fn gate3_dual_skin_bijective_dcert_sha256_identity() {
     // The spine master's certificate fingerprint (identical in every skin, checked above).
     let id = ws_zh.resolve_id("tier6_full_spine_master").expect("master id");
     let (b, _) = ws_zh.bundle_and_goal_for(id).expect("master bundle");
-    let cert = encode_dcert_v2(&b, &mut budget_zh).expect("encode master cert");
+    let cert = encode_dcert_v2(&b, &mut KernelBudget::default()).expect("encode master cert");
     let hex: String = Sha256::digest(&cert).iter().map(|b| format!("{:02x}", b)).collect();
     println!("TIER6_MASTER_DCERT_BYTES={} SHA256={}", cert.len(), hex);
 }
@@ -937,22 +1024,24 @@ fn gate4_lean4_export_and_mdl_json_report() {
         .map(|n| n.node_id.as_str())
         .collect();
     println!("EARNING_NODES={:?}", earning);
-    // Honest outcome: the foundations reused across the workspace (logic, Nat, scale, process
-    // unfolding with Box/Closed/Trace, horizon with its focus fibers, Gfp, ScaleUnit, pow2,
-    // Int/Rat/RatInterval with dual/dyadic numbers, 归契属) earn leverage from real proofs.
+    // Honest outcome (measured 11 Dec 2026, after the five completion lanes were joined and
+    // deduplicated): ten contracts earn from real proofs, and still earn with the Tier-6 spine cut
+    // off: logic, Nat (now holding every shared Nat fact and decision procedure), scale, process
+    // unfolding with Box/Closed/Trace, horizon with its focus fibers and list operations, Gfp,
+    // C2-COVER (its one bounded pigeonhole is cited by C5-ORGANS and C5-ATTN-COMP), C2-OPEN (Says /
+    // Unfolds cited by C5-ATTN-COMP), C3-ZI and 归契属.
     //
-    // Six more earn only through the Tier-6 spine master in 03 (`tier6_full_spine_master`), whose
-    // `柱…` pillar defs restate each S1 law's statement and so cite its contract's members:
-    // C2-COVER, C2-OPEN, C3-LIN, C3-TUI, C5-COALIGN, C5-ATTN-COMP. Measured on 10 Dec 2026 (after
-    // merging main 5a9bc748f9) with the spine cut off: C3-LIN, C5-COALIGN, C5-ATTN-COMP are
-    // terminals there and C2-COVER, C2-OPEN, C3-TUI cited but not earning. The spine's citations
-    // are bookkeeping, not reuse by another proof; read these six as "earning via the spine", not
-    // as foundations.
+    // Two more earn only through the Tier-6 spine master in 03 (`tier6_full_spine_master`), whose
+    // `柱…` pillar defs restate each S1 law's statement and so cite its contract's members: C3-TUI
+    // (cited but not earning without the spine) and C5-ATTN-COMP (a terminal without it). The
+    // spine's citations are bookkeeping, not reuse by another proof; read these two as "earning via
+    // the spine", not as foundations.
     //
-    // Cited but too rarely, or only through one-node handles, to pay for their definitions
-    // (c_def + k >= k * c_inline): C2-SURGERY, C4-DBLIND, and C4-HE / C5-ORGANS (cited only by the
-    // spine). Terminals (k = 0): the S2/S3 firewalls, which no S1 declaration may cite,
-    // and the 04 capstones C2-POSET, C3-MING-YU, C4-KAIWEI, which the spine (01..03) does not cover.
+    // Cited but too rarely, or too cheaply per site, to pay for their definitions
+    // (c_def + k >= k * c_inline): C2-SURGERY, C5-ADAPT, C1-INT-RAT (whose signed-Rat laws made
+    // c_def large), C4-DBLIND, and C4-HE / C5-ORGANS / C3-LIN / C5-COALIGN (cited only by the
+    // spine). Terminals (k = 0): the S2/S3 firewalls, which no S1 declaration may cite, and the 04
+    // capstones C2-POSET, C3-MING-YU, C4-KAIWEI, which the spine (01..03) does not cover.
     assert_eq!(
         earning,
         [
@@ -965,12 +1054,8 @@ fn gate4_lean4_export_and_mdl_json_report() {
             "C2-COVER",
             "C2-OPEN",
             "C3-ZI",
-            "C5-ADAPT",
-            "C1-INT-RAT",
             "C2-ISO",
-            "C3-LIN",
             "C3-TUI",
-            "C5-COALIGN",
             "C5-ATTN-COMP"
         ]
     );
@@ -978,7 +1063,16 @@ fn gate4_lean4_export_and_mdl_json_report() {
         let n = report.nodes.iter().find(|n| n.node_id == unused).expect("node");
         assert!(n.is_terminal, "{} gained outside uses; update the spec", unused);
     }
-    for cited in ["C2-SURGERY", "C4-HE", "C5-ORGANS", "C4-DBLIND"] {
+    for cited in [
+        "C2-SURGERY",
+        "C4-HE",
+        "C5-ADAPT",
+        "C5-ORGANS",
+        "C1-INT-RAT",
+        "C3-LIN",
+        "C5-COALIGN",
+        "C4-DBLIND",
+    ] {
         let n = report.nodes.iter().find(|n| n.node_id == cited).expect("node");
         assert!(!n.is_terminal && !n.earns_leverage, "{} leverage status changed; update the spec", cited);
     }

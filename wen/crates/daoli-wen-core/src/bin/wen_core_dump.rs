@@ -33,7 +33,7 @@ const C3_SRC: &str = include_str!("../../../../wen-core/03_c3_compression_and_is
 const C4_SRC: &str = include_str!("../../../../wen-core/04_c4_complete_tree.wenc");
 
 /// Key pure-`S1` theorems that Kernel 3 must see as `does not depend on any axioms`.
-const KEY_THEOREMS: [&str; 31] = [
+const KEY_THEOREMS: [&str; 70] = [
     "tier6_full_spine_master",
     "tier5_emergence_master",
     "nat_scale_satisfies_laws",
@@ -67,6 +67,47 @@ const KEY_THEOREMS: [&str; 31] = [
     "yu_beyond_bound_refutes_transfer",
     "double_blindness_no_omniscient_zi",
     "endogenous_sigma_genesis",
+    // Mother laws of the five completion lanes (C2-SURGERY / C2-OPEN / C2-COVER, C4-HE / C5-ADAPT /
+    // C5-ORGANS, C3-LIN / C3-TUI, C5-COALIGN / C5-ATTN-COMP, C2-POSET / C3-MING-YU / C4-DBLIND / C4-KAIWEI).
+    "surgical_quotient_exists_iff",
+    "unfolds_keeps_on",
+    "unfolds_never_returns",
+    "dpi_scale_id",
+    "dpi_scale_comp",
+    "dpi_scale_iter",
+    "nat_pigeonhole_bounded",
+    "isolated_silos_fail_shared_base",
+    "joint_mirror_restores_shared_base",
+    "cross_context_scalar_collapse_refutes_harmony",
+    "frozen_slow_drift_wall_vs_embodied",
+    "externalized_scratchpad_lifts_fixed_depth",
+    "unbounded_residual_explosion_wall",
+    "dissipative_pressure_forces_compression",
+    "lin_headroom_bounds_rehearsal_depth",
+    "lin_crowding_bounds_branch_width",
+    "lin_rollback_rehearsal_restores",
+    "macro_zi_bounded_rehearsal_section",
+    "temporary_is_exact_at_epoch",
+    "impermanence_breaks_frozen_name",
+    "co_align_safe_invariant",
+    "human_ai_ecology_trilemma_and_remediation",
+    "pigeonhole_forces_lossy_compression",
+    "compression_preserves_exact_focus_at_unit_cost",
+    "hierarchical_compression_beats_flat",
+    "indexed_stock_unheld",
+    "no_ultimate_static_codebook",
+    "pareto_frontier_no_global_codebook",
+    "crossed_context_no_single_optimal_codebook",
+    "zero_uses_never_earn",
+    "degenerate_constant_not_faithful",
+    "co_cause_correlation_torn_by_surgery",
+    "proper_time_reverse_triangle",
+    "framed_disjoint_footprints_commute",
+    "discrete_small_gain_uniform_bound",
+    "refines_label_swap_equiv",
+    "yu_label_swap_equiv",
+    "field_image_policy_blind",
+    "open_generative_rhythm_invariance",
 ];
 
 /// Which wall a bundle's root must carry.

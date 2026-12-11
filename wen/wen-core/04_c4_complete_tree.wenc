@@ -102,24 +102,11 @@
                 (合左 (不逾 (数继 M) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0))) (不逾 (数继 M) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0))) (hEsc M))
                 (hM M)))])))))
 
-
-
-
 ; Proper time (`properTimeReverseTriangle`). A causal chain from x to y is the list ws of its
 ; intermediate events with a precedence link between consecutive events (x, ws..., y); its length is
-; the number of links, (length ws) + 1. (A list rather than an indexed family: see the lane report.)
-(立定 表长|list_length [u] (理) ([A : (型 u)] [xs : ((@ 列表 u) A)]) : 数 :=
-  ((@ 列表归 1 u) A (函 ([_ : ((@ 列表 u) A)]) 数)
-    数零
-    (函 ([hd : A] [_ : ((@ 列表 u) A)] [ih : 数]) (数继 ih))
-    xs))
-
-(立定 表接|list_append [u] (理) ([A : (型 u)] [xs : ((@ 列表 u) A)] [ys : ((@ 列表 u) A)]) : ((@ 列表 u) A) :=
-  ((@ 列表归 (升 u) u) A (函 ([_ : ((@ 列表 u) A)]) ((@ 列表 u) A))
-    ys
-    (函 ([hd : A] [_ : ((@ 列表 u) A)] [ih : ((@ 列表 u) A)]) ((@ 接表 u) A hd ih))
-    xs))
-
+; the number of links, (length ws) + 1. A list rather than a Lean-style indexed family: the kernel's
+; iota step mis-substitutes the induction hypothesis of a recursive field of an indexed family with
+; two or more parameters, so computations through such a field do not convert (see the blueprint 5.1).
 (立定 链通|ChainLinks [u] (理) ([E : (型 u)] [prec : (箭 E E 理境)] [ws : ((@ 列表 u) E)]) : (箭 E E 理境) :=
   ((@ 列表归 (升 u) u) E (函 ([_ : ((@ 列表 u) E)]) (箭 E E 理境))
     prec
@@ -186,12 +173,6 @@
       (合 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空))
           (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空)))))
 
-(立律 然非真即假|bool_false_of_not_true (理) ([b : 然否] [h : (非 ((@ 同 1) 然否 b 真然))]) : ((@ 同 1) 然否 b 假然) :=
-  ((析 b : (函 ([x : 然否]) (箭 (非 ((@ 同 1) 然否 x 真然)) ((@ 同 1) 然否 x 假然)))
-     [真然 () => (函 ([k : (非 ((@ 同 1) 然否 真然 真然))]) (空消命 ((@ 同 1) 然否 真然 假然) (k ((@ 同反 1) 然否 真然))))]
-     [假然 () => (函 ([k : (非 ((@ 同 1) 然否 假然 真然))]) ((@ 同反 1) 然否 假然))])
-   h))
-
 ; Any two spacelike-isolated framed actions commute at every channel.
 (立律 框足交换|framed_disjoint_footprints_commute [v w] (理)
   ([Chan : (型 v)] [Val : (型 w)]
@@ -230,35 +211,10 @@
             ((@ 同反 1) 然否 (wr2 c))))])
      ((@ 同反 1) 然否 (wr1 c)))))))))))
 
-; Simultaneous algebraic feedback (`discreteSmallGainUniformBound`), the general gain n1/d, n2/d:
-; d*u1 <= n1*u2 + d*c1 and d*u2 <= n2*u1 + d*c2. Truncated subtraction on Nat and four helper facts.
-(立定 数减|nat_sub (理) ([m : 数] [n : 数]) : 数 :=
-  ((@ 数归 1) (函 ([_ : 数]) 数) m (函 ([_ : 数] [acc : 数]) (数前 acc)) n))
-
-(立律 继减继|succ_sub_succ (理) ([m : 数] [n : 数]) : ((@ 同 1) 数 (数减 (数继 m) (数继 n)) (数减 m n)) :=
-  ((@ 数归 零)
-    (函 ([k : 数]) ((@ 同 1) 数 (数减 (数继 m) (数继 k)) (数减 m k)))
-    ((@ 同反 1) 数 m)
-    (函 ([k : 数] [ih : ((@ 同 1) 数 (数减 (数继 m) (数继 k)) (数减 m k))])
-      ((@ 同映 1 1) 数 数 数前 (数减 (数继 m) (数继 k)) (数减 m k) ih))
-    n))
-
-(立律 加减消|add_sub_cancel_left (理) ([a : 数] [b : 数]) : ((@ 同 1) 数 (数减 (数加 a b) a) b) :=
-  ((@ 数归 零)
-    (函 ([k : 数]) ((@ 同 1) 数 (数减 (数加 k b) k) b))
-    ((@ 同反 1) 数 b)
-    (函 ([k : 数] [ih : ((@ 同 1) 数 (数减 (数加 k b) k) b)])
-      ((@ 同传 1) 数 (数减 (数加 (数继 k) b) (数继 k)) (数减 (数加 k b) k) b (继减继 (数加 k b) k) ih))
-    a))
-
-(立律 同则不逾|nat_le_of_eq (理) ([a : 数] [b : 数] [h : ((@ 同 1) 数 a b)]) : (不逾 a b) :=
-  ((@ 同延 1) 数 (函 ([z : 数]) (不逾 a z)) a b h (逾反 a)))
-
-(立律 逾左消|le_of_add_le_add_left (理) ([a : 数] [b : 数] [c : 数] [h : (不逾 (数加 c a) (数加 c b))]) : (不逾 a b) :=
-  (逾右消 a b c (二元迁 数 不逾 (数加 c a) (数加 a c) (数加 c b) (数加 b c) (加换 c a) (加换 c b) h)))
-
 ; The cross bound: substituting the second link into the first gives
 ; (d*d)*u1 <= (n1*n2)*u1 + d*(d*c1 + n1*c2), for every gain.
+; Simultaneous algebraic feedback (`discreteSmallGainUniformBound`), the general gain n1/d, n2/d:
+; d*u1 <= n1*u2 + d*c1 and d*u2 <= n2*u1 + d*c2, over C1-NAT's truncated subtraction 数减.
 (立律 互饲叉界|feedback_cross_bound (理)
   ([d : 数] [n1 : 数] [n2 : 数] [c1 : 数] [c2 : 数] [u1 : 数] [u2 : 数]
    [hb1 : (不逾 (数乘 d u1) (数加 (数乘 n1 u2) (数乘 d c1)))] [hb2 : (不逾 (数乘 d u2) (数加 (数乘 n2 u1) (数乘 d c2)))]) :
@@ -311,9 +267,8 @@
         (互饲叉界 d n1 n2 c1 c2 u1 u2 hb1 hb2))]))
 
 (凝 [C2-POSET : "先/隔/互饲" | "CausalPoset/Feedback"]
-  (辖 因网 类空 写一 写二 互饲步 倍 表长 表接 链通 链界 框动 隔动 数减)
-  (律 先不逆 类空对称 隔足交换 小增益存 倍升 逾一逃逸 链通接 链长接 固时逆三角 然非真即假 框足交换
-      继减继 加减消 同则不逾 逾左消 互饲叉界 差乘界 小增益界))
+  (辖 因网 类空 写一 写二 互饲步 倍 链通 链界 框动 隔动)
+  (律 先不逆 类空对称 隔足交换 小增益存 倍升 逾一逃逸 链通接 链长接 固时逆三角 框足交换 互饲叉界 差乘界 小增益界))
 
 ; --- 2. C3-MING-YU: 名 (a bijective relabeling preserves fiber splits) and 喻 (a lax analogy's
 ; dual ledger: what it keeps, what it discards; a split it cannot see refutes transfer) ---
@@ -425,7 +380,6 @@
     (函 ([hD : ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2))])
       (hNo ((@ 同延 (升 u)) S Inv s1 s2 ((@ 喻簿全 u v w) S Q D L s1 s2 hKept hD) hYes)))))
 
-
 (立律 射去|bij_fwd_bwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)] [b : B]) :
   ((@ 同 (升 v)) B ((@ 射前 u v) A B e ((@ 射后 u v) A B e b)) b) :=
   (析 e : (函 ([d : ((@ 双射 u v) A B)]) ((@ 同 (升 v)) B ((@ 射前 u v) A B d ((@ 射后 u v) A B d b)) b))
@@ -463,50 +417,6 @@
 
 (立定 算容|sitop_admits [u v] (理) ([S : (型 u)] [M : (型 v)] [A : ((@ 境算 u v) S M)] [H : (箭 S 理境)] [x : S]) : 理境 :=
   (合 ((@ 算本 u v) S M A x) (合 (H x) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x)))))))
-
-(立定 表映|list_map [u w] (理) ([A : (型 u)] [B : (型 w)] [f : (箭 A B)] [xs : ((@ 列表 u) A)]) : ((@ 列表 w) B) :=
-  ((@ 列表归 (升 w) u) A (函 ([_ : ((@ 列表 u) A)]) ((@ 列表 w) B))
-    ((@ 空表 w) B)
-    (函 ([hd : A] [_ : ((@ 列表 u) A)] [ih : ((@ 列表 w) B)]) ((@ 接表 w) B (f hd) ih))
-    xs))
-
-(立律 在映|mem_map_of_mem [u w] (理)
-  ([A : (型 u)] [B : (型 w)] [f : (箭 A B)] [x : A] [xs : ((@ 列表 u) A)] [h : ((@ 在表 u) A x xs)]) :
-  ((@ 在表 w) B (f x) ((@ 表映 u w) A B f xs)) :=
-  ((@ 列表归 零 u) A
-    (函 ([vs : ((@ 列表 u) A)]) (箭 ((@ 在表 u) A x vs) ((@ 在表 w) B (f x) ((@ 表映 u w) A B f vs))))
-    (函 ([h0 : ((@ 在表 u) A x ((@ 空表 u) A))]) (空消命 ((@ 在表 w) B (f x) ((@ 空表 w) B)) h0))
-    (函 ([hd : A] [tl : ((@ 列表 u) A)]
-         [ih : (箭 ((@ 在表 u) A x tl) ((@ 在表 w) B (f x) ((@ 表映 u w) A B f tl)))]
-         [h1 : (分命 ((@ 同 (升 u)) A x hd) ((@ 在表 u) A x tl))])
-      (析 h1 : (函 ([_ : (分命 ((@ 同 (升 u)) A x hd) ((@ 在表 u) A x tl))]) (分命 ((@ 同 (升 w)) B (f x) (f hd)) ((@ 在表 w) B (f x) ((@ 表映 u w) A B f tl))))
-        [分命左 (q) => (分命左 ((@ 同 (升 w)) B (f x) (f hd)) ((@ 在表 w) B (f x) ((@ 表映 u w) A B f tl)) ((@ 同映 (升 u) (升 w)) A B f x hd q))]
-        [分命右 (m) => (分命右 ((@ 同 (升 w)) B (f x) (f hd)) ((@ 在表 w) B (f x) ((@ 表映 u w) A B f tl)) (ih m))]))
-    xs h))
-
-(立律 映在|mem_map_inv [u w] (理)
-  ([A : (型 u)] [B : (型 w)] [f : (箭 A B)] [y : B] [xs : ((@ 列表 u) A)] [h : ((@ 在表 w) B y ((@ 表映 u w) A B f xs))]) :
-  ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x xs) ((@ 同 (升 w)) B y (f x))))) :=
-  ((@ 列表归 零 u) A
-    (函 ([vs : ((@ 列表 u) A)]) (箭 ((@ 在表 w) B y ((@ 表映 u w) A B f vs)) ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x vs) ((@ 同 (升 w)) B y (f x)))))))
-    (函 ([h0 : ((@ 在表 w) B y ((@ 空表 w) B))]) (空消命 ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x ((@ 空表 u) A)) ((@ 同 (升 w)) B y (f x))))) h0))
-    (函 ([hd : A] [tl : ((@ 列表 u) A)]
-         [ih : (箭 ((@ 在表 w) B y ((@ 表映 u w) A B f tl)) ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x tl) ((@ 同 (升 w)) B y (f x))))))]
-         [h1 : (分命 ((@ 同 (升 w)) B y (f hd)) ((@ 在表 w) B y ((@ 表映 u w) A B f tl)))])
-      (析 h1 : (函 ([_ : (分命 ((@ 同 (升 w)) B y (f hd)) ((@ 在表 w) B y ((@ 表映 u w) A B f tl)))]) ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x ((@ 接表 u) A hd tl)) ((@ 同 (升 w)) B y (f x))))))
-        [分命左 (q) =>
-          ((@ 有立 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x ((@ 接表 u) A hd tl)) ((@ 同 (升 w)) B y (f x)))) hd
-            (合立 ((@ 在表 u) A hd ((@ 接表 u) A hd tl)) ((@ 同 (升 w)) B y (f hd))
-              (分命左 ((@ 同 (升 u)) A hd hd) ((@ 在表 u) A hd tl) ((@ 同反 (升 u)) A hd))
-              q))]
-        [分命右 (m) =>
-          (析 (ih m) : (函 ([_ : ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x tl) ((@ 同 (升 w)) B y (f x)))))]) ((@ 有 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x ((@ 接表 u) A hd tl)) ((@ 同 (升 w)) B y (f x))))))
-            [有立 (x0 hx) =>
-              ((@ 有立 (升 u)) A (函 ([x : A]) (合 ((@ 在表 u) A x ((@ 接表 u) A hd tl)) ((@ 同 (升 w)) B y (f x)))) x0
-                (合立 ((@ 在表 u) A x0 ((@ 接表 u) A hd tl)) ((@ 同 (升 w)) B y (f x0))
-                  (分命右 ((@ 同 (升 u)) A x0 hd) ((@ 在表 u) A x0 tl) (合左 ((@ 在表 u) A x0 tl) ((@ 同 (升 w)) B y (f x0)) hx))
-                  (合右 ((@ 在表 u) A x0 tl) ((@ 同 (升 w)) B y (f x0)) hx)))])]))
-    xs h))
 
 (立定 算迁|sitop_transport [u w v] (理) ([S : (型 u)] [S2 : (型 w)] [M : (型 v)] [e : ((@ 双射 u w) S S2)] [A : ((@ 境算 u v) S M)]) : ((@ 境算 w v) S2 M) :=
   ((@ 境算立 w v) S2 M
@@ -605,8 +515,8 @@
               (hB ((@ 射前 u x) S S2 e s)))))))))
 
 (凝 [C3-MING-YU : "名/喻" | "Name/LaxAnalogy"]
-  (辖 双射 射前 射后 喻簿 喻存 喻弃 射逆 略守 守迁 境算 算本 算守 算极 算容 表映 算迁 细化 喻转)
-  (律 射回 名换保裂 喻簿全 喻逾界破迁 射去 在映 映在 迁容 名迁互细 喻换不变))
+  (辖 双射 射前 射后 喻簿 喻存 喻弃 射逆 略守 守迁 境算 算本 算守 算极 算容 算迁 细化 喻转)
+  (律 射回 名换保裂 喻簿全 喻逾界破迁 射去 迁容 名迁互细 喻换不变))
 
 ; --- 3. C4-DBLIND: outer field-image blindness + inner diagonal blindness ---
 
@@ -647,7 +557,6 @@
   (合立 (非 ((@ 有 (升 u)) (箭 State 理境) (函 ([cert : (箭 State 理境)]) (合 ((@ 闭 u) State (函 ([a : State] [b : State]) ((@ 同 (升 v)) Outer (((@ 子境 u v w q) State Outer Act V Z) a) (((@ 子境 u v w q) State Outer Act V Z) b))) cert) (全 ([s : State]) (合 (箭 (cert s) (Fate s)) (箭 (Fate s) (cert s)))))))) (非 ((@ 有 (升 m)) A (函 ([a : A]) (全 ([x : A]) (same (psi a x) ((@ 展隙算 m n) A B f psi x))))))
     ((@ 场像不尽 u v) State Outer ((@ 子境 u v w q) State Outer Act V Z) Fate hSplit)
     ((@ 展隙 m n) A B same f hMoves psi)))
-
 
 ; Field image never equals the exhaustive field (`fieldImageNeverEqualsExhaustiveField`), in Lean's form:
 ; when the field image img merges s1, s2 that split viability, (1) no img-closed certificate is sound
