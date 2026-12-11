@@ -194,6 +194,7 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "endogenous_sigma_genesis",
         "field_image_policy_blind",
         "open_generative_rhythm_invariance",
+        "endogenous_genesis_separates_split",
     ] {
         verify_theorem(&ws, name, s1);
     }
@@ -256,6 +257,9 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "hierarchical_compression_beats_flat",
         "indexed_stock_unheld",
         "no_ultimate_static_codebook",
+        "no_ultimate_static_codebook_clause7",
+        "no_ultimate_static_codebook_full",
+        "cached_compression_opens_endogenous_dimension",
         "pareto_frontier_no_global_codebook",
         "crossed_context_no_single_optimal_codebook",
         "zero_uses_never_earn",

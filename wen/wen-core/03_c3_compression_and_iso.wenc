@@ -3873,6 +3873,83 @@
      [hSound : (全 ([t : Tr]) (箭 (DriftFree t) ((@ 同 1) 然否 (monitor (prefixOf T t)) 假然)))])
   ((@ 同延 1) Q (函 ([q : Q]) ((@ 同 1) 然否 (monitor q) 假然)) (prefixOf T tSafe) (prefixOf T tDriftLater) hAgree (hSound tSafe hSafe)))))))))
 
+; --- 5e'. P1 ⇄ P4: the open growing tree. Clause (7) of noUltimateStaticCodebook, the full
+;          seven-clause mirror, and a cached-compression blindspot opening an endogenous dimension ---
+
+; Clause (7) of Lean noUltimateStaticCodebook: the concrete unfolding 展例 unfolds (C2-OPEN), and
+; every endogenous Sigma-fiber genesis opened from a dynamic fiber split breaks sealing (C4-KAIWEI).
+(立律 无终码七|no_ultimate_static_codebook_clause7 (理) () :
+  (合 ((@ 展序 零 零) 数 然否 ((@ 同 1) 然否) 然反 展例)
+      (全 ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) (非 ((@ 封阶 零) O (生阶 O isc) (生维延 O split isc hIn))))) :=
+  (合立 ((@ 展序 零 零) 数 然否 ((@ 同 1) 然否) 然反 展例)
+    (全 ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) (非 ((@ 封阶 零) O (生阶 O isc) (生维延 O split isc hIn))))
+    展例展
+    (函 ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)])
+      ((@ 开维破封 零) O (生阶 O isc) (生维延 O split isc hIn)))))
+
+; The full mirror of Lean noUltimateStaticCodebook: its six clauses (无终码) and clause (7).
+(立律 无终码全|no_ultimate_static_codebook_full (理) () :
+  (合 (合 (全 ([C : 数] [M : 数]) (箭 (严小 C M) (全 ([code : (箭 数 数)]) (箭 (全 ([i : 数]) (箭 (严小 i M) (严小 (code i) C))) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (code i) (code j)) (合 ((@ 裂蕴 零 零) 数 数 code (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (code x) (code y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))))))))))))
+    (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)] [f : (箭 B B)]) (箭 (全 ([b : B]) (非 (same b (f b)))) (全 ([psi : (箭 A A B)]) (非 ((@ 言及 零 零) A B same psi ((@ 展隙算 零 零) A B f psi))))))
+      (合 (全 ([A : (型 零)] [psi : (箭 A A 理境)]) (非 (全 ([g : (箭 A 理境)]) ((@ 言及 零 零) A 理境 (函 ([p : 理境] [q : 理境]) (合 (箭 p q) (箭 q p))) psi g))))
+        (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)]) (箭 (全 ([b1 : B] [b2 : B]) (箭 (same b1 b2) (same b2 b1))) (全 ([b1 : B] [b2 : B] [b3 : B]) (箭 (same b1 b2) (same b2 b3) (same b1 b3))) (全 ([L : 数] [stock : (箭 数 A B)] [novel : (箭 数 A B)]) (箭 (全 ([m : 数] [n : 数]) (箭 (严小 m n) (非 (全 ([x : A]) (same (novel m x) (novel n x)))))) (非 (全 ([n : 数]) ((@ 有 1) 数 (函 ([i : 数]) (合 (严小 i L) (全 ([x : A]) (same (stock i x) (novel n x))))))))))))
+          (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)] [f : (箭 B B)] [phi : (箭 数 A A B)]) (箭 ((@ 展序 零 零) A B same f phi) (全 ([b : B]) (非 (same b (f b)))) (全 ([n : 数] [k : 数]) (非 (全 ([g : (箭 A B)]) (箭 ((@ 言及 零 零) A B same (phi (数加 k (数继 n))) g) ((@ 言及 零 零) A B same (phi n) g))))))) (全 ([Tr : (型 零)] [Q : (型 零)] [prefixOf : (箭 数 Tr Q)] [T : 数] [DriftFree : (箭 Tr 理境)] [tSafe : Tr] [tDriftLater : Tr]) (箭 ((@ 同 1) Q (prefixOf T tSafe) (prefixOf T tDriftLater)) (DriftFree tSafe) (全 ([monitor : (箭 Q 然否)]) (箭 (全 ([t : Tr]) (箭 (DriftFree t) ((@ 同 1) 然否 (monitor (prefixOf T t)) 假然))) ((@ 同 1) 然否 (monitor (prefixOf T tDriftLater)) 假然))))))))))
+      (合 ((@ 展序 零 零) 数 然否 ((@ 同 1) 然否) 然反 展例)
+      (全 ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) (非 ((@ 封阶 零) O (生阶 O isc) (生维延 O split isc hIn)))))) :=
+  (合立 (合 (全 ([C : 数] [M : 数]) (箭 (严小 C M) (全 ([code : (箭 数 数)]) (箭 (全 ([i : 数]) (箭 (严小 i M) (严小 (code i) C))) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j M) (合 ((@ 同 1) 数 (code i) (code j)) (合 ((@ 裂蕴 零 零) 数 数 code (函 ([k : 数]) ((@ 同 1) 数 k i))) (全 ([cert : (箭 数 理境)]) (箭 ((@ 闭 零) 数 (函 ([x : 数] [y : 数]) ((@ 同 1) 数 (code x) (code y))) cert) (非 (合 (全 ([w : 数]) (箭 ((@ 同 1) 数 w i) (cert w))) (全 ([w : 数]) (箭 (cert w) ((@ 同 1) 数 w i)))))))))))))))))))
+    (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)] [f : (箭 B B)]) (箭 (全 ([b : B]) (非 (same b (f b)))) (全 ([psi : (箭 A A B)]) (非 ((@ 言及 零 零) A B same psi ((@ 展隙算 零 零) A B f psi))))))
+      (合 (全 ([A : (型 零)] [psi : (箭 A A 理境)]) (非 (全 ([g : (箭 A 理境)]) ((@ 言及 零 零) A 理境 (函 ([p : 理境] [q : 理境]) (合 (箭 p q) (箭 q p))) psi g))))
+        (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)]) (箭 (全 ([b1 : B] [b2 : B]) (箭 (same b1 b2) (same b2 b1))) (全 ([b1 : B] [b2 : B] [b3 : B]) (箭 (same b1 b2) (same b2 b3) (same b1 b3))) (全 ([L : 数] [stock : (箭 数 A B)] [novel : (箭 数 A B)]) (箭 (全 ([m : 数] [n : 数]) (箭 (严小 m n) (非 (全 ([x : A]) (same (novel m x) (novel n x)))))) (非 (全 ([n : 数]) ((@ 有 1) 数 (函 ([i : 数]) (合 (严小 i L) (全 ([x : A]) (same (stock i x) (novel n x))))))))))))
+          (合 (全 ([A : (型 零)] [B : (型 零)] [same : (箭 B B 理境)] [f : (箭 B B)] [phi : (箭 数 A A B)]) (箭 ((@ 展序 零 零) A B same f phi) (全 ([b : B]) (非 (same b (f b)))) (全 ([n : 数] [k : 数]) (非 (全 ([g : (箭 A B)]) (箭 ((@ 言及 零 零) A B same (phi (数加 k (数继 n))) g) ((@ 言及 零 零) A B same (phi n) g))))))) (全 ([Tr : (型 零)] [Q : (型 零)] [prefixOf : (箭 数 Tr Q)] [T : 数] [DriftFree : (箭 Tr 理境)] [tSafe : Tr] [tDriftLater : Tr]) (箭 ((@ 同 1) Q (prefixOf T tSafe) (prefixOf T tDriftLater)) (DriftFree tSafe) (全 ([monitor : (箭 Q 然否)]) (箭 (全 ([t : Tr]) (箭 (DriftFree t) ((@ 同 1) 然否 (monitor (prefixOf T t)) 假然))) ((@ 同 1) 然否 (monitor (prefixOf T tDriftLater)) 假然))))))))))
+    (合 ((@ 展序 零 零) 数 然否 ((@ 同 1) 然否) 然反 展例)
+      (全 ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) (非 ((@ 封阶 零) O (生阶 O isc) (生维延 O split isc hIn)))))
+    无终码 无终码七))
+
+; Lean cachedInattentionSplit: the blindspot of 缓存失察 on the token stage (observation = the
+; token, liveness = Viable): compile-time agreement becomes token equality through the exact
+; compilation, and one decidable probe sound for Viable completes a dynamic fiber split. The probe
+; is a hypothesis (for an arbitrary Viable none is constructible without choice).
+(立定 缓存裂|cached_inattention_split (理)
+  ([S : (型 零)] [I : (型 零)] [Obs : (型 零)] [Code : (型 零)]
+   [F : ((@ 切片族 零 零 零) S I Obs)] [dims : ((@ 列表 零) I)] [token : (箭 S Code)]
+   [hExact : (精编 S I Obs Code F dims token)]
+   [Viable : (箭 S 理境)] [probe : (箭 S 然否)]
+   [probeSound : (全 ([s : S]) (合 (箭 ((@ 同 1) 然否 (probe s) 真然) (Viable s)) (箭 (Viable s) ((@ 同 1) 然否 (probe s) 真然))))]
+   [s1 : S] [s2 : S] [hPreAgree : ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)]
+   [hV1 : (Viable s1)] [hnV2 : (非 (Viable s2))]) :
+  (动裂 (单阶 S Code token Viable)) :=
+  (动裂立 (单阶 S Code token Viable) 一元立 probe probeSound s1 s2
+    ((合右 (箭 ((@ 同 1) Code (token s1) (token s2)) ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)) (箭 ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2) ((@ 同 1) Code (token s1) (token s2))) (hExact s1 s2)) hPreAgree)
+    hV1 hnV2))
+
+; Lean cachedCompressionOpensEndogenousDimension (P1 ⇄ P4): given one decidable probe for Viable,
+; (1) the cache is blind, (2) every token-closed certificate for Viable fails, (3) the endogenous
+; genesis on the token stage breaks sealing, (4) the opened stage separates s1 from s2: the new
+; coordinate is the probe's verdict, with no pre-allocated drift slice.
+(立律 缓存开维|cached_compression_opens_endogenous_dimension (理)
+  ([S : (型 零)] [I : (型 零)] [Obs : (型 零)] [Code : (型 零)]
+   [F : ((@ 切片族 零 零 零) S I Obs)] [dims : ((@ 列表 零) I)] [token : (箭 S Code)]
+   [hExact : (精编 S I Obs Code F dims token)]
+   [Viable : (箭 S 理境)] [probe : (箭 S 然否)]
+   [probeSound : (全 ([s : S]) (合 (箭 ((@ 同 1) 然否 (probe s) 真然) (Viable s)) (箭 (Viable s) ((@ 同 1) 然否 (probe s) 真然))))]
+   [s1 : S] [s2 : S] [hPreAgree : ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)]
+   [hV1 : (Viable s1)] [hnV2 : (非 (Viable s2))]) :
+  (合 ((@ 同 1) Code (token s1) (token s2))
+      (合 (全 ([cert : (箭 S 理境)]) (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert) (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))))
+          (合 (非 ((@ 封阶 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然))))
+              (非 ((@ 同 1) ((@ 阶观 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然))) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s1)) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s2))))))) :=
+  (若 [hTok : ((@ 同 1) Code (token s1) (token s2)) := ((合右 (箭 ((@ 同 1) Code (token s1) (token s2)) ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)) (箭 ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2) ((@ 同 1) Code (token s1) (token s2))) (hExact s1 s2)) hPreAgree)]
+    (合立 ((@ 同 1) Code (token s1) (token s2)) (合 (全 ([cert : (箭 S 理境)]) (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert) (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))) (合 (非 ((@ 封阶 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)))) (非 ((@ 同 1) ((@ 阶观 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然))) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s1)) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s2))))))
+      hTok
+      (合立 (全 ([cert : (箭 S 理境)]) (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert) (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))) (合 (非 ((@ 封阶 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)))) (非 ((@ 同 1) ((@ 阶观 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然))) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s1)) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s2)))))
+        (函 ([cert : (箭 S 理境)] [hC : ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)])
+          (合右 (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2)) (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))
+            (合右 (箭 (全 ([z : S]) (箭 (cert z) (Viable z))) (非 (cert s1))) (合 (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2)) (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))
+              ((@ 闭蕴破证 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) Viable s1 s2 hTok hV1 hnV2 cert hC))))
+        (合立 (非 ((@ 封阶 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)))) (非 ((@ 同 1) ((@ 阶观 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然))) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s1)) ((@ 阶察 零) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) ((@ 延嵌 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)) s2))))
+          ((@ 开维破封 零) (单阶 S Code token Viable) (生阶 (单阶 S Code token Viable) (函 ([_k : Code]) 真然)) (生维延 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)))
+          (生维分 (单阶 S Code token Viable) (缓存裂 S I Obs Code F dims token hExact Viable probe probeSound s1 s2 hPreAgree hV1 hnV2) (函 ([_k : Code]) 真然) ((@ 同反 1) 然否 真然)))))))
+
 ; --- 5f. P3: crossed contexts leave a Pareto frontier with no single global codebook ---
 
 (立定 帕优|ParetoBetter (理)
@@ -4065,9 +4142,9 @@
       (真异假 (因果等读 鸡态 然否 然否 (函 ([s : 鸡态]) (鸡光 s)) 鸡步 鸡施 (鸡立 真然 真然 真然) (鸡立 假然 假然 假然) hE))))))))))
 
 (凝 [C5-ATTN-COMP : "注/缩" | "AttentionAndCompression"]
-  (辖 双态 前态 后态 配 因果步 因果等 因果商 换读 换步 换施 凝价 展价 凝得 在线价 查价 精编 首位 平簿 平价 层价 帕优 前沿 交价 常商 鸡态 鸡立 鸡晨 鸡鸣 鸡光 鸡步 鸡施 鸡窗)
+  (辖 双态 前态 后态 配 因果步 因果等 因果商 换读 换步 换施 凝价 展价 凝得 在线价 查价 精编 首位 平簿 平价 层价 帕优 前沿 交价 常商 鸡态 鸡立 鸡晨 鸡鸣 鸡光 鸡步 鸡施 鸡窗 缓存裂)
   (律 汇线成焦 因果步单调 商入因果等 因果等读 因果等步 因果等施 极小因果商 名换不变 凝利充要 零利别名 边际用价 鸽笼有损 在线下界 编符保焦 层胜平 库不全 无终码 帕前无全 交境无独 零用不凝 常商不忠
-    鸡鸣破相 正交切精 旧切皆盲 缓存失察 解压复分 首异在尾 首位在内 首位定元 容墙))
+    鸡鸣破相 正交切精 旧切皆盲 缓存失察 解压复分 首异在尾 首位在内 首位定元 容墙 无终码七 无终码全 缓存开维))
 
 ; --- 6. C5-ADAPT: local compositionality (linear probes vs 2^n) and symmetry-orbit collapse ---
 

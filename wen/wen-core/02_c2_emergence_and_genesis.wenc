@@ -966,6 +966,174 @@
       (函 ([c : ((@ 阶境 u) O0)]) ((@ 开维保活 u) O0 On ((@ 开维链合 u) ws O0 On ch) c))
       ((@ 开维破封 u) O0 On ((@ 开维链合 u) ws O0 On ch)))))
 
+; --- 4b. Endogenous Sigma-fiber genesis (Lean Openness §5-6: sigmaStage, sigmaOpenDimExtension,
+;        DynamicFiberSplit, endogenousSigmaGenesis), at universe 零 ---
+
+; The one-point type (Lean `PUnit`): the coordinate of an unsplit class, and the context of a
+; single-predicate stage.
+(立型 一元|Unit 一元归|Unit.rec (理) () : (型 零)
+  (构 一元立|Unit.unit () : 一元))
+
+; The section (embedding) carried by an opening.
+(立定 延嵌|ode_embed [u] (理) ([O1 : (@ 本阶 u)] [O2 : (@ 本阶 u)] [e : ((@ 开维延 u) O1 O2)]) : (箭 ((@ 阶态 u) O1) ((@ 阶态 u) O2)) :=
+  (析 e : (函 ([_ : ((@ 开维延 u) O1 O2)]) (箭 ((@ 阶态 u) O1) ((@ 阶态 u) O2)))
+    [开维延立 (p r k f m s bc ba bb bo bn bl bd) => m]))
+
+; Lean `sigmaStage`: the states Σ s, Coord s; the observation (old observation, extra reading); the
+; contexts Option O.Ctx, written O.Ctx ⊕ 一元 (分右 is `none`, read by the extra live predicate).
+(立定 依阶|sigma_stage (理)
+  ([O : (@ 本阶 零)] [Coord : (箭 ((@ 阶态 零) O) (型 零))] [B : (型 零)]
+   [obsExtra : (全 ([s : ((@ 阶态 零) O)]) (箭 (Coord s) B))]
+   [liveExtra : (全 ([s : ((@ 阶态 零) O)]) (箭 (Coord s) 理境))]) : (@ 本阶 零) :=
+  ((@ 本阶立 零) ((@ 依积 零 零) ((@ 阶态 零) O) Coord) ((@ 积 零 零) ((@ 阶观 零) O) B) ((@ 分 零 零) ((@ 阶境 零) O) 一元)
+    (函 ([p : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)]) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord p)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord p) ((@ 依次 零 零) ((@ 阶态 零) O) Coord p))))
+    (函 ([c : ((@ 分 零 零) ((@ 阶境 零) O) 一元)] [p : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)])
+      (析 c : (函 ([_ : ((@ 分 零 零) ((@ 阶境 零) O) 一元)]) 理境)
+        [分左 (c0) => ((@ 阶活 零) O c0 ((@ 依首 零 零) ((@ 阶态 零) O) Coord p))]
+        [分右 (_w) => (liveExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord p) ((@ 依次 零 零) ((@ 阶态 零) O) Coord p))]))))
+
+; Lean `sigmaOpenDimExtension`: a section of the Sigma stage and two base-merged, newly separated
+; points give an opening (projection = first component, context embedding = 分左, section by refl).
+(立定 依开维|sigma_open_dim_extension (理)
+  ([O : (@ 本阶 零)] [Coord : (箭 ((@ 阶态 零) O) (型 零))] [B : (型 零)]
+   [obsExtra : (全 ([s : ((@ 阶态 零) O)]) (箭 (Coord s) B))]
+   [liveExtra : (全 ([s : ((@ 阶态 零) O)]) (箭 (Coord s) 理境))]
+   [defaultCoord : (全 ([s : ((@ 阶态 零) O)]) (Coord s))]
+   [breakCtx : ((@ 阶境 零) O)] [breakA : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)] [breakB : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)]
+   [hOldObsEq : ((@ 同 1) ((@ 阶观 零) O) ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakA)) ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakB)))]
+   [hNewObsNe : (非 ((@ 同 1) ((@ 积 零 零) ((@ 阶观 零) O) B) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakA)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakA) ((@ 依次 零 零) ((@ 阶态 零) O) Coord breakA))) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakB)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakB) ((@ 依次 零 零) ((@ 阶态 零) O) Coord breakB)))))]
+   [hLiveA : ((@ 阶活 零) O breakCtx ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakA))]
+   [hNotLiveB : (非 ((@ 阶活 零) O breakCtx ((@ 依首 零 零) ((@ 阶态 零) O) Coord breakB)))]) :
+  ((@ 开维延 零) O (依阶 O Coord B obsExtra liveExtra)) :=
+  ((@ 开维延立 零) O (依阶 O Coord B obsExtra liveExtra)
+    (函 ([p : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)]) ((@ 依首 零 零) ((@ 阶态 零) O) Coord p))
+    (函 ([a : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)] [b : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)] [h : ((@ 同 1) ((@ 积 零 零) ((@ 阶观 零) O) B) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord a)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord a) ((@ 依次 零 零) ((@ 阶态 零) O) Coord a))) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord b)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord b) ((@ 依次 零 零) ((@ 阶态 零) O) Coord b))))])
+      ((@ 同映 1 1) ((@ 积 零 零) ((@ 阶观 零) O) B) ((@ 阶观 零) O) ((@ 积首 零 零) ((@ 阶观 零) O) B) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord a)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord a) ((@ 依次 零 零) ((@ 阶态 零) O) Coord a))) ((@ 积立 零 零) ((@ 阶观 零) O) B ((@ 阶察 零) O ((@ 依首 零 零) ((@ 阶态 零) O) Coord b)) (obsExtra ((@ 依首 零 零) ((@ 阶态 零) O) Coord b) ((@ 依次 零 零) ((@ 阶态 零) O) Coord b))) h))
+    (函 ([c : ((@ 阶境 零) O)]) ((@ 分左 零 零) ((@ 阶境 零) O) 一元 c))
+    (函 ([c : ((@ 阶境 零) O)] [p : ((@ 依积 零 零) ((@ 阶态 零) O) Coord)])
+      (合立 (箭 ((@ 阶活 零) O c ((@ 依首 零 零) ((@ 阶态 零) O) Coord p)) ((@ 阶活 零) O c ((@ 依首 零 零) ((@ 阶态 零) O) Coord p))) (箭 ((@ 阶活 零) O c ((@ 依首 零 零) ((@ 阶态 零) O) Coord p)) ((@ 阶活 零) O c ((@ 依首 零 零) ((@ 阶态 零) O) Coord p)))
+        (函 ([h : ((@ 阶活 零) O c ((@ 依首 零 零) ((@ 阶态 零) O) Coord p))]) h) (函 ([h : ((@ 阶活 零) O c ((@ 依首 零 零) ((@ 阶态 零) O) Coord p))]) h)))
+    (函 ([s : ((@ 阶态 零) O)]) ((@ 依积立 零 零) ((@ 阶态 零) O) Coord s (defaultCoord s)))
+    (函 ([s : ((@ 阶态 零) O)]) ((@ 同反 1) ((@ 阶态 零) O) s))
+    breakCtx breakA breakB hOldObsEq hNewObsNe hLiveA hNotLiveB))
+
+; Lean `DynamicFiberSplit`: two states with one coarse observation, a context whose liveness tells
+; them apart, and a decidable probe sound for that liveness.
+(立型 动裂|DynamicFiberSplit 动裂归|DynamicFiberSplit.rec (理) ([O : (@ 本阶 零)]) : (型 零)
+  (构 动裂立|DynamicFiberSplit.mk
+    ([splitCtx : ((@ 阶境 零) O)] [probe : (箭 ((@ 阶态 零) O) 然否)]
+     [probeSound : (全 ([s : ((@ 阶态 零) O)]) (合 (箭 ((@ 同 1) 然否 (probe s) 真然) ((@ 阶活 零) O splitCtx s)) (箭 ((@ 阶活 零) O splitCtx s) ((@ 同 1) 然否 (probe s) 真然))))]
+     [stateA : ((@ 阶态 零) O)] [stateB : ((@ 阶态 零) O)]
+     [obsEq : ((@ 同 1) ((@ 阶观 零) O) ((@ 阶察 零) O stateA) ((@ 阶察 零) O stateB))]
+     [liveA : ((@ 阶活 零) O splitCtx stateA)]
+     [notLiveB : (非 ((@ 阶活 零) O splitCtx stateB))]) :
+    (动裂 O)))
+
+(立定 裂甲|split_state_a (理) ([O : (@ 本阶 零)] [sp : (动裂 O)]) : ((@ 阶态 零) O) :=
+  (析 sp : (函 ([_ : (动裂 O)]) ((@ 阶态 零) O))
+    [动裂立 (c p q a b e l n) => a]))
+
+(立定 裂乙|split_state_b (理) ([O : (@ 本阶 零)] [sp : (动裂 O)]) : ((@ 阶态 零) O) :=
+  (析 sp : (函 ([_ : (动裂 O)]) ((@ 阶态 零) O))
+    [动裂立 (c p q a b e l n) => b]))
+
+; The Bool-indexed fiber (Lean `endogenousFiber`): a flagged class spawns a Bool coordinate, an
+; unflagged one only the point; its default, its observation and its live predicate.
+(立定 生纤|endogenous_fiber (理) ([b : 然否]) : (型 零) :=
+  (析 b : (函 ([_ : 然否]) (型 零)) [真然 () => 然否] [假然 () => 一元]))
+
+(立定 生默|endogenous_default_at (理) ([b : 然否] [v : 然否]) : (生纤 b) :=
+  (析 b : (函 ([c : 然否]) (生纤 c)) [真然 () => v] [假然 () => 一元立]))
+
+(立定 生观|endogenous_obs_at (理) ([b : 然否]) : (箭 (生纤 b) 然否) :=
+  (析 b : (函 ([c : 然否]) (箭 (生纤 c) 然否)) [真然 () => (函 ([x : 然否]) x)] [假然 () => (函 ([_x : 一元]) 假然)]))
+
+(立定 生活|endogenous_live_at (理) ([b : 然否]) : (箭 (生纤 b) 理境) :=
+  (析 b : (函 ([c : 然否]) (箭 (生纤 c) 理境)) [真然 () => (函 ([x : 然否]) ((@ 同 1) 然否 x 真然))] [假然 () => (函 ([_x : 一元]) 真)]))
+
+; On a flagged class the new observation reads back the default (Lean `endogenousObsAtEq`).
+(立律 生观默|endogenous_obs_at_eq (理) ([b : 然否] [hb : ((@ 同 1) 然否 b 真然)] [v : 然否]) :
+  ((@ 同 1) 然否 (生观 b (生默 b v)) v) :=
+  ((@ 同延 1) 然否 (函 ([c : 然否]) ((@ 同 1) 然否 (生观 c (生默 c v)) v)) 真然 b ((@ 同对 1) 然否 b 真然 hb) ((@ 同反 1) 然否 v)))
+
+; The state-indexed coordinate generated from the class flag, its probe-valued default, its
+; observation and live predicate, and the stage they open (Lean `endogenousSigmaStage`).
+(立定 生坐|endogenous_coord (理) ([O : (@ 本阶 零)] [isc : (箭 ((@ 阶观 零) O) 然否)] [s : ((@ 阶态 零) O)]) : (型 零) :=
+  (生纤 (isc ((@ 阶察 零) O s))))
+
+(立定 生默态|endogenous_default (理) ([O : (@ 本阶 零)] [probe : (箭 ((@ 阶态 零) O) 然否)] [isc : (箭 ((@ 阶观 零) O) 然否)] [s : ((@ 阶态 零) O)]) :
+  (生坐 O isc s) :=
+  (生默 (isc ((@ 阶察 零) O s)) (probe s)))
+
+(立定 生观外|endogenous_obs_extra (理) ([O : (@ 本阶 零)] [isc : (箭 ((@ 阶观 零) O) 然否)] [s : ((@ 阶态 零) O)]) : (箭 (生坐 O isc s) 然否) :=
+  (生观 (isc ((@ 阶察 零) O s))))
+
+(立定 生活外|endogenous_live_extra (理) ([O : (@ 本阶 零)] [isc : (箭 ((@ 阶观 零) O) 然否)] [s : ((@ 阶态 零) O)]) : (箭 (生坐 O isc s) 理境) :=
+  (生活 (isc ((@ 阶察 零) O s))))
+
+(立定 生阶|endogenous_sigma_stage (理) ([O : (@ 本阶 零)] [isc : (箭 ((@ 阶观 零) O) 然否)]) : (@ 本阶 零) :=
+  (依阶 O (生坐 O isc) 然否 (生观外 O isc) (生活外 O isc)))
+
+; Within a flagged class the new coordinate reads the probe, true at stateA and not true at
+; stateB, so the opened observation separates the split pair.
+(立律 生新异|endogenous_new_obs_ne (理)
+  ([O : (@ 本阶 零)] [isc : (箭 ((@ 阶观 零) O) 然否)]
+   [splitCtx : ((@ 阶境 零) O)] [probe : (箭 ((@ 阶态 零) O) 然否)]
+     [probeSound : (全 ([s : ((@ 阶态 零) O)]) (合 (箭 ((@ 同 1) 然否 (probe s) 真然) ((@ 阶活 零) O splitCtx s)) (箭 ((@ 阶活 零) O splitCtx s) ((@ 同 1) 然否 (probe s) 真然))))]
+     [stateA : ((@ 阶态 零) O)] [stateB : ((@ 阶态 零) O)]
+     [obsEq : ((@ 同 1) ((@ 阶观 零) O) ((@ 阶察 零) O stateA) ((@ 阶察 零) O stateB))]
+     [liveA : ((@ 阶活 零) O splitCtx stateA)]
+     [notLiveB : (非 ((@ 阶活 零) O splitCtx stateB))]
+   [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O stateA)) 真然)]) :
+  (非 ((@ 同 1) ((@ 积 零 零) ((@ 阶观 零) O) 然否) ((@ 积立 零 零) ((@ 阶观 零) O) 然否 ((@ 阶察 零) O stateA) (生观外 O isc stateA (生默态 O probe isc stateA))) ((@ 积立 零 零) ((@ 阶观 零) O) 然否 ((@ 阶察 零) O stateB) (生观外 O isc stateB (生默态 O probe isc stateB))))) :=
+  (函 ([hP : ((@ 同 1) ((@ 积 零 零) ((@ 阶观 零) O) 然否) ((@ 积立 零 零) ((@ 阶观 零) O) 然否 ((@ 阶察 零) O stateA) (生观外 O isc stateA (生默态 O probe isc stateA))) ((@ 积立 零 零) ((@ 阶观 零) O) 然否 ((@ 阶察 零) O stateB) (生观外 O isc stateB (生默态 O probe isc stateB))))])
+    (若 [hSnd : ((@ 同 1) 然否 (生观外 O isc stateA (生默态 O probe isc stateA)) (生观外 O isc stateB (生默态 O probe isc stateB))) :=
+          ((@ 同映 1 1) ((@ 积 零 零) ((@ 阶观 零) O) 然否) 然否 ((@ 积次 零 零) ((@ 阶观 零) O) 然否) ((@ 积立 零 零) ((@ 阶观 零) O) 然否 ((@ 阶察 零) O stateA) (生观外 O isc stateA (生默态 O probe isc stateA))) ((@ 积立 零 零) ((@ 阶观 零) O) 然否 ((@ 阶察 零) O stateB) (生观外 O isc stateB (生默态 O probe isc stateB))) hP)]
+     (若 [hInB : ((@ 同 1) 然否 (isc ((@ 阶察 零) O stateB)) 真然) :=
+           ((@ 同延 1) ((@ 阶观 零) O) (函 ([z : ((@ 阶观 零) O)]) ((@ 同 1) 然否 (isc z) 真然)) ((@ 阶察 零) O stateA) ((@ 阶察 零) O stateB) obsEq hIn)]
+      (notLiveB
+        ((合左 (箭 ((@ 同 1) 然否 (probe stateB) 真然) ((@ 阶活 零) O splitCtx stateB)) (箭 ((@ 阶活 零) O splitCtx stateB) ((@ 同 1) 然否 (probe stateB) 真然)) (probeSound stateB))
+          ((@ 同传 1) 然否 (probe stateB) (生观外 O isc stateB (生默态 O probe isc stateB)) 真然
+            ((@ 同对 1) 然否 (生观外 O isc stateB (生默态 O probe isc stateB)) (probe stateB) (生观默 (isc ((@ 阶察 零) O stateB)) hInB (probe stateB)))
+            ((@ 同传 1) 然否 (生观外 O isc stateB (生默态 O probe isc stateB)) (生观外 O isc stateA (生默态 O probe isc stateA)) 真然
+              ((@ 同对 1) 然否 (生观外 O isc stateA (生默态 O probe isc stateA)) (生观外 O isc stateB (生默态 O probe isc stateB)) hSnd)
+              ((@ 同传 1) 然否 (生观外 O isc stateA (生默态 O probe isc stateA)) (probe stateA) 真然
+                (生观默 (isc ((@ 阶察 零) O stateA)) hIn (probe stateA))
+                ((合右 (箭 ((@ 同 1) 然否 (probe stateA) 真然) ((@ 阶活 零) O splitCtx stateA)) (箭 ((@ 阶活 零) O splitCtx stateA) ((@ 同 1) 然否 (probe stateA) 真然)) (probeSound stateA)) liveA))))))))))
+
+; Lean `endogenousSigmaGenesis`: a dynamic fiber split whose shared class is flagged opens a
+; dimension onto the endogenous Sigma stage, the new coordinate being the probe's verdict.
+(立定 生维延|endogenous_sigma_extension (理)
+  ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) :
+  ((@ 开维延 零) O (生阶 O isc)) :=
+  ((析 split : (函 ([sp : (动裂 O)]) (箭 ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O sp))) 真然) ((@ 开维延 零) O (生阶 O isc))))
+     [动裂立 (cx pr ps sa sb oe la nb) =>
+       (函 ([h : ((@ 同 1) 然否 (isc ((@ 阶察 零) O sa)) 真然)])
+         (依开维 O (生坐 O isc) 然否 (生观外 O isc) (生活外 O isc) (生默态 O pr isc) cx
+           ((@ 依积立 零 零) ((@ 阶态 零) O) (生坐 O isc) sa (生默态 O pr isc sa))
+           ((@ 依积立 零 零) ((@ 阶态 零) O) (生坐 O isc) sb (生默态 O pr isc sb))
+           oe (生新异 O isc cx pr ps sa sb oe la nb h) la nb))])
+   hIn))
+
+; The opened stage tells stateA from stateB on its own observation (Lean
+; `endogenousGenesisSeparatesSplit`).
+(立律 生维分|endogenous_genesis_separates_split (理)
+  ([O : (@ 本阶 零)] [split : (动裂 O)] [isc : (箭 ((@ 阶观 零) O) 然否)] [hIn : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O split))) 真然)]) :
+  (非 ((@ 同 1) ((@ 阶观 零) (生阶 O isc))
+        ((@ 阶察 零) (生阶 O isc) ((@ 延嵌 零) O (生阶 O isc) (生维延 O split isc hIn) (裂甲 O split)))
+        ((@ 阶察 零) (生阶 O isc) ((@ 延嵌 零) O (生阶 O isc) (生维延 O split isc hIn) (裂乙 O split))))) :=
+  ((析 split : (函 ([sp : (动裂 O)]) (全 ([h : ((@ 同 1) 然否 (isc ((@ 阶察 零) O (裂甲 O sp))) 真然)]) (非 ((@ 同 1) ((@ 阶观 零) (生阶 O isc))
+        ((@ 阶察 零) (生阶 O isc) ((@ 延嵌 零) O (生阶 O isc) (生维延 O sp isc h) (裂甲 O sp)))
+        ((@ 阶察 零) (生阶 O isc) ((@ 延嵌 零) O (生阶 O isc) (生维延 O sp isc h) (裂乙 O sp)))))))
+     [动裂立 (cx pr ps sa sb oe la nb) =>
+       (函 ([h : ((@ 同 1) 然否 (isc ((@ 阶察 零) O sa)) 真然)]) (生新异 O isc cx pr ps sa sb oe la nb h))])
+   hIn))
+
+; Lean `obsLiveStage`: one observation and one live predicate (context 一元).
+(立定 单阶|obs_live_stage (理) ([S : (型 零)] [Q : (型 零)] [obs : (箭 S Q)] [live : (箭 S 理境)]) : (@ 本阶 零) :=
+  ((@ 本阶立 零) S Q 一元 obs (函 ([_c : 一元]) live)))
+
 (凝 [C4-KAIWEI : "开维" | "OpenDimExtension"]
-  (辖 开维台 本阶 阶态 阶观 阶境 阶察 阶活 开维延 延投 延境 封阶 开维合 开维链 开维链合)
-  (律 内生开维 开维保律 开维保活 开维破封 开维律恒))
+  (辖 开维台 本阶 阶态 阶观 阶境 阶察 阶活 开维延 延投 延境 封阶 开维合 开维链 开维链合 一元 延嵌 依阶 依开维 动裂 裂甲 裂乙 生纤 生默 生观 生活 生坐 生默态 生观外 生活外 生阶 生维延
+    单阶)
+  (律 内生开维 开维保律 开维保活 开维破封 开维律恒 生观默 生新异 生维分))
