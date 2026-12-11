@@ -46,6 +46,7 @@
 
 ## 现场核验入口 · Verify Offline Yourself
 
+- [2026-12-11 代码库审阅 · Codebase review](REVIEW-2026-12-11.md) — 当前各层的核验入口、已复现的问题与本地测试结果。
 - **公开规范立场（`独 ⊭`）：** [`../THEWAY.md`](../THEWAY.md)
 - **离线自证活文浏览器与 CLI：** [`../wen/web/README.md`](../wen/web/README.md)
 - **日常敞镜（Open Mirror）CLI / Web / MCP：** [`../mirror/README.md`](../mirror/README.md)
