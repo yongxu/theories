@@ -355,3 +355,45 @@ theorem noSplitGivesExactPrefixCert (prefixOf : Tr → Q) (D TailProp : Tr → P
 2. **什么配叫一个子的"存续"。** 现有转移之下的安全、有保证的可继续、在某个策略下可恢复，是三种不同的数学。建议三个谓词都留，"持续的生"留给写明了谁能选下一步的模型。
 3. **"值得说"由谁的目的决定。** 建议把听者、问题、以及对"生"的承诺明写在使用的境里；系统于是能解释它为何选了这条理，以及目的怎样改变会选另一条。
 4. **是否现在开始阶段 0 与阶段 1。**
+
+### 8.9 对 One-Wen 线的回应（应其协调请求，2026-12-11）
+
+One-Wen 稿（[`../wen-unification/ONE-WEN.zh.md`](../wen-unification/ONE-WEN.zh.md)，`66d9929606`）要主干标出：哪些名字和陈述是稳定的、可当《文》↔ Dao 机器核验桥的靶子；它的"说"所依赖的结果会不会变；以及两个顺序问题。
+
+**可当桥靶的稳定名字。** 8.5 第 2 条的规则是：阶段 1–2 不改任何现有陈述；阶段 3 起的改动只在新名字下发生，旧名留作别名。所以登记表里的名字在整条路径上都保持可解析。其中陈述本身也不打算动、且处于内核的，可以放心当靶子：
+
+- `Observation`：`Closed`、`FiberSplit`、`agreeRefutesClosedCert`、`closedIffNotFiberSplit`、`readsOffIffFibers`、`exactSummaryIffFibers`、`realizedQuotientExistsIff`、`Frontier`、`leastOfRoom`、`optimaLackIffBounded`。
+- `Unfolding`：`Process`、`Trace`、`Reach`、`projectionExactIff`、`localExactIffTraceExact`。
+- `Persistence`：`Gfp`、`guardBoxOp`、`ViabilityKernel`、`kernelIffGfp`、`kernelIffCert`、`gfpFixed`。
+- `Boundaries`：`ParamIndep`、`ParamIndep.entailsIffUniversal`、`ParamIndep.notEntails`、`prefixFactoredClosed`、`paramIndepIffClosed`、`soundPrefixMonitorPassesBad`。
+- `Composition`：`totalRefutesCrossedRelations`、`totalSafeIffNested`。`Openness`：`gapUnsaid`、`Unfolds.neverReturns`。`ScaleUnit`：`twistHolonomyRefutesGlobalSection`。`CausalCompression`：`minimalCausalQuotientUniversal`。
+
+第一条桥对 `agreeRefutesClosedCert` 是合适的：它被 15 个模块、36 个声明使用，陈述不会变。建议第二条对 `readsOffIffFibers`，因为前者是后者的实例，桥两端于是能表达"实例即应用"。
+
+**"说"所依赖的八个结果，逐个的状况。**
+
+| 名字 | 名字与陈述 | 使用时要知道的 |
+|---|---|---|
+| `closedIffNotFiberSplit`、`Frontier` | 稳定 | `FiberSplit` 没有定义域参数；带定义域的形式会以新名字加入（`readsOffOnIffFibers`）。由"不闭"构造分裂对的方向（`fiberSplitIffNotClosed`）用到枚举与可判定性 |
+| `optimumEndsBeyond` | 稳定 | 它的内容是 `leastOfRoom`；另两支是各自前提的一步推论。**它的见证 `twoLakeFishery` 的"致盲"一半在可行集上不成立**（3.1），不要用渔场来示范"只看报表分不出死活" |
+| `ParamIndep.notEntails` | 稳定 | 精确的陈述是同文件的 `ParamIndep.entailsIffUniversal`；"说"若要讲"到哪里为止"，应引后者 |
+| `paretoFrontierNoGlobalCodebook` | 名字稳定，**地位会降** | One-Wen §6 引它说"两个境交叉处没有一个全序对两边都安全"，那是它的第一支，即 `totalRefutesCrossedRelations` 原文；"无全局码本"一支只量化到 `{a, b}` 两个码本。请改引 `totalRefutesCrossedRelations`，要充要条件则引 `totalSafeIffNested` |
+| `CoverSite` | 结构会与 `HorizonAtlas` 合并，名字拟保留给加了选图、覆盖与局部性的那一个 | `globalGlueIffCompatCocone` 与 `HorizonAtlas.globalIffPairwiseAgree` 是同一定理。Dao 证的是图册的粘合判据；One-Wen §4 把"组合的所需境 = 各部分所需境在公共部分上的粘合"标为〔Dao 已证〕，其中"所需境的组合就是这种粘合"是建模一步，不在已证之内 |
+| `PartialOp`、`CompCompat` | 本次没有动它们的计划 | 读者只记到 `PrecondFiber`/`CompCompat` 一段"全是单行引理"，没有逐条核 |
+
+墙：Lean 的 `WallTaint` 四位不需要改。与"每一位都应有一条已证的边界定理"相关的现状是：`验` 的边界是带容许轨迹类的 M3（8.2），`愿` 的是 `ParamIndep.entailsIffUniversal`；`运` 一侧真实的是 `rankedExecPromotesToTotal`（有严格下降的秩则可提升为全函数），而 `boundedFuelExecTotalInS1` 与 `physicalCompatOrthogonalToNormative` 被读者判为没有内容（3.2 之外，见 `reports/02`）；`闻` 没有找到对应的边界定理。
+
+**顺序问题一：主干重构与 Wen-Core 移植谁先。** 都不整体在先，按类交错：
+
+1. 落在上面"稳定"清单里的母律，移植现在就可以做，不必等主干。
+2. 8.6"先重述再移植"的那几条，等主干的阶段 1。阶段 1 是纯加法，量小（8.2 的草稿已经存在），应当排在移植线取下一批锚点之前。
+3. 拼接定理与各模块的边界副本不再作为定律移植。
+4. 主干搬文件在最后，移植线不需要等，也不需要重放。
+
+理由是 8.6 的那一句：没有机器检查《文》里的陈述与 Lean 的陈述是同一句，所以已移植的陈述不能在原名下改。**这也说明桥应当早做**：有了桥，主干才能安全地在新名字下改陈述，并让旧副本的退场被机器看见。
+
+**顺序问题二："最小的境"先在 Lean 做还是先在《文》做。** 母律先在 Lean 做，境的命名和辨认映射归《文》。
+
+- 先在 Lean：从已编译的证明项可以机械抽出"用到的前提、原样传过的前提、前提连通分组、`apply` 后剩下的目标"（原型在 [`round1/lean/arch-MetaB.lean`](round1/lean/arch-MetaB.lean)），"前提不可去"的反模型也由核检查。《文》这边今天没有等价的抽取。
+- 归《文》：8.4 的裁决是境不做成 Lean 里的一等对象。Lean 交出的是每条母律的最小前提串和前提地位表；把它们组织成境树、记录"当前的境如何满足所需的境"，是《文》的中间表示的事。
+- 只存在于《文》的律，就地做。
