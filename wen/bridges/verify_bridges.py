@@ -13,8 +13,8 @@ Steps:
      formal/);
   4. fail on any Lean error or warning, on any axiom printed by `#print axioms`, or when a bridge's
      guard (`WenBridges.Guard.run`) does not pass; check that each record's `exported_as` is the
-     last theorem of its export namespace and that the Wen source states the law with the recorded
-     binder names;
+     law's own cone by name (`WenCone.<law>.DaoliKernelV2Export.<law>`, a cone that ends with the
+     law) and that the Wen source states the law with the recorded binder names;
   5. write wen/spec/bridges_ledger.json, or with --check compare it with what is committed.
 
 Usage:
@@ -182,32 +182,103 @@ def check_axiom_lines(module, out):
     return clean
 
 
-def export_last_theorems(text):
-    """{top-level export namespace: name of its last theorem (inner namespace stripped)}."""
+CONE_NS = "WenCone"
+INNER_NS = "DaoliKernelV2Export"
+
+
+def export_cones(text):
+    """{top-level export namespace: names of its theorems in order (inner namespace stripped)}."""
     out, ns = {}, None
     for line in text.splitlines():
         m = re.match(r"^namespace (\S+)$", line)
         if m and ns is None:
             ns = m.group(1)
+            out.setdefault(ns, [])
             continue
         if ns is not None and line == "end " + ns:
             ns = None
             continue
         m = re.match(r"^theorem (\S+?)(?:\.\{[^}]*\})? :", line)
         if m and ns is not None:
-            out[ns] = m.group(1)
+            out[ns].append(m.group(1))
     return out
 
 
 def check_exported_as(rec, export_text):
+    """The recorded export name is the law's own cone, by name: the referee puts the cone of the
+    law `L` into `WenCone.L`, and that cone ends with `L` itself. Copies of `L` inside other laws'
+    cones are named after those laws, so they cannot be mistaken for it."""
+    law = rec["wen"]["name_en"]
+    home = CONE_NS + "." + law
+    expected = home + "." + INNER_NS + "." + law
     full = rec["wen"]["exported_as"]
-    top, law = full.split(".")[0], full.split(".")[-1]
-    last = export_last_theorems(export_text)
-    if last.get(top) != law:
-        homes = sorted(ns for ns, t in last.items() if t == law)
-        fail(rec["id"] + ": " + full + " is not the last theorem of " + top + " in the export"
-             + (" (the law's own cone is now in " + ", ".join(homes) + ")" if homes else "")
+    cones = export_cones(export_text)
+    copies = sorted(ns for ns, thms in cones.items() if law in thms and ns != home)
+    if home not in cones:
+        fail(rec["id"] + ": the export has no cone " + home + " (the law's own cone)"
+             + ("; the law occurs only inside " + ", ".join(copies) if copies else "")
+             + ". Either the referee no longer exports it on its own (it is declared by an earlier"
+             " cone) or its English name is not the Lean name the referee gave it")
+    if not cones[home] or cones[home][-1] != law:
+        fail(rec["id"] + ": " + home + " does not end with the theorem " + law)
+    if full != expected:
+        fail(rec["id"] + ": exported_as is " + full + ", the law's own cone is " + expected
              + "; update the bridge's namespace")
+
+
+def wen_telescope_names(text, pair):
+    """Top-level binder names of the law `pair` (`中文|english`) in a `.wenz` source: after the
+    name come an optional universe list `[u v]`, the tag `(理)`, then the telescope `( [x : T] … )`.
+    Only binders at the telescope's own depth count (`[b : B]` inside a `(全 ([b : B]) …)` type is
+    not a binder of the law)."""
+    i = text.index(pair) + len(pair)
+
+    def skip_ws(i):
+        while i < len(text) and text[i].isspace():
+            i += 1
+        return i
+
+    def skip_group(i):
+        depth = 0
+        while i < len(text):
+            c = text[i]
+            if c in "([":
+                depth += 1
+            elif c in ")]":
+                depth -= 1
+                if depth == 0:
+                    return i + 1
+            i += 1
+        return None
+
+    i = skip_ws(i)
+    if i < len(text) and text[i] == "[":
+        i = skip_group(i)
+        i = skip_ws(i)
+    if i is None or i >= len(text) or text[i] != "(":
+        return None
+    i = skip_group(i)  # the tag, e.g. (理)
+    if i is None:
+        return None
+    i = skip_ws(i)
+    if i >= len(text) or text[i] != "(":
+        return None
+    end = skip_group(i)
+    if end is None:
+        return None
+    names, depth, j = [], 0, i
+    while j < end:
+        c = text[j]
+        if c in "([":
+            depth += 1
+            if c == "[" and depth == 2:
+                m = re.match(r"\[(\S+) :", text[j:])
+                if m:
+                    names.append(m.group(1))
+        elif c in ")]":
+            depth -= 1
+        j += 1
+    return names
 
 
 def check_wen_source(rec):
@@ -222,13 +293,14 @@ def check_wen_source(rec):
         if pair not in path.read_text(encoding="utf-8"):
             fail(rec["id"] + ": " + rec["wen"][key] + " does not contain " + pair)
     text = (REPO / rec["wen"]["file"]).read_text(encoding="utf-8")
-    start = text.index(pair)
-    end = text.find("]) :", start)
-    if end < 0:
+    names = wen_telescope_names(text, pair)
+    if names is None:
         fail(rec["id"] + ": cannot read the telescope of " + pair + " in " + rec["wen"]["file"])
-    names = re.findall(r"\[(\S+) :", text[start:end + 1])
-    recorded = [e["wen"]["name"] for e in sorted(rec["entries"], key=lambda e: e["wen"]["index"])
-                if e["sort"] != "conclusion"]
+    if rec["correspondence"]["grade"] == "c":
+        side = [(e["index"], e["name"]) for e in rec["wen_entries"] if e["sort"] != "conclusion"]
+    else:
+        side = [(e["wen"]["index"], e["wen"]["name"]) for e in rec["entries"] if e["sort"] != "conclusion"]
+    recorded = [n for _, n in sorted(side)]
     if names != recorded:
         fail(rec["id"] + ": Wen binder names in " + rec["wen"]["file"] + " are " + str(names)
              + ", the bridge records " + str(recorded))
@@ -247,6 +319,75 @@ def spine_reading(dao_name):
             return unused, leaves
     print("spine extract: no record for " + dao_name + "; not compared")
     return None
+
+
+STABLE_LIST = HERE / "stable_list.json"
+OUTCOMES = {"bridged", "walled", "wen_core_only", "no_counterpart"}
+
+
+def check_stable_list(records, require_fresh=False):
+    """Every theorem of the spine review's stable list (the theorems of the spine extract) has
+    exactly one row in wen/bridges/stable_list.json; a `bridged` row names the verified records
+    that bridge it (and every record whose Dao theorem has a row is named by that row); any other
+    row gives its reason. A record whose Dao theorem is off the stable list needs no row (it is
+    reported). Without the spine extract the rows are not compared with it: a failure under
+    --require-fresh, a printed notice otherwise.
+    Returns the rows as written into the ledger, with each bridge's grade and status."""
+    if not STABLE_LIST.exists():
+        fail("missing " + str(STABLE_LIST.relative_to(REPO)))
+    rows = json.loads(STABLE_LIST.read_text(encoding="utf-8"))["theorems"]
+    names = [r["dao"] for r in rows]
+    if len(set(names)) != len(names):
+        fail("stable_list.json: a Dao theorem has two rows")
+    if SPINE_EXTRACT.exists():
+        data = json.loads(SPINE_EXTRACT.read_text(encoding="utf-8"))
+        extract = sorted(l["name"] for l in data.get("laws", []) if l.get("kind") == "theorem")
+        if sorted(names) != extract:
+            fail("stable_list.json lists " + str(sorted(set(names) ^ set(extract)))
+                 + " differently from " + str(SPINE_EXTRACT.relative_to(REPO)))
+    elif require_fresh:
+        fail("spine extract " + str(SPINE_EXTRACT.relative_to(REPO))
+             + " not found: cannot check that stable_list.json covers the stable list")
+    else:
+        print("spine extract: " + str(SPINE_EXTRACT.relative_to(REPO))
+              + " not found; stable_list.json not compared with it")
+    by_id = {r["id"]: r for r in records}
+    claimed = set()
+    out = []
+    for row in rows:
+        if row["outcome"] not in OUTCOMES:
+            fail("stable_list.json: " + row["dao"] + ": unknown outcome " + row["outcome"])
+        row = dict(row)
+        if row["outcome"] == "bridged":
+            ids = row.get("bridges", [])
+            if not ids:
+                fail("stable_list.json: " + row["dao"] + " is bridged but names no bridge")
+            row["bridge_status"] = []
+            for i in ids:
+                rec = by_id.get(i)
+                if rec is None or rec["dao"]["name"] != row["dao"]:
+                    fail("stable_list.json: " + row["dao"] + ": no verified bridge " + i + " of it")
+                claimed.add(i)
+                row["bridge_status"].append({
+                    "id": i, "wen": rec["wen"]["name_zh"] + "|" + rec["wen"]["name_en"],
+                    "grade": rec["correspondence"]["grade"],
+                    "relation": rec["correspondence"]["relation"],
+                    "status": rec["status"],
+                    "usage_agree": rec["usage_cross_check"]["agree"]})
+        else:
+            if row.get("bridges"):
+                fail("stable_list.json: " + row["dao"] + " is " + row["outcome"] + " but names bridges")
+            if not row.get("reason"):
+                fail("stable_list.json: " + row["dao"] + ": a row without a bridge needs a reason")
+        out.append(row)
+    listed = set(names)
+    stray = sorted(i for i, r in by_id.items() if i not in claimed and r["dao"]["name"] in listed)
+    if stray:
+        fail("bridges of stable-list theorems not named by their row: " + ", ".join(stray))
+    off = sorted(i for i, r in by_id.items() if r["dao"]["name"] not in listed)
+    if off:
+        print("bridges of Dao theorems off the stable list (no row needed): " + ", ".join(off))
+    return out
 
 
 def main():
@@ -357,13 +498,18 @@ def main():
                                                    and s_leaves == mine)
                     if not ucc["spine_extract_agrees"]:
                         fail(name + ": the Dao reading differs from " + str(SPINE_EXTRACT.relative_to(REPO)))
-                rec["status"] = "verified" if ucc["agree"] else "verified; usage differs"
+                if rec["correspondence"]["grade"] == "c":
+                    rec["status"] = ("verified (grade c, " + rec["correspondence"]["relation"]
+                                     + "; one transport, Wen from Dao)")
+                else:
+                    rec["status"] = "verified" if ucc["agree"] else "verified; usage differs"
                 records.append(rec)
                 print("bridge " + name + ": " + rec["status"] + " (" + str(len(clean))
                       + " #print axioms lines clean)")
 
+        stable = check_stable_list(records, args.require_fresh)
         ledger = {
-            "schema": "wen-bridges-ledger/v2",
+            "schema": "wen-bridges-ledger/v3",
             "note": "written by wen/bridges/verify_bridges.py; see wen/bridges/README.md",
             "export": {
                 "path": "wen/bridges/export/NativeCorpus.lean",
@@ -374,6 +520,7 @@ def main():
             "dao_sources_sha256": dict(sorted(dao_sources.items())),
             "dao_toolchain": toolchain,
             "bridges": records,
+            "stable_list": stable,
         }
         text = json.dumps(ledger, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         if args.check:

@@ -202,6 +202,36 @@ const steps = [
       }
     },
   },
+  {
+    // Native Wen layers: 体 (store), 理 (law), 皮 (skin), 证 (referee, with the native corpus e2e),
+    // 懂 (understand / recognise / speak over checked terms).
+    name: "cargo-test-wen-native-crates",
+    cmd: "cargo",
+    args: [
+      "test",
+      "--manifest-path",
+      "wen/Cargo.toml",
+      "-p",
+      "daoli-wen-ti",
+      "-p",
+      "daoli-wen-li",
+      "-p",
+      "daoli-wen-skin",
+      "-p",
+      "daoli-wen-referee",
+      "-p",
+      "daoli-wen-dong",
+    ],
+    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
+  },
+  {
+    // Wen <-> Dao bridges: regenerate the native export (cargo), compile the bridges against the
+    // built formal/ Dao library read-only (Lean), compare the committed ledger.
+    name: "wen-bridges-verify",
+    cmd: py,
+    args: ["-B", "-O", "wen/bridges/verify_bridges.py", "--check", "--require-fresh"],
+    extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2", LEAN_NUM_THREADS: "1" },
+  },
 ];
 
 if (listOnly) {

@@ -10,6 +10,7 @@
 extern crate alloc;
 
 pub mod ast;
+pub mod diagnostics;
 pub mod erasure;
 pub mod error;
 pub mod hygiene;
@@ -19,11 +20,18 @@ pub mod wasm_emit;
 use alloc::vec::Vec;
 
 pub use ast::{ExecFnDecl, ParsedModule, WallTaint};
+pub use diagnostics::{
+    compile_wen4_to_wasm_strict, compile_wen4_to_wasm_with_diagnostics, ModuleDiagnostics,
+    RoutineDiagnostics,
+};
 pub use erasure::{erase_module, ErasedProgram, MetadataSidecar};
 pub use error::ExecError;
 pub use hygiene::check_wen4_hygiene;
 pub use parser::parse_wen4_sources;
-pub use wasm_emit::{emit_wasm32_module, verify_zero_import_zero_float};
+pub use wasm_emit::{
+    emit_wasm32_module, emit_wasm32_module_traced, verify_zero_import_zero_float, FallbackKind,
+    FallbackRead,
+};
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct CompiledWasmArtifact {

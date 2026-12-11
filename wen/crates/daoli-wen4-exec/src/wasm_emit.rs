@@ -7,7 +7,7 @@
 //! (by exact UTF-8 Wen 4.0 name + `main` + 6 metadata getters + optional `wen4_alloc`/`wen4_compile`
 //! ABI wrappers when `文四分内存`/`文四编译` are defined).
 
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec;
@@ -16,6 +16,82 @@ use alloc::vec::Vec;
 use crate::ast::{BinOpKind, ExecExpr, ExecFnDecl, ExecStmt};
 use crate::erasure::ErasedProgram;
 use crate::error::ExecError;
+
+/// Which silent fallback the compiler took for an expression it could not resolve as written.
+///
+/// `Var`, `Field`, `MatchTag`, `CallArity`, `CtorArity`, `UnknownCall`, `FnAsValue` and
+/// `TaglessArm` are
+/// recorded by the emitter; `RecordPad`, `RecordTruncate` and `EmptyExpr` by the expression
+/// parser (the AST no longer shows them). The `Var` / `Field` checks are flow-insensitive: a
+/// store on any earlier path (one branch arm, one `若` side, a loop body that may run zero
+/// times) counts as defining the name for every later read, so those counts are a lower bound.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
+pub enum FallbackKind {
+    /// A plain name read from a local that no parameter and no earlier store in emission
+    /// order defined: wasm locals start at zero, so the read yields `0`.
+    Var,
+    /// A `<base>之<field>` projection with no record offset, read from a synthetic local
+    /// (`<base>之<field>`, or `<field>` for a non-name base) that nothing stored before.
+    Field,
+    /// A `或属<tag>` branch arm whose tag is no known constructor; compared against `0`.
+    MatchTag,
+    /// A call whose argument count differs from the callee's arity (text `callee:given/arity`):
+    /// missing arguments are passed as `0`, extra argument expressions are never emitted.
+    CallArity,
+    /// A constructor application whose argument count differs from the constructor's field
+    /// count (text `ctor:given/fields`): the heap cell is laid out by the arguments given, so
+    /// later reads by field position see missing or shifted values.
+    CtorArity,
+    /// A call to a name that is no compiled routine, or an application of an unknown
+    /// constructor; emitted as the constant `0` (call) or tagged `0` (constructor).
+    UnknownCall,
+    /// A bare name of a routine with arity > 0 used as a value: emitted as its function index
+    /// (an integer nothing can call).
+    FnAsValue,
+    /// A `或属<tag>` arm of a `分` with no subject: the tag test is dropped, the arm is always
+    /// taken, and every later arm of that `分` is unreachable.
+    TaglessArm,
+    /// A record literal with fewer values than fields (text `Rec:given/fields`, or `Rec之field`
+    /// for a named literal's missing field): the missing fields are stored as `0`.
+    RecordPad,
+    /// A record literal value that is never stored: a positional literal's surplus values
+    /// (`Rec:given/fields`), or a named literal's unknown field, repeated field, or part without
+    /// `同` (`Rec之<part>`). Its expression is never emitted.
+    RecordTruncate,
+    /// An empty expression (e.g. a bare `返`, or an empty operand) read as `0`; text is the
+    /// enclosing clause when known, else empty.
+    EmptyExpr,
+}
+
+impl FallbackKind {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Var => "var",
+            Self::Field => "field",
+            Self::MatchTag => "tag",
+            Self::CallArity => "arity",
+            Self::CtorArity => "ctor-arity",
+            Self::UnknownCall => "unknown-call",
+            Self::FnAsValue => "fn-as-value",
+            Self::TaglessArm => "tagless-arm",
+            Self::RecordPad => "record-pad",
+            Self::RecordTruncate => "record-truncate",
+            Self::EmptyExpr => "empty",
+        }
+    }
+}
+
+/// One expression the emitter resolved by a silent fallback, in emission order.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct FallbackRead {
+    pub kind: FallbackKind,
+    /// The expression text (variable name, synthetic field key, or tag name).
+    pub text: String,
+    /// `true` when the emitter allocated a fresh local at this very read (its last-resort
+    /// branch); `false` when the slot already existed (e.g. created by the enclosing `令`
+    /// or an earlier fallback) but nothing had been stored into it yet.
+    pub fresh_slot: bool,
+}
 
 const TYPE_I32: u8 = 0x7f;
 const TYPE_I64: u8 = 0x7e;
@@ -67,6 +143,7 @@ struct FuncSig {
 struct EmitTables {
     fn_index: BTreeMap<String, (u32, usize)>,
     ctor_tags: BTreeMap<String, i64>,
+    ctor_arity: BTreeMap<String, usize>,
     record_field_offsets: BTreeMap<(String, String), u32>,
     unique_field_offsets: BTreeMap<String, u32>,
 }
@@ -78,6 +155,10 @@ struct FnCodeBuilder<'a> {
     next_local: u32,
     code: Vec<u8>,
     tables: &'a EmitTables,
+    /// Names (and synthetic field keys) that a parameter or an earlier store defined.
+    /// Bookkeeping only: never consulted when choosing bytes.
+    assigned: BTreeSet<String>,
+    fallbacks: Vec<FallbackRead>,
 }
 
 impl<'a> FnCodeBuilder<'a> {
@@ -89,6 +170,7 @@ impl<'a> FnCodeBuilder<'a> {
             local_types.insert(pname.clone(), pty.clone());
         }
         let param_count = func.params.len() as u32;
+        let assigned = func.params.iter().map(|(p, _)| p.clone()).collect();
         Self {
             locals,
             local_types,
@@ -96,6 +178,20 @@ impl<'a> FnCodeBuilder<'a> {
             next_local: param_count,
             code: Vec::new(),
             tables,
+            assigned,
+            fallbacks: Vec::new(),
+        }
+    }
+
+    /// Record a read of the named local `key` if nothing has defined it yet.
+    /// Must be called BEFORE `local_slot(key)` so `fresh_slot` reflects the emitter's own branch.
+    fn note_local_read(&mut self, kind: FallbackKind, key: &str) {
+        if !self.assigned.contains(key) {
+            self.fallbacks.push(FallbackRead {
+                kind,
+                text: key.to_string(),
+                fresh_slot: !self.locals.contains_key(key),
+            });
         }
     }
 
@@ -336,6 +432,7 @@ impl<'a> FnCodeBuilder<'a> {
             }
             ExecExpr::Var(name) => {
                 if let Some(&idx) = self.locals.get(name) {
+                    self.note_local_read(FallbackKind::Var, name);
                     self.local_get(idx);
                 } else if let Some(&tag) = self.tables.ctor_tags.get(name) {
                     self.i64_const(tag);
@@ -344,9 +441,15 @@ impl<'a> FnCodeBuilder<'a> {
                         self.op(0x10); // call 0-arg function
                         push_uleb(&mut self.code, fidx);
                     } else {
+                        self.fallbacks.push(FallbackRead {
+                            kind: FallbackKind::FnAsValue,
+                            text: name.clone(),
+                            fresh_slot: false,
+                        });
                         self.i64_const(fidx as i64);
                     }
                 } else {
+                    self.note_local_read(FallbackKind::Var, name);
                     let idx = self.local_slot(name);
                     self.local_get(idx);
                 }
@@ -366,6 +469,19 @@ impl<'a> FnCodeBuilder<'a> {
                 self.local_get(ptr_slot);
             }
             ExecExpr::CtorApp { ctor, args } => {
+                match self.tables.ctor_arity.get(ctor) {
+                    Some(&n) if n != args.len() => self.fallbacks.push(FallbackRead {
+                        kind: FallbackKind::CtorArity,
+                        text: format!("{}:{}/{}", ctor, args.len(), n),
+                        fresh_slot: false,
+                    }),
+                    Some(_) => {}
+                    None => self.fallbacks.push(FallbackRead {
+                        kind: FallbackKind::UnknownCall,
+                        text: ctor.clone(),
+                        fresh_slot: false,
+                    }),
+                }
                 let tag = *self.tables.ctor_tags.get(ctor).unwrap_or(&0);
                 if args.is_empty() {
                     self.i64_const(tag);
@@ -396,11 +512,13 @@ impl<'a> FnCodeBuilder<'a> {
                     self.emit_checked_load(base_slot, byte_offset);
                 } else if let ExecExpr::Var(bname) = base.as_ref() {
                     let key = format!("{}之{}", bname, field);
+                    self.note_local_read(FallbackKind::Field, &key);
                     let idx = self.local_slot(&key);
                     self.local_get(idx);
                 } else {
                     self.emit_expr(base);
                     self.op(0x1a); // drop
+                    self.note_local_read(FallbackKind::Field, field);
                     let idx = self.local_slot(field);
                     self.local_get(idx);
                 }
@@ -535,6 +653,13 @@ impl<'a> FnCodeBuilder<'a> {
             },
             ExecExpr::Call { callee, args } => {
                 if let Some(&(fidx, arity)) = self.tables.fn_index.get(callee) {
+                    if args.len() != arity {
+                        self.fallbacks.push(FallbackRead {
+                            kind: FallbackKind::CallArity,
+                            text: format!("{}:{}/{}", callee, args.len(), arity),
+                            fresh_slot: false,
+                        });
+                    }
                     for i in 0..arity {
                         if let Some(a) = args.get(i) {
                             self.emit_expr(a);
@@ -545,6 +670,11 @@ impl<'a> FnCodeBuilder<'a> {
                     self.op(0x10); // call
                     push_uleb(&mut self.code, fidx);
                 } else {
+                    self.fallbacks.push(FallbackRead {
+                        kind: FallbackKind::UnknownCall,
+                        text: callee.clone(),
+                        fresh_slot: false,
+                    });
                     self.i64_const(0);
                 }
             }
@@ -569,15 +699,18 @@ impl<'a> FnCodeBuilder<'a> {
                     let slot = self.local_slot(name);
                     self.emit_expr(expr);
                     self.local_set(slot);
+                    self.assigned.insert(name.clone());
                 }
                 ExecStmt::Assign { target, expr } => {
                     let slot = self.local_slot(target);
                     self.emit_expr(expr);
                     self.local_set(slot);
+                    self.assigned.insert(target.clone());
                 }
                 ExecStmt::AssignField { base, field, expr } => {
                     let base_expr = ExecExpr::Var(base.clone());
                     if let Some(byte_offset) = self.resolve_field_offset(&base_expr, field) {
+                        self.note_local_read(FallbackKind::Var, base);
                         let base_slot = self.local_slot(base);
                         let val_slot = self.alloc_anon_local();
                         self.emit_expr(expr);
@@ -588,6 +721,7 @@ impl<'a> FnCodeBuilder<'a> {
                         let slot = self.local_slot(&key);
                         self.emit_expr(expr);
                         self.local_set(slot);
+                        self.assigned.insert(key);
                     }
                 }
                 ExecStmt::StoreU8 { addr, val } => {
@@ -687,7 +821,17 @@ impl<'a> FnCodeBuilder<'a> {
                 "然" | "通" | "全等" => 1,
                 "否" => 0,
                 "缺" => -1,
-                other => *self.tables.ctor_tags.get(other).unwrap_or(&0),
+                other => match self.tables.ctor_tags.get(other) {
+                    Some(&tag) => tag,
+                    None => {
+                        self.fallbacks.push(FallbackRead {
+                            kind: FallbackKind::MatchTag,
+                            text: other.to_string(),
+                            fresh_slot: false,
+                        });
+                        0
+                    }
+                },
             };
             self.emit_addr_in_bounds(slot, HEAP_BASE, 8);
             self.op(0x04); // if (result i64)
@@ -703,6 +847,13 @@ impl<'a> FnCodeBuilder<'a> {
             self.i64_const(tag_val);
             self.op(0x51); // i64.eq -> i32
         } else {
+            if let (None, Some(tag_name)) = (subj_slot, &first.match_tag) {
+                self.fallbacks.push(FallbackRead {
+                    kind: FallbackKind::TaglessArm,
+                    text: tag_name.clone(),
+                    fresh_slot: false,
+                });
+            }
             self.i32_const(1);
         }
         self.op(0x04); // if (void)
@@ -774,10 +925,20 @@ fn build_wen4_compile_wrapper(target_fn_idx: u32) -> Vec<u8> {
 
 /// Emit a deterministic, zero-import, zero-float `wasm32` MVP binary from an `ErasedProgram`.
 pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError> {
+    emit_wasm32_module_traced(program).map(|(wasm, _)| wasm)
+}
+
+/// Same bytes as [`emit_wasm32_module`], plus every silent fallback the emitter took,
+/// one `Vec` per executable function (aligned with `program.exec_fns`), in emission order.
+pub fn emit_wasm32_module_traced(
+    program: &ErasedProgram,
+) -> Result<(Vec<u8>, Vec<Vec<FallbackRead>>), ExecError> {
     let mut ctor_tags = BTreeMap::new();
+    let mut ctor_arity = BTreeMap::new();
     for adt in &program.adts {
         for c in &adt.ctors {
             ctor_tags.insert(c.name.clone(), c.tag);
+            ctor_arity.insert(c.name.clone(), c.fields.len());
         }
     }
 
@@ -814,6 +975,7 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
     let tables = EmitTables {
         fn_index,
         ctor_tags,
+        ctor_arity,
         record_field_offsets,
         unique_field_offsets,
     };
@@ -969,9 +1131,11 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
 
     // Section 10: Code
     let mut bodies: Vec<Vec<u8>> = Vec::with_capacity(func_type_indices.len());
+    let mut fallbacks: Vec<Vec<FallbackRead>> = Vec::with_capacity(program.exec_fns.len());
     for f in &program.exec_fns {
         let mut builder = FnCodeBuilder::new(f, &tables);
         builder.emit_stmts(&f.body);
+        fallbacks.push(core::mem::take(&mut builder.fallbacks));
         bodies.push(builder.finish_body());
     }
     for &(_, mval) in &meta_exports {
@@ -991,7 +1155,7 @@ pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError>
 
     // Self-verify zero import section & zero float value types before returning!
     verify_zero_import_zero_float(&wasm)?;
-    Ok(wasm)
+    Ok((wasm, fallbacks))
 }
 
 /// Pure Rust structural audit verifying zero Import section (id=2) and zero f32/f64 types

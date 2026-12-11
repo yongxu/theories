@@ -1,5 +1,9 @@
 import WenBridges.Export.NativeCorpus
 import Dao.Core.Observation
+import Dao.Core.Persistence
+import Dao.Core.Openness
+import Dao.Core.Composition
+import Dao.Core.ScaleUnit
 import Lean
 
 /-!
@@ -7,18 +11,21 @@ import Lean
 
 Two halves, kept apart:
 
-* **Logic** (`WenBridges.Iff*`, `WenBridges.C1ObsP1.*`): zero-axiom theorems. The congruences for
-  Lean's own connectives, then the *data bridges*: for every connective or definition of the Wen
-  export that occurs in a bridged statement, a theorem that it is equivalent to Lean's / Dao's own,
-  proved from constructors and recursors. No `propext`, `funext`, `Classical`, `simp`.
+* **Logic**: zero-axiom theorems. The congruences for Lean's own connectives and the parametrised
+  bridges shared by every cone (`negBridge`, `binBridge`, `existsBridge`, `gfpBridge`), then the
+  *data bridges*, one namespace per exported cone (`C1ObsP1`, `TotalRefutes`, `LawvereGap`,
+  `GfpUnfold`, `GfpFold`, `CoverMobius`): for every connective or definition of the Wen export
+  that occurs in a bridged statement, a theorem that it is equivalent to Lean's / Dao's own, proved
+  from constructors and recursors. No `propext`, `funext`, `Classical`, `simp`.
 * **Guard** (`WenBridges.Guard.*`): meta code run by each bridge file's `#eval`. It reads the
   environment, proves nothing, and fails the compilation when a bridge does not hold up (see
-  `WenBridges.Guard.run`).
+  `WenBridges.Guard.run`; grade (c) bridges are checked by `WenBridges.Guard.runC`).
 
 The Wen side is the referee's export `WenBridges.Export.NativeCorpus` (`wen/bridges/export/`). The
-referee writes every exported cone into its own namespace `WenExtraN.DaoliKernelV2Export` with its
-own copies of `False`, `Not`, `And`, …; a data bridge is therefore per namespace. The unit
-`C1-OBS-P1` (law 闭蕴破证 `agree_refutes_closed_cert`) lands in `WenExtra11`.
+referee writes the cone of every exported theorem into its own namespace
+`WenCone.<theorem>.DaoliKernelV2Export`, named by the theorem's English name, with its own copies of
+`False`, `Not`, `And`, …; a data bridge is therefore per namespace. The law 闭蕴破证
+`agree_refutes_closed_cert` (unit `C1-OBS-P1`) has its cone in `WenCone.agree_refutes_closed_cert`.
 -/
 
 namespace WenBridges
@@ -45,57 +52,268 @@ theorem andCongr {a a' b b' : Prop} (ha : a ↔ a') (hb : b ↔ b') : (a ∧ b) 
 theorem notCongr {a a' : Prop} (h : a ↔ a') : ¬ a ↔ ¬ a' :=
   ⟨fun f x => f (h.mpr x), fun f x => f (h.mp x)⟩
 
-/-! ## Data bridges for the cone of unit C1-OBS-P1 (`WenExtra11.DaoliKernelV2Export`) -/
+theorem orCongr {a a' b b' : Prop} (ha : a ↔ a') (hb : b ↔ b') : (a ∨ b) ↔ (a' ∨ b') :=
+  ⟨fun h => Or.rec (motive := fun _ => a' ∨ b') (fun x => Or.inl (ha.mp x)) (fun y => Or.inr (hb.mp y)) h,
+   fun h => Or.rec (motive := fun _ => a ∨ b) (fun x => Or.inl (ha.mpr x)) (fun y => Or.inr (hb.mpr y)) h⟩
+
+theorem existsCongr {α : Sort u} {p q : α → Prop} (h : ∀ x, p x ↔ q x) : (∃ x, p x) ↔ (∃ x, q x) :=
+  ⟨fun e => Exists.rec (motive := fun _ => ∃ x, q x) (fun x hx => ⟨x, (h x).mp hx⟩) e,
+   fun e => Exists.rec (motive := fun _ => ∃ x, p x) (fun x hx => ⟨x, (h x).mpr hx⟩) e⟩
+
+/-! ## Parametrised bridges (shared by every cone)
+
+Each exported cone has its own copies of `False`, `Not`, `And`, `Or`, `Exists`, …, so the per-cone
+data bridges below only do the recursor plumbing of that cone's inductives (`falseIff`, `andIff`,
+`orIff`, `existsIff`, `eqIff`); everything built on top of them (negation, definitions that unfold
+to these connectives) is one parametrised lemma here, instantiated per cone. -/
+
+/-- A cone's `Not p` unfolds to `p → F` for the cone's own `False` `F`. -/
+theorem negBridge {F : Prop} (hF : F ↔ False) {p p' : Prop} (h : p ↔ p') : (p → F) ↔ ¬ p' :=
+  ⟨fun f x => hF.mp (f (h.mpr x)), fun f x => hF.mpr (f (h.mp x))⟩
+
+/-- A cone's binary connective `C`, given `C a b ↔ L a b`, under congruence. -/
+theorem binBridge {C L : Prop → Prop → Prop} (hC : ∀ a b, C a b ↔ L a b) {a b c : Prop}
+    (h : L a b ↔ c) : C a b ↔ c :=
+  iffTrans (hC a b) h
+
+/-- A cone's `Exists`, given `E p ↔ ∃ x, p x` at every `p`, under congruence. -/
+theorem existsBridge {α : Sort u} {E : (α → Prop) → Prop} (hE : ∀ p, E p ↔ ∃ x, p x)
+    {p q : α → Prop} (h : ∀ x, p x ↔ q x) : E p ↔ ∃ x, q x :=
+  iffTrans (hE p) (existsCongr h)
+
+/-- The Knaster–Tarski `Gfp` of a cone (`∃ K, PostFixed F K ∧ K x`, written with the cone's own
+`Exists` and `And`) is `Dao.Core.Persistence.Gfp`. The cone's `PostFixed` is unfolded by the caller
+(its body is `Dao.Core.Persistence.PostFixed`'s, `∀ x, K x → F K x`). -/
+theorem gfpBridge {S : Type u} (F : (S → Prop) → S → Prop) {A : Prop → Prop → Prop}
+    {E : ((S → Prop) → Prop) → Prop} (hA : ∀ a b, A a b ↔ (a ∧ b)) (hE : ∀ p, E p ↔ ∃ K, p K)
+    (x : S) :
+    E (fun K => A (∀ y, K y → F K y) (K x)) ↔ Dao.Core.Persistence.Gfp F x :=
+  existsBridge hE (fun K => hA (∀ y, K y → F K y) (K x))
+
+/-- Pointwise inclusion both ways between a cone's `Gfp` and Dao's, as the monotonicity premise
+consumes it. -/
+theorem gfpSub {S : Type u} {G H : S → Prop} (h : ∀ x, G x ↔ H x) : ∀ x, G x → H x :=
+  fun x hx => (h x).mp hx
+
+/-! ## Data bridges for the cone of 闭蕴破证, unit C1-OBS-P1 (`WenCone.agree_refutes_closed_cert`) -/
 
 namespace C1ObsP1
 
 /-- Wen `False` (an inductive with no constructor) is Lean's `False`. -/
-theorem falseIff : WenExtra11.DaoliKernelV2Export.False ↔ False :=
-  ⟨fun h => WenExtra11.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
-   fun h => False.rec (motive := fun _ => WenExtra11.DaoliKernelV2Export.False) h⟩
+theorem falseIff : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False ↔ False :=
+  ⟨fun h => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
+   fun h => False.rec (motive := fun _ => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False) h⟩
 
 /-- Wen `Not p` (`p → Wen False`) is Lean's `¬ p`. -/
-theorem notIff (p : Prop) : WenExtra11.DaoliKernelV2Export.Not p ↔ ¬ p :=
+theorem notIff (p : Prop) : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not p ↔ ¬ p :=
   ⟨fun h x => falseIff.mp (h x), fun h x => falseIff.mpr (h x)⟩
 
 /-- Wen `And` (its own two-field inductive) is Lean's `And`. -/
-theorem andIff (a b : Prop) : WenExtra11.DaoliKernelV2Export.And a b ↔ (a ∧ b) :=
-  ⟨fun h => WenExtra11.DaoliKernelV2Export.And.rec (motive := fun _ => a ∧ b)
+theorem andIff (a b : Prop) : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b ↔ (a ∧ b) :=
+  ⟨fun h => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.rec (motive := fun _ => a ∧ b)
       (fun x y => And.intro x y) h,
-   fun h => And.rec (motive := fun _ => WenExtra11.DaoliKernelV2Export.And a b)
-      (fun x y => WenExtra11.DaoliKernelV2Export.And.intro a b x y) h⟩
+   fun h => And.rec (motive := fun _ => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b)
+      (fun x y => WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.intro a b x y) h⟩
 
 /-- Wen 框 `Box` is `Dao.Core.Observation.Box`. -/
 theorem boxIff {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) :
-    WenExtra11.DaoliKernelV2Export.Box S R P x ↔ Dao.Core.Observation.Box R P x :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box S R P x ↔ Dao.Core.Observation.Box R P x :=
   ⟨fun h y hxy => h y hxy, fun h y hxy => h y hxy⟩
 
 /-- Wen 闭 `Closed` is `Dao.Core.Observation.Closed`. -/
 theorem closedIff {S : Type u} (R : S → S → Prop) (P : S → Prop) :
-    WenExtra11.DaoliKernelV2Export.Closed S R P ↔ Dao.Core.Observation.Closed R P :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed S R P ↔ Dao.Core.Observation.Closed R P :=
   ⟨fun h x hx => (boxIff R P x).mp (h x hx), fun h x hx => (boxIff R P x).mpr (h x hx)⟩
 
 /-- Congruence form of `notIff`. -/
-theorem notBridge {p p' : Prop} (h : p ↔ p') : WenExtra11.DaoliKernelV2Export.Not p ↔ ¬ p' :=
+theorem notBridge {p p' : Prop} (h : p ↔ p') : WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not p ↔ ¬ p' :=
   iffTrans (notIff p) (notCongr h)
 
 /-- Congruence form of `andIff`. -/
 theorem andBridge {a a' b b' : Prop} (ha : a ↔ a') (hb : b ↔ b') :
-    WenExtra11.DaoliKernelV2Export.And a b ↔ (a' ∧ b') :=
+    WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And a b ↔ (a' ∧ b') :=
   iffTrans (andIff a b) (andCongr ha hb)
 
 /-- The data bridges of this cone, as recorded in the ledger: (Wen name, Lean/Dao name, theorem). -/
 def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
-  (``WenExtra11.DaoliKernelV2Export.False, ``False, ``falseIff),
-  (``WenExtra11.DaoliKernelV2Export.Not, ``Not, ``notIff),
-  (``WenExtra11.DaoliKernelV2Export.And, ``And, ``andIff),
-  (``WenExtra11.DaoliKernelV2Export.Box, ``Dao.Core.Observation.Box, ``boxIff),
-  (``WenExtra11.DaoliKernelV2Export.Closed, ``Dao.Core.Observation.Closed, ``closedIff)]
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.False, ``False, ``falseIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not, ``Not, ``notIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And, ``And, ``andIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Box, ``Dao.Core.Observation.Box, ``boxIff),
+  (``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed, ``Dao.Core.Observation.Closed, ``closedIff)]
 
 /-- Congruence helpers used by the entry-wise equivalences (also axiom-checked). -/
 def helpers : List Lean.Name := [``notBridge, ``andBridge]
 
 end C1ObsP1
+
+/-! ## Data bridges for the cone of 全序破交 (`WenCone.total_refutes_crossed_relations`) -/
+
+namespace TotalRefutes
+
+theorem falseIff : WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.False ↔ False :=
+  ⟨fun h => WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
+   fun h => False.rec (motive := fun _ => WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.False) h⟩
+
+theorem notIff (p : Prop) : WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Not p ↔ ¬ p :=
+  negBridge falseIff (iffRefl p)
+
+theorem orIff (a b : Prop) :
+    WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Or a b ↔ (a ∨ b) :=
+  ⟨fun h => WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Or.rec (motive := fun _ => a ∨ b)
+      (fun x => Or.inl x) (fun y => Or.inr y) h,
+   fun h => Or.rec (motive := fun _ => WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Or a b)
+      (fun x => WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Or.inl a b x)
+      (fun y => WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Or.inr a b y) h⟩
+
+def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
+  (``WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.False, ``False, ``falseIff),
+  (``WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Not, ``Not, ``notIff),
+  (``WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.Or, ``Or, ``orIff)]
+
+end TotalRefutes
+
+/-! ## Data bridges for the cone of 展隙 (`WenCone.lawvere_gap_unsaid`) -/
+
+namespace LawvereGap
+
+theorem falseIff : WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.False ↔ False :=
+  ⟨fun h => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
+   fun h => False.rec (motive := fun _ => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.False) h⟩
+
+theorem notIff (p : Prop) : WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Not p ↔ ¬ p :=
+  negBridge falseIff (iffRefl p)
+
+theorem existsIff {α : Sort u} (p : α → Prop) :
+    WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists α p ↔ ∃ x, p x :=
+  ⟨fun h => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists.rec (motive := fun _ => ∃ x, p x)
+      (fun x hx => Exists.intro x hx) h,
+   fun h => Exists.rec (motive := fun _ => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists α p)
+      (fun x hx => WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
+
+/-- Wen 展隙算 `diag_gap` is `Dao.Core.Openness.gap` (the same body, `f (ψ x x)`). -/
+theorem diagGapEq {A : Type u} {B : Type v} (f : B → B) (ψ : A → A → B) (x : A) :
+    WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap A B f ψ x = Dao.Core.Openness.gap f ψ x :=
+  Eq.refl (f (ψ x x))
+
+/-- Rewriting the right argument of a relation along an equation (`Eq.rec`, no `propext`). -/
+theorem relRightCongr {B : Sort u} (same : B → B → Prop) (a : B) {b b' : B} (h : b = b') :
+    same a b ↔ same a b' :=
+  Eq.rec (motive := fun y _ => same a b ↔ same a y) (iffRefl (same a b)) h
+
+def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
+  (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.False, ``False, ``falseIff),
+  (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Not, ``Not, ``notIff),
+  (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
+  (``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.diag_gap, ``Dao.Core.Openness.gap, ``diagGapEq)]
+
+end LawvereGap
+
+/-! ## Data bridges for the cones of 大极展 and 大极敛 (`WenCone.gfp_unfold`, `WenCone.gfp_fold`) -/
+
+namespace GfpUnfold
+
+theorem andIff (a b : Prop) : WenCone.gfp_unfold.DaoliKernelV2Export.And a b ↔ (a ∧ b) :=
+  ⟨fun h => WenCone.gfp_unfold.DaoliKernelV2Export.And.rec (motive := fun _ => a ∧ b)
+      (fun x y => And.intro x y) h,
+   fun h => And.rec (motive := fun _ => WenCone.gfp_unfold.DaoliKernelV2Export.And a b)
+      (fun x y => WenCone.gfp_unfold.DaoliKernelV2Export.And.intro a b x y) h⟩
+
+theorem existsIff {α : Sort u} (p : α → Prop) :
+    WenCone.gfp_unfold.DaoliKernelV2Export.Exists α p ↔ ∃ x, p x :=
+  ⟨fun h => WenCone.gfp_unfold.DaoliKernelV2Export.Exists.rec (motive := fun _ => ∃ x, p x)
+      (fun x hx => Exists.intro x hx) h,
+   fun h => Exists.rec (motive := fun _ => WenCone.gfp_unfold.DaoliKernelV2Export.Exists α p)
+      (fun x hx => WenCone.gfp_unfold.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
+
+/-- Wen 单调算子 `MonotoneOp` is `Dao.Core.Persistence.MonotoneOp` (the same body). -/
+theorem monoIff {S : Type u} (F : (S → Prop) → S → Prop) :
+    WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp S F ↔ Dao.Core.Persistence.MonotoneOp F :=
+  iffRefl (∀ P Q : S → Prop, (∀ x, P x → Q x) → ∀ x, F P x → F Q x)
+
+/-- Wen 大极 `Gfp` is `Dao.Core.Persistence.Gfp`. -/
+theorem gfpIff {S : Type u} (F : (S → Prop) → S → Prop) (x : S) :
+    WenCone.gfp_unfold.DaoliKernelV2Export.Gfp S F x ↔ Dao.Core.Persistence.Gfp F x :=
+  gfpBridge F andIff (existsIff (α := S → Prop)) x
+
+def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
+  (``WenCone.gfp_unfold.DaoliKernelV2Export.And, ``And, ``andIff),
+  (``WenCone.gfp_unfold.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
+  (``WenCone.gfp_unfold.DaoliKernelV2Export.MonotoneOp, ``Dao.Core.Persistence.MonotoneOp, ``monoIff),
+  (``WenCone.gfp_unfold.DaoliKernelV2Export.Gfp, ``Dao.Core.Persistence.Gfp, ``gfpIff)]
+
+end GfpUnfold
+
+namespace GfpFold
+
+theorem andIff (a b : Prop) : WenCone.gfp_fold.DaoliKernelV2Export.And a b ↔ (a ∧ b) :=
+  ⟨fun h => WenCone.gfp_fold.DaoliKernelV2Export.And.rec (motive := fun _ => a ∧ b)
+      (fun x y => And.intro x y) h,
+   fun h => And.rec (motive := fun _ => WenCone.gfp_fold.DaoliKernelV2Export.And a b)
+      (fun x y => WenCone.gfp_fold.DaoliKernelV2Export.And.intro a b x y) h⟩
+
+theorem existsIff {α : Sort u} (p : α → Prop) :
+    WenCone.gfp_fold.DaoliKernelV2Export.Exists α p ↔ ∃ x, p x :=
+  ⟨fun h => WenCone.gfp_fold.DaoliKernelV2Export.Exists.rec (motive := fun _ => ∃ x, p x)
+      (fun x hx => Exists.intro x hx) h,
+   fun h => Exists.rec (motive := fun _ => WenCone.gfp_fold.DaoliKernelV2Export.Exists α p)
+      (fun x hx => WenCone.gfp_fold.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
+
+theorem monoIff {S : Type u} (F : (S → Prop) → S → Prop) :
+    WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp S F ↔ Dao.Core.Persistence.MonotoneOp F :=
+  iffRefl (∀ P Q : S → Prop, (∀ x, P x → Q x) → ∀ x, F P x → F Q x)
+
+theorem gfpIff {S : Type u} (F : (S → Prop) → S → Prop) (x : S) :
+    WenCone.gfp_fold.DaoliKernelV2Export.Gfp S F x ↔ Dao.Core.Persistence.Gfp F x :=
+  gfpBridge F andIff (existsIff (α := S → Prop)) x
+
+def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
+  (``WenCone.gfp_fold.DaoliKernelV2Export.And, ``And, ``andIff),
+  (``WenCone.gfp_fold.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
+  (``WenCone.gfp_fold.DaoliKernelV2Export.MonotoneOp, ``Dao.Core.Persistence.MonotoneOp, ``monoIff),
+  (``WenCone.gfp_fold.DaoliKernelV2Export.Gfp, ``Dao.Core.Persistence.Gfp, ``gfpIff)]
+
+end GfpFold
+
+/-! ## Data bridges for the cone of 环戾拒全局 (`WenCone.cover_mobius_holonomy_refutes_global`) -/
+
+namespace CoverMobius
+
+theorem falseIff : WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.False ↔ False :=
+  ⟨fun h => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.False.rec (motive := fun _ => False) h,
+   fun h => False.rec (motive := fun _ => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.False) h⟩
+
+theorem notIff (p : Prop) : WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Not p ↔ ¬ p :=
+  negBridge falseIff (iffRefl p)
+
+theorem existsIff {α : Sort u} (p : α → Prop) :
+    WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Exists α p ↔ ∃ x, p x :=
+  ⟨fun h => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Exists.rec (motive := fun _ => ∃ x, p x)
+      (fun x hx => Exists.intro x hx) h,
+   fun h => Exists.rec (motive := fun _ => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Exists α p)
+      (fun x hx => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Exists.intro α p x hx) h⟩
+
+/-- Wen 同 `Eq` is Lean's `Eq`. -/
+theorem eqIff {α : Sort u} (a b : α) :
+    WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq α a b ↔ a = b :=
+  ⟨fun h => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq.rec (motive := fun y _ => a = y)
+      (Eq.refl a) h,
+   fun h => Eq.rec (motive := fun y _ => WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq α a y)
+      (WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq.refl α a) h⟩
+
+def dataBridges : List (Lean.Name × Lean.Name × Lean.Name) := [
+  (``WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.False, ``False, ``falseIff),
+  (``WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Not, ``Not, ``notIff),
+  (``WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Exists, ``Exists, ``existsIff),
+  (``WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq, ``Eq, ``eqIff)]
+
+end CoverMobius
+
+/-- The parametrised lemmas and congruences, axiom- and reach-checked with every bridge that uses
+them. -/
+def sharedHelpers : List Lean.Name :=
+  [``iffRefl, ``iffTrans, ``impCongr, ``forallCongr, ``andCongr, ``notCongr, ``orCongr, ``existsCongr,
+   ``negBridge, ``binBridge, ``existsBridge, ``gfpBridge, ``gfpSub]
 
 /-! ## Guard (meta; reads the environment, proves nothing) -/
 
@@ -118,6 +336,27 @@ structure Entry where
   wenEntry : Lean.Name := .anonymous
   daoEntry : Lean.Name := .anonymous
   equiv : Lean.Name := .anonymous
+
+/-- One side's view of an entry. -/
+structure SideEntry where
+  sort : String
+  index : Nat
+  name : String
+  entry : Lean.Name
+
+/-- Grade (c): one side's entry. `entry` is the restated predicate (premises and conclusion).
+`glue`, Dao side only: for a carrier, the substitution `σ` (a definition taking every Wen binder,
+whose body is the Dao carrier as a term over them); for a premise, the theorem deriving its instance
+from the Wen premises; for the conclusion, the theorem deriving the Wen conclusion from the Dao
+conclusion instance (and the Wen premises). -/
+structure CSide where
+  sort : String
+  index : Nat
+  name : String
+  entry : Lean.Name := .anonymous
+  glue : Lean.Name := .anonymous
+
+def CSide.side (e : CSide) : SideEntry := ⟨e.sort, e.index, e.name, e.entry⟩
 
 structure Spec where
   id : String
@@ -144,13 +383,16 @@ structure Spec where
   /-- Point 5: the Dao statement from the Wen theorem, and the Wen statement from the Dao theorem. -/
   daoFromWen : Lean.Name
   wenFromDao : Lean.Name
-
-/-- One side's view of an entry. -/
-structure SideEntry where
-  sort : String
-  index : Nat
-  name : String
-  entry : Lean.Name
+  /-- Grade of correspondence (README, "Grades of correspondence"): `b`, entry-wise equivalent
+  sentence (`entries`, both transports); `c`, the Wen law is an instance or a weakening of the Dao
+  theorem (`wenSide`, `daoSide` with their glue; one transport, `wenFromDao`). -/
+  grade : String := "b"
+  /-- Grade (c): `instance` or `weakening` (what the Wen law is, relative to the Dao theorem). -/
+  relation : String := "equivalent sentence"
+  /-- Grade (c): what was specialised or weakened, in words (recorded in the ledger). -/
+  specialised : String := ""
+  wenSide : List CSide := []
+  daoSide : List CSide := []
 
 def Entry.side (e : Entry) (wen : Bool) : SideEntry :=
   if wen then ⟨e.sort, e.wenIndex, e.wenName, e.wenEntry⟩
@@ -238,6 +480,12 @@ partial def leaves (andN introN : Lean.Name) (ty pf : Expr) (path : String) :
   if ty.isAppOfArity andN 2 && pf.isAppOfArity introN 4 then
     leaves andN introN (ty.getArg! 0) (pf.getArg! 2) (path ++ "1") ++
       leaves andN introN (ty.getArg! 1) (pf.getArg! 3) (path ++ "2")
+  else if ty.isAppOfArity ``Iff 2 && pf.isAppOfArity ``Iff.intro 4 then
+    -- as the spine extractor: the two directions of a Lean `Iff` are two leaves, `→` and `←`
+    let a := ty.getArg! 0
+    let b := ty.getArg! 1
+    leaves andN introN (mkForall `h .default a b) (pf.getArg! 2) (path ++ "→") ++
+      leaves andN introN (mkForall `h .default b a) (pf.getArg! 3) (path ++ "←")
   else #[(if path == "" then "·" else path, ty, pf)]
 
 /-- Premise-usage reading of a theorem: (premise indices unused in the proof,
@@ -381,9 +629,338 @@ def checkTransport (n stmt avoid : Lean.Name) (uses : List Lean.Name) : MetaM Un
     unless r.contains u do throwError "bridge guard: transport {n} does not use {u}"
   if r.contains avoid then throwError "bridge guard: transport {n} reaches {avoid}"
 
+/-- The vocabulary of the two bridged statements: every constant reachable from the types of the
+two theorems (through types and values), together with the constructors of every inductive type
+met on the way (and what they reach). A theorem in here is part of what the statements *mean*
+(for instance `eq_of_heq` inside the compiled match of `Dao.Core.ScaleUnit.HolonomyChain.holonomy`,
+which the type of `TwistHolonomy.mk` mentions), not a proof the bridge leans on. -/
+partial def vocabulary (env : Environment) (thms : List Lean.Name) : NameSet := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo : Array Lean.Name := #[]
+  for t in thms do
+    if let some ci := env.find? t then
+      for d in ci.type.getUsedConstants do todo := todo.push d
+  while h : todo.size > 0 do
+    let c := todo.back
+    todo := todo.pop
+    if seen.contains c then continue
+    seen := seen.insert c
+    if let some ci := env.find? c then
+      for d in ci.getUsedConstantsAsSet do
+        if !seen.contains d then todo := todo.push d
+      if let .inductInfo ii := ci then
+        for k in ii.ctors do
+          if !seen.contains k then todo := todo.push k
+  return seen
+
+/-- A constant written by the bridge author: declared in the bridge file being compiled or in
+`WenBridges.Common`. -/
+def bridgeAuthored (env : Environment) (c : Lean.Name) : Bool :=
+  match env.getModuleIdxFor? c with
+  | none => true
+  | some idx => env.header.moduleNames[idx.toNat]! == `WenBridges.Common
+
+/-- (6), shared by both grades: every name in `guarded` reaches neither bridged theorem, nor any
+theorem declared outside the bridge file and `WenBridges.Common` (projections excepted), with one
+exemption: a theorem of the statements' own vocabulary (`vocabulary`, never the two theorems
+themselves) may be reached *through an outside constant* (as `eq_of_heq` through the compiled match
+of `HolonomyChain.holonomy`). A bridge-authored constant (`bridgeAuthored`) that mentions an outside
+theorem directly is refused whatever the vocabulary: the bridge may not cite it as a lemma. Returns
+the vocabulary theorems that were reached, for the record. -/
+def checkGuardedReach (guarded : List Lean.Name) (wenThm daoThm : Lean.Name) (what : String) :
+    MetaM (Array Lean.Name) := do
+  let env ← getEnv
+  let vocab := vocabulary env [wenThm, daoThm]
+  let mut viaVocab : NameSet := {}
+  for n in guarded do
+    let r := reach env n
+    for bad in [wenThm, daoThm] do
+      if r.contains bad then
+        throwError "bridge guard: {n} reaches {bad}; {what} must not use either theorem"
+    for c in r do
+      if bridgeAuthored env c then
+        if let some ci := env.find? c then
+          for d in ci.getUsedConstantsAsSet do
+            if let some (.thmInfo _) := env.find? d then
+              unless allowedTheorem env d do
+                throwError "bridge guard: {c} (reached from {n}) cites the theorem {d}, declared outside this bridge and WenBridges.Common"
+      if let some (.thmInfo _) := env.find? c then
+        unless allowedTheorem env c do
+          if vocab.contains c then viaVocab := viaVocab.insert c
+          else
+            throwError "bridge guard: {n} reaches the theorem {c}, declared outside this bridge and WenBridges.Common"
+  return viaVocab.toArray.qsort (·.toString < ·.toString)
+
+/-- (6), shared: `collectAxioms` is empty for every name; the JSON lines of the record. -/
+def checkAxioms (names : List Lean.Name) : MetaM (Array Json) := do
+  let mut axJson := #[]
+  for n in names do
+    let ax ← collectAxioms n
+    unless ax.isEmpty do throwError "bridge guard: {n} depends on axioms {ax}"
+    axJson := axJson.push (Json.mkObj [("theorem", jname n), ("axioms", .arr #[])])
+  return axJson
+
+/-- Grade (c): instantiate the binders of `ty` with the Wen telescope `xs`, checking binder by
+binder that each binder type is the Wen statement's (up to binder names and infos). Returns what is
+left after the Wen telescope. -/
+def openAgainst (what : String) (ty : Expr) (xs : Array Expr) : MetaM Expr := do
+  let mut t := ty
+  for x in xs do
+    match t.consumeMData with
+    | .forallE _ d b _ =>
+      let xt ← inferType x
+      unless canon d == canon xt do
+        throwError "bridge guard: {what}: binder type{indentExpr d}\nis not the Wen statement's{indentExpr xt}"
+      t := b.instantiate1 x
+    | _ => throwError "bridge guard: {what} has fewer binders than the Wen statement"
+  return t
+
+/-- Grade (c), the record of one theorem's premise usage: (unused premise names, per leaf the names
+of the premises it uses), names taken from that side's entries. -/
+def namedReading (thm andN introN : Lean.Name) (projs : List (Lean.Name × Lean.Name × Lean.Name))
+    (side : List CSide) : MetaM (Array String × Array (String × Array String)) := do
+  let (unused, lvs) ← reading thm andN introN projs
+  let nm (i : Nat) : String := ((side.find? (·.index == i)).map (·.name)).getD s!"#{i}"
+  let srt (a : Array Nat) : Array Nat := a.qsort (· < ·)
+  return ((srt unused).map nm, lvs.map fun (p, u) => (p, (srt u).map nm))
+
+/-- Grade (c): the Wen premises a glue theorem's proof uses (binders `0 … n-1` of its type are the
+Wen telescope), and, per Wen conclusion leaf of the conclusion glue, whether the leaf uses the Dao
+conclusion (binder `n`). The leaves are read along the glue's conclusion with the bridge file's
+own entry predicates unfolded (`ownPrefix`), so a Wen conclusion `A ∧ B` gives two leaves, not the
+one opaque `WenEntry.conclusion …`. -/
+def glueReading (glue : Lean.Name) (n : Nat) (s : Spec) (isConclusion : Bool)
+    (ownPrefix : Lean.Name) :
+    MetaM (Array String × Array (String × Bool × Array String)) := do
+  let some ci := (← getEnv).find? glue | throwError "bridge guard: {glue} not found"
+  let some v := ci.value? (allowOpaque := true) | throwError "bridge guard: {glue} has no value"
+  forallTelescope ci.type fun ys gconcl => do
+    let body ← norm glue [(s.wenAndLeft, s.wenAndRight, s.wenAndIntro)] (mkAppN v ys).headBeta
+    let nm (i : Nat) : String := ((s.wenSide.find? (·.index == i)).map (·.name)).getD s!"#{i}"
+    let usedBy (pf : Expr) : MetaM (Array String) := do
+      let mut out := #[]
+      for i in [0:min n ys.size] do
+        if (← isPremise ys[i]!) && pf.containsFVar ys[i]!.fvarId! then out := out.push (nm i)
+      return out
+    let all ← usedBy body
+    if !isConclusion then return (all, #[])
+    unless ys.size == n + 1 do
+      throwError "bridge guard: conclusion glue {glue} does not take the Dao conclusion after the Wen telescope"
+    let dc := ys[n]!
+    let gty ← deltaExpand gconcl (fun c => ownPrefix.isPrefixOf c)
+    let mut out := #[]
+    for (path, _, pf) in leaves s.wenAnd s.wenAndIntro gty body "" do
+      out := out.push (path, pf.containsFVar dc.fvarId!, ← usedBy pf)
+    return (all, out)
+
+/-- Grade (c): every mechanical check (README, "Grades of correspondence"), then the record. The Wen
+law is an instance or a weakening of the Dao theorem, so the bridge has one transport, the Wen
+statement from the Dao theorem:
+* both restated statements are the theorems' types and both sides' entries are their telescopes
+  (`checkStatement`, as at grade (b));
+* the substitution: every Dao carrier has a definition `σ` over the whole Wen telescope (its binder
+  types are the Wen statement's), and wherever a glue theorem applies a Dao entry, each argument is
+  the `σ` of the Dao binder the Dao statement passes there (compared after unfolding `σ`);
+* every Dao premise has a glue theorem `∀ Wen telescope, DaoEntry (σ …)`;
+* the conclusion glue is `∀ Wen telescope, DaoConclusion (σ …) → WenConclusion`, and the Wen
+  conclusion is the Wen statement's own;
+* non-vacuity: in the conclusion glue's proof, every Wen conclusion leaf uses the Dao conclusion;
+* the glue, the substitutions, the data bridges and helpers reach neither theorem nor any theorem
+  outside this file and `Common`; the transport reaches the Dao theorem and every glue and `σ`, and
+  not the Wen theorem; nothing depends on an axiom. -/
+def runC (s : Spec) (ownPrefix : Lean.Name) : MetaM Unit := do
+  let env ← getEnv
+  unless s.entries.isEmpty do
+    throwError "bridge guard: grade (c) records its entries per side (wenSide, daoSide), not as pairs"
+  unless s.relation == "instance" || s.relation == "weakening" do
+    throwError "bridge guard: grade (c) relation must be instance or weakening, not {s.relation}"
+  unless s.daoFromWen.isAnonymous do
+    throwError "bridge guard: grade (c) has one transport (wenFromDao); daoFromWen must be anonymous"
+  if s.specialised.isEmpty then throwError "bridge guard: grade (c) must record what was specialised"
+  let some dci := env.find? s.daoThm | throwError "bridge guard: {s.daoThm} not found"
+  let some wsci := env.find? s.wenStatement | throwError "bridge guard: {s.wenStatement} not found"
+  let some wsv := wsci.value? | throwError "bridge guard: {s.wenStatement} is not a definition"
+  let _wenPat ← checkStatement true s.wenStatement s.wenThm (s.wenSide.map (·.side))
+    wsv.getForallBinderNames ownPrefix
+  let daoPat ← checkStatement false s.daoStatement s.daoThm (s.daoSide.map (·.side))
+    dci.type.getForallBinderNames ownPrefix
+  for (stmt, thm, n) in [(s.wenStatement, s.wenThm, s.wenStatementIsExport),
+                         (s.daoStatement, s.daoThm, s.daoStatementIsDao)] do
+    let some ci := env.find? n | throwError "bridge guard: {n} not found"
+    unless ci.type.isConstOf stmt do throwError "bridge guard: {n} does not state {stmt}"
+    let some v := ci.value? (allowOpaque := true) | throwError "bridge guard: {n} has no value"
+    unless v.getAppFn.isConstOf thm && v.getAppNumArgs == 0 do
+      throwError "bridge guard: {n} is not the bare constant {thm}"
+  for e in s.wenSide do
+    unless e.glue.isAnonymous do throwError "bridge guard: Wen entry {e.name} carries glue; glue is Dao-side"
+  for e in s.daoSide do
+    if e.glue.isAnonymous then throwError "bridge guard: Dao entry {e.name} has no substitution or glue"
+  let sigmas := (s.daoSide.filter (·.sort == "carrier")).map (·.glue)
+  let premGlue := (s.daoSide.filter (·.sort == "premise")).map (·.glue)
+  let some ce := s.daoSide.find? (·.sort == "conclusion") | throwError "bridge guard: no Dao conclusion"
+  let lvls := wsci.levelParams.map Level.param
+  let isSigma (c : Lean.Name) : Bool := sigmas.contains c
+  let mut sigmaJson := #[]
+  -- the substitution and the glue types, against the Wen telescope
+  let sigmaTerms ← forallTelescope wsv fun xs wConcl => do
+    let n := xs.size
+    let fetch (c : Lean.Name) (kind : String) : MetaM ConstantInfo := do
+      let some ci := (← getEnv).find? c | throwError "bridge guard: {c} not found"
+      unless ci.levelParams.length == lvls.length do
+        throwError "bridge guard: {kind} {c} has {ci.levelParams.length} universe parameters, the Wen statement {lvls.length}"
+      return ci
+    let mut terms : Array (Nat × Expr) := #[]
+    for e in s.daoSide.filter (·.sort == "carrier") do
+      let ci ← fetch e.glue "substitution"
+      unless ci matches .defnInfo _ do throwError "bridge guard: substitution {e.glue} is not a definition"
+      -- its binders are the Wen telescope (what is left is the Dao carrier's type)
+      let _ ← openAgainst s!"substitution {e.glue}" (ci.type.instantiateLevelParams ci.levelParams lvls) xs
+      let some cv := ci.value? | throwError "bridge guard: substitution {e.glue} has no value"
+      let v := (cv.instantiateLevelParams ci.levelParams lvls).beta xs
+      terms := terms.push (e.index, ← deltaExpand v isSigma)
+    let checkDaoApp (what : String) (app : Expr) (entry : Lean.Name) (daoArgs : Array Nat) :
+        MetaM Unit := do
+      unless app.getAppFn.isConstOf entry do
+        throwError "bridge guard: {what} does not apply the Dao entry {entry}{indentExpr app}"
+      let args := app.getAppArgs
+      unless args.size == daoArgs.size do
+        throwError "bridge guard: {what} applies {entry} to {args.size} arguments, the Dao statement to {daoArgs.size}"
+      for k in [0:args.size] do
+        let d := daoArgs[k]!
+        let some (_, t) := terms.find? (·.1 == d)
+          | throwError "bridge guard: {what}: Dao binder #{d} is not a carrier with a substitution"
+        let a ← deltaExpand args[k]! isSigma
+        unless canon a == canon t do
+          throwError "bridge guard: {what}: argument {k} of {entry} is{indentExpr a}\nnot the substitution of Dao binder #{d}{indentExpr t}"
+    for e in s.daoSide.filter (·.sort == "premise") do
+      let ci ← fetch e.glue "premise glue"
+      unless ci matches .thmInfo _ do throwError "bridge guard: premise glue {e.glue} is not a theorem"
+      let rest ← openAgainst s!"premise glue {e.glue}" (ci.type.instantiateLevelParams ci.levelParams lvls) xs
+      let some (_, da) := daoPat.find? (·.1 == e.index) | throwError "bridge guard: no Dao pattern for {e.name}"
+      checkDaoApp s!"premise glue {e.glue}" rest e.entry da
+    let ci ← fetch ce.glue "conclusion glue"
+    unless ci matches .thmInfo _ do throwError "bridge guard: conclusion glue {ce.glue} is not a theorem"
+    let rest ← openAgainst s!"conclusion glue {ce.glue}" (ci.type.instantiateLevelParams ci.levelParams lvls) xs
+    match rest.consumeMData with
+    | .forallE _ d b _ =>
+      if b.hasLooseBVars then
+        throwError "bridge guard: conclusion glue {ce.glue}: its conclusion depends on the Dao conclusion's proof"
+      let some (_, da) := daoPat.find? (·.1 == ce.index) | throwError "bridge guard: no Dao conclusion pattern"
+      checkDaoApp s!"conclusion glue {ce.glue}" d ce.entry da
+      unless canon b == canon wConcl do
+        throwError "bridge guard: conclusion glue {ce.glue} does not conclude the Wen statement's conclusion{indentExpr b}\nvs{indentExpr wConcl}"
+    | _ => throwError "bridge guard: conclusion glue {ce.glue} does not take the Dao conclusion"
+    let _ := n
+    let mut out := #[]
+    for (i, t) in terms do
+      out := out.push (i, toString (← ppExpr t), t.consumeMData.isFVar)
+    return out
+  for e in s.daoSide.filter (·.sort == "carrier") do
+    let term := ((sigmaTerms.find? (·.1 == e.index)).map (·.2.1)).getD ""
+    sigmaJson := sigmaJson.push <| Json.mkObj [("dao_binder", jstr e.name), ("dao_index", toJson e.index),
+      ("substitution", jname e.glue), ("term", jstr term)]
+  -- the relation label, as far as it is mechanical: a weakening substitutes every Dao carrier by
+  -- a bare Wen binder; an instance substitutes at least one by a term that is not
+  -- (both labels pass every other check alike; whether the Wen conclusion also states less than
+  -- the substituted Dao conclusion is not checked, so `instance` reads "instance, possibly weakened")
+  let bare := sigmaTerms.filter (·.2.2)
+  if s.relation == "weakening" && bare.size != sigmaTerms.size then
+    throwError "bridge guard: relation weakening, but the substitution of Dao binder(s) {(sigmaTerms.filter (!·.2.2)).map (·.1)} is not a bare Wen binder (that is an instance)"
+  if s.relation == "weakening" && (bare.map (·.2.1)).toList.eraseDups.length != bare.size then
+    throwError "bridge guard: relation weakening, but two Dao carriers are substituted by the same Wen binder (that is an instance)"
+  if s.relation == "instance" && bare.size == sigmaTerms.size &&
+      (bare.map (·.2.1)).toList.eraseDups.length == bare.size then
+    throwError "bridge guard: relation instance, but every substitution is a distinct bare Wen binder (that is a weakening)"
+  -- both proofs' readings (two telescopes, so no cross-check), the Wen one first: its leaf paths
+  -- are the ones the conclusion glue must have
+  let (wUnused, wLeaves) ← namedReading s.wenThm s.wenAnd s.wenAndIntro
+    [(s.wenAndLeft, s.wenAndRight, s.wenAndIntro)] s.wenSide
+  let (dUnused, dLeaves) ← namedReading s.daoThm ``And ``And.intro
+    [(``And.left, ``And.right, ``And.intro)] s.daoSide
+  -- non-vacuity: every Wen conclusion leaf of the conclusion glue uses the Dao conclusion, and the
+  -- glue's leaves are the Wen theorem's own
+  let n := wsv.getForallBinderNames.length
+  let (_, concLeaves) ← glueReading ce.glue n s true ownPrefix
+  let gPaths := concLeaves.map (·.1)
+  let wPaths := wLeaves.map (·.1)
+  unless gPaths == wPaths do
+    throwError "bridge guard: the conclusion glue {ce.glue} has the leaves {gPaths}, the Wen theorem {wPaths}; non-vacuity is read per leaf, so the glue must prove each Wen conclusion leaf separately"
+  for (path, usesDao, _) in concLeaves do
+    unless usesDao do
+      throwError "bridge guard: leaf {path} of the conclusion glue {ce.glue} does not use the Dao conclusion (vacuous)"
+  let mut premGlueJson := #[]
+  for e in s.daoSide.filter (·.sort == "premise") do
+    let (used, _) ← glueReading e.glue n s false ownPrefix
+    premGlueJson := premGlueJson.push <| Json.mkObj [("dao_premise", jstr e.name),
+      ("glue", jname e.glue), ("wen_premises_used", .arr (used.map jstr))]
+  -- reach and transport
+  let glue := premGlue ++ [ce.glue]
+  let guarded := glue ++ sigmas ++ s.dataBridges.map (·.2.2) ++ s.helpers
+  let viaVocab ← checkGuardedReach guarded s.wenThm s.daoThm "the glue"
+  checkTransport s.wenFromDao s.wenStatement s.wenThm (s.daoThm :: glue ++ sigmas)
+  let axJson ← checkAxioms (guarded ++ [s.wenFromDao, s.wenStatementIsExport, s.daoStatementIsDao])
+  let sideJson (side : List CSide) : Json := .arr <| side.toArray.map fun e => Json.mkObj [
+    ("sort", jstr e.sort), ("index", toJson e.index), ("name", jstr e.name),
+    ("restated_as", if e.entry.isAnonymous then .null else jname e.entry),
+    ("glue", if e.glue.isAnonymous then .null else jname e.glue)]
+  let rec_ := Json.mkObj [
+    ("id", jstr s.id),
+    ("wen", Json.mkObj [("name_zh", jstr s.wenZh), ("name_en", jstr s.wenEn), ("unit", jstr s.wenUnit),
+                        ("file", jstr s.wenFile), ("wen_core_file", jstr s.wenCoreFile),
+                        ("exported_as", jname s.wenThm)]),
+    ("dao", Json.mkObj [("name", jname s.daoThm), ("file", jstr s.daoFile)]),
+    ("correspondence", Json.mkObj [("grade", jstr "c"), ("relation", jstr s.relation),
+      ("relation_checked", jstr (if s.relation == "weakening"
+        then "every substitution is a distinct bare Wen binder"
+        else "some substitution is not a distinct bare Wen binder; whether the Wen conclusion also states less than the substituted Dao conclusion is not checked: instance, possibly weakened")),
+      ("direction", jstr "wen_from_dao"), ("specialised", jstr s.specialised),
+      ("substitution", .arr sigmaJson)]),
+    ("wen_entries", sideJson s.wenSide),
+    ("dao_entries", sideJson s.daoSide),
+    ("bridge_theorems", Json.mkObj [
+      ("1_data_bridges", .arr (s.dataBridges.toArray.map fun (w, d, t) =>
+          Json.mkObj [("wen", jname w), ("lean_or_dao", jname d), ("theorem", jname t)])),
+      ("1_helpers", .arr (s.helpers.toArray.map jname)),
+      ("2_wen_statement", jname s.wenStatement),
+      ("2_wen_statement_is_the_export", jname s.wenStatementIsExport),
+      ("3_dao_statement", jname s.daoStatement),
+      ("3_dao_statement_is_dao", jname s.daoStatementIsDao),
+      ("4_substitution", .arr (sigmas.toArray.map jname)),
+      ("4_premise_glue", .arr (premGlue.toArray.map jname)),
+      ("4_conclusion_glue", jname ce.glue),
+      ("5_transports", Json.mkObj [("dao_from_wen", .null), ("wen_from_dao", jname s.wenFromDao)])]),
+    ("guard", Json.mkObj [
+      ("statements_match_theorem_types", .bool true),
+      ("entries_match_both_telescopes", .bool true),
+      ("glue_types_match_substitution_and_entries", .bool true),
+      ("conclusion_glue_uses_dao_conclusion_in_every_leaf", .bool true),
+      ("transport_states_wen_statement_and_uses_dao_theorem", .bool true),
+      ("glue_reaches_no_outside_theorem", .bool true),
+      ("outside_theorems_reached_only_through_the_statements_vocabulary", .arr (viaVocab.map jname))]),
+    ("axioms", .arr axJson),
+    ("usage_cross_check", Json.mkObj [
+      ("note", jstr "grade (c): the two telescopes differ, so the readings are recorded side by side, not compared"),
+      ("wen_unused_premises", .arr (wUnused.map jstr)),
+      ("wen_leaves", .arr (wLeaves.map fun (p, u) => Json.mkObj [("wen_path", jstr p),
+          ("wen_premises_used", .arr (u.map jstr))])),
+      ("dao_unused_premises", .arr (dUnused.map jstr)),
+      ("leaves", .arr (dLeaves.map fun (p, u) => Json.mkObj [("dao_path", jstr p),
+          ("dao_premises_used", .arr (u.map jstr))])),
+      ("premise_glue", .arr premGlueJson),
+      ("conclusion_glue_leaves", .arr (concLeaves.map fun (p, d, u) => Json.mkObj [("wen_path", jstr p),
+          ("uses_dao_conclusion", .bool d), ("wen_premises_used", .arr (u.map jstr))])),
+      ("agree", .null)])]
+  if let some dir ← IO.getEnv "WEN_BRIDGES_REPORT_DIR" then
+    IO.FS.writeFile (System.FilePath.mk dir / s!"{s.id}.json") (rec_.pretty ++ "\n")
+  IO.println s!"bridge {s.id}: guard passed (grade c, {s.relation})"
+
 /-- Run every mechanical check of a bridge; on success, write its record as JSON to
 `$WEN_BRIDGES_REPORT_DIR/<id>.json` when that variable is set. -/
 def run (s : Spec) (ownPrefix : Lean.Name) : MetaM Unit := do
+  if s.grade == "c" then return ← runC s ownPrefix
+  unless s.grade == "b" do throwError "bridge guard: unknown grade {s.grade}"
+  unless s.wenSide.isEmpty && s.daoSide.isEmpty do
+    throwError "bridge guard: grade (b) records its entries as pairs (entries), not per side"
   let env ← getEnv
   -- (2), (3), (7): the restated statements are the two theorems' types, and the recorded entries
   -- (positions, sorts, names, predicates) are the real telescopes
@@ -417,26 +994,14 @@ def run (s : Spec) (ownPrefix : Lean.Name) : MetaM Unit := do
   -- (6) the entry-wise equivalences, data bridges and helpers reach neither theorem, nor any
   -- theorem declared outside this file and `WenBridges.Common` (projections excepted)
   let guarded := equivs ++ s.dataBridges.map (·.2.2) ++ s.helpers
-  for n in guarded do
-    let r := reach env n
-    for bad in [s.wenThm, s.daoThm] do
-      if r.contains bad then
-        throwError "bridge guard: {n} reaches {bad}; an entry-wise equivalence must not use either theorem"
-    for c in r do
-      if let some (.thmInfo _) := env.find? c then
-        unless allowedTheorem env c do
-          throwError "bridge guard: {n} reaches the theorem {c}, declared outside this bridge and WenBridges.Common"
+  let viaVocab ← checkGuardedReach guarded s.wenThm s.daoThm "an entry-wise equivalence"
   -- (5) each transport states its statement, uses the other side's theorem and every
   -- equivalence, and does not use its own side's theorem
   checkTransport s.daoFromWen s.daoStatement s.daoThm (s.wenThm :: equivs)
   checkTransport s.wenFromDao s.wenStatement s.wenThm (s.daoThm :: equivs)
   -- (6) axioms of every bridge theorem
-  let allThms := guarded ++ [s.daoFromWen, s.wenFromDao, s.wenStatementIsExport, s.daoStatementIsDao]
-  let mut axJson := #[]
-  for n in allThms do
-    let ax ← collectAxioms n
-    unless ax.isEmpty do throwError "bridge guard: {n} depends on axioms {ax}"
-    axJson := axJson.push (Json.mkObj [("theorem", jname n), ("axioms", .arr #[])])
+  let axJson ← checkAxioms
+    (guarded ++ [s.daoFromWen, s.wenFromDao, s.wenStatementIsExport, s.daoStatementIsDao])
   -- usage cross-check under the entry correspondence. It compares the two proofs, not the two
   -- statements: recorded, never a failure of the bridge.
   let (wUnused, wLeaves) ← reading s.wenThm s.wenAnd s.wenAndIntro
@@ -491,6 +1056,8 @@ def run (s : Spec) (ownPrefix : Lean.Name) : MetaM Unit := do
                         ("file", jstr s.wenFile), ("wen_core_file", jstr s.wenCoreFile),
                         ("exported_as", jname s.wenThm)]),
     ("dao", Json.mkObj [("name", jname s.daoThm), ("file", jstr s.daoFile)]),
+    ("correspondence", Json.mkObj [("grade", jstr "b"), ("relation", jstr "equivalent sentence"),
+      ("direction", jstr "both")]),
     ("entries", .arr entryJson),
     ("bridge_theorems", Json.mkObj [
       ("1_data_bridges", .arr (s.dataBridges.toArray.map fun (w, d, t) =>
@@ -508,7 +1075,8 @@ def run (s : Spec) (ownPrefix : Lean.Name) : MetaM Unit := do
       ("entries_match_both_telescopes", .bool true),
       ("equivalence_types_match_entries", .bool true),
       ("transports_state_the_statements_and_use_the_right_theorem", .bool true),
-      ("equivalences_reach_no_outside_theorem", .bool true)]),
+      ("equivalences_reach_no_outside_theorem", .bool true),
+      ("outside_theorems_reached_only_through_the_statements_vocabulary", .arr (viaVocab.map jname))]),
     ("axioms", .arr axJson),
     ("usage_cross_check", Json.mkObj [
       ("wen_unused_premises_as_dao_names", .arr (wUnusedD.map (jstr ∘ nameD))),

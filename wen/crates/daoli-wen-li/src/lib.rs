@@ -43,6 +43,7 @@ mod inductive;
 mod law;
 pub mod level;
 mod nbe;
+pub mod probe;
 pub mod xing;
 
 pub use law::{Rejection, WenLiLaw, LAW_TAG};

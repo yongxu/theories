@@ -134,6 +134,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "daoli-wen-dong"
+version = "0.1.0"
+dependencies = [
+ "daoli-wen-li",
+ "daoli-wen-skin",
+ "daoli-wen-ti",
+]
+
+[[package]]
 name = "daoli-wen-li"
 version = "0.1.0"
 dependencies = [

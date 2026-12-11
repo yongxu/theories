@@ -1,0 +1,1457 @@
+{
+  "files": {
+    "lib/理数基库.wen4": {
+      "theorems": {
+        "整数严进": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数加零": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数消负": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理倒数求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理均界": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理正和": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理正移倒": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理正非不正": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "翻向二周归原": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_algebra_yu_corpus/01_comb_suo_zhe_adjoint.wen4": {
+      "theorems": {
+        "所见者保显度": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": [
+        {
+          "name": "见",
+          "precond_clauses": ["客之显度逾零"],
+          "refines": null
+        }
+      ]
+    },
+    "tests/wen4_algebra_yu_corpus/02_comb_causative_shi_ling.wen4": {
+      "theorems": {
+        "有步使储尽": {
+          "class": "typed",
+          "route": "RelationalGateTyped"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_algebra_yu_corpus/03_comb_yi_yu_mediator.wen4": {
+      "theorems": {},
+      "true_typed_open_ops": [
+        {
+          "name": "承运",
+          "precond_clauses": ["客之重不逾主之力"],
+          "refines": null
+        },
+        {
+          "name": "盛水",
+          "precond_clauses": ["客之刚界逾零"],
+          "refines": "承运"
+        }
+      ]
+    },
+    "tests/wen4_algebra_yu_corpus/04_comb_focus_ellipsis_and_tie.wen4": {
+      "error": "E-WEN4-PRONOUN-AMBIG"
+    },
+    "tests/wen4_algebra_yu_corpus/06_yu_scientific_continuum.wen4": {
+      "error": "E-YU-BEYOND-BOUND"
+    },
+    "tests/wen4_algebra_yu_corpus/07_yu_cross_discipline_commons_rl.wen4": {
+      "error": "E-YU-BEYOND-BOUND"
+    },
+    "tests/wen4_algebra_yu_corpus/08_yu_poetic_emotion_flame.wen4": {
+      "error": "E-YU-BEYOND-BOUND"
+    },
+    "tests/wen4_algebra_yu_corpus/09_yu_composition_monotone.wen4": {
+      "error": "E-YU-BEYOND-BOUND"
+    },
+    "tests/wen4_algebra_yu_corpus/10_yu_alpha_isomorph.wen4": {
+      "error": "E-YU-BEYOND-BOUND"
+    },
+    "tests/wen4_corpus/01_vessel_retentive_safe.wen4": {
+      "theorems": {
+        "器守不竭": {
+          "class": "template",
+          "route": "RetentiveSafe"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/02_vessel_unfed_exhausts.wen4": {
+      "theorems": {
+        "断补必竭": {
+          "class": "template",
+          "route": "UnfedExhaustion"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/03_first_iso_gui_qi_shu.wen4": {
+      "theorems": {
+        "归契属合映": {
+          "class": "template",
+          "route": "MorphismFactorization"
+        },
+        "非单射无左逆": {
+          "class": "template",
+          "route": "MorphismFactorization"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/04_coproduct_branch_hezheng.wen4": {
+      "theorems": {
+        "余积分枝合证": {
+          "class": "template",
+          "route": "PolyCoproduct"
+        },
+        "余积唯一性": {
+          "class": "template",
+          "route": "PolyCoproduct"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/05_wall4_lift_clean.wen4": {
+      "theorems": {
+        "理二述理一清净律": {
+          "class": "template",
+          "route": "Wall4Reflection"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/06_wall4_same_stratum_refuted.wen4": {
+      "error": "E-WALL4-STRATA"
+    },
+    "tests/wen4_corpus/07_cross_wall_totality_leak.wen4": {
+      "error": "E-TOTALITY-LEAK"
+    },
+    "tests/wen4_corpus/09_ranked_exec_promote_yong.wen4": {
+      "theorems": {
+        "带良基秩升格为用": {
+          "class": "template",
+          "route": "RankedPromotion"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/12_chronicle_three_sources_holonomy.wen4": {
+      "theorems": {
+        "三史环戾无全截": {
+          "class": "template",
+          "route": "ThreeSourceHolonomy"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/13_open_precond_na_five_states.wen4": {
+      "theorems": {},
+      "true_typed_open_ops": [
+        {
+          "name": "持",
+          "precond_clauses": ["客之重不逾主之握力"],
+          "refines": null
+        },
+        {
+          "name": "拿",
+          "precond_clauses": ["客之刚界逾零"],
+          "refines": "持"
+        },
+        {
+          "name": "稳拿",
+          "precond_clauses": ["客之温不逾主之耐温"],
+          "refines": "拿"
+        }
+      ]
+    },
+    "tests/wen4_corpus/13b_open_precond_alpha_isomorph.wen4": {
+      "theorems": {},
+      "true_typed_open_ops": [
+        {
+          "name": "粗算",
+          "precond_clauses": ["客之甲栏不逾主之己栏"],
+          "refines": null
+        },
+        {
+          "name": "细算",
+          "precond_clauses": ["客之乙栏逾零"],
+          "refines": "粗算"
+        },
+        {
+          "name": "严细算",
+          "precond_clauses": ["客之丙栏不逾主之庚栏"],
+          "refines": "细算"
+        }
+      ]
+    },
+    "tests/wen4_corpus/14_stoch_mix_tensor_vs_coupled.wen4": {
+      "theorems": {
+        "相关双币非独立且全变差半": {
+          "class": "template",
+          "route": "F5StochasticTv"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/15_pronoun_ambiguity_probe.wen4": {
+      "error": "E-WEN4-PRONOUN-AMBIG"
+    },
+    "tests/wen4_corpus/16_diff_ring_leibniz_dual.wen4": {
+      "theorems": {
+        "对偶乘莱布尼茨律": {
+          "class": "template",
+          "route": "SymbolicDiffRing"
+        },
+        "对偶加线性": {
+          "class": "template",
+          "route": "SymbolicDiffRing"
+        },
+        "对偶常导归零": {
+          "class": "template",
+          "route": "SymbolicDiffRing"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/17_f7_interval_eta_star_kl.wen4": {
+      "theorems": {
+        "有理区间夹逼与取对护栏": {
+          "class": "template",
+          "route": "F7Interval"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/18_guitu_smooth_descent_bridge.wen4": {
+      "theorems": {
+        "平滑下降单步收敛": {
+          "class": "template",
+          "route": "HostAnalysisBridge"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/19_general_composite_diff_chain.wen4": {
+      "theorems": {
+        "乘积展导": {
+          "class": "typed",
+          "route": "ConcreteDiffPolynomial"
+        },
+        "复合链式导": {
+          "class": "typed",
+          "route": "ConcreteDiffPolynomial"
+        },
+        "多项式复合导": {
+          "class": "typed",
+          "route": "ConcreteDiffPolynomial"
+        },
+        "高阶混偏导可换": {
+          "class": "typed",
+          "route": "ConcreteDiffPolynomial"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/20_causal_poset_spacelike_feedback.wen4": {
+      "theorems": {
+        "类空间隔对易小增益定态律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/21_quantum_f6_noncommuting_backaction.wen4": {
+      "theorems": {
+        "非对易扰测足印与量子边界律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/24_stage_open_vessel_temp.wen4": {
+      "theorems": {
+        "器开温维": {
+          "class": "template",
+          "route": "StageOpenEmbedding"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/24b_stage_open_alpha_isomorph.wen4": {
+      "theorems": {
+        "甲开戊维": {
+          "class": "template",
+          "route": "StageOpenEmbedding"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/25_dep_tactics_list_tree_induction.wen4": {
+      "theorems": {
+        "表接右空": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "表接结合": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "表接长和": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "镜树保节数": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "镜树双反归原": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/26_dep_tactics_logic_cut_cases.wen4": {
+      "theorems": {
+        "三态全转且非终": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "启或终必分": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "启终必异": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "态转三周归原": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "析取交换": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "空接必异": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "表存独枝": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/27_signed_rat_diff_quotient.wen4": {
+      "theorems": {
+        "倒数求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "倒正求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "平方求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数分配": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数差和": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数负负": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理分合": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理平方展": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理约分": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "有理负分": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正商求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "立方求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "负项求导": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/28_farkas_linear_ineq_certs.wen4": {
+      "theorems": {
+        "三元权合": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "严分界和": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "分界和": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "和界反设": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "夹逼传递": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整严紧": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数夹一": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整正非负": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正移倒": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正移商": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正负悖": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正非不正": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "自然链": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/29_cross_file_import_wenli_lib.wen4": {
+      "theorems": {
+        "倒数求导再述": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整数加零再述": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正和倍之": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正和再述": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正和非负": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正移倒再述": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "翻向四周归原": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "tests/wen4_corpus/30_cross_file_setoid_rewrite_and_negation.wen4": {
+      "theorems": {
+        "凡中严进": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "凡中易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "函中易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "加零于界": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "奇反同": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "存中易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "导常易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "导点易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "或中易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整函中易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整函界易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "整夹而同": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "方底易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正移倒于积": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正移倒非负": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正非不正再述": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "正非不正得之": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "消负于和": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "消负于积": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "自然严进": {
+          "class": "typed",
+          "route": "ConcreteNat"
+        },
+        "铸中易": {
+          "class": "typed",
+          "route": "TypedFormula"
+        },
+        "零加": {
+          "class": "typed",
+          "route": "TypedFormula"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-compiler/编句法.wen4": {
+      "error": "E-WEN4-SYNTAX"
+    },
+    "wen4-compiler/编机码发射.wen4": {
+      "error": "E-WEN4-SYNTAX"
+    },
+    "wen4-compiler/编词法.wen4": {
+      "error": "E-WEN4-SYNTAX"
+    },
+    "wen4-kernel/核境校验.wen4": {
+      "error": "E-WEN4-SYNTAX"
+    },
+    "wen4-kernel/核层阶.wen4": {
+      "error": "E-WEN4-SYNTAX"
+    },
+    "wen4-kernel/核证解码.wen4": {
+      "error": "E-WEN4-SYNTAX"
+    },
+    "wen4-li/文理四律.wen4": {
+      "theorems": {
+        "七子尽归四律": {
+          "class": "template",
+          "route": "PolyCoproduct"
+        },
+        "余积分越出正四元集": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "余积左右单射与异枝": {
+          "class": "template",
+          "route": "PolyCoproduct"
+        },
+        "余积泛性质存在且唯一": {
+          "class": "template",
+          "route": "PolyCoproduct"
+        },
+        "十六纯原子完备归三属": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "反拉伴随夹逼序": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "四壁并算保纯底上行": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "定裁异于缺裁与悖裁": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "文理收四柱总律": {
+          "class": "template",
+          "route": "PolyCoproduct"
+        },
+        "极守不竭母律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "标尺加性独立于序": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "正四元集对合与非封闭": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "精窗保闭蕴": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "纤维盲区致缺不致悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "裂蕴击破表判完备": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "闭蕴与裂蕴互斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "非纯四壁永不回落纯理": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-li/文理子蕴.wen4": {
+      "theorems": {
+        "三柱俱全涌现且缺一必败": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "临退回滚无痕保储保壁": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "内蕴上透不可屏蔽": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "动振荡屏蔽绿盾律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "动相保蕴必致商窗闭合": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "子蕴精确对偶主律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "嵌套原像因子分解": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "离散断补必竭": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "芝诺折半无限假活反例": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "跨蕴合透律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "退场封存不生假悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "隐耗裂蕴击穿宏子": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "静屏蔽等价双层闭蕴": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "静相闭蕴等价无裂蕴": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-li/文理归契属.wen4": {
+      "theorems": {
+        "写隔离属入无损传律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "同槽碰撞破译码且忘槽生缺": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "复合裂蕴定位律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "属入嵌入必为单射": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "归商泛性质等价核涵": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "旁道耦合破素朴属入": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "槽译精确当且仅当槽纤互斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "模块写隔离推读出隔离": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "第一同构归契属三步分解": {
+          "class": "template",
+          "route": "MorphismFactorization"
+        },
+        "第三同构归链提举": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "隔离洁净外步守内律见证": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "非单射必无左逆": {
+          "class": "template",
+          "route": "MorphismFactorization"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-li/文理施域.wen4": {
+      "theorems": {
+        "增严细化必缩减适用域": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "折翼鸟退场与企鹅验裂不伤理一": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "换名双射保施域裁决不变": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "条件纤维细化自反与传递": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "标尺逾界严异于域正交悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "物理相容正交于规范愿警": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "石雕鸟粗窗缺而探蕴复定": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "稳拿细化持之反单调链": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "缺中介复定与跨域映桥复定": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": [
+        {
+          "name": "持",
+          "precond_clauses": ["客之重不逾主之握力"],
+          "refines": null
+        },
+        {
+          "name": "拿",
+          "precond_clauses": ["客之刚界逾零"],
+          "refines": "持"
+        },
+        {
+          "name": "稳拿",
+          "precond_clauses": ["客之温不逾主之耐温"],
+          "refines": "拿"
+        },
+        {
+          "name": "素粗算",
+          "precond_clauses": ["客之甲栏不逾主之己栏"],
+          "refines": null
+        },
+        {
+          "name": "素细算",
+          "precond_clauses": ["客之乙栏逾零"],
+          "refines": "素粗算"
+        }
+      ]
+    },
+    "wen4-li/文理混并.wen4": {
+      "theorems": {
+        "均币总权为一": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "张量核推前保独立积": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "有理贝叶斯逆推先验不动点": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "有理贝叶斯逆推联合恒等": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "独立张量边缘还原": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "相关双币与独立双币全变差同二分之一": {
+          "class": "template",
+          "route": "F5StochasticTv"
+        },
+        "相关双币具同均币边缘": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "相关双币非独立张量积": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "随机对角复制破独立张量": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "零边缘与支撑逾限必退缺不误定": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-li/文理覆贯.wen4": {
+      "theorems": {
+        "二片交叠一致等价二片全域粘合": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "全域粘合等价存在相容余锥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "扭结图册破去境扁平闭蕴": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "然否反转永异己身": {
+          "class": "typed",
+          "route": "ConcreteBool"
+        },
+        "环戾必破全域粘合": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "相容余锥粘合全域有效且唯一": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "相容余锥粘合限于任片同局截": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "莫比乌斯三环两两交叠皆相容": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "莫比乌斯三环局部皆有效": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "莫比乌斯三环环戾无全域粘合": {
+          "class": "template",
+          "route": "ThreeSourceHolonomy"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-meta/停机升格可靠.wen4": {
+      "theorems": {
+        "上格理二述证停机升格且同格自述必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "伪秩或污秩证必遭拒斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "定燃单步单调律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "定燃多步单调与结果确定律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "定燃料界限必总定停机": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "已停稳态单燃不变": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "未证停立运永阻入纯理一": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "秩证合格合法升格为用且保余壁正交": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "算器步凭现储良基秩升格为用": {
+          "class": "template",
+          "route": "RankedPromotion"
+        },
+        "良基秩降必有限步停机": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-meta/全息轨迹完备.wen4": {
+      "theorems": {
+        "上格理二述证全息轨迹且同格自述必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "双层嵌套缩放组合封闭": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "只增退场无假悖且模世边界敞开": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "完备律一差分即执行确定性": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "完备律三单步与多步写隔离框定定理": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "完备律二四维正交全量账覆十根通道": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "平衡临沙箱回滚逐位恢复快照": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "缩放聚合保写足迹外全通道不变": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "逆否通道变动必落写足迹": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-meta/层次代数.wen4": {
+      "theorems": {
+        "三色深搜判环健全": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "互环严序约束不可满足": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "作用域内估值仅依域内参": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "双枝分流规整判定健全": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "常零判定与可零判定健全": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "攻击探针自环必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "有界无环约束构造性可满足": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "源码头部赋阶确定且同格自述必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "阶大交换与幂等律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "阶大结合与零单位律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "阶极右侧双枝归约律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "阶继分配于阶大": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-meta/归约保义.wen4": {
+      "theorems": {
+        "上格理二述证归约保义且同格自述必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "主语归约保型与保壁主律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "代换保型且保四壁不增": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "余积分约塔消解精确律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "单步与多步归约确定性": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "洁净理一环境受限一致性": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "移位一代换零消去律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "自然数约塔消解精确律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "跨述严序透视且同格阻断": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "闭合良型项进展与正规形等价值": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "零增量移位恒等律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-meta/施域单调细化.wen4": {
+      "theorems": {
+        "上格理二述证施域细化且同格自述必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "右合取与右细化收紧分解": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "左细化增严必收紧基纤": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "放松细化必遭核验拒斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "构造收紧判语义健全主律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "篡改施域头或互换目标帧必遭拒斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "顶纤与自反构造收紧健全": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "验签通过必保五重契约": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-meta/格壁不干涉.wen4": {
+      "theorems": {
+        "上格理二述证格壁清净且同格自述必悖": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "单壁渗入必遭对应铁门拒斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "合构树扫描单调覆盖全叶": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "四壁格序偏序三律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "格并半格代数律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "格并单调与最小上界泛性质": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "死定与证参擦除不降壁标": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "纯理一为唯一纯底且非纯永不回落": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "纯理一判式独立于验愿增删": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "闻愿运三壁零渗入纯理一": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-seed-spec/全息差分机.wen4": {
+      "theorems": {
+        "写足迹前置门与提交后框定断言": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "只读提议零变态仓且摘要确定": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "四账正交全量完备无损记录": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "差分即执行单步与序列确定性": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "无损缩放跨度框定与嵌套组合封闭": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "本子健康充要且缺一显报": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "横向光锥隔离屏蔽与旁道揭露": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "纵向振荡绿盾早停与裂蕴红链穿透": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-seed-spec/开放施域机.wen4": {
+      "theorems": {
+        "反单调细化展开缩域主律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "四物理裁决互斥且优先序确切": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "换名双射保开放纤节语义与五态裁决不变": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "探蕴动态细化零改底层纯核": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "物理定与规范愿警正交分离": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "缺中介补介与悖正交补映桥恢复": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "逾裁精确有理亏格零浮点律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    },
+    "wen4-seed-spec/种机五律.wen4": {
+      "theorems": {
+        "元律一种机求值保良构": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "元律三四柱健全与合理不合理互斥": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "元律二内步数据处理单调与裂蕴不可内消": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "元律五自举保守展开与封嵌互逆": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "元律四双防火墙与换名等变律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "游标歧义溢出严格吸收律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "游标设临作用域零泄漏卫生律": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        },
+        "瞬时镜复原与持久移境重开验二": {
+          "class": "skeleton",
+          "route": "RelationalSkeleton"
+        }
+      },
+      "true_typed_open_ops": []
+    }
+  },
+  "schema": "wen4-statement-fidelity-ledger/v1",
+  "totals": {
+    "by_directory": {
+      "lib": {
+        "files": 1,
+        "files_failed": 0,
+        "skeleton": 0,
+        "template": 0,
+        "true_typed_open_ops": 0,
+        "typed": 9
+      },
+      "tests/wen4_algebra_yu_corpus": {
+        "files": 9,
+        "files_failed": 6,
+        "skeleton": 1,
+        "template": 0,
+        "true_typed_open_ops": 3,
+        "typed": 1
+      },
+      "tests/wen4_corpus": {
+        "files": 27,
+        "files_failed": 3,
+        "skeleton": 2,
+        "template": 17,
+        "true_typed_open_ops": 6,
+        "typed": 71
+      },
+      "wen4-compiler": {
+        "files": 3,
+        "files_failed": 3,
+        "skeleton": 0,
+        "template": 0,
+        "true_typed_open_ops": 0,
+        "typed": 0
+      },
+      "wen4-kernel": {
+        "files": 3,
+        "files_failed": 3,
+        "skeleton": 0,
+        "template": 0,
+        "true_typed_open_ops": 0,
+        "typed": 0
+      },
+      "wen4-li": {
+        "files": 6,
+        "files_failed": 0,
+        "skeleton": 63,
+        "template": 8,
+        "true_typed_open_ops": 5,
+        "typed": 1
+      },
+      "wen4-meta": {
+        "files": 6,
+        "files_failed": 0,
+        "skeleton": 59,
+        "template": 1,
+        "true_typed_open_ops": 0,
+        "typed": 0
+      },
+      "wen4-seed-spec": {
+        "files": 3,
+        "files_failed": 0,
+        "skeleton": 23,
+        "template": 0,
+        "true_typed_open_ops": 0,
+        "typed": 0
+      }
+    },
+    "by_route": {
+      "ConcreteBool": 1,
+      "ConcreteDiffPolynomial": 4,
+      "ConcreteNat": 1,
+      "F5StochasticTv": 2,
+      "F7Interval": 1,
+      "HostAnalysisBridge": 1,
+      "MorphismFactorization": 4,
+      "PolyCoproduct": 6,
+      "RankedPromotion": 2,
+      "RelationalGateTyped": 1,
+      "RelationalSkeleton": 148,
+      "RetentiveSafe": 1,
+      "StageOpenEmbedding": 2,
+      "SymbolicDiffRing": 3,
+      "ThreeSourceHolonomy": 2,
+      "TypedFormula": 75,
+      "UnfedExhaustion": 1,
+      "Wall4Reflection": 1
+    },
+    "overall": {
+      "files": 58,
+      "files_failed": 15,
+      "skeleton": 148,
+      "template": 26,
+      "true_typed_open_ops": 14,
+      "typed": 82
+    }
+  }
+}

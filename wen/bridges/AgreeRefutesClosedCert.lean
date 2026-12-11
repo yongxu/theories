@@ -5,7 +5,7 @@ import WenBridges.Common
 
 Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C1-OBS-P1` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), as exported by the native referee into
-`WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert`.
+`WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert`.
 Dao side: `formal/Dao/Core/Observation.lean`.
 
 Telescope (both sides, same order): `U Agree PropU u1 u2 hAgree hYes hNo cert hClosed`;
@@ -37,20 +37,20 @@ def hYes (U : Type u) (_Agree : U → U → Prop) (PropU : U → Prop) (u1 _u2 :
   PropU u1
 
 def hNo (U : Type u) (_Agree : U → U → Prop) (PropU : U → Prop) (_u1 u2 : U) : Prop :=
-  WenExtra11.DaoliKernelV2Export.Not (PropU u2)
+  WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not (PropU u2)
 
 def hClosed (U : Type u) (Agree : U → U → Prop) (_PropU : U → Prop) (_u1 _u2 : U)
     (cert : U → Prop) : Prop :=
-  WenExtra11.DaoliKernelV2Export.Closed U Agree cert
+  WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Closed U Agree cert
 
 def conclusion (U : Type u) (_Agree : U → U → Prop) (PropU : U → Prop) (u1 u2 : U)
     (cert : U → Prop) : Prop :=
-  WenExtra11.DaoliKernelV2Export.And
-    ((∀ w : U, cert w → PropU w) → WenExtra11.DaoliKernelV2Export.Not (cert u1))
-    (WenExtra11.DaoliKernelV2Export.And
+  WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And
+    ((∀ w : U, cert w → PropU w) → WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not (cert u1))
+    (WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And
       ((∀ w : U, PropU w → cert w) → cert u2)
-      (WenExtra11.DaoliKernelV2Export.Not
-        (WenExtra11.DaoliKernelV2Export.And (∀ w : U, PropU w → cert w)
+      (WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.Not
+        (WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And (∀ w : U, PropU w → cert w)
           (∀ w : U, cert w → PropU w))))
 
 end WenEntry
@@ -67,10 +67,10 @@ def WenStatement.{w} : Prop :=
     (hClosed : WenEntry.hClosed U Agree PropU u1 u2 cert),
     WenEntry.conclusion U Agree PropU u1 u2 cert
 
-example : WenStatement.{u} := @WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert.{u}
+example : WenStatement.{u} := @WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert.{u}
 
 theorem wenStatementIsExport : WenStatement.{u} :=
-  @WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert
+  @WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert
 
 /-! ## 3. The Dao statement, entry by entry -/
 
@@ -147,7 +147,7 @@ end
 theorem daoFromWen : DaoStatement.{u} :=
   fun U Agree PropU u1 u2 hAgree hYes hNo cert hClosed =>
     (conclusionIff U Agree PropU u1 u2 cert).mp
-      (WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert U Agree PropU u1 u2
+      (WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert U Agree PropU u1 u2
         ((hAgreeIff U Agree PropU u1 u2).mpr hAgree)
         ((hYesIff U Agree PropU u1 u2).mpr hYes)
         ((hNoIff U Agree PropU u1 u2).mpr hNo)
@@ -174,13 +174,13 @@ def spec : Spec where
   wenUnit := "C1-OBS-P1"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
-  wenThm := ``WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert
+  wenThm := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert
   daoThm := ``Dao.Core.Observation.agreeRefutesClosedCert
   daoFile := "formal/Dao/Core/Observation.lean"
-  wenAnd := ``WenExtra11.DaoliKernelV2Export.And
-  wenAndIntro := ``WenExtra11.DaoliKernelV2Export.And.intro
-  wenAndLeft := ``WenExtra11.DaoliKernelV2Export.and_left
-  wenAndRight := ``WenExtra11.DaoliKernelV2Export.and_right
+  wenAnd := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And
+  wenAndIntro := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.And.intro
+  wenAndLeft := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.and_left
+  wenAndRight := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.and_right
   wenStatement := ``WenStatement
   daoStatement := ``DaoStatement
   wenStatementIsExport := ``wenStatementIsExport

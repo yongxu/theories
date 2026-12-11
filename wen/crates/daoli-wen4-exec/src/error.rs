@@ -13,6 +13,13 @@ pub enum ExecError {
     TotalityLeak { theorem: String, exec_fn: String },
     FloatOpcodeForbidden,
     ImportSectionForbidden,
+    /// Strict mode only: a clause the compiler would drop, or an expression it would read as an
+    /// undefined zero. `kind` is `noop`, `skipped`, `fallback-var`, `fallback-field` or `fallback-tag`.
+    SilentDrop {
+        routine: String,
+        kind: &'static str,
+        text: String,
+    },
 }
 
 impl ExecError {
@@ -26,12 +33,20 @@ impl ExecError {
             Self::TotalityLeak { .. } => "E-TOTALITY-LEAK",
             Self::FloatOpcodeForbidden => "E-WASM-FLOAT-FORBIDDEN",
             Self::ImportSectionForbidden => "E-WASM-IMPORT-FORBIDDEN",
+            Self::SilentDrop { .. } => "E-EXEC-SILENT-DROP",
         }
     }
 }
 
 impl fmt::Display for ExecError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.code())
+        match self {
+            Self::SilentDrop {
+                routine,
+                kind,
+                text,
+            } => write!(f, "{}: {} in {}: {}", self.code(), kind, routine, text),
+            _ => write!(f, "{}", self.code()),
+        }
     }
 }

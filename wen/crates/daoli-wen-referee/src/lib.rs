@@ -20,6 +20,9 @@
 //! 3. [`export_pure_li_to_lean4`] runs the kernel's own `import Init` exporter on
 //!    the verified environment and gates the text (no foreign import, no
 //!    `axiom`, no `sorry`).
+//! 4. [`export_named_cones`] puts many such exports into one Init-only file,
+//!    each theorem's cone in its own namespace `WenCone.<theorem>`, named by
+//!    [`english_symbol_names`] from the skin's English halves.
 //!
 //! **Fail closed.** A missing unit, a unit built under another law, any item
 //! whose wall is not pure 理 (`验 愿 闻 运 归`), any posited body, any
@@ -51,12 +54,17 @@
 
 extern crate alloc;
 
+mod cones;
 mod error;
 mod linearize;
 mod names;
 mod source;
 mod verify;
 
+pub use cones::{
+    cone_namespace, english_symbol_names, export_named_cones, CorpusExport, CoveredTheorem,
+    EnglishItem, ExportedCone, CONE_NAMESPACE,
+};
 pub use error::RefereeError;
 pub use linearize::{linearize, linearize_with, ItemConsts, ItemKind, Limits, Linearization};
 pub use names::{is_lean_ident, synthetic_item_name, SymbolNames};

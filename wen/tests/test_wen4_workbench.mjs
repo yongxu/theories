@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   CANON_VERSION,
+  CHECKED_EXPORT_PATH,
   WEN4_PRESETS,
   createWasmClient,
   createWen4WorkbenchController,
@@ -133,6 +134,11 @@ function runStaticPurityAndCspChecks() {
   const mjs = readFileSync(path.join(WEB_DIR, 'wen4_workbench.mjs'), 'utf8');
   const selfTest = readFileSync(THIS_FILE, 'utf8');
 
+  // 0. No fabricated kernel artefacts in the page source (REVIEW-2026-12-11, Wen 4 workbench row)
+  for (const banned of ['True.intro', 'kernel_v2_cert', 'cert_bundle_digest', 'tamperTestActive', 'w4-tamper-cert-btn']) {
+    assert.ok(!mjs.includes(banned) && !html.includes(banned), `wen4 workbench must not contain ${banned}`);
+  }
+
   // 1. Strict CSP directives
   for (const directive of [
     "default-src 'self'",
@@ -187,6 +193,55 @@ function runStaticPurityAndCspChecks() {
   return html;
 }
 
+/**
+ * No elaborator or kernel runs in the page, so every result must say so: kernel_checked false,
+ * the preview label visible, and no green badge, DCERT digest or Lean theorem anywhere in the panel.
+ */
+function assertHonestKernelState(doc, res, label) {
+  assert.equal(res.kernel_check?.kernel_checked, false, `${label}: kernel_checked must be false`);
+  assert.equal(res.kernel_v2_cert, undefined, `${label}: fabricated kernel_v2_cert must be gone`);
+  assert.ok(res.kernel_check.reason.includes(CHECKED_EXPORT_PATH), `${label}: reason must name the CLI path`);
+  const panel = doc.getElementById('w4-kernel-v2-panel');
+  const text = doc.collectText(panel);
+  assert.ok(text.includes('未经核检查（预览）') && text.includes('preview — not kernel-checked'),
+    `${label}: panel must show the preview label`);
+  assert.ok(!/DCERT|DGOAL|核验通过|True\.intro/.test(text), `${label}: panel must not claim verification`);
+  const stack = [panel];
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (!node) continue;
+    const cls = node.getAttribute?.('class') ?? node.className ?? '';
+    assert.ok(!String(cls).includes('is-ok'), `${label}: no green badge in the kernel panel`);
+    stack.push(...(node.children ?? node.childNodes ?? []));
+  }
+  const route = doc.collectText(doc.getElementById('w4-badge-route'));
+  assert.ok(route.includes('未经核检查'), `${label}: top-bar route badge must say not kernel-checked`);
+  // REVIEW-2026-12-11: the top-bar verdict badge must not be green either, and must say it is the engine's word.
+  const verdictEl = doc.getElementById('w4-badge-verdict');
+  const verdictCls = String(verdictEl.getAttribute?.('class') ?? verdictEl.className ?? '');
+  assert.ok(!verdictCls.includes('is-ok'), `${label}: verdict badge must not be green (got ${verdictCls})`);
+  assert.ok(doc.collectText(verdictEl).includes('引擎判词·非核检查'), `${label}: verdict badge must be labelled as engine verdict`);
+}
+
+function runProofBodyDeletionChecks(html, kangxiSpec) {
+  // REVIEW-2026-12-11 "Wen 4 workbench": deleting the proof body of the first preset left a green badge.
+  const doc = createMockDocumentFromHtml(html);
+  const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
+  ctrl.bindEvents();
+  const [firstId, first] = Object.entries(WEN4_PRESETS)[0];
+  const full = ctrl.loadPreset(firstId);
+  assertHonestKernelState(doc, full, `${firstId} full`);
+  const proofStart = first.source.indexOf('证：');
+  assert.ok(proofStart > 0, 'First preset must have a proof body to delete');
+  doc.getElementById('w4-source').value = first.source.slice(0, proofStart);
+  doc.getElementById('w4-run-btn').dispatch('click');
+  const cut = ctrl.state.sessionResult;
+  assert.ok(cut, 'Evaluation of the proof-less source must still produce a result');
+  assertHonestKernelState(doc, cut, `${firstId} without proof body`);
+  assert.ok(!cut.overall_verdict.startsWith('定'), `${firstId} without proof body must not read 定 (got ${cut.overall_verdict})`);
+  console.log('PASS proof-body deletion: no kernel-checked state, no green verdict badge, engine verdict not 定');
+}
+
 function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
   const doc = createMockDocumentFromHtml(html);
   const ctrl = createWen4WorkbenchController({ doc, kangxiSpec });
@@ -198,23 +253,23 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
 
   // Test all 5 genres + Wave 1-4 + Syntax Combinators & `喻` across 17 presets
   const expectedChecks = [
-    { id: 'c01', title: '器守不竭', verdictSub: '定', leanExport: true },
-    { id: 'c05', title: '理二述理一', verdictSub: '定', leanExport: true },
-    { id: 'c08', title: '更相减损运', verdictSub: '定', leanExport: false },
-    { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', leanExport: false },
-    { id: 'c11', title: '寒驿共炉', verdictSub: '定', leanExport: false },
-    { id: 'c13', title: '拿之五态', verdictSub: '五态完备', leanExport: false },
-    { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', leanExport: false },
-    { id: 'c14', title: '混并硬币', verdictSub: '定', leanExport: true },
-    { id: 'c16', title: '对偶三律', verdictSub: '定', leanExport: true },
-    { id: 'c17', title: '夹逼与取对', verdictSub: '定', leanExport: true },
-    { id: 'c18', title: '平滑下降桥', verdictSub: '定', leanExport: false },
-    { id: 'c19', title: '复合链式导', verdictSub: '定', leanExport: true },
-    { id: 'c20', title: '先隔互饲录', verdictSub: '定', leanExport: true },
-    { id: 'c21', title: '量子扰测录', verdictSub: '定', leanExport: true },
-    { id: 'c24', title: '瓷杯开温维', verdictSub: '定', leanExport: true },
-    { id: 'syntax', title: '虚词算子其歧义', verdictSub: '缺', leanExport: false },
-    { id: 'yu', title: '连续介质契裂双账', verdictSub: '悖', leanExport: false },
+    { id: 'c01', title: '器守不竭', verdictSub: '定', pureS1: true },
+    { id: 'c05', title: '理二述理一', verdictSub: '定', pureS1: true },
+    { id: 'c08', title: '更相减损运', verdictSub: '定', pureS1: false },
+    { id: 'c10', title: '长平绝粮纪', verdictSub: '闭', pureS1: false },
+    { id: 'c11', title: '寒驿共炉', verdictSub: '定', pureS1: false },
+    { id: 'c13', title: '拿之五态', verdictSub: '五态完备', pureS1: false },
+    { id: 'c13b', title: 'α-同构零故事词', verdictSub: '五态完备', pureS1: false },
+    { id: 'c14', title: '混并硬币', verdictSub: '定', pureS1: true },
+    { id: 'c16', title: '对偶三律', verdictSub: '定', pureS1: true },
+    { id: 'c17', title: '夹逼与取对', verdictSub: '定', pureS1: true },
+    { id: 'c18', title: '平滑下降桥', verdictSub: '定', pureS1: false },
+    { id: 'c19', title: '复合链式导', verdictSub: '定', pureS1: true },
+    { id: 'c20', title: '先隔互饲录', verdictSub: '定', pureS1: true },
+    { id: 'c21', title: '量子扰测录', verdictSub: '定', pureS1: true },
+    { id: 'c24', title: '瓷杯开温维', verdictSub: '定', pureS1: true },
+    { id: 'syntax', title: '虚词算子其歧义', verdictSub: '缺', pureS1: false },
+    { id: 'yu', title: '连续介质契裂双账', verdictSub: '悖', pureS1: false },
   ];
 
   for (const item of expectedChecks) {
@@ -226,10 +281,11 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
       `Preset ${item.id} verdict mismatch: got ${res.overall_verdict}, expected ${item.verdictSub}`,
     );
     assert.equal(
-      res.kernel_v2_cert.allows_lean_0ax_export,
-      item.leanExport,
-      `Preset ${item.id} 0-ax Lean export gate mismatch`,
+      res.source_analysis.pure_s1_theorem,
+      item.pureS1,
+      `Preset ${item.id} pure-S1 source analysis mismatch`,
     );
+    assertHonestKernelState(doc, res, item.id);
 
     // Verify lossless sequential `commit_delta` digest chain & FrameAssertion across 100% of glyphs
     for (let i = 0; i < res.transitions.length; i += 1) {
@@ -268,13 +324,16 @@ function runFiveGenresAndTimeTravelChecks(html, kangxiSpec) {
 
   doc.getElementById('w4-preset-c18').dispatch('click');
   const c18Res = ctrl.state.sessionResult;
-  assert.equal(c18Res.kernel_v2_cert.uses_host_analysis, true);
-  assert.equal(c18Res.kernel_v2_cert.lean4_export_error, 'E-EXPORT-HOST-AXIOMS');
+  assert.equal(c18Res.source_analysis.uses_host_analysis, true);
+  assert.equal(c18Res.source_analysis.host_analysis_block, 'E-EXPORT-HOST-AXIOMS');
   const guituText18 = doc.collectText(doc.getElementById('w4-guitu-panel'));
   assert.ok(guituText18.includes('uses_host_analysis=true') && guituText18.includes('E-EXPORT-HOST-AXIOMS'));
   assert.ok(guituText18.includes('Dao.Analysis.Dynamics.smoothStepDescent'));
   doc.getElementById('w4-export-lean-btn').dispatch('click');
-  assert.ok(doc.getElementById('w4-lean-out').textContent.includes('E-EXPORT-HOST-AXIOMS'));
+  const leanOut18 = doc.getElementById('w4-lean-out').textContent;
+  assert.ok(leanOut18.includes('E-EXPORT-HOST-AXIOMS'));
+  assert.ok(leanOut18.includes(CHECKED_EXPORT_PATH), 'Lean pane must point to the command-line checked export');
+  assert.ok(!/theorem\s|True\.intro|:=/.test(leanOut18), 'Lean pane must not show any exported theorem');
 
   // Verify Turing step axis & fuel exhaustion on `更相减损运` (c08)
   doc.getElementById('w4-preset-c08').dispatch('click');
@@ -871,14 +930,10 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   const res = ctrl.loadPreset('c01');
   assert.equal(op10Called, true, 'Controller must invoke Op 10 when WASM client is active');
   assert.equal(res.engine_mode, 'LIVE_SEED_WASM');
-  console.log('PASS [5/6] WASM Op 10 dual-mode client adapter & 1-bit DCERT\\x02 tamper UI check');
-
-  // 1-bit certificate tamper UI button check
-  doc.getElementById('w4-tamper-cert-btn').dispatch('click');
-  assert.ok(
-    doc.collectText(doc.getElementById('w4-kernel-v2-panel')).includes('E-CERT-PRECOND-MISMATCH'),
-    '1-bit cert tamper test must trigger fail-closed rejection badge',
-  );
+  // The adapter claiming '实时核验' in its verdict must not turn into a kernel-checked state.
+  assertHonestKernelState(doc, res, 'c01 (mock op 10)');
+  assert.equal(doc.getElementById('w4-tamper-cert-btn'), null, 'Fixed-result tamper button must be gone');
+  console.log('PASS [5/6] WASM Op 10 dual-mode client adapter; kernel state stays not-checked');
 
   // 2. Optional live WASM binary verification if `daoli_seed_wasm.wasm` is already present
   const wasmPath = SEED_WASM_CANDIDATES.find((p) => existsSync(p));
@@ -895,6 +950,7 @@ async function runWasmAdapterAndLiveBinaryChecks(html, kangxiSpec) {
   for (const presetKey of Object.keys(WEN4_PRESETS)) {
     const liveRes = liveCtrl.loadPreset(presetKey);
     assert.equal(liveRes.engine_mode, 'LIVE_SEED_WASM');
+    assertHonestKernelState(liveDoc, liveRes, `live ${presetKey}`);
     assert.ok(liveRes.transitions.length > 0, `Live WASM preset ${presetKey} returned 0 frames`);
     // Time-travel scrub first & last glyph frames under live WASM
     liveCtrl.selectGlyphIndex(0);
@@ -971,6 +1027,7 @@ async function main() {
   const slotAtlasSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'slot_fiber_atlas.json'), 'utf8'));
   const compoundSpec = JSON.parse(readFileSync(path.join(SPEC_DIR, 'compound_dynamics_v1.json'), 'utf8'));
   runFiveGenresAndTimeTravelChecks(html, kangxiSpec);
+  runProofBodyDeletionChecks(html, kangxiSpec);
   runZoomSpanAndAlphaInvarianceChecks(html, kangxiSpec);
   runRadicalLensAndTamperIsolationChecks(html, kangxiSpec);
   runFourScaleCompoundLensAndIsolationChecks(html, kangxiSpec, slotAtlasSpec, compoundSpec);
