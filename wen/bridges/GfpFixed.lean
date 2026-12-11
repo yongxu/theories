@@ -20,7 +20,7 @@ back; `daoFromWenPair` below derives it from the two Wen laws together (checked 
 transport check; not a grade of its own).
 
 Wen side: `wen/wen-native/00_c0_bootstrap.wenz`, unit `C2-PERSIST-FP` (same laws in
-`wen/wen-core/00_c0_bootstrap.wenc`), exported into `WenCone.gfp_unfold` and `WenCone.gfp_fold`,
+`wen/wen-core/01_c1_four_laws.wenc`), exported into `WenCone.gfp_unfold` and `WenCone.gfp_fold`,
 each with its own `MonotoneOp`, `Gfp`, `And`, `Exists` (data bridges `GfpUnfold.*`, `GfpFold.*`).
 Dao side: `formal/Dao/Core/Persistence.lean`.
 -/
@@ -117,7 +117,7 @@ def spec : Spec where
   wenEn := "gfp_unfold"
   wenUnit := "C2-PERSIST-FP"
   wenFile := "wen/wen-native/00_c0_bootstrap.wenz"
-  wenCoreFile := "wen/wen-core/00_c0_bootstrap.wenc"
+  wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.gfp_unfold.DaoliKernelV2Export.gfp_unfold
   daoThm := ``Dao.Core.Persistence.gfpFixed
   daoFile := "formal/Dao/Core/Persistence.lean"
@@ -218,7 +218,7 @@ def spec : Spec where
   wenEn := "gfp_fold"
   wenUnit := "C2-PERSIST-FP"
   wenFile := "wen/wen-native/00_c0_bootstrap.wenz"
-  wenCoreFile := "wen/wen-core/00_c0_bootstrap.wenc"
+  wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.gfp_fold.DaoliKernelV2Export.gfp_fold
   daoThm := ``Dao.Core.Persistence.gfpFixed
   daoFile := "formal/Dao/Core/Persistence.lean"
