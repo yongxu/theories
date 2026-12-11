@@ -304,7 +304,7 @@ pub fn kind_name(d: &DeclV2) -> &'static str {
     }
 }
 
-fn level(l: &KLevel) -> Result<WLevel, Construct> {
+pub(crate) fn level(l: &KLevel) -> Result<WLevel, Construct> {
     // Levels are small; their depth is bounded by the kernel's own checks.
     Ok(match l {
         KLevel::Zero => WLevel::Zero,

@@ -13,6 +13,7 @@
 //! * [`measure`]: the whole measurement — prelude sections and one group per file (each group
 //!   split into a pure unit and a walled unit), the second key, faithfulness, the classical
 //!   skin. Each file is ported twice: strictly, and with precondition headers set aside.
+//! * [`shapes`]: the family collision inventory across both libraries and the native legacy migration rows.
 //! * [`report`]: `wen/spec/elab_native_ledger.json` and the tables in `tests/data/`.
 //!
 //! Faithfulness ("comes back identical") covers every aspect in [`measure::ASPECTS`]: the
@@ -27,5 +28,6 @@ pub mod corpus;
 pub mod measure;
 pub mod port;
 pub mod report;
+pub mod shapes;
 pub mod translate;
 pub mod util;
