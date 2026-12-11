@@ -247,6 +247,10 @@ pub struct VerifiedTheoremArtifact {
     pub sha256: [u8; 32],
     /// True iff any dependency in the theorem's transitive cone uses a `HostAnalysisBridge` (`归图`).
     pub uses_host_analysis: bool,
+    /// The kernel's pure badge (`VerifiedCertV2::is_pure_badge`): pure `理 [S1]` taint and no
+    /// `HostAnalysisBridge` or uninhabited bridge in the cone. Decide "pure" with this, never
+    /// with `wall_taint.is_pure_s1()` alone (a `归图` cone has pure taint).
+    pub pure_badge: bool,
     /// Present iff `wall_taint.is_pure_s1()` and zero `HostAnalysisBridge` in cone — `import Init` zero-axiom Lean 4 export.
     pub lean4_source: Option<String>,
     /// Present when strict `import Init` export failed closed (e.g., `"E-EXPORT-HOST-AXIOMS"` on `归图`).
@@ -2941,6 +2945,8 @@ impl Elaborator {
             &mut verify_budget2,
         )?;
 
+        // Export is decided by taint, not by the pure badge: a `归图` cone has pure taint and is exported
+        // with its anchors below, but its artifact carries `pure_badge == false`.
         // Pure `理 [S1]` theorems export directly to `import Init` unless their cone uses `HostAnalysisBridge` (`归图`),
         // in which case strict `export_v2_to_lean4` fails closed with `E-EXPORT-HOST-AXIOMS` (`P-GUITU-HONEST`) and
         // `export_v2_with_analysis_imports` produces the anchored `Dao.Analysis.*` Lean 4 source.
@@ -2980,6 +2986,7 @@ impl Elaborator {
             goal_frame,
             sha256: verified.sha256,
             uses_host_analysis: verified.uses_host_analysis,
+            pure_badge: verified.is_pure_badge(),
             lean4_source,
             lean4_export_error,
             analysis_lean4_source,

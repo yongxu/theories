@@ -873,6 +873,10 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 |---|---|---|---|
 | 1 | `dbc4101949` | `ImpermanentBecoming.chaoticFiberSplitRefutesCert` 原名原陈述，证明改为对孪生 `IntersubjectiveField.emergentNodeSplitRefutesClosedCert` 的一次应用，摘掉重复的 pillar 与 refines 标签；`Core.lean` 快照少两条（Core 100 / 58，全树 207 / 108） | 聚焦构建三个模块；架构门；静态门 9 过 8（`root_entries` 环境红） |
 | 2 | `885643d23a` | 三个新的 Rank 0 模块，零公理，不带任何 pillar / refines 标签：`Dao.Core.JointKernel`（中心，落在已有的 `BestSound` 上）、`Dao.Core.Unit`（`Triple`、`Triple.body`、`ZiCore`、`AsWhole`）、`Dao.Core.LandedCatch`（上岸渔获的渔场）。`Core.lean` 只加 import 与模块名，快照不变；`Test/Axioms.lean` 登记了三个模块与 22 条 `#print axioms` 抽查 | 各新模块与 `Dao.Core` 的聚焦构建（每个只编译自己）；新加的 22 条抽查在只导入新模块的草稿里通过；346 个新常量零公理（四条 `injEq` 用 `propext`，扫描允许）；架构门；静态门 9 过 8。**`Dao.Test.Axioms` 已登记、未编译，留到阶段末；届时需重编 1 个模块** |
+| 5 | `f37435824a` | `Dao.Core.MarginTransfer`（22 条定理）：`PaidFromMargin`、`offsetUsedBreaches` 及核形式 `blindSafetyLeavesOffset`；两个界限作为定理落下（`oneShotNothingForgone`：偏移 3 而无所放弃；`ringsHistoriesApart`：比对的是端点不是历史）；`reachLiftIffLooksAliveInvariant`、`looksAliveOutNotInvariant`；`unreadIffFiberLift`；`noExit`（库里此前没有）。名字与注释里不用"代价" | 在克隆了 `.lake` 的 worktree 里聚焦构建（只编译自己与 barrel）；新模块 78 个常量零公理；架构门；独立审读后合入；合入后在主检出重建通过 |
+| 4 | `9c877bd2d5` | `Dao.Core.MacroUnit`（41 条定理）：`FramedWeb` 扩展 `CoupledZiWeb`，多一个 `frame`；`webMacroKernel`（窗精确、汇总预算、局部步可粘合 ⇒ 宏观与联合两侧"底线且能走"的核相等）；四个反模型（P1 的两个字段各一、P2、P3）；正面的网 `exchangeWeb`；`macroZiBasinDescends` 等把现有 `ziComposeEmergesMacroZi` 与修复后的陈述联系起来 | 同上；独立审读的两点保留意见见 12.5 |
+| 3 | `1f769360d8` | `Dao.Core.LivingUnit`（两站点单元：`stationCore` 种子 (2,0)，`stationBodyIff`、`stationWindowLossy`、`stationGuardKept`、`stationRunsForever`、`stationAsWhole`、`stationLevels`；一般引理 `bodyLives`、`bodyOfLiveKernel`）；三条现有定理的 `Gfp` 一半改为 `SoundFor.withinBest` 的一次应用（原名原陈述，净减 13 行，重建 4 个模块）；`LandedCatch` 把渔季变成参数（`seasonBodyInhabitedIff`、`admittedStartsOutsideBody`） | 同上；审读的一处较大问题已在落库前改掉，见 12.5 |
+
 
 第 2 笔里现在**在库里**的（名字以库为准）：`KnowsAlways`；`withJumps`、`JointKernel`、`jointKernelCert`、`jointKernelLargest`；`fourLevels`；`jointKernelIffObservedKernel`；`ReachLift` 与 `reachLiftIffReadableKernelsClosed`；`RecallLift` 与 `knowsAlwaysIsJointIff`；带进展的 `readableLiveKernelsIff`、`jointLiveToObservedLive`、`jointLiveIffObservedLive`、`observedLiveNotJointLive`；分开各层的 `fourSeparates`、`sixSeparates`；`closureStepIffReach`；第一轮的 `m5` 以 `localExactKernelIff` 之名作为 `localExactIffTraceExact` 的推论落下；把中心接到 `BestSound` 上的 `jointKernelIffBestSound`、`knowsAlwaysIffBestSound`；`FiberLift` 及 `Triple.bodyIffOuter`；渔场的安全产量、期限 iff、4 与 7 两座湖的全部事实。
 
@@ -890,9 +894,20 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 
 **没有可改证的现有定理。** 七个叶子与近叶子模块里，没有一条定理在同一个核上同时用到步关系与窗，所以没有一条是这次落下之物的应用；`Unit` 里以 `example` 记下了哪些已有陈述是两条证书引理的实例。另有一笔现成的减法，用的是**已有的** `SoundFor.withinBest`：`coupledFeedbackPreservesHostGfp`、`faithfulFieldImageGuidesViableAction`、`monopolarFlowExhaustsWhileConjugateCycles` 三条的 `Gfp` 一半都是它的单行应用。
 
+### 12.5 第 3–5 笔核出来的（2026-12-11 下午，由协调线的工作流落库）
+
+这三笔不在原会话里做：各在自己的 worktree 里，克隆一份 `.lake`（写时复制，约 15 秒），实现后由一位独立的读者只读审阅，再由协调线串行合入公共文件。`Dao.Test.Axioms` 头注计数现为 28 / 27；它仍是已登记、未编译。
+
+- **活着的子，能展示什么、不能展示什么。** 两站点单元的身含起点、每一步都改变读数、永不停。审读指出初稿的"窗有损"与"守卫非常值"各在载体的不同不变块里成立（汇总储量守恒，起点所在的块上窗是单射、守卫恒真），只是字面上同时成立。落库的版本把种子换成 (2,0)，并把窗有损陈述为"身里、且在种子自己的运行上，有两个不同的状态读数相同"。它**展示不了可以失去的守卫**：守卫被每一步保持、在每条纤维上恒定，所以四层在它上面重合（`stationLevels`）。一个身严格小于活守卫、且在同一连通块上的子，仍欠。
+- **12.2 关于渔场的那句话要改准。** 对 4 尾与 7 尾两座湖：身非空当且仅当渔季不超过 1 或恰为 4（`seasonBodyInhabitedIff`）。渔季不超过 1 时两座湖都伤不到，守卫恒真；4 既是小湖的尾数也是大湖的安全产量，这些陈述分不开两种读法，对别的湖没有断言。
+- **宏观子定理是一条装配引理。** 按本稿 3.2 的标准：第一个 iff 只用 P1，第二个只用 P2 与 P3，每个前提都只通过它的抽象推论进入。正面的网 `exchangeWeb` 上读数不动（唯一的动作守恒总量），守卫不做功。库里还没有一张满足三条前提、读数会动、守卫非常值的网。P1 的 floor 字段、P3 的 `atlasLocal` 与 `merge` 字段没有各自的反模型。9.8 说 P2 的底线不变来自 `floorInvariantByDual`，库里没有这条，落库的证明用的是已有的 `ziRetentiveReplenishPreservesFloor`。
+- **余量转移。** `offsetUsedBreaches` 是模块里唯一不止一步的陈述；模块里没有"每个前提不可去"的反模型（11.5 的 `evaporationBreaksTransfer` 系在渔场上，按任务未落）。`Unread` 是 `unreadCourse` 的前提，不是 `lockedStays` 的；本稿 11.8 与 12.3 第 5 条里的说法以此为准。`unreadIffFiberLift` 对固定的一位调度成立，锁的实际进程是混合调度，库里没有东西用到这条接缝。
+
 ### 12.3 还欠的，按建议的先后
 
 每一笔照旧：新内容进新模块；动 `formal/Dao/Core.lean`、`Test/Axioms.lean`、锚点登记表之前告知主管线一句；聚焦构建经串行锁一次一个；任何会编译"导入 Mathlib 的模块"的构建留到阶段末。
+
+（第 3、4、5 笔已落库，见 12.1 与 12.5；下面保留原文以备对照。）
 
 3. **一个活着的子 + 一笔减法。** 两站点单元落进 `Dao.Core.Unit` 旁的新模块（或并入），三条性质各一条定理，加它在四层里的位置；上面那三条 `Gfp` 一半改由 `SoundFor.withinBest` 证明（原名原陈述；所在模块 `CompoundDynamics` 是叶子，`IntersubjectiveField` 与 `ImpermanentBecoming` 是近叶子，级联至多三四个 Core 模块）。顺带把 12.2 里三处只手算过的情形证掉或删掉。
 4. **宏观子的修复**（9.8）：`frame` 作为新结构或新名字下的扩展，不改 `CoupledZiWeb` 现有字段；`webMacroKernel` 连同每个前提的反模型（`steeredWeb`、`leakWeb`、`twistedRingWeb`）与正面的网（`exchangeWeb`）。材料在 `round2/lean/build-MacroUnit.lean`，需按库里已落的名字改写。

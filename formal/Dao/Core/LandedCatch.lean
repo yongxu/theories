@@ -22,7 +22,8 @@ states, for every process and for the windows "catch" and "catch with the moored
 (`catchBodyEmpty`, `catchMooredBodyEmpty`). On the carrier of the states reachable from the two
 admitted lakes it is exactly the set of states with catch `4`: the large lake once its season has
 ended (`admittedBodyIff`). There the window is lossy, the guard is not constant, and of the three
-inclusions of `JointKernel.fourLevels` only the first is strict (`admittedLevels`).
+inclusions of `JointKernel.fourLevels` only the first is strict (`admittedLevels`). Over every
+season `H` the body there is inhabited exactly when `H ≤ 1` or `H = 4` (`seasonBodyInhabitedIff`).
 
 The kernels used are the standard theory of knowledge and time over a transition system,
 formalised with strictly `#[]` axioms; no new mathematics is claimed. The module does not say
@@ -537,6 +538,12 @@ theorem plantAudit {H B : Nat} {x : State} (pos : 0 < B)
   exact inv.reach path
     ⟨Nat.zero_add B, Nat.zero_le H, Nat.le_trans pos (Nat.le_of_eq (Nat.zero_add B).symm)⟩
 
+/-- `P` has every step of the closed loop under `raw` and only steps of the plant, season `H`. At
+season `4` this is `Between` by definition. -/
+def BetweenAt (H : Nat) (P : Process State Act) : Prop :=
+  (∀ s a t, (fleet H raw).step s a t → P.step s a t) ∧
+  (∀ s a t, P.step s a t → (plant H).step s a t)
+
 /-- `P` has every step of the closed loop under `raw` and only steps of the plant, season `4`. -/
 def Between (P : Process State Act) : Prop :=
   (∀ s a t, (fleet 4 raw).step s a t → P.step s a t) ∧
@@ -565,14 +572,62 @@ def onAdmitted (P : Process State Act) : Process {x : State // Admitted P x} Act
 def admittedUnit (P : Process State Act) : Triple {x : State // Admitted P x} Act Nat :=
   ⟨onAdmitted P, fun x => catchCount x.1, fun x => Healthy x.1⟩
 
-theorem admittedPlant {P : Process State Act} (h : Between P) {x : State}
-    (hx : Admitted P x) : Admitted (plant 4) x :=
+/-- A state admitted under a process between the closed loop and the plant at season `H` is
+admitted under the plant. -/
+theorem admittedPlantAt {H : Nat} {P : Process State Act} (h : BetweenAt H P) {x : State}
+    (hx : Admitted P x) : Admitted (plant H) x :=
   hx.elim (fun r => Or.inl (Reach.map (f := fun a => a) h.2 r))
     (fun r => Or.inr (Reach.map (f := fun a => a) h.2 r))
 
+/-- Every state admitted under the plant at season `H` has catch at most `H` and at most `6`. -/
+theorem admittedCatchBound {H : Nat} {x : State} (hx : Admitted (plant H) x) :
+    catchCount x ≤ H ∧ catchCount x ≤ 6 :=
+  hx.elim
+    (fun r =>
+      have log := plantAudit (Nat.zero_lt_succ 3) r
+      ⟨log.2.1, Nat.le_of_succ_le_succ (Nat.le_trans log.2.2
+        (Nat.le_trans (Nat.le_of_eq log.1) (Nat.le_add_left 4 3)))⟩)
+    (fun r =>
+      have log := plantAudit (Nat.zero_lt_succ 6) r
+      ⟨log.2.1, Nat.le_of_succ_le_succ (Nat.le_trans log.2.2 (Nat.le_of_eq log.1))⟩)
+
+/-- At every season `H`: an admitted state whose catch plus three is at most its ledger is
+`Healthy` and has a step of `P` to an admitted state. -/
+theorem liveOfReserveAt {H : Nat} {P : Process State Act} (h : BetweenAt H P) (s : State)
+    (hs : Admitted P s) (bound : catchCount s + 3 ≤ ledger s) :
+    (admittedUnit P).liveGuard ⟨s, hs⟩ := by
+  cases s with
+  | fishing r n =>
+    have hr : 3 ≤ r := leOfAddLeAddLeft bound
+    cases r with
+    | zero => exact absurd hr (Nat.not_succ_le_zero 2)
+    | succ r₁ =>
+      cases r₁ with
+      | zero => exact absurd (Nat.le_of_succ_le_succ hr) (Nat.not_succ_le_zero 1)
+      | succ r₂ =>
+        cases Nat.lt_or_ge n H with
+        | inl lt =>
+          have st : P.step (fishing (r₂+2) n) haul (fishing (r₂+1) (n+1)) :=
+            h.1 _ _ _ (Step.land r₂ n lt rfl :
+              Step H raw (fishing (r₂+2) n) haul (fishing (r₂+1) (n+1)))
+          exact ⟨Nat.le_add_left 2 r₂, haul, ⟨fishing (r₂+1) (n+1), hs.step st⟩, st⟩
+        | inr ge =>
+          have st : P.step (fishing (r₂+2) n) close (moored (r₂+1) n) :=
+            h.1 _ _ _ (Step.tieUp (r₂+1) n (Or.inr (Or.inl ge)) :
+              Step H raw (fishing (r₂+2) n) close (moored (r₂+1) n))
+          exact ⟨Nat.le_add_left 2 r₂, close, ⟨moored (r₂+1) n, hs.step st⟩, st⟩
+  | moored r n =>
+    have hr : 3 ≤ r + 1 := leOfAddLeAddLeft bound
+    have st : P.step (moored r n) idle (moored r n) :=
+      h.1 _ _ _ (Step.rest r n : Step H raw (moored r n) idle (moored r n))
+    exact ⟨Nat.le_of_succ_le_succ hr, idle, ⟨moored r n, hs⟩, st⟩
+
+theorem admittedPlant {P : Process State Act} (h : Between P) {x : State}
+    (hx : Admitted P x) : Admitted (plant 4) x :=
+  admittedPlantAt h hx
+
 theorem admittedCatchLe {x : State} (hx : Admitted (plant 4) x) : catchCount x ≤ 4 :=
-  hx.elim (fun r => (plantAudit (Nat.zero_lt_succ 3) r).2.1)
-    (fun r => (plantAudit (Nat.zero_lt_succ 6) r).2.1)
+  (admittedCatchBound hx).1
 
 theorem admittedSeasonEnd {x : State} (hx : Admitted (plant 4) x) (hc : catchCount x = 4) :
     catchCount x + 3 ≤ ledger x :=
@@ -585,37 +640,14 @@ theorem admittedSeasonEnd {x : State} (hx : Admitted (plant 4) x) (hc : catchCou
       (plantAudit (Nat.zero_lt_succ 6) r).1.symm
       (Eq.subst (motive := fun k => k + 3 ≤ 7) hc.symm (Nat.le_refl 7)))
 
+set_option linter.unusedVariables false in
 /-- An admitted state with catch at most `4` and catch plus three at most its ledger is `Healthy`
-and has a step of `P` to an admitted state. -/
+and has a step of `P` to an admitted state. The bound `le` is not needed: this is
+`liveOfReserveAt` at season `4`. -/
 theorem liveOfReserve {P : Process State Act} (h : Between P) (s : State) (hs : Admitted P s)
     (le : catchCount s ≤ 4) (bound : catchCount s + 3 ≤ ledger s) :
-    (admittedUnit P).liveGuard ⟨s, hs⟩ := by
-  cases s with
-  | fishing r n =>
-    have hr : 3 ≤ r := leOfAddLeAddLeft bound
-    cases r with
-    | zero => exact absurd hr (Nat.not_succ_le_zero 2)
-    | succ r₁ =>
-      cases r₁ with
-      | zero => exact absurd (Nat.le_of_succ_le_succ hr) (Nat.not_succ_le_zero 1)
-      | succ r₂ =>
-        have hn : n ≤ 4 := le
-        cases Nat.lt_or_eq_of_le hn with
-        | inl lt =>
-          have st : P.step (fishing (r₂+2) n) haul (fishing (r₂+1) (n+1)) :=
-            h.1 _ _ _ (Step.land r₂ n lt rfl :
-              Step 4 raw (fishing (r₂+2) n) haul (fishing (r₂+1) (n+1)))
-          exact ⟨Nat.le_add_left 2 r₂, haul, ⟨fishing (r₂+1) (n+1), hs.step st⟩, st⟩
-        | inr eq =>
-          have st : P.step (fishing (r₂+2) n) close (moored (r₂+1) n) :=
-            h.1 _ _ _ (Step.tieUp (r₂+1) n (Or.inr (Or.inl (Nat.le_of_eq eq.symm))) :
-              Step 4 raw (fishing (r₂+2) n) close (moored (r₂+1) n))
-          exact ⟨Nat.le_add_left 2 r₂, close, ⟨moored (r₂+1) n, hs.step st⟩, st⟩
-  | moored r n =>
-    have hr : 3 ≤ r + 1 := leOfAddLeAddLeft bound
-    have st : P.step (moored r n) idle (moored r n) :=
-      h.1 _ _ _ (Step.rest r n : Step 4 raw (moored r n) idle (moored r n))
-    exact ⟨Nat.le_of_succ_le_succ hr, idle, ⟨moored r n, hs⟩, st⟩
+    (admittedUnit P).liveGuard ⟨s, hs⟩ :=
+  liveOfReserveAt h s hs bound
 
 theorem seasonEndClosed {P : Process State Act} (h : Between P) {s t : State} {a : Act}
     (st : P.step s a t) (hc : catchCount s = 4) : catchCount t = 4 := by
@@ -789,5 +821,136 @@ theorem admittedNotAsWhole {P : Process State Act} (h : Between P) :
   obtain ⟨ask, edge⟩ := hSome
   exact Nat.not_succ_le_self 1
     ((healthyIffRecruiting (fishing 1 3)).mpr (actualLanding edge).2.1)
+
+/-! ## 7. The body by season
+
+`Between` fixes the season at `4`. For every season `H` and every `P` with `BetweenAt H P`, the
+unit on the states reachable from the lakes of `4` and `7` breeders has an inhabited body if and
+only if `H ≤ 1` or `H = 4` (`seasonBodyInhabitedIff`). For `H ≤ 1` the guard holds on every such
+state and the body is all of them (`shortSeasonBodyAll`); for every other `H ≠ 4` the body is
+empty (`seasonBodyEmpty`). The numerals belong to the lakes of `4` and `7`: at `H = 4` the season
+equals the small lake's size, and `4` is also the large lake's best safe catch (`bestSafeIff`);
+these statements do not separate the two, and no claim is made for other lake sizes. At season
+`4` neither start is in the body (`admittedStartsOutsideBody`).
+-/
+
+/-- A state reached from the small lake under `raw` is admitted under `P`. -/
+theorem admittedOfSmall {H : Nat} {P : Process State Act} (h : BetweenAt H P) {x : State}
+    (r : Reach (fleet H raw) (fishing 4 0) x) : Admitted P x :=
+  Or.inl (Reach.map (f := fun a => a) h.1 r)
+
+/-- A state reached from the large lake under `raw` is admitted under `P`. -/
+theorem admittedOfLarge {H : Nat} {P : Process State Act} (h : BetweenAt H P) {x : State}
+    (r : Reach (fleet H raw) (fishing 7 0) x) : Admitted P x :=
+  Or.inr (Reach.map (f := fun a => a) h.1 r)
+
+/-- For a season `H ≤ 1`, every admitted state is `Healthy` and in the body: both starts are in
+it, and the guard is constant on the admitted states. -/
+theorem shortSeasonBodyAll {H : Nat} {P : Process State Act} (h : BetweenAt H P) (hH : H ≤ 1)
+    (x : {x : State // Admitted P x}) :
+    (admittedUnit P).body x ∧ (admittedUnit P).guard x :=
+  have reserve : ∀ y : {x : State // Admitted P x}, catchCount y.1 + 3 ≤ ledger y.1 := fun y =>
+    have cap : catchCount y.1 + 3 ≤ 4 :=
+      Nat.add_le_add_right (Nat.le_trans (admittedCatchBound (admittedPlantAt h y.2)).1 hH) 3
+    (admittedPlantAt h y.2).elim
+      (fun r => Nat.le_trans cap (Nat.le_of_eq (plantAudit (Nat.zero_lt_succ 3) r).1.symm))
+      (fun r => Nat.le_trans cap
+        (Nat.le_trans (Nat.le_add_left 4 3)
+          (Nat.le_of_eq (plantAudit (Nat.zero_lt_succ 6) r).1.symm)))
+  have inBody : (admittedUnit P).body x :=
+    (admittedUnit P).bodyLargest (K := fun _ => True)
+      ⟨fun y _ => liveOfReserveAt h y.1 y.2 (reserve y), fun _ _ _ _ _ => True.intro⟩
+      (fun _ _ _ _ => True.intro) x True.intro
+  ⟨inBody, (liveOfReserveAt h x.1 x.2 (reserve x)).1⟩
+
+/-- For a season `H ≥ 2` other than `4`, the body is empty. -/
+theorem seasonBodyEmpty {H : Nat} {P : Process State Act} (h : BetweenAt H P) (two : 2 ≤ H)
+    (ne : H ≠ 4) (x : {x : State // Admitted P x}) : ¬ (admittedUnit P).body x := by
+  intro hx
+  have cert := (admittedUnit P).bodyCert
+  let D : State → Prop := fun s => ∃ hs : Admitted P s, (admittedUnit P).body ⟨s, hs⟩
+  have dRaw : ∀ {s t : State} {a : Act}, (fleet H raw).step s a t → D s → D t :=
+    fun {s t a} st ⟨hs, hb⟩ =>
+      have st' := h.1 s a t st
+      ⟨hs.step st', cert.1.closed ⟨s, hs⟩ a ⟨t, hs.step st'⟩ st' hb⟩
+  have dHealthy : ∀ {s : State}, D s → Healthy s :=
+    fun {s} ⟨hs, hb⟩ => (cert.1.within ⟨s, hs⟩ hb).1
+  have dFibre : ∀ {t : State}, Admitted P t → catchCount t = catchCount x.1 → D t :=
+    fun {t} ht e => ⟨ht, cert.2 x hx ⟨t, ht⟩ e.symm⟩
+  have bad13 : ¬ Healthy (fishing 1 3) := Nat.not_succ_le_self 1
+  have bad16 : ¬ Healthy (fishing 1 6) := Nat.not_succ_le_self 1
+  have badM : ∀ n, ¬ Healthy (moored 1 n) := fun _ => Nat.not_succ_le_self 1
+  -- the small lake under `raw`
+  have s22Dead : D (fishing 2 2) → False := fun d =>
+    match Nat.lt_or_ge 2 H with
+    | .inl lt => bad13 (dHealthy (dRaw (Step.land 0 2 lt rfl :
+        Step H raw (fishing 2 2) haul (fishing 1 3)) d))
+    | .inr ge => badM 2 (dHealthy (dRaw (Step.tieUp 1 2 (Or.inr (Or.inl ge)) :
+        Step H raw (fishing 2 2) close (moored 1 2)) d))
+  have s31Dead : D (fishing 3 1) → False := fun d =>
+    s22Dead (dRaw (Step.land 1 1 (Nat.lt_of_lt_of_le (Nat.lt_succ_self 1) two) rfl :
+      Step H raw (fishing 3 1) haul (fishing 2 2)) d)
+  have s40Dead : D (fishing 4 0) → False := fun d =>
+    s31Dead (dRaw (Step.land 2 0 (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) two) rfl :
+      Step H raw (fishing 4 0) haul (fishing 3 1)) d)
+  -- the large lake under `raw`, for a season of at least `5`
+  have l25Dead : 5 ≤ H → D (fishing 2 5) → False := fun _ d =>
+    match Nat.lt_or_ge 5 H with
+    | .inl lt => bad16 (dHealthy (dRaw (Step.land 0 5 lt rfl :
+        Step H raw (fishing 2 5) haul (fishing 1 6)) d))
+    | .inr ge => badM 5 (dHealthy (dRaw (Step.tieUp 1 5 (Or.inr (Or.inl ge)) :
+        Step H raw (fishing 2 5) close (moored 1 5)) d))
+  have l34Dead : 5 ≤ H → D (fishing 3 4) → False := fun five d =>
+    l25Dead five (dRaw (Step.land 1 4 five rfl :
+      Step H raw (fishing 3 4) haul (fishing 2 5)) d)
+  have bound := admittedCatchBound (admittedPlantAt h x.2)
+  have go : ∀ n, catchCount x.1 = n → False := fun n hn =>
+    match n, hn with
+    | 0, e => s40Dead (dFibre (admittedOfSmall h (Reach.refl _ _)) e.symm)
+    | 1, e => s31Dead (dFibre (admittedOfSmall h (haulPrefix H raw 4 1 2
+        (e ▸ bound.1) (fun _ _ => rfl) rfl)) e.symm)
+    | 2, e => s22Dead (dFibre (admittedOfSmall h (haulPrefix H raw 4 2 1
+        (e ▸ bound.1) (fun _ _ => rfl) rfl)) e.symm)
+    | 3, e => bad13 (dHealthy (dFibre (admittedOfSmall h (haulPrefix H raw 4 3 0
+        (e ▸ bound.1) (fun _ _ => rfl) rfl)) e.symm))
+    | 4, e =>
+      have four : 4 ≤ H := e ▸ bound.1
+      l34Dead (Nat.lt_of_le_of_ne four (fun e' => ne e'.symm))
+        (dFibre (admittedOfLarge h (haulPrefix H raw 7 4 2 four (fun _ _ => rfl) rfl)) e.symm)
+    | 5, e =>
+      have five : 5 ≤ H := e ▸ bound.1
+      l25Dead five
+        (dFibre (admittedOfLarge h (haulPrefix H raw 7 5 1 five (fun _ _ => rfl) rfl)) e.symm)
+    | 6, e => bad16 (dHealthy (dFibre (admittedOfLarge h (haulPrefix H raw 7 6 0
+        (e ▸ bound.1) (fun _ _ => rfl) rfl)) e.symm))
+    | k+7, e => Nat.not_succ_le_self 6
+        (Nat.le_trans (Nat.le_add_left 7 k) (e ▸ bound.2))
+  exact go _ rfl
+
+/-- For every season `H` and every `P` between the closed loop under `raw` and the plant, the
+unit on the states reachable from the lakes of `4` and `7` breeders has an inhabited body if and
+only if `H ≤ 1` or `H = 4`. -/
+theorem seasonBodyInhabitedIff {H : Nat} {P : Process State Act} (h : BetweenAt H P) :
+    (∃ x, (admittedUnit P).body x) ↔ H ≤ 1 ∨ H = 4 :=
+  ⟨fun ⟨x, hx⟩ =>
+     match Nat.lt_or_ge H 2 with
+     | .inl lt => Or.inl (Nat.le_of_lt_succ lt)
+     | .inr ge =>
+       match Nat.decEq H 4 with
+       | isTrue e => Or.inr e
+       | isFalse ne => absurd hx (seasonBodyEmpty h ge ne x),
+   fun hH => hH.elim
+     (fun short => ⟨⟨fishing 4 0, Or.inl (Reach.refl _ _)⟩,
+       (shortSeasonBodyAll h short _).1⟩)
+     (fun e => by
+       subst e
+       exact admittedBodyInhabited h)⟩
+
+/-- At season `4` neither admitted start is in the body. -/
+theorem admittedStartsOutsideBody {P : Process State Act} (h : Between P) :
+    ¬ (admittedUnit P).body ⟨fishing 4 0, Or.inl (Reach.refl _ _)⟩ ∧
+    ¬ (admittedUnit P).body ⟨fishing 7 0, Or.inr (Reach.refl _ _)⟩ :=
+  ⟨fun hb => Nat.noConfusion ((admittedBodyIff h _).mp hb),
+   fun hb => Nat.noConfusion ((admittedBodyIff h _).mp hb)⟩
 
 end Dao.Core.LandedCatch

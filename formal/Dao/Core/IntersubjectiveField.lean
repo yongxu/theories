@@ -342,14 +342,8 @@ theorem faithfulFieldImageGuidesViableAction {S : Type u} {Act : Type v} {Img : 
     {s : S} (hs : K s) :
     Gfp (guardBoxOp (fun x x' => x' = A.step x (A.pol (A.img x))) Viable) s ∧
     (∀ t : Nat, Viable (guidedIter A t s)) := by
-  have hClosedRel : Closed (fun x x' => x' = A.step x (A.pol (A.img x))) K := by
-    intro x hx x' hEq
-    exact hEq ▸ hStepClosed x hx
-  have hPost : PostFixed (guardBoxOp (fun x x' => x' = A.step x (A.pol (A.img x))) Viable) K :=
-    (postFixedGuardBoxOpIff (fun x x' => x' = A.step x (A.pol (A.img x))) Viable K).mpr
-      ⟨hWithin, hClosedRel⟩
   have hGfp : Gfp (guardBoxOp (fun x x' => x' = A.step x (A.pol (A.img x))) Viable) s :=
-    gfpGreatest hPost s hs
+    SoundFor.withinBest ⟨fun x hx _ hEq => hEq ▸ hStepClosed x hx, hWithin⟩ s hs
   have hIterK : ∀ t : Nat, ∀ x : S, K x → K (guidedIter A t x) := by
     intro t
     induction t with

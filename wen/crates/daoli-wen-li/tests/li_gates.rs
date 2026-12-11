@@ -712,6 +712,155 @@ fn non_positive_inductive_rejected() {
     assert_eq!(law_err(commit(&mut st, b.close())), LiError::NonPositive { ctor: 0, field: 0 });
 }
 
+// ------------------------------------------- the literal reading of a constructor
+
+/// Item 0 `Emp : Type` (no constructors), item 1 the family built by `fam`
+/// (`fam(b, emp, ty, selfi)` returns its node and its arity). wen-li's verdict
+/// on the unit. The same shapes are checked against kernel-v2 in
+/// `daoli-wen-referee/tests/differential_indexed.rs` (section "The literal
+/// reading of a constructor type"); these assert wen-li's own refusal.
+fn lit_unit(fam: impl FnOnce(&mut B, Local, Local, Local) -> (Local, Local)) -> Res {
+    let mut b = B::new();
+    let ty = b.ty();
+    let e = b.ind(0, 0, ty, &[]);
+    b.out(Role::Ti, 0, ty, Body::Shown(e));
+    let (emp, s) = (b.iref(0, &[]), b.selfi());
+    let (ind, ar) = fam(&mut b, emp, ty, s);
+    b.out(Role::Ti, 0, ar, Body::Shown(ind));
+    commit(&mut St::new(WenLiLaw), b.close())
+}
+
+/// `K : Type` with the single constructor built by `ctor(b, emp, ty, selfi)`.
+fn lit_k(ctor: impl FnOnce(&mut B, Local, Local, Local) -> Local) -> Res {
+    lit_unit(|b, emp, ty, s| {
+        let c = ctor(b, emp, ty, s);
+        (b.ind(1, 0, ty, &[c]), ty)
+    })
+}
+
+#[test]
+fn lit_controls_accepted() {
+    // mk : Emp → K
+    assert!(lit_k(|b, emp, _, s| b.pi(emp, s)).is_ok());
+    // mk : K → K (plainly recursive)
+    assert!(lit_k(|b, _, _, s| b.pi(s, s)).is_ok());
+    // P (A : Type) : Type, mk : (A : Type) → A → P A, nest : (A : Type) → P A → P A
+    let r = lit_unit(|b, _, ty, s| {
+        let (v0, v1) = (b.v(0), b.v(1));
+        let ar = b.pi(ty, ty);
+        let pa1 = b.app(s, v1);
+        let mk = b.pis(&[ty, v0], pa1);
+        let pa0 = b.app(s, v0);
+        let nest = b.pis(&[ty, pa0], pa1);
+        (b.ind(1, 1, ar, &[mk, nest]), ar)
+    });
+    assert!(r.is_ok(), "{r:?}");
+}
+
+/// `mk : ((fun T : Type => Emp) K) → K` — a redex that would erase the family.
+#[test]
+fn lit_field_redex_erasing_family() {
+    let r = lit_k(|b, emp, ty, s| {
+        let f = b.lam(ty, emp);
+        let d = b.app(f, s);
+        b.pi(d, s)
+    });
+    assert_eq!(law_err(r), LiError::NonPositive { ctor: 0, field: 0 });
+}
+
+/// `mk : (let X : Type := K in Emp) → K` — a `let` that would erase the family.
+#[test]
+fn lit_field_let_erasing_family() {
+    let r = lit_k(|b, emp, ty, s| {
+        let d = b.let_(ty, s, emp);
+        b.pi(d, s)
+    });
+    assert_eq!(law_err(r), LiError::NonPositive { ctor: 0, field: 0 });
+}
+
+/// `mk : ((fun T : Type => T) K) → K` — a redex that would reduce to the family.
+#[test]
+fn lit_field_redex_reducing_to_family() {
+    let r = lit_k(|b, _, ty, s| {
+        let v0 = b.v(0);
+        let f = b.lam(ty, v0);
+        let d = b.app(f, s);
+        b.pi(d, s)
+    });
+    assert_eq!(law_err(r), LiError::NonPositive { ctor: 0, field: 0 });
+}
+
+/// `P (A : Type) : Type`, `mk : (A : (fun T : Type → Type => Type) P) → P A` —
+/// a parameter domain naming the family inside a redex.
+#[test]
+fn lit_param_domain_redex() {
+    let r = lit_unit(|b, _, ty, s| {
+        let v0 = b.v(0);
+        let ar = b.pi(ty, ty);
+        let f = b.lam(ar, ty);
+        let d = b.app(f, s);
+        let pa = b.app(s, v0);
+        let mk = b.pi(d, pa);
+        (b.ind(1, 1, ar, &[mk]), ar)
+    });
+    assert_eq!(law_err(r), LiError::CtorParamMismatch { ctor: 0, param: 0 });
+}
+
+/// `mk : let A : Type := Emp in (A → K)` — not a literal telescope.
+#[test]
+fn lit_ctor_type_under_let() {
+    let r = lit_k(|b, emp, ty, s| {
+        let v0 = b.v(0);
+        let body = b.pi(v0, s);
+        b.let_(ty, emp, body)
+    });
+    assert_eq!(law_err(r), LiError::BadCtorReturn);
+}
+
+/// `mk : Emp → (fun T : Type => T) K` — the return is a redex.
+#[test]
+fn lit_return_redex() {
+    let r = lit_k(|b, emp, ty, s| {
+        let v0 = b.v(0);
+        let f = b.lam(ty, v0);
+        let ret = b.app(f, s);
+        b.pi(emp, ret)
+    });
+    assert_eq!(law_err(r), LiError::BadCtorReturn);
+}
+
+/// `P (A : Type) : Type`, `mk : (A : Type) → A → P A`,
+/// `nest : (A : Type) → P Emp → P A` — a recursive occurrence at a parameter
+/// other than the constructor's own. kernel-v2 accepts this family today (and
+/// with it a closed proof of an empty type; see the referee's differential
+/// test `lit_nonuniform_param_kernel_proves_empty_today`).
+#[test]
+fn lit_nonuniform_param_at_recursive_occurrence() {
+    let r = lit_unit(|b, emp, ty, s| {
+        let (v0, v1) = (b.v(0), b.v(1));
+        let ar = b.pi(ty, ty);
+        let pa1 = b.app(s, v1);
+        let mk = b.pis(&[ty, v0], pa1);
+        let pe = b.app(s, emp);
+        let nest = b.pis(&[ty, pe], pa1);
+        (b.ind(1, 1, ar, &[mk, nest]), ar)
+    });
+    assert_eq!(law_err(r), LiError::NonPositive { ctor: 1, field: 0 });
+}
+
+/// `P (A : Type) : Type`, `mk : (A : Type) → P Emp` — the return at a
+/// non-uniform parameter.
+#[test]
+fn lit_nonuniform_param_at_return() {
+    let r = lit_unit(|b, emp, ty, s| {
+        let ar = b.pi(ty, ty);
+        let pe = b.app(s, emp);
+        let mk = b.pi(ty, pe);
+        (b.ind(1, 1, ar, &[mk]), ar)
+    });
+    assert_eq!(law_err(r), LiError::BadCtorReturn);
+}
+
 /// `Or (a b : Prop) : Prop` with `inl`, `inr`, then item 1 built by `second`.
 fn or_unit(second: impl FnOnce(&mut B, Local, Local, Local)) -> CandidateZi<Xing> {
     let mut b = B::new();

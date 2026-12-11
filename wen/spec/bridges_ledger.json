@@ -680,7 +680,7 @@
         "name_en": "gfp_fold",
         "name_zh": "大极敛",
         "unit": "C2-PERSIST-FP",
-        "wen_core_file": "wen/wen-core/00_c0_bootstrap.wenc"
+        "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       },
       "wen_entries": [
         {
@@ -1024,7 +1024,7 @@
         "name_en": "gfp_unfold",
         "name_zh": "大极展",
         "unit": "C2-PERSIST-FP",
-        "wen_core_file": "wen/wen-core/00_c0_bootstrap.wenc"
+        "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       },
       "wen_entries": [
         {

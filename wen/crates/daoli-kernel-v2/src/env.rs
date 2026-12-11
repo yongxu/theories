@@ -14,6 +14,7 @@ use crate::check::{
     scan_term_walls_and_scope, whnf_with_ctx, LocalEntry,
 };
 use crate::error::KernelErrorV2;
+use crate::inhabit::construct_posit_inhabitant;
 use crate::level::{
     check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,
 };
@@ -1128,6 +1129,13 @@ impl Env {
                 }
                 let _ = check_term_is_sort(self, &[], &ty, budget)?;
                 self.check_yu_beyond_bound(&ty, &Term::prop(), &precond, budget)?;
+                // A posit is refused under pure `理 [S1]`: a bridge declared pure must come with
+                // an inhabitant of its type, constructed and type-checked here, by the same
+                // construction the Lean exporter emits. A bridge under a non-pure wall stays a
+                // posit under that wall, and the wall gates pass its taint to every dependant.
+                if taint.is_pure_s1() && construct_posit_inhabitant(self, &ty, budget)?.is_none() {
+                    return Err(KernelErrorV2::PositUnderLi { id, name });
+                }
                 let uses_host_analysis = term_uses_host_analysis(self, &ty, budget)?;
 
                 self.insert_raw(DeclV2 {

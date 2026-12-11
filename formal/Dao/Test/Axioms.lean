@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `25` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `24` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `28` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `27` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -855,6 +855,114 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.LandedCatch.seasonEndCore' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.LandedCatch.seasonEndCore
 
+/-- info: 'Dao.Core.LandedCatch.seasonBodyInhabitedIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.seasonBodyInhabitedIff
+
+/-- info: 'Dao.Core.LandedCatch.admittedStartsOutsideBody' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.admittedStartsOutsideBody
+
+-- `Dao.Core.LivingUnit` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.LivingUnit.bodyLives' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.bodyLives
+
+/-- info: 'Dao.Core.LivingUnit.bodyOfLiveKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.bodyOfLiveKernel
+
+/-- info: 'Dao.Core.LivingUnit.stationBodyIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationBodyIff
+
+/-- info: 'Dao.Core.LivingUnit.stationCore' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationCore
+
+/-- info: 'Dao.Core.LivingUnit.stationWindowLossy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationWindowLossy
+
+/-- info: 'Dao.Core.LivingUnit.stationGuardNotConstant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationGuardNotConstant
+
+/-- info: 'Dao.Core.LivingUnit.stationGuardKept' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationGuardKept
+
+/-- info: 'Dao.Core.LivingUnit.stationRunsForever' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationRunsForever
+
+/-- info: 'Dao.Core.LivingUnit.stationAsWhole' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationAsWhole
+
+/-- info: 'Dao.Core.LivingUnit.stationLevels' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationLevels
+
+/-- info: 'Dao.Core.LivingUnit.stationOuterStepIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationOuterStepIff
+
+-- `Dao.Core.MarginTransfer` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.MarginTransfer.noExit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.noExit
+
+/-- info: 'Dao.Core.MarginTransfer.reachLiftIffLooksAliveInvariant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.reachLiftIffLooksAliveInvariant
+
+/-- info: 'Dao.Core.MarginTransfer.looksAliveOutNotInvariant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.looksAliveOutNotInvariant
+
+/-- info: 'Dao.Core.MarginTransfer.offsetUsedBreaches' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.offsetUsedBreaches
+
+/-- info: 'Dao.Core.MarginTransfer.blindSafetyLeavesOffset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.blindSafetyLeavesOffset
+
+/-- info: 'Dao.Core.MarginTransfer.oneShotNothingForgone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.oneShotNothingForgone
+
+/-- info: 'Dao.Core.MarginTransfer.ringsHistoriesApart' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.ringsHistoriesApart
+
+/-- info: 'Dao.Core.MarginTransfer.unreadIffFiberLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.unreadIffFiberLift
+
+-- `Dao.Core.MacroUnit` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.MacroUnit.liveKernelIffObserved' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.liveKernelIffObserved
+
+/-- info: 'Dao.Core.MacroUnit.exactHorizonIffFiberLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.exactHorizonIffFiberLift
+
+/-- info: 'Dao.Core.MacroUnit.webMacroKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.webMacroKernel
+
+/-- info: 'Dao.Core.MacroUnit.webMacroBody' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.webMacroBody
+
+/-- info: 'Dao.Core.MacroUnit.webFloorKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.webFloorKernel
+
+/-- info: 'Dao.Core.MacroUnit.macroZiFiberLiftIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.macroZiFiberLiftIff
+
+/-- info: 'Dao.Core.MacroUnit.macroZiBasinDescends' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.macroZiBasinDescends
+
+/-- info: 'Dao.Core.MacroUnit.gatedComposesWithoutLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.gatedComposesWithoutLift
+
+/-- info: 'Dao.Core.MacroUnit.exchangeNontrivial' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.exchangeNontrivial
+
+/-- info: 'Dao.Core.MacroUnit.exchangeAtlasPrunes' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.exchangeAtlasPrunes
+
+/-- info: 'Dao.Core.MacroUnit.steeredWebRefutesWithoutOffer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.steeredWebRefutesWithoutOffer
+
+/-- info: 'Dao.Core.MacroUnit.tornWebRefutesWithoutNext' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.tornWebRefutesWithoutNext
+
+/-- info: 'Dao.Core.MacroUnit.leakWebRefutesWithoutBudget' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.leakWebRefutesWithoutBudget
+
+/-- info: 'Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1488,6 +1596,9 @@ run_cmd do
     `Dao.Core.JointKernel,
     `Dao.Core.Unit,
     `Dao.Core.LandedCatch,
+    `Dao.Core.MarginTransfer,
+    `Dao.Core.MacroUnit,
+    `Dao.Core.LivingUnit,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,

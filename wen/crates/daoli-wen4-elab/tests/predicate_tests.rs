@@ -74,6 +74,7 @@ fn assert_cross_crate_verified(label: &str, src: &str, expected_theorems: usize,
             .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
         assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
         assert!(!verified.uses_host_analysis, "{label}#{i}");
+        assert!(verified.is_pure_badge() && thm.pure_badge, "{label}#{i}");
         let lean = thm.lean4_source.as_deref().unwrap_or_default();
         let states_pred = lean.contains("def w4_dep_fn_");
         assert_eq!(states_pred, !no_pred.contains(&i), "{label}#{i} {}: predicate in statement", thm.name);

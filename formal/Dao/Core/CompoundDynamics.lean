@@ -305,13 +305,9 @@ theorem monopolarFlowExhaustsWhileConjugateCycles (r : Nat) :
     rcases hs with ⟨_, hl⟩ | ⟨_, hl⟩
     · exact hl ▸ Nat.le_succ r
     · exact hl ▸ Nat.le_refl r
-  have hPost : PostFixed (guardBoxOp (fun s s' => s' = conjugateStep s) (fun s => r ≤ s.level))
-      (conjugateViableBand r) :=
-    (postFixedGuardBoxOpIff (fun s s' => s' = conjugateStep s) (fun s => r ≤ s.level)
-      (conjugateViableBand r)).mpr ⟨hSound, hClosed⟩
   have hGfp : Gfp (guardBoxOp (fun s s' => s' = conjugateStep s) (fun s => r ≤ s.level))
       ⟨false, r + 1⟩ :=
-    gfpGreatest hPost ⟨false, r + 1⟩ (Or.inl ⟨rfl, rfl⟩)
+    SoundFor.withinBest ⟨hClosed, hSound⟩ ⟨false, r + 1⟩ (Or.inl ⟨rfl, rfl⟩)
   have hIterBand : ∀ t : Nat, conjugateViableBand r (iterStep conjugateStep t ⟨false, r + 1⟩) := by
     intro t
     have hGen : ∀ s, conjugateViableBand r s → conjugateViableBand r (iterStep conjugateStep t s) := by

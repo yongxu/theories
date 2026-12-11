@@ -69,6 +69,7 @@ fn assert_cross_crate_verified(label: &str, src: &str, expected_theorems: usize)
             .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
         assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
         assert!(!verified.uses_host_analysis, "{label}#{i}");
+        assert!(verified.is_pure_badge() && thm.pure_badge, "{label}#{i}");
         lean_compile_0ax(label, i, thm);
     }
     elab
