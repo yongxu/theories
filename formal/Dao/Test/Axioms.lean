@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `29` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `28` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `30` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `29` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -994,6 +994,52 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.MacroUnit.twistedRingRefutesWithoutGlue
 
+-- `Dao.Core.FiniteLog` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.FiniteLog.soundAlarmPassesMate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.soundAlarmPassesMate
+
+/-- info: 'Dao.Core.FiniteLog.splitPassesBad' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.splitPassesBad
+
+/-- info: 'Dao.Core.FiniteLog.exactCertIffFibers' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.exactCertIffFibers
+
+/-- info: 'Dao.Core.FiniteLog.splitRefutesExactCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.splitRefutesExactCert
+
+/-- info: 'Dao.Core.FiniteLog.splitRefutesClosedCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.splitRefutesClosedCert
+
+/-- info: 'Dao.Core.FiniteLog.noSplitGivesExactPrefixCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.noSplitGivesExactPrefixCert
+
+/-- info: 'Dao.Core.FiniteLog.exactRange' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.exactRange
+
+/-- info: 'Dao.Core.FiniteLog.exactRangeOfDecidable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.exactRangeOfDecidable
+
+/-- info: 'Dao.Core.FiniteLog.noSplitConverseIsClassical' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.noSplitConverseIsClassical
+
+/-- info: 'Dao.Core.FiniteLog.neverCertified' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.neverCertified
+
+/-- info: 'Dao.Core.FiniteLog.lateSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.lateSplit
+
+/-- info: 'Dao.Core.FiniteLog.finiteLogNeverCertifies' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.finiteLogNeverCertifies
+
+/-- info: 'Dao.Core.FiniteLog.settledByCertified' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.settledByCertified
+
+/-- info: 'Dao.Core.FiniteLog.settledBySplitBelow' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.settledBySplitBelow
+
+/-- info: 'Dao.Core.FiniteLog.settledByCertifiedIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.FiniteLog.settledByCertifiedIff
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1631,6 +1677,7 @@ run_cmd do
     `Dao.Core.MacroUnit,
     `Dao.Core.LivingUnit,
     `Dao.Core.LosableUnit,
+    `Dao.Core.FiniteLog,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
