@@ -1,0 +1,49 @@
+# The notation table of the trunk (CLASSICAL-NOTATION.md §4): how the classical
+# skin's second layer writes these items in a sentence. Hand-written and
+# reviewed; keyed by the item's zh name. Nothing here reaches a face.
+#
+# Columns, tab-separated:
+#   item     the item's zh name (an item or a constructor of the side table)
+#   class    且 或 非 有 (the four fixed slots), 关系 (a relation, `甲同乙`),
+#            算子 (an operator, `甲益乙`), 之式 (a possessive, `甲、乙之和`),
+#            角色 (a role sentence, `大极以丁于戊`, `庚闭于丙`)
+#   word     the word written in the sentence
+#   n        how many arguments the form stands for (the item's own order, from 0)
+#   said     the said arguments in sentence order; a role: 主=k 以=i,j 于=m
+#   omitted  the unsaid arguments: k=型i (read off the declared type of said
+#            argument i) or k=境 (the one named binder in scope of its type); -
+# Universe levels are never said in a notation form: they are read (阶二).
+# Every item with declared parameters and no 角色 line below also has the
+# default role form, `名以参…于参…` (its declared parameters follow 以).
+#
+# item	class	word	n	said	omitted
+合	且	且	2	0,1	-
+分命	或	或	2	0,1	-
+非	非	非	1	0	-
+有	有	有	2	0,1	-
+同	关系	同	3	1,2	0=型1
+不逾	关系	不逾	2	0,1	-
+数加	算子	益	2	0,1	-
+数加	之式	和	2	0,1	-
+数乘	算子	乘	2	0,1	-
+数继	之式	继	1	0	-
+二幂	之式	二幂	1	0	-
+量	之式	量	1	0	-
+列表	之式	列表	1	0	-
+积	之式	积	2	0,1	-
+积首	之式	首	3	2	0=型2,1=型2
+积次	之式	次	3	2	0=型2,1=型2
+五值合	之式	五值合	2	0,1	-
+闭	角色	闭	3	主=2 于=1	0=型2
+单调算子	角色	单调	2	主=1	0=型1
+大极	角色	大极	3	以=1 于=2	0=型1
+大极	之式	大极	2	1	0=型1
+参无关	角色	参无关	3	主=2	0=型2,1=型2
+展隙算	角色	展隙算	5	以=2,3 于=4	0=型4,1=型2
+焦蕴	角色	焦蕴	7	以=3,4 于=5,6	0=型3,1=型3,2=型3
+子境	角色	子境	6	以=4 于=5	0=型4,1=型4,2=型4,3=型4
+子境	之式	子境	5	4	0=型4,1=型4,2=型4,3=型4
+子储	角色	子储	6	以=4 于=5	0=型4,1=型4,2=型4,3=型4
+子储	之式	子储	5	4	0=型4,1=型4,2=型4,3=型4
+子守	角色	子守	6	以=4 于=5	0=型4,1=型4,2=型4,3=型4
+子守	之式	子守	5	4	0=型4,1=型4,2=型4,3=型4

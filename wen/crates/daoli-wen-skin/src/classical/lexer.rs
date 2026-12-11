@@ -4,12 +4,14 @@
 
 use alloc::collections::BTreeSet;
 use alloc::format;
+use alloc::rc::Rc;
 use alloc::string::String;
 use alloc::vec::Vec;
 use core::ops::Bound;
 
+use super::notation::Notation;
 use super::ClassicalError;
-use crate::table::SkinSideTable;
+use crate::table::{ItemNames, SkinSideTable};
 
 /// Every keyword of the classical skin.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -74,6 +76,14 @@ pub enum Ck {
     To,
     /// 映: closes a function type (after 之).
     Map,
+    /// 或: the disjunction (second layer).
+    Or,
+    /// 使: closes the type of `有…属…` and opens its body (second layer).
+    Such,
+    /// 以: marks the declared arguments of a role sentence (second layer).
+    By,
+    /// 曰: after a numeral, an ordinal of an enumerated conclusion (second layer).
+    Say,
 }
 
 /// `(keyword, spelling)`: the spellings are pairwise distinct (checked by a test).
@@ -108,6 +118,10 @@ pub const CLASSICAL_KEYWORDS: &[(Ck, &str)] = &[
     (Ck::From, "自"),
     (Ck::To, "至"),
     (Ck::Map, "映"),
+    (Ck::Or, "或"),
+    (Ck::Such, "使"),
+    (Ck::By, "以"),
+    (Ck::Say, "曰"),
 ];
 
 /// The spelling of a keyword.
@@ -117,13 +131,16 @@ pub fn ck_text(k: Ck) -> &'static str {
 
 /// The ten heavenly stems: the first local names, in order.
 pub const STEMS: [char; 10] = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
-/// The twelve earthly branches: the local names after the stems.
+/// The twelve earthly branches. The local names after the stems are the
+/// eleven of them after `子`: the sequence leaves `子` out (rule 词五 of
+/// `CLASSICAL-NOTATION.md`), so that it never shifts with what is registered.
 pub const BRANCHES: [char; 12] = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const LOCAL_BRANCHES: [char; 11] = ['丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 const DIGITS: [char; 9] = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
 const TEN: char = '十';
 
 /// Local names beyond this index are refused (`E-CLS-NAME`).
-pub const MAX_LOCAL_NAMES: usize = 22 + 10 * 98;
+pub const MAX_LOCAL_NAMES: usize = 21 + 10 * 98;
 
 fn digit(c: char) -> Option<u32> {
     DIGITS.iter().position(|d| *d == c).map(|i| i as u32 + 1)
@@ -166,7 +183,12 @@ pub fn numeral_value(s: &str) -> Option<u32> {
     Some(v)
 }
 
-/// The `i`-th local name: 甲 … 癸, 子 … 亥, then 甲二 … 癸二, 甲三 …
+/// 词二 reserves complete keywords, including a canonical ordinal plus 曰.
+pub(super) fn reserved_keyword(word: &str) -> bool {
+    CLASSICAL_KEYWORDS.iter().any(|(_, k)| *k == word) || word.strip_suffix('曰').and_then(numeral_value).is_some()
+}
+
+/// The `i`-th local name: 甲 … 癸, 丑 … 亥 (not 子), then 甲二 … 癸二, 甲三 …
 pub fn local_name(i: usize) -> Option<String> {
     if i >= MAX_LOCAL_NAMES {
         return None;
@@ -174,24 +196,24 @@ pub fn local_name(i: usize) -> Option<String> {
     let mut s = String::new();
     if i < 10 {
         s.push(STEMS[i]);
-    } else if i < 22 {
-        s.push(BRANCHES[i - 10]);
+    } else if i < 21 {
+        s.push(LOCAL_BRANCHES[i - 10]);
     } else {
-        s.push(STEMS[(i - 22) % 10]);
-        s.push_str(&numeral((i as u32 - 22) / 10 + 2)?);
+        s.push(STEMS[(i - 21) % 10]);
+        s.push_str(&numeral((i as u32 - 21) / 10 + 2)?);
     }
     Some(s)
 }
 
-/// Is `s` a word of the local-name class: a stem, a branch, or a stem and a
-/// numeral from 二?
+/// Is `s` a word of the local-name class: a stem, a branch other than 子, or
+/// a stem and a numeral from 二?
 pub fn is_local_name(s: &str) -> bool {
     let mut it = s.chars();
     let Some(c) = it.next() else {
         return false;
     };
     let rest = it.as_str();
-    if BRANCHES.contains(&c) {
+    if LOCAL_BRANCHES.contains(&c) {
         return rest.is_empty();
     }
     STEMS.contains(&c) && (rest.is_empty() || numeral_value(rest).map_or(false, |n| n >= 2))
@@ -235,6 +257,9 @@ pub enum Tok {
     Local(String),
     /// A canonical numeral.
     Num(u32),
+    /// A word of the notation table that is not a registered name (a short
+    /// word such as 继, 益, 单调).
+    Note(String),
     /// The name a 曰-head declares (read up to the next stop).
     Decl(String),
 }
@@ -246,10 +271,14 @@ pub struct Token {
     pub pos: usize,
 }
 
-/// The registered names the lexer may read as one word.
+/// The registered names the lexer may read as one word, and the notation
+/// table that goes with them.
 #[derive(Clone, Debug, Default)]
 pub struct Lexicon {
     names: BTreeSet<String>,
+    /// Words of the notation table that are not registered names.
+    notes: BTreeSet<String>,
+    notation: Rc<Notation>,
 }
 
 impl Lexicon {
@@ -262,24 +291,68 @@ impl Lexicon {
         let mut lx = Self::new();
         for u in table.units() {
             for it in &u.items {
-                lx.insert(&it.name.zh);
-                if let Some(r) = &it.rec {
-                    lx.insert(&r.zh);
-                }
-                for c in &it.ctors {
-                    lx.insert(&c.name.zh);
-                }
+                lx.insert_item(it);
             }
         }
         lx
     }
 
-    /// Can `name` be a registered name of the classical skin? It must be made of
-    /// Han characters and must not be spelled like a keyword. It may be
-    /// spelled like a local name or a numeral (子 is one): the registered name
-    /// then wins, and the printer passes that local name over.
+    /// The names of one item, its constructors and its recursor.
+    pub fn insert_item(&mut self, it: &ItemNames) {
+        self.insert(&it.name.zh);
+        if let Some(r) = &it.rec {
+            self.insert(&r.zh);
+        }
+        for c in &it.ctors {
+            self.insert(&c.name.zh);
+        }
+    }
+
+    /// The names an item can see (rule 词四 of `CLASSICAL-NOTATION.md`): the
+    /// items its unit imports, the items of its unit up to and including
+    /// itself, with their constructors and recursors.
+    pub fn visible(view: daoli_wen_ti::StoreView<'_, daoli_wen_li::Xing>, table: &SkinSideTable, face: daoli_wen_ti::FaceId, item: usize) -> Self {
+        let mut lx = Self::new();
+        if let Some(zi) = view.get(face) {
+            for imp in zi.imports() {
+                if let Some(it) = table.item_names(imp.face, imp.item) {
+                    lx.insert_item(it);
+                }
+            }
+        }
+        if let Some(u) = table.unit(face) {
+            for it in u.items.iter().take(item + 1) {
+                lx.insert_item(it);
+            }
+        }
+        lx
+    }
+
+    /// This lexicon with the entries of `notation` whose items it holds.
+    pub fn with_notation(mut self, notation: &Notation) -> Self {
+        let kept = notation.restricted(|n| self.names.contains(n));
+        self.notes = kept.words().filter(|w| !self.names.contains(*w)).map(String::from).collect();
+        self.notation = Rc::new(kept);
+        self
+    }
+
+    /// The notation table this lexicon reads with (empty: the first layer).
+    pub fn notation(&self) -> &Notation {
+        &self.notation
+    }
+
+    /// Is `w` a short word of the notation table?
+    pub fn is_note(&self, w: &str) -> bool {
+        self.notes.contains(w)
+    }
+
+    /// Can `name` be a registered name of the classical skin? It must be made
+    /// of Han characters and distinct from every keyword and default local name.
     pub fn sayable(name: &str) -> bool {
-        !name.is_empty() && name.chars().all(is_han) && !CLASSICAL_KEYWORDS.iter().any(|(_, s)| *s == name)
+        !name.is_empty()
+            && name.chars().all(is_han)
+            && !reserved_keyword(name)
+            && !is_local_name(name)
     }
 
     /// Register `name`; `false` (and nothing registered) when it is not sayable.
@@ -315,6 +388,11 @@ impl Lexicon {
             .filter(|n| rest.starts_with(n.as_str()))
             .map(|n| n.len())
             .collect()
+    }
+
+    /// Byte lengths of every short notation word that `rest` starts with.
+    pub(crate) fn note_prefixes(&self, rest: &str) -> Vec<usize> {
+        self.notes.iter().filter(|n| rest.starts_with(n.as_str())).map(|n| n.len()).collect()
     }
 
     /// Byte length of the longest registered name that `rest` starts with.
@@ -392,13 +470,14 @@ pub fn lex(src: &str, lexicon: &Lexicon) -> Result<Vec<Token>, ClassicalError> {
         };
         let lc_len = if STEMS.contains(&c) {
             c.len_utf8() + run(c.len_utf8())
-        } else if BRANCHES.contains(&c) {
+        } else if LOCAL_BRANCHES.contains(&c) {
             c.len_utf8()
         } else {
             0
         };
         let nm_len = run(0);
-        let best = kw_len.max(gl_len).max(lc_len).max(nm_len);
+        let nt_len = lexicon.note_prefixes(rest).into_iter().max().unwrap_or(0);
+        let best = kw_len.max(gl_len).max(lc_len).max(nm_len).max(nt_len);
         if best == 0 {
             return err("E-CLS-UNKNOWN-WORD", pos, format!("no registered word starts at `{}`", c));
         }
@@ -411,6 +490,7 @@ pub fn lex(src: &str, lexicon: &Lexicon) -> Result<Vec<Token>, ClassicalError> {
                 Tok::Global(String::from(word))
             }
             Some((k, _)) if kw_len == best => Tok::Kw(k),
+            _ if nt_len == best => Tok::Note(String::from(word)),
             _ if lc_len == best => {
                 if !is_local_name(word) {
                     return err(

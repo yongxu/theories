@@ -27,6 +27,7 @@
 //! `。，、；`. Grouping comes from particles, fixed order and naming steps.
 
 mod lexer;
+mod notation;
 mod parser;
 mod printer;
 mod readings;
@@ -40,7 +41,11 @@ pub use lexer::{
 };
 pub use parser::{parse_signature, parse_signature_deterministic, ClassicalItem, SigKind, MAX_CLASSICAL_NESTING};
 pub use readings::{readings, Readings, READINGS_BUDGET};
-pub use printer::{render, signature_to_classical, unit_signatures_to_classical, ClassicalSig, NamingKind};
+pub use notation::{Admission, Note, NoteClass, Notation, Omit, TRUNK_NOTATION};
+pub use printer::{
+    render, signature_to_classical, signature_with, unit_signatures_to_classical, unit_signatures_with, ClassicalSig,
+    NamingKind,
+};
 
 /// A refusal of the classical skin. `code` is one of the `E-CLS-…` codes of
 /// `CLASSICAL.md`; `pos` is a byte offset into the text (0 when the refusal

@@ -33,6 +33,7 @@ use daoli_wen_li::{Level, Xing};
 use daoli_wen_ti::{Body, FaceId, Fuel, ItemMeta, Role, StoreView};
 
 use super::lexer::{ck_text, lex, local_name, numeral, Ck, Lexicon, Tok};
+use super::notation::Notation;
 use super::parser::SigKind;
 use super::ClassicalError;
 use crate::engine::{Entry, ItemSem, Sem, SemBody};
@@ -95,7 +96,7 @@ fn word(s: &mut String, t: &Tok) {
         Tok::Comma => s.push('，'),
         Tok::Pause => s.push('、'),
         Tok::Semi => s.push('；'),
-        Tok::Global(n) | Tok::Local(n) | Tok::Decl(n) => s.push_str(n),
+        Tok::Global(n) | Tok::Local(n) | Tok::Decl(n) | Tok::Note(n) => s.push_str(n),
         Tok::Num(n) => s.push_str(&numeral(*n).unwrap_or_default()),
     }
 }
@@ -332,7 +333,7 @@ fn eq_shifted(a: &T, b: &T, k: u32, cutoff: u32, d: u32, steps: &mut u64) -> R<b
 struct Cp<'a, 'v> {
     table: &'a SkinSideTable,
     unit: &'a UnitNames,
-    lex: &'a Lexicon,
+    lex: Lexicon,
     sem: Sem<'v>,
     /// Types of the binders in scope, for the register choice only.
     ctx: Vec<Entry>,
@@ -352,24 +353,11 @@ impl<'a, 'v> Cp<'a, 'v> {
         self.scope.iter().filter(|s| matches!(s, Slot::Named(_) | Slot::Anon)).count() as u32
     }
 
-    /// The next local name: the first name of the sequence that is not
-    /// registered, counted past every named thing in scope.
+    /// The next local name: the name of the fixed sequence (rule 词五) at the
+    /// count of every named thing in scope.
     fn fresh(&self) -> R<String> {
         let idx = self.scope.iter().filter(|s| !matches!(s, Slot::Anon)).count();
-        let mut k = 0;
-        let mut j = 0;
-        loop {
-            let n = local_name(j)
-                .ok_or_else(|| String::from("E-CLS-NAME: more local names in scope than the sequence gives"))?;
-            j += 1;
-            if self.lex.contains(&n) {
-                continue;
-            }
-            if k == idx {
-                return Ok(n);
-            }
-            k += 1;
-        }
+        local_name(idx).ok_or_else(|| String::from("E-CLS-NAME: more local names in scope than the sequence gives"))
     }
 
     fn push_binder(&mut self, name: Option<String>, ty: &T, val: Option<&T>) {
@@ -1038,12 +1026,25 @@ fn split(e: String) -> ClassicalError {
 }
 
 /// The signature of every item of the committed unit `face`, in the classical
-/// skin. The outer error is about the unit (unknown face, undecodable nodes);
-/// an inner error says why one item was refused.
+/// skin's first layer (no notation). The outer error is about the unit
+/// (unknown face, undecodable nodes); an inner error says why one item was
+/// refused. Each item is said against the names it can see
+/// ([`Lexicon::visible`]).
 pub fn unit_signatures_to_classical(
     view: StoreView<'_, Xing>,
     table: &SkinSideTable,
     face: FaceId,
+) -> Result<Vec<Result<ClassicalSig, ClassicalError>>, ClassicalError> {
+    unit_signatures_with(view, table, face, &Notation::new())
+}
+
+/// As [`unit_signatures_to_classical`], in the second layer: with the
+/// notation table `notation` (`CLASSICAL-NOTATION.md`).
+pub fn unit_signatures_with(
+    view: StoreView<'_, Xing>,
+    table: &SkinSideTable,
+    face: FaceId,
+    notation: &Notation,
 ) -> Result<Vec<Result<ClassicalSig, ClassicalError>>, ClassicalError> {
     let uerr = |msg: &str| ClassicalError { code: "E-CLS-NODE", pos: 0, msg: String::from(msg) };
     let zi = view.get(face).ok_or_else(|| uerr("the face is not in the store"))?;
@@ -1052,11 +1053,10 @@ pub fn unit_signatures_to_classical(
         return Err(uerr("the side table and the unit disagree on the item count"));
     }
     let nodes = decode(zi.nodes(), zi.imports(), None).map_err(split)?;
-    let lexicon = Lexicon::from_table(table);
     let mut cp = Cp {
         table,
         unit,
-        lex: &lexicon,
+        lex: Lexicon::new(),
         sem: Sem::new(view),
         ctx: Vec::new(),
         scope: Vec::new(),
@@ -1092,6 +1092,7 @@ pub fn unit_signatures_to_classical(
     let mut out = Vec::with_capacity(unit.items.len());
     for (i, (meta, names)) in zi.items().iter().zip(&unit.items).enumerate() {
         cp.steps = 0;
+        cp.lex = Lexicon::visible(view, table, face, i).with_notation(notation);
         let r = cp.item(i, meta, &nodes, names).map_err(split).and_then(|(kind, ws)| {
             let text = layout(&ws);
             let tokens: Vec<Tok> = ws
@@ -1101,7 +1102,7 @@ pub fn unit_signatures_to_classical(
                     W::Br => None,
                 })
                 .collect();
-            let again: Vec<Tok> = lex(&text, &lexicon)?.into_iter().map(|t| t.tok).collect();
+            let again: Vec<Tok> = lex(&text, &cp.lex)?.into_iter().map(|t| t.tok).collect();
             if again != tokens {
                 return Err(ClassicalError {
                     code: "E-CLS-COLLISION",
@@ -1116,18 +1117,28 @@ pub fn unit_signatures_to_classical(
     Ok(out)
 }
 
-/// The classical signature of the item named `name` (zh or en).
+/// The classical signature of the item named `name` (zh or en), first layer.
 pub fn signature_to_classical(
     view: StoreView<'_, Xing>,
     table: &SkinSideTable,
     name: &str,
+) -> Result<ClassicalSig, ClassicalError> {
+    signature_with(view, table, name, &Notation::new())
+}
+
+/// The classical signature of the item named `name`, with `notation`.
+pub fn signature_with(
+    view: StoreView<'_, Xing>,
+    table: &SkinSideTable,
+    name: &str,
+    notation: &Notation,
 ) -> Result<ClassicalSig, ClassicalError> {
     let (face, item) = table.item_by_name(name).ok_or_else(|| ClassicalError {
         code: "E-CLS-NAME",
         pos: 0,
         msg: format!("`{}` names no item", name),
     })?;
-    let mut all = unit_signatures_to_classical(view, table, face)?;
+    let mut all = unit_signatures_with(view, table, face, notation)?;
     if (item.0 as usize) < all.len() {
         all.swap_remove(item.0 as usize)
     } else {

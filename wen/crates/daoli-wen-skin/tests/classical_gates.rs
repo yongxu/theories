@@ -10,8 +10,8 @@
 use daoli_wen_li::{WenLiLaw, Xing};
 use daoli_wen_skin::classical::{
     is_local_name, lex, local_name, numeral, numeral_value, parse_signature, parse_signature_deterministic, readings,
-    signature_to_classical, unit_signatures_to_classical, ClassicalError, ClassicalSig, Lexicon, NamingKind, SigKind,
-    Tok, CLASSICAL_KEYWORDS, READINGS_BUDGET,
+    signature_to_classical, unit_signatures_to_classical, unit_signatures_with, Admission, Ck, ClassicalError, ClassicalSig, Lexicon, NamingKind,
+    Notation, SigKind, Tok, CLASSICAL_KEYWORDS, READINGS_BUDGET, TRUNK_NOTATION,
 };
 use daoli_wen_skin::{
     admit_source, admit_unit, candidate_to_wenz, elaborate_unit, parse_wenz, unit_to_wenz, DeclAst, Skin, SkinError,
@@ -53,6 +53,8 @@ fn corpus_asts() -> Vec<UnitAst> {
 /// What happened to one item.
 struct Row {
     unit: String,
+    face: daoli_wen_ti::FaceId,
+    idx: usize,
     name: String,
     /// The classical text, or why the printer refused.
     printed: Result<ClassicalSig, ClassicalError>,
@@ -79,8 +81,11 @@ fn same(store: &Store<Xing, WenLiLaw>, table: &SkinSideTable, unit: &UnitAst, wa
 /// elaborator sees exactly what it saw for the bracketed source. The body of
 /// each declaration stays the bracketed one: only the signature is replaced.
 fn round_trip() -> Vec<Row> {
+    round_trip_with(&Notation::new())
+}
+
+fn round_trip_with(notation: &Notation) -> Vec<Row> {
     let full = load();
-    let lexicon = Lexicon::from_table(&full.table);
     let asts = corpus_asts();
     assert_eq!(asts.len(), full.table.units().len());
     let mut store = Store::new(WenLiLaw);
@@ -88,10 +93,11 @@ fn round_trip() -> Vec<Row> {
     let mut rows = Vec::new();
     for (unit, want) in asts.iter().zip(full.table.units()) {
         assert_eq!(unit.id, want.id);
-        let sigs = unit_signatures_to_classical(full.store.view(), &full.table, want.face).expect("unit decodes");
+        let sigs = unit_signatures_with(full.store.view(), &full.table, want.face, notation).expect("unit decodes");
         assert_eq!(sigs.len(), unit.decls.len());
         let mut grafts: Vec<Option<Result<DeclAst, String>>> = Vec::new();
-        for (sig, decl) in sigs.iter().zip(&unit.decls) {
+        for (j, (sig, decl)) in sigs.iter().zip(&unit.decls).enumerate() {
+            let lexicon = Lexicon::visible(full.store.view(), &full.table, want.face, j).with_notation(notation);
             grafts.push(sig.as_ref().ok().map(|s| {
                 parse_signature(&s.text, &lexicon).and_then(|it| it.graft(decl)).map_err(|e| e.to_string())
             }));
@@ -116,7 +122,14 @@ fn round_trip() -> Vec<Row> {
                     Some(same(&store, &table, &one, want))
                 }
             };
-            rows.push(Row { unit: unit.id.clone(), name: unit.decls[j].name.zh.clone(), printed: sig, reread });
+            rows.push(Row {
+                unit: unit.id.clone(),
+                face: want.face,
+                idx: j,
+                name: unit.decls[j].name.zh.clone(),
+                printed: sig,
+                reread,
+            });
         }
         admit_unit(&mut store, &mut table, unit, &mut fuel()).expect("original unit admits");
     }
@@ -205,6 +218,21 @@ fn the_naming_steps_of_the_corpus_are_counted() {
     let (with_steps, steps, kinds) = naming_counts(&rows);
     assert_eq!((with_steps, steps), (196, 719), "signatures with a naming step, naming steps");
     assert_eq!(kinds, [482, 229, 8], "application, clause, head");
+    let mut levels = 0;
+    let mut sort_levels = 0;
+    let mut characters = 0;
+    for r in &rows {
+        let s = r.printed.as_ref().unwrap();
+        characters += chars(&s.text);
+        for words in s.tokens.windows(3) {
+            if words[0] == Tok::Kw(Ck::Rank) {
+                assert_eq!(words[1], Tok::Kw(Ck::Poss));
+                levels += 1;
+                sort_levels += matches!(words[2], Tok::Kw(Ck::Type | Ck::Sort)) as usize;
+            }
+        }
+    }
+    assert_eq!((levels, sort_levels, characters), (3065, 637, 84_988));
 }
 
 /// Zero Western skeleton: Han characters, the four stops and line breaks only.
@@ -469,7 +497,7 @@ fn the_words_of_the_classical_skin() {
     ks.sort();
     ks.dedup();
     assert_eq!(ks.len(), n);
-    assert_eq!(n, 30);
+    assert_eq!(n, 34);
     assert!(ks.iter().all(|k| !is_local_name(k) && numeral_value(k).is_none()));
     // Numerals: 一 … 九十九, canonical spelling only.
     for v in 1..=99u32 {
@@ -484,17 +512,25 @@ fn the_words_of_the_classical_skin() {
         assert_eq!(numeral_value(bad), None, "{}", bad);
     }
     // Local names: the stems, the branches, then a stem and a numeral from 二.
+    // 子 is not in the sequence (rule 词五 of CLASSICAL-NOTATION.md).
     let names: Vec<String> = (0..44).map(|i| local_name(i).unwrap()).collect();
     assert_eq!(&names[..3], ["甲", "乙", "丙"]);
-    assert_eq!(&names[9..13], ["癸", "子", "丑", "寅"]);
-    assert_eq!(&names[21..24], ["亥", "甲二", "乙二"]);
-    assert_eq!(&names[31..33], ["癸二", "甲三"]);
+    assert_eq!(&names[9..13], ["癸", "丑", "寅", "卯"]);
+    assert_eq!(&names[20..23], ["亥", "甲二", "乙二"]);
+    assert_eq!(&names[30..32], ["癸二", "甲三"]);
+    assert!(!is_local_name("子"));
     assert!(names.iter().all(|n| is_local_name(n)));
     let mut uniq = names.clone();
     uniq.sort();
     uniq.dedup();
     assert_eq!(uniq.len(), names.len());
     assert!(!is_local_name("甲一") && !is_local_name("子二") && !is_local_name("数"));
+    assert!(!Lexicon::sayable("丑") && !Lexicon::sayable("甲二") && Lexicon::sayable("子"));
+
+    for reserved in ["使", "曰", "一曰", "九十九曰"] {
+        assert!(!Lexicon::sayable(reserved));
+    }
+    assert!(Lexicon::sayable("古一曰"));
 
     // Longest match over the registered names; a registered name beats a
     // local name of the same length (子 is a type of the corpus).
@@ -572,15 +608,17 @@ fn shapes_the_corpus_does_not_hold_round_trip_on_a_probe_unit() {
 
 /// What the printer refuses. A fixpoint has no classical form. A text whose
 /// words would not lex back as written is not returned: here `大` before
-/// `极大` reads as the registered name 大极 (Gfp). In both cases the item is
-/// refused by name and the other items of its unit are still said.
+/// `极大` reads as the registered name 大极 (Gfp), which the unit can see
+/// because its last item cites it. In both cases the item is refused by name
+/// and the other items of its unit are still said.
 #[test]
 fn the_printer_refuses_what_it_cannot_say_safely() {
     const PROBE: &str = r#"
 (子 CLS-REFUSE|"试拒"|"CLS-REFUSE"
  (出 用 立 驻试|probe_fix (运) () : (驻 [x : (型 零)] 然否))
  (出 用 透 撞试|probe_collide [u v] (理) ([A : (界 (大 (极大 u v) u))] [a : A]) : A := a)
- (出 用 透 旁试|probe_beside [u v] (理) ([A : (界 (大 u (极大 u v)))] [a : A]) : A := a))"#;
+ (出 用 透 旁试|probe_beside [u v] (理) ([A : (界 (大 u (极大 u v)))] [a : A]) : A := a)
+ (出 用 透 引极|probe_cite [u] (理) ([S : (型 u)] [F : (箭 (箭 S 理境) (箭 S 理境))]) : (箭 S 理境) := ((@ 大极 u) S F)))"#;
     let mut l = load();
     admit_source(&mut l.store, &mut l.table, PROBE, Skin::Zh, &mut fuel()).expect("the law admits the probe");
     let face = l.table.unit_by_id("CLS-REFUSE").unwrap().face;
@@ -615,18 +653,24 @@ fn chars(text: &str) -> usize {
 /// One line per item: unit, item, kind, status, derivations found by the
 /// all-readings reader, naming steps, characters.
 fn status_table() -> String {
-    let rows = round_trip();
     let l = load();
-    let lexicon = Lexicon::from_table(&l.table);
+    let notation = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap().runtime;
+    let rows = round_trip_with(&notation);
+    let mut plain_rows = Vec::with_capacity(rows.len());
+    for unit in l.table.units() {
+        plain_rows.extend(unit_signatures_to_classical(l.store.view(), &l.table, unit.face).unwrap());
+    }
+    assert_eq!(plain_rows.len(), rows.len());
     let mut out = String::from(
         "# The classical skin over wen/wen-native: one line per item (28 units, 929 items).\n\
          # Generated by `the_round_trip_table_is_frozen` with CLASSICAL_FREEZE=1, then asserted.\n\
          # status: `same` = printed from the checked nodes, read back, the unit sealed to the same FaceId and RootId;\n\
          # anything else is the reason the item does not round-trip.\n\
          # derivations: complete readings found by the all-readings reader (every segmentation, every derivation).\n\
-         # unit\titem\tkind\tstatus\tderivations\tnaming_steps\tchars\n",
+         # Text columns preserve layout using a literal backslash-n for each newline.\n\
+         # unit\titem\tkind\tstatus\tderivations\tnaming_steps\tchars\tplain_text\tcurrent_text\n",
     );
-    for r in &rows {
+    for (r, plain) in rows.iter().zip(plain_rows) {
         let (kind, status, derivs, steps, n) = match (&r.printed, &r.reread) {
             (Ok(s), reread) => {
                 let status = match reread {
@@ -634,12 +678,17 @@ fn status_table() -> String {
                     Some(Err(e)) => format!("differs: {}", e),
                     None => String::from("not re-read"),
                 };
+                let lexicon = Lexicon::visible(l.store.view(), &l.table, r.face, r.idx).with_notation(&notation);
                 let d = readings(&s.text, &lexicon).map_or_else(|e| String::from(e.code), |x| x.derivations.to_string());
                 (kind_word(s.kind), status, d, s.naming.len().to_string(), chars(&s.text).to_string())
             }
             (Err(e), _) => ("?", format!("refused: {}", e.code), String::from("-"), String::from("-"), String::from("-")),
         };
-        out.push_str(&format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\n", r.unit, r.name, kind, status, derivs, steps, n));
+        let plain = plain.expect("plain signature");
+        assert_eq!(r.name, plain.name, "the two printers visit the same item");
+        let plain = plain.text.replace('\n', "\\n");
+        let text = r.printed.as_ref().map(|s| s.text.replace('\n', "\\n")).unwrap_or_default();
+        out.push_str(&format!("{}\t{}\t{kind}\t{status}\t{derivs}\t{steps}\t{n}\t{plain}\t{text}\n", r.unit, r.name));
     }
     out
 }
@@ -659,6 +708,7 @@ fn the_round_trip_table_is_frozen() {
     let lines: Vec<Vec<&str>> =
         FROZEN.lines().filter(|l| !l.starts_with('#')).map(|l| l.split('\t').collect()).collect();
     assert_eq!(lines.len(), 929);
+    assert!(lines.iter().all(|c| c.len() == 9 && c[7] == c[8]), "S0 preserves every plain text byte for byte");
     let failures: Vec<String> =
         lines.iter().filter(|c| c[3] != "same").map(|c| format!("{} · {}: {}", c[0], c[1], c[3])).collect();
     assert_eq!(failures, Vec::<String>::new(), "items that do not round-trip");
@@ -674,10 +724,10 @@ fn the_round_trip_table_is_frozen() {
 #[test]
 fn every_printed_signature_has_exactly_one_reading() {
     let l = load();
-    let lexicon = Lexicon::from_table(&l.table);
     let (mut n, mut most, mut most_name) = (0usize, 0u64, String::new());
     for u in l.table.units() {
-        for sig in unit_signatures_to_classical(l.store.view(), &l.table, u.face).unwrap() {
+        for (j, sig) in unit_signatures_to_classical(l.store.view(), &l.table, u.face).unwrap().into_iter().enumerate() {
+            let lexicon = Lexicon::visible(l.store.view(), &l.table, u.face, j);
             let s = sig.expect("prints");
             let r = readings(&s.text, &lexicon).unwrap_or_else(|e| panic!("{}: {}", s.name, e));
             let det = parse_signature_deterministic(&s.text, &lexicon).expect("reads");
@@ -830,12 +880,14 @@ fn one_law_keeps_its_face_across_the_three_skins() {
     let t2 = signature_to_classical(s2.view(), &tb2, "闭蕴破证").unwrap().text;
     let t4 = signature_to_classical(s3.view(), &tb3, "闭蕴破证").unwrap().text;
     assert_eq!(t4, t2, "the classical text is the same before and after the English skin");
-    // Against the full corpus `子` is a registered name (a type of C2-HORIZON)
-    // and the printer passes it over; against the units up to C2-HORIZON it is
-    // the eleventh local name. Same nodes, two texts (CLASSICAL.md §15).
-    assert_eq!(t1.replace('丑', "子"), t4);
+    // The sequence of local names does not look at what is registered (rule
+    // 词五), and each item is said against the names it can see (词四): the
+    // text printed against the whole corpus is the text printed against the
+    // units up to C2-HORIZON.
+    assert_eq!(t1, t4);
     let (s5, tb5, _) = before(id);
-    let lexicon = Lexicon::from_table(&tb3);
+    let (f3, i3) = tb3.item_by_name("闭蕴破证").unwrap();
+    let lexicon = Lexicon::visible(s3.view(), &tb3, f3, i3.0 as usize);
     let item = parse_signature(&t4, &lexicon).unwrap();
     let mut u5 = u3.clone();
     let d = u5.decls.iter_mut().find(|d| d.name.zh == "闭蕴破证").unwrap();
@@ -848,7 +900,6 @@ fn one_law_keeps_its_face_across_the_three_skins() {
 #[test]
 fn every_law_keeps_its_face_across_the_three_skins() {
     let full = load();
-    let lexicon = Lexicon::from_table(&full.table);
     let all = laws();
     let mut store = Store::new(WenLiLaw);
     let mut table = SkinSideTable::new();
@@ -858,6 +909,8 @@ fn every_law_keeps_its_face_across_the_three_skins() {
         for (_, name) in all.iter().filter(|(u, _)| *u == unit.id) {
             tried += 1;
             let text = signature_to_classical(full.store.view(), &full.table, name).unwrap().text;
+            let (f, i) = full.table.item_by_name(name).unwrap();
+            let lexicon = Lexicon::visible(full.store.view(), &full.table, f, i.0 as usize);
             let mut u1 = unit.clone();
             let d = u1.decls.iter_mut().find(|d| d.name.zh == *name).unwrap();
             *d = parse_signature(&text, &lexicon).and_then(|it| it.graft(d)).unwrap();
@@ -940,4 +993,253 @@ fn the_longest_statement_is_measured() {
     println!("longest statement: {} ({} characters)", best.1, best.0);
     // On the hand port (13 units) it was 微子涌现宏子; the whole trunk has a longer one.
     assert_eq!(best, (1927, String::from("临全截面")));
+}
+
+// ---------------------------------------------------------------- the notation table (second layer, S0)
+
+/// Every proposed row passes the S0 checks. Neither reader implements these
+/// sentence productions yet, so no row can pass its fresh-variable probe.
+#[test]
+fn the_trunk_notation_table_is_checked_before_use() {
+    let l = load();
+    let report = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap();
+    assert_eq!(report.provisional.iter().filter(|row| !row.open).count(), 30);
+    assert_eq!(report.provisional.len(), 832);
+    assert!(report.runtime.is_empty());
+    assert!(!Lexicon::from_table(&l.table).with_notation(&report.runtime).is_note("益"));
+    assert!(report.overlaps.iter().any(|(a, b, _)| a == "继" && b == "继不逾零"));
+    assert!(report.overlaps.contains(&("量".into(), "量益".into(), "量益".into())));
+    assert!(report.overlaps.iter().all(|(a, b, _)| l.table.lookup(a).is_some() || l.table.lookup(b).is_some()));
+}
+
+/// Collision refused, overlap between table words refused, unknown items
+/// refused (`E-CLS-TABLE`).
+#[test]
+fn notation_collisions_overlaps_and_unknown_items_are_refused() {
+    let l = load();
+    let admit = |rows: &str| -> Result<Admission, ClassicalError> {
+        let src = format!("# test\n{}", rows);
+        Notation::for_table(&src, l.store.view(), &l.table)
+    };
+    let code = |rows: &str| admit(rows).map(|_| "checked").unwrap_or_else(|e| e.code);
+    // A well-formed small table passes the structural checks.
+    assert_eq!(code("数加\t算子\t益\t2\t0,1\t-\n数继\t之式\t继\t1\t0\t-\n"), "checked");
+    for (rows, why) in [
+        // the word is another item's registered name
+        ("数继\t之式\t数\t1\t0\t-\n", "another item's name"),
+        // the word is a keyword, a local name, a numeral, a hypothesis ordinal
+        ("数继\t之式\t之\t1\t0\t-\n", "keyword"),
+        ("数继\t之式\t丑\t1\t0\t-\n", "local name"),
+        ("数继\t之式\t十二\t1\t0\t-\n", "numeral"),
+        ("数继\t之式\t设二\t1\t0\t-\n", "hypothesis ordinal"),
+        ("数继\t之式\t一曰\t1\t0\t-\n", "enumeration ordinal"),
+        // one word, two classes, two items
+        ("数加\t算子\t益\t2\t0,1\t-\n数继\t之式\t益\t1\t0\t-\n", "two classes"),
+        // one word, one class, two items: same word, not admitted in this table
+        ("数加\t算子\t益\t2\t0,1\t-\n数乘\t算子\t益\t2\t0,1\t-\n", "same word"),
+        // a slot bound twice
+        ("合\t且\t且\t2\t0,1\t-\n分命\t且\t且\t2\t0,1\t-\n", "slot twice"),
+        // an argument neither said nor unsaid; said out of order; read off an unsaid one
+        ("同\t关系\t同\t3\t1,2\t-\n", "argument missing"),
+        ("不逾\t关系\t不逾\t2\t1,0\t-\n", "order"),
+        ("同\t关系\t同\t3\t1,2\t0=型0\n", "read off an unsaid argument"),
+        // a relation says two arguments
+        ("二幂\t关系\t大于\t1\t0\t-\n", "class arity"),
+        // an item nobody registered: unknown notation
+        ("无此名\t之式\t无\t1\t0\t-\n", "unknown item"),
+        // two table words overlap: 终 + 之 against 终之
+        ("数继\t之式\t终\t1\t0\t-\n二幂\t之式\t终之\t1\t0\t-\n", "overlap of table words"),
+        ("数继\t之式\t终\t1\t0\t-\n二幂\t之式\t终一曰\t1\t0\t-\n", "an enumeration label completes the overlap"),
+        ("数继\t之式\t终\t1\t0\t-\n二幂\t之式\t终数\t1\t0\t-\n", "a registered suffix completes the overlap"),
+    ] {
+        assert_eq!(code(rows), "E-CLS-TABLE", "{}: {}", why, rows);
+    }
+    let err = admit("数加\t之式\t添\t2\t1\t0=型1").unwrap_err();
+    assert_eq!(err.code, "E-CLS-TABLE");
+    assert!(err.msg.contains("argument 0 does not occur in argument 1"), "{err}");
+    let err = admit("同延\t之式\t延理\t6\t3,4,5\t0=境,1=型5,2=型5").unwrap_err();
+    assert_eq!(err.code, "E-CLS-TABLE");
+    assert!(err.msg.contains("argument 5's declared type is not a recovery pattern"), "{err}");
+    let huge = format!("数继\t之式\t继\t{}\t0\t-", usize::MAX);
+    assert_eq!(code(&huge), "E-CLS-TABLE");
+    for fields in ["主=0 主=1", "以= 以=0", "主=1 于=- 于=-"] {
+        let err = admit(&format!("单调算子\t角色\t单调\t2\t{fields}\t0=型1")).unwrap_err();
+        assert_eq!(err.code, "E-CLS-TABLE");
+        assert!(err.msg.contains("line 2: repeated role field"), "{err}");
+    }
+    let lx = Lexicon::new();
+    assert_eq!(parse_signature("立律曰试读。罕。", &lx).unwrap_err().code, "E-CLS-UNKNOWN-WORD");
+    // A malformed line is refused as well.
+    assert_eq!(admit("数继\t之式\t继\n").map(|_| ()).unwrap_err().code, "E-CLS-TABLE");
+    // An overlap with a registered name is reported, not refused.
+    let r = admit("数继\t之式\t继\t1\t0\t-\n").unwrap();
+    assert!(r.overlaps.iter().any(|(a, b, _)| a == "继" && b == "继不逾零"), "{:?}", r.overlaps);
+}
+
+/// Two candidate forms already have the spelling of an ordinary, fully
+/// applied first-layer chain. Probe that spelling on fresh, typed variables.
+#[test]
+fn plain_possessive_spellings_preserve_fresh_applications() {
+    let mut l = load();
+    let report = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap();
+    let before = load();
+    let mut probed = Vec::new();
+    for row in &report.provisional {
+        if row.class != daoli_wen_skin::classical::NoteClass::Poss || row.word != row.item || row.omits() {
+            continue;
+        }
+        let (face, i) = l.table.item_by_name(&row.item).unwrap();
+        if !l.table.item_names(face, i).unwrap().univs.is_empty() {
+            continue;
+        }
+        let (params, app, chain, carrier) = match row.item.as_str() {
+            "二幂" => ("[x : 数]", "(二幂 x)", "甲之二幂", "数"),
+            "五值合" => ("[x : 五值海廷] [y : 五值海廷]", "(五值合 x y)", "甲、乙之五值合", "五值海廷"),
+            other => panic!("supply a typed fresh-variable probe for {other}"),
+        };
+        let source = format!(
+            r#"(子 PROBE-{}|"探针"|"Probe" (出 律 藏 验{}|Probe{} (理) ({params}) :
+                ((@ 同 1) {carrier} {app} {app}) := ((@ 同反 1) {carrier} {app})))"#,
+            row.item, row.item, row.item
+        );
+        let mut unit = parse_wenz(&source, Skin::Zh).unwrap().remove(0);
+        let want = elaborate_unit(l.store.view(), &l.table, &unit).unwrap().names;
+        admit_unit(&mut l.store, &mut l.table, &unit, &mut fuel()).unwrap();
+        let sig = signature_to_classical(l.store.view(), &l.table, &unit.decls[0].name.zh).unwrap();
+        assert_eq!(sig.text.matches(chain).count(), 2, "{}", sig.text);
+        let lexicon = Lexicon::visible(l.store.view(), &l.table, want.face, 0);
+        unit.decls[0] = parse_signature(&sig.text, &lexicon).unwrap().graft(&unit.decls[0]).unwrap();
+        same(&before.store, &before.table, &unit, &want).unwrap();
+        probed.push(row.item.as_str());
+    }
+    assert_eq!(probed, ["二幂", "五值合"]);
+}
+
+/// Print declarations and imports whose names contain a reserved character,
+/// then reseal the text accepted by both plain readers.
+#[test]
+fn plain_compound_names_can_contain_shi_and_yue() {
+    let logic = parse_wenz(C0, Skin::Zh).unwrap().remove(0);
+    let mut full = Store::new(WenLiLaw);
+    let mut names = SkinSideTable::new();
+    admit_unit(&mut full, &mut names, &logic, &mut fuel()).unwrap();
+    let sources = [
+        r#"(子 CLS-NAMES|"名"|"Names"
+             (出 用 透 信使|Messenger (理) () : 理境 := 真)
+             (出 用 透 古曰|Saying (理) () : 理境 := 真))"#,
+        r#"(子 CLS-USE|"引"|"Use"
+             (出 律 藏 试律|Law (理) ([h : 信使]) : 古曰 := h))"#,
+    ];
+    let mut before = Store::new(WenLiLaw);
+    let mut prev_names = SkinSideTable::new();
+    admit_unit(&mut before, &mut prev_names, &logic, &mut fuel()).unwrap();
+    for src in sources {
+        let mut unit = parse_wenz(src, Skin::Zh).unwrap().remove(0);
+        admit_unit(&mut full, &mut names, &unit, &mut fuel()).unwrap();
+        let want = names.unit_by_id(&unit.id).unwrap();
+        for (i, sig) in unit_signatures_to_classical(full.view(), &names, want.face).unwrap().into_iter().enumerate() {
+            let sig = sig.unwrap();
+            if sig.name == "试律" {
+                assert!(sig.text.contains("若信使") && sig.text.contains("则古曰"), "{}", sig.text);
+            }
+            let lx = Lexicon::visible(full.view(), &names, want.face, i);
+            let item = parse_signature(&sig.text, &lx).unwrap();
+            unit.decls[i] = item.graft(&unit.decls[i]).unwrap();
+        }
+        same(&before, &prev_names, &unit, want).unwrap();
+        admit_unit(&mut before, &mut prev_names, &unit, &mut fuel()).unwrap();
+    }
+}
+
+/// §13 puts the unranked existential before type-directed completion. In
+/// these two stores the imported domain has the same spelling at different
+/// sorts. Erasing just the ranked head yields exactly the same application.
+#[test]
+fn an_unranked_existential_needs_the_imported_domains_sort() {
+    let logic = parse_wenz(C0, Skin::Zh).unwrap().remove(0);
+    let mut unranked = Vec::new();
+    for (domain, rank, prefix) in [("理境", "1", "一阶之有"), ("(型 零)", "2", "二阶之有")] {
+        let mut store = Store::new(WenLiLaw);
+        let mut table = SkinSideTable::new();
+        admit_unit(&mut store, &mut table, &logic, &mut fuel()).unwrap();
+        let domain_unit = format!(
+            "(子 CLS-DOM|\"域单元\"|\"Domain\" (出 用 透 试域|Carrier (理) () : (界 {rank}) := {domain}))"
+        );
+        admit_source(&mut store, &mut table, &domain_unit, Skin::Zh, &mut fuel()).unwrap();
+        let prop = format!("((@ 有 {rank}) 试域 (函 ([x : 试域]) 真))");
+        let source = format!(
+            "(子 CLS-USE|\"句单元\"|\"Use\" (出 律 藏 试律|Law (理) ([h : {prop}]) : {prop} := h))"
+        );
+        let mut unit = parse_wenz(&source, Skin::Zh).unwrap().remove(0);
+        let want = elaborate_unit(store.view(), &table, &unit).unwrap().names;
+        admit_unit(&mut store, &mut table, &unit, &mut fuel()).unwrap();
+        let text = signature_to_classical(store.view(), &table, "试律").unwrap().text;
+        let lex = Lexicon::visible(store.view(), &table, want.face, 0);
+        assert_eq!(text.matches(prefix).count(), 2);
+        let erased = text.replace(prefix, "有");
+        let tree = parse_signature(&erased, &lex).unwrap();
+        unranked.push(tree.clone());
+
+        let mut before = Store::new(WenLiLaw);
+        let mut names = SkinSideTable::new();
+        admit_unit(&mut before, &mut names, &logic, &mut fuel()).unwrap();
+        admit_source(&mut before, &mut names, &domain_unit, Skin::Zh, &mut fuel()).unwrap();
+        let original = unit.decls[0].clone();
+        unit.decls[0] = parse_signature(&text, &lex).unwrap().graft(&original).unwrap();
+        same(&before, &names, &unit, &want).unwrap();
+        unit.decls[0] = tree.graft(&original).unwrap();
+        let err = same(&before, &names, &unit, &want).unwrap_err();
+        assert!(err.contains("`有` takes 1 universe level(s)"), "{err}");
+    }
+    assert_eq!(unranked[0], unranked[1]);
+}
+
+/// Real printer output for review, in native declaration order. The target
+/// blocks are copied from the design so an edit there also changes the fixture.
+#[test]
+fn printed_targets_and_every_eleventh_law_are_frozen() {
+    let l = load();
+    let notation = Notation::for_table(TRUNK_NOTATION, l.store.view(), &l.table).unwrap().runtime;
+    let mut texts = std::collections::BTreeMap::new();
+    let mut law = 0;
+    let mut sample = String::new();
+    for unit in l.table.units() {
+        for sig in unit_signatures_with(l.store.view(), &l.table, unit.face, &notation).unwrap() {
+            let sig = sig.unwrap();
+            if sig.kind == SigKind::Law {
+                law += 1;
+                if law % 11 == 0 {
+                    sample.push_str(&format!("## {}\n\n```text\n{}```\n\n", sig.name, sig.text));
+                }
+            }
+            texts.insert(sig.name, sig.text);
+        }
+    }
+    assert_eq!(law, 437);
+    assert_eq!(sample.matches("## ").count(), 39);
+
+    let design = include_str!("../CLASSICAL-NOTATION.md");
+    let section = design.split_once("\n## 12. 十五段").unwrap().1.split_once("\n### 12.1").unwrap().0;
+    let mut targets = String::from("# 十五段陈述\n\n");
+    let mut count = 0;
+    for part in section.split("\n### ").skip(1) {
+        let (heading, body) = part.split_once('\n').unwrap();
+        let name = heading.split('`').nth(1).unwrap();
+        let (_, target) = body.split_once("目标：").unwrap();
+        let from = if target.starts_with("同上，一字不改。") { body } else { target };
+        let hand = from.split_once("```text\n").unwrap().1.split_once("\n```").unwrap().0;
+        let printed = &texts[name];
+        targets.push_str(&format!("## {heading}\n\n打印器（S0）\n\n```text\n{printed}```\n\n设计目标\n\n```text\n{hand}\n```\n\n"));
+        count += 1;
+    }
+    assert_eq!(count, 15);
+    for (file, actual) in [("classical_targets.md", targets), ("classical_sample.md", sample)] {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data").join(file);
+        let actual = format!("{}\n", actual.trim_end());
+        if std::env::var_os("CLASSICAL_FREEZE").is_some() {
+            std::fs::write(path, actual).unwrap();
+        } else {
+            assert_eq!(actual, std::fs::read_to_string(path).unwrap(), "{file} changed");
+        }
+    }
 }

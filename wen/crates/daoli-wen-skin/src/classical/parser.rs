@@ -79,7 +79,7 @@ fn show(t: Option<&Tok>) -> String {
         Some(Tok::Comma) => String::from("`，`"),
         Some(Tok::Pause) => String::from("`、`"),
         Some(Tok::Semi) => String::from("`；`"),
-        Some(Tok::Global(n)) | Some(Tok::Local(n)) | Some(Tok::Decl(n)) => format!("`{}`", n),
+        Some(Tok::Global(n)) | Some(Tok::Local(n)) | Some(Tok::Decl(n)) | Some(Tok::Note(n)) => format!("`{}`", n),
         Some(Tok::Num(n)) => format!("`{}`", numeral(*n).unwrap_or_default()),
     }
 }

@@ -5,21 +5,17 @@
 > Implemented in [`src/classical/`](src/classical/mod.rs), gated by
 > [`tests/classical_gates.rs`](tests/classical_gates.rs).
 >
-> **Measured** (focused run of this crate's tests, not a full suite): all 187
-> signatures of the native corpus (`wen/wen-native/*.wenz`: 13 units, 90 laws,
-> 79 definitions, 18 inductive types) are said in the classical skin and read
-> back to the same `FaceId` and `RootId`, bit for bit. 159 need no naming step;
-> 28 need 108 between them. Nothing is refused on this corpus.
+> **Measured on the generated trunk.** All 929 signatures of 28 native units
+> print and seal back to their original face and root. The independent reader
+> finds exactly one derivation for each. Across the bracketed Chinese,
+> classical and bracketed English skins, all 437 laws keep their face and root.
+> Section 14 gives the counts and the per-item evidence.
 >
-> **Stage 1 added** (same focused run): rule A1 (§7a), a second reader that
-> tries every segmentation and every derivation, so that a text with two legal
-> readings is refused (`E-CLS-AMBIGUOUS`) instead of read by preference; each
-> of the 187 printed texts has exactly one derivation, the deterministic
-> reader's. The per-item results are frozen in
-> [`tests/data/classical_signatures.tsv`](tests/data/classical_signatures.tsv)
-> (no item fails). All 90 laws keep their unit's `FaceId` and `RootId` from the
-> bracketed Chinese source through this skin to the bracketed English skin and
-> back. The appendix shows ten laws as printed.
+> The second layer has reached S0. Its table and visible names preserve the
+> first-layer text byte for byte. All 832 proposed forms are provisional. The
+> reader and printer take the runtime table returned by admission, currently
+> empty. The S1 existential needs the type-directed
+> level recovery scheduled for S3. [Staging witness and rule status](CLASSICAL-NOTATION.md#s0-status)
 >
 > **Not covered:** proof bodies and shown bodies of definitions; the item
 > metadata (reach, role beyond law / definition / type, wall, shown / hidden /
@@ -96,7 +92,7 @@ like. `「」『』` are refused in a signature (`E-CLS-QUOTE`: they quote text,
 a signature quotes none).
 *One reading:* a character is in the alphabet or the text is refused.
 
-**L2 Keywords.** Thirty, closed:
+**L2 Keywords.** The first-layer grammar uses the following thirty words. S0 also reserves `或 使 以 曰` and canonical enumeration labels (`一曰` through `九十九曰`) for the notation grammar.
 
 | group | keywords |
 |---|---|
@@ -108,14 +104,15 @@ a signature quotes none).
 | application | `于` `与` `之` |
 | function type | `自` `至` `映` |
 
-**L3 Registered names.** The zh names of the side table (items, constructors,
-recursors), and the names the text itself declares (L7). A name is sayable when
-it is made of Han characters and is not spelled exactly like a keyword. A name that is not sayable is not a word of this skin: every signature
-that cites it is refused (`E-CLS-NAME`). Names are words; they have no internal
-structure for the reader.
+**L3 Registered names.** Each signature sees the items its unit imports and its
+own unit's items through the current item, including their constructors and
+recursors. The text also introduces its declared names (L7). S0 reserves
+keywords and default local names. A sayable registered name consists of Han
+characters. Compound names such as `信使` and `古曰` are single words when
+registered. A signature that cites an unsayable name is refused (`E-CLS-NAME`).
 
 **L4 Local names.** The heavenly stems `甲 乙 丙 丁 戊 己 庚 辛 壬 癸`, then the
-earthly branches `子 丑 寅 卯 辰 巳 午 未 申 酉 戌 亥`, then a stem and a numeral
+eleven earthly branches `丑 寅 卯 辰 巳 午 未 申 酉 戌 亥`, then a stem and a numeral
 from two: `甲二 … 癸二 甲三 …`. This is a lexical class: the lexer needs no
 scope to recognise one.
 
@@ -123,11 +120,9 @@ scope to recognise one.
 `九十九`; not `一十`, not `一十二`). Anything else made of numeral characters is
 refused (`E-CLS-NUMERAL`). Numerals occur only as universe levels.
 
-**L6 Longest match.** At each position the longest of keyword, registered name,
-local name and numeral is the word. At equal length a registered name beats a
-local name or a numeral (`子` is a type of the corpus, so `子` is always that
-type and the printer passes the local name `子` over); a registered name cannot
-tie with a keyword (L3). If nothing matches, the text is refused
+**L6 Longest match.** At each position the lexer takes the longest candidate.
+At equal length it tries a keyword, a registered name, a notation word,
+a local name, then a numeral. The registered name `子` is available. If nothing matches, the text is refused
 (`E-CLS-UNKNOWN-WORD`): an unregistered word is never guessed.
 *One reading:* the lexer is a function.
 
@@ -322,7 +317,7 @@ exactly one derivation, counted over **every** segmentation of it into words
 (not only the longest-match one) and every derivation of the grammar above
 with C2, C6 and C7. Two or more derivations are refused (`E-CLS-AMBIGUOUS`),
 also when they give the same tree; so is a search that does not end within its
-budget (four million steps; the longest corpus text takes 846). The one
+budget (four million steps). The one
 derivation must be the tree the deterministic reader read, or the text is
 refused (`E-CLS-INTERNAL`: the two readers disagree, a bug).
 
@@ -387,14 +382,13 @@ The source's binder names are ASCII and are not on the face, so the printer
 names every local itself.
 
 **Rule.** The `k`-th named thing in scope takes the `k`-th name of the sequence
-of L4 that is not a registered name. "Named thing" means a universe parameter,
+of the fixed sequence in L4. "Named thing" means a universe parameter,
 a named binder (`凡`, `函`, `入`, `置`) or a naming step (`令`), counted in the
 order they come into scope. Unnamed hypotheses do not count.
 
 Consequences:
 
-* **Deterministic:** the name depends only on the nodes and on which names are
-  registered.
+* **Deterministic:** the name depends on the number of named entries already in scope.
 * **Capture-free:** a name is given only when it is not in scope, and the reader
   refuses any text that binds a name twice (`E-CLS-SHADOW`).
 * **Names are reused** when a scope has ended: the four inner quantifiers of
@@ -402,10 +396,8 @@ Consequences:
 * **One sequence for everything.** Universe parameters come first because they
   are bound first: `设阶甲。凡乙属甲阶之型，…`. The reader tells a level from a
   term by how the name was bound.
-* **`子` is passed over** on this corpus, because `子` is a registered name:
-  after `癸` comes `丑`.
-* On this corpus no signature needs more than twenty names at once, so every
-  local name is one character.
+* The fixed sequence goes from `癸` to `丑`. The highest local name in
+  the 929 printed signatures is `乙四`, position 43.
 
 **Hypotheses** are not named in a statement. A later stage that says proof
 bodies needs to refer to them; the natural names are ordinals in order of
@@ -457,11 +449,11 @@ line. Layout is white space and carries no meaning (L1).
 ## 11. Naming steps: which shapes need them
 
 Three shapes cannot be said in place. This is the full list for the node kinds
-of §8; the counts are for the 187 corpus signatures.
+of §8. The counts below cover the 929 signatures.
 
 **N1 A non-final argument that is an application T5 cannot say**: one of its
 own arguments after the first is not a word, or its first argument is not
-itself a chain (63 steps). Smallest example, `加继右`:
+itself a chain (482 steps). An example, `加继右`:
 
 ```text
 (同 数 (数加 m (数继 n)) (数继 (数加 m n)))        ; .wenz, levels left out
@@ -477,7 +469,7 @@ because it is not the last argument. The third argument, by contrast, is the
 chain `甲、乙之数加之数继`.
 
 **N2 A non-final argument that is a binder form** (a `Π` that is not a function
-type, a λ, a `let`) (43 steps). Smallest example, the conclusion of `子蕴相契`,
+type, a λ, a `let`) (229 steps). An example, the conclusion of `子蕴相契`,
 `(合 (箭 P Q) (箭 Q P))`: the first argument of `合` is an implication.
 
 ```text
@@ -487,7 +479,7 @@ type, a λ, a `let`) (43 steps). Smallest example, the conclusion of `子蕴相�
 
 (`P` and `Q` stand here for the two long propositions of the real text.)
 
-**N3 A head that is not a word** (a β-redex) (2 steps, both in `验不推常`):
+**N3 A head that is not a word** (a β-redex) (8 steps, including `验不推常`):
 `((函 ([_ : 数]) 真然) 数零)` is said `令卯为函辰属数，真然；` and then `数零之卯`.
 
 Why a naming step and not a closing particle: a closer (`者`, `也`) for every
@@ -495,14 +487,9 @@ nested argument is a bracket under another name, and the text becomes a
 transliterated formula. A naming step is the device the Wen 4 grammar already
 has for this (`令名为…`, [`wen4_grammar_v1.json`](../../spec/wen4_grammar_v1.json)),
 it costs no node, and it keeps every sentence flat: say a quantity, give it a
-name, go on. What chains (T5) buy was measured while the rules were being
-settled: with chains of one argument only (`参之头`), 57 signatures needed 194
-steps; with T5 as it stands, 28 need 108.
-
-Distribution: 159 signatures need none, 11 need one, 3 two, 4 three, 3 four,
-and seven need between six and nineteen (`生生总契` needs 19: it restates four
-earlier theorems in one conjunction). Of the 90 laws, 27 need at least one
-step; of the 79 definitions, none; of the 18 inductive types, one (`子`).
+name, go on. The earlier 187-item hand port needed 108 steps. On the full
+trunk, 733 signatures need none. Of the other 196, 186 are laws, 3 are
+definitions and 7 are inductive types. Counts per signature appear in §14.
 
 Where the remaining steps come from is plain in the counts: `合`, `非`, `有`,
 `同` are ordinary constants in the corpus, so `合 A B` with `A` a clause is an
@@ -707,18 +694,17 @@ fields are five hypotheses joined by `；且`, each a quantified clause closed b
 
 | | |
 |---|---|
-| units, items | 13, 187 |
-| signatures said | 187 |
-| read back to the same `FaceId` and `RootId` | 187 |
-| refused | 0 |
-| laws / definitions / inductive types | 90 / 79 / 18 |
-| signatures with no naming step | 159 |
-| signatures with naming steps, steps | 28, 108 (N1 63, N2 43, N3 2) |
-| characters of classical text | about 14 700 |
-| largest number of local names in scope at once | 20 |
-| derivations of each printed text over all segmentations (A1) | exactly 1 (most search steps: 846, `微子涌现宏子`) |
-| laws (all 90 are `出 律`) with the same `FaceId` and `RootId` from bracketed Chinese to classical to bracketed English | 90 |
-| longest statement | `微子涌现宏子`, 814 characters, 9 naming steps (A.10) |
+| units, items | 28, 929 |
+| signatures printed / same face and root / refused | 929 / 929 / 0 |
+| laws / definitions / inductive types | 437 / 436 / 56 |
+| signatures with / without naming steps | 196 / 733 |
+| naming steps | 719 (482 application, 229 clause, 8 head) |
+| level annotations at sorts / cited heads | 637 / 2,428 (3,065 total, zero omitted at S0) |
+| characters excluding layout whitespace | 84,988 |
+| highest allocated local name | `乙四` (43rd) |
+| signatures with exactly one derivation | 929 |
+| laws with one face and root across all three skins | 437 |
+| longest law excluding layout whitespace | `临全截面`, 1,927 characters |
 
 Every item's status, its number of derivations, its naming steps and its
 length are frozen in
@@ -731,12 +717,12 @@ and `every_law_keeps_its_face_across_the_three_skins`): for each law, the unit i
 read from the bracketed Chinese source; the law's signature is printed in this
 skin, read back and grafted; the unit so read is printed in the bracketed
 English skin and read back. The three sealed units have one `FaceId` and one
-`RootId`, for all 90 laws. For `闭蕴破证` the trip goes on: the unit read from
+`RootId`, for all 437 laws. For `闭蕴破证` the trip goes on: the unit read from
 English is committed, its classical text is printed again (identical to the
 one printed before the English skin, from a store holding the same units) and
 read back to the same face.
 
-The dump of all 187 texts with their status:
+The dump of all 929 texts with their status:
 
 ```sh
 CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' cargo test --manifest-path wen/Cargo.toml \
@@ -797,8 +783,7 @@ CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' cargo test --manifest-path wen/Cargo.
 1. **A notation table beside the name table** (outside the face, like names):
    it would say that the item named `合` is written `且` between two clauses,
    `非` before one, `有` as `有甲属T使…`, `同` as `…同…` with its type and level
-   said once. On this corpus that removes most of the 43 steps of kind N2 and
-   turns §13.3 into sentences. It needs its own rules for where such a
+   said once. The design targets the naming steps of kind N2 and the sentences in §13.3. It needs its own rules for where such a
    connective's clauses end, which is the delicate part and is why it is not in
    stage 0.
 2. **The header for metadata**, so that a classical item carries its whole
@@ -818,10 +803,10 @@ Regenerating what is frozen, deliberately, after a change of the grammar or
 of the printer's choices:
 
 ```sh
-CLASSICAL_FREEZE=1 cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin \
-  --test classical_gates the_round_trip_table_is_frozen
-cargo test --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates \
-  -- --ignored --nocapture print_the_appendix
+CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' CLASSICAL_FREEZE=1 cargo test \
+  --manifest-path wen/Cargo.toml -p daoli-wen-skin --test classical_gates _frozen
+CARGO_BUILD_JOBS=2 RUSTFLAGS='-D warnings' cargo test --manifest-path wen/Cargo.toml \
+  -p daoli-wen-skin --test classical_gates -- --ignored --nocapture print_the_appendix
 ```
 
 ## Appendix: ten laws as the printer gives them
