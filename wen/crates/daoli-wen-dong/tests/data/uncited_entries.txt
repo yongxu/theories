@@ -1,0 +1,19 @@
+# Entries of a 出 律 telescope that no step of the law's own proof cites.
+# Frozen by tests/dong_usage.rs (corpus_uncited_entries_are_frozen) over the
+# native corpus wen/wen-native/*.wenz: 90 laws with a readable body, 390 entries.
+# Columns: law <TAB> entry index <TAB> declared name <TAB> kind (D data, H hypothesis)
+#          <TAB> class (derived from usage; idle = in neither proof nor statement).
+# No hypothesis is uncited and no entry is idle: every line below is a datum
+# the statement speaks of and the proof leaves implicit (it reaches the proof
+# only through the types of other entries or of the proof's own binders).
+小极归	0	S	D	data-in-types-only
+小极归	1	F	D	data-in-types-only
+小极归	4	x	D	data-in-conclusion
+闭蕴破证	1	Agree	D	data-in-types-only
+焦蕴自反	0	S	D	data-in-conclusion
+焦蕴对称	0	S	D	data-in-conclusion
+焦蕴收窄	0	S	D	data-in-conclusion
+焦蕴收窄	2	Obs	D	data-in-conclusion
+焦蕴收窄	3	F	D	data-in-conclusion
+焦蕴收窄	6	s	D	data-in-conclusion
+焦蕴收窄	7	t	D	data-in-conclusion

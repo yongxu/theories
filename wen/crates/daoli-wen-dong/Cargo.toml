@@ -1,0 +1,16 @@
+[package]
+name = "daoli-wen-dong"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "Wen understanding (懂): untrusted analysis over checked daoli-wen-li units. Telescope, usage, shift by deletion, recognition and speaking, where every answer other than 未 carries a witness the law re-checks."
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+daoli-wen-ti = { path = "../daoli-wen-ti" }
+daoli-wen-li = { path = "../daoli-wen-li" }
+
+[dev-dependencies]
+daoli-wen-skin = { path = "../daoli-wen-skin" }
