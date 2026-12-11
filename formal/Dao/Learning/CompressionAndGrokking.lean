@@ -4,6 +4,7 @@ import Dao.Core.Persistence
 import Dao.Core.Boundaries
 import Dao.Analysis.Probability
 import Dao.Analysis.Dynamics
+import Dao.Learning.QuarticFlatness
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -599,16 +600,11 @@ theorem oodFlatnessFiberSplitWall :
   refine ⟨fun obs deployOK hSplit =>
       ⟨fiberSplitRefutesReadsOff hSplit, fun cert hClosed => fiberSplitRefutesClosedCert hSplit cert hClosed⟩,
     ?_⟩
-  have hAgree : trainFlatnessObs ![1, 0] = trainFlatnessObs ![1, 1] := by
-    simp [trainFlatnessObs]
-  have hYes : oodZeroSpurious ![1, 0] := by simp [oodZeroSpurious]
-  have hNo : ¬ oodZeroSpurious ![1, 1] := by simp [oodZeroSpurious]
-  have hSplit : FiberSplit trainFlatnessObs oodZeroSpurious :=
-    ⟨![1, 0], ![1, 1], hAgree, hYes, hNo⟩
-  refine ⟨hAgree, hSplit, fiberSplitRefutesReadsOff hSplit, fun cert hClosed => ?_⟩
-  exact (agreeRefutesClosedCert
-    (Agree := fun a b => trainFlatnessObs a = trainFlatnessObs b)
-    (PropU := oodZeroSpurious) hAgree hYes hNo cert hClosed).2.2
+  have hObs : trainFlatnessObs =
+      QuarticFlatness.predictionReadout ∘ QuarticFlatness.lossFlatnessObs QuarticFlatness.quarticLoss :=
+    funext fun θ => (QuarticFlatness.predictionReadoutEq θ).symm
+  rw [hObs]
+  exact QuarticFlatness.quarticFlatnessFiberSplitWall QuarticFlatness.predictionReadout
 
 /-! ## 6. Finite-Horizon & Orientation Boundaries (`验 ⊭`, `独 ⊭`) -/
 
