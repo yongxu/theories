@@ -4,7 +4,7 @@
 >
 > **基线已经在动。** 本稿写作期间 `main` 前进到 `e1732b51a2`。其中 `e25b44c1d2` 和 `e1732b51a2` 已在修第 3 节的一部分：带类型的陈述降不下去时现在报错，不再落到恒真式骨架；保留骨架的白名单已删除。按提交说明，没有类型的陈述在声明了关系词汇的模块里仍走骨架；第 6 路的形状模板还在（`elab.rs` 第 3552 行）。第 3 节和第 9 节第 0 步要按那条线落地后的状态重新清点。
 >
-> **并行的相关工作。** [`../formal-spine-review/SPINE-REVIEW.zh.md`](../formal-spine-review/SPINE-REVIEW.zh.md) 在审 `formal/Dao` 主干的结构与贯通；本稿的库主干、`↔` 桥、「把每条律放到它最小的境上」都依赖它的结论。接下来的路线应当由这几条线合起来定，本稿第 9 节只是其中一个视角。
+> **并行的相关工作。** [`../formal-spine-review/SPINE-REVIEW.zh.md`](../formal-spine-review/SPINE-REVIEW.zh.md) 在审 `formal/Dao` 主干的结构与贯通；本稿的库主干、`↔` 桥、「把每条律放到它最小的境上」都依赖它的结论。接下来的路线应当由这几条线合起来定，本稿第 9 节只是其中一个视角。 它的 §8.9 逐条回应了本稿：哪些 Dao 名字可以当桥靶、本稿引用的八个结果各自稳不稳、两个顺序问题怎么答。下文凡据它改过的引用都已直接改掉。
 >
 > **怎么来的。**
 > - 第一轮：Ren 问现在有四五个《文》，能不能优雅地收成一个。五个只读的 Opus 各看一个角度，Codex Astra（ultra）带四个子代理独立再看一遍，Fable 综合。
@@ -57,7 +57,7 @@
 | `wen-ti` 的单元：签名、可见或隐藏的体、墙；面与根 | 一段封口的境；面是它公开的一侧 | 〔读码〕 |
 | `PrecondFiber` 的细化与拉回；`PartialOp.propose : (s : I) → pre.holds s → Δ` | 带前置条件的算子，就是「所需境 ⊢ 结论」；总纲的母方程 `T_g : (I ∣ Φ_g) → (I′, Δ_g)` 正是它 | 〔Dao 已证〕 |
 | `CompCompat`：相容 / 缺中介 / 逾量 / 域正交 | 把两条理接起来时辨认的四种结局，对应 `定/缺/逾/悖` | 〔Dao 已证〕 |
-| `CoverSite` 与粘合判据 | 组合的所需境 = 各部分所需境在公共部分上的粘合 | 〔Dao 已证〕 |
+| `CoverSite` 与粘合判据（与 `ScaleUnit` 里的 `HorizonAtlas` 是同一结构的两份，主干审阅稿拟合并） | 组合的所需境 = 各部分所需境在公共部分上的粘合 | 粘合判据本身〔Dao 已证〕；「所需境的组合就是这种粘合」是建模一步，〔论证〕 |
 | 投影、纤维、`FiberSplit` | 观察窗：把一段境遮住之后剩下什么；纤维里分裂就是「在这个窗里定不了」 | 〔Dao 已证〕 |
 | 三份焦点栈（seed、Lean、展开器）；`临` | 境的带名字、带优先级的呈现；回指就是在其中选一项 | 〔读码〕 |
 | 核里的 `PrecondHeader`（字符串标签的树）；seed 的前置条件 DAG；展开器里的第三个求值器 | 「所需的境」的三份互不相通的拷贝 | 〔读码〕 |
@@ -160,8 +160,8 @@
 3. **立向（`愿`）。** 从前沿里挑出一条。这一步引用一个声明出来的立向，并带 `愿` 墙。
 
 为什么不能有一个默认的总分，仓库里有三条已证的定理：
-- `ParamIndep.notEntails`：纯动力学推不出该选哪个（`独 ⊭`）。
-- `paretoFrontierNoGlobalCodebook`：两个境交叉的地方，没有一个全序对两边都安全。
+- `ParamIndep.notEntails`：纯动力学推不出该选哪个（`独 ⊭`）。它的精确陈述是同文件的 `ParamIndep.entailsIffUniversal`；要讲「到哪里为止」时引后者。
+- `totalRefutesCrossedRelations`：两个境交叉的地方，没有一个全序对两边都安全。充要条件是 `totalSafeIffNested`。（`paretoFrontierNoGlobalCodebook` 的第一支就是它；那条定理「无全局码本」的一支只量化到两个码本，名字比陈述宽，不宜引。）
 - `optimumEndsBeyond`：只在看得见的条件上求最优，而看不见的条件还有余地时，最优解会把某个看不见的条件压到需要以下。
 
 所以这里要对「在这个情境下找到最好的道理」这句话提一点异议：**没有声明参照的时候，能给的是一条前沿加上缺口；单数的「最好」只在一个点了名的立向之下存在。** 而且每次说，都要同时说出用的是哪一族标准、标准之外还有什么没看。这和 Ren 早先说的「评价总是相对于某个东西」是同一件事。
@@ -179,6 +179,7 @@
 - **理由。** 墙是不靠证明而立住的方式，每一种要有自己的准入和解除规则。「靠从事例归纳而立」用的就是 `验` 的规则，`验 ⊭` 正是关于它的定理。
 - **实况。** `wen-ti` 里的这一位只出现在定义、皮的关键字和测试里；原生语料里标 `归` 的条目是 0 条。〔读码〕
 - **做法。** 去掉这一位。想保留「直接观察」与「由事例推广」的区别，就记成 `验` 项上的一个来历字段。同时把两条防火墙定理的墙改回纯 `理`。
+- **各种墙现有的边界定理**（据主干审阅稿 §8.9）。`验`：有限日志边界，精确范围是带容许轨迹类的那一版（草稿已核，未入库）。`愿`：`ParamIndep.entailsIffUniversal`。`运`：`rankedExecPromotesToTotal`。`闻`：在读到的范围内没有找到对应的边界定理，〔开放〕。
 - **另一类不是墙的东西。** 依赖宿主检查器（`归图`）不是认识论上的一种，而是「锥里用了哪些检查器」的一个开放集合。v2 已经在墙之外单独记它。
 - **什么会推翻它。** 出现一个条目，它的准入或解除规则既不能用这四种表达，也不能用「依赖哪个检查器」表达。即使那样，推广的方向也是开放的种类集合，不是第五位。
 
@@ -280,5 +281,5 @@
 
 - 第一轮：五份 Opus 分镜头报告，一份 Codex Astra 报告。第二轮：两份 Fable 报告（构造者与挑战者），以及另一个 session 关于「境为一等对象」的回答。均为 2026-12-11 只读研究，未入库。
 - [`docs/REVIEW-2026-12-11.md`](../../REVIEW-2026-12-11.md)；[`docs/ONTOLOGY-100.zh.md`](../../ONTOLOGY-100.zh.md) §1.1、§3.3；[`docs/LIVING-SEED.zh.md`](../../LIVING-SEED.zh.md)。
-- [`formal/Dao/Core/Observation.lean`](../../../formal/Dao/Core/Observation.lean)（`closedIffNotFiberSplit`、`Frontier`、`optimumEndsBeyond`）；[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)（`ParamIndep`）；[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)（`PartialOp`、`CompCompat`、`CoverSite`、`coproductNotDefinableFromNegAndProd`）；[`CausalCompression.lean`](../../../formal/Dao/Core/CausalCompression.lean)（`paretoFrontierNoGlobalCodebook`）。
+- [`formal/Dao/Core/Observation.lean`](../../../formal/Dao/Core/Observation.lean)（`closedIffNotFiberSplit`、`Frontier`、`optimumEndsBeyond`）；[`Boundaries.lean`](../../../formal/Dao/Core/Boundaries.lean)（`ParamIndep`）；[`CoproductAndCovering.lean`](../../../formal/Dao/Core/CoproductAndCovering.lean)（`PartialOp`、`CompCompat`、`CoverSite`、`coproductNotDefinableFromNegAndProd`）；[`Composition.lean`](../../../formal/Dao/Core/Composition.lean)（`totalRefutesCrossedRelations`、`totalSafeIffNested`）。
 - [`docs/design/wen-compression-tree/BLUEPRINT.zh.md`](../wen-compression-tree/BLUEPRINT.zh.md)；[`docs/design/wenli-ultimate-form/ULTIMATE-FORM.zh.md`](../wenli-ultimate-form/ULTIMATE-FORM.zh.md)；[`docs/design/wen4-master-plan/WEN4-MASTER-PLAN.zh.md`](../wen4-master-plan/WEN4-MASTER-PLAN.zh.md)。
