@@ -168,6 +168,13 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "dpi_scale_comp",
         "dpi_scale_iter",
         "nat_pigeonhole_bounded",
+        "cyclic_pair_dissipative_invariant",
+        "vsim_absorbing_radius_transfer",
+        "contractive_sublevel_certifies_gfp",
+        "scale_tube_certifies_kernel",
+        "no_injective_into_shorter_list",
+        "card_lower_bound_of_pairwise_sep",
+        "stock_unheld",
         "quot_universal_factor",
         "write_isolated_shu_transfers_closed",
         "unfolds_gap_new",
@@ -216,6 +223,7 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "externalized_scratchpad_lifts_fixed_depth",
         "unbounded_residual_explosion_wall",
         "dissipative_pressure_forces_compression",
+        "anchored_coupling_survives_vs_unanchored_stripped",
         "int_add_neg_equiv_zero",
         "int_eq_trans",
         "rat_le_refl",
@@ -248,6 +256,11 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "lin_crowding_bounds_branch_width",
         "lin_rollback_rehearsal_restores",
         "macro_zi_bounded_rehearsal_section",
+        "macro_zi_bounded_rehearsal_section_full",
+        "lin_rollback_preserves_viability_and_fork_hygiene",
+        "lin_temporary_lens_vs_permanent_shift",
+        "ambiguity_overflow_absorbing_and_sound",
+        "struct_ming_tracks_macro_xiang",
         "temporary_is_exact_at_epoch",
         "impermanence_breaks_frozen_name",
         "co_align_safe_invariant",
@@ -257,6 +270,7 @@ fn gate1_empty_env_bootstrap_and_all_tiers_verified() {
         "hierarchical_compression_beats_flat",
         "indexed_stock_unheld",
         "no_ultimate_static_codebook",
+        "missing_dims_count_lower_bound",
         "no_ultimate_static_codebook_clause7",
         "no_ultimate_static_codebook_full",
         "cached_compression_opens_endogenous_dimension",
@@ -1043,24 +1057,25 @@ fn gate4_lean4_export_and_mdl_json_report() {
         .map(|n| n.node_id.as_str())
         .collect();
     println!("EARNING_NODES={:?}", earning);
-    // Honest outcome (measured 11 Dec 2026, after the five completion lanes were joined and
-    // deduplicated): ten contracts earn from real proofs, and still earn with the Tier-6 spine cut
-    // off: logic, Nat (now holding every shared Nat fact and decision procedure), scale, process
-    // unfolding with Box/Closed/Trace, horizon with its focus fibers and list operations, Gfp,
-    // C2-COVER (its one bounded pigeonhole is cited by C5-ORGANS and C5-ATTN-COMP), C2-OPEN (Says /
-    // Unfolds cited by C5-ATTN-COMP), C3-ZI and 归契属.
+    // Honest outcome (measured 11 Dec 2026, after the second-round lanes, the reordering of the
+    // contracts into a topological order of the spec DAG, and the third-round fragments): thirteen
+    // contracts earn. Ten of them still earn with the Tier-6 spine cut off: logic, Nat, scale,
+    // process unfolding, horizon, Gfp, C2-OPEN (Says / Unfolds and the unfolding witness, cited by
+    // C5-ATTN-COMP), 归契属, C3-ZI, and C4-KAIWEI (its endogenous Sigma genesis is cited by
+    // C5-ATTN-COMP's clause (7) and cached-compression opening; written before it since the
+    // reordering).
     //
-    // Two more earn only through the Tier-6 spine master in 03 (`tier6_full_spine_master`), whose
-    // `柱…` pillar defs restate each S1 law's statement and so cite its contract's members: C3-TUI
-    // (cited but not earning without the spine) and C5-ATTN-COMP (a terminal without it). The
-    // spine's citations are bookkeeping, not reuse by another proof; read these two as "earning via
-    // the spine", not as foundations.
+    // Three more earn only through the spine master (`tier6_full_spine_master`), whose `柱…`
+    // pillar defs restate each S1 law's statement written when the spine was built: C1-INT-RAT,
+    // C3-TUI and C5-ATTN-COMP (cited but not earning without it; C5-ORGANS now cites
+    // C5-ATTN-COMP's clause (1)). Read these as "earning via the spine", not as foundations.
     //
     // Cited but too rarely, or too cheaply per site, to pay for their definitions
-    // (c_def + k >= k * c_inline): C2-SURGERY, C5-ADAPT, C1-INT-RAT (whose signed-Rat laws made
-    // c_def large), C4-DBLIND, and C4-HE / C5-ORGANS / C3-LIN / C5-COALIGN (cited only by the
+    // (c_def + k >= k * c_inline): C2-SURGERY, C2-COVER (its viability family and list
+    // pigeonholes raised c_def; C5-ORGANS no longer cites its pigeonhole directly), C4-DBLIND,
+    // C4-HE, C3-LIN, C5-COALIGN, C5-ADAPT and C5-ORGANS (the last four, and C4-HE, cited only by the
     // spine). Terminals (k = 0): the S2/S3 firewalls, which no S1 declaration may cite, and the 04
-    // capstones C2-POSET, C3-MING-YU, C4-KAIWEI, which the spine (01..03) does not cover.
+    // capstones C2-POSET and C3-MING-YU, which nothing cites.
     assert_eq!(
         earning,
         [
@@ -1070,27 +1085,28 @@ fn gate4_lean4_export_and_mdl_json_report() {
             "C2-UNFOLD",
             "C2-HORIZON",
             "C2-PERSIST",
-            "C2-COVER",
             "C2-OPEN",
-            "C3-ZI",
             "C2-ISO",
+            "C3-ZI",
+            "C4-KAIWEI",
+            "C1-INT-RAT",
             "C3-TUI",
             "C5-ATTN-COMP"
         ]
     );
-    for unused in ["C2-FIREWALL", "C2-POSET", "C3-MING-YU", "C4-KAIWEI"] {
+    for unused in ["C2-FIREWALL", "C2-POSET", "C3-MING-YU"] {
         let n = report.nodes.iter().find(|n| n.node_id == unused).expect("node");
         assert!(n.is_terminal, "{} gained outside uses; update the spec", unused);
     }
     for cited in [
         "C2-SURGERY",
+        "C2-COVER",
+        "C4-DBLIND",
         "C4-HE",
-        "C5-ADAPT",
-        "C5-ORGANS",
-        "C1-INT-RAT",
         "C3-LIN",
         "C5-COALIGN",
-        "C4-DBLIND",
+        "C5-ADAPT",
+        "C5-ORGANS",
     ] {
         let n = report.nodes.iter().find(|n| n.node_id == cited).expect("node");
         assert!(!n.is_terminal && !n.earns_leverage, "{} leverage status changed; update the spec", cited);

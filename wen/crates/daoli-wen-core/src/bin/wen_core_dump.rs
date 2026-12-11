@@ -33,7 +33,7 @@ const C3_SRC: &str = include_str!("../../../../wen-core/03_c3_compression_and_is
 const C4_SRC: &str = include_str!("../../../../wen-core/04_c4_complete_tree.wenc");
 
 /// Key pure-`S1` theorems that Kernel 3 must see as `does not depend on any axioms`.
-const KEY_THEOREMS: [&str; 70] = [
+const KEY_THEOREMS: [&str; 102] = [
     "tier6_full_spine_master",
     "tier5_emergence_master",
     "nat_scale_satisfies_laws",
@@ -108,6 +108,43 @@ const KEY_THEOREMS: [&str; 70] = [
     "yu_label_swap_equiv",
     "field_image_policy_blind",
     "open_generative_rhythm_invariance",
+    // Second round: C2-OPEN's unfolding witness and gap laws, C5-COALIGN's two clocks, C5-ATTN-COMP's
+    // cached-compression laws, clause (7) of noUltimateStaticCodebook and the full seven-clause law
+    // over C4-KAIWEI's endogenous Sigma genesis, and the C1-INT-RAT headline laws.
+    "unfolds_gap_new",
+    "unfolds_gaps_differ",
+    "unfolding_unfolds",
+    "unfolding_never_returns",
+    "monitor_plant_early_saves_vs_blind_collapse",
+    "six_unit_seam_loop_plant",
+    "cached_compression_induces_automated_inattention",
+    "decompression_restores_lost_distinction",
+    "orthogonal_slice_refines_focus",
+    "all_old_slices_fail_on_novel_split",
+    "compression_attention_capacity_wall",
+    "no_ultimate_static_codebook_clause7",
+    "no_ultimate_static_codebook_full",
+    "endogenous_genesis_separates_split",
+    "cached_compression_opens_endogenous_dimension",
+    "srat_mul_inv_equiv_one",
+    "srat_le_total",
+    "srat_zero_ne_one",
+    // Third-round fragments: C2-PERSIST / C2-COVER (viability family, list pigeonholes), C3-LIN (M2-M5),
+    // C5-ORGANS (anchored coupling) and C5-ATTN-COMP (missing-dimension count).
+    "cyclic_pair_dissipative_invariant",
+    "contractive_sublevel_certifies_gfp",
+    "scale_tube_certifies_kernel",
+    "vsim_absorbing_radius_transfer",
+    "no_injective_into_shorter_list",
+    "card_lower_bound_of_pairwise_sep",
+    "stock_unheld",
+    "macro_zi_bounded_rehearsal_section_full",
+    "lin_rollback_preserves_viability_and_fork_hygiene",
+    "lin_temporary_lens_vs_permanent_shift",
+    "ambiguity_overflow_absorbing_and_sound",
+    "struct_ming_tracks_macro_xiang",
+    "anchored_coupling_survives_vs_unanchored_stripped",
+    "missing_dims_count_lower_bound",
 ];
 
 /// Which wall a bundle's root must carry.
