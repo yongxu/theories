@@ -1,0 +1,395 @@
+{
+  "bridges": [
+    {
+      "axioms": [
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.hAgreeIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.hYesIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.hNoIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.hClosedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.conclusionIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.falseIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.notIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.andIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.boxIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.closedIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.notBridge"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.C1ObsP1.andBridge"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.iffRefl"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.iffTrans"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.impCongr"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.andCongr"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.notCongr"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.daoFromWen"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.AgreeRefutesClosedCert.daoStatementIsDao"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "False",
+            "theorem": "WenBridges.C1ObsP1.falseIff",
+            "wen": "WenExtra11.DaoliKernelV2Export.False"
+          },
+          {
+            "lean_or_dao": "Not",
+            "theorem": "WenBridges.C1ObsP1.notIff",
+            "wen": "WenExtra11.DaoliKernelV2Export.Not"
+          },
+          {
+            "lean_or_dao": "And",
+            "theorem": "WenBridges.C1ObsP1.andIff",
+            "wen": "WenExtra11.DaoliKernelV2Export.And"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Observation.Box",
+            "theorem": "WenBridges.C1ObsP1.boxIff",
+            "wen": "WenExtra11.DaoliKernelV2Export.Box"
+          },
+          {
+            "lean_or_dao": "Dao.Core.Observation.Closed",
+            "theorem": "WenBridges.C1ObsP1.closedIff",
+            "wen": "WenExtra11.DaoliKernelV2Export.Closed"
+          }
+        ],
+        "1_helpers": [
+          "WenBridges.C1ObsP1.notBridge",
+          "WenBridges.C1ObsP1.andBridge",
+          "WenBridges.iffRefl",
+          "WenBridges.iffTrans",
+          "WenBridges.impCongr",
+          "WenBridges.andCongr",
+          "WenBridges.notCongr"
+        ],
+        "2_wen_statement": "WenBridges.AgreeRefutesClosedCert.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.AgreeRefutesClosedCert.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.AgreeRefutesClosedCert.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.AgreeRefutesClosedCert.daoStatementIsDao",
+        "4_entrywise_equivalences": [
+          "WenBridges.AgreeRefutesClosedCert.hAgreeIff",
+          "WenBridges.AgreeRefutesClosedCert.hYesIff",
+          "WenBridges.AgreeRefutesClosedCert.hNoIff",
+          "WenBridges.AgreeRefutesClosedCert.hClosedIff",
+          "WenBridges.AgreeRefutesClosedCert.conclusionIff"
+        ],
+        "5_transports": {
+          "dao_from_wen": "WenBridges.AgreeRefutesClosedCert.daoFromWen",
+          "wen_from_dao": "WenBridges.AgreeRefutesClosedCert.wenFromDao"
+        }
+      },
+      "dao": {
+        "file": "formal/Dao/Core/Observation.lean",
+        "name": "Dao.Core.Observation.agreeRefutesClosedCert",
+        "source_sha256": "6d358c82410f2732b09353c4ef3cb8fe2c5e579277b4b379c2ca546de0d7b31d"
+      },
+      "entries": [
+        {
+          "dao": {
+            "index": 0,
+            "name": "U",
+            "restated_as": null
+          },
+          "equivalence": null,
+          "sort": "carrier",
+          "wen": {
+            "index": 0,
+            "name": "U",
+            "restated_as": null
+          }
+        },
+        {
+          "dao": {
+            "index": 1,
+            "name": "Agree",
+            "restated_as": null
+          },
+          "equivalence": null,
+          "sort": "carrier",
+          "wen": {
+            "index": 1,
+            "name": "Agree",
+            "restated_as": null
+          }
+        },
+        {
+          "dao": {
+            "index": 2,
+            "name": "PropU",
+            "restated_as": null
+          },
+          "equivalence": null,
+          "sort": "carrier",
+          "wen": {
+            "index": 2,
+            "name": "PropU",
+            "restated_as": null
+          }
+        },
+        {
+          "dao": {
+            "index": 3,
+            "name": "u₁",
+            "restated_as": null
+          },
+          "equivalence": null,
+          "sort": "carrier",
+          "wen": {
+            "index": 3,
+            "name": "u1",
+            "restated_as": null
+          }
+        },
+        {
+          "dao": {
+            "index": 4,
+            "name": "u₂",
+            "restated_as": null
+          },
+          "equivalence": null,
+          "sort": "carrier",
+          "wen": {
+            "index": 4,
+            "name": "u2",
+            "restated_as": null
+          }
+        },
+        {
+          "dao": {
+            "index": 5,
+            "name": "hAgree",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.DaoEntry.hAgree"
+          },
+          "equivalence": "WenBridges.AgreeRefutesClosedCert.hAgreeIff",
+          "sort": "premise",
+          "wen": {
+            "index": 5,
+            "name": "hAgree",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.WenEntry.hAgree"
+          }
+        },
+        {
+          "dao": {
+            "index": 6,
+            "name": "hYes",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.DaoEntry.hYes"
+          },
+          "equivalence": "WenBridges.AgreeRefutesClosedCert.hYesIff",
+          "sort": "premise",
+          "wen": {
+            "index": 6,
+            "name": "hYes",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.WenEntry.hYes"
+          }
+        },
+        {
+          "dao": {
+            "index": 7,
+            "name": "hNo",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.DaoEntry.hNo"
+          },
+          "equivalence": "WenBridges.AgreeRefutesClosedCert.hNoIff",
+          "sort": "premise",
+          "wen": {
+            "index": 7,
+            "name": "hNo",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.WenEntry.hNo"
+          }
+        },
+        {
+          "dao": {
+            "index": 8,
+            "name": "cert",
+            "restated_as": null
+          },
+          "equivalence": null,
+          "sort": "carrier",
+          "wen": {
+            "index": 8,
+            "name": "cert",
+            "restated_as": null
+          }
+        },
+        {
+          "dao": {
+            "index": 9,
+            "name": "hClosed",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.DaoEntry.hClosed"
+          },
+          "equivalence": "WenBridges.AgreeRefutesClosedCert.hClosedIff",
+          "sort": "premise",
+          "wen": {
+            "index": 9,
+            "name": "hClosed",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.WenEntry.hClosed"
+          }
+        },
+        {
+          "dao": {
+            "index": 10,
+            "name": "conclusion",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.DaoEntry.conclusion"
+          },
+          "equivalence": "WenBridges.AgreeRefutesClosedCert.conclusionIff",
+          "sort": "conclusion",
+          "wen": {
+            "index": 10,
+            "name": "conclusion",
+            "restated_as": "WenBridges.AgreeRefutesClosedCert.WenEntry.conclusion"
+          }
+        }
+      ],
+      "export_sha256": "2bf75f2c3a95b0916c78c5c52d7daa7529f8e3ec8a13ea7c9cbf3c0cf9d6df9f",
+      "guard": {
+        "entries_match_both_telescopes": true,
+        "equivalence_types_match_entries": true,
+        "equivalences_reach_no_outside_theorem": true,
+        "statements_match_theorem_types": true,
+        "transports_state_the_statements_and_use_the_right_theorem": true
+      },
+      "id": "agree_refutes_closed_cert",
+      "print_axioms_clean": 16,
+      "source": "wen/bridges/AgreeRefutesClosedCert.lean",
+      "status": "verified",
+      "usage_cross_check": {
+        "agree": true,
+        "dao_unused_premises": [],
+        "leaves": [
+          {
+            "agree": true,
+            "dao_path": "1",
+            "dao_premises_used": [
+              "hAgree",
+              "hNo",
+              "hClosed"
+            ],
+            "wen_path": "1",
+            "wen_premises_used_as_dao_names": [
+              "hAgree",
+              "hNo",
+              "hClosed"
+            ]
+          },
+          {
+            "agree": true,
+            "dao_path": "21",
+            "dao_premises_used": [
+              "hAgree",
+              "hYes",
+              "hClosed"
+            ],
+            "wen_path": "21",
+            "wen_premises_used_as_dao_names": [
+              "hAgree",
+              "hYes",
+              "hClosed"
+            ]
+          },
+          {
+            "agree": true,
+            "dao_path": "22",
+            "dao_premises_used": [
+              "hAgree",
+              "hYes",
+              "hNo",
+              "hClosed"
+            ],
+            "wen_path": "22",
+            "wen_premises_used_as_dao_names": [
+              "hAgree",
+              "hYes",
+              "hNo",
+              "hClosed"
+            ]
+          }
+        ],
+        "spine_extract_agrees": true,
+        "wen_unused_premises_as_dao_names": []
+      },
+      "wen": {
+        "exported_as": "WenExtra11.DaoliKernelV2Export.agree_refutes_closed_cert",
+        "file": "wen/wen-native/01_c1_four_laws.wenz",
+        "name_en": "agree_refutes_closed_cert",
+        "name_zh": "闭蕴破证",
+        "unit": "C1-OBS-P1",
+        "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
+      }
+    }
+  ],
+  "dao_sources_sha256": {
+    "formal/Dao/Core/Arithmetic.lean": "b7facede56ca15a256757cedbe495c5de8b5383ba0c6bc0b6465f8c40d55e1da",
+    "formal/Dao/Core/Meta.lean": "0609832d368331adf501701265c093743e624bb5338e57707ff7e3cd8015d6a3",
+    "formal/Dao/Core/Observation.lean": "6d358c82410f2732b09353c4ef3cb8fe2c5e579277b4b379c2ca546de0d7b31d",
+    "formal/Dao/Core/Unfolding.lean": "6a64514e4f8f5733085ff40ebab428fa71f8587155d9f818afd868d0d92e80ff"
+  },
+  "dao_toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "export": {
+    "path": "wen/bridges/export/NativeCorpus.lean",
+    "regenerate": "WEN_NATIVE_EXPORT_PATH=<abs path> cargo test --manifest-path wen/Cargo.toml -p daoli-wen-referee --test native_corpus_e2e",
+    "sha256": "2bf75f2c3a95b0916c78c5c52d7daa7529f8e3ec8a13ea7c9cbf3c0cf9d6df9f"
+  },
+  "note": "written by wen/bridges/verify_bridges.py; see wen/bridges/README.md",
+  "schema": "wen-bridges-ledger/v2"
+}
