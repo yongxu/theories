@@ -918,6 +918,8 @@ example {O : Type} [DecidableEq O] (sensor : State → O) {H a b : Nat} (lt : a 
 
 逐条分类（[`rank13-classification.zh.md`](rank13-classification.zh.md)）之后，Ren 定下：主干的上层部分是由证明接到核上的定理。按分类第 6 节的三件，三条并行的线落了 `Dao.Core.TimeEnvelope`（M7 的正确形状：随时间变化的包络，不是固定的球）、`Dao.Core.StorageEscape`（一致增量的逃逸律及其反模型）与 ε 提升的四个上层模块；8 条旧定理改由它们证明，5 条按原陈述接不上的保留原证、以新名字落下接核版本。细节、复核与读数变化见该稿第 8 节。第 5 节 M7 的设想（让 `ContractiveSublevel` 有实例即可收掉手证）以此为准改正。
 
+第二批（「成」即 `Dao.Core.Completion`、`GatedRuntime`、M14、M9 收口与其余各缝）见该稿第 9 节：分类里已没有"差一步"；Rank 3 的下一件是 M13。
+
 ### 12.3 还欠的，按建议的先后
 
 每一笔照旧：新内容进新模块；动 `formal/Dao/Core.lean`、`Test/Axioms.lean`、锚点登记表之前告知主管线一句；聚焦构建经串行锁一次一个；任何会编译"导入 Mathlib 的模块"的构建留到阶段末。

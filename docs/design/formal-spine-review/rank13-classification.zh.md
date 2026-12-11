@@ -1,6 +1,6 @@
 # Rank 1–3 接核分类清单
 
-> **状态：清单与依据。第 1–7 节是落库之前的读数；第 8 节记三件事落库之后的变化。** 2026-12-11，对象是 `main` 的 `6e246ca9d3`（自审阅快照 `802c0538b7` 以来 Rank 1–3 没有变动）。
+> **状态：清单与依据。第 1–7 节是落库之前的读数；第 8 节记第一批落库，第 9 节记第二批（「成」与剩下的 7 条缝）。** 2026-12-11，对象是 `main` 的 `6e246ca9d3`（自审阅快照 `802c0538b7` 以来 Rank 1–3 没有变动）。
 >
 > **为什么做。** 审阅稿 [`SPINE-REVIEW.zh.md`](SPINE-REVIEW.zh.md) 9.9 留下一问：Rank 1–3（`Dao.Analysis`、`Dao.Learning`、`Dao.Alignment`）算不算主干。按层整体回答有两种错法：整层算主干，会逼出名义的桥；整层退为应用库，会扔掉已有的真桥。所以改为逐条判断一条定理有没有**由证明**接到 Rank 0（`Dao.Core`）上。这份清单就是逐条判断的结果。是否、以及怎样据此定主干，由 Ren 决定。
 >
@@ -168,3 +168,23 @@ Rank 3：
 **读数的变化**（读过的 186 条）：辨认 15 → 21，弱辨认 3 → 0，提升 0 → 2，差一步 17 → 7，独立 84 → 89，其余不变。公开的 144 条里由证明接上的从 11 条到 15 条（Rank 1：3 → 5，Rank 2：6 → 8，Rank 3：2 → 2）；另有新落的 17 条上层定理按构造接核，加上 10 条 Core 母定理。剩下的 7 条差一步：`zeroTvReadoutSplitGeneral`、`liftTwoZeroEpsRecoversExactQuotient`（M14）、`commutantDrainBlindToLocalWitness`、`memSelfGenIffPpe`、`winningBeliefIffSafePolicy`、`oodFlatnessFiberSplitWall`、`runtimePassRefinesKernelViability`。Rank 3 还没有动。
 
 **检验**：各线在自己的 worktree 里逐个构建了所动模块；合入后在主检出跑了一次四个秩的汇合构建（`lake build Dao.Core Dao.Analysis Dao.Learning Dao.Alignment`，3,416 个作业，通过）、`Dao.Test.Axioms` 的构建（新加 34 条 `#print axioms` 检查：Core 的全部零公理，上层只用标准三条）、架构门。`lake test`、`core-isolated` 构建与论文行号锚点的刷新留到阶段末。
+
+---
+
+## 9. 第二批：「成」与剩下的 7 条缝（2026-12-11 夜）
+
+按 Ren 定下的次序分两波，六条 Codex Astra 线各在自己的分支上做，每条交回后由一位没写它的读者审阅（Opus，或本线协调者本人），按意见修订再提交到分支。照协调线重申的纪律，本批**不直接合入 `main`**：六个分支加上一笔登记，集成在 `formal/rank13-wave2` 上，由协调线合入。
+
+**新落的**
+- `Dao.Core.Completion`（「成」，零公理）：把边界态之间完成了的下层片段读作一步上层（`segmentProcess`），宏迹恰好展开为首尾相接的下层片段（`traceIffSplits`）。局部精确与身的拉回是 `localExactIffTraceExact`、`fiberLiftIffObservedExact`、`bodyIffOuter` 的应用，没有重述。实质在两条：下层从交接点可达的，恰是宏可达的交接点及其未完成前缀的终点（`reachIffHandoffOrInterior`），所以下层活当且仅当这两类点都守线且能走（`liveIffHandoffInterior`）——上层活核只管交接点那一半；反过来，未交接的每一步都使秩严格下降时，下层活推出上层活（`upperLiveOfRank`）。四个反模型各满足其余前提：段内失守、未完成分支上的死端、永不返回的内部自环、把空段算作完成。水池例只作入门：窗本来就把高、低读成同一粒。
+- `Dao.Alignment.GatedRuntime`（零公理域）：只走后继获放行的步时，放行就是门控过程的审计核（闭合由门控给出，即旧定理代入门控过程）；有内容的是 `gatedRuntimePassIffLiveKernel`：若每个放行态都有获放行的后继，放行当且仅当门控下可达的每个状态审计安全且还能走——对原过程的全称闭合 `hClosed` 换成了存在性的不阻塞条件；`gatedRuntimeDeadEnd` 说明这个条件去不掉。18 个审计记录的布尔字段仍是记录给的，未被核验。
+- `Dao.Analysis.SurgicalQuotient`（M14）：任一随机宏观核在 `2ε < 1` 内贴近确定的微观步时，精确手术商存在（经 `surgicalQuotientExistsIff` 与 `QuotientLaw.diracQuotRelFunctional`），`ε = 1/2` 时有反例，界是紧的；零误差的 ∃ 等价只是定义层的桥；`identityQuotientFailsSpecifiedMacroLaw` 说明旧定理那种"对指定宏观核"的等价为什么不成立。
+- `Dao.Learning.QuarticFlatness`：由损失 `((x²−1)² + 2(x−1)²)/12` 经 Mathlib 求导算出训练损失与 Hessian 迹，窗与旧的手写窗纤维相同；权重是为复现旧窗的纤维而选的唯一一组，分裂本身来自损失不依赖 θ₁。
+- `Dao.Analysis.CommutantDrain`：环境重置前后的两态在局部偏迹窗下是纤维分裂，任何只看局部偏迹的判据都定不了环境见证（薄：Core 一步作用在已算出的等式上）。
+- `Synthesis`、`Probability` 里原地改证：`memSelfGenIffPpe`、`winningBeliefIffSafePolicy` 两向都经 Core（新桥 `winningBeliefIffCoreGfp`，共用证书 `synthPolicyClosedLoopCert`），`zeroTvReadoutSplitGeneral` 经 `agreeRefutesClosedCert`。
+
+**旧定理的去向**（`rank13/classification.json` 中带 `class_before_wave2` 的 7 行）：转为辨认 4 条（`memSelfGenIffPpe`、`winningBeliefIffSafePolicy`、`zeroTvReadoutSplitGeneral`、`oodFlatnessFiberSplitWall`）；原样保留、接核版本以新名字落下的 3 条（`runtimePassRefinesKernelViability`、`commutantDrainBlindToLocalWitness` 记独立，`liftTwoZeroEpsRecoversExactQuotient` 记拼接）。
+
+**读数**（读过的 186 条）：辨认 21 → 25，差一步 7 → 0，独立 89 → 91，拼接 25 → 26，提升 2，副本 35，名义 7。公开的 144 条里由证明接上的 15 → 18（Rank 1：5 → 7，Rank 2：8 → 9，Rank 3：2 → 2；Rank 3 的连接在新模块 `GatedRuntime` 里）。这份分类里已没有"差一步"；Rank 3 的下一件仍是 M13。
+
+**检验**：各线在自己的 worktree 里构建了所动模块；集成分支上跑了一次四个秩的汇合构建、`Dao.Test.Axioms` 的构建（新加的公理检查见该文件）与架构门。`lake test`、`core-isolated` 构建、论文行号锚点刷新留到阶段末；`formal/README.md` 的模块清单两批都还没更新，留给阶段末的全仓改写。

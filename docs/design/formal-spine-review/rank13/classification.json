@@ -993,8 +993,11 @@
   "reader_class": "差一步",
   "astra": "agree",
   "astra_why": "从假定误差 γ<1/2 的读出取阈值 readout(obs x)>1/2 即得到对观测闭合且恰好判定目标的证书，agreeRefutesClosedCert 因而可以直接推出原来的半数下界。",
-  "class": "差一步",
-  "note": ""
+  "class": "辨认",
+  "note": "",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "γ<1/2 时阈值证书精确且对窗闭合，agreeRefutesClosedCert 给出 γ≥1/2 与无零误差读出"
  },
  {
   "rank": "Analysis",
@@ -1189,8 +1192,11 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "代入 M.stepOf 后零误差仍约束指定的 KBarDo，而 ModularSurgicalQuotient 只要求存在 reducedDo，要得双向等价还须将宏观核写作某个 reducedDo 的 Dirac 核并量化该见证。",
-  "class": "差一步",
-  "note": ""
+  "class": "拼接",
+  "note": "",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "原样保留：第一合取与 hSurg 无关，第三合取约束指定的 KBarDo；M14 由 SurgicalQuotient.modularSurgicalQuotientOfTvLtHalf 在旁补上，identityQuotientFailsSpecifiedMacroLaw 说明指定宏观核时等价不成立"
  },
  {
   "rank": "Analysis",
@@ -1493,8 +1499,11 @@
   "reader_class": "差一步",
   "astra": "agree",
   "astra_why": "环境重置前后的偏迹相等而同一投影见证的迹由 1 变 0，这两个矩阵已经给出目标“迹等于 1”所需的同窗异值对，只缺用它调用 Core 的分裂定理。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "数值见证原样保留；接核版本是 CommutantDrain.commutantDrainNoLocalCert（薄：Core 一步作用在算出的等式上）"
  },
  {
   "rank": "Analysis",
@@ -2104,8 +2113,11 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "apsOpMono 和 selfGenSetIffCoreGfp 已分别证明单调性与所提等价，真正缺的是在均衡抽取用到的后不动性这一步经该桥调用 Core 的 gfpPostfixed。",
-  "class": "差一步",
-  "note": ""
+  "class": "辨认",
+  "note": "",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "两向经 Core：正向 gfpFixed（经 selfGenSetIffCoreGfp；偏薄，展开 Gfp 已得见证），反向 gfpGreatest"
  },
  {
   "rank": "Analysis",
@@ -2129,8 +2141,11 @@
   "reader_class": "差一步",
   "astra": "seam-wrong",
   "astra_why": "guardOp 要求存在一个可行动作使每个非空后继信念获胜，kernelIffGfp 对给定过程的所有步量化，单纯改写 Gfp 仍缺由获胜信念选择策略的论证。",
-  "class": "差一步",
-  "note": ""
+  "class": "辨认",
+  "note": "",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "两向经 Core：正向在由获胜信念选出的策略的闭环上用 ViabilityCert.kernel（synthPolicyClosedLoopCert，与 winningBeliefClosedLoopKernel 共用），反向经新桥 winningBeliefIffCoreGfp 用 gfpGreatest"
  },
  {
   "rank": "Analysis",
@@ -2422,8 +2437,11 @@
   "reader_class": "差一步",
   "astra": "up:辨认",
   "astra_why": "对明定的 trainFlatnessObs，证明从参数点 ![1,0]、![1,1] 算出同窗异值后用 Core 排除解码器与证书，尚未由损失求导的是该窗口的 Hessian 解释。",
-  "class": "差一步",
-  "note": "Astra 主张升为辨认（Core 定理对明写的窗做了功）；裁决保留差一步：窗是手写的三元组，\"Hessian 迹\"不由任何损失算出，按\"拿不准取较弱\"。"
+  "class": "辨认",
+  "note": "Astra 主张升为辨认（Core 定理对明写的窗做了功）；裁决保留差一步：窗是手写的三元组，\"Hessian 迹\"不由任何损失算出，按\"拿不准取较弱\"。",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "窗由损失经 Mathlib 求导算出（QuarticFlatness；权重为复现旧窗的纤维而选），与旧窗纤维相同，Core 在算出的窗上排除解码器与闭证书"
  },
  {
   "rank": "Learning",
@@ -4286,8 +4304,11 @@
   "reader_class": "差一步",
   "astra": "agree",
   "astra_why": "检查器证明 allow 蕴含 AuditSafe，沿步保持 allow 则完全取自 hClosed，把后继通过检查写进门控过程的步关系即可为该过程导出闭合性。",
-  "class": "差一步",
-  "note": ""
+  "class": "独立",
+  "note": "",
+  "class_before_landing": "差一步",
+  "class_before_wave2": "差一步",
+  "landing": "原陈述以 hClosed 为假设，原样保留；接核版本是 GatedRuntime.gatedRuntimePassIffLiveKernel（非阻塞条件换掉对原过程的全称闭合），反例 gatedRuntimeDeadEnd"
  },
  {
   "rank": "Alignment",
