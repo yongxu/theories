@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `27` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `26` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `28` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `27` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -855,6 +855,46 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.LandedCatch.seasonEndCore' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.LandedCatch.seasonEndCore
 
+/-- info: 'Dao.Core.LandedCatch.seasonBodyInhabitedIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.seasonBodyInhabitedIff
+
+/-- info: 'Dao.Core.LandedCatch.admittedStartsOutsideBody' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.admittedStartsOutsideBody
+
+-- `Dao.Core.LivingUnit` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.LivingUnit.bodyLives' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.bodyLives
+
+/-- info: 'Dao.Core.LivingUnit.bodyOfLiveKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.bodyOfLiveKernel
+
+/-- info: 'Dao.Core.LivingUnit.stationBodyIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationBodyIff
+
+/-- info: 'Dao.Core.LivingUnit.stationCore' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationCore
+
+/-- info: 'Dao.Core.LivingUnit.stationWindowLossy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationWindowLossy
+
+/-- info: 'Dao.Core.LivingUnit.stationGuardNotConstant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationGuardNotConstant
+
+/-- info: 'Dao.Core.LivingUnit.stationGuardKept' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationGuardKept
+
+/-- info: 'Dao.Core.LivingUnit.stationRunsForever' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationRunsForever
+
+/-- info: 'Dao.Core.LivingUnit.stationAsWhole' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationAsWhole
+
+/-- info: 'Dao.Core.LivingUnit.stationLevels' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationLevels
+
+/-- info: 'Dao.Core.LivingUnit.stationOuterStepIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LivingUnit.stationOuterStepIff
+
 -- `Dao.Core.MarginTransfer` (`0`-axiom `Init`-only)
 /-- info: 'Dao.Core.MarginTransfer.noExit' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.MarginTransfer.noExit
@@ -1558,6 +1598,7 @@ run_cmd do
     `Dao.Core.LandedCatch,
     `Dao.Core.MarginTransfer,
     `Dao.Core.MacroUnit,
+    `Dao.Core.LivingUnit,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,

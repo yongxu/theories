@@ -688,10 +688,7 @@ theorem coupledFeedbackPreservesHostGfp
     (hCoupled : ∀ s s' : HostSubState, R s s' → floor ≤ s.hostReserve → floor ≤ s'.hostReserve)
     {s₀ : HostSubState} (hInit : floor ≤ s₀.hostReserve) :
     Gfp (guardBoxOp R (fun s => floor ≤ s.hostReserve)) s₀ := by
-  have hPost : PostFixed (guardBoxOp R (fun s => floor ≤ s.hostReserve))
-      (fun s => floor ≤ s.hostReserve) :=
-    fun s hs => ⟨hs, fun s' hStep => hCoupled s s' hStep hs⟩
-  exact gfpGreatest hPost s₀ hInit
+  exact SoundFor.withinBest ⟨fun s hs s' hStep => hCoupled s s' hStep hs, fun _ h => h⟩ s₀ hInit
 
 private theorem drainReachesZeroAux (run : Nat → HostSubState)
     (hDrain : ∀ t : Nat, 0 < (run t).hostReserve → (run (t + 1)).hostReserve + 1 ≤ (run t).hostReserve)
