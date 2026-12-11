@@ -306,7 +306,7 @@
           }
         }
       ],
-      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
+      "export_sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563",
       "guard": {
         "entries_match_both_telescopes": true,
         "equivalence_types_match_entries": true,
@@ -379,7 +379,7 @@
         "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "agree_refutes_closed_cert",
         "name_zh": "闭蕴破证",
-        "unit": "C1-OBS-P1",
+        "unit": "C2-HORIZON",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       }
     },
@@ -611,7 +611,7 @@
           "sort": "conclusion"
         }
       ],
-      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
+      "export_sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563",
       "guard": {
         "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
         "entries_match_both_telescopes": true,
@@ -676,10 +676,10 @@
       },
       "wen": {
         "exported_as": "WenCone.gfp_fold.DaoliKernelV2Export.gfp_fold",
-        "file": "wen/wen-native/00_c0_bootstrap.wenz",
+        "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "gfp_fold",
         "name_zh": "大极敛",
-        "unit": "C2-PERSIST-FP",
+        "unit": "C2-PERSIST",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       },
       "wen_entries": [
@@ -955,7 +955,7 @@
           "sort": "conclusion"
         }
       ],
-      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
+      "export_sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563",
       "guard": {
         "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
         "entries_match_both_telescopes": true,
@@ -1020,10 +1020,10 @@
       },
       "wen": {
         "exported_as": "WenCone.gfp_unfold.DaoliKernelV2Export.gfp_unfold",
-        "file": "wen/wen-native/00_c0_bootstrap.wenz",
+        "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "gfp_unfold",
         "name_zh": "大极展",
-        "unit": "C2-PERSIST-FP",
+        "unit": "C2-PERSIST",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       },
       "wen_entries": [
@@ -1332,7 +1332,7 @@
           }
         }
       ],
-      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
+      "export_sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563",
       "guard": {
         "entries_match_both_telescopes": true,
         "equivalence_types_match_entries": true,
@@ -1369,7 +1369,7 @@
         "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "lawvere_gap_unsaid",
         "name_zh": "展隙",
-        "unit": "C1-OPEN-P4",
+        "unit": "C2-OPEN",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       }
     },
@@ -1738,7 +1738,7 @@
           }
         }
       ],
-      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
+      "export_sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563",
       "guard": {
         "entries_match_both_telescopes": true,
         "equivalence_types_match_entries": true,
@@ -1783,7 +1783,7 @@
         "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "total_refutes_crossed_relations",
         "name_zh": "全序破交",
-        "unit": "C1-COVER-P3",
+        "unit": "C2-COVER",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       }
     },
@@ -1965,7 +1965,7 @@
         "grade": "c",
         "relation": "instance",
         "relation_checked": "some substitution is not a distinct bare Wen binder; whether the Wen conclusion also states less than the substituted Dao conclusion is not checked: instance, possibly weakened",
-        "specialised": "Patch, Claim := CoverSite (three sites), Val := the cone's Bool, A := the Möbius atlas (patch i admits g iff g (cover_next i) = cover_transport (mobius_twist i) (g i)), tw := the loop a → b → c → a with monodromy bool_neg; universes 0",
+        "specialised": "Patch, Claim := CoverSite (three sites), Val := the cone's Bool, A := the Möbius atlas (patch i admits g iff g (cover_next i) = bool_xor (mobius_twist i) (g i)), tw := the loop a → b → c → a with monodromy bool_neg; universes 0",
         "substitution": [
           {
             "dao_binder": "Patch",
@@ -1989,7 +1989,7 @@
             "dao_binder": "A",
             "dao_index": 3,
             "substitution": "WenBridges.TwistHolonomyRefutesGlobalSection.σA",
-            "term": "{ covers := fun i c => c = i ∨ c = cover_next i,\n  admissible := fun i g =>\n    WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq\n      WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Bool (g (cover_next i))\n      (cover_transport (mobius_twist i) (g i)) }"
+            "term": "{ covers := fun i c => c = i ∨ c = cover_next i,\n  admissible := fun i g =>\n    WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq\n      WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Bool (g (cover_next i))\n      (bool_xor (mobius_twist i) (g i)) }"
           },
           {
             "dao_binder": "tw",
@@ -2048,7 +2048,7 @@
           "sort": "conclusion"
         }
       ],
-      "export_sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388",
+      "export_sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563",
       "guard": {
         "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
         "entries_match_both_telescopes": true,
@@ -2097,7 +2097,7 @@
         "file": "wen/wen-native/01_c1_four_laws.wenz",
         "name_en": "cover_mobius_holonomy_refutes_global",
         "name_zh": "环戾拒全局",
-        "unit": "C1-COVER-P3",
+        "unit": "C2-COVER",
         "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
       },
       "wen_entries": [
@@ -2127,7 +2127,7 @@
   "export": {
     "path": "wen/bridges/export/NativeCorpus.lean",
     "regenerate": "WEN_NATIVE_EXPORT_PATH=<abs path> cargo test --manifest-path wen/Cargo.toml -p daoli-wen-referee --test native_corpus_e2e",
-    "sha256": "cd1dba3896488f60b7a8adc64566070582b77a7460ce02f59afeb4a3fea90388"
+    "sha256": "5136199ba39c97678e74d4591bb86a8ea49ad96c5ace4403a1c22b38531e3563"
   },
   "note": "written by wen/bridges/verify_bridges.py; see wen/bridges/README.md",
   "schema": "wen-bridges-ledger/v3",
@@ -2154,7 +2154,7 @@
       "outcome": "no_counterpart",
       "reason": "no Wen law states this theorem alone; its nearest native relative is 子蕴相契|zi_coherence_iff_yun_no_split with 子蕴正推|zi_coherence_to_yun_no_split and 子蕴反推|yun_no_split_to_zi_coherence (wen-native 02_c2_emergence_and_genesis.wenz, each with its own exported cone), which at a 子's horizon proj := 子境 Z states (静象 ∧ a 动象 exists) iff (no 裂蕴在 at any b ∧ fibre-consistent step); 静象|StaticXiang is 闭 under proj x = proj y and 裂蕴在|YunSplitAt is the per-fibre 裂蕴, with premises decFate, sectionMap + hSection as this theorem's decP and realizedQuotientExistsIff's sectionMap + hBack. Argued, not checked: it is closedIffNotFiberSplit and realizedQuotientExistsIff conjoined at proj := 子境 Z, an iff of conjunctions, so it follows from the pair and from neither alone (the spine review says the same of the Dao twin ziCoherenceIffYunNoSplit). A bridge relates one Wen law to one Dao theorem, so it is not bridged here",
       "relatives": [
-        "子蕴相契|zi_coherence_iff_yun_no_split, 子蕴正推|zi_coherence_to_yun_no_split, 子蕴反推|yun_no_split_to_zi_coherence (wen-native 02_c2_emergence_and_genesis.wenz, C2-HORIZON): the conjunction of this theorem and realizedQuotientExistsIff at a 子's horizon, see the reason",
+        "子蕴相契|zi_coherence_iff_yun_no_split, 子蕴正推|zi_coherence_to_yun_no_split, 子蕴反推|yun_no_split_to_zi_coherence (wen-native 02_c2_emergence_and_genesis.wenz, C3-ZI): the conjunction of this theorem and realizedQuotientExistsIff at a 子's horizon, see the reason",
         "名换保裂|bijection_preserves_fiber_split (wen-core 04_c4_complete_tree.wenc): fiber splits are preserved by a bijection of names, not the closed/split equivalence"
       ]
     },
@@ -2181,15 +2181,15 @@
       "outcome": "no_counterpart",
       "reason": "no Wen law states this theorem alone; its nearest native relative is 子蕴相契|zi_coherence_iff_yun_no_split (with 子蕴正推, 子蕴反推), whose dynamic half (a 动象 with proj = 子境 Z and micro_next = microNext exists iff q-equal states step to q-equal states) is this theorem at proj := 子境 Z. Argued, not checked: 子蕴相契 is this theorem and closedIffNotFiberSplit conjoined, an iff of conjunctions, so it follows from the pair and from neither alone; a bridge relates one Wen law to one Dao theorem, so it is not bridged here (see closedIffNotFiberSplit)",
       "relatives": [
-        "子蕴相契|zi_coherence_iff_yun_no_split, 子蕴正推|zi_coherence_to_yun_no_split, 子蕴反推|yun_no_split_to_zi_coherence (wen-native 02_c2_emergence_and_genesis.wenz, C2-HORIZON): this theorem and closedIffNotFiberSplit conjoined at proj := 子境 Z",
-        "动象同变|dx_equivariant (wen-native 02_c2_emergence_and_genesis.wenz, C2-HORIZON): the equivariance field of a 动象|DynamicXiang (a reduced dynamics given as data), i.e. one direction's witness packaged in a structure, not the iff",
+        "子蕴相契|zi_coherence_iff_yun_no_split, 子蕴正推|zi_coherence_to_yun_no_split, 子蕴反推|yun_no_split_to_zi_coherence (wen-native 02_c2_emergence_and_genesis.wenz, C3-ZI): this theorem and closedIffNotFiberSplit conjoined at proj := 子境 Z",
+        "动象同变|dx_equivariant (wen-native 02_c2_emergence_and_genesis.wenz, C3-ZI): the equivariance field of a 动象|DynamicXiang (a reduced dynamics given as data), i.e. one direction's witness packaged in a structure, not the iff",
         "施商充要|surgical_quotient_exists_iff (wen-core 01_c1_four_laws.wenc): an existence iff for the surgical (modular write) quotient, a different quotient"
       ]
     },
     {
       "dao": "Dao.Core.Observation.leastOfRoom",
       "outcome": "no_counterpart",
-      "reason": "wen-native has no Frontier, Rising, Room or Least; wen-core defines 前沿|Frontier (03_c3_compression_and_iso.wenc) but states no 'least of room' law",
+      "reason": "no Wen law states 'least of room'; the vocabulary is partly there: 前沿|Frontier is defined in wen-native (03_c3_compression_and_iso.wenz, C5-ATTN-COMP, from the trunk), while Rising, Room and Least have no Wen counterpart",
       "relatives": [
         "帕前无全|pareto_frontier_no_global_codebook (wen-core 03): about two codebooks on a frontier, a different law"
       ]
@@ -2197,12 +2197,12 @@
     {
       "dao": "Dao.Core.Observation.optimaLackIffBounded",
       "outcome": "no_counterpart",
-      "reason": "no Wen law states the bounded-lack criterion for frontier optima; same vocabulary gap as leastOfRoom"
+      "reason": "no Wen law states the bounded-lack criterion for frontier optima; 前沿|Frontier exists (wen-native C5-ATTN-COMP), the rest of the vocabulary does not (see leastOfRoom)"
     },
     {
       "dao": "Dao.Core.Unfolding.projectionExactIff",
       "outcome": "no_counterpart",
-      "reason": "wen-native has no Process or Trace; no Wen law states 'step-exact projection iff trace-exact projection'",
+      "reason": "no Wen law states 'step-exact projection iff trace-exact projection'; the vocabulary exists: 动|Process and 迹|Trace are defined in wen-native (01_c1_four_laws.wenz, C2-UNFOLD, from the trunk)",
       "relatives": [
         "迭成迹|iterate_is_trace (wen-core 01_c1_four_laws.wenc): iterates of a function form a trace, a different statement"
       ]
@@ -2210,23 +2210,23 @@
     {
       "dao": "Dao.Core.Unfolding.localExactIffTraceExact",
       "outcome": "no_counterpart",
-      "reason": "same vocabulary gap as projectionExactIff (no Process, Trace in the Wen corpus)"
+      "reason": "no Wen law states 'local exactness iff trace exactness'; 动|Process and 迹|Trace exist (wen-native C2-UNFOLD), as for projectionExactIff"
     },
     {
       "dao": "Dao.Core.Persistence.kernelIffGfp",
       "outcome": "no_counterpart",
-      "reason": "wen-native has Gfp and guardBoxOp (C2-PERSIST-FP, C1-DISS-P2) but no Process, Reach or ViabilityKernel, so no law states 'ViabilityKernel P guard s iff Gfp (guardBoxOp (stepRel P) guard) s'",
+      "reason": "no Wen law states 'ViabilityKernel P guard s iff Gfp (guardBoxOp (stepRel P) guard) s'; the vocabulary exists in wen-native: Gfp and guardBoxOp (C2-PERSIST), 动|Process and 迹|Trace (C2-UNFOLD), and 存续核|ViabilityKernel (03_c3_compression_and_iso.wenz, C5-COALIGN, from the trunk; defined over a step relation and 迹 reachability)",
       "relatives": [
-        "闭蕴入极|closed_implies_gfp (wen-native 01_c1_four_laws.wenz, C1-DISS-P2): a set within the guard and closed under any relation R lies in Gfp (guardBoxOp R guard). Argued, not checked: since every R is the step relation of a one-action process, it follows from kernelIffCert (←) and kernelIffGfp (→) together; a bridge relates one Wen law to one Dao theorem, so it is not bridged here",
-        "衡对极存|neutral_pair_gfp_viability (wen-native C1-DISS-P2): a neutral-pair storage bound lies in that Gfp, built on closed_implies_gfp"
+        "闭蕴入极|closed_implies_gfp (wen-native 01_c1_four_laws.wenz, C2-PERSIST): a set within the guard and closed under any relation R lies in Gfp (guardBoxOp R guard). Argued, not checked: since every R is the step relation of a one-action process, it follows from kernelIffCert (←) and kernelIffGfp (→) together; a bridge relates one Wen law to one Dao theorem, so it is not bridged here",
+        "衡对极存|neutral_pair_gfp_viability (wen-native C2-PERSIST): a neutral-pair storage bound lies in that Gfp, built on closed_implies_gfp"
       ]
     },
     {
       "dao": "Dao.Core.Persistence.kernelIffCert",
       "outcome": "no_counterpart",
-      "reason": "same vocabulary gap as kernelIffGfp (no ViabilityKernel, ViabilityCert in the Wen corpus)",
+      "reason": "no Wen law states 'ViabilityKernel iff a viability certificate exists'; 存续核|ViabilityKernel exists (wen-native C5-COALIGN), ViabilityCert has no Wen counterpart",
       "relatives": [
-        "闭蕴入极|closed_implies_gfp (wen-native C1-DISS-P2): see kernelIffGfp"
+        "闭蕴入极|closed_implies_gfp (wen-native C2-PERSIST): see kernelIffGfp"
       ]
     },
     {
@@ -2259,18 +2259,18 @@
     {
       "dao": "Dao.Core.Boundaries.ParamIndep.entailsIffUniversal",
       "outcome": "no_counterpart",
-      "reason": "wen-native defines 参无关|ParamIndep (C1-FIREWALL-S3) but states no law 'under a satisfied independent law, entailing Target iff Target holds everywhere'"
+      "reason": "wen-native defines 参无关|ParamIndep (C2-FIREWALL) but states no law 'under a satisfied independent law, entailing Target iff Target holds everywhere'"
     },
     {
       "dao": "Dao.Core.Boundaries.ParamIndep.notEntails",
-      "outcome": "walled",
-      "reason": "counterpart exists, walled, pending re-tag: 独不推义|param_indep_not_entails (wen-native 01_c1_four_laws.wenz, C1-FIREWALL-S3) carries the wall tag 愿 and is excluded from the pure export. Its first conjunct is Dao.Core.Boundaries.ParamIndep.cannotEntail (with the law's satisfaction law d v1 as a premise), which is notEntails up to contraposition; its second conjunct is a concrete witness. Not bridged",
+      "outcome": "native_counterpart",
+      "reason": "native counterpart exists, not yet bridged: 独不推义|param_indep_not_entails (wen-native 01_c1_four_laws.wenz, unit C2-FIREWALL) is pure 理 since the wen-core re-tag (af77fe18ea) and the regenerated native corpus, and its cone is exported as WenCone.param_indep_not_entails. Its first conjunct is Dao.Core.Boundaries.ParamIndep.cannotEntail (with the law's satisfaction law d v1 as a premise), which is notEntails up to contraposition; its second conjunct is a concrete witness. Not bridged (earlier outcome: walled, pending re-tag)",
       "wen": "独不推义|param_indep_not_entails"
     },
     {
       "dao": "Dao.Core.Boundaries.prefixFactoredClosed",
       "outcome": "no_counterpart",
-      "reason": "no Wen law states it; the same closedness is proved inline (an anonymous term) inside the proof of the walled 验不推常|finite_prefix_not_entails (C1-FIREWALL-S2)"
+      "reason": "no Wen law states it; the same closedness is proved inline (an anonymous term) inside the proof of 验不推常|finite_prefix_not_entails (wen-native C2-FIREWALL, pure 理 and exported since the regenerated native corpus)"
     },
     {
       "dao": "Dao.Core.Boundaries.paramIndepIffClosed",
@@ -2280,9 +2280,9 @@
     {
       "dao": "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
       "outcome": "no_counterpart",
-      "reason": "no Wen law states it. The nearest Wen law, 验不推常|finite_prefix_not_entails (C1-FIREWALL-S2), is walled (tag 验, excluded from the export, pending re-tag) and is a different sentence: its first conjunct (no prefix classifier is both complete and sound) is the third conjunct of Dao.Core.Boundaries.prefixMonitorRefutesClosedCert, which is not on the stable list",
+      "reason": "no Wen law states it. The nearest Wen law, 验不推常|finite_prefix_not_entails (wen-native C2-FIREWALL; pure 理 and exported as WenCone.finite_prefix_not_entails since the regenerated native corpus), is a different sentence: its first conjunct (no prefix classifier is both complete and sound) is the third conjunct of Dao.Core.Boundaries.prefixMonitorRefutesClosedCert, which is not on the stable list",
       "relatives": [
-        "验不推常|finite_prefix_not_entails (wen-native, walled 验)"
+        "验不推常|finite_prefix_not_entails (wen-native C2-FIREWALL, pure 理)"
       ]
     },
     {
@@ -2326,9 +2326,9 @@
     },
     {
       "dao": "Dao.Core.Openness.Unfolds.neverReturns",
-      "outcome": "wen_core_only",
-      "reason": "counterpart 展不归|unfolds_never_returns (with 展序|Unfolds, 展留|unfolds_keeps_on) is in wen-core 01_c1_four_laws.wenc only; wen-native C1-OPEN-P4 ports 展隙 and 四壁分层证 but not the Unfolds family, so it is not in the export. Read, not checked: the wen-core statement is the Dao one with stage index k + (n+1) for n + 1 + k",
-      "wen": "展不归|unfolds_never_returns (wen-core)"
+      "outcome": "native_counterpart",
+      "reason": "native counterpart exists, not yet bridged: 展不归|unfolds_never_returns (with 展序|Unfolds, 展留|unfolds_keeps_on) is in wen-native 01_c1_four_laws.wenz, unit C2-OPEN, generated from wen-core 01_c1_four_laws.wenc (earlier outcome: wen-core only), and its cone is exported as WenCone.unfolds_never_returns. Read, not checked: the wen-core statement is the Dao one with stage index k + (n+1) for n + 1 + k",
+      "wen": "展不归|unfolds_never_returns"
     },
     {
       "bridge_status": [
@@ -2349,9 +2349,9 @@
     },
     {
       "dao": "Dao.Core.CausalCompression.minimalCausalQuotientUniversal",
-      "outcome": "wen_core_only",
-      "reason": "counterpart 极小因果商|minimal_causal_quotient_universal is in wen-core 03_c3_compression_and_iso.wenc only (not in wen-native, not exported). Read, not checked: it is stated at Type 0 with CausalEquiv built from ev/st/dos rather than a CausalCompressionSystem, so it would be at most an instance (grade c) of the Dao theorem",
-      "wen": "极小因果商|minimal_causal_quotient_universal (wen-core)"
+      "outcome": "native_counterpart",
+      "reason": "native counterpart exists, not yet bridged: 极小因果商|minimal_causal_quotient_universal is in wen-native 03_c3_compression_and_iso.wenz, unit C5-ATTN-COMP, generated from wen-core 03_c3_compression_and_iso.wenc (earlier outcome: wen-core only), and its cone is exported as WenCone.minimal_causal_quotient_universal. Read, not checked: it is stated at Type 0 with CausalEquiv built from ev/st/dos rather than a CausalCompressionSystem, so it would be at most an instance (grade c) of the Dao theorem",
+      "wen": "极小因果商|minimal_causal_quotient_universal"
     }
   ]
 }

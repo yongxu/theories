@@ -17,7 +17,7 @@ use daoli_wen_ti::{Body, FaceId, ItemIdx, Reach, Role, Wall};
 #[test]
 fn every_signature_splits_and_rebuilds() {
     let (store, table) = load_corpus();
-    assert_eq!(corpus_files().len(), 3);
+    assert_eq!(corpus_files().len(), 5);
     assert_eq!((store.len(), table.units().len()), (corpus::UNITS, corpus::UNITS), "{}", corpus::REFREEZE);
 
     let mut pool = Pool::new();
@@ -40,9 +40,10 @@ fn every_signature_splits_and_rebuilds() {
     let all = laws(&store);
     assert_eq!(all.len(), corpus::LAWS, "{}", corpus::REFREEZE);
     let wall = |at: &ItemAt| store.view().item_meta(at.face, at.item).unwrap().wall;
-    assert_eq!(all.iter().filter(|a| wall(a) == Wall::LI).count(), 88);
-    assert_eq!(all.iter().filter(|a| wall(a) == Wall::YAN).count(), 1);
-    assert_eq!(all.iter().filter(|a| wall(a) == Wall::YUAN).count(), 1);
+    assert_eq!(all.iter().filter(|a| wall(a) == Wall::LI).count(), 435);
+    // The two walled laws are the specimens' (unit C2-FIREWALL-WALLED).
+    assert_eq!(all.iter().filter(|a| wall(a) == Wall::YAN).collect::<Vec<_>>(), [&item(&table, "验录二值样")]);
+    assert_eq!(all.iter().filter(|a| wall(a) == Wall::YUAN).collect::<Vec<_>>(), [&item(&table, "愿向样不推")]);
 }
 
 /// T2. 闭蕴破证 (`agree_refutes_closed_cert`): ten entries, their kinds read
@@ -119,26 +120,35 @@ fn the_split_is_a_choice_of_reading() {
     assert_eq!((dom, cod), (ten.entries[9].ty, ten.conclusion));
 }
 
-/// T4. Kinds across the corpus: a walled law, a law with universe-dependent
+/// T4. Kinds across the corpus: the boundary laws, the walled specimens, a law with universe-dependent
 /// entries, and an inductive's arity.
 #[test]
 fn kinds_follow_universes() {
     let (store, table) = load_corpus();
     let mut pool = Pool::new();
 
-    // 验不推常: the 验-walled firewall whose proof cites 闭蕴破证.
+    // 验不推常: the boundary theorem whose proof cites 闭蕴破证; pure 理, as in the trunk.
     let fw = named_telescope(&store, &table, &mut pool, "验不推常");
     assert_eq!(
         names_of(&fw),
         ["Tr", "Q", "prefixOf", "T", "TailProp", "tGood", "tBad", "hAgree", "hYes", "hNo", "clf"]
     );
     assert_eq!(fw.kinds(), [D, D, D, D, D, D, D, H, H, H, D]);
-    assert_eq!((fw.meta.wall, fw.meta.univ_params), (Wall::YAN, 2));
+    assert_eq!((fw.meta.wall, fw.meta.univ_params), (Wall::LI, 2));
 
-    // 独不推义: the 愿-walled one.
+    // 独不推义: the other boundary theorem, pure too.
     let pi = named_telescope(&store, &table, &mut pool, "独不推义");
     assert_eq!(pi.kinds(), [D, D, D, H, D, D, H, D, D, H]);
-    assert_eq!(pi.meta.wall, Wall::YUAN);
+    assert_eq!(pi.meta.wall, Wall::LI);
+
+    // The walled samples are the specimens' laws: 验录二值样 under 验 (no entries),
+    // and 愿向样不推 under 愿, which is 独不推义 at the posited target 愿向样.
+    let yan = named_telescope(&store, &table, &mut pool, "验录二值样");
+    assert_eq!((yan.len(), yan.meta.wall, yan.meta.univ_params), (0, Wall::YAN, 0));
+    let yuan = named_telescope(&store, &table, &mut pool, "愿向样不推");
+    assert_eq!(names_of(&yuan), ["D", "law", "hInd", "v0", "hFails", "d", "v1", "hHolds"]);
+    assert_eq!(yuan.kinds(), [D, D, H, D, H, D, D, H]);
+    assert_eq!((yuan.meta.wall, yuan.meta.univ_params), (Wall::YUAN, 1));
 
     // 同延 (eq_subst): `[A : Sort u] [a b : A]`. Whether `a` is data or a proof
     // depends on `u`, so it is undecided, not guessed.

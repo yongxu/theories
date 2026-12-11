@@ -5,13 +5,17 @@
 use daoli_wen_li::{LiError, Rejection, WenLiLaw, Xing};
 use daoli_wen_skin::{
     admit_source, admit_unit, elaborate_unit, parse_term, parse_wenz, to_wenz_en, to_wenz_zh, unit_to_wenz,
-    Kw, Skin, SkinError, SkinSideTable, Term, KEYWORDS,
+    Kw, Skin, SkinError, SkinSideTable, Term, UnitNames, KEYWORDS,
 };
 use daoli_wen_ti::{CommitError, FaceId, Fuel, Role, RootId, Store};
 
 const C0: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 const C1: &str = include_str!("../../../wen-native/01_c1_four_laws.wenz");
 const C2: &str = include_str!("../../../wen-native/02_c2_emergence_and_genesis.wenz");
+const C3: &str = include_str!("../../../wen-native/03_c3_compression_and_iso.wenz");
+const C4: &str = include_str!("../../../wen-native/04_c4_complete_tree.wenz");
+/// The native corpus, generated from wen/wen-core (tests/native_port).
+const CORPUS: [&str; 5] = [C0, C1, C2, C3, C4];
 
 fn fuel() -> Fuel {
     Fuel::new(u64::MAX)
@@ -56,9 +60,9 @@ fn keyword_table_is_a_bijection() {
 
 #[test]
 fn native_corpus_admits_from_an_empty_store() {
-    let l = load(&[C0, C1, C2], Skin::Zh).expect("native corpus admits");
+    let l = load(&CORPUS, Skin::Zh).expect("native corpus admits");
     let units = l.table.units();
-    assert_eq!(units.len(), 13, "Zi units");
+    assert_eq!(units.len(), 28, "Zi units");
     let mut decls = 0;
     let mut theorems = 0;
     for u in units {
@@ -74,9 +78,9 @@ fn native_corpus_admits_from_an_empty_store() {
             hex(&u.root.0)
         );
     }
-    assert_eq!(decls, 187, "declarations");
-    assert_eq!(theorems, 90, "theorems");
-    assert_eq!(l.store.len(), 13);
+    assert_eq!(decls, 929, "declarations");
+    assert_eq!(theorems, 437, "theorems");
+    assert_eq!(l.store.len(), 28);
     // Imports name only earlier, committed units' `Out` items.
     let order: Vec<FaceId> = units.iter().map(|u| u.face).collect();
     for (k, u) in units.iter().enumerate() {
@@ -88,9 +92,38 @@ fn native_corpus_admits_from_an_empty_store() {
     println!("chain {}", hex(&l.store.chain()));
 }
 
+/// The binder names (item parameters, constructor fields) of `after` that differ
+/// from `before`, as (unit, item or constructor, before, after), and `after`
+/// with those names put back.
+fn restore_renamed_binders(before: &UnitNames, after: &UnitNames) -> (Vec<(String, String, String, String)>, UnitNames) {
+    let mut out = Vec::new();
+    let mut fixed = after.clone();
+    for (x, y) in before.items.iter().zip(fixed.items.iter_mut()) {
+        if x.params.len() == y.params.len() {
+            for (p, q) in x.params.iter().zip(y.params.iter_mut()) {
+                if p != q {
+                    out.push((before.id.clone(), x.name.zh.clone(), p.clone(), q.clone()));
+                    *q = p.clone();
+                }
+            }
+        }
+        for (c, d) in x.ctors.iter().zip(y.ctors.iter_mut()) {
+            if c.fields.len() == d.fields.len() {
+                for (p, q) in c.fields.iter().zip(d.fields.iter_mut()) {
+                    if p != q {
+                        out.push((before.id.clone(), c.name.zh.clone(), p.clone(), q.clone()));
+                        *q = p.clone();
+                    }
+                }
+            }
+        }
+    }
+    (out, fixed)
+}
+
 #[test]
 fn every_unit_round_trips_zh_en_zh_bit_identically() {
-    let s1 = load(&[C0, C1, C2], Skin::Zh).expect("zh source admits");
+    let s1 = load(&CORPUS, Skin::Zh).expect("zh source admits");
 
     // store1 → en text → store2
     let mut en_text = String::new();
@@ -109,7 +142,7 @@ fn every_unit_round_trips_zh_en_zh_bit_identically() {
     let s3 = load(&[zh_text.as_str()], Skin::Zh).expect("printed zh admits");
 
     let (a, b, c) = (ids(&s1), ids(&s2), ids(&s3));
-    assert_eq!(a.len(), 13);
+    assert_eq!(a.len(), 28);
     for ((x, y), z) in a.iter().zip(&b).zip(&c) {
         assert_eq!(x.0, y.0);
         assert_eq!(x.0, z.0);
@@ -127,9 +160,26 @@ fn every_unit_round_trips_zh_en_zh_bit_identically() {
         zh_again.push('\n');
     }
     assert_eq!(zh_text, zh_again);
+    // The side tables agree except for binder names the printer may not use:
+    // a source binder spelled like a keyword of the other skin is printed fresh
+    // (`x0`, …), so the store is bit-identical but the name does not come back.
+    // Each such rename is a finding about the corpus's names, pinned here.
+    let mut renamed = Vec::new();
     for (u1, u3) in s1.table.units().iter().zip(s3.table.units()) {
-        assert_eq!(u1, u3, "side table of {}", u1.id);
+        let (r, restored) = restore_renamed_binders(u1, u3);
+        assert_eq!(u1, &restored, "side table of {}", u1.id);
+        renamed.extend(r);
     }
+    assert_eq!(
+        renamed,
+        [(
+            "C4-KAIWEI".to_string(),
+            "本阶立".to_string(),
+            "lv".to_string(), // `lv` is the en keyword of 律
+            "x0".to_string()
+        )],
+        "binder names lost on the zh -> en -> zh trip"
+    );
     println!("zh round-trip text: {} bytes; en: {} bytes", zh_text.len(), en_text.len());
 }
 
@@ -236,8 +286,14 @@ fn the_skin_refuses_what_it_cannot_name() {
         other => panic!("expected an elaboration error, got {:?}", other),
     };
     assert!(elab("(子 E1|\"甲\"|\"E1\" (出 用 透 甲|a (理) () : 然否 := 无此))").contains("unbound"));
-    // An interior item of another unit (C1-LOGIC's 然真) cannot be cited.
-    assert!(elab("(子 E2|\"乙\"|\"E2\" (出 用 透 乙|b (理) ([x : 然否]) : 理境 := (然真 x)))").contains("`In`"));
+    // An interior item of another unit cannot be cited (the generated corpus has
+    // no `内` item, so the first unit here supplies one).
+    assert!(elab(
+        "(子 E2IN|\"乙内\"|\"E2IN\" (内 用 透 内甲|ia (理) ([x : 然否]) : 理境 := 真) \
+         (出 用 透 外甲|oa (理) () : 理境 := 真)) \
+         (子 E2|\"乙\"|\"E2\" (出 用 透 乙|b (理) ([x : 然否]) : 理境 := (内甲 x)))"
+    )
+    .contains("`In`"));
     // A universe-polymorphic item needs its levels.
     assert!(elab("(子 E3|\"丙\"|\"E3\" (出 用 透 丙|c (理) () : 理境 := (同 然否 真然 真然)))").contains("universe"));
     // A name cannot be declared twice.

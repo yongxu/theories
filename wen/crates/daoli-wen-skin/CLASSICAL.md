@@ -866,7 +866,7 @@ the pinned texts; `tests/skin_gates.rs` (the bracketed skins) is untouched.
 则甲阶之量序于乙与丙与乙、丙、丁、己之甲阶之量益与乙、丙、戊、庚之甲阶之量益。
 ```
 
-### A.4 `大极展` (gfp_unfold, `00_c0_bootstrap.wenz`, 83 characters)
+### A.4 `大极展` (gfp_unfold, `01_c1_four_laws.wenz`, 83 characters)
 
 ```text
 立律曰大极展。
@@ -914,7 +914,7 @@ the pinned texts; `tests/skin_gates.rs` (the bracketed skins) is untouched.
 则合于癸与合于丑与非于凡寅、卯属然否，若真则一阶之同于然否与卯与真然。
 ```
 
-### A.8 `幂大于己` (lt_pow2, `02_c2_emergence_and_genesis.wenz`, 26 characters)
+### A.8 `幂大于己` (lt_pow2, `03_c3_compression_and_iso.wenz`, 26 characters)
 
 ```text
 立律曰幂大于己。
@@ -922,7 +922,7 @@ the pinned texts; `tests/skin_gates.rs` (the bracketed skins) is untouched.
 不逾于甲之数继与甲之二幂。
 ```
 
-### A.9 `焦蕴自反` (focus_fiber_refl, `02_c2_emergence_and_genesis.wenz`, 95 characters)
+### A.9 `焦蕴自反` (focus_fiber_refl, `01_c1_four_laws.wenz`, 95 characters)
 
 ```text
 立律曰焦蕴自反。

@@ -1,0 +1,535 @@
+; ============================================================================
+; GENERATED FILE. Do not edit: edit the trunk and regenerate.
+; Source:    wen/wen-core/04_c4_complete_tree.wenc (the trunk, the only source).
+; Generator: wen/crates/daoli-wen-skin/tests/native_port/mod.rs
+;            hand-written overrides: wen/crates/daoli-wen-skin/tests/native_port/overrides.rs
+; Check:     cargo test -p daoli-wen-skin --test native_port_gates (regenerates and compares
+;            byte for byte; WEN_NATIVE_BLESS=1 rewrites the files).
+; Mapping:   立型 -> 出 体 透, 立定 -> 出 用 透, 立律 -> 出 律 藏, 立封 -> 出 用 藏; every
+;            term, proof and name unchanged except in the overridden items below;
+;            walls, universes and roles unchanged everywhere (checked).
+;            One 凝 contract = one 子 unit (id and labels from the 凝 form, which
+;            compression_tree_v1.json must match);
+;            an item in no contract joins the contract unit that first cites it, else
+;            the section unit F<file>-S<section>. Units are in citation order.
+; Units:     C2-POSET C3-MING-YU
+; ============================================================================
+;
+; The trunk file's own banner:
+; ============================================================================
+; Tier 2-3 completion (C4): C2-POSET · C3-MING-YU
+; ============================================================================
+
+(子 C2-POSET|"先/隔/互饲"|"CausalPoset/Feedback"
+
+; --- 1. C2-POSET: strict causal order, spacelike pairs, disjoint write footprints, cyclic gain ---
+(出 用 透 因网|CausalEventNet [u] (理) ([E : (型 u)] [prec : (箭 E E 理境)]) : 理境 :=
+  (合 (全 ([e : E]) (非 (prec e e)))
+      (全 ([a : E] [b : E] [c : E]) (箭 (prec a b) (prec b c) (prec a c)))))
+
+(出 用 透 类空|Spacelike [u] (理) ([E : (型 u)] [prec : (箭 E E 理境)] [a : E] [b : E]) : 理境 :=
+  (合 (非 (prec a b)) (非 (prec b a))))
+
+(出 律 藏 先不逆|prec_asymm [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [hNet : ((@ 因网 u) E prec)] [a : E] [b : E] [hab : (prec a b)]) :
+  (非 (prec b a)) :=
+  (函 ([hba : (prec b a)])
+    ((合左 (全 ([e : E]) (非 (prec e e)))
+           (全 ([x : E] [y : E] [z : E]) (箭 (prec x y) (prec y z) (prec x z))) hNet)
+      a
+      ((合右 (全 ([e : E]) (非 (prec e e)))
+             (全 ([x : E] [y : E] [z : E]) (箭 (prec x y) (prec y z) (prec x z))) hNet)
+        a b a hab hba))))
+
+(出 律 藏 类空对称|spacelike_symm [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [a : E] [b : E] [h : ((@ 类空 u) E prec a b)]) :
+  ((@ 类空 u) E prec b a) :=
+  (合立 (非 (prec b a)) (非 (prec a b))
+    (合右 (非 (prec a b)) (非 (prec b a)) h)
+    (合左 (非 (prec a b)) (非 (prec b a)) h)))
+
+; Two events whose write footprints are disjoint channels commute: the reason spacelike events
+; may be scheduled in either order.
+(出 用 透 写一|write_ch1 [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [f : (箭 A A)] [s : ((@ 积 u v) A B)]) : ((@ 积 u v) A B) :=
+  ((@ 积立 u v) A B (f ((@ 积首 u v) A B s)) ((@ 积次 u v) A B s)))
+
+(出 用 透 写二|write_ch2 [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [g : (箭 B B)] [s : ((@ 积 u v) A B)]) : ((@ 积 u v) A B) :=
+  ((@ 积立 u v) A B ((@ 积首 u v) A B s) (g ((@ 积次 u v) A B s))))
+
+(出 律 藏 隔足交换|spacelike_disjoint_footprints_commute [u v] (理)
+  ([A : (型 u)] [B : (型 v)] [f : (箭 A A)] [g : (箭 B B)] [s : ((@ 积 u v) A B)]) :
+  ((@ 同 (升 (大 u v))) ((@ 积 u v) A B)
+    ((@ 写一 u v) A B f ((@ 写二 u v) A B g s))
+    ((@ 写二 u v) A B g ((@ 写一 u v) A B f s))) :=
+  ((@ 同反 (升 (大 u v))) ((@ 积 u v) A B) ((@ 写一 u v) A B f ((@ 写二 u v) A B g s))))
+
+; Two-node cyclic feedback over Nat: node A is driven by node B through gab, B by A through gba.
+(出 用 透 互饲步|cyclic_step (理) ([gab : (箭 数 数)] [gba : (箭 数 数)] [s : ((@ 积 零 零) 数 数)]) : ((@ 积 零 零) 数 数) :=
+  ((@ 积立 零 零) 数 数 (gab ((@ 积次 零 零) 数 数 s)) (gba ((@ 积首 零 零) 数 数 s))))
+
+(出 用 透 倍|nat_double (理) ([x : 数]) : 数 :=
+  (数加 x x))
+
+; Small gain: if neither link amplifies (g x <= x), the loop stays inside the initial box forever
+; (one-step closure of the box, then C2-UNFOLD's whole-run invariant along the trace).
+(出 律 藏 小增益存|cyclic_small_gain_bounded (理)
+  ([gab : (箭 数 数)] [gba : (箭 数 数)]
+   [hAB : (全 ([x : 数]) (不逾 (gab x) x))] [hBA : (全 ([x : 数]) (不逾 (gba x) x))]
+   [M : 数] [s0 : ((@ 积 零 零) 数 数)] [h0 : (合 (不逾 ((@ 积首 零 零) 数 数 s0) M) (不逾 ((@ 积次 零 零) 数 数 s0) M))] [t : 数]) :
+  (合 (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) t s0)) M) (不逾 ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) t s0)) M)) :=
+  ((@ 闭守迹 零) ((@ 积 零 零) 数 数) ((@ 图动 零) ((@ 积 零 零) 数 数) (互饲步 gab gba))
+    (函 ([s : ((@ 积 零 零) 数 数)]) (合 (不逾 ((@ 积首 零 零) 数 数 s) M) (不逾 ((@ 积次 零 零) 数 数 s) M)))
+    (函 ([x : ((@ 积 零 零) 数 数)] [hx : (合 (不逾 ((@ 积首 零 零) 数 数 x) M) (不逾 ((@ 积次 零 零) 数 数 x) M))] [y : ((@ 积 零 零) 数 数)] [hy : ((@ 同 1) ((@ 积 零 零) 数 数) y (互饲步 gab gba x))])
+      ((@ 同延 1) ((@ 积 零 零) 数 数) (函 ([z : ((@ 积 零 零) 数 数)]) (合 (不逾 ((@ 积首 零 零) 数 数 z) M) (不逾 ((@ 积次 零 零) 数 数 z) M)))
+        (互饲步 gab gba x) y ((@ 同对 1) ((@ 积 零 零) 数 数) y (互饲步 gab gba x) hy)
+        (合立 (不逾 (gab ((@ 积次 零 零) 数 数 x)) M) (不逾 (gba ((@ 积首 零 零) 数 数 x)) M)
+          (逾传 (gab ((@ 积次 零 零) 数 数 x)) ((@ 积次 零 零) 数 数 x) M (hAB ((@ 积次 零 零) 数 数 x)) (合右 (不逾 ((@ 积首 零 零) 数 数 x) M) (不逾 ((@ 积次 零 零) 数 数 x) M) hx))
+          (逾传 (gba ((@ 积首 零 零) 数 数 x)) ((@ 积首 零 零) 数 数 x) M (hBA ((@ 积首 零 零) 数 数 x)) (合左 (不逾 ((@ 积首 零 零) 数 数 x) M) (不逾 ((@ 积次 零 零) 数 数 x) M) hx)))))
+    s0 h0 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) t s0)
+    ((@ 迭成迹 零) ((@ 积 零 零) 数 数) (互饲步 gab gba) s0 t)))
+
+(出 律 藏 倍升|double_lifts (理) ([k : 数] [y : 数] [h : (不逾 (数继 k) y)]) :
+  (不逾 (数继 (数继 k)) (倍 y)) :=
+  (加保逾 (数继 数零) y (数继 k) y
+    (逾传 (数继 数零) (数继 k) y (继保逾 数零 k (零不逾 k)) h)
+    h))
+
+; Gain > 1: with both links doubling and both nodes >= 1, at time t both nodes exceed t, so the
+; loop escapes every threshold M (at time M) and admits no uniform bound.
+(出 律 藏 逾一逃逸|cyclic_gain_gt_one_escapes (理)
+  ([s0 : ((@ 积 零 零) 数 数)] [h0 : (合 (不逾 (数继 数零) ((@ 积首 零 零) 数 数 s0)) (不逾 (数继 数零) ((@ 积次 零 零) 数 数 s0)))]) :
+  (合 (全 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)))))
+      (非 ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M)))))) :=
+  (若 [hEsc : (全 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))))) :=
+        ((@ 数归 零) (函 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)))))
+          h0
+          (函 ([k : 数] [ih : (合 (不逾 (数继 k) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) (不逾 (数继 k) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))))])
+            (合立 (不逾 (数继 (数继 k)) (倍 ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0)))) (不逾 (数继 (数继 k)) (倍 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))))
+              (倍升 k ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0)) (合右 (不逾 (数继 k) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) (不逾 (数继 k) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) ih))
+              (倍升 k ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0)) (合左 (不逾 (数继 k) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) (不逾 (数继 k) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) k s0))) ih)))))]
+    (合立
+      (全 ([t : 数]) (合 (不逾 (数继 t) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0))) (不逾 (数继 t) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)))))
+      (非 ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M)))))
+      hEsc
+      (函 ([hB : ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M))))])
+        (析 hB : (函 ([_ : ((@ 有 1) 数 (函 ([M : 数]) (全 ([t : 数]) (不逾 ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) t s0)) M))))]) 空)
+          [有立 (M hM) =>
+            (继不自逾 M
+              (逾传 (数继 M) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0)) M
+                (合左 (不逾 (数继 M) ((@ 积首 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0))) (不逾 (数继 M) ((@ 积次 零 零) 数 数 ((@ 迭 零) ((@ 积 零 零) 数 数) (互饲步 倍 倍) M s0))) (hEsc M))
+                (hM M)))])))))
+
+; Proper time (`properTimeReverseTriangle`). A causal chain from x to y is the list ws of its
+; intermediate events with a precedence link between consecutive events (x, ws..., y); its length is
+; the number of links, (length ws) + 1. A list rather than a Lean-style indexed family: the kernel's
+; iota step mis-substitutes the induction hypothesis of a recursive field of an indexed family with
+; two or more parameters, so computations through such a field do not convert (see the blueprint 5.1).
+(出 用 透 链通|ChainLinks [u] (理) ([E : (型 u)] [prec : (箭 E E 理境)] [ws : ((@ 列表 u) E)]) : (箭 E E 理境) :=
+  ((@ 列表归 (升 u) u) E (函 ([_ : ((@ 列表 u) E)]) (箭 E E 理境))
+    prec
+    (函 ([hd : E] [_ : ((@ 列表 u) E)] [ih : (箭 E E 理境)])
+      (函 ([a : E] [b : E]) (合 (prec a hd) (ih hd b))))
+    ws))
+
+; Joining a chain x ~> w and a chain w ~> y through w is a chain x ~> y.
+(出 律 藏 链通接|chain_links_append [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [x : E] [w : E] [y : E] [ws1 : ((@ 列表 u) E)] [ws2 : ((@ 列表 u) E)]
+   [h1 : ((@ 链通 u) E prec ws1 x w)] [h2 : ((@ 链通 u) E prec ws2 w y)]) :
+  ((@ 链通 u) E prec ((@ 表接 u) E ws1 ((@ 接表 u) E w ws2)) x y) :=
+  ((@ 列表归 零 u) E
+    (函 ([vs : ((@ 列表 u) E)]) (全 ([a : E]) (箭 ((@ 链通 u) E prec vs a w) ((@ 链通 u) E prec ((@ 表接 u) E vs ((@ 接表 u) E w ws2)) a y))))
+    (函 ([a : E] [ha : (prec a w)]) (合立 (prec a w) ((@ 链通 u) E prec ws2 w y) ha h2))
+    (函 ([hd : E] [tl : ((@ 列表 u) E)]
+         [ih : (全 ([a : E]) (箭 ((@ 链通 u) E prec tl a w) ((@ 链通 u) E prec ((@ 表接 u) E tl ((@ 接表 u) E w ws2)) a y)))]
+         [a : E] [ha : (合 (prec a hd) ((@ 链通 u) E prec tl hd w))])
+      (合立 (prec a hd) ((@ 链通 u) E prec ((@ 表接 u) E tl ((@ 接表 u) E w ws2)) hd y)
+        (合左 (prec a hd) ((@ 链通 u) E prec tl hd w) ha)
+        (ih hd (合右 (prec a hd) ((@ 链通 u) E prec tl hd w) ha))))
+    ws1 x h1))
+
+; Joining adds the numbers of links.
+(出 律 藏 链长接|chain_len_append [u] (理) ([E : (型 u)] [ws1 : ((@ 列表 u) E)] [w : E] [ws2 : ((@ 列表 u) E)]) :
+  ((@ 同 1) 数 (数继 ((@ 表长 u) E ((@ 表接 u) E ws1 ((@ 接表 u) E w ws2)))) (数加 (数继 ((@ 表长 u) E ws1)) (数继 ((@ 表长 u) E ws2)))) :=
+  ((@ 列表归 零 u) E
+    (函 ([vs : ((@ 列表 u) E)]) ((@ 同 1) 数 (数继 ((@ 表长 u) E ((@ 表接 u) E vs ((@ 接表 u) E w ws2)))) (数加 (数继 ((@ 表长 u) E vs)) (数继 ((@ 表长 u) E ws2)))))
+    ((@ 同反 1) 数 (数继 (数继 ((@ 表长 u) E ws2))))
+    (函 ([hd : E] [tl : ((@ 列表 u) E)]
+         [ih : ((@ 同 1) 数 (数继 ((@ 表长 u) E ((@ 表接 u) E tl ((@ 接表 u) E w ws2)))) (数加 (数继 ((@ 表长 u) E tl)) (数继 ((@ 表长 u) E ws2))))])
+      ((@ 同映 1 1) 数 数 数继 (数继 ((@ 表长 u) E ((@ 表接 u) E tl ((@ 接表 u) E w ws2)))) (数加 (数继 ((@ 表长 u) E tl)) (数继 ((@ 表长 u) E ws2))) ih))
+    ws1))
+
+; Discrete proper time from x to y is bounded by `bound`: every causal chain x ~> y has at most
+; `bound` links.
+(出 用 透 链界|MaxChainBound [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [x : E] [y : E] [bound : 数]) : 理境 :=
+  (全 ([ws : ((@ 列表 u) E)]) (箭 ((@ 链通 u) E prec ws x y) (不逾 (数继 ((@ 表长 u) E ws)) bound))))
+
+; Reverse triangle inequality of discrete proper time: tau(x,w) + tau(w,y) <= tau_max(x,y).
+(出 律 藏 固时逆三角|proper_time_reverse_triangle [u] (理)
+  ([E : (型 u)] [prec : (箭 E E 理境)] [x : E] [w : E] [y : E] [bound : 数]
+   [ws1 : ((@ 列表 u) E)] [ws2 : ((@ 列表 u) E)] [h1 : ((@ 链通 u) E prec ws1 x w)] [h2 : ((@ 链通 u) E prec ws2 w y)]
+   [hBound : ((@ 链界 u) E prec x y bound)]) :
+  (不逾 (数加 (数继 ((@ 表长 u) E ws1)) (数继 ((@ 表长 u) E ws2))) bound) :=
+  ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z bound))
+    (数继 ((@ 表长 u) E ((@ 表接 u) E ws1 ((@ 接表 u) E w ws2)))) (数加 (数继 ((@ 表长 u) E ws1)) (数继 ((@ 表长 u) E ws2)))
+    ((@ 链长接 u) E ws1 w ws2)
+    (hBound ((@ 表接 u) E ws1 ((@ 接表 u) E w ws2)) ((@ 链通接 u) E prec x w y ws1 ws2 h1 h2))))
+
+; General disjoint-footprint commutation (`spacelikeDisjointFootprintsCommute`). A framed action on a
+; channel store (Chan -> Val) declares read and write masks; it changes only what it writes, and what it
+; writes depends only on what it reads.
+(出 用 透 框动|FramedAction [v w] (理)
+  ([Chan : (型 v)] [Val : (型 w)] [rd : (箭 Chan 然否)] [wr : (箭 Chan 然否)] [ex : (箭 (箭 Chan Val) Chan Val)]) : 理境 :=
+  (合 (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr c) 假然) ((@ 同 (升 w)) Val (ex sg c) (sg c))))
+      (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr c) 真然) ((@ 同 (升 w)) Val (ex sg1 c) (ex sg2 c))))))))
+
+; Two framed actions are spacelike-isolated: disjoint writes, and neither writes what the other reads.
+(出 用 透 隔动|SpacelikeActions [v] (理)
+  ([Chan : (型 v)] [rd1 : (箭 Chan 然否)] [wr1 : (箭 Chan 然否)] [rd2 : (箭 Chan 然否)] [wr2 : (箭 Chan 然否)]) : 理境 :=
+  (合 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (wr2 c) 真然) 空))
+      (合 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空))
+          (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空)))))
+
+; Any two spacelike-isolated framed actions commute at every channel.
+(出 律 藏 框足交换|framed_disjoint_footprints_commute [v w] (理)
+  ([Chan : (型 v)] [Val : (型 w)]
+   [rd1 : (箭 Chan 然否)] [wr1 : (箭 Chan 然否)] [ex1 : (箭 (箭 Chan Val) Chan Val)]
+   [rd2 : (箭 Chan 然否)] [wr2 : (箭 Chan 然否)] [ex2 : (箭 (箭 Chan Val) Chan Val)]
+   [hA1 : ((@ 框动 v w) Chan Val rd1 wr1 ex1)] [hA2 : ((@ 框动 v w) Chan Val rd2 wr2 ex2)]
+   [hSp : ((@ 隔动 v) Chan rd1 wr1 rd2 wr2)] [sg : (箭 Chan Val)] [c : Chan]) :
+  ((@ 同 (升 w)) Val (ex2 (ex1 sg) c) (ex1 (ex2 sg) c)) :=
+  (若 [wo1 : (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 假然) ((@ 同 (升 w)) Val (ex1 sg c) (sg c)))) := (合左 (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 假然) ((@ 同 (升 w)) Val (ex1 sg c) (sg c)))) (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd1 r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 (升 w)) Val (ex1 sg1 c) (ex1 sg2 c)))))) hA1)]
+  (若 [ro1 : (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd1 r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 (升 w)) Val (ex1 sg1 c) (ex1 sg2 c)))))) := (合右 (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 假然) ((@ 同 (升 w)) Val (ex1 sg c) (sg c)))) (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd1 r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 (升 w)) Val (ex1 sg1 c) (ex1 sg2 c)))))) hA1)]
+  (若 [wo2 : (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 假然) ((@ 同 (升 w)) Val (ex2 sg c) (sg c)))) := (合左 (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 假然) ((@ 同 (升 w)) Val (ex2 sg c) (sg c)))) (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd2 r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 (升 w)) Val (ex2 sg1 c) (ex2 sg2 c)))))) hA2)]
+  (若 [ro2 : (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd2 r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 (升 w)) Val (ex2 sg1 c) (ex2 sg2 c)))))) := (合右 (全 ([sg : (箭 Chan Val)] [c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 假然) ((@ 同 (升 w)) Val (ex2 sg c) (sg c)))) (全 ([sg1 : (箭 Chan Val)] [sg2 : (箭 Chan Val)]) (箭 (全 ([r : Chan]) (箭 ((@ 同 1) 然否 (rd2 r) 真然) ((@ 同 (升 w)) Val (sg1 r) (sg2 r)))) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 (升 w)) Val (ex2 sg1 c) (ex2 sg2 c)))))) hA2)]
+  (若 [sp1 : (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (wr2 c) 真然) 空)) := (合左 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (wr2 c) 真然) 空)) (合 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空)) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空))) hSp)]
+  (若 [sp2 : (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空)) := (合左 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空)) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空)) (合右 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (wr2 c) 真然) 空)) (合 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空)) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空))) hSp))]
+  (若 [sp3 : (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空)) := (合右 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空)) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空)) (合右 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (wr2 c) 真然) 空)) (合 (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr1 c) 真然) ((@ 同 1) 然否 (rd2 c) 真然) 空)) (全 ([c : Chan]) (箭 ((@ 同 1) 然否 (wr2 c) 真然) ((@ 同 1) 然否 (rd1 c) 真然) 空))) hSp))]
+    ((析 (wr1 c) : (函 ([b : 然否]) (箭 ((@ 同 1) 然否 (wr1 c) b) ((@ 同 (升 w)) Val (ex2 (ex1 sg) c) (ex1 (ex2 sg) c))))
+       [真然 () =>
+         (函 ([hw1 : ((@ 同 1) 然否 (wr1 c) 真然)])
+           ((@ 同传 (升 w)) Val (ex2 (ex1 sg) c) (ex1 sg c) (ex1 (ex2 sg) c)
+            (wo2 (ex1 sg) c (然非真即假 (wr2 c) (函 ([h2 : ((@ 同 1) 然否 (wr2 c) 真然)]) (sp1 c hw1 h2))))
+            ((@ 同对 (升 w)) Val (ex1 (ex2 sg) c) (ex1 sg c)
+              (ro1 (ex2 sg) sg (函 ([r : Chan] [hr : ((@ 同 1) 然否 (rd1 r) 真然)]) (wo2 sg r (然非真即假 (wr2 r) (函 ([hwr : ((@ 同 1) 然否 (wr2 r) 真然)]) (sp3 r hwr hr))))) c hw1))))]
+       [假然 () =>
+         (函 ([hw1 : ((@ 同 1) 然否 (wr1 c) 假然)])
+           ((析 (wr2 c) : (函 ([b : 然否]) (箭 ((@ 同 1) 然否 (wr2 c) b) ((@ 同 (升 w)) Val (ex2 (ex1 sg) c) (ex1 (ex2 sg) c))))
+              [真然 () =>
+                (函 ([hw2 : ((@ 同 1) 然否 (wr2 c) 真然)])
+                  ((@ 同传 (升 w)) Val (ex2 (ex1 sg) c) (ex2 sg c) (ex1 (ex2 sg) c)
+                  (ro2 (ex1 sg) sg (函 ([r : Chan] [hr : ((@ 同 1) 然否 (rd2 r) 真然)]) (wo1 sg r (然非真即假 (wr1 r) (函 ([hwr : ((@ 同 1) 然否 (wr1 r) 真然)]) (sp2 r hwr hr))))) c hw2)
+                  ((@ 同对 (升 w)) Val (ex1 (ex2 sg) c) (ex2 sg c) (wo1 (ex2 sg) c hw1))))]
+              [假然 () =>
+                (函 ([hw2 : ((@ 同 1) 然否 (wr2 c) 假然)])
+                  ((@ 同传 (升 w)) Val (ex2 (ex1 sg) c) (sg c) (ex1 (ex2 sg) c)
+                  ((@ 同传 (升 w)) Val (ex2 (ex1 sg) c) (ex1 sg c) (sg c) (wo2 (ex1 sg) c hw2) (wo1 sg c hw1))
+                  ((@ 同对 (升 w)) Val (ex1 (ex2 sg) c) (sg c) ((@ 同传 (升 w)) Val (ex1 (ex2 sg) c) (ex2 sg c) (sg c) (wo1 (ex2 sg) c hw1) (wo2 sg c hw2)))))])
+            ((@ 同反 1) 然否 (wr2 c))))])
+     ((@ 同反 1) 然否 (wr1 c)))))))))))
+
+; The cross bound: substituting the second link into the first gives
+; (d*d)*u1 <= (n1*n2)*u1 + d*(d*c1 + n1*c2), for every gain.
+; Simultaneous algebraic feedback (`discreteSmallGainUniformBound`), the general gain n1/d, n2/d:
+; d*u1 <= n1*u2 + d*c1 and d*u2 <= n2*u1 + d*c2, over C1-NAT's truncated subtraction 数减.
+(出 律 藏 互饲叉界|feedback_cross_bound (理)
+  ([d : 数] [n1 : 数] [n2 : 数] [c1 : 数] [c2 : 数] [u1 : 数] [u2 : 数]
+   [hb1 : (不逾 (数乘 d u1) (数加 (数乘 n1 u2) (数乘 d c1)))] [hb2 : (不逾 (数乘 d u2) (数加 (数乘 n2 u1) (数乘 d c2)))]) :
+  (不逾 (数乘 (数乘 d d) u1) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2))))) :=
+  (若 [hA0X1 : (不逾 (数乘 (数乘 d d) u1) (数乘 d (数加 (数乘 n1 u2) (数乘 d c1)))) :=
+        (二元迁 数 不逾 (数乘 d (数乘 d u1)) (数乘 (数乘 d d) u1) (数乘 d (数加 (数乘 n1 u2) (数乘 d c1))) (数乘 d (数加 (数乘 n1 u2) (数乘 d c1))) ((@ 同对 1) 数 (数乘 (数乘 d d) u1) (数乘 d (数乘 d u1)) (乘结 d d u1)) ((@ 同反 1) 数 (数乘 d (数加 (数乘 n1 u2) (数乘 d c1))))
+          (乘保逾左 d (数乘 d u1) (数加 (数乘 n1 u2) (数乘 d c1)) hb1))]
+  (若 [hX13 : ((@ 同 1) 数 (数乘 d (数加 (数乘 n1 u2) (数乘 d c1))) (数加 (数乘 n1 (数乘 d u2)) (数乘 d (数乘 d c1)))) := ((@ 同传 1) 数 (数乘 d (数加 (数乘 n1 u2) (数乘 d c1))) (数加 (数乘 d (数乘 n1 u2)) (数乘 d (数乘 d c1))) (数加 (数乘 n1 (数乘 d u2)) (数乘 d (数乘 d c1))) (乘加左分 d (数乘 n1 u2) (数乘 d c1)) ((@ 同映 1 1) 数 数 (函 ([z : 数]) (数加 z (数乘 d (数乘 d c1)))) (数乘 d (数乘 n1 u2)) (数乘 n1 (数乘 d u2)) (乘左换 d n1 u2)))]
+  (若 [hX34 : (不逾 (数加 (数乘 n1 (数乘 d u2)) (数乘 d (数乘 d c1))) (数加 (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数乘 d (数乘 d c1)))) :=
+        (加保逾 (数乘 n1 (数乘 d u2)) (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数乘 d (数乘 d c1)) (数乘 d (数乘 d c1))
+          (乘保逾左 n1 (数乘 d u2) (数加 (数乘 n2 u1) (数乘 d c2)) hb2) (逾反 (数乘 d (数乘 d c1))))]
+  (若 [hX4T : ((@ 同 1) 数 (数加 (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数乘 d (数乘 d c1))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2))))) :=
+        ((@ 同传 1) 数 (数加 (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数乘 d (数乘 d c1))) (数加 (数加 (数乘 n1 (数乘 n2 u1)) (数乘 n1 (数乘 d c2))) (数乘 d (数乘 d c1))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) ((@ 同映 1 1) 数 数 (函 ([z : 数]) (数加 z (数乘 d (数乘 d c1)))) (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数加 (数乘 n1 (数乘 n2 u1)) (数乘 n1 (数乘 d c2))) (乘加左分 n1 (数乘 n2 u1) (数乘 d c2))) ((@ 同传 1) 数 (数加 (数加 (数乘 n1 (数乘 n2 u1)) (数乘 n1 (数乘 d c2))) (数乘 d (数乘 d c1))) (数加 (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数乘 n1 c2))) (数乘 d (数乘 d c1))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) ((@ 同映 1 1) 数 数 (函 ([z : 数]) (数加 z (数乘 d (数乘 d c1)))) (数加 (数乘 n1 (数乘 n2 u1)) (数乘 n1 (数乘 d c2))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数乘 n1 c2))) ((@ 同双映 1 1 1) 数 数 数 数加 (数乘 n1 (数乘 n2 u1)) (数乘 (数乘 n1 n2) u1) (数乘 n1 (数乘 d c2)) (数乘 d (数乘 n1 c2)) ((@ 同对 1) 数 (数乘 (数乘 n1 n2) u1) (数乘 n1 (数乘 n2 u1)) (乘结 n1 n2 u1)) (乘左换 n1 d c2))) ((@ 同传 1) 数 (数加 (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数乘 n1 c2))) (数乘 d (数乘 d c1))) (数加 (数乘 (数乘 n1 n2) u1) (数加 (数乘 d (数乘 n1 c2)) (数乘 d (数乘 d c1)))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) (加结 (数乘 (数乘 n1 n2) u1) (数乘 d (数乘 n1 c2)) (数乘 d (数乘 d c1))) ((@ 同传 1) 数 (数加 (数乘 (数乘 n1 n2) u1) (数加 (数乘 d (数乘 n1 c2)) (数乘 d (数乘 d c1)))) (数加 (数乘 (数乘 n1 n2) u1) (数加 (数乘 d (数乘 d c1)) (数乘 d (数乘 n1 c2)))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) ((@ 同映 1 1) 数 数 (数加 (数乘 (数乘 n1 n2) u1)) (数加 (数乘 d (数乘 n1 c2)) (数乘 d (数乘 d c1))) (数加 (数乘 d (数乘 d c1)) (数乘 d (数乘 n1 c2))) (加换 (数乘 d (数乘 n1 c2)) (数乘 d (数乘 d c1)))) ((@ 同映 1 1) 数 数 (数加 (数乘 (数乘 n1 n2) u1)) (数加 (数乘 d (数乘 d c1)) (数乘 d (数乘 n1 c2))) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2))) ((@ 同对 1) 数 (数乘 d (数加 (数乘 d c1) (数乘 n1 c2))) (数加 (数乘 d (数乘 d c1)) (数乘 d (数乘 n1 c2))) (乘加左分 d (数乘 d c1) (数乘 n1 c2))))))))]
+    (二元迁 数 不逾 (数乘 (数乘 d d) u1) (数乘 (数乘 d d) u1) (数加 (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数乘 d (数乘 d c1))) (数加 (数乘 (数乘 n1 n2) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) ((@ 同反 1) 数 (数乘 (数乘 d d) u1)) hX4T
+      (逾传 (数乘 (数乘 d d) u1) (数加 (数乘 n1 (数乘 d u2)) (数乘 d (数乘 d c1))) (数加 (数乘 n1 (数加 (数乘 n2 u1) (数乘 d c2))) (数乘 d (数乘 d c1))) (二元迁 数 不逾 (数乘 (数乘 d d) u1) (数乘 (数乘 d d) u1) (数乘 d (数加 (数乘 n1 u2) (数乘 d c1))) (数加 (数乘 n1 (数乘 d u2)) (数乘 d (数乘 d c1))) ((@ 同反 1) 数 (数乘 (数乘 d d) u1)) hX13 hA0X1) hX34)))))))
+
+; A positive margin m - p = k+1 turns m*u <= p*u + R into (m - p)*u <= R with m - p >= 1.
+(出 律 藏 差乘界|margin_mul_bound (理)
+  ([m : 数] [p : 数] [u0 : 数] [R : 数] [k : 数] [hk : ((@ 同 1) 数 (数加 (数继 p) k) m)]
+   [h : (不逾 (数乘 m u0) (数加 (数乘 p u0) R))]) :
+  (合 (不逾 (数乘 (数减 m p) u0) R) (不逾 (数继 数零) (数减 m p))) :=
+  ((@ 同延 1) 数
+    (函 ([x : 数]) (箭 (不逾 (数乘 x u0) (数加 (数乘 p u0) R)) (合 (不逾 (数乘 (数减 x p) u0) R) (不逾 (数继 数零) (数减 x p)))))
+    (数加 p (数继 k)) m
+    ((@ 同传 1) 数 (数加 p (数继 k)) (数继 (数加 p k)) m (加继右 p k) hk)
+    (函 ([h0 : (不逾 (数乘 (数加 p (数继 k)) u0) (数加 (数乘 p u0) R))])
+      (若 [e : ((@ 同 1) 数 (数减 (数加 p (数继 k)) p) (数继 k)) := (加减消 p (数继 k))]
+      (若 [hq : (不逾 (数乘 (数继 k) u0) R) :=
+            (逾左消 (数乘 (数继 k) u0) R (数乘 p u0)
+              (二元迁 数 不逾 (数乘 (数加 p (数继 k)) u0) (数加 (数乘 p u0) (数乘 (数继 k) u0)) (数加 (数乘 p u0) R) (数加 (数乘 p u0) R)
+                (乘加分 p (数继 k) u0) ((@ 同反 1) 数 (数加 (数乘 p u0) R)) h0))]
+        (合立 (不逾 (数乘 (数减 (数加 p (数继 k)) p) u0) R) (不逾 (数继 数零) (数减 (数加 p (数继 k)) p))
+          (二元迁 数 不逾 (数乘 (数继 k) u0) (数乘 (数减 (数加 p (数继 k)) p) u0) R R
+            ((@ 同映 1 1) 数 数 (函 ([z : 数]) (数乘 z u0)) (数继 k) (数减 (数加 p (数继 k)) p) ((@ 同对 1) 数 (数减 (数加 p (数继 k)) p) (数继 k) e))
+            ((@ 同反 1) 数 R) hq)
+          ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 数零) z)) (数继 k) (数减 (数加 p (数继 k)) p)
+            ((@ 同对 1) 数 (数减 (数加 p (数继 k)) p) (数继 k) e)
+            (继保逾 数零 k (零不逾 k)))))))
+    h))
+
+; Small gain n1*n2 < d*d: the coupled loop has the uniform a-priori bound
+; (d*d - n1*n2)*u1 <= d*(d*c1 + n1*c2), and the coefficient d*d - n1*n2 is at least 1.
+(出 律 藏 小增益界|discrete_small_gain_uniform_bound (理)
+  ([d : 数] [n1 : 数] [n2 : 数] [c1 : 数] [c2 : 数] [u1 : 数] [u2 : 数]
+   [hGain : (不逾 (数继 (数乘 n1 n2)) (数乘 d d))] [hb1 : (不逾 (数乘 d u1) (数加 (数乘 n1 u2) (数乘 d c1)))] [hb2 : (不逾 (数乘 d u2) (数加 (数乘 n2 u1) (数乘 d c2)))]) :
+  (合 (不逾 (数乘 (数减 (数乘 d d) (数乘 n1 n2)) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) (不逾 (数继 数零) (数减 (数乘 d d) (数乘 n1 n2)))) :=
+  (析 hGain : (函 ([_ : (不逾 (数继 (数乘 n1 n2)) (数乘 d d))]) (合 (不逾 (数乘 (数减 (数乘 d d) (数乘 n1 n2)) u1) (数乘 d (数加 (数乘 d c1) (数乘 n1 c2)))) (不逾 (数继 数零) (数减 (数乘 d d) (数乘 n1 n2)))))
+    [有立 (k hk) =>
+      (差乘界 (数乘 d d) (数乘 n1 n2) u1 (数乘 d (数加 (数乘 d c1) (数乘 n1 c2))) k hk
+        (互饲叉界 d n1 n2 c1 c2 u1 u2 hb1 hb2))]))
+
+) ; end 子 C2-POSET
+
+(子 C3-MING-YU|"名/喻"|"Name/LaxAnalogy"
+
+; --- 2. C3-MING-YU: 名 (a bijective relabeling preserves fiber splits) and 喻 (a lax analogy's
+; dual ledger: what it keeps, what it discards; a split it cannot see refutes transfer) ---
+(出 体 透 双射|Bijection 双射归|Bijection.rec [u v] (理) ([A : (型 u)] [B : (型 v)]) : (型 (大 u v))
+  (构 双射立|Bijection.mk
+    ([fwd : (箭 A B)] [bwd : (箭 B A)]
+     [bwd_fwd : (全 ([a : A]) ((@ 同 (升 u)) A (bwd (fwd a)) a))]
+     [fwd_bwd : (全 ([b : B]) ((@ 同 (升 v)) B (fwd (bwd b)) b))]) :
+    (双射 A B)))
+
+(出 用 透 射前|bij_fwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)]) : (箭 A B) :=
+  (析 e : (函 ([_ : ((@ 双射 u v) A B)]) (箭 A B))
+    [双射立 (f g gf fg) => f]))
+
+(出 用 透 射后|bij_bwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)]) : (箭 B A) :=
+  (析 e : (函 ([_ : ((@ 双射 u v) A B)]) (箭 B A))
+    [双射立 (f g gf fg) => g]))
+
+(出 律 藏 射回|bij_bwd_fwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)] [a : A]) :
+  ((@ 同 (升 u)) A ((@ 射后 u v) A B e ((@ 射前 u v) A B e a)) a) :=
+  (析 e : (函 ([d : ((@ 双射 u v) A B)]) ((@ 同 (升 u)) A ((@ 射后 u v) A B d ((@ 射前 u v) A B d a)) a))
+    [双射立 (f g gf fg) => (gf a)]))
+
+; 名: relabeling the observation through a bijection neither creates nor removes a fiber split
+; (the label/alpha-renaming invariance of 裂蕴).
+(出 律 藏 名换保裂|bijection_preserves_fiber_split [u v w] (理)
+  ([S : (型 u)] [B : (型 v)] [B2 : (型 w)] [e : ((@ 双射 v w) B B2)]
+   [proj : (箭 S B)] [P : (箭 S 理境)]) :
+  (合 (箭 ((@ 裂蕴 u v) S B proj P) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P))
+      (箭 ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P) ((@ 裂蕴 u v) S B proj P))) :=
+  (合立 (箭 ((@ 裂蕴 u v) S B proj P) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P)) (箭 ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P) ((@ 裂蕴 u v) S B proj P))
+    (函 ([h : ((@ 裂蕴 u v) S B proj P)])
+      (析 h : (函 ([_ : ((@ 有 (升 u)) S (函 ([x : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))))))))]) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P))
+          [有立 (x hx) =>
+            (析 hx : (函 ([_ : ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))))))]) ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P))
+              [有立 (y hxy) =>
+                ((@ 有立 (升 u)) S (函 ([x0 : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x0) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x0) (非 (P y)))))))
+              x
+              ((@ 有立 (升 u)) S (函 ([y0 : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y0)) (合 (P x) (非 (P y0)))))
+                y
+                (合立 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y)))
+                  ((@ 同映 (升 v) (升 w)) B B2 ((@ 射前 v w) B B2 e) (proj x) (proj y) (合左 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))) hxy)) (合右 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y))) hxy))))])]))
+    (函 ([h : ((@ 裂蕴 u w) S B2 (函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) P)])
+      (析 h : (函 ([_ : ((@ 有 (升 u)) S (函 ([x : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))))))))]) ((@ 裂蕴 u v) S B proj P))
+          [有立 (x hx) =>
+            (析 hx : (函 ([_ : ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))))))]) ((@ 裂蕴 u v) S B proj P))
+              [有立 (y hxy) =>
+                ((@ 有立 (升 u)) S (函 ([x0 : S]) ((@ 有 (升 u)) S (函 ([y : S]) (合 ((@ 同 (升 v)) B (proj x0) (proj y)) (合 (P x0) (非 (P y)))))))
+              x
+              ((@ 有立 (升 u)) S (函 ([y0 : S]) (合 ((@ 同 (升 v)) B (proj x) (proj y0)) (合 (P x) (非 (P y0)))))
+                y
+                (合立 ((@ 同 (升 v)) B (proj x) (proj y)) (合 (P x) (非 (P y)))
+                  ((@ 同传 (升 v)) B (proj x) (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x))) (proj y)
+                    ((@ 同对 (升 v)) B (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x))) (proj x) ((@ 射回 v w) B B2 e (proj x)))
+                    ((@ 同传 (升 v)) B (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x))) (((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj y))) (proj y)
+                      ((@ 同映 (升 w) (升 v)) B2 B ((@ 射后 v w) B B2 e) (((@ 射前 v w) B B2 e) (proj x)) (((@ 射前 v w) B B2 e) (proj y)) (合左 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))) hxy))
+                      ((@ 射回 v w) B B2 e (proj y)))) (合右 ((@ 同 (升 w)) B2 ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) x) ((函 ([s : S]) (((@ 射前 v w) B B2 e) (proj s))) y)) (合 (P x) (非 (P y))) hxy))))])]))))
+
+; 喻 dual ledger: an analogy keeps preserved_qi and discards discarded_lieyun; the ledger is
+; complete when the two together lose nothing (equal on both => the same source state).
+(出 体 透 喻簿|YuDualLedger 喻簿归|YuDualLedger.rec [u v w] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)]) : (型 (大 u (大 v w)))
+  (构 喻簿立|YuDualLedger.mk
+    ([preserved_qi : (箭 S Q)] [discarded_lieyun : (箭 S D)]
+     [complete : (全 ([s : S] [t : S])
+       (箭 ((@ 同 (升 v)) Q (preserved_qi s) (preserved_qi t))
+           ((@ 同 (升 w)) D (discarded_lieyun s) (discarded_lieyun t))
+           ((@ 同 (升 u)) S s t)))]) :
+    (喻簿 S Q D)))
+
+(出 用 透 喻存|yu_kept [u v w] (理) ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)]) : (箭 S Q) :=
+  (析 L : (函 ([_ : ((@ 喻簿 u v w) S Q D)]) (箭 S Q))
+    [喻簿立 (k d c) => k]))
+
+(出 用 透 喻弃|yu_dropped [u v w] (理) ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)]) : (箭 S D) :=
+  (析 L : (函 ([_ : ((@ 喻簿 u v w) S Q D)]) (箭 S D))
+    [喻簿立 (k d c) => d]))
+
+(出 律 藏 喻簿全|yu_ledger_complete [u v w] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)] [s : S] [t : S]
+   [hk : ((@ 同 (升 v)) Q ((@ 喻存 u v w) S Q D L s) ((@ 喻存 u v w) S Q D L t))]
+   [hd : ((@ 同 (升 w)) D ((@ 喻弃 u v w) S Q D L s) ((@ 喻弃 u v w) S Q D L t))]) :
+  ((@ 同 (升 u)) S s t) :=
+  ((析 L : (函 ([M : ((@ 喻簿 u v w) S Q D)])
+             (箭 ((@ 同 (升 v)) Q ((@ 喻存 u v w) S Q D M s) ((@ 喻存 u v w) S Q D M t))
+                 ((@ 同 (升 w)) D ((@ 喻弃 u v w) S Q D M s) ((@ 喻弃 u v w) S Q D M t))
+                 ((@ 同 (升 u)) S s t)))
+    [喻簿立 (k d c) => (c s t)])
+   hk hd))
+
+; If two sources agree on everything the analogy keeps but an invariant separates them, no
+; target-side predicate transfers the invariant (fail closed), and the disagreement provably
+; lives in the discarded ledger.
+(出 律 藏 喻逾界破迁|yu_beyond_bound_refutes_transfer [u v w] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [L : ((@ 喻簿 u v w) S Q D)] [Inv : (箭 S 理境)]
+   [s1 : S] [s2 : S] [hKept : ((@ 同 (升 v)) Q (((@ 喻存 u v w) S Q D L) s1) (((@ 喻存 u v w) S Q D L) s2))]
+   [hYes : (Inv s1)] [hNo : (非 (Inv s2))]) :
+  (合 (非 ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s)))))))
+      (非 ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2)))) :=
+  (合立 (非 ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s))))))) (非 ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2)))
+    (函 ([hT : ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s))))))])
+      (析 hT : (函 ([_ : ((@ 有 (升 v)) (箭 Q 理境) (函 ([T : (箭 Q 理境)]) (全 ([s : S]) (合 (箭 (Inv s) (T (((@ 喻存 u v w) S Q D L) s))) (箭 (T (((@ 喻存 u v w) S Q D L) s)) (Inv s))))))]) 空)
+        [有立 (T hTr) =>
+          (hNo
+            ((合右 (箭 (Inv s2) (T (((@ 喻存 u v w) S Q D L) s2))) (箭 (T (((@ 喻存 u v w) S Q D L) s2)) (Inv s2)) (hTr s2))
+              ((@ 同延 (升 v)) Q T (((@ 喻存 u v w) S Q D L) s1) (((@ 喻存 u v w) S Q D L) s2) hKept
+                ((合左 (箭 (Inv s1) (T (((@ 喻存 u v w) S Q D L) s1))) (箭 (T (((@ 喻存 u v w) S Q D L) s1)) (Inv s1)) (hTr s1)) hYes))))]))
+    (函 ([hD : ((@ 同 (升 w)) D (((@ 喻弃 u v w) S Q D L) s1) (((@ 喻弃 u v w) S Q D L) s2))])
+      (hNo ((@ 同延 (升 u)) S Inv s1 s2 ((@ 喻簿全 u v w) S Q D L s1 s2 hKept hD) hYes)))))
+
+(出 律 藏 射去|bij_fwd_bwd [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)] [b : B]) :
+  ((@ 同 (升 v)) B ((@ 射前 u v) A B e ((@ 射后 u v) A B e b)) b) :=
+  (析 e : (函 ([d : ((@ 双射 u v) A B)]) ((@ 同 (升 v)) B ((@ 射前 u v) A B d ((@ 射后 u v) A B d b)) b))
+    [双射立 (f g gf fg) => (fg b)]))
+
+(出 用 透 射逆|bij_symm [u v] (理) ([A : (型 u)] [B : (型 v)] [e : ((@ 双射 u v) A B)]) : ((@ 双射 v u) B A) :=
+  ((@ 双射立 v u) B A ((@ 射后 u v) A B e) ((@ 射前 u v) A B e) ((@ 射去 u v) A B e) ((@ 射回 u v) A B e)))
+
+; 名 for situation operators (`refinesLabelSwapEquiv`). A guard is a (scope, guard) pair of predicates;
+; a situation operator carries a structural predicate phi, a list of guards, and metadata mu (polarity and
+; the rest, carried unchanged). It admits a state under hypothesis H when phi, H and every guard's scope
+; and guard hold there. Transport along a bijection reads every predicate through the inverse.
+(出 用 透 略守|LueGuard [u] (理) ([S : (型 u)]) : (型 u) :=
+  ((@ 积 u u) (箭 S 理境) (箭 S 理境)))
+
+(出 用 透 守迁|guard_transport [u w] (理) ([S : (型 u)] [S2 : (型 w)] [e : ((@ 双射 u w) S S2)] [g : ((@ 略守 u) S)]) : ((@ 略守 w) S2) :=
+  ((@ 积立 w w) (箭 S2 理境) (箭 S2 理境)
+    (函 ([b : S2]) ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)))
+    (函 ([b : S2]) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)))))
+
+(出 体 透 境算|SitOp 境算归|SitOp.rec [u v] (理) ([S : (型 u)] [M : (型 v)]) : (型 (大 u v))
+  (构 境算立|SitOp.mk ([phi : (箭 S 理境)] [gamma : ((@ 列表 u) ((@ 略守 u) S))] [mu : M]) : (境算 S M)))
+
+(出 用 透 算本|sitop_phi [u v] (理) ([S : (型 u)] [M : (型 v)] [A : ((@ 境算 u v) S M)]) : (箭 S 理境) :=
+  (析 A : (函 ([_ : ((@ 境算 u v) S M)]) (箭 S 理境))
+    [境算立 (p gs m) => p]))
+
+(出 用 透 算守|sitop_guards [u v] (理) ([S : (型 u)] [M : (型 v)] [A : ((@ 境算 u v) S M)]) : ((@ 列表 u) ((@ 略守 u) S)) :=
+  (析 A : (函 ([_ : ((@ 境算 u v) S M)]) ((@ 列表 u) ((@ 略守 u) S)))
+    [境算立 (p gs m) => gs]))
+
+(出 用 透 算极|sitop_mu [u v] (理) ([S : (型 u)] [M : (型 v)] [A : ((@ 境算 u v) S M)]) : M :=
+  (析 A : (函 ([_ : ((@ 境算 u v) S M)]) M)
+    [境算立 (p gs m) => m]))
+
+(出 用 透 算容|sitop_admits [u v] (理) ([S : (型 u)] [M : (型 v)] [A : ((@ 境算 u v) S M)] [H : (箭 S 理境)] [x : S]) : 理境 :=
+  (合 ((@ 算本 u v) S M A x) (合 (H x) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x)))))))
+
+(出 用 透 算迁|sitop_transport [u w v] (理) ([S : (型 u)] [S2 : (型 w)] [M : (型 v)] [e : ((@ 双射 u w) S S2)] [A : ((@ 境算 u v) S M)]) : ((@ 境算 w v) S2 M) :=
+  ((@ 境算立 w v) S2 M
+    (函 ([b : S2]) ((@ 算本 u v) S M A ((@ 射后 u w) S S2 e b)))
+    ((@ 表映 u w) ((@ 略守 u) S) ((@ 略守 w) S2) ((@ 守迁 u w) S S2 e) ((@ 算守 u v) S M A))
+    ((@ 算极 u v) S M A)))
+
+; Refines e H A B: same metadata, inhabited, and A-admissible states map to B-admissible states.
+(出 用 透 细化|Refines [u w v] (理)
+  ([S : (型 u)] [S2 : (型 w)] [M : (型 v)] [e : ((@ 双射 u w) S S2)] [H : (箭 S 理境)] [A : ((@ 境算 u v) S M)] [B : ((@ 境算 w v) S2 M)]) : 理境 :=
+  (合 ((@ 同 (升 v)) M ((@ 算极 u v) S M A) ((@ 算极 w v) S2 M B))
+      (合 ((@ 有 (升 u)) S (函 ([x : S]) (合 (H x) (合 ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M B (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x))))))
+          (全 ([x : S]) (箭 (H x) ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M B (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x)))))))
+
+; Transport keeps admissibility exactly, state by state.
+(出 律 藏 迁容|transport_admits_iff [u w v] (理)
+  ([S : (型 u)] [S2 : (型 w)] [M : (型 v)] [e : ((@ 双射 u w) S S2)] [A : ((@ 境算 u v) S M)] [H : (箭 S 理境)] [x0 : S]) :
+  (合 (箭 ((@ 算容 u v) S M A H x0) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0))) (箭 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0)) ((@ 算容 u v) S M A H x0))) :=
+  (合立 (箭 ((@ 算容 u v) S M A H x0) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0))) (箭 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0)) ((@ 算容 u v) S M A H x0))
+    (函 ([h : ((@ 算容 u v) S M A H x0)])
+      (若 [eqs : ((@ 同 (升 u)) S x0 ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) := ((@ 同对 (升 u)) S ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) x0 ((@ 射回 u w) S S2 e x0))]
+        (合立 ((@ 算本 w v) S2 M ((@ 算迁 u w v) S S2 M e A) ((@ 射前 u w) S S2 e x0)) (合 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)))))) ((@ 同延 (升 u)) S ((@ 算本 u v) S M A) x0 ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) eqs (合左 ((@ 算本 u v) S M A x0) (合 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0))))) h)) (合立 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0))))) ((@ 同延 (升 u)) S H x0 ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) eqs (合左 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0)))) (合右 ((@ 算本 u v) S M A x0) (合 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0))))) h))) (函 ([g2 : ((@ 略守 w) S2)] [hm : ((@ 在表 w) ((@ 略守 w) S2) g2 ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A)))])
+            (析 ((@ 映在 u w) ((@ 略守 u) S) ((@ 略守 w) S2) ((@ 守迁 u w) S S2 e) g2 ((@ 算守 u v) S M A) hm) : (函 ([_ : ((@ 有 (升 u)) ((@ 略守 u) S) (函 ([g : ((@ 略守 u) S)]) (合 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) ((@ 同 (升 w)) ((@ 略守 w) S2) g2 ((@ 守迁 u w) S S2 e g)))))]) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g2 ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g2 ((@ 射前 u w) S S2 e x0))))
+              [有立 (g hg) =>
+                ((@ 同延 (升 w)) ((@ 略守 w) S2) (函 ([z : ((@ 略守 w) S2)]) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) z ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) z ((@ 射前 u w) S S2 e x0))))
+                  ((@ 守迁 u w) S S2 e g) g2
+                  ((@ 同对 (升 w)) ((@ 略守 w) S2) g2 ((@ 守迁 u w) S S2 e g) (合右 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) ((@ 同 (升 w)) ((@ 略守 w) S2) g2 ((@ 守迁 u w) S S2 e g)) hg))
+                  ((@ 同延 (升 u)) S (函 ([y : S]) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g y) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g y))) x0 ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) eqs
+                    ((合右 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0)))) (合右 ((@ 算本 u v) S M A x0) (合 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0))))) h)) g (合左 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) ((@ 同 (升 w)) ((@ 略守 w) S2) g2 ((@ 守迁 u w) S S2 e g)) hg))))]))))))
+    (函 ([h : ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0))])
+      (若 [eqb : ((@ 同 (升 u)) S ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) x0) := ((@ 射回 u w) S S2 e x0)]
+        (合立 ((@ 算本 u v) S M A x0) (合 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0))))) ((@ 同延 (升 u)) S ((@ 算本 u v) S M A) ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) x0 eqb (合左 ((@ 算本 w v) S2 M ((@ 算迁 u w v) S S2 M e A) ((@ 射前 u w) S S2 e x0)) (合 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)))))) h)) (合立 (H x0) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g x0) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g x0)))) ((@ 同延 (升 u)) S H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) x0 eqb (合左 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0))))) (合右 ((@ 算本 w v) S2 M ((@ 算迁 u w v) S S2 M e A) ((@ 射前 u w) S S2 e x0)) (合 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)))))) h))) (函 ([g : ((@ 略守 u) S)] [hg : ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A))])
+            ((@ 同延 (升 u)) S (函 ([y : S]) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g y) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g y))) ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0)) x0 eqb
+              ((合右 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0))))) (合右 ((@ 算本 w v) S2 M ((@ 算迁 u w v) S S2 M e A) ((@ 射前 u w) S S2 e x0)) (合 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e x0))) (全 ([g : ((@ 略守 w) S2)]) (箭 ((@ 在表 w) ((@ 略守 w) S2) g ((@ 算守 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 积首 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)) ((@ 积次 w w) (箭 S2 理境) (箭 S2 理境) g ((@ 射前 u w) S S2 e x0)))))) h)) ((@ 守迁 u w) S S2 e g) ((@ 在映 u w) ((@ 略守 u) S) ((@ 略守 w) S2) ((@ 守迁 u w) S S2 e) g ((@ 算守 u v) S M A) hg))))))))))
+
+; 名 (label-swap invariance): renaming the carrier by a bijection keeps admissibility, and whenever the
+; operator is inhabited under H it refines its transport and is refined back by it.
+(出 律 藏 名迁互细|refines_label_swap_equiv [u w v] (理)
+  ([S : (型 u)] [S2 : (型 w)] [M : (型 v)] [e : ((@ 双射 u w) S S2)] [H : (箭 S 理境)] [A : ((@ 境算 u v) S M)]) :
+  (合 (全 ([x0 : S]) (合 (箭 ((@ 算容 u v) S M A H x0) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0))) (箭 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0)) ((@ 算容 u v) S M A H x0))))
+      (全 ([x0 : S]) (箭 (H x0) ((@ 算容 u v) S M A H x0) (合 ((@ 细化 u w v) S S2 M e H A ((@ 算迁 u w v) S S2 M e A)) ((@ 细化 w u v) S2 S M ((@ 射逆 u w) S S2 e) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 算迁 u w v) S S2 M e A) A))))) :=
+  (合立 (全 ([x0 : S]) (合 (箭 ((@ 算容 u v) S M A H x0) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0))) (箭 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x0)) ((@ 算容 u v) S M A H x0))))
+    (全 ([x0 : S]) (箭 (H x0) ((@ 算容 u v) S M A H x0) (合 ((@ 细化 u w v) S S2 M e H A ((@ 算迁 u w v) S S2 M e A)) ((@ 细化 w u v) S2 S M ((@ 射逆 u w) S S2 e) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 算迁 u w v) S S2 M e A) A))))
+    (函 ([x0 : S]) ((@ 迁容 u w v) S S2 M e A H x0))
+    (函 ([s0 : S] [hH0 : (H s0)] [hS0 : ((@ 算容 u v) S M A H s0)])
+      (若 [fwdE : (全 ([x : S]) (箭 (H x) ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x)))) :=
+            (函 ([x : S] [hx : (H x)] [ha : ((@ 算容 u v) S M A H x)])
+              (合左 (箭 ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x))) (箭 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x)) ((@ 算容 u v) S M A H x)) ((@ 迁容 u w v) S S2 M e A H x) ha))]
+      (若 [rev : (全 ([b : S2]) (箭 (H ((@ 射后 u w) S S2 e b)) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e b)))) :=
+        (函 ([b : S2] [hb : (H ((@ 射后 u w) S S2 e b))] [hT : ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b)])
+          (若 [hT2 : ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b))) :=
+                ((@ 同延 (升 w)) S2 (函 ([y : S2]) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) y)) b ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b))
+                  ((@ 同对 (升 w)) S2 ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b)) b ((@ 射去 u w) S S2 e b)) hT)]
+          (若 [hA : ((@ 算容 u v) S M A H ((@ 射后 u w) S S2 e b)) := (合右 (箭 ((@ 算容 u v) S M A H ((@ 射后 u w) S S2 e b)) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b)))) (箭 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b))) ((@ 算容 u v) S M A H ((@ 射后 u w) S S2 e b))) ((@ 迁容 u w v) S S2 M e A H ((@ 射后 u w) S S2 e b)) hT2)]
+            (合立 ((@ 算本 u v) S M A ((@ 射后 u w) S S2 e b)) (合 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b)))) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)))))) (合左 ((@ 算本 u v) S M A ((@ 射后 u w) S S2 e b)) (合 (H ((@ 射后 u w) S S2 e b)) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)))))) hA) (合立 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b)))) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b))))) ((@ 同延 (升 u)) S H ((@ 射后 u w) S S2 e b) ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b))) ((@ 同对 (升 u)) S ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e ((@ 射后 u w) S S2 e b))) ((@ 射后 u w) S S2 e b) ((@ 射回 u w) S S2 e ((@ 射后 u w) S S2 e b))) (合左 (H ((@ 射后 u w) S S2 e b)) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b))))) (合右 ((@ 算本 u v) S M A ((@ 射后 u w) S S2 e b)) (合 (H ((@ 射后 u w) S S2 e b)) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)))))) hA))) (合右 (H ((@ 射后 u w) S S2 e b)) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b))))) (合右 ((@ 算本 u v) S M A ((@ 射后 u w) S S2 e b)) (合 (H ((@ 射后 u w) S S2 e b)) (全 ([g : ((@ 略守 u) S)]) (箭 ((@ 在表 u) ((@ 略守 u) S) g ((@ 算守 u v) S M A)) (合 ((@ 积首 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)) ((@ 积次 u u) (箭 S 理境) (箭 S 理境) g ((@ 射后 u w) S S2 e b)))))) hA)))))))]
+      (若 [hH0b : (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e s0))) := ((@ 同延 (升 u)) S H s0 ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e s0)) ((@ 同对 (升 u)) S ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e s0)) s0 ((@ 射回 u w) S S2 e s0)) hH0)]
+      (若 [hT0 : ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e s0)) := (fwdE s0 hH0 hS0)]
+        (合立 ((@ 细化 u w v) S S2 M e H A ((@ 算迁 u w v) S S2 M e A)) ((@ 细化 w u v) S2 S M ((@ 射逆 u w) S S2 e) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 算迁 u w v) S S2 M e A) A)
+          (合立 ((@ 同 (升 v)) M ((@ 算极 u v) S M A) ((@ 算极 w v) S2 M ((@ 算迁 u w v) S S2 M e A))) (合 ((@ 有 (升 u)) S (函 ([x : S]) (合 (H x) (合 ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x)))))) (全 ([x : S]) (箭 (H x) ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x))))) ((@ 同反 (升 v)) M ((@ 算极 u v) S M A)) (合立 ((@ 有 (升 u)) S (函 ([x : S]) (合 (H x) (合 ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x)))))) (全 ([x : S]) (箭 (H x) ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x)))) ((@ 有立 (升 u)) S (函 ([x : S]) (合 (H x) (合 ((@ 算容 u v) S M A H x) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e x))))) s0 (合立 (H s0) (合 ((@ 算容 u v) S M A H s0) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e s0))) hH0 (合立 ((@ 算容 u v) S M A H s0) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e s0)) hS0 hT0))) fwdE))
+          (合立 ((@ 同 (升 v)) M ((@ 算极 w v) S2 M ((@ 算迁 u w v) S S2 M e A)) ((@ 算极 u v) S M A)) (合 ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (H ((@ 射后 u w) S S2 e b)) (合 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e b)))))) (全 ([b : S2]) (箭 (H ((@ 射后 u w) S S2 e b)) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e b))))) ((@ 同反 (升 v)) M ((@ 算极 u v) S M A)) (合立 ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (H ((@ 射后 u w) S S2 e b)) (合 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e b)))))) (全 ([b : S2]) (箭 (H ((@ 射后 u w) S S2 e b)) ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e b)))) ((@ 有立 (升 w)) S2 (函 ([b : S2]) (合 (H ((@ 射后 u w) S S2 e b)) (合 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) b) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e b))))) ((@ 射前 u w) S S2 e s0) (合立 (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e s0))) (合 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e s0)) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e s0)))) hH0b (合立 ((@ 算容 w v) S2 M ((@ 算迁 u w v) S S2 M e A) (函 ([b : S2]) (H ((@ 射后 u w) S S2 e b))) ((@ 射前 u w) S S2 e s0)) ((@ 算容 u v) S M A (函 ([a : S]) (H ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e a)))) ((@ 射后 u w) S S2 e ((@ 射前 u w) S S2 e s0))) hT0 (rev ((@ 射前 u w) S S2 e s0) hH0b hT0)))) rev))))))))))
+
+; 喻 label swap (`yuLabelSwapEquiv`): relabelling the source of a dual ledger by a bijection.
+(出 用 透 喻转|yu_relabel [u v w x] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [S2 : (型 x)] [e : ((@ 双射 u x) S S2)] [L : ((@ 喻簿 u v w) S Q D)]) : ((@ 喻簿 x v w) S2 Q D) :=
+  ((@ 喻簿立 x v w) S2 Q D
+    (函 ([b : S2]) ((@ 喻存 u v w) S Q D L ((@ 射后 u x) S S2 e b)))
+    (函 ([b : S2]) ((@ 喻弃 u v w) S Q D L ((@ 射后 u x) S S2 e b)))
+    (函 ([s : S2] [t : S2] [hk : ((@ 同 (升 v)) Q ((@ 喻存 u v w) S Q D L ((@ 射后 u x) S S2 e s)) ((@ 喻存 u v w) S Q D L ((@ 射后 u x) S S2 e t)))] [hd : ((@ 同 (升 w)) D ((@ 喻弃 u v w) S Q D L ((@ 射后 u x) S S2 e s)) ((@ 喻弃 u v w) S Q D L ((@ 射后 u x) S S2 e t)))])
+      ((@ 同传 (升 x)) S2 s ((@ 射前 u x) S S2 e ((@ 射后 u x) S S2 e s)) t
+        ((@ 同对 (升 x)) S2 ((@ 射前 u x) S S2 e ((@ 射后 u x) S S2 e s)) s ((@ 射去 u x) S S2 e s))
+        ((@ 同传 (升 x)) S2 ((@ 射前 u x) S S2 e ((@ 射后 u x) S S2 e s)) ((@ 射前 u x) S S2 e ((@ 射后 u x) S S2 e t)) t
+          ((@ 同映 (升 u) (升 x)) S S2 ((@ 射前 u x) S S2 e) ((@ 射后 u x) S S2 e s) ((@ 射后 u x) S S2 e t) ((@ 喻簿全 u v w) S Q D L ((@ 射后 u x) S S2 e s) ((@ 射后 u x) S S2 e t) hk hd))
+          ((@ 射去 u x) S S2 e t))))))
+
+; Renaming the source keeps what is kept and what is dropped at every entry, and an invariant
+; transfers through the kept ledger to a target predicate exactly when its renamed form does.
+(出 律 藏 喻换不变|yu_label_swap_equiv [u v w x] (理)
+  ([S : (型 u)] [Q : (型 v)] [D : (型 w)] [S2 : (型 x)] [e : ((@ 双射 u x) S S2)] [L : ((@ 喻簿 u v w) S Q D)] [s0 : S]) :
+  (合 ((@ 同 (升 v)) Q ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) ((@ 射前 u x) S S2 e s0)) ((@ 喻存 u v w) S Q D L s0))
+      (合 ((@ 同 (升 w)) D ((@ 喻弃 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) ((@ 射前 u x) S S2 e s0)) ((@ 喻弃 u v w) S Q D L s0))
+          (全 ([Inv : (箭 S 理境)] [T : (箭 Q 理境)]) (合 (箭 (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s)))) (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s))))) (箭 (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s)))) (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s))))))))) :=
+  (合立 ((@ 同 (升 v)) Q ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) ((@ 射前 u x) S S2 e s0)) ((@ 喻存 u v w) S Q D L s0))
+    (合 ((@ 同 (升 w)) D ((@ 喻弃 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) ((@ 射前 u x) S S2 e s0)) ((@ 喻弃 u v w) S Q D L s0))
+        (全 ([Inv : (箭 S 理境)] [T : (箭 Q 理境)]) (合 (箭 (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s)))) (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s))))) (箭 (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s)))) (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s))))))))
+    ((@ 同映 (升 u) (升 v)) S Q ((@ 喻存 u v w) S Q D L) ((@ 射后 u x) S S2 e ((@ 射前 u x) S S2 e s0)) s0 ((@ 射回 u x) S S2 e s0))
+    (合立 ((@ 同 (升 w)) D ((@ 喻弃 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) ((@ 射前 u x) S S2 e s0)) ((@ 喻弃 u v w) S Q D L s0))
+      (全 ([Inv : (箭 S 理境)] [T : (箭 Q 理境)]) (合 (箭 (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s)))) (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s))))) (箭 (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s)))) (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s)))))))
+      ((@ 同映 (升 u) (升 w)) S D ((@ 喻弃 u v w) S Q D L) ((@ 射后 u x) S S2 e ((@ 射前 u x) S S2 e s0)) s0 ((@ 射回 u x) S S2 e s0))
+      (函 ([Inv : (箭 S 理境)] [T : (箭 Q 理境)])
+        (合立 (箭 (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s)))) (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s))))) (箭 (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s)))) (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s)))))
+          (函 ([hA : (全 ([s : S]) (合 (箭 (Inv s) (T ((@ 喻存 u v w) S Q D L s))) (箭 (T ((@ 喻存 u v w) S Q D L s)) (Inv s))))] [b : S2]) (hA ((@ 射后 u x) S S2 e b)))
+          (函 ([hB : (全 ([s : S2]) (合 (箭 ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s) (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s))) (箭 (T ((@ 喻存 x v w) S2 Q D ((@ 喻转 u v w x) S Q D S2 e L) s)) ((函 ([b : S2]) (Inv ((@ 射后 u x) S S2 e b))) s))))] [s : S])
+            ((@ 同延 (升 u)) S
+              (函 ([z : S]) (合 (箭 (Inv z) (T ((@ 喻存 u v w) S Q D L z))) (箭 (T ((@ 喻存 u v w) S Q D L z)) (Inv z))))
+              ((@ 射后 u x) S S2 e ((@ 射前 u x) S S2 e s)) s ((@ 射回 u x) S S2 e s)
+              (hB ((@ 射前 u x) S S2 e s)))))))))
+
+) ; end 子 C3-MING-YU

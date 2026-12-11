@@ -76,7 +76,7 @@ see "Grades of correspondence"). Every record says which.
 
 | file | what |
 |---|---|
-| `export/NativeCorpus.lean` | committed copy of the native referee's Init-only export of the pure cone of `wen/wen-native/*.wenz` (module `WenBridges.Export.NativeCorpus`). Each exported cone lives in the namespace of the theorem it is the cone of, `WenCone.<theorem>` (40 cones: `WenCone.tier5_emergence_master` first, then every pure theorem that cone does not already declare), with an inner `DaoliKernelV2Export` and its own copies of `False`, `Not`, `And`, …; names are the skin's English halves (`闭蕴破证|agree_refutes_closed_cert` → `agree_refutes_closed_cert`), binders are `x0, x1, …`. Assembled by `daoli_wen_referee::export_named_cones`; the naming rule (missing English half, collisions) is in `wen/crates/daoli-wen-referee/src/cones.rs` |
+| `export/NativeCorpus.lean` | committed copy of the native referee's Init-only export of the pure cone of `wen/wen-native/*.wenz` (module `WenBridges.Export.NativeCorpus`). Each exported cone lives in the namespace of the theorem it is the cone of, `WenCone.<theorem>` (384 cones over the 435 pure laws of the 27 pure units: `WenCone.tier5_emergence_master` first, then every pure law that cone does not already declare; 51 are declared inside it; about 6.9 MB), with an inner `DaoliKernelV2Export` and its own copies of `False`, `Not`, `And`, …; names are the skin's English halves (`闭蕴破证|agree_refutes_closed_cert` → `agree_refutes_closed_cert`), binders are `x0, x1, …`. Assembled by `daoli_wen_referee::export_named_cones`; the naming rule (missing English half, collisions) is in `wen/crates/daoli-wen-referee/src/cones.rs` |
 | `Common.lean` | congruences, parametrised bridges (`negBridge`, `binBridge`, `existsBridge`, `gfpBridge`), data bridges per exported namespace (`C1ObsP1`, `TotalRefutes`, `LawvereGap`, `GfpUnfold`, `GfpFold`, `CoverMobius`), the guard for grades (b) and (c) |
 | `AgreeRefutesClosedCert.lean` | first bridge, grade (b) |
 | `TotalRefutesCrossedRelations.lean` | 全序破交 ↔ `totalRefutesCrossedRelations`, grade (b) |
@@ -126,7 +126,7 @@ Freshness, both sides:
 - **The stable list.** Every theorem of the spine extract
   (`docs/design/formal-spine-review/extract/stable-laws.json`, the §8.9 stable list) has exactly one
   row in `stable_list.json`; a `bridged` row names verified records whose Dao theorem it is, every
-  record is named by such a row, and every other row (`walled`, `wen_core_only`,
+  record is named by such a row, and every other row (`native_counterpart`, `walled`, `wen_core_only`,
   `no_counterpart`) carries its reason. The rows are copied into the ledger (`stable_list`) with
   each bridge's grade, status and usage agreement.
 - **Dao.** For every Dao module the bridges import or name, with its `import Dao.*` closure: the
@@ -135,7 +135,7 @@ Freshness, both sides:
   statement), and its `.olean` must not be older than its `.lean`. The ledger records the sha256 of
   each such source and of the export.
 
-A whole run takes about fifteen seconds on an idle machine once the referee is compiled.
+A whole run takes about a minute once the referee is compiled (measured 2026-12-11 on the shared Mac, load about 4: the referee test that regenerates the export about 9 s, Lean on the export about 32 s with about 2.6 GB peak resident memory, `Common` about 3 s, each bridge about 2 s).
 
 **Gates.** `cutover_verify.py --static-only` has a cheap section `wen_bridges_ledger` (no cargo,
 no Lean): the ledger's `export.sha256` (and each bridge's `export_sha256`) equals the sha256 of
@@ -234,33 +234,34 @@ bridge below was verified with the export's freshness checked and the Dao source
 
 | Dao theorem | outcome | Wen law (native corpus) | bridge, grade | usage reading |
 |---|---|---|---|---|
-| `Observation.agreeRefutesClosedCert` | bridged | 闭蕴破证 `agree_refutes_closed_cert`, C1-OBS-P1 | `AgreeRefutesClosedCert`, (b): 5 data bridges, 5 entry-wise equivalences, both transports, 21 theorems axiom-free | agrees: no unused premise; leaves `1` {hAgree, hNo, hClosed}, `21` {hAgree, hYes, hClosed}, `22` all four |
-| `Observation.closedIffNotFiberSplit` | no counterpart | — (nearest: 子蕴相契 `zi_coherence_iff_yun_no_split` with 子蕴正推 / 子蕴反推, C2-HORIZON, argued but not checked to be this theorem and `realizedQuotientExistsIff` conjoined at `proj := 子境 Z`: an iff of conjunctions, following from the pair and from neither alone; a bridge relates one Wen law to one Dao theorem) | — | — |
+| `Observation.agreeRefutesClosedCert` | bridged | 闭蕴破证 `agree_refutes_closed_cert`, C2-HORIZON | `AgreeRefutesClosedCert`, (b): 5 data bridges, 5 entry-wise equivalences, both transports, 21 theorems axiom-free | agrees: no unused premise; leaves `1` {hAgree, hNo, hClosed}, `21` {hAgree, hYes, hClosed}, `22` all four |
+| `Observation.closedIffNotFiberSplit` | no counterpart | — (nearest: 子蕴相契 `zi_coherence_iff_yun_no_split` with 子蕴正推 / 子蕴反推, C3-ZI, argued but not checked to be this theorem and `realizedQuotientExistsIff` conjoined at `proj := 子境 Z`: an iff of conjunctions, following from the pair and from neither alone; a bridge relates one Wen law to one Dao theorem) | — | — |
 | `Observation.readsOffIffFibers` | no counterpart | — (relatives in wen-core: 场像不尽, 归契属泛, 编精) | — | — |
 | `Observation.exactSummaryIffFibers` | no counterpart | — | — | — |
 | `Observation.realizedQuotientExistsIff` | no counterpart | — (nearest: 子蕴相契 with 子蕴正推 / 子蕴反推, whose dynamic half is this theorem at `proj := 子境 Z`; see `closedIffNotFiberSplit`; also 动象同变 `dx_equivariant`, the equivariance field of a given reduced dynamics) | — | — |
-| `Observation.leastOfRoom` | no counterpart | — (no `Frontier`/`Room` in native) | — | — |
-| `Observation.optimaLackIffBounded` | no counterpart | — | — | — |
-| `Unfolding.projectionExactIff` | no counterpart | — (no `Process`/`Trace` in the Wen corpus) | — | — |
-| `Unfolding.localExactIffTraceExact` | no counterpart | — | — | — |
-| `Persistence.kernelIffGfp` | no counterpart | — (no `ViabilityKernel`; relative 闭蕴入极 `closed_implies_gfp`, argued but not checked to follow from `kernelIffCert` and `kernelIffGfp` together) | — | — |
-| `Persistence.kernelIffCert` | no counterpart | — (same) | — | — |
-| `Persistence.gfpFixed` | bridged ×2 | 大极展 `gfp_unfold` (the `→` direction) and 大极敛 `gfp_fold` (the `←` direction), C2-PERSIST-FP | `GfpFixed`, (c) weakening ×2, identity substitution: 4 data bridges each, premise glue `hMonoGlue`, conclusion glue, one transport each, 25 theorems axiom-free each; `daoFromWenPair` gives the Dao theorem from the two together | Wen: no unused premise, leaf `·` uses {hMono, hx} (resp. {hMono, hfx}); Dao: leaves `→`, `←` each {hMono} (matches the spine extract); the conclusion glue uses the Dao conclusion and {hMono, hx} (resp. {hMono, hfx}) |
+| `Observation.leastOfRoom` | no counterpart | — (no Wen law states it; 前沿 `Frontier` is native (C5-ATTN-COMP), `Room`, `Rising`, `Least` are not) | — | — |
+| `Observation.optimaLackIffBounded` | no counterpart | — (no Wen law states it; vocabulary as for `leastOfRoom`) | — | — |
+| `Unfolding.projectionExactIff` | no counterpart | — (no Wen law states it; 动 `Process` and 迹 `Trace` are native (C2-UNFOLD)) | — | — |
+| `Unfolding.localExactIffTraceExact` | no counterpart | — (no Wen law states it; vocabulary as for `projectionExactIff`) | — | — |
+| `Persistence.kernelIffGfp` | no counterpart | — (no Wen law states it; 存续核 `ViabilityKernel` is native (C5-COALIGN); relative 闭蕴入极 `closed_implies_gfp`, argued but not checked to follow from `kernelIffCert` and `kernelIffGfp` together) | — | — |
+| `Persistence.kernelIffCert` | no counterpart | — (no Wen law states it; `ViabilityCert` has no Wen counterpart) | — | — |
+| `Persistence.gfpFixed` | bridged ×2 | 大极展 `gfp_unfold` (the `→` direction) and 大极敛 `gfp_fold` (the `←` direction), C2-PERSIST | `GfpFixed`, (c) weakening ×2, identity substitution: 4 data bridges each, premise glue `hMonoGlue`, conclusion glue, one transport each, 25 theorems axiom-free each; `daoFromWenPair` gives the Dao theorem from the two together | Wen: no unused premise, leaf `·` uses {hMono, hx} (resp. {hMono, hfx}); Dao: leaves `→`, `←` each {hMono} (matches the spine extract); the conclusion glue uses the Dao conclusion and {hMono, hx} (resp. {hMono, hfx}) |
 | `Boundaries.ParamIndep.entailsIffUniversal` | no counterpart | — | — | — |
-| `Boundaries.ParamIndep.notEntails` | walled, pending re-tag | 独不推义 `param_indep_not_entails` (tag 愿, C1-FIREWALL-S3; first conjunct is `ParamIndep.cannotEntail`, i.e. `notEntails` up to contraposition) | not bridged | — |
-| `Boundaries.prefixFactoredClosed` | no counterpart | — (proved inline inside the walled 验不推常) | — | — |
+| `Boundaries.ParamIndep.notEntails` | native counterpart exists, not yet bridged | 独不推义 `param_indep_not_entails` (pure 理, C2-FIREWALL, exported as `WenCone.param_indep_not_entails`; first conjunct is `ParamIndep.cannotEntail`, i.e. `notEntails` up to contraposition) | not bridged | — |
+| `Boundaries.prefixFactoredClosed` | no counterpart | — (proved inline inside 验不推常, now pure 理) | — | — |
 | `Boundaries.paramIndepIffClosed` | no counterpart | — | — | — |
-| `Boundaries.soundPrefixMonitorPassesBad` | no counterpart | — (nearest: the walled 验不推常 `finite_prefix_not_entails`, tag 验, whose first conjunct is a conjunct of `prefixMonitorRefutesClosedCert`, not on the list) | — | — |
-| `Composition.totalRefutesCrossedRelations` | bridged | 全序破交 `total_refutes_crossed_relations`, C1-COVER-P3 | `TotalRefutesCrossedRelations`, (b): 3 data bridges (`False`, `Not`, `Or`), 6 entry-wise equivalences, both transports, 26 theorems axiom-free | agrees: no unused premise; leaf `·` uses all five premises on both sides |
+| `Boundaries.soundPrefixMonitorPassesBad` | no counterpart | — (nearest: 验不推常 `finite_prefix_not_entails`, now pure 理 in C2-FIREWALL, whose first conjunct is a conjunct of `prefixMonitorRefutesClosedCert`, not on the list) | — | — |
+| `Composition.totalRefutesCrossedRelations` | bridged | 全序破交 `total_refutes_crossed_relations`, C2-COVER | `TotalRefutesCrossedRelations`, (b): 3 data bridges (`False`, `Not`, `Or`), 6 entry-wise equivalences, both transports, 26 theorems axiom-free | agrees: no unused premise; leaf `·` uses all five premises on both sides |
 | `Composition.totalSafeIffNested` | no counterpart | — | — | — |
-| `Openness.gapUnsaid` | bridged | 展隙 `lawvere_gap_unsaid`, C1-OPEN-P4 | `LawvereGapUnsaid`, (b): 4 data bridges (`False`, `Not`, `Exists`, `diag_gap = gap` by `Eq.refl`), 2 entry-wise equivalences (`∀ b, ¬ same b (f b)` ↔ `Moves`; the conclusion ↔ `¬ Says … (gap f ψ)`), both transports, 24 theorems axiom-free | agrees: leaf `·` uses {moves} on both sides |
-| `Openness.Unfolds.neverReturns` | wen-core only | 展不归 `unfolds_never_returns` (wen-core `01_c1_four_laws.wenc`; not ported to native, so not exported) | not bridged | — |
-| `ScaleUnit.twistHolonomyRefutesGlobalSection` | bridged | 环戾拒全局 `cover_mobius_holonomy_refutes_global`, C1-COVER-P3 | `TwistHolonomyRefutesGlobalSection`, (c) instance: Patch, Claim := 覆位, Val := the cone's `Bool`, A := the Möbius atlas, tw := the loop a → b → c → a with monodromy `bool_neg`; 4 data bridges (`False`, `Not`, `Exists`, `Eq`), conclusion glue, one transport, 28 theorems axiom-free; `eq_of_heq`, `Eq.symm` reached only through the statements' vocabulary | both proofs have no premise; the conclusion glue uses the Dao conclusion |
-| `CausalCompression.minimalCausalQuotientUniversal` | wen-core only | 极小因果商 `minimal_causal_quotient_universal` (wen-core `03_c3_compression_and_iso.wenc`, `Type 0`; at most an instance) | not bridged | — |
+| `Openness.gapUnsaid` | bridged | 展隙 `lawvere_gap_unsaid`, C2-OPEN | `LawvereGapUnsaid`, (b): 4 data bridges (`False`, `Not`, `Exists`, `diag_gap = gap` by `Eq.refl`), 2 entry-wise equivalences (`∀ b, ¬ same b (f b)` ↔ `Moves`; the conclusion ↔ `¬ Says … (gap f ψ)`), both transports, 24 theorems axiom-free | agrees: leaf `·` uses {moves} on both sides |
+| `Openness.Unfolds.neverReturns` | native counterpart exists, not yet bridged | 展不归 `unfolds_never_returns` (C2-OPEN, exported as `WenCone.unfolds_never_returns`) | not bridged | — |
+| `ScaleUnit.twistHolonomyRefutesGlobalSection` | bridged | 环戾拒全局 `cover_mobius_holonomy_refutes_global`, C2-COVER | `TwistHolonomyRefutesGlobalSection`, (c) instance: Patch, Claim := 覆位, Val := the cone's `Bool`, A := the Möbius atlas, tw := the loop a → b → c → a with monodromy `bool_neg`; 4 data bridges (`False`, `Not`, `Exists`, `Eq`), conclusion glue, one transport, 28 theorems axiom-free; `eq_of_heq`, `Eq.symm` reached only through the statements' vocabulary | both proofs have no premise; the conclusion glue uses the Dao conclusion |
+| `CausalCompression.minimalCausalQuotientUniversal` | native counterpart exists, not yet bridged | 极小因果商 `minimal_causal_quotient_universal` (C5-ATTN-COMP, exported as `WenCone.minimal_causal_quotient_universal`; `Type 0`, at most an instance) | not bridged | — |
 
 Totals: 23 stable-list theorems; 5 bridged (3 at grade (b), 2 at grade (c) through 3 Wen laws:
-`gfpFixed` by two weakenings, `twistHolonomyRefutesGlobalSection` by one instance); 1 walled;
-2 with a counterpart in wen-core only; 15 with no counterpart found.
+`gfpFixed` by two weakenings, `twistHolonomyRefutesGlobalSection` by one instance); 3 with a native counterpart, exported but not yet
+bridged (`ParamIndep.notEntails`, `Unfolds.neverReturns`, `minimalCausalQuotientUniversal`; earlier
+one walled and two wen-core only); 15 with no counterpart found.
 
 Negative controls (run by hand, not committed; each a one-edit mutation of
 `AgreeRefutesClosedCert.lean` under `verify_bridges.py --no-regen`, all rejected):

@@ -5,7 +5,7 @@ import WenBridges.Common
 
 Grade (b), entry-wise equivalent sentence (as `AgreeRefutesClosedCert`, see `wen/bridges/README.md`).
 
-Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C1-COVER-P3` (same law in
+Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-COVER` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), exported into
 `WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.total_refutes_crossed_relations`.
 Dao side: `formal/Dao/Core/Composition.lean`.
@@ -156,7 +156,7 @@ def spec : Spec where
   id := "total_refutes_crossed_relations"
   wenZh := "全序破交"
   wenEn := "total_refutes_crossed_relations"
-  wenUnit := "C1-COVER-P3"
+  wenUnit := "C2-COVER"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.total_refutes_crossed_relations.DaoliKernelV2Export.total_refutes_crossed_relations

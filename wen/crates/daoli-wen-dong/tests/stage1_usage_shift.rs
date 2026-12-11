@@ -230,20 +230,28 @@ fn u4_interior_citations_and_posits() {
 }
 
 /// U5. The whole corpus: every law's proof is read, every proof binds all its
-/// declared entries, and no law of the corpus has an idle entry.
+/// declared entries, and exactly one law has an idle entry: 敞位不默升
+/// (wen-core 03, C5-COALIGN) states hOpen, entry 8, and neither its proof nor
+/// its conclusion mentions it. A finding about the library, pinned by name
+/// (see also tests/data/uncited_entries.txt).
 #[test]
 fn u5_corpus_sweep() {
     let (store, table) = load_corpus();
     let mut pool = Pool::new();
     let laws = speak::laws(&store);
     assert_eq!(laws.len(), corpus::LAWS, "{}", corpus::REFREEZE);
+    let mut idle = Vec::new();
     for at in laws {
         let declared = param_names(&table, at).len();
         let u = usage(store.view(), &mut pool, at, Split::At(declared), &mut fuel()).unwrap();
         assert_eq!(u.bound, declared);
         assert!(u.body.is_some());
-        assert!(u.unused().is_empty(), "{:?}", table.name_of(at.face, at.item, daoli_wen_skin::Skin::Zh));
+        let name = table.name_of(at.face, at.item, daoli_wen_skin::Skin::Zh).unwrap_or("?").to_string();
+        for e in u.unused() {
+            idle.push((name.clone(), e));
+        }
     }
+    assert_eq!(idle, [("敞位不默升".to_string(), 8)], "idle entries");
 }
 
 // ---------------------------------------------------------------- shift
@@ -402,19 +410,20 @@ fn s5_every_premise_of_agree_refutes_closed_cert() {
 }
 
 /// S6. Where the residual law cannot be built, the answer says so and gives
-/// what it has: 继单's proof names an `内` item, which no derived unit can import.
+/// what it has: 内继单's proof names an `内` item, which no derived unit can import
+/// (the test unit `INTERIOR_UNIT`; the generated corpus has no `内` item).
 #[test]
 fn s6_the_floor_is_stated_plainly() {
-    let (mut store, table) = load_corpus();
+    let (mut store, table) = load_corpus_with_interior();
     let mut pool = Pool::new();
-    let s = drop_entry(&mut store, &mut pool, item(&table, "继单"), Split::At(3), 2, &mut fuel()).unwrap();
+    let s = drop_entry(&mut store, &mut pool, item(&table, "内继单"), Split::At(3), 2, &mut fuel()).unwrap();
     assert_eq!(s.class, DropClass::ProofOnly);
     let Verdict::Wei(residue) = &s.verdict else { panic!("not 未") };
     assert!(residue.law.is_none());
     assert!(residue.obligations.iter().any(|o| matches!(o.source, Source::Unread(_))));
     assert_eq!(s.verdict.recheck(&mut store, &mut fuel()), Ok(vec![]));
     // The citing step is still reported where it is, with its type absent.
-    let u = usage(store.view(), &mut pool, item(&table, "继单"), Split::At(3), &mut fuel()).unwrap();
+    let u = usage(store.view(), &mut pool, item(&table, "内继单"), Split::At(3), &mut fuel()).unwrap();
     assert!(!u.uses[2].sites.is_empty());
     assert!(!s.holes.is_empty());
     assert!(s.holes.iter().all(|h| h.ty.is_none() && h.hypothesis.is_none() && h.obligation.is_none()));

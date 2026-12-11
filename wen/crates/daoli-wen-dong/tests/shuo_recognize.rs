@@ -3,7 +3,7 @@
 //! a context that matches nothing (未 by silence, never a negative); and
 //! corrupted witnesses refused by the law.
 //!
-//! The context of (i) is the telescope of 验不推常 (C1-FIREWALL-S2), whose
+//! The context of (i) is the telescope of 验不推常 (C2-FIREWALL), whose
 //! proof cites 闭蕴破证, extended with the two things that proof constructs
 //! for itself: a certificate predicate `cert : Tr → Prop` and its closure
 //! under prefix agreement `hClosed : 闭 Tr agree cert`. It then holds an

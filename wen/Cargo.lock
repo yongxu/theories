@@ -163,6 +163,7 @@ dependencies = [
 name = "daoli-wen-skin"
 version = "0.1.0"
 dependencies = [
+ "daoli-wen-core",
  "daoli-wen-li",
  "daoli-wen-ti",
 ]

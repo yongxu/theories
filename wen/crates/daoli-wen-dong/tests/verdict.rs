@@ -134,20 +134,20 @@ fn corrupted_witnesses_are_refused() {
     let bad = law_witness(&pool, overclaim, good_body, Wall::LI, 1);
     assert_eq!(law_error(bad.recheck(&mut store, &mut fuel())), LiError::TypeMismatch);
 
-    // A statement that rests on the 验-walled firewall, declared as pure 理:
-    // the membrane's taint gate refuses it before the law is asked.
-    // (The statement is 验不推常's own with one more premise, so that the unit has a face of its own.)
-    let fw = named_telescope(&store, &table, &mut pool, "验不推常");
+    // A statement that rests on a 验-walled law (the specimen's 验录二值样, unit
+    // C2-FIREWALL-WALLED), declared as pure 理: the membrane's taint gate refuses
+    // it before the law is asked. (The statement is 验录二值样's own with one
+    // premise more, so that the unit has a face of its own.)
+    let fw = named_telescope(&store, &table, &mut pool, "验录二值样");
     let n = fw.len();
+    assert_eq!((n, fw.meta.univ_params), (0, 0));
     let mut wider = fw.types();
     wider.push(pool.prop());
     let concl = pool.lift(fw.conclusion, 1, &mut fuel()).unwrap();
     let sig = pool.pis(&wider, concl);
-    let head = pool.cst(fw.at, &[Level::Param(0), Level::Param(1)]);
-    let args: Vec<Tm> = (0..n).map(|e| pool.var((n - e) as u16)).collect();
-    let call = pool.apps(head, &args);
+    let call = pool.cst(fw.at, &[]);
     let body = pool.lams(&wider, call);
-    let laundered = law_witness(&pool, sig, body, Wall::LI, 2);
+    let laundered = law_witness(&pool, sig, body, Wall::LI, 0);
     assert!(matches!(
         laundered.recheck(&mut store, &mut fuel()),
         Err(Refusal::Commit(CommitError::TaintDropped { inferred, declared, .. }))
@@ -155,7 +155,7 @@ fn corrupted_witnesses_are_refused() {
     ));
     // Declared under 验, the same unit stands, and the answer carries the wall.
     assert_eq!(pool.standing(store.view(), &[sig, body]), Ok((Wall::YAN, 0)));
-    let honest = law_witness(&pool, sig, body, Wall::YAN, 2);
+    let honest = law_witness(&pool, sig, body, Wall::YAN, 0);
     let checked = honest.recheck(&mut store, &mut fuel()).unwrap();
     assert_eq!((checked.wall, checked.held), (Wall::YAN, false));
 
@@ -166,19 +166,30 @@ fn corrupted_witnesses_are_refused() {
     assert_eq!(state(&store), before);
 }
 
+/// One 验-walled law, alone in its unit, citing the specimen 验录二值样. No unit of
+/// the generated corpus has a single item, so V3 commits this one first.
+const ONE_LAW_UNIT: &str = r#"
+(子 DONG-YAN|"懂验"|"DONG-YAN"
+(出 律 藏 引验录|cites_observed_specimen (验) () :
+  (分命 ((@ 同 1) 然否 验录样 真然) ((@ 同 1) 然否 验录样 假然)) :=
+  验录二值样)
+) ; end 子 DONG-YAN
+"#;
+
 /// V3. A face is a unit's public statements, and the store holds one unit per
-/// face. A derived unit that restates a corpus unit cannot be rehearsed; its
+/// face. A derived unit that restates a held unit cannot be rehearsed; its
 /// proofs go before the law directly and the answer says `held`.
 #[test]
 fn a_face_the_store_holds_stands_by_the_store() {
-    let (mut store, table) = load_corpus();
+    let (mut store, mut table) = load_corpus();
+    admit(&mut store, &mut table, ONE_LAW_UNIT);
     let mut pool = Pool::new();
 
-    // 验不推常 is the only item of its unit, so its instance at its own context,
+    // 引验录 is the only item of its unit, so its instance at its own context,
     // sealed alone, has that unit's face (and another root: another proof).
-    let fw = named_telescope(&store, &table, &mut pool, "验不推常");
+    let fw = named_telescope(&store, &table, &mut pool, "引验录");
     let body = self_instance(&mut pool, &fw, |e| e);
-    let restated = law_witness(&pool, fw.signature, body, Wall::YAN, 2);
+    let restated = law_witness(&pool, fw.signature, body, Wall::YAN, 0);
     assert_eq!(restated.unit.face_hash(), fw.at.face);
     let corpus_root = store.get(fw.at.face).unwrap().root();
     assert_ne!(restated.unit.root(), corpus_root);
@@ -243,7 +254,7 @@ fn ding_is_attested_through_the_laws_conversion() {
 /// end in an empty proposition, recognised by its shape and by no name.
 #[test]
 fn bei_is_attested_from_a_counter_witness() {
-    let (mut store, table) = load_corpus();
+    let (mut store, table) = load_corpus_with_interior();
     let mut pool = Pool::new();
     let before = state(&store);
     let (falsum, truth) = (item(&table, "空"), item(&table, "真"));
@@ -268,7 +279,8 @@ fn bei_is_attested_from_a_counter_witness() {
     assert_eq!(yu.name(), "逾");
     assert!(matches!(&yu, Verdict::Bei { yu: Some(e), .. } if *e == excess));
     assert!(yu.recheck(&mut store, &mut fuel()).is_ok());
-    let inner = item(&table, "然真");
+    // An `内` item (the test unit `INTERIOR_UNIT`; the corpus has none) is no excess.
+    let inner = item(&table, "内然真");
     assert_eq!(
         attest_yu(&mut store, &mut pool, claim, falsum, refuter, inner, &mut fuel()),
         Err(DongError::UnknownItem(inner))

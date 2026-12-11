@@ -3,7 +3,7 @@ import WenBridges.Common
 /-!
 # Bridge: 闭蕴破证 `agree_refutes_closed_cert` ↔ `Dao.Core.Observation.agreeRefutesClosedCert`
 
-Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C1-OBS-P1` (same law in
+Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-HORIZON` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), as exported by the native referee into
 `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert`.
 Dao side: `formal/Dao/Core/Observation.lean`.
@@ -171,7 +171,7 @@ def spec : Spec where
   id := "agree_refutes_closed_cert"
   wenZh := "闭蕴破证"
   wenEn := "agree_refutes_closed_cert"
-  wenUnit := "C1-OBS-P1"
+  wenUnit := "C2-HORIZON"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.agree_refutes_closed_cert.DaoliKernelV2Export.agree_refutes_closed_cert

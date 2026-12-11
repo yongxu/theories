@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -160,10 +161,12 @@ def lean(formal, toolchain, root, module, report_dir):
     env["WEN_BRIDGES_REPORT_DIR"] = str(report_dir)
     cmd = ["lake", "+" + toolchain, "env", "lean", "-DwarningAsError=true", "-R", str(root),
            "-o", str(olean), str(src)]
+    t0 = time.monotonic()
     try:
         r = subprocess.run(cmd, cwd=formal, env=env, capture_output=True, text=True)
     except FileNotFoundError:
         fail("lake not found (install elan, or put lake on PATH)")
+    print("lean " + module + ": %.1f s" % (time.monotonic() - t0), flush=True)
     out = r.stdout + r.stderr
     if LAKE_SIDE_EFFECT.search(out):
         sys.stderr.write(out[-4000:])
@@ -322,7 +325,7 @@ def spine_reading(dao_name):
 
 
 STABLE_LIST = HERE / "stable_list.json"
-OUTCOMES = {"bridged", "walled", "wen_core_only", "no_counterpart"}
+OUTCOMES = {"bridged", "native_counterpart", "walled", "wen_core_only", "no_counterpart"}
 
 
 def check_stable_list(records, require_fresh=False):

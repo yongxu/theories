@@ -33,7 +33,7 @@ fn grafts_are_shared_and_global() {
     assert_eq!((at, levels.len(), args.len()), (item(&table, "参无关"), 2, 3));
     assert_eq!(at.face, pi.at.face);
     // …and equals the same item reached through an import from another unit:
-    // 验不推常 (unit C1-FIREWALL-S2) cites 闭蕴破证 (unit C1-OBS-P1) in its hidden proof.
+    // 验不推常 (unit C2-FIREWALL) cites 闭蕴破证 (unit C2-HORIZON) in its hidden proof.
     let fw = named_telescope(&store, &table, &mut pool, "验不推常");
     let zi = store.get(fw.at.face).unwrap();
     let Body::Hidden(b) = fw.meta.body else { panic!("验不推常 is hidden") };
@@ -177,24 +177,29 @@ fn sealing_round_trips() {
 /// D5. The standing a derived item must declare is read from what it cites.
 #[test]
 fn standing_follows_citations() {
-    let (store, table) = load_corpus();
+    let (store, table) = load_corpus_with_interior();
     let mut pool = Pool::new();
     let view = store.view();
     let tel = named_telescope(&store, &table, &mut pool, "闭蕴破证");
     assert_eq!(pool.standing(view, &[tel.signature]), Ok((Wall::LI, 0)));
 
-    // Citing the 验-walled firewall carries its wall.
-    let fw = item(&table, "验不推常");
-    let cite = pool.cst(fw, &[Level::Zero, Level::Zero]);
+    // Citing a 验-walled law (the specimen's, unit C2-FIREWALL-WALLED) carries its wall.
+    let fw = item(&table, "验录二值样");
+    let cite = pool.cst(fw, &[]);
     assert_eq!(pool.standing(view, &[cite, tel.signature]), Ok((Wall::YAN, 0)));
+    // The boundary theorem 验不推常 is pure 理 (as in the trunk): citing it carries nothing.
+    let bt = item(&table, "验不推常");
+    let cite = pool.cst(bt, &[Level::Zero, Level::Zero]);
+    assert_eq!(pool.standing(view, &[cite, tel.signature]), Ok((Wall::LI, 0)));
 
-    // 真异假's hidden proof names 然真, an `内` item of its unit: it can be read,
-    // and it cannot be carried into a derived unit.
-    let tnf = named_telescope(&store, &table, &mut pool, "真异假");
+    // 内真异假's hidden proof names 内然真, an `内` item of its unit (the test unit
+    // `INTERIOR_UNIT`; the corpus has none): it can be read, and it cannot be
+    // carried into a derived unit.
+    let tnf = named_telescope(&store, &table, &mut pool, "内真异假");
     let zi = store.get(tnf.at.face).unwrap();
-    let Body::Hidden(b) = tnf.meta.body else { panic!("真异假 is hidden") };
+    let Body::Hidden(b) = tnf.meta.body else { panic!("内真异假 is hidden") };
     let body = pool.graft_zi(zi, b).unwrap();
-    let inner = item(&table, "然真");
+    let inner = item(&table, "内然真");
     assert_eq!(view.item_meta(inner.face, inner.item).unwrap().reach, Reach::In);
     assert!(pool.cited(&[body]).contains(&inner));
     assert_eq!(pool.standing(view, &[body]), Err(DongError::InteriorItem(inner)));

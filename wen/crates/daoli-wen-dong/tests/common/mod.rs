@@ -18,13 +18,13 @@ use daoli_wen_ti::{Fuel, Store};
 /// tests print (`-- --nocapture`) before re-freezing these numbers.
 pub mod corpus {
     /// Committed units of the native corpus.
-    pub const UNITS: usize = 13;
+    pub const UNITS: usize = 28;
     /// Items over all units.
-    pub const ITEMS: usize = 187;
+    pub const ITEMS: usize = 929;
     /// `出 律` items (`speak::laws`).
-    pub const LAWS: usize = 90;
+    pub const LAWS: usize = 437;
     /// Entries over the telescopes of those laws (split at declared binders).
-    pub const ENTRIES: usize = 390;
+    pub const ENTRIES: usize = 2224;
     /// The message every corpus-count assertion carries.
     pub const REFREEZE: &str = "the native corpus changed; re-read the printed tables before re-freezing tests/common/mod.rs `corpus`";
 }
@@ -66,6 +66,34 @@ pub fn load_corpus() -> (WenStore, SkinSideTable) {
         admit_source(&mut store, &mut table, &src, Skin::Zh, &mut fuel)
             .unwrap_or_else(|e| panic!("failed to admit {}: {e:?}", file.display()));
     }
+    (store, table)
+}
+
+/// A unit with two `内` items and two `出` laws whose proofs name them (a copy of
+/// 然真/真异假 and 数前/继单 with the helpers made interior). The generated corpus
+/// has no `内` item (everything is `出` unless the trunk marks it otherwise), so
+/// the tests of the interior rule admit this unit on top of it.
+pub const INTERIOR_UNIT: &str = r#"
+(子 DONG-IN|"懂内"|"DONG-IN"
+(内 用 透 内然真|inner_bool_is_true (理) ([b : 然否]) : 理境 :=
+  (析 b : (函 ([_ : 然否]) 理境)
+    [真然 () => 真]
+    [假然 () => 空]))
+(出 律 藏 内真异假|inner_true_ne_false (理) () : (非 ((@ 同 1) 然否 真然 假然)) :=
+  (函 ([h : ((@ 同 1) 然否 真然 假然)])
+    ((@ 同延 1) 然否 内然真 真然 假然 h 真立)))
+(内 用 透 内前|inner_pred (理) ([n : 数]) : 数 :=
+  ((@ 数归 1) (函 ([_ : 数]) 数) 数零 (函 ([k : 数] [_ : 数]) k) n))
+(出 律 藏 内继单|inner_succ_inj (理) ([m : 数] [n : 数] [h : ((@ 同 1) 数 (数继 m) (数继 n))]) :
+  ((@ 同 1) 数 m n) :=
+  ((@ 同映 1 1) 数 数 内前 (数继 m) (数继 n) h))
+) ; end 子 DONG-IN
+"#;
+
+/// The corpus with [`INTERIOR_UNIT`] admitted on top.
+pub fn load_corpus_with_interior() -> (WenStore, SkinSideTable) {
+    let (mut store, mut table) = load_corpus();
+    admit(&mut store, &mut table, INTERIOR_UNIT);
     (store, table)
 }
 

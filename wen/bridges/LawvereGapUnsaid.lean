@@ -5,7 +5,7 @@ import WenBridges.Common
 
 Grade (b), entry-wise equivalent sentence (see `wen/bridges/README.md`).
 
-Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C1-OPEN-P4` (same law in
+Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-OPEN` (same law in
 `wen/wen-core/01_c1_four_laws.wenc`), exported into
 `WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.lawvere_gap_unsaid`.
 Dao side: `formal/Dao/Core/Openness.lean`.
@@ -106,7 +106,7 @@ def spec : Spec where
   id := "lawvere_gap_unsaid"
   wenZh := "展隙"
   wenEn := "lawvere_gap_unsaid"
-  wenUnit := "C1-OPEN-P4"
+  wenUnit := "C2-OPEN"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.lawvere_gap_unsaid.DaoliKernelV2Export.lawvere_gap_unsaid

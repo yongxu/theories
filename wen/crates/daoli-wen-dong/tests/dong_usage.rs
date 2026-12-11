@@ -138,5 +138,15 @@ fn corpus_uncited_entries_are_frozen() {
         frozen.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()).map(str::to_string).collect();
     assert_eq!(lines, frozen, "the corpus-wide table changed; re-read it before re-freezing");
     assert_eq!((laws, entries), (corpus::LAWS, corpus::ENTRIES), "{}", corpus::REFREEZE);
-    assert_eq!(idle, 0, "a premise idle in proof and statement alike");
+    // Idle entries (in neither the proof nor the statement) are findings about the
+    // library, pinned by name: 敞位不默升 (wen-core 03, C5-COALIGN) states the
+    // hypothesis hOpen (`base u1 = 判敞`) and neither its proof nor its conclusion
+    // mentions it (so `base` reaches the statement only through hOpen's type).
+    let idle_lines: Vec<&str> = lines
+        .iter()
+        .filter(|l| l.ends_with("\tidle-hypothesis") || l.ends_with("\tidle-data"))
+        .map(String::as_str)
+        .collect();
+    assert_eq!(idle_lines, ["敞位不默升\t8\thOpen\tH\tidle-hypothesis"], "idle premises");
+    assert_eq!(idle, 1);
 }

@@ -19,7 +19,7 @@ theorem, with the identity substitution `S, F, x ↦ S, F, x`. Neither alone giv
 back; `daoFromWenPair` below derives it from the two Wen laws together (checked by the guard's
 transport check; not a grade of its own).
 
-Wen side: `wen/wen-native/00_c0_bootstrap.wenz`, unit `C2-PERSIST-FP` (same laws in
+Wen side: `wen/wen-native/01_c1_four_laws.wenz`, unit `C2-PERSIST` (same laws in
 `wen/wen-core/01_c1_four_laws.wenc`), exported into `WenCone.gfp_unfold` and `WenCone.gfp_fold`,
 each with its own `MonotoneOp`, `Gfp`, `And`, `Exists` (data bridges `GfpUnfold.*`, `GfpFold.*`).
 Dao side: `formal/Dao/Core/Persistence.lean`.
@@ -115,8 +115,8 @@ def spec : Spec where
   id := "gfp_unfold"
   wenZh := "大极展"
   wenEn := "gfp_unfold"
-  wenUnit := "C2-PERSIST-FP"
-  wenFile := "wen/wen-native/00_c0_bootstrap.wenz"
+  wenUnit := "C2-PERSIST"
+  wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.gfp_unfold.DaoliKernelV2Export.gfp_unfold
   daoThm := ``Dao.Core.Persistence.gfpFixed
@@ -216,8 +216,8 @@ def spec : Spec where
   id := "gfp_fold"
   wenZh := "大极敛"
   wenEn := "gfp_fold"
-  wenUnit := "C2-PERSIST-FP"
-  wenFile := "wen/wen-native/00_c0_bootstrap.wenz"
+  wenUnit := "C2-PERSIST"
+  wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.gfp_fold.DaoliKernelV2Export.gfp_fold
   daoThm := ``Dao.Core.Persistence.gfpFixed

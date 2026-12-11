@@ -1,14 +1,16 @@
 # Entries of a 出 律 telescope that no step of the law's own proof cites.
 # Frozen by tests/dong_usage.rs (corpus_uncited_entries_are_frozen) over the
-# native corpus wen/wen-native/*.wenz: 90 laws with a readable body, 390 entries.
+# native corpus wen/wen-native/*.wenz (generated from wen/wen-core): 437 laws
+# with a readable body, 2224 entries.
 # Columns: law <TAB> entry index <TAB> declared name <TAB> kind (D data, H hypothesis)
 #          <TAB> class (derived from usage; idle = in neither proof nor statement).
-# No hypothesis is uncited and no entry is idle: every line below is a datum
-# the statement speaks of and the proof leaves implicit (it reaches the proof
-# only through the types of other entries or of the proof's own binders).
-小极归	0	S	D	data-in-types-only
-小极归	1	F	D	data-in-types-only
-小极归	4	x	D	data-in-conclusion
+# One hypothesis is idle, a finding about the library: 敞位不默升 hOpen (wen-core
+# 03, C5-COALIGN) is cited by neither the proof nor the conclusion. Every other
+# line is a datum the statement speaks of and the proof leaves implicit (it
+# reaches the proof only through the types of other entries or of the proof's
+# own binders).
+框单调	2	P	D	data-in-types-only
+框单调	3	Q	D	data-in-conclusion
 闭蕴破证	1	Agree	D	data-in-types-only
 焦蕴自反	0	S	D	data-in-conclusion
 焦蕴对称	0	S	D	data-in-conclusion
@@ -17,3 +19,15 @@
 焦蕴收窄	3	F	D	data-in-conclusion
 焦蕴收窄	6	s	D	data-in-conclusion
 焦蕴收窄	7	t	D	data-in-conclusion
+小极归	0	S	D	data-in-types-only
+小极归	1	F	D	data-in-types-only
+小极归	4	x	D	data-in-conclusion
+模步写隔	2	m1	D	data-in-conclusion
+歧溢左吸	0	A	D	data-in-conclusion
+歧溢左吸	2	cap	D	data-in-conclusion
+歧溢左吸	4	k	D	data-in-conclusion
+敞位不默升	2	Safe	D	data-in-types-only
+敞位不默升	3	base	D	data-in-types-only
+敞位不默升	8	hOpen	H	idle-hypothesis
+对称轨定	1	S	D	data-in-types-only
+类空对称	0	E	D	data-in-conclusion

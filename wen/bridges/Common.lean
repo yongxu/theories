@@ -25,7 +25,7 @@ The Wen side is the referee's export `WenBridges.Export.NativeCorpus` (`wen/brid
 referee writes the cone of every exported theorem into its own namespace
 `WenCone.<theorem>.DaoliKernelV2Export`, named by the theorem's English name, with its own copies of
 `False`, `Not`, `And`, …; a data bridge is therefore per namespace. The law 闭蕴破证
-`agree_refutes_closed_cert` (unit `C1-OBS-P1`) has its cone in `WenCone.agree_refutes_closed_cert`.
+`agree_refutes_closed_cert` (unit `C2-HORIZON`) has its cone in `WenCone.agree_refutes_closed_cert`.
 -/
 
 namespace WenBridges
@@ -95,7 +95,7 @@ consumes it. -/
 theorem gfpSub {S : Type u} {G H : S → Prop} (h : ∀ x, G x ↔ H x) : ∀ x, G x → H x :=
   fun x hx => (h x).mp hx
 
-/-! ## Data bridges for the cone of 闭蕴破证, unit C1-OBS-P1 (`WenCone.agree_refutes_closed_cert`) -/
+/-! ## Data bridges for the cone of 闭蕴破证, unit C2-HORIZON (`WenCone.agree_refutes_closed_cert`) -/
 
 namespace C1ObsP1
 

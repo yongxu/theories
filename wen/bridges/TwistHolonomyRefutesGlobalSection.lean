@@ -11,14 +11,15 @@ twist (`莫比乌斯扭`, identity on two overlaps and the flip on the third) ha
 
 * `Patch, Claim := 覆位` (`CoverSite`), `Val := 然否` (the cone's own `Bool`);
 * `A := mobiusAtlas`: patch `i` covers `i` and `cover_next i`, and admits `g` iff
-  `g (cover_next i) = cover_transport (mobius_twist i) (g i)` (Wen's `Eq`), which is Wen's
-  `GlobalSection mobius_twist` read patch by patch;
+  `g (cover_next i) = bool_xor (mobius_twist i) (g i)` (Wen's `Eq`), which is Wen's
+  `OverlapAgrees mobius_twist g i` unfolded, so `GlobalSection mobius_twist` read patch by patch
+  (the trunk names the transport `bool_xor`, 然异或; the earlier hand port called it `cover_transport`);
 * `tw := mobiusTwist`: the loop `a → b → c → a` of the three transport steps, whose monodromy is
   `bool_neg` and so has no fixed point (`noFix`, by the cone's `Bool.rec`).
 
 What is specialised: the atlas, the loop and the value type are fixed; the Dao theorem's
 arbitrary-loop, arbitrary-atlas generality is not used. Wen side: `wen/wen-native/01_c1_four_laws.wenz`,
-unit `C1-COVER-P3` (same law in `wen/wen-core/01_c1_four_laws.wenc`), exported into
+unit `C2-COVER` (same law in `wen/wen-core/01_c1_four_laws.wenc`), exported into
 `WenCone.cover_mobius_holonomy_refutes_global`. Dao side: `formal/Dao/Core/ScaleUnit.lean`.
 -/
 
@@ -26,7 +27,7 @@ namespace WenBridges.TwistHolonomyRefutesGlobalSection
 
 open WenBridges WenBridges.CoverMobius
 open WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export
-  (CoverSite cover_next cover_transport mobius_twist bool_neg)
+  (CoverSite cover_next bool_xor mobius_twist bool_neg)
 
 universe u v w
 
@@ -96,14 +97,14 @@ def σA : Dao.Core.ScaleUnit.HorizonAtlas CoverSite CoverSite
   admissible i g :=
     WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Eq
       WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.Bool
-      (g (cover_next i)) (cover_transport (mobius_twist i) (g i))
+      (g (cover_next i)) (bool_xor (mobius_twist i) (g i))
 
 /-- The transport step across the overlap `i → cover_next i`. -/
 def step (i : CoverSite) : Dao.Core.ScaleUnit.TransportStep σA i (cover_next i) where
   patch := i
   covSrc := Or.inl (Eq.refl i)
   covDst := Or.inr (Eq.refl (cover_next i))
-  step := cover_transport (mobius_twist i)
+  step := bool_xor (mobius_twist i)
   preserves := fun g h => (eqIff _ _).mp h
 
 /-- The loop `a → b → c → a`; its monodromy is `bool_neg`, which has no fixed point. -/
@@ -133,7 +134,7 @@ def spec : Spec where
   id := "cover_mobius_holonomy_refutes_global"
   wenZh := "环戾拒全局"
   wenEn := "cover_mobius_holonomy_refutes_global"
-  wenUnit := "C1-COVER-P3"
+  wenUnit := "C2-COVER"
   wenFile := "wen/wen-native/01_c1_four_laws.wenz"
   wenCoreFile := "wen/wen-core/01_c1_four_laws.wenc"
   wenThm := ``WenCone.cover_mobius_holonomy_refutes_global.DaoliKernelV2Export.cover_mobius_holonomy_refutes_global
@@ -151,7 +152,7 @@ def spec : Spec where
   entries := []
   grade := "c"
   relation := "instance"
-  specialised := "Patch, Claim := CoverSite (three sites), Val := the cone's Bool, A := the Möbius atlas (patch i admits g iff g (cover_next i) = cover_transport (mobius_twist i) (g i)), tw := the loop a → b → c → a with monodromy bool_neg; universes 0"
+  specialised := "Patch, Claim := CoverSite (three sites), Val := the cone's Bool, A := the Möbius atlas (patch i admits g iff g (cover_next i) = bool_xor (mobius_twist i) (g i)), tw := the loop a → b → c → a with monodromy bool_neg; universes 0"
   wenSide := [
     { sort := "conclusion", index := 0, name := "conclusion", entry := ``WenEntry.conclusion }]
   daoSide := [
