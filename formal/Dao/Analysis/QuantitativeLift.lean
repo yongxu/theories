@@ -8,6 +8,7 @@ import Dao.Core.Boundaries
 import Dao.Core.SurgicalIntervention
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
+import Dao.Analysis.QuotientLaw
 import Dao.Analysis.Synthesis
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -287,30 +288,14 @@ theorem epsZeroRecoversExactQuotient {S Q Act : Type*} [Fintype S] [Fintype Q]
   have hExact : ∀ s a, pushMap q (K s a) = KBar (q s) a := by
     intro s a
     exact (tvDistEqZeroIff _ _).mp (le_antisymm (hEps s a) (tvDistNonneg _ _))
-  have hFiber : ∀ s t a, q s = q t → pushMap q (K s a) = pushMap q (K t a) := by
-    intro s t a hst
-    rw [hExact s a, hExact t a, hst]
-  have hDet : ∀ (next : S → Act → S),
-      (∀ s a, K s a = diracDist (next s a)) →
-      ∀ a k y z,
-        quotRel q (fun u v => v = next u a) k y →
-        quotRel q (fun u v => v = next u a) k z →
-        y = z := by
-    intro next hNext a
-    rw [quotRelFunctionalIff q (fun u v => v = next u a)]
-    intro s s' hss' t t' ht ht'
-    subst ht
-    subst ht'
-    have hEqDist : pushMap q (K s a) = pushMap q (K s' a) := hFiber s s' a hss'
-    rw [hNext s a, hNext s' a, pushMapDirac, pushMapDirac] at hEqDist
-    have hEval := congrArg (fun d : FinDist Q => d.w (q (next s a))) hEqDist
-    dsimp only [diracDist] at hEval
-    rw [if_pos rfl] at hEval
-    by_cases hq : q (next s a) = q (next s' a)
-    · exact hq
-    · rw [if_neg hq] at hEval
-      norm_num at hEval
-  exact ⟨hExact, hFiber, hDet⟩
+  refine ⟨hExact, fun s t a hst => ?_, fun next hNext a => ?_⟩
+  · have bound := QuotientLaw.fiberTvLe q (fun u => pushMap q (K u a)) (fun k => KBar k a)
+      (fun u => hEps u a) hst
+    exact (tvDistEqZeroIff _ _).mp (le_antisymm (by simpa using bound) (tvDistNonneg _ _))
+  · apply QuotientLaw.diracQuotRelFunctional q (fun s => next s a) (fun k => KBar k a)
+      (ε := 0) _ (by norm_num)
+    intro s
+    simpa only [hNext, pushMapDirac] using hEps s a
 
 theorem epsqPushforwardPushKernelTvLe {S Q : Type*} [Fintype S] [Fintype Q]
     (q : S → Q) (K₁ : FinKernel S S) (K₂ : FinKernel Q Q) {ε : ℝ}
@@ -1419,13 +1404,15 @@ theorem concreteEpsQuotientZeroVsPosWitness :
         (epsWitnessMacroK (epsWitnessProj 2) ()) ≤ 1 / 4
       rw [h2, tvDistSelf]
       norm_num
-  have hNotZero : ¬ IsEpsApproxQuotient epsWitnessProj epsWitnessPerturbedK epsWitnessMacroK 0 := by
+  have hNotZero (macroLaw : Bool → Unit → FinDist Bool) :
+      ¬ IsEpsApproxQuotient epsWitnessProj epsWitnessPerturbedK macroLaw 0 := by
     intro h0
-    have hLe : tvDist (pushMap epsWitnessProj (epsWitnessPerturbedK 1 ()))
-        (epsWitnessMacroK (epsWitnessProj 1) ()) ≤ 0 := h0 1 ()
-    rw [hPertTV1] at hLe
-    norm_num at hLe
-  exact ⟨hExact, hRec.1, hRec.2.2 epsWitnessDetNext (fun _ _ => rfl) (), hPertTV1, hPertPos, hNotZero⟩
+    have hSame := (epsZeroRecoversExactQuotient _ _ _ h0).2.1 1 2 () (by decide)
+    have hTwo : pushMap epsWitnessProj (epsWitnessPerturbedK 2 ()) =
+        epsWitnessMacroK (epsWitnessProj 1) () := pushMapDirac epsWitnessProj 2
+    rw [hSame, hTwo, tvDistSelf] at hPertTV1
+    norm_num at hPertTV1
+  exact ⟨hExact, hRec.1, hRec.2.2 epsWitnessDetNext (fun _ _ => rfl) (), hPertTV1, hPertPos, hNotZero epsWitnessMacroK⟩
 
 /-- Witness null channel `P₀` (`fairBool`) and active shift channel `P₁` (`diracDist true`)
 yielding exact single-step KL `μ = Real.log 2` and critical drift radius `η* = 1`. -/
