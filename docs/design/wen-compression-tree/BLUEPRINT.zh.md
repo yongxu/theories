@@ -389,7 +389,7 @@ flowchart TD
 ### 5.1 Track A · `Wen-Core` 空白核引擎与双射皮肤（*已合龙交付件*）
 - **交付路径**：[`wen/crates/daoli-wen-core/`](../../../wen/crates/daoli-wen-core/Cargo.toml)、[`00_c0_bootstrap.wenc`](../../../wen/wen-core/00_c0_bootstrap.wenc)、[`01_c1_four_laws.wenc`](../../../wen/wen-core/01_c1_four_laws.wenc)、[`02_c2_emergence_and_genesis.wenc`](../../../wen/wen-core/02_c2_emergence_and_genesis.wenc)、[`03_c3_compression_and_iso.wenc`](../../../wen/wen-core/03_c3_compression_and_iso.wenc)、[`04_c4_complete_tree.wenc`](../../../wen/wen-core/04_c4_complete_tree.wenc)（*不改动 `daoli-kernel-v2` 冻结基线语义*）。
 - **核心构造**：
-  1. **零预装空白 `daoli_kernel_v2::Env` 启动**：彻底绕开 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 的宿主内置 `Nat/Bool/DLe`，直接从 `K0-SORT + K0-PI + K0-IND + K0-WALL` 现场构造并验证 `435` 条纯 `S1` 定理（以 `tier6_full_spine_master` 合陈 `00..03` 全部支柱，由 `export_workspace_pure_s1_with_report` 整库导出为单个零公理 `import Init` Lean 4 文件并通过 `lean -DwarningAsError=true`；含 `C2-FIREWALL` 的两条边界定理 `finite_prefix_not_entails`、`param_indep_not_entails`）与 `2` 条引用壁样的 `S2/S3` 标本律（含 `nat_scale_satisfies_laws`、`agree_refutes_closed_cert`、`neutral_pair_gfp_viability`、`zi_coherence_iff_yun_no_split`、`pure_chain_drains_vs_residual_preserves`、`minimal_causal_quotient_universal`、`coalescence_leverage_gain_iff`）。
+  1. **零预装空白 `daoli_kernel_v2::Env` 启动**：彻底绕开 [`prelude.rs`](../../../wen/crates/daoli-wen4-elab/src/prelude.rs) 的宿主内置 `Nat/Bool/DLe`，直接从 `K0-SORT + K0-PI + K0-IND + K0-WALL` 现场构造并验证 `435` 条纯 `S1` 定理（以 `tier6_full_spine_master` 合陈 `00..03` 全部支柱，由 `export_workspace_pure_s1_with_report` 整库导出为单个零公理 `import Init` Lean 4 文件并通过 `lean -DwarningAsError=true`；含 `C2-FIREWALL` 的两条边界定理 `finite_prefix_not_entails`、`param_indep_not_entails`，代表律如 `nat_scale_satisfies_laws`、`agree_refutes_closed_cert`、`neutral_pair_gfp_viability`、`zi_coherence_iff_yun_no_split`、`pure_chain_drains_vs_residual_preserves`、`minimal_causal_quotient_universal`、`coalescence_leverage_gain_iff`），另有 `2` 条引用壁样的 `S2/S3` 标本律（`observed_verdict_specimen_bivalent`、`stance_target_specimen_not_entailed`），共 `437` 条。
   2. **表示无关 Core Compression IR**：每个凝结节点必须通过自证接口门禁（`verify_coalescence`，含零杠杆别名剃刀；被引而未挣得者照实报告，严格门 `verify_coalescence_strict` 见 §4.2）方可进入符号表，同时零浮点精确统计复用杠杆 `c_def / uses / inline_total_cost / coalesced_total_cost / net_savings / earns_leverage / is_terminal`（已回填 §4.2 与 `compression_tree_v1.json`）。
   3. **严格双向双射皮肤（`zh ↔ Core IR ↔ en`）**：中文单字句柄与极简英文句柄同态对应同一 Core 节点，同一份 Core 构造在双语皮肤下产生**逐比特一致**的 `"DCERT\x02"` 证书与 SHA-256 哈希。
   4. **纯单语皮肤 + 外置 `SkinMap`（零跨语泄漏）**：`project_module_pure` 把 `00..04` 投成纯 `zh`（零 `|`、零英文全局名、凝结契约只留 `zh_handle`）与纯 `en`（零 CJK 字符）；另一侧只经外置 [`skin_map.json`](../../../wen/wen-core/skin_map.json)（`SkinMap::from_registry(..).to_json()`，`1,068` 个符号对 + `24` 组 `node_id ↔ zh_handle ↔ en_handle`）由 `parse_module_with_skin_map` 与 `elaborate_modules_with_skin_map` 恢复。`gate3` 对全部 `437` 条定理验：内联 zh、纯 zh、纯 en、纯 zh→纯 en→纯 zh 往返四路的 `"DCERT\x02"`、`"DGOAL\x02"` 与 SHA-256 逐字节同一，往返源文本逐字同一，`skin_map.json` 与注册表重生成逐字一致。为此 `量立|OrderedScale.mk` 的四个与全局名同名的局部字段改名（`add → plus`、`le_refl → refl_le`、`le_trans → trans_le`、`add_le_add → plus_mono`；de Bruijn 项不变，证书不变）。
@@ -420,7 +420,7 @@ flowchart TD
 
 1. **Phase 1 · 剥离表皮与极简 Core Compression IR（Track A + Track C）**：建立表示无关 Core IR 与双射投影器（`单字《文》 ↔ Core IR ↔ 极简英文`），上线凝结门禁与 AST 节点计数。
 2. **Phase 2 · `Tier 0 → Tier 1 → Tier 2` 零黑盒、零拐杖真自证原型（PoC）**：在空白 `daoli_kernel_v2::Env`（零 `prelude.rs` 预装）内自证 `Nat -> OrderedScale`、`agreeRefutesClosedCert` 与 `neutralPairGfpViability`，验证双语皮肤同证等价切换并回填 §4.2 MDL 实测数据。
-3. **Phase 3 · 逐级上长至 `子 / 临 / 和 / RelationalGenesis`**：把 `Tier 2` 剩余核心 → `Tier 3`（`子 ↔ 蕴`、`临`、`喻`）→ `Tier 4`（`双盲`、`和`、`开维`）→ `Tier 5` 中全 `0` 公理的 [`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) 与 `Dao.Core.CausalCompression` 逐块迁入活《文》压缩树。**现状（2026-12-11，第二轮四条车道合入、契约按 DAG 拓扑序重排、第三轮三条车道片段插入后）：** `Tier 1–5` 全部 `24` 个 `0`-ax 节点已各有一个 `(凝 ...)` 契约并实测，`00..04` 共 `435` 条定理（`433` 条纯 `S1`）。契约的书写次序是本 DAG 的拓扑序，由 `gate6` 检查。各节点与 Lean 之别在其 `epistemic_detail` 与 §3 规格卡中逐条注明。**尚未移植的全部前沿**（此处一处列全）：
+3. **Phase 3 · 逐级上长至 `子 / 临 / 和 / RelationalGenesis`**：把 `Tier 2` 剩余核心 → `Tier 3`（`子 ↔ 蕴`、`临`、`喻`）→ `Tier 4`（`双盲`、`和`、`开维`）→ `Tier 5` 中全 `0` 公理的 [`RelationalGenesis.lean`](../../../formal/Dao/Learning/RelationalGenesis.lean) 与 `Dao.Core.CausalCompression` 逐块迁入活《文》压缩树。**现状（2026-12-11，第二轮四条车道合入、契约按 DAG 拓扑序重排、第三轮三条车道片段插入、两条边界定理改为纯 `理` 后）：** `Tier 1–5` 全部 `24` 个 `0`-ax 节点已各有一个 `(凝 ...)` 契约并实测，`00..04` 共 `437` 条定理（`435` 条纯 `S1`，另 `2` 条是引用壁样的标本律）。契约的书写次序是本 DAG 的拓扑序，由 `gate6` 检查。各节点与 Lean 之别在其 `epistemic_detail` 与 §3 规格卡中逐条注明。**尚未移植的全部前沿**（此处一处列全）：
    - `C3-LIN`：M5b `calibratedMingShiftReopensOpenLocusZeroS1Impact`（需 `SituationOperator` 的 `SitOp`、`LueGuard`、`trustBadgeClamp`，本契祖先中无对应；它不属 `macroZiBoundedRehearsalSection`，M1–M5a 已由 `macro_zi_bounded_rehearsal_section_full` 移植）；
    - `C5-ORGANS`：`pureChainDrainsVsResidualBusPreserves` 第 3 部分（`Int` 上的 Lipschitz 残差栈，需 `Dao.Core.Arithmetic.residualStackUniformFloor`，`Wen-Core` 无对应）；`finiteTrainingPrefixNeverCertifies`、`relationalGenesisNotEntailsOrientation` 与以它们为合取的 `relationalGenesisMasterTheorem` 尚未移植（`验 ⊭ / 独 ⊭` 边界定理的实例；原以为纯 `理` 副本会洗去污点而有意不移植，但有完整证明的边界定理本身是纯 `理`，故可以移植，尚未做）；
    - `C5-ATTN-COMP`：具体见证 `staleTokenGenesisWitness`、`triSliceFocalEmergenceWitness`、`focusIsCutRelative`、`compiledTwoSliceWitness`、`tokenDriftDecompressionWitness`、`hierarchicalCompressionWitness`；`novelDriftRefutesOldSlices` 不移植（`agreeRefutesClosedCert` 在一个动态纤维裂上的实例，内容已在 `闭蕴破证`）；`attentionZoomInVsZoomOutDuality`（纯 `And / Or` 恒等式）与 `attentionGeometryNotEntailsNormativePriority`（`独 ⊭`，带 `愿` 污点）不作纯 `理` 移植；
@@ -428,6 +428,209 @@ flowchart TD
    - `C4-KAIWEI` 的 `StageOpenCert` 三票门不作为定律移植：第 1 票的内容已在开维截面字段中，第 2、3 票内核接受任何正规形为 Pi 或应用的已证命题，没有可陈述的内容；
    - `C2-OPEN` 的 `Unfolds.incomplete` 与 `C5-ATTN-COMP` 的 `novelDriftRequiresEndogenousGenesis` 在 Lean 中即重述（前者不用其 `Unfolds` 参数、证明即 `gapUnsaid`；后者原样返回 `endogenousSigmaGenesis`），故有意不移植；
    - `C1-INT-RAT`：零分子的 `符倒` 返回任意值 `(0, D)/1`，无律用它；左侧加乘保序未单列（由交换与保等价即得）。
+
+### 6.3 交接：下一批怎么取、门怎么跑、常见的坑
+
+本节写给没看过 2026-12-10 至 12-11 这一轮的人：读完它和 §4.2、§5.1、§6.2 就能接着做。一天之内库从 `167` 条长到 `437` 条，做法是三轮并行车道加一个合入者；当天的工作底稿在临时目录里，已删，凡要用的都抄在这里。
+
+**一、现状（`main`，2026-12-11 15:00 前后）**
+
+- **数目。** `00..04` 五个模块共 `929` 条顶层声明，其中 `437` 条律：`435` 条纯 `S1`，整库导出为一个只 `import Init` 的 Lean 文件、零公理；另 `2` 条是引用壁样的标本律（`验录二值样`、`愿向样不推`）。`24` 个契约，`13` 挣得、`3` 终端、`8` 被引而未挣得（§4.2）；`3` 道 `立封`；`skin_map.json` `1,068` 个符号对；三核门对 `104` 条关键定理查 `#print axioms`。各模块行数：`00` `1,022`，`01` `2,762`，`02` `1,139`，`03` `6,257`，`04` `520`。
+- **按契约的布局与写序。** 模块里的写序就是规格 DAG 的一个拓扑序，契约名单见 §4.2 末“书写次序”一条。`gate6` 断言两件事：每条跨契约依赖（含经由无契约辅助声明的传递依赖）指向规格里的祖先；每个契约的前驱，其 `凝` 块与全部成员都写在该契约任何成员之前。所以只要 `gate6` 绿，写序就不会再漂。各契约的成员不与别的契约的成员交错。不属任何契约的声明有 `72` 条（`16` 条律、`56` 条定义），其中 `40` 条是 Tier-6 总契（`39` 个 `柱…` 定义与 `全脊总契|tier6_full_spine_master`），其余 `32` 条是写在某契约段首的辅助（如 `积首`、`三阶…`、`动象…`、`子蕴正推`），以及写在 `C1-INT-RAT` 之后、只被总契引用的 `封一非零`、`封消一`。
+- **内核的两次修。** `daoli-kernel-v2` 的 iota 缺陷修于 `5c66dc3d92`（经 Ren 同意，合入 `e29f3e73d2`；内容与仍未确立的事见 §5.1）。之后协调线落了 `f43f19ece7`：纯 `理` 污点下登记一个没有值的类比桥（`AnalogyBridge` 的设定）被拒（`E-POSIT-UNDER-LI`），除非准入时构造出它类型的一个居民；验证结果新增 `is_pure_badge()`，只看污点读“纯”的调用方列在协调线的路线记录里；语料证书字节不变。本分支在合入这两处之后重跑过 `daoli-kernel-v2` 全部测试（含 `iota_indexed_ih`、`posit_under_li`）与六道门，全过（六门 `2,537` 秒）。
+- **两条边界定理。** `验不推常|finite_prefix_not_entails`、`独不推义|param_indep_not_entails` 自显式前提有完整证明、锥全纯，现为纯 `理`，导出并在三核门的关键定理里（`af77fe18ea`）。防火墙的 fail-closed 检验改在真正立于墙上的东西上做：`.wenc` 没有公理或设定的写法，所以两枚标本是值被设定而非推出的 `立封` 数据 `验录样`（`验`，一次记录下的监视读数）与 `愿向样`（`愿`，一个选定的评价目标），各被一条同墙的律引用。`gate2` 示内核拒绝引用它们的 `理` 律，`gate4` 与三核门核对被排除的恰是这四项。`C2-FIREWALL` 不是 `C5-ATTN-COMP` 的祖先，所以无终码第 (6) 支仍内联重证。
+- **逐律对照表** [`wen_core_dao_map_v1.json`](../../../wen/spec/wen_core_dao_map_v1.json)：`173` 条律对到具名的 Dao 声明，`7` 条 `unmapped_yet`，`257` 条辅助（合计 `437`）。每条都把两边陈述并排读过（`checked: statements_compared`）。`relation` 的读法（经固定的载体编码之后比较陈述）：`same` 双向可推，不增删前提与结论（`103` 条）；`specialisation` Lean 推出《文》，《文》是 Lean 在受限数据上的形（宇宙 `零`、固定的两通道或具体载体，`25` 条）；`weaker` Lean 推出《文》，《文》丢了 Lean 的某些结论或方向（`20` 条）；`stronger` 《文》推出 Lean，加了结论或去了前提而不缩小一般性（`8` 条）；`variant` 两边互不显然可推（`17` 条），`difference` 字段说为什么。`review_flags` 记主干审阅给 Lean 一侧的判语（拼接合取、副本、近于恒真等）。§6.4 第 3 问的 `18` 个 `private` 目标也记在这个文件里。
+- 尚未移植的前沿只在 §6.2 列，此处不重复。
+
+**二、还欠的**
+
+1. **`.wenz` 一侧的防火墙改动**：原生语料 [`01_c1_four_laws.wenz`](../../../wen/wen-native/01_c1_four_laws.wenz) 里两条边界定理仍带 `验 / 愿` 墙，没有标本；裁判按单元发证，标本须另立单元，且 `daoli-wen-dong` 的测试正拿这两条带墙律当样本。已交协调线，并入其第四批“整库机械转进原生栈”（[`ROUTE.zh.md`](../wen-unification/ROUTE.zh.md) 12-11 15:00 条）。原生语料其余与 `.wenc` 的分歧见 §6.4 第 1 问。
+2. **`daoli-kernel-v2` 源码没有哈希守护。** 静态门的 `frozen_kernel_sha256` 只钉 v1 的 WASM 产物。路线记录的裁决是：等 `SPEC-0` 定稿、v2 成为冻结的裁判时再钉。
+3. **修 iota 之前的内核能否证出假定理**仍是论证不是证明，`dcert.rs` 与 crate 外调用方没有审（§5.1）。
+4. **`C2-POSET` 的因果链**当时为避开 iota 缺陷改用列表，现在可以按下标族重写，尚未重写；重写会改这些律的陈述，按“已移植的陈述不在原名下改”须用新名字，旧名退场前先看对照表与桥是否引用。
+5. **截去总契重测是手工的。** §4.2 的“不依赖总契也挣得”等数字靠下面四.6 的手工步骤得来，没有门；总契自己只覆盖写成时已有的律（此后补入的律无柱）。要么把这一步做成 `gate4` 的一个开关，要么决定总契的去留（它让“被引”数里混进复述，见 §4.2 读法第二条）。
+6. **`72` 条无契约声明**未归属：今天 `gate6` 顺着它们追依赖所以不报错，但转原生栈时每条都要进某个单元（§6.4 第 2 问给了归属规则）。
+7. **`stable_list.json` 的两行要随之更新**：`ParamIndep.notEntails` 记为 `walled`（指原生一侧，待第 1 项）；`soundPrefixMonitorPassesBad` 记为 `no_counterpart`，而对照表把 `验不推常` 记为它的 `variant`，二者要对齐一种说法。
+8. **对照表的 `18` 个 `private` 目标**要由 Lean 一侧去掉 `private` 或加公开别名，桥才能点名（§6.4 第 3 问）；这是主干线的文件，移植线不改。
+
+**三、下一批怎么取**
+
+- **现行裁决：** 协调线 12-11 13:55 的安排是两条边界定理改墙与规格措辞更正之后“暂不取新批次，等中心落稳”（[`ROUTE.zh.md`](../wen-unification/ROUTE.zh.md)）。**在协调线明说之前不开新的移植批次。**
+- **下一批的组织中心**是 Lean 新落的中心：[`Dao.Core.JointKernel`](../../../formal/Dao/Core/JointKernel.lean)（`JointKernel`、`KnowsAlways`、`fourLevels`、`jointKernelIffObservedKernel`、`reachLiftIffReadableKernelsClosed`、`knowsAlwaysIsJointIff`、`readableLiveKernelsIff` 及四状态、六状态反例）、[`Dao.Core.Unit`](../../../formal/Dao/Core/Unit.lean)（`Triple`、`Triple.body`、`ZiCore`、`Triple.bodyIffOuter`）、[`Dao.Core.LandedCatch`](../../../formal/Dao/Core/LandedCatch.lean)（渔场的可行集版本），加上 [`stable_list.json`](../../../wen/bridges/stable_list.json) 里《文》没有对应律的 `15` 条母定理：`Observation` 的 `closedIffNotFiberSplit`、`readsOffIffFibers`、`exactSummaryIffFibers`、`realizedQuotientExistsIff`、`leastOfRoom`、`optimaLackIffBounded`；`Unfolding` 的 `projectionExactIff`、`localExactIffTraceExact`；`Persistence` 的 `kernelIffGfp`、`kernelIffCert`；`Boundaries` 的 `ParamIndep.entailsIffUniversal`、`prefixFactoredClosed`、`paramIndepIffClosed`、`soundPrefixMonitorPassesBad`（已有 `variant` 镜像 `验不推常`）；`Composition` 的 `totalSafeIffNested`。只在 Wen-Core、不在原生语料的 `2` 条（`展不归`、`极小因果商`）随转原生栈进桥。中心的 `JointKernel` 在 Lean 里落在已有的 `BestSound` 上；《文》一侧应落在 `C2-PERSIST` 的 `Gfp` 与 `C2-HORIZON` 的窗上，不另立平行的核。
+- **等 Lean 先重述再移植的：** 带容许轨迹类的有限日志边界 M3；存续核沿精确投影下降（M5），它将作为 `localExactIffTraceExact` 的具名推论落在 Lean 里，移植时对它、不另立；`residualStackUniformFloor` 的整数分支（§6.2 的 `C5-ORGANS` 第 3 部分）。出处：[`SPINE-REVIEW.zh.md`](../formal-spine-review/SPINE-REVIEW.zh.md) §8.6、§9.7 第 3、4 条。
+- **不移植的：** 闭律迁移的 iff（M4，§9.1 判为绑定元换序，内容在 `closureStepIffReach`）；`noUltimateStaticCodebook` 与 `relationalGenesisMasterTheorem` 作为单一发现（已有的七个分句与兼容入口保留）；各模块的边界副本；自由参数的相变见证（§8.6、§8.9 顺序问题一第 3 条）。§10.3 的表说明压缩树哪些锚点正是审阅判为副本、自然数事实或近于恒真的（`C2-COVER` 两锚点、`lateMarginBreach`、`endogenousSigmaGenesis`），移植时不要再为它们加律。
+- 新律落下时，同一次改动里补对照表的条目（两边陈述并排读，写 `relation` 与 `difference`）。
+
+**四、做法：一轮怎么跑**
+
+1. **车道按契约段分，互相看不见。** 每条车道只改一个 `.wenc` 文件里点名的契约段；同一文件的车道各占不同段，由 git 合并。
+2. **合入者在挪段时，车道交片段不交分支。** 片段是两份文件：`<lane>.wenc`（新声明整块、逐字、按序，与车道提交里的一致）与 `<lane>.md`（契约 ID；要加进 `辖` 与 `律` 名单的名字，按序；块里哪些辅助其实属上游契约、属哪个；车道报告；最后一行恰为 `STATUS: complete`，两份都定稿后才写）。
+3. **合入者做的事，按序：** 合并或插入片段；**去重**，每个概念与每条律只留一处，放在引用它的所有契约共同的最上游祖先里，其余引用改指该处（§4.2“一事一证”记了实例）；跑 `gate6` 与快速循环；用 `gate3` 的写出开关重生 `skin_map.json`；从 `gate4` 的 `MDL_JSON_START … MDL_JSON_END` 抄出逐契约数与合计，写进 `compression_tree_v1.json` 的 `mdl_stats` 与 `mdl_accounting.totals`，逐字照 `gate4` 打印的写（`gate4` 与 `verify_compression_tree.py` 都会逐项比对）；更新 §3 规格卡、§4.2 总账与读法、§5.1 与 §6.2 的计数；三核门的关键定理名单加入新母律；按 6 重测截去总契的数；最后跑完整六门与三核门一次。
+4. **车道简报要写的（当天简报的实质）：**
+   - **目标：** 列出要移植的律与它们镜像的 Lean 定理；先读 Lean 的陈述与证明，移植同一数学内容。
+   - **一条律算完成：** 内核检查过的真证明项，作为 `立律` 写在点名的契约段里，并列入该契约 `(凝 … (辖 …) (律 …))`（新定义进 `辖`，新律进 `律`）。陈述要带着 Lean 定理的内容：Lean 用到 Wen-Core 没有的机器（Mathlib、实数、类型类）时，造最小的诚实构造，让同样的前提做同样的功、得同样的结论。不得削弱到平凡，不得证 `真`，不得留无用的 `若` 绑定，不得把已有律换个名字重述。Lean 本身是见证或反模型陈述时可给具体见证，一般定理保持一般。车道内无法诚实移植的不打桩，留出并在报告里写明卡在哪里；标清楚的小而真的结果胜过大而可疑的。
+   - **命名：** 每个全局符号在声明处写 `中文|english`，两边在 `00..04` 全局唯一；中文边无 ASCII，英文边无 CJK（规则见 [`skin.rs`](../../../wen/crates/daoli-wen-core/src/skin.rs)）。局部绑定名不得与全局英文名相撞。
+   - **纯度：** 新加的一切是纯 `理`。
+   - **依赖：** 一条律只能引本契约成员或规格 `predecessors` 传递闭包里的契约成员，且只能引按 `00,01,02,03,04` 写序在它之前的东西；诚实的证明需要非祖先契约时，停下来报告，不要自己挪契约。
+   - **边界：** 只改自己的一个文件、自己的段；不碰 Tier-6 总契（`; --- 7. Tier-6 spine` 起）、规格 JSON、`skin_map.json`、`wen/crates/**`（临时测试除外）、本蓝图、任何 README、`formal/` 下任何东西、`daoli-kernel-v2`；不跑 Lean 或 `lake`；不 push、不 `clean / gc / prune`、不删任何 worktree。先搜上游已有的辅助（`C1-NAT` 的 Nat 事实、布尔相等与序判定、截断减法与乘法恒等式；`C1-LOGIC` 的布尔事实与异或；`C2-HORIZON` 的列表长度、接、映与成员律；`C2-COVER` 的 `鸽笼界`；`C2-OPEN` 的 `Says / Unfolds` 与不归），绝不重声明。
+   - **快速循环：** 建临时测试 `wen/crates/daoli-wen-core/tests/zz_scratch_elab.rs`，运行时按文件名排序读入 `.wenc`，`parse_module(.., Skin::Zh)`、`Elaborator::elaborate_modules`、`verify_coalescence`，出错时打印（错误里带出错的声明名）。改 `.wenc` 后无需重编，约一秒：`cargo test --manifest-path wen/Cargo.toml -p daoli-wen-core --test zz_scratch_elab -- --nocapture`。提交前删掉。下面是当天用的版本（`WENC_DIR` 指向别处的一份拷贝时就读那份；`DUPS=1` 列出类型与值完全相同的重复声明）：
+
+     ```rust
+     use daoli_kernel_v2::{DeclKindV2, KernelBudget};
+     use daoli_wen_core::{parse_module, verify_coalescence, Elaborator, Skin};
+     #[test]
+     fn scratch() {
+         let dir = std::env::var("WENC_DIR")
+             .unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/../../wen-core").to_string());
+         let mut paths: Vec<_> = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path())
+             .filter(|p| p.extension().map(|x| x == "wenc").unwrap_or(false)).collect();
+         paths.sort();
+         let srcs: Vec<String> = paths.iter().map(|p| std::fs::read_to_string(p).unwrap()).collect();
+         let mut mods = Vec::new();
+         for (p, s) in paths.iter().zip(&srcs) {
+             match parse_module(s, Skin::Zh) { Ok(m) => mods.push(m), Err(e) => panic!("PARSE {:?}: {}", p, e) }
+         }
+         let refs: Vec<_> = mods.iter().collect();
+         let mut b = KernelBudget::default();
+         let ws = match Elaborator::elaborate_modules(&refs, &mut b) { Ok(w) => w, Err(e) => panic!("ELAB: {}", e) };
+         if std::env::var_os("DUPS").is_some() {
+             let mut g: std::collections::BTreeMap<String, Vec<String>> = Default::default();
+             for &id in ws.env.decl_order() {
+                 let d = ws.env.get(id).unwrap();
+                 let key = match &d.kind {
+                     DeclKindV2::Theorem { .. } => format!("T{:?}", d.ty),
+                     DeclKindV2::Def { val, .. } => format!("D{:?}{:?}", d.ty, val),
+                     _ => continue,
+                 };
+                 g.entry(key).or_default().push(d.name.clone());
+             }
+             for (_, v) in g { if v.len() > 1 { println!("DUP {:?}", v); } }
+         }
+         let r = verify_coalescence(&ws).unwrap_or_else(|e| panic!("COAL: {}", e));
+         for n in &r.nodes {
+             println!("NODE {} earns={} terminal={} uses={} c_def={} inline={}", n.node_id,
+                 n.earns_leverage, n.is_terminal, n.downstream_uses, n.def_cost, n.downstream_inline_cost);
+         }
+     }
+     ```
+     证明语言是显式 CIC，每个类型实参都写出。长而重复的项用仓外的小 Python 脚本生成；报 “expected `)`” 时，按顶层形式数括号找没闭合的那个。
+   - **车道跑的两道门**（各一次，在末尾）：`gate1` 与 `gate6`（命令见五）。`gate3`、`gate4` 在合入者重生皮图与规格数之前必红，车道不跑也不修。
+   - **交付：** 在自己 worktree 的分支上只提交自己那一个文件（`git commit --only <file>`，消息 `feat(wen-core): <lane> …`，无 `Co-Authored-By`），临时测试已删、`git status` 干净；合入者在挪段时改交片段（上面第 2 条）。报告是纯文本：分支与提交；每条律的 `中文|English`、契约、镜像的 Lean 定理（文件与名字）、一行普通数学语言的陈述、是“完全移植”“Wen-Core 版（写明差在哪）”还是“未做（写明卡在哪）”；每个新定义；`gate1` 的计数行与 `gate6` 结果；在既有段落里看到的不对之处（只报不修）。
+5. **合入者不信车道的“完全移植”。** 逐条把两边陈述并排读，按对照表的 `relation` 口径定性；当天七处“说多了”的更正见 `804cb21113`。
+6. **截去总契重测（手工）：** 把五个 `.wenc` 拷到临时目录，在拷贝的 `03` 里删去 `; --- 7. Tier-6 spine` 起到文件尾的全部内容，`WENC_DIR=<目录>` 跑快速循环，读 `NODE` 行（`uses`、`inline`、`earns`）。在原地截断再复原也可以，但复原后要用 `cmp` 对过原文件；拷贝的做法不碰工作区。
+
+**五、门怎么跑、要多久**
+
+以下都在 worktree 根目录，`export PATH="$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"`，后台跑并写日志，等通知，不轮询。
+
+- 单道门（车道用）：`CARGO_BUILD_JOBS=2 RUSTFLAGS="-D warnings" cargo test --manifest-path wen/Cargo.toml -p daoli-wen-core --test bootstrap_gates gate1 -- --test-threads=1 --nocapture`；把 `gate1` 换成 `gate6` 即另一道。`gate1` 打印 `GATE1_THEOREMS_VERIFIED=<n>`。
+- 六道门、不带 Lean：同上去掉门名。带 Lean：加 `WEN_CORE_EXPORT_PATH=<临时目录>/wen_core_pure.lean`，等 Cargo 退出后再 `LEAN_NUM_THREADS=1 lean -DwarningAsError=true <该文件>`。`WEN_CORE_LEAN_CHECK=1` 会在 Cargo 测试进程里直接起 `lean`，只在机器上没有别的重活时用。
+- 重生皮图：`WEN_CORE_WRITE_SKIN_MAP=$PWD/wen/wen-core/skin_map.json` 只跑 `gate3`（写完即返回，不做检查；之后再正常跑一次 `gate3`）。规格数：读 `gate4` 日志里 `MDL_JSON_START … MDL_JSON_END` 之间的 JSON。
+- 动过内核时：`daoli-kernel-v2` 的测试与其 WASM 构建、`daoli-wen-referee`、`daoli-wen4-elab`、`daoli-wen4-goal` 的测试，串行，再六门与三核门。
+- 三核门：`node --no-maglev wen/tests/test_wen_core_3kernel.mjs`。它先用 Cargo 跑 `wen_core_dump`（Kernel 1），用已建好的 `daoli_kernel_v2_wasm.wasm`（release 构建）复核（Kernel 2），Cargo 退出后才起 Lean（Kernel 3）；当天各段约 `15` 秒与 `5` 秒，不含编译。
+- 四项 Python 检查：`PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/spec/verify_compression_tree.py --check-links`；`python3 -B -O formal/scripts/check_anchor_registry.py`；`PYTHONDONTWRITEBYTECODE=1 python3 -B -O formal/scripts/check_architecture.py`；`python3 -B -O wen/scripts/cutover_verify.py --static-only`。
+- **耗时（机器负载下）：** `gate1` 单独 `13` 到 `40` 分钟（`gate1 + gate6` 一次 `2,307` 秒）；六门约 `40` 分钟（`2,480`、`2,537` 秒）；快速循环约一秒。
+- **规矩：** 每次改动只跑它碰到的东西的聚焦检查（车道：快速循环、`gate1`、`gate6`；合入：六门、三核门、四项 Python）。完整的 `run_wen4_all.mjs` 只在一个阶段结束、协调线发信号时跑一次，在新 worktree 里跑前要先建种子 WASM 与 `web/dist` 产物。Cargo 与 Lean 不同时跑。`daoli-wen4-elab` 的测试自己会起真的 `lean` 进程，所以它本身就是“Cargo 加 Lean”，只在没有别的 Lean 在跑时跑。重活之前看 `uptime`、内存与 swap。
+
+**六、当天真遇到的坑**
+
+- **git 卡住。** 这些 worktree 里 git 会挂在 fsmonitor 上（`0%` CPU 不动）。一律 `git -c core.fsmonitor=false …`。
+- **共享的内核预算耗尽。** 工作区变大后，详述整个 `00..04` 花掉的 `KernelBudget` 被后续检查接着用，检查因预算而红。每项独立检查用新的 `KernelBudget::default()`（`gate2` 的标本检查已如此，注释说明了理由）。
+- **车道各写一套同样的辅助。** 五条车道互不可见，鸽笼、Nat 序事实、列表长度等各证了两三遍。简报里列出上游已有的辅助并要求先搜；合入时用 `DUPS=1` 找完全重复的，按“最上游共同祖先”去重。
+- **契约引用了写在后面模块里的东西。** 当天发现五处前驱写在后继之后、两处成员散落在别的段里，后继因此永远引不到。现由 `gate6` 的写序断言拦住；动段落之后先跑 `gate6`。
+- **总契逐字复述陈述。** 每个 `柱…` 定义抄着它那条律写成时的陈述，所以一条有柱的律不能改陈述，除非同时重生那根柱（以及 `全脊总契`）；`gate3` 的总契证书哈希也随之变。
+- **锚点登记表把 `wen/spec` 下的 `<根>.lean` 当锚点。** `check_anchor_registry.py` 在 `wen/spec/*.json` 里把以 `Dao`、`Wen4TraceSoundness`、`SeedMachineSoundness` 开头、后接 `.名字` 的记号都当成 Lean 锚点；写 `Wen4TraceSoundness.lean` 这样的文件名就报未解析（`14154693db` 的修法：换成不带点的描述）。路径形式 `formal/Dao/…` 不受影响。
+- **`.claude/` 下的代理 worktree 让静态门的 `root_entries` 变红。** 代理在仓库根下建的 worktree 目录算作根目录项；静态门要等这些 worktree 移走才绿。它不是代码的问题，报告时如实分开说。
+- **`git worktree remove` 删掉被忽略的文件。** `tmp/`、`work/` 等忽略目录会无声消失；移除前 `git status --short --ignored`，把只在那里的东西拷出来。别的 session 的 worktree 不删（AGENTS.md 第 6 条）。
+- **只跑了静态检查就快进 `main`。** 当天一次快进时，另一个 session 刚改过内核，本线没先在合流后的状态上跑内核测试与六门（事后补跑全过）。合入 `main` 之前先 `merge main`、在合流状态上跑聚焦检查的并集，再快进。
+- **车道报告说“完全移植”，陈述其实更窄。** 例：`micro_zi_composes_to_macro_zi` 不是 `ziComposeEmergesMacroZi` 的版本，`quot_universal_factor` 不是 `equivHomFactorizesGuiQiShu`，`local_compositionality_beats_exponential` 只带算术那一支。办法是第四节第 5 条：比陈述，按对照表定性。
+- **脚本生成的长显式项把定义代价吹大。** `C1-INT-RAT` 的有符号 `Rat` 证明逐条展开，`c_def` 从 `2,153` 涨到 `120,755`；把共享的 `Int` 差对引理提出来后，据车道报告降到 `22,241`（这个数本次没有复测）；合入时其中的 Nat 形状又移进 `C1-NAT`，今天的总账上是 `20,004`。生成器要先找可复用的引理，再生成调用它们的短项。
+- **“挣得”的图景随律的增加而变。** 第三轮补入后 `C2-COVER` 掉出“不依赖总契也挣得”，`C4-KAIWEI` 从终端转入；`c_def` 涨而被引不涨的契约就掉。每轮合入后重测，读法照实改，不要沿用上一轮的说法。
+
+### 6.4 问答：`.wenc` → `.wenz` 转换、单元划分、私有锚点
+
+三个问题来自协调线（[`ROUTE.zh.md`](../wen-unification/ROUTE.zh.md) 12-11 13:55 条），供其第四批的机械转换使用。所据为 `daoli-wen-core` 的 `parser.rs`、`elab.rs`、`skin.rs`、`coalesce.rs`，原生栈的 `daoli-wen-skin`（`ast.rs`、`keywords.rs`、`parser.rs`、`elab.rs`、`table.rs`）、`daoli-wen-ti` 的提交检查、`daoli-wen-li`、[`daoli-wen-referee`](../../../wen/crates/daoli-wen-referee/src/lib.rs) 与 `wen/wen-native/*.wenz`；计数由脚本读源码得出，未跑任何检查器。
+
+**问一：`03`、`04` 从 `.wenc` 转成 `.wenz` 是不是纯机械的？**
+
+答：**词法与项的层面几乎全是机械的；声明头、单元的划分与归属、标本的写法要做决定；能不能过原生检查器要跑了才知道。**两种语言的项语法是同一套（同一批中文关键词、同样的绑定、`@` 实例化、`析` 与 `若` 的形状），差别集中在声明头和契约 / 单元这一层。
+
+| `.wenc` 构造 | `.wenz` 对应 | 转换 |
+| :--- | :--- | :--- |
+| `(立型 名|en 归名|en.rec [u…] (墙) (参) : 型 (构 …)…)` | `(出 体 透 名|en 归名|en.rec [u…] (墙) (参) : 型 (构 …)…)`，构子写法相同 | 机械。归纳型要保持 `透`：裁判拒绝从单元外引用 `藏` 归纳型的构子与递归子 |
+| `立定`（透明定义） | `出 用 透`，或 `内 用 透` | 头关键词机械；`出 / 内` 要决定（问二） |
+| `立律` | `出 律 藏` | 机械。`.wenc` 的律在内核里是 `Theorem`，从不展开；`律 藏` 经裁判也成 `Theorem`，不丢任何东西 |
+| `立封` 纯定义（`封量`） | `出 用 藏`（裁判译为 `Def { transparent: false }`，`WenLiLaw` 的 NbE 不展开 `藏`） | 机械 |
+| `立封` 带墙的标本（`验录样`、`愿向样`） | `出 用 立`：设定、无值。`.wenz` 有 `立`，正是 `.wenc` 缺的写法；`理` 下的 `立` 被拒（`PositedUnderLi`），`闻` 必须是 `立` | 要决定：去掉 `.wenc` 里那个“被设定的值”，且标本单独成单元（问二） |
+| 墙 `(理)` `(验)` `(愿)` `(闻)` `(运)`；英文 `S1 S2 S3 U Eff` | 中文同字；英文 `li yan yuan wen yun`；另有 `归` | 机械 |
+| 每条声明上的 `(格 n)` | 只有单元级的 `(格 n)` | 无逐条对应。`00..04` 只有 `01` 的 `四壁分层证` 用到（与 `述` 一起），`03`、`04` 不涉及 |
+| `(述 m n 项)` 引述 | 无（`Term` 里没有 `Quote`） | 无对应。只 `01` 一处。`SPEC-0` 审读的裁决是 `Quote` 不作原语、但保留严格的引述边（路线 12-11 13:10 条）；在规格给出写法之前，这一条不进原生栈 |
+| `(前 (细化 …) …)` 前提头与 `PrecondExpr` | 无 | 无对应；`00..04` 一处也没用（`04` 里的 `细化` 是全局名 `细化|Refines`），无需转换 |
+| `(凝 [ID : "zh" \| "en"] (辖 …) (律 …))` | 单元本身：`(子 ID|"zh"|"en" …)`，成员即单元里的声明 | 句柄机械搬到单元头；名单变成“哪些声明放进这个单元”。`72` 条无契约声明要归属（问二） |
+| 宇宙参数 `[u v]`、`(@ 名 l…)`、级 `零 升 大`、数字级 `1` | 相同 | 机械。`.wenc` 的 `极`（imax）在 `.wenz` 是 `极大`，英文 `L0 LS LMax LIMax` 对 `0 succ max imax`；`00..04` 没用 imax |
+| 项：`理境 型 界 全 函 箭`、应用 | 相同（英文 `Prop Type Sort forall fun ->` 也相同） | 机械 |
+| `(析 s : 动机 [构 (字段… 归纳假设…) => 体] …)` | 同形，同样编译到递归子 | 机械；臂的绑定顺序两边都是“字段后归纳假设” |
+| `(若 [x : T := v] 体)` | 同形（另收 `令`），保持为共享的 `Let` 节点 | 机械 |
+| 声明处的 `中文|english` 与外置 `skin_map.json` | 声明处同样可写 `中文|english`（原生语料就这样写），名字另存于侧表 `SkinSideTable`，不进哈希 | 机械；`skin_map.json` 由侧表取代，`gate3` 那套逐字往返要在原生一侧另立 |
+| — | `驻`（`运` 墙的不动点）、`内`、`藏`、`立`、`归` | `.wenc` 没有，转换不产生 |
+
+两种语言的关键词作名字时不冲突：`03`、`04` 里出现的 `子` 是全局名 `子|ScaleUnit`，`.wenz` 只在顶层把 `子` 当关键词。最深的括号嵌套是 `39` 层（`全脊总契`），在 `.wenz` 解析器的 `MAX_PARSE_DEPTH = 64` 之内。
+
+**要跑了才知道的：** 原生栈由另一个检查器 `WenLiLaw` 准入（β ζ δ ι Π-η 的 NbE、按步记账的燃料、按字面判定的正性），`kernel-v2` 接受的证明它不一定接受；转好的单元再经裁判回到 `kernel-v2`，裁判的 `Limits` 默认每项与全锥各 `2^20` 个节点。
+
+**最难的四个测试样例：**
+
+1. **`临全截面|macro_zi_bounded_rehearsal_section_full`**（`C3-LIN`）：全库最大的单个形式（`64,788` 字符、嵌套 `36` 层），脚本生成的长显式项。考 `WenLiLaw` 的燃料与裁判的规模上限。
+2. **`全脊总契|tier6_full_spine_master` 与 `39` 个 `柱…`**：不属任何契约，逐字复述 `00..03` 的律陈述，锥是整个库。考裁判的全锥上限，也逼出一个决定：总契进不进原生栈、进则单独成单元（问二）。
+3. **`封量` 一族**（`封量型`、`封量`、`封标`、`封律消`、`封律一`，加上无契约的 `封一非零`、`封消一`）：唯一的 `藏` 定义。要核对 `出 用 藏` 在原生栈里重现 `gate2 (h)` 的结论（硬拆封被拒，同体的 `透` 孪生体被接受），以及 `封标` 对 `透` 归纳型 `封量型` 的 `析` 照常归约。
+4. **`链长接|chain_len_append`**（`04`，`C2-POSET`）：基例用 `同反` 直接算 `表长`、`表接`（`C2-HORIZON`）与 `数加`（`C1-NAT`），即跨单元经由导入的 `透` 定义做转换。考原生 NbE 是否按同样的方式展开别的单元的 `出 透` 项。同类的还有 `隔足交换`（单元内对 `写一 / 写二` 的 `同反`）、`C1-INT-RAT` 里对 `数加 (数继 k) 数零` 的 `同反`（跨单元算 `C1-NAT` 的 `数加`）与 `整等反`（单元内展开 `整等`）。
+
+**已有的 `00..02` `.wenz` 与今天的 `.wenc` 已分叉。** 原生语料头注说它是从 `.wenc` 原样搬来、只换了声明头，但搬的是更早的状态：`13` 个单元用的是旧的切法与 ID（`C1-OBS-P1`、`C1-DISS-P2`、`C1-COVER-P3`、`C1-OPEN-P4`、`C1-FIREWALL-S2/S3`、`C2-PERSIST-FP`、`C2-HARMONY`、`C2-GENESIS` 等），不是今天的 `24` 个契约；`187` 条声明，今天 `00..02` 的 `309` 条里有 `159` 条它没有；还留着已退场的 `覆转|cover_transport`（已并入 `然异`）与 `乘换二|mul_two_comm`（`乘换` 的特例）；两条边界定理仍带墙，防火墙单元里没有标本；单元的中文标签与今天的 `zh_handle` 不同（如 `辑` 对 `空单然否非分合有同`），英文标签就是 ID。两边共有的名字英文一半全部一致。结论：转换应当从今天的 `.wenc` 整体重新生成 `00..04`，而不是在旧的 `.wenz` 上补。
+
+**问二：单元怎么切？一个契约一个单元对不对？**
+
+原生栈的单元（`子`）是一次提交、一次封装的内容寻址容器：`出` 项构成它的面（`FaceId` 只哈希 `出` 项的签名与 `透` 体），`内` 项不得被别的单元引用，`藏` 体只进 `RootId`、任何检查器都不展开（同一单元之内也不展开），`透` 体被展开。裁判按单元发证：它把锥里每个单元的每一项（`出` 与 `内`、`透` 与 `藏`）都译给 `kernel-v2`，任何一项不是纯 `理`、是 `立`、或含 `驻`，整个单元失败。
+
+**答：一个契约一个单元作为默认是对的**，`24` 个单元按今天的写序就是一个合法的提交顺序（`gate6` 保证依赖只指向前面的契约），逐契约的 MDL 账也因此不变。今天诚实的答案是：**全部导出，定义透明，律不透明**，唯一的 `藏` 定义是 `封量`。具体：
+
+- **律一律 `出 律 藏`。** 律是库的产品；没有任何 `.wenc` 证明经由律做计算（内核从不展开 `Theorem`），藏起来不损失什么。
+- **归纳型一律 `出 体 透`**：别的单元要用其构子做 `析`。
+- **定义默认 `出 用 透`。** 面闭合规则要求 `出` 律的签名与 `出 透` 体只引 `出` 项，而几乎每个定义都出现在某条律的陈述里，所以能做 `内` 的只是只在证明体里当动机或投影用、不进任何签名的辅助（原生语料里的 `然真`、`数非零谓`、`数前` 就是这种）。这一判别可以在详述之后由脚本机械算出。
+- **必须保持透明的定义（证明直接算过它们）：** `C1-NAT` 的 `数加`、`数乘`；`C2-HORIZON` 的 `表长`、`表接`；`C2-POSET` 的 `写一 / 写二`；`C1-INT-RAT` 的 `整等`（`整等反` 的证明就是一个 `同反`）、`双乘` 与 `双值 / 双导`。例证见问一第 4 条。
+- **藏在律后面的：** 今天只有 `封量`：它的体只在声明时过核一次，下游只经 `封律消`、`封律一` 用它。
+- **会改变这个答案的证据：** 一次逐定义的“不透明扫描”：在临时拷贝里把每个 `立定` 依次改成 `立封`（可按契约二分），用快速循环详述；仍能通过的定义就是没有任何证明需要展开的，可以藏。值不值得藏，要看另一件事：`透` 体在面里，改一个透明定义的体会改它所在单元的 `FaceId` 和全部下游，而 `藏` 体只改 `RootId`。哪些定义的体预计会改，才是藏它们的理由。
+- **按今天的源码统计**（文本统计，不计总契的引用）：被别的契约直接引用的成员很少。`C3-LIN` `101` 个成员、`C5-COALIGN` `52`、`C5-ORGANS` `41`、`C2-POSET` `23`、`C3-MING-YU` `25` 都没有被别的契约引用；`C1-INT-RAT` `143` 个成员中 `11` 个、`C2-COVER` `64` 个中 `5` 个、`C5-ATTN-COMP` `73` 个中 `1` 个被引用。所以“出”的面主要是律的陈述本身，而不是被下游当工具用的接口。
+- **三处要偏离“一契约一单元”：**
+  1. **`C2-FIREWALL` 拆成三个单元**：纯单元（`参无关`、`验不推常`、`独不推义`），`验` 单元（`验录样` 作 `立`，加 `验录二值样`），`愿` 单元（`愿向样` 作 `立`，加 `愿向样不推`，它导入纯单元的 `独不推义`）。带墙的标本必须自成单元：裁判整单元判，`理` 下又不许 `立`；放在一起，两条纯的边界定理也会随之不过。
+  2. **`72` 条无契约声明的归属：** 写在某契约段首、且只被该契约（或其后继）引用的，进该契约的单元（`三阶…` 进 `C2-PERSIST`，`五非中…` 进 `C2-HORIZON`，`道二由一 / 二` 进 `C2-SURGERY`，`动象…`、`子蕴正推 / 反推`、`量零加 / 量加零` 进 `C3-ZI`，`然真`、`空消` 进 `C1-LOGIC`，`数非零谓` 进 `C1-NAT`）；全库都用的 `积首 / 积次`、`依首 / 依次` 进 `C1-LOGIC` 并 `出`；`封一非零`、`封消一` 进 `C1-INT-RAT`。
+  3. **Tier-6 总契：** 要么单独成最后一个单元，要么不进原生栈。它的面依赖每条被复述的律陈述，是最脆的单元；它在 MDL 上的作用见 §4.2 读法第二条。这一条要协调线定。
+
+**问三：对照表里指向 `private` Lean 声明的 `18` 条**
+
+逐条读过 Lean 文件，确认是 `private theorem`。`private` 声明不能从模块外点名，所以桥要么由主干线去掉 `private`，要么加一个公开别名。两条 `firstPos` 的律还多一个障碍：它们陈述里的 `firstPos` 本身是 `private def`，也要公开。`natTwoMul` 的内容就是 Lean 核心的 `2 * m = m + m`，桥也可以直接对 `Nat.two_mul` 一类的核心引理。建议的别名在 `formal/` 里都还没有被用过。同一份清单写在 `wen_core_dao_map_v1.json` 的 `private_dao_targets` 里。
+
+| 《文》律 | 契约 | Lean 声明（`private theorem`） | 文件:行 | 桥需要 |
+| :--- | :--- | :--- | :--- | :--- |
+| `帧耗下界\|uniform_frame_upkeep_le_total` | `C3-LIN` | `Dao.Core.ScaleUnit.uniformFrameUpkeepLeTotal` | `ScaleUnit.lean:1777` | 去 `private`，或别名 `rehearsalDrawGeUniformUpkeep` |
+| `账并秩升\|ledger_join_core_rank_monotone` | `C3-LIN` | `Dao.Core.ScaleUnit.forkJoinRankMonotone` | `ScaleUnit.lean:1880` | 去 `private`，或别名 `forkJoinStratumRankMonotone` |
+| `歧溢右吸\|amb_overflow_absorbs_right` | `C3-LIN` | `Dao.Core.ScaleUnit.ambBindRightOverflowList` | `ScaleUnit.lean:2031` | 去 `private`，或别名 `ambBindRightOverflow` |
+| `首位在内\|first_pos_lt_of_mem` | `C5-ATTN-COMP` | `Dao.Core.AttentionAndCompression.firstPos_lt_of_mem` | `AttentionAndCompression.lean:504` | 去 `private`（连同 `private def firstPos`，`:497`），或别名 `firstPosLtLength` |
+| `首位定元\|first_pos_injective_on_mem` | `C5-ATTN-COMP` | `Dao.Core.AttentionAndCompression.nthEq_of_firstPos` | `AttentionAndCompression.lean:518` | 同上（`firstPos`），或别名 `firstPosInjOnMem` |
+| `覆漏和\|covered_add_uncovered` | `C5-ATTN-COMP` | `Dao.Core.AttentionAndCompression.countCovered_add_uncovered` | `AttentionAndCompression.lean:587` | 去 `private`，或别名 `countCoveredAddUncovered` |
+| `覆空零\|covered_nil_zero` | `C5-ATTN-COMP` | `Dao.Core.AttentionAndCompression.countCovered_nil` | `AttentionAndCompression.lean:602` | 去 `private`，或别名 `countCoveredNil` |
+| `覆接界\|covered_cons_aux` | `C5-ATTN-COMP` | `Dao.Core.AttentionAndCompression.countCovered_cons_aux` | `AttentionAndCompression.lean:608` | 去 `private`，或别名 `countCoveredCons` |
+| `覆不逾长\|covered_le_length` | `C5-ATTN-COMP` | `Dao.Core.AttentionAndCompression.countCovered_le_length` | `AttentionAndCompression.lean:641` | 去 `private`，或别名 `countCoveredLeLength` |
+| `冻慢恒\|frozen_slow_constant` | `C5-ADAPT` | `Dao.Core.AdaptiveHorizons.frozenSlowOrbit_invariants` | `AdaptiveHorizons.lean:616` | 去 `private`，或别名 `frozenSlowOrbitInvariants` |
+| `顺链至\|follow_chain_good` | `C5-ADAPT` | `Dao.Core.AdaptiveHorizons.followHops_chainGood` | `AdaptiveHorizons.lean:1075` | 去 `private`，或别名 `followHopsChainGood` |
+| `断链前\|follow_chain_bad_le` | `C5-ADAPT` | `Dao.Core.AdaptiveHorizons.followHops_chainBad_le` | `AdaptiveHorizons.lean:1083` | 去 `private`，或别名 `followHopsChainBadLe` |
+| `两倍加\|two_mul_eq_add` | `C5-ORGANS` | `Dao.Learning.RelationalGenesis.natTwoMul` | `RelationalGenesis.lean:86` | 去 `private`，或别名 `natTwoMulEqAdd`，或改对 Lean 核心引理 |
+| `纯链幂界\|pure_chain_pow2_le` | `C5-ORGANS` | `Dao.Learning.RelationalGenesis.pureChainPow2Le` | `RelationalGenesis.lean:328` | 去 `private`（名字可原样公开） |
+| `范夹界\|norm_clamp_bounds` | `C5-ORGANS` | `Dao.Learning.RelationalGenesis.normClampBounds` | `RelationalGenesis.lean:456` | 去 `private`（名字可原样公开） |
+| `残差史长\|residual_history_grows` | `C5-ORGANS` | `Dao.Learning.RelationalGenesis.unboundedResHistoryGe` | `RelationalGenesis.lean:478` | 去 `private`（名字可原样公开） |
+| `无锚伴史\|unanchored_partner_history` | `C5-ORGANS` | `Dao.Learning.RelationalGenesis.unanchoredPartnerEq` | `RelationalGenesis.lean:943` | 去 `private`（名字可原样公开） |
+| `锚步保守\|anchored_step_preserves_guard` | `C5-ORGANS` | `Dao.Learning.RelationalGenesis.anchoredDetPreservesGuard` | `RelationalGenesis.lean:1011` | 去 `private`（名字可原样公开） |
+
+这些陈述里其余的定义（`RehearsalFrame`、`totalRehearsalDraw`、`stratumRank`、`forkJoinStratum`、`ambBind`、`countCovered`、`frozenSlowOrbit`、`followHops`、`chainGood`、`chainBad`、`natPow`、`historyAt`、`normClamp`、`residualBusStep`、`CoopState`、`unanchoredStep`、`coopGuard`、`anchoredDetStep`）都是公开的。文件都在主干线的 `formal/` 下，改动由主干线做；最省事的是去掉 `private`，`firstPos_lt_of_mem` 一类带下划线的名字若嫌不合 Core 风格，再在同一次改动里加别名。
 
 ---
 

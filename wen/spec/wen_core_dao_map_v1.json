@@ -2236,5 +2236,201 @@
       "reason": "C3-TUI's interface names retireWitnessNoFalseContradiction, which exists only in the standalone Wen4TraceSoundness proof file under wen/proofs, outside formal/Dao.",
       "review_flags": []
     }
+  ],
+  "private_dao_targets": [
+    {
+      "wen_zh": "帧耗下界",
+      "wen_en": "uniform_frame_upkeep_le_total",
+      "contract": "C3-LIN",
+      "dao": "Dao.Core.ScaleUnit.uniformFrameUpkeepLeTotal",
+      "dao_file": "formal/Dao/Core/ScaleUnit.lean",
+      "line": 1777,
+      "relation": "specialisation",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "rehearsalDrawGeUniformUpkeep"
+    },
+    {
+      "wen_zh": "账并秩升",
+      "wen_en": "ledger_join_core_rank_monotone",
+      "contract": "C3-LIN",
+      "dao": "Dao.Core.ScaleUnit.forkJoinRankMonotone",
+      "dao_file": "formal/Dao/Core/ScaleUnit.lean",
+      "line": 1880,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "forkJoinStratumRankMonotone"
+    },
+    {
+      "wen_zh": "歧溢右吸",
+      "wen_en": "amb_overflow_absorbs_right",
+      "contract": "C3-LIN",
+      "dao": "Dao.Core.ScaleUnit.ambBindRightOverflowList",
+      "dao_file": "formal/Dao/Core/ScaleUnit.lean",
+      "line": 2031,
+      "relation": "specialisation",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "ambBindRightOverflow"
+    },
+    {
+      "wen_zh": "首位在内",
+      "wen_en": "first_pos_lt_of_mem",
+      "contract": "C5-ATTN-COMP",
+      "dao": "Dao.Core.AttentionAndCompression.firstPos_lt_of_mem",
+      "dao_file": "formal/Dao/Core/AttentionAndCompression.lean",
+      "line": 504,
+      "relation": "same",
+      "needs": "drop private on the theorem and on private def firstPos (line 497), which its statement mentions; or a public alias together with a public firstPos",
+      "suggested_alias": "firstPosLtLength"
+    },
+    {
+      "wen_zh": "首位定元",
+      "wen_en": "first_pos_injective_on_mem",
+      "contract": "C5-ATTN-COMP",
+      "dao": "Dao.Core.AttentionAndCompression.nthEq_of_firstPos",
+      "dao_file": "formal/Dao/Core/AttentionAndCompression.lean",
+      "line": 518,
+      "relation": "same",
+      "needs": "drop private on the theorem and on private def firstPos (line 497), which its statement mentions; or a public alias together with a public firstPos",
+      "suggested_alias": "firstPosInjOnMem"
+    },
+    {
+      "wen_zh": "覆漏和",
+      "wen_en": "covered_add_uncovered",
+      "contract": "C5-ATTN-COMP",
+      "dao": "Dao.Core.AttentionAndCompression.countCovered_add_uncovered",
+      "dao_file": "formal/Dao/Core/AttentionAndCompression.lean",
+      "line": 587,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "countCoveredAddUncovered"
+    },
+    {
+      "wen_zh": "覆空零",
+      "wen_en": "covered_nil_zero",
+      "contract": "C5-ATTN-COMP",
+      "dao": "Dao.Core.AttentionAndCompression.countCovered_nil",
+      "dao_file": "formal/Dao/Core/AttentionAndCompression.lean",
+      "line": 602,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "countCoveredNil"
+    },
+    {
+      "wen_zh": "覆接界",
+      "wen_en": "covered_cons_aux",
+      "contract": "C5-ATTN-COMP",
+      "dao": "Dao.Core.AttentionAndCompression.countCovered_cons_aux",
+      "dao_file": "formal/Dao/Core/AttentionAndCompression.lean",
+      "line": 608,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "countCoveredCons"
+    },
+    {
+      "wen_zh": "覆不逾长",
+      "wen_en": "covered_le_length",
+      "contract": "C5-ATTN-COMP",
+      "dao": "Dao.Core.AttentionAndCompression.countCovered_le_length",
+      "dao_file": "formal/Dao/Core/AttentionAndCompression.lean",
+      "line": 641,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "countCoveredLeLength"
+    },
+    {
+      "wen_zh": "冻慢恒",
+      "wen_en": "frozen_slow_constant",
+      "contract": "C5-ADAPT",
+      "dao": "Dao.Core.AdaptiveHorizons.frozenSlowOrbit_invariants",
+      "dao_file": "formal/Dao/Core/AdaptiveHorizons.lean",
+      "line": 616,
+      "relation": "weaker",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "frozenSlowOrbitInvariants"
+    },
+    {
+      "wen_zh": "顺链至",
+      "wen_en": "follow_chain_good",
+      "contract": "C5-ADAPT",
+      "dao": "Dao.Core.AdaptiveHorizons.followHops_chainGood",
+      "dao_file": "formal/Dao/Core/AdaptiveHorizons.lean",
+      "line": 1075,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "followHopsChainGood"
+    },
+    {
+      "wen_zh": "断链前",
+      "wen_en": "follow_chain_bad_le",
+      "contract": "C5-ADAPT",
+      "dao": "Dao.Core.AdaptiveHorizons.followHops_chainBad_le",
+      "dao_file": "formal/Dao/Core/AdaptiveHorizons.lean",
+      "line": 1083,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "followHopsChainBadLe"
+    },
+    {
+      "wen_zh": "两倍加",
+      "wen_en": "two_mul_eq_add",
+      "contract": "C5-ORGANS",
+      "dao": "Dao.Learning.RelationalGenesis.natTwoMul",
+      "dao_file": "formal/Dao/Learning/RelationalGenesis.lean",
+      "line": 86,
+      "relation": "same",
+      "needs": "drop private, or add a public alias",
+      "suggested_alias": "natTwoMulEqAdd",
+      "note": "the content is Lean core 2 * m = m + m; the bridge may target a core Nat lemma instead"
+    },
+    {
+      "wen_zh": "纯链幂界",
+      "wen_en": "pure_chain_pow2_le",
+      "contract": "C5-ORGANS",
+      "dao": "Dao.Learning.RelationalGenesis.pureChainPow2Le",
+      "dao_file": "formal/Dao/Learning/RelationalGenesis.lean",
+      "line": 328,
+      "relation": "same",
+      "needs": "drop private (the name can be made public as it is)"
+    },
+    {
+      "wen_zh": "范夹界",
+      "wen_en": "norm_clamp_bounds",
+      "contract": "C5-ORGANS",
+      "dao": "Dao.Learning.RelationalGenesis.normClampBounds",
+      "dao_file": "formal/Dao/Learning/RelationalGenesis.lean",
+      "line": 456,
+      "relation": "same",
+      "needs": "drop private (the name can be made public as it is)"
+    },
+    {
+      "wen_zh": "残差史长",
+      "wen_en": "residual_history_grows",
+      "contract": "C5-ORGANS",
+      "dao": "Dao.Learning.RelationalGenesis.unboundedResHistoryGe",
+      "dao_file": "formal/Dao/Learning/RelationalGenesis.lean",
+      "line": 478,
+      "relation": "same",
+      "needs": "drop private (the name can be made public as it is)"
+    },
+    {
+      "wen_zh": "无锚伴史",
+      "wen_en": "unanchored_partner_history",
+      "contract": "C5-ORGANS",
+      "dao": "Dao.Learning.RelationalGenesis.unanchoredPartnerEq",
+      "dao_file": "formal/Dao/Learning/RelationalGenesis.lean",
+      "line": 943,
+      "relation": "same",
+      "needs": "drop private (the name can be made public as it is)"
+    },
+    {
+      "wen_zh": "锚步保守",
+      "wen_en": "anchored_step_preserves_guard",
+      "contract": "C5-ORGANS",
+      "dao": "Dao.Learning.RelationalGenesis.anchoredDetPreservesGuard",
+      "dao_file": "formal/Dao/Learning/RelationalGenesis.lean",
+      "line": 1011,
+      "relation": "same",
+      "needs": "drop private (the name can be made public as it is)"
+    }
   ]
 }
