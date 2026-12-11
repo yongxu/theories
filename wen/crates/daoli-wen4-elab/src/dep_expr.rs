@@ -18,10 +18,10 @@ use crate::prelude::{
     dsrat_le_ty, dsrat_lt_ty, eq_ty, le_ty, lt_ty, nat, nat_lit, not_ty, succ, zero, CID_ADD,
     CID_BFALSE, CID_BNOT, CID_BOOL_REC, CID_BTRUE, CID_DPOW, CID_DUAL_Q_ADD, CID_DUAL_Q_INV,
     CID_DUAL_Q_MUL, CID_DUAL_Q_NEG, CID_DUAL_Q_POW, CID_DUAL_Q_SND, CID_DUAL_Q_SUB, CID_EXISTS,
-    CID_FALSE, CID_INT_ADD, CID_INT_MK, CID_INT_MUL, CID_INT_NEG, CID_INT_OF_NAT, CID_INT_SUB,
+    CID_FALSE, CID_INT_ADD, CID_INT_MUL, CID_INT_NEG, CID_INT_OF_NAT, CID_INT_SUB,
     CID_MUL, CID_NAT_REC, CID_OR, CID_PAIR0_MK, CID_SRAT_ADD, CID_SRAT_DIV, CID_SRAT_FRAC,
     CID_SRAT_INV, CID_SRAT_MUL, CID_SRAT_NEG, CID_SRAT_OF_INT, CID_SRAT_OF_NAT, CID_SRAT_POW,
-    CID_SRAT_SUB, CID_SUB, CID_SUCC, CID_TRUE, CID_ZERO,
+    CID_SRAT_SUB, CID_SUB, CID_TRUE,
 };
 use crate::universe_head::parse_chinese_nat;
 
@@ -213,55 +213,33 @@ pub fn check_zero_denom_literal(s: &str) -> Result<(), Wen4ElabError> {
     Ok(())
 }
 
-fn is_nat_lit_term(t: &Term) -> bool {
-    let mut cur = t;
-    loop {
-        match cur {
-            Term::Const(CID_ZERO, _) => return true,
-            Term::App(f, a) if matches!(**f, Term::Const(CID_SUCC, _)) => cur = a,
-            _ => return false,
-        }
-    }
-}
-
-fn is_int_lit_term(t: &Term) -> bool {
-    match t {
-        Term::App(f, a) if matches!(**f, Term::Const(CID_INT_OF_NAT, _)) => is_nat_lit_term(a),
-        Term::App(f, a) if matches!(**f, Term::Const(CID_INT_NEG, _)) => is_int_lit_term(a),
-        _ => {
-            let (hd, args) = t.collect_app_spine();
-            matches!(hd, Term::Const(CID_INT_MK, _))
-                && args.len() == 2
-                && is_nat_lit_term(&args[0])
-                && is_nat_lit_term(&args[1])
-        }
-    }
-}
-
-fn promote_numeric_lit(t: &Term, src_ty: &Term, target_ty: &Term) -> Option<Term> {
+/// Promote `t : src_ty` up the numeric tower 自然数 → 整数 → 有理 by the prelude cast
+/// (`dint_of_nat`, `dsrat_of_int`, `dsrat_of_nat`); any term, never downward. A numeral
+/// lowers exactly as before: the cast applied to the literal.
+fn promote_numeric(t: &Term, src_ty: &Term, target_ty: &Term) -> Option<Term> {
     if src_ty == target_ty {
         return Some(t.clone());
     }
-    if *src_ty == nat() && *target_ty == dint() && is_nat_lit_term(t) {
-        return Some(Term::app(Term::const_simple(CID_INT_OF_NAT), t.clone()));
-    }
-    if *src_ty == nat() && *target_ty == dsrat() && is_nat_lit_term(t) {
-        return Some(Term::app(Term::const_simple(CID_SRAT_OF_NAT), t.clone()));
-    }
-    if *src_ty == dint() && *target_ty == dsrat() && is_int_lit_term(t) {
-        return Some(Term::app(Term::const_simple(CID_SRAT_OF_INT), t.clone()));
-    }
-    None
+    let cast = if *src_ty == nat() && *target_ty == dint() {
+        CID_INT_OF_NAT
+    } else if *src_ty == nat() && *target_ty == dsrat() {
+        CID_SRAT_OF_NAT
+    } else if *src_ty == dint() && *target_ty == dsrat() {
+        CID_SRAT_OF_INT
+    } else {
+        return None;
+    };
+    Some(Term::app(Term::const_simple(cast), t.clone()))
 }
 
 pub(crate) fn align_numeric_pair(lt: Term, lty: Term, rt: Term, rty: Term) -> Option<(Term, Term, Term)> {
     if lty == rty {
         return Some((lt, rt, lty));
     }
-    if let Some(rt_p) = promote_numeric_lit(&rt, &rty, &lty) {
+    if let Some(rt_p) = promote_numeric(&rt, &rty, &lty) {
         return Some((lt, rt_p, lty));
     }
-    if let Some(lt_p) = promote_numeric_lit(&lt, &lty, &rty) {
+    if let Some(lt_p) = promote_numeric(&lt, &lty, &rty) {
         return Some((lt_p, rt, rty));
     }
     None
@@ -402,7 +380,7 @@ fn try_parse_srat_deriv_prefix(
     let inner_rat = if inner_ty == dsrat() {
         inner_t
     } else {
-        promote_numeric_lit(&inner_t, &inner_ty, &dsrat())?
+        promote_numeric(&inner_t, &inner_ty, &dsrat())?
     };
     let dq = lower_dsrat_term_to_dual_q(&inner_rat, var_db)?;
     Some((Term::app(Term::const_simple(CID_DUAL_Q_SND), dq), dsrat()))
@@ -520,8 +498,8 @@ fn parse_dep_term_clean(
                         }
                     }
                 } else if let (Some(lt_q), Some(rt_q)) = (
-                    promote_numeric_lit(&lt, &lty, &dsrat()),
-                    promote_numeric_lit(&rt, &rty, &dsrat()),
+                    promote_numeric(&lt, &lty, &dsrat()),
+                    promote_numeric(&rt, &rty, &dsrat()),
                 ) {
                     return Some((apps(Term::const_simple(CID_SRAT_DIV), vec![lt_q, rt_q]), dsrat()));
                 }
@@ -603,8 +581,8 @@ fn parse_dep_term_clean(
                     break;
                 };
                 if let Some((at, aty)) = parse_dep_term_clean(astr, locals, reg) {
-                    if aty == expected_pty {
-                        arg_terms.push(at);
+                    if let Some(at_p) = promote_numeric(&at, &aty, &expected_pty) {
+                        arg_terms.push(at_p);
                     } else {
                         ok = false;
                         break;
@@ -724,7 +702,7 @@ fn parse_dep_term_clean(
     if let Some(rest) = s.strip_prefix('倒') {
         if !rest.is_empty() {
             if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
-                if let Some(q_inner) = promote_numeric_lit(&inner, &ty, &dsrat()) {
+                if let Some(q_inner) = promote_numeric(&inner, &ty, &dsrat()) {
                     return Some((Term::app(Term::const_simple(CID_SRAT_INV), q_inner), dsrat()));
                 }
             }
@@ -733,7 +711,7 @@ fn parse_dep_term_clean(
     if let Some(base_s) = s.strip_suffix("之倒") {
         if !base_s.is_empty() {
             if let Some((inner, ty)) = parse_dep_term_clean(base_s, locals, reg) {
-                if let Some(q_inner) = promote_numeric_lit(&inner, &ty, &dsrat()) {
+                if let Some(q_inner) = promote_numeric(&inner, &ty, &dsrat()) {
                     return Some((Term::app(Term::const_simple(CID_SRAT_INV), q_inner), dsrat()));
                 }
             }
