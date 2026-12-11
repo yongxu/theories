@@ -200,18 +200,8 @@ theorem softmaxDobrushinRankCollapse {N : ℕ} (hN : 1 ≤ N) {B : ℝ}
     dsimp only [ρ]
     linarith
   have hGeom : ∀ (n : ℕ) (μ₀ ν₀ : FinDist (Fin N)),
-      tvDist (iterKernel K n μ₀) (iterKernel K n ν₀) ≤ ρ ^ n * tvDist μ₀ ν₀ := by
-    intro n μ₀ ν₀
-    induction n with
-    | zero => simp [iterKernel]
-    | succ n ih =>
-      dsimp only [iterKernel]
-      have hStep := tvDistPushKernelDobrushin K hDob (iterKernel K n μ₀) (iterKernel K n ν₀)
-      have hMul := mul_le_mul_of_nonneg_left ih hRho0
-      have hAssoc : ρ * (ρ ^ n * tvDist μ₀ ν₀) = ρ ^ (n + 1) * tvDist μ₀ ν₀ := by
-        rw [pow_succ']
-        ring
-      linarith
+      tvDist (iterKernel K n μ₀) (iterKernel K n ν₀) ≤ ρ ^ n * tvDist μ₀ ν₀ :=
+    dobrushinContraction.{0, 0, 0, 0}.2.1 K hRho0 hDob
   have hTend : ∀ (μ₀ ν₀ : FinDist (Fin N)),
       Filter.Tendsto (fun n : ℕ => tvDist (iterKernel K n μ₀) (iterKernel K n ν₀))
         Filter.atTop (𝓝 0) := by

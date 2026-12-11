@@ -1,6 +1,7 @@
 import Dao.Core.Meta
 import Dao.Core.Unfolding
 import Dao.Core.Persistence
+import Dao.Analysis.AffineEnvelope
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Mathlib.Analysis.ODE.DiscreteGronwall
@@ -648,39 +649,27 @@ theorem dobrushinContraction :
           ρ ^ t * tvDist μ₀ (π 0) + δ * (1 - ρ ^ t) / (1 - ρ)) := by
   refine ⟨fun {_ _} _ _ K {_} hρ μ ν => tvDistPushKernelDobrushin K hρ μ ν, ?_, ?_⟩
   · intro α _ K ρ hρ0 hρ n μ₀ ν₀
-    induction n with
-    | zero => simp [iterKernel]
-    | succ n ih =>
-      dsimp only [iterKernel]
-      have hStep := tvDistPushKernelDobrushin K hρ (iterKernel K n μ₀) (iterKernel K n ν₀)
-      have hMul := mul_le_mul_of_nonneg_left ih hρ0
-      have hAssoc : ρ * (ρ ^ n * tvDist μ₀ ν₀) = ρ ^ (n + 1) * tvDist μ₀ ν₀ := by
-        rw [pow_succ']
-        ring
-      linarith
+    let push := detProcess (pushKernel K)
+    let pairState := fun t => (iterKernel K t μ₀, iterKernel K t ν₀)
+    apply Dao.Analysis.AffineEnvelope.geometricEnvelopeRun (fun _ => productProcess push push)
+      (fun _ p => tvDist p.1 p.2) hρ0 _ pairState (fun _ => ()) (fun _ => ⟨rfl, rfl⟩) n
+    intro _ p _ p' step
+    change p'.1 = pushKernel K p.1 ∧ p'.2 = pushKernel K p.2 at step
+    change tvDist p'.1 p'.2 ≤ ρ * tvDist p.1 p.2
+    rw [step.1, step.2]
+    exact tvDistPushKernelDobrushin K hρ p.1 p.2
   · intro α _ K π ρ δ hρ0 hρ1 hFix hDob hDrift μ₀ t
-    induction t with
-    | zero => simp [evolveNonstat]
-    | succ t ih =>
-      have hStepContr : tvDist (pushKernel (K t) (evolveNonstat K μ₀ t)) (π t) ≤
-          ρ * tvDist (evolveNonstat K μ₀ t) (π t) := by
-        have h0 := tvDistPushKernelDobrushin (K t) (hDob t) (evolveNonstat K μ₀ t) (π t)
-        rwa [hFix t] at h0
-      have hSymDrift : tvDist (π t) (π (t + 1)) ≤ δ := by
-        rw [tvDistSymm]
-        exact hDrift t
-      have hTri := tvDistTriangle (pushKernel (K t) (evolveNonstat K μ₀ t)) (π t) (π (t + 1))
-      have hStep : tvDist (pushKernel (K t) (evolveNonstat K μ₀ t)) (π (t + 1)) ≤
-          ρ * tvDist (evolveNonstat K μ₀ t) (π t) + δ := by linarith
-      have hMul := mul_le_mul_of_nonneg_left ih hρ0
-      have hDen : (1 - ρ : ℝ) ≠ 0 := by linarith
-      have hAlg :
-          ρ * (ρ ^ t * tvDist μ₀ (π 0) + δ * (1 - ρ ^ t) / (1 - ρ)) + δ =
-            ρ ^ (t + 1) * tvDist μ₀ (π 0) + δ * (1 - ρ ^ (t + 1)) / (1 - ρ) := by
-        field_simp [hDen]
-        ring
-      change tvDist (pushKernel (K t) (evolveNonstat K μ₀ t)) (π (t + 1)) ≤ _
-      linarith
+    let P := fun n => detProcess (pushKernel (K n))
+    have stepBound (n : ℕ) (μ : FinDist α) :
+        tvDist (pushKernel (K n) μ) (π (n + 1)) ≤ ρ * tvDist μ (π n) + δ := by
+      have h := tvDistPushKernelDobrushin (K n) (hDob n) μ (π n)
+      rw [hFix n] at h
+      exact (tvDistTriangle _ (π n) _).trans (add_le_add h ((tvDistSymm _ _).trans_le (hDrift n)))
+    have bound := Dao.Analysis.AffineEnvelope.affineEnvelopeRun P (fun n μ => tvDist μ (π n)) hρ0
+      (fun n μ _ μ' step => (show μ' = pushKernel (K n) μ from step).symm ▸ stepBound n μ)
+      (evolveNonstat K μ₀) (fun _ => ()) (fun _ => rfl) t
+    have sumEq := (eq_div_iff (sub_pos.mpr hρ1).ne').mpr (geom_sum_mul_neg ρ t)
+    simpa only [evolveNonstat, sumEq, mul_div_assoc'] using bound
 
 /-! ## 4. Discrete Grönwall Product Inequality -/
 

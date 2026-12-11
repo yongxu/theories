@@ -3,6 +3,7 @@ import Dao.Core.Unfolding
 import Dao.Core.Observation
 import Dao.Core.Persistence
 import Dao.Core.Composition
+import Dao.Analysis.AffineEnvelope
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Real.Sqrt
 import Mathlib.Data.Real.Archimedean
@@ -788,21 +789,15 @@ theorem WillemsDissipative.storageExpDecayRun {X : Type u} {U : Type v} {Y : Typ
     (hγ1 : γ ≤ 1)
     (hDecay : ∀ x u, allowed x u → C.supplyRate u (C.out x u) ≤ -γ * C.storage x)
     (r : Run (C.toProcess allowed)) :
-    ∀ n : Nat, C.storage (r.state n) ≤ (1 - γ) ^ n * C.storage (r.state 0)
-  | 0 => by simp
-  | n + 1 => by
-    have ih := C.storageExpDecayRun hγ1 hDecay r n
-    have hstep := C.dissipative (r.state n) (r.act n) (r.state (n + 1)) (r.step n).2
-    have hdec := hDecay (r.state n) (r.act n) (r.step n).1
-    have h1 : C.storage (r.state (n + 1)) ≤ (1 - γ) * C.storage (r.state n) := by linarith
-    have hOneMinusNonneg : 0 ≤ 1 - γ := sub_nonneg.mpr hγ1
-    calc C.storage (r.state (n + 1))
-        ≤ (1 - γ) * C.storage (r.state n) := h1
-      _ ≤ (1 - γ) * ((1 - γ) ^ n * C.storage (r.state 0)) :=
-          mul_le_mul_of_nonneg_left ih hOneMinusNonneg
-      _ = (1 - γ) ^ (n + 1) * C.storage (r.state 0) := by
-          rw [pow_succ']
-          ring
+    ∀ n : Nat, C.storage (r.state n) ≤ (1 - γ) ^ n * C.storage (r.state 0) := by
+  intro n
+  apply Dao.Analysis.AffineEnvelope.geometricEnvelopeRun (fun _ => C.toProcess allowed)
+    (fun _ => C.storage) (sub_nonneg.mpr hγ1) _ r.state r.act r.step n
+  intro _ x u x' step
+  have hdiss := C.dissipative x u x' step.2
+  have hsupply := hDecay x u step.1
+  change C.storage x' ≤ (1 - γ) * C.storage x
+  linarith
 
 /-- Finite cyclic interconnection of `WillemsDissipative` components with neutral weighted supply. -/
 structure CyclicNetwork (ι : Type q) [Fintype ι] where
