@@ -755,7 +755,28 @@ fn pat_mentions_meta(t: &Term, depth: u32, num_metas: usize) -> bool {
     }
 }
 
+/// `true` iff `t` mentions one of the `d` innermost bound variables (`Var(0..d)` at the top).
+fn mentions_bound_below(t: &Term, d: u32) -> bool {
+    fn go(t: &Term, under: u32, d: u32) -> bool {
+        match t {
+            Term::Var(i) => *i >= under && *i < under + d,
+            Term::Sort(_) | Term::Const(..) => false,
+            Term::Pi { dom, cod: body, .. } | Term::Lam { dom, body, .. } => {
+                go(dom, under, d) || go(body, under + 1, d)
+            }
+            Term::App(f, a) => go(f, under, d) || go(a, under, d),
+            Term::Let { dom, val, body } => go(dom, under, d) || go(val, under, d) || go(body, under + 1, d),
+            Term::Quote { inner, .. } => go(inner, under, d),
+        }
+    }
+    go(t, 0, d)
+}
+
 /// First-order unification of a pattern term (under `num_metas` outer vars) against a concrete term.
+/// `ctx` is the goal context extended by the `depth` binders both sides share; metas live in the
+/// goal context, so a meta met under them is assigned the actual term lowered out of the binders,
+/// and fails if that term mentions one of them (no higher-order unification).
+#[allow(clippy::too_many_arguments)]
 fn unify_pattern(
     env: &Env,
     ctx: &[LocalEntry],
@@ -771,13 +792,19 @@ fn unify_pattern(
             let meta_rev = (*i - depth) as usize;
             if meta_rev < num_metas {
                 let meta_idx = num_metas - 1 - meta_rev;
-                if depth == 0 {
-                    if let Some(ref existing) = metas[meta_idx] {
-                        return Ok(is_def_eq_with_ctx(env, ctx, existing, actual, budget)?);
-                    }
-                    metas[meta_idx] = Some(actual.clone());
-                    return Ok(true);
+                if let Some(ref existing) = metas[meta_idx] {
+                    let existing = existing.shift(depth, 0, budget)?;
+                    return Ok(is_def_eq_with_ctx(env, ctx, &existing, actual, budget)?);
                 }
+                if mentions_bound_below(actual, depth) {
+                    return Ok(false);
+                }
+                let mut low = actual.clone();
+                for _ in 0..depth {
+                    low = low.subst_var(0, &Term::Sort(Level::Zero), budget)?;
+                }
+                metas[meta_idx] = Some(low);
+                return Ok(true);
             }
         }
     }
@@ -796,7 +823,12 @@ fn unify_pattern(
         }
         return Ok(true);
     }
-    if let (Term::Pi { dom: pd, cod: pc, .. }, Term::Pi { dom: ad, cod: ac, .. }) = (pat, actual) {
+    let binders = match (pat, actual) {
+        (Term::Pi { dom: pd, cod: pc, .. }, Term::Pi { dom: ad, cod: ac, .. })
+        | (Term::Lam { dom: pd, body: pc, .. }, Term::Lam { dom: ad, body: ac, .. }) => Some((pd, pc, ad, ac)),
+        _ => None,
+    };
+    if let Some((pd, pc, ad, ac)) = binders {
         if unify_pattern(env, ctx, pd, depth, num_metas, ad, metas, budget)? {
             let mut ext = ctx.to_vec();
             ext.push(LocalEntry {
@@ -843,7 +875,49 @@ fn mentions_unassigned_meta(t: &Term, depth: u32, metas: &[Option<Term>]) -> boo
     }
 }
 
+/// A proof of `expected_concl` from `head_term : head_ty` by instantiating `head_ty`'s binders.
+/// The whole target is matched first (partial peeling against a Π suffix); failing that, the
+/// target's leading binder (`凡`, `若…则`, `非`) is introduced and the body proved under it, so a
+/// binder may be instantiated by a term that mentions the target's own bound variable.
 fn try_instantiate_to(
+    env: &Env,
+    goal: &Goal,
+    head_term: Term,
+    head_ty: &Term,
+    expected_concl: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    if let Some(t) = instantiate_whole(env, goal, head_term.clone(), head_ty, expected_concl, budget)? {
+        return Ok(Some(t));
+    }
+    let kctx = goal.kernel_ctx();
+    let Term::Pi { role, dom, cod } = whnf_with_ctx(env, &kctx, expected_concl, budget)? else {
+        return Ok(None);
+    };
+    let mut ctx = goal.ctx.clone();
+    ctx.push(NamedEntry {
+        name: String::new(),
+        role,
+        entry: LocalEntry {
+            ty: dom.as_ref().clone(),
+            val: None,
+        },
+    });
+    let inner = Goal { ctx, target: cod.as_ref().clone() };
+    let body = try_instantiate_to(
+        env,
+        &inner,
+        head_term.shift(1, 0, budget)?,
+        &head_ty.shift(1, 0, budget)?,
+        &cod,
+        budget,
+    )?;
+    Ok(body.map(|b| Term::lam(role, *dom, b)))
+}
+
+/// `try_instantiate_to` without binder introduction: `head_ty` itself, or its Π-suffix after
+/// `k` peeled binders, matched against the whole of `expected_concl`.
+fn instantiate_whole(
     env: &Env,
     goal: &Goal,
     head_term: Term,

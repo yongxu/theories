@@ -1011,11 +1011,11 @@ fn corpus_c27_to_c30_decode_dgoal_v2() {
     assert_eq!(rep.all_goal_v2_bytes, again.all_goal_v2_bytes);
 
     // C30 (setoid 易 along 整数/有理 equations — under casts, 立定曰 functions, recursions,
-    // 导, 或, 有, 凡 — and 非 by citation): twenty-one root theorems.
+    // 导, 或, 有, 凡 — and 非 by citation): twenty-two root theorems.
     let c30 = read_corpus("30_cross_file_setoid_rewrite_and_negation.wen4");
     let rep30 = decode_wen4_module_with_resolver(&c30, &wenli_resolver()).unwrap();
     assert_eq!(rep30.imported_modules, vec![WENLI_LIB.to_string()]);
-    assert_eq!(rep30.all_goal_v2_bytes.len(), 21);
+    assert_eq!(rep30.all_goal_v2_bytes.len(), 22);
     assert!(rep30.wall_taint.is_pure_s1());
     assert!(rep30.all_goal_frames.iter().all(|(_, f)| f.root_id > lib_max));
     assert_eq!(decode_wen4_module(&c30).unwrap_err().code, "E-WEN4-IMPORT-NOT-FOUND");

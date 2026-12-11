@@ -2056,7 +2056,7 @@ fn c30_setoid_rewrite_and_negation_corpus_verify_and_lean_0ax() {
     let lib_src = read_wen_lib(WENLI_LIB);
     let lib = elaborate_wen4_module_with_resolver(&lib_src, &er).unwrap();
     let c30 = load_corpus("30_cross_file_setoid_rewrite_and_negation.wen4");
-    let rep = assert_cross_crate_verified("c30", &c30, &er, &gr, 21);
+    let rep = assert_cross_crate_verified("c30", &c30, &er, &gr, 22);
     assert_eq!(rep.imported_modules, vec![WENLI_LIB.to_string()]);
     let lib_id = |name: &str| lib.theorems.iter().find(|t| t.name == name).unwrap().root_id;
     for (root_thm, cited) in [
@@ -2067,6 +2067,7 @@ fn c30_setoid_rewrite_and_negation_corpus_verify_and_lean_0ax() {
         ("消负于积", "整数消负"),
         ("加零于界", "整数加零"),
         ("正移倒于积", "有理正移倒"),
+        ("凡中严进", "整数严进"),
     ] {
         let thm = rep.theorems.iter().find(|t| t.name == root_thm).unwrap();
         let cited_decl = format!("w4_thm_{}", lib_id(cited));
@@ -2263,4 +2264,77 @@ fn setoid_rewrite_false_statements_in_each_new_shape_rejected() {
     ] {
         assert_eq!(code(src), expected, "{label}");
     }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Citation under the target's binders: `由X得C` / `由X。` introduce `C`'s leading `凡` / `若…则`
+// when the cited statement does not match `C` whole, and a meta met under shared binders (`凡`,
+// `有`) takes the matching term lowered out of them; a term that needs a bound variable fails.
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn citation_under_target_binders_positive() {
+    let (er, gr) = wenli_resolvers();
+    // 有理: first binder by an outer variable and the second by the bound one; the reverse order;
+    // a binder given a compound term in the bound variable; an implication under the `凡`; a
+    // meta under `有` (and under `凡` then `有`). 整数: both orders. 自然数: `凡` then `有`.
+    let src = "立律曰加交：凡甲、乙属有理，甲益乙同乙益甲。\n\
+               证：算得甲益乙同乙益甲。毕。\n\
+               立律曰外定内交：凡丙属有理，若零严不及丙则凡丁属有理，丙益丁同丁益丙。\n\
+               证：由加交得「凡丁属有理，丙益丁同丁益丙」。毕。\n\
+               立律曰内定外交：凡丙属有理，若零严不及丙则凡丁属有理，丁益丙同丙益丁。\n\
+               证：由加交。毕。\n\
+               立律曰项交：凡丙属有理，若零严不及丙则凡丁属有理，「丁益一」益丙同丙益「丁益一」。\n\
+               证：由加交得「凡丁属有理，「丁益一」益丙同丙益「丁益一」」。毕。\n\
+               立律曰界移：凡甲、乙、丙属有理，若甲不逾乙则甲益丙不逾乙益丙。\n\
+               证：算得甲益丙不逾乙益丙。毕。\n\
+               立律曰界下移：凡丙属有理，若零严不及丙则凡丁属有理，若丁不逾丙则丁益一不逾丙益一。\n\
+               证：由界移。毕。\n\
+               立律曰有后：凡甲属有理，有乙属有理，使乙同甲益一。\n\
+               证：取乙同甲益一，得自同。毕。\n\
+               立律曰有下：凡丙属有理，若零严不及丙则有乙属有理，使乙同「丙乘丙」益一。\n\
+               证：由有后。毕。\n\
+               立律曰凡有：凡丙属有理，若零严不及丙则凡丁属有理，有乙属有理，使乙同「丁益丙」益一。\n\
+               证：由有后得「凡丁属有理，有乙属有理，使乙同「丁益丙」益一」。毕。\n\
+               立律曰整加交：凡甲、乙属整数，甲益乙同乙益甲。\n\
+               证：算得甲益乙同乙益甲。毕。\n\
+               立律曰整外定内交：凡丙属整数，若零严不及丙则凡丁属整数，丙益丁同丁益丙。\n\
+               证：由整加交。毕。\n\
+               立律曰整内定外交：凡丙属整数，若零严不及丙则凡丁属整数，丁益丙同丙益丁。\n\
+               证：由整加交得「凡丁属整数，丁益丙同丙益丁」。毕。\n\
+               立律曰自有后：凡甲属自然数，有乙属自然数，使乙同甲益一。\n\
+               证：取乙同甲益一，得自同。毕。\n\
+               立律曰自凡有：凡丙属自然数，若零严不及丙则凡丁属自然数，有乙属自然数，使乙同「丁益丙」益一。\n\
+               证：由自有后。毕。";
+    assert_cross_crate_verified("citation_under_binders", src, &er, &gr, 14);
+}
+
+#[test]
+fn citation_under_target_binders_fail_closed() {
+    let (er, _) = wenli_resolvers();
+    let code = |src: &str| elaborate_wen4_module_with_resolver(src, &er).unwrap_err().code;
+    // A false conclusion under the `凡`: no instance of 加交 says `丙益丁同丁`.
+    assert_eq!(
+        code(
+            "立律曰加交：凡甲、乙属有理，甲益乙同乙益甲。\n证：算得甲益乙同乙益甲。毕。\n\
+             立律曰伪：凡丙属有理，若零严不及丙则凡丁属有理，丙益丁同丁。\n证：由加交。毕。"
+        ),
+        "E-WEN4-TACTIC-APPLY-FAIL"
+    );
+    // True, but 存常's 甲 would have to be the `有`-bound 乙 itself (a variable escaping its scope).
+    assert_eq!(
+        code(
+            "立律曰存常：凡甲属有理，有乙属有理，使乙同甲。\n证：取乙同甲，得自同。毕。\n\
+             立律曰逃：凡丙属有理，若零严不及丙则有乙属有理，使乙同乙。\n证：由存常。毕。"
+        ),
+        "E-WEN4-TACTIC-APPLY-FAIL"
+    );
+    // Under `凡` then `有`: 甲 would be 乙益丁, which mentions the `有`-bound 乙.
+    assert_eq!(
+        code(
+            "立律曰存常：凡甲属有理，有乙属有理，使乙同甲。\n证：取乙同甲，得自同。毕。\n\
+             立律曰凡逃：凡丙属有理，若零严不及丙则凡丁属有理，有乙属有理，使乙同乙益丁。\n证：由存常。毕。"
+        ),
+        "E-WEN4-TACTIC-APPLY-FAIL"
+    );
 }
