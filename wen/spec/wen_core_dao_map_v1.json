@@ -23,7 +23,7 @@
     "Firewalls: 验不推常|finite_prefix_not_entails mirrors Dao.Core.Boundaries.soundPrefixMonitorPassesBad (relation variant) and 独不推义|param_indep_not_entails mirrors Dao.Core.Boundaries.ParamIndep.notEntails (relation stronger). Both currently carry a wall taint in Wen-Core (验 and 愿) and are excluded from the Lean export; they are to be made pure in a following change. Review §3.2: the Core 验 ⊭ statement lacks half of what is told, and the sharp 独 ⊭ statement is ParamIndep.entailsIffUniversal (no Wen law mirrors it).",
     "Private Lean declarations (cannot be named from a bridge file outside their module): 帧耗下界|uniform_frame_upkeep_le_total -> Dao.Core.ScaleUnit.uniformFrameUpkeepLeTotal; 账并秩升|ledger_join_core_rank_monotone -> Dao.Core.ScaleUnit.forkJoinRankMonotone; 歧溢右吸|amb_overflow_absorbs_right -> Dao.Core.ScaleUnit.ambBindRightOverflowList; 首位在内|first_pos_lt_of_mem -> Dao.Core.AttentionAndCompression.firstPos_lt_of_mem; 首位定元|first_pos_injective_on_mem -> Dao.Core.AttentionAndCompression.nthEq_of_firstPos; 覆漏和|covered_add_uncovered -> Dao.Core.AttentionAndCompression.countCovered_add_uncovered; 覆空零|covered_nil_zero -> Dao.Core.AttentionAndCompression.countCovered_nil; 覆接界|covered_cons_aux -> Dao.Core.AttentionAndCompression.countCovered_cons_aux; 覆不逾长|covered_le_length -> Dao.Core.AttentionAndCompression.countCovered_le_length; 冻慢恒|frozen_slow_constant -> Dao.Core.AdaptiveHorizons.frozenSlowOrbit_invariants; 顺链至|follow_chain_good -> Dao.Core.AdaptiveHorizons.followHops_chainGood; 断链前|follow_chain_bad_le -> Dao.Core.AdaptiveHorizons.followHops_chainBad_le; 两倍加|two_mul_eq_add -> Dao.Learning.RelationalGenesis.natTwoMul; 纯链幂界|pure_chain_pow2_le -> Dao.Learning.RelationalGenesis.pureChainPow2Le; 范夹界|norm_clamp_bounds -> Dao.Learning.RelationalGenesis.normClampBounds; 残差史长|residual_history_grows -> Dao.Learning.RelationalGenesis.unboundedResHistoryGe; 无锚伴史|unanchored_partner_history -> Dao.Learning.RelationalGenesis.unanchoredPartnerEq; 锚步保守|anchored_step_preserves_guard -> Dao.Learning.RelationalGenesis.anchoredDetPreservesGuard.",
     "C1-NAT: only the Wen Nat laws whose English names match a Dao.Core.Arithmetic theorem were compared (8 entries); other C1-NAT facts may coincide with Arithmetic lemmas under other names and were not searched. C1-INT-RAT: its laws are over Wen's pair-encoded Int and Rat and have no Dao mother theorem (as the lane reported); name coincidences (Arithmetic.intAddComm, intAddAssoc on Lean Int; RelationalGenesis private Int lemmas; Analysis.RationalIntervalSlice.intervalAddSound over ℝ with Mathlib) are on different carriers and are not mapped.",
-    "Anchors in wen/spec/compression_tree_v1.json with no Wen-Core mirror law: Observation.realizedQuotientExistsIff (C2-HORIZON), Persistence.lateMarginBreach and ScaleUnit.ziDiscreteUnfedExhausts (C2-PERSIST), Openness.endogenousSigmaGenesis as a theorem (C2-OPEN; it is a def), CoproductAndCovering.rankedExecPromotesToTotal (K0-WALL), DifferentialRing.symDerivEqDualEval and diffDomainGuardBlocksZeroLn (C1-INT-RAT), GroupFactorization.equivHomFactorizesGuiQiShu (C2-ISO). 'Wen4TraceSoundness' (C3-LIN, C3-TUI anchors) is not a Dao constant; its theorems live in wen/proofs/Wen4TraceSoundness.lean.",
+    "Anchors in wen/spec/compression_tree_v1.json with no Wen-Core mirror law: Observation.realizedQuotientExistsIff (C2-HORIZON), Persistence.lateMarginBreach and ScaleUnit.ziDiscreteUnfedExhausts (C2-PERSIST), Openness.endogenousSigmaGenesis as a theorem (C2-OPEN; it is a def), CoproductAndCovering.rankedExecPromotesToTotal (K0-WALL), DifferentialRing.symDerivEqDualEval and diffDomainGuardBlocksZeroLn (C1-INT-RAT), GroupFactorization.equivHomFactorizesGuiQiShu (C2-ISO). 'Wen4TraceSoundness' (C3-LIN, C3-TUI anchors) is not a Dao constant; its theorems live in the standalone Wen4TraceSoundness proof file under wen/proofs.",
     "Flags used: spliced_conjunction (§3.3), duplicate_of:<Dao name> (§3.4, §8.9; for crossContextScalarCollapseRefutesHarmony, reports/03 F1), near_tautology (reports/01 item 4, §10.3), weaker_than_name (§3.2, §8.9), dead_hypothesis (§3.2: openLocusNotSilentUpgrade's _hOpen is unused). nat_fact_not_mother_law and boundary_copy apply to no entry: no Wen law mirrors lateMarginBreach, and Wen-Core ports no per-module boundary copy."
   ],
   "entries": [
@@ -2225,7 +2225,7 @@
       "wen_en": "lin_rollback_restores_snapshot",
       "contract": "C3-LIN",
       "module": "03_c3_compression_and_iso.wenc",
-      "reason": "C3-LIN's interface names linRollbackRestoresSnapshot, which exists only in wen/proofs/Wen4TraceSoundness.lean, outside formal/Dao.",
+      "reason": "C3-LIN's interface names linRollbackRestoresSnapshot, which exists only in the standalone Wen4TraceSoundness proof file under wen/proofs, outside formal/Dao.",
       "review_flags": []
     },
     {
@@ -2233,7 +2233,7 @@
       "wen_en": "retire_no_false_contradiction",
       "contract": "C3-TUI",
       "module": "03_c3_compression_and_iso.wenc",
-      "reason": "C3-TUI's interface names retireWitnessNoFalseContradiction, which exists only in wen/proofs/Wen4TraceSoundness.lean, outside formal/Dao.",
+      "reason": "C3-TUI's interface names retireWitnessNoFalseContradiction, which exists only in the standalone Wen4TraceSoundness proof file under wen/proofs, outside formal/Dao.",
       "review_flags": []
     }
   ]
