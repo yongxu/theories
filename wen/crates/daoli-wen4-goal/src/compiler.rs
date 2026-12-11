@@ -25,8 +25,9 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo,
-    DepFnInfo, DepRecordInfo, DepRegistry,
+    check_zero_denom_literal, ill_typed_detail, is_builtin_carrier,
+    lower_dep_fn_def, read_statement, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
+    DepRegistry, StatementReading,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
@@ -1072,28 +1073,6 @@ impl GoalCompiler {
                 && self.records.contains_key(&params[0].1)
             {
                 cid = self.try_register_binary_record_pred(&params[0], &params[1], b)?;
-            } else if params.len() == 1 && params[0].1 == "自然数" && b.contains("同零") {
-                let id = self.alloc_id();
-                self.env.add_decl(
-                    DeclInputV2::Def {
-                        id,
-                        name: format!("w4_nat_pred_{}", id),
-                        level_params: 0,
-                        level_constraints: vec![],
-                        taint: WallTaint::pure_s1(),
-                        precond: PrecondHeader::top(),
-                        stratum: None,
-                        ty: Term::pi(RoleSlot::Value, nat(), Term::prop()),
-                        val: Term::lam(
-                            RoleSlot::Value,
-                            nat(),
-                            eq_ty(Level::one(), nat(), Term::Var(0), zero()),
-                        ),
-                        transparent: true,
-                    },
-                    &mut self.budget,
-                )?;
-                cid = Some(id);
             } else {
                 cid = self.try_register_diff_fn_def(&name, &params, b)?;
                 if cid.is_none() {
@@ -1103,6 +1082,7 @@ impl GoalCompiler {
                         adts: &dep_adts,
                         dep_fns: &self.dep_fns,
                         nat_preds: &dep_preds,
+                        lax: false,
                     };
                     if let Some((fn_ty, fn_val, ret_ty_name, ret_ty)) =
                         lower_dep_fn_def(&name, &params, explicit_ty.as_deref(), b, &reg)?
@@ -2351,7 +2331,9 @@ impl GoalCompiler {
         // 0b. Unary Nat predicate call `<def>于零`
         if binders.iter().all(|(_, d)| d == "自然数") {
             if let Some((_, def_info)) = self.defs.iter().find(|(k, d)| {
-                d.cid.is_some() && body == format!("{}于零", k)
+                d.cid.is_some()
+                    && body == format!("{}于零", k)
+                    && !self.dep_fns.iter().any(|f| f.name == **k && f.ret_ty == Term::prop())
             }) {
                 let cid = def_info.cid.unwrap();
                 let inner = Term::app(Term::const_simple(cid), zero());
@@ -2431,16 +2413,10 @@ impl GoalCompiler {
                         || body.contains("分之")
                         || body.contains('负')
                         || body.contains('倒')
-                        || body.contains('除'))));
+                        || body.contains('除')
+                        || body.contains('幂'))));
         if allow_0g {
-            let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
-            let reg = DepRegistry {
-                records: &dep_recs,
-                adts: &dep_adts,
-                dep_fns: &self.dep_fns,
-                nat_preds: &dep_preds,
-            };
-            if let Some(dep_ty) = try_lower_dep_goal(binders, body, &reg) {
+            if let StatementReading::Typed(dep_ty) = self.read_statement_here(binders, body) {
                 return Ok(Some(self.wrap_concrete_binders(binders, dep_ty)));
             }
         }
@@ -2703,23 +2679,64 @@ impl GoalCompiler {
         None
     }
 
+    /// Read a statement against the typed language (see `dep_expr::read_statement`).
+    fn read_statement_here(&self, binders: &[(String, String)], body: &str) -> StatementReading {
+        let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+        let reg = DepRegistry {
+            records: &dep_recs,
+            adts: &dep_adts,
+            dep_fns: &self.dep_fns,
+            nat_preds: &dep_preds,
+            lax: false,
+        };
+        read_statement(binders, body.trim().trim_matches('，').trim_matches('。'), &reg)
+    }
+
     fn build_m3_relational_goal_type(
         &self,
         goal_clause: &str,
         binders: &[(String, String)],
         body: &str,
     ) -> Result<Term, Wen4GoalError> {
-        // Fail closed on unanchored bare claims with zero module declarations and zero binders!
-        let has_module_context = !self.records.is_empty()
+        // The relational skeleton is only for statements outside the typed language. A
+        // statement that is a typed formula is lowered to what it says; one that is a formula
+        // only when carriers are ignored is a type error.
+        match self.read_statement_here(binders, body) {
+            StatementReading::Typed(dep_ty) => {
+                return Ok(self.wrap_concrete_binders(binders, dep_ty));
+            }
+            StatementReading::IllTyped => {
+                let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+                let reg = DepRegistry {
+                    records: &dep_recs,
+                    adts: &dep_adts,
+                    dep_fns: &self.dep_fns,
+                    nat_preds: &dep_preds,
+                    lax: false,
+                };
+                let body = body.trim().trim_matches('，').trim_matches('。');
+                return Err(Wen4GoalError::new(
+                    "E-TYPE-MISMATCH",
+                    ill_typed_detail(binders, body, &reg),
+                ));
+            }
+            _ => {}
+        }
+        // A skeleton is about declared relational vocabulary: a record, type, untyped
+        // definition, morphism, domain, seam, or a binder over an undeclared carrier.
+        let has_relational_vocabulary = !self.records.is_empty()
             || !self.adts.is_empty()
-            || !self.defs.is_empty()
+            || self.defs.keys().any(|k| !self.dep_fns.iter().any(|f| f.name == *k))
             || !self.morphisms.is_empty()
             || !self.poly_domains.is_empty()
             || !self.universe_header.quote_seams.is_empty();
-        if !has_module_context && binders.is_empty() {
+        if !has_relational_vocabulary && binders.iter().all(|(_, d)| is_builtin_carrier(d)) {
             return Err(Wen4GoalError::new(
                 "E-WEN4-UNPROVABLE-GOAL",
-                format!("unanchored goal '{}' has no declared carrier or relation", goal_clause),
+                format!(
+                    "unanchored goal '{}' does not lower: not a typed formula, and no declared carrier or relation to state it over",
+                    goal_clause
+                ),
             ));
         }
 

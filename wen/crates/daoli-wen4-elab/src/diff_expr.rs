@@ -1933,6 +1933,18 @@ fn term_to_poly_expr(
                     return Ok(acc);
                 }
             }
+            // Symbolic exponent: one ι-step of `dpow` (`b^0 ≡ 1`, `b^(succ e) ≡ b^e * b`) when the
+            // exponent is visibly `0` / `succ _` (also through `dadd _ <succ …>`); else an atom.
+            match nat_exp_head(exp).filter(|_| decompose_ground_lit(exp).is_none()) {
+                Some(None) => return Ok(PolyExpr::Lit(1)),
+                Some(Some(prev)) => {
+                    let prev_pow = apps(Term::const_simple(CID_DPOW), vec![(*base).clone(), prev]);
+                    let pp = term_to_poly_expr(env, ctx, &prev_pow, atoms, keep_var_den, budget, depth + 1)?;
+                    let bp = term_to_poly_expr(env, ctx, base, atoms, keep_var_den, budget, depth + 1)?;
+                    return Ok(PolyExpr::Mul(Box::new(pp), Box::new(bp)));
+                }
+                None => {}
+            }
             let idx = intern_atom(env, ctx, atoms, &head_term, budget)?;
             Ok(PolyExpr::Var(idx))
         }
@@ -1940,6 +1952,22 @@ fn term_to_poly_expr(
             let idx = intern_atom(env, ctx, atoms, &head_term, budget)?;
             Ok(PolyExpr::Var(idx))
         }
+    }
+}
+
+/// Syntactic constructor view of a `DNat` exponent: `Some(None)` for `0`, `Some(Some(p))` for a
+/// term definitionally `succ p` (`succ p`, or `dadd a b` with `b` itself `0` / `succ _`, since
+/// `dadd` recurses on its right argument); `None` when the head is stuck (a variable, …).
+pub(crate) fn nat_exp_head(t: &Term) -> Option<Option<Term>> {
+    let (hd, args) = t.collect_app_spine();
+    match (hd, args.as_slice()) {
+        (Term::Const(CID_ZERO, _), []) => Some(None),
+        (Term::Const(CID_SUCC, _), [a]) => Some(Some((*a).clone())),
+        (Term::Const(CID_ADD, _), [a, b]) => match nat_exp_head(b)? {
+            None => nat_exp_head(a),
+            Some(c) => Some(Some(apps(Term::const_simple(CID_ADD), vec![(*a).clone(), c]))),
+        },
+        _ => None,
     }
 }
 

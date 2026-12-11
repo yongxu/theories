@@ -33,8 +33,9 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal, DepAdtCtor, DepAdtInfo,
-    DepFnInfo, DepRecordInfo, DepRegistry,
+    check_zero_denom_literal, ill_typed_detail, is_builtin_carrier,
+    lower_dep_fn_def, read_statement, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
+    DepRegistry, StatementReading,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
@@ -1275,25 +1276,6 @@ impl Elaborator {
                 cid = self.try_elaborate_record_pred_def(&name, &params[0], b)?;
             } else if params.len() == 2 && params[0].1 == params[1].1 && self.records.contains_key(&params[0].1) {
                 cid = self.try_elaborate_binary_record_pred_def(&name, &params[0], &params[1], b)?;
-            } else if params.len() == 1 && params[0].1 == "自然数" && b.contains("同零") {
-                let id = self.alloc_id();
-                self.push_checked(DeclInputV2::Def {
-                    id,
-                    name: format!("w4_nat_pred_{}", id),
-                    level_params: 0,
-                    level_constraints: vec![],
-                    taint: WallTaint::pure_s1(),
-                    precond: PrecondHeader::top(),
-                    stratum: None,
-                    ty: Term::pi(RoleSlot::Value, nat(), Term::prop()),
-                    val: Term::lam(
-                        RoleSlot::Value,
-                        nat(),
-                        eq_ty(Level::one(), nat(), Term::Var(0), zero()),
-                    ),
-                    transparent: true,
-                })?;
-                cid = Some(id);
             } else {
                 cid = self.try_elaborate_diff_fn_def(&name, &params, b)?;
                 if cid.is_none() {
@@ -1303,6 +1285,7 @@ impl Elaborator {
                         adts: &dep_adts,
                         dep_fns: &self.dep_fns,
                         nat_preds: &dep_preds,
+                        lax: false,
                     };
                     if let Some((fn_ty, fn_val, ret_ty_name, ret_ty)) =
                         lower_dep_fn_def(&name, &params, explicit_ty.as_deref(), b, &reg)?
@@ -3641,7 +3624,9 @@ impl Elaborator {
         // 0b. Unary Nat predicate call `<def>于零`
         if binders.iter().all(|(_, d)| d == "自然数") {
             if let Some((_, def_info)) = self.defs.iter().find(|(k, d)| {
-                d.cid.is_some() && body == format!("{}于零", k)
+                d.cid.is_some()
+                    && body == format!("{}于零", k)
+                    && !self.dep_fns.iter().any(|f| f.name == **k && f.ret_ty == Term::prop())
             }) {
                 let cid = def_info.cid.unwrap();
                 let ty = self.wrap_concrete_binders_pi(
@@ -3766,48 +3751,11 @@ impl Elaborator {
                         || body.contains("分之")
                         || body.contains('负')
                         || body.contains('倒')
-                        || body.contains('除'))));
+                        || body.contains('除')
+                        || body.contains('幂'))));
         if allow_0g {
-            let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
-            let maybe_dep_ty = {
-                let reg = DepRegistry {
-                    records: &dep_recs,
-                    adts: &dep_adts,
-                    dep_fns: &self.dep_fns,
-                    nat_preds: &dep_preds,
-                };
-                try_lower_dep_goal(binders, body, &reg)
-            };
-            if let Some(dep_ty) = maybe_dep_ty {
-                let full_ty = self.wrap_concrete_binders_pi(binders, dep_ty);
-                if goal_or_steps_need_srat_lemmas(&full_ty, steps) {
-                    self.ensure_srat_lemmas()?;
-                }
-                let reg = DepRegistry {
-                    records: &dep_recs,
-                    adts: &dep_adts,
-                    dep_fns: &self.dep_fns,
-                    nat_preds: &dep_preds,
-                };
-                let prior_thms: Vec<PriorTheorem<'_>> = self
-                    .theorems
-                    .iter()
-                    .map(|t| PriorTheorem {
-                        name: t.name.as_str(),
-                        cid: t.root_id,
-                        ty: &t.goal_frame.expected_ty,
-                    })
-                    .collect();
-                let full_proof = prove_with_tactics(
-                    &self.env,
-                    &reg,
-                    &prior_thms,
-                    binders,
-                    &full_ty,
-                    steps,
-                    &mut self.budget,
-                )?;
-                return Ok(Some((full_ty, full_proof)));
+            if let StatementReading::Typed(dep_ty) = self.read_statement_here(binders, body) {
+                return self.prove_typed_statement(binders, dep_ty, steps).map(Some);
             }
         }
 
@@ -4268,8 +4216,75 @@ impl Elaborator {
         Ok(None)
     }
 
+    /// Prove a statement lowered as a typed formula (Route 0g, or one the relational gate
+    /// found typed): `∀ binders, dep_ty` by the tactic engine over the proof steps.
+    fn prove_typed_statement(
+        &mut self,
+        binders: &[(String, String)],
+        dep_ty: Term,
+        steps: &[ProofStep],
+    ) -> Result<(Term, Term), Wen4ElabError> {
+        let full_ty = self.wrap_concrete_binders_pi(binders, dep_ty);
+        if goal_or_steps_need_srat_lemmas(&full_ty, steps) {
+            self.ensure_srat_lemmas()?;
+        }
+        let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+        let reg = DepRegistry {
+            records: &dep_recs,
+            adts: &dep_adts,
+            dep_fns: &self.dep_fns,
+            nat_preds: &dep_preds,
+            lax: false,
+        };
+        let prior_thms: Vec<PriorTheorem<'_>> = self
+            .theorems
+            .iter()
+            .map(|t| PriorTheorem {
+                name: t.name.as_str(),
+                cid: t.root_id,
+                ty: &t.goal_frame.expected_ty,
+            })
+            .collect();
+        let full_proof = prove_with_tactics(
+            &self.env,
+            &reg,
+            &prior_thms,
+            binders,
+            &full_ty,
+            steps,
+            &mut self.budget,
+        )?;
+        Ok((full_ty, full_proof))
+    }
+
+    /// Detail for a statement the relational gate found ill-typed (same text in both crates).
+    fn ill_typed_detail_here(&self, binders: &[(String, String)], body: &str) -> String {
+        let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+        let reg = DepRegistry {
+            records: &dep_recs,
+            adts: &dep_adts,
+            dep_fns: &self.dep_fns,
+            nat_preds: &dep_preds,
+            lax: false,
+        };
+        ill_typed_detail(binders, body.trim().trim_matches('，').trim_matches('。'), &reg)
+    }
+
+    /// Read a statement against the typed language (see `dep_expr::read_statement`).
+    fn read_statement_here(&self, binders: &[(String, String)], body: &str) -> StatementReading {
+        let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+        let reg = DepRegistry {
+            records: &dep_recs,
+            adts: &dep_adts,
+            dep_fns: &self.dep_fns,
+            nat_preds: &dep_preds,
+            lax: false,
+        };
+        read_statement(binders, body.trim().trim_matches('，').trim_matches('。'), &reg)
+    }
+
     fn synthesize_m3_relational_theorem(
-        &self,
+        &mut self,
         thm_name: &str,
         goal_clause: &str,
         _proof_clause: &str,
@@ -4283,17 +4298,34 @@ impl Elaborator {
                 format!("theorem '{}' has zero proof steps", thm_name),
             ));
         }
-        let has_module_context = !self.records.is_empty()
+        // The relational skeleton is only for statements outside the typed language. A
+        // statement that is a typed formula is lowered to what it says (and proved); one that
+        // is a formula only when carriers are ignored is a type error.
+        match self.read_statement_here(binders, body) {
+            StatementReading::Typed(dep_ty) => {
+                return self.prove_typed_statement(binders, dep_ty, steps);
+            }
+            StatementReading::IllTyped => {
+                return Err(Wen4ElabError::new(
+                    "E-TYPE-MISMATCH",
+                    format!("theorem '{}': {}", thm_name, self.ill_typed_detail_here(binders, body)),
+                ));
+            }
+            _ => {}
+        }
+        // A skeleton is about declared relational vocabulary: a record, type, untyped
+        // definition, morphism, domain, seam, or a binder over an undeclared carrier.
+        let has_relational_vocabulary = !self.records.is_empty()
             || !self.adts.is_empty()
-            || !self.defs.is_empty()
+            || self.defs.keys().any(|k| !self.dep_fns.iter().any(|f| f.name == *k))
             || !self.morphisms.is_empty()
             || !self.poly_domains.is_empty()
             || !self.universe_header.quote_seams.is_empty();
-        if !has_module_context && binders.is_empty() {
+        if !has_relational_vocabulary && binders.iter().all(|(_, d)| is_builtin_carrier(d)) {
             return Err(Wen4ElabError::new(
                 "E-WEN4-UNPROVABLE-GOAL",
                 format!(
-                    "unanchored theorem '{}' ('{}') has no declared carrier or relation",
+                    "unanchored theorem '{}' ('{}') does not lower: not a typed formula, and no declared carrier or relation to state it over",
                     thm_name, goal_clause
                 ),
             ));

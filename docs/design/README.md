@@ -18,6 +18,8 @@
 | **`radical-operator-compendium/`** | [`RADICAL-OPERATOR-SYSTEM.zh.md`](radical-operator-compendium/RADICAL-OPERATOR-SYSTEM.zh.md) | **214 部首算子全集与映射字典**：康熙部首算子体系与 [`kangxi_214_operators.json`](radical-operator-compendium/kangxi_214_operators.json)（另见 [`../../wen/spec/kangxi_214_operators.json`](../../wen/spec/kangxi_214_operators.json)） |
 | **`chinese-compound-dynamics/`** | [`COMPOUND-DYNAMICS-SYSTEM.zh.md`](chinese-compound-dynamics/COMPOUND-DYNAMICS-SYSTEM.zh.md) | **现代汉语双音节复合词多尺度动力学与《文》交互架构**：`Dao.Core.CompoundDynamics`、`CCD1`（`N=210`）与只读镜 `compound_dynamics_v1.json` 的四尺度统一设计（另见 [`../../wen/spec/compound_dynamics_v1.json`](../../wen/spec/compound_dynamics_v1.json)） |
 | **`wen-compression-tree/`** | [`BLUEPRINT.zh.md`](wen-compression-tree/BLUEPRINT.zh.md) | **极小种子 → 生长压缩树第一性原理重构蓝图**：`B → A` 绝对不可约 `3+1` 底核、`Tier 0 → Tier 6` 表示无关 Core Compression DAG（33 节点）、三步凝结律、Track A/B/C 协同及 [`compression_tree_v1.json`](../../wen/spec/compression_tree_v1.json) |
+| **`formal-spine-review/`** | [`SPINE-REVIEW.zh.md`](formal-spine-review/SPINE-REVIEW.zh.md) | **形式化主干（`formal/Dao`）独立审阅与重构方向（审阅记录与方向稿，未实施）**：八个 Opus 读者加声明级依赖图与 Codex Astra 两路对照；讲述有反例的几处、拼接与改名、平行原语、名义链接；该留的主干；"一个算子、两种关系"与六条母律的 Lean 草稿（在 `round1/lean/`，未入库）；与移植线的先后、分阶段路径与待 Ren 决定的四件事 |
+| **`wen-unification/`** | [`ONE-WEN.zh.md`](wen-unification/ONE-WEN.zh.md) · [`ROUTE.zh.md`](wen-unification/ROUTE.zh.md)（共同路线与状态，活文件） | **一个《文》：证、懂、说（研究稿第二版，未实施）**：统一的对象是「境 ⊢ 路 : 结论」，证、懂、说是它的三种读法；写下的句子没有到达核的五处；现在必须立对的八件事；墙、正典、核三个问题的决定；分阶段路径与判错条件（两轮独立研究：五个 Opus、Codex Astra、两个 Fable） |
 
 ---
 

@@ -50,10 +50,20 @@
     {
       "id": "DECL-05",
       "head": "立定曰",
-      "pattern": "立定曰<名>（，细化<粗算子>）？（，入<参表>）？（，须<条件>|，增须<纤维条件>）？（：|，谓）<体>。 | 立定曰<名>，属<型>。",
+      "pattern": "立定曰<名>（，细化<粗算子>）？（，入<参表>）？（，须<条件>|，增须<纤维条件>）？（，属<型>）？（：|，谓）<体>。 | 立定曰<名>，属<型>。",
       "track": "Track A / L1 PrecondNode DAG",
       "goal_dfa_action": "ParseDefinitionOrRefinement",
-      "universe_rule": "Registers symbol via 曰 and optional anti-monotonic PrecondNode::Refines edge"
+      "universe_rule": "Registers symbol via 曰 and optional anti-monotonic PrecondNode::Refines edge",
+      "predicate_rule": {
+        "form": "立定曰<名>，入<参表>，属命题，谓<命题>。",
+        "legacy_untyped_form": "立定曰<名>，入<参>属自然数，谓<含同零之命题>。 (the only untyped definition read as a predicate; any other definition without 属<型> lowers to nothing, as before)",
+        "parameter_carriers": ["自然数", "整数", "有理", "然否", "命题", "立定域曰 record", "立型曰 ADT"],
+        "body": "any proposition of the statement language (同/异/不逾/严不及/逾/非零, 且/或/非/若…则/凡/有…使, applied predicates); with 属命题 also 循<参>而归：于<造子>，<命题>；…合归 by structural recursion",
+        "lowering": "transparent Def λ params. body : Π params, Prop, identical in daoli-wen4-goal and daoli-wen4-elab (shared dep_expr::lower_dep_fn_def)",
+        "application": "<名>于<实参>（与<实参>）*, each argument at its parameter's carrier",
+        "type_error_code": "E-TYPE-MISMATCH",
+        "proofs": "a goal or hypothesis headed by a predicate is δβ-unfolded where 算得/Farkas classify it; whnf-based steps (得自同, 得左枝/得右枝, 合证, 取, 反设) and 易 (setoid_rewrite δ) see through it"
+      }
     },
     {
       "id": "DECL-06",
@@ -307,6 +317,17 @@
       "category": "implication_and_quantifiers"
     }
   ],
+  "power_form": {
+    "surface": ["<底>幂<指>", "<底>之幂<指>", "<底>平方", "<底>立方"],
+    "binding": "幂 紧于 乘 与 益：甲幂次乘乙 读作「甲幂次」乘乙；合成之指须以「」括之，如 甲幂「次益再」",
+    "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
+    "base_carriers": ["自然数", "有理"],
+    "lowering": {"自然数": "dpow", "有理": "dsrat_pow"},
+    "exponent_carrier": "自然数",
+    "exponent_rule": "指为任一自然数之项：变元、和、继、数字皆可；数字之指降为与旧同一之 nat_lit",
+    "non_nat_exponent_error": "E-TYPE-MISMATCH",
+    "non_nat_exponent_check": "find_non_nat_power_exponent"
+  },
   "shared_universe_header_rule": {
     "deterministic_stateless_rule": true,
     "shared_identically_by": ["daoli-wen4-goal", "daoli-wen4-elab"],
@@ -370,6 +391,7 @@
     "E-STAGE-GLUING-OBSTRUCTION",
     "E-WEN4-IMPORT-NOT-FOUND",
     "E-WEN4-IMPORT-CYCLE",
-    "E-WEN4-IMPORT-TAINT-LEAK"
+    "E-WEN4-IMPORT-TAINT-LEAK",
+    "E-TYPE-MISMATCH"
   ]
 }

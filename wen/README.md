@@ -56,7 +56,12 @@
 Run from the repository root:
 
 ```sh
-# 0. One-command unified Wen 4.0 M0–M6 full-stack 23-gate acceptance suite
+# 0a. Per change: only the gates for what you touched (names from --list)
+node --no-maglev wen/tests/run_wen4_all.mjs --list
+node --no-maglev wen/tests/run_wen4_all.mjs --only wen4-spec-gate,wen4-corpus-gate
+
+# 0b. End of a big phase, or before a push or release: the full 23-gate acceptance suite, once
+#     (heavy: cargo, Lean and node; see AGENTS.md rule 6)
 node --no-maglev wen/tests/run_wen4_all.mjs
 # (Or run without the stage2==stage3 bootstrap step via: --skip-stage23)
 

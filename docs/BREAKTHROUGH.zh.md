@@ -31,8 +31,8 @@ flowchart LR
 
 真正的突破恰好相反——它是一场**先做减法、再做压测、最后自己画出自己边界**的结构收束：
 
-### 1. 只要承认三件事，跨尺度「元」律就必然长出来（`[模内已证]`）
-在非二元因果底盘上，只要一个系统同时存在：**变化（关系迁移）**、**时间中的演进（带代际/损耗）**、以及**有限观察切面（`境`，不能上帝视角直读全部底层细节）**，无论载体是物理振子、细胞、心智、市场、语言还是神经网络，零逻辑公理的 Lean 4 核心（`Init`-only，`#print axioms` 全为 `[]`）证明了它会必然涌现出下面四根不可省的“元”柱（详情见 [`KERNEL.zh.md`](KERNEL.zh.md) 与 [`ONTOLOGY-100.zh.md`](ONTOLOGY-100.zh.md)）：
+### 1. 只要承认三件事，跨尺度「元」律就必然长出来（`[论证]`）
+在非二元因果底盘上，只要一个系统同时存在：**变化（关系迁移）**、**时间中的演进（带代际/损耗）**、以及**有限观察切面（`境`，不能上帝视角直读全部底层细节）**，无论载体是物理振子、细胞、心智、市场、语言还是神经网络，零逻辑公理的 Lean 4 核心（`Init`-only，`#print axioms` 全为 `[]`）证明了归于下面四柱名下的各条定理，每条各在其自身写明的前提下成立；归为四柱及四柱合起来的必然性是论证性的解读，不是定理（详情见 [`KERNEL.zh.md`](KERNEL.zh.md) 与 [`ONTOLOGY-100.zh.md`](ONTOLOGY-100.zh.md)）：
 
 - **`P1` 观与盲（有损窗口必然制造商盲与闭锁）：**
   - 凡有限观察窗 `境`（$p : \text{里} \to \text{表}$）必然压出原像纤维 **`蕴`**；任何窗口等价缩并必不能分辨同纤维下的真值分裂（[`Observation.agreeRefutesClosedCert`](../formal/Dao/Core/Observation.lean#L258)）。
@@ -43,12 +43,12 @@ flowchart LR
   - 在定量层，经典概率总变差收缩与量子通道迹距离收缩（DPI），在态对与零外部补给（`supply = 0`）的窄带上与 Willems 耗散系统严格双向等价（[`Operational.pairDissipativeIffNonExpansive`](../formal/Dao/Analysis/Operational.lean#L1253)）；一旦需要抵抗内在消耗以维持活态，就必须跨越零补给边界并计入转向滞后死线（[`Persistence.lateMarginBreach`](../formal/Dao/Core/Persistence.lean#L946)）。
 - **`P3` 合与阻（不可单标量压扁、环戾与漂移半径）：**
   - 四行零公理反排序定理证明，交叉生存语境绝不可无损压成单一标量全序（[`Composition.totalRefutesCrossedRelations`](../formal/Dao/Core/Composition.lean#L345)——“和而不流”的数学底盘）。
-  - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/CoproductAndCovering.lean#L661) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/ScaleUnit.lean#L864)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，当未知非马尔可夫漂移达到退火 Ville 临界半径 $\eta^* = e^\mu - 1$ 时检验力归零（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/QuantitativeLift.lean#L1481)）。
+  - 局部无矛盾（`PairwiseOverlapConsistent`）的覆境拼合在一起，仍可能因全局和乐扭结而不存在整体截面（[`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/CoproductAndCovering.lean#L661) 与 [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/ScaleUnit.lean#L864)）；而在随机 `ε`-商下，$T$ 步漂移受控于 $T\cdot\varepsilon$，按 $1+\eta$ 折减的单步 e 值，其期望对数增长 $\mu - \log(1+\eta)$ 在临界半径 $\eta^* = e^\mu - 1$ 处变号（[`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/QuantitativeLift.lean#L1481)）。
 - **`P4` 展与开（自指对角缺口与内生沙箱）：**
   - 任何试图在同一层级内把全体区分说尽的系统，必在 Lawvere 对角线上遗漏无法自言的盲缝（[`Openness.gapUnsaid`](../formal/Dao/Core/Openness.lean#L60)），逼出严格升格层级（`v < n`）与禁止将未知静默洗白的三值悬置位 **`OPEN_LOCUS`**（[`Openness.openLocusNotSilentUpgrade`](../formal/Dao/Core/Openness.lean#L242)）。
   - 原本易被误设为“外部观察小人 `K`”的工作记忆/注意焦点，最终被证明可以内生于高阶大 `子` 之中，成为为规避高耗散物理外科干预而开辟的有限反事实沙箱 **`临`**（[`ScaleUnit.macroZiBoundedRehearsalSection`](../formal/Dao/Core/ScaleUnit.lean#L2217)）。
 
-### 2. 经量子梳压测后的干净定界：`3` 个不可约母结构 + 经典涌现链（`[模内已证]` + `[论证]`）
+### 2. 经量子梳压测后的干净定界：`3` 个不可约母结构 + 经典涌现链（`[论证]`）
 拿非笛卡尔量子因果梳（$\mathbf{CoComb}$）反打我们自己的极简本体（[`DEEP-COMB-SYNTHESIS.zh.md`](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md)），得到两项极硬的清理结果：
 1. **不可约底数精确裁定为 `3` 个母结构属**（而非伪装成 1 条万能公理）：
    - **I · 因果过程与梳基**（`域 · 化/映 · 境 · 合/分/覆 + 动 · 施`）；

@@ -321,20 +321,13 @@ fn try_iota_reduce(
         for a in params_and_minors {
             ih = Term::app(ih, a.shift(k, 0, budget)?);
         }
-        // Substitute params and earlier fields into target_indices.
+        // Values for `[params..., fields_before...]`, outermost first.
+        let mut prefix: Vec<Term> = Vec::with_capacity(num_params + rf.field_idx as usize);
+        prefix.extend(args[..num_params].iter().cloned());
+        prefix.extend(field_slice[..rf.field_idx as usize].iter().map(|t| (*t).clone()));
+        // Substitute params and earlier fields into target_indices (under the `k` inner binders).
         for idx_term in &rf.target_indices {
-            let mut inst = idx_term.clone();
-            // Instantiate in reverse order over `[params..., fields_before..., inner_binders...]`.
-            let total_subst = num_params + rf.field_idx as usize;
-            for pos in (0..total_subst).rev() {
-                let replacement = if pos < num_params {
-                    args[pos].clone()
-                } else {
-                    field_slice[pos - num_params].clone()
-                };
-                let target_db = k + (total_subst - 1 - pos) as u32;
-                inst = inst.subst_var(target_db, &replacement, budget)?;
-            }
+            let inst = instantiate_prefix(idx_term, k, &prefix, budget)?;
             ih = Term::app(ih, inst);
         }
         let mut major_call = field_val.shift(k, 0, budget)?;
@@ -344,19 +337,9 @@ fn try_iota_reduce(
         ih = Term::app(ih, major_call);
 
         // Wrap in lambdas for higher-order recursive fields (k > 0).
-        for (rev_i, (role, dom_t)) in rf.binders.iter().enumerate().rev() {
-            let mut dom_inst = dom_t.clone();
-            let total_subst = num_params + rf.field_idx as usize;
-            let inner_depth = rev_i as u32;
-            for pos in (0..total_subst).rev() {
-                let replacement = if pos < num_params {
-                    args[pos].clone()
-                } else {
-                    field_slice[pos - num_params].clone()
-                };
-                let target_db = inner_depth + (total_subst - 1 - pos) as u32;
-                dom_inst = dom_inst.subst_var(target_db, &replacement, budget)?;
-            }
+        // The domain of inner binder `b_i` lives under the `i` binders before it.
+        for (b_i, (role, dom_t)) in rf.binders.iter().enumerate().rev() {
+            let dom_inst = instantiate_prefix(dom_t, b_i as u32, &prefix, budget)?;
             ih = Term::lam(*role, dom_inst, ih);
         }
         result = Term::app(result, ih);
@@ -368,6 +351,32 @@ fn try_iota_reduce(
     }
 
     Ok(Some(result))
+}
+
+/// Instantiate the outer prefix of a term's context.
+///
+/// `t` lives in `[outer..., x_0, ..., x_{n-1}, y_0, ..., y_{depth-1}]`, so `x_pos` is
+/// `Var(depth + n - 1 - pos)`. The result lives in `[outer..., y_0, ..., y_{depth-1}]`
+/// with every `x_pos` replaced by `reps[pos]`, which lives in `[outer...]`.
+///
+/// Innermost first: every round replaces `Var(depth)`, which after the previous rounds
+/// is exactly `x_pos` (each round removes the innermost remaining `x` and lowers the ones
+/// outside it by one). `reps[pos]` is shifted by `depth + pos`: past the `depth` binders `y`,
+/// and past the `pos` binders `x_0 .. x_{pos-1}` still present; its free variables then
+/// lie strictly above every later round's target, so the later rounds never substitute
+/// into it and lower it by one each, `pos` times in all, leaving it shifted by `depth`.
+fn instantiate_prefix(
+    t: &Term,
+    depth: u32,
+    reps: &[Term],
+    budget: &mut KernelBudget,
+) -> Result<Term, KernelErrorV2> {
+    let mut inst = t.clone();
+    for pos in (0..reps.len()).rev() {
+        let r = reps[pos].shift(depth + pos as u32, 0, budget)?;
+        inst = inst.subst_var(depth, &r, budget)?;
+    }
+    Ok(inst)
 }
 
 /// Definitional equality modulo `β / ζ / δ / ι / η` and symbolic universe level equality.

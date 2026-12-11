@@ -5,6 +5,10 @@
  * Usage:
  *   node --no-maglev wen/tests/run_wen4_all.mjs
  *   node --no-maglev wen/tests/run_wen4_all.mjs --skip-stage23
+ *
+ * Per change, run only the gates for what you touched (AGENTS.md rule 6):
+ *   node --no-maglev wen/tests/run_wen4_all.mjs --list
+ *   node --no-maglev wen/tests/run_wen4_all.mjs --only wen4-spec-gate,wen4-corpus-gate
  */
 
 import { spawnSync } from "node:child_process";
@@ -18,8 +22,26 @@ const __dirname = path.dirname(__filename);
 const wenDir = path.resolve(__dirname, "..");
 const repoRoot = path.resolve(wenDir, "..");
 
-const args = new Set(process.argv.slice(2));
+const argv = process.argv.slice(2);
+const args = new Set(argv);
 const skipStage23 = args.has("--skip-stage23");
+const listOnly = args.has("--list");
+// --only a,b  |  --only=a,b  (repeatable): run just the named gates.
+const only = new Set();
+let onlyGiven = false;
+for (let i = 0; i < argv.length; i += 1) {
+  let value = null;
+  if (argv[i] === "--only") {
+    value = argv[i + 1] ?? "";
+    i += 1;
+  } else if (argv[i].startsWith("--only=")) {
+    value = argv[i].slice("--only=".length);
+  }
+  if (value !== null) {
+    onlyGiven = true;
+    for (const name of value.split(",").map((s) => s.trim()).filter(Boolean)) only.add(name);
+  }
+}
 
 function buildEnv(extra = {}) {
   const parts = (process.env.PATH || "").split(path.delimiter).filter(Boolean);
@@ -182,13 +204,31 @@ const steps = [
   },
 ];
 
+if (listOnly) {
+  for (const step of steps) console.log(step.name);
+  process.exit(0);
+}
+const unknown = [...only].filter((name) => !steps.some((step) => step.name === name));
+if (unknown.length > 0 || (onlyGiven && only.size === 0)) {
+  console.error(
+    unknown.length > 0 ? `[FAIL] --only: unknown gate(s): ${unknown.join(", ")}` : "[FAIL] --only needs a gate name"
+  );
+  console.error(`Gates: ${steps.map((step) => step.name).join(", ")}`);
+  process.exit(2);
+}
+const selected = onlyGiven ? steps.filter((step) => only.has(step.name)) : steps;
+
 let passed = 0;
 let skipped = 0;
 const t0All = Date.now();
 
-console.log(`=== Wen 4.0 Full-Stack Acceptance Suite (skipStage23=${skipStage23}) ===`);
+console.log(
+  onlyGiven
+    ? `=== Wen 4.0 selected gates: ${selected.length} of ${steps.length} (not a full run) ===`
+    : `=== Wen 4.0 Full-Stack Acceptance Suite (skipStage23=${skipStage23}) ===`
+);
 
-for (const step of steps) {
+for (const step of selected) {
   if (step.skipIf && step.skipIf()) {
     skipped += 1;
     console.log(`[SKIP] ${step.name}`);
@@ -224,5 +264,7 @@ for (const step of steps) {
 
 const totalMs = Date.now() - t0All;
 console.log(
-  `[ALL PASS] run_wen4_all.mjs | passed=${passed} skipped=${skipped} failed=0 | total=${totalMs} ms`
+  onlyGiven
+    ? `[SELECTED PASS] run_wen4_all.mjs | passed=${passed} skipped=${skipped} failed=0 of ${steps.length} gates | total=${totalMs} ms | not a full run`
+    : `[ALL PASS] run_wen4_all.mjs | passed=${passed} skipped=${skipped} failed=0 | total=${totalMs} ms`
 );

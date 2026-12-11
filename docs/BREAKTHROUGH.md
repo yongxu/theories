@@ -31,8 +31,8 @@ Three misreadings must be cut off upfront: **this is not deriving all of physics
 
 The actual breakthrough runs in the opposite direction—a disciplined subtraction that proves both what *must* hold and where mathematics itself *must* stop:
 
-### 1. Four Irreducible Pillars Emerging From Three Minimal Premises (`[proved]`)
-On a non-dual causal ground, once a system exhibits **relational change**, **temporal evolution**, and **finite observational cuts (`境`)**, regardless of substrate (oscillators, cells, minds, markets, languages, or neural networks), our `0`-axiom `Init`-only Lean 4 kernel (`#print axioms == #[]`) proves four irreducible meta-pillars (see [`KERNEL.md`](KERNEL.md) and [`ONTOLOGY-100.zh.md`](ONTOLOGY-100.zh.md)):
+### 1. Four Irreducible Pillars Emerging From Three Minimal Premises (`[argued]`)
+On a non-dual causal ground, once a system exhibits **relational change**, **temporal evolution**, and **finite observational cuts (`境`)**, regardless of substrate (oscillators, cells, minds, markets, languages, or neural networks), our `0`-axiom `Init`-only Lean 4 kernel (`#print axioms == #[]`) proves the theorems grouped under the four headings below, each under its own stated premises; the grouping into four and their joint necessity are an argued reading, not a theorem (see [`KERNEL.md`](KERNEL.md) and [`ONTOLOGY-100.zh.md`](ONTOLOGY-100.zh.md)):
 
 - **`P1` Observation & Blindness:**
   - Any finite projection window induces preimage fibers (`蕴`); any closed certificate blind across a split fiber fails soundness or completeness ([`Observation.agreeRefutesClosedCert`](../formal/Dao/Core/Observation.lean#L258)).
@@ -43,12 +43,12 @@ On a non-dual causal ground, once a system exhibits **relational change**, **tem
   - Quantitatively, classical total-variation and quantum trace-distance contraction (DPI) are proven equivalent to zero-supply pair dissipativity (`supply = 0`) on linear base-norm spaces ([`Operational.pairDissipativeIffNonExpansive`](../formal/Dao/Analysis/Operational.lean#L1253)), while living persistence requires external renewal against turnaround deadlines ([`Persistence.lateMarginBreach`](../formal/Dao/Core/Persistence.lean#L946)).
 - **`P3` Gluing & Anti-Scalarity:**
   - A four-line `0`-axiom theorem proves that crossed survival contexts cannot be flattened without loss into any single total scalar order ([`Composition.totalRefutesCrossedRelations`](../formal/Dao/Core/Composition.lean#L345)).
-  - Locally valid patches can still fail globally via twisted holonomy ([`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/CoproductAndCovering.lean#L661), [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/ScaleUnit.lean#L864)); under stochastic $\varepsilon$-quotients, $T$-step rollout drift scales as $T\cdot\varepsilon$ and annealed Ville detection collapses at critical drift radius $\eta^* = e^\mu - 1$ ([`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/QuantitativeLift.lean#L1481)).
+  - Locally valid patches can still fail globally via twisted holonomy ([`CoproductAndCovering.coverTwistHolonomyRefutesGlue`](../formal/Dao/Core/CoproductAndCovering.lean#L661), [`ScaleUnit.twistHolonomyRefutesGlobalSection`](../formal/Dao/Core/ScaleUnit.lean#L864)); under stochastic $\varepsilon$-quotients, $T$-step rollout drift scales as $T\cdot\varepsilon$ and deflating the one-step e-value by $1+\eta$ gives expected log-growth $\mu - \log(1+\eta)$, which changes sign at the critical radius $\eta^* = e^\mu - 1$ ([`QuantitativeLift.concreteEtaStarPhaseWitness`](../formal/Dao/Analysis/QuantitativeLift.lean#L1481)).
 - **`P4` Diagonal Openness & Endogenous Rehearsal:**
   - Lawvere Cartesian diagonalization proves every same-level total readout leaves an unsaid gap ([`Openness.gapUnsaid`](../formal/Dao/Core/Openness.lean#L60)), forcing strict level stratification (`v < n`) and a non-collapsing tri-valued **`OPEN_LOCUS`** suspension gate ([`Openness.openLocusNotSilentUpgrade`](../formal/Dao/Core/Openness.lean#L242)).
   - Rather than adding an external "observer homunculus," bounded serial rehearsal (`临`) emerges endogenously inside high-order units as a low-dissipation counterfactual sandbox protecting against irreversible surgical interventions ([`ScaleUnit.macroZiBoundedRehearsalSection`](../formal/Dao/Core/ScaleUnit.lean#L2217)).
 
-### 2. Stress-Test Under Quantum Causal Combs: `3` Irreducible Mother Genera (`[proved]` + `[argued]`)
+### 2. Stress-Test Under Quantum Causal Combs: `3` Irreducible Mother Genera (`[argued]`)
 Stress-testing the minimal ontology against non-Cartesian quantum causal combs ($\mathbf{CoComb}$) in [`DEEP-COMB-SYNTHESIS.zh.md`](design/deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) yields two crisp structural boundaries:
 1. **Exactly `3` irreducible mother genera** (refusing to fake a `1`-box slogan):
    - **I · Causal Processes & Comb Wiring** (carriers, morphisms, projection cuts, products/coproducts/coverings, passive steps, and write-isolated `do`-interventions);
