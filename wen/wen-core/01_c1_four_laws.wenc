@@ -53,9 +53,35 @@
         ((@ 同反 (升 u)) S (f ((@ 迭 u) S f k s)))))
     n))
 
+; The n-step relation of a process, and that an n-step run is a trace.
+; 动幂 R n: the n-step relation (n = 0: equality; n + 1: n steps, then one more). It is Lean's
+; `Trace P s as t` with `as.length = n`, labels forgotten.
+(立定 动幂|rel_pow [u] (理) ([S : (型 u)] [R : ((@ 动 u) S)] [n : 数]) : ((@ 动 u) S) :=
+  ((@ 数归 (升 u)) (函 ([_ : 数]) ((@ 动 u) S))
+    (函 ([a : S] [b : S]) ((@ 同 (升 u)) S a b))
+    (函 ([_ : 数] [acc : ((@ 动 u) S)] [a : S] [b : S])
+      ((@ 有 (升 u)) S (函 ([m : S]) (合 (acc a m) (R m b)))))
+    n))
+
+(立律 幂成迹|rel_pow_is_trace [u] (理)
+  ([S : (型 u)] [R : ((@ 动 u) S)] [n : 数] [s : S] [t : S] [h : ((@ 动幂 u) S R n s t)]) :
+  ((@ 迹 u) S R s t) :=
+  (((@ 数归 零) (函 ([k : 数]) (全 ([y : S]) (箭 ((@ 动幂 u) S R k s y) ((@ 迹 u) S R s y))))
+     (函 ([y : S] [e : ((@ 动幂 u) S R 数零 s y)])
+       ((@ 同延 (升 u)) S (函 ([z : S]) ((@ 迹 u) S R s z)) s y e ((@ 迹始 u) S R s)))
+     (函 ([k : 数] [ih : (全 ([y : S]) (箭 ((@ 动幂 u) S R k s y) ((@ 迹 u) S R s y)))]
+          [y : S] [hy : ((@ 动幂 u) S R (数继 k) s y)])
+       (析 hy : (函 ([_ : ((@ 有 (升 u)) S (函 ([m : S]) (合 ((@ 动幂 u) S R k s m) (R m y))))]) ((@ 迹 u) S R s y))
+         [有立 (m hm) =>
+           ((@ 迹进 u) S R s m y
+             (ih m (合左 ((@ 动幂 u) S R k s m) (R m y) hm))
+             (合右 ((@ 动幂 u) S R k s m) (R m y) hm))]))
+     n)
+   t h))
+
 (凝 [C2-UNFOLD : "动/闭" | "Process/Closed"]
-  (辖 动 迹 迭 图动 框 闭)
-  (律 框单调 闭守迹 迭成迹))
+  (辖 动 迹 迭 图动 框 闭 动幂)
+  (律 框单调 闭守迹 迭成迹 幂成迹))
 
 ; --- 2. C2-HORIZON (P1): Observation Window, FiberSplit, Respects ---
 
@@ -490,9 +516,118 @@
   ((@ 列表归 1 零) 数 (函 ([_ : ((@ 列表 零) 数)]) 然否) 假然
     (函 ([hd : 数] [_ : ((@ 列表 零) 数)] [acc : 然否]) (然或 (数判同 hd k) acc)) xs))
 
+; Reading a list by position (with a default), positions of members, and repeat-free lists.
+(立定 表取|list_get_or [u] (理) ([A : (型 u)] [dflt : A] [xs : ((@ 列表 u) A)] [i : 数]) : A :=
+  ((@ 列表归 (升 u) u) A (函 ([_ : ((@ 列表 u) A)]) (箭 数 A))
+    (函 ([_ : 数]) dflt)
+    (函 ([hd : A] [_ : ((@ 列表 u) A)] [ih : (箭 数 A)] [j : 数])
+      (析 j : (函 ([_ : 数]) A) [数零 () => hd] [数继 (j1 _) => (ih j1)]))
+    xs i))
+
+; A position below the length reads a member.
+(立律 取在表|list_get_or_mem [u] (理)
+  ([A : (型 u)] [dflt : A] [xs : ((@ 列表 u) A)] [i : 数] [h : (严小 i ((@ 表长 u) A xs))]) :
+  ((@ 在表 u) A ((@ 表取 u) A dflt xs i) xs) :=
+  ((@ 列表归 零 u) A (函 ([l : ((@ 列表 u) A)]) (全 ([i : 数]) (箭 (严小 i ((@ 表长 u) A l)) ((@ 在表 u) A ((@ 表取 u) A dflt l i) l))))
+    (函 ([i0 : 数] [h0 : (严小 i0 ((@ 表长 u) A ((@ 空表 u) A)))])
+      (空消命 ((@ 在表 u) A ((@ 表取 u) A dflt ((@ 空表 u) A) i0) ((@ 空表 u) A)) (继不逾零 i0 h0)))
+    (函 ([hd : A] [tl : ((@ 列表 u) A)]
+         [ih : (全 ([i1 : 数]) (箭 (严小 i1 ((@ 表长 u) A tl)) ((@ 在表 u) A ((@ 表取 u) A dflt tl i1) tl)))]
+         [i2 : 数])
+      (析 i2 : (函 ([j : 数]) (箭 (严小 j ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 在表 u) A ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) j) ((@ 接表 u) A hd tl))))
+        [数零 () =>
+          (函 ([h1 : (严小 数零 ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+            (分命左 ((@ 同 (升 u)) A hd hd) ((@ 在表 u) A hd tl) ((@ 同反 (升 u)) A hd)))]
+        [数继 (j1 _) =>
+          (函 ([h1 : (严小 (数继 j1) ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+            (分命右 ((@ 同 (升 u)) A ((@ 表取 u) A dflt tl j1) hd) ((@ 在表 u) A ((@ 表取 u) A dflt tl j1) tl)
+              (ih j1 (去继保逾 (数继 j1) ((@ 表长 u) A tl) h1))))]))
+    xs i h))
+
+; A member sits at some position below the length.
+(立律 在表取|list_mem_get_or [u] (理)
+  ([A : (型 u)] [dflt : A] [b : A] [xs : ((@ 列表 u) A)] [h : ((@ 在表 u) A b xs)]) :
+  ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A xs)) ((@ 同 (升 u)) A ((@ 表取 u) A dflt xs j) b)))) :=
+  ((@ 列表归 零 u) A (函 ([l : ((@ 列表 u) A)]) (箭 ((@ 在表 u) A b l) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A l)) ((@ 同 (升 u)) A ((@ 表取 u) A dflt l j) b))))))
+    (函 ([h0 : ((@ 在表 u) A b ((@ 空表 u) A))]) (空消命 ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A ((@ 空表 u) A))) ((@ 同 (升 u)) A ((@ 表取 u) A dflt ((@ 空表 u) A) j) b)))) h0))
+    (函 ([hd : A] [tl : ((@ 列表 u) A)] [ih : (箭 ((@ 在表 u) A b tl) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A tl)) ((@ 同 (升 u)) A ((@ 表取 u) A dflt tl j) b)))))]
+         [h1 : (分命 ((@ 同 (升 u)) A b hd) ((@ 在表 u) A b tl))])
+      (析 h1 : (函 ([_ : (分命 ((@ 同 (升 u)) A b hd) ((@ 在表 u) A b tl))]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 同 (升 u)) A ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) j) b)))))
+        [分命左 (e) =>
+          ((@ 有立 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 同 (升 u)) A ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) j) b))) 数零
+            (合立 (严小 数零 ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 同 (升 u)) A hd b)
+              (继保逾 数零 ((@ 表长 u) A tl) (零不逾 ((@ 表长 u) A tl)))
+              ((@ 同对 (升 u)) A b hd e)))]
+        [分命右 (m) =>
+          (析 (ih m) : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A tl)) ((@ 同 (升 u)) A ((@ 表取 u) A dflt tl j) b))))]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 同 (升 u)) A ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) j) b)))))
+            [有立 (j hj) =>
+              ((@ 有立 1) 数 (函 ([j2 : 数]) (合 (严小 j2 ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 同 (升 u)) A ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) j2) b))) (数继 j)
+                (合立 (严小 (数继 j) ((@ 表长 u) A ((@ 接表 u) A hd tl))) ((@ 同 (升 u)) A ((@ 表取 u) A dflt tl j) b)
+                  (继保逾 (数继 j) ((@ 表长 u) A tl) (合左 (严小 j ((@ 表长 u) A tl)) ((@ 同 (升 u)) A ((@ 表取 u) A dflt tl j) b) hj))
+                  (合右 (严小 j ((@ 表长 u) A tl)) ((@ 同 (升 u)) A ((@ 表取 u) A dflt tl j) b) hj)))])]))
+    xs h))
+
+; A list of positive length has a member.
+(立律 正长有元|exists_mem_of_length_pos [u] (理)
+  ([A : (型 u)] [xs : ((@ 列表 u) A)] [h : (严小 数零 ((@ 表长 u) A xs))]) :
+  ((@ 有 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a xs))) :=
+  ((@ 列表归 零 u) A (函 ([l : ((@ 列表 u) A)]) (箭 (严小 数零 ((@ 表长 u) A l)) ((@ 有 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a l)))))
+    (函 ([h0 : (严小 数零 ((@ 表长 u) A ((@ 空表 u) A)))])
+      (空消命 ((@ 有 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a ((@ 空表 u) A)))) (继不逾零 数零 h0)))
+    (函 ([hd : A] [tl : ((@ 列表 u) A)] [ih : (箭 (严小 数零 ((@ 表长 u) A tl)) ((@ 有 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a tl))))]
+         [h1 : (严小 数零 ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+      ((@ 有立 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a ((@ 接表 u) A hd tl))) hd
+        (分命左 ((@ 同 (升 u)) A hd hd) ((@ 在表 u) A hd tl) ((@ 同反 (升 u)) A hd))))
+    xs h))
+
+; Lean `DistinctUnder R xs`: each member is R-apart from every later member. `Distinct` (no repeated
+; member) is DistinctUnder of equality: `forall y in s, not a = y` is Lean's `not a in s`.
+(立定 表互离|DistinctUnder [u] (理) ([A : (型 u)] [R : (箭 A A 理境)] [xs : ((@ 列表 u) A)]) : 理境 :=
+  ((@ 列表归 1 u) A (函 ([_ : ((@ 列表 u) A)]) 理境)
+    真
+    (函 ([hd : A] [tl : ((@ 列表 u) A)] [ih : 理境])
+      (合 (全 ([y : A]) (箭 ((@ 在表 u) A y tl) (非 (R hd y)))) ih))
+    xs))
+
+(立定 表互异|Distinct [u] (理) ([A : (型 u)] [xs : ((@ 列表 u) A)]) : 理境 :=
+  ((@ 表互离 u) A ((@ 同 (升 u)) A) xs))
+
+; Two positions i < j inside a DistinctUnder list read R-apart members.
+(立律 离位|distinct_under_get_or [u] (理)
+  ([A : (型 u)] [R : (箭 A A 理境)] [dflt : A] [xs : ((@ 列表 u) A)] [hD : ((@ 表互离 u) A R xs)]
+   [i : 数] [j : 数] [hij : (严小 i j)] [hj : (严小 j ((@ 表长 u) A xs))]) :
+  (非 (R ((@ 表取 u) A dflt xs i) ((@ 表取 u) A dflt xs j))) :=
+  ((@ 列表归 零 u) A (函 ([l : ((@ 列表 u) A)]) (箭 ((@ 表互离 u) A R l) (全 ([i : 数] [j : 数]) (箭 (严小 i j) (严小 j ((@ 表长 u) A l)) (非 (R ((@ 表取 u) A dflt l i) ((@ 表取 u) A dflt l j)))))))
+    (函 ([h0 : ((@ 表互离 u) A R ((@ 空表 u) A))] [i0 : 数] [j0 : 数] [hij0 : (严小 i0 j0)] [hj0 : (严小 j0 ((@ 表长 u) A ((@ 空表 u) A)))])
+      (空消命 (非 (R ((@ 表取 u) A dflt ((@ 空表 u) A) i0) ((@ 表取 u) A dflt ((@ 空表 u) A) j0))) (继不逾零 j0 hj0)))
+    (函 ([hd : A] [tl : ((@ 列表 u) A)] [ih : (箭 ((@ 表互离 u) A R tl) (全 ([i : 数] [j : 数]) (箭 (严小 i j) (严小 j ((@ 表长 u) A tl)) (非 (R ((@ 表取 u) A dflt tl i) ((@ 表取 u) A dflt tl j))))))] [h1 : ((@ 表互离 u) A R ((@ 接表 u) A hd tl))] [i1 : 数])
+      (析 i1 : (函 ([a : 数]) (全 ([b : 数]) (箭 (严小 a b) (严小 b ((@ 表长 u) A ((@ 接表 u) A hd tl))) (非 (R ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) a) ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) b))))))
+        [数零 () =>
+          (函 ([b : 数])
+            (析 b : (函 ([b0 : 数]) (箭 (严小 数零 b0) (严小 b0 ((@ 表长 u) A ((@ 接表 u) A hd tl))) (非 (R ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) 数零) ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) b0)))))
+              [数零 () =>
+                (函 ([hab : (严小 数零 数零)] [hb : (严小 数零 ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+                  (空消命 (非 (R ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) 数零) ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) 数零))) (继不逾零 数零 hab)))]
+              [数继 (b1 _) =>
+                (函 ([hab : (严小 数零 (数继 b1))] [hb : (严小 (数继 b1) ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+                  ((合左 (全 ([y : A]) (箭 ((@ 在表 u) A y tl) (非 (R hd y)))) ((@ 表互离 u) A R tl) h1)
+                    ((@ 表取 u) A dflt tl b1)
+                    ((@ 取在表 u) A dflt tl b1 (去继保逾 (数继 b1) ((@ 表长 u) A tl) hb))))]))]
+        [数继 (a1 _) =>
+          (函 ([b : 数])
+            (析 b : (函 ([b0 : 数]) (箭 (严小 (数继 a1) b0) (严小 b0 ((@ 表长 u) A ((@ 接表 u) A hd tl))) (非 (R ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) (数继 a1)) ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) b0)))))
+              [数零 () =>
+                (函 ([hab : (严小 (数继 a1) 数零)] [hb : (严小 数零 ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+                  (空消命 (非 (R ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) (数继 a1)) ((@ 表取 u) A dflt ((@ 接表 u) A hd tl) 数零))) (继不逾零 (数继 a1) hab)))]
+              [数继 (b1 _) =>
+                (函 ([hab : (严小 (数继 a1) (数继 b1))] [hb : (严小 (数继 b1) ((@ 表长 u) A ((@ 接表 u) A hd tl)))])
+                  (ih (合右 (全 ([y : A]) (箭 ((@ 在表 u) A y tl) (非 (R hd y)))) ((@ 表互离 u) A R tl) h1)
+                    a1 b1 (去继保逾 (数继 a1) b1 hab) (去继保逾 (数继 b1) ((@ 表长 u) A tl) hb)))]))]))
+    xs hD i j hij hj))
+
 (凝 [C2-HORIZON : "境/蕴/裂蕴" | "Horizon/Fiber/FiberSplit"]
-  (辖 窗 裂蕴 顺 五值海廷 五值合 五值分 五值非 四子集 列表 在表 切片族 焦蕴 表长 表接 表映 判在表)
-  (律 闭蕴破证 扩窗分异 五值交闭 五值非闭 五值并逸 焦蕴自反 焦蕴对称 焦蕴收窄 在并左 在并右 在映 映在))
+  (辖 窗 裂蕴 顺 五值海廷 五值合 五值分 五值非 四子集 列表 在表 切片族 焦蕴 表长 表接 表映 判在表 表取 表互离 表互异)
+  (律 闭蕴破证 扩窗分异 五值交闭 五值非闭 五值并逸 焦蕴自反 焦蕴对称 焦蕴收窄 在并左 在并右 在映 映在 取在表 在表取 正长有元 离位))
 
 ; --- 3. C2-PERSIST (P2): impredicative Knaster-Tarski Lfp and Gfp ---
 
@@ -1645,9 +1780,573 @@
         (ih x y)))
     n))
 
+; --- 5b. Viability over a QuasiDist (Lean `Composition.ContractiveSublevel`, `ScaleTube`, `VSimulation`).
+; Lean's processes carry action labels (`Process S A`, `stepRel P s t := exists a, P.step s a t`) and
+; every theorem of this family reads only `stepRel`; here a process is Wen-Core's unlabelled step
+; relation `动` (a labelled one enters as its `stepRel`). Lean's structures bundle data and laws; here the
+; data (metric, reference map, viable set, gain, slack, radius; the nearness relation and gain of a
+; simulation) are parameters and the laws are a one-constructor proposition. Lean's `iterMap` counts
+; steps of a labelled trace by the length of its action list; here `动幂 R n` is the n-step relation.
+
+; ContractiveSublevel: the gain is monotone, the radius absorbs gain + slack, every step contracts the
+; distance to the reference into gain + slack, and the cone (distance <= radius) is viable.
+
+(立定 缩锥|cone_set [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [dS : ((@ 拟距 u v) V M S)] [ref : (箭 S S)] [radius : V] [s : S]) : 理境 :=
+  ((@ 量序 u) V M ((@ 拟距值 u v) V M S dS s (ref s)) radius))
+
+(立型 缩级|ContractiveSublevel 缩级归|ContractiveSublevel.rec [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [R : ((@ 动 v) S)]
+   [dS : ((@ 拟距 u v) V M S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]) : 理境
+  (构 缩级立|ContractiveSublevel.mk
+    ([gainMono : (全 ([r1 : V] [r2 : V]) (箭 ((@ 量序 u) V M r1 r2) ((@ 量序 u) V M (gain r1) (gain r2))))]
+     [radiusClosed : ((@ 量序 u) V M ((@ 量益 u) V M (gain radius) eps) radius)]
+     [stepContract : (全 ([s : S] [t : S]) (箭 (R s t) ((@ 量序 u) V M ((@ 拟距值 u v) V M S dS t (ref t)) ((@ 量益 u) V M (gain ((@ 拟距值 u v) V M S dS s (ref s))) eps))))]
+     [coneSound : (全 ([s : S]) (箭 ((@ 量序 u) V M ((@ 拟距值 u v) V M S dS s (ref s)) radius) (viable s)))]) :
+    (缩级 V M S R dS ref viable gain eps radius)))
+
+; ContractiveSublevel.closed: the cone is closed under every step.
+(立律 缩级闭|contractive_sublevel_closed [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [R : ((@ 动 v) S)]
+   [dS : ((@ 拟距 u v) V M S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hB : ((@ 缩级 u v) V M S R dS ref viable gain eps radius)]) :
+  ((@ 闭 v) S R ((@ 缩锥 u v) V M S dS ref radius)) :=
+  (析 hB : (函 ([_ : ((@ 缩级 u v) V M S R dS ref viable gain eps radius)]) ((@ 闭 v) S R ((@ 缩锥 u v) V M S dS ref radius)))
+    [缩级立 (gm rc sc cs) =>
+      (函 ([s : S] [hs : (((@ 缩锥 u v) V M S dS ref radius) s)] [t : S] [hst : (R s t)])
+        ((@ 量序传 u) V M ((@ 拟距值 u v) V M S dS t (ref t)) ((@ 量益 u) V M (gain ((@ 拟距值 u v) V M S dS s (ref s))) eps) radius (sc s t hst) ((@ 量序传 u) V M ((@ 量益 u) V M (gain ((@ 拟距值 u v) V M S dS s (ref s))) eps) ((@ 量益 u) V M (gain radius) eps) radius ((@ 量加保序 u) V M (gain ((@ 拟距值 u v) V M S dS s (ref s))) (gain radius) eps eps (gm ((@ 拟距值 u v) V M S dS s (ref s)) radius hs) ((@ 量序反 u) V M eps)) rc)))]))
+
+; ContractiveSublevel.postFixed: the cone is a post-fixed point of the guarded box `viable and box`.
+(立律 缩级后不动|contractive_sublevel_post_fixed [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [R : ((@ 动 v) S)]
+   [dS : ((@ 拟距 u v) V M S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hB : ((@ 缩级 u v) V M S R dS ref viable gain eps radius)]) :
+  ((@ 后不动 v) S ((@ 守框算 v) S R viable) ((@ 缩锥 u v) V M S dS ref radius)) :=
+  (析 hB : (函 ([_ : ((@ 缩级 u v) V M S R dS ref viable gain eps radius)]) ((@ 后不动 v) S ((@ 守框算 v) S R viable) ((@ 缩锥 u v) V M S dS ref radius)))
+    [缩级立 (gm rc sc cs) =>
+      (函 ([x : S] [hx : (((@ 缩锥 u v) V M S dS ref radius) x)])
+        (合立 (viable x) ((@ 框 v) S R ((@ 缩锥 u v) V M S dS ref radius) x)
+          (cs x hx)
+          ((@ 缩级闭 u v) V M S R dS ref viable gain eps radius hB x hx)))]))
+
+; ContractiveSublevel.certifiesGfp: every state in the cone lies in the greatest fixed point
+; (eternal viability) of the guarded box.
+(立律 缩级入极|contractive_sublevel_certifies_gfp [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [R : ((@ 动 v) S)]
+   [dS : ((@ 拟距 u v) V M S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hB : ((@ 缩级 u v) V M S R dS ref viable gain eps radius)] [s : S] [hs : (((@ 缩锥 u v) V M S dS ref radius) s)]) :
+  ((@ 大极 v) S ((@ 守框算 v) S R viable) s) :=
+  ((@ 后不动入极 v) S ((@ 守框算 v) S R viable) ((@ 缩锥 u v) V M S dS ref radius)
+    ((@ 缩级后不动 u v) V M S R dS ref viable gain eps radius hB) s hs))
+
+; ScaleTube: a deterministic contractive tube; its process is the graph of `stp`. Lean's
+; `ScaleTube.tubeSet` is the same predicate as `coneSet` and is read here as 缩锥.
+(立型 距管|ScaleTube 距管归|ScaleTube.rec [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]) : 理境
+  (构 距管立|ScaleTube.mk
+    ([gainMono : (全 ([r1 : V] [r2 : V]) (箭 ((@ 量序 u) V M r1 r2) ((@ 量序 u) V M (gain r1) (gain r2))))]
+     [radiusClosed : ((@ 量序 u) V M ((@ 量益 u) V M (gain radius) eps) radius)]
+     [stepContract : (全 ([s : S]) ((@ 量序 u) V M ((@ 拟距值 u v) V M S dS (stp s) (ref (stp s))) ((@ 量益 u) V M (gain ((@ 拟距值 u v) V M S dS s (ref s))) eps)))]
+     [tubeSound : (全 ([s : S]) (箭 ((@ 量序 u) V M ((@ 拟距值 u v) V M S dS s (ref s)) radius) (viable s)))]) :
+    (距管 V M S dS stp ref viable gain eps radius)))
+
+(立律 管成缩级|scale_tube_to_contractive_sublevel [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hT : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)]) :
+  ((@ 缩级 u v) V M S ((@ 图动 v) S stp) dS ref viable gain eps radius) :=
+  (析 hT : (函 ([_ : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)]) ((@ 缩级 u v) V M S ((@ 图动 v) S stp) dS ref viable gain eps radius))
+    [距管立 (gm rc sc ts) =>
+      ((@ 缩级立 u v) V M S ((@ 图动 v) S stp) dS ref viable gain eps radius gm rc
+        (函 ([s : S] [t : S] [h : (((@ 图动 v) S stp) s t)])
+          ((@ 同延 (升 v)) S (函 ([z : S]) ((@ 量序 u) V M ((@ 拟距值 u v) V M S dS z (ref z)) ((@ 量益 u) V M (gain ((@ 拟距值 u v) V M S dS s (ref s))) eps)))
+            (stp s) t ((@ 同对 (升 v)) S t (stp s) h) (sc s)))
+        ts)]))
+
+(立律 管闭|scale_tube_closed [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hT : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)]) :
+  ((@ 闭 v) S ((@ 图动 v) S stp) ((@ 缩锥 u v) V M S dS ref radius)) :=
+  ((@ 缩级闭 u v) V M S ((@ 图动 v) S stp) dS ref viable gain eps radius
+    ((@ 管成缩级 u v) V M S dS stp ref viable gain eps radius hT)))
+
+(立律 管入极|scale_tube_certifies_gfp [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hT : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)] [s : S] [hs : (((@ 缩锥 u v) V M S dS ref radius) s)]) :
+  ((@ 大极 v) S ((@ 守框算 v) S ((@ 图动 v) S stp) viable) s) :=
+  ((@ 缩级入极 u v) V M S ((@ 图动 v) S stp) dS ref viable gain eps radius
+    ((@ 管成缩级 u v) V M S dS stp ref viable gain eps radius hT) s hs))
+
+; ScaleTube.certifiesKernel: Lean's `ViabilityKernel P viable s` is `every state reachable from s
+; is viable`; here reachability is 迹 along the graph of `stp`.
+(立律 管存核|scale_tube_certifies_kernel [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hT : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)] [s : S] [hs : (((@ 缩锥 u v) V M S dS ref radius) s)]) :
+  (全 ([t : S]) (箭 ((@ 迹 v) S ((@ 图动 v) S stp) s t) (viable t))) :=
+  (析 hT : (函 ([_ : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)]) (全 ([t : S]) (箭 ((@ 迹 v) S ((@ 图动 v) S stp) s t) (viable t))))
+    [距管立 (gm rc sc ts) =>
+      (函 ([t : S] [tr : ((@ 迹 v) S ((@ 图动 v) S stp) s t)])
+        (ts t ((@ 闭守迹 v) S ((@ 图动 v) S stp) ((@ 缩锥 u v) V M S dS ref radius) ((@ 管闭 u v) V M S dS stp ref viable gain eps radius hT) s hs t tr)))]))
+
+; ScaleTube.iterStaysInTube: every iterate of `stp` from the tube stays in the tube.
+(立律 管迭守|scale_tube_iter_stays [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hT : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)] [n : 数] [s : S] [hs : (((@ 缩锥 u v) V M S dS ref radius) s)]) :
+  (((@ 缩锥 u v) V M S dS ref radius) ((@ 迭 v) S stp n s)) :=
+  ((@ 闭守迹 v) S ((@ 图动 v) S stp) ((@ 缩锥 u v) V M S dS ref radius) ((@ 管闭 u v) V M S dS stp ref viable gain eps radius hT) s hs
+    ((@ 迭 v) S stp n s) ((@ 迭成迹 v) S stp s n)))
+
+; ScaleTube.iterViable: every iterate of `stp` from the tube is viable.
+(立律 管迭存|scale_tube_iter_viable [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)]
+   [dS : ((@ 拟距 u v) V M S)] [stp : (箭 S S)] [ref : (箭 S S)] [viable : (箭 S 理境)]
+   [gain : (箭 V V)] [eps : V] [radius : V]
+   [hT : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)] [n : 数] [s : S] [hs : (((@ 缩锥 u v) V M S dS ref radius) s)]) :
+  (viable ((@ 迭 v) S stp n s)) :=
+  (析 hT : (函 ([_ : ((@ 距管 u v) V M S dS stp ref viable gain eps radius)]) (viable ((@ 迭 v) S stp n s)))
+    [距管立 (gm rc sc ts) =>
+      (ts ((@ 迭 v) S stp n s) ((@ 管迭守 u v) V M S dS stp ref viable gain eps radius hT n s hs))]))
+
+; VSimulation: a V-enriched lax simulation of P by R. `near s q r` says q tracks s within r; it is
+; monotone in r, the gain is monotone, and every P-step from a tracked s is answered by an R-step
+; that tracks the successor within gain r.
+(立型 拟仿|VSimulation 拟仿归|VSimulation.rec [u v w] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [Q : (型 w)]
+   [P : ((@ 动 v) S)] [R : ((@ 动 w) Q)] [near : (箭 S Q V 理境)] [gain : (箭 V V)]) : 理境
+  (构 拟仿立|VSimulation.mk
+    ([nearMono : (全 ([s : S] [q : Q] [r1 : V] [r2 : V]) (箭 ((@ 量序 u) V M r1 r2) (near s q r1) (near s q r2)))]
+     [gainMono : (全 ([r1 : V] [r2 : V]) (箭 ((@ 量序 u) V M r1 r2) ((@ 量序 u) V M (gain r1) (gain r2))))]
+     [stepSim : (全 ([s : S] [s1 : S] [q : Q] [r : V]) (箭 (P s s1) (near s q r) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R q q1) (near s1 q1 (gain r)))))))]) :
+    (拟仿 V M S Q P R near gain)))
+
+; VSimulation.traceSim: an n-step run of P from s, with q tracking s within r, is answered by an
+; n-step run of R from q whose end tracks the end within gain iterated n times on r.
+(立律 仿迹|vsim_trace_sim [u v w] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [Q : (型 w)]
+   [P : ((@ 动 v) S)] [R : ((@ 动 w) Q)] [near : (箭 S Q V 理境)] [gain : (箭 V V)]
+   [hSim : ((@ 拟仿 u v w) V M S Q P R near gain)] [n : 数] [s : S] [q : Q] [r : V] [hNear : (near s q r)]) :
+  (全 ([s1 : S]) (箭 ((@ 动幂 v) S P n s s1) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R n q q1) (near s1 q1 ((@ 迭 u) V gain n r))))))) :=
+  (析 hSim : (函 ([_ : ((@ 拟仿 u v w) V M S Q P R near gain)]) (全 ([s1 : S]) (箭 ((@ 动幂 v) S P n s s1) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R n q q1) (near s1 q1 ((@ 迭 u) V gain n r))))))))
+    [拟仿立 (nm gm ss) =>
+      ((@ 数归 零) (函 ([k : 数]) (全 ([s1 : S]) (箭 ((@ 动幂 v) S P k s s1) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R k q q1) (near s1 q1 ((@ 迭 u) V gain k r))))))))
+        (函 ([s1 : S] [h : ((@ 动幂 v) S P 数零 s s1)])
+          ((@ 有立 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R 数零 q q1) (near s1 q1 ((@ 迭 u) V gain 数零 r)))) q
+            (合立 ((@ 动幂 w) Q R 数零 q q) (near s1 q ((@ 迭 u) V gain 数零 r))
+              ((@ 同反 (升 w)) Q q)
+              ((@ 同延 (升 v)) S (函 ([z : S]) (near z q r)) s s1 h hNear))))
+        (函 ([k : 数] [ih : (全 ([s1 : S]) (箭 ((@ 动幂 v) S P k s s1) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R k q q1) (near s1 q1 ((@ 迭 u) V gain k r)))))))] [s1 : S] [h : ((@ 动幂 v) S P (数继 k) s s1)])
+          (析 h : (函 ([_ : ((@ 有 (升 v)) S (函 ([m : S]) (合 ((@ 动幂 v) S P k s m) (P m s1))))]) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R (数继 k) q q1) (near s1 q1 ((@ 迭 u) V gain (数继 k) r))))))
+            [有立 (m hm) =>
+              (析 (ih m (合左 ((@ 动幂 v) S P k s m) (P m s1) hm)) : (函 ([_ : ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R k q q1) (near m q1 ((@ 迭 u) V gain k r)))))]) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R (数继 k) q q1) (near s1 q1 ((@ 迭 u) V gain (数继 k) r))))))
+                [有立 (qm hq) =>
+                  (析 (ss m s1 qm ((@ 迭 u) V gain k r) (合右 ((@ 动幂 v) S P k s m) (P m s1) hm)
+                        (合右 ((@ 动幂 w) Q R k q qm) (near m qm ((@ 迭 u) V gain k r)) hq)) :
+                      (函 ([_ : ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R qm q1) (near s1 q1 (gain ((@ 迭 u) V gain k r))))))]) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 ((@ 动幂 w) Q R (数继 k) q q1) (near s1 q1 ((@ 迭 u) V gain (数继 k) r))))))
+                    [有立 (q1 hq1) =>
+                      ((@ 有立 (升 w)) Q (函 ([q2 : Q]) (合 ((@ 动幂 w) Q R (数继 k) q q2) (near s1 q2 ((@ 迭 u) V gain (数继 k) r)))) q1
+                        (合立 ((@ 动幂 w) Q R (数继 k) q q1) (near s1 q1 ((@ 迭 u) V gain (数继 k) r))
+                          ((@ 有立 (升 w)) Q (函 ([mm : Q]) (合 ((@ 动幂 w) Q R k q mm) (R mm q1))) qm
+                            (合立 ((@ 动幂 w) Q R k q qm) (R qm q1)
+                              (合左 ((@ 动幂 w) Q R k q qm) (near m qm ((@ 迭 u) V gain k r)) hq)
+                              (合左 (R qm q1) (near s1 q1 (gain ((@ 迭 u) V gain k r))) hq1)))
+                          (合右 (R qm q1) (near s1 q1 (gain ((@ 迭 u) V gain k r))) hq1)))])])]))
+        n)]))
+
+; VSimulation.absorbStep: if the gain maps the radius ball into itself, tracking within the radius
+; survives one step.
+(立律 仿吸步|vsim_absorb_step [u v w] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [Q : (型 w)]
+   [P : ((@ 动 v) S)] [R : ((@ 动 w) Q)] [near : (箭 S Q V 理境)] [gain : (箭 V V)]
+   [hSim : ((@ 拟仿 u v w) V M S Q P R near gain)] [radius : V] [hAbsorb : (全 ([r : V]) (箭 ((@ 量序 u) V M r radius) ((@ 量序 u) V M (gain r) radius)))]
+   [s : S] [s1 : S] [q : Q] [hStep : (P s s1)] [hNear : (near s q radius)]) :
+  ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R q q1) (near s1 q1 radius)))) :=
+  (析 hSim : (函 ([_ : ((@ 拟仿 u v w) V M S Q P R near gain)]) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R q q1) (near s1 q1 radius)))))
+    [拟仿立 (nm gm ss) =>
+      (析 (ss s s1 q radius hStep hNear) : (函 ([_ : ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R q q1) (near s1 q1 (gain radius)))))]) ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R q q1) (near s1 q1 radius)))))
+        [有立 (q1 h) =>
+          ((@ 有立 (升 w)) Q (函 ([q2 : Q]) (合 (R q q2) (near s1 q2 radius))) q1
+            (合立 (R q q1) (near s1 q1 radius)
+              (合左 (R q q1) (near s1 q1 (gain radius)) h)
+              (nm s1 q1 (gain radius) radius (hAbsorb radius ((@ 量序反 u) V M radius))
+                (合右 (R q q1) (near s1 q1 (gain radius)) h))))])]))
+
+; VSimulation.absorbingClosed: the states tracked within the radius by a state of an R-closed set K
+; form a P-closed set.
+(立律 仿吸闭|vsim_absorbing_closed [u v w] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [Q : (型 w)]
+   [P : ((@ 动 v) S)] [R : ((@ 动 w) Q)] [near : (箭 S Q V 理境)] [gain : (箭 V V)]
+   [hSim : ((@ 拟仿 u v w) V M S Q P R near gain)] [radius : V] [hAbsorb : (全 ([r : V]) (箭 ((@ 量序 u) V M r radius) ((@ 量序 u) V M (gain r) radius)))]
+   [K : (箭 Q 理境)] [hClosedR : ((@ 闭 w) Q R K)]) :
+  ((@ 闭 v) S P (函 ([x : S]) ((@ 有 (升 w)) Q (函 ([q : Q]) (合 (K q) (near x q radius)))))) :=
+  (函 ([s : S] [hs : ((@ 有 (升 w)) Q (函 ([q : Q]) (合 (K q) (near s q radius))))] [s1 : S] [hst : (P s s1)])
+    (析 hs : (函 ([_ : ((@ 有 (升 w)) Q (函 ([q : Q]) (合 (K q) (near s q radius))))]) ((@ 有 (升 w)) Q (函 ([q : Q]) (合 (K q) (near s1 q radius)))))
+      [有立 (q hq) =>
+        (析 ((@ 仿吸步 u v w) V M S Q P R near gain hSim radius hAbsorb s s1 q hst (合右 (K q) (near s q radius) hq)) :
+            (函 ([_ : ((@ 有 (升 w)) Q (函 ([q1 : Q]) (合 (R q q1) (near s1 q1 radius))))]) ((@ 有 (升 w)) Q (函 ([q : Q]) (合 (K q) (near s1 q radius)))))
+          [有立 (q1 h1) =>
+            ((@ 有立 (升 w)) Q (函 ([q2 : Q]) (合 (K q2) (near s1 q2 radius))) q1
+              (合立 (K q1) (near s1 q1 radius)
+                (hClosedR q (合左 (K q) (near s q radius) hq) q1 (合左 (R q q1) (near s1 q1 radius) h1))
+                (合右 (R q q1) (near s1 q1 radius) h1)))])])))
+
+; VSimulation.absorbingRadiusTransfer (P3 construction): if q is eternally viable for R's guard,
+; s is tracked by q within r0 <= radius, the gain absorbs the radius ball and R's guard within the
+; radius forces P's guard, then s is eternally viable for P (Gfp) and every state reachable from s is
+; guarded. Proof: the states tracked within the radius by Gfp states are P-closed and guarded.
+(立律 仿吸传极|vsim_absorbing_radius_transfer [u v w] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [Q : (型 w)]
+   [P : ((@ 动 v) S)] [R : ((@ 动 w) Q)] [near : (箭 S Q V 理境)] [gain : (箭 V V)]
+   [hSim : ((@ 拟仿 u v w) V M S Q P R near gain)] [radius : V] [hAbsorb : (全 ([r : V]) (箭 ((@ 量序 u) V M r radius) ((@ 量序 u) V M (gain r) radius)))]
+   [guardS : (箭 S 理境)] [guardQ : (箭 Q 理境)]
+   [hGuardTransfer : (全 ([x : S] [y : Q]) (箭 (guardQ y) (near x y radius) (guardS x)))]
+   [s : S] [q : Q] [r0 : V]
+   [hq : (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q)] [hNear : (near s q r0)] [hr0 : ((@ 量序 u) V M r0 radius)]) :
+  (合 ((@ 大极 v) S ((@ 守框算 v) S P guardS) s) (全 ([t : S]) (箭 ((@ 迹 v) S P s t) (guardS t)))) :=
+  (析 hSim : (函 ([_ : ((@ 拟仿 u v w) V M S Q P R near gain)]) (合 ((@ 大极 v) S ((@ 守框算 v) S P guardS) s) (全 ([t : S]) (箭 ((@ 迹 v) S P s t) (guardS t)))))
+    [拟仿立 (nm gm ss) =>
+      (若 [hMono : ((@ 单调算子 w) Q ((@ 守框算 w) Q R guardQ)) :=
+            (函 ([X : (箭 Q 理境)] [Y : (箭 Q 理境)] [hXY : (全 ([y : Q]) (箭 (X y) (Y y)))] [y : Q] [hy : (((@ 守框算 w) Q R guardQ) X y)])
+              (合立 (guardQ y) ((@ 框 w) Q R Y y)
+                (合左 (guardQ y) ((@ 框 w) Q R X y) hy)
+                ((@ 框单调 w) Q R X Y hXY y (合右 (guardQ y) ((@ 框 w) Q R X y) hy))))]
+        (若 [hPostR : (全 ([y : Q]) (箭 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y) (((@ 守框算 w) Q R guardQ) ((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y))) :=
+              (函 ([y : Q] [hy : (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y)]) ((@ 大极展 w) Q ((@ 守框算 w) Q R guardQ) hMono y hy))]
+          (若 [hLift : ((@ 闭 v) S P (函 ([x : S]) ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near x q2 radius)))))) :=
+                ((@ 仿吸闭 u v w) V M S Q P R near gain hSim radius hAbsorb ((@ 大极 w) Q ((@ 守框算 w) Q R guardQ))
+                  (函 ([y : Q] [hy : (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y)]) (合右 (guardQ y) ((@ 框 w) Q R ((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y) (hPostR y hy))))]
+            (若 [hWithin : (全 ([x : S]) (箭 ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near x q2 radius)))) (guardS x))) :=
+                  (函 ([x : S] [hx : ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near x q2 radius))))])
+                    (析 hx : (函 ([_ : ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near x q2 radius))))]) (guardS x))
+                      [有立 (y hy) =>
+                        (hGuardTransfer x y
+                          (合左 (guardQ y) ((@ 框 w) Q R ((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y) (hPostR y (合左 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y) (near x y radius) hy)))
+                          (合右 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) y) (near x y radius) hy))]))]
+              (若 [hs : ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near s q2 radius)))) :=
+                    ((@ 有立 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near s q2 radius))) q
+                      (合立 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q) (near s q radius) hq (nm s q r0 radius hr0 hNear)))]
+                (合立 ((@ 大极 v) S ((@ 守框算 v) S P guardS) s) (全 ([t : S]) (箭 ((@ 迹 v) S P s t) (guardS t)))
+                  ((@ 闭蕴入极 v) S P guardS (函 ([x : S]) ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near x q2 radius))))) hWithin hLift s hs)
+                  (函 ([t : S] [tr : ((@ 迹 v) S P s t)])
+                    (hWithin t ((@ 闭守迹 v) S P (函 ([x : S]) ((@ 有 (升 w)) Q (函 ([q2 : Q]) (合 (((@ 大极 w) Q ((@ 守框算 w) Q R guardQ)) q2) (near x q2 radius))))) hLift s hs t tr)))))))))]))
+
+; VSimulation.refl: every process simulates itself with near = equality and gain = identity.
+(立律 仿自|vsim_refl [u v] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S : (型 v)] [P : ((@ 动 v) S)]) :
+  ((@ 拟仿 u v v) V M S S P P (函 ([a : S] [b : S] [r : V]) ((@ 同 (升 v)) S a b)) (函 ([r : V]) r)) :=
+  ((@ 拟仿立 u v v) V M S S P P (函 ([a : S] [b : S] [r : V]) ((@ 同 (升 v)) S a b)) (函 ([r : V]) r)
+    (函 ([a : S] [b : S] [r1 : V] [r2 : V] [h : ((@ 量序 u) V M r1 r2)] [e : ((@ 同 (升 v)) S a b)]) e)
+    (函 ([r1 : V] [r2 : V] [h : ((@ 量序 u) V M r1 r2)]) h)
+    (函 ([a : S] [a1 : S] [b : S] [r : V] [h : (P a a1)] [e : ((@ 同 (升 v)) S a b)])
+      ((@ 有立 (升 v)) S (函 ([b1 : S]) (合 (P b b1) ((@ 同 (升 v)) S a1 b1))) a1
+        (合立 (P b a1) ((@ 同 (升 v)) S a1 a1)
+          ((@ 同延 (升 v)) S (函 ([z : S]) (P z a1)) a b e h)
+          ((@ 同反 (升 v)) S a1))))))
+
+; VSimulation.compOfDom: two simulations P1 -> P2 -> P3 compose (near through some middle state)
+; under any monotone gain g dominating both gains.
+(立律 仿合界|vsim_comp_of_dom [u v w q] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S1 : (型 v)] [S2 : (型 w)] [S3 : (型 q)]
+   [P1 : ((@ 动 v) S1)] [P2 : ((@ 动 w) S2)] [P3 : ((@ 动 q) S3)]
+   [near1 : (箭 S1 S2 V 理境)] [gain1 : (箭 V V)] [near2 : (箭 S2 S3 V 理境)] [gain2 : (箭 V V)]
+   [sim1 : ((@ 拟仿 u v w) V M S1 S2 P1 P2 near1 gain1)] [sim2 : ((@ 拟仿 u w q) V M S2 S3 P2 P3 near2 gain2)]
+   [g : (箭 V V)] [hgMono : (全 ([r1 : V] [r2 : V]) (箭 ((@ 量序 u) V M r1 r2) ((@ 量序 u) V M (g r1) (g r2))))]
+   [hDom1 : (全 ([r : V]) ((@ 量序 u) V M (gain1 r) (g r)))] [hDom2 : (全 ([r : V]) ((@ 量序 u) V M (gain2 r) (g r)))]) :
+  ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) g) :=
+  (析 sim1 : (函 ([_ : ((@ 拟仿 u v w) V M S1 S2 P1 P2 near1 gain1)]) ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) g))
+    [拟仿立 (nm1 gm1 ss1) =>
+      (析 sim2 : (函 ([_ : ((@ 拟仿 u w q) V M S2 S3 P2 P3 near2 gain2)]) ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) g))
+        [拟仿立 (nm2 gm2 ss2) =>
+          ((@ 拟仿立 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) g
+            (函 ([a : S1] [c : S3] [r1 : V] [r2 : V] [hLe : ((@ 量序 u) V M r1 r2)] [hN : ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r1) (near2 b c r1))))])
+              (析 hN : (函 ([_ : ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r1) (near2 b c r1))))]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r2) (near2 b c r2)))))
+                [有立 (b hb) =>
+                  ((@ 有立 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a b2 r2) (near2 b2 c r2))) b
+                    (合立 (near1 a b r2) (near2 b c r2)
+                      (nm1 a b r1 r2 hLe (合左 (near1 a b r1) (near2 b c r1) hb))
+                      (nm2 b c r1 r2 hLe (合右 (near1 a b r1) (near2 b c r1) hb))))]))
+            hgMono
+            (函 ([a : S1] [a1 : S1] [c : S3] [r : V] [hStep : (P1 a a1)] [hN : ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))])
+              (析 hN : (函 ([_ : ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))]) ((@ 有 (升 q)) S3 (函 ([c1 : S3]) (合 (P3 c c1) ((@ 有 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a1 b2 (g r)) (near2 b2 c1 (g r)))))))))
+                [有立 (b hb) =>
+                  (析 (ss1 a a1 b r hStep (合左 (near1 a b r) (near2 b c r) hb)) :
+                      (函 ([_ : ((@ 有 (升 w)) S2 (函 ([b1 : S2]) (合 (P2 b b1) (near1 a1 b1 (gain1 r)))))]) ((@ 有 (升 q)) S3 (函 ([c1 : S3]) (合 (P3 c c1) ((@ 有 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a1 b2 (g r)) (near2 b2 c1 (g r)))))))))
+                    [有立 (b1 h1) =>
+                      (析 (ss2 b b1 c r (合左 (P2 b b1) (near1 a1 b1 (gain1 r)) h1) (合右 (near1 a b r) (near2 b c r) hb)) :
+                          (函 ([_ : ((@ 有 (升 q)) S3 (函 ([c1 : S3]) (合 (P3 c c1) (near2 b1 c1 (gain2 r)))))]) ((@ 有 (升 q)) S3 (函 ([c1 : S3]) (合 (P3 c c1) ((@ 有 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a1 b2 (g r)) (near2 b2 c1 (g r)))))))))
+                        [有立 (c1 h2) =>
+                          ((@ 有立 (升 q)) S3 (函 ([c2 : S3]) (合 (P3 c c2) ((@ 有 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a1 b2 (g r)) (near2 b2 c2 (g r))))))) c1
+                            (合立 (P3 c c1) ((@ 有 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a1 b2 (g r)) (near2 b2 c1 (g r)))))
+                              (合左 (P3 c c1) (near2 b1 c1 (gain2 r)) h2)
+                              ((@ 有立 (升 w)) S2 (函 ([b2 : S2]) (合 (near1 a1 b2 (g r)) (near2 b2 c1 (g r)))) b1
+                                (合立 (near1 a1 b1 (g r)) (near2 b1 c1 (g r))
+                                  (nm1 a1 b1 (gain1 r) (g r) (hDom1 r) (合右 (P2 b b1) (near1 a1 b1 (gain1 r)) h1))
+                                  (nm2 b1 c1 (gain2 r) (g r) (hDom2 r) (合右 (P3 c c1) (near2 b1 c1 (gain2 r)) h2))))))])])])))])]))
+
+; VSimulation.compSameGain: equal gains compose under the shared gain.
+(立律 仿合同益|vsim_comp_same_gain [u v w q] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S1 : (型 v)] [S2 : (型 w)] [S3 : (型 q)]
+   [P1 : ((@ 动 v) S1)] [P2 : ((@ 动 w) S2)] [P3 : ((@ 动 q) S3)]
+   [near1 : (箭 S1 S2 V 理境)] [gain1 : (箭 V V)] [near2 : (箭 S2 S3 V 理境)] [gain2 : (箭 V V)]
+   [sim1 : ((@ 拟仿 u v w) V M S1 S2 P1 P2 near1 gain1)] [sim2 : ((@ 拟仿 u w q) V M S2 S3 P2 P3 near2 gain2)]
+   [hEq : (全 ([r : V]) ((@ 同 (升 u)) V (gain1 r) (gain2 r)))]) :
+  ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) gain2) :=
+  (析 sim2 : (函 ([_ : ((@ 拟仿 u w q) V M S2 S3 P2 P3 near2 gain2)]) ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) gain2))
+    [拟仿立 (nm2 gm2 ss2) =>
+      ((@ 仿合界 u v w q) V M S1 S2 S3 P1 P2 P3 near1 gain1 near2 gain2 sim1 sim2 gain2 gm2
+        (函 ([r : V]) ((@ 同延 (升 u)) V (函 ([z : V]) ((@ 量序 u) V M (gain1 r) z)) (gain1 r) (gain2 r) (hEq r) ((@ 量序反 u) V M (gain1 r))))
+        (函 ([r : V]) ((@ 量序反 u) V M (gain2 r))))]))
+
+; VSimulation.compAdd: simulations with nonnegative gains compose under the sum of the gains.
+(立律 仿合加|vsim_comp_add [u v w q] (理)
+  ([V : (型 u)] [M : ((@ 量 u) V)] [S1 : (型 v)] [S2 : (型 w)] [S3 : (型 q)]
+   [P1 : ((@ 动 v) S1)] [P2 : ((@ 动 w) S2)] [P3 : ((@ 动 q) S3)]
+   [near1 : (箭 S1 S2 V 理境)] [gain1 : (箭 V V)] [near2 : (箭 S2 S3 V 理境)] [gain2 : (箭 V V)]
+   [sim1 : ((@ 拟仿 u v w) V M S1 S2 P1 P2 near1 gain1)] [sim2 : ((@ 拟仿 u w q) V M S2 S3 P2 P3 near2 gain2)]
+   [hNonneg1 : (全 ([r : V]) ((@ 量序 u) V M ((@ 量零 u) V M) (gain1 r)))] [hNonneg2 : (全 ([r : V]) ((@ 量序 u) V M ((@ 量零 u) V M) (gain2 r)))]) :
+  ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) (函 ([r : V]) ((@ 量益 u) V M (gain1 r) (gain2 r)))) :=
+  (析 sim1 : (函 ([_ : ((@ 拟仿 u v w) V M S1 S2 P1 P2 near1 gain1)]) ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) (函 ([r : V]) ((@ 量益 u) V M (gain1 r) (gain2 r)))))
+    [拟仿立 (nm1 gm1 ss1) =>
+      (析 sim2 : (函 ([_ : ((@ 拟仿 u w q) V M S2 S3 P2 P3 near2 gain2)]) ((@ 拟仿 u v q) V M S1 S3 P1 P3 (函 ([a : S1] [c : S3] [r : V]) ((@ 有 (升 w)) S2 (函 ([b : S2]) (合 (near1 a b r) (near2 b c r))))) (函 ([r : V]) ((@ 量益 u) V M (gain1 r) (gain2 r)))))
+        [拟仿立 (nm2 gm2 ss2) =>
+          ((@ 仿合界 u v w q) V M S1 S2 S3 P1 P2 P3 near1 gain1 near2 gain2 sim1 sim2 (函 ([r : V]) ((@ 量益 u) V M (gain1 r) (gain2 r)))
+            (函 ([r1 : V] [r2 : V] [h : ((@ 量序 u) V M r1 r2)])
+              ((@ 量加保序 u) V M (gain1 r1) (gain1 r2) (gain2 r1) (gain2 r2) (gm1 r1 r2 h) (gm2 r1 r2 h)))
+            (函 ([r : V])
+          ((@ 量序传 u) V M (gain1 r) ((@ 量益 u) V M (gain1 r) ((@ 量零 u) V M)) ((@ 量益 u) V M (gain1 r) (gain2 r)) ((@ 同延 (升 u)) V (函 ([z : V]) ((@ 量序 u) V M (gain1 r) z)) (gain1 r) ((@ 量益 u) V M (gain1 r) ((@ 量零 u) V M))
+              ((@ 同对 (升 u)) V ((@ 量益 u) V M (gain1 r) ((@ 量零 u) V M)) (gain1 r)
+              (析 M : (函 ([N0 : ((@ 量 u) V)]) ((@ 同 (升 u)) V ((@ 量益 u) V N0 (gain1 r) ((@ 量零 u) V N0)) (gain1 r)))
+                [量立 (z0 p0 l0 o0 lr0 lt0 za0 az0 al0) => (az0 (gain1 r))]))
+              ((@ 量序反 u) V M (gain1 r))) ((@ 量加保序 u) V M (gain1 r) (gain1 r) ((@ 量零 u) V M) (gain2 r) ((@ 量序反 u) V M (gain1 r)) (hNonneg2 r))))
+            (函 ([r : V])
+          ((@ 量序传 u) V M (gain2 r) ((@ 量益 u) V M ((@ 量零 u) V M) (gain2 r)) ((@ 量益 u) V M (gain1 r) (gain2 r)) ((@ 同延 (升 u)) V (函 ([z : V]) ((@ 量序 u) V M (gain2 r) z)) (gain2 r) ((@ 量益 u) V M ((@ 量零 u) V M) (gain2 r))
+              ((@ 同对 (升 u)) V ((@ 量益 u) V M ((@ 量零 u) V M) (gain2 r)) (gain2 r)
+              (析 M : (函 ([N0 : ((@ 量 u) V)]) ((@ 同 (升 u)) V ((@ 量益 u) V N0 ((@ 量零 u) V N0) (gain2 r)) (gain2 r)))
+                [量立 (z0 p0 l0 o0 lr0 lt0 za0 az0 al0) => (za0 (gain2 r))]))
+              ((@ 量序反 u) V M (gain2 r))) ((@ 量加保序 u) V M ((@ 量零 u) V M) (gain1 r) (gain2 r) (gain2 r) (hNonneg1 r) ((@ 量序反 u) V M (gain2 r))))))])]))
+; --- 5c. List pigeonholes (Lean `Composition.noInjectiveIntoShorterList`,
+; `cardLowerBoundOfPairwiseSep`, `stockUnheld`), all read off the bounded pigeonhole 鸽笼界: a finite
+; choice turns `every one of 0..M has a partner below M` into a code 0..M -> 0..M-1, and a collision of
+; that code is the pair the statement forbids. 表取 reads a list by position (with a default).
+
+; Finite choice on 0..N: if every i <= N has some j with P i j, one code c picks such a j for all of them
+; (extend the code one position at a time with a decided `if`).
+(立律 有限择|finite_choice (理)
+  ([P : (箭 数 数 理境)] [N : 数] [h : (全 ([i : 数]) (箭 (不逾 i N) ((@ 有 1) 数 (P i))))]) :
+  ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i N) (P i (c i)))))) :=
+  ((@ 数归 零) (函 ([k : 数]) (箭 (不逾 k N) ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i k) (P i (c i))))))))
+    (函 ([hk : (不逾 数零 N)])
+      (析 (h 数零 hk) : (函 ([_ : ((@ 有 1) 数 (P 数零))]) ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i 数零) (P i (c i)))))))
+        [有立 (j0 p0) =>
+          ((@ 有立 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i 数零) (P i (c i))))) (函 ([_ : 数]) j0)
+            (函 ([i : 数] [hi : (不逾 i 数零)])
+              ((@ 同延 1) 数 (函 ([z : 数]) (P z j0)) 数零 i ((@ 同对 1) 数 i 数零 (逾零即零 i hi)) p0)))]))
+    (函 ([k : 数] [ih : (箭 (不逾 k N) ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i k) (P i (c i)))))))] [hk : (不逾 (数继 k) N)])
+      (析 (ih (逾传 k (数继 k) N (逾继 k) hk)) : (函 ([_ : ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i k) (P i (c i))))))]) ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i (数继 k)) (P i (c i)))))))
+        [有立 (c hc) =>
+          (析 (h (数继 k) hk) : (函 ([_ : ((@ 有 1) 数 (P (数继 k)))]) ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i (数继 k)) (P i (c i)))))))
+            [有立 (j pj) =>
+              ((@ 有立 1) (箭 数 数) (函 ([c2 : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i (数继 k)) (P i (c2 i))))) (函 ([x : 数]) (择数 (数判同 x (数继 k)) j (c x)))
+                (函 ([i : 数] [hi : (不逾 i (数继 k))])
+                  (析 (逾继分 i k hi) : (函 ([_ : (分命 (不逾 i k) ((@ 同 1) 数 i (数继 k)))]) (P i (择数 (数判同 i (数继 k)) j (c i))))
+                    [分命左 (hle) =>
+                      ((@ 同延 1) 然否 (函 ([bb : 然否]) (P i (择数 bb j (c i)))) 假然 (数判同 i (数继 k))
+                        ((@ 同对 1) 然否 (数判同 i (数继 k)) 假然
+                          (异则判假 i (数继 k)
+                            (函 ([e : ((@ 同 1) 数 i (数继 k))])
+                              (继不自逾 k ((@ 同延 1) 数 (函 ([z : 数]) (不逾 z k)) i (数继 k) e hle)))))
+                        (hc i hle))]
+                    [分命右 (e) =>
+                      ((@ 同延 1) 数 (函 ([z : 数]) (P z (择数 (数判同 z (数继 k)) j (c z)))) (数继 k) i ((@ 同对 1) 数 i (数继 k) e)
+                        ((@ 同延 1) 然否 (函 ([bb : 然否]) (P (数继 k) (择数 bb j (c (数继 k))))) 真然 (数判同 (数继 k) (数继 k))
+                          ((@ 同对 1) 然否 (数判同 (数继 k) (数继 k)) 真然 (判同自 (数继 k)))
+                          pj))])))])]))
+    N (逾反 N)))
+
+; Matched-list collision: if every member of xs has an S-partner in ys and ys is shorter, two
+; positions i < j of xs share a partner. The positions 0..len ys of xs each pick the position of a
+; partner below len ys (有限择), and 鸽笼界 makes two picks equal.
+(立律 配表撞|matched_list_collision [u w] (理)
+  ([A : (型 u)] [B : (型 w)] [S : (箭 A B 理境)] [dflt : A] [xs : ((@ 列表 u) A)] [ys : ((@ 列表 w) B)]
+   [hMatch : (全 ([a : A]) (箭 ((@ 在表 u) A a xs) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b ys) (S a b))))))]
+   [hShort : (严小 ((@ 表长 w) B ys) ((@ 表长 u) A xs))]) :
+  ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b)))))))))) :=
+  (析 (hMatch ((@ 表取 u) A dflt xs 数零) ((@ 取在表 u) A dflt xs 数零 (逾传 (数继 数零) (数继 ((@ 表长 w) B ys)) ((@ 表长 u) A xs) (继保逾 数零 ((@ 表长 w) B ys) (零不逾 ((@ 表长 w) B ys))) hShort))) :
+      (函 ([_ : ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b ys) (S ((@ 表取 u) A dflt xs 数零) b))))]) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b)))))))))))
+    [有立 (b0 hb0) =>
+      (析 (有限择 (函 ([i : 数] [j : 数]) (合 (严小 j ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys j)))) ((@ 表长 w) B ys)
+            (函 ([i : 数] [hi : (不逾 i ((@ 表长 w) B ys))])
+                (析 (hMatch ((@ 表取 u) A dflt xs i) ((@ 取在表 u) A dflt xs i (逾传 (数继 i) (数继 ((@ 表长 w) B ys)) ((@ 表长 u) A xs) (继保逾 i ((@ 表长 w) B ys) hi) hShort))) :
+                    (函 ([_ : ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b ys) (S ((@ 表取 u) A dflt xs i) b))))]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys j))))))
+                  [有立 (b hb) =>
+                    (析 ((@ 在表取 w) B b0 b ys (合左 ((@ 在表 w) B b ys) (S ((@ 表取 u) A dflt xs i) b) hb)) :
+                        (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 w) B ys)) ((@ 同 (升 w)) B ((@ 表取 w) B b0 ys j) b))))]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys j))))))
+                      [有立 (j hj) =>
+                        ((@ 有立 1) 数 (函 ([j2 : 数]) (合 (严小 j2 ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys j2)))) j
+                          (合立 (严小 j ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys j))
+                            (合左 (严小 j ((@ 表长 w) B ys)) ((@ 同 (升 w)) B ((@ 表取 w) B b0 ys j) b) hj)
+                            ((@ 同延 (升 w)) B (函 ([z : B]) (S ((@ 表取 u) A dflt xs i) z)) b ((@ 表取 w) B b0 ys j)
+                              ((@ 同对 (升 w)) B ((@ 表取 w) B b0 ys j) b (合右 (严小 j ((@ 表长 w) B ys)) ((@ 同 (升 w)) B ((@ 表取 w) B b0 ys j) b) hj))
+                              (合右 ((@ 在表 w) B b ys) (S ((@ 表取 u) A dflt xs i) b) hb))))])]))) :
+          (函 ([_ : ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i ((@ 表长 w) B ys)) (合 (严小 (c i) ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys (c i))))))))]) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b)))))))))))
+        [有立 (c hc) =>
+          (析 (鸽笼界 ((@ 表长 w) B ys) c (函 ([i : 数] [hi : (不逾 i ((@ 表长 w) B ys))]) (合左 (严小 (c i) ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys (c i))) (hc i hi)))) :
+              (函 ([_ : ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (撞对 c ((@ 表长 w) B ys) i j)))))]) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b)))))))))))
+            [有立 (i ri) =>
+              (析 ri : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (撞对 c ((@ 表长 w) B ys) i j)))]) ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b)))))))))))
+                [有立 (j hij) =>
+                  (若 [hlt : (严小 i j) := (合左 (严小 i j) (合 (不逾 j ((@ 表长 w) B ys)) ((@ 同 1) 数 (c i) (c j))) hij)]
+                    (若 [hjM : (不逾 j ((@ 表长 w) B ys)) := (合左 (不逾 j ((@ 表长 w) B ys)) ((@ 同 1) 数 (c i) (c j)) (合右 (严小 i j) (合 (不逾 j ((@ 表长 w) B ys)) ((@ 同 1) 数 (c i) (c j))) hij))]
+                      (若 [hcij : ((@ 同 1) 数 (c i) (c j)) := (合右 (不逾 j ((@ 表长 w) B ys)) ((@ 同 1) 数 (c i) (c j)) (合右 (严小 i j) (合 (不逾 j ((@ 表长 w) B ys)) ((@ 同 1) 数 (c i) (c j))) hij))]
+                        ((@ 有立 1) 数 (函 ([i2 : 数]) ((@ 有 1) 数 (函 ([j2 : 数]) (合 (严小 i2 j2) (合 (严小 j2 ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i2) b) (S ((@ 表取 u) A dflt xs j2) b))))))))) i
+                          ((@ 有立 1) 数 (函 ([j2 : 数]) (合 (严小 i j2) (合 (严小 j2 ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j2) b))))))) j
+                            (合立 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b)))))
+                              hlt
+                              (合立 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b))))
+                                (逾传 (数继 j) (数继 ((@ 表长 w) B ys)) ((@ 表长 u) A xs) (继保逾 j ((@ 表长 w) B ys) hjM) hShort)
+                                ((@ 有立 (升 w)) B (函 ([b : B]) (合 (S ((@ 表取 u) A dflt xs i) b) (S ((@ 表取 u) A dflt xs j) b))) ((@ 表取 w) B b0 ys (c i))
+                                  (合立 (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys (c i))) (S ((@ 表取 u) A dflt xs j) ((@ 表取 w) B b0 ys (c i)))
+                                    (合右 (严小 (c i) ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs i) ((@ 表取 w) B b0 ys (c i))) (hc i (逾传 i (数继 i) ((@ 表长 w) B ys) (逾继 i) (逾传 (数继 i) j ((@ 表长 w) B ys) hlt hjM))))
+                                    ((@ 同延 1) 数 (函 ([z : 数]) (S ((@ 表取 u) A dflt xs j) ((@ 表取 w) B b0 ys z))) (c j) (c i) ((@ 同对 1) 数 (c i) (c j) hcij)
+                                      (合右 (严小 (c j) ((@ 表长 w) B ys)) (S ((@ 表取 u) A dflt xs j) ((@ 表取 w) B b0 ys (c j))) (hc j hjM))))))))))))])])])]))
+
+; noInjectiveIntoShorterList: a map injective on a list without repeats cannot send it into a
+; shorter list.
+(立律 无单入短|no_injective_into_shorter_list [u w] (理)
+  ([A : (型 u)] [B : (型 w)] [xs : ((@ 列表 u) A)] [ys : ((@ 列表 w) B)]
+   [hDist : ((@ 表互异 u) A xs)] [f : (箭 A B)]
+   [hCover : (全 ([x : A]) (箭 ((@ 在表 u) A x xs) ((@ 在表 w) B (f x) ys)))]
+   [hInj : (全 ([x : A] [y : A]) (箭 ((@ 在表 u) A x xs) ((@ 在表 u) A y xs) ((@ 同 (升 w)) B (f x) (f y)) ((@ 同 (升 u)) A x y)))]
+   [hShort : (严小 ((@ 表长 w) B ys) ((@ 表长 u) A xs))]) :
+  空 :=
+  (析 ((@ 正长有元 u) A xs (逾传 (数继 数零) (数继 ((@ 表长 w) B ys)) ((@ 表长 u) A xs) (继保逾 数零 ((@ 表长 w) B ys) (零不逾 ((@ 表长 w) B ys))) hShort)) : (函 ([_ : ((@ 有 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a xs)))]) 空)
+    [有立 (a0 ha0) =>
+      (析 ((@ 配表撞 u w) A B (函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) a0 xs ys
+            (函 ([x : A] [hx : ((@ 在表 u) A x xs)])
+              ((@ 有立 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b ys) ((@ 同 (升 w)) B (f x) b))) (f x)
+                (合立 ((@ 在表 w) B (f x) ys) ((@ 同 (升 w)) B (f x) (f x)) (hCover x hx) ((@ 同反 (升 w)) B (f x)))))
+            hShort) :
+          (函 ([_ : ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b))))))))))]) 空)
+        [有立 (i ri) =>
+              (析 ri : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b))))))))]) 空)
+                [有立 (j rj) =>
+                  (析 (合右 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b))))) rj) :
+                      (函 ([_ : (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b)))))]) 空)
+                    [合立 (hjL hb) =>
+                      (析 hb : (函 ([_ : ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b))))]) 空)
+                        [有立 (b hbb) =>
+                          ((@ 离位 u) A ((@ 同 (升 u)) A) a0 xs hDist i j
+                            (合左 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b))))) rj) hjL
+                            (hInj ((@ 表取 u) A a0 xs i) ((@ 表取 u) A a0 xs j)
+                              ((@ 取在表 u) A a0 xs i (逾传 (数继 i) j ((@ 表长 u) A xs) (合左 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (f x) b)) ((@ 表取 u) A a0 xs j) b))))) rj) (逾传 j (数继 j) ((@ 表长 u) A xs) (逾继 j) hjL)))
+                              ((@ 取在表 u) A a0 xs j hjL)
+                              ((@ 同传 (升 w)) B (f ((@ 表取 u) A a0 xs i)) b (f ((@ 表取 u) A a0 xs j))
+                                (合左 ((@ 同 (升 w)) B (f ((@ 表取 u) A a0 xs i)) b) ((@ 同 (升 w)) B (f ((@ 表取 u) A a0 xs j)) b) hbb)
+                                ((@ 同对 (升 w)) B (f ((@ 表取 u) A a0 xs j)) b (合右 ((@ 同 (升 w)) B (f ((@ 表取 u) A a0 xs i)) b) ((@ 同 (升 w)) B (f ((@ 表取 u) A a0 xs j)) b) hbb)))))])])])])]))
+
+; cardLowerBoundOfPairwiseSep: a list pairwise R-separated whose quotient map q lands in ys and is sound
+; (equal q-values force R) is no longer than ys. Lean's extra hypotheses `R` reflexive and symmetric
+; are not needed here: the collision comes as positions i < j, which DistinctUnder already separates.
+(立律 离界|card_lower_bound_of_pairwise_sep [u w] (理)
+  ([A : (型 u)] [B : (型 w)] [R : (箭 A A 理境)] [xs : ((@ 列表 u) A)] [ys : ((@ 列表 w) B)]
+   [hSep : ((@ 表互离 u) A R xs)] [q : (箭 A B)]
+   [hCover : (全 ([x : A]) (箭 ((@ 在表 u) A x xs) ((@ 在表 w) B (q x) ys)))]
+   [hSound : (全 ([x : A] [y : A]) (箭 ((@ 在表 u) A x xs) ((@ 在表 u) A y xs) ((@ 同 (升 w)) B (q x) (q y)) (R x y)))]) :
+  (不逾 ((@ 表长 u) A xs) ((@ 表长 w) B ys)) :=
+  (析 (数逾可比 ((@ 表长 u) A xs) ((@ 表长 w) B ys)) : (函 ([_ : (分命 (不逾 ((@ 表长 u) A xs) ((@ 表长 w) B ys)) (不逾 ((@ 表长 w) B ys) ((@ 表长 u) A xs)))]) (不逾 ((@ 表长 u) A xs) ((@ 表长 w) B ys)))
+    [分命左 (hle) => hle]
+    [分命右 (hge) =>
+      (析 (数判分 ((@ 表长 w) B ys) ((@ 表长 u) A xs)) : (函 ([_ : (分命 ((@ 同 1) 数 ((@ 表长 w) B ys) ((@ 表长 u) A xs)) (非 ((@ 同 1) 数 ((@ 表长 w) B ys) ((@ 表长 u) A xs))))]) (不逾 ((@ 表长 u) A xs) ((@ 表长 w) B ys)))
+        [分命左 (e) => (等得逾 ((@ 表长 u) A xs) ((@ 表长 w) B ys) ((@ 同对 1) 数 ((@ 表长 w) B ys) ((@ 表长 u) A xs) e))]
+        [分命右 (ne) =>
+          (空消命 (不逾 ((@ 表长 u) A xs) ((@ 表长 w) B ys))
+            (若 [hShort : (严小 ((@ 表长 w) B ys) ((@ 表长 u) A xs)) := (小继异则小 ((@ 表长 w) B ys) ((@ 表长 u) A xs) (继保逾 ((@ 表长 w) B ys) ((@ 表长 u) A xs) hge) ne)]
+              (析 ((@ 正长有元 u) A xs (逾传 (数继 数零) (数继 ((@ 表长 w) B ys)) ((@ 表长 u) A xs) (继保逾 数零 ((@ 表长 w) B ys) (零不逾 ((@ 表长 w) B ys))) hShort)) : (函 ([_ : ((@ 有 (升 u)) A (函 ([a : A]) ((@ 在表 u) A a xs)))]) 空)
+                [有立 (a0 ha0) =>
+                  (析 ((@ 配表撞 u w) A B (函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) a0 xs ys
+                        (函 ([x : A] [hx : ((@ 在表 u) A x xs)])
+                          ((@ 有立 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b ys) ((@ 同 (升 w)) B (q x) b))) (q x)
+                            (合立 ((@ 在表 w) B (q x) ys) ((@ 同 (升 w)) B (q x) (q x)) (hCover x hx) ((@ 同反 (升 w)) B (q x)))))
+                        hShort) :
+                      (函 ([_ : ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b))))))))))]) 空)
+                    [有立 (i ri) =>
+              (析 ri : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b))))))))]) 空)
+                [有立 (j rj) =>
+                  (析 (合右 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b))))) rj) :
+                      (函 ([_ : (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b)))))]) 空)
+                    [合立 (hjL hb) =>
+                      (析 hb : (函 ([_ : ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b))))]) 空)
+                        [有立 (b hbb) =>
+                          ((@ 离位 u) A R a0 xs hSep i j
+                            (合左 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b))))) rj) hjL
+                            (hSound ((@ 表取 u) A a0 xs i) ((@ 表取 u) A a0 xs j)
+                              ((@ 取在表 u) A a0 xs i (逾传 (数继 i) j ((@ 表长 u) A xs) (合左 (严小 i j) (合 (严小 j ((@ 表长 u) A xs)) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs i) b) ((函 ([x : A] [b : B]) ((@ 同 (升 w)) B (q x) b)) ((@ 表取 u) A a0 xs j) b))))) rj) (逾传 j (数继 j) ((@ 表长 u) A xs) (逾继 j) hjL)))
+                              ((@ 取在表 u) A a0 xs j hjL)
+                              ((@ 同传 (升 w)) B (q ((@ 表取 u) A a0 xs i)) b (q ((@ 表取 u) A a0 xs j))
+                                (合左 ((@ 同 (升 w)) B (q ((@ 表取 u) A a0 xs i)) b) ((@ 同 (升 w)) B (q ((@ 表取 u) A a0 xs j)) b) hbb)
+                                ((@ 同对 (升 w)) B (q ((@ 表取 u) A a0 xs j)) b (合右 ((@ 同 (升 w)) B (q ((@ 表取 u) A a0 xs i)) b) ((@ 同 (升 w)) B (q ((@ 表取 u) A a0 xs j)) b) hbb)))))])])])])])))])]))
+
+; stockUnheld: readings d 0, d 1, ... that are pairwise not alike (`same` symmetric and transitive)
+; are not all matched by members of one finite list. The positions 0..len stock pick matching stock
+; positions below len stock, 鸽笼界 makes two picks i < j equal, and then d i is alike d j.
+(立律 库不尽|stock_unheld [w] (理)
+  ([B : (型 w)] [same : (箭 B B 理境)]
+   [hSymm : (全 ([b1 : B] [b2 : B]) (箭 (same b1 b2) (same b2 b1)))]
+   [hTrans : (全 ([b1 : B] [b2 : B] [b3 : B]) (箭 (same b1 b2) (same b2 b3) (same b1 b3)))]
+   [stock : ((@ 列表 w) B)] [d : (箭 数 B)]
+   [hDiff : (全 ([m : 数] [n : 数]) (箭 (严小 m n) (非 (same (d m) (d n)))))]) :
+  (非 (全 ([n : 数]) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b stock) (same b (d n))))))) :=
+  (函 ([hCov : (全 ([n : 数]) ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b stock) (same b (d n))))))])
+    (析 (hCov 数零) : (函 ([_ : ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b stock) (same b (d 数零)))))]) 空)
+      [有立 (b0 hb0) =>
+        (析 (有限择 (函 ([i : 数] [j : 数]) (合 (严小 j ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock j) (d i)))) ((@ 表长 w) B stock)
+              (函 ([i : 数] [hi : (不逾 i ((@ 表长 w) B stock))])
+                (析 (hCov i) : (函 ([_ : ((@ 有 (升 w)) B (函 ([b : B]) (合 ((@ 在表 w) B b stock) (same b (d i)))))]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock j) (d i))))))
+                  [有立 (b hb) =>
+                    (析 ((@ 在表取 w) B b0 b stock (合左 ((@ 在表 w) B b stock) (same b (d i)) hb)) :
+                        (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 w) B stock)) ((@ 同 (升 w)) B ((@ 表取 w) B b0 stock j) b))))]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 j ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock j) (d i))))))
+                      [有立 (j hj) =>
+                        ((@ 有立 1) 数 (函 ([j2 : 数]) (合 (严小 j2 ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock j2) (d i)))) j
+                          (合立 (严小 j ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock j) (d i))
+                            (合左 (严小 j ((@ 表长 w) B stock)) ((@ 同 (升 w)) B ((@ 表取 w) B b0 stock j) b) hj)
+                            ((@ 同延 (升 w)) B (函 ([z : B]) (same z (d i))) b ((@ 表取 w) B b0 stock j)
+                              ((@ 同对 (升 w)) B ((@ 表取 w) B b0 stock j) b (合右 (严小 j ((@ 表长 w) B stock)) ((@ 同 (升 w)) B ((@ 表取 w) B b0 stock j) b) hj))
+                              (合右 ((@ 在表 w) B b stock) (same b (d i)) hb))))])]))) :
+            (函 ([_ : ((@ 有 1) (箭 数 数) (函 ([c : (箭 数 数)]) (全 ([i : 数]) (箭 (不逾 i ((@ 表长 w) B stock)) (合 (严小 (c i) ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock (c i)) (d i)))))))]) 空)
+          [有立 (c hc) =>
+            (析 (鸽笼界 ((@ 表长 w) B stock) c (函 ([i : 数] [hi : (不逾 i ((@ 表长 w) B stock))]) (合左 (严小 (c i) ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock (c i)) (d i)) (hc i hi)))) :
+                (函 ([_ : ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (撞对 c ((@ 表长 w) B stock) i j)))))]) 空)
+              [有立 (i ri) =>
+                (析 ri : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (撞对 c ((@ 表长 w) B stock) i j)))]) 空)
+                  [有立 (j hij) =>
+                    (若 [hlt : (严小 i j) := (合左 (严小 i j) (合 (不逾 j ((@ 表长 w) B stock)) ((@ 同 1) 数 (c i) (c j))) hij)]
+                      (若 [hjM : (不逾 j ((@ 表长 w) B stock)) := (合左 (不逾 j ((@ 表长 w) B stock)) ((@ 同 1) 数 (c i) (c j)) (合右 (严小 i j) (合 (不逾 j ((@ 表长 w) B stock)) ((@ 同 1) 数 (c i) (c j))) hij))]
+                        (若 [hcij : ((@ 同 1) 数 (c i) (c j)) := (合右 (不逾 j ((@ 表长 w) B stock)) ((@ 同 1) 数 (c i) (c j)) (合右 (严小 i j) (合 (不逾 j ((@ 表长 w) B stock)) ((@ 同 1) 数 (c i) (c j))) hij))]
+                          (hDiff i j hlt
+                            (hTrans (d i) ((@ 表取 w) B b0 stock (c i)) (d j)
+                              (hSymm ((@ 表取 w) B b0 stock (c i)) (d i)
+                                (合右 (严小 (c i) ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock (c i)) (d i)) (hc i (逾传 i (数继 i) ((@ 表长 w) B stock) (逾继 i) (逾传 (数继 i) j ((@ 表长 w) B stock) hlt hjM)))))
+                              ((@ 同延 1) 数 (函 ([z : 数]) (same ((@ 表取 w) B b0 stock z) (d j))) (c j) (c i) ((@ 同对 1) 数 (c i) (c j) hcij)
+                                (合右 (严小 (c j) ((@ 表长 w) B stock)) (same ((@ 表取 w) B b0 stock (c j)) (d j)) (hc j hjM))))))))])])])])))
+
 (凝 [C2-COVER : "覆/环贯环戾" | "Cover/Holonomy/AntiRank"]
-  (辖 侧步源 侧步境 侧嵌 侧读 侧守 覆位 覆次 覆容 覆粘 覆接 覆全 覆环 莫比乌斯扭 二贴 三片 片同 拟距 拟距值 距不增 择数 换值 撞对 界撞)
-  (律 全序破交 旁道破属 环贯成全局 环行定点 环戾拒全局 二片贴合 扭贴破全 然三必同 三入二鸽 鸽笼界 距恒不增 距合不增 距迭不增 换值中 换值外))
+  (辖 侧步源 侧步境 侧嵌 侧读 侧守 覆位 覆次 覆容 覆粘 覆接 覆全 覆环 莫比乌斯扭 二贴 三片 片同 拟距 拟距值 距不增 择数 换值 撞对 界撞 缩锥 缩级 距管 拟仿)
+  (律 全序破交 旁道破属 环贯成全局 环行定点 环戾拒全局 二片贴合 扭贴破全 然三必同 三入二鸽 鸽笼界 距恒不增 距合不增 距迭不增 换值中 换值外 缩级闭 缩级后不动 缩级入极 管成缩级 管闭 管入极 管存核
+    管迭守 管迭存 仿迹 仿吸步 仿吸闭 仿吸传极 仿自 仿合界 仿合同益 仿合加 有限择 配表撞 无单入短 离界 库不尽))
 
 ; --- 6. P4: Lawvere Diagonalization, Wall-4 Quote, and Dual Non-Entailment Firewalls ---
 
