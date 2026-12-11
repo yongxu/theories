@@ -2,6 +2,7 @@ import Dao.Core.Meta
 import Dao.Core.Unfolding
 import Dao.Core.Observation
 import Dao.Core.Persistence
+import Dao.Core.StorageEscape
 import Dao.Core.Composition
 import Dao.Core.Boundaries
 import Dao.Core.SurgicalIntervention
@@ -1080,6 +1081,55 @@ theorem overExpansionBreaksViabilityCone (s : ViabilityConeState) :
     rw [hf.1, hf.2.1, hf.2.2.1, hf.2.2.2.1, hf.2.2.2.2.2, not_le, div_lt_iff₀ hvpos]
     constructor <;> intro h <;> linarith
   refine ⟨hstep, hiff, fun hAmb => ?_⟩
+  have capacity : (s.reserve - s.floor - s.residualSqErr) / s.varDraw =
+      (s.dimCount : ℝ) + viabilityHeadroom s / s.varDraw := by
+    unfold viabilityHeadroom totalBurden
+    field_simp [hvpos.ne']
+    ring
+  suffices bounds : s.dimCount + breachNoiseSteps s ≤ s.ambientDim ∧
+      (s.reserve - s.floor - s.residualSqErr) / s.varDraw <
+        ((s.dimCount + breachNoiseSteps s : ℕ) : ℝ) by
+    obtain ⟨hle, hbound⟩ := bounds
+    classical
+    let state (i : ℕ) := iterMap noiseExpandStep i s
+    have count (i : ℕ) (hi : i ≤ breachNoiseSteps s) : (state i).dimCount = s.dimCount + i :=
+      (noiseExpandIterFields s i (by omega)).2.2.2.2.2
+    obtain ⟨⟨i, hi, _, out⟩, escape⟩ := Dao.Core.StorageEscape.boundedStorageEscape
+      (P := detProcess noiseExpandStep) realOrderedScale InViabilityCone
+      (fun x => (x.dimCount : ℝ)) (fun _ => True) state
+      (fun i => ((s.dimCount + i : ℕ) : ℝ)) (fun v => v + 1)
+      ((s.reserve - s.floor - s.residualSqErr) / s.varDraw) (breachNoiseSteps s)
+      (fun i _ => Reach.ofStep (a := ()) (iterMapSuccApply noiseExpandStep i s))
+      ⟨trivial, le_rfl⟩ (fun h => add_le_add h le_rfl)
+      (fun i => by push_cast; ring)
+      (fun i hi _ _ _ => by
+        refine ⟨trivial, ?_⟩
+        change ((state i).dimCount : ℝ) + 1 ≤ ((state (i + 1)).dimCount : ℝ)
+        rw [count i hi.le, count (i + 1) hi]
+        push_cast
+        linarith)
+      (fun i hi hg => by
+        change ((state i).dimCount : ℝ) ≤ _
+        have fields := noiseExpandIterFields s i (by omega)
+        change (state i).floor + (state i).residualSqErr +
+          (state i).varDraw * ((state i).dimCount : ℝ) ≤ (state i).reserve at hg
+        dsimp only [state] at hg
+        rw [fields.1, fields.2.1, fields.2.2.1, fields.2.2.2.1] at hg
+        rw [le_div_iff₀ hvpos]
+        linarith only [hg, mul_comm s.varDraw ((state i).dimCount : ℝ)])
+      (not_le.mpr hbound)
+    have earliest : breachNoiseSteps s ≤ i := by
+      unfold breachNoiseSteps
+      split
+      · exact Nat.zero_le _
+      · rename_i inside
+        have head : 0 ≤ viabilityHeadroom s := sub_nonneg.mpr (le_of_not_gt inside)
+        apply Nat.succ_le_of_lt
+        apply (Nat.floor_lt (div_nonneg head hvpos.le)).2
+        have exceeds := (hiff i (by omega)).mp out
+        rw [capacity, Nat.cast_add] at exceeds
+        linarith only [exceeds]
+    exact ⟨hle, hbound, Nat.le_antisymm hi earliest ▸ out, escape⟩
   by_cases hOut : s.reserve < s.floor + totalBurden s
   · have hsteps0 : breachNoiseSteps s = 0 := by unfold breachNoiseSteps; exact if_pos hOut
     have hle0 : s.dimCount + breachNoiseSteps s ≤ s.ambientDim := by
@@ -1089,32 +1139,14 @@ theorem overExpansionBreaksViabilityCone (s : ViabilityConeState) :
           ((s.dimCount + breachNoiseSteps s : ℕ) : ℝ) := by
       rw [hsteps0, Nat.add_zero, div_lt_iff₀ hvpos]
       unfold totalBurden at hOut; linarith
-    have hbreach0 : ¬ InViabilityCone (iterMap noiseExpandStep (breachNoiseSteps s) s) :=
-      (hiff (breachNoiseSteps s) hle0).mpr hbound0
-    have hnotKern0 : ¬ ViabilityKernel (detProcess noiseExpandStep) InViabilityCone s := by
-      intro hk
-      have hreach : ∀ k : ℕ, Reach (detProcess noiseExpandStep) s (iterMap noiseExpandStep k s) := by
-        intro k
-        induction k with
-        | zero => exact Reach.refl _ _
-        | succ k ihk =>
-          rw [iterMapSuccApply]
-          exact Reach.trans ihk (Reach.ofStep (a := ()) rfl)
-      exact hbreach0 (hk _ (hreach (breachNoiseSteps s)))
-    exact ⟨hle0, hbound0, hbreach0, hnotKern0⟩
+    exact ⟨hle0, hbound0⟩
   · have hheadNonneg : 0 ≤ viabilityHeadroom s := by
       unfold viabilityHeadroom; linarith [not_lt.mp hOut]
     have hratioNonneg : 0 ≤ viabilityHeadroom s / s.varDraw := div_nonneg hheadNonneg hvpos.le
     have hstepsEq : breachNoiseSteps s = Nat.floor (viabilityHeadroom s / s.varDraw) + 1 := by
       unfold breachNoiseSteps; exact if_neg hOut
     have hceilLt :
-        ((s.dimCount : ℝ) + viabilityHeadroom s / s.varDraw) < (s.ambientDim : ℝ) := by
-      have heq : (s.dimCount : ℝ) + viabilityHeadroom s / s.varDraw =
-          (s.reserve - s.floor - s.residualSqErr) / s.varDraw := by
-        unfold viabilityHeadroom totalBurden
-        field_simp [hvpos.ne']
-        ring
-      linarith
+        ((s.dimCount : ℝ) + viabilityHeadroom s / s.varDraw) < (s.ambientDim : ℝ) := capacity ▸ hAmb
     have hfloorLt :
         (s.dimCount : ℝ) + (Nat.floor (viabilityHeadroom s / s.varDraw) : ℝ) < (s.ambientDim : ℝ) := by
       have hfl := Nat.floor_le hratioNonneg
@@ -1125,28 +1157,9 @@ theorem overExpansionBreaksViabilityCone (s : ViabilityConeState) :
       rw [hstepsEq]; omega
     have hltRatio : viabilityHeadroom s / s.varDraw < (breachNoiseSteps s : ℝ) := by
       rw [hstepsEq]; push_cast; exact Nat.lt_floor_add_one (viabilityHeadroom s / s.varDraw)
-    have hbreachBound :
-        (s.reserve - s.floor - s.residualSqErr) / s.varDraw <
-          ((s.dimCount + breachNoiseSteps s : ℕ) : ℝ) := by
-      have hmul : viabilityHeadroom s < (breachNoiseSteps s : ℝ) * s.varDraw :=
-        (div_lt_iff₀ hvpos).mp hltRatio
-      have hrew : viabilityHeadroom s =
-          s.reserve - s.floor - s.residualSqErr - s.varDraw * (s.dimCount : ℝ) := by
-        unfold viabilityHeadroom totalBurden; ring
-      rw [div_lt_iff₀ hvpos]; push_cast; linarith
-    have hbreach : ¬ InViabilityCone (iterMap noiseExpandStep (breachNoiseSteps s) s) :=
-      (hiff (breachNoiseSteps s) hle).mpr hbreachBound
-    have hnotKern : ¬ ViabilityKernel (detProcess noiseExpandStep) InViabilityCone s := by
-      intro hk
-      have hreach : ∀ k : ℕ, Reach (detProcess noiseExpandStep) s (iterMap noiseExpandStep k s) := by
-        intro k
-        induction k with
-        | zero => exact Reach.refl _ _
-        | succ k ihk =>
-          rw [iterMapSuccApply]
-          exact Reach.trans ihk (Reach.ofStep (a := ()) rfl)
-      exact hbreach (hk _ (hreach (breachNoiseSteps s)))
-    exact ⟨hle, hbreachBound, hbreach, hnotKern⟩
+    refine ⟨hle, ?_⟩
+    rw [capacity, Nat.cast_add]
+    linarith only [hltRatio]
 
 /-- Realizable threshold-gated feature birth step on `ViabilityConeState`. -/
 noncomputable def gatedBirthStep (s : ViabilityConeState) (δ : ℝ) : ViabilityConeState :=

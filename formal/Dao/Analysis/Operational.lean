@@ -2,6 +2,8 @@ import Dao.Core.Meta
 import Dao.Core.Unfolding
 import Dao.Core.Observation
 import Dao.Core.Persistence
+import Dao.Core.StorageEscape
+import Dao.Analysis.GeometricIncrement
 import Dao.Core.Composition
 import Dao.Analysis.AffineEnvelope
 import Mathlib.Data.Real.Basic
@@ -1174,36 +1176,23 @@ theorem smallGainGtOneEscapes
     _ = 1 * (γ₁ * γ₂) := (one_mul _).symm
     _ < (γ₁ * γ₂) * (γ₁ * γ₂) := mul_lt_mul_of_pos_right hProd (mul_pos hγ₁ hγ₂)
     _ = (γ₁ * γ₂) ^ 2 := (sq _).symm
-  set δ : ℝ := (γ₁ * γ₂) ^ 2 - 1
-  have hδ : 0 < δ := sub_pos.mpr hSq
-  obtain ⟨k, hk⟩ := exists_nat_gt ((R / (w₁ * x₀.1 ^ 2 + w₂ * x₀.2 ^ 2)) / δ)
-  have hBern : 1 + (k : ℝ) * δ ≤ ((γ₁ * γ₂) ^ 2) ^ k := by
-    have h := oneAddMulLePowReal (le_of_lt hδ) k
-    have h1 : 1 + δ = (γ₁ * γ₂) ^ 2 := by ring
-    rwa [h1] at h
-  have hLtPow : R / (w₁ * x₀.1 ^ 2 + w₂ * x₀.2 ^ 2) < ((γ₁ * γ₂) ^ 2) ^ k := by
-    have hk' := (div_lt_iff₀ hδ).mp hk
-    linarith
-  have hRlt : R < ((γ₁ * γ₂) ^ 2) ^ k * (w₁ * x₀.1 ^ 2 + w₂ * x₀.2 ^ 2) :=
-    (div_lt_iff₀ hE₀).mp hLtPow
-  have hVal : w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 +
-      w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2 =
-      ((γ₁ * γ₂) ^ 2) ^ k * (w₁ * x₀.1 ^ 2 + w₂ * x₀.2 ^ 2) := by
-    change w₁ * ((gainLoopState γ₁ γ₂ x₀ (2 * k)).1) ^ 2 +
-        w₂ * ((gainLoopState γ₁ γ₂ x₀ (2 * k)).2) ^ 2 = _
-    rw [gainLoopStateTwoMul γ₁ γ₂ x₀ k]
-    have hpow : ((γ₁ * γ₂) ^ k) ^ 2 = ((γ₁ * γ₂) ^ 2) ^ k := by
-      rw [← pow_mul, mul_comm k 2, pow_mul]
-    calc w₁ * ((γ₁ * γ₂) ^ k * x₀.1) ^ 2 + w₂ * ((γ₁ * γ₂) ^ k * x₀.2) ^ 2
-        = ((γ₁ * γ₂) ^ k) ^ 2 * (w₁ * x₀.1 ^ 2 + w₂ * x₀.2 ^ 2) := by ring
-      _ = ((γ₁ * γ₂) ^ 2) ^ k * (w₁ * x₀.1 ^ 2 + w₂ * x₀.2 ^ 2) := by rw [hpow]
-  have hReach : Reach (crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) x₀
-      ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)) :=
-    Nat.zero_add (2 * k) ▸ (gainLoopRun γ₁ γ₂ x₀).reach 0 (2 * k)
-  have hGt : R < w₁ * (gainComp γ₁).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).1 +
-      w₂ * (gainComp γ₂).storage ((gainLoopRun γ₁ γ₂ x₀).state (2 * k)).2 := by
-    linarith
-  exact ⟨⟨k, hReach, hGt⟩, fun hKern => by linarith [hKern _ hReach]⟩
+  let energy (x : ℝ × ℝ) := w₁ * x.1 ^ 2 + w₂ * x.2 ^ 2
+  let state (i : ℕ) := (gainLoopRun γ₁ γ₂ x₀).state (2 * i)
+  let factor := (γ₁ * γ₂) ^ 2
+  obtain ⟨δ, hδ, gain, n, crosses⟩ :=
+    Dao.Analysis.GeometricIncrement.geometricUniformIncrement hE₀ hSq R
+  have hTwo (i : ℕ) : energy (state (i + 1)) = factor * energy (state i) := by
+    change energy (iterMap _ (2 * (i + 1)) x₀) = factor * energy (iterMap _ (2 * i) x₀)
+    rw [Nat.mul_succ, iterMapSuccApply, iterMapSuccApply]
+    dsimp only [gainLoopStep, energy, factor]
+    ring
+  obtain ⟨⟨i, path, out⟩, escape⟩ := Dao.Core.StorageEscape.uniformIncrementEscape
+    (P := crossFeedbackProcess (gainComp γ₁) (gainComp γ₂)) realOrderedScale
+    (fun x => energy x ≤ R) energy state δ R hδ.le
+    (fun i => by simpa only [state, Nat.mul_succ] using (gainLoopRun γ₁ γ₂ x₀).reach (2 * i) 2)
+    (fun i _ h => (gain _ h).trans_eq (hTwo i).symm)
+    (fun _ h => h) ⟨n, not_le.mpr crosses⟩
+  exact ⟨⟨i, path, lt_of_not_ge out⟩, escape⟩
 
 /-! ### DPI as Zero-Supply Dissipativity -/
 
