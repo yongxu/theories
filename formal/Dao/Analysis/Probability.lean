@@ -1245,7 +1245,11 @@ theorem zeroTvReadoutSplitGeneral {α Obs : Type*} [Fintype α] [Fintype Obs]
       Closed (fun x y => obs x = obs y) cert →
       ¬ ((∀ x, target x → cert x) ∧ (∀ x, cert x → target x))) := by
   rcases hSplit with ⟨x₁, x₂, hObs, hYes, hNo⟩
-  refine ⟨⟨diracDist x₁, diracDist x₂, ?_, ?_⟩, ?_, ?_, ?_⟩
+  have noExact := fun cert hClosed =>
+    (agreeRefutesClosedCert (Agree := fun x y => obs x = obs y) (PropU := target)
+      hObs hYes hNo cert hClosed).2.2
+  refine ⟨⟨diracDist x₁, diracDist x₂, ?_, ?_⟩, ?_, notClosedOfFiberSplit
+    ⟨x₁, x₂, hObs, hYes, hNo⟩, noExact⟩
   · rw [pushMapDirac, pushMapDirac, hObs, tvDistSelf]
   · have hSum1 : ∑ x : α, (diracDist x₁).w x * (if target x then (1 : ℝ) else 0) = 1 := by
       dsimp only [diracDist]
@@ -1266,12 +1270,24 @@ theorem zeroTvReadoutSplitGeneral {α Obs : Type*} [Fintype α] [Fintype Obs]
     rw [hSum1, hSum2]
     norm_num
   · intro readout γ hγ
-    exact fiberSplitReadoutFloor obs (fun x => if target x then (1 : ℝ) else 0) readout
-      x₂ x₁ hObs.symm (if_neg hNo) (if_pos hYes) hγ
-  · exact notClosedOfFiberSplit ⟨x₁, x₂, hObs, hYes, hNo⟩
-  · intro cert hClosed
-    exact (agreeRefutesClosedCert (Agree := fun x y => obs x = obs y) (PropU := target)
-      hObs hYes hNo cert hClosed).2.2
+    apply le_of_not_gt
+    intro hlt
+    let cert := fun x => (1 / 2 : ℝ) < readout (obs x)
+    have hClosed : Closed (fun x y => obs x = obs y) cert :=
+      fun _ hx _ hxy => (congrArg (fun o => (1 / 2 : ℝ) < readout o) hxy).mp hx
+    apply noExact cert hClosed
+    constructor
+    · intro x hx
+      have h := (abs_le.mp (hγ x)).2
+      rw [if_pos hx] at h
+      change 1 / 2 < readout (obs x)
+      linarith
+    · intro x hx
+      by_contra hno
+      have h := (abs_le.mp (hγ x)).1
+      rw [if_neg hno] at h
+      change 1 / 2 < readout (obs x) at hx
+      linarith
 
 /-- **Zero-TV Fiber-Split Floor (`zeroTvFiberSplitFloor`, P1 obstruction):**
 on `Bool × Bool` with non-constant projection `obs := Prod.fst` and diagonal target

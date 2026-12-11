@@ -1590,8 +1590,7 @@ theorem selfGenSetIffCoreGfp {n : ℕ} {A : Fin n → Type} {Y : Type}
     [∀ i, Fintype (A i)] [∀ i, Nonempty (A i)] [Fintype Y]
     (G : PublicSystem n A Y) (k : ℕ+) (v : BoxVec n G.bound) :
     v ∈ SelfGenSet G k ↔ Gfp (fun W u => u ∈ apsOp G k W) v :=
-  ⟨fun hv => ⟨SelfGenSet G k, fun _ hu => (selfGenSetEqApsOp G k).subset hu, hv⟩,
-   fun ⟨_, hPost, hv⟩ => apsSelfGenerationSubset G k hPost hv⟩
+  Iff.rfl
 
 /-- A public strategy assigns an action profile to every finite public signal history. -/
 abbrev PublicStrategy {n : ℕ} {A : Fin n → Type} {Y : Type}
@@ -1866,7 +1865,8 @@ theorem coalitionPpeValuesSelfGenerating {n : ℕ} {A : Fin n → Type} {Y : Typ
     subst hu
     refine ⟨σ h, fun y => V (h ++ [y]), fun y => ⟨h ++ [y], rfl⟩, ?_, hCppe.1.2 h, hCppe.2 h⟩
     exact fun i => bellmanOfInfiniteReturn G σ V hCppe.1.1 h i
-  exact ⟨hW, apsSelfGenerationSubset G k hW ⟨[], rfl⟩⟩
+  refine ⟨hW, (selfGenSetIffCoreGfp G k (V [])).mpr ?_⟩
+  exact gfpGreatest (K := W) (fun _ hu => hW hu) (V []) ⟨[], rfl⟩
 
 /-- **APS Self-Generation Fixed-Point Equivalence (`memSelfGenIffPpe`, P3 construction):**
 refines `Dao.Core.Persistence.gfpFixed`: `v₀ ∈ SelfGenSet G k` if and only if `v₀` is realized
@@ -1880,8 +1880,13 @@ theorem memSelfGenIffPpe {n : ℕ} {A : Fin n → Type} {Y : Type}
         V [] = v₀ ∧ IsOnePeriodCoalitionPpe G k σ V := by
   constructor
   · intro hv₀
-    have hW : SelfGenSet G k ⊆ apsOp G k (SelfGenSet G k) := (selfGenSetEqApsOp G k).subset
-    rcases apsSelfGenerationExtractsCoalitionPpe G k hW hv₀ with ⟨σ, V, h0, _, hCppe⟩
+    let F := fun (W : Set (BoxVec n G.bound)) u => u ∈ apsOp G k W
+    have hMono : MonotoneOp F :=
+      fun _ _ hsub _ hu => apsOpMono G k (fun {_} hx => hsub _ hx) hu
+    let W : Set (BoxVec n G.bound) := Gfp F
+    have hW : W ⊆ apsOp G k W := fun {v} => (gfpFixed hMono v).mp
+    have hv : v₀ ∈ W := (selfGenSetIffCoreGfp G k v₀).mp hv₀
+    rcases apsSelfGenerationExtractsCoalitionPpe G k hW hv with ⟨σ, V, h0, _, hCppe⟩
     exact ⟨σ, V, h0, hCppe⟩
   · rintro ⟨σ, V, h0, hCppe⟩
     rw [← h0]
@@ -1960,6 +1965,12 @@ def guardOrderHom {X : Type u} {Act : Type v} {Obs : Type w}
 def WinningBelief {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) : Set (Set X) :=
   OrderHom.gfp (guardOrderHom G)
+
+/-- 信念算子的两种最大不动点都由它的后不动集取并而成。 -/
+theorem winningBeliefIffCoreGfp {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (B : Set X) :
+    B ∈ WinningBelief G ↔ Gfp (fun W B' => B' ∈ guardOp G W) B :=
+  Iff.rfl
 
 theorem winningBeliefUnfold {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) :
@@ -2133,18 +2144,45 @@ theorem synthBeliefMemWinningOfNonempty {X : Type u} {Act : Type v} {Obs : Type 
     have hprevWin : synthBelief G fallback B₀ hist ∈ WinningBelief G := ih hprevNe
     exact (chooseWinningActSpec G fallback hprevWin).2 o hne
 
+/-- Closed-loop `Dao.Core.Unfolding.Process` pairing observation history `List Obs` with state `X`. -/
+def closedLoopProcess {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (π : ObsPolicy Obs Act) :
+    Process (List Obs × X) Unit where
+  step s _ s' := G.Step s.2 (π s.1) s'.2 ∧ s'.1 = s.1 ++ [G.obs s'.2]
+
+/-- 合成信念包含实际状态的闭环不变量，同时保证守卫成立且闭环还能走一步。 -/
+theorem synthPolicyClosedLoopCert {X : Type u} {Act : Type v} {Obs : Type w}
+    (G : ObsTransitionSystem X Act Obs) (fallback : Act)
+    {B₀ : Set X} (hB₀ : B₀ ∈ WinningBelief G) :
+    let P := closedLoopProcess G (synthPolicy G fallback B₀)
+    ViabilityCert P (fun p => G.Guard p.2 ∧ ∃ q, P.step p () q)
+      (fun p => p.2 ∈ synthBelief G fallback B₀ p.1) := by
+  intro P
+  constructor
+  · intro p hx
+    have hwin := synthBeliefMemWinningOfNonempty G fallback hB₀ p.1 ⟨p.2, hx⟩
+    obtain ⟨x', hstep⟩ := (chooseWinningActSpec G fallback hwin).1 p.2 hx
+    exact ⟨winningBeliefGuard hwin p.2 hx, (p.1 ++ [G.obs x'], x'), hstep, rfl⟩
+  · intro s _ t hstep hx
+    rw [hstep.2, synthBeliefSnoc]
+    exact ⟨rfl, s.2, hx, hstep.1⟩
+
 theorem synthPolicyGuardPreserving {X : Type u} {Act : Type v} {Obs : Type w}
     (G : ObsTransitionSystem X Act Obs) (fallback : Act)
     {B₀ : Set X} (hB₀ : B₀ ∈ WinningBelief G) :
     GuardPreserving G B₀ (synthPolicy G fallback B₀) := by
+  let P := closedLoopProcess G (synthPolicy G fallback B₀)
+  have cert := synthPolicyClosedLoopCert G fallback hB₀
   intro hist x hrun
-  have hx : x ∈ synthBelief G fallback B₀ hist := by
-    rw [← beliefAlongSynthPolicy G fallback B₀ hist]
-    exact (memBeliefAlongIffObsRun G B₀ (synthPolicy G fallback B₀) hist x).mpr hrun
-  have hwin : synthBelief G fallback B₀ hist ∈ WinningBelief G :=
-    synthBeliefMemWinningOfNonempty G fallback hB₀ hist ⟨x, hx⟩
-  refine ⟨winningBeliefGuard hwin x hx, ?_⟩
-  exact (chooseWinningActSpec G fallback hwin).1 x hx
+  have hreach : ∃ x₀ ∈ B₀, Reach P ([], x₀) (hist, x) := by
+    induction hrun with
+    | init hx => exact ⟨_, hx, Reach.refl P _⟩
+    | step _ hstep ih =>
+      obtain ⟨x₀, hx₀, hr⟩ := ih
+      exact ⟨x₀, hx₀, hr.trans (Reach.ofStep (a := ()) ⟨hstep, rfl⟩)⟩
+  obtain ⟨_, hx₀, hr⟩ := hreach
+  obtain ⟨hg, q, hstep⟩ := cert.kernel (s := ([], _)) hx₀ _ hr
+  exact ⟨hg, q.2, hstep.1⟩
 
 /-- **Partial-Observation Belief Synthesis (`winningBeliefIffSafePolicy`, P4 construction):**
 refines `Dao.Core.Persistence.kernelIffGfp`: an initial belief `B₀` lies in the Knaster–Tarski
@@ -2156,9 +2194,7 @@ theorem winningBeliefIffSafePolicy {X : Type u} {Act : Type v} {Obs : Type w}
     B₀ ∈ WinningBelief G ↔ ∃ π : ObsPolicy Obs Act, GuardPreserving G B₀ π := by
   constructor
   · intro hB₀
-    have hB₀' : B₀ ∈ guardOp G (WinningBelief G) := by
-      rwa [← winningBeliefUnfold]
-    obtain ⟨_, fallback, _, _⟩ := hB₀'
+    obtain ⟨fallback, _, _⟩ := ((winningBeliefUnfold G).subset hB₀).2
     exact ⟨synthPolicy G fallback B₀, synthPolicyGuardPreserving G fallback hB₀⟩
   · rintro ⟨π, hsafe⟩
     let W : Set (Set X) := { B | ∃ hist : List Obs, B = beliefAlong G B₀ π hist }
@@ -2168,13 +2204,8 @@ theorem winningBeliefIffSafePolicy {X : Type u} {Act : Type v} {Obs : Type w}
         π hist,
         fun x hx => (hsafe hist x ((memBeliefAlongIffObsRun G B₀ π hist x).mp hx)).2,
         fun o _ => ⟨hist ++ [o], (beliefAlongSnoc G B₀ π hist o).symm⟩⟩
-    exact postfixedSubsetWinningBelief hpost ⟨[], rfl⟩
-
-/-- Closed-loop `Dao.Core.Unfolding.Process` pairing observation history `List Obs` with state `X`. -/
-def closedLoopProcess {X : Type u} {Act : Type v} {Obs : Type w}
-    (G : ObsTransitionSystem X Act Obs) (π : ObsPolicy Obs Act) :
-    Process (List Obs × X) Unit where
-  step s _ s' := G.Step s.2 (π s.1) s'.2 ∧ s'.1 = s.1 ++ [G.obs s'.2]
+    apply (winningBeliefIffCoreGfp G B₀).mpr
+    exact gfpGreatest (K := W) (fun _ hB => hpost hB) B₀ ⟨[], rfl⟩
 
 theorem existsRunOfNonblockingInvariant {S : Type u}
     {P : Process S Unit} {K : S → Prop}
@@ -2208,19 +2239,16 @@ theorem winningBeliefClosedLoopKernel {X : Type u} {Act : Type v} {Obs : Type w}
         Gfp (guardBoxOp (stepRel (closedLoopProcess G π)) (fun p => G.Guard p.2)) ([], x₀)) ∧
       (∀ x₀ ∈ B₀, ∃ r : Run (closedLoopProcess G π),
         r.state 0 = ([], x₀) ∧ ∀ n, G.Guard (r.state n).2) := by
-  obtain ⟨π, hsafe⟩ := (winningBeliefIffSafePolicy G B₀).mp hB₀
-  have hcert := guardPreservingClosedLoopCert hsafe
+  obtain ⟨fallback, _, _⟩ := ((winningBeliefUnfold G).subset hB₀).2
+  let π := synthPolicy G fallback B₀
+  have cert := synthPolicyClosedLoopCert G fallback hB₀
   refine ⟨π, fun x₀ hx₀ => ?_, fun x₀ hx₀ => ?_⟩
-  · have hKern := hcert.kernel (s := ([], x₀)) (ObsRun.init hx₀)
-    exact ⟨hKern, kernelIffGfp.mp hKern⟩
-  · have hnonblock : ∀ s, ObsRun G B₀ π s.1 s.2 →
-        ∃ s', (closedLoopProcess G π).step s () s' := by
-      intro s hs
-      obtain ⟨_, x', hstep⟩ := hsafe s.1 s.2 hs
-      exact ⟨(s.1 ++ [G.obs x'], x'), hstep, rfl⟩
-    obtain ⟨r, hr0, hrK⟩ := existsRunOfNonblockingInvariant hcert.closed hnonblock
-      (s₀ := ([], x₀)) (ObsRun.init hx₀)
-    exact ⟨r, hr0, fun n => hcert.within (r.state n) (hrK n)⟩
+  · have hk : ViabilityKernel (closedLoopProcess G π) (fun p => G.Guard p.2) ([], x₀) :=
+      fun t ht => (cert.kernel (s := ([], x₀)) hx₀ t ht).1
+    exact ⟨hk, kernelIffGfp.mp hk⟩
+  · obtain ⟨r, hr0, hrK⟩ := existsRunOfNonblockingInvariant cert.closed
+      (fun s hs => (cert.within s hs).2) (s₀ := ([], x₀)) hx₀
+    exact ⟨r, hr0, fun n => (cert.within (r.state n) (hrK n)).1⟩
 
 /-! ### Computable Finite-State Belief Stabilization (`≤ 2 ^ |X|` Steps) -/
 
