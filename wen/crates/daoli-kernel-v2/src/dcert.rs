@@ -19,7 +19,11 @@ use alloc::vec::Vec;
 
 use crate::budget::KernelBudget;
 use crate::check::is_def_eq_with_ctx;
-use crate::env::{CtorInputV2, DeclInputV2, Env, InductiveInputV2, RankProof, StageOpenCert};
+use crate::env::{
+    CtorInputV2, DeclInputV2, DeclKindV2, Env, InductiveInputV2, RankProof, StageOpenCert,
+};
+use crate::inhabit::construct_posit_inhabitant;
+use crate::lean_export::collect_cone;
 use crate::error::KernelErrorV2;
 use crate::level::Level;
 use crate::precond::{PrecondExpr, PrecondHeader};
@@ -58,6 +62,44 @@ pub struct VerifiedCertV2 {
     pub sha256: [u8; 32],
     pub steps_used: u64,
     pub env: Env,
+    /// Computed once by the verifier; read through [`VerifiedCertV2::is_pure_badge`].
+    pure_badge: bool,
+}
+
+impl VerifiedCertV2 {
+    /// The one answer to "is this a pure `理 [S1]` result?". True iff the root's taint is pure,
+    /// and nothing in the root's transitive cone is impure, uses or is a `HostAnalysisBridge`
+    /// (`归图`, an anchor the kernel does not check), or is an `AnalogyBridge` without an
+    /// inhabitant (refused at admission already; checked again here). Decide purity with this,
+    /// never with `root_taint.is_pure_s1()` alone: a host-bridge cone has pure taint.
+    pub fn is_pure_badge(&self) -> bool {
+        self.pure_badge
+    }
+}
+
+/// Fail-closed cone scan behind [`VerifiedCertV2::is_pure_badge`].
+fn cone_is_pure_badge(env: &Env, root_id: ConstId, budget: &mut KernelBudget) -> bool {
+    let Ok(cone) = collect_cone(env, root_id, budget) else {
+        return false;
+    };
+    for id in cone {
+        let Some(decl) = env.get(id) else {
+            return false;
+        };
+        if !decl.taint.is_pure_s1() || decl.uses_host_analysis {
+            return false;
+        }
+        match &decl.kind {
+            DeclKindV2::HostAnalysisBridge { .. } => return false,
+            DeclKindV2::AnalogyBridge { .. } => {
+                if !matches!(construct_posit_inhabitant(env, &decl.ty, budget), Ok(Some(_))) {
+                    return false;
+                }
+            }
+            _ => {}
+        }
+    }
+    true
 }
 
 // ============================================================================
@@ -1205,13 +1247,27 @@ pub fn verify_dcert_v2_against_goal(
         });
     }
 
+    let steps_used = budget.steps;
+    // The badge scan runs on a fresh budget with the caller's limits, so that `steps_used`
+    // reports verification alone.
+    let mut badge_budget = KernelBudget {
+        steps: 0,
+        traversals: 0,
+        level_branches: 0,
+        ..budget.clone()
+    };
+    let pure_badge = root.taint.is_pure_s1()
+        && !root.uses_host_analysis
+        && cone_is_pure_badge(&env, root.id, &mut badge_budget);
+
     Ok(VerifiedCertV2 {
         root_id: root.id,
         root_taint: root.taint,
         root_precond: root.precond,
         uses_host_analysis: root.uses_host_analysis,
         sha256,
-        steps_used: budget.steps,
+        steps_used,
         env,
+        pure_badge,
     })
 }

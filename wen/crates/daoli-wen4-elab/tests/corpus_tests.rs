@@ -345,6 +345,7 @@ fn c18_guitu_smooth_descent_bridge() {
     let thm = &report.theorems[0];
     assert!(thm.wall_taint.is_pure_s1());
     assert!(thm.uses_host_analysis, "18 must mark uses_host_analysis=true");
+    assert!(!thm.pure_badge, "18: a 归图 cone has pure taint but is never a pure badge");
     assert!(thm.lean4_source.is_none(), "strict import Init source must be None");
     assert_eq!(thm.lean4_export_error.as_deref(), Some("E-EXPORT-HOST-AXIOMS"));
     let analysis_src = thm
@@ -366,6 +367,7 @@ fn c18_guitu_smooth_descent_bridge() {
     )
     .unwrap();
     assert!(verified.uses_host_analysis);
+    assert!(verified.root_taint.is_pure_s1() && !verified.is_pure_badge());
     let err = export_v2_to_lean4(&verified.env, verified.root_id, &mut b).unwrap_err();
     assert_eq!(err.code(), "E-EXPORT-HOST-AXIOMS");
 }
@@ -1792,6 +1794,7 @@ fn assert_cross_crate_verified(
             .unwrap_or_else(|e| panic!("{label}#{i} {}: verify_dcert_v2 failed: {e:?}", thm.name));
         assert!(verified.root_taint.is_pure_s1(), "{label}#{i}");
         assert!(!verified.uses_host_analysis, "{label}#{i}");
+        assert!(verified.is_pure_badge() && thm.pure_badge, "{label}#{i}");
         lean_compile_0ax(label, i, thm);
     }
     elab

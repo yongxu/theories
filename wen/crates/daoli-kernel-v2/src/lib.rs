@@ -22,6 +22,7 @@ pub mod check;
 pub mod dcert;
 pub mod env;
 pub mod error;
+pub mod inhabit;
 pub mod lean_export;
 pub mod level;
 pub mod precond;
@@ -44,6 +45,7 @@ pub use env::{
     RankProof, RecFieldInfo, RecInfo, StageOpenCert,
 };
 pub use error::KernelErrorV2;
+pub use inhabit::{construct_posit_inhabitant, PositInhabitant};
 pub use lean_export::{export_v2_to_lean4, export_v2_with_analysis_imports};
 pub use level::{
     check_constraints_acyclic, level_can_be_zero, level_eq, level_is_always_zero, level_leq, Level,

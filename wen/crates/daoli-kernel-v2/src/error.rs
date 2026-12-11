@@ -17,6 +17,9 @@ pub enum KernelErrorV2 {
     InvalidRankProof { decl_id: ConstId, reason: String },
     ExportTaintedDecl { id: ConstId, taint: WallTaint },
     ExportHostAxioms { id: ConstId, host_anchor: String },
+    /// A constant declared under pure `理 [S1]` with a type and no inhabitant (a posit):
+    /// an `AnalogyBridge` for which no value of its type could be constructed and checked.
+    PositUnderLi { id: ConstId, name: String },
 
     // --- Cross-stage dimension expansion (`开维`) gates ---
     InvalidStageOpen { decl_id: ConstId, reason: String },
@@ -79,6 +82,7 @@ impl KernelErrorV2 {
             Self::StageOpenNoBlindspot { .. } => "E-STAGE-NO-BLINDSPOT",
             Self::StageGluingObstruction { .. } => "E-STAGE-GLUING-OBSTRUCTION",
             Self::ExportHostAxioms { .. } => "E-EXPORT-HOST-AXIOMS",
+            Self::PositUnderLi { .. } => "E-POSIT-UNDER-LI",
             Self::PrecondRefineWeaken { .. } => "E-PRECOND-REFINE-WEAKEN",
             Self::CertPrecondMismatch { .. } => "E-CERT-PRECOND-MISMATCH",
             Self::YuBeyondBound { .. } => "E-YU-BEYOND-BOUND",
@@ -115,6 +119,15 @@ impl KernelErrorV2 {
 
 impl fmt::Display for KernelErrorV2 {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}", self.code())
+        match self {
+            Self::PositUnderLi { id, name } => write!(
+                f,
+                "{}: AnalogyBridge `{}` (id {}) is declared pure 理 [S1] but no inhabitant of its type was constructed; a posit is refused under pure 理",
+                self.code(),
+                name,
+                id
+            ),
+            _ => write!(f, "{}", self.code()),
+        }
     }
 }
