@@ -831,14 +831,10 @@
   ([A : (型 u)] [B : (型 v)] [m2 : (箭 A B B)] [c : A] [s : ((@ 积 u v) A B)]) : ((@ 积 u v) A B) :=
   ((@ 积立 u v) A B c (m2 ((@ 积首 u v) A B s) ((@ 积次 u v) A B s))))
 
-; Quotient of channel 2 through q, and the reduced do-dynamics on (A, Q).
+; Quotient of channel 2 through q (the reduced do-dynamics on (A, Q) is 施一 itself at A, Q).
 (立定 商二|quot_ch2 [u v w] (理)
   ([A : (型 u)] [B : (型 v)] [Q : (型 w)] [q : (箭 B Q)] [s : ((@ 积 u v) A B)]) : ((@ 积 u w) A Q) :=
   ((@ 积立 u w) A Q ((@ 积首 u v) A B s) (q ((@ 积次 u v) A B s))))
-
-(立定 约施|reduced_do_ch1 [u w] (理)
-  ([A : (型 u)] [Q : (型 w)] [r : (箭 A Q Q)] [c : A] [p : ((@ 积 u w) A Q)]) : ((@ 积 u w) A Q) :=
-  ((@ 积立 u w) A Q c (r ((@ 积首 u w) A Q p) ((@ 积次 u w) A Q p))))
 
 ; If channel 2's mechanism descends along q (q (m2 a b) = r a (q b)), surgery on channel 1
 ; commutes with the quotient (the intervened quotient exists: proj ∘ do = do_reduced ∘ proj),
@@ -852,14 +848,14 @@
    [c : A] [s : ((@ 积 u v) A B)]) :
   (合 ((@ 同 (升 (大 u w))) ((@ 积 u w) A Q)
         ((@ 商二 u v w) A B Q q ((@ 施一 u v) A B m2 c s))
-        ((@ 约施 u w) A Q r c ((@ 商二 u v w) A B Q q s)))
+        ((@ 施一 u w) A Q r c ((@ 商二 u v w) A B Q q s)))
       ((@ 同 (升 v)) B
         ((@ 积次 u v) A B ((@ 施一 u v) A B m2 c s))
         ((@ 积次 u v) A B (step s)))) :=
   (合立
     ((@ 同 (升 (大 u w))) ((@ 积 u w) A Q)
       ((@ 商二 u v w) A B Q q ((@ 施一 u v) A B m2 c s))
-      ((@ 约施 u w) A Q r c ((@ 商二 u v w) A B Q q s)))
+      ((@ 施一 u w) A Q r c ((@ 商二 u v w) A B Q q s)))
     ((@ 同 (升 v)) B
       ((@ 积次 u v) A B ((@ 施一 u v) A B m2 c s))
       ((@ 积次 u v) A B (step s)))
@@ -994,15 +990,15 @@
                   ((@ 同对 (升 w)) Q (q (sec (q b))) (q b) (hBack (q b)))))))]
             (合立 ((@ 有 (升 (大 u w))) (箭 ((@ 积 u w) A Q) A ((@ 积 u w) A Q)) (函 ([R : (箭 ((@ 积 u w) A Q) A ((@ 积 u w) A Q))]) (全 ([c : A] [s : ((@ 积 u v) A B)]) ((@ 同 (升 (大 u w))) ((@ 积 u w) A Q) ((@ 商二 u v w) A B Q q ((@ 施一 u v) A B m2 c s)) (R ((@ 商二 u v w) A B Q q s) c))))) ((@ 写隔 u v) A B step m2)
               ((@ 有立 (升 (大 u w))) (箭 ((@ 积 u w) A Q) A ((@ 积 u w) A Q)) (函 ([R : (箭 ((@ 积 u w) A Q) A ((@ 积 u w) A Q))]) (全 ([c : A] [s : ((@ 积 u v) A B)]) ((@ 同 (升 (大 u w))) ((@ 积 u w) A Q) ((@ 商二 u v w) A B Q q ((@ 施一 u v) A B m2 c s)) (R ((@ 商二 u v w) A B Q q s) c))))
-                (函 ([p : ((@ 积 u w) A Q)] [c : A]) ((@ 约施 u w) A Q (函 ([a : A] [k : Q]) (q (m2 a (sec k)))) c p))
+                (函 ([p : ((@ 积 u w) A Q)] [c : A]) ((@ 施一 u w) A Q (函 ([a : A] [k : Q]) (q (m2 a (sec k)))) c p))
                 (函 ([c : A] [s : ((@ 积 u v) A B)])
-                  (合左 ((@ 同 (升 (大 u w))) ((@ 积 u w) A Q) ((@ 商二 u v w) A B Q q ((@ 施一 u v) A B m2 c s)) ((@ 约施 u w) A Q (函 ([a : A] [k : Q]) (q (m2 a (sec k)))) c ((@ 商二 u v w) A B Q q s)))
+                  (合左 ((@ 同 (升 (大 u w))) ((@ 积 u w) A Q) ((@ 商二 u v w) A B Q q ((@ 施一 u v) A B m2 c s)) ((@ 施一 u w) A Q (函 ([a : A] [k : Q]) (q (m2 a (sec k)))) c ((@ 商二 u v w) A B Q q s)))
                     ((@ 同 (升 v)) B ((@ 积次 u v) A B ((@ 施一 u v) A B m2 c s)) ((@ 积次 u v) A B (step s)))
                     ((@ 施商合 u v w) A B Q step m2 hIso q (函 ([a : A] [k : Q]) (q (m2 a (sec k)))) hFact c s))))
               hIso)))))))
 
 (凝 [C2-SURGERY : "施/写隔离" | "Surgery/WriteIsolated"]
-  (辖 模步 写隔 施一 商二 约施 二道步 施纤闭 施商在)
+  (辖 模步 写隔 施一 商二 二道步 施纤闭 施商在)
   (律 模步写隔 施商合 动不推施 施商必 施商充要))
 
 ; --- 5. C2-COVER (P3): Anti-Total-Order, Ambient Side-Channel Tear, 2-Patch Gluing, Möbius Holonomy, Pigeonhole ---
@@ -1163,11 +1159,6 @@
     [覆甲 () => 假然]
     [覆乙 () => 假然]
     [覆丙 () => 真然]))
-
-(立律 然不自反|bool_ne_neg_self (理) ([b : 然否]) : (非 ((@ 同 1) 然否 b (然反 b))) :=
-  (析 b : (函 ([x : 然否]) (非 ((@ 同 1) 然否 x (然反 x))))
-    [真然 () => 真异假]
-    [假然 () => (函 ([h : ((@ 同 1) 然否 假然 真然)]) (真异假 ((@ 同对 1) 然否 假然 真然 h)))]))
 
 (立律 环贯成全局|cover_glued_global_section (理)
   ([charts : (箭 覆位 ((@ 积 零 零) 然否 然否))] [hAgree : (覆容 charts)]) :
@@ -1528,7 +1519,7 @@
 
 (凝 [C2-COVER : "覆/环贯环戾" | "Cover/Holonomy/AntiRank"]
   (辖 侧步源 侧步境 侧嵌 侧读 侧守 覆位 覆次 覆容 覆粘 覆接 覆全 覆环 莫比乌斯扭 二贴 三片 片同 拟距 拟距值 距不增 择数 换值 撞对 界撞)
-  (律 全序破交 旁道破属 环贯成全局 环行定点 环戾拒全局 二片贴合 然不自反 扭贴破全 然三必同 三入二鸽 鸽笼界 距恒不增 距合不增 距迭不增 换值中 换值外))
+  (律 全序破交 旁道破属 环贯成全局 环行定点 环戾拒全局 二片贴合 扭贴破全 然三必同 三入二鸽 鸽笼界 距恒不增 距合不增 距迭不增 换值中 换值外))
 
 ; --- 6. P4: Lawvere Diagonalization, Wall-4 Quote, and Dual Non-Entailment Firewalls ---
 
@@ -1700,17 +1691,11 @@
       ((@ 有立 1) 数 (函 ([c : 数]) (全 ([x : 数]) ((@ 同 1) 然否 (展例 (数继 n) c x) ((@ 展隙算 零 零) 数 然否 然反 (展例 n) x)))) (数继 n)
         (函 ([x : 数]) (展例步 n (数继 n) x 真然 (判同自 (数继 n))))))))
 
-; The concrete unfolding never returns: no stage k + (n+1) of 展例 falls back inside stage n's scope.
-; (然反 moves every Boolean; that fact is C2-COVER's 然不自反, not an ancestor of C2-OPEN, so it is
-; proved in place here.)
+; The concrete unfolding never returns: no stage k + (n+1) of 展例 falls back inside stage n's scope
+; (然反 moves every Boolean: C1-LOGIC's 然不自反).
 (立律 展例不归|unfolding_never_returns (理) ([n : 数] [k : 数]) :
   (非 (全 ([g : (箭 数 然否)]) (箭 ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 (数加 k (数继 n))) g) ((@ 言及 零 零) 数 然否 ((@ 同 1) 然否) (展例 n) g)))) :=
-  ((@ 展不归 零 零) 数 然否 ((@ 同 1) 然否) 然反
-    (函 ([b : 然否])
-      (析 b : (函 ([y : 然否]) (非 ((@ 同 1) 然否 y (然反 y))))
-        [真然 () => 真异假]
-        [假然 () => (函 ([hf : ((@ 同 1) 然否 假然 真然)]) (真异假 ((@ 同对 1) 然否 假然 真然 hf)))]))
-    展例 展例展 n k))
+  ((@ 展不归 零 零) 数 然否 ((@ 同 1) 然否) 然反 然不自反 展例 展例展 n k))
 
 ; 验 ⊭ (WallTaint::s2): Finite-prefix monitor cannot certify future tail truth + witness
 
