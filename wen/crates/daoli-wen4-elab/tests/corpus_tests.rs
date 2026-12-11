@@ -1604,7 +1604,7 @@ fn step2_signed_int_rat_and_diff_quotient() {
     }
 
     let src3 = "立律曰倒数求导：凡甲属有理，若甲非零则以甲导倒甲同负「倒「甲乘甲」」。\n\
-                证：算得导律恒同。毕。";
+                证：算得以甲导倒甲同负「倒「甲乘甲」」。毕。";
     let g3 = daoli_wen4_goal::decode_wen4_module(src3).unwrap();
     let e3 = elaborate_wen4_module(src3).unwrap();
     let mut b3 = KernelBudget::default();
@@ -1612,7 +1612,7 @@ fn step2_signed_int_rat_and_diff_quotient() {
     lean_compile_0ax("step2_inv_deriv", 0, &e3.theorems[0]);
 
     let src4 = "立律曰正商求导：凡甲属有理，若零严不及「甲益一」则以甲导「甲除「甲益一」」同倒「「甲益一」平方」。\n\
-                证：算得商律恒同。毕。";
+                证：算得以甲导「甲除「甲益一」」同倒「「甲益一」平方」。毕。";
     let g4 = daoli_wen4_goal::decode_wen4_module(src4).unwrap();
     let e4 = elaborate_wen4_module(src4).unwrap();
     let mut b4 = KernelBudget::default();
@@ -1638,7 +1638,7 @@ fn step2_signed_int_rat_and_diff_quotient() {
     );
 
     // Fail-closed: false rational derivative -> `E-WEN4-TACTIC-ARITH-FAIL`
-    let bad_deriv = "立律曰伪导：凡甲属有理，若甲非零则以甲导倒甲同倒「甲乘甲」。\n证：算得伪导。毕。";
+    let bad_deriv = "立律曰伪导：凡甲属有理，若甲非零则以甲导倒甲同倒「甲乘甲」。\n证：算得以甲导倒甲同倒「甲乘甲」。毕。";
     assert_eq!(
         elaborate_wen4_module(bad_deriv).unwrap_err().code,
         "E-WEN4-TACTIC-ARITH-FAIL"
@@ -1929,22 +1929,22 @@ fn nine_fail_closed_probes_rat_farkas_and_imports() {
     // 2. Variable denominator with no `甲非零` / `零严不及甲` guard.
     assert_eq!(
         elab_code(
-            "立律曰无据导倒：凡甲属有理，以甲导倒甲同负「倒「甲乘甲」」。\n证：算得导律恒同。毕。"
+            "立律曰无据导倒：凡甲属有理，以甲导倒甲同负「倒「甲乘甲」」。\n证：算得以甲导倒甲同负「倒「甲乘甲」」。毕。"
         ),
         "E-WEN4-DIFF-ZERO-DENOM"
     );
     // A guard on the wrong quantity does not help (`零不逾甲` admits 甲 = 0).
     assert_eq!(
         elab_code(
-            "立律曰弱据导倒：凡甲属有理，若零不逾甲则以甲导倒甲同负「倒「甲乘甲」」。\n证：算得导律恒同。毕。"
+            "立律曰弱据导倒：凡甲属有理，若零不逾甲则以甲导倒甲同负「倒「甲乘甲」」。\n证：算得以甲导倒甲同负「倒「甲乘甲」」。毕。"
         ),
         "E-WEN4-DIFF-ZERO-DENOM"
     );
 
     // 3. False rational derivatives.
     for bad in [
-        "立律曰伪导：凡甲属有理，若甲非零则以甲导倒甲同倒「甲乘甲」。\n证：算得伪导。毕。",
-        "立律曰伪平方导：凡甲属有理，以甲导「甲平方」同甲。\n证：算得幂律恒同。毕。",
+        "立律曰伪导：凡甲属有理，若甲非零则以甲导倒甲同倒「甲乘甲」。\n证：算得以甲导倒甲同倒「甲乘甲」。毕。",
+        "立律曰伪平方导：凡甲属有理，以甲导「甲平方」同甲。\n证：算得以甲导「甲平方」同甲。毕。",
     ] {
         assert_eq!(elab_code(bad), "E-WEN4-TACTIC-ARITH-FAIL", "{bad}");
     }

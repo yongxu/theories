@@ -15,8 +15,8 @@ use alloc::{
     vec::Vec,
 };
 use daoli_kernel_v2::{
-    infer_type_with_ctx, is_def_eq_with_ctx, whnf_with_ctx, ConstId, Env, KernelBudget, Level,
-    LocalEntry, RoleSlot, Term,
+    infer_type_with_ctx, is_def_eq_with_ctx, level_is_always_zero, whnf_with_ctx, ConstId, Env,
+    KernelBudget, Level, LocalEntry, RoleSlot, Term,
 };
 
 use crate::ast::ProofStep;
@@ -671,6 +671,238 @@ fn deduce_fail_detail(premises: &[String], conclusion: &str) -> String {
     format!("由{:?}得'{}' failed to justify conclusion", premises, conclusion)
 }
 
+/// Error code of a step whose written claim is not the proposition the step proves.
+pub const E_CLAIM_MISMATCH: &str = "E-WEN4-CLAIM-MISMATCH";
+
+fn claim_mismatch(step: &str, written: &str, why: &str, goal: &Term) -> Wen4ElabError {
+    claim_mismatch_vs(step, written, why, "the current goal", goal)
+}
+
+fn claim_mismatch_vs(step: &str, written: &str, why: &str, what: &str, goal: &Term) -> Wen4ElabError {
+    let g = format!("{:?}", goal);
+    let g: String = if g.chars().count() > 600 {
+        let mut s: String = g.chars().take(600).collect();
+        s.push('…');
+        s
+    } else {
+        g
+    };
+    Wen4ElabError::new(
+        E_CLAIM_MISMATCH,
+        format!("{step} claims '{written}', which {why}; {what} is {g}"),
+    )
+}
+
+/// A closing step's written claim must be the current goal: lowered by the typed reader in the
+/// goal's context, it has to equal the goal up to the kernel's conversion. A claim that does not
+/// lower is a mismatch too, never a silent pass.
+fn require_claim_is_goal(
+    env: &Env,
+    goal: &Goal,
+    step: &str,
+    claim: &str,
+    reg: &DepRegistry<'_>,
+    budget: &mut KernelBudget,
+) -> Result<(), Wen4ElabError> {
+    let parsed = if claim.trim() == "悖" {
+        Some(Term::const_simple(CID_FALSE))
+    } else {
+        parse_dep_formula(claim, &goal.locals(), reg)
+    };
+    let Some(claim_ty) = parsed else {
+        return Err(claim_mismatch(step, claim, "does not read as a proposition here", &goal.target));
+    };
+    if is_def_eq_with_ctx(env, &goal.kernel_ctx(), &claim_ty, &goal.target, budget)? {
+        Ok(())
+    } else {
+        Err(claim_mismatch(step, claim, "is not the current goal", &goal.target))
+    }
+}
+
+/// A written text that may be a label or a claim (`合证<…>`, a `分…为枝` branch label): when it
+/// reads as a proposition it is a claim and must be `expected` up to conversion; otherwise it is
+/// only a name.
+#[allow(clippy::too_many_arguments)]
+fn require_label_claim_if_prop(
+    env: &Env,
+    goal: &Goal,
+    step: &str,
+    text: &str,
+    what: &str,
+    expected: &Term,
+    reg: &DepRegistry<'_>,
+    budget: &mut KernelBudget,
+) -> Result<(), Wen4ElabError> {
+    if text.trim().is_empty() {
+        return Ok(());
+    }
+    if let Some(t) = parse_dep_formula(text, &goal.locals(), reg) {
+        if !is_def_eq_with_ctx(env, &goal.kernel_ctx(), &t, expected, budget)? {
+            return Err(claim_mismatch_vs(step, text.trim(), "is not what this step proves", what, expected));
+        }
+    }
+    Ok(())
+}
+
+/// The context a `由<A、B…>，算得…` step may use.
+///
+/// Every proposition-typed hypothesis that is not among the cited ones has its type replaced by
+/// `DTrue`, so no arithmetic procedure can read it. Variables, their domains and `令` definitions
+/// stay. "Proposition-typed" is the kernel's decision that the hypothesis's sort is `Prop` under
+/// every universe valuation (`level_is_always_zero`), not a syntactic `Sort 0`: an implication or
+/// a quantified hypothesis has sort `imax(…)`, which is still `Prop`.
+///
+/// A cited premise that is not a hypothesis (a prior theorem) is added to the scope as an extra
+/// hypothesis after the goal's own context, so citing it makes it readable.
+struct ArithScope {
+    /// The goal's context, masked, followed by one entry per extra cited term.
+    ctx: Vec<NamedEntry>,
+    /// De Bruijn indices of the masked entries, in the extended scope.
+    masked: Vec<u32>,
+    /// Extra cited terms with their types, both in the goal's own context.
+    extras: Vec<(Term, Term)>,
+}
+
+fn restrict_to_cited(
+    env: &Env,
+    goal: &Goal,
+    cited: &[u32],
+    extras: Vec<(String, Term, Term)>,
+    budget: &mut KernelBudget,
+) -> Result<ArithScope, Wen4ElabError> {
+    let kctx = goal.kernel_ctx();
+    let n = goal.ctx.len();
+    let k = extras.len() as u32;
+    let mut ctx = goal.ctx.clone();
+    let mut masked = Vec::new();
+    for idx in 0..n {
+        let db = (n - 1 - idx) as u32;
+        if cited.contains(&db) || goal.ctx[idx].entry.val.is_some() {
+            continue;
+        }
+        let sort = infer_type_with_ctx(env, &kctx[..idx], &goal.ctx[idx].entry.ty, budget)?;
+        let sort = whnf_with_ctx(env, &kctx[..idx], &sort, budget)?;
+        let is_prop = match &sort {
+            Term::Sort(l) => level_is_always_zero(l, budget)?,
+            _ => false,
+        };
+        if is_prop {
+            ctx[idx].entry.ty = Term::const_simple(CID_TRUE);
+            masked.push(db + k);
+        }
+    }
+    let mut kept = Vec::new();
+    for (i, (name, term, ty)) in extras.into_iter().enumerate() {
+        ctx.push(NamedEntry {
+            name,
+            role: RoleSlot::Premise,
+            entry: LocalEntry {
+                ty: ty.shift(i as u32, 0, budget)?,
+                val: None,
+            },
+        });
+        kept.push((term, ty));
+    }
+    Ok(ArithScope {
+        ctx,
+        masked,
+        extras: kept,
+    })
+}
+
+/// `算得<claim>` with `rest` after it. `scope` is the context the arithmetic may read (the
+/// goal's own, or the one `由…` restricted).
+#[allow(clippy::too_many_arguments)]
+fn arith_step(
+    env: &Env,
+    goal: &Goal,
+    scope: Option<&ArithScope>,
+    claim: &str,
+    rest: &[ProofStep],
+    reg: &DepRegistry<'_>,
+    prior_thms: &[PriorTheorem<'_>],
+    budget: &mut KernelBudget,
+) -> Result<Term, Wen4ElabError> {
+    check_zero_denom_literal(claim)?;
+    // Prove `target` (in the goal's context) from the readable scope; a proof that still names
+    // a masked hypothesis is refused (the cited premises were not enough). Extra cited terms
+    // are bound back by beta-redexes, so the proof lives in the goal's context.
+    let prove = |target: &Term, budget: &mut KernelBudget| -> Result<Option<Term>, Wen4ElabError> {
+        let (ctx, masked, extras): (Vec<NamedEntry>, &[u32], &[(Term, Term)]) = match scope {
+            Some(sc) => (sc.ctx.clone(), &sc.masked, &sc.extras),
+            None => (goal.ctx.clone(), &[], &[]),
+        };
+        let k = extras.len() as u32;
+        let sub = Goal {
+            ctx,
+            target: target.shift(k, 0, budget)?,
+        };
+        let proved = try_prove_arith_goal(env, &sub, budget).map_err(|mut e| {
+            if scope.is_some() && e.code == "E-WEN4-FARKAS-COUNTERMODEL" {
+                e.detail = format!("{} (reading only the premises cited by 由)", e.detail);
+            }
+            e
+        })?;
+        let Some(mut pf) = proved else {
+            return Ok(None);
+        };
+        if masked.iter().any(|db| mentions_free_var(&pf, *db, 0)) {
+            return Ok(None);
+        }
+        for (i, (term, ty)) in extras.iter().enumerate().rev() {
+            let i = i as u32;
+            pf = Term::app(
+                Term::lam(RoleSlot::Premise, ty.shift(i, 0, budget)?, pf),
+                term.shift(i, 0, budget)?,
+            );
+        }
+        Ok(Some(pf))
+    };
+    if rest.is_empty() {
+        require_claim_is_goal(env, goal, "算得", claim, reg, budget)?;
+        if let Some(pf) = prove(&goal.target, budget)? {
+            return Ok(pf);
+        }
+    } else if !claim.is_empty() {
+        // A non-final `算得<claim>` proves its claim and pushes it as a hypothesis; a claim
+        // that does not read as a proposition states nothing and is refused.
+        let locals = goal.locals();
+        let Some(claim_ty) = parse_dep_formula(claim, &locals, reg) else {
+            return Err(claim_mismatch(
+                "算得",
+                claim.trim(),
+                "does not read as a proposition here",
+                &goal.target,
+            ));
+        };
+        if let Some(claim_pf) = prove(&claim_ty, budget)? {
+            let mut next_ctx = goal.ctx.clone();
+            next_ctx.push(NamedEntry {
+                name: String::from(claim.trim()),
+                role: RoleSlot::Premise,
+                entry: LocalEntry {
+                    ty: claim_ty.clone(),
+                    val: None,
+                },
+            });
+            let next_goal = Goal {
+                ctx: next_ctx,
+                target: goal.target.shift(1, 0, budget)?,
+            };
+            let rest_pf = solve_goal_steps(env, &next_goal, rest, reg, prior_thms, budget, None)?;
+            return Ok(Term::app(
+                Term::lam(RoleSlot::Premise, claim_ty, rest_pf),
+                claim_pf,
+            ));
+        }
+    }
+    let cited = if scope.is_some() { " from the cited premises" } else { "" };
+    Err(Wen4ElabError::new(
+        "E-WEN4-TACTIC-ARITH-FAIL",
+        format!("算得 failed to prove '{}'{}", claim, cited),
+    ))
+}
+
 /// That detail for the synthetic `遂悖` step (`Deduce { premises: [], conclusion: "悖" }`)
 /// appended to a `反设` block; `反设` recognises it to report `E-WEN4-TACTIC-REFUTATION-FAIL`.
 fn suibei_close_fail_detail() -> String {
@@ -1296,54 +1528,7 @@ fn solve_goal_steps(
         }
 
         ProofStep::Arith { claim } => {
-            check_zero_denom_literal(claim)?;
-            if rest.is_empty() {
-                if let Some(pf) = try_prove_arith_goal(env, goal, budget)? {
-                    return Ok(pf);
-                }
-            }
-            // If `rest` is non-empty and `claim` parses as a sub-goal, prove it via arith and push as hyp!
-            if !rest.is_empty() && !claim.is_empty() {
-                let locals = goal.locals();
-                if let Some(claim_ty) = parse_dep_formula(claim, &locals, reg) {
-                    let sub_goal = Goal {
-                        ctx: goal.ctx.clone(),
-                        target: claim_ty.clone(),
-                    };
-                    if let Some(claim_pf) = try_prove_arith_goal(env, &sub_goal, budget)? {
-                        let mut next_ctx = goal.ctx.clone();
-                        next_ctx.push(NamedEntry {
-                            name: String::from(claim.trim()),
-                            role: RoleSlot::Premise,
-                            entry: LocalEntry {
-                                ty: claim_ty.clone(),
-                                val: None,
-                            },
-                        });
-                        let next_goal = Goal {
-                            ctx: next_ctx,
-                            target: goal.target.shift(1, 0, budget)?,
-                        };
-                        let rest_pf = solve_goal_steps(
-                            env,
-                            &next_goal,
-                            rest,
-                            reg,
-                            prior_thms,
-                            budget,
-                            None,
-                        )?;
-                        return Ok(Term::app(
-                            Term::lam(RoleSlot::Premise, claim_ty, rest_pf),
-                            claim_pf,
-                        ));
-                    }
-                }
-            }
-            Err(Wen4ElabError::new(
-                "E-WEN4-TACTIC-ARITH-FAIL",
-                format!("算得 failed to prove '{}'", claim),
-            ))
+            arith_step(env, goal, None, claim, rest, reg, prior_thms, budget)
         }
 
         ProofStep::Induction { target: var, branches } => {
@@ -1645,6 +1830,8 @@ fn solve_goal_steps(
                 };
                 let (l_name, l_steps) = find_branch(&["左"], 0);
                 let (r_name, r_steps) = find_branch(&["右"], 1);
+                require_label_claim_if_prop(env, goal, "分…为枝", l_name, "the left case", left_p, reg, budget)?;
+                require_label_claim_if_prop(env, goal, "分…为枝", r_name, "the right case", right_q, reg, budget)?;
                 let shifted_target = goal.target.shift(1, 0, budget)?;
                 let l_goal = Goal {
                     ctx: {
@@ -1821,6 +2008,27 @@ fn solve_goal_steps(
             let tw = whnf_with_ctx(env, &kctx, &goal.target, budget)?;
             match tw {
                 Term::Pi { role, dom, cod } => {
+                    // `反设…遂悖` closes the implication; steps written after it would be
+                    // silently dropped.
+                    if !rest.is_empty() {
+                        return Err(Wen4ElabError::new(
+                            "E-WEN4-TACTIC-EXTRA-STEPS",
+                            "unexpected steps after 反设…遂悖",
+                        ));
+                    }
+                    // A label that reads as a proposition is a claim about the assumption: it
+                    // must be the assumption `反设` introduces. Otherwise it is only a name.
+                    if let Some(label_ty) = parse_dep_formula(hyp_label, &goal.locals(), reg) {
+                        if !is_def_eq_with_ctx(env, &kctx, &label_ty, &dom, budget)? {
+                            return Err(claim_mismatch_vs(
+                                "反设",
+                                hyp_label.trim(),
+                                "is not the assumption the goal offers",
+                                "the assumption",
+                                &dom,
+                            ));
+                        }
+                    }
                     let mut next_ctx = goal.ctx.clone();
                     next_ctx.push(NamedEntry {
                         name: hyp_label.clone(),
@@ -1847,11 +2055,31 @@ fn solve_goal_steps(
                         // steps), `遂悖` itself closes `悖` from the context they extended. Any
                         // other inner failure propagates unchanged: no silent fallback that could
                         // leave a cited fact unused.
-                        let last_derives_fact = matches!(
-                            inner.last(),
-                            Some(ProofStep::Deduce { conclusion, .. })
-                                if !conclusion.trim().is_empty() && conclusion.trim() != "悖"
-                        );
+                        // The parser strips the closing `遂悖`, so `…，算得X，遂悖` arrives
+                        // ending in `算得X`. When `X` reads as a proposition other than the
+                        // block's goal, that step derives `X` and `遂悖` closes; when `X` is the
+                        // goal (an implication goal whose conclusion is not `悖`), it closes it
+                        // as written; when `X` does not read, the closing check refuses it.
+                        let last_derives_fact = match inner.last() {
+                            Some(ProofStep::Deduce { conclusion: c, .. }) => {
+                                !c.trim().is_empty() && c.trim() != "悖"
+                            }
+                            Some(ProofStep::Arith { claim: c })
+                                if !c.trim().is_empty() && c.trim() != "悖" =>
+                            {
+                                match parse_dep_formula(c, &sub_goal.locals(), reg) {
+                                    Some(x) => !is_def_eq_with_ctx(
+                                        env,
+                                        &sub_goal.kernel_ctx(),
+                                        &x,
+                                        &sub_goal.target,
+                                        budget,
+                                    )?,
+                                    None => false,
+                                }
+                            }
+                            _ => false,
+                        };
                         let first = if last_derives_fact {
                             None
                         } else {
@@ -1920,9 +2148,19 @@ fn solve_goal_steps(
             let tw = whnf_with_ctx(env, &kctx, &goal.target, budget)?;
             if claim.is_none() {
                 if let Some((a_ty, b_ty)) = decompose_dand(&tw) {
-                    if let [ProofStep::SubLemma { steps: s2, .. }, ProofStep::Conjoin { .. }] =
+                    if let [ProofStep::SubLemma { steps: s2, .. }, ProofStep::Conjoin { detail }] =
                         rest
                     {
+                        require_label_claim_if_prop(
+                            env,
+                            goal,
+                            "合证",
+                            detail,
+                            "the current goal",
+                            &goal.target,
+                            reg,
+                            budget,
+                        )?;
                         let pf_a = solve_goal_steps(
                             env,
                             &Goal {
@@ -2092,7 +2330,8 @@ fn solve_goal_steps(
             ))
         }
 
-        ProofStep::Conjoin { .. } => {
+        ProofStep::Conjoin { detail } => {
+            require_label_claim_if_prop(env, goal, "合证", detail, "the current goal", &goal.target, reg, budget)?;
             let tw = whnf_with_ctx(env, &kctx, &goal.target, budget)?;
             let Some((a_ty, b_ty)) = decompose_dand(&tw) else {
                 return Err(Wen4ElabError::new(
@@ -2183,14 +2422,59 @@ fn solve_goal_steps(
                 );
             }
 
-            // Target check: what proposition are we proving?
+            // `由<A、B…>，算得<claim>`: the arithmetic may read the cited premises (and the
+            // variables, their domains and `令` definitions), not the other hypotheses.
+            if conclusion.trim().is_empty() {
+                if let Some(ProofStep::Arith { claim }) = rest.first() {
+                    let mut cited = Vec::new();
+                    let mut extras = Vec::new();
+                    for p_name in premises {
+                        let Some((p_term, p_ty)) =
+                            find_hyp_or_thm(env, goal, p_name, prior_thms, budget)?
+                        else {
+                            return Err(Wen4ElabError::new(
+                                "E-WEN4-TACTIC-UNKNOWN-PREMISE",
+                                format!("unknown premise or prior theorem '{}'", p_name),
+                            ));
+                        };
+                        match p_term {
+                            Term::Var(db) => cited.push(db),
+                            other => extras.push((String::from(p_name.trim()), other, p_ty)),
+                        }
+                    }
+                    let scope = restrict_to_cited(env, goal, &cited, extras, budget)?;
+                    return arith_step(
+                        env,
+                        goal,
+                        Some(&scope),
+                        claim,
+                        &rest[1..],
+                        reg,
+                        prior_thms,
+                        budget,
+                    );
+                }
+            }
+
+            // Target check: what proposition are we proving? A written conclusion must lower:
+            // one that does not read as a proposition is never replaced by the goal.
             let locals = goal.locals();
             let concl_term_opt = if conclusion.trim().is_empty() {
                 None
             } else if conclusion.trim() == "悖" {
                 Some(Term::const_simple(CID_FALSE))
             } else {
-                parse_dep_formula(conclusion, &locals, reg)
+                match parse_dep_formula(conclusion, &locals, reg) {
+                    Some(t) => Some(t),
+                    None => {
+                        return Err(claim_mismatch(
+                            "由…得",
+                            conclusion.trim(),
+                            "does not read as a proposition here",
+                            &goal.target,
+                        ))
+                    }
+                }
             };
 
             // Determine goal to satisfy with premises: `concl_term_opt` if present & `!rest.is_empty()`, else `goal.target`

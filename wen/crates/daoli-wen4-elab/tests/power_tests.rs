@@ -142,7 +142,7 @@ fn literal_exponents_still_prove() {
                立律曰幂三：凡甲属有理，甲之幂三同甲乘甲乘甲。\n\
                证：算得甲之幂三同甲乘甲乘甲。毕。\n\
                立律曰立方求导：凡甲属有理，以甲导「甲立方」同三乘「甲平方」。\n\
-               证：算得幂律恒同。毕。";
+               证：算得以甲导「甲立方」同三乘「甲平方」。毕。";
     assert_cross_crate_verified("literal_pow", src, 3);
 }
 

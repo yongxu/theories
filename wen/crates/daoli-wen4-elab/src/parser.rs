@@ -1,7 +1,7 @@
 //! Structured parser for `wen4_grammar_v1` top-level declarations, Track B `立运曰`
 //! bodies, and the five classical proof idioms inside `证：…毕。`.
 
-use alloc::{format, string::String, vec, vec::Vec};
+use alloc::{format, string::String, vec::Vec};
 use daoli_kernel_v2::WallTaint;
 
 use crate::ast::{AdtCtorDecl, ExecStmt, ProofStep, TopDecl};
@@ -916,8 +916,13 @@ fn parse_linear_proof_sequence(text: &str) -> Result<Vec<ProofStep>, Wen4ElabErr
                         conclusion: concl,
                     });
                 } else {
+                    // `由A、B`, e.g. the citation before `，算得…`: one premise per `、` item.
                     out.push(ProofStep::Deduce {
-                        premises: vec![String::from(after.trim())],
+                        premises: after
+                            .split('、')
+                            .map(|p| String::from(p.trim()))
+                            .filter(|p| !p.is_empty())
+                            .collect(),
                         conclusion: String::new(),
                     });
                 }
