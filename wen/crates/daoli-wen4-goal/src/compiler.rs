@@ -25,8 +25,9 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    applied_predicate, check_zero_denom_literal, lower_dep_fn_def, try_lower_dep_goal,
-    DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo, DepRegistry,
+    check_zero_denom_literal, ill_typed_detail, is_builtin_carrier, kept_relational,
+    lower_dep_fn_def, read_statement, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
+    DepRegistry, StatementReading,
 };
 use crate::diff_expr::{
     check_diff_domain_guard, lower_dual_from_dual_params, lower_val, parse_diff_equation,
@@ -1081,6 +1082,7 @@ impl GoalCompiler {
                         adts: &dep_adts,
                         dep_fns: &self.dep_fns,
                         nat_preds: &dep_preds,
+                        lax: false,
                     };
                     if let Some((fn_ty, fn_val, ret_ty_name, ret_ty)) =
                         lower_dep_fn_def(&name, &params, explicit_ty.as_deref(), b, &reg)?
@@ -2414,32 +2416,8 @@ impl GoalCompiler {
                         || body.contains('除')
                         || body.contains('幂'))));
         if allow_0g {
-            let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
-            let reg = DepRegistry {
-                records: &dep_recs,
-                adts: &dep_adts,
-                dep_fns: &self.dep_fns,
-                nat_preds: &dep_preds,
-            };
-            if let Some(dep_ty) = try_lower_dep_goal(binders, body, &reg) {
+            if let StatementReading::Typed(dep_ty) = self.read_statement_here(binders, body) {
                 return Ok(Some(self.wrap_concrete_binders(binders, dep_ty)));
-            }
-            if body.contains('幂') {
-                if let Some(exp) = crate::dep_expr::find_non_nat_power_exponent(binders, body, &reg) {
-                    return Err(Wen4GoalError::new(
-                        "E-TYPE-MISMATCH",
-                        format!("exponent '{}' of 幂 is not a 自然数", exp),
-                    ));
-                }
-            }
-            if let Some(pred) = applied_predicate(body, &reg) {
-                return Err(Wen4GoalError::new(
-                    "E-TYPE-MISMATCH",
-                    format!(
-                        "statement applying predicate '{}' does not type-check: '{}'",
-                        pred, body
-                    ),
-                ));
             }
         }
 
@@ -2701,23 +2679,64 @@ impl GoalCompiler {
         None
     }
 
+    /// Read a statement against the typed language (see `dep_expr::read_statement`).
+    fn read_statement_here(&self, binders: &[(String, String)], body: &str) -> StatementReading {
+        let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+        let reg = DepRegistry {
+            records: &dep_recs,
+            adts: &dep_adts,
+            dep_fns: &self.dep_fns,
+            nat_preds: &dep_preds,
+            lax: false,
+        };
+        read_statement(binders, body.trim().trim_matches('，').trim_matches('。'), &reg)
+    }
+
     fn build_m3_relational_goal_type(
         &self,
         goal_clause: &str,
         binders: &[(String, String)],
         body: &str,
     ) -> Result<Term, Wen4GoalError> {
-        // Fail closed on unanchored bare claims with zero module declarations and zero binders!
-        let has_module_context = !self.records.is_empty()
+        // The relational skeleton is only for statements outside the typed language. A
+        // statement that is a typed formula is lowered to what it says; one that is a formula
+        // only when carriers are ignored is a type error.
+        match self.read_statement_here(binders, body) {
+            StatementReading::Typed(dep_ty) if !kept_relational(goal_clause) => {
+                return Ok(self.wrap_concrete_binders(binders, dep_ty));
+            }
+            StatementReading::IllTyped => {
+                let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
+                let reg = DepRegistry {
+                    records: &dep_recs,
+                    adts: &dep_adts,
+                    dep_fns: &self.dep_fns,
+                    nat_preds: &dep_preds,
+                    lax: false,
+                };
+                let body = body.trim().trim_matches('，').trim_matches('。');
+                return Err(Wen4GoalError::new(
+                    "E-TYPE-MISMATCH",
+                    ill_typed_detail(binders, body, &reg),
+                ));
+            }
+            _ => {}
+        }
+        // A skeleton is about declared relational vocabulary: a record, type, untyped
+        // definition, morphism, domain, seam, or a binder over an undeclared carrier.
+        let has_relational_vocabulary = !self.records.is_empty()
             || !self.adts.is_empty()
-            || !self.defs.is_empty()
+            || self.defs.keys().any(|k| !self.dep_fns.iter().any(|f| f.name == *k))
             || !self.morphisms.is_empty()
             || !self.poly_domains.is_empty()
             || !self.universe_header.quote_seams.is_empty();
-        if !has_module_context && binders.is_empty() {
+        if !has_relational_vocabulary && binders.iter().all(|(_, d)| is_builtin_carrier(d)) {
             return Err(Wen4GoalError::new(
                 "E-WEN4-UNPROVABLE-GOAL",
-                format!("unanchored goal '{}' has no declared carrier or relation", goal_clause),
+                format!(
+                    "unanchored goal '{}' does not lower: not a typed formula, and no declared carrier or relation to state it over",
+                    goal_clause
+                ),
             ));
         }
 

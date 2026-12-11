@@ -203,50 +203,18 @@ fn coercion_fail_closed() {
     assert!(err.code.starts_with("E-WEN4-"), "{err:?}");
 
     // Never downward: a 有理 argument where a 整数 parameter is required, and a 整数 term
-    // under the 自然数-only `继`, are not lowered as typed formulas at all. Such a body is not
-    // a dependent formula; both crates fall through to the same pre-existing untyped fallback,
-    // exactly as an unparsable control body does (same lowered statement), and no cast or
-    // numeric carrier appears in it. (That fallback is older than this change and not a type
-    // error; see the lane report.)
-    for (label, down, control) in [
+    // under the 自然数-only `继`, are formulas only when carriers are ignored: a type error in
+    // both crates (no longer the untyped relational skeleton).
+    for (label, down) in [
         (
             "fn_arg",
             "立定曰倍，入甲属整数，属整数，谓甲益甲。\n\
              立律曰降：凡乙属有理，倍于乙同乙益乙。\n证：算得倍于乙同乙益乙。毕。",
-            "立定曰倍，入甲属整数，属整数，谓甲益甲。\n\
-             立律曰降：凡乙属有理，倍于乙同乙益乙乙。\n证：算得倍于乙同乙益乙乙。毕。",
         ),
-        (
-            "succ",
-            "立律曰降：凡甲属整数，继甲同甲益一。\n证：算得继甲同甲益一。毕。",
-            "立律曰降：凡甲属整数，继甲同甲益一一。\n证：算得继甲同甲益一一。毕。",
-        ),
+        ("succ", "立律曰降：凡甲属整数，继甲同甲益一。\n证：算得继甲同甲益一。毕。"),
     ] {
-        let goal = |src: &str| {
-            daoli_wen4_goal::decode_wen4_module(src)
-                .map(|g| g.all_goal_v2_bytes.last().unwrap().1.clone())
-                .map_err(|e| e.code)
-        };
-        let elab_goal = |src: &str| {
-            elaborate_wen4_module(src)
-                .map(|r| r.theorems.last().unwrap().dgoal_v2_bytes.clone())
-                .map_err(|e| e.code)
-        };
-        // The DGOAL frame carries the source text, so compare the lowered statement itself (the
-        // exported Lean theorem) against the control, and the two crates' DGOAL bytes.
-        assert_eq!(elab_goal(down), goal(down), "{label}: crates agree");
-        assert_eq!(elab_goal(control), goal(control), "{label}: crates agree on the control");
-        let lean_of = |src: &str| {
-            elaborate_wen4_module(src)
-                .map(|r| r.theorems.last().unwrap().lean4_source.clone().unwrap_or_default())
-                .map_err(|e| e.code)
-        };
-        let (l_down, l_ctl) = (lean_of(down), lean_of(control));
-        assert_eq!(l_down, l_ctl, "{label}: lowered like an unparsable body");
-        if let Ok(lean) = l_down {
-            for cast in ["dint_of_nat", "dsrat_of_int", "dsrat_of_nat", "dint", "dsrat"] {
-                assert!(!lean.contains(cast), "{label}: no typed (cast) statement downward");
-            }
-        }
+        assert_eq!(elab_err(down).code, "E-TYPE-MISMATCH", "{label}: elab");
+        let goal_err = daoli_wen4_goal::decode_wen4_module(down).unwrap_err();
+        assert_eq!(goal_err.code, "E-TYPE-MISMATCH", "{label}: goal");
     }
 }

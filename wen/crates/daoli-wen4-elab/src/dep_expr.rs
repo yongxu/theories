@@ -62,6 +62,11 @@ pub struct DepRegistry<'a> {
     pub adts: &'a [DepAdtInfo],
     pub dep_fns: &'a [DepFnInfo],
     pub nat_preds: &'a [(String, ConstId)],
+    /// Carrier-blind reading: every carrier check (numeric alignment, argument and exponent
+    /// carriers, `继`, constructor fields) is waived. Used only to decide whether a statement that
+    /// did not lower is a formula of the typed language at all (then it is ill-typed), never to
+    /// emit a term.
+    pub lax: bool,
 }
 
 pub fn resolve_carrier_term(name: &str, reg: &DepRegistry<'_>) -> Option<Term> {
@@ -245,6 +250,19 @@ pub(crate) fn align_numeric_pair(lt: Term, lty: Term, rt: Term, rty: Term) -> Op
     None
 }
 
+/// `promote_numeric`, or under a carrier-blind registry the term itself.
+fn promote_in(reg: &DepRegistry<'_>, t: &Term, src_ty: &Term, target_ty: &Term) -> Option<Term> {
+    promote_numeric(t, src_ty, target_ty).or_else(|| reg.lax.then(|| t.clone()))
+}
+
+/// `align_numeric_pair`, or under a carrier-blind registry the pair at the left carrier.
+fn align_in(reg: &DepRegistry<'_>, lt: Term, lty: Term, rt: Term, rty: Term) -> Option<(Term, Term, Term)> {
+    if reg.lax && align_numeric_pair(lt.clone(), lty.clone(), rt.clone(), rty.clone()).is_none() {
+        return Some((lt, rt, lty));
+    }
+    align_numeric_pair(lt, lty, rt, rty)
+}
+
 fn find_srat_lit(s: &str) -> Option<(u32, u32)> {
     let (den_s, num_s) = s.split_once("分之")?;
     let d = find_nat_lit(strip_outer_quotes(den_s))?;
@@ -380,7 +398,7 @@ fn try_parse_srat_deriv_prefix(
     let inner_rat = if inner_ty == dsrat() {
         inner_t
     } else {
-        promote_numeric(&inner_t, &inner_ty, &dsrat())?
+        promote_in(reg, &inner_t, &inner_ty, &dsrat())?
     };
     let dq = lower_dsrat_term_to_dual_q(&inner_rat, var_db)?;
     Some((Term::app(Term::const_simple(CID_DUAL_Q_SND), dq), dsrat()))
@@ -447,7 +465,7 @@ fn parse_dep_term_clean(
                 parse_dep_term_clean(lhs_s, locals, reg),
                 parse_dep_term_clean(rhs_s, locals, reg),
             ) {
-                if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                     if cty == nat() {
                         let cid = if is_add { CID_ADD } else { CID_SUB };
                         return Some((apps(Term::const_simple(cid), vec![lt_a, rt_a]), nat()));
@@ -459,6 +477,9 @@ fn parse_dep_term_clean(
                     if cty == dsrat() {
                         let cid = if is_add { CID_SRAT_ADD } else { CID_SRAT_SUB };
                         return Some((apps(Term::const_simple(cid), vec![lt_a, rt_a]), dsrat()));
+                    }
+                    if reg.lax {
+                        return Some((apps(Term::const_simple(CID_ADD), vec![lt_a, rt_a]), cty));
                     }
                 }
             }
@@ -486,7 +507,7 @@ fn parse_dep_term_clean(
                 parse_dep_term_clean(rhs_s, locals, reg),
             ) {
                 if is_mul {
-                    if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                    if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                         if cty == nat() {
                             return Some((apps(Term::const_simple(CID_MUL), vec![lt_a, rt_a]), nat()));
                         }
@@ -496,10 +517,13 @@ fn parse_dep_term_clean(
                         if cty == dsrat() {
                             return Some((apps(Term::const_simple(CID_SRAT_MUL), vec![lt_a, rt_a]), dsrat()));
                         }
+                        if reg.lax {
+                            return Some((apps(Term::const_simple(CID_MUL), vec![lt_a, rt_a]), cty));
+                        }
                     }
                 } else if let (Some(lt_q), Some(rt_q)) = (
-                    promote_numeric(&lt, &lty, &dsrat()),
-                    promote_numeric(&rt, &rty, &dsrat()),
+                    promote_in(reg, &lt, &lty, &dsrat()),
+                    promote_in(reg, &rt, &rty, &dsrat()),
                 ) {
                     return Some((apps(Term::const_simple(CID_SRAT_DIV), vec![lt_q, rt_q]), dsrat()));
                 }
@@ -518,10 +542,10 @@ fn parse_dep_term_clean(
                             dsrat(),
                         ));
                     }
-                    if bty == nat() {
+                    if bty == nat() || reg.lax {
                         return Some((
                             apps(Term::const_simple(CID_DPOW), vec![bt, nat_lit(exp_val)]),
-                            nat(),
+                            bty,
                         ));
                     }
                 }
@@ -540,15 +564,15 @@ fn parse_dep_term_clean(
             let exp_t = match find_nat_lit(exp_s).filter(|&k| k <= 16) {
                 Some(exp_val) => Some(nat_lit(exp_val)),
                 None => parse_dep_term_clean(exp_s, locals, reg)
-                    .and_then(|(et, ety)| (ety == nat()).then_some(et)),
+                    .and_then(|(et, ety)| (ety == nat() || reg.lax).then_some(et)),
             };
             if let Some(exp_t) = exp_t {
                 if let Some((bt, bty)) = parse_dep_term_clean(base_s, locals, reg) {
                     if bty == dsrat() {
                         return Some((apps(Term::const_simple(CID_SRAT_POW), vec![bt, exp_t]), dsrat()));
                     }
-                    if bty == nat() {
-                        return Some((apps(Term::const_simple(CID_DPOW), vec![bt, exp_t]), nat()));
+                    if bty == nat() || reg.lax {
+                        return Some((apps(Term::const_simple(CID_DPOW), vec![bt, exp_t]), bty));
                     }
                 }
             }
@@ -582,7 +606,7 @@ fn parse_dep_term_clean(
                     break;
                 };
                 if let Some((at, aty)) = parse_dep_term_clean(astr, locals, reg) {
-                    if let Some(at_p) = promote_numeric(&at, &aty, &expected_pty) {
+                    if let Some(at_p) = promote_in(reg, &at, &aty, &expected_pty) {
                         arg_terms.push(at_p);
                     } else {
                         ok = false;
@@ -640,7 +664,7 @@ fn parse_dep_term_clean(
                     break;
                 };
                 if let Some((at, aty)) = parse_dep_term_clean(astr, locals, reg) {
-                    if aty == expected_fty {
+                    if aty == expected_fty || reg.lax {
                         arg_terms.push(at);
                     } else {
                         ok = false;
@@ -664,7 +688,7 @@ fn parse_dep_term_clean(
     if let Some(rest) = s.strip_prefix('继') {
         if !rest.is_empty() {
             if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
-                if ty == nat() {
+                if ty == nat() || reg.lax {
                     return Some((succ(inner), nat()));
                 }
             }
@@ -703,7 +727,7 @@ fn parse_dep_term_clean(
     if let Some(rest) = s.strip_prefix('倒') {
         if !rest.is_empty() {
             if let Some((inner, ty)) = parse_dep_term_clean(rest, locals, reg) {
-                if let Some(q_inner) = promote_numeric(&inner, &ty, &dsrat()) {
+                if let Some(q_inner) = promote_in(reg, &inner, &ty, &dsrat()) {
                     return Some((Term::app(Term::const_simple(CID_SRAT_INV), q_inner), dsrat()));
                 }
             }
@@ -712,7 +736,7 @@ fn parse_dep_term_clean(
     if let Some(base_s) = s.strip_suffix("之倒") {
         if !base_s.is_empty() {
             if let Some((inner, ty)) = parse_dep_term_clean(base_s, locals, reg) {
-                if let Some(q_inner) = promote_numeric(&inner, &ty, &dsrat()) {
+                if let Some(q_inner) = promote_in(reg, &inner, &ty, &dsrat()) {
                     return Some((Term::app(Term::const_simple(CID_SRAT_INV), q_inner), dsrat()));
                 }
             }
@@ -1038,7 +1062,7 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(lhs, locals, reg),
             parse_dep_term_clean(rhs, locals, reg),
         ) {
-            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+            if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == dsrat() {
                     return Some(not_ty(dsrat_eq_ty(lt_a, rt_a)));
                 }
@@ -1082,7 +1106,7 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(&s[..idx], locals, reg),
             parse_dep_term_clean(&s[idx + "不逾".len()..], locals, reg),
         ) {
-            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+            if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == nat() {
                     return Some(le_ty(lt_a, rt_a));
                 }
@@ -1092,6 +1116,9 @@ fn parse_dep_formula_clean(
                 if cty == dsrat() {
                     return Some(dsrat_le_ty(lt_a, rt_a));
                 }
+                if reg.lax {
+                    return Some(le_ty(lt_a, rt_a));
+                }
             }
         }
     }
@@ -1100,7 +1127,7 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(&s[..idx], locals, reg),
             parse_dep_term_clean(&s[idx + "严不及".len()..], locals, reg),
         ) {
-            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+            if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == nat() {
                     return Some(lt_ty(lt_a, rt_a));
                 }
@@ -1110,6 +1137,9 @@ fn parse_dep_formula_clean(
                 if cty == dsrat() {
                     return Some(dsrat_lt_ty(lt_a, rt_a));
                 }
+                if reg.lax {
+                    return Some(lt_ty(lt_a, rt_a));
+                }
             }
         }
     }
@@ -1118,7 +1148,7 @@ fn parse_dep_formula_clean(
             parse_dep_term_clean(&s[..idx], locals, reg),
             parse_dep_term_clean(&s[idx + "逾".len()..], locals, reg),
         ) {
-            if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+            if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                 if cty == nat() {
                     return Some(lt_ty(rt_a, lt_a));
                 }
@@ -1127,6 +1157,9 @@ fn parse_dep_formula_clean(
                 }
                 if cty == dsrat() {
                     return Some(dsrat_lt_ty(rt_a, lt_a));
+                }
+                if reg.lax {
+                    return Some(lt_ty(rt_a, lt_a));
                 }
             }
         }
@@ -1140,7 +1173,7 @@ fn parse_dep_formula_clean(
                 parse_dep_term_clean(lhs, locals, reg),
                 parse_dep_term_clean(rhs, locals, reg),
             ) {
-                if let Some((lt_a, rt_a, cty)) = align_numeric_pair(lt, lty, rt, rty) {
+                if let Some((lt_a, rt_a, cty)) = align_in(reg, lt, lty, rt, rty) {
                     if cty == dsrat() {
                         return Some(dsrat_eq_ty(lt_a, rt_a));
                     }
@@ -1164,7 +1197,7 @@ fn parse_dep_formula_clean(
             .and_then(|r| r.strip_prefix('于'))
         {
             if let Some((at, aty)) = parse_dep_term_clean(arg_s, locals, reg) {
-                if aty == nat() {
+                if aty == nat() || reg.lax {
                     return Some(Term::app(Term::const_simple(*pcid), at));
                 }
             }
@@ -1577,4 +1610,69 @@ pub fn try_lower_dep_goal(
         locals.push((v.clone(), ty));
     }
     parse_dep_formula(body, &locals, reg)
+}
+
+/// Where a statement that no earlier route lowered stands with respect to the typed language.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum StatementReading {
+    /// A well-typed formula: lowered to what it says.
+    Typed(Term),
+    /// A formula of the typed language (it lowers once carriers are ignored) that does not
+    /// type-check: an argument, operand, exponent or field off its carrier.
+    IllTyped,
+    /// Not a formula of the typed language at all (undeclared vocabulary or prose): left to
+    /// the relational skeleton.
+    Untyped,
+}
+
+/// Read `body` under `binders`: typed if it lowers, ill-typed if it lowers only carrier-blind.
+pub fn read_statement(binders: &[(String, String)], body: &str, reg: &DepRegistry<'_>) -> StatementReading {
+    if let Some(t) = try_lower_dep_goal(binders, body, reg) {
+        return StatementReading::Typed(t);
+    }
+    let blind = DepRegistry { lax: true, ..*reg };
+    if try_lower_dep_goal(binders, body, &blind).is_some() {
+        StatementReading::IllTyped
+    } else {
+        StatementReading::Untyped
+    }
+}
+
+/// A built-in carrier (`自然数`, `整数`, `有理`, `然否`, `命题`): a binder over one declares no
+/// relational vocabulary of its own.
+pub fn is_builtin_carrier(dom: &str) -> bool {
+    matches!(dom.trim(), "自然数" | "整数" | "有理" | "然否" | "命题")
+}
+
+/// Statements that read as typed formulas but are kept on the relational skeleton, verbatim
+/// (whitespace removed, final `。` dropped), pending a decision: their written proofs do not prove
+/// the typed statement. Grep for `KEPT_RELATIONAL`.
+pub const KEPT_RELATIONAL: &[&str] = &[
+    // wen/tests/wen4_algebra_yu_corpus/02_comb_causative_shi_ling.wen4 `有步使储尽`: typed, it
+    // says ∀ 军 : 军势, 军.日补 = 0 → ∃ 步 : 自然数, 军.现储 ≤ 步 (true: 步 := 军.现储), but its
+    // proof `由军之日补同零与初储定义，算得存在步使军之现储不逾步` names no premise the tactic
+    // engine knows (E-WEN4-TACTIC-UNKNOWN-PREMISE) and gives no witness.
+    "凡军属军势，若军之日补同零，则有步属自然数使军之现储不逾步",
+];
+
+/// Whether `goal_clause` is on `KEPT_RELATIONAL`.
+pub fn kept_relational(goal_clause: &str) -> bool {
+    let g = clean_ws(goal_clause);
+    let g = g.trim_end_matches('。');
+    KEPT_RELATIONAL.iter().any(|k| *k == g)
+}
+
+/// Detail for an ill-typed statement: the `幂` exponent off `自然数`, or the predicate applied off
+/// its parameters' carriers, when one can be named; otherwise the general case.
+pub fn ill_typed_detail(binders: &[(String, String)], body: &str, reg: &DepRegistry<'_>) -> String {
+    if let Some(exp) = find_non_nat_power_exponent(binders, body, reg) {
+        return format!("exponent '{}' of 幂 is not a 自然数", exp);
+    }
+    if let Some(pred) = applied_predicate(body, reg) {
+        return format!("statement applying predicate '{}' does not type-check: '{}'", pred, body);
+    }
+    format!(
+        "statement '{}' is a formula only when carriers are ignored: an operand, argument, exponent or field is off its carrier (coercion goes up 自然数 → 整数 → 有理, never down)",
+        body
+    )
 }

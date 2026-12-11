@@ -184,17 +184,28 @@ fn predicates_fail_closed() {
     assert_eq!(elab_code(&false_goal), "E-WEN4-FARKAS-COUNTERMODEL");
 
     // Wrong carrier: an 整数 argument (and a 自然数 numeral) to an 有理 predicate.
+    // Arguments promote up 自然数 → 整数 → 有理 exactly as `立定曰` function arguments do (a
+    // predicate is applied through the same path): a 整数 argument of a 有理 predicate is cast,
+    // so these statements are proved or refuted, not type errors.
+    let up_false = format!("{defs}立律曰升伪：凡甲属整数，界内于甲。\n证：算得界内于甲。毕。");
+    assert_eq!(elab_code(&up_false), "E-WEN4-FARKAS-COUNTERMODEL");
+    let up_true = format!("{defs}立律曰升真：凡甲属整数，若界内于甲则甲不逾一。\n证：算得甲不逾一。毕。");
+    assert_eq!(elab_code(&up_true), "ok");
+    let up_ground = format!("{defs}立律曰升地：界内于二。\n证：算得界内于二。毕。");
+    assert_eq!(elab_code(&up_ground), "E-WEN4-FARKAS-COUNTERMODEL");
+
+    // Never downward: a 有理 argument of a 整数 predicate is a type error in both crates.
+    let int_defs = "立定曰整非负，入甲属整数，属命题，谓零不逾甲。\n";
     for bad in [
-        format!("{defs}立律曰错型：凡甲属整数，界内于甲。\n证：算得界内于甲。毕。"),
-        format!("{defs}立律曰错型：凡甲属整数，若界内于甲则甲不逾一。\n证：算得甲不逾一。毕。"),
-        format!("{defs}立律曰错型：界内于二。\n证：算得界内于二。毕。"),
+        format!("{int_defs}立律曰错型：凡甲属有理，整非负于甲。\n证：算得整非负于甲。毕。"),
+        format!("{int_defs}立律曰错型：凡甲属有理，若整非负于甲则零不逾甲。\n证：算得零不逾甲。毕。"),
+        format!("{int_defs}立律曰错型：整非负于二分之一。\n证：算得整非负于二分之一。毕。"),
     ] {
         assert_eq!(elab_code(&bad), "E-TYPE-MISMATCH", "{bad}");
         let goal_err = daoli_wen4_goal::decode_wen4_module(&bad).unwrap_err();
         assert_eq!(goal_err.code, "E-TYPE-MISMATCH", "{bad}");
     }
 
-    // `甲益一同零` is not `甲同零`: its instance at 零 is false and must not be accepted.
     let shifted = "立定曰补零，入甲属自然数，谓甲益一同零。\n\
                    立律曰伪补零：补零于零。\n证：得自同。毕。";
     assert_ne!(elab_code(shifted), "ok");
