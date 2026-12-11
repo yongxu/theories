@@ -2247,6 +2247,415 @@
               hUnit (逾加右 unitCost (数乘 k unitCost))))
           (在线下界 I stepCost unitCost dims hFloor))])))
 
+; --- 6c'. P1: an attended slice refines the focus; a cached token goes blind under drift, and
+; unpacking it restores the lost distinction ---
+
+; orthogonalSliceRefinesFocus: a slice j that separates two states merged by `dims` narrows the
+; focus when adjoined (j :: dims refines dims and no longer merges them), and every certificate
+; closed under the old focus fails on a property that splits the pair.
+(立律 正交切精|orthogonal_slice_refines_focus [u v w] (理)
+  ([S : (型 u)] [I : (型 v)] [Obs : (型 w)]
+   [F : ((@ 切片族 u v w) S I Obs)] [j : I] [dims : ((@ 列表 v) I)] [s : S] [t : S]
+   [hMerged : ((@ 焦蕴 u v w) S I Obs F dims s t)]
+   [hSplit : (非 ((@ 同 (升 w)) Obs (F j t) (F j s)))]
+   [P : (箭 S 理境)] [hPs : (P s)] [hnPt : (非 (P t))]) :
+  (合 (全 ([x : S] [y : S]) (箭 ((@ 焦蕴 u v w) S I Obs F ((@ 接表 v) I j dims) x y) ((@ 焦蕴 u v w) S I Obs F dims x y)))
+      (合 (非 ((@ 焦蕴 u v w) S I Obs F ((@ 接表 v) I j dims) s t))
+          (全 ([cert : (箭 S 理境)])
+            (箭 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+                (非 (合 (全 ([z : S]) (箭 (P z) (cert z))) (全 ([z : S]) (箭 (cert z) (P z))))))))) :=
+  (合立
+    (全 ([x : S] [y : S]) (箭 ((@ 焦蕴 u v w) S I Obs F ((@ 接表 v) I j dims) x y) ((@ 焦蕴 u v w) S I Obs F dims x y)))
+    (合 (非 ((@ 焦蕴 u v w) S I Obs F ((@ 接表 v) I j dims) s t))
+        (全 ([cert : (箭 S 理境)])
+          (箭 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+              (非 (合 (全 ([z : S]) (箭 (P z) (cert z))) (全 ([z : S]) (箭 (cert z) (P z))))))))
+    (函 ([x : S] [y : S]) ((@ 焦蕴收窄 u v w) S I Obs F j dims x y))
+    (合立
+      (非 ((@ 焦蕴 u v w) S I Obs F ((@ 接表 v) I j dims) s t))
+      (全 ([cert : (箭 S 理境)])
+        (箭 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)
+            (非 (合 (全 ([z : S]) (箭 (P z) (cert z))) (全 ([z : S]) (箭 (cert z) (P z)))))))
+      (函 ([hJ : ((@ 焦蕴 u v w) S I Obs F ((@ 接表 v) I j dims) s t)])
+        (hSplit (hJ j (分命左 ((@ 同 (升 v)) I j j) ((@ 在表 v) I j dims) ((@ 同反 (升 v)) I j)))))
+      (函 ([cert : (箭 S 理境)] [hC : ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F dims) cert)])
+        (合右
+          (箭 (全 ([z : S]) (箭 (P z) (cert z))) (cert t))
+          (非 (合 (全 ([z : S]) (箭 (P z) (cert z))) (全 ([z : S]) (箭 (cert z) (P z)))))
+          (合右
+            (箭 (全 ([z : S]) (箭 (cert z) (P z))) (非 (cert s)))
+            (合 (箭 (全 ([z : S]) (箭 (P z) (cert z))) (cert t))
+                (非 (合 (全 ([z : S]) (箭 (P z) (cert z))) (全 ([z : S]) (箭 (cert z) (P z))))))
+            ((@ 闭蕴破证 u) S ((@ 焦蕴 u v w) S I Obs F dims) P s t hMerged hPs hnPt cert hC)))))))
+
+; allOldSlicesFailOnNovelSplit: when two states agree on every slice of `dims` yet a property
+; splits them, unpacking any sub-list of `dims` still leaves every certificate closed under that
+; sub-focus unable to define the property.
+(立律 旧切皆盲|all_old_slices_fail_on_novel_split [u v w] (理)
+  ([S : (型 u)] [I : (型 v)] [Obs : (型 w)]
+   [F : ((@ 切片族 u v w) S I Obs)] [dims : ((@ 列表 v) I)]
+   [Viable : (箭 S 理境)] [s1 : S] [s2 : S]
+   [hAll : ((@ 焦蕴 u v w) S I Obs F dims s1 s2)]
+   [hV1 : (Viable s1)] [hnV2 : (非 (Viable s2))]) :
+  (全 ([sub : ((@ 列表 v) I)])
+    (箭 (全 ([i : I]) (箭 ((@ 在表 v) I i sub) ((@ 在表 v) I i dims)))
+        (全 ([cert : (箭 S 理境)])
+          (箭 ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F sub) cert)
+              (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))))) :=
+  (函 ([sub : ((@ 列表 v) I)] [hSub : (全 ([i : I]) (箭 ((@ 在表 v) I i sub) ((@ 在表 v) I i dims)))]
+       [cert : (箭 S 理境)] [hC : ((@ 闭 u) S ((@ 焦蕴 u v w) S I Obs F sub) cert)])
+    (合右
+      (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2))
+      (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))
+      (合右
+        (箭 (全 ([z : S]) (箭 (cert z) (Viable z))) (非 (cert s1)))
+        (合 (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2))
+            (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))
+        ((@ 闭蕴破证 u) S ((@ 焦蕴 u v w) S I Obs F sub) Viable s1 s2
+          (函 ([i : I] [hi : ((@ 在表 v) I i sub)]) (hAll i (hSub i hi)))
+          hV1 hnV2 cert hC)))))
+
+; Mother obstruction P1 (cachedCompressionInducesAutomatedInattention): a token compiled exact for
+; the focus of `dims` merges s1, s2 that agreed at compile time. When the world drifts so that a
+; slice d of FDrift splits them and Viable splits them too: (1) the token still merges them, (2) no
+; token-closed certificate defines Viable, (3) no Bool decoder of the token reads s1 true and s2
+; false, (4) re-opening the drifted slice beside the token, (token, FDrift d), separates them.
+(立律 缓存失察|cached_compression_induces_automated_inattention (理)
+  ([S : (型 零)] [I : (型 零)] [Obs : (型 零)] [Code : (型 零)]
+   [F : ((@ 切片族 零 零 零) S I Obs)] [dims : ((@ 列表 零) I)] [token : (箭 S Code)]
+   [hExact : (精编 S I Obs Code F dims token)]
+   [FDrift : ((@ 切片族 零 零 零) S I Obs)] [d : I]
+   [Viable : (箭 S 理境)] [s1 : S] [s2 : S]
+   [hPreAgree : ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)]
+   [hDrift : (非 ((@ 同 1) Obs (FDrift d s1) (FDrift d s2)))]
+   [hV1 : (Viable s1)] [hnV2 : (非 (Viable s2))]) :
+  (合 ((@ 同 1) Code (token s1) (token s2))
+      (合 (全 ([cert : (箭 S 理境)])
+            (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+                (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))))
+          (合 (全 ([decode : (箭 Code 然否)])
+                (非 (合 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然))))
+              (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                    ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                    ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))))) :=
+  (若 [hTokEq : ((@ 同 1) Code (token s1) (token s2)) :=
+        ((合右
+           (箭 ((@ 同 1) Code (token s1) (token s2)) ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2))
+           (箭 ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2) ((@ 同 1) Code (token s1) (token s2)))
+           (hExact s1 s2))
+         hPreAgree)]
+    (合立
+      ((@ 同 1) Code (token s1) (token s2))
+      (合 (全 ([cert : (箭 S 理境)])
+            (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+                (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))))
+          (合 (全 ([decode : (箭 Code 然否)])
+                (非 (合 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然))))
+              (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                    ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                    ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))))
+      hTokEq
+      (合立
+        (全 ([cert : (箭 S 理境)])
+          (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+              (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))))
+        (合 (全 ([decode : (箭 Code 然否)])
+              (非 (合 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然))))
+            (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                  ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                  ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2)))))
+        (函 ([cert : (箭 S 理境)]
+             [hCl : ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)])
+          (合右
+            (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2))
+            (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))
+            (合右
+              (箭 (全 ([z : S]) (箭 (cert z) (Viable z))) (非 (cert s1)))
+              (合 (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2))
+                  (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))
+              ((@ 闭蕴破证 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b)))
+                Viable s1 s2 hTokEq hV1 hnV2 cert hCl))))
+        (合立
+          (全 ([decode : (箭 Code 然否)])
+            (非 (合 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然))))
+          (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+          (函 ([decode : (箭 Code 然否)]
+               [hBoth : (合 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然))])
+            (真异假
+              ((@ 同传 1) 然否 真然 (decode (token s1)) 假然
+                ((@ 同对 1) 然否 (decode (token s1)) 真然
+                  (合左 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然) hBoth))
+                ((@ 同传 1) 然否 (decode (token s1)) (decode (token s2)) 假然
+                  ((@ 同映 1 1) Code 然否 decode (token s1) (token s2) hTokEq)
+                  (合右 ((@ 同 1) 然否 (decode (token s1)) 真然) ((@ 同 1) 然否 (decode (token s2)) 假然) hBoth)))))
+          (函 ([hPair : ((@ 同 1) ((@ 积 零 零) Code Obs)
+                          ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                          ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2)))])
+            (hDrift
+              ((@ 同映 1 1) ((@ 积 零 零) Code Obs) Obs ((@ 积次 零 零) Code Obs)
+                ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))
+                hPair))))))))
+
+; Mother construction P1 (decompressionRestoresLostDistinction): with the token as above and
+; Viable read off the decompressed pair (token, FDrift d) by `dec`, (1) no token-closed certificate
+; defines Viable, (2) the decompressed pair separates s1 from s2, and (3) the readout through `dec`
+; is closed under the decompressed agreement, i.e. an exact certificate (via widening_refines_separates).
+(立律 解压复分|decompression_restores_lost_distinction (理)
+  ([S : (型 零)] [I : (型 零)] [Obs : (型 零)] [Code : (型 零)]
+   [F : ((@ 切片族 零 零 零) S I Obs)] [dims : ((@ 列表 零) I)] [token : (箭 S Code)]
+   [hExact : (精编 S I Obs Code F dims token)]
+   [FDrift : ((@ 切片族 零 零 零) S I Obs)] [d : I]
+   [Viable : (箭 S 理境)] [dec : (箭 ((@ 积 零 零) Code Obs) 理境)]
+   [hFactors : (全 ([z : S])
+      (合 (箭 (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))) (Viable z))
+          (箭 (Viable z) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))))))]
+   [s1 : S] [s2 : S]
+   [hPreAgree : ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2)]
+   [hV1 : (Viable s1)] [hnV2 : (非 (Viable s2))]) :
+  (合 (全 ([cert : (箭 S 理境)])
+        (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+            (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))))
+      (合 (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+          ((@ 闭 零) S
+            (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+              ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+              ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+            (函 ([z : S]) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))))))) :=
+  (若 [hTokEq : ((@ 同 1) Code (token s1) (token s2)) :=
+        ((合右
+           (箭 ((@ 同 1) Code (token s1) (token s2)) ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2))
+           (箭 ((@ 焦蕴 零 零 零) S I Obs F dims s1 s2) ((@ 同 1) Code (token s1) (token s2)))
+           (hExact s1 s2))
+         hPreAgree)]
+  (若 [hWideClosed : ((@ 闭 零) S
+            (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+              ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+              ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+            (函 ([z : S]) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))))) :=
+        (函 ([x : S] [hx : (dec ((@ 积立 零 零) Code Obs (token x) (FDrift d x)))] [y : S]
+             [hxy : ((@ 同 1) ((@ 积 零 零) Code Obs)
+                      ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+                      ((@ 积立 零 零) Code Obs (token y) (FDrift d y)))])
+          ((@ 同延 1) ((@ 积 零 零) Code Obs) dec
+            ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+            ((@ 积立 零 零) Code Obs (token y) (FDrift d y))
+            hxy hx))]
+    (合立
+      (全 ([cert : (箭 S 理境)])
+        (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+            (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))))
+      (合 (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+          ((@ 闭 零) S
+            (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+              ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+              ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+            (函 ([z : S]) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))))))
+      (函 ([cert : (箭 S 理境)]
+           [hCl : ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)])
+        (合右
+          (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2))
+          (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z)))))
+          (合右
+            (箭 (全 ([z : S]) (箭 (cert z) (Viable z))) (非 (cert s1)))
+            (合 (箭 (全 ([z : S]) (箭 (Viable z) (cert z))) (cert s2))
+                (非 (合 (全 ([z : S]) (箭 (Viable z) (cert z))) (全 ([z : S]) (箭 (cert z) (Viable z))))))
+            ((@ 闭蕴破证 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b)))
+              Viable s1 s2 hTokEq hV1 hnV2 cert hCl))))
+      (合立
+        (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+              ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+              ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+        ((@ 闭 零) S
+          (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+            ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+            ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+          (函 ([z : S]) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z)))))
+        (合左
+          (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+          ((@ 有 (升 零)) S
+            (函 ([x : S]) ((@ 有 (升 零)) S (函 ([y : S])
+              (合 ((@ 同 1) Code (token x) (token y))
+                  (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                        ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+                        ((@ 积立 零 零) Code Obs (token y) (FDrift d y)))))))))
+          (合右
+            (非 ((@ 有 (升 零)) (箭 S 理境)
+                  (函 ([cert : (箭 S 理境)])
+                    (合 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+                        (全 ([z : S]) (合 (箭 (cert z) (Viable z)) (箭 (Viable z) (cert z))))))))
+            (合 (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                      ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                      ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+                ((@ 有 (升 零)) S
+                  (函 ([x : S]) ((@ 有 (升 零)) S (函 ([y : S])
+                    (合 ((@ 同 1) Code (token x) (token y))
+                        (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                              ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+                              ((@ 积立 零 零) Code Obs (token y) (FDrift d y))))))))))
+            (合右
+              (全 ([cert : (箭 S 理境)])
+                (箭 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+                    ((@ 闭 零) S
+                      (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+                        ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+                        ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+                      cert)))
+              (合 (非 ((@ 有 (升 零)) (箭 S 理境)
+                        (函 ([cert : (箭 S 理境)])
+                          (合 ((@ 闭 零) S (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b))) cert)
+                              (全 ([z : S]) (合 (箭 (cert z) (Viable z)) (箭 (Viable z) (cert z))))))))
+                  (合 (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                            ((@ 积立 零 零) Code Obs (token s1) (FDrift d s1))
+                            ((@ 积立 零 零) Code Obs (token s2) (FDrift d s2))))
+                      ((@ 有 (升 零)) S
+                        (函 ([x : S]) ((@ 有 (升 零)) S (函 ([y : S])
+                          (合 ((@ 同 1) Code (token x) (token y))
+                              (非 ((@ 同 1) ((@ 积 零 零) Code Obs)
+                                    ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+                                    ((@ 积立 零 零) Code Obs (token y) (FDrift d y)))))))))))
+              ((@ 扩窗分异 零) S
+                (函 ([a : S] [b : S]) ((@ 同 1) Code (token a) (token b)))
+                (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+                  ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+                  ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+                Viable
+                (函 ([x : S] [y : S]
+                     [h : ((@ 同 1) ((@ 积 零 零) Code Obs)
+                            ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+                            ((@ 积立 零 零) Code Obs (token y) (FDrift d y)))])
+                  ((@ 同映 1 1) ((@ 积 零 零) Code Obs) Code ((@ 积首 零 零) Code Obs)
+                    ((@ 积立 零 零) Code Obs (token x) (FDrift d x))
+                    ((@ 积立 零 零) Code Obs (token y) (FDrift d y))
+                    h))
+                s1 s2 hTokEq hV1 hnV2
+                ((@ 有立 (升 零)) (箭 S 理境)
+                  (函 ([cert : (箭 S 理境)])
+                    (合 ((@ 闭 零) S
+                          (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+                            ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+                            ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+                          cert)
+                        (全 ([z : S]) (合 (箭 (cert z) (Viable z)) (箭 (Viable z) (cert z))))))
+                  (函 ([z : S]) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))))
+                  (合立
+                    ((@ 闭 零) S
+                      (函 ([a : S] [b : S]) ((@ 同 1) ((@ 积 零 零) Code Obs)
+                        ((@ 积立 零 零) Code Obs (token a) (FDrift d a))
+                        ((@ 积立 零 零) Code Obs (token b) (FDrift d b))))
+                      (函 ([z : S]) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z)))))
+                    (全 ([z : S])
+                      (合 (箭 (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))) (Viable z))
+                          (箭 (Viable z) (dec ((@ 积立 零 零) Code Obs (token z) (FDrift d z))))))
+                    hWideClosed hFactors))))))
+        hWideClosed)))))
+
+; --- 6c''. P2: a bounded online slice budget cannot cover more independent dimensions ---
+
+; First 0-based position of k in xs (xs.length when absent), decided with C1-NAT's 数判同.
+(立定 首位|first_pos (理) ([k : 数] [xs : ((@ 列表 零) 数)]) : 数 :=
+  ((@ 列表归 1 零) 数 (函 ([_ : ((@ 列表 零) 数)]) 数) 数零
+    (函 ([x : 数] [_ : ((@ 列表 零) 数)] [ih : 数])
+      (析 (数判同 x k) : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 ih)]))
+    xs))
+
+; A member that is not the head is a member of the tail.
+(立律 首异在尾|mem_tail_of_head_ne (理)
+  ([k : 数] [x : 数] [ys : ((@ 列表 零) 数)] [e : ((@ 同 1) 然否 (数判同 x k) 假然)] [h : ((@ 在表 零) 数 k ((@ 接表 零) 数 x ys))]) :
+  ((@ 在表 零) 数 k ys) :=
+  ((函 ([h2 : (分命 ((@ 同 1) 数 k x) ((@ 在表 零) 数 k ys))])
+     (析 h2 : (函 ([_ : (分命 ((@ 同 1) 数 k x) ((@ 在表 零) 数 k ys))]) ((@ 在表 零) 数 k ys))
+       [分命左 (hkx) => (空消命 ((@ 在表 零) 数 k ys)
+          (真异假 ((@ 同传 1) 然否 真然 (数判同 x k) 假然
+             ((@ 同对 1) 然否 (数判同 x k) 真然 (同则判真 x k ((@ 同对 1) 数 k x hkx))) e)))]
+       [分命右 (hm) => hm]))
+   h))
+
+; A member's first position lies below the length of the list.
+(立律 首位在内|first_pos_lt_of_mem (理) ([k : 数] [xs : ((@ 列表 零) 数)] [h : ((@ 在表 零) 数 k xs)]) :
+  (严小 (首位 k xs) ((@ 表长 零) 数 xs)) :=
+  (((@ 列表归 零 零) 数
+     (函 ([ys : ((@ 列表 零) 数)]) (箭 ((@ 在表 零) 数 k ys) (严小 (首位 k ys) ((@ 表长 零) 数 ys))))
+     (函 ([h0 : ((@ 在表 零) 数 k ((@ 空表 零) 数))]) (空消命 (严小 (首位 k ((@ 空表 零) 数)) ((@ 表长 零) 数 ((@ 空表 零) 数))) h0))
+     (函 ([x : 数] [ys : ((@ 列表 零) 数)]
+          [ih : (箭 ((@ 在表 零) 数 k ys) (严小 (首位 k ys) ((@ 表长 零) 数 ys)))]
+          [hc : ((@ 在表 零) 数 k ((@ 接表 零) 数 x ys))])
+       ((析 (数判同 x k) :
+          (函 ([c : 然否]) (箭 ((@ 同 1) 然否 (数判同 x k) c) (严小 (析 c : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 (首位 k ys))]) (数继 ((@ 表长 零) 数 ys)))))
+          [真然 () => (函 ([_ : ((@ 同 1) 然否 (数判同 x k) 真然)]) (继保逾 数零 ((@ 表长 零) 数 ys) (零不逾 ((@ 表长 零) 数 ys))))]
+          [假然 () => (函 ([e : ((@ 同 1) 然否 (数判同 x k) 假然)])
+             (继保逾 (数继 (首位 k ys)) ((@ 表长 零) 数 ys) (ih (首异在尾 k x ys e hc))))])
+        ((@ 同反 1) 然否 (数判同 x k))))
+     xs)
+   h))
+
+; Two members with the same first position are equal.
+(立律 首位定元|first_pos_injective_on_mem (理)
+  ([k : 数] [j : 数] [xs : ((@ 列表 零) 数)] [hk : ((@ 在表 零) 数 k xs)] [hj : ((@ 在表 零) 数 j xs)]
+   [hp : ((@ 同 1) 数 (首位 k xs) (首位 j xs))]) :
+  ((@ 同 1) 数 k j) :=
+  (((@ 列表归 零 零) 数
+     (函 ([ys : ((@ 列表 零) 数)]) (箭 ((@ 在表 零) 数 k ys) ((@ 在表 零) 数 j ys) ((@ 同 1) 数 (首位 k ys) (首位 j ys)) ((@ 同 1) 数 k j)))
+     (函 ([h0 : ((@ 在表 零) 数 k ((@ 空表 零) 数))] [_ : ((@ 在表 零) 数 j ((@ 空表 零) 数))] [_ : ((@ 同 1) 数 (首位 k ((@ 空表 零) 数)) (首位 j ((@ 空表 零) 数)))]) (空消命 ((@ 同 1) 数 k j) h0))
+     (函 ([x : 数] [ys : ((@ 列表 零) 数)] [ih : (箭 ((@ 在表 零) 数 k ys) ((@ 在表 零) 数 j ys) ((@ 同 1) 数 (首位 k ys) (首位 j ys)) ((@ 同 1) 数 k j))]
+          [hk1 : ((@ 在表 零) 数 k ((@ 接表 零) 数 x ys))] [hj1 : ((@ 在表 零) 数 j ((@ 接表 零) 数 x ys))] [hp1 : ((@ 同 1) 数 (首位 k ((@ 接表 零) 数 x ys)) (首位 j ((@ 接表 零) 数 x ys)))])
+       ((析 (数判同 x k) :
+          (函 ([c1 : 然否]) (箭 ((@ 同 1) 然否 (数判同 x k) c1) ((@ 同 1) 数 (析 c1 : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 (首位 k ys))]) (首位 j ((@ 接表 零) 数 x ys))) ((@ 同 1) 数 k j)))
+          [真然 () =>
+            (函 ([e1 : ((@ 同 1) 然否 (数判同 x k) 真然)] [hp2 : ((@ 同 1) 数 数零 (首位 j ((@ 接表 零) 数 x ys)))])
+              ((析 (数判同 x j) :
+                 (函 ([c2 : 然否]) (箭 ((@ 同 1) 然否 (数判同 x j) c2) ((@ 同 1) 数 数零 (析 c2 : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 (首位 j ys))])) ((@ 同 1) 数 k j)))
+                 [真然 () => (函 ([e2 : ((@ 同 1) 然否 (数判同 x j) 真然)] [_ : ((@ 同 1) 数 数零 数零)])
+                    ((@ 同传 1) 数 k x j ((@ 同对 1) 数 x k (判真则同 x k e1)) (判真则同 x j e2)))]
+                 [假然 () => (函 ([_ : ((@ 同 1) 然否 (数判同 x j) 假然)] [hp3 : ((@ 同 1) 数 数零 (数继 (首位 j ys)))])
+                    (空消命 ((@ 同 1) 数 k j) (继不逾零 (首位 j ys) ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 (首位 j ys)) z)) (数继 (首位 j ys)) 数零 ((@ 同对 1) 数 数零 (数继 (首位 j ys)) hp3) (逾反 (数继 (首位 j ys)))))))])
+               ((@ 同反 1) 然否 (数判同 x j)) hp2))]
+          [假然 () =>
+            (函 ([e1 : ((@ 同 1) 然否 (数判同 x k) 假然)] [hp2 : ((@ 同 1) 数 (数继 (首位 k ys)) (首位 j ((@ 接表 零) 数 x ys)))])
+              ((析 (数判同 x j) :
+                 (函 ([c2 : 然否]) (箭 ((@ 同 1) 然否 (数判同 x j) c2) ((@ 同 1) 数 (数继 (首位 k ys)) (析 c2 : (函 ([_ : 然否]) 数) [真然 () => 数零] [假然 () => (数继 (首位 j ys))])) ((@ 同 1) 数 k j)))
+                 [真然 () => (函 ([_ : ((@ 同 1) 然否 (数判同 x j) 真然)] [hp3 : ((@ 同 1) 数 (数继 (首位 k ys)) 数零)])
+                    (空消命 ((@ 同 1) 数 k j) (继不逾零 (首位 k ys) ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 (首位 k ys)) z)) (数继 (首位 k ys)) 数零 hp3 (逾反 (数继 (首位 k ys)))))))]
+                 [假然 () => (函 ([e2 : ((@ 同 1) 然否 (数判同 x j) 假然)] [hp3 : ((@ 同 1) 数 (数继 (首位 k ys)) (数继 (首位 j ys)))])
+                    (ih (首异在尾 k x ys e1 hk1) (首异在尾 j x ys e2 hj1) (继单 (首位 k ys) (首位 j ys) hp3)))])
+               ((@ 同反 1) 然否 (数判同 x j)) hp2))])
+        ((@ 同反 1) 然否 (数判同 x k)) hp1))
+     xs)
+   hk hj hp))
+
+; Mother obstruction P2 (compressionAttentionCapacityWall): an online slice budget B below N
+; independent dimensions cannot cover them: no list of at most B slices contains every i < N.
+; (First positions code [0, N) into [0, B), so the P1 pigeonhole above merges two dimensions.)
+(立律 容墙|compression_attention_capacity_wall (理)
+  ([B : 数] [N : 数] [hBudget : (严小 B N)] [dims : ((@ 列表 零) 数)] [hLen : (不逾 ((@ 表长 零) 数 dims) B)]) :
+  (非 (全 ([i : 数]) (箭 (严小 i N) ((@ 在表 零) 数 i dims)))) :=
+  (函 ([hCov : (全 ([i : 数]) (箭 (严小 i N) ((@ 在表 零) 数 i dims)))])
+    (析 (鸽笼有损 B N hBudget (函 ([i : 数]) (首位 i dims))
+          (函 ([i : 数] [hi : (严小 i N)])
+            (逾传 (数继 (首位 i dims)) ((@ 表长 零) 数 dims) B (首位在内 i dims (hCov i hi)) hLen))) :
+        (函 ([_ : ((@ 有 1) 数 (函 ([i : 数]) ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims))))))))]) 空)
+      [有立 (i ri) =>
+        (析 ri : (函 ([_ : ((@ 有 1) 数 (函 ([j : 数]) (合 (严小 i j) (合 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims))))))]) 空)
+          [有立 (j hij) =>
+            (若 [hjN : (严小 j N) := (合左 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims)) (合右 (严小 i j) (合 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims))) hij))]
+            (若 [hij1 : (严小 i j) := (合左 (严小 i j) (合 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims))) hij)]
+              (继不自逾 i
+                ((@ 同延 1) 数 (函 ([z : 数]) (不逾 (数继 i) z)) j i
+                  ((@ 同对 1) 数 i j
+                    (首位定元 i j dims
+                      (hCov i (逾传 (数继 i) j N hij1 (逾传 j (数继 j) N (逾继 j) hjN)))
+                      (hCov j hjN)
+                      (合右 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims)) (合右 (严小 i j) (合 (严小 j N) ((@ 同 1) 数 (首位 i dims) (首位 j dims))) hij))))
+                  hij1))))])])))
+
 ; --- 6d. P2: two-level L0 -> L1 -> L2 compression beats every flat one-level codebook ---
 
 (立型 平簿|FlatCodebookKind 平簿归|FlatCodebookKind.rec (理) () : (型 零)
@@ -2667,9 +3076,9 @@
       (真异假 (因果等读 鸡态 然否 然否 (函 ([s : 鸡态]) (鸡光 s)) 鸡步 鸡施 (鸡立 真然 真然 真然) (鸡立 假然 假然 假然) hE))))))))))
 
 (凝 [C5-ATTN-COMP : "注/缩" | "AttentionAndCompression"]
-  (辖 双态 前态 后态 配 因果步 因果等 因果商 换读 换步 换施 凝价 展价 凝得 在线价 查价 精编 平簿 平价 层价 帕优 前沿 交价 常商 鸡态 鸡立 鸡晨 鸡鸣 鸡光 鸡步 鸡施 鸡窗)
+  (辖 双态 前态 后态 配 因果步 因果等 因果商 换读 换步 换施 凝价 展价 凝得 在线价 查价 精编 首位 平簿 平价 层价 帕优 前沿 交价 常商 鸡态 鸡立 鸡晨 鸡鸣 鸡光 鸡步 鸡施 鸡窗)
   (律 汇线成焦 因果步单调 商入因果等 因果等读 因果等步 因果等施 极小因果商 名换不变 凝利充要 零利别名 边际用价 鸽笼有损 在线下界 编符保焦 层胜平 偶奇分 增倍 库不全 无终码
-    帕前无全 一逾二 五不逾二 交境无独 零用不凝 常商不忠 鸡鸣破相))
+    帕前无全 一逾二 五不逾二 交境无独 零用不凝 常商不忠 鸡鸣破相 正交切精 旧切皆盲 缓存失察 解压复分 首异在尾 首位在内 首位定元 容墙))
 
 ; --- 7. Tier-6 spine: one statement def per pillar, then the master conjunction ---
 ; Each 柱 def restates its law's statement verbatim (generated from the law header), so the master's
