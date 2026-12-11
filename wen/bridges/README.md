@@ -3,7 +3,10 @@
 A bridge is a machine check that a law written in Wen and its counterpart in `formal/Dao` are **the
 same sentence**, not two theorems that merely cite each other's names. If both sides are theorems,
 `WenStatement ↔ DaoStatement` is provable from the two theorems and says nothing about sameness;
-so a bridge is made of the following parts, all in Lean, all zero-axiom.
+so a bridge is made of the following parts, all in Lean, all zero-axiom. That is a bridge of
+grade (b), equivalent sentence; when the Wen law is only an instance or a weakening of the Dao
+theorem the bridge is of grade (c) and its parts 4–5 differ (one substitution, glue, one transport;
+see "Grades of correspondence"). Every record says which.
 
 1. **Data bridges** (`Common.lean`): for every Wen connective, inductive or definition occurring in
    the statement (the export's own `False`, `Not`, `And`, `Box`, `Closed`, …), a theorem that it is
@@ -44,14 +47,22 @@ so a bridge is made of the following parts, all in Lean, all zero-axiom.
      bridged theorems, their copies in other laws' cones (`WenCone.widening_refines_separates`,
      `WenCone.coercive_uniformity_blinds`, `WenCone.focus_emerges_at_intersection` carry copies of
      闭蕴破证) and every Dao lemma; together with the axiom check it is the mechanical part of
-     "proved from constructors and recursors";
+     "proved from constructors and recursors". One exemption, recorded per bridge
+     (`guard.outside_theorems_reached_only_through_the_statements_vocabulary`): a theorem that lies
+     inside the *vocabulary of the two statements* (every constant reachable from the two
+     theorems' types, with the constructors of the inductive types met on the way) is part of what
+     the statements mean, not a proof the bridge leans on. The only case so far is
+     `twistHolonomyRefutesGlobalSection`: building its `TwistHolonomy` reaches
+     `HolonomyChain.holonomy`, whose compiled match uses `eq_of_heq` and `Eq.symm`. The two bridged
+     theorems are never exempt;
    - every bridge theorem has no axioms (`collectAxioms`; the `#print axioms` lines are also checked
      by the verifier, and Lean runs with `-DwarningAsError=true`, so a `sorry` fails anywhere).
 7. **Entry correspondence as data** (`spec` in each bridge file): which Wen entry is which Dao entry,
    by position and name (checked as above). Under it the guard records a **premise-usage reading**:
    the reading of `docs/design/formal-spine-review/tools/extract_laws.lean` (unused premises; per
    conclusion leaf, which premises its proof uses), reimplemented in `Common.lean` with the side's
-   `And`, intro and projections as parameters, on the exported Wen proof and on the Dao proof. This
+   `And`, intro and projections as parameters (a Lean `Iff` built by `Iff.intro` is split into the
+   leaves `→` and `←`, as the extractor does), on the exported Wen proof and on the Dao proof. This
    compares **two proofs, not two statements**: two proofs of one sentence may use different
    premises. So a difference is recorded (`usage_cross_check.agree: false`, both readings, bridge
    status `verified; usage differs`), never a failure. The reading counts a premise handed to a
@@ -66,10 +77,15 @@ so a bridge is made of the following parts, all in Lean, all zero-axiom.
 | file | what |
 |---|---|
 | `export/NativeCorpus.lean` | committed copy of the native referee's Init-only export of the pure cone of `wen/wen-native/*.wenz` (module `WenBridges.Export.NativeCorpus`). Each exported cone lives in the namespace of the theorem it is the cone of, `WenCone.<theorem>` (40 cones: `WenCone.tier5_emergence_master` first, then every pure theorem that cone does not already declare), with an inner `DaoliKernelV2Export` and its own copies of `False`, `Not`, `And`, …; names are the skin's English halves (`闭蕴破证|agree_refutes_closed_cert` → `agree_refutes_closed_cert`), binders are `x0, x1, …`. Assembled by `daoli_wen_referee::export_named_cones`; the naming rule (missing English half, collisions) is in `wen/crates/daoli-wen-referee/src/cones.rs` |
-| `Common.lean` | congruences, data bridges per exported namespace, the guard |
-| `AgreeRefutesClosedCert.lean` | first bridge |
+| `Common.lean` | congruences, parametrised bridges (`negBridge`, `binBridge`, `existsBridge`, `gfpBridge`), data bridges per exported namespace (`C1ObsP1`, `TotalRefutes`, `LawvereGap`, `GfpUnfold`, `GfpFold`, `CoverMobius`), the guard for grades (b) and (c) |
+| `AgreeRefutesClosedCert.lean` | first bridge, grade (b) |
+| `TotalRefutesCrossedRelations.lean` | 全序破交 ↔ `totalRefutesCrossedRelations`, grade (b) |
+| `LawvereGapUnsaid.lean` | 展隙 ↔ `gapUnsaid`, grade (b) |
+| `GfpFixed.lean` | 大极展 and 大极敛 → `gfpFixed`, two grade-(c) weakenings, and `daoFromWenPair` (the two together give the Dao theorem) |
+| `TwistHolonomyRefutesGlobalSection.lean` | 环戾拒全局 → `twistHolonomyRefutesGlobalSection`, grade (c) instance |
+| `stable_list.json` | one row per theorem of the spine review's stable list (§8.9): outcome, and the reason when there is no bridge |
 | `verify_bridges.py` | the verifier |
-| `../spec/bridges_ledger.json` | one record per bridge, written by the verifier |
+| `../spec/bridges_ledger.json` | one record per bridge and the stable-list rows, written by the verifier |
 
 ## Running
 
@@ -105,7 +121,14 @@ Freshness, both sides:
   the export has and that ends with that theorem (a copy inside another law's cone is named after
   that law and is refused; when the own cone is missing the message lists where copies are), and
   that the Wen source contains the `中文|english` name pair and states the law with the recorded
-  binder names.
+  binder names (the telescope's top-level binders only: `[b : B]` inside a binder's type, as in
+  `(全 ([b : B]) …)`, is not a binder of the law).
+- **The stable list.** Every theorem of the spine extract
+  (`docs/design/formal-spine-review/extract/stable-laws.json`, the §8.9 stable list) has exactly one
+  row in `stable_list.json`; a `bridged` row names verified records whose Dao theorem it is, every
+  record is named by such a row, and every other row (`walled`, `wen_core_only`,
+  `no_counterpart`) carries its reason. The rows are copied into the ledger (`stable_list`) with
+  each bridge's grade, status and usage agreement.
 - **Dao.** For every Dao module the bridges import or name, with its `import Dao.*` closure: the
   source in the formal directory compiled against must be byte-identical to this tree's
   `formal/` source (so a worktree that restates a Dao theorem cannot verify against main's old
@@ -129,39 +152,115 @@ bridge; a bridge's names change only when its own law is renamed, or when the la
 cone of its own (it becomes declared by `WenCone.tier5_emergence_master`), which the `exported_as`
 check reports.
 
-Adding a bridge: copy `AgreeRefutesClosedCert.lean`, add data bridges for the exported namespace of
+Adding a bridge: copy `AgreeRefutesClosedCert.lean` (grade (b)) or `GfpFixed.lean` /
+`TwistHolonomyRefutesGlobalSection.lean` (grade (c)), add its row to `stable_list.json` if the Dao
+theorem is on the stable list (a stable-list theorem's bridge must be named by its row; a bridge of a
+Dao theorem off the list needs no row, and the verifier reports it), add data bridges for the exported namespace of
 the Wen law's cone to `Common.lean` if it is a new one (the namespace is `WenCone.<law>`, the law's
 English name; a law without a cone of its own shows up in the `exported_as` check),
 restate both statements with named binders (the Wen statement's binder names are the Wen source's),
 fill the entries and the `spec`, run the verifier.
 
-## Grades of correspondence (for later bridges)
+## Grades of correspondence
 
-The independent review of the first bridge proposed three grades, to be recorded per bridge in the
-ledger once a bridge needs a grade other than (b). Not implemented yet.
+The independent review of the first bridge proposed three grades. Each record states its grade in
+`correspondence` (`grade`, `relation`, `direction`; at (c) also `specialised` and `substitution`).
+Grades (b) and (c) are implemented; (a) is not checked separately (a grade-(b) bridge whose
+equivalences are all `iffRefl` or data bridges under congruence is (a) in substance, but nothing
+computes that).
 
 - **(a) Same sentence.** The Dao type is the image of the exported Wen type under the dictionary of
   data bridges, checked syntactically by the guard, with the correspondence computed by position
   instead of declared. For definitions such as `Box` and `Closed`, the translated Wen body equals
   the Dao body, which is stronger than an iff and needs no proof. 闭蕴破证 meets this grade
-  (`hAgree`, `hYes` are syntactic identity; the rest are data bridges under congruence).
-- **(b) Equivalent sentence.** What is built now: entry-wise iff by a theorem-free, axiom-free
-  proof, extended later with an explicit permutation of carriers and premises, many-to-one entries
-  (one premise `A ∧ B` against two premises) and a leaf map. A real proof such as `¬ ∃` against
-  `∀ ¬` belongs here, not under (a).
-- **(c) Instance or strengthening**, needed for the many wen-core laws stated at `Type 0`: a
-  recorded substitution from Wen carriers to Dao carrier terms; each Dao premise instance derived
-  from the Wen premises, and the Wen conclusion from the Dao conclusion instance; one transport
-  only, with its direction and what was specialised recorded; non-vacuity by the usage reading
-  (the glue for each conclusion leaf must use the Dao conclusion and must not reach the Wen
-  theorem).
+  (`hAgree`, `hYes` are syntactic identity; the rest are data bridges under congruence). Not
+  implemented.
+- **(b) Equivalent sentence.** Entry-wise iff by a theorem-free, axiom-free proof (parts 1–7 above),
+  both transports. A real proof such as `¬ ∃` against `∀ ¬` belongs here, not under (a). Later:
+  an explicit permutation of carriers and premises, many-to-one entries (one premise `A ∧ B`
+  against two premises) and a leaf map.
+- **(c) Instance or weakening** (`relation`: `instance` when the Wen law fixes some of the Dao
+  theorem's carriers, `weakening` when it states less than the Dao conclusion). The label is checked
+  only as far as the substitution shows it: `weakening` requires every `σ` to be a distinct bare Wen
+  binder, `instance` at least one `σ` that is not. Whether the Wen conclusion also states less than
+  the substituted Dao conclusion is not checked, so `instance` reads "instance, possibly weakened"
+  (the ledger's `relation_checked` says this). The Wen law follows
+  from the Dao theorem, not conversely, so there is **one transport**, `wenFromDao`
+  (`direction: wen_from_dao`); `daoFromWen` must be anonymous. The spec records the two telescopes
+  separately (`wenSide`, `daoSide`, each entry with its sort, position, binder name and restated
+  predicate) and, on the Dao side, the *glue*:
+  - a **substitution** `σ` for every Dao carrier: a definition taking the whole Wen telescope whose
+    body is that carrier as a term over the Wen binders (identity for 大极展 and 大极敛; the Möbius atlas
+    and its twisted loop for 环戾拒全局); the terms are written into the ledger;
+  - for every Dao premise, a **premise glue** theorem `∀ Wen telescope, DaoEntry (σ …)`, the Dao
+    premise instance from the Wen premises;
+  - one **conclusion glue** theorem `∀ Wen telescope, DaoConclusion (σ …) → WenConclusion`.
+
+  The guard (`WenBridges.Guard.runC`) fails the compilation unless: both restated statements are
+  the theorems' types and both sides' entries are their telescopes (as at (b)); every glue type
+  opens against the Wen statement's own binder types; wherever a glue applies a Dao entry, each
+  argument is, after unfolding `σ`, syntactically the `σ` of the Dao binder the Dao statement passes
+  there (a defeq variant such as an eta-expanded `F` is refused); the conclusion glue ends in the
+  Wen statement's own conclusion; **non-vacuity**: the conclusion glue's leaves (read along its
+  conclusion with the bridge's entry predicates unfolded) are the Wen theorem's own leaves, and in
+  its proof every leaf uses the Dao conclusion; the glue, the substitutions, the data bridges and
+  helpers reach neither theorem and no outside theorem, except a theorem of the two statements'
+  vocabulary reached through an outside constant (for instance `eq_of_heq` inside the compiled match
+  of `HolonomyChain.holonomy`); a constant of the bridge file or `Common` that cites an outside
+  theorem directly is refused (the same rule at (b)); `wenFromDao` states the Wen
+  statement and reaches the Dao theorem, every glue and every `σ`, and not the Wen theorem; nothing
+  depends on an axiom. The usage readings of both proofs are recorded side by side
+  (`usage_cross_check.wen_leaves`, `.leaves` for the Dao proof, `.premise_glue` and
+  `.conclusion_glue_leaves` with the Wen premises each glue uses); the telescopes differ, so
+  `agree` is `null`, not a comparison. The Dao reading is still compared with the spine extract.
+
+  Limits of (c). The conclusion glue is stated under the Wen premises, so its *statement* follows
+  from the Wen theorem alone; it cannot be what makes the bridge non-vacuous. Non-vacuity rests on
+  the proof: the Dao conclusion occurs in every leaf of the glue's proof term, and the reach rule
+  keeps the glue from citing the Wen theorem or any outside lemma. A proof that mentions the Dao
+  conclusion without needing it (say, inside a discarded `let`, were `norm` not to inline it, or as
+  an argument of a constant that ignores it) is not detected. At (b) the check is in the statements:
+  each entry-wise equivalence is stated over the carriers only, with no premise binder.
 
 ## Status
 
-| bridge | Wen law | Dao theorem | status |
-|---|---|---|---|
-| `AgreeRefutesClosedCert` | 闭蕴破证 `agree_refutes_closed_cert`, unit `C1-OBS-P1`, `wen/wen-native/01_c1_four_laws.wenz` (export `WenCone.agree_refutes_closed_cert.DaoliKernelV2Export`) | `Dao.Core.Observation.agreeRefutesClosedCert` | verified (export freshness checked; Dao sources match): 5 data bridges, 5 entry-wise equivalences with their types checked against the entries, both transports with their provenance checked, 21 theorems axiom-free by `collectAxioms` (16 `#print axioms` lines); usage cross-check agrees (no unused premise; leaves `1` {hAgree, hNo, hClosed}, `21` {hAgree, hYes, hClosed}, `22` all four) |
-| — | none found | `Dao.Core.Observation.readsOffIffFibers` | no counterpart: neither `wen/wen-native/*.wenz` nor `wen/wen-core/*.wenc` states "a `Q → Prop` decoder exists iff `P` respects the fibers of `q`". Nearest relatives (not the same sentence): `场像不尽|field_image_never_equals_exhaustive_field` (wen-core `04_c4_complete_tree.wenc`, the negative half phrased with `Closed` certificates, close to `fiberSplitRefutesReadsOff`), `归契属泛|quot_universal_factor` (wen-core `03_c3_compression_and_iso.wenc`, function factorization through a quotient with a section, `Type 0`), `编精|ct_exact_factor` (wen-core `03_c3_compression_and_iso.wenc`, code equality iff fibre agreement, a structure field at `Type 0`) |
+One row per theorem of the stable list (spine review §8.9, in the order of the spine extract); the
+same rows, with reasons in full, are `stable_list.json` and the ledger's `stable_list`. "Usage" is
+the premise-usage reading: at (b) the cross-check of the two proofs under the entry
+correspondence; at (c) the two readings side by side (no comparison: the telescopes differ). Every
+bridge below was verified with the export's freshness checked and the Dao sources matching
+(`verify_bridges.py --require-fresh`, 6 records); every bridge theorem is axiom-free by
+`collectAxioms` and `#print axioms`.
+
+| Dao theorem | outcome | Wen law (native corpus) | bridge, grade | usage reading |
+|---|---|---|---|---|
+| `Observation.agreeRefutesClosedCert` | bridged | 闭蕴破证 `agree_refutes_closed_cert`, C1-OBS-P1 | `AgreeRefutesClosedCert`, (b): 5 data bridges, 5 entry-wise equivalences, both transports, 21 theorems axiom-free | agrees: no unused premise; leaves `1` {hAgree, hNo, hClosed}, `21` {hAgree, hYes, hClosed}, `22` all four |
+| `Observation.closedIffNotFiberSplit` | no counterpart | — (nearest: 子蕴相契 `zi_coherence_iff_yun_no_split` with 子蕴正推 / 子蕴反推, C2-HORIZON, argued but not checked to be this theorem and `realizedQuotientExistsIff` conjoined at `proj := 子境 Z`: an iff of conjunctions, following from the pair and from neither alone; a bridge relates one Wen law to one Dao theorem) | — | — |
+| `Observation.readsOffIffFibers` | no counterpart | — (relatives in wen-core: 场像不尽, 归契属泛, 编精) | — | — |
+| `Observation.exactSummaryIffFibers` | no counterpart | — | — | — |
+| `Observation.realizedQuotientExistsIff` | no counterpart | — (nearest: 子蕴相契 with 子蕴正推 / 子蕴反推, whose dynamic half is this theorem at `proj := 子境 Z`; see `closedIffNotFiberSplit`; also 动象同变 `dx_equivariant`, the equivariance field of a given reduced dynamics) | — | — |
+| `Observation.leastOfRoom` | no counterpart | — (no `Frontier`/`Room` in native) | — | — |
+| `Observation.optimaLackIffBounded` | no counterpart | — | — | — |
+| `Unfolding.projectionExactIff` | no counterpart | — (no `Process`/`Trace` in the Wen corpus) | — | — |
+| `Unfolding.localExactIffTraceExact` | no counterpart | — | — | — |
+| `Persistence.kernelIffGfp` | no counterpart | — (no `ViabilityKernel`; relative 闭蕴入极 `closed_implies_gfp`, argued but not checked to follow from `kernelIffCert` and `kernelIffGfp` together) | — | — |
+| `Persistence.kernelIffCert` | no counterpart | — (same) | — | — |
+| `Persistence.gfpFixed` | bridged ×2 | 大极展 `gfp_unfold` (the `→` direction) and 大极敛 `gfp_fold` (the `←` direction), C2-PERSIST-FP | `GfpFixed`, (c) weakening ×2, identity substitution: 4 data bridges each, premise glue `hMonoGlue`, conclusion glue, one transport each, 25 theorems axiom-free each; `daoFromWenPair` gives the Dao theorem from the two together | Wen: no unused premise, leaf `·` uses {hMono, hx} (resp. {hMono, hfx}); Dao: leaves `→`, `←` each {hMono} (matches the spine extract); the conclusion glue uses the Dao conclusion and {hMono, hx} (resp. {hMono, hfx}) |
+| `Boundaries.ParamIndep.entailsIffUniversal` | no counterpart | — | — | — |
+| `Boundaries.ParamIndep.notEntails` | walled, pending re-tag | 独不推义 `param_indep_not_entails` (tag 愿, C1-FIREWALL-S3; first conjunct is `ParamIndep.cannotEntail`, i.e. `notEntails` up to contraposition) | not bridged | — |
+| `Boundaries.prefixFactoredClosed` | no counterpart | — (proved inline inside the walled 验不推常) | — | — |
+| `Boundaries.paramIndepIffClosed` | no counterpart | — | — | — |
+| `Boundaries.soundPrefixMonitorPassesBad` | no counterpart | — (nearest: the walled 验不推常 `finite_prefix_not_entails`, tag 验, whose first conjunct is a conjunct of `prefixMonitorRefutesClosedCert`, not on the list) | — | — |
+| `Composition.totalRefutesCrossedRelations` | bridged | 全序破交 `total_refutes_crossed_relations`, C1-COVER-P3 | `TotalRefutesCrossedRelations`, (b): 3 data bridges (`False`, `Not`, `Or`), 6 entry-wise equivalences, both transports, 26 theorems axiom-free | agrees: no unused premise; leaf `·` uses all five premises on both sides |
+| `Composition.totalSafeIffNested` | no counterpart | — | — | — |
+| `Openness.gapUnsaid` | bridged | 展隙 `lawvere_gap_unsaid`, C1-OPEN-P4 | `LawvereGapUnsaid`, (b): 4 data bridges (`False`, `Not`, `Exists`, `diag_gap = gap` by `Eq.refl`), 2 entry-wise equivalences (`∀ b, ¬ same b (f b)` ↔ `Moves`; the conclusion ↔ `¬ Says … (gap f ψ)`), both transports, 24 theorems axiom-free | agrees: leaf `·` uses {moves} on both sides |
+| `Openness.Unfolds.neverReturns` | wen-core only | 展不归 `unfolds_never_returns` (wen-core `01_c1_four_laws.wenc`; not ported to native, so not exported) | not bridged | — |
+| `ScaleUnit.twistHolonomyRefutesGlobalSection` | bridged | 环戾拒全局 `cover_mobius_holonomy_refutes_global`, C1-COVER-P3 | `TwistHolonomyRefutesGlobalSection`, (c) instance: Patch, Claim := 覆位, Val := the cone's `Bool`, A := the Möbius atlas, tw := the loop a → b → c → a with monodromy `bool_neg`; 4 data bridges (`False`, `Not`, `Exists`, `Eq`), conclusion glue, one transport, 28 theorems axiom-free; `eq_of_heq`, `Eq.symm` reached only through the statements' vocabulary | both proofs have no premise; the conclusion glue uses the Dao conclusion |
+| `CausalCompression.minimalCausalQuotientUniversal` | wen-core only | 极小因果商 `minimal_causal_quotient_universal` (wen-core `03_c3_compression_and_iso.wenc`, `Type 0`; at most an instance) | not bridged | — |
+
+Totals: 23 stable-list theorems; 5 bridged (3 at grade (b), 2 at grade (c) through 3 Wen laws:
+`gfpFixed` by two weakenings, `twistHolonomyRefutesGlobalSection` by one instance); 1 walled;
+2 with a counterpart in wen-core only; 15 with no counterpart found.
 
 Negative controls (run by hand, not committed; each a one-edit mutation of
 `AgreeRefutesClosedCert.lean` under `verify_bridges.py --no-regen`, all rejected):
@@ -189,3 +288,35 @@ export whose `WenCone.agree_refutes_closed_cert` block is renamed away (the mess
 namespaces holding copies): both fail. The earlier controls (Dao `hYes`
 changed to `PropU u2`, a Dao conjunct changed to `cert u1`, `hNoIff` proved through the Dao theorem)
 were run by the first lane.
+
+Negative controls of this lane (run by hand on scratch copies, not committed; each a mutation of
+one bridge file compiled alone against the already compiled export and `Common`, with
+`-DwarningAsError=true`; all rejected). Where the restated statement no longer is the theorem's
+type, Lean rejects it first (`wenStatementIsExport` / `daoStatementIsDao` or an entry-wise proof
+no longer typechecks); the guard-only controls are the ones Lean accepts.
+
+| bridge | mutation | rejected by |
+|---|---|---|
+| `TotalRefutesCrossedRelations` | hypothesis: Dao `hCnB` restated as `¬ live d b` | Lean: type mismatch |
+| `TotalRefutesCrossedRelations` | conclusion: Wen conclusion restated with `live ctx y → live ctx x` | Lean: type mismatch |
+| `TotalRefutesCrossedRelations` | `hCAIff` proved by the core theorem `Iff.rfl` | guard: reaches the theorem `Iff.refl`, declared outside |
+| `LawvereGapUnsaid` | hypothesis: Wen `hMoves` restated as `∀ b, ¬ same (f b) b` | Lean: type mismatch |
+| `LawvereGapUnsaid` | conclusion: Dao conclusion restated with `gap (fun b => b) ψ` | Lean: type mismatch |
+| `LawvereGapUnsaid` | `daoFromWen := daoStatementIsDao` | guard: transport does not use the Wen theorem |
+| `GfpFixed` (大极展) | hypothesis: Wen `hx` restated as `F (Gfp S F) x` | Lean: type mismatch |
+| `GfpFixed` (both) | conclusion: Dao conclusion restated as the `→` half only | Lean: type mismatch |
+| `GfpFixed` (大极展) | the conclusion glue reproves the Wen law inline (Knaster–Tarski by hand with the cone's own `Exists.rec` and `Common`'s `andIff`, no outside theorem) without the Dao conclusion | guard: "leaf · of the conclusion glue … does not use the Dao conclusion (vacuous)" |
+| `GfpFixed` (大极展) | premise glue stated at the eta-expanded `fun P y => F P y` (defeq, Lean accepts) | guard: argument 1 of `DaoEntry.hMono` is not the substitution of Dao binder #1 |
+| `GfpFixed` (大极敛) | hypothesis: Wen `hfx` restated as `Gfp S F x` | Lean: type mismatch |
+| `GfpFixed` (大极敛) | conclusion: Wen conclusion restated as `F (Gfp S F) x` | Lean: type mismatch |
+| `GfpFixed` (大极敛) | `wenFromDao` through the Wen theorem `gfp_fold` | guard: transport does not use `Dao.Core.Persistence.gfpFixed` |
+| `TwistHolonomyRefutesGlobalSection` | conclusion: Wen conclusion restated with the twist `fun _ => false` | Lean: type mismatch |
+| `TwistHolonomyRefutesGlobalSection` | the Dao conclusion instance (glue and transport) at another atlas (`covers := True`) than the substitution's | Lean (the loop is built over `σA`) and guard: argument 3 of `DaoEntry.conclusion` is `otherA`, not the substitution of Dao binder #3 |
+| `TwistHolonomyRefutesGlobalSection` | the conclusion glue is the Wen theorem itself | guard: the conclusion glue does not use the Dao conclusion (vacuous) |
+| `AgreeRefutesClosedCert` (after the vocabulary exemption was added) | `hYesIff` proved by `Iff.rfl` | guard: reaches the theorem `Iff.refl`, declared outside |
+
+Outside Lean, this lane ran the verifier's functions on altered inputs: a stable-list row removed,
+a `bridged` row naming a bridge that does not exist, a row naming a bridge of another Dao theorem,
+a verified bridge that no row claims (`gfp_fold` dropped from `gfpFixed`'s row), a row with no
+bridge and no reason, a grade-(b) Wen binder name changed (`c` recorded as `x`), and a grade-(c)
+Wen binder name changed (`hx` recorded as `hfx`). Each one fails with its message.
