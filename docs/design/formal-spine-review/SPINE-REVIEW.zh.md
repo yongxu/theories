@@ -560,7 +560,7 @@ theorem webMacroKernel
 ### 9.9 第二轮指出、两轮都没做的
 
 - 第 3.1 节里 **Lean 一侧**的错误（`klDiv` 的支撑语义、`residualStackUniformFloor`、`ambBind` 的 "monadic"、docstring 里的"精确阈值"与 "exact c² drop"）还没有处置；阶段 0 只改了文档。
-- Rank 1–3 所有"名字宽于陈述"的发现、`ziComposeEmergesMacroZi` 之外的拼接、3.5 表里约七行平行原语、各孤岛、以及 **Rank 1–3 是否属于主干**，第 8 节都没有给出处置。
+- Rank 1–3 所有"名字宽于陈述"的发现、`ziComposeEmergesMacroZi` 之外的拼接、3.5 表里约七行平行原语、各孤岛、以及 **Rank 1–3 是否属于主干**，第 8 节都没有给出处置。（后一问的逐条依据见 [`rank13-classification.zh.md`](rank13-classification.zh.md)：Rank 1–3 每条定理是否由证明接到核上。）
 - **`docs/papers/`**：有一篇论文（`how-four-pillars-emerged-from-change`）的标题与摘要就断言四柱的必然与正交，它引用的是切仓前的旧名，锚点门不检查。见 10.3。
 - **本项目自己的定理更可能在哪里。** 攻方的建议：在被库归为"独立结果"的那组动力学里——**在一扇窗上求优，会把状态推进看不见的区域**（`leastOfRoom`/`optimaLackIffBounded`、闭合俘获锁 `lockedStays`、双钟对照）。这正是总纲开头说的"在看不见处掏空支撑自己的底座"。标准理论给出"哪里看不见"（9.2 的两个缺口）；"优化会把系统赶进那里"是另一句话，库里已有它的片段，还没有把它与两个缺口接起来的定理。〔论证〕〔开放〕
 

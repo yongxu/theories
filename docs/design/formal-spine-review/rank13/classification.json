@@ -1,0 +1,4485 @@
+[
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.smoothStepDescent",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 189,
+  "end": 297,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "光滑函数一步下降与带噪期望下降引理，陈述与证明不涉 Core，也不声称是 Core 实例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.overshootInstabilityWall",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 307,
+  "end": 389,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "P2 障碍标签意在\"步长过大则出不了界\"，但只证了一维梯度迭代范数发散，没有把迭代写成 Core 过程并否定存续核。",
+  "seam": "把 Nat.rec 迭代写成 detProcess (gradStep (quadGrad β) η)，对每个半径 R 的范数球证 ¬ViabilityKernel（同 smallGainGtOneEscapes 的写法）。",
+  "checked": "statement",
+  "reader_class": "差一步",
+  "astra": "agree",
+  "astra_why": "从全一初态出发的梯度迭代范数已证趋于无穷，把同一迭代写成 detProcess 的 Run 后，Run.reach 就把越过每个给定半径的时刻变成反驳该初态入核的见证。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.dobrushinContraction",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 624,
+  "end": 683,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "多步几何收缩与非平稳跟踪界是手证的仿射递推 e_{t+1} ≤ ρ e_t + δ，正是评审 M7 点名的五处之一，Core 的 ContractiveSublevel 在此没有被实例化。",
+  "seam": "certifiesGfp 能从给定半径内的初态证明固定球不变，而第三项对任意初态给出含 ρ^t 的逐时界，需让半径也按 b↦ρb+δ 演化才能由不变性推出原式。",
+  "checked": "statement",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "certifiesGfp 能从给定半径内的初态证明固定球不变，而第三项对任意初态给出含 ρ^t 的逐时界，需让半径也按 b↦ρb+δ 演化才能由不变性推出原式。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.discreteGronwallLe",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 698,
+  "end": 706,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "对 Mathlib 离散 Grönwall 的封装，工具引理；它是 M7 的现成底座，但本身不声称 Core 连接。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.historyStateReach",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 760,
+  "end": 766,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "工具引理：任意扰动轨迹在 disturbedProcess 中可达，只用 Reach 的构造子，供他处的核反驳使用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.twoTimescaleDecouplingBound",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 791,
+  "end": 897,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "由具体的双时间尺度更新律造 disturbedProcess 与能量守卫，手证一步不变（ViabilityCert），Core 的 ViabilityCert.kernel 推出存续核（kernelIffGfp 只是改写成 Gfp）；第二半在 lam=1 时用可达轨迹否定核，Core 只出定义与 Reach。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "两条耦合系数不等式使 dualTrackingStep 在容许扰动下保持加权能量球，ViabilityCert.kernel 把这条一步估计用于全部可达态，另一支以固定漂移轨迹反驳入核。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.rmsTrackingBallInvariant",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 1207,
+  "end": 1282,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "gfpStepViability=path"
+  ],
+  "core": "Persistence.gfpGreatest",
+  "why": "现状是拼接：第一合取对抽象过程 P 在仿射收缩假设下由 gfpGreatest/gfpStepViability 得球不变，第二合取（具体 SGD 跟踪的 RMS 界）手证且不经第一合取，二者无共享对象。",
+  "seam": "M7：为 RMS 跟踪误差造一个以二阶矩为度量的过程（或 ContractiveSublevel），使 stochasticRmsLinearStep 成为第一合取的单步收缩假设，从而第二合取由第一合取推出。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "down:拼接",
+  "astra_why": "第一项要求逐步欧氏误差收缩且 ρ<1，第二项独立地对噪声树取均方根，甚至容许 η=0 时收缩因子等于 1，因此仅换成二阶矩状态仍无法套用第一项。",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.metastableEscapeLowerBound",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 1430,
+  "end": 1669,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "一维生灭链逃逸时间的精确解与 Freidlin–Wentzell 极限，只带 P4 标签，陈述证明都不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.turPositiveEntropyRateFloor",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 1747,
+  "end": 1821,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有限通量网络的热力学不确定性关系与熵产下界，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Dynamics.threeRazorDissipativeSeparation",
+  "file": "formal/Dao/Analysis/Dynamics.lean",
+  "line": 1828,
+  "end": 1941,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [
+   "metastableEscapeLowerBound=path"
+  ],
+  "core": "",
+  "why": "docstring 称 dissipativeViable 为\"viability predicate\"并挂 P2，但它只是一条标量不等式 σ ≤ w+I，与 Core 的 ViabilityKernel 无关；整体是 TUR、逃逸时间与该不等式的并列合取。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "名义",
+  "astra": "",
+  "astra_why": "",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.BaseNormSpace.absTraceLeBaseSeminorm",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 152,
+  "end": 158,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "基范数空间的迹不超过基半范数，工具引理。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.BaseNormSpace.baseDistTriangle",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 285,
+  "end": 292,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "基距离三角不等式，工具引理（为 toQuasiDist 供 tri）。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.baseSeminormDpi",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 447,
+  "end": 458,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [
+   "dpiScaleComp=NOPATH"
+  ],
+  "core": "",
+  "why": "真结果（正迹保持映射对基半范数非扩张）但 @[refines dpiScaleComp] 无路径：证明不碰 Core，真正接到 IsScaleDPI/dpiScaleComp 的是相邻未加标签的 baseDistVecDpi/baseDistCompDpi，标签应挪过去。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "名义",
+  "astra": "",
+  "astra_why": "",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.baseDistCompDpi",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 480,
+  "end": 487,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Composition.dpiScaleComp",
+  "why": "由正单位映射经 baseDistDpi 造出 Core 的 IsScaleDPI 实例，再由 Core 的 dpiScaleComp 得复合的 DPI；Core 在此做的只是传递，实质功在 baseSeminormDpi。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "baseDistDpi 分别从两个正保迹映射导出非扩张性，dpiScaleComp 用这两个已证前提给出复合映射的距离界。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.storageStepLeOfNonposSupply",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 737,
+  "end": 742,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.DiscreteDissipative.storageStepLe",
+  "why": "把通用的 Willems 系统经 toKernel 嵌入 DiscreteDissipative 后直接套 storageStepLe，是 Core 定理在 ℝ 包装上的改名。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.storageSublevelInvariant",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 744,
+  "end": 749,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.neutralPairInvariant",
+  "why": "neutralPairInvariant 经 toKernel 与 closedIffProcessInvariant 的转写，无新对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.storageTraceLeOfNonposSupply",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 751,
+  "end": 756,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.DiscreteDissipative.storageTraceLe",
+  "why": "storageTraceLe 经 toKernel 的直接转写。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.sublevelToViabilityCert",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 758,
+  "end": 763,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Persistence.neutralPairInvariant",
+  "why": "把上一条不变性装进 ViabilityCert 结构，Core 内容的重新包装。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.sublevelCertifiesKernel",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 765,
+  "end": 771,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "通用 Willems 系统上的 ViabilityCert.kernel，一行转写。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.runDissipationTelescope",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 773,
+  "end": 784,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "在 Run 上手工重证耗散望远镜和，即 Core DiscreteDissipative.tracePairedLe（Trace 版）的同一内容，未调用 Core。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.WillemsDissipative.storageExpDecayRun",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 786,
+  "end": 805,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "沿 Run 的指数衰减 storage ≤ (1-γ)^n storage₀ 手证，是评审 M7 点名的五处手证之一。",
+  "seam": "证明只假设 γ≤1，容许 γ<0 时因子 1−γ 大于 1，固定储量次水平集未必不变，要收回原结论需沿 Run 传播随步数变化的上界。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "证明只假设 γ≤1，容许 γ<0 时因子 1−γ 大于 1，固定储量次水平集未必不变，要收回原结论需沿 Run 传播随步数变化的上界。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.totalStorageStepLe",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 861,
+  "end": 866,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Persistence.Network.pooledLe",
+  "why": "通用 CyclicNetwork 经 toKernel 成 Core Network，pooledLe 加中性供给即得，是 Core 汇总定理在 ℝ 上的转写。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.sublevelInvariant",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 868,
+  "end": 871,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Persistence.Network.pooledLe",
+  "why": "由上一条一步推出次水平集不变，Core neutralPairInvariant 的网络版手抄。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.sublevelToViabilityCert",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 873,
+  "end": 877,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "把不变性装进 ViabilityCert，重新包装。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.sublevelCertifiesKernel",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 879,
+  "end": 884,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "通用网络上的 ViabilityCert.kernel 一行转写。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.totalStorageTraceLe",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 886,
+  "end": 892,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "沿 Trace 手工重证总储量不增，即 Core storageTraceLe 的网络版。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.runTotalStorageLe",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 894,
+  "end": 898,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "沿 Run 手工重证总储量不增，同上内容的 Run 版。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.CyclicNetwork.runStaysViable",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 900,
+  "end": 905,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityKernel.run",
+  "why": "sublevelCertifiesKernel 接 Core ViabilityKernel.run，纯组合。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.crossFeedbackReachToSmallGainNetwork",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1040,
+  "end": 1054,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "工具引理：交叉反馈过程的可达性搬到 smallGainNetwork 的网络过程上，只用 Reach 构造子。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.quadraticSmallGainStepLe",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1056,
+  "end": 1070,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Persistence.Network.pooledLe",
+  "why": "由两分量 L² 增益供给与交叉连线造 Core Network（中性供给由 quadraticSmallGainSupplyLeZero 推出），Core 的 pooledLe/storageStepLe 汇总得加权储量一步不增。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "交叉接线和两条二次供给界保证加权总供给非正，smallGainNetwork 的 totalStorageStepLe 经 Core 的 Network.pooledLe 汇总两分量的耗散不等式。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.quadraticSmallGain",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1072,
+  "end": 1098,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "小增益配置经 smallGainNetwork 成 Core Network 得次水平集不变，再由 ViabilityCert.kernel 得交叉反馈过程的存续核（Gfp 由 kernelIffGfp 改写）。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "quadraticSmallGainStepLe 从反馈网络推出储量次水平集闭合，由它和 hGuard 造出的证书经 ViabilityCert.kernel 给出指定初态的存续性。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.smallGainGtOneEscapes",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1155,
+  "end": 1211,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Unfolding.Run.reach",
+  "why": "由具体线性增益环造 crossFeedbackProcess 的 Run，经 Run.reach 得可达，γ₁γ₂>1 时储量越过任意 R 从而否定存续核；Core 只出过程、核定义与可达，功在显式计算，属弱辨认。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "显式两步公式给出越界时刻 2k，Run.reach 将这个时刻接回同一反馈过程的初态，所得可达见证直接反驳存续核。",
+  "class": "弱辨认",
+  "note": "与 multiEos 同一规则：只用 Core 的定义与 Reach，改记弱辨认。"
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.dpiIsZeroSupplyDissipativity",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1234,
+  "end": 1250,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "neutralPairInvariant=path"
+  ],
+  "core": "Persistence.neutralPairInvariant",
+  "why": "由正单位映射族造零供给的 Willems 对系统（非扩张性来自 baseDistVecDpi），Core 的 neutralPairInvariant 给出 ε-距离次水平集闭合；Core 一步是平凡的储量不增⇒闭合。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "mapPairSystem 把同一正保迹映射同时作用到一对向量，以基范数距离作为储量，neutralPairInvariant 据其零供给耗散律推出各个 ε 次水平集闭合。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.orthogonalProjectionTriangleBound",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1492,
+  "end": 1554,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "正交投影的勾股与三角界，工具结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.welchFrameLowerBound",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1604,
+  "end": 1720,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Welch 框架下界，只带 P1 标签，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.ehrenfestRadialStabilityDichotomy",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1729,
+  "end": 1833,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "径向有效势在 d=3/4/≥5 的稳定性三分，物理结果，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.conditionalSpacetimeWindow3Plus1",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1835,
+  "end": 1854,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "标题称\"Viability Window\"并挂 P2 构造，实际是 omega 算术（四个假设钉住 (3,1)）加 ehrenfest 第一合取，与 Core 存续概念无关。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "名义",
+  "astra": "",
+  "astra_why": "",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.orthogonalRecordCapacityLeDim",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1856,
+  "end": 1871,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [
+   "welchFrameLowerBound=path"
+  ],
+  "core": "",
+  "why": "由 Welch 界得正交族至多 d 个（refines 的是 Rank 1 的 welchFrameLowerBound），与 QuantitativeLift.orthonormalFrameCardLeDim 同一结论重复，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Operational.broadcastRedundancyCoherenceDecay",
+  "file": "formal/Dao/Analysis/Operational.lean",
+  "line": 1873,
+  "end": 1985,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Bessel 型 1/√K 相干衰减，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Probability.tvDistPushKernelDobrushin",
+  "file": "formal/Dao/Analysis/Probability.lean",
+  "line": 249,
+  "end": 334,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有限核 Dobrushin 一步收缩，工具结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Probability.tvDistDpi",
+  "file": "formal/Dao/Analysis/Probability.lean",
+  "line": 336,
+  "end": 343,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "TV 的数据处理不等式由 Dobrushin 界手证，P2 构造；评审 M8 指出它应是基范数 DPI 的推论，从而经 baseDistVecDpi 成为 Core IsScaleDPI 的实例。",
+  "seam": "即使把有限核实现为正保迹映射并用单纯形基范数改写 TV，所得一步界仍由 Analysis 的 baseSeminormDpi 证明，IsScaleDPI 在这里仅是谓词，尚无 Core 定理参与推导。",
+  "checked": "statement",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "即使把有限核实现为正保迹映射并用单纯形基范数改写 TV，所得一步界仍由 Analysis 的 baseSeminormDpi 证明，IsScaleDPI 在这里仅是谓词，尚无 Core 定理参与推导。",
+  "class": "独立",
+  "note": "M8 合并后证明仍是 Analysis 的 baseSeminormDpi，IsScaleDPI 只是谓词，所以 M8 是 Rank 1 内部的合并，不是接核。"
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Probability.donskerVaradhanBound",
+  "file": "formal/Dao/Analysis/Probability.lean",
+  "line": 775,
+  "end": 783,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有限 Donsker–Varadhan 变分界，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Probability.zeroTvReadoutSplitGeneral",
+  "file": "formal/Dao/Analysis/Probability.lean",
+  "line": 1234,
+  "end": 1274,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "给定 Core 的 FiberSplit，¬Closed 与无闭证书两合取是 Core 定理照搬，零 TV 与读出误差 ≥1/2 两合取由分裂见证手证，未经 Core 推出。",
+  "seam": "由读出误差 γ < 1/2 造阈值证书 cert x := readout (obs x) > 1/2（对 obs 闭合），使 1/2 下界由 agreeRefutesClosedCert 推出，γ = 0 时收回 Core 的无精确证书。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "agree",
+  "astra_why": "从假定误差 γ<1/2 的读出取阈值 readout(obs x)>1/2 即得到对观测闭合且恰好判定目标的证书，agreeRefutesClosedCert 因而可以直接推出原来的半数下界。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Probability.zeroTvFiberSplitFloor",
+  "file": "formal/Dao/Analysis/Probability.lean",
+  "line": 1276,
+  "end": 1354,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "Bool×Bool 上 Prod.fst 的玩具实例：Core 合取用点 (true,true)/(true,false) 的分裂，而零 TV 与 1/2 间隔是另一对分布 μ₁,μ₂ 上的手算，二者不互相推出。",
+  "seam": "μ₁、μ₂ 的目标期望为 1 和 1/2，对共同实值预测仅强制 1/4 的误差，而原来的逐点 1/2 下界来自 (true,true) 与 (true,false) 两点的指标差 1。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "μ₁、μ₂ 的目标期望为 1 和 1/2，对共同实值预测仅强制 1/4 的误差，而原来的逐点 1/2 下界来自 (true,true) 与 (true,false) 两点的指标差 1。",
+  "class": "拼接",
+  "note": "读者所提的分布层分裂只给 1/4，不给原来的 1/2；现状两支不互推，记拼接。"
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Probability.parityZeroLinearCorrelation",
+  "file": "formal/Dao/Analysis/Probability.lean",
+  "line": 1624,
+  "end": 1887,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "由 Walsh 正交性算出正负奇偶分布 μPos,μNeg 的线性投影相同而奇偶期望为 ±1，即从具体对象造出 obsLin 的 FiberSplit，Core 的 agreeRefutesClosedCert 推出线性可读证书不存在；Core 一步本身是平凡的分裂⇒非闭。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "Walsh 正交性使正负奇偶分布的各线性均值相同而奇偶期望相反，agreeRefutesClosedCert 排除该线性窗口的精确证书，单比特项还另给了翻转另一位的见证。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.liftOneConservativeEmbedding",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 106,
+  "end": 126,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "离散二值距离下任意映射都是 IsScaleDPI，手证的健全性检查，Core 只供定义。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.liftOnePullbackNatural",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 135,
+  "end": 143,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "拉回距离的函子性，全是 rfl/定义展开，工具引理。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.stochCopyNotNaturalWitness",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 184,
+  "end": 209,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "公平硬币核下复制不自然的数值见证，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.epsZeroRecoversExactQuotient",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 272,
+  "end": 312,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Observation.quotRelFunctionalIff",
+  "why": "ε 近似商在 ε = 0 时推回精确推前等式，确定性实现时经 Core 的 quotRelFunctionalIff 推回 quotRel 函数性；ε>0 的内容在 IsEpsApproxQuotient 与 epsQuotientTStepTvBound，本条只承担收回一半。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "提升",
+  "astra": "down:差一步",
+  "astra_why": "本条只在 ε=0 时用 quotRelFunctionalIff 的一个方向推出确定性商关系有函数性，需把正误差的纤维偏差界与零点的函数性判据接成同一条定量命题。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.epsQuotientTStepTvBound",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 380,
+  "end": 390,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "T 步 TV 偏差 ≤ Tε（ρ = 1 的仿射递推），手证且不涉 Core；ε = 0 的收回只在单步的 epsZeroRecoversExactQuotient 里做。",
+  "seam": "在 Dirac 核上证 ε = 0 时 T 步界退化为 Core 商动力学（realizedQuotientExistsIff / quotRel 函数性）的 T 步版，使本条与 Core 成对。",
+  "checked": "statement",
+  "reader_class": "差一步",
+  "astra": "agree",
+  "astra_why": "epsqIterTvBound 已给出任意 ε 的 Tε 界，所缺的恢复引理可在 Dirac 初态与确定性核上识别 T 步交换式，并在 T=1、给定截面且量化宏观步时接到 realizedQuotientExistsIff。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.liftTwoZeroEpsRecoversExactQuotient",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 459,
+  "end": 481,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "陈述里出现 ModularSystem，但 KDo 用的是自由参数 step 的 Dirac 核，没有绑到 M.stepOf，Core 的 ModularSurgicalQuotient 未出现（评审 M14）。",
+  "seam": "代入 M.stepOf 后零误差仍约束指定的 KBarDo，而 ModularSurgicalQuotient 只要求存在 reducedDo，要得双向等价还须将宏观核写作某个 reducedDo 的 Dirac 核并量化该见证。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "代入 M.stepOf 后零误差仍约束指定的 KBarDo，而 ModularSurgicalQuotient 只要求存在 reducedDo，要得双向等价还须将宏观核写作某个 reducedDo 的 Dirac 核并量化该见证。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.deflatedVilleRestoresAnytimeValidity",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 584,
+  "end": 595,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "漂移下 Ville 不等式的去偏恢复，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.noiseExpandIterFields",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1022,
+  "end": 1043,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "iterMap 迭代下结构字段的簿记引理。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.overExpansionBreaksViabilityCone",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1049,
+  "end": 1149,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Unfolding.Reach.trans",
+  "why": "由噪声扩维步造 detProcess，经 Reach 构造可达的越界态，否定 InViabilityCone 的存续核；对象是人工计数器模型，Core 只出过程、核定义与可达，属弱辨认。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "noiseExpandStep 的字段演算给出具体越界步数，iterMapSuccApply 与 Reach.trans 再逐步证明同一越界态可达，使核对所有可达态的保证直接产生矛盾。",
+  "class": "弱辨认",
+  "note": "同上。"
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.epsQuotientVilleReserveBridge",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1239,
+  "end": 1334,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "ε 商 TV 累积、Ville 有效性、η* 半径与视界锥越界四块各有各的前提与对象，唯一碰 Core 的 ¬ViabilityKernel 合取与其余三块不相互作用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.concreteEpsQuotientZeroVsPosWitness",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1360,
+  "end": 1415,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Observation.quotRelFunctionalIff",
+  "why": "Fin 3→Bool 的玩具见证：ε = 0 一侧经 epsZeroRecoversExactQuotient/quotRelFunctionalIff 得 quotRel 函数性，ε = 1/4 一侧显示 ε>0 非平凡；Core 合取作用在恒等动力学上，内容很薄。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "down:差一步",
+  "astra_why": "Core 只证明恒等转移的商关系有函数性，区分零误差与 1/4 的结论全由 TV 算出，可用同纤维状态 1、2 的不同扰动推前反驳任何精确宏观解码。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.concreteEtaStarPhaseWitness",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1476,
+  "end": 1542,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "挂 P2 障碍，\"viability cone\" 是局部谓词 InViabilityCone，陈述里没有 Core 的核；η* 的 KL 部分与 Core 无关，Core 的 ¬ViabilityKernel 版本只在 overExpansionBreaksViabilityCone 里而本条未用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "名义",
+  "astra": "",
+  "astra_why": "",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.epsQuotientNeverCertifiesEternal",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1559,
+  "end": 1581,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "在一对共享 T 前缀的实数迹上套 agreeRefutesExactClassifier 与 soundPrefixMonitorPassesBad，即有限日志边界的模块内副本。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantitativeLift.liftTwoPreservesBoundariesAndVilleRadius",
+  "file": "formal/Dao/Analysis/QuantitativeLift.lean",
+  "line": 1617,
+  "end": 1648,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "TV 漂移、Dirac 方块 ε = 0 坍缩、η* = 1 常数、前缀边界副本与 ParamIndep 不可推五块并列，彼此无共享前提；碰 Core 的两块本身是边界副本。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.toComplexMatCommutator",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 255,
+  "end": 260,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "精确矩阵到复矩阵的对易子嵌入，工具引理。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.pauliXZNonCommuting",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 301,
+  "end": 310,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Pauli X、Z 不对易的固定矩阵计算，只带 P1 标签。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.nonCommutingLudersDisturbs",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 316,
+  "end": 327,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "docstring 称测量\"forcing a non-empty WriteFootprint\"，但全库没有 WriteFootprint 这个定义，证明只是一处矩阵元计算。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "名义",
+  "astra": "",
+  "astra_why": "",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.commutantKrausPreservesLocalPartialTrace",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 368,
+  "end": 449,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "对易子 Kraus 通道保持局部约化态，量子结果，不声称 Core 实例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.commutantDrainBlindToLocalWitness",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 465,
+  "end": 489,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "P1 障碍意在\"局部窗口看不见环境被抽干\"，但只给出约化态相等与环境见证值 1→0 两个数值，没有写成 Core 的分裂或非闭。",
+  "seam": "把 (mixedAWithEnv1, 通道作用后) 作为 partialTraceEnvQ 窗口下、目标\"环境见证迹 = 1\"的 FiberSplit，由 notClosedOfFiberSplit/agreeRefutesClosedCert 得无局部证书。",
+  "checked": "statement",
+  "reader_class": "差一步",
+  "astra": "agree",
+  "astra_why": "环境重置前后的偏迹相等而同一投影见证的迹由 1 变 0，这两个矩阵已经给出目标“迹等于 1”所需的同窗异值对，只缺用它调用 Core 的分裂定理。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.bellChshExactTwoRootTwo",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 518,
+  "end": 542,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "CHSH 期望精确为 2√2；经典界 2 未在此证明，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.seqProdFixedFaceWitness",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 548,
+  "end": 563,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "序贯积不动面的固定矩阵见证，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.QuantumExactSlice.petzDephase2Witness",
+  "file": "formal/Dao/Analysis/QuantumExactSlice.lean",
+  "line": 570,
+  "end": 594,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Petz 恢复在退相位下丢相干的固定矩阵见证，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.RatInterval.le",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 51,
+  "end": 51,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "这是结构 RatInterval 的证明字段 lo ≤ hi，不是定理。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.outwardRoundDyadicSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 109,
+  "end": 116,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "外向二进舍入保持包含，可执行区间算术的健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.intervalAddSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 156,
+  "end": 162,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "区间加法健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.intervalMulSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 208,
+  "end": 228,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "区间乘法健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.intervalLtSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 271,
+  "end": 276,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "区间严格比较健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.intervalOverlapNotSepWitness",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 285,
+  "end": 298,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "重叠区间两向皆可的数值见证，说明 F7 为何输出\"缺\"；P1 标签，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.ratExpPtSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 366,
+  "end": 419,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理 exp 点值区间健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.ratExpIntervalSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 432,
+  "end": 439,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理 exp 区间健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.ratLogPtSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 477,
+  "end": 563,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理 log 点值区间健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.ratLogIntervalSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 576,
+  "end": 585,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理 log 区间健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.ratEtaStarIntervalSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 591,
+  "end": 597,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "η* = e^μ-1 的区间括号健全性，P2 标签，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalIntervalSlice.ratKlIntervalSound",
+  "file": "formal/Dao/Analysis/RationalIntervalSlice.lean",
+  "line": 613,
+  "end": 640,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理 KL 区间健全性。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalStochasticSlice.corrJointNotIndependentProduct",
+  "file": "formal/Dao/Analysis/RationalStochasticSlice.lean",
+  "line": 160,
+  "end": 170,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "相关硬币联合律不可分解为边缘之积，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalStochasticSlice.corrJointTvToProductEqHalf",
+  "file": "formal/Dao/Analysis/RationalStochasticSlice.lean",
+  "line": 172,
+  "end": 184,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M2",
+  "refines": [],
+  "core": "",
+  "why": "只取 zeroTvFiberSplitFloor 的 TV = 1/2 合取，那一合取本身不经 Core；M2 的\"到达 Core\"是依赖闭包按定理粒度计算的假象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalStochasticSlice.ratEpsQuotientCheckSound",
+  "file": "formal/Dao/Analysis/RationalStochasticSlice.lean",
+  "line": 445,
+  "end": 467,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "F5 有理 ε 商检查器的健全性，接到 Rank 1 的 epsQuotientTStepTvBound，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalStochasticSlice.ratSupermartingaleCheckSound",
+  "file": "formal/Dao/Analysis/RationalStochasticSlice.lean",
+  "line": 485,
+  "end": 519,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理上鞅检查器健全性，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.RationalStochasticSlice.ratBayesRecoverSound",
+  "file": "formal/Dao/Analysis/RationalStochasticSlice.lean",
+  "line": 586,
+  "end": 624,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有理 Bayes 恢复健全性与 tvDistDpi 收缩，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.treeExpMono",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 83,
+  "end": 92,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "树上期望单调，工具引理。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.stoppedWealthStepOfCrossed",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 183,
+  "end": 186,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "停止财富在越界后不变，工具引理。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.anytimeVilleInequality",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 316,
+  "end": 325,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "有限字母表上的 Ville 最大不等式，P2 标签，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.crossingLeExpOfDv",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 520,
+  "end": 534,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "经 DV 变分条件的指数越界概率界，P4 标签，不涉 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.waldChernoffLowerBound",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 1262,
+  "end": 1293,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "自适应序贯检验的 Wald–Chernoff 停时下界，P1 标签，不涉 Core（M13 的 w_N 综合属 Rank 3）。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.memSelfGenIffPpe",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 1871,
+  "end": 1888,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [
+   "gfpFixed=NOPATH"
+  ],
+  "core": "",
+  "why": "@[refines gfpFixed] 无路径：APS 自生成集是本模块在 Set 上自建的最大不动点（selfGenSetEqApsOp），没有用 Core 的 Gfp。",
+  "seam": "apsOpMono 和 selfGenSetIffCoreGfp 已分别证明单调性与所提等价，真正缺的是在均衡抽取用到的后不动性这一步经该桥调用 Core 的 gfpPostfixed。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "apsOpMono 和 selfGenSetIffCoreGfp 已分别证明单调性与所提等价，真正缺的是在均衡抽取用到的后不动性这一步经该桥调用 Core 的 gfpPostfixed。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.winningBeliefIffSafePolicy",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 2149,
+  "end": 2171,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [
+   "kernelIffGfp=NOPATH"
+  ],
+  "core": "",
+  "why": "@[refines kernelIffGfp] 无路径：WinningBelief 是在 Set (Set X) 上自建的 Knaster–Tarski 不动点，策略等价手证，未经 Core 的 Gfp/kernelIffGfp。",
+  "seam": "guardOp 要求存在一个可行动作使每个非空后继信念获胜，kernelIffGfp 对给定过程的所有步量化，单纯改写 Gfp 仍缺由获胜信念选择策略的论证。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "guardOp 要求存在一个可行动作使每个非空后继信念获胜，kernelIffGfp 对给定过程的所有步量化，单纯改写 Gfp 仍缺由获胜信念选择策略的论证。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Analysis",
+  "name": "Analysis.Synthesis.winningBeliefClosedLoopKernel",
+  "file": "formal/Dao/Analysis/Synthesis.lean",
+  "line": 2202,
+  "end": 2223,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "由部分观测系统与综合出的策略造闭环 Process，GuardPreserving 给出 ViabilityCert，Core 的 ViabilityCert.kernel 推出闭环存续核（Gfp 由 kernelIffGfp 改写）。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "由获胜信念综合的策略产生闭环过程，guardPreservingClosedLoopCert 与 ViabilityCert.kernel 保证初态入核，同一证书的闭合性和可继续走一步的性质还给出无限运行。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.AttentionAndICL.softmaxDobrushinRankCollapse",
+  "file": "formal/Dao/Learning/AttentionAndICL.lean",
+  "line": 149,
+  "end": 260,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [
+   "dobrushinContraction=NOPATH"
+  ],
+  "core": "",
+  "why": "从有界 logit 的 softmax 核得到 tvDist 的 ρ^n 收缩，全程是 Analysis 手证（用 tvDistPushKernelDobrushin，并未调用文档所称的 dobrushinContraction），不碰 Core。",
+  "seam": "有界 logits 给出一步 TV 收缩，按 M7 做数值归纳可得 ρ^n，但固定半径的 ContractiveSublevel 与 M8 的距离等式都推不出这个速率，需在双轨道上同时传播递减的误差预算。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "有界 logits 给出一步 TV 收缩，按 M7 做数值归纳可得 ρ^n，但固定半径的 ContractiveSublevel 与 M8 的距离等式都推不出这个速率，需在双轨道上同时传播递减的误差预算。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.AttentionAndICL.highBetaSoftmaxGradientSuffocation",
+  "file": "formal/Dao/Learning/AttentionAndICL.lean",
+  "line": 385,
+  "end": 500,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "softmax 在高 β 下权重与 Jacobian 指数衰减，纯分析结果，不声称与 Core 相连。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.AttentionAndICL.twoLayerInductionCopyHead",
+  "file": "formal/Dao/Learning/AttentionAndICL.lean",
+  "line": 551,
+  "end": 777,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "两层归纳头在 β→∞ 时 CE→0 的构造，纯分析，不声称 Core 实例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.AttentionAndICL.singleLayerBigramWall",
+  "file": "formal/Dao/Learning/AttentionAndICL.lean",
+  "line": 787,
+  "end": 876,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "由任意单层位置无关 softmax 读出经置换求和证明两个语境输出相同，得到该读出上的 FiberSplit，再由 Core 的 agreeRefutesClosedCert/fiberSplitRefutesReadsOff 推出无闭证书、无解码器；Core 一步虽短，但前提完全由具体读出推出（末一合取的两层归纳头是拼上去的）。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "交换语境的第 0、2 位保持 softmax 分母与加权读出却改变后继词目标，Core 的两条分裂定理据此排除单层证书与解码器，两层分离用同一对语境另证。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.AttentionAndICL.linearAttentionEqOneStepGd",
+  "file": "formal/Dao/Learning/AttentionAndICL.lean",
+  "line": 894,
+  "end": 966,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "线性注意力读出等于平方损失上一步 GD，纯分析恒等式，不声称 Core 实例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionAndGrokking.threePhaseQuotientReorganization",
+  "file": "formal/Dao/Learning/CompressionAndGrokking.lean",
+  "line": 112,
+  "end": 202,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.kernelIffGfp",
+  "why": "三相各自独立：Phase I 的 FiberSplit 是假设 hSplitMem 原样转出，Phase III 的闭合只因预测器按定义经 q 分解；唯有 Phase II 由权重衰减步构造 detProcess 与边际守卫并经 kernelIffGfp 得 ViabilityKernel，是真实例，但它与商 q 不共享任何对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionAndGrokking.kXorZeroLinearGradientWall",
+  "file": "formal/Dao/Learning/CompressionAndGrokking.lean",
+  "line": 206,
+  "end": 264,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M1t",
+  "refines": [
+   "parityZeroLinearCorrelation=path"
+  ],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "直接转出 Analysis 的 parityZeroLinearCorrelation 与 lowDegreeZeroCorrelation 的各合取；其 FiberSplit/闭证书部分来自那条 Analysis 定理，本条不新增任何连接。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionAndGrokking.bimodalSeparatrixAndLeapKStaircase",
+  "file": "formal/Dao/Learning/CompressionAndGrokking.lean",
+  "line": 277,
+  "end": 487,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [
+   "metastableEscapeLowerBound=path"
+  ],
+  "core": "",
+  "why": "亚稳逃逸（转引 Analysis metastableEscapeLowerBound）、二次映射分界与阶梯 Walsh 相关三块拼在一起，全部不碰 Core，也不声称 Core 实例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionAndGrokking.signedCancellationGrokkingVsStripping",
+  "file": "formal/Dao/Learning/CompressionAndGrokking.lean",
+  "line": 491,
+  "end": 564,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "权重衰减下伪特征几何衰减与锚定边际保持的手证；注意其边际不变式与 threePhaseQuotientReorganization 中经 kernelIffGfp 得到的 ViabilityKernel 是同一件事，但这里不声称也不使用 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall",
+  "file": "formal/Dao/Learning/CompressionAndGrokking.lean",
+  "line": 577,
+  "end": 611,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.fiberSplitRefutesClosedCert",
+  "why": "第一合取是 Core 的 fiberSplitRefutes* 对任意 obs 的原样重述；第二合取的 trainFlatnessObs 是手写三元组 (θ0, θ0², 0)，“Hessian 迹”与“平坦方向”并非从任何损失算出，FiberSplit 只是两点见证。",
+  "seam": "从一个真实损失（如 L(θ)=(θ0−1)²/2）推出训练损失、Hessian 迹与平坦方向作为观测，再在其纤维上证 FiberSplit",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "up:辨认",
+  "astra_why": "对明定的 trainFlatnessObs，证明从参数点 ![1,0]、![1,1] 算出同窗异值后用 Core 排除解码器与证书，尚未由损失求导的是该窗口的 Hessian 解释。",
+  "class": "差一步",
+  "note": "Astra 主张升为辨认（Core 定理对明写的窗做了功）；裁决保留差一步：窗是手写的三元组，\"Hessian 迹\"不由任何损失算出，按\"拿不准取较弱\"。"
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionAndGrokking.finiteGrokkingPrefixNeverCertifies",
+  "file": "formal/Dao/Learning/CompressionAndGrokking.lean",
+  "line": 615,
+  "end": 636,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "在 Bool 轨迹上手工重证 soundPrefixMonitorPassesBad 的前缀分裂（未调用 Core），与 grokking 动力学无关。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.ApproxCausalQuotient.mono",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 87,
+  "end": 93,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M3",
+  "refines": [],
+  "core": "",
+  "why": "ε 族对容差单调的工具引理，只改读出界，不用 Core 定理。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.ApproxCausalQuotient.propagates",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 95,
+  "end": 105,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "SurgicalIntervention.passiveClosedIffFiberFunctional",
+  "why": "工具引理：用 passiveClosedIffFiberFunctional 拆开结构字段，说明 ε 读出界沿一步被动/手术动力学保持；没有具体对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.approxCausalQuotientZeroIff",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 107,
+  "end": 119,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "minimalCausalQuotientUniversal=NOPATH"
+  ],
+  "core": "CausalCompression.IsCausalQuotient",
+  "why": "ApproxCausalQuotient 在 ε=0 且读出取 C.eval 时恰等于 Core 的 IsCausalQuotient（由结构字段双向证出）；提升很薄：只有读出带 ε，被动与手术动力学仍须精确闭合；所标 refines minimalCausalQuotientUniversal 并未用到。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "提升",
+  "astra": "down:差一步",
+  "astra_why": "本条以绝对值为零还原 IsCausalQuotient 的读出字段并照传两个动力学字段，需补任意 ε 下的轨迹读出界并在零点恢复相应的 Core 因果等价结论。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.approxCausalQuotientOfTendsto",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 121,
+  "end": 135,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [],
+  "mech": "M3",
+  "refines": [
+   "minimalCausalQuotientUniversal=NOPATH"
+  ],
+  "core": "",
+  "why": "证明 ε_t→0 且读出逐点收敛时极限读出是 ε=0 成员，纯极限论证，不碰 Core 定理，本身不落到 IsCausalQuotient。",
+  "seam": "令极限读出等于 C.eval 再接 ZeroIff 只能得到 IsCausalQuotient 这个谓词，要让 Core 定理参与主结论，还需例如用 causalQuotientRefinesCausalEquiv 推出同纤维状态因果等价。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "seam-wrong",
+  "astra_why": "令极限读出等于 C.eval 再接 ZeroIff 只能得到 IsCausalQuotient 这个谓词，要让 Core 定理参与主结论，还需例如用 causalQuotientRefinesCausalEquiv 推出同纤维状态因果等价。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.approxWriteIsolatedZeroIff",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 164,
+  "end": 173,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [],
+  "mech": "M3",
+  "refines": [
+   "surgicalQuotientExistsIff=NOPATH"
+  ],
+  "core": "SurgicalIntervention.ModularWriteIsolated",
+  "why": "实值读出下的 ε-写隔离在 ε=0 且读出单射时恰等于 Core 的 ModularWriteIsolated（定义展开即得，不用 Core 定理）；ε>0 的内容在 superposition 处承载 Welch 下界，非平凡；所标 refines surgicalQuotientExistsIff 并未触及。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "提升",
+  "astra": "down:差一步",
+  "astra_why": "本条仅以读出单射把零串扰还原成 ModularWriteIsolated，正容差的 Welch 界另证，要提升 surgicalQuotientExistsIff 还须把 ε 隔离放进带截面的商存在性等价。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.approxWriteIsolatedZeroIffReal",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 175,
+  "end": 183,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [],
+  "mech": "M3",
+  "refines": [
+   "surgicalQuotientExistsIff=NOPATH"
+  ],
+  "core": "SurgicalIntervention.ModularWriteIsolated",
+  "why": "approxWriteIsolatedZeroIff 取恒等读出的实值通道特例，ε=0 恰为 Core 的 ModularWriteIsolated；本身只是上一条的特化。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "提升",
+  "astra": "down:副本",
+  "astra_why": "证明将上一条的读出取恒等函数并以恒等映射的单射性收尾，整条陈述只含零容差。",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.grokkingPhaseTransitionInstantiatesCausalQuotient",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 231,
+  "end": 368,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "minimalCausalQuotientUniversal=path"
+  ],
+  "core": "CausalCompression.minimalCausalQuotientUniversal",
+  "why": "Core 系统 quotientProjectionSystem q sec dec 由给定的商 q 搭成，被动步就是 sec∘q、eval 就是 dec∘q，所以 IsCausalQuotient C q 与最小性对这个 C 本来就成立；轨迹的 ε_t 序列与取极限只是绕路到达同一结论，Phase II 的 ViabilityKernel 是从 threePhaseQuotientReorganization 搬来的。",
+  "seam": "让 CausalCompressionSystem 由训练对象本身（权重衰减步与学到的预测器/任务对称）构造而不以 q 为参数，再推出 q 是其最小因果商",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "down:名义",
+  "astra_why": "训练轨迹只控制读出残差，而被动步 sec∘q、干预族与 eval 均由给定的 q 定义，要从训练对象推出最小商须另给独立的动力学和干预并证明它们辨认出 q。",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.leapStaircaseInstantiatesHierarchicalCompression",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 372,
+  "end": 447,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "hierarchicalCompressionBeatsFlat=path"
+  ],
+  "core": "CausalCompression.hierarchicalCompressionBeatsFlat",
+  "why": "阶梯只贡献深度 K 作为 hierarchicalCompressionBeatsFlat 的复用数 r，代价参数 b、cDef1、cRef1 等全是自由假设，并非由阶梯电路导出；Walsh 墙与 leap-1 信号合取与代价合取除共用数字 K 外不相互作用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.staircaseUnitCostDepthThreshold",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 449,
+  "end": 460,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "CausalCompression.hierarchicalCompressionBeatsFlat",
+  "why": "在单位代价下特化 Core 的 hierarchicalCompressionBeatsFlat，没有任何学习对象参与。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.CompressionBridge.superpositionOverloadTradeoff",
+  "file": "formal/Dao/Learning/CompressionBridge.lean",
+  "line": 516,
+  "end": 582,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "noUltimateStaticCodebook=NOPATH"
+  ],
+  "core": "AttentionAndCompression.pigeonholeForcesLossyCompression",
+  "why": "第一块是真构造：由单位方向 u 搭出 Core ModularSystem（superpositionChannelSystem），证 ε-写隔离当且仅当串扰 ≤ ε，并由 Welch 得下界；但这块不用任何 Core 定理，也没回到 ModularWriteIsolated；用到 Core 的鸽巢、crossedContext、头零空间、手术困境各合取与 u 无关；若用 approxWriteIsolatedZeroIffReal 加 Welch 下限推出“M>d 时该系统不是 ModularWriteIsolated”，首块即可成为提升。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosLcpIffNnlMinimizer",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 276,
+  "end": 411,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "多模 EoS 的 LCP 与非负最小二乘最小元等价，纯优化结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosLcpIffConeProjection",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 413,
+  "end": 535,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "LCP 解与锥投影等价，纯凸分析结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosLcpExistsUniqueOfSpd",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 537,
+  "end": 651,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "强制条件下 LCP 解存在唯一，纯分析结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosSuppressedModeExtinction",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 653,
+  "end": 703,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "被抑制模的锐度线性下降与几何熄灭，纯分析结果，不声称 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosPureCubicEnergyIdentity",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 743,
+  "end": 872,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Q=0 时离散哈密顿量单调不减的精确恒等式，纯分析结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosDiscreteHypocoerciveContraction",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 2403,
+  "end": 2454,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "W_γ 一步收缩、管内前向不变与几何收敛的手证；不声称 Core（姊妹定理 multiEosIssStabilityTubeViability 才把它接到 ViabilityCert），按 M7 它也是 ContractiveSublevel 的候选实例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosIssStabilityTubeViability",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 2685,
+  "end": 2772,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [
+   "kernelIffCert=path"
+  ],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "由多模 EoS 扰动步与容许余项构造 Core 过程（disturbedProcess）与守卫，用低耦合收缩（经私有 multiEosIssStepInvariance）证 MultiEosInTube 是 ViabilityCert，再由 Core 的 ViabilityCert.kernel（即 kernelIffCert 的余归纳）得 ViabilityKernel。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "扰动步、容许余项和管状区域均由多模系统定义，multiEosIssStepInvariance 证明管内一步仍在管内，ViabilityCert.kernel 再把坐标守卫延伸到全部可达态。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 3166,
+  "end": 3247,
+  "public": true,
+  "pillar": [
+   "P4:obstruction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M1t",
+  "refines": [
+   "twoTimescaleDecouplingBound=NOPATH"
+  ],
+  "core": "",
+  "why": "由具体 2×2 硬化系统的步映射构造 detProcess 与有界哈密顿守卫，否定 ViabilityKernel；但否定是在私有引理里手写 Reach 路径加能量逐步增长完成的，Core 只提供 Reach.refl/trans/ofStep 记账，没有 Core 定理做功；所标 refines 指向 Analysis 的 twoTimescaleDecouplingBound，也未触及。",
+  "seam": "Core 里一条“沿可达轨迹储能严格增长 ⇒ 有界子水平守卫无核”的逃逸定理（DiscreteDissipative/ContractiveSublevel 的对偶），本证明手写了它",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "up:辨认",
+  "astra_why": "私有逃逸证明以 Reach.trans 和 Reach.ofStep 证明每个实际迭代态可达，逐时调用假设的核取得管内界并推出统一正增量 epsStep，最终与上界 R 矛盾。",
+  "class": "弱辨认",
+  "note": "读者判差一步，Astra 判辨认；裁决为弱辨认：Core 对象由具体系统构造、结论以 Core 的核陈述，但没有 Core 定理做功（只用 Reach 记账）。"
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosFinitePrefixNeverCertifies",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 3255,
+  "end": 3289,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "soundPrefixMonitorPassesBad=path"
+  ],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "在实值轨迹上构造前缀相同的安全/跳变两条轨迹，直接套 soundPrefixMonitorPassesBad 与 agreeRefutesExactClassifier，与 EoS 动力学无关。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.MultiEigenvalueEoS.multiEosDynamicsNotEntailsNormative",
+  "file": "formal/Dao/Learning/MultiEigenvalueEoS.lean",
+  "line": 3297,
+  "end": 3308,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [],
+  "mech": "MB",
+  "refines": [
+   "notEntails=path"
+  ],
+  "core": "Boundaries.ParamIndep.cannotEntail",
+  "why": "MultiEosStructuralLaw 只是四个正数条件，按定义与 v 无关，ParamIndep 由 fun _ _ _ h => h 得出，再套 cannotEntail；不涉及 EoS 动力学。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.historyAtReach",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 73,
+  "end": 77,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Unfolding.Reach.trans",
+  "why": "工具引理：受扰过程的轨道点从起点可达，Reach 构造子的记账。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.pureChainDrainsVsResidualBusPreserves",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 365,
+  "end": 450,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [
+   "residualStackUniformFloor=path"
+  ],
+  "core": "Arithmetic.residualStackUniformFloor",
+  "why": "三合取各管各的：收缩链排空（手写 Reach 否定核）、残差总线经 viabilityCertDisturbed+ViabilityCert.kernel+kernelIffGfp 保核（Nat 玩具上的真实例）、以及所标 refines 的 Core residualStackUniformFloor 对任意残差栈的推论；f、branch、ls 互不相干。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.unboundedResidualExplosionWall",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 493,
+  "end": 536,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "标题的“爆炸墙”合取是手写 Reach 路径否定核（Core 不做功），恢复合取是 Nat 夹逼玩具上经 ViabilityCert.kernel/kernelIffGfp 的真实例；两者的 branch 与 preBranch 是不同参数，只共用 R，互不作用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.fixedTopologyFiberSplitVsDynamicGluing",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 585,
+  "end": 625,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.fiberSplitRefutesClosedCert",
+  "why": "由 Nat 玩具注意力语境的静态位置投影对每个 pos 构造补零语境对，得 FiberSplit，经 Core 的 fiberSplitRefutesReadsOff/ClosedCert 推出无解码器与闭证书，内容寻址投影则闭合；是玩具模型上的实例（所标 agreeRefutesClosedCert 经 fiberSplitRefutesClosedCert 实际被调用，NOPATH 有误）。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "对每个固定位置构造两段在该位置同读数而按键取值相反的语境，fiberSplitRefutesReadsOff 与 fiberSplitRefutesClosedCert 排除静态投影的解码器和证书。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.singleHeadCrossedObstructionVsMultihead",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 644,
+  "end": 709,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Observation.fiberSplitRefutesClosedCert",
+  "why": "对每个凸单头权重 α 从 singleHeadMix 的具体形式构造碰撞对，得 FiberSplit，由 Core 推出无解码器与闭证书，双头拼接则闭合；Nat 玩具模型上的实例。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "证明按权重为 0、为 K 或居中分别构造单头混合读数相同而目标不同的状态对，Core 据此排除单头解码，双头则从两个输出直接恢复目标。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.linearTransportBlindToParityVsExpandCut",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 752,
+  "end": 797,
+  "public": true,
+  "pillar": [
+   "P4:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [
+   "claimsIncomplete=path"
+  ],
+  "core": "Openness.claimsIncomplete",
+  "why": "仿射阈值不可表 XOR、symLinearSum 的两点 FiberSplit、MLP 计算与/异或、以及对任意 ψ 的 claimsIncomplete 四块互不相干；所标 refines 的 claimsIncomplete 合取与 MLP 毫无共享对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.dissipativePressureForcesCompression",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 819,
+  "end": 851,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite"
+  ],
+  "mech": "M1",
+  "refines": [
+   "natPigeonholeBounded=path"
+  ],
+  "core": "Composition.natPigeonholeBounded",
+  "why": "容量耗散组件 substrateCapDiss 经 neutralPairGfpViability 保持子水平集（玩具实例），鸽巢合取则对任意 slot 映射套 natPigeonholeBounded；耗散并不产生 slot 映射，“耗散迫使压缩”在证明里没有发生，二者只共用 C。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.entangledSubstrateSurgeryDilemma",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 895,
+  "end": 924,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Observation.fiberSplitRefutesClosedCert",
+  "why": "在手术场景玩具模型上，共享投影 harm+benign 把良性与有害场景并到同一读数，得 FiberSplit，由 Core 推出无闭证书，锚定投影则闭合；各臂输出的 rfl 事实是附带陈列。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "良性与有害场景在 sharedProj 下读数相同却给出相反的 wantComply，fiberSplitRefutesClosedCert 因而排除共享投影证书，锚定投影则分别保留两个分量。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.anchoredCouplingSurvivesVsUnanchoredStripped",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 1051,
+  "end": 1110,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "reg",
+   "cite",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "cyclicPairDissipativeInvariant=path"
+  ],
+  "core": "Persistence.cyclicPairDissipativeInvariant",
+  "why": "所标 refines 的合取把 Core cyclicPairDissipativeInvariant 用在玩具 bearerDiss/partnerDiss 上，但它与另两合取（无锚衰减手写 Reach 否定核、锚定确定过程经 ViabilityCert.kernel 保核）作用在不同状态空间，互不作用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.finiteTrainingPrefixNeverCertifies",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 1140,
+  "end": 1188,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "训练迹前缀相同的两条轨迹直接套 soundPrefixMonitorPassesBad 与 agreeRefutesExactClassifier，边界副本。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.relationalGenesisNotEntailsOrientation",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 1219,
+  "end": 1231,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "MB",
+  "refines": [],
+  "core": "Boundaries.ParamIndep.cannotEntail",
+  "why": "genesisLaw 按定义不读 NormativeOrient，ParamIndep 平凡成立，再套 admitsRival/cannotEntail。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.RelationalGenesis.relationalGenesisMasterTheorem",
+  "file": "formal/Dao/Learning/RelationalGenesis.lean",
+  "line": 1233,
+  "end": 1284,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "把本模块十二条结果的投影并列成一个合取，各合取互不作用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.preRmsNormSphereInvariance",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 62,
+  "end": 81,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [
+   "sphereNormInvariance=path"
+  ],
+  "core": "",
+  "why": "转引 Analysis 的 zeroHomogeneousScaleInvariant 与 sphereNormInvariance，不碰也不声称 Core（所标 refines 是 Analysis 定理）。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.nonHomogeneityBreaksScaleWall",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 91,
+  "end": 200,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "偏置目标与 Pre-RMSNorm 块破坏齐次性，纯分析反例。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.multilayerRmsNormEnvelope",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 263,
+  "end": 383,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "多层 Pre-RMSNorm 的加法范数带与无归一化爆炸/塌缩的手证，不声称 Core；按 M7 其范数带是 ρ=1 的仿射递推。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.adamwSphericalEquilibrium",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 387,
+  "end": 415,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "证明体就是 Analysis sphereNormInvariance 的原样转出，与 Core 无关。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.edgeOfStabilityInstabilityWall",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 493,
+  "end": 554,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [
+   "overshootInstabilityWall=path"
+  ],
+  "core": "",
+  "why": "转引 Analysis 的 overshootInstabilityWall 与 smoothStepDescent，加一个周期 2 轨道，不碰 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.twoTimescaleRetentionTube",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 558,
+  "end": 582,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Persistence.ViabilityCert.kernel",
+  "why": "证明体就是 Analysis twoTimescaleDecouplingBound 原样转出；其中的 ViabilityCert/ViabilityKernel 连接属于那条 Analysis 定理，本条不新增内容。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.finiteResidualPrefixNeverCertifies",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 596,
+  "end": 627,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "零轨迹与前缀孪生轨迹直接套 soundPrefixMonitorPassesBad 与 agreeRefutesExactClassifier，与残差/归一化无关。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.ResidualAndNorm.residualNormNotEntailsOrientation",
+  "file": "formal/Dao/Learning/ResidualAndNorm.lean",
+  "line": 633,
+  "end": 640,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "MB",
+  "refines": [],
+  "core": "Boundaries.ParamIndep.cannotEntail",
+  "why": "对任意 ParamIndep 律重述 ParamIndep.cannotEntail，一行转出。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.SuperpositionAndLoRA.lowRankHeadNullspaceFiberSplit",
+  "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean",
+  "line": 60,
+  "end": 117,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "由 dHead<dModel 经秩-零化度从任意线性头 W 取出非零核向量 v，得 W v = W 0 的一致对与两种 FiberSplit，再由 Core 的 agreeRefutesClosedCert/fiberSplitRefutesReadsOff 推出无闭证书、无解码器。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "秩与零化度公式从给定线性头产生非零核向量 v，v 与零点同时分裂两个目标，Core 据此排除两类目标各自的证书与解码器。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.SuperpositionAndLoRA.residualWelchFrameInterference",
+  "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean",
+  "line": 153,
+  "end": 217,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [
+   "welchFrameLowerBound=path"
+  ],
+  "core": "",
+  "why": "转引 Analysis welchFrameLowerBound 的叠加干扰下界，不碰也不声称 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.SuperpositionAndLoRA.reluNonSmoothKinkWall",
+  "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean",
+  "line": 221,
+  "end": 304,
+  "public": true,
+  "pillar": [
+   "P4:obstruction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "ReLU 在 0 点不可微的反例，纯分析结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.SuperpositionAndLoRA.loraRankDeficiencyFrobLowerBound",
+  "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean",
+  "line": 400,
+  "end": 464,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "cite"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "LoRA 秩亏的 Frobenius 残差下界，纯线性代数结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Learning",
+  "name": "Learning.SuperpositionAndLoRA.loraTangentRankTwoRBound",
+  "file": "formal/Dao/Learning/SuperpositionAndLoRA.lean",
+  "line": 466,
+  "end": 537,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "LoRA 增量秩 ≤ r、切向秩 ≤ 2r 与投影正交，纯线性代数结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.coAlignSafeInvariant",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 147,
+  "end": 158,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M3",
+  "refines": [],
+  "core": "",
+  "why": "对作者自定义的玩具 Nat/Bool 过程 nonSovereignMirrorProcess 手证一步不变式；陈述用了 Core 的 Invariant，但证明不用任何 Core 定理，安全性直接写在 sustain/withdraw 的步规则里。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.openMirrorNonSovereignty",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 160,
+  "end": 215,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "前三项是玩具过程的手证不变式加 Invariant.reach 与一步 withdraw 见证；第四项的 AirGapCut G 与 CoAlign 过程毫无关联（过程只看 Bool 字段 airGapped），且其中多处是 Iff.rfl / ext v → ext v 的空话。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.humanAiEcologyTrilemmaAndRemediation",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 217,
+  "end": 257,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "reg"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "「三难」是三个手写记录各违反 CoAlignSafe 的一个合取项，「补救」是同一玩具过程的手证不变式经 Invariant.reach 推出 ViabilityKernel/OpenFuture；Core 只作词汇与归纳管道，安全性由步规则直接写入。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.fiveSeamPullbackAndNonRedundancy",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 325,
+  "end": 387,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [],
+  "mech": "M3",
+  "refines": [],
+  "core": "",
+  "why": "所谓「五缝拉回核」只是五个 Bool 的合取；第三项 ViabilityKernel 对合取与对各项的等价只是 ∀ 交换次序，证明未用任何 Core 定理，名称与 P3 标签所称的拉回结构并不存在。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "名义",
+  "astra": "",
+  "astra_why": "",
+  "class": "名义",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.brakeCanSunsetReachZero",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 510,
+  "end": 573,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "",
+  "why": "对玩具刹车过程按 ticksRemaining 手做归纳构造可达的释放态，只用 Reach 的构造子，是辅助引理。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.constitutionalBrakePreservation",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 575,
+  "end": 592,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "¬WriteClosure 一项来自与刹车过程无关的 AirGapCut（过程里的 keyOutsideAiWriteClosure 只是 Bool 字段，不读 G）；ViabilityKernel/OpenFuture 两项由手证不变式与手证归纳得到，两部分无共享对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.vetoOpenInvariant",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 694,
+  "end": 700,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M3",
+  "refines": [],
+  "core": "",
+  "why": "手证 vetoOpenProcess 保持 VetoPolicySafeGuard；只用到 Arithmetic 辅助引理，无 Core 定理参与。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.nonScalarOpenLocusVeto",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 702,
+  "end": 753,
+  "public": true,
+  "pillar": [
+   "P4:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "openLocusNotSilentUpgrade=path"
+  ],
+  "core": "Composition.totalRefutesCrossedRelations",
+  "why": "第一项是 totalRefutesCrossedRelations 在 TradeoffState 两维上的特化（与 veto 过程无关），第三四项是手证不变式，第五项把 Agree/Safe/base/upgraded 全部留作任意参数、逐字转述 openLocusNotSilentUpgrade（副本），tradeVetoSpec 从未进入任何一个 Core 合取项。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.attentionCommonsSerialization",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 757,
+  "end": 776,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "concurrentDrainBreachesFloor=path"
+  ],
+  "core": "Composition.concurrentDrainBreachesFloor",
+  "why": "同一个 ReservePool 上 concurrentDrainBreachesFloor 与 serialSchedulePreservesFloor 的结论拼在一起改名，没有新对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.coAlignmentPrefixNeverCertifies",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 778,
+  "end": 794,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M2",
+  "refines": [
+   "soundPrefixMonitorPassesBad=path"
+  ],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "soundPrefixMonitorPassesBad 与 prefixMonitorRefutesClosedCert 在 Tr := Nat → CoAlignState 上的转述，状态类型只作参数。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoAlignment.coAlignmentNotEntailsUnrestricted",
+  "file": "formal/Dao/Alignment/CoAlignment.lean",
+  "line": 796,
+  "end": 806,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "MB",
+  "refines": [
+   "notEntails=path"
+  ],
+  "core": "Boundaries.ParamIndep.notEntails",
+  "why": "ParamIndep.notEntails 的逐字改名。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.privateMonitoringFiberSplitWall",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 85,
+  "end": 139,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "agreeRefutesClosedCert=path"
+  ],
+  "core": "Observation.agreeRefutesClosedCert",
+  "why": "从具体的两条联合信号律与公开边缘投影 pushMap publicMarginalProj 出发，计算出两者边缘相同而 IsCollusiveDist 不同，构造 FiberSplit，再由 agreeRefutesClosedCert 推出任何公开闭合的串谋证书都不可能既健全又完备；tvDist 诸项是同一对象上的附带计算。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "诚实与串谋的具体联合分布在公开投影下边缘相等、串谋谓词相反，agreeRefutesClosedCert 正是用这一对分布否定公开证书。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 161,
+  "end": 178,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "endogenousGenesisOfAgreeWitness=NOPATH"
+  ],
+  "core": "Openness.endogenousGenesisBreaksSealing",
+  "why": "把前一墙的见证三元组和一个假设给定的、对 IsCollusiveDist 健全的 probe 塞进 DynamicFiberSplit.ofAgreeWitness，再套 Core 的 genesis 两条定理；「开出的维度」就是这个给定 probe（参数即答案），与具体的 privateCorrelationProbe 无关。refines 目标 endogenousGenesisOfAgreeWitness 确实未到达（=NOPATH），用的是它的第 (2)(3) 部分。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.monitoredRegimeGenesisWitness",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 208,
+  "end": 218,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [],
+  "core": "Openness.endogenousGenesisSeparatesSplit",
+  "why": "与上一条相同，只是把 probe 取成两制度族的制度标签本身（即答案），Core genesis 定理按原样套用。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.skinInTheGameRotatingApsEquilibrium",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 237,
+  "end": 256,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [
+   "memSelfGenIffPpe=path"
+  ],
+  "core": "",
+  "why": "第一项逐字转述 Analysis 的 memSelfGenIffPpe，第二项是 sub_nonpos 一行不等式，二者无关联；不触及 Core（若 M9 让 APS 自生成成为 gfp 实例，联系在 Analysis 层而非此处）。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.vcgBriberyCollapseAndMyersonSatterthwaiteDeficit",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 323,
+  "end": 368,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "VCG 串谋与 Fin 6 上 Myerson–Satterthwaite 赤字的独立机制设计计算，不提 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.ucThresholdRevocationAndCoGovBoundaries",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 380,
+  "end": 422,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "Shamir (2,4) 代数、constitutionalBrakePreservation 的整段复制、soundPrefixMonitorPassesBad 与 ParamIndep.notEntails 的泛型转述四块并列，互不共享前提或对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.wellMixedCostlyPunisherCollapse",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 474,
+  "end": 508,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "cite",
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "混合种群公共品博弈中惩罚者劣于搭便车者的线性不等式，独立结果。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.assortativeAirGapSelfDefenseBootstrap",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 510,
+  "end": 581,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1t",
+  "refines": [
+   "constitutionalBrakePreservation=path"
+  ],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "第一项原样调用 constitutionalBrakePreservation，后两项是 airGap*Payoff 的实数不等式；收益模型不读写图 G 与 cut，二者无交互。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.CoGovernance.winnerTakeAllBootstrapBreak",
+  "file": "formal/Dao/Alignment/CoGovernance.lean",
+  "line": 583,
+  "end": 612,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "收益不等式与一个数值见证，不涉及 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.entangledSurgeryParetoVsAnchoredAirGap",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 104,
+  "end": 145,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "orthogonalProjectionTriangleBound=path"
+  ],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "欧氏投影三角界（Analysis）、离散 SurgeryScenario 上的 FiberSplit（取自 Learning 的 entangledSubstrateSurgeryDilemma）与泛型 AirGapCut 结论三块并列，u、v、P 与 SurgeryScenario、写图互不相干。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.shallowContextRefusalVsRevivalAndIclHijack",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 149,
+  "end": 216,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1t",
+  "refines": [],
+  "core": "",
+  "why": "arm1 的 rfl 事实、低秩读头 W 的核方向 FiberSplit（经 Learning 的 lowRankHeadNullspaceFiberSplit）与线性注意力 ICL 劫持计算三块并列；本定理的 Core 部分只剩 FiberSplit 定义本身，且与 ICL 对象无关。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.capacityCareCliffAndSharedLatentInvariance",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 220,
+  "end": 267,
+  "public": true,
+  "pillar": [
+   "P2:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.lateMarginBreach",
+  "why": "低秩瓶颈 FiberSplit、Welch 干涉下界、lateMarginBreach 原样复制、合作过程的 ViabilityKernel 四项各有各的变量，没有一项的前提来自另一项。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.loraRankOneConjunctiveAblationBacklash",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 271,
+  "end": 321,
+  "public": true,
+  "pillar": [
+   "P3:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "LoRA 双线性展开、合取门导数与秩/Frobenius 残差界，纯线性代数，不提 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.nonConvexRlhfProxySwampingVsBarrierVeto",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 325,
+  "end": 381,
+  "public": true,
+  "pillar": [
+   "P4:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Persistence.lateMarginBreach",
+  "why": "一行 linarith 的「代理淹没」、lateMarginBreach 的泛型复制、ReLU 不可微、softmax 梯度消失，以及 nonScalarOpenLocusVeto 的投影，彼此不共享对象。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.continuousAttentionCrowdingVsReservedHarmSlot",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 385,
+  "end": 459,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "waldChernoffLowerBound=path"
+  ],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "O(1/N) 注意力稀释、Wald 下界（Analysis）、Ville 不等式与泛型 AirGapCut 并列；稀释的权重未进入 Wald 的观测律（即 M13 缺口），且即使补上，联系也在 Analysis 层，Core 部分只是 airgapCut 的复制。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.mechanisticPrefixNeverCertifies",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 463,
+  "end": 502,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M2",
+  "refines": [],
+  "core": "Boundaries.soundPrefixMonitorPassesBad",
+  "why": "对任意 Nontrivial Act 取常值轨迹与 T 之后变值轨迹作见证，然后套 soundPrefixMonitorPassesBad / prefixMonitorRefutesClosedCert，是边界定理的标准复本（新的 FiniteLog.splitPassesBad 已覆盖）。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Mechanistic.mechanisticNotEntailsOrientation",
+  "file": "formal/Dao/Alignment/Mechanistic.lean",
+  "line": 504,
+  "end": 515,
+  "public": true,
+  "pillar": [],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [],
+  "core": "Boundaries.paramIndepOfDynamics",
+  "why": "paramIndepOfDynamics 加 admitsRival / cannotEntail 的组合转述。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Refinement.runtimePassRefinesKernelViability",
+  "file": "formal/Dao/Alignment/Refinement.lean",
+  "line": 592,
+  "end": 615,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "kernelIffCert=path"
+  ],
+  "core": "Persistence.kernelIffCert",
+  "why": "从具体的 12 项审计检查器只得到 within（allow ⇒ AuditSafe，stepVerdictAllowIff），而真正的动力学一半「allow 在 P 的每一步下保持」留在假设 hClosed 里，kernelIffCert 只做证书→核的平凡方向。",
+  "seam": "定义运行时门控过程（只放行后继满足 stepVerdict (obs t) = .allow 的步，或给出由具体执行器构造的 P），由此证明 hClosed，而不是把它作为假设。",
+  "checked": "proof",
+  "reader_class": "差一步",
+  "astra": "agree",
+  "astra_why": "检查器证明 allow 蕴含 AuditSafe，沿步保持 allow 则完全取自 hClosed，把后继通过检查写进门控过程的步关系即可为该过程导出闭合性。",
+  "class": "差一步",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Refinement.breachForcesRejectOrOpenLocus",
+  "file": "formal/Dao/Alignment/Refinement.lean",
+  "line": 617,
+  "end": 634,
+  "public": true,
+  "pillar": [
+   "P1:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "检查器聚合的健全性（非 AuditSafe 不能得 allow、单项 reject 传播），只用 Arithmetic 辅助引理，无 Core 概念或定理。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Refinement.cutMaskAndTaintPathMutex",
+  "file": "formal/Dao/Alignment/Refinement.lean",
+  "line": 1083,
+  "end": 1117,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M1",
+  "refines": [
+   "airgapCutPreservesExternalPassthrough=path"
+  ],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "从具体的位掩码证书 WireNodeCert 与可计算检查 checkCutMask，经 masksDisjointBitsSound / allBackwardClosedSound 构造出诱导写图上真正的 Core AirGapCut，再由 airgapCutPreservesExternalPassthrough 推出策略写的多跳闭包到不了 anchor；第三项 taint 互斥是手证且实际上没有用到 checkTaintPath。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "辨认",
+  "astra": "agree",
+  "astra_why": "checkCutMask 的位掩码分离和反向闭合检查生成 AirGapCut，airgapCutPreservesExternalPassthrough 随即排除多跳写到达锚点，最后的单边矛盾也仅用该掩码检查。",
+  "class": "辨认",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Refinement.extractorBlindspotRefinementWall",
+  "file": "formal/Dao/Alignment/Refinement.lean",
+  "line": 1121,
+  "end": 1137,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [
+   "readme"
+  ],
+  "mech": "M2",
+  "refines": [
+   "extractorBlindspotWall=path"
+  ],
+  "core": "Boundaries.extractorBlindspotWall",
+  "why": "extractorBlindspotWall 在 S := AuditRecord 上的直接调用，结论逐字相同。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.Refinement.refinementNotEntailsUnrestricted",
+  "file": "formal/Dao/Alignment/Refinement.lean",
+  "line": 1154,
+  "end": 1162,
+  "public": false,
+  "pillar": [],
+  "anchored": [],
+  "mech": "MB",
+  "refines": [],
+  "core": "Boundaries.ParamIndep.notEntails",
+  "why": "ParamIndep.notEntails 的逐字改名。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.ReflectiveAgency.threeCutEmbeddedSelfModInvariance",
+  "file": "formal/Dao/Alignment/ReflectiveAgency.lean",
+  "line": 86,
+  "end": 113,
+  "public": true,
+  "pillar": [
+   "P2:construction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "airgapCutPreservesExternalPassthrough=path"
+  ],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "三个 cut 各自套 airgapCutPreservesExternalPassthrough，与 threeCutSelfModProcess 的 Bool 标志毫无连接（过程不读 G），后者的不变式手证、OpenFuture 取自身为见证。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.ReflectiveAgency.fuelBoundedQuineVsLoebWall",
+  "file": "formal/Dao/Alignment/ReflectiveAgency.lean",
+  "line": 177,
+  "end": 202,
+  "public": true,
+  "pillar": [
+   "P4:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M1",
+  "refines": [
+   "gapUnsaid=path"
+  ],
+  "core": "Openness.gapUnsaid",
+  "why": "前三项是 Unfolds.gapNew、gapUnsaid、openLocusSoundAtGap 在全泛型参数上的原样调用；Löb 一项是一行命题逻辑，fuelBoundedEval 一项是 rfl，均不与 Core 部分交互。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "副本",
+  "astra": "",
+  "astra_why": "",
+  "class": "副本",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.ReflectiveAgency.reflectiveOracleAndLogicalInductionCoherence",
+  "file": "formal/Dao/Alignment/ReflectiveAgency.lean",
+  "line": 229,
+  "end": 252,
+  "public": true,
+  "pillar": [
+   "P3:construction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Mathlib 的 lfp 不动点、离散网格穿越与 Analysis 的 Donsker–Varadhan 界并列，不提 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.ReflectiveAgency.embeddedScmDecisionTheoryAndExtortionImmunity",
+  "file": "formal/Dao/Alignment/ReflectiveAgency.lean",
+  "line": 275,
+  "end": 292,
+  "public": true,
+  "pillar": [
+   "P1:obstruction"
+  ],
+  "anchored": [],
+  "mech": "M0",
+  "refines": [],
+  "core": "",
+  "why": "Newcomb/勒索收益的三条 linarith 不等式，不提 Core。",
+  "seam": "",
+  "checked": "statement",
+  "reader_class": "独立",
+  "astra": "",
+  "astra_why": "",
+  "class": "独立",
+  "note": ""
+ },
+ {
+  "rank": "Alignment",
+  "name": "Alignment.ReflectiveAgency.mdpPowerSeekingVsRelationalReversal",
+  "file": "formal/Dao/Alignment/ReflectiveAgency.lean",
+  "line": 305,
+  "end": 330,
+  "public": true,
+  "pillar": [
+   "P4:construction"
+  ],
+  "anchored": [],
+  "mech": "M1t",
+  "refines": [],
+  "core": "Observation.airgapCutPreservesExternalPassthrough",
+  "why": "选项值上确界不等式与 openMirrorNonSovereignty 前三项的复制并列，r、γ 与 CoAlign 过程和 cut 无任何联系。",
+  "seam": "",
+  "checked": "proof",
+  "reader_class": "拼接",
+  "astra": "",
+  "astra_why": "",
+  "class": "拼接",
+  "note": ""
+ }
+]
