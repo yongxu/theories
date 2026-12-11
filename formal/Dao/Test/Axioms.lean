@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `21` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `20` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `25` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `24` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -16,7 +16,8 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
-   `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`), every analysis module
+   `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -785,6 +786,75 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.CausalCompression.crossedContextNoSingleOptimalCodebook' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.CausalCompression.crossedContextNoSingleOptimalCodebook
 
+-- `Dao.Core.JointKernel` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.JointKernel.jointKernelLargest' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.jointKernelLargest
+
+/-- info: 'Dao.Core.JointKernel.fourLevels' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.fourLevels
+
+/-- info: 'Dao.Core.JointKernel.jointKernelIffObservedKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.jointKernelIffObservedKernel
+
+/-- info: 'Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.reachLiftIffReadableKernelsClosed
+
+/-- info: 'Dao.Core.JointKernel.knowsAlwaysIsJointIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.knowsAlwaysIsJointIff
+
+/-- info: 'Dao.Core.JointKernel.readableLiveKernelsIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.readableLiveKernelsIff
+
+/-- info: 'Dao.Core.JointKernel.fourSeparates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.fourSeparates
+
+/-- info: 'Dao.Core.JointKernel.sixSeparates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.sixSeparates
+
+/-- info: 'Dao.Core.JointKernel.closureStepIffReach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.closureStepIffReach
+
+/-- info: 'Dao.Core.JointKernel.localExactKernelIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.JointKernel.localExactKernelIff
+
+-- `Dao.Core.Unit` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.Unit.Triple.bodyLargest' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unit.Triple.bodyLargest
+
+/-- info: 'Dao.Core.Unit.Triple.bodyIffOuter' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Unit.Triple.bodyIffOuter
+
+-- `Dao.Core.LandedCatch` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.LandedCatch.bestSafeIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.bestSafeIff
+
+/-- info: 'Dao.Core.LandedCatch.fisheryDeadline' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.fisheryDeadline
+
+/-- info: 'Dao.Core.LandedCatch.catchHistoryDeadline' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.catchHistoryDeadline
+
+/-- info: 'Dao.Core.LandedCatch.menuFirstSeparatesTooLate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.menuFirstSeparatesTooLate
+
+/-- info: 'Dao.Core.LandedCatch.safeReaderHighCap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.safeReaderHighCap
+
+/-- info: 'Dao.Core.LandedCatch.catchBodyEmpty' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.catchBodyEmpty
+
+/-- info: 'Dao.Core.LandedCatch.catchMooredBodyEmpty' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.catchMooredBodyEmpty
+
+/-- info: 'Dao.Core.LandedCatch.admittedBodyIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.admittedBodyIff
+
+/-- info: 'Dao.Core.LandedCatch.admittedLevels' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.admittedLevels
+
+/-- info: 'Dao.Core.LandedCatch.seasonEndCore' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LandedCatch.seasonEndCore
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1415,6 +1485,9 @@ run_cmd do
     `Dao.Core.AdaptiveHorizons,
     `Dao.Core.Witnesses,
     `Dao.Core.CausalCompression,
+    `Dao.Core.JointKernel,
+    `Dao.Core.Unit,
+    `Dao.Core.LandedCatch,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
