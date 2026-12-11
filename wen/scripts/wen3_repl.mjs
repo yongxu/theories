@@ -231,7 +231,7 @@ export async function loadDualMirrorRuntime() {
 
   let wenKernelBytes;
   let wenSource = 'compiled:wen-stage2.wasm+bundle.mjs';
-  const bundlePath = path.join(daoliWasmDir, 'wen-kernel/bundle.mjs');
+  const bundlePath = path.join(daoliWasmDir, 'history/wen3-archive/wen-kernel/bundle.mjs');
   const stage2Candidates = candidatesFor(relStage2, 'wen-stage2.wasm');
   const stage2Path = stage2Candidates.find((p) => existsSync(p));
   if (stage2Path && existsSync(bundlePath)) {

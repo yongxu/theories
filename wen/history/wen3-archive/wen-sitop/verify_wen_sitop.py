@@ -21,9 +21,9 @@ import sys
 
 
 HERE = pathlib.Path(__file__).resolve().parent
-DAOLI_WASM = HERE.parent
+DAOLI_WASM = HERE.parents[2]  # wen/ (this file lives in wen/history/wen3-archive/wen-sitop/)
 REPO_ROOT = DAOLI_WASM.parent
-COMPILER_BUNDLE = DAOLI_WASM / "wen-compiler" / "bundle.mjs"
+COMPILER_BUNDLE = HERE.parent / "wen-compiler" / "bundle.mjs"
 NODE_TEST = DAOLI_WASM / "tests" / "test_wen_sitop_wasm.mjs"
 
 

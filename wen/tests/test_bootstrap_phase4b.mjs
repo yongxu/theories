@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
-import {bundle} from '../wen-compiler/bundle.mjs';
+import {bundle} from '../history/wen3-archive/wen-compiler/bundle.mjs';
 import {createHandler} from '../web/worker.mjs';
 import {examples,stageExamples} from '../web/examples.mjs';
 

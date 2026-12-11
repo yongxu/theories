@@ -87,10 +87,10 @@ const stage2Path = [
   path.join(mainRoot, 'daoli-wasm/web/dist/wen-stage2.wasm'),
 ].find((p) => existsSync(p));
 let stage2Parity = 'skipped';
-if (stage2Path && existsSync(path.join(DAOLI_WASM, 'wen-compiler/bundle.mjs'))) {
+if (stage2Path && existsSync(path.join(DAOLI_WASM, 'history/wen3-archive/wen-compiler/bundle.mjs'))) {
   const s2 = readFileSync(stage2Path);
   const s2Mod = new WebAssembly.Module(s2);
-  const { bundle } = await import(pathToFileURL(path.join(DAOLI_WASM, 'wen-compiler/bundle.mjs')).href);
+  const { bundle } = await import(pathToFileURL(path.join(DAOLI_WASM, 'history/wen3-archive/wen-compiler/bundle.mjs')).href);
   const s3 = invokeWasmRaw(s2Mod, 1, Buffer.from(bundle(), 'utf8'));
   const sha = (b) => createHash('sha256').update(b).digest('hex');
   assert.equal(sha(s3), sha(s2), 'wen-stage2 != wen-stage3 fixed point broken');

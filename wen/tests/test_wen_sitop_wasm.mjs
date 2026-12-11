@@ -158,7 +158,7 @@ function validateAgainstSchema(val, sch, defs, loc = '$') {
 
 const stage2Path = findArtifact('daoli-wasm/web/dist/wen-stage2.wasm');
 const stage2Mod = new WebAssembly.Module(readFileSync(stage2Path));
-const { bundle } = await import(pathToFileURL(path.join(DAOLI_WASM, 'wen-sitop', 'bundle.mjs')).href);
+const { bundle } = await import(pathToFileURL(path.join(DAOLI_WASM, 'history/wen3-archive/wen-sitop', 'bundle.mjs')).href);
 const sitopSrc = bundle();
 const sitopWasm = invokeRaw(stage2Mod, 1, Buffer.from(sitopSrc, 'utf8'));
 check(sitopWasm[0] === 0 && sitopWasm[1] === 0x61 && sitopWasm[2] === 0x73 && sitopWasm[3] === 0x6d,

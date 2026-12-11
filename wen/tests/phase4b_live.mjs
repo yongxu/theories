@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bundle } from '../wen-compiler/bundle.mjs';
+import { bundle } from '../history/wen3-archive/wen-compiler/bundle.mjs';
 import { checkCapturedBinder, compile, load } from './stage0_helpers.mjs';
 
 const decoder = new TextDecoder('utf-8', { fatal: true });

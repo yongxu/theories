@@ -655,7 +655,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             # 1. stage2 == stage3 & wen-sitop.wasm (0 imports, 0 floats)
             ok, rc, tail = run_cmd(
-                [sys.executable, "-B", "-O", str(root / "wen" / "wen-sitop" / "verify_wen_sitop.py")],
+                [sys.executable, "-B", "-O", str(root / "wen" / "history" / "wen3-archive" / "wen-sitop" / "verify_wen_sitop.py")],
                 cwd=root,
             )
             gates["wen_sitop_bootstrap_and_abi"] = {"ok": ok, "rc": rc, "tail": tail}

@@ -36,7 +36,7 @@ async function copyWenKernel(){
  const filename='wen-kernel.wasm';
  const candidates=[
   new URL('wen-kernel.wasm',phase4b),
-  new URL('../wen-kernel/wen-kernel.wasm',import.meta.url),
+  new URL('../history/wen3-archive/wen-kernel/wen-kernel.wasm',import.meta.url),
  ];
  let bytes=null;
  for(const url of candidates){
@@ -48,7 +48,7 @@ async function copyWenKernel(){
   }
  }
  if(!bytes){
-  const {bundle}=await import('../wen-kernel/bundle.mjs');
+  const {bundle}=await import('../history/wen3-archive/wen-kernel/bundle.mjs');
   const source=bundle();
   let compilerBytes=null;
   for(const cUrl of [new URL('wen-stage2.wasm',dist),new URL('daoli_stage0_wasm.wasm',dist)]){
@@ -97,7 +97,7 @@ async function copyWenSitop(){
  const filename='wen-sitop.wasm';
  const candidates=[
   new URL('wen-sitop.wasm',phase4b),
-  new URL('../wen-sitop/wen-sitop.wasm',import.meta.url),
+  new URL('../history/wen3-archive/wen-sitop/wen-sitop.wasm',import.meta.url),
  ];
  let bytes=null;
  for(const url of candidates){
@@ -111,7 +111,7 @@ async function copyWenSitop(){
  if(!bytes){
   let sitopBundle=null;
   try{
-   const mod=await import('../wen-sitop/bundle.mjs');
+   const mod=await import('../history/wen3-archive/wen-sitop/bundle.mjs');
    if(typeof mod.bundle==='function')sitopBundle=mod.bundle();
   }catch(error){
    if(error.code!=='ERR_MODULE_NOT_FOUND'&&error.code!=='ENOENT')throw error;
@@ -143,11 +143,11 @@ async function copyWenSitop(){
 }
 
 async function emitSelfProofAssets(){
- const {bundle}=await import('../wen-compiler/bundle.mjs');
+ const {bundle}=await import('../history/wen3-archive/wen-compiler/bundle.mjs');
  const compilerSource=bundle();
  let wenSitopSource=null;
  try{
-  const sitopMod=await import('../wen-sitop/bundle.mjs');
+  const sitopMod=await import('../history/wen3-archive/wen-sitop/bundle.mjs');
   if(typeof sitopMod.bundle==='function')wenSitopSource=sitopMod.bundle();
  }catch(error){
   if(error.code!=='ERR_MODULE_NOT_FOUND'&&error.code!=='ENOENT')throw error;

@@ -205,6 +205,9 @@ def find_wen_sitop_bundle_and_stage2(
                 base = root / wen_dir
                 cand_b = base / "wen-sitop" / "bundle.mjs"
                 if not cand_b.is_file():
+                    # M6 moved the Wen 3.0 sources under wen/history/wen3-archive/
+                    cand_b = base / "history" / "wen3-archive" / "wen-sitop" / "bundle.mjs"
+                if not cand_b.is_file():
                     continue
                 for rel in (
                     Path("web") / "dist" / "wen-stage2.wasm",

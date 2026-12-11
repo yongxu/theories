@@ -192,7 +192,8 @@ export async function loadRuntime(opts = {}) {
       [
         opts.wenSitopBundle,
         process.env.WEN_SITOP_BUNDLE,
-        path.join(daoliWasmDir, 'wen-sitop/bundle.mjs'),
+        path.join(daoliWasmDir, 'history/wen3-archive/wen-sitop/bundle.mjs'),
+        path.join(mainRoot, 'wen/history/wen3-archive/wen-sitop/bundle.mjs'),
         path.join(mainRoot, 'wen/wen-sitop/bundle.mjs'),
         path.join(mainRoot, 'daoli-wasm/wen-sitop/bundle.mjs'),
       ],

@@ -891,14 +891,14 @@ if (activeStages.has("24")) {
   run(
     "24c. WEN6 L3 wen-kernel.wasm vs frozen daoli_kernel_wasm.wasm differential gate",
     nodeBin,
-    [...nodeFlags, wenRel("wen-kernel/test_wen_kernel_diff.mjs")],
+    [...nodeFlags, wenRel("history/wen3-archive/wen-kernel/test_wen_kernel_diff.mjs")],
     repoRoot,
     wen6InnerEnv,
   );
   run(
     "24d. WEN6 L3 real-corpus differential & K-ATK-15 gate",
     nodeBin,
-    [...nodeFlags, wenRel("wen-kernel/test_wen_kernel_corpus_diff.mjs")],
+    [...nodeFlags, wenRel("history/wen3-archive/wen-kernel/test_wen_kernel_corpus_diff.mjs")],
     repoRoot,
     wen6InnerEnv,
   );

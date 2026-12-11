@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { bundle } from '../wen-compiler/bundle.mjs';
+import { bundle } from '../history/wen3-archive/wen-compiler/bundle.mjs';
 
 assert.equal(process.versions.node.split('.')[0], '23', 'Run this harness with pinned Node 23');
 
