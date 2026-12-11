@@ -285,16 +285,16 @@
       "coalescence_interface": [
         "modular_step_write_isolated：模块化步自带写隔离",
         "surgical_quotient_sound：通道 2 机制沿 q 下降时，外科干预与商交换（干预后的商存在：proj ∘ do = do_reduced ∘ proj），且写隔离下干预不改通道 2 的写入",
-        "surgical_quotient_exists_iff：给定 q 的截面，干预商存在当且仅当施纤闭且被动步写隔离（必要方向 surgical_quotient_necessary 不需截面）",
+        "surgical_quotient_exists_iff：surgicalQuotientExistsIff 的二通道特化。给定 q 的截面，干预商存在当且仅当施纤闭且被动步写隔离（必要方向 surgical_quotient_necessary 不需截面）",
         "passive_closed_not_entails_surgical：二通道反例，被动步相同而外科干预后分岔（自 C2-PERSIST 移入）"
       ],
       "lean_anchors": [
-        "Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff",
+        "Dao.Core.SurgicalIntervention.surgicalQuotientExistsIff (two-channel specialisation mirrored)",
         "Dao.Core.SurgicalIntervention.passiveClosedNotEntailsSurgicalQuotient"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-SURGERY)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 surgical_quotient_exists_iff（surgicalQuotientExistsIff 的 Wen-Core 版：干预商存在 ⟺ 施纤闭（每次 do(ch1 := c) 把 q 纤维送入 q 纤维）且被动步写隔离；必要方向 surgical_quotient_necessary，充分方向由 q 的截面 sec 构造约化算子 r a k := q (m2 a (sec k)) 后调用 surgical_quotient_sound；约化动力即 施一|do_ch1 在 A × Q 上，原另立的同体 约施|reduced_do_ch1 已合并）与 passive_closed_not_entails_surgical。与 Lean 之别：Lean 的一般模块化系统（索引通道、因果域关系、干预族）落为本契的二通道设定，干预取通道 1 上的全部常量 c，商为 quot_ch2 q；充分方向另需 q 的一个截面",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 surgical_quotient_exists_iff（surgicalQuotientExistsIff 的二通道特化，构造此实例后 Lean 定理蕴涵它：干预商存在 ⟺ 施纤闭（每次 do(ch1 := c) 把 q 纤维送入 q 纤维）且被动步写隔离；必要方向 surgical_quotient_necessary，充分方向由 q 的截面 sec 构造约化算子 r a k := q (m2 a (sec k)) 后调用 surgical_quotient_sound；约化动力即 施一|do_ch1 在 A × Q 上，原另立的同体 约施|reduced_do_ch1 已合并）与 passive_closed_not_entails_surgical。与 Lean 之别：Lean 的一般模块化系统（索引通道、因果域关系、干预族）落为本契的二通道设定，干预取通道 1 上的全部常量 c，商为 quot_ch2 q；充分方向另需 q 的一个截面",
       "mdl_stats": { "c_def": 3546, "uses": 13, "inline_total_cost": 1430, "coalesced_total_cost": 3559, "net_savings": 0, "leverage_ratio": "0.40", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
@@ -306,18 +306,18 @@
       "predecessors": ["C2-HORIZON", "C2-SURGERY", "C2-PERSIST"],
       "zero_blackbox_ctor": "构造核等价 ker f、商满射 归、双射 契、单射 属 与 ModularWriteIsolated -> ReadoutIsolated 桥",
       "coalescence_interface": [
-        "equivHomFactorizesGuiQiShu 第一同构双层分解与商泛性质",
+        "quot_universal_factor：带截面的商映射 q 上的普通函数分解（f 沿 q 分解、因子唯一，且因子单射当且仅当 ker f ⊆ ker q）。不是 equivHomFactorizesGuiQiShu（八合取的群等变像分解，第一同构双层分解），后者未镜像",
         "writeIsolatedShuTransfersLaw 律沿属迁入大环境充要条件",
         "ambientSidechannelRefutesNaiveShuTransfer 旁道两步击穿反例"
       ],
       "lean_anchors": [
-        "Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu",
+        "Dao.Core.GroupFactorization.equivHomFactorizesGuiQiShu (not mirrored)",
         "Dao.Core.GroupFactorization.writeIsolatedShuTransfersLaw",
         "Dao.Core.GroupFactorization.ambientSidechannelRefutesNaiveShuTransfer"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-ISO)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 quot_universal_factor（归·契·属 泛性质）与 write_isolated_shu_transfers_closed（闭律与 Gfp 守护沿属迁入）；旁道反例见 C2-COVER ambient_sidechannel_tear",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 quot_universal_factor（带截面之商上的普通函数分解：因子存在、唯一，单射当且仅当 ker f ⊆ ker q；不是 equivHomFactorizesGuiQiShu，后者未镜像）与 write_isolated_shu_transfers_closed（闭律与 Gfp 守护沿属迁入）；旁道反例见 C2-COVER ambient_sidechannel_tear",
       "mdl_stats": { "c_def": 1390, "uses": 21, "inline_total_cost": 3897, "coalesced_total_cost": 1411, "net_savings": 2486, "leverage_ratio": "2.76", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
@@ -356,20 +356,20 @@
         "pigeonhole_3_into_2 与 bool_three_some_eq：三入二鸽笼，任何 1 比特摘要不能单射三片",
         "nat_pigeonhole_bounded：任何把 0..M 送入 0..M−1 的码在某 i < j ≤ M 撞值（natPigeonholeBounded）",
         "total_refutes_crossed_relations 与 ambient_sidechannel_tear",
-        "CoverSite 三图卡环：cover_glued_global_section（重叠处相容的图卡粘成全局截面）、cover_section_fixes_holonomy（全局截面是和乐的不动点）、cover_mobius_holonomy_refutes_global（莫比乌斯扭和乐为 然反，无不动点，故无全局截面）",
-        "cover_twist_holonomy_refutes_glue：同一 CoverSite 莫比乌斯扭（id, id, flip）上，三个重叠条件 OverlapAgrees 任取两个皆有公共截面，三者齐备则无（末一合取即 cover_mobius_holonomy_refutes_global）：局域相容推不出全局截面",
+        "固定的三片布尔环 覆位（不是 Lean 的 CoverSite 结构）：cover_glued_global_section（重叠处相容的图卡粘成全局截面）、cover_section_fixes_holonomy（全局截面是和乐的不动点）、cover_mobius_holonomy_refutes_global（莫比乌斯扭和乐为 然反，无不动点，故无全局截面）",
+        "cover_twist_holonomy_refutes_glue：同一三片布尔环的莫比乌斯扭（id, id, flip）上（不是 Lean 的 CoverSite），三个重叠条件 OverlapAgrees 任取两个皆有公共截面，三者齐备则无（末一合取即 cover_mobius_holonomy_refutes_global）：局域相容推不出全局截面。Lean 的 coverTwistHolonomyRefutesGlue 对任意 CoverSite 成立，前三合取不在其中，二者互不蕴涵",
         "QuasiDist 与 IsScaleDPI：距不增在恒等、复合与迭代下封闭（dpi_scale_id、dpi_scale_comp、dpi_scale_iter）；其上的 ContractiveSublevel、ScaleTube 与 VSimulation 可存续族（vsim_absorbing_radius_transfer 等）",
         "列表形鸽笼：no_injective_into_shorter_list、card_lower_bound_of_pairwise_sep、stock_unheld（经 nat_pigeonhole_bounded）"
       ],
       "lean_anchors": [
-        "Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone",
-        "Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue",
+        "Dao.Core.CoproductAndCovering.globalGlueIffCompatCocone (mirrored only on a fixed three-patch Boolean ring)",
+        "Dao.Core.CoproductAndCovering.coverTwistHolonomyRefutesGlue (mirrored only on a fixed three-patch Boolean ring, as a variant)",
         "Dao.Core.Composition.totalRefutesCrossedRelations",
         "Dao.Core.Composition.natPigeonholeBounded"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-COVER)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 total_refutes_crossed_relations、ambient_sidechannel_tear、global_glue_if_compat、pigeonhole_3_into_2，以 CoverSite 粘合真证 cover_glued_global_section、cover_section_fixes_holonomy 与莫比乌斯环戾 cover_mobius_holonomy_refutes_global，并在同一 CoverSite 的莫比乌斯扭上立 cover_twist_holonomy_refutes_glue（三个重叠条件任取两个皆有公共截面，三者齐备则无；末一支直接引用 cover_mobius_holonomy_refutes_global）；真证 nat_pigeonhole_bounded（natPigeonholeBounded 全移植：把 0..M 送入 0..M−1 的码必在某 i < j ≤ M 撞值；对 M 归纳，用 C1-NAT 的 数判同 判定而不用排中律；全库唯一一证，C5-ATTN-COMP 的 鸽笼有损 引它，C5-ORGANS 经 无终码 第 (1) 支间接用它）；构造 QuasiDist（拟距，取值于 OrderedScale：d x x = 零、三角不等式，不设对称）与 IsScaleDPI（距不增），真证 dpi_scale_id、dpi_scale_comp、dpi_scale_iter（迭代沿 C2-UNFOLD 的 迭，不另立 iterMap）。然不自反 已移入 C1-LOGIC；覆转|cover_transport 与 C1-LOGIC 的 然异 同体，已合并（覆接、覆环、环行定点 改引 然异）。可存续族已移植（Composition.lean）：ContractiveSublevel 之 缩级 与 contractive_sublevel_closed / post_fixed / certifies_gfp，ScaleTube 之 距管 与 scale_tube_to_contractive_sublevel、scale_tube_closed、scale_tube_certifies_gfp、scale_tube_certifies_kernel（可存续核展开为“迹可达皆可存续”）、scale_tube_iter_stays / iter_viable，VSimulation 之 拟仿 与 vsim_trace_sim、vsim_absorb_step、vsim_absorbing_closed、vsim_absorbing_radius_transfer（P3 母定理，全移植）、vsim_refl、vsim_comp_of_dom、vsim_comp_same_gain、vsim_comp_add。与 Lean 之别：过程不带动作标签（此族每条定理只读 stepRel，故不弱），步数为 C2-UNFOLD 的 动幂 R n；结构改为以数据为参数、单构子携律的命题，Lean 中构造 VSimulation 的 def 成为证明 拟仿 … 的律。列表形鸽笼已移植：no_injective_into_shorter_list（陈述全移植）、card_lower_bound_of_pairwise_sep（Wen-Core 版，更强：Lean 的 R 自反、对称前提不需）、stock_unheld（任意宇宙），证明皆经 matched_list_collision 与 有限择|finite_choice 归于 nat_pigeonhole_bounded，而非 Lean 的删表归纳。iterMap 诸引理由 迭 代替",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 total_refutes_crossed_relations、ambient_sidechannel_tear、global_glue_if_compat、pigeonhole_3_into_2，在固定的三片布尔环 覆位 上（不是 Lean 的 CoverSite 结构）真证 cover_glued_global_section、cover_section_fixes_holonomy 与莫比乌斯环戾 cover_mobius_holonomy_refutes_global，并在同一环的莫比乌斯扭上立 cover_twist_holonomy_refutes_glue（三个重叠条件任取两个皆有公共截面，三者齐备则无；末一支直接引用 cover_mobius_holonomy_refutes_global）；真证 nat_pigeonhole_bounded（natPigeonholeBounded 全移植：把 0..M 送入 0..M−1 的码必在某 i < j ≤ M 撞值；对 M 归纳，用 C1-NAT 的 数判同 判定而不用排中律；全库唯一一证，C5-ATTN-COMP 的 鸽笼有损 引它，C5-ORGANS 经 无终码 第 (1) 支间接用它）；构造 QuasiDist（拟距，取值于 OrderedScale：d x x = 零、三角不等式，不设对称）与 IsScaleDPI（距不增），真证 dpi_scale_id、dpi_scale_comp、dpi_scale_iter（迭代沿 C2-UNFOLD 的 迭，不另立 iterMap）。然不自反 已移入 C1-LOGIC；覆转|cover_transport 与 C1-LOGIC 的 然异 同体，已合并（覆接、覆环、环行定点 改引 然异）。可存续族已移植（Composition.lean）：ContractiveSublevel 之 缩级 与 contractive_sublevel_closed / post_fixed / certifies_gfp，ScaleTube 之 距管 与 scale_tube_to_contractive_sublevel、scale_tube_closed、scale_tube_certifies_gfp、scale_tube_certifies_kernel（可存续核展开为“迹可达皆可存续”）、scale_tube_iter_stays / iter_viable，VSimulation 之 拟仿 与 vsim_trace_sim、vsim_absorb_step、vsim_absorbing_closed、vsim_absorbing_radius_transfer（P3 母定理，全移植）、vsim_refl、vsim_comp_of_dom、vsim_comp_same_gain、vsim_comp_add。与 Lean 之别：过程不带动作标签（此族每条定理只读 stepRel，故不弱），步数为 C2-UNFOLD 的 动幂 R n；结构改为以数据为参数、单构子携律的命题，Lean 中构造 VSimulation 的 def 成为证明 拟仿 … 的律。列表形鸽笼已移植：no_injective_into_shorter_list（陈述全移植）、card_lower_bound_of_pairwise_sep（Wen-Core 版，更强：Lean 的 R 自反、对称前提不需）、stock_unheld（任意宇宙），证明皆经 matched_list_collision 与 有限择|finite_choice 归于 nat_pigeonhole_bounded，而非 Lean 的删表归纳。iterMap 诸引理由 迭 代替",
       "mdl_stats": { "c_def": 29176, "uses": 36, "inline_total_cost": 12722, "coalesced_total_cost": 29212, "net_savings": 0, "leverage_ratio": "0.43", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
@@ -434,7 +434,7 @@
         "壁样（标本，非结果）：observed_verdict_specimen（验：一次有限运行的监测判读，作观测记录以 立封 存入）与 stance_target_specimen（愿：所择评价目标，以 立封 存入），及引之而同壁的 observed_verdict_specimen_bivalent、stance_target_specimen_not_entailed（后者是 param_indep_not_entails 在所择目标上的实例）；整库纯导出拒此四项（fail-closed）"
       ],
       "lean_anchors": [
-        "Dao.Core.Boundaries.soundPrefixMonitorPassesBad",
+        "Dao.Core.Boundaries.soundPrefixMonitorPassesBad (mirrored as a variant, not the same sentence)",
         "Dao.Core.Boundaries.ParamIndep.notEntails"
       ],
       "wen_core_module": "wen/wen-core/01_c1_four_laws.wenc (C2-FIREWALL)",
@@ -452,17 +452,17 @@
       "zero_blackbox_ctor": "构造带非退化闭蕴、写隔离、净余裕 Gfp、因果杠杆与蜕壳口的 Zi 结构，及多 Zi 复合算子",
       "coalescence_interface": [
         "ziCoherenceIffYunNoSplit (子 <-> 蕴精确对偶)",
-        "ziComposeEmergesMacroZi (P1-P3 涌现同类型大子)",
+        "ziComposeEmergesMacroZi（CoupledZiWeb 满足 P1–P4 时涌现保持、宏观一致、有可存续盆的大子）：未镜像。Wen-Core 只有 micro_zi_composes_to_macro_zi：两 子 在积载体上逐分量（境/储/守）复合为同类型 子，无上述结论",
         "三尺度静态充要 vs 动态绿盾不对称"
       ],
       "lean_anchors": [
         "Dao.Core.ScaleUnit.ziCoherenceIffYunNoSplit",
-        "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi",
+        "Dao.Core.ScaleUnit.ziComposeEmergesMacroZi (not mirrored)",
         "Dao.Core.ScaleUnit.twistHolonomyRefutesGlobalSection"
       ],
       "wen_core_module": "wen/wen-core/02_c2_emergence_and_genesis.wenc (C3-ZI)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 zi_coherence_iff_yun_no_split、inner_split_penetrates_macro 与 dynamic_green_shield_absorbs_oscillation（微观相位每步翻转，中观负载严格不变且窗口 Closed，宏观守卫为 Gfp），并真证三尺度动态屏蔽 dynamic_shield_absorbs_fast_oscillation（微步翻转快相，中窗每步都变，宏计数不动，宏 DynamicXiang 闭合：与 inner_split_penetrates_macro 的静态内裂相对，内部动力学可被宏窗吸收）与 ScaleUnit 宏子复合 micro_zi_composes_to_macro_zi（ziComposeEmergesMacroZi 的 Wen-Core 版：两子在积载体与分量量积上复合为同类型 子，境/储/守 逐分量成对）",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 zi_coherence_iff_yun_no_split、inner_split_penetrates_macro 与 dynamic_green_shield_absorbs_oscillation（微观相位每步翻转，中观负载严格不变且窗口 Closed，宏观守卫为 Gfp），并真证三尺度动态屏蔽 dynamic_shield_absorbs_fast_oscillation（微步翻转快相，中窗每步都变，宏计数不动，宏 DynamicXiang 闭合：与 inner_split_penetrates_macro 的静态内裂相对，内部动力学可被宏窗吸收）与 micro_zi_composes_to_macro_zi（两子在积载体与分量量积上复合为同类型 子，境/储/守 逐分量成对）。后者不是 ziComposeEmergesMacroZi 的版本：Lean 定理是 CoupledZiWeb 的 P1–P4 定理，结论为保持性、宏观一致与可存续盆，此律无这些结论，Lean 中也无此积陈述；ziComposeEmergesMacroZi 未镜像",
       "mdl_stats": { "c_def": 9451, "uses": 245, "inline_total_cost": 116718, "coalesced_total_cost": 9696, "net_savings": 107022, "leverage_ratio": "12.03", "earns_leverage": true, "is_terminal": false, "measured": true }
     },
     {
@@ -480,11 +480,11 @@
       ],
       "lean_anchors": [
         "Dao.Core.ScaleUnit.macroZiBoundedRehearsalSection",
-        "Wen4TraceSoundness"
+        "Wen4TraceSoundness (a standalone proof file under wen/proofs, not a Dao.* declaration)"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-LIN)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only (ScaleUnit + Wen4TraceSoundness)；daoli-wen-core 真证 lin_rollback_restores_snapshot、nested_sandbox_preserves_stack、stack_preserving_comp（快照栈零损回滚）与 lin_rollback_preserves_reserve_and_wall（带储账回滚：核与储备逐位复原、壁读数不降）；立 临段|LinSection（宿主态、焦点、焦点同步、(存态, 耗) 帧栈、候选表），真证 uniform_frame_upkeep_le_total（Lean 私有引理：depth·up ≤ 总耗）、lin_headroom_bounds_rehearsal_depth（M1a：floor + depth·up ≤ storage 且 floor + depth ≤ storage）、lin_crowding_bounds_branch_width（M1b：floor + (depth·up + width·crowd) ≤ storage）、lin_rollback_rehearsal_restores（M2 第 1–6 项：入演后回退复原宿主态、焦点、帧与候选并保可存续）与 macro_zi_bounded_rehearsal_section（macroZiBoundedRehearsalSection 的 Wen-Core 版：宿主态 (true, 5) 可存续，两条容量界由 M1a / M1b 推出而非计算，自 (false, 5) 回退复原宿主态并保可存续）；Lean 的 storage − floor 写成无减法的 floor + x ≤ storage。M2–M5 已移植（ScaleUnit §5.2–5.6）：四模账 模账（层 / 层秩、净账 / 愿账 / 闻账、分叉合并 模并：闻 侧隔离，余者层取并、标签与守卫相接），扩展截面 临全（一个 临段 加活动地平线、S2 守卫、并行的 (地平线, 守卫) 存栈与模账；Lean 的 RehearsalFrame 因而一分为二，焦点由宿主地平线重导），真证 fork_join_rank_monotone、fork_join_wen_quarantines（M2 第 8 项）、fork_join_yuan_unclean（M2 第 9 项）、lin_rollback_preserves_viability_and_fork_hygiene（linRollbackPreservesViabilityAndForkHygiene 的 Wen-Core 版，多一合取：并行存栈亦复原）、lin_temporary_lens_vs_permanent_shift（M3，全移植）、ambiguity_overflow_absorbing_and_sound（M4，全移植；左右溢出吸收另推广到任意元素型）与 struct_ming_tracks_macro_xiang（M5a，全移植，引 C3-ZI 的 动象同变），合为 macro_zi_bounded_rehearsal_section_full（macroZiBoundedRehearsalSection 全部 M1–M5a 的 Wen-Core 版，M2 / M3 在扩展截面 宿全 上）。三值判 三判|TriVerdict 与 C3-TUI 的五值 判 并立，因 C3-TUI 非本契祖先；契对|CarrierBijection 与 行展|rollout 是通用构造，仍留本契。未移植：M5b calibratedMingShiftReopensOpenLocusZeroS1Impact（需 SituationOperator 的 SitOp、LueGuard、trustBadgeClamp，本契祖先中无对应，且不属 macroZiBoundedRehearsalSection）；临段 与既有 临态 快照栈并立，尚未统一",
+      "epistemic_detail": "Lean 4 0-ax Init-only (ScaleUnit；另有 wen/proofs 下的独立证明文件 Wen4TraceSoundness，不是 Dao.* 声明)；daoli-wen-core 真证 lin_rollback_restores_snapshot、nested_sandbox_preserves_stack、stack_preserving_comp（快照栈零损回滚）与 lin_rollback_preserves_reserve_and_wall（带储账回滚：核与储备逐位复原、壁读数不降）；立 临段|LinSection（宿主态、焦点、焦点同步、(存态, 耗) 帧栈、候选表），真证 uniform_frame_upkeep_le_total（Lean 私有引理：depth·up ≤ 总耗）、lin_headroom_bounds_rehearsal_depth（M1a：floor + depth·up ≤ storage 且 floor + depth ≤ storage）、lin_crowding_bounds_branch_width（M1b：floor + (depth·up + width·crowd) ≤ storage）、lin_rollback_rehearsal_restores（M2 第 1–6 项：入演后回退复原宿主态、焦点、帧与候选并保可存续）与 macro_zi_bounded_rehearsal_section（macroZiBoundedRehearsalSection 的 Wen-Core 版：宿主态 (true, 5) 可存续，两条容量界由 M1a / M1b 推出而非计算，自 (false, 5) 回退复原宿主态并保可存续）；Lean 的 storage − floor 写成无减法的 floor + x ≤ storage。M2–M5 已移植（ScaleUnit §5.2–5.6）：四模账 模账（层 / 层秩、净账 / 愿账 / 闻账、分叉合并 模并：闻 侧隔离，余者层取并、标签与守卫相接），扩展截面 临全（一个 临段 加活动地平线、S2 守卫、并行的 (地平线, 守卫) 存栈与模账；Lean 的 RehearsalFrame 因而一分为二，焦点由宿主地平线重导），真证 fork_join_rank_monotone、fork_join_wen_quarantines（M2 第 8 项）、fork_join_yuan_unclean（M2 第 9 项）、lin_rollback_preserves_viability_and_fork_hygiene（linRollbackPreservesViabilityAndForkHygiene 的 Wen-Core 版，多一合取：并行存栈亦复原）、lin_temporary_lens_vs_permanent_shift（M3，全移植）、ambiguity_overflow_absorbing_and_sound（M4，全移植；左右溢出吸收另推广到任意元素型）与 struct_ming_tracks_macro_xiang（M5a，全移植，引 C3-ZI 的 动象同变），合为 macro_zi_bounded_rehearsal_section_full（macroZiBoundedRehearsalSection 全部 M1–M5a 的 Wen-Core 版，M2 / M3 在扩展截面 宿全 上）。三值判 三判|TriVerdict 与 C3-TUI 的五值 判 并立，因 C3-TUI 非本契祖先；契对|CarrierBijection 与 行展|rollout 是通用构造，仍留本契。未移植：M5b calibratedMingShiftReopensOpenLocusZeroS1Impact（需 SituationOperator 的 SitOp、LueGuard、trustBadgeClamp，本契祖先中无对应，且不属 macroZiBoundedRehearsalSection）；临段 与既有 临态 快照栈并立，尚未统一",
       "mdl_stats": { "c_def": 64289, "uses": 27, "inline_total_cost": 13043, "coalesced_total_cost": 64316, "net_savings": 0, "leverage_ratio": "0.20", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
@@ -525,7 +525,7 @@
       "lean_anchors": [
         "Dao.Core.ImpermanentBecoming.temporaryIsExactAtEpoch",
         "Dao.Core.ImpermanentBecoming.impermanenceBreaksFrozenName",
-        "Wen4TraceSoundness"
+        "Wen4TraceSoundness (a standalone proof file under wen/proofs, not a Dao.* declaration)"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C3-TUI)",
       "epistemic_status": "[模内已证]",
@@ -659,21 +659,21 @@
       "predecessors": ["C5-ATTN-COMP", "C2-ISO"],
       "zero_blackbox_ctor": "比较全局无约束映射 (2^n)、局部线性可组合结构、群轨道对称与外置草稿纸状态机",
       "coalescence_interface": [
-        "local_compositionality_beats_exponential：n >= 2 时 succ n < 2^n（n + 1 个单坐标探针严格少于 2^n 行全表）",
+        "local_compositionality_beats_exponential：只有算术事实 n ≥ 2 ⇒ n + 2 ≤ 2^n，即 localCompositionalityBeatsExponentialWall 的第一合取；其第二合取（n 个单坐标探针决定线性布尔函数）与第三合取（四个探针分不开 XOR 与 OR），即组合性内容，未镜像",
         "symmetry_orbit_collapses_complexity：两个等变预测器在一点相同则在整条轨道上相同（轨道零额外样本）",
         "frozen_slow_drift_wall_vs_embodied：冻结慢态在漂移的世界中必耗尽储备，具身共变的追踪器守住储备与失配带",
         "externalized_scratchpad_lifts_fixed_depth：输出写回为输入的固定一门步算出任意长奇偶，单跳步走出任意长链",
         "pow2_pos 与 lt_pow2、履历 history_at（由本契持有，供 C5-ORGANS 使用）"
       ],
       "lean_anchors": [
-        "Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall",
+        "Dao.Core.AdaptiveHorizons.localCompositionalityBeatsExponentialWall (only its arithmetic conjunct is mirrored)",
         "Dao.Core.AdaptiveHorizons.symmetryOrbitCollapsesSampleComplexity",
         "Dao.Core.AdaptiveHorizons.externalizedScratchpadLiftsFixedDepth",
         "Dao.Core.AdaptiveHorizons.frozenSlowStateDriftWallVsEmbodiedCoBecoming"
       ],
       "wen_core_module": "wen/wen-core/03_c3_compression_and_iso.wenc (C5-ADAPT)",
       "epistemic_status": "[模内已证]",
-      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 local_compositionality_beats_exponential、symmetry_orbit_collapses_complexity、frozen_slow_drift_wall_vs_embodied（frozenSlowStateDriftWallVsEmbodiedCoBecoming 的 Wen-Core 版：冻结追踪器在快速调度以 fastCap 为界时慢态恒不变，储备在 tDead = reserve(tEsc) + tEsc（tEsc = slow + fastCap + tol + 1）归零且此后恒零，故无起点在“储备 ≥ 1”的可存续核内；具身追踪器使 {floor ≤ 储备且失配在 tol 内} 闭、在其可存续核与 Gfp 内。与 Lean 之别：|slow + fast − world| ≤ tol 写成等价双边带；下标写 t + w0；Lean 的 ViabilityCert 合取省去，因其在此不多于 Closed 加恒等包含）与 externalized_scratchpad_lifts_fixed_depth（externalizedScratchpadLiftsFixedDepth 的 Wen-Core 版：固定一门步 prev xor x_t 的草稿纸运行对一切输入与 N 等于顺序奇偶，从而 Closed 且无 FiberSplit；单跳步 s ↦ table s 的运行等于 followHops，线性链第 H + 1 步到 H + 1，回跳链在 0。与 Lean 之别：Lean 的深度 1 门图换为单门本身（Wen-Core 无门图类型）；Lean 第三合取（一般状态运行等于 foldState）省去，因两边在此是同一 履历 项）。履历 与 二幂 由本契持有供 C5-ORGANS 引用；异或用 C1-LOGIC 的 然异，Nat 判定与截断减法用 C1-NAT 的成员",
+      "epistemic_detail": "Lean 4 0-ax Init-only；daoli-wen-core 真证 local_compositionality_beats_exponential（只有 localCompositionalityBeatsExponentialWall 的算术合取 n ≥ 2 ⇒ n + 2 ≤ 2^n；探针决定线性函数、四探针分不开 XOR 与 OR 两合取未镜像）、symmetry_orbit_collapses_complexity、frozen_slow_drift_wall_vs_embodied（frozenSlowStateDriftWallVsEmbodiedCoBecoming 的 Wen-Core 版：冻结追踪器在快速调度以 fastCap 为界时慢态恒不变，储备在 tDead = reserve(tEsc) + tEsc（tEsc = slow + fastCap + tol + 1）归零且此后恒零，故无起点在“储备 ≥ 1”的可存续核内；具身追踪器使 {floor ≤ 储备且失配在 tol 内} 闭、在其可存续核与 Gfp 内。与 Lean 之别：|slow + fast − world| ≤ tol 写成等价双边带；下标写 t + w0；Lean 的 ViabilityCert 合取省去，因其在此不多于 Closed 加恒等包含）与 externalized_scratchpad_lifts_fixed_depth（externalizedScratchpadLiftsFixedDepth 的 Wen-Core 版：固定一门步 prev xor x_t 的草稿纸运行对一切输入与 N 等于顺序奇偶，从而 Closed 且无 FiberSplit；单跳步 s ↦ table s 的运行等于 followHops，线性链第 H + 1 步到 H + 1，回跳链在 0。与 Lean 之别：Lean 的深度 1 门图换为单门本身（Wen-Core 无门图类型）；Lean 第三合取（一般状态运行等于 foldState）省去，因两边在此是同一 履历 项）。履历 与 二幂 由本契持有供 C5-ORGANS 引用；异或用 C1-LOGIC 的 然异，Nat 判定与截断减法用 C1-NAT 的成员",
       "mdl_stats": { "c_def": 10598, "uses": 98, "inline_total_cost": 3450, "coalesced_total_cost": 10696, "net_savings": 0, "leverage_ratio": "0.32", "earns_leverage": false, "is_terminal": false, "measured": true }
     },
     {
