@@ -73,8 +73,8 @@ fn core7_handles_nested_terms_truncation_and_malformed_dcerts() {
 
 #[test]
 fn core7_renders_classical_wenli_module() {
-    let src = include_str!("../../../wen-li/文理七子.wen");
-    let full = format!("{}\n{}", include_str!("../../../wen-li/文理四律.wen").trim_start_matches('\u{feff}'), "");
+    let src = include_str!("../../../history/wen3-archive/wen-li/文理七子.wen");
+    let full = format!("{}\n{}", include_str!("../../../history/wen3-archive/wen-li/文理四律.wen").trim_start_matches('\u{feff}'), "");
     let _ = full;
     // Smoke test standalone classical Wen snippet using native `体`
     let wen_src = "序。\n型 态 : 体 0 曰 单。\n律 自证 (x : 态) : x = x 证 自反。";

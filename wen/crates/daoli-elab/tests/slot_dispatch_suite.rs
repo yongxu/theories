@@ -312,12 +312,12 @@ fn existing_wen_li_modules_and_self_statement_stay_100_percent_green() {
         .name(String::from("wenli5-existing-wen"))
         .stack_size(16 * 1024 * 1024)
         .spawn(|| {
-            let four_laws = include_str!("../../../wen-li/文理四律.wen");
-            let seven_sons = include_str!("../../../wen-li/文理七子.wen");
-            let naming_tree = include_str!("../../../wen-li/文理名树.wen");
-            let gluing_bundle = include_str!("../../../wen-li/文理合阻.wen");
-            let slot_atlas = include_str!("../../../wen-li/文理多纤.wen");
-            let master = include_str!("../../../wen-li/文理总纲.wen");
+            let four_laws = include_str!("../../../history/wen3-archive/wen-li/文理四律.wen");
+            let seven_sons = include_str!("../../../history/wen3-archive/wen-li/文理七子.wen");
+            let naming_tree = include_str!("../../../history/wen3-archive/wen-li/文理名树.wen");
+            let gluing_bundle = include_str!("../../../history/wen3-archive/wen-li/文理合阻.wen");
+            let slot_atlas = include_str!("../../../history/wen3-archive/wen-li/文理多纤.wen");
+            let master = include_str!("../../../history/wen3-archive/wen-li/文理总纲.wen");
             let self_stmt =
                 include_str!("../../../examples/wen_living_canon/06_wenli_self_statement.wen");
 
