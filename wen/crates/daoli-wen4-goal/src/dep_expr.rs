@@ -1646,24 +1646,6 @@ pub fn is_builtin_carrier(dom: &str) -> bool {
     matches!(dom.trim(), "自然数" | "整数" | "有理" | "然否" | "命题")
 }
 
-/// Statements that read as typed formulas but are kept on the relational skeleton, verbatim
-/// (whitespace removed, final `。` dropped), pending a decision: their written proofs do not prove
-/// the typed statement. Grep for `KEPT_RELATIONAL`.
-pub const KEPT_RELATIONAL: &[&str] = &[
-    // wen/tests/wen4_algebra_yu_corpus/02_comb_causative_shi_ling.wen4 `有步使储尽`: typed, it
-    // says ∀ 军 : 军势, 军.日补 = 0 → ∃ 步 : 自然数, 军.现储 ≤ 步 (true: 步 := 军.现储), but its
-    // proof `由军之日补同零与初储定义，算得存在步使军之现储不逾步` names no premise the tactic
-    // engine knows (E-WEN4-TACTIC-UNKNOWN-PREMISE) and gives no witness.
-    "凡军属军势，若军之日补同零，则有步属自然数使军之现储不逾步",
-];
-
-/// Whether `goal_clause` is on `KEPT_RELATIONAL`.
-pub fn kept_relational(goal_clause: &str) -> bool {
-    let g = clean_ws(goal_clause);
-    let g = g.trim_end_matches('。');
-    KEPT_RELATIONAL.iter().any(|k| *k == g)
-}
-
 /// Detail for an ill-typed statement: the `幂` exponent off `自然数`, or the predicate applied off
 /// its parameters' carriers, when one can be named; otherwise the general case.
 pub fn ill_typed_detail(binders: &[(String, String)], body: &str, reg: &DepRegistry<'_>) -> String {

@@ -33,7 +33,7 @@ use crate::combinator::{
     FocusStack, YuBridgeRecord,
 };
 use crate::dep_expr::{
-    check_zero_denom_literal, ill_typed_detail, is_builtin_carrier, kept_relational,
+    check_zero_denom_literal, ill_typed_detail, is_builtin_carrier,
     lower_dep_fn_def, read_statement, DepAdtCtor, DepAdtInfo, DepFnInfo, DepRecordInfo,
     DepRegistry, StatementReading,
 };
@@ -4302,7 +4302,7 @@ impl Elaborator {
         // statement that is a typed formula is lowered to what it says (and proved); one that
         // is a formula only when carriers are ignored is a type error.
         match self.read_statement_here(binders, body) {
-            StatementReading::Typed(dep_ty) if !kept_relational(goal_clause) => {
+            StatementReading::Typed(dep_ty) => {
                 return self.prove_typed_statement(binders, dep_ty, steps);
             }
             StatementReading::IllTyped => {

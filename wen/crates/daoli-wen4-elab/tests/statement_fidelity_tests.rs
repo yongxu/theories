@@ -13,7 +13,7 @@ use std::fs;
 use std::path::PathBuf;
 
 use daoli_kernel_v2::{verify_dcert_v2, KernelBudget, Level, RoleSlot, Term};
-use daoli_wen4_elab::prelude::{apps, eq_ty, lt_ty, nat, zero, CID_ADD};
+use daoli_wen4_elab::prelude::{apps, eq_ty, lt_ty, nat, zero, CID_ADD, CID_EQ, CID_EXISTS, CID_LE};
 use daoli_wen4_elab::{elaborate_wen4_module, elaborate_wen4_module_with_resolver, MapModuleResolver};
 
 fn lean_compile_0ax(label: &str, idx: usize, thm: &daoli_wen4_elab::elab::VerifiedTheoremArtifact) {
@@ -201,6 +201,34 @@ fn intended_relational_skeleton_still_lowers_as_before() {
     let e = elaborate_wen4_module(rel).unwrap();
     let g = daoli_wen4_goal::decode_wen4_module(rel).unwrap();
     assert_eq!(e.theorems[0].dgoal_v2_bytes, g.all_goal_v2_bytes[0].1);
+}
+
+#[test]
+fn record_projection_witness_closes_typed_existential() {
+    // `有步使储尽` (wen4_algebra_yu_corpus/02) is a typed formula over the declared record 军势:
+    // ∀ 军 : 军势, 军.日补 = 0 → ∃ 步 : 自然数, 军.现储 ≤ 步. It lowers to that statement (not
+    // the relational skeleton) and its proof gives the witness 军之现储.
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let src =
+        fs::read_to_string(root.join("tests/wen4_algebra_yu_corpus/02_comb_causative_shi_ling.wen4")).unwrap();
+    let rep = assert_cross_crate_verified("yu02_shi_ling", &src, 1);
+    let thm = &rep.theorems[0];
+    assert_eq!(thm.name, "有步使储尽");
+    let Term::Pi { role: RoleSlot::Value, cod: prem, .. } = &thm.goal_frame.expected_ty else {
+        panic!("expected ∀ 军, got {:?}", thm.goal_frame.expected_ty)
+    };
+    let Term::Pi { role: RoleSlot::Premise, dom: hyp, cod: concl } = prem.as_ref() else {
+        panic!("expected premise 军之日补同零, got {prem:?}")
+    };
+    assert!(matches!(hyp.collect_app_spine().0, Term::Const(CID_EQ, _)), "{hyp:?}");
+    let (hd, args) = concl.collect_app_spine();
+    assert!(matches!(hd, Term::Const(CID_EXISTS, _)) && args.len() == 2, "{concl:?}");
+    assert_eq!(args[0], &nat(), "witness ranges over 自然数");
+    let Term::Lam { dom, body, .. } = args[1] else { panic!("expected predicate, got {:?}", args[1]) };
+    assert_eq!(dom.as_ref(), &nat());
+    let (le_hd, le_args) = body.collect_app_spine();
+    assert!(matches!(le_hd, Term::Const(CID_LE, _)) && le_args.len() == 2, "{body:?}");
+    assert_eq!(le_args[1], &Term::Var(0), "军之现储 ≤ 步");
 }
 
 #[test]
