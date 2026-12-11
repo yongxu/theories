@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `28` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `27` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `29` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `28` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -895,6 +895,37 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.LivingUnit.stationOuterStepIff' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.LivingUnit.stationOuterStepIff
 
+-- `Dao.Core.LosableUnit` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.LosableUnit.poolLinked' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolLinked
+
+/-- info: 'Dao.Core.LosableUnit.poolBodyIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolBodyIff
+
+/-- info: 'Dao.Core.LosableUnit.poolCore' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolCore
+
+/-- info: 'Dao.Core.LosableUnit.poolRunsForever' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolRunsForever
+
+/-- info: 'Dao.Core.LosableUnit.poolBodyStrict' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolBodyStrict
+
+/-- info: 'Dao.Core.LosableUnit.poolWindowLossy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolWindowLossy
+
+/-- info: 'Dao.Core.LosableUnit.poolGuardLost' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolGuardLost
+
+/-- info: 'Dao.Core.LosableUnit.poolLevels' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolLevels
+
+/-- info: 'Dao.Core.LosableUnit.poolBlindGap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolBlindGap
+
+/-- info: 'Dao.Core.LosableUnit.poolNotAsWhole' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LosableUnit.poolNotAsWhole
+
 -- `Dao.Core.MarginTransfer` (`0`-axiom `Init`-only)
 /-- info: 'Dao.Core.MarginTransfer.noExit' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.MarginTransfer.noExit
@@ -1599,6 +1630,7 @@ run_cmd do
     `Dao.Core.MarginTransfer,
     `Dao.Core.MacroUnit,
     `Dao.Core.LivingUnit,
+    `Dao.Core.LosableUnit,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
