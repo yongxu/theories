@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `25` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `24` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `26` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `25` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `8` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
@@ -855,6 +855,31 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.LandedCatch.seasonEndCore' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.LandedCatch.seasonEndCore
 
+-- `Dao.Core.MarginTransfer` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.MarginTransfer.noExit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.noExit
+
+/-- info: 'Dao.Core.MarginTransfer.reachLiftIffLooksAliveInvariant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.reachLiftIffLooksAliveInvariant
+
+/-- info: 'Dao.Core.MarginTransfer.looksAliveOutNotInvariant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.looksAliveOutNotInvariant
+
+/-- info: 'Dao.Core.MarginTransfer.offsetUsedBreaches' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.offsetUsedBreaches
+
+/-- info: 'Dao.Core.MarginTransfer.blindSafetyLeavesOffset' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.blindSafetyLeavesOffset
+
+/-- info: 'Dao.Core.MarginTransfer.oneShotNothingForgone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.oneShotNothingForgone
+
+/-- info: 'Dao.Core.MarginTransfer.ringsHistoriesApart' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.ringsHistoriesApart
+
+/-- info: 'Dao.Core.MarginTransfer.unreadIffFiberLift' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.MarginTransfer.unreadIffFiberLift
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1488,6 +1513,7 @@ run_cmd do
     `Dao.Core.JointKernel,
     `Dao.Core.Unit,
     `Dao.Core.LandedCatch,
+    `Dao.Core.MarginTransfer,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
