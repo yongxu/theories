@@ -468,6 +468,27 @@ def verify_grammar_v1(grammar: dict) -> None:
         require(code in err_codes, f"mandatory_error_codes missing import code {code}")
         require(f'"{code}"' in loaders[0], f"module_loader.rs does not define import code {code}")
 
+    power = grammar.get("power_form")
+    require(
+        isinstance(power, dict)
+        and power.get("exponent_carrier") == "自然数"
+        and power.get("base_carriers") == ["自然数", "有理"]
+        and power.get("non_nat_exponent_error") == "E-TYPE-MISMATCH"
+        and power.get("shared_identically_by") == ["daoli-wen4-goal", "daoli-wen4-elab"],
+        "power_form must declare a 自然数 exponent over 自然数/有理 bases, rejected otherwise with E-TYPE-MISMATCH",
+    )
+    for crate in power["shared_identically_by"]:
+        dep_src = (crates_dir / crate / "src" / "dep_expr.rs").read_text(encoding="utf-8")
+        require(
+            f"pub fn {power['non_nat_exponent_check']}(" in dep_src,
+            f"{crate}/src/dep_expr.rs lacks the power exponent check {power['non_nat_exponent_check']}",
+        )
+        require(
+            "if let Some(exp_val) = find_nat_lit(exp_s).filter(|&k| k <= 16) {" not in dep_src,
+            f"{crate}/src/dep_expr.rs still restricts 幂 to a literal exponent",
+        )
+    require(power["non_nat_exponent_error"] in err_codes, "mandatory_error_codes missing the power exponent code")
+
     decl04 = next(f for f in grammar["top_level_forms"] if f["id"] == "DECL-04")
     require(
         decl04.get("yu_alias_head") == "立喻曰",

@@ -3766,7 +3766,8 @@ impl Elaborator {
                         || body.contains("分之")
                         || body.contains('负')
                         || body.contains('倒')
-                        || body.contains('除'))));
+                        || body.contains('除')
+                        || body.contains('幂'))));
         if allow_0g {
             let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
             let maybe_dep_ty = {
@@ -3808,6 +3809,20 @@ impl Elaborator {
                     &mut self.budget,
                 )?;
                 return Ok(Some((full_ty, full_proof)));
+            }
+            if body.contains('幂') {
+                let reg = DepRegistry {
+                    records: &dep_recs,
+                    adts: &dep_adts,
+                    dep_fns: &self.dep_fns,
+                    nat_preds: &dep_preds,
+                };
+                if let Some(exp) = crate::dep_expr::find_non_nat_power_exponent(binders, body, &reg) {
+                    return Err(Wen4ElabError::new(
+                        "E-TYPE-MISMATCH",
+                        format!("theorem '{}': exponent '{}' of 幂 is not a 自然数", thm_name, exp),
+                    ));
+                }
             }
         }
 

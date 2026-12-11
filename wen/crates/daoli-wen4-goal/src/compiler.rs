@@ -2431,7 +2431,8 @@ impl GoalCompiler {
                         || body.contains("分之")
                         || body.contains('负')
                         || body.contains('倒')
-                        || body.contains('除'))));
+                        || body.contains('除')
+                        || body.contains('幂'))));
         if allow_0g {
             let (dep_recs, dep_adts, dep_preds) = self.dep_snapshot();
             let reg = DepRegistry {
@@ -2442,6 +2443,14 @@ impl GoalCompiler {
             };
             if let Some(dep_ty) = try_lower_dep_goal(binders, body, &reg) {
                 return Ok(Some(self.wrap_concrete_binders(binders, dep_ty)));
+            }
+            if body.contains('幂') {
+                if let Some(exp) = crate::dep_expr::find_non_nat_power_exponent(binders, body, &reg) {
+                    return Err(Wen4GoalError::new(
+                        "E-TYPE-MISMATCH",
+                        format!("exponent '{}' of 幂 is not a 自然数", exp),
+                    ));
+                }
             }
         }
 

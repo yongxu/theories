@@ -534,20 +534,21 @@ fn parse_dep_term_clean(
     {
         let base_s = &s[..idx];
         let exp_s = strip_outer_quotes(&s[idx + pat.len()..]);
-        if !base_s.is_empty() {
-            if let Some(exp_val) = find_nat_lit(exp_s).filter(|&k| k <= 16) {
+        if !base_s.is_empty() && !exp_s.is_empty() {
+            // The exponent is any `自然数` term (variable, sum, `继…`, numeral). A numeral lowers
+            // to the same `nat_lit` as before; a non-`自然数` exponent does not lower (type error).
+            let exp_t = match find_nat_lit(exp_s).filter(|&k| k <= 16) {
+                Some(exp_val) => Some(nat_lit(exp_val)),
+                None => parse_dep_term_clean(exp_s, locals, reg)
+                    .and_then(|(et, ety)| (ety == nat()).then_some(et)),
+            };
+            if let Some(exp_t) = exp_t {
                 if let Some((bt, bty)) = parse_dep_term_clean(base_s, locals, reg) {
                     if bty == dsrat() {
-                        return Some((
-                            apps(Term::const_simple(CID_SRAT_POW), vec![bt, nat_lit(exp_val)]),
-                            dsrat(),
-                        ));
+                        return Some((apps(Term::const_simple(CID_SRAT_POW), vec![bt, exp_t]), dsrat()));
                     }
                     if bty == nat() {
-                        return Some((
-                            apps(Term::const_simple(CID_DPOW), vec![bt, nat_lit(exp_val)]),
-                            nat(),
-                        ));
+                        return Some((apps(Term::const_simple(CID_DPOW), vec![bt, exp_t]), nat()));
                     }
                 }
             }
@@ -1459,6 +1460,54 @@ pub fn lower_dep_fn_def(
         fn_ty = Term::pi(carrier_slot(pty), pty.clone(), fn_ty);
     }
     Ok(Some((fn_ty, fn_val, String::from(ret_ty_name), ret_ty)))
+}
+
+/// Diagnostic for a goal that did not lower: the first `幂` exponent that is not a `自然数` term
+/// (another carrier, or no term at all; the exponent of `x^n` must be a `自然数`). Quoted exponents are
+/// taken as their balanced `「…」` group; a bare one runs up to the next operator.
+pub fn find_non_nat_power_exponent(
+    binders: &[(String, String)],
+    body: &str,
+    reg: &DepRegistry<'_>,
+) -> Option<String> {
+    let mut locals = Vec::with_capacity(binders.len());
+    for (v, dom) in binders {
+        locals.push((v.clone(), resolve_carrier_term(dom, reg)?));
+    }
+    for (idx, _) in body.match_indices('幂') {
+        let after = &body[idx + '幂'.len_utf8()..];
+        let end = if after.starts_with('「') || after.starts_with('『') {
+            let mut depth = 0usize;
+            let mut close = 0usize;
+            for (i, ch) in after.char_indices() {
+                match ch {
+                    '「' | '『' => depth += 1,
+                    '」' | '』' => {
+                        depth -= 1;
+                        if depth == 0 {
+                            close = i + ch.len_utf8();
+                            break;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            close
+        } else {
+            after
+                .char_indices()
+                .find(|&(_, ch)| ch.is_whitespace() || "益加损减乘除同不严且或则若，。；、幂之「」『』".contains(ch))
+                .map_or(after.len(), |(i, _)| i)
+        };
+        let exp = &after[..end];
+        if exp.is_empty() {
+            continue;
+        }
+        if !matches!(parse_dep_term(exp, &locals, reg), Some((_, ty)) if ty == nat()) {
+            return Some(String::from(exp));
+        }
+    }
+    None
 }
 
 /// Lower a concrete dependent goal `body` under `binders` using Route 0g.

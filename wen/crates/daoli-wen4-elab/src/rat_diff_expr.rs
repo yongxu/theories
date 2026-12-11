@@ -353,7 +353,22 @@ pub(crate) fn whnf_srat_ops(
                     }
                 }
                 if *cid == CID_NAT_REC && args.len() >= 4 {
-                    let major = whnf_srat_ops(env, ctx, args[3], budget)?;
+                    let mut major = whnf_srat_ops(env, ctx, args[3], budget)?;
+                    // A `dadd a b` major (e.g. the exponent of `x^(n + k)`) is exposed as
+                    // `succ (dadd a c)` / `a` when `b` is `succ c` / `0`; a stuck `a` replaces the
+                    // major so that `x^(n + 0)` and `x^n` normalise to the same atom.
+                    if let Some(m) = whnf_dadd_major(env, ctx, &major, budget)? {
+                        let (mh, _) = m.collect_app_spine();
+                        if !matches!(mh, Term::Const(CID_ZERO | CID_SUCC, _)) {
+                            let mut next = apps(hd.clone(), vec![args[0].clone(), args[1].clone(), args[2].clone(), m]);
+                            for extra in &args[4..] {
+                                next = Term::app(next, (*extra).clone());
+                            }
+                            cur = next;
+                            continue;
+                        }
+                        major = m;
+                    }
                     let (mh, margs) = major.collect_app_spine();
                     if matches!(mh, Term::Const(CID_ZERO, _)) && margs.is_empty() {
                         let mut next = args[1].clone();
@@ -402,6 +417,31 @@ pub(crate) fn whnf_srat_ops(
         }
     }
     Ok(cur)
+}
+
+/// `dadd a b` with `b` reducing to `0` / `succ c` is definitionally `a` / `succ (dadd a c)`
+/// (`dadd` recurses on its right argument); `None` when `t` is not such a `dadd`.
+fn whnf_dadd_major(
+    env: &Env,
+    ctx: &[LocalEntry],
+    t: &Term,
+    budget: &mut KernelBudget,
+) -> Result<Option<Term>, Wen4ElabError> {
+    let (hd, args) = t.collect_app_spine();
+    let (Term::Const(CID_ADD, _), [a, b]) = (hd, args.as_slice()) else {
+        return Ok(None);
+    };
+    let b = whnf_srat_ops(env, ctx, b, budget)?;
+    let b = whnf_dadd_major(env, ctx, &b, budget)?.unwrap_or(b);
+    let (bh, bargs) = b.collect_app_spine();
+    match (bh, bargs.as_slice()) {
+        (Term::Const(CID_ZERO, _), []) => {
+            let a = whnf_srat_ops(env, ctx, a, budget)?;
+            Ok(Some(whnf_dadd_major(env, ctx, &a, budget)?.unwrap_or(a)))
+        }
+        (Term::Const(CID_SUCC, _), [c]) => Ok(Some(succ(add_nat((*a).clone(), (*c).clone())))),
+        _ => Ok(None),
+    }
 }
 
 fn deq_dsrat_trans(x: Term, y: Term, z: Term, h1: Term, h2: Term) -> Term {
