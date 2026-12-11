@@ -149,6 +149,10 @@ const TR: u32 = 30;
 const LEAF: u32 = 31;
 const NODE: u32 = 32;
 const TR_REC: u32 = 33;
+const Q: u32 = 34;
+const QZ: u32 = 35;
+const QN: u32 = 36;
+const Q_REC: u32 = 37;
 const LEN: u32 = 40;
 const MAP: u32 = 41;
 const PLEN: u32 = 42;
@@ -418,6 +422,35 @@ fn env() -> Env {
         ),
     );
 
+    // Q : Nat -> Nat -> Type,
+    // Q.n : (m n : Nat) -> (f : (b1 : Nat) -> (b2 : Vec Nat m) -> Q b1 n) -> Q zero (succ n)
+    add(
+        &mut e,
+        ind(
+            Q,
+            "Q",
+            0,
+            0,
+            arr(nat(), arr(nat(), ty())),
+            vec![
+                (QZ, "Q.z", ap(k(Q), vec![zero(), zero()])),
+                (
+                    QN,
+                    "Q.n",
+                    pi(
+                        "m",
+                        nat(),
+                        pi(
+                            "n",
+                            nat(),
+                            pi("f", q_field_ty(), ap(k(Q), vec![zero(), succ(v("n"))])),
+                        ),
+                    ),
+                ),
+            ],
+            Q_REC,
+        ),
+    );
     // len : (A : Type) -> (n : Nat) -> Vec A n -> Nat
     add(
         &mut e,
@@ -689,6 +722,15 @@ fn env() -> Env {
     e
 }
 
+/// `(b1 : Nat) -> (b2 : Vec Nat m) -> Q b1 n`
+fn q_field_ty() -> N {
+    pi(
+        "b1",
+        nat(),
+        pi("b2", vec_(nat(), v("m")), ap(k(Q), vec![v("b1"), v("n")])),
+    )
+}
+
 fn g_ty() -> N {
     pi("m", nat(), arr(pi("b", vec_(nat(), v("m")), nat()), nat()))
 }
@@ -769,11 +811,11 @@ fn a_vec_reduct_ih_index() {
     let e = env();
     let c = ctx_a();
     let got = whnf(&e, &c, &redex_a());
-    // Defect: the IH index `n` is left as the de Bruijn variable 0 of the outer
-    // context, which here is `v` itself: `Vec.rec A M z s v v`.
-    assert_eq!(got, c.tm(&reduct_a(v("v"))), "kernel reduct: {got:?}");
-    assert_ne!(got, c.tm(&reduct_a(v("n"))));
-    assert!(!defeq(&e, &c, &redex_a(), &reduct_a(v("n"))));
+    // Before the fix the IH index `n` was left as the de Bruijn variable 0 of the
+    // outer context, which here is `v` itself: `Vec.rec A M z s v v`.
+    assert_eq!(got, c.tm(&reduct_a(v("n"))), "kernel reduct: {got:?}");
+    assert!(defeq(&e, &c, &redex_a(), &reduct_a(v("n"))));
+    assert!(!defeq(&e, &c, &redex_a(), &reduct_a(v("v"))));
 }
 
 fn len_cons_stmt(rhs_inner: N) -> N {
@@ -826,14 +868,14 @@ fn len_cons_proof() -> N {
 #[test]
 fn a_len_cons_by_refl() {
     let e = env();
-    // True: len (cons a v) = succ (len v). Defect: rejected.
+    // True: len (cons a v) = succ (len v). Rejected before the fix.
     let r = try_thm(
         &e,
         60,
         len_cons_stmt(succ(ap(k(LEN), vec![v("A"), v("n"), v("v")]))),
         len_cons_proof(),
     );
-    assert!(r.is_err(), "len_cons unexpectedly accepted");
+    assert!(r.is_ok(), "{r:?}");
     // Closed instances compute (the IH is unstuck there, its index is never looked at).
     let c = Ctx::new(&[]);
     let one_vec = cons(nat(), zero(), zero(), nil(nat()));
@@ -896,8 +938,9 @@ fn a_map_cons_by_refl() {
         kl(REFL, Level::one()),
         vec![vec_(v("B"), succ(v("n"))), lhs],
     ));
-    // True; defect: rejected.
-    assert!(try_thm(&e, 61, stmt, proof).is_err());
+    // True; rejected before the fix.
+    let r = try_thm(&e, 61, stmt, proof);
+    assert!(r.is_ok(), "{r:?}");
 }
 
 // ---------------------------------------------------------------------------
@@ -987,13 +1030,15 @@ fn b_path_reduct_ih_indices() {
     let e = env();
     let c = ctx_b();
     let got = whnf(&e, &c, &redex_b());
-    // Defect: indices `(b, c)` come out as `(a, p)`. First index: round `h` lowers it
-    // onto the slot meant for `c`, round `c` puts `c` (outer var 2) there, round `b`
-    // then hits that inserted var and puts `b` (outer var 3), and round `a` hits that
-    // and puts `a`. Second index: lowered to 0 by round `h`, then never touched, so it
-    // is the outer variable 0, `p`.
-    assert_eq!(got, c.tm(&reduct_b(v("a"), v("p"))), "kernel reduct: {got:?}");
-    assert!(!defeq(&e, &c, &redex_b(), &reduct_b(v("b"), v("c"))));
+    // Before the fix the indices `(b, c)` came out as `(a, p)`. First index: round `h`
+    // lowered it onto the slot meant for `c`, round `c` put `c` (outer var 2) there,
+    // round `b` then hit that inserted var and put `b` (outer var 3), and round `a` hit
+    // that and put `a`. Second index: lowered to 0 by round `h`, then never touched, so
+    // it was the outer variable 0, `p`.
+    assert_eq!(got, c.tm(&reduct_b(v("b"), v("c"))), "kernel reduct: {got:?}");
+    assert!(defeq(&e, &c, &redex_b(), &reduct_b(v("b"), v("c"))));
+    assert!(!defeq(&e, &c, &redex_b(), &reduct_b(v("a"), v("p"))));
+    assert!(!defeq(&e, &c, &redex_b(), &reduct_b(v("c"), v("b"))));
 }
 
 fn plen_step_stmt(rhs: N) -> N {
@@ -1066,12 +1111,12 @@ fn b_plen_step_by_refl() {
         plen_step_stmt(succ(ap(k(PLEN), vec![v("b"), v("c"), v("p")]))),
         plen_step_proof(),
     );
-    // True; defect: rejected.
-    assert!(r.is_err());
+    // True; rejected before the fix.
+    assert!(r.is_ok(), "{r:?}");
 }
 
 /// Large elimination: `PT a c (step a b c h p)` computes to `PT b c p`, so the
-/// identity is a function between them. Defect: rejected.
+/// identity is a function between them. Rejected before the fix.
 #[test]
 fn b_large_elim_coercion() {
     let e = env();
@@ -1125,7 +1170,7 @@ fn b_large_elim_coercion() {
     );
     let mut e2 = e.clone();
     let r = e2.add_decl(def(63, "coe", stmt, proof), &mut budget());
-    assert!(r.is_err());
+    assert!(r.is_ok(), "{r:?}");
 }
 
 // ---------------------------------------------------------------------------
@@ -1197,12 +1242,15 @@ fn c_tree_reduct_ih_binder_and_index() {
     let e = env();
     let c = ctx_c();
     let got = whnf(&e, &c, &redex_c());
-    // Defect, two parts:
-    // - the IH lambda's domain `Vec Nat m` comes out as `Vec Nat f` (outer var 0 left in place);
-    // - the IH index `n` is substituted without the shift past the inner binder `b`, so it is
-    //   captured one level off and reads as `f`.
-    assert_eq!(got, c.tm(&reduct_c(v("f"), v("f"))), "kernel reduct: {got:?}");
-    assert!(!defeq(&e, &c, &redex_c(), &reduct_c(v("m"), v("n"))));
+    // Before the fix, two parts went wrong:
+    // - the IH lambda's domain `Vec Nat m` came out as `Vec Nat f` (outer var 0 left in place);
+    // - the IH index `n` was substituted without the shift past the inner binder `b`, so it
+    //   was captured one level off and read as `f`.
+    assert_eq!(got, c.tm(&reduct_c(v("m"), v("n"))), "kernel reduct: {got:?}");
+    assert!(defeq(&e, &c, &redex_c(), &reduct_c(v("m"), v("n"))));
+    assert!(!defeq(&e, &c, &redex_c(), &reduct_c(v("f"), v("f"))));
+    assert!(!defeq(&e, &c, &redex_c(), &reduct_c(v("n"), v("n"))));
+    assert!(!defeq(&e, &c, &redex_c(), &reduct_c(v("m"), v("m"))));
 }
 
 fn tsz_node_stmt(rhs: N) -> N {
@@ -1269,38 +1317,68 @@ fn tsz_node_rhs(g_first: N) -> N {
 #[test]
 fn c_tsz_node_by_refl() {
     let e = env();
-    // True; defect: rejected.
-    assert!(try_thm(&e, 64, tsz_node_stmt(tsz_node_rhs(v("m"))), tsz_node_proof()).is_err());
+    // True; rejected before the fix.
+    let r = try_thm(&e, 64, tsz_node_stmt(tsz_node_rhs(v("m"))), tsz_node_proof());
+    assert!(r.is_ok(), "{r:?}");
 }
 
 // ---------------------------------------------------------------------------
 // Step 2: attempts to make the defect accept something false
 // ---------------------------------------------------------------------------
 
-/// False equations over the same families are rejected.
+/// False equations over the same families are rejected: each statement is well-typed
+/// and only its refl proof fails (a type mismatch at the closed-term check).
 #[test]
 fn x_false_equations_rejected() {
     let e = env();
+    let mismatch = |r: Result<(), KernelErrorV2>| {
+        assert!(
+            matches!(&r, Err(KernelErrorV2::TypeMismatch { detail }) if detail == "closed term type mismatch"),
+            "{r:?}"
+        )
+    };
     // len (cons a v) = len v
-    assert!(try_thm(
+    mismatch(try_thm(
         &e,
         70,
         len_cons_stmt(ap(k(LEN), vec![v("A"), v("n"), v("v")])),
-        len_cons_proof()
-    )
-    .is_err());
+        len_cons_proof(),
+    ));
     // plen (step a b c h p) = plen p
-    assert!(try_thm(
+    mismatch(try_thm(
         &e,
         71,
         plen_step_stmt(ap(k(PLEN), vec![v("b"), v("c"), v("p")])),
-        plen_step_proof()
+        plen_step_proof(),
+    ));
+    // plen (step ..) = zero
+    mismatch(try_thm(&e, 72, plen_step_stmt(zero()), plen_step_proof()));
+    // tsz G (node m n f) = G m (fun b => zero)
+    mismatch(try_thm(
+        &e,
+        73,
+        tsz_node_stmt(ap(v("G"), vec![v("m"), lam("b", vec_(nat(), v("m")), zero())])),
+        tsz_node_proof(),
+    ));
+    // tsz G (node m n f) = G m (fun b => tsz G n (f b)) with a different index on the IH
+    // is not even expressible: `tsz G zero (f b)` is ill-typed (statement rejected).
+    assert!(try_thm(
+        &e,
+        74,
+        tsz_node_stmt(ap(
+            v("G"),
+            vec![
+                v("m"),
+                lam(
+                    "b",
+                    vec_(nat(), v("m")),
+                    ap(k(TSZ), vec![v("G"), zero(), ap(v("f"), vec![v("b")])]),
+                ),
+            ],
+        )),
+        tsz_node_proof(),
     )
     .is_err());
-    // tsz (node m n f) = G n (...)   (n in place of m)
-    assert!(try_thm(&e, 72, tsz_node_stmt(tsz_node_rhs(v("n"))), tsz_node_proof()).is_err());
-    // plen (step ..) = zero
-    assert!(try_thm(&e, 73, plen_step_stmt(zero()), plen_step_proof()).is_err());
 }
 
 /// "Same type" capture: put a `Nat` variable `z` innermost so the leftover outer
@@ -1335,7 +1413,9 @@ fn x_same_type_capture() {
         )
     };
     let got = whnf(&e, &c, &redex);
-    assert_eq!(got, c.tm(&red(v("b"), v("z"))), "kernel reduct: {got:?}");
+    // Before the fix: `red(b, z)`, the captured `z` in the second index.
+    assert_eq!(got, c.tm(&red(v("b"), v("b"))), "kernel reduct: {got:?}");
+    assert!(!defeq(&e, &c, &redex, &red(v("b"), v("z"))));
     // The wrong IH, written as a user term, does not type-check.
     let user_ih = path_rec(vec![v("M"), v("mr"), v("ms"), v("b"), v("z"), v("q")]);
     assert!(infer_type_with_ctx(&e, &c.entries, &c.tm(&user_ih), &mut budget()).is_err());
@@ -1398,6 +1478,91 @@ fn j_decl() -> DeclInputV2 {
 fn x_positivity_reads_defective_reduct() {
     let mut e = env();
     let r = e.add_decl(j_decl(), &mut budget());
-    // Defect: accepted (the occurrence of `J` was dropped with the wrong index).
-    assert!(r.is_ok(), "{r:?}");
+    // Accepted before the fix (the occurrence of `J` was dropped with the wrong index).
+    assert!(
+        matches!(r, Err(KernelErrorV2::NonPositiveInductive { ind_id: 80, ctor_id: 81 })),
+        "{r:?}"
+    );
+}
+
+/// Two inner binders: the second binder's domain depends on an earlier field, and the
+/// IH indices mix an inner binder (`b1`) with an earlier field (`n`).
+#[test]
+fn c2_two_inner_binders() {
+    let e = env();
+    let c = Ctx::new(&[
+        ("M", pi("x", nat(), pi("y", nat(), arr(ap(k(Q), vec![v("x"), v("y")]), ty())))),
+        ("mz", ap(v("M"), vec![zero(), zero(), k(QZ)])),
+        (
+            "mq",
+            pi(
+                "m",
+                nat(),
+                pi(
+                    "n",
+                    nat(),
+                    pi(
+                        "f",
+                        q_field_ty(),
+                        arr(
+                            pi(
+                                "b1",
+                                nat(),
+                                pi(
+                                    "b2",
+                                    vec_(nat(), v("m")),
+                                    ap(
+                                        v("M"),
+                                        vec![v("b1"), v("n"), ap(v("f"), vec![v("b1"), v("b2")])],
+                                    ),
+                                ),
+                            ),
+                            ap(
+                                v("M"),
+                                vec![zero(), succ(v("n")), ap(k(QN), vec![v("m"), v("n"), v("f")])],
+                            ),
+                        ),
+                    ),
+                ),
+            ),
+        ),
+        ("m", nat()),
+        ("n", nat()),
+        ("f", q_field_ty()),
+    ]);
+    let qrec = |args: Vec<N>| ap(kl(Q_REC, Level::one()), args);
+    let redex = qrec(vec![
+        v("M"),
+        v("mz"),
+        v("mq"),
+        zero(),
+        succ(v("n")),
+        ap(k(QN), vec![v("m"), v("n"), v("f")]),
+    ]);
+    let expected = ap(
+        v("mq"),
+        vec![
+            v("m"),
+            v("n"),
+            v("f"),
+            lam(
+                "b1",
+                nat(),
+                lam(
+                    "b2",
+                    vec_(nat(), v("m")),
+                    qrec(vec![
+                        v("M"),
+                        v("mz"),
+                        v("mq"),
+                        v("b1"),
+                        v("n"),
+                        ap(v("f"), vec![v("b1"), v("b2")]),
+                    ]),
+                ),
+            ),
+        ],
+    );
+    let got = whnf(&e, &c, &redex);
+    assert_eq!(got, c.tm(&expected), "kernel reduct: {got:?}");
 }
