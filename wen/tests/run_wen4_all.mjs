@@ -225,6 +225,21 @@ const steps = [
     extraEnv: { RUSTFLAGS: "-D warnings", CARGO_BUILD_JOBS: "2" },
   },
   {
+    // Who consumes each Wen artefact (KERNEL-0-PLAN step 0.3): fails if an artefact some consumer
+    // uses is reported unused, or if a check registered outside these gates lost a file.
+    name: "retirement-inventory",
+    cmd: py,
+    args: [
+      "-B",
+      "-O",
+      "wen/scripts/retirement_inventory.py",
+      "--check",
+      "--oracles",
+      "wen/spec/gate_oracles.json",
+      "--with-tests",
+    ],
+  },
+  {
     // Wen <-> Dao bridges: regenerate the native export (cargo), compile the bridges against the
     // built formal/ Dao library read-only (Lean), compare the committed ledger.
     name: "wen-bridges-verify",
