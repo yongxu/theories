@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# check_ask_again.sh [--with-action | --with-memory] [existing Dao.Core build directory]
+# check_ask_again.sh [--with-action | --with-memory | --with-trial] [existing Dao.Core build directory]
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$src/../../.." && pwd)
 cd "$root/formal"
 action=false
 memory=false
+trial=false
 case "${1:-}" in
   --with-action) action=true; shift ;;
   --with-memory) action=true; memory=true; shift ;;
+  --with-trial) action=true; memory=true; trial=true; shift ;;
 esac
 build=${1:-"$PWD/.lake/build/lib/lean"}
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/ask-again.XXXXXXXX")
@@ -27,6 +29,9 @@ if [[ "$action" == true ]]; then
 fi
 if [[ "$memory" == true ]]; then
   units+=(RememberLook)
+fi
+if [[ "$trial" == true ]]; then
+  units+=(ChooseTrial)
 fi
 for m in "${units[@]}"; do
   if [[ -f "$src/$m.lean" ]]; then
@@ -50,4 +55,8 @@ fi
 if [[ "$memory" == true ]]; then
   test "$(grep -c '^#print axioms ' "$tmp/RememberLook.lean")" -eq 14
   test "$(grep -c 'does not depend on any axioms' "$tmp/RememberLook.log")" -eq 14
+fi
+if [[ "$trial" == true ]]; then
+  test "$(grep -c '^#print axioms ' "$tmp/ChooseTrial.lean")" -eq 13
+  test "$(grep -c 'does not depend on any axioms' "$tmp/ChooseTrial.log")" -eq 13
 fi
