@@ -23,6 +23,11 @@ if [[ -z ${RETURN_TRACE_LIB:-} ]]; then
   done
 fi
 compile ReturnTrace
+compile ReturnMeeting
+compile ReturnHistory
+cat "$tmp/ReturnHistory.log"
+test "$(grep -c 'does not depend on any axioms' "$tmp/ReturnHistory.log")" = 14
+if grep -q 'depends on axioms:' "$tmp/ReturnHistory.log"; then exit 1; fi
 cat "$tmp/ReturnTrace.log"
 test "$(grep -c 'does not depend on any axioms' "$tmp/ReturnTrace.log")" = 17
 if grep -q 'depends on axioms:' "$tmp/ReturnTrace.log"; then exit 1; fi
@@ -32,4 +37,4 @@ awk '/^<script id="records" type="text\/plain">$/ {copy=1; next}
      /^<\/script>$/ {copy=0}
      copy {print}' "$here/return-trace.zh.html" > "$tmp/page"
 diff -u "$tmp/rows" "$tmp/page"
-echo 'ReturnTrace: 17 axiom reports clean. All 36 embedded states match Lean.'
+echo 'ReturnTrace and ReturnHistory passed 17 and 14 axiom checks. All 36 embedded states match Lean.'
