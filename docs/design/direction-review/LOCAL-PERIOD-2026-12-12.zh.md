@@ -82,7 +82,9 @@ $$
 
 **原先半径四的反例正好能供给一次又一次。** 把上表的 **00001** 循环送给同一装置，无论哪一拍开始，哪边先工作，都有一对合用提示在启动后至迟第 18 拍起头，第 19 拍读完。[逐一核对五个启动位置和两种起相](SharedCue.lean#L277)，每隔二十拍启动就能一直给出保证。维持这列脉冲仍用到了外部改写。
 
-**连成功时的全程都一样，能认定靠的是读路吗？** 保留亮点、搬运和实际磨痕，把左路固定接到右边，右路固定接到左边。它从两种起相都能[一直运行](SharedCue.lean#L293)。从同一个就绪状态开始，原装置与固定接线的工作线、门和全部路痕逐拍相同，[当且仅当原装置首次就走对](SharedCue.lean#L345)。首次走错再恢复，才留下一段这副固定接线重现不了的经过。若要辨认谁在读路，还可以保留通行、单断读路，给两种解释同样的提示。上面的一批限制只约束原有重试办法，换接法就要另算。
+**连成功时的全程都一样，能认定靠的是读路吗？** 保留亮点、搬运和实际磨痕，把左路固定接到右边，右路固定接到左边。它从两种起相都能[一直运行](SharedCue.lean#L293)。从同一个就绪状态开始，原装置与固定接线的工作线、门和全部路痕逐拍相同，[当且仅当原装置首次就走对](SharedCue.lean#L345)。首次走错再恢复，才留下一段这副固定接线重现不了的经过。上面的一批限制只约束原有重试办法，换接法就要另算。
+
+**把重试也记全仍分不开。** 给转向开关[三种记忆状态](encounter-reference/routing/README.zh.md)，它就能不读路地重现任意次失败和恢复。两种状态连每拍右门的开闭都答不全。若只对调磨痕读线，第三拍就能分开。若接头也改变提示，[要核对两台开关实际听见什么](encounter-reference/routing/README.zh.md#pair)。
 
 <a id="total"></a>
 ## 若还要同时问整条线
@@ -109,4 +111,4 @@ $$
 <a id="check"></a>
 ## 复核
 
-在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[接手和固定接线的十项检查](SharedCue.lean)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。
+在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[接手和固定接线的十项检查](SharedCue.lean)与[三态替代及换线的十一项检查](RouteMemory.lean)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。
