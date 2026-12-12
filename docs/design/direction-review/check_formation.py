@@ -178,6 +178,66 @@ def decision(plan, q):
     return tuple(F(v, total) for v in (names, later, agreement))
 
 
+def records(cols):
+    """Enumerate physical schedules and compute each confusion table independently."""
+    menu = {c for c in product(BITS, repeat=4) if c[3] <= c[2] <= c[0]}
+
+    def through(end):
+        return {c for (_, t), c in cols.items() if t <= end}
+
+    equal(through(9), menu)
+    equal(set(cols.values()), menu)
+    a, b, u, v, z, alt = (cols[x] for x in ((2, 5), (5, 9), (4, 5), (3, 5), (6, 9), (5, 8)))
+    equal(alt, tuple(1-x for x in u))
+    four = frozenset((a, b, v, z))
+    q = F(1, 4)
+    pairs = {(x, y): decision((x, y, y), q) for x, y in product(menu, repeat=2)}
+    for task, pair, limit in [(0, (a, b), F(9, 16)), (2, (z, v), F(11, 16))]:
+        equal(max(scores[task] for scores in pairs.values()), limit)
+        equal({k for k, scores in pairs.items() if scores[task] == limit}, {pair, pair[::-1]})
+
+    def send(plan, i, e=0, f=0):
+        received = plan[0][i] ^ e
+        return received, plan[1+received][i] ^ f
+
+    maps, tables = {}, {}
+    for plan in product(menu, repeat=3):
+        decode = {send(plan, i): i for i in range(4)}
+        if len(decode) != 4:
+            continue
+        to = tuple(decode[send(plan, i, 1, 1)] for i in range(4))
+        confusion = [[0]*4 for _ in range(4)]
+        for i in range(4):
+            for e, f in WORDS:
+                j = decode[send(plan, i, e, f)]
+                confusion[i][j] += 3**(2-e-f)
+            equal(confusion[i], [9 if j == i else 1 if j == to[i] else 3 for j in range(4)])
+        maps[plan] = to
+        tables[plan] = confusion
+        n = sum(len({plan[1+x][i] for i in range(4) if plan[0][i] != x}) == 1 for x in BITS)
+        equal(n+len(set(to)), 4)
+    equal(len(maps), 16)
+    classes = set(maps.values())
+    equal(Counter(len(set(m)) for m in classes), {2: 4, 3: 6, 4: 1})
+    equal([p for p in maps if set(p) <= through(7)], [(a, v, u)])
+    equal([p for p in maps if set(p) <= four & through(8)], [])
+    for n in range(9):
+        for chosen in combinations(menu, n):
+            have = set(chosen)
+            equal({m for p, m in maps.items() if set(p) <= have} == classes,
+                  four <= have and (u in have or alt in have))
+
+    def singleton(plan, m):
+        return F(sum(max(row[m], sum(row)-row[m]) for row in zip(*tables[plan])), 64)
+
+    left, right = (a, v, z), (a, v, alt)
+    equal([send(left, i) for i in range(4)], [send(right, i) for i in range(4)])
+    equal([maps[left], maps[right]], [(3, 3, 0, 0), (3, 3, 1, 1)])
+    equal([singleton(left, i) for i in (0, 1)], [F(13, 16), F(3, 4)])
+    equal([singleton(right, i) for i in (0, 1)], [F(3, 4), F(13, 16)])
+    print('Menus: 8 columns, 64 pairs, 16 identifying trees, 11 classes, 256 subsets')
+
+
 def inference(cols):
     first, broad, single, late, other = (cols[x] for x in ((2,5),(3,5),(4,5),(5,9),(6,9)))
     # Superset of feasible columns at any time. It forbids a specific balanced split.
@@ -190,6 +250,8 @@ def inference(cols):
         parity, mid = full+q*q, (u+full+q*q)/2
         equal(decision((first, late, late), q), (full, u, parity))
         equal(decision((first, broad, single), q), (full, mid, mid))
+        equal(decision((first, broad, other), q), (full, mid, mid))
+        equal(decision((first, broad, cols[5, 8]), q), (full, mid, mid))
         x, _, y = decision((other, broad, broad), q)
         equal((x, y), (limited, mid))
         fixed = []
@@ -365,7 +427,9 @@ def turns():
 
 
 if __name__ == '__main__':
-    inference(replay())
+    data = replay()
+    records(data)
+    inference(data)
     three_levels()
     quantum()
     corners()

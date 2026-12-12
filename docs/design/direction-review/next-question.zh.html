@@ -116,8 +116,22 @@ td small,th small{display:block;font-weight:400;color:var(--sub);font-size:.80re
 fieldset{border:none;padding:0;min-width:0}
 legend{padding:0}
 footer{padding:1.7rem 0 3rem}
+.pickers{margin:0 0 1rem}
+.pickers select{font:inherit;min-height:44px;color:var(--ink);background:var(--ghost);
+  width:100%;margin-top:.26rem;padding:.34rem .72rem;border:1px solid var(--line);border-radius:8px}
+.pickers select:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+#laterUse{table-layout:fixed}
+#laterUse td{white-space:normal}
+#laterUse td b{color:var(--rust);font-weight:600;background:var(--clay)}
+#laterUse td strong{font-size:1.07em}
+#laterUse tbody tr:last-child th{color:var(--teal);font-weight:600}
+#laterUse caption{padding:.6rem 0}
+#laterUse tr:nth-child(2) td{white-space:normal;word-spacing:.2rem}
 @media(max-width:810px){
  .split{grid-template-columns:1fr;gap:.4rem}
+ #transfer .qrow{display:block}
+ #transfer .outcome{margin-top:.4rem}
+ #transfer .outcome button{flex:1 0 41%}
  .split figure{width:min(100%,32rem);margin:auto}
  .qrow>div{justify-content:flex-start}
 }
@@ -129,6 +143,7 @@ footer{padding:1.7rem 0 3rem}
  section{padding-block:1.65rem}
  .controls{gap:1rem}
  .samples.switch{display:grid;grid-template-columns:repeat(3,1fr)}
+ .samples.switch button:first-child{grid-column:span 3}
  .samples.lane{display:grid;grid-template-columns:1fr 1fr}
  .samples.lane button:nth-child(-n+2){grid-column:span 2}
  .trace{--tag:3.3rem;--cell:2.05rem}
@@ -149,7 +164,9 @@ footer{padding:1.7rem 0 3rem}
  .verdict{padding:.87rem}
 }
 @media(max-width:375px){
- .controls{grid-template-columns:1fr;gap:.65rem}
+ .controls:not(.pickers){grid-template-columns:1fr;gap:.65rem}
+ .pickers{gap:.65rem}
+ #laterUse td strong{font-size:1em}
  table{font-size:.81rem}
 }
 @media(pointer:coarse){button,input[type=range]{min-height:44px}}
@@ -159,7 +176,7 @@ footer{padding:1.7rem 0 3rem}
 <body>
 <nav aria-label="页内导航">
   <strong>生成与交接</strong>
-  <div class="row jump"><a href="#history">看一次</a><a href="#meaning">问两次</a><a href="#boundary">换问题</a></div>
+  <div class="row jump"><a href="#history">看一次</a><a href="#meaning">问两次</a><a href="#boundary">换问题</a><a href="#transfer">能交接吗</a></div>
   <a href="THE-SECOND-QUESTION-2026-12-12.zh.md">回到论证 ↗</a>
 </nav>
 <main>
@@ -182,6 +199,7 @@ footer{padding:1.7rem 0 3rem}
       <button type="button" data-probe="A">A　2·5</button>
       <button type="button" data-probe="V">V　3·5</button>
       <button type="button" data-probe="U">U　4·5</button>
+      <button type="button" data-probe="X">Ū　5·8</button>
       <button type="button" data-probe="B">B　5·9</button>
       <button type="button" data-probe="Z">Z　6·9</button>
     </div>
@@ -195,7 +213,7 @@ footer{padding:1.7rem 0 3rem}
     <figure>
       <div class="trace" id="trace" role="img" aria-label="从第 0 拍到第 12 拍的轨迹"></div>
       <div class="read" aria-live="polite"><strong id="code"></strong><div><p id="readout"></p><p class="small" id="condition"></p></div></div>
-      <figcaption>数字依次为再接触、读数的拍数。每拍先读再更新。切到内部提示就换了读口，后两节的取证仍只读运行灯。</figcaption>
+      <figcaption>数字依次为再接触、读数的拍数。每拍先读再更新。切到内部提示就换了读口，后面的取证仍只读运行灯。</figcaption>
     </figure>
     <details><summary>每一行的亮暗从哪里来？</summary>
       <p>每个亮点给左右距离 1、2 的四格各一票，至少两票才亮。每次接触取走提示线在 1、2 的亮点。R 在原口耗尽后反读 0，D 另取两拍前的 −1，H 留下第一点等第二点，P 让两点经过同一条附线。</p>
@@ -267,6 +285,41 @@ footer{padding:1.7rem 0 3rem}
     </details>
   </div>
 </section>
+<section id="transfer">
+  <div class="kicker">04　带着记录换一个问题</div>
+  <h2>三项都打平，还有哪种区别没保住？</h2>
+  <p class="lead">甲乙各有两次机会。每套问法依次写第一问、暗后问什么、亮后问什么。Ū 是第 5 拍再接触、第 8 拍读灯，正好得到与 U 相反的亮暗。两次误读相互独立，出错概率相同。四种来历依然等可能。</p>
+  <div class="box">
+    <div class="controls pickers">
+      <label>甲的问法<select id="leftRule"></select></label>
+      <label>乙的问法<select id="rightRule"></select></label>
+    </div>
+    <div class="row qrow">
+      <label>每份独立误读率 <output for="qRecord"></output><input id="qRecord" type="range" min="0" max="50" step=".1" value="25"></label>
+      <div class="outcome" role="group" aria-label="单独辨认哪一种来历">
+        <button type="button" data-origin="R" aria-pressed="true">是 R 吗</button>
+        <button type="button" data-origin="D">是 D 吗</button>
+        <button type="button" data-origin="H">是 H 吗</button>
+        <button type="button" data-origin="P">是 P 吗</button>
+      </div>
+    </div>
+    <table id="laterUse">
+      <caption>前两行都按 R 反读、D 延读、H 留住、P 经过的顺序列出</caption>
+      <thead><tr><th scope="col">原始记录与用途</th><th scope="col">甲</th><th scope="col">乙</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="verdict" id="conversion" aria-live="polite">
+      <h3 id="canTrade"></h3>
+      <p id="whyTrade"></p>
+      <p id="whyOne"></p>
+    </div>
+    <details><summary>为什么要故意读反两次？</summary>
+      <p>先把第一次答案颠倒，用这个颠倒后的答案决定第二问，再把第二次答案也颠倒。最后照无误读时的字去认名字。例如，甲依次问 A、暗后 V、亮后 Z。如果来历是 H，第一次本应暗却收到亮，便去问 Z，本来暗又收到亮。照无误读时的读法，亮亮会认成 R。</p>
+      <p>在误读率大于 0、小于 50% 时，这个名字恰是四个里最不可能报出的。最可能报出的是本名，另外两种一样可能。考察任意随机加工，能保持各个来历的最高概率，就必须按本名逐一改写。因而最不可能报出的名字也要逐一相同。</p>
+      <p>由运行灯得到的 16 套问法都在选单中，按这四个名字可以分成 11 类。换一种用途，有时同分，有时胜负分明。是否能转换，要看四种来历下每个收条的概率能否同时复现。<a href="THE-SECOND-QUESTION-2026-12-12.zh.md#menu">核对充要条件</a></p>
+    </details>
+  </div>
+</section>
 </main>
 <footer><span>整数线上的可重复试验 · 2026 年 12 月 12 日</span>
 <div class="row"><a href="THE-SECOND-QUESTION-2026-12-12.zh.md#check">复算与条件</a>
@@ -279,7 +332,7 @@ const show = (id,text) => { get(id).textContent=text; };
 const fmt = (x,n=3) => Number((100*x).toFixed(n))+'%';
 const names = ['反读','延读','留住','经过'];
 const labels = ['R','D','H','P'];
-const probes = {C:[1,5],A:[2,5],V:[3,5],U:[4,5],B:[5,9],Z:[6,9]};
+const probes = {C:[1,5],A:[2,5],V:[3,5],U:[4,5],B:[5,9],Z:[6,9],X:[5,8]};
 const choose = (sel,key,value) => all(sel).forEach(b => b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
 function label(id,text) {
   document.querySelector('output[for="'+id+'"]').textContent=text;
@@ -407,7 +460,7 @@ function classical(rule,q) {
     const no=mass-yes, best=Math.max(...p);
     origin+=best;agreement+=Math.max(yes,no);
     for(const likelihood of p)if(likelihood>0)bits+=likelihood*Math.log2(4*likelihood/mass);
-    results[String(i)+j]={id:names.filter((_,m)=>Math.abs(best-p[m])<1e-12).join('、'),
+    results[String(i)+j]={prob:p,id:names.filter((_,m)=>Math.abs(best-p[m])<1e-12).join('、'),
       confidence:best/mass,answer:Math.abs(yes-no)<1e-12?'平局':yes>no?'同':'异',
       accuracy:Math.max(yes,no)/mass};
   }
@@ -501,12 +554,77 @@ diagram.addEventListener('click',ev=>{
   if(x<L-2||x>R+2||y<T-2||y>B+2)return;
   setPair(50*(x-L)/(R-L),100*(B-y)/(B-T));
 });
+// Each experiment is a root test and a test for either received bit.
+// The second bit is flipped only after the second test is selected.
+const symbol=key=>key==='X'?'Ū':key;
+function traces(rule) {
+  const reply=(m,flip)=>{
+    const x=columns[rule[0]][m]^flip;
+    return String(x)+(columns[rule[1+x]][m]^flip);
+  };
+  const raw=labels.map((_,m)=>reply(m,0));
+  if(new Set(raw).size<4)return null;
+  const turns=labels.map((_,m)=>labels[raw.indexOf(reply(m,1))]);
+  return {raw,turns};
+}
+const usable=new Map();
+for(const a of 'ABUVZX')for(const b of 'ABUVZX')for(const c of 'ABUVZX'){
+  const key=a+b+c, paths=traces(key);
+  if(paths)usable.set(key,paths);
+}
+for(const [picker,initial] of [['leftRule','AVZ'],['rightRule','AVX']]) {
+  for(const key of usable.keys())get(picker).add(new Option([...key].map(symbol).join('　'),key));
+  get(picker).value=initial;
+  get(picker).addEventListener('change',()=>transfer(get('q').valueAsNumber/100));
+}
+let target='R';
+function transfer(q){
+  get('qRecord').value=get('q').value;
+  label('qRecord',fmt(q));
+  choose('[data-origin]','origin',target);
+  const pair=['leftRule','rightRule'].map(id=>{
+    const rule=get(id).value, stats=classical(rule,q);
+    const single=Object.values(stats.results).reduce((s,{prob})=>{
+      const yes=prob[labels.indexOf(target)];
+      return s+Math.max(yes,prob.reduce((a,b)=>a+b,0)-yes);
+    },0);
+    return {...stats,...usable.get(rule),single};
+  });
+  const [a,b]=pair;
+  const differ=a.turns.findIndex((d,i)=>d!==b.turns[i]);
+  const limit=q===0||q===.5;
+  const row=(name,values)=>'<tr><th scope="row">'+name+'</th>'+
+    values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+  const text=(name,f)=>row(name,pair.map(f));
+  get('laterUse').querySelector('tbody').innerHTML=
+    text('都读对',plan=>plan.raw.join(' '))+
+    text('都读反后认作',plan=>plan.turns.map((d,i)=>a.turns[i]!==b.turns[i]?'<b>'+d+'</b>':d).join(' '))+
+    text('认全来历',plan=>fmt(plan.origin,3))+
+    text('答同否',plan=>fmt(plan.agreement,3))+
+    text('互信息 · 比特',plan=>plan.bits.toFixed(5))+
+    text('单问是 '+target+' 吗',plan=>'<strong>'+fmt(plan.single,4)+'</strong>');
+  get('conversion').className='verdict '+(limit||differ<0?'equal':'');
+  show('canTrade',limit||differ<0?'两套记录可以互相转换':'只凭两个字，两套记录无法互换');
+  show('whyTrade',q===0?'没有误读，四个名字都能还原，再照另一套问法写下。':
+    q===.5?'像抛两次公平硬币，所有来历都给出一样的记录分布。':
+    differ<0?'读反两次的四个去向逐一相同。把每个字按原本的来历改写就行。':
+    '比如真正的来历是 '+labels[differ]+'，读反两次以后，甲会认成 '+a.turns[differ]+'，乙会认成 '+b.turns[differ]+'。');
+  const delta=a.single-b.single;
+  show('whyOne','单问「是'+names[labels.indexOf(target)]+'吗」，'+(Math.abs(delta)<1e-12?'两边打平。':
+    (delta>0?'甲':'乙')+'多答对 '+Number((Math.abs(delta)*100).toFixed(4))+' 个百分点。'));
+}
+all('[data-origin]').forEach(btn=>btn.addEventListener('click',()=>{
+  target=btn.dataset.origin;transfer(get('q').valueAsNumber/100);
+}));
+get('qRecord').addEventListener('input',()=>{get('q').value=get('qRecord').value;update();});
+
 function update() {
   const q=get('q').valueAsNumber/100,w=get('w').valueAsNumber/100;
   get('noise').value=get('q').value;
   label('noise',fmt(q));label('q',fmt(q));label('w',fmt(w));
   choose('[data-case]','case',get('q').value+','+get('w').value);
   const [full,responsive]=focus(q);
+  transfer(q);
   const merged=classical('ZVV',q), quantum=stored(q);
   const mean=p=>w*p.origin+(1-w)*p.agreement;
   const pick=(a,b)=>mean(a)>=mean(b)-1e-14?a:b;
