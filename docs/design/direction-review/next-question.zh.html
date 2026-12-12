@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>留给下一位的两次读数</title>
+<style>
+:root{
+  color-scheme:light dark;--paper:#f9f8f3;--ink:#182d2c;--sub:#52615e;--muted:#627370;
+  --line:#d6dbd5;--sheet:#fffefa;--ghost:#f2f3ed;--teal:#006b62;--wash:#dfefe8;
+  --rust:#a3341e;--clay:#f6e7dc;--ash:#c5cfca;--shadow:0 5px 18px #22352d08;
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+@media(prefers-color-scheme:dark){
+  :root{--paper:#10201f;--ink:#f3f1e5;--sub:#bdc8c3;--muted:#aabeb4;--line:#38504b;
+    --sheet:#162827;--ghost:#1f3530;--teal:#79d9c1;--wash:#19433c;--rust:#ffae88;
+    --clay:#493229;--ash:#536861;--shadow:none}
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+body{overflow-wrap:anywhere}
+main,nav,footer{width:min(100% - 2.5rem,65rem);margin:auto}
+nav,footer,.row,.switch,.lane,.outcome{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem}
+nav,footer,.row{justify-content:space-between}
+nav{padding:1.5rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+nav strong,.kicker{color:var(--teal);font-weight:600;letter-spacing:.13em}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.26em}
+a:hover{text-decoration-style:double}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","STSong",serif;line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(1.95rem,5vw,3.55rem);letter-spacing:.035em;margin:.24em 0 .32em}
+h2{font-size:clamp(1.45rem,3vw,2rem);margin:.23em 0 .4em}
+h3{font-size:1.02rem}
+header{padding:3rem 0 .5rem}
+header p,.lead{max-width:46rem;color:var(--sub)}
+header p{font-size:1.08rem}
+.kicker{font-size:.79rem}
+section{padding-block:2.5rem;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.box{border:1px solid var(--line);background:var(--sheet);box-shadow:var(--shadow);
+  border-radius:13px;padding:clamp(1rem,3vw,1.75rem);margin-top:1.2rem}
+.controls,.split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem}
+label{display:flex;flex-wrap:wrap;gap:0 1em;align-items:center;justify-content:space-between;
+  font-size:.94rem;font-weight:500}
+output{font-weight:650;color:var(--teal)}
+input[type=range]{accent-color:var(--teal);margin:.22rem 0 0;width:100%;height:26px;cursor:pointer}
+button{font:inherit;font-size:.91rem;border:1px solid var(--line);padding:.33rem .85rem;
+  color:var(--ink);background:var(--sheet);border-radius:8px;cursor:pointer;min-height:38px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button:hover{border-color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:3px solid var(--rust);outline-offset:4px}
+.switch,.outcome,.lane{gap:.45rem}
+.samples{margin:1rem 0 1.25rem}
+.samples button{flex:auto}
+.small,figcaption,summary,footer{font-size:.87rem;color:var(--sub)}
+figcaption{margin-top:.85rem}
+details{margin-top:1.2rem}
+summary{cursor:pointer;color:var(--teal)}
+details p{font-size:.91rem;margin:.6rem 0;max-width:52rem}
+.trace{--tag:5rem;--cell:clamp(1.65rem,4.2vw,2.75rem);margin:1rem 0}
+.trace .stripe{display:grid;grid-template-columns:var(--tag) repeat(13,minmax(0,1fr));
+  align-items:stretch;min-height:var(--cell)}
+.stripe span{display:grid;place-items:center;position:relative}
+.stripe span:first-child{justify-items:start;font-size:.93rem;letter-spacing:.015em}
+.stripe.head span{color:var(--sub);font-size:.83rem}
+.stripe.head span.hit{color:var(--rust);font-weight:650}
+.head .hit::after{content:"";width:1rem;height:2px;background:var(--rust);position:absolute;bottom:3px}
+.stripe .now{background:var(--wash);color:var(--teal);font-weight:650}
+.stripe.head .now{border-radius:7px 7px 0 0}
+.stripe:last-child .now{border-radius:0 0 7px 7px}
+.lamp{display:inline-block;vertical-align:middle;width:.68rem;height:.68rem;
+  border-radius:50%;background:var(--teal);flex:none}
+.lamp.off{background:transparent;outline:1.7px solid var(--ash);outline-offset:-1.7px}
+.stripe i{width:clamp(.55rem,1.85vw,1.04rem);height:clamp(.55rem,1.85vw,1.04rem)}
+.stripe .off{width:clamp(.5rem,1.32vw,.75rem);height:clamp(.5rem,1.32vw,.75rem)}
+.legend{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.83rem;color:var(--sub)}
+.copper{width:1rem;height:2px;background:var(--rust);margin-left:.4rem}
+.read{display:flex;align-items:center;gap:1.1rem;padding:.9rem 1.1rem;
+  background:var(--ghost);border-radius:8px;min-height:5rem}
+.read strong{font:600 clamp(1.35rem,3.2vw,1.85rem)/1.4 ui-monospace,monospace;
+  color:var(--teal);letter-spacing:.14em}
+.read p{font-size:.93rem}
+table{width:100%;border-collapse:collapse;line-height:1.55}
+caption{text-align:left;color:var(--sub);font-size:.86rem;padding-bottom:.3rem}
+th,td{text-align:right;vertical-align:middle;white-space:nowrap;
+  font-weight:400;border-bottom:1px solid var(--line);padding:.78rem .35rem}
+th:first-child,td:first-child{text-align:left;padding-left:0;white-space:normal}
+td:last-child,th:last-child{padding-right:0}
+thead th{color:var(--sub);font-size:.86rem}
+tbody th{font-weight:500}
+tbody tr:last-child :is(td,th){border-bottom:0}
+td strong{font-weight:650;color:var(--teal)}
+td small,th small{display:block;font-weight:400;color:var(--sub);font-size:.80rem}
+.qrow{margin:0 0 .6rem}
+.qrow>div,.qrow label{flex:1 1 15rem}
+.qrow>div{justify-content:flex-end}
+.caption{margin:.95rem 0 .2rem;color:var(--sub);font-size:.9rem}
+#focus th[scope=row]{font-family:ui-monospace,monospace}
+#focus th[scope=row] small{font-family:-apple-system,"PingFang SC",sans-serif}
+.note{padding:.85rem 0 0;color:var(--sub);font-size:.93rem}
+.split{grid-template-columns:1fr .91fr;align-items:center;margin-block:1rem}
+.split figure{min-width:0}
+#diagram{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#diagram text{font:inherit;font-size:13px;fill:var(--sub)}
+#diagram .areaName{font-size:14px;fill:var(--ink);font-weight:600}
+#diagram .fine{stroke:var(--line);stroke-width:1}
+#diagram .hair{stroke:var(--ink);stroke-width:1;stroke-dasharray:4 4}
+#diagram .boundary{stroke:var(--teal);stroke-width:2;fill:none}
+#diagram .mark{fill:var(--ink);stroke:var(--sheet);stroke-width:2.4}
+#score strong{font-weight:650}
+.verdict{background:var(--wash);padding:1rem;border-radius:8px;margin-top:1rem}
+.verdict.store{background:var(--clay)}
+.verdict.equal{background:var(--ghost)}
+.verdict p{font-size:.9rem;color:var(--sub);margin-top:.28rem}
+fieldset{border:none;padding:0;min-width:0}
+legend{padding:0}
+footer{padding:1.7rem 0 3rem}
+@media(max-width:810px){
+ .split{grid-template-columns:1fr;gap:.4rem}
+ .split figure{width:min(100%,32rem);margin:auto}
+ .qrow>div{justify-content:flex-start}
+}
+@media(max-width:575px){
+ :root{font-size:15px}
+ main,nav,footer{width:calc(100% - 1.55rem)}
+ nav{padding:.95rem 0}.jump{display:none}
+ header{padding:2rem 0 .25rem}
+ section{padding-block:1.65rem}
+ .controls{gap:1rem}
+ .samples.switch{display:grid;grid-template-columns:repeat(3,1fr)}
+ .samples.lane{display:grid;grid-template-columns:1fr 1fr}
+ .samples.lane button:nth-child(-n+2){grid-column:span 2}
+ .trace{--tag:3.3rem;--cell:2.05rem}
+ .stripe span:first-child{font-size:.83rem}
+ .stripe.head span{font-size:.75rem}
+ .head .hit::after{width:.6rem}
+ .read{align-items:flex-start;gap:.5rem;flex-direction:column}
+ .box{padding:.85rem}
+ .switch,.outcome{gap:.38rem}
+ .row{gap:.78rem}
+ .legend{gap:.32rem}
+ button{font-size:.88rem;padding:.28rem .52rem}
+ th,td{font-size:.83rem;padding:.65rem .16rem}
+ thead th,td small,th small{font-size:.77rem}
+ #focus th[scope=row]{line-height:1.35}
+ #focus th[scope=row] small{max-width:5.4rem}
+ #focus td:last-child{white-space:normal}
+ .verdict{padding:.87rem}
+}
+@media(max-width:375px){
+ .controls{grid-template-columns:1fr;gap:.65rem}
+ table{font-size:.81rem}
+}
+@media(pointer:coarse){button,input[type=range]{min-height:44px}}
+@media print{.box{box-shadow:none}section,.box,figure,table{break-inside:avoid}button:not([aria-pressed=true]),nav,input,footer{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="页内导航">
+  <strong>生成与交接</strong>
+  <div class="row jump"><a href="#history">看一次</a><a href="#meaning">问两次</a><a href="#boundary">换问题</a></div>
+  <a href="THE-SECOND-QUESTION-2026-12-12.zh.md">回到论证 ↗</a>
+</nav>
+<main>
+<header>
+  <h1>留给下一位的两次读数</h1>
+  <p>同样是「亮、亮」，有时会判断两盏灯相同，有时恰好相反。先亲手改变一次接触，再看这个区别如何留到下一次提问。</p>
+</header>
+<noscript>需要启用本地 JavaScript 才能重放。<a href="THE-SECOND-QUESTION-2026-12-12.zh.md">阅读推导与结果</a></noscript>
+<section id="history">
+  <div class="kicker">01　从现场读一位</div>
+  <h2>同一盏运行灯，四种来历</h2>
+  <p class="lead">每次从同一个初态重新开始。第 0 拍接触一次，隔几拍再碰一次。四行各装一种接法，其余相同。运行灯亮，表示这一拍工作线上有点发出。只准挑一拍读它。</p>
+  <div class="box">
+    <div class="controls">
+      <label>再接触 <output for="gap"></output><input id="gap" type="range" min="1" max="12" value="2"></label>
+      <label>读数 <output for="time"></output><input id="time" type="range" min="0" max="12" value="5"></label>
+    </div>
+    <div class="switch samples" aria-label="常用试验，两个数为再接触和读数的时刻">
+      <button type="button" data-probe="C">连续 1·5</button>
+      <button type="button" data-probe="A">A　2·5</button>
+      <button type="button" data-probe="V">V　3·5</button>
+      <button type="button" data-probe="U">U　4·5</button>
+      <button type="button" data-probe="B">B　5·9</button>
+      <button type="button" data-probe="Z">Z　6·9</button>
+    </div>
+    <div class="row">
+      <div class="switch" role="group" aria-label="读哪条线">
+        <button type="button" data-mode="run" aria-pressed="true">运行灯</button>
+        <button type="button" data-mode="cue" aria-pressed="false">内部提示</button>
+      </div>
+      <div class="legend"><i class="lamp"></i>亮 <i class="lamp off"></i>暗 <i class="copper"></i>接触</div>
+    </div>
+    <figure>
+      <div class="trace" id="trace" role="img" aria-label="从第 0 拍到第 12 拍的轨迹"></div>
+      <div class="read" aria-live="polite"><strong id="code"></strong><div><p id="readout"></p><p class="small" id="condition"></p></div></div>
+      <figcaption>数字依次为再接触、读数的拍数。每拍先读再更新。切到内部提示就换了读口，后两节的取证仍只读运行灯。</figcaption>
+    </figure>
+    <details><summary>每一行的亮暗从哪里来？</summary>
+      <p>每个亮点给左右距离 1、2 的四格各一票，至少两票才亮。每次接触取走提示线在 1、2 的亮点。R 在原口耗尽后反读 0，D 另取两拍前的 −1，H 留下第一点等第二点，P 让两点经过同一条附线。</p>
+      <p>工作线的两处门只在与各自取点同亮时发出。先走过的路会留痕，错过以后又可从工作线取点补路。四行分别按这套规则重算。跨线接法、取走的位置和重置由试验者提供。<a href="HOW-A-SECOND-ATTEMPT-STARTS-2026-12-12.zh.md#four">逐拍构造</a></p>
+    </details>
+  </div>
+</section>
+<section id="meaning">
+  <div class="kicker">02　用第一位选下一问</div>
+  <h2>两个字相同，判断也相同吗？</h2>
+  <p class="lead">四种来历等可能。同一接法的工作装置，每次重新准备，第一问总做 A。第二问可以按实际收到的首答选择。后来的人问「同否」时，始终指 A 与 B 两个原始灯色是否相同。</p>
+  <div class="box">
+    <div class="row qrow">
+      <label>每份独立误读率 <output for="noise"></output><input type="range" id="noise" value="25" min="0" max="50" step=".1"></label>
+      <div class="outcome" role="group" aria-label="收到的两份报告">
+        <button type="button" data-word="00">暗暗</button>
+        <button type="button" data-word="01">暗亮</button>
+        <button type="button" data-word="10">亮暗</button>
+        <button type="button" data-word="11" aria-pressed="true">亮亮</button>
+      </div>
+    </div>
+    <table id="focus" aria-label="三种接续方式的最优判断和信息">
+      <thead><tr><th scope="col">暗后 / 亮后</th><th scope="col">推断来历</th><th scope="col">答同否</th><th scope="col">信息量<br>比特</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note" aria-live="polite" id="why"></p>
+    <details><summary>为什么信息量会随第二问改变？</summary>
+      <p>第一列写收到暗和亮以后各做哪种试验。中间两列是给定上方两份报告后的最优判断，下方小字是这个判断的条件正确率。信息量取遍所有可能的报告，衡量报告与来历之间的互信息。</p>
+      <p>首答为亮后选择 U，它能分开本应得到首答「亮」的一对，却把误入这一支的另一对合起来。后者恰有一个「同」、一个「异」。它们相抵，能让针对同否的判断更准。<a href="THE-SECOND-QUESTION-2026-12-12.zh.md#price">核对三个可能值</a></p>
+    </details>
+  </div>
+</section>
+<section id="boundary">
+  <div class="kicker">03　把记录交给下一位</div>
+  <h2>该趁现在改探，还是等揭题再测？</h2>
+  <p class="lead">知道两道题出现的机会，收齐两份后才知道究竟答哪一道。经典方案每次都立即读。量子方案预定取证，用灯色独立制备两份指定纯态，等揭题后再选联合测量。下面每一行都取本类能达到的最高平均分。</p>
+  <div class="box">
+    <div class="controls">
+      <label>立即读时的误读率 <output for="q"></output><input type="range" id="q" min="0" max="50" step=".1" value="25"></label>
+      <label>追问完整来历的概率 <output for="w"></output><input type="range" id="w" min="0" max="100" step=".1" value="50"></label>
+    </div>
+    <div class="lane samples" role="group" aria-label="权重和误读示例">
+      <button type="button" data-case="25,50">两题各半 · 误读 25%</button>
+      <button type="button" data-case="40,50">两题各半 · 误读 40%</button>
+      <button type="button" data-case="25,0">只问同否</button>
+      <button type="button" data-case="25,100">只问来历</button>
+    </div>
+    <div class="split">
+      <figure>
+        <svg id="diagram" role="img" aria-label="不同误读率和问题权重下，两种方法的胜负分界"></svg>
+        <figcaption>横轴是误读率，纵轴是问来历的概率。曲线上两者持平，左右两边和顶边也平。点图或拖动上方滑块可换条件。</figcaption>
+      </figure>
+      <div>
+        <table id="score">
+          <caption>每类取证中平均分最高的方案</caption>
+          <thead><tr><th scope="col">取证</th><th scope="col">来历</th><th scope="col">同否</th><th scope="col">平均</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="result" aria-live="polite" class="verdict">
+          <h3 id="best"></h3>
+          <p id="whyBest"></p>
+          <p id="edge"></p>
+        </div>
+      </div>
+    </div>
+    <details><summary>预定的办法已经选到最好了吗？</summary>
+      <p>在允许的接触与读口中，A、B 给出四个不同码字。Z、V 把延读和留住两种来历合成同一个码字，恰好利于判断原来的两盏灯是否相同。每种预定方案都可由这两端之一达到或超过，独立抽签且保留签号也不例外。</p>
+      <p>若灯色为 x，量子编码在 x 上的振幅为 √(1−q)，另一个振幅为 √q。允许保存两份并在最后做任意有限结果的联合测量。经典改探则立即测第一份，按读数决定第二次去哪看。若两边都能动用量子记忆并改探，这里没有做最优化。<a href="THE-SECOND-QUESTION-2026-12-12.zh.md#sharp">最强预定方案的证明</a></p>
+    </details>
+  </div>
+</section>
+</main>
+<footer><span>整数线上的可重复试验 · 2026 年 12 月 12 日</span>
+<div class="row"><a href="THE-SECOND-QUESTION-2026-12-12.zh.md#check">复算与条件</a>
+<a href="SingleCrossing.lean">唯一性证明</a><a href="CrossingWindow.lean">分界数值</a></div></footer>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const show = (id,text) => { get(id).textContent=text; };
+const fmt = (x,n=3) => Number((100*x).toFixed(n))+'%';
+const names = ['反读','延读','留住','经过'];
+const labels = ['R','D','H','P'];
+const probes = {C:[1,5],A:[2,5],V:[3,5],U:[4,5],B:[5,9],Z:[6,9]};
+const choose = (sel,key,value) => all(sel).forEach(b => b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
+function label(id,text) {
+  document.querySelector('output[for="'+id+'"]').textContent=text;
+  get(id).setAttribute('aria-valuetext',text);
+}
+
+// Dynamics on finite subsets of the integers. There is no window boundary.
+function step(line) {
+  const votes=new Map();
+  for(const x of line) for(const delta of [-2,-1,1,2]) {
+    const j=x+delta;
+    votes.set(j,(votes.get(j)||0)+1);
+  }
+  return new Set([...votes].filter(([,count])=>count>=2).map(([x])=>x));
+}
+const fresh = p => new Set(p?[-3,0,1,4]:[-2,-1,2,3]);
+const marked = path => !path.has(3) && !path.has(4);
+const port = path => path.has(1) || path.has(2);
+function cues(gap,n) {
+  const rows = [[],[],[],[]], taps=[];
+  let line=fresh(0), held=null, previous=[], saved=new Set(), flow=new Set();
+  for (let t=0;t<n;t++) {
+    const out = (t===0||t===gap)?[1,2].filter(x=>line.has(x)):[];
+    taps.push(line.has(-1));
+    rows[0].push(+(port(line)?line.has(1):!line.has(0)));
+    rows[1].push(+(line.has(1)||(t>=2&&taps[t-2])));
+    rows[2].push(+(line.has(1)||saved.has(1)));
+    rows[3].push(+(line.has(1)||flow.has(2)));
+    saved=step(saved);
+    if(held!==null && out.length) {
+      saved.add(held-1);saved.add(out[0]+1);held=null;
+    } else if(out.length) held=out[0];
+    flow=step(new Set([...flow,...out,...previous.map(k=>k+2)]));
+    for(const x of out) line.delete(x);
+    previous=out;
+    line=step(line);
+  }
+  return rows;
+}
+function running(bits) {
+  let work=new Set([-11,-8,-7,-4,-3,0]), gates=new Set([0,1]);
+  let paths=[fresh(0),fresh(1),fresh(0),fresh(1)];
+  return bits.map(bit=>{
+    const next=new Set();
+    const active=[-7,-5].map((x,i)=>gates.has(i)&&work.has(x));
+    if(gates.size) {
+      for(let j=0;j<2;j++) if(active[j]) {
+        const a=marked(paths[2*j]), b=marked(paths[2*j+1]);
+        const direction=a===b?bit:+b;
+        next.add(direction);
+        work.delete([-7,-5][j]);
+        paths[2*j+direction].delete(1);
+        paths[2*j+direction].delete(2);
+      }
+    } else {
+      const first=work.has(-7);
+      work.delete(first?-7:-6);
+      const track=paths.find(marked);
+      if(track) {
+        const phase=track.has(0);
+        track.add(port(track)?(phase?4:3):(phase?1:2));
+      } else next.add(+first);
+    }
+    work=step(work);
+    paths=paths.map(step);
+    gates=next;
+    return +active.some(Boolean);
+  });
+}
+function replay(gap,n=13) {
+  const cue=cues(gap,n);
+  return {cue,run:cue.map(running)};
+}
+const column = (rows,t) => rows.map(r=>r[t]);
+const columns = Object.fromEntries(Object.entries(probes).map(([name,[g,t]])=>
+  [name,column(replay(g).run,t)]));
+let mode='run',word='11';
+function renderTrace() {
+  const g=get('gap').valueAsNumber,t=get('time').valueAsNumber;
+  label('gap','第 '+g+' 拍');label('time','第 '+t+' 拍');
+  const which=Object.keys(probes).find(p=>probes[p][0]===g&&probes[p][1]===t);
+  choose('[data-probe]','probe',which);
+  choose('[data-mode]','mode',mode);
+  const rows=replay(g)[mode], out=column(rows,t);
+  const stripe=(name,values,head=false)=>{
+    const cells=values.map((v,i)=>{
+      const classes=(i===t?'now ':'')+((i===0||i===g)?'hit':'');
+      const lamp='<i class="lamp'+(v?'':' off')+'"></i>';
+      return '<span class="'+classes+'">'+(head?i:lamp)+'</span>';
+    }).join('');
+    return '<div class="stripe'+(head?' head':'')+'"><span>'+name+'</span>'+cells+'</div>';
+  };
+  get('trace').innerHTML=stripe('时刻',rows[0],true)+rows.map((r,i)=>stripe(labels[i]+' '+names[i],r)).join('');
+  get('trace').setAttribute('aria-label','0 至 12 拍，1 亮 0 暗。'+rows.map((r,i)=>names[i]+' '+r.join('')).join('。'));
+  show('code',out.join(''));
+  const group = v => labels.filter((_,i)=>out[i]===v).join('、');
+  const sentence = group(1)&&group(0)?group(1)+' 亮，'+group(0)+' 暗。':'四行都'+(out[0]?'亮。':'暗。');
+  show('readout','第 '+t+' 拍，'+sentence);
+  let note;
+  if(mode==='cue') note=g===2?'看第 2 至 4 拍，四行依次是 '+rows.map(r=>r.slice(2,5).join('')).join('、')+'。':
+    '把接触间隔调到 2，再看第 2 至 4 拍，内部提示能留下四种不同记录。';
+  else if(g===1) note='连续接触时，四行的运行灯以后也始终相同。';
+  else note=(g%2?'反读和留住':'留住和经过')+'的运行灯始终相同。只用这个间隔，等再久也分不开它们。';
+  show('condition',(t<g?'此时尚未第二次接触。':'')+note);
+}
+for(const id of ['time','gap']) get(id).addEventListener('input',renderTrace);
+all('[data-probe]').forEach(btn=>btn.addEventListener('click',()=>{
+  const [g,t]=probes[btn.dataset.probe];
+  get('gap').value=g;get('time').value=t;renderTrace();
+}));
+all('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;renderTrace();}));
+
+// The first report actually received selects the second column.
+// The agreement labels always refer to the noiseless A and B columns.
+function classical(rule,q) {
+  const [a,b,c]=rule;
+  const match=(bit,r)=>bit===r?1-q:q;
+  let origin=0,agreement=0,bits=0;
+  const results={};
+  for(const i of [0,1]) for(const j of [0,1]) {
+    const p=columns[a].map((x,m)=>match(x,i)*match(columns[i?c:b][m],j)/4);
+    const mass=p.reduce((a,b)=>a+b,0);
+    if(!mass)continue;
+    const yes=p.reduce((s,v,m)=>s+(columns.A[m]===columns.B[m]?v:0),0);
+    const no=mass-yes, best=Math.max(...p);
+    origin+=best;agreement+=Math.max(yes,no);
+    for(const likelihood of p)if(likelihood>0)bits+=likelihood*Math.log2(4*likelihood/mass);
+    results[String(i)+j]={id:names.filter((_,m)=>Math.abs(best-p[m])<1e-12).join('、'),
+      confidence:best/mass,answer:Math.abs(yes-no)<1e-12?'平局':yes>no?'同':'异',
+      accuracy:Math.max(yes,no)/mass};
+  }
+  return {origin,agreement,bits,results};
+}
+function focus(q) {
+  const variants=['ABB','ABU','AVU'].map(key=>({key,...classical(key,q)}));
+  get('focus').querySelector('tbody').innerHTML=variants.map(plan=>{
+    const {key,results,bits}=plan;
+    const r=results[word], pick=key[1+Number(word[0])];
+    const name=r.id.length>7?'四种同分':r.id;
+    return '<tr><th scope="row">'+key[1]+' / '+key[2]+'<small>这次做 '+pick+'</small></th>'+
+      '<td>'+name+'<small>'+fmt(r.confidence,2)+'</small></td>'+
+      '<td><strong>'+r.answer+'</strong><small>'+fmt(r.accuracy,2)+'</small></td>'+
+      '<td>'+bits.toFixed(5)+'</td></tr>';
+  }).join('');
+  const [first,,last]=variants;
+  const answer=first.results[word].answer===last.results[word].answer?
+    '两端对这份报告的同否判断一致。':'相同的两份报告，第一行与第三行判断相反。';
+  const line='平均到所有报告，认出来历的概率都为 '+fmt(first.origin)+
+    '，答对同否的概率依次为 '+variants.map(r=>fmt(r.agreement)).join('、')+'。';
+  show('why',answer+line);
+  return [first,last];
+}
+all('[data-word]').forEach(btn=>btn.addEventListener('click',()=>{
+  word=btn.dataset.word;choose('[data-word]','word',word);focus(get('q').valueAsNumber/100);
+}));
+
+// x is the squared half-angle parameter. The limiting weight is defined
+// continuously at q=1/2 even though every procedure ties there.
+function stored(q) {
+  const t=1-2*q;
+  const radius=x=>Math.sqrt((1+x)**2+2*x**3);
+  let low=0,high=1/3;
+  for(let i=0;i<56;i++) {
+    const x=(low+high)/2;
+    if(t*radius(x)<1-3*x)low=x;
+    else high=x;
+  }
+  const x=(low+high)/2, peak=2*(1+2*x)/((1+x)*radius(x));
+  const loss=2+t-peak, extra=8*q/(Math.sqrt(8+t*t)+2+t);
+  return {origin:(1+t*peak)/4,agreement:(4+t*t+t*Math.sqrt(8+t*t))/8,
+    threshold:extra/(extra+2*loss),x};
+}
+function crossing(w) {
+  let left=0,right=.5;
+  for(let i=0;i<48;i++) {
+    const mid=(left+right)/2;
+    if(stored(mid).threshold<w)left=mid;
+    else right=mid;
+  }
+  return (left+right)/2;
+}
+const diagram=get('diagram');
+const curve=Array.from({length:201},(_,i)=>stored(i/400).threshold);
+const end=curve.at(-1);
+let area;
+function draw(q,w) {
+  const W=Math.max(212,diagram.clientWidth),H=Math.min(325,Math.max(234,W*.68));
+  const L=44,T=11,R=W-19,B=H-32;
+  area={L,T,R,B};
+  const X=v=>L+2*v*(R-L), Y=v=>B-v*(B-T);
+  const xy=(x,y)=>X(x).toFixed(2)+','+Y(y).toFixed(2);
+  const pts=curve.map((v,i)=>xy(i/400,v)).join(' ');
+  const text=(a,b,t,anchor='middle',cl='')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" class="'+cl+'">'+t+'</text>';
+  const line=(x1,y1,x2,y2,cl)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" class="'+cl+'"/>';
+  let svg='<rect x="'+L+'" y="'+T+'" width="'+(R-L)+'" height="'+(B-T)+'" fill="var(--wash)"/>'+
+    '<polygon points="'+pts+' '+R+','+B+'" fill="var(--clay)"/>';
+  for(const tick of [0,.25,.5,.75,1]) {
+    svg+=line(L,Y(tick),R,Y(tick),'fine')+text(L-7,Y(tick)+4,fmt(tick),'end');
+  }
+  for(const tick of W<325?[0,.25,.5]:[0,.1,.2,.3,.4,.5]) {
+    svg+=line(X(tick),T,X(tick),B,'fine')+text(X(tick),B+21,fmt(tick));
+  }
+  svg+='<polyline points="'+pts+'" class="boundary"/>';
+  svg+=text(X(.16),Y(.83),'经典改探胜','middle','areaName');
+  svg+=text(X(.366),Y(.135),'留量子态胜','middle','areaName');
+  svg+=line(L,Y(w),X(q),Y(w),'hair')+line(X(q),Y(w),X(q),B,'hair');
+  svg+='<circle cx="'+X(q)+'" cy="'+Y(w)+'" r="6.5" class="mark"/>';
+  diagram.setAttribute('height',String(H));
+  diagram.setAttribute('viewBox','0 0 '+W+' '+H);
+  diagram.setAttribute('aria-label','误读率 '+fmt(q)+'，问来历的概率 '+fmt(w)+'。'+get('best').textContent+'。'+get('edge').textContent);
+  diagram.innerHTML=svg;
+}
+function setPair(noise,weight) {
+  get('q').value=noise;get('w').value=weight;update();
+}
+diagram.addEventListener('click',ev=>{
+  const rect=diagram.getBoundingClientRect(),{L,T,R,B}=area;
+  const x=ev.clientX-rect.left, y=ev.clientY-rect.top;
+  if(x<L-2||x>R+2||y<T-2||y>B+2)return;
+  setPair(50*(x-L)/(R-L),100*(B-y)/(B-T));
+});
+function update() {
+  const q=get('q').valueAsNumber/100,w=get('w').valueAsNumber/100;
+  get('noise').value=get('q').value;
+  label('noise',fmt(q));label('q',fmt(q));label('w',fmt(w));
+  choose('[data-case]','case',get('q').value+','+get('w').value);
+  const [full,responsive]=focus(q);
+  const merged=classical('ZVV',q), quantum=stored(q);
+  const mean=p=>w*p.origin+(1-w)*p.agreement;
+  const pick=(a,b)=>mean(a)>=mean(b)-1e-14?a:b;
+  const fixed=pick(full,merged), saved=pick(full,quantum);
+  const delta=mean(responsive)-mean(saved);
+  const plans=[['经典预定',fixed],['留量子态',saved],['经典改探',responsive]];
+  const high=Math.max(...plans.map(([,p])=>mean(p)));
+  get('score').querySelector('tbody').innerHTML=plans.map(([name,p])=>{
+    const win=Math.abs(high-mean(p))<1e-12;
+    const method=p===responsive?'A 后 V / U':p===full?'A、B':'Z、V';
+    return '<tr><th scope="row">'+name+'<small>'+method+'</small></th><td>'+fmt(p.origin)+'</td>'+
+      '<td>'+fmt(p.agreement)+'</td><td>'+(win?'<strong>'+fmt(mean(p))+'</strong>':fmt(mean(p)))+'</td></tr>';
+  }).join('');
+  const tie=Math.abs(delta)<1e-12;
+  let verdict=tie?'经典改探与量子留存打平':(delta>0?'经典改探':'量子留存')+'领先 '+
+    Number((100*Math.abs(delta)).toFixed(5))+' 个百分点';
+  get('result').className='verdict '+(tie?'equal':delta<0?'store':'');
+  if(q===0||q===.5||w===1)verdict='三类平均分都相同';
+  show('best',verdict);
+  show('whyBest',q===0?'没有误读，A、B 两位已经够用。':q===.5?
+    '两种载体相同，记录失去分辨能力。':w===1?'只问来历，能认全的两问已经最优。':
+    '在这个误读率下，来历题占 '+fmt(quantum.threshold,4)+' 时，经典改探与量子留存刚好相抵。');
+  show('edge',w===0?'只问同否，任何非零且小于 50% 的误读率下都由量子留存胜出。':
+    w===1?'只问这一题时，所有误读率下都打平。':w>=end?'按这个权重，在误读率的开区间里，经典改探一直领先。':
+    '保持这个权重，误读率约为 '+fmt(crossing(w),5)+' 时胜负反转。');
+  draw(q,w);
+}
+get('noise').addEventListener('input',()=>{get('q').value=get('noise').value;update();});
+for(const id of ['q','w'])get(id).addEventListener('input',update);
+all('[data-case]').forEach(b=>b.addEventListener('click',()=>setPair(...b.dataset.case.split(','))));
+renderTrace();
+choose('[data-word]','word',word);
+update();
+const watcher=new ResizeObserver(()=>draw(get('q').valueAsNumber/100,get('w').valueAsNumber/100));
+watcher.observe(diagram.parentElement);
+</script>
+</body>
+</html>

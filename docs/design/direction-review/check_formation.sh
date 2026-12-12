@@ -52,7 +52,7 @@ for m in EncounterTrace EncounterRenewal EncounterChoice EncounterStart Encounte
     FixedPair StrategyFrontier MissingCorner DelayedChoice StoredMeasurement \
     LateMeasurement BranchChoices FocusPrice ThreeRecords \
     CarrierFrame CornerBound CornerReadout ComparisonOptimum CornerStrategies \
-    StoredFrontier; do
+    StoredFrontier MeterAngle QuestionThreshold SingleCrossing CrossingWindow; do
   review_module "$m"
 done
 echo 'Checked the selected origins, roles, measurements and returns.'
