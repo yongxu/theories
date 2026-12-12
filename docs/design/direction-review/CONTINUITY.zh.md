@@ -4,7 +4,7 @@
 
 [《一张图》](ONE-PICTURE-2026-12-12.zh.md)问，今天的活动怎样改变明天还可能发生的事。复用旧构造时，先找两个眼下看起来相同、往后却要分开判断的情形。若新模型把两者合并了，查明它省掉了哪个条件。
 
-以下是旧 Lean 源码中的模型内结果，实测另标。除[先辨来源还是先改选](#cut-or-act)一节注明的两份源码，旧稿未在这里重编。从仓库根目录可按表中路径取回原文，Lean 文件名省略 `.lean`。
+**准备再做一次以前，先查[同一问题的旧构造和反例](#before-rebuilding)，也可以[直接查旧版索引](#recover-index)。** 以下是旧 Lean 源码中的模型内结果，实测另标。重编范围见[先辨来源还是先改选](#cut-or-act)与[第二位来者](#before-rebuilding)，其余按原件回读。从仓库根目录可按表中路径取回原文，Lean 文件名省略 `.lean`。
 
 ```sh
 E=archive/v1-final:experiments
@@ -112,6 +112,149 @@ LEAN
 | 一项操作是刚刚学会，还是条件变了才做得到 | `$L/NewPossibilities.lean` 的 `joined_outside_entire_single_channel_repertoire` 让双输入合取超出任意单通道加工 | 在[接手例](ReturnSupport.lean)重列许可操作、时限和所留材料。两次同读只否定从这些读数作判断，不能排除别的通路 |
 | 一个字够答题，能否只凭字推下一步 | [内部加工的界](../../../wen/proofs/SeedMachineSoundness.lean#L1748)已经在主线。[sameStep](../../../formal/Dao/Core/Continuation.lean#L40) 与 [dynamicXiangExistsIffYunClosed](../../../formal/Dao/Core/ScaleUnit.lean#L462)给出正向线索 | 同码等价于一切指定后续同答，且能取每码代表时，可在码上定义作用。只有单向保证时重查封闭性，不能从字形推出动力学 |
 | 查清了还做不做得到，换了人还能不能改 | `$B/OpenedCorrection.lean` 的 `finer_keeps` 需保住可执行性。`$B/RuleHandoff.lean` 的 `handoff_access`、`handoff_without_participation` 区分继承、参与和改约 | 让补问真消耗一次机会，让迟到、拒绝或耗尽留下后果。分别移走报告权、行动权、修订权 |
+
+<a id="before-rebuilding"></a>
+## 这件事，当时最远走到了哪里？
+
+2026-12-13 回查。上一轮判断低估了散落在旧版本里的成果。连查重本身都已做过。先看一个会改变今天研究方向的例子，再看[怎样从旧地图取回原件](#recover-index)。下文的路径沿用上面的 `E`、`L`、`B`。
+
+### 如果一个名字根本不在名单上
+
+11 月 24 日的 `190c7e7849` 已经问过，一次修订以后，后来者还能带来旧规没有分辨的情形吗？
+
+在 `$L/encounter-entry/EncounterEntry.lean` 的第二次相遇里，原有读数和第一位来者留下的判断，对一对处境给出相同结果。第二位带来新的问法和两件事例。仅凭旧读数和已装规则，无法表达这个区别。入场时查等待人数、余量和剩下的步数，**不查来者的名字**。受理、复核之后，从同一处境分开走。
+
+| 做同样多步以后 | 让新报告参与改规 | 遮住报告对规则的作用 |
+|---|---|---|
+| 后来遇到第二种危险时 | 转为保护 | 仍作常规处理 |
+| 还剩的步数 | 6 | 6 |
+| 余量 | 6，仍守得住 | 1，已失守 |
+
+反过来，若要求来者的问题必须已能用旧区别表达，就会把需要它的情形挡在门外。不能分开所举两例的异议也有被驳回的对照。这里证明了在所列前提下**有一条路能走通**。它没有保证每一种排队次序都让人及时进入。
+
+**拆开第 392–407、449–452、816–831、947–963 行，能看清哪里仍是人给的。** 入场者自己带着 `query` 和一对正反例。例中的复核者能直接查到危险，通则也要求给出复核能正确分开的证据。只有受损的经历、尚无问法的人，怎样和别人一起找出这对事例？这段不能拿上表作答。今天的[实际交接](encounter-reference/routing/README.zh.md#notice)可以沿用上表的遮蔽对照，再查接手者能否在行动前发现原先根本没有问过的反应。
+
+这和一次真实交流可以对读。11 月 18 日的选项只有「先看形式」和「改做数据」，Ren 在选项外写了 “i think it is reasonable to do both”。把两件事分开问，就有地方记下这份回答。原话在 `archive/v1-final:sources/15-codex-theory-conversations/2026-11-20-read-first-a-part-of-the-map.md` 第 25–29 行，后来对它的解读在 `$E/wenli-reading-transfer/README.md` 第 35 行。这个事实能指出原问题容不下什么，不能替上面的模型证明现实机制。
+
+<details>
+<summary>原样重编旧构造，查五个结论实际用到的公理</summary>
+
+2026-12-13 用原版 Lean 4.29.1 在临时目录重编，以下五项均报告不依赖公理。没有把旧工程并入当前数学主干。
+
+```sh
+(
+  set -eu
+  d=$(mktemp -d)
+  src=archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean
+  git show "$src/encounter-entry/EncounterEntry.lean" > "$d/EncounterEntry.lean"
+  cd "$d"
+  export LEAN_PATH="$d"
+  lean +leanprover/lean4:v4.29.1 -j1 -o EncounterEntry.olean EncounterEntry.lean
+  lean +leanprover/lean4:v4.29.1 -j1 --stdin <<'LEAN'
+import EncounterEntry
+#print axioms EncounterEntry.clause3_second_entrant_after_revision1
+#print axioms EncounterEntry.sealing_gate_blocks_entrants
+#print axioms EncounterEntry.clause2b_false_objection_rejected
+#print axioms EncounterEntry.fair_open_entry_after_any_revision
+#print axioms EncounterEntry.encounter_refines_and_preserves_entry
+LEAN
+)
+```
+
+</details>
+
+<a id="older-claims"></a>
+### 还有哪些判断应当收窄
+
+以下逐项读了旧源码。每行保留一个能改变我们判断的对照，末列写清此例借用了什么。右边的追问只表示这份证明没有回答，别的旧稿里可能有答案。
+
+| 今天想重新问的事 | 可以直接接着用的旧结果 | 读到哪一步要停 |
+|---|---|---|
+| 一个局部必须先有全名单，才能学会下回查哪里吗？ | `$B/Contacts` 138–165 的 `blind_answers_iff` 专门证明，若下一张表完全不读上一次失败的地点，要保证任何失败处下次都入表，就得事先覆盖每一处。`$B/ReferencePlanTraces` 185–192、411–465 里改计划时设备没变，实际付费探测、安装后才有新的分辨。照旧复查还能认出第一处，却在第二处失败。 | 失败已经报出了地址。`$B/ContinuingRevision` 129–137、317–370、551–568 中接手后能辨新址却丢了旧址，指定七步循环从某一初态能走任意多轮，恰须每轮回补至少 9。下一地址的选法和回补律仍给定。[今天六次经历中互相冲突的解释](WHICH-LOOK-2026-12-12.zh.md#rival)恰好能追问失败不自报来由时怎么办。 |
+| 知道怎样帮助他人，何时会把他的处境算进自己的选择？ | `4fd9ceea4a` 的 `PairedPlasticity` 从未接通的两处开始，配对经历改变连接。`PlasticityWitness` 47–102 在取得相同后续资料、双方都能付费的对照中，允许改变连接符号，后来就放弃行动。冻结符号则仍然帮助。获得影响也能走向不再帮助。 | 可接的位置、损失读法、配对怎样改变连接以及怎样评估都给定。此例分开了「懂得手段」和「会据此行动」。[十月的改目的例](LI-AND-YAN-2026-12-12.zh.md#goal)另问怎样改掉持续塑造自己的反馈。二者的变量能否对应还要查。 |
+| 两人一起答对，分开后各自还会吗？ | `$E/shared-encounter/lean/Becoming/SharedEncounter` 155–208、381–435 比较校准不给任何一方、只给一方、给双方。`MatchedHandoff` 111–133 固定首轮报告、时相、余量和能发的命令，只遮掉校准样本就失去保证。样本还在，暗换解码约定也会失去保证。 | 试探选项、校准关系和成功尺度已给。[新试验](encounter-reference/routing/README.zh.md#reply)明说了反转，能补偿明示的变化与自行发现暗改要分开验。 |
+| 人全换了，规矩还在吗？ | `$B/RuleRebuilding` 1583 的「域中任满皆新」证明在初态和名额满足所列条件、每步都有来人且改额始终留在相容区间时，任期过后持规者已全部换过，仍有人持规。1483 的「带不定改后」给出反例。在 `rB` 下，每批名额 1 和 5 各自能稳定维持，从初始水平 1 的前一种稳态直接改到后者，第 4 步水平已归零。 | 谁能提改、谁能否决、怎样决定来人，不能从可以活过更替推出。旧 `RuleHandoff` 465–492 另有执行与改约的区别。要核对有权限时还有没有时间和储量。 |
+| 改了词，就改变了存续吗？ | `$L/living-language-dynamics/LivingLanguageDynamics/CoLexicalization` 151–193 在同词异果时拆开有冲突的那一类，仍可读回老词。 | 第 197–227 行的余量证明也成立，但实际更新 `coLexStep` 只用时刻和余量，未读拆词结果。单凭这两段推不出改词维持了余量。这是检查「贯通」时应保留的反例。 |
+
+`PairedPlasticity` 和 `PlasticityWitness` 在同一目录。`git show "$P/PlasticityWitness.lean"` 可以核对上表中的冻结对照。
+
+```sh
+P=$E/shared-renewal-capability/regulation/retention/formation/selectors/updaters/prediction
+P=$P/recipient-correction/identification/recording/reason-consumer/action/revision/evaluation/plasticity/formal
+git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
+```
+
+<a id="recover-index"></a>
+### 旧版本连「怎样不重复」也研究过
+
+10 月 8 日的会话图已把 44 个会话归到 14 组。`session-results.json` 里 `proof_reuse` 的三项区分到今天仍好用。
+
+- `P01` 查公开定理的证明体。`laws_iff_endpoint_histories` 直接调用 `same_steps_iff_endpoint_traces`，沿用旧证。
+- `P02` 保留两段来历，只计一项。`$L/inquiry-root/GenerativeClosure` 的 `derivation_sound` 与 `WholeTheoryDischarge` 的 `derivation_sound_constructively`，去掉定理名后，命题和归纳证明的 19 行逐字相同。第二个名字保留了削减依赖的过程。两份源码的存在不足以推断作者忘了前作。
+- `P03` 先检查同名词指什么。`ExplanatoryBranching` 与 `ExplanatoryJointness` 中形似的唯一性命题，后一处还处理共同实现，旧图保留了二者。今天的[主干复核](../formal-spine-review/rank13-classification.zh.md#L188)另有对副本和拼接的逐项诊断。
+
+从原问、条件或反例开始搜。先查会话图和同期的称呼，再看后来保留的证明、缺掉的假设和试验败绩。`theory-graph.json` 的 `honesty_metadata` 区分正文说引用和证明实际引用。该版 2,061 条形式复用关系里，1,372 条有同方向的直接引用，69 条只查到反向，338 条正向未确认，282 条没有定理资料。直接引用也还要读前提。`JOINS.md` 留下了这几张表没接上什么。
+
+```sh
+R=archive/v1-final:theories/becoming
+git show "$R/history/SESSION-RESULTS-2026-10-08.md" | sed -n '35,39p'
+git show "$R/results/data/theory-graph.json" | head -n 19
+git show "$R/results/atlas/JOINS.md" | sed -n '12,32p'
+git grep -n -e '非工具性关切' archive/v1-final -- 'theories/becoming/history/*.md' | head -n 6
+out=$(mktemp -d)
+git show "$R/history/results-map-2026-11-23/interactive.html" > "$out/interactive.html"
+git show "$R/history/results-map-2026-11-23/the-web.html" > "$out/the-web.html"
+printf '%s\n' "$out/the-web.html" "$out/interactive.html"
+```
+
+两份 HTML 是 11 月冻结的旧视图。打开 `interactive.html#zh` 可沿中文路径读，`the-web.html` 可按词找当时画出的定理与试验。页内指向旧网站的链接仍按原件保留。对当时没画进去的成果，可以再查下面的索引和源码。
+
+**旧地图自身也会遗漏。** 12 月 13 日重新运行归档的 `tools/research/atlas_index.py`，读到 825 份成果记录、272 项动力学描述。用 `reference plan` 能从正文找到 `consequence-revised-reference-plan`。按精确路径查成果记录的引用表，`ReferencePlan.lean` 对应两条记录，`EncounterEntry.lean`、`SharedEncounter.lean`、`PairedPlasticity.lean` 各为零。三份源码却都在旧声明目录里，第一份重编如上。这只说明那张表没有这条直接引用。不要由此断定没有人提过它，或以为找不到就是从未做过。
+
+<details>
+<summary>在仓库根目录复用旧查询程序，不换分支，不另建一套索引</summary>
+
+读取本地标签 `archive/v1-final`（`51a1415c67`）中旧程序所需的文件，在临时目录里运行。用带 FTS5 的 Python 3.11。改引号中的英文短语和文件名即可另查。中文原话与早期说法宜另用 `git grep`，正文表偏重英文。此命令只查这次归档，其他分支与恢复点另查。
+
+```sh
+python3 -B - <<'PY'
+from pathlib import Path
+import sqlite3, subprocess as sp, sys, tempfile
+
+root = "theories/becoming/results"
+review = "_process/research/2026-10-05-generative-foundation-review/root-foundation"
+lean = "experiments/integrated-correction/general-framework/generative-basis/lean"
+files = ["tools/research", "_process/research-config.json", "sources/standards-2026-11-30",
+         f"{review}/BECOMING-RENEWAL-READING.md", f"{review}/BECOMING-RENEWAL-READING.zh.md",
+         f"{lean}/becoming/becoming-verification.json",
+         *[f"{root}/{part}" for part in ("data", "wisdom", "records", "completion/COVERAGE.json", "atlas/JOINS.md")]]
+with tempfile.TemporaryDirectory() as tmp:
+    with sp.Popen(["git", "archive", "--format=tar", "archive/v1-final", *files], stdout=sp.PIPE) as arc:
+        sp.run(["tar", "-xf", "-", "-C", tmp], stdin=arc.stdout, check=True)
+        if arc.wait():
+            raise SystemExit("git archive failed")
+    db = Path(tmp) / "map.sqlite"
+    sp.run([sys.executable, "-B", "tools/research/atlas_index.py", "--db", str(db)],
+           cwd=tmp, stdout=sp.DEVNULL, check=True)
+    conn = sqlite3.connect(db)
+    # 用旧版的正文索引找候选，再独立查声明目录。没有直接引用也显示文件。
+    for row in conn.execute("SELECT DISTINCT kind,id FROM text_fts WHERE text_fts MATCH ? LIMIT 10",
+                            ('"reference plan"',)):
+        print(*row)
+    for stem in ("ReferencePlan", "EncounterEntry", "SharedEncounter", "PairedPlasticity"):
+        for path, ids in conn.execute("""
+            SELECT c.path, group_concat(DISTINCT r.record)
+            FROM (SELECT DISTINCT path FROM catalogue_declaration WHERE path LIKE ?) c
+            LEFT JOIN record_reference r ON r.path = c.path GROUP BY c.path
+        """, ("%/" + stem + ".lean",)):
+            print(path, ids or "无直接文件引用")
+    conn.close()
+PY
+```
+
+</details>
+
+**一次回查最好能改变下一项工作。** 若旧证明已经给出所要的结论，就沿用它，连同会使它失效的例子。若两边用同一个词，先试着撤掉声称传过去的那一项，看后面的结果变不变。只有一个存在例时，检验还有没有别的机制也能交出相同记录。若都没找到，留下查过的范围。旁边的[先辨来源还是先改选](#cut-or-act)已经示范了怎样保留旧的 `escape_budget`，再往前多走一步。
 
 <a id="reader-sources"></a>
 ## 回到当时的审阅原件
