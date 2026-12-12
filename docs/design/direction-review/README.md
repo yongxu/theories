@@ -1,5 +1,7 @@
 # 一场变化怎样产生能理解并改变它的结构
 
+**[把历史中经得起重问的发现拼成一套理论](CONTINUITY.zh.md#unification)**　[从旧问题和反例找起](CONTINUITY.zh.md#before-rebuilding)。[一次接通的例子](CONTINUITY.zh.md#third)里，两种问法通过同一轮复核，自己也都撑住了。为什么只有一边还容得下第三位来纠错？
+
 **[求真与《文》 · 两轮问答与 Ren 的确认](TRUTH-DIALOGUE-2026-12-12.zh.md)**　认识中最后聚成的那个点，与万物生成的起点有什么关系？从[点、无变、信号和价值怎样出现](TRUTH-DIALOGUE-2026-12-12.zh.md#appearance)，读到[另一个人怎样亲自走一遍](TRUTH-DIALOGUE-2026-12-12.zh.md#everyone)。
 
 [谁指定了条件？](WHO-SETS-THE-QUESTION-2026-12-12.zh.md)　从变动的竞争者名单，回读[什么是理，什么要验](LI-AND-YAN-2026-12-12.zh.md)。两种机制能给出完全相同的观测概率，却对同一干预作出相反预言。
