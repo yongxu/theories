@@ -6,6 +6,16 @@
 
 [谁指定了条件？](design/direction-review/WHO-SETS-THE-QUESTION-2026-12-12.zh.md) · [什么是「它就是如此」的理？验又改变了什么？](design/direction-review/LI-AND-YAN-2026-12-12.zh.md)　从两道防火墙回到经历如何改变目的，行动如何改变下一次求证的条件。
 
+[还能走到多远 · 回答全文](design/direction-review/HOW-FAR-2026-12-12.zh.md)与[关于聚焦、生死和换代的续问](design/direction-review/FOCUS-AND-TURNOVER-2026-12-12.zh.md)从同一条局部律追问，个体消失以后，哪些区别仍能参与下一次形成。
+
+[从初衷看全貌](design/direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md) · [无常、生死与聚焦的对话原文](design/direction-review/TURNOVER-DIALOGUE-2026-12-12.zh.md) · [动手核对两地所说的是不是同一处](design/direction-review/shared-sources.zh.html) · [恢复后还能问什么](design/direction-review/AFTER-RECOVERY-2026-12-12.zh.md)
+
+[怎样把底层的一条理求完整？](design/direction-review/EXACT-SCALES-2026-12-12.zh.md)从有限初态的全部结局，追到一句话足以支撑哪些后续推演。
+
+[如果已经恢复，为什么还要记得谁让过一次？](design/direction-review/WHAT-MUST-SURVIVE-2026-12-12.zh.md)从两人的一次取用，追到怎样判断一份记录对任意长的存续方案是否够用。
+
+[留下两次读数，后来者能问什么？](design/direction-review/THE-SECOND-QUESTION-2026-12-12.zh.md)　[从一盏灯重放](design/direction-review/next-question.zh.html)，比较改变取证、推迟测量和保存不同来历的作用。
+
 [English introduction](../README.md) · [Formal guide](../formal/README.md) · [Design history](design/README.md)
 
 ---

@@ -6,6 +6,14 @@
 
 [求真与《文》 · 两轮问答](direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md)　点、无变、信号和价值怎样出现？怎样核对在《文》中推演与在世界中变化的对应？　[六线进度与下一次检验](direction-review/PROGRESS-2026-12-12.zh.md#six)
 
+[如果已经恢复，为什么还要记得谁让过一次？](direction-review/WHAT-MUST-SURVIVE-2026-12-12.zh.md)　从同一段经历核对存续、统计、信息、量子记忆、博弈与意愿的连接。
+
+[下一回轮到谁？](direction-review/WHO-TAKES-THE-NEXT-TURN-2026-12-12.zh.md) · [第二次尝试从哪里来？](direction-review/HOW-A-SECOND-ATTEMPT-STARTS-2026-12-12.zh.md) · [若下一位还没有决定问什么](direction-review/THE-SECOND-QUESTION-2026-12-12.zh.md) · [改问一句话](direction-review/next-question.zh.html#transfer)
+
+[怎样把底层的一条理求完整？](direction-review/EXACT-SCALES-2026-12-12.zh.md) · [还能走到多远 · 回答全文](direction-review/HOW-FAR-2026-12-12.zh.md) · [一支消失以后，哪些区别能交给下一代](direction-review/FOCUS-AND-TURNOVER-2026-12-12.zh.md)
+
+[从生命、智能、语言、社会与生态看整个问题](direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md) · [原问与上轮对话](direction-review/TURNOVER-DIALOGUE-2026-12-12.zh.md) · [两地同言「取一」](direction-review/shared-sources.zh.html) · [恢复后还能问什么](direction-review/AFTER-RECOVERY-2026-12-12.zh.md)
+
 ---
 
 ## 收录档案 · Dossiers
