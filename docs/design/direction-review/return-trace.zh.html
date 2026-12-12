@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>右格又有片，旧片回来了吗？</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f5,#171d1c);
+  --ink: light-dark(#192f2c,#edf3eb);
+  --soft: light-dark(#536864,#b4c7c0);
+  --line: light-dark(#ccd6d0,#3c5049);
+  --wash: light-dark(#edf2ee,#1f302c);
+  --sea: light-dark(#0b6257,#88d6c4);
+  --rust: light-dark(#96461c,#ffb88b);
+  --blue: light-dark(#335f98,#a6caff);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0; font: 16px/1.66 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color: var(--ink); background: var(--paper); font-variant-numeric: tabular-nums;
+}
+main { width: min(50rem,92%); margin: clamp(1.2rem,4vw,3.2rem) auto 3rem }
+header, nav, .action, footer { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem }
+header { justify-content: space-between; font-size: .86rem; color: var(--sea); letter-spacing: .06em }
+a { color: var(--sea); text-underline-offset: .23em }
+h1 { font: 600 clamp(1.48rem,3.7vw,2.3rem)/1.36 ui-serif,"Songti SC",serif; margin: .8rem 0 .5rem; text-wrap: balance }
+p { margin: 0 }
+.lead { max-width: 43rem }
+button { font: inherit; color: inherit; background: transparent; cursor: pointer; min-block-size: 44px; border: 1px solid var(--line); border-radius: 9px }
+button:hover:not(:disabled) { border-color: var(--sea) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+button[aria-pressed=true],button[aria-current=step] { color: var(--paper); background: var(--ink); border-color: var(--ink) }
+button[disabled] { color: var(--soft); opacity: .45; cursor: default }
+.action { margin: 1.2rem 0 }
+.action button { flex: 1 1 11rem; padding: .42rem .95rem; text-align: left }
+.action b,.action small { display: block }
+.action small { font-size: .85rem; color: var(--soft) }
+.action button[aria-pressed=true] small { color: inherit }
+nav { gap: .3rem; margin: .9rem 0 .7rem }
+nav .key { margin-right: auto; font-size: .92rem }
+nav .ticks { flex: 0 1 25rem; display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 3px }
+.ticks button { border-color: transparent; padding: 0; min-width: 0; line-height: 1; border-radius: 7px }
+#again { padding: 0 .7rem; font-size: .88rem }
+#stage { padding: .15rem 0; border-block: 1px solid var(--line) }
+.row { padding: .85rem 0; display: grid; grid-template-columns: 9rem 1fr 11rem; gap: .8rem; align-items: center }
+.row + .row { border-top: 1px solid var(--line) }
+.name { font-weight: 650 }
+.name small,.explain small { color: var(--soft); font-weight: 400; display: block; font-size: .86rem }
+.slots { display: grid; grid-template-columns: 1fr 1.55fr 1fr; gap: .45rem; text-align: center }
+.cell,.queue { padding: .45rem .15rem .55rem; border-radius: .6rem; background: var(--wash); min-width: 0 }
+.queue { border: 1px solid var(--line); background: transparent }
+.label { color: var(--soft); font-size: .82rem }
+.pieces { display: flex; justify-content: center; gap: .16rem; margin-top: .38rem; min-height: 2.1rem; align-items: center }
+.piece { display: inline-grid; place-items: center; height: 2.1rem; width: 2.1rem; flex: 0 0 auto;
+  color: var(--paper); font: italic 600 1.34rem/1.05 ui-serif,Georgia,serif }
+.a { background: var(--sea); border-radius: 50% }
+.b { background: var(--rust); border-radius: 24% }
+.c { background: var(--blue); border-radius: 50% 50% 18% 18% }
+.empty { color: var(--soft); font-size: .91rem }
+.explain { line-height: 1.65; font-size: .95rem }
+#answer { margin: .85rem 0 1.1rem; max-width: 45rem }
+#answer b { color: var(--sea) }
+details { border-top: 1px solid var(--line); padding: .7rem 0 }
+details>p,details li { margin-top: .45rem; max-width: 44rem }
+details ol { margin: 0; padding-left: 1.5rem }
+summary { cursor: pointer; color: var(--sea) }
+footer { margin-top: .9rem; color: var(--soft); font-size: .85rem }
+footer span { margin-right: auto }
+[hidden] { display: none !important }
+@media(max-width: 760px) {
+ .row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .42rem }
+ .name small { display: block }
+ .explain { text-align: right }
+ .slots { grid-row: 2; grid-column: 1/-1 }
+ nav .ticks { order: 3; flex-basis: 100% }
+}
+@media(max-width: 465px) {
+ nav .ticks { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 4px }
+ summary { min-height: 44px; align-content: center }
+ body { font-size: 15px }
+ .action { gap: .44rem; flex-wrap: nowrap }
+ .action button { padding: .5rem; flex: 1 }
+ .action small { font-size: .79rem }
+ .row { padding: .65rem 0 }
+ .piece { height: 1.82rem; width: 1.82rem; font-size: 1.18rem }
+ .explain { font-size: .89rem }
+ .name small,.explain small { font-size: .79rem }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><span>一次回流 · 第五拍</span><a href="RETURN-TRACE-2026-12-12.zh.md">看推演与证明</a></header>
+  <h1>右格又有片，旧片回来了吗？</h1>
+  <p class="lead">前两枚回片都绕了板，路上已有痕迹。第四拍末，右格的 a 或许还能空等一拍，或许已经等不起了。第五拍，b 会送到左格，换回 c。</p>
+  <p class="lead">第五拍的读数不会送到。请在第四拍末替 c 定好回程，不能再看右格。到了第六拍末，原来在右格的 a 回队了吗？</p>
+  <div class="action" role="group" aria-label="决定第五拍回来的 c 怎样走">
+    <button type="button" data-route="cross" aria-pressed="false"><b>让 c 碰板</b><small>第六拍继续送左</small></button>
+    <button type="button" data-route="bypass" aria-pressed="false"><b>让 c 绕板</b><small>第六拍改送右</small></button>
+  </div>
+  <nav aria-label="逐拍重看">
+    <b class="key" id="position">第四拍末</b>
+    <div role="group" class="ticks" aria-label="查看哪一拍的末态"></div>
+    <button type="button" id="again">回到题面</button>
+  </nav>
+  <div id="stage" aria-label="各处的片与回程记录"></div>
+  <p aria-live="polite" id="answer"></p>
+  <noscript>请启用 JavaScript 逐拍查看，或直接阅读旁边的推演与证明。</noscript>
+  <details>
+    <summary>每拍怎样走？</summary>
+    <ol>
+      <li>队首沿板所指方向送出，板翻面。格里有旧片，就换回队尾。回片再碰一次板，下拍仍送同侧。绕过板，下拍改送另一侧。</li>
+      <li>没人送来的格子要等。长格能空等一次，短格一次也等不起。到期那拍若有新片抵达，仍能把旧片换回来。</li>
+      <li>两格起初都长。从第四拍新送入的 a 起，右格可能变短，此后固定。左格一直长。除第五拍由你指定外，若另一格的片在空等这拍后仍然在格里，回片绕板，否则碰板。没回片就没有这次选择。</li>
+      <li>即使队空，格里的片还会到期。字母只用来核对去向，翻板和格子都不读字母。</li>
+    </ol>
+  </details>
+  <details id="question">
+    <summary>已经知道读数没送到，还差什么？</summary>
+    <p>两种经历里接点都失灵。若能排除右格同时变短，这次可以沿旧路绕板。若不能排除，旧路和「没收到」都无法告诉你 a 还等不等得起。等到第五拍末看见区别，板已经决定下一次送往哪边。</p>
+    <p>试把回程换一次。只保住队里不断片，和保住所有还能持续的地方，要求会不同。</p>
+  </details>
+  <footer><span>逐拍记录取自 Lean，断读只发生在第五拍。</span><a href="ReturnTracePage.lean">记录生成</a><a href="ReturnTrace.lean">逐项核对</a></footer>
+</main>
+<script id="records" type="text/plain">
+long-bypass abc - - L -
+long-bypass bc a - R -
+long-bypass c a b L -
+long-bypass a c b R a
+long-bypass b c a L b
+long-bypass c b a R c
+long-bypass a b c L a
+long-bypass b a c R b
+long-bypass c a b L c
+long-cross abc - - L -
+long-cross bc a - R -
+long-cross c a b L -
+long-cross a c b R a
+long-cross b c a L b
+long-cross c b a L c
+long-cross b c - L b
+long-cross c b - L c
+long-cross b c - L b
+short-bypass abc - - L -
+short-bypass bc a - R -
+short-bypass c a b L -
+short-bypass a c b R a
+short-bypass b c a L b
+short-bypass c b - R c
+short-bypass - b c L -
+short-bypass - - - L -
+short-bypass - - - L -
+short-cross abc - - L -
+short-cross bc a - R -
+short-cross c a b L -
+short-cross a c b R a
+short-cross b c a L b
+short-cross c b - L c
+short-cross b c - L b
+short-cross c b - L c
+short-cross b c - L b
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const log = {};
+for (const line of $("records").textContent.trim().split(/\r?\n/)) {
+  const [key, queue, left, right, direction, returned] = line.split(" ");
+  (log[key] ??= []).push({queue, left, right, direction, returned});
+}
+const choices = [...document.querySelectorAll("[data-route]")];
+const numerals = "零一二三四五六七八";
+let route = null;
+let tick = 4;
+const steps = Array.from(numerals, (name, t) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = String(t);
+  button.setAttribute("aria-label", t === 0 ? "起始" : "第" + name + "拍末");
+  button.onclick = () => { tick = t; draw(); };
+  document.querySelector(".ticks").append(button);
+  return button;
+});
+function pieces(xs) {
+  if (xs === "-") return '<span class="empty">空</span>';
+  return [...xs].map(x => '<span class="piece ' + x + '">' + x + '</span>').join("");
+}
+function slot(label, values, isQueue=false) {
+  return '<div class="' + (isQueue ? "queue" : "cell") + '"><div class="label">' +
+    label + '</div><div class="pieces">' + pieces(values) + '</div></div>';
+}
+function view(wide) {
+  const data = log[(wide ? "long-" : "short-") + (route || "bypass")];
+  const s = data[tick], prev = data[tick-1];
+  const label = !route ? "岔口所见" : wide ? "右格仍长" : "右格变短";
+  const note = !route ? "两种来历都相容" : tick < 4 ? "此时尚未改变" :
+    tick === 4 ? (wide ? "a 还能空等一次" : "a 已到最后一拍") : tick === 5 ? "读数未送达" : "接点已恢复";
+  const action = !prev ? "三枚都在队里" : prev.queue === "-" ? "没有片可送" :
+    "送 " + prev.queue[0] + " 到" + (prev.direction === "L" ? "左" : "右") + "格";
+  const result = !prev ? "尚未出发" : s.returned === "-" ? "没有旧片回来" : "旧片 " + s.returned + " 回到队里";
+  const next = s.queue === "-" ? "无片可送" : s.direction === "L" ? "下拍送左" : "下拍送右";
+  return '<section class="row" aria-label="' + label + '"><div class="name">' +
+    label + '<small>' + note + '</small></div><div class="slots">' +
+    slot("左格",s.left) + slot("队 · " + next,s.queue,true) + slot("右格",s.right) +
+    '</div><div class="explain">' + action + '<small>' + result + '</small></div></section>';
+}
+function response() {
+  if (tick === 0) return "从 a、b、c 依次排队开始，板朝左。";
+  if (tick < 3) return "送到空格，没有旧片回队。板只翻了一次。";
+  if (tick === 3) return "c 换回了 a。右格的 b 空等一拍后仍在，a 因而绕板。若第四拍没人送右，b 就会失效。";
+  if (tick === 4) return route ? "队里的 b、左格的 c、右格的 a 和旧路痕迹都一样。格长是复盘时才揭示的。" :
+    "接手时只能看见这份记录。先选回程，再把两种经历摊开核对。";
+  if (tick === 5) return "一个 a 还在，一个已经失效。现在才看见区别，下一拍的去向已经定了。";
+  if (route === "cross") return "<b>两边都只剩左格和队在互换。</b> 右格变短时，能持续的地方都保住了。右格仍长时，原本可以留下的 a 从此回不来。";
+  return tick === 6 ?
+    "<b>两边都看见左 b、右 c。</b> 看队里。右格仍长，a 回来了。右格变短，c 只是送到那里的最后一枚。再看第七拍。" :
+    "<b>一边在继续，另一边已经没有片了。</b> 第六拍两格的片名完全相同，只有一边收回了 a。";
+}
+function draw() {
+  $("position").textContent = tick === 0 ? "起始" : "第" + numerals[tick] + "拍末";
+  choices.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.route === route)));
+  steps.forEach((b,i) => {
+    b.disabled = !route && i > 4;
+    if (i === tick) b.setAttribute("aria-current","step"); else b.removeAttribute("aria-current");
+  });
+  $("stage").innerHTML = view(true) + (route ? view(false) : "");
+  $("answer").innerHTML = response();
+  $("question").hidden = !route;
+}
+choices.forEach(b => b.onclick = () => { route = b.dataset.route; tick = 6; draw(); });
+$("again").onclick = () => { route = null; tick = 4; $("question").open = false; draw(); };
+draw();
+</script>
+</html>
