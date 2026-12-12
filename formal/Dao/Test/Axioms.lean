@@ -23,7 +23,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
-   `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
+   `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND `zero_axiom_modules`
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.Refinement`):
@@ -1913,7 +1913,32 @@ info: 'Dao.Alignment.CoGovernance.privateMonitoringOpensEndogenousDimension' dep
 /-- info: 'Dao.Alignment.CoGovernance.monitoredRegimeGenesisWitness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Alignment.CoGovernance.monitoredRegimeGenesisWitness
 
+-- `Dao.Alignment.ProjectedReport` (standard Mathlib axioms)
+/-- info: 'Dao.Alignment.ProjectedReport.taggedExactIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.ProjectedReport.taggedExactIff
+
+/-- info: 'Dao.Alignment.ProjectedReport.fixedIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.ProjectedReport.fixedIff
+
+/-- info: 'Dao.Alignment.ProjectedReport.designIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.ProjectedReport.designIff
+
+/-- info: 'Dao.Alignment.ProjectedReport.twoConventions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.ProjectedReport.twoConventions
+
+/-- info: 'Dao.Alignment.ProjectedReport.fixedLinearIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.ProjectedReport.fixedLinearIff
+
 -- `Dao.Alignment.Mechanistic`
+/-- info: 'Dao.Alignment.Mechanistic.recoverAfterProjectionIffCut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.Mechanistic.recoverAfterProjectionIffCut
+
+/-- info: 'Dao.Alignment.Mechanistic.overlapErrorIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.Mechanistic.overlapErrorIff
+
+/-- info: 'Dao.Alignment.Mechanistic.projectedSignSplit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.Mechanistic.projectedSignSplit
+
 /--
 info: 'Dao.Alignment.Mechanistic.entangledSurgeryParetoVsAnchoredAirGap' depends on axioms: [propext,
  Classical.choice,
@@ -2090,6 +2115,7 @@ run_cmd do
     `Dao.Alignment.CoAlignment,
     `Dao.Alignment.ReflectiveAgency,
     `Dao.Alignment.CoGovernance,
+    `Dao.Alignment.ProjectedReport,
     `Dao.Alignment.Mechanistic,
     `Dao.Alignment.Refinement,
     `Dao.Alignment.GatedRuntime
