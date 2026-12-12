@@ -2,8 +2,8 @@
 # Focused checks. The optional joint proof lives next to its assumptions in the note.
 set -euo pipefail
 case "$*" in
-  ""|--with-shock|--with-start) ;;
-  *) echo "usage: $0 [--with-shock | --with-start]" >&2; exit 2 ;;
+  ""|--with-shock|--with-start|--with-voice) ;;
+  *) echo "usage: $0 [--with-shock | --with-start | --with-voice]" >&2; exit 2 ;;
 esac
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
@@ -13,8 +13,11 @@ mkdir -p "$tmp/WenBridges/Export" "$tmp/reports"
 cp "$root/wen/bridges/export/NativeCorpus.lean" "$tmp/WenBridges/Export/"
 cp "$root/wen/bridges"/{Common,ExactSummaryIffFibers}.lean "$tmp/WenBridges/"
 cp "$here"/{EncounterTrace,EncounterRenewal,EncounterChoice}.lean "$tmp/"
-if [[ "$*" == --with-start ]]; then
+if [[ "$*" == --with-start || "$*" == --with-voice ]]; then
   cp "$here"/{EncounterStart,EncounterCost,EncounterSuccession,EncounterBreak}.lean "$tmp/"
+fi
+if [[ "$*" == --with-voice ]]; then
+  cp "$here"/{VoiceValue,VoiceReturn}.lean "$tmp/"
 fi
 if [[ "$*" == --with-shock ]]; then
   cp "$here"/{TwoSeeds,SharedShock,ShockFromWen}.lean "$tmp/"
@@ -42,7 +45,7 @@ grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$tmp/WenBridges/ExactS
 check_module EncounterTrace 10
 check_module EncounterRenewal 8
 check_module EncounterChoice 9
-if [[ "$*" == --with-start ]]; then
+if [[ "$*" == --with-start || "$*" == --with-voice ]]; then
   check_module EncounterStart 3
   check_module EncounterCost 3
   check_module EncounterSuccession 7
@@ -53,4 +56,9 @@ if [[ "$*" == --with-shock ]]; then
   check_module SharedShock 7
   check_module ShockFromWen 4
   check_module EncounterJoin 1
+fi
+if [[ "$*" == --with-voice ]]; then
+  check_module VoiceValue 5
+  check_module VoiceReturn 14
+  python3 -B "$here/check_voice.py" "$tmp/VoiceReturn.log"
 fi
