@@ -1,25 +1,34 @@
 #!/usr/bin/env bash
-# Only the import closure of AskAgain.lean. A linked checkout can supply
-# an existing build of Dao.Core as the first argument.
+# check_ask_again.sh [--with-action] [existing Dao.Core build directory]
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$src/../../.." && pwd)
 cd "$root/formal"
+action=false
+if [[ ${1:-} == --with-action ]]; then
+  action=true
+  shift
+fi
 build=${1:-"$PWD/.lake/build/lib/lean"}
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/ask-again.XXXXXXXX")
 trap 'rm -r -- "$tmp"' EXIT
 mkdir -p "$tmp/WenBridges/Export" "$tmp/reports"
 cp "$root/wen/bridges/export/NativeCorpus.lean" "$tmp/WenBridges/Export/"
 cp "$root/wen/bridges"/{Common,ExactSummaryIffFibers}.lean "$tmp/WenBridges/"
-# The independent learning branch predates six of the supplied modules.
+# The independent learning branch predates some of the supplied modules.
 # Read missing sources from the original experiment without checking it out.
 units=(EncounterTrace EncounterRenewal EncounterChoice EncounterStart EncounterSuccession
        VoiceValue VoiceReturn VoicePause VoiceOverlap LearnContact AskAgain)
+pin=403f7b2b22
+if [[ "$action" == true ]]; then
+  units+=(VoiceOrder VoiceSplit BillAction)
+  pin=f2a51ce019
+fi
 for m in "${units[@]}"; do
   if [[ -f "$src/$m.lean" ]]; then
     cp "$src/$m.lean" "$tmp/"
   else
-    git -C "$root" show "403f7b2b22:docs/design/direction-review/$m.lean" > "$tmp/$m.lean"
+    git -C "$root" show "$pin:docs/design/direction-review/$m.lean" > "$tmp/$m.lean"
   fi
 done
 export LEAN_PATH="$tmp:$build" WEN_BRIDGES_REPORT_DIR="$tmp/reports"
@@ -30,3 +39,7 @@ done
 grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$tmp/WenBridges/ExactSummaryIffFibers.log"
 test "$(grep -c '^#print axioms ' "$tmp/AskAgain.lean")" -eq 16
 test "$(grep -c 'does not depend on any axioms' "$tmp/AskAgain.log")" -eq 16
+if [[ "$action" == true ]]; then
+  test "$(grep -c '^#print axioms ' "$tmp/BillAction.lean")" -eq 14
+  test "$(grep -c 'does not depend on any axioms' "$tmp/BillAction.log")" -eq 14
+fi
