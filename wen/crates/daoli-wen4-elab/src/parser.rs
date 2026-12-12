@@ -41,6 +41,7 @@ fn parse_top_item(item: RawTopItem) -> Result<TopDecl, Wen4ElabError> {
             Ok(TopDecl::ExecDecl {
                 name,
                 params,
+                param_header,
                 body_clause,
                 stmts,
             })

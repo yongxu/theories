@@ -214,11 +214,10 @@
       "theorems": {
         "带良基秩升格为用": {
           "source": "立律曰带良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器历步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。",
-          "class": "template",
+          "class": "typed",
           "route": "RankedPromotion",
-          "disposition": "not_yet_formalised",
-          "reason": "Kernel checked the RankedPromotion template.",
-          "first_unread_expression": "算器历步以初储与定耗以现储为良基秩必停于"
+          "disposition": "checks_the_written_sentence",
+          "migrated_from": {"source": "立律曰带良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器历步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。", "class": "template", "route": "RankedPromotion"}
         }
       },
       "true_typed_open_ops": []
@@ -1639,11 +1638,10 @@
         },
         "算器步凭现储良基秩升格为用": {
           "source": "立律曰算器步凭现储良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。",
-          "class": "template",
+          "class": "typed",
           "route": "RankedPromotion",
-          "disposition": "not_yet_formalised",
-          "reason": "Kernel checked the RankedPromotion template.",
-          "first_unread_expression": "算器步以初储与定耗以现储为良基秩必停于"
+          "disposition": "checks_the_written_sentence",
+          "migrated_from": {"source": "立律曰算器步凭现储良基秩升格为用：凡初储、定耗属自然数，若定耗逾零，则算器步以初储与定耗以现储为良基秩必停于不逾初储之步，合法升格为用。", "class": "template", "route": "RankedPromotion"}
         },
         "良基秩降必有限步停机": {
           "source": "立律曰良基秩降必有限步停机：凡机属步进机、凡秩映属机态域至自然数之映，若凡态属机态域若机之停态判于态同否皆有秩映于机之单步移于态严不及秩映于态，则凡初态属机态域皆有终态属机态域使定燃运行以机、秩映于初态与初态同已停得态以终态。",
@@ -2328,14 +2326,14 @@
         "typed": 1
       },
       "tests/wen4_corpus": {
-        "checks_the_written_sentence": 71,
-        "not_yet_formalised": 19,
+        "checks_the_written_sentence": 72,
+        "not_yet_formalised": 18,
         "files": 27,
         "files_failed": 3,
         "skeleton": 2,
-        "template": 17,
+        "template": 16,
         "true_typed_open_ops": 6,
-        "typed": 71
+        "typed": 72
       },
       "wen4-compiler": {
         "checks_the_written_sentence": 0,
@@ -2368,14 +2366,14 @@
         "typed": 1
       },
       "wen4-meta": {
-        "checks_the_written_sentence": 0,
-        "not_yet_formalised": 60,
+        "checks_the_written_sentence": 1,
+        "not_yet_formalised": 59,
         "files": 6,
         "files_failed": 0,
         "skeleton": 59,
-        "template": 1,
+        "template": 0,
         "true_typed_open_ops": 0,
-        "typed": 0
+        "typed": 1
       },
       "wen4-seed-spec": {
         "checks_the_written_sentence": 0,
@@ -2409,14 +2407,14 @@
       "Wall4Reflection": 1
     },
     "overall": {
-      "checks_the_written_sentence": 82,
-      "not_yet_formalised": 174,
+      "checks_the_written_sentence": 84,
+      "not_yet_formalised": 172,
       "files": 58,
       "files_failed": 15,
       "skeleton": 148,
-      "template": 26,
+      "template": 24,
       "true_typed_open_ops": 14,
-      "typed": 82
+      "typed": 84
     }
   }
 }

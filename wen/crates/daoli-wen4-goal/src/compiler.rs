@@ -2,7 +2,7 @@
 //! `daoli-kernel-v2` `"DGOAL\x02"` `GoalFrameV2`).
 //!
 //! Strictly zero dependency on `daoli-wen4-elab` / `daoli-seed` / `daoli-smt`.
-//! Proof bodies (`证：…毕。`) and Track B exec bodies (`立运曰…乃止。`) are discarded
+//! Proof text is discarded. Executions keep a checked countdown rank only
 //! at lex time by single-counter $O(n)$ DFAs (`SkipProofBody` / `SkipExecDecl`).
 
 use alloc::{
@@ -15,7 +15,7 @@ use alloc::{
 };
 use daoli_kernel_v2::{
     check_term_is_sort, encode_goal_v2, level_is_always_zero, ConstId, CtorInputV2, DeclInputV2,
-    Env, GoalFrameV2, InductiveInputV2, KernelBudget, Level, PrecondExpr, PrecondHeader, RankProof,
+    Env, GoalFrameV2, InductiveInputV2, KernelBudget, Level, PrecondExpr, PrecondHeader,
     RoleSlot, Term, WallTaint,
 };
 
@@ -40,7 +40,7 @@ use crate::module_loader::{
 use crate::prelude::{
     and_ty, apps, bool_ty, dint, dsrat, eq_ty, install_goal_prelude_v2, le_ty, lt_ty, nat,
     nat_lit, not_ty, succ, zero, CID_ADD, CID_BFALSE, CID_BNOT, CID_BOR, CID_BTRUE, CID_DUAL_ADD,
-    CID_DUAL_MUL, CID_DUAL_SND, CID_EXISTS, CID_FALSE, CID_FINDIST, CID_LE_REFL, CID_MUL, CID_OR,
+    CID_DUAL_MUL, CID_DUAL_SND, CID_EXISTS, CID_FALSE, CID_FINDIST, CID_MUL, CID_OR,
     CID_PAIR0, CID_PAIR0_MK, CID_RAT, CID_RAT_DEN, CID_RAT_EQUIV, CID_RAT_MK, CID_RAT_NUM,
     CID_SUB, CID_TRUE, CID_TRUE_INTRO, USER_CONST_FLOOR,
 };
@@ -84,6 +84,8 @@ pub struct GoalCompiler {
     morphisms: Vec<String>,
     defs: BTreeMap<String, DefInfo>,
     exec_decls: Vec<ExecDeclHeader>,
+    countdown_ranks: BTreeMap<ConstId, String>,
+    countdown_promotions: BTreeMap<ConstId, ConstId>,
     open_operators: Vec<OpenOperatorDecl>,
     chronicle_nodes: Vec<ChronicleNode>,
     host_bridge_entries: Vec<(String, String, ConstId, ConstId)>,
@@ -117,6 +119,8 @@ impl GoalCompiler {
             morphisms: Vec::new(),
             defs: BTreeMap::new(),
             exec_decls: Vec::new(),
+            countdown_ranks: BTreeMap::new(),
+            countdown_promotions: BTreeMap::new(),
             open_operators: Vec::new(),
             chronicle_nodes: Vec::new(),
             host_bridge_entries: Vec::new(),
@@ -214,10 +218,18 @@ impl GoalCompiler {
     /// `daoli-wen4-elab`), so its definitions and types are in scope for the root goals. Only the
     /// root module's own theorems are emitted as `"DGOAL\x02"` frames.
     pub fn compile_source_with_resolver(
-        mut self,
+        self,
         source: &str,
         resolver: &dyn ModuleResolver,
     ) -> Result<Wen4GoalReport, Wen4GoalError> {
+        Ok(self.compile_for_replay(source, resolver)?.0)
+    }
+
+    pub(super) fn compile_for_replay(
+        mut self,
+        source: &str,
+        resolver: &dyn ModuleResolver,
+    ) -> Result<(Wen4GoalReport, crate::countdown::Bindings), Wen4GoalError> {
         let root_items = segment_top_level_skip_bodies(source)?;
         let root_imports = collect_item_imports(&root_items);
         let deps = load_import_closure(&root_imports, resolver, |_, src| {
@@ -251,7 +263,7 @@ impl GoalCompiler {
             .map(|(n, f, _)| (n.clone(), f.clone()))
             .collect();
 
-        Ok(Wen4GoalReport {
+        let report = Wen4GoalReport {
             goal_v2_bytes: root_goal_v2,
             goal_frame: root_goal_frame,
             all_goal_v2_bytes: all_goal_v2,
@@ -264,7 +276,14 @@ impl GoalCompiler {
             open_operators: self.open_operators,
             yu_bridges: self.yu_bridges,
             imported_modules,
-        })
+        };
+        Ok((
+            report,
+            crate::countdown::Bindings {
+                source_env: self.env,
+                promotions: self.countdown_promotions,
+            },
+        ))
     }
 
     /// Compile one module (a dependency, or the root when `module_name` is empty) and apply the
@@ -375,8 +394,22 @@ impl GoalCompiler {
                         body: text,
                     });
                 }
-                RawTopItem::Exec { name, param_header } => {
+                RawTopItem::Exec {
+                    name,
+                    param_header,
+                    countdown_rank,
+                } => {
+                    if self.exec_decls.iter().any(|f| f.name == name) {
+                        return Err(Wen4GoalError::new(
+                            "E-WEN4-SYNTAX",
+                            "ambiguous duplicate execution name",
+                        ));
+                    }
                     self.register_exec_header(&name, &param_header)?;
+                    if let Some(rank) = countdown_rank {
+                        self.countdown_ranks
+                            .insert(self.exec_decls.last().unwrap().id, rank);
+                    }
                 }
                 RawTopItem::Theorem { name, goal_clause } => {
                     self.compile_theorem_goal(&name, &goal_clause)?;
@@ -1723,7 +1756,16 @@ impl GoalCompiler {
         let ref_exec_idx = self
             .exec_decls
             .iter()
-            .position(|e| goal_clause.contains(&e.name));
+            .position(|e| {
+                self.countdown_ranks.get(&e.id).is_some_and(|rank| {
+                    crate::countdown::goal(&e.name, &e.params, rank, goal_clause).is_some()
+                })
+            })
+            .or_else(|| {
+                self.exec_decls
+                    .iter()
+                    .position(|e| goal_clause.contains(&e.name))
+            });
         if let Some(idx) = ref_exec_idx {
             let has_promotion =
                 goal_clause.contains("升格为用") && goal_clause.contains("良基秩");
@@ -1736,67 +1778,23 @@ impl GoalCompiler {
                     ),
                 ));
             }
-            // Lawfully reserve promoted `用` ConstId matching `daoli-wen4-elab` identically!
-            // `[HIGH-2]`: non-vacuous quantified `descent_prop : ∀ n : DNat, DLe n n`!
+            let f = &self.exec_decls[idx];
+            let expected_ty = self
+                .countdown_ranks
+                .get(&f.id)
+                .and_then(|rank| crate::countdown::goal(&f.name, &f.params, rank, goal_clause))
+                .ok_or_else(|| {
+                    Wen4GoalError::new("E-RANK-PROOF-INVALID", "unrecognised countdown or bound")
+                })?;
+            // Mirror the producer's numbering, but never insert a made-up function or
+            // descent proof. The independent goal contains the computation itself.
             let promoted_id = self.alloc_id();
-            let exec_params_len = self.exec_decls[idx].params.len();
-            let mut exec_ty = nat();
-            for _ in 0..exec_params_len {
-                exec_ty = Term::pi(RoleSlot::Value, nat(), exec_ty);
-            }
-            let mut total_val = zero();
-            for _ in 0..exec_params_len {
-                total_val = Term::lam(RoleSlot::Value, nat(), total_val);
-            }
-            let descent_prop = Term::pi(
-                RoleSlot::Value,
-                nat(),
-                le_ty(Term::Var(0), Term::Var(0)),
-            );
-            let descent_proof = Term::lam(
-                RoleSlot::Value,
-                nat(),
-                Term::app(Term::const_simple(CID_LE_REFL), Term::Var(0)),
-            );
-            self.env.add_decl(
-                DeclInputV2::ExecDecl {
-                    id: promoted_id,
-                    name: format!("w4_yong_{}", promoted_id),
-                    level_params: 0,
-                    level_constraints: vec![],
-                    taint: WallTaint::eff(),
-                    precond: PrecondHeader::top(),
-                    ty: exec_ty,
-                    exec_body: total_val.clone(),
-                    rank_proof: Some(RankProof {
-                        total_val,
-                        rank_fn: Term::lam(RoleSlot::Value, nat(), Term::Var(0)),
-                        descent_prop,
-                        descent_proof,
-                    }),
-                },
-                &mut self.budget,
-            )?;
             self.exec_decls[idx].promoted_to_yong = true;
-            self.module_taint = self.module_taint.discharge_eff();
-
+            if self.exec_decls.iter().all(|f| f.promoted_to_yong) {
+                self.module_taint = self.module_taint.discharge_eff();
+            }
             let root_id = self.alloc_id();
-            let expected_ty = Term::pi(
-                RoleSlot::Value,
-                nat(),
-                Term::pi(
-                    RoleSlot::Value,
-                    nat(),
-                    Term::pi(
-                        RoleSlot::Premise,
-                        lt_ty(zero(), Term::Var(0)),
-                        le_ty(
-                            apps(Term::const_simple(promoted_id), vec![Term::Var(2), Term::Var(1)]),
-                            Term::Var(2),
-                        ),
-                    ),
-                ),
-            );
+            self.countdown_promotions.insert(root_id, promoted_id);
             return self.emit_checked_goal_frame(
                 name,
                 root_id,
@@ -1805,6 +1803,13 @@ impl GoalCompiler {
                 expected_precond,
                 expected_ty,
             );
+        }
+
+        if goal_clause.contains("为良基秩必停于") && goal_clause.contains("升格为用") {
+            return Err(Wen4GoalError::new(
+                "E-RANK-PROOF-INVALID",
+                "missing countdown declaration",
+            ));
         }
 
         // Check first-class `喻` lax functor bridge reference & `E-YU-BEYOND-BOUND` enforcement

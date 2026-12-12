@@ -6,7 +6,7 @@
 //! - Rejects any Western bracket/ASCII skeleton or retired token (`称/迭/略/谬/并证/本身` and standalone `化`).
 //! - Enforces explicit `之` projection (`E-WEN4-MISSING-ZHI`) and unique matching `其` pronoun resolution (`E-WEN4-PRONOUN-AMBIG`).
 //! - Runs single-counter $O(n)$ `SkipProofBody` (`证：…毕。` with `先证…小毕`) and `SkipExecDecl`
-//!   (`立运曰…乃止。`), discarding proof bodies completely (`G-ATK-2` 0-bit isolation) and blocking
+//!   (`立运曰…乃止。`), keeping only the checked countdown shape for promotion, discarding proof bodies completely (`G-ATK-2` 0-bit isolation) and blocking
 //!   any unpromoted `运[Eff]` reference inside `立律曰` (`E-TOTALITY-LEAK`).
 //! - Exports shared 30-line stateless `pub mod universe_head` (`E-WALL4-STRATA` on `v >= n`).
 //! - Emits native `"DGOAL\x02"` `GoalFrameV2` frames directly verifiable against `"DCERT\x02"` bundles
@@ -19,6 +19,7 @@ extern crate alloc;
 
 pub mod combinator;
 pub mod compiler;
+mod countdown;
 pub mod dep_expr;
 pub mod diff_expr;
 pub mod lex;
@@ -37,6 +38,7 @@ pub use combinator::{
     ParsedYuDecl, YuBridgeRecord,
 };
 
+pub use countdown::verify_countdown;
 pub use module_loader::{MapModuleResolver, ModuleResolver, NoopModuleResolver};
 pub use universe_head::{
     assign_universe_header, parse_chinese_nat, HeaderDirective, QuoteSeamBinding, UniverseHeader,

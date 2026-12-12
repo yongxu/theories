@@ -1685,20 +1685,20 @@
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 1,
-            "theorems": 0,
+            "not_yet_formalised": 0,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
           },
-          "template": {
+          "typed": {
             "admitted_by_wen_li": 0,
             "certificates": 1,
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 1,
-            "theorems": 0,
+            "not_yet_formalised": 0,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
@@ -1711,20 +1711,20 @@
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 1,
-            "theorems": 0,
+            "not_yet_formalised": 0,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
           },
-          "template": {
+          "typed": {
             "admitted_by_wen_li": 0,
             "certificates": 1,
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 1,
-            "theorems": 0,
+            "not_yet_formalised": 0,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
@@ -7442,8 +7442,8 @@
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 10,
-            "theorems": 0,
+            "not_yet_formalised": 9,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
@@ -7460,14 +7460,14 @@
             "through_referee_at_default_limits": 0,
             "translated": 0
           },
-          "template": {
+          "typed": {
             "admitted_by_wen_li": 0,
             "certificates": 1,
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 1,
-            "theorems": 0,
+            "not_yet_formalised": 0,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
@@ -7480,8 +7480,8 @@
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 10,
-            "theorems": 0,
+            "not_yet_formalised": 9,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
@@ -7498,14 +7498,14 @@
             "through_referee_at_default_limits": 0,
             "translated": 0
           },
-          "template": {
+          "typed": {
             "admitted_by_wen_li": 0,
             "certificates": 1,
             "classical_said": 0,
             "classical_said_with_placeholders": 0,
             "faithful_identical": 0,
-            "not_yet_formalised": 1,
-            "theorems": 0,
+            "not_yet_formalised": 0,
+            "theorems": 1,
             "through_referee": 0,
             "through_referee_at_default_limits": 0,
             "translated": 0
@@ -11032,8 +11032,8 @@
           "classical_said": 15,
           "classical_said_with_placeholders": 187,
           "faithful_identical": 186,
-          "not_yet_formalised": 174,
-          "theorems": 82,
+          "not_yet_formalised": 172,
+          "theorems": 84,
           "through_referee": 186,
           "through_referee_at_default_limits": 151,
           "translated": 187
@@ -11052,11 +11052,11 @@
         },
         "template": {
           "admitted_by_wen_li": 16,
-          "certificates": 26,
+          "certificates": 24,
           "classical_said": 0,
           "classical_said_with_placeholders": 16,
           "faithful_identical": 15,
-          "not_yet_formalised": 26,
+          "not_yet_formalised": 24,
           "theorems": 0,
           "through_referee": 15,
           "through_referee_at_default_limits": 15,
@@ -11064,12 +11064,12 @@
         },
         "typed": {
           "admitted_by_wen_li": 82,
-          "certificates": 82,
+          "certificates": 84,
           "classical_said": 0,
           "classical_said_with_placeholders": 82,
           "faithful_identical": 82,
           "not_yet_formalised": 0,
-          "theorems": 82,
+          "theorems": 84,
           "through_referee": 82,
           "through_referee_at_default_limits": 47,
           "translated": 82
@@ -11082,8 +11082,8 @@
           "classical_said": 0,
           "classical_said_with_placeholders": 0,
           "faithful_identical": 0,
-          "not_yet_formalised": 174,
-          "theorems": 82,
+          "not_yet_formalised": 172,
+          "theorems": 84,
           "through_referee": 0,
           "through_referee_at_default_limits": 0,
           "translated": 0
@@ -11102,11 +11102,11 @@
         },
         "template": {
           "admitted_by_wen_li": 0,
-          "certificates": 26,
+          "certificates": 24,
           "classical_said": 0,
           "classical_said_with_placeholders": 0,
           "faithful_identical": 0,
-          "not_yet_formalised": 26,
+          "not_yet_formalised": 24,
           "theorems": 0,
           "through_referee": 0,
           "through_referee_at_default_limits": 0,
@@ -11114,12 +11114,12 @@
         },
         "typed": {
           "admitted_by_wen_li": 0,
-          "certificates": 82,
+          "certificates": 84,
           "classical_said": 0,
           "classical_said_with_placeholders": 0,
           "faithful_identical": 0,
           "not_yet_formalised": 0,
-          "theorems": 82,
+          "theorems": 84,
           "through_referee": 0,
           "through_referee_at_default_limits": 0,
           "translated": 0

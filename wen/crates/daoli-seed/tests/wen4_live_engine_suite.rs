@@ -2070,3 +2070,81 @@ fn endogenous_genesis_detect_synthesize_commit_and_fold_replay() {
     assert!(r_s2.delta.wall_taint.has_s2);
     assert!(!r_s2.delta.delta_change.stage_morph.as_ref().unwrap().promoted_s1);
 }
+
+#[test]
+fn countdown_preview_follows_the_text_and_forgets_stale_promotions() {
+    let src = include_str!("../../../tests/wen4_corpus/09_ranked_exec_promote_yong.wen4");
+    let mut eng = SeedEngine::new();
+    let edit = |eng: &mut SeedEngine, text: &str| {
+        let view = call_engine(
+            eng,
+            10,
+            &V::object(&[("session_id", V::from("rank")), ("text", V::from(text))]),
+        );
+        let (a, b) = verify_fold_replay_exact(&eng.sessions["rank"]).unwrap();
+        assert_eq!(a, b);
+        view
+    };
+    let run = |eng: &mut SeedEngine, n: &str, c: &str| {
+        call_engine(
+            eng,
+            13,
+            &V::object(&[
+                ("session_id", V::from("rank")),
+                ("fuel_steps", V::number(64)),
+                ("args", V::Array(vec![V::from(n), V::from(c)])),
+            ]),
+        )
+    };
+    let eff = |view: &V| view.get("wall_taint").unwrap().get("has_eff").cloned();
+    for text in [
+        src.to_owned(),
+        src.replace("现储", "余量")
+            .replace("定耗", "用量")
+            .replace("步数", "次数"),
+    ] {
+        let view = edit(&mut eng, &text);
+        assert_eq!(
+            eff(&view),
+            Some(V::Bool(false)),
+            "{:?}",
+            view.list("error_codes")
+        );
+        let result = run(&mut eng, "10", "2");
+        assert_eq!(
+            result.get("state").and_then(|s| s.str("return_value")),
+            Some("4")
+        );
+        for (n, c) in [("10", "0"), ("-1", "1"), ("10", "-2"), ("1", "oops")] {
+            assert_eq!(
+                run(&mut eng, n, c).str("error_code"),
+                Some("E-RANK-PRECONDITION")
+            );
+        }
+        for (from, to) in [("损", "益"), ("不逾初储", "不逾零"), ("入初储", "初储")] {
+            let bad = edit(&mut eng, &text.replace(from, to));
+            assert_eq!(eff(&bad), Some(V::Bool(true)), "{from}");
+            assert!(
+                bad.list("error_codes")
+                    .contains(&V::from("E-TOTALITY-LEAK")),
+                "{from}: {:?}",
+                bad.list("error_codes")
+            );
+            assert_eq!(
+                run(&mut eng, "10", "2").str("error_code"),
+                Some("TURING_SESSION_NOT_FOUND")
+            );
+        }
+    }
+    for row in include_str!("../../../tests/fixtures/countdown_edits.tsv").lines() {
+        let (from, to) = row.split_once('\t').unwrap();
+        let bad = edit(&mut eng, &src.replace(from, to));
+        assert_eq!(eff(&bad), Some(V::Bool(true)), "{to}");
+        assert!(
+            bad.list("error_codes")
+                .contains(&V::from("E-TOTALITY-LEAK")),
+            "{to}"
+        );
+    }
+    assert_eq!(eff(&edit(&mut eng, src)), Some(V::Bool(false)));
+}

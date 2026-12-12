@@ -82,6 +82,82 @@ pub struct ExecDeclSpec {
     pub promoted_to_yong: bool,
 }
 
+impl ExecDeclSpec {
+    // The live view recognizes the loop shape. Proof checking stays in the kernel.
+    fn countdown_names(&self) -> Option<(String, String)> {
+        let (params, name, body) = (self.params.as_slice(), &self.name, &self.body);
+        if name.is_empty()
+            || !name
+                .chars()
+                .all(|ch| ('\u{4e00}'..='\u{9fff}').contains(&ch))
+        {
+            return None;
+        }
+        let [n, c] = params else { return None };
+        let mut parts = body
+            .trim()
+            .strip_suffix("乃止。")?
+            .split('；')
+            .map(str::trim);
+        let init = parts.next()?;
+        let (x, rest) = init.strip_prefix('令')?.split_once('为')?;
+        let (_, counter) = rest.split_once("，令")?;
+        let k = counter.strip_suffix("为零")?;
+        let vars = [n.as_str(), c.as_str(), x, k];
+        for (i, var) in vars.iter().enumerate() {
+            // A variable must not parse as a literal, operator, or the return marker 缺.
+            let ident = *var;
+            if matches!(
+                ident,
+                "缺" | "然"
+                    | "通"
+                    | "判然"
+                    | "全等"
+                    | "否"
+                    | "判否"
+                    | "空字列"
+                    | "空序阵"
+                    | "取堆顶"
+            ) || ident.contains("位与")
+                || ident.contains("左移")
+                || ident.contains("右移")
+                || (ident.contains('余')
+                    && (i == 3
+                        || !ident.starts_with('余')
+                        || ident.chars().skip(1).any(|x| x == '余')))
+                || var.is_empty()
+                || vars[..i].contains(var)
+                || *var == name
+                || var.chars().any(|ch| {
+                    !('\u{4e00}'..='\u{9fff}').contains(&ch)
+                        || "零一二两三四五六七八九十百千万亿继损益为不逾或且同异以于之乘除非"
+                            .contains(ch)
+                })
+            {
+                return None;
+            }
+        }
+        if init != format!("令{x}为{n}，令{k}为零")
+            || parts.next()? != format!("循至{x}不逾{c}乃止：易{x}为{x}损{c}，易{k}为继{k}")
+            || parts.next()? != format!("返{k}。")
+            || parts.next().is_some()
+        {
+            return None;
+        }
+        Some((x.into(), k.into()))
+    }
+
+    fn matches_countdown(&self, prop: &str) -> bool {
+        let Some((cur, _)) = self.countdown_names() else {
+            return false;
+        };
+        let [n, c] = self.params.as_slice() else {
+            return false;
+        };
+        prop.trim() == format!("凡{n}、{c}属自然数，若{c}逾零，则{}以{n}与{c}以{cur}为良基秩必停于不逾{n}之步，合法升格为用。", self.name)
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct TuringMachineState {
     pub tick: u64,
@@ -145,7 +221,18 @@ impl TuringExecSession {
             regs.insert(p.clone(), *args.get(i).unwrap_or(&0));
         }
 
-        let kind = if spec.body.contains("左器") && spec.body.contains("右器") {
+        let kind = if let Some((cur, steps)) = spec.countdown_names() {
+            let init = *args.first().unwrap_or(&10);
+            let drain = *args.get(1).unwrap_or(&2);
+            regs.insert(cur.clone(), init);
+            regs.insert(spec.params[1].clone(), drain);
+            regs.insert(steps.clone(), 0);
+            TuringProgramKind::StepCountdown {
+                cur,
+                drain: spec.params[1].clone(),
+                steps,
+            }
+        } else if spec.body.contains("左器") && spec.body.contains("右器") {
             let a = *args.first().unwrap_or(&48);
             let b = *args.get(1).unwrap_or(&18);
             let lim = *args.get(2).unwrap_or(&(fuel_limit as i64));
@@ -156,17 +243,6 @@ impl TuringExecSession {
                 left: String::from("左器"),
                 right: String::from("右器"),
                 fuel: String::from("余燃"),
-            }
-        } else if spec.body.contains("现储") && spec.body.contains("步数") {
-            let init = *args.first().unwrap_or(&10);
-            let drain = *args.get(1).unwrap_or(&2);
-            regs.insert(String::from("现储"), init);
-            regs.insert(String::from("定耗"), drain);
-            regs.insert(String::from("步数"), 0);
-            TuringProgramKind::StepCountdown {
-                cur: String::from("现储"),
-                drain: String::from("定耗"),
-                steps: String::from("步数"),
             }
         } else {
             let init = *args.first().unwrap_or(&1);
@@ -846,6 +922,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
     ws.error_codes.clear();
     ws.first_unreasonable_idx = None;
 
+    let mut rank_headers = BTreeSet::<String>::new();
     let mut poly_level_counter: u32 = 0;
     let mut active_epoch = String::from("纪元零");
     let mut active_source = String::from("本篇");
@@ -1237,7 +1314,10 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
         // 8. `立运曰<名>，入<参表>：<体>乃止。` (Track B Turing general recursion)
         else if let Some(rest) = s.strip_prefix("立运曰") {
             let (head, body) = rest.split_once('：').unwrap_or((rest, ""));
-            let (name_s, param_s) = head.split_once("，入").unwrap_or((head, ""));
+            // Keep a malformed header associated with its original program so its
+            // later citation is rejected rather than treated as a different theorem.
+            let (name_s, raw_params) = head.split_once('，').unwrap_or((head, ""));
+            let param_s = raw_params.strip_prefix('入').unwrap_or("");
             let name = trim_end_punct(name_s).to_string();
             let params: Vec<String> = param_s
                 .split("皆属")
@@ -1250,6 +1330,14 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
                 .map(|x| trim_end_punct(x).to_string())
                 .filter(|x| !x.is_empty())
                 .collect();
+            if !ws.exec_decls.contains_key(&name)
+                && params.len() == 2
+                && head == format!("{name}，入{}、{}皆属自然数", params[0], params[1])
+            {
+                rank_headers.insert(name.clone());
+            } else {
+                rank_headers.remove(&name);
+            }
             let spec = ExecDeclSpec {
                 name: name.clone(),
                 params,
@@ -1295,7 +1383,7 @@ pub fn update_session_text(ws: &mut SessionWorkspace, text: &str, opts: &UpdateO
         }
         // 9. `立律曰<名>：<命题>。证：<步骤>毕。` (Track A theorem + totality/pronoun/proof checks)
         else if let Some(rest) = s.strip_prefix("立律曰") {
-            handle_lilu(ws, rest, span, &mut write_syms);
+            handle_lilu(ws, rest, span, &mut write_syms, &rank_headers);
         }
         // 10. `立纪年曰<纪>，隶<壁>，史源为<源>`
         else if let Some(rest) = s.strip_prefix("立纪年曰") {
@@ -3010,6 +3098,7 @@ fn handle_lilu(
     rest: &str,
     span: (usize, usize),
     write_syms: &mut BTreeSet<String>,
+    rank_headers: &BTreeSet<String>,
 ) {
     let (head_prop, proof_body) = match rest.split_once("证：") {
         Some((h, p)) => (h, p),
@@ -3219,32 +3308,38 @@ fn handle_lilu(
     }
 
     // 2. Check Track B `立运曰` citation (`E-TOTALITY-LEAK` / C07 vs lawful rank promotion `用` / C09)
-    let cited_exec = ws
+    let matched = ws
         .exec_decls
-        .keys()
-        .find(|en| prop_s.contains(en.as_str()) || proof_body.contains(en.as_str()))
-        .cloned();
-    if let Some(exec_name) = cited_exec {
-        let has_rank_promotion = (prop_s.contains("升格为用") || proof_body.contains("升格为用"))
-            && (prop_s.contains("良基秩") || proof_body.contains("良基秩"));
-        if has_rank_promotion {
+        .values()
+        .find(|e| rank_headers.contains(&e.name) && e.matches_countdown(prop_s))
+        .map(|e| e.name.clone());
+    let cited_exec = matched.clone().or_else(|| {
+        ws.exec_decls
+            .keys()
+            .find(|en| prop_s.contains(en.as_str()) || proof_body.contains(en.as_str()))
+            .cloned()
+    });
+    let is_promotion = prop_s.contains("为良基秩必停于") && prop_s.contains("升格为用");
+    if cited_exec.is_some() || is_promotion {
+        if let Some(exec_name) = matched.filter(|_| proof_body.contains("升格为用")) {
             if let Some(sp) = ws.exec_decls.get_mut(&exec_name) {
                 sp.promoted_to_yong = true;
             }
+            let discharge = ws.exec_decls.values().all(|e| e.promoted_to_yong);
             run_action(
                 ws,
                 GlyphAction::WallEvent {
                     glyph: String::from("用"),
                     span,
                     added_taint: WallTaint::pure_s1(),
-                    discharge_eff: true,
+                    discharge_eff: discharge,
                     error_code: None,
                     verdict: EpistemicVerdict::Ding,
                     yuan_stance: None,
                     chronicle: Some(ChronicleRecord {
                         epoch: String::from("升格"),
                         source: name.clone(),
-                        text: format!("{} 经良基秩合法升格为用", exec_name),
+                        text: format!("{} 符合正耗循环的升格句式，证书另核", exec_name),
                         wall: WallTaint::pure_s1(),
                     }),
                 },
@@ -3257,7 +3352,7 @@ fn handle_lilu(
                     claim_id: name,
                     verdict: EpistemicVerdict::Ding,
                     polarity: InfoPolarity::RefineSplit,
-                    detail: format!("{} 补齐良基秩证明合法升格为用", exec_name),
+                    detail: format!("{} 按正耗条件预演，证明以独立核验为准", exec_name),
                     push_goal: None,
                     discharge_goal: None,
                     error_code: None,
@@ -3266,6 +3361,10 @@ fn handle_lilu(
             );
             return;
         } else {
+            // Never run a simulated countdown for an unrecognised promotion.
+            if let Some(exec_name) = cited_exec.filter(|_| prop_s.contains("升格为用")) {
+                ws.turing_sessions.remove(&exec_name);
+            }
             run_action(
                 ws,
                 GlyphAction::WallEvent {
@@ -3697,6 +3796,26 @@ impl SeedEngine {
             },
         };
 
+        if !ws.turing_sessions.contains_key(&target_name) {
+            return json::stringify(&V::object(&[
+                ("ok", V::Bool(false)),
+                ("error_code", V::from("TURING_SESSION_NOT_FOUND")),
+            ]))
+            .into_bytes();
+        }
+        if ws
+            .exec_decls
+            .get(&target_name)
+            .is_some_and(|f| f.promoted_to_yong)
+            && !req.list("args").is_empty()
+            && (req.list("args").len() != 2 || args.len() != 2 || args[0] < 0 || args[1] <= 0)
+        {
+            return json::stringify(&V::object(&[
+                ("ok", V::Bool(false)),
+                ("error_code", V::from("E-RANK-PRECONDITION")),
+            ]))
+            .into_bytes();
+        }
         if !args.is_empty() {
             if let Some(spec) = ws.exec_decls.get(&target_name).cloned() {
                 ws.turing_sessions.insert(

@@ -1327,6 +1327,7 @@ pub(crate) fn parse_wen4_sources_traced(
         cur_clause: RefCell::new(String::new()),
     };
 
+    let mut countdown_claims = BTreeMap::new();
     // Pass 2: parse all `立运曰`, `立律曰`, and Track C `辞曰`/`闻曰`/`愿曰` blocks.
     for (blk_idx, blk) in raw_blocks.iter().enumerate() {
         if let Some(rest) = blk.strip_prefix("立运曰") {
@@ -1360,25 +1361,22 @@ pub(crate) fn parse_wen4_sources_traced(
             trace
                 .fn_expr_fallbacks
                 .push(core::mem::take(&mut *env.expr_fallbacks.borrow_mut()));
-            module.exec_fns.push(ExecFnDecl {
+            let f = ExecFnDecl {
                 name: name_s.to_string(),
                 params,
                 body,
                 promoted_to_yong: false,
                 wall: WallTaint::eff(),
-            });
+            };
+            if let Some(claim) = crate::countdown::claim(&f, Some((head, body_raw))) {
+                countdown_claims.insert(claim, f.name.clone());
+            }
+            module.exec_fns.push(f);
         } else if let Some(rest) = blk.strip_prefix("立律曰") {
             let (head_prop, proof_body) = rest.split_once("证：").unwrap_or((rest, ""));
             let (name_s, prop_s) = head_prop.split_once('：').unwrap_or((head_prop, ""));
-            let promotes_exec = if (prop_s.contains("升格为用") || proof_body.contains("升格为用"))
-                && (prop_s.contains("良基秩") || proof_body.contains("良基秩"))
-            {
-                known_fns
-                    .iter()
-                    .find(|fn_name| {
-                        prop_s.contains(fn_name.as_str()) || proof_body.contains(fn_name.as_str())
-                    })
-                    .cloned()
+            let promotes_exec = if proof_body.contains("升格为用") {
+                countdown_claims.get(prop_s.trim()).cloned()
             } else {
                 None
             };

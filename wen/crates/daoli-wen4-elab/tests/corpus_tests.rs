@@ -723,7 +723,7 @@ fn m3_all_15_modules_cross_verified_goal_x_elab_and_g_atk_rejected() {
     assert_eq!(total_files, 15, "must cover all 15 M3 .wen4 modules");
     assert_eq!(wall4_meta_files, 6, "must cover all 6/6 Wall-4 wen4-meta modules");
     assert_eq!(total_certificates, 155);
-    assert_eq!(checked_sentences, 1);
+    assert_eq!(checked_sentences, 2, "including the positive-decrement execution");
     assert_eq!(promoted_exec_count, 1, "停机升格可靠.wen4 must lawfully promote 算器步 -> 用");
 
     // Also compile a representative M3 Wall-4 meta theorem & promoted exec theorem with real Lean 4!

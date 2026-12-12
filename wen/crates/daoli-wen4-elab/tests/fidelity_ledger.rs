@@ -239,6 +239,17 @@ fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests) {
                     let unresolved = matches!(t.status, StatementStatus::NotYetFormalised { .. });
                     if !unresolved {
                         let c = t.status.certificate();
+                        // The ordinary certificate comparison uses the total function. For a
+                        // promotion also replay the recorded program and rank from the text.
+                        if t.route == daoli_wen4_elab::TheoremRoute::RankedPromotion {
+                            daoli_wen4_goal::verify_countdown(
+                                src,
+                                &name,
+                                &c.dcert_v2_bytes,
+                                &mut daoli_kernel_v2::KernelBudget::default(),
+                            )
+                            .unwrap_or_else(|e| panic!("{rel} :: {key}: {e:?}"));
+                        }
                         digests.insert((rel.clone(), key.clone()), (sha(&c.dcert_v2_bytes), sha(&c.dgoal_v2_bytes)));
                     }
                     if unresolved {

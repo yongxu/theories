@@ -59,7 +59,7 @@ use crate::prelude::{
     CID_EQ_SYMM, CID_EQ_TRANS, CID_EXISTS, CID_EXISTS_INTRO, CID_EXISTS_REC, CID_FALSE,
     CID_FALSE_REC, CID_FINDIST, CID_FINDIST_MIX, CID_FINDIST_WEIGHTED, CID_INT, CID_INT_EQ,
     CID_INT_LE, CID_INT_LT, CID_LE, CID_LE_ADD_LE_ADD, CID_LE_DEC, CID_LE_REFL, CID_LE_STEP,
-    CID_LE_SUCC_SUCC, CID_LE_ZERO, CID_LE_ZERO_EQ_ZERO, CID_LT, CID_MUL, CID_NAT_REC, CID_OR_INL,
+    CID_LE_ZERO, CID_LE_ZERO_EQ_ZERO, CID_LT, CID_MUL, CID_NAT_REC, CID_OR_INL,
     CID_OR_INR, CID_OR_REC, CID_PAIR0, CID_PAIR0_MK, CID_RAT, CID_RAT_ABS_DIFF, CID_RAT_ADD,
     CID_RAT_DEN, CID_RAT_EQUIV, CID_RAT_HALF, CID_RAT_MK, CID_RAT_NUM, CID_SRAT, CID_SRAT_EQ,
     CID_SRAT_LE, CID_SRAT_LT, CID_SUB, CID_SUCC_NE_ZERO, CID_TRUE, CID_TRUE_INTRO,
@@ -150,8 +150,8 @@ pub enum TheoremRoute {
     /// Route 6b: the goal names a `归图` host bridge; the kernel goal is the bridge's anchored
     /// proposition constant, proved by its witness constant.
     HostAnalysisBridge,
-    /// `09` ranked promotion (`升格为用`): a hand-built step-bound theorem about the promoted
-    /// function.
+    /// Positive-decrement loop. The complete source and claim determine the
+    /// descent, bound, and unbounded execution trace at the returned count.
     RankedPromotion,
     /// `喻` bridge theorem: reflexivity (`=` or `≤`) of the bridge image or of one projected
     /// field matched by substring; the rest of the statement is not lowered.
@@ -173,6 +173,7 @@ impl TheoremRoute {
             | TheoremRoute::ConcreteDiffPolynomial
             | TheoremRoute::ConcreteNat
             | TheoremRoute::ConcreteAdtCtor
+            | TheoremRoute::RankedPromotion
             | TheoremRoute::TypedFormula
             | TheoremRoute::RelationalGateTyped => FidelityClass::Typed,
             TheoremRoute::RelationalSkeleton => FidelityClass::Skeleton,
@@ -186,7 +187,6 @@ impl TheoremRoute {
             | TheoremRoute::UnfedExhaustion
             | TheoremRoute::RetentiveSafe
             | TheoremRoute::HostAnalysisBridge
-            | TheoremRoute::RankedPromotion
             | TheoremRoute::YuBridgeReflexivity
             | TheoremRoute::SuoZheCombinator
             | TheoremRoute::StageOpenEmbedding => FidelityClass::Template,
@@ -377,6 +377,7 @@ pub struct Elaborator {
     defs: BTreeMap<String, DefRaw>,
     execs: Vec<ExecDeclArtifact>,
     exec_by_name: BTreeMap<String, usize>,
+    ranked_goals: BTreeMap<ConstId, String>,
     open_slab: OpenPrecondSlab,
     open_ops: Vec<OpenOpSpec>,
     true_typed_open_ops: Vec<TrueTypedOpenOp>,
@@ -426,6 +427,7 @@ impl Elaborator {
             defs: BTreeMap::new(),
             execs: Vec::new(),
             exec_by_name: BTreeMap::new(),
+            ranked_goals: BTreeMap::new(),
             open_slab: OpenPrecondSlab::default(),
             open_ops: Vec::new(),
             true_typed_open_ops: Vec::new(),
@@ -797,9 +799,10 @@ impl Elaborator {
                 name,
                 params,
                 stmts,
-                ..
+                param_header,
+                body_clause,
             } => {
-                self.elaborate_exec_decl(&name, &params, stmts)?;
+                self.elaborate_exec_decl(&name, &params, stmts, &param_header, &body_clause)?;
             }
             TopDecl::HostBridge { name, stub } => {
                 if name.trim().is_empty() || stub.trim().is_empty() {
@@ -2071,7 +2074,15 @@ impl Elaborator {
         name: &str,
         params: &[(String, String)],
         stmts: Vec<ExecStmt>,
+        header: &str,
+        body: &str,
     ) -> Result<(), Wen4ElabError> {
+        if self.exec_by_name.contains_key(name) {
+            return Err(Wen4ElabError::new(
+                "E-WEN4-SYNTAX",
+                "ambiguous duplicate execution name",
+            ));
+        }
         let id = self.alloc_id();
         let mut ty = nat();
         for _ in params {
@@ -2087,6 +2098,10 @@ impl Elaborator {
             exec_body = Term::lam(RoleSlot::Value, nat(), exec_body);
         }
 
+        if let Some(goal) = crate::countdown::read(name, params, &stmts, header, body) {
+            self.ranked_goals.insert(id, goal);
+            exec_body = crate::countdown::program(id, false);
+        }
         self.push_checked(DeclInputV2::ExecDecl {
             id,
             name: format!("w4_exec_{}", id),
@@ -2340,7 +2355,16 @@ impl Elaborator {
         let referenced_exec = self
             .execs
             .iter()
-            .find(|e| goal_clause.contains(&e.name) || proof_clause.contains(&e.name))
+            .find(|e| {
+                self.ranked_goals
+                    .get(&e.id)
+                    .is_some_and(|g| g == goal_clause)
+            })
+            .or_else(|| {
+                self.execs
+                    .iter()
+                    .find(|e| goal_clause.contains(&e.name) || proof_clause.contains(&e.name))
+            })
             .cloned();
 
         if let Some(exec_art) = referenced_exec {
@@ -2370,13 +2394,26 @@ impl Elaborator {
                     format!("unpromoted ExecDecl '{}' referenced in pure theorem '{}'", exec_art.name, name),
                 ));
             }
-            // Lawful `09` promotion (`运` -> `用`) with kernel-checked `RankProof` + bound `goal_precond`!
+            // The partial program and the claim are checked before a rank is discharged.
+            // Keywords, or a bound on some different implementation, do not suffice.
+            if self.ranked_goals.get(&exec_art.id).map(String::as_str) != Some(goal_clause) {
+                return Err(Wen4ElabError::new(
+                    "E-RANK-PROOF-INVALID",
+                    "unsupported loop or claim: need the exact positive-decrement countdown and its initial bound",
+                ));
+            }
             return self.elaborate_ranked_promotion_theorem(
                 name,
                 &exec_art,
                 goal_precond,
                 proof_steps,
             );
+        }
+        if goal_clause.contains("为良基秩必停于") && goal_clause.contains("升格为用") {
+            return Err(Wen4ElabError::new(
+                "E-RANK-PROOF-INVALID",
+                "missing countdown declaration",
+            ));
         }
 
         // 3b. First-class `喻` lax functor theorem & kernel-enforced `E-YU-BEYOND-BOUND`
@@ -2643,54 +2680,8 @@ impl Elaborator {
         precond: PrecondHeader,
         proof_steps: Vec<ProofStep>,
     ) -> Result<(), Wen4ElabError> {
-        // 1. Construct total countdown `total_val : DNat -> DNat -> DNat`:
-        //    Counts down from `init` in at most `init` steps via structural `DNat.rec` on `init`
-        //    (step function: `fun s c => if s <= c then 0 else succ (prev (s - c))` — bounded by `init`!).
-        //    Even cleaner: `step_count (fuel : DNat) (c : DNat) : DNat := DNat.rec (fun _ => DNat) 0 (fun _ acc => succ acc) fuel`
-        //    Wait: let's define `countdown_bounded (init : DNat) (c : DNat) : DNat` using `DNat.rec` on `init`
-        //    where `0 -> 0` and `succ k -> DNat.rec (fun _ => DNat) 0 (fun _ _ => succ ih) c` (which equals `init` if `c > 0`, `0` if `c = 0`),
-        //    so `countdown_bounded init c <= init` holds constructively for all `init, c`!
         let promoted_id = self.alloc_id();
-        let nat_rec_t1 = Term::const_with(CID_NAT_REC, vec![Level::one()]);
-        // ctx: [init(1), c(0)]
-        let total_val = Term::lam(
-            RoleSlot::Value,
-            nat(),
-            Term::lam(
-                RoleSlot::Value,
-                nat(),
-                apps(
-                    nat_rec_t1.clone(),
-                    vec![
-                        Term::lam(RoleSlot::Value, nat(), nat()),
-                        zero(),
-                        Term::lam(
-                            RoleSlot::Value,
-                            nat(),
-                            Term::lam(
-                                RoleSlot::Value,
-                                nat(),
-                                // If c = 0 -> 0, else succ ih (at most init steps!)
-                                apps(
-                                    nat_rec_t1,
-                                    vec![
-                                        Term::lam(RoleSlot::Value, nat(), nat()),
-                                        zero(),
-                                        Term::lam(
-                                            RoleSlot::Value,
-                                            nat(),
-                                            Term::lam(RoleSlot::Value, nat(), succ(Term::Var(2))),
-                                        ),
-                                        Term::Var(2),
-                                    ],
-                                ),
-                            ),
-                        ),
-                        Term::Var(1),
-                    ],
-                ),
-            ),
-        );
+        let total_val = crate::countdown::total();
         // 2. Well-founded rank measure `rank_fn : DNat -> DNat := fun cur => cur` (`现储`)
         let rank_fn = Term::lam(RoleSlot::Value, nat(), Term::Var(0));
         // 3. Strict rank descent proposition (`Prop`):
@@ -2739,12 +2730,8 @@ impl Elaborator {
             ),
         );
 
-        let mut exec_ty = nat();
-        for _ in &exec_art.params {
-            exec_ty = Term::pi(RoleSlot::Value, nat(), exec_ty);
-        }
-
-        // Submit `ExecDecl` WITH `RankProof` to `daoli-kernel-v2` — kernel verifies all 5 obligations and promotes `运 -> 用`!
+        // The precondition is an actual argument of the total function. In particular
+        // the partial source with zero decrement never receives an unconditional badge.
         self.push_checked(DeclInputV2::ExecDecl {
             id: promoted_id,
             name: format!("w4_yong_{}", promoted_id),
@@ -2752,8 +2739,8 @@ impl Elaborator {
             level_constraints: vec![],
             taint: WallTaint::eff(),
             precond: PrecondHeader::top(),
-            ty: exec_ty,
-            exec_body: total_val.clone(),
+            ty: crate::countdown::ty(),
+            exec_body: crate::countdown::program(promoted_id, true),
             rank_proof: Some(RankProof {
                 total_val,
                 rank_fn,
@@ -2777,167 +2764,8 @@ impl Elaborator {
             self.execs[idx].promoted_id = Some(promoted_id);
         }
 
-        // 5. Prove theorem `∀ (init c : DNat), dlt 0 c -> DLe (w4_yong init c) init` in pure `理 [S1]`!
-        //    Induction on `init`:
-        //    - 0: DLe 0 0 := DLe.refl 0
-        //    - succ k, ih: case split on c (0 -> dle_zero; succ c' -> dle_succ_succ _ _ ih)
         let root_id = self.alloc_id();
-        let thm_ty = Term::pi(
-            RoleSlot::Value,
-            nat(),
-            Term::pi(
-                RoleSlot::Value,
-                nat(),
-                Term::pi(
-                    RoleSlot::Premise,
-                    lt_ty(zero(), Term::Var(0)),
-                    le_ty(
-                        apps(Term::const_simple(promoted_id), vec![Term::Var(2), Term::Var(1)]),
-                        Term::Var(2),
-                    ),
-                ),
-            ),
-        );
-        // Inside `fun init c hc`: ctx `[init(2), c(1), hc(0)]`
-        let thm_proof = Term::lam(
-            RoleSlot::Value,
-            nat(),
-            Term::lam(
-                RoleSlot::Value,
-                nat(),
-                Term::lam(
-                    RoleSlot::Premise,
-                    lt_ty(zero(), Term::Var(0)),
-                    apps(
-                        Term::const_with(CID_NAT_REC, vec![Level::Zero]),
-                        vec![
-                            // motive: fun n => DLe (w4_yong n c) n
-                            Term::lam(
-                                RoleSlot::Value,
-                                nat(),
-                                le_ty(
-                                    apps(
-                                        Term::const_simple(promoted_id),
-                                        vec![Term::Var(0), Term::Var(2)],
-                                    ),
-                                    Term::Var(0),
-                                ),
-                            ),
-                            // zero: DLe 0 0
-                            F3LcfReconstructor::reconstruct_le_refl(zero()),
-                            // succ k ih: ctx [init(4), c(3), hc(2), k(1), ih(0)]
-                            // case split on c(3):
-                            //   0 -> DLe 0 (succ k) := dle_zero (succ k)
-                            //   succ c' _ -> DLe (succ (w4_yong k (succ c'))) (succ k)
-                            // Wait: to keep c uniform, prove ∀ (n : DNat), DLe (w4_yong n c) n by DNat.rec on c FIRST?
-                            // Even cleaner: inner DNat.rec on c(3) with motive `fun cc => DLe (w4_yong k cc) k -> DLe (w4_yong (succ k) cc) (succ k)`!
-                            Term::lam(
-                                RoleSlot::Value,
-                                nat(),
-                                Term::lam(
-                                    RoleSlot::Premise,
-                                    le_ty(
-                                        apps(
-                                            Term::const_simple(promoted_id),
-                                            vec![Term::Var(0), Term::Var(2)],
-                                        ),
-                                        Term::Var(0),
-                                    ),
-                                    apps(
-                                        Term::const_with(CID_NAT_REC, vec![Level::Zero]),
-                                        vec![
-                                            Term::lam(
-                                                RoleSlot::Value,
-                                                nat(),
-                                                Term::pi(
-                                                    RoleSlot::Premise,
-                                                    le_ty(
-                                                        apps(
-                                                            Term::const_simple(promoted_id),
-                                                            vec![Term::Var(2), Term::Var(0)],
-                                                        ),
-                                                        Term::Var(2),
-                                                    ),
-                                                    le_ty(
-                                                        apps(
-                                                            Term::const_simple(promoted_id),
-                                                            vec![succ(Term::Var(3)), Term::Var(1)],
-                                                        ),
-                                                        succ(Term::Var(3)),
-                                                    ),
-                                                ),
-                                            ),
-                                            // cc = 0: fun _ => dle_zero (succ k)
-                                            Term::lam(
-                                                RoleSlot::Premise,
-                                                le_ty(
-                                                    apps(
-                                                        Term::const_simple(promoted_id),
-                                                        vec![Term::Var(1), zero()],
-                                                    ),
-                                                    Term::Var(1),
-                                                ),
-                                                F3LcfReconstructor::reconstruct_zero_le(succ(Term::Var(2))),
-                                            ),
-                                            // cc = succ c': fun c' _ h => dle_succ_succ _ _ h
-                                            Term::lam(
-                                                RoleSlot::Value,
-                                                nat(),
-                                                Term::lam(
-                                                    RoleSlot::Premise,
-                                                    Term::pi(
-                                                        RoleSlot::Premise,
-                                                        le_ty(
-                                                            apps(
-                                                                Term::const_simple(promoted_id),
-                                                                vec![Term::Var(2), Term::Var(0)],
-                                                            ),
-                                                            Term::Var(2),
-                                                        ),
-                                                        le_ty(
-                                                            apps(
-                                                                Term::const_simple(promoted_id),
-                                                                vec![succ(Term::Var(3)), Term::Var(1)],
-                                                            ),
-                                                            succ(Term::Var(3)),
-                                                        ),
-                                                    ),
-                                                    Term::lam(
-                                                        RoleSlot::Premise,
-                                                        le_ty(
-                                                            apps(
-                                                                Term::const_simple(promoted_id),
-                                                                vec![Term::Var(3), succ(Term::Var(1))],
-                                                            ),
-                                                            Term::Var(3),
-                                                        ),
-                                                        apps(
-                                                            Term::const_simple(CID_LE_SUCC_SUCC),
-                                                            vec![
-                                                                apps(
-                                                                    Term::const_simple(promoted_id),
-                                                                    vec![Term::Var(4), succ(Term::Var(2))],
-                                                                ),
-                                                                Term::Var(4),
-                                                                Term::Var(0),
-                                                            ],
-                                                        ),
-                                                    ),
-                                                ),
-                                            ),
-                                            Term::Var(3),
-                                            Term::Var(0),
-                                        ],
-                                    ),
-                                ),
-                            ),
-                            Term::Var(2),
-                        ],
-                    ),
-                ),
-            ),
-        );
-
+        let (thm_ty, thm_proof) = crate::countdown::theorem(promoted_id);
         self.push_checked(DeclInputV2::Theorem {
             id: root_id,
             name: format!("w4_thm_{}", root_id),
@@ -2950,8 +2778,9 @@ impl Elaborator {
             proof: thm_proof,
         })?;
 
-        // Promotion clears `has_eff` for the promoted theorem; module retains pure S1 exportability!
-        self.module_taint = self.module_taint.discharge_eff();
+        if self.execs.iter().all(|e| e.promoted_id.is_some()) {
+            self.module_taint = self.module_taint.discharge_eff();
+        }
 
         self.finalize_and_verify_theorem(
             thm_name,

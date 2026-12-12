@@ -2,7 +2,7 @@
 //! `SkipExecDecl` DFAs (`wen4_grammar_v1`).
 //!
 //! Guarantee (`G-ATK-2`): Proof bodies (`证：…毕。`, including arbitrarily nested `先证…小毕`)
-//! and Track B exec bodies (`立运曰…乃止。`) are completely skipped and discarded at lex time,
+//! are discarded. For Track B keep a rank identifier only for the complete supported loop,
 //! so zero proof-body bits can ever influence a `"DGOAL\x02"` goal frame.
 
 use alloc::{format, string::String, vec::Vec};
@@ -159,7 +159,7 @@ fn strip_quoted_literals(source: &str) -> String {
     out
 }
 
-/// Top-level goal-scanner item with proof bodies and exec bodies strictly discarded (`SkipProofBody` / `SkipExecDecl`).
+/// Top-level goal-scanner item with proofs discarded and execution bodies reduced to a rank when recognised (`SkipProofBody` / `SkipExecDecl`).
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum RawTopItem {
     /// `立律曰<name>：<goal_clause>。证：<DISCARDED>毕。`
@@ -171,6 +171,7 @@ pub enum RawTopItem {
     Exec {
         name: String,
         param_header: String,
+        countdown_rank: Option<String>,
     },
     /// `辞曰「<text>」`
     CommentaryCi {
@@ -319,7 +320,13 @@ pub fn segment_top_level_skip_bodies(source: &str) -> Result<Vec<RawTopItem>, We
             };
             let body_start = colon + '：'.len_utf8();
             let after_exec = skip_exec_decl_dfa(source, body_start)?;
-            out.push(RawTopItem::Exec { name, param_header });
+            let body = &source[body_start..after_exec - "乃止。".len()];
+            let countdown_rank = crate::countdown::rank(&name, &param_header, body);
+            out.push(RawTopItem::Exec {
+                name,
+                param_header,
+                countdown_rank,
+            });
             i = after_exec;
             continue;
         }

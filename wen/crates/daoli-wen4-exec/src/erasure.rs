@@ -55,8 +55,28 @@ pub fn erase_module(parsed: ParsedModule) -> Result<ErasedProgram, ExecError> {
     for thm in &parsed.theorems {
         wall_taint = wall_taint.join(thm.wall);
         if let Some(promoted_name) = &thm.promotes_exec {
+            // Recheck the executable AST here: callers can also supply a ParsedModule directly.
+            let mut matches = parsed.exec_fns.iter().filter(|f| &f.name == promoted_name);
+            let actual = matches
+                .next()
+                .and_then(|f| crate::countdown::claim(f, None));
+            if actual.as_deref() != Some(thm.prop.trim())
+                || matches.next().is_some()
+                || !thm.proof_body.contains("升格为用")
+            {
+                return Err(ExecError::TotalityLeak {
+                    theorem: thm.name.clone(),
+                    exec_fn: promoted_name.clone(),
+                });
+            }
             promoted_set.insert(promoted_name.clone());
         } else {
+            if thm.prop.contains("为良基秩必停于") && thm.prop.contains("升格为用") {
+                return Err(ExecError::TotalityLeak {
+                    theorem: thm.name.clone(),
+                    exec_fn: String::from("未辨认的运"),
+                });
+            }
             for exec_name in &exec_names {
                 if thm.prop.contains(exec_name.as_str())
                     || thm.proof_body.contains(exec_name.as_str())
@@ -77,9 +97,8 @@ pub fn erase_module(parsed: ParsedModule) -> Result<ErasedProgram, ExecError> {
     let mut out_fns = Vec::with_capacity(parsed.exec_fns.len());
     let mut promoted_yong_fns = Vec::new();
     for mut f in parsed.exec_fns {
-        let is_promoted = promoted_set.contains(&f.name);
-        if is_promoted {
-            f.promoted_to_yong = true;
+        f.promoted_to_yong = promoted_set.contains(&f.name);
+        if f.promoted_to_yong {
             f.wall = f.wall.discharge_eff();
             promoted_yong_fns.push(f.name.clone());
         } else {
