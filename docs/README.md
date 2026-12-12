@@ -4,6 +4,8 @@
 
 [求真与《文》 · 从那个点，重新看见万物](design/direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md)　Ren 与 Codex 关于研究目的的两轮问答及确认。　[六线进展与方向判断](design/direction-review/PROGRESS-2026-12-12.zh.md)
 
+[谁指定了条件？](design/direction-review/WHO-SETS-THE-QUESTION-2026-12-12.zh.md) · [什么是「它就是如此」的理？验又改变了什么？](design/direction-review/LI-AND-YAN-2026-12-12.zh.md)　从两道防火墙回到经历如何改变目的，行动如何改变下一次求证的条件。
+
 [English introduction](../README.md) · [Formal guide](../formal/README.md) · [Design history](design/README.md)
 
 ---
