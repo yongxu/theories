@@ -1,5 +1,5 @@
 //! Check the inferences after the independent replies have been collected.
-//! The last control withdraws the rule derived from the receipts and protocol.
+//! The entry addendum keeps the remaining time and varies the signed terms.
 use daoli_wen_dong::situation::{ask, support};
 use daoli_wen_dong::{attest_que, telescope, ItemAt, Limits, Pool, Situation, Split};
 use daoli_wen_li::WenLiLaw;
@@ -10,12 +10,15 @@ const LOGIC: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 const JOBS: &str = include_str!(
     "../../../../docs/design/direction-review/encounter-reference/two-jobs/overlap.wenz"
 );
+const FALLBACK: &str = include_str!(
+    "../../../../docs/design/direction-review/encounter-reference/two-jobs/entry/fallback.wenz"
+);
 
 fn main() {
     let mut store = Store::new(WenLiLaw);
     let mut names = SkinSideTable::new();
     let mut fuel = Fuel::new(50_000_000);
-    for src in [LOGIC, JOBS] {
+    for src in [LOGIC, JOBS, FALLBACK] {
         admit_source(&mut store, &mut names, src, Skin::Zh, &mut fuel).unwrap();
     }
     let item = |name: &str| {
@@ -37,6 +40,9 @@ fn main() {
     let a_last = facts(&["另期", "另据", "另共", "另甲后"]);
     let separate = facts(&["改后", "改据", "改分", "改丙后"]);
     let relit = facts(&["补后", "补分", "补亮"]);
+    let permit = facts(&["此单", "此时", "此验", "此准"]);
+    let ban = facts(&["彼单", "彼时", "彼验", "彼禁"]);
+    let unseen = permit.without(&pool, item("此准")).unwrap();
     let desk = lit.without(&pool, item("此亮")).unwrap();
     let order_only = c_last.without(&pool, item("此共")).unwrap();
     let a_only = a_last.without(&pool, item("另共")).unwrap();
@@ -70,13 +76,20 @@ fn main() {
     let extra = read("各管", 3, &relit, &["补后", "补分"], &[1]);
     let actual = read("读亮", 2, &relit, &["补后", "补亮"], &[]);
 
-    // In both cases the sequent has one opaque history, the filing rule and one known fact.
-    let mut split = |s: &Situation, fails, holds| {
+    let time = read("余三拍够甲独做", 2, &unseen, &["此单", "此时"], &[]);
+    let barred = read("乙不能进场", 2, &unseen, &["此单", "此验"], &[]);
+    let switch = "预准则甲可转单";
+    let allowed = read(switch, 4, &permit, &["此单", "此时", "此验", "此准"], &[]);
+    let denied = read("明禁则不可转单", 2, &ban, &["彼单", "彼禁"], &[]);
+    let pending = read(switch, 4, &unseen, &["此单", "此时", "此验"], &[3]);
+
+    // Each sequent has one opaque history and two known facts.
+    let mut split = |s: &Situation, question, fails, holds| {
         let ctx = s.context(&mut pool, &mut fuel).unwrap().types();
         assert_eq!(ctx.len(), 3);
-        let offer = pool.cst(item("能提"), &[]);
+        let predicate = pool.cst(item(question), &[]);
         let history = pool.var(2);
-        let claim = pool.app(offer, history);
+        let claim = pool.app(predicate, history);
         let v = attest_que(
             &mut store,
             &mut pool,
@@ -94,8 +107,9 @@ fn main() {
         assert!(checks.iter().all(|r| r.wall == Wall::LI));
         v.name()
     };
-    let bills = split(&desk, "同账非皆可", "同账非皆否");
-    let order = split(&order_only, "同序非皆可", "同序非皆否");
+    let bills = split(&desk, "能提", "同账非皆可", "同账非皆否");
+    let order = split(&order_only, "能提", "同序非皆可", "同序非皆否");
+    let authority = split(&unseen, "甲可转单", "非皆可转", "非皆禁转");
 
     println!("乙能向甲先提吗？款已还，直读甲端期末灯。亮则能（{yes}），暗则不能（{no}）。");
     println!("撤掉直读，只见共灯和两份账。「丙收」推导为「{removed}」，两种次序核得「{bills}」。");
@@ -103,6 +117,9 @@ fn main() {
     println!("只知丙收尾，撤掉共灯依据。原推导为「{lost}」，两种接线核得「{order}」。");
     println!("查明分灯，甲独做留下暗灯。乙不能向甲先提（{changed}）。");
     println!("另许补灯，原推导为「{extra}」。仍有款且实见甲端亮，乙能先提（{actual}）。");
+    println!("丙已独做收工。余三拍够甲独做（{time}），乙不能进场（{barred}）。");
+    println!("预准则甲可转单（{allowed}），明禁则不可转单（{denied}）。");
+    println!("撤去条款，准许推导为「{pending}」，两份同场记录核得「{authority}」。");
 }
 
 #[test]
@@ -112,6 +129,16 @@ fn recheck_the_handoff() {
 
 #[test]
 fn c_finished_last_cannot_stand_in_for_a_lit_lamp() {
+    reject_substitution(JOBS, "[lit : (亮 x)]", "[lit : (丙后 x)]", "see_on");
+}
+
+#[test]
+fn time_is_not_permission_to_switch() {
+    reject_substitution(FALLBACK, "[p : (预准 x)]", "[p : (够拍 x)]", "switch_allowed");
+}
+
+#[cfg(test)]
+fn reject_substitution(source: &str, needed: &str, offered: &str, law: &str) {
     use daoli_wen_li::{LiError, Rejection};
     use daoli_wen_skin::SkinError;
     use daoli_wen_ti::CommitError;
@@ -120,12 +147,13 @@ fn c_finished_last_cannot_stand_in_for_a_lit_lamp() {
     let mut names = SkinSideTable::new();
     let mut fuel = Fuel::new(50_000_000);
     admit_source(&mut store, &mut names, LOGIC, Skin::Zh, &mut fuel).unwrap();
-    let wrong = JOBS.replace("[lit : (亮 x)]", "[lit : (丙后 x)]");
+    assert_eq!(source.matches(needed).count(), 1);
+    let wrong = source.replace(needed, offered);
     match admit_source(&mut store, &mut names, &wrong, Skin::Zh, &mut fuel) {
         Err(SkinError::Commit { decl, error: CommitError::Law(Rejection { error, .. }), .. }) => {
-            assert_eq!(decl.as_deref(), Some("see_on"));
+            assert_eq!(decl.as_deref(), Some(law));
             assert_eq!(error, LiError::TypeMismatch);
         }
-        other => panic!("expected rejection at 读亮, got {other:?}"),
+        other => panic!("expected rejection at {law}, got {other:?}"),
     }
 }
