@@ -17,7 +17,7 @@ if [[ "$*" == --with-start || "$*" == --with-voice ]]; then
   cp "$here"/{EncounterStart,EncounterCost,EncounterSuccession,EncounterBreak}.lean "$tmp/"
 fi
 if [[ "$*" == --with-voice ]]; then
-  cp "$here"/{VoiceValue,VoiceReturn,VoicePause,VoiceOverlap,VoiceOrder,VoiceSplit}.lean "$tmp/"
+  cp "$here"/{VoiceValue,VoiceReturn,VoicePause,VoiceOverlap,VoiceOrder,VoiceSplit,HandoffChoice}.lean "$tmp/"
 fi
 if [[ "$*" == --with-shock ]]; then
   cp "$here"/{TwoSeeds,SharedShock,ShockFromWen}.lean "$tmp/"
@@ -64,5 +64,6 @@ if [[ "$*" == --with-voice ]]; then
   check_module VoiceOverlap 10
   check_module VoiceOrder 12
   check_module VoiceSplit 11
+  check_module HandoffChoice 8
   python3 -B "$here/check_voice.py" "$tmp/VoiceReturn.log"
 fi
