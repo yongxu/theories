@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Use existing compiled Dao and Mathlib dependencies. With --cost, check
 # the payoff reports and Wen. --correction also checks the archived rule.
+# --meeting checks the one-way communication problem on Arm 0 of MAB1.
 set -euo pipefail
-if (( $# > 1 )) || [[ $# == 1 && $1 != --cost && $1 != --correction ]]; then
-  echo "Usage: bash check_decision_links.sh [--cost|--correction]" >&2
+if (( $# > 1 )) || [[ $# == 1 && $1 != --cost && $1 != --correction && $1 != --meeting ]]; then
+  echo "Usage: bash check_decision_links.sh [--cost|--correction|--meeting]" >&2
   exit 2
 fi
 here=$(cd "$(dirname "$0")" && pwd)
@@ -43,12 +44,23 @@ check_replies() {
   for reply in "$@"; do
     case $reply in
       0:*) printf "'%s' does not depend on any axioms\n" "${reply#0:}" ;;
+      2:*) printf "'%s.%s' depends on axioms: [propext, Quot.sound]\n" "$m" "${reply#2:}" ;;
       *) printf "'%s.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" "$m" "$reply" ;;
     esac
   done > "$want"
   grep -E 'does not depend on any axioms|depends on axioms:' "$tmp/$m.log" > "$got"
   diff -u "$want" "$got"
 }
+if [[ ${1:-} == --meeting ]]; then
+  python3 -B -O "$here/check_meeting.py"
+  check_module WhoCanTell "$here" 17
+  check_replies WhoCanTell readings own better interior sameRate replayIff \
+    reconstruct allQuestions 2:knownCount bestIff enough opposed needed enoughReplay \
+    neededReplay hides 0:WhoCanTell.armZero
+  check_module AFirstMeeting "$here" 4
+  check_replies AFirstMeeting 2:blocks support fromStart contracts
+  exit 0
+fi
 if [[ ${1:-} == --cost || ${1:-} == --correction ]]; then
   check_module CostFromWen "$here" 6
   check_replies CostFromWen exactIff allLaterIff shortAnswer upperTie lossAtOne twoMenus
