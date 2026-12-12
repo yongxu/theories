@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最后一格 · 两段经历的重放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#213e39;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1064px;margin:auto;padding:32px 30px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #bccac0;padding-bottom:12px;font-size:13px;letter-spacing:.12em;color:#456961}
+h1,h2{font-family:"Songti SC","STSong",serif;line-height:1.35;margin:18px 0 8px}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:22px}p{margin:4px 0 12px}nav,.bar,.pair,.guide{display:flex;flex-wrap:wrap;align-items:center;gap:6px}nav{margin:22px 0 17px}button{appearance:none;border:1px solid #bfcec4;font:inherit;font-size:15px;border-radius:7px;background:#fffdf6;color:#234a43;padding:7px 14px;cursor:pointer}button:hover{border-color:#136450}button[aria-pressed=true]{background:#1b554b;color:#fff;border-color:#1b554b}button:focus-visible{outline:2px solid #d86036;outline-offset:3px}.bar{justify-content:space-between}.guide{gap:14px;color:#4f655f;font-size:13px}.pair button{padding:4px 11px;font-size:14px}.sheet{background:#fffef9;padding:17px 22px;border:1px solid #d5dfd4;border-radius:13px}
+#plot{width:100%;display:block;min-width:680px}.scroll{overflow:auto}.key{width:10px;height:10px;display:inline-block;margin-right:6px;border-radius:50%;background:#245e53}.unique{background:#c05129}.scope{background:#dfeee2;border-radius:2px;width:15px}
+#read{border-top:1px solid #d7dfd7;margin-top:5px;padding-top:11px;color:#48605c;font-size:15px}#insight{margin:20px 0 9px;border-left:3px solid #bc542a;padding-left:18px}#insight p{max-width:92ch}small{color:#596b68;display:block}.mobile{display:none}
+@media(max-width:700px){main{padding:20px 14px}.sheet{padding:12px}.mobile{display:block}.bar{gap:10px}header{font-size:11px}.guide{gap:9px}button{padding:7px 10px;font-size:14px}}
+</style>
+<main><header><b>《文》 · 生死与边界</b><span>四邻律　/　手动对照</span></header>
+<h1>最后一格熄灭前，谁能接到它？</h1>
+<p>每格只看左右各两格。上一拍至少有两处亮，这一拍就亮。旧位置不能给自己投票。</p>
+<nav id="modes" aria-label="改变作用"></nav>
+<div class="sheet">
+<div class="bar"><div class="guide"><span><i class="key"></i>两边都有</span><span><i class="key unique"></i>只在本行亮</span><span><i class="key scope"></i>中央 1 至 4</span></div>
+<div class="pair"><button id="all">读全线</button><button id="focus">只读中央</button></div></div>
+<small class="mobile">横向滑动可看整条线。</small>
+<div class="scroll"><svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="每拍两行，上下分别表示两段经历"></svg></div>
+<div id="read" aria-live="polite"></div>
+</div>
+<div id="insight"><h2 id="headline"></h2><p id="reason"></p></div>
+<small id="note"></small><small>每次切换都从初态按原律重算。图中显示每一步所有指定增删完成后的状态。读全线时，未列出的格子全暗。</small>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const cases=[
+["及时接应","旧中央已消失，来历还在决定哪边能续","同去 2、3，只剩右边的 6 或左边的 −1。两边同时得到新的一对。上行的 6 和 10 共同产生 8，8 和 9 又产生 7、10。下行在左边发生同样的事。此后撤去外力，两对在各自一侧翻相。"],
+["接应迟一拍","只差一拍，两段来历彻底合流","中央被去掉后，剩下的孤点没有第二票。接应时两条线已经全暗。给它们同样的两对新点，按相同间隔去掉外端，最后两边全空。"],
+["只去 2","同样失去 2，两支走向不同","上行留在 3、6 的一对能相互再生。下行的 −1、3 只能共同产生一处，随后全暗。单看此前中央的两点，推不出这个分叉。"],
+["只去 3","换一个位置，延续的一方对调","上行的 2、6 只产生一处。下行的 −1、2 形成另一组。若两处同时遭受同一种删点，两种布置各有一份，就能保住一支。"],
+["不添邻位","相遇一次，就再也分不回来","两种初态在第一拍都只产生 1、4。即使从这一拍起每格都读，也不能由此找回来历。"],
+["多留旧点","让 1 多亮一拍，原来的轮替消失了","上行自由运行，旧的四处一起退去，再一起重现。下行只多留一次 1，就产生 1、2、3 三连。从此亮区每拍向两侧各扩至少一格。"]]
+function step(s){
+ const votes=new Map()
+ for(const i of s)for(const d of [-2,-1,1,2])votes.set(i+d,(votes.get(i+d)||0)+1)
+ return new Set([...votes].filter(p=>p[1]>=2).map(p=>p[0]))
+}
+function run(m){
+ let a=m===5?[0,1,4,5]:[0,2,6],b=m===5?[...a]:[-1,3,5]
+ a=new Set(a);b=new Set(b)
+ const rows=[]
+ function edit(drop=[],add=[]){for(const s of [a,b]){for(const x of drop)s.delete(x);for(const x of add)s.add(x)}}
+ function save(label){rows.push({a:new Set(a),b:new Set(b),label})}
+ const normal=m<4
+ if(normal)edit([],[-5,10])
+ save(normal?'0　添两邻位':'0　初态')
+ for(let t=1;t<=5;t++){
+  a=step(a);b=step(b)
+  let label=t+'　自然'
+  if(t===2&&normal){
+   save('2　去点前')
+   if(m===2||m===3){edit([m]);label='2　去 '+m}
+   else{edit([2,3]);save('2　去 2、3')}
+  }
+  if(m<2&&t===2+m){edit([],[-6,-5,10,11]);label=t+'　接应'}
+  if(m<2&&t===3+m){edit([-7,12]);label=t+'　去外端'}
+  if(m===5&&t===1){b.add(1);label='1　下行留 1'}
+  if(!(t===2&&m===1))save(label)
+ }
+ return rows
+}
+let mode=0,narrow=false
+const labels=cases.map((item,i)=>{
+ let button=document.createElement('button')
+ button.textContent=item[0];button.onclick=()=>{mode=i;render()}
+ $('modes').append(button);return button
+})
+$('all').onclick=()=>{narrow=false;render()};$('focus').onclick=()=>{narrow=true;render()}
+const coord=x=>161+34*(x+8)
+const num=x=>String(x).replace('-','−')
+function render(){
+ labels.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ $('focus').setAttribute('aria-pressed',narrow);$('all').setAttribute('aria-pressed',!narrow)
+ const rows=run(mode),height=rows.length*52+32
+ const centerOffset=narrow?295:0
+ let svg='<rect x="'+(coord(1)-17-centerOffset)+'" y="2" width="136" height="'+(height-6)+'" rx="6" fill="#e8f2e7"/>'
+ const txt=(x,y,s,size=14,color='#53655f')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" text-anchor="middle">'+s+'</text>'
+ const visible=x=>!narrow||(x>=1&&x<=4)
+ for(let x=-8;x<=13;x++)if(visible(x))svg+=txt(coord(x)-centerOffset,20,num(x),14,'#3a544d')
+ svg+=txt(54,20,'拍与作用',13)
+ const equal=[]
+ rows.forEach(({a,b,label},i)=>{
+  let y=i*52+42,match=true
+  svg+=txt(54,y+13,label,14,'#2c4540')+'<path d="M0 '+(y-15)+(narrow?'h310':'h905')+'" stroke="#dee5db"/>'
+  for(const [j,s] of [a,b].entries()){
+   const yc=y+20*j
+   svg+=txt(122,yc+4,mode===5?['原','留'][j]:['X','Y'][j],13)
+   for(let x=-8;x<=13;x++){
+    if(!visible(x)) continue
+    let on=s.has(x),diff=a.has(x)!==b.has(x)
+    if(diff)match=false
+    let color=on?(diff?'#bf5129':'#245e53'):'#cddad3'
+    svg+='<circle cx="'+(coord(x)-centerOffset)+'" cy="'+yc+'" r="'+(on?7:1.8)+'" fill="'+color+'"><title>'+label+' · '+num(x)+(on?' 亮':' 暗')+'</title></circle>'
+   }
+  }
+  equal.push(match);svg+=txt(narrow?332:929,y+14,match?'同':'异',14,match?'#59736b':'#b64420')
+ })
+ $('plot').style.minWidth=narrow?'0':'680px'
+ $('plot').style.maxWidth=narrow?'405px':'100%'
+ $('plot').style.margin='auto'
+ document.querySelector('.mobile').hidden=narrow
+ document.querySelector('.mobile').style.display=narrow?'none':''
+ $('plot').setAttribute('viewBox','0 0 '+(narrow?360:954)+' '+height)
+ $('plot').innerHTML=svg
+ const common=equal.slice(1).every(Boolean)
+ $('read').textContent=(narrow?'中央读数':'全线读数')+'　'+(common?'从第 1 拍起，图中各次读数都相同。':'第 1 拍起，图中至少有一次读数不同。')+(narrow?' 窗外留白表示未读。':'')
+ $('headline').textContent=cases[mode][1];$('reason').textContent=cases[mode][2]
+ $('note').textContent=(mode===5?'两行初态同为 0、1、4、5。':'初态 X 为 0、2、6，Y 为 −1、3、5。'+(mode<4?'两边预先加亮 −5、10。':''))+(mode<2?'接应时统一加亮 −6、−5、10、11，下一拍去 −7、12。':'')
+}
+render()
+</script></html>

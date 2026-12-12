@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同言「取一」，同源吗？ · 《文》</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5ed;--ink:#1d3835;--green:#125c50;--fade:#516862;--rust:#aa4326;--rule:#c8d4c9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1030px;margin:0 auto;padding:24px 32px 44px}
+header,.bar,.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header{font-size:13px;letter-spacing:.13em;border-bottom:1px solid var(--rule);padding-bottom:12px}
+h1,h2,h3{font-family:"Songti SC","STSong",serif;line-height:1.3;margin:0}h1{font-size:clamp(25px,4vw,39px);margin:19px 0 8px}h2{font-size:22px}h3{font-size:19px}
+p{margin:6px 0}button{cursor:pointer;padding:7px 12px;border-radius:7px;border:1px solid #b9cbc0;color:var(--green);background:#fffef8;font:inherit;font-size:15px}button:hover{border-color:var(--green);background:#e9f0e6}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #cc733c;outline-offset:3px}button[aria-pressed=true],#swap{background:var(--green);border-color:var(--green);color:#fff}
+small,.tag,header{color:var(--fade)}.tag{font-size:14px}.line{justify-content:flex-start}
+#reset{background:transparent;border:none;text-decoration:underline;font-size:14px;padding:0 2px}a{color:var(--green);text-underline-offset:3px}
+.panel{border-top:1px solid var(--rule);margin:18px 0 12px;padding-top:14px}.choices{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+#report{margin:18px 0 13px;background:#e3eee5;border-left:4px solid #166253;padding:14px 18px}
+#report b{font-size:18px}#conclusion{font-size:15px}#report[data-tone="warn"]{background:#f5e5d9;border-color:var(--rust)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+article{border:1px solid #c2d2c7;border-radius:12px;background:#fffef9;padding:15px 19px 13px}
+article.excluded{background:#f0f0e8;border:1px dashed #b5bfb5}article.excluded svg{opacity:.65}
+article .tag{display:inline-block;font-size:13px}article svg{display:block;width:100%;height:auto;margin:6px auto;max-height:180px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:14px;text-align:center;margin-top:8px}
+.stat{padding:5px;border-radius:5px;background:#e0efe3;color:var(--green)}
+.bad{color:var(--rust)}.stat.bad{background:#f6e5db}
+#report p{margin:0}#matrix{margin-top:5px;color:var(--fade);font-size:14px}label{cursor:pointer}input{accent-color:var(--green);width:17px;height:17px;vertical-align:-3px}
+details{margin:15px 0;border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600}
+table{margin:12px 0 6px;border-collapse:collapse;font-size:14px;width:100%;text-align:center}th,td{border:1px solid var(--rule);padding:6px 3px}
+footer{margin-top:18px;font-size:14px;color:var(--fade)}.prompt{padding:12px 0 0;color:#415b54}
+@media(max-width:720px){main{padding:15px 14px 28px}article{padding:13px}.cards{grid-template-columns:1fr;gap:10px}.bar{align-items:flex-start}#report{padding:10px 12px}.choices{gap:5px}button{padding:7px 9px;font-size:14px}.panel{margin-top:14px}button#reset{font-size:13px}h3{font-size:18px}th,td{font-size:13px}}
+</style>
+<main>
+<header><span>《文》　／　两地的来信</span><button id="reset">重新来过</button></header>
+<h1>同言「取一」，同源吗？</h1>
+<p>甲、乙两地各有 X、Y 两组，都接本地选中的一个口。真实供给只有东、西两处，两地的编号可能相反。若断一处，又共同去掉一格，还能保证至少有一组继续吗？</p>
+<section class="panel">
+<div class="bar"><div><h2 id="letters"></h2>
+<p class="tag">每地都能接两口。甲把东叫作第一口。乙怎样称呼东？</p></div>
+<button id="swap">让乙改接另一口</button></div>
+<div class="choices" id="compare" role="group" aria-label="两地共同指认东口"><span class="tag">一起指认东口</span>
+<button data-mode="0">无共同记录</button><button data-mode="1">乙称第一口</button><button data-mode="2">乙称第二口</button></div>
+<div id="report" role="status"><b id="answer"></b><p id="conclusion"></p></div>
+</section>
+<section>
+<div class="bar"><span class="tag">下图列出两套叫法的实际后果</span><div class="line"><b>共同去</b><button id="c2">格 2</button><button id="c3">格 3</button></div></div>
+<div id="matrix"></div>
+<div class="cards" style="margin-top:10px"></div>
+</section>
+<section class="panel">
+<label><input type="checkbox" id="base"> <strong>再往上游看</strong>　东口和西口共用一处总源，总源也可能断。</label>
+<p class="prompt" id="prompt"></p>
+</section>
+<details id="detail"><summary>理 · X 和 Y 为什么会留下不同的后继？</summary>
+<p>两种初态各自按同一律走两拍。每格只看左右距离一、二的四个邻位，至少两票才亮。第二拍统一去掉所选位置，此后自由演化。表中数字是亮点的位置。</p>
+<table><thead><tr><th>型</th><th>去点前</th><th>去点后</th><th>再一拍</th><th>再两拍</th></tr></thead><tbody id="local"></tbody></table>
+<p>若两拍后精确重现非空的去点后状态，就会反复轮替。点全灭后不会再生。供给是否可用另给，断供的组不计入后继。</p><a href="last-trace.zh.html">展开格点与两段来历</a></details>
+<details><summary>逻辑 · 「总有一组」与「有一组总能」</summary><p>逐一检查每种中断和每种去点，只要每次有一组能续，本题就答「能保证」。幸存者可以随变故而变。不能由此断言某个指定成员能过所有关，更不能断言下一代能自己造出相同的保障。</p></details>
+<details><summary>文 · 把哪一句话交给后来者？</summary><p id="handoff"></p><p>试着把上面切回「无共同记录」。实际线路没动。接手者还能判定什么？若再和别处合并，需要留下当时共同指认的根据。</p><p>此页由程序重放。<a href="THE-WHOLE-QUESTION-2026-12-12.zh.md#proof">读推导</a>　<a href="ShockFromWen.lean">查看精摘判怎样参与证明</a></p></details>
+<footer>只考查一次共同变故。没有为两种叫法指定概率。两处来源、可改接的装置和共同指认的机会均由本题提供。</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+let mode=0,second=0,cut=2
+function step(s){
+ const votes=new Map()
+ for(const i of s)for(const d of [-2,-1,1,2]) votes.set(i+d,(votes.get(i+d)||0)+1)
+ return [...votes].filter(([,n])=>n>=2).map(([i])=>i).sort((a,b)=>a-b)
+}
+function run(type,missing){
+ const seed=type==='X'?[-5,0,2,6,10]:[-5,-1,3,5,10]
+ const two=step(step(seed)), hit=two.filter(i=>i!==missing), after=step(hit), last=step(after)
+ const ok=last.length>0&&String(hit)===String(last)
+ if(!ok && last.length)throw Error("轨迹超出两拍判据")
+ return {ok,states:[two,hit,after,last]}
+}
+function remaining(map,missing,off){
+ const out=[]
+ for(const [i,source] of [0,second^map].entries()){
+  if(off===source||off===2)continue
+  for(const t of ['X','Y'])if(run(t,missing).ok)out.push(['甲','乙'][i]+t)
+ }
+ return out
+}
+function verdict(map){
+ const losses=$('#base').checked?[0,1,2]:[0,1]
+ return losses.every(source=>[2,3].every(cut=>remaining(map,cut,source).length>0))
+}
+function links(map){
+ const x=[94,316],src=map^second
+ const node=(j,y,label,invert=false)=>'<rect x="'+(x[j]-74)+'" y="'+y+'" width="148" height="34" rx="8" fill="'+(invert?'#1b5c50':'#edf2e9')+'"/><text x="'+x[j]+'" y="'+(y+23)+'" font-size="16" text-anchor="middle" fill="'+(invert?'white':'#204238')+'">'+label+'</text>'
+ const line=(start,end)=>'<path d="M'+x[start]+' 38 C'+x[start]+' 70 '+(x[end]+(start===1&&src===0?20:0))+' 65 '+(x[end]+(start===1&&src===0?20:0))+' 100" stroke="'+(start?'#a65023':'#1b6258')+'" fill="none" stroke-width="3"/>'
+ return '<svg viewBox="0 0 410 140" role="img" aria-label="甲接东口，乙接'+(src?'西':'东')+'口">'+line(0,0)+line(1,src)+node(0,4,'甲 · 取一')+node(1,4,'乙 · 取'+(second?'二':'一'))+node(0,99,'东口',true)+node(1,99,'西口',!!src)+'</svg>'
+}
+function render(){
+ const common=$('#base').checked
+ const say=second?'二':'一'
+ $('#letters').textContent='甲说「取一」。乙说「取'+say+'」。'
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',+b.dataset.mode===mode)
+ $('#c2').setAttribute('aria-pressed',cut===2);$('#c3').setAttribute('aria-pressed',cut===3)
+ const possible=mode?[mode-1]:[0,1],yes=possible.every(verdict),no=possible.every(i=>!verdict(i))
+ $('#report').dataset.tone=no?'warn':'ok'
+ $('#answer').textContent=yes?'能保证，每种变故至少留一组。':no?'不能保证，有一次变故会让两地全失。':'凭这两句话还定不了。'
+ $('#conclusion').textContent=common?'两口都受同一处总源制约。总源一断，两地都失去供给。':!mode?'两种叫法都与原话相容。请比较下面的两幅图，再试一次共同指认。':yes?'甲乙实际取了不同来源。断一处，另一地仍有两种做法。':'两地都在取东口。只要东口断，两种做法一起失去。'
+ const alive=['X','Y'].filter(t=>run(t,cut).ok).join('')
+ $('#matrix').textContent='去 '+cut+' 后，有供给的地方只剩 '+alive+' 型能续。图下是每种断供后留下的组。'
+ $('.cards').innerHTML=[0,1].map(i=>{
+  const selected=possible.includes(i)
+  const stats=(common?[0,1,2]:[0,1]).map(s=>{
+   const left=remaining(i,cut,s)
+   return '<div class="stat '+(left.length?'':'bad')+'" '+(s===2?'style="grid-column:1/-1"':'')+'>'+['断东口','断西口','断总源'][s]+'　'+(left.join('、')||'全失')+'</div>'
+  }).join('')
+  return '<article class="'+(selected?'':'excluded')+'"><div class="bar"><h3>乙把东叫作第'+(i?'二':'一')+'口</h3><span class="tag">'+(mode===0?'仍有可能':selected?'与记录相符':'记录已排除')+'</span></div>'+links(i)+'<div class="stats">'+stats+'</div></article>'
+ }).join('')
+ $('#prompt').textContent=common?'两套名称不同、两条支路分开，也不意味着每层都分开。哪一种变化能把它们一起拿走？':mode===0?'试一次共同指认。两地所说的第一口，究竟指向哪里？':yes?'试着去掉共同记录，再把眼光移到两口的上游。':'试着让乙改接另一口。两种做法、两处供给的数量都没变，什么改变了？'
+ $('#local').innerHTML=['X','Y'].map(t=>'<tr><td>'+t+'</td>'+run(t,cut).states.map(s=>'<td>'+(s.join(', ')||'空')+'</td>').join('')+'</tr>').join('')
+ $('#handoff').textContent='两地各备两型，甲取一、乙取'+say+'。'+(mode?'两地共指东口，甲称第一，乙称第'+(mode===1?'一':'二')+'。':'两地尚无共同指认的记录。')+(common?'另有一道可能中断的总源。':'只考查中断东、西其中一口。')+$('#answer').textContent
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=+b.dataset.mode;render()}
+$('#swap').onclick=()=>{second^=1;render()}
+$('#c2').onclick=()=>{cut=2;render()};$('#c3').onclick=()=>{cut=3;render()}
+$('#base').onchange=render
+$('#reset').onclick=()=>{mode=0;second=0;cut=2;$('#base').checked=false;document.querySelectorAll('details').forEach(d=>d.open=false);render()}
+render()
+</script></html>
