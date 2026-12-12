@@ -13,9 +13,22 @@ mkdir -p "$temp/Dao/Core"
 for m in Meta Arithmetic Unfolding Observation; do
   lean -j1 -o "$temp/Dao/Core/$m.olean" "Dao/Core/$m.lean"
 done
-lean -j1 -DwarningAsError=true "$here/EntryRecord.lean" > "$temp/check.log" 2>&1 ||
-  { cat "$temp/check.log"; exit 1; }
-cat "$temp/check.log"
-for name in history execute gate reportIff window third control; do
-  grep -Fxq "'EntryRecord.$name' does not depend on any axioms" "$temp/check.log"
+for m in EntryRecord PendingEntry; do
+  lean -j1 -DwarningAsError=true -R "$here" -o "$temp/$m.olean" "$here/$m.lean" > "$temp/$m.log" 2>&1 ||
+    { cat "$temp/$m.log"; exit 1; }
+  cat "$temp/$m.log"
 done
+{
+  for name in history execute gate reportIff window third control; do
+    echo "'EntryRecord.$name' does not depend on any axioms"
+  done
+  for name in necessary togetherIff noDebt unchanged missingBit order actionOnly; do
+    if [ "$name" = order ]; then
+      echo "'PendingEntry.$name' does not depend on any axioms"
+    else
+      echo "'PendingEntry.$name' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    fi
+  done
+} > "$temp/expected"
+cat "$temp/EntryRecord.log" "$temp/PendingEntry.log" > "$temp/actual"
+diff -u "$temp/expected" "$temp/actual"
