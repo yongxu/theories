@@ -4,11 +4,12 @@ use std::fmt::Write;
 use daoli_wen_dong::situation::{ask, support};
 use daoli_wen_dong::{attest_que, telescope, ItemAt, Limits, Pool, Situation, Split};
 use daoli_wen_li::WenLiLaw;
-use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
+use daoli_wen_skin::{admit_source, NameRef, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Store, Wall};
 
 const DATA: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/voice/receipts.txt");
 const VOICE: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/voice/voice.wenz");
+const ARRIVAL: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/voice/arrival.wenz");
 const LOGIC: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 
 // The two paths are constructors, never posits available to the successor.
@@ -38,7 +39,7 @@ fn main() {
     let mut store = Store::new(WenLiLaw);
     let mut names = SkinSideTable::new();
     let mut fuel = Fuel::new(50_000_000);
-    for src in [LOGIC, &records(), VOICE] {
+    for src in [LOGIC, &records(), VOICE, ARRIVAL] {
         admit_source(&mut store, &mut names, src, Skin::Zh, &mut fuel).unwrap();
     }
     let item = |name: &str| {
@@ -79,6 +80,8 @@ fn main() {
     let no = read("乙不可提", 2, &off, &["另班", "暗据"], &[]);
     let withdrawn = read("乙可提", 3, &old, &common, &[2]);
     let late = read("乙可提", 3, &later, &common, &[2]);
+    let access = read("换收者", 3, &on, &["此班", "初录", "亮据"], &[]);
+    let delayed = read("副本迟", 3, &on, &["此班", "初录", "亮据"], &[]);
 
     let mut split = |s: &Situation, fails, holds| {
         let ctx = s.context(&mut pool, &mut fuel).unwrap().types();
@@ -95,10 +98,35 @@ fn main() {
     };
     let before = split(&old, "旧非皆可", "旧非皆否");
     let after = split(&later, "再非皆可", "再非皆否");
+
+    // Same bright record, also visible to B. Quantify over B's choice
+    // without giving the signer a posit that settles it.
+    let mut ctx = on.context(&mut pool, &mut fuel).unwrap().types();
+    ctx.push(pool.cst(item("然否"), &[]));
+    let request = pool.cst(item("据提"), &[]);
+    let history = pool.var(3);
+    let seen = match names.lookup("真然") {
+        Some(NameRef::Ctor { face, item, ctor }) => pool.ctor(ItemAt::new(face, item), ctor, &[]),
+        _ => panic!("真然 must be a constructor"),
+    };
+    let willing = pool.var(0);
+    let asked = pool.app(request, history);
+    let asked = pool.app(asked, seen);
+    let claim = pool.app(asked, willing);
+    let free = attest_que(
+        &mut store, &mut pool, &ctx, claim, 0, item("空"), item("非必提"), item("非必不提"), &mut fuel,
+    ).unwrap();
+    let checks = free.recheck(&mut store, &mut fuel).unwrap();
+    assert_eq!(checks.len(), 2);
+    assert!(checks.iter().all(|r| r.wall == Wall::LI));
     println!("甲停邀，乙明天能自提早班吗？撤去交班灯据，原推导为{withdrawn}，两史核对为{before}。");
     println!("补得交班灯据，亮则{yes}（能），暗则{no}（不能）。");
     println!("改问甲能否再发普通邀请，原记录已{invite}（能）。免去灯的限制，乙有垫款也{cash}（能提）。");
     println!("若甲再邀且乙接受，履约后再读到亮。追问原资格，推导仍为{late}，两史核对为{after}。");
+    println!("同一交班亮据。知情者判资格为{yes}，只见旧录者判为{before}。");
+    println!("乙愿意且自定有据才提。乙不在场，及时送乙则提，只送签字者则不提（{access}）。");
+    println!("副本迟到，乙已及时亲见则仍提，否则不提（{delayed}）。");
+    println!("乙已见亮，未问乙的意愿。能断定乙会提吗？{}。", free.name());
 }
 
 #[test]
