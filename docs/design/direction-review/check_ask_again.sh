@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# check_ask_again.sh [--with-action] [existing Dao.Core build directory]
+# check_ask_again.sh [--with-action | --with-memory] [existing Dao.Core build directory]
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$src/../../.." && pwd)
 cd "$root/formal"
 action=false
-if [[ ${1:-} == --with-action ]]; then
-  action=true
-  shift
-fi
+memory=false
+case "${1:-}" in
+  --with-action) action=true; shift ;;
+  --with-memory) action=true; memory=true; shift ;;
+esac
 build=${1:-"$PWD/.lake/build/lib/lean"}
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/ask-again.XXXXXXXX")
 trap 'rm -r -- "$tmp"' EXIT
@@ -23,6 +24,9 @@ pin=403f7b2b22
 if [[ "$action" == true ]]; then
   units+=(VoiceOrder VoiceSplit BillAction)
   pin=f2a51ce019
+fi
+if [[ "$memory" == true ]]; then
+  units+=(RememberLook)
 fi
 for m in "${units[@]}"; do
   if [[ -f "$src/$m.lean" ]]; then
@@ -42,4 +46,8 @@ test "$(grep -c 'does not depend on any axioms' "$tmp/AskAgain.log")" -eq 16
 if [[ "$action" == true ]]; then
   test "$(grep -c '^#print axioms ' "$tmp/BillAction.lean")" -eq 14
   test "$(grep -c 'does not depend on any axioms' "$tmp/BillAction.log")" -eq 14
+fi
+if [[ "$memory" == true ]]; then
+  test "$(grep -c '^#print axioms ' "$tmp/RememberLook.lean")" -eq 14
+  test "$(grep -c 'does not depend on any axioms' "$tmp/RememberLook.log")" -eq 14
 fi
