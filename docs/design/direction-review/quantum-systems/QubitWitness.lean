@@ -104,8 +104,140 @@ theorem excludeTable
   push_cast at h
   linarith only [h]
 
+/-- Each fixed setting d uses only the first marginal with r=d and the
+second positive marginal. There is no calibration of joint outcomes. -/
+def firstEdge (d : Bool) : Event := event c d d false + event c d d true
+
+def lastPlus (d : Bool) : Event := event c d false false + event c d true false
+
+def onFour (p : Event) (a b : ℝ) : Prop :=
+  ∀ j, p (probe j) = (1 + a * (Echo.xy j).1 + b * (Echo.xy j).2) / 2
+
+structure Calibrated (a k : ℝ) : Prop where
+  eastFirst : onFour (firstEdge c false) a 0
+  westFirst : onFour (firstEdge c true) (-a) 0
+  eastLast : onFour (lastPlus c false) 0 k
+  westLast : onFour (lastPlus c true) 0 (-k)
+
+/-- Send east on the + branch, west on the - branch. Both terms use
+the same circuit as calibration. There is no access to its memory. -/
+def follow : Event := event c false false false + event c true true false
+
+def average (p : Event) :=
+  (p (probe east) + p (probe west) + p (probe north) + p (probe south)) / 4
+
+private theorem extendFour {p : Event} {a b : ℝ} (h : onFour p a b) (x y : ℝ) :
+    p (rho x y) = (1 + a*x + b*y)/2 := by
+  rw [interpolate, h east, h west, h north]
+  norm_num [Echo.xy]
+  ring
+
+private theorem opposite (p : Event) (x y : ℝ) :
+    average p = (p (rho (-x) y) + p (rho x (-y))) / 2 := by
+  unfold average
+  rw [show probe south = rho 0 (-1) from rfl, interpolate, interpolate, interpolate]
+  ring
+
+/-- An entire family of bounds, one for every pair of antipodal directions.
+Each feedback event is included in two different marginal events. -/
+theorem directional {a k : ℝ} (cal : Calibrated c a k)
+    {x y : ℝ} (unit : x^2 + y^2 = 1) :
+    average (follow c) ≤ 1 - (a*x + k*y) / 2 := by
+  have l : (-x)^2 + y^2 = 1 := by simpa only [neg_sq] using unit
+  have r : x^2 + (-y)^2 = 1 := by simpa only [neg_sq] using unit
+  have left := add_le_add
+    (le_add_of_nonneg_right (a := event c false false false (rho (-x) y))
+      (nonneg c false false true l))
+    (le_add_of_nonneg_left (a := event c true true false (rho (-x) y))
+      (nonneg c true false false l))
+  change follow c (rho (-x) y) ≤
+    firstEdge c false (rho (-x) y) + lastPlus c true (rho (-x) y) at left
+  rw [extendFour cal.eastFirst, extendFour cal.westLast] at left
+  have right := add_le_add
+    (le_add_of_nonneg_right (a := event c false false false (rho x (-y)))
+      (nonneg c false true false r))
+    (le_add_of_nonneg_right (a := event c true true false (rho x (-y)))
+      (nonneg c true true true r))
+  change follow c (rho x (-y)) ≤
+    lastPlus c false (rho x (-y)) + firstEdge c true (rho x (-y)) at right
+  rw [extendFour cal.eastLast, extendFour cal.westFirst] at right
+  rw [opposite _ x y]
+  linarith only [left, right]
+
+theorem bound {a k : ℝ} (cal : Calibrated c a k) :
+    average (follow c) ≤ 1 - Real.sqrt (a^2 + k^2) / 2 := by
+  let L := Real.sqrt (a^2 + k^2)
+  have sq : L^2 = a^2 + k^2 := Real.sq_sqrt (by positivity)
+  by_cases h : L = 0
+  · have ha : a = 0 := by nlinarith [sq_nonneg k]
+    have w := directional c cal (x := 1) (y := 0) (by norm_num)
+    change average _ ≤ 1 - L / 2
+    simpa only [h, ha, zero_mul, mul_zero, add_zero] using w
+  have unit : (a/L)^2 + (k/L)^2 = 1 := by
+    rw [div_pow, div_pow, ← add_div, ← sq, div_self (pow_ne_zero 2 h)]
+  have eq : a * (a/L) + k * (k/L) = L := by
+    field_simp
+    nlinarith only [sq]
+  have w := directional c cal unit
+  rw [eq] at w
+  exact w
+
+/-- The rational pair (4/5,3/5) already suffices, with no numerical
+evaluation of the square root. -/
+theorem exclude58 (cal : Calibrated c (4/5) (12/25))
+    (score : average (follow c) = 29/50) : False := by
+  have w := directional c cal (x := 4/5) (y := 3/5) (by norm_num)
+  rw [score] at w
+  norm_num at w
+
+def averageTable : ℝ :=
+  let n := fun j => (Feedback.second 1 j east west false : ℝ)
+  (n east + n west + n north + n south) / (4 * 400)
+
+/-- Link directly to the earlier switch. Only the separate fixed-setting
+marginals and the uniform feedback score must match. -/
+theorem excludeMarginals
+    (fst : ∀ d j, firstEdge c d (probe j) = (Feedback.first 1 j d : ℝ) / 20)
+    (snd : ∀ (d : Bool) j, let v := if d then west else east
+      lastPlus c d (probe j) = (Feedback.second 1 j v v false : ℝ) / 400)
+    (score : average (follow c) = averageTable) : False := by
+  have f (d : Bool) (j : Echo.Port) : firstEdge c d (probe j) =
+      (1 + (Feedback.sign d : ℝ) * (4/5) * (Echo.xy j).1) / 2 := by
+    have h : (Feedback.first 1 j d : ℤ) = 10 + 8 * Feedback.sign d * (Echo.xy j).1 := by
+      cases j <;> cases d <;> rfl
+    have r := congrArg (fun n : ℤ => (n : ℝ)) h
+    push_cast at r
+    rw [fst]
+    linarith only [r]
+  have g (d : Bool) (j : Echo.Port) : lastPlus c d (probe j) =
+      (1 + (Feedback.sign d : ℝ) * (12/25) * (Echo.xy j).2) / 2 := by
+    let v := if d then west else east
+    have h : (Feedback.second 1 j v v false : ℤ) =
+        200 + 96 * Feedback.sign d * (Echo.xy j).2 := by
+      unfold v
+      cases j <;> cases d <;> decide +kernel
+    have r := congrArg (fun n : ℤ => (n : ℝ)) h
+    push_cast at r
+    rw [snd d j]
+    linarith only [r]
+  apply exclude58 c
+  · constructor
+    · intro j; rw [f]; norm_num [Feedback.sign]
+    · intro j; rw [f]; norm_num [Feedback.sign]
+    · intro j; rw [g]; norm_num [Feedback.sign]
+    · intro j; rw [g]; norm_num [Feedback.sign]
+  · have each (j : Echo.Port) : Feedback.second 1 j east west false = 232 :=
+      (Feedback.followOrReverse j).2.1
+    rw [score]
+    norm_num [averageTable, each]
+
 #print axioms pure
+#print axioms nonneg
 #print axioms three
 #print axioms excludeTable
+#print axioms directional
+#print axioms bound
+#print axioms exclude58
+#print axioms excludeMarginals
 
 end QubitWitness
