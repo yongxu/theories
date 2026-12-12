@@ -1476,7 +1476,7 @@ theorem orthProjDotDecomp {d : ℕ} (P : OrthogonalProjection d) (u v : Fin d �
 /-- **Orthogonal Projection Pythagoras & Triangle Bound:**
 for unit vectors `u, v : Fin d → ℝ` with inner product `c = eucDot u v`, any orthogonal
 projection `P` satisfies `|c| ≤ ‖P u‖₂ + ‖v - P v‖₂`, quadratic complement loss
-`(|c| - δ)² ≤ ‖v‖₂² - ‖P v‖₂²` whenever `‖P u‖₂ ≤ δ ≤ |c|`, and exact `c²` drop when `P u = 0`. -/
+`(|c| - δ)² ≤ ‖v‖₂² - ‖P v‖₂²` whenever `‖P u‖₂ ≤ δ ≤ |c|`, and a drop of at least `c²` when `P u = 0`. -/
 theorem orthogonalProjectionTriangleBound {d : ℕ} (u v : Fin d → ℝ) {c δ : ℝ}
     (hu : eucSqNorm u = 1) (hv : eucSqNorm v = 1) (huv : eucDot u v = c)
     (P : OrthogonalProjection d) :
