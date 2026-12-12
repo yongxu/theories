@@ -21,9 +21,9 @@ Assume two steps are composed in sequence, or viewed across a coarse-grained win
 
 <a id="the-kernel-as-laws-with-their-cases"></a>
 <a id="1-minimal-dual-core-architecture"></a>
-## 1. One Root Tension, Four Irreducible Pillars, and Orthogonal Constructive Dual
+## 1. Four groups of theorems and constructive methods
 
-Everything in the core unfolds from **one root tension (`一动`)**: **finite boundary formation** (*things, classes, observers, summaries*) ↔ **unbounded relational web** (*flow, external sustainers, unmodeled bearers*). Every domain enters the core only where multiple regions invoke its interface without it collapsing into a special case of another law; domain toolboxes sit on the open situational weft (LIVING-LENSES.md (`archive/v1-final:theories/becoming/LIVING-LENSES.md`)), while the mathematical warp condenses into **Four Orthogonal Pillars (`P1`–`P4`)** crossed by an **Orthogonal Constructive Dual** (rank-by-pillar theorem table: [`formal/README.md`](../formal/README.md) §3):
+The four groups index results under their own hypotheses. For persistence and blindness under a given process, observation and guard, see [JointKernel](../formal/Dao/Core/JointKernel.lean). For changes to the allowed questions and operations, see [Continuation](../formal/Dao/Core/Continuation.lean). The [research guide](design/direction-review/README.md) shows how the results connect.
 
 <a id="11-core-kernel-i--10-atom-0-axiom-relational--combinatorial-base-becomingkernel"></a>
 <a id="quotient-blindness"></a>
@@ -54,7 +54,7 @@ Everything in the core unfolds from **one root tension (`一动`)**: **finite bo
 <a id="param-indep-not-entails"></a>
 Mathematically, both non-entailments rest on **`P1`'s `Closed` geometry**: `独 ⊭` via [`Closed.notEntails`](../formal/Dao/Core/Observation.lean#L81) and [`paramIndepIffClosed`](../formal/Dao/Core/Boundaries.lean#L152) on stance-parameter fibers, `验 ⊭` via [`prefixFactoredClosed`](../formal/Dao/Core/Boundaries.lean#L59) and `agreeRefutesClosedCert` ([`prefixMonitorRefutesClosedCert`](../formal/Dao/Core/Boundaries.lean#L79)) on time-prefix fibers; epistemically and normatively, they stand as the highest boundary gates beside the dynamics:
 
-1. **Model–World Boundary (`验 ⊭`, [`soundPrefixMonitorPassesBad`](../formal/Dao/Core/Boundaries.lean#L69), Rule 2):** Passing finite prefixes never proves eternal satisfaction in reality; a sound prefix monitor must pass every trace that agrees with a good one on the prefix, so it only refutes observed violations or remains `UNDECIDED`. Applying a theorem to real systems is an empirical hypothesis, never automatic.
+1. **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/FiniteLog.lean#L143). Identifying the admitted class in practice is a separate task.
 2. **Is–Ought Boundary (`独 ⊭`, [`ParamIndep.cannotEntail`](../formal/Dao/Core/Boundaries.lean#L197)):** Any satisfiable dynamics law invariant under an evaluative parameter—paired with a counter-parameter where a target fails—never entails that target; a law that did entail it would hold nowhere ([`ParamIndep.notEntails`](../formal/Dao/Core/Boundaries.lean#L174)). Normative orientation (`生生`, [`THEWAY.md`](../THEWAY.md)) stands openly beside dynamics with zero `lean_anchors`.
 
 ---

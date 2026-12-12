@@ -6,7 +6,7 @@
 - **Zero external dependencies:** runs on pure Python 3.11+ standard library only (`PATH=""` safe).
 - **Optional native self-hosted verification:** when local `node` and [`../wen/web/dist/wen-sitop.wasm`](../wen/web/README.md) are present, `--wasm` cross-checks structured diagnostics against the shared golden vectors in [`../wen/spec/wenli_sitop_golden_v1.json`](../wen/spec/wenli_sitop_golden_v1.json).
 - **Local-only by default:** zero unsolicited network calls; local web UI binds strictly to `127.0.0.1`.
-- **Two permanent firewalls:** `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) · `独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`).
+- **Runtime boundaries.** `NEVER_CERTIFIED_BY_FINITE_LOGS` is the audit policy. The [mathematical limit](../formal/Dao/Core/FiniteLog.lean#L143) depends on which continuations are admitted. `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS` keeps [value commitments](../THEWAY.md) explicit.
 
 ---
 

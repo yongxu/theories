@@ -1,6 +1,13 @@
 # Dao Formal Spine (`formal/`)
 
-Formal Lean 4 verification spine for structural alignment, learning-dynamics obstructions, and runtime oversight boundaries.
+Start with one [research question](../docs/design/direction-review/README.md). When can we forget details of a changing system and still know what will happen if we intervene?
+
+1. [LocalRegeneration](Dao/Core/LocalRegeneration.lean) proves two full trajectories from one local rule. The same central history permits opposite predictions about repair.
+2. [Continuation](Dao/Core/Continuation.lean) connects finite experiments to `BestSound`, `ExactSummary` and `CausalEquiv`. Its `extensionIff` characterizes exactly when adding questions and operations preserves the old equivalence.
+3. [RepairEvidence](Dao/Core/RepairEvidence.lean) uses both files. Two readers can restore the whole field without unnecessary writes exactly when the message from the second distinguishes its two readings. Unconditional repair needs no readings.
+4. [ProbeCycle](Dao/Core/ProbeCycle.lean) shows how one intervention creates a recurring observation. [ProbeControl](Dao/Analysis/ProbeControl.lean) uses [ActionValue](Dao/Analysis/ActionValue.lean) to price exact completion under noisy reporting. [ReadBudget](Dao/Analysis/ReadBudget.lean) solves a finite sequence of decisions with paid queries and replenishment.
+
+From `formal/`, run `lake build Dao.Core.RepairEvidence Dao.Analysis.ProbeControl Dao.Analysis.ReadBudget` to check these examples. The model fixes the clock, messages, allowed damage and goal. The emergence of readers and their goals remains open.
 
 **Who this is for:** An external researcher with `formal/` and [`../THEWAY.md`](../THEWAY.md) should be able to extract within 10 minutes:
 1. the core formalized theorems and their exact mathematical hypotheses,
@@ -38,10 +45,11 @@ The full build is thousands of jobs; which checks a change needs is set in [`AGE
 Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, composition, openness, intervention, factorization, scale-unit, coproduct/covering & boundary kernel
    │                            (Meta, Arithmetic, Unfolding, Observation, Persistence, Composition, Openness, Boundaries,
    │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, CausalPosetAndFeedback,
-   │                             DifferentialRing, CompoundDynamics, AttentionAndCompression, CausalCompression, IntersubjectiveField, ImpermanentBecoming, AdaptiveHorizons, Witnesses, JointKernel, Unit, LandedCatch, MarginTransfer, MacroUnit, LivingUnit, LosableUnit, FiniteLog)
+   │                             DifferentialRing, CompoundDynamics, AttentionAndCompression, CausalCompression, IntersubjectiveField, ImpermanentBecoming, AdaptiveHorizons, Witnesses, JointKernel, Unit, LandedCatch, MarginTransfer, MacroUnit, LivingUnit, LosableUnit, FiniteLog, TimeEnvelope, StorageEscape,
+   │                             Continuation, LocalRegeneration, RepairEvidence, ProbeCycle)
    ▼
 Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice, exact ℚ(√2, i) F6 quantum slice, F7 rational interval slice & sequential synthesis
-   │                            (Operational, Probability, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice, RationalIntervalSlice)
+   │                            (Operational, Probability, ActionValue, ProbeControl, ReadBudget, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice, RationalIntervalSlice)
    ▼
 Rank 2: Dao.Learning.*      ── Neural learning dynamics, representational obstructions & ε-approximate compression bridge (Transformer, LoRA, Grokking, Multi-Eig EoS)
    │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS, CompressionBridge)

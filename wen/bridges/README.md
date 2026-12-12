@@ -1,5 +1,9 @@
 # Wen ↔ Dao bridges
 
+**Use a law on a new question.** [RepairFromWen](../proofs/RepairFromWen.lean) applies the exported 精摘判 to [two trajectories](../../formal/Dao/Core/LocalRegeneration.lean). One word suffices for every passive central reading. Once the reader asks about recovery after deletion, the word must distinguish the two seeds. The example checks its proof dependencies and rejects substitution of the corresponding Dao theorem. Its questions are hand-formalized.
+
+Build `Dao.Core.LocalRegeneration` along with the bridge dependencies before running the verifier. It checks this downstream use separately from the inventory of sentence correspondences.
+
 A bridge is a machine check that a law written in Wen and its counterpart in `formal/Dao` are **the
 same sentence**, not two theorems that merely cite each other's names. If both sides are theorems,
 `WenStatement ↔ DaoStatement` is provable from the two theorems and says nothing about sameness;

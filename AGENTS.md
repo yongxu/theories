@@ -3,15 +3,17 @@
 <a id="what-we-are-doing"></a>
 ## 我们在做什么
 
-我们在探索同一张相互贯通的因果网里，复杂适应系统最底层的真实规律：**系统靠什么维续、在哪里对自身危机失明、何时转折已晚、以及多主体如何在没有外部执宰的情况下跨尺度协同。** 细胞、心智、神经网络、市场、语言、模型与价值都长在同一个因果展开中；当因果跨尺度保持**贯通**时，学习、建模与对齐才能活着；当摘要切断贯通、只在自身偏好的闭环里自锁时，系统就会在看不见处掏空支撑自己的底座。
+**在一场相互依赖的变化中，哪些活动重新产生让自身和其他结构继续形成的条件，哪些消耗它们？** 结构怎样出现、维续、消失、组合和恢复？生命怎样在其中分辨处境，形成自己的抽象，推演还没有发生的事？当它能用数学、语言和共同的规则改变世界，这些改变又让哪些生命、证据、选择和纠错的机会留得下来？
 
-**现在的理解（2026-12-11）：这几个问题问的是同一个东西。** 一个系统，连同一扇看它的窗和一条它要守的线，是一个**单元**。对单元有一个算子：线之内、对某种关系封闭的最大部分。关系取「走一步」，得到它会不会一直守住；取「看起来一样」，得到只看窗的人知道什么；两种都取，得到从外面看到的那个单元自己的存续。会一直守住而看的人不知道，是**盲**；此刻知道却保持不住，是**忘**；两处缺口各有精确的判据。一个**子**，是这样一个单元，连同它「守线且还能走」、对走和看同时封闭的最大部分里的一点：它持久，而且从外面看不裂。几个单元能否合成一个单元，是协同的问题；换一扇更细的窗能看到多少、有没有最后一层，是展开的问题；这两个都不是这个算子的实例。同样，一条道理不是一句裸的话，而是「理，加上它成立的境」。
+**从生成追到行动，再看行动怎样改变生成条件。** 数学是骨架。对一条理，要写出它成立的境，证明换了哪些操作仍成立，给出跨过界限会分开的两种情形。《文》要让人能核对写下的那一句，理解它在现场容许推出什么。共识怎样从真实分歧中形成是研究问题。AI 对齐还涉及我们怎样主动改变目标的制定、反馈和纠错，谁有权改、谁承受后果、谁能拒绝。[所立之向](THEWAY.md#zh-original)由我们负责。
 
-*地位：这是转移系统上关于知识与时间的标准理论，这里把它零公理地形式化并用来组织其余结果，不是新的数学。算子用在两种关系上是库里已有的设计（`BestSound` 按定义，`kernelIffGfp` 已证）；两处缺口的判据已落库（[`Dao.Core.JointKernel`](formal/Dao/Core/JointKernel.lean)），单元与子的定义也已落库（[`Dao.Core.Unit`](formal/Dao/Core/Unit.lean)）；库里第一个字面上的子是薄的（一座渔场在渔季结束之后的状态，[`Dao.Core.LandedCatch`](formal/Dao/Core/LandedCatch.lean)），一个身里含起点、能一直运行的最小的子尚待落库。上一段说的「在看不见处掏空底座」，作为机制成立：掏空的判据已在库里，余量如何被悄悄支走、信息晚到一步就来不及的精确期限草稿已核；作为无条件的定律不成立。它能否成为本项目自己的结果，取决于一个经验问题：哪些真实系统兼有资源代价、不可区分的历史与不可逆的决定期限。详见 [`SPINE-REVIEW.zh.md`](docs/design/formal-spine-review/SPINE-REVIEW.zh.md) §9–§11 与 [`ONE-WEN.zh.md`](docs/design/wen-unification/ONE-WEN.zh.md)。*
+**先让原问题决定检验。** 在选形式对象之前，说出两种解释会在哪次改变下给出不同后果。若问的是生成，须从可达经历中构造所问的东西。若先给了窗、守线、读者或目标，就说清用它们回答了哪一段。跨层时让前一段的结论实际供给后一段的前提。要说一段完备，须给出该范围的穷尽证明或充要边界。
+
+从[研究入口](docs/design/direction-review/README.md)读起。第一例把局部生成、干预和消息的作用放在同一条无限整数线上。[旧成果索引](docs/design/direction-review/CONTINUITY.zh.md)保留每个分叉两边的结果，含反例和败绩。
 
 ### 一切皆在演化与生成：不要惯性沿旧轨，跟随道
 
-**仓库里之前的所有工作——无论来自 Ren 还是 AI，也包括当下正在做的工作——都在不断变化与生成之中（此处取广义演化之义）。** 过去的命名（如 `Becoming`、`meta-attractor`、`道理 / wisdom`、`见道 / Seeing the Way`、`四柱` 等，包括“见道”本身也仍是阶段性命名）、目录结构、代码模块、理论叙事与工作流，都是各自阶段视野下的产物和脚手架，不是必须死守的教条。四柱是当时对定理的分类；现在它是从一个单元看出去的一张条件图谱，不是四根并列的柱子。
+**仓库里之前的所有工作——无论来自 Ren 还是 AI，也包括当下正在做的工作——都在不断变化与生成之中（此处取广义演化之义）。** 过去的命名（如 `Becoming`、`meta-attractor`、`道理 / wisdom`、`见道 / Seeing the Way`、`四柱` 等，包括“见道”本身也仍是阶段性命名）、目录结构、代码模块、理论叙事与工作流，都是各自阶段视野下的产物和脚手架，不是必须死守的教条。四柱继续用作定理索引。
 
 - **反惯性**：不要因为仓库里已经堆了某套旧命名、旧架构或旧叙事，就惯性顺着旧轨道继续修补堆叠；
 - **跟随道**：看见更深、更简洁、更贴近真实的规律或命名时，直接跟着真实本身走。旧标识与旧稿封存于本地只读标签 `archive/v1-final` 与 `refs/salvage/…` 作连续性与溯源，不束缚下一步的演进。
@@ -20,7 +22,7 @@
 
 仓库已完成 v1.0 极简收敛（[`README.md`](README.md) · [`docs/README.md`](docs/README.md)）：
 
-- **形式化数学主干（`理 ⊢`，[`formal/`](formal/README.md) · [`docs/KERNEL.zh.md`](docs/KERNEL.zh.md) · [`docs/ONTOLOGY-100.zh.md`](docs/ONTOLOGY-100.zh.md)）：** 以 Lean 4 零隐藏公理的核心为底。中心是一个单元（过程、窗、守卫）上的一个算子：线之内、对一种关系封闭的最大部分（库里的 `BestSound`）。取“走一步”得存续，取“看起来一样”得读者所知，两种都取得最大的可读不变量；两种关系不交换之处是盲与忘，各有精确判据（[`Dao.Core.JointKernel`](formal/Dao/Core/JointKernel.lean)、[`Dao.Core.Unit`](formal/Dao/Core/Unit.lean)）。这是标准理论的零公理形式化，不是新的数学。四柱（观盲 · 存耗 · 合阻 · 展开）是从它看出去的一张条件图谱：每处连接写明前提，每处断开给出反模型；合与展不是这个算子的实例；“四柱必然出现”是研究问题。四律（`境·衡·迭·格`）不变。主干的审阅、重构方向与落库记录见 [`SPINE-REVIEW.zh.md`](docs/design/formal-spine-review/SPINE-REVIEW.zh.md)；层间纯度与防火墙由 `formal/scripts/check_architecture.py` 守护。
+- **[形式化数学主干](formal/README.md)（理 ⊢）** 由 Lean 4 零公理核心出发。[Continuation](formal/Dao/Core/Continuation.lean) 把任意有限操作后的同答、最大不变量与许可干预下的等价接起来。对已给的过程、窗和守线，[JointKernel](formal/Dao/Core/JointKernel.lean) 与 [Unit](formal/Dao/Core/Unit.lean) 用 `BestSound` 刻画存续、知识、盲和忘，已有[持续运行](formal/Dao/Core/LivingUnit.lean)与[失守](formal/Dao/Core/LosableUnit.lean)的样本。组合与展开另需前提。四律（境、衡、迭、格）与四柱（观盲、存耗、合阻、展开）的沿革见[主干审阅](docs/design/formal-spine-review/SPINE-REVIEW.zh.md)和[数学导读](docs/KERNEL.zh.md)。层间依赖由 `formal/scripts/check_architecture.py` 检查。
 - **实证与公开败绩簿（`用 ▷`，[`empirical/TESTS.md`](empirical/TESTS.md) · [`empirical/TESTS.zh.md`](empirical/TESTS.zh.md)）：** 直面失败边界，覆盖开源权重 LLM GPU 试验、多轮工具智能体隔离测试与合成试界场，所有预注册冻结预测与全部败绩如实公开留存。
 - **两条已证不可推边界（`二不推 ⊭`）与公开立场（`向〔生〕 ∅_dyn`，[`THEWAY.md`](THEWAY.md)）：**
   - **模世之界（`验 ⊭` · `NEVER_CERTIFIED_BY_FINITE_LOGS`）：** 有限观察只能证伪已见的违例。它能不能替一个系统签发此后一直安全的证书，取决于容许的轨迹类：只要这个类在每个时刻都含两条到此刻为止的记录相同、此后一条安全一条不安全的轨迹（前缀分裂），任何可靠的警报都会放过一条坏轨迹，精确的证书也就不存在；没有分裂的地方，反而存在精确的前缀证书（[`Dao.Core.FiniteLog`](formal/Dao/Core/FiniteLog.lean)：`splitPassesBad`、`exactRange`，后者要求“安全”对双重否定稳定）。把一个现实系统认成有分裂的那一种，本身是辨认，不是定理；这样认了，才有“不能替它签发永恒安全证书”（道可道，非常道）。
@@ -53,8 +55,11 @@
 <a id="begin-with-one-relational-unfolding"></a>
 ## 常用入口
 
-- 核心导读：[`docs/LIVING-SEED.zh.md`](docs/LIVING-SEED.zh.md) · [`docs/ONTOLOGY-100.zh.md`](docs/ONTOLOGY-100.zh.md) · [`docs/KERNEL.zh.md`](docs/KERNEL.zh.md) · [`docs/design/README.md`](docs/design/README.md) · [`docs/COMMONS.md`](docs/COMMONS.md)
+- [当前方向](docs/design/direction-review/README.md) · [回到旧结果](docs/design/direction-review/CONTINUITY.zh.md)
+- 历史导读：[`docs/LIVING-SEED.zh.md`](docs/LIVING-SEED.zh.md) · [`docs/ONTOLOGY-100.zh.md`](docs/ONTOLOGY-100.zh.md) · [`docs/KERNEL.zh.md`](docs/KERNEL.zh.md) · [`docs/design/README.md`](docs/design/README.md) · [`docs/COMMONS.md`](docs/COMMONS.md)
 - 代码与核验：[`formal/README.md`](formal/README.md) · [`wen/web/README.md`](wen/web/README.md) · [`mirror/README.md`](mirror/README.md) · [`empirical/TESTS.md`](empirical/TESTS.md) · [`THEWAY.md`](THEWAY.md)
 - 完整历史档案：`git show archive/v1-final:<path>`
+
+*2026-12-12 按 Ren 确认的研究方向更新开篇、数学入口和检验问题。保留七入口、原有证明路径和协作约定。*
 
 *版本说明（2026-12-10）：在保持 2026-12-06 思想内核与七项原则不变的前提下，随 v1.0 极简 7 入口切仓更新路径引用与轻量单 `main` 协同协议；cutover 前全部旧版完整归档于 `archive/v1-final`。2026-12-11 经 Ren 授权，第 6 条增补检验尺度（聚焦检验为常，全量只在大阶段末）。同日经 Ren 确定：中心的理解由并列的四柱更新为“一个算子，从一个子开始”，开篇增补这一段及其地位，旧命名一句加入四柱，第 2 条增补带见证的辨认结果，第 6 条增补“共享的决定只有一个主人”；工作版图中形式化主干、模世之界与活《文》三条的措辞，待算子落库与保真台账合入后再改。同日稍后经 Ren 点头，开篇这一段按主干审阅第二轮更正：子是单元连同其身里的一点，守线要带“还能走”，合与展不是这个算子的实例；“地位”写明这是标准理论的形式化，并写明“在看不见处掏空底座”作为机制成立、作为无条件的定律不成立。保真台账合入后，按 Ren 事先的同意，工作版图中活《文》一条改为如实的现状与方向；中心落库（`Dao.Core.JointKernel`、`Dao.Core.Unit`）后，同样按事先的同意，工作版图中形式化主干一条改为“一个单元上的一个算子，四柱是条件图谱”，开篇“地位”里的落库状态随之更新；带容许轨迹类的有限日志边界落库（`Dao.Core.FiniteLog`）后，同样按事先的同意，模世之界一条改为带条件的说法：边界恰在容许的轨迹类有前缀分裂之处成立，把一个现实系统认成这一种是辨认。同日经 Ren 的话，删去第 6 条里“swap ≥ 14 GB 时控制并发槽位”的水位线：swap 的存量记的是过去受过的压，不是当下的压力；并发由执行者按机器当下的状态自定。*

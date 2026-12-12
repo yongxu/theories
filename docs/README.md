@@ -1,17 +1,18 @@
 # 文档与论文 · Docs & Papers
 
-> **面向人类读者的双语入口：一体之言、核心数学导览、公开论文与共同署名。**  
-> **Human-readable bilingual entry point: the flagship essay, formal kernel guide, primary papers, and shared commons attribution.**
+**从[一场变化怎样产生能理解并改变它的结构](design/direction-review/README.md)开始。** 先看一次删点怎样把两个永远看起来相同的世界分开，再看同样的两位消息怎样决定能否及时修复。由[旧成果索引](design/direction-review/CONTINUITY.zh.md)找回各处的证明、反例和试验。
+
+[English introduction](../README.md) · [Formal guide](../formal/README.md) · [Design history](design/README.md)
 
 ---
 
-## 核心导读 · Core Reading
+## 主题导读与历次综合 · Guides and earlier syntheses
 
 | 文档 | 语言 | 内容 |
 | :--- | :---: | :--- |
-| [**`BREAKTHROUGH.zh.md`**](BREAKTHROUGH.zh.md) · [**`BREAKTHROUGH.md`**](BREAKTHROUGH.md) | 中文 · EN | **一动 · 元 · 道（核心突破与完整版图）**：从变化、演进与有限切面导出的零公理开放元结构、三层总纲分工、已完成闭环 vs 4 块诚实缺口与对外精准表达 |
+| [**`BREAKTHROUGH.zh.md`**](BREAKTHROUGH.zh.md) · [**`BREAKTHROUGH.md`**](BREAKTHROUGH.md) | 中文 · EN | 一动、元、道的分工与各项证明的前提 |
 | [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言（Flagship Essay）**：万物皆情境收窄算子、同异之镜、AI 对齐与敞明灯塔的完整双语叙事 |
-| [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | **道之本理 · 完整思想与数学本体（100% 收束正本）**：纯非二元四律（`境·衡·迭·格`）、`14` 原子 + 四壁 `理·验·愿·闻`、`子 ↔ 蕴` 跨尺度自相似、`归∘契∘属`、两阶同心量化提升与 [`../formal/`](../formal/) 全量锚点 |
+| [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | v1.0 本体综合稿，保存四律、子与蕴的早期解释及形式锚点 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱母结构（观盲 · 存耗 · 合阻 · 展开）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |
 | [**`MULTI-EIGENVALUE-EOS-TUBE.zh.md`**](MULTI-EIGENVALUE-EOS-TUBE.zh.md) · [**`MULTI-EIGENVALUE-EOS-TUBE.md`**](MULTI-EIGENVALUE-EOS-TUBE.md) | 中文 · EN | **多特征值 EoS 锥投影与亚矫顽稳定管**：非渐近 `k`-模态 EoS 收缩、纯三次发散、交叉硬化壁垒与 PyTorch 实证对照 |

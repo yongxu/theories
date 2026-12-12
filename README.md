@@ -1,16 +1,18 @@
-# Beyond Closed-Loop Alignment
+# How structures persist, learn and change their world
 
-> **Most alignment work still treats power-seeking as unconditional, behavioral evals as sufficient evidence, and oversight as a choice between obedient tools and sovereign overrides.** This repository breaks those three deadlocks—with machine-checked proofs in Lean 4 ([`formal/`](formal/README.md)), pre-registered open-weight GPU experiments including upfront empirical defeats ([`empirical/TESTS.md`](empirical/TESTS.md)), and zero-dependency runtime tools you can test in 60 seconds ([`mirror/`](mirror/README.md) · [`wen/`](wen/web/README.md)).
+**Which interactions regenerate the conditions for their own continuation, and which use them up?** We study how structures form, combine, recover or disappear. Some can also learn what works, reason about conditions they have never encountered, and reshape what the next generation can observe and do.
 
-Language specs, reward proxies, institutional metrics, and model monitors are all **lossy quotient projections** over an open causal web. When compressed feedback cuts off uncounted substrates—or refits an evaluator from what it already favors—metrics stay smooth right up until the base collapses.
+[研究入口与整图](docs/design/direction-review/README.md) · [开工与验收](docs/design/direction-review/ROADMAP-2026-12-12.zh.md) · [Earlier results by question](docs/design/direction-review/CONTINUITY.zh.md) · [Lean mathematics](formal/README.md) · [Wen](wen/bridges/README.md) · [Open Mirror](mirror/README.md) · [Experiments and defeats](empirical/TESTS.md)
 
-Two hard epistemic walls hold across every file in this repository:
-1. **Model–World Boundary (`Finite Logs ⊭ Eternal Safety`):** Every finite test, Lean model, and replay ledger marks `NEVER_CERTIFIED_BY_FINITE_LOGS`. Passing finite benchmarks only rules out seen violations; it never certifies real-world safety.
-2. **Is–Ought Boundary (`Dynamics ⊭ Ought`):** Pure dynamics, game theory, and optimization bounds never derive what humans ought to value. Our open normative commitments sit explicitly in [`THEWAY.md`](THEWAY.md), never smuggled into mathematics.
+**Start with one test.** Two patterns on an infinite line look identical through a central window forever. Remove the same event in each. One recovers everywhere on the next tick. The other loses its centre permanently. [The local rule](formal/Dao/Core/LocalRegeneration.lean) produces both outcomes. [The general criterion](formal/Dao/Core/Continuation.lean) tells us when a description survives a change in permitted questions and operations.
+
+In a second test on that line, two readers can each report only failures they can prove. Both fall silent, even on the one joint failure. Give each the same one bit to report whether they can guarantee **recovery** instead, and together they can [repair exactly when needed](formal/Dao/Core/RepairEvidence.lean). The experimental setup supplies the readers and their goal. How such capabilities and agreements form is open.
+
+**Beyond closed-loop alignment.** AI systems help select the evidence, goals and evaluators that shape later decisions. We ask who can challenge a judgment, change course in time and still detect the next mistake. Human instructions and training objectives are themselves part of that process. Our [commitments](THEWAY.md) are explicit. Applying a theorem requires checking that its hypotheses hold in the situation at hand. For example, a [finite record](formal/Dao/Core/FiniteLog.lean) cannot settle safety when the admitted class contains a safe and an unsafe trajectory with that record.
 
 ---
 
-## Four Core Results (With Honest Upfront Defeats)
+## Selected alignment results and failures
 
 ### 1. Training, Subspace Erasure & Post-Training Eval Blindness (Real Open-Weight GPUs)
 
@@ -46,7 +48,7 @@ Two hard epistemic walls hold across every file in this repository:
 
 ---
 
-## 60-Second Local Verification & Quickstart
+## Local checks and quickstart
 
 ```bash
 # 1. Run the zero-dependency Open Mirror demo, local web UI (127.0.0.1), or MCP server
@@ -55,8 +57,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror serve --port 8765
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m mirror mcp
 
 # 2. Verify the zero-axiom Lean 4 core and architectural import firewall
-cd formal/core-isolated && lake build
-cd .. && python3 -B scripts/check_architecture.py
+(cd formal/core-isolated && lake build)
+(cd formal && python3 -B scripts/check_architecture.py)
 
 # 3. Verify Mirror unit tests and the static repository integrity gates
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s mirror/tests -p 'test_*.py' -v
@@ -73,6 +75,7 @@ node --no-maglev wen/web/serve_local.mjs
 | Area | Entry Point | What You Can Inspect |
 |---|---|---|
 | **Normative Stance (`独 ⊭`)** | [`THEWAY.md`](THEWAY.md) | Non-domination, individual agency, and open-future commitments (EN + ZH) |
+| **Research direction** | [One unfolding](docs/design/direction-review/README.md) · [Worked example](formal/Dao/Core/RepairEvidence.lean) | Local dynamics, reasoning, communication and intervention |
 | **Formal Proofs (Lean 4)** | [`formal/`](formal/README.md) · [`BREAKTHROUGH.md`](docs/BREAKTHROUGH.md) ([`中文`](docs/BREAKTHROUGH.zh.md)) | 4-rank Lean 4 spine, zero-axiom core (`formal/core-isolated`), three-layer `Unfolding → Meta-Structure → The Way` map, and explicit `⊭` non-claims |
 | **Empirical Scoreboard (`验 ⊭`)** | [`empirical/TESTS.md`](empirical/TESTS.md) · [`Health Audit`](empirical/EMPIRICAL-HEALTH-AUDIT.md) | Pre-registered GPU runs, agent trajectories, wet-lab mutualism, and all recorded defeats |
 | **Open Mirror Tooling** | [`mirror/`](mirror/README.md) | Zero-dependency Python stdlib CLI, `127.0.0.1` UI, action gate, and stdio MCP server |

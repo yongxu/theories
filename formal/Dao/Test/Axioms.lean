@@ -7,20 +7,20 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `32` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `31` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `36` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `35` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `13` `Dao.Analysis`
+`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `16` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
-   `QuotientLaw`, `QuotientRollout`), every `0`-axiom domain module
+   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `ProbeControl`, `ReadBudget`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CausalReadout`, `SurgicalReadout`, `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
@@ -927,6 +927,94 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.LosableUnit.poolNotAsWhole' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.LosableUnit.poolNotAsWhole
 
+-- `Dao.Core.Continuation` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.Continuation.sameIffBestSound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Continuation.sameIffBestSound
+
+/-- info: 'Dao.Core.Continuation.extensionIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Continuation.extensionIff
+
+/-- info: 'Dao.Core.Continuation.exactSummaryIffSame' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Continuation.exactSummaryIffSame
+
+/-- info: 'Dao.Core.Continuation.causalEquivIffOutputs' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Continuation.causalEquivIffOutputs
+
+-- `Dao.Core.LocalRegeneration` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.LocalRegeneration.sameCentral' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.sameCentral
+
+/-- info: 'Dao.Core.LocalRegeneration.repairSix' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.repairSix
+
+/-- info: 'Dao.Core.LocalRegeneration.sevenEmpty' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.sevenEmpty
+
+/-- info: 'Dao.Core.LocalRegeneration.sixWithoutSupportsEmpty' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.sixWithoutSupportsEmpty
+
+/-- info: 'Dao.Core.LocalRegeneration.repairReadableIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.repairReadableIff
+
+/-- info: 'Dao.Core.LocalRegeneration.repairIffSupport' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.repairIffSupport
+
+/-- info: 'Dao.Core.LocalRegeneration.centralSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalRegeneration.centralSplit
+
+-- `Dao.Core.RepairEvidence` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.RepairEvidence.passive' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.passive
+
+/-- info: 'Dao.Core.RepairEvidence.cutSeparates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.cutSeparates
+
+/-- info: 'Dao.Core.RepairEvidence.recoveryIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.recoveryIff
+
+/-- info: 'Dao.Core.RepairEvidence.localSilence' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.localSilence
+
+/-- info: 'Dao.Core.RepairEvidence.successReports' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.successReports
+
+/-- info: 'Dao.Core.RepairEvidence.messageIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.messageIff
+
+/-- info: 'Dao.Core.RepairEvidence.alwaysWrite' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.alwaysWrite
+
+/-- info: 'Dao.Core.RepairEvidence.selectiveRepair' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.selectiveRepair
+
+/-- info: 'Dao.Core.RepairEvidence.protocolIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.protocolIff
+
+/-- info: 'Dao.Core.RepairEvidence.alarmsInsufficient' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.alarmsInsufficient
+
+-- `Dao.Core.ProbeCycle`
+/-- info: 'Dao.Core.ProbeCycle.passive' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.passive
+
+/-- info: 'Dao.Core.ProbeCycle.readOdd' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.readOdd
+
+/-- info: 'Dao.Core.ProbeCycle.readEven' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.readEven
+
+/-- info: 'Dao.Core.ProbeCycle.gapDark' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.gapDark
+
+/-- info: 'Dao.Core.ProbeCycle.successIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.successIff
+
+/-- info: 'Dao.Core.ProbeCycle.completedOrbit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.completedOrbit
+
+/-- info: 'Dao.Core.ProbeCycle.wrongSpreads' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.ProbeCycle.wrongSpreads
+
 -- `Dao.Core.MarginTransfer` (`0`-axiom `Init`-only)
 /-- info: 'Dao.Core.MarginTransfer.noExit' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.MarginTransfer.noExit
@@ -1300,6 +1388,30 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 
 /-- info: 'Dao.Analysis.QuotientRollout.rolloutQuotRelFunctional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.QuotientRollout.rolloutQuotRelFunctional
+
+-- `Dao.Analysis.ActionValue`
+/-- info: 'Dao.Analysis.ActionValue.valueThroughEqIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ActionValue.valueThroughEqIff
+
+/-- info: 'Dao.Analysis.ActionValue.tvDistEqIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ActionValue.tvDistEqIff
+
+-- `Dao.Analysis.ProbeControl`
+/-- info: 'Dao.Analysis.ProbeControl.evenBlind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ProbeControl.evenBlind
+
+/-- info: 'Dao.Analysis.ProbeControl.oddOptimum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ProbeControl.oddOptimum
+
+/-- info: 'Dao.Analysis.ProbeControl.transferIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ProbeControl.transferIff
+
+/-- info: 'Dao.Analysis.ProbeControl.placementLoss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ProbeControl.placementLoss
+
+-- `Dao.Analysis.ReadBudget`
+/-- info: 'Dao.Analysis.ReadBudget.readAllOptimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.ReadBudget.readAllOptimal
 
 -- `Dao.Analysis.Dynamics` (re-proved through the time envelope, the escape law or the quotient lift)
 /-- info: 'Dao.Analysis.Dynamics.dobrushinContraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1807,6 +1919,10 @@ run_cmd do
     `Dao.Core.FiniteLog,
     `Dao.Core.TimeEnvelope,
     `Dao.Core.StorageEscape,
+    `Dao.Core.Continuation,
+    `Dao.Core.LocalRegeneration,
+    `Dao.Core.RepairEvidence,
+    `Dao.Core.ProbeCycle,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -1821,6 +1937,9 @@ run_cmd do
     `Dao.Analysis.OvershootEscape,
     `Dao.Analysis.QuotientLaw,
     `Dao.Analysis.QuotientRollout,
+    `Dao.Analysis.ActionValue,
+    `Dao.Analysis.ProbeControl,
+    `Dao.Analysis.ReadBudget,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,

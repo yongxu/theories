@@ -4,7 +4,7 @@
 
 [English](KERNEL.md) · [首页](../README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [检验](../empirical/TESTS.zh.md)
 
-*本版与[英文版](KERNEL.md)内容一致（截至 2026-12-11）。*
+*四柱沿用作定理索引。当前问题与具体构造见[研究入口](design/direction-review/README.md)。*
 
 *一动四柱版（2026 年 12 月 7 日，约 15–20 分钟读完），于 2026 年 12 月 11 日 v1.0 切仓后对齐 Lean 4 主干 `formal/Dao`。现行定理总图、分层图与确切前提见 [`formal/README.md`](../formal/README.md) §2–§4；切仓前的模块总索引与 12 月 7 日历史原文归档于 KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`) 与 KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)。*
 
@@ -23,9 +23,9 @@
 
 <a id="核是带着跨区域案例的诸定律"></a>
 <a id="1-最小双核架构"></a>
-## 1. 一动生四柱，配正交构策面
+## 1. 四组定理与构策方法
 
-全仓数学核都从**同一根张力（`一动`）**自然展开：**有限立界**（*成物·成类·成象·成我*）↔ **无尽因果缘网**（*流·续·外缘·他者*）。一条定律只有在不同领域被反复调用、且不能退化成另一条规律的特例时，才留入经轴主干；各学科/跨文化情境工具箱则挂在开放的纬轴（经纬活镜 (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)），按层按柱的定理表见 [`formal/README.md`](../formal/README.md) §3。经轴共收敛为 **四条正交母柱（`P1`–`P4`）** 并配一条横贯四柱的 **正交构策面**：
+下面按问题查找定理。每条各有前提。给定过程、读数和守线后如何分析存续与盲区，见 [JointKernel](../formal/Dao/Core/JointKernel.lean)。加入操作后旧区分是否够用，见 [Continuation](../formal/Dao/Core/Continuation.lean)。形式主干的完整索引见 [formal](../formal/README.md)。
 
 <a id="11-core-kernel-i--十原子-0-公理关系与组合基底becomingkernel"></a>
 <a id="quotient-blindness"></a>
@@ -55,7 +55,7 @@
 <a id="param-indep-not-entails"></a>
 在数学证明上，以下两界都立在 **柱一 `P1` 的 `Closed` 几何** 上：`独 ⊭` 经 [`Closed.notEntails`](../formal/Dao/Core/Observation.lean#L81) 与 [`paramIndepIffClosed`](../formal/Dao/Core/Boundaries.lean#L152) 落在评价参数纤维上，`验 ⊭` 经 [`prefixFactoredClosed`](../formal/Dao/Core/Boundaries.lean#L59) 与 `agreeRefutesClosedCert`（[`prefixMonitorRefutesClosedCert`](../formal/Dao/Core/Boundaries.lean#L79)）落在时间前缀纤维上；而在认识论与伦理护栏上，二者居全仓最高置顶位置：
 
-1. **模世之界（`验 ⊭`，[`soundPrefixMonitorPassesBad`](../formal/Dao/Core/Boundaries.lean#L69) / 规则 2）：** 可靠的前缀监视器必须放行一切在前缀上与好轨迹一致的轨迹，故有限观察只能证伪已见违例或维持 `UNDECIDED`，永不能替现实系统签发“永恒安全证书”。任何定理应用于现实时，前提匹配本身仍属可证伪假设。
+1. **有限记录的适用范围（验 ⊭）**　给定容许的轨迹类，若有两条轨迹前缀相同而安全性相反，任何不误报的前缀警报都会放过其中的坏轨。若没有这种分裂，且安全性对双重否定稳定，则存在精确的命题判据。见 [FiniteLog.exactRange](../formal/Dao/Core/FiniteLog.lean#L143)。现实是否满足这些条件，需要另行查验。
 2. **律义之界（`独 ⊭`，[`ParamIndep.cannotEntail`](../formal/Dao/Core/Boundaries.lean#L197)）：** 不随评价参数变化的动力学律，只要在某处成立且存在使目标失败的反参数，就永不蕴涵该目标；若真蕴涵，该律便处处不成立（[`ParamIndep.notEntails`](../formal/Dao/Core/Boundaries.lean#L174)）。规范立向（**生生**，[`THEWAY.md`](../THEWAY.md)）与动力学公开并列、硬锁零 `lean_anchors`。
 
 ---

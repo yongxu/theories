@@ -1,6 +1,6 @@
 # 共同路线与状态：一个《文》、一个算子、一个库
 
-> **活文件。** 由协调 session（「文章结构与版本演进」）维护，每次合入或裁决之后更新。任何 session 接手时先读这一份。
+> **接手先看[当前路线](../direction-review/ROADMAP-2026-12-12.zh.md#versions)与[暂停记录](../direction-review/SITUATION-2026-12-11.zh.md#L172)。** 下文保留当时分工与第 6 节合入约定。新核批次仍停，资源和并发依[现行总纲](../../../AGENTS.md#what-to-work-on)。
 > 最后更新：2026-12-11 21:35。
 
 设计依据：[`ONE-WEN.zh.md`](ONE-WEN.zh.md)（一个《文》：证、懂、说）与 [`../formal-spine-review/SPINE-REVIEW.zh.md`](../formal-spine-review/SPINE-REVIEW.zh.md)（Lean 主干的审阅与方向，§8）。方向由 Ren 于 2026-12-11 确定，见 [`AGENTS.md`](../../../AGENTS.md) 开篇。

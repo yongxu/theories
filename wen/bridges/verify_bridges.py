@@ -393,6 +393,20 @@ def check_stable_list(records, require_fresh=False):
     return out
 
 
+def check_repair_example(formal, toolchain, root, reports):
+    """Use the compiled bridge downstream, outside the bridge ledger."""
+    src = REPO / "wen" / "proofs" / "RepairFromWen.lean"
+    roots = DAO_IMPORT.findall(src.read_text(encoding="utf-8"))
+    check_dao_fresh(formal, dao_closure(formal, roots))
+    shutil.copyfile(src, root / "WenBridges" / src.name)
+    out = lean(formal, toolchain, root, "WenBridges.RepairFromWen", reports)
+    checked = check_axiom_lines(src.stem, out)
+    required = ["WenBridges.RepairFromWen." + name
+                for name in ("oneWord", "withRepairIff", "oneBit")]
+    if sorted(checked) != sorted(required):
+        fail(f"{src.stem}: expected axiom reports for {required}, got {checked}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--formal-dir")
@@ -511,6 +525,7 @@ def main():
                       + " #print axioms lines clean)")
 
         stable = check_stable_list(records, args.require_fresh)
+        check_repair_example(formal, toolchain, root, reports)
         ledger = {
             "schema": "wen-bridges-ledger/v3",
             "note": "written by wen/bridges/verify_bridges.py; see wen/bridges/README.md",

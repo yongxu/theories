@@ -127,7 +127,7 @@ In practice, that rests on four interlocking pillars:
 
 This framework stays alive not by claiming completeness, but by posting two permanent firewalls against its own hubris:
 
-1. **Finite logs never certify eternity (`验 ⊭`):** Every kernel check and runtime trajectory auditor locks one unbypassable verdict: **`NEVER_CERTIFIED_BY_FINITE_LOGS`**. No finite set of passing benchmarks, WASM hashes, or proofs rules out a latent failure at step `T + 1`, and mapping clean operators onto neural weights, prose, or human institutions is always a fallible act of recognition. Zero observed hits in an unmapped corner means *still unknown*, never *permanently safe*.
+1. **Scope of finite records (验 ⊭).** If two admitted trajectories share the observed prefix and differ on safety, every alarm without false positives misses the unsafe one. Without such a split, an exact propositional certificate exists when safety is stable under double negation. See [FiniteLog.exactRange](../formal/Dao/Core/FiniteLog.lean#L143). Identifying the admitted class in practice is a separate task. The runtime retains `NEVER_CERTIFIED_BY_FINITE_LOGS` as its audit policy.
 2. **Dynamics never dictate “ought” (`独 ⊭`):** Equally machine-checked is the boundary between law and stance: pure dynamics never logically entail what lives ought to value. Mathematics can prove that persistent deficit extraction under fixed repair bounds breaks the base or destroys autonomy; it cannot choose restraint for us. We place our normative orientation openly in [`THEWAY.md`](../THEWAY.md):
 
 > **Keep the future open for diverse lives and those yet to come—humans and AI together—make visible who bears irreversible costs, and never purchase one metric's victory by locking the world shut.**
