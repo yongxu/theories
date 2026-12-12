@@ -88,6 +88,8 @@ $$
 
 **查清开关的作用会不会消耗重来的机会？** [让两种起相各做一次有效换线](encounter-reference/routing/README.zh.md#probe)。开始时间相同，两边可以按自己的出工记录选试验时机，再各自走过整段维修。哪怕第二对提示可以与第一对重叠，[窗口内十一格更新遵守原律时](CueOrder.lean#L266)，中心原读也无法让两边都再次接上。这里要比较两对提示的先后，不能直接用前面两批先后分开的假设。全线照原律走，改用[两个固定位置的当前读数](TwoSites.lean#L160)就可以做成一次。
 
+**移动读口改变了哪项前提？** [把读口每拍向右移八格](encounter-reference/routing/README.zh.md#when)，可以按次序读出事先放在各处的记录。每个固定位置仍至多两拍重复。在这一编码里，从当前读口往右多看 69 格，就能为同一次试验选到合适的恢复时刻。只看 68 格，保留全部已见记录也不能统一保证。这里假定任意晚仍有机会，初态已经存有整条提示史。
+
 <a id="total"></a>
 ## 若还要同时问整条线
 
@@ -113,4 +115,4 @@ $$
 <a id="check"></a>
 ## 复核
 
-在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[共享提示、换人、换线和恢复的 63 项检查](encounter-reference/routing/README.zh.md#probe)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。
+在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[共享提示、换人、换线、选时和恢复的 108 项检查](encounter-reference/routing/README.zh.md#when)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。

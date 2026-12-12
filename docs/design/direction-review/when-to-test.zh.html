@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>停工取证，还能接上吗？</title>
+<style>
+:root{
+  --paper:#f7f6f1;--surface:#fffefa;--ink:#1b302c;--dim:#566661;--line:#cfd8d3;
+  --accent:#006c59;--wash:#deeee5;--hot:#a14422;--tint:#fbecdf;--deep:#153b32;
+  color-scheme:light dark;
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,fieldset{margin:0}
+main{max-width:940px;margin:auto;padding:26px 32px 56px}
+nav,.flex,.pick,.names,.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav{padding-bottom:15px;border-bottom:1px solid var(--line);color:var(--accent);font-size:.84rem;font-weight:650}
+a{color:var(--accent);text-underline-offset:3px}
+h1{font:700 clamp(1.5rem,7vw,2.65rem)/1.35 "Songti SC","STSong","Noto Serif CJK SC",serif;margin:20px 0 9px;letter-spacing:.012em}
+.lead{max-width:51em;color:var(--dim);line-height:1.85}
+h2{font-size:1.09rem;letter-spacing:.015em}
+h3{font-size:1rem}
+small,.sub{font-size:.86rem;color:var(--dim)}
+.top{margin:22px 0 12px}
+button,select{font:inherit;cursor:pointer;min-height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:5px 13px;color:var(--ink)}
+select{padding-right:25px;color:var(--accent);font-weight:650}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--surface);background:var(--accent);border-color:var(--accent)}
+.group{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
+.group button,select{font-size:.92rem}
+.group button{padding-inline:12px}
+.choice{margin-left:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px 22px}
+#past{margin-block:12px 18px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:8px;background:var(--wash);border-radius:10px;padding:18px 10px}
+#past .row{display:flex;flex-direction:column;gap:6px;align-items:center}
+#past b{color:var(--accent);font:600 1.05rem/1.4 ui-monospace,monospace;letter-spacing:.2em}
+#pledge{line-height:1.65;margin-top:.45em}
+#pledge .sub{font-size:.91rem}
+.board{display:grid;grid-template-columns:3.3em repeat(11,minmax(0,1fr));gap:0;margin:18px 0 14px;align-items:stretch;text-align:center}
+.tile{display:grid;place-items:center;padding:8px 0;gap:5px;border-bottom:1px solid var(--line);font-size:.86rem;min-width:0}
+.tile.label{justify-content:start;font-weight:650}
+.tile.num{font:500 .84rem/1.3 ui-monospace,monospace;color:var(--dim)}
+.tile.tapped{background:var(--wash);color:var(--accent)}
+.tile.num.tapped,.tile.num.mask{border-radius:7px 7px 0 0}
+.tile.mask{background:var(--paper);color:var(--dim)}
+.bulb{width:clamp(14px,2.8vw,23px);aspect-ratio:1;border:1px solid var(--dim);border-radius:50%;display:grid;place-items:center;font:600 .77rem/1 ui-monospace,monospace}
+.bulb.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.mask .bulb{border-style:dashed}
+.explain{font-size:.95rem}
+#read{margin-top:.35em;color:var(--accent);font-weight:650}
+.pick{margin-top:18px;gap:12px}
+.pick .group{gap:6px}
+.go{background:var(--deep);color:#fff;font-weight:600;padding-inline:22px}
+.go:disabled{background:transparent;color:var(--dim);cursor:default}
+#tip{margin-top:8px}
+#answers{margin-top:20px}
+.result{border-top:1px solid var(--line);padding:15px 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.case{padding:16px 18px;border-radius:12px;background:var(--wash)}
+.case.fail{background:var(--tint)}
+.good{color:var(--accent);font-weight:650}
+.fail .good{color:var(--hot)}
+.seq{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.seq span{background:var(--surface);border-radius:7px;min-width:43px;font-size:.77rem;text-align:center;padding:4px 7px;line-height:1.4}
+.seq b{display:block;font:600 1.02rem/1.5 ui-monospace,monospace;letter-spacing:.045em}
+.case p{font-size:.92rem;margin:.32rem 0}
+.hinge{padding:8px 0;font-weight:550}
+details{margin-top:22px;border-block:1px solid var(--line);padding:14px 0}
+summary{font-weight:650;cursor:pointer}
+details p{margin-top:10px;font-size:.94rem}
+.end{margin-top:14px;font-size:.84rem;color:var(--dim);justify-content:flex-start;gap:6px 18px}
+[hidden]{display:none!important}
+@media(max-width:690px){
+  main{padding:16px 14px 36px}.panel{padding:15px 11px}.result{grid-template-columns:1fr}
+  h1{margin-top:15px}.lead{font-size:.94rem}.tile.num{font-size:.72rem}.board{grid-template-columns:2.7em repeat(11,minmax(0,1fr))}
+  .tile.label{font-size:.8rem}.bulb{font-size:.64rem;width:min(4.45vw,22px)}
+  .pick .group{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
+  .pick .group button{font-size:.83rem;padding:7px 3px}.go{width:100%}.group button{padding-inline:9px}
+  #past b{font-size:.9rem;letter-spacing:.12em}.choice{margin-left:3px}h2{font-size:1rem}.case{padding:14px}
+}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#131c1b;--surface:#1c2826;--ink:#e4f0e8;--dim:#b1c1b9;--line:#415650;--accent:#86dab9;--wash:#1f3d34;--hot:#ffb183;--tint:#432e25;--deep:#12634e}
+}
+</style>
+<main>
+<nav><span>一次换线　／　交给你选时机</span><a href="encounter-reference/routing/README.zh.md#when">回到证明 ↗</a></nav>
+<header>
+<h1>停工取证，还能接上吗？</h1>
+<p class="lead">一台开关正稳定地左右互送。它靠路上的磨痕认路吗？只记连续发出几次，也能复现全部去向。你可以对调两根读线一拍，看它会不会改道。代价是接下来七拍发不出去。修好时，提示还合用吗？</p>
+</header>
+<div class="top flex">
+<h2>先看当场能收到什么</h2>
+<label class="sub">最早获准动手的时刻<select id="date" class="choice">
+<option value="18">18</option><option value="22">22</option><option value="26">26</option></select></label>
+</div>
+<section class="panel" aria-label="两条提示线的当前读数">
+<div class="flex">
+<div><strong id="stamp"></strong><div id="legend" class="sub">从当前读口往右数，亮为 1，暗为 0</div></div>
+<div class="group" id="views" role="group" aria-label="最远可读距离">
+<button type="button" data-view="68" aria-pressed="true">68 格</button>
+<button type="button" data-view="69" aria-pressed="false">69 格</button>
+<button type="button" data-view="70" aria-pressed="false">70 格</button>
+</div>
+</div>
+<div class="board" id="board" role="img"></div>
+<div id="pledge" hidden>
+<p>有人告诉你，产生提示的机器自行运转，连开头的过渡在内，最多有 <strong>8 个状态</strong>。先看两边都留下的 16 次记录。</p>
+<div id="past"><div class="row"><span class="sub">时刻 0 到 7</span><b id="early"></b></div><div class="row"><span class="sub">时刻 8 到 15</span><b id="recent"></b></div></div>
+<p id="infer" class="sub"></p>
+</div>
+<div class="explain" aria-live="polite" aria-atomic="true"><p id="need"></p><p id="read"></p></div>
+</section>
+<div class="top"><h2>两条线都用同一种办法</h2></div>
+<section aria-label="选择时机">
+<div class="pick">
+<div class="group" id="methods" role="group" aria-label="选择一次试验">
+<button type="button" data-mode="first" aria-pressed="true">获准就动手</button>
+<button type="button" data-mode="pair" aria-pressed="false">看准再动手</button>
+<button type="button" data-mode="wait" aria-pressed="false">统一晚四拍</button>
+<button type="button" data-mode="claim" aria-pressed="false">只凭旧记录</button>
+</div>
+<button class="go" type="button" id="go" aria-controls="answers" aria-expanded="false">看换线后的经过 ↓</button>
+</div>
+<p id="tip" class="sub"></p>
+<div id="answers" aria-live="polite" aria-atomic="true" hidden>
+<div class="result" id="cases"></div>
+<p class="hinge" id="why"></p>
+</div>
+</section>
+<details>
+<summary>两条线从哪里来？这个反例能说明多少？</summary>
+<p>装置从右边开工，时刻从 0 算。两条提示都从 01 开始，开关已经会互送。不动它，两边都能继续。这里故意用一次能改变去向的试验，换取区分两种解释的证据。最早获准后，许可一直有效。</p>
+<p>提示来自另一条线。每个位置只看左右各两格，至少两格亮，下一拍这里就亮。每八格放一组两拍交替的亮点。初态预先写下了全部提示。读口每拍向右移八格，读数即时送到。这些权限由题目给定。</p>
+<p>当前读口在每组的第 4 格。九拍后要读的那一组从右边第 69 格开始，那处现在的亮暗取反，正是九拍后的提示。上拍在同一偏移处的读数取反，给出八拍后的提示。多看一格到 70，可以直接读，免去取反。</p>
+<p>换一个最早许可时刻，就选了另一组事前备好的对照，乙线的初态也跟着换。每组内两个世界一直固定。只针对屏幕上这两条线，统一晚四拍也能成功。若要对整类提示史保证成功，针对每一种只看到八拍后的安排，都可以另找一对让它失手的历史。</p>
+<p>选「只凭旧记录」会收起前方读口。把后八次输出分别与前移一至八拍的记录比较。若真有至多八个状态，最迟读完十六次，总能找到一段可沿用的间隔。若承诺不实，即使所有比较都和另一台合规机器相同，往后也可能错。</p>
+<p>这些数字只适用于这里的接线、许可、移动速度和编码。换一个摆放位置，距离就可能不同。两条线都是数学构造，没有把预存的记录算成自行产生的预知能力。</p>
+</details>
+<footer class="end">
+<span>六份记录由 Lean 原式导出</span><a href="ProbeDesk.lean">现场取数</a>
+<a href="ProbeLimit.lean">错过的证明</a><a href="MovingCue.lean">读口的距离</a><a href="CueSource.lean">承诺与取证</a>
+</footer>
+<noscript>请启用 JavaScript 以比较两次运行。所有记录均已包含在本页中。</noscript>
+</main>
+<script id="samples" type="text/plain">
+18 A 0110100110011001100110011001100110011001100110 00110000010 00110000001 10001 26 30 4 18 15 act
+18 B 0110100110011001100110011000100110011001100110 00110000010 00110000010 00001 26,32,36,40,44 30 4 18 15 act
+22 A 01101001100110011001100110011001100110011001100110 00110000010 00110000001 10001 30 34 4 22 19 act
+22 B 01101001100110011001100110011000100110011001100110 00110000010 00110000010 00001 30,36,40,44,48 34 4 22 19 act
+26 A 011010011001100110011001100110011001100110011001100110 00110000010 00110000001 10001 34 38 4 26 23 act
+26 B 011010011001100110011001100110011000100110011001100110 00110000010 00110000010 00001 34,40,44,48,52 38 4 26 23 act
+</script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const samples = el('samples').textContent.trim().split('\n').map(line => {
+  const [d,kind,signal,last,now,can,first,later,gap,i,j,action] = line.split(' ')
+  return { d:Number(d), name:kind === 'A' ? '甲线' : '乙线', signal,last,now,can,gap:Number(gap),i:Number(i),j:Number(j),action,
+    tries:[first,later].map(s => s.split(',').map(Number)) }
+})
+let view=68, mode='first'
+function group(name,attr,value) {
+  el(name).querySelectorAll('button').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset[attr] === String(value))))
+}
+function tile(text,cl) {
+  const n=document.createElement('div')
+  n.className='tile '+cl
+  n.textContent=text
+  el('board').append(n)
+  return n
+}
+function observed(r) {
+  if (view === 68) return r.now[1]+'？'
+  const read = values => view === 69 ? (values[9] === '0' ? '1' : '0') : values[10]
+  return read(r.last)+read(r.now)
+}
+function current() {
+  return samples.filter(r => r.d === Number(el('date').value))
+}
+function render() {
+  const rows=current(), d=rows[0].d
+  group('views','view',view)
+  group('methods','mode',mode)
+  el('answers').hidden=true
+  el('go').setAttribute('aria-expanded','false')
+  el('cases').replaceChildren()
+  el('why').textContent=''
+  el('stamp').textContent='时刻 '+d+'　·　两边都轮到右侧发出'
+  const claim=mode==='claim'
+  el('views').hidden=el('board').hidden=el('legend').hidden=claim
+  el('pledge').hidden=!claim
+  el('need').textContent='若现在换线，时刻 '+(d+8)+' 修好，需在 '+(d+8)+'、'+(d+9)+' 连读 01，才能立刻接上。'
+  if(claim) {
+    const a=rows[0]
+    el('early').textContent=a.signal.slice(0,8)
+    el('recent').textContent=a.signal.slice(8,16)
+    el('infer').textContent='后八次与各自往前推 '+a.gap+' 拍时完全相同。照此回查，要猜时刻 '+(d+8)+' 和 '+(d+9)+'，分别用已经看到的 '+a.i+' 和 '+a.j+'。'
+    el('read').textContent=rows.map(r=>r.name+' 推算 '+r.signal[r.i]+r.signal[r.j]).join('　')+'　这次没有用前方的读口。'
+  } else renderBoard(rows)
+  const missing=mode==='pair' && view===68
+  el('go').disabled=missing
+  el('go').textContent=missing?'还缺后一位':'看换线后的经过 ↓'
+  el('tip').textContent=missing?'这条办法需要两位。把最远距离改到 69 格再试。':
+    mode==='claim'?'两边都相信「最多八个状态」，都在时刻 '+d+' 换线。':
+    mode==='first'?'两边都在时刻 '+d+' 换线，之后按原有办法维修、重试。':
+    mode==='wait'?'两边都等到时刻 '+(d+4)+'。这期间照常工作。':
+    '每拍都核对修好时能否走对两次。右侧要 01，左侧要 10，首次合用就换线。'
+}
+function renderBoard(rows) {
+  el('board').replaceChildren()
+  const high=n => n>view ? 'mask' : n===(view===68?61:view) ? 'tapped' : ''
+  tile('格','label num')
+  for(let n=60;n<=70;n++) tile(n,'num '+high(n))
+  const labels=[]
+  for(const r of rows) {
+    tile(r.name,'label')
+    labels.push(r.name+'从右边第 60 到第 '+view+' 格依次为 '+r.now.slice(0,view-59).split('').join(' '))
+    for(let n=60;n<=70;n++) {
+      const val=n>view?'?':r.now[n-60]
+      const dot=document.createElement('span')
+      dot.className='bulb'+(val==='1'?' on':'')
+      dot.textContent=val
+      tile('',high(n)).append(dot)
+    }
+  }
+  el('board').setAttribute('aria-label',labels.join('。'))
+  el('read').textContent=rows.map(r=>r.name+' '+observed(r)).join('　')+'　'+(
+    view===68?'第 61 格给出第一位。两线至今能看到的完全相同。':
+    view===69?'把第 69 格的上拍和本拍读数各取反。':
+      '第 70 格上拍和本拍的读数可以直接用。')
+}
+function play() {
+  if(el('go').disabled) return
+  const rows=current()
+  el('cases').replaceChildren()
+  for(const r of rows) {
+    if(mode==='claim'&&r.action!=='act') throw Error('没有这一次动手的记录')
+    const dt=mode==='wait'?4:mode==='pair'?r.can.indexOf('1'):0
+    if(dt!==0 && dt!==4) throw Error('记录中缺少该次试验')
+    const t=r.d+dt, tries=r.tries[dt===0?0:1], ok=tries.length===1
+    const card=document.createElement('article')
+    card.className='case'+(ok?'':' fail')
+    const h=document.createElement('h3')
+    h.className='names'
+    h.textContent=r.name+' · '+t+' 换线'
+    const badge=document.createElement('span')
+    badge.className='good'
+    badge.textContent=ok?'恢复连续发出':'此后每次都错过'
+    h.append(badge)
+    const off=document.createElement('p')
+    off.textContent='从 '+(t+1)+' 到 '+(t+7)+' 停发。时刻 '+(t+8)+' 再试。'
+    const seq=document.createElement('div')
+    seq.className='seq'
+    seq.setAttribute('aria-label','重试起点和当时两位提示')
+    for(const i of tries) {
+      const pair=document.createElement('span')
+      pair.textContent='时刻 '+i
+      const b=document.createElement('b')
+      b.textContent=r.signal.slice(i,i+2)
+      pair.append(b)
+      seq.append(pair)
+    }
+    const note=document.createElement('p')
+    note.textContent=ok?'两次都送往对面，时刻 '+(t+10)+' 两条路都有了磨痕。':
+      '头次第二位错，六拍后再试。从那时起，每隔四拍开工都碰到 1 开头。合用的 01 落在维修中。'
+    card.append(h,off,seq,note)
+    el('cases').append(card)
+  }
+  el('why').textContent=mode==='claim'?
+    '甲线确实只需八个状态。乙线也能由一台有限机器给出，却需要更多状态。前 '+(rows[0].d+9)+' 次读数都一样，直到时刻 '+(rows[0].d+9)+' 才分开。此时两边早已动过手。':
+    mode==='first'?
+    '两边都修好了。乙线缺的是在能开工的那一拍接上合适的提示。试试统一晚四拍。':
+    mode==='wait'?'这两条线确实可以约同一时刻。把这个新约定当成下一组的起点，另有一条乙线能让它落空。':
+    '同一条现场规则，给出两个动手时刻。甲线早四拍完成，乙线避开了会反复错过的那次启动。'
+  el('answers').hidden=false
+  el('go').setAttribute('aria-expanded','true')
+  el('answers').scrollIntoView({block:'nearest'})
+}
+el('date').addEventListener('change',render)
+el('go').addEventListener('click',play)
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=Number(b.dataset.view);render()})
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render()})
+render()
+</script>
+</html>

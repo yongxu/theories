@@ -455,6 +455,19 @@ theorem delayed {c : Cue} (h : Ready (run u c t) b) (yes : TrialTimes.Matches b 
   | 0 | 1 => cases b <;> rfl
   | k+2 => rfl
 
+/-- Two more actual crossings after the switch has become testable
+put both routes at their maximum repair cost. -/
+theorem mature {c : Cue} (h : SetBoth (run u c t) b) :
+    SetBoth (run u c (t+2)) b ∧ lost (run u c (t+2)) = 7 := by
+  obtain ⟨f,l,r⟩ := oneMore h (c t)
+  obtain ⟨g,i,j⟩ := oneMore f (c (t+1))
+  rw [Bool.not_not] at g
+  refine ⟨g,?_⟩
+  unfold lost repairs
+  rw [run,run,i,j,l,r]
+  cases b <;> rfl
+
+#print axioms mature
 #print axioms delayed
 #print axioms rerouted
 #print axioms effect

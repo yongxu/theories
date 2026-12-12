@@ -19,7 +19,7 @@ open CueOrder (fits Again Law)
 
 variable {x : History} {b p : Bool} {u v : Device} {c : Cue} {t : Nat}
 
-private theorem future (h : SetBoth (run u c t) p) {s : Nat} (d : t ≤ s) :
+theorem future (h : SetBoth (run u c t) p) {s : Nat} (d : t ≤ s) :
     ∃ q, SetBoth (run u c s) q := by
   induction d with
   | refl => exact ⟨p,h⟩
@@ -62,7 +62,7 @@ theorem phase (h : Ready u b) (e : SetBoth (run u c t) p) :
   have r := (outlets e.1).2.symm.trans (outlets f).2
   exact r
 
-private theorem plus (q : Bool) (s n : Nat) :
+theorem plus (q : Bool) (s n : Nat) :
     advance q (s+n) = advance (advance q s) n := by
   induction n with
   | zero => rfl
@@ -77,7 +77,7 @@ private theorem tail (v : Device) (y : History) (s a n : Nat) :
     unfold signal
     rw [Nat.add_assoc]
 
-private theorem later (s a : Nat) (e : Settles v (signal x s)) :
+theorem later (s a : Nat) (e : Settles v (signal x s)) :
     Settles (run v (signal x s) a) (signal x (s+a)) := by
   obtain ⟨T,d⟩ := e
   refine ⟨T,fun n z => ?_⟩
@@ -85,7 +85,7 @@ private theorem later (s a : Nat) (e : Settles v (signal x s)) :
   rw [← tail]
   exact d _ (Nat.le_trans z (Nat.le_add_left _ _))
 
-private theorem convert (s n : Nat) (q : Bool) :
+theorem convert (s n : Nat) (q : Bool) :
     Matches q (signal x s) n ↔ CueOrder.pair x (s+n) q := by
   unfold Matches signal CueOrder.pair
   rw [Nat.add_succ]
