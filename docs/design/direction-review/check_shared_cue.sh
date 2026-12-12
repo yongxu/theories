@@ -10,7 +10,7 @@ for m in ReturnSupport PlacementTable OtherWrite SignalDeadline DistributedRetur
          FocusHandoff JointTrace WorkReserve EncounterTrace EncounterRenewal \
          FixedContact LearnContact WornPaths GateRepair TwoPassages Restart \
          TrialTimes LocalPeriod SharedCue RouteMemory RouteHandoff \
-         CueOrder SwitchCost AfterProbe TwoSites ProbeChoice ProbeLimit MovingCue CueSource; do
+         CueOrder SwitchCost AfterProbe TwoSites ProbeChoice ProbeLimit MovingCue CueSource OneInput; do
   lean -j1 -DwarningAsError=true -R "$here" -o "$temp/$m.olean" "$here/$m.lean" \
     > "$temp/$m.log" 2>&1 || { cat "$temp/$m.log"; exit 1; }
   if grep -Eq 'sorryAx|admit' "$temp/$m.log"; then cat "$temp/$m.log"; exit 1; fi
@@ -43,6 +43,8 @@ verify ProbeChoice required criterion works lateIff total sound unique nine
 verify ProbeLimit late simple common admissible starvation fails eight lower
 verify CueSource autonomous finite unbounded repeats valid learned address determined \
        sameTest willAct correct single past cannotCertify
+verify OneInput quiet indistinguishable shape eligible passiveBound firstBit secondBit \
+       fails exact oneBit informed noCommon noSelector inhabited cut
 verify MovingCue update orbit output preview direct now enough shortfall
 lean -j1 -DwarningAsError=true -R "$here" --run "$here/ProbeDesk.lean" > "$temp/ProbeDesk.log" 2>&1 ||
   { cat "$temp/ProbeDesk.log"; exit 1; }
@@ -53,4 +55,4 @@ awk '/^<script id="samples" type="text\/plain">$/ {copy=1; next}
      /^<\/script>$/ {copy=0}
      copy {print}' "$here/when-to-test.zh.html" > "$temp/page"
 diff -u "$temp/rows" "$temp/page"
-printf 'Verified 108 named results without axioms and all 6 operating records.\n'
+printf 'Verified 123 named results without axioms and all 6 operating records.\n'

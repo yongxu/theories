@@ -115,4 +115,4 @@ $$
 <a id="check"></a>
 ## 复核
 
-在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[共享提示、换人、换线、选时和恢复的 108 项检查](encounter-reference/routing/README.zh.md#when)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。
+在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[共享提示、换人、换线、选时、恢复及供方响应的检查](encounter-reference/routing/README.zh.md#when)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。
