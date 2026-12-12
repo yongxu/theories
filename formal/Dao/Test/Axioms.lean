@@ -7,23 +7,23 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `36` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `35` core theory submodules, excluding `Dao.Core.Meta`) plus the `3`
+Enforces the `0`-axiom `Init`-only contract across all `37` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `36` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`), and the standard-axiom Mathlib contract across all `16` `Dao.Analysis`
+`Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `18` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
-   `RationalStochasticSlice`, `QuantumExactSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
-   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `ProbeControl`, `ReadBudget`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `Refinement`), and every Mathlib-backed domain module
+   `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
+   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
+   (`RelationalGenesis`, `CoAlignment`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
-   `CausalReadout`, `SurgicalReadout`, `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
+   `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND `zero_axiom_modules`
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.Refinement`):
@@ -1158,6 +1158,55 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.StorageEscape.strictFractionGrowthViable' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.StorageEscape.strictFractionGrowthViable
 
+-- `Dao.Core.Completion` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.Completion.Splits.trace' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.Splits.trace
+
+/-- info: 'Dao.Core.Completion.traceIffSplits' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.traceIffSplits
+
+/-- info: 'Dao.Core.Completion.reachIffHandoffOrInterior' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.reachIffHandoffOrInterior
+
+/-- info: 'Dao.Core.Completion.liveIffHandoffInterior' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.liveIffHandoffInterior
+
+/-- info: 'Dao.Core.Completion.lowerLiveOfUpper' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.lowerLiveOfUpper
+
+/-- info: 'Dao.Core.Completion.upperLiveIffReturns' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.upperLiveIffReturns
+
+/-- info: 'Dao.Core.Completion.upperLiveOfRank' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.upperLiveOfRank
+
+/-- info: 'Dao.Core.Completion.Countermodel.interiorBreach' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.Countermodel.interiorBreach
+
+/-- info: 'Dao.Core.Completion.Countermodel.unfinishedDeadEnd' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.Countermodel.unfinishedDeadEnd
+
+/-- info: 'Dao.Core.Completion.Countermodel.neverReturns' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.Countermodel.neverReturns
+
+/-- info: 'Dao.Core.Completion.Countermodel.emptyCompletion' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.Countermodel.emptyCompletion
+
+/-- info: 'Dao.Core.Completion.PoolCycle.cycleFragment' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.PoolCycle.cycleFragment
+
+/-- info: 'Dao.Core.Completion.PoolCycle.lowerLiveAtHigh' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.PoolCycle.lowerLiveAtHigh
+
+/-- info: 'Dao.Core.Completion.PoolCycle.upperLiveAtHigh' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.PoolCycle.upperLiveAtHigh
+
+/-- info: 'Dao.Core.Completion.PoolCycle.upperBodyIffSteady' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.PoolCycle.upperBodyIffSteady
+
+/-- info: 'Dao.Core.Completion.PoolCycle.upperBodyIffPoolBody' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Completion.PoolCycle.upperBodyIffPoolBody
+
 /-! ## 2. Flagship `#guard_msgs in #print axioms` Checks Across Every Analysis Module -/
 
 -- `Dao.Analysis.Operational`
@@ -1440,6 +1489,57 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
  Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.QuantitativeLift.concreteEpsQuotientZeroVsPosWitness
 
+-- `Dao.Analysis.SurgicalQuotient` (standard Mathlib axioms)
+/-- info: 'Dao.Analysis.SurgicalQuotient.existsDiracZeroIffModularSurgicalQuotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.SurgicalQuotient.existsDiracZeroIffModularSurgicalQuotient
+
+/-- info: 'Dao.Analysis.SurgicalQuotient.modularSurgicalQuotientOfTvLtHalf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.SurgicalQuotient.modularSurgicalQuotientOfTvLtHalf
+
+/-- info: 'Dao.Analysis.SurgicalQuotient.identityQuotientFailsSpecifiedMacroLaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.SurgicalQuotient.identityQuotientFailsSpecifiedMacroLaw
+
+/-- info: 'Dao.Analysis.SurgicalQuotient.halfTvAllowsSplitSurgicalFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.SurgicalQuotient.halfTvAllowsSplitSurgicalFiber
+
+-- `Dao.Analysis.CommutantDrain` (standard Mathlib axioms)
+/-- info: 'Dao.Analysis.CommutantDrain.commutantDrainFiberSplit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.CommutantDrain.commutantDrainFiberSplit
+
+/-- info: 'Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.CommutantDrain.commutantDrainNoLocalCert
+
+-- `Dao.Analysis.Synthesis` (re-proved through Core: M9 closed)
+/-- info: 'Dao.Analysis.Synthesis.memSelfGenIffPpe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.memSelfGenIffPpe
+
+/-- info: 'Dao.Analysis.Synthesis.winningBeliefIffSafePolicy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.winningBeliefIffSafePolicy
+
+/-- info: 'Dao.Analysis.Synthesis.winningBeliefClosedLoopKernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.winningBeliefClosedLoopKernel
+
+/-- info: 'Dao.Analysis.Synthesis.selfGenSetIffCoreGfp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.selfGenSetIffCoreGfp
+
+/-- info: 'Dao.Analysis.Synthesis.winningBeliefIffCoreGfp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.winningBeliefIffCoreGfp
+
+/-- info: 'Dao.Analysis.Synthesis.synthPolicyClosedLoopCert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Synthesis.synthPolicyClosedLoopCert
+
+-- `Dao.Analysis.Probability` (re-proved through agreeRefutesClosedCert)
+/-- info: 'Dao.Analysis.Probability.zeroTvReadoutSplitGeneral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Probability.zeroTvReadoutSplitGeneral
+
 /-! ## 3. Flagship `#guard_msgs in #print axioms` Checks Across Zero-Axiom Domain Modules -/
 
 -- `Dao.Learning.RelationalGenesis` (`0`-axiom `Init` + `Dao.Core` ONLY)
@@ -1522,6 +1622,19 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 
 /-- info: 'Dao.Alignment.Refinement.refinementNotEntailsUnrestricted' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.Refinement.refinementNotEntailsUnrestricted
+
+-- `Dao.Alignment.GatedRuntime` (`0`-axiom domain: `Init` + `Dao.Core.*` + `Dao.Alignment.{CoAlignment,Refinement}`)
+/-- info: 'Dao.Alignment.GatedRuntime.gatedRuntimeCert' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.GatedRuntime.gatedRuntimeCert
+
+/-- info: 'Dao.Alignment.GatedRuntime.gatedRuntimePassIffKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.GatedRuntime.gatedRuntimePassIffKernel
+
+/-- info: 'Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.GatedRuntime.gatedRuntimePassIffLiveKernel
+
+/-- info: 'Dao.Alignment.GatedRuntime.gatedRuntimeDeadEnd' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.GatedRuntime.gatedRuntimeDeadEnd
 
 /-! ## 4. Flagship `#guard_msgs in #print axioms` Checks Across Mathlib Domain Modules -/
 
@@ -1881,6 +1994,25 @@ info: 'Dao.Alignment.Mechanistic.continuousAttentionCrowdingVsReservedHarmSlot' 
  Quot.sound] -/
 #guard_msgs in #print axioms Dao.Learning.MultiEigenvalueEoS.multiEosCrossModeHardeningEscapeWall
 
+-- `Dao.Learning.QuarticFlatness` (standard Mathlib axioms)
+/-- info: 'Dao.Learning.QuarticFlatness.quarticFlatnessObsEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Learning.QuarticFlatness.quarticFlatnessObsEq
+
+/-- info: 'Dao.Learning.QuarticFlatness.predictionReadoutEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Learning.QuarticFlatness.predictionReadoutEq
+
+/-- info: 'Dao.Learning.QuarticFlatness.quarticFlatnessFiberIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Learning.QuarticFlatness.quarticFlatnessFiberIff
+
+/-- info: 'Dao.Learning.QuarticFlatness.quarticFlatnessFiberSplitWall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Learning.QuarticFlatness.quarticFlatnessFiberSplitWall
+
+-- `Dao.Learning.CompressionAndGrokking` (re-proved through a window computed from a loss)
+/-- info: 'Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in #print axioms Dao.Learning.CompressionAndGrokking.oodFlatnessFiberSplitWall
+
 /-! ## 5. Full-Environment `Lean.collectAxioms` Sweep Over `env.constants` -/
 
 run_cmd do
@@ -1923,6 +2055,7 @@ run_cmd do
     `Dao.Core.LocalRegeneration,
     `Dao.Core.RepairEvidence,
     `Dao.Core.ProbeCycle,
+    `Dao.Core.Completion,
     `Dao.Analysis,
     `Dao.Analysis.Operational,
     `Dao.Analysis.Probability,
@@ -1940,6 +2073,8 @@ run_cmd do
     `Dao.Analysis.ActionValue,
     `Dao.Analysis.ProbeControl,
     `Dao.Analysis.ReadBudget,
+    `Dao.Analysis.SurgicalQuotient,
+    `Dao.Analysis.CommutantDrain,
     `Dao.Learning,
     `Dao.Learning.RelationalGenesis,
     `Dao.Learning.ResidualAndNorm,
@@ -1949,12 +2084,15 @@ run_cmd do
     `Dao.Learning.CompressionBridge,
     `Dao.Learning.CausalReadout,
     `Dao.Learning.SurgicalReadout,
+    `Dao.Learning.QuarticFlatness,
+    `Dao.Learning.MultiEigenvalueEoS,
     `Dao.Alignment,
     `Dao.Alignment.CoAlignment,
     `Dao.Alignment.ReflectiveAgency,
     `Dao.Alignment.CoGovernance,
     `Dao.Alignment.Mechanistic,
-    `Dao.Alignment.Refinement
+    `Dao.Alignment.Refinement,
+    `Dao.Alignment.GatedRuntime
   ]
   for m in expectedModules do
     unless env.header.moduleNames.contains m do
@@ -1963,7 +2101,8 @@ run_cmd do
   let zeroAxiomDomains : Array String := #[
     "Dao.Learning.RelationalGenesis",
     "Dao.Alignment.CoAlignment",
-    "Dao.Alignment.Refinement"
+    "Dao.Alignment.Refinement",
+    "Dao.Alignment.GatedRuntime"
   ]
   let mut coreChecked : Nat := 0
   let mut metaChecked : Nat := 0
