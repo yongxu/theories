@@ -146,7 +146,7 @@ $$
 
 **今天哪一句真的到过核？** [原生《文》的精摘判](../../../wen/wen-native/01_c1_four_laws.wenz#L795)经[逐项桥](../../../wen/bridges/ExactSummaryIffFibers.lean#L69)进入[格点证明](../../../wen/proofs/RepairFromWen.lean#L16)，后者检查了证明依赖。状态与问题由人形式化。这里的一个码值可承载无扰读数问题，不等于一个自然汉字自动理解了一条轨迹。
 
-反向核对[「七子尽归四律」「文理收四柱总律」](../../../wen/wen4-li/文理四律.wen4#L196)。旧 `$L/wen-li/WenLi/UCICDerivation.lean:165–192` 已经有七种项，逐个证标签属于清单。现行无括号稿的两句在[台账](../../../wen/spec/statement_fidelity_ledger.json#L883)中都是模板，[后一句的记录](../../../wen/spec/statement_fidelity_ledger.json#L952)与[实际生成器](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L5656)可对读。核收到的是二枝余积左右分支的计算。旧证明给分类，现行这条路径没有核到纸面命题，二者都没有推出基底的必要性与完备性。重数台账 256 条中，82 条按原句，26 条模板，148 条骨架。这个分母只属于该无括号语料。
+反向核对[「七子尽归四律」「文理收四柱总律」](../../../wen/wen4-li/文理四律.wen4#L196)。旧 `$L/wen-li/WenLi/UCICDerivation.lean:165–192` 已经有七种项，逐个证标签属于清单。现行无括号稿的两句在[台账](../../../wen/spec/statement_fidelity_ledger.json#L883)中都是模板，[后一句的记录](../../../wen/spec/statement_fidelity_ledger.json#L952)与[实际生成器](../../../wen/crates/daoli-wen4-elab/src/elab.rs#L5486)可对读。核收到的是二枝余积左右分支的计算。旧证明给分类，现行这条路径没有核到纸面命题，二者都没有推出基底的必要性与完备性。原审阅重数台账 256 条中，82 条按原句，26 条模板，148 条骨架。后来[两句正耗循环](PROGRESS-2026-12-12.zh.md#countdown)已从模板移到原句。这里举的两句仍是模板。这个分母只属于该无括号语料。
 
 ## 五　数学、学习与 Transformer 能怎样互相纠错
 
