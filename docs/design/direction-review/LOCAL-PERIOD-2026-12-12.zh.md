@@ -84,7 +84,7 @@ $$
 
 **连成功时的全程都一样，能认定靠的是读路吗？** 保留亮点、搬运和实际磨痕，把左路固定接到右边，右路固定接到左边。它从两种起相都能[一直运行](SharedCue.lean#L293)。从同一个就绪状态开始，原装置与固定接线的工作线、门和全部路痕逐拍相同，[当且仅当原装置首次就走对](SharedCue.lean#L345)。首次走错再恢复，才留下一段这副固定接线重现不了的经过。上面的一批限制只约束原有重试办法，换接法就要另算。
 
-**把重试也记全仍分不开。** 给转向开关[三种记忆状态](encounter-reference/routing/README.zh.md)，它就能不读路地重现任意次失败和恢复。两种状态连每拍右门的开闭都答不全。若只对调磨痕读线，第三拍就能分开。若接头也改变提示，[要核对两台开关实际听见什么](encounter-reference/routing/README.zh.md#pair)。
+**把重试也记全仍分不开。** 给转向开关[三种记忆状态](encounter-reference/routing/README.zh.md)，它就能不读路地重现任意次失败和恢复。两种状态连每拍右门的开闭都答不全。若只对调磨痕读线，第三拍就能分开。若接头也改变提示，[要核对两台开关实际听见什么](encounter-reference/routing/README.zh.md#pair)。若[半途换掉开关](encounter-reference/routing/README.zh.md#replacement)，能否把过去那段经历的影响交给下一位，又取决于交班记录在听到提示之前还是之后准备。
 
 <a id="total"></a>
 ## 若还要同时问整条线
@@ -111,4 +111,4 @@ $$
 <a id="check"></a>
 ## 复核
 
-在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[接手和固定接线的十项检查](SharedCue.lean)与[三态替代及换线的十一项检查](RouteMemory.lean)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。
+在仓库根目录运行 `bash docs/design/direction-review/check_driven_line.sh`。它按仓库工具链编译五个本地前置。[局部证明](LocalPeriod.lean)的十二项公理报告均无公理依赖。[整线证明](DrivenLine.lean)另用 Mathlib，七项报告依赖标准的 `propext`、`Classical.choice`、`Quot.sound`。另在仓库根目录运行 `bash docs/design/direction-review/check_shared_cue.sh`，利用已有 Dao 编译缓存重编重试过程与局部证明，[接手和固定接线的十项检查](SharedCue.lean)、[三态替代及换线的十三项检查](RouteMemory.lean)与[任意换人的十六项检查](RouteHandoff.lean)均无公理依赖。这些都是指定更新律下的数学结果。将它们用于别处，先要确认记录的含义、邻接关系和时间次序。

@@ -46,7 +46,7 @@ def replay : Nat → Device × Q
     (if FixedContact.any v.gates then operate v (f.send q false x) (f.send q true x)
      else GateRepair.service v, f.keep q (event v) x)
 
-private theorem equalStep (q : Q) (x : Bool) (eq : Agrees f q u x) :
+theorem equalStep (q : Q) (x : Bool) (eq : Agrees f q u x) :
     operate u (f.send q false x) (f.send q true x) =
       operate u (choose u.l x) (choose u.r x) := by
   unfold operate
@@ -96,16 +96,29 @@ private theorem reset (a : onAt u c t = false) :
   rw [memory,event,a]
   rfl
 
-private def RightAt (u : Device) (c : Cue) (t : Nat) :=
-  Agrees counter (memory counter u c t) (run u c t) (c t)
+/-- A certificate for each *active* moment, including after maintenance.
+'some b' in the last argument means that the other side has sent
+here. No work phase is supplied to the switch. -/
+def Stage (v : Device) (b : Bool) : Count → Prop
+  | .fresh => Ready v b
+  | .once => Form v b true none (some b)
+  | .twice => SetBoth v b
 
-private theorem quiet (a : onAt u c t = false) : RightAt u c t := by
-  unfold onAt running at a
-  have l : leftOn (run u c t) = false := (Bool.or_eq_false_iff.mp a).1
-  have r : rightOn (run u c t) = false := (Bool.or_eq_false_iff.mp a).2
-  unfold RightAt Agrees
-  rw [l,r]
-  exact ⟨fun e => False.elim (Bool.noConfusion e),fun e => False.elim (Bool.noConfusion e)⟩
+theorem Stage.frame {v : Device} {k : Count} (e : Stage v b k) : Frame v b true := by
+  cases k <;> exact e.1
+
+/-- No clock or initial side is supplied to the basic selector. -/
+def Phase (firstSide p : Bool) (t : Nat) : Count → Prop
+  | .fresh => p = firstSide ∧ EncounterTrace.advance false t = false
+  | .once => p = !firstSide ∧ EncounterTrace.advance false t = true
+  | .twice => True
+
+private def RightAt (b : Bool) (u : Device) (c : Cue) (t : Nat) :=
+  onAt u c t = true → ∃ p, Stage (run u c t) p (memory counter u c t) ∧
+    Phase b p t (memory counter u c t)
+
+private theorem quiet (a : onAt u c t = false) : RightAt b u c t :=
+  fun e => False.elim (Bool.noConfusion (a.symm.trans e))
 
 private theorem oneSide {v : Device} {k : Count} {x : Bool}
     (h : Frame v b true) (p : counter.send k b x = choose (pathsAt v b) x) :
@@ -125,7 +138,7 @@ private theorem arrived {m : Option Bool}
   cases b <;> exact z
 
 private theorem locked (h : SetBoth (run u c t) b) (k : memory counter u c t = .twice)
-    (n : Nat) : RightAt u c (t+n) := by
+    (n : Nat) : RightAt b u c (t+n) := by
   have stay (m : Nat) : ∃ p, SetBoth (run u c (t+m)) p ∧ memory counter u c (t+m) = .twice := by
     induction m with
     | zero => exact ⟨b,h,k⟩
@@ -135,22 +148,19 @@ private theorem locked (h : SetBoth (run u c t) b) (k : memory counter u c t = .
       · rw [Nat.add_succ,run,passing g.1]; exact stable g _
       · rw [Nat.add_succ,up (show onAt u c (t+m) = true from reads g.1),w]; rfl
   obtain ⟨p,g,w⟩ := stay n
-  unfold RightAt
+  intro _
   rw [w]
-  apply oneSide g.1
-  rw [direction g.2.1]
-  rfl
+  exact ⟨p,g,True.intro⟩
 
 private theorem within (n : Nat) (h : Ready (run u c t) b)
-    (k : memory counter u c t = .fresh) : RightAt u c (t+n) := by
+    (k : memory counter u c t = .fresh) (even : EncounterTrace.advance false t = false) :
+    RightAt b u c (t+n) := by
   induction n using Nat.strongRecOn generalizing t with
   | ind n ih =>
-    have here : RightAt u c t := by
-      unfold RightAt
+    have here : RightAt b u c t := by
+      intro _
       rw [k]
-      apply oneSide h.1
-      rw [direction h.2.1]
-      rfl
+      exact ⟨b,h,rfl,even⟩
     by_cases e : c t = b
     · obtain ⟨_,a,d,g,z⟩ := short c t h e
       match n with
@@ -161,16 +171,17 @@ private theorem within (n : Nat) (h : Ready (run u c t) b)
       | j+4 =>
         rw [Nat.add_comm j 4,← Nat.add_assoc]
         exact ih j (Nat.lt_add_of_pos_right (by decide)) z (reset g)
+          (by change (!(!(!(!EncounterTrace.advance false t)))) = false; rw [even]; rfl)
     have e0 : c t = !b := by revert e; cases c t <;> cases b <;> decide
     have a := arrived h e0
     have m : memory counter u c (t+1) = .once := by
       rw [up (show onAt u c t = true from reads h.1),k]; rfl
-    have second : RightAt u c (t+1) := by
-      unfold RightAt
+    have second : RightAt b u c (t+1) := by
+      intro _
       rw [m]
-      apply oneSide a.1
-      rw [direction a.2.1]
-      rfl
+      refine ⟨!b,a,rfl,?_⟩
+      change (!EncounterTrace.advance false t) = true
+      rw [even]; rfl
     by_cases e1 : c (t+1) = b
     · have d := arrived a (e1.trans (Bool.not_not b).symm)
       have g : SetBoth (run u c (t+2)) b := by cases b <;> exact d
@@ -192,12 +203,39 @@ private theorem within (n : Nat) (h : Ready (run u c t) b)
       | j+6 =>
         rw [Nat.add_comm j 6,← Nat.add_assoc]
         exact ih j (Nat.lt_add_of_pos_right (by decide)) z (reset s)
+          (by change (!(!(!(!(!(!EncounterTrace.advance false t)))))) = false; rw [even]; rfl)
+
+theorem withPhase (h : Ready u b) (w : Cue) (n : Nat) (onNow : onAt u w n = true) :
+    ∃ p, Stage (run u w n) p (memory counter u w n) ∧ Phase b p n (memory counter u w n) := by
+  have a := within (u := u) (c := w) (t := 0) (b := b) n h rfl rfl
+  rw [Nat.zero_add] at a
+  exact a onNow
+
+theorem atWork (h : Ready u b) (w : Cue) (n : Nat) (onNow : onAt u w n = true) :
+    ∃ p, Stage (run u w n) p (memory counter u w n) := by
+  obtain ⟨p,e,_⟩ := withPhase h w n onNow
+  exact ⟨p,e⟩
+
+theorem agreesAt {v : Device} {k : Count} (x : Bool) (a : Stage v b k) :
+    Agrees counter k v x := by
+  apply oneSide a.frame
+  cases k <;> rw [direction a.2.1] <;> rfl
 
 theorem enough : Explains counter := by
   intro v p h w n
-  have a := within (u := v) (c := w) (t := 0) (b := p) n h rfl
-  rw [Nat.zero_add] at a
-  exact a
+  cases a : onAt v w n with
+  | true =>
+    obtain ⟨b,e⟩ := atWork h w n a
+    exact agreesAt _ e
+  | false =>
+    unfold onAt running at a
+    obtain ⟨l,r⟩ := Bool.or_eq_false_iff.mp a
+    unfold Agrees
+    rw [l,r]
+    exact ⟨fun e => False.elim (Bool.noConfusion e),fun e => False.elim (Bool.noConfusion e)⟩
+
+#print axioms withPhase
+#print axioms atWork
 
 theorem sameHistory (h : Ready u b) (w : Cue) (n : Nat) :
     (replay counter u w n).1 = run u w n :=
@@ -229,7 +267,7 @@ private theorem supplied (h : Ready u b) (w : Cue) (n : Nat) :
       exact (WornPaths.shift k (choose _ (w n)) (choose _ (w n))).1
     · rw [if_neg g]; exact (GateRepair.funded z).2.2
 
-private theorem readoff (s : Selector Q) (q : Q) (x : Bool) {a : Bool}
+theorem readoff (s : Selector Q) (q : Q) (x : Bool) {a : Bool}
     (h : Frame u b a)
     (e : (if FixedContact.any u.gates then operate u (s.send q false x) (s.send q true x)
       else GateRepair.service u).gates.2 = (GateRepair.tick u x).gates.2) :
@@ -425,11 +463,10 @@ theorem unconnected (s : Selector Q) {x y p q : Bool}
   subst y
   exact congrArg Prod.snd (a.2.2.symm.trans d.2.2)
 
-private def follow (g : Bool → Bool) : Selector Count :=
-  { counter with
-    send := fun k _ x => match k with
-      | .fresh | .once => x
-      | .twice => g x }
+private def follow (g : Bool → Bool) : Selector Bool where
+  init := false
+  keep _ e _ := e.getD false
+  send k _ x := if k then g x else x
 
 private theorem possible (g : Bool → Bool) (x : Bool) :
     Seen (follow g) x (g x) := by
@@ -437,11 +474,11 @@ private theorem possible (g : Bool → Bool) (x : Bool) :
   change ((true && !(g x)) || (false && !(g x)), (true && g x) || (false && g x)) = _
   cases g x <;> rfl
 
-/-- Necessity even with unbounded memory by unconnected. Three states
+/-- Necessity even with unbounded memory by unconnected. Two states
 are sufficient for every consistent pair. There is no claim about other
 experiments matching this programmed alternative. -/
 theorem paired (x y p q : Bool) :
-    (∃ s : Selector Count, Seen s x p ∧ Seen s y q) ↔ (x = y → p = q) := by
+    (∃ s : Selector Bool, Seen s x p ∧ Seen s y q) ↔ (x = y → p = q) := by
   constructor
   · rintro ⟨s,a,d⟩
     exact unconnected s a d
@@ -457,8 +494,8 @@ theorem paired (x y p q : Bool) :
 /-- A common filled-in value plus a flipped cue permits every pair of
 outputs. Prefilling the opposite value removes the confound. -/
 theorem corrected (x p q : Bool) :
-    (∃ s : Selector Count, Seen s x p ∧ Seen s (!x) q) ∧
-    ((∃ s : Selector Count, Seen s x p ∧ Seen s (!(!x)) q) ↔ p = q) := by
+    (∃ s : Selector Bool, Seen s x p ∧ Seen s (!x) q) ∧
+    ((∃ s : Selector Bool, Seen s x p ∧ Seen s (!(!x)) q) ↔ p = q) := by
   refine ⟨(paired _ _ _ _).mpr ?_,Iff.trans (paired _ _ _ _) ?_⟩
   · exact fun h => False.elim ((show x ≠ !x by cases x <;> decide) h)
   · exact ⟨fun h => h (Bool.not_not x).symm, fun h _ => h⟩
