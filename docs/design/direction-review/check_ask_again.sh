@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check_ask_again.sh [--with-action | --with-memory | --with-trial] [existing Dao.Core build directory]
+# check_ask_again.sh [--with-action | --with-memory | --with-trial | --with-clock] [existing Dao.Core build directory]
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$src/../../.." && pwd)
@@ -7,10 +7,12 @@ cd "$root/formal"
 action=false
 memory=false
 trial=false
+clock=false
 case "${1:-}" in
   --with-action) action=true; shift ;;
   --with-memory) action=true; memory=true; shift ;;
   --with-trial) action=true; memory=true; trial=true; shift ;;
+  --with-clock) action=true; memory=true; trial=true; clock=true; shift ;;
 esac
 build=${1:-"$PWD/.lake/build/lib/lean"}
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/ask-again.XXXXXXXX")
@@ -33,9 +35,16 @@ fi
 if [[ "$trial" == true ]]; then
   units+=(ChooseTrial)
 fi
+if [[ "$clock" == true ]]; then
+  units+=(SoloClock ClockArchive ChooseClock ClockAction ClockLimit ClockCost
+          KeepLook NextOpening OpeningReport)
+fi
 for m in "${units[@]}"; do
   if [[ -f "$src/$m.lean" ]]; then
     cp "$src/$m.lean" "$tmp/"
+  elif [[ "$clock" == true ]]; then
+    echo "Missing source for the current clock experiment: $m.lean" >&2
+    exit 1
   else
     git -C "$root" show "$pin:docs/design/direction-review/$m.lean" > "$tmp/$m.lean"
   fi
@@ -46,17 +55,44 @@ for m in WenBridges/Export/NativeCorpus WenBridges/Common WenBridges/ExactSummar
   if grep -Fq 'depends on axioms:' "$tmp/$m.log"; then exit 1; fi
 done
 grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$tmp/WenBridges/ExactSummaryIffFibers.log"
-test "$(grep -c '^#print axioms ' "$tmp/AskAgain.lean")" -eq 16
-test "$(grep -c 'does not depend on any axioms' "$tmp/AskAgain.log")" -eq 16
+
+# A duplicate cannot stand in for a missing theorem. Compare the names
+# requested in the module and the actual replies against the same list.
+verify() {
+  local module=$1 name
+  shift
+  printf '#print axioms %s\n' "$@" > "$tmp/wanted"
+  grep '^#print axioms ' "$tmp/$module.lean" > "$tmp/found"
+  diff -u "$tmp/wanted" "$tmp/found"
+  for name in "$@"; do
+    printf "'%s.%s' does not depend on any axioms\n" "$module" "$name"
+  done > "$tmp/wanted"
+  grep 'does not depend on any axioms' "$tmp/$module.log" > "$tmp/found"
+  diff -u "$tmp/wanted" "$tmp/found"
+}
+verify AskAgain witness insufficient settlement actual completed invitation collision \
+    replay before discovery oldRule tie exactAfter heldOut falseLead price
 if [[ "$action" == true ]]; then
-  test "$(grep -c '^#print axioms ' "$tmp/BillAction.lean")" -eq 14
-  test "$(grep -c 'does not depend on any axioms' "$tmp/BillAction.log")" -eq 14
+  verify BillAction admitted noSingle regimes sameBills ambiguous noDecoder lock outcomes \
+      reversal byHand alternative direct fallback withoutHistory
 fi
 if [[ "$memory" == true ]]; then
-  test "$(grep -c '^#print axioms ' "$tmp/RememberLook.lean")" -eq 14
-  test "$(grep -c 'does not depend on any axioms' "$tmp/RememberLook.log")" -eq 14
+  verify RememberLook wholeControl receive report erased observations panels stepResult \
+      timeline learned pathResult earlyLogging choice transferToC actions
 fi
 if [[ "$trial" == true ]]; then
-  test "$(grep -c '^#print axioms ' "$tmp/ChooseTrial.lean")" -eq 13
-  test "$(grep -c 'does not depend on any axioms' "$tmp/ChooseTrial.log")" -eq 13
+  verify ChooseTrial exhausted collection generated selection runs prices refusal evidence \
+      nextRead compareTrials effect cheaper copyLabels
+fi
+if [[ "$clock" == true ]]; then
+  verify SoloClock timing played capture paid collision
+  verify ClockArchive progress actual reuse fresh
+  verify ChooseClock selection controls first swapMemory found
+  verify ClockAction delivery lostVisit burden alternatives
+  verify ClockLimit trace rightChoice adjacent fixedIff price tie
+  verify ClockCost accounting priceOfEntry probeCost
+  verify KeepLook oneBit collected learnsWhen correction
+  verify NextOpening forecast difference oneMore repeatable blocked withdrawn disputed \
+      afterDispute
+  verify OpeningReport decode opens source overlap handoffIff sufficient paymentIff reopen
 fi
