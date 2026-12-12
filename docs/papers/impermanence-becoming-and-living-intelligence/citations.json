@@ -17,27 +17,27 @@
     {"id": "complementaryFourStateWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 332, "kind": "theorem", "decl": "complementaryFourStateWitness"},
     {"id": "frozenWorldTrivialReflexSuffices", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 381, "kind": "theorem", "decl": "frozenWorldTrivialReflexSuffices"},
     {"id": "pureChaosDestroysSlicePolicy", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 408, "kind": "theorem", "decl": "pureChaosDestroysSlicePolicy"},
-    {"id": "chaoticFiberSplitRefutesCert", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 427, "kind": "theorem", "decl": "chaoticFiberSplitRefutesCert"},
-    {"id": "pureChaosWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 449, "kind": "theorem", "decl": "pureChaosWitness"},
-    {"id": "livingImpermanenceCorridorWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 487, "kind": "theorem", "decl": "livingImpermanenceCorridorWitness"},
-    {"id": "fixationSelfSealingBlindCycle", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 528, "kind": "theorem", "decl": "fixationSelfSealingBlindCycle"},
-    {"id": "localRollout", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 564, "kind": "def", "decl": "localRollout"},
-    {"id": "coBecomingBreaksFixationLock", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 579, "kind": "theorem", "decl": "coBecomingBreaksFixationLock"},
-    {"id": "fixationVsCoBecomingWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 641, "kind": "theorem", "decl": "fixationVsCoBecomingWitness"},
-    {"id": "HostSubState", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 688, "kind": "structure", "decl": "HostSubState"},
-    {"id": "coupledFeedbackPreservesHostGfp", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 696, "kind": "theorem", "decl": "coupledFeedbackPreservesHostGfp"},
-    {"id": "decoupledProliferationExhaustsHostAndSelf", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 747, "kind": "theorem", "decl": "decoupledProliferationExhaustsHostAndSelf"},
-    {"id": "subMassOnlyProxyBlindToHostCollapse", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 773, "kind": "theorem", "decl": "subMassOnlyProxyBlindToHostCollapse"},
-    {"id": "decoupledProliferationWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 798, "kind": "theorem", "decl": "decoupledProliferationWitness"},
-    {"id": "finiteBecomingHistoryNeverCertifiesEternity", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 864, "kind": "theorem", "decl": "finiteBecomingHistoryNeverCertifiesEternity"},
-    {"id": "becomingDynamicsNotEntailsNormativeWay", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 879, "kind": "theorem", "decl": "becomingDynamicsNotEntailsNormativeWay"},
-    {"id": "sealedMapRefutedByDiagonalOpenness", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 405, "kind": "theorem", "decl": "sealedMapRefutedByDiagonalOpenness"},
-    {"id": "intersubjectiveJointMirrorRestoresSharedBase", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 329, "kind": "theorem", "decl": "intersubjectiveJointMirrorRestoresSharedBase"},
-    {"id": "openGenerativeRhythmInvariance", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 430, "kind": "theorem", "decl": "openGenerativeRhythmInvariance"},
-    {"id": "focusEmergesAtIntersection", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 151, "kind": "theorem", "decl": "focusEmergesAtIntersection"},
-    {"id": "cachedCompressionInducesAutomatedInattention", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 468, "kind": "theorem", "decl": "cachedCompressionInducesAutomatedInattention"},
-    {"id": "decompressionRestoresLostDistinction", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 683, "kind": "theorem", "decl": "decompressionRestoresLostDistinction"},
-    {"id": "novelDriftRequiresEndogenousGenesis", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 783, "kind": "def", "decl": "novelDriftRequiresEndogenousGenesis"},
+    {"id": "chaoticFiberSplitRefutesCert", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 425, "kind": "theorem", "decl": "chaoticFiberSplitRefutesCert"},
+    {"id": "pureChaosWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 445, "kind": "theorem", "decl": "pureChaosWitness"},
+    {"id": "livingImpermanenceCorridorWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 483, "kind": "theorem", "decl": "livingImpermanenceCorridorWitness"},
+    {"id": "fixationSelfSealingBlindCycle", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 518, "kind": "theorem", "decl": "fixationSelfSealingBlindCycle"},
+    {"id": "localRollout", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 554, "kind": "def", "decl": "localRollout"},
+    {"id": "coBecomingBreaksFixationLock", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 569, "kind": "theorem", "decl": "coBecomingBreaksFixationLock"},
+    {"id": "fixationVsCoBecomingWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 631, "kind": "theorem", "decl": "fixationVsCoBecomingWitness"},
+    {"id": "HostSubState", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 678, "kind": "structure", "decl": "HostSubState"},
+    {"id": "coupledFeedbackPreservesHostGfp", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 686, "kind": "theorem", "decl": "coupledFeedbackPreservesHostGfp"},
+    {"id": "decoupledProliferationExhaustsHostAndSelf", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 734, "kind": "theorem", "decl": "decoupledProliferationExhaustsHostAndSelf"},
+    {"id": "subMassOnlyProxyBlindToHostCollapse", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 760, "kind": "theorem", "decl": "subMassOnlyProxyBlindToHostCollapse"},
+    {"id": "decoupledProliferationWitness", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 785, "kind": "theorem", "decl": "decoupledProliferationWitness"},
+    {"id": "finiteBecomingHistoryNeverCertifiesEternity", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 851, "kind": "theorem", "decl": "finiteBecomingHistoryNeverCertifiesEternity"},
+    {"id": "becomingDynamicsNotEntailsNormativeWay", "file": "formal/Dao/Core/ImpermanentBecoming.lean", "line": 866, "kind": "theorem", "decl": "becomingDynamicsNotEntailsNormativeWay"},
+    {"id": "sealedMapRefutedByDiagonalOpenness", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 494, "kind": "theorem", "decl": "sealedMapRefutedByDiagonalOpenness"},
+    {"id": "intersubjectiveJointMirrorRestoresSharedBase", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 418, "kind": "theorem", "decl": "intersubjectiveJointMirrorRestoresSharedBase"},
+    {"id": "openGenerativeRhythmInvariance", "file": "formal/Dao/Core/IntersubjectiveField.lean", "line": 519, "kind": "theorem", "decl": "openGenerativeRhythmInvariance"},
+    {"id": "focusEmergesAtIntersection", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 154, "kind": "theorem", "decl": "focusEmergesAtIntersection"},
+    {"id": "cachedCompressionInducesAutomatedInattention", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 471, "kind": "theorem", "decl": "cachedCompressionInducesAutomatedInattention"},
+    {"id": "decompressionRestoresLostDistinction", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 686, "kind": "theorem", "decl": "decompressionRestoresLostDistinction"},
+    {"id": "novelDriftRequiresEndogenousGenesis", "file": "formal/Dao/Core/AttentionAndCompression.lean", "line": 786, "kind": "def", "decl": "novelDriftRequiresEndogenousGenesis"},
     {"id": "binaryKernelIntersectionSeparates", "file": "formal/Dao/Core/CompoundDynamics.lean", "line": 89, "kind": "theorem", "decl": "binaryKernelIntersectionSeparates"},
     {"id": "optimumEndsBeyond", "file": "formal/Dao/Core/Observation.lean", "line": 544, "kind": "theorem", "decl": "optimumEndsBeyond"},
     {"id": "Unread", "file": "formal/Dao/Core/Observation.lean", "line": 598, "kind": "def", "decl": "Unread"},
@@ -48,7 +48,11 @@
     {"id": "commutantDrainBlindToLocalWitness", "file": "formal/Dao/Analysis/QuantumExactSlice.lean", "line": 469, "kind": "theorem", "decl": "commutantDrainBlindToLocalWitness"},
     {"id": "bellChshExactTwoRootTwo", "file": "formal/Dao/Analysis/QuantumExactSlice.lean", "line": 522, "kind": "theorem", "decl": "bellChshExactTwoRootTwo"},
     {"id": "petzDephase2Witness", "file": "formal/Dao/Analysis/QuantumExactSlice.lean", "line": 574, "kind": "theorem", "decl": "petzDephase2Witness"},
-    {"id": "wellMixedCostlyPunisherCollapse", "file": "formal/Dao/Alignment/CoGovernance.lean", "line": 396, "kind": "theorem", "decl": "wellMixedCostlyPunisherCollapse"}
+    {"id": "wellMixedCostlyPunisherCollapse", "file": "formal/Dao/Alignment/CoGovernance.lean", "line": 484, "kind": "theorem", "decl": "wellMixedCostlyPunisherCollapse"},
+    {"id": "wellMixedPunGap", "file": "formal/Dao/Alignment/CoGovernance.lean", "line": 475, "kind": "theorem", "decl": "wellMixedPunGap"},
+    {"id": "splitPassesBad", "file": "formal/Dao/Core/FiniteLog.lean", "line": 96, "kind": "theorem", "decl": "splitPassesBad"},
+    {"id": "exactCertIffFibers", "file": "formal/Dao/Core/FiniteLog.lean", "line": 106, "kind": "theorem", "decl": "exactCertIffFibers"},
+    {"id": "assortativeAirGapSelfDefenseBootstrap", "file": "formal/Dao/Alignment/CoGovernance.lean", "line": 524, "kind": "theorem", "decl": "assortativeAirGapSelfDefenseBootstrap"}
   ],
   "empirical_anchors": {
     "ccd1_results": {
@@ -62,7 +66,8 @@
       "required_markers": [
         "1.0000` (`80/80`)",
         "0.0000` (`0/80`)",
-        "1.654e-24"
+        "1.654e-24",
+        "| `0.10` | `0.25` | `-0.1300` | `0.50` |"
       ]
     },
     "hvw1_readme": {
@@ -75,7 +80,7 @@
     "tests_ledger": {
       "file": "empirical/TESTS.md",
       "required_markers": [
-        "185 in all",
+        "188 in all",
         "ex8-wasm-grounding-lab",
         "mirror-paraphrase-sentinel-v5",
         "mirror-paraphrase-sentinel-v6"

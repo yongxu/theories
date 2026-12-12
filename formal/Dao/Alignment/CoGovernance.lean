@@ -6,6 +6,8 @@ import Dao.Core.Boundaries
 import Dao.Core.Openness
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
+import Dao.Analysis.ActionValue
+import Dao.Analysis.Blackwell
 import Dao.Analysis.Synthesis
 import Dao.Alignment.CoAlignment
 import Mathlib.Data.Finset.Basic
@@ -14,10 +16,8 @@ import Mathlib.Tactic
 /-!
 # Substrate-Agnostic Co-Governance & Mechanism Design (`Dao.Alignment.CoGovernance`)
 
-Rank-3 Mathlib formalization over `Dao.Core.*`, `Dao.Analysis.*`, and `Dao.Alignment.CoAlignment`
-(strictly substrate-agnostic: ZERO imports of `Dao.Learning.*` or `Dao.Alignment.Mechanistic`).
+Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
 
-Establishes:
 1. Private-monitoring observational fiber-split wall (`privateMonitoringFiberSplitWall`)
    refining `Dao.Core.Observation.agreeRefutesClosedCert`, and its lift through the `观盲 ⇄ 开维`
    mother lemma (`privateMonitoringOpensEndogenousDimension`, conditional on a decidable
@@ -31,10 +31,10 @@ Establishes:
    (`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`);
 5. Algebraic `(2, 4)` threshold secret-sharing revocation, constitutional brake preservation,
    and `验 ⊭` / `独 ⊭` co-governance boundaries (`ucThresholdRevocationAndCoGovBoundaries`);
-6. Multi-polar cold-start bootstrap (MAB1): well-mixed costly-punisher collapse
-   (`wellMixedCostlyPunisherCollapse`), assortative `AirGapCut` self-defense bootstrap
-   (`assortativeAirGapSelfDefenseBootstrap`), and the winner-take-all monopoly bootstrap-break
-   wall (`winnerTakeAllBootstrapBreak`).
+6. Payoff comparisons under well-mixed and assortative matching
+   (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
+   `winnerTakeAllBootstrapBreak`). A later execution cost can change what
+   a population report must preserve (`Punishment.allCostsIff`).
 -/
 
 namespace Dao.Alignment.CoGovernance
@@ -421,7 +421,7 @@ theorem ucThresholdRevocationAndCoGovBoundaries
   · intro D W law hInd Target hEnt w₀ hFail d w
     exact hInd.notEntails hEnt hFail
 
-/-! ## 6. Multi-Polar Cold-Start Bootstrap: Costly Punisher Collapse vs. Assortative AirGap Self-Defense -/
+/-! ## 6. Individual payoff comparisons at fixed population shares -/
 
 /-- Well-mixed three-strategy public-goods + altruistic-punishment parameters (`D` defector,
 `C` toothless cooperator, `P` costly altruistic punisher). -/
@@ -471,15 +471,15 @@ attestation (`xC` self-encounters) and stays exposed to `lossDef * xD` from defe
 def airGapToothlessPayoff (p : AssortativeAirGapParams) (xD xC : ℝ) : ℝ :=
   (p.b - p.cCoop) * xC - p.lossDef * xD
 
-/-- **Well-Mixed Costly Punisher Cold-Start Collapse (`wellMixedCostlyPunisherCollapse`, P3 wall):**
-In a well-mixed population with positive cooperative cost `cCoop > 0`, punishment cost `cPun > 0`,
-and penalty `kPun > 0`:
-1. **Second-order free-riding strictly dominates:** Whenever any defectors remain (`0 < xD`),
-   toothless cooperators strictly outperform costly punishers (`π_P < π_C`);
-2. **Low-frequency cold-start barrier:** Below the exact frequency threshold
-   `p.kPun * xP < p.cPun * xD` (or `xP < p.cPun / (p.cPun + p.kPun)` in pure `(D, P)`),
-   costly punishers strictly underperform defectors (`π_P < π_D`), giving strictly negative
-   replicator drift `xP * xD * (π_P - π_D) < 0` for any `xP > 0`. -/
+/-- The full payoff difference includes the cost of cooperation. -/
+theorem wellMixedPunGap (p : WellMixedPunishParams) (xD xC xP : ℝ) :
+    wellMixedPunPayoff p xD xC xP - wellMixedDefPayoff p xC xP =
+      p.kPun * xP - p.cPun * xD - p.cCoop * (xC + xP) := by
+  unfold wellMixedPunPayoff wellMixedDefPayoff
+  ring
+
+/-- C earns more than P when D is present. The extra inequality is sufficient
+for P to earn less than D. The exact two-strategy test is `Punishment.crossing`. -/
 @[pillar P3 obstruction]
 theorem wellMixedCostlyPunisherCollapse
     (p : WellMixedPunishParams)
@@ -496,30 +496,30 @@ theorem wellMixedCostlyPunisherCollapse
     linarith
   · intro hThresh
     have hDiff : wellMixedPunPayoff p xD xC xP < wellMixedDefPayoff p xC xP := by
-      unfold wellMixedPunPayoff wellMixedDefPayoff
+      rw [← sub_neg, wellMixedPunGap]
       have hCoopNonneg : 0 ≤ p.cCoop * (xC + xP) :=
         mul_nonneg hcCoop.le (add_nonneg hxC hxP)
       linarith
     refine ⟨hDiff, ?_⟩
     intro hxPPos
-    have hNeg : wellMixedPunPayoff p xD xC xP - wellMixedDefPayoff p xC xP < 0 :=
-      sub_neg.mpr hDiff
-    have hProdPos : 0 < xP * xD := mul_pos hxPPos hxD
-    nlinarith
+    -- This is the pairwise term. The statement supplies no evolution law.
+    have hNeg := sub_neg.mpr hDiff
+    have hProdPos := mul_pos hxPPos hxD
+    exact mul_neg_of_pos_of_neg hProdPos hNeg
 
-/-- **Assortative `AirGapCut` Self-Defense Cold-Start Bootstrap
+/-- **Boundary isolation and individual payoffs under assortative matching**
 (`assortativeAirGapSelfDefenseBootstrap`, P2 construction,
-refines `Dao.Alignment.CoAlignment.constitutionalBrakePreservation`):**
-Replacing post-hoc altruistic punishment with `AirGapCut` boundary isolation, constitutional brake
-preservation, and assortative local matching `r ∈ (0, 1]` eliminates both cold-start obstacles:
-1. **Protocol Boundary Isolation:** `AirGapCut` prevents write closure from breaching the guardian
-   anchor while `constitutionalBrakeProcess` preserves `brakeSafe` and `OpenFuture`;
-2. **Scale-Free Invasion vs. Defectors:** In pure `(D, G)` competition (`xC = 0`), as soon as
-   `p.cVer < p.r * (p.b - p.cCoop)`, `airGapDefPayoff p xG 0 < airGapGuardPayoff p xG` holds
-   for EVERY non-zero initial guardian share `xG ∈ (0, 1]` (zero critical-mass barrier);
-3. **Second-Order Free-Rider Immunity:** Against any toothless share `(xD, xC, xG)` on the simplex,
-   `π_C < π_G` holds whenever `p.cVer < (p.r + (1 - p.r) * xG - xC) * (p.b - p.cCoop) + p.lossDef * xD`,
-   and specifically under `p.cVer < (p.r / 2) * (p.b - p.cCoop)` for both `xC ≤ xG` and `xC ≤ p.r / 2`. -/
+refines `Dao.Alignment.CoAlignment.constitutionalBrakePreservation`).
+The cut and the comparisons have separate premises. No population update
+or claim about the probability of reaching a target share follows here.
+
+1. The cut excludes write closure. The brake process preserves safety
+   and keeps the specified future open.
+2. At `xC = 0`, the condition `p.cVer < p.r * (p.b - p.cCoop)` suffices
+   for G to earn more than D at every given `xG ∈ [0, 1]`.
+3. At general shares, G earns more than C under the stated inequality.
+   The simpler sufficient test uses `p.cVer < (p.r / 2) * (p.b - p.cCoop)`
+   together with either `xC ≤ xG` or `xC ≤ p.r / 2`. -/
 @[pillar P2 construction, refines Dao.Alignment.CoAlignment.constitutionalBrakePreservation]
 theorem assortativeAirGapSelfDefenseBootstrap
     (p : AssortativeAirGapParams)
@@ -580,11 +580,11 @@ theorem assortativeAirGapSelfDefenseBootstrap
       mul_le_mul_of_nonneg_right hCoeff hSurplusPos.le
     linarith
 
-/-- **Winner-Take-All Monopoly Bootstrap Break Wall (`winnerTakeAllBootstrapBreak`, P3 wall):**
-Even at maximal assortativity `r = 1` and full guardian adoption `xG = 1`, if an arms-race winner
-receives a monopoly premium `W` while shared-substrate damage `sDmg` arrives after lag `τ` discounted
-by `δ`, any condition `(p.b - p.cCoop) + δ ^ τ * sDmg < W` makes defection strictly beat guardian
-cooperation (`airGapGuardPayoff p xG < W - δ ^ τ * sDmg`). Backed by an explicit numerical witness. -/
+/-- **A separate premium comparison** (`winnerTakeAllBootstrapBreak`, P3 obstruction).
+A rival's net payoff `W - δ ^ τ * sDmg` above `p.b - p.cCoop` exceeds the guardian
+payoff at any admissible share, even at `r = 1` and `xG = 1`. The net payoff is
+supplied directly. This does not identify it with the full defector payoff in a
+population simulation, which may depend on shares and other parameters. -/
 @[pillar P3 obstruction]
 theorem winnerTakeAllBootstrapBreak
     (p : AssortativeAirGapParams)
@@ -610,5 +610,373 @@ theorem winnerTakeAllBootstrapBreak
     · norm_num
     · unfold airGapGuardPayoff
       norm_num
+
+/-! ## Which differences in a population report matter after a cost change?
+
+On the D/P edge the share x of P is fixed during the comparison. The
+report is sent before c is known. The reader can choose a different
+response after each announcement. Payoffs are those in §6, with only
+cPun replaced. No population dynamics or choice of social objective
+is assumed.
+-/
+namespace Punishment
+
+open Dao.Analysis.ActionValue Dao.Analysis.Blackwell
+
+def defect (p : WellMixedPunishParams) (x : ℝ) := wellMixedDefPayoff p 0 x
+
+def enforce (p : WellMixedPunishParams) (c x : ℝ) :=
+  wellMixedPunPayoff {p with cPun := c} (1 - x) 0 x
+
+theorem gap (p : WellMixedPunishParams) (c x : ℝ) :
+    enforce p c x - defect p x = (p.kPun - p.cCoop + c) * x - c := by
+  refine (wellMixedPunGap {p with cPun := c} (1 - x) 0 x).trans ?_
+  change p.kPun * x - c * (1 - x) - p.cCoop * (0 + x) = _
+  ring
+
+/-- When the penalty cannot cover the cooperation cost, the crossing
+is absent in the interior. The endpoint ties exactly at equality. -/
+theorem noCrossing (p : WellMixedPunishParams) (hk : p.kPun ≤ p.cCoop)
+    {c x : ℝ} (hc : 0 < c) (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    enforce p c x ≤ defect p x ∧
+      (enforce p c x = defect p x ↔ x = 1 ∧ p.kPun = p.cCoop) := by
+  have g := gap p c x
+  rcases hx.2.eq_or_lt with rfl | lt
+  · constructor
+    · linarith
+    · constructor
+      · intro he
+        exact ⟨rfl, by linarith⟩
+      · rintro ⟨_, he⟩
+        linarith
+  · have h : enforce p c x < defect p x := by
+      nlinarith [mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hk) hx.1,
+        mul_pos hc (sub_pos.mpr lt)]
+    exact ⟨h.le, iff_of_false h.ne (fun e => lt.ne e.1)⟩
+
+noncomputable def threshold (p : WellMixedPunishParams) (c : ℝ) :=
+  c / (p.kPun - p.cCoop + c)
+
+/-- The exact interior crossing, including what happens at a tie. -/
+theorem crossing (p : WellMixedPunishParams) (hk : p.cCoop < p.kPun)
+    {c : ℝ} (hc : 0 < c) (x : ℝ) :
+    threshold p c ∈ Set.Ioo (0 : ℝ) 1 ∧
+    (enforce p c x < defect p x ↔ x < threshold p c) ∧
+    (enforce p c x = defect p x ↔ x = threshold p c) ∧
+    (defect p x < enforce p c x ↔ threshold p c < x) := by
+  have hp := add_pos (sub_pos.mpr hk) hc
+  have g := gap p c x
+  unfold threshold
+  refine ⟨⟨div_pos hc hp, (div_lt_iff₀ hp).mpr (by linarith)⟩, ?_, ?_, ?_⟩
+  · rw [lt_div_iff₀ hp]
+    constructor <;> intro h <;> linarith
+  · rw [eq_div_iff hp.ne']
+    constructor <;> intro h <;> linarith
+  · rw [div_lt_iff₀ hp]
+    constructor <;> intro h <;> linarith
+
+/-- A positive execution cost can put the crossing at any interior share. -/
+theorem realize (p : WellMixedPunishParams) (hk : p.cCoop < p.kPun)
+    {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+    ∃ c : ℝ, 0 < c ∧ threshold p c = t := by
+  let c := (p.kPun - p.cCoop) * t / (1 - t)
+  have lo := sub_pos.mpr hk
+  have hi := sub_pos.mpr ht.2
+  have hc : 0 < c := div_pos (mul_pos lo ht.1) hi
+  refine ⟨c, hc, (div_eq_iff (add_pos lo hc).ne').mpr ?_⟩
+  have he : c * (1 - t) = (p.kPun - p.cCoop) * t := div_mul_cancel₀ _ hi.ne'
+  linarith
+
+variable {X Y : Type} [Fintype X] [Fintype Y]
+
+/-- Sum of the best two-action payoffs after reporting versus before.
+This weights each listed state once, and lets the reader respond to c. -/
+def Keeps (p : WellMixedPunishParams) (x : X → ℝ) (K : FinKernel X Y) (c : ℝ) : Prop :=
+  value (through K (defect p ∘ x)) (through K (enforce p c ∘ x)) =
+    value (defect p ∘ x) (enforce p c ∘ x)
+
+/-- A tie can travel with either side. Two strict opponents cannot. -/
+theorem keepsIff (p : WellMixedPunishParams) (hk : p.cCoop < p.kPun)
+    (x : X → ℝ) (K : FinKernel X Y) {c : ℝ} (hc : 0 < c) :
+    Keeps p x K c ↔ ∀ y i j, 0 < (K i).w y → 0 < (K j).w y →
+      ¬ (x i < threshold p c ∧ threshold p c < x j) := by
+  unfold Keeps
+  rw [valueThroughEqIff]
+  constructor
+  · rintro h y i j hi hj ⟨le, gt⟩
+    exact ((crossing p hk hc (x i)).2.1.mpr le).not_ge
+      (h y j i hj hi ((crossing p hk hc (x j)).2.2.2.mpr gt))
+  · intro h y j i hj hi gj
+    exact not_lt.mp fun li => h y i j hi hj
+      ⟨(crossing p hk hc (x i)).2.1.mp li, (crossing p hk hc (x j)).2.2.2.mp gj⟩
+
+/-- Record the share up to the possible range of crossings. -/
+noncomputable def clip (a b z : ℝ) := min b (max a z)
+
+/-- Every positive cost whose crossing lies in [a,b] is possible.
+For a single possible crossing use `keepsIff` instead. -/
+theorem bandIff (p : WellMixedPunishParams) (hk : p.cCoop < p.kPun)
+    (x : X → ℝ) (K : FinKernel X Y) {a b : ℝ}
+    (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1) :
+    (∀ c, 0 < c → threshold p c ∈ Set.Icc a b → Keeps p x K c) ↔
+      ∀ y i j, 0 < (K i).w y → 0 < (K j).w y → clip a b (x i) = clip a b (x j) := by
+  constructor
+  · intro h y i j hi hj
+    have bounds (z : ℝ) : clip a b z ∈ Set.Icc a b :=
+      ⟨le_min hab.le (le_max_left _ _), min_le_left _ _⟩
+    have forbid (s t : X) (hs : 0 < (K s).w y) (ht : 0 < (K t).w y) :
+        ¬ clip a b (x s) < clip a b (x t) := by
+      intro lt
+      obtain ⟨r, l, u⟩ := exists_between lt
+      have ar := (bounds _).1.trans_lt l
+      have rb := u.trans_le (bounds _).2
+      obtain ⟨c, hc, eq⟩ := realize p hk (t := r) ⟨ha.trans_lt ar, rb.trans_le hb⟩
+      have lo : x s < r := (le_max_right a (x s)).trans_lt
+        ((min_lt_iff.mp l).resolve_left rb.asymm)
+      have hi' : r < x t := (lt_max_iff.mp (lt_min_iff.mp u).2).resolve_left ar.asymm
+      have good := h c hc (by rw [eq]; exact ⟨ar.le, rb.le⟩)
+      exact (keepsIff p hk x K hc).mp good y s t hs ht (by rw [eq]; exact ⟨lo, hi'⟩)
+    exact le_antisymm (not_lt.mp (forbid j i hj hi)) (not_lt.mp (forbid i j hi hj))
+  · intro h c hc range
+    apply (keepsIff p hk x K hc).mpr
+    rintro y i j hi hj ⟨lo, up⟩
+    have eq := h y i j hi hj
+    rcases range.1.eq_or_lt with he | hl
+    · have l : clip a b (x i) ≤ threshold p c :=
+        (min_le_right _ _).trans (max_le range.1 lo.le)
+      have r : threshold p c < clip a b (x j) :=
+        lt_min (he ▸ hab) (up.trans_le (le_max_right _ _))
+      exact (l.trans_lt r).ne eq
+    · have l : clip a b (x i) < threshold p c :=
+        (min_le_right _ _).trans_lt (max_lt hl lo)
+      have r : threshold p c ≤ clip a b (x j) :=
+        le_min range.2 (up.le.trans (le_max_right _ _))
+      exact (l.trans_le r).ne eq
+
+/-- If a single report retains the optimal value at every positive cost, it can replace
+the exact share in every finite decision problem, even with randomized
+rules. X lists distinct possible shares, not arbitrary hidden histories. -/
+theorem allCostsIff [Nonempty X] (p : WellMixedPunishParams) (hk : p.cCoop < p.kPun)
+    (x : X → ℝ) (hx : ∀ i, x i ∈ Set.Icc (0 : ℝ) 1) (inj : Function.Injective x)
+    (K : FinKernel X Y) :
+    (∀ c, 0 < c → Keeps p x K c) ↔ Dominates K (identity X) := by
+  rw [show identity X = (fun i => diracDist (id i)) from rfl, reportIff]
+  have full := bandIff p hk x K (le_refl 0) zero_lt_one (le_refl 1)
+  have sat (i : X) : clip 0 1 (x i) = x i := by
+    rw [clip, max_eq_right (hx i).1, min_eq_right (hx i).2]
+  constructor
+  · intro h y i j hi hj
+    have he := full.mp (fun c hc _ => h c hc) y i j hi hj
+    rw [sat, sat] at he
+    exact inj he
+  · intro h c hc
+    have range := (crossing p hk hc 0).1
+    refine full.mpr ?_ c hc ⟨range.1.le, range.2.le⟩
+    intro y i j hi hj
+    exact congrArg (fun s => clip 0 1 (x s)) (h y i j hi hj : i = j)
+
+/-- The population is held fixed when we compare an individual's options.
+Here C may be chosen even when nobody in the population plays C. -/
+theorem thirdGaps (p : WellMixedPunishParams) (d z x : ℝ) :
+    wellMixedCoopPayoff p z x - wellMixedPunPayoff p d z x = p.cPun * d ∧
+    wellMixedCoopPayoff p z x - wellMixedDefPayoff p z x =
+      p.kPun * x - p.cCoop * (z + x) := by
+  unfold wellMixedCoopPayoff wellMixedPunPayoff wellMixedDefPayoff
+  constructor <;> ring
+
+/-- On exactly the D/P populations of `allCostsIff`, allowing C as a third
+action can make the same choice optimal at every share and cost. -/
+theorem thirdBest (p : WellMixedPunishParams) (hk : p.cCoop ≤ p.kPun)
+    {c x : ℝ} (hc : 0 < c) (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    defect p x ≤ wellMixedCoopPayoff p 0 x ∧
+    enforce p c x ≤ wellMixedCoopPayoff p 0 x := by
+  have h := thirdGaps {p with cPun := c} (1 - x) 0 x
+  constructor
+  · apply sub_nonneg.mp
+    change 0 ≤ wellMixedCoopPayoff _ _ _ - wellMixedDefPayoff p 0 x
+    rw [(thirdGaps p (1 - x) 0 x).2, zero_add, ← sub_mul]
+    exact mul_nonneg (sub_nonneg.mpr hk) hx.1
+  · refine sub_nonneg.mp ?_
+    exact (mul_nonneg hc.le (sub_nonneg.mpr hx.2)).trans_eq h.1.symm
+
+/-- With all three actions available, a message must still separate strict
+C/D opponents. The execution cost no longer occurs in the test, even with
+C in the population. Use the maximum *after* summing over each message. -/
+theorem threeActionsIff (p : WellMixedPunishParams) (hc : 0 ≤ p.cPun)
+    (d z x : X → ℝ) (hd : ∀ i, 0 ≤ d i) (K : FinKernel X Y) :
+    let D := fun i => wellMixedDefPayoff p (z i) (x i)
+    let C := fun i => wellMixedCoopPayoff p (z i) (x i)
+    let P := fun i => wellMixedPunPayoff p (d i) (z i) (x i)
+    value (through K D) (fun y => max (through K C y) (through K P y)) =
+      value D (fun i => max (C i) (P i)) ↔
+        ∀ y i j, 0 < (K i).w y → 0 < (K j).w y →
+          p.cCoop * (z i + x i) < p.kPun * x i → p.cCoop * (z j + x j) ≤ p.kPun * x j := by
+  intro D C P
+  have le (i) : P i ≤ C i := by
+    dsimp only [P, C]
+    rw [← sub_nonneg, (thirdGaps p (d i) (z i) (x i)).1]
+    exact mul_nonneg hc (hd i)
+  have post (y) : through K P y ≤ through K C y :=
+    Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (le i) ((K i).nonneg y)
+  have gt (i) : D i < C i ↔ p.cCoop * (z i + x i) < p.kPun * x i := by
+    dsimp only [D, C]
+    rw [← sub_pos, (thirdGaps p (d i) (z i) (x i)).2, sub_pos]
+  have ge (i) : D i ≤ C i ↔ p.cCoop * (z i + x i) ≤ p.kPun * x i := by
+    dsimp only [D, C]
+    rw [← sub_nonneg, (thirdGaps p (d i) (z i) (x i)).2, sub_nonneg]
+  rw [show (fun y => max (through K C y) (through K P y)) = through K C from
+        funext fun y => max_eq_left (post y),
+      show (fun i => max (C i) (P i)) = C from funext fun i => max_eq_left (le i),
+      valueThroughEqIff]
+  simp only [noConflict, gt, ge]
+
+/-! ## The action available through a sampled encounter
+
+Condition on the imitation branch. The focal role and sampled role are
+observed. The population report is drawn independently given the shares.
+The benchmark chooses the better of the two roles, holding shares fixed.
+It does not assume that a Fermi update maximizes payoff.
+-/
+
+/-- Loss for one ordered pair of roles. Its occurrence probability w may
+depend on the population, even when the report is uninformative. -/
+noncomputable def pairLoss (K : FinKernel X Y) (w u v : X → ℝ) :=
+  value (w * u) (w * v) - value (through K (w * u)) (through K (w * v))
+
+private theorem pairIff (K : FinKernel X Y) (w u v : X → ℝ) (hw : ∀ i, 0 ≤ w i) :
+    pairLoss K w u v = 0 ↔
+      ∀ y i j, 0 < (K i).w y → 0 < (K j).w y → 0 < w i → 0 < w j →
+        u i < v i → u j ≤ v j := by
+  rw [pairLoss, sub_eq_zero, eq_comm, valueThroughEqIff]
+  simp only [noConflict, Pi.mul_apply]
+  constructor
+  · intro h y i j hi hj wi wj uv
+    exact le_of_mul_le_mul_left (h y i j hi hj (mul_lt_mul_of_pos_left uv wi)) wj
+  · intro h y i j hi hj uv
+    rcases (hw j).eq_or_lt with zj | wj
+    · simp [← zj]
+    rcases (hw i).eq_or_lt with zi | wi
+    · simp [← zi] at uv
+    exact mul_le_mul_of_nonneg_left (h y i j hi hj wi wj (lt_of_mul_lt_mul_left uv wi.le)) wj.le
+
+/-- With a uniform focal actor and a uniform partner sampled with replacement,
+each distinct pair can occur in two orders. Identical roles cost nothing.
+Sum over the finite list of populations, weighting each population once. -/
+noncomputable def sampledLoss (p : WellMixedPunishParams) (d z x : X → ℝ)
+    (K : FinKernel X Y) (c : ℝ) :=
+  let D := fun i => wellMixedDefPayoff p (z i) (x i)
+  let C := fun i => wellMixedCoopPayoff p (z i) (x i)
+  let P := fun i => wellMixedPunPayoff {p with cPun := c} (d i) (z i) (x i)
+  2 * (pairLoss K (d * x) D P + pairLoss K (d * z) D C + pairLoss K (x * z) P C)
+
+/-- The highest positive price at which P can match D, or zero if there
+is no such price. Used only when D and P can actually meet. -/
+noncomputable def breakEven (p : WellMixedPunishParams) (d z x : ℝ) :=
+  max 0 ((p.kPun * x - p.cCoop * (z + x)) / d)
+
+private theorem prefers (p : WellMixedPunishParams) (z x : ℝ) {d c : ℝ}
+    (hd : 0 < d) (hc : 0 < c) :
+    let D := wellMixedDefPayoff p z x
+    let P := wellMixedPunPayoff {p with cPun := c} d z x
+    (D < P ↔ c < breakEven p d z x) ∧ (D ≤ P ↔ c ≤ breakEven p d z x) := by
+  intro D P
+  have h : P - D = p.kPun * x - c * d - p.cCoop * (z + x) :=
+    wellMixedPunGap {p with cPun := c} d z x
+  unfold breakEven
+  rw [lt_max_iff, le_max_iff, or_iff_right hc.not_gt, or_iff_right hc.not_ge,
+    lt_div_iff₀ hd, le_div_iff₀ hd]
+  constructor <;> constructor <;> intro he <;> linarith
+
+private theorem sampledAt (p : WellMixedPunishParams) (d z x : X → ℝ)
+    (hd : ∀ i, 0 ≤ d i) (hz : ∀ i, 0 ≤ z i) (hx : ∀ i, 0 ≤ x i)
+    (K : FinKernel X Y) {c : ℝ} (hc : 0 < c) :
+    sampledLoss p d z x K c = 0 ↔
+      (∀ y i j, 0 < (K i).w y → 0 < (K j).w y → 0 < d i * x i → 0 < d j * x j →
+        c < breakEven p (d i) (z i) (x i) → c ≤ breakEven p (d j) (z j) (x j)) ∧
+      (∀ y i j, 0 < (K i).w y → 0 < (K j).w y → 0 < d i * z i → 0 < d j * z j →
+        p.cCoop * (z i + x i) < p.kPun * x i → p.cCoop * (z j + x j) ≤ p.kPun * x j) := by
+  let D := fun i => wellMixedDefPayoff p (z i) (x i)
+  let C := fun i => wellMixedCoopPayoff p (z i) (x i)
+  let P := fun i => wellMixedPunPayoff {p with cPun := c} (d i) (z i) (x i)
+  have pc : pairLoss K (x * z) P C = 0 := by
+    apply (pairIff _ _ _ _ (fun i => mul_nonneg (hx i) (hz i))).mpr
+    intro _ _ j _ _ _ _ _
+    exact sub_nonneg.mp ((mul_nonneg hc.le (hd j)).trans_eq
+      (thirdGaps {p with cPun := c} (d j) (z j) (x j)).1.symm)
+  have nn (w u v) : 0 ≤ pairLoss K w u v := sub_nonneg.mpr (valueThroughLe _ _ _)
+  have iff0 : sampledLoss p d z x K c = 0 ↔
+      pairLoss K (d * x) D P = 0 ∧ pairLoss K (d * z) D C = 0 := by
+    change 2 * (_ + _ + pairLoss K (x * z) P C) = 0 ↔ _
+    rw [pc, add_zero, mul_eq_zero, or_iff_right (by norm_num : (2 : ℝ) ≠ 0)]
+    exact add_eq_zero_iff_of_nonneg (nn _ _ _) (nn _ _ _)
+  rw [iff0, pairIff K (d * x) D P (fun i => mul_nonneg (hd i) (hx i)),
+    pairIff K (d * z) D C (fun i => mul_nonneg (hd i) (hz i))]
+  apply and_congr
+  · have rel (i) (h : 0 < d i * x i) :=
+      prefers p (z i) (x i) (pos_of_mul_pos_left h (hx i)) hc
+    constructor
+    · intro h y i j hi hj wi wj g
+      exact (rel j wj).2.mp (h y i j hi hj wi wj ((rel i wi).1.mpr g))
+    · intro h y i j hi hj wi wj g
+      exact (rel j wj).2.mpr (h y i j hi hj wi wj ((rel i wi).1.mp g))
+  · have gt (i) : D i < C i ↔ p.cCoop * (z i + x i) < p.kPun * x i := by
+      dsimp only [D, C]
+      rw [← sub_pos, (thirdGaps p (d i) (z i) (x i)).2, sub_pos]
+    have ge (i) : D i ≤ C i ↔ p.cCoop * (z i + x i) ≤ p.kPun * x i := by
+      dsimp only [D, C]
+      rw [← sub_nonneg, (thirdGaps p (d i) (z i) (x i)).2, sub_nonneg]
+    simp only [gt, ge, Pi.mul_apply]
+
+/-- Exact requirements when only the two encountered roles are available.
+Reports need only compare populations that can each produce the observed pair.
+The cost-dependent test is for D/P, the sign test for D/C. -/
+theorem sampledIff (p : WellMixedPunishParams) (d z x : X → ℝ)
+    (hd : ∀ i, 0 ≤ d i) (hz : ∀ i, 0 ≤ z i) (hx : ∀ i, 0 ≤ x i)
+    (K : FinKernel X Y) :
+    (∀ c, 0 < c → sampledLoss p d z x K c = 0) ↔
+      (∀ y i j, 0 < (K i).w y → 0 < (K j).w y → 0 < d i * x i → 0 < d j * x j →
+        breakEven p (d i) (z i) (x i) = breakEven p (d j) (z j) (x j)) ∧
+      (∀ y i j, 0 < (K i).w y → 0 < (K j).w y → 0 < d i * z i → 0 < d j * z j →
+        p.cCoop * (z i + x i) < p.kPun * x i → p.cCoop * (z j + x j) ≤ p.kPun * x j) := by
+  constructor
+  · intro h
+    have obs (c) (hc : 0 < c) := (sampledAt p d z x hd hz hx K hc).mp (h c hc)
+    refine ⟨?_, (obs 1 one_pos).2⟩
+    intro y i j hi hj wi wj
+    have le (s t) (hs : 0 < (K s).w y) (ht : 0 < (K t).w y)
+        (ws : 0 < d s * x s) (wt : 0 < d t * x t) :
+        breakEven p (d s) (z s) (x s) ≤ breakEven p (d t) (z t) (x t) := by
+      by_contra! lt
+      obtain ⟨c, lower, upper⟩ := exists_between lt
+      have pos : 0 < c := lt_of_le_of_lt (le_max_left _ _) lower
+      exact lower.not_ge ((obs c pos).1 y s t hs ht ws wt upper)
+    exact le_antisymm (le i j hi hj wi wj) (le j i hj hi wj wi)
+  · rintro ⟨eq, sign⟩ c hc
+    refine (sampledAt p d z x hd hz hx K hc).mpr ⟨?_, sign⟩
+    intro y i j hi hj wi wj gt
+    exact gt.le.trans_eq (eq y i j hi hj wi wj)
+
+/-- If D and P are present throughout, the single break-even number also
+settles the D/C test. The amount of C may vary and may even be zero. -/
+theorem sampledInsideIff (p : WellMixedPunishParams) (d z x : X → ℝ)
+    (hd : ∀ i, 0 < d i) (hz : ∀ i, 0 ≤ z i) (hx : ∀ i, 0 < x i)
+    (K : FinKernel X Y) :
+    (∀ c, 0 < c → sampledLoss p d z x K c = 0) ↔
+      ∀ y i j, 0 < (K i).w y → 0 < (K j).w y →
+        breakEven p (d i) (z i) (x i) = breakEven p (d j) (z j) (x j) := by
+  rw [sampledIff p d z x (fun i => (hd i).le) hz (fun i => (hx i).le)]
+  constructor
+  · exact fun h y i j hi hj => h.1 y i j hi hj (mul_pos (hd i) (hx i)) (mul_pos (hd j) (hx j))
+  · intro h
+    refine ⟨fun y i j hi hj _ _ => h y i j hi hj, ?_⟩
+    intro y i j hi hj _ _ g
+    have pos : 0 < breakEven p (d i) (z i) (x i) :=
+      (div_pos (sub_pos.mpr g) (hd i)).trans_le (le_max_right _ _)
+    rw [h y i j hi hj, breakEven, lt_max_iff] at pos
+    have gt := (lt_div_iff₀ (hd j)).mp (pos.resolve_left (lt_irrefl _))
+    rw [zero_mul] at gt
+    exact (sub_pos.mp gt).le
+
+end Punishment
 
 end Dao.Alignment.CoGovernance

@@ -1,6 +1,7 @@
 import Dao.Analysis.Operational
 import Dao.Analysis.Probability
 import Dao.Analysis.ActionValue
+import Dao.Analysis.Blackwell
 import Dao.Analysis.ProbeControl
 import Dao.Analysis.ReadBudget
 import Dao.Analysis.Dynamics
@@ -27,6 +28,7 @@ axioms `[propext, Classical.choice, Quot.sound]` only):
 - `Dao.Analysis.Probability`: finite distributions, total variation & KL divergences,
   Donsker–Varadhan duality, zero-TV fiber-split floor, and Walsh parity linear-correlation walls.
 - `Dao.Analysis.ActionValue`: two-action optima and the equality case of total variation contraction.
+- `Dao.Analysis.Blackwell`: finite comparison of experiments and recovery of an exact reading.
 - `Dao.Analysis.ProbeControl`: exact completion probabilities from noisy observations of a local cycle.
 - `Dao.Analysis.ReadBudget`: optimal stopping of erasure queries with replenishment over finite horizons.
 - `Dao.Analysis.Dynamics`: smooth step descent, overshoot instability wall, spherical norm

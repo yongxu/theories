@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Rebuild just the two families of research files, using existing compiled
-# Dao and Mathlib dependencies. Leave the checkout and its Lean cache alone.
+# Use existing compiled Dao and Mathlib dependencies. With --cost, check
+# just the population report and Wen. The default keeps the original two families.
 set -euo pipefail
+if (( $# > 1 )) || [[ $# == 1 && $1 != --cost ]]; then
+  echo "Usage: bash check_decision_links.sh [--cost]" >&2
+  exit 2
+fi
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/decision-links.XXXXXXXX")
@@ -25,6 +29,15 @@ check_module WenBridges/Export/NativeCorpus "$tmp" 0
 check_module WenBridges/Common "$tmp" 0
 check_module WenBridges/ExactSummaryIffFibers "$tmp" 5
 grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$tmp/WenBridges/ExactSummaryIffFibers.log"
+if [[ ${1:-} == --cost ]]; then
+  check_module CostFromWen "$here" 6
+  for name in exactIff allLaterIff shortAnswer upperTie lossAtOne twoMenus; do
+    printf "'CostFromWen.%s' depends on axioms: [propext, Classical.choice, Quot.sound]\n" "$name"
+  done > "$tmp/expected"
+  grep -E 'does not depend on any axioms|depends on axioms:' "$tmp/CostFromWen.log" > "$tmp/actual"
+  diff -u "$tmp/expected" "$tmp/actual"
+  exit 0
+fi
 for m in EncounterTrace EncounterRenewal EncounterChoice SupplyAim; do
   check_module "$m" "$here" "$(grep -c '^#print axioms ' "$here/$m.lean")"
   if grep -Fq 'depends on axioms:' "$tmp/$m.log"; then exit 1; fi

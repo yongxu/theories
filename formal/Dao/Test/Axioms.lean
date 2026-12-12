@@ -10,7 +10,7 @@ import Dao.Alignment
 Enforces the `0`-axiom `Init`-only contract across all `37` zero-axiom `Dao.Core*` modules
 (`Dao.Core` barrel + `36` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `18` `Dao.Analysis`
+`Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -20,7 +20,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
-   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
+   `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
    (`RelationalGenesis`, `CoAlignment`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
@@ -1445,6 +1445,13 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Analysis.ActionValue.tvDistEqIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.ActionValue.tvDistEqIff
 
+-- `Dao.Analysis.Blackwell`
+/-- info: 'Dao.Analysis.Blackwell.dominatesIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Blackwell.dominatesIff
+
+/-- info: 'Dao.Analysis.Blackwell.reportIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Analysis.Blackwell.reportIff
+
 -- `Dao.Analysis.ProbeControl`
 /-- info: 'Dao.Analysis.ProbeControl.evenBlind' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Analysis.ProbeControl.evenBlind
@@ -1881,6 +1888,36 @@ info: 'Dao.Alignment.CoGovernance.ucThresholdRevocationAndCoGovBoundaries' depen
 -/
 #guard_msgs in #print axioms Dao.Alignment.CoGovernance.ucThresholdRevocationAndCoGovBoundaries
 
+/-- info: 'Dao.Alignment.CoGovernance.wellMixedPunGap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.wellMixedPunGap
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.noCrossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.noCrossing
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.crossing
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.keepsIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.keepsIff
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.bandIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.bandIff
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.allCostsIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.allCostsIff
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.thirdBest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.thirdBest
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.threeActionsIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.threeActionsIff
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.sampledIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.sampledIff
+
+/-- info: 'Dao.Alignment.CoGovernance.Punishment.sampledInsideIff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms Dao.Alignment.CoGovernance.Punishment.sampledInsideIff
+
 /-- info: 'Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms Dao.Alignment.CoGovernance.wellMixedCostlyPunisherCollapse
 
@@ -2096,6 +2133,7 @@ run_cmd do
     `Dao.Analysis.QuotientLaw,
     `Dao.Analysis.QuotientRollout,
     `Dao.Analysis.ActionValue,
+    `Dao.Analysis.Blackwell,
     `Dao.Analysis.ProbeControl,
     `Dao.Analysis.ReadBudget,
     `Dao.Analysis.SurgicalQuotient,
