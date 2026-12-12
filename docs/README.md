@@ -2,6 +2,8 @@
 
 **从[一场变化怎样产生能理解并改变它的结构](design/direction-review/README.md)开始。** 先看一次删点怎样把两个永远看起来相同的世界分开，再看同样的两位消息怎样决定能否及时修复。由[旧成果索引](design/direction-review/CONTINUITY.zh.md)找回各处的证明、反例和试验。
 
+[求真与《文》 · 从那个点，重新看见万物](design/direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md)　Ren 与 Codex 关于研究目的的两轮问答及确认。
+
 [English introduction](../README.md) · [Formal guide](../formal/README.md) · [Design history](design/README.md)
 
 ---
