@@ -4,7 +4,7 @@
 
 [《一张图》](ONE-PICTURE-2026-12-12.zh.md)问，今天的活动怎样改变明天还可能发生的事。复用旧构造时，先找两个眼下看起来相同、往后却要分开判断的情形。若新模型把两者合并了，查明它省掉了哪个条件。
 
-以下是旧 Lean 源码中的模型内结果，实测另标。未重新编译。从仓库根目录可按表中路径取回原文，Lean 文件名省略 `.lean`。
+以下是旧 Lean 源码中的模型内结果，实测另标。除[先辨来源还是先改选](#cut-or-act)一节注明的两份源码，旧稿未在这里重编。从仓库根目录可按表中路径取回原文，Lean 文件名省略 `.lean`。
 
 ```sh
 E=archive/v1-final:experiments
@@ -22,6 +22,76 @@ git show "$B/Grammar.lean"
 | 还在运行，靠回供还是存量？ | 非空的 n 个成员对供给来源封闭，每个成员逐步消耗其指定的必要条件，收支平衡。若各项存量至多 M，运行满 n(M+1) 步就必有按时间接续的回供环。去掉上界，须保留另一种解释，即某项连续 M+1 步零补给，靠旧存量撑过。 | `$B/WhatLasts` 的 `loop_in_time_within_capacity`、`renew_or_store` |
 | 趋稳就能维续吗？ | 市场例在 β = 1/2 时，高低两端各自局部吸引，中间不稳。无冲击时，从规定的高端邻域且存量至少 5 出发可一直守线，从低端邻域出发终会失守。份额归零后，原选择律也不能让它再现。 | `$M/formal/RegimeAttraction` |
 | 选择怎样跨载体重建？ | 补给足时载体全换，选择仍可重复。自身活动回供和替代来源给出完全相同的被动记录。切断活动回流，前者从 3 降到 2，后者升到 4。这里阈值固定。另一个选择捕获例中，只读份额则锁定随损失累积而持续，改读损失则第二步转向，第三步份额下降。 | `$M/meta-attractor/RecursiveSelection` 的 `intervention_separates`，`$B/ClosedCapture` 的 `Beyond` |
+
+<a id="cut-or-act"></a>
+### 要先认出是什么在维持旧选择，才能改变它吗？
+
+**先认清来源，可能就来不及改变。先改变，又可能从此失去辨认来源的机会。** 上表最后一行的两种来源在平时给出完全相同的记录。一种靠当前活动回供，另一种靠替代来源。现在只看条件值 $q$。它至少为 3 时选甲，否则选乙。假设大家已经决定要退出甲，获准在一轮更新前把 $q$ 直接减一次，额度只有 1。
+
+从 3 开始，立即减到 2 就够了。此后不另行补入，切不切回流都只会看到 $2,1,0,0,\ldots$。若先断开甲的回流一轮，轮末看到 2 或 4 就知道是哪一种来源了。看到 4 的那一方即便再减 1，也仍会选甲。光等一轮，两边都会到 4，连来源都没认出。
+
+**什么时候还有余地两件都做？** 已知 $3\le q\le 8$。立即改选所需的最小削减额度是 $q-2$。先断流一轮，两种来源分别给出 $q-1$ 和 $\min(8,q+1)$。要保证两边都能改选，额度恰须 $\min(8,q+1)-2$。所以起点是 8 时，先辨源也只需同样的额度 6。断流的一轮和它的代价仍要另计。这里仅比较这两种次序，阈值、权限和改选目标都是给定的。
+
+[换线试验](encounter-reference/routing/README.zh.md#notice)里，两种反应要求相反的时机。这里两种来源却有共同可行的动作。回到[人和 AI 共同决定](ROADMAP-2026-12-12.zh.md#act-together)，哪条分歧真的会改变今天的行动？若现在共同做成了，明天谁还查得出当初出了什么问题？
+
+<details>
+<summary>用旧稿的实际更新律重放两种次序</summary>
+
+从保有本地归档的仓库根目录运行。2026 年 10 月旧稿的 `escape_budget` 给出立即削减的界。`one_round_closes_budget` 处理等一轮的代价。这次直接用原定义检查两件事。`firstCut` 比较先断流一轮的两个读数，并调用旧的额度判据。其充分性对两个来源都取同一额度，自然数减法最低到零。`afterExit` 说明低于阈值后每一步都一样，所以任意次再切也辨不出来源。仅重编这里用到的旧模块与这两条推论，所列报告只涉及 Lean 的标准公理，逐项见输出。
+
+```bash
+(
+  set -eu
+  ref=archive/v1-final:experiments/market-generativity/meta-attractor
+  tmp=$(mktemp -d)
+  compiler=$(cd formal && elan which lean)
+  git show "$ref/verification/GenerativeCore.lean" > "$tmp/GenerativeCore.lean"
+  git show "$ref/RecursiveSelection.lean" > "$tmp/RecursiveSelection.lean"
+  git show "$ref/verification/RecursiveSelection.lean" | cmp - "$tmp/RecursiveSelection.lean"
+  cd "$tmp"
+  export LEAN_PATH="$tmp"
+  "$compiler" -j1 -o GenerativeCore.olean GenerativeCore.lean
+  "$compiler" -j1 -o RecursiveSelection.olean RecursiveSelection.lean
+  "$compiler" -j1 --stdin <<'LEAN'
+import RecursiveSelection
+open RecursiveSelection
+#print axioms passive_histories_equal
+#print axioms intervention_separates
+#print axioms one_round_closes_budget
+#print axioms escape_stays_out
+#print axioms escape_budget
+#print axioms delayed_escape_budget
+
+theorem afterExit (s : Source) (c : Bool) (q : Nat) (h : q < 3) :
+    causalUpdate s c q = q - 1 ∧ q - 1 < 3 := by
+  have e : contribution q = 0 := by simp [contribution, Nat.not_le_of_lt h]
+  cases s <;> cases c <;> simp [causalUpdate,sourceReturn,e] <;> omega
+
+theorem firstCut (q B : Nat) (h : 3 ≤ q) (u : q ≤ 8) :
+    causalUpdate .activity true q ≠ causalUpdate .substitute true q ∧
+    ((∀ s : Source, ∃ k, k ≤ B ∧ causalUpdate s true q - k < 3) ↔ min 8 (q + 1) - 2 ≤ B) := by
+  have e : contribution q = 2 := by simp [contribution, h]
+  have a : causalUpdate .activity true q = q - 1 := by
+    simp [causalUpdate,sourceReturn]; omega
+  have b : causalUpdate .substitute true q = min 8 (q + 1) := by
+    simp [causalUpdate,sourceReturn,e]; omega
+  refine ⟨by omega, ?_⟩
+  constructor
+  · intro all
+    have hs := all .substitute
+    rw [b] at hs
+    exact (escape_budget _ B (by omega)).mp hs
+  · intro bound s
+    refine ⟨B, Nat.le_refl _, ?_⟩
+    cases s <;> omega
+
+#print axioms afterExit
+#print axioms firstCut
+LEAN
+)
+```
+
+</details>
 
 ## 谁能分辨，又能据此做什么
 
