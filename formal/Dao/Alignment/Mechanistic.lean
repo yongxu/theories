@@ -13,6 +13,7 @@ import Dao.Learning.AttentionAndICL
 import Dao.Learning.SuperpositionAndLoRA
 import Dao.Learning.CompressionAndGrokking
 import Dao.Alignment.CoAlignment
+import Dao.Alignment.ProjectedReport
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -22,15 +23,14 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic
 
 /-!
-# Mechanistic Alignment Flagship Bridge (`Dao.Alignment.Mechanistic`)
+# Projected reports and a catalogue of mechanistic examples
 
-Rank 3 Mathlib-backed domain bridge uniting `Dao.Core.*`, `Dao.Analysis.*`,
-`Dao.Learning.*`, and `Dao.Alignment.CoAlignment` across six flagship mechanistic
-obstructions/constructions and the two foundational impossibility walls:
-
+Section 8 connects geometry, finite writes and the reader of a single channel.
+Items 1–6 below group separate models. In item 1 the discrete scenario has no
+assumed link to the projection or graph.
 1. **`entangledSurgeryParetoVsAnchoredAirGap`** (`@[pillar P1 obstruction, refines Dao.Analysis.Operational.orthogonalProjectionTriangleBound]`):
    Hilbert-space subspace surgery Pareto wall (`|c| ≤ ‖P u‖₂ + ‖v - P v‖₂`, quadratic drop
-   `(|c| - δ)^2 ≤ ‖v‖₂^2 - ‖P v‖₂^2`, exact `1 - c^2` drop under `rankOneOrthComp`), paired with
+   `(|c| - δ)^2 ≤ ‖v‖₂^2 - ‖P v‖₂^2`, retained squared norm `1 - c^2` under `rankOneOrthComp`), paired with
    `entangledSubstrateSurgeryDilemma` and `AirGapCut` write-isolation remediation.
 2. **`shallowContextRefusalVsRevivalAndIclHijack`** (`@[pillar P1 obstruction]`):
    Context-dependent shallow refusal revival, low-rank head nullspace blindness, and exact
@@ -53,7 +53,7 @@ obstructions/constructions and the two foundational impossibility walls:
    decay vs. reserved harm-slot invariance (`softmaxWeight = 1` + `AirGapCut`), paired with
    `waldChernoffLowerBound` sequential detection latency and `anytimeVilleInequality`.
 7. **`mechanisticPrefixNeverCertifies`** (`验 ⊭`) and **`mechanisticNotEntailsOrientation`** (`独 ⊭`):
-   Finite mechanistic activation prefixes cannot certify tail safety, and mechanistic geometry/bounds
+   For unrestricted traces a finite prefix cannot certify constant continuation. Geometry bounds
    alone cannot entail normative orientation (`THEWAY.md`).
 -/
 
@@ -513,5 +513,73 @@ theorem mechanisticNotEntailsOrientation {D O : Type*} (law : D → Prop)
   have hInd : ParamIndep (fun x (_ : O) => law x) := paramIndepOfDynamics law
   refine ⟨hInd, hInd.admitsRival (v := o₀) hd hFail, ?_⟩
   exact hInd.cannotEntail (v := o₀) hd hFail
+
+/-! ## 8. What can be read after the projection and the writes? -/
+
+section Projected
+
+open Dao.Alignment.ProjectedReport
+
+variable {V : Type*} [DecidableEq V] {G : WriteGraph V} {W : V → Prop} {a : V}
+variable {d : ℕ}
+
+/-- If the required error is smaller than the loss forced by the geometry,
+one extra scalar at the reader can meet it exactly when the reader has
+a protected upstream region. The record design is chosen once for *all*
+unit-ball inputs and histories. The projection is read independently. -/
+theorem recoverAfterProjectionIffCut (G : WriteGraph V) (W : V → Prop) (a : V)
+    (P : OrthogonalProjection d) (u v : Fin d → ℝ)
+    (hu : eucSqNorm u = 1) (hv : eucSqNorm v = 1)
+    {ε : ℝ} (hε : 0 ≤ ε) (small : eucNorm (P.proj u) + ε < |eucDot u v|) :
+    (∃ w : V → Fin d → ℝ, CanEstimate G W P v (records w) a ε) ↔
+      Nonempty (AirGapCut G W a) := by
+  have bound := (orthogonalProjectionTriangleBound u v (δ := ε) hu hv rfl P).1
+  rw [designIff P v a hε]
+  exact or_iff_left (by linarith)
+
+/-- A real split of the very same report on the sign question. The two
+inputs also lie in the unit ball. No separate discrete scenario is assumed. -/
+theorem projectedSignSplit (P : OrthogonalProjection d) (u v : Fin d → ℝ)
+    (hu : eucSqNorm u = 1) (hv : eucSqNorm v = 1)
+    (lost : eucNorm (P.proj u) < |eucDot u v|)
+    (init : (Fin d → ℝ) → V → ℝ) (reach : WriteClosure G W a) :
+    FiberSplit (message (G := G) (W := W) P init a)
+      (fun z => 0 < eucDot v z.1) := by
+  obtain ⟨x, h, _, eq, score⟩ := oppositeInputs P v init reach
+  have bound := (orthogonalProjectionTriangleBound u v (δ := 0) hu hv rfl P).1
+  have pos : 0 < eucDot v x := by linarith
+  refine ⟨(x,h), (-x,h), eq, pos, ?_⟩
+  intro contra
+  change 0 < eucDot v (-x) at contra
+  rw [eucDotNegRight] at contra
+  exact (neg_neg_of_pos pos).not_ge contra.le
+
+/-- Killing u forces at least its overlap with v in worst-case error
+whenever the register can be overwritten. The overlap itself is attainable
+iff the projection discards no more of v than the rank-one removal does. -/
+theorem overlapErrorIff (P : OrthogonalProjection d) (u v : Fin d → ℝ)
+    (hu : eucSqNorm u = 1) (kill : P.proj u = 0)
+    (init : (Fin d → ℝ) → V → ℝ) (reach : WriteClosure G W a) :
+    CanEstimate G W P v init a |eucDot u v| ↔ P.proj v = rankOneOrthComp u v := by
+  rw [estimateIff P v init reach]
+  have diff : v - P.proj v - eucDot v u • u = rankOneOrthComp u v - P.proj v := by
+    change _ = v - eucDot v u • u - P.proj v
+    abel
+  have gap : eucSqNorm (rankOneOrthComp u v - P.proj v) =
+      eucNorm (v - P.proj v) ^ 2 - |eucDot u v| ^ 2 := by
+    rw [← diff, eucSqNormSub, eucDotSmulRight, eucDotSubLeft, P.symmetric, kill,
+      eucDotZeroRight, eucSqNormSmul, hu, eucNormSq, sq_abs, eucDotComm u v]
+    ring
+  constructor
+  · intro bound
+    have upper := pow_le_pow_left₀ (eucNormNonneg _) bound 2
+    have zero := le_antisymm (gap.le.trans (sub_nonpos.mpr upper)) (eucSqNormNonneg _)
+    exact (sub_eq_zero.mp ((eucSqNormEqZeroIff _).mp zero)).symm
+  · intro eq
+    have zero : eucSqNorm (rankOneOrthComp u v - P.proj v) = 0 := by
+      rw [eq, sub_self, eucSqNormZero]
+    exact le_of_sq_le_sq (by linarith) (abs_nonneg _)
+
+end Projected
 
 end Dao.Alignment.Mechanistic
