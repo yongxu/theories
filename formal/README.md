@@ -6,6 +6,7 @@ Start with one [research question](../docs/design/direction-review/README.md). W
 2. [Continuation](Dao/Core/Continuation.lean) connects finite experiments to `BestSound`, `ExactSummary` and `CausalEquiv`. Its `extensionIff` characterizes exactly when adding questions and operations preserves the old equivalence.
 3. [RepairEvidence](Dao/Core/RepairEvidence.lean) uses both files. Two readers can restore the whole field without unnecessary writes exactly when the message from the second distinguishes its two readings. Unconditional repair needs no readings.
 4. [ProbeCycle](Dao/Core/ProbeCycle.lean) shows how one intervention creates a recurring observation. [ProbeControl](Dao/Analysis/ProbeControl.lean) uses [ActionValue](Dao/Analysis/ActionValue.lean) to price exact completion under noisy reporting. [ReadBudget](Dao/Analysis/ReadBudget.lean) solves a finite sequence of decisions with paid queries and replenishment.
+5. The [three-placement experiment](../docs/design/direction-review/WHICH-QUESTION-2026-12-12.zh.md#result) derives payoffs from these trajectories. It separates the deadline for one writer from a distributed construction and proves when repeated draws preserve the entire orbit.
 
 From `formal/`, run `lake build Dao.Core.RepairEvidence Dao.Analysis.ProbeControl Dao.Analysis.ReadBudget` to check these examples. The model fixes the clock, messages, allowed damage and goal. The emergence of readers and their goals remains open.
 
@@ -33,7 +34,7 @@ cd formal && lake build && lake test
 
 The full build is thousands of jobs; which checks a change needs is set in [`AGENTS.md`](../AGENTS.md) rule 6.
 
-- `formal/core-isolated` builds the **`0`-axiom pure core (`Init` + `Dao.Core.*` + pure `Dao.Alignment.{CoAlignment,Refinement}`)** with zero Mathlib dependency.
+- `formal/core-isolated` builds the **`0`-axiom pure core (`Init` + `Dao.Core.*` + `Dao.Learning.RelationalGenesis` and pure `Dao.Alignment.{CoAlignment,Refinement,GatedRuntime}`)** with zero Mathlib dependency.
 - `formal` builds all four ranks (`Dao.Core`, `Dao.Analysis`, `Dao.Learning`, `Dao.Alignment`) plus `Dao.Test.Axioms` (`#print axioms` regression checks).
 - `formal/scripts/check_architecture.py` enforces acyclicity, zero-axiom discipline, rank/bridge boundaries, and firewall hygiene.
 
@@ -46,22 +47,23 @@ Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, compositi
    │                            (Meta, Arithmetic, Unfolding, Observation, Persistence, Composition, Openness, Boundaries,
    │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, CausalPosetAndFeedback,
    │                             DifferentialRing, CompoundDynamics, AttentionAndCompression, CausalCompression, IntersubjectiveField, ImpermanentBecoming, AdaptiveHorizons, Witnesses, JointKernel, Unit, LandedCatch, MarginTransfer, MacroUnit, LivingUnit, LosableUnit, FiniteLog, TimeEnvelope, StorageEscape,
-   │                             Continuation, LocalRegeneration, RepairEvidence, ProbeCycle)
+   │                             Continuation, LocalRegeneration, RepairEvidence, ProbeCycle, Completion)
    ▼
 Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice, exact ℚ(√2, i) F6 quantum slice, F7 rational interval slice & sequential synthesis
-   │                            (Operational, Probability, ActionValue, ProbeControl, ReadBudget, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice, RationalIntervalSlice)
+   │                            (Operational, Probability, ActionValue, ProbeControl, ReadBudget, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice, RationalIntervalSlice,
+   │                             AffineEnvelope, GeometricIncrement, OvershootEscape, QuotientLaw, QuotientRollout, SurgicalQuotient, CommutantDrain)
    ▼
 Rank 2: Dao.Learning.*      ── Neural learning dynamics, representational obstructions & ε-approximate compression bridge (Transformer, LoRA, Grokking, Multi-Eig EoS)
-   │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS, CompressionBridge)
+   │                            (RelationalGenesis [0-axiom], ResidualAndNorm, AttentionAndICL, SuperpositionAndLoRA, CompressionAndGrokking, MultiEigenvalueEoS, CompressionBridge, CausalReadout, SurgicalReadout, QuarticFlatness)
    ▼
 Rank 3: Dao.Alignment.*     ── Co-alignment architecture, reflective agency, governance, mechanistic bridge & runtime refinement
-                                (CoAlignment [0-axiom], ReflectiveAgency, CoGovernance, Mechanistic [bridge], Refinement [0-axiom])
+                                (CoAlignment [0-axiom], ReflectiveAgency, CoGovernance, Mechanistic [bridge], Refinement [0-axiom], GatedRuntime [0-axiom])
 ```
 
 For the three-layer architecture (`Unfolding → Meta-Structure → The Way`) and honest open-gap map, see [`../docs/BREAKTHROUGH.md`](../docs/BREAKTHROUGH.md) ([`中文`](../docs/BREAKTHROUGH.zh.md)); for the complete non-dual ontology narrative mapping the 14 pure atoms, cross-scale self-similar `ScaleUnit`, first-isomorphism factorization, and concentric quantitative lifts onto this spine, see [`../docs/ONTOLOGY-100.zh.md`](../docs/ONTOLOGY-100.zh.md).
 
 Key architectural invariants enforced by [`scripts/check_architecture.py`](scripts/check_architecture.py):
-- **Zero-axiom island:** `Dao.Core.*`, `Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, and `Dao.Alignment.Refinement` depend strictly on Lean `Init` with zero `Mathlib` imports and zero custom axioms (`Dao.Test.Axioms`).
+- **Zero-axiom island:** `Dao.Core.*`, `Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.Refinement`, and `Dao.Alignment.GatedRuntime` depend strictly on Lean `Init` with zero `Mathlib` imports and zero custom axioms (`Dao.Test.Axioms`).
 - **One-way substrate bridge:** [`Dao.Alignment.Mechanistic`](Dao/Alignment/Mechanistic.lean) is the **only** `Dao.Alignment` module allowed to import `Dao.Learning.*`. Structural co-alignment (`CoAlignment`) and runtime enforcement (`Refinement`) hold independently of neural substrate details.
 
 ---

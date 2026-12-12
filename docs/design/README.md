@@ -8,7 +8,7 @@
 
 | 目录 | 入口文档 | 内容 |
 | :--- | :--- | :--- |
-| **`direction-review/`** | [研究方向](direction-review/README.md) · [下一轮开工卡](direction-review/START-2026-12-12.zh.md) · [从开工到交付](direction-review/ROADMAP-2026-12-12.zh.md) · [整图与手推](direction-review/ONE-PICTURE-2026-12-12.zh.md) · [旧成果](direction-review/CONTINUITY.zh.md) · [观测与行动核稿](direction-review/FIBER-GENERATIVE-CORE-2026-12-11.zh.md) | 从局部生成到干预、推理、共识与对齐 |
+| **`direction-review/`** | [研究方向](direction-review/README.md) · [三种选址与持续取用](direction-review/WHICH-QUESTION-2026-12-12.zh.md#result) · [第一轮开工卡](direction-review/START-2026-12-12.zh.md) · [从开工到交付](direction-review/ROADMAP-2026-12-12.zh.md) · [整图与手推](direction-review/ONE-PICTURE-2026-12-12.zh.md) · [旧成果](direction-review/CONTINUITY.zh.md) · [观测与行动核稿](direction-review/FIBER-GENERATIVE-CORE-2026-12-11.zh.md) | 从局部生成到干预、推理、共识与对齐 |
 | **`wen4-master-plan/`** | [`WEN4-MASTER-PLAN.zh.md`](wen4-master-plan/WEN4-MASTER-PLAN.zh.md) | **《文4》总纲与架构设计**：算子代数、信息流捕获、无括号古典媒介、实时工作台与对抗可行性审计（8 篇） |
 | **`dao-ontology-100/`** | [`04-whole-system-map-and-paradigm-purification.md`](dao-ontology-100/04-whole-system-map-and-paradigm-purification.md) · [`../ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md) | **v1.0 道之本理分卷稿与审计**：纯本体与群分解、子蕴涌现与邻切面、量化提升、初原字表与对抗核查（7 篇；同期总览见 [`../ONTOLOGY-100.zh.md`](../ONTOLOGY-100.zh.md)） |
 | **`deep-comb-probe/`** | [`DEEP-COMB-SYNTHESIS.zh.md`](deep-comb-probe/DEEP-COMB-SYNTHESIS.zh.md) | **深层因果梳（Causal Comb）与光学坍缩探索**：古典极限与衡对偶、格不可约性与开放前沿（5 篇） |

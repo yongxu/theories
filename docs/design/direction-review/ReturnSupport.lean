@@ -15,7 +15,7 @@ private theorem atOffset (i d k : Int) (h : i + d = k) : i = k + (-d) := by
   rw [← h, intAddAssoc, intAddRightNeg, intAddComm, intZeroAdd]
 
 /-- Only the four neighbours of a deleted site can change on the next tick. -/
-private theorem checkFour (s : State) (k : Int)
+theorem checkFour (s : State) (k : Int)
     (h : let r := step (cut s k)
          let t := step s
          r (k+2) = t (k+2) ∧ r (k+1) = t (k+1) ∧
