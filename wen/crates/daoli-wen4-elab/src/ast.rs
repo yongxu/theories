@@ -107,6 +107,7 @@ pub enum TopDecl {
     ExecDecl {
         name: String,
         params: Vec<(String, String)>,
+        param_header: String,
         body_clause: String,
         stmts: Vec<ExecStmt>,
     },

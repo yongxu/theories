@@ -10,6 +10,7 @@
 extern crate alloc;
 
 pub mod ast;
+mod countdown;
 pub mod diagnostics;
 pub mod erasure;
 pub mod error;

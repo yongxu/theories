@@ -1134,6 +1134,21 @@ pub fn emit_wasm32_module_traced(
     let mut fallbacks: Vec<Vec<FallbackRead>> = Vec::with_capacity(program.exec_fns.len());
     for f in &program.exec_fns {
         let mut builder = FnCodeBuilder::new(f, &tables);
+        if f.promoted_to_yong {
+            // The erased positive-cost premise and natural-number domain
+            // must still hold at the signed i64 boundary. Fail before the loop.
+            builder.local_get(0);
+            builder.i64_const(0);
+            builder.op(0x53); // i64.lt_s
+            builder.local_get(1);
+            builder.i64_const(0);
+            builder.op(0x57); // i64.le_s
+            builder.op(0x72); // i32.or
+            builder.op(0x04); // if
+            builder.op(VOID_BLOCK);
+            builder.op(0x00); // unreachable
+            builder.op(0x0b);
+        }
         builder.emit_stmts(&f.body);
         fallbacks.push(core::mem::take(&mut builder.fallbacks));
         bodies.push(builder.finish_body());

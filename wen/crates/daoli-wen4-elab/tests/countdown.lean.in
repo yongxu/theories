@@ -1,0 +1,88 @@
+/- Appended to a fresh export by tests/countdown.rs. This reads the actual
+   exported theorem. There is no definition of the evaluator on this side.
+   The arguments of Loop are current stock, accumulated steps and return. -/
+namespace CountdownReadback
+open DaoliKernelV2Export
+
+inductive Loop (cost : Nat) : Nat → Nat → Nat → Prop where
+  | done {n a} : n ≤ cost → Loop cost n a a
+  | step {n a r} : cost < n → Loop cost (n - cost) (a + 1) r → Loop cost n a r
+
+theorem unique {c n a x y} (left : Loop c n a x) (right : Loop c n a y) : x = y := by
+  induction left generalizing y with
+  | done h =>
+    cases right with
+    | done => rfl
+    | step gt => exact False.elim (Nat.not_le_of_gt gt h)
+  | step gt _ ih =>
+    cases right with
+    | done h => exact False.elim (Nat.not_le_of_gt gt h)
+    | step _ tail => exact ih tail
+
+def read : DNat → Nat
+  | .zero => 0
+  | .succ n => read n + 1
+
+theorem sub (n c : DNat) : read (dsub n c) = read n - read c := by
+  induction c with
+  | zero => rfl
+  | succ c ih =>
+    have pred (m : DNat) : read (dpred m) = read m - 1 := by cases m <;> rfl
+    change read (dpred (dsub n c)) = read n - (read c + 1)
+    rw [pred, ih]
+    rfl
+
+theorem le {n c : DNat} (h : DLe n c) : read n ≤ read c := by
+  induction h with
+  | refl => exact Nat.le_refl _
+  | step _ _ ih => exact Nat.le.step ih
+
+def Trace (c : DNat) : DNat → DNat → Prop :=
+  DNat.rec (motive := fun _ => DNat → Prop)
+    (fun d => DEq DNat d .zero)
+    (fun _ tail d => DAnd (dlt .zero d) (tail (dsub d c)))
+
+-- Keep the readback under the same axiom budget as the generated proof.
+theorem stop {n c : Nat} : n - c = 0 ↔ n ≤ c := by
+  induction c generalizing n with
+  | zero => exact ⟨fun e => e.symm ▸ Nat.le_refl 0, Nat.eq_zero_of_le_zero⟩
+  | succ c ih =>
+    cases n with
+    | zero => exact ⟨fun _ => Nat.zero_le _, fun _ => Nat.zero_sub _⟩
+    | succ n =>
+      rw [Nat.succ_sub_succ]
+      exact ⟨fun h => Nat.succ_le_succ (ih.mp h), fun h => ih.mpr (Nat.le_of_succ_le_succ h)⟩
+
+theorem interpret (c k n : DNat) (a : Nat) (h : Trace c k (dsub n c)) :
+    Loop (read c) (read n) a (a + read k) := by
+  induction k generalizing n a with
+  | zero =>
+    have e : read (dsub n c) = 0 := by
+      have convert (d : DNat) (p : DEq DNat d .zero) : read d = 0 := by cases p; rfl
+      exact convert _ h
+    rw [sub] at e
+    exact .done (stop.mp e)
+  | succ k ih =>
+    change DAnd (dlt .zero (dsub n c)) (Trace c k (dsub (dsub n c) c)) at h
+    obtain ⟨pos, tail⟩ := h
+    have p : 0 < read (dsub n c) := le pos
+    rw [sub] at p
+    have t := ih (dsub n c) (a + 1) tail
+    rw [sub, Nat.add_assoc, Nat.add_comm 1] at t
+    cases Nat.lt_or_ge (read c) (read n) with
+    | inl h => exact .step h t
+    | inr h =>
+      rw [stop.mpr h] at p
+      exact False.elim (Nat.lt_irrefl 0 p)
+
+/-- The *only* result of the written while-loop, with no fuel limit, is the
+    promoted value. The proof uses the trace even for the converse. -/
+theorem exactResult (n c : DNat) (hc : dlt .zero c) (r : Nat) :
+    Loop (read c) (read n) 0 r ↔ r = read (w4_yong_FID n c hc) := by
+  obtain ⟨_, _, history⟩ := w4_thm_TID n c hc
+  have actual := interpret c (w4_yong_FID n c hc) n 0 history
+  rw [Nat.zero_add] at actual
+  exact ⟨fun given => unique given actual, fun same => same.symm ▸ actual⟩
+
+#print axioms exactResult
+end CountdownReadback
