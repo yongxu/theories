@@ -37,7 +37,7 @@ if [[ "$trial" == true ]]; then
 fi
 if [[ "$clock" == true ]]; then
   units+=(SoloClock ClockArchive ChooseClock ClockAction ClockLimit ClockCost
-          KeepLook NextOpening OpeningReport)
+          KeepLook NextOpening OpeningReport ClockEyes ClockDesk ClockReply)
 fi
 for m in "${units[@]}"; do
   if [[ -f "$src/$m.lean" ]]; then
@@ -95,4 +95,7 @@ if [[ "$clock" == true ]]; then
   verify NextOpening forecast difference oneMore repeatable blocked withdrawn disputed \
       afterDispute
   verify OpeningReport decode opens source overlap handoffIff sufficient paymentIff reopen
+  verify ClockEyes close allEven sameVisits detail retainedPhase privatePay
+  verify ClockDesk bills answerShape knows settledIff
+  verify ClockReply contact localBit useful answerIff defer delivered
 fi
