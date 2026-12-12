@@ -37,7 +37,8 @@ if [[ "$trial" == true ]]; then
 fi
 if [[ "$clock" == true ]]; then
   units+=(SoloClock ClockArchive ChooseClock ClockAction ClockLimit ClockCost
-          KeepLook NextOpening OpeningReport ClockEyes ClockDesk ClockReply)
+          KeepLook NextOpening OpeningReport ClockEyes ClockDesk ClockReply
+          ClockLesson ClockQuestion AfterLesson ClockRival)
 fi
 for m in "${units[@]}"; do
   if [[ -f "$src/$m.lean" ]]; then
@@ -98,4 +99,8 @@ if [[ "$clock" == true ]]; then
   verify ClockEyes close allEven sameVisits detail retainedPhase privatePay
   verify ClockDesk bills answerShape knows settledIff
   verify ClockReply contact localBit useful answerIff defer delivered
+  verify ClockLesson records samePath origin course switch
+  verify ClockQuestion training learnedBit trigger decision asksIff acts
+  verify AfterLesson oneBit fitsToo newFile choice contrast
+  verify ClockRival twoFits split evidence separated retry sameRequest sameOutcome
 fi
