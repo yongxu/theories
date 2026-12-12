@@ -238,6 +238,63 @@ def records(cols):
     print('Menus: 8 columns, 64 pairs, 16 identifying trees, 11 classes, 256 subsets')
 
 
+def prices(cols):
+    # Rows in the order R,D,H,P. Columns are the words 00,01,10,11.
+    lamp = dict(zip("ABUVZX", (cols[g, t] for g, t in
+                               ((2, 5), (5, 9), (4, 5), (3, 5), (6, 9), (5, 8)))))
+    lamp.update(O=(0,)*4, I=(1,)*4)
+    four = list(map(''.join, product('ABZV', repeat=3)))
+    errors = {}
+    for a, b, c in product(lamp, repeat=3):
+        errors[a+b+c] = [[(lamp[a][m] != x)+(lamp[c if x else b][m] != y)
+                          for x, y in WORDS] for m in range(4)]
+    full = {p for p, rows in errors.items() if len({r.index(0) for r in rows}) == 4}
+    equal(len(full), 16)
+
+    def recode(rows, labels):
+        out = [[0]*4 for _ in range(4)]
+        for i in range(4):
+            for j, dest in enumerate(labels):
+                out[i][int(dest)] += rows[i][j]
+        return out
+
+    def distance(a, b, den):
+        return F(sum(abs(x-y) for u, v in zip(a, b) for x, y in zip(u, v)), 8*den)
+
+    def delay(rows):
+        return sum(max(v[1], v[0]+v[2]+v[3]) for v in zip(*rows))
+
+    for q in map(F, (0, '1/16', '1/4', '3/10', '1/3', '3/8', '3819/10000',
+                     '382/1000', '2/5', '49/100', '1/2')):
+        x, d = q.numerator, q.denominator
+        u, den = d-x, d*d
+        peak, mid, low = u*u, x*u, x*x
+        laws = {p: [[(peak, mid, low)[n] for n in row] for row in tab]
+                for p, tab in errors.items()}
+        for k, choices in enumerate((laws, full, four)):
+            equal(max(delay(laws[p]) for p in choices),
+                  3*den+max(0, peak-3*low-k*(mid-low)))
+        # A positive gain on a single word would suffice to violate
+        # the bound even if arbitrary recoding were permitted.
+        for p in four:
+            for r, j, _, v in zip(*laws[p]):
+                equal(x*d*j <= min(mid*r+peak*v, mid*v+peak*r), True)
+        for a, third in [('V', 'VAZ'), ('B', 'BZA')]:
+            dest = laws['A'+a+'X']
+            plain = laws['A'+a+'B']
+            l = recode(laws['A'+a+'A'], '0132')
+            r = laws['A'+a+'Z']
+            t = recode(laws[third], '0313')
+            draw = [[F(x*(l[i][j]+r[i][j])+(d-2*x)*t[i][j], d)
+                     for j in range(4)] for i in range(4)]
+            equal(distance(dest, plain, den), q*(1-2*q)/4)
+            equal(distance(dest, draw, den), (1-q)**2*(1-2*q)/4)
+            rr, j, _, pp = (row[2] for row in dest)
+            reward = F(x*d*j-mid*rr-peak*pp, 4*max(peak, x*d)*den)
+            equal(reward, min(distance(dest, draw, den), distance(dest, plain, den)))
+    print('Transfer: 512 trees, 11 rates, binary payoffs and both sharp reconstructions')
+
+
 def inference(cols):
     first, broad, single, late, other = (cols[x] for x in ((2,5),(3,5),(4,5),(5,9),(6,9)))
     # Superset of feasible columns at any time. It forbids a specific balanced split.
@@ -429,6 +486,7 @@ def turns():
 if __name__ == '__main__':
     data = replay()
     records(data)
+    prices(data)
     inference(data)
     three_levels()
     quantum()

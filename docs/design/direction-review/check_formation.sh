@@ -54,7 +54,8 @@ for m in EncounterTrace EncounterRenewal EncounterChoice EncounterStart Encounte
     CarrierFrame CornerBound CornerReadout ComparisonOptimum CornerStrategies \
     StoredFrontier MeterAngle QuestionThreshold SingleCrossing CrossingWindow \
     LampOrder ProbePairs ProbeMenu FastMenu PeakLabels TwoErrors LampRecords \
-    KeepUses OneName PublicLottery; do
+    KeepUses OneName PublicLottery DelayDecision DelayPrices TransferError \
+    TurnRecord Replacement RecordCost LaterDecision; do
   review_module "$m"
 done
 echo 'Checked the selected origins, roles, measurements and returns.'
