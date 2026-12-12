@@ -65,7 +65,7 @@ private theorem reaches (h : Ready u b) (c : Cue) (n : Nat) :
     · exact Or.inl (success z k)
     · exact Or.inr (failed z k).2
 
-private theorem late (c : Cue) (b : Bool) (n : Nat) : n ≤ trial b c n := by
+theorem late (c : Cue) (b : Bool) (n : Nat) : n ≤ trial b c n := by
   induction n with
   | zero => exact Nat.le_refl _
   | succ n ih =>

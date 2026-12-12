@@ -41,14 +41,14 @@ theorem operational (x : History) (s : Nat) :
     · exact ⟨i,Nat.le_add_right _ _,p⟩
     · exact ⟨j,Nat.le_add_left _ _,q⟩
 
-private theorem gap {a b : Nat} (h : a ≤ b) : ∃ k, b = a+k := by
+theorem gap {a b : Nat} (h : a ≤ b) : ∃ k, b = a+k := by
   induction h with
   | refl => exact ⟨0,rfl⟩
   | step _ ih =>
     obtain ⟨k,rfl⟩ := ih
     exact ⟨k+1,rfl⟩
 
-private theorem evenStart (b : Bool) (c : Cue) (i : Nat) :
+theorem evenStart (b : Bool) (c : Cue) (i : Nat) :
     ∃ k, trial b c i = 2*k := by
   induction i with
   | zero => exact ⟨0,rfl⟩
@@ -67,32 +67,46 @@ private theorem mono (x : History) {a b : Nat} (h : a ≤ b) :
   | refl => exact Nat.le_refl _
   | step _ ih => exact Nat.le_trans ih (Nat.le_add_right _ _)
 
-private def dist (x : History) (t v : Nat) :=
-  changed (x t) (x v) + changed (x (t+1)) (x (v+1))
+open EncounterTrace (advance)
 
-private theorem triangle (x : History) (a b c : Nat) :
-    dist x a c ≤ dist x a b + dist x b c := by
-  have bit (s t u : State) : changed s u ≤ changed s t + changed t u := by
-    unfold changed
-    cases s 0 <;> cases t 0 <;> cases u 0 <;> decide
-  unfold dist
-  rw [Nat.add_add_add_comm (changed (x a) (x b))]
-  exact Nat.add_le_add (bit _ _ _) (bit _ _ _)
-
-private theorem path (x : History) (a n : Nat) :
-    changes x a + dist x a (a+2*n) ≤ changes x (a+2*n) := by
+theorem advanceEven (b : Bool) (n : Nat) : advance b (2*n) = b := by
   induction n with
-  | zero =>
-    change changes x a + dist x a a ≤ changes x a
-    unfold dist changed
-    cases x a 0 <;> cases x (a+1) 0 <;> exact Nat.le_refl _
+  | zero => rfl
   | succ n ih =>
-    rw [Nat.mul_succ,← Nat.add_assoc]
-    apply Nat.le_trans (Nat.add_le_add_left (triangle x a (a+2*n) _) _)
-    rw [← Nat.add_assoc]
-    apply Nat.le_trans (Nat.add_le_add_right ih _)
-    rw [changes,changes,Nat.add_assoc (changes x (a+2*n))]
-    exact Nat.le_refl _
+    rw [Nat.mul_succ]
+    change (!(!advance b (2*n))) = b
+    rw [ih]; cases b <;> rfl
+
+/-- Mismatch against the same alternating reference, even when
+the observer picks a new starting time of the opposite parity. -/
+private def mismatch (x : History) (i : Nat) (d : Bool) :=
+  (x i 0 != !d).toNat + (x (i+1) 0 != d).toNat
+
+theorem switchCost {x : History} {i : Nat} {b : Bool} (k : Nat)
+    (a : Good b (x i 0) (x (i+1) 0))
+    (e : Good (!advance b k) (x (i+k) 0) (x (i+k+1) 0)) :
+    changes x i + 2 ≤ changes x (i+k) := by
+  have path (n : Nat) :
+      changes x i + mismatch x (i+n) (advance b n) ≤ changes x (i+n) := by
+    induction n with
+    | zero =>
+      unfold mismatch
+      rw [Nat.add_zero,advance,a.1,a.2]
+      cases b <;> exact Nat.le_refl _
+    | succ n ih =>
+      have tri (t : Nat) (p : Bool) :
+          mismatch x (t+1) (!p) ≤ mismatch x t p + changed (x t) (x (t+2)) := by
+        unfold mismatch changed
+        cases x t 0 <;> cases x (t+1) 0 <;> cases x (t+2) 0 <;> cases p <;> decide
+      rw [Nat.add_succ,advance,changes]
+      apply Nat.le_trans (Nat.add_le_add_left (tri _ _) _)
+      rw [← Nat.add_assoc]
+      exact Nat.add_le_add_right ih _
+  have last : mismatch x (i+k) (advance b k) = 2 := by
+    unfold mismatch
+    rw [e.1,e.2]
+    cases advance b k <;> rfl
+  exact last ▸ path k
 
 private theorem twoChanges {x : History} {s d : Nat} (w : Both x s d) :
     changes x s + 2 ≤ changes x d := by
@@ -101,19 +115,21 @@ private theorem twoChanges {x : History} {s d : Nat} (w : Both x s d) :
     obtain ⟨k,e⟩ := evenStart b (signal x s) i
     rw [e] at le good
     exact ⟨k,le,good⟩
-  have ordered (p q : Nat) (le : p ≤ q) (hi : s+2*q ≤ d)
-      (sep : dist x (s+2*p) (s+2*q) = 2) : changes x s + 2 ≤ changes x d := by
+  have ordered (p q : Nat) (le : p ≤ q) (hi : s+2*q ≤ d) (b : Bool)
+      (a : Good b (x (s+2*p) 0) (x (s+2*p+1) 0))
+      (e : Good (!b) (x (s+2*q) 0) (x (s+2*q+1) 0)) : changes x s + 2 ≤ changes x d := by
     apply Nat.le_trans _ (mono x hi)
     apply Nat.le_trans (Nat.add_le_add_right (mono x (Nat.le_add_right s (2*p))) _)
-    apply Nat.le_trans (Nat.add_le_add_left (Nat.le_of_eq sep.symm) _)
     obtain ⟨r,rfl⟩ := gap le
-    rw [Nat.mul_add,← Nat.add_assoc]
-    exact path x (s+2*p) r
-  obtain ⟨i,li,a,b⟩ := pick false
-  obtain ⟨j,lj,c,e⟩ := pick true
+    rw [Nat.mul_add,← Nat.add_assoc] at e ⊢
+    apply switchCost (2*r) a
+    rw [advanceEven]
+    exact e
+  obtain ⟨i,li,a⟩ := pick false
+  obtain ⟨j,lj,c⟩ := pick true
   cases Nat.le_total i j with
-  | inl p => apply ordered i j p lj; unfold dist changed; rw [a,b,c,e]; rfl
-  | inr p => apply ordered j i p li; unfold dist changed; rw [a,b,c,e]; rfl
+  | inl p => exact ordered i j p lj false a c
+  | inr p => exact ordered j i p li true c a
 
 /-- Non-overlapping batches are included. Even letting the last pair
 of one batch double as the first of the next does not evade the bound. -/
@@ -195,8 +211,8 @@ private theorem sumStep (v : State) (is : List Int) (n : Nat) :
     · rw [if_neg (fun w => h (beq_iff_eq.mp w)),Nat.succ_add,Nat.zero_add] at same
       exact False.elim (Nat.ne_of_lt (Nat.lt_succ_of_le ih.1) same)
 
-theorem window {v : State} {is : List Int} {f : List Bool → Bool} {k d : Nat}
-    (h : Batches (readout v is f) k d) : 2*k ≤ 3*is.length := by
+theorem windowChanges (v : State) (is : List Int) (f : List Bool → Bool) (d : Nat) :
+    changes (readout v is f) d ≤ 3*is.length := by
   have count (n : Nat) : changes (readout v is f) n ≤ total v n is := by
     induction n with
     | zero => exact Nat.zero_le _
@@ -220,8 +236,14 @@ theorem window {v : State} {is : List Int} {f : List Bool → Bool} {k d : Nat}
     | cons i js ih =>
       rw [total,List.length_cons,Nat.mul_succ,Nat.add_comm (3*js.length)]
       exact Nat.add_le_add (LocalPeriod.unforced v i d) ih
-  exact Nat.le_trans (demand h) (Nat.le_trans (count d) (cap is))
+  exact Nat.le_trans (count d) (cap is)
 
+theorem window {v : State} {is : List Int} {f : List Bool → Bool} {k d : Nat}
+    (h : Batches (readout v is f) k d) : 2*k ≤ 3*is.length :=
+  Nat.le_trans (demand h) (windowChanges _ _ _ _)
+
+#print axioms switchCost
+#print axioms windowChanges
 #print axioms window
 
 /-! The SAME pulse that refutes the radius-four bound can supply this

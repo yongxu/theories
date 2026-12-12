@@ -253,14 +253,14 @@ def RightGate (s : Selector Q) :=
   ∀ (v : Device) (p : Bool), Ready v p → ∀ (w : Cue) (n : Nat),
     (replay s v w n).1.gates.2 = (run v w n).gates.2
 
-private theorem supplied (h : Ready u b) (w : Cue) (n : Nat) :
-    ∃ p, GateRepair.Supply (run u w n) p := by
+theorem supplied (h : Ready u b) (w : Cue) (n : Nat) :
+    GateRepair.Supply (run u w n) (EncounterTrace.advance b n) := by
   induction n with
-  | zero => exact ⟨b,h.1.1⟩
-  | succ n ih =>
-    obtain ⟨p,z⟩ := ih
+  | zero => exact h.1.1
+  | succ n z =>
+    let p := EncounterTrace.advance b n
     have k : Frame (run u w n) p (gatesAt (run u w n) p) := ⟨z,rfl⟩
-    refine ⟨!p,?_⟩
+    change GateRepair.Supply (run u w (n+1)) (!p)
     rw [run,GateRepair.tick]
     by_cases g : FixedContact.any (run u w n).gates = true
     · rw [if_pos g]
@@ -297,7 +297,8 @@ theorem gateIff (s : Selector Q) : RightGate s ↔ Explains s := by
     have next (t : Nat)
         (a : replay s v w t = (run v w t, memory s v w t)) :
         Agrees s (memory s v w t) (run v w t) (w t) := by
-      obtain ⟨b,stock⟩ := supplied z w t
+      let b := EncounterTrace.advance p t
+      have stock := supplied z w t
       have k := h v p z w (t+1)
       rw [replay,a,run] at k
       exact readoff s _ _ (b := b) (a := gatesAt (run v w t) b) ⟨stock,rfl⟩ k
@@ -376,7 +377,7 @@ private theorem blankSide {p : Paths} (h : Memory p none) (x sw : Bool) :
   · rfl
   · exact (direction (m := none) (p := (p.2,p.1)) ⟨h.2,h.1⟩ x).trans (direction h x).symm
 
-private theorem early {a : Bool} {m : Option Bool}
+theorem early {a : Bool} {m : Option Bool}
     (h : Form u b a none m) (side x : Bool) : exchanged u side x = GateRepair.tick u x := by
   obtain ⟨l,r⟩ := outlets h.1
   have same :
@@ -404,7 +405,7 @@ theorem tooSoon (h : Ready u b) (w : Cue) (side : Bool) :
   have z := (first h (w 0)).1
   exact ⟨early h _ _,early z _ _⟩
 
-private theorem flip {p : Paths} {d : Bool} (h : Memory p (some d)) (y : Bool) :
+theorem flip {p : Paths} {d : Bool} (h : Memory p (some d)) (y : Bool) :
     choose (p.2,p.1) y = !d := by
   have rev : Memory (p.2,p.1) (some (!d)) := by cases d <;> exact ⟨h.2,h.1⟩
   exact direction rev y

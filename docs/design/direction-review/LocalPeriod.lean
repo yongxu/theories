@@ -391,18 +391,21 @@ private theorem twoR (i : Int) : i + 2 = i + 1 + 1 := by
     | zero => rfl
     | succ m => cases m <;> rfl
 
+theorem recenter (s : State) (i j : Int) :
+    around i (step s) j = step (around i s) j := by
+  unfold around
+  unfold step
+  dsimp only
+  rw [twoL (offset i j),twoL j,twoR (offset i j),twoR j,
+    unitL,unitL,unitR,unitR,unitR]
+
 theorem unforced (s : State) (i : Int) (n : Nat) :
     changes (fun t => around i (evolve s t)) n ≤ 3 := by
   apply three
   intro t
   apply allAt
   intro j
-  unfold around
-  rw [evolve]
-  unfold step
-  dsimp only
-  rw [twoL (offset i j),twoL j,twoR (offset i j),twoR j,
-    unitL,unitL,unitR,unitR,unitR]
+  exact recenter (evolve s t) i j
 
 #print axioms three
 #print axioms unforced
