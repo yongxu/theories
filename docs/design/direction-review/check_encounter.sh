@@ -2,8 +2,8 @@
 # Focused checks. The optional joint proof lives next to its assumptions in the note.
 set -euo pipefail
 case "$*" in
-  ""|--with-shock) ;;
-  *) echo "usage: $0 [--with-shock]" >&2; exit 2 ;;
+  ""|--with-shock|--with-start) ;;
+  *) echo "usage: $0 [--with-shock | --with-start]" >&2; exit 2 ;;
 esac
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../.." && pwd)
@@ -13,6 +13,9 @@ mkdir -p "$tmp/WenBridges/Export" "$tmp/reports"
 cp "$root/wen/bridges/export/NativeCorpus.lean" "$tmp/WenBridges/Export/"
 cp "$root/wen/bridges"/{Common,ExactSummaryIffFibers}.lean "$tmp/WenBridges/"
 cp "$here"/{EncounterTrace,EncounterRenewal,EncounterChoice}.lean "$tmp/"
+if [[ "$*" == --with-start ]]; then
+  cp "$here"/{EncounterStart,EncounterCost,EncounterSuccession,EncounterBreak}.lean "$tmp/"
+fi
 if [[ "$*" == --with-shock ]]; then
   cp "$here"/{TwoSeeds,SharedShock,ShockFromWen}.lean "$tmp/"
   awk '/^```lean$/ {take=1; next} /^```$/ {take=0} take' \
@@ -39,6 +42,12 @@ grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$tmp/WenBridges/ExactS
 check_module EncounterTrace 10
 check_module EncounterRenewal 8
 check_module EncounterChoice 9
+if [[ "$*" == --with-start ]]; then
+  check_module EncounterStart 3
+  check_module EncounterCost 3
+  check_module EncounterSuccession 7
+  check_module EncounterBreak 6
+fi
 if [[ "$*" == --with-shock ]]; then
   check_module TwoSeeds 1
   check_module SharedShock 7
