@@ -27,11 +27,17 @@ def kernel(device, h, direction):
         yield r, s, F(5 + device.a5 * r * h * x + 3 * s * h * y + device.c5 * r * s, 20)
 
 
-def run(device, plan):
+def run(device, plan, idle=None):
     states = {((), 1): 1 - device.flip, ((), -1): device.flip}
     for action in plan:
         following = defaultdict(F)
         for (trail, h), mass in states.items():
+            if action == "等":
+                down, up = idle
+                flip = down if h == 1 else up
+                following[trail, h] += mass * (1 - flip)
+                following[trail, -h] += mass * flip
+                continue
             if action in DIRECTIONS:
                 direction = DIRECTIONS[action]
             else:
@@ -47,6 +53,14 @@ def run(device, plan):
 
 def positive(law, index):
     return sum(p for trail, p in law.items() if trail[index] == 1)
+
+
+def waiting():
+    """North then east. Only the second paper counts, without postselection."""
+    for name, rates in (("对称", (F(1, 4), F(1, 4))), ("偏正", (F(0), F(1, 2)))):
+        for plan in ("北东", "北等东"):
+            a, b = (positive(run(d, plan, rates)[0], 1) for d in SWITCH)
+            yield name, plan, a, b
 
 
 def check():
@@ -78,6 +92,11 @@ def check():
     assert sum(original.values()) == sum(encoded.values()) == F(1, 2)
     assert (original[1, 1], encoded[1, 1]) == (F(1, 5), F(7, 40))
     print("换编码后 24 种接法的纸条串同分布。只送北一次，末开关为正的概率分别为 4/5 和 13/20。")
+    assert [(a, b) for _, _, a, b in waiting()] == [
+        (F(14, 25), F(14, 25)), (F(53, 100), F(53, 100)),
+        (F(14, 25), F(14, 25)), (F(29, 50), F(63, 100)),
+    ]
+    print("北后送东的两种空拍对照通过。")
 
 
 def table(title, rows, names):
@@ -111,6 +130,10 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["--check"]:
         check()
+    elif args == ["--wait"]:
+        print("只数第二张报正。对称时两向各以 1/4 翻转，偏正时只有负以 1/2 转正。")
+        for name, plan, a, b in waiting():
+            print(f"{name}  {plan}    原表 {a}    编码表 {b}    差 {b - a}")
     elif args[:1] == ["--switch"]:
         play("".join(args[1:]) or "北", switch=True)
     else:
