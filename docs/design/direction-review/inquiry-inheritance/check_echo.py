@@ -42,7 +42,7 @@ def run(cache, formal, out, reuse):
                         str(out / rel)], cwd=ROOT / "formal", env=env, check=True)
     for name, folder in (("LateRead", LATE), ("Residual", HERE), ("PairEcho", HERE),
                          ("Worth", HERE), ("TwoQuestions", HERE), ("HalfWord", HERE),
-                         ("Stake", HERE), ("Recall", HERE)):
+                         ("Stake", HERE), ("Recall", HERE), ("Evidence", HERE)):
         src = folder / f"{name}.lean"
         if reuse and name == "LateRead":
             require(src.read_bytes() == (reuse / src.name).read_bytes(), f"Source mismatch: {name}")
