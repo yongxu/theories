@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1-}" in
+  build|env|test|exe|lean|serve)
+    if [ ! -e .lake/packages ] && command -v python3 >/dev/null 2>&1; then
+      python3 -B scripts/seed_lean_packages.py
+    fi ;;
+esac
+exec lake "$@"

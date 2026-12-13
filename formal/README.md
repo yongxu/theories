@@ -8,7 +8,7 @@ Start with one [research question](../docs/design/direction-review/README.md). W
 4. [ProbeCycle](Dao/Core/ProbeCycle.lean) shows how one intervention creates a recurring observation. [ProbeControl](Dao/Analysis/ProbeControl.lean) uses [ActionValue](Dao/Analysis/ActionValue.lean) to price exact completion under noisy reporting. [ReadBudget](Dao/Analysis/ReadBudget.lean) solves a finite sequence of decisions with paid queries and replenishment.
 5. The [three-placement experiment](../docs/design/direction-review/WHICH-QUESTION-2026-12-12.zh.md#result) derives payoffs from these trajectories. It separates the deadline for one writer from a distributed construction and proves when repeated draws preserve the entire orbit.
 
-From `formal/`, run `lake build Dao.Core.RepairEvidence Dao.Analysis.ProbeControl Dao.Analysis.ReadBudget` to check these examples. The model fixes the clock, messages, allowed damage and goal. The emergence of readers and their goals remains open.
+From `formal/`, run `./lakew build Dao.Core.RepairEvidence Dao.Analysis.ProbeControl Dao.Analysis.ReadBudget` to check these examples. The model fixes the clock, messages, allowed damage and goal. The emergence of readers and their goals remains open.
 
 **Who this is for:** An external researcher with `formal/` and [`../THEWAY.md`](../THEWAY.md) should be able to extract within 10 minutes:
 1. the core formalized theorems and their exact mathematical hypotheses,
@@ -25,12 +25,27 @@ Run from the repository root:
 ```bash
 # Per change: the architecture audit and the module you touched
 python3 -B formal/scripts/check_architecture.py
-cd formal && lake build Dao.<Rank>.<Module>
+./formal/lakew build Dao.<Rank>.<Module>
 
 # End of a big phase, or before a push or release: everything, once
-cd formal/core-isolated && lake build
-cd formal && lake build && lake test
+(cd formal/core-isolated && lake build)
+./formal/lakew build && ./formal/lakew test
 ```
+
+### Worktree dependencies
+
+Use `./formal/lakew` from the repository root or `./lakew` inside `formal/`.
+The wrapper runs Lake from `formal/`. On macOS, the first `build`, `env`,
+`test`, `exe`, `lean` or `serve` in a linked checkout can reuse the primary
+checkout's `.lake/packages` via APFS copy-on-write clones. Files start with
+shared storage and writes stay local. Project output in `.lake/build` stays
+private. Directory size tools can count the shared blocks more than once.
+
+Reuse requires matching toolchain, lakefile, manifest and clean pinned Git
+dependencies on the same volume. Existing package directories are left to
+Lake. If cloning is unavailable, Lake runs normally and may download dependencies.
+Plain `lake` bypasses initialization. The independent `core-isolated` build
+needs no Mathlib.
 
 The full build is thousands of jobs; which checks a change needs is set in [`AGENTS.md`](../AGENTS.md) rule 6.
 
@@ -150,4 +165,4 @@ In [this model](Dao/Alignment/ProjectedReport.lean) the reader sees an orthogona
 | We can choose the recording rules. | By [designIff](Dao/Alignment/ProjectedReport.lean#L322), the optimum is zero with protection. With a write path it is `‖v − Pv‖₂` even for arbitrary initial records. For unit directions `u, v`, if `‖Pu‖₂ + ε < abs(⟨u,v⟩)`, [the budget is feasible exactly with protection](Dao/Alignment/Mechanistic.lean#L530). |
 | `Pu = 0` for a unit direction `u`. | With a write path the overlap `abs(⟨u,v⟩)` is a lower bound on error. [Equality](Dao/Alignment/Mechanistic.lean#L560) requires precisely `Pv = v − ⟨v,u⟩u`. This constrains the action of `P` on this `v` only. |
 
-Run `lake build Dao.Alignment.Mechanistic` from this directory. The supplied coordinates, query, copying rules and permission to write are modelling choices. The proof does not establish how an actual reader learned those rules or whether a real process respects them.
+Run `./lakew build Dao.Alignment.Mechanistic` from this directory. The supplied coordinates, query, copying rules and permission to write are modelling choices. The proof does not establish how an actual reader learned those rules or whether a real process respects them.
