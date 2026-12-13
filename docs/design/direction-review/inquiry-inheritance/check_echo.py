@@ -1,4 +1,4 @@
-"""Check PairEcho against the local contact-readout replay and locked Mathlib.
+"""Check measurement, learning, question value and exposure against the local contact-readout replay and locked Mathlib.
 
 Use a trusted --build directory from contact-readout/check.py --save.
 The checker compares sources beside reused project objects. Only pass
@@ -27,9 +27,21 @@ def run(cache, formal, out, reuse):
         rel = Path("Dao/Core") / f"{name}.lean"
         require((cache / rel).read_bytes() == (ROOT / "formal" / rel).read_bytes(), str(rel))
         require((cache / rel.with_suffix(".olean")).is_file(), f"Missing object for {rel}")
+    rel = Path("ProbabilityCore/FiniteProbKrylov.lean")
+    raw = subprocess.check_output(["git", "show", base["ARCHIVE"] + "/probability-core/" +
+                                   rel.as_posix()], cwd=ROOT)
+    if (cache / rel).is_file() and (cache / rel.with_suffix(".olean")).is_file():
+        require((cache / rel).read_bytes() == raw, "Archive probability source mismatch")
+    else:
+        (out / rel).parent.mkdir(parents=True, exist_ok=True)
+        (out / rel).write_bytes(raw)
     search = os.pathsep.join(map(str, (out, cache, *libs)))
     env = dict(os.environ, LEAN_PATH=search, LEAN_NUM_THREADS="1")
-    for name, folder in (("LateRead", LATE), ("Residual", HERE), ("PairEcho", HERE)):
+    if (out / rel).is_file():
+        subprocess.run(["lean", "-j1", "-R", str(out), "-o", str(out / rel.with_suffix(".olean")),
+                        str(out / rel)], cwd=ROOT / "formal", env=env, check=True)
+    for name, folder in (("LateRead", LATE), ("Residual", HERE), ("PairEcho", HERE),
+                         ("Worth", HERE), ("Stake", HERE)):
         src = folder / f"{name}.lean"
         if reuse and name == "LateRead":
             require(src.read_bytes() == (reuse / src.name).read_bytes(), f"Source mismatch: {name}")
@@ -43,7 +55,7 @@ def run(cache, formal, out, reuse):
         require(result.returncode == 0 and "sorryAx" not in result.stdout, result.stdout)
         if name == "LateRead":
             base["audit"](name, result.stdout, late["CHECKS"])
-        if name in ("Residual", "PairEcho"):
+        else:
             names = re.findall(r"^theorem (\w+)", src.read_text(), re.M)
             require(names, f"No {name} theorem found")
             lines = base["audit"](name, result.stdout, {name: (name, " ".join(names))})
