@@ -47,7 +47,7 @@ for m in WenBridges/Export/NativeCorpus WenBridges/Common WenBridges/ExactSummar
   check_component "$m" "$work"
 done
 grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$work/WenBridges/ExactSummaryIffFibers.log"
-for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss ProtectAfterLoss; do
+for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss ProtectAfterLoss EncounterTrace EncounterRenewal; do
   check_component "$m" "$notes"
 done
 
@@ -73,6 +73,9 @@ check_results LaterNotice erasure replayed charged threshold linked recordIff lo
 check_results ActingNames second reached reads three
 check_results Retest observed sufficientIff late unavoidable upper
 check_results RetestPrice:Retest turn bitIff advance cost retestIff sameVisit nowIff
+check_results LivingRecord written quiet hidden restore again last collapse beforeMatters
+check_results ReturnVisit localRead lost criterion
+check_results KeptAfterLoss startEq reports supply threshold localAnswer divergence
 check_component Connections "$here"
 cat "$work/Connections.log"
 echo "$checked named results checked"
