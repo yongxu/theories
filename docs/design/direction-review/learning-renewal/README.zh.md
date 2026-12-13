@@ -163,6 +163,6 @@ bash check.sh
 
 再问[一次试行怎样教会人读懂另一件事](REFERENCE.zh.md)，运行 `bash check.sh --reference`。这条命令包含前面的检验，还把旧档读者、目的形成和主干的后续操作接起来，另查 57 项，共 103 项。[容许有新记号时还能知道什么](REFERENCE.zh.md#open)见 [Reference](Reference.lean) 的 `answer` 和 `survivesNewMark`。[什么时候可以不再试](REFERENCE.zh.md#ask-again)见 [NextTrial](NextTrial.lean) 的 `needsMore` 与 `savedTrial`。
 
-[同一场约定怎样既起作用又被改变](TWO-READINGS.zh.md#admission)另用 `bash check.sh --readings`。这项检验单独重编准入与拆词所用的旧证、主干和本目录六个模块，核查 41 条公开定理，其中 22 条来自已有的 `LaterChoice` 与 `Reference`。
+[同一场约定怎样既起作用又被改变](TWO-READINGS.zh.md#admission)与[离场后谁还能参与评议](TWO-READINGS.zh.md#after-departure)用 `bash check.sh --readings`。这项检验单独重编准入与拆词所用的旧证、主干和本目录七个模块，核查 45 条公开定理，其中 22 条来自已有的 `LaterChoice` 与 `Reference`。
 
 [事前判断及追加次序](QUESTIONS.zh.md) · [另一路 PC1 的噪声、估计和交接](../../../../empirical/synthetic/paid-concepts/PROTOCOL.zh.md) · [旧反馈研究的正反结果](../LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md#evidence)

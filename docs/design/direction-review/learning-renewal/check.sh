@@ -87,7 +87,7 @@ if [[ $1 == --readings ]]; then
   for m in Probability ActionValue; do compile_module "$PWD" "Dao/Analysis/$m"; done
   for m in InformationGap DecisionSufficiency; do compile_module "$here/.." "$m"; done
   compile_module "$here/../learned-review" LearnedWords
-  modules=(LaterChoice Reference TwoReadings Admission ShortContext LearnedUse)
+  modules=(LaterChoice Reference TwoReadings Admission AdmissionReach ShortContext LearnedUse)
 fi
 
 count=0
