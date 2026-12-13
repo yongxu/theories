@@ -97,6 +97,36 @@ def stops(s, law, k, reason="empty"):
     return last
 
 
+def second_use(states):
+    """Read two historical records. No change to the original learner or fees."""
+    first = states[1].kits[1].record
+    second = states[2].kits[0].record
+    old, new = ([list(mask) for mask, _ in rule] for rule in (first, second))
+    x, _ = states[1].medium.contact(1)
+    check(value(first, x, (0, 1, 3)) != value(second, x, (0, 1, 3)),
+          "positive at both contacts does not preserve the amount")
+
+    # A different user asks if input 4 could be released while retaining
+    # *some* response. The proposal only receives the first, stripped record.
+    def offer(record, available):
+        remaining = set(available) - {4}
+        return any(set(s) <= remaining for s in record)
+
+    def actual(available):
+        kept = tuple(i for i in available if i != 4)
+        return states[1].medium.feedback(x, kept, Q(0)) > 0
+
+    for available, ok in [((0, 1, 3, 4, 5, 6), True), ((7, 1, 3, 4, 5, 6), False)]:
+        check(offer(old, available) == actual(available) == ok, "release input 4")
+    check(not offer([s for s in old if s != [0, 1]], (0, 1, 3, 4, 5, 6)),
+          "one missing trace changes the offer")
+    changed = (0, 1, 4, 5, 6)
+    check(offer(old, changed) and not actual(changed), "withdraw the guarantee")
+    reversed_case = (0, 3, 4, 5, 6)
+    check(not offer(old, reversed_case) and actual(reversed_case), "missed release")
+    return old, new
+
+
 def run():
     identify()
     states, base, _ = walk(start(), Conditions(), 79)
@@ -142,10 +172,12 @@ def run():
         check(walk(start(initial, drift=drift), good, 90)[2] is None, "capped")
         stops(start(1000, drift=drift), replace(good, capacity=cap-1), k)
 
-    # These declarations are compiled, linking the actual visit prices to
-    # the input lists in the proofs. They do not verify Python semantics.
+    # Link actual prices and learned supports to Lean, without assuming
+    # that compilation verifies the semantics of the entire simulator.
+    earlier, later = second_use(states)
     return f"""import Changing
 import Ledger
+import OtherUse
 open Ledger
 example : Linked.prefix = {bills[:19]} := by decide
 example : Linked.cycle = {bills[19:22]} := by decide
@@ -155,6 +187,13 @@ example : Changing.early = {moving[4:10]} := by decide
 example : [price .cold, price .first, price .second, price .third] =
     {[p for p, _ in base[:4]]} := by decide
 example : price .masked = {unguided[0][0]} := by decide
+open OtherUse
+example : covers [1, 3] {earlier} {later} = true := by decide
+example : covers [1, 3] {later} {earlier} = true := by decide
+example : covers [] {earlier} {later} = false := by decide
+example : covers [] {later} {earlier} = false := by decide
+example : responds {earlier} [0, 1] = true ∧ responds {earlier} [0, 3] = false ∧
+    responds {later} [0, 1] = false ∧ responds {later} [0, 3] = true := by decide
 """
 
 

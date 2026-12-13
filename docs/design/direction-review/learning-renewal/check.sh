@@ -6,7 +6,7 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/learning-renewal.XXXXXXXX")
 trap 'rm -r -- "$tmp"' EXIT
 export LEAN_PATH="$tmp" LEAN_NUM_THREADS=1
 python3 -B -O "$here/check.py" "$tmp/Receipts.lean"
-for m in Ledger Support Linked Changing Price Battery Receipts; do
+for m in Ledger Support OtherUse Linked Changing Price Battery Receipts; do
   src=$here
   if [[ "$m" == Price ]]; then src=../empirical/synthetic/paid-concepts; fi
   if [[ "$m" == Receipts ]]; then src=$tmp; fi
@@ -16,8 +16,8 @@ for m in Ledger Support Linked Changing Price Battery Receipts; do
   fi
   if [[ "$m" != Receipts && "$m" != Price ]]; then
     expected=3
-    if [[ "$m" == Battery ]]; then expected=4; fi
+    if [[ "$m" == Battery || "$m" == OtherUse ]]; then expected=4; fi
     test "$(grep -cE '(does not depend on any axioms|depends on axioms:)' "$tmp/$m.log")" = "$expected"
   fi
 done
-echo 'Checked 16 declarations and 7 price comparisons.'
+echo 'Checked 20 declarations, 7 price comparisons and 5 transfer checks.'
