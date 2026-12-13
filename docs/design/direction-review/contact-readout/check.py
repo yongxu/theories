@@ -18,6 +18,7 @@ ARCHIVE = "archive/v1-final:experiments/integrated-correction/general-framework/
 CHECKS = {
     "Phases": 4, "ContactEcho": 6, "RepairVisit": 8, "BitLimit": 4,
     "FixedRead": 1, "ContactRepair": 7, "EntryOutcome": 5, "ContactEntry": 4,
+    "AfterShield": 3,
 }
 # srcDir entries for these imports in the archived lakefile.toml.
 DIRS = {
