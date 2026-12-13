@@ -6,6 +6,8 @@
 
 这套合成检验给定了主体、读数、正负测量、可用的算符和费用。它让程序的内容和再次开口的能力一起改变。[四次冻结及其后的续走](../../../../empirical/synthetic/inquiry-inheritance/README.zh.md)保留了所有失败，不能据此推出生命由物理规律自发形成，或自然语言已经发生。
 
+[换成三结果测量](METERS.zh.md)以后，双方各看自己的完整读数都不能辨认共同关系。但[各自在输入中学到的稳定结构](../../../../empirical/synthetic/inquiry-inheritance/forms/README.zh.md)能使同样的共同证据更有用。这组另取起点，给定测量费和初始余额。
+
 ## 怎样认定新认识
 
 | 要分开的解释 | 数学接点 | 撤掉一项会怎样 |
@@ -44,6 +46,8 @@ $$
 
 反过来，先固定任一单个二值测量，再容许整个赤道作为制备，有一对相反的相位让这个测量给出相同分布。对等权两态的三项概率预报，任意据此解码的平均超额 Brier 损失至少为 $k^2/8$，按三项平方和计。保留率 $k=0$ 时一切制备同答。换着问两道不同的二值题也能取齐信息。固定仪器的限制不能套到任意编码、已知有限表上挑仪器或多份样品。前述 128 对使用的是两侧符号合成试验，未拿到这里的概率表。
 
+[仪器按表选择、有限次读数的损失与双侧对齐的界](METERS.zh.md)把这里的完整分布问题推到有限次使用。
+
 ## 从哪里重放
 
 在仓库根目录执行。先备好本仓锁定的 Lean、Mathlib 编译缓存和本地 `archive/v1-final`。若使用另一工作树已有的同版缓存，把 `formal` 换成该路径。接触证明只需建一次。已有可信的构建可替换 `$tmp/contact`，脚本会逐份对源码。
@@ -59,9 +63,11 @@ python3 -B "$d/contact-readout/check.py" --formal "$formal" --save "$tmp/contact
 python3 -B "$f/check_echo.py" --formal "$formal" --build "$tmp/contact"
 python3 -B "$f/check_three.py" --formal "$formal" --build "$tmp/contact"
 PYTHON=python3 bash empirical/synthetic/inquiry-inheritance/check.sh --audit
+PYTHON=python3 bash empirical/synthetic/inquiry-inheritance/alignment/check.sh --audit
+PYTHON=python3 bash empirical/synthetic/inquiry-inheritance/forms/check.sh --audit
 ```
 
-此处 14 个模块共 197 项显式公开定理。核对公理依赖，Inquiry 只许 `propext` 和 `Quot.sound`，其余至多再用 `Classical.choice`。另有按账生成的四个短见证和一个长见证。Lean 核验输入的整数序列与数学断言，文件解析、数值拟合、伪随机生成和独立解释器由[聚焦重放](../../../../empirical/synthetic/inquiry-inheritance/README.zh.md#check)覆盖。可另查《文》导出。
+首批 14 个模块共 197 项显式公开定理。后续增加 7 个模块 64 项。核对公理依赖，Inquiry 只许 `propext` 和 `Quot.sound`，其余至多再用 `Classical.choice`。另有按账生成的四个短见证和一个长见证。Lean 核验输入的整数序列与数学断言，文件解析、数值拟合、伪随机生成和独立解释器由[聚焦重放](../../../../empirical/synthetic/inquiry-inheritance/README.zh.md#check)覆盖。可另查《文》导出。
 
 ```sh
 CARGO_BUILD_JOBS=1 CARGO_TARGET_DIR="$tmp/target" WEN_NATIVE_EXPORT_PATH="$tmp/native.lean" \
