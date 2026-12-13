@@ -84,6 +84,10 @@ class Conditions:
     link: bool = False
     consult: bool = True
     guard: bool = False
+    capacity: int | None = None
+
+    def carry(self, amount: int) -> int:
+        return amount if self.capacity is None else min(amount, self.capacity)
 
 
 @dataclass(frozen=True)
@@ -94,6 +98,7 @@ class Event:
     site: int
     received: int = 0
     rebuilt: int = 0
+    overflow: int = 0
 
 
 def start(balance: int = 51, both: bool = False, drift: bool = False) -> State:
@@ -110,15 +115,15 @@ def allocate(kit: Kit, learned: Formula, n: int, available: int,
     essential = 2 + len(learned)
     if law.guard and not kit.regions:
         cold = 2 + n * len(learned)
-        if available - essential - len(regions) < cold:
+        if law.carry(available - essential - len(regions)) < cold:
             regions = ()
     return essential + len(regions), regions
 
 
 def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, ...]]:
     """Both choices see the same field. Old kits expire on use."""
-    if law.yield_per_site < 0:
-        raise ValueError("negative yield")
+    if law.yield_per_site < 0 or (law.capacity is not None and law.capacity < 0):
+        raise ValueError("negative yield or capacity")
     events = []
     taken = set()
     kits: list[Kit | None] = [None, None]
@@ -142,8 +147,9 @@ def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, 
         available = a.remaining + income
         fee, regions = allocate(kit, a.learned, len(x), available, law)
         if law.material and available >= fee:
-            kits[1 - i] = Kit(available - fee, a.learned, regions)
-            events.append(Event(i, a, "rebuilt", site, income, fee))
+            balance = law.carry(available - fee)
+            kits[1 - i] = Kit(balance, a.learned, regions)
+            events.append(Event(i, a, "rebuilt", site, income, fee, available - fee - balance))
         else:
             status = "no material" if not law.material else "unpaid"
             events.append(Event(i, a, status, site, income))

@@ -77,7 +77,9 @@ def walk(s, law, n):
         check(e.site in s.field and t.field == WORK[1 - s.phase], "regenerated supply")
         check(e.status == "rebuilt" and a.ready and a.log[0].error != 0, "real error")
         check(a.learned == s.medium.terms() == nxt.record, "new formula")
-        check(nxt.balance + e.rebuilt == a.remaining + e.received, "handoff")
+        check(nxt.balance + e.rebuilt + e.overflow == a.remaining + e.received, "handoff")
+        if law.capacity is not None:
+            check(nxt.balance <= law.capacity, "capacity")
         check(e.rebuilt == 5 + len(nxt.regions), "copies billed")
         check(t.medium != s.medium and t.kits[e.side] is None, "drive and retire")
         if s.medium.drift:
@@ -134,6 +136,11 @@ def run():
     _, moving, last = walk(start(108, drift=True), guarded, 40)
     check(last is None, "no repeated inputs")
     stops(start(107, drift=True), guarded, 10)
+    # PC1 clipping is applied after fees, never to the initial endowment.
+    for drift, initial, cap, k in [(False, 96, 67, 19), (True, 108, 79, 10)]:
+        good = replace(guarded, capacity=cap)
+        check(walk(start(initial, drift=drift), good, 90)[2] is None, "capped")
+        stops(start(1000, drift=drift), replace(good, capacity=cap-1), k)
 
     # These declarations are compiled, linking the actual visit prices to
     # the input lists in the proofs. They do not verify Python semantics.
@@ -142,6 +149,7 @@ import Ledger
 open Ledger
 example : Linked.prefix = {bills[:19]} := by decide
 example : Linked.cycle = {bills[19:22]} := by decide
+example : Linked.need 30 17 Linked.prefix = 66 := by decide
 example : Changing.opening = {moving[:4]} := by decide
 example : Changing.early = {moving[4:10]} := by decide
 example : [price .cold, price .first, price .second, price .third] =
