@@ -26,10 +26,10 @@ mkdir -p "$temp/Dao/Core"
 for m in Meta Arithmetic Unfolding Observation; do
   lean -j1 -o "$temp/Dao/Core/$m.olean" "Dao/Core/$m.lean"
 done
-for m in EntryRecord PendingEntry; do
+for m in EntryRecord PendingEntry BeforeDelivery; do
   lean -j1 -DwarningAsError=true -R "$here" -o "$temp/$m.olean" "$here/$m.lean"
 done
-lean -j1 -DwarningAsError=true "$here/AfterLoss.lean" > "$temp/after.log" 2>&1 ||
+lean -j1 -DwarningAsError=true -R "$here" -o "$temp/AfterLoss.olean" "$here/AfterLoss.lean" > "$temp/after.log" 2>&1 ||
   { cat "$temp/after.log"; exit 1; }
 cat "$temp/after.log"
 for name in history question trial distinguishes price deadline passes learned blind policy \
@@ -37,3 +37,21 @@ for name in history question trial distinguishes price deadline passes learned b
   grep -Eq "^'AfterLoss\\.$name' (does not depend on any axioms|depends on axioms: \\[(propext|Classical\\.choice|Quot\\.sound)(, (propext|Classical\\.choice|Quot\\.sound))*\\])$" "$temp/after.log"
 done
 test "$(wc -l < "$temp/after.log")" -eq 20
+
+lean -j1 -DwarningAsError=true -R "$here" "$here/ProtectAfterLoss.lean" > "$temp/protect.log" 2>&1 ||
+  { cat "$temp/protect.log"; exit 1; }
+cat "$temp/protect.log"
+cat > "$temp/expected" <<'END'
+'ProtectAfterLoss.permanent' depends on axioms: [propext, Quot.sound]
+'ProtectAfterLoss.silentIff' depends on axioms: [propext, Quot.sound]
+'ProtectAfterLoss.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectAfterLoss.shelterWorks' depends on axioms: [propext, Quot.sound]
+'ProtectAfterLoss.entryIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectAfterLoss.learnIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectAfterLoss.forcedWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProtectAfterLoss.oracleControl' depends on axioms: [propext, Quot.sound]
+'ProtectAfterLoss.newVoice' does not depend on any axioms
+'ProtectAfterLoss.dangerOnly' does not depend on any axioms
+'ProtectAfterLoss.earlyBit' depends on axioms: [propext, Quot.sound]
+END
+diff -u "$temp/expected" "$temp/protect.log"

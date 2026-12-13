@@ -109,7 +109,7 @@ private theorem spend {x y : ProcState} {op : ProcOp} (h : execStep x op = some 
     subst y
     exact ⟨Nat.le_refl _, Nat.le_refl _⟩
 
-private theorem costs {x z : ProcState} {ops : List ProcOp} (h : runOps x ops = some z) :
+theorem costs {x z : ProcState} {ops : List ProcOp} (h : runOps x ops = some z) :
     z.reserve ≤ x.reserve - ops.length ∧ z.stepsLeft ≤ x.stepsLeft - ops.length := by
   have path := runOps_implies_reachable h
   clear h
