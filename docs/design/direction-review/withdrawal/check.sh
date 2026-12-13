@@ -2,9 +2,10 @@
 # Rebuild just this argument, including checked-in Wen and the archived controller.
 set -euo pipefail
 case "${1-}" in
-  '') sensor=0 ;;
-  --sensor) sensor=1 ;;
-  *) echo "usage: bash check.sh [--sensor]" >&2; exit 2 ;;
+  '') supply=0 sensor=0 ;;
+  --supply) supply=1 sensor=0 ;;
+  --sensor) supply=1 sensor=1 ;;
+  *) echo "usage: bash check.sh [--supply|--sensor]" >&2; exit 2 ;;
 esac
 test "$#" -le 1
 here=$(cd "$(dirname "$0")" && pwd)
@@ -92,6 +93,21 @@ check_results AnotherReader run control reads cost exclusion noBit crossed
 check_component Connections "$here"
 cat "$work/Connections.log"
 
+if [[ $supply == 1 ]]; then
+  for m in ReturnSupport PlacementTable OtherWrite SignalDeadline DistributedReturn \
+           FocusHandoff JointTrace WorkReserve FixedContact; do
+    check_component "$m" "$notes"
+  done
+  check_results SharedLamp drawn visible together quiet written sends beforeWrite splitRead contact
+  check_results SharedVisits localRead charged front peel stop memory
+  check_results SupplyTrace loss refill wear witness exhausted shared criterion
+  check_results SharedHandoff entry threshold previous gone casesAtTurn
+  check_results LastPulse same stepSeen intact used unified unchanged reads paid collision necessary
+  check_results SuppliedPatch sent early single receipts samePrice reports two contrast
+  check_component SupplyConnections "$here"
+  cat "$work/SupplyConnections.log"
+fi
+
 # Opt-in because this strand also imports the historical quantum modules.
 if [[ $sensor == 1 ]]; then
   # Reuse the physical strand's import graph, source checks and axiom audit
@@ -122,6 +138,7 @@ PY
   check_results ReturnSensor used valid reduction realized trueRecord tight spare reversal
   check_results AccuracyFloor observed floorIff upper attained landmarks
   check_results ReaderLimit trade withoutSignal coincide restored split
+  check_results SuppliedLimit sameSource sameSwitch budget holds depleted upper attained exampleAtHalf
   check_component SensorConnections "$here"
   cat "$work/SensorConnections.log"
 fi
