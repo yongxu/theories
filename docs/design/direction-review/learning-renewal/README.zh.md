@@ -161,4 +161,6 @@ bash check.sh
 
 要把两份交付和十月习得目的的原件也接上，运行 `bash check.sh --choice`。另需本地 Git 含 `archive/v1-final` 对应的提交，以及 `formal/.lake/packages` 下与仓库版本一致的 Mathlib 编译缓存。它先核上面的原例，再编译五份新证明，逐名查 46 项公开定理的公理输出。临时文件留在独立目录，退出时收回。
 
+再问[一次试行怎样教会人读懂另一件事](REFERENCE.zh.md)，运行 `bash check.sh --reference`。这条命令包含前面的检验，还把旧档读者、目的形成和主干的后续操作接起来，另查 57 项，共 103 项。[容许有新记号时还能知道什么](REFERENCE.zh.md#open)见 [Reference](Reference.lean) 的 `answer` 和 `survivesNewMark`。[什么时候可以不再试](REFERENCE.zh.md#ask-again)见 [NextTrial](NextTrial.lean) 的 `needsMore` 与 `savedTrial`。
+
 [事前判断及追加次序](QUESTIONS.zh.md) · [另一路 PC1 的噪声、估计和交接](../../../../empirical/synthetic/paid-concepts/PROTOCOL.zh.md) · [旧反馈研究的正反结果](../LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md#evidence)

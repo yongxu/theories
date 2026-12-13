@@ -2,8 +2,8 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here/../../../../formal"
-if (( $# > 1 )) || [[ $# == 1 && "${1:-}" != --choice ]]; then
-  echo "usage: bash check.sh [--choice]" >&2
+if (( $# > 1 )) || [[ $# == 1 && "$1" != --choice && "$1" != --reference ]]; then
+  echo "usage: bash check.sh [--choice | --reference]" >&2
   exit 2
 fi
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/learning-renewal.XXXXXXXX")
@@ -46,12 +46,25 @@ for m in Meta Arithmetic Unfolding Observation Persistence Composition; do
   compile_module "$PWD" "Dao/Core/$m"
 done
 compile_module "$here/../learned-review" GeneralInquiry
+modules=(LaterChoice RecordUse SecondUse LearnedChoice Timing)
+if [[ $1 == --reference ]]; then
+  for m in CompositionalAcquisition CompositionalFormation CompositionalTransmission \
+           AcquiredSegmentation AcquiredBinding; do
+    git show "$archive/inquiry-root/$m.lean" > "$tmp/$m.lean"
+    compile_module "$tmp" "$m"
+  done
+  for m in Openness Boundaries SituationOperator SurgicalIntervention ScaleUnit \
+           AttentionAndCompression CausalCompression Continuation; do
+    compile_module "$PWD" "Dao/Core/$m"
+  done
+  modules+=(Reference Receipt Reconsider ReturnSignal NextTrial)
+fi
 for built in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
   if [[ -d "$built" ]]; then export LEAN_PATH="$LEAN_PATH:$built"; fi
 done
 
 count=0
-for m in LaterChoice RecordUse SecondUse LearnedChoice Timing; do
+for m in "${modules[@]}"; do
   compile_module "$here" "$m"
   awk '/^theorem / {print $2}' "$here/$m.lean" | sort > "$tmp/expected"
   sed -nE "s/^'${m}\.([a-zA-Z0-9_]+)' (does not depend on any axioms|depends on axioms: .*)$/\\1/p" \
