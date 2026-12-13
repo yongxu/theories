@@ -1,4 +1,4 @@
-import Price
+import Settlement
 
 open PaidConcepts
 
@@ -36,8 +36,38 @@ def test (bs : List Bill) (n actual : Nat) (price : Int) : Bool :=
     else decide (0 ≤ price ∧ price ≤ 3300000) && feasible segment price.toNat &&
       !(feasible segment (price.toNat + 1))
 
+/-- A separate, retrospective calculation. The two payments still sum to 1.44. -/
+def settlement (key : String) (bs : List Bill) (seen : Nat) : IO Unit := do
+  let first := bs.take 30
+  let middle := (bs.drop 30).take 30
+  let last := bs.drop 60
+  let opening := Settlement.finish 3300000 first 3200000
+  let x := Settlement.upfront 3300000 720000 middle opening
+  let y := 1440000 - x
+  let ok := Settlement.affordable 3300000 first 3200000 &&
+    Settlement.affordable 3300000 middle (opening - x)
+  let live := fun l => Settlement.testPlan 3300000 first middle l 3200000
+  let pass := live (last.take 1) x y
+  let full := live last x y
+  unless live (last.take 1) 720000 720000 == decide (seen ≥ 61) &&
+      live last 720000 720000 == decide (seen ≥ 90) do
+    throw (IO.userError "segmented replay disagrees with original")
+  if ok then
+    let some b := last.head? | throw (IO.userError "empty last segment")
+    let margin := Settlement.finish 3300000 middle (opening - x) - y - b.toll 0 - b.floor
+    unless pass == decide (0 ≤ margin) do throw (IO.userError "wrong margin")
+    IO.println s!"{key}\t{x}\t{y}\t{margin}\t{pass}\t{full}"
+  else
+    unless !pass && !full do throw (IO.userError "impossible outcome")
+    IO.println s!"{key}\t-\t-\t-\tfalse\tfalse"
+
 def main (args : List String) : IO Unit := do
-  let [folder] := args | throw (IO.userError "pass the two ledgers' folder")
+  let (folder, later) ← match args with
+    | [folder] => pure (folder, false)
+    | [folder, "--defer"] => pure (folder, true)
+    | _ => throw (IO.userError "pass the two ledgers' folder [--defer]")
+  if later then
+    IO.println "seed\tcase\trule\tfirst\tsecond\tmargin60\tpossible61\tpossible90"
   let runs ← IO.FS.lines (folder ++ "/runs.tsv")
   let bills ← IO.FS.lines (folder ++ "/charges.tsv")
   unless runs.size == 361 && bills.size == 361 do
@@ -53,4 +83,5 @@ def main (args : List String) : IO Unit := do
     let b ← getInt row[12]!
     unless test bs 61 seen.toNat a && test bs 90 seen.toNat b do
       throw (IO.userError ("invalid price certificate: " ++ r))
-  IO.println "Checked both price boundaries and paid outcomes for 360 paired rows."
+    if later then settlement (String.intercalate "\t" (row.take 3)) bs seen.toNat
+  unless later do IO.println "Checked both price boundaries and paid outcomes for 360 paired rows."

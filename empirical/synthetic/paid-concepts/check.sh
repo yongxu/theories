@@ -18,12 +18,18 @@ done
 python3 -B "$here/score.py" "$here" > "$work/summary.json"
 cmp "$work/summary.json" "$here/summary.json"
 python3 -B "$here/verify.py" "$root"
+python3 -B "$here/settlement.py"
 
 cd "$root/formal"
 export LEAN_PATH="$work" LEAN_NUM_THREADS=1
 lean -j1 -DwarningAsError=true -R "$here" -o "$work/Price.olean" "$here/Price.lean"
-lean -j1 -DwarningAsError=true -R "$here" -o "$work/CheckPrice.olean" --run "$here/CheckPrice.lean" "$here"
+lean -j1 -DwarningAsError=true -R "$here" -o "$work/Settlement.olean" "$here/Settlement.lean"
+lean -j1 -DwarningAsError=true -R "$here" -o "$work/CheckPrice.olean" --run "$here/CheckPrice.lean" "$here" --defer > "$work/settlement.tsv"
+cmp "$work/settlement.tsv" "$here/settlement.tsv"
 names=(PaidConcepts.exact PaidConcepts.cheaper PaidConcepts.boundary PaidConcepts.impossible justified)
+for t in limited plainPart paidPart original greatest canPostpone checkFunded checkPlan checkedChoice; do
+  names+=("PaidConcepts.Settlement.$t")
+done
 {
   echo 'import CheckPrice'
   printf '#print axioms %s\n' "${names[@]}"
@@ -32,7 +38,7 @@ lean -j1 -DwarningAsError=true -R "$work" "$work/Claims.lean" | tee "$work/proof
 for name in "${names[@]}"; do
   grep -F "'$name' " "$work/proofs" | grep -Eq " (does not depend on any axioms|depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\])$"
 done
-test "$(wc -l < "$work/proofs")" -eq 5
+test "$(wc -l < "$work/proofs")" -eq 14
 if [ "$*" = --repeat ]; then
   python3 -B "$here/run.py" "$work/fresh"
   for name in runs.tsv charges.tsv; do
