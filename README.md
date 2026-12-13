@@ -2,6 +2,8 @@
 
 **Which interactions regenerate the conditions for their own continuation, and which use them up?** We study how structures form, combine, recover or disappear. Some can also learn what works, reason about conditions they have never encountered, and reshape what the next generation can observe and do.
 
+**[Alignment is our first priority today.](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md)** How can people and AI recognize when a successful practice is eroding the conditions that let life continue and new possibilities emerge? We want to [prove when a change of course is still possible](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#alignment) and when those who come later can correct the intervention itself.
+
 [研究入口与整图](docs/design/direction-review/README.md) · [开工与验收](docs/design/direction-review/ROADMAP-2026-12-12.zh.md) · [Earlier results by question](docs/design/direction-review/CONTINUITY.zh.md) · [Lean mathematics](formal/README.md) · [Wen](wen/bridges/README.md) · [Open Mirror](mirror/README.md) · [Experiments and defeats](empirical/TESTS.md)
 
 **[Start with what has yet to form.](AGENTS.md#generation)** Two patterns on an infinite line look identical through a central window forever. Remove the same event in each. One recovers everywhere on the next tick. The other loses its centre permanently. [The local rule](formal/Dao/Core/LocalRegeneration.lean) produces both outcomes. [The general criterion](formal/Dao/Core/Continuation.lean) tells us when a description survives a change in permitted questions and operations.

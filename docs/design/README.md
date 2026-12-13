@@ -2,6 +2,8 @@
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
 
+[Alignment 的边界与生生不息的边界](direction-review/ALIGNMENT-2026-12-14.zh.md) · 2026-12-14 原问、回答全文与 Ren 的确认 · [待证的问题](direction-review/ROADMAP-2026-12-12.zh.md#alignment)
+
 [谁指定了条件？ · 对话与确认](direction-review/WHO-SETS-THE-QUESTION-2026-12-12.zh.md) · [理、验与两道防火墙 · 从十月构造到十二月的修正](direction-review/LI-AND-YAN-2026-12-12.zh.md)
 
 [一位亮灭，背后能有多少种来历？](direction-review/ONE-BIT-2026-12-12.zh.md)　[分块后仍用四邻律的充要条件](direction-review/BlockScale.lean#L134) · [任何两种符号都不够的条件](direction-review/BlockScale.lean#L364) · [一个点是怎样被辨认出来的？](direction-review/POINTS-FROM-RELATIONS-2026-12-12.zh.md) · [试探、恢复与交接](direction-review/REPAIR-AND-IDENTITY-2026-12-12.zh.md)

@@ -3,6 +3,8 @@
 <a id="what-we-are-doing"></a>
 ## 我们在做什么
 
+**[Alignment 是我们当下的第一目标。](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#ren)** 从[生生不息的边界](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#question)追问人和 AI 怎样在还来得及的时候察觉危险、改变方向，也让后来者能纠正我们的调节。把其中的[因果条件与界限](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#alignment)形式化，让人和 AI 都能核对证明。
+
 **在无常、相互依存的因果变化中，什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？** 哪些活动重新产生让自身和其他结构继续形成的条件，哪些消耗它们？生命、智能、语言、数学和共同组织都在其中生成。经历怎样使生命学会分辨、抽象、推演和纠错？何以有了关切和所欲，又何以能质疑、改变自己的方向？
 
 **[生生之问](docs/design/direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿各条研究线。** 从无我看智能，分辨、推演和纠错可以由不同的人、器物和环境接续。原承载者离去，所知仍可能让另一件事开始。关系重组可以让旧物有新用，一项发现也可以让旧任务就此结束。追查谁因此多了什么可能，谁在何时失去了什么，换个尺度再看。固定主体、任务和收支可以用来解局部问题，别把它们当成生生的必要条件。[生其所未生，而不绝其所由生](THEWAY.md#zh-original)，是我们愿意承担的方向。因果解释本身推不出谁应当为谁作何选择。
@@ -71,7 +73,7 @@
 - 代码与核验：[`formal/README.md`](formal/README.md) · [`wen/web/README.md`](wen/web/README.md) · [`mirror/README.md`](mirror/README.md) · [`empirical/TESTS.md`](empirical/TESTS.md) · [`THEWAY.md`](THEWAY.md)
 - 完整历史档案：`git show archive/v1-final:<path>`
 
-*2026-12-14 依 Ren 关于[生成原理](#generation)的要求，明确选题、返工与逐层接续的标准。*
+*2026-12-14 记录 Ren 确认的[当下第一目标](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#ren)。同日依 Ren 关于[生成原理](#generation)的要求，明确选题、返工与逐层接续的标准。*
 
 *2026-12-13 经 Ren 确认，将[生生之问与逐线回看](docs/design/direction-review/SHENGSHENG-2026-12-13.zh.md)写入各线共同方向和交接约定。*
 

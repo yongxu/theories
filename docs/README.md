@@ -1,5 +1,7 @@
 # 文档与论文 · Docs & Papers
 
+[当下的第一目标 · Alignment 与生生不息的边界](design/direction-review/ALIGNMENT-2026-12-14.zh.md)　Ren 与 Codex 的完整问答及确认。
+
 **从[一场变化怎样产生能理解并改变它的结构](design/direction-review/README.md)开始。** 先看一次删点怎样把两个永远看起来相同的世界分开，再看同样的两位消息怎样决定能否及时修复。由[旧成果索引](design/direction-review/CONTINUITY.zh.md)找回各处的证明、反例和试验。
 
 [求真与《文》 · 从那个点，重新看见万物](design/direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md)　Ren 与 Codex 关于研究目的的两轮问答及确认。　[六线进展与方向判断](design/direction-review/PROGRESS-2026-12-12.zh.md)
