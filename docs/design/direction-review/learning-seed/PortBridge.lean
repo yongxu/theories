@@ -11,18 +11,19 @@ open Generative Generative.InquirySufficiency
 open NativePacketProcess NativePortContinuation FormationClosure AcquiredContact
 open RevisingPort WholePortContinuation PortRenewalLawClosure StartingStock
 
-/-- At the actual endpoint of five encounters, 147 reads are possible.
+/-- At a witnessed endpoint of the five encounters, 147 reads are possible.
 A 148-round tree is impossible even with the complete returned state. -/
 theorem limit :
     ∃ a b, Trace revising replenishingExampleStart replenishingExampleHistory a ∧
       a.1.native.held = 2415158 ∧
+      (∀ w z, Trace revising a w z → w.length ≤ 147) ∧
       Trace revising a (List.replicate 147 (.inl (.inl .read))) b ∧
-      b.1.native.held = 6416 ∧
+      b.1.native.held = 6416 ∧ (∀ e z, ¬ revising.step b e z) ∧
       ∀ {O : Type} (view : Option Revising → O),
         ¬ Can (fun w => view (runRevising a w)) [] 148 ∧
         ¬ Opportunity (fun w => view (runRevising a w)) [] := by
-  obtain ⟨a,b,history,held,bound,reads,rest,_,_⟩ := Recovery.PortCheck.reached_stop
-  refine ⟨a,b,history,held,reads,rest,?_⟩
+  obtain ⟨a,b,history,held,bound,reads,rest,stop,_⟩ := Recovery.PortCheck.reached_stop
+  refine ⟨a,b,history,held,bound,reads,rest,stop,?_⟩
   intro O view
   have cut := closedAfter (n := 147) (runRevising a) view
     (fun p z e => bound p z (runAgent_sound e))

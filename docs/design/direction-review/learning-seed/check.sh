@@ -40,6 +40,7 @@ names=(SeedWords SeedDepth SeedCapacity SeedLearner SeedLimit SeedPractice SeedB
        SeedAlternatives SeedPolicy SeedThree
        SeedInterval SeedSwitch SeedRebuild SeedMisread SeedDelay SeedTight SeedRetain
        SeedScale SeedExtension SeedRing)
+printf 'import Lean\nimport ReturnMap\n' > "$out/Audit.lean"
 for module in "${names[@]}"; do
   compile "$here" "$module"
   echo "import $module" >> "$out/Audit.lean"
@@ -48,24 +49,40 @@ printf '%s\n' "${names[@]}" | sort > "$out/checked"
 for src in "$here"/Seed*.lean; do basename "$src" .lean; done | sort > "$out/present"
 diff -u "$out/present" "$out/checked"
 
-# Each public theorem in the source files gets its own transitive axiom report.
-# The TwoReadings import has a separate report for its own earlier declarations.
-awk '
-  /^namespace / {space[++level] = $2; next}
-  /^end / {level--; next}
-  /^theorem / {
-    prefix = ""
-    for (i=1; i<=level; i++) prefix = prefix space[i] "."
-    print prefix $2
-  }
-  END {if (level != 0) exit 2}
-' "$here"/Seed*.lean | sort > "$out/public"
-sed 's/^/#print axioms /' "$out/public" >> "$out/Audit.lean"
-lean -j1 -DwarningAsError=true -R "$out" "$out/Audit.lean" > "$out/audit.log" 2>&1 ||
-  { cat "$out/audit.log" >&2; exit 1; }
-if grep -F 'depends on axioms:' "$out/audit.log"; then exit 1; fi
-sed -nE "s/^'([^']+)' does not depend on any axioms$/\1/p" "$out/audit.log" | sort > "$out/zero"
-diff -u "$out/public" "$out/zero"
-test -s "$out/zero"
-echo "Checked ${#names[@]} modules and $(awk 'END {print NR}' "$out/zero") explicit public theorem declarations with no axiom dependencies."
+# Ask Lean which named public theorems the compiled modules actually contain.
+# Reject locally introduced axioms too. The old port uses a separate toolchain.
+{
+  echo 'open Lean'
+  echo 'run_cmd do'
+  printf '  let requested : Array Name := #['
+  printf '`%s,' ReturnMap "${names[@]}"
+  echo ']'
+  cat <<'LEAN'
+  let env ← getEnv
+  let mut count := 0
+  let mut generated := 0
+  for m in requested do
+    let some idx := env.header.moduleNames.idxOf? m | throwError "Module missing {m}"
+    let before := count
+    for decl in env.header.moduleData[idx]!.constants do
+      if let .axiomInfo _ := decl then
+        throwError "Axiom in {m} {decl.name}"
+      if let .thmInfo _ := decl then
+        unless decl.name.isInternal || isPrivateName decl.name do
+          let deps ← collectAxioms decl.name
+          if (← findDeclarationRangesCore? decl.name).isSome then
+            unless deps.isEmpty do throwError "{decl.name} depends on {deps}"
+            count := count + 1
+          else
+            -- Lean also emits e.g. constructor injEq and congr_simp.
+            for dep in deps do
+              unless [`propext, `Quot.sound].contains dep do
+                throwError "Unexpected dependency {dep} in {decl.name}"
+            unless deps.isEmpty do generated := generated + 1
+    if count == before then throwError "No public theorems checked in {m}"
+  IO.println s!"{requested.size} modules, {count} public theorems with source ranges, no axioms."
+  IO.println s!"{generated} generated theorems without source ranges use propext or Quot.sound."
+LEAN
+} >> "$out/Audit.lean"
+lean -j1 -DwarningAsError=true -R "$out" "$out/Audit.lean"
 lean -j1 -DwarningAsError=true --run "$here/Walkthrough.lean"

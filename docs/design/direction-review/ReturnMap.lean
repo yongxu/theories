@@ -259,6 +259,17 @@ theorem groupingLost :
   · rintro ⟨g, hg⟩
     exact Bool.noConfusion ((hg a).trans (hg (true,false)).symm)
 
+/-- 直接读取任何报准机器的两个输出，无须把内部存成四位带。 -/
+theorem readsGroup {M : Type v} {g : M → M} {out : M → Bool} {m : M} {x : Site}
+    (ok : Tracks move flash g out (.ring x) m) :
+    (out m || out (g (g m))) = x.1 := by
+  change (out (run g m 0) || out (run g m 2)) = x.1
+  rw [ok 0, ok 2]
+  exact (folded x).1
+
+/-- 换一种接线时，换问第二位又能交替，旧分组已由 groupingLost 排除。 -/
+theorem regroup (x : Site) : (adjacent x).2 = !x.2 := rfl
+
 end ReturnMap
 
 #print axioms ReturnMap.phaseForced
@@ -275,3 +286,5 @@ end ReturnMap
 #print axioms ReturnMap.passive
 #print axioms ReturnMap.namedIntervention
 #print axioms ReturnMap.groupingLost
+#print axioms ReturnMap.readsGroup
+#print axioms ReturnMap.regroup
