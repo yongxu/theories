@@ -137,4 +137,3 @@ def summary(rows):
 
 if __name__=="__main__":
     print(json.dumps(summary(read(sys.argv[1])),indent=2,allow_nan=False))
-

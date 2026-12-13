@@ -119,4 +119,3 @@ class Device:
         enforce(np.min(probs)>=0 and np.max(abs(probs.sum(1)-1))<1e-12,"last POVM")
         actual = (u[:,None]>=probs.cumsum(1)[:,:-1]).sum(1)
         return x.copy(),y.copy(),w,probs,actual
-

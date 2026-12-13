@@ -79,4 +79,3 @@ def review(letter,buy):
                 return "keep",letter,log
             return "flip",rescale(letter,-1),log
     return "retire",EMPTY,log
-

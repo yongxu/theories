@@ -60,4 +60,3 @@ def act(buf,x,y,directions):
     """The measurement directions are not known when the program is sent."""
     z = run(buf,x,y)
     return (directions.conj()*z[:,None]).real.argmax(axis=1)
-
