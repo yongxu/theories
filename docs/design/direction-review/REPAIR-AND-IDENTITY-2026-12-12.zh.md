@@ -91,6 +91,13 @@ $U$ 是行上的一个固定置换，$D$ 是它的逆。试验者分得清行名
 
 **适用范围。** 现场演化与记录的来处已经接上。试探者仍需稳定行名、标记表、按行删灯和保存读数的能力。决策者可及时取得损伤读数并在第 1 拍写入。读写、传信和存档并未计费。若恢复现场时也抹掉档案，或两轮之间接线变了，就没有上面的行动保证。尤其是[接手时谁有机会把消息及时送到](VOICE-2026-12-12.zh.md)，依然要在具体协作中检验。
 
+## 同样的接线换一个问题
+
+[让两处每拍都取到一点](WHEN-CAN-BOTH-TAKE-2026-12-12.zh.md#rows)。沿用上面的跨行接线，撤掉损伤和补写，改为等到某一拍开始取用。只盯一行，连续两次看见中间两格亮，下一拍全场仍可能熄灭。若每行都在同样的两拍亮起这两格，再等三拍就能一起开工。这次不必查出接线图，但要有办法同时确认各行的读数。
+
+[回到共同应对的判据](README.md#response)，两次交接各自要保留什么，取决于下一位能做哪些动作，承诺让哪些位置恢复或继续供给。
+
+<a id="verify"></a>
 ## 复核
 
-在仓库根目录运行 `bash docs/design/direction-review/check_repair_transfer.sh`。它使用已有的 Dao 和 Mathlib 编译产物，在临时目录中按依赖重编上述模块及所需的一条《文》桥。四个不依赖 Mathlib 的新增模块检查所列结论无公理依赖。数行数与实值平面一侧使用 Mathlib 标准公理。[依赖守卫](RepairFromRecord.lean#L93) 检查交接定理确实用到了《文》导出的精摘判，且没有改用 Dao 的同名证明。这里的问题和读法由人写成形式命题。
+在仓库根目录运行 `bash docs/design/direction-review/check_repair_transfer.sh`。[脚本](check_repair_transfer.sh)只复用 Mathlib 等外部包的编译产物，可用 `LAKE_PACKAGES_DIR` 指定已有的包目录。它在临时目录从源码重编所需的 Dao 模块、分块与读数、跨行修复、《文》桥、互饲界和双取证明。修复线的 FibreRepair、RepairCalibration、RepairPractice、RepairFromRecord 四个模块检查所列结论无公理依赖。计数与实值平面一侧使用 Mathlib 标准公理。[依赖守卫](RepairFromRecord.lean#L93) 检查交接定理确实用到了《文》导出的精摘判，且没有改用 Dao 的同名证明。这里的问题和读法由人写成形式命题。
