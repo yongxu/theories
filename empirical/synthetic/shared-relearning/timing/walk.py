@@ -6,10 +6,12 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+import score
 import pair
 from pair import pc
 
 check = pc.require
+check(Path(score.__file__).resolve()==HERE.parent/"score.py", "wrong PC2 scorer")
 SIDES = "ST"
 
 
@@ -112,7 +114,6 @@ def compare(seed, j, lab, stream, target, paid, seen, recorded, output):
 
 
 def run(dest):
-    import score
     lab = pc.archive(HERE.parents[3])
     _,old = score.load(HERE.parent, score.SEEDS)
     dest.mkdir(parents=True,exist_ok=True)
