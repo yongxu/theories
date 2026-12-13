@@ -21,6 +21,37 @@ base = late["base"]
 ROOT, require = base["ROOT"], base["require"]
 
 
+def wen_law(cache, out, env):
+    """Compile the checked-in Wen export and only the bridge needed by Recall."""
+    bridge = ROOT / "wen/bridges"
+    def build(source, relative, trusted=None):
+        target = out / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        obj = target.with_suffix(".olean")
+        shutil.copyfile(source, target)
+        if trusted and trusted.is_file() and trusted.with_suffix(".olean").is_file():
+            require(target.read_bytes() == trusted.read_bytes(), f"Core mismatch: {relative}")
+            shutil.copyfile(trusted.with_suffix(".olean"), obj)
+            return ""
+        print("Checking", relative, flush=True)
+        p = subprocess.run(["lean", "-j1", "-DwarningAsError=true", "-R", str(out),
+                            "-o", str(obj), str(target)], cwd=ROOT / "formal",
+                           env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        require(p.returncode == 0 and "sorryAx" not in p.stdout, p.stdout)
+        return p.stdout
+
+    for name in ("Meta", "Arithmetic", "Unfolding", "Observation", "Persistence", "Boundaries",
+                 "JointKernel", "Openness", "Composition", "SituationOperator", "ScaleUnit"):
+        rel = Path("Dao/Core") / f"{name}.lean"
+        build(ROOT/"formal"/rel, rel, cache/rel)
+    build(bridge/"export/NativeCorpus.lean", "WenBridges/Export/NativeCorpus.lean")
+    build(bridge/"Common.lean", "WenBridges/Common.lean")
+    text = build(bridge/"ExactSummaryIffFibers.lean", "WenBridges/ExactSummaryIffFibers.lean")
+    for n in ("wenStatementIsExport", "daoStatementIsDao", "conclusionIff", "daoFromWen", "wenFromDao"):
+        require(f"'WenBridges.ExactSummaryIffFibers.{n}' does not depend on any axioms" in text, text)
+    print("OK: 5 Wen bridge axiom checks", flush=True)
+
+
 def run(cache, formal, out, reuse):
     libs = late["verify"](cache, formal)
     for name in ("Meta", "Arithmetic", "Unfolding", "Observation"):
@@ -37,12 +68,15 @@ def run(cache, formal, out, reuse):
         (out / rel).write_bytes(raw)
     search = os.pathsep.join(map(str, (out, cache, *libs)))
     env = dict(os.environ, LEAN_PATH=search, LEAN_NUM_THREADS="1")
+    env.pop("WEN_BRIDGES_REPORT_DIR", None)
     if (out / rel).is_file():
         subprocess.run(["lean", "-j1", "-R", str(out), "-o", str(out / rel.with_suffix(".olean")),
                         str(out / rel)], cwd=ROOT / "formal", env=env, check=True)
     for name, folder in (("LateRead", LATE), ("Residual", HERE), ("PairEcho", HERE),
                          ("Worth", HERE), ("TwoQuestions", HERE), ("HalfWord", HERE),
                          ("Stake", HERE), ("Recall", HERE), ("Evidence", HERE)):
+        if name == "Recall":
+            wen_law(cache, out, env)
         src = folder / f"{name}.lean"
         if reuse and name == "LateRead":
             require(src.read_bytes() == (reuse / src.name).read_bytes(), f"Source mismatch: {name}")

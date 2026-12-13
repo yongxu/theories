@@ -1,4 +1,5 @@
 import HalfWord
+import WenBridges.ExactSummaryIffFibers
 
 /-!
 # Retiring a forecast while preserving a later decision
@@ -11,6 +12,7 @@ quotients even when every inquiry price is available.
 -/
 namespace Recall
 open PaidQuestions Dao.Core.Observation
+open WenBridges.ExactSummaryIffFibers (daoFromWen)
 noncomputable section
 
 variable {X W : Type}
@@ -116,12 +118,14 @@ theorem answersIff (f g : Word X) : ContextEq check f g ↔ link f = link g := b
 theorem pricingMemory (record : Word X → W) :
     ExactSummary quote record ↔
       ∀ f g, record f = record g → size f = size g := by
-  simp only [exactSummaryIffFibers,pricesIff]
+  refine (daoFromWen _ _ _ quote record).trans ?_
+  simp only [pricesIff]
 
 theorem readingMemory (record : Word X → W) :
     ExactSummary check record ↔
       ∀ f g, record f = record g → Oriented f g := by
-  simp only [exactSummaryIffFibers, answersIff, linksIff]
+  refine (daoFromWen _ _ _ check record).trans ?_
+  simp only [answersIff,linksIff]
 
 theorem answersCoverPrices (record : Word X → W) (h : ExactSummary check record) :
     ExactSummary quote record := by
@@ -163,7 +167,7 @@ theorem pricesLose :
   refine ⟨(pricingMemory _).mpr fun _ _ eq => eq, ?_⟩
   intro h
   have same := (pricesIff _ _).mp samePrices.1
-  have h' := (exactSummaryIffFibers _ _).mp h line fold same
+  have h' := (daoFromWen _ _ _ check (@size Setting)).mp h line fold same
   have bad : answer cross true line = answer cross true fold :=
     (h' (cross,true,answer cross true fold)).mpr rfl
   rw [samePrices.2.1, samePrices.2.2] at bad
@@ -192,6 +196,18 @@ theorem restored :
   norm_num
 
 end
+-- The exactness step in these consequences must come from the actual
+-- exported Wen law. The analytic characterizations are supplied here.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  for n in [``pricingMemory, ``readingMemory, ``answersCoverPrices, ``pricesLose] do
+    let deps := WenBridges.Guard.reach env n
+    unless deps.contains ``WenCone.exact_summary_iff_fibers.DaoliKernelV2Export.exact_summary_iff_fibers do
+      throwError "{n} omitted the exported Wen law"
+    if deps.contains ``Dao.Core.Observation.exactSummaryIffFibers then
+      throwError "{n} substituted the Dao proof"
+
 #print axioms retired
 #print axioms price
 #print axioms reconstruction
