@@ -49,7 +49,7 @@ private theorem age (n d m : Nat) (le : m ≤ n) :
       · rw [eq,show d + (m+1) = d+1 + m by omega, Nat.succ_sub_succ_eq_sub]
         exact ih _ _ (by omega)
 
-private theorem join {x y z : State} {xs ys : List Event}
+theorem join {x y z : State} {xs ys : List Event}
     (a : Trace (fun _ => True) x xs y) (b : Trace (fun _ => True) y ys z) :
     Trace (fun _ => True) x (xs ++ ys) z := by
   induction a with
