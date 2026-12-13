@@ -54,13 +54,100 @@ def stand_alone(repo,rows):
 
 
 def prove_segment(file,name,opening,bills):
-    check(len(bills)==30, "whole final segment required")
+    check(1 <= len(bills) <= 30, "empty or oversized segment")
     file.write(f"def {name} : Segment := ⟨{opening}, [\n")
     lines = []
     for b in bills:
         tax = "true" if int(b["review"]) else "false"
         lines.append(f'  ⟨{int(b["need"])},by decide,{int(b["flow"])},false,{tax}⟩')
     file.write(",\n".join(lines)+"\n]⟩\n")
+
+
+def replay_contract(tapes, seed, principal, paid, fees=(0,0)):
+    """Change only the amounts. Use PC2's account opening and transfer order.
+    A contract fails on the first unpayable operation or missed transfer.
+    """
+    check(0 <= paid <= principal <= pair.LEND, "contract bounds")
+    s = pair.Pair("ST","retrospective")
+    for t in range(90):
+        bills = [tapes[seed,"review",w][t] for w in "ST"]
+        if t % 30 == 0:
+            for a,b in zip(s.people,bills):
+                a.open_epoch(t,int(b["incoming"]),bool(int(b["review"])))
+                if a.stop:
+                    return None
+        if t == 30:
+            for a,fee in zip(s.people,fees):
+                if a.reserve < fee:
+                    return None
+                a.reserve -= fee
+            if s.transfer(0,principal) != principal:
+                return None
+        if t == 60 and s.transfer(1,paid) != paid:
+            return None
+        for a,b in zip(s.people,bills):
+            if a.reserve < int(b["need"]):
+                return None
+            a.reserve = max(0,min(pair.pc.CAP,a.reserve+int(b["flow"])))
+            a.steps += 1
+    if s.transfer(1,principal-paid) != principal-paid:
+        return None
+    return tuple(a.reserve for a in s.people)
+
+
+def alternatives(out, tapes, cases):
+    """Check all allocations against the same tapes. Keep observed prefixes
+    when no member supplied a later bill. A pass on a short tape proves nothing.
+    """
+    failures = []
+    reasons = [0,0]
+    for s in score.SEEDS:
+        a,b = (tapes[s,"review",w] for w in "ST")
+        n,opening = account(a,30,0,0)
+        check(n==30 and (n,opening)==account(b,30,0,0), (s,"first stage"))
+        for tag,z in (("a",a),("b",b)):
+            prove_segment(out,tag+str(s),opening,z[30:60])
+        if s in cases:
+            check(len(a)==len(b)==90, (s,"two complete tapes"))
+            continue
+        # A terminal row with no completed update is still an observed quote.
+        def failed(z,price):
+            steps,_ = account(z,min(len(z),60),price,0)
+            return steps < min(len(z),60)
+        if failed(b,0):
+            reasons[0] += 1
+        else:
+            check(failed(a,720000) and failed(b,720000), (s,"unresolved"))
+            reasons[1] += 1
+        failures.append(f"({s},a{s},b{s})")
+    check(reasons==[28,2] and len(failures)==30, reasons)
+    out.write("def earlyStops : List (Nat × Segment × Segment) := [\n")
+    out.write(",\n".join(failures) + "]\n")
+    out.write((Path(__file__).parent/"Principal.lean.in").read_text(encoding="utf-8"))
+    print("Excluded before next payment: full credit fails or both need credit",reasons)
+    # Boundaries and their neighbors, with and without an even split.
+    for s in cases:
+        for d in (0,448961,448962,540000,543648,543649,546358,546360,600000,623326,623328,720000):
+            for rest in (0,273179,273180,300000,311663,311664,d//2,d):
+                if rest > d:
+                    continue
+                balances = replay_contract(tapes,s,d,d-rest)
+                possible = s==1262324 and d>=543649 and 273180<=rest<=311663
+                expected = (1271706,682818) if possible else None
+                check(balances==expected, (s,d,rest,balances,expected))
+    # For the one viable pair, charge both sides before transfer. No refund.
+    for x,y in ((18000,18000),(0,38483),(38483,0),(19242,19241),(19242,19242)):
+        for k in (273180+y-1,273180+y,311663-x,311664-x,292000,300000):
+            balances = replay_contract(tapes,1262324,2*k,k,(x,y))
+            expected = (1271706-x,682818-y) if 273180+y<=k<=311663-x else None
+            check(balances==expected, ("equal instalments",x,y,k,balances))
+        for d in (543648+y,543649+y,620000,720000):
+            for rest in (273179+y,273180+y,311663-x,311664-x):
+                balances = replay_contract(tapes,1262324,d,d-rest,(x,y))
+                ok = d>=543649+y and 273180+y<=rest<=311663-x
+                expected = (1271706-x,682818-y) if ok else None
+                check(balances==expected, ("unequal instalments",x,y,d,rest,balances))
+    print("Opening, transfers, terminal guard and balances agree at the contract edges.")
 
 
 def derive(rows,tapes,dest):
@@ -81,7 +168,7 @@ def derive(rows,tapes,dest):
     check(counts==[18,7,2],counts)
     print("Breakdown of 27 advances:",counts)
     with dest.open("w",encoding="utf-8") as out:
-        out.write("import Funding\nopen PaidConcepts PaidConcepts.Settlement SharedLearning\n")
+        out.write("import Terms\nopen PaidConcepts PaidConcepts.Settlement SharedLearning\n")
         out.write("set_option maxRecDepth 8192\nset_option maxHeartbeats 1000000\n")
         for s,(a,b) in cases.items():
             for w,price,opening in (("S",1440000,a),("T",0,b)):
@@ -89,8 +176,10 @@ def derive(rows,tapes,dest):
                 check(account(data,60,price,0) == (60,opening+720000),(s,w,"balance"))
                 check(36000 <= opening-720000*(w=="T") and opening+720000<=3300000,
                       "the entire return range passes the cash guard")
+                check(len(data)==90, (s,w,"whole final segment required"))
                 prove_segment(out,w+str(s),opening,data[60:])
         out.write((Path(__file__).parent/"Endpoint.lean.in").read_text(encoding="utf-8"))
+        alternatives(out,tapes,cases)
 
     # An additional, retrospective payment. Each end-of-operation balance is
     # checked before repayment. This outcome is not part of the original score.

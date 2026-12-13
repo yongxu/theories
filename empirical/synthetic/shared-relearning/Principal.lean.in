@@ -1,0 +1,101 @@
+/- Post-score calculation on all 32 S/T review pairs. Middle segments
+   include the stopping bill itself where there is no subsequent observation. -/
+open SharedLearning.Terms
+
+theorem otherThirty (s : Nat) (a b : Segment) (row : (s,a,b) ∈ earlyStops)
+    (x y : Nat) (sum : x + y = 1440000) : ¬ (makes 3300000 a x ∧ makes 3300000 b y) := by
+  have all : earlyStops.all (fun z => blocked 3300000 720000 z.2.1 z.2.2) = true := by
+    decide +kernel
+  exact noDivision 3300000 720000 a b (List.all_eq_true.mp all _ row) x y sum
+
+theorem receipts302 :
+    band 3300000 a1262302.bills 897978 1951607 13864 ∧
+    band 3300000 b1262302.bills 2400569 2671607 (-686062) ∧
+    band 3300000 S1262302.bills 905576 1245471 136310 ∧
+    band 3300000 T1262302.bills 947805 1265545 105942 := by
+  unfold band
+  decide +kernel
+
+theorem receipts324 :
+    band 3300000 a1262324.bills 972720 2041787 (-13011) ∧
+    band 3300000 b1262324.bills 2585436 2761787 (-630959) ∧
+    band 3300000 S1262324.bills 997113 1308776 (-37070) ∧
+    band 3300000 T1262324.bills 964008 1410828 (-8010) := by
+  unfold band
+  decide +kernel
+
+/-- For the two remaining pairs, even a zero loan in the reverse direction fails. -/
+theorem reverseFails (d : Nat) :
+    ¬ makes 3300000 b1262302 (720000+d) ∧ ¬ makes 3300000 b1262324 (720000+d) := by
+  have h : b1262302.opening = 2671607 := rfl
+  have g : b1262324.opening = 2761787 := rfl
+  rw [makes, makes, permit receipts302.2.1, permit receipts324.2.1, h, g]
+  omega
+
+theorem noPrincipal (d k : Nat) :
+    ¬ settles 3300000 720000 a1262302 b1262302 S1262302.bills T1262302.bills d k := by
+  obtain ⟨a,b,c,e⟩ := receipts302
+  have h := fromBalance 3300000 720000 a1262302 b1262302 S1262302.bills T1262302.bills
+    897978 2400569 905576 947805 13864 (-686062) 136310 105942 a b c e 0 0 d k
+  have ha : a1262302.opening = 2671607 := rfl
+  have hb : b1262302.opening = 2671607 := rfl
+  have za : shift a1262302 (-(↑(0:Nat):Int)) = a1262302 := by simp [shift]
+  have zb : shift b1262302 (-(↑(0:Nat):Int)) = b1262302 := by simp [shift]
+  dsimp only at h
+  rw [za,zb] at h
+  rw [h]
+  simp only [ha,hb]
+  rintro ⟨_,_,_,_,_,_,_,_,_⟩
+  omega
+
+/-- The inquiry fees x,y are paid before fronting d. At the second gate
+k is returned. A fee changes the feasible outstanding debt on both sides. -/
+theorem taxed (x y d k : Nat) :
+    settles 3300000 720000 (shift a1262324 (-(x:Int))) (shift b1262324 (-(y:Int)))
+      S1262324.bills T1262324.bills d k ↔
+      543649+y ≤ d ∧ d ≤ 720000 ∧ 273180+y ≤ d-k ∧ d-k+x ≤ 311663 := by
+  obtain ⟨a,b,c,e⟩ := receipts324
+  have h := fromBalance 3300000 720000 a1262324 b1262324 S1262324.bills T1262324.bills
+    972720 2585436 997113 964008 (-13011) (-630959) (-37070) (-8010) a b c e x y d k
+  have ha : a1262324.opening = 2761787 := rfl
+  have hb : b1262324.opening = 2761787 := rfl
+  have ta (z : Int) : till ⟨z,a1262324.bills⟩ = 36000 := rfl
+  have tb (z : Int) : till ⟨z,b1262324.bills⟩ = 36000 := rfl
+  have tu (z : Int) : till ⟨z,S1262324.bills⟩ = 36000 := rfl
+  have tv (z : Int) : till ⟨z,T1262324.bills⟩ = 36000 := rfl
+  dsimp only at h
+  rw [h]
+  simp only [send, shift, ha, hb, ta, tb, tu, tv]
+  omega
+
+theorem allTerms (d k : Nat) :
+    settles 3300000 720000 a1262324 b1262324 S1262324.bills T1262324.bills d k ↔
+      543649 ≤ d ∧ d ≤ 720000 ∧ 273180 ≤ d-k ∧ d-k ≤ 311663 := by
+  simpa [shift] using taxed 0 0 d k
+
+theorem equalParts (x y k : Nat) :
+    settles 3300000 720000 (shift a1262324 (-(x:Int))) (shift b1262324 (-(y:Int)))
+      S1262324.bills T1262324.bills (2*k) k ↔
+      273180+y ≤ k ∧ k+x ≤ 311663 := by
+  rw [taxed]
+  omega
+
+theorem priceOfQuestion (x y : Nat) :
+    (∃ d k, settles 3300000 720000 (shift a1262324 (-(x:Int))) (shift b1262324 (-(y:Int)))
+      S1262324.bills T1262324.bills d k) ↔ x+y ≤ 38483 := by
+  constructor
+  · rintro ⟨d,k,h⟩
+    rw [taxed] at h
+    omega
+  · intro h
+    exact ⟨2*(273180+y),273180+y,(equalParts _ _ _).mpr (by omega)⟩
+
+#print axioms otherThirty
+#print axioms receipts302
+#print axioms receipts324
+#print axioms reverseFails
+#print axioms noPrincipal
+#print axioms taxed
+#print axioms allTerms
+#print axioms equalParts
+#print axioms priceOfQuestion
