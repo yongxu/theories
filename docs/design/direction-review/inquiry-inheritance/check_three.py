@@ -2,7 +2,7 @@
 
 Use a trusted contact-readout/check.py --save build matching this tree.
 --reuse can point at a trusted previous run of this script stored by
---save. Source-compare every reused item; never reuse the final theorem.
+--save. Compare every reused source. Rebuild all local proofs.
 """
 import argparse
 import os
@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 WORDS = HERE.parent/"learned-review"
 up = runpy.run_path(str(WORDS/"check_words.py"))
 late, base, require, root = (up[x] for x in ("late","base","require","ROOT"))
+PROOFS = ("Ternary", "Tuned", "Samples", "Transfer", "Separate", "OneMode")
 
 
 def exercise(args,dest):
@@ -39,17 +40,17 @@ def exercise(args,dest):
         shutil.copyfile(cache/rel.with_suffix(".olean"),dest/rel.with_suffix(".olean"))
     env = dict(os.environ,LEAN_NUM_THREADS="1",
                LEAN_PATH=os.pathsep.join(map(str,[dest,cache,*libs])))
-    modules = [*up["LIB"],"LearnedWords","EchoPrediction","SelectiveRead","Ternary"]
+    modules = [*up["LIB"],*up["LOCAL"],"SelectiveRead",*PROOFS]
     for name in modules:
         folder = (root/"formal" if name.startswith("Dao/") else
                   up["LATE"] if name in ("SelectiveRead","LateRead") else
-                  WORDS if name in ("GeneralInquiry","LearnedWords","EchoPrediction") else
-                  HERE if name=="Ternary" else HERE.parent)
+                  WORDS if name=="GeneralInquiry" or name in up["LOCAL"] else
+                  HERE if name in PROOFS else HERE.parent)
         src = folder/(name+".lean")
         out = dest/(name+".olean")
         out.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(src,out.with_suffix(".lean"))
-        if args.reuse and name!="Ternary":
+        if args.reuse and name not in PROOFS:
             require((args.reuse/(name+".lean")).read_bytes()==src.read_bytes(),name)
             shutil.copyfile(args.reuse/(name+".olean"),out)
             continue
@@ -60,11 +61,11 @@ def exercise(args,dest):
         require(proc.returncode==0 and "sorryAx" not in proc.stdout,proc.stdout)
         if name in late["CHECKS"]:
             base["audit"](name,proc.stdout,late["CHECKS"])
-        if name in ("LearnedWords","EchoPrediction","Ternary"):
+        if name in up["LOCAL"] or name in PROOFS:
             names = re.findall(r"^theorem (\w+)",src.read_text(),re.M)
             require(names,"No theorems")
             lines = base["audit"](name, proc.stdout,{name:(name," ".join(names))})
-            if name=="Ternary":
+            if name in PROOFS:
                 print(*lines,sep="\n")
             print("OK:",len(lines),name,"axiom checks")
 
