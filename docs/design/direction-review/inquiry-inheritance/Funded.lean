@@ -122,4 +122,43 @@ theorem witnessedIff (a b : Int) (log : List Event) (keep flip : Int) :
   simp only [witnessed, separation, Bool.and_eq_true, Bool.not_eq_true',
     Bool.eq_false_iff, ne_eq, both, and_assoc]
 
+/-- Accounting for an entire route including a paid return to inquiry.
+The lower floor is charged on money remaining *after* subtracting the
+promised reserve. The full balance, not just that slack, is carried on. -/
+def route (a b floor : Int) (xs : List Int) (u v : Int) :=
+  paid (a-floor) (b-floor) xs ∧ a + xs.sum = u ∧ b + xs.sum = v
+
+def inspect (a b floor : Int) (xs : List Int) (u v : Int) :=
+  check xs (min (a-floor) (b-floor)) && decide (a + xs.sum = u ∧ b + xs.sum = v)
+
+theorem routeIff (a b floor : Int) (xs : List Int) (u v : Int) :
+    inspect a b floor xs u v = true ↔ route a b floor xs u v := by
+  simp only [inspect, route, Bool.and_eq_true, both, decide_eq_true_eq]
+
+def restored (a b : Int) (prior jobs watch reject later : List Int)
+    (fl fr freeL freeR keepL keepR revL revR lastL lastR : Int) :=
+  route a b 0 prior fl fr ∧
+  route fl fr 49152 jobs freeL freeR ∧
+  route freeL freeR 0 watch keepL keepR ∧
+  route freeL freeR 0 reject revL revR ∧
+  a ≤ keepL ∧ b ≤ keepR ∧ a ≤ revL ∧ b ≤ revR ∧
+  route keepL keepR 0 later lastL lastR
+
+def verify (a b : Int) (prior jobs watch reject later : List Int)
+    (fl fr freeL freeR keepL keepR revL revR lastL lastR : Int) :=
+  inspect a b 0 prior fl fr &&
+  inspect fl fr 49152 jobs freeL freeR &&
+  inspect freeL freeR 0 watch keepL keepR &&
+  inspect freeL freeR 0 reject revL revR &&
+  decide (a ≤ keepL ∧ b ≤ keepR ∧ a ≤ revL ∧ b ≤ revR) &&
+  inspect keepL keepR 0 later lastL lastR
+
+theorem restoredIff (a b : Int) (prior jobs watch reject later : List Int)
+    (fl fr freeL freeR keepL keepR revL revR lastL lastR : Int) :
+    verify a b prior jobs watch reject later fl fr freeL freeR keepL keepR revL revR
+      lastL lastR = true ↔
+    restored a b prior jobs watch reject later fl fr freeL freeR keepL keepR revL revR
+      lastL lastR := by
+  simp only [verify,restored,Bool.and_eq_true,routeIff,decide_eq_true_eq,and_assoc]
+
 end Funded

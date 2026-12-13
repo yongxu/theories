@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 Q = ROOT/"empirical/synthetic/inquiry-inheritance/renewal"
 PRICE = Q.parents[1]/"paid-concepts/Price.lean"
-NAMES = ("shifted","separate","fromPrice","both","witnessedIff")
+NAMES = ("shifted","separate","fromPrice","both","witnessedIff","routeIff","restoredIff")
 
 
 def check(x,msg):
@@ -93,6 +93,47 @@ def compare(rows,keep):
     return stats,omitted,seeds,proofs
 
 
+def recovery(rows):
+    """Follow every first-continuation E witness to the *actual* I.
+    G's branches use the same capital. They are never added together.
+    """
+    new = Q.parent/"feedback"
+    sys.path.insert(0,str(new))
+    from judge import summarize
+    with gzip.open(new/"ledger.jsonl.gz","rt") as src:
+        cont = list(map(json.loads,src))
+    results = summarize(rows,cont)
+    check(results==json.loads((new/"score.json").read_text()),"different GHI paths")
+    before = {r["seed"]:r for r in rows}
+    after = {(r["seed"],r["rep"]):r for r in cont}
+    examples = results["population"]["E"]
+    check(bool(examples),"no first-repetition E witness")
+    proofs = {}
+    for seed,rep in examples:
+        d = steps(before[seed],"test")
+        a,b = d[0]["start"]
+        initial,at_f = tape(d,[a,b])
+        t = after[seed,rep]["trials"]["live"]
+        jobs = [v for j in t["work"] for v in (-512*j["paid"],j["income"])]
+        free = t["end"]
+        keep,turned = t["tails"]
+        yes,kb = tape([keep],free)
+        no,rb = tape([turned],free)
+        later,finish = tape(t["later"],[v-16384 for v in kb])
+        def nums(items):
+            return [v for _,v in items]
+        billed = [nums(initial),jobs,nums(yes),nums(no),[-16384,*nums(later)]]
+        args = " ".join(map(str,[a,b,*billed,*at_f,*free,*kb,*rb,*finish]))
+        name = f"backToInquiry{seed}v{rep}"
+        check(rep==0 and name not in proofs,"wrong witness")
+        proofs[name] = f"""theorem {name} : restored {args} :=
+  (restoredIff {" ".join(["_"]*17)}).mp (by decide +kernel)
+#print axioms {name}
+"""
+        print(f"Replenished and used: {seed}/{rep} {len(jobs)//2} jobs; I left {finish}")
+    return proofs
+
+
 def verify(tmp):
     sys.path.insert(0,str(Q))
     from assess import summarize
@@ -108,6 +149,7 @@ def verify(tmp):
     for k in [(True,True),(True,False),(False,True),(False,False)]:
         print("G entry (chosen, forced)",k,stats[k],flush=True)
 
+    extra = recovery(rows)
     generated = tmp/"ReviewBills.lean"
     prelude = """import Funded
 import Lean
@@ -134,7 +176,7 @@ run_cmd do
     throwError "missing PC1 threshold theorem"
 """
     generated.write_text(prelude+"".join("#print axioms Funded."+k+"\n" for k in NAMES)
-                         +"".join(proofs)+guard)
+                         +"".join(proofs)+"".join(extra.values())+guard)
     env = dict(os.environ,LEAN_PATH=str(tmp),LEAN_NUM_THREADS="1")
     for path in (PRICE,HERE/"Funded.lean",generated):
         result = subprocess.run(["lean","-j1","-DwarningAsError=true","-R",str(path.parent),
@@ -143,7 +185,7 @@ run_cmd do
                                 stderr=subprocess.STDOUT,text=True)
         check(result.returncode==0, result.stdout[:1700]+result.stdout[-600:])
     report = result.stdout.splitlines()
-    subjects = ["PaidConcepts.exact"]+["Funded."+k for k in NAMES]+["seed"+str(k) for k in keep]
+    subjects = ["PaidConcepts.exact"]+["Funded."+k for k in NAMES]+["seed"+str(k) for k in keep]+list(extra)
     check(len(report)==len(subjects), "incomplete axiom report")
     for name,line in zip(subjects,report,strict=True):
         check(line == f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]",line)
