@@ -37,3 +37,5 @@ $$
 [OneMode.moment_bound](OneMode.lean)只需要两侧的 Bessel 不等式和矩的乘积分解。后面的定理由有限概率分布推出这些前提。连续情形把平方可积的一个因子减去对两个正交信号的投影，余项能量非负即有同样的不等式。左右独立使矩分解。连续积分这一步是数学论证，Lean 在此核验的是实数、复数的矩不等式和完整有限情形。
 
 [五个增量模块](check_three.py)和 Ternary 一起运行，均核对公理依赖。重放沿用[原入口](README.zh.md)的 contact-readout 构建。
+
+[实际怎样从两个记录找出新方向](../../../../empirical/synthetic/inquiry-inheritance/alignment/README.zh.md)逐步用到单侧消去、三结果记分、单项上界、增项后的独立使用。对反例和失去的情形按原账重算。
