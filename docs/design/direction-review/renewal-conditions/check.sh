@@ -38,11 +38,12 @@ for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive PrefixCost O
          SameWeather FirstReturn PairedTrace Placement \
          FourSites MoveBack RepairSignal RepairRun RepairLive RepairBill \
          FaultTrace FaultFutures FaultWindow FaultReaders FaultCases FaultLoss FaultRush Pause \
-         FaultBranches AfterLast OneLeft FaultSharp; do
+         FaultBranches AfterLast OneLeft FaultSharp \
+         PastVisit VisitRun VisitSpread VisitLive VisitField VisitCost Travel Visitor Access VisitRows; do
   compile "$m" "$here"
   tee -a "$out/results" < "$out/$m.log"
 done
-test "$(wc -l < "$out/results")" -eq 205
+test "$(wc -l < "$out/results")" -eq 242
 if grep -Ev "^'ReturnFuel[.][a-zA-Z.0-9_]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" "$out/results"; then
   exit 1
 fi
@@ -61,3 +62,6 @@ for row in data.decode().splitlines():
         raise SystemExit("Inconsistent payment count at " + row)
     print(row)
 PYTHON
+echo 'import VisitRows' > "$out/ShowVisits.lean"
+lean -j1 --run "$out/ShowVisits.lean" > "$out/visits.txt"
+python3 -B "$here/check_visits.py" "$out/visits.txt"
