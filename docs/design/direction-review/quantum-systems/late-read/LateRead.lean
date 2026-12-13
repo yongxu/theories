@@ -77,7 +77,6 @@ theorem tsq : t*t = 1/5 := by
   unfold t
   nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)]
 theorem tpos : 0 ≤ t := by unfold t; positivity
-theorem tsmall : t < 1/2 := by nlinarith [tsq]
 
 def far : Phase := ⟨2*t, -t, by nlinarith [tsq]⟩
 def other : Phase := ⟨2*t, t, by nlinarith [tsq]⟩
@@ -146,10 +145,153 @@ theorem radial (E : Effect) (pos : IsPosSemidef E) :
     nlinarith only [sq]
   exact e ▸ (le_abs_self (dot E v)).trans (support E pos v)
 
-#print axioms radial
+
+structure Decoder (Y : Type) where
+  left : Pair → Y → ℝ
+  unit : ∀ p o, 0 ≤ left p o ∧ left p o ≤ 1
+
+def chooseLeft (M : Fixed Y) (d : Decoder Y) (k : ℝ) (p : Pair) (h : Bool) :=
+  ∑ o, prob k (M.E o) (written p h) * d.left p o
+
+/-- Use the old terminal event (protect, remaining stock 5, no ticks left). -/
+def repaired (M : Fixed Y) (d : Decoder Y) (k : ℝ) (p : Pair) (h : Bool) :=
+  let q := chooseLeft M d k p h
+  (if win p h true then q else 0) + (if win p h false then 1 - q else 0)
+
+theorem byOutcome (M : Fixed Y) (d : Decoder Y) (k : ℝ) (p : Pair) (h : Bool) :
+    repaired M d k p h =
+      if h then 1 - chooseLeft M d k p h else chooseLeft M d k p h := by
+  have e := win_eq p h
+  cases h <;> simp_all [repaired]
+
+def distance (M : Fixed Y) (k : ℝ) (i j : Nat) :=
+  ∑ o, |prob k (M.E o) (port i) - prob k (M.E o) (port j)|
+
+private theorem decoderBound (s u q : ℝ) (hq : 0 ≤ q ∧ q ≤ 1) :
+    s*q - u*q ≤ (s-u+|s-u|)/2 := by
+  rcases le_total s u with h | h
+  · rw [abs_of_nonpos (sub_nonpos.mpr h)]
+    linarith only [mul_le_mul_of_nonneg_right h hq.1]
+  · rw [abs_of_nonneg (sub_nonneg.mpr h)]
+    linarith only [mul_le_mul_of_nonneg_left hq.2 (sub_nonneg.mpr h)]
+
+theorem pairBound (M : Fixed Y) (d : Decoder Y) (k : ℝ) (p : Pair) :
+    repaired M d k p false + repaired M d k p true ≤
+      1 + distance M k p.left p.right / 2 := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun o _ =>
+    decoderBound (prob k (M.E o) (port p.left)) (prob k (M.E o) (port p.right))
+      (d.left p o) (d.unit p o))
+  rw [Finset.sum_sub_distrib, ← Finset.sum_div, Finset.sum_add_distrib,
+      Finset.sum_sub_distrib, totalProb, totalProb] at h
+  simp only [byOutcome, chooseLeft, beforeLoss, cause, Bool.false_eq_true, if_false, if_true,
+    distance]
+  unfold port at h ⊢
+  linarith only [h]
+
+def optimum (k : ℝ) := 1/2 + 2 * Real.sqrt 5 * k / 15
+
+/-- No dependence on the size of the finite alphabet. The two signs of h
+are both scored, and every decoder may depend on the entire candidate pair. -/
+theorem upper (M : Fixed Y) (d : Decoder Y) {k : ℝ} (hk : 0 ≤ k) :
+    meanSix (repaired M d k) ≤ optimum k := by
+  have h := Finset.sum_le_sum (s := Finset.univ) (fun o _ => spread (M.E o) (M.psd o) hk)
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+    show (∑ o, a (M.E o)) = 1 from totalMass M bath] at h
+  change distance M k 0 2 + distance M k 0 3 + distance M k 2 3 ≤ _ at h
+  have b := pairBound M d k
+  have h02 := b .zeroTwo
+  have h03 := b .zeroThree
+  have h23 := b .twoThree
+  simp only [Pair.left, Pair.right] at h02 h03 h23
+  unfold meanSix optimum
+  unfold t at h
+  linarith only [h, h02, h03, h23]
+
+/-- The same two projectors are installed for all pairs. -/
+def project (v : Phase) : Fixed Bool where
+  E o := if o then (source v).mat else (source (opp v)).mat
+  psd o := by cases o; exact (source (opp v)).psd; exact (source v).psd
+  total := by simpa [Fintype.sum_bool, add_comm] using (projective v).1
+
+def reverseOn23 : Decoder Bool where
+  left p o := if (match p with | .twoThree => !o | _ => o) then 1 else 0
+  unit p o := by cases p <;> cases o <;> norm_num
+
+def direct : Decoder Bool where
+  left _ o := if o then 1 else 0
+  unit p o := by cases o <;> norm_num
+
+theorem axisProb (v : Phase) (k : ℝ) (s : Phase) (o : Bool) :
+    prob k ((project v).E o) s =
+      (1 + k * ((if o then v else opp v).x*s.x + (if o then v else opp v).y*s.y)) / 2 := by
+  cases o
+  · exact law k (opp v) s
+  · exact law k v s
+
+theorem attainedFixed (k : ℝ) :
+    meanSix (repaired (project far) reverseOn23 k) = optimum k := by
+  norm_num [meanSix, byOutcome, chooseLeft, Fintype.sum_bool, axisProb,
+    beforeLoss, cause, Pair.left, Pair.right, reverseOn23, mark, alone, far, opp, t, optimum]
+  ring
+
+/-- One coarse bit of *question* information at measurement time.
+The output remains binary. This violates only the fixed-measurement condition. -/
+def hint : Pair → Phase
+  | .twoThree => vertical
+  | _ => horizontal
+
+/-- One predicate of the receipts suffices. Supplying it to the meter
+before the measurement is a change in timing, not part of Fixed. -/
+theorem hintFromReceipts (p : Pair) :
+    hint p = if candidates p 10 4 == [2, 3] then vertical else horizontal := by
+  rw [(question p 10 4).1]
+  cases p <;> rfl
+
+def helped (k : ℝ) (p : Pair) (h : Bool) :=
+  repaired (project (hint p)) direct k p h
+
+theorem oneHint (k : ℝ) : meanSix (helped k) = 1/2 + 2*k/5 := by
+  norm_num [meanSix, helped, byOutcome, chooseLeft, Fintype.sum_bool, axisProb,
+    beforeLoss, cause, Pair.left, Pair.right, direct, mark, alone, horizontal, vertical, hint, opp]
+  ring
+
+theorem comparison {k : ℝ} (hk : 0 < k) :
+    optimum k < meanSix (helped k) ∧
+    meanSix (helped k) < meanSix (ContactRepair.success k) := by
+  rw [oneHint, ContactRepair.average]
+  unfold optimum
+  have r : Real.sqrt 5 < 3 := by nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)]
+  constructor <;> nlinarith only [hk, mul_lt_mul_of_pos_right r hk]
+
+theorem belowBit {k : ℝ} (top : k ≤ 1) : optimum k < 5/6 := by
+  have e := mul_le_mul_of_nonneg_left top (Real.sqrt_nonneg (5:ℝ))
+  have r : Real.sqrt 5 < 5/2 := by nlinarith [Real.sq_sqrt (show (0:ℝ) ≤ 5 by norm_num)]
+  unfold optimum
+  linarith only [e, r]
+
+theorem zero : meanSix (ContactRepair.success 0) = optimum 0 := by
+  rw [ContactRepair.average]; unfold optimum; ring
+
+/-- The source before phase preparation can instead retain the actual
+port (three allowed values). This is not a measurement on the output. -/
+theorem directStorage :
+    meanSix (fun p h => if win p h (cause p h == p.left) then 1 else 0) = 1 := by
+  norm_num [meanSix, threeSymbols]
+
+#print axioms directStorage
 #print axioms bornForm
 #print axioms probForm
-#print axioms support
+#print axioms totalProb
+#print axioms nonneg
+#print axioms radial
 #print axioms spread
+#print axioms pairBound
+#print axioms upper
+#print axioms attainedFixed
+#print axioms hintFromReceipts
+#print axioms oneHint
+#print axioms comparison
+#print axioms belowBit
+#print axioms zero
 end
 end LateRead

@@ -73,6 +73,8 @@ def main():
         names = re.findall(r"^#print axioms (\w+)$", src.read_text(), re.M)
         require(names and "sorryAx" not in result.stdout, "Missing or incomplete proofs")
         for name in names:
+            if f"'LateRead.{name}' does not depend on any axioms" in result.stdout.splitlines():
+                continue
             expected = f"'LateRead.{name}' depends on axioms: ["
             lines = [line for line in result.stdout.splitlines() if line.startswith(expected)]
             require(len(lines) == 1 and set(lines[0][len(expected):-1].split(", ")) <=
