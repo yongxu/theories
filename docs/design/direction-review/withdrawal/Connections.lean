@@ -1,4 +1,4 @@
-import RetestPrice
+import KeptAfterLoss
 import Handoff
 import NamedSources
 
@@ -18,6 +18,11 @@ run_cmd do
                            ``PendingEntry.togetherIff, ``ProtectAfterLoss.fourth]),
       (``Retest.bitIff, [``Retest.sameVisit, ``Retest.pair, ``Retest.execute]),
       (``Retest.nowIff, [``Retest.observed, ``Retest.recordAndAct, ``PendingEntry.togetherIff]),
+      (``KeptAfterLoss.threshold, [wen, ``Retest.recordAndAct, ``ReturnVisit.lost,
+         ``EncounterTrace.strikes, ``EncounterRenewal.oneWrite, ``Relearned.effects,
+         ``PendingEntry.togetherIff, ``EncounterEntry.execStep]),
+      (``KeptAfterLoss.localAnswer, [``ReturnVisit.localRead, ``LivingRecord.last,
+         ``LivingRecord.written, ``KeptAfterLoss.threshold]),
       (``ActingNames.three, [wen, ``Revocable.price, ``AfterLoss.policy, ``AfterLoss.replay,
                            ``Relearned.installed, ``EncounterEntry.execStep])] do
     let deps := WenBridges.Guard.reach env goal
