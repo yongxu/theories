@@ -1,6 +1,7 @@
 """No archived outcomes or new draws are used to set these checks."""
 import unittest
 
+from compare import totals
 from advance import offer, settle
 from conduct import DUE, FEE, TEST, deposits, respond, restore, terms
 from score import conflict, options, rights
@@ -23,6 +24,11 @@ class Terms(unittest.TestCase):
                     self.assertEqual(quote[0], 0)
                 else:
                     self.assertEqual(quote[0], max(feasible, key=lambda d: (feasible[d], -abs(d))))
+
+    def test_group_and_personal_outcomes_are_separate(self):
+        empty = totals([])
+        self.assertEqual(empty["lost"], [])
+        self.assertEqual(empty["review"]["lost"], [])
 
     def test_return_boundary(self):
         for i in (0, 1):

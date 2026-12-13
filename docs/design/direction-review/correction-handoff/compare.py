@@ -68,7 +68,7 @@ def totals(data):
                 total=sum(earned(t) for t in data),
                 gained=keys(lambda t: earned(t) and not t["base"]["complete"]),
                 lost=keys(lambda t: not earned(t) and t["base"]["complete"]),
-                **{q: voters(q) for q in ("decisive", "lostDiscovery", "gainedDiscovery",
+                review={q: voters(q) for q in ("decisive", "lostDiscovery", "gainedDiscovery",
                                            "lost", "gained", "vetoLost")})
 
 
