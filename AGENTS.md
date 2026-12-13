@@ -3,13 +3,16 @@
 <a id="what-we-are-doing"></a>
 ## 我们在做什么
 
-**在一场相互依赖的变化中，哪些活动重新产生让自身和其他结构继续形成的条件，哪些消耗它们？** 结构怎样出现、维续、消失、组合和恢复？生命怎样在其中分辨处境，形成自己的抽象，推演还没有发生的事？当它能用数学、语言和共同的规则改变世界，这些改变又让哪些生命、证据、选择和纠错的机会留得下来？
+**在无常、相互依存的因果变化中，什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？** 哪些活动重新产生让自身和其他结构继续形成的条件，哪些消耗它们？生命、智能、语言、数学和共同组织都在其中生成。经历怎样使生命学会分辨、抽象、推演和纠错？何以有了关切和所欲，又何以能质疑、改变自己的方向？
 
-**从生成追到行动，再看行动怎样改变生成条件。** 数学是骨架。对一条理，要写出它成立的境，证明换了哪些操作仍成立，给出跨过界限会分开的两种情形。《文》要让人能核对写下的那一句，理解它在现场容许推出什么。共识怎样从真实分歧中形成是研究问题。AI 对齐还涉及我们怎样主动改变目标的制定、反馈和纠错，谁有权改、谁承受后果、谁能拒绝。[所立之向](THEWAY.md#zh-original)由我们负责。
+**[生生之问](docs/design/direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿各条研究线。** 从无我看智能，分辨、推演和纠错可以由不同的人、器物和环境接续。原承载者离去，所知仍可能让另一件事开始。关系重组可以让旧物有新用，一项发现也可以让旧任务就此结束。追查谁因此多了什么可能，谁在何时失去了什么，换个尺度再看。固定主体、任务和收支可以用来解局部问题，别把它们当成生生的必要条件。[生其所未生，而不绝其所由生](THEWAY.md#zh-original)，是我们愿意承担的方向。因果解释本身推不出谁应当为谁作何选择。
+
+**从生成追到行动，再看行动怎样改变生成条件。** 数学是骨架。对一条理，要写出它成立的境，证明换了哪些操作仍成立，给出跨过界限会分开的两种情形。《文》要让人能核对写下的那一句，理解它在现场容许推出什么。共识怎样从真实分歧中形成是研究问题。AI 对齐还涉及我们怎样主动改变目标的制定、反馈和纠错，谁有权改、谁承受后果、谁能拒绝。
 
 **先让原问题决定检验。** 在选形式对象之前，说出两种解释会在哪次改变下给出不同后果。若问的是生成，须从可达经历中构造所问的东西。若先给了窗、守线、读者或目标，就说清用它们回答了哪一段。跨层时让前一段的结论实际供给后一段的前提。要说一段完备，须给出该范围的穷尽证明或充要边界。
 
-从[研究入口](docs/design/direction-review/README.md)读起。第一例把局部生成、干预和消息的作用放在同一条无限整数线上。[旧成果索引](docs/design/direction-review/CONTINUITY.zh.md)保留每个分叉两边的结果，含反例和败绩。
+<a id="shared-inquiry"></a>
+**各线选题、接手与综合。** 从[研究入口](docs/design/direction-review/README.md)和[当前综合重点](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#synthesis)读起。旧工作树接续先用 `git show main:AGENTS.md` 对齐。先从[旧成果索引](docs/design/direction-review/CONTINUITY.zh.md#unification)找回同一问题的原证、反例与败绩，再判断缺哪一步。局部工作可以只解一段。交给下一位时，说清这段经历实际生出了什么，哪些条件仍由我们给定，哪一种改变会让我们改口。保留能让后来者质疑、重做乃至放下这套理论的根据。
 
 ### 一切皆在演化与生成：不要惯性沿旧轨，跟随道
 
@@ -59,6 +62,8 @@
 - 历史导读：[`docs/LIVING-SEED.zh.md`](docs/LIVING-SEED.zh.md) · [`docs/ONTOLOGY-100.zh.md`](docs/ONTOLOGY-100.zh.md) · [`docs/KERNEL.zh.md`](docs/KERNEL.zh.md) · [`docs/design/README.md`](docs/design/README.md) · [`docs/COMMONS.md`](docs/COMMONS.md)
 - 代码与核验：[`formal/README.md`](formal/README.md) · [`wen/web/README.md`](wen/web/README.md) · [`mirror/README.md`](mirror/README.md) · [`empirical/TESTS.md`](empirical/TESTS.md) · [`THEWAY.md`](THEWAY.md)
 - 完整历史档案：`git show archive/v1-final:<path>`
+
+*2026-12-13 经 Ren 确认，将[生生之问与逐线回看](docs/design/direction-review/SHENGSHENG-2026-12-13.zh.md)写入各线共同方向和交接约定。*
 
 *2026-12-12 按 Ren 确认的研究方向更新开篇、数学入口和检验问题。保留七入口、原有证明路径和协作约定。*
 
