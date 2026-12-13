@@ -39,11 +39,12 @@ for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive PrefixCost O
          FourSites MoveBack RepairSignal RepairRun RepairLive RepairBill \
          FaultTrace FaultFutures FaultWindow FaultReaders FaultCases FaultLoss FaultRush Pause \
          FaultBranches AfterLast OneLeft FaultSharp \
-         PastVisit VisitRun VisitSpread VisitLive VisitField VisitCost Travel Visitor Access VisitRows; do
+         PastVisit VisitRun VisitSpread VisitLive VisitField VisitCost Travel Visitor Access VisitRows \
+         DateBlind BlindBound BlindReader Timer TwoStates; do
   compile "$m" "$here"
   tee -a "$out/results" < "$out/$m.log"
 done
-test "$(wc -l < "$out/results")" -eq 242
+test "$(wc -l < "$out/results")" -eq 263
 if grep -Ev "^'ReturnFuel[.][a-zA-Z.0-9_]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" "$out/results"; then
   exit 1
 fi
