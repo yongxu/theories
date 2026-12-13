@@ -40,7 +40,7 @@ structure Stable (how : Protocol) (x : Input) (a b : Nat) (I : Joint → Prop) :
     how.run (waitFor t y) =
       if y.1.stepsLeft < b then none else some (x.val, z)
 
-private theorem endAtFourth {st : ProcState} (ok : able st) :
+theorem endAtFourth {st : ProcState} (ok : able st) :
     Together st fourth ↔ 9 ≤ st.reserve ∧ 4 ≤ st.stepsLeft := by
   have pass : ∀ a ∈ st.queue ++ [fourth], verifyPasses canonicalObserver a = true := by
     rw [ok.1, List.nil_append]

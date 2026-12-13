@@ -1,4 +1,5 @@
 import ClosedHandoff
+import AnotherReader
 import Handoff
 import NamedSources
 
@@ -29,6 +30,12 @@ run_cmd do
          ``Retest.sameVisit, ``PendingEntry.togetherIff, ``RepeatedRead.price]),
       (``ClosedHandoff.remembered, [``RememberAct.staysB, ``RememberAct.resume,
          ``GuidedVisit.drift, ``Retest.recordAndAct, ``RepeatedRead.price]),
+      (``PatchChoice.budget, [``KeptAfterLoss.startEq, ``PatchChoice.nextInput,
+         ``GuidedVisit.consult, ``PendingEntry.togetherIff]),
+      (``PatchControls.allowed, [``PatchControls.trace, ``RememberAct.resume,
+         ``GuidedVisit.consult, ``PendingEntry.togetherIff]),
+      (``AnotherReader.noBit, [``AnotherReader.check, ``PatchChoice.service,
+         ``EncounterEntry.execStep, ``RememberAct.history, ``PendingEntry.togetherIff]),
       (``ActingNames.three, [wen, ``Revocable.price, ``AfterLoss.policy, ``AfterLoss.replay,
                            ``Relearned.installed, ``EncounterEntry.execStep])] do
     let deps := WenBridges.Guard.reach env goal
