@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 import sys
 
-from learner import Attempt, Formula, Mask, Vector, attempt
+from learner import Attempt, Formula, Mask, Regions, Vector, attempt, revise
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from check_formation import WORK, step  # the original integer-line evolution
@@ -53,6 +53,7 @@ class Medium:
 class Kit:
     balance: int
     record: Formula = ()
+    regions: Regions = ()
 
 
 @dataclass(frozen=True)
@@ -73,6 +74,8 @@ class Conditions:
     guide: bool = True
     route: bool = True
     material: bool = True
+    link: bool = False
+    consult: bool = True
 
 
 @dataclass(frozen=True)
@@ -104,7 +107,7 @@ def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, 
             continue
         site = SITES[s.phase][i]
         a = attempt(kit.balance, kit.record, *s.medium.contact(i),
-                    s.medium.feedback, law.guide)
+                    s.medium.feedback, law.guide, kit.regions if law.consult else ())
         if not a.ready or site not in s.field:
             events.append(Event(i, a, "dry" if a.ready else a.status, site))
             continue
@@ -115,9 +118,10 @@ def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, 
         drive = drive.driven(i, a.log[-1].command)
         income = law.yield_per_site if law.route else 0
         available = a.remaining + income
-        fee = 2 + len(a.learned)  # reader, probing mechanism, one copy per term
+        regions = revise(kit.regions, kit.record, a.learned) if law.link else ()
+        fee = 2 + len(a.learned) + len(regions)
         if law.material and available >= fee:
-            kits[1 - i] = Kit(available - fee, a.learned)
+            kits[1 - i] = Kit(available - fee, a.learned, regions)
             events.append(Event(i, a, "rebuilt", site, income, fee))
         else:
             status = "no material" if not law.material else "unpaid"
