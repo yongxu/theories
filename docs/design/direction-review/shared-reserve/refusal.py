@@ -14,7 +14,7 @@ require, cap = audit["require"], audit["CAP"]
 
 def accept(balance, gap):
     """Fitted on this panel. Inputs are post-fee S cash and the actual request."""
-    return not (balance < 2_000_000 and 280_000 <= gap <= 780_000)
+    return balance >= 1_940_000 if gap < 680_000 else gap >= 767_000
 
 
 def ask(left, right):
@@ -87,6 +87,7 @@ def main():
         if offer:
             signal, balance, gap = offer
             signals.add(signal)
+            results["gap_then_balance" if gap < 680_000 else "gap_twice"] += 1
             require(moves[0] == [signal[0], gap], (k, "first amount"))
             require(solo[k] == (90, signal[0]), (k, "decline path"))
             loss = original[0] < 90
