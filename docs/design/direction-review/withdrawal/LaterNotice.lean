@@ -1,4 +1,4 @@
-import BeforeDelivery
+import ProtectAfterLoss
 import Relearned
 
 /-!
@@ -56,8 +56,8 @@ def exposed (danger : Bool) := { worldRisk2 with hazard := danger }
 
 /-- A new source is offered by the fourth participant. Their risk is the
 explicit out-of-model event in AfterLoss.limit. -/
-def fourth : Submission :=
-  ⟨4, fun w => w.channels 4, worldSafeBase, AfterLoss.unexpected⟩
+abbrev fourth : Submission :=
+  ProtectAfterLoss.fourth
 
 def meet (p : Pair) (r s : Nat) (h split remove danger : Bool) : Option ProcState := do
   let st ← patch p (r+15) (s+4) h split

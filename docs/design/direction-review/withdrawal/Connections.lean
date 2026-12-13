@@ -1,5 +1,4 @@
-import ActingNames
-import LaterNotice
+import RetestPrice
 import Handoff
 import NamedSources
 
@@ -15,6 +14,10 @@ run_cmd do
       (``LaterNotice.recordIff, [``BeforeDelivery.receiptIff, ``AfterLoss.learned,
                                ``PendingEntry.togetherIff, ``Relearned.installed]),
       (``LaterNotice.linked, [``LaterNotice.erasure, ``LaterNotice.dispatch]),
+      (``Retest.retestIff, [wen, ``Retest.unavoidable, ``Retest.advance, ``ActingNames.reached,
+                           ``PendingEntry.togetherIff, ``ProtectAfterLoss.fourth]),
+      (``Retest.bitIff, [``Retest.sameVisit, ``Retest.pair, ``Retest.execute]),
+      (``Retest.nowIff, [``Retest.observed, ``Retest.recordAndAct, ``PendingEntry.togetherIff]),
       (``ActingNames.three, [wen, ``Revocable.price, ``AfterLoss.policy, ``AfterLoss.replay,
                            ``Relearned.installed, ``EncounterEntry.execStep])] do
     let deps := WenBridges.Guard.reach env goal
