@@ -36,11 +36,13 @@ done
 for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive PrefixCost OneCharge \
          Relay Budget Flickers Reserve Alternation PhaseOnLine CommonLine FirstClaim Product \
          SameWeather FirstReturn PairedTrace Placement \
-         FourSites MoveBack RepairSignal RepairRun RepairLive RepairBill; do
+         FourSites MoveBack RepairSignal RepairRun RepairLive RepairBill \
+         FaultTrace FaultFutures FaultWindow FaultReaders FaultCases FaultLoss FaultRush Pause \
+         FaultBranches AfterLast OneLeft FaultSharp; do
   compile "$m" "$here"
   tee -a "$out/results" < "$out/$m.log"
 done
-test "$(wc -l < "$out/results")" -eq 150
+test "$(wc -l < "$out/results")" -eq 205
 if grep -Ev "^'ReturnFuel[.][a-zA-Z.0-9_]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" "$out/results"; then
   exit 1
 fi
