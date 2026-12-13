@@ -1,5 +1,6 @@
 import Dao.Core.Observation
 import Prefix
+import Funded
 
 /-!
 Two different obstructions to a paid handoff.
@@ -12,7 +13,7 @@ Two different obstructions to a paid handoff.
 
 Currency is in ticks. These are conditional results about a specified rule.
 -/
-namespace SecondReading
+namespace PaidObjection
 open Dao.Core.Observation.Response
 
 section Decision
@@ -86,6 +87,33 @@ theorem twoVotes (xs : List S) (l : S → L) (r : S → R) (ok : S → Bool → 
       exact h s hs (of_decide_eq_true a) (of_decide_eq_true b)
 
 end Decision
+
+section Pool
+variable {A V : Type} [LinearOrder A] [AddCommGroup V] [LinearOrder V] [IsOrderedAddMonoid V]
+
+/-- All three decisions have the same action set and break ties in the
+same order. These are exact additive losses, before floating rounding. -/
+def pick (loss : A → V) (a : A) :=
+  ∀ b, loss a < loss b ∨ (loss a = loss b ∧ a ≤ b)
+
+theorem pooled (f g : A → V) (a b c : A)
+    (l : pick f a) (r : pick g b) (both : pick (fun i => f i + g i) c) :
+    (if a = b then a else c) = c := by
+  split
+  · rename_i eq
+    subst b
+    have hc : f c + g c ≤ f a + g a := (both a).elim (fun h => h.le) (fun h => h.1.le)
+    rcases l c with lf | ⟨lf, left⟩
+    · have rg : g a ≤ g c := (r c).elim (fun h => h.le) (fun h => h.1.le)
+      exact False.elim ((add_lt_add_of_lt_of_le lf rg).not_ge hc)
+    rcases r c with rg | ⟨rg, _⟩
+    · exact False.elim ((add_lt_add_of_le_of_lt lf.le rg).not_ge hc)
+    rcases both a with less | ⟨_, right⟩
+    · exact False.elim (less.ne (congrArg₂ (· + ·) lf.symm rg.symm))
+    · exact le_antisymm left right
+  · rfl
+
+end Pool
 
 section Payment
 
@@ -167,12 +195,28 @@ theorem initialOffer :
 
 end Payment
 
+/-- Apply the inherited PC1 price rule to each wallet separately.
+Only a per-wallet check survives a private charge and a temporary advance. -/
+def path (a b reserve : ℤ) (l r : List ℤ) (x y : ℤ) :=
+  Funded.clears l (a-reserve) ∧ Funded.clears r (b-reserve) ∧
+  a + l.sum = x ∧ b + r.sum = y
+
+def check (a b reserve : ℤ) (l r : List ℤ) (x y : ℤ) :=
+  Funded.check l (a-reserve) && Funded.check r (b-reserve) &&
+    decide (a + l.sum = x ∧ b + r.sum = y)
+
+theorem checkPath (a b reserve : ℤ) (l r : List ℤ) (x y : ℤ) :
+    check a b reserve l r x y = true ↔ path a b reserve l r x y := by
+  simp only [check, path, Bool.and_eq_true, Funded.fromPrice, decide_eq_true_eq, and_assoc]
+
+#print axioms checkPath
 #print axioms binary
 #print axioms twoVotes
+#print axioms pooled
 #print axioms best
 #print axioms room
 #print axioms settle
 #print axioms canDefault
 #print axioms restoration
 #print axioms initialOffer
-end SecondReading
+end PaidObjection
