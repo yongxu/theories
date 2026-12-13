@@ -11,7 +11,7 @@ instructions −v, 0, v. Payoffs are reductions in signed square loss relative
 to delivering 0. The idealized menu excludes later refitting, rescaling
 and rounding. A fee is in the same units as the payoff.
 -/
-namespace TwoQuestions
+namespace PaidQuestions
 noncomputable section
 
 abbrev Choice := Fin 3
@@ -245,4 +245,4 @@ end
 #print axioms agreement
 #print axioms twoValue
 #print axioms buyIff
-end TwoQuestions
+end PaidQuestions

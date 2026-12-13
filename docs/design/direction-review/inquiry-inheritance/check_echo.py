@@ -42,14 +42,18 @@ def run(cache, formal, out, reuse):
                         str(out / rel)], cwd=ROOT / "formal", env=env, check=True)
     for name, folder in (("LateRead", LATE), ("Residual", HERE), ("PairEcho", HERE),
                          ("Worth", HERE), ("TwoQuestions", HERE), ("HalfWord", HERE),
-                         ("Stake", HERE)):
+                         ("Stake", HERE), ("Recall", HERE)):
         src = folder / f"{name}.lean"
         if reuse and name == "LateRead":
             require(src.read_bytes() == (reuse / src.name).read_bytes(), f"Source mismatch: {name}")
             shutil.copyfile(reuse / f"{name}.olean", out / f"{name}.olean")
             continue
-        cmd = ["lean", "-j1", "-DwarningAsError=true", "-R", str(folder),
-               "-o", str(out / f"{name}.olean"), str(src)]
+        # The direction review also has an unrelated TwoQuestions.lean.
+        root = folder.parent if name == "TwoQuestions" else folder
+        obj = out / src.relative_to(root).with_suffix(".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        cmd = ["lean", "-j1", "-DwarningAsError=true", "-R", str(root),
+               "-o", str(obj), str(src)]
         print("Checking", name, flush=True)
         result = subprocess.run(cmd, cwd=ROOT / "formal", env=env, text=True,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -59,7 +63,8 @@ def run(cache, formal, out, reuse):
         else:
             names = re.findall(r"^theorem (\w+)", src.read_text(), re.M)
             require(names, f"No {name} theorem found")
-            lines = base["audit"](name, result.stdout, {name: (name, " ".join(names))})
+            namespace = "PaidQuestions" if name == "TwoQuestions" else name
+            lines = base["audit"](name, result.stdout, {name: (namespace, " ".join(names))})
             print(*lines, sep="\n")
             print(f"OK: {len(lines)} {name} axiom checks")
 

@@ -1,4 +1,4 @@
-import TwoQuestions
+import «inquiry-inheritance».TwoQuestions
 
 /-!
 # One question when a reader can soften the proposed forecast
@@ -14,7 +14,7 @@ the outputs to [−1,1]. The quadratic identities also cover larger scales.
 -/
 
 namespace HalfWord
-open TwoQuestions
+open PaidQuestions
 noncomputable section
 
 inductive Word
