@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 WORDS = HERE.parent/"learned-review"
 up = runpy.run_path(str(WORDS/"check_words.py"))
 late, base, require, root = (up[x] for x in ("late","base","require","ROOT"))
-PROOFS = ("Ternary", "Tuned", "Samples", "Transfer", "Separate", "OneMode")
+PROOFS = ("Ternary", "Tuned", "Samples", "Transfer", "Separate", "OneMode", "LocalForms", "Blur")
 
 
 def exercise(args,dest):

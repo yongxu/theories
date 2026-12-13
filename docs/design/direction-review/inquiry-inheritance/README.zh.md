@@ -6,6 +6,8 @@
 
 这套合成检验给定了主体、读数、正负测量、可用的算符和费用。它让程序的内容和再次开口的能力一起改变。[四次冻结及其后的续走](../../../../empirical/synthetic/inquiry-inheritance/README.zh.md)保留了所有失败，不能据此推出生命由物理规律自发形成，或自然语言已经发生。
 
+[换成三结果测量](METERS.zh.md)以后，双方各看自己的完整读数都不能辨认共同关系。但[各自在输入中学到的稳定结构](../../../../empirical/synthetic/inquiry-inheritance/forms/README.zh.md)能使同样的共同证据更有用。这组另取起点，给定测量费和初始余额。
+
 ## 怎样认定新认识
 
 | 要分开的解释 | 数学接点 | 撤掉一项会怎样 |
@@ -61,9 +63,11 @@ python3 -B "$d/contact-readout/check.py" --formal "$formal" --save "$tmp/contact
 python3 -B "$f/check_echo.py" --formal "$formal" --build "$tmp/contact"
 python3 -B "$f/check_three.py" --formal "$formal" --build "$tmp/contact"
 PYTHON=python3 bash empirical/synthetic/inquiry-inheritance/check.sh --audit
+PYTHON=python3 bash empirical/synthetic/inquiry-inheritance/alignment/check.sh --audit
+PYTHON=python3 bash empirical/synthetic/inquiry-inheritance/forms/check.sh --audit
 ```
 
-首批 14 个模块共 197 项显式公开定理。后续增加 5 个模块 43 项。核对公理依赖，Inquiry 只许 `propext` 和 `Quot.sound`，其余至多再用 `Classical.choice`。另有按账生成的四个短见证和一个长见证。Lean 核验输入的整数序列与数学断言，文件解析、数值拟合、伪随机生成和独立解释器由[聚焦重放](../../../../empirical/synthetic/inquiry-inheritance/README.zh.md#check)覆盖。可另查《文》导出。
+首批 14 个模块共 197 项显式公开定理。后续增加 7 个模块 64 项。核对公理依赖，Inquiry 只许 `propext` 和 `Quot.sound`，其余至多再用 `Classical.choice`。另有按账生成的四个短见证和一个长见证。Lean 核验输入的整数序列与数学断言，文件解析、数值拟合、伪随机生成和独立解释器由[聚焦重放](../../../../empirical/synthetic/inquiry-inheritance/README.zh.md#check)覆盖。可另查《文》导出。
 
 ```sh
 CARGO_BUILD_JOBS=1 CARGO_TARGET_DIR="$tmp/target" WEN_NATIVE_EXPORT_PATH="$tmp/native.lean" \
