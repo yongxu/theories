@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `38` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `37` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
+Enforces the `0`-axiom `Init`-only contract across all `40` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `39` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
@@ -951,6 +951,59 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.Continuation.causalEquivIffOutputs' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Continuation.causalEquivIffOutputs
+
+-- `Dao.Core.Guarantee` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.Guarantee.matchesIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.matchesIff
+
+/-- info: 'Dao.Core.Guarantee.holdsTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.holdsTransfer
+
+/-- info: 'Dao.Core.Guarantee.identity' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.identity
+
+/-- info: 'Dao.Core.Guarantee.monotone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.monotone
+
+/-- info: 'Dao.Core.Guarantee.greatestTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.greatestTransfer
+
+/-- info: 'Dao.Core.Guarantee.leastTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.leastTransfer
+
+/-- info: 'Dao.Core.Guarantee.characteristicIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.characteristicIff
+
+/-- info: 'Dao.Core.Guarantee.transfersIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.transfersIff
+
+/-- info: 'Dao.Core.Guarantee.separates' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.separates
+
+/-- info: 'Dao.Core.Guarantee.trans' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.trans
+
+/-- info: 'Dao.Core.Guarantee.sameIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Guarantee.sameIff
+
+-- `Dao.Core.Handoff` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.Handoff.enabledIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Handoff.enabledIff
+
+/-- info: 'Dao.Core.Handoff.fromCoverage' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Handoff.fromCoverage
+
+/-- info: 'Dao.Core.Handoff.coverageOfTransfer' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Handoff.coverageOfTransfer
+
+/-- info: 'Dao.Core.Handoff.handoffIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Handoff.handoffIff
+
+/-- info: 'Dao.Core.Handoff.sensorIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Handoff.sensorIff
+
+/-- info: 'Dao.Core.Handoff.sensorSeparation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Handoff.sensorSeparation
 
 -- `Dao.Core.LocalDependence` (`0`-axiom `Init`-only)
 /-- info: 'Dao.Core.LocalDependence.Local.comp' does not depend on any axioms -/
@@ -2151,6 +2204,8 @@ run_cmd do
     `Dao.Core.TimeEnvelope,
     `Dao.Core.StorageEscape,
     `Dao.Core.Continuation,
+    `Dao.Core.Guarantee,
+    `Dao.Core.Handoff,
     `Dao.Core.LocalDependence,
     `Dao.Core.LocalRegeneration,
     `Dao.Core.RepairEvidence,
