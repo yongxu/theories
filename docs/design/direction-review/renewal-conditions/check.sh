@@ -33,11 +33,12 @@ for m in ReturnSupport PlacementTable OtherWrite SignalDeadline DistributedRetur
          JointTrace WorkReserve EncounterTrace EncounterRenewal FixedContact TripleGrowth LeastSupply; do
   compile "$m" "$base"
 done
-for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive; do
+for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive PrefixCost OneCharge \
+         Relay Budget Flickers Reserve Alternation PhaseOnLine; do
   compile "$m" "$here"
   tee -a "$out/results" < "$out/$m.log"
 done
-test "$(wc -l < "$out/results")" -eq 25
+test "$(wc -l < "$out/results")" -eq 73
 if grep -Ev "^'ReturnFuel[.][a-zA-Z.0-9_]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" "$out/results"; then
   exit 1
 fi

@@ -246,8 +246,8 @@ theorem unchanged (s : Device) (p b : Bool) (h : s.live.right = false) (w : Bool
 only finitely often on the always-short history, that last stock would
 have to pay for arbitrarily many misses. This uses the actual contacts,
 not the frequency of the offered pulses. -/
-theorem mustDraw {rule : Control M} {m : M} {p : Stream} {d : Piece}
-    (works : Finds rule m d p) :
+theorem lateDraws {rule : Control M} {m : M} {p : Stream} {d : Piece}
+    (works : ∀ k, Succeeds (fun n => view (play rule m d p (late k) n).2)) :
     Often (fun n => draws (p n) (play rule m d p (fun _ => false) n).2 = true) := by
   intro k
   apply Classical.byContradiction
@@ -277,7 +277,7 @@ theorem mustDraw {rule : Control M} {m : M} {p : Stream} {d : Piece}
       rw [play,prev,no]
       rfl
   have alive (n : Nat) : 0 < (f n).q := by
-    have a := (works (late n) (opens n)).1 n
+    have a := (works n).1 n
     dsimp only at a
     rw [same n n (Nat.le_refl _)] at a
     exact a.1
@@ -302,10 +302,15 @@ theorem mustDraw {rule : Control M} {m : M} {p : Stream} {d : Piece}
       rw [play,ih]
       exact congrArg (fun x => ((rule (go n).1 (see (go n).2.live)).1,x))
         (unchanged (go n).2 _ (turn n) (avoided n jn) _)
-  obtain ⟨n,jn,yes⟩ := (works (late j) (opens j)).2.2 j
+  obtain ⟨n,jn,yes⟩ := (works j).2.2 j
   dsimp only at yes
   rw [forever n jn,observes,report,avoided n jn] at yes
   exact Bool.noConfusion yes
+
+theorem mustDraw {rule : Control M} {m : M} {p : Stream} {d : Piece}
+    (works : Finds rule m d p) :
+    Often (fun n => draws (p n) (play rule m d p (fun _ => false) n).2 = true) :=
+  lateDraws (fun k => works (late k) (opens k))
 
 theorem necessary {rule : Control M} {m : M} {p : Stream} {d : Piece}
     (works : Finds rule m d p) : Recurrent p := by
@@ -332,6 +337,7 @@ theorem pulses (first : Bool) : Recurrent (clock first) := by
 
 #print axioms safe
 #print axioms enough
+#print axioms lateDraws
 #print axioms mustDraw
 #print axioms necessary
 #print axioms possibleIff
