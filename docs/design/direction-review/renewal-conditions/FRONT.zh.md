@@ -53,6 +53,6 @@ $$
 - 晚到 d 拍，d 大于零。每拍至多走一格，任意有限走法都没用。每拍能走两格，最早再过 d 拍，至少走 2d 格，两个界可以同时达到。例如第 18 拍来，第 21 拍才够得着第 16 格。
 - 若从前就一起等过一拍，任何时候来，空行程就够。
 
-[Access.invariant](Access.lean) 用了主干的 [Continuation.sameIffBestSound](../../../../formal/Dao/Core/Continuation.lean)。两次起始处境在这些同步走法和这个问题下永远同答，恰在立即取、迟到且速度至多为一时成立。读者的移动能力和提问方法仍是给定的。在允许对现场再动手，或者不知道自己晚来多久时，不能沿用这个结论。
+[Access.invariant](Access.lean) 用了主干的 [Continuation.sameIffBestSound](../../../../formal/Dao/Core/Continuation.lean)。两次起始处境在这些同步走法和这个问题下永远同答，恰在立即取、迟到且速度至多为一时成立。读者的移动能力和提问方法仍是给定的。如果[不知道自己晚来多久](UNDATED.zh.md)，还要去另一端。允许对现场再动手，能否用原来的速度读出来也要重新计算。
 
 [复查命令](README.zh.md#check) · [148 行重放](VisitRows.lean) · [从接触前重新逐格投票核对](check_visits.py)
