@@ -4,7 +4,7 @@
 
 **[生生之问](THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)**　所由生者也在变化。什么因一次相遇或消散才得以开始，谁又从此失去了什么？连我们所问、所欲、所向，又如何形成，如何被后来者改变？[12 月 13 日逐线回看](SHENGSHENG-2026-12-13.zh.md)
 
-**一次相遇能留下什么，让后来者发现错误、改变做法？这次行动之后，谁还有条件再来一次？** 从局部变化中找出能维续和修复的结构，追到分辨、推演、语言与共同决定，再回来看这些决定怎样改变生命赖以形成的条件。
+**[一处散开，反而让哪些地方第一次能彼此影响？](revisable-learning/README.zh.md#four)** 先追整段相互作用，再看对哪一问、在哪个尺度，哪些地方可以看作一个整体。旧的来回停止，新的联系可以在两边形成。沿一处试，中央再也动不了。两处一起试，作用又穿过了刚才那条界。[Ren 对无我与生灭的补充](revisable-learning/README.zh.md#ren) · [本轮四份证据](revisable-learning/README.zh.md#join) · [在处境中辨真假、好坏与善恶](revisable-learning/README.zh.md#judgment)
 
 [Ren 确认的全景](ROADMAP-2026-12-12.zh.md#whole) · [生成原理与返工约定](../../../AGENTS.md#generation) · [各线先补哪一层](ROADMAP-2026-12-12.zh.md#principles) · [旧证明、反例与败绩](CONTINUITY.zh.md#unification) · [一张图和手推](ONE-PICTURE-2026-12-12.zh.md)
 
