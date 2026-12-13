@@ -132,6 +132,42 @@ theorem ready (k : ℕ) (b : Point X J H → Prop) :
     InhabitedBelief b ∧ ∃ p : Policy A R H k, ∀ u, b u → s.executes word goal u p :=
   readyIff ..
 
+/-- All worlds first try the same operation. Only its public outcome
+may select a new tree. A conflict group consists of reachable pairs of
+world and received message, all with the same message. -/
+theorem handoff [Fintype I] (n : ℕ) (z : H n) (x : I → State X J)
+    (a : A) (k : ℕ) :
+    (∃ d : Sigma H → Policy A R H k, ∀ i,
+      s.executes word goal ⟨n,z,x i⟩ (.probe a d)) ↔
+    ∃ c : I → Change X J O,
+      (∀ i, s.law (x i) a = some (c i) ∧ paidFor (x i) (c i) ∧
+        (s.send n z a (c i).receipt).w none = 0) ∧
+      ¬ ∃ (m : Sigma H) (u : Finset (I × H (n+1))),
+        (∀ e ∈ u, (s.send n z a (c e.1).receipt).w (some e.2) ≠ 0) ∧
+        (∀ e ∈ u, (⟨n+1,e.2⟩ : Sigma H) = m) ∧
+        Minimal (fun e (p : Policy A R H k) =>
+          s.executes word goal ⟨n+1,e.2,post (x e.1) (c e.1)⟩ p) u := by
+  classical
+  let possible (c : I → Change X J O) (e : I × H (n+1)) :=
+    (s.send n z a (c e.1).receipt).w (some e.2) ≠ 0
+  let msg (e : I × H (n+1)) : Sigma H := ⟨n+1,e.2⟩
+  let works' (c : I → Change X J O) (e : I × H (n+1)) (p : Policy A R H k) :=
+    s.executes word goal ⟨n+1,e.2,post (x e.1) (c e.1)⟩ p
+  have rule (c : I → Change X J O) :
+      (∃ d : Sigma H → Policy A R H k, ∀ e, possible c e → works' c e (d (msg e))) ↔
+      ¬ ∃ m u, (∀ e ∈ u, possible c e) ∧ (∀ e ∈ u, msg e = m) ∧ Minimal (works' c) u := by
+    simpa only [Dao.Core.Observation.Response.Shared, Finset.subset_iff,
+      Finset.mem_filter, Finset.mem_univ, true_and] using
+      Correction.sharedIff (Finset.univ.filter (possible c)) msg (works' c)
+  constructor
+  · rintro ⟨d,h⟩
+    choose c issued paid safe more using fun i => (s.ask word goal _ _ _).mp (h i)
+    exact ⟨c,fun i => ⟨issued i,paid i,safe i⟩,(rule c).mp ⟨d,fun e => more e.1 e.2⟩⟩
+  · rintro ⟨c,h,no⟩
+    obtain ⟨d,more⟩ := (rule c).mpr no
+    exact ⟨d,fun i => (s.ask word goal _ _ _).mpr
+      ⟨c i,(h i).1,(h i).2.1,(h i).2.2,fun y => more (i,y)⟩⟩
+
 end Study
 end
 
@@ -140,4 +176,5 @@ end
 #print axioms Study.endpoint
 #print axioms Study.ask
 #print axioms Study.ready
+#print axioms Study.handoff
 end Correction.Paid
