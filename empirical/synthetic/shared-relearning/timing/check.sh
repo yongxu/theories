@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check the observed earnings, the two timing bounds and the six net exposures.
+# Check timing and exposure, then compare fixed and adaptive offer tests.
 set -euo pipefail
 case "$*" in
   ""|--repeat) ;;
@@ -29,14 +29,16 @@ if [[ "$*" = --repeat ]]; then
 fi
 python3 -B "$source_tree/replay.py" > "$tmp/prefix.log"
 python3 -B "$here/certify.py" "$tmp/Books.lean"
+python3 -B "$source_tree/refusal.py" > "$tmp/decisions.txt"
+python3 -B "$here/decisions.py" "$tmp/decisions.txt" > "$tmp/Decisions.lean"
 cd "$root/formal"
 export LEAN_PATH="$tmp" LEAN_NUM_THREADS=1
-for m in Price Settlement Prefix Peak Books; do
+for m in Price Settlement Prefix Peak Books Choice Decisions; do
   case "$m" in
     Price|Settlement) base="$here/../../paid-concepts" ;;
     Prefix) base="$source_tree" ;;
-    Peak) base="$here" ;;
-    Books) base="$tmp" ;;
+    Peak|Choice) base="$here" ;;
+    Books|Decisions) base="$tmp" ;;
   esac
   lean -j1 -DwarningAsError=true -R "$base" -o "$tmp/$m.olean" "$base/$m.lean" > "$tmp/$m.log" ||
     { cat "$tmp/$m.log" >&2; exit 1; }
@@ -53,7 +55,9 @@ expect.update("post"+s for s in record["blocked_on_reference"])
 expect.update("pre"+str(s) for s in range(1262301,1262333) if s not in (1262324,1262327))
 expect.update(key+str(s) for s in settled for key in ("ready","limit","combined"))
 seen=set()
-for m in ("Prefix","Peak","Books"):
+expect.update("PaidConcepts.Offer."+n for n in ("obstruction","sameRule","forced"))
+expect.update(("byResponse","inParallel","noFixedPair"))
+for m in ("Prefix","Peak","Books","Choice","Decisions"):
     for line in (logs/(m+".log")).read_text().splitlines():
         match=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.+)\])",line)
         if not match or match[1] in seen:
@@ -61,7 +65,7 @@ for m in ("Prefix","Peak","Books"):
         if match[2] and set(match[2].split(", ")) - {"propext","Quot.sound","Classical.choice"}:
             raise ValueError(line)
         seen.add(match[1])
-if seen!=expect or len(seen)!=81:
+if seen!=expect or len(seen)!=87:
     raise ValueError(("receipts",seen^expect))
-print("PC2 timing: independently replayed 32 pairs and checked all 81 named declarations.")
+print("PC2 timing: replayed 32 pairs, checked 81 timing and 6 offer declarations.")
 PY
