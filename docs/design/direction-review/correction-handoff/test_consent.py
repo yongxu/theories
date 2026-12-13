@@ -1,11 +1,38 @@
 """No archived outcomes or new draws are used to set these checks."""
 import unittest
 
+from advance import offer, settle
 from conduct import DUE, FEE, TEST, deposits, respond, restore, terms
 from score import conflict, options, rights
 
 
 class Terms(unittest.TestCase):
+    def test_quote_uses_only_the_current_budget(self):
+        self.assertEqual(offer([9439, 43059]), [16810, -16810])
+        self.assertEqual(offer([43059, 9439]), [-16810, 16810])
+        for x in range(16):
+            for y in range(16):
+                feasible = {d: min(x+d, y-d)-4 for d in range(-4, 5)
+                            if x+d >= 4 and y-d >= 4}
+                quote = offer([x, y], half=4)
+                if not feasible:
+                    self.assertIsNone(quote)
+                    continue
+                self.assertEqual(sum(quote), 0)
+                if min(x, y) >= 4:
+                    self.assertEqual(quote[0], 0)
+                else:
+                    self.assertEqual(quote[0], max(feasible, key=lambda d: (feasible[d], -abs(d))))
+
+    def test_return_boundary(self):
+        for i in (0, 1):
+            for income in (0, 15648, 15649, 25088):
+                step = 1 if i == 0 else -1
+                end, owed = settle([1161+income]*2, [16810*step, -16810*step])
+                self.assertEqual(owed, max(15649-income, 0))
+                self.assertEqual(sum(end), 2*(1161+income))
+                self.assertEqual(end[i], max(0, income-15649))
+
     def test_scope(self):
         self.assertEqual(deposits([DUE-1, 10*DUE]), [0, 0])
         cash = [DUE+TEST, DUE+TEST-1]
