@@ -75,12 +75,14 @@ def main(lives, cases):
             continue
         require(alt["held"] == base["held"], "different eligibility")
         check_tail(audit, readers, steps, alt["end"], alt["unspent"])
+        retained_left = sum(m["owed"] if m["offset"] > 0 else -m["owed"]
+                            for m in alt["advances"])
         for who, (left, right) in enumerate(zip(base["parties"], alt["parties"], strict=True)):
             require(left.keys() == right.keys(), "missing or extra objections")
             for rule, trial in right.items():
                 for old_g, g in zip(left[rule]["tails"], trial["tails"], strict=True):
                     require(g["personal"] == old_g["personal"], "new testimony on the same case")
-                check_tail(audit, readers, steps, alt["end"], trial, who, rule)
+                check_tail(audit, readers, steps, alt["end"], trial, who, rule, retained_left)
     require(contrast(all_rows) == json.loads((HERE/"contrast.json").read_text()), "wrong comparison")
     print(len(all_rows), "matched continuations", dict(counts))
 

@@ -107,7 +107,21 @@ def check_g(audit, reader, g, letter, base, cash, voter, rule):
     reader.counts["G"] += 1
 
 
-def check_tail(audit, readers, steps, cash, trial, voter=None, rule=None):
+def check_minimum(start, end, payer, fee, retained_left):
+    """Post hoc only. Orient the two accounts by who bought the evidence."""
+    a, b = start[payer], start[1-payer]
+    x, y = end[payer], end[1-payer]
+    retained = retained_left if payer == 0 else -retained_left
+    gain = y-b
+    # The unreturned part raised one balance and lowered the other equally.
+    require(x-a == gain-fee+2*retained, "unexplained change between accounts")
+    miss = (b <= x < a and b <= y) or (a <= y < b and a <= x)
+    if not retained:
+        require(miss == (max(0, fee-(a-b)) <= gain < fee), "wrong fee interval")
+    return miss
+
+
+def check_tail(audit, readers, steps, cash, trial, voter=None, rule=None, retained_left=0):
     d, _, f = steps
     gs = trial["tails"]
     require(len(gs) == 2*int(min(f["end"]) >= 49152), "missing or invented G")
@@ -119,7 +133,11 @@ def check_tail(audit, readers, steps, cash, trial, voter=None, rule=None):
     if gs and voter is not None:
         counts = readers[0].counts
         counts["paid same-world decisions"] += 1
-        if not enter and min(gs[0]["end"]) >= min(d["start"]):
+        end = gs[0]["end"]
+        miss = check_minimum(d["start"], end, voter, gs[0]["personal"]["amount"], retained_left)
+        require(miss == (not enter and min(end) >= min(d["start"])), "wrong individual deficit")
+        counts["unequal gains before fee" if retained_left else "fee interval checked"] += 1
+        if miss:
             counts["false admissions by minimum"] += 1
             counts["false admissions by minimum / " + rule] += 1
     for branch, reader in zip(("later", "still"), readers[2:], strict=True):

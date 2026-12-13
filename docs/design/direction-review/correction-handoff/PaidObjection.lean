@@ -193,6 +193,23 @@ theorem initialOffer :
   rw [interval]
   omega
 
+/-- Both accounts must regain their own opening balance. A comparison of
+minima can hide a loss only in the account that started strictly higher.
+The two closing balances may include any unpaid transfers. -/
+theorem minimumMiss (a b x y : ℤ) :
+    (min a b ≤ min x y ∧ ¬ (a ≤ x ∧ b ≤ y)) ↔
+    (b ≤ x ∧ x < a ∧ b ≤ y) ∨ (a ≤ y ∧ y < b ∧ a ≤ x) := by
+  omega
+
+/-- Specialize to a common net gain and one fee paid by the first account.
+In particular, equal opening balances make this interval empty. -/
+theorem feeBand (a b gain cost : ℤ) (nonneg : 0 ≤ cost) :
+    (min a b ≤ min (a + gain - cost) (b + gain) ∧
+      ¬ (a ≤ a + gain - cost ∧ b ≤ b + gain)) ↔
+    max 0 (cost - (a - b)) ≤ gain ∧ gain < cost := by
+  rw [minimumMiss]
+  omega
+
 end Payment
 
 /-- Apply the inherited PC1 price rule to each wallet separately.
@@ -218,5 +235,7 @@ theorem checkPath (a b reserve : ℤ) (l r : List ℤ) (x y : ℤ) :
 #print axioms settle
 #print axioms canDefault
 #print axioms restoration
+#print axioms minimumMiss
+#print axioms feeBand
 #print axioms initialOffer
 end PaidObjection

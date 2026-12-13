@@ -97,7 +97,12 @@ def check(dest, mathlib):
         print(name, "compiled", flush=True)
         if name in ("PaidObjection", "Bills"):
             lines = result.stdout.strip().splitlines()
-            require(len(lines) == 10 and all(line.endswith(("does not depend on any axioms",
+            expected = 12 if name == "PaidObjection" else 10
+            if name == "PaidObjection":
+                for theorem in ("minimumMiss", "feeBand"):
+                    tag = f"'PaidObjection.{theorem}' "
+                    require(sum(line.startswith(tag) for line in lines) == 1, tag)
+            require(len(lines) == expected and all(line.endswith(("does not depend on any axioms",
                     "depends on axioms: [propext, Classical.choice, Quot.sound]",
                     "depends on axioms: [propext]")) for line in lines), result.stdout)
             print(result.stdout, end="", flush=True)
