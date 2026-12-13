@@ -1,5 +1,6 @@
 """Retrospective PC3 comparison, fixed at 5176d79dee. Run with Python 3.14.3."""
 from itertools import product
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -9,6 +10,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
 REV = "dd71186e702a27424bb511367c4f9849499e5ae2"
+STOP_REV = "7a1e097db731995ab758f580c511b2c73ce37a81"
 BASE = "empirical/synthetic/shared-relearning"
 JOINT = BASE + "/joint"
 BOTH = (0, 1)
@@ -44,7 +46,7 @@ def extra_limit(row, pc):
     return cash - required
 
 
-def replay(trial, panel, data, side, changed):
+def replay(trial, panel, data, side, changed, stop_rule):
     def saved(arm):
         return data["legs"][data["arms"][arm]["third"][side][changed]]
 
@@ -66,7 +68,7 @@ def replay(trial, panel, data, side, changed):
                 + trial.policy.effect(panel.lib, other, x)) / 2
 
     def observe(lib, block, n):
-        check(n == 8, "unexpected pilot length")
+        check(1 <= n <= 8, "unexpected pilot length")
         out = []
         g = block.geom
         for i, x in enumerate(block.x_batches[0][:n]):
@@ -106,10 +108,33 @@ def replay(trial, panel, data, side, changed):
                 + (need("directKeep") - need("keep")
                    + need("directSwitch") - need("switch")) / 2 - 250000 * gap)
     check(abs(expected - new["bills"][0][0]) < 3, "midpoint identity")
-    return new, drift
+    adaptive = None
+    if stop_rule:
+        # Same blocks and packets. A new execution never uses the leg cache.
+        panel.cap = None
+
+        def stopping_leg():
+            end = stop_rule.variant(trial).execute(
+                panel, side, 2, changed, "choose", old["cash"], own, other)
+            result = panel.record["legs"][end.index]
+            check(result["probe"] == len(result["observed"])
+                  and result["observed"] == result["evidence"], "stopped prefix")
+            check(result["fees"] == old["fees"] and result["cash"] == old["cash"],
+                  "stopping charges")
+            return result
+
+        base = stopping_leg()
+        check(base["evidence"] == old["evidence"][:base["probe"]], "base prefix")
+        with patch.object(trial, "preview", observe), patch.object(trial, "actual_loss", loss):
+            combined = stopping_leg()
+        check(combined["evidence"] == new["evidence"][:combined["probe"]], "mean prefix")
+        adaptive = base, combined
+    return new, drift, adaptive
 
 
-def compare(trial, audit):
+def compare(trial, audit, stop_rule):
+    stop_wins, combined_wins, different = set(), set(), []
+    lengths = []
     lib = trial.pc.archive(ROOT)
     data = list(map(json.loads, source(JOINT + "/ledger.jsonl").splitlines()))
     check([p["seed"] for p in data] == list(audit.SEEDS), "panel")
@@ -127,7 +152,16 @@ def compare(trial, audit):
             changed = old["t"] == 60 and old.get("probe") == 8 and old["own"] and old["offer"]
             if changed:
                 panel = panel or trial.Panel(lib, p["seed"], ())
-                new, drift = replay(trial, panel, p, side, change)
+                new, drift, adaptive = replay(trial, panel, p, side, change, stop_rule)
+                if adaptive:
+                    base, combined = adaptive
+                    lengths.append((base["probe"], combined["probe"]))
+                    if base["probe"] != combined["probe"] or base["move"] != combined["move"]:
+                        different.append((key, lengths[-1], base["move"], combined["move"]))
+                    if base["steps"] == 90:
+                        stop_wins.add(key)
+                    if combined["steps"] == 90:
+                        combined_wins.add(key)
                 maximum = max(maximum, drift)
                 audit.check_book(new, panel.record["packets"])
                 if new["move"] != old["move"]:
@@ -142,6 +176,9 @@ def compare(trial, audit):
                       new["steps"], old["left"], new["left"], limits[key])
             else:
                 new = old
+                if old["steps"] == 90:
+                    stop_wins.add(key)
+                    combined_wins.add(key)
             if new["steps"] == 90:
                 new_wins.add(key)
 
@@ -170,6 +207,30 @@ def compare(trial, audit):
               "new vs original", sorted(paid_pairs-b), "lost", sorted(b-paid_pairs))
     print("unrecovered", sorted(k for k,v in limits.items() if v is None))
 
+    if stop_rule:
+        check(len(lengths) == 72, "missing double-packet legs")
+        print("adaptive probes", tuple(map(sum, zip(*lengths))), "mismatches", different)
+        for name, wins in (("stop", stop_wins), ("combined", combined_wins)):
+            people, pairs = robust(wins)
+            print(name, len(wins), len(people), len(pairs), sorted(pairs))
+            for ref, baseline in (("old", old_wins), ("mean", new_wins), ("stop", stop_wins)):
+                if ref != name:
+                    print(name, "vs", ref, "gained", sorted(wins-baseline),
+                          "lost", sorted(baseline-wins))
+
+
+def load_stop(folder):
+    # Import the pinned stopping policy only, never its data generator or new panel.
+    path = "empirical/synthetic/inquiry-inheritance/preview/preview.py"
+    dest = Path(folder)/path
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(subprocess.check_output(["git", "show", f"{STOP_REV}:{path}"], cwd=ROOT))
+    spec = importlib.util.spec_from_file_location("paid_stop", dest)
+    rule = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rule)
+    check(rule.SOURCE == REV, "different PC3 source")
+    return rule
+
 
 if __name__ == "__main__":
     check(sys.version_info[:2] == (3, 14), "use CPython 3.14 for PC3 float replay")
@@ -182,4 +243,5 @@ if __name__ == "__main__":
         sys.path.insert(0, str(Path(tmp)/JOINT))
         import trial
         import audit
-        compare(trial, audit)
+        check(sys.argv[1:] in ([], ["--with-stop"]), "expected [--with-stop]")
+        compare(trial, audit, load_stop(tmp) if sys.argv[1:] else None)
