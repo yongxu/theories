@@ -361,6 +361,8 @@ git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
 <a id="earned-review"></a>
 **旧证明确实用在了哪一步？** [从带噪的局部预测到第三次改正](inquiry-inheritance/README.zh.md)，旧相遇决定读数的分布，《文》的判据区分了能定价和能解释，PC1 逐笔核算后来者能否进场。[个人复查](correction-handoff/README.zh.md#replay)沿用同一份信、两户余额和后续。逐户查，才能看见同费忽略证据时右户还差 14840 格。[原判、事后重算与仍能打平的办法](ROADMAP-2026-12-12.zh.md#paid-review)分开保留。
 
+**每一步留下什么，才还有下一步？** [交接后的可行行动](correction-dynamics/README.zh.md#step)接回 PC1 的逐笔支付、共同做法判据和有界追问。前后都只准按实际送达的消息行动。[持续纠正](correction-dynamics/README.zh.md#renew)用最大不动点判定能否对每种可能后续一直守约。[信息与终止风险的界](correction-dynamics/README.zh.md#risk)另需逐对核实概率条件。[同一棵树上的取舍](ROADMAP-2026-12-12.zh.md#continuing-correction)来自[四本旧账的有限重放](correction-dynamics/REPLAY.zh.md#replay)。这些账还不能证明同一方案能永远持续。
+
 <a id="protect-after-loss"></a>
 ### 保住下一次提意见的机会，会使自己再也查不出这次损失的原因吗？
 
