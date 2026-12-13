@@ -46,10 +46,21 @@ for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive PrefixCost O
   compile "$m" "$here"
   tee -a "$out/results" < "$out/$m.log"
 done
-test "$(wc -l < "$out/results")" -eq 355
-if grep -Ev "^'ReturnFuel[.][a-zA-Z.0-9_]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" "$out/results"; then
-  exit 1
-fi
+python3 -B - "$out/results" <<'PYTHON'
+import pathlib, re, sys
+
+# A long theorem name can make Lean wrap the list after a comma.
+lines = pathlib.Path(sys.argv[1]).read_text().replace(",\n ", ", ").splitlines()
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+seen = set()
+for line in lines:
+    m = re.fullmatch(r"'(ReturnFuel[.][a-zA-Z.0-9_]+)' (?:does not depend on any axioms|depends on axioms: \[(.+)\])", line)
+    if not m or m[1] in seen or (m[2] and set(m[2].split(", ")) - allowed):
+        raise SystemExit("Unexpected axiom report: " + line)
+    seen.add(m[1])
+if len(seen) != 359:
+    raise SystemExit(f"Expected 359 distinct reports, got {len(seen)}")
+PYTHON
 # Reproduce the two sets of actions for each single shared short tick.
 echo 'import PairedTrace' > "$out/RunPair.lean"
 lean -j1 --run "$out/RunPair.lean" > "$out/paired.txt"

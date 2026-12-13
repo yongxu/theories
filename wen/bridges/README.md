@@ -1,6 +1,6 @@
 # Wen ↔ Dao bridges
 
-**Use a law on a new question.** [RepairFromWen](../proofs/RepairFromWen.lean) applies the exported 精摘判 to [two trajectories](../../formal/Dao/Core/LocalRegeneration.lean). One word suffices for every passive central reading. Once the reader asks about recovery after deletion, the word must distinguish the two seeds. The example checks its proof dependencies and rejects substitution of the corresponding Dao theorem. Its questions are hand-formalized.
+**Use a law on a new question.** [RepairFromWen](../proofs/RepairFromWen.lean) applies the exported 精摘判 to [two trajectories](../../formal/Dao/Core/LocalRegeneration.lean). One word suffices for every passive central reading. Once the reader asks about recovery after deletion, the word must distinguish the two seeds. With decidable equality on words, `permissionIff` shows exactly when a reader can authorize the proposed deletion of site 2 at tick one exactly when it is harmless and recover the whole field at tick two. The proof must use both the exported Wen law and [the common response criterion](../../formal/Dao/Core/Observation.lean#L829). A dependency check rejects substitution of the corresponding Dao exactness proof. The questions are hand-formalized.
 
 Build `Dao.Core.LocalRegeneration` along with the bridge dependencies before running the verifier. It checks this downstream use separately from the inventory of sentence correspondences.
 
