@@ -22,7 +22,7 @@ def verify(cache, formal):
             "Toolchain mismatch")
     libs = sorted((formal / ".lake/packages").glob("*/.lake/build/lib/lean"))
     require(any((lib / "Mathlib.olean").is_file() for lib in libs), "Need pinned Mathlib")
-    entries = subprocess.check_output(["git", "ls-tree", "-r", base["ARCHIVE"]], cwd=ROOT)
+    entries = subprocess.check_output(["git", "ls-tree", "--full-tree", "-r", base["ARCHIVE"]], cwd=ROOT)
     archive = {path: info.split()[-1] for info, path in
                (line.split(b"\t", 1) for line in entries.splitlines())}
     done = set()

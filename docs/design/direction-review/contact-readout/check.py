@@ -16,9 +16,23 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 ARCHIVE = "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean"
 CHECKS = {
-    "Phases": 4, "ContactEcho": 6, "RepairVisit": 8, "BitLimit": 4,
-    "FixedRead": 1, "ContactRepair": 7, "EntryOutcome": 5, "ContactEntry": 4,
-    "AfterShield": 3,
+    "Phases": ("ContactEcho", "projective vec_unit readSource readBath"),
+    "ContactEcho": ("ContactEcho", "original accounting recovered erased law localOnly"),
+    "RepairVisit": ("RepairVisit",
+        "paidHistory choice accepted installed transfer "
+        "finish correctIff noSecondRead"),
+    "BitLimit": ("RepairVisit", "oneBit publicCoin attained threeSymbols"),
+    "FixedRead": ("RepairVisit", "fixedRead"),
+    "ContactRepair": ("ContactRepair", "beforeLoss byBranch sameTotals rate range average threshold"),
+    "EntryOutcome": ("EntryOutcome", "response boundary window actual leak"),
+    "ContactEntry": ("ContactEntry", "detector gateLaw authority timePrice"),
+    "AfterShield": ("AfterShield", "irreversible keeps diagnosis"),
+    "RoomToCorrect": ("RoomToCorrect",
+        "paid wrong shared response optimal "
+        "diagnostic noCertificate bitBest reversal accessible otherAxis"),
+    "ReadCalibration": ("ReadCalibration",
+        "positive anyFile falsify opportunityIff indistinguishable "
+        "noClearance"),
 }
 # srcDir entries for these imports in the archived lakefile.toml.
 DIRS = {
@@ -36,6 +50,21 @@ DIRS = {
 def require(ok, message):
     if not ok:
         raise RuntimeError(message)
+
+
+def audit(module, text):
+    """Require one actual Lean report for each expected name, in source order."""
+    namespace, names = CHECKS[module]
+    lines = [s for s in text.splitlines() if "axioms" in s]
+    expected = [f"'{namespace}.{name}'" for name in names.split()]
+    require([line.split(" ", 1)[0] for line in lines] == expected, f"{module}: {text}")
+    for line in lines:
+        _, report = line.split(" ", 1)
+        if report == "does not depend on any axioms":
+            continue
+        hits = re.fullmatch(r"depends on axioms: \[([^\]]+)\]", report)
+        require(hits and set(hits[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, line)
+    return lines
 
 
 def replay(args, dest):
@@ -88,12 +117,8 @@ def replay(args, dest):
             if result.returncode or "sorryAx" in text or "declaration uses 'sorry'" in text:
                 raise RuntimeError(text)
             if module in CHECKS:
-                lines = [s for s in text.splitlines() if "axioms" in s]
-                require(len(lines) == CHECKS[module], text)
+                lines = audit(module, text)
                 for line in lines:
-                    if "does not depend on any axioms" not in line:
-                        names = line.split("depends on axioms: [")[-1].removesuffix("]").split(", ")
-                        require(set(names) <= {"propext", "Classical.choice", "Quot.sound"}, line)
                     print(line)
                 count += len(lines)
         done.add(module)
