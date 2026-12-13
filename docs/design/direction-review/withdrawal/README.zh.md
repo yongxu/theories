@@ -1,6 +1,6 @@
 # 删掉原件，学过它的人就不再照办了吗？
 
-2026-12-13　·　[从损失中学会下一问](../CONTINUITY.zh.md#after-loss)　·　[生效前的异议](../CONTINUITY.zh.md#before-delivery)　·　[共同来源的纸面问题](../THE-WHOLE-QUESTION-2026-12-12.zh.md)
+2026-12-13　·　[从损失中学会下一问](../CONTINUITY.zh.md#after-loss)　·　[生效前的异议](../CONTINUITY.zh.md#before-delivery)　·　[共同来源的原问题](../THE-WHOLE-QUESTION-2026-12-12.zh.md)
 
 先看一件具体的事。甲的意见被覆盖，只剩下乙在执行。接手者从损失中重新发现了甲能指出的危险。现在乙撤回自己的规则，约定是**乙那一路不能再独自触发保护，甲找回来的理由仍有效**。删掉清单上的乙，够不够？
 
