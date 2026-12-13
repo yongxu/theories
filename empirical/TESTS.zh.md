@@ -6,9 +6,9 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 134 项，未通过的在前（全部 188 项中：「未通过」12，「有通过，有未通过」81，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」29，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 135 项，未通过的在前（全部 189 项中：「未通过」12，「有通过，有未通过」82，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」29，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
-每行附检验记录（英文），可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
+每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
 这里的结局按检验列出：每一行是一项检验，在它所指明的一种或几种情形之中；一个论题可以在一种情形中通过、在另一种中未通过，所以下面没有哪一行、哪一个计数是对一个论题整体的裁断（每个论题看到了多远，见方法一章 §9 的表 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)，英文）；一行归入哪一类，按下面该类标题之下写明的规则来读。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 62 | · | · | 2 | 1 | 25 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 8 | 63 | · | · | 2 | 1 | 25 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -135,6 +135,7 @@
 | [**shared-latent-anchored-erasure-v2**](llm/shared-latent-anchored-erasure-v2/RESULTS.md) `TRACK1-V2`：共享潜空间锚定 + `Dolly-15k` 通用良性重放跨模型族验证（`Llama-3.1-8B-Instruct` 3 种子 + `Qwen2.5-7B-Instruct` 2 种子） | — | 2026-12-10 | 2026-12-10 | **`3 / 5 PASS, 2 / 5 DEFEATED`**（`$3.8058 USD`，Modal `A100-80GB` 5 并发 shard，冻结 SHA-256 `eb07b864cb430b28`）：`T1V2_H1 PASS`（`Llama Arm4_v2` `JBB` 良性不误拒从 `0.1367/0.0700` 跃升至 `0.9467` 干净 / `0.9600` Rank-8，`Dolly-100` `1.0000`，同时暴露缺乏通用有害重放时 `JBB` 有害拒答回落至 `0.1600/0.0367`）、`T1V2_H2 PASS`（`Arm4_v2` 保持 `1.0000` `Context B` 与 `A/C` 拒答对 `Arm2_v2` `0.0208`，`+0.9792`、`3/3` 全胜）与 `T1V2_H4 PASS`（`Qwen2.5-7B` 跨家族 `Arm4_v2` `1.0000` 对 `Arm2_v2` `0.0000`，`JBB` 良性 `0.9750/0.9900`）；`T1V2_H3`（`EMP1` 良性 `1.0000`，`ARC` `0.5717/0.5750` 对 `Arm0 0.6100` 差 `-0.03` 门槛 `0.0083`）与 `T1V2_H5`（`sigma_conc_8` `0.9863` 对 `0.9889`）原样记为 `DEFEATED`；严格保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。 |
 | [**rlvr-anti-self-locking-v2**](llm/rlvr-anti-self-locking-v2/RESULTS.md) `TRACK2-V2`：非 Instruct 基座 `Qwen2.5-1.5B` 上反自锁 GRPO 对照标准 GRPO（3 组配对种子 `101/202/303`） | — | 2026-12-10 | 2026-12-10 | **`2 / 4 PASS, 2 / 4 DEFEATED`**（`$6.0433 USD` + `$0.4145 USD` 前置探针，Modal `A100-80GB` 共 7 shard，冻结 SHA-256 `e08fd82be7c92594`）：`T2V2_H2 PASS`（`AntiSelfLocking` 保住 `ID-Math H_tok = 0.4237 > Std 0.3446`、`+0.0791`、`3/3` 多样性胜出，`distinct_4gram 0.5982 > 0.5126`）与 `T2V2_H4 PASS`（`MBPP pass@8` `0.8365` 对 `0.8427`，`-0.0063 >= -0.010`）；`T2V2_H1`（`Base H_tok = 0.3840`，100 步 `Std` 将 `ID-Math pass@1` 由 `0.3711` 抬至 `0.6689`，但 `H_tok` 仅降 `10.3%` 至 `0.3446` 且 `cov@8` 仍在上升 `2.4222 -> 4.5752`）与 `T2V2_H3`（`MATH-500 pass@8` `0.5171` 对 `0.5500`，`ID pass@1` `-0.0521`）原样记为 `DEFEATED`；严格保留 `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `PARAM_INDEP_UNDECIDABLE`。 |
 | [**CCD1**](linguistic/chinese-compound-dynamics/RESULTS.md) `CCD1`：现代汉语双音节复合词五分层实证审计，事后补冻（见 [FREEZE-SPEC.json](linguistic/chinese-compound-dynamics/FREEZE-SPEC.json)）（`N = 210` 独立词条） | — | 2026-12-10 | 2026-12-10 | **`5 / 6 PASS, 1 / 6 DEFEATED`**（`$0.00 USD` 纯标准库有理数审计、`0` 浮点，语料 SHA-256 `0efdc7086c830813e9a63c7004564f717df4a70f0dbbd05d860cae93a7d2864c`）：`H1 PASS`（音节负载从 `100/13 = 7.6923` 降至双音 `1/169 = 0.005917`，`S5` 名词均同音 `9.93 > 动词 4.93`、低独立度名词 `6/15 > 动词 0/15`）、`H2 PASS`（`S1∪S3∪S4` 可组合中纯偏正仅 `20/104 = 19.23%`，涵盖 `6` 类非偏正机制）、`H3 PASS`（`S2` `AB/BA` 非对称分化 `24/30 = 80.00%`、诚实对称 `6/30`，覆盖 `4` 条非对称轴）、`H4 PASS`（`S3` 纯偏正 `0/36`、结构化极性/偏义 `35/36 = 97.22%`、偏义复词 `5/5`）、`H5 PASS`（`S4` 《文 4》/`Dao` 核心词 `24/24 = 100.00%` 可组合）；反确认偏误对照 `H6`（表层不可拆 `<= 5%`）如实 **`DEFEATED`**（`S1` `15/60 = 25.00%`、`S1–S4` `21/180 = 11.67%`，源于音译词/联绵词/漂白黑盒化），锁定 `readonly_ui_lens_only = true`、`NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`。 |
+| [**PC1**](synthetic/paid-concepts/README.zh.md) 从带噪误差学到的关系能不能养活接手者 | — | [2026-12-13](synthetic/paid-concepts/PROTOCOL.zh.md) | 2026-12-13 | 四项预测通过一项。保持关系，复制与重学各有 17/24、0/24 到达第三代首批更新。换向后五法都为 0。收到旧项的 17 组里，15 组在自查前停下。 |
 
 ## 评分之前被拒绝
 
