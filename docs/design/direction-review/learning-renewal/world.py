@@ -20,14 +20,20 @@ class Medium:
     slots: tuple[int, ...] = (0, 0, 0)
     head: int = 0
     pressure: int = 0
+    drift: Q = Q(0)
 
     def terms(self) -> Formula:
         return tuple((fixed + (pool[j],), c)
                      for (fixed, pool, c), j in zip(BLOCKS, self.slots, strict=True))
 
     def contact(self, side: int) -> tuple[Vector, Vector]:
-        x = tuple(Q(18 + j, 17) + Q(self.pressure + side, 289) for j in range(16))
-        z = tuple(Q(1, 2) + t / 3 for t in reversed(x))
+        x = tuple(Q(18 + j, 17) + (self.pressure + side + self.drift) / 289
+                  for j in range(16))
+        if self.drift:
+            base = Q(2, 5) if side else Q(1, 32)
+            z = tuple(base + (j + self.drift) / 100000 for j in range(16))
+        else:
+            z = tuple(Q(1, 2) + t / 3 for t in reversed(x))
         return x, z
 
     def feedback(self, x: Vector, mask: Mask, command: Q) -> Q:
@@ -46,7 +52,8 @@ class Medium:
         slots = list(self.slots)
         width = len(BLOCKS[i][1])
         slots[i] = (slots[i] + 1 + p % (width - 1)) % width
-        return Medium(tuple(slots), (i + 1) % len(slots), p)
+        return Medium(tuple(slots), (i + 1) % len(slots), p,
+                      self.drift / (1 + self.drift))
 
 
 @dataclass(frozen=True)
@@ -76,6 +83,7 @@ class Conditions:
     material: bool = True
     link: bool = False
     consult: bool = True
+    guard: bool = False
 
 
 @dataclass(frozen=True)
@@ -88,10 +96,23 @@ class Event:
     rebuilt: int = 0
 
 
-def start(balance: int = 51, both: bool = False) -> State:
+def start(balance: int = 51, both: bool = False, drift: bool = False) -> State:
     if balance < 0:
         raise ValueError("negative initial balance")
-    return State((Kit(balance), Kit(balance) if both else None))
+    return State((Kit(balance), Kit(balance) if both else None),
+                 medium=Medium(drift=Q(int(drift))))
+
+
+def allocate(kit: Kit, learned: Formula, n: int, available: int,
+             law: Conditions) -> tuple[int, Regions]:
+    """Keep enough for one fresh search before starting a new index."""
+    regions = revise(kit.regions, kit.record, learned) if law.link else ()
+    essential = 2 + len(learned)
+    if law.guard and not kit.regions:
+        cold = 2 + n * len(learned)
+        if available - essential - len(regions) < cold:
+            regions = ()
+    return essential + len(regions), regions
 
 
 def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, ...]]:
@@ -106,8 +127,9 @@ def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, 
         if kit is None:
             continue
         site = SITES[s.phase][i]
-        a = attempt(kit.balance, kit.record, *s.medium.contact(i),
-                    s.medium.feedback, law.guide, kit.regions if law.consult else ())
+        x, z = s.medium.contact(i)
+        a = attempt(kit.balance, kit.record, x, z, s.medium.feedback,
+                    law.guide, kit.regions if law.consult else ())
         if not a.ready or site not in s.field:
             events.append(Event(i, a, "dry" if a.ready else a.status, site))
             continue
@@ -118,8 +140,7 @@ def tick(s: State, law: Conditions = Conditions()) -> tuple[State, tuple[Event, 
         drive = drive.driven(i, a.log[-1].command)
         income = law.yield_per_site if law.route else 0
         available = a.remaining + income
-        regions = revise(kit.regions, kit.record, a.learned) if law.link else ()
-        fee = 2 + len(a.learned) + len(regions)
+        fee, regions = allocate(kit, a.learned, len(x), available, law)
         if law.material and available >= fee:
             kits[1 - i] = Kit(available - fee, a.learned, regions)
             events.append(Event(i, a, "rebuilt", site, income, fee))
