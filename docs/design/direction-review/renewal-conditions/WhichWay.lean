@@ -123,24 +123,90 @@ theorem thirdFork :
   intro i l
   rcases (show i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 by omega) with rfl|rfl|rfl|rfl <;> rfl
 
+open Dao.Core.Observation.Response
+
+/-- Test only the first movement, on reached handoffs in the encounter-present
+world. Serving both actual devices at the second tick is proved in WalkingRun. -/
+def firstOK (x : Flows × Nat) (a : Move 1) :=
+  let v := journey x.1 true x.2
+  Possible v.group.field v.d (urgent x.1 x.2) a
+
+/-- An arbitrary record suffices exactly when it can recover the current need.
+This does not require knowing which device will draw. -/
+theorem firstIff {M : Type} (read : Flows × Nat → M) :
+    Shared (fun _ => True) read firstOK ↔
+      ∃ d : M → Bool, ∀ x : Flows × Nat, d (read x) = urgent x.1 x.2 := by
+  refine (sharedIffDecode (fun _ => True) read firstOK (fun x => urgent x.1 x.2)
+    (fun a => decide (a.val ≠ 1)) steer ?_
+    (fun x _ => enoughSignal (linked x.1 true x.2).holds _)).trans (by simp only [true_implies])
+  intro x _ a ok
+  have h := mustSignal (linked x.1 true x.2).holds ok
+  change decide (a.val ≠ 1) = urgent x.1 x.2
+  cases e : urgent x.1 x.2 with
+  | false => exact decide_eq_false fun ne => ne (h.mpr e)
+  | true => exact decide_eq_true fun eq => Bool.noConfusion (e.symm.trans (h.mp eq))
+
+/-- At the same reached handoffs, replace the bit in the actual controller.
+With the original second-tick allocation, a suitable decoder serves both
+users in both histories. `Served.link` then supplies the next handoff.
+This is existence of a controller, not success of every possible move. -/
+theorem handoffIff {M : Type} (read : Flows × Nat → M) :
+    Shared (fun _ => True) read firstOK ↔
+      ∃ d : M → Bool, ∀ p n h,
+        Served p h n { stop p h n with on := d (read (p,n)) } := by
+  refine (firstIff read).trans ?_
+  constructor
+  · rintro ⟨d,hd⟩
+    refine ⟨d,fun p n h => ?_⟩
+    have bit : d (read (p,n)) = (stop p h n).on :=
+      (hd (p,n)).trans (signal p h n).symm
+    rw [bit]
+    exact served p h n
+  · rintro ⟨d,hd⟩
+    refine ⟨d,fun x => ?_⟩
+    have paid := hd x.1 x.2 true
+    have bit := paid.need
+    rw [paid.a,paid.b] at bit
+    exact bit
+
+/-- The signal is computed by the two devices before the head moves. -/
+theorem localSignal (h : Bool) :
+    Shared (fun _ => True) (fun x => (stop x.1 h x.2).on) firstOK := by
+  apply (handoffIff _).mpr
+  refine ⟨id,fun p n k => ?_⟩
+  change Served p k n { stop p k n with on := (stop p h n).on }
+  rw [signal p h n, ← signal p k n]
+  exact served p k n
+
 def Responds (policy : Flows → Nat → Move 1) (p : Flows) (n : Nat) :=
-  Possible (journey p true n).group.field (journey p true n).d (urgent p n) (policy p n)
+  firstOK (p,n) (policy p n)
 
 /-- Even if every other choice is unrestricted, success at these
 reached handoffs requires a distinction from each of the two users. -/
 theorem distinguish (policy : Flows → Nat → Move 1)
     (ok : ∀ p n, Responds policy p n) :
     policy steady 2 ≠ policy failFirst 2 ∧ policy steady 4 ≠ policy failThird 4 := by
-  have iffAt (p : Flows) (n : Nat) := mustSignal (linked p true n).holds (ok p n)
+  obtain ⟨d,decodes⟩ := (firstIff (fun x => policy x.1 x.2)).mp ⟨id,fun x _ => ok x.1 x.2⟩
   have need (p : Flows) (n : Nat) (l : urgent steady n = false) (r : urgent p n = true) :
       policy steady n ≠ policy p n := by
     intro eq
-    have a := (iffAt steady n).mpr l
-    rw [eq] at a
-    rw [(iffAt p n).mp a] at r
-    contradiction
+    have a : d (policy steady n) = false := (decodes (steady,n)).trans l
+    have b : d (policy p n) = true := (decodes (p,n)).trans r
+    exact Bool.noConfusion (a.symm.trans ((congrArg d eq).trans b))
   exact ⟨need _ _ rfl rfl,need _ _ rfl rfl⟩
 
+/-- A record based only on the listed public history fails already at the first fork. -/
+theorem pastInsufficient {M : Type} (read : Flows × Nat → M)
+    (publicOnly : ∀ p q n, SamePast p q n → read (p,n) = read (q,n)) :
+    ¬ Shared (fun _ => True) read firstOK := by
+  rintro ⟨f,ok⟩
+  have sep := distinguish (fun p n => f (read (p,n))) (fun p n => ok (p,n) trivial)
+  exact sep.1 (congrArg f (publicOnly _ _ _ firstFork.1))
+
+#print axioms firstIff
+#print axioms handoffIff
+#print axioms localSignal
+#print axioms pastInsufficient
 #print axioms mustSignal
 #print axioms enoughSignal
 #print axioms controls

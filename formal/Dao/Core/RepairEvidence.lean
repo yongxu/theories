@@ -204,8 +204,34 @@ theorem selectiveRepair (d : Damage) :
 
 /-- The first clause records the physical result on the entire field. The second
 requires abstaining exactly when the field would recover unaided. -/
-def Selective (policy : Damage → Bool) : Prop :=
-  ∀ d, Same (step (intervene d (policy d))) (run .six 2) ∧ (policy d = false ↔ recovers d)
+def Correct (d : Damage) (write : Bool) : Prop :=
+  Same (step (intervene d write)) (run .six 2) ∧ (write = false ↔ recovers d)
+
+def Selective (policy : Damage → Bool) : Prop := ∀ d, Correct d (policy d)
+
+/-- Arbitrary joint records, even ones that hide both individual readings.
+The required bit comes from the physical recovery test. -/
+theorem selectiveIffDecode {Q : Type u} (record : Damage → Q) :
+    (∃ f : Q → Bool, Selective fun d => f (record d)) ↔
+      ∃ f : Q → Bool, ∀ d, f (record d) = decideWrite (first d) (second d) := by
+  let need (d : Damage) := decideWrite (first d) (second d)
+  have forced (d : Damage) (_ : True) (a : Bool) (ok : Correct d a) : a = need d := by
+    have iff : a = false ↔ need d = false := ok.2.trans (selectiveRepair d).2.symm
+    revert iff
+    cases a <;> cases need d <;> intro iff
+    · rfl
+    · exact (iff.mp rfl).symm
+    · exact iff.mpr rfl
+    · rfl
+  have bridge := Response.sharedIffDecode (fun _ => True) record Correct need id id
+    forced (fun d _ => selectiveRepair d)
+  constructor
+  · rintro ⟨f, h⟩
+    obtain ⟨g, hg⟩ := bridge.mp ⟨f, fun d _ => h d⟩
+    exact ⟨g, fun d => hg d trivial⟩
+  · rintro ⟨g, hg⟩
+    obtain ⟨f, h⟩ := bridge.mpr ⟨g, fun d _ => hg d⟩
+    exact ⟨f, fun d => h d trivial⟩
 
 /-- With decidable message equality, the boundary for an executable intervention
 coincides with the boundary for propositional decoding in `messageIff`. -/
@@ -220,11 +246,9 @@ theorem protocolIff {Q : Type u} [DecidableEq Q] (m : Bool → Q) :
     have correct : ∀ x, read (m x) = x
       | true => decide_eq_true rfl
       | false => decide_eq_false sep
-    refine ⟨fun x q => decideWrite x (read q), ?_⟩
-    intro d
-    dsimp only
-    rw [correct]
-    exact selectiveRepair d
+    obtain ⟨f, h⟩ := (selectiveIffDecode (fun d => (first d, m (second d)))).mpr
+      ⟨fun z => decideWrite z.1 (read z.2), fun d => congrArg (decideWrite (first d)) (correct _)⟩
+    exact ⟨fun x y => f (x, y), h⟩
 
 /-- No downstream decision rule on the two local certificates can do this. -/
 theorem alarmsInsufficient (a b : Bool → Bool) (f : Bool → Bool → Bool)

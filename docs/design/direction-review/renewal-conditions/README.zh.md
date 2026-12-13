@@ -75,7 +75,7 @@
 <a id="check"></a>
 ## 复查与下一问
 
-在保有本地标签 `archive/v1-final` 和项目指定 Lean 的仓库里运行以下命令。只重编依赖和本题，检查本目录 71 份 Lean 文件的 355 项公理输出，重放两套装置的 18 行记录，并从接触前的整线独立核对 148 行。
+在保有本地标签 `archive/v1-final` 和项目指定 Lean 的仓库里运行以下命令。只重编依赖和本题，检查本目录 71 份 Lean 文件的 359 项公理输出，重放两套装置的 18 行记录，并从接触前的整线独立核对 148 行。
 
 ```sh
 bash docs/design/direction-review/renewal-conditions/check.sh

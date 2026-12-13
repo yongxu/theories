@@ -1,3 +1,5 @@
+import Dao.Core.Observation
+
 /-!
 First feasible offer in the retrospective timing replay. Each test reads one
 amount at a threshold. No seed, eventual reward or decision label is observable.
@@ -97,6 +99,42 @@ theorem forced {book : List Entry} {policy : Quote → Bool}
   have pass : keeps r (policy r.quote) = true := List.all_eq_true.mp ok r member
   cases v <;> cases eq : policy r.quote <;> simp [eq] at pass lost ⊢ <;> simp [pass] at lost
 
+open Dao.Core.Observation.Response
+
+/-- A retrospective outcome. It is never part of the borrower's quote. -/
+def joint (r : Entry) := r.repaid && r.agreeS == 90 && r.agreeT == 90
+
+/-- Some offers could allow both votes. Check uniqueness on the actual book. -/
+def strict (r : Entry) := keeps r true == joint r && keeps r false == !joint r
+
+theorem voteIff {book : List Entry} (checked : book.all strict = true)
+    (r : Entry) (hr : r ∈ book) (v : Bool) : keeps r v = true ↔ v = joint r := by
+  have h : strict r = true := List.all_eq_true.mp checked r hr
+  simp only [strict, Bool.and_eq_true, beq_iff_eq] at h
+  cases v
+  · rw [h.2]; cases joint r <;> decide
+  · rw [h.1]; cases joint r <;> decide
+
+/-- An arbitrary observation, as opposed to a particular fitted pair of tests. -/
+theorem recordIff {book : List Entry} (checked : book.all strict = true)
+    {M : Type} (read : Entry → M) :
+    Shared (fun r => r ∈ book) read (fun r v => keeps r v = true) ↔
+      ∃ f : M → Bool, ∀ r ∈ book, f (read r) = joint r :=
+  sharedIffDecode _ _ _ joint id id
+    (fun r h v => (voteIff checked r h v).mp)
+    (fun r h => (voteIff checked r h _).mpr rfl)
+
+/-- A change-side finisher who loses that opportunity when the vote is no. -/
+def lost (r : Entry) (v : Bool) := !v && r.agreeT == 90 && r.soloT != 90
+
+theorem sameLosses {book : List Entry} (checked : book.all strict = true)
+    (vote : Entry → Bool) (h : ∀ r ∈ book, keeps r (vote r) = true) :
+    book.filter (fun r => lost r (vote r)) = book.filter (fun r => lost r (joint r)) :=
+  List.filter_congr fun r hr => congrArg (lost r) ((voteIff checked r hr _).mp (h r hr))
+
+#print axioms voteIff
+#print axioms recordIff
+#print axioms sameLosses
 #print axioms obstruction
 #print axioms sameRule
 #print axioms forced

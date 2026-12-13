@@ -787,4 +787,78 @@ theorem noCutImpliesSelfRefitClosureWall {V : Type u} {S : Type v} (G : WriteGra
     ¬ ((∀ s, Survives s → cert s) ∧ (∀ s, cert s → Survives s)) :=
   agreeRefutesClosedCert hAgreeOnClosure hYes hNo cert hClosed
 
+/-! ## 7. Which actions can be chosen from a record?
+
+A single task may tolerate very different states. Exactness for a family of
+questions has a stronger meaning: it preserves feasibility on each occupied
+fibre for *every* task whose acceptable actions depend only on those answers.
+Take the questions to be `Continuation.after` for all finite experiments.
+-/
+
+namespace Response
+
+variable {S : Type u} {Q : Type v} {A : Type w}
+
+/-- One action that works in every admitted state behind this record. -/
+def Common (B : S → Prop) (q : S → Q) (ok : S → A → Prop) (z : Q) (a : A) : Prop :=
+  ∀ s, B s → q s = z → ok s a
+
+/-- The decision maker has a single total rule, including at unused records. -/
+def Shared (B : S → Prop) (q : S → Q) (ok : S → A → Prop) : Prop :=
+  ∃ f : Q → A, ∀ s, B s → ok s (f (q s))
+
+/-- Keep the selector in the conclusion. Pointwise existence of a common
+action does not itself supply a function selecting one on every fibre. -/
+theorem sharedIffCommon (B : S → Prop) (q : S → Q) (ok : S → A → Prop) :
+    Shared B q ok ↔ ∃ f : Q → A, ∀ z, Common B q ok z (f z) :=
+  ⟨fun ⟨f, h⟩ => ⟨f, fun _ s b e => e ▸ h s b⟩,
+   fun ⟨f, h⟩ => ⟨f, fun s b => h _ s b rfl⟩⟩
+
+/-- A conflicting pair defeats a rule. The two states may coincide:
+if a single state admits no action, refining the record cannot help. -/
+theorem conflict {B : S → Prop} {q : S → Q} {ok : S → A → Prop} {s t : S}
+    (bs : B s) (bt : B t) (same : q s = q t) (apart : ∀ a, ok s a → ok t a → False) :
+    ¬ Shared B q ok := by
+  intro h
+  obtain ⟨f, hf⟩ := (sharedIffCommon B q ok).mp h
+  exact apart (f (q t)) (hf _ s bs same) (hf _ t bt rfl)
+
+/-- If every successful action reveals a required value, and that value
+suffices to construct a successful action, deciding is exactly recovering
+this value. Several actions may reveal the same value. -/
+theorem sharedIffDecode {K : Type x} (B : S → Prop) (q : S → Q) (ok : S → A → Prop)
+    (need : S → K) (tell : A → K) (act : K → A)
+    (forced : ∀ s, B s → ∀ a, ok s a → tell a = need s)
+    (enough : ∀ s, B s → ok s (act (need s))) :
+    Shared B q ok ↔ ∃ d : Q → K, ∀ s, B s → d (q s) = need s := by
+  constructor
+  · rintro ⟨f, hf⟩
+    exact ⟨fun z => tell (f z), fun s b => forced s b _ (hf s b)⟩
+  · rintro ⟨d, hd⟩
+    refine ⟨fun z => act (d z), fun s b => ?_⟩
+    change ok s (act (d (q s)))
+    rw [hd s b]
+    exact enough s b
+
+/-- No choice or decidability is needed. The witness may depend on the
+occupied fibre. Conversely, asking for the truth of just one question
+(as a proposition, not a computed bit) detects each lost distinction. -/
+theorem exactSummaryIffCommon {C : Type w} (live : C → S → Prop) (q : S → Q) :
+    ExactSummary live q ↔
+      ∀ (R : Type x) (ok : S → R → Prop),
+        (∀ s t, ContextEq live s t → ∀ a, ok s a → ok t a) →
+        (∀ s, ∃ a, ok s a) →
+        ∀ s, ∃ a, Common (fun _ => True) q ok (q s) a := by
+  refine (exactSummaryIffFibers live q).trans ?_
+  constructor
+  · intro answers R ok respects possible s
+    obtain ⟨a, ha⟩ := possible s
+    exact ⟨a, fun t _ e => respects s t (answers s t e.symm) a ha⟩
+  · intro allTasks s t eq c
+    obtain ⟨a, ha⟩ := allTasks (ULift.{x} Prop) (fun y r => live c y ↔ r.down)
+      (fun _ _ same _ h => (same c).symm.trans h) (fun y => ⟨⟨live c y⟩, Iff.rfl⟩) t
+    exact (ha s trivial eq).trans (ha t trivial rfl).symm
+
+end Response
+
 end Dao.Core.Observation

@@ -98,6 +98,18 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Observation.exactSummaryIffFibers' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Observation.exactSummaryIffFibers
 
+/-- info: 'Dao.Core.Observation.Response.sharedIffCommon' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.Response.sharedIffCommon
+
+/-- info: 'Dao.Core.Observation.Response.conflict' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.Response.conflict
+
+/-- info: 'Dao.Core.Observation.Response.sharedIffDecode' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.Response.sharedIffDecode
+
+/-- info: 'Dao.Core.Observation.Response.exactSummaryIffCommon' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.Observation.Response.exactSummaryIffCommon
+
 /-- info: 'Dao.Core.Observation.optimumEndsBeyond' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Observation.optimumEndsBeyond
 
@@ -986,6 +998,9 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.RepairEvidence.selectiveRepair' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.RepairEvidence.selectiveRepair
+
+/-- info: 'Dao.Core.RepairEvidence.selectiveIffDecode' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.selectiveIffDecode
 
 /-- info: 'Dao.Core.RepairEvidence.protocolIff' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.RepairEvidence.protocolIff
