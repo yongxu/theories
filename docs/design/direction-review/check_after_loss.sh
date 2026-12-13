@@ -84,7 +84,7 @@ if [[ ${1:-} == --joint ]]; then
 END
   diff -u "$temp/joint.expected" "$temp/joint.log"
 
-  lean -j1 -DwarningAsError=true -R "$here" "$here/Diagnosis.lean" > "$temp/diagnosis.log" 2>&1 ||
+  lean -j1 -DwarningAsError=true -R "$here" -o "$temp/Diagnosis.olean" "$here/Diagnosis.lean" > "$temp/diagnosis.log" 2>&1 ||
     { cat "$temp/diagnosis.log"; exit 1; }
   cat "$temp/diagnosis.log"
   cat > "$temp/diagnosis.expected" <<'END'
@@ -99,4 +99,18 @@ END
 'Diagnosis.fourthStillHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
 END
   diff -u "$temp/diagnosis.expected" "$temp/diagnosis.log"
+
+  lean -j1 -DwarningAsError=true -R "$here" "$here/Recheck.lean" > "$temp/recheck.log" 2>&1 ||
+    { cat "$temp/recheck.log"; exit 1; }
+  cat "$temp/recheck.log"
+  cat > "$temp/recheck.expected" <<'END'
+'Recheck.paid' depends on axioms: [propext, Quot.sound]
+'Recheck.handover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recheck.byBill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recheck.byInstrument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recheck.keepBill' depends on axioms: [propext, Quot.sound]
+'Recheck.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recheck.tooLate' depends on axioms: [propext, Classical.choice, Quot.sound]
+END
+  diff -u "$temp/recheck.expected" "$temp/recheck.log"
 fi
