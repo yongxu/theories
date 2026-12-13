@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Rebuild just this argument, including checked-in Wen and the archived controller.
 set -euo pipefail
+amount=0
 case "${1-}" in
   '') supply=0 sensor=0 ;;
   --supply) supply=1 sensor=0 ;;
   --sensor) supply=1 sensor=1 ;;
-  *) echo "usage: bash check.sh [--supply|--sensor]" >&2; exit 2 ;;
+  --amount) amount=1 supply=0 sensor=0 ;;
+  *) echo "usage: bash check.sh [--supply|--sensor|--amount]" >&2; exit 2 ;;
 esac
 test "$#" -le 1
 here=$(cd "$(dirname "$0")" && pwd)
@@ -41,30 +43,36 @@ read_archived() {
   check_component "$name" "$work" archived
 }
 read_archived encounter-entry/EncounterEntry EncounterEntry
-read_archived GenerativeCore GenerativeCore
-for m in Prelude CoreHelpers Kernel/Modal Kernel/FiniteCounting Kernel/Diagonal Kernel/DissipativeOpen Kernel/Enriched; do
-  read_archived "becoming/Becoming/$m" "Becoming/$m"
-done
-for m in OpenAnalogyRu DiachronicDrift CoLexicalization; do
-  read_archived "living-language-dynamics/LivingLanguageDynamics/$m" "LivingLanguageDynamics/$m"
-done
+if [[ $amount == 0 ]]; then
+  read_archived GenerativeCore GenerativeCore
+  for m in Prelude CoreHelpers Kernel/Modal Kernel/FiniteCounting Kernel/Diagonal Kernel/DissipativeOpen Kernel/Enriched; do
+    read_archived "becoming/Becoming/$m" "Becoming/$m"
+  done
+  for m in OpenAnalogyRu DiachronicDrift CoLexicalization; do
+    read_archived "living-language-dynamics/LivingLanguageDynamics/$m" "LivingLanguageDynamics/$m"
+  done
+fi
 cp "$root/wen/bridges/export/NativeCorpus.lean" "$work/WenBridges/Export/"
 cp "$root/wen/bridges/"{Common,ExactSummaryIffFibers}.lean "$work/WenBridges/"
 for m in WenBridges/Export/NativeCorpus WenBridges/Common WenBridges/ExactSummaryIffFibers; do
   check_component "$m" "$work"
 done
 grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$work/WenBridges/ExactSummaryIffFibers.log"
-for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss ProtectAfterLoss EncounterTrace EncounterRenewal; do
-  check_component "$m" "$notes"
-done
+
+if [[ $amount == 0 ]]; then
+  for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss ProtectAfterLoss EncounterTrace EncounterRenewal; do
+    check_component "$m" "$notes"
+  done
+fi
 
 # Require each named result, not just a count. Report the exact dependencies.
 checked=0
+amount_source_dir=
 check_results() {
   # A file can continue an existing namespace (File:Namespace).
   local m=${1%:*} ns=${1#*:} thm
   shift
-  check_component "$m" "$here"
+  check_component "$m" "${amount_source_dir:-$here}"
   for thm in "$@"; do
     grep -E "^'$ns\\.$thm' (does not depend on any axioms|depends on axioms: \\[(propext|Classical\\.choice|Quot\\.sound)(, (propext|Classical\\.choice|Quot\\.sound))*\\])$" "$work/$m.log"
     checked=$((checked + 1))
@@ -72,6 +80,26 @@ check_results() {
   test "$(wc -l < "$work/$m.log")" -eq "$#"
 }
 check_results Revocable arbitrary keyIff messageIff jointOnly price one any
+if [[ $amount == 1 ]]; then
+  amount_source_dir="$notes/learning-renewal" check_results Support positive extract recover
+  amount_source_dir="$notes/learning-renewal" check_results Linked needIff lastsIff at26
+  check_results SourceMass same exchange select
+  check_results NamedRecovery accurate indistinguishable boundary
+  check_results SharedYield fifteenth amount first blind signs identical withdrawB lessNeeded enough pay twoBooks
+  check_results AmountPrice noHelp zeroBits persistsIff oneBit priceIff arbitrary
+  check_results ThresholdMenu side range all represents price
+  check_component InquiryCost "$here"
+  check_results ShortPaths covered atMost short size bottleneck
+  check_results PaidEvidence reveals fragile reserve spare paths achieves frontier onceReads life
+  check_component AmountConnections "$here"
+  for claim in NamedRecovery.boundary SharedYield.twoBooks SharedYield.fifteenth \
+      AmountPrice.oneBit AmountPrice.arbitrary ThresholdMenu.price PaidEvidence.frontier PaidEvidence.life; do
+    grep -Fx "$claim: dependencies checked" "$work/AmountConnections.log"
+  done
+  test "$(wc -l < "$work/AmountConnections.log")" -eq 8
+  echo "$checked named results checked"
+  exit 0
+fi
 check_results NamedSources testMax context report price single exhaustion
 check_results Overlap reached indistinguishable separated
 check_results Handoff entered equalCost extraDelivery execute threshold crossings delivered
