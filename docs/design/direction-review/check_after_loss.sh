@@ -38,7 +38,7 @@ for name in history question trial distinguishes price deadline passes learned b
 done
 test "$(wc -l < "$temp/after.log")" -eq 20
 
-lean -j1 -DwarningAsError=true -R "$here" "$here/ProtectAfterLoss.lean" > "$temp/protect.log" 2>&1 ||
+lean -j1 -DwarningAsError=true -R "$here" -o "$temp/ProtectAfterLoss.olean" "$here/ProtectAfterLoss.lean" > "$temp/protect.log" 2>&1 ||
   { cat "$temp/protect.log"; exit 1; }
 cat "$temp/protect.log"
 cat > "$temp/expected" <<'END'
@@ -55,3 +55,32 @@ cat > "$temp/expected" <<'END'
 'ProtectAfterLoss.earlyBit' depends on axioms: [propext, Quot.sound]
 END
 diff -u "$temp/expected" "$temp/protect.log"
+
+if [[ ${1:-} == --joint ]]; then
+  lean -j1 -DwarningAsError=true -R "$here" "$here/JointTrigger.lean" > "$temp/joint.log" 2>&1 ||
+    { cat "$temp/joint.log"; exit 1; }
+  cat "$temp/joint.log"
+  cat > "$temp/joint.expected" <<'END'
+'JointTrigger.discovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.fires' depends on axioms: [propext, Quot.sound]
+'JointTrigger.checked' depends on axioms: [propext, Quot.sound]
+'JointTrigger.sound' depends on axioms: [propext, Quot.sound]
+'JointTrigger.handoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.monotone' depends on axioms: [propext, Quot.sound]
+'JointTrigger.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.orderMatters' depends on axioms: [propext, Quot.sound]
+'JointTrigger.noSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.consequence' depends on axioms: [propext, Quot.sound]
+'JointTrigger.limits' depends on axioms: [propext, Quot.sound]
+'JointTrigger.scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.oneMore' depends on axioms: [propext, Quot.sound]
+'JointTrigger.shared' depends on axioms: [propext, Quot.sound]
+'JointTrigger.informedIff' depends on axioms: [propext, Quot.sound]
+'JointTrigger.withFourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.sameInstallation' depends on axioms: [propext, Quot.sound]
+'JointTrigger.allNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.exactAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointTrigger.stillOpen' depends on axioms: [propext, Quot.sound]
+END
+  diff -u "$temp/joint.expected" "$temp/joint.log"
+fi
