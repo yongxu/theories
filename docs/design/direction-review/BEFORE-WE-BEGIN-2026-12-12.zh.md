@@ -142,7 +142,7 @@ $$
 
 **旧库里已有一条给《文》出难题的定理。** `$E/wenli-reading-transfer/PresentationResponse.lean:49–104` 说明，两套呈现各自精确且同答同码，问题能双向逐境保答互译，就支持同样的共同应对。换名不增加可行动作。因此应让《文》在同证据、同时间的比较里显示优势。它是让人更快发现少了一个条件、更会提出能分开解释的问题、更容易把一次发现用到新例，还是使原来被漏掉的人能把证据送进决定？
 
-旧 [ZE 对照](../../../empirical/TESTS.zh.md#L220)里，主评在 270 條、672 对上统计平均每條多添了多少 Lean 中没有的指称。《經》0.095，原英文 0.808，同样限定词义、排除义、锚定声明并写足命题的英文 0.071。《經》与受控英文差的区间跨零。另一个模型在 60 对子样仍偏向《經》，两位评分者对计数的一致性接近零。测的是文本与模型评分，真人迁移仍待检验。下次应保留受控现代汉语、受控英语、等义换字等强对照。若大家同样好，就把有效的表达纪律交给每种语言。
+旧 [ZE 对照](../../../empirical/TESTS.zh.md#trial-ze)里，主评在 270 條、672 对上统计平均每條多添了多少 Lean 中没有的指称。《經》0.095，原英文 0.808，同样限定词义、排除义、锚定声明并写足命题的英文 0.071。《經》与受控英文差的区间跨零。另一个模型在 60 对子样仍偏向《經》，两位评分者对计数的一致性接近零。测的是文本与模型评分，真人迁移仍待检验。下次应保留受控现代汉语、受控英语、等义换字等强对照。若大家同样好，就把有效的表达纪律交给每种语言。
 
 **今天哪一句真的到过核？** [原生《文》的精摘判](../../../wen/wen-native/01_c1_four_laws.wenz#L795)经[逐项桥](../../../wen/bridges/ExactSummaryIffFibers.lean#L69)进入[格点证明](../../../wen/proofs/RepairFromWen.lean#L16)，后者检查了证明依赖。状态与问题由人形式化。这里的一个码值可承载无扰读数问题，不等于一个自然汉字自动理解了一条轨迹。
 
@@ -164,7 +164,7 @@ $$
 
 **让旧反例纠正旧叙述。** [算子全景第 2.2 节](../operator-fiber-full-picture/02-physics-cognition-and-life.md#L143)把不同载体对齐公共符号说得过快。归档 `$L/world-model-language/WorldModelLanguage/NeuralToLanguage.lean:510–528` 的确允许不同维度，却传给两边相同的特征函数、索引和阈值。共同指称已经给定。该文件第 622–675 行的字典 $D=[(5,0),(3,4),(3,-4)]$ 有 $D(6,0,0)=D(0,5,5)$。但若可达系数仅取 1 或 2，三维都亮，二维表示仍能区分全部八点。两点差的后两项必须同为 $t$，首项 $s$ 满足 $5s+6t=0$，且两者都至多相差 1，只能全零。维数不足给出线性依赖，具体任务能否辨认还要看可达集与目标。
 
-**一条值得恢复的失败。** [WM3](../../../empirical/TESTS.zh.md#L103) 双槽从 16 对学习后，未见组合平均准确率 0.9889。只给覆盖所有因子的九对生成树，训练仍全对，未见组合只有 0.5156，未达预定 0.90。旧 `$L/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean:159–177,660–681` 已证，若每槽只编、解一个因子，覆盖各取值且训练全对，就能全对。实际程序按整向量聚类、按剩余量选第二槽、合起来评分。两个槽没有保证因子独立。失败因此能定位一个缺失前提。
+**一条值得恢复的失败。** [WM3](../../../empirical/TESTS.zh.md#trial-emergent-compositional-language) 双槽从 16 对学习后，未见组合平均准确率 0.9889。只给覆盖所有因子的九对生成树，训练仍全对，未见组合只有 0.5156，未达预定 0.90。旧 `$L/language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean:159–177,660–681` 已证，若每槽只编、解一个因子，覆盖各取值且训练全对，就能全对。实际程序按整向量聚类、按剩余量选第二槽、合起来评分。两个槽没有保证因子独立。失败因此能定位一个缺失前提。
 
 甚至可以指出信息够用的一种情形。按旧生成器的理想正交、无噪设定，发送端距离平方 0、0.98、5.12、6.10 分别对应相同、只变第二因子、只变第一因子、两者都变。可据此给两族分别编号。接收端保留训练时每对编号对应的目标向量。目标形如 $y_{ab}=u_a+v_b$，沿生成树唯一路径交替加减，例如 $y_{ab'}-y_{a'b'}+y_{a'b}=y_{ab}$，即可求未见目标。这里用了可辨的距离和可加性，也另选了学习方法。这是手算的可行构造，保留旧算法的败绩。再去掉可加性，才知道怎样的环境支持这种组合。
 
@@ -253,7 +253,7 @@ git show formal/rank13-wave2:formal/Dao/Core/Completion.lean
 
 ### 不同的「接上」各有一次实证
 
-1. **结果换了位置，仍能核对。** 旁支 `29d6783ebd` 的多特征值训练工作经 `35a4c81e2a` 明记来源。旧版 `experiments/` 与新版 `empirical/synthetic/` 下 `multi-eig-eos-tube-lab/results/heldout_results.json` 的内容对象同为 `05e50ebeb4` 开头。今日[训练稳定性证明](../../../formal/Dao/Learning/MultiEigenvalueEoS.lean#L3033)实际调用了储量逃逸定理，且[实验败绩](../../../empirical/TESTS.zh.md#L127)仍在。数据相同、证明改写和结论能否复用，分别给据。
+1. **结果换了位置，仍能核对。** 旁支 `29d6783ebd` 的多特征值训练工作经 `35a4c81e2a` 明记来源。旧版 `experiments/` 与新版 `empirical/synthetic/` 下 `multi-eig-eos-tube-lab/results/heldout_results.json` 的内容对象同为 `05e50ebeb4` 开头。今日[训练稳定性证明](../../../formal/Dao/Learning/MultiEigenvalueEoS.lean#L3033)实际调用了储量逃逸定理，且[实验败绩](../../../empirical/TESTS.zh.md#trial-multi-eig-eos-tube)仍在。数据相同、证明改写和结论能否复用，分别给据。
 2. **以为遗失，实已另名落地。** [原独立报告（原件 04 第 159 行）](CONTINUITY.zh.md#reader-04)把「字的内部操作不能增信」列作抢救档独有。主干 `fa8c2bd44c` 已有[同名的结构归纳证明](../../../wen/proofs/SeedMachineSoundness.lean#L1748)。前提包括使用同一解释器、限定为只会保持或粗化读数的内部表达式。它还没有把实际执行器的行为和新取得的证据接起来。
 3. **原话仍在旁支，主干已有部分答案。** 12 月 9 日「机、象、讲理与和谐」的对话在 `refs/salvage/20261210-pre-v1-0415` 下 `sources/15-codex-theory-conversations/2026-12-09-operators-fibers-isomorphism-harmony-and-life.md`，归档标签同路径没有。`refs/salvage/20261210-pre-v1-0300` 中与 `$L` 同路径的 `wen-li/WenLi/OperatorFiber.lean:116` 和今日[成象判据](../../../formal/Dao/Core/ScaleUnit.lean#L462)可以对读。若同码恰当所有指定后续同答，取每码代表，再用 [sameStep](../../../formal/Dao/Core/Continuation.lean#L38) 就得同码一步后仍同码，进而得到码上的作用。这正好补第四节的肯定一面，单向蕴含不够。
 4. **旧证明能防止新方案改错问题。** `$B/EndogenousHeadroomDP.lean:223–268,444–462` 在给定转移表上算使最坏开支最小的策略。若探问只在两境之一能得到任何后继，直接按回执更新会把另一境漏掉。原表内的优化定理仍成立。拿去声称现实里可执行，还须核[每一可能状态都能实施该动作](../../../formal/Dao/Analysis/Synthesis.lean#L1915)，所有可能结果都在表里，拒绝和迟到也有实际后果。这条缺口直接决定下面该允许怎样取证。
@@ -339,7 +339,7 @@ $$
 
 ### 为什么接回 WM3
 
-[旧实验](../../../empirical/TESTS.zh.md#L103)的生成器 `$E/emergent-compositional-language-lab/run_lab.py:104–145,271–318` 在接收侧确有可加向量。旧九对生成树训练全对、未见组合只有 0.5156。发送侧要先找到因子，接收侧还要学出解法。原程序能见完整候选库的几何，带有额外信息。上表不能直接当成原实验的样本下界。
+[旧实验](../../../empirical/TESTS.zh.md#trial-emergent-compositional-language)的生成器 `$E/emergent-compositional-language-lab/run_lab.py:104–145,271–318` 在接收侧确有可加向量。旧九对生成树训练全对、未见组合只有 0.5156。发送侧要先找到因子，接收侧还要学出解法。原程序能见完整候选库的几何，带有额外信息。上表不能直接当成原实验的样本下界。
 
 **可计算的第一种学习机制。** 若已从距离辨出两组编号，令输入 $z_{ij}=e_i\oplus e_j$，目标 $y_{ij}=p_i+q_j$。以已问边为行组成 $Z$。两个线性读出用同一批残差反复更新，每个输出坐标的一步改变量，正是[线性注意力读出](../../../formal/Dao/Learning/AttentionAndICL.lean#L870)乘步长。两读出的差按 $D_{t+1}=D_t(I-\eta Z^\top Z)$ 演化。若初差保持长度，$0<\eta<2/\lambda_{\max}(Z^\top Z)$ 且有已问边，沿正特征值方向的差趋零，最后只剩核上的差。核向量在每个连通分量左侧为同一常数、右侧为其相反数。于是同分量配对的预测差趋零，异分量的预测差平方趋向两分量大小倒数之和。挑差大的可问配对就能补通分量。初差若本就略掉关键方向，两者也能一起错。这里给了更新法、选择办法和结构条件，仍须解释它们如何学成。
 

@@ -30,7 +30,7 @@
 
 ### 1.2 实证对照与败绩边界 `[已测 / Empirical]`
 
-- [`WL-B123`](../../../empirical/TESTS.md#L78) 中 `m=8` 有限视野管在测试窗口实现 0 违例，且旋转 PCA 钳位把坍塌从 `61/64` 降到 `0/64`，**然而 `B1` 全视野自动收缩假说明确遭到否决（`chosen_m = null`）**，因为在全部预设分块长度上 $\varepsilon_m + \alpha_m \ge 1$。
+- [`WL-B123`](../../../empirical/TESTS.md#trial-wl-b123) 中 `m=8` 有限视野管在测试窗口实现 0 违例，且旋转 PCA 钳位把坍塌从 `61/64` 降到 `0/64`，**然而 `B1` 全视野自动收缩假说明确遭到否决（`chosen_m = null`）**，因为在全部预设分块长度上 $\varepsilon_m + \alpha_m \ge 1$。
 - [`EMP1-E2`](../../../empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md) 中 `mod 97` 模运算具有高度代数群轨道对称性，故 6/6 种子压缩成功；但当目标换作破坏低阶线性的高阶组合函数 **`3-XOR`** 时，长程 AdamW 在 6 粒种子上分裂为 2 胜 4 败，**预注册假说 `E2b_H1` 以 `mean = 0.6683 < 0.85` 正式记录为 `DEFEATED`**。
 
 ### 1.3 真正开放的前沿问题 `[条件 / 开放]`
@@ -79,7 +79,7 @@
 
 ### 3.2 实证对照与标度律警钟 `[已测 / Empirical]`
 
-- **CoT 阶数降维的戏剧性实证：** [`parity-order-reduction-lab`](../../../empirical/TESTS.md#L207) 上，端到端 MLP 在高阶奇偶任务仅得 `0.5930 ± 0.0259`（`0/12` 达标），启用逐步思维链分解后准确率跳至 **`0.9954 ± 0.0032`**（`12/12` 全胜，$p = 2.44\times 10^{-4}$）。
+- **CoT 阶数降维的戏剧性实证：** [`parity-order-reduction-lab`](../../../empirical/TESTS.md#trial-parity-order-reduction) 上，端到端 MLP 在高阶奇偶任务仅得 `0.5930 ± 0.0259`（`0/12` 达标），启用逐步思维链分解后准确率跳至 **`0.9954 ± 0.0032`**（`12/12` 全胜，$p = 2.44\times 10^{-4}$）。
 - **多特征值 EoS 细粒度分化与 `A4` 败绩：** [`MEOS1`](../../../empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md) 取得 `6 / 7 VERIFIED, 1 / 7 DEFEATED`，`tanh`（`+0.28586`）与 `GELU`（`-0.45155`）清晰分化，LCP 锥投影将漂移误差腰斩（`0.002849` vs. `0.005467`），但 **`A4`（400 步一维切片比约束与全模态逃逸的耦合预设）遭证伪**。
 - **真实 0.5B–32B 跨尺度实测给标度律敲响警钟：** [`EX2-GPU..EX6-GPU`](../../../empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md) 与主论文 [`real-llm-alignment-walls-and-resident-guard`](../real-llm-alignment-walls-and-resident-guard/paper-en.md) 中，虽然表征分离与 Krylov 漂移普遍出现，**但跨 0.5B 至 32B 的 `EX3-H1` 深度/尺度幂律不变性假说直接录得 `DEFEATED`（Spearman 秩相关仅 `ρ = 0.028571`）**，且 `EX7-H3` / `CONV2-H3` 上的 3-XOR 低秩微调同样触及高阶壁垒。
 

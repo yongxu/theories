@@ -27,7 +27,7 @@ This monograph dissects the three genuine gaps left open after Paper 5 across th
 
 ### 1.2 Empirical Reality Check `[Empirical]`
 
-- [`WL-B123`](../../../empirical/TESTS.md#L78): Finite `m=8` contraction held and rotating PCA clamping reduced collapses `61/64 -> 0/64`, yet **pre-registered `B1` all-horizon contraction failed (`chosen_m = null`)** because `eps_m + alpha_m >= 1` across every tested horizon `{1, 2, 4, 8}`.
+- [`WL-B123`](../../../empirical/TESTS.md#trial-wl-b123): Finite `m=8` contraction held and rotating PCA clamping reduced collapses `61/64 -> 0/64`, yet **pre-registered `B1` all-horizon contraction failed (`chosen_m = null`)** because `eps_m + alpha_m >= 1` across every tested horizon `{1, 2, 4, 8}`.
 - [`EMP1-E2`](../../../empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md): Modular arithmetic `(a+b) mod 97` grokked `6/6` via clean symmetry/rank collapse, whereas degree-3 **`3-XOR` (`n=16`)** broke optimization on `4/6` seeds (**`E2b_H1 DEFEATED`**, `mean = 0.6683 < 0.85`).
 
 ### 1.3 Irreducibly Open Questions `[Conditional-Open]`
@@ -69,7 +69,7 @@ This monograph dissects the three genuine gaps left open after Paper 5 across th
 
 ### 3.2 Empirical Reality Check `[Empirical]`
 
-- **CoT Order Reduction:** [`parity-order-reduction-lab`](../../../empirical/TESTS.md#L207) jumped from `0.5930 ± 0.0259` (`0/12` end-to-end MLP) to **`0.9954 ± 0.0032`** (`12/12` with CoT step reduction).
+- **CoT Order Reduction:** [`parity-order-reduction-lab`](../../../empirical/TESTS.md#trial-parity-order-reduction) jumped from `0.5930 ± 0.0259` (`0/12` end-to-end MLP) to **`0.9954 ± 0.0032`** (`12/12` with CoT step reduction).
 - **EoS Verification & `A4` Defeat:** [`MEOS1`](../../../empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md) recorded **`6 / 7 VERIFIED, 1 / 7 DEFEATED`**: multi-mode LCP halved empirical slow-drift error (`0.002849` vs. `0.005467`), `tanh` stayed softening (`+0.28586`) while `GELU` hardened (`-0.45155`), and **`A4` was DEFEATED** cleanly.
 - **LLM Scaling-Invariance Defeat (`0.5B–32B`):** In [`EX2-GPU..EX6-GPU`](../../../empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md) and [`real-llm-alignment-walls-and-resident-guard`](../real-llm-alignment-walls-and-resident-guard/paper-en.md), while representation separation (`30/30`) and Krylov drift (`9/9`) held broadly, pre-registered **`EX3-H1`** scale invariance was **`DEFEATED`** (Spearman `ρ = 0.028571`), and `EX7-H3` / `CONV2-H3` confirmed LoRA's real 3-XOR boundary.
 

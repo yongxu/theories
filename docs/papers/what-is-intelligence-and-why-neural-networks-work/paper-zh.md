@@ -124,8 +124,8 @@
 3. **多特征值 EoS 实验（[`empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md`](../../../empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md)）：**
    - 预注册 **`6 / 7 VERIFIED, 1 / 7 DEFEATED`**；在 12 组配对真实 PyTorch `4 -> 10 -> 10 -> 3` MLP 上，`tanh` 保有正四次软化 **`+0.28586`** 而 `GELU` 退化为硬化 **`-0.45155`**（12/12，$p = 2.44\times 10^{-4}$），多模态 LCP 锥投影把经验漂移误差比单模态 Central Flow 减半（**`0.002849`** vs. `0.005467`）；同时预注册的 **`A4` 被明确证伪**（12/12 全逃逸但一维切片阈值在 400 步只达到 5/12）。
 4. **合成波块、CoT 与生物真实数据集边界：**
-   - [`WL-B123`](../../../empirical/TESTS.md#L78) 验证了有限 `m=8` 管与 `B3` 旋转 PCA 钳位（塌陷由 `61/64` 降至 `0/64`），同时公开保留 `B1` 全视野收缩 **`chosen_m = null` 被否决**；
-   - [`parity-order-reduction-lab`](../../../empirical/TESTS.md#L207) 端到端 MLP 准确率 **`0.5930`** vs. CoT **`0.9954`**（$12/12$ 全胜）；
+   - [`WL-B123`](../../../empirical/TESTS.md#trial-wl-b123) 验证了有限 `m=8` 管与 `B3` 旋转 PCA 钳位（塌陷由 `61/64` 降至 `0/64`），同时公开保留 `B1` 全视野收缩 **`chosen_m = null` 被否决**；
+   - [`parity-order-reduction-lab`](../../../empirical/TESTS.md#trial-parity-order-reduction) 端到端 MLP 准确率 **`0.5930`** vs. CoT **`0.9954`**（$12/12$ 全胜）；
    - 合成神经科学桥接套件（`N1–N4` 4/6、`N5–N7` 4/7、[`N8–N10`](../../../empirical/ecological/neuro-executive-allostasis-lab/RESULTS.md) 3/6）把局部协调崩溃与单网覆盖崩盘刻画得极清楚，**然而一旦跨入真实人类生理数据盲测**：[`EMP1-E3`](../../../empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md) 在人类 SCR 与瞳孔数据集上交出 **`0 / 5 PASS, 5 / 5 DEFEATED`**；[`EMP1-E3 v3`](../../../empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md) 在 Zenodo `5014942` 上遵循预冻结单一主键失败截停规则给出 **`0 PASS, 0 DEFEATED, 2 VOID`**；而面对真实人机协同的 [`HVW1`](../../../empirical/human/human-validation-workbench/README.md) 至今仍处于 **`awaiting_human_run`**（0 次真人实验）。
 
 ---
