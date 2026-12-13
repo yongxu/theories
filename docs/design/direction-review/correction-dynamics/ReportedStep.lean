@@ -72,6 +72,24 @@ private theorem lives {B : Type} [Fintype B] (p : FinDist (Option B))
     | some b => exact empty b
   exact zero_ne_one (z.symm.trans p.sumEqOne)
 
+/-- Exact condition on the physical state for an action that is
+available and guarantees delivery. -/
+theorem admissible (u : Point X J H) (a : A) :
+    (Enabled s.move u a ∧ ∀ v, s.move.step u a v → s.certain u a v) ↔
+    ∃ c, s.law u.actual a = some c ∧ paidFor u.actual c ∧
+      (s.send u.time u.record a c.receipt).w none = 0 := by
+  constructor
+  · rintro ⟨⟨v,hv⟩,safe⟩
+    have h := safe v hv
+    obtain ⟨o,x,r,_⟩ := hv
+    obtain ⟨c,l,p,e⟩ := (runIff ..).mp r
+    cases e
+    exact ⟨c,l,p,by simpa only [certain,channel,r] using h⟩
+  · rintro ⟨c,l,p,safe⟩
+    have r := (runIff ..).mpr ⟨c,l,p,rfl⟩
+    obtain ⟨y,hy⟩ := lives _ safe
+    exact ⟨⟨_, _, _, r,y,hy,rfl⟩, fun _ _ => by simpa only [certain,channel,r] using safe⟩
+
 variable (word : R → List A) (goal : State X J → Prop)
 
 def complete (u : Point X J H) (r : R) :=
@@ -118,6 +136,7 @@ end Study
 end
 
 #print axioms Study.successor
+#print axioms Study.admissible
 #print axioms Study.endpoint
 #print axioms Study.ask
 #print axioms Study.ready

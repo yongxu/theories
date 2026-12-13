@@ -159,6 +159,35 @@ theorem witness (cost : ∀ i j, s.experiment.Budget i j (c i j))
       ∃ u, Minimal (fun j => s.can word goal depth n j z) u :=
   (s.stuckIff word goal depth cost i n z live).trans (blockedIff ..)
 
+/-- Only positive-probability records need an operational interpretation. -/
+theorem atDecision {D : ℕ → Type} [∀ n, Nonempty (D n)]
+    (cost : ∀ i j, s.experiment.Budget i j (c i j)) (live : ∀ i, s.experiment.Persists i)
+    (ok : ∀ n, I → H n → D n → Prop) (badAt : ∀ n, H n → Prop)
+    (obstruction : ∀ i n z, (s.experiment.records i n).w (some z) ≠ 0 →
+      (badAt n z ↔ Blocked (ok n) z)) :
+    (∃ d : ∀ n, H n → D n, ∀ i,
+      Tendsto (fun n => s.experiment.givenLive i n (Wrong (ok n) (d n) i)) atTop (𝓝 0)) ↔
+    ∀ i, Tendsto (fun n => s.experiment.givenLive i n (badAt n)) atTop (𝓝 0) := by
+  have eq (i : I) (n : ℕ) :
+      mass (s.experiment.records i n) (badAt n) =
+      mass (s.experiment.records i n) (Blocked (ok n)) := by
+    apply Finset.sum_congr rfl
+    rintro (_ | z) _
+    · rfl
+    by_cases hz : (s.experiment.records i n).w (some z) = 0
+    · rw [hz, zero_mul, zero_mul]
+    · have h := obstruction i n z hz
+      by_cases bad : badAt n z
+      · simp only [mark, if_pos bad, if_pos (h.mp bad)]
+      · simp only [mark, if_neg bad, if_neg (mt h.mpr bad)]
+  refine Iff.trans ?_ ((Experiment.possibleIff cost (ok)).trans ?_)
+  · exact exists_congr fun d => forall_congr' fun i =>
+      s.experiment.conditional (live i) (fun n => Wrong (ok n) (d n) i)
+  · apply forall_congr'
+    intro i
+    rw [s.experiment.conditional (live i) (badAt)]
+    simp only [eq]
+
 /-- The criterion for actual paid plans, conditional on reaching
 the decision, tested on the same prefix policy at every horizon. -/
 theorem criterion (cost : ∀ i j, s.experiment.Budget i j (c i j))
@@ -169,25 +198,8 @@ theorem criterion (cost : ∀ i j, s.experiment.Budget i j (c i j))
     ∀ i, Tendsto (fun n => s.experiment.givenLive i n
       (s.stuck word goal depth n)) atTop (𝓝 0) := by
   letI : ∀ n, Nonempty (Policy A R H (depth n)) := fun _ => ⟨.unavailable⟩
-  have eq (i : I) (n : ℕ) :
-      mass (s.experiment.records i n) (s.stuck word goal depth n) =
-      mass (s.experiment.records i n) (Blocked (s.can word goal depth n)) := by
-    apply Finset.sum_congr rfl
-    rintro (_ | z) _
-    · rfl
-    by_cases hz : (s.experiment.records i n).w (some z) = 0
-    · rw [hz, zero_mul, zero_mul]
-    · have h := s.stuckIff word goal depth cost i n z hz
-      by_cases bad : s.stuck word goal depth n z
-      · simp only [mark, if_pos bad, if_pos (h.mp bad)]
-      · simp only [mark, if_neg bad, if_neg (mt h.mpr bad)]
-  refine Iff.trans ?_ ((Experiment.possibleIff cost (s.can word goal depth)).trans ?_)
-  · exact exists_congr fun d => forall_congr' fun i =>
-      s.experiment.conditional (live i) (fun n => Wrong (s.can word goal depth n) (d n) i)
-  · apply forall_congr'
-    intro i
-    rw [s.experiment.conditional (live i) (s.stuck word goal depth)]
-    simp only [eq]
+  exact s.atDecision cost live (s.can word goal depth) (s.stuck word goal depth)
+    (s.stuckIff word goal depth cost)
 
 end Study
 end Paid
@@ -197,5 +209,6 @@ end
 #print axioms Paid.Study.arrivedIff
 #print axioms Paid.Study.stuckIff
 #print axioms Paid.Study.witness
+#print axioms Paid.Study.atDecision
 #print axioms Paid.Study.criterion
 end Correction
