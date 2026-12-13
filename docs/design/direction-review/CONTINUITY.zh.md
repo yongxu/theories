@@ -347,7 +347,9 @@ git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
 **如果第一次失准就足以让学习停止呢？** [从连续误差学两个方向，换过两代再计成败](../../../empirical/synthetic/paid-concepts/README.zh.md)。同一项付费自查在原关系下让 17/24 组走到第三代，换向后全败。收到旧项的 17 组中，15 组在第一批核算时停下，另两组删了旧项却没能学出新的。原来能根据误差改做法的推导，预先给了读完误差后继续行动的机会。
 
 <a id="shared-relearning"></a>
-**把另一个人的账接进来，旧的成功还算不算？** [旧例里的一笔垫款](../../../empirical/synthetic/shared-relearning/PROTOCOL.zh.md)让换向者删掉旧方向、学出新方向，双方完成 90 批并结清。把安排原样交给[32 对新起点](../../../empirical/synthetic/shared-relearning/README.zh.md)，四项预测全败。按当下是否够用决定垫付，27 位出借者原来都能独自完成，借出后全部提前停下且没收全款。18 笔甚至救不了借入者的第一批。若能在转账前再问一次“加上全款够不够”，这 18 对都能保住出借者，另 9 对仍会伤及他。连[两边都能走到还款时](../../../empirical/synthetic/shared-relearning/README.zh.md#repayment)，也有一对的去留取决于怎么分期，另一对怎样改这笔还款都无解。[连最初垫多少也放开](../../../empirical/synthetic/shared-relearning/README.zh.md#principal)，仍只有 1 对能共同完成并结清。这一对保留分两次各还一半的约定，把垫款从 0.72 减至 0.60 就能保住双方。这里限自查学法和原来的三个转账时点，改约与拒绝都是事后推导。
+**把另一个人的账接进来，旧的成功还算不算？** [旧例里的一笔垫款](../../../empirical/synthetic/shared-relearning/PROTOCOL.zh.md)让换向者删掉旧方向、学出新方向，双方完成 90 批并结清。把安排原样交给[32 对新起点](../../../empirical/synthetic/shared-relearning/README.zh.md)，四项预测全败。按当下是否够用决定垫付，27 位出借者原来都能独自完成，借出后全部提前停下且没收全款。18 笔甚至救不了借入者的第一批。若能在转账前再问一次“加上全款够不够”，这 18 对都能保住出借者，另 9 对仍会伤及他。连[两边都能走到还款时](../../../empirical/synthetic/shared-relearning/README.zh.md#repayment)，也有一对的去留取决于怎么分期，另一对怎样改这笔还款都无解。[连最初垫多少也放开](../../../empirical/synthetic/shared-relearning/README.zh.md#principal)，仍只有 1 对能共同完成并结清。这一对保留分两次各还一半的约定，把垫款从 0.72 减至 0.60 就能保住双方。这里限自查学法、原来的三个转账时点和 0.72 的最高垫款，改约与拒绝都是事后推导。
+
+**放宽哪一项，才能真的让另一人学下去？** [旧账共同可读到的地方](shared-reserve/README.md)有 22 对合计不足、9 对后段未见、1 对有解。冻结九对的判据后，[重新运行学习者](../../../empirical/synthetic/shared-relearning/timing/README.zh.md)给出了其中五对如何学出新的方向、还清并共同完成。后段另四对合计也不够。新增五对最低垫款全超过 0.72。从第 30 批才开始转账，每批只补眼前缺口就能在这批起点上同时达到可结清的对数上限和每对的最低额度。让人们能预见谁会受损、愿意保留彼此的选择，仍缺机制。
 
 <a id="protect-after-loss"></a>
 ### 保住下一次提意见的机会，会使自己再也查不出这次损失的原因吗？

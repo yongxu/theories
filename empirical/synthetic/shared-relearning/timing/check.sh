@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Check the observed earnings, the two timing bounds and the six net exposures.
+set -euo pipefail
+case "$*" in
+  ""|--repeat) ;;
+  *) echo "usage: bash check.sh [--repeat]" >&2; exit 2 ;;
+esac
+here=$(cd "$(dirname "$0")" && pwd)
+root=$(cd "$here/../../../.." && pwd)
+source_tree="$root/docs/design/direction-review/shared-reserve"
+tmp=$(mktemp -d)
+trap 'rm -r -- "$tmp"' EXIT
+cd "$root"
+dir=empirical/synthetic/shared-relearning
+for f in PLAN.zh.md walk.py assess.py; do
+  rev=bd713e42ad
+  if [[ $f = PLAN.zh.md ]]; then rev=1e6261032a; fi
+  git show "$rev:$dir/timing/$f" | cmp - "$here/$f"
+done
+for f in pair.py score.py charges.tsv pairs.tsv; do
+  git show "f903280a88:$dir/$f" | cmp - "$here/../$f"
+done
+git show "ff0bfa0221:empirical/synthetic/paid-concepts/run.py" | cmp - "$here/../../paid-concepts/run.py"
+python3 -B "$here/assess.py" "$here" > "$tmp/score.json"
+cmp "$here/score.json" "$tmp/score.json"
+if [[ "$*" = --repeat ]]; then
+  python3 -B "$here/walk.py" "$tmp/again"
+  for f in paid.jsonl reference.tsv; do cmp "$here/$f" "$tmp/again/$f"; done
+fi
+python3 -B "$source_tree/replay.py" > "$tmp/prefix.log"
+python3 -B "$here/certify.py" "$tmp/Books.lean"
+cd "$root/formal"
+export LEAN_PATH="$tmp" LEAN_NUM_THREADS=1
+for m in Price Settlement Prefix Peak Books; do
+  case "$m" in
+    Price|Settlement) base="$here/../../paid-concepts" ;;
+    Prefix) base="$source_tree" ;;
+    Peak) base="$here" ;;
+    Books) base="$tmp" ;;
+  esac
+  lean -j1 -DwarningAsError=true -R "$base" -o "$tmp/$m.olean" "$base/$m.lean" > "$tmp/$m.log" ||
+    { cat "$tmp/$m.log" >&2; exit 1; }
+done
+python3 -B - "$tmp" "$here/score.json" <<'PY'
+import json,re,sys
+from pathlib import Path
+logs,score=map(Path,sys.argv[1:])
+record=json.loads(score.read_text())
+settled=record["settled"]
+expect={"SharedReserve."+n for n in ("upper","necessary","exactPrefix")}
+expect.update("PaidConcepts.Peak."+n for n in ("lower","raise","sharp","blocked"))
+expect.update("post"+s for s in record["blocked_on_reference"])
+expect.update("pre"+str(s) for s in range(1262301,1262333) if s not in (1262324,1262327))
+expect.update(key+str(s) for s in settled for key in ("ready","limit","combined"))
+seen=set()
+for m in ("Prefix","Peak","Books"):
+    for line in (logs/(m+".log")).read_text().splitlines():
+        match=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.+)\])",line)
+        if not match or match[1] in seen:
+            raise ValueError(line)
+        if match[2] and set(match[2].split(", ")) - {"propext","Quot.sound","Classical.choice"}:
+            raise ValueError(line)
+        seen.add(match[1])
+if seen!=expect or len(seen)!=81:
+    raise ValueError(("receipts",seen^expect))
+print("PC2 timing: independently replayed 32 pairs and checked all 81 named declarations.")
+PY
