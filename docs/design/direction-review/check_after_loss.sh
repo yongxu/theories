@@ -57,7 +57,7 @@ END
 diff -u "$temp/expected" "$temp/protect.log"
 
 if [[ ${1:-} == --joint ]]; then
-  lean -j1 -DwarningAsError=true -R "$here" "$here/JointTrigger.lean" > "$temp/joint.log" 2>&1 ||
+  lean -j1 -DwarningAsError=true -R "$here" -o "$temp/JointTrigger.olean" "$here/JointTrigger.lean" > "$temp/joint.log" 2>&1 ||
     { cat "$temp/joint.log"; exit 1; }
   cat "$temp/joint.log"
   cat > "$temp/joint.expected" <<'END'
@@ -83,4 +83,20 @@ if [[ ${1:-} == --joint ]]; then
 'JointTrigger.stillOpen' depends on axioms: [propext, Quot.sound]
 END
   diff -u "$temp/joint.expected" "$temp/joint.log"
+
+  lean -j1 -DwarningAsError=true -R "$here" "$here/Diagnosis.lean" > "$temp/diagnosis.log" 2>&1 ||
+    { cat "$temp/diagnosis.log"; exit 1; }
+  cat "$temp/diagnosis.log"
+  cat > "$temp/diagnosis.expected" <<'END'
+'Diagnosis.hidden' depends on axioms: [propext, Quot.sound]
+'Diagnosis.reached' depends on axioms: [propext, Quot.sound]
+'Diagnosis.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diagnosis.scope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diagnosis.missedChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diagnosis.absent' depends on axioms: [propext, Quot.sound]
+'Diagnosis.fresh' depends on axioms: [propext, Quot.sound]
+'Diagnosis.reviewOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Diagnosis.fourthStillHidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+END
+  diff -u "$temp/diagnosis.expected" "$temp/diagnosis.log"
 fi

@@ -52,9 +52,9 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
-def audit(module, text):
+def audit(module, text, checks=CHECKS):
     """Require one actual Lean report for each expected name, in source order."""
-    namespace, names = CHECKS[module]
+    namespace, names = checks[module]
     lines = [s for s in text.splitlines() if "axioms" in s]
     expected = [f"'{namespace}.{name}'" for name in names.split()]
     require([line.split(" ", 1)[0] for line in lines] == expected, f"{module}: {text}")

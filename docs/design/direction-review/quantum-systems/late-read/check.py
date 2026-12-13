@@ -1,4 +1,4 @@
-"""Check LateRead using the trusted local build saved by contact-readout/check.py."""
+"""Check fixed measurements and, optionally, preservation of the next admission."""
 import argparse
 import hashlib
 import os
@@ -14,7 +14,15 @@ base = runpy.run_path(str(CONTACT / "check.py"))
 ROOT, require = base["ROOT"], base["require"]
 
 
-def verify(cache, formal):
+CHECKS = {
+    "LateRead": ("LateRead",
+        "directStorage bornForm probForm totalProb nonneg radial spread pairBound upper "
+        "attainedFixed hintFromReceipts oneHint comparison belowBit zero"),
+    "SelectiveRead": ("SelectiveRead", "implement replaced pairUpper upper attained guarded"),
+}
+
+
+def verify(cache, formal, with_room=False):
     """Check sources, not the provenance of arbitrary compiled objects."""
     for lock in ("lean-toolchain", "lake-manifest.json"):
         require((formal / lock).read_bytes() == (ROOT / "formal" / lock).read_bytes(), lock)
@@ -47,6 +55,8 @@ def verify(cache, formal):
             visit(dep)
 
     visit("ContactRepair")
+    if with_room:
+        visit("RoomToCorrect")
     print(f"Source match: {len(done)} modules including ContactRepair", flush=True)
     return libs
 
@@ -56,30 +66,28 @@ def main():
     parser.add_argument("--build", type=Path, required=True, help="trusted contact-readout --save directory")
     parser.add_argument("--formal", type=Path, default=ROOT / "formal")
     parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--with-room", action="store_true",
+                        help="include the 28/18 obligation, requires RoomToCorrect in the build")
     args = parser.parse_args()
     cache = args.build.resolve()
-    libs = verify(cache, args.formal.resolve())
+    libs = verify(cache, args.formal.resolve(), args.with_room)
     if args.verify_only:
         return
-    env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=os.pathsep.join(map(str, [cache, *libs])))
+    modules = ["LateRead", "SelectiveRead"] if args.with_room else ["LateRead"]
     with TemporaryDirectory() as tmp:
-        src = HERE / "LateRead.lean"
-        result = subprocess.run(["lean", "-j1", "-DwarningAsError=true", "-R", str(HERE),
-                                 "-o", str(Path(tmp) / "LateRead.olean"), str(src)],
-                                cwd=ROOT / "formal", env=env, stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True)
-        print(result.stdout, end="")
-        require(result.returncode == 0, "Lean check failed")
-        names = re.findall(r"^#print axioms (\w+)$", src.read_text(), re.M)
-        require(names and "sorryAx" not in result.stdout, "Missing or incomplete proofs")
-        for name in names:
-            if f"'LateRead.{name}' does not depend on any axioms" in result.stdout.splitlines():
-                continue
-            expected = f"'LateRead.{name}' depends on axioms: ["
-            lines = [line for line in result.stdout.splitlines() if line.startswith(expected)]
-            require(len(lines) == 1 and set(lines[0][len(expected):-1].split(", ")) <=
-                    {"propext", "Classical.choice", "Quot.sound"}, name)
-        print(f"OK: {len(names)} axiom checks")
+        search = os.pathsep.join(map(str, [tmp, cache, *libs]))
+        env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=search)
+        count = 0
+        for name in modules:
+            src = HERE / f"{name}.lean"
+            result = subprocess.run(["lean", "-j1", "-DwarningAsError=true", "-R", str(HERE),
+                                     "-o", str(Path(tmp) / f"{name}.olean"), str(src)],
+                                    cwd=ROOT / "formal", env=env, stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, text=True)
+            print(result.stdout, end="", flush=True)
+            require(result.returncode == 0 and "sorryAx" not in result.stdout, f"{name} failed")
+            count += len(base["audit"](name, result.stdout, CHECKS))
+        print(f"OK: {count} axiom checks")
 
 
 if __name__ == "__main__":
