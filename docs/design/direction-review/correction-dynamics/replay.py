@@ -4,9 +4,10 @@ from itertools import product
 import argparse
 import json
 
-from ledger import FOUR, WORK, MODES, WHO, cases, check
+from ledger import DUE, TEST, FOUR, WORK, MODES, WHO, cases, check
 
 VIEWS = ("fixed", "proposal", "dissent", "opinion", "cash")
+ADDED = ("restore", "tight", "worked", "combined")
 CAPS = {"G": 1, "all": 3}
 
 
@@ -14,9 +15,22 @@ def target(case, cap):
     return min(cap, max(v for route in case.routes.values() for v in route.levels.values()))
 
 
+def simple(view, route):
+    slack = [x-d for x, d in zip(route.cash, route.origin, strict=True)]
+    restores = "".join(str(int(w in route.readings and all(
+        s >= DUE + (TEST if w == owner else 0) for s, owner in zip(slack, WHO[1:], strict=True)
+    ))) for w in WHO)
+    tight = "equal" if slack[0] == slack[1] else ("left" if slack[0] < slack[1] else "right")
+    worked = str(int(route.worked))
+    return dict(restore=restores, tight=tight, worked=worked,
+                combined=f"{restores}/{tight}/{worked}")[view]
+
+
 def before(view, route):
     if view == "fixed":
         return "*"
+    if view in ADDED:
+        return f"{simple(view, route)}/{route.proposal}"
     if view == "cash":
         return f"{route.cash[0]},{route.cash[1]}/{route.proposal}"
     return route.proposal
@@ -72,7 +86,7 @@ def solve(cell, view):
     return lower, rule
 
 
-def report(records, cap):
+def report(records, cap, extra=False):
     check(len({r.seed for r in records}) == 1, "do not pool origins")
     needs = {r.key(): target(r, cap) for r in records}
     check(len(records) == len(needs), "duplicated future")
@@ -81,7 +95,7 @@ def report(records, cap):
     check(not set(impossible["held"]) & set(impossible["advance"]), "target outside menu")
     floor = min(map(len, impossible.values()))
     trees, last = {}, len(records)
-    for view in VIEWS:
+    for view in VIEWS + (ADDED if extra else ()):
         candidates = []
         for work in WORK:
             by_read = group(((r.routes[work], needs[r.key()]) for r in records),
@@ -92,7 +106,12 @@ def report(records, cap):
             check(len(misses) == sum(cost for cost, _ in solved.values()), "branch mismatch")
             candidates.append(dict(tree=tree, misses=misses))
         best = min(candidates, key=lambda row: len(row["misses"]))
+        if view in ADDED:
+            last = len(trees["opinion"]["misses"])
         check(floor <= len(best["misses"]) <= last, "incorrect order of bounds")
+        if view == "combined":
+            check(all(len(best["misses"]) <= len(trees[v]["misses"]) for v in ADDED[:-1]),
+                  "combining readings lost information")
         last = len(best["misses"])
         trees[view] = best
     return dict(seed=records[0].seed, targets=needs, impossible=impossible,
@@ -101,13 +120,13 @@ def report(records, cap):
 
 def combined(reports):
     levels = Counter(n for r in reports for n in r["targets"].values())
-    misses = {view: sum(len(r["best"][view]["misses"]) for r in reports) for view in VIEWS}
+    misses = {view: sum(len(r["best"][view]["misses"]) for r in reports) for view in reports[0]["best"]}
     return dict(targets=[levels[n] for n in range(4)], misses=misses,
                 floor=sum(r["floor"] for r in reports),
                 closed={w: sum(len(r["impossible"][w]) for r in reports) for w in WORK})
 
 
-def evaluate(records):
+def evaluate(records, extra=False):
     for name, select in (("first", lambda r: r.rep == 0), ("four", lambda r: r.seed in FOUR)):
         grouped = defaultdict(list)
         for r in records:
@@ -117,7 +136,7 @@ def evaluate(records):
               and {len(group) for group in grouped.values()} == ({2} if name == "first" else {64}),
               "wrong scope")
         for goal, cap in CAPS.items():
-            reports = [report(group, cap) for group in grouped.values()]
+            reports = [report(group, cap, extra) for group in grouped.values()]
             yield name, goal, combined(reports), reports
 
 
@@ -125,8 +144,9 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--detail", type=int, nargs="?", const=0, metavar="SEED",
                      help="print all trees and misses, optionally for one origin")
+    cli.add_argument("--extra", action="store_true", help="also test FOLLOWUP.zh.md")
     args = cli.parse_args()
-    for name, goal, summary, reports in evaluate(list(cases())):
+    for name, goal, summary, reports in evaluate(list(cases()), args.extra):
         print(json.dumps([name, goal, summary]))
         if args.detail is not None:
             for row in reports:

@@ -195,6 +195,8 @@ class Route:
     # A payer's reading may only be used after choosing that payer.
     readings: dict
     levels: dict
+    origin: tuple
+    worked: bool
 
 
 def branch(prior, gates, row, cash, phase):
@@ -204,7 +206,7 @@ def branch(prior, gates, row, cash, phase):
     check([bool(m) for m in row["parties"]] == list(map(bool, row["held"])), "wrong rights")
     if min(cash) < DUE:
         check(not any(row["held"]) and not free["tails"] and not free["later"], "unfunded G")
-        return Route(tuple(cash), "closed", {"none": ""}, {("none", ""): 0})
+        return Route(tuple(cash), "closed", {"none": ""}, {("none", ""): 0}, tuple(start), False)
     proposal = free["tails"][phase]["action"]
     evidence = {"none": ""}
     levels = {}
@@ -243,7 +245,7 @@ def branch(prior, gates, row, cash, phase):
                     if level == 2 and third(vocab, gates, later):
                         level = 3
             levels[who, mode] = level
-    return Route(tuple(cash), proposal, evidence, levels)
+    return Route(tuple(cash), proposal, evidence, levels, tuple(start), bool(row["work"]))
 
 
 @dataclass(frozen=True)
