@@ -82,8 +82,15 @@ def check_g(audit, reader, g, letter, base, cash, voter, rule):
                                       proposal=desired[1], opinion=other[1]), "wrong testimony or cost")
         if rule == "veto" and other[1] != desired[1]:
             desired = (b"[1,[[4,0]]]", "retire")
-        if rule in ("reopen", "noise") and other[1] != desired[1]:
-            desired = review(reader, letter, x.tolist()+extra.tolist(), y.tolist()+signs)
+        if rule in ("reopen", "noise"):
+            pooled = review(reader, letter, x.tolist()+extra.tolist(), y.tolist()+signs)
+            if other[1] != desired[1]:
+                desired = pooled
+            # Post hoc check on finite-precision scores. Fixed 32 has the
+            # same fee, payer and signs. Count rather than assume equality.
+            if rule == "reopen":
+                reader.counts["always read 32"] += 1
+                reader.counts["different after pooling"] += int(desired != pooled)
         adjusted[voter] -= 16384
         reader.counts["personal"] += 1
     else:
