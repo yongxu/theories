@@ -53,7 +53,7 @@
 <a id="rows"></a>
 ## 同样两次读数，换一种连接还成立吗？
 
-取尺度研究工作稿中的[更新律](FibreRepair.lean#L27)。整数线可以有许多行。近处两票还从本行来，右边隔两格的一票按一个固定的行置换取，左边隔两格的一票按它的逆取。这里只借这条更新律，不带入原修复题的损伤与补写。
+沿用[多行修复](REPAIR-AND-IDENTITY-2026-12-12.zh.md)中的[更新律](FibreRepair.lean#L27)。整数线可以有许多行。近处两票还从本行来，右边隔两格的一票按一个固定的行置换取，左边隔两格的一票按它的逆取。这里只借这条更新律，不带入原修复题的损伤与补写。
 
 **单看一行会误判。** 甲行只亮 −7 至 −4，乙行全暗。两行各自演化时，甲行第 0、1 拍的中间两格都亮，从第 4 拍起可以持续同取。只改一件事，让远处两票改从对行来。甲行这两次读数一样，然而即使完全不取，从第 2 拍起两行处处永暗。[两种连接的逐格反例](PairedRows.lean#L205)
 
@@ -73,24 +73,6 @@
 <a id="verify"></a>
 ## 复核
 
-基线 `21cb41368b`，供给规格见 `18775d8305`，重试问题见 `b4af8d909c`。只需编译这一条依赖链。下段假设本地已有同版本的 `Dao.Core.LocalRegeneration` 和 `Dao.Core.Continuation` 编译产物。仓库根目录运行，产物单独放置。
+[从源码复核](REPAIR-AND-IDENTITY-2026-12-12.zh.md#verify)会先编译单行证明 [PairedDraw](PairedDraw.lean)，再用同一份 [FibreRepair](FibreRepair.lean) 的更新律检查 [PairedRows](PairedRows.lean)。单行的 `localFork` 和 `alternative` 不依赖公理，其余十一项公开结论与跨行的三项结论使用 `propext`、`Quot.sound`。跨行结论另经独立跨模型只读复核。
 
-```sh
-(
-  set -eu
-  d="$PWD/docs/design/direction-review"
-  tmp=$(mktemp -d)
-  trap 'rm -r -- "$tmp"' EXIT
-  cd formal
-  export LEAN_PATH="$tmp:$PWD/.lake/build/lib/lean" LEAN_NUM_THREADS=1
-  for m in TripleGrowth ReturnSupport SignalDeadline PlacementTable OtherWrite DistributedReturn \
-    FocusHandoff JointTrace WorkReserve EncounterTrace EncounterRenewal FixedContact LeastSupply PairedDraw
-  do
-    lean -j1 -DwarningAsError=true -R "$d" -o "$tmp/$m.olean" "$d/$m.lean"
-  done
-)
-```
-
-`localFork` 和 `alternative` 不依赖公理。其余十一项公开结论使用 `propext`、`Quot.sound`，见文件末尾的逐项回执。推演用了现有三连亮扩张、删点单调性与六点供应的证明。这是独立研究稿，未改公用模块或发起合并。
-
-跨行结论另经独立跨模型只读复核。其三项公开结论使用同样两项标准公理。单行证明不依赖跨行稿。复核跨行部分时，另需已有的 `Dao.Core.RepairEvidence` 编译产物及尺度线的本地 `FibreRepair.lean`（本次 SHA-256 为 `4df9b5f94bd4df4e4887bc0bef97dc53ccfb77f4ad1cbfaadba3866949787f10`）。在上面循环的 `PairedDraw` 后依次加上 `FibreRepair PairedRows`。这条依赖待原负责人确定版本。
+[换一种供给方式](WISDOM-AND-REOPENING-2026-12-12.zh.md#terms)，如果双方约定归还刚从右格回来的那一枚，知道双方都能继续还够吗？可先读[不含答案的约定](return-offer/FIRST-READ.zh.md)。这里换了过程，接续的是交给下一位的证据问题。
