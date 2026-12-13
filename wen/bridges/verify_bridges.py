@@ -402,7 +402,7 @@ def check_repair_example(formal, toolchain, root, reports):
     out = lean(formal, toolchain, root, "WenBridges.RepairFromWen", reports)
     checked = check_axiom_lines(src.stem, out)
     required = ["WenBridges.RepairFromWen." + name
-                for name in ("oneWord", "withRepairIff", "oneBit")]
+                for name in ("oneWord", "withRepairIff", "oneBit", "permissionIff")]
     if sorted(checked) != sorted(required):
         fail(f"{src.stem}: expected axiom reports for {required}, got {checked}")
 

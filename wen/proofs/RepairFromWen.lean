@@ -46,18 +46,57 @@ theorem withRepairIff {Q : Type u} (q : Gap → Q) :
 theorem oneBit : ExactSummary extended (fun g => run g 1 3) :=
   (withRepairIff _).mpr fun same => Bool.noConfusion (show true = false from same)
 
+/-- A proposed deletion at tick one can still be withheld. Require the
+original field at tick two and permission exactly when the cut is harmless. -/
+def Permitted (g : Gap) (allow : Bool) :=
+  Same (after g (if allow then [2] else []) 2) (run g 2) ∧ (allow = true ↔ Repairs g)
+
+/-- For these two seeds the word is sufficient for exactly this decision.
+If unnecessary refusals are allowed, always declining already works. -/
+theorem permissionIff {Q : Type u} [DecidableEq Q] (q : Gap → Q) :
+    Response.Shared (fun _ => True) q Permitted ↔ ExactSummary extended q := by
+  let need (g : Gap) := run g 1 3
+  have forced (g : Gap) (_ : True) (b : Bool) (h : Permitted g b) : b = need g := by
+    have iff : b = true ↔ need g = true := h.2.trans (repairIffSupport g)
+    revert iff
+    cases b <;> cases need g <;> intro iff
+    · rfl
+    · exact iff.mpr rfl
+    · exact (iff.mp rfl).symm
+    · rfl
+  have enough (g : Gap) (_ : True) : Permitted g (need g) := by
+    refine ⟨?_,(repairIffSupport g).symm⟩
+    cases e : need g
+    · exact sameAfterNoCut g
+    · exact (repairIffSupport g).mpr e
+  refine (Response.sharedIffDecode _ _ _ need id id forced enough).trans
+    (Iff.trans ?_ (withRepairIff q).symm)
+  constructor
+  · rintro ⟨d,hd⟩ eq
+    exact Bool.noConfusion (show true = false from
+      (hd .six trivial).symm.trans ((congrArg d eq).trans (hd .seven trivial)))
+  · intro sep
+    refine ⟨fun z => decide (z = q .six), ?_⟩
+    intro g _
+    cases g
+    · exact decide_eq_true rfl
+    · exact decide_eq_false (fun e => sep e.symm)
+
 open Lean in
 run_cmd do
   let env ← getEnv
-  for n in [``oneWord, ``withRepairIff, ``oneBit] do
+  for n in [``oneWord, ``withRepairIff, ``oneBit, ``permissionIff] do
     let deps := Guard.reach env n
     unless deps.contains ``WenCone.exact_summary_iff_fibers.DaoliKernelV2Export.exact_summary_iff_fibers do
       throwError "{n} does not use the exported Wen law"
+    if n == ``permissionIff && !deps.contains ``Dao.Core.Observation.Response.sharedIffDecode then
+      throwError "{n} does not use the common response theorem"
     if deps.contains ``Dao.Core.Observation.exactSummaryIffFibers then
       throwError "{n} uses the Dao proof"
 
 #print axioms oneWord
 #print axioms withRepairIff
 #print axioms oneBit
+#print axioms permissionIff
 
 end WenBridges.RepairFromWen

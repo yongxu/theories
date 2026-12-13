@@ -44,6 +44,34 @@ theorem noFixedPair (p q : Test) (answer : Bool → Bool → Bool) :
     proofs = [f"forced ok r{k} {value} (by decide +kernel) (by decide +kernel)"
               for k, value in zip(rows, ("true","false","true","false","true","true"), strict=True)]
     print("    " + ",\n    ".join(proofs) + "⟩")
+    print("""
+open Dao.Core.Observation.Response
+
+theorem decisive : offers.all strict = true := by decide +kernel
+
+theorem anyRecord {M : Type} (read : Entry → M) :
+    Shared (fun r => r ∈ offers) read (fun r v => keeps r v = true) ↔
+      ∃ f : M → Bool, ∀ r ∈ offers, f (read r) = joint r :=
+  recordIff decisive read
+
+-- Python checks that every first report is 30/1011.
+theorem sameReport :
+    ¬ Shared (fun r => r ∈ offers) (fun _ => ()) (fun r v => keeps r v = true) := by
+  apply conflict (s := r1262302) (t := r1262309) (by decide +kernel) (by decide +kernel) rfl
+  intro v
+  cases v <;> decide +kernel
+
+-- Even a rule that sees the entire row cannot preserve all these opportunities.
+theorem fiveLost (vote : Entry → Bool) (ok : ∀ r ∈ offers, keeps r (vote r) = true) :
+    offers.filter (fun r => lost r (vote r)) =
+      [r1262302,r1262304,r1262314,r1262322,r1262323] := by
+  rw [sameLosses decisive vote ok]
+  decide +kernel
+
+#print axioms decisive
+#print axioms anyRecord
+#print axioms sameReport
+#print axioms fiveLost""")
     print("#print axioms byResponse\n#print axioms inParallel\n#print axioms noFixedPair")
 
 

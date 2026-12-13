@@ -33,6 +33,10 @@ python3 -B "$source_tree/refusal.py" > "$tmp/decisions.txt"
 python3 -B "$here/decisions.py" "$tmp/decisions.txt" > "$tmp/Decisions.lean"
 cd "$root/formal"
 export LEAN_PATH="$tmp" LEAN_NUM_THREADS=1
+mkdir -p "$tmp/Dao/Core"
+for m in Meta Arithmetic Unfolding Observation; do
+  lean -j1 -R . -o "$tmp/Dao/Core/$m.olean" "Dao/Core/$m.lean"
+done
 for m in Price Settlement Prefix Peak Books Choice Decisions; do
   case "$m" in
     Price|Settlement) base="$here/../../paid-concepts" ;;
@@ -55,8 +59,8 @@ expect.update("post"+s for s in record["blocked_on_reference"])
 expect.update("pre"+str(s) for s in range(1262301,1262333) if s not in (1262324,1262327))
 expect.update(key+str(s) for s in settled for key in ("ready","limit","combined"))
 seen=set()
-expect.update("PaidConcepts.Offer."+n for n in ("obstruction","sameRule","forced"))
-expect.update(("byResponse","inParallel","noFixedPair"))
+expect.update("PaidConcepts.Offer."+n for n in ("obstruction","sameRule","forced","voteIff","recordIff","sameLosses"))
+expect.update(("byResponse","inParallel","noFixedPair","decisive","anyRecord","sameReport","fiveLost"))
 for m in ("Prefix","Peak","Books","Choice","Decisions"):
     for line in (logs/(m+".log")).read_text().splitlines():
         match=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[(.+)\])",line)
@@ -65,7 +69,7 @@ for m in ("Prefix","Peak","Books","Choice","Decisions"):
         if match[2] and set(match[2].split(", ")) - {"propext","Quot.sound","Classical.choice"}:
             raise ValueError(line)
         seen.add(match[1])
-if seen!=expect or len(seen)!=87:
+if seen!=expect or len(seen)!=94:
     raise ValueError(("receipts",seen^expect))
-print("PC2 timing: replayed 32 pairs, checked 81 timing and 6 offer declarations.")
+print("PC2 timing: replayed 32 pairs, checked 81 timing and 13 offer declarations.")
 PY

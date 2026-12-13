@@ -1,4 +1,5 @@
 import InquirySufficiency
+import Dao.Core.Observation
 
 /-!
 The archive's inquiry process with arbitrary readings and arbitrary
@@ -11,21 +12,16 @@ open Generative Generative.InquirySufficiency
 universe u v w x y
 variable {S : Type u} {A : Type v} {R : Type w} {O : Type x} {M : Type y}
 
-/-- One common response for each reading. B contains the states
-    still possible. The reading need not identify the actual state. -/
-def Shared (B : S → Prop) (read : S → O) (acceptable : S → R → Prop) : Prop :=
-  ∃ choose : O → R, ∀ s, B s → acceptable s (choose (read s))
+/-- The same total decision rule as in the formal core. -/
+abbrev Shared := @Dao.Core.Observation.Response.Shared S O R
 
-/-- Feasibility is an intersection over the entire observation class. -/
+/-- Unused readings also need a response. Choice enters only when
+assembling one function from pointwise existential witnesses. -/
 theorem sharedIff (B : S → Prop) (read : S → O) (acceptable : S → R → Prop) :
     Shared B read acceptable ↔
       ∀ o, ∃ r, ∀ s, B s → read s = o → acceptable s r := by
-  constructor
-  · rintro ⟨choose,h⟩ o
-    exact ⟨choose o,fun s b eq => eq ▸ h s b⟩
-  · intro h
-    obtain ⟨choose,works⟩ := Classical.axiomOfChoice h
-    exact ⟨choose,fun s b => works _ s b rfl⟩
+  refine (Dao.Core.Observation.Response.sharedIffCommon B read acceptable).trans ?_
+  exact ⟨fun ⟨choose,h⟩ o => ⟨choose o,h o⟩,fun h => Classical.axiomOfChoice h⟩
 
 /-- Pairwise compatibility can be misleading even for a single decision. -/
 theorem pairsDoNotSuffice :
@@ -72,17 +68,31 @@ theorem taggedStep (B : S → Prop) (a : A) (n : Nat) (tag : O → M) :
       ∀ m, ∃ plan : Plan A R O n, ∀ t,
         after P (fun s i z => tag (read s i z)) B a m t →
         Works P safe read finish plan t := by
+  -- The record belongs to a transition. Keeping only its endpoint here
+  -- would silently assume that the reading is independent of its source.
+  let reached (e : S × S) := B e.1 ∧ P.step e.1 a e.2
+  let message (e : S × S) := tag (read e.1 a e.2)
+  let works (e : S × S) (p : Plan A R O n) := Works P safe read finish p e.2
+  have rule := sharedIff reached message works
   constructor
   · rintro ⟨next,h⟩
+    have use : Shared reached message works :=
+      ⟨next,fun e r => ((h _ r.1).2 _ r.2).2⟩
     refine ⟨fun s b => ⟨(h s b).1,fun t e => ((h s b).2 t e).1⟩,?_⟩
-    rintro m
-    refine ⟨next m,?_⟩
-    rintro t ⟨s,b,e,rfl⟩
-    exact ((h s b).2 t e).2
+    intro m
+    obtain ⟨plan,ok⟩ := rule.mp use m
+    refine ⟨plan,?_⟩
+    rintro t ⟨s,b,e,hm⟩
+    exact ok (s,t) ⟨b,e⟩ hm
   · rintro ⟨ok,plans⟩
-    obtain ⟨next,h⟩ := Classical.axiomOfChoice plans
-    exact ⟨next,fun s b => ⟨(ok s b).1, fun t e =>
-      ⟨(ok s b).2 t e,h _ t ⟨s,b,e,rfl⟩⟩⟩⟩
+    have use : Shared reached message works := by
+      apply rule.mpr
+      intro m
+      obtain ⟨plan,h⟩ := plans m
+      exact ⟨plan,fun e r hm => h _ ⟨e.1,r.1,r.2,hm⟩⟩
+    obtain ⟨next,h⟩ := use
+    exact ⟨next,fun s b => ⟨(ok s b).1,fun t e =>
+      ⟨(ok s b).2 t e,h (s,t) ⟨b,e⟩⟩⟩⟩
 
 theorem readyIff (n : Nat) (B : S → Prop) :
     Ready P safe read finish n B ↔
