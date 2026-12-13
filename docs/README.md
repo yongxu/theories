@@ -16,6 +16,8 @@
 
 [留下两次读数，后来者能问什么？](design/direction-review/THE-SECOND-QUESTION-2026-12-12.zh.md)　[从一盏灯重放](design/direction-review/next-question.zh.html)，比较改变取证、推迟测量和保存不同来历的作用。
 
+[一位亮灭，背后能有多少种来历？](design/direction-review/ONE-BIT-2026-12-12.zh.md)　[一个点](design/direction-review/POINTS-FROM-RELATIONS-2026-12-12.zh.md)可能包含无穷多个位置。把它带回修复任务，[场恢复了，后来的人还知道该补哪里吗？](design/direction-review/REPAIR-AND-IDENTITY-2026-12-12.zh.md)
+
 [English introduction](../README.md) · [Formal guide](../formal/README.md) · [Design history](design/README.md)
 
 ---

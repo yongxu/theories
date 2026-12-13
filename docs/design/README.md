@@ -4,6 +4,8 @@
 
 [谁指定了条件？ · 对话与确认](direction-review/WHO-SETS-THE-QUESTION-2026-12-12.zh.md) · [理、验与两道防火墙 · 从十月构造到十二月的修正](direction-review/LI-AND-YAN-2026-12-12.zh.md)
 
+[一位亮灭，背后能有多少种来历？](direction-review/ONE-BIT-2026-12-12.zh.md)　[分块后仍用四邻律的充要条件](direction-review/BlockScale.lean#L134) · [任何两种符号都不够的条件](direction-review/BlockScale.lean#L364) · [一个点是怎样被辨认出来的？](direction-review/POINTS-FROM-RELATIONS-2026-12-12.zh.md) · [试探、恢复与交接](direction-review/REPAIR-AND-IDENTITY-2026-12-12.zh.md)
+
 [求真与《文》 · 两轮问答](direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md)　点、无变、信号和价值怎样出现？怎样核对在《文》中推演与在世界中变化的对应？　[六线进度与下一次检验](direction-review/PROGRESS-2026-12-12.zh.md#six)
 
 [如果已经恢复，为什么还要记得谁让过一次？](direction-review/WHAT-MUST-SURVIVE-2026-12-12.zh.md)　从同一段经历核对存续、统计、信息、量子记忆、博弈与意愿的连接。
