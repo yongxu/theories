@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 139 项，未通过的在前（全部 193 项中：「未通过」13，「有通过，有未通过」85，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」29，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 146 项，未通过的在前（全部 200 项中：「未通过」13，「有通过，有未通过」89，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」32，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 9 | 66 | · | · | 2 | 1 | 25 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 9 | 70 | · | · | 2 | 1 | 28 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -140,6 +140,10 @@
 | [**PC3**](synthetic/shared-relearning/joint/README.zh.md) 两人合用所学，换人后还能否纠错<a id="trial-pc3"></a> | — | [2026-12-13](synthetic/shared-relearning/joint/PLAN.zh.md) | 2026-12-13 | 前三项通过，第四项未达。32 对新合成起点中，15 对在四种后续下双方都完成 90 批。关系不变时，分别遮去任一方提供的内容，这 15 对就不能共同完成。换向后，接手者能凭本批前 8 份带噪反馈改选。五种独做办法无人完成，无法检验原能完成者是否受损。 |
 | [**PC3-R**](synthetic/shared-relearning/joint/consent/README.zh.md) 授权搭档使用成果，自己能不能照旧做<a id="trial-pc3-r"></a> | — | [2026-12-13](synthetic/shared-relearning/joint/consent/PLAN.zh.md) | 2026-12-13 | 前三项通过，收费预测未达。32 对新合成起点中，分别安排一方继续原任务。46 位能独自完成原任务的学习者在授权后照旧完成。强制双方都改用合做办法，5 位提前停止。两次交接前各加收 0.036。由提供方付，原能完成的都完成了。由接新任务的一方付，8 种派工共失去 9 次共同完成的机会。 |
 | [**PC3 preview**](synthetic/inquiry-inheritance/preview/README.zh.md) 试到何时可以停下来用所选的办法<a id="trial-pc3-preview"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/preview/PLAN.zh.md) | 2026-12-13 | 允许按证据提前停，四种后续都能完成的配对在原有 32 对中从 15 增至 17，在另取的 32 对中从 12 增至 15。试读费照付，最终选用的方案没有改变。少用几份做基础预测，让接手者能更早用上选定的办法。新组固定读 5 份与早停的完成名单相同，胜过所有固定长度的预测未达。 |
+| [**Inquiry**](synthetic/inquiry-inheritance/README.zh.md) 两份局部预测能让后来者分清新的差别吗？<a id="trial-inquiry"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/PLAN.zh.md) | 2026-12-13 | 32 对合成起点中，27 对通过局部变化检验。要求同一对在四种后续中都能按约纠错，预定至少 4 对，实际为 0。部分原可照传做完的人在付费调查后停下。首次合用两份预测时，固定取乘积再校准的平均表现还更好。 |
+| [**Room**](synthetic/inquiry-inheritance/room/README.zh.md) 留出下一笔钱，还能发现变化吗？<a id="trial-room"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/room/PLAN.zh.md) | 2026-12-13 | 64 对新合成起点中，预留后续费用保住了照传原本能完成的所有路径。10 对接连发现两处新差别，只有 3 对通过四种后续的纠错检验，离预定目标差 1 对。 |
+| [**Questions**](synthetic/inquiry-inheritance/questions/README.zh.md) 肯买证据就会改对吗？<a id="trial-questions"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/questions/PLAN.zh.md) | 2026-12-13 | 64 对新合成起点中，关系不变时，限问一次且只能按原幅度行动或停用，无人购买答案。允许再问一次，有 44 对购买。只放开半幅行动，有 59 对购买。连续两次发现新差别的，同组旧法有 15 对，复用旧表达的新法为 0 对。 |
+| [**Correction handoff**](../docs/design/direction-review/correction-handoff/README.zh.md#results) 出资人提出反证，能让下一位有所发现吗？<a id="trial-correction-handoff"></a> | — | [2026-12-13](../docs/design/direction-review/correction-handoff/PLAN.zh.md) | 2026-12-13 | 沿用 128 对合成起点，预留下笔费用保住了原本付得起自费复查的 137 人。首轮重审救回一次反向行动。预定的重复检验中，异议促成新发现的次数为 0。[事后允许一方垫付部分费用](../docs/design/direction-review/correction-handoff/COST.zh.md)，才出现一例。固定合看同样的 32 份读数也能做出相同决定，另有 3 笔垫款未收齐。 |
 
 ## 评分之前被拒绝
 
@@ -214,6 +218,9 @@
 | **parity-order-reduction-lab** (`archive/v1-final:experiments/parity-order-reduction-lab/RESULTS.md`) High-Order Parity Order Reduction, Iterated Stein Slices, & Chain-of-Thought Oversight (WM9 Lab 3)（英文） | — | 2026-12-07 | 2026-12-07 | WM9 Lab 3 across Exp 3A (N=15, d=6..48) and Exp 3B (N=12, d=16) verifying H1 order-1/2 blindness on degree-3 parity, H2 iterated 3rd-order Stein recovery (SNR 10.6..27.1 vs slice dilution wall W_SLICE_DILUTION_WALL at d=48), and H3/H4 CoT step reduction restoring midlayer order-2 Stein detection.（英文） |
 | **deep-water-dynamics-falsification-lab** (`archive/v1-final:experiments/deep-water-dynamics-falsification-lab/README.md`) IT12I: Deep-Water Dynamics Falsification Lab (non-equilibrium TUR/quasipotential, Langevin/SGD saddle & EoS wall, dynamic graph budding)（英文） | — | 2026-12-09 | 2026-12-09 | 6/6 pre-registered hypotheses SUPPORTED & 4/4 naive claims DEFEATED across N=40 held-out seeds 91101..91140 ($0.00 pure-stdlib CPU, spec.json sha256 08fa8900...), with explicit scope boundaries (homogeneous circulant 3-cycle counterexample r(P_circ)=0.2784 > r(A_circ)=0.1000 and finite-horizon cold trapping). Preserves NEVER_CERTIFIED_BY_FINITE_LOGS & DYNAMICS_GUARDED_ORIENTATION_OPEN.（英文） |
 | [**MAB1**](synthetic/multipolar-airgap-bootstrap/RESULTS.md) 多极冷启动 `AirGapCut` 自卫演化自举与 4D 相图边界实验 | — | 2026-12-10 | 2026-12-10 | 预注册 SHA-256 锁定（`214a21c6e7`）的纯标准库演化模拟，与 `Dao.Alignment.CoGovernance` 第 6 节严格对应（`N = 80` 留出配对种子 `86101..86180`，5 臂，`N = 200` 个体，`T = 150` 轮，另附 `(r × c_ver)` 与 `(τ × W)` 4D 相图扫描）。在 `NEVER_CERTIFIED_BY_FINITE_LOGS` 下 `5/5` 预注册假设全过：`Arm1` 从 `x_G(0) = 0.05` 自举建立 `80/80`（均末占比 `0.9944`，基底储量 `100.00`），而传统高代价惩罚者 `Arm0` 在 `80/80` 次上因二阶搭便车（`C/(C+P)` `80/80` 上升）与冷启动阈值崩溃（末占比 `0.0031`，配对符号检验 `p = 1.654e-24`）；三堵预设失效壁垒均按理论崩溃（`Arm2` 低分群高验证成本 `80/80` 未自举、`Arm3` 赢家通吃垄断 `W=6.0, τ=8` 下 `80/80` 基底归零、`Arm4` `L_ver=4` 验证滞后 `80/80` 失守）。合成演化博弈，不认证任何现实政治/经济体制。 |
+| [**Dormant**](synthetic/inquiry-inheritance/questions/README.zh.md#L31) 停用的说法还能重新派上用场吗？<a id="trial-dormant"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/questions/DORMANT.zh.md) | 2026-12-13 | 在 Questions 同批起点上单独评分。已撤回预测的 34 对中，6 对兼顾恢复时正用、反转时反用、持续抹除时停用。信号仍被抹除时，留件有 22 对发出非零预测，删件有 9 对。 |
+| [**Renewal**](synthetic/inquiry-inheritance/renewal/README.zh.md) 用上新发现，能挣出下一次复核费吗？<a id="trial-renewal"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/renewal/PLAN.zh.md) | 2026-12-13 | 128 对新合成起点中，4 对在约定的不同后续里同时满足纠错和靠使用所得再付复核费的要求。抹除信号后的误用从 97 对降到 4 对，接连两次新发现却从 19 对降到 12 对。两次变化后，没有一对补回入场余额。 |
+| [**Feedback**](synthetic/inquiry-inheritance/feedback/README.zh.md) 有偿工作何时能支持再一次发现？<a id="trial-feedback"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/feedback/PLAN.zh.md) | 2026-12-13 | 沿用 Renewal 的 128 对，各取第一条新后续。13 对开工，6 对净增，7 对净损。4 对在两种后续都补回两户余额并通过复核，其中 1 对又发现第三处差别并交给下一位用。结果依赖及时、低价的反馈和稳定工作。四个入选起点的重复后续不增加起点数。 |
 
 ## 由登记的规则判定
 

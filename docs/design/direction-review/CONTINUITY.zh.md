@@ -358,6 +358,9 @@ git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
 
 **提前结束试读，省下的条件够下一代用吗？** [按证据停问](../../../empirical/synthetic/inquiry-inheritance/preview/README.zh.md)改变了何时用上建议，两个组里选中的建议都没变。[逐条对账](YI-AND-LEARNING-2026-12-13.zh.md#again)把原组已完成和提前停止的路径都接回同一次交班。给足重建材料仍可能交得起、接不下。[固定长度打平和下一代的开销](ROADMAP-2026-12-12.zh.md#after-eight)限制了结论。
 
+<a id="earned-review"></a>
+**旧证明确实用在了哪一步？** [从带噪的局部预测到第三次改正](inquiry-inheritance/README.zh.md)，旧相遇决定读数的分布，《文》的判据区分了能定价和能解释，PC1 逐笔核算后来者能否进场。[个人复查](correction-handoff/README.zh.md#replay)沿用同一份信、两户余额和后续。逐户查，才能看见同费忽略证据时右户还差 14840 格。[原判、事后重算与仍能打平的办法](ROADMAP-2026-12-12.zh.md#paid-review)分开保留。
+
 <a id="protect-after-loss"></a>
 ### 保住下一次提意见的机会，会使自己再也查不出这次损失的原因吗？
 

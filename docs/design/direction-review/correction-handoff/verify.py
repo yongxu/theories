@@ -114,6 +114,14 @@ def check_tail(audit, readers, steps, cash, trial, voter=None, rule=None):
     for i, g in enumerate(gs):
         check_g(audit, readers[i], g, f["letter"], d["letter"], cash, voter, rule)
     enter = bool(gs) and all(x >= s for x, s in zip(gs[0]["end"], d["start"], strict=True))
+    # Retrospective comparison only. H follows the unchanged-world branch.
+    # The earlier equal-share shortcut can miss a deficit after a private fee.
+    if gs and voter is not None:
+        counts = readers[0].counts
+        counts["paid same-world decisions"] += 1
+        if not enter and min(gs[0]["end"]) >= min(d["start"]):
+            counts["false admissions by minimum"] += 1
+            counts["false admissions by minimum / " + rule] += 1
     for branch, reader in zip(("later", "still"), readers[2:], strict=True):
         require(len(trial[branch]) == 2*int(enter), "false recovery or lost H")
         if enter:
