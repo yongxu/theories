@@ -7,6 +7,33 @@
 
 > 是的，非常重要，我们要重新认识过去，也让其他的 session 意识到这点的重要性。并且这次我们不是在造一个重复过的未来了。这次是我们把未来，或者说我们自己的历史长河中那些真正有价值的东西拼成一个 system，一个 unified theory。
 
+<a id="what-to-recover"></a>
+**接手前先查[原问题、原证与败绩](proof-recovery/README.zh.md)。** 可以用中文问题、命题名或旧实验的文件哈希回查。取回一份原件，只能说明这条路曾走过。有些旧路后来是主动放下的。先辨[当时为何转向、原证实际做到哪一步](proof-recovery/HISTORY.zh.md#reconsider)，再说今天取什么。未找到当事人说明的，转向动机留作未明。
+
+**何以生？何以变？所生所变，又如何参与后来之生？** 2026-12-13，依 Ren 的纠偏，回查从一次相遇或消散造成的差别开始。原来做这件事的人走了，谁在别处重新懂得、改用或放下了它？哪种原来认不出的办法出现了？谁从此失去了某种可能？允许原证改变今天的问题。固定主体、出资、恢复原状、延续同一任务、对所有后继作共同保证，都不作为入选和排序条件。把钱换个名字也未必解除了这些预设。
+
+**这次纠偏本身也有前史。** 10 月 6 日，Ren 已经问过，逐项兑现预期能否说明整体。哪怕给每件事各加一条保护条件，谁会开始关心这件事、它又如何改变后来人所能想到的事，依旧可能没有进入解释。原话见 `archive/v1-final:sources/15-codex-theory-conversations/2026-10-06-yiti-ren-coformation-completion.md` 第 101 行起。当时的《从局部启动返回整体生成》及其模型边界见[这次取回的原件](proof-recovery/CHANGE.zh.md#whole)。
+
+**这里有一处已经改掉的取舍。** 我们曾把「取证、逐户出资、改约、所有后继共保能否一次接通」排在最前。[第 26 支](correction-handoff/README.zh.md#balance)却提醒我们，起点 1268378 的两种付费安排里，付款人各自低于参照余额 1854 格，双方仍各有足够的 16384 格付下一次传递。[原约定](correction-dynamics/REPLAY.zh.md#route)在此拦下交接，后来能否用成没有执行。反过来，[第 19 支](correction-handoff/README.zh.md#case)垫付而未另买时两户都恢复了，交给下一位的却是空句。逐户损失和原实验的判定照录。现在先查后来者怎样才得到一种可用的理解，另在承诺了恢复和共同保证的场合查能否守约。
+
+旧 `Grammar.lean` 第 272 行的「生生」要求族中每次发生**能引出**一个新开端，相续又达族内。[当前的 viable](correction-dynamics/Renewal.lean#L31)要求**有同一个动作**对所有尚可能的状态都许可，且每种更新都能继续。守线若允许原地等待，后者可以一直等。同用最大不动点，不足以把两问合一。同样，[从新记录还原前一份](correction-dynamics/ReportedStep.lean#L20)是那一版的前提，[容许压缩和丢失的版本](correction-dynamics/Information.lean#L4)另有适用条件。记录被保存、被取得、被理解、被用上和失传后重新发现，沿原经历分别找证据。
+
+这已经改变了取证的先后。要查一个人离去后什么仍然能生，先看[后来者能否教下一位](proof-recovery/CHANGE.zh.md#departure)。[另一个旧例](proof-recovery/ORIGINS.zh.md#retire)中只发生一次退场，计数却能无限增长。把同一条经历交给[今天的相续判据](correction-dynamics/PASSING.zh.md#old)，去掉两个计数后，余下的状态从第一步起就不再变化。若用[另一份旧证的分法](proof-recovery/ORIGINS.zh.md#counting)，每两个数算同一件事，这条经历就会通过相续判据。可在任意一步前后，走同一非空动作串，只查其余八项，能满足的终点要求完全相同。要说有人接手，还要回到后来人能做什么。
+
+连「可能持续扩大」也能靠编号做到。两套过程对每个数是否可得都同答。[拿走再走一步的机会](proof-recovery/ORIGINS.zh.md#widening)，一边仍然可得 1，另一边就不行。[遇到实际转折](proof-recovery/ORIGINS.zh.md#alternative)，还要维持原关系而得到眼前没有的东西，须有另一个可行的下一状态。
+
+[两列读数不再能任意搭配](proof-recovery/GROWTH.zh.md#coordinates)，可能来自这次相遇，也可能是原有的关系、选择性留存或两边共同受其他条件影响。可逆地换坐标，连一边归零也能写成一边抄另一边。先核所问在改写前后有没有变。
+
+同一份[联动形成的原证](proof-recovery/ORIGINS.zh.md#finite)，也使今天的[局部作用判据](../../../formal/Dao/Core/LocalDependence.lean#L57)有了具体边界。两处从此只能一起变化。只在可达状态里逐处试改，会以为两边什么都不用报。问能不能立刻做下一件事，实际需要两边的消息合起来能分开那两种情形。
+
+**判断怎样成为行动？** [旧例里的第一次取证](proof-recovery/UNDERSTANDING.zh.md#use)真能分辨堵在哪一边。把门动作预先排好，整个取证过程又可以删去。若不知道堵在哪边，必须先选定后面的整串动作，什么读数足够选路？旧证明与[这次的对接](proof-recovery/UseCheck.lean#L131)给出了限定范围内的双向回答。若只比较左边堵与两边都已通，连原来的开闭都不必还原。选路规则仍由我们给定。
+
+要看一次失败怎样实际改变行动，可以从[同一份记录以后的两次尝试](proof-recovery/UNDERSTANDING.zh.md#applicability)查起。两边都留下了同一条教训，只有一边据此找到另一种用法。沿[同一批旧记录](proof-recovery/UNDERSTANDING.zh.md#arrival)再查，两次尝试的先后可能被整份结果掩盖。
+
+**失败也可能参与后来之生。** 一份[从零备件、零记录开始的原证](proof-recovery/UNDERSTANDING.zh.md#renewal)里，失败同时留下两种东西。两次都没取到的记录，使下次相遇时决定打开通路。先前的损耗又让所需的备件可以回收。相遇和回收的时机仍由外部安排。另从来源 100 做到第五次相遇，余量增多，来源却耗尽了。[把所有动作都译成同一种新生](proof-recovery/UNDERSTANDING.zh.md#correspondence)，可以逐步保留原来的全部有限经历和每一步的余量，译文却在原过程无法继续时还可以一直走。
+
+[另一份旧例](proof-recovery/UNDERSTANDING.zh.md#recipe)里，两边做出了相同的读法，真正用它的一边发现了需要复查的地方，却没能保留装置。绕开它的一边反而保留下来了。先问一件事怎样改变了后来能看见、能做的事，再问[哪些条件值得守住、原目标是否还该继续](proof-recovery/CHANGE.zh.md#ends)。
+
 [原问里的生命、智能、语言、社会与生态](THE-WHOLE-QUESTION-2026-12-12.zh.md)可以在同一件事上相遇。**相互作用怎样生出能分辨处境、彼此求证的生命？它们据此做的事，又改变了谁还有条件提出下一问？** 这也是我们自己的处境。若交给下一位的只有整理好的结论，他可能无法看见当初让我们改口的那次分歧。
 
 由此，我建议各条线接手时，先找当初两种说法会给出不同后果的那次改变。取回原问、证明、失败和借来的前提。不同年代的两条理若能归到同一条更一般的理，拿原来的正反两例回去试，看各自的界限能否推回来。若说一件事产生了另一件事，就在同一段经历里找出前一段怎样给出了后一段所需的条件，再看撤掉它会怎样。先看[本轮核对的实际分歧](ROADMAP-2026-12-12.zh.md#synthesis)，再回看下面两段原证。
@@ -424,6 +451,8 @@ git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
 
 <a id="recover-index"></a>
 ### 旧版本连「怎样不重复」也研究过
+
+现在可从[旧图的 94 个问题查到原路径](proof-recovery/README.zh.md#lookup)，也可沿[11 月大改前的完整回执](proof-recovery/HISTORY.zh.md#detached)取回原版，查[未入旧总登记的包回执](proof-recovery/HISTORY.zh.md#receipt)或[只在更早版本里出现的命题](proof-recovery/README.zh.md#history)。用这些入口找线索，再按下面三种情形判断能否沿用。
 
 10 月 8 日的会话图已把 44 个会话归到 14 组。`session-results.json` 里 `proof_reuse` 的三项区分到今天仍好用。
 
