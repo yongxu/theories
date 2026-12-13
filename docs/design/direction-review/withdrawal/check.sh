@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# Rebuild just this argument, including checked-in Wen and the archived controller.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+notes=$(dirname "$here")
+root=$(cd "$notes/../../.." && pwd)
+work=$(mktemp -d "${TMPDIR:-/tmp}/withdrawal.XXXXXXXX")
+trap 'rm -r -- "$work"' EXIT
+cd "$root/formal"
+search=${DAO_DECISION_PATH:-}
+if [[ -z $search ]]; then search=$(lake env printenv LEAN_PATH); fi
+export LEAN_PATH="$work:$search" LEAN_NUM_THREADS=1 WEN_BRIDGES_REPORT_DIR="$work/reports"
+mkdir -p "$work/WenBridges/Export" "$work/reports"
+
+check_component() {
+  local name=$1 dir=$2 kind=${3:-strict} flags=(-j1)
+  if [[ $kind == strict ]]; then flags+=(-DwarningAsError=true); fi
+  echo "Checking $name"
+  lean "${flags[@]}" -R "$dir" -o "$work/$name.olean" "$dir/$name.lean" > "$work/$name.log" 2>&1 ||
+    { cat "$work/$name.log" >&2; exit 1; }
+  if grep -Eq 'sorryAx|declaration uses .*sorry' "$work/$name.log"; then
+    cat "$work/$name.log" >&2
+    exit 1
+  fi
+}
+
+# The tag contains the files used in check_entry_record.sh and check_after_loss.sh.
+src=archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean
+test "$(git rev-parse 'archive/v1-final^{commit}')" = 51a1415c6735e7d335ae750331a5ea5ef3d6c4eb
+read_archived() {
+  local path=$1 name=$2
+  mkdir -p "$work/$(dirname "$name")"
+  git show "$src/$path.lean" > "$work/$name.lean"
+  check_component "$name" "$work" archived
+}
+read_archived encounter-entry/EncounterEntry EncounterEntry
+read_archived GenerativeCore GenerativeCore
+for m in Prelude CoreHelpers Kernel/Modal Kernel/FiniteCounting Kernel/Diagonal Kernel/DissipativeOpen Kernel/Enriched; do
+  read_archived "becoming/Becoming/$m" "Becoming/$m"
+done
+for m in OpenAnalogyRu DiachronicDrift CoLexicalization; do
+  read_archived "living-language-dynamics/LivingLanguageDynamics/$m" "LivingLanguageDynamics/$m"
+done
+cp "$root/wen/bridges/export/NativeCorpus.lean" "$work/WenBridges/Export/"
+cp "$root/wen/bridges/"{Common,ExactSummaryIffFibers}.lean "$work/WenBridges/"
+for m in WenBridges/Export/NativeCorpus WenBridges/Common WenBridges/ExactSummaryIffFibers; do
+  check_component "$m" "$work"
+done
+grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$work/WenBridges/ExactSummaryIffFibers.log"
+for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss; do
+  check_component "$m" "$notes"
+done
+
+# Require each named result, not just a count. Report the exact dependencies.
+checked=0
+check_results() {
+  local m=$1 thm
+  shift
+  check_component "$m" "$here"
+  for thm in "$@"; do
+    grep -E "^'$m\\.$thm' (does not depend on any axioms|depends on axioms: \\[(propext|Classical\\.choice|Quot\\.sound)(, (propext|Classical\\.choice|Quot\\.sound))*\\])$" "$work/$m.log"
+    checked=$((checked + 1))
+  done
+  test "$(wc -l < "$work/$m.log")" -eq "$#"
+}
+check_results Revocable arbitrary keyIff messageIff jointOnly price one any
+check_results NamedSources testMax context report price single exhaustion
+check_results Overlap reached indistinguishable separated
+check_results Handoff entered equalCost extraDelivery execute threshold crossings delivered
+check_results Relearned isolateIff ambiguity installed shape effects oldOperations removal
+check_results LaterNotice erasure replayed charged threshold linked recordIff lostIdentity fourthActs
+check_results ActingNames second reached reads three
+check_component Connections "$here"
+cat "$work/Connections.log"
+echo "$checked named results checked"
