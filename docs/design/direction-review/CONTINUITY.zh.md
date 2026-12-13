@@ -359,6 +359,8 @@ git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
 **提前结束试读，省下的条件够下一代用吗？** [按证据停问](../../../empirical/synthetic/inquiry-inheritance/preview/README.zh.md)改变了何时用上建议，两个组里选中的建议都没变。[逐条对账](YI-AND-LEARNING-2026-12-13.zh.md#again)把原组已完成和提前停止的路径都接回同一次交班。给足重建材料仍可能交得起、接不下。[固定长度打平和下一代的开销](ROADMAP-2026-12-12.zh.md#after-eight)限制了结论。
 
 <a id="private-structure"></a>
+[旧证怎样改变这一页的判断](SHENGSHENG-2026-12-13.zh.md#new-reasons) · 40 对里漏了哪一对？同一份原账，为什么一种读法仍有改进，另一种已不能排出高下？
+
 **一个人答不出共同的问题，他的经历还能给别人什么？** 两人各有同一次测量的结果，单看任何一边，连共同关系是否已消失都分不出。[把同一事件的两份记录接起来](../../../empirical/synthetic/inquiry-inheritance/alignment/README.zh.md)，才有依据从旧预测的误差里找出第二项关系。把对齐的价格提至三倍，32 对中仍有 28 对能照旧关系的保持、反转和消失正确交接，却没有一对完成第二项关系的发现与交接。两边可以先各找出一些平面，让读数投影后的两坐标平方和保持不变或近似不变。[用同样付过钱的资料改提议](../../../empirical/synthetic/inquiry-inheritance/forms/README.zh.md)，再交给下一位另买证据查是否该反用，在已知旧组结果后重算有 26 对过关。另取 64 对，无输入噪声时有 40 对过关。旧关系一直没变时，1272131 的镜像反而因增项交出了更差的预测。[固定测量的盲处、精确辨认和噪声上界](inquiry-inheritance/METERS.zh.md)各有条件。研究者给了配对权、寻找平面的办法、最多两项复乘积的表达方式和问题。一个人若持有两份记录也能做，谁促成了这项合作仍待解释。
 
 <a id="earned-review"></a>

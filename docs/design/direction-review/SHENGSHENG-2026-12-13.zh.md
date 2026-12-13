@@ -88,3 +88,96 @@ git show "$R:experiments/shared-renewal-capability/regulation/retention/formatio
 - 若我们留下了更完整的理论，后来者却只能引用它，不能重现分歧、指出遗漏，甚至有根据地放下它，就要回头查这套保存办法本身阻断了什么。
 
 这次对话已经使我们改变了一条判断。上一轮把补齐材料后下一次开工的失败放在中心。Ren 追问消失的承载者与不同的后来者，于是[保留下来的旧经历被拿来回答新问题](learning-renewal/README.zh.md#other-use)。这记录了提问怎样改变研究。后来者能否独立发现本次整理仍看不见的东西，还有待他们的回答。
+
+<a id="new-reasons"></a>
+## 再访旧证 · 一件事做得更好，谁的经历会改变这个判断？
+
+2026-12-13 续记。上文两处在途工作都已进入本地 `main`。从[共同测量](CONTINUITY.zh.md#private-structure)和[持续纠错](ROADMAP-2026-12-12.zh.md#continuing-correction)接手。下面用 `fa6bf0a3ea` 上的冻结原账作事后比较，未改预注册判分。
+
+从[看全名单](WHO-SETS-THE-QUESTION-2026-12-12.zh.md#question)、[求真与《文》](TRUTH-DIALOGUE-2026-12-12.zh.md)和[第三次接手](correction-handoff/README.zh.md#case)回看，十月的《伦理学习》已经提醒过我们，**旧损失今天才被看见，彼此交往后才长出新的牵挂，以及决定哪些事应当优先，三者有不同的来历。** 比如起初只为办事共同学会一种表达，后来它成了彼此理解、提出异议的唯一途径。即使旧任务一直办得很好，结束时也多了一件要商量的事。若有及时可用的替代，原表达方式的必要性可以消失，关系的损失仍须另查。这是旧稿的论证，尚未在下面的合成学习者身上观察到牵挂。
+
+### 先用同一份账，查谁会被一次合计抹去
+
+[新组 64 对](../../../empirical/synthetic/inquiry-inheritance/forms/README.zh.md)各自有原向和镜像。J 要求出现第二项关系时，两种朝向都能增项、交给接手者复核并用于新题。无噪时两方都用所学坐标的办法（soft）过了 40 对，把左边换回原轴（dropL）只过 3 对。**两边共同过的只有 2 对。** 1272114 的镜像中，soft 只重校一项，预测质量 Q 为 0.1662。dropL 增项，Q 为 0.2922，过了 0.2525 的线，接手也成功。原向却是 soft 的 Q 更高。把两种朝向合看，谁也没有保住另一种方法的全部成功。不能由这笔事后比较推断参与者事先知道何时该换法。
+
+再问另一件事。若一直只有原关系，在同一计分下，后来者 E 还能保住前人 C 的预测质量吗？Q 度量相对零预测的总体平方损失改善，越高越好。两种朝向都要保住。下表只看 soft，按起点把互斥的后续并列，不能把它们说成先后发生。
+
+| 输入误差 | J | 旧关系下原信原样交还 | 旧关系下 Q 不低于 C | J 且原样交还 | J 且 Q 不低于 C |
+|---|---:|---:|---:|---:|---:|
+| 0 | 40 | 57 | 59 | 38 | 39 |
+| 0.08 | 43 | 57 | 59 | 41 | 42 |
+
+两档里，1272131 和 1272164 都过 J 却没有原样交还。前者在无噪镜像中，旧关系还在，增项后 Q 从前人 0.7727 降到 0.7016。后者在无噪原向中重校后，Q 从 0.7839 升到 0.7866。**同样是放下原件，一次损伤旧用途，一次保住并改善它。** 这只核了一种用途。若任务还要求逐字追溯原话，Q 回答不了。
+
+### 把旧定理用回来
+
+这次改用原法 free 作对照。令 A、B 为两法在 J 上通过的起点集合，C、D 为两法在另一要求上通过的起点集合。原先 A 严格包含于 B。把「哪一项要求、哪一个起点」一起保留，扩展后仍严格包含，当且仅当 C 包含于 D。因为旧项的严格差别仍在，只需逐个查原先能做到的新增要求有没有丢失。这里用的是十月 `ConcernExtension.strict_extension_transfer_iff`，两个标签分开记录，不能先把同一起点的不同要求折成一个总分。
+
+- 无噪时 free 的 J 为空，soft 有 40 对。加上「旧关系下原样交还」，两法通过的 57 对逐一相同。上述严格包含仍成立。
+- 若把新增要求换成「旧关系下 E 的 Q 不低于原法 E」，按每个起点、每种朝向对照，原法全保，soft 在 1272131 镜像失去这一项。原先的严格包含消失。两法各保住对方没有的一项，按包含关系已不可比。这里比较的是两个 E，[原账对照](../../../empirical/synthetic/inquiry-inheritance/forms/README.zh.md)是 0.76316 与 0.70160，和上表比较 C、E 的问题不同。
+- 若再把「旧用途相对原法不得受损」定为先于新增收益的基本保护，按旧稿 `new_basic_condition_can_reverse` 的优先规则，才会改判原法优先。这个优先次序是额外选择。**新事实能推翻全面改善的说法，却不能替受影响者决定代价能否接受。**
+
+### 哪一步仍然是研究者代做的
+
+1. **谁被漏掉。** 旧 `OpenCarrierEmergence` 有两个世界，原成员每一拍的给与取都相同，只有一边后来出现了被接纳的新成员。即使无限久地追完原成员的这两项记录也分不开。证明给定了活动名单和接纳关系。今天逐对追完 64 个起点，仍只答了给定范围里的问题。
+2. **谁能及时改变后果。** 旧 `AffectedPartyVerification` 中，锁定在第 3 步。第 2 步完成核验与行动可以守住，拖到第 3 步则第 4 步存量降到 3，低于 6。但读源码，局部行动只看时钟。回到[同费合看可打平](correction-handoff/README.zh.md#why)的试验，要分开检验谁先取得消息、谁能使复查发生、谁能改标准。把同一时刻的同一份证据交给另一位仍能打平，就不能仅凭先后说是当事人身份起了作用。
+3. **新的理由从哪儿来。** 本轮是我们从原账选出 Q 和原信作比较。若要说参与者自己改变了何谓成功，要追到谁凭哪段经历提出旧表达说不出的损失，它怎样改变了后来仍有效的规则。取消那次提议仍照样改变，就得重找原因。也要允许新关系在尚无差错时生出继续来往的理由。
+
+<a id="before-alarm"></a>
+### 能分辨变化、能提出异议、能指出出路，分别从哪里来？
+
+[早先回读](ONE-PICTURE-2026-12-12.zh.md#L156)已经找回了看见却来不及的例子。同一份旧稿更后面还有两道检验，适合与[新的交接判据](correction-dynamics/README.zh.md)合看。
+
+- **按什么辨同，决定能否看见变化。** 每回取用换一个新名字，按名称分别追踪的装置永远看不见同一来源正被耗尽。把所有名称并作一类，第 2 步就能报警。换到不同来源本来就稳定地给不同回答的世界，同一种合并又会在第 2 步误报。前一例即使报警，所有动作仍在消耗。这里两种辨同方法都由人指定。能否从遭遇中学会何时该合、何时该分，仍是原问。
+- **已经及时报警，也可能还不知道怎样办。** 另一对世界里连续取两次，都从 4 读到 3、2，都在第 2 步报警。一个要向左才守得住 2，另一个要向右。试错一次，另一边立即归零。旧证明排除了给定动作和读数下一套能同时保全两边的确定做法。每个世界单看都有路。若把这次冲突直接转述成「已经没有路」，就会替后来者误删选项。
+
+另查旧 `CommonResponseWitnesses`。其中 `EachNotCommon` 是逐处有解、同报无共同解，`NotCovering` 则连唯一一处都没有解。两者都交不出共同做法。**若要说交接者自己知道哪一种发生了，还得让他能从实际收到的材料辨别这两种解释。** 这两例本来用的是不同模型，不能当作已经有一对同报的历史。上面的名字例和左右例也没有在同一条轨迹中接起来。
+
+<details>
+<summary>核对逐对结果与旧原件</summary>
+
+从仓库根运行。只读已保存的判分和原账。[原判据](../../../empirical/synthetic/inquiry-inheritance/forms/grade.py#L66)与[质量计算](../../../empirical/synthetic/inquiry-inheritance/forms/noisy.py#L78)分别可查。
+
+```python
+import gzip, json
+from pathlib import Path
+
+base = Path("empirical/synthetic/inquiry-inheritance/forms")
+scores = json.loads((base / "score.json").read_text())["new"]
+with gzip.open(base / "ledger.jsonl.gz") as f:
+    rows = list(map(json.loads, f))
+for error in (0, 8):
+    methods = scores[str(error)]["total"]["methods"]
+    j = set(methods["soft"]["J"])
+    same = set(methods["soft"]["unchanged"])
+    assert not methods["free"]["J"] and same == set(methods["free"]["unchanged"])
+    panel = [r for r in rows if r["error"] == error and 1272101 <= r["seed"] <= 1272164]
+    assert len(panel) == len({r["seed"] for r in panel}) == 64
+    def later(v, method):
+        return v["stay"]["arms"][method]["E"]["stay"]["Q"]
+    kept = {r["seed"] for r in panel if all(later(v, "soft") >= v["C"]["Q"]
+                                             for v in r["views"].values())}
+    print(error, len(j), len(same), len(kept), len(j & same), len(j & kept))
+    print("J without exact return", sorted(j - same), "dropL only", sorted(set(methods["dropL"]["J"]) - j))
+    for r in panel:
+        for view, v in r["views"].items():
+            if later(v, "soft") < later(v, "free"):
+                print(r["seed"], view, later(v, "free"), later(v, "soft"))
+```
+
+只读标签中的原文和 Lean 源码，本次未重新编译。旧稿中的规范前提保留原地位。
+
+```sh
+R=archive/v1-final:theories/becoming/history
+L=archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean
+git show "$R/ETHICAL-LEARNING.md" | sed -n '22,35p'
+git show "$R/CONCERN-AND-NEW-REASONS.md" | sed -n '48,60p;95,113p'
+git show "$L/universal-ethics/generative-capacity/ConcernExtension.lean" | sed -n '1,56p;77,102p'
+git show "$L/open-carrier-emergence/OpenCarrierEmergence/CarrierDynamics.lean" | sed -n '116,130p'
+git show "$L/open-carrier-emergence/OpenCarrierEmergence/Witnesses.lean" | sed -n '443,517p'
+git show "$L/becoming/Becoming/AffectedPartyVerification.lean" | sed -n '43,54p;89,96p;570,591p'
+git show "$L/becoming/Becoming/EndogenousDetectionRace.lean" | sed -n '4054,4095p;4197,4244p'
+git show "$L/becoming/Becoming/CommonResponseWitnesses.lean" | sed -n '131,145p;174,189p'
+```
+
+</details>
