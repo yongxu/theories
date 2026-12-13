@@ -16,7 +16,7 @@ ARCHIVE = ("51a1415c6735e7d335ae750331a5ea5ef3d6c4eb:experiments/integrated-corr
            "general-framework/generative-basis/lean")
 CORE = ("Meta", "Arithmetic", "Unfolding", "Observation", "Persistence", "Composition")
 LOCAL = ("CorrectionMenu", "PaidStep", "Receipts", "Information", "Continuations",
-         "ReportedStep", "PaidExperiment", "Renewal", "Signal", "Reserve", "Dependencies")
+         "ReportedStep", "PaidExperiment", "Renewal", "Signal", "Reserve", "Overlap", "Dependencies")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

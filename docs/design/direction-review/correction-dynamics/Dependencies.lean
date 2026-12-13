@@ -1,3 +1,4 @@
+import Overlap
 import Signal
 import Reserve
 
@@ -9,6 +10,7 @@ open Lean Correction Correction.Paid
 run_cmd do
   let env ← getEnv
   let checks : List (Name × List Name) := [
+    (``Experiment.overlapIff, [``Correction.exactWeight, ``Correction.containsMinimal]),
     (``Study.handoff, [``Study.ask, ``Correction.containsMinimal,
       ``Dao.Core.Observation.Response.sharedIffCommon, ``PaidConcepts.exact]),
     (``Study.criterion, [``GeneralInquiry.readyIff, ``Study.arrivedIff,
