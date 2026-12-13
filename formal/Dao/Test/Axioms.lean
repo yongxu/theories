@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `37` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `36` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
+Enforces the `0`-axiom `Init`-only contract across all `38` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `37` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
@@ -952,6 +952,16 @@ namespace Dao.Test.Axioms
 /-- info: 'Dao.Core.Continuation.causalEquivIffOutputs' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Continuation.causalEquivIffOutputs
 
+-- `Dao.Core.LocalDependence` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.LocalDependence.Local.comp' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalDependence.Local.comp
+
+/-- info: 'Dao.Core.LocalDependence.oneChangeIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalDependence.oneChangeIff
+
+/-- info: 'Dao.Core.LocalDependence.sufficientIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.LocalDependence.sufficientIff
+
 -- `Dao.Core.LocalRegeneration` (`0`-axiom `Init`-only)
 /-- info: 'Dao.Core.LocalRegeneration.sameCentral' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.LocalRegeneration.sameCentral
@@ -989,6 +999,18 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.RepairEvidence.successReports' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.RepairEvidence.successReports
+
+/-- info: 'Dao.Core.RepairEvidence.siteReportsIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.siteReportsIff
+
+/-- info: 'Dao.Core.RepairEvidence.leftNeededIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.leftNeededIff
+
+/-- info: 'Dao.Core.RepairEvidence.omitLeftIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.omitLeftIff
+
+/-- info: 'Dao.Core.RepairEvidence.harmlessAlone' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.RepairEvidence.harmlessAlone
 
 /-- info: 'Dao.Core.RepairEvidence.messageIff' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.RepairEvidence.messageIff
@@ -2129,6 +2151,7 @@ run_cmd do
     `Dao.Core.TimeEnvelope,
     `Dao.Core.StorageEscape,
     `Dao.Core.Continuation,
+    `Dao.Core.LocalDependence,
     `Dao.Core.LocalRegeneration,
     `Dao.Core.RepairEvidence,
     `Dao.Core.ProbeCycle,

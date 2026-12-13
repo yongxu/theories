@@ -1,20 +1,20 @@
 # Dao Formal Spine (`formal/`)
 
-Start with one [research question](../docs/design/direction-review/README.md). When can we forget details of a changing system and still know what will happen if we intervene?
+**[Derive how a structure forms](../AGENTS.md#generation).** Before choosing a representation, identify a change on which two explanations disagree. Start where the capacity in question is absent. Derive it along reachable histories and use the result in the next proof. If an earlier argument supplied that capacity as a parameter, keep its conditional conclusion and reopen the question of its origin. See [how a previously dispensable reading becomes indispensable](../docs/design/direction-review/README.md#dependence)
 
 1. [LocalRegeneration](Dao/Core/LocalRegeneration.lean) proves two full trajectories from one local rule. The same central history permits opposite predictions about repair.
 2. [Continuation](Dao/Core/Continuation.lean) connects finite experiments to `BestSound`, `ExactSummary` and `CausalEquiv`. Its `extensionIff` characterizes exactly when adding questions and operations preserves the old equivalence.
-3. [RepairEvidence](Dao/Core/RepairEvidence.lean) uses both files. Two readers can restore the whole field without unnecessary writes exactly when the message from the second distinguishes its two readings. Unconditional repair needs no readings.
-4. [ProbeCycle](Dao/Core/ProbeCycle.lean) shows how one intervention creates a recurring observation. [ProbeControl](Dao/Analysis/ProbeControl.lean) uses [ActionValue](Dao/Analysis/ActionValue.lean) to price exact completion under noisy reporting. [ReadBudget](Dao/Analysis/ReadBudget.lean) solves a finite sequence of decisions with paid queries and replenishment.
-5. The [three-placement experiment](../docs/design/direction-review/WHICH-QUESTION-2026-12-12.zh.md#result) derives payoffs from these trajectories. It separates the deadline for one writer from a distributed construction and proves when repeated draws preserve the entire orbit.
+3. [LocalDependence](Dao/Core/LocalDependence.lean) derives an exact reporting criterion. Inputs vary independently and report separately. Each output uses finitely many inputs. To determine agreement with a reference field, it suffices to test each single input substitution in all contexts, even on an infinite product.
+4. [RepairEvidence](Dao/Core/RepairEvidence.lean#L254) proves finite dependence from the update law and applies the criterion to arbitrary erasures at any fixed finite horizon. For next-tick recovery, even with all other sites reported, site −2 becomes necessary on alternate ticks in one trajectory and never in the other. With [two grouped erasures](Dao/Core/RepairEvidence.lean#L191), the same criterion yields the original message bound.
+5. [ProbeCycle](Dao/Core/ProbeCycle.lean) shows how one intervention creates a recurring observation. [ProbeControl](Dao/Analysis/ProbeControl.lean) uses [ActionValue](Dao/Analysis/ActionValue.lean) to price exact completion under noisy reporting. [ReadBudget](Dao/Analysis/ReadBudget.lean) solves a finite sequence of decisions with paid queries and replenishment.
+6. The [three-placement experiment](../docs/design/direction-review/WHICH-QUESTION-2026-12-12.zh.md#result) derives payoffs from these trajectories. It separates the deadline for one writer from a distributed construction and proves when repeated draws preserve the entire orbit.
 
 From `formal/`, run `./lakew build Dao.Core.RepairEvidence Dao.Analysis.ProbeControl Dao.Analysis.ReadBudget` to check these examples. The model fixes the clock, messages, allowed damage and goal. The emergence of readers and their goals remains open.
 
-**Who this is for:** An external researcher with `formal/` and [`../THEWAY.md`](../THEWAY.md) should be able to extract within 10 minutes:
-1. the core formalized theorems and their exact mathematical hypotheses,
-2. the four-rank architecture and zero-axiom core boundary,
-3. the explicit **`⊭` non-claims** (what the mathematics *refuses* to certify), and
-4. real empirical **`DEFEATED` / `FALSIFIED`** checks from [`../empirical/TESTS.md`](../empirical/TESTS.md).
+**For external readers** this guide distinguishes the following.
+1. The formalized theorems and their exact hypotheses.
+2. The four import ranks and the zero-axiom core boundary.
+3. [What the mathematics leaves open](../THEWAY.md) and [empirical defeats](../empirical/TESTS.md).
 
 ---
 
@@ -62,7 +62,7 @@ Rank 0: Dao.Core.*          ── Zero-axiom relational, persistence, compositi
    │                            (Meta, Arithmetic, Unfolding, Observation, Persistence, Composition, Openness, Boundaries,
    │                             SituationOperator, SurgicalIntervention, GroupFactorization, ScaleUnit, CoproductAndCovering, CausalPosetAndFeedback,
    │                             DifferentialRing, CompoundDynamics, AttentionAndCompression, CausalCompression, IntersubjectiveField, ImpermanentBecoming, AdaptiveHorizons, Witnesses, JointKernel, Unit, LandedCatch, MarginTransfer, MacroUnit, LivingUnit, LosableUnit, FiniteLog, TimeEnvelope, StorageEscape,
-   │                             Continuation, LocalRegeneration, RepairEvidence, ProbeCycle, Completion)
+   │                             Continuation, LocalDependence, LocalRegeneration, RepairEvidence, ProbeCycle, Completion)
    ▼
 Rank 1: Dao.Analysis.*      ── Mathlib continuous geometry, information, probability, dynamics, quantitative lifts, rational F5 stochastic slice, exact ℚ(√2, i) F6 quantum slice, F7 rational interval slice & sequential synthesis
    │                            (Operational, Probability, ActionValue, Blackwell, ProbeControl, ReadBudget, Dynamics, Synthesis, QuantitativeLift, RationalStochasticSlice, QuantumExactSlice, RationalIntervalSlice,

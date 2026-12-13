@@ -1,10 +1,11 @@
+import Dao.Core.LocalDependence
 import Dao.Core.Continuation
 import Dao.Core.LocalRegeneration
 
 /-!
 # What needs to travel between two readers?
 
-Both tests use the very same local update on the integer line.
+One local update on the integer line produces the following contrasts.
 
 * Even every future passive central reading fails to distinguish two reachable states.
   One deletion followed by one tick distinguishes them, with no change of sensor.
@@ -13,6 +14,10 @@ Both tests use the very same local update on the integer line.
   every report is silent. Sharing the readings instead permits exact diagnosis and
   timely physical restoration. The control goal includes avoiding unnecessary writes.
   Without that extra demand a constant intervention works.
+
+* Let every site fail independently instead. At any finite horizon, the exact set
+  of inputs that need reporting is determined by single-site changes in context.
+  Even the entire central history misses when the value at −2 becomes necessary.
 
 The readers, disturbance family, timing and control goal are experimental choices.
 -/
@@ -122,27 +127,191 @@ theorem successReports (d : Damage) :
       rw [same, h]
       cases first e <;> rfl
 
+/-! ## When does an input become necessary?
+
+First derive the old message bound with two groups. Then lift the restriction
+on erasures and ask how the required distinctions change along the orbit. -/
+
+open Dao.Core.LocalDependence
+
+theorem stepLocal : Local step := by
+  intro i
+  refine ⟨[i-2, i-1, i+1, i+2], ?_⟩
+  intro x y e
+  unfold step
+  rw [e _ (.head _), e _ (.tail _ (.head _)), e _ (.tail _ (.tail _ (.head _))),
+    e _ (.tail _ (.tail _ (.tail _ (.head _))))]
+
+/-- Locality survives any finite evolution from a locally perturbed field. -/
+theorem evolveLocal {I : Type u} {perturb : (I → Bool) → State}
+    (h : Local perturb) (n : Nat) : Local (fun x => evolve (perturb x) n) := by
+  induction n with
+  | zero => exact h
+  | succ _ ih => exact stepLocal.comp ih
+
+/-- At tick one, a true bit leaves its group alone. -/
+private def damage (x : Bool → Bool) : Damage := ⟨!(x false), !(x true)⟩
+
+private def nextField (x : Bool → Bool) := step (current (damage x))
+
+private theorem reportsOne {Q : Bool → Type u} (msg : ∀ i, Bool → Q i) :
+    Sufficient msg nextField (run .six 2) ↔ ∀ i, msg i false ≠ msg i true := by
+  have loc : Local nextField := by
+    intro i
+    refine ⟨[false,true], ?_⟩
+    intro x y e
+    unfold nextField damage
+    rw [e _ (.head _), e _ (.tail _ (.head _))]
+  have both (i : Bool) : Needed nextField (run .six 2) i := by
+    refine ⟨fun k => k == i, fun _ => false, ?_, ?_, 0, ?_⟩
+    · intro k n
+      cases k <;> cases i <;> first | rfl | exact absurd rfl n
+    · cases i
+      · exact supportsAloneRecover
+      · exact repairSix
+    · exact fun h => Bool.noConfusion (show false = true from h)
+  exact (sufficientIff msg loc).trans ⟨fun h i => h i (both i), fun h i _ => h i⟩
+
+private def alphabet (Q : Type u) : Bool → Type u
+  | false => ULift Bool
+  | true => Q
+
+private def reports {Q : Type u} (m : Bool → Q) : ∀ i, Bool → alphabet Q i
+  | false, b => ULift.up b
+  | true, b => m b
+
+/-- At tick one the actual sites 2 and 3 read the two switches exactly. -/
+private theorem readings (x : Bool → Bool) :
+    first (damage x) = x false ∧ second (damage x) = x true := by
+  unfold damage
+  cases x false <;> cases x true <;> exact ⟨rfl, rfl⟩
+
 /-- The first reader already sees site 2. Exactly which messages from the second
 reader allow a correct decision? Any alphabet works provided it separates both values. -/
 theorem messageIff {Q : Type u} (m : Bool → Q) :
     (∃ decode : Bool × Q → Prop, ∀ d, recovers d ↔ decode (first d, m (second d))) ↔
     m false ≠ m true := by
   refine (readsOffIffFibers (fun d => (first d, m (second d))) recovers).trans ?_
+  have bridge : ∀ d, damage (fun i => if i then second d else first d) = d := by
+    rintro ⟨a,b⟩
+    cases a <;> cases b <;> rfl
   constructor
-  · intro h e
-    have wrong := (h ⟨true, true⟩ ⟨true, false⟩ (congrArg (Prod.mk false) e)).mpr repairSix
-    exact Bool.noConfusion (show false = true from wrong 0)
+  · intro h
+    apply (reportsOne (reports m)).mp _ true
+    intro x y eq
+    apply h (damage x) (damage y)
+    change (first _, m (second _)) = (first _, m (second _))
+    rw [(readings x).1, (readings x).2, (readings y).1, (readings y).2,
+      show x false = y false from congrArg ULift.down (eq false), show m _ = m _ from eq true]
   · intro sep d e same
-    have inj : ∀ x y, m x = m y → x = y
-      | false, false, _ => rfl
-      | false, true, h => False.elim (sep h)
-      | true, false, h => False.elim (sep h.symm)
-      | true, true, _ => rfl
-    have fst : first d = first e := congrArg Prod.fst same
-    have snd : second d = second e := inj _ _ (congrArg Prod.snd same)
-    refine (recoveryIff d).trans ?_
-    rw [fst, snd]
-    exact (recoveryIff e).symm
+    have enough := (reportsOne (reports m)).mpr (fun i => by
+      cases i
+      · exact fun h => Bool.noConfusion (congrArg ULift.down h)
+      · exact sep)
+    let bits (a : Damage) := fun i : Bool => if i then second a else first a
+    have h : recovers (damage (bits d)) ↔ recovers (damage (bits e)) := by
+      apply enough (bits d) (bits e)
+      intro i
+      cases i
+      · exact congrArg ULift.up (congrArg Prod.fst same)
+      · exact congrArg Prod.snd same
+    exact (bridge d ▸ bridge e ▸ h : recovers d ↔ recovers e)
+
+/-! ## Remove the grouping entirely
+
+Every site may now be erased independently. The observations report the
+surviving values, with no access to the erasure switches themselves. -/
+
+def masked (s x : State) : State := fun i => s i && x i
+
+def result (s : State) (n : Nat) (x : State) := evolve (masked s x) n
+
+theorem resultLocal (s : State) (n : Nat) : Local (result s n) := by
+  apply evolveLocal (perturb := masked s)
+  intro i
+  refine ⟨[i], fun x y e => ?_⟩
+  exact congrArg (fun b => s i && b) (e i (.head _))
+
+theorem neededLit {s : State} {n : Nat} {i : Int}
+    (w : Needed (result s n) (evolve s n) i) : s i = true := by
+  obtain ⟨x, y, off, ok, j, bad⟩ := w
+  cases e : s i with
+  | true => rfl
+  | false =>
+    have eq : Same (masked s y) (masked s x) := by
+      intro k
+      unfold masked
+      by_cases h : k = i
+      · subst k; rw [e]; rfl
+      · rw [off k h]
+    have go (m : Nat) : Same (result s m y) (result s m x) := by
+      induction m with
+      | zero => exact eq
+      | succ _ ih => exact ih.step
+    exact absurd ((go n j).trans (ok j)) bad
+
+/-- Arbitrary starting field, erasure set and finite horizon. -/
+theorem siteReportsIff {Q : Int → Type u} (msg : ∀ i, Bool → Q i) (s : State) (n : Nat) :
+    Sufficient (fun i b => msg i (s i && b)) (result s n) (evolve s n) ↔
+      ∀ i, Needed (result s n) (evolve s n) i → msg i false ≠ msg i true := by
+  refine (sufficientIff _ (resultLocal s n)).trans ?_
+  constructor <;> intro h i w <;> have eq := h i w
+  · rw [neededLit w] at eq
+    exact eq
+  · rw [neededLit w]
+    exact eq
+
+/-- Compare the two orbits of `LocalRegeneration.sameCentral`.
+At gap six site −2 becomes necessary on alternate ticks. At seven it never does.
+The two witnesses agree *everywhere else*, including at sites 2 and 3. -/
+theorem leftNeededIff (g : Gap) (t : Nat) :
+    Needed (result (run g t) 1) (run g (t+1)) (-2) ↔ g = .six ∧ phase t = true := by
+  constructor
+  · intro h
+    have lit := neededLit (s := run g t) (n := 1) h
+    cases t with
+    | zero => cases g <;> cases lit
+    | succ n =>
+      rw [runOrbit g n] at lit
+      change g = .six ∧ (!(phase n)) = true
+      cases g <;> cases e : phase n <;> rw [e] at lit <;> first | exact ⟨rfl, rfl⟩ | cases lit
+  · rintro ⟨rfl,on⟩
+    cases t with
+    | zero => cases on
+    | succ n =>
+      have eq := runOrbit .six n
+      change (!(phase n)) = true at on
+      cases e : phase n with
+      | true => rw [e] at on; cases on
+      | false =>
+        rw [e] at eq
+        have same := eq.trans (runOne .six).symm
+        refine ⟨fun i => ![2].contains i, fun i => ![-2, 2].contains i, ?_, ?_, 0, ?_⟩
+        · intro k ne
+          match k with
+          | .negSucc 1 => exact absurd rfl ne
+          | .negSucc 0 | .negSucc (_+2) | .ofNat _ => rfl
+        · exact (same.remove [2]).step.trans (Same.trans repairSix same.step.symm)
+        · intro h
+          have wrong := (((same.remove [-2, 2]).step 0).symm.trans h).trans (same.step 0)
+          exact Bool.noConfusion (show false = true from wrong)
+
+/-- Even if all other surviving sites are reported perfectly, suppressing −2
+preserves the answer exactly outside the phases in which it became necessary. -/
+theorem omitLeftIff (g : Gap) (t : Nat) :
+    Sufficient (fun i b => if i = -2 then false else run g t i && b)
+      (result (run g t) 1) (run g (t+1)) ↔ ¬ (g = .six ∧ phase t = true) := by
+  refine (siteReportsIff (Q := fun _ => Bool)
+    (fun i b => if i = -2 then false else b) (run g t) 1).trans ?_
+  constructor
+  · exact fun h on => h (-2) ((leftNeededIff g t).mpr on) rfl
+  · intro off i w
+    have ne : i ≠ -2 := by
+      rintro rfl
+      exact off ((leftNeededIff g t).mp w)
+    dsimp only
+    rw [if_neg ne, if_neg ne]
+    exact Bool.false_ne_true
 
 /-! ## The actual intervention -/
 
@@ -264,5 +433,17 @@ theorem alarmsInsufficient (a b : Bool → Bool) (f : Bool → Bool → Bool)
     exact k
   have wrong := (fixed ⟨true, true⟩).mp ((fixed ⟨true, false⟩).mpr repairSix)
   exact Bool.noConfusion (show false = true from wrong 0)
+
+/-- A test which erases just one live site would discard a necessary input.
+Hold the phase and the reading task fixed. Site −2 is active and losing
+it alone is harmless, yet knowing every other surviving value falls short. -/
+theorem harmlessAlone : run .six 1 (-2) = true ∧
+    Same (after .six [-2] 2) (run .six 2) ∧
+    ¬ Sufficient (fun i b => if i = -2 then false else run .six 1 i && b)
+        (result (run .six 1) 1) (run .six 2) := by
+  refine ⟨rfl, ?_, fun ok => (omitLeftIff .six 1).mp ok ⟨rfl, rfl⟩⟩
+  have intact : Same (step (remove [-2] (orbit .six false))) (orbit .six true) :=
+    checked rfl (fun _ => rfl)
+  exact ((runOne .six).remove [-2]).step.trans (intact.trans (runOrbit .six 1).symm)
 
 end Dao.Core.RepairEvidence

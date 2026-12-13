@@ -9,10 +9,17 @@
 
 **从生成追到行动，再看行动怎样改变生成条件。** 数学是骨架。对一条理，要写出它成立的境，证明换了哪些操作仍成立，给出跨过界限会分开的两种情形。《文》要让人能核对写下的那一句，理解它在现场容许推出什么。共识怎样从真实分歧中形成是研究问题。AI 对齐还涉及我们怎样主动改变目标的制定、反馈和纠错，谁有权改、谁承受后果、谁能拒绝。
 
-**先让原问题决定检验。** 在选形式对象之前，说出两种解释会在哪次改变下给出不同后果。若问的是生成，须从可达经历中构造所问的东西。若先给了窗、守线、读者或目标，就说清用它们回答了哪一段。跨层时让前一段的结论实际供给后一段的前提。要说一段完备，须给出该范围的穷尽证明或充要边界。
+<a id="generation"></a>
+### Lean 要追到生成的原理
+
+**从所问之物尚未具备的地方起步。** 选模型前，先说清原问题要解释什么，哪一次改变会使两种解释给出不同后果。从能交代来源的更基本关系和变化律出发，沿可达经历推出结构何以形成、何时不能形成、所生的结构又怎样改变下一次形成的条件。可以从中间接手。往下追到最早借来的那项条件，往上让下一层证明实际用到上一层产出的东西。跨模型要证明对应保留了所问的区别。
+
+**不要过家家。** 把待解释的分辨、读者、关切或组织写进类型、初态、更新分支、奖励或验收条件，再用运行结果解释它的来历，这一步必须返工。先保留原问和量词，把已有结论改回「给定这些条件能推出什么」，再回到缺失的那一层。把预设改成任意参数、把几条独立定理合取、只换名字或扩大枚举，都没有补上来历。
+
+**小例要能决定下一步。** 反例可以否定全称断言，构造可以证明可能。要从中求理，就抽掉个案安排，证明哪些改变仍保留结果，在哪条边界会分开，尽量让原例由一般证明推出。若新案例不能区分解释、推翻旧说或补上推导，就停下扩例。称完备须指明范围并证明穷尽或充要性。发现底层预设失效，沿依赖逐层改正上层论断，保留原证和败绩。
 
 <a id="shared-inquiry"></a>
-**各线选题、接手与综合。** 从[研究入口](docs/design/direction-review/README.md)和[当前综合重点](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#synthesis)读起。旧工作树接续先用 `git show main:AGENTS.md` 对齐。先从[旧成果索引](docs/design/direction-review/CONTINUITY.zh.md#unification)找回同一问题的原证、反例与败绩，再判断缺哪一步。局部工作可以只解一段。交给下一位时，说清这段经历实际生出了什么，哪些条件仍由我们给定，哪一种改变会让我们改口。保留能让后来者质疑、重做乃至放下这套理论的根据。
+**各线选题、接手与综合。** 从[研究入口](docs/design/direction-review/README.md)和[当前综合重点](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#synthesis)读起。旧工作树接续先用 `git show main:AGENTS.md` 对齐。从[旧成果索引](docs/design/direction-review/CONTINUITY.zh.md#unification)找回同一问题的原证、反例与败绩。审阅和交接时，拿原问核对定义、前提和证明体。指出哪条推导补了哪项条件、它在哪里被用到、撤掉或替换它后哪一步会变。只解一段就交代尚未推出的第一步。原问仍未解时，不随子问题通过而结案。
 
 ### 一切皆在演化与生成：不要惯性沿旧轨，跟随道
 
@@ -63,6 +70,8 @@
 - 历史导读：[`docs/LIVING-SEED.zh.md`](docs/LIVING-SEED.zh.md) · [`docs/ONTOLOGY-100.zh.md`](docs/ONTOLOGY-100.zh.md) · [`docs/KERNEL.zh.md`](docs/KERNEL.zh.md) · [`docs/design/README.md`](docs/design/README.md) · [`docs/COMMONS.md`](docs/COMMONS.md)
 - 代码与核验：[`formal/README.md`](formal/README.md) · [`wen/web/README.md`](wen/web/README.md) · [`mirror/README.md`](mirror/README.md) · [`empirical/TESTS.md`](empirical/TESTS.md) · [`THEWAY.md`](THEWAY.md)
 - 完整历史档案：`git show archive/v1-final:<path>`
+
+*2026-12-14 依 Ren 关于[生成原理](#generation)的要求，明确选题、返工与逐层接续的标准。*
 
 *2026-12-13 经 Ren 确认，将[生生之问与逐线回看](docs/design/direction-review/SHENGSHENG-2026-12-13.zh.md)写入各线共同方向和交接约定。*
 
