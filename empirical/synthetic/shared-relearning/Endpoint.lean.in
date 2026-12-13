@@ -1,0 +1,28 @@
+/- The data declarations above are generated from the two recorded tapes. -/
+
+theorem missed (k : Nat) : ¬ lasts 3300000 S1262302 T1262302 k := by
+  have ha : required 3300000 0 S1262302.bills = some 905576 := by decide +kernel
+  have hb : required 3300000 0 T1262302.bills = some 947805 := by decide +kernel
+  rw [repayment _ _ _ _ _ _ ha hb]
+  change ¬(max 0 (905576 : Int) - 525471 ≤ (k : Int) ∧
+    (k : Int) ≤ 1265545 - max 0 (947805 : Int))
+  omega
+
+theorem rangeSettled (k : Nat) :
+    lasts 3300000 S1262324 T1262324 k ∧ clearsLast 3300000 720000 S1262324 T1262324 k
+    ↔ 408337 ≤ k ∧ k ≤ 446820 := by
+  have ha : required 3300000 0 S1262324.bills = some 997113 := by decide +kernel
+  have hb : required 3300000 0 T1262324.bills = some 964008 := by decide +kernel
+  rw [repayment _ _ _ _ _ _ ha hb]
+  change ((max 0 (997113 : Int) - 588776 ≤ (k : Int) ∧
+    (k : Int) ≤ 1410828 - max 0 (964008 : Int)) ∧ _) ↔ _
+  constructor
+  · intro h; omega
+  · intro h
+    have low : clearsLast 3300000 720000 S1262324 T1262324 408337 := by
+      unfold clearsLast
+      decide +kernel
+    exact ⟨by omega, endMonotone _ _ _ _ _ _ low h.1 (by omega)⟩
+
+#print axioms missed
+#print axioms rangeSettled

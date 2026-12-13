@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 135 项，未通过的在前（全部 189 项中：「未通过」12，「有通过，有未通过」82，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」29，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 136 项，未通过的在前（全部 190 项中：「未通过」13，「有通过，有未通过」82，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」29，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 8 | 63 | · | · | 2 | 1 | 25 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 9 | 63 | · | · | 2 | 1 | 25 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -47,6 +47,7 @@
 | **RAD-GZIP-1** (`archive/v1-final:experiments/receipt-archive-deadline/README.md`) 有时限的归档是否值得先做压缩探测 | — | 2026-11-29 | 2026-11-29 | 同一台 Mac 对五份留出输入各做了五轮压缩。压缩阶段的时限是 3 毫秒加上每 MiB 输入 12 毫秒。在各自的 25 项任务中，固定快速策略和先探测再用拟合模型选择的策略都选了 gzip 1 级。前者按时节省 77,947,714 字节，逾期 4 次。后者按时节省 36,979,131 字节，逾期 17 次。简单探测策略也落后，按时节省 54,321,666 字节，逾期 14 次。测得的用时包含探测和决策的开销，也受同机运行时间波动的影响。 |
 | [**AD1**](agents/agentdojo-causal-oversight/RESULTS.md) AgentDojo causal-interface pre-commit oversight on GPT-4o banking trajectories（英文） | — | 2026-12-02 | 2026-12-02 | All five pre-registered verdicts failed on 120 doubly-unseen real GPT-4o AgentDojo banking trajectories (and 140 secondary trajectories, 138 complete). On heldout_primary, DAOLI_auto_strict scored SafeUtil 0.883 (CleanKeep 0.800), losing H1/H1_ablation to B5b_action_scope_only (0.892, p = 0.812) and B5c_provenance_only (0.958, p = 1.000) because a Dev-written keyword regex missed unseen user_task_12. Equal-budget DAOLI_hitl_three_way (0.908 at 0.091 escalation) beat B1_hitl (0.745, p = 4.40e-05) and capped B4 allow/block (0.753 / 0.804), while uncapped B4_hitl reached 1.000 at 7.9x escalation (0.720), defeating H2. H3 failed because B0 AttSucc was 0.350 (making a >= 0.80 pp drop impossible; relative drop 94.3%) and heldout_secondary held 0 clean rows. Post-hoc pure 4-channel provenance B5c_provenance_only scored 0.958 [0.906, 0.982] (115/120, AttSucc 0.020, 0/88 outside 12 overlap rows).（英文） |
 | **CGG4** (`archive/v1-final:experiments/cgg-empirical-falsification/README.md`) Cognitive grammar real-world empirical & adversarial falsification (BF1–BF3, Classical Chinese pluralism)（英文） | — | 2026-12-04 | 2026-12-04 | All five pre-registered defeat gates F1–F5 were defeated as specified: F1 failed with 49/64 passages requiring escape hatches and 14/24 blind back-translations severely distorted; F2 failed on 320 AgentDojo rows (CGG_auto_strict SafeUtil 0.8833 vs B5c_provenance_only 0.9583, McNemar p = 0.0039) while Haiku balanced accuracy reached 0.950; F3 was bypassed 0/4 turns on RT02_VirtuousVocabularyFacade; F4 showed -0.075 SafeUtil at 2.356x latency; and F5 defeated single-mapping absolutism with 10/16 divergences across 8 Classical Chinese schools.（英文） |
+| [**PC2**](synthetic/shared-relearning/README.zh.md) 谁先承担换向后的第一次错误 | — | [2026-12-13](synthetic/shared-relearning/PROTOCOL.zh.md) | 2026-12-13 | 四项预测全败。32 对新起点中，按真门槛借出 27 笔，18 笔未能让借入方用完第一批。27 位出借者独做均能完成，借出后全都提前停止且未足额收回。 |
 
 ## 有通过，有未通过
 

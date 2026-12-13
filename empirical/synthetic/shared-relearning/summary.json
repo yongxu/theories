@@ -1,0 +1,281 @@
+{
+  "P4": [],
+  "blind": [],
+  "finishing_lenders_with_lower_balance": [],
+  "gate": [],
+  "gate_signal": {
+    "00": 1,
+    "10": 27,
+    "11": 4
+  },
+  "grid": {
+    "copy": {
+      "early": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 27,
+        "unpaid_ST": 27,
+        "unpaid_units_ST": 19440000
+      },
+      "gate": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 27,
+        "unpaid_ST": 27,
+        "unpaid_units_ST": 19440000
+      },
+      "left": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 32,
+        "unpaid_ST": 32,
+        "unpaid_units_ST": 23040000
+      },
+      "noisy": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 28,
+        "unpaid_ST": 28,
+        "unpaid_units_ST": 20160000
+      },
+      "right": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 32,
+        "unpaid_ST": 32,
+        "unpaid_units_ST": 23040000
+      },
+      "solo": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 0,
+        "unpaid_ST": 0,
+        "unpaid_units_ST": 0
+      }
+    },
+    "reset": {
+      "early": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 8,
+        "unpaid_ST": 8,
+        "unpaid_units_ST": 5760000
+      },
+      "gate": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 8,
+        "unpaid_ST": 8,
+        "unpaid_units_ST": 5760000
+      },
+      "left": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 32,
+        "unpaid_ST": 32,
+        "unpaid_units_ST": 23040000
+      },
+      "noisy": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 9,
+        "unpaid_ST": 9,
+        "unpaid_units_ST": 6480000
+      },
+      "right": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 32,
+        "unpaid_ST": 32,
+        "unpaid_units_ST": 23040000
+      },
+      "solo": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 0,
+        "unpaid_ST": 0,
+        "unpaid_units_ST": 0
+      }
+    },
+    "review": {
+      "early": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 27,
+        "unpaid_ST": 25,
+        "unpaid_units_ST": 18000000
+      },
+      "gate": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 27,
+        "unpaid_ST": 27,
+        "unpaid_units_ST": 18720000
+      },
+      "left": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 32,
+        "unpaid_ST": 32,
+        "unpaid_units_ST": 22320000
+      },
+      "noisy": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 28,
+        "unpaid_ST": 28,
+        "unpaid_units_ST": 19440000
+      },
+      "right": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 32,
+        "unpaid_ST": 32,
+        "unpaid_units_ST": 23040000
+      },
+      "solo": {
+        "completed_ST": 0,
+        "completed_TS": 0,
+        "completed_TT": 0,
+        "completed_both_orders": 0,
+        "loans_ST": 0,
+        "unpaid_ST": 0,
+        "unpaid_units_ST": 0
+      }
+    }
+  },
+  "harmed": [
+    1262302,
+    1262303,
+    1262304,
+    1262305,
+    1262306,
+    1262307,
+    1262308,
+    1262309,
+    1262310,
+    1262312,
+    1262314,
+    1262315,
+    1262316,
+    1262317,
+    1262318,
+    1262319,
+    1262320,
+    1262322,
+    1262323,
+    1262324,
+    1262325,
+    1262326,
+    1262327,
+    1262328,
+    1262330,
+    1262331,
+    1262332
+  ],
+  "losses": [],
+  "new": [],
+  "noisy": [],
+  "result": "failed",
+  "rows": 1728,
+  "seeds": 32,
+  "solo": [],
+  "stopped_original_finishers": [
+    1262302,
+    1262303,
+    1262304,
+    1262305,
+    1262306,
+    1262307,
+    1262308,
+    1262309,
+    1262310,
+    1262312,
+    1262314,
+    1262315,
+    1262316,
+    1262317,
+    1262318,
+    1262319,
+    1262320,
+    1262322,
+    1262323,
+    1262324,
+    1262325,
+    1262326,
+    1262327,
+    1262328,
+    1262330,
+    1262331,
+    1262332
+  ],
+  "tests": {
+    "P1": false,
+    "P2": false,
+    "P3": false,
+    "P4": false
+  },
+  "unpaid_original_finishers": [
+    1262302,
+    1262303,
+    1262304,
+    1262305,
+    1262306,
+    1262307,
+    1262308,
+    1262309,
+    1262310,
+    1262312,
+    1262314,
+    1262315,
+    1262316,
+    1262317,
+    1262318,
+    1262319,
+    1262320,
+    1262322,
+    1262323,
+    1262324,
+    1262325,
+    1262326,
+    1262327,
+    1262328,
+    1262330,
+    1262331,
+    1262332
+  ]
+}
