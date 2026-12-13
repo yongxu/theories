@@ -188,12 +188,16 @@ example : [price .cold, price .first, price .second, price .third] =
     {[p for p, _ in base[:4]]} := by decide
 example : price .masked = {unguided[0][0]} := by decide
 open OtherUse
-example : covers [1, 3] {earlier} {later} = true := by decide
-example : covers [1, 3] {later} {earlier} = true := by decide
-example : covers [] {earlier} {later} = false := by decide
-example : covers [] {later} {earlier} = false := by decide
-example : responds {earlier} [0, 1] = true ∧ responds {earlier} [0, 3] = false ∧
-    responds {later} [0, 1] = false ∧ responds {later} [0, 3] = true := by decide
+namespace Delivered
+def earlier : Record := {earlier}
+def later : Record := {later}
+example : covers [1, 3] earlier later = true := by decide
+example : covers [1, 3] later earlier = true := by decide
+example : covers [] earlier later = false := by decide
+example : covers [] later earlier = false := by decide
+example : responds earlier [0, 1] = true ∧ responds earlier [0, 3] = false ∧
+    responds later [0, 1] = false ∧ responds later [0, 3] = true := by decide
+end Delivered
 """
 
 
