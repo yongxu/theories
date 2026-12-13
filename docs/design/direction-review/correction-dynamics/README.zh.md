@@ -8,6 +8,7 @@
 
 - 想手算一次，读[褪色的标记](#mark)。
 - 想看主定理，读[从今天的动作算下一步](#step)、[同一套做法能否持续](#renew)、[信息与终止](#risk)。
+- 想追问一件事结束后怎样再生，读[旧线的最后一步](PASSING.zh.md#old)与[能永远安全等待却接不下去的反例](PASSING.zh.md#use)。
 - 想看哪几个人失去了机会，读[两户旧账、两种目标和一项新权限](REPLAY.zh.md)。
 
 <a id="mark"></a>
@@ -31,7 +32,9 @@ $$
 
 [充分性](Signal.lean#L111)逐步核算三种能继续的处境。新标记出现时最低需要 $(2,2)$，读完知道要写什么时只需 $(0,2)$，写对之后只需 $(0,1)$。使用后的实收又给出第一种处境，要求变了。右户只拿 1，即使最终收入足够，也支付不了收入之前的那一次使用。
 
-[必要性](Signal.lean#L264)允许任意长记忆。要继续，写入的规则必与要求相同，所以传来的消息必须足以分开两种写法。信道遮掉区别时，即使两张原始收据不同，接手者也无法按原件做决定。两户起始余额都非负时，[实际等一次](Signal.lean#L294)，两边以概率一留下同一记录，余额原封未动。此后[再读已经太迟](Signal.lean#L248)。这里比较立即接手与推迟一拍。若沿例中预设的等待策略再等一拍，已经没有这项操作。这个例子不满足后文的长期存活前提。
+[必要性](Signal.lean#L264)允许任意长记忆。要继续，写入的规则必与要求相同，所以传来的消息必须足以分开两种写法。信道遮掉区别时，即使两张原始收据不同，接手者也无法按原件做决定。两户起始余额都非负时，[实际等一次](Signal.lean#L295)，两边以概率一留下同一记录，余额原封未动。此后[再读已经太迟](Signal.lean#L248)。这里比较立即接手与推迟一拍。若沿例中预设的等待策略再等一拍，已经没有这项操作。这个例子不满足后文的长期存活前提。
+
+若只把“标记褪色”改成“标记保存”，[同一处境可以永远安全地等](StoredHandoff.lean#L100)。交接能否保证却仍取决于上面四项。用[能运行的程序](PublicProgram.lean#L29)检查原机，或沿[两种机器的同与异](PASSING.zh.md#common)看何时各有办法却没有共策。
 
 <a id="step"></a>
 ## 从今天的动作算下一步
@@ -155,7 +158,7 @@ $$
 <a id="check"></a>
 ## 最小核验
 
-在本目录运行，使用仓库同版 Lean 和已有的 Mathlib 缓存。新工作区没有缓存时，给 `check.py` 加 `--mathlib-from`，指向已有缓存的同版 `formal/`。旧件由本地 Git 按提交取出。所有编译产物放在临时目录。
+在本目录运行，使用仓库同版 Lean 和已有的 Mathlib 缓存。新工作区没有缓存时，给 `check.py` 加 `--mathlib-from`，指向已有缓存的同版 `formal/`。旧件由本地 Git 按提交取出。默认把编译产物放在临时目录。
 
 ```sh
 python3 -B test_replay.py
@@ -163,4 +166,6 @@ python3 -B check.py
 python3 -B replay.py --detail 1268378
 ```
 
-[check.py](check.py)重编所需依赖和本目录的证明，检查公理报告，并从原账临时生成两条 [Receipts.carry](Receipts.lean#L29) 的内核计算。[Dependencies](Dependencies.lean)追踪编译后证明对旧定理的使用。数学只证明所写前提下的关系。所守目标、初始授权正当性及一个现实系统是否满足这些条件，仍须独立判断。
+[check.py](check.py)重编所需依赖和本目录的证明，检查公理报告。从原账生成两条 [Receipts.carry](Receipts.lean#L29) 的内核计算，并从四起点的 512 个菜单[核算两种损失的精确界](REPLAY.zh.md#frontier)。[Dependencies](Dependencies.lean)追踪编译后证明对旧定理的使用。数学只证明所写前提下的关系。所守目标、初始授权正当性及一个现实系统是否满足这些条件，仍须独立判断。
+
+要交给下一个程序用，可在上述核验命令 `python3 -B check.py` 后加 `--keep` 和一个尚不存在的目录名。它保留输入、逐项生成的 `FourOrigins.lean`、所有编译模块和 `results.json`。[Results.lean](Results.lean)直接从 Lean 环境取出 28 项入口的类型和该证明实际用到的公理。JSON 供查找，逐文件的 SHA-256 可供复核。另一个证明在同版 Mathlib 与该目录组成的 `LEAN_PATH` 上可直接 `import Results`，例如引用 `Correction.Course.observedIff`、`Correction.Signal.Storage.separation` 或 `Correction.Tradeoff.jointImpossible`。

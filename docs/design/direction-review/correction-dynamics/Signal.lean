@@ -113,10 +113,10 @@ def invariant (B : Cell) :=
   (∃ i, ∀ u, B u → u.actual.body = .openForWrite i ∧ funded u 0 2) ∨
   (∀ u, B u → (∃ i, u.actual.body = .installed i i) ∧ funded u 0 1)
 
-private theorem renews (showBit : g.report = true) (right : g.permit = true) :
-    PostFixed ((machine g).renew (fun _ => True)) invariant := by
+theorem activeChoice (showBit : g.report = true) (right : g.permit = true) :
+    ∀ B, invariant B → ∃ a, a ≠ .wait ∧ (machine g).one (fun _ => True) invariant B a := by
   rintro B (marked | ⟨i,pending⟩ | installed)
-  · refine ⟨.inspect,?_,?_⟩
+  · refine ⟨.inspect,by decide,?_,?_⟩
     · intro u b
       obtain ⟨⟨i,e⟩,l,r⟩ := marked u b
       rw [enabled]
@@ -132,7 +132,7 @@ private theorem renews (showBit : g.report = true) (right : g.permit = true) :
       subst c
       simp [arrive,post,bill,first,seen,showBit,funded]
       omega
-  · refine ⟨.write i,?_,?_⟩
+  · refine ⟨.write i,by nofun,?_,?_⟩
     · intro u b
       obtain ⟨e,l,r⟩ := pending u b
       rw [enabled]
@@ -149,7 +149,7 @@ private theorem renews (showBit : g.report = true) (right : g.permit = true) :
       refine ⟨⟨i,rfl⟩,?_⟩
       simp [arrive,post,bill,funded]
       omega
-  · refine ⟨.use,?_,?_⟩
+  · refine ⟨.use,by decide,?_,?_⟩
     · intro u b
       obtain ⟨⟨i,e⟩,l,r⟩ := installed u b
       rw [enabled]
@@ -284,7 +284,8 @@ theorem boundary : ok g (initialCell g) ↔
       | false => exact (sep (by simp [seen,bill,start,e])).elim
     | _ => simp [offer,start,machine] at l
   · rintro ⟨showBit,right,l,r⟩
-    apply gfpGreatest (renews g showBit right)
+    apply gfpGreatest (F := (machine g).renew (fun _ => True)) (K := invariant)
+      (fun B h => (activeChoice g showBit right B h).imp (fun _ p => p.2))
     refine Or.inl ?_
     rintro _ ⟨i,_,rfl⟩
     exact ⟨⟨i,rfl⟩,l,r⟩
@@ -325,6 +326,7 @@ theorem actualWait (l : 0 ≤ g.left) (r : 0 ≤ g.right) :
 
 end
 
+#print axioms activeChoice
 #print axioms updateIff
 #print axioms tooLate
 #print axioms boundary

@@ -1,5 +1,7 @@
 import Overlap
-import Signal
+import PublicHistory
+import PublicProgram
+import Tradeoff
 import Reserve
 
 /-! Dependency regression check. Follow the compiled proof witnesses,
@@ -22,7 +24,25 @@ run_cmd do
     (``Study.witness, [``Correction.containsMinimal, ``Study.ready]),
     (``Signal.boundary, [``Signal.updateIff, ``PaidConcepts.exact, ``Dao.Core.Persistence.gfpGreatest]),
     (``Signal.actualWait, [``Signal.tooLate, ``Study.arrivedIff]),
-    (``Reserve.samePlan, [``Reserve.carry, ``Study.continuesIff, ``PaidConcepts.exact])]
+    (``Reserve.samePlan, [``Reserve.carry, ``Study.continuesIff, ``PaidConcepts.exact]),
+    (``Course.Produces.handoff, [``Becoming.«生生不息», ``Becoming.Steps.wang_iff_sheng_next]),
+    (``Course.observedIff, [``Becoming.ObservedControl.obsCert_of_rule,
+      ``Becoming.ObservedControl.obsCert_iff_postFixed, ``Course.Produces.complete,
+      ``Becoming.«生生最大», ``Becoming.RenewalBound.renewal_within_rank_plus_one_steps]),
+    (``Study.noRule, [``Correction.containsMinimal, ``Correction.size,
+      ``Course.Produces.complete, ``GeneralInquiry.sharedIff]),
+    (``Study.passingIff, [``Study.sameRecord, ``Study.arrivedIff, ``Study.atDecision,
+      ``Course.domain, ``Course.Covers.sound, ``Correction.stepKL,
+      ``Dao.Analysis.Probability.klDivPushMapLe]),
+    (``Signal.noCommon, [``Signal.publicAction, ``Signal.works, ``Signal.workIff,
+      ``Signal.boundary, ``PaidConcepts.exact]),
+    (``Signal.Storage.asymptotic, [``Study.passingIff, ``Signal.activeChoice,
+      ``Signal.Storage.leaves, ``Signal.Storage.records, ``Signal.Storage.noInformation,
+      ``Signal.Storage.persists, ``Signal.Storage.necessary]),
+    (``Signal.Storage.separation, [``Study.historyPassingIff,
+      ``ConstructiveSynthesis.PartialObs.winningBelief_iff_exists_safe_obs_policy,
+      ``Signal.Storage.safeOnly, ``Signal.Storage.boundary]),
+    (``Tradeoff.cannotCombine, [``Tradeoff.lower, ``Tradeoff.attained])]
   for (entry, expected) in checks do
     let mut used : NameSet := {}
     let mut work := #[entry]
