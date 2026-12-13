@@ -1,0 +1,136 @@
+/- The 28 earlier failures include the unpaid bill and no invented suffix.
+   Allocate the two rebuilding fees arbitrarily, even allowing extra costs. -/
+theorem earlyBlock (s : Nat) (a b : Segment) (row : (s,a,b) ∈ early)
+    (x y : Nat) (amount : 1440000 ≤ x+y) :
+    ¬(makes 3300000 a x ∧ makes 3300000 b y) := by
+  have all : early.all (fun z => blocked 3300000 720000 z.2.1 z.2.2) = true := by
+    decide +kernel
+  exact Carry.beforeSecond 3300000 720000 a b (List.all_eq_true.mp all _ row) x y amount
+
+/-- Four other borrowers cannot pay the ordinary rebuilding fee
+without help. Reversing the orientation can only increase their bill. -/
+theorem reverse (q : Nat) (more : 720000 ≤ q) :
+    ¬makes 3300000 b2076306 q ∧ ¬makes 3300000 b2076308 q ∧
+    ¬makes 3300000 b2076317 q ∧ ¬makes 3300000 b2076320 q := by
+  have h : [b2076306,b2076308,b2076317,b2076320].all
+      (fun s => !affordable 3300000 s.bills (s.opening-720000)) = true := by decide +kernel
+  have bad (s : Segment) (m : s ∈ [b2076306,b2076308,b2076317,b2076320]) :
+      ¬makes 3300000 s q := by
+    intro paid
+    have no := List.all_eq_true.mp h s m
+    have yes := (checkFunded _ _ _).mpr (lower _ _ more paid)
+    change affordable 3300000 s.bills (s.opening - 720000) = true at yes
+    simp [yes] at no
+  exact ⟨bad _ (by simp),bad _ (by simp),bad _ (by simp),bad _ (by simp)⟩
+
+/-- For 306, just the first four borrower bills after the second
+transfer already require more outstanding debt than the lender allows. -/
+theorem gap306 (x y d k : Nat) (as' bs' : List Bill) :
+    ¬settles 3300000 720000 (shift a2076306 (-(x:Int))) (shift b2076306 (-(y:Int)))
+      (S2076306.bills ++ as') (T2076306.bills ++ bs') d k := by
+  intro ok
+  have h := Carry.debt 3300000 720000 a2076306 b2076306 S2076306.bills T2076306.bills
+    913549 2285303 913930 992881 38164 (-591586)
+    (by unfold band; decide +kernel) (by unfold band; decide +kernel)
+    (by decide +kernel) (by decide +kernel) x y d k as' bs' ok
+  have a : a2076306.opening = 2662024 := rfl
+  have b : b2076306.opening = 2662024 := rfl
+  rw [a,b] at h
+  omega
+
+/-- For 317, the first borrower bill after that transfer suffices. -/
+theorem gap317 (x y d k : Nat) (as' bs' : List Bill) :
+    ¬settles 3300000 720000 (shift a2076317 (-(x:Int))) (shift b2076317 (-(y:Int)))
+      (S2076317.bills ++ as') (T2076317.bills ++ bs') d k := by
+  intro ok
+  have h := Carry.debt 3300000 720000 a2076317 b2076317 S2076317.bills T2076317.bills
+    928749 2581500 922862 897414 59704 (-779739)
+    (by unfold band; decide +kernel) (by unfold band; decide +kernel)
+    (by decide +kernel) (by decide +kernel) x y d k as' bs' ok
+  have a : a2076317.opening = 2611347 := rfl
+  have b : b2076317.opening = 2611347 := rfl
+  rw [a,b] at h
+  omega
+
+def done308 (x y d k : Nat) :=
+  settles 3300000 720000 (shift a2076308 (-(x:Int))) (shift b2076308 (-(y:Int)))
+    S2076308.bills T2076308.bills d k
+
+def done320 (x y d k : Nat) :=
+  settles 3300000 720000 (shift a2076320 (-(x:Int))) (shift b2076320 (-(y:Int)))
+    S2076320.bills T2076320.bills d k
+
+theorem terms308 (x y d k : Nat) :
+    done308 x y d k ↔
+    305788+y ≤ d ∧ d ≤ 720000 ∧ 166773+y ≤ d-k ∧ d-k+x ≤ 500595 := by
+  have h := fromBalance 3300000 720000 a2076308 b2076308 S2076308.bills T2076308.bills
+    904051 2325976 934379 960138 134786 (-506823) 33216 13000
+    (by unfold band; decide +kernel) (by unfold band; decide +kernel)
+    (by unfold band; decide +kernel) (by unfold band; decide +kernel) x y d k
+  have ha : a2076308.opening = 2740188 := rfl
+  have hb : b2076308.opening = 2740188 := rfl
+  have ta (z : Int) : till ⟨z,a2076308.bills⟩ = 36000 := rfl
+  have tb (z : Int) : till ⟨z,b2076308.bills⟩ = 36000 := rfl
+  have tu (z : Int) : till ⟨z,S2076308.bills⟩ = 36000 := rfl
+  have tv (z : Int) : till ⟨z,T2076308.bills⟩ = 36000 := rfl
+  dsimp only at h
+  rw [done308,h]
+  simp only [send,shift,ha,hb,ta,tb,tu,tv]
+  omega
+
+theorem terms320 (x y d k : Nat) :
+    done320 x y d k ↔
+    581169+y ≤ d ∧ d ≤ 720000 ∧ 339074+y ≤ d-k ∧ d-k+x ≤ 431777 := by
+  have h := fromBalance 3300000 720000 a2076320 b2076320 S2076320.bills T2076320.bills
+    969496 2651892 963942 934480 44996 (-755317) (-19191) 3591
+    (by unfold band; decide +kernel) (by unfold band; decide +kernel)
+    (by unfold band; decide +kernel) (by unfold band; decide +kernel) x y d k
+  have ha : a2076320.opening = 2790723 := rfl
+  have hb : b2076320.opening = 2790723 := rfl
+  have ta (z : Int) : till ⟨z,a2076320.bills⟩ = 36000 := rfl
+  have tb (z : Int) : till ⟨z,b2076320.bills⟩ = 36000 := rfl
+  have tu (z : Int) : till ⟨z,S2076320.bills⟩ = 36000 := rfl
+  have tv (z : Int) : till ⟨z,T2076320.bills⟩ = 36000 := rfl
+  dsimp only at h
+  rw [done320,h]
+  simp only [send,shift,ha,hb,ta,tb,tu,tv]
+  omega
+
+theorem retained (x y : Nat) :
+    done308 x y 720000 360000 ↔ x ≤ 140595 ∧ y ≤ 193227 := by
+  rw [terms308]; omega
+
+theorem common (x y : Nat) :
+    done308 x y 720000 360000 ∧ done320 x y 720000 360000 ↔ x ≤ 71777 ∧ y ≤ 20926 := by
+  rw [terms308,terms320]; omega
+
+theorem anyAgreement (x y : Nat) :
+    (∃ d k, done308 x y d k ∧ done320 x y d k) ↔ x+y ≤ 92703 := by
+  constructor
+  · rintro ⟨d,k,_,h⟩
+    rw [terms320] at h
+    omega
+  · intro h
+    exact ⟨720000,380926-y,(terms308 ..).mpr (by omega),(terms320 ..).mpr (by omega)⟩
+
+theorem lost (x y d k : Nat) (cost : x+y = 216000) : ¬done320 x y d k := by
+  rw [terms320]; omega
+
+theorem comparison :
+    done308 108000 108000 720000 360000 ∧ ¬done308 216000 0 720000 360000 := by
+  rw [retained,retained]
+  decide
+
+#print axioms earlyBlock
+#print axioms reverse
+#print axioms gap306
+#print axioms gap317
+#print axioms terms308
+#print axioms terms320
+#print axioms retained
+#print axioms common
+#print axioms anyAgreement
+#print axioms lost
+#print axioms comparison
+
+end Observed

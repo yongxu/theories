@@ -1,0 +1,529 @@
+{
+  "all_gate_bits": {
+    "10": 27,
+    "11": 5
+  },
+  "eligible": 27,
+  "opens": 11,
+  "blocked": 16,
+  "sufficient": true,
+  "equal_share_passed": false,
+  "lost_at_36000": [
+    2076319
+  ],
+  "one_comparison_passed": false,
+  "hindsight_216000": {
+    "best_count": 22,
+    "first_best_left": 29265,
+    "last_best_left": 150276,
+    "ties": 103075
+  },
+  "outcomes": {
+    "solo": {
+      "lent": 0,
+      "no_loan": 27,
+      "harmed": [],
+      "closed": [],
+      "unpaid": 0
+    },
+    "gate": {
+      "lent": 27,
+      "no_loan": 0,
+      "harmed": [
+        2076301,
+        2076302,
+        2076303,
+        2076305,
+        2076306,
+        2076307,
+        2076309,
+        2076310,
+        2076311,
+        2076313,
+        2076316,
+        2076317,
+        2076318,
+        2076319,
+        2076321,
+        2076322,
+        2076325,
+        2076326,
+        2076327,
+        2076328,
+        2076329,
+        2076331,
+        2076332
+      ],
+      "closed": [
+        2076308,
+        2076320
+      ],
+      "unpaid": 17280000
+    },
+    "free": {
+      "lent": 11,
+      "no_loan": 16,
+      "harmed": [
+        2076303,
+        2076305,
+        2076306,
+        2076311,
+        2076317,
+        2076319,
+        2076325,
+        2076331
+      ],
+      "closed": [
+        2076308,
+        2076320
+      ],
+      "unpaid": 5760000,
+      "kept": 25
+    },
+    "half36": {
+      "lent": 10,
+      "no_loan": 17,
+      "harmed": [
+        2076303,
+        2076305,
+        2076306,
+        2076311,
+        2076317,
+        2076325,
+        2076331
+      ],
+      "closed": [
+        2076308,
+        2076320
+      ],
+      "unpaid": 5040000,
+      "kept": 24
+    },
+    "one36": {
+      "lent": 11,
+      "no_loan": 16,
+      "harmed": [
+        2076303,
+        2076305,
+        2076306,
+        2076311,
+        2076317,
+        2076319,
+        2076325,
+        2076331
+      ],
+      "closed": [
+        2076308,
+        2076320
+      ],
+      "unpaid": 5760000,
+      "kept": 25
+    },
+    "half216": {
+      "lent": 8,
+      "no_loan": 19,
+      "harmed": [
+        2076303,
+        2076305,
+        2076306,
+        2076320,
+        2076325,
+        2076331
+      ],
+      "closed": [
+        2076308
+      ],
+      "unpaid": 4320000,
+      "kept": 22
+    },
+    "one216": {
+      "lent": 9,
+      "no_loan": 18,
+      "harmed": [
+        2076303,
+        2076305,
+        2076306,
+        2076308,
+        2076309,
+        2076319,
+        2076320,
+        2076325,
+        2076331
+      ],
+      "closed": [],
+      "unpaid": 5400000,
+      "kept": 22
+    },
+    "oneTop": {
+      "lent": 8,
+      "no_loan": 19,
+      "harmed": [
+        2076303,
+        2076305,
+        2076306,
+        2076307,
+        2076308,
+        2076309,
+        2076320,
+        2076325,
+        2076331
+      ],
+      "closed": [],
+      "unpaid": 4680000,
+      "kept": 20
+    }
+  },
+  "cases": [
+    {
+      "seed": 2076301,
+      "cash": 1919834,
+      "full_advance_opens": false,
+      "left_limit": 354286,
+      "right_limit": 1919834,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076302,
+      "cash": 1823962,
+      "full_advance_opens": false,
+      "left_limit": 216652,
+      "right_limit": 1823962,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076303,
+      "cash": 1995616,
+      "full_advance_opens": true,
+      "left_limit": 398979,
+      "right_limit": 186735,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076305,
+      "cash": 1919324,
+      "full_advance_opens": true,
+      "left_limit": 323391,
+      "right_limit": 247103,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076306,
+      "cash": 1906024,
+      "full_advance_opens": true,
+      "left_limit": 314139,
+      "right_limit": 663733,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076307,
+      "cash": 1922204,
+      "full_advance_opens": false,
+      "left_limit": 242158,
+      "right_limit": 1922204,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": false
+    },
+    {
+      "seed": 2076308,
+      "cash": 1984188,
+      "full_advance_opens": true,
+      "left_limit": 396137,
+      "right_limit": 414212,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076309,
+      "cash": 1981721,
+      "full_advance_opens": false,
+      "left_limit": 214825,
+      "right_limit": 1981721,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": false,
+      "oneTop": false
+    },
+    {
+      "seed": 2076310,
+      "cash": 2063916,
+      "full_advance_opens": false,
+      "left_limit": 462431,
+      "right_limit": 2063916,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076311,
+      "cash": 1809008,
+      "full_advance_opens": true,
+      "left_limit": 233753,
+      "right_limit": 45015,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": false,
+      "one216": false,
+      "oneTop": false
+    },
+    {
+      "seed": 2076313,
+      "cash": 1917368,
+      "full_advance_opens": false,
+      "left_limit": 308295,
+      "right_limit": 1917368,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076315,
+      "cash": 1550968,
+      "full_advance_opens": false,
+      "left_limit": -1,
+      "right_limit": 1550968,
+      "free": false,
+      "half36": false,
+      "one36": false,
+      "half216": false,
+      "one216": false,
+      "oneTop": false
+    },
+    {
+      "seed": 2076316,
+      "cash": 2083135,
+      "full_advance_opens": false,
+      "left_limit": 385674,
+      "right_limit": 2083135,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076317,
+      "cash": 1855347,
+      "full_advance_opens": true,
+      "left_limit": 253085,
+      "right_limit": 72698,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": false,
+      "one216": false,
+      "oneTop": false
+    },
+    {
+      "seed": 2076318,
+      "cash": 1806065,
+      "full_advance_opens": false,
+      "left_limit": 125364,
+      "right_limit": 1806065,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076319,
+      "cash": 1943407,
+      "full_advance_opens": true,
+      "left_limit": 346695,
+      "right_limit": 15524,
+      "free": true,
+      "half36": false,
+      "one36": true,
+      "half216": false,
+      "one216": true,
+      "oneTop": false
+    },
+    {
+      "seed": 2076320,
+      "cash": 2034723,
+      "full_advance_opens": true,
+      "left_limit": 424472,
+      "right_limit": 539858,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076321,
+      "cash": 1864336,
+      "full_advance_opens": false,
+      "left_limit": 316910,
+      "right_limit": 1864336,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076322,
+      "cash": 1944722,
+      "full_advance_opens": false,
+      "left_limit": 411589,
+      "right_limit": 1944722,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076323,
+      "cash": 2012404,
+      "full_advance_opens": true,
+      "left_limit": -581553,
+      "right_limit": 538360,
+      "free": false,
+      "half36": false,
+      "one36": false,
+      "half216": false,
+      "one216": false,
+      "oneTop": false
+    },
+    {
+      "seed": 2076325,
+      "cash": 1898223,
+      "full_advance_opens": true,
+      "left_limit": 317013,
+      "right_limit": 575099,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076326,
+      "cash": 1819095,
+      "full_advance_opens": false,
+      "left_limit": 208290,
+      "right_limit": 1819095,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076327,
+      "cash": 1808369,
+      "full_advance_opens": false,
+      "left_limit": 150276,
+      "right_limit": 1808369,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076328,
+      "cash": 1826203,
+      "full_advance_opens": false,
+      "left_limit": 360978,
+      "right_limit": 1826203,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076329,
+      "cash": 1856473,
+      "full_advance_opens": false,
+      "left_limit": 160505,
+      "right_limit": 1856473,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076331,
+      "cash": 1784112,
+      "full_advance_opens": true,
+      "left_limit": 178507,
+      "right_limit": 380498,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    },
+    {
+      "seed": 2076332,
+      "cash": 1877018,
+      "full_advance_opens": false,
+      "left_limit": 288135,
+      "right_limit": 1877018,
+      "free": true,
+      "half36": true,
+      "one36": true,
+      "half216": true,
+      "one216": true,
+      "oneTop": true
+    }
+  ]
+}
