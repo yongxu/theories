@@ -76,6 +76,10 @@ check_results RetestPrice:Retest turn bitIff advance cost retestIff sameVisit no
 check_results LivingRecord written quiet hidden restore again last collapse beforeMatters
 check_results ReturnVisit localRead lost criterion
 check_results KeptAfterLoss startEq reports supply threshold localAnswer divergence
+check_results GuidedVisit readyAfter localQuery immediate drift retrying
+check_results RepeatedRead price litA litB persists
+check_results RememberAct staysA staysB fragile
+check_results ClosedHandoff repaired remembered casesAtTurn
 check_component Connections "$here"
 cat "$work/Connections.log"
 echo "$checked named results checked"

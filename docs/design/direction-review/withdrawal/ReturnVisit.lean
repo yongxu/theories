@@ -48,7 +48,7 @@ def passes (st : ProcState) (v : Visit) :=
 
 def returns (st : ProcState) (v : Visit) := v.connected && passes st v
 
-private theorem stepCharge (st : ProcState) (v : Visit) :
+theorem stepCharge (st : ProcState) (v : Visit) :
     execStep st (.actuate (event v.source)) =
       if st.stepsLeft = 0 then none else some (post st true (passes st v)) := by
   have read : publicRead (event v.source) = true := rfl
