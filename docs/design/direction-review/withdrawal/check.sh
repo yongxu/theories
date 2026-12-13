@@ -47,18 +47,19 @@ for m in WenBridges/Export/NativeCorpus WenBridges/Common WenBridges/ExactSummar
   check_component "$m" "$work"
 done
 grep -Fq 'bridge exact_summary_iff_fibers: guard passed' "$work/WenBridges/ExactSummaryIffFibers.log"
-for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss; do
+for m in TwoSeeds SharedShock ShockFromWen EntryRecord PendingEntry BeforeDelivery AfterLoss ProtectAfterLoss; do
   check_component "$m" "$notes"
 done
 
 # Require each named result, not just a count. Report the exact dependencies.
 checked=0
 check_results() {
-  local m=$1 thm
+  # A file can continue an existing namespace (File:Namespace).
+  local m=${1%:*} ns=${1#*:} thm
   shift
   check_component "$m" "$here"
   for thm in "$@"; do
-    grep -E "^'$m\\.$thm' (does not depend on any axioms|depends on axioms: \\[(propext|Classical\\.choice|Quot\\.sound)(, (propext|Classical\\.choice|Quot\\.sound))*\\])$" "$work/$m.log"
+    grep -E "^'$ns\\.$thm' (does not depend on any axioms|depends on axioms: \\[(propext|Classical\\.choice|Quot\\.sound)(, (propext|Classical\\.choice|Quot\\.sound))*\\])$" "$work/$m.log"
     checked=$((checked + 1))
   done
   test "$(wc -l < "$work/$m.log")" -eq "$#"
@@ -70,6 +71,8 @@ check_results Handoff entered equalCost extraDelivery execute threshold crossing
 check_results Relearned isolateIff ambiguity installed shape effects oldOperations removal
 check_results LaterNotice erasure replayed charged threshold linked recordIff lostIdentity fourthActs
 check_results ActingNames second reached reads three
+check_results Retest observed sufficientIff late unavoidable upper
+check_results RetestPrice:Retest turn bitIff advance cost retestIff sameVisit nowIff
 check_component Connections "$here"
 cat "$work/Connections.log"
 echo "$checked named results checked"
