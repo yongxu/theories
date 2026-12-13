@@ -169,3 +169,5 @@ python3 -B replay.py --detail 1268378
 [check.py](check.py)重编所需依赖和本目录的证明，检查公理报告。从原账生成两条 [Receipts.carry](Receipts.lean#L29) 的内核计算，并从四起点的 512 个菜单[核算两种损失的精确界](REPLAY.zh.md#frontier)。[Dependencies](Dependencies.lean)追踪编译后证明对旧定理的使用。数学只证明所写前提下的关系。所守目标、初始授权正当性及一个现实系统是否满足这些条件，仍须独立判断。
 
 要交给下一个程序用，可在上述核验命令 `python3 -B check.py` 后加 `--keep` 和一个尚不存在的目录名。它保留输入、逐项生成的 `FourOrigins.lean`、所有编译模块和 `results.json`。[Results.lean](Results.lean)直接从 Lean 环境取出 28 项入口的类型和该证明实际用到的公理。JSON 供查找，逐文件的 SHA-256 可供复核。另一个证明在同版 Mathlib 与该目录组成的 `LEAN_PATH` 上可直接 `import Results`，例如引用 `Correction.Course.observedIff`、`Correction.Signal.Storage.separation` 或 `Correction.Tradeoff.jointImpossible`。
+
+[直接引用的例子](example/Consumer.lean)单独编译，命令写在文件开头。它从同一套编译结果导入证明，并在保管机上把[每个起点各有办法与没有共同办法](example/Consumer.lean#L161)写成同一条定理。
