@@ -8,11 +8,13 @@ from ledger import DUE, TEST, FOUR, WORK, MODES, WHO, cases, check
 
 VIEWS = ("fixed", "proposal", "dissent", "opinion", "cash")
 ADDED = ("restore", "tight", "worked", "combined")
+RULES = WHO + ("reserve",)
 CAPS = {"G": 1, "all": 3}
 
 
 def target(case, cap):
-    return min(cap, max(v for route in case.routes.values() for v in route.levels.values()))
+    return min(cap, max(v for route in case.routes.values()
+                        for (w, _), v in route.levels.items() if w != "reserve"))
 
 
 def simple(view, route):
@@ -37,7 +39,7 @@ def before(view, route):
 
 
 def after(view, route, who):
-    if who == "none" or view in ("fixed", "proposal"):
+    if who in ("none", "reserve") or view in ("fixed", "proposal"):
         return "*"
     opinion = route.readings[who]
     if view == "dissent":
@@ -61,11 +63,11 @@ def group(pairs, key):
 def policies(rows, view):
     """Enumerate every menu at a single purchase node, with distinct
     post-purchase choices only where the paid observable distinguishes them."""
-    for who in WHO:
+    for who in RULES:
         if not all(who in r.readings for r, _ in rows):
             continue
         labels = sorted({after(view, r, who) for r, _ in rows})
-        for choices in product(("",) if who == "none" else MODES, repeat=len(labels)):
+        for choices in product(("",) if who in ("none", "reserve") else MODES, repeat=len(labels)):
             yield who, dict(zip(labels, choices, strict=True))
 
 
@@ -79,11 +81,44 @@ def solve(cell, view):
     # on each cell remaining after payment, separately for each possible payer.
     lower = min(
         sum(min(sum(r.levels[w, m] < q for r, q in block)
-                for m in (("",) if w == "none" else MODES))
+                for m in (("",) if w in ("none", "reserve") else MODES))
             for block in group(cell, lambda r: after(view, r, w)).values())
-        for w in WHO if all(w in r.readings for r, _ in cell))
+        for w in RULES if all(w in r.readings for r, _ in cell))
     check(lower == loss(rule), "not optimal on a purchase cell")
     return lower, rule
+
+
+def frontier(records, view):
+    """Nondominated pairs of misses (G, all) for one tree per origin.
+    At each union or sum, a dominated pair can never help a later choice."""
+    def trim(points):
+        kept = []
+        for i, j in sorted(set(points)):
+            if not kept or j < kept[-1][1]:
+                kept.append((i, j))
+        return kept
+
+    def add(a, b):
+        return trim((i+k, j+l) for i, j in a for k, l in b)
+
+    def outcomes(cell):
+        for who, modes in policies(cell, view):
+            achieved = [r.levels[who, modes[after(view, r, who)]] for r, _ in cell]
+            yield (sum(v == 0 < q for v, (_, q) in zip(achieved, cell, strict=True)),
+                   sum(v < q for v, (_, q) in zip(achieved, cell, strict=True)))
+
+    points = [(0, 0)]
+    for seed in FOUR:
+        options = []
+        for w in WORK:
+            cells = group(((r.routes[w], target(r, 3)) for r in records if r.seed == seed),
+                          lambda r: before(view, r))
+            current = [(0, 0)]
+            for cell in cells.values():
+                current = add(current, trim(outcomes(cell)))
+            options.extend(current)
+        points = add(points, trim(options))
+    return points
 
 
 def report(records, cap, extra=False):
@@ -140,13 +175,34 @@ def evaluate(records, extra=False):
             yield name, goal, combined(reports), reports
 
 
+def reserved(records):
+    out = defaultdict(list)
+    for case in records:
+        for name, r in case.routes.items():
+            if r.reserve == "no":
+                continue
+            free, held = r.levels["none", ""], r.levels["reserve", ""]
+            key = [case.seed, case.key(), name]
+            out[r.reserve].append(key)
+            if held != free:
+                out["gained" if held > free else "lost"].append([*key, free, held])
+    return dict(out)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--detail", type=int, nargs="?", const=0, metavar="SEED",
                      help="print all trees and misses, optionally for one origin")
     cli.add_argument("--extra", action="store_true", help="also test FOLLOWUP.zh.md")
+    cli.add_argument("--reserve", choices=("lower", "upper"), help="also allow RESERVE.zh.md")
     args = cli.parse_args()
-    for name, goal, summary, reports in evaluate(list(cases()), args.extra):
+    records = list(cases(args.reserve))
+    if args.reserve:
+        summary = reserved(records)
+        print(json.dumps({k: v if args.detail is not None or k in ("gained", "lost") else len(v)
+                          for k, v in summary.items()}))
+    print(json.dumps(["four", "frontier", {v: frontier(records, v) for v in VIEWS}]))
+    for name, goal, summary, reports in evaluate(records, args.extra):
         print(json.dumps([name, goal, summary]))
         if args.detail is not None:
             for row in reports:

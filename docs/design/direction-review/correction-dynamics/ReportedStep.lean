@@ -102,14 +102,15 @@ theorem endpoint {u : Point X J H} {r : R} (h : s.complete word goal u r) :
     ∃ v, Trace s.move u (word r) v ∧ goal v.actual :=
   completes_has_actual_endpoint h
 
-/-- No access to an unreported receipt, even after buying another
-reading. A nonzero chance of losing the handoff fails this contract. -/
-theorem ask {k : ℕ} (u : Point X J H) (a : A) (d : Sigma H → Policy A R H k) :
-    s.executes word goal u (.probe a d) ↔
+def continues (u : Point X J H) (a : A) (f : Point X J H → Prop) :=
+  Enabled s.move u a ∧ ∀ v, s.move.step u a v → s.certain u a v ∧ f v
+
+theorem continuesIff (u : Point X J H) (a : A) (f : Point X J H → Prop) :
+    s.continues u a f ↔
       ∃ c, s.law u.actual a = some c ∧ paidFor u.actual c ∧
         (s.send u.time u.record a c.receipt).w none = 0 ∧
         ∀ y, (s.send u.time u.record a c.receipt).w (some y) ≠ 0 →
-          s.executes word goal ⟨u.time+1,y,post u.actual c⟩ (d ⟨u.time+1,y⟩) := by
+          f ⟨u.time+1,y,post u.actual c⟩ := by
   constructor
   · rintro ⟨⟨v, hv⟩, more⟩
     have safe := (more v hv).1
@@ -126,6 +127,16 @@ theorem ask {k : ℕ} (u : Point X J H) (a : A) (d : Sigma H → Policy A R H k)
     rintro _ ⟨o,x,h,z,hz,rfl⟩
     cases Option.some.inj (h.symm.trans r)
     exact ⟨by simpa only [certain,channel,r] using safe, more z hz⟩
+
+/-- No access to an unreported receipt, even after buying another
+reading. A nonzero chance of losing the handoff fails this contract. -/
+theorem ask {k : ℕ} (u : Point X J H) (a : A) (d : Sigma H → Policy A R H k) :
+    s.executes word goal u (.probe a d) ↔
+      ∃ c, s.law u.actual a = some c ∧ paidFor u.actual c ∧
+        (s.send u.time u.record a c.receipt).w none = 0 ∧
+        ∀ y, (s.send u.time u.record a c.receipt).w (some y) ≠ 0 →
+          s.executes word goal ⟨u.time+1,y,post u.actual c⟩ (d ⟨u.time+1,y⟩) := by
+  exact s.continuesIff u a (fun v => s.executes word goal v (d (notice u a v)))
 
 theorem ready (k : ℕ) (b : Point X J H → Prop) :
     Ready s.move s.certain notice (s.complete word goal) k b ↔
@@ -174,6 +185,7 @@ end
 #print axioms Study.successor
 #print axioms Study.admissible
 #print axioms Study.endpoint
+#print axioms Study.continuesIff
 #print axioms Study.ask
 #print axioms Study.ready
 #print axioms Study.handoff

@@ -197,9 +197,30 @@ class Route:
     levels: dict
     origin: tuple
     worked: bool
+    reserve: str = "no"
 
 
-def branch(prior, gates, row, cash, phase):
+def set_aside(row, phase, origin, levels, gates, upper):
+    """Use the unspent G, then possibly reserve the right-hand fee.
+    Only the evaluator compares the separately recorded H input."""
+    g = row["unspent"]["tails"][phase]
+    level = levels["none", ""]
+    left, right = g["end"]
+    if not (g["action"] == "keep" and row["held"][1] == TEST and
+            left >= origin[0] and right >= origin[1]+TEST):
+        return "no", level
+    if phase:
+        return "stop", level
+    transmitted = pay([left, right-TEST], [(-TEST, -TEST)])
+    later = row["parties"][1]["ignore"]["later"]
+    if not (later and later[0]["start"] == transmitted and later[0]["received"] == g["letter"]):
+        return "unknown", (2+int(upper) if level >= 2 else level)
+    # Same task and seed, same message and *spendable* cash at H, cache reset.
+    # The original G outcome of the paid route is never substituted.
+    return "matched", (2+int(third(row["lexicon"], gates, later)) if level >= 2 else level)
+
+
+def branch(prior, gates, row, cash, phase, reserve=None):
     start, _, wire, _ = prior
     vocab = row["lexicon"]
     free = row["unspent"]
@@ -245,7 +266,11 @@ def branch(prior, gates, row, cash, phase):
                     if level == 2 and third(vocab, gates, later):
                         level = 3
             levels[who, mode] = level
-    return Route(tuple(cash), proposal, evidence, levels, tuple(start), bool(row["work"]))
+    match = "no"
+    if reserve is not None:
+        match, levels["reserve", ""] = set_aside(row, phase, start, levels, gates, reserve == "upper")
+        evidence["reserve"] = ""
+    return Route(tuple(cash), proposal, evidence, levels, tuple(start), bool(row["work"]), match)
 
 
 @dataclass(frozen=True)
@@ -259,12 +284,12 @@ class Case:
         return f"{self.rep}/{PHASE[self.phase]}"
 
 
-def cases():
+def cases(reserve=None):
     for src, old, held, other in histories():
         prior = earlier(src)
         for k, row in zip(WORK, (held, other), strict=True):
             employment(prior, row, k)
         for phase in (0, 1):
-            routes = {k: branch(prior, old["gates"], r, r["end"], phase)
+            routes = {k: branch(prior, old["gates"], r, r["end"], phase, reserve)
                       for k, r in zip(WORK, (held, other), strict=True)}
             yield Case(old["seed"], old["rep"], phase, routes)
