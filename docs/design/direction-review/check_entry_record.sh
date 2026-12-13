@@ -13,7 +13,7 @@ mkdir -p "$temp/Dao/Core"
 for m in Meta Arithmetic Unfolding Observation; do
   lean -j1 -o "$temp/Dao/Core/$m.olean" "Dao/Core/$m.lean"
 done
-for m in EntryRecord PendingEntry; do
+for m in EntryRecord PendingEntry BeforeDelivery; do
   lean -j1 -DwarningAsError=true -R "$here" -o "$temp/$m.olean" "$here/$m.lean" > "$temp/$m.log" 2>&1 ||
     { cat "$temp/$m.log"; exit 1; }
   cat "$temp/$m.log"
@@ -29,6 +29,10 @@ done
       echo "'PendingEntry.$name' depends on axioms: [propext, Classical.choice, Quot.sound]"
     fi
   done
+  echo "'BeforeDelivery.erasure' does not depend on any axioms"
+  for name in possibleIff originalIff refusal exposed receiptIff oneName namedWindow reversal nextPerson; do
+    echo "'BeforeDelivery.$name' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  done
 } > "$temp/expected"
-cat "$temp/EntryRecord.log" "$temp/PendingEntry.log" > "$temp/actual"
+cat "$temp/EntryRecord.log" "$temp/PendingEntry.log" "$temp/BeforeDelivery.log" > "$temp/actual"
 diff -u "$temp/expected" "$temp/actual"
