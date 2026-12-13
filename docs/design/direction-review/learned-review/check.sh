@@ -56,6 +56,13 @@ check_local() {
 }
 check_local LearnedReview 19
 if [[ -n "$formal" ]]; then
+  module InquirySufficiency "$archive/inquiry-root/sufficiency/InquirySufficiency"
+  check_local GeneralInquiry 6
+  for m in Price Settlement; do
+    lean -j1 -DwarningAsError=true -R ../empirical/synthetic/paid-concepts \
+      -o "$out/$m.olean" "../empirical/synthetic/paid-concepts/$m.lean"
+  done
+  check_local BeforePayment 8
   cmp lean-toolchain "$formal/lean-toolchain"
   cmp lake-manifest.json "$formal/lake-manifest.json"
   test -f "$formal/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic.olean"
@@ -66,4 +73,5 @@ if [[ -n "$formal" ]]; then
     module "$m" "$archive/systems-complexity/analysis/$m"
   done
   check_local MeasuredAdjustment 16
+  check_local CorrectionRange 11
 fi
