@@ -2,9 +2,11 @@
 
 2026-12-13 · [研究入口](README.md) · [一次回波](quantum-systems/README.md#bounds) · [再去一次](renewal-conditions/README.zh.md) · [理与验](LI-AND-YAN-2026-12-12.zh.md#li)
 
+**[先看两位学习者怎样边做边问](#while-acting)** · [32 对重放与额外收费界](#replay) · [给接手者的三个问题](#next-reader) · [一般障碍](#general) · [怎样从行动冲突找到要问的区别](#common)
+
 两个人争论右边是否已经恢复。再给一万次安全去左边的机会，能解决争论吗？若两种解释对左边的预测完全一样，不能。若每次去右边查明一点，都要冒相应的永远回不来的风险，改变查法能不能兼顾两头？
 
-下面的模型有精确答案。**每一对解释都要有任意晚的机会，既能让它们的预言分开，又能把出错后无法恢复的概率压到任意低。** 不同的分歧可以在不同的时候查。先给一般障碍，再从量子回波算出充要条件，最后让先前的成功、会拒绝的人和留下的报告一起造出这样的机会。以下是纸面推导，未做物理实验。
+下面的模型有精确答案。**每一对解释都要有任意晚的机会，既能让它们的预言分开，又能把出错后无法恢复的概率压到任意低。** 不同的分歧可以在不同的时候查。先给一般障碍，再从量子回波算出充要条件，最后让先前的成功、会拒绝的人和留下的报告一起造出这样的机会。下文区分纸面推导和合成账本重放，未做物理实验。
 
 ## 由《易》改变提问的方式
 
@@ -125,7 +127,7 @@ $$
 <a id="word"></a>
 ### 一份配对记录值多少？
 
-取认知线提交 `25a81603c9` 中 `learned-review/WORDS.zh.md` 的原表。只比较联合态保留率 $k=0,1$，首读四种各占四分之一。第二份一律测纵向。首读纵正、纵负合称「丙」，此时后测与首读同号的概率为 $1/2+k^2/5$。首读横向时后测公平。各轮独立。以后每次拆词净增益 $k^2/10-0.05$，不拆为零。猜错决定每次少得 0.05。
+取认知线提交 `25a81603c9` 中 `learned-review/WORDS.zh.md` 的[原表](learned-review/WORDS.zh.md)。只比较联合态保留率 $k=0,1$，首读四种各占四分之一。第二份一律测纵向。首读纵正、纵负合称「丙」，此时后测与首读同号的概率为 $1/2+k^2/5$。首读横向时后测公平。各轮独立。以后每次拆词净增益 $k^2/10-0.05$，不拆为零。猜错决定每次少得 0.05。
 
 只留旧词及后测纵向结果，两世界任意长档案同分布，任何规则两边错误之和为一。抛公平币取等，最坏期望损失恰为 **0.025**。只多保留一轮的首读到后测完成，就得到
 
@@ -169,89 +171,9 @@ $$
 | 未换 | 本方 | 1.030238 → 1.003287 | 90 → 90 | 1.171705 |
 | 已换 | 对方 | 1.223424 → 1.044473 | 60 → 90 | 1.147037 |
 
-两支起初不知道是否换境。只改前八份实际报出的标量和相应反馈，保留重建、试读、通信费和原六维计费。比较仍用原有两个包，后 88 份及更新只用选定的一包。**临时输出均值是新增许可，未另收费**，没有证明均值可以装进原来单包。较紧的一支第 60 批余量为 0.057933，若当场新增收费超过它就过不去。这只给当批上界。没有改 PC3 判分，没有检验其他起点、双方同时改法或无人受损。
+两支起初不知道是否换境。只改前八份实际报出的标量和相应反馈，保留重建、试读、通信费和原六维计费。比较仍用原有两个包，后 88 份及更新只用选定的一包。**临时输出均值是新增许可，未另收费**，没有证明均值可以装进原来单包。较紧的一支第 60 批余量为 0.057933，若当场新增收费超过它就过不去。这只给当批上界。此处单例不改 PC3 判分。双方同时改法及逐人代价见[全组重放](#replay)。
 
 这里真正交给下一位的是两个可以分开推翻的判断。保持有符号加性反馈，改动前段预测可以保住选包根据。要让人活到用上这份根据，还得逐笔算真实损失。若要检验选择试探的能力是否自行形成，需让参与者自己发现并选择这种比较，并以这里的固定均值办法作对照。
-
-<details>
-<summary>只重放这一处分叉（仓库根目录，Python 3.14.3）</summary>
-
-从本地 Git 取冻结版本，在临时目录载入原程序，先逐字段核对两条旧记录，再改动试读。Python 3.11.2 下原始浮点读数末位有差异，整数账与选择相同，下面保留严格核对。
-
-```python
-"""Revisit one known PC3 fork, from the two packets already paid for. Run at repo root."""
-from pathlib import Path
-import tempfile, subprocess, sys, json, math
-
-rev = 'dd71186e70'
-base = 'empirical/synthetic/shared-relearning'
-joint = base + '/joint'
-def source(path):
-    return subprocess.check_output(['git', 'show', rev + ':' + path])
-
-row = next(z for z in map(json.loads,source(joint+'/ledger.jsonl').splitlines())
-           if z['seed'] == 1263316)
-def packet(name):
-    p,m,c = row['packets'][name]
-    return ((tuple(p),tuple(m),c),)
-
-with tempfile.TemporaryDirectory() as tmp:
-    for f in [joint+'/trial.py', joint+'/policy.py', base+'/pair.py',
-              'empirical/synthetic/paid-concepts/run.py']:
-        dest = Path(tmp)/f
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        dest.write_bytes(source(f))
-    sys.path.insert(0,str(Path(tmp)/joint))
-    import trial
-    lib = trial.pc.archive(Path.cwd())
-    panel = trial.Panel(lib,row['seed'],())
-    old_read,old_loss = trial.preview,trial.actual_loss
-    for change in (0,1):
-        def saved(method):
-            return row["legs"][row["arms"][method]["third"][0][change]]
-        z = saved('joint')
-        a,b = packet(z['own']),packet(z['offer'])
-        def run():
-            r = panel.execute(0,2,change,"choose",z["cash"],a,b)
-            return panel.record["legs"][r.index]
-        trial.preview,trial.actual_loss = old_read,old_loss
-        assert json.loads(trial.encode(run())) == z
-        def midpoint(x):
-            return (trial.policy.effect(lib,a,x)+trial.policy.effect(lib,b,x))/2
-        def read(lib,block,n):
-            assert n==8
-            out=[]
-            for i in range(n):
-                x=block.x_batches[0][i]
-                g=block.geom
-                prediction=lib.dot(g.c_star,lib.mat_vec(g.phi0,x))+midpoint(x)
-                err=block.d_star_batches[0][i]-prediction
-                signed=err+block.env_drifts[0]+block.obs_noises[0][i]
-                out.append((x,signed+midpoint(x)))
-            return out
-        def loss(lib,block,start,n,full):
-            billed=old_loss(lib,block,start,n,full)
-            g=block.geom
-            for i,x in enumerate(block.x_batches[0][:n]):
-                y=block.d_star_batches[0][i]-lib.dot(g.c_star,lib.mat_vec(g.phi0,x))
-                billed+=((y-midpoint(x))**2-y**2)/96
-            return billed
-        trial.preview,trial.actual_loss = read,loss
-        r=run()
-        assert r['fees']==z['fees'] and r['move']==z['move']
-        assert all(math.isclose(i,j,abs_tol=1e-12,rel_tol=0)
-                   for x,y in zip(r['evidence'],z['evidence']) for i,j in zip(x,y))
-        def need(method):
-            return saved(method)['bills'][0][0]
-        gap=sum((u-v)**2 for _,u,v in z['evidence'])/96
-        predicted=need('joint')+(need('directKeep')-need('keep')+
-                                need('directSwitch')-need('switch'))/2-gap*250000
-        assert abs(predicted-r['bills'][0][0])<3
-        print(change,z['move'],z['bills'][0],z['steps'],r['bills'][0],r['steps'],r['left'])
-```
-
-</details>
-
 
 <a id="panel"></a>
 ### 交给下一位的对照，先固定怎样算输
@@ -262,6 +184,64 @@ with tempfile.TemporaryDirectory() as tmp:
 - 比较本方和对方时，逐项检查原重放、选项、两份包、前段读数和当批门槛恒等式。预计所有可比较位置的选择均不变。有一次改变就单列，查舍入、取证或执行差异。不能用原选择覆盖新选择。
 - 预计四种后续双方都完成的对数超过 15，且没有任何一人在原合做可完成的一种后续下失去完成机会。两项分别判，后者不能由前者抵消。分别列出两种本地后续都完成的人、四种后续都完成的对、每个实际增损位置。四种后续共享前史。单人按两种本地后续比较，不把同伴的变化重复算成人次。
 - 另算临时报均值若需额外一次预付，多少会使已成功的路走不完。只扣一次，不改选择和账单，按原容量逐笔复核。此为固定账单的条件界，若另费还会改变学习轨迹须重做。未检查原本可以独做完的人是否受损。
+
+<a id="replay"></a>
+### 两次都完成的多了一对，哪些人的余量变少了？
+
+按本分支提交 `5176d79dee` 固定的二次分析做完了。原合做有 18 对在第 60 批两边都交出了包。每对两人各有换与不换两种本地后续，共 72 条要重放的路。先逐字段对上冻结的原执行，再从同样的余额、原包和输入出发。其余 14 对没有得到新的双包试读机会，保留原结果。改变后 72 次选包全部相同，重建的读数与原数最大绝对差小于 $10^{-12}$。
+
+| 在全部 32 对上计，比较对象是原合做 | 原执行 | 试读报均值 |
+|---|---:|---:|
+| 完成的个人后续，满数 128 | 68 | 70 |
+| 换与不换都完成的人，满数 64 | 32 | 34 |
+| 四种后续两人都完成的对，满数 32 | 15 | 16 |
+
+两项事后预期均达到。原先能完成的个人后续没有一条转为失败。**十条路的第 60 批门槛却更高，走完后余额也更少。** 例如 1263316 左方换境多走了 30 批，右方未换时终账却从 1.097929 降为 1.097258。两边都有能力继续多久，须再给出接下来的实际需求。这个比较无法补上 PC3 关于保护独做机会的第四项。
+
+| 四处原来先试失败、直接选对能完成的地方 | 原来怎样停的 | 新门槛 / 付费后余额 | 新结果 |
+|---|---|---|---|
+| 1263316 左换 | 选对，付不起 | 1.044473 / 1.102406 | 完成，整对新增 |
+| 1263330 右未换 | 选对，付不起 | 0.934791 / 1.003310 | 完成，整对计数看不见 |
+| 1263330 左未换 | 被试读误导 | 1.796258 / 1.193817 | 仍错，停在 60 |
+| 1263332 左换 | 选对，付不起 | 0.962507 / 0.953030 | 仍差 0.009477，停在 60 |
+
+**额外费用的分界。** 对新执行的每条完成记录调用 PC1 的 [required](../../../empirical/synthetic/paid-concepts/run.py#L148)，扣过的交接费用不再扣，按原容量逐批复算刚好够和少一格。固定余下账单，每位使用均值的人在第 60 批再付一次相同价格。要让这 16 对全部保住，上限为 **0.035461**。只多一格到 0.035462，1263301 左方未换时就不能完成全部更新。若取现成的一次核查价 0.036，总数回到 15 对，1263316 进，1263301 出。这个价格对照假定加价不改变后续学习的账单。它没有测算现实的计算成本。
+
+**复算。** 在本地含有冻结提交的仓库里，以 CPython 3.14.3 运行 [check_while_acting.py](check_while_acting.py)。程序从 Git 单独取出冻结版本，不读其他工作树的在改代码。输出每行依次为起点、左右（0 为左）、换境位、原和新选择（0 为本方）、付费后余额、原和新门槛、原和新完成批数、原和新终账、新执行可再付多少。金额按百万分之一。末尾列出逐人名单、增损及逐对收费界。Python 3.11.2 单例有浮点末位差异，这里要求 3.14 且先逐字段对上旧记录。
+
+```sh
+python3.14 -B docs/design/direction-review/check_while_acting.py
+```
+
+### 和「问到哪里就停」合在一起时，先验一个等式
+
+另一线已在 `7a1e097db7` 固定 `empirical/synthetic/inquiry-inheritance/preview/PLAN.zh.md`，保持基础预测，允许根据逐份反馈提前停。这里固定问八份，改变问的时候报什么。两处改变可以分别核验。
+
+只要每次原读数是 $y_i+ξ_i$，现在得到 $e_i=y_i-u_i+ξ_i$，就可把 $e_i+u_i$ 原样交给旧程序。允许 $u_i$ 用此前的回答与当前两份预测，不许看当次结果。固定同一份随机数。在试读期间都还能继续、输入与噪声不受动作改变的前提下，首份重建相同，若已见前缀相同，下一次停或问的决定也相同。若继续，下一份仍重建相同。故**任意只凭这种前缀停问和选包的规则，在实数运算下连停下的位置都不变**。这不保证付款、后续经历或浮点比较不变。
+
+这样已有了一个可以反向检查的四格对照。每格都要从同一段真实前史接出，不能拼接不同人的结果。
+
+| 试读时报什么 | 固定八份 | 逐份决定是否继续 |
+|---|---|---|
+| 基础预测 | PC3 原执行 | 停问线的单独改动 |
+| 两包均值 | 本节重放 | 两项合用，尚未重放 |
+
+如果同一列上下的停时、选包变了，先查读数、权限和舍入。如果它们相同，执行却分叉，就查前段损失和可用余量。若要解释为主动找到了新问题，还需超出这些预定对照。这里不改停问线的冻结条件，也不借其新组作未经登记的验证。
+
+**第四格事后比较，在组合运行前写下。** 只用上面 32 对旧记录和停问线提交里的原停法。预期 72 条双包路径逐条停时与选包不变，一处改变便否定这项数值预测。另检验组合方案能否严格超过两种单独改法的四境完成对数且不损害任何原执行能完成的个人后续，打平不算提高。记录各列彼此新增与失去的路。价格仍按原价，不用本次结局调整门槛或更换人选。
+
+<a id="next-reader"></a>
+### 下一位接手时，可以推翻什么？
+
+PC3 的 `34e12fc579` 在 `Handoff.lean` 中把旧账能不能分辨、试后能不能完成分别核对。此处只改变了试读期间允许报什么，沿用[共同选择](../../../formal/Dao/Core/Observation.lean#L803)的问题。原来 15 对的上限仍适用于原许可。新的 16 对是指定策略在旧样本上的结果，不是新许可下的最优值，也没有把新账送进那份 Lean 证明。
+
+接手者可从下列三处接着问，三者不能替彼此作答。
+
+- **认识是否改变。** 以固定均值为对照。1263330 左方需要改变判断的根据。若自称发现新区别，只复现了两旧包之间的读数，就应撤回这一主张。新解释要在未用于选它的经历上检验。
+- **谁还有行动余量。** 1263332 左方已经选对。先问在同一批实际资源里，能否把取证对执行的影响再减少 0.009477，还能及时分清两种后续。若只是先知道哪边会赢，仍没有交出可执行办法。
+- **谁能修改约定。** 把额外价格从 0 改到 0.036。请接手者在看到新结果前决定何时愿用均值，能否退回旧法。分别核对 1263301 与 1263316 的损益。新办法若只是把原能走完的人换掉，须交代谁同意了这次取舍。
+
+这批已知记录只能用于重放和反驳。新策略若要声称能迁移，须另行事前固定新起点、权限、价格、对照和失效条件。是否愿意承担他人的损失，不能由完成数决定。
 
 <a id="formation"></a>
 ## 谁创造这些时机，谁愿意出手？
