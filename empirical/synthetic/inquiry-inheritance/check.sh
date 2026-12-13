@@ -43,6 +43,8 @@ review . verdict.py test_lab test_heir
 review room grade.py test_room
 review questions decide.py test_policy test_dormant
 review renewal assess.py test_listen
+"$PYTHON" -B renewal/ceiling.py > "$work/ceiling.json"
+cmp "$work/ceiling.json" renewal/ceiling.json
 if [[ "$*" = --audit ]]; then
     for script in check_uses.py room/verify_room.py questions/verify_questions.py renewal/check.py; do
         echo "Replaying $script"

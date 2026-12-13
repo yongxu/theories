@@ -74,7 +74,8 @@ def run(cache, formal, out, reuse):
                         str(out / rel)], cwd=ROOT / "formal", env=env, check=True)
     for name, folder in (("LateRead", LATE), ("Residual", HERE), ("PairEcho", HERE),
                          ("Worth", HERE), ("TwoQuestions", HERE), ("HalfWord", HERE),
-                         ("Stake", HERE), ("Recall", HERE), ("Evidence", HERE)):
+                         ("Stake", HERE), ("Recall", HERE), ("Evidence", HERE),
+                         ("Returns", HERE)):
         if name == "Recall":
             wen_law(cache, out, env)
         src = folder / f"{name}.lean"
