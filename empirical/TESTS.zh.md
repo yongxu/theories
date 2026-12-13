@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 146 项，未通过的在前（全部 200 项中：「未通过」13，「有通过，有未通过」89，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」32，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 148 项，未通过的在前（全部 202 项中：「未通过」13，「有通过，有未通过」89，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」34，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 9 | 70 | · | · | 2 | 1 | 28 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 9 | 70 | · | · | 2 | 1 | 30 | 2 | 8 | 12 | 1 | · | 30 |
 
 ## 未通过
 
@@ -221,6 +221,8 @@
 | [**Dormant**](synthetic/inquiry-inheritance/questions/README.zh.md#L31) 停用的说法还能重新派上用场吗？<a id="trial-dormant"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/questions/DORMANT.zh.md) | 2026-12-13 | 在 Questions 同批起点上单独评分。已撤回预测的 34 对中，6 对兼顾恢复时正用、反转时反用、持续抹除时停用。信号仍被抹除时，留件有 22 对发出非零预测，删件有 9 对。 |
 | [**Renewal**](synthetic/inquiry-inheritance/renewal/README.zh.md) 用上新发现，能挣出下一次复核费吗？<a id="trial-renewal"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/renewal/PLAN.zh.md) | 2026-12-13 | 128 对新合成起点中，4 对在约定的不同后续里同时满足纠错和靠使用所得再付复核费的要求。抹除信号后的误用从 97 对降到 4 对，接连两次新发现却从 19 对降到 12 对。两次变化后，没有一对补回入场余额。 |
 | [**Feedback**](synthetic/inquiry-inheritance/feedback/README.zh.md) 有偿工作何时能支持再一次发现？<a id="trial-feedback"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/feedback/PLAN.zh.md) | 2026-12-13 | 沿用 Renewal 的 128 对，各取第一条新后续。13 对开工，6 对净增，7 对净损。4 对在两种后续都补回两户余额并通过复核，其中 1 对又发现第三处差别并交给下一位用。结果依赖及时、低价的反馈和稳定工作。四个入选起点的重复后续不增加起点数。 |
+| [**Alignment**](synthetic/inquiry-inheritance/alignment/README.zh.md) 两人各自看不出的关系，接起同一次经历后能传下去吗？<a id="trial-alignment"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/alignment/PLAN.zh.md) | 2026-12-13 | 32 对新合成起点中，30 对在原向与镜像都学到第二项关系，接手者能复查并在反转时反用。还要求旧关系保留、反转、消失时都能正确交接并留够再问的额度，剩 23 对。保留各自记录却错配事件，或把对齐单价提至三倍，均无一对通过第二项关系的检验。 |
+| [**Local forms**](synthetic/inquiry-inheritance/forms/README.zh.md) 共同测量变贵时，个人经历还能帮上什么忙？<a id="trial-forms"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/forms/PLAN.zh.md) | 2026-12-13 | 在三倍价下，先各自寻找投影后两坐标平方和近似不变的平面，再用已买的配对资料找第二项关系。已知上批结果后重算，32 对中 26 对通过。另取 64 对，无输入噪声时 40 对通过，把左侧或右侧学到的方向换回原轴后只剩 3 对或 2 对。轻噪声时 43 对通过，原先通过的有 2 对失去。强噪声时全部未达，已证上界限于双线性预测。 |
 
 ## 由登记的规则判定
 
