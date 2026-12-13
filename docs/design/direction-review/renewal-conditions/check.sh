@@ -34,11 +34,27 @@ for m in ReturnSupport PlacementTable OtherWrite SignalDeadline DistributedRetur
   compile "$m" "$base"
 done
 for m in ReturnFuel OpenAgain PreviousSide CarrierLedger FieldDrive PrefixCost OneCharge \
-         Relay Budget Flickers Reserve Alternation PhaseOnLine; do
+         Relay Budget Flickers Reserve Alternation PhaseOnLine CommonLine FirstClaim Product \
+         SameWeather FirstReturn PairedTrace Placement; do
   compile "$m" "$here"
   tee -a "$out/results" < "$out/$m.log"
 done
-test "$(wc -l < "$out/results")" -eq 73
+test "$(wc -l < "$out/results")" -eq 115
 if grep -Ev "^'ReturnFuel[.][a-zA-Z.0-9_]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical[.]choice|Quot[.]sound)(, (propext|Classical[.]choice|Quot[.]sound))*\])$" "$out/results"; then
   exit 1
 fi
+# Reproduce the two sets of actions for each single shared short tick.
+echo 'import PairedTrace' > "$out/RunPair.lean"
+lean -j1 --run "$out/RunPair.lean" > "$out/paired.txt"
+python3 -B - "$out/paired.txt" <<'PYTHON'
+import hashlib, pathlib, sys
+
+data = pathlib.Path(sys.argv[1]).read_bytes()
+if hashlib.sha256(data).hexdigest() != "25810b85067adb9a8fca6b0c0faa2b1c2b1f32738a28f4128c1b65aee16d73cd":
+    raise SystemExit("The paired trace changed. Recheck the events and bills.")
+for row in data.decode().splitlines():
+    tick, mode, a, b, cost = row.split()
+    if len(a) != 13 or len(b) != 13 or (a+b).count("+") != int(cost):
+        raise SystemExit("Inconsistent payment count at " + row)
+    print(row)
+PYTHON

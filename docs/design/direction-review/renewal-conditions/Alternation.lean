@@ -58,15 +58,16 @@ theorem permission : Allowed p change w := by
   · exact ⟨i,Nat.le_refl _,decide_eq_true h⟩
   · exact ⟨i+1,Nat.le_succ _,decide_eq_true (show (i+1+1)%2 = m%2 by omega)⟩
 
-theorem phase (i : Nat) :
-    let x := point p change w i
-    (x.atStage.frame.right = true → i%2 = x.misses%2) ∧
-    (x.atStage = .stay → (i+1)%2 = x.misses%2) := by
+theorem selected (u : Permit) (target : Nat → Nat)
+    (correct : ∀ m i, u m w i = true → (i+1)%2 = target m%2) (i : Nat) :
+    let x := point p u w i
+    (x.atStage.frame.right = true → i%2 = target x.misses%2) ∧
+    (x.atStage = .stay → (i+1)%2 = target x.misses%2) := by
   induction i with
   | zero => exact ⟨fun bad => Bool.noConfusion bad,fun bad => nomatch bad⟩
   | succ i ih =>
     rw [point]
-    generalize point p change w i = x at ih ⊢
+    generalize point p u w i = x at ih ⊢
     rcases x with ⟨m,s⟩
     obtain ⟨a,b⟩ := ih
     dsimp only at a b ⊢
@@ -74,14 +75,20 @@ theorem phase (i : Nat) :
     | rest | miss => cases p i <;> exact ⟨fun bad => Bool.noConfusion bad,fun bad => nomatch bad⟩
     | stay => exact ⟨fun _ => b rfl,fun bad => nomatch bad⟩
     | ready =>
-      cases h : change m w i
+      cases h : u m w i
       · exact ⟨fun bad => Bool.noConfusion bad,fun bad => nomatch bad⟩
-      · exact ⟨fun _ => of_decide_eq_true h,fun bad => nomatch bad⟩
+      · exact ⟨fun _ => correct _ _ h,fun bad => nomatch bad⟩
     | launch | receive =>
       have e := a rfl
       cases w i
       · exact ⟨fun bad => Bool.noConfusion bad,fun bad => nomatch bad⟩
-      · exact ⟨fun bad => Bool.noConfusion bad,fun _ => by change (i+1+1)%2 = m%2; omega⟩
+      · exact ⟨fun bad => Bool.noConfusion bad,fun _ => by change (i+1+1)%2 = target m%2; omega⟩
+
+theorem phase (i : Nat) :
+    let x := point p change w i
+    (x.atStage.frame.right = true → i%2 = x.misses%2) ∧
+    (x.atStage = .stay → (i+1)%2 = x.misses%2) := by
+  exact selected p w change id (fun _ _ h => of_decide_eq_true h) i
 
 /-- From a good parity tail onwards there can be at most one more
 short landing. No upper bound is imposed on its date. -/
