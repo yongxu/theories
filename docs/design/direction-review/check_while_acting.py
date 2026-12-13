@@ -138,6 +138,35 @@ def robust(wins):
     return people, pairs
 
 
+def reconcile_stop(rows, stop_rule):
+    """Compare every old-panel endpoint after all decisions have been made."""
+    from itertools import islice
+
+    ledger = ROOT / "empirical/synthetic/inquiry-inheritance/preview/ledger.jsonl"
+    seeds = sorted({s for s, _, _ in rows})
+    with ledger.open(encoding="utf-8") as f:
+        panel = list(map(json.loads, islice(f, len(seeds))))
+    check([p["seed"] for p in panel] == seeds, "wrong stopping panel or order")
+    reached = done = 0
+    for p in panel:
+        for side, change in product(BOTH, repeat=2):
+            key = (p["seed"], side, change)
+            row = rows[key]
+            end = p["endings"][side][change]
+            if end is None:
+                check(row == p["middle"][side] and row["stop"] != "paid",
+                      ("stopped before handoff", key))
+                continue
+            reached += 1
+            k, move = end["auto"]
+            check((row["probe"], row["move"]) == (k, move), ("stopping decision", key))
+            expected = end["books"][k][move]
+            actual = json.loads(json.dumps(stop_rule.forced_book(row), allow_nan=False))
+            check(expected == actual, ("stopping bill", key))
+            done += row["steps"] == 90
+    print("matched stopping paths, reached, completed", len(rows), reached, done)
+
+
 def next_entry(trial, lib, books):
     """Conditional fourth entry only. No fourth stream or new outcome is generated."""
     pc = trial.pc
@@ -273,6 +302,7 @@ def compare(trial, audit, stop_rule):
 
     if stop_rule:
         check(len(lengths) == 72, "missing double-packet legs")
+        reconcile_stop(books["stop"], stop_rule)
         print("adaptive probes", tuple(map(sum, zip(*lengths))), "mismatches", different)
         for name, wins in (("stop", stop_wins), ("combined", combined_wins)):
             people, pairs = robust(wins)

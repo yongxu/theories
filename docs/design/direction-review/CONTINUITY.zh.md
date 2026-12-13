@@ -356,6 +356,8 @@ git show "$P/PlasticityWitness.lean" | sed -n '47,102p'
 <a id="joint-learning"></a>
 **交换所学以后，谁能发现旧建议过时？** [PC3 的新起点](../../../empirical/synthetic/shared-relearning/joint/README.zh.md)接回 PC1 的带噪学习和 PC2 的逐人账。两边不借钱。前一代实际交出的两份方案，成为后来者能改选的两项。[同一份旧账下的选择](ROADMAP-2026-12-12.zh.md#joint-learning)把《文》的精摘判、共同选择和费用下界用在同一个决定上。对每位接手者，后续处境与可选方案各有两种。双方怎样自己发现值得合用的经验仍待解释。[保留自己做法的权利](ROADMAP-2026-12-12.zh.md#giving)改动了交接条件。分开授权与采用，能让一方继续原任务，同时把所学交给另一方。
 
+**提前结束试读，省下的条件够下一代用吗？** [按证据停问](../../../empirical/synthetic/inquiry-inheritance/preview/README.zh.md)改变了何时用上建议，两个组里选中的建议都没变。[逐条对账](YI-AND-LEARNING-2026-12-13.zh.md#again)把原组已完成和提前停止的路径都接回同一次交班。给足重建材料仍可能交得起、接不下。[固定长度打平和下一代的开销](ROADMAP-2026-12-12.zh.md#after-eight)限制了结论。
+
 <a id="protect-after-loss"></a>
 ### 保住下一次提意见的机会，会使自己再也查不出这次损失的原因吗？
 
