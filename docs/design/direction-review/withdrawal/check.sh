@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # Rebuild just this argument, including checked-in Wen and the archived controller.
 set -euo pipefail
+case "${1-}" in
+  '') sensor=0 ;;
+  --sensor) sensor=1 ;;
+  *) echo "usage: bash check.sh [--sensor]" >&2; exit 2 ;;
+esac
+test "$#" -le 1
 here=$(cd "$(dirname "$0")" && pwd)
 notes=$(dirname "$here")
 root=$(cd "$notes/../../.." && pwd)
@@ -80,6 +86,43 @@ check_results GuidedVisit readyAfter localQuery immediate drift retrying
 check_results RepeatedRead price litA litB persists
 check_results RememberAct staysA staysB fragile
 check_results ClosedHandoff repaired remembered casesAtTurn
+check_results PatchChoice reached emitted service nextInput outcome accuracy budget actual
+check_results PatchControls trace allowed faithfulIff witnesses
+check_results AnotherReader run control reads cost exclusion noBit crossed
 check_component Connections "$here"
 cat "$work/Connections.log"
+
+# Opt-in because this strand also imports the historical quantum modules.
+if [[ $sensor == 1 ]]; then
+  # Reuse the physical strand's import graph, source checks and axiom audit
+  # for just its two physical roots. Never trust current files from the cache.
+  python3 -B - "$notes/contact-readout/check.py" "${DAO_ECHO_FORMAL:-$root/formal}" \
+      "$work/echo" "${DAO_ECHO_ARCHIVE:-}" <<'PY'
+import importlib.util, argparse, sys
+from pathlib import Path
+module, formal, dest, cached = sys.argv[1:]
+spec = importlib.util.spec_from_file_location("readout", module)
+readout = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(readout)
+readout.CHECKS = {name: readout.CHECKS[name] for name in ("Phases", "ContactEcho")}
+out = Path(dest)
+out.mkdir()
+readout.replay(argparse.Namespace(formal=Path(formal), reuse_archive=Path(cached) if cached else None), out)
+PY
+  # This graph has a superset of the old Becoming modules. The Lean
+  # loader resolves a package from the first matching directory.
+  for source in "$work"/Becoming/*.lean "$work"/Becoming/Kernel/*.lean "$work"/GenerativeCore.lean; do
+    cmp "$source" "$work/echo/${source#"$work/"}"
+  done
+  export LEAN_PATH="$work/echo:$LEAN_PATH"
+  for m in EntryOutcome ContactEntry RepairVisit BitLimit ContactRepair; do
+    check_component "$m" "$notes/contact-readout"
+  done
+  check_component LateRead "$notes/quantum-systems/late-read"
+  check_results ReturnSensor used valid reduction realized trueRecord tight spare reversal
+  check_results AccuracyFloor observed floorIff upper attained landmarks
+  check_results ReaderLimit trade withoutSignal coincide restored split
+  check_component SensorConnections "$here"
+  cat "$work/SensorConnections.log"
+fi
 echo "$checked named results checked"
