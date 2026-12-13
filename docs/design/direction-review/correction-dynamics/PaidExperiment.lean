@@ -1,3 +1,4 @@
+import ReportedStep
 import Continuations
 
 /-!
@@ -39,18 +40,6 @@ end Experiment
 
 namespace Paid
 
-/-- The source gets no extra reading of the world. Only its *actual*
-receipt can influence the distribution of the next public message at
-a given history and action. A failure to execute is terminal. -/
-structure Study (I X J O A : Type) (H : ℕ → Type) [∀ n, Fintype (H n)] where
-  initial : I → FinDist (Option (H 0))
-  start : I → H 0 → State X J
-  law : Law X J O A
-  act : ∀ n, H n → A
-  prev : ∀ n, H (n+1) → H n
-  send : ∀ n, H n → A → O → FinDist (Option (H (n+1)))
-  extendsHistory : ∀ n z a o y, (send n z a o).w (some y) ≠ 0 → prev n y = z
-
 namespace Study
 variable {I X J O A R : Type} {H : ℕ → Type} [∀ n, Fintype (H n)] [Fintype J]
   (s : Study I X J O A H)
@@ -67,9 +56,7 @@ def now (i : I) : (n : ℕ) → H n → State X J
 def experiment : Experiment I A H where
   initial := s.initial
   action := s.act
-  law n i z a := match run s.law (s.now i n z) a with
-    | none => diracDist none
-    | some (o, _) => s.send n z a o
+  law n i z a := s.channel n z (s.now i n z) a
 
 def Arrived (i : I) : (n : ℕ) → H n → Prop
   | 0, h => (s.initial i).w (some h) ≠ 0
@@ -90,7 +77,7 @@ private theorem weight (i : I) (n : ℕ) (y : H (n+1)) :
   rintro (_ | z) _ other
   · simp [Experiment.step, diracDist]
   apply mul_eq_zero_of_right
-  simp only [Experiment.step, experiment]
+  simp only [Experiment.step, experiment, channel]
   cases r : run s.law (s.now i n z) (s.act n z) with
   | none => simp [diracDist]
   | some pair =>
@@ -112,7 +99,7 @@ theorem arrivedIff (i : I) (n : ℕ) (y : H n) :
     change (s.experiment.step n i (some z)).w (some y) ≠ 0 ↔
       ∃ c, s.law x a = some c ∧ paidFor x c ∧
         (s.send n z a c.receipt).w (some y) ≠ 0 ∧ s.now i (n+1) y = post x c
-    simp only [Experiment.step, experiment]
+    simp only [Experiment.step, experiment, channel]
     constructor
     · intro h
       cases r : run s.law x a with
@@ -129,17 +116,17 @@ theorem arrivedIff (i : I) (n : ℕ) (y : H n) :
       have r := (runIff ..).mpr ⟨c, made, paid, rfl⟩
       simpa only [x, a, r] using sent
 
-def belief (n : ℕ) (z : H n) (x : State X J) :=
-  ∃ i, s.Arrived i n z ∧ s.now i n z = x
+def belief (n : ℕ) (z : H n) (u : Point X J H) :=
+  ∃ i, s.Arrived i n z ∧ Point.mk n z (s.now i n z) = u
 
 variable (word : R → List A) (goal : State X J → Prop) (depth : ℕ → ℕ)
 
-def can (n : ℕ) (i : I) (z : H n) (p : Tree A R O (depth n)) :=
-  works s.law word goal (s.now i n z) p
+def can (n : ℕ) (i : I) (z : H n) (p : Policy A R H (depth n)) :=
+  s.executes word goal ⟨n,z,s.now i n z⟩ p
 
 def stuck (n : ℕ) (z : H n) :=
-  ¬ GeneralInquiry.Ready (process s.law) (fun _ _ _ => True) (read s.law)
-    (finish s.law word goal) (depth n) (s.belief n z)
+  ¬ GeneralInquiry.Ready s.move s.certain notice
+    (s.complete word goal) (depth n) (s.belief n z)
 
 variable {c : I → I → ℝ}
 
@@ -176,12 +163,12 @@ theorem witness (cost : ∀ i j, s.experiment.Budget i j (c i j))
 the decision, tested on the same prefix policy at every horizon. -/
 theorem criterion (cost : ∀ i j, s.experiment.Budget i j (c i j))
     (live : ∀ i, s.experiment.Persists i) :
-    (∃ d : ∀ n, H n → Tree A R O (depth n), ∀ i,
+    (∃ d : ∀ n, H n → Policy A R H (depth n), ∀ i,
       Tendsto (fun n => s.experiment.givenLive i n
         (Wrong (s.can word goal depth n) (d n) i)) atTop (𝓝 0)) ↔
     ∀ i, Tendsto (fun n => s.experiment.givenLive i n
       (s.stuck word goal depth n)) atTop (𝓝 0) := by
-  letI : ∀ n, Nonempty (Tree A R O (depth n)) := fun _ => ⟨.unavailable⟩
+  letI : ∀ n, Nonempty (Policy A R H (depth n)) := fun _ => ⟨.unavailable⟩
   have eq (i : I) (n : ℕ) :
       mass (s.experiment.records i n) (s.stuck word goal depth n) =
       mass (s.experiment.records i n) (Blocked (s.can word goal depth n)) := by
