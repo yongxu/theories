@@ -132,7 +132,71 @@ def replay(trial, panel, data, side, changed, stop_rule):
     return new, drift, adaptive
 
 
+def robust(wins):
+    people = {(s,j) for s,j,_ in wins if all((s,j,c) in wins for c in BOTH)}
+    pairs = {s for s,_ in people if all((s,j) in people for j in BOTH)}
+    return people, pairs
+
+
+def next_entry(trial, lib, books):
+    """Conditional fourth entry only. No fourth stream or new outcome is generated."""
+    pc = trial.pc
+    fee = pc.PRICE + 2 * pc.CHECK
+    floors = [0] + [pc.cost(lib, 0, w, 0, False, False).need for w in (4, 6)]
+    check((fee, floors) == (792000, [0, 660000, 840000]), "entry prices")
+
+    def can_pay(row, material, extra, floor):
+        acc = trial.pair.Account(reserve=min(pc.CAP, row["left"] + extra),
+                                 stock=row["stock"] + material, steps=row["steps"])
+        acc.open_epoch(90, (), True)
+        if acc.stop or acc.reserve < pc.CHECK:
+            return False
+        acc.reserve -= pc.CHECK  # separate PC3 channel charge
+        return acc.reserve >= floor
+
+    passed = {}
+    for name, rows in books.items():
+        complete = {k: r for k, r in rows.items() if r["steps"] == 90}
+        check(len(rows) == 128 and all(r["stock"] == 0 for r in complete.values()),
+              "missing path or unspent material")
+        check(not any(can_pay(r, 0, 0, 0) for r in complete.values()), "material gate")
+        for key, row in sorted(complete.items()):
+            print("closed", name, *key, row["left"], row["stock"], row["output"] or "-")
+        pairs = robust(complete)[1]
+        low, who = min((r["left"], k) for k, r in complete.items() if k[0] in pairs)
+        print("closing", name, len(complete), "packets", sum(bool(r["output"]) for r in complete.values()),
+              "pair minimum", low, who)
+        for floor in floors:
+            target = fee + floor
+            wins = {k for k, r in complete.items() if can_pay(r, 13, 0, floor)}
+            check(wins == {k for k, r in complete.items() if r["left"] >= target}, "cash gate")
+            passed[name, target] = wins
+            people, funded = robust(wins)
+            topup = max(0, target - low)
+            for amount in ([topup, topup-1] if topup else [0]):
+                full = {k for k,r in complete.items() if can_pay(r, 13, amount, floor)}
+                check((robust(full)[1] == pairs) == (amount == topup), "top-up boundary")
+            print("entry", name, target, len(wins), len(people), len(funded), "top-up", topup)
+            if name == "combined":
+                ref = passed["stop", target]
+                print("vs stop gained", sorted(wins-ref), "lost", sorted(ref-wins))
+                prev_people, prev_pairs = robust(ref)
+                print("people gained", sorted(people-prev_people), "lost", sorted(prev_people-people))
+                print("pairs gained", sorted(funded-prev_pairs), "lost", sorted(prev_pairs-funded))
+    if "combined" in books:
+        a, b = books["stop"], books["combined"]
+        common = sorted(k for k in a if a[k]["steps"] == b[k]["steps"] == 90)
+        diff = {k: b[k]["left"] - a[k]["left"] for k in common}
+        print("changed output packets", [k for k in common if a[k]["output"] != b[k]["output"]])
+        print("balance changes", diff)
+        print("higher, equal, lower", sum(v > 0 for v in diff.values()),
+              sum(v == 0 for v in diff.values()), sum(v < 0 for v in diff.values()))
+
+
 def compare(trial, audit, stop_rule):
+    books = {"old": {}, "mean": {}}
+    if stop_rule:
+        books.update(stop={}, combined={})
     stop_wins, combined_wins, different = set(), set(), []
     lengths = []
     lib = trial.pc.archive(ROOT)
@@ -147,6 +211,9 @@ def compare(trial, audit, stop_rule):
         for side, change in product(BOTH, repeat=2):
             key = (p["seed"], side, change)
             old = audit.final(p, "joint", side, change)
+            books["old"][key] = old
+            if stop_rule:
+                books["stop"][key] = books["combined"][key] = old
             if old["steps"] == 90:
                 old_wins.add(key)
             changed = old["t"] == 60 and old.get("probe") == 8 and old["own"] and old["offer"]
@@ -155,6 +222,7 @@ def compare(trial, audit, stop_rule):
                 new, drift, adaptive = replay(trial, panel, p, side, change, stop_rule)
                 if adaptive:
                     base, combined = adaptive
+                    books["stop"][key], books["combined"][key] = adaptive
                     lengths.append((base["probe"], combined["probe"]))
                     if base["probe"] != combined["probe"] or base["move"] != combined["move"]:
                         different.append((key, lengths[-1], base["move"], combined["move"]))
@@ -179,13 +247,9 @@ def compare(trial, audit, stop_rule):
                 if old["steps"] == 90:
                     stop_wins.add(key)
                     combined_wins.add(key)
+            books["mean"][key] = new
             if new["steps"] == 90:
                 new_wins.add(key)
-
-    def robust(wins):
-        people = {(s,j) for s,j,_ in wins if all((s,j,c) in wins for c in BOTH)}
-        pairs = {s for s,_ in people if all((s,j) in people for j in BOTH)}
-        return people, pairs
 
     a,b = robust(old_wins)
     c,d = robust(new_wins)
@@ -217,6 +281,8 @@ def compare(trial, audit, stop_rule):
                 if ref != name:
                     print(name, "vs", ref, "gained", sorted(wins-baseline),
                           "lost", sorted(baseline-wins))
+
+    next_entry(trial, lib, books)
 
 
 def load_stop(folder):
