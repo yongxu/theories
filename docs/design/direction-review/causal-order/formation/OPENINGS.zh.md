@@ -17,7 +17,7 @@
 <a id="change"></a>
 ## 什么刚刚变得可做，什么仍然可做
 
-由此在[下一步的可行性](NextEvent.lean)中定义 `CanStart A n`，表示 $n \notin A$ 且存在一步推进 $A \to B$ 含 $n$。定理 `canStart_iff` 证明，在 $\prec_1$ 良基时，`CanStart A n` 成立当且仅当 $A$ 的联合边界记录中存在取值 $x$ 允许 $n$，即 $n$ 在 $A$ 处前提齐备且局部律 $R$ 在 $x$ 给出的输入下容许至少一个输出。如[记录如何推进](FRONTIER.zh.md#update)所示，这只需查看旧记录，无需预先给定 $B$。
+由此在[下一步的可行性](NextEvent.lean)中定义 `CanStart A n`，表示 $n \notin A$ 且存在一步推进 $A \to B$ 含 $n$。定理 `canStart_iff` 证明，在 $\prec_1$ 良基时，`CanStart A n` 成立当且仅当 $A$ 的联合边界记录中存在取值 $x$ 允许 $n$，即 $n$ 在 $A$ 处前提齐备且局部律 $R$ 在 $x$ 给出的输入下容许至少一个输出。如[记录如何推进](FRONTIER.zh.md#update)所示，这只需查看旧记录，无需预先给定 $B$。这里 `LiveCut` 只固定已发生的节点集，`CanStart A n` 仅对某份共同赋值作存在量化，尚未钉住这次已经实现的赋值。若要保留这份已实现的取值继续，须检查它本身是否满足 `Admits`，见[保留已经发生的事实](SOURCE-CHANGE.zh.md#now)。
 
 从包含序本身看，定理 `canStart_iff_compatible` 表明 `CanStart A n` 等价于 $n$ 在 $A$ 处前提齐备且存在包含 $A$ 的可实现过去 $Y$ 含 $n$。由此立得包含序上的凸性 `canStart_between`。若 $A \subseteq B \subseteq C$ 均为可实现过去，且 `CanStart A n` 与 `CanStart C n` 同成立，则必有 `CanStart B n`。原因在于 $n$ 的前提已在 $A \subseteq B$ 内备齐，而 `CanStart C n` 保证 $n \notin C$（故 $n \notin B$）并给出含 $n$ 的上界 $Y \supseteq C \supseteq B$。在这一固定候选图 $D$ 与局部律 $R$ 下，每个节点只对应同一发生，沿任意一条递增的可实现过去链，一个节点刚变得可做真正意味着它在更早的链节上尚未可做，而可行性一旦在某步丢失，便无法在更大的切口处复得。
 

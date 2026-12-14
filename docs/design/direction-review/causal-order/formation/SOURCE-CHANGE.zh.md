@@ -9,7 +9,7 @@ $$
 X \subseteq \operatorname{Reach}(R), \qquad \forall a \in \operatorname{En}(R),\ \forall g \in X^{P_a},\ \exists w \in X,\ R_a(g, w).
 $$
 
-其中 $\operatorname{Reach}(R)$ 是全部良基树产出值的并，$\operatorname{En}(R)$ 是可作某棵可行树之根的活动集。封闭只要求选出一个组内输出，不要求含全部输出或 $X$ 有限，无可行起点时 $X$ 可空。其反面只断言存在至少一处开启，其中某个 $p$ 在一切合法运行下皆换不成，不断言处处或对全部 $p$ 失败。
+其中 $\operatorname{Reach}(R)$ 是全部良基树产出值的并，$\operatorname{En}(R)$ 是可作某棵可行树之根的活动集。封闭只要求选出一个组内输出，不要求含全部输出或 $X$ 有限，无可行起点时 $X$ 可空。其反面只断言存在至少一处开启，其中某个 $p$ 在一切合法运行下皆换不成，不断言处处或对全部 $p$ 失败，何时[所有旧来源都换不上](ESSENTIAL.zh.md#start)见另篇。
 
 <a id="opening"></a>
 ## 刚可开始与两种换源
@@ -19,6 +19,19 @@ $$
 对照[怎样首次开始](OPENINGS.zh.md#change)，[单步开启](OpeningUse.lean)要求在 $U^+(a, s)$ 的切口偏序中存在添入 $n$ 的覆盖推进 $A \to B$，使 $p \in A$、$B$ 恰含全部旧节点，且 $\star$ 在 $B$ 可开始而在 $A$ 尚不能。`opensAfter_iff` 证得，对良基 $U$ 这充要于 $n$ 在 $U$ 中极大（$\forall m,\, \neg(n \prec_1 m)$）、$p \neq n$、$s$ 至少一口读 $n$ 且 $U^+(a, s)$ 可行。正向由 $A$ 向下闭合得极大性，由 $p \in A \not\ni n$ 得 $p \neq n$，由刚可开始得 $n \prec_1 \star$，由 $\star$ 可在 $B$ 开始得整图可行。反向从全图切口依次剥去极大元 $\star$ 与 $n$。
 
 记 $s[n \mapsto p]$ 把读 $n$ 的口改向 $p$，余口不动，改线图记为 $E = U^+(a, s[n \mapsto p])$。在[改接效应](RedirectEffect.lean)中，锁定运行的换源失败（`FixedChange`）指存在良基开启 $(U, n, p, a, s)$ 与 $U$ 的固定合法运行 $x$，使 $a$ 按 $x \circ s$ 有输出而按 $x \circ s[n \mapsto p]$ 无输出。重选仍失败（`RobustChange`）指存在同类开启使 $E$ 重选全部合法运行后仍不可行，显然蕴含前者。按[同一段过去在两种接线下的切口](InputCuts.lean)，$B$ 与改线后保留 $n$ 的旧节点切口 $B'$ 的边界元组皆由 $U$ 的合法运行限制而来，于是 `fixedChange_iff_cut` 将前者化为同一份运行 $x$ 在 $B$ 允许 $\star$ 而在 $B'$ 拒绝 $\star$（不预设观测日志），`robustChange_iff_cut` 将后者化为 $\star$ 在 $B'$ 不可开始。
+
+<a id="now"></a>
+## 保留已经发生的事实，此刻还能换吗？
+
+对一次具体开启，旧图 $U$（节点集 $M$）已含极大节点 $n$，目标 $a$ 尚未执行。此处旧点仅指 $A = M \setminus \{n\}$ 中的节点，删去 $n$ 只是为了检验开启之前的反事实。固定旧点 $p \in A$、改接接线 $u = s[n \mapsto p]$、局部律 $R$ 与一次实际合法运行 $x \in \operatorname{Runs}(U, R)$，目标能否接上分出三个层级。最严格一层锁定实际运行 $x$，按[旧节点切口](InputCuts.lean)的 `before_admits_iff`，即检验 $x$ 的前沿取值是否容许新节点。中间一层保留 $n$ 但允许在整张旧图 $U$ 上重选全部取值，对应 `(U.extend a u).Feasible` 与 `canStart_before_iff`。最宽松一层只在 $A = M \setminus \{n\}$ 上重选合法赋值（记全体此类赋值为 $\operatorname{Runs}(A, R)$），连 $n$ 这一步的局部律也不再约束旧点取值，对应[发生前的改接](PriorChange.lean)的 `PriorAvailable`。
+
+$$
+\bigl(\exists w,\ R_a(x \circ u, w)\bigr) \ \Longrightarrow\ \bigl(\exists y \in \operatorname{Runs}(U, R),\ \exists w,\ R_a(y \circ u, w)\bigr) \ \Longrightarrow\ \bigl(\exists y \in \operatorname{Runs}(A, R),\ \exists w,\ R_a(y \circ u, w)\bigr).
+$$
+
+在 $x \in \operatorname{Runs}(U, R)$ 下，固定 $p$ 的成功性按此顺序单向蕴含（分别取 $y = x$ 与限制到 $A$），两级逆向一般皆不成立，各有反证，也不可断言同一见证对一切旧点同时给出两级分离。第一级逆向（保留 $n$ 重选成功而锁定 $x$ 失败）可由[旧来源边界](EssentialLimit.lean)的 `exists_fixed_not_essential` 见证。只要签名有良基起点与至少一输入位置，就存在非确定律与一次合法成功运行 $x$，锁住 $x$ 则所有旧点都不能替，允许重选过去则每个旧点都能替。证明取仅接受全 $\mathrm{false}$ 输入而输出任选的布尔律，旧点全取 $\mathrm{true}$、$n$ 取 $\mathrm{false}$ 堵死 $x$ 下全部换源，全 $\mathrm{false}$ 赋值虽能重做整张过去图，却改掉了这次成功运行用来比较的旧值。第二级逆向（只在 $A$ 上重选成功而保留 $n$ 重选失败）的充要条件见[两步不能共用一次赋值](#prior)。研究者能在模型里另配赋值，既不说明现实中总能重选，也不等于行动者能回写过去，改线图可行不能当作保留旧事实仍可换源。
+
+反过来，若成功的重选 $y$ 在 $u$ 的每一实际输入源都与 $x$ 同值，则两次局部输入相同，$x$ 也可行。所以每份使改接成功的重选，若本次改接失败，至少改动了接线 $u$ 实际读取的一个旧值。特别在良基图与确定律下，[单步延拓与唯一性](NextWiring.lean)的 `runs_unique_of_determinate` 保证合法运行唯一，故 $y = x$，前两类检验随之重合（跨见证见[改接效应](RedirectEffect.lean)的 `robustChange_iff_fixed`），与第三层的重合见下节，但确定律这一充分条件并不必要。若只固定部分观测，须对与记录相容的赋值另给量词，而这类量词仍只刻画规则相容性，尚不能推出谁能看见、被允许改或来得及改。
 
 <a id="prior"></a>
 ## 发生之前已经换不得吗？
