@@ -1,6 +1,6 @@
 # 哪些过去必须记住？怎样从局部变化认出一步？
 
-[从一步到事件和换序](../../CAUSAL-UNFOLDING-2026-12-14.zh.md#start) · [有限检验、可能与能保证](ANSWERS.zh.md#finite) · [能否凭读数选出行动](ANSWERS.zh.md#act) · [还要保住换序时](QUOTIENTS.zh.md#steps) · [完整历史树](QUOTIENTS.zh.md#tree)
+[先从组合本身推区别](../formation/README.zh.md#start) · [从一步到事件和换序](../../CAUSAL-UNFOLDING-2026-12-14.zh.md#start) · [有限检验、可能与能保证](ANSWERS.zh.md#finite) · [能否凭读数选出行动](ANSWERS.zh.md#act) · [还要保住换序时](QUOTIENTS.zh.md#steps) · [完整历史树](QUOTIENTS.zh.md#tree)
 
 <a id="start"></a>
 把两段经历记成同一个状态，究竟会答错哪一个问题？把一条边删去，又会漏掉哪一种后果？
@@ -98,9 +98,9 @@ $$D(P) = \bigcup_{y \in P} D([y]).$$
 
 [要求合并后保住换序](QUOTIENTS.zh.md#coarsest)与[要凭读数选择动作](ANSWERS.zh.md#act)又各有额外条件。
 
-至此推出了相对于这些问题的有效状态、图与有根无环图的界限，以及不可省的覆盖边。推导仍借用了可比较的经历 $H$、可直接分辨的后果、局部回答，以及哪些规则允许接续。这些条件本身如何在相互作用中形成，仍待推导。
+至此推出了相对于这些问题的有效状态、图与有根无环图的界限，以及不可省的覆盖边。推导仍借用了可比较的经历 $H$、可直接分辨的后果、局部回答，以及哪些规则允许接续。当仅以能否形成后续为后果时，直接问题可以留空，以同一局部关系生成的可用材料填入单孔框架作为局部接续，接入本层询问推出的有效状态恰与组合层按单孔替换同答所得的状态一致，详见[无原子问题的接续](../formation/README.zh.md#order)（`same_iff_equiv`）。一般的直接读数、活动种类与输入位置从何而来，仍然开放。
 
-以下聚焦命令经[复核脚本](../check.py)核验全部证明与分层依赖。
+以下聚焦命令经[复核脚本](../check.py)只核验原历史层的全部证明与分层依赖。
 
 ```sh
 python3 -B docs/design/direction-review/causal-order/check.py --history
