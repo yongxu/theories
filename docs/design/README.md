@@ -2,6 +2,8 @@
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
 
+[一次变化，为谁留下了哪些还能走的路？](direction-review/continuation/README.zh.md#core) · 2026-12-15 · 用同一项替换检验，接通生成、可行后续、选择记录与共同改向。
+
 [全图盘点与返工依据](direction-review/FULL-MAP-2026-12-14.zh.md) · 2026-12-14 · [在原过程里检查表决与到期](direction-review/rework/BrakeReview.lean)
 
 [Alignment 的边界与生生不息的边界](direction-review/ALIGNMENT-2026-12-14.zh.md) · 2026-12-14 原问、回答全文与 Ren 的确认 · [旧成果与十项缺口](direction-review/ALIGNMENT-REVIEW-2026-12-14.zh.md) · [下一步](direction-review/ROADMAP-2026-12-12.zh.md#alignment)

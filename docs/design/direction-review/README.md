@@ -1,5 +1,7 @@
 # 一场变化怎样产生能理解并改变它的结构
 
+**[一次变化，为谁留下了哪些还能走的路？](continuation/README.zh.md)**　用[同一个比较](continuation/README.zh.md#core)追问哪些产物能彼此替换，哪些区别一旦漏掉就解释不了改选。再让受影响的人各自凭手里的证据行动，查[哪些票会凑成误判](continuation/README.zh.md#joint)，[下一位还来不来得及纠正](continuation/README.zh.md#turn)。
+
 **[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　中介退出前作用一次，远端的一位和另一位知情者终于可以合力改变行动。重复同一步，机会反而消失。[从分化到实际改向](joint-redirection/README.zh.md#joined)，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md) · [撤去旧用途之后](formation-of-concern/OLD-USE.zh.md)
 
 **[全图盘点](FULL-MAP-2026-12-14.zh.md#ren) · [Gemini Neon 团队交接与返工次序](rework/README.zh.md)**　先查哪些能力被预先写进了模型。[正门槛的紧急刹车](FULL-MAP-2026-12-14.zh.md#brake)能到期，却没有一条启用后能靠表决撤销的路径。

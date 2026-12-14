@@ -4,7 +4,7 @@
 
 [English](KERNEL.md) · [首页](../README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [检验](../empirical/TESTS.zh.md)
 
-*四柱沿用作定理索引。当前问题与具体构造见[研究入口](design/direction-review/README.md)。*
+*四柱沿用作定理索引。当前问题与具体构造见[研究入口](design/direction-review/README.md)。从一项比较读起，见[怎样由可行后续接到共同改向](design/direction-review/continuation/README.zh.md#core)。*
 
 *一动四柱版（2026 年 12 月 7 日，约 15–20 分钟读完），于 2026 年 12 月 11 日 v1.0 切仓后对齐 Lean 4 主干 `formal/Dao`。现行定理总图、分层图与确切前提见 [`formal/README.md`](../formal/README.md) §2–§4；切仓前的模块总索引与 12 月 7 日历史原文归档于 KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`) 与 KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)。*
 
