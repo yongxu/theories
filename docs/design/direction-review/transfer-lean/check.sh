@@ -2,11 +2,11 @@
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
 usage() {
-  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials|--diagrams [FILE.lean]]" >&2
+  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials|--diagrams|--assays [FILE.lean]]" >&2
   exit 2
 }
 consumer=
-if (( $# == 2 )) && [[ ( $1 == --materials || $1 == --diagrams ) && -f $2 ]]; then
+if (( $# == 2 )) && [[ ( $1 == --materials || $1 == --diagrams || $1 == --assays ) && -f $2 ]]; then
   case $2 in
     /*) consumer=$2 ;;
     *) consumer="$PWD/$2" ;;
@@ -15,7 +15,7 @@ elif (( $# > 1 )); then
   usage
 fi
 case ${1:-} in
-  ""|--possibility|--ends|--concern|--routes|--materials|--diagrams) ;;
+  ""|--possibility|--ends|--concern|--routes|--materials|--diagrams|--assays) ;;
   *) usage ;;
 esac
 src=$(cd "$(dirname "$0")" && pwd)
@@ -25,7 +25,7 @@ out=$(mktemp -d "${TMPDIR:-/tmp}/common-reading.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_NUM_THREADS=1
 # These slices compile only their own prerequisites against Lean.
-if [[ ${1:-} == --materials || ${1:-} == --diagrams ]]; then
+if [[ ${1:-} == --materials || ${1:-} == --diagrams || ${1:-} == --assays ]]; then
   export LEAN_PATH="$out"
 else
   ./lakew build Dao.Core
@@ -92,6 +92,7 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+StrictRecord.recorded ProbeCount.length
 DiagramEvidence.pool DiagramEvidence.fullIff DiagramEvidence.partIff DiagramEvidence.basis
 DiagramEvidence.reduce ProbeBank.unions IsolatingRun.collective IsolatingRun.unit
 RenewalLaw.finitePorts RenewalLaw.deterministic RenewalLaw.stored RenewalLaw.produced
@@ -179,6 +180,8 @@ FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend Fi
 FieldLimit.certIff FieldLimit.missed
 """.split())
 classical = set("""
+StrictRecord GateReading FlightUse AssaySize ProbeCount Reinforcement FlightCount Reopening
+EffectReading FlightEnds DelayEffect ReadAssay
 DiagramEvidence DiagramMatch ProbeBank IsolatingRun RenewalLaw UseLine RenewalProfile
 RecordLimit RecordCompletion Transcript SingleCompletion FailureCover CommonBasis CommonUse
 RenewalColumns RenewalLimit RenewalEvidence MixedUse
@@ -196,6 +199,10 @@ PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax
 RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
 """.split())
 standard = set("""
+FlightUse.balance AssaySize.readout Reinforcement.bound Reinforcement.line Reinforcement.reach
+Reinforcement.localLaw Reinforcement.universal FlightCount.step FlightCount.replay
+FlightCount.formed FlightCount.law FlightCount.access EffectReading.present DelayEffect.rights
+ReadAssay.represents ReadAssay.accepted ReadAssay.measured
 UseLine.validAt UseLine.unbounded
 BinaryEvidence.positive BinaryEvidence.negative SmallCover.count SmallCover.smallList
 SmallCover.rows DisjointAssembly.meanings DisjointAssembly.possible DisjointAssembly.height
@@ -260,6 +267,21 @@ choices() {
   verify ChoiceTests CommonTest BinaryEvidence SmallCover
 }
 
+assays() (
+  out="$out/assays"
+  mkdir "$out"
+  export LEAN_PATH="$out:$LEAN_PATH"
+  for m in Encounter Joint Evidence Collision Pairing Faces Control OldUse ReturnPath \
+      FirstReturn Attainment TransferTest SplitChannels Reordered BothReturns Strength UseTransfer; do
+    compile "$base/formation-of-concern" "$m"
+  done
+  verify StrictRecord GateReading FlightUse AssaySize ProbeCount Reinforcement FlightCount \
+    Reopening EffectReading FlightEnds DelayEffect ReadAssay
+  if [[ -n $consumer ]]; then
+    lean -j1 -DwarningAsError=true "$consumer"
+  fi
+)
+
 diagrams() (
   out="$out/diagrams"
   mkdir "$out"
@@ -305,11 +327,16 @@ materials() (
     lean -j1 -DwarningAsError=true "$consumer"
   fi
 )
-if [[ ${1:-} == --materials || ${1:-} == --diagrams ]]; then
+if [[ ${1:-} == --materials || ${1:-} == --diagrams || ${1:-} == --assays ]]; then
   compile "$base/causal-order" OrderBasis
   compile "$base/formation-of-concern" Choice
   verify EvidenceClosure Coverage SignedChoices ConcernTransfer FiniteEvidence \
     GoalLanguage
+  if [[ $1 == --assays ]]; then
+    verify ChoiceTests CommonTest
+    assays
+    exit 0
+  fi
   choices
   if [[ $1 == --materials ]]; then
     verify ComparisonTable
@@ -395,6 +422,7 @@ routes
 choices
 materials
 diagrams
+assays
 
 for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
   compile "$base/learning-seed" "$m"
