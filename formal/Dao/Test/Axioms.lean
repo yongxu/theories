@@ -7,8 +7,8 @@ import Dao.Alignment
 /-!
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
-Enforces the `0`-axiom `Init`-only contract across all `40` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `39` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
+Enforces the `0`-axiom `Init`-only contract across all `41` zero-axiom `Dao.Core*` modules
+(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
 `zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
 `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
@@ -17,7 +17,7 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    `Boundaries`, `SituationOperator`, `SurgicalIntervention`, `GroupFactorization`, `ScaleUnit`,
    `CoproductAndCovering`, `CausalPosetAndFeedback`, `DifferentialRing`, `CompoundDynamics`,
    `AttentionAndCompression`, `IntersubjectiveField`, `ImpermanentBecoming`, `AdaptiveHorizons`, `Witnesses`,
-   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
+   `CausalCompression`, `JointKernel`, `Unit`, `LandedCatch`, `MarginTransfer`, `MacroUnit`, `LivingUnit`, `LosableUnit`, `FiniteLog`, `TimeEnvelope`, `StorageEscape`, `Continuation`, `Guarantee`, `Handoff`, `CommonReading`, `LocalDependence`, `LocalRegeneration`, `RepairEvidence`, `ProbeCycle`, `Completion`), every analysis module
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
@@ -1004,6 +1004,61 @@ namespace Dao.Test.Axioms
 
 /-- info: 'Dao.Core.Handoff.sensorSeparation' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Core.Handoff.sensorSeparation
+
+-- `Dao.Core.CommonReading` (`0`-axiom `Init`-only)
+/-- info: 'Dao.Core.CommonReading.sharedFactIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.sharedFactIff
+
+/-- info: 'Dao.Core.CommonReading.linkedIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.linkedIff
+
+/-- info: 'Dao.Core.CommonReading.forced' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.forced
+
+/-- info: 'Dao.Core.CommonReading.freePairing' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.freePairing
+
+/-- info: 'Dao.Core.CommonReading.oneAtATime' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.oneAtATime
+
+/-- info: 'Dao.Core.CommonReading.linkedMap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.linkedMap
+
+/-- info: 'Dao.Core.CommonReading.nextPair' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.nextPair
+
+/-- info: 'Dao.Core.CommonReading.joins' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.joins
+
+/-- info: 'Dao.Core.CommonReading.retained' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.retained
+
+/-- info: 'Dao.Core.CommonReading.extendsAgreement' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.extendsAgreement
+
+/-- info: 'Dao.Core.CommonReading.completeIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.completeIff
+
+/-- info: 'Dao.Core.CommonReading.independent' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.independent
+
+/-- info: 'Dao.Core.CommonReading.linkedOfCode' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.linkedOfCode
+
+/-- info: 'Dao.Core.CommonReading.codeIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.codeIff
+
+/-- info: 'Dao.Core.CommonReading.necessary' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.necessary
+
+/-- info: 'Dao.Core.CommonReading.realizedIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.realizedIff
+
+/-- info: 'Dao.Core.CommonReading.optimal' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.optimal
+
+/-- info: 'Dao.Core.CommonReading.separatesAll' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Core.CommonReading.separatesAll
 
 -- `Dao.Core.LocalDependence` (`0`-axiom `Init`-only)
 /-- info: 'Dao.Core.LocalDependence.Local.comp' does not depend on any axioms -/
@@ -2206,6 +2261,7 @@ run_cmd do
     `Dao.Core.Continuation,
     `Dao.Core.Guarantee,
     `Dao.Core.Handoff,
+    `Dao.Core.CommonReading,
     `Dao.Core.LocalDependence,
     `Dao.Core.LocalRegeneration,
     `Dao.Core.RepairEvidence,

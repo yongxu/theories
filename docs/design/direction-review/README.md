@@ -76,6 +76,8 @@ $$
 
 若每处各有办法，交集却是空的，就查哪条消息能及时分开它们。若有一处连知道全部事实也无解，就得改行动、供给或要求。即使每两方都能谈妥，[三方也可能没有共同办法](learned-review/READINGS.zh.md)。
 
+**[同是读到 2，该回到 0 还是 4？](transfer-lean/COMMON.zh.md)** 两段经历各有解，候选动作和当下报告全相同。沿一次真实接触，查清两边各凭自己的记录能认出什么，[漏掉一读](transfer-lean/COMMON.zh.md#event)会损失什么，以及[原来的来源离开后怎样选出一次纠正](transfer-lean/COMMON.zh.md#act)。
+
 **[改过的目的为什么又会回来？](learning-renewal/LATER-CHOICE.zh.md)** 反馈使出席成了追求的目的。改变反馈以后，旧解释失效，原先的信号还能回答另一个问题。另一次交接里，预测装置已经退去，[留下的组合](learning-renewal/LATER-CHOICE.zh.md#terms)能让另一项活动提出腾出输入的办法。
 
 [形式主干的 `Response`](../../../formal/Dao/Core/Observation.lean#L803) 要求给出一条规则，替每份记录选好一种做法。若从每个成功动作都能读回某个值，又能用这个值造出成功动作，记录够用就等价于能从记录还原这个值。下表中的值和后果都要在原题里证明。
