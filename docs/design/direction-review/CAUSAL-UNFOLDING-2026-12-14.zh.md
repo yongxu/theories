@@ -4,6 +4,8 @@
 
 单次记录按时间排开总是一条线，只能告诉我们哪一步写在前面。要说事件 $e$ 是 $f$ 的必要前提，得看所有可达状态，凡发生 $f$ 都已有 $e$。这里连 $e$、$f$ 都不预先编号，先问何时能从一步变化本身认出它们。当且仅当可达部分的一步和可达关系满足下文四条条件时，原状态与一步能如实表示为有限事件累积。
 
+[若连状态和一步也未给定](causal-order/history/README.zh.md#start)，可先看上游如何从原始经历上的反复提问导出状态类、可达序与最小一步。
+
 <a id="ren"></a>
 ## Ren 确认的方向
 
@@ -18,6 +20,10 @@
 > 不要从具体例子的证明，直接就延伸至普遍，思考也不要在这些小例子上，求真，用数学，形式化的方法，建立在普遍之下，而不是这种还原过的例子从新拿过来影响我们普遍规律的证明
 
 先前工作偷借了动作和次数，又把应用里的干预当成一般方向。现在直接检验原关系的充要条件，旧证据移入下游[条件应用记录](revisable-learning/APPLICATIONS.zh.md#start)，不能凭成功个案挑选一般假设。
+
+往更上游追问状态和一步本身从何而来时，Ren 进一步明确了这一方法。
+
+> 从原问出发，寻找一般结构，证明成立条件与边界，再让具体情形成为它的推论
 
 <a id="start"></a>
 ## 一步变化何时能读作事件累积？
@@ -86,14 +92,16 @@
 
 [发生计数桥](causal-order/labeled/Occurrences.lean)只取真实可能发生的动作与次数 `Occ` 并逐轨迹计数（`Tracks`）。[带标记的对应](causal-order/labeled/Comparison.lean)证出 `Faithful` 推出 `Uniform`，第三层即 `full_occurrences_iff_spells_and_faithful`。即便非 `Full`，只要保持每段实际轨迹的计数，序即 `Necessary`（`prec_iff_necessary`）。计数并非任意无标签表示的要求。
 
-[校验脚本](causal-order/check.py)默认运行 `python3 -B docs/design/direction-review/causal-order/check.py`，只查一般层，外部只依赖 `Init` 与 `CausalEventNet` 所在模块。加 `--labels` 另查通用标号与对应，均查编译产物直接依赖，不导入应用。
+[校验脚本](causal-order/check.py)默认运行 `python3 -B docs/design/direction-review/causal-order/check.py`，只查一般层，外部只依赖 `Init` 与 `CausalEventNet` 所在模块。加 `--labels` 另查通用标号与对应，加 `--history` 另查上游历史提问与导出层，均查编译产物直接依赖，不导入应用。
 
 <a id="plan"></a>
-## 接下来真正待解的是什么？
+## 连状态和一步也还没给定，能从哪里开始？
 
-给定可以施加的干预与要读取的后果，哪些过去差异必须留下？对给定的确定操作和提问，[Continuation](../../../formal/Dao/Core/Continuation.lean)的 `sameIffBestSound` 已证出，任意有限次后续同答就是保持当下同答且对同步一步封闭的最大关系。
+这一层不再预先给定状态与一步，但仍给定原始经历空间 $H$、当前直接读数，以及把后果目标变回当前问题的局部规则。沿直接读数与局部规则反复提问，就会强迫出不可合并的历史区别，最粗同答等价总存在。旧证 [Continuation](../../../formal/Dao/Core/Continuation.lean) 里的确定性有限后续同答，如今成为它的推论。
 
-**待证**的部分从有分叉、某些操作有时不被许可的情形开始。第一步分别规定怎样匹配后续，区分「存在一条」「每一条」「某一方能保证」三种提问。第二步检验由此认作等价的经历合并后，原有的一步和换序关系还能否保留。若不能，第三步再问有没有满足这些要求的最粗历史细化，在哪种意义下唯一。
+取定允许接续的局部规则。若这些规则都不肯定空目标，[全部符合局部肯定的图](causal-order/history/README.zh.md#family)合在一起，就能精确回答哪些后果可以导出。每张图各能到达目标里的某一类时，能否找到目标里同一个类，让每张图都能到达？对所有可问目标、所有出发点都做得到，恰好就能[只用一张图](causal-order/history/README.zh.md#graph)。要得到有根 DAG，还须从起点能触及全部状态，并由可达回答区分不同状态。[最小一步的存在](causal-order/history/README.zh.md#step)另需任意可比两态间都有有限覆盖链。若直接读数处处不变，只问允许零步的可达性，连第一个区别也生不出来。
+
+此外也已分清，知道各处各有办法，和[凭同一读数就能选出共同办法](causal-order/history/ANSWERS.zh.md#act)是两回事。若还要求保持原始换序，互不相容的合并方案会让[最粗合格商未必存在](causal-order/history/QUOTIENTS.zh.md#coarsest)。至此，最早未解的前提落到当前直接读数、提出问题的方式与局部规则的来源，它们尚未从一般相互作用中推出。
 
 <a id="landing"></a>
 ## 既有例证与独立研究入口
