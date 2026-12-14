@@ -71,7 +71,7 @@ private theorem openPorts_subsingleton {P : S → Type u}
   | none => nomatch i
   | some a => exact hsub a i j
 
-private theorem finitePorts_of_subsingleton {P : S → Type u}
+theorem finitePorts_of_subsingleton {P : S → Type u}
     (hsub : ∀ a (i j : P a), i = j) : FinitePorts P := by
   intro a
   by_cases hne : Nonempty (P a)

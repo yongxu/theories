@@ -261,8 +261,7 @@ theorem exists_splice_of_tree {N : Type u} (D : Diagram (OpenPorts P) N)
   exact (U.feasible_splice D R).trans (mayUse_congr D (hUout V R))
 
 /-- Splicing two finitely covered diagrams yields a finitely covered node set
-`Sum M (Diagram.Body D)` (without assuming `M` or `N` nonempty, nor asserting `Rooted`
-or `NoSharing` for the splice). -/
+`Sum M (Diagram.Body D)`. This assertion concerns only finiteness. -/
 theorem Diagram.covered_splice {M N : Type u} (U : Diagram P M) (D : Diagram (OpenPorts P) N)
     (hU : Covered (fun _ : M => True)) (hD : Covered (fun _ : N => True)) :
     Covered (fun _ : Sum M (Diagram.Body D) => True) := by

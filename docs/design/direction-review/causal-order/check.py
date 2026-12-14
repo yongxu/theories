@@ -72,9 +72,13 @@ FORMATION_LOCAL_IMPORTS = {
     "RootedUse": ("DiagonalGraph", "TreeDiagram"),
     "SharpCut": ("Impact", "Propagation", "TreeDiagram", "FiniteImpact"),
     "UniformTests": ("Locality", "TreeDiagram"),
+    "OnePort": ("FinitePart", "Unbounded"),
+    "SmallDiagram": ("RootedUse", "FirstLoss"),
+    "PortFork": ("SmallDiagram",),
+    "FiniteUse": ("OnePort", "PortFork", "FiniteImpact"),
 }
 FORMATION_LOCAL = tuple(FORMATION_LOCAL_IMPORTS)
-FORMATION_BRIDGES = ("Resumption", "FormationOrder")
+FORMATION_BRIDGES = ("Resumption", "FormationOrder", "SharedHistory")
 FORMATION = (
     *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
     *FORMATION_JOINT, *FORMATION_LOCAL, *FORMATION_BRIDGES,
@@ -149,6 +153,7 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             ),
             (("Resumption",), ("Init", "Material", "Matching", "FiniteTests", "Derivation")),
             (("FormationOrder",), ("Init", "Resumption", "LocalOrder")),
+            (("SharedHistory",), ("Init", "Resumption", "FiniteUse")),
         ))
 
     return core, plan, layers
