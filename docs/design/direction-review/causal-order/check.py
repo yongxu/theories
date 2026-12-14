@@ -104,12 +104,21 @@ FORMATION_LOCAL_IMPORTS = {
     "RunSelection": ("Catalogue", "OpenInputs"),
     "CutSelection": ("Frontier", "JointProduct", "RunSelection"),
     "CutDemand": ("Frontier",),
+    "NextWiring": ("Network",),
+    "SourceChange": ("Offers",),
+    "RedirectEffect": ("NextWiring", "SourceChange"),
+    "GeneratedChange": ("RedirectEffect", "Catalogue"),
+    "ChangeBoundary": ("GeneratedChange", "Height", "InfiniteIndex", "PortBoundary"),
+    "JointChange": ("GeneratedChange",),
+    "EnabledWiring": ("JointChange",),
 }
 FORMATION_LOCAL = tuple(FORMATION_LOCAL_IMPORTS)
 FORMATION_BRIDGES = (
     "Resumption", "FormationOrder", "SharedHistory", "HistoryUse", "Retention", "Incremental",
     "CutOrder", "NextEvent", "CutExchange", "Openings", "OpeningPaths", "OpeningLimit",
-    "JointSquare", "CutEvents",
+    "JointSquare", "CutEvents", "OpeningUse", "FiniteWiring", "ValueClosure",
+    "ClosureBoundary", "FiniteOpening", "InputCuts", "PriorChange",
+    "RewiredCuts", "FinitePrior", "PortConflict", "JointFailure",
 )
 FORMATION = (
     *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
@@ -197,6 +206,17 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (("OpeningLimit",), ("Init", "OpeningPaths", "InfiniteIndex", "PortBoundary")),
             (("JointSquare",), ("Init", "NextEvent", "CutSelection", "SquareEvents")),
             (("CutEvents",), ("Init", "OpeningPaths", "Reachable", "SquareEvents")),
+            (("OpeningUse",), ("Init", "Openings", "RedirectEffect")),
+            (("FiniteWiring",), ("Init", "EnabledWiring", "NextEvent")),
+            (("ValueClosure",), ("Init", "FiniteWiring", "FiniteChoice", "FiniteRange")),
+            (("ClosureBoundary",), ("Init", "ValueClosure", "ChangeBoundary")),
+            (("FiniteOpening",), ("Init", "OpeningUse", "ValueClosure")),
+            (("InputCuts",), ("Init", "OpeningUse")),
+            (("PriorChange",), ("Init", "OpeningUse", "GeneratedChange")),
+            (("RewiredCuts",), ("Init", "PriorChange", "InputCuts")),
+            (("FinitePrior",), ("Init", "PriorChange", "FiniteOpening", "CutEvents")),
+            (("PortConflict",), ("Init", "PriorChange", "FiniteRange", "PortBoundary")),
+            (("JointFailure",), ("Init", "ValueClosure", "PortConflict")),
         ))
 
     return core, plan, layers

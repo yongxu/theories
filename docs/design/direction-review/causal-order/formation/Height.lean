@@ -102,6 +102,17 @@ private theorem least_nat {Q : Nat → Prop} {n : Nat} (h : Q n) :
       exact ih k hkn hqk
     · exact ⟨n, hn, fun k hqk => Nat.le_of_not_lt fun hkn => hlt ⟨k, hkn, hqk⟩⟩
 
+/-- `law P` produces an output for constructor `a` and port inputs `g` if and only if
+the input values `(g i).down` admit a strict natural upper bound `n`. -/
+theorem law_output_iff (P : S → Type u) (a : S) (g : P a → ULift.{u} Nat) :
+    (∃ w, law P a g w) ↔ ∃ n : Nat, ∀ i, (g i).down < n := by
+  constructor
+  · rintro ⟨w, hw⟩
+    exact ⟨w.down, hw.1⟩
+  · rintro ⟨n, hn⟩
+    rcases least_nat (Q := fun k => ∀ i : P a, (g i).down < k) (n := n) hn with ⟨w, hw, hmin⟩
+    exact ⟨ULift.up w, ⟨hw, hmin⟩⟩
+
 private theorem atMost_node_iff {a : S} {f : P a → Tree P} {n : Nat} :
     AtMost n (.node a f) ↔ ∀ i, ∃ m, m < n ∧ AtMost m (f i) := by
   cases n with

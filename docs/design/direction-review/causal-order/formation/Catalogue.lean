@@ -100,21 +100,31 @@ prerequisite relation of `catalogue o` is well-founded. -/
 theorem catalogue_wf {R : Law P V} (o : Certificate R) : WellFounded (catalogue o).Earlier :=
   (catalogue o).unfolds_iff.mp ⟨fun c => certAtTree c.2, catalogue_unfolds o⟩
 
-/-- Every well-founded diagram feasible under `R` maps homomorphically into `catalogue o`
-by recursively assembling the `R`-witness at each node along `hw`. -/
-theorem mapsTo_catalogue {R : Law P V} (o : Certificate R) (D : Diagram P N)
-    (hw : WellFounded D.Earlier) (h : D.Feasible R) : D.MapsTo (catalogue o) := by
-  rcases h with ⟨v, hv⟩
-  let step : ∀ n, (∀ m, D.Earlier m n → CertAt R (v m)) → CertAt R (v n) :=
+/-- Every `R`-run `x` on a well-founded diagram `D` lifts to a certificate assignment
+`f : N → Certificate R` projecting back to `x` pointwise and forming a wiring morphism
+into `catalogue o` for every root choice `o`. -/
+theorem lift_to_catalogue {R : Law P V} (D : Diagram P N) (hw : WellFounded D.Earlier)
+    {x : N → V} (hx : D.Runs R x) :
+    ∃ f : N → Certificate R, (∀ n, (f n).1 = x n) ∧
+      ∀ o : Certificate R, D.Runs (catalogue o).incidence f := by
+  let step : ∀ n, (∀ m, D.Earlier m n → CertAt R (x m)) → CertAt R (x n) :=
     fun n rec =>
-      .mk (D.op n) (fun i => v (D.src n i)) (v n) (hv n)
+      .mk (D.op n) (fun i => x (D.src n i)) (x n) (hx n)
         (fun i => rec (D.src n i) ⟨i, rfl⟩)
-  let c : ∀ n, CertAt R (v n) := hw.fix step
-  refine ⟨fun n => ⟨v n, c n⟩, fun n => ?_⟩
+  let c : ∀ n, CertAt R (x n) := hw.fix step
+  refine ⟨fun n => ⟨x n, c n⟩, fun _ => rfl, fun _ n => ?_⟩
   have hn : c n = step n (fun m _ => c m) := WellFounded.fix_eq hw step n
   exact (congrArg
-    (fun z : CertAt R (v n) => (⟨certAtOp z, certAtSrc z⟩ : Σ b, P b → Certificate R))
+    (fun z : CertAt R (x n) => (⟨certAtOp z, certAtSrc z⟩ : Σ b, P b → Certificate R))
     hn).symm
+
+/-- Every well-founded diagram feasible under `R` maps homomorphically into `catalogue o`
+by lifting a witnessing `R`-run via `lift_to_catalogue`. -/
+theorem mapsTo_catalogue {R : Law P V} (o : Certificate R) (D : Diagram P N)
+    (hw : WellFounded D.Earlier) (h : D.Feasible R) : D.MapsTo (catalogue o) := by
+  rcases h with ⟨x, hx⟩
+  rcases lift_to_catalogue D hw hx with ⟨f, _, hf⟩
+  exact ⟨f, hf o⟩
 
 /-- Universal reduction theorem: `T` realizes every well-founded `R`-feasible diagram
 (across all node types in `Type u`, without rootedness or no-sharing assumptions) if
@@ -140,6 +150,13 @@ private theorem exists_certAt_of_builds {R : Law P V} {t : Tree P} {v : V}
     refine ⟨.mk a g v hR kids, ?_⟩
     show Tree.node a (fun i => certAtTree (kids i)) = Tree.node a f
     exact congrArg (Tree.node a) (funext htrees)
+
+/-- Every value `v` built by `R` along some formation tree `t` admits a realization
+certificate `c : Certificate R` with `c.1 = v`. -/
+theorem certificate_of_builds {R : Law P V} {t : Tree P} {v : V}
+    (hb : Builds R t v) : ∃ c : Certificate R, c.1 = v := by
+  rcases exists_certAt_of_builds hb with ⟨c, _⟩
+  exact ⟨⟨v, c⟩, rfl⟩
 
 /-- Feasibility of `catalogue o` under `T` transfers tree-level possibility from `R` to `T`. -/
 theorem possible_of_catalogue {R : Law P V} {o : Certificate R} {T : Law P W}

@@ -125,7 +125,9 @@ private theorem covered_step {R : Law P V} (hp : FinitePorts P) (hr : FiniteOutp
   intro g hg v hR
   exact List.mem_flatMap.mpr ⟨g, hfs g hg, Classical.choose_spec (hr a g) v hR⟩
 
-private theorem partial_ranges_law {R : Law P V} (hp : FinitePorts P) (hr : FiniteOutputs R)
+/-- Every node with a well-founded predecessor cone admits a finite candidate
+list covering its values across all downward-closed partial runs of `R`. -/
+theorem partial_ranges_law {R : Law P V} (hp : FinitePorts P) (hr : FiniteOutputs R)
     (D : Diagram P N) (n : N) (hn : Acc D.Earlier n) :
     ∃ l : List V, ∀ (A : N → Prop), D.Closed A → A n → ∀ f, D.RunsOn R A f → f n ∈ l := by
   induction hn with
