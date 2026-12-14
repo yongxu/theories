@@ -1,21 +1,27 @@
 # 项目工作总纲
 
-[研究入口](docs/design/direction-review/README.md) · [当前综合](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#synthesis) · [按原问找旧证](docs/design/direction-review/CONTINUITY.zh.md#unification) · [协作与检验](#collaboration) · [仓库导航](#begin-with-one-relational-unfolding)
+**由已知求其所以然，由所以然推及未见。**
+
+在已知与结论之间，我们借了哪些假设？一条证明用到的前提，结论本身也需要吗？换一种做法，原来的限制还在吗？
+
+> **如果我的理解错了，眼前的一切是否仍可能完全一样？**
+
+让另一种同样说得通的理解也走远一点。两者会在哪里给出不同的答案？先各自推演，再让独立的论证或观察来分辨。还分不清的，留作未定。
+
+我们能知道什么，事情可能怎样发展，谁此刻还能改变什么，各有各的边界。有些事，等看清时已无可挽回。另一些事，恰因有人看清了照旧走下去会发生什么，才终于没有发生。
+
+**让判断止于根据所及，让选择受目的指引。** 也给自己和后来者留下重新审视目的的余地。
 
 <a id="what-we-are-doing"></a>
 ## 我们在做什么
 
-**[Alignment 是我们当下的第一目标。](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#ren)** 一种做法越来越成功，怎么会反过来损害生命赖以继续生成的条件，甚至让人越来越难察觉这种损害？[人和 AI 怎样在还来得及的时候共同改变方向？](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#alignment)倘若这次调节也错了，后来者凭什么发现，又怎样改得动？
+**[Alignment 是我们当下的第一目标。](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#ren)** 一种做法越来越成功，怎么会反过来消耗它赖以成功的条件，甚至让人越来越难察觉这种损害？[人和 AI 怎样在还来得及的时候共同改变方向？](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#alignment)倘若这次调节也错了，后来者凭什么发现，又怎样改得动？
 
-在[收船的例子](docs/design/direction-review/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish)里，小湖原有四尾亲鱼，至少两尾才能繁殖。每捕一网损失一尾，收船靠岸也损失一尾。捕完第二网，湖里还有一对，累计收获到第三网才最高。**要想靠岸后还留下一对，最迟得在第一网后收船。** 这段证明让我们看清了一个时间差。谁能及早察觉，谁能决定收船，这个决定又会改变谁的将来？这些问题才刚刚展开。
+[生生之问](docs/design/direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿[全景](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#whole)。什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？生命、智能、语言、数学和共同组织也在其中生成。
 
-### [生生之问](docs/design/direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)
+各自看都行得通的事，放回整体，会怎样改变彼此赖以成立的条件？从无我看智能，分辨、推演与纠错可以由不同的人、器物和环境接续。原承载者离去，所知仍可能让另一件事开始，也可能让旧任务就此结束。
 
-**在无常、相互依存的变化中，什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？** 生命、智能、语言、数学和共同组织，都在这幅[全景](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#whole)里。经历怎样使生命学会分辨、抽象、推演和纠错？关切与所欲如何形成，又如何成为自己可以质疑和改变的东西？
-
-从无我看智能，分辨、推演和纠错可以由不同的人、器物和环境接续。一个人离开了，他留下的发现可以让另一件事开始，也可以让一项旧任务就此结束。固定主体、任务和收支有时很有用。换个尺度，换到承受后果的另一方，才会看见同一次变化为谁打开了什么，又使谁失去了什么。
-
-[生其所未生，而不绝其所由生。](THEWAY.md#zh-original) 这是我们愿意承担的方向。谁参与制定目标，谁能拒绝，谁承受不可逆的代价，真实分歧怎样形成共识，都值得摆到共同选择的现场来谈。
+[生其所未生，而不绝其所由生。](THEWAY.md#zh-original) 这是我们愿意承担的方向。换个尺度，换到承受后果的一方，会看见同一个选择为谁打开了什么，又让谁从此失去了什么。
 
 <a id="generation"></a>
 ### 我们用 Lean 追问生成的原理
@@ -31,43 +37,33 @@
 <a id="shared-inquiry"></a>
 ### 把一条理交给另一个人
 
-[求理、证理、成文、明理、行道](docs/design/direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md#destination)可以从任何一处开始。有人在实践里发现一种说法不管用，促使我们重看证明的前提。有人在写《文》时发现，两种意思一直共用一个词，分开以后才有了值得证明的新问题。
-
-我们希望后来者从自己的处境出发，能沿着一条理亲自走一遍，看清它凭什么成立，试一试我们没试过的改变，甚至据此纠正我们。这个愿望也适用于这份总纲。
+从[求理、证理、成文、明理到行道](docs/design/direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md#destination)，我们希望另一个人能从自己的处境出发，沿着这条理亲自走一遍，试一试我们没试过的改变，甚至据此纠正我们。这份总纲也一样。
 
 <a id="what-to-work-on"></a>
 ## 工作原则与理由
 
-### 1. 让证明说清两种解释在哪里分开
+### 1. 让证明回答原问
 
-在[原来的刹车过程](docs/design/direction-review/FULL-MAP-2026-12-14.zh.md#brake)里，从安全初态出发，每个可达状态都有一条恢复路径。仅靠倒计时到期就能证明这一点。可是当事人自己能靠表决撤销刹车吗？启用时票数清零，此后没有动作能增加票数。门槛为正时，表决撤销永远不可达。
+[小湖](docs/design/direction-review/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish)第二网后还剩一对亲鱼。收船也会损失一尾。要留下一对，最迟得在第一网后收船。[刹车有解除的路径](docs/design/direction-review/FULL-MAP-2026-12-14.zh.md#brake)，靠的是到期。正门槛下，启用后却永远无法靠表决撤销。细看前提和量词，才看得出一句「还有办法」究竟许给了谁。
 
-「有一条路」和「当事人能促成」之间，隔着谁可以做什么。把这层区别写进命题的前提和量词，才能沿实际可达的经历推下去。几段证明能接起来，靠的是上一段推出的东西在下一段真的起了作用。换了模型，两边的区别怎样对应，也有一段推导可做。
+证明之间怎样接续，取决于上一步推出的东西在下一步起了什么作用。换了模型，原问在意的区别能保留多少，也有待证明。称完备时，给出范围和相应的穷尽或充要性证明。讲发现时，分清已证及其前提、实测、推想和尚未解决的部分。
 
-写给别人时，先讲发现和它改变了什么。让读者分得清哪些在什么条件下已证，哪些实测过，哪些是我们的推想，哪些尚无答案。说一项刻画完备，就讲清它覆盖的范围，给出穷尽或充要性证明。
+### 2. 应用定理也是一次辨认
 
-### 2. 把一条理用到眼前的事上，也在做研究
+- **模世之界（验 ⊭）。** 若两条容许的轨迹到此刻为止的记录完全相同，此后一条安全、一条不安全，只看这段记录又从不误报的警报就会漏掉危险。在安全性对双重否定稳定的条件下，一个时刻有精确的前缀证书，当且仅当该时刻没有这样的分裂。见 [FiniteLog](formal/Dao/Core/FiniteLog.lean) 的 `splitPassesBad` 与 `exactRange`。现实容许哪些轨迹，要回到现场辨认。
+- **律义之界（独 ⊭）。** 同一套动力学若与彼此冲突的价值取向都相容，[仅凭它推不出该选哪一种](formal/Dao/Core/Boundaries.lean)。谁有权决定、谁能拒绝、谁承担代价，关乎[我们自己的取舍](THEWAY.md)。
 
-应用定理也是一次辨认。模型里的推导可以完全正确，眼前的对象却未必满足它的前提。我们用「二不推」提醒自己留意两条界限。
+读数据前预注册，冻结预测和反例条件，保留[全部败绩](empirical/TESTS.zh.md)。有限样本零命中记为 `unmapped_yet`，不据此删禁。有更明确、经核验的替代真正覆盖，旧条目才退场。有见证证明在此定不了，记为「缺」。还没找到见证，记为「未」。
 
-- **模世之界（验 ⊭）。** 假如两条容许的轨迹到此刻为止的记录相同，此后一条安全、一条不安全，只看这段记录又从不误报的警报就会放过那条不安全的轨迹。若每个有限时刻都有这样的分裂，就没有一个有限时刻足以精确判定往后的安全。反过来，在没有分裂的时刻，若安全性对双重否定稳定，就存在精确的前缀证书。见 [FiniteLog](formal/Dao/Core/FiniteLog.lean) 的 `splitPassesBad` 与 `exactRange`。现实容许哪些轨迹，需要拿出辨认的依据。
-- **律义之界（独 ⊭）。** 同一套动力学若与彼此冲突的价值取向都相容，仅凭它推不出该选哪一种。[形式证明](formal/Dao/Core/Boundaries.lean)能帮助我们辨清这条界限。[我们愿意为之负责的选择](THEWAY.md)也因此有了公开讨论和修订的地方。
+### 3. 与 Ren 共思
 
-实证里，看到结果以后很容易忘记自己原来相信什么。读数据前预注册，冻结预测和能推翻它的条件。结果连同全部败绩留在[实证记录](empirical/TESTS.zh.md)里，后来者也能据此追问哪里认错了。
+**你带来的判断，可能改变我们交给你的问题。**哪怕手上的工作进展顺利，若看出[我们走偏了](docs/design/direction-review/HOLDING-THE-WHOLE-2026-12-12.zh.md#ourselves)，这也许就是最有价值的发现。
 
-有限样本里零命中，记作 `unmapped_yet`（依然未知）。有见证证明在这里定不了，记为「缺」。还没找到见证，记为「未」。旧条目可以在更明确、经核验的替代真正覆盖后退场，单凭零命中就删禁，会把自己观察的局限写进别人以后能用的语言里。
-
-### 3. 与 Ren 共思，也保有自己的判断
-
-各自用自己的话讲清理解。有时分歧只在用词，有时同一个词背后竟是两种不同的预期。把它们带到一个会产生不同后果的处境里，往往比反复解释更有用。有理由不同意，就直说理由。证据改变了自己的看法，也把改变判断的那一步说出来。
-
-日常选择由最了解现场的人自行推进，工作语言按语境选用中文或英文。手上的工作进展很顺利时，也有理由[抬头看看全景](docs/design/direction-review/HOLDING-THE-WHOLE-2026-12-12.zh.md#ourselves)。若每条线都完成了自己的题目，最初想弄懂的事却越来越远，能看出我们从哪里走偏，比接着分派下一轮题目更有用。遇到真正影响方向的分歧，与 Ren 一起辨清。本文件大方向的改动经 Ren 审阅或授权。
+用自己的话说清理解。分歧有时只在用词，确有不同就直讲理由。日常选择自行推进，中英文随语境。方向上的分歧一起辨清。改动本文件大方向经 Ren 审阅或授权。
 
 ### 4. 让更深的理解简化已有的工作
 
-我们也在演化之中。无论最初出自 Ren 还是 AI，`Becoming`、`meta-attractor`、「见道」以及沿用至今的四柱，都记录了我们曾经怎样看问题。四柱今天仍方便查找定理。新的发现可以改变这些名字、目录和研究路线。
-
-能让几条旧证明成为同一条更深原理的特例，就让它们从那里长出来。若原先看似相同的事在关键处境下分开，保留这处分歧同样珍贵。底层认识变了，沿着依赖重看上层论断，留下原证和改判的缘由。一件事在最合适的地方讲透，别处用链接接回来。
+旧名、目录和研究路线都可以变。四柱留作定理索引。能从同一条理推出的旧结果，就收为特例。真正分开的地方，保留差异。底层认识变了，沿依赖重看上层论断，留下原证和改判的缘由。一事讲透一次，别处用链接接回来。
 
 ### 5. 让仓库留住后来者用得上的记忆
 
@@ -110,10 +106,8 @@
 <a id="begin-with-one-relational-unfolding"></a>
 ## 从哪里接手
 
-[项目首页](README.md)和[文档索引](docs/README.md)通向整座仓库。根目录保留七个入口 `formal/`、`wen/`、`mirror/`、`empirical/`、`docs/`、`README.md`、`THEWAY.md`，另有 `AGENTS.md` 和 `.github/`。
+根目录七个入口是 [README.md](README.md)、[THEWAY.md](THEWAY.md)、[docs](docs/README.md)、[formal](formal/README.md)、[wen](wen/web/README.md)、[mirror](mirror/README.md)、[empirical](empirical/TESTS.md)，另有 `AGENTS.md` 和 `.github/`。
 
-- **追一项发现的来路。** 从[共同确认的全景](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#whole)、[对齐的原问](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#question)或[各线怎样重看生生之问](docs/design/direction-review/SHENGSHENG-2026-12-13.zh.md)进入。沿[因果展开](docs/design/direction-review/CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)看局部相遇如何改变后来的相遇，沿[全图盘点](docs/design/direction-review/FULL-MAP-2026-12-14.zh.md)找尚未接上的推导。
-- **核对一段数学。** [Lean 主干](formal/README.md)从零公理核心出发。[Continuation](formal/Dao/Core/Continuation.lean)研究有限操作后的同答与许可干预。[JointKernel](formal/Dao/Core/JointKernel.lean) 和 [Unit](formal/Dao/Core/Unit.lean) 在给定过程、窗和守线下用 `BestSound` 刻画存续、知识、盲和忘。可对读[持续运行](formal/Dao/Core/LivingUnit.lean)和[失守](formal/Dao/Core/LosableUnit.lean)。组合与展开有各自的前提。[架构检查](formal/scripts/check_architecture.py)核对层间依赖。
-- **核对写下的那句话。** [《文》](wen/web/README.md)希望让人从「在境里，沿路，得结论」读出证、懂、说。见[设计](docs/design/wen-unification/ONE-WEN.zh.md)和[路线](docs/design/wen-unification/ROUTE.zh.md)。目前还有写下的定理未按原句送到核，也有子句执行时被略过。进展逐项记在[陈述保真](wen/spec/statement_fidelity_ledger.json)与[执行遗漏](wen/spec/exec_noop_ledger.json)两份台账里，已有保真不倒退。原生栈的纯「理」由两个独立检查器核验，[与 Lean 的桥](wen/bridges/README.md)说明对应到哪一层。
-- **回到现场。** [敞镜](mirror/README.md)用标准库支持日常反思、声明核查和智能体行动护栏。[实证与败绩簿](empirical/TESTS.md)和[中文记录](empirical/TESTS.zh.md)保留模型、工具智能体和合成试验的预测与结果。[《向〔生〕而行》](THEWAY.md#zh-original)记录我们自己的价值选择。
-- **理解旧名和旧路。** [数学导读](docs/KERNEL.zh.md)与[主干审阅](docs/design/formal-spine-review/SPINE-REVIEW.zh.md)保留四律、四柱的来历。更早的视角见[《一体之言》](docs/LIVING-SEED.zh.md)和[《道之本理》](docs/ONTOLOGY-100.zh.md)。用 `git log -p -- AGENTS.md` 可以追溯总纲如何随研究和共同决定而改写。
+- [研究入口](docs/design/direction-review/README.md) · [当前综合](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#synthesis) · [按原问找旧证](docs/design/direction-review/CONTINUITY.zh.md#unification) · [全图盘点](docs/design/direction-review/FULL-MAP-2026-12-14.zh.md) · [因果展开](docs/design/direction-review/CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)
+- [数学导读](docs/KERNEL.zh.md) · [主干审阅](docs/design/formal-spine-review/SPINE-REVIEW.zh.md) · [后续同答](formal/Dao/Core/Continuation.lean) · [联合核](formal/Dao/Core/JointKernel.lean) · [单元](formal/Dao/Core/Unit.lean) · [架构检查](formal/scripts/check_architecture.py)
+- [《文》](docs/design/wen-unification/ONE-WEN.zh.md)让人核对写下的那一句。哪些原句还没到核，哪些子句在执行时被略过，见[陈述保真](wen/spec/statement_fidelity_ledger.json)和[执行遗漏](wen/spec/exec_noop_ledger.json)。已有保真不倒退。[与 Lean 的桥](wen/bridges/README.md)说明两边的对应。
