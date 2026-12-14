@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
+if (( $# > 1 )) || [[ $# == 1 && ${1:-} != --possibility ]]; then
+  echo "Usage: $0 [--possibility]" >&2
+  exit 2
+fi
 src=$(cd "$(dirname "$0")" && pwd)
 base=$(dirname "$src")
 cd "$src/../../../../formal"
@@ -50,17 +54,16 @@ compile() {
     return 1
   fi
 }
-for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
-  compile "$base/learning-seed" "$m"
-done
-compile "$base/learning-renewal" TwoReadings
-compile "$base/learning-seed" SeedBridge
-for m in ChangingEffects EffectLevels Contact Scope Turn Reversal; do
-  compile "$base/changing-effects" "$m"
-done
-for m in LearnedReading ContactReading JumpReading Correction CheckReading; do
-  compile "$src" "$m"
-  python3 - "$src/$m.lean" "$out/$m.log" <<'PY'
+
+# Audit the complete module contents with the shared checker in
+# addition to exact reports for individual public theorems.
+verify() {
+  local m
+  printf 'import ProofAudit\n' > "$out/Scope.lean"
+  for m in "$@"; do
+    compile "$src" "$m"
+    echo "import $m" >> "$out/Scope.lean"
+    python3 - "$src/$m.lean" "$out/$m.log" <<'PY'
 from pathlib import Path
 import re
 import sys
@@ -70,13 +73,117 @@ names = re.findall(r"^theorem (\w+)", source.read_text(), re.M)
 answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
+none = set("""
+ContactReading.passive Remaining.localRun Remaining.bumpAt Hidden.sole
+FourChoice.noContest Abstain.solves Trial.sampled Contrast.trialEq
+Scheduled.feasible Scheduled.present Executed.runAll Executed.rightIff Later.trials
+HistoryChecks.chain HistoryChecks.pairwise HistoryChecks.onlyNext HistoryChecks.endpointIff
+HistoryChecks.noMeeting PathLoss.divide PathLoss.self OrderLoss.opposite Overcheck.gather Overcheck.witnessed UnboundedMenu.initial
+UnboundedMenu.physical UnboundedMenu.finiteDepth UnboundedMenu.impossible
+Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolicy
+HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
+""".split())
+prop = set("""
+ContactReading.nestedPowers CheckReading.probes Remaining.away Remaining.outside
+Remaining.complete Influence.sourcesAppend Influence.sourcesOne Hidden.unused
+Marks.append Marks.single Marks.off Reopen.onceEach Trial.listed Contrast.eligible
+Scheduled.liftPlan Scheduled.liftIff SecondChance.sameLanguage Executed.traceIff
+Executed.collectMenu Revise.sensors Later.menus Later.transfer Later.firstSound
+HiddenMove.within HiddenMove.bothWays FieldReturn.faithful FieldReturn.difference FieldReturn.touch
+FieldReturn.horizontal FieldReturn.crossing FieldReturn.feed FieldReturn.realize
+FieldLimit.movesIff FieldLimit.returnsIff FieldLimit.row FieldLimit.shift FieldLimit.inside
+FieldLimit.universalIff FieldStudy.answer FieldStudy.actual NewConflict.fromTriples NewConflict.toTriples
+""".split())
+choice = set("""
+Transport.forced Transport.commuteIff Transport.one Transport.follows Transport.realized
+Transport.reachIff Transport.prepareSource Transport.test Transport.decisionIff Transport.coarse
+PathLoss.crossing PathLoss.groupIff PathLoss.firstIff PathLoss.witnessIff PathLoss.actionIff
+OrderLoss.label OrderLoss.two OrderLoss.flipIff OrderLoss.fixedIff
+NewConflict.triplesIff NewConflict.pairIff NewConflict.singleIff NewConflict.closesIff
+NewConflict.ambiguous NewConflict.policyIff
+HistoryChecks.histories HistoryChecks.changes HistoryChecks.historyIff HistoryChecks.reclassified
+Overcheck.falseAlarm Overcheck.rejected UnboundedMenu.bound UnboundedMenu.notFinite UnboundedMenu.limit
+Responsible.policyIff Horizon.readyIffAll FuturePolicy.fromTests HiddenMove.physical HiddenMove.boundary HiddenMove.shortMisses
+FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend FieldLimit.splitIff
+FieldLimit.certIff FieldLimit.missed
+""".split())
 for name, line in zip(names, answers):
-    expected = "does not depend on any axioms"
-    if source.stem != "LearnedReading" and name != "passive":
-        deps = "propext" if name in ("nestedPowers", "probes") else "propext, Quot.sound"
-        expected = f"depends on axioms: [{deps}]"
+    decl = f"{source.stem}.{name}"
+    if source.stem in {"LearnedReading", "Possibility", "ReturnReading", "AdaptiveTest"} or decl in none or (
+        source.stem == "Responsible" and decl != "Responsible.policyIff"
+    ):
+        expected = "does not depend on any axioms"
+    elif decl in prop:
+        expected = "depends on axioms: [propext]"
+    elif source.stem in {"FutureEvents", "JointLoss", "SwapTest", "SwapSchedule"} or decl in choice:
+        expected = "depends on axioms: [propext, Classical.choice, Quot.sound]"
+    else:
+        expected = "depends on axioms: [propext, Quot.sound]"
     if not line.endswith(f".{name}' {expected}"):
         sys.exit(f"Unexpected report for {source.name} {name}.\n" + line)
 print(f"{source.stem} verified {len(names)} axiom reports.")
 PY
+  done
+  {
+    printf 'run_cmd Audit.auditModules [`%s' "$1"
+    shift
+    printf ', `%s' "$@"
+    printf ']\n'
+  } >> "$out/Scope.lean"
+  if ! lean -j1 -DwarningAsError=true "$out/Scope.lean" >"$out/Scope.log" 2>&1; then
+    tail -24 "$out/Scope.log" >&2
+    return 1
+  fi
+  grep 'checked .* named public theorems' "$out/Scope.log"
+}
+
+compile "$base" ProofAudit
+for m in OrderBasis Presentation Reconstruction Identity Exchange Reachable Availability HistoryTree Paths; do
+  compile "$base/causal-order" "$m"
 done
+for m in Turns Meeting; do
+  compile "$base/formed-dependence/neighbors" "$m"
+done
+
+verify Possibility FutureEvents JointLoss Responsible Horizon FuturePolicy HiddenMove \
+  Overcheck HistoryChecks UnboundedMenu PathLoss OrderLoss NewConflict
+if [[ ${1:-} == --possibility ]]; then
+  exit 0
+fi
+
+for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
+  compile "$base/learning-seed" "$m"
+done
+compile "$base/learning-renewal" TwoReadings
+compile "$base/learning-seed" SeedBridge
+for m in ChangingEffects EffectLevels Contact Scope Turn Reversal; do
+  compile "$base/changing-effects" "$m"
+done
+for m in ProcessOrder ProcessLanguage BranchWitness; do
+  compile "$base/revisable-learning" "$m"
+done
+
+# The two research directories each have a Contact.lean. Keep the
+# transport law qualified. Use a separate output path for unqualified field modules below.
+for dep in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
+  LEAN_PATH="$LEAN_PATH:$dep"
+done
+mkdir -p "$out/formed-dependence"
+compile "$base" formed-dependence/Contact
+
+verify ReturnReading AdaptiveTest \
+  LearnedReading ContactReading JumpReading Correction CheckReading \
+  Remaining Influence ContactOrder Signal Hidden FourChoice Abstain Marks Reopen Trial Contrast \
+  Scheduled SecondChance Executed JointSignal Revise Later CheckLater Transport
+
+# Square and its successors use the other (group-valued) Contact.
+# Keep each unqualified import in the tree in which it was proved.
+(
+  out="$out/grid"
+  mkdir "$out"
+  export LEAN_PATH="$out:$LEAN_PATH"
+  for m in Contact Square Potential Rays RelayField Detect; do
+    compile "$base/formed-dependence" "$m"
+  done
+  verify FieldReturn FieldLimit FieldStudy SwapTest SwapSchedule
+)

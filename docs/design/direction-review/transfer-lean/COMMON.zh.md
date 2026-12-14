@@ -72,11 +72,11 @@
 <a id="next"></a>
 ## 第一项还借了什么
 
-[事件先后](../revisable-learning/CausalGrid.lean#L158)已有从具体释放律推出的部分，也有[不能共用一张图](../revisable-learning/CausalGrid.lean#L257)的情形。下一步把现场第一次能写下、保留和送达记录的事件接回这种可达经历。保持作用律与原有记录相同，只改变一个后来者是否赶得上读和改的条件。先检查到时还有没有可行动作，再用同一记录下的判据查能不能选对，最后检查实际发生的选择会不会截断下一次纠错。
+[接续的证明](REMAINING.zh.md)撤掉保存旧余数的人或装置，推到哪些接触让现场证据消失或重现、怎么从试探学会选择，以及上一轮真实调节怎样改变下一位能否纠正。[一次还原的普遍界限](PROBES.zh.md)分出换个输入仍同答的条件。若连目标、动作和顺序都还没给定，可以先从[无标签的一步关系](POSSIBILITY.zh.md)追问共同的机会怎样丢失，再看哪些保证能交出去。
 
 这三问已有分开的证据。[给定两种新操作规则](../learning-seed/SeedExtension.lean#L218)，已证明可学习的两种情形，规则本就相同，或有能把它们分开又保留试探机会的操作。[后继容量](../rework/CandidateReport.lean#L48)能在所列条件下判别安全，执行前能否取得它仍待证。[按期送达的有效票](../rework/RosterRevoke.lean#L96)能接到撤销动作，谁愿意签、真实异议如何送达仍待证。此处的余数没有被认作同意、利益或善恶。选择要恢复什么、要放下什么，仍须在处境中说明。
 
 <a id="verify"></a>
 ## 聚焦核验
 
-在仓库根运行 `docs/design/direction-review/transfer-lean/check.sh`。脚本编译核心，在临时目录重建所需研究稿并运行可执行断言。新核心与 `LearnedReading` 的具名定理公理依赖为空。整数运算、接触与校验稿中部分定理使用 Lean 的 `propext`、`Quot.sound`。脚本逐条核对。全库核验留待阶段末。
+在仓库根运行 `docs/design/direction-review/transfer-lean/check.sh`。脚本编译核心，在临时目录重建所需研究稿并运行可执行断言。本页涉及的核心与 `LearnedReading` 的具名定理公理依赖为空。整数运算、接触与校验稿中部分定理使用 Lean 的 `propext`、`Quot.sound`。后续研究也用到 `Classical.choice`，见[完整的聚焦核验范围](POSSIBILITY.zh.md#verify)。

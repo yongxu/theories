@@ -4,6 +4,12 @@
 
 [一般定理](../../../../formal/Dao/Core/Guarantee.lean#L180) · [有记录的交接](../../../../formal/Dao/Core/Handoff.lean#L106) · [原问题与缺口](../ALIGNMENT-REVIEW-2026-12-14.zh.md#gaps)
 
+**[每一项都还做得到，原本能一起做的事却少了，接手者能发现吗？](POSSIBILITY.zh.md)**
+
+- **结构怎样形成？** 从一步关系得出[互斥如何产生，何时逐项检查就够](POSSIBILITY.zh.md#birth)，以及[不同走法何时指向同一事件](POSSIBILITY.zh.md#where)。
+- **什么可以学到？** [一次还原能否推及未试过的输入](PROBES.zh.md)，[没有旧记录时怎样从现场重新取得证据](REMAINING.zh.md#learn)。
+- **调节能交给后来者吗？** [任意组合的检查界限](POSSIBILITY.zh.md#arity)、[能持续应答的策略](POSSIBILITY.zh.md#policy)、[同样的结果记录会隐去的损失](POSSIBILITY.zh.md#transfer)，以及[一次成功怎样改变下一位能否纠正](REMAINING.zh.md#later)。
+
 **[双方还没有共同名字，什么可以分别读出？](COMMON.zh.md)** 由同一接触引起的本地变化推出可共读的区别，查漏掉一读会损失什么，再用它选择后来的一步纠正。[可重复试探时怎样学出共同类别](COMMON.zh.md#learn)
 
 ## 一步怎样管到以后？
