@@ -1,11 +1,12 @@
 import Lean
 import History
+import CausalGrid
 
 open Lean
 
 run_cmd do
   let env ← getEnv
-  for m in [`Release, `History] do
+  for m in [`Release, `History, `CausalGrid] do
     let some idx := env.header.moduleNames.idxOf? m | throwError "Missing {m}"
     let mut checked := 0
     for decl in env.header.moduleData[idx]!.constants do

@@ -41,6 +41,8 @@
 
 这条路不靠特选先后。[第一步](History.lean#L75)只能在中央。[一条实际路径](History.lean#L86)给出了走法。[所有合法路径](History.lean#L139)都至多四步，走到再无一步可走时恰好四步，整条线的终态相同。可以中途暂停。不能据此说有人会按时去做。
 
+**哪些先后是必须的？** 中央的两次释放之间，左右可以换序。把两侧空位推远，会得到更大的矩形偏序。换成两处起动，所有走法未必还能共用一张图。[从原律推出事件次序及反例](../CAUSAL-UNFOLDING-2026-12-14.zh.md#start)。
+
 **停下来以后，再试一次。** 每次都从所比较的那一行另外起步，只许在一处添一粒。问有没有一种走法，能令指定的另一处也放出两粒。
 
 | 从哪里试到哪里 | 起初 | 四步之后 |
@@ -107,11 +109,12 @@ $$
 
 另有一对值得回看的反例。旧名循环回来，原来的共同体可以没有相续。每一步都换新名字，承接却可以一直在。见 `MovingWholes.lean` 中的 `label_loop_on_no_continuing_whole`、`kept_whole_without_label_loop`。这里读了原证，没有把这两条算进本次重编。
 
-在仓库根目录运行。需要本地归档对象和 `formal/lean-toolchain` 对应的工具链。脚本在临时目录重编指定历史依赖，查两份新证明的具名公开定理。允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，逐条显示依赖。
+在仓库根目录运行。需要本地归档对象和 `formal/lean-toolchain` 对应的工具链。脚本用 `./lakew build Dao.Core.CausalPosetAndFeedback` 准备事件偏序模块，在临时目录重编指定历史依赖，查 [Release](Release.lean)、[History](History.lean)、[CausalGrid](CausalGrid.lean) 的具名公开定理。允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，逐条显示依赖。
 
 ```sh
 p=docs/design/direction-review
 python3 -B "$p/revisable-learning/check.py"
+python3 -B -O "$p/revisable-learning/check_prefixes.py"
 r=archive/v1-final
 s=sources/15-codex-theory-conversations
 b=experiments/integrated-correction/general-framework/generative-basis/lean

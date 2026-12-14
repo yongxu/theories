@@ -1,4 +1,4 @@
-"""Check the local line and its two historical interfaces, without a shared build cache."""
+"""Replay the historical dependencies privately and check the line against the current event net."""
 from pathlib import Path
 import os
 import sys
@@ -11,6 +11,8 @@ import replay
 
 
 def build(out: Path) -> None:
+    formal = HERE.parents[3] / "formal"
+    print(replay.run(["./lakew", "build", "Dao.Core.CausalPosetAndFeedback"], formal), end="")
     # Use the pinned archive and the original dependency resolver. Limit the
     # roots to imports needed by this comparison. Never patch archive sources.
     tree = dict(replay.tree(replay.ARCHIVE))
@@ -27,7 +29,8 @@ def build(out: Path) -> None:
             cmd = ["lean", "-j1", "-DwarningAsError=true", "-o", file.with_suffix(".olean"), rel]
             replay.run(cmd, out, env)
     print(f"Rebuilt {len(files)} historical modules from {replay.ARCHIVE}.", flush=True)
-    for name in ("Release", "History", "Audit"):
+    env["LEAN_PATH"] = os.pathsep.join((str(out), str(formal / ".lake/build/lib/lean")))
+    for name in ("Release", "History", "CausalGrid", "Audit"):
         src = HERE / (name + ".lean")
         cmd = ["lean", "-j1", "-DwarningAsError=true", "-R", HERE,
                "-o", out / (name + ".olean"), src]
