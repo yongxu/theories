@@ -2,6 +2,8 @@
 
 [回到因果展开](../CAUSAL-UNFOLDING-2026-12-14.zh.md#plan) · 2026-12-14
 
+[接着撤掉相遇名单，追到场、传播和一次相消怎样让两处相遇得以发生。](FIELD.zh.md)
+
 > 因果网络本身怎样在相互作用中生成？我们所说的场、波、粒子、事件乃至观察者，是否可以从这一生成过程中分别推导出来？
 
 Ren 问的是整段来历。要从尚未给出联系、读者和读数的地方追到它们分别怎样形成，检验每一项在什么改变下消失，又怎样参与下一次形成。给定场和读法能算出一个概率，只能接这段问题的中间。
@@ -104,7 +106,7 @@ B=experiments/integrated-correction/general-framework/generative-basis/lean/mult
 git show "archive/v1-final:$B/MultiObserverQRFGluing/CausalSuperpositionDynamics.lean" | sed -n '59,72p;209,222p'
 ```
 
-本次六份 Lean 文件用当前仓库匹配的 Mathlib 依赖逐个核验。新证明从可逆操作的假设起步，接入旧结果的方式是核对公式，未把两个版本混编。按仓库聚焦检验约定，全量留到阶段末。已有编译依赖时可从仓库根目录复核。
+初稿六份 Lean 文件和[后续推导](FIELD.zh.md)用当前仓库匹配的 Mathlib 依赖逐个核验。新证明从可逆操作的假设起步，接入旧结果的方式是核对公式，未把两个版本混编。按仓库聚焦检验约定，全量留到阶段末。已有编译依赖时可从仓库根目录复核。
 
 ```bash
 set -eu
@@ -116,7 +118,9 @@ export LEAN_PATH="$out"
 for lib in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
   LEAN_PATH="$LEAN_PATH:$lib"
 done
-for name in Contact Three Trace Departure Wave After; do
+for name in Contact Three Trace Departure Wave After \
+  Square Potential Rays RelayField Detect Six Expense Matching \
+  Overhead Cascade Fate Impact Filter Chain Fork; do
   lean -j1 -DwarningAsError=true -R "$here" -o "$out/$name.olean" "$here/$name.lean"
 done
 ```
