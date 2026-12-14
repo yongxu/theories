@@ -183,7 +183,7 @@ theorem exists_localOrder_spells_net_iff_meetClosed (L : Law V) (s : Field V) :
      fun ⟨net, hLoc, hF⟩ =>
       ⟨net, hLoc, (feasible_iff_spells_iff_frontier_of_localOrder L s hLoc).mpr hF⟩⟩
   exact h1.trans
-    ((exists_localOrder_frontier_net_iff L s).trans (meetClosed_iff_trigger_necessary L s).symm)
+    (ProcessOrder.redistribution_exists_localOrder_frontier_net_iff_meetClosed L s)
 
 /-- Even without `LocalOrder`, existence of a `CausalEventNet` generating all legal words via
 `Spells` is already equivalent to `MeetClosed L s`. -/

@@ -110,23 +110,8 @@ theorem prefix_before_event {L : Law V} {s t : Field V} {w : List V} {e : V × N
     ∃ (u : List V) (r : Field V),
       Trace (process L) s u r ∧ u.count e.1 = e.2 ∧ Ready L r e.1 ∧
         ∀ p, u.count p ≤ w.count p := by
-  rw [← List.reverse_reverse w] at hw hocc ⊢
-  generalize w.reverse = rv at hw hocc ⊢
-  induction rv generalizing t with
-  | nil => simp at hocc
-  | cons a rv ih =>
-    rw [List.reverse_cons] at hw hocc ⊢
-    obtain ⟨m, hpre, hlast⟩ := traceAppendIff.mp hw
-    obtain ⟨hra, _⟩ := traceSingletonIff.mp hlast
-    by_cases hlt : e.2 < rv.reverse.count e.1
-    · obtain ⟨u, r, hu, hcnt, hre, hle⟩ := ih hpre hlt
-      exact ⟨u, r, hu, hcnt, hre, fun p =>
-        Nat.le_trans (hle p) (by rw [count_snoc]; split <;> omega)⟩
-    · rw [count_snoc] at hocc
-      by_cases hae : a = e.1
-      · subst hae; rw [if_pos rfl] at hocc
-        exact ⟨rv.reverse, m, hpre, by omega, hra, fun p => by rw [count_snoc]; split <;> omega⟩
-      · rw [if_neg hae] at hocc; omega
+  obtain ⟨u, r, hu, hcnt, hen, hle⟩ := ProcessOrder.prefix_before_event hw hocc
+  exact ⟨u, r, hu, hcnt, enabled_iff_ready.mp hen, hle⟩
 
 /-- Necessity is transitive via prefix extraction and monotonicity of occurred events. -/
 theorem necessary_trans {L : Law V} {s : Field V} {a b c : V × Nat}

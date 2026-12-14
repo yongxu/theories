@@ -1,4 +1,4 @@
-import Dao.Core.Unfolding
+import ProcessOrder
 
 /-!
 Local redistribution with finite send lists on an arbitrary site type `V`.
@@ -138,14 +138,6 @@ theorem ready_iff_of_count_eq {L : Law V} {s t u : Field V} {w v : List V}
 theorem enabled_iff_ready {L : Law V} {s : Field V} {p : V} :
     Enabled (process L) s p ↔ Ready L s p :=
   ⟨fun ⟨_, hr, _⟩ => hr, fun hr => ⟨fire L s p, hr, rfl⟩⟩
-
-theorem count_snoc (w : List V) (a p : V) :
-    (w ++ [a]).count p = w.count p + if a = p then 1 else 0 := by
-  rw [List.count_append]
-  by_cases h : a = p
-  · subst h
-    simp
-  · simp [h]
 
 /-- Any two legal prefixes from the same initial field can be completed from the end
 of the first to a legal trace whose site counts are the pointwise maximum. -/

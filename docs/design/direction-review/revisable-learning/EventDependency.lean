@@ -8,7 +8,9 @@ determines readiness of every next local release across all reachable prefixes (
 if and only if `P` contains every single-step enabling edge (`Trigger L s`).
 Consequently, a common strict partial order `net : CausalEventNet (V × Nat)` satisfying
 `Reads L s net.prec` exists if and only if `Trigger L s` is acyclic, with the transitive
-closure of `Trigger L s` as the least such strict partial order.
+closure of `Trigger L s` as the least such strict partial order. At the general process level,
+`ProcessOrder.persistent_imp_reads_all` records that `ProcessOrder.Persistent` implies
+universal `EventDependency.Reads` for `Enabled`.
 -/
 
 namespace EventDependency
@@ -259,3 +261,24 @@ theorem exists_net_iff_acyclic (L : Law V) (s : Field V) :
     exact ⟨triggerNet L s hA, triggerNet_reads L s hA⟩
 
 end Redistribution
+
+namespace ProcessOrder
+open Dao.Core.Unfolding
+
+section
+variable {S A : Type} [DecidableEq A]
+
+/-- Persistence implies that `Enabled` at any reachable end-state depends only on the multiset
+of occurred events (the universal relation `Reads`). -/
+theorem persistent_imp_reads_all {proc : Process S A} {s : S}
+    (hP : Persistent proc s) :
+    EventDependency.Reads proc (Enabled proc) s (fun _ _ => True) := by
+  intro w v t u q hw hv hcnt hagree
+  have hle_wv : ∀ p, w.count p ≤ v.count p := fun p =>
+    Nat.le_of_not_lt fun hlt => Nat.lt_irrefl _ ((hagree (p, v.count p) trivial).mp hlt)
+  have hle_vw : ∀ p, v.count p ≤ w.count p := fun p =>
+    Nat.le_of_not_lt fun hlt => Nat.lt_irrefl _ ((hagree (p, w.count p) trivial).mpr hlt)
+  exact ⟨hP w v t u q hw hv hcnt hle_wv, hP v w u t q hv hw hcnt.symm hle_vw⟩
+
+end
+end ProcessOrder

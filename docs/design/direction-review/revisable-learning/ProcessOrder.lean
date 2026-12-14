@@ -1,5 +1,5 @@
-import Chronology
-import Intersection
+import Dao.Core.Unfolding
+import Dao.Core.CausalPosetAndFeedback
 
 set_option autoImplicit false
 
@@ -11,10 +11,12 @@ redistribution laws, coordinates, conservation, or determinism, events are index
 `(a, k) : A × Nat` (the `(k + 1)`-st occurrence of action `a`), and readiness is read from
 `Enabled proc t a` at the actual end-state `t` of each finite reachable trace `Trace proc s w t`.
 
+This module depends only on `Dao.Core.Unfolding` and `Dao.Core.CausalPosetAndFeedback` (and also
+hosts the generic list/order helpers in `namespace Redistribution` for downstream compatibility):
+
 1. `Frontier proc s P` characterizes the actual next enabled event across all reachable traces.
 2. `Persistent proc s` states that pointwise larger action counts with the same target count
-   preserve `Enabled` (covering distinct paths and nondeterministic end-states with equal counts),
-   and implies `EventDependency.Reads proc (Enabled proc) s (fun _ _ => True)`.
+   preserve `Enabled` (covering distinct paths and nondeterministic end-states with equal counts).
 3. Even when `MeetClosed` fails (disjunctive alternatives, e.g. `2, 1, 2`), every enabling prefix
    dominates at least one multiset-minimal enabling history `MinimalHistory proc s f u`. Allowing
    alternative minimal histories (`DisjunctiveFrontier proc s`, a mathematical relation rather than
@@ -29,10 +31,102 @@ redistribution laws, coordinates, conservation, or determinism, events are index
    - Sufficiency constructs the canonical strict partial order `causalNet proc s` (explicitly
      guarding impossible events by `Possible` so irreflexivity and transitivity hold without
      vacuity) and derives `Frontier` directly from `Persistent` and `UniqueMinimalSupport`.
-5. Specializing to `Redistribution.process L` via `enabled_iff_ready` and `ready_mono` directly
-   recovers the redistribution `Frontier ↔ MeetClosed` characterization without passing through
-   `Trigger`.
+
+The bridge `persistent_imp_reads_all` and the redistribution specialization live in
+`EventDependency.lean` and `Intersection.lean` respectively.
 -/
+
+namespace Redistribution
+
+/-- Strict same-action occurrence order: earlier occurrences of an action precede later ones. -/
+def LocalOrder {V : Type} (P : V × Nat → V × Nat → Prop) : Prop :=
+  ∀ (p : V) (i j : Nat), i < j → P (p, i) (p, j)
+
+section ListHelpers
+variable {V : Type} [DecidableEq V]
+
+theorem count_snoc (w : List V) (a p : V) :
+    (w ++ [a]).count p = w.count p + if a = p then 1 else 0 := by
+  rw [List.count_append]
+  by_cases h : a = p
+  · subst h
+    simp
+  · simp [h]
+
+/-- Keep from `w` exactly those occurrences `(a, k)` that also appear in `v` (`k < v.count a`),
+preserving their order in `w`. -/
+def keepCommon : List V → List V → List V
+  | [], _ => []
+  | a :: ws, v => if a ∈ v then a :: keepCommon ws (v.erase a) else keepCommon ws v
+
+theorem keepCommon_sublist (w v : List V) : (keepCommon w v).Sublist w := by
+  induction w generalizing v with
+  | nil => exact .slnil
+  | cons a ws ih =>
+    unfold keepCommon
+    split
+    · exact .cons_cons a (ih _)
+    · exact .cons a (ih _)
+
+theorem keepCommon_count (w v : List V) (p : V) :
+    (keepCommon w v).count p = min (w.count p) (v.count p) := by
+  induction w generalizing v with
+  | nil => simp [keepCommon]
+  | cons a ws ih =>
+    unfold keepCommon
+    by_cases hmem : a ∈ v
+    · rw [if_pos hmem]
+      by_cases hap : a = p
+      · subst hap
+        rw [List.count_cons_self, List.count_cons_self, ih, List.count_erase_self]
+        have hpos : 0 < v.count a := List.count_pos_iff.mpr hmem
+        omega
+      · rw [List.count_cons_of_ne hap, List.count_cons_of_ne hap, ih,
+          List.count_erase_of_ne (fun h => hap h.symm)]
+    · rw [if_neg hmem]
+      by_cases hap : a = p
+      · subst hap
+        have hzero : v.count a = 0 := List.count_eq_zero.mpr hmem
+        rw [ih, hzero]
+        omega
+      · rw [List.count_cons_of_ne hap, ih]
+
+theorem keepCommon_snoc (w v : List V) (a : V) :
+    keepCommon (w ++ [a]) v =
+      if w.count a < v.count a then keepCommon w v ++ [a] else keepCommon w v := by
+  induction w generalizing v with
+  | nil =>
+    simp only [List.nil_append, keepCommon, List.count_nil]
+    by_cases hmem : a ∈ v
+    · rw [if_pos hmem, if_pos (List.count_pos_iff.mpr hmem)]
+    · rw [if_neg hmem, if_neg (mt List.count_pos_iff.mp hmem)]
+  | cons b ws ih =>
+    simp only [List.cons_append, keepCommon]
+    by_cases hmem : b ∈ v
+    · rw [if_pos hmem, if_pos hmem, ih (v.erase b)]
+      have hiff : ws.count a < (v.erase b).count a ↔ (b :: ws).count a < v.count a := by
+        by_cases hba : b = a
+        · subst hba
+          rw [List.count_cons_self, List.count_erase_self]
+          have hpos : 0 < v.count b := List.count_pos_iff.mpr hmem
+          omega
+        · rw [List.count_cons_of_ne hba, List.count_erase_of_ne (fun h => hba h.symm)]
+      by_cases hlt : ws.count a < (v.erase b).count a
+      · rw [if_pos hlt, if_pos (hiff.mp hlt), List.cons_append]
+      · rw [if_neg hlt, if_neg (mt hiff.mpr hlt)]
+    · rw [if_neg hmem, if_neg hmem, ih v]
+      have hiff : ws.count a < v.count a ↔ (b :: ws).count a < v.count a := by
+        by_cases hba : b = a
+        · subst hba
+          have hzero : v.count b = 0 := List.count_eq_zero.mpr hmem
+          omega
+        · rw [List.count_cons_of_ne hba]
+      by_cases hlt : ws.count a < v.count a
+      · rw [if_pos hlt, if_pos (hiff.mp hlt)]
+      · rw [if_neg hlt, if_neg (mt hiff.mpr hlt)]
+
+end ListHelpers
+end Redistribution
 
 namespace ProcessOrder
 open Dao.Core.Unfolding Dao.Core.CausalPosetAndFeedback
@@ -83,18 +177,6 @@ def Persistent (proc : Process S A) (s : S) : Prop :=
     (∀ p, w.count p ≤ v.count p) →
     Enabled proc t q →
     Enabled proc u q
-
-/-- Persistence implies that `Enabled` at any reachable end-state depends only on the multiset
-of occurred events (the universal relation `Reads`). -/
-theorem persistent_imp_reads_all {proc : Process S A} {s : S}
-    (hP : Persistent proc s) :
-    EventDependency.Reads proc (Enabled proc) s (fun _ _ => True) := by
-  intro w v t u q hw hv hcnt hagree
-  have hle_wv : ∀ p, w.count p ≤ v.count p := fun p =>
-    Nat.le_of_not_lt fun hlt => Nat.lt_irrefl _ ((hagree (p, v.count p) trivial).mp hlt)
-  have hle_vw : ∀ p, v.count p ≤ w.count p := fun p =>
-    Nat.le_of_not_lt fun hlt => Nat.lt_irrefl _ ((hagree (p, w.count p) trivial).mpr hlt)
-  exact ⟨hP w v t u q hw hv hcnt hle_wv, hP v w u t q hv hw hcnt.symm hle_vw⟩
 
 /-! ## 2. Prefix extraction and necessity (`Frontier → Persistent ∧ MeetClosed`) -/
 
@@ -480,57 +562,5 @@ theorem exists_localOrder_frontier_net_iff (proc : Process S A) (s : S) :
    fun ⟨hP, hM⟩ => ⟨causalNet proc s, causalPrec_localOrder proc s, causalNet_frontier hP hM⟩⟩
 
 end Generic
-
-/-! ## 5. Direct recovery of the redistribution criterion (without `Trigger`) -/
-
-section RedistributionRecovery
-variable {V : Type} [DecidableEq V]
-
-theorem redistribution_persistent (L : Redistribution.Law V) (s : Redistribution.Field V) :
-    Persistent (Redistribution.process L) s := by
-  intro w v t u q hw hv hcnt hle hen
-  exact Redistribution.enabled_iff_ready.mpr
-    (Redistribution.ready_mono hw hv q hcnt hle (Redistribution.enabled_iff_ready.mp hen))
-
-theorem redistribution_possible_iff (L : Redistribution.Law V) (s : Redistribution.Field V)
-    (f : V × Nat) :
-    Possible (Redistribution.process L) s f ↔ Redistribution.Possible L s f :=
-  ⟨fun ⟨w, t, hw, hcnt, hen⟩ => ⟨w, t, hw, hcnt, Redistribution.enabled_iff_ready.mp hen⟩,
-   fun ⟨w, t, hw, hcnt, hrt⟩ => ⟨w, t, hw, hcnt, Redistribution.enabled_iff_ready.mpr hrt⟩⟩
-
-theorem redistribution_frontier_iff (L : Redistribution.Law V) (s : Redistribution.Field V)
-    (P : V × Nat → V × Nat → Prop) :
-    Frontier (Redistribution.process L) s P ↔ Redistribution.Frontier L s P := by
-  constructor <;> intro hF f w t hw
-  · have h := hF f w t hw
-    rw [Redistribution.enabled_iff_ready, redistribution_possible_iff] at h
-    exact h
-  · have h := hF f w t hw
-    rw [← Redistribution.enabled_iff_ready, ← redistribution_possible_iff] at h
-    exact h
-
-theorem redistribution_meetClosed_iff (L : Redistribution.Law V) (s : Redistribution.Field V) :
-    MeetClosed (Redistribution.process L) s ↔ Redistribution.MeetClosed L s :=
-  Iff.rfl
-
-/-- Direct recovery of the redistribution `Frontier ↔ MeetClosed` characterization from the
-process-level mother theorem, without invoking any `Trigger` characterization. -/
-theorem redistribution_exists_localOrder_frontier_net_iff_meetClosed
-    (L : Redistribution.Law V) (s : Redistribution.Field V) :
-    (∃ net : CausalEventNet (V × Nat),
-      Redistribution.LocalOrder net.prec ∧ Redistribution.Frontier L s net.prec) ↔
-      Redistribution.MeetClosed L s := by
-  have hnet :
-      (∃ net : CausalEventNet (V × Nat),
-        Redistribution.LocalOrder net.prec ∧ Redistribution.Frontier L s net.prec) ↔
-      (∃ net : CausalEventNet (V × Nat),
-        Redistribution.LocalOrder net.prec ∧ Frontier (Redistribution.process L) s net.prec) :=
-    ⟨fun ⟨net, hLoc, hF⟩ => ⟨net, hLoc, (redistribution_frontier_iff L s net.prec).mpr hF⟩,
-     fun ⟨net, hLoc, hF⟩ => ⟨net, hLoc, (redistribution_frontier_iff L s net.prec).mp hF⟩⟩
-  exact hnet.trans
-    ((exists_localOrder_frontier_net_iff (Redistribution.process L) s).trans
-      ⟨fun ⟨_, hM⟩ => hM, fun hM => ⟨redistribution_persistent L s, hM⟩⟩)
-
-end RedistributionRecovery
 
 end ProcessOrder

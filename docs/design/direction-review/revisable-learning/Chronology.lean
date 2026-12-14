@@ -24,10 +24,6 @@ it is not claimed to coincide with any individual execution word's `SupplyOrder.
 namespace Redistribution
 open Dao.Core.Unfolding Dao.Core.CausalPosetAndFeedback
 
-/-- Strict same-site firing order: earlier occurrences at each site precede later ones. -/
-def LocalOrder {V : Type} (P : V × Nat → V × Nat → Prop) : Prop :=
-  ∀ (p : V) (i j : Nat), i < j → P (p, i) (p, j)
-
 section
 variable {V : Type} [DecidableEq V]
 
