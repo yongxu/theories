@@ -186,6 +186,58 @@ def handoff():
     return checks
 
 
+def tilt(u, v):
+    gain = -sum(i * j for i, j in zip(u, v))
+    return tuple(j + gain * i for i, j in zip(u, v))
+
+
+def first_quorum(slots, ballots):
+    seen = set()
+    for j, slot in enumerate(slots, 1):
+        if slot == "expire":
+            break
+        if slot == "restart":
+            seen.clear()
+        if slot in ballots:
+            seen.add(slot)
+        if {1, 3} <= seen:
+            return j
+    return None
+
+
+def joined():
+    """Run the same decision rule, then check the action at both placements."""
+    a, m, b = (1, 0), (-1, 1), (0, -1)
+    after = tilt(m, b)
+    histories = {"once": after, "reverse": b, "none": b, "twice": tilt(m, after)}
+    trials = 0
+    for name, end in histories.items():
+        strength = -sum(x * y for x, y in zip(a, end))
+        for append, due in product([False, True], range(10)):
+            success = True
+            for schedule, request, offset in product(
+                ([1, 1, 3, "expire"], [3, 1, "expire"]), range(4), (-3, 0, 5)
+            ):
+                tip = offset + ((request >> 1) & 1) * strength
+                senders = ({1} if request & 1 else set()) | ({3} if tip != offset else set())
+                poll = first_quorum(schedule, senders)
+                # Begin with one against three. Reverse two old pairs or add four.
+                memory = (1, 3, 3, 1)
+                if poll is not None:
+                    changed = (5, 3, 3, 1) if append else (3, 1, 1, 3)
+                    instructions = 4 if append else 2
+                    if 1 + poll + instructions <= due:
+                        memory = changed
+                for left in (True, False):
+                    l, r = memory[:2] if left else memory[1::-1]
+                    releases = (l + 1 > r) == left
+                    success &= l + 1 != r and releases == (request == 3)
+                    trials += 1
+            check(success == (name == "once" and due >= (8 if append else 6)),
+                  (name, due, append))
+    return trials
+
+
 if __name__ == "__main__":
     print("Families and view pairs:", extremes())
     print("Families and two hidden delivery patterns:", uncertainty())
@@ -194,3 +246,4 @@ if __name__ == "__main__":
     print("Minimum simultaneous names checked for 1 to 4 spokes")
     print("Notice schedules, sender sets and thresholds:", windows())
     print("Two contact orders and concrete reaction costs:", handoff())
+    print("Joint decision and terminal actions:", joined())

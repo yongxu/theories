@@ -1,6 +1,6 @@
 # 一场变化怎样产生能理解并改变它的结构
 
-**[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　两次相遇、同一份名单。先后调换，机会就交到另一人手里。沿[一次实际改选](joint-redirection/README.zh.md#case)看谁能接手，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md) · [撤去旧用途之后](formation-of-concern/OLD-USE.zh.md)
+**[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　中介退出前作用一次，远端的一位和另一位知情者终于可以合力改变行动。重复同一步，机会反而消失。[从分化到实际改向](joint-redirection/README.zh.md#joined)，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md) · [撤去旧用途之后](formation-of-concern/OLD-USE.zh.md)
 
 **[全图盘点](FULL-MAP-2026-12-14.zh.md#ren) · [Gemini Neon 团队交接与返工次序](rework/README.zh.md)**　先查哪些能力被预先写进了模型。[正门槛的紧急刹车](FULL-MAP-2026-12-14.zh.md#brake)能到期，却没有一条启用后能靠表决撤销的路径。
 
