@@ -4,6 +4,8 @@
 
 [一般定理](../../../../formal/Dao/Core/Guarantee.lean#L180) · [有记录的交接](../../../../formal/Dao/Core/Handoff.lean#L106) · [原问题与缺口](../ALIGNMENT-REVIEW-2026-12-14.zh.md#gaps)
 
+**[新材料已经改变了后来的可能，为什么逐对比较完全看不出来？](FORMATION.zh.md)** 从[至多几条二选记录能检出变化](FORMATION.zh.md#binary)追到[旧材料第一次不够用的那一步](FORMATION.zh.md#where)。在成分不能重复的组合律下，可[计算最小容量并造出接续](CAPACITY.zh.md#solve)。
+
 **[一路都选得通，所求的就实现了吗？](ROUTES.zh.md)** 两套目标可以对所有一步选择同答，一套逐项实现，另一套一项也没实现。可从[实际后果推出所需的最少读数](READINGS.zh.md#size)，再看[四态读者为什么必须交替](ONLINE.zh.md#phase)和[有限记录能学到哪一步](ONLINE.zh.md#learn)。
 
 **[从一次改选，能看出以前的解释缺了什么？](ENDS.zh.md)** 从可达后果检验每种解释都得用上的区别，分清[做得到的事变了](ENDS.zh.md#gain)与[能问清的事变了](ENDS.zh.md#distinction)。[后来者能否只带走同一份有限记录](MEMORY.zh.md)，看[给定新的请求之后还能保证什么](MEMORY.zh.md#policy)。

@@ -1,21 +1,38 @@
 #!/usr/bin/env bash
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
-if (( $# > 1 )) || [[ $# == 1 && ${1:-} != --possibility && ${1:-} != --ends && ${1:-} != --concern && ${1:-} != --routes ]]; then
-  echo "Usage: $0 [--possibility|--ends|--concern|--routes]" >&2
+usage() {
+  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials [FILE.lean]]" >&2
   exit 2
+}
+consumer=
+if (( $# == 2 )) && [[ $1 == --materials && -f $2 ]]; then
+  case $2 in
+    /*) consumer=$2 ;;
+    *) consumer="$PWD/$2" ;;
+  esac
+elif (( $# > 1 )); then
+  usage
 fi
+case ${1:-} in
+  ""|--possibility|--ends|--concern|--routes|--materials) ;;
+  *) usage ;;
+esac
 src=$(cd "$(dirname "$0")" && pwd)
 base=$(dirname "$src")
 cd "$src/../../../../formal"
 out=$(mktemp -d "${TMPDIR:-/tmp}/common-reading.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_NUM_THREADS=1
-./lakew build Dao.Core
-export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
+# The formation slice imports only the papers and Lean itself.
+if [[ ${1:-} == --materials ]]; then
+  export LEAN_PATH="$out"
+else
+  ./lakew build Dao.Core
+  export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
 
-# Use the repository's zero-axiom policy for generated and private declarations too.
-python3 - "$out/Focused.lean" <<'PY'
+  # Use the repository's zero-axiom policy for generated and private declarations too.
+  python3 - "$out/Focused.lean" <<'PY'
 from pathlib import Path
 import re
 import sys
@@ -46,7 +63,8 @@ run_cmd do
 """)
 print(f"Checking {len(names)} individual Core guards.")
 PY
-lean -j1 -DwarningAsError=true "$out/Focused.lean"
+  lean -j1 -DwarningAsError=true "$out/Focused.lean"
+fi
 
 compile() {
   if ! lean -j1 -DwarningAsError=true -R "$1" -o "$out/$2.olean" "$1/$2.lean" >"$out/$2.log" 2>&1; then
@@ -74,6 +92,10 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+ChoiceTests.signsIff ChoiceTests.misses BinaryEvidence.binary BinaryEvidence.fromNo
+BinaryEvidence.self SmallCover.restrictTo FirstSelection.present FirstSelection.initial
+DisjointAssembly.source DisjointAssembly.combine DisjointContext.sideReady SeedHistory.least
+SeedHistory.down
 RouteRecord.reached RouteRecord.position RouteRecord.endpoints RouteRecord.admitsEnd
 RouteRecord.carry RouteRecord.familyIff RouteOpportunity.earlier RouteOpportunity.seenIff
 RouteOpportunity.full RouteOpportunity.persists RouteOpportunity.absent
@@ -115,6 +137,8 @@ Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolic
 HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
 """.split())
 prop = set("""
+DisjointAssembly.nonempty DisjointContext.fixed DisjointContext.fixedSize
+DisjointContext.growing ListedMenus.listIff ListedMenus.clean CheckCapacity.failed
 RouteExtension.seenAppend Ongoing.directed Unfinished.everyTime Unfinished.achieved
 Unfinished.never LocalMenus.stageFit Prospective.rule ReadingRoute.hitReady
 OnlineReading.sameReport OnlineReading.update ForcedPhase.sameSide ForcedPhase.equivalent
@@ -147,6 +171,9 @@ FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend Fi
 FieldLimit.certIff FieldLimit.missed
 """.split())
 classical = set("""
+ChoiceTests CommonTest BinaryEvidence SmallCover MaterialCut FirstSelection DisjointAssembly
+DisjointContext ScheduleChoice SeedHistory ScheduleBoundary BinaryWidth ProductGoals
+ListedMenus CheckCapacity
 RouteRecord RouteOpportunity RouteExtension LastingReasons ReasonFork CommonOrigin LocalChoice
 Ongoing Fulfillment Unfinished LocalMenus Beforehand MenuTest Prospective PastNeeded
 HistoryTime ReadingRoute DelayTest SeparateEnds ReadingSize OutcomeSeries RouteReadings
@@ -158,6 +185,12 @@ PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax
 RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
 """.split())
 standard = set("""
+BinaryEvidence.positive BinaryEvidence.negative SmallCover.count SmallCover.smallList
+SmallCover.rows DisjointAssembly.meanings DisjointAssembly.possible DisjointAssembly.height
+DisjointAssembly.atZero DisjointAssembly.joinAt DisjointAssembly.built
+DisjointAssembly.stockIff DisjointContext.bound DisjointContext.execute DisjointContext.pack
+DisjointContext.growingSize ScheduleChoice.worksIff ListedMenus.edgesIff
+ListedMenus.positiveIff ListedMenus.negativeIff CheckCapacity.scanIff
 RouteExtension.same HistoryTime.switch HistoryTime.supply OutcomeSeries.realize
 PhaseReading.combine RouteViews.clock CycleEvidence.earlier CycleEvidence.later
 CycleEvidence.past CycleEvidence.foundIff CycleEvidence.after LearnStops.repeated
@@ -199,6 +232,33 @@ PY
 }
 
 compile "$base" ProofAudit
+
+materials() (
+  # Assemble against this checkout only. Keep unqualified formation
+  # module names separate from other lines in the default run.
+  out="$out/materials"
+  mkdir "$out"
+  export LEAN_PATH="$out:$LEAN_PATH"
+  for m in Assembly Substitution FirstUse Offers Material Stock Onset Propagation \
+      Novelty Depth Origin Impact; do
+    compile "$base/causal-order/formation" "$m"
+  done
+  verify ChoiceTests CommonTest BinaryEvidence SmallCover MaterialCut FirstSelection \
+    DisjointAssembly DisjointContext ScheduleChoice SeedHistory ScheduleBoundary \
+    BinaryWidth ProductGoals ListedMenus CheckCapacity
+  if [[ -n $consumer ]]; then
+    lean -j1 -DwarningAsError=true "$consumer"
+  fi
+)
+if [[ ${1:-} == --materials ]]; then
+  compile "$base/causal-order" OrderBasis
+  compile "$base/formation-of-concern" Choice
+  verify EvidenceClosure Coverage SignedChoices ConcernTransfer FiniteEvidence \
+    ComparisonTable GoalLanguage
+  materials
+  exit 0
+fi
+
 if [[ ${1:-} == --concern ]]; then
   compile "$base/formation-of-concern" Choice
   verify EvidenceClosure Coverage SignedChoices ConcernTransfer
@@ -271,6 +331,7 @@ if [[ ${1:-} == --ends ]]; then
 fi
 
 routes
+materials
 
 for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
   compile "$base/learning-seed" "$m"

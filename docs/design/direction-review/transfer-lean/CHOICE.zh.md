@@ -2,6 +2,8 @@
 
 [回到选择与关切](ENDS.zh.md#choices) · [从多种可达结果读比较](EvidenceClosure.lean#L127) · [可导入的对应证明](ConcernTransfer.lean)
 
+若描述来自实际组合，见[接续如何首次支持一项排除](FORMATION.zh.md#onset)。单成分作选项时，[沿原路径能追到多少个不同选项](CAPACITY.zh.md#record)可以从记录直接检验。
+
 关切形成线的[原记录](../formation-of-concern/Choice.lean#L15)允许同一描述对应多个选项。每次观察至少确认一个入选项，另记哪些项确实可选、哪些遭到明确排除。描述上的比较只需自反和传递，入选者须至少与每个可选项一样好。
 
 | 要核对的说法 | 对应的 Lean 证明 |
