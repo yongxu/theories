@@ -109,12 +109,20 @@ $$
 
 另有一对值得回看的反例。旧名循环回来，原来的共同体可以没有相续。每一步都换新名字，承接却可以一直在。见 `MovingWholes.lean` 中的 `label_loop_on_no_continuing_whole`、`kept_whole_without_label_loop`。这里读了原证，没有把这两条算进本次重编。
 
-在仓库根目录运行。需要本地归档对象和 `formal/lean-toolchain` 对应的工具链。脚本用 `./lakew build Dao.Core.CausalPosetAndFeedback` 准备事件偏序模块，在临时目录重编指定历史依赖，查 [Release](Release.lean)、[History](History.lean)、[CausalGrid](CausalGrid.lean) 的具名公开定理。允许 Lean 的 `propext`、`Quot.sound`、`Classical.choice`，逐条显示依赖。
+在仓库根目录运行，需本地归档对象与 `formal/lean-toolchain` 工具链。[check.py](check.py) 先用 `./lakew` 备妥三个核心模块（`Dao.Core.CausalPosetAndFeedback`、`Dao.Core.LandedCatch`、`Dao.Core.Handoff`），在临时目录以警告作错重编历史依赖（`Becoming.Boundaries`、`NondualCore`），再依次编译上游 [LastSafeLanding](../LastSafeLanding.lean)、[AfterLanding](../after-landing/AfterLanding.lean) 与本目录全部模块（含 [Release](Release.lean)、[History](History.lean)、[CausalGrid](CausalGrid.lean) 及[一般分送与四步结果](../CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)）。最后由 [Audit.lean](Audit.lean) 核查上述模块，拒绝新增公理并逐条确认具名公开定理仅依赖 `propext`、`Quot.sound`、`Classical.choice`。
+
+[check_processes.py](check_processes.py) 用纯标准库独立复核 [ProcessOrder.lean](ProcessOrder.lean) 与 [ProcessLanguage.lean](ProcessLanguage.lean)。脚本在可能事件域上枚举保留同动作先后的严格偏序，核对传递偏序唯一性、极小许可经历与两类判据。词可判只要求可行词后存在可续接末态，现场可判还要求同一词到达的每个真实末态许可一致。有限偏序必有全线性化，而路径至多三步，所以可能事件超过三件时可直接排除。下表结果仅描述这两类有限枚举范围。
+
+| 枚举范围 | 总数 | 词可判 | 现场可判 |
+|---|---:|---:|---:|
+| 4 状态 0..3（初态 0，$i<j$ 边任选 $\{a,b\}$ 子集，允许非确定与重复） | 4096 | 548 | 378 |
+| 3 种动作各至多一次的含空串前缀封闭词集 | 1000 | 32 | 32 |
 
 ```sh
 p=docs/design/direction-review
 python3 -B "$p/revisable-learning/check.py"
 python3 -B -O "$p/revisable-learning/check_prefixes.py"
+python3 -B -O "$p/revisable-learning/check_processes.py"
 r=archive/v1-final
 s=sources/15-codex-theory-conversations
 b=experiments/integrated-correction/general-framework/generative-basis/lean
