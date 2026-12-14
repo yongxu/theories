@@ -87,7 +87,9 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   OpeningAnother OutOfReach
   NoUnitSupply WithWhatRemains SignalDirection ThroughZero UntilTheEnd WhoseValues
   FromInvitations WhenEveryoneMeets AnotherOrigin LeftUnheard FirstSilence SameBackground
-  OneMoreStart OneOpen OneFork SameOpening)
+  OneMoreStart OneOpen OneFork SameOpening
+  AnySender AloneAtTheCenter StillOutside OneExcluded EveryPair OutOfPhase OneSwap
+  StayingAvailable WhenItArrives PrivateWindow)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -107,3 +109,4 @@ python3 -B "$here/check_divide.py"
 python3 -B "$here/check_comparisons.py"
 python3 -B "$here/check_pulse.py"
 python3 -B "$here/check_amount.py"
+python3 -B "$here/check_turns.py"
