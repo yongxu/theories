@@ -4,6 +4,8 @@
 
 **[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　中介退出前作用一次，远端的一位和另一位知情者终于可以合力改变行动。重复同一步，机会反而消失。[从分化到实际改向](joint-redirection/README.zh.md#joined)，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md) · [撤去旧用途之后](formation-of-concern/OLD-USE.zh.md)
 
+**[一段相遇留下的区别，什么时候还来得及用？](reading-in-time/README.zh.md)**　读完剩两次，排除一种来历就可能够用。把表决、读数和行动放在同一只钟上，再问[谁会在追求最高均值时失去原有的保证](reading-in-time/README.zh.md#keep)。
+
 **[全图盘点](FULL-MAP-2026-12-14.zh.md#ren) · [Gemini Neon 团队交接与返工次序](rework/README.zh.md)**　先查哪些能力被预先写进了模型。[正门槛的紧急刹车](FULL-MAP-2026-12-14.zh.md#brake)能到期，却没有一条启用后能靠表决撤销的路径。
 
 **[Alignment 是我们当下的第一目标。](ALIGNMENT-2026-12-14.zh.md)** 一种做法越来越成功，为什么反而可能让自己和别人的未来越来越窄？人和 AI 怎样在还来得及的时候察觉、转向，并让后来者有能力纠正这次转向？[从原问走向形式化证明](ROADMAP-2026-12-12.zh.md#alignment) · [已有证明、旧 100% 与十个具体缺口](ALIGNMENT-REVIEW-2026-12-14.zh.md)

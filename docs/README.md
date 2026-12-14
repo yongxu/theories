@@ -2,6 +2,8 @@
 
 [一次变化，为谁留下了哪些还能走的路？](design/direction-review/continuation/README.zh.md)　从小湖何时收船，到哪些差别能解释改选，再到消息分散时谁还能及时纠正。
 
+[还剩六格，要花一格读记录吗？](design/direction-review/reading-in-time/README.zh.md)　一次读数可以帮人选对下一步，也会用掉本来能试完最后一对的时间。
+
 [全图盘点与返工依据](design/direction-review/FULL-MAP-2026-12-14.zh.md)　哪几段已有生成证明？为什么有解除路径，当事人却无法表决撤销？
 
 [当下的第一目标 · Alignment 与生生不息的边界](design/direction-review/ALIGNMENT-2026-12-14.zh.md)　Ren 与 Codex 的完整问答及确认。　[已经证明了多少，具体还差什么？](design/direction-review/ALIGNMENT-REVIEW-2026-12-14.zh.md)
