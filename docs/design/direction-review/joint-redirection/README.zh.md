@@ -28,7 +28,7 @@
 
 **中间的人离开，还能由别处接手吗？** [不再排列先后，两次相同的写入和采样能让各处读回共同结果](WHO-REMAINS.zh.md#field)。[谁赶得上，谁会留下](WHO-REMAINS.zh.md#time)，还须看[事先是否知道谁会晚表态](WHO-REMAINS.zh.md#unknown)。[把原来另外三处的意见也算进来](WHO-REMAINS.zh.md#outside)，结论又会改变。
 
-**两位都说过反对，为什么和谁都没反对一样？** [旧联系消散以前的意见](BEFORE-THE-CUT.zh.md#answer)可能与新意见相抵。用同一个本地自检决定[何时开口、从何时开始比较](BEFORE-THE-CUT.zh.md#local)，能让反对真正阻止发令。[只验最后的状态](BEFORE-THE-CUT.zh.md#silence)，还会错把一次误操作当成停手。
+**两位都说过反对，为什么和谁都没反对一样？** [旧联系消散以前的意见](BEFORE-THE-CUT.zh.md#answer)可能与新意见相抵。用同一个本地自检决定[何时开口、从何时开始比较](BEFORE-THE-CUT.zh.md#local)，能让反对真正阻止发令。[三轮为何不能缩成两轮](BEFORE-THE-CUT.zh.md#earliest)，把原数全留给右边，比较三种经历就能看出原因。[只验最后的状态](BEFORE-THE-CUT.zh.md#silence)，还会错把一次误操作当成停手。
 
 <a id="joined"></a>
 ## 一次相遇怎样让后来两处有机会改向？

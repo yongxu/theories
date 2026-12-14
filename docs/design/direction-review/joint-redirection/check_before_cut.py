@@ -128,7 +128,46 @@ def six_writers():
     return cases
 
 
+def non_amplifying():
+    # No role cue or private probe at the decoder. The timetable is given.
+    count = 0
+    for scene, end, old, rows, w in before(3):
+        for x, y in product(range(-4, 5), repeat=2):
+            v = [x, y, w[3]-x-y]
+            for votes in VOTES:
+                stop = old or any(votes)
+                if not stop and min(v) < min(0, w[3]):
+                    continue
+                log = history([rows[i] for i in HEIRS], v, (1, 2, 1), votes, 3)
+                for own, (a, b, c, d) in log:
+                    final = d+2*c
+                    blocked = own or c+2*b != final or b+2*a < 3*min(0, final)
+                    act([None if blocked else decide(final, False)], stop, scene, end)
+                    count += 1
+    return count
+
+
+def no_two_round_rule():
+    # These three histories each allocate everything to the right.
+    basic, old = list(before(3))[:2]
+    rows = [basic[3][i] for i in HEIRS]
+    start, earlier = [0, 0, basic[4][3]], [0, 0, old[4][3]]
+    assert (start, earlier) == ([0, 0, -1], [0, 0, -4])
+    no = history(rows, start, QUIET, QUIET)
+    left_only = (1, 0, 0)
+    for delay in (1, 2, 3):
+        if_late = history(rows, start, (delay, 0, 0), left_only)
+        assert if_late[2] == no[2]
+    # Left's row, initial value and opinion are unchanged, forcing the
+    # same immediate decision to write when the old sender also objected.
+    both = history(rows, earlier, QUIET, left_only)
+    assert both[1] == no[1]
+    return no[1]
+
+
 if __name__ == "__main__":
     print("Commands checked and old writes allowing a wrong outcome:", simultaneous())
     print("Timetable tests, possible by position or without:", indistinguishable())
     print("Six writers, same private tests, actual restoration or abstention:", six_writers())
+    print("No probe at decision under a lower bound on quiet shares:", non_amplifying())
+    print("Centre's identical observations in the two-round obstruction:", no_two_round_rule())
