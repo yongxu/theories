@@ -94,7 +94,9 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   ThirdReply AThirdPlace
   NoFourth BeforeItStopped
   WhichRefusal
-  SpeakInTime ActOnTheSum TwoDivisionsHere FromActualAttempts DesignatedPlace)
+  SpeakInTime ActOnTheSum TwoDivisionsHere FromActualAttempts DesignatedPlace
+  CommonField WhatCouldReach ReadTheLastTwo WhoseActCanCount
+  AllThatMatters OneAbleActor NoPublicClock TimeRemembered NoNameToCall WhoWasLeftOutside SixStillWriting)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -104,7 +106,7 @@ for name in "${modules[@]}"; do
     compile "$review/reading-in-time" ReportClock ReturnAttempts HeardCalls HandOver LastCall \
       AtTheReceiver TwoPulses WhoActs ShareReading AfterDivision AfterManyContacts \
       NoFixedInitiator WhoRemains ContactTrace LastRecipient DepthConflict ReadResponse \
-      PrivateStop BothMayObject
+      PrivateStop BothMayObject MissingEvidence Spread BeforeLoss LocalExecution
   fi
   compile "$here" "$name"
 done
@@ -127,3 +129,4 @@ python3 -B "$here/check_amount.py"
 python3 -B "$here/check_turns.py"
 python3 -B "$here/check_replies.py"
 python3 -B "$here/check_objections.py"
+python3 -B "$here/check_shared_field.py"
