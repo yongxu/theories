@@ -13,6 +13,8 @@
 
 [谁还来得及说停？](WHEN-TO-YIELD.zh.md)　同一分工可以一直把原来的事办好，也可能让刚刚接手的人已经来不及改变它。把异议的时点挪到一次相遇前后，逐步核对谁能使它生效。
 
+[一处缺席，谁还能让事情停下来？](WHEN-ONE-IS-MISSING.zh.md)　从共同可能性怎样丧失，推到一项区别至少要传到几处。两边都能看懂，仍可能无法各自动手。
+
 <a id="case"></a>
 ## 同一份答复救了谁，误了谁？
 
@@ -143,6 +145,7 @@ python3 -B -O "$D/examples.py"
 python3 -B -O "$D/handoff.py"
 python3 -B -O "$D/successors.py"
 python3 -B -O "$D/revisable.py"
+python3 -B -O "$D/missing.py"
 python3 -B "$D/check.py" --build "$BUILD" --formal "$FORMAL"
 ```
 
