@@ -1,4 +1,4 @@
-"""Compile and audit pure causal-order Lean modules (and optional labeled bridges)."""
+"""Compile and audit pure causal-order Lean modules (and optional labeled/history layers)."""
 from collections.abc import Mapping
 from pathlib import Path
 import argparse
@@ -12,16 +12,38 @@ FORMAL_DIR = HERE.parents[3] / "formal"
 PROOF_AUDIT = REVIEW_DIR / "ProofAudit.lean"
 REVISABLE_DIR = REVIEW_DIR / "revisable-learning"
 LABELED_DIR = HERE / "labeled"
+HISTORY_DIR = HERE / "history"
 
 CORE_BASE = ("Dao.Core.CausalPosetAndFeedback",)
 CORE_LABELS = ("Dao.Core.Unfolding",)
+CORE_UNIT = "Dao.Core.Unit"
+CORE_CONTINUATION = "Dao.Core.Continuation"
+CORE_HISTORY = (CORE_UNIT, CORE_CONTINUATION)
 BASE = (
     "OrderBasis", "Presentation", "Reconstruction", "Exchange", "Identity",
     "Availability", "Reachable", "SquareEvents", "Paths", "HistoryTree", "EventMap",
     "Linearization",
 )
+BASE_WITHOUT_HISTORY_TREE = tuple(m for m in BASE if m != "HistoryTree")
 PROCESS = ("ProcessOrder", "ProcessLanguage")
 LABELED = ("Occurrences", "Comparison")
+
+BRANCHING_WINDOW = ("BranchingWindow",)
+HISTORY_INQUIRY = (
+    "Inquiry", "Transformers", "Descent", "Matching", "Distinction",
+    "FiniteTests", "UniformChoice", "Support", "Effects", "Derivation",
+)
+HISTORY_ORDER = (
+    "Extension", "RecoverOrder", "OrderFiber", "OrderEvents", "FromQuestions",
+    "LocalOrder", "Alternatives", "Origins", "SquareLift", "Detour", "BackwardSquare",
+    "Rigidity", "Projection", "JointRefinement", "ExactQuotient",
+)
+HISTORY_BOUNDARY = (
+    "Splice", "HistoryBoundary", "HistoryMerges", "Multiplicity", "HistoryQuotient",
+)
+HISTORY_BRIDGES = ("ExistingResults",)
+HISTORY_GENERAL = (*HISTORY_INQUIRY, *HISTORY_ORDER, *HISTORY_BOUNDARY)
+HISTORY = (*HISTORY_GENERAL, *HISTORY_BRIDGES)
 
 
 def check_dir_exact(directory: Path, expected: tuple[str, ...]) -> list[tuple[str, Path]]:
@@ -37,21 +59,45 @@ def check_dir_exact(directory: Path, expected: tuple[str, ...]) -> list[tuple[st
 
 
 def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
-               labeled_dir: Path = LABELED_DIR, labels: bool = False):
+               labeled_dir: Path = LABELED_DIR, labels: bool = False,
+               history_dir: Path = HISTORY_DIR, review_dir: Path = REVIEW_DIR,
+               history: bool = False):
+    core = list(CORE_BASE)
     plan = check_dir_exact(base_dir, BASE)
     layers = [(BASE, ("Init", *CORE_BASE, *BASE))]
-    if not labels:
-        return list(CORE_BASE), plan, layers
 
-    core = [*CORE_BASE, *CORE_LABELS]
-    for name in PROCESS:
-        path = revisable_dir / f"{name}.lean"
-        if not path.is_file():
-            raise FileNotFoundError(f"Missing general process module: {path}")
-        plan.append((name, path))
-    plan.extend(check_dir_exact(labeled_dir, LABELED))
-    layers.append((PROCESS, ("Init", *core, *PROCESS)))
-    layers.append((LABELED, ("Init", *core, *BASE, *PROCESS, *LABELED)))
+    if labels:
+        label_core = (*CORE_BASE, *CORE_LABELS)
+        core.extend(CORE_LABELS)
+        for name in PROCESS:
+            path = revisable_dir / f"{name}.lean"
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing general process module: {path}")
+            plan.append((name, path))
+        plan.extend(check_dir_exact(labeled_dir, LABELED))
+        layers.append((PROCESS, ("Init", *label_core, *PROCESS)))
+        layers.append((LABELED, ("Init", *label_core, *BASE, *PROCESS, *LABELED)))
+
+    if history:
+        core.extend(CORE_HISTORY)
+        history_plan = check_dir_exact(history_dir, HISTORY)
+        general_plan = history_plan[:len(HISTORY_GENERAL)]
+        bridge_plan = history_plan[len(HISTORY_GENERAL):]
+        plan.extend(general_plan)
+        for name in BRANCHING_WINDOW:
+            path = review_dir / f"{name}.lean"
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing branching window module: {path}")
+            plan.append((name, path))
+        plan.extend(bridge_plan)
+        layers.extend((
+            (HISTORY_INQUIRY, ("Init", *HISTORY_INQUIRY)),
+            (HISTORY_ORDER, ("Init", *BASE_WITHOUT_HISTORY_TREE, *HISTORY_INQUIRY, *HISTORY_ORDER)),
+            (HISTORY_BOUNDARY, ("Init", *BASE, *HISTORY_INQUIRY, *HISTORY_ORDER, *HISTORY_BOUNDARY)),
+            (BRANCHING_WINDOW, ("Init", CORE_UNIT)),
+            (HISTORY_BRIDGES, ("Init", *HISTORY_INQUIRY, CORE_CONTINUATION, *BRANCHING_WINDOW)),
+        ))
+
     return core, plan, layers
 
 
@@ -97,10 +143,10 @@ def make_driver(modules, layers) -> str:
     )
 
 
-def build(out: Path, labels: bool = False) -> None:
+def build(out: Path, labels: bool = False, history: bool = False) -> None:
     if not PROOF_AUDIT.is_file():
         raise FileNotFoundError(f"Missing ProofAudit module: {PROOF_AUDIT}")
-    core, plan, layers = plan_build(labels=labels)
+    core, plan, layers = plan_build(labels=labels, history=history)
     lake_env, lean_env = make_env(out)
 
     subprocess.run(["./lakew", "build", *core], cwd=FORMAL_DIR, env=lake_env, check=True)
@@ -124,9 +170,11 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Compile and audit causal-order Lean modules.")
     parser.add_argument("--labels", action="store_true",
                         help="Also build Dao.Core.Unfolding, ProcessOrder/ProcessLanguage, and labeled/*.lean.")
+    parser.add_argument("--history", action="store_true",
+                        help="Also build Dao.Core.Unit, Dao.Core.Continuation, BranchingWindow, and history/*.lean.")
     args = parser.parse_args(argv)
     with TemporaryDirectory(prefix="causal-order-") as tmp:
-        build(Path(tmp), labels=args.labels)
+        build(Path(tmp), labels=args.labels, history=args.history)
 
 
 if __name__ == "__main__":
