@@ -2,11 +2,11 @@
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
 usage() {
-  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials [FILE.lean]]" >&2
+  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials|--diagrams [FILE.lean]]" >&2
   exit 2
 }
 consumer=
-if (( $# == 2 )) && [[ $1 == --materials && -f $2 ]]; then
+if (( $# == 2 )) && [[ ( $1 == --materials || $1 == --diagrams ) && -f $2 ]]; then
   case $2 in
     /*) consumer=$2 ;;
     *) consumer="$PWD/$2" ;;
@@ -15,7 +15,7 @@ elif (( $# > 1 )); then
   usage
 fi
 case ${1:-} in
-  ""|--possibility|--ends|--concern|--routes|--materials) ;;
+  ""|--possibility|--ends|--concern|--routes|--materials|--diagrams) ;;
   *) usage ;;
 esac
 src=$(cd "$(dirname "$0")" && pwd)
@@ -24,8 +24,8 @@ cd "$src/../../../../formal"
 out=$(mktemp -d "${TMPDIR:-/tmp}/common-reading.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_NUM_THREADS=1
-# The formation slice imports only the papers and Lean itself.
-if [[ ${1:-} == --materials ]]; then
+# These slices compile only their own prerequisites against Lean.
+if [[ ${1:-} == --materials || ${1:-} == --diagrams ]]; then
   export LEAN_PATH="$out"
 else
   ./lakew build Dao.Core
@@ -92,6 +92,12 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+DiagramEvidence.pool DiagramEvidence.fullIff DiagramEvidence.partIff DiagramEvidence.basis
+DiagramEvidence.reduce ProbeBank.unions IsolatingRun.collective IsolatingRun.unit
+RenewalLaw.finitePorts RenewalLaw.deterministic RenewalLaw.stored RenewalLaw.produced
+RenewalLaw.openStep RenewalLaw.self UseLine.wf UseLine.closedAt UseLine.afterFirst
+UseLine.first RecordLimit.starBinary RecordCompletion.retain Transcript.length
+FailureCover.small CommonBasis.individual
 ChoiceTests.signsIff ChoiceTests.misses BinaryEvidence.binary BinaryEvidence.fromNo
 BinaryEvidence.self SmallCover.restrictTo FirstSelection.present FirstSelection.initial
 DisjointAssembly.source DisjointAssembly.combine DisjointContext.sideReady SeedHistory.least
@@ -137,6 +143,8 @@ Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolic
 HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
 """.split())
 prop = set("""
+RenewalLaw.finiteOutputs RecordLimit.binaryMenus Transcript.same Transcript.exact
+MixedUse.empty
 DisjointAssembly.nonempty DisjointContext.fixed DisjointContext.fixedSize
 DisjointContext.growing ListedMenus.listIff ListedMenus.clean CheckCapacity.failed
 RouteExtension.seenAppend Ongoing.directed Unfinished.everyTime Unfinished.achieved
@@ -171,6 +179,9 @@ FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend Fi
 FieldLimit.certIff FieldLimit.missed
 """.split())
 classical = set("""
+DiagramEvidence DiagramMatch ProbeBank IsolatingRun RenewalLaw UseLine RenewalProfile
+RecordLimit RecordCompletion Transcript SingleCompletion FailureCover CommonBasis CommonUse
+RenewalColumns RenewalLimit RenewalEvidence MixedUse
 ChoiceTests CommonTest BinaryEvidence SmallCover MaterialCut FirstSelection DisjointAssembly
 DisjointContext ScheduleChoice SeedHistory ScheduleBoundary BinaryWidth ProductGoals
 ListedMenus CheckCapacity
@@ -185,6 +196,7 @@ PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax
 RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
 """.split())
 standard = set("""
+UseLine.validAt UseLine.unbounded
 BinaryEvidence.positive BinaryEvidence.negative SmallCover.count SmallCover.smallList
 SmallCover.rows DisjointAssembly.meanings DisjointAssembly.possible DisjointAssembly.height
 DisjointAssembly.atZero DisjointAssembly.joinAt DisjointAssembly.built
@@ -199,12 +211,23 @@ OddCycle.rooted OddCycle.updates OddCycle.data OddCycle.readThree OddCycle.noSta
 OutcomeEvidence.realize ComparisonTable.coversIff PhysicalTable.reversed PatternClosure.within
 StableSyntax.full RecordMemory.later
 """.split())
+quotient = set("""
+IsolatingRun.formed RenewalLaw.unique RenewalProfile.available RenewalProfile.single
+RenewalColumns.top MixedUse.view MixedUse.formed
+""".split())
+choice_only = set("""
+FailureCover.meetIff FailureCover.identified
+""".split())
 for name, line in zip(names, answers):
     decl = f"{source.stem}.{name}"
     if source.stem in {"LearnedReading", "Possibility", "ReturnReading", "AdaptiveTest"} or decl in none or (
         source.stem == "Responsible" and decl != "Responsible.policyIff"
     ):
         expected = "does not depend on any axioms"
+    elif decl in quotient:
+        expected = "depends on axioms: [Quot.sound]"
+    elif decl in choice_only:
+        expected = "depends on axioms: [Classical.choice]"
     elif decl in prop:
         expected = "depends on axioms: [propext]"
     elif source.stem in classical and decl not in standard:
@@ -233,6 +256,38 @@ PY
 
 compile "$base" ProofAudit
 
+choices() {
+  verify ChoiceTests CommonTest BinaryEvidence SmallCover
+}
+
+diagrams() (
+  out="$out/diagrams"
+  mkdir "$out"
+  export LEAN_PATH="$out:$LEAN_PATH"
+  if [[ ${1:-} == --diagrams ]]; then
+    mkdir -p "$out/Dao/Core"
+    for m in Meta Arithmetic Unfolding Observation Persistence Boundaries FiniteLog; do
+      compile "$PWD" "Dao/Core/$m"
+    done
+    verify FiniteCharacter PatternClosure GoalOrder
+  fi
+  for m in FiniteChoice Assembly Network Wiring Catalogue OpenInputs Transfer WiringIdentity \
+      FinitePart Splicing Substitution FiniteRange Material Novelty FirstLoss Locality \
+      BranchAssignment SharedOrigin FirstUse Offers Requirements Reuse \
+      SharedSubstitution TreeDiagram UniformTests; do
+    compile "$base/causal-order/formation" "$m"
+  done
+  compile "$base/continuation" ChoiceAndUse
+  compile "$base/continuation" SharedUse
+  verify AdaptiveTest DiagramEvidence DiagramMatch ProbeBank IsolatingRun RenewalLaw UseLine \
+    RenewalProfile RecordLimit RecordCompletion Transcript SingleCompletion \
+    FailureCover CommonBasis CommonUse RenewalColumns RenewalLimit \
+    RenewalEvidence MixedUse
+  if [[ -n $consumer ]]; then
+    lean -j1 -DwarningAsError=true "$consumer"
+  fi
+)
+
 materials() (
   # Assemble against this checkout only. Keep unqualified formation
   # module names separate from other lines in the default run.
@@ -243,19 +298,25 @@ materials() (
       Novelty Depth Origin Impact; do
     compile "$base/causal-order/formation" "$m"
   done
-  verify ChoiceTests CommonTest BinaryEvidence SmallCover MaterialCut FirstSelection \
+  verify MaterialCut FirstSelection \
     DisjointAssembly DisjointContext ScheduleChoice SeedHistory ScheduleBoundary \
     BinaryWidth ProductGoals ListedMenus CheckCapacity
   if [[ -n $consumer ]]; then
     lean -j1 -DwarningAsError=true "$consumer"
   fi
 )
-if [[ ${1:-} == --materials ]]; then
+if [[ ${1:-} == --materials || ${1:-} == --diagrams ]]; then
   compile "$base/causal-order" OrderBasis
   compile "$base/formation-of-concern" Choice
   verify EvidenceClosure Coverage SignedChoices ConcernTransfer FiniteEvidence \
-    ComparisonTable GoalLanguage
-  materials
+    GoalLanguage
+  choices
+  if [[ $1 == --materials ]]; then
+    verify ComparisonTable
+    materials
+  else
+    diagrams --diagrams
+  fi
   exit 0
 fi
 
@@ -331,7 +392,9 @@ if [[ ${1:-} == --ends ]]; then
 fi
 
 routes
+choices
 materials
+diagrams
 
 for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
   compile "$base/learning-seed" "$m"
@@ -353,7 +416,7 @@ done
 mkdir -p "$out/formed-dependence"
 compile "$base" formed-dependence/Contact
 
-verify ReturnReading AdaptiveTest \
+verify ReturnReading \
   LearnedReading ContactReading JumpReading Correction CheckReading \
   Remaining Influence ContactOrder Signal Hidden FourChoice Abstain Marks Reopen Trial Contrast \
   Scheduled SecondChance Executed JointSignal Revise Later CheckLater Transport
