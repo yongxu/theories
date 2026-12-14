@@ -2,8 +2,9 @@ import PulseEvidence
 
 /-!
 From actual changes in the contact law to a joint decision, installation
-and surviving actions. A single backup is selected once, before contacts,
-background signals, messages, deadlines or observation patterns are chosen.
+and surviving actions. The backup uses the reaction bias z and the initial
+trace parameters, but is fixed before contacts, input values v or messages.
+Voting begins *after* the contact plan, with all notice slots still available.
 The local rule reaching the bound is the same for all these cases.
 -/
 set_option autoImplicit false

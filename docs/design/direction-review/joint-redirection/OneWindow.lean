@@ -2,11 +2,11 @@ import Actuation
 import Window
 
 /-!
-One decision window and one external clock. A schedule consumes one tick
+One voting window with a separate overall completion budget. A schedule consumes one tick
 per notice slot even when the sender is silent. The first expiry closes
 this opportunity forever. The first passing prefix starts an actual
-repair. Its remaining budget, not a separate authorization deadline,
-determines which response can change the world.
+repair. A later voting expiry does not interrupt work already authorized.
+The remaining overall budget determines which response can be installed.
 -/
 set_option autoImplicit false
 namespace JointDecision.OneWindow
