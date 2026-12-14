@@ -42,7 +42,7 @@ compile "$out" ReturnWindow Renew
 compile "$renewal" RunAgain Carried Freedom Inside FormAgain SharedMode PulseReturn LastSignal
 compile "$review/formed-dependence/relay" FreshRelay LocalReadings PulseRelay RemainingField
 compile "$review/formed-dependence/composites" Catalysis Two Build Record Scan Distinctions \
-  Relay Follow Interference Shortcut
+  Relay Follow Interference Shortcut Cage Models
 compile "$review/formation-of-concern" Choice Encounter Joint Evidence Collision Pairing Faces Control \
   RevisionCost Crossing Intervention Correction Access
 compile "$review/transfer-lean" EvidenceClosure Coverage SignedChoices ConcernTransfer Possibility FutureEvents JointLoss \
@@ -93,10 +93,21 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   LocalReplies NoAssignment WhoCanBegin TwoRepliesHere TwoLeftHere SameSilence
   ThirdReply AThirdPlace
   NoFourth BeforeItStopped
-  WhichRefusal)
+  WhichRefusal
+  SpeakInTime ActOnTheSum TwoDivisionsHere FromActualAttempts DesignatedPlace)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
-compile "$here" "${modules[@]}"
+# The earlier inputs from joint-redirection are themselves used by
+# the time-of-arrival work. Reuse its actual chain at the first new import.
+for name in "${modules[@]}"; do
+  if [[ "$name" == SpeakInTime ]]; then
+    compile "$review/reading-in-time" ReportClock ReturnAttempts HeardCalls HandOver LastCall \
+      AtTheReceiver TwoPulses WhoActs ShareReading AfterDivision AfterManyContacts \
+      NoFixedInitiator WhoRemains ContactTrace LastRecipient DepthConflict ReadResponse \
+      PrivateStop BothMayObject
+  fi
+  compile "$here" "$name"
+done
 {
   echo 'import ProofAudit'
   printf 'import %s\n' "${modules[@]}"
@@ -115,3 +126,4 @@ python3 -B "$here/check_pulse.py"
 python3 -B "$here/check_amount.py"
 python3 -B "$here/check_turns.py"
 python3 -B "$here/check_replies.py"
+python3 -B "$here/check_objections.py"
