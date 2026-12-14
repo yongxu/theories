@@ -39,7 +39,8 @@ cp "$renewal/Window.lean" "$out/ReturnWindow.lean"
 grep -qx 'import Window' "$renewal/Renew.lean"
 sed 's/^import Window$/import ReturnWindow/' "$renewal/Renew.lean" > "$out/Renew.lean"
 compile "$out" ReturnWindow Renew
-compile "$renewal" RunAgain Carried
+compile "$renewal" RunAgain Carried Freedom Inside FormAgain SharedMode PulseReturn LastSignal
+compile "$review/formed-dependence/relay" FreshRelay LocalReadings PulseRelay RemainingField
 compile "$review/formed-dependence/composites" Catalysis Two Build Record Scan Distinctions \
   Relay Follow Interference Shortcut
 compile "$review/formation-of-concern" Choice Encounter Joint Evidence Collision Pairing Faces Control \
@@ -83,7 +84,10 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   FiniteComparisons TestSizes
   CountComparisons
   BetweenTurns OneAtATime ThroughOffers WhichCanAct BeyondTwo WhoseTurn
-  OpeningAnother OutOfReach)
+  OpeningAnother OutOfReach
+  NoUnitSupply WithWhatRemains SignalDirection ThroughZero UntilTheEnd WhoseValues
+  FromInvitations WhenEveryoneMeets AnotherOrigin LeftUnheard FirstSilence SameBackground
+  OneMoreStart OneOpen OneFork SameOpening)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -102,3 +106,4 @@ python3 -B "$here/check_field.py"
 python3 -B "$here/check_divide.py"
 python3 -B "$here/check_comparisons.py"
 python3 -B "$here/check_pulse.py"
+python3 -B "$here/check_amount.py"
