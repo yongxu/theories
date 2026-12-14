@@ -92,6 +92,10 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+ThinReply.physical TwoReplies.sameStart TwoReplies.unchanged TurnScript.valid
+TurnScript.transfer LastRead.common EarlierRead.cons EarlierRead.equal EarlierRead.covers
+EarlierRead.ordinary EarlierRead.delayed TurnTiming.onTime LateSignal.weaker
+VisibleStart.reverse VisibleStart.now
 MovingAssay.first AssayScale.holdSame MarkDecision.single SpareFlight.freeChoice
 TrialBudget.mirrorSpare
 StrictRecord.recorded ProbeCount.length
@@ -146,6 +150,9 @@ Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolic
 HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
 """.split())
 prop = set("""
+ThinReply.sameRun ThinReply.sound TurnScript.undoLength EarlierRead.noCount
+EarlierRead.acrossEarly EarlierRead.built ReleaseWindow.generated LateSignal.samePrefix
+LateSignal.later FindRoutes.found PlanAssay.allSignsIff SameBatch.permutation
 MovingAssay.live MovingAssay.tail AssayMarks.gain TestHorizon.shift TrialBudget.valid
 EventualTest.runs StableSplit.second LiveRecord.original
 RenewalLaw.finiteOutputs RecordLimit.binaryMenus Transcript.same Transcript.exact
@@ -184,6 +191,9 @@ FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend Fi
 FieldLimit.certIff FieldLimit.missed
 """.split())
 classical = set("""
+ThinReply MarkReply TwoReplies ShortScript TurnScript FeedbackBudget LastRead EarlierRead
+TurnTiming ReleaseWindow StartCondition WindowTime LateSignal LastSlot FindRoutes PlanAssay
+VisibleStart MovePause ArrivalOrder ReleaseOrder EveryDeadline SameBatch
 MovingAssay AssayMarks AssayScale MarkDecision SpareFlight LocalRivals BlindTrial Occupied
 RemainingTests TestHorizon LongPreparation FlipRecord TrialBudget EventualTest StableSplit
 LiveRecord SamePreparation ActualRecord
@@ -206,6 +216,13 @@ PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax
 RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
 """.split())
 standard = set("""
+MarkReply.atGate MarkReply.firstSign MarkReply.lastSign MarkReply.middle MarkReply.kept
+ReleaseWindow.dropBound ReleaseWindow.held ReleaseWindow.speed ReleaseWindow.fast
+WindowTime.fromCounts WindowTime.cross FindRoutes.missing FindRoutes.valid PlanAssay.lastIff
+VisibleStart.sufficient VisibleStart.delay VisibleStart.available VisibleStart.computed
+VisibleStart.script VisibleStart.samePlan MovePause.nilTime MovePause.shift MovePause.formed
+MovePause.equalLoad ArrivalOrder.lay ArrivalOrder.make ArrivalOrder.formed ReleaseOrder.freeAt
+ReleaseOrder.shortage SameBatch.known
 MovingAssay.polarity MovingAssay.length MovingAssay.localStep AssayMarks.longer
 Occupied.holdOne Occupied.waitOrGrow Occupied.prepare Occupied.smallLive TestHorizon.settled
 LongPreparation.pairs LongPreparation.series LongPreparation.generated LongPreparation.freeAt
@@ -297,7 +314,12 @@ assays() (
     done
     verify MovingAssay AssayMarks AssayScale MarkDecision SpareFlight LocalRivals BlindTrial \
       Occupied RemainingTests TestHorizon LongPreparation FlipRecord TrialBudget \
-      EventualTest StableSplit LiveRecord SamePreparation ActualRecord
+      EventualTest StableSplit LiveRecord SamePreparation ActualRecord \
+      ThinReply MarkReply TwoReplies ShortScript TurnScript FeedbackBudget LastRead \
+      EarlierRead TurnTiming ReleaseWindow StartCondition WindowTime LateSignal \
+      LastSlot FindRoutes PlanAssay VisibleStart MovePause ArrivalOrder ReleaseOrder \
+      EveryDeadline SameBatch
+    lean -j1 -DwarningAsError=true "$src/CheckFeedback.lean"
   fi
   if [[ -n $consumer ]]; then
     lean -j1 -DwarningAsError=true "$consumer"

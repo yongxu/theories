@@ -4,6 +4,8 @@
 
 [一般定理](../../../../formal/Dao/Core/Guarantee.lean#L180) · [有记录的交接](../../../../formal/Dao/Core/Handoff.lean#L106) · [原问题与缺口](../ALIGNMENT-REVIEW-2026-12-14.zh.md#gaps)
 
+**[最后一次写入的消息，能省掉吗？](LAST-READ.zh.md)** 先看[只挪动一次空返](LAST-READ.zh.md#order)怎样让取证从来得及变成不可能。固定整批往返，可[实现范围内的每一个最短期限](LAST-READ.zh.md#range)。[运行判读程序](LAST-READ.zh.md#check)，分清起初要知道什么、途中只需传什么、[哪一位信息晚了就赶不上](LAST-READ.zh.md#last)。
+
 **[试一次就改了记录，还能认出最初的分流吗？](MOVING.zh.md)** 不复位，看[同一段经历](MOVING.zh.md#same)怎样留下两问、任意多问，甚至始终分不清的区别。由[每次相消和写入](MOVING.zh.md#real)算出[最少次数与等待的极限](MOVING.zh.md#how)。
 
 **[解释得通的时候，还改得回来吗？](ASSAYS.zh.md)** 从[任意操作集合的两步判据](ASSAYS.zh.md#law)推出恢复的期限，核对[取证和纠正的边界何时重合](ASSAYS.zh.md#calibration)。再让双方从实际往返生成可用的后果，看[只换回程怎样改变答案](ASSAYS.zh.md#actual)。

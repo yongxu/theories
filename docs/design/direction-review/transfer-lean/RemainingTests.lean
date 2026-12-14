@@ -42,10 +42,24 @@ theorem achievable (hi : FirstOnly o life r) (lo : SecondOnly o life t)
       · exact two hi lo a b pos lead (.inr e)
       · exact Occupied.extend hi lo b pos lead room (ih lead more)
 
-def clash (N lag : Nat) (o : S) (life w : Nat) (s : State S) (T : Test R j) :=
+abbrev Comparison (S : Type u) := List (Reply S) → List (Reply S) → Prop
+
+def collide (view : Comparison S) (N lag : Nat) (o : S) (life w : Nat) (s : State S) (T : Test R j) :=
   ∃ a b, border x y w s.book a b ∧
-    log N lag o life w (rival x y s.book a) T s =
-      log N lag o life w (rival x y s.book b) T s
+    view (log N lag o life w (rival x y s.book a) T s)
+      (log N lag o life w (rival x y s.book b) T s)
+
+abbrev clash (N lag : Nat) (o : S) (life w : Nat) (s : State S) (T : Test R j) :=
+  collide Eq N lag o life w s T
+
+variable {view tailView : Comparison S}
+
+theorem forget {T : Test R j} (refl : ∀ l, view l l) (c : clash N lag o life w s T) :
+    collide view N lag o life w s T := by
+  obtain ⟨a,b,p,e⟩ := c
+  refine ⟨a,b,p,?_⟩
+  rw [e]
+  exact refl _
 
 theorem spent {v : MovingAssay.Query R} {k : Reply S → Test R j} {a b : Int}
     (pair : border x y w s.book a b)
@@ -81,8 +95,9 @@ theorem copied {v : MovingAssay.Query R} {k : Reply S → Test R j}
     (few : (free N lag s.busy : Int) < low x y w s.book)
     (contact : touch o life v.1.val) (advance : (read x y s.book).r < free N lag s.busy)
     (kind : v.2 = .live ∨ v.2 = .off)
-    (later : ∀ e, clash N lag o life w (Occupied.delay s) (k e)) :
-    clash N lag o life w s (.ask v k) := by
+    (refl : ∀ l, view l l) (cons : ∀ e u v, tailView u v → view (e::u) (e::v))
+    (later : ∀ e, collide tailView N lag o life w (Occupied.delay s) (k e)) :
+    collide view N lag o life w s (.ask v k) := by
   have wide : ¬ Narrow w (gap x y s.book) := fun n => hard (.inl n)
   have bounds := room pos lead wide
   have big : 0 < level x y w s.book := by
@@ -99,14 +114,41 @@ theorem copied {v : MovingAssay.Query R} {k : Reply S → Test R j}
     · rw [h]
       exact off val p.1 good big _
   rcases active (w := w) (N := N) (lag := lag) p.1 big big contact kind with grows|⟨_,same⟩
-  · exact spent p (common _ p.2.1 (by omega)).symm grows
+  · exact forget refl (spent p (common _ p.2.1 (by omega)).symm grows)
   · obtain ⟨i,l,d,eq⟩ := later e
     change border x y w s.book i l at d
     have nz : 0 < i ∧ 0 < l := by rcases d.2.2 with y|y <;> omega
     refine ⟨i,l,d,?_⟩
     have z : e.2 = Occupied.delay s := same
-    simp only [log,common i d.1 nz.1,common l d.2.1 nz.2,z,List.cons.injEq,true_and]
-    exact eq
+    simp only [log,common i d.1 nz.1,common l d.2.1 nz.2,z]
+    exact cons _ _ _ eq
+
+/-- Only the tail comparison matters on the branch where the book
+remains. This transports either full equality or a weaker final read. -/
+theorem before {T : Test R (j+1)} (pos : 0 < w) (lead : (w : Int) ≤ gap x y s.book)
+    (hard : ¬ easy x y w s.book (free N lag s.busy))
+    (few : (free N lag s.busy : Int) < low x y w s.book)
+    (closed : ¬ spare R o life)
+    (refl : ∀ l, view l l) (cons : ∀ e u v, tailView u v → view (e::u) (e::v))
+    (later : (read x y s.book).r < free N lag s.busy →
+      ∀ k : Test R j, collide tailView N lag o life w (Occupied.delay s) k) :
+    collide view N lag o life w s T := by
+  have wide : ¬ Narrow w (gap x y s.book) := fun n => hard (.inl n)
+  cases T with
+  | stop => exact ⟨_,_,bottom pos lead wide,refl _⟩
+  | ask v k =>
+    have hit : touch o life v.1.val := by
+      apply Classical.byContradiction
+      exact fun m => closed ⟨_,v.1.property,m⟩
+    by_cases quick : free N lag s.busy ≤ (read x y s.book).r ∨ v.2 = .invert
+    · exact forget refl (small pos lead hard few hit quick)
+    have good := Nat.lt_of_not_ge (fun e => quick (.inl e))
+    have kind : v.2 = .live ∨ v.2 = .off := by
+      cases e : v.2 with
+      | invert => exact (quick (.inr e)).elim
+      | live => exact .inl rfl
+      | off => exact .inr rfl
+    exact copied pos lead hard few hit good kind refl cons (fun e => later good (k e))
 
 theorem indistinguishable (pos : 0 < w) (lead : (w : Int) ≤ gap x y s.book)
     (no : ¬ ready R N lag o life w (j+1) s) (T : Test R (j+1)) :
@@ -128,23 +170,11 @@ theorem indistinguishable (pos : 0 < w) (lead : (w : Int) ≤ gap x y s.book)
     have hard : ¬ easy x y w s.book (free N lag s.busy) := fun e => no (.inl e)
     have few : (free N lag s.busy : Int) < low x y w s.book :=
       Int.lt_of_not_ge (fun h => no (.inr (.inr (.inl h))))
-    have wide : ¬ Narrow w (gap x y s.book) := fun n => hard (.inl n)
-    cases T with
-    | stop => exact ⟨_,_,bottom pos lead wide,rfl⟩
-    | ask v k =>
-      have hit : touch o life v.1.val := by
-        apply Classical.byContradiction
-        exact fun m => no (.inr (.inl ⟨_,v.1.property,m⟩))
-      by_cases quick : free N lag s.busy ≤ (read x y s.book).r ∨ v.2 = .invert
-      · exact small pos lead hard few hit quick
-      have good := Nat.lt_of_not_ge (fun e => quick (.inl e))
-      have kind : v.2 = .live ∨ v.2 = .off := by
-        cases e : v.2 with
-        | invert => exact (quick (.inr e)).elim
-        | live => exact .inl rfl
-        | off => exact .inr rfl
-      exact copied pos lead hard few hit good kind (fun e => ih (s := Occupied.delay s) lead
-        (fun yes => no (.inr (.inr (.inr ⟨good,yes⟩)))) (k e))
+    exact before (tailView := Eq) pos lead hard few
+      (fun a => no (.inr (.inl a))) (fun _ => rfl)
+      (fun e _ _ h => congrArg (List.cons e) h)
+      (fun good k => ih (s := Occupied.delay s) lead
+        (fun yes => no (.inr (.inr (.inr ⟨good,yes⟩)))) k)
 
 theorem exact (hi : FirstOnly o life r) (lo : SecondOnly o life t)
     (both : timely o life q.first ∧ timely o life q.second)
@@ -164,9 +194,11 @@ theorem exact (hi : FirstOnly o life r) (lo : SecondOnly o life t)
     exact different hi lo pos lead p (ok _ _ e)
 
 #print axioms achievable
+#print axioms forget
 #print axioms spent
 #print axioms small
 #print axioms copied
+#print axioms before
 #print axioms indistinguishable
 #print axioms exact
 

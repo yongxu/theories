@@ -49,7 +49,7 @@ m ≥ 2 才有严格差别。次数任意大这件事让位置数和占用期限
 - 否则记 M = ⌊(n − v)/2⌋。设门外差为 a。[按原手段解释恰需 a ≥ n − M，随作用换名恰需 a ≤ M](AssayScale.lean#L28)。因此需要辨别两个端点。
 - 记 C = B + M + 2。若 M = 0，令 D = C − 1，其余情形 D = C。设 p 是[当下空位数](../formation-of-concern/BusyWindow.lean#L9)，即总位置数减去最近 L 轮的占用之和，减到 0 为止。
 
-按下表自上而下，取第一条满足的规则。第六行至多执行 L 次，若届时仍落在第六行，就无法保证判断。[这是对一切允许的试法的充要判据](RemainingTests.lean#L149)。
+按下表自上而下，取第一条满足的规则。第六行至多执行 L 次，若届时仍落在第六行，就无法保证判断。[这是对一切允许的试法的充要判据](RemainingTests.lean#L179)。
 
 | 还须判断的情形 | 取得证据的方法 |
 |---|---|
@@ -65,11 +65,11 @@ m ≥ 2 才有严格差别。次数任意大这件事让位置数和占用期限
 
 ### 为什么更巧的试法也不够
 
-在一问不够时，在两道分界两边各取一对门外差。第一对是 M 和 M + 1，第二对是 n − M 和 n − M − 1。[每个对手在看见试法的回答以前就可以固定](LocalRivals.lean#L21)，离开原簿后都让痕迹走门内。[任一首问总有一对连写入和占用记录也相同](BlindTrial.lean#L98)。一旦写入，[簿只增不减，再也问不到原来的差别](LocalRivals.lean#L79)。在只能等的那一段，若没有写入，[仍可在同一条占用记录上延续这两对候选](RemainingTests.lean#L78)。这给出[任意次自适应试探的下界](RemainingTests.lean#L111)。
+在一问不够时，在两道分界两边各取一对门外差。第一对是 M 和 M + 1，第二对是 n − M 和 n − M − 1。[每个对手在看见试法的回答以前就可以固定](LocalRivals.lean#L21)，离开原簿后都让痕迹走门内。[任一首问总有一对连写入和占用记录也相同](BlindTrial.lean#L98)。一旦写入，[簿只增不减，再也问不到原来的差别](LocalRivals.lean#L79)。在只能等的那一段，若没有写入，[仍可在同一条占用记录上延续这两对候选](RemainingTests.lean#L92)。这给出[任意次自适应试探的下界](RemainingTests.lean#L153)。
 
 [值得等待的分支](TestHorizon.lean#L36)每次在占用表前面添一个 1。L 轮后旧占用全部过期，再等不会改变空位。[所以查到 L + 2 轮就够了](TestHorizon.lean#L91)。即使只要求每种分流都有一段足以定论的有限记录，长度可随分流而异，[只要能保证最终认出，就能保证在这统一期限内认出](EventualTest.lean#L138)。否则[对每套试法都有一对固定的分流](EventualTest.lean#L87)，答案相异，任意长的记录完全相同。这一对可以随试法改变。
 
-[可执行的次数计算](TrialBudget.lean#L177)对有限路线表返回最少次数或无解。计算本身不检查上面的三条路线和正强度，调用时需要另证。试法由外部选择，这里证明其存在与下界。现场如何形成一次能发起的追问、谁能改用另一条路线，仍要另证。还可对照[撤去记录后还留下些什么](../joint-redirection/WITHOUT-ARCHIVE.zh.md#initial)。[在办事时分清来历](../reading-in-time/AFTER.zh.md#feedback)那条线继续追问[哪一次反馈能送到接手者](../reading-in-time/AFTER.zh.md#receiver)。这里先把回答交给同一位试验者，尚未给出跨处传递的途径。
+[可执行的次数计算](TrialBudget.lean#L177)对有限路线表返回最少次数或无解。这个函数单独使用时，需要调用方核对三条路线和正强度。现在可以[直接检查条件、编排试法并执行判读](LAST-READ.zh.md#check)。[全程至多再问一次写入情况](LAST-READ.zh.md#program)。现场如何形成一次能发起的追问、谁能改用另一条路线，仍要另证。还可对照[撤去记录后还留下些什么](../joint-redirection/WITHOUT-ARCHIVE.zh.md#initial)。[在办事时分清来历](../reading-in-time/AFTER.zh.md#feedback)那条线继续追问[哪一次反馈能送到接手者](../reading-in-time/AFTER.zh.md#receiver)。这里先把回答交给同一位试验者，尚未给出跨处传递的途径。
 
 <a id="check"></a>
 ## 复现
