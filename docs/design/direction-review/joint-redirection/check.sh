@@ -50,7 +50,10 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   OneWindow JointPoll PulseEvidence Joined AfterDeparture
   CommonAction Residue HiddenPartner AnotherRoute CleanExit Spacing Rebuild
   Attempts TryAll Feedback TrialRecord Inquiry ReviewBudget HearingTime SavedCall
-  Calendar TimelyProof Simultaneous EarlierVote SameSchedule)
+  Calendar TimelyProof Simultaneous EarlierVote SameSchedule
+  RawReadings NoBaseline Calibration ReconstructionTime SmallStock BeforePulse ThreeRuns
+  ManySites Translation TwoPlaces BornTogether
+  NoArchive)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -64,3 +67,4 @@ compile "$here" "${modules[@]}"
 compile "$out" JointAudit
 python3 -B "$here/check_cases.py"
 python3 -B "$here/check_attempts.py"
+python3 -B "$here/check_raw.py"

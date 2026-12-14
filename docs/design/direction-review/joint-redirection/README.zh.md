@@ -28,7 +28,7 @@
 
 [统一定理](Joined.lean#L31)不只适用于表中四种经历。在剩下两个作用端点、给定独立知情者与实名收件程序的模型里，只需查两件事。
 
-- A 是否还可能影响 B。允许任意多次合法接触，只要某一条路能让 B 辨认第二项，一次单位输入的直接接触就够。[必要性覆盖所有合法长度](PulseEvidence.lean#L72)。这里问能否产生区别。若要求精确改变一个单位，非零也可能不够，见[传四个单位却无法传一个的例子](../formed-dependence/division/Opportunity.lean#L80)。B 需要一个同一背景下没有这次输入的参照读数。谁能取得这份参照、信号是否可靠，仍由题设给定。
+- A 是否还可能影响 B。允许任意多次合法接触，只要某一条路能让 B 辨认第二项，一次单位输入的直接接触就够。[必要性覆盖所有合法长度](PulseEvidence.lean#L72)。这里问能否产生区别。若要求精确改变一个单位，非零也可能不够，见[传四个单位却无法传一个的例子](../formed-dependence/division/Opportunity.lean#L80)。B 需要一个同一背景下没有这次输入的参照读数。本节先给定参照和信号的可靠性。去掉参照后，[只有 B 看会怎样，换两处合看又会怎样？](READINGS.zh.md#question)
 - 每种允许的投递日程能否在第一次到期前给两人都留下有效位置，收齐后还够实施那次改变。[从真实收件程序推出](JointPoll.lean#L55)，这一点无法靠一人多投补足。
 
 [一次选好的备选反应](OneWindow.lean#L61)可用于所有上述日程和期限。它依赖已有痕迹、原有活动和改写权限。两人始终各报自己收到的一位。实验规定一项请求能在 A 引起一次单位输入，规定了两种反应各接到哪条路，也提供了反应实施者。最终用[实际能走的路](OneWindow.lean#L25)检查成败。机会的来源、能否看见、愿不愿发声、有权发声、能否来得及，仍是不同的问题。
@@ -94,4 +94,4 @@
 <a id="check"></a>
 ## 核验
 
-仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。这些是形式证明与有限算例，尚无现场实测。
+仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。这些是形式证明与有限算例，尚无现场实测。
