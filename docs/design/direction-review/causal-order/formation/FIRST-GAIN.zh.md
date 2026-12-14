@@ -14,7 +14,7 @@
 
 固定接线的 $C \setminus A$ 只需 $A$ 上被直接读取的逐点取值，任意接线的目标 $a$ 还可读到整个值集 $x(A)$。反方向见 `changed_past_of_failure`，若重选 $(y, s)$ 在 $C$ 上令 $a$ 成功，而保留 $A$ 事实无论怎样延展或改接皆败，则每组成功 $(y, s)$ 必改写 $C \setminus A$ 从 $A$ 读到的某旧值（这种冲突也可能出在必须同时成立的旁支，未必位于目标的祖先锥上），或令目标直读旧点 $s(i) \in A$ 且 $y(s(i)) \notin x(A)$。这是必要条件，不表示每次改动都致败。
 
-由 `canUseAfter_transfer`，若 $A$ 上合法过去 $x, y$ 满足 `SameReads` 且 $x(A) \subseteq y(A)$，保留 $x$ 可启必推保留 $y$ 可启。若直接读取的各点取值相同且 $x(A)=y(A)$，二者在 $A$、$C$ 及所有中间闭合历史上的新增问题完全同答，但未断言这两项数据最粗。
+由 `canUseAfter_transfer`，若 $A$ 上合法过去 $x, y$ 满足 `SameReads` 且 $x(A) \subseteq y(A)$，保留 $x$ 可启必推保留 $y$ 可启。若直接读取的各点取值相同且 $x(A)=y(A)$，二者在 $A$、$C$ 及所有中间闭合历史上的新增问题完全同答，但未断言这两项数据最粗。允许固定读点与自由选源并存时，对所有良基后续图还能精确判定[哪些异值也可相互替代](PAST-FACTS.zh.md#choices)。
 
 <a id="basis"></a>
 ## 有限取用与极小生成的存在
@@ -38,7 +38,7 @@ $$
 
 由[增益末端](GainEnds.lean)，$C$ 的新末端集 $E$（$C \setminus A$ 中的极大节点）有限覆盖、在 $<$ 下互无前后，且 $C = A \cup \bigcup_{n \in E} \operatorname{Cone}(D, n)$。任何生成 $C$ 的有限表必含 $E$，故 $E$ 是 $C$ 相对 $A$ 的唯一最小生成集。每个 $n \in E$ 都可最后补入，删去 $n$ 后的 $C \setminus \{n\}$ 仍闭合、保留 $A$ 与 $n$ 的直接输入，却失掉全部新增。
 
-由此，`exists_first_after` 对 $C$ 上所有新增活动 $a$（无论 $a$ 自身是否可有限取用）、每份合于 $x|_A$ 的运行 $y$、每种成功接线 $s \in C^{P(a)}$ 及每个新末端 $n \in E$ 证得，必有端口读 $n$，且 $C$ 内无他点与 $n$ 同值（$q \in C$ 且 $y(q) = y(n)$ 必 $q = n$）。若 $s$ 绕过 $n$，或存在 $q \in C \setminus \{n\}$ 使 $y(q) = y(n)$ 并把读 $n$ 的端口逐口重接到 $q$，都在保留 $A$ 事实的 $C \setminus \{n\}$ 上启 $a$，与删去 $n$ 失掉新增矛盾。结论不指定端口、不推广到 $B$ 他支，也不承诺 $y$ 能延到 $B$。
+由此，`exists_first_after` 对 $C$ 上所有新增活动 $a$（无论 $a$ 自身是否可有限取用）、每份合于 $x|_A$ 的运行 $y$、每种成功接线 $s \in C^{P(a)}$ 及每个新末端 $n \in E$ 证得，必有端口读 $n$，且 $C$ 内无他点与 $n$ 同值（$q \in C$ 且 $y(q) = y(n)$ 必 $q = n$）。若 $s$ 绕过 $n$，或存在 $q \in C \setminus \{n\}$ 使 $y(q) = y(n)$ 并把读 $n$ 的端口逐口重接到 $q$，都在保留 $A$ 事实的 $C \setminus \{n\}$ 上启 $a$，与删去 $n$ 失掉新增矛盾。结论不指定端口、不推广到 $B$ 他支，也不承诺 $y$ 能延到 $B$。若要求这份运行还能走到指定的 $B$，见[能延展的首次新增](PAST-FACTS.zh.md#through)。
 
 平行地，[新增活动](NewActivities.lean)的 `exists_first_new_activities` 在 $A$ 处不可启的各活动皆可有限取用时处理彻底重选，`new_activities_fixed_basis` 处理整段 $x$ 已定。
 
