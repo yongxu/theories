@@ -23,6 +23,10 @@ compile() {
 compile "$review" ProofAudit
 compile "$review/causal-order" OrderBasis Presentation Reconstruction Exchange Identity Reachable Availability
 compile "$review/causal-order/formation" Assembly Substitution FirstUse Offers Material Requirements Reuse
+compile "$review/causal-order/formation" FiniteChoice Network Wiring Catalogue OpenInputs Transfer \
+  WiringIdentity FinitePart Splicing FiniteRange Novelty FirstLoss Locality BranchAssignment \
+  SharedOrigin SharedSubstitution TreeDiagram UniformTests Fold SupplyUpdate JointSimulation \
+  JointSupply JointProduct
 compile "$review/formed-dependence/neighbors" Turns Meeting
 compile "$review/formed-dependence" Contact
 compile "$review/formed-dependence/division" LocalPulse PartitionLaw Inheritance Delivery Obstruction \
@@ -64,7 +68,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   LastUse ActualAmounts OnlyOneRun
   AcrossDivision Descendants CrossingAgain OpenOne OpenTwo TwoAreNeeded
   NewEncounter WhereAgain
-  WhatWasKept)
+  WhatWasKept
+  TwoCurrents JointCurrents CommonScale AllComparisons HowFarTogether ThreeComparisons
+  PairedCounts RelativeReadings IntegratedComparison
+  FiniteComparisons TestSizes
+  CountComparisons)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -81,3 +89,4 @@ python3 -B "$here/check_attempts.py"
 python3 -B "$here/check_raw.py"
 python3 -B "$here/check_field.py"
 python3 -B "$here/check_divide.py"
+python3 -B "$here/check_comparisons.py"
