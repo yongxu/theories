@@ -10,6 +10,8 @@
 
 **现场真的认得出来吗？** 去掉同背景的参照，[跨时合看两处，可能胜过事后看遍全场](READINGS.zh.md#without)。若两人能保存并送出自己的记录，[改变一次相遇的先后，就能少分一种理由](TWO-REPORTS.zh.md#order)。记录和送达条件从哪里来，见[下一轮共同问题](../formation-of-concern/SESSION-PLAN.zh.md#first)。另有[已能自行选择试探、全部现有读数仍然相同的情形](../formation-of-concern/FEEDBACK.zh.md#result)。
 
+**谁也没留下笔记，区别还能自己传过去吗？** [反转最后一次相遇](WITHOUT-ARCHIVE.zh.md#turn)，两次都留下同一个结果，都还剩一对能接触。只有一次，新来的变化还能和原来的变化相遇。[初值同出一处时的条件](WITHOUT-ARCHIVE.zh.md#initial)解释了这个结果在哪一种分化下成立。
+
 <a id="joined"></a>
 ## 一次相遇怎样让后来两处有机会改向？
 
@@ -96,4 +98,4 @@
 <a id="check"></a>
 ## 核验
 
-仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。这些是形式证明与有限算例，尚无现场实测。
+仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。这些是形式证明与有限算例，尚无现场实测。

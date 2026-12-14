@@ -5,7 +5,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 review=$(cd "$here/.." && pwd)
 cd "$here/../../../../formal"
 export LEAN_NUM_THREADS=1
-./lakew build Dao.Core.CausalPosetAndFeedback Dao.Alignment.CoAlignment
+./lakew build Dao.Core.CausalPosetAndFeedback Dao.Alignment.CoAlignment Dao.Core.Continuation
 out=$(mktemp -d "${TMPDIR:-/tmp}/joint-redirection.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
@@ -26,7 +26,7 @@ compile "$review/causal-order/formation" Assembly Substitution FirstUse Offers M
 compile "$review/formed-dependence/neighbors" Turns Meeting
 compile "$review/formed-dependence" Contact
 compile "$review/formed-dependence/division" LocalPulse PartitionLaw Inheritance Delivery Obstruction \
-  TwoLeft Retention Changing DynamicCut ReflectionLaw ThreeWay Opportunity
+  TwoLeft Retention Changing DynamicCut ReflectionLaw ThreeWay Opportunity Expenditure LastContact
 compile "$review/formed-dependence/composites" Catalysis Two Build Record Scan Distinctions \
   Relay Follow Interference Shortcut
 compile "$review/formation-of-concern" Choice Encounter Joint Evidence Collision Pairing Faces Control \
@@ -57,7 +57,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   OneNewComponent TwoReports Mixing Positions ThreeNames TwoNames
   NamedPoll NamedAction Intervening MissingMultiples FromThePair LocalNames
   HowMany SwapTheOrder
-  OneSignature CountThePlan)
+  OneSignature CountThePlan
+  FromOneField ConservedReadings SplitValues CurrentOnly StillActive
+  TransportedSum HiddenTotal SameLaw SignalAndCarrier LaterActions OmittedPlaces
+  SameHistory WithTheFourth SwitchDirection
+  LastUse ActualAmounts OnlyOneRun)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -72,3 +76,4 @@ compile "$out" JointAudit
 python3 -B "$here/check_cases.py"
 python3 -B "$here/check_attempts.py"
 python3 -B "$here/check_raw.py"
+python3 -B "$here/check_field.py"
