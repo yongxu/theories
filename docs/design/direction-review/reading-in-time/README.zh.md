@@ -11,6 +11,8 @@
 
 [若不预先指定接手人](WHO-ACTS.zh.md)，两处只看各自的数，什么时候能恰好由一处动手？让发送处保留原数或扣掉传出的量，接收处所得相同，能否共同办成却不同。
 
+[谁还来得及说停？](WHEN-TO-YIELD.zh.md)　同一分工可以一直把原来的事办好，也可能让刚刚接手的人已经来不及改变它。把异议的时点挪到一次相遇前后，逐步核对谁能使它生效。
+
 <a id="case"></a>
 ## 同一份答复救了谁，误了谁？
 
@@ -140,6 +142,7 @@ D=docs/design/direction-review/reading-in-time
 python3 -B -O "$D/examples.py"
 python3 -B -O "$D/handoff.py"
 python3 -B -O "$D/successors.py"
+python3 -B -O "$D/revisable.py"
 python3 -B "$D/check.py" --build "$BUILD" --formal "$FORMAL"
 ```
 
