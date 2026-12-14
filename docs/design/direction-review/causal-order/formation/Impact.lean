@@ -20,7 +20,9 @@ without presupposing readers, queries, rewards, clocks, or fixed beneficiaries:
   whose focal material `t = f (n + 1)` is traced all the way back to `Stock L 0`.
   Replacing any level `f k` (`k ≤ n + 1`) at its `StepChain` cut `c` by an earlier
   material `w ∈ EarlierStock L k` either fails to form `plug c w` or flips `L (e.put ·)`
-  relative to `t` (`FirstImpact.cutFlips`).
+  relative to `t` (`FirstImpact.cutFlips`). Under `Hereditary L` and
+  `FirstSplit L (n + 1)`, `FirstImpact.sharp_cut` in `SharpCut.lean` derives
+  `L (plug c w)` as well, yielding the stronger unconditional flip.
 - Finally, `incompatible_iff_firstImpact` connects tree-free `Incompatible R` directly to
   this dichotomy (`n = 0` seed swap or `n = m + 1` `FirstImpact`).
 -/
@@ -137,8 +139,9 @@ structure FirstImpact (L : Tree P → Prop) (n : Nat)
 /-- Along the `OriginPath` of a `FirstImpact`, replacing any level `f k` (`k ≤ n + 1`)
 at its `StepChain` cut `c` by an earlier-layer material `w ∈ EarlierStock L k` either
 prevents `plug c w` from forming or flips `L (e.put ·)` relative to `t`.
-(If `plug c w` fails to form while `L (e.put t)` is already false, the outcome need not
-flip; `L (plug c w)` is therefore required.) -/
+This local proof takes `L (plug c w)` as a hypothesis because it does not yet use global
+firstness. Under `Hereditary L` and `FirstSplit L (n + 1)`, `FirstImpact.sharp_cut` in
+`SharpCut.lean` proves `L (plug c w)` directly. -/
 theorem FirstImpact.cutFlips {L : Tree P → Prop} {n : Nat}
     {e : Frame P} {t : Tree P} {f : Nat → Tree P}
     (h : FirstImpact L n e t f) {k : Nat} (hk : k ≤ n + 1) :

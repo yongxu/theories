@@ -58,10 +58,26 @@ FORMATION_NETWORK = (
     "Catalogue", "OpenInputs", "Transfer", "Splicing",
 )
 FORMATION_JOINT = ("SharedSubstitution", "DiagonalGraph", "Unbounded")
+FORMATION_LOCAL_IMPORTS = {
+    "FiniteChoice": (),
+    "FinitePart": ("Transfer", "OrderBasis", "WiringIdentity"),
+    "FiniteRange": ("FinitePart", "Splicing", "Substitution"),
+    "FirstLoss": ("FinitePart", "Novelty", "OrderBasis"),
+    "Locality": ("FiniteChoice", "FiniteRange", "FirstLoss"),
+    "InfiniteDemand": ("Unbounded", "FinitePart"),
+    "TreeDiagram": ("Splicing", "SharedOrigin", "FiniteRange", "SharedSubstitution"),
+    "FiniteImpact": ("TreeDiagram", "Impact", "FirstLoss"),
+    "LastInputs": ("FirstLoss", "Splicing"),
+    "JointTerminals": ("FirstLoss", "FiniteRange"),
+    "RootedUse": ("DiagonalGraph", "TreeDiagram"),
+    "SharpCut": ("Impact", "Propagation", "TreeDiagram", "FiniteImpact"),
+    "UniformTests": ("Locality", "TreeDiagram"),
+}
+FORMATION_LOCAL = tuple(FORMATION_LOCAL_IMPORTS)
 FORMATION_BRIDGES = ("Resumption", "FormationOrder")
 FORMATION = (
     *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
-    *FORMATION_JOINT, *FORMATION_BRIDGES,
+    *FORMATION_JOINT, *FORMATION_LOCAL, *FORMATION_BRIDGES,
 )
 
 
@@ -127,6 +143,10 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (("SharedSubstitution",), ("Init", "Transfer", "Reuse")),
             (("DiagonalGraph",), ("Init", "SharedSubstitution", "Diagonal")),
             (("Unbounded",), ("Init", "SharedSubstitution", "PortBoundary")),
+            *(
+                ((mod,), ("Init", *deps))
+                for mod, deps in FORMATION_LOCAL_IMPORTS.items()
+            ),
             (("Resumption",), ("Init", "Material", "Matching", "FiniteTests", "Derivation")),
             (("FormationOrder",), ("Init", "Resumption", "LocalOrder")),
         ))

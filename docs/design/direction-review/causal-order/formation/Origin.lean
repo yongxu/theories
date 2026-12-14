@@ -144,8 +144,19 @@ theorem OriginPath.cutPlug {L G : Tree P → Prop} {n : Nat} {t : Tree P} {f : N
 private theorem originPath_zero
     {L G : Tree P → Prop} {t : Tree P}
     (h0 : Stock L 0 t) (hG : G t) :
-    ∃ f : Nat → Tree P, OriginPath L G 0 t f := by
-  refine ⟨fun _ => t, ?_⟩
+    ∃ (f : Nat → Tree P) (C : List (Frame P)),
+      OriginPath L G 0 t f ∧ C.length = 0 ∧
+      ∀ k, k ≤ 0 → StepChain L f k 0 (C.drop k) ∧
+        ∀ w, EarlierStock L k w → ¬ G (plug (C.drop k) w) := by
+  let f : Nat → Tree P := fun _ => t
+  have hcuts : ∀ k, k ≤ 0 → StepChain L f k 0 (([] : List (Frame P)).drop k) ∧
+      ∀ w, EarlierStock L k w → ¬ G (plug (([] : List (Frame P)).drop k) w) := by
+    intro k hk
+    cases hk
+    refine ⟨StepChain.nil 0, fun w hw => ?_⟩
+    rcases hw with ⟨m, hm, _⟩
+    exact False.elim (Nat.not_succ_le_zero m hm)
+  refine ⟨f, [], ?_, rfl, hcuts⟩
   exact
     { top := rfl
       holds := hG
@@ -156,11 +167,7 @@ private theorem originPath_zero
         cases hk
         rcases hw with ⟨m, hm, _⟩
         exact False.elim (Nat.not_succ_le_zero m hm)
-      cutAt := fun k hk => by
-        cases hk
-        refine ⟨[], StepChain.nil 0, fun w hw => ?_⟩
-        rcases hw with ⟨m, hm, _⟩
-        exact False.elim (Nat.not_succ_le_zero m hm) }
+      cutAt := fun k hk => ⟨_, hcuts k hk⟩ }
 
 private theorem originPath_next
     {L G : Tree P → Prop} {n : Nat} {e : Frame P} {z : Tree P}
@@ -168,16 +175,22 @@ private theorem originPath_next
     (he : Ready (Stock L n) e)
     (ih : (∀ v, G (e.put v) → L v) →
       (∀ v w, Equiv L v w → G (e.put v) → G (e.put w)) →
-      ∃ f : Nat → Tree P, OriginPath L (fun w => G (e.put w)) n z f)
+      ∃ (f : Nat → Tree P) (C : List (Frame P)),
+        OriginPath L (fun w => G (e.put w)) n z f ∧ C.length = n ∧
+        ∀ k, k ≤ n → StepChain L f k n (C.drop k) ∧
+          ∀ w, EarlierStock L k w → ¬ G (e.put (plug (C.drop k) w)))
     (hL : Hereditary L)
     (hl : ∀ v, G v → L v)
     (hs : ∀ v w, Equiv L v w → G v → G w) :
-    ∃ f : Nat → Tree P, OriginPath L G (n + 1) (e.put z) f := by
+    ∃ (f : Nat → Tree P) (C : List (Frame P)),
+      OriginPath L G (n + 1) (e.put z) f ∧ C.length = n + 1 ∧
+      ∀ k, k ≤ n + 1 → StepChain L f k (n + 1) (C.drop k) ∧
+        ∀ w, EarlierStock L k w → ¬ G (plug (C.drop k) w) := by
   have hl' : ∀ v, G (e.put v) → L v :=
     fun v hv => live_put hL e (hl (e.put v) hv)
   have hs' : ∀ v w, Equiv L v w → G (e.put v) → G (e.put w) :=
     fun v w heq hv => hs (e.put v) (e.put w) (equiv_put heq e) hv
-  rcases ih hl' hs' with ⟨f₀, hp⟩
+  rcases ih hl' hs' with ⟨f₀, C₀, hp, hlen, hcuts⟩
   let f : Nat → Tree P := fun k => if k = n + 1 then e.put z else f₀ k
   have hf_top : f (n + 1) = e.put z := by
     change (if n + 1 = n + 1 then e.put z else f₀ (n + 1)) = e.put z
@@ -199,7 +212,38 @@ private theorem originPath_next
       exact hz
     · rw [replace_other e.rest z hi]
       exact he i hi
-  refine ⟨f, ?_⟩
+  have hlen' : (C₀ ++ [e]).length = n + 1 := by
+    calc
+      (C₀ ++ [e]).length = C₀.length + [e].length := by rw [List.length_append]
+      _ = n + 1 := congrArg (· + 1) hlen
+  have hcuts' : ∀ k, k ≤ n + 1 →
+      StepChain L f k (n + 1) ((C₀ ++ [e]).drop k) ∧
+      ∀ w, EarlierStock L k w → ¬ G (plug ((C₀ ++ [e]).drop k) w) := by
+    intro k hk
+    cases hk with
+    | refl =>
+      have hdrop : (C₀ ++ [e]).drop (n + 1) = [] :=
+        List.drop_eq_nil_of_le (Nat.le_of_eq hlen')
+      rw [hdrop]
+      refine ⟨StepChain.nil (n + 1), fun w hw => ?_⟩
+      exact hnot w ((earlierStock_succ L n w).mp hw)
+    | step hkn =>
+      have hkle : k ≤ C₀.length := by
+        rw [hlen]
+        exact hkn
+      have hdrop : (C₀ ++ [e]).drop k = C₀.drop k ++ [e] :=
+        List.drop_append_of_le_length hkle
+      rw [hdrop]
+      rcases hcuts k hkn with ⟨hc, hcut⟩
+      refine ⟨?_, ?_⟩
+      · have hc' : StepChain L f k n (C₀.drop k) := hc.congr hagree
+        have hput : e.put (f n) = f (n + 1) := by
+          rw [← hagree n Nat.le.refl, hp.top, hf_top]
+        exact StepChain.snoc hc' he hput
+      · intro w hw
+        rw [plug_append]
+        exact hcut w hw
+  refine ⟨f, C₀ ++ [e], ?_, hlen', hcuts'⟩
   exact
     { top := hf_top
       holds := hp.holds
@@ -219,21 +263,28 @@ private theorem originPath_next
         | step hkn =>
           rw [← hagree k hkn] at heq
           exact hp.novelAt k hkn w hw heq
-      cutAt := fun k hk => by
-        cases hk with
-        | refl =>
-          refine ⟨[], StepChain.nil (n + 1), fun w hw => ?_⟩
-          exact hnot w ((earlierStock_succ L n w).mp hw)
-        | step hkn =>
-          rcases hp.cutAt k hkn with ⟨c, hc, hcut⟩
-          refine ⟨c ++ [e], ?_, ?_⟩
-          · have hc' : StepChain L f k n c := hc.congr hagree
-            have hput : e.put (f n) = f (n + 1) := by
-              rw [← hagree n Nat.le.refl, hp.top, hf_top]
-            exact StepChain.snoc hc' he hput
-          · intro w hw
-            rw [plug_append]
-            exact hcut w hw }
+      cutAt := fun k hk => ⟨_, hcuts' k hk⟩ }
+
+/-- Every `Spine L n G t` for a live, `Equiv L`-respecting predicate `G` under a
+hereditary law `L` yields an `OriginPath` from layer `0` to `t` together with a single
+`n`-frame chain `C` whose suffixes `C.drop k` witness every level cut `k ≤ n`. -/
+theorem exists_originPath_with_cuts_of_spine
+    {L G : Tree P → Prop} {n : Nat} {t : Tree P}
+    (h : Spine L n G t) (hL : Hereditary L)
+    (hl : ∀ v, G v → L v)
+    (hs : ∀ v w, Equiv L v w → G v → G w) :
+    ∃ (f : Nat → Tree P) (C : List (Frame P)),
+      OriginPath L G n t f ∧ C.length = n ∧
+      ∀ k, k ≤ n → StepChain L f k n (C.drop k) ∧
+        ∀ w, EarlierStock L k w → ¬ G (plug (C.drop k) w) := by
+  revert hl hs
+  induction h with
+  | zero h0 hG =>
+    intro _ _
+    exact originPath_zero h0 hG
+  | next hnot he _ ih =>
+    intro hl hs
+    exact originPath_next hnot he ih hL hl hs
 
 /-- Every `Spine L n G t` for a live, `Equiv L`-respecting predicate `G` under a
 hereditary law `L` yields an `OriginPath` from layer `0` to `t` along which every cut
@@ -244,14 +295,8 @@ theorem exists_originPath_of_spine
     (hl : ∀ v, G v → L v)
     (hs : ∀ v w, Equiv L v w → G v → G w) :
     ∃ f : Nat → Tree P, OriginPath L G n t f := by
-  revert hl hs
-  induction h with
-  | zero h0 hG =>
-    intro _ _
-    exact originPath_zero h0 hG
-  | next hnot he _ ih =>
-    intro hl hs
-    exact originPath_next hnot he ih hL hl hs
+  rcases exists_originPath_with_cuts_of_spine h hL hl hs with ⟨f, _, hp, _, _⟩
+  exact ⟨f, hp⟩
 
 /-- `Partner L A u v e j w` asserts that placing `w` at port `j` of frame `e` still
 separates `u` and `v` via some `A`-only suffix under `L`. -/
