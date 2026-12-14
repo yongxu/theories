@@ -61,7 +61,10 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   FromOneField ConservedReadings SplitValues CurrentOnly StillActive
   TransportedSum HiddenTotal SameLaw SignalAndCarrier LaterActions OmittedPlaces
   SameHistory WithTheFourth SwitchDirection
-  LastUse ActualAmounts OnlyOneRun)
+  LastUse ActualAmounts OnlyOneRun
+  AcrossDivision Descendants CrossingAgain OpenOne OpenTwo TwoAreNeeded
+  NewEncounter WhereAgain
+  WhatWasKept)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -77,3 +80,4 @@ python3 -B "$here/check_cases.py"
 python3 -B "$here/check_attempts.py"
 python3 -B "$here/check_raw.py"
 python3 -B "$here/check_field.py"
+python3 -B "$here/check_divide.py"
