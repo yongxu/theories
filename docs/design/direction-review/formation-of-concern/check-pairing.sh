@@ -6,19 +6,23 @@ base="Choice Encounter Joint Evidence Collision Pairing Faces Control"
 case "${1-}" in
   "") modules="$base RevisionCost Crossing Intervention Correction Access"
       checks="Check CheckPairing" ;;
-  --use|--reopen)
+  --use|--reopen|--feedback)
       modules="$base OldUse ReturnPath FirstReturn Attainment TransferTest Reordered BothReturns Strength SplitChannels UseTransfer"
       checks="CheckUse"
-      if [ "$1" = --reopen ]; then
+      if [ "$1" != --use ]; then
         modules="$modules EarlyPairs BusyWindow LocalMarks ContactSites Spent Protection Admission Lasting Origin OneReturn Exclusive Reopen"
         checks="$checks CheckReopen"
+      fi
+      if [ "$1" = --feedback ]; then
+        modules="$modules Feedback Deadline Detours LocalReadout"
+        checks="$checks CheckDeadline"
       fi
       case "${2-}" in
         "") ;;
         /*) consumer="$2" ;;
         *) consumer="$PWD/$2" ;;
       esac ;;
-  *) echo "Usage: $0 [--use|--reopen [consumer.lean]]" >&2; exit 2 ;;
+  *) echo "Usage: $0 [--use|--reopen|--feedback [consumer.lean]]" >&2; exit 2 ;;
 esac
 cd "$(dirname "$0")"
 ELAN_TOOLCHAIN=$(cat ../../../../formal/lean-toolchain)
