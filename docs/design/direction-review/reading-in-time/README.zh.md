@@ -1,7 +1,7 @@
 <a id="start"></a>
 # 一段相遇留下的区别，什么时候还来得及用？
 
-2026 年 12 月 15 日 · Ren & AI collaborators · [研究入口](../README.md) · [原来的三段经历](../joint-redirection/A-LEAVES.zh.md#example) · [复核](#check)
+2026 年 12 月 15 日 · Ren & AI collaborators · [研究入口](../README.md) · [原来的三段经历](../joint-redirection/A-LEAVES.zh.md#example) · [为什么要追到下一次纠错](WHY.zh.md) · [复核](#check)
 
 还有六格。表决用掉三格。旧作用 A 要退出，结束时其他项须原样保留。现在可以花一格读一份旧记录。读完还有两次机会。要不要读？
 
