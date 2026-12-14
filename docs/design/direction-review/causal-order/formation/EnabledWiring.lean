@@ -48,7 +48,9 @@ private theorem reachableValue_step {R : Law P V} {a : S} {g : P a → V} {w : V
   rcases Classical.axiomOfChoice (fun i => (reachableValue_iff R (g i)).mp (hg i)) with ⟨ts, hts⟩
   exact (reachableValue_iff R w).mpr ⟨.node a ts, (builds_node R a ts w).mpr ⟨g, hR, hts⟩⟩
 
-private theorem enabled_op_of_feasible {R : Law P V} {M : Type u} {D : Diagram P M}
+/-- Every node of a feasible well-founded diagram under `R` uses a constructor enabled under
+`Possible R`. -/
+theorem enabled_op_of_feasible {R : Law P V} {M : Type u} {D : Diagram P M}
     (hw : WellFounded D.Earlier) (hfeas : D.Feasible R) (m : M) :
     Enabled (Possible R) (D.op m) := by
   rcases D.unfolds_iff.mpr hw with ⟨t, ht⟩

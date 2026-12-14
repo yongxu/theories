@@ -78,14 +78,18 @@ private theorem builds_in_closed {R : Law P V} {X : V → Prop}
     rcases hclosed a ht.1 g (fun i => (hg i).2) with ⟨w, hR, hwX⟩
     exact ⟨w, (builds_node R a f w).mpr ⟨g, hR, fun i => (hg i).1⟩, hwX⟩
 
-private theorem enabled_of_unfolds_possible {M : Type u} {D : Diagram P M} {R : Law P V}
+/-- If a diagram unfolds at every node to an `R`-possible tree, then every node's constructor
+is enabled under `Possible R`. -/
+theorem enabled_of_unfolds_possible {M : Type u} {D : Diagram P M} {R : Law P V}
     {t : M → Tree P} (ht : D.Unfolds t) (hpos : ∀ n, Possible R (t n)) (m : M) :
     Enabled (Possible R) (D.op m) := by
   have hm : Possible R (t m) := hpos m
   rw [ht m] at hm
   exact ⟨fun i => t (D.src m i), hm⟩
 
-private theorem possible_of_unfolds_enabled {M : Type u} {D : Diagram P M} {R : Law P V}
+/-- Under `FreeRecombination (Possible R)`, every node of a well-founded diagram using only
+enabled constructors unfolds to an `R`-possible tree. -/
+theorem possible_of_unfolds_enabled {M : Type u} {D : Diagram P M} {R : Law P V}
     (hw : WellFounded D.Earlier) (hfree : FreeRecombination (Possible R))
     (hen : ∀ m, Enabled (Possible R) (D.op m)) {t : M → Tree P} (ht : D.Unfolds t) (n : M) :
     Possible R (t n) := by

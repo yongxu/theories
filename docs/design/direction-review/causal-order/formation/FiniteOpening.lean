@@ -28,7 +28,9 @@ private theorem subtype_eq {α : Type u} {A : α → Prop} {x y : {m // A m}}
   cases h
   rfl
 
-private theorem redirect_restrict_val {I : Type u} {A : N → Prop}
+/-- Redirecting a subtype-valued wiring agrees with redirecting the underlying wiring
+after projecting back to `N`. -/
+theorem redirect_restrict_val {I : Type u} {A : N → Prop}
     (s : I → N) (hs : ∀ i, A (s i)) {n p : N} (hn : A n) (hp : A p) (i : I) :
     (Diagram.redirect (fun j => (⟨s j, hs j⟩ : {m // A m})) ⟨n, hn⟩ ⟨p, hp⟩ i).val =
       Diagram.redirect s n p i := by
@@ -42,7 +44,9 @@ private theorem redirect_restrict_val {I : Type u} {A : N → Prop}
       (Diagram.redirect_ne (fun j => (⟨s j, hs j⟩ : {m // A m})) ⟨p, hp⟩ hi')).trans
       (Diagram.redirect_ne s p hi).symm
 
-private theorem closed_cover_for_step (hp : FinitePorts P) (U : Diagram P N)
+/-- Under `FinitePorts P`, any well-founded diagram admits a finitely covered downward-closed
+subset containing `n`, `p`, all inputs `s i`, and a finite list of `extra` nodes. -/
+theorem closed_cover_for_step (hp : FinitePorts P) (U : Diagram P N)
     (hw : WellFounded U.Earlier) (n p : N) (a : S) (s : P a → N) (extra : List N) :
     ∃ A : N → Prop, U.Closed A ∧ Covered A ∧ A n ∧ A p ∧ (∀ i, A (s i)) ∧
       ∀ m, m ∈ extra → A m := by
@@ -61,7 +65,10 @@ private theorem closed_cover_for_step (hp : FinitePorts P) (U : Diagram P N)
       (List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inr
         (List.mem_append.mpr (Or.inr hm))))))
 
-private theorem finite_opening_restrict {U : Diagram P N} {R : Law P V} {n p : N}
+/-- Restricting a well-founded diagram to a finitely covered downward-closed subset containing
+`n`, `p`, and all inputs `s i` preserves well-foundedness, finite coverage, and yields a
+one-step opening `OpensAfter`. -/
+theorem finite_opening_restrict {U : Diagram P N} {R : Law P V} {n p : N}
     {a : S} {s : P a → N} (hw : WellFounded U.Earlier)
     (hmax : ∀ m, ¬ U.Earlier n m) (hpn : p ≠ n) (hsi : ∃ i, s i = n)
     (hfeas : (U.extend a s).Feasible R)

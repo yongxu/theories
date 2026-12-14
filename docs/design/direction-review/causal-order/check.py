@@ -119,6 +119,9 @@ FORMATION_BRIDGES = (
     "JointSquare", "CutEvents", "OpeningUse", "FiniteWiring", "ValueClosure",
     "ClosureBoundary", "FiniteOpening", "InputCuts", "PriorChange",
     "RewiredCuts", "FinitePrior", "PortConflict", "JointFailure",
+    "FiniteExtension", "FiniteObstruction",
+    "ChainLifting", "OneSource", "OneSourceBoundary",
+    "InfinitePast", "UnboundedPorts", "FiniteWitness", "FiniteCones",
 )
 FORMATION = (
     *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
@@ -217,6 +220,15 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (("FinitePrior",), ("Init", "PriorChange", "FiniteOpening", "CutEvents")),
             (("PortConflict",), ("Init", "PriorChange", "FiniteRange", "PortBoundary")),
             (("JointFailure",), ("Init", "ValueClosure", "PortConflict")),
+            (("FiniteExtension",), ("Init", "FinitePrior")),
+            (("FiniteObstruction",), ("Init", "FiniteExtension", "JointFailure", "TreeDiagram")),
+            (("ChainLifting",), ("Init", "OnePort", "Catalogue", "Openings")),
+            (("OneSource",), ("Init", "ChainLifting", "RewiredCuts", "FiniteObstruction")),
+            (("OneSourceBoundary",), ("Init", "OneSource", "FinitePrior")),
+            (("InfinitePast",), ("Init", "PriorChange", "ClosureBoundary")),
+            (("UnboundedPorts",), ("Init", "FinitePrior", "ClosureBoundary")),
+            (("FiniteWitness",), ("Init", "OneSourceBoundary", "InfinitePast", "UnboundedPorts", "FiniteUse")),
+            (("FiniteCones",), ("Init", "FinitePrior", "TreeDiagram")),
         ))
 
     return core, plan, layers
