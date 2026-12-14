@@ -9,6 +9,8 @@
 
 [接着看办成以后的交接](AFTER.zh.md)。同一份排除结果，后来者能否只用一次就把 A 带回来，取决于上一轮行动中已经产生的区别传到了谁手里。
 
+[若不预先指定接手人](WHO-ACTS.zh.md)，两处只看各自的数，什么时候能恰好由一处动手？让发送处保留原数或扣掉传出的量，接收处所得相同，能否共同办成却不同。
+
 <a id="case"></a>
 ## 同一份答复救了谁，误了谁？
 
@@ -137,6 +139,7 @@ $$
 D=docs/design/direction-review/reading-in-time
 python3 -B -O "$D/examples.py"
 python3 -B -O "$D/handoff.py"
+python3 -B -O "$D/successors.py"
 python3 -B "$D/check.py" --build "$BUILD" --formal "$FORMAL"
 ```
 
