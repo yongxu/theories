@@ -89,7 +89,7 @@ theorem no_internal_mix (g : gain x y = 1) (a : size x ≠ 1) (b : size y ≠ 1)
 
 /-- A surviving integer mixture is invertible with integer coefficients.
 Thus the outgoing pair generates precisely the original integer span. -/
-theorem recover (g : gain x y = 1) (p q : ℤ) (h : shell x y p q) :
+theorem recover_pair (g : gain x y = 1) (p q : ℤ) (h : shell x y p q) :
     let u := pair x y p q
     let v := pair x y (1-p) (1-q)
     pair u v ((p-q)*(1-q)) (-(p-q)*q) = x ∧
