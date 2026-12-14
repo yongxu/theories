@@ -116,7 +116,54 @@ def compare():
     return n
 
 
+def revived():
+    # The extra component from the final division makes a third contact legal.
+    plan = ((0, 1), (2, 1), (0, 1))
+    assert path(((1,), (-1,), (-1,), (1,)), plan, live=True) is None
+    s = ((0, 0, 1), (1, 0, -1), (-1, 0, -1), (0, 0, 1))
+    moves, _ = path(s, plan, live=True)
+    n = 0
+    for v in product(range(-2, 3), repeat=4):
+        for x in range(-3, 4):
+            h = play(v, moves, 2, x)[1]
+            assert (h[-1]-h[-2]) - (h[1]-h[0]) == x
+            n += 1
+    return n
+
+
+def intervening():
+    # Compute the protocol from actual local measurements, including
+    # arbitrary signed offsets. Check a separate finite obstruction
+    # by testing every two-coloring of the q possible residues.
+    plan = ((0, 1), (3, 0), (0, 2))
+    n = 0
+    for q in range(2, 12):
+        s = ((1,), (-1,), (-q,), (q,))
+        moves, _ = path(s, plan, live=True)
+        factor = (1-q*q)*q
+        assert [g for _, _, g in moves] == [1, -q, factor]
+
+        def label(x):
+            r = x % q
+            return 2 if q % 2 and r == 0 else r % 2
+
+        for v in product(range(-2, 3), repeat=4):
+            for x in (0, 1):
+                h = play(v, moves, 2, x)
+                old = h[1][1] - h[1][0]
+                new, rem = divmod(h[2][-1]-h[2][-2], factor)
+                assert not rem and (new-old-x) % q == 0
+                assert (label(old) == label(new-1)) == bool(x)
+                n += 1
+        two = any(all(c[j] != c[j-1] for j in range(q))
+                  for c in product((0, 1), repeat=q))
+        assert two == (q % 2 == 0)
+    return n
+
+
 if __name__ == "__main__":
     print("shortest two-site times", two_sites())
     print("single-receiver schedules and splits", small())
     print("two complementary readings", compare())
+    print("one-site recovery with a fresh component", revived())
+    print("agreement after one intervening contact", intervening())

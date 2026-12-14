@@ -53,7 +53,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   Calendar TimelyProof Simultaneous EarlierVote SameSchedule
   RawReadings NoBaseline Calibration ReconstructionTime SmallStock BeforePulse ThreeRuns
   ManySites Translation TwoPlaces BornTogether
-  NoArchive)
+  NoArchive
+  OneNewComponent TwoReports Mixing Positions ThreeNames TwoNames
+  NamedPoll NamedAction Intervening MissingMultiples FromThePair LocalNames
+  HowMany SwapTheOrder
+  OneSignature CountThePlan)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"

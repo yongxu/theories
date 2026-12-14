@@ -8,6 +8,8 @@
 
 **能否直接换一种做法，让旧事结束？** [让 A 离场，要先知道它遇见了谁吗？](A-LEAVES.zh.md#start) 同样三段经历，允许多留一个产物时两步足够。要求其余各项原样保留，可能必须辨清全部经历，也可以让碰不上的尝试自行落空。给多少时间，能用哪种方式，改变了谁需要知道什么。[接到选择记录和共同复议](A-LEAVES.zh.md#report)。
 
+**现场真的认得出来吗？** 去掉同背景的参照，[跨时合看两处，可能胜过事后看遍全场](READINGS.zh.md#without)。若两人能保存并送出自己的记录，[改变一次相遇的先后，就能少分一种理由](TWO-REPORTS.zh.md#order)。记录和送达条件从哪里来，见[下一轮共同问题](../formation-of-concern/SESSION-PLAN.zh.md#first)。另有[已能自行选择试探、全部现有读数仍然相同的情形](../formation-of-concern/FEEDBACK.zh.md#result)。
+
 <a id="joined"></a>
 ## 一次相遇怎样让后来两处有机会改向？
 
