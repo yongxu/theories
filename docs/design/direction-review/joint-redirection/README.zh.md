@@ -22,6 +22,8 @@
 
 **让每处随时有权发起，能避免遗漏吗？** [六次尝试各给一次，仍有一处永远只能空试](EVERY-PAIR.zh.md#three)。只调换其中指定的两次就可以改变结局。[不换次序，改由本地反馈决定何时让开](EVERY-PAIR.zh.md#choice)，也有代价。
 
+**第一条信号已经归零，拿掉下一对的指派，还有谁会发起？** [同一处境，两套办法在每个位置的判断都相同](WITHOUT-ASSIGNMENT.zh.md#used)。两轮之后，新的量与新的联系一同出现。只有一种办法真的沿新联系改变了第三处。[拒绝会让自己越过零的请求，连最早那次抵消也能从同一套规则发生](WITHOUT-ASSIGNMENT.zh.md#before)。
+
 <a id="joined"></a>
 ## 一次相遇怎样让后来两处有机会改向？
 
@@ -108,4 +110,4 @@
 <a id="check"></a>
 ## 核验
 
-仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。[分化复算](check_divide.py)检查相消、整份继承与同号拆分。[比较复算](check_comparisons.py)逐对消解，并枚举两次与三次的问法。[接续复算](check_pulse.py)从逐次分化、写入、采样与撤回查每一次实际交接。[带正负量的复算](check_amount.py)逐步检查抵消和重新发起。[接触次序复算](check_turns.py)遍历三处的六个有方向的机会。两个源目录同有 `Window.lean`，脚本只在临时目录中将回传那一份改名为 `ReturnWindow` 并改其一处导入。这些是形式证明与有限算例，尚无现场实测。
+仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。[分化复算](check_divide.py)检查相消、整份继承与同号拆分。[比较复算](check_comparisons.py)逐对消解，并枚举两次与三次的问法。[接续复算](check_pulse.py)从逐次分化、写入、采样与撤回查每一次实际交接。[带正负量的复算](check_amount.py)逐步检查抵消和重新发起。[接触次序复算](check_turns.py)遍历三处的六个有方向的机会。[无指派复算](check_replies.py)从每处各自发出和收到的请求核对谁真的参与。两个源目录同有 `Window.lean`，脚本只在临时目录中将回传那一份改名为 `ReturnWindow` 并改其一处导入。这些是形式证明与有限算例，尚无现场实测。
