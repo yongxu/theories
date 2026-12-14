@@ -4,39 +4,38 @@ import Dao.Core.CausalPosetAndFeedback
 set_option autoImplicit false
 
 /-!
-Process-level mother criterion for locally ordered causal event nets (`ProcessOrder`):
+General frontier criterion for locally ordered causal event nets (`ProcessOrder`):
 
-For an arbitrary `Dao.Core.Unfolding.Process S A` and fixed initial state `s : S`, without
-redistribution laws, coordinates, conservation, or determinism, events are indexed as
-`(a, k) : A × Nat` (the `(k + 1)`-st occurrence of action `a`), and readiness is read from
-`Enabled proc t a` at the actual end-state `t` of each finite reachable trace `Trace proc s w t`.
+Quantification scope: for an arbitrary `Dao.Core.Unfolding.Process S A` with `[DecidableEq A]`
+and a fixed initial state `s : S` (without assuming determinism), events are indexed as given
+actions numbered by occurrence count: `(a, k) : A × Nat` denotes the `(k + 1)`-st occurrence of
+action `a`. Readiness is read from `Enabled proc t a` at the actual end-state `t` of each finite
+reachable trace `Trace proc s w t`.
 
-This module depends only on `Dao.Core.Unfolding` and `Dao.Core.CausalPosetAndFeedback` (and also
-hosts the generic list/order helpers in `namespace Redistribution` for downstream compatibility):
+This module depends only on `Dao.Core.Unfolding` and `Dao.Core.CausalPosetAndFeedback`:
 
-1. `Frontier proc s P` characterizes the actual next enabled event across all reachable traces.
-2. `Persistent proc s` states that pointwise larger action counts with the same target count
+1. `LocalOrder`, `count_snoc`, and `keepCommon` provide generic same-action occurrence order and
+   multiset-intersection subsequence helpers over `List`.
+2. `Frontier proc s P` characterizes the actual next enabled event across all reachable traces.
+3. `Persistent proc s` states that pointwise larger action counts with the same target count
    preserve `Enabled` (covering distinct paths and nondeterministic end-states with equal counts).
-3. Even when `MeetClosed` fails (disjunctive alternatives, e.g. `2, 1, 2`), every enabling prefix
-   dominates at least one multiset-minimal enabling history `MinimalHistory proc s f u`. Allowing
-   alternative minimal histories (`DisjunctiveFrontier proc s`, a mathematical relation rather than
-   an effective enumeration) characterizes `Persistent proc s` exactly without requiring
-   `MeetClosed`.
-4. Under `Persistent proc s`, `MeetClosed proc s` is equivalent to `UniqueMinimalSupport proc s`
+4. Even when `MeetClosed` fails (alternative enabling histories), every enabling prefix dominates
+   at least one multiset-minimal enabling history `MinimalHistory proc s f u`. Allowing alternative
+   minimal histories (`DisjunctiveFrontier proc s`, a mathematical relation rather than an effective
+   enumeration) characterizes `Persistent proc s` exactly without requiring `MeetClosed`.
+5. Under `Persistent proc s`, `MeetClosed proc s` is equivalent to `UniqueMinimalSupport proc s`
    (all minimal histories of an event share the same action-count multiset), and a locally ordered
    `CausalEventNet (A × Nat)` satisfying `Frontier proc s net.prec` exists iff
    `Persistent proc s ∧ MeetClosed proc s`:
-   - Necessity uses `Redistribution.keepCommon` (`keepCommon_count`, `keepCommon_snoc`) along the
-     original trace to obtain a legal common subsequence.
+   - Necessity uses `keepCommon` (`keepCommon_count`, `keepCommon_snoc`) along the original trace
+     to obtain a legal common subsequence.
    - Sufficiency constructs the canonical strict partial order `causalNet proc s` (explicitly
      guarding impossible events by `Possible` so irreflexivity and transitivity hold without
      vacuity) and derives `Frontier` directly from `Persistent` and `UniqueMinimalSupport`.
-
-The bridge `persistent_imp_reads_all` and the redistribution specialization live in
-`EventDependency.lean` and `Intersection.lean` respectively.
 -/
 
-namespace Redistribution
+namespace ProcessOrder
+open Dao.Core.Unfolding Dao.Core.CausalPosetAndFeedback
 
 /-- Strict same-action occurrence order: earlier occurrences of an action precede later ones. -/
 def LocalOrder {V : Type} (P : V × Nat → V × Nat → Prop) : Prop :=
@@ -126,10 +125,6 @@ theorem keepCommon_snoc (w v : List V) (a : V) :
       · rw [if_neg hlt, if_neg (mt hiff.mpr hlt)]
 
 end ListHelpers
-end Redistribution
-
-namespace ProcessOrder
-open Dao.Core.Unfolding Dao.Core.CausalPosetAndFeedback
 
 section Generic
 variable {S A : Type} [DecidableEq A]
@@ -198,13 +193,13 @@ theorem prefix_before_event {proc : Process S A} {s t : S} {w : List A} {e : A �
     by_cases hlt : e.2 < rv.reverse.count e.1
     · obtain ⟨u, r, hu, hcnt, hen, hle⟩ := ih hpre hlt
       exact ⟨u, r, hu, hcnt, hen, fun p =>
-        Nat.le_trans (hle p) (by rw [Redistribution.count_snoc]; split <;> omega)⟩
-    · rw [Redistribution.count_snoc] at hocc
+        Nat.le_trans (hle p) (by rw [count_snoc]; split <;> omega)⟩
+    · rw [count_snoc] at hocc
       by_cases hae : a = e.1
       · subst hae
         rw [if_pos rfl] at hocc
         exact ⟨rv.reverse, m, hpre, by omega, ⟨t, hstep⟩,
-          fun p => by rw [Redistribution.count_snoc]; split <;> omega⟩
+          fun p => by rw [count_snoc]; split <;> omega⟩
       · rw [if_neg hae] at hocc
         omega
 
@@ -222,7 +217,7 @@ in another legal trace `v` yields a legal subsequence `keepCommon w v`. -/
 theorem keepCommon_trace_of_frontier {proc : Process S A} {s t u : S} {w v : List A}
     {P : A × Nat → A × Nat → Prop} (hF : Frontier proc s P)
     (hw : Trace proc s w t) (hv : Trace proc s v u) :
-    ∃ r, Trace proc s (Redistribution.keepCommon w v) r := by
+    ∃ r, Trace proc s (keepCommon w v) r := by
   rw [← List.reverse_reverse w] at hw ⊢
   generalize w.reverse = rv at hw ⊢
   induction rv generalizing t with
@@ -232,20 +227,20 @@ theorem keepCommon_trace_of_frontier {proc : Process S A} {s t u : S} {w v : Lis
     obtain ⟨m, hw', hlast⟩ := traceAppendIff.mp hw
     have hstep : proc.step m a t := traceSingletonIff.mp hlast
     obtain ⟨r', hz'⟩ := ih hw'
-    rw [Redistribution.keepCommon_snoc]
+    rw [keepCommon_snoc]
     by_cases hlt : rv.reverse.count a < v.count a
     · rw [if_pos hlt]
-      have hcntz : (Redistribution.keepCommon rv.reverse v).count a = rv.reverse.count a := by
-        rw [Redistribution.keepCommon_count]
+      have hcntz : (keepCommon rv.reverse v).count a = rv.reverse.count a := by
+        rw [keepCommon_count]
         omega
       obtain ⟨hPoss, _, hall_w⟩ := (hF (a, rv.reverse.count a) rv.reverse m hw').mp ⟨rfl, ⟨t, hstep⟩⟩
       obtain ⟨v', u', hv', hcntv', henv', hlev'⟩ :=
         prefix_before_event hv (e := (a, rv.reverse.count a)) hlt
       obtain ⟨_, _, hall_v'⟩ := (hF (a, rv.reverse.count a) v' u' hv').mp ⟨hcntv', henv'⟩
       have hall_z : ∀ e, P e (a, rv.reverse.count a) →
-          e.2 < (Redistribution.keepCommon rv.reverse v).count e.1 := by
+          e.2 < (keepCommon rv.reverse v).count e.1 := by
         intro e hPe
-        rw [Redistribution.keepCommon_count]
+        rw [keepCommon_count]
         have h1 : e.2 < rv.reverse.count e.1 := hall_w e hPe
         have h2 : e.2 < v.count e.1 := Nat.lt_of_lt_of_le (hall_v' e hPe) (hlev' e.1)
         omega
@@ -259,7 +254,7 @@ theorem frontier_imp_meetClosed {proc : Process S A} {s : S}
     {P : A × Nat → A × Nat → Prop} (hF : Frontier proc s P) :
     MeetClosed proc s := fun w v _ _ hw hv =>
   let ⟨r, hr⟩ := keepCommon_trace_of_frontier hF hw hv
-  ⟨Redistribution.keepCommon w v, r, hr, Redistribution.keepCommon_count w v⟩
+  ⟨keepCommon w v, r, hr, keepCommon_count w v⟩
 
 /-! ## 3. Minimal enabling histories and disjunctive reading (without `MeetClosed`) -/
 
@@ -392,7 +387,7 @@ theorem minimalHistory_le_of_meetClosed {proc : Process S A} {s : S}
     traceAppendIff.mpr ⟨rv, hv, traceSingletonIff.mpr hstep_v⟩
   obtain ⟨z, rz, hz, hmin_cnt⟩ := hM (u ++ [f.1]) (v ++ [f.1]) r' rv' huf hvf
   have hocc : f.2 < z.count f.1 := by
-    rw [hmin_cnt f.1, Redistribution.count_snoc, Redistribution.count_snoc, if_pos rfl]
+    rw [hmin_cnt f.1, count_snoc, count_snoc, if_pos rfl]
     omega
   obtain ⟨u', r'', hu', hcntu', henu', hlez⟩ := prefix_before_event hz hocc
   have hle_uv : ∀ p, u'.count p ≤ u.count p ∧ u'.count p ≤ v.count p := by
@@ -400,7 +395,7 @@ theorem minimalHistory_le_of_meetClosed {proc : Process S A} {s : S}
     by_cases hpf : f.1 = p
     · subst hpf; omega
     · have hp := hlez p
-      rw [hmin_cnt p, Redistribution.count_snoc, Redistribution.count_snoc, if_neg hpf] at hp
+      rw [hmin_cnt p, count_snoc, count_snoc, if_neg hpf] at hp
       omega
   have heq_u : ∀ p, u'.count p = u.count p :=
     hmin_u u' r'' hu' hcntu' henu' (fun p => (hle_uv p).1)
@@ -426,15 +421,15 @@ theorem meetClosed_imp_uniqueMinimalSupport {proc : Process S A} {s : S}
 
 /-! ## 4. Canonical strict partial order, sufficiency, and unique minimal support -/
 
-/-- Canonical strict precedence combining strict same-site order with necessity into every
-possible occurrence at or before the target site index. Guarding by `Possible` prevents
+/-- Canonical strict precedence combining strict same-action order with necessity into every
+possible occurrence at or before the target occurrence index. Guarding by `Possible` prevents
 vacuous precedence on impossible events while keeping transitivity across impossible targets. -/
 def CausalPrec (proc : Process S A) (s : S) (e f : A × Nat) : Prop :=
   (e.1 = f.1 ∧ e.2 < f.2) ∨
   ∃ k, k ≤ f.2 ∧ Possible proc s (f.1, k) ∧ Necessary proc s e (f.1, k)
 
 theorem causalPrec_localOrder (proc : Process S A) (s : S) :
-    Redistribution.LocalOrder (CausalPrec proc s) :=
+    LocalOrder (CausalPrec proc s) :=
   fun _ _ _ hij => .inl ⟨rfl, hij⟩
 
 theorem causalPrec_imp_necessary {proc : Process S A} {s : S} {e f : A × Nat}
@@ -551,12 +546,12 @@ theorem meetClosed_iff_uniqueMinimalSupport_of_persistent {proc : Process S A} {
   ⟨meetClosed_imp_uniqueMinimalSupport,
    fun hU => frontier_imp_meetClosed (causalNet_frontier_of_unique hP hU)⟩
 
-/-- Process-level mother theorem: a locally ordered `CausalEventNet (A × Nat)` characterizes
+/-- Process-level frontier criterion: a locally ordered `CausalEventNet (A × Nat)` characterizes
 the exact next-event `Frontier` across all reachable finite traces and end-states iff the
 process from `s` is both `Persistent` and `MeetClosed`. -/
 theorem exists_localOrder_frontier_net_iff (proc : Process S A) (s : S) :
     (∃ net : CausalEventNet (A × Nat),
-      Redistribution.LocalOrder net.prec ∧ Frontier proc s net.prec) ↔
+      LocalOrder net.prec ∧ Frontier proc s net.prec) ↔
       (Persistent proc s ∧ MeetClosed proc s) :=
   ⟨fun ⟨_, _, hF⟩ => ⟨frontier_imp_persistent hF, frontier_imp_meetClosed hF⟩,
    fun ⟨hP, hM⟩ => ⟨causalNet proc s, causalPrec_localOrder proc s, causalNet_frontier hP hM⟩⟩

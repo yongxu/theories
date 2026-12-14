@@ -9,6 +9,8 @@ sending a fixed multiset of nonnegative integer shares to other sites.
 namespace Redistribution
 open Dao.Core.Unfolding
 
+export ProcessOrder (LocalOrder count_snoc keepCommon keepCommon_sublist keepCommon_count keepCommon_snoc)
+
 structure Law (V : Type) where
   threshold : V → Nat
   send : V → List V

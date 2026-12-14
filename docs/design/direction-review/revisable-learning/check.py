@@ -12,6 +12,7 @@ sys.path.insert(0, str(HERE.parent / "proof-recovery"))
 import replay
 
 CORE = ("Release", "History", "CausalGrid")
+PROOF_AUDIT = HERE.parent / "ProofAudit.lean"
 UPSTREAMS = (
     HERE.parent / "LastSafeLanding.lean",
     HERE.parent / "after-landing" / "AfterLanding.lean",
@@ -59,11 +60,12 @@ def build(out: Path) -> None:
     modules = ordered_local()
     for name in modules:
         print(replay.run([*lean, "-R", HERE, "-o", out / f"{name}.olean", HERE / f"{name}.lean"], out, env), end="")
+    print(replay.run([*lean, "-R", PROOF_AUDIT.parent, "-o", out / "ProofAudit.olean", PROOF_AUDIT], out, env), end="")
     print(replay.run([*lean, "-R", HERE, "-o", out / "Audit.olean", HERE / "Audit.lean"], out, env), end="")
     extra = [m for m in modules if m not in CORE]
     if extra:
         driver = out / "_audit_extra.lean"
-        imports = "\n".join(["import Audit", *(f"import {m}" for m in extra)])
+        imports = "\n".join(["import ProofAudit", *(f"import {m}" for m in extra)])
         names = ", ".join(f"`{m}" for m in extra)
         driver.write_text(f"{imports}\nrun_cmd Audit.auditModules [{names}]\n")
         print(replay.run([*lean, driver], out, env), end="")
