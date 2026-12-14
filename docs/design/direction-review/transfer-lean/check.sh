@@ -164,21 +164,8 @@ PY
 
 compile "$base" ProofAudit
 if [[ ${1:-} == --concern ]]; then
-  # The optional correspondence uses an independent historical source.
-  # Do not silently substitute a different definition of a recorded pick.
-  revision=bb3735131ac6e53457a65ceff76fbf076bca0d78
-  git show "$revision:docs/design/direction-review/formation-of-concern/Choice.lean" > "$out/Choice.lean"
-  compile "$out" Choice
-  verify EvidenceClosure Coverage SignedChoices
-  python3 - "$src/CHOICE.zh.md" "$out/ConcernTransfer.lean" <<'PY'
-from pathlib import Path
-import sys
-
-source, out = map(Path, sys.argv[1:])
-out.write_text(source.read_text().split("```lean\n", 1)[1].split("\n```", 1)[0] + "\n")
-PY
-  src="$out"
-  verify ConcernTransfer
+  compile "$base/formation-of-concern" Choice
+  verify EvidenceClosure Coverage SignedChoices ConcernTransfer
   exit 0
 fi
 for m in OrderBasis Presentation Reconstruction Exchange Reachable; do
@@ -230,6 +217,9 @@ verify EvidenceClosure Coverage DisclosedEnds FiniteEvidence Incompatible Eviden
 if [[ ${1:-} == --ends ]]; then
   exit 0
 fi
+
+compile "$base/formation-of-concern" Choice
+verify ConcernTransfer
 
 for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
   compile "$base/learning-seed" "$m"
