@@ -20,7 +20,7 @@ $$
 \left[\forall E,\ \bigl(D \bowtie E \text{ 可行} \implies D' \bowtie E \text{ 可行}\bigr)\right] \iff \left[\forall v \in X,\ \exists w \in Y,\ v \preccurlyeq w\right].
 $$
 
-左侧允许 $w \in Y$ 随 $E$ 变动，而右侧在选定 $E$ 之前就为每个 $v \in X$ 找好同一个 $w$。原因在于对固定 $v \in X$ 直接取 $E = K_v$，因 $D \bowtie K_v$ 可行，左侧便给出某个 $w \in Y$ 使 $K_v$ 在 $R_w$ 下可行，即 $v \preccurlyeq w$，此 $w$ 随之通用于所有良基图 $E$。双向施用即得互换判据，两上游图在全部良基下游中同答充要于 $X$ 与 $Y$ 在 $\preccurlyeq$ 下互相覆盖。
+左侧允许 $w \in Y$ 随 $E$ 变动，而右侧在选定 $E$ 之前就为每个 $v \in X$ 找好同一个 $w$。原因在于对固定 $v \in X$ 直接取 $E = K_v$，因 $D \bowtie K_v$ 可行，左侧便给出某个 $w \in Y$ 使 $K_v$ 在 $R_w$ 下可行，即 $v \preccurlyeq w$，此 $w$ 随之通用于所有良基图 $E$。双向施用即得互换判据，两上游图在全部良基下游中同答充要于 $X$ 与 $Y$ 在 $\preccurlyeq$ 下互相覆盖。单值替代 $v \preccurlyeq w$ 还可消去对一切良基下游图的量化，直接刻画为存在把 $v$ 映到 $w$ 的局部前向模拟，见[只用局部律核对所需的模拟](JOINT-VALUES.zh.md#local)。推广到同时钉定多个命名输入位置 $I$ 时，两组已钉定输入 `pins` 之间的下游保持仍无条件等价于存在共同局部前向模拟覆盖全部钉定位置，而单张目录检验图的存在以及联合供给集合的下闭包精确刻画皆须满足可探条件 `CanProbe R I`，见[联合供给与可探边界](JOINT-VALUES.zh.md#tuple)。
 
 <a id="choice"></a>
 ## 存在可行与逐值可续
