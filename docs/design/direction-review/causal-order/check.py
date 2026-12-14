@@ -1,4 +1,4 @@
-"""Compile and audit pure causal-order Lean modules (and optional labeled/history layers)."""
+"""Compile and audit pure causal-order Lean modules (and optional labeled/history/formation layers)."""
 from collections.abc import Mapping
 from pathlib import Path
 import argparse
@@ -13,6 +13,7 @@ PROOF_AUDIT = REVIEW_DIR / "ProofAudit.lean"
 REVISABLE_DIR = REVIEW_DIR / "revisable-learning"
 LABELED_DIR = HERE / "labeled"
 HISTORY_DIR = HERE / "history"
+FORMATION_DIR = HERE / "formation"
 
 CORE_BASE = ("Dao.Core.CausalPosetAndFeedback",)
 CORE_LABELS = ("Dao.Core.Unfolding",)
@@ -45,6 +46,24 @@ HISTORY_BRIDGES = ("ExistingResults",)
 HISTORY_GENERAL = (*HISTORY_INQUIRY, *HISTORY_ORDER, *HISTORY_BOUNDARY)
 HISTORY = (*HISTORY_GENERAL, *HISTORY_BRIDGES)
 
+FORMATION_BASE = ("Assembly",)
+FORMATION_CONTEXT = (
+    "Substitution", "FirstUse", "PortBoundary", "Realization", "Material", "Stock",
+    "Novelty", "Depth", "Origin", "Offers", "Requirements", "Reuse", "Onset", "Impact",
+    "Propagation", "Diagonal",
+)
+FORMATION_NETWORK = (
+    "Network", "BranchAssignment", "SharedOrigin", "Wiring", "Components",
+    "Consequence", "WiringIdentity", "Identification",
+    "Catalogue", "OpenInputs", "Transfer", "Splicing",
+)
+FORMATION_JOINT = ("SharedSubstitution", "DiagonalGraph", "Unbounded")
+FORMATION_BRIDGES = ("Resumption", "FormationOrder")
+FORMATION = (
+    *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
+    *FORMATION_JOINT, *FORMATION_BRIDGES,
+)
+
 
 def check_dir_exact(directory: Path, expected: tuple[str, ...]) -> list[tuple[str, Path]]:
     if not directory.is_dir():
@@ -61,7 +80,8 @@ def check_dir_exact(directory: Path, expected: tuple[str, ...]) -> list[tuple[st
 def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
                labeled_dir: Path = LABELED_DIR, labels: bool = False,
                history_dir: Path = HISTORY_DIR, review_dir: Path = REVIEW_DIR,
-               history: bool = False):
+               history: bool = False, formation_dir: Path = FORMATION_DIR,
+               formation: bool = False):
     core = list(CORE_BASE)
     plan = check_dir_exact(base_dir, BASE)
     layers = [(BASE, ("Init", *CORE_BASE, *BASE))]
@@ -78,7 +98,7 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
         layers.append((PROCESS, ("Init", *label_core, *PROCESS)))
         layers.append((LABELED, ("Init", *label_core, *BASE, *PROCESS, *LABELED)))
 
-    if history:
+    if history or formation:
         core.extend(CORE_HISTORY)
         history_plan = check_dir_exact(history_dir, HISTORY)
         general_plan = history_plan[:len(HISTORY_GENERAL)]
@@ -96,6 +116,19 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (HISTORY_BOUNDARY, ("Init", *BASE, *HISTORY_INQUIRY, *HISTORY_ORDER, *HISTORY_BOUNDARY)),
             (BRANCHING_WINDOW, ("Init", CORE_UNIT)),
             (HISTORY_BRIDGES, ("Init", *HISTORY_INQUIRY, CORE_CONTINUATION, *BRANCHING_WINDOW)),
+        ))
+
+    if formation:
+        plan.extend(check_dir_exact(formation_dir, FORMATION))
+        layers.extend((
+            (FORMATION_BASE, ("Init",)),
+            (FORMATION_CONTEXT, ("Init", *FORMATION_BASE, *FORMATION_CONTEXT)),
+            (FORMATION_NETWORK, ("Init", *FORMATION_BASE, *FORMATION_NETWORK)),
+            (("SharedSubstitution",), ("Init", "Transfer", "Reuse")),
+            (("DiagonalGraph",), ("Init", "SharedSubstitution", "Diagonal")),
+            (("Unbounded",), ("Init", "SharedSubstitution", "PortBoundary")),
+            (("Resumption",), ("Init", "Material", "Matching", "FiniteTests", "Derivation")),
+            (("FormationOrder",), ("Init", "Resumption", "LocalOrder")),
         ))
 
     return core, plan, layers
@@ -143,10 +176,11 @@ def make_driver(modules, layers) -> str:
     )
 
 
-def build(out: Path, labels: bool = False, history: bool = False) -> None:
+def build(out: Path, labels: bool = False, history: bool = False,
+          formation: bool = False) -> None:
     if not PROOF_AUDIT.is_file():
         raise FileNotFoundError(f"Missing ProofAudit module: {PROOF_AUDIT}")
-    core, plan, layers = plan_build(labels=labels, history=history)
+    core, plan, layers = plan_build(labels=labels, history=history, formation=formation)
     lake_env, lean_env = make_env(out)
 
     subprocess.run(["./lakew", "build", *core], cwd=FORMAL_DIR, env=lake_env, check=True)
@@ -172,9 +206,11 @@ def main(argv: list[str] | None = None) -> None:
                         help="Also build Dao.Core.Unfolding, ProcessOrder/ProcessLanguage, and labeled/*.lean.")
     parser.add_argument("--history", action="store_true",
                         help="Also build Dao.Core.Unit, Dao.Core.Continuation, BranchingWindow, and history/*.lean.")
+    parser.add_argument("--formation", action="store_true",
+                        help="Also build formation/*.lean (implies --history).")
     args = parser.parse_args(argv)
     with TemporaryDirectory(prefix="causal-order-") as tmp:
-        build(Path(tmp), labels=args.labels, history=args.history)
+        build(Path(tmp), labels=args.labels, history=args.history, formation=args.formation)
 
 
 if __name__ == "__main__":
