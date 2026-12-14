@@ -100,7 +100,8 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   LastCrossing BeforeTheCut FirstTwoReadings BeforeAndAfter SameFirstReadings
   OneSharedHistory OneNumber SameSmallMark OnlyWhenDifferent WhenToWrite
   FirstAtEachPlace NoOppositeShares TimingAtHand OnlyOnTheRight TooSoonToKnow
-  BetweenPartners WithoutTheFirst BeforeTheyMeet FirstSeparation MakingRoom)
+  BetweenPartners WithoutTheFirst BeforeTheyMeet FirstSeparation MakingRoom
+  AlreadyThere TheTwoMeet ComingAfter TwoAtATime)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -136,3 +137,4 @@ python3 -B "$here/check_objections.py"
 python3 -B "$here/check_shared_field.py"
 python3 -B "$here/check_before_cut.py"
 python3 -B "$here/check_partners.py"
+python3 -B "$here/check_handover.py"
