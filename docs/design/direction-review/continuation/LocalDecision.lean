@@ -14,8 +14,8 @@ namespace ContinuationChoice
 open Dao.Core.Observation JointDecision
 open ChoiceTests (Accounts)
 
-universe u v w z r s
-variable {X : Type} {T : Type u} {I : Type v} {H : Type w} {D : Type z}
+universe u v w z r s k
+variable {X : Type k} {T : Type u} {I : Type v} {H : Type w} {D : Type z}
 
 def keeps (M : X → T → Prop) (use : X → Prop) :=
   ∀ x y, ContextDominates (fun t x => M x t) x y → use x → use y
@@ -168,6 +168,44 @@ theorem distributed {S : Type u} {P : S → Type u} {V : Type u}
     · rintro ⟨a,b⟩
       exact funext fun t => propext ⟨a t,b t⟩
   rw [read,JointDecision.compatible mono]
+  simp only [mix,same]
+
+open Intrinsic.Formation
+
+/-- The tests for each person are fixed before the issue or gate is
+chosen. They preserve the existence of a local voting policy, not the
+identity of the policy, or the time needed to perform a test. -/
+theorem finiteVotes {S : Type u} {P : S → Type u} {V : Type u}
+    {nodes : I → H → Type u} (R : Law P V)
+    (up : ∀ i h, Diagram P (nodes i h))
+    (enough : ∀ i, UniformTests R (fun h => (up i h).outputs R)) :
+    ∃ tests : I → List (FiniteExperiment P),
+      ∀ (D : Type z) (g : H → D → Team I → Prop) (goal : H → Prop), (∀ h d, Increasing (g h d)) →
+        ((∃ vote, Exact (fun i h (d : Test P) => ((up i h).splice d.graph).Feasible R)
+           g goal vote) ↔
+         ∃ vote, Exact (fun i h => (tests i).map (fun t => ((up i h).splice t.diag).Feasible R))
+           g goal vote) := by
+  unfold UniformTests at enough
+  choose tests cover using enough
+  refine ⟨tests,fun _ g goal mono => ?_⟩
+  let full := fun i h (d : Test P) => ((up i h).splice d.graph).Feasible R
+  let read := fun i h => (tests i).map (fun t => ((up i h).splice t.diag).Feasible R)
+  have forward (i : I) (x y : H) (eq : read i x = read i y) (d : Test P) :
+      full i x d → full i y d := by
+    apply (transferOn_upstream_iff_splice R (up i) x y).mp _ _ _ d.wf
+    apply (cover i x y).mpr
+    intro t mem
+    have e := List.map_inj_left.mp eq t mem
+    exact fun p => ((up i y).feasible_splice _ R).mp
+      (e.mp (((up i x).feasible_splice _ R).mpr p))
+  have same (i : I) (x y : H) : full i x = full i y ↔ read i x = read i y := by
+    constructor
+    · intro eq
+      exact List.map_inj_left.mpr fun t _ => congrFun eq ⟨t.Node,t.diag,t.wf⟩
+    · intro eq
+      exact funext fun d => propext ⟨forward i x y eq d,forward i y x eq.symm d⟩
+  change (∃ vote, Exact full g goal vote) ↔ ∃ vote, Exact read g goal vote
+  rw [JointDecision.compatible mono,JointDecision.compatible mono]
   simp only [mix,same]
 
 end ContinuationChoice

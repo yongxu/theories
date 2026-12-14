@@ -32,7 +32,11 @@ compile "$PWD" Dao/Core/{Meta,Arithmetic,Unfolding,Observation}
 compile "$base" ProofAudit
 compile "$base/formation-of-concern" Choice
 compile "$base/transfer-lean" EvidenceClosure Coverage SignedChoices ConcernTransfer ChoiceTests
-compile "$base/causal-order/formation" Assembly Network Wiring Catalogue OpenInputs Transfer Splicing
+compile "$base/causal-order" OrderBasis
+compile "$base/causal-order/formation" FiniteChoice Assembly Network Wiring Catalogue OpenInputs \
+  Transfer WiringIdentity FinitePart Splicing Substitution FiniteRange Material Novelty FirstLoss \
+  Locality BranchAssignment SharedOrigin FirstUse Offers Requirements Reuse SharedSubstitution \
+  TreeDiagram UniformTests
 compile "$base/formed-dependence" Contact
 compile "$base/formed-dependence/composites" Catalysis Two Build Record Scan Distinctions \
   Relay Follow Interference Shortcut Cage Models

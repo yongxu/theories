@@ -1,5 +1,5 @@
 import ChoiceAndUse
-import Transfer
+import UniformTests
 
 /-!
 A downstream test is a well-founded diagram, including all uses of the
@@ -86,14 +86,8 @@ each of x's products before any downstream diagram is specified. -/
 theorem preserves (x y : X) :
     ContextDominates (fun d a => usable R source a d) x y ↔
       ∀ v, source x v → supplies R source y v := by
-  constructor
-  · intro pass v hv
-    have cov : Covers (usable R source) (· = y) x := fun d ok => ⟨y,rfl,pass d ok⟩
-    obtain ⟨a,rfl,found⟩ := (menuCover _ _ _ _).mp cov v hv
-    exact found
-  · rintro all d ⟨v,hv,run⟩
-    obtain ⟨w,hw,relabel⟩ := all v hv
-    exact ⟨w,hw,(relabels_iff _ _ _).mp relabel _ _ d.wf run⟩
+  apply Iff.trans _ (transferOn_iff_relabels R source x y)
+  exact ⟨fun pass N graph wf => pass ⟨N,graph,wf⟩,fun pass d => pass _ d.graph d.wf⟩
 
 theorem byProduct {B : Type w} (q : X → B) :
     ExactSummary (fun d x => usable R source x d) q ↔

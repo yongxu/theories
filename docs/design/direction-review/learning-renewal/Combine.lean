@@ -252,7 +252,7 @@ end TwoSources
 
 section Choice
 
-variable {E : Type} [Preorder E]
+variable {E : Type*} [Preorder E]
 
 /-- Once two methods are available, which forced choices can be implemented
     by one policy that favours J as its evidence increases? -/
