@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
-if (( $# > 1 )) || [[ $# == 1 && ${1:-} != --possibility ]]; then
-  echo "Usage: $0 [--possibility]" >&2
+if (( $# > 1 )) || [[ $# == 1 && ${1:-} != --possibility && ${1:-} != --ends && ${1:-} != --concern ]]; then
+  echo "Usage: $0 [--possibility|--ends|--concern]" >&2
   exit 2
 fi
 src=$(cd "$(dirname "$0")" && pwd)
@@ -74,6 +74,17 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+EvidenceClosure.largest EvidenceClosure.eligibleIff EvidenceClosure.refl EvidenceClosure.trans
+EvidenceClosure.edge EvidenceClosure.mono EvidenceClosure.closed EvidenceClosure.direct
+Coverage.included Coverage.compose Coverage.menu Coverage.coverIff Coverage.privateIff
+DisclosedEnds.holds DisclosedEnds.basis DisclosedEnds.bare FiniteEvidence.allFragments
+Incompatible.dense EvidenceSize.successor FutureRegions.cross FutureRegions.basis
+SignedChoices.signs SignedChoices.byEndsIff SignedChoices.silence SignedChoices.rankedIff
+SignedChoices.toNames SharedPolicy.weaken SharedPolicy.maximalIff SharedPolicy.common
+SharedPolicy.update FiniteCharacter.identity FiniteCharacter.pass FiniteCharacter.first
+Countdown.stepIff Countdown.separated Countdown.toZero Countdown.frozenShort Countdown.finitary
+Countdown.frozenSeparates SignedMemory.same SignedMemory.retain RegionalMemory.incidence
+ConcernTransfer.anchors ConcernTransfer.menus ConcernTransfer.path
 ContactReading.passive Remaining.localRun Remaining.bumpAt Hidden.sole
 FourChoice.noContest Abstain.solves Trial.sampled Contrast.trialEq
 Scheduled.feasible Scheduled.present Executed.runAll Executed.rightIff Later.trials
@@ -84,6 +95,8 @@ Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolic
 HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
 """.split())
 prop = set("""
+FiniteEvidence.supported Countdown.supported Countdown.tail Countdown.forced
+SignedMemory.length SignedMemory.extend CheckEnds.exhaustive CheckEnds.edgesExact
 ContactReading.nestedPowers CheckReading.probes Remaining.away Remaining.outside
 Remaining.complete Influence.sourcesAppend Influence.sourcesOne Hidden.unused
 Marks.append Marks.single Marks.off Reopen.onceEach Trial.listed Contrast.eligible
@@ -107,6 +120,16 @@ Responsible.policyIff Horizon.readyIffAll FuturePolicy.fromTests HiddenMove.phys
 FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend FieldLimit.splitIff
 FieldLimit.certIff FieldLimit.missed
 """.split())
+classical = set("""
+EvidenceClosure Coverage DisclosedEnds FiniteEvidence Incompatible EvidenceSize FutureRegions
+RequiredQuestion OutcomeEvidence DirectWitness Revision SharedPolicy ComparisonTable
+PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax Countdown
+RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
+""".split())
+standard = set("""
+OutcomeEvidence.realize ComparisonTable.coversIff PhysicalTable.reversed PatternClosure.within
+StableSyntax.full RecordMemory.later
+""".split())
 for name, line in zip(names, answers):
     decl = f"{source.stem}.{name}"
     if source.stem in {"LearnedReading", "Possibility", "ReturnReading", "AdaptiveTest"} or decl in none or (
@@ -115,6 +138,8 @@ for name, line in zip(names, answers):
         expected = "does not depend on any axioms"
     elif decl in prop:
         expected = "depends on axioms: [propext]"
+    elif source.stem in classical and decl not in standard:
+        expected = "depends on axioms: [propext, Classical.choice, Quot.sound]"
     elif source.stem in {"FutureEvents", "JointLoss", "SwapTest", "SwapSchedule"} or decl in choice:
         expected = "depends on axioms: [propext, Classical.choice, Quot.sound]"
     else:
@@ -127,7 +152,7 @@ PY
   {
     printf 'run_cmd Audit.auditModules [`%s' "$1"
     shift
-    printf ', `%s' "$@"
+    for m in "$@"; do printf ', `%s' "$m"; done
     printf ']\n'
   } >> "$out/Scope.lean"
   if ! lean -j1 -DwarningAsError=true "$out/Scope.lean" >"$out/Scope.log" 2>&1; then
@@ -138,16 +163,71 @@ PY
 }
 
 compile "$base" ProofAudit
-for m in OrderBasis Presentation Reconstruction Identity Exchange Reachable Availability HistoryTree Paths; do
+if [[ ${1:-} == --concern ]]; then
+  # The optional correspondence uses an independent historical source.
+  # Do not silently substitute a different definition of a recorded pick.
+  revision=bb3735131ac6e53457a65ceff76fbf076bca0d78
+  git show "$revision:docs/design/direction-review/formation-of-concern/Choice.lean" > "$out/Choice.lean"
+  compile "$out" Choice
+  verify EvidenceClosure Coverage SignedChoices
+  python3 - "$src/CHOICE.zh.md" "$out/ConcernTransfer.lean" <<'PY'
+from pathlib import Path
+import sys
+
+source, out = map(Path, sys.argv[1:])
+out.write_text(source.read_text().split("```lean\n", 1)[1].split("\n```", 1)[0] + "\n")
+PY
+  src="$out"
+  verify ConcernTransfer
+  exit 0
+fi
+for m in OrderBasis Presentation Reconstruction Exchange Reachable; do
   compile "$base/causal-order" "$m"
 done
-for m in Turns Meeting; do
-  compile "$base/formed-dependence/neighbors" "$m"
-done
-
-verify Possibility FutureEvents JointLoss Responsible Horizon FuturePolicy HiddenMove \
-  Overcheck HistoryChecks UnboundedMenu PathLoss OrderLoss NewConflict
+if [[ ${1:-} == --ends ]]; then
+  verify Possibility Responsible Horizon
+else
+  for m in Identity Availability HistoryTree Paths; do
+    compile "$base/causal-order" "$m"
+  done
+  for m in Turns Meeting; do
+    compile "$base/formed-dependence/neighbors" "$m"
+  done
+  verify Possibility FutureEvents JointLoss Responsible Horizon FuturePolicy HiddenMove \
+    Overcheck HistoryChecks UnboundedMenu PathLoss OrderLoss NewConflict
+fi
 if [[ ${1:-} == --possibility ]]; then
+  exit 0
+fi
+
+compile "$base" BranchingWindow
+for m in Inquiry Descent Transformers Matching Distinction FiniteTests ExistingResults; do
+  compile "$base/causal-order/history" "$m"
+done
+verify EvidenceClosure Coverage DisclosedEnds FiniteEvidence Incompatible EvidenceSize FutureRegions \
+  RequiredQuestion OutcomeEvidence DirectWitness SignedChoices Revision SharedPolicy \
+  ComparisonTable PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax \
+  Countdown RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds
+
+# Release uses the group-valued Contact and has its own Transport.
+# Keep both distinct from their namesakes in the learning proofs.
+(
+  out="$out/release"
+  mkdir "$out"
+  export LEAN_PATH="$out:$LEAN_PATH"
+  for dep in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
+    LEAN_PATH="$LEAN_PATH:$dep"
+  done
+  compile "$base/formed-dependence" Contact
+  for m in Reciprocal Loop; do
+    compile "$base/formed-dependence/return" "$m"
+  done
+  for m in Output Transport Detour Criterion; do
+    compile "$base/formed-dependence/release" "$m"
+  done
+  verify ReleaseChoice
+)
+if [[ ${1:-} == --ends ]]; then
   exit 0
 fi
 

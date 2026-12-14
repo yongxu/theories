@@ -4,6 +4,8 @@
 
 [一般定理](../../../../formal/Dao/Core/Guarantee.lean#L180) · [有记录的交接](../../../../formal/Dao/Core/Handoff.lean#L106) · [原问题与缺口](../ALIGNMENT-REVIEW-2026-12-14.zh.md#gaps)
 
+**[从一次改选，能看出以前的解释缺了什么？](ENDS.zh.md)** 从可达后果检验每种解释都得用上的区别，分清[做得到的事变了](ENDS.zh.md#gain)与[能问清的事变了](ENDS.zh.md#distinction)。[后来者能否只带走同一份有限记录](MEMORY.zh.md)，看[给定新的请求之后还能保证什么](MEMORY.zh.md#policy)。
+
 **[每一项都还做得到，原本能一起做的事却少了，接手者能发现吗？](POSSIBILITY.zh.md)**
 
 - **结构怎样形成？** 从一步关系得出[互斥如何产生，何时逐项检查就够](POSSIBILITY.zh.md#birth)，以及[不同走法何时指向同一事件](POSSIBILITY.zh.md#where)。
