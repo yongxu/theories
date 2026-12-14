@@ -131,6 +131,8 @@ FORMATION_BRIDGES = (
     "NestedGains", "NewActivities", "LimitActivation", "SharedValues",
     "WidthPool", "NeedsWidth", "DelayedInput", "LastStepBoundary",
     "PastFacts", "ActualGains",
+    "SourceChoices", "PastTransfer", "ThroughGain",
+    "JointPast", "SourcePattern", "SourceBoundary",
 )
 FORMATION = (
     *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
@@ -274,6 +276,12 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (("LastStepBoundary",), ("Init", "NeedsWidth", "DelayedInput")),
             (("PastFacts",), ("Init", "GainInputs")),
             (("ActualGains",), ("Init", "NewActivities", "PastFacts")),
+            (("SourceChoices",), ("Init", "PastFacts", "JointSupply", "RunSelection")),
+            (("PastTransfer",), ("Init", "SourceChoices")),
+            (("ThroughGain",), ("Init", "PastTransfer", "NewActivities")),
+            (("JointPast",), ("Init", "PastTransfer")),
+            (("SourcePattern",), ("Init", "JointSimulation")),
+            (("SourceBoundary",), ("Init", "JointPast", "SourcePattern", "PortBoundary")),
         ))
 
     return core, plan, layers
