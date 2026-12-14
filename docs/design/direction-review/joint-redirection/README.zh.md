@@ -16,6 +16,8 @@
 
 **把共同经历拆成两份记录，何时会误判？** [同一对读数，两次怎么比都看不出问题，第三次却能揭穿误拼](WHAT-TOGETHER.zh.md#three)。若坚持原数只与原数相比、差只与差相比，[在这两处，任意多次都能省下共同来历](WHAT-TOGETHER.zh.md#boundary)。能反复读和只能相遇一次，后果不同。
 
+**有接续就有共同参与吗？** [一份还没消散的信号](WHO-GETS-A-TURN.zh.md#packet)能让试探刚刚打开的方向时发生下一次交接。[四处反例](WHO-GETS-A-TURN.zh.md#four)中三处可以无限次地交换，第四处始终没有接手。
+
 <a id="joined"></a>
 ## 一次相遇怎样让后来两处有机会改向？
 
@@ -102,4 +104,4 @@
 <a id="check"></a>
 ## 核验
 
-仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。[分化复算](check_divide.py)检查相消、整份继承与同号拆分。[比较复算](check_comparisons.py)逐对消解，并枚举两次与三次的问法。这些是形式证明与有限算例，尚无现场实测。
+仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。[分化复算](check_divide.py)检查相消、整份继承与同号拆分。[比较复算](check_comparisons.py)逐对消解，并枚举两次与三次的问法。[接续复算](check_pulse.py)从逐次分化、写入、采样与撤回查每一次实际交接。两个源目录同有 `Window.lean`，脚本只在临时目录中将回传那一份改名为 `ReturnWindow` 并改其一处导入。这些是形式证明与有限算例，尚无现场实测。

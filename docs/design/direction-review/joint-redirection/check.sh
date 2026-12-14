@@ -30,7 +30,16 @@ compile "$review/causal-order/formation" FiniteChoice Network Wiring Catalogue O
 compile "$review/formed-dependence/neighbors" Turns Meeting
 compile "$review/formed-dependence" Contact
 compile "$review/formed-dependence/division" LocalPulse PartitionLaw Inheritance Delivery Obstruction \
-  TwoLeft Retention Changing DynamicCut ReflectionLaw ThreeWay Opportunity Expenditure LastContact
+  TwoLeft Retention Changing DynamicCut ReflectionLaw ThreeWay Opportunity Expenditure LastContact Divisors Four
+renewal="$review/formed-dependence/renewal"
+compile "$renewal" HandoffLimit LocalBalance UnfinishedPulse Residual UnitEnd Available Reaction TransferStar
+# The two source directories both have Window.lean. Rename just the
+# imported module and its single load site in the private build directory.
+cp "$renewal/Window.lean" "$out/ReturnWindow.lean"
+grep -qx 'import Window' "$renewal/Renew.lean"
+sed 's/^import Window$/import ReturnWindow/' "$renewal/Renew.lean" > "$out/Renew.lean"
+compile "$out" ReturnWindow Renew
+compile "$renewal" RunAgain Carried
 compile "$review/formed-dependence/composites" Catalysis Two Build Record Scan Distinctions \
   Relay Follow Interference Shortcut
 compile "$review/formation-of-concern" Choice Encounter Joint Evidence Collision Pairing Faces Control \
@@ -72,7 +81,9 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   TwoCurrents JointCurrents CommonScale AllComparisons HowFarTogether ThreeComparisons
   PairedCounts RelativeReadings IntegratedComparison
   FiniteComparisons TestSizes
-  CountComparisons)
+  CountComparisons
+  BetweenTurns OneAtATime ThroughOffers WhichCanAct BeyondTwo WhoseTurn
+  OpeningAnother OutOfReach)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -90,3 +101,4 @@ python3 -B "$here/check_raw.py"
 python3 -B "$here/check_field.py"
 python3 -B "$here/check_divide.py"
 python3 -B "$here/check_comparisons.py"
+python3 -B "$here/check_pulse.py"
