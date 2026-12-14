@@ -27,9 +27,12 @@ compile "$review/formed-dependence/neighbors" Turns Meeting
 compile "$review/formed-dependence" Contact
 compile "$review/formed-dependence/division" LocalPulse PartitionLaw Inheritance Delivery Obstruction \
   TwoLeft Retention Changing DynamicCut ReflectionLaw ThreeWay Opportunity
+compile "$review/formed-dependence/composites" Catalysis Two Build Record Scan Distinctions \
+  Relay Follow Interference Shortcut
 compile "$review/formation-of-concern" Choice Encounter Joint Evidence Collision Pairing Faces Control \
   RevisionCost Crossing Intervention Correction Access
-compile "$review/transfer-lean" EvidenceClosure Coverage SignedChoices ConcernTransfer Possibility FutureEvents JointLoss
+compile "$review/transfer-lean" EvidenceClosure Coverage SignedChoices ConcernTransfer Possibility FutureEvents JointLoss \
+  FiniteEvidence GoalLanguage ChoiceTests CommonTest BinaryEvidence SmallCover
 
 # The three sources behind the older roster exercise are fixed by commit.
 archive=51a1415c6735e7d335ae750331a5ea5ef3d6c4eb:experiments/integrated-correction/general-framework/generative-basis/lean
@@ -44,7 +47,10 @@ compile "$review/rework" RosterRevoke
 modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement SecondHearing
   ManyLosses Survival Extremes SharedReasons Overlap Sharing DistributedReasons
   Uncertain Deadline RelayDeadline Window Actuation
-  OneWindow JointPoll PulseEvidence Joined AfterDeparture)
+  OneWindow JointPoll PulseEvidence Joined AfterDeparture
+  CommonAction Residue HiddenPartner AnotherRoute CleanExit Spacing Rebuild
+  Attempts TryAll Feedback TrialRecord Inquiry ReviewBudget HearingTime SavedCall
+  Calendar TimelyProof Simultaneous EarlierVote)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 compile "$here" "${modules[@]}"
@@ -57,3 +63,4 @@ compile "$here" "${modules[@]}"
 } > "$out/JointAudit.lean"
 compile "$out" JointAudit
 python3 -B "$here/check_cases.py"
+python3 -B "$here/check_attempts.py"
