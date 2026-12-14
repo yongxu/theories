@@ -1,5 +1,6 @@
 import Chronology
 import Intersection
+import ProcessLanguage
 
 set_option autoImplicit false
 
@@ -10,33 +11,28 @@ Word-language generation and uniqueness on `Possible` events for `Redistribution
    real event domain `Possible L s` and the graph relation `P` (via `SupplyOrder.Occurs` and
    `SupplyOrder.Respects`) that every occurring event in `w` is `Possible L s` and every
    `P`-predecessor occurs strictly earlier in `w`. `spells_iff_split` proves this coincides
-   with the split characterization: for every `w = u ++ [p] ++ v`, `(p, u.count p)` is
-   `Possible L s` and all its `P`-predecessors have already occurred in `u`.
+   with the split characterization, which via `ProcessOrder.redistribution_possible_iff`
+   bridges `Spells L s P` word-by-word to `ProcessLanguage.Spells (process L) s P`
+   (`spells_iff_processLanguage`), while `enabled_iff_ready` bridges `Necessary L s` to
+   `ProcessOrder.Necessary (process L) s` (`necessary_iff_processOrder`).
 2. Generating exactly all legal finite words (`∀ w, Feasible (process L) s w ↔ Spells L s P w`)
-   is equivalent unconditionally to `Exact L s P`, and under `LocalOrder P` to `Frontier L s P`.
-   Consequently, a locally ordered `CausalEventNet (V × Nat)` generating exactly the legal word
-   language exists iff `MeetClosed L s` (witnessed by `chronoNet`).
-3. Uniqueness on the real event domain (`Possible L s`): for any locally ordered
-   `CausalEventNet (V × Nat)` generating all legal words via `Spells`, its strict precedence
-   into every possible event `f` is uniquely forced to be `Necessary L s`
-   (`net_prec_iff_necessary_of_spells`, `spells_net_unique_on_possible`), proved by filtering
-   a witness prefix of `f` to its `net.prec`-ancestors while preserving order and occurrence
-   indices (`exists_spells_downClosed`).
+   is equivalent unconditionally to `Exact L s P` (without `LocalOrder`), and under `LocalOrder P`
+   to `Frontier L s P`. Existence of a locally ordered `CausalEventNet (V × Nat)` generating
+   exactly the legal word language specializes `ProcessLanguage.exists_localOrder_spells_net_iff`
+   to `MeetClosed L s` (witnessed by `chronoNet`), while `exists_spells_net_iff_meetClosed`
+   retains the redistribution-specific `Exact` criterion without `LocalOrder`.
+3. Uniqueness on the real event domain (`Possible L s`): downward-closed filtering
+   (`exists_spells_downClosed`) and uniqueness of transitive precedence into every possible target
+   (`net_prec_iff_necessary_of_spells`, `net_prec_iff_necessary_of_frontier`,
+   `spells_net_unique_on_possible`) specialize the general process-level derivations in
+   `ProcessLanguage` directly.
 4. 1D line specializations: single-source `Line.gridNet` generates exactly all legal words
-   on any resting field (and is uniquely `Necessary` on possible events); by
-   `Line.twoSources_not_meetClosed`, `2, 1, 2` admits no such `CausalEventNet`.
+   on any resting field (and its transitive precedence is uniquely `Necessary` on possible
+   targets); by `Line.twoSources_not_meetClosed`, `2, 1, 2` admits no such `CausalEventNet`.
 -/
 
 namespace Redistribution
 open Dao.Core.Unfolding Dao.Core.CausalPosetAndFeedback Redistribution.SupplyOrder
-
-private theorem snoc_ind {α : Type} {motive : List α → Prop}
-    (nil : motive []) (snoc : ∀ w a, motive w → motive (w ++ [a])) (w : List α) :
-    motive w := by
-  rw [← List.reverse_reverse w]
-  induction w.reverse with
-  | nil => exact nil
-  | cons a rv ih => rw [List.reverse_cons]; exact snoc rv.reverse a ih
 
 section
 variable {V : Type} [DecidableEq V]
@@ -80,58 +76,54 @@ theorem spells_iff_split (L : Law V) (s : Field V) (P : V × Nat → V × Nat �
       have h := (hSplit (prefixBefore w p k) v p hw').2 e (by rwa [hc])
       exact (lt_prefixBefore_count_iff hf).mp h
 
+/-- Word-by-word bridge between redistribution `Spells` and general `ProcessLanguage.Spells`. -/
+theorem spells_iff_processLanguage (L : Law V) (s : Field V)
+    (P : V × Nat → V × Nat → Prop) (w : List V) :
+    Spells L s P w ↔ ProcessLanguage.Spells (process L) s P w := by
+  rw [spells_iff_split]
+  constructor <;> intro h u v p hw <;> obtain ⟨hPoss, hPre⟩ := h u v p hw
+  · exact ⟨(ProcessOrder.redistribution_possible_iff L s _).mpr hPoss, hPre⟩
+  · exact ⟨(ProcessOrder.redistribution_possible_iff L s _).mp hPoss, hPre⟩
+
+/-- Bridge between redistribution `Necessary` and general `ProcessOrder.Necessary`. -/
+theorem necessary_iff_processOrder (L : Law V) (s : Field V) (e f : V × Nat) :
+    Necessary L s e f ↔ ProcessOrder.Necessary (process L) s e f := by
+  constructor <;> intro hN w t hw hcnt h
+  · exact hN w t hw hcnt (enabled_iff_ready.mp h)
+  · exact hN w t hw hcnt (enabled_iff_ready.mpr h)
+
+/-- Every redistribution process is same-word `Uniform` (via persistence). -/
+theorem process_uniform (L : Law V) (s : Field V) :
+    ProcessLanguage.Uniform (process L) s :=
+  ProcessLanguage.persistent_imp_uniform (ProcessOrder.redistribution_persistent L s)
+
 theorem spells_nil (L : Law V) (s : Field V) (P : V × Nat → V × Nat → Prop) :
     Spells L s P [] :=
-  ⟨fun _ h => absurd h (by simp [Occurs]), fun _ _ h => absurd h (by simp [Occurs])⟩
+  (spells_iff_processLanguage L s P []).mpr (ProcessLanguage.spells_nil (process L) s P)
 
 theorem spells_snoc_iff (L : Law V) (s : Field V) (P : V × Nat → V × Nat → Prop)
     (w : List V) (p : V) :
     Spells L s P (w ++ [p]) ↔
       Spells L s P w ∧ Possible L s (p, w.count p) ∧
         ∀ e, P e (p, w.count p) → e.2 < w.count e.1 := by
-  rw [spells_iff_split, spells_iff_split]
-  constructor
-  · intro h
-    refine ⟨fun u v q hw => h u (v ++ [p]) q (by rw [hw]; simp [List.append_assoc]),
-      h w [] p (by simp)⟩
-  · rintro ⟨hw, hPoss, hPre⟩ u v q heq
-    induction v using snoc_ind with
-    | nil =>
-      simp only [List.append_nil] at heq
-      have hlen := congrArg List.length heq
-      simp only [List.length_append, List.length_cons, List.length_nil] at hlen
-      have ⟨h1, h2⟩ := List.append_inj heq (by omega)
-      have hqp : p = q := by simpa using h2
-      subst h1; subst hqp
-      exact ⟨hPoss, hPre⟩
-    | snoc v' r _ =>
-      have heq' : w ++ [p] = (u ++ [q] ++ v') ++ [r] := by
-        simpa [List.append_assoc] using heq
-      have hlen := congrArg List.length heq'
-      have ⟨h1, _⟩ := List.append_inj heq' (by
-        simp only [List.length_append, List.length_cons, List.length_nil] at hlen ⊢; omega)
-      exact hw u v' q h1
+  rw [spells_iff_processLanguage, spells_iff_processLanguage,
+    ← ProcessOrder.redistribution_possible_iff]
+  exact ProcessLanguage.spells_snoc_iff (process L) s P w p
 
 /-! ## 2. Exact word-language equivalence with `Exact`, `Frontier`, and `MeetClosed` -/
 
 theorem feasible_snoc_iff {L : Law V} {s : Field V} {w : List V} {p : V} :
     Feasible (process L) s (w ++ [p]) ↔
       ∃ m, Trace (process L) s w m ∧ Ready L m p := by
-  rw [feasibleAppendIff]
-  constructor
-  · rintro ⟨m, hm, _, ht⟩
-    exact ⟨m, hm, (traceSingletonIff.mp ht).1⟩
-  · rintro ⟨m, hm, hr⟩
-    exact ⟨m, hm, fire L m p, traceSingletonIff.mpr ⟨hr, rfl⟩⟩
+  rw [ProcessLanguage.feasible_snoc_iff]
+  exact ⟨fun ⟨m, hm, hen⟩ => ⟨m, hm, enabled_iff_ready.mp hen⟩,
+    fun ⟨m, hm, hr⟩ => ⟨m, hm, enabled_iff_ready.mpr hr⟩⟩
 
 theorem feasible_snoc_iff_ready {L : Law V} {s t : Field V} {w : List V}
     (hw : Trace (process L) s w t) (p : V) :
-    Feasible (process L) s (w ++ [p]) ↔ Ready L t p := by
-  rw [feasible_snoc_iff]
-  refine ⟨fun ⟨m, hm, hr⟩ => ?_, fun hr => ⟨t, hw, hr⟩⟩
-  have heq : m p = t p := stock_eq_of_count_eq hm hw (fun _ => rfl) p
-  unfold Ready at hr ⊢
-  omega
+    Feasible (process L) s (w ++ [p]) ↔ Ready L t p :=
+  (ProcessLanguage.feasible_snoc_iff_enabled_of_uniform
+    (process_uniform L s) hw p).trans enabled_iff_ready
 
 /-- Unconditional relation-level characterization: `Spells L s P` coincides with
 `Feasible (process L) s` on all finite words iff `Exact L s P`. -/
@@ -147,7 +139,7 @@ theorem feasible_iff_spells_iff_exact (L : Law V) (s : Field V)
     rw [hf] at hEq
     exact ⟨fun hr => (hEq.mp hr).2.2, fun hall => hEq.mpr ⟨hSpW, hPoss, hall⟩⟩
   · intro hE w
-    induction w using snoc_ind with
+    induction w using ProcessLanguage.snoc_ind with
     | nil =>
       exact ⟨fun _ => spells_nil L s P, fun _ => ⟨s, .nil s⟩⟩
     | snoc w p ih =>
@@ -167,7 +159,7 @@ theorem feasible_iff_spells_iff_frontier_of_localOrder (L : Law V) (s : Field V)
   (feasible_iff_spells_iff_exact L s P).trans (frontier_iff_exact_of_localOrder hLoc).symm
 
 /-- Existence of a locally ordered `CausalEventNet` generating exactly all legal finite words
-is equivalent to `MeetClosed L s`. -/
+is equivalent to `MeetClosed L s`, specializing `ProcessLanguage.exists_localOrder_spells_net_iff`. -/
 theorem exists_localOrder_spells_net_iff_meetClosed (L : Law V) (s : Field V) :
     (∃ net : CausalEventNet (V × Nat),
       LocalOrder net.prec ∧
@@ -177,13 +169,19 @@ theorem exists_localOrder_spells_net_iff_meetClosed (L : Law V) (s : Field V) :
       (∃ net : CausalEventNet (V × Nat),
         LocalOrder net.prec ∧
           ∀ w : List V, Feasible (process L) s w ↔ Spells L s net.prec w) ↔
-      (∃ net : CausalEventNet (V × Nat), LocalOrder net.prec ∧ Frontier L s net.prec) :=
+      (∃ net : CausalEventNet (V × Nat),
+        LocalOrder net.prec ∧
+          ∀ w : List V, Feasible (process L) s w ↔ ProcessLanguage.Spells (process L) s net.prec w) :=
     ⟨fun ⟨net, hLoc, hGen⟩ =>
-      ⟨net, hLoc, (feasible_iff_spells_iff_frontier_of_localOrder L s hLoc).mp hGen⟩,
-     fun ⟨net, hLoc, hF⟩ =>
-      ⟨net, hLoc, (feasible_iff_spells_iff_frontier_of_localOrder L s hLoc).mpr hF⟩⟩
+      ⟨net, hLoc, fun w => (hGen w).trans (spells_iff_processLanguage L s net.prec w)⟩,
+     fun ⟨net, hLoc, hGen⟩ =>
+      ⟨net, hLoc, fun w => (hGen w).trans (spells_iff_processLanguage L s net.prec w).symm⟩⟩
+  have hWP : ProcessLanguage.WordPersistent (process L) s :=
+    ((ProcessLanguage.persistent_iff_wordPersistent_and_uniform (process L) s).mp
+      (ProcessOrder.redistribution_persistent L s)).1
   exact h1.trans
-    (ProcessOrder.redistribution_exists_localOrder_frontier_net_iff_meetClosed L s)
+    ((ProcessLanguage.exists_localOrder_spells_net_iff (process L) s).trans
+      ⟨fun ⟨_, hM⟩ => hM, fun hM => ⟨hWP, hM⟩⟩)
 
 /-- Even without `LocalOrder`, existence of a `CausalEventNet` generating all legal words via
 `Spells` is already equivalent to `MeetClosed L s`. -/
@@ -211,110 +209,45 @@ theorem chronoNet_spells {L : Law V} {s : Field V} (hM : MeetClosed L s) (w : Li
 
 /-- Filtering a `Spells`-valid word `w` to any `P`-downward-closed predicate `D` under
 `LocalOrder P` preserves `Spells` and relative order (`Sublist`), and keeps exactly the
-occurring events of `w` satisfying `D` without changing their occurrence indices. -/
+occurring events of `w` satisfying `D` without changing their occurrence indices.
+Specializes `ProcessLanguage.exists_spells_downClosed`. -/
 theorem exists_spells_downClosed {L : Law V} {s : Field V}
     {P : V × Nat → V × Nat → Prop} {D : V × Nat → Prop}
     (hLoc : LocalOrder P) (hDown : ∀ a b, P a b → D b → D a)
     {w : List V} (hw : Spells L s P w) :
     ∃ u : List V, u.Sublist w ∧ Spells L s P u ∧
       ∀ g, Occurs u g ↔ Occurs w g ∧ D g := by
-  induction w using snoc_ind with
-  | nil =>
-    exact ⟨[], .slnil, spells_nil L s P, fun _ => by simp [Occurs]⟩
-  | snoc w p ih =>
-    obtain ⟨hw', hPoss, hPre⟩ := (spells_snoc_iff L s P w p).mp hw
-    obtain ⟨u, hsub, hu, hocc⟩ := ih hw'
-    by_cases hDp : D (p, w.count p)
-    · have hcnt : u.count p = w.count p := by
-        apply Nat.le_antisymm
-        · apply Nat.le_of_not_lt
-          intro hgt
-          exact Nat.lt_irrefl _ ((hocc (p, w.count p)).mp hgt).1
-        · apply Nat.le_of_not_lt
-          intro hlt
-          exact Nat.lt_irrefl _ ((hocc (p, u.count p)).mpr
-            ⟨hlt, hDown _ _ (hLoc p (u.count p) (w.count p) hlt) hDp⟩)
-      refine ⟨u ++ [p], hsub.append (.refl [p]), ?_, ?_⟩
-      · refine (spells_snoc_iff L s P u p).mpr ⟨hu, by rwa [hcnt], fun e hPe => ?_⟩
-        rw [hcnt] at hPe
-        exact (hocc e).mpr ⟨hPre e hPe, hDown e (p, w.count p) hPe hDp⟩
-      · intro ⟨q, k⟩
-        unfold Occurs
-        dsimp only
-        rw [count_snoc, count_snoc]
-        by_cases hpq : p = q
-        · subst hpq
-          simp only [↓reduceIte, hcnt]
-          refine ⟨fun hk => ⟨hk, ?_⟩, fun h => h.1⟩
-          by_cases hkeq : k = w.count p
-          · exact hkeq ▸ hDp
-          · exact hDown _ _ (hLoc p k (w.count p) (by omega)) hDp
-        · simp only [hpq, ↓reduceIte, Nat.add_zero]
-          exact hocc (q, k)
-    · refine ⟨u, hsub.trans (List.sublist_append_left w [p]), hu, ?_⟩
-      intro ⟨q, k⟩
-      unfold Occurs
-      dsimp only
-      rw [count_snoc]
-      by_cases hpq : p = q
-      · subst hpq
-        simp only [↓reduceIte]
-        constructor
-        · intro hk
-          obtain ⟨hkw, hDk⟩ := (hocc (p, k)).mp hk
-          exact ⟨Nat.lt_succ_of_lt hkw, hDk⟩
-        · rintro ⟨hk, hDk⟩
-          have hne : k ≠ w.count p := fun hEq => hDp (hEq ▸ hDk)
-          exact (hocc (p, k)).mpr ⟨by show k < w.count p; omega, hDk⟩
-      · simp only [hpq, ↓reduceIte, Nat.add_zero]
-        exact hocc (q, k)
+  obtain ⟨u, hsub, hu, hocc⟩ :=
+    ProcessLanguage.exists_spells_downClosed hLoc hDown ((spells_iff_processLanguage L s P w).mp hw)
+  exact ⟨u, hsub, (spells_iff_processLanguage L s P u).mpr hu, hocc⟩
 
 /-- Uniqueness on the real event domain (`Possible L s`): for any locally ordered
-`CausalEventNet (V × Nat)` that generates all legal finite words via `Spells`, its strict
-precedence into any possible event `f` coincides with `Necessary L s`. -/
+`CausalEventNet (V × Nat)` that generates all legal finite words via `Spells`, its transitive
+precedence into any possible target `f` coincides with `Necessary L s`.
+Specializes `ProcessLanguage.net_prec_iff_necessary_of_spells`. -/
 theorem net_prec_iff_necessary_of_spells {L : Law V} {s : Field V}
     {net : CausalEventNet (V × Nat)} (hLoc : LocalOrder net.prec)
     (hGen : ∀ w : List V, Feasible (process L) s w ↔ Spells L s net.prec w)
     {e f : V × Nat} (hPoss : Possible L s f) :
-    net.prec e f ↔ Necessary L s e f := by
-  have hE : Exact L s net.prec := (feasible_iff_spells_iff_exact L s net.prec).mp hGen
-  constructor
-  · exact ((exactIff L s net.prec).mp hE).2 e f hPoss
-  · intro hNec
-    obtain ⟨w, t, hw, hcnt, hrf⟩ := hPoss
-    have hSpW : Spells L s net.prec w := (hGen w).mp ⟨t, hw⟩
-    obtain ⟨u, _, hSpU, hocc⟩ := exists_spells_downClosed hLoc
-      (D := fun g => net.prec g f) (fun _ _ hab hbf => net.precTrans hab hbf) hSpW
-    have hcntU : u.count f.1 = f.2 := by
-      apply Nat.le_antisymm
-      · apply Nat.le_of_not_lt
-        intro hgt
-        have hlt : f.2 < w.count f.1 := ((hocc f).mp hgt).1
-        omega
-      · apply Nat.le_of_not_lt
-        intro hlt
-        have hP : net.prec (f.1, u.count f.1) f := by
-          rcases f with ⟨q, k⟩
-          exact hLoc q (u.count q) k hlt
-        exact Nat.lt_irrefl _ ((hocc (f.1, u.count f.1)).mpr
-          ⟨by show u.count f.1 < w.count f.1; omega, hP⟩)
-    obtain ⟨r, hu⟩ := (hGen u).mpr hSpU
-    have hrfU : Ready L r f.1 := by
-      refine (hE f ⟨w, t, hw, hcnt, hrf⟩ u r hu hcntU).mpr fun g hPg => ?_
-      have hgw : g.2 < w.count g.1 := (hE f ⟨w, t, hw, hcnt, hrf⟩ w t hw hcnt).mp hrf g hPg
-      exact (hocc g).mpr ⟨hgw, hPg⟩
-    exact ((hocc e).mp (hNec u r hu hcntU hrfU)).2
+    net.prec e f ↔ Necessary L s e f :=
+  (ProcessLanguage.net_prec_iff_necessary_of_spells hLoc
+      (fun w => (hGen w).trans (spells_iff_processLanguage L s net.prec w))
+      ((ProcessOrder.redistribution_possible_iff L s f).mpr hPoss)).trans
+    (necessary_iff_processOrder L s e f).symm
 
 theorem net_prec_iff_necessary_of_frontier {L : Law V} {s : Field V}
     {net : CausalEventNet (V × Nat)} (hLoc : LocalOrder net.prec)
     (hF : Frontier L s net.prec)
     {e f : V × Nat} (hPoss : Possible L s f) :
     net.prec e f ↔ Necessary L s e f :=
-  net_prec_iff_necessary_of_spells hLoc
-    ((feasible_iff_spells_iff_frontier_of_localOrder L s hLoc).mpr hF) hPoss
+  (ProcessLanguage.net_prec_iff_necessary_of_frontier hLoc
+      ((ProcessOrder.redistribution_frontier_iff L s net.prec).mpr hF)
+      ((ProcessOrder.redistribution_possible_iff L s f).mpr hPoss)).trans
+    (necessary_iff_processOrder L s e f).symm
 
 /-- Any two locally ordered `CausalEventNet`s generating the legal word language agree on all
-precedence edges into `Possible L s` events. -/
+transitive precedence edges into `Possible L s` events.
+Specializes `ProcessLanguage.spells_net_unique_on_possible`. -/
 theorem spells_net_unique_on_possible {L : Law V} {s : Field V}
     {net₁ net₂ : CausalEventNet (V × Nat)}
     (hLoc₁ : LocalOrder net₁.prec) (hLoc₂ : LocalOrder net₂.prec)
@@ -322,8 +255,10 @@ theorem spells_net_unique_on_possible {L : Law V} {s : Field V}
     (hGen₂ : ∀ w : List V, Feasible (process L) s w ↔ Spells L s net₂.prec w)
     {e f : V × Nat} (hPoss : Possible L s f) :
     net₁.prec e f ↔ net₂.prec e f :=
-  (net_prec_iff_necessary_of_spells hLoc₁ hGen₁ hPoss).trans
-    (net_prec_iff_necessary_of_spells hLoc₂ hGen₂ hPoss).symm
+  ProcessLanguage.spells_net_unique_on_possible hLoc₁ hLoc₂
+    (fun w => (hGen₁ w).trans (spells_iff_processLanguage L s net₁.prec w))
+    (fun w => (hGen₂ w).trans (spells_iff_processLanguage L s net₂.prec w))
+    ((ProcessOrder.redistribution_possible_iff L s f).mpr hPoss)
 
 /-- Under `MeetClosed L s`, `ChronoPath L s` coincides with `Necessary L s` on all possible
 targets. -/
@@ -360,8 +295,8 @@ theorem grid_meetClosed {s : Release.Field} (r : Release.Rest s) :
   (exists_localOrder_spells_net_iff_meetClosed lineLaw (Release.add s 0)).mp
     ⟨gridNet, gridNet_localOrder, grid_spells r⟩
 
-/-- `Line.gridNet` is the unique locally ordered causal order on the possible events of any
-single-source resting field. -/
+/-- `Line.gridNet` gives the unique locally ordered transitive causal order on the possible
+targets of any single-source resting field. -/
 theorem grid_prec_iff_necessary {s : Release.Field} (r : Release.Rest s)
     {e f : Int × Nat} (hPoss : Possible lineLaw (Release.add s 0) f) :
     gridNet.prec e f ↔ Necessary lineLaw (Release.add s 0) e f :=
