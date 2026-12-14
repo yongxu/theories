@@ -41,7 +41,7 @@
 
 这条路不靠特选先后。[第一步](History.lean#L75)只能在中央。[一条实际路径](History.lean#L86)给出了走法。[所有合法路径](History.lean#L139)都至多四步，走到再无一步可走时恰好四步，整条线的终态相同。可以中途暂停。不能据此说有人会按时去做。
 
-**哪些先后是必须的？** 中央的两次释放之间，左右可以换序。把两侧空位推远，会得到更大的矩形偏序。换成两处起动，所有走法未必还能共用一张图。[从原律推出事件次序及反例](../CAUSAL-UNFOLDING-2026-12-14.zh.md#start)。
+**哪些先后是必须的？** 中央的两次释放之间，左右可以换序。把两侧空位推远，会得到更大的矩形偏序。换成两处起动，所有走法未必还能共用一张图。本目录旧局部模型与例证收在[条件应用记录](APPLICATIONS.zh.md#start)，通用因果说明见[因果展开说明](../CAUSAL-UNFOLDING-2026-12-14.zh.md#start)。
 
 **停下来以后，再试一次。** 每次都从所比较的那一行另外起步，只许在一处添一粒。问有没有一种走法，能令指定的另一处也放出两粒。
 
@@ -109,7 +109,7 @@ $$
 
 另有一对值得回看的反例。旧名循环回来，原来的共同体可以没有相续。每一步都换新名字，承接却可以一直在。见 `MovingWholes.lean` 中的 `label_loop_on_no_continuing_whole`、`kept_whole_without_label_loop`。这里读了原证，没有把这两条算进本次重编。
 
-在仓库根目录运行，需本地归档对象与 `formal/lean-toolchain` 工具链。[check.py](check.py) 先用 `./lakew` 备妥三个核心模块（`Dao.Core.CausalPosetAndFeedback`、`Dao.Core.LandedCatch`、`Dao.Core.Handoff`），在临时目录以警告作错重编历史依赖（`Becoming.Boundaries`、`NondualCore`），再依次编译上游 [LastSafeLanding](../LastSafeLanding.lean)、[AfterLanding](../after-landing/AfterLanding.lean) 与本目录全部模块（含 [Release](Release.lean)、[History](History.lean)、[CausalGrid](CausalGrid.lean) 及[一般分送与四步结果](../CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)）。最后由 [Audit.lean](Audit.lean) 核查上述模块，拒绝新增公理并逐条确认具名公开定理仅依赖 `propext`、`Quot.sound`、`Classical.choice`。
+在仓库根目录运行，需本地归档对象与 `formal/lean-toolchain` 工具链。[check.py](check.py) 先用 `./lakew` 备妥三个核心模块（`Dao.Core.CausalPosetAndFeedback`、`Dao.Core.LandedCatch`、`Dao.Core.Handoff`），在临时目录以警告作错重编历史依赖（`Becoming.Boundaries`、`NondualCore`），再依次编译上游 [LastSafeLanding](../LastSafeLanding.lean)、[AfterLanding](../after-landing/AfterLanding.lean) 与本目录全部模块（含 [Release](Release.lean)、[History](History.lean)、[CausalGrid](CausalGrid.lean)、记录与现场分离反例 [BranchWitness.lean](BranchWitness.lean) 及[条件应用记录](APPLICATIONS.zh.md#plan)所列模块）。最后由 [Audit.lean](Audit.lean) 经 [ProofAudit.lean](../ProofAudit.lean) 的共同审计核查上述模块，拒绝新增公理并逐条确认具名公开定理仅依赖 `propext`、`Quot.sound`、`Classical.choice`。
 
 [check_processes.py](check_processes.py) 用纯标准库独立复核 [ProcessOrder.lean](ProcessOrder.lean) 与 [ProcessLanguage.lean](ProcessLanguage.lean)。脚本在可能事件域上枚举保留同动作先后的严格偏序，核对传递偏序唯一性、极小许可经历与两类判据。词可判只要求可行词后存在可续接末态，现场可判还要求同一词到达的每个真实末态许可一致。有限偏序必有全线性化，而路径至多三步，所以可能事件超过三件时可直接排除。下表结果仅描述这两类有限枚举范围。
 
