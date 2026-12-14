@@ -13,6 +13,8 @@
 
 这也指出了推广时的第一处分歧。如果每项有多个可达结果，几项合起来才盖住另一项的情形就会出现，单条比较路径会漏掉它。
 
+[同一份实走记录上的双向反例](ONLINE.zh.md#concern)给出了这条对应的适用边界。
+
 ## 复用与核验
 
 编译同一工作树的 [Choice](../formation-of-concern/Choice.lean) 与 [SignedChoices](SignedChoices.lean) 后，编译 [ConcernTransfer](ConcernTransfer.lean)。后续模块可直接写 `import ConcernTransfer`，再引用 `ConcernTransfer.fits` 和 `ConcernTransfer.path`。原对应取自关切形成线首次合入的 `bb3735131a`，四个证明保持原样。

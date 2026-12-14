@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
-if (( $# > 1 )) || [[ $# == 1 && ${1:-} != --possibility && ${1:-} != --ends && ${1:-} != --concern ]]; then
-  echo "Usage: $0 [--possibility|--ends|--concern]" >&2
+if (( $# > 1 )) || [[ $# == 1 && ${1:-} != --possibility && ${1:-} != --ends && ${1:-} != --concern && ${1:-} != --routes ]]; then
+  echo "Usage: $0 [--possibility|--ends|--concern|--routes]" >&2
   exit 2
 fi
 src=$(cd "$(dirname "$0")" && pwd)
@@ -74,6 +74,26 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+RouteRecord.reached RouteRecord.position RouteRecord.endpoints RouteRecord.admitsEnd
+RouteRecord.carry RouteRecord.familyIff RouteOpportunity.earlier RouteOpportunity.seenIff
+RouteOpportunity.full RouteOpportunity.persists RouteOpportunity.absent
+RouteOpportunity.greatest RouteExtension.empty RouteExtension.observeNext
+RouteExtension.realize RouteExtension.append RouteExtension.before LastingReasons.apartLater
+LastingReasons.apartOpen LastingReasons.foreverIff LastingReasons.common
+ReasonFork.cannotRejoin ReasonFork.narrowed CommonOrigin.readIff CommonOrigin.across
+LocalChoice.rejected Ongoing.path Ongoing.visible Ongoing.denied Ongoing.unionIff Ongoing.later
+Ongoing.follows Fulfillment.remains Fulfillment.avoids Fulfillment.noJointTime
+Unfinished.reconstruct Unfinished.exitStable Unfinished.apartTimes Unfinished.exitAt
+Unfinished.possible LocalMenus.stageAt LocalMenus.stageFlat LocalMenus.below
+LocalMenus.exitFlat LocalMenus.longer Beforehand.still Beforehand.atStop
+Beforehand.thresholdsStable Beforehand.stopsStable MenuTest.ofAgree Prospective.active
+Prospective.goes Prospective.pass PastNeeded.project PastNeeded.historyIff HistoryTime.tick
+HistoryTime.available HistoryTime.lift HistoryTime.repeated HistoryTime.small
+ReadingRoute.stableIff ReadingRoute.clear ReadingRoute.largest ReadingRoute.missed
+ReadingRoute.underlying DelayTest.off DelayTest.outsideMax DelayTest.offId DelayTest.bare
+SeparateEnds.sound ReadingSize.stable ReadingSize.current PhaseEnds.adjacent
+RouteViews.timeMatch RouteViews.choices CycleEvidence.possible RouteConcern.steps
+RouteConcern.agrees RouteConcern.asRanking RouteConcern.conflict
 EvidenceClosure.largest EvidenceClosure.eligibleIff EvidenceClosure.refl EvidenceClosure.trans
 EvidenceClosure.edge EvidenceClosure.mono EvidenceClosure.closed EvidenceClosure.direct
 Coverage.included Coverage.compose Coverage.menu Coverage.coverIff Coverage.privateIff
@@ -95,6 +115,12 @@ Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolic
 HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
 """.split())
 prop = set("""
+RouteExtension.seenAppend Ongoing.directed Unfinished.everyTime Unfinished.achieved
+Unfinished.never LocalMenus.stageFit Prospective.rule ReadingRoute.hitReady
+OnlineReading.sameReport OnlineReading.update ForcedPhase.sameSide ForcedPhase.equivalent
+PhaseEnds.stops PhaseReading.packed PhaseReading.toggles PhaseReading.fourSteps
+PhaseReading.twoSteps CycleEvidence.shift OddCycle.bit OddCycle.recorded OddCycle.offer
+OddCycle.noFlip
 FiniteEvidence.supported Countdown.supported Countdown.tail Countdown.forced
 SignedMemory.length SignedMemory.extend CheckEnds.exhaustive CheckEnds.edgesExact
 ContactReading.nestedPowers CheckReading.probes Remaining.away Remaining.outside
@@ -121,12 +147,22 @@ FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend Fi
 FieldLimit.certIff FieldLimit.missed
 """.split())
 classical = set("""
+RouteRecord RouteOpportunity RouteExtension LastingReasons ReasonFork CommonOrigin LocalChoice
+Ongoing Fulfillment Unfinished LocalMenus Beforehand MenuTest Prospective PastNeeded
+HistoryTime ReadingRoute DelayTest SeparateEnds ReadingSize OutcomeSeries RouteReadings
+RegionTest OnlineReading ForcedPhase PhaseEnds PhaseReading RouteViews CycleEvidence LearnStops
+RouteConcern OddCycle
 EvidenceClosure Coverage DisclosedEnds FiniteEvidence Incompatible EvidenceSize FutureRegions
 RequiredQuestion OutcomeEvidence DirectWitness Revision SharedPolicy ComparisonTable
 PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax Countdown
 RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
 """.split())
 standard = set("""
+RouteExtension.same HistoryTime.switch HistoryTime.supply OutcomeSeries.realize
+PhaseReading.combine RouteViews.clock CycleEvidence.earlier CycleEvidence.later
+CycleEvidence.past CycleEvidence.foundIff CycleEvidence.after LearnStops.repeated
+LearnStops.pending LearnStops.mem LearnStops.picked LearnStops.noPair LearnStops.positive
+OddCycle.rooted OddCycle.updates OddCycle.data OddCycle.readThree OddCycle.noStatic
 OutcomeEvidence.realize ComparisonTable.coversIff PhysicalTable.reversed PatternClosure.within
 StableSyntax.full RecordMemory.later
 """.split())
@@ -171,6 +207,22 @@ fi
 for m in OrderBasis Presentation Reconstruction Exchange Reachable; do
   compile "$base/causal-order" "$m"
 done
+
+routes() {
+  compile "$base/formation-of-concern" Choice
+  verify ConcernTransfer RouteRecord RouteOpportunity RouteExtension LastingReasons ReasonFork \
+    CommonOrigin LocalChoice Ongoing Fulfillment Unfinished LocalMenus Beforehand \
+    MenuTest Prospective PastNeeded HistoryTime ReadingRoute DelayTest SeparateEnds \
+    ReadingSize OutcomeSeries RouteReadings RegionTest OnlineReading ForcedPhase \
+    PhaseEnds PhaseReading RouteViews CycleEvidence LearnStops RouteConcern OddCycle
+}
+if [[ ${1:-} == --routes ]]; then
+  compile "$base/causal-order" HistoryTree
+  verify Possibility EvidenceClosure Coverage SignedChoices DisclosedEnds FiniteEvidence \
+    Incompatible EvidenceSize FutureRegions GoalLanguage
+  routes
+  exit 0
+fi
 if [[ ${1:-} == --ends ]]; then
   verify Possibility Responsible Horizon
 else
@@ -218,8 +270,7 @@ if [[ ${1:-} == --ends ]]; then
   exit 0
 fi
 
-compile "$base/formation-of-concern" Choice
-verify ConcernTransfer
+routes
 
 for m in SeedWords SeedDepth SeedLearner SeedCapacity SeedLimit SeedPractice; do
   compile "$base/learning-seed" "$m"
