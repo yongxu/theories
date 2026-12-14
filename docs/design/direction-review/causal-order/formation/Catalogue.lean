@@ -15,14 +15,21 @@ well-founded generation witnesses of `R` itself.
   or reductions tailored to a target law `T` are presupposed; the designated `root`
   `o : Certificate R` is an arbitrary witness needed only to inhabit `Diagram.root`
   and plays no observational role.
-- `catalogue o` is itself feasible under `R` (`catalogue_feasible`) and well-founded
-  (`catalogue_wf`), and every `R`-feasible well-founded diagram `D` (with arbitrary
-  sharing, reconvergence, or multiple terminals, at the same universe `Type u`)
-  admits a wiring morphism into `catalogue o` (`mapsTo_catalogue`).
+- `catalogue o` carries the canonical `R`-run `Sigma.fst` (`catalogue_runs`), is
+  feasible under `R` (`catalogue_feasible`) and well-founded (`catalogue_wf`), and
+  every `R`-feasible well-founded diagram `D` (with arbitrary sharing, reconvergence,
+  or multiple terminals, at the same universe `Type u`) admits a wiring morphism
+  into `catalogue o` (`mapsTo_catalogue`).
 - Consequently, checking whether every `R`-feasible well-founded diagram is also
   `T`-feasible reduces to checking feasibility of the single diagram `catalogue o`
   under `T` (`catalogue_iff`), which in particular implies tree-level possibility
   inclusion (`possible_of_catalogue`).
+- Eliminating the quantification over all well-founded diagrams altogether,
+  directed lifting of well-founded `R`-runs to `T`-runs under a parameterized
+  pointwise correspondence `C h` (`ok h`) is equivalent to the existence of a local
+  forward simulation relation `B : V → W → Prop` contained in `C h` (`Simulates`,
+  `Simulates.lift_run`, `simulation_under_iff`), specializing directly to
+  feasibility preservation (`simulation_iff`).
 -/
 
 set_option autoImplicit false
@@ -70,12 +77,16 @@ def catalogue {R : Law P V} (o : Certificate R) : Diagram P (Certificate R) wher
   op := fun c => certAtOp c.2
   src := fun c => certAtSrc c.2
 
-/-- The catalogue of `R` is realized under `R` by reading off each witness's own value. -/
-theorem catalogue_feasible {R : Law P V} (o : Certificate R) : (catalogue o).Feasible R :=
-  ⟨Sigma.fst, fun c =>
+/-- Reading off each witness's own value gives a canonical `R`-run on `catalogue o`. -/
+theorem catalogue_runs {R : Law P V} (o : Certificate R) : (catalogue o).Runs R Sigma.fst :=
+  fun c =>
     CertAt.casesOn
       (motive := fun v t => R (certAtOp t) (fun i => (certAtSrc t i).1) v)
-      c.2 (fun _ _ _ ok _ => ok)⟩
+      c.2 (fun _ _ _ ok _ => ok)
+
+/-- The catalogue of `R` is realized under `R` by reading off each witness's own value. -/
+theorem catalogue_feasible {R : Law P V} (o : Certificate R) : (catalogue o).Feasible R :=
+  ⟨Sigma.fst, catalogue_runs o⟩
 
 private theorem catalogue_unfolds {R : Law P V} (o : Certificate R) :
     (catalogue o).Unfolds (fun c => certAtTree c.2) := fun c =>
@@ -140,5 +151,101 @@ theorem possible_of_catalogue {R : Law P V} {o : Certificate R} {T : Law P W}
     (catalogue o).runs_builds (catalogue_unfolds o) hw ⟨v, c⟩
   rw [hct] at hbuild
   exact ⟨w ⟨v, c⟩, hbuild⟩
+
+/-- Local forward simulation relation `B : V → W → Prop` from `R` to `T`:
+`B` may be partial and multi-valued (neither a total nor a single-valued function).
+Every constructor `a` — including portless constructors with empty input `P a` —
+and every pointwise `B`-related combination of inputs `(f, g)` is universally
+quantified: whenever `R a f v` holds and `∀ i, B (f i) (g i)`, `T` can realize
+some `w : W` with `T a g w` and `B v w`. -/
+def Simulates (R : Law P V) (T : Law P W) (B : V → W → Prop) : Prop :=
+  ∀ (a : S) (f : P a → V) (g : P a → W) (v : V),
+    R a f v → (∀ i, B (f i) (g i)) → ∃ w, T a g w ∧ B v w
+
+/-- Any local forward simulation `B` from `R` to `T` lifts every `R`-run on a
+well-founded diagram to a `B`-related `T`-run, without assuming `W` is inhabited. -/
+theorem Simulates.lift_run {R : Law P V} {T : Law P W} {B : V → W → Prop}
+    (hb : Simulates R T B) (D : Diagram P N) (hw : WellFounded D.Earlier)
+    {f : N → V} (hf : D.Runs R f) : ∃ g, D.Runs T g ∧ ∀ n, B (f n) (g n) := by
+  let F : N → Type u := fun n => { w : W // B (f n) w }
+  have hstep : ∀ n (rec : ∀ m, D.Earlier m n → F m),
+      ∃ w, T (D.op n) (fun i => (rec (D.src n i) ⟨i, rfl⟩).val) w ∧ B (f n) w :=
+    fun n rec =>
+      hb (D.op n) (fun i => f (D.src n i))
+        (fun i => (rec (D.src n i) ⟨i, rfl⟩).val) (f n) (hf n)
+        (fun i => (rec (D.src n i) ⟨i, rfl⟩).property)
+  let step : ∀ n, (∀ m, D.Earlier m n → F m) → F n := fun n rec =>
+    ⟨Classical.choose (hstep n rec), (Classical.choose_spec (hstep n rec)).2⟩
+  let val : ∀ n, F n := hw.fix step
+  refine ⟨fun n => (val n).val, ?_, fun n => (val n).property⟩
+  intro n
+  have hval : (val n).val = Classical.choose (hstep n (fun m _ => val m)) :=
+    congrArg Subtype.val (WellFounded.fix_eq hw step n)
+  exact (congrArg (T (D.op n) (fun i => (val (D.src n i)).val)) hval).mpr
+    (Classical.choose_spec (hstep n (fun m _ => val m))).1
+
+/-- Parameterized local characterization of well-founded run lifting: given a family
+of local correspondence conditions `C h : V → W → Prop` indexed by `h : H` with
+`ok h` (assumed inhabited via `base`), every well-founded `R`-run lifts to a
+`T`-run pointwise satisfying `C h` for some `ok h` if and only if some `ok h`
+admits a local forward simulation relation `B : V → W → Prop` from `R` to `T`
+contained in `C h`. -/
+theorem simulation_under_iff (R : Law P V) (T : Law P W) {H : Type u}
+    (ok : H → Prop) (C : H → V → W → Prop) (base : ∃ h, ok h) :
+    (∃ h, ok h ∧ ∃ B, Simulates R T B ∧ ∀ v w, B v w → C h v w) ↔
+      ∀ (M : Type u) (D : Diagram P M), WellFounded D.Earlier →
+        ∀ f, D.Runs R f → ∃ h, ok h ∧ ∃ g, D.Runs T g ∧ ∀ n, C h (f n) (g n) := by
+  constructor
+  · rintro ⟨h, hok, B, hB, hBC⟩ M D hw f hf
+    rcases hB.lift_run D hw hf with ⟨g, hg, hfg⟩
+    exact ⟨h, hok, g, hg, fun n => hBC (f n) (g n) (hfg n)⟩
+  · intro hrun
+    have hall :
+        ∃ h, ok h ∧
+          ∃ F : Certificate R → W,
+            (∀ c : Certificate R, T (certAtOp c.2) (fun i => F (certAtSrc c.2 i)) (F c)) ∧
+            ∀ c : Certificate R, C h c.1 (F c) := by
+      cases Classical.em (Nonempty (Certificate R)) with
+      | inl hne =>
+        rcases hne with ⟨o⟩
+        exact hrun (Certificate R) (catalogue o) (catalogue_wf o) Sigma.fst (catalogue_runs o)
+      | inr hne =>
+        rcases base with ⟨h, hok⟩
+        exact ⟨h, hok, fun c => False.elim (hne ⟨c⟩),
+          fun c => False.elim (hne ⟨c⟩), fun c => False.elim (hne ⟨c⟩)⟩
+    rcases hall with ⟨h, hok, F, hF, hC⟩
+    refine ⟨h, hok, fun v w => ∃ c : CertAt R v, F ⟨v, c⟩ = w, ?_, ?_⟩
+    · intro a f g v hR hrel
+      rcases Classical.axiomOfChoice hrel with ⟨kids, hkids⟩
+      let c : CertAt R v := .mk a f v hR kids
+      refine ⟨F ⟨v, c⟩, ?_, ⟨c, rfl⟩⟩
+      have hstep : T a (fun i => F ⟨f i, kids i⟩) (F ⟨v, c⟩) := hF ⟨v, c⟩
+      have hfun : (fun i => F ⟨f i, kids i⟩) = g := funext hkids
+      exact (congrArg (fun k => T a k (F ⟨v, c⟩)) hfun).mp hstep
+    · rintro v w ⟨c, rfl⟩
+      exact hC ⟨v, c⟩
+
+/-- Local characterization of well-founded feasibility preservation: every
+well-founded `R`-feasible diagram (over any node type in `Type u`) is `T`-feasible
+if and only if there exists a local forward simulation relation `B : V → W → Prop`
+from `R` to `T`, with no determinism, totality, inhabitedness, or base-witness
+assumptions on `R` or `T`. Obtained as the trivial-correspondence instance of
+`simulation_under_iff`. -/
+theorem simulation_iff (R : Law P V) (T : Law P W) :
+    (∃ B, Simulates R T B) ↔
+      ∀ (N : Type u) (D : Diagram P N), WellFounded D.Earlier → D.Feasible R → D.Feasible T := by
+  have h := simulation_under_iff R T (H := PUnit.{u + 1})
+    (fun _ => True) (fun _ _ _ => True) ⟨PUnit.unit, True.intro⟩
+  constructor
+  · rintro ⟨B, hB⟩ M D hw ⟨f, hf⟩
+    rcases h.mp ⟨PUnit.unit, True.intro, B, hB, fun _ _ _ => True.intro⟩ M D hw f hf with
+      ⟨_, _, g, hg, _⟩
+    exact ⟨g, hg⟩
+  · intro hall
+    rcases h.mpr (by
+      intro M D hw f hf
+      rcases hall M D hw ⟨f, hf⟩ with ⟨g, hg⟩
+      exact ⟨PUnit.unit, True.intro, g, hg, fun _ => True.intro⟩) with ⟨_, _, B, hB, _⟩
+    exact ⟨B, hB⟩
 
 end Intrinsic.Formation

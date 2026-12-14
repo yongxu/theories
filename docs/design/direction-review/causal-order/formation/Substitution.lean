@@ -89,18 +89,19 @@ theorem equiv_of_not_live {L : Tree P → Prop} (hL : Hereditary L) {x y : Tree 
     ⟨fun h => False.elim (hx (live_plug hL c h)),
      fun h => False.elim (hy (live_plug hL c h))⟩
 
-/-- Lift single-port substitution to simultaneous substitution over a finite list of ports
-    covering every index where `f` and `g` differ. No `Hereditary` assumption on `L` is needed. -/
-theorem equiv_node_of_diff_list {L : Tree P → Prop} {a : S} {f g : P a → Tree P}
-    (l : List (P a))
-    (hdiff : ∀ i, i ∉ l → f i = g i)
-    (heq : ∀ i, i ∈ l → Equiv L (f i) (g i)) :
-    Equiv L (.node a f) (.node a g) := by
+/-- Lift single-frame congruence of any reflexive, transitive relation `T` to simultaneous
+    replacement over a finite list of ports covering every index where `f` and `g` differ. -/
+theorem node_of_diff_list {T : Tree P → Tree P → Prop} (hr : ∀ t, T t t)
+    (ht : ∀ x y z, T x y → T y z → T x z)
+    (hp : ∀ x y, T x y → ∀ e : Frame P, T (e.put x) (e.put y))
+    {a : S} {f g : P a → Tree P} (l : List (P a))
+    (hdiff : ∀ i, i ∉ l → f i = g i) (heq : ∀ i, i ∈ l → T (f i) (g i)) :
+    T (.node a f) (.node a g) := by
   induction l generalizing f with
   | nil =>
     have hfg : f = g := funext fun i => hdiff i (fun h => by cases h)
     rw [hfg]
-    exact (equiv_eqv L).refl _
+    exact hr _
   | cons k ks ih =>
     have hnoop : replace f k (f k) = f := by
       funext i
@@ -108,12 +109,12 @@ theorem equiv_node_of_diff_list {L : Tree P → Prop} {a : S} {f g : P a → Tre
       · rw [hi]
         exact replace_self f k (f k)
       · exact replace_other f (f k) hi
-    have hstep : Equiv L (.node a f) (.node a (replace f k (g k))) := by
-      have hput : Equiv L (.node a (replace f k (f k))) (.node a (replace f k (g k))) :=
-        equiv_put (heq k (List.Mem.head ks)) ⟨a, k, f⟩
+    have hstep : T (.node a f) (.node a (replace f k (g k))) := by
+      have hput : T (.node a (replace f k (f k))) (.node a (replace f k (g k))) :=
+        hp (f k) (g k) (heq k (List.Mem.head ks)) ⟨a, k, f⟩
       rw [hnoop] at hput
       exact hput
-    have hrest : Equiv L (.node a (replace f k (g k))) (.node a g) := by
+    have hrest : T (.node a (replace f k (g k))) (.node a g) := by
       apply ih
       · intro i hi
         by_cases hik : i = k
@@ -127,10 +128,20 @@ theorem equiv_node_of_diff_list {L : Tree P → Prop} {a : S} {f g : P a → Tre
       · intro i hi
         by_cases hik : i = k
         · rw [hik, replace_self]
-          exact (equiv_eqv L).refl (g k)
+          exact hr (g k)
         · rw [replace_other f (g k) hik]
           exact heq i (List.Mem.tail k hi)
-    exact (equiv_eqv L).trans hstep hrest
+    exact ht _ _ _ hstep hrest
+
+/-- Lift single-port substitution to simultaneous substitution over a finite list of ports
+    covering every index where `f` and `g` differ. No `Hereditary` assumption on `L` is needed. -/
+theorem equiv_node_of_diff_list {L : Tree P → Prop} {a : S} {f g : P a → Tree P}
+    (l : List (P a))
+    (hdiff : ∀ i, i ∉ l → f i = g i)
+    (heq : ∀ i, i ∈ l → Equiv L (f i) (g i)) :
+    Equiv L (.node a f) (.node a g) :=
+  node_of_diff_list ((equiv_eqv L).refl) (fun _ _ _ hxy hyz => (equiv_eqv L).trans hxy hyz)
+    (fun _ _ h => equiv_put h) l hdiff heq
 
 /-- If two input families differ on only finitely many ports and are equivalent at each port,
     then their nodes are equivalent. No `Hereditary` assumption on `L` is needed. -/

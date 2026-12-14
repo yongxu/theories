@@ -16,8 +16,8 @@ external readouts:
   well-founded open diagram `E` whenever `⟨x, hx⟩` and `⟨y, hy⟩` are
   indistinguishable under `inquiry (Possible R) (Possible R)` holds universally
   if and only if `E.Fits hw x y`.
-- `forced_iff_rooted`: on a well-founded rooted open diagram `E` with at least one
-  open input (`∃ n, E.op n = none`), `E.Forced hw x` coincides with `E.OnePath`
+- `forced_iff_rooted`: on any well-founded rooted open diagram `E` (with or
+  without open inputs), `E.Forced hw x` coincides with `E.OnePath`
   (independently of `x`).
 - `same_of_all_possible`: tree-completeness (`∀ t, Possible R t`) implies that
   all feasible histories in `Made (Possible R)` are pairwise `Same` in
@@ -30,6 +30,10 @@ external readouts:
   open-input nodes forces `∀ x, L x`. (By `same_of_all_possible`, every such
   tree-complete witness automatically makes all `Made (Possible R)` pairwise
   `Same`, so stating pairwise `Same` in the witness is redundant.)
+- `closed_rooted_use_sets`: on a well-founded rooted open diagram `E` with no
+  open inputs (`∀ n, E.op n ≠ none`), a history predicate `L : Tree P → Prop` is
+  realized as the `E`-usable set of some tree-complete law `R` if and only if
+  either `∀ x, L x` or `¬ E.NoSharing ∧ ∀ x, ¬L x`.
 
 ## Possibility Boundary (Scope Clarification)
 
@@ -74,12 +78,11 @@ theorem same_replacement_iff (E : Diagram (OpenPorts P) N) (hw : WellFounded E.E
       (same_iff_equiv (hereditary_possible R) ⟨x, hx⟩ ⟨y, hy⟩).mp hsame
     exact h V R heq hmay
 
-/-- On a well-founded rooted open diagram `E` with at least one open input,
+/-- On any well-founded rooted open diagram `E` (with or without open inputs),
 `E.Forced hw x` holds if and only if `E.OnePath`. -/
 theorem forced_iff_rooted (E : Diagram (OpenPorts P) N) (hw : WellFounded E.Earlier)
-    (hr : E.Rooted) (ho : ∃ n, E.op n = none) (x : Tree P) :
+    (hr : E.Rooted) (x : Tree P) :
     E.Forced hw x ↔ E.OnePath := by
-  have hroot : (E.fed x).Rooted := E.rooted_fed hr ho x
   refine (E.forced_iff hw x).trans ?_
   constructor
   · intro h
@@ -88,11 +91,43 @@ theorem forced_iff_rooted (E : Diagram (OpenPorts P) N) (hw : WellFounded E.Earl
     rcases h (Addr P) (addressLaw P) hall with ⟨q, _, hfeas⟩
     exact ⟨q, hfeas⟩
   · intro hone V R hall
-    have hns : (E.fed x).NoSharing := (E.noSharing_fed_iff x hroot).mpr hone
-    have hfeas : (E.fed x).Feasible R :=
-      ((E.fed x).feasible_iff_of_noSharing hroot hns (E.unfolds_fed hw x)).mpr
-        (hall (E.fedTrees hw x (E.fed x).root))
-    exact (E.feasible_fed x R).mp hfeas
+    cases Classical.em (∃ n, E.op n = none) with
+    | inl ho =>
+      have hroot : (E.fed x).Rooted := E.rooted_fed hr ho x
+      have hns : (E.fed x).NoSharing := (E.noSharing_fed_iff x hroot).mpr hone
+      have hfeas : (E.fed x).Feasible R :=
+        ((E.fed x).feasible_iff_of_noSharing hroot hns (E.unfolds_fed hw x)).mpr
+          (hall (E.fedTrees hw x (E.fed x).root))
+      exact (E.feasible_fed x R).mp hfeas
+    | inr hno' =>
+      have hno : ∀ n, E.op n ≠ none := fun n hn => hno' ⟨n, hn⟩
+      have hns : E.NoSharing := ((E.onePath_iff hr).mp hone).1
+      rcases E.unfolds_iff.mpr hw with ⟨s, hs⟩
+      have hstep : ∀ (o : Option S) (f : OpenPorts P o → Tree (OpenPorts P)),
+          o ≠ none → (∀ i, ∃ t : Tree P, liftTree t = f i) →
+          ∃ t : Tree P, liftTree t = .node o f := by
+        intro o f ho hkids
+        cases o with
+        | none => exact False.elim (ho rfl)
+        | some a =>
+          rcases Classical.axiomOfChoice hkids with ⟨g, hg⟩
+          refine ⟨.node a g, ?_⟩
+          rw [liftTree]
+          exact congrArg (Tree.node (some a)) (funext fun i => hg i)
+      have hlift : ∀ n, ∃ t : Tree P, liftTree t = s n := by
+        intro n
+        refine hw.induction (C := fun m => ∃ t : Tree P, liftTree t = s m) n ?_
+        intro m ih
+        rw [hs m]
+        exact hstep (E.op m) (fun i => s (E.src m i)) (hno m)
+          (fun i => ih (E.src m i) ⟨i, rfl⟩)
+      rcases hall x with ⟨v, hv⟩
+      rcases hlift E.root with ⟨t, ht⟩
+      rcases hall t with ⟨w, hw_t⟩
+      have hpos : Possible (pin R v) (s E.root) := by
+        rw [← ht]
+        exact ⟨w, (builds_liftTree R v t w).mpr hw_t⟩
+      exact ⟨v, hv, (E.feasible_iff_of_noSharing hr hns hs).mpr hpos⟩
 
 /-- Tree-completeness (`∀ t, Possible R t`) implies that every pair of feasible
 histories in `Made (Possible R)` is indistinguishable under the question-free
@@ -127,15 +162,48 @@ theorem rooted_use_sets (E : Diagram (OpenPorts P) N) (hw : WellFounded E.Earlie
   refine (E.possible_use_sets hw L).trans ?_
   constructor
   · rintro ⟨hforced, _⟩ hns x
-    exact hforced x ((E.forced_iff_rooted hw hr ho x).mpr ((E.onePath_iff hr).mpr hns))
+    exact hforced x ((E.forced_iff_rooted hw hr x).mpr ((E.onePath_iff hr).mpr hns))
   · intro h
     constructor
     · intro x hf
-      exact h ((E.onePath_iff hr).mp ((E.forced_iff_rooted hw hr ho x).mp hf)) x
+      exact h ((E.onePath_iff hr).mp ((E.forced_iff_rooted hw hr x).mp hf)) x
     · intro x y hLx hfit
       rcases (E.fits_iff_rooted hw hr ho x y).mp hfit with hxy | hone
       · rw [← hxy]
         exact hLx
       · exact h ((E.onePath_iff hr).mp hone) y
+
+/-- Exact possibility boundary for `E`-usable history sets on a well-founded rooted
+open diagram `E` with no open inputs (`∀ n, E.op n ≠ none`): a predicate
+`L : Tree P → Prop` is realized as `fun x => MayUse R (Builds R x) E` by some
+tree-complete law `R` if and only if either `∀ x, L x` or
+`¬ E.NoSharing ∧ ∀ x, ¬L x`. -/
+theorem closed_rooted_use_sets (E : Diagram (OpenPorts P) N) (hw : WellFounded E.Earlier)
+    (hr : E.Rooted) (hn : ∀ n, E.op n ≠ none) (L : Tree P → Prop) :
+    (∃ (V : Type u) (R : Law P V), (∀ t, Possible R t) ∧ (∀ x, MayUse R (Builds R x) E ↔ L x)) ↔
+      (∀ x, L x) ∨ (¬ E.NoSharing ∧ ∀ x, ¬L x) := by
+  refine (E.possible_use_sets hw L).trans ?_
+  constructor
+  · rintro ⟨hforced, hclosed⟩
+    cases Classical.em (∃ x, L x) with
+    | inl hex =>
+      rcases hex with ⟨x, hLx⟩
+      exact Or.inl fun y => hclosed x y hLx (E.fits_of_no_open hw hn x y)
+    | inr hnone =>
+      cases Classical.em E.NoSharing with
+      | inl hns =>
+        exact Or.inl fun x =>
+          hforced x ((E.forced_iff_rooted hw hr x).mpr
+            ((E.onePath_iff hr).mpr ⟨hns, fun m _ hm _ => False.elim (hn m hm)⟩))
+      | inr hnotns =>
+        exact Or.inr ⟨hnotns, fun x hLx => hnone ⟨x, hLx⟩⟩
+  · intro h
+    rcases h with hall | ⟨hnotns, hnone⟩
+    · exact ⟨fun x _ => hall x, fun _ y _ _ => hall y⟩
+    · constructor
+      · intro x hf
+        exact False.elim (hnotns ((E.onePath_iff hr).mp ((E.forced_iff_rooted hw hr x).mp hf)).1)
+      · intro x _ hLx _
+        exact False.elim (hnone x hLx)
 
 end Intrinsic.Formation.Diagram

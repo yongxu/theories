@@ -90,9 +90,27 @@ FORMATION_LOCAL_IMPORTS = {
     "RootedFit": ("CommonTest", "SourceRoot", "SourceDescent", "Identification"),
     "JointSources": ("Components", "OpenInputs"),
     "UseSets": ("CommonTest", "JointSources"),
+    "After": ("UniformTests", "TreeCopies"),
+    "Fold": ("Assembly",),
+    "InfiniteIndex": (),
+    "Height": ("Stock", "SharedSubstitution", "UniformTests", "OnePort"),
+    "HeightBound": ("Height", "InfiniteIndex", "Fold"),
+    "SupplyUpdate": ("Offers", "UniformTests", "Fold"),
+    "SharedStep": ("After", "SupplyUpdate"),
+    "JointSimulation": ("SupplyUpdate",),
+    "JointSupply": ("JointSimulation",),
+    "JointProduct": ("JointSupply",),
+    "Frontier": ("JointSupply",),
+    "RunSelection": ("Catalogue", "OpenInputs"),
+    "CutSelection": ("Frontier", "JointProduct", "RunSelection"),
+    "CutDemand": ("Frontier",),
 }
 FORMATION_LOCAL = tuple(FORMATION_LOCAL_IMPORTS)
-FORMATION_BRIDGES = ("Resumption", "FormationOrder", "SharedHistory", "HistoryUse", "Retention")
+FORMATION_BRIDGES = (
+    "Resumption", "FormationOrder", "SharedHistory", "HistoryUse", "Retention", "Incremental",
+    "CutOrder", "NextEvent", "CutExchange", "Openings", "OpeningPaths", "OpeningLimit",
+    "JointSquare", "CutEvents",
+)
 FORMATION = (
     *FORMATION_BASE, *FORMATION_CONTEXT, *FORMATION_NETWORK,
     *FORMATION_JOINT, *FORMATION_LOCAL, *FORMATION_BRIDGES,
@@ -170,6 +188,15 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (("SharedHistory",), ("Init", "Resumption", "FiniteUse")),
             (("HistoryUse",), ("Init", "Resumption", "UseSets", "RootedFit")),
             (("Retention",), ("Init", "HistoryUse", "UniformTests")),
+            (("Incremental",), ("Init", "Retention", "After", "HeightBound", "SupplyUpdate")),
+            (("CutOrder",), ("Init", "Extension", "Frontier")),
+            (("NextEvent",), ("Init", "CutOrder", "CutDemand")),
+            (("CutExchange",), ("Init", "CutOrder", "SquareEvents")),
+            (("Openings",), ("Init", "NextEvent", "LastInputs")),
+            (("OpeningPaths",), ("Init", "Openings", "FiniteRange")),
+            (("OpeningLimit",), ("Init", "OpeningPaths", "InfiniteIndex", "PortBoundary")),
+            (("JointSquare",), ("Init", "NextEvent", "CutSelection", "SquareEvents")),
+            (("CutEvents",), ("Init", "OpeningPaths", "Reachable", "SquareEvents")),
         ))
 
     return core, plan, layers
