@@ -1,5 +1,7 @@
 # 一场变化怎样产生能理解并改变它的结构
 
+**[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　两次相遇、同一份名单。先后调换，机会就交到另一人手里。沿[一次实际改选](joint-redirection/README.zh.md#case)看谁能接手，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md)
+
 **[全图盘点](FULL-MAP-2026-12-14.zh.md#ren) · [Gemini Neon 团队交接与返工次序](rework/README.zh.md)**　先查哪些能力被预先写进了模型。[正门槛的紧急刹车](FULL-MAP-2026-12-14.zh.md#brake)能到期，却没有一条启用后能靠表决撤销的路径。
 
 **[Alignment 是我们当下的第一目标。](ALIGNMENT-2026-12-14.zh.md)** 一种做法越来越成功，为什么反而可能让自己和别人的未来越来越窄？人和 AI 怎样在还来得及的时候察觉、转向，并让后来者有能力纠正这次转向？[从原问走向形式化证明](ROADMAP-2026-12-12.zh.md#alignment) · [已有证明、旧 100% 与十个具体缺口](ALIGNMENT-REVIEW-2026-12-14.zh.md)

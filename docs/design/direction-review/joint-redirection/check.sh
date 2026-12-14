@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Rebuild the imported modules and audit every declaration in this directory.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+review=$(cd "$here/.." && pwd)
+cd "$here/../../../../formal"
+export LEAN_NUM_THREADS=1
+./lakew build Dao.Core.CausalPosetAndFeedback Dao.Alignment.CoAlignment
+out=$(mktemp -d "${TMPDIR:-/tmp}/joint-redirection.XXXXXXXX")
+trap 'rm -r -- "$out"' EXIT
+export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
+for lib in "$PWD"/.lake/packages/*/.lake/build/lib/lean; do
+  LEAN_PATH="$LEAN_PATH:$lib"
+done
+compile() {
+  local dir=$1 name
+  shift
+  for name in "$@"; do
+    test ! -e "$out/$name.olean" || { echo "Duplicate module $name" >&2; exit 1; }
+    lean -j1 -DwarningAsError=true -R "$dir" -o "$out/$name.olean" "$dir/$name.lean"
+  done
+}
+compile "$review" ProofAudit
+compile "$review/causal-order" OrderBasis Presentation Reconstruction Exchange Identity Reachable Availability
+compile "$review/causal-order/formation" Assembly Substitution FirstUse Offers Material Requirements Reuse
+compile "$review/formed-dependence/neighbors" Turns Meeting
+compile "$review/formation-of-concern" Choice Encounter Joint Evidence Collision Pairing Faces Control \
+  RevisionCost Crossing Intervention Correction Access
+compile "$review/transfer-lean" EvidenceClosure Coverage SignedChoices ConcernTransfer Possibility FutureEvents JointLoss
+
+# The three sources behind the older roster exercise are fixed by commit.
+archive=51a1415c6735e7d335ae750331a5ea5ef3d6c4eb:experiments/integrated-correction/general-framework/generative-basis/lean
+for path in GenerativeCore universal-ethics/OrganizationalRuleInheritance universal-ethics/JointPracticeContinuation; do
+  name=${path##*/}
+  git show "$archive/$path.lean" > "$out/$name.lean"
+  compile "$out" "$name"
+done
+compile "$review/learning-renewal" AdmissionReach
+compile "$review/rework" RosterRevoke
+
+modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement SecondHearing
+  ManyLosses Survival Extremes SharedReasons Overlap Sharing DistributedReasons
+  Uncertain Deadline RelayDeadline Window Actuation)
+printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
+(cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
+compile "$here" "${modules[@]}"
+{
+  echo 'import ProofAudit'
+  printf 'import %s\n' "${modules[@]}"
+  echo 'run_cmd Audit.auditModules ['
+  printf '  `%s,\n' "${modules[@]}"
+  echo ']'
+} > "$out/JointAudit.lean"
+compile "$out" JointAudit
+python3 -B "$here/check_cases.py"
