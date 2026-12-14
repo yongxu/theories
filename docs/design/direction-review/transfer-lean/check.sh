@@ -2,11 +2,11 @@
 # Focused reproduction, including just the new slice of Dao.Test.Axioms.
 set -euo pipefail
 usage() {
-  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials|--diagrams|--assays [FILE.lean]]" >&2
+  echo "Usage: $0 [--possibility|--ends|--concern|--routes|--materials|--diagrams|--assays|--moving [FILE.lean]]" >&2
   exit 2
 }
 consumer=
-if (( $# == 2 )) && [[ ( $1 == --materials || $1 == --diagrams || $1 == --assays ) && -f $2 ]]; then
+if (( $# == 2 )) && [[ ( $1 == --materials || $1 == --diagrams || $1 == --assays || $1 == --moving ) && -f $2 ]]; then
   case $2 in
     /*) consumer=$2 ;;
     *) consumer="$PWD/$2" ;;
@@ -15,7 +15,7 @@ elif (( $# > 1 )); then
   usage
 fi
 case ${1:-} in
-  ""|--possibility|--ends|--concern|--routes|--materials|--diagrams|--assays) ;;
+  ""|--possibility|--ends|--concern|--routes|--materials|--diagrams|--assays|--moving) ;;
   *) usage ;;
 esac
 src=$(cd "$(dirname "$0")" && pwd)
@@ -25,7 +25,7 @@ out=$(mktemp -d "${TMPDIR:-/tmp}/common-reading.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_NUM_THREADS=1
 # These slices compile only their own prerequisites against Lean.
-if [[ ${1:-} == --materials || ${1:-} == --diagrams || ${1:-} == --assays ]]; then
+if [[ ${1:-} == --materials || ${1:-} == --diagrams || ${1:-} == --assays || ${1:-} == --moving ]]; then
   export LEAN_PATH="$out"
 else
   ./lakew build Dao.Core
@@ -92,6 +92,8 @@ answers = log.read_text().splitlines()
 if not names or len(names) != len(answers):
     sys.exit(f"{source.name} has missing or extra reports.\n" + log.read_text())
 none = set("""
+MovingAssay.first AssayScale.holdSame MarkDecision.single SpareFlight.freeChoice
+TrialBudget.mirrorSpare
 StrictRecord.recorded ProbeCount.length
 DiagramEvidence.pool DiagramEvidence.fullIff DiagramEvidence.partIff DiagramEvidence.basis
 DiagramEvidence.reduce ProbeBank.unions IsolatingRun.collective IsolatingRun.unit
@@ -144,6 +146,8 @@ Horizon.finite Horizon.uniformIff FuturePolicy.inspectIff FuturePolicy.samePolic
 HiddenMove.enabled HiddenMove.unchanged HiddenMove.oldGuarantees HiddenMove.responsibleIff HiddenMove.wait
 """.split())
 prop = set("""
+MovingAssay.live MovingAssay.tail AssayMarks.gain TestHorizon.shift TrialBudget.valid
+EventualTest.runs StableSplit.second LiveRecord.original
 RenewalLaw.finiteOutputs RecordLimit.binaryMenus Transcript.same Transcript.exact
 MixedUse.empty
 DisjointAssembly.nonempty DisjointContext.fixed DisjointContext.fixedSize
@@ -180,6 +184,9 @@ FieldReturn.partner FieldReturn.linked FieldReturn.constant FieldLimit.extend Fi
 FieldLimit.certIff FieldLimit.missed
 """.split())
 classical = set("""
+MovingAssay AssayMarks AssayScale MarkDecision SpareFlight LocalRivals BlindTrial Occupied
+RemainingTests TestHorizon LongPreparation FlipRecord TrialBudget EventualTest StableSplit
+LiveRecord SamePreparation ActualRecord
 StrictRecord GateReading FlightUse AssaySize ProbeCount Reinforcement FlightCount Reopening
 EffectReading FlightEnds DelayEffect ReadAssay
 DiagramEvidence DiagramMatch ProbeBank IsolatingRun RenewalLaw UseLine RenewalProfile
@@ -199,6 +206,11 @@ PhysicalTable GoalLanguage FiniteCharacter PatternClosure GoalOrder StableSyntax
 RecordMemory SignedMemory RegionalMemory ChangedOptions CheckEnds ReleaseChoice
 """.split())
 standard = set("""
+MovingAssay.polarity MovingAssay.length MovingAssay.localStep AssayMarks.longer
+Occupied.holdOne Occupied.waitOrGrow Occupied.prepare Occupied.smallLive TestHorizon.settled
+LongPreparation.pairs LongPreparation.series LongPreparation.generated LongPreparation.freeAt
+FlipRecord.swapped FlipRecord.reversed FlipRecord.past TrialBudget.listed LiveRecord.coincide
+LiveRecord.sameRecord ActualRecord.emitted ActualRecord.produced
 FlightUse.balance AssaySize.readout Reinforcement.bound Reinforcement.line Reinforcement.reach
 Reinforcement.localLaw Reinforcement.universal FlightCount.step FlightCount.replay
 FlightCount.formed FlightCount.law FlightCount.access EffectReading.present DelayEffect.rights
@@ -219,6 +231,7 @@ OutcomeEvidence.realize ComparisonTable.coversIff PhysicalTable.reversed Pattern
 StableSyntax.full RecordMemory.later
 """.split())
 quotient = set("""
+EventualTest.reflect
 IsolatingRun.formed RenewalLaw.unique RenewalProfile.available RenewalProfile.single
 RenewalColumns.top MixedUse.view MixedUse.formed
 """.split())
@@ -277,6 +290,15 @@ assays() (
   done
   verify StrictRecord GateReading FlightUse AssaySize ProbeCount Reinforcement FlightCount \
     Reopening EffectReading FlightEnds DelayEffect ReadAssay
+  if [[ ${1:-} != --assays ]]; then
+    for m in EarlyPairs BusyWindow LocalMarks ContactSites Spent Protection Admission Lasting \
+        Origin OneReturn Exclusive Reopen Feedback; do
+      compile "$base/formation-of-concern" "$m"
+    done
+    verify MovingAssay AssayMarks AssayScale MarkDecision SpareFlight LocalRivals BlindTrial \
+      Occupied RemainingTests TestHorizon LongPreparation FlipRecord TrialBudget \
+      EventualTest StableSplit LiveRecord SamePreparation ActualRecord
+  fi
   if [[ -n $consumer ]]; then
     lean -j1 -DwarningAsError=true "$consumer"
   fi
@@ -327,14 +349,14 @@ materials() (
     lean -j1 -DwarningAsError=true "$consumer"
   fi
 )
-if [[ ${1:-} == --materials || ${1:-} == --diagrams || ${1:-} == --assays ]]; then
+if [[ ${1:-} == --materials || ${1:-} == --diagrams || ${1:-} == --assays || ${1:-} == --moving ]]; then
   compile "$base/causal-order" OrderBasis
   compile "$base/formation-of-concern" Choice
   verify EvidenceClosure Coverage SignedChoices ConcernTransfer FiniteEvidence \
     GoalLanguage
-  if [[ $1 == --assays ]]; then
+  if [[ $1 == --assays || $1 == --moving ]]; then
     verify ChoiceTests CommonTest
-    assays
+    assays "$1"
     exit 0
   fi
   choices
