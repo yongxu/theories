@@ -5,7 +5,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 case "${1-}" in
   --joint)
     (cd "$here/../../../../formal" && ./lakew build Mathlib.Dynamics.PeriodicPts.Lemmas Mathlib.GroupTheory.Perm.Support)
-    exec bash -c 'source "$0"; bash "$1" --prepared' \
+    exec bash -c 'source "$0"; ARRANGEMENTS_SAME_BUILD="$out" bash "$1" --prepared' \
       "$here/../joint-redirection/check.sh" "$here/check-arrangements.sh" ;;
   --prepared|--audit)
     : "${LEAN_PATH:?Provide the compiled shared modules, including AnActionAndItsRemainder}" ;;
@@ -22,9 +22,15 @@ trap 'rm -r -- "$dest"' EXIT
 export LEAN_PATH="$dest:$LEAN_PATH"
 if [[ $1 == --prepared ]]; then
   for file in SkippingActions DuplicateProduction AfterTheSameHistory BeforeThePendingStep \
+              OneChangeSuffices FromThisStart WhenClearingHelps \
               WhatReturns ReversibleBelow WhenBothReplay SamePastBelow \
               WhatAChoiceReveals TwoOrdersFromOneRecord \
-              AskingAboutTheLaw WhenTheProbeMisleads WhatTestingCosts; do
+              AskingAboutTheLaw WhenTheProbeMisleads EarlierOccurrence WhatTestingCosts; do
+    # Only reuse a file just compiled by the parent joint run in its
+    # private directory. An arbitrary older LEAN_PATH entry is not enough.
+    if [[ -n ${ARRANGEMENTS_SAME_BUILD:-} && -f $ARRANGEMENTS_SAME_BUILD/$file.olean ]]; then
+      continue
+    fi
     lean -j1 -DwarningAsError=true -o "$dest/$file.olean" "$file.lean"
   done
 fi
