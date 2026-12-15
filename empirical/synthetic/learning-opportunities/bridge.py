@@ -98,10 +98,10 @@ def compact(row):
     return {arm: {key: digits(row["traces"][arm][key]) for key in SITES} for arm in ARMS}
 
 
-def compare(this, ref):
+def compare(this, ref, sites=SITES):
     """Net discoveries, with both gains and losses against another view's live policy."""
     output = {}
-    for site in SITES:
+    for site in sites:
         output[site] = {}
         for phase, ix in [("end", ranges(P)[-1]), ("all", range(P))]:
             chg = up = down = 0
