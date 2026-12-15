@@ -92,25 +92,25 @@ theorem forget_signals {S E : Type u} {D : System S} {H : Presentation D E}
   · rintro ⟨d, hde, rfl⟩
     exact ⟨v d, ⟨d, hde, rfl⟩, rfl⟩
 
-private theorem update5_of_root {n : Letter.{u} → Prop}
+theorem update5_of_root {n : Letter.{u} → Prop}
     (h : encode (pushed n) = .root) :
     update5 n = .root := by
   unfold update5
   simp only [h]
 
-private theorem update5_of_low {n : Letter.{u} → Prop}
+theorem update5_of_low {n : Letter.{u} → Prop}
     (h : encode (pushed n) = .low) :
     update5 n = .low := by
   unfold update5
   simp only [h]
 
-private theorem update5_of_plain {n : Letter.{u} → Prop}
+theorem update5_of_plain {n : Letter.{u} → Prop}
     (h : encode (pushed n) = .plain) :
     update5 n = .plain := by
   unfold update5
   simp only [h]
 
-private theorem update5_of_marked_high {n : Letter.{u} → Prop}
+theorem update5_of_marked_high {n : Letter.{u} → Prop}
     (h : encode (pushed n) = .marked)
     (hp : pushed n .plain ∨ pushed n .marked) :
     update5 n = .mixed := by
@@ -118,7 +118,7 @@ private theorem update5_of_marked_high {n : Letter.{u} → Prop}
   simp only [h]
   exact if_pos hp
 
-private theorem update5_of_marked_low {n : Letter.{u} → Prop}
+theorem update5_of_marked_low {n : Letter.{u} → Prop}
     (h : encode (pushed n) = .marked)
     (hnp : ¬ (pushed n .plain ∨ pushed n .marked)) :
     update5 n = .two := by
