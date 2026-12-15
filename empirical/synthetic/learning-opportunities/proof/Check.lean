@@ -5,6 +5,7 @@ import Certificate
 import Coordinates
 import Advice
 import Menus
+import Reopen
 
 #print axioms Asked.sameLog
 #print axioms Asked.determined
@@ -28,3 +29,9 @@ import Menus
 #print axioms Asked.Advice.selection
 #print axioms Asked.Menus.noWin
 #print axioms Asked.Menus.deficit
+#print axioms Asked.Reopen.splitEffect
+#print axioms Asked.Reopen.afterZero
+#print axioms Asked.Reopen.oneReply
+#print axioms Asked.Reopen.compatible
+#print axioms Asked.Reopen.sharedFailure
+#print axioms Asked.Reopen.needVisit
