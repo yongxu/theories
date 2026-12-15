@@ -45,7 +45,7 @@ done
 for dep in ContactSignals BeliefFromContact LearnByReturning WhichChange ProtectedInquiry LimitsOfInquiry AnotherPartner WhatRemains WhatOneCanAsk WhoCanReturn OneTurn SameSchedule; do
   check_proof "$lane/perception" "$dep"
 done
-for name in FromMeetings EachOffer SeparateRequests WhatWillForm FromTheLesson WhoWasIntroduced RecoveryWithoutAList WhenNothingStarts SharedPartner TwoEndings AWithdrawal WhenOrderMatters ThreeLosses AnotherCaller WithAnOutside PrivateRecords NamingOne NamingTwo SameSquare WhoWillTakeOver OddPaths BiggerWorlds OppositePreference AuditInvitations; do
+for name in FromMeetings EachOffer SeparateRequests WhatWillForm FromTheLesson WhoWasIntroduced RecoveryWithoutAList WhenNothingStarts SharedPartner TwoEndings AWithdrawal WhenOrderMatters ThreeLosses AnotherCaller WithAnOutside PrivateRecords NamingOne NamingTwo SameSquare WhoWillTakeOver OddPaths BiggerWorlds OppositePreference BeforeTheMessage AuditInvitations; do
   check_proof "$here" "$name"
 done
 grep 'checked .* named public theorems' "$work/AuditInvitations.log"

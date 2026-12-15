@@ -3,6 +3,7 @@ import ThreeLosses
 import AnotherCaller
 import BiggerWorlds
 import OppositePreference
+import BeforeTheMessage
 
 run_cmd Audit.auditModules [
   `FromMeetings, `EachOffer, `SeparateRequests, `WhatWillForm,
@@ -10,5 +11,5 @@ run_cmd Audit.auditModules [
   `SharedPartner, `TwoEndings, `AWithdrawal, `WhenOrderMatters,
   `ThreeLosses, `AnotherCaller, `WithAnOutside, `PrivateRecords,
   `NamingOne, `NamingTwo, `SameSquare, `WhoWillTakeOver,
-  `OddPaths, `BiggerWorlds, `OppositePreference
+  `OddPaths, `BiggerWorlds, `OppositePreference, `BeforeTheMessage
 ]
