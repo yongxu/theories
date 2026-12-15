@@ -36,6 +36,9 @@ import ParallelTrials
 import WorkingReceiver
 import TrialCoefficient
 import TwoTrace
+import AmbientEquation
+import SimultaneousTrace
+import ReportExists
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -142,5 +145,15 @@ run_cmd Audit.auditModules [
   `TiedPulses, `FirstDecision, `LocalAnswer, `WorkingReceiver,
   `FieldTraceIdentity, `EndDerivative, `FrameChange, `FieldSquare,
   `IsotropicChange, `VacuumTrace, `ConstantShift, `RestOffset,
-  `SourceRecovery, `TwoTrace, `TrialCoefficient
+  `SourceRecovery, `TwoTrace, `TrialCoefficient, `MeasureAxes,
+  `RicciOperator, `GeometricRate, `EinsteinDivergence, `NullEinstein,
+  `AmbientEquation, `DarkDirections, `VaryingField, `OneCoupling,
+  `ResidualTrace, `SimultaneousTrace, `PotentialBox, `PotentialTime,
+  `EverySheet, `OpenDirections, `AxisOrthogonal, `RadialEigen,
+  `RayOffset, `UnusedAxis, `RadialRate, `ScreenRate,
+  `TransverseRates, `TideRate, `HiddenBalance, `Generator,
+  `SeparatePowers, `NoBeam, `SideLaunch, `TiltForce,
+  `LocalRatios, `RatioReading, `DimensionRatio, `SignalCut,
+  `CrossClock, `MirrorCharge, `FourTrials, `LocalStation,
+  `ReportExists
 ]

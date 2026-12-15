@@ -37,11 +37,10 @@ theorem lit_sheet : ∃ S, (seed S).Pulse := by
   have act : S.active = 2 := two_active _
   have p := pulse_law act ((S.all_four act).mpr z) 1
   have i : S.pointAt (1/6) 1 ∈ S.zone := S.at_positive _ one_pos
-  obtain ⟨τ,o⟩ := p.chronology i S.bright
   have k := Model.actual p
   have m := Model.constant_shift p act
   rw [mul_one] at k m
-  refine ⟨S,z,k,m,⟨τ,o⟩,?_,S.pointAt (1/6) 1,i,S.l,S.ll,?_⟩
+  refine ⟨S,z,k,m,⟨_,S.chronology _⟩,?_,S.pointAt (1/6) 1,i,S.l,S.ll,?_⟩
   · intro x _
     exact ⟨S.k,S.a,S.strength flashes x,S.axes.beam,S.amplitude _ _⟩
   change 0 < stress (euclidean 3) (S.emitter (S.strength flashes) _) S.l S.l

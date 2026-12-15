@@ -61,6 +61,8 @@ $$
 
 [IsotropicChange](IsotropicChange.lean) 和 [VacuumTrace](VacuumTrace.lean) 再把散度为零写成 $4df+\kappa\,db=0$。[ConstantShift](ConstantShift.lean) 在同一连通区域上推出 $f=C-\kappa b/4$。这最后一步使用了 $\kappa$ 为常数。若允许耦合随地点变化，求导时会出现额外项。
 
+把 $S$ 换成从标架算出的 Einstein 张量，可[用标量曲率做同一检验](GRAVITY.zh.md#pair)。这里要区分两种改动。若同时改变几何与物质两侧的迹项，[整族改写](GRAVITY.zh.md#choices)仍会满足同一套方程。若各自都要守恒，两侧能辨认系数所需的变化也不同。
+
 四从二形式的代数和微分方程中出现。要再把它同维数联系起来，需要响应如何随场变化的独立事实。为什么光向响应是这里的二次式，为什么场是二形式，都还留在这段推导之前。
 
 [核验入口](../README.zh.md#check) · [声明检查](AuditExamples.lean)

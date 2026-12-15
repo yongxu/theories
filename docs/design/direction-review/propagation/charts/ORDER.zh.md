@@ -46,18 +46,30 @@ $$
 $$
 证明只在可能越界之前使用局部速度界。允许拼接多段，也不要求各段的导数连续。[ShortWindows](ShortWindows.lean) 据此推出局部条件，进而排除不同事件彼此都可达。
 
-在[展开方向由场方程选出的解](../examples/EXPANSION.zh.md#classification)里，$s,r$ 是光型坐标，$r>0$，$B=M(s)/r+\Lambda r^2/6$。至少一处有光。取
+<a id="any-potential"></a>
+## 需要先知道引力势和亮点吗？
+
+以[张开光束的标架](../examples/NullPatch.lean)为例，取相位 $s$ 和沿光线增加的径向坐标 $r>0$。度量用到的势 $B(s,r)$ 在半平面上光滑。原先我们借助[有亮点的解分类](../examples/EXPANSION.zh.md#classification)先写出 $B=M(s)/r+\Lambda r^2/6$，才取得速度界。把这一步撤掉，结论仍成立。
+
+关键是找两个连续正权重 $A(s)$、$D(r)$，让 $A(s)>D(r)B(s,r)$。这样，辅助函数
 $$
- A(s)=1+M(s)^2+\Lambda^2,\quad D(r)=\frac{r}{(1+r^2)^2},\qquad
- \tau=k^0\left(\int_0^s A(t)\,dt+\int_0^r D(t)\,dt\right).
+ \tau=k^0\left(\int_0^s A(t)\,dt+\int_1^r D(t)\,dt\right)
 $$
-这里用固定数值单位给出一个辅助函数。任一原标架速度 $w$ 下，其导数为
+沿标架读数为 $w$ 的方向，导数就是
 $$
  k^0 G\!\left((A-DB)k+D\ell,w\right).
 $$
-由于 $D>0$，$DB\le |M|+|\Lambda|<A$，括号内是两条光型轴的正组合。乘上 $k^0$ 后是未来类时向量，对非零未来速度有严格余量。见 [SheetTimeRates](../examples/SheetTimeRates.lean)、[SheetTimeAxis](../examples/SheetTimeAxis.lean) 和 [SheetTime](../examples/SheetTime.lean)。[TimeMargin](TimeMargin.lean) 把它换算成上面的局部速度界。
+括号内是两条同向光轴的正组合。乘上 $k^0$ 后总向未来，对非零未来速度有严格余量。见 [SheetTimeAxis](../examples/SheetTimeAxis.lean) 和 [TimeMargin](TimeMargin.lean)。
 
-[GenericClock](../examples/GenericClock.lean) 把这个结果接到原来的解分类。只假定有限维，至少一处有光时方程已推出展开秩为二。**没有要求总维数为四。** 对高维解释，若只得到共同切片内的事件，能按这个办法恢复的是切片里可见的方向。要读回外部锥，得有外部事件可供提问。
+**哪怕 $B$ 在两头增长得任意快，也能让每个点都有余量。** 用 $u=\log r$ 把半平面铺平，对实数 $z$ 取
+$$
+ H(z)=1+\max_{|a|,|b|\le1}|B(az,\exp(bz))| .
+$$
+这个最大值随 $z$ 连续。$|s|$、$|u|$ 较大者对应的方框必然罩住 $(s,u)$。因此 $|B(s,r)|<H(s)H(u)$。取 $A(s)=H(s)$、$D(r)=1/H(\log r)$ 就够了。第二个积分在对数坐标中写成 $\int_0^{\log r}\exp(t)/H(t)\,dt$，无需在 $r=0$ 给势赋值。见 [PotentialBox](../examples/PotentialBox.lean)、[PotentialTime](../examples/PotentialTime.lean) 和 [EverySheet](../examples/EverySheet.lean)。
+
+原来那一族解还能直接写出光滑权重 $A=1+M^2+\Lambda^2$ 和 $D=r/(1+r^2)^2$，见 [SheetTimeRates](../examples/SheetTimeRates.lean) 和 [SheetTime](../examples/SheetTime.lean)。两种构造都只给出证明用的函数，实际收发者没有得到一只显示 $\tau$ 的钟。这里没有推出所有因果菱形都紧，也没有声称全局双曲。
+
+[GenericClock](../examples/GenericClock.lean) 现对这族标架的**任意光滑势、任意展开秩和任意有限环境维数**恢复未来锥。证明不需指定场或引力方程。论证只管留在定义域内的因果路径。若只得到共同切片内的事件，能恢复的仍可能只有切片里可见的方向，见[同一处通过四个与五个的差别](RANK.zh.md)。
 
 <a id="maps"></a>
 ## 两套事件标记之间

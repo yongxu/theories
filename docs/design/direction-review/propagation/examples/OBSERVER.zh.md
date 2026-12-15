@@ -22,7 +22,7 @@ $$
 $$
 
 * 已独立知道 $\kappa,\Lambda$，并能得到这三项数值。当 $\rho\ne\kappa Q$ 时，右边除以 $\rho-\kappa Q$ 再加四，就只能得到一个维数。在四维，等式化成 $\rho=\Lambda+\kappa E$。若 $\rho=\kappa Q$，维数从等式中消失，只剩 $\Lambda=\kappa(Q-E)$。
-* 已从[早晚查收](../charts/ReadingDimension.lean)独立得到了 $n$。给定对称的 Ricci 和反对称的场。此时若**每个光方向** $k$ 都满足 $\mathrm{Ric}(k,k)=-\kappa g(Ak,Ak)$，加上框内这一个类时条件，恰好等价于该点的 Einstein 方程。见 [OneReading](OneReading.lean) 的 `complete_local` 和 `timed_balance`。没有独立定下 $\Lambda$ 时，这一式也可以用来给它赋值。各处给出同一个数还需要检验。
+* 已从[早晚查收](../charts/ReadingDimension.lean)独立得到了 $n$。给定对称的 Ricci 和反对称的场。此时若**每个光方向** $k$ 都满足 $\mathrm{Ric}(k,k)=-\kappa g(Ak,Ak)$，加上框内这一个类时条件，恰好等价于该点的 Einstein 方程。见 [OneReading](OneReading.lean) 的 `complete_local` 和 `timed_balance`。没有独立定下 $\Lambda$ 时，这一式也可以用来给它赋值。在任意一组孤立的读数中，各处给出同一个数还需要检验。[若给出连通区域上的实际几何与无源场](GRAVITY.zh.md#equation)，以及处处相同的光向响应规律，这个共同常数的存在就能推出。
 
 两种读法分别把场方程和维数当作已知。拿第一种推回的数去做第二种，代数上必然通过。
 
