@@ -1,4 +1,4 @@
-import Reread
+import Continuous
 import Alternatives
 import Separation
 
@@ -148,3 +148,62 @@ example :
 #print axioms Future.consults
 
 end Organizing.Ports
+
+namespace Organizing.Ports.Drafts
+set_option autoImplicit false
+
+/-- Same two workloads twice each, and the same last two inputs.
+Changing only the order changes whether the mechanisms are distinguishable. -/
+example (u v : H) (hu : size u = 3) (hv : size v = 1) :
+    (¬ sameReports 0 blank blank [u,v,v,u]) ∧
+    sameReports 0 blank blank [v,u,v,u] ∧
+    (¬ sameReports 1 blank blank [u,v,v,u]) ∧
+    sameReports 2 blank blank [u,v,v,u] := by
+  simp only [fourth,hu,hv]
+  decide
+
+/-- A one-beat return to the old surface repairs a particular handoff
+even though it cannot handle all words in the same range. -/
+example (u v : H) (hu : size u = 2) (hv : size v = 1) :
+    (∀ d, sameReports d blank blank [u,v,v,twice]) ∧
+    (∀ z, size z = 3 → (sameReports 1 blank blank [u,v,v,z] ∧
+      ¬ sameReports 0 blank blank [u,v,v,z])) := by
+  have two : size twice = 2 := by decide
+  simp only [fourth,hu,hv,two]
+  constructor
+  · intro; omega
+  · intros; omega
+
+#print axioms progress
+#print axioms first_silence
+#print axioms handoff
+#print axioms exposes
+#print axioms legible
+#print axioms two_pages
+#print axioms timely
+#print axioms reachable
+#print axioms three
+#print axioms fourth
+#print axioms menu_iff
+#print axioms range_iff
+#print axioms delayed
+#print axioms accumulation
+#print axioms catch_up
+#print axioms lose_new
+#print axioms downstream
+#print axioms silent_receiver
+#print axioms fourth_contact
+/-- All four workloads have histories in the original event alphabet. -/
+example : ∃ u v z, outside u = 2 ∧ outside v = 1 ∧ outside z = 4 ∧
+    ¬ Future.canSettle (arrival u v z 0 0 1) 3 ∧
+    Future.canSettle (arrival u v z 0 1 0) 0 := by
+  refine ⟨twice,h₂,twice ++ twice,rfl,rfl,rfl,?_,?_⟩
+  all_goals rw [receiver_cost (by rfl) (by rfl) (by rfl)]; decide
+
+#print axioms same_hearing
+#print axioms before_last
+#print axioms arrival_eq
+#print axioms replaced_eq
+#print axioms receiver_cost
+#print axioms first_difference
+end Organizing.Ports.Drafts

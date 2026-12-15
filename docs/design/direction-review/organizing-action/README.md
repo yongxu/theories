@@ -4,6 +4,8 @@
 
 Continue with [how writing can change the thought](FUTURES.md), [what the future probabilities describe](FUTURES.md#fields) and [what a record must retain for a question asked later](FUTURES.md#record).
 
+[What if the next sentence is written over the last one?](REUSE.md) Reusing two traces can change [what a second process has to do](REUSE.md#receiver), even as the first finishes on time.
+
 Ren put the question this way.
 
 > Let's say when we write, we think about thoughts, not think about the particular letter, how to write them.

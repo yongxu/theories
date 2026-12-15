@@ -16,7 +16,7 @@ for m in Collision Pairing Faces; do
   compile_module "$here/../formation-of-concern" "$m"
 done
 compile_module "$here/../learning-renewal" TwoReadings
-for m in Responses Ports Balance Silence Loop Passive Physical Outside Future Reread Separation Alternatives; do
+for m in Responses Ports Balance Silence Loop Passive Physical Outside Future Reread TwoTraces NextQuestion Range Residue Continuous Separation Alternatives; do
   compile_module "$here" "$m"
 done
 compile_module "$here" Check | tee "$work/axioms"
