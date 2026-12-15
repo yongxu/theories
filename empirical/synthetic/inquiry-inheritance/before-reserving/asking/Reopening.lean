@@ -312,6 +312,50 @@ theorem middle (S : ℤ) (hs : 0 < S) (choose : ℕ → List ℤ → ℤ)
   · exact .inr equal
   exact .inl (still i bound (split i bound equal))
 
+
+/-- The score of a common action across two possible futures. -/
+def improvement (m a : ℚ) := 2*m*a-a^2
+
+theorem commonAction (m n a : ℚ) :
+    (improvement m a+improvement n a)/2 =
+      ((m+n)/2)^2 - (a-(m+n)/2)^2 := by
+  unfold improvement
+  ring
+
+/-- Comparing two authorities is different from asking how far one
+should actually depart from their midpoint. -/
+theorem tilt (y c d b : ℚ) :
+    improvement y (c+b*d)-improvement y c = 2*b*((y-c)*d)-b^2*d^2 := by
+  unfold improvement
+  ring
+
+/-- C and D may be calculated from observed signs, or from the true
+conditional means for an audit. These are different comparisons. -/
+theorem aggregate {I : Type} [Fintype I] (y c d : I → ℚ) (b : ℚ) :
+    (∑ i, (improvement (y i) (c i+b*d i)-improvement (y i) (c i))) =
+      2*b*(∑ i, (y i-c i)*d i)-b^2*(∑ i, (d i)^2) := by
+  simp_rw [tilt]
+  rw [Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
+
+theorem decides (C D : ℚ) :
+    max (2*C-D) (-2*C-D) = 2*|C|-D := by
+  rcases le_total 0 C with h|h
+  · rw [max_eq_left (by linarith), abs_of_nonneg h]
+  · rw [max_eq_right (by linarith), abs_of_nonpos h]
+    ring
+
+/-- The regularizer r is an analyst's choice. Solving this problem on
+the prefix is not a guarantee about the suffix or its budget. -/
+theorem inside (C D r x b : ℚ) (hp : 0 < D+r) (eq : (D+r)*x = C) :
+    (2*b*C-b^2*D-r*b^2) + (D+r)*(b-x)^2 =
+      2*x*C-x^2*D-r*x^2 ∧
+    (b ≠ x → 2*b*C-b^2*D-r*b^2 < 2*x*C-x^2*D-r*x^2) := by
+  have identity : (2*b*C-b^2*D-r*b^2) + (D+r)*(b-x)^2 =
+      2*x*C-x^2*D-r*x^2 := by rw [← eq]; ring
+  refine ⟨identity,fun h => ?_⟩
+  rw [← identity]
+  exact lt_add_of_pos_right _ (mul_pos hp (sq_pos_of_ne_zero (sub_ne_zero.mpr h)))
+
 end Reopening
 
 #print axioms Reopening.noLoss
@@ -337,3 +381,8 @@ end Reopening
 #print axioms Reopening.solvent
 #print axioms Reopening.sameHistory
 #print axioms Reopening.middle
+#print axioms Reopening.commonAction
+#print axioms Reopening.tilt
+#print axioms Reopening.aggregate
+#print axioms Reopening.decides
+#print axioms Reopening.inside
