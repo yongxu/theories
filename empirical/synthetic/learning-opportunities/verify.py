@@ -1,0 +1,108 @@
+"""Focused verification of this directory only. Scratch runs never replace the archived records."""
+import argparse
+import ast
+import gzip
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+HOME = Path(__file__).resolve().parent
+for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS",
+            "VECLIB_MAXIMUM_THREADS"):
+    os.environ[key]="1"
+
+
+def run(*args, cwd=HOME, stdout=None):
+    print("checking", *args[:2], flush=True)
+    if stdout:
+        with stdout.open("xb") as f:
+            subprocess.run([sys.executable,"-B","-O",*args],cwd=cwd,stdout=f,check=True)
+    else:
+        subprocess.run([sys.executable,"-B","-O",*args],cwd=cwd,check=True)
+
+
+def equal(a,b):
+    if a.read_bytes()==b.read_bytes():
+        return
+    if a.suffix==".gz" and gzip.decompress(a.read_bytes())==gzip.decompress(b.read_bytes()):
+        return
+    raise RuntimeError(f"archived result differs: {b}")
+
+
+def compare_folder(source, ref):
+    if not any(source.iterdir()):
+        raise ValueError(source)
+    for p in source.iterdir():
+        equal(p,ref/p.name)
+
+
+def local(tmp):
+    files=list(HOME.rglob("*.py"))
+    for src in files:
+        tree=ast.parse(src.read_text(),filename=str(src))
+        compile(tree,str(src),"exec",optimize=1)
+    print("compiled",len(files),"files in memory",flush=True)
+    run("-m","unittest","-v","test_protocol")
+    out=HOME/"outward"
+    run("-m","unittest","-v","test_outward",cwd=out)
+    for f in ("outward/audit.py","outward/audit_turn.py","permission/check.py","transfer/check.py",
+              "next-learner/audit.py"):
+        run(f)
+    for program,target in (("inward/score.py","inner.json"),("inward/control.py","control.json")):
+        run(program,HOME/"fits",tmp/target)
+        equal(tmp/target,HOME/target)
+    run("opportunities.py",stdout=tmp/"costs.json")
+    equal(tmp/"costs.json",HOME/"costs.json")
+    run("handoff/audit.py",tmp/"dual.json")
+    equal(tmp/"dual.json",HOME/"handoff/dual.json")
+    run("readback/first.py",stdout=tmp/"first.json")
+    equal(tmp/"first.json",HOME/"readback/first.json")
+    run("advice/audit.py",tmp/"audit.json")
+    equal(tmp/"audit.json",HOME/"advice/audit.json")
+    run("advice/audit_short.py")
+
+
+def replay(tmp):
+    out=tmp/"outward"
+    out.mkdir()
+    for name in ("experiment.py","run.py","turn.py"):
+        shutil.copyfile(HOME/"outward"/name,out/name)
+    run("run.py",cwd=out)
+    run("turn.py",cwd=out)
+    compare_folder(out,HOME/"outward")
+    run("bridge.py",HOME/"fits",tmp/"crossed")
+    compare_folder(tmp/"crossed",HOME/"crossed")
+    run("readback/check.py",tmp/"readback")
+    compare_folder(tmp/"readback",HOME/"readback")
+    run("readback/geometry.py",tmp/"geometry.json")
+    equal(tmp/"geometry.json",HOME/"readback/geometry.json")
+    run("handoff/assess.py",HOME/"handoff/fits",tmp/"results.json")
+    equal(tmp/"results.json",HOME/"handoff/results.json")
+    for name,target in (("next-learner/run.py","next-learner/recorded"),
+                        ("advice/run_trial.py","advice/recorded"),
+                        ("advice/short.py","advice/short_records")):
+        dest=tmp/target
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        run(name,dest)
+        compare_folder(dest,HOME/target)
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay",action="store_true",help="Also regenerate all scored paths from saved models")
+    parser.add_argument("--refit",action="store_true",help="Additionally repeat the two CPU training batches")
+    args=parser.parse_args()
+    with TemporaryDirectory(prefix="learning-opportunities-") as folder:
+        tmp=Path(folder)
+        local(tmp)
+        if args.replay:
+            replay(tmp)
+        if args.refit:
+            run("inward/train.py","--out",tmp/"models")
+            compare_folder(tmp/"models",HOME/"fits")
+            run("handoff/fit.py",tmp/"second")
+            compare_folder(tmp/"second",HOME/"handoff/fits")
+    print("Verified saved records. Regenerated paths:",args.replay,"Retrained models:",args.refit)

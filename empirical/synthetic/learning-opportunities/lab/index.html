@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下一位还能学到什么？ · 学习实验手记</title>
+<style>
+:root{--paper:#f8f6ee;--ink:#172f2b;--dim:#4e635c;--green:#126657;--line:#b9c5b8;--muted:#d5dfd2;--red:#ac4029;--gold:#ac842c;--white:#fffef9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main,footer{width:min(1096px,91%);margin:auto}
+h1,h2,strong,.big{font-family:Georgia,"Songti SC","STSong",serif;font-weight:700}h1{font-size:clamp(32px,5.2vw,56px);line-height:1.2;margin:23px 0 14px;letter-spacing:-.03em}h2{font-size:clamp(23px,3.4vw,33px);margin:0 0 8px;line-height:1.4}
+header{padding:28px 0 0}small,.small,footer{font-size:14px;color:var(--dim)}.top,nav,.row,.line{display:flex;gap:13px;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;font-weight:620;letter-spacing:.07em;padding-bottom:13px;border-bottom:2px solid}.top b{color:var(--green)}
+p{margin:.4em 0 1em}.intro{color:var(--dim);max-width:800px}nav{margin:23px 0;gap:0;border-bottom:1px solid var(--line)}button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:5px;padding:7px 13px}nav button{border:0;color:var(--dim);border-bottom:3px solid transparent;padding:10px 23px 10px 0;margin-right:25px;border-radius:0}nav button span{font:italic 18px Georgia;color:var(--red);margin-right:9px}
+nav button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--green);font-weight:700}
+button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-width:100%;font-size:15px;min-height:42px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bf632a;outline-offset:3px}
+.band{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(245px,1fr);gap:32px;margin-top:22px}.work{background:var(--white);border:1px solid var(--line);padding:clamp(15px,2.5vw,27px);border-radius:6px;min-width:0}aside{padding:10px 0}aside h3{margin-top:3px}h3{font-size:18px;margin:18px 0 5px}hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.big{font-size:clamp(35px,5vw,52px);font-variant-numeric:tabular-nums;color:var(--green);line-height:1.3}.big em{font:normal 24px Georgia;color:var(--dim)}
+.line{justify-content:space-between;margin:13px 0 5px}.tag{font-size:13px;color:var(--dim)}label{font-size:14px;color:var(--dim);display:block}label select{display:block;margin:3px 0;color:var(--ink);width:100%}.row label:first-child{flex:1 1 216px}.row label:nth-child(2){flex:0 1 160px}.grid{display:grid;grid-template-columns:repeat(22,1fr);gap:4px;margin:13px 0}.grid button,.sw{border-radius:3px;aspect-ratio:1;width:100%;padding:0;background:var(--muted);border:0;position:relative}
+.grid .lost,.sw.lost{background:var(--red)}.grid .gain,.sw.gain{background:var(--green)}.grid .bad,.sw.bad{background:repeating-linear-gradient(45deg,#d7a48b 0 3px,#ffefe4 3px 5px)}.grid [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}.grid button:hover{box-shadow:0 0 0 2px var(--gold)}.sw{display:inline-block;width:12px;vertical-align:-1px;margin-right:5px}.key{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}.note{border-left:3px solid var(--green);padding:4px 0 4px 14px;margin:18px 0 3px}.example{padding:11px 15px;background:#edf2e9;margin:12px 0;border-radius:3px}.negative{color:var(--red)}.positive{color:var(--green)}
+#picture{width:100%;max-height:295px}input{accent-color:var(--green)}input[type=range]{width:100%;display:block;margin:15px 0}.check{display:flex;gap:8px;align-items:center;padding:12px 0;color:var(--ink)}.check input{width:18px;height:18px;flex:none}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 2px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}tfoot{font-weight:700}.small a,a{color:var(--green);text-underline-offset:4px}footer{padding:18px 0 28px;margin-top:30px;border-top:1px solid var(--line)}section[hidden]{display:none}.badge{font-weight:600;margin-bottom:6px;color:var(--green)}
+@media(max-width:780px){.band{grid-template-columns:1fr;gap:12px}header{padding-top:14px}nav button{padding:8px 0;margin:0;flex:1}nav button span{font-size:15px;margin-right:4px}nav{margin:15px 0}.row{gap:6px}.row label:nth-child(2){flex:1 1 110px}.grid{grid-template-columns:repeat(13,1fr)}.top{font-size:13px}.top small{font-size:12px}.work{padding:15px}table{font-size:13px}.intro{font-size:15px}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="top"><b>学习实验手记</b><small>本地合成研究　·　2026 年 12 月 15 日</small></div>
+<h1>下一位还能学到什么？</h1>
+<p class="intro">一份答卷怎样交给别人，一次回信怎样影响下一问，什么时候应该停下试做。沿着真实的训练和模拟记录，亲手改动三个条件。</p></header>
+<nav aria-label="实验"><button aria-pressed="true"><span>01</span>换读法</button><button aria-pressed="false"><span>02</span>换坐标</button><button aria-pressed="false"><span>03</span>换时机</button></nav>
+<section id="reader">
+<h2>答卷相同，能学回同一件事吗？</h2>
+<p class="intro">机器报告两个数相加后除以 23 的余数。后来者另拿到 128 个带标签的例子，要学会判断原来的和是奇是偶。改变他能看到的材料，看看哪几道题变了。</p>
+<div class="band"><div class="work">
+<div class="row"><label>交给线性读者<select id="format"><option value="centered">概率取对数，按题去均值</option><option value="probability">直接读概率</option><option value="winner">只给第一名</option><option value="rank">只给每项的名次</option><option value="sorted">分数排序，抹掉对应关系</option><option value="log2">概率留两位小数后取对数并去均值</option><option value="log4">留四位再处理</option><option value="log6">留六位再处理</option><option value="log8">留八位再处理</option><option value="two">只给前两名和分差</option><option value="raw">主任务原分数</option><option value="hidden">48 维末层表示</option></select></label>
+<label>这次训练<select id="seed"></select></label></div>
+<div class="line"><span class="big" id="single"></span><small id="delta"></small></div>
+<div class="grid" id="grid" aria-label="129 道留出题，按原顺序"></div>
+<div class="key"><span><i class="sw"></i>两者都对</span><span><i class="sw gain"></i>这次才对</span><span><i class="sw lost"></i>这次答错</span><span><i class="sw bad"></i>两者都错</span></div>
+<div class="note" id="example" aria-live="polite"></div>
+</div>
+<aside><div class="badge">六次训练的合计</div><div class="big" id="all"></div><p id="compare"></p><hr>
+<p>每一格是一道题。相对<strong>直接读概率</strong>，绿色是改对的，红色是改错的。点一格查看原题与两种判答。</p>
+<p class="small">精确的概率先取对数，再减去本题平均对数，与去掉共同平移后的 23 个分数等价。换读法不会创造新信息，却会影响线性读者能用上什么。</p><a href="../handoff/README.zh.md#scores">核对六次训练与判分</a></aside></div>
+</section>
+<section id="turn" hidden>
+<h2>所有内积不变，为什么改问了？</h2>
+<p class="intro">上次收到一封“有异”的回信。蓝绿色的差向量既代表上次的比较，也代表候选甲。候选乙与它正交、长度为它的两倍。让它们一起转动。</p>
+<div class="band"><div class="work">
+<svg id="picture" viewBox="-162 -148 324 296" role="img" aria-label="两条保持直角的差向量">
+<circle r="124" fill="none" stroke="#d4dcd2" stroke-dasharray="4 5"/><circle r="62" fill="none" stroke="#d4dcd2" stroke-dasharray="4 5"/>
+<path d="M-151 0H151 M0 -143V143" stroke="#b9c5b8"/><g id="arrows"><path d="M0 0H62 M54 -5L62 0L54 5" fill="none" stroke="#126657" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0V-124 M-5 -116L0 -124L5 -116" fill="none" stroke="#ac4029" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g><circle r="3" fill="#172f2b"/><text id="la" fill="#126657" text-anchor="middle">甲</text><text id="lb" fill="#ac4029" text-anchor="middle">乙</text></svg>
+<div class="line"><label for="angle">共同转角</label><b id="deg"></b></div><input type="range" id="angle" min="0" max="90" step=".01" value="0">
+<div class="row"><button id="reset">转回原位</button><button id="rotate">试试 3∶4∶5 的三角形</button></div></div>
+<aside><div class="badge">这次选哪道题</div><div class="big" id="pick"></div><p id="pts" aria-live="polite"></p>
+<label class="check"><input type="checkbox" id="stable">先算内积，再取绝对值</label>
+<hr><p>原规则先把各坐标变为绝对值，再算内积。候选乙的正负两项不再相消，转个方向就可能反超。</p>
+<p class="small">上图是二维手算例。实际 48 维重放里，有 10,386 对记录改了题。每对在第一次改问时的两边分差都严格非零。</p><a href="../readback/README.zh.md#coordinates">核对原证与实际记录</a></aside></div>
+</section>
+<section id="timing" hidden>
+<h2>早些用上学到的办法，谁多付了钱？</h2>
+<p class="intro">中间人学习选题。后来者原本想改选时，试做组会抽签决定照旧还是采纳建议。短试做学 4,096 次后开始应用，长试做学 32,768 次。以下合计两类现场和十二个训练起点。</p>
+<div class="band"><div class="work">
+<div class="row"><label>这次看<select id="method"><option value="trial">短试做</option><option value="long_trial">长试做</option><option value="notice">只寄“我改了”</option><option value="if_changed">改选才报实得</option><option value="report">每次照报实得</option><option value="both">两封都到才报实得</option><option value="quota">两封都到再抽一成</option><option value="rotate">不学，轮换</option></select></label><label>拿来比较<select id="ref"></select></label></div>
+<div class="line"><span class="big" id="net"></span><small>后来者多查到的差异</small></div>
+<table><thead><tr><th>阶段</th><th>这次</th><th>对照</th><th>相差</th></tr></thead><tbody id="phases"></tbody></table>
+<label class="check"><input id="keep" type="checkbox" checked>停止学习以后，仍然申请最后一封回信</label>
+<div id="price" class="example" aria-live="polite"></div><small>每封付 1 格。表内实得包含未测的请求，共 1,179,648 个位置。</small>
+</div><aside><div class="badge">先看期限，再看付款人</div><p>中段仍是同一类题。末段换到独立留出的组合和现场。早用能少付试错代价，却可能让末段学得不够好。</p><hr>
+<p>去掉最后一封信不影响已经做出的决定。在这里，各处预算分开、办法已经冻结，后面也没人在用这些信。</p><p class="small">若未来还有人需要这些记录纠错，必须另算。保留费用和保留经验各有代价，表里没有替任何人定价。</p>
+<a href="../advice/README.zh.md#short">核对两轮学习和全部对照</a></aside></div>
+</section>
+</main>
+<footer>Ren 与 AI 合作者　·　<a href="../README.zh.md">学习研究的原问与证据</a>　·　所有数据随页提供，本页不训练、不联网。三个实验各有自己的条件和分母。</footer>
+<script src="ledger.js"></script><script src="app.js"></script>
+</body>
+</html>
