@@ -11,6 +11,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "joint-redirection"))
 from check_direction import recover  # noqa: E402
 import check_standing as standing  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "formation-of-concern"))
+import check_probe as rival_law  # noqa: E402
 
 
 def mul(x, y):
@@ -252,6 +254,25 @@ def interleaved(seq, trace):
     assert item is None
 
 
+def compare_duplicate(events, log):
+    """Same stock and hit history, then two deliveries and a separate probe."""
+    history = rival_law.replay(frozenset(initial), events, False)
+    assert history == rival_law.replay(frozenset(initial), events, True)
+    t = history[-1][1]
+    z = mul(a, f)
+    assert events[8] == (g, b) and mul(g, b) == z and z in history[7][1]
+    assert history[8] == (True, history[7][1] - {z})
+    assert t == log.keys() and z not in t
+    assert quiet(log, [AF, AF]).keys() == t
+    calls = [AF, AF, (a, z)]
+    old = rival_law.replay(t, calls, False)
+    new = rival_law.replay(t, calls, True)
+    assert old[0] == new[0] == (True, t | {z})
+    assert old[1] == (True, t) and new[1] == new[0]
+    assert mul(a, z) == f and f in t
+    assert old[2] == (False, t) and new[2] == (True, new[1][1])
+
+
 def invitations():
     """Apply the two entry tests to each original path, without resetting.
 
@@ -277,6 +298,8 @@ def invitations():
                 assert log.keys() == old.keys() == standing.stock | standing.goals | {k0}
                 enters = ready(log)
                 assert enters == (trial(log, ED) and trial(log, AH))
+                if enters and not early:
+                    compare_duplicate(prior[:10] + events, log)
                 counts[early, enters] += 1
                 usable.add(enters and not early)
                 by_record.setdefault(standing.packed(old), set()).add((early, enters))
@@ -288,6 +311,8 @@ def invitations():
         assert plans[frozenset([True])] == (30 if swapped else 96)
         print("Swapped" if swapped else "Original", "invitation paths (early, ready):",
               dict(counts), "quiet schedules with entry:", plans[frozenset([True])])
+    print("Identical pasts, then different stocks after two hits and different probe hits"
+          " on all 114 + 36 quiet entry paths.")
     assert len(by_record) == 32
     assert all(len({ok for _, ok in group}) == 1 for group in by_record.values())
     mixed = Counter(next(iter(group))[1] for group in by_record.values() if len(group) == 2)
@@ -301,6 +326,10 @@ def check():
     assert start == quiet(dict.fromkeys(initial, ""), prior, False)
     assert start.keys() == intact and start[a] == start[e] == ""
     assert ready(start) and trial(start, ED) and trial(start, AH)
+    compare_duplicate(prior, start)
+    # A prospective change used to test necessity is extra evidence if observed.
+    assert rival_law.step(frozenset(start), AH, False) == (True, start.keys() - {v})
+    assert rival_law.step(frozenset(start), AH, True) == (True, start.keys())
     # Moving just one event changes the link with the local histories.
     moved = prior[:10] + prior[11:16] + [AH] + prior[16:]
     other = quiet(dict.fromkeys(initial, ""), moved)
