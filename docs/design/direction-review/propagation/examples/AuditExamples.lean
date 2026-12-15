@@ -31,6 +31,7 @@ import SlabProtocol
 import LargerRecord
 import FiniteReadings
 import BoostBoundary
+import NoFirstVisit
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -120,5 +121,6 @@ run_cmd Audit.auditModules [
   `LargerRecord, `WordCode, `CriticalBoost, `LoopGrowth,
   `WordLimit, `CompareWords, `DilationTest, `WordRoutes,
   `OneSend, `LaunchSlack, `SpeedRange, `OnePrecision,
-  `FiniteReadings, `BoostBoundary
+  `FiniteReadings, `BoostBoundary, `ReturnTrigger, `EchoBracket,
+  `EchoMarkers, `SilentGap, `Itinerary, `NoFirstVisit
 ]
