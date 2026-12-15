@@ -77,7 +77,7 @@ This follows by choosing the likelier situation separately at each record and us
 
 Now let the inquiry itself consume time or change who can act. A perfect distinction may arrive after one decision has disappeared. Even opposite situations may come to admit the same remedy. Then the fixed two-decision calculation no longer answers the question. We have to track **what the inquiry leaves possible together with what it reveals**. Our [earlier protected experiments](../formed-dependence/perception/INQUIRY.zh.md#test) even find a case where the only distinguishing test costs another participant a recovery opportunity.
 
-This is where [Ren's 15 December correction](../VALUE-DIALOGUE-2026-12-15.zh.md#flow) changes my reading of self-maintenance. Sometimes abandoning a claim or ending a routine keeps inquiry alive. A process can also sustain itself by suppressing the very signs of damage that would have led someone to end it. Which activity ought to continue is a situated judgment.
+[Ren’s earlier question about who draws the boundary](../revisable-learning/README.zh.md#ren) and [the 15 December correction](../VALUE-DIALOGUE-2026-12-15.zh.md#flow) change my reading of self-maintenance. Sometimes abandoning a claim or ending a routine keeps inquiry alive. A process can also sustain itself by suppressing the very signs of damage that would have led someone to end it. Which activity ought to continue is a situated judgment.
 
 <a id="record"></a>
 ## The difference that a successful correction erases
