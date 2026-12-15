@@ -4,6 +4,7 @@ import Readback
 import Certificate
 import Coordinates
 import Advice
+import Menus
 
 #print axioms Asked.sameLog
 #print axioms Asked.determined
@@ -25,3 +26,5 @@ import Advice
 #print axioms Asked.Advice.unequal
 #print axioms Asked.Advice.constantReach
 #print axioms Asked.Advice.selection
+#print axioms Asked.Menus.noWin
+#print axioms Asked.Menus.deficit

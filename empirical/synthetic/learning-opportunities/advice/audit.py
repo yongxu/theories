@@ -64,7 +64,7 @@ def train_policy(ballots, scores):
     require(best==scores["policy"] and ballots==scores["votes"],"policy",scores,ballots)
 
 
-def run_axis(r, tape, obs, scene, axis, test):
+def run_axis(r, tape, obs, scene, axis, test, ceiling):
     menus,k,c,res,lines,b,t,perm = scene
     n = len(c)
     u = np.arange(n)%2
@@ -174,6 +174,11 @@ def run_axis(r, tape, obs, scene, axis, test):
         ref = log[current["order"].index("trial")]
         require(summary["vs_trial"]==dict(changed_b=num(step!=ref[0]),changed_c=num(v!=ref[1]),
                 gained=num((pay>0)&(ref[2]!=1)),lost=num((pay!=1)&(ref[2]>0))), "flow")
+    # Check the separately produced 25-rule and pointwise bounds before accepting them.
+    rows=np.arange(n)
+    envelope=[int(sum(both[policy([i,j]),rows]>0)) for i in range(5) for j in range(5)]
+    require(envelope==ceiling["all"] and max(envelope)==ceiling["menu"] and
+            mean+num(can_change)==ceiling["free"],"post-hoc bound",axis)
     for label in ("all_returns","positive_only"):
         action = policy(r["sensitivity"][axis][label])
         v,_ = continue_as(action)
@@ -187,6 +192,7 @@ def verify(root):
     extra,counts = {},Counter()
     for seed in SEEDS:
         r = summary["results"][str(seed)]
+        upper=json.loads((HERE/"ceiling.json").read_text())[str(seed)]["original"]["sites"]
         wt = HERE.parent/"fits"/f"{seed}.npz"
         weights = read_weights(wt,seed)
         h = restore(weights,"teach")(questions()[0])[2].double().numpy()
@@ -197,7 +203,7 @@ def verify(root):
                 pool = weights["order"][475:] if test else weights["order"][400:475]
                 scene = draw(seed,test,pool)
                 require(sha_arrays(*scene)==r["test_hash" if test else "train_hash"],"schedule")
-                reports = {axis:run_axis(r,records,h,scene,axis,test) for axis in ("X","Y")}
+                reports = {axis:run_axis(r,records,h,scene,axis,test,upper[axis]) for axis in ("X","Y")}
                 out["test" if test else "train"] = reports
                 if not test:
                     r["sensitivity"] = reports

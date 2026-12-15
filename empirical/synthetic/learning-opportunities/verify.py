@@ -63,6 +63,9 @@ def local(tmp):
     run("advice/audit.py",tmp/"audit.json")
     equal(tmp/"audit.json",HOME/"advice/audit.json")
     run("advice/audit_short.py")
+    run("advice/certificate.py")
+    run("lab/export.py",tmp/"ledger.js")
+    equal(tmp/"ledger.js",HOME/"lab/ledger.js")
 
 
 def replay(tmp):
@@ -81,6 +84,8 @@ def replay(tmp):
     equal(tmp/"geometry.json",HOME/"readback/geometry.json")
     run("handoff/assess.py",HOME/"handoff/fits",tmp/"results.json")
     equal(tmp/"results.json",HOME/"handoff/results.json")
+    run("advice/ceiling.py",tmp/"ceiling.json")
+    equal(tmp/"ceiling.json",HOME/"advice/ceiling.json")
     for name,target in (("next-learner/run.py","next-learner/recorded"),
                         ("advice/run_trial.py","advice/recorded"),
                         ("advice/short.py","advice/short_records")):
