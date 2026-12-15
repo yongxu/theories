@@ -29,6 +29,8 @@ import SlabThreshold
 import HalfCharge
 import SlabProtocol
 import LargerRecord
+import FiniteReadings
+import BoostBoundary
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -115,5 +117,8 @@ run_cmd Audit.auditModules [
   `TwoSends, `RouteLabels, `InducedOrder, `OrderBand,
   `PastRoutes, `MarkedOrder, `CausalCutoff, `ActualTracks,
   `ActualTest, `SlabLaw, `CovarianceRead, `UnseenAxes,
-  `LargerRecord
+  `LargerRecord, `WordCode, `CriticalBoost, `LoopGrowth,
+  `WordLimit, `CompareWords, `DilationTest, `WordRoutes,
+  `OneSend, `LaunchSlack, `SpeedRange, `OnePrecision,
+  `FiniteReadings, `BoostBoundary
 ]
