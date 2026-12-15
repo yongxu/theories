@@ -2,6 +2,8 @@
 
 2026 年 12 月 14 日 · 第四条独立研究线 · [从前追到了哪里](../SHENGSHENG-2026-12-13.zh.md#concern) · [原问里的界与无我](../revisable-learning/README.zh.md#ren)
 
+**[第六轮 · 旧安排还在起作用，改变做法就能证明改变了所求吗？](PENDING.zh.md)** 从第五线同一对起点重建一次选择。先问哪一点差别使两边应当反着行动，再把可解释的选择同当时能做出的选择分开。[复核](PENDING.zh.md#check)
+
 **[怎样让证明回答原来的问题？](ROOT-CAUSE.zh.md)** [六线下一轮建议](SESSION-PLAN.zh.md) · [第五轮 · 自己选下一步，仍可能找不到快路](FEEDBACK.zh.md)。记录规律保持不动，图上哪种真实绕行能让差别第一次显现？[Lean 入口](FEEDBACK.zh.md#check)
 
 **[第四轮 · 一次没能留下的经历，能改变后来谁有资格留下吗？](REOPEN.zh.md)** 从空记录出发，只改一次返回的路程，下一次写入就分开了。反转取舍和独占写入各有自己的界限。[Lean 引用入口](REOPEN.zh.md#use)
