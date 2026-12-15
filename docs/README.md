@@ -1,5 +1,7 @@
 # 文档与论文 · Docs & Papers
 
+[从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md)　沿早期证明、神经网络训练和共同探究，区分学会、保住、用上和传给后来者。[六次训练中途与末次的差别](design/direction-review/learning-history/README.zh.md#xor)
+
 [名单恢复了，下一次相遇还可能吗？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)　把三种补救放进同一次试验，再逐对查一遍学习记录。[谁有余力开工，谁还接得到新发现？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs)
 
 [道中有我，我中有道](design/direction-review/FLOURISHING-DIALOGUE-2026-12-15.zh.md)　Ren 与 Codex 谈从小我到大我、合作与无我。[研究报告 · 繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](design/direction-review/FLOURISHING-2026-12-15.zh.md)　[接续实验 · 他们学会以后，谁还来得及纠正他们？](design/direction-review/flourishing/README.zh.md)
