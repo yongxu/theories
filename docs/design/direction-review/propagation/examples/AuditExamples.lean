@@ -33,6 +33,7 @@ import FiniteReadings
 import BoostBoundary
 import NoFirstVisit
 import ParallelTrials
+import WorkingReceiver
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -131,5 +132,10 @@ run_cmd Audit.auditModules [
   `TrainPast, `CountOptics, `CountRun, `PairedTrains,
   `LaunchTrains, `CountLocal, `CountLabels, `CountExtension,
   `WiderLight, `ImageTrains, `ImageTiming, `ExtendTrains,
-  `ParallelTrials
+  `ParallelTrials, `TurnRemainder, `StepperDrift, `ExactTurns,
+  `LoopGrid, `EchoMachine, `ScheduleTurns, `CountSequence,
+  `BlockTrace, `LightWindow, `EndlessBlocks, `TwinRecords,
+  `StateCollision, `FiniteReceiver, `CountProgram, `LiveChoice,
+  `LiveAnswer, `PulseTotals, `ReadEvents, `EveryReceipt,
+  `TiedPulses, `FirstDecision, `LocalAnswer, `WorkingReceiver
 ]
