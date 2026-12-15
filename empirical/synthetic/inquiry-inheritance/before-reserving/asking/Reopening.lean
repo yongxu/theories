@@ -296,10 +296,30 @@ theorem sameHistory (S : ℤ) (hs : 0 < S) (choose : ℕ → List ℤ → ℤ) (
       rw [← previous]
       exact (tells _ _ _ _ hs).mpr (same n (Nat.lt_succ_self _))
 
-/-- A later reader asks for the entire book that a different policy
-would have generated. Public inputs and policies stay fixed, each
-policy responding to its own previous postings. The possible signs
-admit every single-coordinate reversal. -/
+/-- The same possible world may give *different* outcomes under the
+two rules. Apply the general observation criterion to the question
+"would that particular book have resulted?" for every target book.
+Logical determination does not give the participant a learned decoder. -/
+theorem replayCriterion {W : Type} (S : ℤ) (hs : 0 < S)
+    (actual other : ℕ → List ℤ → ℤ) (seen would : W → ℕ → ℤ) (n : ℕ) :
+    Dao.Core.Observation.ExactSummary
+        (fun target w => journal S other (would w) n = target)
+        (fun w => journal S actual (seen w) n) ↔
+      ∀ u v, (∀ i, i < n → actual i (journal S actual (seen u) i) = 0 ∨ seen u i = seen v i) →
+             ∀ i, i < n → other i (journal S other (would u) i) = 0 ∨ would u i = would v i := by
+  rw [Dao.Core.Observation.exactSummaryIffFibers]
+  constructor
+  · intro h u v same
+    have eq := h u v ((sameHistory S hs actual _ _ n).mpr same)
+    exact (sameHistory S hs other _ _ n).mp ((eq _).mpr rfl)
+  · intro h u v same target
+    have eq := (sameHistory S hs other (would u) (would v) n).mpr
+      (h u v ((sameHistory S hs actual _ _ n).mp same))
+    exact ⟨fun e => eq.symm.trans e, fun e => eq.trans e⟩
+
+/-- In this special case the two rules see the same underlying signs.
+Public inputs and policies stay fixed, each policy responding to its
+own previous postings. Every single-coordinate reversal is possible. -/
 theorem canReplay (S : ℤ) (hs : 0 < S) (actual other : ℕ → List ℤ → ℤ)
     (y : ℕ → ℤ) (n : ℕ) (nonzero : ∀ i, i < n → y i ≠ 0) :
     (∀ z : ℕ → ℤ, (∀ i, z i = y i ∨ z i = -(y i)) →
@@ -591,6 +611,7 @@ end Reopening
 #print axioms Reopening.full
 #print axioms Reopening.solvent
 #print axioms Reopening.sameHistory
+#print axioms Reopening.replayCriterion
 #print axioms Reopening.canReplay
 #print axioms Reopening.middle
 #print axioms Reopening.commonAction
