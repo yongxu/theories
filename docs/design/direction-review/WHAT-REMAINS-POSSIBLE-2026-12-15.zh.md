@@ -85,7 +85,7 @@ Ren 确认了下一阶段的原问。
 
 第 1276154 对有两条可能的后续。H 开工前，程序和两户余额完全相同。两次都在 H 用过以后按时寄回 22655 格。只凭交接者当时能读到的内容，可以断定 H 仍在使用那份程序吗？
 
-[把 H 买到的第二个符号翻转](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#silence)，一次保留，一次停用。报告说的是 G。同价改报 H 的实得，能分开这一对。若提议让 H 用完钱再汇报，先查[谁仍能保证寄出](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost)。若 H 根本没能开工、拒绝参与、或者主动报告无人受理，另需相应的证据。不能用一个零填平这些处境。
+[把 H 买到的第二个符号翻转](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#silence)，一次保留，一次停用。报告说的是 G。再查另一种寄法，两次都报零。即使把两种寄法各自的 G 回款都给核查者，仍分不出改寄原件有没有帮 H 通过。同价改报 H 的实得，能分开这一对。若提议让 H 用完钱再汇报，先查[谁仍能保证寄出](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost)。若 H 根本没能开工、拒绝参与、或者主动报告无人受理，另需相应的证据。不能用一个零填平这些处境。
 
 下一步我建议把**同一条来信能否让人及时纠正造成问题的做法**交给几项已经在做的研究共同检验。
 

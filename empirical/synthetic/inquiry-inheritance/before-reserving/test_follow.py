@@ -102,6 +102,13 @@ class TestFollow(unittest.TestCase):
         w = effects["witnesses"][0]
         self.assertEqual((w["seed"], w["report"], w["newReportChoices"]),
                          (1276154, 22655, [15837, 0]))
+        observed, reversed_sign = [effects["twoLetters"][s] for s in ("-1", "1")]
+        for z in (observed, reversed_sign):
+            self.assertEqual([z[k]["original"] for k in "CD"], [22655, 0])
+        self.assertEqual([z["C"]["passH"]-z["D"]["passH"] for z in
+                          (observed, reversed_sign)], [1, 0])
+        self.assertEqual([z["C"]["instead"]-z["D"]["instead"] for z in
+                          (observed, reversed_sign)], [15837, 0])
         self.assertTrue(all(not v["notExcluded"] for v in effects["ceilings"].values()))
 
 

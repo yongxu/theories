@@ -76,6 +76,53 @@ def ceilings(original, extension, policy):
             for k, v in groups.items()}
 
 
+def two_letters(r, history):
+    """After discovering 1276154, cross the same H sign with BOTH earlier choices."""
+    from after import old, np, read, post, Purse
+
+    rep = Reader(r, Counter())
+    x, labels, _ = rep.readings("H+", "select", "split")
+    inputs, y, m = rep.readings("H+", "act", "split")
+    need(int(labels[1]) == -1, "wrong second sign")
+    base = read(rep.words[r["assembly"]["learn"]["letter"]], inputs)
+    answer = {}
+    for sign in (-1, 1):
+        signs = labels.copy()
+        signs[1] = sign
+        cases = {}
+        for letter in "CD":
+            g = r["B"]["split"][letter]["tails"][0]
+            logged = history["split"][letter]["read"]
+            h, reverse = logged["tails"]
+            need(h["signs"] == labels.tolist() and h["start"] == g["end"] and
+                 h["received"] == g["letter"], "wrong common experiment")
+            cash = Purse(g["end"], "H")
+            cash.charge("transmit", 32)
+            cash.charge("select", 16)
+            word, choice = heir.review(rep.words[g["letter"]], x.tolist(), signs.tolist())
+            cash.charge("work", 48)
+            p, _ = old.effective(read(word, inputs), min(cash.cash), "cover")
+            profit = old.earnings(p, y)
+            cash.change("income", profit)
+            stats = dict(quality=old.quality(p, m),
+                         ceiling=float(np.mean(((m[::2]+m[1::2])/2)**2)),
+                         oldSplit=int(np.count_nonzero(base[::2] != base[1::2])),
+                         newSplit=int(np.count_nonzero(p[::2] != p[1::2])))
+            passed = gpass({"tails": [dict(action=choice, use=stats, stop=None), reverse]})
+            done, orig = post(cash.cash, dict(g["bills"])["income"])
+            same, revised = post(cash.cash, profit)
+            need(same == done and revised is not None and orig == logged["receipt"],
+                 "new information took another budget or G's message changed")
+            if sign == -1:
+                need(cash.close()["bills"] == h["bills"] and choice == h["action"]
+                     and passed == gpass(logged) and done == logged["end"], "baseline drift")
+            cases[letter] = dict(choice=choice, passH=passed, original=orig,
+                                 instead=revised, end=done)
+        answer[str(sign)] = cases
+    rep.world.deck.cache_clear()
+    return answer
+
+
 def run(original, extension):
     policy = book(original[:256], "cash")[0]
     amounts = {}
@@ -106,7 +153,9 @@ def run(original, extension):
                         hits.extend(alternatives(row, path, rep))
                         rep.world.deck.cache_clear()
             amounts[mode+"/"+order] = stats
+    i = next(i for i, row in enumerate(original) if row["seed"] == 1276154)
     return dict(money=amounts, cases=cases, witnesses=hits,
+                twoLetters=two_letters(original[i], extension[i]),
                 ceilings=ceilings(original, extension, policy))
 
 
