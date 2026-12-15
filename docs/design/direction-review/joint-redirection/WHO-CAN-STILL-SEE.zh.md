@@ -8,6 +8,8 @@
 
 把两次相遇倒过来。仍然先产生 V，再把它撤去。两边此时[在场名单、生成关系和待转关系相同](AfterTwoMore.lean#L34)，[走到尽头的在场名单和剩余步数也相同](AfterTwoMore.lean#L41)。这回 T 与 U 的呼叫还在，后来的人仍有一条只看两层就能走完的路。
 
+[若留下联系，只暂不启动它，后来还能看到吗？](CAN-WE-ASK-WITHOUT-ACTING.zh.md)
+
 这里有两件分得开的事。V 离开并未触发新呼叫。在[实际全部共享的响应](../formed-dependence/ties/WheneverTheSecondActs.lean#L27)中，从第一次响应以后，[每一次撤去都留着原来的呼叫和待转关系](WhenNothingJoins.lean#L24)，[即使让第二位等也一样](InOneTick.lean#L51)。变的是更早的一条生成关系。问有没有人因此接到新任务，答没有。问后来者的判断条件有没有变，答有。
 
 <a id="how"></a>
