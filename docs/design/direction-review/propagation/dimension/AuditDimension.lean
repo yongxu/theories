@@ -4,6 +4,8 @@ import Suffix
 import SignalDimension
 import LostHand
 import Longitudinal
+import MissWitness
+import DistinctEnds
 
 run_cmd Audit.auditModules [
   `Transverse, `OrderRecord, `SpareDirection, `OrderCriterion,
@@ -15,5 +17,11 @@ run_cmd Audit.auditModules [
   `Memory, `Suffix, `Transport, `IndependentEnds,
   `Interpolate, `FiniteReading, `LightScreen, `InducedScreen,
   `RayPaths, `DirectionReadings, `FollowLight, `RayHandOff,
-  `SignalDimension, `LostHand, `ExtraReading, `Longitudinal
+  `SignalDimension, `LostHand, `ExtraReading, `Longitudinal,
+  `TwoSidedCuts, `OppositeCuts, `SignedClock, `ClockObstruction,
+  `OrderUpper, `SimplexBalls, `OrderLower, `CutMargin,
+  `BoundaryCuts, `WitnessMap, `OrderUnlimited, `OrderDimension,
+  `RatioTest, `SampleDates, `SampleCuts, `RepeatedDates,
+  `RepeatLimit, `RawReaders, `RepeatedCuts, `ScaleCuts,
+  `MeasuredFour, `DistinctEnds, `MissWitness
 ]
