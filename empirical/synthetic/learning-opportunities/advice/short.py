@@ -80,17 +80,21 @@ def stage(env, axis, h, lessons, phase):
             policy = learn["lesson"]["policy"]
         else:
             policy = FIXED[key]
-        # No alternate outcomes are inputs to this computation.
-        b = k.decide(rules,ab,policy)
+        # In the exploration interval use only actions actually taken there.
+        # Evaluate the learned policy from its own first application onward.
+        n = len(learn["votes"]) if phase=="start" and key in lessons else 0
+        b = k.decide(rules[n:],ab[n:],policy)
+        if n:
+            b = np.concatenate((learn["b"],b))
         v, _ = k.propose(env,axis,state,a,ab,b,u)
-        y, _ = k.at_site(env,axis,state,2,v)
         status, funds = state, money
-        if phase=="start" and key in lessons:
-            n = len(learn["votes"])
-            def splice(x,old):
-                return np.concatenate((x,old[n:]))
-            b, v, y, status, funds = [splice(learn[col],ref) for col,ref in
-                                      zip(("b","c","real","status","money"),(b,v,y,state,money))]
+        if n:
+            v = np.concatenate((learn["c"],v[n:]))
+            status = np.concatenate((learn["status"],state[n:]))
+            funds = np.concatenate((learn["money"],money[n:]))
+        y, _ = k.at_site(env,axis,status,2,v)
+        if n:
+            require(np.array_equal(y[:n],learn["real"]), "exploration drift")
         post = np.isin(status[:,2],("+","x"))
         tapes[key] = np.stack([b,v,post,y])
         if phase=="start":
