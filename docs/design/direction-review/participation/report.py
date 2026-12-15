@@ -420,8 +420,8 @@ def split_rows():
 
 def commitment_rows(data):
     for method, name in [
-        ("avoid", "只求不交付有害结果"),
-        ("tell", "说准直接沿用是否比停用差"),
+        ("avoid", "只求不交付负分预测"),
+        ("tell", "说准直接沿用是否得负分"),
         ("deliver", "两种未来都实际交付过线的程序"),
         ("together", "对三题保留任选一题的能力"),
         ("without", "撤去复核权后仍能保证交付过线"),
@@ -494,7 +494,7 @@ def corrections(text):
         "carry": rows_match(text, "变化与读法 | 答对 | 答错 | 未定 | 支出", response_rows(turn)),
         "second": rows_match(
             text,
-            "如何接过三行表 | 有益 | 有害 | 支出",
+            "如何接过三行表 | 正分 | 负分 | 支出",
             defense_rows(
                 "second",
                 [
@@ -502,14 +502,14 @@ def corrections(text):
                     ("halt", "暂停所有交付"),
                     ("pause", "标中就暂停"),
                     ("word", "只在原表错答的类加查"),
-                    ("again", "在实际有害的类加查"),
+                    ("again", "在交付曾得负分的类加查"),
                     ("ignore", "同价买完仍照旧"),
                 ],
             ),
         ),
         "halves": rows_match(
             text,
-            "在新起点怎样查 | 有益 | 有害 | 支出 | 失去后续",
+            "在新起点怎样查 | 正分 | 负分 | 支出 | 失去后续",
             defense_rows(
                 "halves",
                 [

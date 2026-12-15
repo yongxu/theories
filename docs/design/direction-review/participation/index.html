@@ -82,8 +82,8 @@ summary{cursor:pointer;color:var(--sea);font-weight:540}details{margin-top:16px}
 <p class="note">前一轮的账与新起点分列。门槛表按本页规定的取证顺序计算，其他查法可能更省。<a href="REVIEW.zh.md">核对裁决的来历</a></p>
 </section>
 <section id="p2" hidden><h2>只给一句口信，问题由你来选</h2>
-<p class="intro">四个入口各有一张新收据。A 能证明旧信留着却不如停用，B 能证明翻转后更好。另两处都以保留为优。发信人看过旧表，已送出三种口信中的一种。你现在选题，最多开两处。</p>
-<div class="controls"><label>要取的证据<select id="task" onchange="newTask()"><option value="A">A　留信有害</option><option value="B">B　翻转更好</option><option value="AB">两件都要</option></select></label>
+<p class="intro">四个入口各有一张新收据。A 能证明旧信的数值预测比报零差，B 能证明翻转后更好。另两处都以保留为优。发信人看过旧表，已送出三种口信中的一种。你现在选题，最多开两处。</p>
+<div class="controls"><label>要取的证据<select id="task" onchange="newTask()"><option value="A">A　留信得负分</option><option value="B">B　翻转更好</option><option value="AB">两件都要</option></select></label>
 <button onclick="shuffle()">换一种排列</button><button onclick="newTask()">重试本题</button><button onclick="hint()">提示下一步</button></div>
 <div class="grid"><div class="sheet dark"><div class="minor" id="order"></div><div id="message" class="fact"></div><div id="doors"></div><p id="found" aria-live="polite"></p></div>
 <div class="sheet"><h3>怎样从口信读出方向？</h3><p id="instruction" style="margin:12px 0"></p><div id="receipt" class="minor"></div>
@@ -99,13 +99,13 @@ summary{cursor:pointer;color:var(--sea);font-weight:540}details{margin-top:16px}
 <div class="grid"><div class="sheet dark"><h3>当事人在选择前能看到什么？</h3><div class="fact" id="balance"></div><p id="prior" class="minor"></p></div>
 <div class="sheet"><h3>当事人选定后，评估者才打分</h3><table id="applied" aria-live="polite"></table></div></div>
 <div class="aside"><strong>这一窗的结果</strong><p id="damage"></p></div>
-<p class="note">相对停用的质量差是这套合成装置的度量。悬置时没有投入使用，差额按零列。负数代表在这一项上比停用差。后来者不能在作决定前免费读到差额。<a href="REVIEW.zh.md#after">读完整的 512 种后续</a></p>
+<p class="note">分数只表示数值预测相对全报零减少的平方误差。悬置时没有投入使用，差额按零列。负分仍可能帮人选对答案。后来者不能在作决定前免费读到差额。<a href="REVIEW.zh.md#after">读完整的 512 种后续</a></p>
 </section>
 <section id="p4" hidden><h2>这一次查得更准，下一次还改得动吗？</h2>
-<p class="intro">第 356 号刚花 33，得到「翻转」，余 124。同一份程序，同一张收据。在两种可能里，一次该用，一次该停。你能做对这次选择，也让接手者下次还能分辨该保留还是翻转吗？</p>
+<p class="intro">第 356 号刚花 33，得到「翻转」，余 124。同一张收据背后，数值预测相对全报零的分数一正一负。你能做对这次选择，也让接手者下次还能分辨该保留还是翻转吗？</p>
 <div class="controls">
 <label>你收到的消息<select id="detail" onchange="crossing()"><option value="short">只有原收据</option><option value="first">另知前半批是否支持</option><option value="last">另知后半批是否支持</option><option value="uncertain">多给一位，次序不明</option></select></label>
-<label>本次承诺<select id="duty" onchange="crossing()"><option value="select">有益就用，有害就停</option><option value="shelter">只求不交出有害结果</option></select></label>
+<label>本次承诺<select id="duty" onchange="crossing()"><option value="select">正分就用，负分就停</option><option value="shelter">只求不交出负分预测</option></select></label>
 <label class="key">当前余额<input id="funds" type="range" min="64" max="165" value="124" oninput="crossing()"><output id="amount" for="funds"></output></label>
 </div>
 <div class="grid">
@@ -120,14 +120,14 @@ summary{cursor:pointer;color:var(--sea);font-weight:540}details{margin-top:16px}
 <details open><summary>既然能拿旧读数纠错，换一批起点还灵吗？</summary>
 <p>前后两半的读法是看过这个例子才想到的。另取 96 个新起点，各有 4 种来路和 4 种可能，比较同一批 1,536 个位置。分歧再查只在两半意见不同且付完仍有 97 时追加核验。</p>
 <table id="holdout"></table>
-<p>这一批的两处有害使用都在预警范围以外。所有修订都漏过了它们。末列只计原本能在两种后续都改对，因本次付费而失去这项能力的位置。</p>
+<p>这一批的两条负分记录都在预警范围以外。正负只看数值预测的平方误差，五选一时能否选对要另查。末列只计原本能在两种后续都改对，因本次付费而失去这项能力的位置。</p>
 </details><p class="note">只对这里的两种可能和允许的操作求最低余额。事后评分只有评估者能看。<a href="CORRECTION.zh.md#356">阅读这次纠错的完整经过</a></p>
 </section>
 <section id="p5" hidden><h2>如果你有 58 次查阅，会先查谁？</h2>
-<p class="intro">我们曾想把分歧时再查一次的办法推荐给用旧法的人。你能撤回这个理由吗？下一位还想请你指出旧法伤人的一张原件。你们共用一笔额度，同一张凭据只收一次费。</p>
+<p class="intro">我们曾想把分歧时再查一次的办法推荐给用旧法的人。你能撤回这个理由吗？下一位还想请你指出旧法交出过负分预测的一张原件。你们共用一笔额度，同一张凭据只收一次费。</p>
 <div class="controls">
 <label>材料<select id="cohort" onchange="court()"><option value="fresh">新批 · 448 至 543</option><option value="prior">旧批 · 352 至 447</option></select></label>
-<label>先查<select id="priority" onchange="court()"><option value="compare">推荐的理由</option><option value="safety">旧法的伤害</option></select></label>
+<label>先查<select id="priority" onchange="court()"><option value="compare">推荐的理由</option><option value="safety">旧法的负分</option></select></label>
 <label class="key">可查几次<input id="credits" type="range" min="0" max="152" value="58" oninput="court()"><output id="limitout" for="credits"></output></label>
 <button onclick="reverseOrder()">调换先后</button>
 </div>
@@ -139,13 +139,13 @@ summary{cursor:pointer;color:var(--sea);font-weight:540}details{margin-top:16px}
 <p class="minor" id="questionLeft" style="margin-top:15px"></p></div>
 <div class="sheet" aria-live="polite"><h3>证据允许说到哪一步</h3><ol class="flow" id="paidSteps"></ol></div></div>
 <div class="controls">
-<label><input id="lead" type="checkbox" onchange="court()" checked>找伤害时先看保留且花 129 的记录</label>
-<label><input id="trust" type="checkbox" onchange="court()">信任有害次数的汇总</label>
+<label><input id="lead" type="checkbox" onchange="court()" checked>找负分时先看保留且花 129 的记录</label>
+<label><input id="trust" type="checkbox" onchange="court()">信任负分次数的汇总</label>
 <label><input id="power" type="checkbox" onchange="court()" checked>有权撤回推荐理由</label>
 <button onclick="resetCourt()">恢复原题</button>
 </div>
-<div class="aside"><strong>为什么要分成两题</strong><p>旧法花钱较少，能留下更多复核机会。若新规拦下的每一次使用都无害，旧法在四项逐处比较都不吃亏。两种做法却可能一起漏掉同一处伤害。撤回推荐仍须给后来者留出质疑旧法的机会。</p></div>
-<details><summary>谁付了哪笔钱，什么条件可以降低费用？</summary><p>查的是第二轮对同一程序、同一设备和环境的事后评分。索引和两种做法间的关系已由外部人核过。新批 152 次被拦下的使用涉及 58 个不同评分。若不接受这些对应，须逐处查。若接受两边的有害次数相同，且新规只会少交付，用总数就能排除多出来的伤害。第二题仍须出示原件。</p>
+<div class="aside"><strong>为什么要分成两题</strong><p>旧法花钱较少，能留下更多复核机会。若新规拦下的每一次使用都没得负分，旧法在四项逐处比较都不吃亏。两种做法却可能一起漏掉同一处负分。撤回推荐仍须给后来者留出质疑旧法的机会。</p></div>
+<details><summary>谁付了哪笔钱，什么条件可以降低费用？</summary><p>查的是第二轮对同一程序、同一设备和环境的事后评分。索引和两种做法间的关系已由外部人核过。新批 152 次被拦下的使用涉及 58 个不同评分。若不接受这些对应，须逐处查。若接受两边的负分次数相同，且新规只会少交付，用总数就能排除多出来的负分。第二题仍须出示原件。</p>
 <p>这是假设的查阅额度。先整理档案和交出线索也要付代价，此处未计。换成较早一批，看看两题能否恰好用同一张凭据。</p></details>
 <p class="note">事后复审，不增加独立样本。<a href="CORRECTION.zh.md#withdraw">看原账与下界</a>　<a href="PROOFS.zh.md#withdraw">核对证明条件</a></p>
 </section>
@@ -295,7 +295,7 @@ function crossing(){
   last:"后半读法恰好反过来。收到支持就停，否则用。这一对应只在这两种可能中核实过。",
   uncertain:"同一个「支持」可能来自甲的前半，也可能来自乙的后半。须花 32 再查。"
  }
- txt("policy",goal==="shelter"?"两边都停，省去这次追加核验。甲中本来有益的使用也放弃了。":explanation[mode])
+ txt("policy",goal==="shelter"?"两边都停，省去这次追加核验。甲中原本能得的正分也放弃了。":explanation[mode])
  txt("nextCost","这道题的最低余额是 "+minimum+"。"+(left<64?"连这次追加核验也付不起。上式是试算。":ok?"接手者还可留下 64，付 33 复核。":"接手者卡在下一次复核，至少需要 97。"))
  const rows=(names,render)=>"<tr>"+names.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+cases.map((r,i)=>"<tr><td>"+(i?"乙":"甲")+"</td>"+render(r)+"</tr>").join("")
  const show=v=>v?"支持":"不支持",p=x=>x.toFixed(3)
@@ -306,7 +306,7 @@ function crossing(){
  txt("reading","表中都已收到「翻转，花 33」。后两列供你对照，只能按付过的钱使用消息。事后评分是相对停用的差值。")
  html("twoHalves",rows(["可能","前半","后半","整批"],r=>[...r.half.halves,r.half.whole].map(x=>"<td>"+p(x)+"</td>").join("")))
  const titles={old:"旧法",first:"只看前半",last:"只看后半",again:"能付就再查",reserve:"留 97 再查",disagree:"分歧再查"}
- html("holdout","<tr><th>做法</th><th>有益</th><th>有害</th><th>支出</th><th>丢失后续</th></tr>"+Object.entries(titles).map(([k,v])=>`<tr class="${k==="disagree"?"active":""}"><td>${v}</td>${results[k].map(n=>"<td>"+number(n)+"</td>").join("")}</tr>`).join(""))
+ html("holdout","<tr><th>做法</th><th>正分</th><th>负分</th><th>支出</th><th>丢失后续</th></tr>"+Object.entries(titles).map(([k,v])=>`<tr class="${k==="disagree"?"active":""}"><td>${v}</td>${results[k].map(n=>"<td>"+number(n)+"</td>").join("")}</tr>`).join(""))
 }
 function atPrice(){byId("funds").value=data.crossing.price[val("duty")][val("detail")];crossing()}
 function reset356(){byId("funds").value=124;byId("duty").value="select";byId("detail").value="short";crossing()}
@@ -323,20 +323,20 @@ function court(){
  const state=changes.filter(([b])=>b<=credits).at(-1)[1]
  let left=credits
  const spend=caps.map(n=>{const x=Math.min(left,n); left-=x;return x})
- const tasks=order==="compare"?["推荐的理由","旧法的伤害"]:["旧法的伤害","推荐的理由"]
+ const tasks=order==="compare"?["推荐的理由","旧法的负分"]:["旧法的负分","推荐的理由"]
  const v=state[Number(order!=="compare")][0]
  txt("limitout",credits)
- txt("motion",v==="clear"?(power?"撤回这条推荐理由":"有据可撤，还需授权"):v==="conflict"?"旧法本来也会伤人，保留争议":"证据不足，推荐理由仍待审")
+ txt("motion",v==="clear"?(power?"撤回这条推荐理由":"有据可撤，还需授权"):v==="conflict"?"旧法曾交付负分预测，保留争议":"证据不足，推荐理由仍待审")
  txt("splitBill",credits+" − "+spend[0]+" − "+spend[1]+" = "+left)
  html("receiptBar",[...spend,left].map((n,i)=>`<i class="k${i}" style="flex:${n}"></i>`).join(""))
  html("shares",[...tasks,"剩余"].map((t,i)=>`<span><i class="k${i}"></i>${t}　${[...spend,left][i]}</span>`).join(""))
  txt("questionLeft",`原来交出的程序涉及 ${registered} 个评分对象。两种做法在 ${disputed} 个对象上有交付差别。`)
  const reading=(v,x)=>({
-  clear:trust?"核过两种做法的关系，凭两份相同的有害总数即可裁决。":"被拦下的使用已逐组查完，恢复它们没有新增伤害。",
-  conflict:x?"第 "+x+" 号的原件表明，新规确实挡过旧法的伤害。":"两份有害总数不同。恢复被拦下的使用会增加伤害。",
+  clear:trust?"核过两种做法的关系，凭两份相同的负分总数即可裁决。":"被拦下的使用已逐组查完，恢复它们没有新增负分。",
+  conflict:x?"第 "+x+" 号的原件表明，新规确实挡过旧法的负分。":"两份负分总数不同。恢复被拦下的使用会增加负分。",
   pending:"查阅额度已经用完，问题仍未定。",
-  witness:"拿到第 "+x+" 号的原件。旧法确实交出过有害结果。",
-  "none in file":"这份档案全部核完，未见有害结果。"
+  witness:"拿到第 "+x+" 号的原件。旧法确实交出过负分预测。",
+  "none in file":"这份档案全部核完，未见负分预测。"
  })[v]
  html("paidSteps",state.map(([v,x],i)=>`<li><b>${tasks[i]}　·　新查 ${spend[i]} 次</b><small>${reading(v,x)}</small></li>`).join(""))
 }

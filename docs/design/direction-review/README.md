@@ -14,7 +14,7 @@
 
 **[繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](FLOURISHING-2026-12-15.zh.md)**　[Ren 确认的方向与回答全文](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [每人只能去两处，怎样既走得广又能彼此读懂？](FLOURISHING-2026-12-15.zh.md#bound) · [让学到的做法改变下一次谁能相遇](FLOURISHING-2026-12-15.zh.md#next)
 
-**[智能怎样参与生生？这套研究也经得起同样的检验吗？](participation/README.zh.md)**　[中间人离开以后](participation/FIELD.zh.md#case) · [两次取证，几种口信才够？](participation/PROOFS.zh.md#three) · [谁能让研究改口？](participation/REVIEW.zh.md) · [为什么在这里停下](participation/README.zh.md#question) · [离线实验](participation/index.html) · [另出一题](participation/RUN.zh.md)
+**[智能怎样参与生生？这套研究也经得起同样的检验吗？](participation/README.zh.md)**　[中间人离开以后](participation/FIELD.zh.md#case) · [两次取证，几种口信才够？](participation/PROOFS.zh.md#three) · [谁能让研究改口？](participation/REVIEW.zh.md) · [如果我从没来过](participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md) · [为什么在这里停下](participation/README.zh.md#question) · [离线实验](participation/index.html) · [另出一题](participation/RUN.zh.md)
 
 [他们学会以后，谁还来得及纠正他们？](flourishing/README.zh.md)　只许采信或拒信时，保住两人的相遇要预知未来。谁可以一起改路，事情就不同。[证明](flourishing/README.zh.md#proof) · [失败与反例](flourishing/README.zh.md#evidence) · [离线实验](flourishing/index.html)
 
