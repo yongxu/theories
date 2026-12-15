@@ -4,6 +4,7 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 case "${1-}" in
   --joint)
+    (cd "$here/../../../../formal" && ./lakew build Mathlib.Dynamics.PeriodicPts.Lemmas Mathlib.GroupTheory.Perm.Support)
     exec bash -c 'source "$0"; bash "$1" --prepared' \
       "$here/../joint-redirection/check.sh" "$here/check-arrangements.sh" ;;
   --prepared|--audit)
@@ -21,6 +22,8 @@ trap 'rm -r -- "$dest"' EXIT
 export LEAN_PATH="$dest:$LEAN_PATH"
 if [[ $1 == --prepared ]]; then
   for file in SkippingActions DuplicateProduction AfterTheSameHistory BeforeThePendingStep \
+              WhatReturns ReversibleBelow WhenBothReplay SamePastBelow \
+              WhatAChoiceReveals TwoOrdersFromOneRecord \
               AskingAboutTheLaw WhenTheProbeMisleads WhatTestingCosts; do
     lean -j1 -DwarningAsError=true -o "$dest/$file.olean" "$file.lean"
   done
@@ -29,3 +32,4 @@ lean -j1 -DwarningAsError=true CheckArrangements.lean
 python3 -B check_arrangements.py
 python3 -B check_probe.py
 python3 -B check_offers_again.py
+python3 -B check_return.py
