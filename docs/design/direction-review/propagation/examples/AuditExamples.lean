@@ -32,6 +32,7 @@ import LargerRecord
 import FiniteReadings
 import BoostBoundary
 import NoFirstVisit
+import ParallelTrials
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -122,5 +123,13 @@ run_cmd Audit.auditModules [
   `WordLimit, `CompareWords, `DilationTest, `WordRoutes,
   `OneSend, `LaunchSlack, `SpeedRange, `OnePrecision,
   `FiniteReadings, `BoostBoundary, `ReturnTrigger, `EchoBracket,
-  `EchoMarkers, `SilentGap, `Itinerary, `NoFirstVisit
+  `EchoMarkers, `SilentGap, `Itinerary, `NoFirstVisit,
+  `TurnCost, `TurnWindow, `TurnBound, `TurnBlocks,
+  `TurnRounding, `TurnThreshold, `TurnSign, `TurnRule,
+  `CountAt, `CountChoice, `CountPast, `CountFinal,
+  `CountCommit, `PulseTrain, `TrainReadout, `TrainPair,
+  `TrainPast, `CountOptics, `CountRun, `PairedTrains,
+  `LaunchTrains, `CountLocal, `CountLabels, `CountExtension,
+  `WiderLight, `ImageTrains, `ImageTiming, `ExtendTrains,
+  `ParallelTrials
 ]

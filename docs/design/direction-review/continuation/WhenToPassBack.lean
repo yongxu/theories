@@ -287,15 +287,17 @@ def remaining (s : Net) (μ : Shared.Field M) :
       some (act s p,recordedAt s μ [p],L)
     else remaining (act s p) (recordedAt s μ [p]) L
 
+theorem performedAppend (s : Net) (L K : Script M) :
+    performed s (L ++ K) = performed s L ++ performed (L.foldl act s) K := by
+  induction L generalizing s with
+  | nil => rfl
+  | cons p L ih =>
+    simp only [List.cons_append,performed,List.foldl_cons,List.append_assoc,ih]
+
 private theorem notesAppend (s : Net) (μ : Shared.Field M) (L K : Script M) :
     recordedAt s μ (L ++ K) = recordedAt (L.foldl act s) (recordedAt s μ L) K := by
-  have join : performed s (L ++ K) = performed s L ++ performed (L.foldl act s) K := by
-    induction L generalizing s with
-    | nil => rfl
-    | cons p L ih =>
-      simp only [List.cons_append,performed,List.foldl_cons,List.append_assoc,ih]
   unfold recordedAt
-  rw [join,Shared.sequence,sameStock]
+  rw [performedAppend,Shared.sequence,sameStock]
 
 private theorem skipQuiet (s : Net) (μ : Shared.Field M) (L K : Script M)
     (off : quiet s L = true) :
@@ -394,19 +396,24 @@ private theorem stillThere (here : v ∈ s.scene.stock) (L : List Change) (no : 
       · exact stays _ (stays _ here)
       exact stays _ here
 
+theorem repeatFromHere {s : Net} {r : Round} (ok : works s [r])
+    (here : v ∈ s.scene.stock) (h : spoke r.1 = false) :
+    let t := (r.1.map Change.call).foldl act s
+    answer ((copies r.2).foldl act t) (c,f) = true := by
+  obtain ⟨_,_,_,_,_,back,on,correct,_⟩ := ok
+  have yes := (criterion on _).mp correct
+  rw [products.2.1,back] at yes
+  exact yes.mpr (stillThere here r.1 h)
+
 private theorem finalRepeat (r : Round) (h : spoke r.1 = false) :
     let s := Shared.prior.foldl act origin
     let t := (r.1.map Change.call).foldl act s
     answer ((copies r.2).foldl act t) (c,f) = true := by
-  have here : v ∈ (Shared.prior.foldl act origin).scene.stock := by
-    rw [born.1]
-    change v ∈ formed.stock
-    rw [formation.2.1]
-    decide
-  obtain ⟨_,_,_,_,_,back,on,correct,_⟩ := (originalOrder r []).2.1
-  have yes := (criterion on _).mp correct
-  rw [products.2.1,back] at yes
-  exact yes.mpr (stillThere here r.1 h)
+  apply repeatFromHere (originalOrder r []).2.1 _ h
+  rw [born.1]
+  change v ∈ formed.stock
+  rw [formation.2.1]
+  decide
 
 /-- With the original history there is no external instruction to inspect
 a round boundary. The first annotated repeat leaves exactly the first
@@ -627,7 +634,7 @@ def firstMark (r : Round) (R : List Round) :=
 
 def finish (r : Round) := 21 + r.1.length + 2*r.2
 
-private theorem measured (r : Round) (no : Change.second ∉ r.1) :
+theorem measured (r : Round) (no : Change.second ∉ r.1) :
     (performed origin (Shared.prior ++ script r)).length = finish r := by
   obtain ⟨off,ok,_⟩ := originalOrder r []
   obtain ⟨_,quiet,_,pre,_⟩ := ok
@@ -789,6 +796,101 @@ def byDeadline (r : Round) (R : List Round) (i : Voter) (C : Team Nat)
     (k delay due : Nat) :=
   atPoll schedule (Shared.prior ++ (r::R).flatMap script) i C k delay due
 
+private theorem whenMarked (r : Round) (R : List Round) :
+    firstMark r R = if Change.second ∈ r.1 then none else some (finish r) := by
+  have time := readClock origin (fun _ => Shared.fresh)
+    (Shared.prior ++ (r::R).flatMap script)
+  rcases firstOffer r R with ⟨done,yes⟩ | ⟨absent,no⟩
+  · have before := (originalOrder r R).2.2.mp (yes R)
+    rw [done] at time
+    rw [if_neg before,firstMark,time.2]
+    simp only [List.flatMap_cons,← List.append_assoc,List.length_append]
+    rw [Nat.add_sub_cancel,← List.length_append,List.take_left,measured r before]
+  have past : Change.second ∈ r.1 := by
+    by_contra before
+    exact no R ((originalOrder r R).2.2.mpr before)
+  rw [absent] at time
+  rw [if_pos past]
+  exact time
+
+theorem heardAt (r : Round) (R : List Round) (delay t : Nat) :
+    heard origin (fun _ => Shared.fresh) delay t (Shared.prior ++ (r::R).flatMap script) = true ↔
+      Change.second ∉ r.1 ∧ finish r + delay ≤ t := by
+  rw [heardBy]
+  change (∃ a, firstMark r R = some a ∧ _) ↔ _
+  rw [whenMarked]
+  by_cases h : Change.second ∈ r.1 <;> simp [h]
+
+/-- This is one observed prefix of one order, even when the other
+order will fail. No future cutoff or successful vote is assumed. -/
+def passed (r : Round) (R : List Round) (i : Voter) (C : Team Nat)
+    (k delay : Nat) (b : Bool) (j : Nat) :=
+  let L := Shared.prior ++ (r::R).flatMap script
+  let arrived := fun t => heard origin (fun _ => Shared.fresh) delay t L
+  Window.lifted late 2 (received i arrived k ((schedule b).take j)) C
+
+/-- A vote on one of the two schedules cannot pass before the mark.
+In particular, only one order has to be observed for this implication. -/
+theorem afterMark {r : Round} {R : List Round} {i : Voter} {C : Team Nat}
+    {k delay j : Nat} {b : Bool} (ok : passed r R i C k delay b j) :
+    Change.second ∉ r.1 ∧ finish r + delay ≤ k+j := by
+  let L := Shared.prior ++ (r::R).flatMap script
+  have hit := ((needed _ C).mp ok).1
+  by_contra absent
+  have quiet : ∀ t, t ≤ k+j → heard origin (fun _ => Shared.fresh) delay t L = false := by
+    intro t lim
+    rw [← Bool.not_eq_true,heardAt r R]
+    exact fun h => absent ⟨h.1,h.2.trans lim⟩
+  let arrived := fun t => heard origin (fun _ => Shared.fresh) delay t L
+  have silent : received i arrived k ((schedule b).take j) =
+      withhold i j ((schedule b).take j) := by
+    apply prefixSlots
+    intro n small
+    rw [List.length_take] at small
+    exact iff_of_true (quiet _ (by omega)) (by omega)
+  rw [silent] at hit
+  have no : fullPoll (withhold i j ((schedule b).take j)) = false := by
+    cases j with
+    | zero => rfl
+    | succ j =>
+      cases j with
+      | zero => cases i <;> cases b <;> rfl
+      | succ j =>
+        cases j with
+        | zero => cases i <;> cases b <;> rfl
+        | succ j => cases i <;> cases b <;> cases j <;> rfl
+  exact Bool.noConfusion (hit.symm.trans no)
+
+/-- Count physical slots, including silence. In either order there is
+only one slot at which both eligible senders first can be represented. -/
+def lastNeeded (b : Bool) : Nat := if b then 2 else 3
+
+private theorem reachesBoth (b : Bool) (j : Nat) :
+    fullPoll ((schedule b).take j) = true ↔ lastNeeded b ≤ j := by
+  by_cases early : j < 4
+  · have small : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by omega
+    rcases small with rfl|rfl|rfl|rfl <;> cases b <;> decide
+  obtain ⟨u,rfl⟩ : ∃ u, j = u+4 := ⟨j-4,by omega⟩
+  cases b <;> exact iff_of_true rfl (by unfold lastNeeded;split <;> omega)
+
+/-- Conditional on success on one order, the *first* successful slot is
+fixed. No account is taken of whether another order would succeed. -/
+theorem firstSlot {r : Round} {R : List Round} {i : Voter} {C : Team Nat}
+    {k delay j : Nat} {b : Bool} (ok : passed r R i C k delay b j) (m : Nat) :
+    passed r R i C k delay b m ↔ lastNeeded b ≤ m := by
+  let L := Shared.prior ++ (r::R).flatMap script
+  have no := (afterMark ok).1
+  have eq : stamp origin (fun _ => Shared.fresh) L = some (finish r) := by
+    exact (whenMarked r R).trans (if_neg no)
+  have atEach (a : Nat) :
+      passed r R i C k delay b a ↔
+        (lastNeeded b ≤ a ∧ finish r + delay - (k+1) < lastIn i b) ∧ C 1 ∧ C 3 := by
+    unfold passed
+    dsimp only
+    rw [throughSlot _ _ L i k delay (a+k) a _ le_rfl,eq,needed,slots,reachesBoth]
+  obtain ⟨⟨_,sent⟩,agreed⟩ := (atEach j).mp ok
+  rw [atEach,and_iff_left agreed,and_iff_left sent]
+
 /-- The actual post-handoff vote in both original delivery orders,
 under an explicit right and channel. A successful vote alone does not
 impose a switch on the sites or give any site a new right. -/
@@ -804,32 +906,18 @@ theorem inTime (r : Round) (R : List Round) (i : Voter) (C : Team Nat)
   rw [reducePoll,lastDelivery]
   have useMark : stamp origin (fun _ => Shared.fresh)
       (Shared.prior ++ (r::R).flatMap script) = firstMark r R := rfl
-  rw [useMark]
-  rcases firstOffer r R with ⟨done,yes⟩ | ⟨absent,no⟩
-  · have before := (originalOrder r R).2.2.mp (yes R)
-    have exactTime : firstMark r R = some (finish r) := by
-      have fromStart := readClock origin (fun _ => Shared.fresh)
-        (Shared.prior ++ (r::R).flatMap script)
-      rw [done] at fromStart
-      rw [firstMark,fromStart.2]
-      simp only [List.flatMap_cons,← List.append_assoc,List.length_append]
-      rw [Nat.add_sub_cancel,← List.length_append,List.take_left,measured r before]
-    rw [exactTime]
-    rw [and_iff_right (yes R)]
-    have fit : finish r + delay - (k+1) < i.lastSlot ↔
-        finish r + delay ≤ k + i.lastSlot := by omega
-    rw [fit]
-  · have never : firstMark r R = none := by
-      have fromStart := readClock origin (fun _ => Shared.fresh)
-        (Shared.prior ++ (r::R).flatMap script)
-      rw [absent] at fromStart
-      exact fromStart
-    rw [never]
-    simp only [no R,false_and]
+  rw [useMark,whenMarked,(originalOrder r R).2.2]
+  by_cases past : Change.second ∈ r.1
+  · rw [if_pos past]
     constructor
-    · rintro ⟨_,_,time,tooEarly⟩
+    · rintro ⟨_,_,time,early⟩
+      change due < i.lastSlot at early
       omega
-    exact False.elim
+    exact fun bad => (bad.1 past).elim
+  rw [if_neg past,and_iff_right past]
+  have fit : finish r + delay - (k+1) < i.lastSlot ↔
+      finish r + delay ≤ k + i.lastSlot := by omega
+  exact and_congr_right' (and_congr_right' (and_congr_right' fit))
 
 /-- The same opening time works on every run for which any opening
 could work. The extra one or two beats cannot be saved even with

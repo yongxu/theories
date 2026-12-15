@@ -196,7 +196,12 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   WhenKnowingIsCostly WhyTheTemporaryThingsCanGo FiveAttempts
   WhatProtectionCanHide AChoiceOfWhomToExpose TheOneWhoCanAskTwice
   OnlyOneFixedAbsence TwoPossibleInterruptions TheOneLeftBehind
-  IfOnePersonAlwaysInitiates WhenTheSideCanChange)
+  IfOnePersonAlwaysInitiates WhenTheSideCanChange
+  TheThreeLocalRecords WhatTheThreeCanDo WhoCallsWhom EvenIfTheyKeepTrying
+  VisibleAfterTheirOwnCalls AfterAllTheOffers WhatWasRemembered OnlyWhenTheyComeBack
+  ARecordSharedByTwo EvenOnBothSides WhyThreeNeedsAPriority GoingFirstInTheOtherDirection
+  EvenTheWholeFinalField OneChangeAtATime TestsOnTheWholeWay
+  NoCompetitionAtAll AWholeCourse TheWholeWayBack)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -279,3 +284,4 @@ python3 -B "$here/check_discovery.py"
 python3 -B "$here/check_later_evidence.py"
 python3 -B "$here/check_when_information_is_lost.py"
 python3 -B "$here/check_two_partners.py"
+python3 -B "$here/check_local_offers.py"

@@ -92,7 +92,9 @@
 
 **[谁能认出交回的时刻？](WHAT-RETURNS.zh.md#offer)** 只用已有的两种来信和本地记忆，就能在要求重做时标出哪一次做完可以交回。原来负责接手的另一方，哪怕知道轮数和全部新记忆，也可能分不清。把标记接到[原来的两份收件表](WHAT-RETURNS.zh.md#receipt)。只改变谁须等信，就会使保证表决成功的最早截止相差一拍。
 
-[哪些路值得留](WHAT-RETURNS.zh.md#loss)、[谁能找到传信的搭档](WHAT-RETURNS.zh.md#cost)、[信到以后还会发生什么](WHAT-RETURNS.zh.md#order)，有各自的前提。这里由接收者决定是否重做，送达所需的通道、签名权和两路对时仍要给定。谁能让大家切换、怎样找到补回缺席者的搭档还有待说明。
+**[票齐时已经走到了哪里？](WHAT-RETURNS.zh.md#switch)** 接着照原次序走。表决的回信到达时，若刚请求重做，就把这一次做完再交回。即使新一轮只做了一半，多出的产物还在，旧办法也接得住。要保证来得及，可能在请求出现前就得决定[何时开表](WHAT-RETURNS.zh.md#opening)。接收处用过的收信奇偶，又参与了这一次选择。为了保住来得及的机会，有时也会在赶不上的路上开表。
+
+[哪些路值得留](WHAT-RETURNS.zh.md#loss)、[谁能找到传信的搭档](WHAT-RETURNS.zh.md#cost)、[信到以后还会发生什么](WHAT-RETURNS.zh.md#order)，有各自的前提。接收者决定是否重做。把开表和停止发起新动作的权力放在接收处，两路对时、可靠传递、签名权和允许保留一位请求记录，都还要给定。另有一条线从[关系断开追到谁会发信](../formed-dependence/ties/README.zh.md#history)，两处的发信条件是否能接上还有待证明。
 
 <a id="joint"></a>
 ## 谁能用这些区别改变共同结果？
@@ -162,7 +164,7 @@ bash docs/design/direction-review/continuation/check.sh
 
 [脚本](check.sh)默认只编译上游比较和共同决定所需的模块。[具体代入与公理检查](Check.lean)用整数反射验证只看扫描的团队仍会遗漏某个问题，按 [ProofAudit](../ProofAudit.lean) 检查本目录四个论证模块。另见[旧账的逐项复算](../learning-renewal/COMBINE-CHECK.zh.md#run)。合成程序、现实中的解释和价值判断各有自己的证据。
 
-[往返与应答](WHAT-RETURNS.zh.md)可以先单独复算。第一条命令重建每次收发，检查两次短检验与可达状态，枚举换序和邀请的走法，对照两条重复生成规则。第二条让重做改变实际走法，核对交回标记、实际收件时限、两轮换序与三种补法。第三条连同上游生成和交接的依赖一起编译，并做[新增模块的公理检查](CheckEncounters.lean)，末尾包含前两项。它会重编相邻几个目录中的长证明，需要更多时间和内存。
+[往返与应答](WHAT-RETURNS.zh.md)可以先单独复算。第一条命令重建每次收发，检查两次短检验与可达状态，枚举换序和邀请的走法，对照两条重复生成规则。第二条让重做改变实际走法，核对交回标记、开表时刻、回信到达后实际停下的现场、两轮换序与三种补法。第三条连同上游生成和交接的依赖一起编译，并做[新增模块的公理检查](CheckEncounters.lean)，末尾包含前两项。它会重编相邻几个目录中的长证明，需要更多时间和内存。
 
 ```sh
 python3 -B docs/design/direction-review/continuation/check_receipts.py

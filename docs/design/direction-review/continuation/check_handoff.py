@@ -4,11 +4,12 @@ Use exactly the two once-only families of check_standing. An immediate
 reply runs before a new invitation or another item on the agenda.
 """
 from collections import Counter
-from itertools import islice, permutations, product
+from itertools import permutations, product
 from typing import NamedTuple
 
 import check_receipts as signals
 from check_receipts import a, b, c, d, f, g, h, u, v, mul, standing
+from check_replacement import handle
 
 
 def advance(old, log, notes, pair):
@@ -242,36 +243,49 @@ def first_mark(order):
     return None
 
 
-def heard_by_beat(order, delay):
-    """Separate the request and its repeat. Yield one reading per beat."""
-    for _ in range(1 + delay):  # Includes time zero.
-        yield False
+class Frame(NamedTuple):
+    field: dict
+    odd: bool
+    requested: bool
+    owed: bool
+    sent: bool
+
+
+def beats(order):
+    """One row per contact, including the inside of each repeated pair."""
     old, log = standing.initial, dict.fromkeys(signals.initial, "")
-    marked = False
+    marked = requested = False
+    yield Frame(old, False, False, False, False)
     for pair in order:
         log, hit, repeat = signals.step(log, pair)
         after, tape = standing.apply(old, [pair])
         assert hit and tape == [True] and after.keys() == log.keys()
-        yield False
+        assert not repeat or pair[1] == f
+        requested |= repeat and request(0, old, after, pair).marked
+        yield Frame(after, bool(signals.reading(log.get(f, ""))[2]), requested, repeat, marked)
         if repeat:
-            marked = request(0, old, after, pair).marked
             log, hit, again = signals.step(log, pair)
             after, tape = standing.apply(after, [pair])
             assert hit and not again and tape == [True] and after.keys() == log.keys()
-            yield marked
-            if marked:
-                break
+            marked = requested
+            yield Frame(after, bool(signals.reading(log[f])[2]), requested, False, marked)
         old = after
-    while True:
-        yield marked
+
+
+def at(frames, t):
+    return frames[min(max(t, 0), len(frames)-1)]
+
+
+def heard_by_beat(frames, delay, due):
+    return [at(frames, t-delay).sent for t in range(due+1)]
 
 
 def receive(slots, opening, due, consents, waiting, heard):
-    """Replay ordered slots, including silent ones. A restart erases the inbox."""
+    """Return the first passage on the physical clock, or no passage."""
     votes = set()
     for now, event in enumerate(slots, opening + 1):
         if now > due or event == "tick":
-            return False
+            return None
         if event == "restart":
             votes.clear()
             continue
@@ -280,13 +294,15 @@ def receive(slots, opening, due, consents, waiting, heard):
         if event in consents:
             votes.add(event)
         if votes >= {1, 3}:
-            return True
-    return False
+            return now
+    return None
+
+
+schedules = ((1, 1, 3, "tick"), (3, 1, "tick"))
 
 
 def check_delivery():
     # AfterDeparture.schedule false and true, and its expired alternative.
-    schedules = ((1, 1, 3, "tick"), (3, 1, "tick"))
     expired = (1, "tick", "restart", 1, 3)
     checks = 0
     for size in range(4):
@@ -299,9 +315,9 @@ def check_delivery():
                 expected = 21 + size + 2*extra
                 good = signals.AH not in early
                 assert completion == (expected if good else None)
+                frames = list(beats(signals.prior + first + more))
                 for delay in (0, 1, 3):
-                    stream = heard_by_beat(signals.prior + first + more, delay)
-                    heard = list(islice(stream, expected + delay + 5))
+                    heard = heard_by_beat(frames, delay, expected + delay + 4)
                     assert all(bit == (completion is not None and t >= completion + delay)
                                for t, bit in enumerate(heard))
                     for waiting, last in ((1, 2), (3, 1)):
@@ -311,12 +327,13 @@ def check_delivery():
                                 achieved = {}
                                 for opening in openings:
                                     args = opening, due, consents, waiting, heard
-                                    both = all([receive(w, *args) for w in schedules])
+                                    times = [receive(w, *args) for w in schedules]
+                                    both = None not in times
                                     achieved[opening] = both
                                     assert both == (good and consents == {1, 3}
                                                     and opening + 3 <= due
                                                     and expected + delay <= opening + last)
-                                    assert not receive(expired, *args)
+                                    assert receive(expired, *args) is None
                                     checks += 1
                                 assert any(achieved.values()) == achieved[due-3] == (
                                     good and consents == {1, 3}
@@ -324,10 +341,141 @@ def check_delivery():
     print(f"{checks} timed ballot comparisons, including consent, arrival and expiry.")
 
 
+def check_old_actions(field, seen):
+    """Actually ask, toggle and change speaker. Never delete the extra item."""
+    key = frozenset(field.items())
+    if key in seen:
+        return
+    seen.add(key)
+    extra = mul(*signals.AF)
+    k = signals.k
+    assert standing.speakers(field) == {k}
+    if extra in field:
+        assert field[extra] == (False, ())
+        assert not standing.safe(field, k)
+    assert standing.safe({x: v for x, v in field.items() if x != extra}, k)
+    for pair in standing.pairs:
+        changed, tape = standing.apply(field, [pair])
+        assert tape == [True] and field.keys() ^ changed.keys() == {mul(*pair)}
+        assert standing.speakers(changed) == {k}
+        answer = handle(field, pair)
+        assert answer.keys() == field.keys() | {mul(*pair)}
+    vacant, tape = standing.apply(field, [standing.options[k][0]])
+    assert tape == [True] and vacant.keys() == field.keys() - {k}
+    assert not standing.speakers(vacant)
+    for new, (birth, left, right) in standing.options.items():
+        for order in set(permutations((left, left, right, right))):
+            after, tape = standing.apply(vacant, [birth, *order])
+            assert all(tape) and after.keys() == vacant.keys() | {new}
+            assert standing.speakers(after) == {new}
+
+
+def choose(frames, due, delay, back, last):
+    # Read at the earlier of the two possible openings, before any vote.
+    t = due - back - 4
+    row = at(frames, t)
+    return t if (last <= delay + back or row.requested or (back == 1 and not row.odd)) else t+1
+
+
+def stop_dispatch(order, when):
+    """Let one action, including any requested repeat, finish before stopping."""
+    old, log = standing.initial, dict.fromkeys(signals.initial, "")
+    clock = 0
+    for pair in order:
+        if clock >= when:
+            break
+        old, log, asked, repeat = advance(old, log, {}, pair)
+        assert not asked and old.keys() == log.keys()
+        clock += 1 + int(repeat)
+    return max(clock, when), old
+
+
+def check_switch():
+    # Do not use the time formula to find the first vote or the moment to switch.
+    checks, openings = 0, 0
+    seen = set()
+    suffix = [signals.AF, signals.AF, signals.CF]
+    tails = [[], [signals.AH] + suffix, suffix + suffix]
+    tails.extend([signals.ED]*n + suffix for n in range(10))
+    for size in range(4):
+        for changes in product((signals.ED, signals.AH), repeat=size):
+            for extra in range(3):
+                base = signals.prior + list(changes) + [signals.AF]*(2 + 2*extra) + [signals.CF]
+                rows = [list(beats(base + tail)) for tail in tails]
+                T = 21 + size + 2*extra
+                good = signals.AH not in changes
+                for tail, frames in zip(tails, rows):
+                    assert at(frames, T-3).odd and not at(frames, T-2).odd
+                    assert next((t for t, r in enumerate(frames) if r.requested), None) == (
+                        T-1 if good else None)
+                    assert next((t for t, r in enumerate(frames) if r.sent), None) == (
+                        T if good else None)
+                    for t, row in enumerate(frames):
+                        if row.sent:
+                            check_old_actions(row.field, seen)
+                            end, result = stop_dispatch(base + tail, t)
+                            assert end == t + int(row.owed)
+                            assert result == at(frames, end).field and not at(frames, end).owed
+                    assert stop_dispatch(base + tail, len(frames)+1) == (
+                        len(frames)+1, frames[-1].field)
+                for delay, back in product(range(4), repeat=2):
+                    for waiting, last in ((1, 2), (3, 1)):
+                        threshold = T + delay + back + (3-last) + int(last <= delay + back)
+                        horizon = threshold + 2
+                        heard = [heard_by_beat(fm, delay, horizon) for fm in rows]
+                        worst = {}
+                        for k in range(horizon-back-2):
+                            endings = []
+                            for frames, arrivals in zip(rows, heard):
+                                for slots in schedules:
+                                    j = receive(slots, k, horizon, {1, 3}, waiting, arrivals)
+                                    if j is None:
+                                        endings.append(None)
+                                        continue
+                                    assert j == k + (3 if slots == schedules[0] else 2)
+                                    cut = j + back
+                                    end = cut + int(at(frames, cut).owed)
+                                    assert at(frames, end).sent and not at(frames, end).owed
+                                    assert standing.speakers(at(frames, end).field) == {signals.k}
+                                    endings.append(end)
+                            if None not in endings:
+                                worst[k] = max(endings)
+                            assert (k in worst) == (good and T + delay <= k + last)
+                            if k in worst:
+                                assert worst[k] == k + 3 + back + int(T <= k + back)
+                            openings += 1
+                        for due in range(threshold-1, horizon+1):
+                            possible = {k for k, end in worst.items() if end <= due}
+                            assert bool(possible) == (good and due >= threshold)
+                            picked = {choose(fm, due, delay, back, last) for fm in rows}
+                            if possible:
+                                assert len(picked) == 1 and picked <= possible
+                            if size < 2 and extra == 0 and waiting == 1 and good and due == 24:
+                                if delay + back == 1:
+                                    assert possible == {20+size-back}
+                            checks += 1
+    short, long = (list(beats(signals.prior + early + suffix)) for early in ([], [signals.ED]))
+    assert not any(x.requested for fm in (short, long) for x in fm[:20])
+    assert short[17].field[f] == long[17].field[f] == (True, ())
+    assert short[19].field[f][1] == (False, True) and long[19].field[f][1] == (False,)
+    assert not short[19].odd and long[19].odd
+    assert not any(x.sent for fm in (short, long) for x in fm[:21])
+    extra_pair = list(beats(signals.prior + [signals.AF]*2 + suffix))
+    assert short[:20] == extra_pair[:20]
+    assert choose(short, 24, 0, 1, 2) == choose(extra_pair, 24, 0, 1, 2) == 19
+    assert short[21].sent and not extra_pair[22].sent and extra_pair[23].sent
+    for early, expected_stop in (([], 25), ([signals.ED], 24)):
+        order = signals.prior + suffix + early + suffix
+        assert stop_dispatch(order, 24)[0] == expected_stop
+    print(f"{checks} switch deadlines, {openings} openings, {len(tails)} finite suffixes. "
+          f"Replayed all old single events at {len(seen)} distinct marked states.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the checks are active.")
     check_signals()
     check_delivery()
+    check_switch()
     run(False)
     run(True)
