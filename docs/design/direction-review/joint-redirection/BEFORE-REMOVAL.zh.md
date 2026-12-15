@@ -52,4 +52,4 @@
 
 这里检验的是**这段经历有没有改变后来能做的事**。同一条规则和同一个目的都先给了。后来者能否接到有用的那一项，换一种所求还有没有用，谁有理由主张撤掉它，都需要另查。把旧任务办完或把 K 永久留下，单凭这些数都不能定为好。
 
-[按来路逐次复算](check_removal.py) · [不预设试探方法，直接搜索有回音的行动](check_deadlines.py) · [核验说明](README.zh.md#check)
+[撤掉点名，让各处只凭自己的经历响应](WHO-OFFERS.zh.md#answer) · [按来路逐次复算](check_removal.py) · [不预设试探方法，直接搜索有回音的行动](check_deadlines.py) · [核验说明](README.zh.md#check)
