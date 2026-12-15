@@ -4,7 +4,7 @@ Use exactly the two once-only families of check_standing. An immediate
 reply runs before a new invitation or another item on the agenda.
 """
 from collections import Counter
-from itertools import permutations
+from itertools import islice, permutations, product
 from typing import NamedTuple
 
 import check_receipts as signals
@@ -228,9 +228,106 @@ def run(swapped):
           f"and all three replacements for b on {paths[False, True]} paths.")
 
 
+def first_mark(order):
+    """Physical clock. Read no contact after the first marked repeat."""
+    old, log = standing.initial, dict.fromkeys(signals.initial, "")
+    clock = 0
+    for pair in order:
+        after, log, owed, repeat = advance(old, log, {}, pair)
+        assert not owed
+        clock += 1 + int(repeat)
+        if repeat and request(0, old, after, pair).marked:
+            return clock
+        old = after
+    return None
+
+
+def heard_by_beat(order, delay):
+    """Separate the request and its repeat. Yield one reading per beat."""
+    for _ in range(1 + delay):  # Includes time zero.
+        yield False
+    old, log = standing.initial, dict.fromkeys(signals.initial, "")
+    marked = False
+    for pair in order:
+        log, hit, repeat = signals.step(log, pair)
+        after, tape = standing.apply(old, [pair])
+        assert hit and tape == [True] and after.keys() == log.keys()
+        yield False
+        if repeat:
+            marked = request(0, old, after, pair).marked
+            log, hit, again = signals.step(log, pair)
+            after, tape = standing.apply(after, [pair])
+            assert hit and not again and tape == [True] and after.keys() == log.keys()
+            yield marked
+            if marked:
+                break
+        old = after
+    while True:
+        yield marked
+
+
+def receive(slots, opening, due, consents, waiting, heard):
+    """Replay ordered slots, including silent ones. A restart erases the inbox."""
+    votes = set()
+    for now, event in enumerate(slots, opening + 1):
+        if now > due or event == "tick":
+            return False
+        if event == "restart":
+            votes.clear()
+            continue
+        if event == waiting and not heard[now]:
+            continue
+        if event in consents:
+            votes.add(event)
+        if votes >= {1, 3}:
+            return True
+    return False
+
+
+def check_delivery():
+    # AfterDeparture.schedule false and true, and its expired alternative.
+    schedules = ((1, 1, 3, "tick"), (3, 1, "tick"))
+    expired = (1, "tick", "restart", 1, 3)
+    checks = 0
+    for size in range(4):
+        for early in product((signals.ED, signals.AH), repeat=size):
+            for extra in range(3):
+                first = list(early) + [signals.AF] * (2 + 2*extra) + [signals.CF]
+                more = [signals.AH, signals.AF, signals.AF, signals.CF]
+                completion = first_mark(signals.prior + first)
+                assert first_mark(signals.prior + first + more) == completion
+                expected = 21 + size + 2*extra
+                good = signals.AH not in early
+                assert completion == (expected if good else None)
+                for delay in (0, 1, 3):
+                    stream = heard_by_beat(signals.prior + first + more, delay)
+                    heard = list(islice(stream, expected + delay + 5))
+                    assert all(bit == (completion is not None and t >= completion + delay)
+                               for t, bit in enumerate(heard))
+                    for waiting, last in ((1, 2), (3, 1)):
+                        for consents in (set(), {1}, {3}, {1, 3}):
+                            for due in range(expected + delay - 1, expected + delay + 5):
+                                openings = [0, *range(expected + delay - 5, due + 2)]
+                                achieved = {}
+                                for opening in openings:
+                                    args = opening, due, consents, waiting, heard
+                                    both = all([receive(w, *args) for w in schedules])
+                                    achieved[opening] = both
+                                    assert both == (good and consents == {1, 3}
+                                                    and opening + 3 <= due
+                                                    and expected + delay <= opening + last)
+                                    assert not receive(expired, *args)
+                                    checks += 1
+                                assert any(achieved.values()) == achieved[due-3] == (
+                                    good and consents == {1, 3}
+                                    and expected + delay + 3 - last <= due)
+    print(f"{checks} timed ballot comparisons, including consent, arrival and expiry.")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the checks are active.")
     check_signals()
+    check_delivery()
     run(False)
     run(True)
