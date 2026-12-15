@@ -14,6 +14,8 @@
 
 我们起初[换了第三行的最高分位置](OrbitAudit.lean#L530)。两边逐行最高分相同，但只要记住乙选的是哪一项就能分辨。上表固定了每次胜出的具体选项，进一步检查只改未选项的情形。
 
+**[如果只需要胜次，最高位置还够不够？](EVERY-SCORING.zh.md#leaders)** 两张表在这一点上都能保证同样的胜次界。还有一个[在给分前就能判断全部共同赋分的精确检验](EVERY-SCORING.zh.md)，它不要求任何交换。
+
 ## 我们把哪一步先写进去了？
 
 [第 36 篇的 C35](../../../papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md#L45) 引用归档的 `turner_orbit_strict_power_seeking_ratio`。令甲乙各有一张任意长的有限选项表，每个选项得自然数分数，空表最高分按零算。给定 k + 1 行评分和一个例外编号。旧输入 `DisjointOrbitSeparates` 对其他每一行都要给出一个分数为正、超过所有甲选项的乙选项。

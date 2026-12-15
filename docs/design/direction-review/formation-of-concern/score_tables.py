@@ -15,6 +15,10 @@ def ranked(row):
     return tuple(levels.index(x) for x in row)
 
 
+def leaders(row):
+    return tuple(x == max(row) for x in row)
+
+
 def deficit(rows, key=tuple):
     observed = Counter(map(key, rows))
     gap = 0
@@ -37,7 +41,12 @@ def main():
     for rows in combinations_with_replacement(product(range(3), repeat=3), 3):
         a, b, gap, maxima = score(rows)
         ordinal = deficit(rows, ranked)
-        assert 2 * a <= b + ordinal <= b + gap
+        # These moves are permutations, so the top set moves with each row.
+        top = deficit(rows, leaders)
+        assert 2 * a <= b + top <= b + ordinal <= b + gap
+        assert score([leaders(row) for row in rows])[:2] == (a, b)
+        if top < ordinal:
+            stats["top gap below order gap"] += 1
         if ordinal < gap:
             stats["order gap below numerical gap"] += 1
         if ordinal == 0 and gap > 0 and a + b == 3:
@@ -76,7 +85,7 @@ def main():
             assert row[i] == 2 and row.count(2) == 1
     rescaled = [(4, 0, 0), (0, 2, 0), (0, 0, 2)]
     assert (deficit(rescaled), deficit(rescaled, ranked)) == (4, 0)
-    assert deficit(other2, ranked) == 3
+    assert deficit(other2, ranked) == 3 and deficit(other2, leaders) == 0
     assert deficit(other1[:1]) == deficit(other1[:1], ranked) == 2
     designs = [
         [(1, 0, 0), (0, 1, 0), (0, 0, 1)],
