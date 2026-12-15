@@ -1,6 +1,6 @@
 # 一个没少，下一件事还办得到吗？
 
-2026 年 12 月 15 日 · [邀请为什么还在](WAITING-FOR-EACH-OTHER.zh.md#rule) · [取舍的来历](../formation-of-concern/PENDING.zh.md#witness) · [复算](check_after_offer.py)
+2026 年 12 月 15 日 · [邀请为什么还在](WAITING-FOR-EACH-OTHER.zh.md#rule) · [取舍的来历](../formation-of-concern/PENDING.zh.md#witness) · [复算](check_after_offer.py) · [本人能试出规律吗？](WHAT-THE-TEST-CHANGES.zh.md#three)
 
 <a id="same"></a>
 ## 同一位先遇到了谁

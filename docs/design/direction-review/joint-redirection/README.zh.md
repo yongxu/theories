@@ -6,6 +6,8 @@
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
 
+**知道得更多，后来还能听见吗？** [a 读出了第一次试探，却读不出后来乙是否需要补做](WHAT-THE-TEST-CHANGES.zh.md#listen)。[换成 b 来试](WHAT-THE-TEST-CHANGES.zh.md#price)，以及[哪两次早先的消散让一次新的试探有了收尾的把握](WHAT-THE-TEST-CHANGES.zh.md#five)。
+
 **一个没少，接下来还办得到吗？** [同一位先见谁，让应答从 K 转到 g](SAME-THINGS-DIFFERENT-ANSWERS.zh.md#same)。[什么时候只看材料可以不管次序，追到下一问就不行？](SAME-THINGS-DIFFERENT-ANSWERS.zh.md#test) [一次重逢又使另一场相遇成为可能](SAME-THINGS-DIFFERENT-ANSWERS.zh.md#another)。[留下一份邀请最早什么时候能改变结果？](SAME-THINGS-DIFFERENT-ANSWERS.zh.md#when)
 
 **搭档回来，需要旁人提醒吗？** [邀请可以留到重逢，届时自己消掉](WAITING-FOR-EACH-OTHER.zh.md#return)。[一项新决定提前到达，刚好被当成了上一次的重试](WAITING-FOR-EACH-OTHER.zh.md#two)。[哪一步之后再也不能改判？](WAITING-FOR-EACH-OTHER.zh.md#last)

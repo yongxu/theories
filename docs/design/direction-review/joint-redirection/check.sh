@@ -189,7 +189,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   WhoCanWaitForTheNewArrival
   AnOfferThatCanNeverMatter WhoInheritsAnInvitation
   AnInvitationAndItsLastChance FromPossibilityToActualEffect WhenOneMoreCannotBeEnough
-  IfSomeoneElseIsAlreadyWaiting FromOneOldInvitationToTwo)
+  IfSomeoneElseIsAlreadyWaiting FromOneOldInvitationToTwo
+  TestingWithoutLosingAnything WhoCanFindOutAndPutItBack OnlyTheContactsIJoin
+  WhenLearningChangesWhoMayAct TheTwoActualRespondents WhoseEvidenceSurvives
+  AnAbsenceOneCannotCheck CanTheEvidenceBeReturned TheShortestTests
+  WhenKnowingIsCostly WhyTheTemporaryThingsCanGo FiveAttempts)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -213,6 +217,12 @@ for name in "${modules[@]}"; do
   if [[ "$name" == AnOfferThatCanNeverMatter ]]; then
     compile "$review/formed-dependence/possibility" SharedPreparation OneEncounter \
       AfterTheProduct InCompany AfterLoss
+  fi
+  # Ask what could actually be learnt if the earlier repetitions did
+  # not determine the effect of a new duplicate.
+  if [[ "$name" == TestingWithoutLosingAnything ]]; then
+    compile "$review/formation-of-concern" SkippingActions DuplicateProduction AfterTheSameHistory \
+      AskingAboutTheLaw WhenTheProbeMisleads WhatTestingCosts
   fi
   compile "$here" "$name"
 done
@@ -262,3 +272,6 @@ python3 -B "$here/check_standing.py"
 python3 -B "$here/check_after_offer.py"
 python3 -B "$here/check_last_attempt.py"
 python3 -B "$here/check_background.py"
+python3 -B "$here/check_discovery.py"
+python3 -B "$here/check_later_evidence.py"
+python3 -B "$here/check_when_information_is_lost.py"
