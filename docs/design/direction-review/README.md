@@ -1,6 +1,6 @@
 # 一场变化怎样产生能理解并改变它的结构
 
-[从机器学习回到学习本身](learning-history/README.zh.md)　沿早期证明、神经网络训练和共同探究，区分学会、保住、用上和传给后来者。[六次训练中途与末次的差别](learning-history/README.zh.md#xor)
+**[学得越好，后来的人还越能学吗？](learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](learning-history/README.zh.md) · [六次训练的中途与末次](learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](learning-history/WHICH-QUESTION.zh.md#notice)
 
 **[名单恢复了，下一次相遇还可能吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)**　三种立即补救都找回了 X，只有一种还容许 z 回来。[同一段经历上的证明](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [六个问题](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds) · [把 64 对学习记录重新对齐](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs) · [当事人来得及分清吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#next)
 

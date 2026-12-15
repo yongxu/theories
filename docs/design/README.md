@@ -1,6 +1,6 @@
 # 架构与演化设计档案 · Design & Architecture Dossiers
 
-[从机器学习回到学习本身](direction-review/learning-history/README.zh.md)　沿早期证明、神经网络训练和共同探究，区分学会、保住、用上和传给后来者。[六次训练中途与末次的差别](direction-review/learning-history/README.zh.md#xor)
+**[学得越好，后来的人还越能学吗？](direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
 

@@ -1,6 +1,6 @@
 # 文档与论文 · Docs & Papers
 
-[从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md)　沿早期证明、神经网络训练和共同探究，区分学会、保住、用上和传给后来者。[六次训练中途与末次的差别](design/direction-review/learning-history/README.zh.md#xor)
+**[学得越好，后来的人还越能学吗？](design/direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](design/direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](design/direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](design/direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
 [名单恢复了，下一次相遇还可能吗？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)　把三种补救放进同一次试验，再逐对查一遍学习记录。[谁有余力开工，谁还接得到新发现？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs)
 
