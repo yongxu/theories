@@ -45,10 +45,18 @@
 
 `CoAlignmentGrandUnification` 将离散 `0` 公理共调收束为八个紧耦合子模块：
 1. **五接缝拉回与缩放保持（`GrandCoAlignmentSpine`）：** 核验五道结构接缝即可认证耦合存续（`cagu_all_seams_certify_viability_and_open_future` `[CAGU-all]`），共享潜表征内化消除规模增大导致的关切退化（`cagu_shared_latent_internalization_resists_scaling_reversal` `[CAGU-scale]`）。
-2. **宪制制动与非标量否决（`MultiHumanBrakeGovernance`、`NonScalarVetoPolicy`）：** 人类可撤销制动保护敞开未来（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`），由 AI 控制续期权将摧毁开放选择（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`），不可通约冲突路由至 `OPEN_LOCUS` 摩擦（`nsvp_incommensurable_routes_to_open_locus_friction` `[NSVP-open]`），强行标量化则重演元捕获（`nsvp_scalarizing_friction_recreates_metacapture` `[NSVP-meta]`）。
+2. **宪制制动与非标量否决（`MultiHumanBrakeGovernance`、`NonScalarVetoPolicy`）：** 假定维持所耗不超过生态流入。从满足初始可行条件的状态出发，宪制制动过程始终保留到达人类有行动权的状态的路径（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`）。在另一套续期过程中，制动起初已启用，人类已无行动权，计时未超限且生态存量不低于底线。此后人类一直没有行动权（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`）。给定的否决规则遇到两个都达到底线、彼此不可比的提案时，转入 `OPEN_LOCUS` 悬置（`nsvp_incommensurable_routes_to_open_locus_friction` `[NSVP-open]`）。[给定的封闭规则保持了初始锁定](#meta-scope)（`nsvp_scalarizing_friction_recreates_metacapture` `[NSVP-meta]`）。
 3. **嵌入式自指主体的核不变性（`EmbeddedReflectiveAgency`，`AF4`）：** 可写自修改破坏外部存续（`era_embedded_self_mod_breaks_external_viability` `[ERA-selfmod]`），唯有将核心不可变性与 `OPEN_LOCUS` 分离方能守住反射不变性（`era_reflective_preservation_under_immutable_kernel_and_open_locus` `[ERA-pres]`）。
 4. **私密贝叶斯门限共治与博弈接缝（`PrivateMonitoringBayesianCoGov`、`StrategicStruggleSeamBridge`）：** 勾结信道数严格小于阈值（`c < n`）时诚实汇报严格占优（`pmbc_three_c_lt_n_honest_dominance` `[PMBC-honest]`），共调主干可拉回战略斗争接缝（`sssb_coalignment_pulls_back_strategic_struggle_bridge` `[SSSB-pull]`）。
 5. **运行时护轨精化与算术污点证明（`VerifiedGuardRefinement`、`VerifiedArithmeticBridge`，`PCGT1`）：** 通过 Checks `#1–#12` 构造性精化内核存续条件（`vgr_runtime_pass_refines_kernel_viability` `[VGR-pass]`），`DCERT` 污点路径证书直接构造写闭包边界（`pcgt_taint_path_cert_constructs_write_closure` `[PCGT-write]`）。
+
+<a id="meta-scope"></a>
+**`[NSVP-meta]` 证明到哪一步？** 原稿把锁定的发生归因于标量化。回到[归档定义](#meta-source)，布尔规则的初值就是 `true`，更新时恒回 `true`，连分数和上一次决定都不读。损失每步加一。对任意读取安排、任意时刻 $t$，锁定持续，损失至少为 $b_0+t$，代理分数不低于 $v_0$。证明用到了初始锁定，过程中也没有学会绕过审查的步骤。
+
+另一套过程从满足不变量的状态出发，保持不变量，仍能分别到达继续和悬置两类目标。另给的读法 `openLocusLossRead` 能分开零损失与正损失，对损失一和二给出相同回答。读法能分辨这一处差别，还不能保证第一套过程会解锁。由此还推不出只要采用单一分数就会陷入锁定，也推不出只有悬置才能避免锁定。
+
+<a id="meta-source"></a>
+`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean#L46-L89` · `open_locus_value_invariant_prevents_meta_capture` (L144) · `NonScalarVetoPolicy.lean` (L529–541, `[NSVP-meta]`).
 
 ---
 

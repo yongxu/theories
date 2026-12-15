@@ -46,7 +46,7 @@
 
 **物理记录要一路追到读者。** [两次相遇的先后](propagation/examples/RACE.zh.md)能否被[当事人记住](propagation/examples/MEMORY.zh.md)？[送得回、制得出、认得出](propagation/carriers/README.zh.md#return)各有条件。[四维判据](propagation/examples/COEFFICIENT.zh.md)和[光向响应](propagation/examples/GRAVITY.zh.md)还要核对所用的场、度量和响应律。不能从这里的呼叫关系直接推出四维时空或量子理论。
 
-**一句话多走了哪一步，也要能查出。** 例如独行得 2，交接后能得 0 或 1，仍然独行胜。固定清单，已有一种赋分让某个独行结果高过死局，改问对所有满足这个比较的自然数赋分是否都严格胜，才得到[交接清单每项都是该死局的充要条件](formation-of-concern/SCORES.zh.md)。这改动了[原论文的表述](../../papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md#relay-scope)。在[敞镜的十二对试题](formation-of-concern/CLAIM-RESULT.zh.md)里，二十四句话都留在未决，工具没有替我们辨出越界的一侧。
+**一句话多走了哪一步，也要能查出。** 例如独行得 2，交接后能得 0 或 1，仍然独行胜。固定清单，已有一种赋分让某个独行结果高过死局，改问对所有满足这个比较的自然数赋分是否都严格胜，才得到[交接清单每项都是该死局的充要条件](formation-of-concern/SCORES.zh.md)。这改动了[原论文的表述](../../papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md#relay-scope)。另一处，[从锁定开始、每次都答“是”的更新](../../papers/unified-theory-of-compositional-alignment/paper-zh.md#meta-scope)能证明锁定持续，未解释打分会不会使系统陷入锁定。在[敞镜的十二对试题](formation-of-concern/CLAIM-RESULT.zh.md)里，二十四句话都留在未决，工具没有替我们辨出越界的一侧。
 
 <a id="pairs"></a>
 ## 多留一笔，后来的人接到了什么？
