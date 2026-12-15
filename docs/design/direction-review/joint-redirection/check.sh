@@ -218,7 +218,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   OuterLinks UnseenChanges PriorLayers AtAnyRadius HearingItAtHome
   EarlierNews OneOrNone
   SameTwoViews BeyondTheirOwnActions VisibleReplay
-  WhoCouldSee)
+  WhoCouldSee
+  FormationAtTheFork FromTheSameFour TwoActualWithdrawals AnImmediateReply
+  WhatTheOrderCosts WaitingForTheAlarm AskingOnChange RequestInContext
+  NoSpecialTiming WhoIsAsking WhenTheyAsk ConservedMenu WhatMayStillBegin
+  SignalRestriction WithOnlyOldMarks)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
