@@ -21,6 +21,7 @@ import TiltedStation
 import FluxClock
 import GenericClock
 import OrderClock
+import SharedWindows
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -87,5 +88,6 @@ run_cmd Audit.auditModules [
   `MovingKernel, `FirstClock, `RemoveTrace, `CurvatureGap,
   `AdjustedGap, `ScaleEvolution, `AuxRate, `ComparisonSystem,
   `RawScale, `ScaleTransport, `NoFrontier, `ScaleFrontier,
-  `RegularPatch, `FourCones, `OrderClock
+  `RegularPatch, `FourCones, `OrderClock, `SheetRooms,
+  `SharedWindows
 ]

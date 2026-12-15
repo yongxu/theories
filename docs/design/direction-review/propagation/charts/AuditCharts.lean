@@ -4,6 +4,7 @@ import OneClock
 import ChartEnergy
 import LoopLoss
 import TimeMargin
+import ReadingDimension
 
 run_cmd Audit.auditModules [
   `Overlap, `Conformal, `CompatibleReadings, `ConnectionChange,
@@ -14,5 +15,7 @@ run_cmd Audit.auditModules [
   `Margin, `OuterClock, `FirstTangent, `LaunchVelocity,
   `OrderCone, `TimeMargin, `OrderWindow, `InteriorReturn,
   `OrderReturn, `OrderEither, `LoopFrame, `LoopStep,
-  `LoopSquare, `LoopLoss
+  `LoopSquare, `LoopLoss, `ConeBounds, `RoomLimit,
+  `SetOut, `LocalRank, `ClockRooms, `WatchBracket,
+  `OpeningClock, `UnevenTicks, `ReadingDimension
 ]

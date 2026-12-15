@@ -1,6 +1,6 @@
 # 只给送达的起点和终点，能读回当地光锥吗？
 
-2026-12-15 · [原问](../README.zh.md) · [沿路生成可达关系](../curvature/Signals.lean) · [由锥到钟](README.zh.md) · [斜向来波](../examples/INCOMING.zh.md)
+2026-12-15 · [原问](../README.zh.md) · [沿路生成可达关系](../curvature/Signals.lean) · [从两次查收到维数](RANK.zh.md) · [由锥到钟](README.zh.md) · [斜向来波](../examples/INCOMING.zh.md)
 
 一条消息从这里传到了附近。光看两端，怎么知道中途没有绕到很远的地方再回来？如果可以任意绕行，终点虽近，两端的差未必代表本地能走的方向。
 
