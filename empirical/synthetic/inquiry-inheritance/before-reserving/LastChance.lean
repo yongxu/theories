@@ -113,3 +113,43 @@ theorem smallSlack {p : Policy} {z : ℤ}
 #print axioms handoff
 #print axioms smallSlack
 end LastChance
+
+namespace LastChance
+open Stake
+
+/-- H has r ticks in the smaller wallet after its fixed operating charges.
+All later actions settle once, and H can react to earlier blocks of signs.
+Even with this freedom, a guarantee at the end requires enough to prepay. -/
+theorem postpone {S : ℕ} (hs : 0 < S) (p : Policy) (r fee : ℤ) :
+    (∀ n z, Reach S p n z → fee ≤ r + income S z) ↔
+      fee ≤ r ∧ protects S p (r - fee) := by
+  constructor
+  · intro later
+    obtain ⟨n, z, path, nonpos⟩ := adverseTail S p
+    have cannot : income S z ≤ 0 := by
+      by_contra! h
+      have paid : 1 ≤ income S z := by omega
+      rw [rounded_iff S hs] at paid
+      omega
+    constructor
+    · have := later n z path
+      omega
+    · intro i t reachable
+      have := later i t reachable
+      omega
+  · rintro ⟨_, keptBack⟩ n z path
+    have := keptBack n z path
+    omega
+
+/-- A single fixed H action. Even the most favorable feasible sign vector
+cannot pay more (in numerator units) than the surplus permits. -/
+theorem beforeMail {S : ℕ} (hs : 0 < S) {I : Type} [Fintype I]
+    (a y : I → ℤ) (hy : signs y) (r fee : ℤ)
+    (funded : ∀ u, signs u → fee ≤ r + income S (numerator S a u)) :
+    numerator S a y ≤ allowance S (r - fee) := by
+  have h : kept S a r r fee fee := fun u hu => ⟨funded u hu, funded u hu⟩
+  exact (Feedback.upper S a y hy).trans (by simpa using (pair_iff S hs a _ _ _ _).mp h)
+
+#print axioms postpone
+#print axioms beforeMail
+end LastChance
