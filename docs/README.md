@@ -53,7 +53,7 @@
 | 文档 | 语言 | 内容 |
 | :--- | :---: | :--- |
 | [**`BREAKTHROUGH.zh.md`**](BREAKTHROUGH.zh.md) · [**`BREAKTHROUGH.md`**](BREAKTHROUGH.md) | 中文 · EN | 一动、元、道的分工与各项证明的前提 |
-| [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言（Flagship Essay）**：万物皆情境收窄算子、同异之镜、AI 对齐与敞明灯塔的完整双语叙事 |
+| [**`LIVING-SEED.zh.md`**](LIVING-SEED.zh.md) · [**`LIVING-SEED.md`**](LIVING-SEED.md) | 中文 · EN | **一体之言**　当成绩提高，谁还来得及发现代价？从同一份记录能容许的不同后果，谈 AI 对齐与共同判断。 |
 | [**`ONTOLOGY-100.zh.md`**](ONTOLOGY-100.zh.md) | 中文 | v1.0 本体综合稿，保存四律、子与蕴的早期解释及形式锚点 |
 | [**`KERNEL.zh.md`**](KERNEL.zh.md) · [**`KERNEL.md`**](KERNEL.md) | 中文 · EN | **形式化数学主干导览**：四柱母结构（观盲 · 存耗 · 合阻 · 展开）、两道不推边界（`验 ⊭`、`独 ⊭`）与 [`../formal/`](../formal/) 对照 |
 | [**`COMMONS.md`**](COMMONS.md) | 中文 · EN | **共同署名与开放协作记录**：人与 AI 共同推演的署名与透明溯源原则 |

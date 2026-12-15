@@ -76,11 +76,15 @@ Ren 确认了这条主线的重要性。这里保留起初的研究建议和[做
 
 接着让后来者用自己的试错帮助前面的人学。多查到的 287 个反例能偿还试做时少查到的 947 个吗？受[智能参与研究的质疑](../participation/README.zh.md#appeal)启发，我们也把自己的判据交出来查。[同样的前债、期限和选择范围里，六次没有一次能过](../../../../empirical/synthetic/learning-opportunities/advice/README.zh.md#ceiling)，即使事后知道每个选择的结果。原来约定的失败照录。说它足以判定学习者不会利用回信，理由撤回。
 
-又让练习者自己找出[B 改问能否帮助 C 的一道比较](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#new)。在我们给出的拼题办法里，它两次问出旧题怎样配都问不出的区别。它能据此做对决定，却仍分不开两种损失。C 手里有好题却不会选，和 C 根本没有好题，收到的信可以相同。回到 6,704 个 C 未能查出差异的原处，B 总改有 412 次能帮到 C，若由 C 直接换题则有 2,377 次。[试着换一个有权行动的人](../../../../empirical/synthetic/learning-opportunities/lab/index.html#compose)。
+又让练习者自己找出[B 改问能否帮助 C 的一道比较](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#new)。在我们给出的拼题办法里，它两次问出旧题怎样配都问不出的区别。它能据此做对决定，却仍分不开两种损失。C 手里有好题却不会选，和 C 根本没有好题，收到的信可以相同。
+
+**这让谁改了决定？** [多花 284,365 次练习比较](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#new)，在 982 份需要消息的题单里，能对所有相容检验地点判准的从 703 份增到 706 份。在新增三份题单容许的 3,419 种情形中，少漏了 244 次机会。回到最初遇到的地点，三份都该照旧。逐一对照[原账](../../../../empirical/synthetic/learning-opportunities/reopen/woven/paths.jsonl.gz)，原处付费另问从 733 次增到 736 次，6,704 次里 B 换不换题的决定却逐一相同。两种办法都让 C 多查出 344 次差异。仍有 11 份明确作答的题单存在反例，预先要求的可靠性检验 V3 未过。
+
+若让 B 每次都换，C 能多查出 412 次。若让 C 自己换题，则有 2,377 次。谁有权试、要多试多少次也跟着变了，不能只凭次数给三种办法排高低。[试着换一个有权行动的人](../../../../empirical/synthetic/learning-opportunities/lab/index.html#compose)。
 
 再往下追，已知现场判式，我们能[证明哪一道题始终给出固定参照](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#why)。只靠两题是否相同的回信，[两道题甚至可以交换谁给谁作参照](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#swap)，判断与收获照旧。这给向内和向外两条研究留下不同的责任。前者要找证据说明学习者自己分出了什么。后者要查，一种解释即使只在研究者手里成立，别人能否利用已有的做法取得新认识，也能否及时指出它造成的遗漏。学会别人教的办法本身就有意义。要回答“谁会发现问题该改”，得另交证据。
 
-这里仍由人规定学什么、怎样寄信。下一问落在[停止学习以后还要不要回信](../../../../empirical/synthetic/learning-opportunities/README.zh.md#next)。如果有人先发现环境变了，能不能由他自己出题、出声、促成重查？若他不愿继续，过去那份追求更多反馈的办法还能容许他退出吗？
+沿这张题单提高命中率，就算题题都对，仍是我们规定学什么、怎样寄信。要问谁能发现目标该改，这条路就停在这里。[停止学习以后还要不要回信](../../../../empirical/synthetic/learning-opportunities/README.zh.md#next)是另一个问题。如果有人先发现环境变了，能不能由他自己出题、出声、促成重查？若他不愿继续，过去那份追求更多反馈的办法还能容许他退出吗？
 
 <a id="destination"></a>
 ## 四　怎样知道这条主线做到了它应做的事？
