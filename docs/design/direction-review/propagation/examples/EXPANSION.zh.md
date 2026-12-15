@@ -57,7 +57,7 @@ $$
 $$
 J=j q^2,\qquad X+2Y=\Lambda,\qquad 2Y+C=\Lambda .
 $$
-剩下的平直方向要求 $\Lambda=0$。从 $\partial_r(rB)=\Lambda r^2/2$ 积分，再代入 $J$ 即得 $M'$。[SheetIdentities](SheetIdentities.lean) 与 [SheetClass](SheetClass.lean) 也逐项核过反向。因而 $\Lambda\ne0$ 会在**剩下方向必为平直直积**的前提下选出四维。换成有自身曲率的额外空间，不能沿用这一步。
+剩下的平直方向要求 $\Lambda=0$。从 $\partial_r(rB)=\Lambda r^2/2$ 积分，再代入 $J$ 即得 $M'$。[SheetIdentities](SheetIdentities.lean) 与 [SheetClass](SheetClass.lean) 也逐项核过反向。因而 $\Lambda\ne0$ 会在**剩下方向必为平直直积**的前提下选出四维。换成有自身曲率的额外空间，[纯辐射和相同宇宙项就要分开问](EXTRA.zh.md)。仍为纯辐射且宇宙项非零时，存在与四维解在共同区域同答的六维解，两边的宇宙项数值不同。若数值也须相同，在额外方向加磁场仍可保留共同的光向读数，类时能量却会改变。
 
 [SheetEinstein](SheetEinstein.lean) 把任意维度的计算接到无挠度量联络、曲率和迹。四维时另与仓库原有的标架曲率逐项相等。[SheetBalance](SheetBalance.lean) 的 `Solution.balance` 把同一个应力接回[九条光向的面积与热量检验](../optics/README.zh.md)。此处用到了给定的场方程及匹配的耦合，不能据此声称已从因果先后推出平衡律。
 
