@@ -390,6 +390,183 @@ theorem inside (C D r x b : ℚ) (hp : 0 < D+r) (eq : (D+r)*x = C) :
   rw [← identity]
   exact lt_add_of_pos_right _ (mul_pos hp (sq_pos_of_ne_zero (sub_ne_zero.mpr h)))
 
+
+/-!
+Even an uninterrupted stream of profitable actions can close a door.
+One row with scale S can add at most S². We model magnitudes, with a
+favourable and an adverse branch. No lump sums or new fees during a job.
+B stands for the allowance after all postings so far, in numerator units.
+-/
+
+def down (S a : ℤ) := 2*S*a+a^2
+def up (S a : ℤ) := 2*S*a-a^2
+
+/-- In allowance units, the floor for having K ticks in the smaller
+wallet at close. The offset matters for an odd charge. -/
+def floorFor (S : ℕ) (r K : ℤ) :=
+  Stake.allowance S r + (2 * (S : ℤ) * (K-r) - S + (K-r)%2)
+
+theorem atClose (S : ℕ) (hs : 0 < S) (r K z : ℤ) :
+    K ≤ r + Stake.income S z ↔ floorFor S r K ≤ Stake.allowance S r + z := by
+  rw [← sub_le_iff_le_add', Stake.rounded_iff S hs]
+  unfold floorFor
+  omega
+
+/-- Existence of a favourable path, not a guarantee or a prediction. -/
+def possible (S K : ℤ) : ℕ → ℤ → Prop
+  | 0, B => K ≤ B
+  | n+1, B => ∃ a, 0 ≤ a ∧ a ≤ S ∧ 8 * down S a ≤ B ∧
+    (possible S K n (B+up S a) ∨ possible S K n (B-down S a))
+
+theorem bestCase (S K : ℤ) (hs : 0 < S) (n : ℕ) (B : ℤ)
+    (p : possible S K n B) : K ≤ B + (n : ℤ)*S^2 := by
+  induction n generalizing B with
+  | zero => simpa [possible] using p
+  | succ n ih =>
+    obtain ⟨a,ha,_,_,hp⟩ := p
+    push_cast
+    rcases hp with good | bad
+    · have t := ih _ good
+      unfold up at t
+      linarith only [t, sq_nonneg (S-a)]
+    · have t := ih _ bad
+      unfold down at t
+      linarith only [t, sq_nonneg S, sq_nonneg a, mul_nonneg hs.le ha]
+
+/-- When a full action is already affordable the upper bound is sharp.
+A fixed direction and a favourable sign every time suffice. -/
+theorem enoughRoom (S K : ℤ) (hs : 0 < S) (n : ℕ) (B : ℤ)
+    (fullNow : 8 * down S S ≤ B) :
+    possible S K n B ↔ K ≤ B+(n : ℤ)*S^2 := by
+  refine ⟨bestCase S K hs n B, ?_⟩
+  induction n generalizing B with
+  | zero => simp [possible]
+  | succ n ih =>
+    intro can
+    push_cast at can
+    refine ⟨S,hs.le,le_rfl,fullNow,.inl (ih _ ?_ ?_)⟩
+    · unfold up
+      linarith only [fullNow, sq_nonneg S]
+    · unfold up
+      linarith only [can]
+
+/-- Test a given current magnitude before its outcome is available. -/
+theorem beforeAction (S K a : ℤ) (hs : 0 < S) (ha : 0 ≤ a) (n : ℕ) (B : ℤ)
+    (fullNext : 8 * down S S ≤ B+up S a) :
+    (possible S K n (B+up S a) ∨ possible S K n (B-down S a)) ↔
+    (S-a)^2 ≤ B + ((n:ℤ)+1)*S^2 - K := by
+  rw [enoughRoom S K hs n _ fullNext]
+  constructor
+  · rintro (h|h)
+    · unfold up at h
+      linarith only [h]
+    · have t := bestCase S K hs _ _ h
+      unfold down at t
+      linarith only [t, mul_nonneg hs.le ha]
+  · intro h
+    left
+    unfold up
+    linarith only [h]
+
+/-- A different quantifier. Every row must reveal a sign, and the
+floor must survive both outcomes. Later actions may depend on them. -/
+def keepReading (S K : ℤ) : ℕ → ℤ → Prop
+  | 0, B => K ≤ B
+  | n+1, B => ∃ a, 1 ≤ a ∧ a ≤ S ∧ 8 * down S a ≤ B ∧
+    keepReading S K n (B+up S a) ∧ keepReading S K n (B-down S a)
+
+theorem stillReading (S K : ℤ) (hs : 0 < S) (n : ℕ) (B : ℤ) :
+    keepReading S K n B ↔
+    K + (n:ℤ)*(2*S+1) ≤ B ∧ (n=0 ∨ ((n:ℤ)+7)*(2*S+1) ≤ B) := by
+  induction n generalizing B with
+  | zero => simp [keepReading]
+  | succ n ih =>
+    rw [keepReading]
+    simp only [Nat.cast_succ, Nat.succ_ne_zero, false_or]
+    constructor
+    · rintro ⟨a,ha,_,cap,_,bad⟩
+      have step : 2*S+1 ≤ down S a := by
+        unfold down
+        have h := mul_nonneg hs.le (sub_nonneg.mpr ha)
+        linarith only [ha,h,sq_nonneg (a-1)]
+      obtain ⟨k,q⟩ := (ih _).mp bad
+      refine ⟨by linarith only [k,step],?_⟩
+      rcases q with h | h
+      · subst n
+        simp only [Nat.cast_zero]
+        linarith only [cap,step]
+      linarith only [h,step]
+    · rintro ⟨k,q⟩
+      refine ⟨1,le_rfl,hs,?_,(ih _).mpr ?_,(ih _).mpr ?_⟩
+      · unfold down
+        have h := mul_nonneg (Int.natCast_nonneg n) hs.le
+        linarith only [q,h,Int.natCast_nonneg n]
+      · unfold up
+        exact ⟨by linarith only [k,hs], .inr (by linarith only [q,hs])⟩
+      · unfold down
+        exact ⟨by linarith only [k], .inr (by linarith only [q])⟩
+
+theorem oneDay (r : ℤ) :
+    keepReading 1024 0 256 (Stake.allowance 1024 r) ↔ 263 ≤ r := by
+  rw [stillReading _ _ (by decide)]
+  unfold Stake.allowance
+  norm_num
+  omega
+
+/-- More allowance cannot remove an action. In each step the
+candidate may choose its own continuation after the posting. -/
+theorem extraRoom (S K : ℤ) (n : ℕ) {b d : ℤ} (larger : b ≤ d)
+    (p : possible S K n b) : possible S K n d := by
+  induction n generalizing b d with
+  | zero => exact le_trans p larger
+  | succ n ih =>
+    obtain ⟨a,lo,hi,cap,sign⟩ := p
+    refine ⟨a,lo,hi,le_trans cap larger,?_⟩
+    rcases sign with h | h
+    · exact .inl (ih (by omega) h)
+    · exact .inr (ih (by omega) h)
+
+/-- Even below the full-action cutoff the favourable ceiling is
+exact. Take the largest currently legal magnitude at each step. -/
+theorem nextBest (S K a : ℤ) (n : ℕ) (B : ℤ) (h : 0 ≤ a) (hi : a ≤ S)
+    (cap : 8 * down S a ≤ B)
+    (maximal : ∀ x, 0 ≤ x → x ≤ S → 8 * down S x ≤ B → x ≤ a) :
+    possible S K (n+1) B ↔ possible S K n (B+up S a) := by
+  constructor
+  · rintro ⟨x,xlo,xhi,xc,y⟩
+    have amax := maximal x xlo xhi xc
+    have better : up S x ≤ up S a := by
+      have t := mul_nonneg (sub_nonneg.mpr amax) (show 0 ≤ 2*S-a-x by omega)
+      unfold up
+      linarith only [t]
+    rcases y with y | y
+    · exact extraRoom S K n (by omega) y
+    · apply extraRoom S K n _ y
+      have t := mul_nonneg (show 0 ≤ S by omega) xlo
+      unfold down up at *
+      linarith only [t,better]
+  · exact fun y => ⟨a,h,hi,cap,.inl y⟩
+
+/-- Making each row just large enough to leave the target possible
+can rule out even one additional tick. Here a-1 fails the *unrestricted*
+ceiling test. Failure under the actual cap alone is weaker. -/
+theorem bareFee (S : ℕ) (hs : 0 < S) (r K a B z : ℤ) (n : ℕ)
+    (ha : 1 ≤ a)
+    (less : B + up S (a-1) + (n:ℤ)*(S:ℤ)^2 < floorFor S r K)
+    (final : Stake.allowance S r + z ≤ B + up S a + (n:ℤ)*(S:ℤ)^2)
+    (paid : K ≤ r + Stake.income S z) : r + Stake.income S z = K := by
+  have gap : floorFor S r K + (2*(S:ℤ)-1) ≤ floorFor S r (K+1) := by
+    unfold floorFor
+    rw [show K+1-r=K-r+1 by omega, mul_add]
+    omega
+  have step : up S a ≤ up S (a-1) + (2*(S:ℤ)-1) := by
+    unfold up
+    linarith only [ha]
+  have no : ¬ K+1 ≤ r + Stake.income S z := by
+    rw [atClose S hs]
+    omega
+  omega
+
 end Reopening
 
 #print axioms Reopening.noLoss
@@ -421,3 +598,12 @@ end Reopening
 #print axioms Reopening.aggregate
 #print axioms Reopening.decides
 #print axioms Reopening.inside
+#print axioms Reopening.atClose
+#print axioms Reopening.bestCase
+#print axioms Reopening.enoughRoom
+#print axioms Reopening.beforeAction
+#print axioms Reopening.stillReading
+#print axioms Reopening.oneDay
+#print axioms Reopening.extraRoom
+#print axioms Reopening.nextBest
+#print axioms Reopening.bareFee
