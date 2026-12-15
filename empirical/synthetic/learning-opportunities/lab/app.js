@@ -9,7 +9,16 @@ function show(i) {
   tabs.forEach((b, j) => b.setAttribute("aria-pressed", String(i===j)));
   pages.forEach((p, j) => p.hidden = i!==j);
 }
-tabs.forEach((b, i) => b.addEventListener("click", () => show(i)));
+function navigate() {
+  const i=pages.findIndex(p=>"#"+p.id===location.hash);
+  show(i<0?0:i);
+}
+tabs.forEach((b, i) => b.addEventListener("click", () => {
+  show(i);
+  history.replaceState(null,"","#"+pages[i].id);
+}));
+window.addEventListener("hashchange",navigate);
+navigate();
 const parity = i => (Math.floor(i/23) + i%23)%2;
 const answer = n => Number(n) ? "奇" : "偶";
 const readings = ledger.readings;
@@ -97,3 +106,53 @@ function drawHorizon() {
 }
 for (const id of ["ref","method","keep"]) by(id).addEventListener("change",drawHorizon);
 drawHorizon();
+
+const rules = ["按位置轮换","第一数差大","第一数差小","第二数差大","第二数差小"];
+const sites = ["X","Y"];
+for (const k of Object.keys(ledger.ceilings)) by("replicate").add(new Option(k,k));
+by("replicate").value = "615106";
+for (const site of sites) {
+  for (const bit of [0,1]) {
+    const label = document.createElement("label");
+    label.textContent=site+" 地收到 "+bit;
+    const select = document.createElement("select");
+    select.id=site+bit;
+    rules.forEach((r,i)=>select.add(new Option(r,i)));
+    label.appendChild(select);
+    by("menuControls").appendChild(label);
+    select.onchange = drawMenu;
+  }
+}
+const current = ()=>ledger.ceilings[by("replicate").value];
+const ix = (a,b)=>Number(a)*5+Number(b);
+const value = key=>current().sites[key];
+function selectMenu(best=false) {
+  for (const site of sites) {
+    const {values,policy} = value(site);
+    const pos = best ? values.indexOf(Math.max(...values)) : ix(...policy);
+    by(site+"0").value=String(Math.floor(pos/5));
+    by(site+"1").value=String(pos%5);
+  }
+  drawMenu();
+}
+function drawMenu() {
+  const {debt,reference} = current();
+  const earned = func=>sites.reduce((n,k)=>n+func(value(k),k),0);
+  const n=earned(({values},k)=>values[ix(by(k+"0").value,by(k+"1").value)]);
+  const total=reference+debt;
+  const delta=n-total;
+  text("debt","探索时已少得 "+debt+" 次");
+  text("surplus",signed(delta));
+  by("surplus").className="big "+(delta<0?"negative":"positive");
+  text("math","检验期 "+number(n)+" − 照报 "+number(reference)+" − 探索少得 "+debt+" = "+signed(delta)+"。");
+  const best=earned(s=>Math.max(...s.values)), free=earned(s=>s.free);
+  const table=[["实际所学",earned(s=>s.values[ix(...s.policy)])],["你的选择",n],["事后选表",best],["逐题任选",free]];
+  by("upper").innerHTML=table.map(([label,v])=>"<tr><td>"+label+"</td><td>"+number(v)+"</td><td class='"+(v<total?"negative":"positive")+"'>"+signed(v-total)+"</td></tr>").join("");
+  const message=free<total ? "逐题任选还差 "+(total-free)+" 次才打平。" : "逐题任选可以反超 "+(free-total)+" 次，但这需要知道未选题的后果。";
+  const lead = n===best ? "你已选到两处的最佳表。" : "换成最佳表还能多得 "+(best-n)+" 次。";
+  text("capLabel",lead+"用最佳表还差 "+(total-best)+" 次才打平。"+message);
+}
+by("replicate").onchange=()=>selectMenu();
+by("bestMenu").onclick=()=>selectMenu(true);
+by("resetMenu").onclick=()=>selectMenu();
+selectMenu();

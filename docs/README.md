@@ -4,6 +4,8 @@
 
 **[学得越好，后来的人还越能学吗？](design/direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](design/direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](design/direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](design/direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
+**[交出同一份答卷，下一位还能学到什么？](../empirical/synthetic/learning-opportunities/README.zh.md)**　[十二组训练与十组检验](../empirical/synthetic/learning-opportunities/README.zh.md#register) · [亲手换读法和寄信时机](../empirical/synthetic/learning-opportunities/lab/index.html) · [要求学习者赢过的门槛真的能过吗？](../empirical/synthetic/learning-opportunities/advice/README.zh.md#ceiling)
+
 [名单恢复了，下一次相遇还可能吗？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)　把三种补救放进同一次试验，再逐对查一遍学习记录。[谁有余力开工，谁还接得到新发现？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs)
 
 [后来者改对了，前人从回信里学到了什么？](../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#one)　一次成功改变了下一批 33 对的寄法。[同一封信没有告诉我们的事](../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#silence)

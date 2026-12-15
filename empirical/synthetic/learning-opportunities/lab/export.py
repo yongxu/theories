@@ -33,7 +33,26 @@ def extract():
             rows = [item["histories"][key][phase] for run in trial.values() for item in run["rows"].values()]
             records.append({p:sum(x[p] for x in rows) for p in ["n","found","postage","app_postage","c_paid"]})
         methods[key] = records
-    return dict(readings=readings,methods=methods)
+    paid = json.loads((ROOT/"advice/recorded/results.json").read_text())["results"]
+    limits = json.loads((ROOT/"advice/ceiling.json").read_text())
+    rows = {}
+    for key,run in paid.items():
+        r = limits[key]["original"]
+        sites = {}
+        for axis in ("X","Y"):
+            policy = run["training"][axis]["learned"]["trial"]["policy"]
+            found = run["testing"][axis]["arms"]["trial"]["found"]
+            site = r["sites"][axis]
+            values = site["all"]
+            if len(values)!=25 or values[policy[0]*5+policy[1]]!=found or max(values)!=site["menu"]:
+                raise ValueError(("policy mismatch",key,axis))
+            sites[axis] = dict(values=values,policy=policy,free=site["free"])
+        base = r["debt"]+r["reference"]
+        if any(sum(v[f] if f=="free" else max(v["values"]) for v in sites.values())-base
+               !=r["K4"][f] for f in ("menu","free")):
+            raise ValueError(("conditional bound",key))
+        rows[key] = dict(debt=r["debt"],reference=r["reference"],sites=sites)
+    return dict(readings=readings,methods=methods,ceilings=rows)
 
 
 if __name__=="__main__":

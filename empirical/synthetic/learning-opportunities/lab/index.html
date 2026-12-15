@@ -18,14 +18,20 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 .grid .lost,.sw.lost{background:var(--red)}.grid .gain,.sw.gain{background:var(--green)}.grid .bad,.sw.bad{background:repeating-linear-gradient(45deg,#d7a48b 0 3px,#ffefe4 3px 5px)}.grid [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}.grid button:hover{box-shadow:0 0 0 2px var(--gold)}.sw{display:inline-block;width:12px;vertical-align:-1px;margin-right:5px}.key{font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}.note{border-left:3px solid var(--green);padding:4px 0 4px 14px;margin:18px 0 3px}.example{padding:11px 15px;background:#edf2e9;margin:12px 0;border-radius:3px}.negative{color:var(--red)}.positive{color:var(--green)}
 #picture{width:100%;max-height:295px}input{accent-color:var(--green)}input[type=range]{width:100%;display:block;margin:15px 0}.check{display:flex;gap:8px;align-items:center;padding:12px 0;color:var(--ink)}.check input{width:18px;height:18px;flex:none}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 2px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}tfoot{font-weight:700}.small a,a{color:var(--green);text-underline-offset:4px}footer{padding:18px 0 28px;margin-top:30px;border-top:1px solid var(--line)}section[hidden]{display:none}.badge{font-weight:600;margin-bottom:6px;color:var(--green)}
 @media(max-width:780px){.band{grid-template-columns:1fr;gap:12px}header{padding-top:14px}nav button{padding:8px 0;margin:0;flex:1}nav button span{font-size:15px;margin-right:4px}nav{margin:15px 0}.row{gap:6px}.row label:nth-child(2){flex:1 1 110px}.grid{grid-template-columns:repeat(13,1fr)}.top{font-size:13px}.top small{font-size:12px}.work{padding:15px}table{font-size:13px}.intro{font-size:15px}h1{font-size:32px}}
+#menuControls{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:16px 0}
+#menuControls select{padding:6px;font-size:14px}#menuControls label{min-width:0}
+#upper td{font-size:14px}#upper td:first-child{white-space:nowrap}
+#capLabel{margin-bottom:12px}.pickrow{display:flex;gap:8px;flex-wrap:wrap}.pickrow button{font-size:14px}
+@media(max-width:425px){nav button{font-size:14px}nav button span{font-size:13px}#menuControls select{font-size:13px}#upper td{font-size:13px}}
+@media(max-width:355px){nav button span{display:none}#menuControls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="top"><b>学习实验手记</b><small>本地合成研究　·　2026 年 12 月 15 日</small></div>
 <h1>下一位还能学到什么？</h1>
-<p class="intro">一份答卷怎样交给别人，一次回信怎样影响下一问，什么时候应该停下试做。沿着真实的训练和模拟记录，亲手改动三个条件。</p></header>
-<nav aria-label="实验"><button aria-pressed="true"><span>01</span>换读法</button><button aria-pressed="false"><span>02</span>换坐标</button><button aria-pressed="false"><span>03</span>换时机</button></nav>
+<p class="intro">从一次训练走到下一次选择。换一份读法，改一笔支出，看看谁还能发现问题。</p></header>
+<nav aria-label="实验"><button aria-pressed="true"><span>01</span>换读法</button><button aria-pressed="false"><span>02</span>换坐标</button><button aria-pressed="false"><span>03</span>换时机</button><button aria-pressed="false"><span>04</span>验门槛</button></nav>
 <section id="reader">
 <h2>答卷相同，能学回同一件事吗？</h2>
 <p class="intro">机器报告两个数相加后除以 23 的余数。后来者另拿到 128 个带标签的例子，要学会判断原来的和是奇是偶。改变他能看到的材料，看看哪几道题变了。</p>
@@ -56,7 +62,7 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 <p class="small">上图是二维手算例。实际 48 维重放里，有 10,386 对记录改了题。每对在第一次改问时的两边分差都严格非零。</p><a href="../readback/README.zh.md#coordinates">核对原证与实际记录</a></aside></div>
 </section>
 <section id="timing" hidden>
-<h2>早些用上学到的办法，谁多付了钱？</h2>
+<h2>早点用，谁多付了钱？</h2>
 <p class="intro">中间人学习选题。后来者原本想改选时，试做组会抽签决定照旧还是采纳建议。短试做学 4,096 次后开始应用，长试做学 32,768 次。以下合计两类现场和十二个训练起点。</p>
 <div class="band"><div class="work">
 <div class="row"><label>这次看<select id="method"><option value="trial">短试做</option><option value="long_trial">长试做</option><option value="notice">只寄“我改了”</option><option value="if_changed">改选才报实得</option><option value="report">每次照报实得</option><option value="both">两封都到才报实得</option><option value="quota">两封都到再抽一成</option><option value="rotate">不学，轮换</option></select></label><label>拿来比较<select id="ref"></select></label></div>
@@ -68,8 +74,25 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 <p>去掉最后一封信不影响已经做出的决定。在这里，各处预算分开、办法已经冻结，后面也没人在用这些信。</p><p class="small">若未来还有人需要这些记录纠错，必须另算。保留费用和保留经验各有代价，表里没有替任何人定价。</p>
 <a href="../advice/README.zh.md#short">核对两轮学习和全部对照</a></aside></div>
 </section>
+<section id="limits" hidden>
+<h2>知道所有答案，还能赢回来吗？</h2>
+<p class="intro">照报时，后来者按自己的判断选题，照实回报。试做时，他有时依抽签放弃原来的选择，让选题人从两种经历里学。换你来选，能在余下的时间里追回损失并反超吗？</p>
+<div class="band"><div class="work">
+<div class="row"><label>这次训练<select id="replicate"></select></label><small id="debt"></small></div>
+<div class="line"><span class="big" id="surplus" aria-live="polite"></span><small>全程与照报相差的反例数</small></div>
+<div class="example" id="math"></div>
+<p class="small">每题从两个候选中选一个。按位置轮换，或按候选与旧题的某个数相差多大来选。第一封回信为 0 表示相同，1 表示有异。没有来信就按轮换。</p>
+<div id="menuControls"></div>
+<div class="pickrow"><button id="resetMenu">恢复实际所学</button><button id="bestMenu">替两地各选最好的表</button></div>
+</div><aside><div class="badge">给核查者更多本领</div>
+<p>两处各有 5 × 5 种搭配。看过所有结果再选表，一处也只能用一张。再放宽一次，每一题都能看过两个结果再决定。</p>
+<table><thead><tr><th>做法</th><th>检验实得</th><th>全程差</th></tr></thead><tbody id="upper"></tbody></table>
+<p class="note" id="capLabel"></p>
+<p class="small">六组即使事后各地选最好的表，全程仍合计少 563 次。这里固定了过去的试做与剩余期限。谁能事前知道怎样选，还要另查。</p>
+<a href="../advice/README.zh.md#ceiling">核对六组原账与证明</a></aside></div>
+</section>
 </main>
-<footer>Ren 与 AI 合作者　·　<a href="../README.zh.md">学习研究的原问与证据</a>　·　所有数据随页提供，本页不训练、不联网。三个实验各有自己的条件和分母。</footer>
+<footer>Ren 与 AI 合作者　·　<a href="../README.zh.md">学习研究的原问与证据</a>　·　所有数据随页提供，本页不训练、不联网。各项都有自己的条件和分母。</footer>
 <script src="ledger.js"></script><script src="app.js"></script>
 </body>
 </html>

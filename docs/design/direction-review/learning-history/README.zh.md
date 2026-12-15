@@ -8,6 +8,8 @@
 
 **先把同一段经历追过四个时刻。哪一次开始能分辨，后来还有没有保住，决定时有没有用上，用过以后谁还能重新学？** 这把神经网络的训练、一个人学习和多人共同研究放在同一组问题下。各自靠什么机制做到，需要分别举证。
 
+从这次盘点接着做的[十二组新训练与共同检验](../../../../empirical/synthetic/learning-opportunities/README.zh.md)已有结果。可以[试换一种读法](../../../../empirical/synthetic/learning-opportunities/lab/index.html)，再回到[为什么要收回一次失败的解释](../../../../empirical/synthetic/learning-opportunities/advice/README.zh.md#ceiling)。
+
 <a id="xor"></a>
 ## 一　四次都没学会吗？
 
@@ -103,4 +105,4 @@ git show archive/v1-final:experiments/human-ai-colearning-lab/RESULTS.md
 python3 -B -O docs/design/direction-review/learning-history/check_records.py
 ```
 
-[复算程序](check_records.py)核对 E2 的协议和程序摘要，按种子重读 E2b、E2c 与 RLVR 第二轮的固定报告。这里只复查已有记录，属于事后解释。没有新增训练、改变冻结规则或把三个配对种子当作普遍结论。[中英文总表](../../../../empirical/TESTS.md)补入遗漏的测量、训练和重放条目。TR2 Stage B 沿用原冻结行，更新到执行结果。它的四个检查点通过的是测量条件。完整分项和适用范围以各原件为准。
+[复算程序](check_records.py)核对 E2 的协议和程序摘要，按种子重读 E2b、E2c 与 RLVR 第二轮的固定报告。这份历史盘点只复查当时的记录，属于事后解释。后续训练另立方案，不改变原判，也不把三个配对种子当作普遍结论。[中英文总表](../../../../empirical/TESTS.md)补入遗漏的测量、训练和重放条目。TR2 Stage B 沿用原冻结行，更新到执行结果。它的四个检查点通过的是测量条件。完整分项和适用范围以各原件为准。
