@@ -45,7 +45,7 @@ def turner_orbitCountA {S : Type} (u : Nat → S → Nat) (optA optB : List S) (
 set_option autoImplicit false
 variable {S : Type} {k : Nat}
 
-private theorem below (u : S → Nat) (l : List S) {n : Nat} (pos : 0 < n) :
+theorem evalLess (u : S → Nat) (l : List S) {n : Nat} (pos : 0 < n) :
     evalSet u l < n ↔ ∀ x ∈ l, u x < n := by
   induction l with
   | nil => simpa [evalSet, foldNatMax] using pos
@@ -55,7 +55,7 @@ private theorem below (u : S → Nat) (l : List S) {n : Nat} (pos : 0 < n) :
     unfold natMax
     split <;> omega
 
-private theorem above (u : S → Nat) (l : List S) (n : Nat) :
+theorem evalGreater (u : S → Nat) (l : List S) (n : Nat) :
     n < evalSet u l ↔ ∃ x ∈ l, n < u x := by
   induction l with
   | nil => simp [evalSet, foldNatMax]
@@ -68,13 +68,13 @@ private theorem above (u : S → Nat) (l : List S) (n : Nat) :
 /-- Exactly what `otherHasPeakB` says at one index, including empty lists. -/
 theorem peak_iff (u : S → Nat) (A B : List S) :
     (∃ b ∈ B, 0 < u b ∧ ∀ a ∈ A, u a < u b) ↔ evalSet u A < evalSet u B := by
-  rw [above]
+  rw [evalGreater]
   constructor
   · rintro ⟨b, hb, hp, h⟩
-    exact ⟨b, hb, (below u A hp).mpr h⟩
+    exact ⟨b, hb, (evalLess u A hp).mpr h⟩
   · rintro ⟨b, hb, h⟩
     have hp := Nat.lt_of_le_of_lt (Nat.zero_le _) h
-    exact ⟨b, hb, hp, (below u A hp).mp h⟩
+    exact ⟨b, hb, hp, (evalLess u A hp).mp h⟩
 
 /-- For the same lists, score functions and exceptional index the two evidence
 fields of the archived input amount to precisely these pointwise wins. -/
