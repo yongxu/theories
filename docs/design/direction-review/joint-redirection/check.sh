@@ -106,7 +106,9 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   WhereSignsComeFrom UseWhatRemains TheirOwnReadings EachParticipant
   AddressedByReading SameInstruction TheActualHandoff WhenSignsCoincide
   FixedChanges OnlyThree MovingTheDifference OneMorePartner KeepTheChoice
-  ChooseLater ThreeReplies UnequalTime UseTheReply JustOne LeavingATrace)
+  ChooseLater ThreeReplies UnequalTime UseTheReply JustOne LeavingATrace
+  TwoDeliveries WhatSurvives LastReports SameAnswers WhichInput
+  OneUsefulDetail AtFirstCall FromTheWitness FirstLiveInput)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -116,7 +118,8 @@ for name in "${modules[@]}"; do
     compile "$review/reading-in-time" ReportClock ReturnAttempts HeardCalls HandOver LastCall \
       AtTheReceiver TwoPulses WhoActs ShareReading AfterDivision AfterManyContacts \
       NoFixedInitiator WhoRemains ContactTrace LastRecipient DepthConflict ReadResponse \
-      PrivateStop BothMayObject MissingEvidence Spread BeforeLoss LocalExecution
+      PrivateStop BothMayObject MissingEvidence Spread BeforeLoss LocalExecution \
+      ContactEvidence WhoCouldKnow HowManyContacts
   fi
   compile "$here" "$name"
 done
@@ -145,3 +148,4 @@ python3 -B "$here/check_partners.py"
 python3 -B "$here/check_handover.py"
 python3 -B "$here/check_taking_turns.py"
 python3 -B "$here/check_later.py"
+python3 -B "$here/check_records.py"
