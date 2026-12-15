@@ -1,0 +1,25 @@
+lookup 458 lost {'taps': 17} seed matches 439
+links {'same': 2068, 'generation digit -1': 137} exact 2188 max errors (ms) [1, 6, 8, 12, 13, 130, 161, 248, 434, 659, 660, 676, 698, 735, 847, 1607, 2094]
+label generation paths chains mean_r positive LL LS SL SS
+all 2 441 20 0.037035 14 0.047791 0.042112 0.050562 0.007673
+all 3 441 20 0.012031 10 0.049220 0.056638 0.018113 -0.075846
+permutations >= observed 2307 of 9999, p 0.2308 rule fail
+r by chain 0.363024 0.033959 0.041714 -0.133200 -0.059396 0.132097 0.135000 0.015187 0.042228 -0.041321 -0.045803 0.065284 -0.098375 0.060950 0.108511 -0.126666 -0.142735 -0.071098 -0.012053 -0.026678
+all 4 441 20 -0.017023 11 -0.035988 0.019109 0.003338 -0.054553
+all 5 441 20 -0.007629 9 -0.000896 -0.031137 0.016818 -0.015302
+all 6 441 20 -0.000745 9 0.016975 -0.002865 0.006107 -0.023196
+middle 3 441 20 0.004008 10 0.008500 0.039747 0.056344 -0.088561
+posthoc_exact 3 422 20 0.005853 9 0.045167 0.046163 0.010905 -0.078823
+fork candidates 16 verified 15 chains 10 signs {1: 10, -1: 5} same filename only [1]
+posthoc note mismatches 0 renamed by generation [(1, 0), (2, 24), (3, 71), (4, 0), (5, 42)]
+timing discrepancies by condition and generation [(('largelarge', 2), 3), (('largelarge', 3), 1), (('largelarge', 4), 2), (('largesmall', 2), 1), (('largesmall', 4), 1), (('largesmall', 5), 1), (('smalllarge', 1), 2), (('smalllarge', 3), 1), (('smalllarge', 5), 1), (('smallsmall', 1), 2), (('smallsmall', 3), 1), (('smallsmall', 5), 1)]
+overlap with renamed 1 alternative exact matches {0: 17}
+posthoc_exact_to3 3 431 20 0.006771 9 0.044133 0.049388 0.014761 -0.081198
+chain sizes 24 20 24 20 21 24 24 20 22 20 24 22 23 22 23 21 21 20 24 22
+trial order correlations -0.388 0.269 -0.095 0.142 0.222 -0.039 0.112 0.105 -0.094 0.180 0.272 -0.139 0.030 0.288 -0.211 0.017 -0.121 -0.101 0.216 -0.239
+recorded transfer 1 to playback 2 0.973281
+posthoc_duration 2 0.262637 17
+posthoc_duration 3 0.155682 14
+posthoc_duration 4 0.011749 10
+posthoc_duration 5 0.084262 11
+posthoc_duration 6 0.050443 14

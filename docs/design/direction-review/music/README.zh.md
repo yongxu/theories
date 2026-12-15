@@ -10,6 +10,13 @@
 
 这三个问题里，先后需要一件会受影响的东西、一个能分辨并运用变化的人，以及一些后来者改得动的条件。要是从一个已会调音的人开始，很容易把后两样都借来。要是一直停在振动方程里，我们甚至还没解释谁听见了音乐。
 
+<a id="without"></a>
+## 拿掉我们替它做的事
+
+[如果听不出换了谁，这首曲子还在怎样生长？](WITHOUT.zh.md)　不再有人中途撤去旧声。只把起初无声的位置往低处或高处多留一格，极弱的一声能否长到固定的强度，答案竟会翻转。[哪一对接法决定分界？](EDGES.zh.md#class) 即使它能长大，[来得及吗？](EDGES.zh.md#loss)
+
+回到六代人传鼓点的原始记录。沿着同一遍去找，第二人那里的播放记录还很容易认，到了人重新敲出的版本里，联系却弱了。[我们在读表前写下的隔代预测没有通过。](../../../../empirical/human/drum-lines/README.zh.md#verdict) 去掉每一遍的整体快慢时，我们有没有把别人恰好能接过去的东西也去掉了？
+
 <a id="return"></a>
 ## 继续追问　留下什么，后来者的第一声才长得起来？
 
@@ -73,7 +80,7 @@ git show archive/v1-final:experiments/integrated-correction/general-framework/ge
 <a id="check"></a>
 ## 怎样复核
 
-从仓库根目录运行下行命令。它复用 `formal/` 的 Lean 依赖，在临时目录编译本线模块，核对实例并审计公理依赖。单独查[第一轮叠加与配对](Check.lean)可加 `--waves`，查[第二轮接续、代价和损耗](ChainCheck.lean)可加 `--chain`。
+从仓库根目录运行下行命令。它复用 `formal/` 的 Lean 依赖，在临时目录编译本线模块，核对实例并审计公理依赖。单独查[第一轮叠加与配对](Check.lean)可加 `--waves`，查[第二轮接续、代价和损耗](ChainCheck.lean)可加 `--chain`，查[第三轮无人干预的放大与等待](OpenCheck.lean)可加 `--open`。
 
 ```sh
 docs/design/direction-review/music/check.sh
