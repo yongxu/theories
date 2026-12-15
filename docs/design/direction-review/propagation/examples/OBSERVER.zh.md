@@ -41,7 +41,7 @@ $$
 $$
 消去 $s,b$ 就是框内等式。过程不除以 $n-2$、$b$ 或场强，暗处也成立。反推时，所有光向数据只保证 $Y-\kappa A^2$ 是恒等算子的某个倍数，见[零锥上的二次型](../gravity/NullForm.lean)。倍数必为 $\rho-\kappa Q$。把这个形式代入迹式，正好缺上面的类时条件。
 
-[MaxwellObserverLaw](MaxwellObserverLaw.lean) 的 `scalar`、`reading`、`rank` 和 `four` 逐步核对了推导。$n-4$ 来自二形式应力的 $1/4$ 和 Einstein 张量的 $1/2$。可对照 [Ortaggio、Podolský、Žofka 的式 (7)–(10)](https://arxiv.org/pdf/0708.4299#page=3)，需换算号差和单位。这里没有从因果先后得到这两个系数。$n=4$ 使任意二形式的这一应力无迹。单束纯辐射在别的维数也可以无迹。
+[MaxwellObserverLaw](MaxwellObserverLaw.lean) 的 `scalar`、`reading`、`rank` 和 `four` 逐步核对了推导。$n-4$ 来自二形式应力的 $1/4$ 和 Einstein 张量的 $1/2$。可对照 [Ortaggio、Podolský、Žofka 的式 (7)–(10)](https://arxiv.org/pdf/0708.4299#page=3)，需换算号差和单位。若撤掉电磁应力的形式，[光向响应加守恒能否重新给出四分之一](COEFFICIENT.zh.md)？可以，仍有一个自由常数。这里没有从因果先后得到这两个系数。$n=4$ 使任意二形式的这一应力无迹。单束纯辐射在别的维数也可以无迹。
 
 <a id="compare"></a>
 ## 两套解释在什么地方分开
