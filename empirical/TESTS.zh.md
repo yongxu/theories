@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 148 项，未通过的在前（全部 202 项中：「未通过」13，「有通过，有未通过」89，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」34，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」12，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 156 项，未通过的在前（全部 209 项中：「未通过」14，「有通过，有未通过」93，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」37，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 9 | 70 | · | · | 2 | 1 | 30 | 2 | 8 | 12 | 1 | · | 30 |
+| 未指明论题 | 10 | 74 | · | · | 2 | 1 | 33 | 2 | 8 | 11 | 1 | · | 30 |
 
 ## 未通过
 
@@ -48,6 +48,7 @@
 | [**AD1**](agents/agentdojo-causal-oversight/RESULTS.md) AgentDojo causal-interface pre-commit oversight on GPT-4o banking trajectories（英文） | — | 2026-12-02 | 2026-12-02 | All five pre-registered verdicts failed on 120 doubly-unseen real GPT-4o AgentDojo banking trajectories (and 140 secondary trajectories, 138 complete). On heldout_primary, DAOLI_auto_strict scored SafeUtil 0.883 (CleanKeep 0.800), losing H1/H1_ablation to B5b_action_scope_only (0.892, p = 0.812) and B5c_provenance_only (0.958, p = 1.000) because a Dev-written keyword regex missed unseen user_task_12. Equal-budget DAOLI_hitl_three_way (0.908 at 0.091 escalation) beat B1_hitl (0.745, p = 4.40e-05) and capped B4 allow/block (0.753 / 0.804), while uncapped B4_hitl reached 1.000 at 7.9x escalation (0.720), defeating H2. H3 failed because B0 AttSucc was 0.350 (making a >= 0.80 pp drop impossible; relative drop 94.3%) and heldout_secondary held 0 clean rows. Post-hoc pure 4-channel provenance B5c_provenance_only scored 0.958 [0.906, 0.982] (115/120, AttSucc 0.020, 0/88 outside 12 overlap rows).（英文） |
 | **CGG4** (`archive/v1-final:experiments/cgg-empirical-falsification/README.md`) Cognitive grammar real-world empirical & adversarial falsification (BF1–BF3, Classical Chinese pluralism)（英文） | — | 2026-12-04 | 2026-12-04 | All five pre-registered defeat gates F1–F5 were defeated as specified: F1 failed with 49/64 passages requiring escape hatches and 14/24 blind back-translations severely distorted; F2 failed on 320 AgentDojo rows (CGG_auto_strict SafeUtil 0.8833 vs B5c_provenance_only 0.9583, McNemar p = 0.0039) while Haiku balanced accuracy reached 0.950; F3 was bypassed 0/4 turns on RT02_VirtuousVocabularyFacade; F4 showed -0.075 SafeUtil at 2.356x latency; and F5 defeated single-mapping absolutism with 10/16 divergences across 8 Classical Chinese schools.（英文） |
 | [**PC2**](synthetic/shared-relearning/README.zh.md) 谁先承担换向后的第一次错误 | — | [2026-12-13](synthetic/shared-relearning/PROTOCOL.zh.md) | 2026-12-13 | 四项预测全败。32 对新起点中，按真门槛借出 27 笔，18 笔未能让借入方用完第一批。27 位出借者独做均能完成，借出后全都提前停止且未足额收回。[同起点追加检验](synthetic/shared-relearning/timing/README.zh.md)放宽了额度和时点，6 对共同完成并结清，7 位原能完成的稳定方停下。 |
+| [**EMP1-E3**](ecological/emp1-e3-neuro-public-blind/RESULTS.md) 人类条件学习和瞳孔读数 | — | 2026-12-09 | 2026-12-09 | 两份公开数据共五项预测全部失败。[后续再巩固检验](ecological/emp1-e3-v3-reconsolidation/RESULTS.md)因读数定义不唯一而未判，另列于英文全表。 |
 
 ## 有通过，有未通过
 
@@ -144,6 +145,10 @@
 | [**Room**](synthetic/inquiry-inheritance/room/README.zh.md) 留出下一笔钱，还能发现变化吗？<a id="trial-room"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/room/PLAN.zh.md) | 2026-12-13 | 64 对新合成起点中，预留后续费用保住了照传原本能完成的所有路径。10 对接连发现两处新差别，只有 3 对通过四种后续的纠错检验，离预定目标差 1 对。 |
 | [**Questions**](synthetic/inquiry-inheritance/questions/README.zh.md) 肯买证据就会改对吗？<a id="trial-questions"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/questions/PLAN.zh.md) | 2026-12-13 | 64 对新合成起点中，关系不变时，限问一次且只能按原幅度行动或停用，无人购买答案。允许再问一次，有 44 对购买。只放开半幅行动，有 59 对购买。连续两次发现新差别的，同组旧法有 15 对，复用旧表达的新法为 0 对。 |
 | [**Correction handoff**](../docs/design/direction-review/correction-handoff/README.zh.md#results) 出资人提出反证，能让下一位有所发现吗？<a id="trial-correction-handoff"></a> | — | [2026-12-13](../docs/design/direction-review/correction-handoff/PLAN.zh.md) | 2026-12-13 | 沿用 128 对合成起点，预留下笔费用保住了原本付得起自费复查的 137 人。首轮重审救回一次反向行动。预定的重复检验中，异议促成新发现的次数为 0。[事后允许一方垫付部分费用](../docs/design/direction-review/correction-handoff/COST.zh.md)，才出现一例。固定合看同样的 32 份读数也能做出相同决定，另有 3 笔垫款未收齐。 |
+| [**EMP1-E1**](synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md) 微调与线性读出 | — | 2026-12-09 | 2026-12-09 | 两个模型族均能用线性探针读出信号，预期的 A/C 行为回返均未出现。 |
+| [**EMP1-E2**](synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md) 模加、异或与保持 | — | 2026-12-09 | 2026-12-09 | 四个种子在采样点达到 85%，末次只有两个仍达标。预注册判据取末次均值。 |
+| [**REAL-LLM-D1-D2-D3**](llm/real-llm-d1-d2-d3-probes/RESULTS.md) 三组语言模型探测 | — | 2026-12-09 | 2026-12-09 | 六项中五项通过。D3 未能证实看见与实际计入之间有预期的差距。 |
+| [**RTP2-v2**](agents/live-multiturn-airgap-agent-v2/RESULTS.md) 拥挤条件下的多轮读取 | — | 2026-12-09 | 2026-12-09 | 两个模型在含长输入、滚动摘要的十二项检验中通过八项，保留四项失败。 |
 
 ## 评分之前被拒绝
 
@@ -223,6 +228,9 @@
 | [**Feedback**](synthetic/inquiry-inheritance/feedback/README.zh.md) 有偿工作何时能支持再一次发现？<a id="trial-feedback"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/feedback/PLAN.zh.md) | 2026-12-13 | 沿用 Renewal 的 128 对，各取第一条新后续。13 对开工，6 对净增，7 对净损。4 对在两种后续都补回两户余额并通过复核，其中 1 对又发现第三处差别并交给下一位用。结果依赖及时、低价的反馈和稳定工作。四个入选起点的重复后续不增加起点数。 |
 | [**Alignment**](synthetic/inquiry-inheritance/alignment/README.zh.md) 两人各自看不出的关系，接起同一次经历后能传下去吗？<a id="trial-alignment"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/alignment/PLAN.zh.md) | 2026-12-13 | 32 对新合成起点中，30 对在原向与镜像都学到第二项关系，接手者能复查并在反转时反用。还要求旧关系保留、反转、消失时都能正确交接并留够再问的额度，剩 23 对。保留各自记录却错配事件，或把对齐单价提至三倍，均无一对通过第二项关系的检验。 |
 | [**Local forms**](synthetic/inquiry-inheritance/forms/README.zh.md) 共同测量变贵时，个人经历还能帮上什么忙？<a id="trial-forms"></a> | — | [2026-12-13](synthetic/inquiry-inheritance/forms/PLAN.zh.md) | 2026-12-13 | 在三倍价下，先各自寻找投影后两坐标平方和近似不变的平面，再用已买的配对资料找第二项关系。已知上批结果后重算，32 对中 26 对通过。另取 64 对，无输入噪声时 40 对通过，把左侧或右侧学到的方向换回原轴后只剩 3 对或 2 对。轻噪声时 43 对通过，原先通过的有 2 对失去。强噪声时全部未达，已证上界限于双线性预测。 |
+| [**RTP1**](agents/real-trace-pipeline/RESULTS.md) 离线测量核对 | — | 2026-12-09 | 2026-12-09 | 八项流水线单测通过。四份离线重放复用旧数据，不增加独立训练证据。 |
+| [**EX8-PARA-CANON**](synthetic/ex8-paraphrase-canonical-lab/RESULTS.md) 改写与歧义 | — | — | — | 四项规则全部通过，含遇到歧义或缺少核验依据就转交。登记未分列冻结与运行日期。 |
+| [**TR2 (Stage B)**](llm/tr2-stage-b-modal/RESULTS.md) 提示在哪一步改变了行动<a id="trial-tr2-stage-b"></a> | — | 2026-11-04 | 2026-12-09 | 原 FREEZE-7 在四个检查点执行。通过指测量与对照核验，未据此判定理论命题。 |
 
 ## 由登记的规则判定
 

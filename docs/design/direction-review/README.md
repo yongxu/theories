@@ -1,5 +1,7 @@
 # 一场变化怎样产生能理解并改变它的结构
 
+[从机器学习回到学习本身](learning-history/README.zh.md)　沿早期证明、神经网络训练和共同探究，区分学会、保住、用上和传给后来者。[六次训练中途与末次的差别](learning-history/README.zh.md#xor)
+
 **[名单恢复了，下一次相遇还可能吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)**　三种立即补救都找回了 X，只有一种还容许 z 回来。[同一段经历上的证明](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [六个问题](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds) · [把 64 对学习记录重新对齐](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs) · [当事人来得及分清吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#next)
 
 **[繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](FLOURISHING-2026-12-15.zh.md)**　[Ren 确认的方向与回答全文](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [每人只能去两处，怎样既走得广又能彼此读懂？](FLOURISHING-2026-12-15.zh.md#bound) · [让学到的做法改变下一次谁能相遇](FLOURISHING-2026-12-15.zh.md#next)
