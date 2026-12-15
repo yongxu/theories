@@ -129,6 +129,12 @@ compile "$base/joint-redirection" TheDifferenceAtTheReceiver NoRoomForASign When
   ResponsesUnderBothOutcomes ComparedAfterActing AChangeOfOrder NeitherWasThere ThreeInsteadOfTwo \
   NoTimeToPrepare TheThreeContacts UseFirstWorkingContact SharedProbeOrMaker AskingAboutThePartner \
   OppositeDirections WhoComesFirst BringBackTheFormerPartner BeforeAndAfterTheWithdrawal
+# The alternative duplicate law is the one used in the adjacent comparison.
+compile "$base/formation-of-concern" SkippingActions DuplicateProduction UnfinishedWork \
+  SameSuccessfulPast TwoObservedChoices ActionOrOutcome
+compile "$base/joint-redirection" QuietAttempts Readiness OnlyTheHits TheSameSixSuccesses \
+  AnActionAndItsRemainder
+compile "$base/formation-of-concern" AfterTheSameHistory
 compile "$here" OneMoreCall ContactMemory TwoEarlierChanges FirstReturnSignal WhenTheSignalMatters \
   WhichPreparation CarriedSignal ReturningReceiver RepeatedPassage RepeatedAnswer TwoTestsForAllRounds \
   NecessaryReadings FourReadings AfterTheMessage ReorderedPast RepeatedPreparation WhenRepliesBegin \

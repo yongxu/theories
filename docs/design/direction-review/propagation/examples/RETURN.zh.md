@@ -76,6 +76,8 @@ $$
 
 若把反射体的荷质比改成 $1/2$，[HalfCharge](HalfCharge.lean) 表明原本赶不上的一边也可以赶上。这份反例提醒我们，单次是否送达能在给定的两解与实验条件之间判别。只凭它同时反推未知的反射体、场和钟速，证据就不够了。
 
+若不让观察者读刻度，能否只用收信顺序？见[两轮发信，四路回声](RACE.zh.md)。
+
 [核验入口](../README.zh.md#check) · [声明检查](AuditExamples.lean)
 
 *Initial contributors / 初版贡献者 · Ren & AI collaborators*

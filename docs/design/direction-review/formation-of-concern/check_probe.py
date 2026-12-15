@@ -2,6 +2,7 @@
 A reset of the retained product is compared with preserving its memory.
 """
 from itertools import product
+from collections import Counter
 from functools import lru_cache
 import sys
 
@@ -69,6 +70,36 @@ def prior():
         print("exchanged", exchange, len(seqs), "exact replays,", len(cases), "changes to 1101")
 
 
+def prior_with_size():
+    # Exploratory after seeing the stock sizes. Replay every step even
+    # though this modification fires only on a subset of the rival events.
+    def late(s, calls):
+        tape = []
+        for p in calls:
+            hit, s = step(s, p, len(s) >= 10)
+            tape.append((hit,s))
+        return tape
+    src, make, stock, _ = start()
+    make = tuple(make)
+    _, _, _, actual, _ = sample()
+    probe = make + (actual,actual)
+    assert late(src,probe) == replay(src,probe,False)
+    assert len(stock) == 8 and len(late(src,probe)[-2][1]) == 9
+    for exchange in (False,True):
+        seqs,cases = family(exchange)
+        assert all(late(src,make+l) == replay(src,make+l,False) for l in seqs)
+        sizes = Counter()
+        for head, moved, ask, last in cases:
+            z = mul(*last)
+            test = (head + (last,), head + ask + (last,), moved, moved + ask)
+            tapes = [late(src,make+l) for l in test]
+            assert tuple(z in t[-1][1] for t in tapes) == (True,True,False,True)
+            sizes[len(tapes[1][-2][1])] += 1
+        assert sizes == {10:80,11:240}
+        print("late, exchanged", exchange, len(seqs), "exact replays plus early test,",
+              "changes at each size",sorted(sizes.items()))
+
+
 def commands(s, t):
     # A command failing on both sides changes neither. It can be deleted
     # from any shortest distinguishing script. No pair with even one hit is lost.
@@ -110,6 +141,7 @@ def tests(initial, bound):
 
 def check():
     prior()
+    prior_with_size()
     src, head, tail, (b, g), sites = sample()
     _, _, _, _, _, _, _, h, _, _, _ = sites
     x = mul(b, h)

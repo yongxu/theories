@@ -28,6 +28,10 @@ import AllReflections
 import SlabThreshold
 import HalfCharge
 import SlabProtocol
+import LargerRecord
+import FiniteReadings
+import BoostBoundary
+import NoFirstVisit
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -107,5 +111,16 @@ run_cmd Audit.auditModules [
   `SlabDrift, `SlabDynamics, `ProbeContinuation, `SlabUnique,
   `SlabSeparation, `SlabCut, `SlabWindow, `SlabPhoton,
   `LightBounce, `SlabEnd, `SlabArrival, `SlabReceipt,
-  `SlabVerdict, `SlabThreshold, `HalfCharge, `SlabProtocol
+  `SlabVerdict, `SlabThreshold, `HalfCharge, `SlabProtocol,
+  `ScaleMirror, `MirrorFlight, `OrderRoutes, `FourthShift,
+  `FourthCut, `FourthVerdict, `EchoExpansion, `FourthRead,
+  `PulseCross, `ObserverTrack, `BlueArrival, `OpticalRoutes,
+  `TwoSends, `RouteLabels, `InducedOrder, `OrderBand,
+  `PastRoutes, `MarkedOrder, `CausalCutoff, `ActualTracks,
+  `ActualTest, `SlabLaw, `CovarianceRead, `UnseenAxes,
+  `LargerRecord, `WordCode, `CriticalBoost, `LoopGrowth,
+  `WordLimit, `CompareWords, `DilationTest, `WordRoutes,
+  `OneSend, `LaunchSlack, `SpeedRange, `OnePrecision,
+  `FiniteReadings, `BoostBoundary, `ReturnTrigger, `EchoBracket,
+  `EchoMarkers, `SilentGap, `Itinerary, `NoFirstVisit
 ]
