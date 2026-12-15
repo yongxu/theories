@@ -1,0 +1,441 @@
+{
+  "models": {
+    "mlp-29": {
+      "hidden": 32
+    },
+    "mlp-7": {
+      "hidden": 32
+    },
+    "mlp-71": {
+      "hidden": 32
+    },
+    "walk-29": {
+      "column": 177,
+      "word": "RKXL"
+    },
+    "walk-7": {
+      "column": 120,
+      "word": "LKRX"
+    },
+    "walk-71": {
+      "column": 27,
+      "word": "XLRK"
+    }
+  },
+  "numpy": "2.4.6",
+  "protocol": "6364547841c0f10b212ed2f0536341943d9e6f9b",
+  "python": "3.11.2",
+  "splits": {
+    "large": {
+      "base_draws": 71,
+      "digest": "7a37645a9ac5de19ddbc26189851f47503acdbd17da0c0bbba77bbfb0e59c0c1",
+      "n": 128,
+      "other_partner_draws": 525,
+      "scores": {
+        "equation": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "first": {
+          "correct": 20,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "last": {
+          "correct": 16,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 127,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 1
+        },
+        "word-71": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        }
+      },
+      "train_duplicates": [],
+      "width": 9
+    },
+    "near": {
+      "base_draws": 69,
+      "digest": "955e50059ae2c17f70986426e16310c1de1c9963a010749a753e465e28b9a0fa",
+      "n": 128,
+      "other_partner_draws": 530,
+      "scores": {
+        "equation": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "first": {
+          "correct": 8,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "last": {
+          "correct": 28,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-71": {
+          "correct": 128,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        }
+      },
+      "train_duplicates": [],
+      "width": 10
+    },
+    "same": {
+      "base_draws": 71,
+      "digest": "de3462ca8d01e221cb07fa938b71d2c21099fae4514b5b9379cfa32a9ae13f21",
+      "n": 96,
+      "other_partner_draws": 117,
+      "scores": {
+        "equation": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "first": {
+          "correct": 32,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "last": {
+          "correct": 20,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 85,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 13
+        },
+        "word-71": {
+          "correct": 96,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        }
+      },
+      "train_duplicates": [],
+      "width": 3
+    },
+    "train": {
+      "base_draws": 146,
+      "digest": "08deaa2c496a584864f7d285e7a8464c4f514597aa30250314a19968c58677d3",
+      "n": 192,
+      "other_partner_draws": 213,
+      "scores": {
+        "equation": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "first": {
+          "correct": 52,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "last": {
+          "correct": 70,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 172,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 21
+        },
+        "word-71": {
+          "correct": 192,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        }
+      },
+      "train_duplicates": [],
+      "width": 3
+    },
+    "twins": {
+      "base_draws": 35,
+      "digest": "65b71228b5c5594501f6b0f99f0e029d0312e43f60401a6e7eb64bdff0d5fc7e",
+      "n": 128,
+      "other_partner_draws": 263,
+      "scores": {
+        "equation": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 128
+        },
+        "first": {
+          "correct": 14,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "last": {
+          "correct": 18,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 128
+        },
+        "word-7": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 128
+        },
+        "word-71": {
+          "correct": 64,
+          "erased": 0,
+          "replaced": 0,
+          "ties": 128
+        }
+      },
+      "train_duplicates": [],
+      "width": 10
+    }
+  },
+  "torch": "2.11.0"
+}
