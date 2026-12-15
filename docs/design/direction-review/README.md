@@ -2,7 +2,7 @@
 
 **[接手前先看原问](ROADMAP-2026-12-12.zh.md#whole) · [这一步还值得做吗？](../../../AGENTS.md#when-to-continue)**　[几次已经发生的改判](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#return)里，有的该停，有的值得重查。下文按问题找证据，旧稿里的建议保留当时的判断。
 
-**[音乐与生生　声音怎样相成，人怎样创造美？](music/README.zh.md)**　[保留结尾，改变它的来路](music/README.zh.md#hearing) · [同一个音为何既连贯又不协和](music/README.zh.md#harmony) · [《Monk》里写进谱的起伏](music/MUSICIANS.zh.md#score) · [原来两条路停在哪里](music/README.zh.md#next)
+**[音乐与生生　声音怎样相成，人怎样创造美？](music/README.zh.md)**　[咏叹调回来时，谁变了](music/DIALOGUE-2026-12-16.zh.md#return) · [两声相合，为什么有时偏偏不能这样写](music/HARMONY.zh.md#compose) · [一段变化能显出哪些关系](music/INTERVALS.zh.md#join) · [另一人怎样接，改变了前一句](music/HARMONY.zh.md#reply) · [原来两条路停在哪里](music/README.zh.md#next)
 
 **[学得越好，后来的人还越能学吗？](learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](learning-history/README.zh.md) · [六次训练的中途与末次](learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](learning-history/WHICH-QUESTION.zh.md#notice)
 

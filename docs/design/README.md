@@ -1,6 +1,6 @@
 # 架构与演化设计档案 · Design & Architecture Dossiers
 
-**[音乐与生生　声音怎样相成，人怎样创造美？](direction-review/music/README.zh.md)**　[保留结尾，改变它的来路](direction-review/music/README.zh.md#hearing) · [同一个音为何既连贯又不协和](direction-review/music/README.zh.md#harmony) · [《Monk》里写进谱的起伏](direction-review/music/MUSICIANS.zh.md#score) · [原来两条路停在哪里](direction-review/music/README.zh.md#next)
+**[音乐与生生　声音怎样相成，人怎样创造美？](direction-review/music/README.zh.md)**　[咏叹调回来时，谁变了](direction-review/music/DIALOGUE-2026-12-16.zh.md#return) · [两声相合，为什么有时偏偏不能这样写](direction-review/music/HARMONY.zh.md#compose) · [一段变化能显出哪些关系](direction-review/music/INTERVALS.zh.md#join) · [另一人怎样接，改变了前一句](direction-review/music/HARMONY.zh.md#reply) · [原来两条路停在哪里](direction-review/music/README.zh.md#next)
 
 **[学得越好，后来的人还越能学吗？](direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
