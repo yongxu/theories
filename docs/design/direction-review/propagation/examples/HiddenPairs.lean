@@ -29,7 +29,7 @@ def seed (S : Sheet (euclidean 3)) : World where
   Space := E 3
   model := Model.fromSheet S (pulseWith 1) (S.strength flashes)
 
-theorem from_light : ∃ A : World, A.Pulse := by
+theorem lit_sheet : ∃ S, (seed S).Pulse := by
   have t : (euclidean 3).Three := Metric.of_rank (by simp [E])
   have z := t.spacetime
   obtain ⟨e,a,b,u⟩ := t
@@ -41,13 +41,17 @@ theorem from_light : ∃ A : World, A.Pulse := by
   have k := Model.actual p
   have m := Model.constant_shift p act
   rw [mul_one] at k m
-  refine ⟨seed S,z,k,m,⟨τ,o⟩,?_,S.pointAt (1/6) 1,i,S.l,S.ll,?_⟩
+  refine ⟨S,z,k,m,⟨τ,o⟩,?_,S.pointAt (1/6) 1,i,S.l,S.ll,?_⟩
   · intro x _
     exact ⟨S.k,S.a,S.strength flashes x,S.axes.beam,S.amplitude _ _⟩
   change 0 < stress (euclidean 3) (S.emitter (S.strength flashes) _) S.l S.l
   rw [S.energy,LinearMap.smul_apply,LinearMap.smul_apply,smul_eq_mul,flux_apply,
     show (euclidean 3).tensor S.k S.l = 1 from S.kl,one_mul,mul_one]
   exact sq_pos_of_ne_zero S.bright
+
+theorem from_light : ∃ A : World, A.Pulse := by
+  obtain ⟨S,d⟩ := lit_sheet
+  exact ⟨seed S,d⟩
 
 structure Alternative (n : ℕ) (Λ r : ℝ) : Prop where
   size : D.size = 4 + 2*n

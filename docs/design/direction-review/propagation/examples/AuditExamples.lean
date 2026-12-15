@@ -24,6 +24,7 @@ import OrderClock
 import SharedWindows
 import HiddenPairs
 import CompareObservers
+import AllReflections
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -95,5 +96,9 @@ run_cmd Audit.auditModules [
   `RoundCap, `CapConnection, `ExtraDirections, `SurfaceStress,
   `SplitFrame, `ResponseModel, `ExtraGeometry, `ExtraField,
   `ExtraPaths, `CommonSlice, `RepeatedPairs, `HiddenPairs,
-  `CompareObservers
+  `CompareObservers, `ConfinedMotion, `LiftedMotion, `ChargedLaunch,
+  `TiltRead, `SheetReady, `QuadraticGap, `LaunchJet,
+  `ScaledArrival, `RunningProbes, `ProbeSignal, `BounceTest,
+  `SharedProbes, `RadarRatio, `VelocityEcho, `TiltWitness,
+  `EchoCost, `AllReflections
 ]
