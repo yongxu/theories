@@ -16,6 +16,9 @@ export LEAN_PATH="$out" LEAN_NUM_THREADS=1
 for lib in "$deps"/.lake/packages/*/.lake/build/lib/lean; do
   if [[ -d "$lib" ]]; then export LEAN_PATH="$LEAN_PATH:$lib"; fi
 done
+src=$(cd ../docs/design/direction-review/inquiry-inheritance && pwd)
+lean -j1 -DwarningAsError=true -R "$src" -o "$out/Stake.olean" "$src/Stake.lean" >"$out/Stake.log" ||
+  { cat "$out/Stake.log" >&2; exit 1; }
 for module in Meta Arithmetic Unfolding Observation; do
   lean -j1 -R . -o "$out/Dao/Core/$module.olean" "Dao/Core/$module.lean"
 done

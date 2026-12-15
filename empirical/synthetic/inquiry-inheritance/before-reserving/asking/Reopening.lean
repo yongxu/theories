@@ -1,3 +1,5 @@
+import Stake
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Dao.Core.Observation
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.Ring.Abs
@@ -183,6 +185,85 @@ theorem stillPossible (w : Bool) (choose : List Bool → Bool) (n : Nat) :
   refine ⟨fun _ => true, fun _ => true, fun i => ?_⟩
   simp [paid]
 
+/-!
+Feedback when working, and the price of a usable handoff.
+
+An exact per-row receipt, unlike an end-of-day report, reveals the sign
+at any nonzero exposure. This models a feature of our accounting protocol.
+A common price for exposure bounds even an oracle that knows each mean.
+All means below are in tick units: μ = S*m. Divide sums by n*S².
+-/
+
+theorem tells (S a y z : ℤ) (hs : 0 < S) :
+    2*S*a*y-a^2 = 2*S*a*z-a^2 ↔ a = 0 ∨ y = z := by
+  rw [sub_left_inj, ← sub_eq_zero, ← mul_sub, mul_eq_zero, mul_eq_zero,
+    sub_eq_zero, mul_eq_zero]
+  simp [ne_of_gt hs]
+
+theorem opposite (μ a : ℚ) :
+    (2*μ*a-a^2) + (2*(-μ)*a-a^2) = -(2*a^2) := by ring
+
+def excess (S t μ : ℚ) : ℚ := max 0 (|μ|-t*S)
+def margin (S t μ : ℚ) : ℚ := (excess S t μ)^2 / (1+t)
+
+/-- Subtract a common price per unit of worst loss, then complete the
+square. No assumption that the sign or even the mean can be observed. -/
+theorem priced (S t μ a : ℚ) (ht : 0 ≤ t) :
+    2*μ*a-a^2 ≤ t*(2*S*|a|+a^2) + margin S t μ := by
+  have h : 0 < 1+t := by linarith
+  have h₁ : μ*a ≤ |μ| * |a| := by rw [← abs_mul]; exact le_abs_self _
+  have h₂ := mul_le_mul_of_nonneg_right
+    (show |μ|-t*S ≤ excess S t μ from le_max_right _ _) (abs_nonneg a)
+  have h₃ : 2*excess S t μ*|a| - (1+t)*|a|^2 ≤ margin S t μ := by
+    unfold margin
+    rw [le_div_iff₀ h]
+    linarith only [sq_nonneg (excess S t μ - (1+t)*|a|)]
+  rw [sq_abs] at h₃
+  linarith only [h₁, h₂, h₃]
+
+/-- The row bound is attained for a signed, continuously sized action
+whose magnitude is the positive excess divided by 1+t. -/
+theorem tight (S t μ a : ℚ) (ht : 0 ≤ t) (orient : μ*a = |μ| * |a|)
+    (size : (1+t)*|a| = excess S t μ) :
+    2*μ*a-a^2 = t*(2*S*|a|+a^2) + margin S t μ := by
+  have h : 0 < 1+t := by linarith
+  have e : excess S t μ * |a| = (|μ|-t*S)*|a| := by
+    rcases le_total 0 (|μ|-t*S) with plus|minus
+    · rw [excess, max_eq_right plus]
+    · rw [excess, max_eq_left minus] at size
+      have z := (mul_eq_zero.mp size).resolve_left (ne_of_gt h)
+      simp [z]
+  have value : margin S t μ = excess S t μ * |a| := by
+    unfold margin
+    rw [div_eq_iff (ne_of_gt h), ← size]
+    ring
+  rw [value, mul_assoc 2 μ a, orient, ← sq_abs a]
+  have scale := congrArg (fun x : ℚ => x*|a|) size
+  dsimp at scale
+  linarith only [e, scale]
+
+theorem free (S μ : ℚ) : margin S 0 μ = μ^2 := by
+  simp [margin, excess, sq_abs]
+
+theorem full (S μ : ℚ) (hm : |μ| ≤ S) : margin S 1 μ = 0 := by
+  simp [margin, excess, max_eq_left (sub_nonpos.mpr hm)]
+
+/-- Price the very same worst loss used by the integer solvency theorem,
+including the one-tick parity adjustment at settlement. -/
+theorem solvent {I : Type} [Fintype I] (S : ℕ) (hs : 0 < S) (t : ℚ) (ht : 0 ≤ t)
+    (μ : I → ℚ) (a : I → ℤ) (l r d e : ℤ)
+    (safe : Stake.kept S a l r d e) :
+    (∑ i, (2 * μ i * (a i:ℚ) - (a i:ℚ)^2)) ≤
+      t * (Stake.allowance S (min (l-d) (r-e)) : ℚ) + ∑ i, margin S t (μ i) := by
+  have budget : (∑ i, (2*(S:ℚ)*|(a i:ℚ)| + (a i:ℚ)^2)) ≤
+      (Stake.allowance S (min (l-d) (r-e)) : ℚ) := by
+    have h := (Stake.pair_iff S hs a l r d e).mp safe
+    unfold Stake.exposure at h
+    exact_mod_cast h
+  apply le_trans _ (add_le_add_left (mul_le_mul_of_nonneg_left budget ht) _)
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun i _ => priced S t (μ i) (a i) ht
+
 end Reopening
 
 #print axioms Reopening.noLoss
@@ -199,3 +280,10 @@ end Reopening
 #print axioms Reopening.recover
 #print axioms Reopening.fromFailure
 #print axioms Reopening.stillPossible
+#print axioms Reopening.tells
+#print axioms Reopening.opposite
+#print axioms Reopening.priced
+#print axioms Reopening.tight
+#print axioms Reopening.free
+#print axioms Reopening.full
+#print axioms Reopening.solvent
