@@ -19,6 +19,7 @@ import DarkPair
 import TiltedSmooth
 import TiltedStation
 import FluxClock
+import GenericClock
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -79,5 +80,6 @@ run_cmd Audit.auditModules [
   `KernelScale, `TiltedOriginal, `TiltedKernel, `TiltedPair,
   `TiltedRecord, `RestView, `ObserverFlux, `FluxReading,
   `FluxBound, `RayTest, `StressTrace, `FixedScale,
-  `FluxClock, `TiltedDetector, `TiltedStation
+  `FluxClock, `TiltedDetector, `TiltedStation, `SheetTimeAxis,
+  `SheetTimeRates, `SheetTime, `GenericClock
 ]
