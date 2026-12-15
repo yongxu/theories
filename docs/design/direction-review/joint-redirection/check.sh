@@ -22,6 +22,7 @@ compile() {
   done
 }
 compile "$review" ProofAudit
+compile "$review/organizing-action" Responses
 compile "$review/causal-order" OrderBasis Presentation Reconstruction Exchange Identity Reachable Availability
 compile "$review/causal-order/formation" Assembly Substitution FirstUse Offers Material Requirements Reuse
 compile "$review/causal-order/formation" FiniteChoice Network Wiring Catalogue OpenInputs Transfer \
@@ -222,7 +223,7 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   FormationAtTheFork FromTheSameFour TwoActualWithdrawals AnImmediateReply
   WhatTheOrderCosts WaitingForTheAlarm AskingOnChange RequestInContext
   NoSpecialTiming WhoIsAsking WhenTheyAsk ConservedMenu WhatMayStillBegin
-  SignalRestriction WithOnlyOldMarks)
+  SignalRestriction WithOnlyOldMarks InvitationTests WhatTheRosterForgets)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
