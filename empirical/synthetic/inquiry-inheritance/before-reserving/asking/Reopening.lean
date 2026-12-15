@@ -296,6 +296,40 @@ theorem sameHistory (S : ℤ) (hs : 0 < S) (choose : ℕ → List ℤ → ℤ) (
       rw [← previous]
       exact (tells _ _ _ _ hs).mpr (same n (Nat.lt_succ_self _))
 
+/-- A later reader asks for the entire book that a different policy
+would have generated. Public inputs and policies stay fixed, each
+policy responding to its own previous postings. The possible signs
+admit every single-coordinate reversal. -/
+theorem canReplay (S : ℤ) (hs : 0 < S) (actual other : ℕ → List ℤ → ℤ)
+    (y : ℕ → ℤ) (n : ℕ) (nonzero : ∀ i, i < n → y i ≠ 0) :
+    (∀ z : ℕ → ℤ, (∀ i, z i = y i ∨ z i = -(y i)) →
+      journal S actual y n = journal S actual z n →
+      journal S other y n = journal S other z n) ↔
+    ∀ i, i < n → actual i (journal S actual y i) = 0 →
+      other i (journal S other y i) = 0 := by
+  constructor
+  · intro reconstruct i hi silent
+    let z := fun j => if j = i then -(y j) else y j
+    have flipsOne : ∀ j, z j = y j ∨ z j = -(y j) := by
+      intro j
+      by_cases h : j = i <;> simp [z, h]
+    have same : journal S actual y n = journal S actual z n := by
+      rw [sameHistory S hs]
+      intro j _
+      by_cases h : j = i
+      · exact .inl (h.symm ▸ silent)
+      exact .inr (by simp [z, h])
+    have changed : y i ≠ z i := by
+      simp only [z, if_pos rfl]
+      intro e
+      exact nonzero i hi (by omega)
+    exact ((sameHistory S hs other y z n).mp (reconstruct z flipsOne same) i hi).resolve_right
+      changed
+  · intro covers z _ same
+    rw [sameHistory S hs] at same ⊢
+    intro i hi
+    exact (same i hi).imp_left (covers i hi)
+
 /-- If two alternatives give opposite advice whenever a sign differs,
 taking their arithmetic mean erases precisely those observations.
 This example is conditional. A noisy physical change need not occur
@@ -380,6 +414,7 @@ end Reopening
 #print axioms Reopening.full
 #print axioms Reopening.solvent
 #print axioms Reopening.sameHistory
+#print axioms Reopening.canReplay
 #print axioms Reopening.middle
 #print axioms Reopening.commonAction
 #print axioms Reopening.tilt
