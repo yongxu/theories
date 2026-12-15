@@ -77,18 +77,20 @@ theorem missed {b : Nat} (early : earlierBetter d) (miss : ¬drawsFrom q p) :
     things that are never offered on the recorded path. Give a common
     bonus to waiting and to every recorded prize. It exceeds the maximum
     total score, before the bonus, of any plan of this length. -/
-theorem extend (early : earlierBetter d) {u : Option X → Nat} {m : Nat}
-    (bound : ∀ a, u a ≤ m) (win : winsInside d u ls p) :
-    ∃ w, robust d w ls p := by
+theorem restrictToTaken (early : earlierBetter d) {u : Option X → Nat} {m : Nat}
+    (bound : ∀ a, u a ≤ m) (p : Plan X)
+    (can : Plan X → Prop)
+    (win : ∀ q, q.length = p.length → can q → q ≠ p → drawsFrom q p →
+      total d u q < total d u p) :
+    ∃ w, ∀ q, q.length = p.length → can q → q ≠ p → total d w q < total d w p := by
   let b := p.length * (d p.length * m) + 1
   refine ⟨sumAt u (keep p b),?_⟩
-  intro q pos ne
-  have len := pos.2.1
+  intro q len pos ne
   have self : drawsFrom p p := fun _ h => h
   rw [distribute,distribute,covers d self]
   by_cases ok : drawsFrom q p
   · rw [covers d ok,len]
-    have := win q pos ne ok
+    have := win q len pos ne ok
     omega
   have fee := missed (b := b) early ok
   have small : total d u q < b := by
@@ -97,6 +99,12 @@ theorem extend (early : earlierBetter d) {u : Option X → Nat} {m : Nat}
     exact Nat.lt_succ_of_le le
   rw [len] at fee
   omega
+
+theorem extend (early : earlierBetter d) {u : Option X → Nat} {m : Nat}
+    (bound : ∀ a, u a ≤ m) (win : winsInside d u ls p) :
+    ∃ w, robust d w ls p := by
+  obtain ⟨w,top⟩ := restrictToTaken early bound p (possible ls p) (fun q _ => win q)
+  exact ⟨w,fun q h => top q h.2.1 h⟩
 
 omit [DecidableEq X] in
 theorem all_iff (early : earlierBetter d) (ok : feasible ls p) :
