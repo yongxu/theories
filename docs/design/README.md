@@ -2,6 +2,8 @@
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
 
+[繁荣、智能与跨尺度共同成长](direction-review/FLOURISHING-2026-12-15.zh.md) · 2026-12-15 · [原问与回答](direction-review/FLOURISHING-DIALOGUE-2026-12-15.zh.md) · 从谁能取得配对的经历，追到学到的做法怎样改变下一次相遇。
+
 [不同的价值，怎样一起决定一件事？](direction-review/commensurability/README.zh.md) · 2026-12-15 · [对话全文](direction-review/VALUE-DIALOGUE-2026-12-15.zh.md) · 从共同行动到固定换算率，检验成组比较、候选名单和消息时刻各自的作用。 · [从变化关系推到能否兼顾、怎样维持](direction-review/commensurability/from-change/README.zh.md) · [无我、历史与当下的取舍](direction-review/commensurability/from-change/FLOW.zh.md)
 
 [换了动作，为什么还能接着写同一句话？](direction-review/organizing-action/README.md) · 2026-12-15 · [从原来的跨尺度证明到应答的替换判据](direction-review/organizing-action/PROOFS.zh.md#words)，再查从内部和从出口各能辨出什么。[写后才想到要问，先前要留下多少？](direction-review/organizing-action/FUTURES.md#record)
