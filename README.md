@@ -6,6 +6,8 @@
 
 [一次变化，为谁留下了哪些还能走的路？](docs/design/direction-review/continuation/README.zh.md) · [研究入口与整图](docs/design/direction-review/README.md) · [开工与验收](docs/design/direction-review/ROADMAP-2026-12-12.zh.md) · [Earlier results by question](docs/design/direction-review/CONTINUITY.zh.md) · [Lean mathematics](formal/README.md) · [Wen](wen/bridges/README.md) · [Open Mirror](mirror/README.md) · [Experiments and defeats](empirical/TESTS.md)
 
+[What can a restored roster hide?](docs/design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) Three repairs bring back the same participants. Only one leaves a way for a particular missing participant to return through locally available invitations. The proof turns on who supplies the next pairing.
+
 **[Start with what has yet to form.](AGENTS.md#generation)** Two patterns on an infinite line look identical through a central window forever. Remove the same event in each. One recovers everywhere on the next tick. The other loses its centre permanently. [The local rule](formal/Dao/Core/LocalRegeneration.lean) produces both outcomes. [The general criterion](formal/Dao/Core/Continuation.lean) tells us when a description survives a change in permitted questions and operations.
 
 Which sites now carry information we cannot afford to lose? Allow independent erasures anywhere. Even if every other site reports its surviving value, [one particular site](formal/Dao/Core/RepairEvidence.lean#L301) becomes indispensable on alternate ticks in one pattern and never in the other. Here we ask whether the next update will restore the whole field.

@@ -198,6 +198,6 @@ for n in (2, 3, 4):
 <a id="scope"></a>
 ## 证据范围与复查
 
-本报告以本地 `main` 的 `6903411f80` 和本次对话为基线，选读了直接相关的证明、程序、预注册结果与败例。两份尚未计入该基线的研究也值得下一步接入。用 `git show c3819d4e90:docs/design/direction-review/formed-dependence/surroundings/README.zh.md` 看一段关系消失前怎样促成后来的辨认，用 `git show a03b7a5165:docs/design/direction-review/joint-redirection/WILL-ANYONE-ASK.zh.md` 看撤去发起提示后的追问。后者列的是待检验设想。
+本报告以本地 `main` 的 `6903411f80` 和本次对话为基线，选读了直接相关的证明、程序、预注册结果与败例。后来汇入的两份研究可以直接对照。[一段关系怎样促成后来的辨认](formed-dependence/surroundings/README.zh.md)保留了视野外的反例。[撤去发起提示](joint-redirection/WILL-ANYONE-ASK.zh.md)列的是待检验设想。[从同一份名单追到后来能不能相遇](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test)则在一个具体分叉上核对了两种试法。
 
 旧实验还可用 `git show archive/v1-final:experiments/human-ai-colearning-lab/RESULTS.md` 核对。六项预注册判断有两项失败，尤其抽掉外部多样性后，盲区恢复仍高于事先估计。该程序模拟了人和 AI，不能当作真人学习的证据。[原有全图盘点](FULL-MAP-2026-12-14.zh.md)保留各段工作的边界。本次新增的是研究建议、第三节的纸面推导与有限枚举。没有重新训练模型、重跑旧实验或重编 Lean，也没有据此宣布全图完成。

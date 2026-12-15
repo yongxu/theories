@@ -2,6 +2,8 @@
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
 
+[名单恢复了，下一次相遇还可能吗？](direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md) · 2026-12-15 · [应答与生成的共同检验](direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [因果、认知、时间、行动、价值和生成的边界](direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds)
+
 [繁荣、智能与跨尺度共同成长](direction-review/FLOURISHING-2026-12-15.zh.md) · 2026-12-15 · [原问与回答](direction-review/FLOURISHING-DIALOGUE-2026-12-15.zh.md) · 从谁能取得配对的经历，追到学到的做法怎样改变下一次相遇。
 
 [不同的价值，怎样一起决定一件事？](direction-review/commensurability/README.zh.md) · 2026-12-15 · [对话全文](direction-review/VALUE-DIALOGUE-2026-12-15.zh.md) · 从共同行动到固定换算率，检验成组比较、候选名单和消息时刻各自的作用。 · [从变化关系推到能否兼顾、怎样维持](direction-review/commensurability/from-change/README.zh.md) · [无我、历史与当下的取舍](direction-review/commensurability/from-change/FLOW.zh.md)
