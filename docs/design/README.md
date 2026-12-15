@@ -1,6 +1,6 @@
 # 架构与演化设计档案 · Design & Architecture Dossiers
 
-**[音乐与生生　两声相遇之后，下一声从哪里来？](direction-review/music/README.zh.md)**　[Ren 的原问与两条路](direction-review/music/DIALOGUE-2026-12-15.zh.md#two) · [提早收音，哪一对留下的能量更多？](direction-review/music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](direction-review/music/MUSICIANS.zh.md#score)
+**[音乐与生生　两声相遇之后，下一声从哪里来？](direction-review/music/README.zh.md)**　[Ren 的原问与两条路](direction-review/music/DIALOGUE-2026-12-15.zh.md#two) · [合奏停下以后，下一次由谁开始？](direction-review/music/AFTER.zh.md) · [提早收音，哪一对留下的能量更多？](direction-review/music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](direction-review/music/MUSICIANS.zh.md#score)
 
 **[学得越好，后来的人还越能学吗？](direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
