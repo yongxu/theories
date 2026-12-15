@@ -6,6 +6,8 @@
 
 [名单恢复了，下一次相遇还可能吗？](direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md) · 2026-12-15 · [应答与生成的共同检验](direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [因果、认知、时间、行动、价值和生成的边界](direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds)
 
+[一次交接怎样改变下一次学习](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md) · 2026-12-15 · [原检验与失败](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#learning) · [另取起点复验](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#repeat) · [延付邮资的证明与代价](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost)
+
 [繁荣、智能与跨尺度共同成长](direction-review/FLOURISHING-2026-12-15.zh.md) · 2026-12-15 · [原问与回答](direction-review/FLOURISHING-DIALOGUE-2026-12-15.zh.md) · 从谁能取得配对的经历，追到学到的做法怎样改变下一次相遇。[排班、传递与纠错的证明和反例](direction-review/flourishing/README.zh.md) · [亲手换一次决定](direction-review/flourishing/index.html)
 
 [不同的价值，怎样一起决定一件事？](direction-review/commensurability/README.zh.md) · 2026-12-15 · [对话全文](direction-review/VALUE-DIALOGUE-2026-12-15.zh.md) · 从共同行动到固定换算率，检验成组比较、候选名单和消息时刻各自的作用。 · [从变化关系推到能否兼顾、怎样维持](direction-review/commensurability/from-change/README.zh.md) · [无我、历史与当下的取舍](direction-review/commensurability/from-change/FLOW.zh.md)

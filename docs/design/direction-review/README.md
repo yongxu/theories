@@ -4,6 +4,8 @@
 
 **[名单恢复了，下一次相遇还可能吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)**　三种立即补救都找回了 X，只有一种还容许 z 回来。[同一段经历上的证明](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [六个问题](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds) · [把 64 对学习记录重新对齐](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs) · [当事人来得及分清吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#next)
 
+[回信送到了，能知道后来者遇到了什么吗？](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md)　[一封成功的回信怎样改变寄给 33 对的内容](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#one) · [同一份成绩下的停用与保留](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#same-letter)
+
 **[繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](FLOURISHING-2026-12-15.zh.md)**　[Ren 确认的方向与回答全文](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [每人只能去两处，怎样既走得广又能彼此读懂？](FLOURISHING-2026-12-15.zh.md#bound) · [让学到的做法改变下一次谁能相遇](FLOURISHING-2026-12-15.zh.md#next)
 
 [他们学会以后，谁还来得及纠正他们？](flourishing/README.zh.md)　只许采信或拒信时，保住两人的相遇要预知未来。谁可以一起改路，事情就不同。[证明](flourishing/README.zh.md#proof) · [失败与反例](flourishing/README.zh.md#evidence) · [离线实验](flourishing/index.html)
