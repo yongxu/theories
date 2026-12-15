@@ -54,6 +54,23 @@ theorem Reserve.requires (h : Reserve H a b q s r k) {x : S} {e : E}
   · exact H.down x h.cost hxk
   · exact (AddsOne.ready (H := H) (e := k) hadd).2 r h.cost
 
+/-- After `b` has occurred at `w`, taking the repair step `r` from `w` to `j` transitions from
+`access H k w b` failing to `k` being immediately available at `j`. -/
+theorem Reserve.reopens (h : Reserve H a b q s r k) {w j : S}
+    (chosen : H.seen w b) (fix : AddsOne H r w j) :
+    ¬ access H k w b ∧ Available H k j := by
+  have hclosed : ¬ access H k w b := fun hacc => fix.2.1 (h.requires hacc)
+  have hjb : H.seen j b := (fix.seen b).mpr (Or.inl chosen)
+  have hnj : ¬ H.seen j k := by
+    intro hjk
+    rcases (fix.seen k).mp hjk with hwk | hEq
+    · exact hclosed (Or.inl hwk)
+    · exact H.net.precIrrefl r (hEq ▸ h.cost)
+  refine ⟨hclosed, h.readyK j ⟨hnj, fun p hp => ?_⟩⟩
+  rcases h.other p hp with rfl | ⟨hpb, _⟩
+  · exact fix.2.2
+  · exact H.down j hpb hjb
+
 /-- Once `r` has occurred, any previously committed action in `{a, b}` is either currently wanted
 or has all causal prerequisites of `k` satisfied, making `access H k` hold via `readyK`. -/
 theorem Reserve.paid (h : Reserve H a b q s r k) {x : S} (hr : H.seen x r) :

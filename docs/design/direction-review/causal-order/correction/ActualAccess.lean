@@ -1,5 +1,6 @@
 import ExtraOpening
 import CorrectionPath
+import UnspentWindow
 
 /-!
 # ActualAccess: End-to-End Post-Hoc Reopening of Downstream Access in `B.grow.model`
@@ -10,9 +11,9 @@ the isolated repair source `fixup T`:
 - `Backup` abbreviates a single anonymous local-feedback `Joint` controller governing
   `{first, second}` and `{fixup T}` for `disputed B.grow.model (.inr report) (.inr review)` and
   `access B.grow.model (job T)`.
-- `Background.clear` constructs a `fixup T`-unspent state where both `first` and `second` are
-  available and both `report` and `review` have occurred, by excising `fixup T` and its strict
-  successors from `B.grow.openPair.together`.
+- `Background.before_repair` verifies the past-direction condition `BeforeRepair` for `fixup T`,
+  and `Background.clear` obtains a `fixup T`-unspent state where both `first` and `second` are
+  available and both `report` and `review` have occurred via `OpenPair.unspent_iff`.
 - `Background.corrected` derives an end-to-end `Corrected` path for any `Backup` controller.
 - `Background.response_needs` concludes that any `Backup` controller must separate `report` and
   `review` by anonymous feed view (`I.view (.inr report) ≠ I.view (.inr review)`) and must have a
@@ -53,44 +54,21 @@ private theorem fixup_not_prec_end (B : Background T) (t : EndPoint) :
   · exact hnl B.d h
   · exact hnl B.u h
 
+/-- `fixup T` satisfies the past-direction `BeforeRepair` condition relative to `first`, `second`,
+`report`, and `review` in `B.grow.model`. -/
+theorem Background.before_repair (B : Background T) :
+    BeforeRepair B.grow.model (.inr first) (.inr second) (.inr report) (.inr review) (fixup T) :=
+  ⟨fixup_not_prec_end B first, fixup_not_prec_end B second,
+    (by intro h; cases h), fixup_not_prec_end B report,
+    (by intro h; cases h), fixup_not_prec_end B review⟩
+
 /-- Without assuming cleanliness, `B.grow.model` admits a `fixup T`-unspent state where both
 `first` and `second` remain available and both `report` and `review` have occurred. -/
 theorem Background.clear (B : Background T) :
     ∃ l, Both B.grow.model (.inr first) (.inr second) l ∧
       B.grow.model.seen l (.inr report) ∧ B.grow.model.seen l (.inr review) ∧
-      Unspent B.grow.model (fun d => d = fixup T) l := by
-  rcases B.grow.openPair.together with ⟨w, ⟨haw, hbw⟩, hwq, hws⟩
-  let U : Node (Plus T) → Prop := fun d =>
-    B.grow.model.seen w d ∧ d ≠ fixup T ∧ ¬B.grow.model.net.prec (fixup T) d
-  have hsub : ∀ d, U d → B.grow.model.seen w d := fun _ hd => hd.1
-  have hdown : Down B.grow.model.net U := by
-    intro p q hpq hq
-    refine ⟨B.grow.model.down w hpq hq.1, ?_, ?_⟩
-    · intro hp
-      subst hp
-      exact hq.2.2 hpq
-    · intro hfp
-      exact hq.2.2 (B.grow.model.net.precTrans hfp hpq)
-  rcases B.grow.model.realize w U hsub hdown with ⟨l, hl⟩
-  have hlw : B.grow.world.Reach l w :=
-    (B.grow.model.reach_iff l w).mpr fun d hd => ((hl d).mp hd).1
-  have hav : ∀ t : EndPoint,
-      Available B.grow.model (.inr t) w → Available B.grow.model (.inr t) l := by
-    intro t htw
-    rcases htw with ⟨wt, hwt⟩
-    have hadd : AddsOne B.grow.model (.inr t) w wt := hwt
-    have hrt : Ready B.grow.model.net (B.grow.model.seen l) (.inr t) := by
-      refine ⟨fun hlt => hadd.2.1 ((hl (.inr t)).mp hlt).1, fun d hdt => (hl d).mpr ?_⟩
-      exact ⟨hadd.ready.2 d hdt,
-        fun hEq => fixup_not_prec_end B t (hEq ▸ hdt),
-        fun hfd => fixup_not_prec_end B t (B.grow.model.net.precTrans hfd hdt)⟩
-    exact (available_iff hrt).mpr
-      ⟨wt, hlw.trans (Reach.ofStep hadd.1),
-        (B.grow.model.seen_iff_reach_origin wt (.inr t)).mp hadd.2.2⟩
-  exact ⟨l, ⟨hav first haw, hav second hbw⟩,
-    (hl (.inr report)).mpr ⟨hwq, (by intro h; cases h), fixup_not_prec_end B report⟩,
-    (hl (.inr review)).mpr ⟨hws, (by intro h; cases h), fixup_not_prec_end B review⟩,
-    fun d hld => ((hl d).mp hld).2.1⟩
+      Unspent B.grow.model (fun d => d = fixup T) l :=
+  (B.grow.openPair.unspent_iff (fixup T)).mpr B.before_repair
 
 /-- Every `Backup` controller over `B.grow.model` exhibits a complete end-to-end `Corrected` path. -/
 theorem Background.corrected (B : Background T) {I : Feed B.grow.model}

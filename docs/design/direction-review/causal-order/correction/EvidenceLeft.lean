@@ -36,14 +36,14 @@ variable {T M : Type u} {B : Background T} {gate : Cut B.grow → Node (Plus T) 
 def archive (B : Background T) (v : Node (Plus T) → M) (a : Cut B.grow) : M → Prop :=
   notice (outputs B.grow.model) (record B.grow.model v a) (fixup T)
 
-private theorem archive_emit {d : Node (Plus T)} {a b : Cut B.grow} {v : Node (Plus T) → M}
+theorem archive_emit {d : Node (Plus T)} {a b : Cut B.grow} {v : Node (Plus T) → M}
     (hab : AddsOne B.grow.model d a b) (hout : outputs B.grow.model d (fixup T)) (m : M) :
     archive B v b m ↔ archive B v a m ∨ v d = m := by
   have hstep := notice_add (C := outputs B.grow.model) (v := v) (r := fixup T) hab m
   exact ⟨fun hb => (hstep.mp hb).elim Or.inl (fun hd => Or.inr hd.2),
          fun ha => hstep.mpr (ha.elim Or.inl (fun heq => Or.inr ⟨hout, heq⟩))⟩
 
-private theorem archive_silent {d : Node (Plus T)} {a b : Cut B.grow} {v : Node (Plus T) → M}
+theorem archive_silent {d : Node (Plus T)} {a b : Cut B.grow} {v : Node (Plus T) → M}
     (hab : AddsOne B.grow.model d a b) (hnout : ¬outputs B.grow.model d (fixup T)) (m : M) :
     archive B v b m ↔ archive B v a m := by
   have hstep := notice_add (C := outputs B.grow.model) (v := v) (r := fixup T) hab m

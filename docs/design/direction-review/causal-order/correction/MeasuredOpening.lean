@@ -57,20 +57,7 @@ theorem Background.delivery (B : Background T) {I : Feed B.grow.model}
   rcases B.corrected run with
     ⟨x, y, v, z, i, w, u, d, j, _, turn, race, hnotfix, hd, hdw, hgw, _, _, _, _, _, _, _, _⟩
   subst hd
-  have hwb : H.seen w (.inr second) := race.possible.2.2
-  have hnwj : ¬ H.seen w (job T) := fun h => hnotfix (Or.inl h)
-  have hjb : H.seen j (.inr second) := (hdw.seen (.inr second)).mpr (Or.inl hwb)
-  have hnj : ¬ H.seen j (job T) := by
-    intro hjj
-    rcases (hdw.seen (job T)).mp hjj with hwj | hEq
-    · exact hnwj hwj
-    · cases hEq
-  have hready : Ready H.net (H.seen j) (job T) := by
-    refine ⟨hnj, fun p hp => ?_⟩
-    rcases B.reserve.other p hp with rfl | ⟨hpb, _⟩
-    · exact hdw.2.2
-    · exact H.down j hpb hjb
-  rcases B.reserve.readyK j hready with ⟨l, hjl⟩
+  rcases (B.reserve.reopens race.possible.2.2 hdw).2 with ⟨l, hjl⟩
   have hgj : gate j (job T) :=
     run.free j (job T) (by rintro (h | h) <;> cases h) (by intro h; cases h)
   have hgl : (gated H gate).Reach B.grow.world.root l :=

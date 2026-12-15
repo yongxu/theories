@@ -1,6 +1,6 @@
 # 哪些过去必须记住？怎样从局部变化认出一步？
 
-[先从组合本身推区别](../formation/README.zh.md#start) · [从一步到事件和换序](../../CAUSAL-UNFOLDING-2026-12-14.zh.md#start) · [有限检验、可能与能保证](ANSWERS.zh.md#finite) · [能否凭读数选出行动](ANSWERS.zh.md#act) · [还要保住换序时](QUOTIENTS.zh.md#steps) · [完整历史树](QUOTIENTS.zh.md#tree)
+[先从组合本身推区别](../formation/README.zh.md#start) · [从一步到事件和换序](../../CAUSAL-UNFOLDING-2026-12-14.zh.md#start) · [有限检验、可能与能保证](ANSWERS.zh.md#finite) · [能否凭读数选出行动](ANSWERS.zh.md#act) · [还要保住换序时](QUOTIENTS.zh.md#steps) · [完整历史树](QUOTIENTS.zh.md#tree) · [从事件到在线纠错](../correction/README.zh.md#start)
 
 <a id="start"></a>
 把两段经历记成同一个状态，究竟会答错哪一个问题？把一条边删去，又会漏掉哪一种后果？

@@ -77,7 +77,7 @@ private theorem signalAlarm_iff {v : E → M} (reports : Legible H C v a b q s r
 
 /-- While `r` is available, `r` is unseen so `access H k` cannot hold; failure of `Settled`
 therefore reduces to having taken `a` under `disputed` or `b` under `¬disputed`. -/
-private theorem not_settled_iff (h : Reserve H a b q s r k) {x : S} (hav : Available H r x) :
+theorem Reserve.not_settled_iff (h : Reserve H a b q s r k) {x : S} (hav : Available H r x) :
     ¬Settled H (EitherAct a b) (wanted a b (disputed H q s)) (access H k) x ↔
       (H.seen x a ∧ disputed H q s x) ∨ (H.seen x b ∧ ¬disputed H q s x) := by
   rcases hav with ⟨_, _, hnxr, _⟩
@@ -132,7 +132,7 @@ private theorem signalGate_service {v : E → M} (h : Reserve H a b q s r k)
     (reports : Legible H C v a b q s r) (x : S) (hav : Available H r x) :
     signalGate H C v a b q s r x r ↔
       ¬Settled H (EitherAct a b) (wanted a b (disputed H q s)) (access H k) x := by
-  rw [not_settled_iff h hav]
+  rw [Reserve.not_settled_iff h hav]
   have halarm := signalAlarm_iff reports (Or.inr rfl) hav
   have ha := reports.acts x hav a (Or.inl rfl)
   have hb := reports.acts x hav b (Or.inr rfl)
