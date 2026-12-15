@@ -3,6 +3,7 @@ import Opportunity
 import Readback
 import Certificate
 import Coordinates
+import Advice
 
 #print axioms Asked.sameLog
 #print axioms Asked.determined
@@ -20,3 +21,7 @@ import Coordinates
 #print axioms Asked.Readback.readIff
 #print axioms Asked.Certificate.certified
 #print axioms Asked.Coordinates.exact
+#print axioms Asked.Advice.pair
+#print axioms Asked.Advice.unequal
+#print axioms Asked.Advice.constantReach
+#print axioms Asked.Advice.selection

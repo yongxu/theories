@@ -53,6 +53,6 @@
 <a id="verification"></a>
 ## 核验的范围
 
-在本目录用 `sh check.sh`。只构建所需观察模块，再逐个编译此目录的 Lean 文件，检查 [16 条定理的公理依赖](Check.lean)。另三份证明是[什么样的改动可以逆转](Readback.lean)、[有误差时如何保证符号](Certificate.lean)、[哪些变换能保住所有选题次序](Coordinates.lean)，见[实算和推导](../readback/README.zh.md)。
+在本目录用 `sh check.sh`。只构建所需观察模块，再逐个编译此目录的 Lean 文件，检查 [20 条定理的公理依赖](Check.lean)。另四份证明分别处理[什么样的改动可以逆转](Readback.lean)、[有误差时如何保证符号](Certificate.lean)、[哪些变换能保住所有选题次序](Coordinates.lean)、[试做的信号和送达偏差](Advice.lean)，见[实算和推导](../readback/README.zh.md)。
 
 Lean 检查的是陈述内的推导。[Python 复核](../README.zh.md#replay)检查具体题、数值、权重、费用和决策。二者之间的对应可沿上文逐项核查。没有将这里的协议、数据生成器或训练轨迹整体形式化。
