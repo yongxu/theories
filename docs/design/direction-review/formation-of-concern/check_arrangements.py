@@ -156,10 +156,19 @@ def run(trace=False):
         return (l + (remaining,), l + ask + (remaining,), r, r + ask), features(base | {z}, remaining)
 
     all_probes = {q: probes(q) for q in q0 + q1}
+    # Include the actual test records only as an in-sample positive control.
     groups.append(groups[-1] + [s for seqs, _ in all_probes.values() for s in seqs])
     questions.append(q0 + q1)
-    print("Entries: distinct tested classes constrained / encountered, unresolved pairs / pairs")
+    print("Entries: historical classes / union with query classes; covered / queried; unresolved pairs / pairs")
     print("A counterfactual changes (A wait, A ask, B wait, B ask) from 1001 to 1101.")
+    # Exploratory test from the earlier stock, before either family starts.
+    # This is another prediction of the old generator, not new empirical data.
+    extra = ((sites[1], sites[6]),) * 2
+    assert len(stock) == 8 and u not in stock
+    assert observation(extra)[0][-1] == (True, stock)
+    titles.insert(-1, "earlier-single-probe")
+    groups.insert(-1, groups[-2] + [extra])
+    questions.insert(-1, q0+q1)
     for title, histories, cases in zip(titles, groups, questions, strict=True):
         histories = sorted(set(histories))
         print(title, "unique supplied scripts", len(histories))
@@ -172,6 +181,7 @@ def run(trace=False):
             tested = Counter(all_probes[q][1][j] for q in cases)
             missing = tested.keys() - fixed
             print(" ", name, f"{len(fixed)}/{len(fixed | tested.keys())}",
+                  f"{len(fixed & tested.keys())}/{len(tested)}",
                   f"{sum(tested[v] for v in missing)}/{len(cases)}",
                   "free tested classes", *(short(v) for v in sorted(missing)))
             if trace:
