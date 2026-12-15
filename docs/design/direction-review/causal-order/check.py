@@ -1,4 +1,4 @@
-"""Compile and audit pure causal-order Lean modules (and optional labeled/history/formation layers)."""
+"""Compile and audit pure causal-order Lean modules (and optional labeled/history/formation/correction layers)."""
 from collections.abc import Mapping
 from pathlib import Path
 import argparse
@@ -14,6 +14,7 @@ REVISABLE_DIR = REVIEW_DIR / "revisable-learning"
 LABELED_DIR = HERE / "labeled"
 HISTORY_DIR = HERE / "history"
 FORMATION_DIR = HERE / "formation"
+CORRECTION_DIR = HERE / "correction"
 
 CORE_BASE = ("Dao.Core.CausalPosetAndFeedback",)
 CORE_LABELS = ("Dao.Core.Unfolding",)
@@ -139,6 +140,113 @@ FORMATION = (
     *FORMATION_JOINT, *FORMATION_LOCAL, *FORMATION_BRIDGES,
 )
 
+CORRECTION_FORMATION_IMPORTS = {
+    "Assembly": (),
+    "Network": ("Assembly",),
+    "Fold": FORMATION_LOCAL_IMPORTS["Fold"],
+    "Wiring": ("Network",),
+    "WiringIdentity": ("Wiring",),
+    "Catalogue": ("Wiring",),
+    "OpenInputs": ("Network",),
+    "Transfer": ("Catalogue", "OpenInputs"),
+    "FinitePart": FORMATION_LOCAL_IMPORTS["FinitePart"],
+}
+CORRECTION_IMPORTS = {
+    "CausalMessages": ("Presentation", "Network", "Fold"),
+    "ExpandHistory": ("Identity",),
+    "FiniteMessages": ("CausalMessages",),
+    "FixedPast": ("FinitePart",),
+    "RepairExecution": ("Presentation",),
+    "RequestWindow": ("RepairExecution", "Identity", "Availability"),
+    "RequiredMoves": ("RepairExecution", "CausalMessages"),
+    "AfterSwitch": ("FixedPast",),
+    "AnonymousMessages": ("FiniteMessages", "BranchingWindow"),
+    "CausalHeight": ("CausalMessages",),
+    "ChangingThePast": ("AfterSwitch",),
+    "EvidenceOrder": ("RequestWindow",),
+    "FiniteStage": ("RepairExecution",),
+    "HeightAndMessages": ("AnonymousMessages", "CausalHeight", "RepairExecution"),
+    "LiveMessages": ("AnonymousMessages", "RequestWindow"),
+    "OfferedProfiles": ("AnonymousMessages", "RequestWindow"),
+    "Opportunity": ("RequestWindow",),
+    "PreserveInputs": ("AnonymousMessages",),
+    "ReactiveControl": ("RequestWindow",),
+    "RepairTarget": ("RequiredMoves",),
+    "SourceSwitch": ("LiveMessages",),
+    "UncertainRead": ("ReactiveControl",),
+    "AnonymousBound": ("AnonymousMessages",),
+    "FrozenMessages": ("LiveMessages", "RepairTarget"),
+    "LocalFeedback": ("LiveMessages", "ReactiveControl"),
+    "Reopen": ("RequestWindow", "RepairTarget"),
+    "RetainedRecord": ("SourceSwitch", "HeightAndMessages"),
+    "RightToCorrect": ("Reopen",),
+    "RobustControl": ("UncertainRead",),
+    "EchoTest": ("FrozenMessages",),
+    "ExclusiveChoice": ("LocalFeedback",),
+    "FeedbackExecution": ("LocalFeedback",),
+    "FiniteFeedback": ("AnonymousBound", "LocalFeedback"),
+    "LongCommitment": ("ExclusiveChoice",),
+    "OneRecovery": ("LongCommitment",),
+    "PairedActions": ("ExclusiveChoice",),
+    "Prevention": ("RightToCorrect",),
+    "WithdrawAndRestore": ("PairedActions", "EvidenceOrder", "HeightAndMessages"),
+    "Aftercare": ("OneRecovery", "PairedActions"),
+    "DistinctionInUse": ("HeightAndMessages", "FiniteStage", "Prevention"),
+    "FiniteRepair": ("Prevention", "AnonymousBound"),
+    "FirstResponse": ("OneRecovery", "UncertainRead"),
+    "LateObservation": ("WithdrawAndRestore",),
+    "LossOfRight": ("Prevention",),
+    "OpportunityTurn": ("Opportunity", "WithdrawAndRestore", "FirstResponse"),
+    "ReopenAccess": ("Aftercare", "WithdrawAndRestore"),
+    "ResponseTiming": ("FirstResponse", "LateObservation"),
+    "Retrofit": ("RetainedRecord", "DistinctionInUse"),
+    "ReviewRace": ("LongCommitment", "WithdrawAndRestore"),
+    "SharedChoice": ("WithdrawAndRestore",),
+    "SpareSignal": ("EchoTest", "Retrofit"),
+    "UncertainRecovery": ("OneRecovery", "FirstResponse"),
+    "WorkingRule": ("SharedChoice", "FeedbackExecution", "FiniteFeedback"),
+    "AfterCommitment": ("Aftercare", "FirstResponse"),
+    "BeforeChoice": ("Aftercare", "ResponseTiming"),
+    "Commitment": ("LossOfRight",),
+    "CommittedTurn": ("Aftercare", "ReviewRace"),
+    "CorrectionGap": ("DistinctionInUse",),
+    "CorrectionPath": ("CommittedTurn", "AfterCommitment"),
+    "ExpansionSites": ("ExpandHistory", "SharedChoice"),
+    "ExtraOpening": ("ExpansionSites", "ReopenAccess"),
+    "FromChanges": ("Reconstruction", "WorkingRule", "ReviewRace"),
+    "OutcomeSignals": ("ReopenAccess",),
+    "PersistentChoice": ("SharedChoice", "LongCommitment"),
+    "ReadingAge": ("Paths", "ResponseTiming"),
+    "ReuseOutput": ("ExpansionSites",),
+    "ActualAccess": ("ExtraOpening", "CorrectionPath"),
+    "AuditWindow": ("CommittedTurn",),
+    "ChainLag": ("ReadingAge",),
+    "DelayLimit": ("ReadingAge", "UncertainRecovery", "OfferedProfiles"),
+    "ExpansionSignals": ("ExpansionSites",),
+    "ForcedNotice": ("ChainLag",),
+    "MeasuredOpening": ("ActualAccess", "WorkingRule"),
+    "OutputBus": ("ExtraOpening", "ExpansionSignals"),
+    "RecordCost": ("AuditWindow",),
+    "SignalEquations": ("ExpansionSignals",),
+    "TrimBackground": ("FinitePart", "OutputBus", "PreserveInputs", "SignalEquations"),
+    "TwoClocks": ("ForcedNotice",),
+    "UnavailableMail": ("UncertainRead", "ForcedNotice"),
+    "FourSignals": ("SignalEquations",),
+    "MessageSeparation": ("RecordCost", "ActualAccess", "OutcomeSignals", "OutputBus"),
+    "FiveSignals": ("FourSignals",),
+    "FourNecessary": ("FourSignals", "ReuseOutput"),
+    "IdentifyOutput": ("MessageSeparation", "SignalEquations"),
+    "AlphabetSize": ("FourNecessary",),
+    "EvidenceLeft": ("MeasuredOpening", "IdentifyOutput"),
+    "FiveNecessary": ("TrimBackground", "MessageSeparation", "FourNecessary"),
+    "DecisionCost": ("FiveNecessary",),
+    "AfterDelivery": ("EvidenceLeft", "ChangingThePast"),
+    "EffectiveRepair": ("FiveSignals", "FiveNecessary", "AfterDelivery", "AlphabetSize"),
+    "MechanismLimits": ("AfterDelivery", "OpportunityTurn", "BeforeChoice"),
+    "ForgetChoice": ("EffectiveRepair", "DecisionCost"),
+}
+CORRECTION = tuple(CORRECTION_IMPORTS)
+
 
 def check_dir_exact(directory: Path, expected: tuple[str, ...]) -> list[tuple[str, Path]]:
     if not directory.is_dir():
@@ -156,7 +264,8 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
                labeled_dir: Path = LABELED_DIR, labels: bool = False,
                history_dir: Path = HISTORY_DIR, review_dir: Path = REVIEW_DIR,
                history: bool = False, formation_dir: Path = FORMATION_DIR,
-               formation: bool = False):
+               formation: bool = False, correction_dir: Path = CORRECTION_DIR,
+               correction: bool = False):
     core = list(CORE_BASE)
     plan = check_dir_exact(base_dir, BASE)
     layers = [(BASE, ("Init", *CORE_BASE, *BASE))]
@@ -284,6 +393,33 @@ def plan_build(base_dir: Path = HERE, revisable_dir: Path = REVISABLE_DIR,
             (("SourceBoundary",), ("Init", "JointPast", "SourcePattern", "PortBoundary")),
         ))
 
+    if correction:
+        if not (history or formation):
+            core.append(CORE_UNIT)
+            for name in BRANCHING_WINDOW:
+                path = review_dir / f"{name}.lean"
+                if not path.is_file():
+                    raise FileNotFoundError(f"Missing branching window module: {path}")
+                plan.append((name, path))
+            layers.append((BRANCHING_WINDOW, ("Init", CORE_UNIT)))
+
+        if not formation:
+            for name in CORRECTION_FORMATION_IMPORTS:
+                path = formation_dir / f"{name}.lean"
+                if not path.is_file():
+                    raise FileNotFoundError(f"Missing formation prerequisite module: {path}")
+                plan.append((name, path))
+            layers.extend(
+                ((name,), ("Init", *deps))
+                for name, deps in CORRECTION_FORMATION_IMPORTS.items()
+            )
+
+        plan.extend(check_dir_exact(correction_dir, CORRECTION))
+        layers.extend(
+            ((name,), ("Init", *deps))
+            for name, deps in CORRECTION_IMPORTS.items()
+        )
+
     return core, plan, layers
 
 
@@ -330,10 +466,12 @@ def make_driver(modules, layers) -> str:
 
 
 def build(out: Path, labels: bool = False, history: bool = False,
-          formation: bool = False) -> None:
+          formation: bool = False, correction: bool = False) -> None:
     if not PROOF_AUDIT.is_file():
         raise FileNotFoundError(f"Missing ProofAudit module: {PROOF_AUDIT}")
-    core, plan, layers = plan_build(labels=labels, history=history, formation=formation)
+    core, plan, layers = plan_build(
+        labels=labels, history=history, formation=formation, correction=correction
+    )
     lake_env, lean_env = make_env(out)
 
     subprocess.run(["./lakew", "build", *core], cwd=FORMAL_DIR, env=lake_env, check=True)
@@ -361,9 +499,17 @@ def main(argv: list[str] | None = None) -> None:
                         help="Also build Dao.Core.Unit, Dao.Core.Continuation, BranchingWindow, and history/*.lean.")
     parser.add_argument("--formation", action="store_true",
                         help="Also build formation/*.lean (implies --history).")
+    parser.add_argument("--correction", action="store_true",
+                        help="Also build correction/*.lean (and its BranchingWindow/formation prerequisites).")
     args = parser.parse_args(argv)
     with TemporaryDirectory(prefix="causal-order-") as tmp:
-        build(Path(tmp), labels=args.labels, history=args.history, formation=args.formation)
+        build(
+            Path(tmp),
+            labels=args.labels,
+            history=args.history,
+            formation=args.formation,
+            correction=args.correction,
+        )
 
 
 if __name__ == "__main__":
