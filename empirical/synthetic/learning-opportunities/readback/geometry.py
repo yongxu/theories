@@ -51,7 +51,7 @@ def scale_for(*blocks):
 
 
 def ints(a, scale):
-    return [int(float(x)*scale) for x in a]
+    return [num*(scale//den) for num, den in (float(x).as_integer_ratio() for x in a)]
 
 
 def centered(h, beta, gamma):
@@ -83,9 +83,10 @@ def sign_witness(B, t, adj, d, S):
 
 
 def one(item, gamma, beta, test, truth):
+    require(len(test) == len(set(test)) == 129 and item["W"].shape == (2, WIDTH), "split/head")
     main = item["main"][test]
     hidden = item["h"][test]
-    L = scale_for(gamma, beta, item["M"], item["W"], main, hidden)
+    L = scale_for(gamma, beta, item["M"], item["W"], main, hidden, item["aux"][test])
     S = L**2
     gam, shift = ints(gamma, L), ints(beta, L)
     require(all(gam), "zero scale")
@@ -118,6 +119,9 @@ def one(item, gamma, beta, test, truth):
         fits = (centered(x, shift, gam) and
                 all(abs(dot(a, x)-r*L)*100000 <= S for a, r in zip(M, scores)))
         answer = dot(w, x)
+        even, odd = ints(item["aux"][k], L)
+        require(abs(answer - (odd-even)*L)*100000 <= S, "auxiliary tolerance", k)
+        require(int(odd > even) == given, "score order", k)
         matches += (pred == given)
         good += (pred == label)
         status = ""
@@ -131,6 +135,8 @@ def one(item, gamma, beta, test, truth):
             status = "forced"
             if tight and fits:
                 require(y[-1]*answer < 0, "invalid sign", k)
+                if pred == given:
+                    require(answer*(odd-even) > 0, "auxiliary tie", k)
                 status = "robust"
                 if pred == given:
                     certified += 1
