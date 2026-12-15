@@ -5,7 +5,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 review=$(cd "$here/.." && pwd)
 cd "$here/../../../../formal"
 export LEAN_NUM_THREADS=1
-./lakew build Dao.Core.CausalPosetAndFeedback Dao.Alignment.CoAlignment Dao.Core.Continuation
+./lakew build Dao.Core.CausalPosetAndFeedback Dao.Alignment.CoAlignment Dao.Core.Continuation \
+  Mathlib.GroupTheory.SpecificGroups.Dihedral
 out=$(mktemp -d "${TMPDIR:-/tmp}/joint-redirection.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
@@ -110,7 +111,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   TwoDeliveries WhatSurvives LastReports SameAnswers WhichInput
   OneUsefulDetail AtFirstCall FromTheWitness FirstLiveInput
   RequiredAnswer AcrossPositions OneRelay LocalTiming Provisional ActOnArrival
-  ForcedProbe BeforeKnowing RoomToChoose)
+  ForcedProbe BeforeKnowing RoomToChoose
+  WhatWasPresent CommonOpportunity OneAttemptLater RestoringTheOthers
+  CommonPrecursor TheHiddenPair TwoPossibleStocks EachCanMakeTheOther NoFreeRecord
+  DifferentRemains WhichRecord SeenByAnother AfterTheChoice WhatOutlivesTheChoice
+  RelativeToWhat)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -152,3 +157,4 @@ python3 -B "$here/check_taking_turns.py"
 python3 -B "$here/check_later.py"
 python3 -B "$here/check_records.py"
 python3 -B "$here/check_review.py"
+python3 -B "$here/check_growth.py"
