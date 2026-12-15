@@ -20,6 +20,7 @@ import TiltedSmooth
 import TiltedStation
 import FluxClock
 import GenericClock
+import OrderClock
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -81,5 +82,10 @@ run_cmd Audit.auditModules [
   `TiltedRecord, `RestView, `ObserverFlux, `FluxReading,
   `FluxBound, `RayTest, `StressTrace, `FixedScale,
   `FluxClock, `TiltedDetector, `TiltedStation, `SheetTimeAxis,
-  `SheetTimeRates, `SheetTime, `GenericClock
+  `SheetTimeRates, `SheetTime, `GenericClock, `CrossingBall,
+  `OpenWindows, `ClockImage, `NoLostField, `RangeTest,
+  `MovingKernel, `FirstClock, `RemoveTrace, `CurvatureGap,
+  `AdjustedGap, `ScaleEvolution, `AuxRate, `ComparisonSystem,
+  `RawScale, `ScaleTransport, `NoFrontier, `ScaleFrontier,
+  `RegularPatch, `FourCones, `OrderClock
 ]

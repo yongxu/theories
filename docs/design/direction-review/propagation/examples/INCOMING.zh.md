@@ -29,9 +29,9 @@ $$
 <a id="iff"></a>
 ## 为什么等号能管到钟尺？
 
-固定一套[四维膨胀解](EXPANSION.zh.md#classification)，至少有一处亮点。另一边取任意四维光滑标架和电磁二形式，应力全部来自这个场，并满足 Einstein 方程。完整的 [Einstein–Maxwell 方程](Electrovac.lean) 当然足够。校钟这一步只用到目标场的反对称性和引力方程，连目标场的无源微分方程也可以先放下。下文的反例才要专门核对这两条微分方程。两边的耦合取正常数，宇宙项各自恒定。给一个光滑映射 $C$，按微分逐点保留并反映未来锥。只比较映到的区域。检验的候选光向是 $K=C_*k$，其中 $k$ 是沿原解的 $r$ 方向传播的光向。
+固定一套[四维膨胀解](EXPANSION.zh.md#classification)，至少有一处亮点。另一边取任意四维光滑标架和电磁二形式，应力全部来自这个场，并满足 Einstein 方程。完整的 [Einstein–Maxwell 方程](Electrovac.lean) 当然足够。校钟这一步只用到目标场的反对称性和引力方程，连目标场的无源微分方程也可以先放下。下文的反例才要专门核对这两条微分方程。两边的耦合取正常数，宇宙项各自恒定。给一个光滑映射 $C$，保留并反映[所有端点的送达关系](../charts/ORDER.zh.md)。由此可[推出](REGULAR.zh.md#claim)它的微分逐点保留并反映未来锥。以下推导只用到这个局部结论。只比较映到的区域。检验的候选光向是 $K=C_*k$，其中 $k$ 是沿原解的 $r$ 方向传播的光向。
 
-[FluxClock](FluxClock.lean) 的 `checks_constant` 证明
+[从事件先后到完整的校钟判据](REGULAR.zh.md#clock)分为两步。[FluxClock](FluxClock.lean) 的 `checks_constant` 证明
 $$
  \boxed{\quad
  (\forall x,\ \exists z_x,\ E_x=J_{n_x})\quad\Longleftrightarrow\quad
