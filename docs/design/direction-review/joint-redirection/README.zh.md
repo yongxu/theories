@@ -6,6 +6,8 @@
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
 
+**同样两位能接手，哪一边先动？** [按固定先后挑人仍会出错](WHICH-DIRECTION.zh.md#directions)。[知情两次，自己探明三次，临时产生的作用也要收走则四次](WHICH-DIRECTION.zh.md#time)。
+
 **能接手了，自己会知道吗？** [两次离场倒过来走，空档消失，消息却没到接手的人那里](WHEN-ONE-CAN-TELL.zh.md#order)。[即使中途每一步的在场清单都一样，让谁参与仍会改变能否分辨](WHEN-ONE-CAN-TELL.zh.md#message)。[同样的事各自都做得到，能交出同一个办法吗？](WHEN-ONE-CAN-TELL.zh.md#choice)
 
 **原来应声的人离开了，能有谁来接？** [让左边传出自己过去有没有做过同样的事](WHEN-SOMEONE-ELSE-ANSWERS.zh.md#bit)，八种搭档都能在原人离去后接手。换一对来撤回，[同样的事做成了，下一位却未必还能做](WHEN-SOMEONE-ELSE-ANSWERS.zh.md#changed)。
