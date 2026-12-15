@@ -20,7 +20,7 @@ theorem exchange : eitherChoice s t u a b n → eitherChoice s u t a b n := by
 /-- The residue must help withdraw the unwanted item and
 must itself be removable when that item has already gone. -/
 def usable (s : State G) (a z : G) :=
-  canMake (s.erase a) z ∧ ∃ x ∈ s, x*z = a ∨ z*x = a
+  canMake (s.erase a) z ∧ ∃ x ∈ s, x*z ≠ z*x ∧ (x*z = a ∨ z*x = a)
 
 instance (s : State G) (a z : G) : Decidable (usable s a z) := by
   unfold usable
@@ -54,10 +54,11 @@ theorem necessaryRecord (ma : a ∈ s) (mb : b ∈ s) (ne : a ≠ b) (out : z �
         (by rw [List.length_reverse];exact size ..)
         (by rw [rev];simp)
     obtain ⟨left,right,diff⟩ := on
-    rcases mem_insert.mp left with rfl|l
-    · exact ⟨y,(mem_insert.mp right).resolve_left (fun h => diff (by rw [h])),.inr e⟩
-    have zy := (mem_insert.mp right).resolve_right (fun r => off ⟨l,r,diff⟩)
-    exact ⟨x,l,.inl (zy ▸ e)⟩
+    rcases mem_insert.mp left with rfl|memX
+    · exact ⟨y,(mem_insert.mp right).resolve_left (fun h => diff (by rw [h])),diff.symm,.inr e⟩
+    have zy := (mem_insert.mp right).resolve_right (fun r => off ⟨memX,r,diff⟩)
+    subst y
+    exact ⟨x,memX,diff,.inl e⟩
 
 theorem eitherShape (ma : a ∈ s) (mb : b ∈ s) (ne : a ≠ b) (lt : s ⊆ t) (rt : s ⊆ u)
     (ok : eitherChoice s t u a b 2) :
@@ -73,5 +74,11 @@ theorem eitherShape (ma : a ∈ s) (mb : b ∈ s) (ne : a ≠ b) (lt : s ⊆ t) 
   rcases orient with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
   · exact (exchange ok).2
   exact ok.2
+
+
+theorem usable.active (h : usable s a z) : crosses s z a := by
+  obtain ⟨_,x,p,n,e|e⟩ := h
+  · exact ⟨x,z,⟨mem_insert_of_mem p,mem_insert_self ..,n⟩,.inr rfl,e⟩
+  exact ⟨z,x,⟨mem_insert_self ..,mem_insert_of_mem p,n.symm⟩,.inl rfl,e⟩
 
 end JointDecision.Attempts.Futures
