@@ -1,0 +1,1 @@
+{"numpy":"2.4.6","python":"3.11.2","sources":{"PLAN.zh.md":"752c23fa6a34504a9c142a33c978cfa00e1a4507f659a770950378733b244c3a","network.py":"6cee681bed86376ba1881f4a6ee480ce38a9e790c3d19f42c7521d9c7e102410","train.py":"9712fa354a043974826592af62fd1e32349e60807193ec1f7d05694debe131b8"},"threads":[1,1],"torch":"2.11.0"}
