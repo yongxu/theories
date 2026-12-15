@@ -2,6 +2,8 @@
 
 [一次变化，为谁留下了哪些还能走的路？](design/direction-review/continuation/README.zh.md)　从小湖何时收船，到哪些差别能解释改选，再到消息分散时谁还能及时纠正。
 
+[换了动作，为什么还能接着写同一句话？](design/direction-review/organizing-action/README.md)　同一作用能换手去做，行动的后果又改变下一次由谁来做。[从旧证接到内外两种试验](design/direction-review/organizing-action/PROOFS.zh.md#readings) · [写下来的话又怎样改变所想？](design/direction-review/organizing-action/FUTURES.md)
+
 [还剩六格，要花一格读记录吗？](design/direction-review/reading-in-time/README.zh.md)　一次读数可以帮人选对下一步，也会用掉本来能试完最后一对的时间。
 
 [全图盘点与返工依据](design/direction-review/FULL-MAP-2026-12-14.zh.md)　哪几段已有生成证明？为什么有解除路径，当事人却无法表决撤销？

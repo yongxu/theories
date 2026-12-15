@@ -2,6 +2,8 @@
 
 **[一次变化，为谁留下了哪些还能走的路？](continuation/README.zh.md)**　用[同一个比较](continuation/README.zh.md#core)追问哪些产物能彼此替换，哪些区别一旦漏掉就解释不了改选。再让受影响的人各自凭手里的证据行动，查[哪些票会凑成误判](continuation/README.zh.md#joint)，[下一位还来不来得及纠正](continuation/README.zh.md#turn)。
 
+**[换了动作，为什么还能接着写同一句话？](organizing-action/README.md)**　从写作回到十月的跨尺度研究。用同一对来回的线，从里面试，每种净差都可能要多记一位。换到出口一侧，哪几段经历算同一状态也变了。[旧证、反例与接续](organizing-action/PROOFS.zh.md#history) · [写作怎样改变思路，校正又会抹去什么？](organizing-action/FUTURES.md) · [未来的概率与复数](organizing-action/FUTURES.md#complex)
+
 **[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　中介退出前作用一次，远端的一位和另一位知情者终于可以合力改变行动。重复同一步，机会反而消失。[从分化到实际改向](joint-redirection/README.zh.md#joined)，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md) · [撤去旧用途之后](formation-of-concern/OLD-USE.zh.md)
 
 **[一段相遇留下的区别，什么时候还来得及用？](reading-in-time/README.zh.md)**　读完剩两次，排除一种来历就可能够用。把表决、读数和行动放在同一只钟上，再问[谁会在追求最高均值时失去原有的保证](reading-in-time/README.zh.md#keep)。
