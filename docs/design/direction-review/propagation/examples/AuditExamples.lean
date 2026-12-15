@@ -11,6 +11,9 @@ import TidalLimit
 import DarkTest
 import SheetRescale
 import WithoutEnd
+import SheetCalibration
+import SheetReading
+import StretchPair
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -45,5 +48,15 @@ run_cmd Audit.auditModules [
   `SheetAlone, `SheetControl, `TwoArms, `QuadraticRuler,
   `FourTides, `FifthTide, `TidalLimit, `SharedPlane,
   `BoostPlane, `RelativeArms, `DarkTest, `SheetRescale,
-  `WithoutEnd
+  `WithoutEnd, `MovingUnits, `ConeUnits, `RateGradient,
+  `RateConnection, `RateDerivative, `RateCurvature, `RateRicci,
+  `ConeMatter, `AlignedRicci, `ShapeDerivative, `ShapeCommutator,
+  `RayTests, `ConeSource, `SheetFocus, `SheetShape,
+  `RatePair, `SheetSide, `SheetFixed, `SheetContrast,
+  `TransportZero, `ScalarHessian, `RateSystem, `RateCoefficients,
+  `StationaryRate, `NearbyContrast, `SheetUniform, `SheetWeight,
+  `SheetRigidity, `SheetCalibration, `SheetDirection, `SheetSingle,
+  `SheetStretch, `SheetResize, `StretchLaw, `StretchCones,
+  `StretchRead, `StretchPair, `ChosenBundles, `UnitTangent,
+  `SheetReading
 ]
