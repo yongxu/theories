@@ -1,5 +1,7 @@
 # 文档与论文 · Docs & Papers
 
+**[音乐与生生　两声相遇之后，下一声从哪里来？](design/direction-review/music/README.zh.md)**　[Ren 的原问与两条路](design/direction-review/music/DIALOGUE-2026-12-15.zh.md#two) · [提早收音，哪一对留下的能量更多？](design/direction-review/music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](design/direction-review/music/MUSICIANS.zh.md#score)
+
 **[学得越好，后来的人还越能学吗？](design/direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](design/direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](design/direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](design/direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
 [名单恢复了，下一次相遇还可能吗？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)　把三种补救放进同一次试验，再逐对查一遍学习记录。[谁有余力开工，谁还接得到新发现？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs)
