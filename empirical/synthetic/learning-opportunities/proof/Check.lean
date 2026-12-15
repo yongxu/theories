@@ -1,5 +1,7 @@
 import Carry
 import Opportunity
+import Readback
+import Certificate
 
 #print axioms Asked.sameLog
 #print axioms Asked.determined
@@ -11,3 +13,8 @@ import Opportunity
 #print axioms Asked.Opportunity.account
 #print axioms Asked.Opportunity.beatsCommon
 #print axioms Asked.Opportunity.needsQuestion
+#print axioms Asked.Readback.quiet
+#print axioms Asked.Readback.unchanged
+#print axioms Asked.Readback.recoverVector
+#print axioms Asked.Readback.readIff
+#print axioms Asked.Certificate.certified
