@@ -1,6 +1,6 @@
 # 交给下一位时，少一样，到底来不来得及？
 
-[共同改向](README.zh.md) · [从中断辨出哪些参与者](WHO-CAN-BE-SEEN.zh.md#scope) · [如何从相遇中读到差别](../reading-in-time/AtTheReceiver.lean#L46)
+[共同改向](README.zh.md) · [停在 K 退场以前](BEFORE-REMOVAL.zh.md#case) · [从中断辨出哪些参与者](WHO-CAN-BE-SEEN.zh.md#scope) · [如何从相遇中读到差别](../reading-in-time/AtTheReceiver.lean#L46)
 
 <a id="answer"></a>
 ## 把同一段经历接着走
