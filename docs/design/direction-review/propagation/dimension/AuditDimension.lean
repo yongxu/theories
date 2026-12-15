@@ -7,6 +7,8 @@ import Longitudinal
 import MissWitness
 import DistinctEnds
 import FalseFive
+import PlainFour
+import GuardRank
 
 run_cmd Audit.auditModules [
   `Transverse, `OrderRecord, `SpareDirection, `OrderCriterion,
@@ -26,5 +28,11 @@ run_cmd Audit.auditModules [
   `RepeatLimit, `RawReaders, `RepeatedCuts, `ScaleCuts,
   `MeasuredFour, `DistinctEnds, `MissWitness, `SmallerClock,
   `EveryRepeat, `FixedTrack, `RouteMiss, `TableLog,
-  `TwoRanks, `LaterDelivery, `FalseFive
+  `TwoRanks, `LaterDelivery, `FalseFive, `ExactLines,
+  `OneTick, `LastTick, `TieRule, `LineIndex,
+  `ReadLine, `Denominators, `OneCode, `IndexedLabels,
+  `AllBits, `InfiniteTies, `GuardedCosts, `MeetSlack,
+  `DoubleBound, `GuardClocks, `FiniteTable, `LineSavings,
+  `OneShort, `SharpGuard, `OrdinaryTies, `PlainFour,
+  `GuardRank
 ]
