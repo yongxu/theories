@@ -34,8 +34,8 @@ theorem flat_jet (i : x ∈ S.zone) (lit : q x ≠ 0) (h : S.Aligned m p A) :
 
 theorem scalar (h : S.Aligned m p A)
     (dark : ∀ y ∈ S.zone, q y = 0 → A.Shape p y S.k 0) :
-    A.Scalar p (A.level p S.k S.l) := by
-  refine ⟨fun _ i => A.smooth_level p i _ _,?_⟩
+    A.ScalarOn p (A.level p S.k S.l) S.zone := by
+  refine ⟨Subset.rfl,S.open_zone,fun _ i => A.smooth_level p i _ _,?_⟩
   intro y i v
   by_cases z : q y = 0
   · rw [(dark y i z).value S.kk S.lk,zero_mul,zero_smul,add_zero]
@@ -46,7 +46,7 @@ theorem uniform (i : x ∈ S.zone) (lit : q x ≠ 0)
     (h : S.Aligned m p A) (dark : ∀ y ∈ S.zone, q y = 0 → A.Shape p y S.k 0) :
     ∃ c, ∀ y ∈ S.zone, A.rate y = c := by
   have r := d.flat_jet i lit h
-  exact (d.scalar h dark).constant i (by simp [LocalFrame.Units.level,r.2]) r.1
+  exact (d.scalar h dark).constant (fun _ u _ => u) i (by simp [LocalFrame.Units.level,r.2]) r.1
 
 end Solution
 end Sheet

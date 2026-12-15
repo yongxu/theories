@@ -45,9 +45,10 @@ theorem one_comparison (i : x ∈ S.zone) (lit : q x ≠ 0) (v z : W)
     (C.Calibrated g ↔ T (C.atPoint x) z z = S.matter q x v v) := by
   have n := (LocalFrame.chosen_iff h K smooth).mp law
   rw [couple] at n
-  obtain ⟨f,_,a⟩ := d.one_energy (p := p) (h := h) cones n align dark i lit v future unit
+  have weights := d.direction (p := p) (h := h) cones n align dark i lit
+  obtain ⟨f,_,a⟩ := d.one_energy (p := p) cones align weights i lit v future unit
   rw [cones.only_unit p i unit unit' line]
-  exact ⟨f,a⟩
+  simpa only [mul_right_inj' (mul_pos zero_lt_two d.positive).ne'] using And.intro f a
 
 end Solution
 end Sheet

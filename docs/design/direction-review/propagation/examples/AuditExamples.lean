@@ -14,6 +14,8 @@ import WithoutEnd
 import SheetCalibration
 import SheetReading
 import StretchPair
+import ConservedLight
+import DarkPair
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -58,5 +60,13 @@ run_cmd Audit.auditModules [
   `SheetRigidity, `SheetCalibration, `SheetDirection, `SheetSingle,
   `SheetStretch, `SheetResize, `StretchLaw, `StretchCones,
   `StretchRead, `StretchPair, `ChosenBundles, `UnitTangent,
-  `SheetReading
+  `SheetReading, `TraceShape, `SheetMixed, `SizeDerivative,
+  `SheetScalar, `SheetLevel, `SheetTraceFlow, `SheetExpansionRate,
+  `SheetGuard, `RayTrace, `SheetVacuum, `SheetBack,
+  `SheetReduced, `SheetNoDarkAssumption, `TraceBalance, `RayDivergence,
+  `RayRest, `RayReading, `SheetAxis, `SheetExtra,
+  `LocalBalance, `ConservedLight, `RateMap, `DarkProfile,
+  `DarkRuler, `DarkGradient, `DarkVariation, `DarkHessian,
+  `DarkRicci, `DarkStress, `DarkLight, `DarkBalance,
+  `DarkPair
 ]

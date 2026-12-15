@@ -17,30 +17,36 @@ variable {F : LocalFrame U (ℝ × V)} {H : LocalFrame Z (ℝ × V)}
 namespace LocalFrame.Units
 variable (A : Units F)
 
-structure Scalar (p : g.Basis3 e a b) (s : U → ℝ) : Prop where
+structure ScalarOn (p : g.Basis3 e a b) (s : U → ℝ) (Q : Set U) : Prop where
+  subset : Q ⊆ F.region
+  opened : IsOpen Q
   regular : ∀ y ∈ F.region, ContDiffAt ℝ ∞ s y
-  value : ∀ y ∈ F.region, ∀ v, A.hess p y v = s y • v
+  value : ∀ y ∈ Q, ∀ v, A.hess p y v = s y • v
 
-namespace Scalar
-variable {A p} {s : U → ℝ} (d : A.Scalar p s)
+namespace ScalarOn
+variable {A p} {s : U → ℝ} {Q : Set U} (d : A.ScalarOn p s Q)
 include d
 
-theorem derivative (i : x ∈ F.region) (u v : W) :
+theorem derivative (i : x ∈ Q) (u v : W) :
     F.D u (fun y => A.hess p y v) x = F.D u s x • v := by
-  rw [F.D_congr i (fun y h => d.value y h v)]
-  exact DFunLike.congr_fun (((d.regular _ i).differentiableAt
+  have e : (fun y => A.hess p y v) =ᶠ[𝓝 x] fun y => s y • v := by
+    filter_upwards [d.opened.mem_nhds i] with y t using d.value y t v
+  have r : F.D u (fun y => A.hess p y v) x = F.D u (fun y => s y • v) x := by
+    rw [D,D,e.fderiv_eq]
+  rw [r]
+  exact DFunLike.congr_fun (((d.regular _ (d.subset i)).differentiableAt
     (by simp)).hasFDerivAt.smul_const v).fderiv (F.vec x u)
 
-theorem commute (i : x ∈ F.region) (u v : W) :
+theorem commute (i : x ∈ Q) (u v : W) :
     F.riem p x u v (A.grad p x) = F.D u s x • v - F.D v s x • u := by
-  rw [A.exchange p i,d.derivative i,d.derivative i,d.value x i,d.value x i,
+  rw [A.exchange p (d.subset i),d.derivative i,d.derivative i,d.value x i,d.value x i,
     d.value x i,← F.torsion p]
   simp only [map_smul]
   module
 
 open LinearMap
 
-theorem trace (i : x ∈ F.region) (v : W) :
+theorem trace (i : x ∈ Q) (v : W) :
     F.D v s x = -(F.ricci p x v (A.grad p x)) / 3 := by
   haveI := p.finite
   let t := ((fderiv ℝ s x).comp (F.vec x)).toLinearMap
@@ -52,7 +58,7 @@ theorem trace (i : x ∈ F.region) (v : W) :
   push_cast
   ring
 
-end Scalar
+end ScalarOn
 end LocalFrame.Units
 end
 end Radar

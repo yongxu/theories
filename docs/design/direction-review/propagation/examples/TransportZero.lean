@@ -40,18 +40,24 @@ theorem segment (seg : ∀ z ∈ Icc (0:ℝ) 1, x+z • (y-x) ∈ S) (start : f 
       (mul_le_mul_of_nonneg_right (b t (Ico_subset_Icc_self i)) (norm_nonneg _)))
   simpa [c,v] using q 1 (right_mem_Icc.mpr zero_le_one)
 
-theorem zero (op : IsOpen S) (conn : IsPreconnected S) (i : x ∈ S) (z : f x = 0) :
-    ∀ y ∈ S, f y = 0 := by
-  let R (y z : U) := f y = 0 ↔ f z = 0
-  have localEq (y) (a : y ∈ S) : ∀ᶠ t in 𝓝[S] y, R y t := by
-    obtain ⟨ε,b,u⟩ := Metric.mem_nhds_iff.mp (op.mem_nhds a)
-    have p := Metric.mem_ball_self b (x := y)
-    have w := convex_ball y ε
-    filter_upwards [mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds y b)] with t q
-    exact ⟨h.segment (fun _ r => u (w.add_smul_sub_mem p q r)),
-      h.segment (fun _ r => u (w.add_smul_sub_mem q p r))⟩
+/-- It is enough that the differential equation hold on an open
+set containing every possible zero of the state. -/
+theorem zero (op : IsOpen S) {R : Set U} (conn : IsPreconnected R)
+    (reg : ContinuousOn f R) (guarded : ∀ z ∈ R, f z = 0 → z ∈ S)
+    (i : x ∈ R) (z : f x = 0) : ∀ y ∈ R, f y = 0 := by
+  let eqv (y z : U) := f y = 0 ↔ f z = 0
+  have localEq (y) (a : y ∈ R) : ∀ᶠ t in 𝓝[R] y, eqv y t := by
+    by_cases r : f y = 0
+    · obtain ⟨ε,b,u⟩ := Metric.mem_nhds_iff.mp (op.mem_nhds (guarded y a r))
+      have p := Metric.mem_ball_self b (x := y)
+      have w := convex_ball y ε
+      filter_upwards [mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds y b)] with t q
+      exact ⟨h.segment (fun _ j => u (w.add_smul_sub_mem p q j)),
+        h.segment (fun _ j => u (w.add_smul_sub_mem q p j))⟩
+    filter_upwards [(reg y a).eventually (eventually_ne_nhds r)] with t u
+    exact iff_of_false r u
   intro y j
-  exact (conn.induction₂ R localEq (fun _ _ _ _ _ _ => Iff.trans)
+  exact (conn.induction₂ eqv localEq (fun _ _ _ _ _ _ => Iff.trans)
     (fun _ _ _ _ => Iff.symm) i j).mp z
 
 end Transported

@@ -17,38 +17,44 @@ variable {F : LocalFrame U (ℝ × V)} {H : LocalFrame Z (ℝ × V)}
 namespace LocalFrame.Units
 variable (A : Units F)
 
-namespace Scalar
-variable {A p} {s : U → ℝ} (d : A.Scalar p s)
+namespace ScalarOn
+variable {A p} {s : U → ℝ} {Q : Set U} (d : A.ScalarOn p s Q)
 include d
 
 theorem flows :
-    Radiation.Transported F.region (system F p) (fun y => (s y,A.grad p y)) := by
-  refine ⟨fun _ i v => (regular_system p i v).continuousAt,?_,?_⟩
+    Radiation.Transported Q (system F p) (fun y => (s y,A.grad p y)) := by
+  refine ⟨fun _ i v => (regular_system p (d.subset i) v).continuousAt,?_,?_⟩
   · intro y i
-    exact ((d.regular y i).prodMk (A.regular p i)).differentiableAt (by simp)
+    exact ((d.regular y (d.subset i)).prodMk (A.regular p (d.subset i))).differentiableAt (by simp)
   intro y i v
   let u := F.back y v
   have z := d.trace i u
   have h := d.value y i u
   rw [A.hess_apply,← eq_sub_iff_add_eq] at h
-  have l := ((d.regular y i).differentiableAt (by simp)).hasFDerivAt.prodMk
-    ((A.regular p i).differentiableAt (by simp)).hasFDerivAt
+  have l := ((d.regular y (d.subset i)).differentiableAt (by simp)).hasFDerivAt.prodMk
+    ((A.regular p (d.subset i)).differentiableAt (by simp)).hasFDerivAt
   rw [l.fderiv,system_apply]
   change (fderiv ℝ s y v, fderiv ℝ (A.grad p) y v) = _
   simp only [u,D,F.onto] at z h
   rw [z,h]
 
-theorem propagate (i : x ∈ F.region) (r : s x = 0) (h : A.grad p x = 0) :
+theorem propagate (at_zero : ∀ y ∈ F.region, A.grad p y = 0 → y ∈ Q)
+    (i : x ∈ F.region) (r : s x = 0) (h : A.grad p x = 0) :
     ∀ y ∈ F.region, A.grad p y = 0 := by
   have d₀ : (s x,A.grad p x) = 0 := Prod.ext r h
+  have reg : ContinuousOn (fun y => (s y,A.grad p y)) F.region :=
+    fun y a => ((d.regular y a).prodMk (A.regular p a)).continuousAt.continuousWithinAt
+  have r' (y) (j : y ∈ F.region) (w : (s y,A.grad p y) = 0) : y ∈ Q :=
+    at_zero _ j (congrArg Prod.snd w)
   intro y j
-  exact congrArg Prod.snd (d.flows.zero F.opened F.connected i d₀ y j)
+  exact congrArg Prod.snd (d.flows.zero d.opened F.connected reg r' i d₀ y j)
 
-theorem constant (i : x ∈ F.region) (r : s x = 0) (h : A.grad p x = 0) :
+theorem constant (at_zero : ∀ y ∈ F.region, A.grad p y = 0 → y ∈ Q)
+    (i : x ∈ F.region) (r : s x = 0) (h : A.grad p x = 0) :
     ∃ c, ∀ y ∈ F.region, A.rate y = c :=
-  A.uniform p (d.propagate i r h)
+  A.uniform p (d.propagate at_zero i r h)
 
-end Scalar
+end ScalarOn
 end LocalFrame.Units
 end
 end Radar
