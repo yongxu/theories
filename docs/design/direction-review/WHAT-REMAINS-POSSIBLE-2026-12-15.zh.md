@@ -65,6 +65,8 @@
 
 **18 对失去的究竟是哪一项？** 原来都达到了 D 和 G 的要求。多留以后，D 有 8 对仍提出新项，但 8 对都没过[原定的分辨和收益要求](../../../empirical/synthetic/inquiry-inheritance/verdict.py#L149)。其余 10 对没有提出新项。暂不要求 D 过关，只查 G 在两种后续是否都合格，18 对中仍有 11 对通过，另外 7 对的 D 和 G 都未通过。把这 18 对全算作接手失败，会把前面已经出现的差别漏掉。多留还改变了调查和使用，拆开判分只能定位哪一项没有达标。
 
+**如果原问只关心 G 能否把区别用对，比较的方向会翻过来。** 对全部 64 对只查 G 的两种后续是否都通过，未开工计为未通过。保到 F 时有 21 对，多留时有 23 对。两边共同通过 14 对，原有的失去 7 对，另有 9 对新通过。新增的 5 对开工没有一对在那 9 对里。它们收到的都是[恒零程序](../../../empirical/synthetic/inquiry-inheritance/WORDS.zh.md#L17)。G 只能[保留、反转或停用](../../../empirical/synthetic/inquiry-inheritance/room/choice.py#L48)，三种做法给出的预测仍然全是零。给了开工费，没给它另造一条预测的办法。
+
 这张交叉表是事后复算，沿用[原判分](../../../empirical/synthetic/inquiry-inheritance/room/grade.py#L190)，保留原先 R2 的失败。没有重新训练或另取样本。从仓库根运行 `python3 -B -O docs/design/direction-review/inquiry-inheritance/check_reserve_pairs.py` 可[列出变化的每一对](inquiry-inheritance/check_reserve_pairs.py)。
 
 <a id="next"></a>
