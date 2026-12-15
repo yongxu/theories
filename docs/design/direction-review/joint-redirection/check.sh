@@ -174,7 +174,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   ThreeInsteadOfTwo ASecondPossibleVoice
   NoTimeToPrepare TheThreeContacts UseFirstWorkingContact SharedProbeOrMaker
   AskingAboutThePartner OppositeDirections WhoComesFirst BringBackTheFormerPartner
-  BeforeAndAfterTheWithdrawal UseTheRequestedChange)
+  BeforeAndAfterTheWithdrawal UseTheRequestedChange
+  Readiness QuietAttempts OnlyTheHits TheSameSixSuccesses AnActionAndItsRemainder
+  ADeadlineFromTheOutcome BeforeTheRemainingCall FromTheMissToTheCaller
+  PayingAttentionToAbsence WhenSomeoneCanReturn WhatSurvivesRestoration WhichResultCounts
+  WhenANewRuleRemains)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -186,6 +190,12 @@ for name in "${modules[@]}"; do
       NoFixedInitiator WhoRemains ContactTrace LastRecipient DepthConflict ReadResponse \
       PrivateStop BothMayObject MissingEvidence Spread BeforeLoss LocalExecution \
       ContactEvidence WhoCouldKnow HowManyContacts
+  fi
+  # The concern study imports AfterEachChange above. Use its exact two
+  # histories and its lower bounds before continuing with this extension.
+  if [[ "$name" == OnlyTheHits ]]; then
+    compile "$review/formation-of-concern" UnfinishedWork SameSuccessfulPast CostOfWaiting \
+      TwoObservedChoices ActionOrOutcome LastChance
   fi
   compile "$here" "$name"
 done
@@ -230,3 +240,4 @@ python3 -B "$here/check_local_choice.py"
 python3 -B "$here/check_replacement.py"
 python3 -B "$here/check_unseen.py"
 python3 -B "$here/check_direction.py"
+python3 -B "$here/check_unfinished.py"
