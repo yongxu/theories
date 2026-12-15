@@ -1,6 +1,6 @@
 # 一场变化怎样产生能理解并改变它的结构
 
-**[音乐与生生　两声相遇之后，下一声从哪里来？](music/README.zh.md)**　[Ren 的原问与两条路](music/DIALOGUE-2026-12-15.zh.md#two) · [提早收音，哪一对留下的能量更多？](music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](music/MUSICIANS.zh.md#score)
+**[音乐与生生　两声相遇之后，下一声从哪里来？](music/README.zh.md)**　[Ren 的原问与两条路](music/DIALOGUE-2026-12-15.zh.md#two) · [合奏停下以后，下一次由谁开始？](music/AFTER.zh.md) · [提早收音，哪一对留下的能量更多？](music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](music/MUSICIANS.zh.md#score)
 
 **[学得越好，后来的人还越能学吗？](learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](learning-history/README.zh.md) · [六次训练的中途与末次](learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](learning-history/WHICH-QUESTION.zh.md#notice)
 
