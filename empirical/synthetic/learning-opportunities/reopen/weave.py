@@ -11,7 +11,7 @@ import sys
 import numpy as np
 import torch
 
-from audit import BASE, DATA, HERE, marks, positions, question, require, revisit
+from audit import BASE, DATA, HERE, PAIRS, marks, positions, question, require, revisit
 from invent import choose, recombinations
 sys.path.insert(0,str(BASE/"inward"))
 from network import questions, read_weights, restore, setup, sha
