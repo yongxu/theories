@@ -41,6 +41,13 @@ theorem common [Finite I] (p : I → X) (y z : Set I → X) :
   exact forall_congr' fun A => forall_congr' fun i =>
     and_congr (iff_congr (t A i).1 Iff.rfl) (iff_congr (t A i).2 Iff.rfl)
 
+theorem fixed [Finite I] (p : I → X) (y z : Set I → X) :
+    (∃ᶠ m in atTop, Table P p y z m) ↔ ∀ᶠ m in atTop, Table P p y z m := by
+  refine ⟨fun h => ?_,fun h => h.frequently⟩
+  have k := common occurs again p y z
+  obtain ⟨_,a,b⟩ := (h.and_eventually k).exists
+  exact k.mono (fun _ t => t.mpr (b.mp a))
+
 theorem table_iff [Finite I] :
     (Recurs P I ↔ Allows R I) ∧ (Allows R I ↔ Persists P I) := by
   have r : Recurs P I → Allows R I := by

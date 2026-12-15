@@ -6,6 +6,7 @@ import LostHand
 import Longitudinal
 import MissWitness
 import DistinctEnds
+import FalseFive
 
 run_cmd Audit.auditModules [
   `Transverse, `OrderRecord, `SpareDirection, `OrderCriterion,
@@ -23,5 +24,7 @@ run_cmd Audit.auditModules [
   `BoundaryCuts, `WitnessMap, `OrderUnlimited, `OrderDimension,
   `RatioTest, `SampleDates, `SampleCuts, `RepeatedDates,
   `RepeatLimit, `RawReaders, `RepeatedCuts, `ScaleCuts,
-  `MeasuredFour, `DistinctEnds, `MissWitness
+  `MeasuredFour, `DistinctEnds, `MissWitness, `SmallerClock,
+  `EveryRepeat, `FixedTrack, `RouteMiss, `TableLog,
+  `TwoRanks, `LaterDelivery, `FalseFive
 ]
