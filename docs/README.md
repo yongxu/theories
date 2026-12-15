@@ -1,5 +1,9 @@
 # 文档与论文 · Docs & Papers
 
+[价值如此不同，我们为什么能权衡？](design/direction-review/VALUE-DIALOGUE-2026-12-15.zh.md)　Ren 与 Codex 的原问、回答和追问。接着看[没有共同价码时，怎样形成一个决定](design/direction-review/commensurability/README.zh.md)。再问[能把事情一起做成，为什么还排不出谁更重要？](design/direction-review/commensurability/from-change/README.zh.md)　[生生与无我](design/direction-review/commensurability/from-change/FLOW.zh.md)
+
+[换了动作，为什么还能接着写同一句话？](design/direction-review/organizing-action/README.md)　同一作用能换手去做，行动的后果又改变下一次由谁来做。[从旧证接到内外两种试验](design/direction-review/organizing-action/PROOFS.zh.md#readings) · [写下来的话又怎样改变所想？](design/direction-review/organizing-action/FUTURES.md)
+
 [一次变化，为谁留下了哪些还能走的路？](design/direction-review/continuation/README.zh.md)　从小湖何时收船，到哪些差别能解释改选，再到消息分散时谁还能及时纠正。
 
 [还剩六格，要花一格读记录吗？](design/direction-review/reading-in-time/README.zh.md)　一次读数可以帮人选对下一步，也会用掉本来能试完最后一对的时间。

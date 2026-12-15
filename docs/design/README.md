@@ -2,6 +2,10 @@
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
 
+[不同的价值，怎样一起决定一件事？](direction-review/commensurability/README.zh.md) · 2026-12-15 · [对话全文](direction-review/VALUE-DIALOGUE-2026-12-15.zh.md) · 从共同行动到固定换算率，检验成组比较、候选名单和消息时刻各自的作用。 · [从变化关系推到能否兼顾、怎样维持](direction-review/commensurability/from-change/README.zh.md) · [无我、历史与当下的取舍](direction-review/commensurability/from-change/FLOW.zh.md)
+
+[换了动作，为什么还能接着写同一句话？](direction-review/organizing-action/README.md) · 2026-12-15 · [从原来的跨尺度证明到应答的替换判据](direction-review/organizing-action/PROOFS.zh.md#words)，再查从内部和从出口各能辨出什么。[写后才想到要问，先前要留下多少？](direction-review/organizing-action/FUTURES.md#record)
+
 [一次变化，为谁留下了哪些还能走的路？](direction-review/continuation/README.zh.md#core) · 2026-12-15 · 用同一项替换检验，接通生成、可行后续、选择记录与共同改向。
 
 [相遇的记录何时还能改变行动](direction-review/reading-in-time/README.zh.md#clock) · 2026-12-15 · 从一次物理读数接到复议期限，比较平均成功、逐情形保证与保住旧成功的代价。
