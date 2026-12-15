@@ -582,4 +582,253 @@ theorem sameTable :
 #print axioms localStrictlyWeaker
 #print axioms measuredTight
 
+
+/- Different units in different score rows. Compare only strict order, including
+which items tie. First establish exactly how much any coarsening can cost. -/
+
+private theorem tightEvent {Y : Type} [DecidableEq Y] (want seen : List Y) :
+    ∃ p : Y → Prop, ct seen p + missed want seen ≤ ct want p := by
+  classical
+  induction want generalizing seen with
+  | nil => exact ⟨fun _ => False, by simp [ct, missed]⟩
+  | cons y ys ih =>
+    rw [missed]
+    by_cases hy : y ∈ seen
+    · rw [if_pos hy]
+      obtain ⟨p, hp⟩ := ih (seen.erase y)
+      refine ⟨p, ?_⟩
+      unfold ct at *
+      rw [(List.perm_cons_erase hy).countP_eq, List.countP_cons, List.countP_cons]
+      omega
+    · rw [if_neg hy]
+      obtain ⟨p, hp⟩ := ih seen
+      let q := fun z => z = y ∨ p z
+      have lo : ct ys p ≤ ct ys q := mono (fun _ h => Or.inr h)
+      have eq : ct seen q = ct seen p := by
+        unfold ct
+        apply List.countP_congr
+        intro z hz
+        have ne : z ≠ y := by rintro rfl; contradiction
+        simp [q, ne]
+      have add : ct (y::ys) q = ct ys q + 1 := by
+        unfold ct
+        rw [List.countP_cons_of_pos (by simp [q])]
+      exact ⟨q, by rw [add,eq]; omega⟩
+
+/-- Exact meaning of the unmatched count. It is the least additive bound
+working for the excess count of every class of records. -/
+theorem missed_iff {Y : Type} [DecidableEq Y] (want seen : List Y) (d : Nat) :
+    missed want seen ≤ d ↔
+      ∀ p : Y → Bool, want.countP p ≤ seen.countP p + d := by
+  classical
+  constructor
+  · intro h p
+    have r := missedBound want seen (fun x => p x = true)
+    simp [ct] at r
+    exact Nat.le_trans r (Nat.add_le_add_left h _)
+  · intro h
+    obtain ⟨p, hp⟩ := tightEvent want seen
+    have hh := h (fun x => decide (p x))
+    unfold ct at hp
+    omega
+
+theorem missed_map_le {X Y : Type} [DecidableEq X] [DecidableEq Y] (f : X → Y)
+    (want seen : List X) : missed (want.map f) (seen.map f) ≤ missed want seen := by
+  rw [missed_iff]
+  intro p
+  rw [List.countP_map, List.countP_map]
+  exact (missed_iff _ _ _).mp (Nat.le_refl _) (p ∘ f)
+
+def comparisons (scores : List Nat) : List (List Bool) :=
+  scores.map (fun x => scores.map (fun y => Nat.blt x y))
+
+omit [DecidableEq S] in
+theorem comparisons_iff (L : List S) (u v : S → Nat) :
+    comparisons (L.map u) = comparisons (L.map v) ↔
+    ∀ x ∈ L, ∀ y ∈ L, (u x < u y ↔ v x < v y) := by
+  simp only [comparisons, List.map_map, Function.comp_def, List.map_eq_map_iff]
+  have rel (a b c d : Nat) : Nat.blt a b = Nat.blt c d ↔ (a < b ↔ c < d) := by
+    rw [Bool.eq_iff_iff, Nat.blt_eq, Nat.blt_eq]
+  simp only [rel]
+
+/-- Match rows using the order within each row, keeping all ties. -/
+def orderGap (e : Exchanges A B k) (rows : List (S → Nat)) (j : Nat) : Nat :=
+  missed ((rows.map (fun u => (visible e j).map (changeScores e j u))).map comparisons)
+         ((rows.map (fun u => (visible e j).map u)).map comparisons)
+
+theorem orderGap_le (e : Exchanges A B k) (rows : List (S → Nat)) (j : Nat) :
+    orderGap e rows j ≤ gap e rows j :=
+  missed_map_le comparisons _ _
+
+/-- A row may change its units independently of all others. -/
+theorem orderGap_invariant {I : Type} (e : Exchanges A B k) (ids : List I)
+    (u v : I → S → Nat)
+    (agree : ∀ i ∈ ids, ∀ x ∈ A ++ B, ∀ y ∈ A ++ B, (u i x < u i y ↔ v i x < v i y))
+    (j : Nat) : orderGap e (ids.map u) j = orderGap e (ids.map v) j := by
+  unfold orderGap
+  simp only [List.map_map, Function.comp_def]
+  congr 1
+  · apply List.map_congr_left
+    intro i hi
+    rw [comparisons_iff]
+    intro x hx y hy
+    exact agree i hi _ (of_decide_eq_true (List.mem_filter.mp hx).2)
+      _ (of_decide_eq_true (List.mem_filter.mp hy).2)
+  · apply List.map_congr_left
+    intro i hi
+    rw [comparisons_iff]
+    intro x hx y hy
+    exact agree i hi x (List.mem_filter.mp hx).1 y (List.mem_filter.mp hy).1
+
+private theorem landsByOrder (e : Exchanges A B k) (j : Nat) (hj : j < k)
+    (u v : S → Nat) (h : Wins A B u)
+    (same : ∀ x ∈ visible e j, ∀ y ∈ visible e j,
+      (changeScores e j u x < changeScores e j u y ↔ v x < v y)) : Land e j v := by
+  obtain ⟨a, ha, _, high⟩ := (peak_iff u B A).mpr h
+  obtain ⟨b, hb, ht⟩ := e.covers j hj a ha
+  have vb : b ∈ visible e j := List.mem_filter.mpr
+    ⟨List.mem_append_right A (e.inside j hj b hb),
+     decide_eq_true (ht.symm ▸ List.mem_append_left B ha)⟩
+  have wins : ∀ x ∈ A ++ B, e.move j x ∈ B → v x < v b := by
+    intro x hx hmove
+    have vx : x ∈ visible e j := List.mem_filter.mpr
+      ⟨hx, decide_eq_true (List.mem_append_right A hmove)⟩
+    apply (same x vx b vb).mp
+    change u (e.move j x) < u (e.move j b)
+    rw [ht]
+    exact high _ hmove
+  have allA : ∀ x ∈ A, v x < v b :=
+    fun x hx => wins x (List.mem_append_left B hx) (e.sendsA j hj x hx)
+  have pos := Nat.lt_of_le_of_lt (Nat.zero_le _) (allA a ha)
+  constructor
+  · exact (peak_iff v _ _).mp ⟨b, e.inside j hj b hb, pos, allA⟩
+  · intro l hl hn
+    exact (peak_iff v _ _).mp ⟨b, hb, pos, fun x hx =>
+      wins x (List.mem_append_right A (e.inside l hl x hx)) (e.others j hj l hl hn x hx)⟩
+
+theorem orderRatio (e : Exchanges A B k) (rows : List (S → Nat)) :
+    k * tally rows A B ≤ tally rows B A + total (orderGap e rows) k := by
+  apply combine e
+  intro j hj
+  unfold orderGap
+  rw [List.map_map, List.map_map]
+  apply localTransfer
+  intro u v eq hw
+  exact landsByOrder e j hj u v hw ((comparisons_iff _ _ _).mp eq)
+
+theorem orderCounts (e : Exchanges A B k) (u : Nat → S → Nat)
+    (h : total (orderGap e ((List.range (k+1)).map u)) k = 0)
+    (sep : ∀ i, i ≤ k → evalSet (u i) A ≠ evalSet (u i) B) :
+    k ≤ turner_orbitCountB u A B k ∧
+    turner_orbitCountA u A B k ≤ 1 ∧
+    k * turner_orbitCountA u A B k ≤ turner_orbitCountB u A B k ∧
+    (2 ≤ k → turner_orbitCountA u A B k < turner_orbitCountB u A B k) := by
+  have r := orderRatio e ((List.range (k+1)).map u)
+  rw [h, Nat.add_zero] at r
+  exact bounds u r sep
+
+theorem units :
+    let first := [three 2 0 0, three 0 2 0, three 0 0 2]
+    let rescaled := [three 4 0 0, three 0 2 0, three 0 0 2]
+    let second := [three 2 0 0, three 0 2 0, three 0 1 2]
+    total (gap twoBlocks first) 2 = 0 ∧
+    total (gap twoBlocks rescaled) 2 = 4 ∧
+    total (orderGap twoBlocks first) 2 = 0 ∧
+    total (orderGap twoBlocks rescaled) 2 = 0 ∧
+    total (orderGap twoBlocks second) 2 = 3 ∧
+    tally rescaled [0] [1,2] = 1 ∧ tally rescaled [1,2] [0] = 2 ∧
+    total (orderGap twoBlocks [three 2 0 0]) 2 = 2 ∧
+    total (gap twoBlocks [three 2 0 0]) 2 = 2 := by decide
+
+#print axioms missed_iff
+#print axioms missed_map_le
+#print axioms comparisons_iff
+#print axioms orderGap_le
+#print axioms orderGap_invariant
+#print axioms orderRatio
+#print axioms orderCounts
+#print axioms units
+
+
+/- Before seeing a single score. A layout assigns an outcome label to each option.
+All occurrences of a label use the same value in a scoring, but the scoring
+itself is arbitrary. No chosen row, preference or ordering enters designGap. -/
+
+variable {X : Type}
+
+def scored (design : List (S → X)) (w : X → Nat) : List (S → Nat) :=
+  design.map (fun m => w ∘ m)
+
+def designGap [DecidableEq X] (e : Exchanges A B k) (design : List (S → X)) (j : Nat) :=
+  missed (design.map (fun m => (visible e j).map (m ∘ e.move j)))
+         (design.map (fun m => (visible e j).map m))
+
+theorem scoreGap_le [DecidableEq X] (e : Exchanges A B k) (design : List (S → X))
+    (w : X → Nat) (j : Nat) :
+    gap e (scored design w) j ≤ designGap e design j := by
+  unfold gap scored designGap
+  have ht := missed_map_le (fun r : List X => r.map w)
+    (design.map (fun m => (visible e j).map (m ∘ e.move j)))
+    (design.map (fun m => (visible e j).map m))
+  simpa only [List.map_map, Function.comp_def, changeScores] using ht
+
+private theorem totalMono (c d : Nat → Nat) (h : ∀ j, c j ≤ d j) (n : Nat) :
+    total c n ≤ total d n := by
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih => exact Nat.add_le_add ih (h n)
+
+/-- Certify a schedule uniformly before assigning values to its labels. -/
+theorem designRatio [DecidableEq X] (e : Exchanges A B k) (design : List (S → X)) :
+    ∀ w : X → Nat, k * tally (scored design w) A B ≤
+      tally (scored design w) B A + total (designGap e design) k := by
+  intro w
+  exact Nat.le_trans (measuredRatio e _)
+    (Nat.add_le_add_left (totalMono _ _ (scoreGap_le e design w) k) _)
+
+/-- Move the exceptional label once through each position. The statement covers
+either strict ranking of the two labels as well as the all-tied case. -/
+theorem beforeScoring (w : Nat → Nat) :
+    let rows := scored [mark 0, mark 1, mark 2] w
+    2 * tally rows [0] [1,2] ≤ tally rows [1,2] [0] := by
+  have hz : total (designGap twoBlocks [mark 0, mark 1, mark 2]) 2 = 0 := by decide
+  have h := designRatio twoBlocks [mark 0, mark 1, mark 2] w
+  rw [hz, Nat.add_zero] at h
+  exact h
+
+/-- An extra copy of the second row spoils exact exchangeability. There the label
+at A is also available at B, so no scoring can make this extra row an A win.
+The bound still holds uniformly, and both sides can have genuine wins. -/
+theorem balanceNotNecessary :
+    let design := [mark 1, mark 0, mark 1, mark 2]
+    total (designGap twoBlocks design) 2 = 1 ∧
+    (∀ w : Nat → Nat, 2 * tally (scored design w) [0] [1,2] ≤
+                        tally (scored design w) [1,2] [0]) ∧
+    tally (scored design id) [0] [1,2] = 1 ∧
+    tally (scored design id) [1,2] [0] = 3 := by
+  refine ⟨by decide, ?_, by decide, by decide⟩
+  intro w
+  have no : strictlyPrefersB (w ∘ mark 1) [1,2] [0] = false := by
+    apply Bool.eq_false_iff.mpr
+    intro yes
+    unfold strictlyPrefersB at yes
+    rw [Nat.blt_eq] at yes
+    obtain ⟨a, ha, _, hi⟩ := (peak_iff _ _ _).mpr yes
+    simp at ha
+    subst a
+    exact Nat.lt_irrefl _ (hi 2 (by decide))
+  have h := beforeScoring w
+  dsimp only at h
+  change 2 * tally ((w ∘ mark 1)::scored [mark 0, mark 1, mark 2] w) [0] [1,2] ≤
+    tally ((w ∘ mark 1)::scored [mark 0, mark 1, mark 2] w) [1,2] [0]
+  unfold tally at *
+  rw [List.countP_cons, List.countP_cons]
+  simp only [no, Bool.false_eq_true, if_false, Nat.add_zero]
+  exact Nat.le_trans h (Nat.le_add_right _ _)
+
+#print axioms scoreGap_le
+#print axioms designRatio
+#print axioms beforeScoring
+#print axioms balanceNotNecessary
+
 end OrbitAudit
