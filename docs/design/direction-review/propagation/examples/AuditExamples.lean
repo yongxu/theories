@@ -28,6 +28,7 @@ import AllReflections
 import SlabThreshold
 import HalfCharge
 import SlabProtocol
+import LargerRecord
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -107,5 +108,12 @@ run_cmd Audit.auditModules [
   `SlabDrift, `SlabDynamics, `ProbeContinuation, `SlabUnique,
   `SlabSeparation, `SlabCut, `SlabWindow, `SlabPhoton,
   `LightBounce, `SlabEnd, `SlabArrival, `SlabReceipt,
-  `SlabVerdict, `SlabThreshold, `HalfCharge, `SlabProtocol
+  `SlabVerdict, `SlabThreshold, `HalfCharge, `SlabProtocol,
+  `ScaleMirror, `MirrorFlight, `OrderRoutes, `FourthShift,
+  `FourthCut, `FourthVerdict, `EchoExpansion, `FourthRead,
+  `PulseCross, `ObserverTrack, `BlueArrival, `OpticalRoutes,
+  `TwoSends, `RouteLabels, `InducedOrder, `OrderBand,
+  `PastRoutes, `MarkedOrder, `CausalCutoff, `ActualTracks,
+  `ActualTest, `SlabLaw, `CovarianceRead, `UnseenAxes,
+  `LargerRecord
 ]
