@@ -28,6 +28,15 @@ compile "$review/causal-order/formation" FiniteChoice Network Wiring Catalogue O
   WiringIdentity FinitePart Splicing FiniteRange Novelty FirstLoss Locality BranchAssignment \
   SharedOrigin SharedSubstitution TreeDiagram UniformTests Fold SupplyUpdate JointSimulation \
   JointSupply JointProduct
+# Keep both distinct Inquiry modules without changing either source.
+history="$review/causal-order/history"
+cp "$history/Inquiry.lean" "$out/OriginInquiry.lean"
+grep -qx 'import Inquiry' "$history/Matching.lean"
+sed 's/^import Inquiry$/import OriginInquiry/' "$history/Matching.lean" > "$out/Matching.lean"
+compile "$out" OriginInquiry
+compile "$history" Transformers
+compile "$out" Matching
+compile "$history" UniformChoice
 compile "$review/formed-dependence/neighbors" Turns Meeting
 compile "$review/formed-dependence" Contact
 compile "$review/formed-dependence/division" LocalPulse PartitionLaw Inheritance Delivery Obstruction \
@@ -158,7 +167,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   AnotherLocalPast SixPossibleOrders CanChangeOnesMind WhenTheQuestionReturns
   WhenTheCallerLeaves IndependentChanges TheOrdersInTheStock FreshFromBothSides
   NoPermanentSpeaker AfterEachChange
-  AtTheMomentOfTheCall)
+  AtTheMomentOfTheCall
+  WhichOfferIsSafe ResponseConditions TwoDepartures UnseenExit TakingPart
+  EitherSideCanAsk AChangeOfOrder NeitherWasThere
+  ChoiceAcrossTrials ResponsesUnderBothOutcomes ComparedAfterActing
+  ThreeInsteadOfTwo ASecondPossibleVoice)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -212,3 +225,4 @@ python3 -B "$here/check_deadlines.py"
 python3 -B "$here/check_removal.py"
 python3 -B "$here/check_local_choice.py"
 python3 -B "$here/check_replacement.py"
+python3 -B "$here/check_unseen.py"

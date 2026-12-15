@@ -6,6 +6,8 @@
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
 
+**能接手了，自己会知道吗？** [两次离场倒过来走，空档消失，消息却没到接手的人那里](WHEN-ONE-CAN-TELL.zh.md#order)。[即使中途每一步的在场清单都一样，让谁参与仍会改变能否分辨](WHEN-ONE-CAN-TELL.zh.md#message)。[同样的事各自都做得到，能交出同一个办法吗？](WHEN-ONE-CAN-TELL.zh.md#choice)
+
 **原来应声的人离开了，能有谁来接？** [让左边传出自己过去有没有做过同样的事](WHEN-SOMEONE-ELSE-ANSWERS.zh.md#bit)，八种搭档都能在原人离去后接手。换一对来撤回，[同样的事做成了，下一位却未必还能做](WHEN-SOMEONE-ELSE-ANSWERS.zh.md#changed)。
 
 **不知道找谁，能否由合适的一位自己响应？** [从同样两项开始，每一处只听自己成功相遇时在左还是在右](WHO-OFFERS.zh.md#birth)，记四态就够，三态会认错。[让后来者真的撤回一次，材料恢复了，响应却冲突了](WHO-OFFERS.zh.md#limit)。
@@ -146,4 +148,4 @@
 <a id="check"></a>
 ## 核验
 
-仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。[分化复算](check_divide.py)检查相消、整份继承与同号拆分。[比较复算](check_comparisons.py)逐对消解，并枚举两次与三次的问法。[接续复算](check_pulse.py)从逐次分化、写入、采样与撤回查每一次实际交接。[带正负量的复算](check_amount.py)逐步检查抵消和重新发起。[接触次序复算](check_turns.py)遍历三处的六个有方向的机会。[无指派复算](check_replies.py)从每处各自发出和收到的请求核对谁真的参与。[异议复算](check_objections.py)从两次实际尝试核到原场景是否恢复。[同步写入复算](check_shared_field.py)核对谁来得及听全意见与最后能否执行。[旧联系消散之前的复算](check_before_cut.py)从两次命中情况核到六处写入与最后的命令。[两种伙伴复算](check_partners.py)查明补齐两项所需的尝试。[交接复算](check_handover.py)与[让开时的复算](check_taking_turns.py)追查临时作用和穿插次序。[后来选择的复算](check_later.py)检查两种交付、两种取舍和允许剩下哪些作用。[记录复算](check_records.py)比较读数、传递次序和遗失条件。两个源目录同有 `Window.lean`，脚本只在临时目录中将回传那一份改名为 `ReturnWindow` 并改其一处导入。这些是形式证明与有限算例，尚无现场实测。
+仓库根目录运行 `bash docs/design/direction-review/joint-redirection/check.sh`。脚本按依赖编译，旧准入程序复用三个固定历史源件。用 [ProofAudit](../ProofAudit.lean) 逐声明核对本目录，允许 Lean 标准的 `propext`、`Classical.choice`、`Quot.sound`。[独立枚举](check_cases.py)从局部回应表、实际可达配对和逐格收件复查小例。[接触次序复算](check_attempts.py)另从整数反射起步，逐步比较空试与根据成败改选。[无参照复算](check_raw.py)在每次接触后更新系数，独立核对原值与输入能否分辨。[撤去记录后的复算](check_field.py)逐次倒推初值，对照两种相遇方向。[分化复算](check_divide.py)检查相消、整份继承与同号拆分。[比较复算](check_comparisons.py)逐对消解，并枚举两次与三次的问法。[接续复算](check_pulse.py)从逐次分化、写入、采样与撤回查每一次实际交接。[带正负量的复算](check_amount.py)逐步检查抵消和重新发起。[接触次序复算](check_turns.py)遍历三处的六个有方向的机会。[无指派复算](check_replies.py)从每处各自发出和收到的请求核对谁真的参与。[异议复算](check_objections.py)从两次实际尝试核到原场景是否恢复。[同步写入复算](check_shared_field.py)核对谁来得及听全意见与最后能否执行。[旧联系消散之前的复算](check_before_cut.py)从两次命中情况核到六处写入与最后的命令。[两种伙伴复算](check_partners.py)查明补齐两项所需的尝试。[交接复算](check_handover.py)与[让开时的复算](check_taking_turns.py)追查临时作用和穿插次序。[后来选择的复算](check_later.py)检查两种交付、两种取舍和允许剩下哪些作用。[记录复算](check_records.py)比较读数、传递次序和遗失条件。两个源目录同有 `Window.lean`，脚本只在临时目录中将回传那一份改名为 `ReturnWindow` 并改其一处导入。两条线都有 `Inquiry.lean`，同样只在临时目录中给因果线的那一份用 `OriginInquiry` 这个导入名。[交接现场复算](check_unseen.py)核对两种发起方向和交接前再撤回的分支。这些是形式证明与有限算例，尚无现场实测。
