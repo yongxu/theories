@@ -12,7 +12,7 @@ def sampling(n):
     return sorted({0, n-1, *range(0, n, 257)})
 
 
-def check(train, test):
+def regenerate(train):
     model = {k: trial.Learner() for k in trial.CHANNELS}
     for row in train:
         if not row.get("opened"):
@@ -33,6 +33,11 @@ def check(train, test):
                 model[label].record(f, k, table[slot] if slot >= 0 else None, y, credit)
         finally:
             trial.close(p)
+    return model
+
+
+def check(train, test):
+    model = regenerate(train)
     rules = {label: agent.freeze() for label, agent in model.items()}
     for rows, training in ((train, True), (test, False)):
         for i in sampling(len(rows)):
