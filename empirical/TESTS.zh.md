@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 184 项，未通过的在前（全部 237 项中：「未通过」18，「有通过，有未通过」111，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」43，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 189 项，未通过的在前（全部 242 项中：「未通过」19，「有通过，有未通过」114，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」44，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 14 | 92 | · | · | 2 | 1 | 39 | 2 | 8 | 11 | 1 | · | 30 |
+| 未指明论题 | 15 | 95 | · | · | 2 | 1 | 40 | 2 | 8 | 11 | 1 | · | 30 |
 
 ## 未通过
 
@@ -53,6 +53,7 @@
 | [**Reader's challenge**](../docs/design/direction-review/participation/PAYMENT.zh.md#adversary) 诚实说未定，会花光以后的机会吗？<a id="trial-participation-challenge"></a> | — | [2026-12-15](../docs/design/direction-review/participation/CHALLENGE.zh.md) | 2026-12-15 | 六个自然余款为 352 的起点上，逐批低额净判对 25,877，超过后来跳过的 10,320 次。留一次能在其中 2,223 次答对。读者预言的反例未成立。 |
 | [**Keeping a distinction**](synthetic/learning-opportunities/inward/README.zh.md#scores) 撤掉辅助教学，原来的区别还能保住或学回吗？<a id="trial-learning-inside"></a> | — | [2026-12-15](synthetic/learning-opportunities/inward/PLAN.zh.md) | 2026-12-15 | 一组装回旧头后从 129 道全对降到 66 道。四项判断都未达到六组过五组的要求。 |
 | [**Learning from the next reader**](synthetic/learning-opportunities/next-learner/README.zh.md) B 能根据 C 的实得学会怎样选第二题吗？<a id="trial-learning-next"></a> | — | [2026-12-15](synthetic/learning-opportunities/next-learner/PLAN.zh.md) | 2026-12-15 | 12,288 个请求中只有 197 处能因 B 改问而改变 C 的实得。学习者在其中选对 96 处，轮换 103 处。 |
+| [**First question**](synthetic/inquiry-inheritance/before-reserving/asking/README.zh.md#held) 按回款选第一题能帮助交接吗？<a id="trial-inquiry-first"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/asking/PLAN.zh.md) | 2026-12-15 | Q1 至 Q4 全未通过。4096 个训练起点后，在 1536 个新起点的两站，G 可报实得平均 13738.88 格，固定寄 C 有 13979.53 格。 |
 
 ## 有通过，有未通过
 
@@ -171,6 +172,9 @@
 | [**Using an inherited table**](../docs/design/direction-review/participation/CORRECTION.zh.md#carry) 接手人读旧表，哪些变化会让他答错？<a id="trial-participation-carry"></a> | — | [2026-12-15](../docs/design/direction-review/participation/CARRY.zh.md) | 2026-12-15 | 与 TURN 共用 128 份收尾，保守读者在原两种变化中答对 197 次，错 0 次。新增两种中答对 131 次，错 2 次。三次有害使用共用一次取样。 |
 | [**Checking a correction**](../docs/design/direction-review/participation/CORRECTION.zh.md#second) 纠正有害使用以后，下一次还改得动吗？<a id="trial-participation-second"></a> | — | [2026-12-15](../docs/design/direction-review/participation/SECOND.zh.md) | 2026-12-15 | 96 个起点共 1,536 个位置，追加核验挡下 3 次有害使用，漏过 2 次。另放弃 189 次有益使用，41 处不再能在两种后续都过线。 |
 | [**Disagreement between halves**](../docs/design/direction-review/participation/CORRECTION.zh.md#halves) 两半意见不同时再查，能保住所有后续吗？<a id="trial-participation-halves"></a> | — | [2026-12-15](../docs/design/direction-review/participation/HALVES.zh.md) | 2026-12-15 | 另 96 个起点。较能付就加查少付 4,800，少失去 20 处后续，仍失去 28 处。标中 411 处原无有害使用，两次害处都在标记之外。 |
+| [**Investigating at work**](synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#scores) 用工作中的结算找分界，下一位用得上吗？<a id="trial-inquiry-work"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/asking/during/PLAN.zh.md) | 2026-12-15 | 同一批 1536 个起点另取后续。W1、W3 通过，W2、W4 未过。局部变化中 I 越界三次，H 正常承担时这三处仍能开工。更正启动时点后原判保留。 |
+| [**One small action**](synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#scores) 专门试一格能胜过稍偏向一方吗？<a id="trial-inquiry-return"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/asking/during/RETURN.zh.md) | 2026-12-15 | 2048 个新起点，126 个能逐笔做。两种初始微偏都逐个复现了试探办法的 107 次双过。C1、C2、C4 通过，C3 未过。 |
+| [**Changing course**](synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#rethink) 能判断什么时候该换一种用旧账的办法吗？<a id="trial-inquiry-revision"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/asking/during/REVISION.zh.md) | 2026-12-15 | 4096 个新起点，246 个能开工。D3 通过，D1、D2、D4 未过。把读者提议移到空账上，984 条路都没读到其中一类符号。原判只适用于该移用。 |
 
 ## 评分之前被拒绝
 
@@ -259,6 +263,7 @@
 | [**After a hold**](../docs/design/direction-review/participation/REVIEW.zh.md#after) 交给下一位后，未定的信怎样影响行动？<a id="trial-participation-after"></a> | — | [2026-12-15](../docs/design/direction-review/participation/AFTER.zh.md) | 2026-12-15 | 旧名次试验中 128 份末态各接四种新后续。指定的 14 份未定原件，直接用有 28 次有益、28 次有害，均无力再查。全部 512 种后续里，复核后实用 253 次，未见劣于停用。D1、D2、D3a、D3b 通过。 |
 | [**What the scores fix**](synthetic/learning-opportunities/readback/README.zh.md#ball) 固定权重，主任务分数能确定另一头的判答吗？<a id="trial-learning-geometry"></a> | — | [2026-12-15](synthetic/learning-opportunities/readback/GEOMETRY.zh.md) | 2026-12-15 | 在原六份权重上继续诊断，确定 723/774 个符号，包括两个错误。只给胜出类别时，六组都有异答见证。 |
 | [**Two possible continuations**](../docs/design/direction-review/participation/CORRECTION.zh.md#turn) 能看出沿用有害，就能交出可用的程序吗？<a id="trial-participation-turn"></a> | — | [2026-12-15](../docs/design/direction-review/participation/TURN.zh.md) | 2026-12-15 | 32 个新起点共 128 份收尾，106 份能辨认，66 份能在两种变化下都交付过线。三对同起点、同程序、同上次操作且都可开工，互换余额成败全对调。 |
+| [**Restoring the handoff**](synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#rethink) 把原来 134 笔经历还给读者会怎样？<a id="trial-inquiry-repair"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/asking/during/REPAIR.zh.md) | 2026-12-15 | 沿用上一批起点，R1 至 R4 通过。恢复前史后，246 个开工起点中有 229 个在两种变化下质量都过线。事后查账，仅 21 个还能在两路都再付同价费用。 |
 
 ## 由登记的规则判定
 
