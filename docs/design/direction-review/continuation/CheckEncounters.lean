@@ -1,6 +1,6 @@
 import ProofAudit
 import HandingItBack
-import WhenToPassBack
+import WhenToOpen
 import FourReadings
 import AfterTheMessage
 import ReorderedPast
@@ -23,6 +23,8 @@ run_cmd Audit.auditModules [
   `SameEncounters,
   `FirstOldMessage,
   `WhenToPassBack,
+  `DuringPreparation,
+  `WhenToOpen,
   `ThreeWaysBack,
   `HandingItBack,
   `NecessaryReadings,

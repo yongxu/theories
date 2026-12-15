@@ -138,6 +138,7 @@ compile "$base/formation-of-concern" AfterTheSameHistory
 compile "$here" OneMoreCall ContactMemory TwoEarlierChanges FirstReturnSignal WhenTheSignalMatters \
   WhichPreparation CarriedSignal ReturningReceiver RepeatedPassage RepeatedAnswer TwoTestsForAllRounds \
   NecessaryReadings FourReadings AfterTheMessage ReorderedPast RepeatedPreparation WhenRepliesBegin \
-  SameEncounters FirstOldMessage WhenToPassBack ThreeWaysBack HandingItBack CheckEncounters
+  SameEncounters FirstOldMessage WhenToPassBack DuringPreparation WhenToOpen \
+  ThreeWaysBack HandingItBack CheckEncounters
 python3 -B "$here/check_receipts.py"
 python3 -B "$here/check_handoff.py"
