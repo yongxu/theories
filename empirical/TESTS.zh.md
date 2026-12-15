@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 156 项，未通过的在前（全部 209 项中：「未通过」14，「有通过，有未通过」93，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」37，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 159 项，未通过的在前（全部 212 项中：「未通过」14，「有通过，有未通过」95，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」38，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 10 | 74 | · | · | 2 | 1 | 33 | 2 | 8 | 11 | 1 | · | 30 |
+| 未指明论题 | 10 | 76 | · | · | 2 | 1 | 34 | 2 | 8 | 11 | 1 | · | 30 |
 
 ## 未通过
 
@@ -149,6 +149,8 @@
 | [**EMP1-E2**](synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md) 模加、异或与保持 | — | 2026-12-09 | 2026-12-09 | 四个种子在采样点达到 85%，末次只有两个仍达标。预注册判据取末次均值。 |
 | [**REAL-LLM-D1-D2-D3**](llm/real-llm-d1-d2-d3-probes/RESULTS.md) 三组语言模型探测 | — | 2026-12-09 | 2026-12-09 | 六项中五项通过。D3 未能证实看见与实际计入之间有预期的差距。 |
 | [**RTP2-v2**](agents/live-multiturn-airgap-agent-v2/RESULTS.md) 拥挤条件下的多轮读取 | — | 2026-12-09 | 2026-12-09 | 两个模型在含长输入、滚动摘要的十二项检验中通过八项，保留四项失败。 |
+| [**Sending**](synthetic/inquiry-inheritance/before-reserving/README.zh.md#learning) 停用后，谁还能重查？<a id="trial-sending"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/PLAN.zh.md) | 2026-12-15 | 256 对训练、128 对新检验。42 对发出恒零，改寄原件后 10 对达到严格的重新学习与交接要求。逐行反馈奏效，回信改变了后来的选择，却没胜过固定寄原件。F1、F2、E1、R2 通过，R1 失败。 |
+| [**Postage**](synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost) 先回信，还是先让下一位复核？<a id="trial-postage"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/AFTER.zh.md) | 2026-12-15 | 在 Sending 的 128 对上另取新复核。先复核在第 0 站新增 18 对开工，全未通过。新增的 13 对双向通过都来自原可开工者。两路都实付邮资，先复核的做法却不能保证邮资。H1 失败，H2、H3 通过。 |
 
 ## 评分之前被拒绝
 
@@ -231,6 +233,7 @@
 | [**RTP1**](agents/real-trace-pipeline/RESULTS.md) 离线测量核对 | — | 2026-12-09 | 2026-12-09 | 八项流水线单测通过。四份离线重放复用旧数据，不增加独立训练证据。 |
 | [**EX8-PARA-CANON**](synthetic/ex8-paraphrase-canonical-lab/RESULTS.md) 改写与歧义 | — | — | — | 四项规则全部通过，含遇到歧义或缺少核验依据就转交。登记未分列冻结与运行日期。 |
 | [**TR2 (Stage B)**](llm/tr2-stage-b-modal/RESULTS.md) 提示在哪一步改变了行动<a id="trial-tr2-stage-b"></a> | — | 2026-11-04 | 2026-12-09 | 原 FREEZE-7 在四个检查点执行。通过指测量与对照核验，未据此判定理论命题。 |
+| [**Sending repeat**](synthetic/inquiry-inheritance/before-reserving/README.zh.md#repeat) 按回款改寄件，换一批还成立吗？<a id="trial-sending-repeat"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/REPEAT.zh.md) | 2026-12-15 | 原六格规则在另 4096 次训练、1024 对新检验中，平均质量 0.110798，胜过只按站或动作事后选择的 0.109705。第 0 站新增 54 对通过、失去 47 对。事后选出的简单规则更好。R3、R4 通过，保留原 R1 失败。 |
 
 ## 由登记的规则判定
 
