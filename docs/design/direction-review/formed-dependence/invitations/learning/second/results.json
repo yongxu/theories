@@ -1,0 +1,1976 @@
+{
+  "checked": [
+    [
+      "true",
+      1
+    ],
+    [
+      "true",
+      8
+    ],
+    [
+      "identity",
+      1
+    ],
+    [
+      "identity",
+      8
+    ],
+    [
+      "other",
+      1
+    ],
+    [
+      "other",
+      8
+    ]
+  ],
+  "data": {
+    "base_draws": 55,
+    "digest": "9b865b254276749a78deeea16ffbc6df876c9e1ead65c6faf9450fe11dbd8d14",
+    "n": 96,
+    "other_partner_draws": 253,
+    "success_indices": [
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      5,
+      5,
+      1,
+      1,
+      2,
+      2,
+      4,
+      4,
+      0,
+      0,
+      4,
+      4,
+      2,
+      2,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      2,
+      2,
+      5,
+      5,
+      3,
+      3,
+      5,
+      5,
+      4,
+      4,
+      0,
+      0,
+      1,
+      1,
+      5,
+      5,
+      0,
+      0,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      4,
+      4,
+      0,
+      0,
+      3,
+      3,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      4,
+      4,
+      0,
+      0,
+      5,
+      5
+    ],
+    "train_duplicates": [],
+    "width": 6
+  },
+  "end": 281,
+  "odd_mass": {
+    "7": [
+      0.44477766041521244,
+      0.028486030192841575
+    ],
+    "29": [
+      0.13987015885975604,
+      0.1272994030883449
+    ],
+    "71": [
+      0.12881461803563737,
+      0.11444462222731493
+    ]
+  },
+  "protocol": "848726888817053b272fea7b06adae095816d998",
+  "runs": {
+    "identity": {
+      "0": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "1": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "8": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "64": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "281": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "512": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "4096": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "32768": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "262144": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "2097152": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      }
+    },
+    "other": {
+      "0": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "1": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "8": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 85,
+          "lost": 11,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 82,
+          "lost": 14,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 85,
+          "lost": 11,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "64": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "281": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "512": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "4096": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "32768": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "262144": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "2097152": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      }
+    },
+    "true": {
+      "0": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "1": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 95,
+          "lost": 1,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "8": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 48,
+          "lost": 48,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "64": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 12,
+          "lost": 84,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "281": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "512": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "4096": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "32768": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "262144": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      },
+      "2097152": {
+        "equation": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-7": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "mlp-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "walk-29": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-7": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "walk-71": {
+          "correct": 0,
+          "lost": 96,
+          "ties": 0
+        },
+        "word-29": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        },
+        "word-7": {
+          "correct": 93,
+          "lost": 0,
+          "ties": 5
+        },
+        "word-71": {
+          "correct": 96,
+          "lost": 0,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "strict_winners_on_train": {
+    "KKKK": 38,
+    "KKKL": 47,
+    "KKKR": 31,
+    "KKKX": 30,
+    "KKLK": 47,
+    "KKLL": 45,
+    "KKLR": 22,
+    "KKLX": 115,
+    "KKRK": 31,
+    "KKRL": 38,
+    "KKRR": 39,
+    "KKRX": 111,
+    "KKXK": 30,
+    "KKXL": 108,
+    "KKXR": 112,
+    "KKXX": 32,
+    "KLKK": 47,
+    "KLKL": 51,
+    "KLKR": 36,
+    "KLKX": 60,
+    "KLLK": 45,
+    "KLLL": 41,
+    "KLLR": 31,
+    "KLLX": 52,
+    "KLRK": 22,
+    "KLRL": 51,
+    "KLRR": 52,
+    "KLRX": 137,
+    "KLXK": 115,
+    "KLXL": 48,
+    "KLXR": 141,
+    "KLXX": 48,
+    "KRKK": 31,
+    "KRKL": 36,
+    "KRKR": 28,
+    "KRKX": 112,
+    "KRLK": 38,
+    "KRLL": 46,
+    "KRLR": 30,
+    "KRLX": 137,
+    "KRRK": 39,
+    "KRRL": 51,
+    "KRRR": 52,
+    "KRRX": 48,
+    "KRXK": 111,
+    "KRXL": 164,
+    "KRXR": 35,
+    "KRXX": 31,
+    "KXKK": 30,
+    "KXKL": 60,
+    "KXKR": 112,
+    "KXKX": 42,
+    "KXLK": 108,
+    "KXLL": 40,
+    "KXLR": 192,
+    "KXLX": 31,
+    "KXRK": 112,
+    "KXRL": 144,
+    "KXRR": 44,
+    "KXRX": 48,
+    "KXXK": 32,
+    "KXXL": 48,
+    "KXXR": 31,
+    "KXXX": 34,
+    "LKKK": 47,
+    "LKKL": 45,
+    "LKKR": 38,
+    "LKKX": 108,
+    "LKLK": 51,
+    "LKLL": 41,
+    "LKLR": 51,
+    "LKLX": 48,
+    "LKRK": 36,
+    "LKRL": 46,
+    "LKRR": 51,
+    "LKRX": 164,
+    "LKXK": 60,
+    "LKXL": 40,
+    "LKXR": 144,
+    "LKXX": 48,
+    "LLKK": 45,
+    "LLKL": 41,
+    "LLKR": 46,
+    "LLKX": 40,
+    "LLLK": 41,
+    "LLLL": 17,
+    "LLLR": 56,
+    "LLLX": 21,
+    "LLRK": 31,
+    "LLRL": 56,
+    "LLRR": 51,
+    "LLRX": 117,
+    "LLXK": 52,
+    "LLXL": 21,
+    "LLXR": 73,
+    "LLXX": 21,
+    "LRKK": 22,
+    "LRKL": 31,
+    "LRKR": 30,
+    "LRKX": 192,
+    "LRLK": 51,
+    "LRLL": 56,
+    "LRLR": 38,
+    "LRLX": 117,
+    "LRRK": 52,
+    "LRRL": 51,
+    "LRRR": 57,
+    "LRRX": 117,
+    "LRXK": 137,
+    "LRXL": 117,
+    "LRXR": 120,
+    "LRXX": 35,
+    "LXKK": 115,
+    "LXKL": 52,
+    "LXKR": 137,
+    "LXKX": 31,
+    "LXLK": 48,
+    "LXLL": 21,
+    "LXLR": 117,
+    "LXLX": 16,
+    "LXRK": 141,
+    "LXRL": 73,
+    "LXRR": 73,
+    "LXRX": 35,
+    "LXXK": 48,
+    "LXXL": 21,
+    "LXXR": 35,
+    "LXXX": 15,
+    "RKKK": 31,
+    "RKKL": 22,
+    "RKKR": 39,
+    "RKKX": 112,
+    "RKLK": 36,
+    "RKLL": 31,
+    "RKLR": 52,
+    "RKLX": 141,
+    "RKRK": 28,
+    "RKRL": 30,
+    "RKRR": 52,
+    "RKRX": 35,
+    "RKXK": 112,
+    "RKXL": 192,
+    "RKXR": 44,
+    "RKXX": 31,
+    "RLKK": 38,
+    "RLKL": 51,
+    "RLKR": 51,
+    "RLKX": 144,
+    "RLLK": 46,
+    "RLLL": 56,
+    "RLLR": 51,
+    "RLLX": 73,
+    "RLRK": 30,
+    "RLRL": 38,
+    "RLRR": 57,
+    "RLRX": 120,
+    "RLXK": 137,
+    "RLXL": 117,
+    "RLXR": 73,
+    "RLXX": 35,
+    "RRKK": 39,
+    "RRKL": 52,
+    "RRKR": 52,
+    "RRKX": 44,
+    "RRLK": 51,
+    "RRLL": 51,
+    "RRLR": 57,
+    "RRLX": 73,
+    "RRRK": 52,
+    "RRRL": 57,
+    "RRRR": 17,
+    "RRRX": 21,
+    "RRXK": 48,
+    "RRXL": 117,
+    "RRXR": 21,
+    "RRXX": 21,
+    "RXKK": 111,
+    "RXKL": 137,
+    "RXKR": 48,
+    "RXKX": 48,
+    "RXLK": 164,
+    "RXLL": 117,
+    "RXLR": 117,
+    "RXLX": 35,
+    "RXRK": 35,
+    "RXRL": 120,
+    "RXRR": 21,
+    "RXRX": 16,
+    "RXXK": 31,
+    "RXXL": 35,
+    "RXXR": 21,
+    "RXXX": 15,
+    "XKKK": 30,
+    "XKKL": 115,
+    "XKKR": 111,
+    "XKKX": 32,
+    "XKLK": 60,
+    "XKLL": 52,
+    "XKLR": 137,
+    "XKLX": 48,
+    "XKRK": 112,
+    "XKRL": 137,
+    "XKRR": 48,
+    "XKRX": 31,
+    "XKXK": 42,
+    "XKXL": 31,
+    "XKXR": 48,
+    "XKXX": 34,
+    "XLKK": 108,
+    "XLKL": 48,
+    "XLKR": 164,
+    "XLKX": 48,
+    "XLLK": 40,
+    "XLLL": 21,
+    "XLLR": 117,
+    "XLLX": 21,
+    "XLRK": 192,
+    "XLRL": 117,
+    "XLRR": 117,
+    "XLRX": 35,
+    "XLXK": 31,
+    "XLXL": 16,
+    "XLXR": 35,
+    "XLXX": 15,
+    "XRKK": 112,
+    "XRKL": 141,
+    "XRKR": 35,
+    "XRKX": 31,
+    "XRLK": 144,
+    "XRLL": 73,
+    "XRLR": 120,
+    "XRLX": 35,
+    "XRRK": 44,
+    "XRRL": 73,
+    "XRRR": 21,
+    "XRRX": 21,
+    "XRXK": 48,
+    "XRXL": 35,
+    "XRXR": 16,
+    "XRXX": 15,
+    "XXKK": 32,
+    "XXKL": 48,
+    "XXKR": 31,
+    "XXKX": 34,
+    "XXLK": 48,
+    "XXLL": 21,
+    "XXLR": 35,
+    "XXLX": 15,
+    "XXRK": 31,
+    "XXRL": 35,
+    "XXRR": 21,
+    "XXRX": 15,
+    "XXXK": 34,
+    "XXXL": 15,
+    "XXXR": 15,
+    "XXXX": 0
+  }
+}
