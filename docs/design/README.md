@@ -1,5 +1,7 @@
 # 架构与演化设计档案 · Design & Architecture Dossiers
 
+**[音乐与生生　两声相遇之后，下一声从哪里来？](direction-review/music/README.zh.md)**　[Ren 的原问与两条路](direction-review/music/DIALOGUE-2026-12-15.zh.md#two) · [提早收音，哪一对留下的能量更多？](direction-review/music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](direction-review/music/MUSICIANS.zh.md#score)
+
 **[学得越好，后来的人还越能学吗？](direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
 [当前研究入口](direction-review/README.md)把问题、可运行的构造和下一次检验放在一起。下表另收各阶段设计，旧稿保留成文时的判断。
@@ -9,6 +11,8 @@
 [一次交接怎样改变下一次学习](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md) · 2026-12-15 · [原检验与失败](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#learning) · [另取起点复验](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#repeat) · [延付邮资的证明与代价](../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost)
 
 [繁荣、智能与跨尺度共同成长](direction-review/FLOURISHING-2026-12-15.zh.md) · 2026-12-15 · [原问与回答](direction-review/FLOURISHING-DIALOGUE-2026-12-15.zh.md) · 从谁能取得配对的经历，追到学到的做法怎样改变下一次相遇。[排班、传递与纠错的证明和反例](direction-review/flourishing/README.zh.md) · [亲手换一次决定](direction-review/flourishing/index.html)
+
+[智能怎样参与生生，让理论也接受检验](direction-review/participation/README.zh.md) · 2026-12-15 · [今天的行动怎样保住后来者另出一题的机会](direction-review/participation/PROOFS.zh.md#before) · [让报告的读者找出错处](direction-review/participation/REVIEW.zh.md#print) · [复核入口](direction-review/participation/RUN.zh.md)
 
 [不同的价值，怎样一起决定一件事？](direction-review/commensurability/README.zh.md) · 2026-12-15 · [对话全文](direction-review/VALUE-DIALOGUE-2026-12-15.zh.md) · 从共同行动到固定换算率，检验成组比较、候选名单和消息时刻各自的作用。 · [从变化关系推到能否兼顾、怎样维持](direction-review/commensurability/from-change/README.zh.md) · [无我、历史与当下的取舍](direction-review/commensurability/from-change/FLOW.zh.md)
 

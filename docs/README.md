@@ -1,5 +1,7 @@
 # 文档与论文 · Docs & Papers
 
+**[音乐与生生　两声相遇之后，下一声从哪里来？](design/direction-review/music/README.zh.md)**　[Ren 的原问与两条路](design/direction-review/music/DIALOGUE-2026-12-15.zh.md#two) · [提早收音，哪一对留下的能量更多？](design/direction-review/music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](design/direction-review/music/MUSICIANS.zh.md#score)
+
 **[学得越好，后来的人还越能学吗？](design/direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](design/direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](design/direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](design/direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 
 [名单恢复了，下一次相遇还可能吗？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)　把三种补救放进同一次试验，再逐对查一遍学习记录。[谁有余力开工，谁还接得到新发现？](design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs)
@@ -7,6 +9,8 @@
 [后来者改对了，前人从回信里学到了什么？](../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#one)　一次成功改变了下一批 33 对的寄法。[同一封信没有告诉我们的事](../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#silence)
 
 [道中有我，我中有道](design/direction-review/FLOURISHING-DIALOGUE-2026-12-15.zh.md)　Ren 与 Codex 谈从小我到大我、合作与无我。[研究报告 · 繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](design/direction-review/FLOURISHING-2026-12-15.zh.md)　[接续实验 · 他们学会以后，谁还来得及纠正他们？](design/direction-review/flourishing/README.zh.md)
+
+**[智能怎样参与生生？](design/direction-review/participation/README.zh.md)**　[第一次相遇怎样帮到下一次](design/direction-review/participation/FIELD.zh.md#case) · [后来者怎样推翻我们的理由](design/direction-review/participation/REVIEW.zh.md#challenge) · [亲手改一个条件](design/direction-review/participation/index.html)
 
 [价值如此不同，我们为什么能权衡？](design/direction-review/VALUE-DIALOGUE-2026-12-15.zh.md)　Ren 与 Codex 的原问、回答和追问。接着看[没有共同价码时，怎样形成一个决定](design/direction-review/commensurability/README.zh.md)。再问[能把事情一起做成，为什么还排不出谁更重要？](design/direction-review/commensurability/from-change/README.zh.md)　[生生与无我](design/direction-review/commensurability/from-change/FLOW.zh.md)
 

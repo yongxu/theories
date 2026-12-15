@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 159 项，未通过的在前（全部 212 项中：「未通过」14，「有通过，有未通过」95，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」38，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 167 项，未通过的在前（全部 220 项中：「未通过」15，「有通过，有未通过」99，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」41，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 10 | 76 | · | · | 2 | 1 | 34 | 2 | 8 | 11 | 1 | · | 30 |
+| 未指明论题 | 11 | 80 | · | · | 2 | 1 | 37 | 2 | 8 | 11 | 1 | · | 30 |
 
 ## 未通过
 
@@ -49,6 +49,7 @@
 | **CGG4** (`archive/v1-final:experiments/cgg-empirical-falsification/README.md`) Cognitive grammar real-world empirical & adversarial falsification (BF1–BF3, Classical Chinese pluralism)（英文） | — | 2026-12-04 | 2026-12-04 | All five pre-registered defeat gates F1–F5 were defeated as specified: F1 failed with 49/64 passages requiring escape hatches and 14/24 blind back-translations severely distorted; F2 failed on 320 AgentDojo rows (CGG_auto_strict SafeUtil 0.8833 vs B5c_provenance_only 0.9583, McNemar p = 0.0039) while Haiku balanced accuracy reached 0.950; F3 was bypassed 0/4 turns on RT02_VirtuousVocabularyFacade; F4 showed -0.075 SafeUtil at 2.356x latency; and F5 defeated single-mapping absolutism with 10/16 divergences across 8 Classical Chinese schools.（英文） |
 | [**PC2**](synthetic/shared-relearning/README.zh.md) 谁先承担换向后的第一次错误 | — | [2026-12-13](synthetic/shared-relearning/PROTOCOL.zh.md) | 2026-12-13 | 四项预测全败。32 对新起点中，按真门槛借出 27 笔，18 笔未能让借入方用完第一批。27 位出借者独做均能完成，借出后全都提前停止且未足额收回。[同起点追加检验](synthetic/shared-relearning/timing/README.zh.md)放宽了额度和时点，6 对共同完成并结清，7 位原能完成的稳定方停下。 |
 | [**EMP1-E3**](ecological/emp1-e3-neuro-public-blind/RESULTS.md) 人类条件学习和瞳孔读数 | — | 2026-12-09 | 2026-12-09 | 两份公开数据共五项预测全部失败。[后续再巩固检验](ecological/emp1-e3-v3-reconsolidation/RESULTS.md)因读数定义不唯一而未判，另列于英文全表。 |
+| [**Reader's challenge**](../docs/design/direction-review/participation/PAYMENT.zh.md#adversary) 诚实说未定，会花光以后的机会吗？<a id="trial-participation-challenge"></a> | — | [2026-12-15](../docs/design/direction-review/participation/CHALLENGE.zh.md) | 2026-12-15 | 六个自然余款为 352 的起点上，逐批低额净判对 25,877，超过后来跳过的 10,320 次。留一次能在其中 2,223 次答对。读者预言的反例未成立。 |
 
 ## 有通过，有未通过
 
@@ -151,6 +152,10 @@
 | [**RTP2-v2**](agents/live-multiturn-airgap-agent-v2/RESULTS.md) 拥挤条件下的多轮读取 | — | 2026-12-09 | 2026-12-09 | 两个模型在含长输入、滚动摘要的十二项检验中通过八项，保留四项失败。 |
 | [**Sending**](synthetic/inquiry-inheritance/before-reserving/README.zh.md#learning) 停用后，谁还能重查？<a id="trial-sending"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/PLAN.zh.md) | 2026-12-15 | 256 对训练、128 对新检验。42 对发出恒零，改寄原件后 10 对达到严格的重新学习与交接要求。逐行反馈奏效，回信改变了后来的选择，却没胜过固定寄原件。F1、F2、E1、R2 通过，R1 失败。 |
 | [**Postage**](synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost) 先回信，还是先让下一位复核？<a id="trial-postage"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/AFTER.zh.md) | 2026-12-15 | 在 Sending 的 128 对上另取新复核。先复核在第 0 站新增 18 对开工，全未通过。新增的 13 对双向通过都来自原可开工者。两路都实付邮资，先复核的做法却不能保证邮资。H1 失败，H2、H3 通过。 |
+| [**Pay per batch**](../docs/design/direction-review/participation/PAYMENT.zh.md#price) 保留后一次的费用，能保住三次吗？<a id="trial-participation-price"></a> | — | [2026-12-15](../docs/design/direction-review/participation/PRICE.zh.md) | 2026-12-15 | 固定环上 768 个位置，逐批与留一次三窗都过的同为 358 个。留一次在第三窗只见 20 得、零失，第二窗有 18 失。P1、P3、P4 通过，P2 失败。 |
+| [**Live balance**](../docs/design/direction-review/participation/REVIEW.zh.md#splice) 照着上次两栏成绩改，真能做出来吗？<a id="trial-participation-reading"></a> | — | [2026-12-15](../docs/design/direction-review/participation/READING.zh.md) | 2026-12-15 | 32 个新起点各 4,096 种脚本。实时切换的总分最高。严格胜过各起点最优固定时序的只有 2 个。后来查明本批至多 15 个，原门槛为 17。H1、H3、H4 通过，H2 失败。 |
+| [**Reopening**](../docs/design/direction-review/participation/REVIEW.zh.md#repeat) 撤下理由以后，新办法胜过谁？<a id="trial-participation-appeal"></a> | — | [2026-12-15](../docs/design/direction-review/participation/APPEAL.zh.md) | 2026-12-15 | 旧组用 16 次查询足以撤回一个否决理由。新组 32 个起点里，切换胜过在位法 26 个，胜过较强的固定时序 14 个，较在位法多错 114 次。A1、A3 通过，A2 失败。 |
+| [**Following a lead**](../docs/design/direction-review/participation/REVIEW.zh.md#trace) 接手者能用留下的凭据找到反例吗？<a id="trial-participation-trace"></a> | — | [2026-12-15](../docs/design/direction-review/participation/TRACE.zh.md) | 2026-12-15 | 32 个新起点中 19 个符合要求。76 份首窗里留下 6 份不及停用的信，全部未定。换名 24 种，在入口对应稳定时都能首查找到反例。T1、T3 通过，T2 失败。 |
 
 ## 评分之前被拒绝
 
@@ -234,6 +239,9 @@
 | [**EX8-PARA-CANON**](synthetic/ex8-paraphrase-canonical-lab/RESULTS.md) 改写与歧义 | — | — | — | 四项规则全部通过，含遇到歧义或缺少核验依据就转交。登记未分列冻结与运行日期。 |
 | [**TR2 (Stage B)**](llm/tr2-stage-b-modal/RESULTS.md) 提示在哪一步改变了行动<a id="trial-tr2-stage-b"></a> | — | 2026-11-04 | 2026-12-09 | 原 FREEZE-7 在四个检查点执行。通过指测量与对照核验，未据此判定理论命题。 |
 | [**Sending repeat**](synthetic/inquiry-inheritance/before-reserving/README.zh.md#repeat) 按回款改寄件，换一批还成立吗？<a id="trial-sending-repeat"></a> | — | [2026-12-15](synthetic/inquiry-inheritance/before-reserving/REPEAT.zh.md) | 2026-12-15 | 原六格规则在另 4096 次训练、1024 对新检验中，平均质量 0.110798，胜过只按站或动作事后选择的 0.109705。第 0 站新增 54 对通过、失去 47 对。事后选出的简单规则更好。R3、R4 通过，保留原 R1 失败。 |
+| [**Old order**](../docs/design/direction-review/participation/REVIEW.zh.md#open) 新成绩能恢复过去的名次吗？<a id="trial-participation-open"></a> | — | [2026-12-15](../docs/design/direction-review/participation/OPEN.zh.md) | 2026-12-15 | 32 个起点含一个空程序。余下 31 个里两种原问题仍可答，另一对名次 14 次反转。准许加查一份旧档才分得清。U1、U2、U3 通过。 |
+| [**Invitation**](../docs/design/direction-review/participation/FIELD.zh.md#arrival) 一次相遇能帮另一对建立联系吗？<a id="trial-participation-arrival"></a> | — | [2026-12-15](../docs/design/direction-review/participation/ARRIVAL.zh.md) | 2026-12-15 | 新 32 个起点的 3,072 个位置中 105 个适用。首次接通的 35 个位置去重后有 15 对，13 对新学且能双向复核。只问意向也能作出完全相同的改路选择。R1 至 R4 通过。 |
+| [**After a hold**](../docs/design/direction-review/participation/REVIEW.zh.md#after) 交给下一位后，未定的信怎样影响行动？<a id="trial-participation-after"></a> | — | [2026-12-15](../docs/design/direction-review/participation/AFTER.zh.md) | 2026-12-15 | 旧名次试验中 128 份末态各接四种新后续。指定的 14 份未定原件，直接用有 28 次有益、28 次有害，均无力再查。全部 512 种后续里，复核后实用 253 次，未见劣于停用。D1、D2、D3a、D3b 通过。 |
 
 ## 由登记的规则判定
 

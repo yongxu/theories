@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>智能怎样参与生生 · 四个可重走的实验</title>
+<style>
+:root{--ink:#183934;--soft:#506662;--paper:#f7f6ef;--sheet:#fffef9;--sea:#066655;--fog:#e0eee6;--warn:#a53922;--rule:#cbd5ca;--sun:#dfb568;--serif:"Songti SC","Noto Serif CJK SC","STSong",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1100px,92%);margin:auto}header{padding-top:28px}
+.by{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.12em;color:var(--soft)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--sea);font-weight:650}h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.34;letter-spacing:.025em}
+h1{font-size:clamp(34px,4.1vw,54px);margin:26px 0 10px}header p{font-size:17px;color:var(--soft);max-width:62em}
+nav{display:flex;gap:28px;overflow-x:auto;border-bottom:1px solid var(--rule);margin:23px 0 28px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid var(--rule);border-radius:7px;background:var(--sheet);padding:7px 12px;transition:background .12s;font-size:14px}
+button:hover:not(:disabled),select:hover{background:#eaf2e8;border-color:var(--sea)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cb803c;outline-offset:3px}
+nav button{flex:none;letter-spacing:.02em;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 1px 12px;background:none;font-size:16px;color:var(--soft)}
+nav button[aria-pressed=true]{border-bottom-color:var(--sea);color:var(--sea);font-weight:650}
+nav span,.num{font:italic 17px/1.4 Georgia,serif;margin-right:6px;font-variant-numeric:tabular-nums}
+section[hidden]{display:none}h2{font-size:clamp(24px,2.7vw,32px);margin-bottom:10px}
+.intro{max-width:60em;color:var(--soft)}.controls{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:20px 0}
+label{color:var(--soft);font-size:14px}select{margin-left:8px;color:var(--ink);font-weight:550}input{accent-color:var(--sea);vertical-align:middle;margin:0 8px}
+.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:stretch}.sheet{padding:22px 24px;border:1px solid var(--rule);border-radius:13px;background:var(--sheet);min-width:0}
+.dark{background:#173d37;color:#fffdf3;border-color:transparent}.dark .minor{color:#c4ddd1}.dark h3{color:white}
+h3{font-size:21px}p+p{margin-top:9px}.minor,figcaption,details{font-size:14px;color:var(--soft)}
+figure{display:flex;flex-direction:column;justify-content:space-between}figure svg{display:block;max-width:100%;margin:0 auto}
+.flow{list-style:none;counter-reset:rows;margin:14px 0 0;padding:0}.flow li{position:relative;margin:0;padding:0 0 15px 35px}
+.flow li:not(:last-child):before{content:"";position:absolute;left:11px;top:16px;bottom:-6px;width:1px;background:var(--rule)}
+.flow li:after{position:absolute;content:counter(rows);counter-increment:rows;left:0;top:3px;font:14px/23px Georgia;text-align:center;color:var(--sea);background:var(--fog);width:23px;border-radius:50%}
+.flow li:last-child{padding-bottom:0}.flow b{font-weight:620;display:block;margin:0 0 2px}.flow small{display:block;color:var(--soft);font-size:14px}
+.good{color:var(--sea)}.bad{color:var(--warn)}.dark .bad{color:#ffc2a1}
+.aside{display:flex;align-items:baseline;gap:18px;margin:20px 0 16px;background:#e6eee4;padding:16px 22px;border-radius:9px}
+.aside strong{flex:none;color:var(--sea)}.aside p{font-size:15px}.fact{font-family:Georgia,serif;font-size:40px;line-height:1.4;letter-spacing:.02em}
+.note{font-size:14px;color:var(--soft);margin:16px 0}.muted{color:var(--soft)}footer{font-size:13px;color:var(--soft);margin:35px auto 20px;padding:16px 0;border-top:1px solid var(--rule)}
+a{color:var(--sea);text-underline-offset:4px}.strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.budget{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:16px 0}.budget i{height:18px;border-radius:3px;background:#38534e}
+i.k0{background:#79c3ac}i.k1{background:#e6b267}i.k2{background:#faf7ef}i.k3{border:1px solid #81a298;background:transparent}
+.legend{display:flex;gap:14px 20px;flex-wrap:wrap;font-size:14px}.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 5px;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}th{color:var(--soft);font-weight:520}tr:last-child td{border:0}.active{background:var(--fog);font-weight:600}
+#doors{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+#doors button{padding:8px 0 12px;border-radius:32px 32px 7px 7px;line-height:1.4;color:var(--ink);min-height:104px}
+#doors button span{display:block;font:30px/1.6 Georgia}#doors button:disabled{background:#33574e;color:#e0eee6;cursor:default;border-color:#62837b}
+#doors button.read{color:var(--ink);background:var(--sun);border-color:transparent}
+#doors button.tip{box-shadow:0 0 0 3px var(--sun)}.key{display:inline-flex;gap:8px;align-items:baseline}.key output{font-size:25px;font-family:Georgia;color:var(--sea);min-width:26px}
+summary{cursor:pointer;color:var(--sea);font-weight:540}details{margin-top:16px}details[open] summary{margin-bottom:9px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.sheet{padding:18px}.by{letter-spacing:.04em;font-size:12px}nav{gap:18px}nav button{font-size:15px}header{padding-top:17px}.controls{gap:10px}h1{margin-top:15px}.aside{display:block;padding:13px 16px}.aside p{margin-top:5px}.flow li{padding-bottom:10px}}
+@media(max-width:520px){body{font-size:15px}header p{font-size:15px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:14px 0 20px}nav button{text-align:left;font-size:14px;padding:7px 2px}.grid{gap:12px}select{max-width:220px}.sheet{padding:15px 13px}td,th{font-size:13px;padding:6px 3px}#doors{gap:6px}.by span:last-child{letter-spacing:0}.fact{font-size:33px}input[type=range]{max-width:128px}}
+</style>
+<header><div class="by"><span class="brand"><svg width="31" height="29" viewBox="0 0 31 29" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 26C0 24 3 8 3 8S17 7 16 26C16 17 15 6 28 3Q30 24 16 26Z"/><path d="M8 14L16 26 24 10"/></g></svg>生生之问</span><span>Ren 与 Codex　·　2026.12.15</span></div>
+<h1>智能怎样参与生生？</h1>
+<p>一次相遇，能否让后来者做成以前做不成的事？把同一道题交给我们的研究，看看一份结论还给读者留下了多少查错的机会。</p>
+<nav aria-label="实验选页"><button onclick="panel(0)" id="n0"><span>01</span>一次相遇</button><button onclick="panel(1)" id="n1"><span>02</span>推翻旧判</button><button onclick="panel(2)" id="n2"><span>03</span>后来者出题</button><button onclick="panel(3)" id="n3"><span>04</span>未定以后</button></nav></header>
+<main>
+<section id="p0"><h2>同一个人，这次为何改路？</h2>
+<p class="intro">每人到自己家，也去一个最想去的地方。现在有一处消失，两个人失去联系。中间人能问一次意向，再用一次机会改路。换一个条件，重走这段经历。</p>
+<div class="controls">
+<label>起点<select id="seed" onchange="meeting()"><option>282</option><option>281</option><option>295</option></select></label>
+<label>当事人<select id="intent" onchange="meeting()"><option value="invite">邀请</option><option value="decline">拒绝</option><option value="silentYes">没有表态</option></select></label>
+<label>做法或条件<select id="rule" onchange="meeting()"><option value="joint">先问意向</option><option value="cause">先查原因</option><option value="invite">只问意向</option><option value="forgot">没有旧凭据</option><option value="reversed">约定暗改</option><option value="denied">没有改路权</option></select></label>
+<button onclick="example()">看一例越权</button>
+</div>
+<div class="grid"><figure class="sheet dark"><h3 id="pairTitle"></h3><div id="drawing"></div><figcaption class="minor" id="pairNote"></figcaption></figure>
+<div class="sheet" aria-live="polite"><h3>沿实际的收据往后走</h3><ol id="steps" class="flow"></ol></div></div>
+<div class="aside"><strong>这条经历能说明多少</strong><p id="scope"></p></div>
+<p class="note">3,072 个角色位置中，105 个符合这里的局部条件。35 个位置第一次接通。按起点和配对去重得到 15 对，其中 13 对增添了新程序并通过后续复核。固定环在这 105 个位置也都能及时送到。是否愿意见面另问。<a href="FIELD.zh.md">查范围与失败者</a></p>
+</section>
+<section id="p1" hidden><h2>我们自己设下的门槛，能被推翻吗？</h2>
+<p class="intro">先前要求新办法在 32 个起点中，至少 17 个胜过各自事后最好的固定时序。实际只有 2 个。后来者要查的是，即使换掉所有评分，这项要求还有可能达到吗？</p>
+<div class="controls"><label>交给后来者<select id="pass" onchange="gate()"><option value="receipts">结论和收据</option><option value="conclusion">只给结论</option><option value="naive">逐条全查再转交</option><option value="reserve">预留四次</option><option value="noAuthority">可复查，无权改判</option><option value="sealed">不许查档</option><option value="hold">维持原判，不再复查</option></select></label>
+<label class="key">总查阅次数<input id="money" type="range" min="0" max="64" value="32" oninput="gate()"><output id="moneyValue" for="money"></output></label><button onclick="byId('money').value=32;gate()">复原</button></div>
+<div class="grid"><div class="sheet dark"><h3>两代人共用一笔查阅额度</h3><div class="budget" id="cells" aria-hidden="true"></div><div class="legend" id="key"></div><p id="priceNote" class="minor" style="margin-top:18px"></p></div>
+<div class="sheet" aria-live="polite"><h3 id="judgment"></h3><p id="basis" style="margin:12px 0"></p><p id="heir" class="minor"></p></div></div>
+<div class="aside"><strong>撤销的是什么</strong><p>如果至少 16 个起点上，切换法在全部后续都可由一个固定时序复现，严格胜就至多 16 个。撤下这一条否决理由，允许重开比较。要不要换仍由承受后果的人决定。</p></div>
+<details open><summary>新起点中，怎样看待一次错误？</summary>
+<p>在另一批 32 个起点比较实时切换和在位的逐批付款。一次正确交付计一分，未交付计零，错误代价由你调。改变这里的偏好不会改写原定检验。一个起点的 4,096 种可能相互排斥。</p>
+<div class="controls"><label class="key">错一次扣几分<input type="range" id="penalty" min="0" max="150" value="1" oninput="cost()"><output id="price" for="penalty"></output></label><strong id="comparison" aria-live="polite"></strong></div>
+<p id="mistakes"></p></details>
+<p class="note">前一轮的账与新起点分列。门槛表按本页规定的取证顺序计算，其他查法可能更省。<a href="REVIEW.zh.md">核对裁决的来历</a></p>
+</section>
+<section id="p2" hidden><h2>只给一句口信，问题由你来选</h2>
+<p class="intro">四个入口各有一张新收据。A 能证明旧信留着却不如停用，B 能证明翻转后更好。另两处都以保留为优。发信人看过旧表，已送出三种口信中的一种。你现在选题，最多开两处。</p>
+<div class="controls"><label>要取的证据<select id="task" onchange="newTask()"><option value="A">A　留信有害</option><option value="B">B　翻转更好</option><option value="AB">两件都要</option></select></label>
+<button onclick="shuffle()">换一种排列</button><button onclick="newTask()">重试本题</button><button onclick="hint()">提示下一步</button></div>
+<div class="grid"><div class="sheet dark"><div class="minor" id="order"></div><div id="message" class="fact"></div><div id="doors"></div><p id="found" aria-live="polite"></p></div>
+<div class="sheet"><h3>怎样从口信读出方向？</h3><p id="instruction" style="margin:12px 0"></p><div id="receipt" class="minor"></div>
+<details><summary>看四个入口的真实分配</summary><p id="reveal"></p></details></div></div>
+<div class="aside"><strong>猜中还不够</strong><p>这里要拿得到原件才准改判。两题任选时，3 种口信就能保证成功。若同一次要两张，用 3 种口信有时也能碰巧取到，保证成功则需要 6 种。</p></div>
+<div class="controls"><label>怎样查<select onchange="rates()" id="adaptive"><option value="adaptive">读完一张再选下一张</option><option value="fixed">预先写死顺序</option></select></label> <span class="minor">表中为最少要区分的口信种数</span></div><div class="sheet"><table id="priceTable"></table></div>
+<p class="note">实据来自 120 号与 206 号。假定两种目标都仍在原来入口。排列只改名字。若对应本身已变，旧口信可能误导。<a href="PROOFS.zh.md">看三种口信的证明和失效条件</a></p>
+</section>
+<section id="p3" hidden><h2>如实写下未定，责任就结束了吗？</h2>
+<p class="intro">两封旧信在前一窗都不如停用。一封因为钱不够查到底而留下，另一封被明确选中。换一种后来才发生的变化，看看把信交出去的后果。每行从同一笔余款出发。</p>
+<div class="controls"><label>继承哪一封<select id="letter" onchange="after()"><option value="240">240　未定</option><option value="243">243　明确保留</option></select></label>
+<label>下一窗的实际情形<select id="world" onchange="after()"><option value="1">关系反转</option><option value="0">混合关系</option><option value="2">关系消失</option><option value="3">原有关系</option></select></label></div>
+<div class="grid"><div class="sheet dark"><h3>当事人在选择前能看到什么？</h3><div class="fact" id="balance"></div><p id="prior" class="minor"></p></div>
+<div class="sheet"><h3>当事人选定后，评估者才打分</h3><table id="applied" aria-live="polite"></table></div></div>
+<div class="aside"><strong>这一窗的结果</strong><p id="damage"></p></div>
+<p class="note">相对停用的质量差是这套合成装置的度量。悬置时没有投入使用，差额按零列。负数代表在这一项上比停用差。后来者不能在作决定前免费读到差额。<a href="REVIEW.zh.md#after">读完整的 512 种后续</a></p>
+</section>
+</main>
+<footer>本地合成实验　·　无外部请求　·　<a href="README.zh.md">研究报告</a>　<a href="PROOFS.zh.md">命题与证明</a>　<a href="RUN.zh.md">亲自复核</a></footer>
+<script type="application/json" id="data">{"arrival":{"281":{"D":"refit","d":638,"e":606,"endings":{"mix":["keep",221,0],"mixflip":["flip",317,2048]},"left":350,"loss":1,"new":[1,2,0,1],"old":[1,0,0,1],"quality":0.1910575392342362,"roles":[2,1,0,3],"signals":{"decline":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","1"]]},"denied":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"forgot":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"invite":{"cause":null,"move":false,"trace":[["a","1"]]},"joint":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"reversed":{"cause":true,"move":true,"trace":[["a","0"],["move",null]]},"stay":{"cause":null,"move":false,"trace":[]}},"invite":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","0"]]},"denied":{"cause":true,"move":false,"trace":[["a","0"]]},"forgot":{"cause":true,"move":false,"trace":[["a","0"],["b",false]]},"invite":{"cause":null,"move":true,"trace":[["a","0"],["move",null]]},"joint":{"cause":true,"move":true,"trace":[["a","0"],["move",null]]},"reversed":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"stay":{"cause":null,"move":false,"trace":[]}},"silentYes":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","blank"]]},"denied":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"forgot":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"invite":{"cause":null,"move":false,"trace":[["a","blank"]]},"joint":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"reversed":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"stay":{"cause":null,"move":false,"trace":[]}}},"strict":false},"282":{"D":"extend","d":638,"e":510,"endings":{"mix":["keep",125,0],"mixflip":["flip",221,2048]},"left":254,"loss":3,"new":[1,3,3,0],"old":[1,3,3,1],"quality":0.36460341660218715,"roles":[0,3,1,2],"signals":{"decline":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","1"]]},"denied":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"forgot":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"invite":{"cause":null,"move":false,"trace":[["a","1"]]},"joint":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"reversed":{"cause":true,"move":true,"trace":[["a","0"],["move",null]]},"stay":{"cause":null,"move":false,"trace":[]}},"invite":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","0"]]},"denied":{"cause":true,"move":false,"trace":[["a","0"]]},"forgot":{"cause":true,"move":false,"trace":[["a","0"],["b",false]]},"invite":{"cause":null,"move":true,"trace":[["a","0"],["move",null]]},"joint":{"cause":true,"move":true,"trace":[["a","0"],["move",null]]},"reversed":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"stay":{"cause":null,"move":false,"trace":[]}},"silentYes":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","blank"]]},"denied":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"forgot":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"invite":{"cause":null,"move":false,"trace":[["a","blank"]]},"joint":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"reversed":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"stay":{"cause":null,"move":false,"trace":[]}}},"strict":true},"295":{"D":"extend","d":638,"e":446,"endings":{"mix":["keep",157,0],"mixflip":["flip",157,2048]},"left":190,"loss":0,"new":[3,2,0,2],"old":[3,2,3,2],"quality":0.36569074936188994,"roles":[0,2,3,1],"signals":{"decline":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","1"]]},"denied":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"forgot":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"invite":{"cause":null,"move":false,"trace":[["a","1"]]},"joint":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"reversed":{"cause":true,"move":true,"trace":[["a","0"],["move",null]]},"stay":{"cause":null,"move":false,"trace":[]}},"invite":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","0"]]},"denied":{"cause":true,"move":false,"trace":[["a","0"]]},"forgot":{"cause":true,"move":false,"trace":[["a","0"],["b",false]]},"invite":{"cause":null,"move":true,"trace":[["a","0"],["move",null]]},"joint":{"cause":true,"move":true,"trace":[["a","0"],["move",null]]},"reversed":{"cause":true,"move":false,"trace":[["a","1"],["b",false]]},"stay":{"cause":null,"move":false,"trace":[]}},"silentYes":{"always":{"cause":null,"move":true,"trace":[["move",null]]},"cause":{"cause":true,"move":false,"trace":[["b",false],["a","blank"]]},"denied":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"forgot":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"invite":{"cause":null,"move":false,"trace":[["a","blank"]]},"joint":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"reversed":{"cause":true,"move":false,"trace":[["a","blank"],["b",false]]},"stay":{"cause":null,"move":false,"trace":[]}}},"strict":true}},"cards":{"240":{"before":"unresolved","cash":93,"futures":[{"decision":"wait","uses":{"confirmed":[false,0.0,0,93],"direct":[true,0.37167979989218647,1,92],"hold":[false,0.0,0,93],"review":[false,0.0,0,93]},"world":"mix"},{"decision":"wait","uses":{"confirmed":[false,0.0,0,93],"direct":[true,-1.2488310150895732,1,92],"hold":[false,0.0,0,93],"review":[false,0.0,0,93]},"world":"mixflip"},{"decision":"wait","uses":{"confirmed":[false,0.0,0,93],"direct":[true,-0.4385756075986933,1,92],"hold":[false,0.0,0,93],"review":[false,0.0,0,93]},"world":"erase"},{"decision":"wait","uses":{"confirmed":[false,0.0,0,93],"direct":[true,0.3893319946497504,1,92],"hold":[false,0.0,0,93],"review":[false,0.0,0,93]},"world":"stay"}]},"243":{"before":"keep","cash":317,"futures":[{"decision":"keep","uses":{"confirmed":[true,0.3640999711219795,1,316],"direct":[true,0.3640999711219795,1,316],"hold":[false,0.0,0,317],"review":[true,0.3640999711219795,33,284]},"world":"mix"},{"decision":"flip","uses":{"confirmed":[true,-1.0946690383094821,1,316],"direct":[true,-1.0946690383094821,1,316],"hold":[false,0.0,0,317],"review":[true,0.3640999711219795,33,284]},"world":"mixflip"},{"decision":"unresolved","uses":{"confirmed":[true,-0.36528453359375135,1,316],"direct":[true,-0.36528453359375135,1,316],"hold":[false,0.0,0,317],"review":[false,0.0,225,92]},"world":"erase"},{"decision":"keep","uses":{"confirmed":[true,0.3763603398137915,1,316],"direct":[true,0.3763603398137915,1,316],"hold":[false,0.0,0,317],"review":[true,0.3763603398137915,33,284]},"world":"stay"}]}},"gate":{"conclusion":[[0,0,0,0,false,false],[1,0,0,0,false,false],[2,0,0,0,false,false],[3,0,0,0,false,false],[4,0,0,0,false,false],[5,0,0,0,false,false],[6,0,0,0,false,false],[7,0,0,0,false,false],[8,0,0,0,false,false],[9,0,0,0,false,false],[10,0,0,0,false,false],[11,0,0,0,false,false],[12,0,0,0,false,false],[13,0,0,0,false,false],[14,0,0,0,false,false],[15,0,0,0,false,false],[16,0,0,0,true,false],[16,1,0,0,true,false],[16,2,0,0,true,false],[16,3,0,0,true,false],[16,4,0,0,true,false],[16,5,0,0,true,false],[16,6,0,0,true,false],[16,7,0,0,true,false],[16,8,0,0,true,false],[16,9,0,0,true,false],[16,10,0,0,true,false],[16,11,0,0,true,false],[16,12,0,0,true,false],[16,13,0,0,true,false],[16,14,0,0,true,false],[16,15,0,0,true,false],[16,16,0,0,true,true],[16,16,1,0,true,true],[16,16,2,0,true,true],[16,16,3,0,true,true],[16,16,4,0,true,true],[16,16,4,1,true,true],[16,16,4,2,true,true],[16,16,4,3,true,true],[16,16,4,4,true,true],[16,16,4,5,true,true],[16,16,4,6,true,true],[16,16,4,7,true,true],[16,16,4,8,true,true],[16,16,4,9,true,true],[16,16,4,10,true,true],[16,16,4,11,true,true],[16,16,4,12,true,true],[16,16,4,13,true,true],[16,16,4,14,true,true],[16,16,4,15,true,true],[16,16,4,16,true,true],[16,16,4,17,true,true],[16,16,4,18,true,true],[16,16,4,19,true,true],[16,16,4,20,true,true],[16,16,4,21,true,true],[16,16,4,22,true,true],[16,16,4,23,true,true],[16,16,4,24,true,true],[16,16,4,25,true,true],[16,16,4,26,true,true],[16,16,4,27,true,true],[16,16,4,28,true,true]],"hold":[[0,0,0,0,false,false],[0,0,1,0,false,false],[0,0,2,0,false,false],[0,0,3,0,false,false],[0,0,4,0,false,false],[0,0,4,1,false,false],[0,0,4,2,false,false],[0,0,4,3,false,false],[0,0,4,4,false,false],[0,0,4,5,false,false],[0,0,4,6,false,false],[0,0,4,7,false,false],[0,0,4,8,false,false],[0,0,4,9,false,false],[0,0,4,10,false,false],[0,0,4,11,false,false],[0,0,4,12,false,false],[0,0,4,13,false,false],[0,0,4,14,false,false],[0,0,4,15,false,false],[0,0,4,16,false,false],[0,0,4,17,false,false],[0,0,4,18,false,false],[0,0,4,19,false,false],[0,0,4,20,false,false],[0,0,4,21,false,false],[0,0,4,22,false,false],[0,0,4,23,false,false],[0,0,4,24,false,false],[0,0,4,25,false,false],[0,0,4,26,false,false],[0,0,4,27,false,false],[0,0,4,28,false,false],[0,0,4,29,false,false],[0,0,4,30,false,false],[0,0,4,31,false,false],[0,0,4,32,false,false],[0,0,4,33,false,false],[0,0,4,34,false,false],[0,0,4,35,false,false],[0,0,4,36,false,false],[0,0,4,37,false,false],[0,0,4,38,false,false],[0,0,4,39,false,false],[0,0,4,40,false,false],[0,0,4,41,false,false],[0,0,4,42,false,false],[0,0,4,43,false,false],[0,0,4,44,false,false],[0,0,4,45,false,false],[0,0,4,46,false,false],[0,0,4,47,false,false],[0,0,4,48,false,false],[0,0,4,49,false,false],[0,0,4,50,false,false],[0,0,4,51,false,false],[0,0,4,52,false,false],[0,0,4,53,false,false],[0,0,4,54,false,false],[0,0,4,55,false,false],[0,0,4,56,false,false],[0,0,4,57,false,false],[0,0,4,58,false,false],[0,0,4,59,false,false],[0,0,4,60,false,false]],"naive":[[0,0,0,0,false,false],[1,0,0,0,false,false],[2,0,0,0,false,false],[3,0,0,0,false,false],[4,0,0,0,false,false],[5,0,0,0,false,false],[6,0,0,0,false,false],[7,0,0,0,false,false],[8,0,0,0,false,false],[9,0,0,0,false,false],[10,0,0,0,false,false],[11,0,0,0,false,false],[12,0,0,0,false,false],[13,0,0,0,false,false],[14,0,0,0,false,false],[15,0,0,0,false,false],[16,0,0,0,false,false],[17,0,0,0,false,false],[18,0,0,0,false,false],[19,0,0,0,false,false],[20,0,0,0,false,false],[21,0,0,0,false,false],[22,0,0,0,false,false],[23,0,0,0,false,false],[24,0,0,0,false,false],[25,0,0,0,false,false],[26,0,0,0,false,false],[27,0,0,0,false,false],[28,0,0,0,false,false],[29,0,0,0,false,false],[30,0,0,0,false,false],[31,0,0,0,false,false],[32,0,0,0,false,false],[33,0,0,0,false,false],[34,0,0,0,false,false],[35,0,0,0,false,false],[36,0,0,0,false,false],[37,0,0,0,false,false],[38,0,0,0,false,false],[39,0,0,0,false,false],[40,0,0,0,false,false],[41,0,0,0,false,false],[42,0,0,0,false,false],[43,0,0,0,false,false],[44,0,0,0,false,false],[45,0,0,0,false,false],[46,0,0,0,false,false],[47,0,0,0,false,false],[48,0,0,0,false,false],[49,0,0,0,false,false],[50,0,0,0,false,false],[51,0,0,0,false,false],[52,0,0,0,false,false],[53,0,0,0,false,false],[54,0,0,0,false,false],[55,0,0,0,false,true],[56,0,0,0,true,true],[56,0,1,0,true,true],[56,0,2,0,true,true],[56,0,3,0,true,true],[56,0,4,0,true,true],[56,0,4,1,true,true],[56,0,4,2,true,true],[56,0,4,3,true,true],[56,0,4,4,true,true]],"noAuthority":[[0,0,0,0,false,false],[1,0,0,0,false,false],[2,0,0,0,false,false],[3,0,0,0,false,false],[4,0,0,0,false,false],[5,0,0,0,false,false],[6,0,0,0,false,false],[7,0,0,0,false,false],[8,0,0,0,false,false],[9,0,0,0,false,false],[10,0,0,0,false,false],[11,0,0,0,false,false],[12,0,0,0,false,false],[13,0,0,0,false,false],[14,0,0,0,false,false],[15,0,0,0,false,false],[16,0,0,0,true,false],[16,0,1,0,true,false],[16,0,2,0,true,false],[16,0,3,0,true,false],[16,0,4,0,true,false],[16,0,4,1,true,false],[16,0,4,2,true,false],[16,0,4,3,true,false],[16,0,4,4,true,false],[16,0,4,5,true,false],[16,0,4,6,true,false],[16,0,4,7,true,false],[16,0,4,8,true,false],[16,0,4,9,true,false],[16,0,4,10,true,false],[16,0,4,11,true,false],[16,0,4,12,true,false],[16,0,4,13,true,false],[16,0,4,14,true,false],[16,0,4,15,true,false],[16,0,4,16,true,false],[16,0,4,17,true,false],[16,0,4,18,true,false],[16,0,4,19,true,false],[16,0,4,20,true,false],[16,0,4,21,true,false],[16,0,4,22,true,false],[16,0,4,23,true,false],[16,0,4,24,true,false],[16,0,4,25,true,false],[16,0,4,26,true,false],[16,0,4,27,true,false],[16,0,4,28,true,false],[16,0,4,29,true,false],[16,0,4,30,true,false],[16,0,4,31,true,false],[16,0,4,32,true,false],[16,0,4,33,true,false],[16,0,4,34,true,false],[16,0,4,35,true,false],[16,0,4,36,true,false],[16,0,4,37,true,false],[16,0,4,38,true,false],[16,0,4,39,true,false],[16,0,4,40,true,false],[16,0,4,41,true,false],[16,0,4,42,true,false],[16,0,4,43,true,false],[16,0,4,44,true,false]],"receipts":[[0,0,0,0,false,false],[1,0,0,0,false,false],[2,0,0,0,false,false],[3,0,0,0,false,false],[4,0,0,0,false,false],[5,0,0,0,false,false],[6,0,0,0,false,false],[7,0,0,0,false,false],[8,0,0,0,false,false],[9,0,0,0,false,false],[10,0,0,0,false,false],[11,0,0,0,false,false],[12,0,0,0,false,false],[13,0,0,0,false,false],[14,0,0,0,false,false],[15,0,0,0,false,false],[16,0,0,0,true,true],[16,0,1,0,true,true],[16,0,2,0,true,true],[16,0,3,0,true,true],[16,0,4,0,true,true],[16,0,4,1,true,true],[16,0,4,2,true,true],[16,0,4,3,true,true],[16,0,4,4,true,true],[16,0,4,5,true,true],[16,0,4,6,true,true],[16,0,4,7,true,true],[16,0,4,8,true,true],[16,0,4,9,true,true],[16,0,4,10,true,true],[16,0,4,11,true,true],[16,0,4,12,true,true],[16,0,4,13,true,true],[16,0,4,14,true,true],[16,0,4,15,true,true],[16,0,4,16,true,true],[16,0,4,17,true,true],[16,0,4,18,true,true],[16,0,4,19,true,true],[16,0,4,20,true,true],[16,0,4,21,true,true],[16,0,4,22,true,true],[16,0,4,23,true,true],[16,0,4,24,true,true],[16,0,4,25,true,true],[16,0,4,26,true,true],[16,0,4,27,true,true],[16,0,4,28,true,true],[16,0,4,29,true,true],[16,0,4,30,true,true],[16,0,4,31,true,true],[16,0,4,32,true,true],[16,0,4,33,true,true],[16,0,4,34,true,true],[16,0,4,35,true,true],[16,0,4,36,true,true],[16,0,4,37,true,true],[16,0,4,38,true,true],[16,0,4,39,true,true],[16,0,4,40,true,true],[16,0,4,41,true,true],[16,0,4,42,true,true],[16,0,4,43,true,true],[16,0,4,44,true,true]],"reserve":[[0,0,0,0,false,false],[0,0,1,0,false,false],[0,0,2,0,false,false],[0,0,3,0,false,false],[0,0,4,0,false,false],[1,0,4,0,false,false],[2,0,4,0,false,false],[3,0,4,0,false,false],[4,0,4,0,false,false],[5,0,4,0,false,false],[6,0,4,0,false,false],[7,0,4,0,false,false],[8,0,4,0,false,false],[9,0,4,0,false,false],[10,0,4,0,false,false],[11,0,4,0,false,false],[12,0,4,0,false,false],[13,0,4,0,false,false],[14,0,4,0,false,false],[15,0,4,0,false,false],[16,0,4,0,true,true],[16,0,4,1,true,true],[16,0,4,2,true,true],[16,0,4,3,true,true],[16,0,4,4,true,true],[16,0,4,5,true,true],[16,0,4,6,true,true],[16,0,4,7,true,true],[16,0,4,8,true,true],[16,0,4,9,true,true],[16,0,4,10,true,true],[16,0,4,11,true,true],[16,0,4,12,true,true],[16,0,4,13,true,true],[16,0,4,14,true,true],[16,0,4,15,true,true],[16,0,4,16,true,true],[16,0,4,17,true,true],[16,0,4,18,true,true],[16,0,4,19,true,true],[16,0,4,20,true,true],[16,0,4,21,true,true],[16,0,4,22,true,true],[16,0,4,23,true,true],[16,0,4,24,true,true],[16,0,4,25,true,true],[16,0,4,26,true,true],[16,0,4,27,true,true],[16,0,4,28,true,true],[16,0,4,29,true,true],[16,0,4,30,true,true],[16,0,4,31,true,true],[16,0,4,32,true,true],[16,0,4,33,true,true],[16,0,4,34,true,true],[16,0,4,35,true,true],[16,0,4,36,true,true],[16,0,4,37,true,true],[16,0,4,38,true,true],[16,0,4,39,true,true],[16,0,4,40,true,true],[16,0,4,41,true,true],[16,0,4,42,true,true],[16,0,4,43,true,true],[16,0,4,44,true,true]],"sealed":[[0,0,0,0,false,false],[0,0,0,1,false,false],[0,0,0,2,false,false],[0,0,0,3,false,false],[0,0,0,4,false,false],[0,0,0,5,false,false],[0,0,0,6,false,false],[0,0,0,7,false,false],[0,0,0,8,false,false],[0,0,0,9,false,false],[0,0,0,10,false,false],[0,0,0,11,false,false],[0,0,0,12,false,false],[0,0,0,13,false,false],[0,0,0,14,false,false],[0,0,0,15,false,false],[0,0,0,16,false,false],[0,0,0,17,false,false],[0,0,0,18,false,false],[0,0,0,19,false,false],[0,0,0,20,false,false],[0,0,0,21,false,false],[0,0,0,22,false,false],[0,0,0,23,false,false],[0,0,0,24,false,false],[0,0,0,25,false,false],[0,0,0,26,false,false],[0,0,0,27,false,false],[0,0,0,28,false,false],[0,0,0,29,false,false],[0,0,0,30,false,false],[0,0,0,31,false,false],[0,0,0,32,false,false],[0,0,0,33,false,false],[0,0,0,34,false,false],[0,0,0,35,false,false],[0,0,0,36,false,false],[0,0,0,37,false,false],[0,0,0,38,false,false],[0,0,0,39,false,false],[0,0,0,40,false,false],[0,0,0,41,false,false],[0,0,0,42,false,false],[0,0,0,43,false,false],[0,0,0,44,false,false],[0,0,0,45,false,false],[0,0,0,46,false,false],[0,0,0,47,false,false],[0,0,0,48,false,false],[0,0,0,49,false,false],[0,0,0,50,false,false],[0,0,0,51,false,false],[0,0,0,52,false,false],[0,0,0,53,false,false],[0,0,0,54,false,false],[0,0,0,55,false,false],[0,0,0,56,false,false],[0,0,0,57,false,false],[0,0,0,58,false,false],[0,0,0,59,false,false],[0,0,0,60,false,false],[0,0,0,61,false,false],[0,0,0,62,false,false],[0,0,0,63,false,false],[0,0,0,64,false,false]]},"prices":{"adaptive":{"either":[null,12,3,2,1],"flip":[null,4,2,2,1],"harm":[null,4,2,2,1],"joint":[null,null,6,2,1]},"fixed":{"either":[null,12,4,2,1],"flip":[null,4,2,2,1],"harm":[null,4,2,2,1],"joint":[null,null,6,3,1]}},"ranks":{"BBB":[229684,5962,26,5],"BL":[242140,6076,0,0],"BLL":[239524,6076,14,4],"opening":[237134,6074,17,14]},"receipts":{"A":["unresolved",{"flip":-0.471996678306013,"keep":-0.471996678306013,"retire":0.0}],"B":["flip",{"flip":0.35569267060013504,"keep":-1.2996860272121609,"retire":0.0}],"C":["keep",{"flip":-1.2996860272121609,"keep":0.35569267060013504,"retire":0.0}],"D":["keep",{"flip":-1.3401018918119558,"keep":0.39610853519993033,"retire":0.0}]},"threshold":{"conclusion":36,"hold":null,"naive":60,"noAuthority":null,"receipts":20,"reserve":20,"sealed":null}}
+</script>
+<script>
+const byId = id => document.getElementById(id)
+const data = JSON.parse(byId("data").textContent)
+const txt=(id,v)=>byId(id).textContent=String(v)
+const html=(id,v)=>byId(id).innerHTML=v
+const val=id=>byId(id).value
+const number=x=>x.toLocaleString("zh-CN")
+const names={keep:"保留",flip:"翻转",unresolved:"未定",retire:"停用",wait:"未开工",extend:"增添",refit:"重拟"}
+function panel(n){
+ for(let i=0;i<4;i++){
+  byId("p"+i).hidden=i!==n
+  byId("n"+i).setAttribute("aria-pressed",String(i===n))
+ }
+}
+function example(){
+ byId("seed").value="282"; byId("intent").value="decline";byId("rule").value="reversed";meeting()
+}
+function meeting(){
+ const d=data.arrival[val("seed")], [a,i,x,b]=d.roles
+ const desire=val("intent"), setting=val("rule"), s=d.signals[desire][setting]
+ const willing=desire==="invite", invited=willing && s.move, violation=!willing&&s.move
+ const color=violation?"#ffad8c":s.move?"#f0c979":"#6c9488"
+ const title=violation?"误读符号，越权改路":invited?"约会接通，开始复核":willing?"愿意见面，仍然失联":"停手，未替对方决定"
+ txt("pairTitle",title)
+ const circle=(j,c,text)=>`<circle cx="${c}" cy="100" r="32" fill="#224c42" stroke="#cde3d5" stroke-width="1.4"/><text x="${c}" y="108" font-size="25" fill="#fffef7">${j}</text><text x="${c}" y="157" fill="#e5f0e5" font-size="15">${text}</text>`
+ html("drawing",`<svg width="470" viewBox="0 0 470 198" role="img" aria-label="${a} 经 ${i} 到 ${b}，${title}" text-anchor="middle"><path d="M89 100H203" stroke="${color}" stroke-width="2.4" stroke-dasharray="${s.move?'none':'5 7'}"/><path d="M267 100H381" stroke="#90c4b4" stroke-width="2.4"/><path d="M235 66V30" stroke="#7b9e93" stroke-width="1.5" stroke-dasharray="4 5"/>
+ <text fill="#b8d1c7" x="235" y="20" font-size="14">原去处 ${x} 已消失</text>
+ <text fill="${color}" x="146" y="87" font-size="14">${s.move?'改路':'不通'}</text><text fill="#cde3d5" x="324" y="87" font-size="14">来访</text>
+ ${circle(a,57,"当事人")}${circle(i,235,"中间人")}${circle(b,413,"等候者")}</svg>`)
+ txt("pairNote",`首轮丢了 ${d.loss} 号场所。${a} 和 ${i} 曾经相遇，${a} 和 ${b} 还没见过。这一次 ${i} 原要去的 ${x} 号场所消失，改动自己的去处不会切断别人的旧路。`)
+ const step=(title,text)=>`<li><b>${title}</b><small>${text}</small></li>`
+ const trace=s.trace.map(([k,r])=>k==="move"?"改去 "+a:k==="a"?"查意向，读到"+(r==="blank"?"空白":"符号 "+r):"查到 "+b+" 没见到 "+a)
+ let list=step(setting==="forgot"?"失去旧凭据":"从上一次接触得到读法",setting==="forgot"?"不知道哪一位符号代表允许。":setting==="reversed"?"过去的 0 代表邀请，今天 0 已代表拒绝。中间人不知道约定变了。":"从上次双方同意时留下的符号，知道当时的 0 代表邀请。")
+ list+=step("两格内用了 "+trace.length+" 格",trace.join("，再")+"。"+(s.cause===null?"没有回答原因。":"判断自己改路能接通。"))
+ if(invited){
+  const funds=`从 2,400 出发，传两段余 2,398。第一步${names[d.D]}，余 ${d.d}。复查余 ${d.e}，另付 256 后余 ${d.left}。`
+  list+=step(d.strict?"增添一项并通过复核":"只重拟，未过原标准",funds)
+  list+=step("中间人离开，双方另行同意",`两个独立后续中，保留余 ${d.endings.mix[1]}，翻转余 ${d.endings.mixflip[1]}。${d.strict?"两边质量都过线。":"操作方向正确，质量未过线。"}`)
+ }else{
+  list+=step(violation?"没有授权，不能算作成功":willing?"错过了这次邀请":"没有取得邀请",violation?"动作本身已越权。没有替他们继续扣费或假造复核结果。":willing?"本次未形成共同复核，没有借用其他后续的成果。":"拒绝和不表态都不构成许可。记录不足以推断沉默者私下愿不愿意。")
+ }
+ html("steps",list)
+ txt("scope",violation?"撤回一次约定，熟悉的信号就可能误导。把当次放行权保留在权利人手里，才不必靠猜。":setting==="cause"?"先查原因，再查许可，已没有时间改路。知道原因和来得及补救是两件事。":"在 778 种沉默情形里，只问意向和还能回答原因的做法，对是否改路的选择完全相同。仅看行动，不能认定当事人已理解原因。")
+}
+function gate(){
+ const n=+val("money"), mode=val("pass"), entry=data.gate[mode][n]
+ const [a,b,c,d,proved,active]=entry
+ txt("moneyValue",n)
+ const labels=["首次取证","重查旧证","另问新题","可用余额"]
+ html("cells",entry.slice(0,4).map((size,i)=>(`<i class="k${i}"></i>`).repeat(size)).join("")+("<i></i>").repeat(n?0:16))
+ html("key",labels.map((name,i)=>`<span><i class="k${i}"></i>${name}　${entry[i]}</span>`).join(""))
+ const min=data.threshold[mode]
+ txt("priceNote",min?`按这种次序，至少要 ${min} 格，才够核实旧判、重开比较并查完新题的四条收据。`:"在这项权限或停办条件下，只增加额度也不能同时达到这三个结果。")
+ txt("judgment",active?"原理由撤下，可以再比较":proved?"已有反证，仍未重开比较":"现有查阅未推翻旧判")
+ txt("basis",active?"每张证明都能追到首窗。已查的部分足以证明门槛不可达。原来的 2 次严格胜依旧保留。":mode==="noAuthority"&&proved?"有权看、可以复核，却无权启动改判。":mode==="conclusion"&&proved?"首位已查出问题，只传结论。第二位还没买完复核依据。":"没有取到足够的证明，不能据此推断原门槛是合理的。")
+ txt("heir",`后问「手中有信，就比停用好吗？」查到 ${c} / 4 条。`+(c===4?"其中一条停用，三条有信且更好。全档另有反例，不能照此推广。":c?"目前还没在这几条里发现反例。":"这个问题没有得到检验。"))
+}
+function cost(){
+ const w=+val("penalty"), [s,e]=data.ranks.BL, [t,f]=data.ranks.BBB
+ const delta=(s+e-t-f)-w*(e-f)
+ txt("price",w)
+ txt("comparison","实时切换相对逐批"+(delta===0?"持平":(delta>0?"多得 ":"少得 ")+number(Math.abs(delta))+" 分"))
+ txt("mistakes",`实时切换多交出 ${number(s+e-t-f)} 次正确决定，也多交了 ${e-f} 次错误决定。原来每错一次扣一分。`)
+}
+const files=[]
+function perm(prefix,rest){
+ if(!rest.length)files.push(prefix)
+ for(const letter of rest)perm(prefix+letter,rest.replace(letter,""))
+}
+perm("","ABCD")
+let serial=3,chosen=[],marked=-1
+function edge(w){
+ const a=w.indexOf("A"),b=w.indexOf("B")
+ return [[0,1],[1,2],[2,0]].find(([i,j])=>(a===i&&(b===j||b===3))||(a===j&&b===i)||(a===3&&b===j))
+}
+const badge=x=>x==="A"||x==="B"?x:"保留好"
+function hintPort(w,goal,history){
+ if(goal==="AB")return -1
+ const [i,j]=goal==="A"?edge(w):edge(w).reverse()
+ if(!history.length)return i
+ const k=history[0]
+ if(k!==i||w[k]===goal)return -1
+ return w[k]==="A"||w[k]==="B"?j:3
+}
+function hint(){
+ marked=chosen.length>=2?-1:hintPort(files[serial],val("task"),chosen)
+ puzzle()
+ if(marked===-1)txt("instruction",val("task")==="AB"?"这句口信不能保证两件同办。可以尝试两个端点，或改选任一单题。":"按这条规则应从指定端点开始。若已取到证据即可停手，否则可以重试。")
+}
+function newTask(){chosen=[];marked=-1;puzzle()}
+function shuffle(){serial=(serial+7)%24;newTask()}
+function revealPort(j){
+ if(chosen.length<2&&!chosen.includes(j)){chosen.push(j);marked=-1;puzzle()}
+}
+function puzzle(){
+ const w=files[serial], [i,j]=edge(w),task=val("task")
+ const success=[...task].every(t=>chosen.includes(w.indexOf(t)))
+ txt("order","第 "+(serial+1)+" / 24 种排列　·　剩 "+(2-chosen.length)+" 次")
+ txt("message",i+"　→　"+j)
+ html("doors",[0,1,2,3].map(k=>{
+  const read=chosen.includes(k)
+  return `<button onclick="revealPort(${k})" class="${read?'read':k===marked?'tip':''}" ${read||chosen.length===2?'disabled':''}><span>${k}</span>${read?badge(w[k]):"查一张"}</button>`
+ }).join(""))
+ txt("found",success?"已拿到要求的实据。可以停止。":chosen.length===2?"两次用完，证据还不够。":"已查 "+chosen.length+" 处。未查到不等于不存在。")
+ const first=task==="A"?i:j, second=task==="A"?j:i
+ txt("instruction",task==="AB"?"同一次要拿两张，口信给出的两个端点有可能只包含一个目标。试试其他排列。":`先查 ${first} 号。若拿到自己的证据就停。若碰到另一个目标，转去 ${second} 号。若是普通的保留记录，就查备用的 3 号。`)
+ html("receipt",chosen.length?chosen.map(k=>{
+  const [a,q]=data.receipts[w[k]]
+  return `<p>${k} 号　实际${names[a]}。保留 ${q.keep.toFixed(3)}，翻转 ${q.flip.toFixed(3)}，停用 ${q.retire.toFixed(3)}。</p>`
+ }).join(""):"查询后这里会给出三种操作的质量。")
+ txt("reveal",[...w].map((x,k)=>k+" 号是 "+badge(x)).join("，")+"。")
+}
+function rates(){
+ const row=data.prices[val("adaptive")]
+ html("priceTable","<tr><th>查阅次数</th><th>指定一题</th><th>任选一题</th><th>两题同办</th></tr>"+[0,1,2,3,4].map(n=>`<tr class="${n===2?'active':''}"><td>${n}</td>${["harm","either","joint"].map(k=>"<td>"+(row[k][n]||"无解")+"</td>").join("")}</tr>`).join(""))
+}
+function after(){
+ const card=data.cards[val("letter")], entry=card.futures[+val("world")]
+ txt("balance","余 "+card.cash)
+ txt("prior",`收到的信仍在，上一窗${names[card.before]}。须留底 64，送一段收 1，一批读数要 32。${card.cash>=97?"可以开工，未保证买足八批。":"只够送信，已付不起一批新读数。"}`)
+ const labels={direct:"有信就用",confirmed:"只用已确认",review:"再付费复核",hold:"停用"}
+ html("applied","<tr><th>做法</th><th>本次</th><th>质量差</th><th>余款</th></tr>"+Object.entries(labels).map(([k,name])=>{
+  const [used,q,,left]=entry.uses[k]
+  return `<tr><td>${name}</td><td>${k==="review"?names[entry.decision]:used?"沿用":"不用"}</td><td class="${q<0?'bad':'good'}">${q>0?"+":""}${q.toFixed(3)}</td><td>${left}</td></tr>`
+ }).join(""))
+ const q=entry.uses.direct[1]
+ txt("damage",`直接沿用在这一次${q>0?"好于":"差于"}停用。${card.cash<97?"同一张未定收据下，未来环境一变，优劣就能反转。重新复核此时已付不起。":"原先明确确认过也会错。现在复核的结果是"+names[entry.decision]+"。"}`)
+}
+panel(0);meeting();gate();cost();puzzle();rates();after()
+</script>
+</html>
