@@ -91,6 +91,7 @@ def main(dest):
         target = test["U"]
         other = revisit(q,act,letters[:2]+[1],i%2,False)
         switches = decide(qrule,other)
+        require(not (switches & ~other["key"]),"switch outside the matching sites")
         # Already at 1. A move to another successful item keeps the original outcome.
         harm = switches & other["loss"]
         retained = switches & other["P"] & other["D"]

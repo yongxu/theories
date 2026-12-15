@@ -34,6 +34,14 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 #mixes select{font-size:15px;min-width:0;padding:5px}
 #answerKey{width:100%}.strip{display:flex;overflow:hidden;height:12px;border-radius:2px;margin:12px 0 4px;background:#d5dfd2}
 .strip span{display:block;height:12px}.strip .hit{background:#126657}.strip .false{background:#ac4029}.strip .miss{background:#ac842c}
+#four{font-size:14px;padding:5px 0 10px}
+#four th,#four td{font-size:13px;text-align:center;padding:5px 1px}
+#four .off{color:#96371d;background:#fbebe4;font-weight:650}
+#four table{margin:8px 0 12px}
+#four p{line-height:1.65}
+#four .flip{display:flex;gap:6px;align-items:flex-start;color:var(--ink)}
+#four .flip input{margin-top:5px}
+#ends{padding:9px 12px;background:#ebf0e8;border-radius:4px}
 #place{width:100%;padding:0;margin:.3em 0;font-weight:600}
 @media(max-width:500px){nav button span{display:none}#mixes{gap:8px}#mixes select{padding:3px}#items td,#items th{font-size:12px}}
 </style>
@@ -122,6 +130,13 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 <p class="small" id="failures"></p><p id="place"></p>
 <p class="note" id="inspect"></p><p class="small" id="control"></p><hr>
 <p class="small" id="priceNew"></p>
+<details id="four"><summary>只看四处，为什么旧题一定会错？</summary>
+<p>三封旧信都为 0。把 A、B、C 各自三道题的读数按上表次序排好。这里临时让你看见核查者才知道的绝对读数。</p>
+<table><thead><tr><th>斜率与截距</th><th>九个读数</th><th>你的决定</th><th>应当</th></tr></thead><tbody></tbody></table>
+<p id="parity"></p>
+<label class="flip"><input id="flipReadings" type="checkbox">只在该改的地方，把所有读数一起翻转</label>
+<p id="ends" aria-live="polite"></p><p id="whichEnd"></p>
+<a href="../reopen/README.zh.md#why">核对推导和适用范围</a></details>
 <details><summary>什么算猜对？</summary><p class="small">假设 B 改交另一道题。C 把每对题化成两个坐标各自的绝对差，按欧氏距离最近的例子预测两道候选题是否与旧题不同。等距优先 A，预测相同按题单编号奇偶选。只有 C 因此改选且真查出差异，才该让 B 改。这里允许回访。斜率取 −14 到 14 的偶数，截距取 −128 到 128 的整数。每处保留能寄来这三封信的原有判式。把斜率和截距代回本地判式就能复查。</p><p class="small">读数为 1 的条件是 17 × (第一个数 − 11) + 斜率 × (第二个数 − 11) ≥ 截距。这个判式只给核查者，练习者只能花钱比较两道题。</p></details>
 <a href="../reopen/README.zh.md#new">对照原题、费用与没过的判断</a></aside></div>
 </section>

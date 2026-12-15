@@ -5,7 +5,7 @@
   const same = (p,q)=>p[0]===q[0] && p[1]===q[1];
   const diff = (p,q)=>p.map((x,j)=>Math.abs(x-q[j]));
   const distance = (p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
-  let row, places, best;
+  let row, places, best, currentRule;
 
   function settings() {
     const {q,actions,letters,i}=row;
@@ -100,11 +100,47 @@
     text("inspect",proof+"斜率和截距为 "+coordinates(s)+"。"+received+change+"如果 B 改问，"+result+twin);
     const direct=places.filter(p=>p.direct).length;
     text("control","若在这些地方都试一次，B 一律改问，C 有 "+number(row.potential)+" 处能查出差异。改由 C 直接换题，有 "+number(direct)+" 处。");
+    currentRule=rule;
+    fourPlaces(rule);
     const actual=places.find(p=>p.id===row.place);
     const [prior,,cost]=row.bill;
     text("priceNew","原来遇到的那一处，B 改问"+(actual.helps?"会有帮助。":"也没有用。")+
          "这份练习在 "+number(row.trained)+" 处重访，另付 "+number(row.trained*prior+cost)+" 次比较。"+
          (row.seed<615300?"此份参与过设计。":"此份取自后续检验。"));
+  }
+
+  // Examiner only. These four rows per example are witnesses, not training data.
+  function fourPlaces(rule) {
+    const first=row.seed===615301 && row.i===536;
+    const second=row.seed===615306 && row.i===1460;
+    const block=by("four");
+    block.hidden=!first && !second;
+    if(block.hidden) return;
+    const coords=first?[[-14,79],[-10,-128],[8,-89],[14,-6]]:[[-10,-86],[-10,43],[-2,-128],[6,-61]];
+    const flip=by("flipReadings").checked;
+    const label=(s,[x,y])=> Number(17*(x-11)+s.k*(y-11)>=s.offset) ^ Number(flip && s.helps);
+    let parity=Array(9).fill(0), helps=0;
+    const action=yes=>yes?"改":"留";
+    block.querySelector("tbody").innerHTML=coords.map(([k,c])=>{
+      const s=places.find(p=>p.k===k && p.offset===c);
+      const bits=row.q.map(item=>label(s,item));
+      parity=parity.map((b,j)=>b^bits[j]);
+      helps+=Number(s.helps);
+      const select=guess(rule,s);
+      const values=bits.join("").match(/.{3}/g).join(" ");
+      return "<tr><td>"+k+"，"+c+"</td><td>"+values+"</td><td class='"+(select===s.helps?"":"off")+"'>"+
+             action(select)+"</td><td>"+action(s.helps)+"</td></tr>";
+    }).join("");
+    if(new Set(parity).size!==1 || helps!==1) throw Error("Bad witness");
+    text("parity","每一列中，1 都出现"+(parity[0]?"奇":"偶")+"数次。任取两列，读数相异的次数必是偶数，相同也是偶数。可这里恰好只该改一次。");
+    const [x,y]=row.result.rule;
+    const count=z=>places.reduce((n,s)=>n+label(s,z),0);
+    if(places.some(s=>(label(s,x)^label(s,y))!==s.answer(x,y))) throw Error("Reply changed");
+    text("ends","练习者所问的两道题，在 "+number(places.length)+" 处各有几次读到 1？"+
+         shape(x)+" 有 "+number(count(x))+" 次，"+shape(y)+" 有 "+number(count(y))+" 次。");
+    const fixed=first?"练习者拼出了固定参照。":"参照原来就在，拼出的是随处境改变的一端。";
+    text("whichEnd",flip?"参照换到了另一端。所有比较、回信和改问的后果都不变。这里放宽了判式，翻转由知道结果的核查者来做。":
+      "按原判式，"+fixed+"单看比较回信，能认出哪一端是参照吗？");
   }
 
   function use(rule,origin) {
@@ -114,6 +150,7 @@
   }
 
   function reset() {
+    by("flipReadings").checked=false;
     row=ledger.cases[Number(by("which").value)];
     const {q,actions,letters}=row;
     document.querySelector("#items tbody").innerHTML=["A","B","C"].map((label,j)=>{
@@ -137,6 +174,7 @@
     const kind=r.seed<615300?"发现时的例子":"新的组合";
     by("which").add(new Option(r.seed+" · 第 "+r.i+" 号　"+kind,i));
   });
+  by("flipReadings").onchange=()=>fourPlaces(currentRule);
   by("which").onchange=reset;
   by("ordinary").onclick=()=>use(best.rule,"best");
   by("selected").onclick=()=>use(row.result.rule,"learned");

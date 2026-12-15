@@ -16,6 +16,14 @@ theorem splitEffect (before moved other : Bool) :
     benefit before moved other = (!before && moved && other) := by
   cases before <;> cases moved <;> cases other <;> rfl
 
+/-- Changing a previous success loses it exactly when C moves *and* the other
+item fails. In that stratum, movement and success together count retention. -/
+theorem lossOfSuccess (before moved other : Bool) :
+    let after := if moved then other else before
+    (before && !after) = (before && moved && !other) ∧
+    (before && moved && after) = (before && moved && other) := by
+  cases before <;> cases moved <;> cases other <;> decide
+
 /-- If a change carries no cost, following it blindly after a zero already maximizes
 the receiver's outcome, without identifying whether it helped. -/
 theorem afterZero (moved other : Bool) :

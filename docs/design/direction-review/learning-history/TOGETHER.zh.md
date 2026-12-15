@@ -78,6 +78,8 @@ Ren 确认了这条主线的重要性。这里保留起初的研究建议和[做
 
 又让练习者自己找出[B 改问能否帮助 C 的一道比较](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#new)。在我们给出的拼题办法里，它两次问出旧题怎样配都问不出的区别。它能据此做对决定，却仍分不开两种损失。C 手里有好题却不会选，和 C 根本没有好题，收到的信可以相同。回到 6,704 个 C 未能查出差异的原处，B 总改有 412 次能帮到 C，若由 C 直接换题则有 2,377 次。[试着换一个有权行动的人](../../../../empirical/synthetic/learning-opportunities/lab/index.html#compose)。
 
+再往下追，已知现场判式，我们能[证明哪一道题始终给出固定参照](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#why)。只靠两题是否相同的回信，[两道题甚至可以交换谁给谁作参照](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#swap)，判断与收获照旧。这给向内和向外两条研究留下不同的责任。前者要找证据说明学习者自己分出了什么。后者要查，一种解释即使只在研究者手里成立，别人能否利用已有的做法取得新认识，也能否及时指出它造成的遗漏。学会别人教的办法本身就有意义。要回答“谁会发现问题该改”，得另交证据。
+
 这里仍由人规定学什么、怎样寄信。下一问落在[停止学习以后还要不要回信](../../../../empirical/synthetic/learning-opportunities/README.zh.md#next)。如果有人先发现环境变了，能不能由他自己出题、出声、促成重查？若他不愿继续，过去那份追求更多反馈的办法还能容许他退出吗？
 
 <a id="destination"></a>
