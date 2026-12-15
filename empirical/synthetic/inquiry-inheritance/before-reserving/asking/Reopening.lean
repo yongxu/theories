@@ -264,6 +264,54 @@ theorem solvent {I : Type} [Fintype I] (S : ℕ) (hs : 0 < S) (t : ℚ) (ht : 0 
   rw [Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_le_sum fun i _ => priced S t (μ i) (a i) ht
 
+
+/-- Fixed public inputs can be built into the rule. It sees its own
+previous ledger, not the hidden outcomes. Newest entry comes first. -/
+def journal (S : ℤ) (choose : ℕ → List ℤ → ℤ) (y : ℕ → ℤ) : ℕ → List ℤ
+  | 0 => []
+  | n+1 =>
+    let past := journal S choose y n
+    let a := choose n past
+    (2*S*a*y n-a^2) :: past
+
+/-- A necessary and sufficient test on just one path. The policy can
+depend arbitrarily on earlier postings. Equal histories induce equal
+future decisions on the same public inputs. -/
+theorem sameHistory (S : ℤ) (hs : 0 < S) (choose : ℕ → List ℤ → ℤ) (y z : ℕ → ℤ) (n : ℕ) :
+    journal S choose y n = journal S choose z n ↔
+      ∀ i, i < n → choose i (journal S choose y i) = 0 ∨ y i = z i := by
+  induction n with
+  | zero => simp [journal]
+  | succ n ih =>
+    simp only [journal, List.cons.injEq]
+    constructor
+    · rintro ⟨current, previous⟩ i bound
+      rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ bound) with old|rfl
+      · exact ih.mp previous _ old
+      · rw [← previous] at current
+        exact (tells _ _ _ _ hs).mp current
+    · intro same
+      have previous := ih.mpr fun i bound => same i (Nat.lt_succ_of_lt bound)
+      refine ⟨?_,previous⟩
+      rw [← previous]
+      exact (tells _ _ _ _ hs).mpr (same n (Nat.lt_succ_self _))
+
+/-- If two alternatives give opposite advice whenever a sign differs,
+taking their arithmetic mean erases precisely those observations.
+This example is conditional. A noisy physical change need not occur
+exactly where two imperfect estimates disagree. -/
+theorem middle (S : ℤ) (hs : 0 < S) (choose : ℕ → List ℤ → ℤ)
+    (first second y z : ℕ → ℤ) (n : ℕ)
+    (split : ∀ i, i < n → y i ≠ z i → first i + second i = 0)
+    (still : ∀ i, i < n → first i + second i = 0 →
+      choose i (journal S choose y i) = 0) :
+    journal S choose y n = journal S choose z n := by
+  rw [sameHistory S hs]
+  intro i bound
+  by_cases equal : y i = z i
+  · exact .inr equal
+  exact .inl (still i bound (split i bound equal))
+
 end Reopening
 
 #print axioms Reopening.noLoss
@@ -287,3 +335,5 @@ end Reopening
 #print axioms Reopening.free
 #print axioms Reopening.full
 #print axioms Reopening.solvent
+#print axioms Reopening.sameHistory
+#print axioms Reopening.middle
