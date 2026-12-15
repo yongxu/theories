@@ -2,6 +2,8 @@
 
 2026 年 12 月 15 日 · [关切的形成](README.zh.md) · [换掉我们安排的条件](ARRANGEMENTS.zh.md#purpose) · [原证与新证](OrbitAudit.lean) · [独立复算](score_tables.py)
 
+[独行占优，能否断定交接后只剩死路？](ArchiveScope.lean#L153) 一种赋分下，独行得 2，交接后能得 0 或 1，独行胜出却仍有别的出路。原图已给定一种赋分，让某个独行结果胜过死局。固定两张清单，要求对所有满足这条比较的自然数赋分都严格胜出，才等价于交接清单里每项都是那个死局。空清单和重复项都容许。见[论文勘误](../../../papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md#relay-scope)与[原文逐段核对](check_excerpts.py)。运行 `bash docs/design/direction-review/formation-of-concern/check-scores.sh` 可重查两处量词与评分表。
+
 同样三次选择。甲能去一处，乙能去两处。只比较两边各自能得到的最高分。三列依次为甲、乙一、乙二。最后一行有一个改动。
 
 | 次序 | 表一 | 表二 | 两表所见的甲、乙最高分 |

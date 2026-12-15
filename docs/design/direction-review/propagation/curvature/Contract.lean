@@ -10,23 +10,24 @@ open Metric
 variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 local notation "W" => ℝ × V
-variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {e a b : V} (p : g.Basis3 e a b)
+variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {P : Sort*} [Metric.Resolves g P] (p : P)
   {x : U}
 
 theorem cov_diagonal {A : Field U V}
     (s : ∀ i, ContDiffAt ℝ ∞ (fun y => A y i i) x) (u : W) :
-    diagonal e a b (fun i => (F.patch p).cov A x u i i) =
-      F.D u (fun y => diagonal e a b (fun i => A y i i)) x := by
-  have q : diagonal e a b (fun i =>
+    (Resolves.data (g := g) p).diagonal (fun i => (F.patch p).cov A x u i i) =
+      F.D u (fun y => (Resolves.data (g := g) p).diagonal (fun i => A y i i)) x := by
+  have q : (Resolves.data (g := g) p).diagonal (fun i =>
       A x (F.omega p x u i) i + A x i (F.omega p x u i)) = 0 :=
-    p.cancel (F.omega p x u).toLinearMap (F.metric p x u) (A x)
+    (Resolves.data (g := g) p).cancel (F.omega p x u).toLinearMap (F.metric p x u) (A x)
   have l (i : W) : (F.patch p).cov A x u i i =
       F.D u (fun y => A y i i) x - A x (F.omega p x u i) i - A x i (F.omega p x u i) := rfl
-  have t := (s (1,0)).sub (s (0,e))
-  have w := t.sub (s (0,a))
-  simp only [diagonal,l] at q ⊢
-  rw [F.D_sub w (s (0,b)),F.D_sub t (s (0,a)),F.D_sub (s (1,0)) (s (0,e))]
-  linarith
+  have d := (Resolves.data (g := g) p).derivative F u (A := fun y i => A y i i) s
+  rw [d]
+  have r (i : W) : (F.patch p).cov A x u i i = F.D u (fun y => A y i i) x -
+      (A x (F.omega p x u i) i + A x i (F.omega p x u i)) := by rw [l]; ring
+  simp_rw [r]
+  rw [Resolution.subtract,q,sub_zero]
 
 theorem D_curvature_component (h : x ∈ F.region) (u v w z i : W) :
     F.D u (fun y => g.tensor (F.riem p y v w z) i) x =
@@ -49,16 +50,15 @@ theorem cov_slot (h : x ∈ F.region) (u v w i j : W) :
 
 theorem cov_ricci (h : x ∈ F.region) (u v w : W) :
     (F.patch p).cov (F.ricci p) x u v w =
-      diagonal e a b (fun i => g.tensor (F.nabla p x u i v w) i) := by
+      (Resolves.data (g := g) p).diagonal (fun i => g.tensor (F.nabla p x u i v w) i) := by
   have t : (fun y => F.ricci p y v w) =
-      (fun y => diagonal e a b (fun i => F.slot p v w y i i)) :=
-    funext (fun y => F.ricci_diagonal p p y v w)
+      (fun y => (Resolves.data (g := g) p).diagonal (fun i => F.slot p v w y i i)) :=
+    funext (fun y => F.ricci_sum p y v w)
   change F.D u (fun y => F.ricci p y v w) x - F.ricci p x (F.omega p x u v) w -
     F.ricci p x v (F.omega p x u w) = _
   rw [t,← F.cov_diagonal p (A := F.slot p v w) (fun i => F.smooth_slot p h _ _ i i),
-    F.ricci_diagonal p p,F.ricci_diagonal p p]
-  simp only [F.cov_slot p h,slot_apply,diagonal]
-  ring
+    F.ricci_sum p,F.ricci_sum p]
+  simp only [F.cov_slot p h,slot_apply,Resolution.subtract]
 
 theorem cov_sym (h : x ∈ F.region) (u v w : W) :
     (F.patch p).cov (F.ricci p) x u v w = (F.patch p).cov (F.ricci p) x u w v := by

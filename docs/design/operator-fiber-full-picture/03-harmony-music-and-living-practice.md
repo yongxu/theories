@@ -178,7 +178,7 @@
 | 不当指挥暴君 | `humanAgency` 在每次转移下闭合；规范锚点在 `AirGapCut` 写闭包之外 | 【证·模】同上第 2、3 条 |
 | 多人同时听，防止一个耳朵带偏全场 | 多中心异质校验与原始硬信号对照（防选择性呈现的劝说） | 【论】定理边界注明 `AirGapCut` **不**阻止经由镜像通道的劝说式引导 |
 | F4 休止 / 延长记号 | `OPEN_LOCUS`：已知安全 / 已知危险 / **依然未知** | 【测】`20/20` 拦截 |
-| 不把“倾听”本身变成被优化的分数 | 不将悬置摩擦重新标量化（否则二级元捕获复活） | 【证·模】`OrderCondensation/MetaCaptureAndBoundaries.lean`：`scalarizing_awakening_recreates_level2_closed_capture`、`open_locus_value_invariant_prevents_meta_capture`（审计 #9 指出，原稿误标为【开】） |
+| 不把“倾听”本身变成被优化的分数 | 建议单独记录悬置代价。[已锁定的实例](../../papers/unified-theory-of-compositional-alignment/paper-zh.md#meta-scope)不能判定给停顿打分会不会引起锁定 | 【证·模】`OrderCondensation/MetaCaptureAndBoundaries.lean`：`scalarizing_awakening_recreates_level2_closed_capture`、`open_locus_value_invariant_prevents_meta_capture`（审计 #9 指出，原稿误标为【开】） |
 
 **它直面的真实墙（不能被音乐隐喻粉饰）：**
 

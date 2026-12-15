@@ -1,5 +1,5 @@
 import FrameBracket
-import LorentzBasis
+import MetricResolution
 
 /-! A varying orthonormal frame and the measured cone with its
 clock suffice. Construct the unique torsion-free metric connection,
@@ -10,7 +10,7 @@ open scoped ContDiff
 variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 local notation "W" => ℝ × V
-variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {e a b : V} (p : g.Basis3 e a b)
+variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {P : Sort*} [Metric.Resolves g P] (p : P)
 
 def koszul (g : Metric V) (x : U) (u v w : W) :=
   (g.tensor (F.bracket x u v) w - g.tensor (F.bracket x v w) u +
@@ -26,16 +26,16 @@ def lowerForm (g : Metric V) (x : U) (u v : W) : (W) →ₗ[ℝ] ℝ where
       smul_eq_mul,RingHom.id_apply]
     ring
 
-def coeff (g : Metric V) (e a b : V) (x : U) (u v : W) :=
-  Metric.raised e a b (F.koszul g x u v)
+def coeff (x : U) (u v : W) :=
+  (Metric.Resolves.data p).raise (F.koszul g x u v)
 
 include p in
 theorem coeff_eq (x : U) (u v w : W) :
-    g.tensor (F.coeff g e a b x u v) w = F.koszul g x u v w :=
-  p.lower (F.lowerForm g x u v) w
+    g.tensor (F.coeff p x u v) w = F.koszul g x u v w :=
+  (Metric.Resolves.data p).lower (F.lowerForm g x u v) w
 
 def connection (x : U) : (W) →ₗ[ℝ] (W) →ₗ[ℝ] W :=
-  LinearMap.mk₂ ℝ (F.coeff g e a b x)
+  LinearMap.mk₂ ℝ (F.coeff p x)
     (by
       intro u v w
       apply g.nondegenerate

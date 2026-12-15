@@ -8,7 +8,7 @@ open scoped ContDiff
 variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 local notation "W" => ℝ × V
-variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {e a b : V} (p : g.Basis3 e a b)
+variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {P : Sort*} [Metric.Resolves g P] (p : P)
   {x : U}
 
 theorem product_connection (h : x ∈ F.region) (u v w z : W) :

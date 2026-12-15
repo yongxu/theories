@@ -21,20 +21,20 @@ variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] {h : Metric U}
   {X : Axes g} {Y : Axes h} {j : ℝ}
 variable [FiniteDimensional ℝ V] [FiniteDimensional ℝ U]
 
-theorem Agreement.windows (a : X.Agreement Y (engine j) flashes)
-    (d : X.patch.Run j) (e : Y.patch.Run j)
+theorem windows {m : Potential}
+    (paths : ∀ x v, Y.reachable m (X.send Y x) (X.send Y v) ↔ X.reachable m x v)
     (n : finrank ℝ V = 3) (l : 3 < finrank ℝ U) (i : x ∈ X.patch.zone)
     {f : (ℝ × V) × ℝ → (ℝ × V)} {k : (ℝ × U) × ℝ → (ℝ × U)}
-    (b : (X.patch.frame (engine j)).Running x f)
-    (c : (Y.patch.frame (engine j)).Running (X.send Y x) k) :
-    ClockExact (fun u v => Y.reachable (engine j) (X.send Y u) (X.send Y v)) (reading f) x 4 ∧
-    ByClock (Y.reachable (engine j)) (reading k) (X.send Y x) (Fin 5) := by
-  have eq : (fun u v => Y.reachable (engine j) (X.send Y u) (X.send Y v)) =
-      X.reachable (engine j) := funext fun u => funext fun v => propext (a.paths u v)
+    (b : (X.patch.frame m).Running x f)
+    (c : (Y.patch.frame m).Running (X.send Y x) k) :
+    ClockExact (fun u v => Y.reachable m (X.send Y u) (X.send Y v)) (reading f) x 4 ∧
+    ByClock (Y.reachable m) (reading k) (X.send Y x) (Fin 5) := by
+  have eq : (fun u v => Y.reachable m (X.send Y u) (X.send Y v)) =
+      X.reachable m := funext fun u => funext fun v => propext (paths u v)
   rw [eq,ClockExact]
-  refine ⟨⟨(d.small_windows i b 4).mpr (by omega),fun t =>
-    (show ¬5 ≤ finrank ℝ V + 1 by omega) ((d.small_windows i b 5).mp t)⟩,?_⟩
-  exact (e.small_windows ((X.inside Y _).mpr i) c 5).mpr (by omega)
+  refine ⟨⟨(small_windows i b 4).mpr (by omega),fun t =>
+    (show ¬5 ≤ finrank ℝ V + 1 by omega) ((small_windows i b 5).mp t)⟩,?_⟩
+  exact (small_windows ((X.inside Y _).mpr i) c 5).mpr (by omega)
 
 theorem same_readings (X : Axes g) (Y : Axes h) (m : Potential)
     (x : W) (r : ℝ) :
@@ -69,7 +69,7 @@ theorem open_fifth (pos : 0 < j) (g : Metric V) (h : Metric U)
     funext z t
     rw [← X.same_readings Y,a.return_map]
   rw [clock]
-  exact a.windows d e n l i (at_rest (F := X.patch.frame (engine j)) i)
+  exact windows (X := X) (Y := Y) a.paths n l i (at_rest (F := X.patch.frame (engine j)) i)
     (at_rest (F := Y.patch.frame (engine j)) ((X.inside Y _).mpr i))
 
 end Axes

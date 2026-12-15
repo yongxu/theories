@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # From a local checkout with archive/v1-final. No fetch or workspace build.
 set -euo pipefail
-here=$(cd "$(dirname "$0")" && pwd)
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 lane=$(dirname "$here")
 review=$(dirname "$lane")
 cd "$review/../../../formal"

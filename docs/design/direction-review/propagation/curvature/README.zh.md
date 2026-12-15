@@ -30,7 +30,18 @@ $$
 2G(\Omega_u v,w)=G([u,v],w)-G([v,w],u)+G([w,u],v).
 $$
 
-[LorentzBasis](LorentzBasis.lean) 使右侧可以还原为向量。[Koszul](Koszul.lean) 构造联络，证明两个要求都满足，且任何满足它们的联络与之相同。[SmoothConnection](SmoothConnection.lean) 证明光滑性。[VectorFields](VectorFields.lean) 对可变的分量给出 $\nabla_XY=D_XY+\Omega_XY$。选用无挠且与度量相容的联络仍有物理内容。
+[有限方向分解](#resolution)使右侧可以还原为向量。[Koszul](Koszul.lean) 构造联络，证明两个要求都满足，且任何满足它们的联络与之相同。[SmoothConnection](SmoothConnection.lean) 证明光滑性。[VectorFields](VectorFields.lean) 对可变的分量给出 $\nabla_XY=D_XY+\Omega_XY$。选用无挠且与度量相容的联络仍有物理内容。
+
+<a id="resolution"></a>
+## 这一步用了几个方向？
+
+把基底换成一份有限的向量和实权重，只要求对每个 $z$ 有
+$$
+  \sum_i w_i G(e_i,z)\,e_i=z .
+$$
+[MetricResolution](MetricResolution.lean) 的 `Resolution` 记录的就是这个恒等式和有限维条件。一个时间方向配上任意有限维的空间正交基，权重依次取 $1,-1,\ldots,-1$，总能做到，见 [MeasureAxes](../examples/MeasureAxes.lean)。旧的三根空间轴给出了其中一例。允许方向有冗余，所以分解用了几项本身不代表维数。
+
+这条恒等式同时保证了升指标与取迹。用右边的型还原线性泛函 $f$ 时，升起的向量为 $\sum_i w_i f(e_i)e_i$。任一算子 $B$ 都有 $\sum_i w_i G(Be_i,e_i)=\operatorname{tr}B$。[ResolutionSmooth](ResolutionSmooth.lean) 和 [ResolutionRates](ResolutionRates.lean) 证明了这些有限和的光滑性及导数公式。在各点求和时，方向固定在读数标架内，移动标架的转动仍要计入协变导数。
 
 ## 散度从哪里来
 
@@ -40,11 +51,13 @@ $$
 |---|---|
 | 从联络算曲率和第一 Bianchi 恒等式，证明最后两个位置反对称 | [FrameCurvature](FrameCurvature.lean) · [CurvatureSymmetry](CurvatureSymmetry.lean) |
 | 对曲率求协变导数，保留输入向量的变化，再作循环和 | [CurvatureDerivative](CurvatureDerivative.lean) · [SecondBianchi](SecondBianchi.lean) |
-| $\mathrm{Ric}(v,w)=\mathrm{tr}(u\mapsto R(u,v)w)$，迹与正交坐标求和的对应及 Ricci 对称性 | [TraceBasis](TraceBasis.lean) · [Ricci](Ricci.lean) |
+| $\mathrm{Ric}(v,w)=\mathrm{tr}(u\mapsto R(u,v)w)$，迹与加权求和的对应及 Ricci 对称性 | [TraceBasis](TraceBasis.lean) · [Ricci](Ricci.lean) |
 | 求导与收缩的相容性，第二 Bianchi 恒等式的两次收缩 | [Contract](Contract.lean) · [DerivativeSymmetry](DerivativeSymmetry.lean) · [ContractedBianchi](ContractedBianchi.lean) |
-| 更换用来升指标和选九个方向的正交基，联络、曲率与场方程不变 | [BasisIndependence](BasisIndependence.lean) |
+| 更换方向分解，联络、曲率与 Ricci 不变。四维时另核对九个光向的方程 | [BasisIndependence](BasisIndependence.lean) |
 
-于是 $\nabla\!\cdot\mathrm{Ric}=\tfrac12 d\,\mathrm{tr}_g\mathrm{Ric}$。配上[九条光线](../gravity/README.zh.md#nine)与物质守恒，[HorizonLaw](HorizonLaw.lean) 的 `from_nine_iff` 得到区域共用且唯一的 $\Lambda$。这里唯一性针对同一张完整的物质张量和同一度量。
+于是任意有限维都有 $\nabla\!\cdot\mathrm{Ric}=\tfrac12 d\,\mathrm{tr}_g\mathrm{Ric}$。`contracted` 给出通式，`contracted_bianchi` 取其四维情形。只在这后一步选定三个空间方向。[保留任意维数](../examples/GRAVITY.zh.md)，可用所有光方向的曲率响应和无源电磁方程恢复同一区域的场方程。
+
+回到四维，配上[九条光线](../gravity/README.zh.md#nine)与物质守恒，[HorizonLaw](HorizonLaw.lean) 的 `from_nine_iff` 得到区域共用且唯一的 $\Lambda$。这里唯一性针对同一张完整的物质张量和同一度量。
 
 ## 光束看见的是哪一部分
 

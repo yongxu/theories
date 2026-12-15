@@ -1,10 +1,14 @@
 # 没有人看全时，能否一起及时改向？
 
+[谁来恢复 X，怎样影响 z 还能不能回来？](WHICH-WAY-BACK.zh.md#roster) · [把应答、相遇和后续接在同一次试验上](../WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test)
+
 2026 年 12 月 15 日 · [原问](../ALIGNMENT-2026-12-14.zh.md#question) · [此前的撤销程序](../rework/README.zh.md) · [核验](#check)
 
 **有时可以。关键在于，同一批局部证据能否在另一种处境里拼出一次误判。** 一项办法使两件原来能一起做的事，只剩任选其一。甲只知道第一件有没有人提出，丙只知道第二件。若两件都有人要才该复议，让二人各报自己知道的一件，两份凑齐就办，恰好可靠。若改成任何一人就能触发，反而没有可靠的办法。要求每个签名都独立担保全局，也会失败。[从这两人的实际资格推出区别](SecondHearing.lean#L55)。
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
+
+**立刻带回 X，另外一位还有机会回来吗？** [三种补救，只有一种留路](WHICH-WAY-BACK.zh.md#three)。[谁从自己的经历里最先提出请求](WHICH-WAY-BACK.zh.md#offer)？[收回启动权以后，再久也来不及](WHICH-WAY-BACK.zh.md#permission)。
 
 **两个名字都看不见，怎么还知道他们都在？** [沿自己的经历留下证据](WHAT-TWO-LOSSES-TELL.zh.md#remember)。[从头到尾用同一套读法](WHAT-TWO-LOSSES-TELL.zh.md#one-rule)。[省去钟点，能把两条消息分开送吗？](WHAT-TWO-LOSSES-TELL.zh.md#changes) [外面只多一次相遇，哪两个次序需要相反的选择？](WHAT-TWO-LOSSES-TELL.zh.md#outside)
 

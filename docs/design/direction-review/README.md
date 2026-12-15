@@ -1,5 +1,15 @@
 # 一场变化怎样产生能理解并改变它的结构
 
+**[名单恢复了，下一次相遇还可能吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)**　三种立即补救都找回了 X，只有一种还容许 z 回来。[同一段经历上的证明](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [六个问题](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds) · [把 64 对学习记录重新对齐](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs) · [当事人来得及分清吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#next)
+
+**[繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](FLOURISHING-2026-12-15.zh.md)**　[Ren 确认的方向与回答全文](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [每人只能去两处，怎样既走得广又能彼此读懂？](FLOURISHING-2026-12-15.zh.md#bound) · [让学到的做法改变下一次谁能相遇](FLOURISHING-2026-12-15.zh.md#next)
+
+**[生生之中，此刻该继续吗？](commensurability/from-change/FLOW.zh.md)**　[Ren 的提醒](VALUE-DIALOGUE-2026-12-15.zh.md#flow)让我们收回了从「能长期维持」到「生命要维持自己」的推断。[各线可以怎样重看手上的证明？](commensurability/from-change/FLOW.zh.md#sessions) 原来的发起者离开了，替后来者选择时机、合读记录和指派行动的研究者也退出后，现场还有谁能改变下一步？
+
+**[不同的价值，怎样一起决定一件事？](commensurability/README.zh.md)**　[原问、回答全文与追问](VALUE-DIALOGUE-2026-12-15.zh.md) · [两项落选也能改变决定](commensurability/README.zh.md#agreement) · [一次平手怎样推出通用比率](commensurability/README.zh.md#trade) · [每一格有价格，整行为什么没有统一差价](commensurability/README.zh.md#price) · [从变化关系到共同维持](commensurability/from-change/README.zh.md) · [信息最迟何时有用](commensurability/from-change/README.zh.md#lake)
+
+**[换了动作，为什么还能接着写同一句话？](organizing-action/README.md)**　从写作回到十月的跨尺度研究。用同一对来回的线，从里面试，每种净差都可能要多记一位。换到出口一侧，哪几段经历算同一状态也变了。[旧证、反例与接续](organizing-action/PROOFS.zh.md#history) · [写作怎样改变思路，校正又会抹去什么？](organizing-action/FUTURES.md) · [未来的概率与复数](organizing-action/FUTURES.md#complex)
+
 **[一次变化，为谁留下了哪些还能走的路？](continuation/README.zh.md)**　用[同一个比较](continuation/README.zh.md#core)追问哪些产物能彼此替换，哪些区别一旦漏掉就解释不了改选。再让受影响的人各自凭手里的证据行动，查[哪些票会凑成误判](continuation/README.zh.md#joint)，[下一位还来不来得及纠正](continuation/README.zh.md#turn)。
 
 **[证据分散在几处，怎样一起及时改向？](joint-redirection/README.zh.md)**　中介退出前作用一次，远端的一位和另一位知情者终于可以合力改变行动。重复同一步，机会反而消失。[从分化到实际改向](joint-redirection/README.zh.md#joined)，再查[几种真损失怎样拼成误报](joint-redirection/README.zh.md#many)。[源头怎样供不同用途](causal-order/formation/README.zh.md) · [新产物怎样截断旧路又开新路](formed-dependence/composites/README.zh.md) · [哪些目标仍可解释取舍](transfer-lean/ENDS.zh.md) · [原本无关的后果怎样开始左右行动](formation-of-concern/PAIRING.zh.md) · [撤去旧用途之后](formation-of-concern/OLD-USE.zh.md)
@@ -11,6 +21,8 @@
 **[Alignment 是我们当下的第一目标。](ALIGNMENT-2026-12-14.zh.md)** 一种做法越来越成功，为什么反而可能让自己和别人的未来越来越窄？人和 AI 怎样在还来得及的时候察觉、转向，并让后来者有能力纠正这次转向？[从原问走向形式化证明](ROADMAP-2026-12-12.zh.md#alignment) · [已有证明、旧 100% 与十个具体缺口](ALIGNMENT-REVIEW-2026-12-14.zh.md)
 
 **[从一步变化，何时能恢复事件和必要先后？](CAUSAL-UNFOLDING-2026-12-14.zh.md#ren)**　如果只给定初态和一步关系，不预先替动作编号，什么条件下才能从可达走法里认出发生过的事件？沿一次走法看到的先后，哪些其实可以交换，哪些又是每次都绕不开的？若连状态和一步都要解释，可先看[从局部变化推导](causal-order/history/README.zh.md#start)。
+
+**[「我们」是怎样形成的？](THE-WHOLE-QUESTION-2026-12-12.zh.md#subject)**　Ren 确认，重新理解「主体」是我们需要回答的核心问题。把两人的即兴演奏放大到两千人。一起起拍、一起决定何时停下、一起商量由谁领奏，三次说的「我们」会是同一群人吗？[从小我到大我，生出「我」的那些关系怎样又在「我」这里被认识、被改变？](THE-WHOLE-QUESTION-2026-12-12.zh.md#widening)
 
 **[生生之问](THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)**　所由生者也在变化。什么因一次相遇或消散才得以开始，谁又从此失去了什么？连我们所问、所欲、所向，又如何形成，如何被后来者改变？[12 月 13 日逐线回看](SHENGSHENG-2026-12-13.zh.md)
 

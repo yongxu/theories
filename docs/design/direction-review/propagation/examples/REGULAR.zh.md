@@ -90,7 +90,7 @@ $$
 <a id="clock"></a>
 ## 把已证的那一步接回测量
 
-对[四维膨胀解](EXPANSION.zh.md#classification)，源耦合 $\kappa=2j>0$ 且至少一处亮，源区的局部条件已经从[解本身推出](GenericClock.lean)。在另一边，设目标标架域内处处满足 Einstein 方程，源是电磁二形式的应力，耦合非零。仅在这一步引入这些额外物理条件。
+对[四维膨胀解](EXPANSION.zh.md#classification)，源耦合 $\kappa=2j>0$ 且至少一处亮，源区的局部条件已在[任意光滑势下推出](../charts/ORDER.zh.md#any-potential)。在另一边，设目标标架域内处处满足 Einstein 方程，源是电磁二形式的应力，耦合非零。仅在这一步引入这些额外物理条件。
 
 [OrderClock](OrderClock.lean) 的 `order_clock` 将前面的可达条件接到[能流判据](INCOMING.zh.md#iff)。取一个亮点 $x$，两边的观察者沿相互对应的未来速度射线各取自己的单位速度。给定两边耦合及可比较的能量单位，恰有
 

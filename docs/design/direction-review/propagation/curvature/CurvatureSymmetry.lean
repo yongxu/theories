@@ -8,13 +8,13 @@ open scoped ContDiff
 variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 local notation "W" => ℝ × V
-variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {e a b : V} (p : g.Basis3 e a b)
+variable (F : LocalFrame U (ℝ × V)) {g : Metric V} {P : Sort*} [Metric.Resolves g P] (p : P)
   {x : U}
 
 include p in
 theorem D_tensor {f : U → W} (a : ContDiffAt ℝ ∞ f x) (u w : W) :
     F.D u (fun y => g.tensor w (f y)) x = g.tensor w (F.D u f x) := by
-  haveI := p.finite
+  haveI := (Metric.Resolves.data (g := g) p).finite
   have d := (g.tensor w).toContinuousLinearMap.hasFDerivAt.comp x
     (a.differentiableAt (by simp)).hasFDerivAt
   exact DFunLike.congr_fun d.fderiv (F.vec x u)
@@ -31,7 +31,7 @@ theorem D_metric (h : x ∈ F.region) (u v w z : W) :
   have d := congrArg (fun f : U → ℝ => F.D u f x) eq
   change F.D u (fun y => g.tensor z (F.omega p y v w) + g.tensor w (F.omega p y v z)) x =
     F.D u (fun _ => (0:ℝ)) x at d
-  rw [F.D_add (p.linear_smooth (g.tensor z) (t w)) (p.linear_smooth (g.tensor w) (t z)),
+  rw [F.D_add ((Metric.Resolves.data (g := g) p).linear_smooth (g.tensor z) (t w)) ((Metric.Resolves.data (g := g) p).linear_smooth (g.tensor w) (t z)),
     F.D_tensor p (t w),F.D_tensor p (t z),F.omega_deriv p h,F.omega_deriv p h,
     g.tensor_symm z] at d
   exact d.trans (by simp [D])
