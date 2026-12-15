@@ -4,6 +4,8 @@
 
 **[繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](FLOURISHING-2026-12-15.zh.md)**　[Ren 确认的方向与回答全文](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [每人只能去两处，怎样既走得广又能彼此读懂？](FLOURISHING-2026-12-15.zh.md#bound) · [让学到的做法改变下一次谁能相遇](FLOURISHING-2026-12-15.zh.md#next)
 
+[他们学会以后，谁还来得及纠正他们？](flourishing/README.zh.md)　只许采信或拒信时，保住两人的相遇要预知未来。谁可以一起改路，事情就不同。[证明](flourishing/README.zh.md#proof) · [失败与反例](flourishing/README.zh.md#evidence) · [离线实验](flourishing/index.html)
+
 **[生生之中，此刻该继续吗？](commensurability/from-change/FLOW.zh.md)**　[Ren 的提醒](VALUE-DIALOGUE-2026-12-15.zh.md#flow)让我们收回了从「能长期维持」到「生命要维持自己」的推断。[各线可以怎样重看手上的证明？](commensurability/from-change/FLOW.zh.md#sessions) 原来的发起者离开了，替后来者选择时机、合读记录和指派行动的研究者也退出后，现场还有谁能改变下一步？
 
 **[不同的价值，怎样一起决定一件事？](commensurability/README.zh.md)**　[原问、回答全文与追问](VALUE-DIALOGUE-2026-12-15.zh.md) · [两项落选也能改变决定](commensurability/README.zh.md#agreement) · [一次平手怎样推出通用比率](commensurability/README.zh.md#trade) · [每一格有价格，整行为什么没有统一差价](commensurability/README.zh.md#price) · [从变化关系到共同维持](commensurability/from-change/README.zh.md) · [信息最迟何时有用](commensurability/from-change/README.zh.md#lake)

@@ -2,6 +2,8 @@
 
 2026-12-15 · Ren 与 Codex · [原问、回答与确认](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [现有证据](#evidence) · [一个可手算的界](#bound) · [下一轮](#next) · [人和 AI](#practice)
 
+**后续进展**　[他们学会以后，谁还来得及纠正他们？](flourishing/README.zh.md) 接着本文的提议，把覆盖上界、传递期限和改路条件写进 Lean，沿真实执行的合成程序走到下一次纠错。[亲手改一次排班](flourishing/index.html)。下文保留提出检验时的判断。
+
 > 繁荣能够孕育智能，而智能在认识到自己何以产生之后，也可能反过来懂得怎样促成更广泛的繁荣。
 >
 > 当然，它也可能反过来消耗这一切。这恰好是我们研究 Alignment 的原因。
