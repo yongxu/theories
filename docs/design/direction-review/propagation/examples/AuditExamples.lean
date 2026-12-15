@@ -5,6 +5,12 @@ import Opposite
 import Coupling
 import ReadingError
 import ShellTrace
+import SheetLift
+import SheetAlone
+import TidalLimit
+import DarkTest
+import SheetRescale
+import WithoutEnd
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -20,5 +26,24 @@ run_cmd Audit.auditModules [
   `BeamMap, `CarriedState, `NearMap, `MatchingChart,
   `LocalRecord, `ExactPair, `Opposite, `InteriorValue,
   `Coupling, `ReadingError, `CoupledShell, `ShellRate,
-  `ShellMix, `ShellSpread, `ShellTrace
+  `ShellMix, `ShellSpread, `ShellTrace, `NullSheet,
+  `PotentialData, `NullPatch, `SheetFrame, `SheetRates,
+  `SheetBracket, `SheetConnection, `SheetProduct, `SheetCurvature,
+  `SheetOperator, `SheetField, `SheetCurrent, `SheetPulse,
+  `SheetRicci, `SheetRank, `SheetEinstein, `SheetSource,
+  `SheetSlices, `SheetFalloff, `SheetBalance, `SheetPotential,
+  `SheetInvariant, `SheetIdentities, `SheetNeed, `SheetClass,
+  `SheetPlane, `SmoothFlashes, `SheetRound, `SheetTravel,
+  `SheetStation, `SheetDials, `SheetSignal, `SheetPair,
+  `SheetAxes, `SheetCone, `SheetRoutes, `SheetTransfer,
+  `SheetTides, `SheetSpare, `SheetHidden, `ClockPaths,
+  `SheetLift, `Compass, `SheetCompass, `SheetComponents,
+  `SheetDrift, `SheetObserver, `SheetLocal, `SheetRiders,
+  `SheetSpeeds, `SheetTidal, `SheetSample, `SampleUnits,
+  `SheetHeld, `FlashHistory, `SheetMirror, `FlashMarks,
+  `SheetMarks, `SheetForecast, `SheetPause, `SheetWindow,
+  `SheetAlone, `SheetControl, `TwoArms, `QuadraticRuler,
+  `FourTides, `FifthTide, `TidalLimit, `SharedPlane,
+  `BoostPlane, `RelativeArms, `DarkTest, `SheetRescale,
+  `WithoutEnd
 ]

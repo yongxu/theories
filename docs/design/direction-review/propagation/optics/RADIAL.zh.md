@@ -102,6 +102,8 @@ $$
 
 这个矛盾用到了共形平直、固定的同心光锥族、精确的纯辐射和独自供源。拿掉固定中心条件，[平面波](../examples/RADIATION.zh.md)可以同时满足两套方程。相关分类背景见 [Podolský 与 Ortaggio 的附录](https://arxiv.org/pdf/gr-qc/0212073#page=14)。不能把给定背景上的四维判据直接接成整套 Einstein–Maxwell 机制。
 
+[PauseReadings](PauseReadings.lean) 容许两站在暗段中各自任取一次。进一步只看当地重复出现的表值，见[暗了一阵，两地的表各停在哪里](CURVED.zh.md)。让波前换一种几何后，[同一束光能同时提供引力](../examples/EXPANSION.zh.md)。
+
 [核验入口](../README.zh.md#check) · [声明检查](AuditOptics.lean)
 
 *Initial contributors / 初版贡献者 · Ren & AI collaborators*

@@ -76,6 +76,8 @@ $$
 
 高维零型 Maxwell 场的展开和剪切关系已有[Ortaggio 的推导，附录 B](https://arxiv.org/pdf/gr-qc/0701036#page=11)。这里核对了横向速率的界和取到边界的解。这里的背景度量给定，还没有强制这束光独自提供引力。这个区别在[径向实验](RADIAL.zh.md#backreaction)中会改变答案。
 
+若放开共形平直，沿任意光型梯度追踪一段纯辐射，[哪些局部读数可以保留](CURVED.zh.md)？
+
 [核验入口](../README.zh.md#check) · [声明检查](AuditOptics.lean)
 
 *Initial contributors / 初版贡献者 · Ren & AI collaborators*

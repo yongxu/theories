@@ -113,6 +113,7 @@ D''=-Q^2(j_2Y_2^{-5}-j_1Y_1^{-5})<0,
 $$
 矛盾。[InteriorValue](InteriorValue.lean) 用一阶导数和中值定理核验这一步。因此任选 $0<t<T$，三次同读当且仅当耦合相同且可作上述局部对应，见 [Coupling](Coupling.lean) 的 `three_local`。这只定出 $\kappa$。若用热量律解释它，温度与熵的系数仍只以乘积出现。
 
+上述三次同读比较共同固有时区间上的绝对读数。若光源幅度与仪器单位都未校准，在[另一族场与引力的解](STATIONS.zh.md#calibration)中，完整记录也可能定不出耦合。
 
 [核验入口](../README.zh.md#check) · [声明检查](AuditExamples.lean)
 

@@ -5,6 +5,7 @@ import TwoTests
 import StationPair
 import LocalGates
 import UniqueRate
+import SameFront
 
 run_cmd Audit.auditModules [
   `MovingInputs, `InitialBundle, `FreeFall, `AlongRay,
@@ -26,5 +27,8 @@ run_cmd Audit.auditModules [
   `Passage, `Redshift, `ZeroCrossing, `TwoGates,
   `PulseTest, `OnePulse, `Flash, `FlashMeter,
   `FlashPair, `UniqueRate, `DoubleFlash, `LobeComparison,
-  `MovingStation, `LocalGates
+  `MovingStation, `LocalGates, `PauseReadings, `LocalPause,
+  `ScreenTraceLaw, `NullTransport, `FrameLevi, `PhaseGradient,
+  `FrameMaxwell, `CurvedPulse, `GeneratorPassage, `CurvedTest,
+  `RecognizeWave, `SameFront
 ]

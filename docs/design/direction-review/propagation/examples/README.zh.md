@@ -59,6 +59,8 @@ $$
 
 另一对候选把相等的钟长扩大到整个初始切片。它们还有一族共同的类时轨迹。[只看一族为何仍不够](../charts/README.zh.md)。
 
+有实际的引力源时，可以在[同一事件读潮汐](TIDES.zh.md)，也可以在[两次闪光之间选定后续预测](STATIONS.zh.md)。[两种时空](EXPANSION.zh.md#lift)甚至能在不同维度上保持这些读数。
+
 [核验入口](../README.zh.md#check) · [声明检查](AuditExamples.lean)
 
 *Initial contributors / 初版贡献者 · Ren & AI collaborators*
