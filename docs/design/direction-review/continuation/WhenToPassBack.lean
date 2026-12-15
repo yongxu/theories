@@ -270,4 +270,211 @@ theorem crossed (rest : Rest s) (here : v ∈ s.scene.stock)
     fun ok => Bool.noConfusion
       ((lastWord b p w (all (trip .second :: trip .first :: more))).mp ok)⟩
 
+/-- The receiver annotates its request at the same instant as making it.
+Only its own existing level and the bit just sent under the old rule are
+needed in addition to the usual local decision to request a repeat. -/
+def offer (requested sent : Bool) (mine : Shared.Tag) : Bool :=
+  requested && sent && (mine.level == 3)
+
+/-- The requested repeat is part of the current action. The observer gets
+both memories, the stock and the unused suffix after that action.
+There is no suffix input to offer. -/
+def remaining (s : Net) (μ : Shared.Field M) :
+    Script M → Option (Net × Shared.Field M × Script M)
+  | [] => none
+  | p::L =>
+    if offer (answer s p) (μ p.1).sent (μ p.2) then
+      some (act s p,recordedAt s μ [p],L)
+    else remaining (act s p) (recordedAt s μ [p]) L
+
+private theorem notesAppend (s : Net) (μ : Shared.Field M) (L K : Script M) :
+    recordedAt s μ (L ++ K) = recordedAt (L.foldl act s) (recordedAt s μ L) K := by
+  have join : performed s (L ++ K) = performed s L ++ performed (L.foldl act s) K := by
+    induction L generalizing s with
+    | nil => rfl
+    | cons p L ih =>
+      simp only [List.cons_append,performed,List.foldl_cons,List.append_assoc,ih]
+  unfold recordedAt
+  rw [join,Shared.sequence,sameStock]
+
+private theorem skipQuiet (s : Net) (μ : Shared.Field M) (L K : Script M)
+    (off : quiet s L = true) :
+    remaining s μ (L ++ K) = remaining (L.foldl act s) (recordedAt s μ L) K := by
+  induction L generalizing s μ with
+  | nil => rfl
+  | cons p L ih =>
+    simp only [quiet,Bool.and_eq_true,Bool.not_eq_true'] at off
+    have done : recordedAt s μ (p::L) =
+        recordedAt (act s p) (recordedAt s μ [p]) L := notesAppend s μ [p] L
+    have still : quiet (act s p) L = true := by simpa [act,off.1] using off.2
+    rw [List.cons_append,remaining,List.foldl_cons,done]
+    simpa only [offer,off.1,Bool.false_and,Bool.false_eq_true,if_false] using
+      ih (act s p) (recordedAt s μ [p]) still
+
+private theorem readyBeforeLast (ok : works s (r::R)) (p : before false μ) :
+    settled (spoke r.1) (recordedAt s μ (r.1.map Change.call ++ copies r.2)) := by
+  obtain ⟨live,on,_⟩ := startOfRun ok
+  have first := hidden p _ live
+  rw [Bool.false_or] at first
+  obtain ⟨_,off,_,pre,_⟩ := ok
+  have done : performed s (r.1.map Change.call ++ copies r.2) =
+      r.1.map Change.call ++ copies r.2 := by
+    rw [passQuiet _ _ _ off]
+    simpa only [List.append_nil,performed] using
+      congrArg (r.1.map Change.call ++ ·) (passQuiet _ _ [] pre)
+  obtain ⟨tail,h⟩ : ∃ tail, copies r.2 = [(a,f),(a,f)] ++ tail := by
+    cases r.2 <;> simp [copies]
+  rw [recordedAt,done,h,Shared.sequence,Shared.sequence]
+  apply through (firstPair first on)
+  intro i m
+  apply allAllowed [r]
+  simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil,script,h]
+  exact List.mem_append_left _ (List.mem_append_right _ (List.mem_append_right _ m))
+
+private theorem atEnd (ok : works s (r::R)) (μ : Shared.Field M) :
+    let t := (r.1.map Change.call).foldl act s
+    let z := (copies r.2).foldl act t
+    let ν := recordedAt s μ (r.1.map Change.call ++ copies r.2)
+    remaining s μ ((r::R).flatMap script) =
+      if offer (answer z (c,f)) (ν c).sent (ν f) then
+        some ((script r).foldl act s,recordedAt s μ (script r),R.flatMap script)
+      else remaining ((script r).foldl act s) (recordedAt s μ (script r)) (R.flatMap script) := by
+  obtain ⟨_,off,_,pre,_⟩ := ok
+  simp only [List.flatMap_cons,script,List.append_assoc,List.cons_append,List.nil_append,
+    List.foldl_append,List.foldl_cons,List.foldl_nil]
+  rw [skipQuiet _ _ _ _ off,skipQuiet _ _ _ _ pre,remaining]
+  simp only [notesAppend]
+
+private theorem refuse (bad : settled true μ) (bit : Bool) :
+    offer bit (μ c).sent (μ f) = false := by
+  rw [bad.2.1,bad.2.2]
+  cases bit <;> rfl
+
+private theorem moreRounds (ok : works s (r::R)) : works ((script r).foldl act s) R := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,_,rest⟩ := ok
+  exact rest
+
+private theorem noOffer (ok : works s R) (bad : settled true μ) :
+    remaining s μ (R.flatMap script) = none := by
+  induction R generalizing s μ with
+  | nil => rfl
+  | cons r R ih =>
+    have tag : settled true (recordedAt s μ (script r)) := by
+      apply through bad
+      intro i m
+      apply allAllowed [r]
+      simpa only [List.flatMap_cons,List.flatMap_nil,List.append_nil] using cameFrom s _ m
+    have atCall : settled true (recordedAt s μ (r.1.map Change.call ++ copies r.2)) := by
+      apply through bad
+      intro i m
+      apply allAllowed [r]
+      simp only [List.flatMap_cons,List.flatMap_nil,List.append_nil,script]
+      exact List.mem_append_left _ (cameFrom s _ m)
+    rw [atEnd ok,refuse atCall,if_neg (by decide)]
+    exact ih (moreRounds ok) tag
+
+private theorem stillThere (here : v ∈ s.scene.stock) (L : List Change) (no : spoke L = false) :
+    v ∈ ((L.map Change.call).foldl act s).scene.stock := by
+  have stays (z : Net) (a0 : v ∈ z.scene.stock) : v ∈ (write z (e,d)).scene.stock := by
+    change v ∈ step z.scene.stock e d
+    rw [step]
+    split
+    · rwa [other _ (by decide : v ≠ e*d)]
+    exact a0
+  induction L generalizing s with
+  | nil => exact here
+  | cons j L ih =>
+    cases j with
+    | second => cases no
+    | first =>
+      rw [List.map_cons,List.foldl_cons,Change.call]
+      apply ih _ no
+      rw [act]
+      split
+      · exact stays _ (stays _ here)
+      exact stays _ here
+
+/-- With the original history there is no external instruction to inspect
+a round boundary. The first annotated repeat leaves exactly the first
+round's final state, with all later scheduled rounds still unconsumed,
+or no offer occurs. This grants no power over other sites. -/
+theorem firstOffer (r : Round) (R : List Round) :
+    let s := Shared.prior.foldl act origin
+    let μ := recordedAt origin (fun _ => Shared.fresh) Shared.prior
+    let result := remaining origin (fun _ => Shared.fresh)
+      (Shared.prior ++ (r::R).flatMap script)
+    (result = some (afterRounds s [r],recordedAt s μ (script r),R.flatMap script) ∧
+       ∀ G E, later s μ (r::G) E) ∨
+    (result = none ∧ ∀ G, ¬ ∀ E, later s μ (r::G) E) := by
+  let s := Shared.prior.foldl act origin
+  let μ := recordedAt origin (fun _ => Shared.fresh) Shared.prior
+  have all (G : List Round) := originalOrder r G
+  have off := (all R).1
+  have p : before false μ := by
+    have actual : performed origin Shared.prior = Shared.prior := by
+      simpa only [List.append_nil,performed] using passQuiet origin Shared.prior [] off
+    unfold μ recordedAt
+    rw [actual]
+    exact firstConditions.2.1
+  have ok : works s (r::R) := (all R).2.1
+  have tag := readyBeforeLast ok p
+  dsimp only
+  rw [skipQuiet _ _ _ _ off,atEnd ok]
+  cases h : spoke r.1 with
+  | false =>
+    left
+    refine ⟨?_,fun G => (all G).2.2.mpr ((beforeFirst _).mp h)⟩
+    have here : v ∈ s.scene.stock := by
+      unfold s
+      rw [born.1]
+      change v ∈ formed.stock
+      rw [formation.2.1]
+      decide
+    obtain ⟨_,_,_,_,_,back,on,correct,_⟩ := ok
+    have yes := (criterion on _).mp correct
+    rw [products.2.1,back] at yes
+    have repeatNow := yes.mpr (stillThere here r.1 h)
+    rw [h] at tag
+    let ν := recordedAt s μ (r.1.map Change.call ++ copies r.2)
+    have right : offer true (ν c).sent (ν f) = true := by
+      unfold ν
+      rw [tag.2.1,tag.2.2];rfl
+    rw [repeatNow,right,if_pos rfl]
+    simp only [afterRounds,List.flatMap_cons,List.flatMap_nil,List.append_nil]
+    rfl
+  | true =>
+    right
+    refine ⟨?_,fun G laterAll => Bool.noConfusion (h.symm.trans
+      ((beforeFirst _).mpr ((all G).2.2.mp laterAll)))⟩
+    rw [h] at tag
+    rw [refuse tag,if_neg (by decide)]
+    have after : settled true (recordedAt s μ (script r)) := by
+      simpa only [List.flatMap_cons,List.flatMap_nil,List.append_nil,h] using endpoints (all []).2.1 p
+    exact noOffer (moreRounds ok) after
+
+/-- Without a new channel to the old speaker, give it even the number
+of completed rounds, the entire stock and everybody's new memory.
+Together with its own old mark these still cannot settle the question. -/
+theorem missingAtSpeaker (rest : Rest s) (here : v ∈ s.scene.stock)
+    (b : within n s.scene.stock) (p : before false μ) (w : standing n μ) :
+    let report := fun G : List Round =>
+      (G.length,(afterRounds s G).scene.stock,read (afterRounds s G),
+        recordedAt s μ (G.flatMap script) (key n))
+    ¬ ∃ judge : (Nat × State M × (M → Mark) × Shared.Tag) → Prop,
+      ∀ G, (∀ E, later s μ G E) ↔ judge (report G) := by
+  intro report judge
+  have mustAgree := (Dao.Core.Observation.readsOffIffFibers report
+    (fun G => ∀ E, later s μ G E)).mp judge
+  have speaker (G : List Round) :
+      recordedAt s μ (G.flatMap script) (key n) = ⟨true,2⟩ :=
+    (stillStanding w _ _ (fun i m => allAllowed _ i (cameFrom _ _ m))).2
+  obtain ⟨x,y,same,_,_,laterBoth⟩ := crossed rest here b p w
+  have split := laterBoth []
+  simp only [List.append_nil] at split
+  apply split.2
+  apply (mustAgree [trip .first,trip .second] [trip .second,trip .first] _).mp split.1
+  unfold report
+  rw [x,y,same,speaker,speaker]
+  rfl
+
 end ContinuationChoice.Encounter.Field.Renew.Together
