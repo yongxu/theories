@@ -6,6 +6,8 @@
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
 
+**立刻带回 X，另外一位还有机会回来吗？** [三种补救，只有一种留路](WHICH-WAY-BACK.zh.md#three)。[谁从自己的经历里最先提出请求](WHICH-WAY-BACK.zh.md#offer)？[收回启动权以后，再久也来不及](WHICH-WAY-BACK.zh.md#permission)。
+
 **两个名字都看不见，怎么还知道他们都在？** [沿自己的经历留下证据](WHAT-TWO-LOSSES-TELL.zh.md#remember)。[从头到尾用同一套读法](WHAT-TWO-LOSSES-TELL.zh.md#one-rule)。[省去钟点，能把两条消息分开送吗？](WHAT-TWO-LOSSES-TELL.zh.md#changes) [外面只多一次相遇，哪两个次序需要相反的选择？](WHAT-TWO-LOSSES-TELL.zh.md#outside)
 
 **只查得到附近，怎样知道自己能否察觉远处的消散？** [任意查问层数的判据](CAN-THE-ABSENCE-BE-KNOWN.zh.md#scope)。[为什么每一条来路都看得见，还是会误判？](CAN-THE-ABSENCE-BE-KNOWN.zh.md#replay)
