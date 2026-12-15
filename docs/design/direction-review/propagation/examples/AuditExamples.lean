@@ -34,6 +34,8 @@ import BoostBoundary
 import NoFirstVisit
 import ParallelTrials
 import WorkingReceiver
+import TrialCoefficient
+import TwoTrace
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -137,5 +139,8 @@ run_cmd Audit.auditModules [
   `BlockTrace, `LightWindow, `EndlessBlocks, `TwinRecords,
   `StateCollision, `FiniteReceiver, `CountProgram, `LiveChoice,
   `LiveAnswer, `PulseTotals, `ReadEvents, `EveryReceipt,
-  `TiedPulses, `FirstDecision, `LocalAnswer, `WorkingReceiver
+  `TiedPulses, `FirstDecision, `LocalAnswer, `WorkingReceiver,
+  `FieldTraceIdentity, `EndDerivative, `FrameChange, `FieldSquare,
+  `IsotropicChange, `VacuumTrace, `ConstantShift, `RestOffset,
+  `SourceRecovery, `TwoTrace, `TrialCoefficient
 ]
