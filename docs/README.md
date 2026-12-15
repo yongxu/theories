@@ -1,6 +1,6 @@
 # 文档与论文 · Docs & Papers
 
-**[音乐与生生　两声相遇之后，下一声从哪里来？](design/direction-review/music/README.zh.md)**　[Ren 的原问与两条路](design/direction-review/music/DIALOGUE-2026-12-15.zh.md#two) · [无人撤去旧声时，弱声还能长大吗？](design/direction-review/music/WITHOUT.zh.md#band) · [没有通过的隔代鼓点检验](design/direction-review/music/WITHOUT.zh.md#drum) · [合奏停下以后，下一次由谁开始？](design/direction-review/music/AFTER.zh.md) · [提早收音，哪一对留下的能量更多？](design/direction-review/music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](design/direction-review/music/MUSICIANS.zh.md#score)
+**[音乐与生生　声音怎样相成，人怎样创造美？](design/direction-review/music/README.zh.md)**　[保留结尾，改变它的来路](design/direction-review/music/README.zh.md#hearing) · [同一个音为何既连贯又不协和](design/direction-review/music/README.zh.md#harmony) · [《Monk》里写进谱的起伏](design/direction-review/music/MUSICIANS.zh.md#score) · [原来两条路停在哪里](design/direction-review/music/README.zh.md#next)
 
 **[学得越好，后来的人还越能学吗？](design/direction-review/learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](design/direction-review/learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](design/direction-review/learning-history/README.zh.md) · [六次训练的中途与末次](design/direction-review/learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](design/direction-review/learning-history/WHICH-QUESTION.zh.md#notice)
 

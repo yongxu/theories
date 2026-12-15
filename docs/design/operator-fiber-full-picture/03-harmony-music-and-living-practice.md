@@ -59,7 +59,7 @@
 
 3. **零余量 = 任何扰动、任何新声都放不进来**【证·模】。`negative_space_slack_and_co_creation_port`（`HarmonyCore.lean`）：`slack = 0` 时，对任意 `δ > 0` 的扰动和任意 `obsIn > 0` 的新输入，都有 `cap < fill + δ`；只要 `δ + obsIn ≤ slack`，两者都能被容纳。`同`把留白当作低效率压掉，等于把“接住意外”和“接纳新声部”两个端口一起焊死。
 
-4. **冻结评分器把`和`压成`同`**【证·模】。`DiagonalStyleAndSublime.lean` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/DiagonalStyleAndSublime.lean`) 的 `frozen_aesthetic_scorer_collapses_he_to_tong`：相对固定预测器 `pred` 的新颖残差处处为零，**当且仅当**作品逐点等于 `pred`。一个冻结的评分器只能奖励对它自己的复制，这就是“指标自锁”在审美域的精确形态。
+4. **固定预测器能认出何时完全重复**【证·模】。`DiagonalStyleAndSublime.lean` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/DiagonalStyleAndSublime.lean`) 的 `frozen_aesthetic_scorer_collapses_he_to_tong`：相对固定预测器 `pred` 的新颖残差处处为零，**当且仅当**作品逐点等于 `pred`。旧稿由此断言评分器只能奖励复制。原定义只检验是否相等，没有给出奖励规则。即使规则固定，也可以奖励偏离。两种取法都不能决定一段重复的音乐是否动人。
 
 ### 1.3 `乱`不是“太多样”，而是“没有通”
 
@@ -120,14 +120,16 @@
 
 ### 2.1 三层结构：`理`真实 · `理`不自行 · `理`不可代行
 
-**第一层：`理`是真实的，非任意（拒绝相对主义）。** 【证·模】音差不可闭合（`pow_three_ne_pow_two`）不是约定，是整数算术。来源文档第二部分已经说明，两个算子能否组合由纤维上的信息变化决定，这是公开可核的。走音、抢拍、盖死别人，耳朵立刻知道，因为违反的是真实纹理，不是某人的口味。
+**第一层　算术约束与听法。** 【证·模】纯五度与八度按正整数次叠加不能精确重合（`pow_three_ne_pow_two`）。听者是否察觉一处音差、乐师是否有意保留它，另须查证。旧稿把偏离调律与听得出错误连在一起，漏掉了乐师可能正在[安排两声合起来的起伏](../direction-review/music/MUSICIANS.zh.md#lineage)。
 
-**第二层：`理`不会自己执行，也不能冻成死谱。** 四条【证·模】，每条砍掉一种“把`理`冻结保存”的幻想：
+<a id="hearing"></a>
 
-| 冻结幻想 | 为何必败（定理） | 文件 |
+**第二层　只看一种记录，会漏掉什么？** 2026 年 12 月 16 日复查原证。旧稿从形式上的区分直接推到音乐经验。以下把原证的适用范围与[关于聆听的证据](../direction-review/music/README.zh.md#hearing)分开。
+
+| 所检验的限制 | 原证能判断什么 | 文件 |
 |---|---|---|
-| 造一个万能的静态审美 / 讲理判官 | `no_universal_static_beauty_oracle`：Lawvere 对角化（`gap_unsaid`），对能移动的 `f`，任何静态评价器 `ψ` 都说不出它自己的对角缝 | `DiagonalStyleAndSublime.lean` |
-| 只看结果状态打分 | `memoryless_quotient_confuses_resolved_cadence_and_flat_start`：只读终态的评分器必然把“平直起步”和“张力后解决的终止式”判为同分；`history_sensitive_observer_separates_cadence`：只有读轨迹的观察者才分得开。**`理`在音乐里是路径性质，不是状态性质** | `TruthAndTimeCore.lean` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean`) |
+| 给定一族评价函数 | `no_universal_static_beauty_oracle` 在变换没有不动点的前提下，构造出这族函数中的每一个都不能处处复现的对角函数。没有证明人会把该函数当成美的标准。 | `DiagonalStyleAndSublime.lean` |
+| 只看末项 | `memoryless_quotient_confuses_resolved_cadence_and_flat_start` 中两列末项相同，仅读末项自然同分。`history_sensitive_observer_separates_cadence` 用长度 1 与 3 分开了两列。旧稿据此断言音乐中的理是路径性质。数长度也能通过，故收回这一外推。听者如何听出终止、怎样评价它，都还要另问。 | `TruthAndTimeCore.lean` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean`) |
 | 照死谱精确演奏 | `quantized_dead_grid_vs_live_micro_deviation_separation` / `zero_cost_mimic_cannot_pass_unannounced_coupling_probe`：**任何**生成器，只要它的观察映射把“同一拍位上有无现场扰动”两种情境压进同一根纤维，无论内部多复杂，至少在一次未预告的耦合探针上失败 | `EmbodimentAndCraftCore.lean` (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/HarmonyAesthetics/EmbodimentAndCraftCore.lean`) |
 | 守住初始正确姿态不动 | `bounded_observer_aesthetic_tube_vs_proxy_lock`：刚性更新（`λ = 1`）下误差永远等于 `|θ₀ − w t|`，环境漂移之后再也追不回来；残差更新（`λ < 1`）在漂移有界（`|w(t+1) − w t| ≤ Δ`）时，误差保持在管道 `R_track ≥ Δ / (η(1−λ))` 内 | `HarmonyPhaseTransitions.lean` |
 
