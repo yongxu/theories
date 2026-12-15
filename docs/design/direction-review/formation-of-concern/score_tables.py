@@ -9,12 +9,23 @@ from itertools import combinations_with_replacement, product
 from math import comb
 
 
-def score(rows):
-    observed = Counter(rows)
+def ranked(row):
+    # Dense ranks preserve strict comparisons and ties, independently in each row.
+    levels = sorted(set(row))
+    return tuple(levels.index(x) for x in row)
+
+
+def deficit(rows, key=tuple):
+    observed = Counter(map(key, rows))
     gap = 0
     for order in [(1, 0, 2), (2, 1, 0)]:
-        needed = Counter(tuple(row[i] for i in order) for row in rows)
+        needed = Counter(key(tuple(row[i] for i in order)) for row in rows)
         gap += sum((needed - observed).values())
+    return gap
+
+
+def score(rows):
+    gap = deficit(rows)
     maxima = tuple((row[0], max(row[1:])) for row in rows)
     a = sum(x > y for x, y in maxima)
     b = sum(y > x for x, y in maxima)
@@ -25,7 +36,16 @@ def main():
     stats = Counter()
     for rows in combinations_with_replacement(product(range(3), repeat=3), 3):
         a, b, gap, maxima = score(rows)
-        assert 2 * a <= b + gap
+        ordinal = deficit(rows, ranked)
+        assert 2 * a <= b + ordinal <= b + gap
+        if ordinal < gap:
+            stats["order gap below numerical gap"] += 1
+        if ordinal == 0 and gap > 0 and a + b == 3:
+            stats["tie-free, zero order gap but numerical mismatch"] += 1
+            assert b >= 2 and a <= 1
+        scaled = [tuple((i+1)*x + i for x in row) for i, row in enumerate(rows)]
+        assert deficit(scaled, ranked) == ordinal
+        assert score(scaled)[:2] == (a, b)
         old = any(all(x < y for i, (x, y) in enumerate(maxima) if i != star)
                   for star in range(3))
         assert old == (b >= 2)
@@ -54,11 +74,28 @@ def main():
     for table in (other1, other2):
         for i, row in enumerate(table):
             assert row[i] == 2 and row.count(2) == 1
+    rescaled = [(4, 0, 0), (0, 2, 0), (0, 0, 2)]
+    assert (deficit(rescaled), deficit(rescaled, ranked)) == (4, 0)
+    assert deficit(other2, ranked) == 3
+    assert deficit(other1[:1]) == deficit(other1[:1], ranked) == 2
+    designs = [
+        [(1, 0, 0), (0, 1, 0), (0, 0, 1)],
+        [(0, 1, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)],
+    ]
+    for price, design in enumerate(designs):
+        assert deficit(design) == price
+        for values in product(range(3), repeat=2):
+            rows = [tuple(values[i] for i in row) for row in design]
+            aw, bw, dg, _ = score(rows)
+            assert 2 * aw <= bw and deficit(rows, ranked) <= dg <= price
     print("Unordered tables with multiplicities. Not a sampling model.")
     for key, count in sorted(stats.items()):
         print(key, count)
     print("Same maxima in order, different gaps", clean, changed)
     print("Same maxima and unique winners, different gaps", score(other1), score(other2))
+    print("Raw and order gaps", [(deficit(t), deficit(t, ranked))
+                                 for t in (other1, rescaled, other2)])
+    print("Two layouts, nine scorings each checked")
 
 
 if __name__ == "__main__":
