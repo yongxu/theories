@@ -1,4 +1,6 @@
 import ProofAudit
-import InCompany
+import AfterLoss
 
-run_cmd Audit.auditModules [`SharedPreparation, `OneEncounter, `AfterTheProduct, `InCompany]
+run_cmd Audit.auditModules [
+  `SharedPreparation, `OneEncounter, `AfterTheProduct, `InCompany, `AfterLoss
+]

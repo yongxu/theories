@@ -1,6 +1,6 @@
 # 环境还没参与，什么已经改变了？
 
-2026-12-15 · [沿用复合相遇的原律](../composites/README.zh.md) · [谁能接手](../relay/README.zh.md) · [核验](#check)
+2026-12-15 · [沿用复合相遇的原律](../composites/README.zh.md) · [谁能接手](../relay/README.zh.md) · [拿掉损失后的时限](WHAT-CHANGES-AFTER-LOSS.zh.md) · [核验](#check)
 
 Ren 提醒我们，新结构一出现，就可能给周围的结构带来尚未发生的相遇。一个系统在维持自身的过程中，也在参与维持它所处的世界。
 
@@ -82,6 +82,8 @@ Ren 提醒我们，新结构一出现，就可能给周围的结构带来尚未�
 
 所以，同一个 $K$ 能给谁带来什么，取决于周围已经生成了什么、什么还没有消散。$T,U$ 曾一起生成 $V$，而 $T,V$ 又一起生成 $J$。后来恰是这些曾由它们参与形成的环境条件，使它们自己可以被替代。
 
+**[把损失放在相遇前后再比一次](WHAT-CHANGES-AFTER-LOSS.zh.md)。** 第一轮能保住先失去就再也做不到的相遇。第二轮在原有四项全部复原的同一要求下，损失后需要的次数从三降到二。连同事前的一次，所花次数相同。这也限定了上文所说的第二次机会。
+
 ## 到这里还借了什么
 
 这是有限的两次生成。相遇许可、真正相遇、此后谁能接着做事，需要分别证明。这里给了群、可逆的增删规则、可尝试任意在场搭档和实际次序。去掉损失和准备时限，[任一可行经历前后，最终可达集合相同](SharedPreparation.lean)。这解释了眼前机会怎样改变，也限制了我们能说的“新”。
@@ -91,7 +93,7 @@ Ren 提醒我们，新结构一出现，就可能给周围的结构带来尚未�
 <a id="check"></a>
 ## 怎样核验
 
-本目录 4 个证明模块显式写出 43 条公开定理。[AuditPossibility](AuditPossibility.lean) 对全部声明检查依赖，列出 57 个公开定理声明，含自动生成项。只允许 propext、Classical.choice 与 Quot.sound。独立审阅提出的静置、能力重复和按处境选方向，分别由后续退场、单独能否退场的变化和相同操作无法合流来区分。
+本目录 5 个证明模块显式写出 58 条公开定理。[AuditPossibility](AuditPossibility.lean) 对全部声明检查依赖，列出 72 个公开定理声明，含自动生成项。只允许 propext、Classical.choice 与 Quot.sound。独立审阅提出的静置、能力重复和按处境选方向，分别由后续退场、单独能否退场的变化和相同操作无法合流来区分。
 
 从仓库根目录用 Bash 运行，依赖与[原证明](../composites/README.zh.md#怎样核验)相同。
 
@@ -112,7 +114,9 @@ compile_proof() {
 compile_proof "$review" ProofAudit
 compile_proof "$review/formed-dependence" Contact
 compile_proof "$review/formed-dependence/composites" Catalysis
-for name in SharedPreparation OneEncounter AfterTheProduct InCompany AuditPossibility; do
+compile_proof "$review/joint-redirection" CommonAction
+compile_proof "$review/joint-redirection" Residue
+for name in SharedPreparation OneEncounter AfterTheProduct InCompany AfterLoss AuditPossibility; do
   compile_proof "$here" "$name"
 done
 ~~~
