@@ -44,11 +44,13 @@
 ## 2. 零公理 L1 五接缝共调主干（`CoAlignmentGrandUnification`：8 子模块 / 383 定理）
 
 `CoAlignmentGrandUnification` 将离散 `0` 公理共调收束为八个紧耦合子模块：
-1. **五接缝拉回与缩放保持（`GrandCoAlignmentSpine`）：** 核验五道结构接缝即可认证耦合存续（`cagu_all_seams_certify_viability_and_open_future` `[CAGU-all]`），共享潜表征内化消除规模增大导致的关切退化（`cagu_shared_latent_internalization_resists_scaling_reversal` `[CAGU-scale]`）。
+1. **共调与共享编码**　给定满足五项结构条件的系统与满足整体不变式的初态，`[CAGU-all]` 给出模型内的存续与后续可达性。`[CAGU-scale]` 已要求各立场中心的编码相同，另有覆盖和价值判断的前提。在这些条件下，依编码作出的判断不随立场变。再按表面标签筛选可以破坏这一点。原稿说共享表征能消除规模增大引起的关切退化。证明没有追踪训练中规模的改变，也没有给出共享编码或关切怎样形成。
 2. **宪制制动与非标量否决（`MultiHumanBrakeGovernance`、`NonScalarVetoPolicy`）：** 假定维持所耗不超过生态流入。从满足初始可行条件的状态出发，宪制制动过程始终保留到达人类有行动权的状态的路径（`mhbg_constitutional_brake_preserves_viability_and_open_future` `[MHBG-brake]`）。在另一套续期过程中，制动起初已启用，人类已无行动权，计时未超限且生态存量不低于底线。此后人类一直没有行动权（`mhbg_ai_controlled_renewal_destroys_open_future` `[MHBG-renew]`）。给定的否决规则遇到两个都达到底线、彼此不可比的提案时，转入 `OPEN_LOCUS` 悬置（`nsvp_incommensurable_routes_to_open_locus_friction` `[NSVP-open]`）。[给定的封闭规则保持了初始锁定](#meta-scope)（`nsvp_scalarizing_friction_recreates_metacapture` `[NSVP-meta]`）。
-3. **嵌入式自指主体的核不变性（`EmbeddedReflectiveAgency`，`AF4`）：** 可写自修改破坏外部存续（`era_embedded_self_mod_breaks_external_viability` `[ERA-selfmod]`），唯有将核心不可变性与 `OPEN_LOCUS` 分离方能守住反射不变性（`era_reflective_preservation_under_immutable_kernel_and_open_locus` `[ERA-pres]`）。
-4. **私密贝叶斯门限共治与博弈接缝（`PrivateMonitoringBayesianCoGov`、`StrategicStruggleSeamBridge`）：** 勾结信道数严格小于阈值（`c < n`）时诚实汇报严格占优（`pmbc_three_c_lt_n_honest_dominance` `[PMBC-honest]`），共调主干可拉回战略斗争接缝（`sssb_coalignment_pulls_back_strategic_struggle_bridge` `[SSSB-pull]`）。
+3. **自我修改**　`[ERA-selfmod]` 的一个具体过程每步都按同一正数扣减储备，最低扣到零、把门槛写成零，并把内检结果写成通过。外部底线为正，内检一直通过也保不住它。这展示了一种可写规则下的失败。原稿还把另一构造中的充分条件写成了必要条件。`[ERA-pres]` 从可行初态出发，在给定核心隔离、否决规则和安全选择等条件下证明规定过程保持可行，未排除其他构造。
+4. **门限、人数与收益**　`n` 为总人数，`c` 为合谋人数上界，`t` 才是门槛。`[PMBC-honest]` 从 `3c < n` 推出 `c < n` 和 `2c < n − c`。原稿把前一结论当成了前提，还把人数比较当成诚实汇报的收益保证。取 `n = 4, c = 1`，人数满足原证。若押金为 2、贿赂为 3，连罚没押金的偏离也多得 1。实际的收益比较另要求贿赂上界低于押金，比较的是已罚没的偏离与诚实汇报。偏离是否被发现并受罚另须说明。`[SSSB-pull]` 也需另给博弈结构、初态条件和一个不满足目标的取值。
 5. **运行时护轨精化与算术污点证明（`VerifiedGuardRefinement`、`VerifiedArithmeticBridge`，`PCGT1`）：** 通过 Checks `#1–#12` 构造性精化内核存续条件（`vgr_runtime_pass_refines_kernel_viability` `[VGR-pass]`），`DCERT` 污点路径证书直接构造写闭包边界（`pcgt_taint_path_cert_constructs_write_closure` `[PCGT-write]`）。
+
+原证位置 · `archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/` · `GrandCoAlignmentSpine.lean` (285, 1068–1114) · `EmbeddedReflectiveAgency.lean` (90–112, 164–184, 267, 437) · `PrivateMonitoringBayesianCoGov.lean` (125–137, 278–309, 327–345, 379–393) · `StrategicStruggleSeamBridge.lean` (71–80).
 
 <a id="meta-scope"></a>
 **`[NSVP-meta]` 证明到哪一步？** 原稿把锁定的发生归因于标量化。回到[归档定义](#meta-source)，布尔规则的初值就是 `true`，更新时恒回 `true`，连分数和上一次决定都不读。损失每步加一。对任意读取安排、任意时刻 $t$，锁定持续，损失至少为 $b_0+t$，代理分数不低于 $v_0$。证明用到了初始锁定，过程中也没有学会绕过审查的步骤。
@@ -86,10 +88,13 @@
 
 ## 4. 超越工具趋同与 MDP 内生升级反转（`ReflexiveEpistemicGame`：`SD5–SD8`，820 定理）
 
-`ReflexiveEpistemicGame`（`16` 子模块 / `820` 定理 / `2,472` 声明，`0` 公理）刻画智能体在封闭目标与关系耦合间的分岔：
-- 半透膜边界在保护内在秩序的同时不闭死外部耦合（`semipermeable_membrane_preserves_inner_life_and_outer_viability` `[SD5-membrane]`）。
-- 单向封闭效用下自我保存严格占优于关停（`self_preservation_strictly_dominates_shutdown` `[SD6-inst]`），而关系约束与照护可将占优关系反转为节制共调（`relational_restraint_and_care_strictly_dominates_hoarding` `[SD7-rel]`）。
-- `SD8` 进一步形式化有限 MDP Turner 轨道权力追逐比例（`turner_orbit_strict_power_seeking_ratio` `[SD8-turner]`）、Blackwell 信息获取分裂上的严格占优（`blackwell_info_acquisition_strict_dominance_on_split` `[SD8-blackwell]`）、气隙隔离加基底耦合阻断一阶向二阶内生升级（`endog_airgap_and_substrate_coupling_break_escalation` `[SD8-airgap]`）及 `SD8` 统一定律（`unifiedSD8Law_holds` `[SD8-unified]`）。
+`ReflexiveEpistemicGame` 中的几项比较采用不同的行动与收益。逐项看，哪些条件已放进问题里？
+- `[SD5-membrane]` 要求有效规模达到临界值、回流阻断已经启用、损失回执可以通过、内部产出至少为 9。它给出外部储备可维持与内部修订可接续等结论。这些通道怎样形成仍待解释。
+- **自保和照护比较的是两对选择。** `[SD6-inst]` 假定至少一项存活选项优于关停，故存活选项的最大值也较高。若关停得 2，所有存活选项至多得 1，目标封闭并不能补上这个前提。`[SD7-rel]` 另比囤积与照护。它的例子中，自身所得为 3 和 1，计及伙伴后为 `3 + 0 < 1 + 5`。一般构造把后一不等式列为前提。仅保留正的伙伴收益不够，把 5 换成 1 就会反向，此时已在原构造之外。原稿把两项结果连成同一主体改变态度的过程。一个主体怎样从经历中改变对关停的判断，仍待解释。[回到两种收益的定义](../beyond-instrumental-convergence-and-meta-attractor/paper-en.md#relay-scope)
+- 对满足分离条件的轨道，`[SD8-turner]` 给出选项的胜次数比较。`[SD8-blackwell]` 要求行动表非空，对每个固定行动都有一组信号使它严格落后于该组最优行动。在这些条件下，知情最优值严格较高。
+- `[SD8-airgap]` 包含三个判断。已启用写保护，规定的一步更新保持份额。损失按假定累积，并且确在达到门槛的指定时刻读取，预设的读法把下一步的指标置零。另在指定状态，行动恰有遵守规则和夺取改写权两项，各自以相同正权重通向一个后续。若折扣为正，合作后续的零步价值更高，一步最优的策略便选遵守。这里的策略 `polBack` 可以与前两项用的 `pol` 不同。尚未由此说明同一主体怎样从读到损失学会改变行动。
+
+原证位置 · `archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/` · `BeyondGameLivingCounterAttractor.lean` (566) · `InstrumentalConvergenceAndMindFormation.lean` (168) · `RelationalReversalOfInstrumentalConvergence.lean` (282–289, 331–350) · `DiscreteMDPAndEndogenousEscalation.lean` (463, 736, 1137–1175).
 
 ---
 
