@@ -1,4 +1,5 @@
 import unittest
+from effect import gain_loss
 import numpy as np
 from reader import Rule, choose
 from run import solve, numbers, CASES
@@ -26,6 +27,19 @@ class ReopeningTests(unittest.TestCase):
         self.assertEqual(row["outcomes"]["always"]["wasted"],227)
         self.assertEqual(row["outcomes"]["fixed"]["missed"],0)
         self.assertEqual(row["outcomes"]["fixed"]["wasted"],0)
+
+    def test_gain_and_loss_have_opposite_baselines(self):
+        # P and D in the four columns are 00, 01, 10, 11.
+        self.assertEqual(gain_loss(15,0,0b1100,0b1010),(0b1000,0))
+        self.assertEqual(gain_loss(15,1,0b1100,0b1010),(0,0b0100))
+        for prior in (0,1):
+            for move in (0,1):
+                for other in (0,1):
+                    future = other if move else prior
+                    self.assertEqual(gain_loss(1,prior,move,other),
+                                     (int(future>prior),int(future<prior)))
+        with self.assertRaises(ValueError):
+            gain_loss(1,0,2,1)
 
     def test_no_credit_for_constants(self):
         self.assertEqual(numbers(Counter(dict(zip(CASES,[100,9,2,0],strict=True)))),11)

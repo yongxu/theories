@@ -71,6 +71,7 @@ def local(tmp):
     run("advice/certificate.py")
     run("reopen/audit.py")
     run("reopen/check_weave.py")
+    run("reopen/check_success.py")
     for script,record in (("extend.py","extended.json"),("receipts.py","receipt_cost.json")):
         run("reopen/"+script,tmp/record)
         equal(tmp/record,HOME/"reopen"/record)

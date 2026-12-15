@@ -91,14 +91,20 @@ def main(dest):
         target = test["U"]
         other = revisit(q,act,letters[:2]+[1],i%2,False)
         switches = decide(qrule,other)
-        harm = switches & other["U"]   # moved C away from an originally successful answer
+        # Already at 1. A move to another successful item keeps the original outcome.
+        harm = switches & other["loss"]
+        retained = switches & other["P"] & other["D"]
+        stayed = switches & ~other["P"]
+        require(not other["U"] and (harm | retained | stayed)==switches)
+        require(harm.bit_count()+retained.bit_count()+stayed.bit_count()==switches.bit_count())
         backup = [(3,5-act[1]),(6,8-act[2])]
         rich_arms = {k:rich(train,test,pairs) for k,pairs in
                      (("together",PAIRS),("within",WITHIN),("backup",backup))}
         if not discovery:
             checks.update(other_places=other["key"].bit_count(),other_flips=switches.bit_count(),
                           other_harm=harm.bit_count(),harmed_menus=int(harm!=0),
-                          possible_harm=other["U"].bit_count(),training=row["trained"],
+                          moved_still_successful=retained.bit_count(),stayed_successful=stayed.bit_count(),
+                          possible_harm=other["loss"].bit_count(),training=row["trained"],
                           other_menus=bool(other["key"]))
             for mode in ("D","P"):
                 checks[mode+"_wasted"]+=(test[mode]&~target).bit_count()

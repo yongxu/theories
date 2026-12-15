@@ -10,6 +10,7 @@ from pathlib import Path
 import random
 
 import numpy as np
+from effect import gain_loss
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
@@ -86,7 +87,8 @@ def revisit(q,act,letter,tie,odd):
         if respond(1-b,y)!=c:
             active |= key & (other_b if y else ~other_b)
     direct = (bits[6]^bits[8-c]) & key
-    return dict(bits=bits,key=key,P=active,D=direct,U=active&direct)
+    gain,loss = gain_loss(key,cc,active,direct)
+    return dict(bits=bits,key=key,P=active,D=direct,U=gain,loss=loss)
 
 
 def ways(record):
