@@ -6,7 +6,7 @@ review=$(cd "$here/.." && pwd)
 cd "$here/../../../../formal"
 export LEAN_NUM_THREADS=1
 ./lakew build Dao.Core.CausalPosetAndFeedback Dao.Alignment.CoAlignment Dao.Core.Continuation \
-  Mathlib.GroupTheory.SpecificGroups.Dihedral
+  Dao.Core.Observation Mathlib.GroupTheory.SpecificGroups.Dihedral
 out=$(mktemp -d "${TMPDIR:-/tmp}/joint-redirection.XXXXXXXX")
 trap 'rm -r -- "$out"' EXIT
 export LEAN_PATH="$out:$PWD/.lake/build/lib/lean"
@@ -201,7 +201,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   VisibleAfterTheirOwnCalls AfterAllTheOffers WhatWasRemembered OnlyWhenTheyComeBack
   ARecordSharedByTwo EvenOnBothSides WhyThreeNeedsAPriority GoingFirstInTheOtherDirection
   EvenTheWholeFinalField OneChangeAtATime TestsOnTheWholeWay
-  NoCompetitionAtAll AWholeCourse TheWholeWayBack)
+  NoCompetitionAtAll AWholeCourse TheWholeWayBack
+  CountsByProduct AnyOrderOfReturns SeenAndSecure WorkStillOwed
+  KeepingADeadline ThreeTimesOfReturn TheTwoRoutesToV
+  EvenIfTheReplyIsLate ASecondOpportunity SelectiveSharing
+  OnlyWhatWasNotOffered TheThirdWay)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -231,6 +235,37 @@ for name in "${modules[@]}"; do
   if [[ "$name" == TestingWithoutLosingAnything ]]; then
     compile "$review/formation-of-concern" SkippingActions DuplicateProduction AfterTheSameHistory \
       AskingAboutTheLaw WhenTheProbeMisleads WhatTestingCosts
+  fi
+  if [[ "$name" == CountsByProduct ]]; then
+    # Reuse the same historical controller and name updates as ties/check.sh.
+    for src in conditional/ResourceContinuation learning/ControllerRevision learning/ControlledRefinement; do
+      dep=${src##*/}
+      git show "$archive/$src.lean" | sed \
+        -e 's/Conditional\.AccountLaw/Conditional.SustainLaw/g' \
+        -e 's/Conditional\.account_law_pullback/Conditional.sustain_law_pullback/g' > "$out/$dep.lean"
+      test ! -e "$out/$dep.olean"
+      lean -j1 -R "$out" -o "$out/$dep.olean" "$out/$dep.lean" > "$out/$dep.log" 2>&1 ||
+        { head -60 "$out/$dep.log"; exit 1; }
+      if grep -E 'sorryAx|declaration uses .*sorry' "$out/$dep.log"; then exit 1; fi
+    done
+    formation="$review/formed-dependence"
+    compile "$formation/perception" ContactSignals BeliefFromContact LearnByReturning WhichChange \
+      ProtectedInquiry LimitsOfInquiry AnotherPartner WhatRemains WhatOneCanAsk WhoCanReturn OneTurn
+    # SameSchedule in this directory is independent of the perception module.
+    cp "$formation/perception/SameSchedule.lean" "$out/ContactSchedule.lean"
+    grep -qx 'import SameSchedule' "$formation/invitations/FromTheLesson.lean"
+    sed 's/^import SameSchedule$/import ContactSchedule/' "$formation/invitations/FromTheLesson.lean" \
+      > "$out/FromTheLesson.lean"
+    compile "$formation/invitations" FromMeetings EachOffer SeparateRequests WhatWillForm
+    compile "$out" ContactSchedule FromTheLesson
+    compile "$formation/invitations" WhoWasIntroduced
+    compile "$formation/ties" LiveEnds EachEnd WhereItCameFrom OneLinkAway WhichEdge PassItOn \
+      AnEarlyOpening PastIncidences TwoOrders KeptApart ActOnTheReport TwoIncomingEdges LostParent \
+      DifferentParents EveryChoice AfterAnOpening RemainingEdges WhatJCanKnow AChangeAtThePeer \
+      WhenKLeaves OneRecipient ControllerAtTheFork TwoWithdrawals WhileItTravels AnotherHasActed \
+      WhoStillKnows WhatTheReturnOpens NoMoreJoins AllRemainingOrders TwoWaysToAnswer CanWait \
+      OnlyTheFirstChoice WhoCanComeBack ShareOneChance BothCanReturn TheCallThatWaits WithholdingTheSecond \
+      UntilItActs WheneverTheSecondActs
   fi
   compile "$here" "$name"
 done
