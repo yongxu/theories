@@ -6,7 +6,7 @@
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
 
-**两个名字都看不见，怎么还知道他们都在？** [沿自己的经历留下证据](WHAT-TWO-LOSSES-TELL.zh.md#remember)。[外面只多一次相遇，哪两个次序会让双方做出相反选择？](WHAT-TWO-LOSSES-TELL.zh.md#outside)
+**两个名字都看不见，怎么还知道他们都在？** [沿自己的经历留下证据](WHAT-TWO-LOSSES-TELL.zh.md#remember)。[从头到尾用同一套读法](WHAT-TWO-LOSSES-TELL.zh.md#one-rule)。[省去钟点，能把两条消息分开送吗？](WHAT-TWO-LOSSES-TELL.zh.md#changes) [外面只多一次相遇，哪两个次序会让双方做出相反选择？](WHAT-TWO-LOSSES-TELL.zh.md#outside)
 
 **当下两步都判断正确，后来的人还看得清吗？** [只换两次相遇的先后](WHO-CAN-STILL-SEE.zh.md)，[眼前都能做，走到底至少要看几层？](WHO-CAN-STILL-SEE.zh.md#how) [有钟也分不清的两种经历](WHO-CAN-STILL-SEE.zh.md#reason)。[留下联系，先不启动，能否兼顾？](CAN-WE-ASK-WITHOUT-ACTING.zh.md)
 
