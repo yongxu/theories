@@ -1,6 +1,7 @@
 import WhoCanWaitForTheNewArrival
+import AfterLoss
 
-/-! Different written offers may be indistinguishable even after every continuation. Drop those which cannot activate under any future stock. Keep the entire inherited register field. -/
+/-! Different written offers may be indistinguishable even after every continuation. Drop precisely the pairs ruled out by the reachable material closure. This is a test on available pairs, not their priority. Keep the entire inherited register field. -/
 set_option autoImplicit false
 namespace JointDecision.Attempts.Futures
 open Composite Finset
@@ -10,31 +11,43 @@ variable {G : Type u} [Group G] [DecidableEq G] {s t P u0 : State G}
 
 namespace Handoff.Shared.Standing
 
-open Intrinsic AfterChoice
+open Intrinsic AfterChoice Composite.Possibility.Loss JointDecision.Residue
 
-def practical (B : Notes G) := B.filter fun p => p.1*p.2 ≠ p.2*p.1
+def practical (s : State G) (B : Notes G) (p : Call G) :=
+  p ∈ B ∧ May s p.1 p.2
 
-theorem keepOnlyPractical {B C : Notes G} (same : practical B = practical C)
-    (s : State G) (x y : G) :
-    practical (update s B x y) = practical (update s C x y) := by
-  ext p
-  by_cases eq : p.1*p.2 = p.2*p.1
-  · simp [practical,eq]
-  have h : p ∈ B ↔ p ∈ C := by
-    simpa [practical,eq] using (show p ∈ practical B ↔ p ∈ practical C by rw [same])
-  unfold practical update
-  split
-  · simp only [mem_filter,mem_erase,h]
-  split
-  · simp only [mem_filter,mem_insert,h]
-  simp only [mem_filter,h]
+theorem withinReach (s : State G) (x y : G) : reaches s (step s x y) := by
+  by_cases h : enabled s x y
+  · exact ⟨[(x,y)],⟨h,trivial⟩,rfl⟩
+  rw [step,if_neg h]
+  exact Residue.same _
 
-def view (t : Place G) := (t.stock,t.marks,practical t.records,t.agenda)
+theorem keepOnlyPractical {B C : Notes G} (same : practical s B = practical s C)
+    (x y : G) :
+    practical (step s x y) (update s B x y) =
+      practical (step s x y) (update s C x y) := by
+  funext p
+  apply propext
+  by_cases eq : May (step s x y) p.1 p.2
+  · have may := possible_before (withinReach s x y) eq
+    have h : p ∈ B ↔ p ∈ C := by
+      simpa [practical,may] using Iff.of_eq (congrFun same p)
+    unfold practical update
+    split
+    · simp only [mem_filter,mem_erase,h]
+    split
+    · simp only [mem_filter,mem_insert,h]
+    simp only [h]
+  simp [practical,eq]
+
+def view (t : Place G) := (t.stock,t.marks,practical t.stock t.records,t.agenda)
 
 theorem visibleMove {t v : Place G} (same : view t = view v) (x y : G) (L : Script G) :
     view (use t x y L) = view (use v x y L) := by
   simp only [view,Prod.mk.injEq] at same
-  simp only [view,use,same.1,same.2.1,keepOnlyPractical same.2.2.1]
+  obtain ⟨st,mm,notes,_⟩ := same
+  rw [st] at notes
+  simp only [view,use,st,mm,keepOnlyPractical notes]
 
 theorem sameView : Matches (Next (G := G)) (fun t v => view t = view v) := by
   intro t v same w via
@@ -44,10 +57,11 @@ theorem sameView : Matches (Next (G := G)) (fun t v => view t = view v) := by
   | planned head =>
     exact ⟨_,.planned (h.2.2.2.symm.trans head),visibleMove same _ _ _⟩
   | @returnOf x y debt on =>
-    have actual : (x,y) ∈ practical t.records := mem_filter.mpr ⟨debt,on.2.2⟩
+    have actual : practical t.stock t.records (x,y) :=
+      ⟨debt,t.stock,Residue.same _,on⟩
     rw [h.2.2.1] at actual
     have can : enabled v.stock x y := h.1 ▸ on
-    refine ⟨_,.returnOf (mem_filter.mp actual).1 can,?_⟩
+    refine ⟨_,.returnOf actual.1 can,?_⟩
     rw [h.2.2.2]
     exact visibleMove same _ _ _
 

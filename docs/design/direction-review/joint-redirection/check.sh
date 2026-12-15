@@ -187,7 +187,9 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   WhatTheNewSpeakerCanDo
   WithTwoDifferentSenders WhenOneInvitationEnablesAnother WhetherWaitingChangesTheStock
   WhoCanWaitForTheNewArrival
-  AnOfferThatCanNeverMatter WhoInheritsAnInvitation)
+  AnOfferThatCanNeverMatter WhoInheritsAnInvitation
+  AnInvitationAndItsLastChance FromPossibilityToActualEffect WhenOneMoreCannotBeEnough
+  IfSomeoneElseIsAlreadyWaiting FromOneOldInvitationToTwo)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -205,6 +207,12 @@ for name in "${modules[@]}"; do
   if [[ "$name" == OnlyTheHits ]]; then
     compile "$review/formation-of-concern" UnfinishedWork SameSuccessfulPast CostOfWaiting \
       TwoObservedChoices ActionOrOutcome LastChance
+  fi
+  # Use the structural criterion for whether the two partners can
+  # ever meet, which itself uses the earlier material closure in Residue.
+  if [[ "$name" == AnOfferThatCanNeverMatter ]]; then
+    compile "$review/formed-dependence/possibility" SharedPreparation OneEncounter \
+      AfterTheProduct InCompany AfterLoss
   fi
   compile "$here" "$name"
 done
@@ -253,3 +261,4 @@ python3 -B "$here/check_unfinished.py"
 python3 -B "$here/check_standing.py"
 python3 -B "$here/check_after_offer.py"
 python3 -B "$here/check_last_attempt.py"
+python3 -B "$here/check_background.py"
