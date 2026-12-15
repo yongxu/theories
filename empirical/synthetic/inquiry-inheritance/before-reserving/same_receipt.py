@@ -63,9 +63,17 @@ def ceilings(original, extension, policy):
             # Preserve each supplied binary64 value exactly from here on.
             limit = 512*sum(Fraction(float(x))**2 for x in m)+Fraction(1, 2)
             for order in active:
-                groups.setdefault(name+"/"+order, []).append((limit, r["seed"]))
+                h = path[order]["tails"][0]
+                # Feedback.cap bounds any solvent single-block income, even
+                # if every sign is favorable. Recompute from the lesser wallet.
+                cap = min(h["start"])-48*S
+                need(cap == h["use"]["r"], "wrong amount left for work")
+                groups.setdefault(name+"/"+order, []).append((limit, r["seed"], cap))
     return {k: dict(count=len(v), maximum=float(max(v)[0]), seed=max(v)[1],
-                    notExcluded=[i for x, i in v if x >= 48*S]) for k, v in groups.items()}
+                    overFeeBeforeCap=[[i, cap] for x, i, cap in v if x >= 48*S],
+                    jointMaximum=float(max(min(x, cap) for x, i, cap in v)),
+                    notExcluded=[i for x, i, cap in v if min(x, cap) >= 48*S])
+            for k, v in groups.items()}
 
 
 def run(original, extension):
