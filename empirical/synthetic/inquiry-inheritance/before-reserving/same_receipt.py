@@ -1,5 +1,6 @@
 """Small counterexamples in already observed settings. Change one H sign only."""
 from collections import Counter
+from fractions import Fraction
 import json
 from pathlib import Path
 
@@ -41,6 +42,32 @@ def alternatives(r, case, rep):
     return hits
 
 
+def ceilings(original, extension, policy):
+    """Only pay for H where H was actually used. No new draws or new actors."""
+    groups = {}
+    for r, record in zip(original, extension, strict=True):
+        if "B" not in r:
+            continue
+        if "assigned" in r:
+            paths = [("training", SITES[r["assigned"][0]], record["actual"])]
+        else:
+            paths = [(mode, mode, record[mode][policy[f"{i}/{group(r)}"]])
+                     for i, mode in enumerate(SITES)]
+        for name, mode, path in paths:
+            active = [o for o in ("post", "read") if path[o]["tails"]]
+            if not active:
+                continue
+            reader = Reader(r, Counter())
+            m = reader.readings("H+", "act", mode)[2]
+            reader.world.deck.cache_clear()
+            # Preserve each supplied binary64 value exactly from here on.
+            limit = 512*sum(Fraction(float(x))**2 for x in m)+Fraction(1, 2)
+            for order in active:
+                groups.setdefault(name+"/"+order, []).append((limit, r["seed"]))
+    return {k: dict(count=len(v), maximum=float(max(v)[0]), seed=max(v)[1],
+                    notExcluded=[i for x, i in v if x >= 48*S]) for k, v in groups.items()}
+
+
 def run(original, extension):
     policy = book(original[:256], "cash")[0]
     amounts = {}
@@ -71,7 +98,8 @@ def run(original, extension):
                         hits.extend(alternatives(row, path, rep))
                         rep.world.deck.cache_clear()
             amounts[mode+"/"+order] = stats
-    return dict(money=amounts, cases=cases, witnesses=hits)
+    return dict(money=amounts, cases=cases, witnesses=hits,
+                ceilings=ceilings(original, extension, policy))
 
 
 if __name__ == "__main__":
