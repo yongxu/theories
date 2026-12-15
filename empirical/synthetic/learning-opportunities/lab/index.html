@@ -24,6 +24,26 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 #capLabel{margin-bottom:12px}.pickrow{display:flex;gap:8px;flex-wrap:wrap}.pickrow button{font-size:14px}
 @media(max-width:425px){nav button{font-size:14px}nav button span{font-size:13px}#menuControls select{font-size:13px}#upper td{font-size:13px}}
 @media(max-width:355px){nav button span{display:none}#menuControls{grid-template-columns:1fr}}
+#compose .intro{max-width:880px}#items td,#items th{text-align:center;padding:5px 1px}
+#items .oldChoice{font-weight:680;background:#e4efe6;color:var(--green)}
+#items small{font-size:12px}#items{margin:14px 0 10px}
+#mixes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:12px 0}
+#mixes label{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#mixes b{grid-column:1/-1;font-weight:500}
+#mixes select:disabled{opacity:.5;cursor:default}
+#mixes select{font-size:15px;min-width:0;padding:5px}
+#answerKey{width:100%}.strip{display:flex;overflow:hidden;height:12px;border-radius:2px;margin:12px 0 4px;background:#d5dfd2}
+.strip span{display:block;height:12px}.strip .hit{background:#126657}.strip .false{background:#ac4029}.strip .miss{background:#ac842c}
+#four{font-size:14px;padding:5px 0 10px}
+#four th,#four td{font-size:13px;text-align:center;padding:5px 1px}
+#four .off{color:#96371d;background:#fbebe4;font-weight:650}
+#four table{margin:8px 0 12px}
+#four p{line-height:1.65}
+#four .flip{display:flex;gap:6px;align-items:flex-start;color:var(--ink)}
+#four .flip input{margin-top:5px}
+#ends{padding:9px 12px;background:#ebf0e8;border-radius:4px}
+#place{width:100%;padding:0;margin:.3em 0;font-weight:600}
+@media(max-width:500px){nav button span{display:none}#mixes{gap:8px}#mixes select{padding:3px}#items td,#items th{font-size:12px}}
 </style>
 </head>
 <body>
@@ -31,7 +51,7 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 <header><div class="top"><b>学习实验手记</b><small>本地合成研究　·　2026 年 12 月 15 日</small></div>
 <h1>下一位还能学到什么？</h1>
 <p class="intro">从一次训练走到下一次选择。换一份读法，改一笔支出，看看谁还能发现问题。</p></header>
-<nav aria-label="实验"><button aria-pressed="true"><span>01</span>换读法</button><button aria-pressed="false"><span>02</span>换坐标</button><button aria-pressed="false"><span>03</span>换时机</button><button aria-pressed="false"><span>04</span>验门槛</button></nav>
+<nav aria-label="实验"><button aria-pressed="true"><span>01</span>换读法</button><button aria-pressed="false"><span>02</span>换坐标</button><button aria-pressed="false"><span>03</span>换时机</button><button aria-pressed="false"><span>04</span>验门槛</button><button aria-pressed="false"><span>05</span>拼新题</button></nav>
 <section id="reader">
 <h2>答卷相同，能学回同一件事吗？</h2>
 <p class="intro">机器报告两个数相加后除以 23 的余数。后来者另拿到 128 个带标签的例子，要学会判断原来的和是奇是偶。改变他能看到的材料，看看哪几道题变了。</p>
@@ -91,8 +111,37 @@ button:hover,select:hover{background:#e6ece1}select{background:var(--white);max-
 <p class="small">六组即使事后各地选最好的表，全程仍合计少 563 次。这里固定了过去的试做与剩余期限。谁能事前知道怎样选，还要另查。</p>
 <a href="../advice/README.zh.md#ceiling">核对六组原账与证明</a></aside></div>
 </section>
+<section id="compose" hidden>
+<h2>旧题都不够，能自己拼一题吗？</h2>
+<p class="intro">A、B 先后各查一题，C 参考两封回信再选一题。C 没查出差异。你可以再问一次“两道题在这里有没有差异”。你能据此判断，B 换一题，会不会让 C 真的多查出一次差异？</p>
+<div class="band"><div class="work">
+<label>选一份经历<select id="which"></select></label>
+<table id="items"><thead><tr><th>谁</th><th>旧题</th><th>候选 0</th><th>候选 1</th><th>实收</th></tr></thead><tbody></tbody></table>
+<small>绿色为原来选中的题。0 表示它与旧题的读数相同。</small>
+<div id="mixes">
+<label><b>拿来比较的第一道</b><select aria-label="第一道题的第一个数" id="a0"></select><select aria-label="第一道题的第二个数" id="b0"></select></label>
+<label><b>和第二道</b><select aria-label="第二道题的第一个数" id="a1"></select><select aria-label="第二道题的第二个数" id="b1"></select></label>
+</div>
+<label>怎样决定 B 要不要改问<select id="answerKey"><option value="0">两题读数相同才改</option><option value="1">两题读数有异才改</option><option value="keep">不加问，B 总是保留</option><option value="switch">不加问，B 总是改问</option></select></label>
+<div class="example" id="prompt"></div>
+<div class="pickrow"><button id="ordinary">试原题里最好的一对</button><button id="selected">看学习者的选法</button></div>
+</div><aside><div class="badge">让同一批信的所有可能来历都试一次</div>
+<div class="big" id="correct" aria-live="polite"></div><div id="bar" class="strip" aria-hidden="true"></div>
+<p class="small" id="failures"></p><p id="place"></p>
+<p class="note" id="inspect"></p><p class="small" id="control"></p><hr>
+<p class="small" id="priceNew"></p>
+<details id="four"><summary>只看四处，为什么旧题一定会错？</summary>
+<p>三封旧信都为 0。把 A、B、C 各自三道题的读数按上表次序排好。这里临时让你看见核查者才知道的绝对读数。</p>
+<table><thead><tr><th>斜率与截距</th><th>九个读数</th><th>你的决定</th><th>应当</th></tr></thead><tbody></tbody></table>
+<p id="parity"></p>
+<label class="flip"><input id="flipReadings" type="checkbox">只在该改的地方，把所有读数一起翻转</label>
+<p id="ends" aria-live="polite"></p><p id="whichEnd"></p>
+<a href="../reopen/README.zh.md#why">核对推导和适用范围</a></details>
+<details><summary>什么算猜对？</summary><p class="small">假设 B 改交另一道题。C 把每对题化成两个坐标各自的绝对差，按欧氏距离最近的例子预测两道候选题是否与旧题不同。等距优先 A，预测相同按题单编号奇偶选。只有 C 因此改选且真查出差异，才该让 B 改。这里允许回访。斜率取 −14 到 14 的偶数，截距取 −128 到 128 的整数。每处保留能寄来这三封信的原有判式。把斜率和截距代回本地判式就能复查。</p><p class="small">读数为 1 的条件是 17 × (第一个数 − 11) + 斜率 × (第二个数 − 11) ≥ 截距。这个判式只给核查者，练习者只能花钱比较两道题。</p></details>
+<a href="../reopen/README.zh.md#new">对照原题、费用与没过的判断</a></aside></div>
+</section>
 </main>
 <footer>Ren 与 AI 合作者　·　<a href="../README.zh.md">学习研究的原问与证据</a>　·　所有数据随页提供，本页不训练、不联网。各项都有自己的条件和分母。</footer>
-<script src="ledger.js"></script><script src="app.js"></script>
+<script src="ledger.js"></script><script src="app.js"></script><script src="questions.js"></script>
 </body>
 </html>

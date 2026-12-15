@@ -1,5 +1,6 @@
 """Write a portable, offline extract. No training, sampling, or external requests."""
 import argparse
+import gzip
 import json
 from pathlib import Path
 
@@ -52,7 +53,22 @@ def extract():
                !=r["K4"][f] for f in ("menu","free")):
             raise ValueError(("conditional bound",key))
         rows[key] = dict(debt=r["debt"],reference=r["reference"],sites=sites)
-    return dict(readings=readings,methods=methods,ceilings=rows)
+    examples = {}
+    keys = [(615301,536),(615306,1460),(615303,1076),(615301,887),(615104,882),(615101,217)]
+    def retain(entry):
+        name=entry["seed"],entry["i"]
+        if name in keys:
+            item={k:entry[k] for k in ("seed","i","q","letters","actions","place","n","kind","trained",
+                                       "bill","potential")}
+            item["result"]=entry["reading"]["new"]
+            examples[name]=item
+    root = ROOT/"reopen/woven"
+    with gzip.open(root/"paths.jsonl.gz") as tape:
+        for line in tape:
+            retain(json.loads(line))
+    for entry in json.loads((root/"discovery.json").read_text()):
+        retain(entry)
+    return dict(readings=readings,methods=methods,ceilings=rows,cases=[examples[key] for key in keys])
 
 
 if __name__=="__main__":

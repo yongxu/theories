@@ -13,6 +13,9 @@ from paid import HERE, PAIRS, require, wire
 from reader import FIXED, authorize
 
 PINS = {
+    "halves": "71805fa487fde5750870a5d2bb423be70cba402883ab3dd5471756fd89daa44a",
+    "second": "f7216f84d22fbee4810f91b005de4a405c634b583a05de52e3dab3c7cfc4e4fd",
+    "turn": "e5be59d210b0884b15cd3c847b145260f3b990e27522a51488b041329cd1ab9b",
     "after": "3fd78af151322771c8b3daed63da84f5ca3c3872d5ce50b8904736104a66b64a",
     "extension": "a1c9ab8e3347872c85a14db48a02a863ab824401b0987190ef32d0c61005cd5b",
     "arrival": "fdb82b9b9d8a6728b232b96d529978580fad94c02a74683b20438b9799721998",

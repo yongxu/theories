@@ -41,15 +41,15 @@ def receive(first, entry):
     return Inheritance(letter, first["end"])
 
 
-def continue_from(seed, key, entry, first):
+def continue_from(seed, key, entry, first, *, shift=6200, worlds=EVENTS[::2]):
     current = receive(first, entry)
     start = current.balance
     fee = len(route(PLAN, 2, PAIR))
     direct = current.letter != wire.EMPTY and start >= 64 + fee
     signed = direct and first["action"] in ("keep", "flip")
     future = []
-    for world, _ in EVENTS[::2]:
-        later, attempt = perform(current, PLAN, PAIR, 2, 1, False, "batch", key, 6200, world)
+    for world, _ in worlds:
+        later, attempt = perform(current, PLAN, PAIR, 2, 1, False, "batch", key, shift, world)
         verified = attempt["action"] in ("keep", "flip")
         # Application choices close before the new measurements for assessment.
         options = {
@@ -58,7 +58,7 @@ def continue_from(seed, key, entry, first):
             "review": (later.letter if verified else None, attempt["paid"]),
             "hold": (None, 0),
         }
-        apparatus = device(key, 6200)
+        apparatus = device(key, shift)
         x, y, axes, _, _ = apparatus.unseen(world, False)
         baseline = wire.act(wire.EMPTY, x, y, axes)
         uses = {}

@@ -405,6 +405,128 @@ def proof_rows():
         ]
 
 
+def split_rows():
+    from crossing import receipt
+
+    for tag, row in zip(("甲，关系反转", "乙，关系消失"), receipt(), strict=True):
+        half = row["half"]
+        yield [
+            tag,
+            *(f"{value:.3f}" for value in [*half["halves"], half["whole"]]),
+            {"keep": "保留", "unresolved": "未定"}[row["reply"]],
+            f"{row['quality']:+.3f}".replace("-", "−"),
+        ]
+
+
+def commitment_rows(data):
+    for method, name in [
+        ("avoid", "只求不交付有害结果"),
+        ("tell", "说准直接沿用是否比停用差"),
+        ("deliver", "两种未来都实际交付过线的程序"),
+        ("together", "对三题保留任选一题的能力"),
+        ("without", "撤去复核权后仍能保证交付过线"),
+    ]:
+        yield [name, sum(t["answers"][method] for t in data)]
+
+
+def response_rows(data):
+    for msg, span in [("原两种", range(2)), ("新两种", range(2, 4))]:
+        for key, rule in [
+            ("cautious", "保守"),
+            ("majority", "多数"),
+            ("constant", "恒答不会差"),
+            ("exchanged", "调换两列"),
+        ]:
+            right = wrong = missing = paid = 0
+            for t in data:
+                for i in span:
+                    step = t["children"][i]
+                    paid += step["attempt"]["paid"] if key != "constant" else 0
+                    a = t["reader"]["proposed"][i][key]
+                    if a is None:
+                        missing += 1
+                    elif a == (step["uses"]["direct"]["quality"] < 0):
+                        right += 1
+                    else:
+                        wrong += 1
+            yield [msg + "，" + rule, right, wrong, missing, paid]
+
+
+def defense_rows(source, methods):
+    events = [e for t in records(source)["trials"] for e in t["children"]]
+    require(len(events) == 1536, "wrong number of positions")
+    for key, name in methods:
+        good = bad = paid = lost = 0
+        for e in events:
+            revision = e["revision"]
+            if source == "second":
+                use, fee = revision["issued"][key], revision["fees"][key]
+            else:
+                pi = e["test"]["policies"][key]
+                use, fee = pi["use"], pi["fee"]
+                if fee:
+                    original, reduced = [
+                        all(
+                            r["action"] in ("keep", "flip")
+                            and r["assessment"]["quality"][r["action"]] > 0.2025
+                            for r in revision["next"][stage]
+                        )
+                        for stage in ("original", "reduced")
+                    ]
+                    lost += original and not reduced
+            paid += e["attempt"]["paid"] + fee
+            value = e["uses"]["review"]["quality"] if use else 0
+            good += value > 0
+            bad += value < 0
+        yield [name, good, bad, paid] + ([lost] if source == "halves" else [])
+
+
+def corrections(text):
+    turn = records("turn")["trials"]
+    require(len(turn) == 128, "wrong sample")
+    return {
+        "356": rows_match(
+            text,
+            "第二轮可能 | 前半批 | 后半批 | 整批 | 追加一批的答复 | 本次使用相对停用",
+            split_rows(),
+        ),
+        "turn": rows_match(text, "对同一份交接提出的要求 | 128 份中办得到", commitment_rows(turn)),
+        "carry": rows_match(text, "变化与读法 | 答对 | 答错 | 未定 | 支出", response_rows(turn)),
+        "second": rows_match(
+            text,
+            "如何接过三行表 | 有益 | 有害 | 支出",
+            defense_rows(
+                "second",
+                [
+                    ("old", "维持旧规"),
+                    ("halt", "暂停所有交付"),
+                    ("pause", "标中就暂停"),
+                    ("word", "只在原表错答的类加查"),
+                    ("again", "在实际有害的类加查"),
+                    ("ignore", "同价买完仍照旧"),
+                ],
+            ),
+        ),
+        "halves": rows_match(
+            text,
+            "在新起点怎样查 | 有益 | 有害 | 支出 | 失去后续",
+            defense_rows(
+                "halves",
+                [
+                    ("old", "旧规"),
+                    ("pause", "标中就暂停"),
+                    ("first", "只看前半"),
+                    ("last", "只看后半"),
+                    ("both", "两半都支持才用"),
+                    ("again", "能付就加查"),
+                    ("reserve", "留 97 再加查"),
+                    ("disagree", "分歧再查"),
+                ],
+            ),
+        ),
+    }
+
+
 def audit_tables(payment):
     require(handover(payment)["linked"] is True, "no verified link from report to trial")
     review = (HERE / "REVIEW.zh.md").read_text()
@@ -422,6 +544,7 @@ def audit_tables(payment):
     del trials
     return {
         **review_counts,
+        **corrections((HERE / "CORRECTION.zh.md").read_text()),
         "route": rows_match(field, "同一份新关系上的事件 | 支出 | 余款 | 实际结果", route_rows()),
         "old": rows_match(
             payment, "从同一本账走两窗 | 第一次以后 | 整笔第二次 | 逐批第二次", old_rows()

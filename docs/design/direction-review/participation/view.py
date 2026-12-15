@@ -13,6 +13,55 @@ OPEN = '<script type="application/json" id="data">'
 CLOSE = "</script>"
 
 
+def crossing_exhibit():
+    from crossing import minimum, receipt
+    from report import records
+
+    rows = records("halves")["summary"]["results"]
+    return dict(
+        cases=[{k: v for k, v in row.items() if k != "future"} for row in receipt()],
+        price={
+            goal: {mode: minimum(mode, goal) for mode in ("short", "first", "last", "uncertain")}
+            for goal in ("select", "shelter")
+        },
+        results={
+            name: [row[k] for k in ("good", "bad", "cost", "loss")] for name, row in rows.items()
+        },
+    )
+
+
+def contest_exhibit():
+    """Compress by decision change and verify every available balance."""
+    from itertools import product
+    from contest import assemble, run
+
+    result = {}
+    for name in ("prior", "fresh"):
+        panel = assemble(prior=name == "prior")
+        for order, trust, clue in product(("compare", "safety"), (0, 1), (0, 1)):
+            terms = dict(order=order, trust=trust, clue=clue)
+            maximum = run(panel, panel[0].size, **terms)
+            caps = [s["cost"] for s in maximum["steps"]]
+            changes = []
+            for budget in range(153):
+                paid = run(panel, budget, **terms)
+                state = []
+                left = budget
+                for cap, s in zip(caps, paid["steps"], strict=True):
+                    require(s["cost"] == min(cap, left), "budget projection failed")
+                    left -= s["cost"]
+                    state.append([s["outcome"], s.get("source", {}).get("seed")])
+                if not changes or changes[-1][1] != state:
+                    changes.append([budget, state])
+            result[f"{name}.{order}.{trust}.{clue}"] = dict(
+                caps=caps,
+                changes=changes,
+                disputed=maximum["disputed"],
+                registered=maximum["registered"],
+            )
+    return result
+
+
 def projected():
     arrival = json.loads(checked("arrival"))
     selected = {}
@@ -84,6 +133,8 @@ def projected():
     fresh = next(t for t in ticket["trials"] if t["seed"] == 206)
     return dict(
         arrival=selected,
+        crossing=crossing_exhibit(),
+        audit=contest_exhibit(),
         cards=cards,
         gate=budgets,
         threshold=trials["threshold"],

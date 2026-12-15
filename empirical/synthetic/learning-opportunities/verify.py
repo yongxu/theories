@@ -32,9 +32,13 @@ def equal(a,b):
     raise RuntimeError(f"archived result differs: {b}")
 
 
-def compare_folder(source, ref):
+def compare_folder(source, ref, expected=None):
     if not any(source.iterdir()):
         raise ValueError(source)
+    if expected is None:
+        expected = {p.name for p in ref.iterdir() if p.is_file() and not p.name.startswith(".")}
+    if {p.name for p in source.iterdir()} != expected:
+        raise ValueError(f"files do not match in {ref}")
     for p in source.iterdir():
         equal(p,ref/p.name)
 
@@ -46,6 +50,7 @@ def local(tmp):
         compile(tree,str(src),"exec",optimize=1)
     print("compiled",len(files),"files in memory",flush=True)
     run("-m","unittest","-v","test_protocol")
+    run("-m","unittest","-v","test_reopen",cwd=HOME/"reopen")
     out=HOME/"outward"
     run("-m","unittest","-v","test_outward",cwd=out)
     for f in ("outward/audit.py","outward/audit_turn.py","permission/check.py","transfer/check.py",
@@ -64,6 +69,13 @@ def local(tmp):
     equal(tmp/"audit.json",HOME/"advice/audit.json")
     run("advice/audit_short.py")
     run("advice/certificate.py")
+    run("reopen/audit.py")
+    run("reopen/check_weave.py")
+    run("reopen/check_success.py")
+    run("reopen/why.py")
+    for script,record in (("extend.py","extended.json"),("receipts.py","receipt_cost.json")):
+        run("reopen/"+script,tmp/record)
+        equal(tmp/record,HOME/"reopen"/record)
     run("lab/export.py",tmp/"ledger.js")
     equal(tmp/"ledger.js",HOME/"lab/ledger.js")
 
@@ -75,11 +87,12 @@ def replay(tmp):
         shutil.copyfile(HOME/"outward"/name,out/name)
     run("run.py",cwd=out)
     run("turn.py",cwd=out)
-    compare_folder(out,HOME/"outward")
+    compare_folder(out,HOME/"outward",{"experiment.py","run.py","turn.py","ledger.jsonl.gz",
+                                       "score.json","turn.json","turn.jsonl.gz"})
     run("bridge.py",HOME/"fits",tmp/"crossed")
     compare_folder(tmp/"crossed",HOME/"crossed")
     run("readback/check.py",tmp/"readback")
-    compare_folder(tmp/"readback",HOME/"readback")
+    compare_folder(tmp/"readback",HOME/"readback",{"scores.json","traces.jsonl.gz"})
     run("readback/geometry.py",tmp/"geometry.json")
     equal(tmp/"geometry.json",HOME/"readback/geometry.json")
     run("handoff/assess.py",HOME/"handoff/fits",tmp/"results.json")
@@ -88,11 +101,13 @@ def replay(tmp):
     equal(tmp/"ceiling.json",HOME/"advice/ceiling.json")
     for name,target in (("next-learner/run.py","next-learner/recorded"),
                         ("advice/run_trial.py","advice/recorded"),
-                        ("advice/short.py","advice/short_records")):
+                        ("advice/short.py","advice/short_records"),
+                        ("reopen/run.py","reopen/recorded"),("reopen/weave.py","reopen/woven")):
         dest=tmp/target
         dest.parent.mkdir(parents=True,exist_ok=True)
         run(name,dest)
-        compare_folder(dest,HOME/target)
+        expected = {"decisions.jsonl.gz","scores.json"} if name=="next-learner/run.py" else None
+        compare_folder(dest,HOME/target,expected)
 
 
 if __name__=="__main__":

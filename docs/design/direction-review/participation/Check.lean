@@ -1,6 +1,9 @@
 import Obstruction
 import Succession
 import Inheritance
+import Fork
+import Crossing
+import Withdrawal
 import Unasked
 import Pooling
 import Visitor
@@ -101,3 +104,26 @@ import Replay
 
 #print axioms Participation.Replay.covers
 #print axioms Participation.Replay.exact
+
+#print axioms Participation.Fork.smaller
+#print axioms Participation.Fork.sound
+#print axioms Participation.Fork.complete
+#print axioms Participation.Fork.exact
+#print axioms Participation.Crossing.localIff
+#print axioms Participation.Crossing.priceIff
+#print axioms Participation.Crossing.conflict
+#print axioms Participation.Crossing.coarse
+#print axioms Participation.Crossing.alreadyPaid
+#print axioms Participation.Crossing.flippedKey
+#print axioms Participation.Replay.Pair.exact
+
+#print axioms Participation.Withdrawal.receipts
+#print axioms Participation.Withdrawal.enough
+#print axioms Participation.Withdrawal.exact
+#print axioms Participation.Withdrawal.extra
+#print axioms Participation.Withdrawal.totals
+#print axioms Participation.Withdrawal.certifiedTotals
+#print axioms Participation.Withdrawal.sameReturn
+#print axioms Participation.Withdrawal.adaptive
+#print axioms Participation.Withdrawal.received
+#print axioms Participation.Withdrawal.missing

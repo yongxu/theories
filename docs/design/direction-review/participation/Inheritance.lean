@@ -97,7 +97,8 @@ def protects (depth : Nat) (c : List (S × R)) : Bool :=
   ((constrain X fun e => decide (e ∈ c)).solve depth B).isSome
 
 def preserve (depth : Nat) : Bool :=
-  let bank := ((available X depth B).flatMap fun x => X.replies.map (x, ·)).eraseDups
+  let bank := (((available X depth B).flatMap fun x => X.replies.map (x, ·)).eraseDups).filter
+    fun e => X.accept e.1 e.2 && !(give e).isEmpty
   (subsets bank).any (protects X B give later word k questions depth)
 
 private theorem nonempty {xs : List T} :
@@ -107,7 +108,8 @@ theorem preserveIff (cover : X.covers) (allQ : ∀ q, q ∈ questions)
     (laterCover : ∀ q, (later q).covers) (depth : Nat) :
     preserve X B give later word k questions depth ↔
       ∃ p : Plan A R O depth, LeavesOpen X B p give later word k := by
-  let bank := ((available X depth B).flatMap fun x => X.replies.map (x, ·)).eraseDups
+  let bank := (((available X depth B).flatMap fun x => X.replies.map (x, ·)).eraseDups).filter
+    fun e => X.accept e.1 e.2 && !(give e).isEmpty
   rw [preserve, List.any_eq_true]
   constructor
   · rintro ⟨c,_,yes⟩
@@ -138,8 +140,11 @@ theorem preserveIff (cover : X.covers) (allQ : ∀ q, q ∈ questions)
       · intro m
         refine List.mem_filter.mpr ⟨?_,decide_eq_true m⟩
         have z := covered X B p cover e m
-        apply List.mem_eraseDups.mpr
-        exact List.mem_flatMap.mpr ⟨_,z.1,List.mem_map.mpr ⟨_,z.2,rfl⟩⟩
+        refine List.mem_filter.mpr ⟨?_,?_⟩
+        · apply List.mem_eraseDups.mpr
+          exact List.mem_flatMap.mpr ⟨_,z.1,List.mem_map.mpr ⟨_,z.2,rfl⟩⟩
+        · simp only [Bool.and_eq_true]
+          exact ⟨(witnessed _ _ _ _ h.1).2 e m,nonempty.mpr (h.1.2.2 e m)⟩
     refine ⟨c,filterAppears bank keep,?_⟩
     simp only [protects,Bool.and_eq_true,List.all_eq_true]
     refine ⟨⟨?_,?_⟩,?_⟩

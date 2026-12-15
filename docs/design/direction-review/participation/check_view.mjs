@@ -16,15 +16,16 @@ const script=[...htmlText.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)]
 assert.equal(script.length,2)
 get("data").textContent=script[0][1]
 for(const [id,value] of Object.entries({seed:"282",intent:"invite",rule:"joint",money:32,
-    pass:"receipts",penalty:1,task:"A",adaptive:"adaptive",letter:"240",world:1})){
+    pass:"receipts",penalty:1,task:"A",adaptive:"adaptive",letter:"240",world:1,detail:"short",duty:"select",funds:124,priority:"compare",cohort:"fresh",credits:58})){
   get(id).value=value
 }
+get("lead").checked=true;get("power").checked=true;get("trust").checked=false
 const scope=vm.createContext({assert,document:{getElementById:get}})
 vm.runInContext(script[1][1],scope)
 vm.runInContext(`
-for (const n of [0,1,2,3]){
+for (const n of [0,1,2,3,4,5]){
  panel(n)
- for(const i of [0,1,2,3])assert.equal(byId("p"+i).hidden,n!==i)
+ for(const i of [0,1,2,3,4,5])assert.equal(byId("p"+i).hidden,n!==i)
 }
 for(const [seed,d] of Object.entries(data.arrival)){
  byId("seed").value=seed
@@ -57,6 +58,48 @@ for(const n of [1,110,111,150]){
  cost()
  assert.equal(byId("comparison").textContent.includes("少得"),n>110)
 }
+for(const mode of ["short","first","last","uncertain"])for(const goal of ["select","shelter"]){
+ byId("detail").value=mode; byId("duty").value=goal
+ const boundary=goal==="select"&&["short","uncertain"].includes(mode)?129:97
+ assert.equal(data.crossing.price[goal][mode],boundary)
+ for(let dollars=64;dollars<=165;dollars++){
+  byId("funds").value=dollars
+  crossing()
+  assert.equal(byId("works").textContent.includes("都能做到"),dollars>=boundary)
+  assert.equal(byId("arithmetic").textContent.endsWith(String(dollars-(boundary-97))),true)
+ }
+ atPrice()
+ assert.equal(byId("funds").value,boundary)
+}
+reset356()
+assert.match(byId("works").textContent,/还差 5/)
+assert.match(byId("branches").innerHTML,/−0.412|-0.412/)
+assert.match(byId("holdout").innerHTML,/100,480/)
+for(const name of ["fresh","prior"])for(const task of ["compare","safety"]){
+ for(const clue of [true,false])for(const trust of [true,false])for(const power of [true,false]){
+  byId("cohort").value=name;byId("priority").value=task
+  byId("lead").checked=clue;byId("trust").checked=trust;byId("power").checked=power
+  for(let amount=0;amount<=152;amount++){
+   byId("credits").value=amount;court()
+   const [a,b,c,d]=byId("splitBill").textContent.match(/[0-9]+/g).map(Number)
+   assert.equal(a,amount)
+   assert.equal(a,b+c+d)
+   if(trust && name==="fresh")assert.equal(byId("motion").textContent.includes("需授权"),!power)
+   assert.ok(!byId("paidSteps").innerHTML.includes("undefined"))
+  }
+ }
+}
+resetCourt()
+assert.match(byId("motion").textContent,/撤回/)
+assert.match(byId("paidSteps").innerHTML,/未定/)
+reverseOrder()
+assert.match(byId("motion").textContent,/证据不足/)
+assert.match(byId("paidSteps").innerHTML,/484/)
+byId("credits").value=65;court()
+assert.match(byId("motion").textContent,/撤回/)
+byId("cohort").value="prior";reverseOrder()
+assert.match(byId("paidSteps").innerHTML,/356/)
+assert.match(byId("splitBill").textContent,/65 − 4 − 0 = 61/)
 const visited=new Set()
 for(let n=0;n<24;n++){
  shuffle()
@@ -95,4 +138,4 @@ for(const id of ["240","243"])for(const n of [0,1,2,3]){
  assert.equal(byId("applied").innerHTML.includes("未开工"),id==="240")
 }
 `,scope)
-console.log('Offline exhibit: 24 renamings, 455 budget settings, 54 consent cases and 8 futures')
+console.log('Offline exhibit: 24 renamings, 455 budget settings, 54 consent cases, 8 futures, 816 correction and 4,896 appeal settings')

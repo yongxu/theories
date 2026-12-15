@@ -1,10 +1,10 @@
 # 一场变化怎样产生能理解并改变它的结构
 
-**[音乐与生生　两声相遇之后，下一声从哪里来？](music/README.zh.md)**　[Ren 的原问与两条路](music/DIALOGUE-2026-12-15.zh.md#two) · [合奏停下以后，下一次由谁开始？](music/AFTER.zh.md) · [提早收音，哪一对留下的能量更多？](music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](music/MUSICIANS.zh.md#score)
+**[音乐与生生　两声相遇之后，下一声从哪里来？](music/README.zh.md)**　[Ren 的原问与两条路](music/DIALOGUE-2026-12-15.zh.md#two) · [无人撤去旧声时，弱声还能长大吗？](music/WITHOUT.zh.md#band) · [没有通过的隔代鼓点检验](music/WITHOUT.zh.md#drum) · [合奏停下以后，下一次由谁开始？](music/AFTER.zh.md) · [提早收音，哪一对留下的能量更多？](music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](music/MUSICIANS.zh.md#score)
 
 **[学得越好，后来的人还越能学吗？](learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](learning-history/README.zh.md) · [六次训练的中途与末次](learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](learning-history/WHICH-QUESTION.zh.md#notice)
 
-**[交出同一份答卷，下一位还能学到什么？](../../../empirical/synthetic/learning-opportunities/README.zh.md)**　[十二组训练与十组检验](../../../empirical/synthetic/learning-opportunities/README.zh.md#register) · [亲手换读法和寄信时机](../../../empirical/synthetic/learning-opportunities/lab/index.html) · [要求学习者赢过的门槛真的能过吗？](../../../empirical/synthetic/learning-opportunities/advice/README.zh.md#ceiling)
+**[交出同一份答卷，下一位还能学到什么？](../../../empirical/synthetic/learning-opportunities/README.zh.md)**　[十二组训练与十二组检验](../../../empirical/synthetic/learning-opportunities/README.zh.md#register) · [亲手换读法和寄信时机](../../../empirical/synthetic/learning-opportunities/lab/index.html) · [要求学习者赢过的门槛真的能过吗？](../../../empirical/synthetic/learning-opportunities/advice/README.zh.md#ceiling) · [亲手拼一道旧题问不出的问题](../../../empirical/synthetic/learning-opportunities/lab/index.html#compose)
 
 **[名单恢复了，下一次相遇还可能吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md)**　三种立即补救都找回了 X，只有一种还容许 z 回来。[同一段经历上的证明](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) · [六个问题](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#bounds) · [把 64 对学习记录重新对齐](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs) · [当事人来得及分清吗？](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#next)
 
@@ -12,7 +12,7 @@
 
 **[繁荣怎样孕育智能，智能又怎样改变繁荣的条件？](FLOURISHING-2026-12-15.zh.md)**　[Ren 确认的方向与回答全文](FLOURISHING-DIALOGUE-2026-12-15.zh.md#confirmed) · [每人只能去两处，怎样既走得广又能彼此读懂？](FLOURISHING-2026-12-15.zh.md#bound) · [让学到的做法改变下一次谁能相遇](FLOURISHING-2026-12-15.zh.md#next)
 
-**[智能怎样参与生生？这套研究也经得起同样的检验吗？](participation/README.zh.md)**　[中间人离开以后](participation/FIELD.zh.md#case) · [两次取证，几种口信才够？](participation/PROOFS.zh.md#three) · [谁能让研究改口？](participation/REVIEW.zh.md) · [离线实验](participation/index.html) · [另出一题](participation/RUN.zh.md)
+**[智能怎样参与生生？这套研究也经得起同样的检验吗？](participation/README.zh.md)**　[中间人离开以后](participation/FIELD.zh.md#case) · [两次取证，几种口信才够？](participation/PROOFS.zh.md#three) · [谁能让研究改口？](participation/REVIEW.zh.md) · [为什么在这里停下](participation/README.zh.md#question) · [离线实验](participation/index.html) · [另出一题](participation/RUN.zh.md)
 
 [他们学会以后，谁还来得及纠正他们？](flourishing/README.zh.md)　只许采信或拒信时，保住两人的相遇要预知未来。谁可以一起改路，事情就不同。[证明](flourishing/README.zh.md#proof) · [失败与反例](flourishing/README.zh.md#evidence) · [离线实验](flourishing/index.html)
 

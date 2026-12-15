@@ -6,7 +6,7 @@
 
 *约 87–113 分钟读完。*
 
-本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 177 项，未通过的在前（全部 230 项中：「未通过」17，「有通过，有未通过」106，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」42，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
+本论的经验论题接受评分之前就已冻结的检验。这里按结局列出已经评分的 184 项，未通过的在前（全部 237 项中：「未通过」18，「有通过，有未通过」111，「评分之前被拒绝」2，「什么也没有判定」1，「部分通过」3，「未被拒绝」4，「通过」43，「由登记的规则判定」2；此外「只作报告、没有判定」8，「已冻结、尚未运行」11，「暂缓、未冻结」3，「运行之前放弃」1，「并非本论的预测」30，见[英文的全表](TESTS.md)）。
 
 每行附检验记录，可核对表中的结果解读。冻结，指预测或规则定下的那一天。各项检验的结局按所在文件夹的判定归类，引文与来源在英文的全表里。论题各说什么、禁止什么，见方法一章的论题 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`)（英文）。
 
@@ -27,7 +27,7 @@
 | T5 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 次序为每一个把一切都计为正的评价者所共有 | 1 | 2 | · | · | · | · | · | · | · | · | · | · | · |
 | T6 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 断裂只有经由耦合进断裂者的东西才能被预见 | · | · | · | · | · | 3 | · | · | · | · | · | · | · |
 | T7 (`archive/v1-final:theories/becoming/chapters/08-METHOD.md`) 一个从它所选择者读出的度量，存续得比对它的驳倒更久 | · | 1 | · | · | · | · | · | · | · | · | 1 | · | · |
-| 未指明论题 | 13 | 87 | · | · | 2 | 1 | 38 | 2 | 8 | 11 | 1 | · | 30 |
+| 未指明论题 | 14 | 92 | · | · | 2 | 1 | 39 | 2 | 8 | 11 | 1 | · | 30 |
 
 ## 未通过
 
@@ -35,6 +35,7 @@
 
 | 检验 | 论题 | 冻结 | 运行 | 结果解读 |
 |---|---|---|---|---|
+| [**鼓点隔代辨认**](human/drum-lines/README.zh.md#verdict) 同一人敲出的不同版本，隔一人还辨得出吗？<a id="trial-drum-lines"></a> | — | [2026-12-15](human/drum-lines/PLAN.zh.md) | 2026-12-15 | 按人链配对比较各遍的相对长短，第一代与第三代平均相关为 0.0120。20 链中 10 链为正，置换 p = 0.2308，未达预定标准。 |
 | **MQ3** (`archive/v1-final:experiments/margin-measured/README.md`) 经评估鱼类种群中一个体制的余裕 | T1 | 2026-10-20 | 2026-10-20 | 在 113 个经过评估的鱼类种群上，4 项冻结预测无一通过。 |
 | **MQ7** (`archive/v1-final:experiments/margin-measured/README.md`) 未读过的鱼类种群上，曲线两侧的结局 | T2 | 2026-10-21 | 2026-10-21 | 在 21 个此前未经任何分析读取的鱼类种群上，唯一可检验的那项冻结预测未通过，另一项无法检验。 |
 | **VD1** (`archive/v1-final:experiments/valuer-agreement/README.md`) 评价者在扩大与混合比较上的一致与分歧 | T5 | 2026-10-21 | 2026-10-21 | 6 个模型在 16 种立场下比较各方案，预期一致落在扩大比较上、分歧落在混合比较上，而每一条冻结规则都未通过。 |
@@ -165,6 +166,11 @@
 | [**Giving someone probabilities**](synthetic/learning-opportunities/handoff/README.zh.md#verdict) 交出同一份概率，换种读法能学到什么？<a id="trial-learning-handoff"></a> | — | [2026-12-15](synthetic/learning-opportunities/handoff/PLAN.zh.md) | 2026-12-15 | 另外六组新训练，直接读概率答对 566/774，取对数按题去均值后为 773/774。L3 只过四组。 |
 | [**Trying the advice**](synthetic/learning-opportunities/advice/README.zh.md#first) 让后来者随机试做，能补回他失去的收获吗？<a id="trial-learning-trial"></a> | — | [2026-12-15](synthetic/learning-opportunities/advice/PLAN.zh.md) | 2026-12-15 | 检验多 287 次，探索少 947 次。保留原探索经历，事后在候选表里任选也还差 563 次。 |
 | [**Earlier use**](synthetic/learning-opportunities/advice/README.zh.md#short) 给双方同样长的经历，早停试做有用吗？<a id="trial-learning-early"></a> | — | [2026-12-15](synthetic/learning-opportunities/advice/SHORT.zh.md) | 2026-12-15 | 早用在十二组中赢了十一组，中段多 2,532，最后少 631。其他三项比较均未过。 |
+| [**One paid comparison**](synthetic/learning-opportunities/reopen/README.zh.md#questions) B 能学会在改问前判断它是否真能帮到 C 吗？<a id="trial-learning-reopen"></a> | — | [2026-12-15](synthetic/learning-opportunities/reopen/PLAN.zh.md) | 2026-12-15 | 17 份必须跨人问的题单中学会了 11 份。在所有需要消息的 180 份里，共问判准 86 份，专练两道备用比较判准 119 份。 |
+| [**Making a new question**](synthetic/learning-opportunities/reopen/README.zh.md#new) 能从旧题里拼出一道原有各对都问不出的问题吗？<a id="trial-learning-compose"></a> | — | [2026-12-15](synthetic/learning-opportunities/reopen/WEAVE.zh.md) | 2026-12-15 | 两份新题单上，原有各对都不够，练习者拼出了判准的比较。有 11 份明确作答仍有反例。加入拼题前后，在原处都多查出 344 次。 |
+| [**Using an inherited table**](../docs/design/direction-review/participation/CORRECTION.zh.md#carry) 接手人读旧表，哪些变化会让他答错？<a id="trial-participation-carry"></a> | — | [2026-12-15](../docs/design/direction-review/participation/CARRY.zh.md) | 2026-12-15 | 与 TURN 共用 128 份收尾，保守读者在原两种变化中答对 197 次，错 0 次。新增两种中答对 131 次，错 2 次。三次有害使用共用一次取样。 |
+| [**Checking a correction**](../docs/design/direction-review/participation/CORRECTION.zh.md#second) 纠正有害使用以后，下一次还改得动吗？<a id="trial-participation-second"></a> | — | [2026-12-15](../docs/design/direction-review/participation/SECOND.zh.md) | 2026-12-15 | 96 个起点共 1,536 个位置，追加核验挡下 3 次有害使用，漏过 2 次。另放弃 189 次有益使用，41 处不再能在两种后续都过线。 |
+| [**Disagreement between halves**](../docs/design/direction-review/participation/CORRECTION.zh.md#halves) 两半意见不同时再查，能保住所有后续吗？<a id="trial-participation-halves"></a> | — | [2026-12-15](../docs/design/direction-review/participation/HALVES.zh.md) | 2026-12-15 | 另 96 个起点。较能付就加查少付 4,800，少失去 20 处后续，仍失去 28 处。标中 411 处原无有害使用，两次害处都在标记之外。 |
 
 ## 评分之前被拒绝
 
@@ -252,6 +258,7 @@
 | [**Invitation**](../docs/design/direction-review/participation/FIELD.zh.md#arrival) 一次相遇能帮另一对建立联系吗？<a id="trial-participation-arrival"></a> | — | [2026-12-15](../docs/design/direction-review/participation/ARRIVAL.zh.md) | 2026-12-15 | 新 32 个起点的 3,072 个位置中 105 个适用。首次接通的 35 个位置去重后有 15 对，13 对新学且能双向复核。只问意向也能作出完全相同的改路选择。R1 至 R4 通过。 |
 | [**After a hold**](../docs/design/direction-review/participation/REVIEW.zh.md#after) 交给下一位后，未定的信怎样影响行动？<a id="trial-participation-after"></a> | — | [2026-12-15](../docs/design/direction-review/participation/AFTER.zh.md) | 2026-12-15 | 旧名次试验中 128 份末态各接四种新后续。指定的 14 份未定原件，直接用有 28 次有益、28 次有害，均无力再查。全部 512 种后续里，复核后实用 253 次，未见劣于停用。D1、D2、D3a、D3b 通过。 |
 | [**What the scores fix**](synthetic/learning-opportunities/readback/README.zh.md#ball) 固定权重，主任务分数能确定另一头的判答吗？<a id="trial-learning-geometry"></a> | — | [2026-12-15](synthetic/learning-opportunities/readback/GEOMETRY.zh.md) | 2026-12-15 | 在原六份权重上继续诊断，确定 723/774 个符号，包括两个错误。只给胜出类别时，六组都有异答见证。 |
+| [**Two possible continuations**](../docs/design/direction-review/participation/CORRECTION.zh.md#turn) 能看出沿用有害，就能交出可用的程序吗？<a id="trial-participation-turn"></a> | — | [2026-12-15](../docs/design/direction-review/participation/TURN.zh.md) | 2026-12-15 | 32 个新起点共 128 份收尾，106 份能辨认，66 份能在两种变化下都交付过线。三对同起点、同程序、同上次操作且都可开工，互换余额成败全对调。 |
 
 ## 由登记的规则判定
 
