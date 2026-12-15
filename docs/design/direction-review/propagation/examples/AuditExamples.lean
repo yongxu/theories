@@ -16,6 +16,9 @@ import SheetReading
 import StretchPair
 import ConservedLight
 import DarkPair
+import TiltedSmooth
+import TiltedStation
+import FluxClock
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -68,5 +71,13 @@ run_cmd Audit.auditModules [
   `LocalBalance, `ConservedLight, `RateMap, `DarkProfile,
   `DarkRuler, `DarkGradient, `DarkVariation, `DarkHessian,
   `DarkRicci, `DarkStress, `DarkLight, `DarkBalance,
-  `DarkPair
+  `DarkPair, `Electrovac, `TiltedFront, `TiltedAxes,
+  `TiltedPhase, `TiltedParallel, `TiltedRate, `TiltedGradient,
+  `TiltedEnergy, `TiltedSmooth, `TiltedMode, `TiltedTransport,
+  `TiltedMaxwell, `TiltedSeam, `TiltedCurvature, `TiltedLaw,
+  `TiltedComplete, `TiltedReading, `TiltedAim, `CurvatureKernel,
+  `KernelScale, `TiltedOriginal, `TiltedKernel, `TiltedPair,
+  `TiltedRecord, `RestView, `ObserverFlux, `FluxReading,
+  `FluxBound, `RayTest, `StressTrace, `FixedScale,
+  `FluxClock, `TiltedDetector, `TiltedStation
 ]
