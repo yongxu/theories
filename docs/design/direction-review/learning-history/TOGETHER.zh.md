@@ -76,6 +76,8 @@ Ren 确认了这条主线的重要性。这里保留起初的研究建议和[做
 
 接着让后来者用自己的试错帮助前面的人学。多查到的 287 个反例能偿还试做时少查到的 947 个吗？受[智能参与研究的质疑](../participation/README.zh.md#appeal)启发，我们也把自己的判据交出来查。[同样的前债、期限和选择范围里，六次没有一次能过](../../../../empirical/synthetic/learning-opportunities/advice/README.zh.md#ceiling)，即使事后知道每个选择的结果。原来约定的失败照录。说它足以判定学习者不会利用回信，理由撤回。
 
+又让练习者自己找出[B 改问能否帮助 C 的一道比较](../../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#new)。在我们给出的拼题办法里，它两次问出旧题怎样配都问不出的区别。它能据此做对决定，却仍分不开两种损失。C 手里有好题却不会选，和 C 根本没有好题，收到的信可以相同。回到 6,704 个 C 未能查出差异的原处，B 总改有 412 次能帮到 C，若由 C 直接换题则有 2,377 次。[试着换一个有权行动的人](../../../../empirical/synthetic/learning-opportunities/lab/index.html#compose)。
+
 这里仍由人规定学什么、怎样寄信。下一问落在[停止学习以后还要不要回信](../../../../empirical/synthetic/learning-opportunities/README.zh.md#next)。如果有人先发现环境变了，能不能由他自己出题、出声、促成重查？若他不愿继续，过去那份追求更多反馈的办法还能容许他退出吗？
 
 <a id="destination"></a>

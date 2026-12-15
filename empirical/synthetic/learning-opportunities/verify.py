@@ -104,7 +104,8 @@ def replay(tmp):
         dest=tmp/target
         dest.parent.mkdir(parents=True,exist_ok=True)
         run(name,dest)
-        compare_folder(dest,HOME/target)
+        expected = {"decisions.jsonl.gz","scores.json"} if name=="next-learner/run.py" else None
+        compare_folder(dest,HOME/target,expected)
 
 
 if __name__=="__main__":
