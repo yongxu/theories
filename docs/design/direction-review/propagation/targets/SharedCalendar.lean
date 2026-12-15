@@ -1,3 +1,4 @@
+import ReadTogether
 import FixedMargin
 
 /-! One instance of the clock experiment with both choices of
@@ -26,7 +27,8 @@ def TrialRecord (D : TrackPlan G) (h : Function.Surjective D.jump)
     D.Misses X Y k (2*sin d) ∧ Marks C B d X Y m k ∧ Scales m (sin d) ∧ Scales k (R d) ∧
     Scales (fun i => D.bothTime h (X i) (Y i)) (2*sin d + R d) ∧
     ∀ᶠ i in atTop, Fresh D.localKeys (X i) (Y i) (m i) (k i) ∧
-      ¬ Together D.controls 0 (X i) (Y i) 0 (k i)
+      ¬ Together D.controls 0 (X i) (Y i) 0 (k i) ∧
+      SeparatedRuns D.controls D.localKeys (X i) (Y i) (m i) (k i)
 
 theorem actual_trial (h : Function.Surjective D.jump)
     (full : Submodule.span ℝ (range a) = ⊤) (rate : ∀ x, (D.medium h).clock.rate x = ‖a x‖)
@@ -41,10 +43,12 @@ theorem actual_trial (h : Function.Surjective D.jump)
   obtain ⟨z,y,r,w,q⟩ := U.programmed p i
   refine ⟨U.row (falling p 0),U.row (falling p (mirror d)),_,_,m,k,z,y,?_,
     U.center_nonaffine tendsto_id p,r,w,q,no_head_start h all rate U _ _,
-    no_head_start h all rate U _ _,misses h a2 t,S.marks B h rate all p i,a1,a2,t,v⟩
-  intro s
-  change S.addr (Y s 0 • e) = 0
-  simp [Y,S.zero]
+    no_head_start h all rate U _ _,misses h a2 t,S.marks B h rate all p i,a1,a2,t,?_⟩
+  · intro s
+    change S.addr (Y s 0 • e) = 0
+    simp [Y,S.zero]
+  filter_upwards [v] with i w
+  exact ⟨w.1,w.2,separate_runs w⟩
 
 theorem same_solo :
     ∃ D : TrackPlan (Grid 3), D.Shape 3 (grid 3) ∧

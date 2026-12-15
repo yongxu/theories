@@ -1,5 +1,4 @@
 import WriteRun
-import SharedCalendar
 
 /-! Even fixing the whole initial state cannot help a sequence
 of shared switches answer every pair of independent middle launches.
@@ -58,20 +57,13 @@ theorem trial_required (h : Trial D.controls x y m k (fun ok => ∃ z, ok z)) :
   have u := (r false false false s t false false).2.2.2
   exact ⟨u.1,u.2.1⟩
 
-open Filter
-theorem TrialRecord.separates {h : Function.Surjective D.jump} {d : ℝ}
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {a : G →+ V}
-    (p : D.TrialRecord h a d) :
-    ∃ C B : Stations G, ∃ X Y : ℕ → G, ∃ m k : ℕ → ℕ,
-      Marks C B d X Y m k ∧ D.NoHeadStart h C B ∧ D.NoHeadStart h B C ∧
-      D.Misses X Y k (2*Real.sin d) ∧ Scales m (Real.sin d) ∧ Scales k (Radar.Gradiometer.radius d) ∧
-      ∀ᶠ i in atTop,
-        Trial D.localKeys (X i) (Y i) (m i) (k i) (fun ok => ∀ z, ok z) ∧
-        ¬ Trial D.controls (X i) (Y i) (m i) (k i) (fun ok => ∃ z, ok z) := by
-  obtain ⟨C,B,X,Y,m,k,_,_,_,_,_,_,_,v,w,t,r,p,q,_,u⟩ := p
-  refine ⟨C,B,X,Y,m,k,r,v,w,t,p,q,?_⟩
-  filter_upwards [u] with i w
-  exact ⟨w.1.trial,fun e => w.2 (trial_required e)⟩
+def SeparatedRuns (L K : Lab (State G)) (x y : G) (m k : ℕ) :=
+  Trial K x y m k (fun ok => ∀ z, ok z) ∧
+  ¬ Trial L x y m k (fun ok => ∃ z, ok z)
+
+theorem separate_runs (w : Fresh D.localKeys x y m k ∧ ¬ Together D.controls 0 x y 0 k) :
+    SeparatedRuns D.controls D.localKeys x y m k :=
+  ⟨w.1.trial,fun e => w.2 (trial_required e)⟩
 
 end
 end Relay.TrackPlan

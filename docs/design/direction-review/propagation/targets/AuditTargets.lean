@@ -1,5 +1,5 @@
 import ProofAudit
-import ReadTogether
+import SharedCalendar
 
 run_cmd Audit.auditModules [
   `ExactTarget, `SlowNear, `AllStations, `CoarseDensity,
