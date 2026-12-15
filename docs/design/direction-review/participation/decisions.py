@@ -17,6 +17,15 @@ def demand(condition, *context):
         raise ValueError(context)
 
 
+def read_unique(source):
+    def distinct(pairs):
+        d = dict(pairs)
+        demand(len(d) == len(pairs), "duplicate field")
+        return d
+
+    return json.load(source, object_pairs_hook=distinct)
+
+
 def schema(case):
     rows = case["rows"]
     probes, replies = case["probes"], case["replies"]
@@ -24,16 +33,19 @@ def schema(case):
     def valid(i):
         return type(i) is int and 0 <= i < len(rows)
 
+    demand(all(type(xs) is list for xs in (rows, probes, replies, case["start"])), "expected lists")
     demand(type(case["limit"]) is int and case["limit"] >= 0, "bad limit")
     demand(rows and case["start"] and all(map(valid, case["start"])), "no initial world")
     for names in (probes, replies):
         demand(len(set(names)) == len(names) and all(type(x) is str for x in names), "bad names")
     for row in rows:
+        demand(type(row["accept"]) is list and type(row["step"]) is dict, "bad row")
         demand(
             set(row["accept"]) <= set(replies) and set(row["step"]) <= set(probes),
             "undeclared operation",
         )
         for edges in row["step"].values():
+            demand(type(edges) is list, "expected edges")
             by_target = {}
             for to, read, safe in edges:
                 demand(valid(to) and type(read) is str and type(safe) is bool, "bad transition")
@@ -188,10 +200,10 @@ if __name__ == "__main__":
     parser.add_argument("--check", help="audit this certificate instead of searching")
     args = parser.parse_args()
     with open(args.file) as data:
-        task = json.load(data)
+        task = read_unique(data)
     if args.check:
         with open(args.check) as data:
-            supplied = json.load(data)
+            supplied = read_unique(data)
         answer = check_submission(task, supplied)
     else:
         answer = result(task)

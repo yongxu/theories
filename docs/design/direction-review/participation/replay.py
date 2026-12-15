@@ -8,7 +8,19 @@ import sys
 from evidence import PINS, audit_rows, checked, price_checks, repeated, verdict
 from paid import PAIRS, canonical, require
 
-SETS = ("price", "challenge", "readback", "appeal", "pursuit", "extension", "arrival", "after")
+SETS = (
+    "price",
+    "challenge",
+    "readback",
+    "appeal",
+    "pursuit",
+    "extension",
+    "arrival",
+    "after",
+    "turn",
+    "second",
+    "halves",
+)
 
 
 def check_founding(data):
@@ -101,8 +113,12 @@ def verify(name):
             audit_rows(t)
     elif name == "arrival":
         check_founding(data)
-    else:
+    elif name == "after":
         check_after(data)
+    else:
+        import receipts
+
+        receipts.verify(data, name)
     decisions = (
         {"readerRefuted": data["summary"]["at352"]["readerRefuted"]}
         if name == "challenge"
