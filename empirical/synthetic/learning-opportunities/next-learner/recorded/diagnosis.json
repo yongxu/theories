@@ -1,0 +1,899 @@
+{
+  "seeds": {
+    "615101": {
+      "branches": {
+        "not_both": 1458,
+        "cheap_total": 831,
+        "ceiling": 838,
+        "floor": 806,
+        "both_different": 306,
+        "same_scores": 346,
+        "same_action": 169,
+        "same_outcome": 31,
+        "matters": 32,
+        "lost_c": 12
+      },
+      "solved": {
+        "hidden": 15,
+        "initial": 19,
+        "raw": 13,
+        "rotate": 17,
+        "immediate": 14,
+        "main": 19,
+        "shuffle": 15,
+        "cheap": 25,
+        "always_0": 22
+      },
+      "shuffle_changes": {
+        "B": 987,
+        "both": 289,
+        "C": 34,
+        "measured": 27,
+        "loss": 7,
+        "gain": 7
+      },
+      "example": {
+        "i": 217,
+        "abc": [
+          [
+            [
+              0,
+              20
+            ],
+            [
+              2,
+              12
+            ],
+            [
+              18,
+              6
+            ]
+          ],
+          [
+            [
+              20,
+              22
+            ],
+            [
+              1,
+              22
+            ],
+            [
+              16,
+              19
+            ]
+          ],
+          [
+            [
+              10,
+              0
+            ],
+            [
+              22,
+              4
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        ],
+        "status": "+++",
+        "a": 0,
+        "chosen_b": 0,
+        "site": [
+          -4,
+          -128
+        ],
+        "paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ],
+        "site_only_from": 0,
+        "alternate": [
+          6,
+          -18
+        ],
+        "alternate_paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "615102": {
+      "branches": {
+        "same_scores": 376,
+        "cheap_total": 704,
+        "ceiling": 715,
+        "floor": 686,
+        "both_different": 267,
+        "not_both": 1447,
+        "same_action": 157,
+        "same_outcome": 28,
+        "matters": 29,
+        "lost_c": 11
+      },
+      "solved": {
+        "hidden": 14,
+        "initial": 18,
+        "raw": 18,
+        "rotate": 18,
+        "immediate": 12,
+        "main": 17,
+        "shuffle": 10,
+        "cheap": 18,
+        "always_0": 15
+      },
+      "shuffle_changes": {
+        "B": 1067,
+        "both": 331,
+        "C": 39,
+        "measured": 32,
+        "gain": 10,
+        "loss": 6
+      },
+      "example": {
+        "i": 185,
+        "abc": [
+          [
+            [
+              2,
+              4
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              12,
+              8
+            ]
+          ],
+          [
+            [
+              17,
+              16
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              22,
+              12
+            ]
+          ],
+          [
+            [
+              14,
+              14
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              12,
+              2
+            ]
+          ]
+        ],
+        "status": "+++",
+        "a": 1,
+        "chosen_b": 1,
+        "site": [
+          -6,
+          19
+        ],
+        "paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "site_only_from": 5,
+        "alternate": [
+          -8,
+          40
+        ],
+        "alternate_paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "615103": {
+      "branches": {
+        "same_scores": 343,
+        "cheap_total": 834,
+        "ceiling": 841,
+        "floor": 807,
+        "both_different": 298,
+        "same_action": 157,
+        "not_both": 1465,
+        "lost_c": 15,
+        "same_outcome": 34,
+        "matters": 34
+      },
+      "solved": {
+        "hidden": 16,
+        "initial": 18,
+        "raw": 24,
+        "rotate": 21,
+        "immediate": 18,
+        "main": 20,
+        "shuffle": 21,
+        "cheap": 27,
+        "always_0": 21
+      },
+      "shuffle_changes": {
+        "B": 999,
+        "both": 301,
+        "C": 30,
+        "measured": 25,
+        "loss": 8,
+        "gain": 3
+      },
+      "example": {
+        "i": 155,
+        "abc": [
+          [
+            [
+              11,
+              4
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              18,
+              11
+            ]
+          ],
+          [
+            [
+              18,
+              16
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              22,
+              13
+            ]
+          ],
+          [
+            [
+              0,
+              6
+            ],
+            [
+              15,
+              12
+            ],
+            [
+              2,
+              18
+            ]
+          ]
+        ],
+        "status": "++x",
+        "a": 0,
+        "chosen_b": 1,
+        "site": [
+          2,
+          -6
+        ],
+        "paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "site_only_from": 53,
+        "alternate": [
+          -12,
+          -128
+        ],
+        "alternate_paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "615104": {
+      "branches": {
+        "same_scores": 347,
+        "cheap_total": 799,
+        "ceiling": 812,
+        "floor": 781,
+        "both_different": 265,
+        "not_both": 1463,
+        "same_action": 160,
+        "matters": 31,
+        "lost_c": 12,
+        "same_outcome": 35
+      },
+      "solved": {
+        "hidden": 15,
+        "initial": 11,
+        "raw": 20,
+        "rotate": 19,
+        "immediate": 16,
+        "main": 19,
+        "shuffle": 14,
+        "cheap": 18,
+        "always_0": 16
+      },
+      "shuffle_changes": {
+        "B": 959,
+        "both": 281,
+        "C": 44,
+        "measured": 36,
+        "gain": 8,
+        "loss": 7
+      },
+      "example": {
+        "i": 98,
+        "abc": [
+          [
+            [
+              21,
+              3
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              5,
+              16
+            ]
+          ],
+          [
+            [
+              19,
+              5
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          [
+            [
+              5,
+              14
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              15
+            ]
+          ]
+        ],
+        "status": "+++",
+        "a": 1,
+        "chosen_b": 1,
+        "site": [
+          -2,
+          -117
+        ],
+        "paths": [
+          [
+            [
+              0,
+              0
+            ],
+            0,
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "site_only_from": 141,
+        "alternate": [
+          8,
+          -71
+        ],
+        "alternate_paths": [
+          [
+            [
+              0,
+              0
+            ],
+            0,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "615105": {
+      "branches": {
+        "not_both": 1441,
+        "cheap_total": 833,
+        "ceiling": 845,
+        "floor": 808,
+        "both_different": 287,
+        "same_scores": 372,
+        "matters": 37,
+        "same_action": 151,
+        "same_outcome": 38,
+        "lost_c": 9
+      },
+      "solved": {
+        "hidden": 18,
+        "initial": 20,
+        "raw": 22,
+        "rotate": 15,
+        "immediate": 18,
+        "main": 20,
+        "shuffle": 17,
+        "cheap": 25,
+        "always_0": 22
+      },
+      "shuffle_changes": {
+        "B": 1099,
+        "both": 327,
+        "C": 43,
+        "measured": 39,
+        "loss": 11,
+        "gain": 12
+      },
+      "example": {
+        "i": 392,
+        "abc": [
+          [
+            [
+              6,
+              14
+            ],
+            [
+              6,
+              22
+            ],
+            [
+              20,
+              12
+            ]
+          ],
+          [
+            [
+              17,
+              1
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              16,
+              21
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              15
+            ],
+            [
+              15,
+              7
+            ]
+          ]
+        ],
+        "status": "+++",
+        "a": 1,
+        "chosen_b": 1,
+        "site": [
+          -12,
+          -42
+        ],
+        "paths": [
+          [
+            [
+              1,
+              1
+            ],
+            0,
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        ],
+        "site_only_from": 0,
+        "alternate": [
+          2,
+          -24
+        ],
+        "alternate_paths": [
+          [
+            [
+              1,
+              1
+            ],
+            0,
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            1,
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    "615106": {
+      "branches": {
+        "same_scores": 373,
+        "cheap_total": 696,
+        "ceiling": 709,
+        "floor": 675,
+        "both_different": 301,
+        "not_both": 1439,
+        "same_action": 149,
+        "same_outcome": 42,
+        "lost_c": 11,
+        "matters": 34
+      },
+      "solved": {
+        "hidden": 18,
+        "initial": 19,
+        "raw": 14,
+        "rotate": 13,
+        "immediate": 20,
+        "main": 13,
+        "shuffle": 21,
+        "cheap": 21,
+        "always_0": 17
+      },
+      "shuffle_changes": {
+        "B": 1079,
+        "both": 327,
+        "C": 50,
+        "measured": 45,
+        "loss": 13,
+        "gain": 10
+      },
+      "example": {
+        "i": 441,
+        "abc": [
+          [
+            [
+              17,
+              12
+            ],
+            [
+              18,
+              21
+            ],
+            [
+              15,
+              12
+            ]
+          ],
+          [
+            [
+              4,
+              9
+            ],
+            [
+              19,
+              10
+            ],
+            [
+              8,
+              20
+            ]
+          ],
+          [
+            [
+              7,
+              21
+            ],
+            [
+              14,
+              21
+            ],
+            [
+              9,
+              14
+            ]
+          ]
+        ],
+        "status": "+++",
+        "a": 0,
+        "chosen_b": 1,
+        "site": [
+          4,
+          86
+        ],
+        "paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "site_only_from": 351,
+        "alternate": [
+          -14,
+          -80
+        ],
+        "alternate_paths": [
+          [
+            [
+              1,
+              0
+            ],
+            0,
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0
+            ],
+            1,
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "branches": {
+    "not_both": 8713,
+    "cheap_total": 4697,
+    "ceiling": 4760,
+    "floor": 4563,
+    "both_different": 1724,
+    "same_scores": 2157,
+    "same_action": 943,
+    "same_outcome": 208,
+    "matters": 197,
+    "lost_c": 70
+  },
+  "solved": {
+    "hidden": 96,
+    "initial": 105,
+    "raw": 111,
+    "rotate": 103,
+    "immediate": 98,
+    "main": 108,
+    "shuffle": 98,
+    "cheap": 134,
+    "always_0": 113
+  },
+  "shuffle_changes": {
+    "B": 6190,
+    "both": 1856,
+    "C": 240,
+    "measured": 204,
+    "loss": 52,
+    "gain": 50
+  }
+}
