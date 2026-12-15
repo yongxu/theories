@@ -13,7 +13,7 @@ namespace Handoff.Shared.Standing
 variable {μ : Field G} {a b : G}
 
 theorem oneAtTheEnd (on : enabled s x y) (sep : freeOf x y L) (all : Live s L)
-    (ready : enabled (run s L) a b) (P : Place G → Prop) :
+    (P : Place G → Prop) :
     ensures ⟨s,μ,{(x,y)},L ++ [(a,b)]⟩ P ↔
       ensures (lastTwo (run s L) (written s μ L) x y a b) P := by
   induction L generalizing s μ with
@@ -29,7 +29,7 @@ theorem oneAtTheEnd (on : enabled s x y) (sep : freeOf x y L) (all : Live s L)
     · intro okay
       have later := okay.2 _ _ _ rfl
       simp only [use,leaveOffer dis all.1] at later
-      exact (ih (remains dis on) rest all.2 ready).mp later
+      exact (ih (remains dis on) rest all.2).mp later
     intro ok
     refine ⟨?_,?_⟩
     · simp only [use,consumed on]
@@ -37,15 +37,13 @@ theorem oneAtTheEnd (on : enabled s x y) (sep : freeOf x y L) (all : Live s L)
       rw [scheduled (ofLive viable.1)]
       obtain ⟨state,mem⟩ := movePast on sep all μ
       rw [state,mem]
-      have combine := (bothOrders viable.2 ready _).mp ok
-      have execute := (initiated (μ := written s μ ((i,j)::L)) (a := a) (b := b)
-        viable.2 P).mpr combine.1
+      have execute := precedes (Next.returnOf (mem_singleton_self (x,y)) viable.2) ok
       simp only [use,lastTwo,consumed viable.2] at execute
       exact execute
     · intro r t K eq
       cases eq
       simp only [use,leaveOffer dis all.1]
-      exact (ih (remains dis on) rest all.2 ready).mpr ok
+      exact (ih (remains dis on) rest all.2).mpr ok
 
 /-- Ordinary schedule, one miss on the right, then recovery of
 the missing left operand. Nothing checks whether the invitation has
@@ -53,7 +51,6 @@ expired before attempting (c,d). -/
 theorem untilTheLast {c d : G} (right : y ∈ s) (missing : x ∉ s)
     (makes : a*b = x) (contact : enabled s a b) (active : x*y ≠ y*x)
     (sep : freeOf x y L) (all : Live (step s a b) L)
-    (ready : enabled (run (step s a b) L) c d)
     (P : Place G → Prop) :
     let past := (x,y)::(a,b)::L
     ensures ⟨s,μ,∅,past ++ [(c,d)]⟩ P ↔
@@ -73,7 +70,7 @@ theorem untilTheLast {c d : G} (right : y ∈ s) (missing : x ∉ s)
   rw [List.cons_append,List.cons_append,sole rfl (by simp),use,run,written]
   simp only [was,freshPair,show tick s μ x y = μ from if_neg off]
   rw [sole rfl (by simp [off]),use,keep]
-  exact oneAtTheEnd on sep all ready _
+  exact oneAtTheEnd on sep all _
 
 end Handoff.Shared.Standing
 

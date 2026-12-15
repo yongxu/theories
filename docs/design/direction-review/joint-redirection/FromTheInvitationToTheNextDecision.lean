@@ -2,7 +2,7 @@ import WaitingThroughTheRest
 import ChangingWhileStillOwed
 import ResponseConditions
 
-/-! Allow one more attempt from the outset. Its success is only assumed on the branch where the earlier invitation has not yet been redeemed. -/
+/-! Allow one more attempt from the outset. For any attempt the earlier competition reduces to one invitation and this attempt. -/
 set_option autoImplicit false
 namespace JointDecision.Attempts.Futures.Handoff.Shared
 open Composite Finset Several Four Four.Local Roles
@@ -20,17 +20,18 @@ def late (i j : M) := firstAgenda (now true) (marks true) b g i j
 
 variable {i j : M}
 
-theorem trailing (ready : enabled (now true) i j) (P : Place M → Prop) :
-    ensures (extra i j) P ↔ P (early i j) ∧ P (late i j) := by
+theorem oneLeft (i j : M) (P : Place M → Prop) :
+    ensures (extra i j) P ↔ ensures (lastTwo (now true) (marks true) b g i j) P := by
   obtain ⟨pre,y,no,eq,on,act,dis,valid⟩ := opportunity
   have prep : Pending.before true =
       firstCalls ++ ((b,g)::(f,key 4)::leftover) := by decide
-  refine Iff.trans ?_ (bothOrders (μ := marks true) stillAvailable ready P)
   rw [extra,firstPlace,prep,List.append_assoc,scheduled (ofLive pre),now,marks,bare,prep,
       Composite.append,sequence]
-  rw [now,prep,Composite.append,run,show step (run source firstCalls) b g =
-    run source firstCalls from if_neg fun t => no t.1,run] at ready
-  exact untilTheLast y no eq on act dis valid ready P
+  exact untilTheLast y no eq on act dis valid P
+
+theorem trailing (ready : enabled (now true) i j) (P : Place M → Prop) :
+    ensures (extra i j) P ↔ P (early i j) ∧ P (late i j) :=
+  (oneLeft i j P).trans (bothOrders stillAvailable ready P)
 
 theorem atBothEnds (ready : enabled (now true) i j) {A : Type*} (read : Place M → A) :
     finalAt (process (extra i j)) read (extra i j) ↔ read (early i j) = read (late i j) :=
