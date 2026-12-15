@@ -60,8 +60,7 @@ theorem ready.aloneHere (fit : fits k t) (rd : ready k t log) :
 
 def talk (i : Bool) (k : M) := attempt (goal i) (pairOf i).1 (pairOf i).2 (some k)
 
-theorem answers (fit : fits k t) (one : alone fire t log k) (i : Bool) :
-    work i fire t log ∧
+theorem receives (fit : fits k t) (i : Bool) :
     (firstRead t (talk i k) = true ↔ goal i ∈ t) ∧
     path t 2 (talk i k) = [(k,goal i),if goal i ∈ t then (k,goal i) else pairOf i] ∧
     endsAt t t (insert (goal i) t) 2 (talk i k) := by
@@ -73,6 +72,14 @@ theorem answers (fit : fits k t) (one : alone fire t log k) (i : Bool) :
   rw [insert_erase fit.2.2] at facts
   have mem : goal i ∈ t.erase k ↔ goal i ∈ t := by simp [ne]
   simp only [mem] at facts
+  exact facts
+
+theorem answers (fit : fits k t) (one : alone fire t log k) (i : Bool) :
+    work i fire t log ∧
+    (firstRead t (talk i k) = true ↔ goal i ∈ t) ∧
+    path t 2 (talk i k) = [(k,goal i),if goal i ∈ t then (k,goal i) else pairOf i] ∧
+    endsAt t t (insert (goal i) t) 2 (talk i k) := by
+  have facts := receives fit i
   exact ⟨routes one facts.2.2,facts⟩
 
 theorem works : worksOnAll (voice four) := by

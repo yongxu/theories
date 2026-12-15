@@ -154,7 +154,11 @@ modules=(JointDecision LostCombination Reconsider Transmission Hearing Agreement
   WhatMustBeAddressed TheEighthCall KeepWhatTheCallRemoves WhichIntermediatesWork
   OnlyMyEncounters WhoseOfferWorks EightPossibleContacts FourLocalStates
   WhoCanAnswerHere ThreeStatesMissOne FourAreNecessary AfterAnAnswer OneMoreQuestion
-  WhenTheRolesCoincide TheNextCaller AfterARealWithdrawal)
+  WhenTheRolesCoincide TheNextCaller AfterARealWithdrawal
+  AnotherLocalPast SixPossibleOrders CanChangeOnesMind WhenTheQuestionReturns
+  WhenTheCallerLeaves IndependentChanges TheOrdersInTheStock FreshFromBothSides
+  NoPermanentSpeaker AfterEachChange
+  AtTheMomentOfTheCall)
 printf '%s.lean\n' "${modules[@]}" | LC_ALL=C sort > "$out/list"
 (cd "$here" && printf '%s\n' *.lean | LC_ALL=C sort) | diff -u "$out/list" -
 # The earlier inputs from joint-redirection are themselves used by
@@ -207,3 +211,4 @@ python3 -B "$here/check_consecutive.py"
 python3 -B "$here/check_deadlines.py"
 python3 -B "$here/check_removal.py"
 python3 -B "$here/check_local_choice.py"
+python3 -B "$here/check_replacement.py"

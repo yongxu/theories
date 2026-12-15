@@ -56,4 +56,4 @@ K 依次走过 0、1、2、2、3。[168 种安排都核过](FourLocalStates.lean
 
 这次不再需要事先点名谁响应。对哪一问用哪两项补齐、何时请大家响应、为何要守住眼前的每一项，仍由我们规定。四态读法也是我们根据这批经历找的。它说明局部经历能分出一个实在的行动角色，尚未说明谁能在现场学会这套读法。
 
-[独立重走并遍历状态表](check_local_choice.py) · [核验](README.zh.md#check)
+[让相遇多带来一位对方的经历](WHEN-SOMEONE-ELSE-ANSWERS.zh.md#bit) · [独立重走并遍历状态表](check_local_choice.py) · [核验](README.zh.md#check)
