@@ -2,6 +2,8 @@
 
 2026 年 12 月 14 日 · 第四条独立研究线 · [从前追到了哪里](../SHENGSHENG-2026-12-13.zh.md#concern) · [原问里的界与无我](../revisable-learning/README.zh.md#ren)
 
+**[从评分表重做一个旧证明](SCORES.zh.md)** 逐行胜负已经写在旧输入里。拿掉这一点，只用选项间的映射和改排后真正能配回多少行，仍能推出一条界。连每行最高分都相同，背后的对称性却可以不同。
+
 **[第七轮 · 发现了相遇中的关系，还是替相遇作了决定？](ARRANGEMENTS.zh.md)** 两套可逆过程逐步重放了全部旧记录，提前问的后果却分开了。[同样的选择能支持相反的排序](ARRANGEMENTS.zh.md#purpose) · [哪些路线经得起换律](ARRANGEMENTS.zh.md#common) · [敞镜的成对实测](CLAIM-RESULT.zh.md) · [复核](ARRANGEMENTS.zh.md#check)
 
 **[第六轮 · 旧安排还在起作用，改变做法就能证明改变了所求吗？](PENDING.zh.md)** 从第五线同一对起点重建一次选择。先问哪一点差别使两边应当反着行动，再把可解释的选择同当时能做出的选择分开。[复核](PENDING.zh.md#check)
