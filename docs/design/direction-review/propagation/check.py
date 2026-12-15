@@ -15,7 +15,7 @@ REPO = REVIEW.parents[2]
 FORMAL = REPO / "formal"
 LANES = {"pulse": HERE, **{x: HERE / x for x in (
     "relay", "geometry", "dimension", "network", "gravity", "curvature",
-    "optics", "charts", "examples", "echoes", "winding", "targets")}}
+    "optics", "charts", "examples", "echoes", "winding", "targets", "carriers")}}
 BORROWED = (REVIEW / "causal-order", REVIEW / "formed-dependence/neighbors",
             REVIEW / "formed-dependence/return")
 IMPORT = re.compile(r"^import\s+([.\w]+)\s*$", re.MULTILINE)
