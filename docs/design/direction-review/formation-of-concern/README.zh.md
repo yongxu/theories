@@ -2,6 +2,8 @@
 
 2026 年 12 月 14 日 · 第四条独立研究线 · [从前追到了哪里](../SHENGSHENG-2026-12-13.zh.md#concern) · [原问里的界与无我](../revisable-learning/README.zh.md#ren)
 
+**[为什么给了拒绝的机会，仍可能看不出所求有没有变？](REFUSAL.zh.md)** 要求有就拿、取走不补，单次有限追问再巧妙也排除不了固定评价。若能拒绝，后来哪些取舍会反过来约束最初那次判断？[只用高低、不取单位的判据](REFUSAL.zh.md#order) · [什么证据能从两次延长到三次](REFUSAL.zh.md#three)。
+
 **[从评分表重做一个旧证明](SCORES.zh.md)** 逐行胜负已经写在旧输入里。拿掉这一点，只用选项间的映射和改排后真正能配回多少行，仍能推出一条界。连每行最高分都相同，背后的对称性却可以不同。
 
 **[第七轮 · 发现了相遇中的关系，还是替相遇作了决定？](ARRANGEMENTS.zh.md)** 两套可逆过程逐步重放了全部旧记录，提前问的后果却分开了。[同样的选择能支持相反的排序](ARRANGEMENTS.zh.md#purpose) · [哪些路线经得起换律](ARRANGEMENTS.zh.md#common) · [敞镜的成对实测](CLAIM-RESULT.zh.md) · [复核](ARRANGEMENTS.zh.md#check)
