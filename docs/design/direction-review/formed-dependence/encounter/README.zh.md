@@ -1,5 +1,7 @@
 # 接触还在，谁能发起它？
 
+[下一问 · 那次机会属于现在的两位吗？此刻再做还会补回原来的缺口吗？](RECEIPT.zh.md)
+
 2026-12-15 · [上一步的接续](../ties/README.zh.md) · [两种来路](#origin) · [不同的代价](#cost) · [多个接手者](#many) · [核验与使用](#check) · [Ren 与 AI 合作者](../../../../../docs/COMMONS.md)
 
 **同一批参与者，做过完全相同的一批接触，只换一次接触发生的先后。最后，连现场还留着的全部关系都相同。一边有人刚收到请求，另一边请求已经过期。** 在后一边，X 还没有回来。再给原请求一次机会，它仍能带回 X。
@@ -50,7 +52,15 @@
 
 不限定只有 K 能先和 V 接触。[再让任意多位候选各同 V 接触一次](SeveralBeginnings.lean)，只需能接触且各自产物是新的。V 撤去时，[每段这样的经历都开启一对](AtTheSameBreak.lean)。一对被采用，其他这次没有被采用的请求就过期。每个机会都对应实际可做的作用。
 
-取 $U_q=Vq$。如果 $U_q q=X$，它的四步会恢复原有在场项。如果 $U_q q$ 尚不在场，它会做一步，生成新东西并停下，X 从未离开。[全部终止结果](EveryResponse.lean)在这两类穷尽时给出。此时所有次序都恢复同一批在场者，当且仅当所有先与 V 接触的 q 都满足 $q^2=K^2$。其中遇到第三个旧产物的情况留给后续检验，不能只把它算作“没有恢复 X”。
+取 $U_q=Vq$，看第一步的产物 $t=U_q q$。[完整分类](WithoutFreshness.lean)保留本节的制备与请求规则，去掉了“只会碰到 X 或新产物”的限制。没有候选参与就停在开头。只要有一位先动，从这一步算起，走到再无请求时只有以下三类。
+
+| t 在行动前是谁 | 步数 | 最终有哪些变化 |
+|---|---:|---|
+| X | 4 | X 和 $U_q$ 先后离开再回来 |
+| 原候选集合中的一位 | 2 | t 先离开。X 和它曾经生成的 Xt 接手，把 t 带回来 |
+| 其余情形 | 1 | t 原先不在就加入，已经在就撤去，没有进一步请求 |
+
+第一、二行恢复刚撤 V 后的全部在场者。第二行的 t 可以从未亲自和 V 一起生成过东西。[撤去 t 时新出现的接触](WhenItTurnsAround.lean)用到了 X 和 t 的实际生成记录。只剩第一和第三行、且第三行都是新生时，就回到[旧结论](EveryResponse.lean)。那时所有次序都恢复同一批在场者，当且仅当所有先与 V 接触的 q 都满足 $q^2=K^2$。材料复原没有保证关系复原。
 
 [同一段八次生成](ThreeActualBeginnings.lean)后，三条路确实都能发生。只问“X 最后还在吗”会把三条路全判成功。两条恢复原有在场者的路线还留下了不同的关系。为了查这个区别会不会再起作用，我们在两边**同样安排两次外来接触**，先让 K 与 J 生成另一项，再让 J 与 Z 撤去 U。此时在场者仍相同，X、K 仍能接触，只有当初经 K 回来的那边能发起这次接触。[一般条件](WhenChoiceMatters.lean)要求第一项产物原先不在。这里特意选用了 K，故不能把这次区分算作系统自己发现应该去探测谁。
 
@@ -70,4 +80,4 @@
 bash check.sh
 ~~~
 
-[逐模块审计](AuditEncounter.lean)覆盖 33 个本线证明模块，手写 206 条公开定理，连同编译器生成项共 335 个公开定理声明。只允许 `propext`、`Classical.choice`、`Quot.sound`。可直接导入 `EveryResponse`、`ThreeActualBeginnings`、`TheSameLiveScene` 或 `TheTwoOrders`，使用 `Composite.Ties.Return`。全量检验留待阶段末。
+[逐模块审计](AuditEncounter.lean)覆盖 68 个本线证明模块，手写 413 条公开定理，连同编译器生成项共 659 个公开定理声明。只允许 `propext`、`Classical.choice`、`Quot.sound`。可直接导入 `WithoutFreshness`、`EveryResponse`、`ThreeActualBeginnings`、`TheTwoOrders`、`AcrossTwoLives` 或 `OneLayerOut`，使用 `Composite.Ties.Return`。全量检验留待阶段末。
