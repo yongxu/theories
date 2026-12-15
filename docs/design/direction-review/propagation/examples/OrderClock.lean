@@ -40,8 +40,7 @@ theorem order_clock (coupling : κ ≠ 0) (i : x ∈ S.zone) (lit : q x ≠ 0)
     (line : ∃ c : ℝ, 0 < c ∧ z = c • C.matrix x v) :
     C.Calibrated g ↔ Checks C B ∧
       κ * stress g (B (C.atPoint x)) z z = 2*j * S.matter q x v v := by
-  obtain ⟨_,control⟩ := d.chronology i lit
-  have cones := order.four_cones p control.tight
+  have cones := order.four_cones p (S.tight m)
   have read (a : Checks C B) := (d.checks_energy h p cones law skew a i lit
     v z future unit unit' line).2.2
   constructor

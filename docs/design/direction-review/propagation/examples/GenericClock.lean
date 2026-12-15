@@ -1,9 +1,9 @@
 import SheetTime
+import EverySheet
 import OrderCone
 
-/-! For a lit solution on the entire expanding chart the global
-endpoint relation recovers each local future cone. Finite dimension is assumed. The equations fix the rank of the
-expanding part, and neither time orientation of the null pair is preferred. -/
+/-! On the entire expanding chart the endpoint relation recovers
+each local future cone. No light pulse or field law is required. -/
 namespace Radar.Optics
 noncomputable section
 open Filter Topology Set LinearMap Maxwell
@@ -18,24 +18,12 @@ variable (S : Sheet g)
 
 variable [FiniteDimensional ℝ V] (m : Potential)
 
-variable {q : (ℝ × V) → ℝ} {j Λ : ℝ} {S m}
-namespace Solution
-variable (d : S.Solution m q j Λ)
-include d
-
-theorem chronology (i : x ∈ S.zone) (lit : q x ≠ 0) :
-    ∃ τ, (S.frame m).TimeControl g τ := by
-  obtain ⟨_,_,_,M,_,_,_,_,a⟩ := d.forces i lit
-  exact ⟨_,S.time_control m M Λ a⟩
-
-theorem recover (i : x ∈ S.zone) (lit : q x ≠ 0) {y} (b : y ∈ S.zone) :
-    LocalFrame.endpointCone ((S.frame m).Reaches g) y =
-      {w | Future ((S.frame m).back y w)} := by
-  obtain ⟨_,u⟩ := d.chronology i lit
-  rw [u.tight.recover b]
+theorem recover (b : x ∈ S.zone) :
+    LocalFrame.endpointCone ((S.frame m).Reaches g) x =
+      {w | Future ((S.frame m).back x w)} := by
+  rw [(S.tight m).recover b]
   exact Set.ext fun _ => (S.frame m).causal_iff g _ _
 
-end Solution
 end Sheet
 end
 end Radar.Optics
