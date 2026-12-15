@@ -25,6 +25,9 @@ import SharedWindows
 import HiddenPairs
 import CompareObservers
 import AllReflections
+import SlabThreshold
+import HalfCharge
+import SlabProtocol
 
 run_cmd Audit.auditModules [
   `Ruler, `LightData, `ScaleConnection, `ScaleCurvature,
@@ -100,5 +103,9 @@ run_cmd Audit.auditModules [
   `TiltRead, `SheetReady, `QuadraticGap, `LaunchJet,
   `ScaledArrival, `RunningProbes, `ProbeSignal, `BounceTest,
   `SharedProbes, `RadarRatio, `VelocityEcho, `TiltWitness,
-  `EchoCost, `AllReflections
+  `EchoCost, `AllReflections, `SlabTime, `SlabPaths,
+  `SlabDrift, `SlabDynamics, `ProbeContinuation, `SlabUnique,
+  `SlabSeparation, `SlabCut, `SlabWindow, `SlabPhoton,
+  `LightBounce, `SlabEnd, `SlabArrival, `SlabReceipt,
+  `SlabVerdict, `SlabThreshold, `HalfCharge, `SlabProtocol
 ]
