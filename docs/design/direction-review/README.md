@@ -1,5 +1,7 @@
 # 一场变化怎样产生能理解并改变它的结构
 
+**[接手前先看原问](ROADMAP-2026-12-12.zh.md#whole) · [这一步还值得做吗？](../../../AGENTS.md#when-to-continue)**　[几次已经发生的改判](WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#return)里，有的该停，有的值得重查。下文按问题找证据，旧稿里的建议保留当时的判断。
+
 **[音乐与生生　两声相遇之后，下一声从哪里来？](music/README.zh.md)**　[Ren 的原问与两条路](music/DIALOGUE-2026-12-15.zh.md#two) · [无人撤去旧声时，弱声还能长大吗？](music/WITHOUT.zh.md#band) · [没有通过的隔代鼓点检验](music/WITHOUT.zh.md#drum) · [合奏停下以后，下一次由谁开始？](music/AFTER.zh.md) · [提早收音，哪一对留下的能量更多？](music/WAVES.zh.md#short) · [《Monk》的同一段琴音怎样有了两种起伏？](music/MUSICIANS.zh.md#score)
 
 **[学得越好，后来的人还越能学吗？](learning-history/TOGETHER.zh.md)**　[Ren 确认的学习主线](learning-history/DIALOGUE-2026-12-15.zh.md#confirmed) · [从机器学习回到学习本身](learning-history/README.zh.md) · [六次训练的中途与末次](learning-history/README.zh.md#xor) · [哪一句预告能保住四对人的机会？](learning-history/WHICH-QUESTION.zh.md#notice)

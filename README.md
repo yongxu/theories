@@ -4,7 +4,7 @@
 
 **[Alignment is our first priority today.](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md)** How can people and AI recognize when a successful practice is eroding the conditions that let life continue and new possibilities emerge? We want to [prove when a change of course is still possible](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#alignment) and when those who come later can correct the intervention itself.
 
-[一次变化，为谁留下了哪些还能走的路？](docs/design/direction-review/continuation/README.zh.md) · [研究入口与整图](docs/design/direction-review/README.md) · [开工与验收](docs/design/direction-review/ROADMAP-2026-12-12.zh.md) · [Earlier results by question](docs/design/direction-review/CONTINUITY.zh.md) · [Lean mathematics](formal/README.md) · [Wen](wen/bridges/README.md) · [Open Mirror](mirror/README.md) · [Experiments and defeats](empirical/TESTS.md)
+[一次变化，为谁留下了哪些还能走的路？](docs/design/direction-review/continuation/README.zh.md) · [研究入口与整图](docs/design/direction-review/README.md) · [何时继续，何时停下](AGENTS.md#when-to-continue) · [开工与验收](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#finish) · [Earlier results by question](docs/design/direction-review/CONTINUITY.zh.md) · [Lean mathematics](formal/README.md) · [Wen](wen/bridges/README.md) · [Open Mirror](mirror/README.md) · [Experiments and defeats](empirical/TESTS.md)
 
 [What can a restored roster hide?](docs/design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#test) Three repairs bring back the same participants. Only one leaves a way for a particular missing participant to return through locally available invitations. The proof turns on who supplies the next pairing.
 
