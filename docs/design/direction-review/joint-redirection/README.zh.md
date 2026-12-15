@@ -6,6 +6,8 @@
 
 这里采用一项可以质疑的约定。**只在原本能同时满足的请求将失去共同去路时介入。** 它适合检查一种具体的损失。让旧事终止常常也让新事开始。是继续、调整、让位，还是把另一项后果纳入关切，不能靠“旧事还能否继续”一个问题裁决。
 
+**当下两步都判断正确，后来的人还看得清吗？** [只换两次相遇的先后](WHO-CAN-STILL-SEE.zh.md)，[眼前都能做，走到底至少要看几层？](WHO-CAN-STILL-SEE.zh.md#how) [有钟也分不清的两种经历](WHO-CAN-STILL-SEE.zh.md#reason)。
+
 **一起回来后，谁还会消失？** [C 和 Y 回来，V 却必须消失再生](WHEN-THREE-RETURN.zh.md#choice)。[三者都见到了，此后稳妥吗？](WHEN-THREE-RETURN.zh.md#deadline) [哪一步仍由我们替 M 决定？](WHEN-THREE-RETURN.zh.md#given)
 
 **不给亲历者即时报告，谁会把事情收好？** [两处各看自己的记录，三次或四次](WHEN-TWO-CAN-ASK.zh.md#three)。[哪一处先来，决定了复原时证据是否还在](WHEN-TWO-CAN-ASK.zh.md#loss)。
