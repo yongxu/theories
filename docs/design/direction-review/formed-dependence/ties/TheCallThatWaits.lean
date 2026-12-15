@@ -41,7 +41,7 @@ theorem Pending.shadow (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
 theorem Pending.unmarked (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
     forward s (s.calls.erase e) f = (act s f).calls.erase e := by
   have y := (a.before h n).1
-  obtain ⟨k,_,_,p,_⟩ := a.2.2.2.2.1 f h.1 n
+  obtain ⟨_,_,_,p,_⟩ := a.2.2.2.2.1 f h.1 n
   have b : selective s (child f) ⊆ s.calls.erase e := by
     intro x z
     obtain ⟨u,v⟩ := pass_exact.mp z
@@ -55,7 +55,7 @@ theorem Pending.unmarked (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
       intro x u
       exact a.2.2.2.2.2.2.1 f (a.after h n).1.1 x (mem_union_left _ u)
     rw [g,union_eq_left.mpr b]
-  · simp only [a.2.2.1,filter_singleton,k,if_false,image_empty,ite_self,union_empty]
+  · simp only [a.no_release h.1 n,image_empty,ite_self,union_empty]
     exact erase_right_comm
 
 theorem Pending.stays (a : Pending s e t) (l : Script H) :

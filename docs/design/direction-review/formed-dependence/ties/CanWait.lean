@@ -3,15 +3,16 @@ import AnEarlyOpening
 
 /-! A birth which can be moved earlier past every intervening
 contact. The assumption is a finite incidence test on the present
-scene. It does not assert that the birth is ever scheduled. -/
+scene. The distinguished port t may have any number of companions.
+No schedule for the birth is assumed. -/
 namespace Composite.Ties
 open Finset
 variable {H : Type*} [Group H] [DecidableEq H] {s : Scene H} {e f : Call H} {t : Later H}
 
 def Pending (s : Scene H) (e : Call H) (t : Later H) :=
-  Ready s e ∧ child e ∉ s.here ∧ s.later = {t} ∧ touches t.1 e ∧
-  (∀ f ∈ s.calls, f ≠ e → ¬touches t.1 f ∧ ¬touches (child e) f ∧
-    ¬touches (child f) e ∧ child f ≠ child e ∧ child f ≠ t.2.2) ∧
+  Ready s e ∧ child e ∉ s.here ∧ t ∈ s.later ∧ (∀ u ∈ s.later, touches u.1 e) ∧
+  (∀ f ∈ s.calls, f ≠ e → (∀ u ∈ s.later, ¬touches u.1 f) ∧ ¬touches (child e) f ∧
+    ¬touches (child f) e ∧ child f ≠ child e ∧ ∀ u ∈ s.later, child f ≠ u.2.2) ∧
   Settling (born s e)
 
 instance (s : Scene H) (e : Call H) (t : Later H) : Decidable (Pending s e t) := by
@@ -34,24 +35,32 @@ theorem Pending.after (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
     exact a.2.2.2.2.2.2.2 f b.1 x (mem_insert_of_mem q) u v
   simp [joins,first]
 
+theorem Pending.no_release (a : Pending s e t) (h : f ∈ s.calls) (n : f ≠ e) :
+    s.later.filter (fun u => touches u.1 f) = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro u b
+  obtain ⟨p,g⟩ := mem_filter.mp b
+  exact (a.2.2.2.2.1 f h n).1 u p g
+
 theorem Pending.before (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
     (act s f).calls = (if child f ∈ s.here then s.calls else s.calls.erase f) ∧
-    (act s f).later = {t} ∧ Ready (act s f) e ∧ child e ∉ (act s f).here := by
-  obtain ⟨k,m,u,l,r⟩ := a.2.2.2.2.1 f h.1 n
+    (act s f).later = s.later ∧ Ready (act s f) e ∧ child e ∉ (act s f).here := by
+  obtain ⟨k,_,u,l,r⟩ := a.2.2.2.2.1 f h.1 n
   have y : ∀ g ∈ s.calls, ¬touches (child f) g := by
     intro g z
     by_cases d : g = e
     · exact d.symm ▸ u
     exact a.2.2.2.2.2.2.1 f (a.after h n).1.1 g (mem_union_left _ (mem_erase.mpr ⟨d,z⟩))
-  have z : t.1 ≠ child f := fun v => u (v ▸ a.2.2.2.1)
+  have z : ∀ w ∈ s.later, w.1 ≠ child f ∧ w.2.2 ≠ child f :=
+    fun w b => ⟨fun v => u (v ▸ a.2.2.2.1 w b),Ne.symm (r w b)⟩
   have z₁ : e.1 ≠ child f := fun v => u (.inl v)
   have z₂ : e.2 ≠ child f := fun v => u (.inr v)
   have p : (act s f).calls = (if child f ∈ s.here then s.calls else s.calls.erase f) ∧
-      (act s f).later = {t} := by
+      (act s f).later = s.later := by
     rw [act,if_pos h.2]
     split
-    · simp [cut,remove,(a.after h n).2,filter_true_of_mem y,a.2.2.1,z,Ne.symm r]
-    · simp [born,a.2.2.1,k,filter_singleton]
+    · simp [cut,remove,(a.after h n).2,filter_true_of_mem y,filter_true_of_mem z]
+    · simp [born,a.no_release h.1 n,filter_true_of_mem k]
   refine ⟨p.1,p.2,⟨?_,?_⟩,?_⟩
   · rw [p.1]
     split
@@ -75,19 +84,20 @@ theorem Pending.commute (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
     rw [v.2.2]
     change ((act s f).calls.erase e ∪ _) = _
     rw [b]
-    have d : f ≠ release (child e) t := by
+    have d : f ∉ (s.later.filter (fun t => touches t.1 e)).image (release (child e)) := by
       intro q
-      have x := (a.2.2.2.2.1 f h.1 n).2.1
-      apply x
-      rw [q]; unfold release place; split <;> simp [touches]
-    simp only [born,w,a.2.2.1,filter_singleton,a.2.2.2.1,if_true,image_singleton,
-      mem_insert,l,false_or]
+      obtain ⟨x,_,rfl⟩ := mem_image.mp q
+      apply (a.2.2.2.2.1 _ h.1 n).2.1
+      unfold release place; split <;> simp [touches]
+    simp only [born,w,mem_insert,l,false_or]
     ext x
-    split <;> simp only [mem_union,mem_singleton,mem_erase]
+    split <;> simp only [mem_union,mem_erase]
     grind
   have later : (born (act s f) e).later = (act (born s e) f).later := by
     rw [v.1]
-    simp [born,w,a.2.2.2.1,filter_singleton]
+    change (act s f).later.filter _ = ∅
+    rw [w]
+    exact a.2.2.2.2.2.1
   refine (scene_eq _ _).mpr ⟨?_,?_,?_,calls,later⟩
   all_goals
     rw [act,if_pos h.2,act,if_pos m.2]
@@ -99,8 +109,9 @@ theorem Pending.commute (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
 theorem Pending.pass (a : Pending s e t) (h : Ready s f) (n : f ≠ e) :
     Pending (act s f) e t := by
   obtain ⟨g,y,k,v⟩ := a.before h n
-  refine ⟨k,v,y,a.2.2.2.1,?_,?_⟩
+  refine ⟨k,v,y.symm ▸ a.2.2.1,by rw [y]; exact a.2.2.2.1,?_,?_⟩
   · intro r b
+    rw [y]
     apply a.2.2.2.2.1 r
     rw [g] at b
     split at b

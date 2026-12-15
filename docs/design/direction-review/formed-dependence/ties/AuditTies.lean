@@ -1,5 +1,5 @@
 import ProofAudit
-import BothCanReturn
+import WhichSurvives
 import WithholdingTheSecond
 import WholeComponent
 import OnceMore
@@ -15,5 +15,6 @@ run_cmd Audit.auditModules [
   `WholeComponent, `WhatTheReturnOpens, `OnceMore, `NoMoreJoins,
   `AllRemainingOrders, `CanWait, `OnlyTheFirstChoice, `TwoWaysToAnswer,
   `WhoCanComeBack, `TheCallThatWaits, `WithholdingTheSecond, `ShareOneChance,
-  `BothCanReturn
+  `BothCanReturn, `UntilItActs, `WheneverTheSecondActs, `OnlyTheAttachment,
+  `SamePast, `AnotherChance, `WhichSurvives
 ]

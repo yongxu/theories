@@ -58,7 +58,7 @@ done
 for dep in FromMeetings EachOffer SeparateRequests WhatWillForm FromTheLesson WhoWasIntroduced RecoveryWithoutAList WhenNothingStarts SharedPartner TwoEndings AWithdrawal WhenOrderMatters ThreeLosses; do
   check_proof "$lane/invitations" "$dep"
 done
-for name in LiveEnds EachEnd WhereItCameFrom OneLinkAway EveryChoice AChangeAtThePeer WhichEdge PassItOn LostParent KeptApart ActOnTheReport AnEarlyOpening PastIncidences TwoOrders AfterAnOpening RemainingEdges WhatJCanKnow WhenKLeaves TheWrongLoss FromEarlierEncounters TwoIncomingEdges DifferentParents OneRecipient ControllerAtTheFork TwoWithdrawals WhileItTravels AnotherHasActed WhoStillKnows WholeComponent WhatTheReturnOpens OnceMore NoMoreJoins AllRemainingOrders CanWait OnlyTheFirstChoice TwoWaysToAnswer WhoCanComeBack TheCallThatWaits WithholdingTheSecond ShareOneChance BothCanReturn AuditTies; do
+for name in LiveEnds EachEnd WhereItCameFrom OneLinkAway EveryChoice AChangeAtThePeer WhichEdge PassItOn LostParent KeptApart ActOnTheReport AnEarlyOpening PastIncidences TwoOrders AfterAnOpening RemainingEdges WhatJCanKnow WhenKLeaves TheWrongLoss FromEarlierEncounters TwoIncomingEdges DifferentParents OneRecipient ControllerAtTheFork TwoWithdrawals WhileItTravels AnotherHasActed WhoStillKnows WholeComponent WhatTheReturnOpens OnceMore NoMoreJoins AllRemainingOrders CanWait OnlyTheFirstChoice TwoWaysToAnswer WhoCanComeBack TheCallThatWaits WithholdingTheSecond ShareOneChance BothCanReturn UntilItActs WheneverTheSecondActs OnlyTheAttachment SamePast AnotherChance WhichSurvives AuditTies; do
   check_proof "$here" "$name"
 done
 grep 'checked .* named public theorems' "$work/AuditTies.log"
