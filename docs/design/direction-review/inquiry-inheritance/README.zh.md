@@ -2,6 +2,8 @@
 
 [保到 F 或多留给 G，哪几对改变了结果？](../WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#pairs) · [从旧账逐对复算](check_reserve_pairs.py)
 
+这里的「问」先限于给定材料、费用、选题或造分界的办法。具体选哪一项会随经历而变。**谁提出了要问的事？** [后来的一次反驳](../../../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#boundary)让我们收回了由成绩认定主动求证的推论。
+
 先看[1268361 的同一条前史](../../../../empirical/synthetic/inquiry-inheritance/feedback/README.zh.md)。两人各自训练。共同学习者收到两份程序，从带噪的共同经历中学出合用的算式。后人保留、撤掉、反用或从错误里提议新的区别。它在三次局部变化中依次找到了 40 个输入里的第 32、34、36 项。切点都是估计。最后一位只取来信与新证据，在 128 对从未用于选词的输入中分开了 115 对。超过了任何对每对输入都同答的办法所能达到的平均质量。
 
 **这件事很少发生。** [第四组](../../../../empirical/synthetic/inquiry-inheritance/renewal/README.zh.md)128 对里，4 对在互斥的几种后续分别通过原定纠错和两次新发现、收入再付复核。另给这 128 对各一次新后续，1 对还做到两路回本、保持路再发现与交接。给同样四个入选起点各重走 32 次，达到后一项的次数为 2、14、8、0。起点没有增加。终点所剩的资源已经再次减少。

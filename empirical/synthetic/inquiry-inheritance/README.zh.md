@@ -4,6 +4,8 @@
 
 [自己停用，仍让别人接去重查。](before-reserving/README.zh.md#learning) 42 对停用中，改寄原件让 10 对达到严格的重学与交接要求。一次成功的回信又会改变后来寄给谁什么。[逐笔例子](before-reserving/README.zh.md#one) · [原判和独立复验](before-reserving/README.zh.md#repeat) · [复核还要花谁的钱](before-reserving/README.zh.md#cost)
 
+[选题、用账与后来人的机会](before-reserving/asking/during/README.zh.md#boundary)　我们给的读法、当事人从经历里选出的分界、核查者事后能复算的事，各自到哪里为止？[先问一题的四项败绩](before-reserving/asking/README.zh.md#held) · [多挣一笔反而错过最后的机会](before-reserving/asking/during/README.zh.md#last)
+
 **把这 128 对的时间再向前推。** 三批使用的[期望收入上界](renewal/RETURN.zh.md)即使有完美概率也付不起两次新提议和交接。另给稳定的工作需求和有价的逐行反馈，[继续原来的人](feedback/README.zh.md)，各取第一个新后续。13 对开工，6 对净增，7 对净损。4 对能在两种后续中各自补回两户原款并通过复核，1 对还学出第三个区别，交给再下一位查。留出开门费仍可能削弱实做的能力。出资、提出新词和收到新词是不同角色。
 
 **改用连续读数与三结果测量。** [另一组 32 对](alignment/README.zh.md)各看一侧都分不出有无共同关系。对齐后，30 对增项并交接，涨价后降至 0 对。[用自己的读数先学结构](forms/README.zh.md)再找左右搭配，同样高价下有 26 对做到。另取 64 对，无输入噪声时 40 对做到。两组另给余额，未检验收入能否延续。

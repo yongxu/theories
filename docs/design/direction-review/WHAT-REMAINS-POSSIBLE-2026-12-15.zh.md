@@ -1,6 +1,6 @@
 # 名单恢复了，下一次相遇还可能吗？
 
-2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../COMMONS.md) · [同一段经历上的证明](#test) · [六个问题](#bounds) · [64 对记录](#pairs) · [下一次怎样推翻](#next)
+2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../COMMONS.md) · [同一段经历上的证明](#test) · [六个问题](#bounds) · [64 对记录](#pairs) · [回到原问](#next) · [我们在哪里转了题](#return)
 
 **只用现场已有或后来长出的呼叫，暂不要求启动标记。恰好三种办法能在下一步找回 X，恢复完全相同的名单。只有一种仍容许后来找回 z。** 如果每次都由我们安排谁跟谁相遇，无论试多久，光查每一步谁还在，都查不出差别。把同一份要求拿到现场，让它在有相应呼叫时才能执行，两步就看得出来。
 
@@ -70,7 +70,7 @@
 这张交叉表是事后复算，沿用[原判分](../../../empirical/synthetic/inquiry-inheritance/room/grade.py#L190)，保留原先 R2 的失败。没有重新训练或另取样本。从仓库根运行 `python3 -B -O docs/design/direction-review/inquiry-inheritance/check_reserve_pairs.py` 可[列出变化的每一对](inquiry-inheritance/check_reserve_pairs.py)。
 
 <a id="next"></a>
-## 下一次，怎样让判断有机会被推翻？
+## 交接以后，原来的判断经得住什么？
 
 Ren 确认了下一阶段的原问。
 
@@ -78,7 +78,7 @@ Ren 确认了下一阶段的原问。
 
 最早的问题是，多留之前能不能分清那 5 对与 18 对？[同一批账的反查](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#bound)改变了问法。新增的 5 次开工全是恒零。若始终问 G 能不能用对，64 对中有 16 对即使知道完整过去，未来才取得的读数仍能让两个办法各有独胜的后续。只在这两个办法之间选，无法保证永远选中事后较好的那个。到批中再依据已实现的收入改下一行，就有别的路。
 
-**一次改对，怎样影响下一批人？** [第 1275109 对](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#one)里，E 从自己买到的材料里发现了新差别，G 靠它通过，寄回实得。只换掉这一次交给 F 的内容，其他训练经历照旧，下一批 33 对的寄法就会改变。保留原来的成功，相对这次替换，下一位复核者 H 新增 3 对通过，失去 6 对。[另取起点的复验](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#repeat)发现，用回款区分寄法可以略微提高 G 的平均成绩。交接者手里仍然没有 H 的账。
+**一次改对，怎样影响下一批人？** [第 1275109 对](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#one)里，E 在给定的造分界办法中，用自己买到的材料选出新的分界，G 靠它通过，寄回实得。只换掉这一次交给 F 的内容，其他训练经历照旧，下一批 33 对的寄法就会改变。保留原来的成功，相对这次替换，下一位复核者 H 新增 3 对通过，失去 6 对。[另取起点的复验](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#repeat)发现，用回款区分寄法可以略微提高 G 的平均成绩。交接者手里仍然没有 H 的账。
 
 <a id="same-letter"></a>
 ### 拿一封送到的信考一考我们
@@ -87,13 +87,27 @@ Ren 确认了下一阶段的原问。
 
 [把 H 买到的第二个符号翻转](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#silence)，一次保留，一次停用。报告说的是 G。再查另一种寄法，两次都报零。即使把两种寄法各自的 G 回款都给核查者，仍分不出改寄原件有没有帮 H 通过。同价改报 H 的实得，能分开这一对。若提议让 H 用完钱再汇报，先查[谁仍能保证寄出](../../../empirical/synthetic/inquiry-inheritance/before-reserving/README.zh.md#cost)。若 H 根本没能开工、拒绝参与、或者主动报告无人受理，另需相应的证据。不能用一个零填平这些处境。
 
-下一步我建议把**同一条来信能否让人及时纠正造成问题的做法**交给几项已经在做的研究共同检验。
+<a id="return"></a>
+### 我们在哪里转了题？
 
-| 从哪里接 | 用什么质疑这一封信 | 什么结果会让我们改口 |
-|---|---|---|
-| [学习的形成和保留](learning-history/README.zh.md#next) | 隐去站点提示，保留当时可买的材料。让固定寄法和从空记录学起的办法付同样的代价 | 换个固定办法就同样好，便不能靠成绩说明当事人已经认出影响 |
-| [谁能相遇、能否拒绝](flourishing/README.zh.md#online) | 让受影响者自己决定是否答复。查哪一次改路能让对方说得上话，又挤掉了谁 | 若必须另一位让路，单给收件者更多资料仍不够 |
-| [留下的痕迹和接手的动作](organizing-action/REUSE.md#cost) | 限定新消息何时到、何时能清掉旧迹。把外面替人报时的动作也列进来 | 即使完整留下旧读数也来不及改变动作时，先查是否要挪动一次行动 |
-| [我们交出的解释](TRUTH-DIALOGUE-2026-12-12.zh.md#destination) | 让接手者先看实际可见记录，自己提出另一种解释，再看原账和判分 | 如果只凭题面就能猜到答案，或反例回不到原文，这项交接仍没有检验解释的作用 |
+原想问，交接者能否逐渐看出自己使后来者失去了什么，趁还有选择改变做法。我们让交接者从回款学着选第一题。[四项预期全没过](../../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/README.zh.md#held)。接着，工作中一笔小额参与确实让人听到了静候时听不到的消息。可[只把最初的偏好稍稍挪向任一方](../../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#boundary)，逐个起点的成败就和专门求证一样。到这里，再去争哪种记忆更能预报下一笔，已经换了问题。
 
-这些材料不共用时钟、试验单位或可行动作。最有用的交接是带着一个能推翻原话的例子回来。下一位据此改了哪一次选择，还有谁能反过来纠正这次改动，留在原证据旁。
+**哪一处改变了我们对原问的理解？** 同一时刻的两种行动，可以带来同样的消息，却留下不同的选择。[第 1315366 对](../../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#last)的前 246 笔完全相同。第 247 笔两种承担都挣了钱，都读出负号。少做的那条路，即使余下每笔全赢也凑不齐另一笔固定费。多做的那条路，接下来九笔也全赢，最后恰好付得起，付后却连第一笔都无力做。若这一笔反号，多做损失更大。另有一条从第 135 笔改走的路，在第 252 笔才攒够钱。审阅者指出，即使预先知道全部结果也可能有这种先后。不能借此断言等待证据造成了损失。
+
+| 原来的推论 | 另一个工作怎样使它站不住 |
+|---|---|
+| 行动对了，便认出了原因 | [相遇的 778 种沉默](participation/README.zh.md#meeting)里，只问意向也给出完全相同的改路决定。谁有权拒绝，仍须听谁的答复。 |
+| 缺的是更好的预告 | [第 45 号](learning-history/WHICH-QUESTION.zh.md#notice)里，限一人改路时，哪一个是非问题有用取决于谁可改。若两组各有一人愿意改变安排，有一条固定环不听预告也能保住四对各自见面的可能。 |
+| 现在留下的都做得成，原来的机会就还在 | [同一批请求](learning-history/WHICH-QUESTION.zh.md#selection)只改排班，就能把难办的请求挡在门外。应带着[原来要保留的机会](learning-renewal/LATER-CHOICE.zh.md#criterion)去问哪一件还有人做得到。 |
+| 记录足够，后来者就能改 | [写作留下的痕迹](organizing-action/REUSE.md#cost)要追到接手者在哪一拍能用。即使能读清原因，还得有[同一记录下都可行的选择](../../../formal/Dao/Core/Observation.lean#L812)，并能在失去机会以前选到。 |
+
+这些例子有各自的前提，不合算一个胜率。换做法会换掉遇到的人时，原路问过每一个问题也未必能重建另一条路。[同答判据和两个反例](../../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#boundary)说清了这一点。
+
+**我们自己也在这件事里。** 一位只看到前 134 笔的读者提出按两类经历分别重查。我把他的办法安到空账上，拿走了让它能开始的条件。另一位读者指出这一点，我们[恢复那段前史，改了对原提议的评价](../../../empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md#rethink)。这次 Ren 问继续预测究竟能辨明什么，我们停掉了原拟的下一轮。谁提出异议、哪次决定被改变，在这里有迹可查。还没有证据说这套分工能自己发现下一次偏离。
+
+两次可核对的改动说明，这件事就在我们手里。
+
+- [学习研究的损失数](../../../empirical/synthetic/learning-opportunities/reopen/README.zh.md#correction)沿用了起初答错时的计分法，把改选后仍成功的 14,295 次记成损失。回到原来成功的那批，逐一比较改前和改后，实际失去的是另外 15,334 次。主检验只准重开失败的题，原判不受影响。
+- [参与研究的第 370 号](participation/CORRECTION.zh.md#second)在复核花了 129 的地方受损。后来办法只在花了 33 的地方生效。即使那里次次改对，也碰不到原处的损害。这条线据此[停止沿这项预测继续迭代](participation/README.zh.md)，保留它在第 356 号另有用处的证据。
+
+原问留在这里。若有人说一种安排损害了他继续追问或改变办法的机会，先保留他提出的原问题和原有选择。让提出修正的人回到那一次实际决定，指出他凭当时能知道的事、能动用的资源可以做什么，改动是否真会触及受损的那一步。若只在另一批人的成绩上生效，这一处仍待解决。
