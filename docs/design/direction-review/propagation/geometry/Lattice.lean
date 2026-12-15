@@ -10,13 +10,16 @@ Euclidean spaces of different dimensions, spanning each. -/
 namespace Relay.Lattice
 noncomputable section
 open Set
-abbrev Sites := Fin 4 → ℤ
+abbrev Grid (n : ℕ) := Fin n → ℤ
+abbrev Sites := Grid 4
 abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
-def four : Sites →+ E 4 where
+def grid (n : ℕ) : Grid n →+ E n where
   toFun x := WithLp.toLp 2 (fun i => (x i : ℝ))
   map_zero' := by ext; simp
   map_add' x y := by ext; simp
+
+abbrev four := grid 4
 
 def three : Sites →+ E 3 where
   toFun x := WithLp.toLp 2 (fun i : Fin 3 =>
@@ -27,11 +30,13 @@ def three : Sites →+ E 3 where
     by_cases h : i = 0 <;> simp [h]
     ring
 
-theorem distinct_four : Function.Injective four := by
+theorem distinct_grid (n : ℕ) : Function.Injective (grid n) := by
   intro x y h
   funext i
-  have e : (x i:ℝ) = (y i:ℝ) := congrArg (fun z : E 4 => z i) h
+  have e : (x i:ℝ) = (y i:ℝ) := congrArg (fun z : E n => z i) h
   exact_mod_cast e
+
+theorem distinct_four : Function.Injective four := distinct_grid 4
 
 theorem distinct_three : Function.Injective three := by
   intro x y h
@@ -51,7 +56,7 @@ theorem distinct_three : Function.Injective three := by
   · simpa [three] using congrArg (fun z : E 3 => z 2) h
   · exact last
 
-theorem generate {n : ℕ} (a : Sites →+ E n)
+theorem generate {G : Type*} [AddCommGroup G] {n : ℕ} (a : G →+ E n)
     (h : ∀ i, ∃ x, a x = EuclideanSpace.single i 1) :
     Submodule.span ℝ (range a) = ⊤ := by
   let b := EuclideanSpace.basisFun (Fin n) ℝ
@@ -62,12 +67,14 @@ theorem generate {n : ℕ} (a : Sites →+ E n)
   rw [show b i = EuclideanSpace.single i 1 from EuclideanSpace.basisFun_apply _ _ _]
   exact h i
 
-theorem full_four : Submodule.span ℝ (range four) = ⊤ := by
+theorem full_grid (n : ℕ) : Submodule.span ℝ (range (grid n)) = ⊤ := by
   apply generate
   intro i
   refine ⟨Pi.single i 1,?_⟩
   ext j
-  by_cases d : j = i <;> simp [four,Pi.single_apply,d]
+  by_cases d : j = i <;> simp [grid,Pi.single_apply,d]
+
+theorem full_four : Submodule.span ℝ (range four) = ⊤ := full_grid 4
 
 theorem full_three : Submodule.span ℝ (range three) = ⊤ := by
   apply generate
@@ -77,14 +84,16 @@ theorem full_three : Submodule.span ℝ (range three) = ⊤ := by
   have n : (3:Fin 4) ≠ i.castSucc := by fin_cases i <;> decide
   by_cases d : j = i <;> simp [three,Pi.single_apply,n,d]
 
-theorem bounded (n : ℕ) : {x : Sites | ‖four x‖ ≤ n}.Finite := by
-  apply (Set.finite_Icc (fun _ : Fin 4 => -(n:ℤ)) (fun _ => (n:ℤ))).subset
+theorem bounded_grid (m n : ℕ) : {x : Grid m | ‖grid m x‖ ≤ n}.Finite := by
+  apply (Set.finite_Icc (fun _ : Fin m => -(n:ℤ)) (fun _ => (n:ℤ))).subset
   intro x p
-  have step (i : Fin 4) : -(n:ℤ) ≤ x i ∧ x i ≤ (n:ℤ) := by
-    have h : ‖(x i:ℝ)‖ ≤ n := ((four x).norm_apply_le i).trans p
+  have step (i : Fin m) : -(n:ℤ) ≤ x i ∧ x i ≤ (n:ℤ) := by
+    have h : ‖(x i:ℝ)‖ ≤ n := ((grid m x).norm_apply_le i).trans p
     rw [Real.norm_eq_abs,abs_le] at h
     exact_mod_cast h
   exact ⟨fun i => (step i).1,fun i => (step i).2⟩
+
+theorem bounded (n : ℕ) : {x : Sites | ‖four x‖ ≤ n}.Finite := bounded_grid 4 n
 
 end
 end Relay.Lattice

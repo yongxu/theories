@@ -17,6 +17,17 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 def Future (z : ℝ × V) := ‖z.2‖ ≤ z.1
 
+theorem Future.mix {α β : ℝ} (ha : 0 ≤ α) (hb : 0 ≤ β) {x y : ℝ × V} (i : Future x) (j : Future y) :
+    Future (α • x + β • y) := by
+  change ‖α • x.2 + β • y.2‖ ≤ α*x.1+β*y.1
+  apply (norm_add_le _ _).trans
+  rw [norm_smul,norm_smul,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_nonneg ha,abs_of_nonneg hb]
+  exact add_le_add (mul_le_mul_of_nonneg_left i ha) (mul_le_mul_of_nonneg_left j hb)
+
+theorem Future.stretch {α : ℝ} (ha : 0 ≤ α) {x : ℝ × V} (i : Future x) :
+    Future (α • x) := by
+  simpa using (Future.mix ha (show (0:ℝ) ≤ 0 from le_rfl) i i)
+
 structure Chart (V : Type*) [NormedAddCommGroup V] where
   act : (ℝ × V) →+ (ℝ × V)
   moves : ∀ z, Future z → Future (act z)

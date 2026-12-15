@@ -1,0 +1,61 @@
+# 从因果先后到四维时空，中间还差什么？
+
+2026-12-15 · [研究入口](../README.md) · [因果次序](../CAUSAL-UNFOLDING-2026-12-14.zh.md#ren) · [往返怎样形成新的作用](../formed-dependence/return/README.zh.md)
+
+**为什么一件事能改变另一件事，就要受一个时间、三个空间方向上的光锥约束？这条约束又为什么要随物质改变？**
+
+我们还推不出这种必然性。已经能让几种解释在同一份记录上相遇，再看哪些读数让它们不得不同答，哪些让它们分开。先看一个可以自己推算的例子。
+
+<a id="look"></a>
+## 保留因果先后，改了钟尺，什么时候读得出来？
+
+取平直形式 $G$，取光坐标 $u=t-x$。在 $|u|<1$ 内分别用 $(1-u)^2G$ 和 $(1+u)^2G$。两边可达关系一样，光的路线一样，还有同一束无源电磁场。物质的应力、引力的耦合与宇宙项都已纳入方程。在 $u=0$，连钟尺和 Ricci 张量都相同。
+
+现在让一个人在这里松手，自由下落。第一眼两边的能量密度都是 $1$。再过一小段正的固有时，一边升，一边降。在这个例子的单位中，两种预测是
+
+$$E_+(\tau)=(1-3\tau)^{-2},\qquad E_-(\tau)=(1+3\tau)^{-2}.$$
+
+**有用的是同一只钟前后两次读数的关系。** 改坐标时，把钟、初速和场一同带过去，读数每次都相同。固定的正单位换算也改变不了升降。第二次实验不靠我们替他指定同一个坐标终点。见[实际自由落体与读数](examples/RADIATION.zh.md#pair)、[换图](charts/README.zh.md)和[哪类解中两次足够](examples/RADIATION.zh.md#scope)。这个判据没有给出任意时空的重建。
+
+拿走电磁场，只留下可以发信和回信的两台装置，见[三次回声](echoes/README.zh.md#single)。再拿走共同惯性图的条件，一种平直但可绕行的时空能把九次读数全部仿出来。它还预言了[一条不用转发便能回来的光路](winding/README.zh.md#control)。
+
+<a id="history"></a>
+## 旧证明选出的四维
+
+切仓前的 `FourDimAndSyntheticTCD.lean` 有一个明确的结论 `spacetime_4d_unique_viable_gravity_dimension`。已按 $D=d+1$ 数维，取给定的中心势、正的引力参数与半径，并在圆轨道平衡点比较。Weyl 分量计数为正，加上有效势的二阶导严格为正，合起来恰好选出 $d=3$。第一条看代数自由度，第二条看这个势在平衡点附近的形状。计数本身不保证真实的引力波，因果次序也没有要求任何一个轨道必须稳定。
+
+可在仓库根目录读回原式。`archive/v1-final` 指向切仓前的 `51a1415c6735`，本次重读了源码与综合审阅，未重跑旧实验。
+
+```sh
+git show archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean | sed -n '885,1017p'
+git show archive/v1-final:theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md
+```
+
+这里换一个能早些接上本仓库的问题。人在实际传递、保留和接续使用一条记录时，哪些能力本身就对维数有要求？这些能力是从前一段得来的，还是实验者另给的？
+
+<a id="steps"></a>
+## 一段一段查
+
+1. **变化怎样传过去？** [往返轮次](PULSE.zh.md)里，极远处的一处许可变化能在很少几轮后留下可辨的本地差别。每轮重算已有响应，已经把上次形成的远距离通道拿来使用。把每个往返展开成实际传递，深度就变了。[传递一位](relay/README.zh.md)还要求同一操作在所有容许背景下都可靠。存在影响、能传话、有统一限速是三件事。
+2. **什么时候出现光锥？** 在可平移、能串接的协议中，用长期送达时间量位移。三角往返互易能消去对时差。要让边界服从内积，须有足够多可以向两侧微调的读法。[传播与量法](geometry/README.zh.md)证明了一个充要条件。[钟与光线](gravity/README.zh.md)再从校准取出 Lorentz 型。这里已经用一列可比较的步数来计时。
+3. **同一个锥够不够安排一场实验？** [点名接收者](targets/README.zh.md)要比送到附近更强。即使逐对可靠传位的全部期限都一致，[同一场实验里的六次传递](targets/README.zh.md#joint)仍能失败。已给定的日历可用来检验能否按表运行，钟如何产生这份表还缺解释。
+4. **什么能力会选出四维？** [交接一条方向](dimension/README.zh.md)时，两人只认得同一根有向轴，其他刻度丢失。关于转动的非平凡区别能否在任意后续操作下保留，恰能分出三个空间方向。另一路直接看[无源电磁场](optics/FIELD.zh.md)及[两次闪光](optics/RADIAL.zh.md)。要核验真实开放的操作、场的种类与横向展开方式。[有限期限实验](network/README.zh.md)甚至可以在空间维数相异的两套可逆介质中完全同答。
+5. **为什么引力服从 Einstein 方程？** 先给一片光滑区域与可微标架。[曲率](curvature/README.zh.md)从标架求出无挠度量联络、曲率与收缩 Bianchi 恒等式。[局部光束](optics/README.zh.md)从初值发出，面积的二阶变化读出光向 Ricci 收缩。四维下，逐点九个特定光方向的热量与面积平衡，连同对称源的守恒，恰对应带一个常数项的 Einstein 方程。**平衡律仍是另加的物理条件。** 全部光向读数看不见的部分，见[真空对照](examples/README.zh.md)。
+
+这几段有交汇，也有空隙。离散实验中手选一份光滑解作时间表，能核对它是否可实现，仍没有说明过程为什么会产生那套解。要推进因果到引力的原问，最要紧的是让同一批实际相互作用给出可校准的局部钟，说明这些钟怎样传递、受影响，又怎样决定下一次传播。
+
+<a id="check"></a>
+## 核验
+
+这些是随研究保存的独立 Lean 文件。物理实验是数学模型的预测和反例，未采集现实数据。`check.py` 在临时目录逐个编译所选部分与本仓库依赖，使用 `formal/` 固定的 Lean 和 Mathlib。每组的 `Audit*.lean` 使用[声明检查](../ProofAudit.lean)核对声明及公理依赖。检查不会判定把前提用于现实是否合适。
+
+在本目录可先查看依赖表，再选所关心的部分。`--only` 可以重复，省略才会检查本目录下全部部分。一次只启动一个 Lean 编译进程。
+
+```sh
+python3 -B check.py --plan --only targets
+python3 -B check.py --only targets
+```
+
+其余入口为 `pulse`、`relay`、`geometry`、`network`、`dimension`、`gravity`、`curvature`、`charts`、`optics`、`examples`、`echoes`、`winding`。
+
+*Initial contributors / 初版贡献者 · Ren & AI collaborators*

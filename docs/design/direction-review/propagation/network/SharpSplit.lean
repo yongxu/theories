@@ -11,13 +11,16 @@ namespace Relay.TrackPlan
 noncomputable section
 open Lattice Radar Set
 
-def Shape (D : TrackPlan Sites) (n : ℕ) (a : Sites →+ E n) :=
+section
+variable {G : Type*} [AddCommGroup G]
+
+def Shape (D : TrackPlan G) (n : ℕ) (a : G →+ E n) :=
   ∃ h : Function.Surjective D.jump,
     let M := D.medium h
     M.clock.Separated ∧ M.clock.LocallyFinite ∧
     (∀ (w : List Key) x, D.play w.reverse (D.play w x) = x) ∧
-    (∀ i, ∃ t : Finset (Site Sites), t.card ≤ 5 ∧ ∀ j,
-      ((survey Sites).Direct D.controls i j ∨ (survey Sites).Direct D.controls j i) → j ∈ t) ∧
+    (∀ i, ∃ t : Finset (Site G), t.card ≤ 5 ∧ ∀ j,
+      ((survey G).Direct D.controls i j ∨ (survey G).Direct D.controls j i) → j ∈ t) ∧
     Function.Injective a ∧ Submodule.span ℝ (range a) = ⊤ ∧
     D.Fits a ∧ (∀ d i, ‖D.location a (D.swap d i) - D.location a i‖ ≤ 1) ∧
     (∀ x, M.clock.rate x = ‖a x‖) ∧ M.clock.gauge.Reciprocal ∧
@@ -25,7 +28,7 @@ def Shape (D : TrackPlan Sites) (n : ℕ) (a : Sites →+ E n) :=
     (∀ t v, M.EventuallyCovers a t v ↔ ‖v‖ ≤ t) ∧
     Module.finrank ℝ M.clock.gauge.build.carrier = n
 
-theorem Catalog.shape (C : Catalog Sites) {n : ℕ} (a : Sites →+ E n)
+theorem Catalog.shape (C : Catalog G) {n : ℕ} (a : G →+ E n)
     (inj : Function.Injective a) (full : Submodule.span ℝ (range a) = ⊤)
     (q : ℕ → ℕ) (m : ℕ) : (C.layout a q m).Shape n a := by
   let M := C.lab a q m
@@ -41,6 +44,8 @@ theorem Catalog.shape (C : Catalog Sites) {n : ℕ} (a : Sites →+ E n)
   obtain ⟨F,_⟩ := rigid model.position a model.generating full
     (fun x => (model.measured x).trans (size x).symm)
   exact F.toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
+
+end
 
 def SameData (D H : TrackPlan Sites) (F : Finset Sites) (N : ℕ) :=
   ∃ (a : Function.Surjective D.jump) (b : Function.Surjective H.jump),

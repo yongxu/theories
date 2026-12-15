@@ -96,6 +96,8 @@ $$
 
 两边的一阶变化本来都为零。任意一列从过去趋于零的采样，只要上式归一化差趋于零，就得到 $r=(\tau\eta)^{-1}T_{kk}(0)$，反之亦然。下两节分别从[相邻光线场](../curvature/README.zh.md)与[局部初值](../optics/README.zh.md)求出 $r$。流量律、温度、熵以及平衡的物理成立范围仍各自要解释。常数的数值没有从因果序推出。
 
+在[一类平面辐射解](../examples/RADIATION.zh.md#third)中，若还要从读数认出耦合，多取一次中间读数就够。
+
 [核验入口](../README.zh.md#check) · [声明检查](AuditGravity.lean)
 
 *Initial contributors / 初版贡献者 · Ren & AI collaborators*
