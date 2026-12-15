@@ -1,0 +1,4037 @@
+{
+  "tests": {
+    "O1": true,
+    "O2": false,
+    "O3": false,
+    "O4": false
+  },
+  "ledger_sha256": "a9853ea554957348579a4386d59b5d0714be91e2e32c081605fa87a93bf55856",
+  "totals": {
+    "bits": {
+      "live": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1066,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 662,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2480,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1727,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 944,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 3731,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "shuffle": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 606,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 331,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1689,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1177,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 652,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2889,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "late": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 429,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1929,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 631,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2813,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "rotate": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 754,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 2254,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1102,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 3284,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        }
+      },
+      "first": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1108,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1163,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 3023,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1732,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1672,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 4464,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        }
+      },
+      "versus": {
+        "shuffle": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 692,
+              "gain": 460,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 897,
+              "gain": 331,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1589,
+              "gain": 791,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 762,
+              "gain": 550,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 768,
+              "gain": 292,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1530,
+              "gain": 842,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          }
+        },
+        "late": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 771,
+              "gain": 330,
+              "loss": 12,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 840,
+              "gain": 233,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1611,
+              "gain": 563,
+              "loss": 12,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 849,
+              "gain": 605,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 892,
+              "gain": 313,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1741,
+              "gain": 918,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 828,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 824,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1652,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          }
+        },
+        "rotate": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 771,
+              "gain": 330,
+              "loss": 12,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 840,
+              "gain": 233,
+              "loss": 325,
+              "lost_measure": 979,
+              "lost_found": 325
+            },
+            "all": {
+              "changed": 1611,
+              "gain": 563,
+              "loss": 337,
+              "lost_measure": 979,
+              "lost_found": 325
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 849,
+              "gain": 605,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 892,
+              "gain": 313,
+              "loss": 471,
+              "lost_measure": 979,
+              "lost_found": 471
+            },
+            "all": {
+              "changed": 1741,
+              "gain": 918,
+              "loss": 471,
+              "lost_measure": 979,
+              "lost_found": 471
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 828,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 824,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1652,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            }
+          }
+        },
+        "first": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 432,
+              "gain": 0,
+              "loss": 42,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 381,
+              "gain": 0,
+              "loss": 501,
+              "lost_measure": 979,
+              "lost_found": 497
+            },
+            "all": {
+              "changed": 813,
+              "gain": 0,
+              "loss": 543,
+              "lost_measure": 979,
+              "lost_found": 497
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 163,
+              "gain": 0,
+              "loss": 5,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 236,
+              "gain": 0,
+              "loss": 728,
+              "lost_measure": 979,
+              "lost_found": 728
+            },
+            "all": {
+              "changed": 399,
+              "gain": 0,
+              "loss": 733,
+              "lost_measure": 979,
+              "lost_found": 728
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1223,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1230,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 2453,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            }
+          }
+        }
+      },
+      "common": {
+        "rotate": {
+          "start": {
+            "found": 2505
+          },
+          "middle": {
+            "found": 2672
+          },
+          "end": {
+            "found": 2645
+          },
+          "all": {
+            "found": 7822
+          }
+        },
+        "late": {
+          "start": {
+            "found": 2505
+          },
+          "middle": {
+            "found": 2672
+          },
+          "end": {
+            "found": 1506
+          },
+          "all": {
+            "found": 6683
+          }
+        }
+      }
+    },
+    "raw": {
+      "live": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 775,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 446,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1973,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1274,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 692,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 3026,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "shuffle": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 518,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 275,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1545,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1168,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 625,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2853,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "late": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 429,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1929,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 631,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2813,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "rotate": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 754,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 2254,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1102,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 3284,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        }
+      },
+      "first": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1108,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1163,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 3023,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1732,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1672,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 4464,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        }
+      },
+      "versus": {
+        "shuffle": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1171,
+              "gain": 278,
+              "loss": 21,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1224,
+              "gain": 189,
+              "loss": 18,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 2395,
+              "gain": 467,
+              "loss": 39,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 769,
+              "gain": 215,
+              "loss": 109,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 814,
+              "gain": 137,
+              "loss": 70,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1583,
+              "gain": 352,
+              "loss": 179,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          }
+        },
+        "late": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1268,
+              "gain": 195,
+              "loss": 168,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1259,
+              "gain": 126,
+              "loss": 109,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 2527,
+              "gain": 321,
+              "loss": 277,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1348,
+              "gain": 380,
+              "loss": 228,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1335,
+              "gain": 192,
+              "loss": 131,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 2683,
+              "gain": 572,
+              "loss": 359,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1211,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1244,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 2455,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          }
+        },
+        "rotate": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1268,
+              "gain": 195,
+              "loss": 168,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1259,
+              "gain": 126,
+              "loss": 434,
+              "lost_measure": 979,
+              "lost_found": 325
+            },
+            "all": {
+              "changed": 2527,
+              "gain": 321,
+              "loss": 602,
+              "lost_measure": 979,
+              "lost_found": 325
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1348,
+              "gain": 380,
+              "loss": 228,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1335,
+              "gain": 192,
+              "loss": 602,
+              "lost_measure": 979,
+              "lost_found": 471
+            },
+            "all": {
+              "changed": 2683,
+              "gain": 572,
+              "loss": 830,
+              "lost_measure": 979,
+              "lost_found": 471
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1211,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1244,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 2455,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            }
+          }
+        },
+        "first": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1235,
+              "gain": 0,
+              "loss": 333,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1248,
+              "gain": 0,
+              "loss": 717,
+              "lost_measure": 979,
+              "lost_found": 497
+            },
+            "all": {
+              "changed": 2483,
+              "gain": 0,
+              "loss": 1050,
+              "lost_measure": 979,
+              "lost_found": 497
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1176,
+              "gain": 0,
+              "loss": 458,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1163,
+              "gain": 0,
+              "loss": 980,
+              "lost_measure": 979,
+              "lost_found": 728
+            },
+            "all": {
+              "changed": 2339,
+              "gain": 0,
+              "loss": 1438,
+              "lost_measure": 979,
+              "lost_found": 728
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 1588,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 1612,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 3200,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            }
+          }
+        }
+      },
+      "common": {
+        "rotate": {
+          "start": {
+            "found": 2505
+          },
+          "middle": {
+            "found": 2672
+          },
+          "end": {
+            "found": 2645
+          },
+          "all": {
+            "found": 7822
+          }
+        },
+        "late": {
+          "start": {
+            "found": 2505
+          },
+          "middle": {
+            "found": 2672
+          },
+          "end": {
+            "found": 1506
+          },
+          "all": {
+            "found": 6683
+          }
+        }
+      }
+    },
+    "residue": {
+      "live": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 429,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1929,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 631,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2813,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "shuffle": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 429,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1929,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 631,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2813,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "late": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 429,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 1929,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 631,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 2813,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 2234,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 296,
+            "arrived": 1938
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 1267,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 5621,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 4354,
+            "short": 0,
+            "lost": 952,
+            "empty": 979,
+            "local": 1267,
+            "broke": 0,
+            "lost_reply": 572,
+            "arrived": 3782
+          }
+        }
+      },
+      "rotate": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 748,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 754,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 2254,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1122,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1102,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 3284,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 0,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 2120,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 0,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 6600,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          }
+        }
+      },
+      "first": {
+        "P": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 752,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1108,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1163,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 3023,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        },
+        "O": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 1060,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 1732,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 1672,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 4464,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        },
+        "Z": {
+          "start": {
+            "requests": 2432,
+            "eligible": 2432,
+            "measured": 2120,
+            "found": 0,
+            "dispatch": 2432,
+            "postage": 2120,
+            "short": 0,
+            "lost": 312,
+            "empty": 0,
+            "local": 0,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          },
+          "middle": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2234,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 326,
+            "empty": 0,
+            "local": 2234,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "end": {
+            "requests": 2560,
+            "eligible": 2560,
+            "measured": 2246,
+            "found": 0,
+            "dispatch": 2560,
+            "postage": 0,
+            "short": 0,
+            "lost": 314,
+            "empty": 0,
+            "local": 2246,
+            "broke": 0,
+            "lost_reply": 0,
+            "arrived": 0
+          },
+          "all": {
+            "requests": 7552,
+            "eligible": 7552,
+            "measured": 6600,
+            "found": 0,
+            "dispatch": 7552,
+            "postage": 2120,
+            "short": 0,
+            "lost": 952,
+            "empty": 0,
+            "local": 4480,
+            "broke": 0,
+            "lost_reply": 276,
+            "arrived": 1844
+          }
+        }
+      },
+      "versus": {
+        "shuffle": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          }
+        },
+        "late": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            }
+          }
+        },
+        "rotate": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 325,
+              "lost_measure": 979,
+              "lost_found": 325
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 325,
+              "lost_measure": 979,
+              "lost_found": 325
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 471,
+              "lost_measure": 979,
+              "lost_found": 471
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 471,
+              "lost_measure": 979,
+              "lost_found": 471
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            }
+          }
+        },
+        "first": {
+          "P": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 409,
+              "gain": 0,
+              "loss": 360,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 471,
+              "gain": 0,
+              "loss": 734,
+              "lost_measure": 979,
+              "lost_found": 497
+            },
+            "all": {
+              "changed": 880,
+              "gain": 0,
+              "loss": 1094,
+              "lost_measure": 979,
+              "lost_found": 497
+            }
+          },
+          "O": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 696,
+              "gain": 0,
+              "loss": 610,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 656,
+              "gain": 0,
+              "loss": 1041,
+              "lost_measure": 979,
+              "lost_found": 728
+            },
+            "all": {
+              "changed": 1352,
+              "gain": 0,
+              "loss": 1651,
+              "lost_measure": 979,
+              "lost_found": 728
+            }
+          },
+          "Z": {
+            "start": {
+              "changed": 0,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "middle": {
+              "changed": 505,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 0,
+              "lost_found": 0
+            },
+            "end": {
+              "changed": 532,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            },
+            "all": {
+              "changed": 1037,
+              "gain": 0,
+              "loss": 0,
+              "lost_measure": 979,
+              "lost_found": 0
+            }
+          }
+        }
+      },
+      "common": {
+        "rotate": {
+          "start": {
+            "found": 2505
+          },
+          "middle": {
+            "found": 2672
+          },
+          "end": {
+            "found": 2645
+          },
+          "all": {
+            "found": 7822
+          }
+        },
+        "late": {
+          "start": {
+            "found": 2505
+          },
+          "middle": {
+            "found": 2672
+          },
+          "end": {
+            "found": 1506
+          },
+          "all": {
+            "found": 6683
+          }
+        }
+      }
+    }
+  }
+}
