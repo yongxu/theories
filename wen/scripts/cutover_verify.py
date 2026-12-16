@@ -49,6 +49,7 @@ EXPECTED_HISTORY_PIECE_DESCRIPTORS: frozenset[str] = frozenset(
 EXPECTED_LOOP_ROWS: frozenset[str] = frozenset({f"L{i}" for i in range(1, 11)})
 EXPECTED_LOOP_COLUMNS: int = 9
 EXPECTED_ATLAS_MIN_ITEMS: int = 238
+EXPECTED_SALVAGE_MIN_REFS: int = 1349
 
 REQUIRED_ROOT_ENTRIES: frozenset[str] = frozenset(
     {
@@ -1742,12 +1743,94 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/archaeology/data/atlas.json: {exc}")
 
+    # 7. Verify history/SALVAGE-INDEX.json exists, parses cleanly, has required fields, unique refs, and zero host paths
+    salvage_path = hist_dir / "SALVAGE-INDEX.json"
+    salvage_index_ok = False
+    salvage_refs_count = 0
+    if not salvage_path.is_file() or salvage_path.is_symlink():
+        errors.append("missing or symlinked history/SALVAGE-INDEX.json")
+    else:
+        try:
+            sdata = json.loads(salvage_path.read_text(encoding="utf-8"))
+            salvage_local_errors: list[str] = []
+            if not isinstance(sdata, dict):
+                salvage_local_errors.append("SALVAGE-INDEX.json root must be a JSON object")
+            else:
+                s_summary = sdata.get("summary")
+                s_refs = sdata.get("refs")
+                if not isinstance(s_summary, dict):
+                    salvage_local_errors.append("SALVAGE-INDEX.json missing 'summary' dict")
+                if not isinstance(s_refs, list) or len(s_refs) < EXPECTED_SALVAGE_MIN_REFS:
+                    salvage_local_errors.append(
+                        f"SALVAGE-INDEX.json 'refs' must be a list with len >= {EXPECTED_SALVAGE_MIN_REFS}"
+                    )
+                else:
+                    salvage_refs_count = len(s_refs)
+                    if isinstance(s_summary, dict) and s_summary.get("total_refs") != len(s_refs):
+                        salvage_local_errors.append(
+                            f"SALVAGE-INDEX.json summary.total_refs={s_summary.get('total_refs')!r} != len(refs)={len(s_refs)}"
+                        )
+                    req_salvage_fields = (
+                        "ref",
+                        "short_ref",
+                        "object",
+                        "type",
+                        "reachability",
+                        "family",
+                        "inspect_cmd",
+                    )
+                    valid_reach = frozenset({"unique", "main", "archive_v1_final", "both"})
+                    seen_salvage_refs: set[str] = set()
+                    host_path_hits: list[str] = []
+                    for idx, entry in enumerate(s_refs):
+                        if not isinstance(entry, dict):
+                            salvage_local_errors.append(f"SALVAGE-INDEX.json refs[{idx}] is not a JSON object")
+                            continue
+                        missing_sf = [
+                            f
+                            for f in req_salvage_fields
+                            if not isinstance(entry.get(f), str) or not str(entry.get(f)).strip()
+                        ]
+                        if missing_sf:
+                            salvage_local_errors.append(
+                                f"SALVAGE-INDEX.json refs[{idx}] missing/empty required fields: {missing_sf}"
+                            )
+                            continue
+                        if not isinstance(entry.get("subject"), str) or not isinstance(entry.get("date"), str):
+                            salvage_local_errors.append(
+                                f"SALVAGE-INDEX.json refs[{idx}] subject/date must be strings"
+                            )
+                        rname = str(entry.get("ref") or "")
+                        if rname in seen_salvage_refs:
+                            salvage_local_errors.append(f"SALVAGE-INDEX.json duplicate ref {rname!r}")
+                        else:
+                            seen_salvage_refs.add(rname)
+                        if entry.get("reachability") not in valid_reach:
+                            salvage_local_errors.append(
+                                f"SALVAGE-INDEX.json refs[{idx}] ({rname}) invalid reachability {entry.get('reachability')!r}"
+                            )
+                        for fv in entry.values():
+                            if isinstance(fv, str) and ("/" + "Users/" in fv or "/" + "home/" in fv):
+                                host_path_hits.append(rname)
+                                break
+                    if host_path_hits:
+                        salvage_local_errors.append(
+                            f"SALVAGE-INDEX.json contains host path(s) in refs: {host_path_hits[:5]}"
+                        )
+            if salvage_local_errors:
+                errors.extend(salvage_local_errors[:20])
+            else:
+                salvage_index_ok = True
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/SALVAGE-INDEX.json: {exc}")
+
     ok = (
         len(errors) == 0
         and ignore_ok
         and rg_ignore_ok
         and query_py_ok
         and atlas_ok
+        and salvage_index_ok
         and inv_sha256_ok
         and len(junk_entries) == 0
         and len(history_symlinks) == 0
@@ -1771,6 +1854,8 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         "query_float_literals": query_float_literals,
         "atlas_ok": atlas_ok,
         "atlas_items_count": atlas_items_count,
+        "salvage_index_ok": salvage_index_ok,
+        "salvage_refs_count": salvage_refs_count,
         "pieces_manifest_count": len(manifest_map),
         "pieces_fs_count": len(fs_pieces),
         "pieces_sha256_verified": pieces_sha256_verified,

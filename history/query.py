@@ -9,6 +9,8 @@ Queries:
   - ``history/pieces/MANIFEST.json`` (567 curated, sanitized unpacked source pieces)
   - ``history/explorations/INVENTORY.json`` (4,058 frozen exploration payloads, opt-in via
     ``--include-explorations``)
+  - ``history/SALVAGE-INDEX.json`` (1,355 ``refs/salvage/*`` Git snapshots, opt-in via
+    ``--salvage``)
 
 Examples:
   python3 -B -O history/query.py UmegakiDPI
@@ -16,6 +18,8 @@ Examples:
   python3 -B -O history/query.py --pieces --grade A --limit 10
   python3 -B -O history/query.py --lens dynamics --limit 5
   python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
+  python3 -B -O history/query.py --salvage 大同
+  python3 -B -O history/query.py --salvage --unique-only --limit 10
   python3 -B -O history/query.py --json UmegakiDPI
 """
 from __future__ import annotations
@@ -36,6 +40,7 @@ HISTORY_DIR: Path = Path(__file__).resolve().parent
 ATLAS_PATH: Path = HISTORY_DIR / "archaeology" / "data" / "atlas.json"
 MANIFEST_PATH: Path = HISTORY_DIR / "pieces" / "MANIFEST.json"
 INVENTORY_PATH: Path = HISTORY_DIR / "explorations" / "INVENTORY.json"
+SALVAGE_INDEX_PATH: Path = HISTORY_DIR / "SALVAGE-INDEX.json"
 
 
 def _parse_multi_choice(
@@ -280,6 +285,55 @@ def _query_exploration_files(
     return matches
 
 
+def _salvage_match_rank(entry: dict[str, Any], query_lower: str) -> int | None:
+    if not query_lower:
+        return 0
+    short_ref = str(entry.get("short_ref") or "").lower()
+    ref_name = str(entry.get("ref") or "").lower()
+    if short_ref == query_lower or ref_name == query_lower:
+        return 0
+    if query_lower in short_ref or query_lower in ref_name:
+        return 1
+    family = str(entry.get("family") or "").lower()
+    if query_lower in family:
+        return 2
+    subject = str(entry.get("subject") or "").lower()
+    if query_lower in subject:
+        return 3
+    obj = str(entry.get("object") or "").lower()
+    dt = str(entry.get("date") or "").lower()
+    if query_lower in obj or query_lower in dt:
+        return 4
+    return None
+
+
+def _query_salvage_refs(
+    salvage_index: dict[str, Any],
+    *,
+    query: str,
+    unique_only: bool,
+) -> list[dict[str, Any]]:
+    query_lower = query.strip().lower()
+    entries = salvage_index.get("refs") or []
+    scored: list[tuple[tuple[int, int, str, str], dict[str, Any]]] = []
+    for raw in entries:
+        if not isinstance(raw, dict):
+            continue
+        reach = str(raw.get("reachability") or "")
+        if unique_only and reach != "unique":
+            continue
+        rank = _salvage_match_rank(raw, query_lower)
+        if rank is None:
+            continue
+        unique_bucket = 0 if reach == "unique" else 1
+        dt = str(raw.get("date") or "")
+        short_ref = str(raw.get("short_ref") or "")
+        rev_date = "".join(chr(ord("0") + ord("9") - ord(c)) if "0" <= c <= "9" else c for c in dt)
+        scored.append(((rank, unique_bucket, rev_date, short_ref), raw))
+    scored.sort(key=lambda pair: pair[0])
+    return [entry for _key, entry in scored]
+
+
 def _format_human_output(
     *,
     query: str,
@@ -292,6 +346,9 @@ def _format_human_output(
     include_explorations: bool,
     exploration_total: int,
     exploration_files: list[str],
+    include_salvage: bool,
+    salvage_total: int,
+    salvage_refs: list[dict[str, Any]],
 ) -> str:
     lines: list[str] = []
     active_parts: list[str] = []
@@ -366,7 +423,28 @@ def _format_human_output(
             lines.append(f"  - {ep}")
         lines.append("")
 
-    if atlas_total == 0 and piece_total == 0 and (not include_explorations or exploration_total == 0):
+    if include_salvage:
+        lines.append(
+            f"Salvage refs (SALVAGE-INDEX.json): {salvage_total} matched (showing {len(salvage_refs)}, limit {limit})"
+        )
+        for sr in salvage_refs:
+            sref = str(sr.get("short_ref") or "")
+            stype = str(sr.get("type") or "")
+            sreach = str(sr.get("reachability") or "")
+            sdate = str(sr.get("date") or "-")
+            ssubj = str(sr.get("subject") or "")
+            scmd = str(sr.get("inspect_cmd") or "")
+            lines.append(f"  [{sref} | {stype} | {sreach} | {sdate}] {ssubj}")
+            if scmd:
+                lines.append(f"    Inspect: {scmd}")
+        lines.append("")
+
+    if (
+        atlas_total == 0
+        and piece_total == 0
+        and (not include_explorations or exploration_total == 0)
+        and (not include_salvage or salvage_total == 0)
+    ):
         lines.append("No matches found.")
 
     return "\n".join(lines).rstrip() + "\n"
@@ -377,7 +455,8 @@ def build_parser() -> argparse.ArgumentParser:
         prog="history/query.py",
         description=(
             "Fast, zero-dependency read-only query CLI over history/archaeology/data/atlas.json, "
-            "history/pieces/MANIFEST.json, and (opt-in) history/explorations/INVENTORY.json."
+            "history/pieces/MANIFEST.json, (opt-in) history/explorations/INVENTORY.json, "
+            "and (opt-in) history/SALVAGE-INDEX.json."
         ),
     )
     parser.add_argument(
@@ -387,7 +466,8 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Optional case-insensitive substring matched against id, title, domain, era, "
             "what_it_did, value_verdict, location, history_path, metrics, evidence, "
-            "and unpacked MANIFEST.json file paths (plus INVENTORY.json when --include-explorations is set)."
+            "unpacked MANIFEST.json file paths, plus INVENTORY.json (--include-explorations) "
+            "and SALVAGE-INDEX.json (--salvage)."
         ),
     )
     parser.add_argument(
@@ -440,6 +520,19 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--salvage",
+        action="store_true",
+        help=(
+            "Also search refs/salvage/* metadata in history/SALVAGE-INDEX.json "
+            "(matching short_ref, family, subject, object, and date; capped by --limit)."
+        ),
+    )
+    parser.add_argument(
+        "--unique-only",
+        action="store_true",
+        help="With --salvage, restrict salvage results to unique refs (not reachable from main or archive/v1-final).",
+    )
+    parser.add_argument(
         "--limit",
         type=int,
         default=20,
@@ -460,6 +553,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.limit < 0:
         parser.error("--limit must be a non-negative integer")
+    if args.unique_only and not args.salvage:
+        parser.error("--unique-only requires --salvage")
 
     try:
         grades = _parse_multi_choice(
@@ -487,6 +582,7 @@ def main(argv: list[str] | None = None) -> int:
         atlas = _load_json(ATLAS_PATH)
         manifest = _load_json(MANIFEST_PATH)
         inventory = _load_json(INVENTORY_PATH) if args.include_explorations else {}
+        salvage_index = _load_json(SALVAGE_INDEX_PATH) if args.salvage else {}
     except (FileNotFoundError, OSError, ValueError) as exc:
         sys.stderr.write(f"error: {exc}\n")
         return 2
@@ -522,11 +618,21 @@ def main(argv: list[str] | None = None) -> int:
         if args.include_explorations
         else []
     )
+    matched_salvage = (
+        _query_salvage_refs(
+            salvage_index,
+            query=args.query,
+            unique_only=bool(args.unique_only),
+        )
+        if args.salvage
+        else []
+    )
 
     limit = int(args.limit)
     shown_items = matched_items[:limit]
     shown_pieces = matched_pieces[:limit]
     shown_explorations = matched_explorations[:limit]
+    shown_salvage = matched_salvage[:limit]
 
     filters_summary: dict[str, Any] = {
         "grade": list(grades),
@@ -538,6 +644,8 @@ def main(argv: list[str] | None = None) -> int:
         "red_cards": bool(args.red_cards),
         "pieces": bool(args.pieces),
         "include_explorations": bool(args.include_explorations),
+        "salvage": bool(args.salvage),
+        "unique_only": bool(args.unique_only),
     }
 
     if args.as_json:
@@ -554,6 +662,9 @@ def main(argv: list[str] | None = None) -> int:
             "exploration_files_total_matched": len(matched_explorations),
             "exploration_files_returned": len(shown_explorations),
             "exploration_files": shown_explorations,
+            "salvage_total_matched": len(matched_salvage),
+            "salvage_returned": len(shown_salvage),
+            "salvage_refs": shown_salvage,
         }
         sys.stdout.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         return 0
@@ -569,6 +680,9 @@ def main(argv: list[str] | None = None) -> int:
         include_explorations=bool(args.include_explorations),
         exploration_total=len(matched_explorations),
         exploration_files=shown_explorations,
+        include_salvage=bool(args.salvage),
+        salvage_total=len(matched_salvage),
+        salvage_refs=shown_salvage,
     )
     sys.stdout.write(output)
     return 0

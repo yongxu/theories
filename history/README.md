@@ -18,6 +18,8 @@ python3 -B -O history/query.py --red-cards --limit 10
 python3 -B -O history/query.py --pieces --grade A --limit 10
 python3 -B -O history/query.py --lens dynamics --limit 5
 python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
+python3 -B -O history/query.py --salvage 大同
+python3 -B -O history/query.py --salvage --unique-only --limit 10
 python3 -B -O history/query.py --json UmegakiDPI
 ```
 
@@ -64,9 +66,9 @@ Start here to inspect **curated, sanitized historical source pieces** (primarily
 
 - [**Frozen Direction-Review Exploration (`explorations/direction-review-20261216/README.md`)**](explorations/direction-review-20261216/README.md) — The complete `2026-12-12 → 2026-12-16` exploration tree (**`4,058` payload files**: `4,048` previously tracked files + `10` sanitized `readers/` blind-review notes; `3,278` standalone `.lean` files; indexed in [`explorations/INVENTORY.json`](explorations/INVENTORY.json)), moved intact from `docs/design/direction-review/` with zero live build dependencies (`wen/` and `empirical/` fixtures extracted prior to move). Raw bytes (`4,048/4,048` tracked files) and intra-directory Markdown links are preserved verbatim; ~58 external relative links pointing out into `docs/`/`COMMONS.md` are intentionally left un-rebased inside this frozen snapshot. **Strictly frozen**: zero new files (across all extensions) may be added inside `history/explorations/direction-review-20261216/`.
 
-### Deep Raw Archive (`RAW-ARCHIVE.md`)
+### Deep Raw Archive (`RAW-ARCHIVE.md` & `SALVAGE-INDEX.json`)
 
-For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `refs/salvage/*`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
+For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `1,355` `refs/salvage/*` snapshots, **651** unique, indexed in [`SALVAGE-INDEX.json`](SALVAGE-INDEX.json) and queryable via `history/query.py --salvage`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
 
 ---
 
