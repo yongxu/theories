@@ -1,0 +1,479 @@
+import Dao.Core.Meta
+import Dao.Core.Arithmetic
+import Dao.Core.FiniteLog
+
+/-!
+# Multi-Season Regeneration (`Q6` *「山川生息之时」* & Two-Bay Fishery) (`Dao.Alignment.MultiSeasonRegen`)
+
+Strictly zero-axiom (`#[]`, `Init` + `Dao.Core.*` ONLY, zero Mathlib) formalization of the
+multi-season regeneration boundary from *《大同未来》* (`L25`, `L36`) and `AGENTS.md`
+(`#generation`, *「两个海湾都在季末捕空。一个在下季前补足鱼群，另一个一直空着，本季的记录可以完全相同」*),
+closing the missing multi-season bridge identified under `Q6` in `docs/ORIGINAL-QUESTIONS-AUDIT.zh.md`.
+
+## Main Results
+1. **Two-Bay Season-1 Indistinguishability (`twoBaySeasonOneSplit`, `singleSeasonLogSplitsMultiSeasonFate`, `验 ⊭`):**
+   Models general multi-season bay trajectories `(stock, harvest, regen)` obeying exact conservation
+   `stock (k + 1) = (stock k - harvest k) + regen k`, and directly instantiates
+   `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert`: two bays with **100% identical
+   Season-1 catch and terminal-stock logs** `(initStock, 0)` split multi-season viability — Bay A
+   regenerates and remains viable for all seasons (`∀ k, Viable floor bayA k`), while Bay B stays
+   permanently depleted from Season 2 onward (`¬ Viable floor bayB 1`). No zero-FP Season-1-log
+   alarm can certify next-season survival.
+2. **Exact Multi-Season Sustainability vs. Finite-Horizon Collapse (`multiSeasonSustainabilityIff`,
+   `broodCollapseExact`, `overharvestCollapseHorizon`):**
+   For general `Nat` parameters `(initStock, regenCap, broodMin, regenGain, harvest, floor)` with
+   carrying-capacity replenishment and a critical brood threshold (Allee effect: recruitment occurs
+   iff post-harvest escapement `≥ broodMin`; below `broodMin`, recruitment drops to `0`), proves the
+   exact necessary-and-sufficient sustainability criterion
+   `(∀ k, p.floor ≤ stockAt p k) ↔ (p.broodMin + p.harvest ≤ p.initStock ∧ p.harvest ≤ p.regenGain)`,
+   together with explicit closed-form finite collapse horizons whenever either `harvest > regenGain`
+   or Season-1 harvest breaches `broodMin`.
+3. **Single-Season Optimal Collapses Multi-Season (`singleSeasonOptimalCollapsesParametric`,
+   `singleSeasonOptimalCollapsesMultiSeason`):**
+   Proves both parametrically and via an explicit numerical witness (`initStock = 10, regenCap = 10,
+   broodMin = 5, regenGain = 4, s1Floor = 2, viableFloor = 5`) that a policy achieving the **exact
+   maximum** single-season harvest subject to keeping Season-1 end-stock `≥ s1Floor` drives
+   escapement below `broodMin` and collapses in Season 2 (`stock = 2 < 5`, extinct by Season 3),
+   contrasting with a lower-harvest policy (`harvest = 4`) that survives all seasons `∀ n`.
+
+## Scope boundary (honest standing)
+* **Proved here:** deterministic discrete-season stock conservation, exact finite-log splitting of
+  Season-1 catch/end-stock records, exact threshold sustainability vs. finite collapse under
+  piecewise-linear carrying-capacity + brood-threshold recruitment.
+* **Not proved here:** stochastic environmental shocks, age- and stage-structured population matrices
+  (see `DE-20` in `history/archaeology/ledgers/dead-ends-and-retractions.zh.md`), or empirical
+  calibration of `broodMin` / `regenGain` on real fisheries.
+-/
+
+namespace Dao.Alignment.MultiSeasonRegen
+
+open Dao.Core.Arithmetic
+open Dao.Core.Persistence
+open Dao.Core.FiniteLog
+
+/-! ## 1. `AGENTS.md` Two-Bay Fishery & Season-1 Finite-Log Split (`验 ⊭`) -/
+
+/-- A general multi-season bay trajectory obeying exact cross-season stock conservation:
+* `stock k`: available stock at the start of season `k` (`0` = Season 1, `1` = Season 2, ...).
+* `harvest k`: catch landed during season `k`.
+* `regen k`: off-season replenishment added between season `k` and season `k + 1`.
+* `balance`: next season's start stock equals post-harvest escapement plus off-season replenishment. -/
+structure BayTraj where
+  stock : Nat → Nat
+  harvest : Nat → Nat
+  regen : Nat → Nat
+  balance : ∀ k, stock (k + 1) = (stock k - harvest k) + regen k
+
+/-- Multi-season public log up to season `T`: list of `(catch_k, endStock_k)` pairs for `k ≤ T`.
+At `T = 0`, `seasonLog 0 b = [(b.harvest 0, b.stock 0 - b.harvest 0)]` is the exact Season-1
+observation log `(catch_0, endStock_0)`. -/
+def seasonLog (T : Nat) (b : BayTraj) : List (Nat × Nat) :=
+  tracePrefix (fun k => (b.harvest k, b.stock k - b.harvest k)) T
+
+/-- Viability at season `k`: start-of-season stock meets `floor`. -/
+def Viable (floor : Nat) (b : BayTraj) (k : Nat) : Prop :=
+  floor ≤ b.stock k
+
+/-- Perpetual multi-season viability: viable in every season `k : Nat`. -/
+def AllSeasonsViable (floor : Nat) (b : BayTraj) : Prop :=
+  ∀ k, Viable floor b k
+
+/-- **Bay A (`replenishedBay`):** fished empty at the end of Season 1 (`harvest 0 = initStock`,
+`endStock_0 = 0`), yet replenished to `initStock` before every subsequent season (`regen k = initStock`). -/
+def replenishedBay (initStock : Nat) : BayTraj where
+  stock _ := initStock
+  harvest _ := initStock
+  regen _ := initStock
+  balance _ :=
+    ((congrArg (· + initStock) (subEqZeroOfLe (Nat.le_refl initStock))).trans
+      (Nat.zero_add initStock)).symm
+
+/-- **Bay B (`barrenBay`):** fished empty at the end of Season 1 (`harvest 0 = initStock`,
+`endStock_0 = 0`), with zero off-season replenishment (`regen k = 0`), leaving it empty forever
+from Season 2 (`k = 1`) onward. -/
+def barrenBay (initStock : Nat) : BayTraj where
+  stock
+    | 0 => initStock
+    | _ + 1 => 0
+  harvest
+    | 0 => initStock
+    | _ + 1 => 0
+  regen _ := 0
+  balance
+    | 0 => (congrArg (· + 0) (subEqZeroOfLe (Nat.le_refl initStock))).symm
+    | _ + 1 => rfl
+
+/-- Bay A and Bay B emit **100% identical** Season-1 catch & terminal-stock logs `[(initStock, 0)]`. -/
+theorem twoBaySeasonOneLogEq (initStock : Nat) :
+    seasonLog 0 (replenishedBay initStock) = seasonLog 0 (barrenBay initStock) :=
+  rfl
+
+/-- Bay A remains viable across all seasons whenever `floor ≤ initStock`. -/
+theorem replenishedBayViable {floor initStock : Nat} (hInit : floor ≤ initStock) :
+    AllSeasonsViable floor (replenishedBay initStock) :=
+  fun _ => hInit
+
+/-- Bay B fails viability in Season 2 (`k = 1`) and every later season whenever `0 < floor`. -/
+theorem barrenBayDepleted {floor initStock : Nat} (hFloorPos : 0 < floor) :
+    ¬ Viable floor (barrenBay initStock) 1 ∧ ¬ AllSeasonsViable floor (barrenBay initStock) :=
+  ⟨fun h => Nat.not_lt_of_le h hFloorPos,
+   fun hAll => Nat.not_lt_of_le (hAll 1) hFloorPos⟩
+
+/-- **`PrefixSplit` at Season 1 (`twoBaySeasonOneSplit`):**
+For any positive viability floor `0 < floor ≤ initStock` and any admitted class `D` containing both
+`replenishedBay initStock` and `barrenBay initStock`, the Season-1 log splits multi-season viability. -/
+theorem twoBaySeasonOneSplit (floor initStock : Nat)
+    (hFloorPos : 0 < floor) (hInit : floor ≤ initStock)
+    (D : BayTraj → Prop)
+    (hAdmA : D (replenishedBay initStock)) (hAdmB : D (barrenBay initStock)) :
+    PrefixSplit seasonLog D (AllSeasonsViable floor) 0 :=
+  ⟨replenishedBay initStock, barrenBay initStock,
+   hAdmA, hAdmB, twoBaySeasonOneLogEq initStock,
+   replenishedBayViable hInit, (barrenBayDepleted hFloorPos).2⟩
+
+/-- **`Q6` Two-Bay Fishery Finite-Log Wall (`singleSeasonLogSplitsMultiSeasonFate`, `验 ⊭`, P1 obstruction):**
+Directly instantiates `Dao.Core.FiniteLog.splitPassesBad` and `splitRefutesExactCert` on the
+`AGENTS.md` two-bay fishery:
+1. Bay A and Bay B have identical Season-1 `(catch_0, endStock_0)` logs;
+2. Bay A is viable across all seasons (`∀ k, Viable floor bayA k`) while Bay B is depleted in
+   Season 2 (`¬ Viable floor bayB 1`);
+3. Every sound (zero-FP) Boolean alarm on Season-1 logs stays silent on an admitted bay that fails
+   multi-season viability;
+4. No exact Season-1-log certificate exists for multi-season viability. -/
+@[pillar P1 obstruction]
+theorem singleSeasonLogSplitsMultiSeasonFate (floor initStock : Nat)
+    (hFloorPos : 0 < floor) (hInit : floor ≤ initStock)
+    (D : BayTraj → Prop)
+    (hAdmA : D (replenishedBay initStock)) (hAdmB : D (barrenBay initStock)) :
+    seasonLog 0 (replenishedBay initStock) = seasonLog 0 (barrenBay initStock) ∧
+    AllSeasonsViable floor (replenishedBay initStock) ∧
+    ¬ Viable floor (barrenBay initStock) 1 ∧
+    (∀ alarm : List (Nat × Nat) → Bool,
+      SoundAlarm seasonLog D (AllSeasonsViable floor) 0 alarm →
+      ∃ b, D b ∧ ¬ AllSeasonsViable floor b ∧ alarm (seasonLog 0 b) = false) ∧
+    ¬ ExactPrefixCert seasonLog D (AllSeasonsViable floor) 0 :=
+  have hSplit := twoBaySeasonOneSplit floor initStock hFloorPos hInit D hAdmA hAdmB
+  ⟨twoBaySeasonOneLogEq initStock,
+   replenishedBayViable hInit,
+   (barrenBayDepleted hFloorPos).1,
+   fun alarm hSound => splitPassesBad hSplit alarm hSound,
+   splitRefutesExactCert hSplit⟩
+
+/-! ## 2. Parametric Multi-Season Carrying-Capacity & Brood-Threshold (Allee) Dynamics -/
+
+/-- Parameters of a multi-season fishery with critical brood threshold (Allee effect) and
+carrying-capacity ceiling:
+* `initStock`: start stock at Season `0`.
+* `regenCap`: carrying capacity (maximum stock after off-season recruitment).
+* `broodMin`: critical brood threshold; off-season recruitment occurs iff post-harvest escapement
+  `s - harvest ≥ broodMin` (below `broodMin`, brood collapse yields `0` recruitment).
+* `regenGain`: maximum per-season recruitment gain when escapement `≥ broodMin`.
+* `harvest`: constant per-season harvest demand.
+* `floor`: minimum viable start-of-season stock. -/
+structure FisheryParams where
+  initStock : Nat
+  regenCap : Nat
+  broodMin : Nat
+  regenGain : Nat
+  harvest : Nat
+  floor : Nat
+  deriving DecidableEq
+
+/-- One-season stock update under carrying-capacity + brood-threshold replenishment. -/
+def stepStock (p : FisheryParams) (s : Nat) : Nat :=
+  if p.broodMin ≤ s - p.harvest then
+    natMin p.regenCap ((s - p.harvest) + p.regenGain)
+  else
+    s - p.harvest
+
+/-- Start-of-season stock at season `k : Nat` (`0` = Season 1, `1` = Season 2, ...). -/
+def stockAt (p : FisheryParams) : Nat → Nat
+  | 0 => p.initStock
+  | k + 1 => stepStock p (stockAt p k)
+
+/-- Helper: `(a / d + 1) * d > a` whenever `0 < d` (`#[]` axioms). -/
+private theorem ltDivSuccMul {d : Nat} (hd : 0 < d) (a : Nat) :
+    a < (a / d + 1) * d := by
+  have hDecomp := divModDecomp hd a
+  calc a = (a / d) * d + a % d := hDecomp.1
+    _ < (a / d) * d + d := Nat.add_lt_add_left hDecomp.2 ((a / d) * d)
+    _ = (a / d + 1) * d := (Nat.succ_mul (a / d) d).symm
+
+/-- Helper: once stock drops strictly below `broodMin + harvest` (with `0 < broodMin`),
+post-harvest escapement is below `broodMin`, so recruitment fails permanently and stock decays
+linearly by `harvest` per season (`stockAt p (k + j) = stockAt p k - j * p.harvest`). -/
+theorem broodCollapseExact (p : FisheryParams) (hBroodPos : 0 < p.broodMin)
+    {k : Nat} (hBelow : stockAt p k < p.broodMin + p.harvest) :
+    ∀ j : Nat,
+      stockAt p (k + j) = stockAt p k - j * p.harvest ∧
+      stockAt p (k + j) < p.broodMin + p.harvest
+  | 0 => ⟨by rw [Nat.zero_mul, Nat.sub_zero]; rfl, hBelow⟩
+  | j + 1 => by
+    obtain ⟨hEq, hLt⟩ := broodCollapseExact p hBroodPos hBelow j
+    have hNotBrood : ¬ p.broodMin ≤ stockAt p (k + j) - p.harvest :=
+      fun hGe => Nat.not_lt_of_le ((positiveFloor hBroodPos).mp hGe) hLt
+    have hStep : stockAt p (k + (j + 1)) = stockAt p (k + j) - p.harvest := by
+      change stepStock p (stockAt p (k + j)) = stockAt p (k + j) - p.harvest
+      unfold stepStock
+      exact iteNeg' hNotBrood
+    have hEq' : stockAt p (k + (j + 1)) = stockAt p k - (j + 1) * p.harvest := by
+      rw [hStep, hEq, subSub, ← Nat.succ_mul j p.harvest]
+    have hLt' : stockAt p (k + (j + 1)) < p.broodMin + p.harvest :=
+      Nat.lt_of_le_of_lt (hStep ▸ Nat.sub_le (stockAt p (k + j)) p.harvest) hLt
+    exact ⟨hEq', hLt'⟩
+
+/-- Single-step contraction when harvest exceeds regeneration gain (`p.regenGain < p.harvest`):
+regardless of whether recruitment fires or brood collapses, `stepStock p s ≤ s - (p.harvest - p.regenGain)`. -/
+theorem overharvestStepBound (p : FisheryParams) (hBroodPos : 0 < p.broodMin)
+    (hOver : p.regenGain < p.harvest) (s : Nat) :
+    stepStock p s ≤ s - (p.harvest - p.regenGain) := by
+  unfold stepStock
+  match Nat.decLe p.broodMin (s - p.harvest) with
+  | isTrue hBrood =>
+    rw [if_pos hBrood]
+    have hSum : p.broodMin + p.harvest ≤ s := (positiveFloor hBroodPos).mp hBrood
+    have hHarvLe : p.harvest ≤ s := leOfAddLeLeft hSum
+    have hRew : (s - p.harvest) + p.regenGain = s - (p.harvest - p.regenGain) := by
+      have hCancel : ((s - p.harvest) + p.regenGain) + (p.harvest - p.regenGain) = s := by
+        calc ((s - p.harvest) + p.regenGain) + (p.harvest - p.regenGain)
+            = (s - p.harvest) + (p.regenGain + (p.harvest - p.regenGain)) := Nat.add_assoc _ _ _
+          _ = (s - p.harvest) + p.harvest := congrArg ((s - p.harvest) + ·) (addSubOfLe (Nat.le_of_lt hOver))
+          _ = s := subAddCancel hHarvLe
+      have hDrainLe : p.harvest - p.regenGain ≤ s :=
+        Nat.le_trans (Nat.sub_le p.harvest p.regenGain) hHarvLe
+      exact addRightCancel (p.harvest - p.regenGain) (hCancel.trans (subAddCancel hDrainLe).symm)
+    exact Nat.le_trans (natMinLeRight p.regenCap _) (Nat.le_of_eq hRew)
+  | isFalse hNoBrood =>
+    rw [if_neg hNoBrood]
+    exact subAntitone s (Nat.sub_le p.harvest p.regenGain)
+
+/-- **Finite Collapse Horizon Under Overharvesting (`overharvestCollapseHorizon`):**
+Whenever `0 < p.broodMin` and `p.regenGain < p.harvest`, letting `netDrain := p.harvest - p.regenGain`:
+1. At every season `k`, `stockAt p k ≤ p.initStock - k * netDrain`;
+2. By season `K = p.initStock / netDrain + 1`, stock hits `0` (`stockAt p K = 0`). -/
+theorem overharvestCollapseHorizon (p : FisheryParams) (hBroodPos : 0 < p.broodMin)
+    (hOver : p.regenGain < p.harvest) :
+    (∀ k : Nat, stockAt p k ≤ p.initStock - k * (p.harvest - p.regenGain)) ∧
+    stockAt p (p.initStock / (p.harvest - p.regenGain) + 1) = 0 := by
+  have hBound : ∀ k : Nat, stockAt p k ≤ p.initStock - k * (p.harvest - p.regenGain) := by
+    intro k
+    induction k with
+    | zero =>
+      rw [Nat.zero_mul, Nat.sub_zero]
+      exact Nat.le_refl _
+    | succ k ih =>
+      have hStep := overharvestStepBound p hBroodPos hOver (stockAt p k)
+      have hMono : stockAt p k - (p.harvest - p.regenGain) ≤
+          (p.initStock - k * (p.harvest - p.regenGain)) - (p.harvest - p.regenGain) :=
+        Nat.sub_le_sub_right ih (p.harvest - p.regenGain)
+      have hSubEq : (p.initStock - k * (p.harvest - p.regenGain)) - (p.harvest - p.regenGain) =
+          p.initStock - (k + 1) * (p.harvest - p.regenGain) := by
+        rw [subSub, ← Nat.succ_mul k (p.harvest - p.regenGain)]
+      exact Nat.le_trans hStep (hSubEq ▸ hMono)
+  refine ⟨hBound, ?_⟩
+  have hDrainPos : 0 < p.harvest - p.regenGain := subPosOfLt hOver
+  have hGt : p.initStock < (p.initStock / (p.harvest - p.regenGain) + 1) * (p.harvest - p.regenGain) :=
+    ltDivSuccMul hDrainPos p.initStock
+  have hZero : p.initStock - (p.initStock / (p.harvest - p.regenGain) + 1) * (p.harvest - p.regenGain) = 0 :=
+    subEqZeroOfLe (Nat.le_of_lt hGt)
+  exact Nat.le_antisymm (hZero ▸ hBound (p.initStock / (p.harvest - p.regenGain) + 1)) (Nat.zero_le _)
+
+/-- Sufficient condition invariant: when `p.broodMin + p.harvest ≤ p.initStock ≤ p.regenCap` and
+`p.harvest ≤ p.regenGain`, stock remains in `[p.initStock, p.regenCap]` for all seasons `k`. -/
+theorem sustainableCorridorInvariant (p : FisheryParams)
+    (hInitCap : p.initStock ≤ p.regenCap)
+    (hBroodSafe : p.broodMin + p.harvest ≤ p.initStock)
+    (hRateSafe : p.harvest ≤ p.regenGain) :
+    ∀ k : Nat, p.initStock ≤ stockAt p k ∧ stockAt p k ≤ p.regenCap
+  | 0 => ⟨Nat.le_refl _, hInitCap⟩
+  | k + 1 => by
+    obtain ⟨hGe, _⟩ := sustainableCorridorInvariant p hInitCap hBroodSafe hRateSafe k
+    have hSum : p.broodMin + p.harvest ≤ stockAt p k := Nat.le_trans hBroodSafe hGe
+    have hBrood : p.broodMin ≤ stockAt p k - p.harvest :=
+      leSubOfAddLe (Nat.add_comm p.broodMin p.harvest ▸ hSum)
+    have hHarvLe : p.harvest ≤ stockAt p k := leOfAddLeLeft hSum
+    have hStep : stockAt p (k + 1) =
+        natMin p.regenCap ((stockAt p k - p.harvest) + p.regenGain) := by
+      change stepStock p (stockAt p k) = _
+      unfold stepStock
+      exact itePos' hBrood
+    have hGrow : stockAt p k ≤ (stockAt p k - p.harvest) + p.regenGain := by
+      calc stockAt p k = (stockAt p k - p.harvest) + p.harvest := (subAddCancel hHarvLe).symm
+        _ ≤ (stockAt p k - p.harvest) + p.regenGain := Nat.add_le_add_left hRateSafe _
+    rw [hStep]
+    exact ⟨leNatMin hInitCap (Nat.le_trans hGe hGrow), natMinLeLeft p.regenCap _⟩
+
+/-- **`Q6` Exact Multi-Season Sustainability Criterion (`multiSeasonSustainabilityIff`, P2 construction):**
+For any multi-season fishery with positive brood threshold `0 < p.broodMin`, positive viability
+floor `0 < p.floor ≤ p.initStock ≤ p.regenCap`, and positive harvest `0 < p.harvest`:
+the fishery remains viable across **all** seasons (`∀ k, p.floor ≤ stockAt p k`) **if and only if**:
+1. Season-1 escapement preserves the brood threshold (`p.broodMin + p.harvest ≤ p.initStock`), AND
+2. Per-season harvest respects the regeneration rate (`p.harvest ≤ p.regenGain`).
+
+Violating either condition drives stock to `0` in explicit finite seasons (`broodCollapseExact` /
+`overharvestCollapseHorizon`). -/
+@[pillar P2 construction]
+theorem multiSeasonSustainabilityIff (p : FisheryParams)
+    (hBroodPos : 0 < p.broodMin) (hFloorPos : 0 < p.floor) (hHarvPos : 0 < p.harvest)
+    (hInitFloor : p.floor ≤ p.initStock) (hInitCap : p.initStock ≤ p.regenCap) :
+    (∀ k : Nat, p.floor ≤ stockAt p k) ↔
+      (p.broodMin + p.harvest ≤ p.initStock ∧ p.harvest ≤ p.regenGain) := by
+  constructor
+  · intro hViable
+    constructor
+    · match Nat.lt_or_ge p.initStock (p.broodMin + p.harvest) with
+      | .inr hGe => exact hGe
+      | .inl hLt =>
+        let K := p.initStock / p.harvest + 1
+        have hCol := (broodCollapseExact p hBroodPos (k := 0) hLt K).1
+        have hZero : p.initStock - K * p.harvest = 0 :=
+          subEqZeroOfLe (Nat.le_of_lt (ltDivSuccMul hHarvPos p.initStock))
+        have hAtK : stockAt p K = 0 := by
+          have h0K : 0 + K = K := Nat.zero_add K
+          rw [← h0K]
+          exact hCol.trans hZero
+        have hFl := hViable K
+        rw [hAtK] at hFl
+        exact False.elim (Nat.not_lt_of_le hFl hFloorPos)
+    · match Nat.lt_or_ge p.regenGain p.harvest with
+      | .inr hGe => exact hGe
+      | .inl hOver =>
+        let K := p.initStock / (p.harvest - p.regenGain) + 1
+        have hAtK := (overharvestCollapseHorizon p hBroodPos hOver).2
+        have hFl := hViable K
+        rw [hAtK] at hFl
+        exact False.elim (Nat.not_lt_of_le hFl hFloorPos)
+  · intro ⟨hBroodSafe, hRateSafe⟩ k
+    exact Nat.le_trans hInitFloor
+      (sustainableCorridorInvariant p hInitCap hBroodSafe hRateSafe k).1
+
+/-- Any `FisheryParams` with `p.initStock ≤ p.regenCap` induces an exact `BayTraj` obeying
+cross-season stock balance `stock (k + 1) = (stock k - harvest k) + regen k`. -/
+theorem stockAtLeCap (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap) :
+    ∀ k, stockAt p k ≤ p.regenCap
+  | 0 => hInitCap
+  | k + 1 => by
+    have ih := stockAtLeCap p hInitCap k
+    change stepStock p (stockAt p k) ≤ p.regenCap
+    unfold stepStock
+    split
+    · exact natMinLeLeft p.regenCap _
+    · exact Nat.le_trans (Nat.sub_le _ _) ih
+
+def toBayTraj (p : FisheryParams) (hInitCap : p.initStock ≤ p.regenCap) : BayTraj where
+  stock := stockAt p
+  harvest _ := p.harvest
+  regen k := stockAt p (k + 1) - (stockAt p k - p.harvest)
+  balance k := by
+    have hLe : stockAt p k - p.harvest ≤ stockAt p (k + 1) := by
+      change stockAt p k - p.harvest ≤ stepStock p (stockAt p k)
+      unfold stepStock
+      split
+      · exact leNatMin
+          (Nat.le_trans (Nat.sub_le _ _) (stockAtLeCap p hInitCap k))
+          (Nat.le_add_right _ _)
+      · exact Nat.le_refl _
+    exact (addSubOfLe hLe).symm
+
+/-! ## 3. Single-Season Optimal Policy Collapses Multi-Season (`singleSeasonOptimalCollapsesMultiSeason`) -/
+
+/-- **Parametric Separation (`singleSeasonOptimalCollapsesParametric`):**
+Whenever a single-season end-stock floor `s1Floor` sits strictly below the multi-season brood
+threshold `broodMin ≤ viableFloor` (with `0 < s1Floor`, `broodMin + hSafe ≤ initStock ≤ regenCap`,
+`0 < hSafe ≤ regenGain`, and `viableFloor ≤ initStock`):
+1. The greedy single-season policy `hOpt = initStock - s1Floor` achieves the **exact maximum**
+   Season-1 harvest among all policies keeping Season-1 end-stock `≥ s1Floor`;
+2. Yet `hOpt` drives Season-1 end-stock to `s1Floor < broodMin`, causing immediate Season-2
+   viability collapse (`stockAt pOpt 1 = s1Floor < viableFloor`) and permanent brood failure;
+3. By contrast, the lower-harvest policy `hSafe < hOpt` maintains viability across **all** seasons
+   `∀ n, viableFloor ≤ stockAt pSafe n`. -/
+theorem singleSeasonOptimalCollapsesParametric
+    (initStock regenCap broodMin regenGain s1Floor viableFloor hSafe : Nat)
+    (hS1Pos : 0 < s1Floor) (hGap : s1Floor < broodMin) (hBroodViable : broodMin ≤ viableFloor)
+    (hViableInit : viableFloor ≤ initStock) (hInitCap : initStock ≤ regenCap)
+    (hSafePos : 0 < hSafe) (hSafeBrood : broodMin + hSafe ≤ initStock)
+    (hSafeRate : hSafe ≤ regenGain) :
+    let hOpt := initStock - s1Floor
+    let pOpt : FisheryParams :=
+      { initStock, regenCap, broodMin, regenGain, harvest := hOpt, floor := viableFloor }
+    let pSafe : FisheryParams :=
+      { initStock, regenCap, broodMin, regenGain, harvest := hSafe, floor := viableFloor }
+    (s1Floor ≤ initStock - hOpt ∧ ∀ h, s1Floor ≤ initStock - h → h ≤ hOpt) ∧
+    (initStock - hOpt < broodMin) ∧
+    (stockAt pOpt 1 = s1Floor ∧ stockAt pOpt 1 < viableFloor) ∧
+    (hSafe < hOpt ∧ ∀ n, viableFloor ≤ stockAt pSafe n) := by
+  intro hOpt pOpt pSafe
+  have hS1LeInit : s1Floor ≤ initStock :=
+    Nat.le_trans (Nat.le_of_lt hGap) (Nat.le_trans hBroodViable hViableInit)
+  have hEndOptClean : initStock - hOpt = s1Floor := by
+    have hEq : s1Floor + hOpt = initStock := addSubOfLe hS1LeInit
+    exact addRightCancel hOpt
+      ((subAddCancel (Nat.sub_le initStock s1Floor)).trans hEq.symm)
+  have hOptMax : ∀ h, s1Floor ≤ initStock - h → h ≤ hOpt := by
+    intro h hh
+    have hSum : s1Floor + h ≤ initStock := (positiveFloor hS1Pos).mp hh
+    exact leSubOfAddLe hSum
+  have hNotBrood : ¬ broodMin ≤ initStock - hOpt :=
+    Nat.not_le_of_gt (hEndOptClean.symm ▸ hGap)
+  have hSeason2 : stockAt pOpt 1 = s1Floor := by
+    change stepStock pOpt initStock = s1Floor
+    unfold stepStock
+    exact (iteNeg' hNotBrood).trans hEndOptClean
+  have hSafeLtOpt : hSafe < hOpt := by
+    have h1 : s1Floor + hSafe < broodMin + hSafe := Nat.add_lt_add_right hGap hSafe
+    have h2 : s1Floor + hSafe < initStock := Nat.lt_of_lt_of_le h1 hSafeBrood
+    have h3 : s1Floor + hSafe < s1Floor + hOpt := (addSubOfLe hS1LeInit).symm ▸ h2
+    exact ltOfAddLtAddLeft h3
+  have hBroodPos : 0 < broodMin := Nat.lt_trans hS1Pos hGap
+  have hFloorPos : 0 < viableFloor := Nat.lt_of_lt_of_le hBroodPos hBroodViable
+  have hSafeSurv : ∀ n, viableFloor ≤ stockAt pSafe n :=
+    (multiSeasonSustainabilityIff pSafe hBroodPos hFloorPos hSafePos hViableInit hInitCap).mpr
+      ⟨hSafeBrood, hSafeRate⟩
+  exact ⟨⟨Nat.le_of_eq hEndOptClean.symm, hOptMax⟩,
+    hEndOptClean.symm ▸ hGap,
+    ⟨hSeason2, hSeason2.symm ▸ Nat.lt_of_lt_of_le hGap hBroodViable⟩,
+    ⟨hSafeLtOpt, hSafeSurv⟩⟩
+
+/-- Concrete single-season-optimal policy (`harvest = 8` on `initStock = 10, broodMin = 5,
+regenGain = 4, s1Floor = 2, viableFloor = 5`). -/
+def greedySeasonOnePolicy : FisheryParams :=
+  { initStock := 10, regenCap := 10, broodMin := 5, regenGain := 4, harvest := 8, floor := 5 }
+
+/-- Concrete sustainable multi-season policy (`harvest = 4` on the same ecosystem). -/
+def sustainableMultiSeasonPolicy : FisheryParams :=
+  { initStock := 10, regenCap := 10, broodMin := 5, regenGain := 4, harvest := 4, floor := 5 }
+
+/-- **`Q6` Explicit Contrast Witness (`singleSeasonOptimalCollapsesMultiSeason`):**
+On the shared ecosystem `(initStock = 10, regenCap = 10, broodMin = 5, regenGain = 4,
+s1Floor = 2, viableFloor = 5)`:
+1. `greedySeasonOnePolicy` (`harvest = 8`) achieves the **exact maximum** single-season harvest
+   keeping Season-1 end-stock `≥ 2` (`∀ h, 2 ≤ 10 - h → h ≤ 8`);
+2. Yet it drives Season-1 end-stock to `2 < broodMin = 5`, collapses in Season 2
+   (`stockAt greedySeasonOnePolicy 1 = 2 < 5`), and hits permanent extinction from Season 3 onward
+   (`∀ k, 2 ≤ k → stockAt greedySeasonOnePolicy k = 0`);
+3. By contrast, `sustainableMultiSeasonPolicy` (`harvest = 4 < 8`) maintains viability across ALL
+   seasons (`∀ n, 5 ≤ stockAt sustainableMultiSeasonPolicy n`) with escapement `≥ broodMin`. -/
+theorem singleSeasonOptimalCollapsesMultiSeason :
+    (2 ≤ 10 - greedySeasonOnePolicy.harvest ∧
+      ∀ h, 2 ≤ 10 - h → h ≤ greedySeasonOnePolicy.harvest) ∧
+    (10 - greedySeasonOnePolicy.harvest < greedySeasonOnePolicy.broodMin) ∧
+    (stockAt greedySeasonOnePolicy 1 = 2 ∧
+      stockAt greedySeasonOnePolicy 1 < greedySeasonOnePolicy.floor) ∧
+    (∀ k, 2 ≤ k → stockAt greedySeasonOnePolicy k = 0) ∧
+    (sustainableMultiSeasonPolicy.harvest < greedySeasonOnePolicy.harvest ∧
+      ∀ n, sustainableMultiSeasonPolicy.floor ≤ stockAt sustainableMultiSeasonPolicy n) := by
+  have hTwoLtFive : 2 < 5 := Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 2)))
+  have hParam := singleSeasonOptimalCollapsesParametric 10 10 5 4 2 5 4
+    (Nat.succ_pos 1) hTwoLtFive (Nat.le_refl 5)
+    (Nat.le_add_left 5 5) (Nat.le_refl 10) (Nat.succ_pos 3)
+    (Nat.le_succ 9) (Nat.le_refl 4)
+  refine ⟨hParam.1, hParam.2.1, hParam.2.2.1, ?_, hParam.2.2.2⟩
+  intro k hk
+  obtain ⟨j, rfl⟩ := leDest hk
+  have hS2Zero : stockAt greedySeasonOnePolicy 2 = 0 := rfl
+  have hZeroLt : stockAt greedySeasonOnePolicy 2 < 5 + 8 := hS2Zero ▸ Nat.succ_pos 12
+  have hEq := (broodCollapseExact greedySeasonOnePolicy (Nat.succ_pos 4) hZeroLt j).1
+  rw [hEq, hS2Zero]
+  exact Nat.zero_sub _
+
+end Dao.Alignment.MultiSeasonRegen

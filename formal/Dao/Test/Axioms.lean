@@ -8,9 +8,9 @@ import Dao.Alignment
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the `0`-axiom `Init`-only contract across all `41` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `6`
+(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `8`
 zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,13 +21,14 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `TR2SplitBridge`, `CompoundingLockIn`, `MultiSeasonRegen`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
    - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
      (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
-      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
+      `Dao.Alignment.TR2SplitBridge`, `Dao.Alignment.CompoundingLockIn`, `Dao.Alignment.MultiSeasonRegen`,
+      `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]`.
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
@@ -1831,6 +1832,98 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.TR2SplitBridge.layerRefinementExactCert' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.TR2SplitBridge.layerRefinementExactCert
 
+-- `Dao.Alignment.CompoundingLockIn` (`0`-axiom `Init` + `Dao.Core.*` ONLY)
+/-- info: 'Dao.Alignment.CompoundingLockIn.mulLeIffLeDiv' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.mulLeIffLeDiv
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.leMulIffCeilLe' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.leMulIffCeilLe
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.compoundingClosedForm' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.compoundingClosedForm
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.compoundingLockInIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.compoundingLockInIff
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.compoundingReachesLockIn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.compoundingReachesLockIn
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.compoundingDefectVisibleSucc' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.compoundingDefectVisibleSucc
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.defectVisibleStillLocks' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.defectVisibleStillLocks
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.defectGatedHaltsLockIn' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.defectGatedHaltsLockIn
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.decoupledReinvestmentStaysReversible' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.decoupledReinvestmentStaysReversible
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.compoundingLockInDichotomy' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.compoundingLockInDichotomy
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.returningDrainingAggPrefixEq' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.returningDrainingAggPrefixEq
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.drainingRegimeReachesZero' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.drainingRegimeReachesZero
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.aggregatePrefixSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.aggregatePrefixSplit
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.aggregateMonitorBlindToBearerLoss
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.bearerRevisionDeadline' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.bearerRevisionDeadline
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.risingSavingsSatisfiesEfficiency' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.risingSavingsSatisfiesEfficiency
+
+/-- info: 'Dao.Alignment.CompoundingLockIn.surplusDoesNotEntailDistribution' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.CompoundingLockIn.surplusDoesNotEntailDistribution
+
+-- `Dao.Alignment.MultiSeasonRegen` (`0`-axiom `Init` + `Dao.Core.*` ONLY)
+/-- info: 'Dao.Alignment.MultiSeasonRegen.twoBaySeasonOneLogEq' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.twoBaySeasonOneLogEq
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.replenishedBayViable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.replenishedBayViable
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.barrenBayDepleted' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.barrenBayDepleted
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.twoBaySeasonOneSplit' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.twoBaySeasonOneSplit
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.singleSeasonLogSplitsMultiSeasonFate
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.broodCollapseExact' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.broodCollapseExact
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.overharvestStepBound' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.overharvestStepBound
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.overharvestCollapseHorizon' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.overharvestCollapseHorizon
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.sustainableCorridorInvariant' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.sustainableCorridorInvariant
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.multiSeasonSustainabilityIff
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.stockAtLeCap' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.stockAtLeCap
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.singleSeasonOptimalCollapsesParametric' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.singleSeasonOptimalCollapsesParametric
+
+/-- info: 'Dao.Alignment.MultiSeasonRegen.singleSeasonOptimalCollapsesMultiSeason' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.MultiSeasonRegen.singleSeasonOptimalCollapsesMultiSeason
+
 -- `Dao.Alignment.Refinement` (`0`-axiom `Init` + `Dao.Core` + `Dao.Alignment.CoAlignment` ONLY)
 /-- info: 'Dao.Alignment.Refinement.runtimePassRefinesKernelViability' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.Refinement.runtimePassRefinesKernelViability
@@ -2380,6 +2473,8 @@ run_cmd do
     `Dao.Alignment.CoAlignment,
     `Dao.Alignment.BrakeReview,
     `Dao.Alignment.TR2SplitBridge,
+    `Dao.Alignment.CompoundingLockIn,
+    `Dao.Alignment.MultiSeasonRegen,
     `Dao.Alignment.ReflectiveAgency,
     `Dao.Alignment.CoGovernance,
     `Dao.Alignment.ProjectedReport,
@@ -2396,6 +2491,8 @@ run_cmd do
     "Dao.Alignment.CoAlignment",
     "Dao.Alignment.BrakeReview",
     "Dao.Alignment.TR2SplitBridge",
+    "Dao.Alignment.CompoundingLockIn",
+    "Dao.Alignment.MultiSeasonRegen",
     "Dao.Alignment.Refinement",
     "Dao.Alignment.GatedRuntime"
   ]
@@ -2542,6 +2639,8 @@ run_cmd do
     "Dao.Learning.CompressionBridge.",
     "Dao.Alignment.CoAlignment.",
     "Dao.Alignment.BrakeReview.",
+    "Dao.Alignment.CompoundingLockIn.",
+    "Dao.Alignment.MultiSeasonRegen.",
     "Dao.Alignment.ReflectiveAgency.",
     "Dao.Alignment.CoGovernance.",
     "Dao.Alignment.Mechanistic.",
