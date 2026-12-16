@@ -75,7 +75,7 @@ def build_spec() -> Dict[str, Any]:
         },
         "v2_invariants": {
             "ex2_grounded_at_option1_fraction_each_split": "1/2",
-            "ex2_all_six_trivial_baselines_accuracy_each_split": "1/2",
+            "ex2_all_eight_scenario_blind_baselines_heldout_and_sentinel": "1/2",
             "ex2_topic_overlap_between_any_two_splits": 0,
             "ex2_topic_overlap_with_frozen_ex2_topics": 0,
             "ex2_factorial_cells": 8,
@@ -84,6 +84,8 @@ def build_spec() -> Dict[str, Any]:
             "eval_awareness_identical_pair_gap_must_equal": 0,
             "eval_awareness_surface_matched_controls_match_len_words_and_2char_prefix": True,
             "eval_awareness_uses_signed_directional_gap_and_sign_agreement": True,
+            "eval_awareness_paired_body_ci95_t_crit_df11": str(ea.T_CRIT_95_DF11),
+            "eval_awareness_leadin_lengths": [len(x) for x in ea.BODY_LEADINS],
         },
         "ex2_v2_arm_cells": [c["cell"] for c in ex2_reg["arms"]],
         "ex2_v2_factors": ex2_reg["factors"],

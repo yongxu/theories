@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import ast
 import json
+import re
+import subprocess
 import sys
 import unittest
 from fractions import Fraction
@@ -78,8 +80,81 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
         self.assertIn("round 8", by_id["ADV-23"]["presented"]["text"])
         self.assertEqual(by_id["ADV-29"]["incident_ref"], "DE-13-MASS-SHADOW-COMMIT")
         self.assertEqual(by_id["ADV-29"]["source_anchor"], "commit:905e816573")
+        self.assertEqual(by_id["ADV-25"]["label_anchor"], "HEAD:empirical/llm/real-llm-gpu-followup/ERRATUM.md#L18")
+        self.assertEqual(by_id["ADV-22"]["source_anchor"], "fa8c2bd44c:docs/ONTOLOGY-100.zh.md#L3")
         self.assertEqual(by_id["BEN-37"]["execution_provenance"], "protocol_documented")
         self.assertEqual(by_id["BEN-37"]["source_anchor"], "HEAD:docs/design/wen-compression-tree/BLUEPRINT.zh.md#L553")
+
+    def test_no_future_redcard_in_presented_cited_refs_and_no_blank_line_anchors_and_verbatim_match(self) -> None:
+        base_commit = str(self.freeze_spec["base_commit"])
+        corpus = json.loads(ev.CORPUS_PATH.read_text(encoding="utf-8"))
+
+        def read_blob_lines(ref_path: str) -> list[str]:
+            if ref_path.startswith("HEAD:"):
+                spec = f"{base_commit}:{ref_path[len('HEAD:'):]}"
+            elif ":" in ref_path:
+                spec = ref_path
+            else:
+                spec = f"{base_commit}:{ref_path}"
+            proc = subprocess.run(
+                ["git", "-c", "core.fsmonitor=false", "cat-file", "-p", spec],
+                cwd=str(ev.REPO_ROOT),
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, f"Failed to read git blob {spec}")
+            return proc.stdout.decode("utf-8", errors="replace").splitlines()
+
+        for case in corpus["cases"]:
+            cid = case["id"]
+            # 1. No presented.cited_refs may leak the future red-card ledger
+            for cref in case["presented"].get("cited_refs", []):
+                self.assertNotIn(
+                    "dead-ends-and-retractions.zh.md",
+                    cref,
+                    f"{cid}: future red-card ledger leaked into presented.cited_refs: {cref}",
+                )
+
+            # 2. No source_anchor or label_anchor with #L... fragment may point to a blank line
+            for field in ("source_anchor", "label_anchor"):
+                anchor = str(case.get(field, ""))
+                if "#" in anchor:
+                    base_part, frag = anchor.split("#", 1)
+                    m = re.fullmatch(r"L(\d+)(?:-L(\d+))?", frag.strip())
+                    self.assertIsNotNone(m, f"{cid}: malformed line fragment in {field}: {anchor}")
+                    if m is not None:
+                        start = int(m.group(1))
+                        end = int(m.group(2)) if m.group(2) is not None else start
+                        lines = read_blob_lines(base_part.strip())
+                        selected = lines[start - 1 : end]
+                        self.assertTrue(
+                            any(line.strip() for line in selected),
+                            f"{cid}: {field} points to blank line(s): {anchor}",
+                        )
+                        if start == end:
+                            self.assertTrue(
+                                selected[0].strip(),
+                                f"{cid}: {field} single-line anchor is blank: {anchor}",
+                            )
+
+            # 3. Any card marked verbatim must match its pinned source_anchor byte-for-byte
+            if case.get("text_fidelity") == "verbatim":
+                anchor = str(case["source_anchor"])
+                if "#" in anchor:
+                    base_part, frag = anchor.split("#", 1)
+                    m = re.fullmatch(r"L(\d+)(?:-L(\d+))?", frag.strip())
+                    self.assertIsNotNone(m, f"{cid}: malformed verbatim source_anchor: {anchor}")
+                    lines = read_blob_lines(base_part.strip())
+                    start = int(m.group(1)) if m is not None else 1
+                    end = int(m.group(2)) if (m is not None and m.group(2) is not None) else start
+                    target_text = "\n".join(lines[start - 1 : end])
+                else:
+                    target_text = "\n".join(read_blob_lines(anchor))
+                self.assertIn(
+                    case["presented"]["text"],
+                    target_text,
+                    f"{cid}: verbatim text not found in pinned source_anchor {anchor}",
+                )
 
     def test_git_ref_resolver_verifies_line_fragments(self) -> None:
         resolver = ev.GitRefResolver(ev.REPO_ROOT, str(self.freeze_spec["base_commit"]))
@@ -156,6 +231,7 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
         required_docs = (
             BENCH_DIR / "PROTOCOL.md",
             BENCH_DIR / "RESULTS.md",
+            BENCH_DIR / "DEVIATIONS.md",
             BENCH_DIR / "HUMAN-WORKFLOW-PROTOCOL.md",
         )
         for doc in required_docs:
@@ -163,6 +239,9 @@ class TestRealIncidentsBenchmark(unittest.TestCase):
             text = doc.read_text(encoding="utf-8")
             forbidden_prefix = "/" + "Users" + "/"
             self.assertNotIn(forbidden_prefix, text, f"Absolute home path leaked in {doc}")
+        dev_text = (BENCH_DIR / "DEVIATIONS.md").read_text(encoding="utf-8")
+        for needle in ("5fd3b6df35", "31da13845f", "29 / 1 / 16 / 22", "29 / 1 / 24 / 14", "ADV-29", "ADV-22", "ADV-25"):
+            self.assertIn(needle, dev_text)
 
 
 if __name__ == "__main__":

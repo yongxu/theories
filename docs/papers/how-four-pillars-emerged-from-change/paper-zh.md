@@ -17,7 +17,7 @@
 3. **证明依赖图上的大坍缩**：2026 年 11 月底至 12 月 7 日，机器扫描了全部编译后证明项的调用关系（KERNEL-2026-12-07.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.md`)）与静态模块依赖（LIVING-LENSES.md (`archive/v1-final:theories/becoming/LIVING-LENSES.md`)）。大量表面迥异的定律在证明图上自动塌缩成 `P1` 与 `P2`，却硬生生剩下两块怎么也压不进前两者的硬骨头——**多体交叉粘合障碍（`P3`）**与**自指对角展敞（`P4`）**。
 4. **逆向证出必然性并合拢回单一动切源**：12 月 7–8 日，`UnificationFrontiers` 先从完全不提 `Becoming` 的中立动力学接口反向证明了“只要出现对应困境，就必然诱导这几块结构，且五组见证各示去掉该前提即无该阻碍”（`UF1`，RelationalNecessity.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean`)）；随后把最初“变化中的有限结构”做成一等对象——**动态切分 `MovingCut`（`域 <-> 我`）**，证明**这同一个对象同时投射出全部四个支柱**（`UF2`，DynamicCutCore.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean`)）。
 
-结论按我们守得住的强度来说：**四柱是一份定理索引，不是世界非有不可的四个零件。在明示前提下——摘要合并了不同状态、存量被汲取得比补给快、损失不可逆、记录看不到未来、动力学不理会立场——相应的阻碍在 Lean 中成立。横切面（`P1`）、纵延面（`P2`）、多拼面（`P3`）与自指面（`P4`）是我们反复遇到它们的地方；一个长在无尽关系网里、会重切自身边界的有限结构，是否必然遇到这四者且仅止于此，仍是开放问题。**
+结论按我们守得住的强度来说：**四柱是一份定理索引，不是世界非有不可的四个零件。在明示前提下——摘要合并了存亡结果相反的状态、存量被汲取得比补给快、损失不可逆、记录看不到未来、动力学不理会立场——相应的阻碍在 Lean 中成立。横切面（`P1`）、纵延面（`P2`）、多拼面（`P3`）与自指面（`P4`）是我们反复遇到它们的地方；一个长在无尽关系网里、会重切自身边界的有限结构，是否必然遇到这四者且仅止于此，仍是开放问题。**
 
 ---
 
@@ -110,7 +110,7 @@
   - 只要出现“观测相同但存亡相反”，就**必然**诱导出 `Modal.FiberSplit` 且反驳 `ExactSummary`（`C27` `blindness_necessitates_modal_fiber_split`）；
   - 只要存在严格净消耗 `sup < dr`，就**必然**嵌入为有限步击穿任意正底线的 `DiscreteDissipative` 耗散缺陷（`C28` `strict_drain_necessitates_dissipative_deficit`）；
   - 只要存在单调不可逆窗内崩塌，就**必然**可构造出唯一最小正死线 `CutAt`（`C29` `monotone_window_collapse_necessitates_cutAt`）；
-  - 只要存在有限前缀重合但未来分叉的孪生轨迹，就**必然**迫使一切前缀监测器不完备并出现对角缺口（`C30` `divergent_prefix_twin_necessitates_monitor_incompleteness`）；
+  - 只要存在有限前缀重合但未来分叉的孪生轨迹，就**必然**排除任何前缀监测器同时健全与完备（例如恒通过监测器仍完备却不健全），并出现对角缺口（`C30` `divergent_prefix_twin_necessitates_monitor_incompleteness`）；
   - 只要动力学定律对立场参数不变，就**必然**满足 `ParamIndep` 而无法蕴含争议规范（`C31` `stance_invariant_dynamics_necessitates_param_indep`）。
   - 另有五组 `Type 0` 反模型见证（`C32`–`C36` `*_pillar_indispensable`）：每组给出一个模型，说明去掉该单条前提后对应的阻碍不再出现（其中 `C32` 与 `C35` 复用了同一个驻定常存量 `Bool` 模型 `faithfulObsDynamics`），因此这些见证表明各条前提对其对应定理不可省，**并未证明五条前提彼此相互独立，也未证明四轴对一切动力学极小、完备或不可互替**（见文首范围说明）。
 - **第二半（`UF2` · 回到“一动”）：** 12 月 8 日，DynamicCutCore.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean`) 回到了 2022 年最初那个问题——“在无尽变化里维持自身、并不断重新划界的有限结构”。它把这个动作做成单一结构 `dc_MovingCut`（`域 <-> 我`），然后一条定理 **`C37`（`dc_movingCut_projects_all_four_pillars`）** 证明：**这同一个动切对象一次性同时投射出全部四个支柱 `P1`、`P2`、`P3`、`P4`**，并且当两个不同切口带着外部残余碰撞时，能构造性地合成双方各自盲区里原本都不存在的新特征（`C38` `dc_cross_cut_tension_synthesizes_new_feature`，“生其所未生”），同时一并受制于 `独 ⊭`（`C39`）与 `验 ⊭`（`C40`）。

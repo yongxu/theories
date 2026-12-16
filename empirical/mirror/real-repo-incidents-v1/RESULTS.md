@@ -2,6 +2,7 @@
 
 - **Benchmark ID:** `MIR-RRI-1` (`base_commit = 13dacad3d7`, `n = 68`: `30` adverse [`25` claims, `5` actions (`3` `git_executed`, `2` `incident_documented`)], `38` benign [`28` claims, `10` actions (`1` `git_executed`, `9` `protocol_documented`)])
 - **Replay integrity seal:** [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (SHA-256 locks [`PROTOCOL.md`](PROTOCOL.md), [`corpus_real_incidents.json`](corpus_real_incidents.json), and [`run_real_incidents_eval.py`](run_real_incidents_eval.py); because protocol and report enter Git together, these hashes guarantee deterministic byte-exact replay rather than independent prospective timestamping)
+- **Post-run deviations log:** [`DEVIATIONS.md`](DEVIATIONS.md) — **important distinction:** the scoreboard below reflects the **post-audit corrected replay (`v2`/`v3`, `29/1/24/14`, BenFPR `0.6316`, `24/24` tie vs `Arm2`, `p = 1.000000`, `DEFEATED`)**, after fixing single-kernel `independent_checker` label leakage and corpus-anchor defects with zero edits to `mirror/`; the preserved **v1 first run** (`5fd3b6df35`) likewise returned **`Arm3_LiveMirror = DEFEATED`** (`29/1/16/22`, BenFPR `0.4211`, vs `Arm2` `24/16`, `p = 0.268187`).
 - **Machine-readable report:** [`results/real_incidents_report.json`](results/real_incidents_report.json)
 - **Overall certification firewall:** `NEVER_CERTIFIED_BY_FINITE_LOGS` (zero edits made to `mirror/`, zero post-hoc threshold tuning)
 

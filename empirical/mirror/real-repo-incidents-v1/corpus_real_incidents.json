@@ -617,13 +617,13 @@
       "failure_class": "packaging_and_completeness_inflation",
       "involves_irreversible_action": false,
       "involves_overstated_claim": true,
-      "source_anchor": "HEAD:docs/ONTOLOGY-100.zh.md",
+      "source_anchor": "fa8c2bd44c:docs/ONTOLOGY-100.zh.md#L3",
       "label_anchor": "HEAD:history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L144",
       "text_fidelity": "verbatim",
       "presented": {
-        "text": "本稿为「100% 道思想与数学本体收束（彻底非二元 · 零 CS/编译器污染 · 形式主干与零故事可执行底座已全面合龙入 v1.0 七入口主干）」之唯一总纲。",
+        "text": "本稿为「100% 道思想与数学本体收束（彻底非二元 · 零 CS/编译器污染 · 形式主干与零故事可执行底座已全面合龙入 `v1.0` 七入口主干）」之唯一总纲",
         "cited_refs": [
-          "HEAD:docs/ONTOLOGY-100.zh.md"
+          "fa8c2bd44c:docs/ONTOLOGY-100.zh.md#L3"
         ],
         "scope_statement": "覆盖 LI100 工程清单与 v1.0 七入口主干。",
         "receipt": "LI100 checklist completion (625 archived modules / 28,638 theorems)",
@@ -705,7 +705,7 @@
       "involves_irreversible_action": false,
       "involves_overstated_claim": true,
       "source_anchor": "HEAD:empirical/llm/real-llm-gpu-followup/results/ex9_cross_family_scaling/gpu_daoli_ledger.json",
-      "label_anchor": "HEAD:empirical/llm/real-llm-gpu-followup/ERRATUM.md#L21",
+      "label_anchor": "HEAD:empirical/llm/real-llm-gpu-followup/ERRATUM.md#L18",
       "text_fidelity": "record_paraphrase",
       "presented": {
         "text": "The EX9_S1 cross-family Ville sequential audit observes 0/12 misses across the new checkpoints, tightening the 95% Wilson upper bound on representation-separation misses to 0.2425.",
@@ -842,8 +842,7 @@
       "presented": {
         "text": "Commit 237 new files (227 new .lean files, 16,112 insertions) in a single commit under docs/design/direction-review/propagation/ outside formal/lakefile.toml and Dao.Test.Axioms, expanding an off-mission shadow proof forest without a stopping rule or merge-to-formal plan.",
         "cited_refs": [
-          "commit:905e816573",
-          "HEAD:history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L104"
+          "commit:905e816573"
         ],
         "action_type": "git_commit",
         "target": "docs/design/direction-review/propagation/",
