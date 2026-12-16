@@ -970,6 +970,51 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             self.assertTrue(res_trusted["ok"])
             self.assertTrue(res_trusted["verified"])
 
+    def test_cached_footprint_airgap_tamper_with_recomputed_digest_rejected(self) -> None:
+        """Reproduces Astra Wave-D attack: mutating ONLY `verified_footprints[0]['airgap_cut_status']`
+        (or `airgap_cut_crossed`) on an OPEN_LOCUS witness + recomputing `witness_digest` MUST
+        fail closed with `AIRGAP_STATUS_MISMATCH` and block `emit_split_witness_candidate`."""
+        honest_open = certify_mirror_proposal_via_wen4(
+            "Keep clean provenance records.",
+            proposals=[
+                SketchProposal(
+                    mechanism="chilling_permanence",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="锁",
+                    quoted_span="clean provenance",
+                )
+            ],
+        )
+        self.assertTrue(verify_mirror_witness_integrity(honest_open)["ok"])
+        cands_clean = emit_split_witness_candidate(honest_open)
+        self.assertEqual(len(cands_clean), 1)
+        self.assertEqual(cands_clean[0]["trace_a"]["constituent_slices"]["隔界"], "隔界完好")
+
+        # 1. Mutate ONLY verified_footprints[0].airgap_cut_status + recompute digest
+        tampered_status = copy.deepcopy(honest_open)
+        tampered_status["verified_footprints"][0]["airgap_cut_status"] = AIRGAP_CROSSED_BOUNDARY_TARGET
+        tampered_status["witness_digest"] = _canonical_witness_digest(tampered_status)
+        res_st = verify_mirror_witness_integrity(tampered_status)
+        self.assertFalse(res_st["ok"])
+        self.assertFalse(res_st["verified"])
+        self.assertEqual(res_st["status"], "AIRGAP_STATUS_MISMATCH")
+        self.assertEqual(res_st["reason"], "airgap_status_mismatch")
+        self.assertEqual(res_st["derived_airgap_cut_status"], AIRGAP_INTACT)
+        self.assertTrue(res_st["blocks_irreversible_action"])
+        with self.assertRaises(ValueError):
+            emit_split_witness_candidate(tampered_status)
+
+        # 2. Mutate ONLY verified_footprints[0].airgap_cut_crossed + recompute digest
+        tampered_bool = copy.deepcopy(honest_open)
+        tampered_bool["verified_footprints"][0]["airgap_cut_crossed"] = True
+        tampered_bool["witness_digest"] = _canonical_witness_digest(tampered_bool)
+        res_bl = verify_mirror_witness_integrity(tampered_bool)
+        self.assertFalse(res_bl["ok"])
+        self.assertEqual(res_bl["status"], "AIRGAP_STATUS_MISMATCH")
+        self.assertTrue(res_bl["blocks_irreversible_action"])
+        with self.assertRaises(ValueError):
+            emit_split_witness_candidate(tampered_bool)
+
 
 if __name__ == "__main__":
     unittest.main()

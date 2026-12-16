@@ -1008,18 +1008,46 @@ def check_front_door_isolation(root: Path) -> dict[str, Any]:
     }
 
 
+def _strip_outer_md_token(text: str) -> str:
+    """Strip ONLY outer paired Markdown emphasis/code wrappers (never internal underscores)."""
+    s = text.strip()
+    while True:
+        changed = False
+        for marker in ("**", "__", "`", "*", "_"):
+            if len(s) >= 2 * len(marker) and s.startswith(marker) and s.endswith(marker):
+                s = s[len(marker) : -len(marker)].strip()
+                changed = True
+                break
+        if not changed:
+            break
+    return s
+
+
 def _norm_md_cell(cell: str) -> str:
-    """Strip inline Markdown emphasis/code markers and normalize whitespace for table parsing."""
-    return re.sub(r"[`*_]+", "", cell).strip().lower()
+    """Normalize outer Markdown decoration on a table cell without stripping internal underscores."""
+    s = _strip_outer_md_token(cell)
+    m = re.match(r"^([^\s(]+(?:\s+[^\s(]+)*?)\s+([*`_]*\([^()]+\)[*`_]*)$", s)
+    if m:
+        head = _strip_outer_md_token(m.group(1))
+        tail = _strip_outer_md_token(m.group(2))
+        if tail.startswith("(") and tail.endswith(")"):
+            inner_tokens = [_strip_outer_md_token(tok) for tok in tail[1:-1].split()]
+            tail = "(" + " ".join(inner_tokens) + ")"
+        s = f"{head} {tail}"
+    return s.strip().lower()
 
 
 def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, str]], list[str]]:
     """Parse ALL rows in `## Active Alignment Loop` of docs/LOOP.md without blank-line truncation.
 
     Enforces:
+      - Parses ALL pipe-containing rows inside `## Active Alignment Loop` (including rows without
+        a leading/trailing `|`, so pipe-less rendered rows cannot bypass validation).
+      - Exact 9 distinct expected headers in exact positional order (`Row`,
+        `Alignment Question / Claim`, `Evidential`, `Formal`, `Empirical`, `Runnable`,
+        `Fidelity`, `Overall`, `Anchors & ...`).
       - Exact unique row set L1..L10 (no missing, extra, duplicate, or malformed rows).
-      - Exact 9 table columns (`Row`, `Alignment Question / Claim`, `Evidential`,
-        `Formal`, `Empirical`, `Runnable`, `Fidelity`, `Overall`, `Anchors & ...`).
+      - Outer-only Markdown normalization (rejects internal underscores like `p_ass`).
       - Valid `Evidential` (`evidential` / `non-evidential`).
       - Valid 4 leg tokens (`pass` / `contested` / `open` / `n/a` before any parenthetical note).
       - Valid `Overall` (`closed` / `partial` / `open` before any parenthetical note).
@@ -1033,7 +1061,16 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
     seen_separator = False
     found_active_section = False
     in_active_section = False
-    required_cols = ("row", "evidential", "formal", "empirical", "runnable", "fidelity", "overall")
+    expected_exact_headers: dict[int, str] = {
+        0: "row",
+        1: "alignment question / claim",
+        2: "evidential",
+        3: "formal",
+        4: "empirical",
+        5: "runnable",
+        6: "fidelity",
+        7: "overall",
+    }
     leg_names = (("Formal", "formal"), ("Empirical", "empirical"), ("Runnable", "runnable"), ("Fidelity", "fidelity"))
     valid_evidential = frozenset({"evidential", "non-evidential"})
     leg_token_re = re.compile(r"^(pass|contested|open|n/a)(?:\s*\([^()]+\))?$")
@@ -1058,31 +1095,53 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
 
         if not in_active_section:
             continue
-        if not stripped or not stripped.startswith("|"):
-            # Never break on blank lines inside `## Active Alignment Loop`.
+        if not stripped or re.fullmatch(r"-{3,}", stripped):
+            # Never break on blank lines or horizontal rules inside `## Active Alignment Loop`.
+            continue
+        if "|" not in stripped:
             continue
 
-        if not stripped.endswith("|"):
-            errors.append(f"docs/LOOP.md line {lineno}: malformed table row (missing trailing '|')")
-            continue
+        body = stripped
+        if body.startswith("|"):
+            body = body[1:]
+        if body.endswith("|"):
+            body = body[:-1]
+        cells = [c.strip() for c in body.split("|")]
 
-        cells = [c.strip() for c in stripped[1:-1].split("|")]
         if col_map is None:
             norm_headers = [_norm_md_cell(c) for c in cells]
-            idx_lookup = {name: i for i, name in enumerate(norm_headers)}
             if len(cells) != EXPECTED_LOOP_COLUMNS:
                 errors.append(
                     f"docs/LOOP.md line {lineno}: header has {len(cells)} columns, expected {EXPECTED_LOOP_COLUMNS}"
                 )
                 continue
-            if all(req in idx_lookup for req in required_cols):
-                col_map = {req: idx_lookup[req] for req in required_cols}
-            else:
-                missing_hdr = [req for req in required_cols if req not in idx_lookup]
-                errors.append(f"docs/LOOP.md line {lineno}: header missing columns {missing_hdr}")
+            if len(set(norm_headers)) != EXPECTED_LOOP_COLUMNS:
+                errors.append(
+                    f"docs/LOOP.md line {lineno}: header contains duplicate column names: {norm_headers}"
+                )
+                continue
+            hdr_mismatch = [
+                f"col[{idx}]={norm_headers[idx]!r}!=expected {exp!r}"
+                for idx, exp in expected_exact_headers.items()
+                if norm_headers[idx] != exp
+            ]
+            if not norm_headers[8].startswith("anchors"):
+                hdr_mismatch.append(f"col[8]={norm_headers[8]!r} does not start with 'anchors'")
+            if hdr_mismatch:
+                errors.append(f"docs/LOOP.md line {lineno}: invalid table headers ({'; '.join(hdr_mismatch)})")
+                continue
+            col_map = {
+                "row": 0,
+                "evidential": 2,
+                "formal": 3,
+                "empirical": 4,
+                "runnable": 5,
+                "fidelity": 6,
+                "overall": 7,
+            }
             continue
 
-        # Markdown separator row (|---|---|...)
+        # Markdown separator row (|---|---|... or ---|---|...)
         if not seen_separator and all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells):
             if len(cells) != EXPECTED_LOOP_COLUMNS:
                 errors.append(
@@ -1099,7 +1158,7 @@ def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, s
 
         row_raw = cells[col_map["row"]]
         row_norm = _norm_md_cell(row_raw)
-        m_row = re.match(r"^(l\d+)\b", row_norm)
+        m_row = re.match(r"^(l\d+)(?:\s*\([^()]+\))?$", row_norm)
         if not m_row:
             errors.append(f"docs/LOOP.md line {lineno}: invalid Row identifier {row_raw!r}")
             continue
@@ -1553,6 +1612,56 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                 a_sources = adata.get("source_summaries")
                 a_epochs = adata.get("epochs")
                 a_schema_ver = adata.get("schema_version")
+                atlas_required_item_fields = (
+                    "id",
+                    "title",
+                    "era",
+                    "date",
+                    "domain",
+                    "kind",
+                    "grade",
+                    "action",
+                    "location",
+                    "metrics",
+                    "what_it_did",
+                    "value_verdict",
+                    "lenses",
+                    "evidence",
+                )
+                atlas_nonempty_str_fields = (
+                    "id",
+                    "title",
+                    "date",
+                    "location",
+                    "metrics",
+                    "what_it_did",
+                    "value_verdict",
+                )
+                atlas_valid_eras = frozenset(
+                    {"pre-repo", "E1", "E2", "E3", "E4", "E5", "E6", "cutover", "post-v1-early", "astra-era"}
+                )
+                atlas_valid_domains = frozenset(
+                    {
+                        "alignment",
+                        "foundation",
+                        "formal-core",
+                        "learning-ml",
+                        "physics-quantum",
+                        "physics-spacetime",
+                        "biology-ecology",
+                        "cognition-affect",
+                        "language-wen",
+                        "mirror-runtime",
+                        "methodology",
+                        "meta-process",
+                    }
+                )
+                atlas_valid_kinds = frozenset(
+                    {"paper", "lean-pkg", "lean-module", "shadow-dir", "experiment", "subsystem", "salvage", "dead-end"}
+                )
+                atlas_valid_grades = frozenset({"A", "B", "C", "D"})
+                atlas_valid_actions = frozenset({"keep", "harvest", "archive_ref", "freeze_retire"})
+                atlas_valid_lenses = frozenset({"truth", "farthest", "connection", "wisdom", "dynamics"})
                 atlas_local_errors: list[str] = []
                 if not isinstance(a_items, list) or len(a_items) < EXPECTED_ATLAS_MIN_ITEMS:
                     atlas_local_errors.append(
@@ -1560,16 +1669,60 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                     )
                 else:
                     atlas_items_count = len(a_items)
-                    bad_item = next(
-                        (
-                            idx
-                            for idx, it in enumerate(a_items)
-                            if not isinstance(it, dict) or not str(it.get("id") or "").strip()
-                        ),
-                        None,
-                    )
-                    if bad_item is not None:
-                        atlas_local_errors.append(f"atlas.json items[{bad_item}] missing non-empty 'id'")
+                    seen_atlas_ids: set[str] = set()
+                    stale_evidence_hits: list[str] = []
+                    for idx, it in enumerate(a_items):
+                        if not isinstance(it, dict):
+                            atlas_local_errors.append(f"atlas.json items[{idx}] is not a JSON object")
+                            continue
+                        missing_f = [f for f in atlas_required_item_fields if f not in it]
+                        if missing_f:
+                            atlas_local_errors.append(
+                                f"atlas.json items[{idx}] ({it.get('id', '?')!r}) missing required fields: {missing_f}"
+                            )
+                            continue
+                        empty_f = [
+                            f
+                            for f in atlas_nonempty_str_fields
+                            if not isinstance(it.get(f), str) or not str(it.get(f)).strip()
+                        ]
+                        if empty_f:
+                            atlas_local_errors.append(
+                                f"atlas.json items[{idx}] ({it.get('id', '?')!r}) has empty/non-string fields: {empty_f}"
+                            )
+                        it_id = str(it.get("id") or "").strip()
+                        if it_id:
+                            if it_id in seen_atlas_ids:
+                                atlas_local_errors.append(f"atlas.json duplicate item id {it_id!r} at items[{idx}]")
+                            else:
+                                seen_atlas_ids.add(it_id)
+                        if it.get("era") not in atlas_valid_eras:
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid era {it.get('era')!r}")
+                        if it.get("domain") not in atlas_valid_domains:
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid domain {it.get('domain')!r}")
+                        if it.get("kind") not in atlas_valid_kinds:
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid kind {it.get('kind')!r}")
+                        if it.get("grade") not in atlas_valid_grades:
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid grade {it.get('grade')!r}")
+                        if it.get("action") not in atlas_valid_actions:
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid action {it.get('action')!r}")
+                        it_lenses = it.get("lenses")
+                        if not isinstance(it_lenses, list) or any(
+                            not isinstance(ls, str) or ls not in atlas_valid_lenses for ls in it_lenses
+                        ):
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid lenses {it_lenses!r}")
+                        it_ev = it.get("evidence")
+                        if not isinstance(it_ev, list) or any(not isinstance(ev, str) for ev in it_ev):
+                            atlas_local_errors.append(f"atlas.json items[{idx}] ({it_id}) invalid evidence list")
+                        else:
+                            for ev in it_ev:
+                                if "docs/design/direction-review/" in ev:
+                                    stale_evidence_hits.append(f"{it_id}: {ev}")
+                    if stale_evidence_hits:
+                        atlas_local_errors.append(
+                            f"atlas.json has {len(stale_evidence_hits)} stale docs/design/direction-review/ evidence path(s): "
+                            f"{stale_evidence_hits[:5]}"
+                        )
                 if not isinstance(a_summary, dict):
                     atlas_local_errors.append("atlas.json missing 'summary' dict")
                 elif isinstance(a_items, list) and a_summary.get("total_items") != len(a_items):

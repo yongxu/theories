@@ -11,10 +11,21 @@
 
 ## 本地运行 · Local Quickstart
 
-On a fresh clone, build the local WebAssembly bundles once from source (the frozen micro-kernel `wen/web/dist/daoli_kernel_wasm.wasm` is tracked verbatim in Git and preserved untouched; for full `stage2 == stage3` self-hosting also run `node --no-maglev wen/tests/test_bootstrap_phase4b.mjs`):
+On a fresh clone, build the local WebAssembly bundles once from source using the authoritative Dual-WASM bootstrap (matching `.github/workflows/ci.yml`; the frozen micro-kernel `wen/web/dist/daoli_kernel_wasm.wasm` is tracked verbatim in Git and preserved untouched):
 
 ```bash
-cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown && node --no-maglev wen/web/copy_wasm.mjs
+# 1. Build the 7 zero-import/zero-float WASM crates (incl. daoli-seed-wasm) and assemble wen/web/dist/
+cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
+  -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
+  -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm
+node --no-maglev wen/web/copy_wasm.mjs
+
+# 2. Emit & verify active Wen 4.0 self-hosted compiler stages (wen4_compiler_stage1/stage2.wasm + wen4_kernel.wasm; stage1 == stage2 == stage3)
+cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist
+node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs
+
+# Optional: rebuild archived Wen 3.0 self-hosted compiler stage2 == stage3 (wen-stage2.wasm, distinct from active Wen 4.0 wen4_compiler_stage2.wasm)
+# node --no-maglev wen/tests/test_bootstrap_phase4b.mjs && node --no-maglev wen/web/copy_wasm.mjs
 ```
 
 Serve `wen/web/` on loopback (`127.0.0.1`, default port `8787`, strict Content-Security-Policy with zero external requests):
@@ -65,9 +76,12 @@ Wen 4.0 tracks what the kernel and execution compiler actually verify vs. what r
 Run from the repository root (`EXACT_LEAN=0` keeps Lean out of the loop):
 
 ```bash
-# Self-hosted stage2 == stage3 fixed point & wen-sitop.wasm zero-import/zero-float ABI
+# Archived Wen 3.0 stage2 == stage3 (wen-stage2.wasm) & wen-sitop.wasm zero-import/zero-float ABI
 EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/history/wen3-archive/wen-sitop/verify_wen_sitop.py
 node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
+
+# Active Wen 4.0 self-hosted compiler fixed point (wen4_compiler_stage2.wasm == stage3)
+node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs
 
 # Unified Situation Mirror CLI (26 golden vectors + 6 tamper controls)
 node --no-maglev wen/scripts/sitop_cli.mjs demo --engine wen-sitop

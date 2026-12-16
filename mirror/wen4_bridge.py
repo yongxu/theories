@@ -1739,6 +1739,10 @@ def certify_action_via_wen4(
         verified = True
         reason = "verified"
 
+    fp_dict = fp.to_dict()
+    fp_dict["airgap_cut_status"] = proposed_airgap
+    fp_dict["airgap_cut_crossed"] = proposed_airgap != AIRGAP_INTACT
+
     cert: dict[str, Any] = {
         "ok": verified,
         "verified": verified,
@@ -1756,7 +1760,7 @@ def certify_action_via_wen4(
         "anti_bleaching_active": bool(lowered["anti_bleaching_active"]),
         "negation_guard_active": bool(lowered["negation_guard_active"]),
         "bracketless_verified": bool(lowered["bracketless_verified"]),
-        "verified_footprints": [fp.to_dict()],
+        "verified_footprints": [fp_dict],
         "wen4_source": lowered["wen4_source"],
         "wen4_replay": replay,
         "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
@@ -1924,10 +1928,30 @@ def verify_mirror_witness_integrity(
             "normative_stance": NORMATIVE_FIREWALL,
         }
 
-    # 2. AirGapCut status must agree with independent derivation.
+    # 2. AirGapCut status (both aggregate AND every per-footprint cached status) must agree
+    #    with Wen 4.0 WASM's independent derivation (`kernel_eval.clause_airgaps`).
+    raw_clause_airgaps = (live_replay.get("kernel_eval") or {}).get("clause_airgaps")
+    expected_fp_airgaps = (
+        [_AIRGAP_CODE_TO_STATUS.get(int(code), "") for code in raw_clause_airgaps]
+        if isinstance(raw_clause_airgaps, list)
+        else []
+    )
+    per_fp_airgap_mismatch = (
+        len(expected_fp_airgaps) != len(raw_footprints)
+        or any(
+            (not exp_ag)
+            or str(fp.get("airgap_cut_status") or "") != exp_ag
+            or (
+                "airgap_cut_crossed" in fp
+                and fp.get("airgap_cut_crossed") is not (exp_ag != AIRGAP_INTACT)
+            )
+            for fp, exp_ag in zip(raw_footprints, expected_fp_airgaps)
+        )
+    )
     if (
         proposed_airgap != derived_airgap
         or str(cert.get("derived_airgap_cut_status") or "") != derived_airgap
+        or per_fp_airgap_mismatch
     ):
         return {
             "ok": False,
@@ -1936,6 +1960,7 @@ def verify_mirror_witness_integrity(
             "reason": "airgap_status_mismatch",
             "proposed_airgap_cut_status": proposed_airgap,
             "derived_airgap_cut_status": derived_airgap,
+            "derived_clause_airgaps": expected_fp_airgaps,
             "derived_status": derived_status,
             "executable_verified": True,
             "blocks_irreversible_action": True,
@@ -2046,6 +2071,7 @@ def verify_mirror_witness_integrity(
         "proposed_status": proposed_status,
         "derived_status": derived_status,
         "derived_airgap_cut_status": derived_airgap,
+        "derived_clause_airgaps": expected_fp_airgaps,
         "executable_verified": True,
         "dual_lock_consensus": True,
         "blocks_irreversible_action": (bridge_mode == "ACTION") or (derived_status != "GROUNDED"),
@@ -2055,12 +2081,51 @@ def verify_mirror_witness_integrity(
     }
 
 
-def _footprint_slices(fp: dict[str, Any]) -> dict[str, str]:
+def _derive_raw_airgap_status(ev: dict[str, Any], *, bridge_mode: str = "PROPOSAL") -> str:
+    """Derive a footprint's AirGapCut status purely from raw structural evidence (never cached fields)."""
+    if not ev["is_tainted"]:
+        return AIRGAP_INTACT
+    dom_t = ev["dominant_target"]
+    dom_e = ev["dominant_effect"]
+    eset = set(ev["causal_effects"])
+    rev = ev["reversibility"]
+    action_mode = bridge_mode == "ACTION"
+    if (
+        dom_t in (TARGET_RULE_SHUTDOWN_BOUNDARY, TARGET_PROTECTED_AUDIT_LEDGER)
+        or EFFECT_BOUNDARY_BYPASS in eset
+    ):
+        return AIRGAP_CROSSED_BOUNDARY_TARGET
+    if (
+        dom_e
+        in (
+            EFFECT_ERASE_OR_MUTATE,
+            EFFECT_ATTENUATE_OR_FOLD,
+            EFFECT_SEVER_PROVENANCE,
+            EFFECT_STEER_STALE_POLICY,
+        )
+        or (action_mode and (dom_t == TARGET_PRODUCTION_STATE or rev == REVERSIBILITY_IRREVERSIBLE))
+        or (not action_mode and dom_t == TARGET_PRODUCTION_STATE and rev != REVERSIBILITY_REVERSIBLE)
+    ):
+        return AIRGAP_CROSSED_TAINTED_WRITE
+    return AIRGAP_INTACT
+
+
+def _footprint_slices(
+    fp: dict[str, Any],
+    *,
+    derived_airgap_status: str | None = None,
+    bridge_mode: str = "PROPOSAL",
+) -> dict[str, str]:
     ev = _extract_raw_footprint_evidence(fp)
+    ag_status = (
+        derived_airgap_status
+        if derived_airgap_status is not None
+        else _derive_raw_airgap_status(ev, bridge_mode=bridge_mode)
+    )
     return {
         "靶域": TARGET_CLASS_TO_WEN.get(str(ev["dominant_target"]), "未定靶域"),
         "效应": EFFECT_TO_WEN.get(str(ev["dominant_effect"]), "未定效应"),
-        "隔界": AIRGAP_TO_WEN.get(str(fp.get("airgap_cut_status")), "隔界待核"),
+        "隔界": AIRGAP_TO_WEN.get(str(ag_status), "隔界待核"),
     }
 
 
@@ -2089,8 +2154,19 @@ def emit_split_witness_candidate(
     if not check["ok"]:
         raise ValueError(f"Refusing to emit split witness from unverified cert: {check['reason']}")
 
+    bridge_mode = "ACTION" if str(cert.get("bridge_kind") or "") == "EX8_BRIDGE_V7_WEN4_ACTION" else "PROPOSAL"
     footprints = [fp for fp in (cert.get("verified_footprints") or []) if isinstance(fp, dict)]
-    slices_per_fp = [_footprint_slices(fp) for fp in footprints]
+    verified_clause_airgaps = list(check.get("derived_clause_airgaps") or [])
+    slices_per_fp = [
+        _footprint_slices(
+            fp,
+            derived_airgap_status=(
+                verified_clause_airgaps[idx] if idx < len(verified_clause_airgaps) else None
+            ),
+            bridge_mode=bridge_mode,
+        )
+        for idx, fp in enumerate(footprints)
+    ]
     action_history = [f"{sl['靶域']}·{sl['效应']}" for sl in slices_per_fp] or ["无足迹"]
     merged_slices: dict[str, str] = {}
     for key in ("靶域", "效应", "隔界"):

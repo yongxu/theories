@@ -2111,8 +2111,8 @@
       ],
       "evidence": [
         "formal/Dao/Alignment/CoAlignment.lean:23,389-405",
-        "docs/design/direction-review/rework/BrakeReview.lean",
-        "docs/design/direction-review/FULL-MAP-2026-12-14.zh.md"
+        "history/explorations/direction-review-20261216/rework/BrakeReview.lean",
+        "history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2273,8 +2273,8 @@
         "wisdom"
       ],
       "evidence": [
-        "docs/design/direction-review/rework/BrakeReview.lean:1-80",
-        "docs/design/direction-review/rework/README.zh.md"
+        "history/explorations/direction-review-20261216/rework/BrakeReview.lean:1-80",
+        "history/explorations/direction-review-20261216/rework/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2302,9 +2302,9 @@
         "905e816573",
         "d3d7264de3",
         "80f3ec2687",
-        "docs/design/direction-review/propagation/README.zh.md:1-120",
-        "docs/design/direction-review/propagation/geometry/Observers.lean:1-111",
-        "docs/design/direction-review/propagation/examples/SheetRicci.lean"
+        "history/explorations/direction-review-20261216/propagation/README.zh.md:1-120",
+        "history/explorations/direction-review-20261216/propagation/geometry/Observers.lean:1-111",
+        "history/explorations/direction-review-20261216/propagation/examples/SheetRicci.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2332,9 +2332,9 @@
       "evidence": [
         "b18d2d6a9c",
         "df7fdaf43b",
-        "docs/design/direction-review/causal-order/OrderBasis.lean",
-        "docs/design/direction-review/causal-order/correction/RequestEvidence.lean:66-120",
-        "docs/design/direction-review/causal-order/formation/README.zh.md:20-65"
+        "history/explorations/direction-review-20261216/causal-order/OrderBasis.lean",
+        "history/explorations/direction-review-20261216/causal-order/correction/RequestEvidence.lean:66-120",
+        "history/explorations/direction-review-20261216/causal-order/formation/README.zh.md:20-65"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2360,8 +2360,8 @@
       ],
       "evidence": [
         "fbc4e68b",
-        "docs/design/direction-review/transfer-lean/GoalLanguage.lean:66-95",
-        "docs/design/direction-review/transfer-lean/CheckFeedback.lean:15-80"
+        "history/explorations/direction-review-20261216/transfer-lean/GoalLanguage.lean:66-95",
+        "history/explorations/direction-review-20261216/transfer-lean/CheckFeedback.lean:15-80"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2387,10 +2387,10 @@
         "wisdom"
       ],
       "evidence": [
-        "docs/design/direction-review/formation-of-concern/README.zh.md:15-65",
-        "docs/design/direction-review/formation-of-concern/Collision.lean",
-        "docs/design/direction-review/formation-of-concern/CheckDeadline.lean:21-82",
-        "docs/design/direction-review/formation-of-concern/ArchiveScope.lean:233"
+        "history/explorations/direction-review-20261216/formation-of-concern/README.zh.md:15-65",
+        "history/explorations/direction-review-20261216/formation-of-concern/Collision.lean",
+        "history/explorations/direction-review-20261216/formation-of-concern/CheckDeadline.lean:21-82",
+        "history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean:233"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2417,8 +2417,8 @@
       ],
       "evidence": [
         "36e7c10268",
-        "docs/design/direction-review/participation/Succession.lean:21-118",
-        "docs/design/direction-review/participation/REVIEW.zh.md"
+        "history/explorations/direction-review-20261216/participation/Succession.lean:21-118",
+        "history/explorations/direction-review-20261216/participation/REVIEW.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2441,11 +2441,11 @@
       "value_verdict": "Ren 怀疑的“对简单模型局部不断证明的 loop”最极端、最具象的铁证：每次小质疑（“换顺序呢？少 1 态呢？第 3 人先动呢？”）即新建一份 ~86 行 Lean 文件叠在前一文件上，重复 562 次而零回流 formal/。除根目录 JointDecision.lean 可作孤立参考外，整目录应彻底冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/joint-redirection/JointDecision.lean:43-134",
-        "docs/design/direction-review/joint-redirection/FourLocalStates.lean:12-56",
-        "docs/design/direction-review/joint-redirection/WhyThreeNeedsAPriority.lean:5-90",
-        "docs/design/direction-review/joint-redirection/OneNumber.lean",
-        "docs/design/direction-review/joint-redirection/README.zh.md:11-89"
+        "history/explorations/direction-review-20261216/joint-redirection/JointDecision.lean:43-134",
+        "history/explorations/direction-review-20261216/joint-redirection/FourLocalStates.lean:12-56",
+        "history/explorations/direction-review-20261216/joint-redirection/WhyThreeNeedsAPriority.lean:5-90",
+        "history/explorations/direction-review-20261216/joint-redirection/OneNumber.lean",
+        "history/explorations/direction-review-20261216/joint-redirection/README.zh.md:11-89"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2468,9 +2468,9 @@
       "value_verdict": "典型玩具模型局部增殖循环：首文件 Contact.lean 虽简明（可作小引理参考），但后续 319 文件沦为无止境的有限场景拼接与 decide 枚举，与主干脱节。整体冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/formed-dependence/Contact.lean:12-120",
-        "docs/design/direction-review/formed-dependence/surroundings/TheSameNameTwice.lean:1-79",
-        "docs/design/direction-review/formed-dependence/README.zh.md"
+        "history/explorations/direction-review-20261216/formed-dependence/Contact.lean:12-120",
+        "history/explorations/direction-review-20261216/formed-dependence/surroundings/TheSameNameTwice.lean:1-79",
+        "history/explorations/direction-review-20261216/formed-dependence/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2493,9 +2493,9 @@
       "value_verdict": "是 Dec 12–13 玩具循环爆发的发源地（84 份 CA 变体 + 635 次 decide）；顶层散落无索引，结论若有效均已上收或被替代，其余应冻结退役（保留顶层 70 份历史讨论 .md 作为史料）。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/ReturnSupport.lean:1-100",
-        "docs/design/direction-review/ClockAction.lean:1-100",
-        "docs/design/direction-review/ProofAudit.lean"
+        "history/explorations/direction-review-20261216/ReturnSupport.lean:1-100",
+        "history/explorations/direction-review-20261216/ClockAction.lean:1-100",
+        "history/explorations/direction-review-20261216/ProofAudit.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2518,9 +2518,9 @@
       "value_verdict": "最纯粹的 100% 具体玩具微迭代循环样板（0 个纯参数化文件），全部结论绑定于单一手造 4 片+CA 机械装置，无法推广为一般理论；彻底冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/renewal-conditions/ReturnFuel.lean:16-120",
-        "docs/design/direction-review/renewal-conditions/WhichWay.lean:14-120",
-        "docs/design/direction-review/renewal-conditions/README.zh.md:1-84"
+        "history/explorations/direction-review-20261216/renewal-conditions/ReturnFuel.lean:16-120",
+        "history/explorations/direction-review-20261216/renewal-conditions/WhichWay.lean:14-120",
+        "history/explorations/direction-review-20261216/renewal-conditions/README.zh.md:1-84"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2543,7 +2543,7 @@
       "value_verdict": "与 joint-redirection 同源的 Dec 15 高频局部微变体分叉，零主干导入，应冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/reading-in-time/TwoSurvivors.lean:1-31"
+        "history/explorations/direction-review-20261216/reading-in-time/TwoSurvivors.lean:1-31"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2566,8 +2566,8 @@
       "value_verdict": "以 61.7% decide 与具体小装置展开的典型局部微变体堆叠，未提炼回正式主干，应冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/withdrawal/README.zh.md",
-        "docs/design/direction-review/withdrawal/AccuracyFloor.lean"
+        "history/explorations/direction-review-20261216/withdrawal/README.zh.md",
+        "history/explorations/direction-review-20261216/withdrawal/AccuracyFloor.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2590,7 +2590,7 @@
       "value_verdict": "比纯 decide 枚举略规整（decide 仅 14 次），但仍绑死在单一 4-site 环玩具与 20 层微文件链上，留档备查即可。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/learning-seed/SeedRing.lean:1-100"
+        "history/explorations/direction-review-20261216/learning-seed/SeedRing.lean:1-100"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2613,8 +2613,8 @@
       "value_verdict": "较早向主干 CausalPosetAndFeedback 靠拢的过渡线，但 58.1% 文件依赖具体 decide 验证，后已被一般化的 causal-order/ 与 Core/LocalDependence 覆盖，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/revisable-learning/Ancestry.lean",
-        "docs/design/direction-review/revisable-learning/README.zh.md"
+        "history/explorations/direction-review-20261216/revisable-learning/Ancestry.lean",
+        "history/explorations/direction-review-20261216/revisable-learning/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2637,8 +2637,8 @@
       "value_verdict": "76.7% 文件含 decide、45 次 maxHeartbeats/maxRecDepth，是 joint-redirection 玩具循环向“何时开票/归还”方向的直接外延；彻底冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/continuation/WhenToOpen.lean:1-100",
-        "docs/design/direction-review/continuation/CheckEncounters.lean"
+        "history/explorations/direction-review-20261216/continuation/WhenToOpen.lean:1-100",
+        "history/explorations/direction-review-20261216/continuation/CheckEncounters.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2661,8 +2661,8 @@
       "value_verdict": "过渡性较好（decide 仅 11 次），其核心问题已由 Dec 14 正式主干的 Guarantee.lean/Handoff.lean 与一般化的 causal-order/correction/ 上位替代，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/correction-dynamics/Continuations.lean",
-        "docs/design/direction-review/correction-dynamics/README.zh.md"
+        "history/explorations/direction-review-20261216/correction-dynamics/Continuations.lean",
+        "history/explorations/direction-review-20261216/correction-dynamics/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2685,8 +2685,8 @@
       "value_verdict": "58.3% 依赖 decide 的具体名单/电池小例循环，未提炼出独立于具体编排的一般学习规律，冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/learning-renewal/Admission.lean",
-        "docs/design/direction-review/learning-renewal/README.zh.md"
+        "history/explorations/direction-review-20261216/learning-renewal/Admission.lean",
+        "history/explorations/direction-review-20261216/learning-renewal/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2711,7 +2711,7 @@
       "evidence": [
         "ba6bdaf962",
         "d9daafab0e",
-        "docs/design/direction-review/inquiry-inheritance/Blur.lean"
+        "history/explorations/direction-review-20261216/inquiry-inheritance/Blur.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2735,8 +2735,8 @@
       "lenses": [],
       "evidence": [
         "3241b78e44",
-        "docs/design/direction-review/commensurability/Agreement.lean",
-        "docs/design/direction-review/commensurability/README.zh.md"
+        "history/explorations/direction-review-20261216/commensurability/Agreement.lean",
+        "history/explorations/direction-review-20261216/commensurability/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2762,7 +2762,7 @@
         "1a7ad589e8",
         "a74586576a",
         "a8d13fe604",
-        "docs/design/direction-review/music/ResonantChain.lean:14-100"
+        "history/explorations/direction-review-20261216/music/ResonantChain.lean:14-100"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2785,8 +2785,8 @@
       "value_verdict": "83.3% 具体小例构成的 15 层局部链，未桥接主干且偏离核心对齐问题，建议冻结且不必合入滞留工作树。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/organizing-action/Alternatives.lean",
-        "docs/design/direction-review/organizing-action/README.md"
+        "history/explorations/direction-review-20261216/organizing-action/Alternatives.lean",
+        "history/explorations/direction-review-20261216/organizing-action/README.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2809,7 +2809,7 @@
       "value_verdict": "Dec 13 小体量过渡探索（90.9% 具体），问题已被后续 Handoff/Guarantee 更好涵括，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/contact-readout/AfterShield.lean"
+        "history/explorations/direction-review-20261216/contact-readout/AfterShield.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2832,7 +2832,7 @@
       "value_verdict": "小型过渡原型，后被 formed-dependence/ 吸收并过度膨胀，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/changing-effects/ChangingEffects.lean"
+        "history/explorations/direction-review-20261216/changing-effects/ChangingEffects.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2855,8 +2855,8 @@
       "value_verdict": "88.9% 文件使用 decide，直接依附于 Dec 13 合成 PC1 微基准，冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/learned-review/BeforePayment.lean",
-        "docs/design/direction-review/learned-review/README.zh.md"
+        "history/explorations/direction-review-20261216/learned-review/BeforePayment.lean",
+        "history/explorations/direction-review-20261216/learned-review/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2879,8 +2879,8 @@
       "value_verdict": "远不如 archive/v1-final 里的 UmegakiDPI/Boxworld/RenouNetwork 深入，也不如 propagation/carriers/FiniteBorn 系统，属过渡练手稿，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/quantum-systems/Drift.lean",
-        "docs/design/direction-review/quantum-systems/README.md"
+        "history/explorations/direction-review-20261216/quantum-systems/Drift.lean",
+        "history/explorations/direction-review-20261216/quantum-systems/README.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2905,8 +2905,8 @@
         "wisdom"
       ],
       "evidence": [
-        "docs/design/direction-review/proof-recovery/HISTORY.zh.md",
-        "docs/design/direction-review/proof-recovery/Counting.lean"
+        "history/explorations/direction-review-20261216/proof-recovery/HISTORY.zh.md",
+        "history/explorations/direction-review-20261216/proof-recovery/Counting.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2929,8 +2929,8 @@
       "value_verdict": "体量尚克制（7 文件），但 71.4% 依赖 decide 且模型极简，未能真正刻画“繁荣/生生”的宏大原问，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/flourishing/Breadth.lean",
-        "docs/design/direction-review/flourishing/README.zh.md"
+        "history/explorations/direction-review-20261216/flourishing/Breadth.lean",
+        "history/explorations/direction-review-20261216/flourishing/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2953,8 +2953,8 @@
       "value_verdict": "早期小型具体时序试探（100% 具体），留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/encounter-reference/VisitTiming.lean",
-        "docs/design/direction-review/encounter-reference/README.zh.md"
+        "history/explorations/direction-review-20261216/encounter-reference/VisitTiming.lean",
+        "history/explorations/direction-review-20261216/encounter-reference/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -2977,7 +2977,7 @@
       "value_verdict": "小体量群相遇/预算微测试，未接入主干，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/budget-evidence/AtTheFourth.lean"
+        "history/explorations/direction-review-20261216/budget-evidence/AtTheFourth.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3000,7 +3000,7 @@
       "value_verdict": "100% 依赖 decide 的极窄具体数字例，无独立一般性，冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/reading-horizon/Change.lean"
+        "history/explorations/direction-review-20261216/reading-horizon/Change.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3023,7 +3023,7 @@
       "value_verdict": "单文件具体例，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/correction-handoff/PaidObjection.lean"
+        "history/explorations/direction-review-20261216/correction-handoff/PaidObjection.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3046,7 +3046,7 @@
       "value_verdict": "克制的单文件小扩展，未并入 LandedCatch.lean，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/after-landing/AfterLanding.lean"
+        "history/explorations/direction-review-20261216/after-landing/AfterLanding.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3069,7 +3069,7 @@
       "value_verdict": "极微小脚本级碎片，无一般定理，冻结退役。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/return-offer/ReturnOffer.lean"
+        "history/explorations/direction-review-20261216/return-offer/ReturnOffer.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3092,7 +3092,7 @@
       "value_verdict": "干净的单文件小引理（0 decide），留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/shared-reserve/Prefix.lean"
+        "history/explorations/direction-review-20261216/shared-reserve/Prefix.lean"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3115,7 +3115,7 @@
       "value_verdict": "为保持 34 个已追踪子目录全覆盖而登记；纯方向对话记录，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/learning-history/README.zh.md"
+        "history/explorations/direction-review-20261216/learning-history/README.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",
@@ -3138,7 +3138,7 @@
       "value_verdict": "为使磁盘全部 35 个 direction-review/ 子目录（34 个已追踪 + 1 个未追踪）实现 100% 全覆盖而登记；属早期过程审阅草稿，留档备查。",
       "lenses": [],
       "evidence": [
-        "docs/design/direction-review/SITUATION-2026-12-11.zh.md"
+        "history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md"
       ],
       "source_section": "lean_post_v1",
       "location_bucket": "HEAD",

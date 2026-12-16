@@ -12,8 +12,10 @@ Verifies:
    standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
 3. Repository root preserves the clean `v1.0` layout (tracked root entries strictly within
    `ALLOWED_ROOT_ENTRIES`, including `.ignore`-isolated root `history/` with `history/.ignore`
-   present), `formal/scripts/check_architecture.py` exits 0, and
-   `refs/salvage/wen3-pre-retirement-20261210` exists in git.
+   present), `formal/scripts/check_architecture.py` exits 0, and the pre-retirement salvage
+   anchor (`refs/salvage/wen3-pre-retirement-20261210`, or on fresh clones the pinned reachable
+   commit `8c6e27cf6973db348758fc740d953d92642cb5aa` / `archive/v1-final` alongside an intact
+   `wen/history/wen3-archive/`) exists in git.
 4. Backward-compatible anchors `wen/web/dist/daoli_kernel_wasm.wasm` and
    `wen/web/living_workbench.mjs` remain intact.
 """
@@ -69,6 +71,57 @@ FORBIDDEN_PATH_SNIPPETS = ("/" + "Users" + "/", "/" + "home" + "/", "C:" + "\\")
 ASCII_ALNUM_RE = re.compile(r"[A-Za-z0-9]")
 
 SALVAGE_REF = "refs/salvage/wen3-pre-retirement-20261210"
+PINNED_SALVAGE_COMMIT = "8c6e27cf6973db348758fc740d953d92642cb5aa"
+ARCHIVE_FALLBACK_TAG = "archive/v1-final"
+
+
+def resolve_salvage_anchor(repo_root: Path) -> tuple[str, str]:
+    """Verify pre-retirement salvage provenance portably across local repos and fresh clones.
+
+    Checks `refs/salvage/wen3-pre-retirement-20261210` first; if absent on a fresh clone
+    (where machine-local `refs/salvage/*` refs are not fetched), falls back cleanly to the
+    pinned reachable commit `8c6e27cf6973db348758fc740d953d92642cb5aa` (verified as an ancestor
+    of HEAD) or `archive/v1-final`. Fails closed if none exist.
+    """
+    git_base = ["git", "-c", "core.fsmonitor=false", "-C", str(repo_root)]
+    ref_proc = subprocess.run(
+        [*git_base, "rev-parse", "--verify", f"{SALVAGE_REF}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if ref_proc.returncode == 0 and ref_proc.stdout.strip():
+        return "salvage-ref", ref_proc.stdout.strip()
+
+    commit_proc = subprocess.run(
+        [*git_base, "rev-parse", "--verify", f"{PINNED_SALVAGE_COMMIT}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if commit_proc.returncode == 0 and commit_proc.stdout.strip():
+        anc_proc = subprocess.run(
+            [*git_base, "merge-base", "--is-ancestor", PINNED_SALVAGE_COMMIT, "HEAD"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if anc_proc.returncode == 0:
+            return "pinned-commit", commit_proc.stdout.strip()
+
+    tag_proc = subprocess.run(
+        [*git_base, "rev-parse", "--verify", f"{ARCHIVE_FALLBACK_TAG}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if tag_proc.returncode == 0 and tag_proc.stdout.strip():
+        return "archive-tag", tag_proc.stdout.strip()
+
+    raise M6GateError(
+        f"Missing required git salvage anchor: neither {SALVAGE_REF}, "
+        f"reachable pinned commit {PINNED_SALVAGE_COMMIT}, nor {ARCHIVE_FALLBACK_TAG} is present"
+    )
 
 
 class M6GateError(RuntimeError):
@@ -126,7 +179,7 @@ def main() -> int:
     # 1. Verify git-tracked repository root stays clean (no unlisted top-level entries;
     #    root history/ is permitted when context-isolated by history/.ignore)
     ls_tree = subprocess.run(
-        ["git", "-C", str(repo_root), "ls-tree", "--name-only", "HEAD"],
+        ["git", "-c", "core.fsmonitor=false", "-C", str(repo_root), "ls-tree", "--name-only", "HEAD"],
         capture_output=True,
         text=True,
         check=False,
@@ -196,15 +249,8 @@ def main() -> int:
         total_lines += lines
         total_chars += chars
 
-    # 5. Verify salvage ref exists in git
-    ref_proc = subprocess.run(
-        ["git", "-C", str(repo_root), "rev-parse", "--verify", SALVAGE_REF],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    require(ref_proc.returncode == 0, f"Missing required git salvage ref {SALVAGE_REF}")
-    salvage_sha = ref_proc.stdout.strip()
+    # 5. Verify salvage ref (or portable pinned-commit / archive-tag fallback on fresh clones)
+    anchor_kind, salvage_sha = resolve_salvage_anchor(repo_root)
 
     # 6. Verify backward-compatible anchors remain intact
     kernel_v1 = wen_dir / "web" / "dist" / "daoli_kernel_wasm.wasm"
@@ -227,7 +273,7 @@ def main() -> int:
 
     print(
         "[PASS] verify_m6_zero_western_gate.py | "
-        f"retired_wen3_dirs=8/8 (salvage={salvage_sha[:12]}) | "
+        f"retired_wen3_dirs=8/8 (salvage={anchor_kind}:{salvage_sha[:12]}) | "
         f"active_stray_wen=0 (frozen_v1_examples={frozen_example_wen}) | "
         f"active_wen4=68/68 (lines={total_lines} chars={total_chars}) | "
         "0 Western/ASCII/retired/bit-golf/host-paths | "

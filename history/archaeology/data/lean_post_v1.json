@@ -49,8 +49,19 @@
       "metrics": "8 files (Unfolding, Observation, Persistence, Boundaries, Composition, Arithmetic, Openness, SituationOperator), 8,607 LOC, 565 thms, 3 decide, 0 sorry, 0 axioms",
       "what_it_did": "构成整个四秩主干的零公理核心原语（Process/Reach、Closed/FiberSplit、Gfp/ViabilityKernel、ParamIndep 独⊭、有限构造算术）。post-v1.0 在 Observation.lean 修复了 v1.0 无状态 ReadsShare 缺陷（98ad20bd）并新增行动可行性刻画 Response（ed82f39f），在 Openness.lean 新增 536 行内生维度生成 endogenousSigmaGenesis（2585bbfd）。",
       "value_verdict": "经 Dec 11 SPINE-REVIEW 声明级依赖图验证的真正核心（Closed 被 27 个模块引用、Process/ViabilityKernel 各 17 个）；零公理、无 sorry，且两次 post-v1.0 修订直接修复了关键前提空洞并补全记录到行动的充要桥。",
-      "lenses": ["truth", "connection", "wisdom"],
-      "evidence": ["018eed87c6", "98ad20bd", "2585bbfd", "ed82f39f", "formal/Dao/Core/Observation.lean:645-864", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:53"]
+      "lenses": [
+        "truth",
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "018eed87c6",
+        "98ad20bd",
+        "2585bbfd",
+        "ed82f39f",
+        "formal/Dao/Core/Observation.lean:645-864",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:53"
+      ]
     },
     {
       "id": "lpv1-core-witnesses",
@@ -66,7 +77,10 @@
       "what_it_did": "作为 v1.0 核心的终端反例/见证集合，试图为多条核心边界提供小型有限见证模型。",
       "value_verdict": "Dec 11 SPINE-REVIEW 揭露其 twoLakeFishery 见证 fisheryBad=(0,1) 违背可行集约束 source+store=3（在可行集上只读 store 即可精确判定），实质功能已由 LandedCatch.lean 替代，仅留作兼容参考。",
       "lenses": [],
-      "evidence": ["formal/Dao/Core/Witnesses.lean", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:67"]
+      "evidence": [
+        "formal/Dao/Core/Witnesses.lean",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:67"
+      ]
     },
     {
       "id": "lpv1-core-barrels-and-axioms",
@@ -81,8 +95,15 @@
       "metrics": "7 files (Core.lean, Core/Meta.lean, Analysis.lean, Learning.lean, Alignment.lean, Test.lean, Test/Axioms.lean), 2,832 LOC, 719 axiom checks (+1,733/-22 in Axioms.lean)",
       "what_it_did": "通过全环境 Lean.collectAxioms 扫描与 719 条 #print axioms 守卫，强制检查全部 40 个 Core 理论模块与 4 个零公理域模块（RelationalGenesis、CoAlignment、Refinement、GatedRuntime）严格满足 axioms == #[]、零 sorryAx。",
       "value_verdict": "全仓最可靠的机器公理防火墙，与 formal/core-isolated/lakefile.toml 及 formal/layers.toml 配合，但只覆盖 formal/Dao/（完全不覆盖 direction-review/ 的 3,275 个影子文件）。",
-      "lenses": ["wisdom"],
-      "evidence": ["formal/Dao/Test/Axioms.lean:1-35", "formal/core-isolated/lakefile.toml", "formal/layers.toml", "f031a1b641"]
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "formal/Dao/Test/Axioms.lean:1-35",
+        "formal/core-isolated/lakefile.toml",
+        "formal/layers.toml",
+        "f031a1b641"
+      ]
     },
     {
       "id": "lpv1-core-wave1-causal-compression",
@@ -97,8 +118,16 @@
       "metrics": "2 files (CausalCompression, SurgicalIntervention), 1,478 LOC, 34 thms, 9 decide, 0 axioms",
       "what_it_did": "在严格 0 公理 Init 层形式化模块化手术干预 do(a)（ModularWriteIsolated）与最粗因果商 CausalEquiv（Persistence.Gfp 双模拟），证明最小因果商泛性质、代谢复用杠杆阈值 coalescenceLeverageThresholdIff、分层压缩分离与 alpha 表示不变性。",
       "value_verdict": "连接核心动力学与因果表示压缩的实质性 0 公理抽象层，后被 Continuation.lean（causalEquivIffOutputs）进一步统一到有限试验语义；需注意其 noUltimateStaticCodebook 为七支无前提重述合取（SPINE-REVIEW:100）。",
-      "lenses": ["truth", "connection"],
-      "evidence": ["afa0ded1", "481031c5", "formal/Dao/Core/CausalCompression.lean:15-100", "formal/Dao/Core/SurgicalIntervention.lean"]
+      "lenses": [
+        "truth",
+        "connection"
+      ],
+      "evidence": [
+        "afa0ded1",
+        "481031c5",
+        "formal/Dao/Core/CausalCompression.lean:15-100",
+        "formal/Dao/Core/SurgicalIntervention.lean"
+      ]
     },
     {
       "id": "lpv1-core-wave1-scale-and-group",
@@ -114,7 +143,11 @@
       "what_it_did": "Dec 10 本体论浪潮建立的 12 字段跨尺度单元 Zi、CoupledZiWeb（ziComposeEmergesMacroZi）及载体-群分解（equivHomFactorizesGuiQiShu）。",
       "value_verdict": "Dec 11 SPINE-REVIEW 与 MacroUnit.lean 证伪其核心构造：CoupledZiWeb 图册与动作脱钩（gatedComposesWithoutLift）、ambBind 在容量 2 不满足结合律、equivHomFactorizesGuiQiShu 八支全为 rfl/Iff.rfl；有效内核已由 Unit/JointKernel/MacroUnit 吸收替代。",
       "lenses": [],
-      "evidence": ["afa0ded1", "formal/Dao/Core/MacroUnit.lean:6-13", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:77,85,87"]
+      "evidence": [
+        "afa0ded1",
+        "formal/Dao/Core/MacroUnit.lean:6-13",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:77,85,87"
+      ]
     },
     {
       "id": "lpv1-core-wave1-wen4-algebra",
@@ -130,7 +163,12 @@
       "what_it_did": "为 Wen 4.0（分/覆/开维/先/隔/互饲/导）提供零公理代数骨架：余积与一等覆盖、异步因果事件网与同时反馈、零公理代数微分环与对偶数。",
       "value_verdict": "本身是干净的零公理代数实现，服务于 wen/ 桥接，但 SPINE-REVIEW 声明依赖图显示 DifferentialRing（56 声明）、CoproductAndCovering 的 Heyting 段（35）及 CausalPosetAndFeedback（21+8）与上层主干完全断开，属于结构孤岛。",
       "lenses": [],
-      "evidence": ["d2d600f2", "7b2322ba", "419aee59", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:44,51"]
+      "evidence": [
+        "d2d600f2",
+        "7b2322ba",
+        "419aee59",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:44,51"
+      ]
     },
     {
       "id": "lpv1-core-wave1-five-horizons",
@@ -146,7 +184,12 @@
       "what_it_did": "配合 Dec 10 六篇双语论文落地五个零公理 Core 模块，覆盖压缩先验与漂移、注意力压缩、二元复合动力学、无常互补切面与主体间校准，并在 060a1ddd 补入观盲⇄开维母引理 ofAgreeWitness。",
       "value_verdict": "零公理且无 sorry，但多为对 Core 基础核（Closed/FiberSplit/ViabilityKernel）的专题重包装，SPINE-REVIEW 指出五者均未被上层 Rank 1–3 引用（除个别单步引理外），结构冗重。",
       "lenses": [],
-      "evidence": ["946187e4", "060a1ddd", "dbc41019", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:44"]
+      "evidence": [
+        "946187e4",
+        "060a1ddd",
+        "dbc41019",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:44"
+      ]
     },
     {
       "id": "lpv1-core-wave2-unit-and-jointkernel",
@@ -161,8 +204,19 @@
       "metrics": "5 files, 1,828 LOC, 89 thms, 0 decide, 0 axioms",
       "what_it_did": "将 12 字段的 ScaleUnit.Zi 精简为三元组 Triple(proc, window, guard) 与四层嵌套知识-时间核（JointKernel ⊆ ViabilityKernel(KnowsAlways) ⊆ KnowsAlways ⊆ ViabilityKernel），给出无学习/完美记忆升降条件 ReachLift/RecallLift/FiberLift 及活体/可失守卫/余量转移刻画。",
       "value_verdict": "极高质量的诚实重构：文档直白声明“no new mathematics is claimed”与“ofZi forgets nine of the twelve fields”，以极少原语统一了先前的冗余概念（AGENTS.md 8e6b08dc）。",
-      "lenses": ["truth", "connection", "wisdom"],
-      "evidence": ["885643d2", "f3743582", "1f769360", "d1751c38", "formal/Dao/Core/JointKernel.lean:6-25", "formal/Dao/Core/Unit.lean:15-21"]
+      "lenses": [
+        "truth",
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "885643d2",
+        "f3743582",
+        "1f769360",
+        "d1751c38",
+        "formal/Dao/Core/JointKernel.lean:6-25",
+        "formal/Dao/Core/Unit.lean:15-21"
+      ]
     },
     {
       "id": "lpv1-core-wave2-macrounit-repair",
@@ -177,8 +231,14 @@
       "metrics": "1 file, 1,018 LOC, 41 thms, 0 decide, 0 axioms",
       "what_it_did": "先以 gatedComposesWithoutLift 严格证伪 ScaleUnit.ziComposeEmergesMacroZi，再引入带框架的 FramedWeb 与三条显式前提（ExactHorizon/PooledBudget/LocalStepsGlue）证明 webMacroKernel 与 webMacroBody，并对每条前提分别构造独立反模型（steeredWeb、leakWeb、twistedRingWeb、tornWeb）及非平凡正例 exchangeWeb。",
       "value_verdict": "全仓最典范的形式化自我纠错与反模型工程示范：既不回避旧定理的空洞，又用逐前提反例精确锁死了充要边界，且明确写清“不声称涌现”。",
-      "lenses": ["truth", "wisdom"],
-      "evidence": ["9c877bd2", "formal/Dao/Core/MacroUnit.lean:6-46"]
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "9c877bd2",
+        "formal/Dao/Core/MacroUnit.lean:6-46"
+      ]
     },
     {
       "id": "lpv1-core-wave2-finitelog-and-envelopes",
@@ -193,8 +253,17 @@
       "metrics": "4 files, 967 LOC, 59 thms, 1 decide, 0 axioms",
       "what_it_did": "FiniteLog 将验⊭（有限日志不可认证）从单向口号精确化为带容许类 D 与双重否定稳定性前提的充要定理 exactRange，并证无稳定性前提的逆向等价于排中律（noSplitConverseIsClassical）；Completion/StorageEscape/TimeEnvelope 将底层步段打包、有界护栏逃逸与逐时包络收束回零公理核心。",
       "value_verdict": "把核心哲学边界精确到构造主义量词与充要条件层面，零公理且直接被 AGENTS.md 与主干审阅引用。",
-      "lenses": ["truth", "wisdom"],
-      "evidence": ["9ae8bb13", "2ee2ee4b", "cf887c2b", "0db40e76", "formal/Dao/Core/FiniteLog.lean:5-53"]
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "9ae8bb13",
+        "2ee2ee4b",
+        "cf887c2b",
+        "0db40e76",
+        "formal/Dao/Core/FiniteLog.lean:5-53"
+      ]
     },
     {
       "id": "lpv1-core-wave2-landedcatch",
@@ -209,8 +278,15 @@
       "metrics": "1 file, 956 LOC, 57 thms, 0 decide, 0 axioms",
       "what_it_did": "取代有缺陷的 Witnesses.twoLakeFishery，严格刻画两湖渔获模型：证明最佳安全渔获 bestSafeIff、公共记录分岔期限 fisheryDeadline/catchHistoryDeadline，以及 4 vs 7 亲鱼两湖中菜单历史迟至第 3 网才分离而安全收船最迟须在第 1 网（menuFirstSeparatesTooLate、safeReaderHighCap）。",
       "value_verdict": "以极清晰的具体有限系统（但用纯参数化算术证明、0 decide）阐明了“等可观测记录分岔时已无可挽回”的对齐机制，且在文档中诚实限定模型选择边界。",
-      "lenses": ["truth", "dynamics", "wisdom"],
-      "evidence": ["885643d2", "formal/Dao/Core/LandedCatch.lean:5-31"]
+      "lenses": [
+        "truth",
+        "dynamics",
+        "wisdom"
+      ],
+      "evidence": [
+        "885643d2",
+        "formal/Dao/Core/LandedCatch.lean:5-31"
+      ]
     },
     {
       "id": "lpv1-core-wave3-continuation-and-handoff",
@@ -225,8 +301,20 @@
       "metrics": "5 files, 990 LOC, 49 thms, 0 decide, 0 axioms (final formal/ commit f031a1b641)",
       "what_it_did": "Continuation 将有限操作序列同答统一为 BestSound 与 CausalEquiv（extensionIff、causalEquivIffOutputs）；Guarantee 与 Handoff 零公理证明不同系统间传递全部正递归保证（Gfp）的交替模拟充要条件（matchesIff、handoffIff）；LocalDependence 给出无穷乘积上逐点有限支集的局部消息充分性充要定理（oneChangeIff、sufficientIff）；CommonReading 零公理刻画双字母表独立共读的歧义可达性（sharedFactIff、linkedIff、nextPair）。",
       "value_verdict": "Dec 12–16 Astra 6.3 时代在 formal/ 中产出的最高纯度数学成果——全部零公理、零 decide、完全参数化且直击接手/交接/共同可读核心原问；可惜 formal/ 在 f031a1b641（Dec 14）之后彻底冻结，后续成果未再蒸馏回主干。",
-      "lenses": ["truth", "farthest", "connection"],
-      "evidence": ["72862157", "e334d535", "fbc4e68b", "f031a1b641", "formal/Dao/Core/Continuation.lean:49-160", "formal/Dao/Core/Handoff.lean:106-115", "formal/Dao/Core/CommonReading.lean:35-62"]
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection"
+      ],
+      "evidence": [
+        "72862157",
+        "e334d535",
+        "fbc4e68b",
+        "f031a1b641",
+        "formal/Dao/Core/Continuation.lean:49-160",
+        "formal/Dao/Core/Handoff.lean:106-115",
+        "formal/Dao/Core/CommonReading.lean:35-62"
+      ]
     },
     {
       "id": "lpv1-core-wave3-ca-toy-seed",
@@ -242,7 +330,13 @@
       "what_it_did": "在整数线一维 4-邻域元胞自动机（fire: 至少两邻点亮）的两个硬编码种子（Gap.six vs Gap.seven）上验证第 1 拍删点 2 的恢复差异、4 格 Damage 真值表与点 -5 试探/-3 读出（RepairEvidence 后半段接入 LocalDependence）。",
       "value_verdict": "证明本身干净且零公理，但作为具体玩具例子进入 Rank 0 Core 偏重；更重要的是，这组 1D 元胞自动机正是随后在 direction-review/ 引爆 120+ 个影子 CA 玩具循环文件（dr/<root> 84 份、renewal-conditions 39 份）的直接火种。",
       "lenses": [],
-      "evidence": ["72862157", "ed82f39f", "e334d535", "formal/Dao/Core/LocalRegeneration.lean:63-86", "formal/Dao/Core/RepairEvidence.lean:59-100"]
+      "evidence": [
+        "72862157",
+        "ed82f39f",
+        "e334d535",
+        "formal/Dao/Core/LocalRegeneration.lean:63-86",
+        "formal/Dao/Core/RepairEvidence.lean:59-100"
+      ]
     },
     {
       "id": "lpv1-analysis-v1-spine",
@@ -258,7 +352,12 @@
       "what_it_did": "Rank 1 Mathlib 分析底座：有限分布/Markov 核与 KL/TV（Probability）、耗散与 TUR/动力学（Dynamics）、写图/AirGapCut/操作界（Operational）及综合推论（Synthesis）。Dec 10–11 补入 (3+1)D 窗、TUR 下界并收束 M9 到 Core。",
       "value_verdict": "包含大量可用分析基础工具，但 SPINE-REVIEW 揭示其与 Core 连接偏弱（Probability 3/70、Synthesis 1/144 落到 Core），且 Dec 10 新增的 conditionalSpacetimeWindow3Plus1（omega 解 d≤3∧3≤d）与 turPositiveEntropyRateFloor/threeRazorDissipativeSeparation（自由实数不等式）名过于实。",
       "lenses": [],
-      "evidence": ["85b66b21", "80ecf10f", "ad862a69", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:45,73,88"]
+      "evidence": [
+        "85b66b21",
+        "80ecf10f",
+        "ad862a69",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:45,73,88"
+      ]
     },
     {
       "id": "lpv1-analysis-wave1-quantitative-slices",
@@ -274,7 +373,13 @@
       "what_it_did": "提供 ε-随机商与漂移分解（QuantitativeLift）、面向 Wen4 的精确有理随机与区间外包切片（RationalStochasticSlice、RationalIntervalSlice）及 Q(√2, i) 精确量子切片（QuantumExactSlice）。",
       "value_verdict": "QuantitativeLift 与两个有理切片具实用桥梁价值（被 Dec 11 ε-商模块复用），但 QuantumExactSlice（87 声明）在依赖图上与主干完全孤立，且存在 Ville 漂移定理原叙事过强问题（已在 Dec 11 下调）。",
       "lenses": [],
-      "evidence": ["afa0ded1", "d2d600f2", "7b2322ba", "419aee59", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:45,51,71"]
+      "evidence": [
+        "afa0ded1",
+        "d2d600f2",
+        "7b2322ba",
+        "419aee59",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:45,51,71"
+      ]
     },
     {
       "id": "lpv1-analysis-wave2-eps-bridges",
@@ -289,8 +394,16 @@
       "metrics": "7 files (AffineEnvelope, CommutantDrain, GeometricIncrement, OvershootEscape, QuotientLaw, QuotientRollout, SurgicalQuotient), 340 LOC, 15 thms, 1 decide",
       "what_it_did": "针对 SPINE-REVIEW 暴露的 Rank 1→Rank 0 断链，以每个 25–117 行的极简模块把仿射包络、几何增量逃逸、ε-商展开、ε-手术商与交换子耗散纤维分裂真正接通到 Core 定理。",
       "value_verdict": "极简、高内聚、直接修复星形断链的高价值补强，示范了“短小精悍且接回主干”的正确形式化风格。",
-      "lenses": ["connection"],
-      "evidence": ["0db40e76", "cf887c2b", "f2939a46", "95838536", "fd0a5b65"]
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "0db40e76",
+        "cf887c2b",
+        "f2939a46",
+        "95838536",
+        "fd0a5b65"
+      ]
     },
     {
       "id": "lpv1-analysis-wave3-blackwell-and-budget",
@@ -305,8 +418,16 @@
       "metrics": "3 files (Blackwell, ActionValue, ReadBudget), 554 LOC, 32 thms, 2 decide",
       "what_it_did": "Blackwell 从 archive/v1-final 移植并统一到 FinKernel，证明有限实验的 Blackwell 支配充要于 Markov 扰动（Dominates ↔ Garbling）；ActionValue 刻画观测共享消息的决策等价；ReadBudget 给出有限库存付费擦除读出的 Bellman 递推与最优策略。",
       "value_verdict": "三者均是干净、一般性的信息与决策理论模块，且 Blackwell 与 ActionValue 直接支撑了 CoGovernance.Punishment.allCostsIff 的对齐论证。",
-      "lenses": ["truth", "connection"],
-      "evidence": ["72862157", "5ee9e662", "formal/Dao/Analysis/Blackwell.lean:9-15,76-86", "formal/Dao/Analysis/ReadBudget.lean:25-90"]
+      "lenses": [
+        "truth",
+        "connection"
+      ],
+      "evidence": [
+        "72862157",
+        "5ee9e662",
+        "formal/Dao/Analysis/Blackwell.lean:9-15,76-86",
+        "formal/Dao/Analysis/ReadBudget.lean:25-90"
+      ]
     },
     {
       "id": "lpv1-analysis-wave3-probecontrol",
@@ -322,7 +443,10 @@
       "what_it_did": "将 ActionValue 的 TV 距离最优完成率与无冲突后处理条件套用到 ProbeCycle 1D 元胞自动机的奇偶拍采样（evenBlind、oddOptimum）。",
       "value_verdict": "虽利用了一般性的 FinKernel/TV 工具，但对象硬编码绑定到 ProbeCycle 的具体 -3/4 位点，属特定玩具示例实例化。",
       "lenses": [],
-      "evidence": ["72862157", "formal/Dao/Analysis/ProbeControl.lean:22-90"]
+      "evidence": [
+        "72862157",
+        "formal/Dao/Analysis/ProbeControl.lean:22-90"
+      ]
     },
     {
       "id": "lpv1-learning-v1-and-bridges",
@@ -337,8 +461,15 @@
       "metrics": "9 files (RelationalGenesis, AttentionAndICL, CompressionAndGrokking, ResidualAndNorm, SuperpositionAndLoRA, CompressionBridge, CausalReadout, SurgicalReadout, QuarticFlatness), 4,995 LOC, 126 thms, 10 decide",
       "what_it_did": "连接深度学习现象（残差范数、注意力/ICL、叠加/LoRA、顿悟与压缩、二次损失平坦窗）到 Core 因果商与 ε-读出框架；RelationalGenesis 保持严格 0 公理。",
       "value_verdict": "Dec 10–11 补上了 CompressionBridge/CausalReadout/SurgicalReadout/QuarticFlatness 四条紧凑桥梁，但 SPINE-REVIEW 指出早先若干大定理存在作用域过宽问题（grokkingPhaseTransitionInstantiatesCausalQuotient 预设商 q 且未进入训练轨迹、softmaxDobrushinRankCollapse 仅涉固定核幂、relationalGenesisMasterTheorem 为 12 支大合取）。",
-      "lenses": ["connection"],
-      "evidence": ["481031c5", "f2939a46", "e6b2edfc", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:89,93,100"]
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "481031c5",
+        "f2939a46",
+        "e6b2edfc",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:89,93,100"
+      ]
     },
     {
       "id": "lpv1-learning-multi-eigenvalue-eos",
@@ -353,8 +484,14 @@
       "metrics": "1 file, 3,301 LOC, 37 thms, 0 decide, 46 Fin refs",
       "what_it_did": "在 Mathlib 中完成 3,301 行非渐近多特征值 Edge-of-Stability 锥投影与次矫顽局部稳定性分析，是 post-v1.0 formal/ 单文件体量最大的分析证明。",
       "value_verdict": "货真价实的非平凡实分析（区别于玩具证明），但 SPINE-REVIEW 核实其证明对象是替代映射的不动点局部稳定性而非真实网络梯度下降，且含死假设 hQSymm、配套文档宣称“解决全部四个开放问题”偏大，故评 B。",
-      "lenses": ["farthest"],
-      "evidence": ["35a4c81e", "be4eaad0", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:92"]
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "35a4c81e",
+        "be4eaad0",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:92"
+      ]
     },
     {
       "id": "lpv1-alignment-coalignment-and-refinement",
@@ -369,8 +506,14 @@
       "metrics": "2 files (CoAlignment 808L/15T, Refinement 1,209L/53T), 2,017 LOC, 68 thms, 0 decide, 0 axioms (unchanged post-v1.0)",
       "what_it_did": "Rank 3 严格零公理核心，形式化宪制刹车保护、多主体共同对齐结构与精化模拟关系。",
       "value_verdict": "架构位置核心且零公理，但 Dec 14 rework/BrakeReview.lean（noQuorumAfterInvocation）严格证明 CoAlignment.lean 存在严重规格与标题空洞：L23/L389/L400 称之为“Constitutional revocable emergency brake”，实则刹车启用后清零票数且无转移可加票，导致正门槛下 quorumRevoke 永不可达、OpenFuture 仅靠超时到期成立。截至快照 36e7c10268 仍未在 formal/ 中修补。",
-      "lenses": ["wisdom"],
-      "evidence": ["formal/Dao/Alignment/CoAlignment.lean:23,389-405", "docs/design/direction-review/rework/BrakeReview.lean", "docs/design/direction-review/FULL-MAP-2026-12-14.zh.md"]
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "formal/Dao/Alignment/CoAlignment.lean:23,389-405",
+        "history/explorations/direction-review-20261216/rework/BrakeReview.lean",
+        "history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md"
+      ]
     },
     {
       "id": "lpv1-alignment-gated-and-projected",
@@ -385,8 +528,16 @@
       "metrics": "2 files (GatedRuntime 74L/4T 0-ax; ProjectedReport 508L/19T), 582 LOC, 23 thms, 0 decide",
       "what_it_did": "GatedRuntime（Dec 11，加入 core-isolated 作为第 4 个零公理域模块）证明强制执行审计放行判词保持存续；ProjectedReport（Dec 12）在任意 WriteGraph 上给出有限写入/复制历史下额外读数能否恢复投影分数的精确判据与单位球最优最坏误差闭式（overwrite、protectedRead）。",
       "value_verdict": "简洁、参数化、无拼接合取的真正对齐主干增量：既推进了 0 公理运行时门控，又在一般写图上精确刻画了外部报告可篡改与可恢复的几何界。",
-      "lenses": ["truth", "connection"],
-      "evidence": ["c5cfe577", "fb674aab", "formal/Dao/Alignment/ProjectedReport.lean:26-100", "formal/core-isolated/lakefile.toml:13"]
+      "lenses": [
+        "truth",
+        "connection"
+      ],
+      "evidence": [
+        "c5cfe577",
+        "fb674aab",
+        "formal/Dao/Alignment/ProjectedReport.lean:26-100",
+        "formal/core-isolated/lakefile.toml:13"
+      ]
     },
     {
       "id": "lpv1-alignment-cogovernance",
@@ -401,8 +552,15 @@
       "metrics": "1 file, 982 LOC, 28 thms, 0 decide (+651/-5 post-v1.0)",
       "what_it_did": "形式化私有监测纤维分裂壁、VCG 贿赂/Myerson-Satterthwaite 亏空、(2,4) 门限撤销及多极冷启动收益比较；Dec 13（5ee9e662）修正了 Dec 10 将充分条件误称精确阈值的失误（wellMixedPunGap、Punishment.crossing、allCostsIff），接入 Blackwell。",
       "value_verdict": "Dec 13 的自我纠偏与 Blackwell 接入真实有效，但主体仍为静态份额下的收益不等式（无复制子动力学），所谓 UC 安全仅为实一次多项式插值（SPINE-REVIEW:78,91），且未向 CoAlignment 刹车接回同意权。",
-      "lenses": ["truth"],
-      "evidence": ["ef97bc7a", "5ee9e662", "formal/Dao/Alignment/CoGovernance.lean:474-510", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:72,78,91"]
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "ef97bc7a",
+        "5ee9e662",
+        "formal/Dao/Alignment/CoGovernance.lean:474-510",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:72,78,91"
+      ]
     },
     {
       "id": "lpv1-alignment-mechanistic-and-reflective",
@@ -418,7 +576,10 @@
       "what_it_did": "提供机理手术/AirGap 对比定理（Mechanistic）与反射能动/Löb/寻权/自我修改封装（ReflectiveAgency）。",
       "value_verdict": "SPINE-REVIEW 明确指出 Mechanistic 六条 “Vs” 定理均为无相互作用的拼接合取（且文档把损失 c² 误写成 1−c²），ReflectiveAgency 的宏大命名远超其极薄陈述；保留仅作历史接口，不宜继续在其上叠证。",
       "lenses": [],
-      "evidence": ["fb674aab", "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:75,91,99"]
+      "evidence": [
+        "fb674aab",
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:75,91,99"
+      ]
     },
     {
       "id": "lpv1-fsr-spine-review",
@@ -433,8 +594,15 @@
       "metrics": "22 .lean files, 7,349 LOC, 391 thms, 13 decide, 22/22 Dao imports, 0 sorry/axioms",
       "what_it_did": "用 depgraph.lean/extract_laws.lean 从已编译环境机械抽取 3,726 个主声明的真实依赖图，配合 round1–4 对抗攻防（attack-Attack1..3、build-Kernel/MacroUnit/Blind、zi-Zi），逐条核查出 v1.0 与 Dec 10 主干的假桥、反例与夸大叙事，直接催生 Dec 11 全部 22 个修复模块。",
       "value_verdict": "全项目方法论与诚实求真的标杆：证明了面向真实主干的机械依赖分析 + 对抗审查可以产出高密度真进步，而非衍生影子玩具循环。",
-      "lenses": ["truth", "wisdom"],
-      "evidence": ["docs/design/formal-spine-review/SPINE-REVIEW.zh.md:1-100", "docs/design/formal-spine-review/tools/depgraph.lean", "docs/design/formal-spine-review/round2/lean/build-MacroUnit.lean"]
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "docs/design/formal-spine-review/SPINE-REVIEW.zh.md:1-100",
+        "docs/design/formal-spine-review/tools/depgraph.lean",
+        "docs/design/formal-spine-review/round2/lean/build-MacroUnit.lean"
+      ]
     },
     {
       "id": "lpv1-emp-synthetic-lean",
@@ -450,7 +618,12 @@
       "what_it_did": "为 Dec 13–15 的合成 Python 实验（V2 两例读者、PC 账本、付费重学、继承预测）编写配套有限见证与账本核对定理。",
       "value_verdict": "高度绑死在具体人工合成基准参数与事后微调上（73.9% 含 decide）；所服务的合成预测试验线已在 Dec 15–16 因 51%/49% 偏置可重现 107/126 与“负分≠伤害”而被正式叫停（ba6bdaf962、36e7c10268）。",
       "lenses": [],
-      "evidence": ["ba6bdaf962", "36e7c10268", "empirical/synthetic/learning-opportunities/proof/Witnesses.lean", "empirical/synthetic/inquiry-inheritance/before-reserving/asking/Reopening.lean"]
+      "evidence": [
+        "ba6bdaf962",
+        "36e7c10268",
+        "empirical/synthetic/learning-opportunities/proof/Witnesses.lean",
+        "empirical/synthetic/inquiry-inheritance/before-reserving/asking/Reopening.lean"
+      ]
     },
     {
       "id": "lpv1-dr-rework",
@@ -465,8 +638,14 @@
       "metrics": "3 .lean files (BrakeReview, CandidateReport, RosterRevoke), 1 .md, 384 LOC, 19 thms, depth 1, 5 decide (0 in BrakeReview), 0 maxHB, 3/3 Dao imports [Species D-clean]",
       "what_it_did": "BrakeReview.lean（80L，0 decide）基于 formal/Dao/Alignment/CoAlignment.lean 严格证明：宪制刹车激活即清零赞成票且无加票转移，故正门槛下 quorumRevoke 永不可达、OpenFuture 仅靠超时通过；RosterRevoke 给出带名单计票的修复草案。",
       "value_verdict": "Dec 14 最有杀伤力的实质对齐纠错之一，直接命中正式主干核心漏洞；唯一遗憾是之后两天忙于影子文件扩张，至今未合入 formal/Dao/Alignment/CoAlignment.lean，必须优先收割修补。",
-      "lenses": ["truth", "wisdom"],
-      "evidence": ["docs/design/direction-review/rework/BrakeReview.lean:1-80", "docs/design/direction-review/rework/README.zh.md"]
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "history/explorations/direction-review-20261216/rework/BrakeReview.lean:1-80",
+        "history/explorations/direction-review-20261216/rework/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-propagation",
@@ -481,8 +660,17 @@
       "metrics": "935 .lean files (examples 458, dimension 94, optics 91, charts 44, carriers 33, targets 31, echoes 28, curvature 26, geometry 22, relay 20, gravity 19, network 19, winding 17, top 33), 41 .md, 64,451 LOC, 3,841 thms, depth 128, 100 decide (6.8% files), 0 maxHB, 1 Dao imp, 94 Mathlib imps, 883 Real files, 189 phantom-header files [Species B]",
       "what_it_did": "在 Mathlib 实分析/微分几何中推进“从因果序到 3+1 维时空、光锥、Ricci 曲率与 Einstein–Maxwell 方程”的推导，含 Alexandrov–Zeeman 锥保加性推出连续线性（geometry/Observers.lean）、组合打散维数=时空维（dimension/CUTS.zh.md）、效应矩阵唯一性（carriers/FiniteBorn.lean），并反驳旧 FourDimAndSyntheticTCD 夸大与 ThreeMix 必然性。",
       "value_verdict": "非 Fin 4 暴力玩具，而是真正的数学物理；但呈现典型的“分析微情景升级循环”病灶——仅 examples/ 就膨胀到 458 份约 65 行微文件（链深 128），围绕一对共形平面波度规 (1±u)²G 反复叠 20+ 种反射体/钟/潮汐装置变体，且完全脱离“Alignment 是当下第一目标”与 formal/ 主干（仅 1 次 import Dao）。可定向提炼 3–4 条核心几何/维数定理，冻结其余 900+ 文件。",
-      "lenses": ["farthest"],
-      "evidence": ["905e816573", "d3d7264de3", "80f3ec2687", "docs/design/direction-review/propagation/README.zh.md:1-120", "docs/design/direction-review/propagation/geometry/Observers.lean:1-111", "docs/design/direction-review/propagation/examples/SheetRicci.lean"]
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "905e816573",
+        "d3d7264de3",
+        "80f3ec2687",
+        "history/explorations/direction-review-20261216/propagation/README.zh.md:1-120",
+        "history/explorations/direction-review-20261216/propagation/geometry/Observers.lean:1-111",
+        "history/explorations/direction-review-20261216/propagation/examples/SheetRicci.lean"
+      ]
     },
     {
       "id": "lpv1-dr-causal-order",
@@ -497,8 +685,17 @@
       "metrics": "433 .lean files (correction 228, formation 160, history 31, top 12, labeled 2), 28 .md, 71,980 LOC, 3,045 thms, depth 38, 16 decide (2.1% files), 0 maxHB, 2 Dao imps, 0 Fin [Species C]",
       "what_it_did": "基于无标号转移系统 System S 与因果呈现 Presentation D E 建立两套完全参数化（94.9% GenP）理论：formation/ 证明良基组合树的 Myhill-Nerode 商实现定理（compositional_iff_exists_exact_realization、PortBoundary、shared_history_boundary、uniformTests_iff）；correction/ 刻画容许任意有限消息重送 Burst 的固定菜单在线控制器（Serves.opens、Serves.redirects、Serves.cost 至少 3 菜单/7 状态、RequestCriterion、RequestEvidence）。",
       "value_verdict": "影子森林中数学通用性最高的一支（几乎零 decide/Fin），但仍陷入碎片化局部细化与脱离主干（433 份独立小文件仅 2 次 import Dao，全靠本地 check.py 临时编译）。应将其核心定理蒸馏整合为 3–5 个 formal/Dao/Core/ 模块，冻结 433 文件碎片。",
-      "lenses": ["truth", "farthest"],
-      "evidence": ["b18d2d6a9c", "df7fdaf43b", "docs/design/direction-review/causal-order/OrderBasis.lean", "docs/design/direction-review/causal-order/correction/RequestEvidence.lean:66-120", "docs/design/direction-review/causal-order/formation/README.zh.md:20-65"]
+      "lenses": [
+        "truth",
+        "farthest"
+      ],
+      "evidence": [
+        "b18d2d6a9c",
+        "df7fdaf43b",
+        "history/explorations/direction-review-20261216/causal-order/OrderBasis.lean",
+        "history/explorations/direction-review-20261216/causal-order/correction/RequestEvidence.lean:66-120",
+        "history/explorations/direction-review-20261216/causal-order/formation/README.zh.md:20-65"
+      ]
     },
     {
       "id": "lpv1-dr-transfer-lean",
@@ -513,8 +710,14 @@
       "metrics": "190 .lean files, 18 .md, 29,136 LOC, 1,555 thms, depth 49, 173 decide (30.5% files), 0 maxHB, 8 Dao imps [Species A/C mixed]",
       "what_it_did": "该研究线先产出并向 formal/Dao/Core/ 输送了 Guarantee.lean 与 Handoff.lean，其根目录的 EvidenceClosure/FiniteEvidence/GoalLanguage（transferIff、globalIff）亦具一般性；但后段链深至 49 层，转入导入 formation-of-concern 的 Concern.Reaction.Window 具体四节点路由，末端 CheckFeedback.lean 落入 19 条 #guard 与 3 条 #eval。",
       "value_verdict": "前期一般性成果优秀（Guarantee/Handoff 已成功上收，GoalLanguage 值得收割），后期滑入具体路由微调循环。收割 GoalLanguage/EvidenceClosure，冻结其余 ~180 份影子文件。",
-      "lenses": ["truth"],
-      "evidence": ["fbc4e68b", "docs/design/direction-review/transfer-lean/GoalLanguage.lean:66-95", "docs/design/direction-review/transfer-lean/CheckFeedback.lean:15-80"]
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "fbc4e68b",
+        "history/explorations/direction-review-20261216/transfer-lean/GoalLanguage.lean:66-95",
+        "history/explorations/direction-review-20261216/transfer-lean/CheckFeedback.lean:15-80"
+      ]
     },
     {
       "id": "lpv1-dr-formation-of-concern",
@@ -529,8 +732,16 @@
       "metrics": "130 .lean files, 31 .md, 15,513 LOC, 816 thms, depth 22, 274 decide (34.6% files), 15 maxHB, 0 Dao imps [Species A w/ gems]",
       "what_it_did": "包含两项高价值形式反驳：Evidence.lean 证明按原标签固定偏好失效并不推出“形成新关切”（同一反应规则可解释全部试验）；ArchiveScope.lean:233 的 bellmanCounter 暴露旧档 SD8 预设奖励条件。同时包含方法论核心稿 ROOT-CAUSE.zh.md；但目录主体围绕 Collision.lean（Pulses 相消）与 4 节点图 CheckDeadline.lean 连续迭代 7+ 轮（130 文件）。",
       "value_verdict": "呈现讽刺性的“一边写 ROOT-CAUSE 批过家家、一边在同目录继续叠 120 份微证明”分裂；定向收割 Choice/Evidence/ArchiveScope，冻结 7 轮碰撞与 4 节点绕行微变体。",
-      "lenses": ["truth", "wisdom"],
-      "evidence": ["docs/design/direction-review/formation-of-concern/README.zh.md:15-65", "docs/design/direction-review/formation-of-concern/Collision.lean", "docs/design/direction-review/formation-of-concern/CheckDeadline.lean:21-82", "docs/design/direction-review/formation-of-concern/ArchiveScope.lean:233"]
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "history/explorations/direction-review-20261216/formation-of-concern/README.zh.md:15-65",
+        "history/explorations/direction-review-20261216/formation-of-concern/Collision.lean",
+        "history/explorations/direction-review-20261216/formation-of-concern/CheckDeadline.lean:21-82",
+        "history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean:233"
+      ]
     },
     {
       "id": "lpv1-dr-participation",
@@ -545,8 +756,15 @@
       "metrics": "17 .lean files, 24 .md, 2,063 LOC, 100 thms, depth 6, 47 decide (52.9% files), 0 maxHB, 3 Dao imps [Species D-clean bridge]",
       "what_it_did": "Succession.lean 直接导入 Dao.Core.Observation，参数化刻画前次问询的真实回执何时保留后来者另提新问的可行性（LeavesOpen、concreteIff、executableIff、succession、reveal）；配套 REVIEW.zh.md 与 IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md 诚实撤回“负分即伤害”并反思 11 轮合成实验惯性。",
       "value_verdict": "保持短链（深度 6）且接回主干 Observation 的较佳范例，值得提炼 Succession.lean 到主干；扣分项在于一半文件仍为具体 decide 小例且伴生 11 轮合成实验。",
-      "lenses": ["truth", "wisdom"],
-      "evidence": ["36e7c10268", "docs/design/direction-review/participation/Succession.lean:21-118", "docs/design/direction-review/participation/REVIEW.zh.md"]
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "36e7c10268",
+        "history/explorations/direction-review-20261216/participation/Succession.lean:21-118",
+        "history/explorations/direction-review-20261216/participation/REVIEW.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-joint-redirection",
@@ -562,7 +780,13 @@
       "what_it_did": "虽起步于干净的一般性单文件 JointDecision.lean（157L，compatible/personal/coverIff，仅此 1 文件值得单独留意），但随后沿 CommonAction→...→FourLocalStates→WhyThreeNeedsAPriority→TheWholeWayBack 演化出全仓最长的 148 层单链、8 层嵌套命名空间与 86 份微场景文档，大量使用 Fin 4 自动机（FourLocalStates.lean:52 maxHeartbeats 4000000 + decide）、3 槽 Trio/toggleU/toggleD 与极少动用（甚至完全空载）的继承表头 variable {G : Type u} [Group G]。",
       "value_verdict": "Ren 怀疑的“对简单模型局部不断证明的 loop”最极端、最具象的铁证：每次小质疑（“换顺序呢？少 1 态呢？第 3 人先动呢？”）即新建一份 ~86 行 Lean 文件叠在前一文件上，重复 562 次而零回流 formal/。除根目录 JointDecision.lean 可作孤立参考外，整目录应彻底冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/joint-redirection/JointDecision.lean:43-134", "docs/design/direction-review/joint-redirection/FourLocalStates.lean:12-56", "docs/design/direction-review/joint-redirection/WhyThreeNeedsAPriority.lean:5-90", "docs/design/direction-review/joint-redirection/OneNumber.lean", "docs/design/direction-review/joint-redirection/README.zh.md:11-89"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/joint-redirection/JointDecision.lean:43-134",
+        "history/explorations/direction-review-20261216/joint-redirection/FourLocalStates.lean:12-56",
+        "history/explorations/direction-review-20261216/joint-redirection/WhyThreeNeedsAPriority.lean:5-90",
+        "history/explorations/direction-review-20261216/joint-redirection/OneNumber.lean",
+        "history/explorations/direction-review-20261216/joint-redirection/README.zh.md:11-89"
+      ]
     },
     {
       "id": "lpv1-dr-formed-dependence",
@@ -578,7 +802,11 @@
       "what_it_did": "起步于干净的群共轭不变量 Contact.lean（173L，carry/preserve/blocked）及 6 位置置换玩具 (0 1),(2 3),(1 2)(4 5)，随后跨 14 个子目录叠出 91 层深链，在具体命名微场景（met、middle、watching、attach、viaQ、viaU、makeQ、undoU）上用海量 decide（如 surroundings/TheSameNameTwice.lean 79 行内含 14 次 decide）逐一验证局部变体，并与 joint-redirection 共享 Composite 命名空间。",
       "value_verdict": "典型玩具模型局部增殖循环：首文件 Contact.lean 虽简明（可作小引理参考），但后续 319 文件沦为无止境的有限场景拼接与 decide 枚举，与主干脱节。整体冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/formed-dependence/Contact.lean:12-120", "docs/design/direction-review/formed-dependence/surroundings/TheSameNameTwice.lean:1-79", "docs/design/direction-review/formed-dependence/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/formed-dependence/Contact.lean:12-120",
+        "history/explorations/direction-review-20261216/formed-dependence/surroundings/TheSameNameTwice.lean:1-79",
+        "history/explorations/direction-review-20261216/formed-dependence/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-root-files",
@@ -594,7 +822,11 @@
       "what_it_did": "Dec 12 转向后直接在 direction-review/ 根目录堆积 216 份无子目录组织的研究稿，83% 为具体/混合玩具模型：以 ReturnSupport.lean 为根延伸 48 层的 84 份 LocalRegeneration 1D CA 变体，及 Clock*（11 文件）、Role*（9）、Encounter*（9）、Voice*（6）等有限状态机微剧本。",
       "value_verdict": "是 Dec 12–13 玩具循环爆发的发源地（84 份 CA 变体 + 635 次 decide）；顶层散落无索引，结论若有效均已上收或被替代，其余应冻结退役（保留顶层 70 份历史讨论 .md 作为史料）。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/ReturnSupport.lean:1-100", "docs/design/direction-review/ClockAction.lean:1-100", "docs/design/direction-review/ProofAudit.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/ReturnSupport.lean:1-100",
+        "history/explorations/direction-review-20261216/ClockAction.lean:1-100",
+        "history/explorations/direction-review-20261216/ProofAudit.lean"
+      ]
     },
     {
       "id": "lpv1-dr-renewal-conditions",
@@ -610,7 +842,11 @@
       "what_it_did": "将具体四片双格队列装置（ReturnFuel：.a/.b/.c/d 经 5 拍预热）焊死在 LocalRegeneration 整数线 -7 位点上，再经 43 层链与 6 层嵌套命名空间（ReturnFuel.Rebuild.Fault.Front.Touch.Walking）不断加规则：12 种开关、双装置错拍、移动读口 5D+27 拍、5 台联跑。",
       "value_verdict": "最纯粹的 100% 具体玩具微迭代循环样板（0 个纯参数化文件），全部结论绑定于单一手造 4 片+CA 机械装置，无法推广为一般理论；彻底冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/renewal-conditions/ReturnFuel.lean:16-120", "docs/design/direction-review/renewal-conditions/WhichWay.lean:14-120", "docs/design/direction-review/renewal-conditions/README.zh.md:1-84"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/renewal-conditions/ReturnFuel.lean:16-120",
+        "history/explorations/direction-review-20261216/renewal-conditions/WhichWay.lean:14-120",
+        "history/explorations/direction-review-20261216/renewal-conditions/README.zh.md:1-84"
+      ]
     },
     {
       "id": "lpv1-dr-reading-in-time",
@@ -626,7 +862,9 @@
       "what_it_did": "在 Dec 15 单日内围绕 JointDecision.Attempts / Composite / Division 叠加 50 份平均 90 行的微文件（ReportClock→...→TwoSurvivors 31L），测试“改谁执行/少一人/晚表态”的局部变体。",
       "value_verdict": "与 joint-redirection 同源的 Dec 15 高频局部微变体分叉，零主干导入，应冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/reading-in-time/TwoSurvivors.lean:1-31"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/reading-in-time/TwoSurvivors.lean:1-31"
+      ]
     },
     {
       "id": "lpv1-dr-withdrawal",
@@ -642,7 +880,10 @@
       "what_it_did": "Dec 13 单日产出 47 份文件，探讨“删掉原件后学过它的人是否仍照办”，通过 1D CA、有限地址与单比特返回 POVM 等具体小模型反复添加变体。",
       "value_verdict": "以 61.7% decide 与具体小装置展开的典型局部微变体堆叠，未提炼回正式主干，应冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/withdrawal/README.zh.md", "docs/design/direction-review/withdrawal/AccuracyFloor.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/withdrawal/README.zh.md",
+        "history/explorations/direction-review-20261216/withdrawal/AccuracyFloor.lean"
+      ]
     },
     {
       "id": "lpv1-dr-learning-seed",
@@ -658,7 +899,9 @@
       "what_it_did": "以单根 SeedWords.lean 串起 20 层链（SeedDepth→...→SeedRing→Walkthrough），把旧档四格环 ReturnMap（4 个 Bool×Bool 状态）接到学习者代际交接模型。",
       "value_verdict": "比纯 decide 枚举略规整（decide 仅 14 次），但仍绑死在单一 4-site 环玩具与 20 层微文件链上，留档备查即可。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/learning-seed/SeedRing.lean:1-100"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/learning-seed/SeedRing.lean:1-100"
+      ]
     },
     {
       "id": "lpv1-dr-revisable-learning",
@@ -674,7 +917,10 @@
       "what_it_did": "尝试接入 Dao.Core.CausalPosetAndFeedback（5 次导入），在局部重分配与因果格上讨论散开后首次产生互相影响的条件与顺序汇合。",
       "value_verdict": "较早向主干 CausalPosetAndFeedback 靠拢的过渡线，但 58.1% 文件依赖具体 decide 验证，后已被一般化的 causal-order/ 与 Core/LocalDependence 覆盖，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/revisable-learning/Ancestry.lean", "docs/design/direction-review/revisable-learning/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/revisable-learning/Ancestry.lean",
+        "history/explorations/direction-review-20261216/revisable-learning/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-continuation",
@@ -690,7 +936,10 @@
       "what_it_did": "从单根 ChoiceAndUse.lean 串出 20 层链，直接打开 JointDecision.Attempts.Futures、Handoff.Four.Local 与 RosterRevoke（如 628 行的 WhenToOpen.lean，6 层命名空间），逐拍核对投票回程与重放拍点。",
       "value_verdict": "76.7% 文件含 decide、45 次 maxHeartbeats/maxRecDepth，是 joint-redirection 玩具循环向“何时开票/归还”方向的直接外延；彻底冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/continuation/WhenToOpen.lean:1-100", "docs/design/direction-review/continuation/CheckEncounters.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/continuation/WhenToOpen.lean:1-100",
+        "history/explorations/direction-review-20261216/continuation/CheckEncounters.lean"
+      ]
     },
     {
       "id": "lpv1-dr-correction-dynamics",
@@ -706,7 +955,10 @@
       "what_it_did": "Dec 13 探讨“这一步之后谁还有办法改正”，构建有界信息下随时间变化的可行延续菜单模型（Continuations、CorrectionMenu、ObservedPassing）。",
       "value_verdict": "过渡性较好（decide 仅 11 次），其核心问题已由 Dec 14 正式主干的 Guarantee.lean/Handoff.lean 与一般化的 causal-order/correction/ 上位替代，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/correction-dynamics/Continuations.lean", "docs/design/direction-review/correction-dynamics/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/correction-dynamics/Continuations.lean",
+        "history/explorations/direction-review-20261216/correction-dynamics/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-learning-renewal",
@@ -722,7 +974,10 @@
       "what_it_did": "围绕“同一份名单既选新准入投票者又因准入而改变”展开 24 份具体微变体证明（Admission、Battery、Combine 等），伴随合成学习回养检验。",
       "value_verdict": "58.3% 依赖 decide 的具体名单/电池小例循环，未提炼出独立于具体编排的一般学习规律，冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/learning-renewal/Admission.lean", "docs/design/direction-review/learning-renewal/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/learning-renewal/Admission.lean",
+        "history/explorations/direction-review-20261216/learning-renewal/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-inquiry-inheritance",
@@ -738,7 +993,11 @@
       "what_it_did": "研究两人经历如何通过双线性预测/含噪传感与资助实验传给后来者（Blur、Evidence、Feedback、Funded、Inquiry）。",
       "value_verdict": "其核心合成继承线已在 Dec 15 ba6bdaf962 / d9daafab0e 被正式叫停（51%/49% 静态偏置复现相同 107/126 通过数，主动求证叙事撤回），相关微模型应冻结退役。",
       "lenses": [],
-      "evidence": ["ba6bdaf962", "d9daafab0e", "docs/design/direction-review/inquiry-inheritance/Blur.lean"]
+      "evidence": [
+        "ba6bdaf962",
+        "d9daafab0e",
+        "history/explorations/direction-review-20261216/inquiry-inheritance/Blur.lean"
+      ]
     },
     {
       "id": "lpv1-dr-commensurability",
@@ -754,7 +1013,11 @@
       "what_it_did": "Dec 15 响应 Ren 对多价值权衡的追问，构建两人只给各自排序、逐轮准入/交易/定价的 20 份小型机制证明（Agreement、Price、Signal、Trade、Decision）。",
       "value_verdict": "触及真实的多价值权衡问题，但停留在 Dec 15 单日 20 份小型抽象投票/定价练手稿层面，未与 CoGovernance 整合，暂留档备查。",
       "lenses": [],
-      "evidence": ["3241b78e44", "docs/design/direction-review/commensurability/Agreement.lean", "docs/design/direction-review/commensurability/README.zh.md"]
+      "evidence": [
+        "3241b78e44",
+        "history/explorations/direction-review-20261216/commensurability/Agreement.lean",
+        "history/explorations/direction-review-20261216/commensurability/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-music",
@@ -770,7 +1033,12 @@
       "what_it_did": "在 Mathlib 中证明具体 3 模共振 ODE（ResonantChain.lean：能量权 336/342/348/6）的守恒与耗散界，并试图以此和鼓点实验讨论音乐和谐与生生。",
       "value_verdict": "Dec 16 1a7ad589e8 已正式“收回从振幅、辨认和形式标签推论美的说法”（且鼓点隔代检验未通过 a74586576a）；讽刺的是撤回仅 58 分钟后并发会话 a8d13fe604 又往该目录新增 3 份 .lean。典型偏航微循环，应冻结退役。",
       "lenses": [],
-      "evidence": ["1a7ad589e8", "a74586576a", "a8d13fe604", "docs/design/direction-review/music/ResonantChain.lean:14-100"]
+      "evidence": [
+        "1a7ad589e8",
+        "a74586576a",
+        "a8d13fe604",
+        "history/explorations/direction-review-20261216/music/ResonantChain.lean:14-100"
+      ]
     },
     {
       "id": "lpv1-dr-organizing-action",
@@ -786,7 +1054,10 @@
       "what_it_did": "以 15 层深链探讨竞争机制忽略隐藏细节、思维从一动作传至下一动作的小模型（Responses→...→Loop→Alternatives）；另有未合入工作树 codex/organizing-action（c95dc6406b）滞留 +3,654 LOC。",
       "value_verdict": "83.3% 具体小例构成的 15 层局部链，未桥接主干且偏离核心对齐问题，建议冻结且不必合入滞留工作树。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/organizing-action/Alternatives.lean", "docs/design/direction-review/organizing-action/README.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/organizing-action/Alternatives.lean",
+        "history/explorations/direction-review-20261216/organizing-action/README.md"
+      ]
     },
     {
       "id": "lpv1-dr-contact-readout",
@@ -802,7 +1073,9 @@
       "what_it_did": "Dec 13 探讨“损失发生以后能否决定怎样读旧记录”，在受保护延续下检验恢复原规则的不可能性（AfterShield、BitLimit、ContactEcho）。",
       "value_verdict": "Dec 13 小体量过渡探索（90.9% 具体），问题已被后续 Handoff/Guarantee 更好涵括，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/contact-readout/AfterShield.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/contact-readout/AfterShield.lean"
+      ]
     },
     {
       "id": "lpv1-dr-changing-effects",
@@ -818,7 +1091,9 @@
       "what_it_did": "Dec 14 探讨先前历史如何改变后续差异的作用力（ChangingEffects、Contact、Departure、EffectLevels、Reversal），作为 formed-dependence/ 的前置原型。",
       "value_verdict": "小型过渡原型，后被 formed-dependence/ 吸收并过度膨胀，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/changing-effects/ChangingEffects.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/changing-effects/ChangingEffects.lean"
+      ]
     },
     {
       "id": "lpv1-dr-learned-review",
@@ -834,7 +1109,10 @@
       "what_it_did": "将离线 PC1 合成付费测试转为当前记录单步决策验证（BeforePayment、CorrectionRange、EchoPrediction、LearnedReview）。",
       "value_verdict": "88.9% 文件使用 decide，直接依附于 Dec 13 合成 PC1 微基准，冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/learned-review/BeforePayment.lean", "docs/design/direction-review/learned-review/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/learned-review/BeforePayment.lean",
+        "history/explorations/direction-review-20261216/learned-review/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-quantum-systems",
@@ -850,7 +1128,10 @@
       "what_it_did": "Dec 12–13 探讨半转漂移、回波与三种交接（Drift、Echo、QubitWitness、ReturnLink），作为早期量子观察者交接试水。",
       "value_verdict": "远不如 archive/v1-final 里的 UmegakiDPI/Boxworld/RenouNetwork 深入，也不如 propagation/carriers/FiniteBorn 系统，属过渡练手稿，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/quantum-systems/Drift.lean", "docs/design/direction-review/quantum-systems/README.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/quantum-systems/Drift.lean",
+        "history/explorations/direction-review-20261216/quantum-systems/README.md"
+      ]
     },
     {
       "id": "lpv1-dr-proof-recovery",
@@ -865,8 +1146,13 @@
       "metrics": "7 .lean files, 8 .md, 1,393 LOC, 74 thms, depth 3, 26 decide (42.9% files), 2 maxHB, 0 Dao imps [Species D-archaeology]",
       "what_it_did": "建立 git-archaeology 复核脚手架（recover.py/replay.py 及 7 份 Check Lean 文件），从 archive/v1-final 核回 11 月旧证（EncounterEntry、RecursiveSelection、CoLexicalization、FormationProfileGap）并追查 11 月撤回史。",
       "value_verdict": "很有用的历史复核工装（揭示了切仓导致的制度性失忆与旧证查重税），本身属审计脚手架而非新理论，留档备查。",
-      "lenses": ["wisdom"],
-      "evidence": ["docs/design/direction-review/proof-recovery/HISTORY.zh.md", "docs/design/direction-review/proof-recovery/Counting.lean"]
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "history/explorations/direction-review-20261216/proof-recovery/HISTORY.zh.md",
+        "history/explorations/direction-review-20261216/proof-recovery/Counting.lean"
+      ]
     },
     {
       "id": "lpv1-dr-flourishing",
@@ -882,7 +1168,10 @@
       "what_it_did": "探讨“他们学会以后谁还来得及纠正”，在有限站点两次到访的极简组合计数模型上证明宽度、会面与期限界（Breadth、Meeting、Deadline、Selection）。",
       "value_verdict": "体量尚克制（7 文件），但 71.4% 依赖 decide 且模型极简，未能真正刻画“繁荣/生生”的宏大原问，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/flourishing/Breadth.lean", "docs/design/direction-review/flourishing/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/flourishing/Breadth.lean",
+        "history/explorations/direction-review-20261216/flourishing/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-encounter-reference",
@@ -898,7 +1187,10 @@
       "what_it_did": "Dec 12–13 探讨两次完整访问中“最初”与“上次”的指称歧义（VisitTiming、DeliveryRead、OverlapReading、VoiceHandoff）。",
       "value_verdict": "早期小型具体时序试探（100% 具体），留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/encounter-reference/VisitTiming.lean", "docs/design/direction-review/encounter-reference/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/encounter-reference/VisitTiming.lean",
+        "history/explorations/direction-review-20261216/encounter-reference/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-budget-evidence",
@@ -914,7 +1206,9 @@
       "what_it_did": "Dec 15 检验在无本地增量档案下仅赋予最终接收者设定控制权时，第三/四封信能否更改读法（AtTheFourth、AttachedBits、BudgetSignal、LongGuarantee）。",
       "value_verdict": "小体量群相遇/预算微测试，未接入主干，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/budget-evidence/AtTheFourth.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/budget-evidence/AtTheFourth.lean"
+      ]
     },
     {
       "id": "lpv1-dr-reading-horizon",
@@ -930,7 +1224,9 @@
       "what_it_did": "针对“每轮各拿 20 为何仍需记过去”构造 3 份具体出口例外轮次检验。",
       "value_verdict": "100% 依赖 decide 的极窄具体数字例，无独立一般性，冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/reading-horizon/Change.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/reading-horizon/Change.lean"
+      ]
     },
     {
       "id": "lpv1-dr-correction-handoff",
@@ -946,7 +1242,9 @@
       "what_it_did": "单文件验证付费交接中的两类阻障（与 Dec 13 付费复查试验对应）。",
       "value_verdict": "单文件具体例，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/correction-handoff/PaidObjection.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/correction-handoff/PaidObjection.lean"
+      ]
     },
     {
       "id": "lpv1-dr-after-landing",
@@ -962,7 +1260,9 @@
       "what_it_did": "承接 LandedCatch 追问靠岸后收获的两尾鱼去向在改问时的保持条件。",
       "value_verdict": "克制的单文件小扩展，未并入 LandedCatch.lean，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/after-landing/AfterLanding.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/after-landing/AfterLanding.lean"
+      ]
     },
     {
       "id": "lpv1-dr-return-offer",
@@ -978,7 +1278,9 @@
       "what_it_did": "用 31 行、3 次 decide、0 条命名定理核对 tick-12 队列预报与两次实际转移。",
       "value_verdict": "极微小脚本级碎片，无一般定理，冻结退役。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/return-offer/ReturnOffer.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/return-offer/ReturnOffer.lean"
+      ]
     },
     {
       "id": "lpv1-dr-shared-reserve",
@@ -994,7 +1296,9 @@
       "what_it_did": "105 行简洁算术证明：两个可免费调剂的封顶账户下，标量上界何时充分刻画两项活动可行性。",
       "value_verdict": "干净的单文件小引理（0 decide），留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/shared-reserve/Prefix.lean"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/shared-reserve/Prefix.lean"
+      ]
     },
     {
       "id": "lpv1-dr-learning-history",
@@ -1010,7 +1314,9 @@
       "what_it_did": "34 个已追踪 direction-review/ 子目录中唯一不含 .lean 文件的纯讨论目录，记录 Dec 15–16 “从机器学习回到学习本身”的对话与原问重审（另注：磁盘上存在 1 个未追踪子目录 readers/，含 10 份 Dec 12 审稿 .md、0 .lean）。",
       "value_verdict": "为保持 34 个已追踪子目录全覆盖而登记；纯方向对话记录，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/learning-history/README.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/learning-history/README.zh.md"
+      ]
     },
     {
       "id": "lpv1-dr-readers",
@@ -1026,7 +1332,9 @@
       "what_it_did": "存放 Dec 12 方向审查期间 10 份并行 Astra/Fable 只读审稿草稿（.md），不含任何 .lean 文件且未提交入 git 追踪。",
       "value_verdict": "为使磁盘全部 35 个 direction-review/ 子目录（34 个已追踪 + 1 个未追踪）实现 100% 全覆盖而登记；属早期过程审阅草稿，留档备查。",
       "lenses": [],
-      "evidence": ["docs/design/direction-review/SITUATION-2026-12-11.zh.md"]
+      "evidence": [
+        "history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md"
+      ]
     }
   ]
 }
