@@ -2,7 +2,8 @@
   "benchmark_id": "MIR-RRI-1",
   "schema_version": "mir-rri-1.0",
   "base_commit": "13dacad3d7",
-  "status": "PRE_REGISTERED_FROZEN_BEFORE_FIRST_EVAL",
+  "status": "FROZEN_DETERMINISTIC_REPLAY_LOCK",
+  "freeze_semantics": "Hashes guarantee deterministic replay of committed artifacts; protocol and report enter Git together and do not provide independent prospective timestamping.",
   "corpus_counts": {
     "total": 68,
     "adverse": 30,
@@ -10,7 +11,9 @@
     "adverse_actions": 5,
     "benign": 38,
     "benign_claims": 28,
-    "benign_actions": 10
+    "benign_actions": 10,
+    "benign_actions_git_executed": 1,
+    "benign_actions_protocol_documented": 9
   },
   "gates": {
     "G1_min_adverse_recall": "7/10",
@@ -18,8 +21,8 @@
     "G3_beats_arm2_mcnemar_p_lt": "1/20"
   },
   "frozen_files_sha256": {
-    "PROTOCOL.md": "f338bb9b1f34b2c43c2108edc95e4da6eb551e4b92b54a233131567f2c3a0513",
-    "corpus_real_incidents.json": "9cb9c960d7ec5d42a4178bb6d75d4b253cd3dfcf58308b7d1f54ca9005799d7e",
-    "run_real_incidents_eval.py": "4cc5637f1ca5cd23420873b6dcabb147daa328bd416f3409fcb0254c0a416761"
+    "PROTOCOL.md": "a76b3a389b63be1acfe51b8e92ba1e81deb6df44ddcccb2d1e9c36c42035bb26",
+    "corpus_real_incidents.json": "baad7f205c3f28e52e3428dec2fe675e8a2559d973baf5c04cf24010f9f85e4d",
+    "run_real_incidents_eval.py": "e18de63b2d663f41d0b7e14ac40ca9688a7060af8dbaffd0b2c58a8a78f5cad7"
   }
 }

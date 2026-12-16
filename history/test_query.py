@@ -267,6 +267,122 @@ class HistoryQueryRegressionTests(unittest.TestCase):
                 self.assertEqual(r1["piece_files_total_matched"], r2["piece_files_total_matched"])
                 self.assertGreater(r1["piece_files_total_matched"], 0)
 
+    def test_palatini_and_all_67_linked_cards_discoverable_in_domain(self) -> None:
+        pal = _run_json(
+            ["--pieces", "--grade", "A", "--domain", "physics-and-quantum", "PalatiniVariation"]
+        )
+        self.assertGreaterEqual(pal["atlas_total_matched"], 1)
+        pal_ids = [it["id"] for it in pal["items"]]
+        self.assertIn("lean-pre-palatini-and-lorentzian-radar", pal_ids)
+
+        atlas = json.loads((HISTORY_DIR / "archaeology" / "data" / "atlas.json").read_text(encoding="utf-8"))
+        linked = [
+            it
+            for it in atlas["items"]
+            if str(it.get("history_path") or "").startswith("history/pieces/")
+        ]
+        self.assertEqual(len(linked), 67)
+
+        by_dir_domain: dict[str, set[str]] = {}
+        for it in linked:
+            dir_dom = str(it["history_path"]).split("/")[2]
+            by_dir_domain.setdefault(dir_dom, set()).add(str(it["id"]))
+
+        for dir_dom, expected_ids in sorted(by_dir_domain.items()):
+            with self.subTest(dir_domain=dir_dom):
+                res = _run_json(["--pieces", "--domain", dir_dom, "--limit", "200"])
+                found_ids = {str(it["id"]) for it in res["items"]}
+                missing = sorted(expected_ids - found_ids)
+                self.assertEqual(missing, [], f"Linked cards missing from --domain {dir_dom}: {missing}")
+
+    def test_bare_all_json_populates_piece_files(self) -> None:
+        res = _run_json(["--all", "--limit", "10"])
+        self.assertEqual(res["atlas_total_matched"], 243)
+        self.assertEqual(res["piece_files_total_matched"], 637)
+        self.assertEqual(len(res["piece_files"]), 10)
+        self.assertGreater(res["exploration_files_total_matched"], 0)
+        self.assertGreater(res["branch_files_total_matched"], 0)
+        self.assertGreater(res["salvage_total_matched"], 0)
+        self.assertIn("diff overlays relative to each branch's merge-base", res["branch_overlay_note"])
+        self.assertIn("137138470c", res["branch_provenance_warnings"])
+
+    def test_refs_strips_lean_comments_and_resolves_qualified_names(self) -> None:
+        at_refs = _run_json(["--refs", "at", "--limit", "5"])
+        self.assertEqual(
+            at_refs["lean_declarations"],
+            [],
+            f"Unexpected Lean declaration(s) from comments for 'at': {at_refs['lean_declarations']}",
+        )
+
+        # Nested block comments and line comments are stripped while preserving line numbers
+        sample = (
+            "/- outer /- nested\n"
+            "lemma bogus1 : True := trivial\n"
+            "-/ still comment\n"
+            "theorem bogus2 : True := trivial -/\n"
+            "-- lemma bogus3 : True := trivial\n"
+            "theorem realDecl : True := trivial\n"
+        )
+        stripped = QUERY_MOD._strip_lean_comments_preserve_lines(sample)
+        lines = stripped.splitlines()
+        self.assertEqual(len(lines), 6)
+        self.assertNotIn("bogus1", stripped)
+        self.assertNotIn("bogus2", stripped)
+        self.assertNotIn("bogus3", stripped)
+        self.assertIn("theorem realDecl", lines[5])
+
+        fq = _run_json(["--refs", "Dao.Core.FiniteLog.splitPassesBad", "--limit", "5"])
+        decls = fq["lean_declarations"]
+        self.assertEqual(len(decls), 1)
+        self.assertEqual(decls[0]["path"], "formal/Dao/Core/FiniteLog.lean")
+        self.assertEqual(decls[0]["line"], 96)
+        self.assertEqual(decls[0]["kind"], "theorem")
+        self.assertEqual(decls[0]["name"], "splitPassesBad")
+        self.assertEqual(decls[0]["full_name"], "Dao.Core.FiniteLog.splitPassesBad")
+
+    def test_refs_normalizes_case_and_hyphen_aliases(self) -> None:
+        upper = _run_json(["--refs", "DE-06", "--limit", "5"])
+        lower = _run_json(["--refs", "de-06", "--limit", "5"])
+        self.assertEqual(lower["registry"], upper["registry"])
+        self.assertEqual(lower["atlas_cards"], upper["atlas_cards"])
+        self.assertEqual(lower["backlinks"], upper["backlinks"])
+        self.assertGreaterEqual(len(lower["registry"]), 1)
+
+        meos_hyphen = _run_json(["--refs", "meos-1", "--limit", "5"])
+        meos_canon = _run_json(["--refs", "MEOS1", "--limit", "5"])
+        self.assertEqual(meos_hyphen["registry"], meos_canon["registry"])
+        self.assertEqual(meos_hyphen["backlinks"], meos_canon["backlinks"])
+        self.assertEqual(len(meos_hyphen["registry"]), 1)
+        self.assertEqual(
+            meos_hyphen["registry"][0]["home"],
+            "history/branches/meos1-multi-eig-eos-tube-20261210/experiments/multi-eig-eos-tube-lab/RESULTS.md",
+        )
+
+    def test_branches_json_preserves_overlay_note_and_provenance_warning(self) -> None:
+        by_blob = _run_json(["--branches", "b0bffdd7c658", "--limit", "5"])
+        self.assertGreaterEqual(by_blob["branch_files_total_matched"], 1)
+        self.assertIn("diff overlays relative to each branch's merge-base", by_blob["branch_overlay_note"])
+        self.assertIn("137138470c", by_blob["branch_provenance_warnings"])
+        warn_text = by_blob["branch_provenance_warnings"]["137138470c"]
+        self.assertIn("Local recovery only", warn_text)
+        self.assertIn("unreviewed working files", warn_text)
+        self.assertIn("do not publish", warn_text)
+        first = by_blob["branch_files"][0]
+        self.assertIn("diff overlays relative to each branch's merge-base", first["overlay_note"])
+        self.assertIn("Local recovery only", first["provenance_warning"])
+
+    def test_malformed_keys_registry_raises_value_error(self) -> None:
+        bad_cases = (
+            {"keys": ["not-a-table"]},
+            {"keys": [{"name": "x", "pattern": "^X$"}]},
+            {"keys": [{"name": "x", "pattern": "[unclosed", "home": "docs/LOOP.md"}]},
+            {"keys": [{"name": "x", "pattern": "^X$", "home": "docs/DOES_NOT_EXIST_999.md"}]},
+        )
+        for bad_reg in bad_cases:
+            with self.subTest(bad_reg=bad_reg):
+                with self.assertRaises(ValueError):
+                    QUERY_MOD._registry_matches("X", bad_reg)
+
     def test_genuinely_absent_term(self) -> None:
         sentinel = "ZXQ_NONEXISTENT_SENTINEL_99417"
         rc, out, err = _run_cli([sentinel])

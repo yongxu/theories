@@ -1335,6 +1335,130 @@ def check_loop_ledger(root: Path) -> dict[str, Any]:
     }
 
 
+VALID_RED_CARD_STATUSES: frozenset[str] = frozenset({"standing", "narrowed", "resolved"})
+EXPECTED_RED_CARD_IDS: frozenset[str] = frozenset(f"DE-{i:02d}" for i in range(1, 34))
+RED_CARD_ID_PATTERN: re.Pattern[str] = re.compile(r"^DE-\d{2}$")
+
+
+def validate_keys_toml(
+    root: Path,
+    keys_toml_path: Path | None = None,
+    *,
+    raw_text: str | None = None,
+) -> tuple[bool, int, list[str]]:
+    """Strictly validate docs/KEYS.toml schema: TOML table, non-empty keys list of dicts,
+    non-empty name/pattern/home, valid regex compilation, and on-disk home path inside root."""
+    root_resolved = root.resolve()
+    target = keys_toml_path if keys_toml_path is not None else (root_resolved / "docs" / "KEYS.toml")
+    errs: list[str] = []
+
+    if raw_text is None:
+        if not target.is_file() or target.is_symlink():
+            return False, 0, ["missing or symlinked docs/KEYS.toml"]
+        try:
+            raw_text = target.read_text(encoding="utf-8")
+        except OSError as exc:
+            return False, 0, [f"docs/KEYS.toml read error: {exc}"]
+
+    try:
+        kdata = tomllib.loads(raw_text)
+    except (tomllib.TOMLDecodeError, ValueError) as exc:
+        return False, 0, [f"docs/KEYS.toml parse error: {exc}"]
+
+    if not isinstance(kdata, dict):
+        return False, 0, ["docs/KEYS.toml root must be a TOML table"]
+
+    schema = kdata.get("schema")
+    if not isinstance(schema, int) or isinstance(schema, bool) or schema != 1:
+        errs.append(f"docs/KEYS.toml schema must be integer 1, got {schema!r}")
+
+    klist = kdata.get("keys")
+    if not isinstance(klist, list) or len(klist) == 0:
+        errs.append("docs/KEYS.toml missing non-empty 'keys' list")
+        return False, 0, errs
+
+    seen_names: set[str] = set()
+    for idx, entry in enumerate(klist):
+        if not isinstance(entry, dict):
+            errs.append(f"docs/KEYS.toml keys[{idx}] must be a TOML table")
+            continue
+        missing_or_empty = [
+            fld
+            for fld in ("name", "pattern", "home")
+            if not isinstance(entry.get(fld), str) or not str(entry.get(fld)).strip()
+        ]
+        if missing_or_empty:
+            errs.append(
+                f"docs/KEYS.toml keys[{idx}] missing/empty required field(s): {missing_or_empty}"
+            )
+            continue
+        name = str(entry["name"]).strip()
+        pattern = str(entry["pattern"]).strip()
+        home = str(entry["home"]).strip()
+        if name in seen_names:
+            errs.append(f"docs/KEYS.toml duplicate key namespace name {name!r}")
+        else:
+            seen_names.add(name)
+        raw_note = entry.get("note", "")
+        if not isinstance(raw_note, str):
+            errs.append(f"docs/KEYS.toml keys[{idx}] ({name!r}) field 'note' must be a string")
+        try:
+            re.compile(pattern)
+        except re.error as exc:
+            errs.append(
+                f"docs/KEYS.toml keys[{idx}] ({name!r}) invalid regex {pattern!r}: {exc}"
+            )
+        home_path = (root_resolved / home).resolve()
+        try:
+            home_path.relative_to(root_resolved)
+        except ValueError:
+            errs.append(
+                f"docs/KEYS.toml keys[{idx}] ({name!r}) home path escapes repo root: {home!r}"
+            )
+        else:
+            if not home_path.exists():
+                errs.append(
+                    f"docs/KEYS.toml keys[{idx}] ({name!r}) home path does not exist: {home!r}"
+                )
+
+    return len(errs) == 0, len(klist), errs
+
+
+def validate_red_card_statuses(items: list[Any], source_label: str) -> list[str]:
+    """Validate that every DE-01..DE-33 red card carries a valid status and non-empty status_as_of."""
+    errs: list[str] = []
+    seen_red_cards: set[str] = set()
+    for idx, it in enumerate(items):
+        if not isinstance(it, dict):
+            errs.append(f"{source_label} items[{idx}] is not a JSON object")
+            continue
+        it_id = str(it.get("id") or "").strip()
+        st = it.get("status")
+        if RED_CARD_ID_PATTERN.fullmatch(it_id):
+            seen_red_cards.add(it_id)
+            if not isinstance(st, str) or st not in VALID_RED_CARD_STATUSES:
+                errs.append(
+                    f"{source_label} red card {it_id} invalid/missing status {st!r} "
+                    f"(expected one of {sorted(VALID_RED_CARD_STATUSES)})"
+                )
+            as_of = it.get("status_as_of")
+            if not isinstance(as_of, str) or not as_of.strip():
+                errs.append(
+                    f"{source_label} red card {it_id} missing non-empty 'status_as_of'"
+                )
+        elif st is not None and (not isinstance(st, str) or st not in VALID_RED_CARD_STATUSES):
+            errs.append(
+                f"{source_label} items[{idx}] ({it_id}) invalid status {st!r}"
+            )
+
+    missing_rc = sorted(EXPECTED_RED_CARD_IDS - seen_red_cards)
+    if missing_rc:
+        errs.append(
+            f"{source_label} missing required numbered red card(s): {missing_rc[:10]}"
+        )
+    return errs
+
+
 def check_history_integrity(root: Path) -> dict[str, Any]:
     """Tamper-resistance gate for history/ and docs/KEYS.toml: pinned .ignore + live rg check,
     query.py & test_query.py AST checks (0 bare asserts, 0 floats), docs/KEYS.toml tomllib parse,
@@ -1438,26 +1562,10 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
         except (OSError, SyntaxError, ValueError) as exc:
             errors.append(f"history/test_query.py parse error: {exc}")
 
-    # 2c. Check docs/KEYS.toml exists and parses cleanly via stdlib tomllib
+    # 2c. Check docs/KEYS.toml exists, parses cleanly via stdlib tomllib, and matches strict schema
     keys_toml_path = root / "docs" / "KEYS.toml"
-    keys_toml_ok = False
-    keys_toml_count = 0
-    if not keys_toml_path.is_file() or keys_toml_path.is_symlink():
-        errors.append("missing or symlinked docs/KEYS.toml")
-    else:
-        try:
-            kdata = tomllib.loads(keys_toml_path.read_text(encoding="utf-8"))
-            if not isinstance(kdata, dict):
-                errors.append("docs/KEYS.toml root must be a TOML table")
-            else:
-                klist = kdata.get("keys")
-                if not isinstance(klist, list) or len(klist) == 0:
-                    errors.append("docs/KEYS.toml missing non-empty 'keys' list")
-                else:
-                    keys_toml_count = len(klist)
-                    keys_toml_ok = True
-        except (OSError, tomllib.TOMLDecodeError, ValueError) as exc:
-            errors.append(f"docs/KEYS.toml parse error: {exc}")
+    keys_toml_ok, keys_toml_count, keys_toml_errors = validate_keys_toml(root, keys_toml_path)
+    errors.extend(keys_toml_errors)
 
     # 3. Scan ALL of history/ for junk entries AND file/directory symlinks (never silently skip)
     junk_dir_names = frozenset({".ruff_cache", "__pycache__"})
@@ -1802,6 +1910,7 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                             f"atlas.json has {len(stale_evidence_hits)} stale docs/design/direction-review/ evidence path(s): "
                             f"{stale_evidence_hits[:5]}"
                         )
+                    atlas_local_errors.extend(validate_red_card_statuses(a_items, "atlas.json"))
                 if not isinstance(a_summary, dict):
                     atlas_local_errors.append("atlas.json missing 'summary' dict")
                 elif isinstance(a_items, list) and a_summary.get("total_items") != len(a_items):
@@ -1820,6 +1929,20 @@ def check_history_integrity(root: Path) -> dict[str, Any]:
                     atlas_ok = True
         except (OSError, ValueError) as exc:
             errors.append(f"unreadable history/archaeology/data/atlas.json: {exc}")
+
+    # 6b. Verify history/archaeology/data/dead_ends.json carries valid status & status_as_of on all DE-01..DE-33
+    dead_ends_path = hist_dir / "archaeology" / "data" / "dead_ends.json"
+    if not dead_ends_path.is_file() or dead_ends_path.is_symlink():
+        errors.append("missing or symlinked history/archaeology/data/dead_ends.json")
+    else:
+        try:
+            dedata = json.loads(dead_ends_path.read_text(encoding="utf-8"))
+            if not isinstance(dedata, dict) or not isinstance(dedata.get("items"), list):
+                errors.append("history/archaeology/data/dead_ends.json must be a JSON object with 'items' list")
+            else:
+                errors.extend(validate_red_card_statuses(dedata["items"], "dead_ends.json"))
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/archaeology/data/dead_ends.json: {exc}")
 
     # 7. Verify history/SALVAGE-INDEX.json exists, parses cleanly, has required fields, unique refs, and zero host paths
     salvage_path = hist_dir / "SALVAGE-INDEX.json"

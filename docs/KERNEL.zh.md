@@ -25,7 +25,7 @@
 <a id="1-最小双核架构"></a>
 ## 1. 四组定理与构策方法
 
-四柱只作**定理索引**，并不断言任何动力学都必然恰好分成这四个正交部分。对这一分组最强的支持是归档的零公理 [`RelationalNecessity.lean`](../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81)（在其明示前提下*证得*）：在接口 `(step, obs, viable, stock, stance)` 上，*若*系统出现观测相同而存亡相反的分裂、严格亏损 `sup < dr`、不可逆的存续丧失、前缀相同而结局分岔的孪生轨迹，或不随立场变化的动力学，*则*相应结构随之成立；五个见证说明，在各自构造的模型里去掉该前提，相应的阻碍也就消失。这是前提在特定见证中的独立性，不是对一切动力学的完备性或正交性，而且合与阻（`P3`）不在这五条之内。现实系统是否满足某条前提，需要另行查验。
+四柱只作**定理索引**，并不断言任何动力学都必然恰好分成这四个正交部分。对这一分组最强的支持是归档的零公理 [`RelationalNecessity.lean`](../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81)（在其明示前提下*证得*）：在接口 `(step, obs, viable, stock, stance)` 上，*若*系统出现观测相同而存亡相反的分裂、严格亏损 `sup < dr`、不可逆的存续丧失、前缀相同而结局分岔的孪生轨迹，或不随立场变化的动力学，*则*相应结构随之成立；五个 `Type 0` 反模型见证（`C32`–`C36`）说明，去掉对应前提后各自构造的模型里该阻碍不再成立（注意 `C32` 与 `C35` 复用了同一个驻定常存量 `Bool` 模型 `faithfulObsDynamics`，因此这些见证说明的是单条前提对其对应定理不可省，而非五条前提彼此相互独立）。这既不是对一切动力学的完备性或正交性，且合与阻（`P3`）也不在这五条之内。现实系统是否满足某条前提，需要另行查验。
 
 下面按问题查找定理。每条各有前提。给定过程、读数和守线后如何分析存续与盲区，见 [JointKernel](../formal/Dao/Core/JointKernel.lean)。加入操作后旧区分是否够用，见 [Continuation](../formal/Dao/Core/Continuation.lean)。形式主干的完整索引见 [formal](../formal/README.md)。
 

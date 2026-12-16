@@ -170,6 +170,13 @@ def _domain_terms(domain: str) -> tuple[str, ...]:
     return (d,)
 
 
+def _piece_domain_from_path(history_path: str) -> str:
+    if not history_path.startswith("history/pieces/"):
+        return ""
+    parts = history_path.split("/")
+    return parts[2].lower() if len(parts) >= 3 else ""
+
+
 def _has(text_lower: str, terms: tuple[str, ...]) -> bool:
     return any(t in text_lower for t in terms)
 
@@ -297,6 +304,7 @@ def _query_atlas_items(
         item_action = str(item.get("action") or "").lower()
         item_lenses = [str(x).lower() for x in (item.get("lenses") or [])]
         history_path = str(item.get("history_path") or "")
+        piece_domain = _piece_domain_from_path(history_path)
 
         if red_cards and not (item_kind == "dead-end" or item_grade == "D"):
             continue
@@ -306,7 +314,10 @@ def _query_atlas_items(
             continue
         if grade_set and item_grade not in grade_set:
             continue
-        if domain_terms and not _has(item_domain.lower(), domain_terms):
+        if domain_terms and not (
+            _has(item_domain.lower(), domain_terms)
+            or (piece_domain and _has(piece_domain, domain_terms))
+        ):
             continue
         if era_lower and era_lower not in item_era.lower():
             continue
@@ -341,10 +352,11 @@ def _query_manifest_files(
     query: str,
     domain: str,
     has_atlas_only_filters: bool,
+    include_empty_query: bool = False,
 ) -> list[dict[str, Any]]:
     terms = _expand_terms(query)
     domain_terms = _domain_terms(domain)
-    if has_atlas_only_filters or not terms:
+    if has_atlas_only_filters or (not terms and not include_empty_query):
         return []
 
     matches: list[dict[str, Any]] = []
@@ -354,7 +366,7 @@ def _query_manifest_files(
         entry_domain = str(entry.get("domain") or "")
         if domain_terms and not _has(entry_domain.lower(), domain_terms):
             continue
-        if _has(path.lower(), terms) or _has(source_path.lower(), terms):
+        if not terms or _has(path.lower(), terms) or _has(source_path.lower(), terms):
             matches.append(
                 {
                     "path": path,
@@ -402,6 +414,7 @@ def _query_branch_files(
         blob = str(raw.get("orig_blob_sha") or "")
         haystacks = (snap, path, src_path, src_ref, src_commit, blob)
         if not terms or any(_has(h.lower(), terms) for h in haystacks):
+            short_commit = src_commit[:10]
             matches.append(
                 {
                     "path": path,
@@ -412,9 +425,21 @@ def _query_branch_files(
                     "source_path": src_path,
                     "size_bytes": int(raw.get("size_bytes") or 0),
                     "sanitized": bool(raw.get("sanitized", False)),
+                    "overlay_note": BRANCH_OVERLAY_NOTE,
+                    "provenance_warning": BRANCH_PROVENANCE.get(short_commit, ""),
                 }
             )
     return matches
+
+
+def _branch_provenance_warnings(branch_files: list[dict[str, Any]]) -> dict[str, str]:
+    warnings: dict[str, str] = {}
+    for bf in branch_files:
+        commit = str(bf.get("source_commit") or "")[:10]
+        note = BRANCH_PROVENANCE.get(commit)
+        if note:
+            warnings[commit] = note
+    return dict(sorted(warnings.items()))
 
 
 def _salvage_match_rank(entry: dict[str, Any], terms: tuple[str, ...]) -> int | None:
@@ -469,37 +494,229 @@ def _query_salvage_refs(
 # ---------------------------------------------------------------------------
 
 
+def _validate_key_registry(
+    registry: Any,
+    *,
+    repo_root: Path = REPO_ROOT,
+) -> list[tuple[dict[str, str], re.Pattern[str]]]:
+    if not isinstance(registry, dict):
+        raise ValueError("docs/KEYS.toml root must be a TOML table")
+    entries = registry.get("keys")
+    if not isinstance(entries, list) or len(entries) == 0:
+        raise ValueError("docs/KEYS.toml must define a non-empty 'keys' list")
+
+    root_resolved = repo_root.resolve()
+    validated: list[tuple[dict[str, str], re.Pattern[str]]] = []
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            raise ValueError(f"docs/KEYS.toml keys[{idx}] must be a TOML table")
+        for req in ("name", "pattern", "home"):
+            val = entry.get(req)
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(
+                    f"docs/KEYS.toml keys[{idx}] missing non-empty required field {req!r}"
+                )
+        name = entry["name"].strip()
+        pattern = entry["pattern"].strip()
+        home = entry["home"].strip()
+        raw_note = entry.get("note", "")
+        if not isinstance(raw_note, str):
+            raise ValueError(f"docs/KEYS.toml keys[{idx}] ({name!r}) field 'note' must be a string")
+        try:
+            compiled = re.compile(pattern)
+        except re.error as exc:
+            raise ValueError(
+                f"docs/KEYS.toml keys[{idx}] ({name!r}) has invalid regex {pattern!r}: {exc}"
+            ) from exc
+        home_path = (repo_root / home).resolve()
+        try:
+            home_path.relative_to(root_resolved)
+        except ValueError as exc:
+            raise ValueError(
+                f"docs/KEYS.toml keys[{idx}] ({name!r}) home path escapes repo root: {home!r}"
+            ) from exc
+        if not home_path.exists():
+            raise ValueError(
+                f"docs/KEYS.toml keys[{idx}] ({name!r}) home path does not exist: {home!r}"
+            )
+        validated.append(
+            (
+                {
+                    "name": name,
+                    "pattern": pattern,
+                    "home": home,
+                    "note": raw_note.strip(),
+                },
+                compiled,
+            )
+        )
+    return validated
+
+
 def _load_key_registry() -> dict[str, Any]:
-    if tomllib is None or not KEYS_PATH.is_file():
-        return {}
+    if tomllib is None:
+        raise RuntimeError("Python 3.11+ stdlib tomllib is required to read docs/KEYS.toml")
+    if not KEYS_PATH.is_file():
+        raise FileNotFoundError(f"Required key registry not found: {KEYS_PATH}")
     try:
         data = tomllib.loads(KEYS_PATH.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return data if isinstance(data, dict) else {}
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"Malformed key registry {KEYS_PATH}: {exc}") from exc
+    _validate_key_registry(data)
+    return data
 
 
-def _registry_matches(key: str, registry: dict[str, Any]) -> list[dict[str, str]]:
-    found: list[dict[str, str]] = []
-    for entry in registry.get("keys") or []:
-        if not isinstance(entry, dict):
+def _registry_candidates(key: str) -> list[str]:
+    raw = key.strip()
+    if not raw:
+        return []
+    candidates: list[str] = []
+    seen: set[str] = set()
+
+    def add(tok: str) -> None:
+        if tok and tok not in seen:
+            seen.add(tok)
+            candidates.append(tok)
+
+    add(raw)
+    add(raw.upper())
+    for alias in _expand_terms(raw):
+        add(alias)
+        add(alias.upper())
+    no_hyphen = raw.replace("-", "")
+    add(no_hyphen)
+    add(no_hyphen.upper())
+    return candidates
+
+
+def _registry_match_details(
+    key: str,
+    registry: dict[str, Any],
+    *,
+    repo_root: Path = REPO_ROOT,
+) -> tuple[list[dict[str, str]], str, bool]:
+    validated = _validate_key_registry(registry, repo_root=repo_root)
+    candidates = _registry_candidates(key)
+    if not candidates:
+        return [], key.strip(), False
+
+    for cand in candidates:
+        hits: list[dict[str, str]] = []
+        for meta, compiled in validated:
+            if compiled.fullmatch(cand) is not None:
+                hits.append({"name": meta["name"], "home": meta["home"], "note": meta["note"]})
+        if hits:
+            return hits, cand, False
+
+    for cand in candidates:
+        hits = []
+        for meta, _compiled in validated:
+            if re.fullmatch(meta["pattern"], cand, re.IGNORECASE) is not None:
+                hits.append({"name": meta["name"], "home": meta["home"], "note": meta["note"]})
+        if hits:
+            return hits, key.strip(), True
+
+    return [], key.strip(), False
+
+
+def _registry_matches(
+    key: str,
+    registry: dict[str, Any],
+    *,
+    repo_root: Path = REPO_ROOT,
+) -> list[dict[str, str]]:
+    hits, _canonical, _force_icase = _registry_match_details(key, registry, repo_root=repo_root)
+    return hits
+
+
+def _strip_lean_comments_preserve_lines(text: str) -> str:
+    """Strip Lean line comments (`-- ...`) and nested block comments (`/- ... -/`), keeping line numbers."""
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    block_depth = 0
+    in_string = False
+
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if block_depth > 0:
+            if ch == "/" and nxt == "-":
+                block_depth += 1
+                out.append("  ")
+                i += 2
+            elif ch == "-" and nxt == "/":
+                block_depth -= 1
+                out.append("  ")
+                i += 2
+            elif ch == "\n":
+                out.append("\n")
+                i += 1
+            else:
+                out.append(" ")
+                i += 1
             continue
-        pattern = str(entry.get("pattern") or "")
-        if not pattern:
+
+        if in_string:
+            if ch == "\\" and i + 1 < n:
+                out.append(text[i : i + 2])
+                i += 2
+            elif ch == '"':
+                in_string = False
+                out.append('"')
+                i += 1
+            else:
+                out.append(ch)
+                i += 1
             continue
-        try:
-            hit = re.fullmatch(pattern, key) is not None
-        except re.error:
-            hit = False
-        if hit:
-            found.append(
-                {
-                    "name": str(entry.get("name") or ""),
-                    "home": str(entry.get("home") or ""),
-                    "note": str(entry.get("note") or ""),
-                }
-            )
-    return found
+
+        if ch == "/" and nxt == "-":
+            block_depth = 1
+            out.append("  ")
+            i += 2
+        elif ch == "-" and nxt == "-":
+            while i < n and text[i] != "\n":
+                i += 1
+        elif ch == '"':
+            in_string = True
+            out.append('"')
+            i += 1
+        else:
+            out.append(ch)
+            i += 1
+
+    return "".join(out)
+
+
+_LEAN_NS_RE: re.Pattern[str] = re.compile(r"^\s*namespace\s+([^\s]+)")
+_LEAN_SEC_RE: re.Pattern[str] = re.compile(r"^\s*section(?:\s+([^\s]+))?\s*$")
+_LEAN_END_RE: re.Pattern[str] = re.compile(r"^\s*end(?:\s+([^\s]+))?\s*$")
+
+
+def _pop_lean_scope(stack: list[tuple[str, list[str]]], end_name: str | None) -> None:
+    if not stack:
+        return
+    if not end_name:
+        stack.pop()
+        return
+    end_parts = [p for p in end_name.split(".") if p]
+    if not end_parts:
+        stack.pop()
+        return
+    for idx in range(len(stack) - 1, -1, -1):
+        kind, parts = stack[idx]
+        if kind == "sec" and parts == end_parts:
+            del stack[idx:]
+            return
+        if kind == "ns":
+            if parts == end_parts:
+                del stack[idx:]
+                return
+            if len(parts) > len(end_parts) and parts[-len(end_parts) :] == end_parts:
+                stack[idx] = ("ns", parts[: -len(end_parts)])
+                del stack[idx + 1 :]
+                return
+    stack.pop()
 
 
 def _harvest_dirs(patterns: list[str], key: str) -> list[str]:
@@ -517,6 +734,7 @@ def _lean_declarations(root_rel: str, key: str) -> list[dict[str, Any]]:
     found: list[dict[str, Any]] = []
     if not root.is_dir():
         return found
+    leaf = key.rsplit(".", 1)[-1]
     for path in sorted(root.rglob("*.lean")):
         if ".lake" in path.parts or path.is_symlink():
             continue
@@ -524,20 +742,49 @@ def _lean_declarations(root_rel: str, key: str) -> list[dict[str, Any]]:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        if key not in text:
+        if leaf not in text:
             continue
-        for lineno, line in enumerate(text.splitlines(), 1):
+        stripped = _strip_lean_comments_preserve_lines(text)
+        scope_stack: list[tuple[str, list[str]]] = []
+        for lineno, line in enumerate(stripped.splitlines(), 1):
+            m_ns = _LEAN_NS_RE.match(line)
+            if m_ns:
+                parts = [p for p in m_ns.group(1).split(".") if p]
+                if parts:
+                    scope_stack.append(("ns", parts))
+                continue
+            m_sec = _LEAN_SEC_RE.match(line)
+            if m_sec:
+                sec_name = m_sec.group(1)
+                scope_stack.append(("sec", [sec_name] if sec_name else []))
+                continue
+            m_end = _LEAN_END_RE.match(line)
+            if m_end:
+                _pop_lean_scope(scope_stack, m_end.group(1))
+                continue
             m = _LEAN_DECL_RE.match(line)
             if not m:
                 continue
             name = m.group(2)
-            if name == key or name.endswith("." + key):
+            ns_parts = [seg for kind, parts in scope_stack if kind == "ns" for seg in parts]
+            ns_prefix = ".".join(ns_parts)
+            if ns_prefix and not name.startswith(ns_prefix + "."):
+                full_name = f"{ns_prefix}.{name}"
+            else:
+                full_name = name
+            if (
+                name == key
+                or full_name == key
+                or name.endswith("." + key)
+                or full_name.endswith("." + key)
+            ):
                 found.append(
                     {
                         "path": path.relative_to(REPO_ROOT).as_posix(),
                         "line": lineno,
                         "kind": m.group(1),
                         "name": name,
+                        "full_name": full_name,
                     }
                 )
     return found
@@ -579,11 +826,12 @@ def _scan_literal_refs(
     scan_roots: tuple[str, ...],
     skip_dirs: frozenset[str],
     limit: int,
+    force_ignore_case: bool = False,
 ) -> dict[str, dict[str, Any]]:
     """Literal whole-token scan; returns per-category file/line counts and first hits."""
     alias_terms = _expand_terms(key)
-    ignore_case = len(alias_terms) > 1
-    terms = alias_terms if ignore_case else (key.strip(),)
+    ignore_case = force_ignore_case or len(alias_terms) > 1
+    terms = alias_terms if len(alias_terms) > 1 else (key.strip(),)
     alt = "|".join(re.escape(t) for t in sorted(set(terms), key=len, reverse=True))
     pattern = re.compile(
         r"(?<![A-Za-z0-9_])(?:" + alt + r")(?![A-Za-z0-9_])",
@@ -656,7 +904,9 @@ def _build_refs_report(
     slug_globs = [str(x) for x in (harvest.get("paper_slugs") or [])] + [
         str(x) for x in (harvest.get("piece_packages") or [])
     ]
-    key_lower = key.strip().lower()
+    reg_hits, canonical_key, force_icase = _registry_match_details(key, registry)
+    scan_key = canonical_key if reg_hits else key
+    key_lowers = {key.strip().lower(), scan_key.strip().lower(), *_expand_terms(key)}
     cards = [
         {
             "id": str(it.get("id") or ""),
@@ -664,16 +914,21 @@ def _build_refs_report(
             "status": str(it.get("status") or ""),
         }
         for it in atlas_items
-        if str(it.get("id") or "").lower() == key_lower
+        if str(it.get("id") or "").lower() in key_lowers
     ]
     return {
         "key": key,
-        "registry": _registry_matches(key, registry),
+        "canonical_key": scan_key,
+        "registry": reg_hits,
         "atlas_cards": cards,
-        "lean_declarations": _lean_declarations(lean_root, key),
-        "harvested_dirs": _harvest_dirs(slug_globs, key),
+        "lean_declarations": _lean_declarations(lean_root, scan_key),
+        "harvested_dirs": _harvest_dirs(slug_globs, scan_key),
         "backlinks": _scan_literal_refs(
-            key, scan_roots=scan_roots, skip_dirs=skip_dirs, limit=limit
+            scan_key,
+            scan_roots=scan_roots,
+            skip_dirs=skip_dirs,
+            limit=limit,
+            force_ignore_case=force_icase,
         ),
     }
 
@@ -1111,7 +1366,11 @@ def main(argv: list[str] | None = None) -> int:
     limit = int(args.limit)
 
     if args.refs_key.strip():
-        report = _build_refs_report(args.refs_key.strip(), limit=limit, atlas_items=atlas_items_all)
+        try:
+            report = _build_refs_report(args.refs_key.strip(), limit=limit, atlas_items=atlas_items_all)
+        except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
+            sys.stderr.write(f"error: {exc}\n")
+            return 2
         if args.as_json:
             payload_refs = {"atlas": atlas_meta, **report}
             sys.stdout.write(json.dumps(payload_refs, ensure_ascii=False, indent=2) + "\n")
@@ -1165,6 +1424,7 @@ def main(argv: list[str] | None = None) -> int:
         query=args.query,
         domain=args.domain,
         has_atlas_only_filters=has_atlas_only_filters,
+        include_empty_query=bool(args.search_all or args.domain.strip()),
     )
 
     matched_explorations = (
@@ -1235,6 +1495,10 @@ def main(argv: list[str] | None = None) -> int:
             "exploration_files": shown_explorations,
             "branch_files_total_matched": len(matched_branches),
             "branch_files_returned": len(shown_branches),
+            "branch_overlay_note": BRANCH_OVERLAY_NOTE if include_branches else "",
+            "branch_provenance_warnings": (
+                _branch_provenance_warnings(matched_branches) if include_branches else {}
+            ),
             "branch_files": shown_branches,
             "salvage_total_matched": len(matched_salvage),
             "salvage_returned": len(shown_salvage),
@@ -1244,10 +1508,12 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         return 0
 
-    registry = _load_key_registry()
-    key_hits = _registry_matches(args.query.strip(), registry) if args.query.strip() else []
-    if args.query.strip() and not key_hits:
-        key_hits = _registry_matches(args.query.strip().upper(), registry)
+    try:
+        registry = _load_key_registry()
+        key_hits = _registry_matches(args.query.strip(), registry) if args.query.strip() else []
+    except (FileNotFoundError, OSError, RuntimeError, ValueError) as exc:
+        sys.stderr.write(f"error: {exc}\n")
+        return 2
 
     output = _format_human_output(
         atlas_meta=atlas_meta,

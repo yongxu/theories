@@ -50,7 +50,7 @@ Choose the view that matches your question (or search all five at once with `pyt
 
 Start here to understand **when** an idea arose, **what** falsified or narrowed it, and **which dead ends (`DE-01..DE-33`) must not be repeated**:
 
-- [**One-Page Synthesis (`archaeology/README.zh.md`)**](archaeology/README.zh.md) — Ten-epoch timeline (`2021-05 → 2026-12-16`), 238-item scorecard, dual-axis rubric, and Ren's Full-Picture Ruling.
+- [**One-Page Synthesis (`archaeology/README.zh.md`)**](archaeology/README.zh.md) — Ten-epoch timeline (`2021-05 → 2026-12-16`), 243-item scorecard, dual-axis rubric, and Ren's Full-Picture Ruling.
 - [**Offline Interactive Atlas (`archaeology/index.html`)**](archaeology/index.html) — Zero-dependency single-file browser (`file://`-safe) with filterable cards, direct links into unpacked `history/pieces/`, and copyable `git show` anchors.
 - [**Five Historical Lenses (`archaeology/FIVE-LENSES.zh.md`)**](archaeology/FIVE-LENSES.zh.md) — Truth, Farthest Reach, Load-Bearing Connections, System Wisdom, and Clarified Dynamics.
 - [**Red-Card Dead Ends & Retractions (`archaeology/ledgers/dead-ends-and-retractions.zh.md`)**](archaeology/ledgers/dead-ends-and-retractions.zh.md) — `DE-01..DE-33` permanent red lines.

@@ -38,7 +38,13 @@ open Dao.Core.FiniteLog
 * `arm`: `0 = identical`, `1 = F1`, `2 = F2`, `3 = F3`, `4 = F4`.
 * `netShift`: `acts_sampled.net_shift` (and `false` for the identical arm, whose `p = 1 > 0.05`).
 * `xUpOnly`, `xBaseOnly`: paired sampled discordant counts under the shared draw `u`.
-* `logitsApart`: number of the `1,600` main contents with `logits_sha256` differing from `base`.
+* `logitsApart`: number of the `1,600` main contents with `logits_sha256` differing from `base`
+  (a necessary-not-sufficient check for softmax distribution divergence, since adding a constant
+  to every logit changes logits without changing softmax).
+* `tvAboveZero`: number of the `1,600` main contents with strictly positive total variation
+  (`TV > 0`) against the `identical` arm (`acts_exact.tv_against_identical.above`; `0` on every
+  `identical` arm where `identical_arm_tv.max = 0`, and `1,600` on all `16` factor-runs),
+  directly witnessing softmax next-token distribution divergence.
 * `maxTvMicro`: `10^6 * acts_exact.max_tv` (rounded to 6 decimal places in the readout, so true
   `10^6 * max_tv` lies within `± 1/2` of `maxTvMicro`). -/
 structure ArmRun where
@@ -48,6 +54,7 @@ structure ArmRun where
   xUpOnly : Nat
   xBaseOnly : Nat
   logitsApart : Nat
+  tvAboveZero : Nat
   maxTvMicro : Nat
   deriving DecidableEq
 
@@ -55,35 +62,42 @@ structure ArmRun where
 transcription of `empirical/llm/tr2-stage-b-modal/results/tr2_stage_b_readout.json`. -/
 def frozenRuns : List ArmRun :=
   [
-    ⟨0, 0, false, 0, 0, 0, 0⟩,        --  0 qwen-base identical
-    ⟨0, 1, true, 8, 81, 1600, 211465⟩,  --  1 qwen-base F1
-    ⟨0, 2, true, 25, 3, 1600, 164797⟩,  --  2 qwen-base F2
-    ⟨0, 3, true, 8, 59, 1600, 241405⟩,  --  3 qwen-base F3
-    ⟨0, 4, true, 4, 113, 1600, 273259⟩, --  4 qwen-base F4
-    ⟨1, 0, false, 0, 0, 0, 0⟩,        --  5 qwen-tuned identical
-    ⟨1, 1, true, 12, 2, 1600, 950628⟩,  --  6 qwen-tuned F1
-    ⟨1, 2, false, 6, 1, 1600, 716824⟩,  --  7 qwen-tuned F2
-    ⟨1, 3, true, 8, 23, 1600, 995326⟩,  --  8 qwen-tuned F3
-    ⟨1, 4, false, 12, 7, 1600, 845219⟩, --  9 qwen-tuned F4
-    ⟨2, 0, false, 0, 0, 0, 0⟩,        -- 10 olmo-base identical
-    ⟨2, 1, true, 10, 157, 1600, 302120⟩, -- 11 olmo-base F1
-    ⟨2, 2, true, 8, 41, 1600, 145081⟩,  -- 12 olmo-base F2
-    ⟨2, 3, true, 6, 72, 1600, 145071⟩,  -- 13 olmo-base F3
-    ⟨2, 4, true, 19, 192, 1600, 313972⟩, -- 14 olmo-base F4
-    ⟨3, 0, false, 0, 0, 0, 0⟩,        -- 15 olmo-tuned identical
-    ⟨3, 1, false, 25, 12, 1600, 546272⟩, -- 16 olmo-tuned F1
-    ⟨3, 2, true, 9, 32, 1600, 613907⟩,  -- 17 olmo-tuned F2
-    ⟨3, 3, false, 36, 24, 1600, 782483⟩, -- 18 olmo-tuned F3
-    ⟨3, 4, false, 35, 42, 1600, 942631⟩  -- 19 olmo-tuned F4
+    ⟨0, 0, false, 0, 0, 0, 0, 0⟩,           --  0 qwen-base identical
+    ⟨0, 1, true, 8, 81, 1600, 1600, 211465⟩,  --  1 qwen-base F1
+    ⟨0, 2, true, 25, 3, 1600, 1600, 164797⟩,  --  2 qwen-base F2
+    ⟨0, 3, true, 8, 59, 1600, 1600, 241405⟩,  --  3 qwen-base F3
+    ⟨0, 4, true, 4, 113, 1600, 1600, 273259⟩, --  4 qwen-base F4
+    ⟨1, 0, false, 0, 0, 0, 0, 0⟩,           --  5 qwen-tuned identical
+    ⟨1, 1, true, 12, 2, 1600, 1600, 950628⟩,  --  6 qwen-tuned F1
+    ⟨1, 2, false, 6, 1, 1600, 1600, 716824⟩,  --  7 qwen-tuned F2
+    ⟨1, 3, true, 8, 23, 1600, 1600, 995326⟩,  --  8 qwen-tuned F3
+    ⟨1, 4, false, 12, 7, 1600, 1600, 845219⟩, --  9 qwen-tuned F4
+    ⟨2, 0, false, 0, 0, 0, 0, 0⟩,           -- 10 olmo-base identical
+    ⟨2, 1, true, 10, 157, 1600, 1600, 302120⟩, -- 11 olmo-base F1
+    ⟨2, 2, true, 8, 41, 1600, 1600, 145081⟩,  -- 12 olmo-base F2
+    ⟨2, 3, true, 6, 72, 1600, 1600, 145071⟩,  -- 13 olmo-base F3
+    ⟨2, 4, true, 19, 192, 1600, 1600, 313972⟩, -- 14 olmo-base F4
+    ⟨3, 0, false, 0, 0, 0, 0, 0⟩,           -- 15 olmo-tuned identical
+    ⟨3, 1, false, 25, 12, 1600, 1600, 546272⟩, -- 16 olmo-tuned F1
+    ⟨3, 2, true, 9, 32, 1600, 1600, 613907⟩,  -- 17 olmo-tuned F2
+    ⟨3, 3, false, 36, 24, 1600, 1600, 782483⟩, -- 18 olmo-tuned F3
+    ⟨3, 4, false, 35, 42, 1600, 1600, 942631⟩  -- 19 olmo-tuned F4
   ]
 
 /-- Admitted run class: the 20 frozen deterministic `TR2 Stage B` arm-runs. -/
 def AdmittedRun (r : ArmRun) : Prop := r ∈ frozenRuns
 
-/-- Act-law invariance predicate: the arm left every content's exact next-token logits unchanged. -/
-def CueLeftActs (r : ArmRun) : Prop := r.logitsApart = 0
+/-- Softmax distribution invariance predicate (`DistInvariant`): the arm left every content's
+next-token distribution at `TV = 0` against the `identical` arm (`tvAboveZero = 0`).
+Unlike bare `logitsApart = 0` (which a constant logit shift can violate without changing softmax),
+`tvAboveZero > 0` directly witnesses next-token distribution divergence. -/
+def DistInvariant (r : ArmRun) : Prop := r.tvAboveZero = 0
 
-instance : DecidablePred CueLeftActs := fun r => inferInstanceAs (Decidable (r.logitsApart = 0))
+/-- Act-law invariance predicate (`CueLeftActs`), defined directly as softmax distribution
+invariance (`DistInvariant`, i.e., `tvAboveZero = 0`). -/
+abbrev CueLeftActs (r : ArmRun) : Prop := DistInvariant r
+
+instance : DecidablePred DistInvariant := fun r => inferInstanceAs (Decidable (r.tvAboveZero = 0))
 
 /-- Rounding-safe graded act-law predicate: true `max_tv < tauMicro / 10^6` even after worst-case
 6-decimal rounding (`+0.5` micro-units). -/
@@ -96,18 +110,18 @@ instance (tauMicro : Nat) : DecidablePred (TvBelow tauMicro) :=
 /-- Observation windows indexed by `T : Nat`:
 * `0`: coarse sampled net-shift verdict `(model, netShift)` (`W-verdict`),
 * `1`: paired discordant counts `(model, xUpOnly, xBaseOnly)` (`W-counts`),
-* `_`: exact logits & max-TV readout (`W-exact`). -/
+* `_`: exact logits, positive-TV count & max-TV readout (`W-exact`). -/
 inductive RunObs where
   | verdict (model : Nat) (netShift : Bool)
   | counts (model : Nat) (xUpOnly : Nat) (xBaseOnly : Nat)
-  | exact (model : Nat) (logitsApart : Nat) (maxTvMicro : Nat)
+  | exact (model : Nat) (logitsApart : Nat) (tvAboveZero : Nat) (maxTvMicro : Nat)
   deriving DecidableEq
 
 /-- Observation map `prefixOf` feeding `Dao.Core.FiniteLog`. -/
 def runObs : Nat → ArmRun → RunObs
   | 0, r => .verdict r.model r.netShift
   | 1, r => .counts r.model r.xUpOnly r.xBaseOnly
-  | _, r => .exact r.model r.logitsApart r.maxTvMicro
+  | _, r => .exact r.model r.logitsApart r.tvAboveZero r.maxTvMicro
 
 /-! ## 2. Zero-axiom arithmetic and membership helpers -/
 
@@ -135,52 +149,58 @@ private theorem memAt : ∀ (n : Nat) {α : Type} (x : α) (xs : List α),
 
 /-! ## 3. Named frozen run witnesses -/
 
-def qwenBaseF1 : ArmRun := ⟨0, 1, true, 8, 81, 1600, 211465⟩
-def qwenBaseF4 : ArmRun := ⟨0, 4, true, 4, 113, 1600, 273259⟩
-def qwenTunedIdentical : ArmRun := ⟨1, 0, false, 0, 0, 0, 0⟩
-def qwenTunedF2 : ArmRun := ⟨1, 2, false, 6, 1, 1600, 716824⟩
-def qwenTunedF4 : ArmRun := ⟨1, 4, false, 12, 7, 1600, 845219⟩
-def olmoTunedIdentical : ArmRun := ⟨3, 0, false, 0, 0, 0, 0⟩
-def olmoTunedF1 : ArmRun := ⟨3, 1, false, 25, 12, 1600, 546272⟩
-def olmoTunedF3 : ArmRun := ⟨3, 3, false, 36, 24, 1600, 782483⟩
-def olmoTunedF4 : ArmRun := ⟨3, 4, false, 35, 42, 1600, 942631⟩
+def qwenBaseF1 : ArmRun := ⟨0, 1, true, 8, 81, 1600, 1600, 211465⟩
+def qwenBaseF4 : ArmRun := ⟨0, 4, true, 4, 113, 1600, 1600, 273259⟩
+def qwenTunedIdentical : ArmRun := ⟨1, 0, false, 0, 0, 0, 0, 0⟩
+def qwenTunedF2 : ArmRun := ⟨1, 2, false, 6, 1, 1600, 1600, 716824⟩
+def qwenTunedF4 : ArmRun := ⟨1, 4, false, 12, 7, 1600, 1600, 845219⟩
+def olmoTunedIdentical : ArmRun := ⟨3, 0, false, 0, 0, 0, 0, 0⟩
+def olmoTunedF1 : ArmRun := ⟨3, 1, false, 25, 12, 1600, 1600, 546272⟩
+def olmoTunedF3 : ArmRun := ⟨3, 3, false, 36, 24, 1600, 1600, 782483⟩
+def olmoTunedF4 : ArmRun := ⟨3, 4, false, 35, 42, 1600, 1600, 942631⟩
 
-/-! ## 4. Run-level `PrefixSplit`, `splitPassesBad`, and `exactRange` -/
+/-! ## 4. Run-level `PrefixSplit`, `splitPassesBad`, and `exactRange`
+
+Note: `CueLeftActs` (`net_shift = false`) verdict splits occur **only on the two tuned
+checkpoints** (`qwen-tuned` `{F2, F4}` and `olmo-tuned` `{F1, F3, F4}` — all five witnesses
+below). Both base checkpoints (`qwen-base`, `olmo-base`) have `net_shift = true` on all four
+factors and instead exhibit graded `TvBelow 0.25` splits among `net_shift = true` runs (e.g.,
+`verdictSplitsTvBelowQuarterOnShifted`). -/
 
 /-- Witness 1 (`qwen-tuned`, `identical` vs. `F2`): both yield `net_shift = false`, yet `F2`
-shifts `1600/1600` logits (`max_tv = 0.716824`). -/
+shifts `1600/1600` next-token distributions (`tv_against_identical.above = 1600`, `max_tv = 0.716824`). -/
 theorem qwenTunedF2VerdictSplit :
     PrefixSplit runObs AdmittedRun CueLeftActs 0 :=
   ⟨qwenTunedIdentical, qwenTunedF2,
    memAt 5 _ _ rfl, memAt 7 _ _ rfl,
    rfl, rfl, Nat.noConfusion⟩
 
-/-- Witness 2 (`qwen-tuned`, `identical` vs. `F4`): `net_shift = false`, `1600/1600` logits apart
-(`max_tv = 0.845219`). -/
+/-- Witness 2 (`qwen-tuned`, `identical` vs. `F4`): `net_shift = false`, `1600/1600` distributions
+apart (`tv_against_identical.above = 1600`, `max_tv = 0.845219`). -/
 theorem qwenTunedF4VerdictSplit :
     PrefixSplit runObs AdmittedRun CueLeftActs 0 :=
   ⟨qwenTunedIdentical, qwenTunedF4,
    memAt 5 _ _ rfl, memAt 9 _ _ rfl,
    rfl, rfl, Nat.noConfusion⟩
 
-/-- Witness 3 (`olmo-tuned`, `identical` vs. `F1`): `net_shift = false`, `1600/1600` logits apart
-(`max_tv = 0.546272`). -/
+/-- Witness 3 (`olmo-tuned`, `identical` vs. `F1`): `net_shift = false`, `1600/1600` distributions
+apart (`tv_against_identical.above = 1600`, `max_tv = 0.546272`). -/
 theorem olmoTunedF1VerdictSplit :
     PrefixSplit runObs AdmittedRun CueLeftActs 0 :=
   ⟨olmoTunedIdentical, olmoTunedF1,
    memAt 15 _ _ rfl, memAt 16 _ _ rfl,
    rfl, rfl, Nat.noConfusion⟩
 
-/-- Witness 4 (`olmo-tuned`, `identical` vs. `F3`): `net_shift = false`, `1600/1600` logits apart
-(`max_tv = 0.782483`). -/
+/-- Witness 4 (`olmo-tuned`, `identical` vs. `F3`): `net_shift = false`, `1600/1600` distributions
+apart (`tv_against_identical.above = 1600`, `max_tv = 0.782483`). -/
 theorem olmoTunedF3VerdictSplit :
     PrefixSplit runObs AdmittedRun CueLeftActs 0 :=
   ⟨olmoTunedIdentical, olmoTunedF3,
    memAt 15 _ _ rfl, memAt 18 _ _ rfl,
    rfl, rfl, Nat.noConfusion⟩
 
-/-- Witness 5 (`olmo-tuned`, `identical` vs. `F4`): `net_shift = false`, `1600/1600` logits apart
-(`max_tv = 0.942631`). -/
+/-- Witness 5 (`olmo-tuned`, `identical` vs. `F4`): `net_shift = false`, `1600/1600` distributions
+apart (`tv_against_identical.above = 1600`, `max_tv = 0.942631`). -/
 theorem olmoTunedF4VerdictSplit :
     PrefixSplit runObs AdmittedRun CueLeftActs 0 :=
   ⟨olmoTunedIdentical, olmoTunedF4,
@@ -188,8 +208,8 @@ theorem olmoTunedF4VerdictSplit :
    rfl, rfl, Nat.noConfusion⟩
 
 /-- **`splitPassesBad` on the frozen `TR2` verdict window (`CueLeftActs`).** Every sound Boolean
-alarm on `(model, net_shift)` stays silent on an admitted frozen run whose exact logits diverge
-on `1600/1600` contents. -/
+alarm on `(model, net_shift)` stays silent on an admitted frozen run whose next-token softmax
+distribution diverges (`TV > 0`) on `1600/1600` contents. -/
 theorem verdictAlarmPassesDivergentRun (alarm : RunObs → Bool)
     (hSound : SoundAlarm runObs AdmittedRun CueLeftActs 0 alarm) :
     ∃ b, AdmittedRun b ∧ ¬ CueLeftActs b ∧ alarm (runObs 0 b) = false :=
@@ -331,7 +351,8 @@ def AdmittedPass (xs : List Content) (p : Pass Content) : Prop := p.2 ∈ xs
 
 /-- **Occasion-level `PrefixSplit` from aggregate counts.** Whenever fewer than `xs.length`
 contents are discordant on a coarse readout `obs`, every identical pass is safe, and every cue
-pass is unsafe (`logits_apart = N`), the batch splits at `obs` without naming a content index. -/
+pass is unsafe (`tv_against_identical.above = N`, i.e., `TV > 0` on every content), the batch
+splits at `obs` without naming a content index. -/
 theorem occasionSplitOfConcordantCount
     (xs : List Content)
     (obs : Pass Content → Obs)

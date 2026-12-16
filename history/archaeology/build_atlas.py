@@ -200,7 +200,30 @@ def _strip_line_anchor(path_token: str) -> str:
     return cleaned
 
 
-def derive_git_command(location: str) -> str:
+def load_salvage_types(repo_root: Path) -> dict[str, str]:
+    """Load ref -> git object type ('commit', 'blob', 'tree', ...) from history/SALVAGE-INDEX.json."""
+    index_path = repo_root / "history" / "SALVAGE-INDEX.json"
+    if not index_path.is_file():
+        return {}
+    try:
+        raw = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    refs = raw.get("refs")
+    if not isinstance(refs, list):
+        return {}
+    out: dict[str, str] = {}
+    for entry in refs:
+        if not isinstance(entry, dict):
+            continue
+        ref = entry.get("ref")
+        obj_type = entry.get("type")
+        if isinstance(ref, str) and isinstance(obj_type, str) and ref.strip() and obj_type.strip():
+            out[ref.strip()] = obj_type.strip()
+    return out
+
+
+def derive_git_command(location: str, salvage_types: dict[str, str] | None = None) -> str:
     """Derive a clean copyable git command or path for archived/salvage/branch items."""
     loc = location.strip()
     if loc.startswith("archive/v1-final:"):
@@ -208,6 +231,8 @@ def derive_git_command(location: str) -> str:
         if not rest:
             return "git ls-tree --name-only archive/v1-final"
         token = _strip_line_anchor(rest.split()[0])
+        if token in (".", "./"):
+            return "git ls-tree --name-only archive/v1-final"
         if token.endswith("/"):
             return f"git ls-tree -r --name-only archive/v1-final {token.rstrip('/')}"
         return f"git show archive/v1-final:{token}"
@@ -219,10 +244,17 @@ def derive_git_command(location: str) -> str:
             if not rest:
                 return f"git ls-tree --name-only {ref_part}"
             token = _strip_line_anchor(rest.split()[0])
+            if token in (".", "./"):
+                return f"git ls-tree --name-only {ref_part}"
             if token.endswith("/"):
                 return f"git ls-tree -r --name-only {ref_part} {token.rstrip('/')}"
             return f"git show {ref_part}:{token}"
         ref_token = loc.split()[0].rstrip(",;)")
+        obj_type = (salvage_types or {}).get(ref_token, "")
+        if obj_type == "blob":
+            return f"git show {ref_token}"
+        if obj_type == "tree":
+            return f"git ls-tree --name-only {ref_token}"
         return f"git log --oneline -n 20 {ref_token}"
 
     if loc.startswith("branch:"):
@@ -233,6 +265,8 @@ def derive_git_command(location: str) -> str:
         if ":" in first:
             br, path_part = first.split(":", 1)
             token = _strip_line_anchor(path_part)
+            if token in (".", "./"):
+                return f"git ls-tree --name-only {br}"
             if token.endswith("/"):
                 return f"git ls-tree -r --name-only {br} {token.rstrip('/')}"
             return f"git show {br}:{token}"
@@ -612,6 +646,7 @@ def validate_asset_section(
     warnings: list[str],
     pieces_index: tuple[dict[str, str], dict[str, str]] = ({}, {}),
     piece_refs: list[tuple[str, str, str]] | tuple[()] = (),
+    salvage_types: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     declared_section = data.get("section")
     if declared_section != section_name:
@@ -779,7 +814,7 @@ def validate_asset_section(
         enriched["lenses"] = clean_lenses
         enriched["source_section"] = section_name
         enriched["location_bucket"] = loc_bucket
-        enriched["git_command"] = derive_git_command(loc_str)
+        enriched["git_command"] = derive_git_command(loc_str, salvage_types=salvage_types)
         enriched["head_rel_path"] = derive_head_rel_path(loc_str) if loc_bucket == "HEAD" else ""
         enriched["history_path"] = explicit_hp_clean or derive_history_path(
             loc_str, pieces_index, repo_root
@@ -3158,6 +3193,7 @@ def build_atlas(
     all_items: list[dict[str, Any]] = []
     pieces_index = load_history_pieces_index(repo_root)
     piece_refs = load_history_piece_refs(repo_root)
+    salvage_types = load_salvage_types(repo_root)
     status_as_of = ""
 
     for section_name, filename in ASSET_SOURCES:
@@ -3179,6 +3215,7 @@ def build_atlas(
             warnings,
             pieces_index=pieces_index,
             piece_refs=piece_refs,
+            salvage_types=salvage_types,
         )
         section_items[section_name] = items
         all_items.extend(items)

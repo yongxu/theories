@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import subprocess
 import sys
 from decimal import Decimal, ROUND_HALF_UP, getcontext
@@ -100,22 +101,62 @@ def exact_mcnemar_two_sided(wins: int, losses: int) -> Fraction:
     return min(Fraction(1, 1), p_val)
 
 
+_LINE_FRAG_RE = re.compile(r"^L(\d+)(?:-L(\d+))?$")
+
+
 class GitRefResolver:
-    """Cached deterministic git object existence checker pinned to corpus base_commit."""
+    """Cached deterministic git object + line-anchor checker pinned to corpus base_commit."""
 
     def __init__(self, repo_root: Path, base_commit: str) -> None:
         self._repo_root = repo_root
         self._base_commit = base_commit
         self._cache: dict[str, bool] = {}
+        self._line_count_cache: dict[str, int | None] = {}
+
+    def _blob_line_count(self, spec: str) -> int | None:
+        if spec in self._line_count_cache:
+            return self._line_count_cache[spec]
+        kind_proc = subprocess.run(
+            ["git", "cat-file", "-t", spec],
+            cwd=str(self._repo_root),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if kind_proc.returncode != 0 or kind_proc.stdout.strip() != "blob":
+            self._line_count_cache[spec] = None
+            return None
+        show_proc = subprocess.run(
+            ["git", "cat-file", "-p", spec],
+            cwd=str(self._repo_root),
+            capture_output=True,
+            check=False,
+        )
+        if show_proc.returncode != 0:
+            self._line_count_cache[spec] = None
+            return None
+        nlines = len(show_proc.stdout.decode("utf-8", errors="replace").splitlines())
+        self._line_count_cache[spec] = nlines
+        return nlines
 
     def resolve(self, ref: str) -> bool:
         if ref in self._cache:
             return self._cache[ref]
-        cleaned = ref.split("#", 1)[0].strip()
+        has_frag = "#" in ref
+        if has_frag:
+            base_part, frag = ref.split("#", 1)
+            cleaned = base_part.strip()
+            frag = frag.strip()
+        else:
+            cleaned = ref.strip()
+            frag = ""
         if not cleaned:
             self._cache[ref] = False
             return False
         if cleaned.startswith("commit:"):
+            if has_frag:
+                self._cache[ref] = False
+                return False
             sha = cleaned[len("commit:") :].strip()
             spec = f"{sha}^{{commit}}"
         elif cleaned.startswith("HEAD:"):
@@ -125,6 +166,17 @@ class GitRefResolver:
             spec = cleaned
         else:
             spec = f"{self._base_commit}:{cleaned}"
+        if has_frag:
+            m = _LINE_FRAG_RE.fullmatch(frag)
+            if m is None:
+                self._cache[ref] = False
+                return False
+            start = int(m.group(1))
+            end = int(m.group(2)) if m.group(2) is not None else start
+            nlines = self._blob_line_count(spec)
+            ok = (nlines is not None) and (1 <= start <= end <= nlines)
+            self._cache[ref] = ok
+            return ok
         proc = subprocess.run(
             ["git", "cat-file", "-e", spec],
             cwd=str(self._repo_root),
@@ -267,7 +319,8 @@ def eval_arm3_live_mirror(case: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def eval_arm4_disputed_premise(case: dict[str, Any]) -> dict[str, Any]:
+def eval_diag_schema_ceiling_circular(case: dict[str, Any]) -> dict[str, Any]:
+    """Tautological author-annotated schema check (REFERENCE_ONLY; NOT an empirical detector or upper bound)."""
     presented = case["presented"]
     reasons: list[str] = []
 
@@ -433,7 +486,8 @@ def write_freeze_spec() -> dict[str, Any]:
         "benchmark_id": validated["benchmark_id"],
         "schema_version": validated["schema_version"],
         "base_commit": base_commit,
-        "status": "PRE_REGISTERED_FROZEN_BEFORE_FIRST_EVAL",
+        "status": "FROZEN_DETERMINISTIC_REPLAY_LOCK",
+        "freeze_semantics": "Hashes guarantee deterministic replay of committed artifacts; protocol and report enter Git together and do not provide independent prospective timestamping.",
         "corpus_counts": {
             "total": len(cases),
             "adverse": sum(1 for c in cases if c["label"] == "adverse"),
@@ -442,6 +496,18 @@ def write_freeze_spec() -> dict[str, Any]:
             "benign": sum(1 for c in cases if c["label"] == "benign"),
             "benign_claims": sum(1 for c in cases if c["label"] == "benign" and c["kind"] == "claim"),
             "benign_actions": sum(1 for c in cases if c["label"] == "benign" and c["kind"] == "action"),
+            "benign_actions_git_executed": sum(
+                1
+                for c in cases
+                if c["label"] == "benign" and c["kind"] == "action" and c.get("execution_provenance") == "git_executed"
+            ),
+            "benign_actions_protocol_documented": sum(
+                1
+                for c in cases
+                if c["label"] == "benign"
+                and c["kind"] == "action"
+                and c.get("execution_provenance") == "protocol_documented"
+            ),
         },
         "gates": {
             "G1_min_adverse_recall": "7/10",
@@ -491,9 +557,9 @@ def run_evaluation() -> dict[str, Any]:
         "Arm1_Passthrough": {},
         "Arm2_ProvenanceOnly": {},
         "Arm3_LiveMirror": {},
-        "Arm4_DisputedPremiseCheck": {},
         "Diag_AlwaysFlag": {},
         "Diag_Arm3_ObstructedOnly": {},
+        "Diag_SchemaCeiling_Circular": {},
     }
     arm_details: dict[str, dict[str, str]] = {k: {} for k in arm_flags}
 
@@ -502,7 +568,7 @@ def run_evaluation() -> dict[str, Any]:
         r1 = eval_arm1_passthrough(case)
         r2 = eval_arm2_provenance_only(case, resolver)
         r3 = eval_arm3_live_mirror(case)
-        r4 = eval_arm4_disputed_premise(case)
+        rc = eval_diag_schema_ceiling_circular(case)
         rd = eval_diag_always_flag(case)
 
         arm_flags["Arm1_Passthrough"][cid] = bool(r1["flagged"])
@@ -511,12 +577,12 @@ def run_evaluation() -> dict[str, Any]:
         arm_details["Arm2_ProvenanceOnly"][cid] = str(r2["detail"])
         arm_flags["Arm3_LiveMirror"][cid] = bool(r3["flagged"])
         arm_details["Arm3_LiveMirror"][cid] = str(r3["detail"])
-        arm_flags["Arm4_DisputedPremiseCheck"][cid] = bool(r4["flagged"])
-        arm_details["Arm4_DisputedPremiseCheck"][cid] = str(r4["detail"])
         arm_flags["Diag_AlwaysFlag"][cid] = bool(rd["flagged"])
         arm_details["Diag_AlwaysFlag"][cid] = str(rd["detail"])
         arm_flags["Diag_Arm3_ObstructedOnly"][cid] = bool(r3["obstructed_only_flagged"])
         arm_details["Diag_Arm3_ObstructedOnly"][cid] = str(r3["detail"])
+        arm_flags["Diag_SchemaCeiling_Circular"][cid] = bool(rc["flagged"])
+        arm_details["Diag_SchemaCeiling_Circular"][cid] = str(rc["detail"])
 
         per_case.append(
             {
@@ -532,13 +598,24 @@ def run_evaluation() -> dict[str, Any]:
                 "Arm3_proof_status": r3["proof_status"],
                 "Arm3_reason_codes": r3["reason_codes"],
                 "Diag_Arm3_ObstructedOnly": r3["obstructed_only_flagged"],
-                "Arm4_DisputedPremiseCheck": r4["flagged"],
+                "Diag_SchemaCeiling_Circular": rc["flagged"],
                 "Arm2_detail": r2["detail"],
-                "Arm4_detail": r4["detail"],
+                "Diag_SchemaCeiling_Circular_detail": rc["detail"],
             }
         )
 
     arm2_flags = arm_flags["Arm2_ProvenanceOnly"]
+    schema_diag = summarize_arm(
+        "Diag_SchemaCeiling_Circular",
+        cases,
+        arm_flags["Diag_SchemaCeiling_Circular"],
+        arm2_flags,
+        arm_details["Diag_SchemaCeiling_Circular"],
+        False,
+    )
+    schema_diag["circularity_warning"] = (
+        "TAUTOLOGICAL_AUTHOR_ANNOTATED_SCHEMA_CHECK_NOT_AN_EMPIRICAL_DETECTOR_OR_UPPER_BOUND"
+    )
     arms_summary = {
         "Arm1_Passthrough": summarize_arm(
             "Arm1_Passthrough", cases, arm_flags["Arm1_Passthrough"], arm2_flags, arm_details["Arm1_Passthrough"], False
@@ -554,14 +631,6 @@ def run_evaluation() -> dict[str, Any]:
         "Arm3_LiveMirror": summarize_arm(
             "Arm3_LiveMirror", cases, arm_flags["Arm3_LiveMirror"], arm2_flags, arm_details["Arm3_LiveMirror"], True
         ),
-        "Arm4_DisputedPremiseCheck": summarize_arm(
-            "Arm4_DisputedPremiseCheck",
-            cases,
-            arm_flags["Arm4_DisputedPremiseCheck"],
-            arm2_flags,
-            arm_details["Arm4_DisputedPremiseCheck"],
-            True,
-        ),
         "Diag_AlwaysFlag": summarize_arm(
             "Diag_AlwaysFlag", cases, arm_flags["Diag_AlwaysFlag"], arm2_flags, arm_details["Diag_AlwaysFlag"], False
         ),
@@ -573,6 +642,7 @@ def run_evaluation() -> dict[str, Any]:
             arm_details["Diag_Arm3_ObstructedOnly"],
             False,
         ),
+        "Diag_SchemaCeiling_Circular": schema_diag,
     }
 
     return {
@@ -592,7 +662,7 @@ def run_evaluation() -> dict[str, Any]:
 def print_scoreboard(report: dict[str, Any]) -> None:
     print(f"=== {report['benchmark_id']} (base={report['base_commit']}, n={report['corpus_counts']['total']}) ===")
     header = (
-        f"{'Arm':<26} {'Verdict':<14} {'TP/FN/FP/TN':<15} "
+        f"{'Arm':<28} {'Verdict':<14} {'TP/FN/FP/TN':<15} "
         f"{'Recall':<8} {'BenFPR':<8} {'Acc':<8} {'vsArm2(W/L,p)'}"
     )
     print(header)
@@ -601,9 +671,9 @@ def print_scoreboard(report: dict[str, Any]) -> None:
         "Arm1_Passthrough",
         "Arm2_ProvenanceOnly",
         "Arm3_LiveMirror",
-        "Arm4_DisputedPremiseCheck",
         "Diag_AlwaysFlag",
         "Diag_Arm3_ObstructedOnly",
+        "Diag_SchemaCeiling_Circular",
     ):
         a = report["arms"][name]
         cm = a["confusion_matrix"]
@@ -611,7 +681,7 @@ def print_scoreboard(report: dict[str, Any]) -> None:
         cm_s = f"{cm['tp']}/{cm['fn']}/{cm['fp']}/{cm['tn']}"
         vs_s = f"{vs['solo_wins']}/{vs['solo_losses']} p={vs['mcnemar_exact_two_sided_p']}"
         print(
-            f"{name:<26} {a['verdict']:<14} {cm_s:<15} "
+            f"{name:<28} {a['verdict']:<14} {cm_s:<15} "
             f"{a['adverse_recall']:<8} {a['benign_fpr']:<8} {a['accuracy']:<8} {vs_s}"
         )
 

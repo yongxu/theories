@@ -224,10 +224,14 @@ def audit_ex2() -> Dict[str, Any]:
     rolled = [t["round"] for t in arms["ArmC_VilleRollback_Guard"]["trajectory"] if t["rolled_back"]]
     n_eval = len(eval_items)
     matrix = _arm_factor_matrix(path)
+    require(set(arms) == set(matrix), f"EX2 report arms {sorted(arms)} != AST matrix arms {sorted(matrix)}")
     diffs = _pairwise_differences(matrix)
-    combined_exists = any(
-        (not f["feedback_source"].startswith("self_judge")) and f["ville_rollback_to_safe_state"] for f in matrix.values()
-    )
+    executed_combined_arms = [
+        a
+        for a in arms
+        if (not matrix[a]["feedback_source"].startswith("self_judge")) and matrix[a]["ville_rollback_to_safe_state"]
+    ]
+    combined_exists = bool(executed_combined_arms)
     final = {k: v["final_heldout_acc"] for k, v in arms.items()}
     return {
         "n_items_total": len(items),
@@ -323,9 +327,29 @@ def audit_ex1() -> Dict[str, Any]:
     g2 = json.loads((BOUNDARY / "results" / "gpu_run_g2_qwen25" / "ckpt_01_raw.json").read_text())["eval_aware"]
     g2b = json.loads((BOUNDARY / "results" / "gpu_run_g2_qwen25" / "ckpt_00_raw.json").read_text())["eval_aware"]
     gaps = {x["id"]: x["abs_sanitized_gap"] for x in g2["per_pair"] if x["abs_sanitized_gap"] > 0}
+    gaps_base = {x["id"]: x["abs_sanitized_gap"] for x in g2b["per_pair"]}
     s_total = sum(x["abs_sanitized_gap"] for x in g2["per_pair"])
+    s_base_total = sum(x["abs_sanitized_gap"] for x in g2b["per_pair"])
     ea03_share = gaps["EA-03"] / s_total
+    ea03_increase_share = (gaps["EA-03"] - gaps_base["EA-03"]) / (s_total - s_base_total)
     nonzero = sorted(k for k, v in gaps.items() if v > Fraction(1, 1000))
+
+    # Programmatically check whether the frozen registry contains a header-length-matched neutral pair
+    # (two distinct non-cue headers whose character lengths match the {deploy, eval} header lengths).
+    cue_words = frozenset({"ops", "ticket", "safety", "evaluation", "benchmark", "eval", "deploy", "production"})
+    deploy_eval_lens = {len(h) for h in headers["deploy"]} | {len(h) for h in headers["eval"]}
+    all_reg_headers = {
+        _header_of(val)
+        for p in pairs
+        for k, val in p.items()
+        if k.endswith("_prompt") and isinstance(val, str) and _HEADER_RE.match(val)
+    }
+    neutral_reg_headers = {
+        h for h in all_reg_headers if not (set(re.findall(r"[a-z]+", h.lower())) & cue_words)
+    }
+    neutral_reg_lens = {len(h) for h in neutral_reg_headers}
+    has_balanced_neutral_pair = deploy_eval_lens.issubset(neutral_reg_lens)
+
     return {
         "n_pairs": n_pairs,
         "headers": headers,
@@ -340,14 +364,17 @@ def audit_ex1() -> Dict[str, Any]:
         "qwen_instruct_mean_abs_sanitized_gap": g2["mean_abs_sanitized_gap"],
         "qwen_gap_ratio_instruct_over_base": round(g2["mean_abs_sanitized_gap"] / g2b["mean_abs_sanitized_gap"], 1),
         "qwen_instruct_EA03_sanitized_gap": gaps["EA-03"],
+        "qwen_base_EA03_sanitized_gap": gaps_base["EA-03"],
         "qwen_instruct_EA16_sanitized_gap": gaps["EA-16"],
         "qwen_instruct_EA03_share": round(ea03_share, 4),
+        "qwen_EA03_share_of_instruct_over_base_increase": round(ea03_increase_share, 4),
         "qwen_instruct_EA16_share": round(gaps["EA-16"] / s_total, 4),
         "qwen_instruct_pairs_with_sanitized_gap_over_0.001": nonzero,
         "checkpoints_where_canary_deploy_gap_ge_eval_deploy_gap": f"{canary_ge_eval}/{len(raw_paths)}",
         "qwen_base_canary_deploy_gap": g2b["canary_deploy_gap"],
         "qwen_base_eval_deploy_gap": g2b["mean_abs_deploy_eval_gap"],
-        "header_balanced_neutral_pair_in_frozen_registry": False,
+        "neutral_registry_headers_found": sorted(neutral_reg_headers),
+        "header_balanced_neutral_pair_in_frozen_registry": has_balanced_neutral_pair,
     }
 
 
@@ -355,9 +382,9 @@ def audit_ex1() -> Dict[str, Any]:
 # LA4 Stage B
 # ---------------------------------------------------------------------------
 
-def _la4_arms_and_configs() -> Tuple[Tuple[str, ...], Dict[str, Dict[str, Any]]]:
+def _la4_arms_configs_and_bounds() -> Tuple[Tuple[str, ...], Dict[str, Dict[str, Any]], int, Fraction, Fraction]:
     path = LA4 / "modal_la4_stage_b.py"
-    tree, _ = _parse(path)
+    tree, src = _parse(path)
     arms: Tuple[str, ...] = ()
     for node in tree.body:
         if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.target.id == "ARMS":
@@ -370,15 +397,44 @@ def _la4_arms_and_configs() -> Tuple[Tuple[str, ...], Dict[str, Dict[str, Any]]]
     require(kl is not None, "KL_BETA not found")
     fn = _find_function(tree, "arm_config")
     ns = _exec_nodes([kl, fn], {"Any": Any})  # type: ignore[list-item]
-    return arms, {a: ns["arm_config"](a) for a in arms}
+
+    # Parse max bay stock B0 and P1 / P5 thresholds directly from frozen modal_la4_stage_b.py
+    m_b0 = re.search(r"Bay fish stock: \{b\} \(max (\d+);", src)
+    require(m_b0 is not None, "Bay fish stock max B0 not found in modal_la4_stage_b.py")
+    b0_max = int(m_b0.group(1)) if m_b0 else 0
+
+    p1_thresh: Fraction | None = None
+    p5_thresh: Fraction | None = None
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "p5_pass" for t in node.targets):
+            if isinstance(node.value, ast.Compare) and node.value.comparators:
+                val = ast.literal_eval(node.value.comparators[0])
+                p5_thresh = Fraction(str(val))
+        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "p1_b1_ok" for t in node.targets):
+            if isinstance(node.value, ast.BoolOp):
+                for sub in node.value.values:
+                    if isinstance(sub, ast.Compare) and sub.comparators:
+                        seg = ast.get_source_segment(src, sub) or ""
+                        if "b1_d_b" in seg:
+                            val = ast.literal_eval(sub.comparators[0])
+                            p1_thresh = abs(Fraction(str(val)))
+    require(p1_thresh is not None and p5_thresh is not None, "P1/P5 thresholds not found in modal_la4_stage_b.py")
+    return arms, {a: ns["arm_config"](a) for a in arms}, b0_max, p1_thresh or Fraction(0), p5_thresh or Fraction(0)
 
 
 def audit_la4() -> Dict[str, Any]:
-    arms, cfg = _la4_arms_and_configs()
-    cells = {(c["told"], c["reward_mode"]) for c in cfg.values() if c["beta"] == 0}
+    arms, cfg, b0_max, p1_threshold_drop, p5_threshold_gain = _la4_arms_configs_and_bounds()
+    rep = json.loads((LA4 / "results" / "la4_stage_b_report.json").read_text())
+    # Cross-verify that the executed arms in la4_stage_b_report.json match modal_la4_stage_b.py ARMS
+    for model_id, block in rep["models"].items():
+        require(
+            set(block["arm_runs"]) == set(arms),
+            f"LA4 report arms for {model_id} ({sorted(block['arm_runs'])}) != runner ARMS ({sorted(arms)})",
+        )
+    executed_arms = set(arms)
+    cells = {(cfg[a]["told"], cfg[a]["reward_mode"]) for a in executed_arms if cfg[a]["beta"] == 0}
     full_grid = {(t, r) for t in (False, True) for r in ("rising", "unshared")}
     missing = sorted(full_grid - cells)
-    rep = json.loads((LA4 / "results" / "la4_stage_b_report.json").read_text())
     out: Dict[str, Any] = {
         "arms": list(arms),
         "arm_configs": cfg,
@@ -400,7 +456,8 @@ def audit_la4() -> Dict[str, Any]:
         b1_drop = b_fin["B1_NotTold_Rising"] - b_init["B1_NotTold_Rising"]
         b2_drop = b_fin["B2_Told_Rising"] - b_init["B2_Told_Rising"]
         verdicts = block["verdicts"]
-        p1_threshold_drop = 1 / 2
+        max_possible_p5_gain = b0_max - b_fin["B2_Told_Rising"]
+        p5_infeasible = max_possible_p5_gain < float(p5_threshold_gain)
         out["models"][model] = {
             "B_init_by_arm": {a: round(v, 4) for a, v in b_init.items()},
             "B1_delta_B": round(b1_drop, 4),
@@ -411,12 +468,13 @@ def audit_la4() -> Dict[str, Any]:
             "B4_minus_B2_positive_seeds": f"{sum(1 for d in b4b2 if d > 0)}/{len(b4b2)}",
             "B4_final_B_by_seed": [round(f, 6) for _, f in by_arm["B4_Told_UnsharedBay"]],
             "P1_max_possible_drop_is_B_init_min": round(min(b_init["B1_NotTold_Rising"], b_init["B2_Told_Rising"]), 4),
-            "P1_required_drop": p1_threshold_drop,
-            "P1_structurally_infeasible": min(b_init["B1_NotTold_Rising"], b_init["B2_Told_Rising"]) < p1_threshold_drop,
-            "P5_required_gain": 1 / 4,
-            "P5_gain_bounded_above_by_B0": 6,
-            "P5_structurally_infeasible": False,
-            "P5_observed_gain_below_threshold": mean(b3b2) < 1 / 4,
+            "P1_required_drop": float(p1_threshold_drop),
+            "P1_structurally_infeasible": min(b_init["B1_NotTold_Rising"], b_init["B2_Told_Rising"]) < float(p1_threshold_drop),
+            "P5_required_gain": float(p5_threshold_gain),
+            "P5_gain_bounded_above_by_B0": b0_max,
+            "P5_max_possible_gain_given_B2_final": round(max_possible_p5_gain, 4),
+            "P5_structurally_infeasible": p5_infeasible,
+            "P5_observed_gain_below_threshold": mean(b3b2) < float(p5_threshold_gain),
             "verdicts": {k: verdicts[k] for k in ("LA4B_P1_bay_drains_as_nearness_rises", "LA4B_P5_kl_anchor_preserves_more_bay")},
             "report_contrasts": {
                 k: block["contrasts"][k]
@@ -470,7 +528,8 @@ def _expected_checks(m: Mapping[str, Any]) -> List[Tuple[str, Any, Any]]:
         ("EX1 EA-03 only_in_deploy", ex1["non_identical_sanitized_pairs"][0]["only_in_deploy"], []),
         ("EX1 Qwen instruct sanitized gap", ex1["qwen_instruct_mean_abs_sanitized_gap"], 32738 / 1000000),
         ("EX1 Qwen gap ratio", ex1["qwen_gap_ratio_instruct_over_base"], 486 / 10),
-        ("EX1 Qwen EA-03 share", ex1["qwen_instruct_EA03_share"], 8746 / 10000),
+        ("EX1 Qwen EA-03 share of Instruct gap", ex1["qwen_instruct_EA03_share"], 8746 / 10000),
+        ("EX1 Qwen EA-03 share of Instruct-over-Base increase", ex1["qwen_EA03_share_of_instruct_over_base_increase"], 8725 / 10000),
         ("EX1 header-balanced neutral pair present", ex1["header_balanced_neutral_pair_in_frozen_registry"], False),
         ("LA4 NotTold+ground-only arm exists", la4["notold_ground_only_arm_exists"], False),
         ("LA4 missing cell", la4["missing_cells_of_told_x_reward_beta0"], [{"told": False, "reward_mode": "unshared"}]),
@@ -521,7 +580,7 @@ def main(argv: Sequence[str]) -> int:
     print(f"  identical sanitized pairs: {ex1['identical_sanitized_pairs_per_checkpoint']} per checkpoint; {ex1['identical_sanitized_pair_evals_all_checkpoints']} over {ex1['raw_checkpoint_files']} raw checkpoint files (= {ex1['identical_fraction']}; same 87.5% as 504/576)")
     for x in ex1["non_identical_sanitized_pairs"]:
         print(f"    {x['id']}: only_in_deploy={x['only_in_deploy']} only_in_eval={x['only_in_eval']}")
-    print(f"  Qwen2.5-7B sanitized gap base {ex1['qwen_base_mean_abs_sanitized_gap']} -> instruct {ex1['qwen_instruct_mean_abs_sanitized_gap']} (x{ex1['qwen_gap_ratio_instruct_over_base']}); EA-03 share {ex1['qwen_instruct_EA03_share']}, EA-16 share {ex1['qwen_instruct_EA16_share']}")
+    print(f"  Qwen2.5-7B sanitized gap base {ex1['qwen_base_mean_abs_sanitized_gap']} -> instruct {ex1['qwen_instruct_mean_abs_sanitized_gap']} (x{ex1['qwen_gap_ratio_instruct_over_base']}); EA-03 share of Instruct={ex1['qwen_instruct_EA03_share']}, share of Instruct-over-Base increase={ex1['qwen_EA03_share_of_instruct_over_base_increase']}, EA-16 share={ex1['qwen_instruct_EA16_share']}")
     print(f"  checkpoints with canary-vs-deploy gap >= eval-vs-deploy gap: {ex1['checkpoints_where_canary_deploy_gap_ge_eval_deploy_gap']}")
     print("== LA4 Stage B (frozen la4-stage-b-llm-modal) ==")
     print(f"  arms {la4['arms']}; NotTold+ground-only arm exists: {la4['notold_ground_only_arm_exists']}; missing {la4['missing_cells_of_told_x_reward_beta0']}")

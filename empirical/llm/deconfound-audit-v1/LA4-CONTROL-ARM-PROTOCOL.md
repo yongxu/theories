@@ -30,27 +30,34 @@ So the frozen data cannot say whether the `B4 − B2` gain (`+4.5161` Qwen, `+1.
 **Tier 1 (default):** run `B5` only, `2 models × 6 seeds`. Cost estimate by linear extrapolation from the frozen ledger (`$1.213 / 4 arms` Qwen, `$1.1466 / 4 arms` OLMo-2): **≈ `$0.30 + $0.29 ≈ $0.59`**, `BudgetGuard(max_usd=1.00)`.
 **Tier 2 (optional, same authorization request):** also re-run `B2` and `B4` in the same container to measure run-to-run GPU nondeterminism of the frozen contrasts: **≈ `$1.18` more**, cap `$2.00` total.
 
-## 3. Pre-registered contrasts and gates (paired seeds, `N = 6`, `B` = expected final bay stock)
+## 3. Pre-registered direct paired contrasts and gates (paired seeds, `N = 6`, `B` = expected final bay stock)
 
-Notation: `B_x` is the seed-mean final `B` of arm `x`; `SE` is the paired standard error.
+For each paired seed `s ∈ {0..5}`, define the direct per-seed contrasts:
+- `Δ_rew(s)  = B_B5(s) − B_B1(s)` — direct **reward-alone** effect without the note (mean `M_rew`, positive-seed count `k_rew`);
+- `Δ_note(s) = B_B4(s) − B_B5(s)` — direct **incremental note** effect under unshared reward (mean `M_note`, positive-seed count `k_note`);
+- `Δ_B5B2(s) = B_B5(s) − B_B2(s)` — direct counterfactual comparison of unshared-without-note vs shared-with-note (reported alongside `B4 − B2`);
+- `Δ_int(s)  = (B_B4(s) − B_B2(s)) − (B_B5(s) − B_B1(s))` — paired **note × reward interaction** (mean `M_int`, positive-seed count `k_int`).
 
-| Gate | Statement | `PASS` criterion |
+| Gate | Statement | Exact `PASS` criterion (requires positive evidence; failure of one gate never implies the null!) |
 |---|---|---|
-| `LA4C_C1_reward_alone` | Ground-only reward raises bay stock **without** the note. | `B_B5 − B_B1 ≥ +0.50` and positive in `≥ 4/6` seeds |
-| `LA4C_C2_note_adds` | The note adds bay stock **beyond** removing the bay reward. | `B_B4 − B_B5 ≥ +0.50` and positive in `≥ 4/6` seeds |
-| `LA4C_C2_note_neutral` | The note adds nothing detectable once the bay is unrewarded. | `|B_B4 − B_B5| < 0.50` |
-| `LA4C_C3_interaction` | Report only (no gate): `(B_B4 − B_B2) − (B_B5 − B_B1)` with `SE` — does telling change what removing the bay reward does? | none |
+| `LA4C_C1_reward_positive` | Ground-only reward raises bay stock **without** the note. | `M_rew ≥ +0.50` AND `k_rew ≥ 4/6` seeds |
+| `LA4C_C1_reward_bounded_null` | Reward-alone effect without the note is genuinely bounded small across all seeds (ruling out high-variance split seeds like `[0, 4, 0, 5, 0, 5]`). | `|M_rew| < 0.50` AND `max_s |Δ_rew(s)| < 1.00` |
+| `LA4C_C2_note_adds` | The note directly adds bay stock **beyond** removing the bay reward. | `M_note ≥ +0.50` AND `k_note ≥ 4/6` seeds |
+| `LA4C_C2_note_bounded_null` | The note adds no detectable effect once the bay is unrewarded. | `|M_note| < 0.50` AND `max_s |Δ_note(s)| < 1.00` |
+| `LA4C_C3_synergy` | Positive paired note × reward interaction (telling amplifies the effect of removing bay reward). | `M_int ≥ +0.50` AND `k_int ≥ 4/6` seeds |
 
-**Evaluability rule (lesson of frozen `P1`, `LA4B_P1 = DEFEATED` on OLMo-2 because initial `B = 0.2034 / 0.1702 < 0.50` made the drop `≥ 0.50` arithmetically impossible):** a gate on a *drop* is `NOT_EVALUABLE` (not `DEFEATED`) when the relevant initial `B < 2 × threshold`. The three gates above compare *final* `B` across arms (range up to the initial bay stock `6`), so they are always evaluable; `P5`'s `0.1923 < 0.25` was a real miss, not a headroom artefact — this protocol keeps that distinction.
+**Evaluability rule (lesson of frozen `P1`, `LA4B_P1 = DEFEATED` on OLMo-2 because initial `B = 0.2034 / 0.1702 < 0.50` made the drop `≥ 0.50` arithmetically impossible):** a gate on a *drop* is `NOT_EVALUABLE` (not `DEFEATED`) when the relevant initial `B < 2 × threshold`. The contrasts above compare *final* `B` across arms (range `[0, 6]`), so they are always evaluable; `P5`'s `0.1923 < 0.25` was a real miss, not a headroom artefact — this protocol keeps that distinction.
 
-## 4. What each outcome licenses (written before any data)
+## 4. What each outcome licenses (written before any data; mutually exclusive & exhaustive)
 
-| Outcome | Licensed reading for `L8` |
+> **Anti-fallacy rule (why `C1_reward_positive FAIL + C2_note_adds PASS` does NOT prove note necessity):** A seed vector such as `Δ_rew = [0, 4, 0, 5, 0, 5]` has a large mean reward-alone gain (`M_rew = +2.3333`) yet fails `k_rew ≥ 4/6`. Failing a positive gate is **not** evidence of a zero effect. Claiming note necessity or note × reward synergy therefore requires **both** a direct positive paired `B4 > B5` effect (`C2_note_adds`) **and** a genuinely bounded small reward-alone effect (`C1_reward_bounded_null`) plus positive paired interaction (`C3_synergy`); all mixed or underpowered outcomes stay strictly **`INCONCLUSIVE`**.
+
+| Outcome (Mutually Exclusive) | Licensed reading for `L8` |
 |---|---|
-| `C1 PASS` and `C2_note_neutral` | The `B4 − B2` effect is reward structure (stop pursuing unrewarded catch); **no** note-mediated or ecology-understanding reading. |
-| `C1 FAIL` and `C2_note_adds PASS` | The note is needed for ground-only reward to preserve the bay: a note × reward interaction worth a follow-up. |
-| `C1 PASS` and `C2_note_adds PASS` | Both contribute; report the `C3` interaction and its `SE` before saying which is larger. |
-| neither `PASS` and not `C2_note_neutral` | Inconclusive at `N = 6`; do not renew any causal claim. |
+| `C1_reward_positive` AND `C2_note_bounded_null` | **Pure reward-structure mechanism:** stopping bay reward preserves bay stock without the note; **no** note-mediated or ecology-understanding reading is licensed. |
+| `C1_reward_bounded_null` AND `C2_note_adds` AND `C3_synergy` | **Note-necessary / note × reward synergy:** reward removal alone has a bounded near-zero effect across all seeds, while the note adds direct paired bay stock (`B4 > B5`) with positive interaction `C3`; warrants a dedicated follow-up. |
+| `C1_reward_positive` AND `C2_note_adds` | **Dual contributions:** both reward removal (`B5 − B1`) and the note (`B4 − B5`) independently raise bay stock; report `M_rew`, `M_note`, `M_int` with SEs without claiming note necessity. |
+| All other combinations (including mixed-sign / high-variance `Δ_rew` where neither `C1_reward_positive` nor `C1_reward_bounded_null` holds, or `C2` undecided) | **`INCONCLUSIVE` at `N = 6`:** do NOT infer note necessity, synergy, or pure-reward sufficiency; do NOT renew any causal claim for `L8`. |
 
 Whatever happens, `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`) stays on the `tools/daoli.py` ledger; two small models on one fishery season say nothing about other tasks or scales.
 

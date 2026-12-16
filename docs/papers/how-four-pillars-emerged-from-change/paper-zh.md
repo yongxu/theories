@@ -3,7 +3,7 @@
 > **文档轨道与状态（`Track C` · 仓库内部技术文档）：** 本稿作为仓库内部专题纪实与技术文档保留于 `papers/`（`Row FP1`，遵循 `AGENTS.md` 规则 7 仅本地留存）。
 > **认识论地位与阅读说明（`Row FP1`）：** 本文是一篇**演化纪实与结构必然性论文**，如实记录本计划从“只承认变化与结构、不预设任何外部底座”出发，经由四年思想沉淀与 2026 年秋冬季高密度形式化、实证碰壁与减法折叠，最终涌现出**四根不可约支柱（`P1–P4`）**的完整来龙去脉。文中所有陈述严格区分四类地位：**`理 ⊢`**（明示前提下的 Lean 4 `v4.30.0-rc2` 机器校验定理，见第 7 节 `C01`–`C40`）、**`用 ▷`**（预注册实验与真实系统碰撞，含全部公开败绩）、**`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`，有限日志永不替现实签发永恒安全证书）、**`独 ⊭`**（纯动力学规律永不推出规范“应当”），以及公开摆在 [THEWAY.md](../../../THEWAY.md) 中的规范立场 **`向〔生〕`**。四支柱本身不是新供起来的教条；第 6 节明示了足以改写或推翻当前骨架的精确条件。
 >
-> **范围说明（2026 年 12 月 16 日）：** 本文中的“不可约”“必然”“躲不开”“正交”，只在 [`RelationalNecessity.lean` L49–L81](../../../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81) 的意义上成立。*关系：*本文在该模块明示的前提下**证得（Proves-under）**，并为 [KERNEL.zh.md](../../KERNEL.zh.md) 的四柱定理索引**提供动机（Motivates）**；它没有证明任何动力学都必然分成四根正交支柱。机检过的是：在接口 `AbstractDynamics (step, obs, viable, stock, stance)` 上，五条明示前提（观测相同而存亡相反、严格亏损 `sup < dr`、不可逆的存续丧失、前缀相同而未来分岔的孪生轨迹、不随立场变化的动力学）各自推出相应结构；五个构造见证各给出一个模型，去掉该前提，相应阻碍就消失。这是前提在特定见证中的独立性；不是完备性定理（没有排除第五类阻碍），也不是正交性定理（没有证明各柱不能互相归约），而且合与阻（`P3`）不在这五条前提之内：`P3` 与 `P4` 的分离来自我们的证明依赖审计，说的是我们的库怎样写成。`C37` 表明一个 `MovingCut` 对象可以同时投射四柱，这与该分组相容，却不迫使它成立。现实系统是否满足某条前提，是经验问题。
+> **范围说明（2026 年 12 月 16 日）：** 本文中的“不可约”“必然”“躲不开”“正交”，只在 [`RelationalNecessity.lean` L49–L81](../../../history/pieces/alignment-and-governance/lean/unification-frontiers/UnificationFrontiers/RelationalNecessity.lean#L49-L81) 的意义上成立。*关系：*本文在该模块明示的前提下**证得（Proves-under）**，并为 [KERNEL.zh.md](../../KERNEL.zh.md) 的四柱定理索引**提供动机（Motivates）**；它没有证明任何动力学都必然分成四根正交支柱。机检过的是：在接口 `AbstractDynamics (step, obs, viable, stock, stance)` 上，五条明示前提（观测相同而存亡相反、严格亏损 `sup < dr`、不可逆的存续丧失、前缀相同而未来分岔的孪生轨迹、不随立场变化的动力学）各自推出相应结构；五个 `Type 0` 构造见证（`C32`–`C36`）各给出一个模型，去掉该前提后相应阻碍不再出现（注意 `C32` 与 `C35` 复用了同一个驻定常存量 `Bool` 模型 `faithfulObsDynamics`，因此这些见证说明的是单条前提对其逆定理不可省，而非五条前提彼此相互独立）。它不是完备性定理（没有排除第五类阻碍），也不是正交性定理（没有证明各柱不能互相归约），而且合与阻（`P3`）不在这五条前提之内：`P3` 与 `P4` 的分离来自我们的证明依赖审计，说的是我们的库怎样写成。`C37` 表明一个 `MovingCut` 对象可以同时投射四柱，这与该分组相容，却不迫使它成立。现实系统是否满足某条前提，是经验问题。
 
 ---
 
@@ -112,7 +112,7 @@
   - 只要存在单调不可逆窗内崩塌，就**必然**可构造出唯一最小正死线 `CutAt`（`C29` `monotone_window_collapse_necessitates_cutAt`）；
   - 只要存在有限前缀重合但未来分叉的孪生轨迹，就**必然**迫使一切前缀监测器不完备并出现对角缺口（`C30` `divergent_prefix_twin_necessitates_monitor_incompleteness`）；
   - 只要动力学定律对立场参数不变，就**必然**满足 `ParamIndep` 而无法蕴含争议规范（`C31` `stance_invariant_dynamics_necessitates_param_indep`）。
-  - 另有五组 `Type 0` 构造见证（`C32`–`C36` `*_pillar_indispensable`）：每组给出一个模型，去掉该前提，对应的阻碍就不再出现。这说明五条前提在这些见证中彼此独立，**并未证明四轴对一切动力学极小、完备或不可互替**（见文首范围说明）。
+  - 另有五组 `Type 0` 反模型见证（`C32`–`C36` `*_pillar_indispensable`）：每组给出一个模型，说明去掉该单条前提后对应的阻碍不再出现（其中 `C32` 与 `C35` 复用了同一个驻定常存量 `Bool` 模型 `faithfulObsDynamics`），因此这些见证表明各条前提对其对应定理不可省，**并未证明五条前提彼此相互独立，也未证明四轴对一切动力学极小、完备或不可互替**（见文首范围说明）。
 - **第二半（`UF2` · 回到“一动”）：** 12 月 8 日，DynamicCutCore.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean`) 回到了 2022 年最初那个问题——“在无尽变化里维持自身、并不断重新划界的有限结构”。它把这个动作做成单一结构 `dc_MovingCut`（`域 <-> 我`），然后一条定理 **`C37`（`dc_movingCut_projects_all_four_pillars`）** 证明：**这同一个动切对象一次性同时投射出全部四个支柱 `P1`、`P2`、`P3`、`P4`**，并且当两个不同切口带着外部残余碰撞时，能构造性地合成双方各自盲区里原本都不存在的新特征（`C38` `dc_cross_cut_tension_synthesizes_new_feature`，“生其所未生”），同时一并受制于 `独 ⊭`（`C39`）与 `验 ⊭`（`C40`）。
 
 到这里，起点与终点终于严丝合缝地合拢成一个圆环。
@@ -140,7 +140,7 @@ flowchart TD
 
 | 支柱 | 对应切面 | 发生机制（前提成立时为何反复出现） | 阻 `⊥`（失败壁垒） | 构 `⊤`（活的构造） | 代表机检锚点 |
 |---|---|---|---|---|---|
-| **P1 · 观与盲** | **横切面**<br>（内外投影） | 只要结构是有限的，它的观察/摘要映射 $q$ 必然多对一，把不同底层状态压成同一纤维 | 商盲（`FiberSplit`）、聚合掩盖局部归零、自锁闭环捕获、`验 ⊭`、`独 ⊭` | 信念细化（`PartialObs`）、写权限空气隙 `AirGapCut`、未宣布私有昂贵探针 | `C05`–`C13`, `C27`, `C30`, `C31`, `C32` |
+| **P1 · 观与盲** | **横切面**<br>（内外投影） | 每当观察/摘要映射 $q$ 把存亡相异的不同底层状态并入同一纤维（`HasBlindnessSplit`），就会产生商盲；有限本身并不必然压扁状态（`C32` 在有限空间 `Bool` 上用恒等观测 `obs = id` 给出无盲区分裂且有 `ExactSummary` 的反模型见证） | 商盲（`FiberSplit`）、聚合掩盖局部归零、自锁闭环捕获、`验 ⊭`、`独 ⊭` | 信念细化（`PartialObs`）、写权限空气隙 `AirGapCut`、未宣布私有昂贵探针 | `C05`–`C13`, `C27`, `C30`, `C31`, `C32` |
 | **P2 · 存与耗** | **纵延面**<br>（跨时维续） | 只要结构要在变化中“继续是它自己”，就必须顶住持续耗散，并赶在不可逆阈值前响应 | 闭环抽空、超支击穿底线（`乱`）、零余量僵死（`同`）、滞后错过 `CutAt` | 存续核 `Modal.Gfp`、有序标尺守恒、随时有效 `Ville` 鞅、四壁包络与 `AG EF` | `C14`–`C20`, `C28`, `C29`, `C33`, `C34` |
 | **P3 · 合与阻** | **多拼面**<br>（多结构交叠） | 变化网里不止一个结构；当交叉语境、周期相位或各自健康的局部拼成整体时，全局拓扑会卡住 | 单一标量秩反驳（`和而不流`）、互素/奇环/音差阻挫、并发抽干公地 | 无外部执宰自生成（`APS`）、复调共语言、轮换保管人、非执宰互镜 | `C21`–`C23` |
 | **P4 · 展与开** | **自指面**<br>（图装自身） | 只要结构试图在有限词表或静态地图里写尽“自己与未来一切变化”，自指立刻撕开一条对角缝 | Lawvere/Löb 自指缺口（`gap_unsaid`）、非黑即白二值扼杀新生、封闭幻觉 | 三值 `OPEN_LOCUS` 悬置、残差驱动生词、维度抬升与跨切口合成新特征 | `C24`–`C26`, `C38` |
@@ -224,11 +224,11 @@ flowchart TD
 | `C15` | C · `P2` 存与耗 | `Becoming.Kernel.DissipativeOpen.neutral_pair_invariant` | DissipativeOpen.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean#L323`) | `[]` (`0` ax) |
 | `C16` | C · `P2` 存与耗 | `Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant` | DissipativeOpen.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean#L495`) | `[]` (`0` ax) |
 | `C17` | C · `P2` 存与耗 | `Becoming.Flow.family_deficit_while_met_ends` | Continuation.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean#L578`) | `[]` (`0` ax) |
-| `C18` | C · `P2` 不可逆死线 | `Becoming.Kernel.FiniteCounting.NoReturnAt.recoverable_iff` | FiniteCounting.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean#L307`) | `[]` (`0` ax) |
+| `C18` | C · `P2` 不可逆死线 | `Becoming.Kernel.FiniteCounting.NoReturnAt.recoverable_iff` | FiniteCounting.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean#L296`) | `[]` (`0` ax) |
 | `C19` | C · `P2` 双时钟见证 | `Becoming.SeamLoop.recognition_backedge_witness` | SeamLoop.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L838`) | `[]` (`0` ax) |
 | `C20` | C · `P2` 算核 DPI 折叠 | `OperationalSpace.DPIAsDissipation.dpi_is_zero_supply_dissipativity` | DPIAsDissipation.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/DPIAsDissipation.lean#L105`) | Std `3` ax |
 | `C21` | D · `P3` 合与阻 | `Becoming.Kernel.Enriched.total_refutes_crossed_relations` | Enriched.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean#L385`) | `[]` (`0` ax) |
-| `C22` | D · `P3` 合与阻 | `Becoming.Kernel.FiniteCounting.coprime_phase_hit` | FiniteCounting.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean#L823`) | `[]` (`0` ax) |
+| `C22` | D · `P3` 合与阻 | `Becoming.Kernel.FiniteCounting.coprime_phase_hit` | FiniteCounting.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean#L804`) | `[]` (`0` ax) |
 | `C23` | D · `P3` 合与阻 | `Becoming.PinwheelTwoThree.no_two_three_collision` | PinwheelTwoThree.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PinwheelTwoThree.lean#L29`) | `[]` (`0` ax) |
 | `C24` | E · `P4` 展与开 | `Becoming.Kernel.Diagonal.gap_unsaid` | Diagonal.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L44`) | `[]` (`0` ax) |
 | `C25` | E · `P4` 展与开 | `Becoming.Kernel.Diagonal.claims_incomplete` | Diagonal.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean#L72`) | `[]` (`0` ax) |

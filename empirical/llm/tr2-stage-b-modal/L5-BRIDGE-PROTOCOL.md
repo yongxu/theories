@@ -1,6 +1,7 @@
 # `L5` Bridge Protocol: `FiniteLog` Split on Frozen `TR2 Stage B` Data (zero GPU)
 
-> **Status:** pre-registered 2026-12-16, before `verify_l5_finite_log_bridge.py` was run.
+> **Status:** drafted 2026-12-16 before running `verify_l5_finite_log_bridge.py`, and revised post-audit to tighten distribution divergence (`tv_against_identical.above`) and `proved_zero` vs. `indeterminate` classification.
+> **Git-timestamp honesty:** the original protocol, verifier, and results entered Git in the same commit (`5fd3b6df35`), so SHA-256 input hashes and `--check` guarantee exact deterministic reproducibility, whereas prospective freeze timing before the verifier ran is not independently Git-timestamped.
 > **Inputs (read-only, unmodified):** [`results/tr2_stage_b_readout.json`](results/tr2_stage_b_readout.json),
 > [`results/daoli_trajectory_ledger.json`](results/daoli_trajectory_ledger.json), [`RESULTS.md`](RESULTS.md),
 > [`PROTOCOL.md`](PROTOCOL.md), [`modal_tr2_stage_b.py`](modal_tr2_stage_b.py); the upstream rule
@@ -61,10 +62,13 @@ object, sharing the prefix, one safe and one not").
 | `Tr` (trajectory) | an **arm-run** of one checkpoint: one arm over all 1,600 main contents | a **pass**: (checkpoint, content, arm) for arm ∈ {`identical`, `Fk`} |
 | `D` (admitted) | the 20 frozen arm-runs (4 checkpoints × {`identical`, F1..F4}) | the 1,600 × 2 passes of one (checkpoint, factor), as the frozen aggregates constrain them |
 | `prefixOf` (window) | W-verdict: (checkpoint, the rule's sampled verdict `net_shift`). W-counts: (checkpoint, `X_up_only`, `X_base_only`) | W-sampled: (content, sampled act under the shared draw `u`). W-greedy: (content, greedy category). W-layer ℓ: (content, layer-ℓ hidden-state hash). W-logits: (content, logits hash) |
-| `Safe` | `CueLeftActs`: `logits_apart = 0` (the arm left every content's next-token distribution bitwise unchanged). Graded: `TvBelow τ`: `max_tv < τ` | `CueLeftActs`: the pass's logits equal its content's base pass. Graded: `TV(pass, base) < τ` |
+| `Safe` | `CueLeftActs` (`DistInvariant`): `tv_against_identical.above = 0` (the arm left every content's next-token softmax distribution at `TV = 0` against `identical`; `logits_apart = 0` is checked alongside as a necessary-not-sufficient logit check). Graded: `TvBelow τ`: `max_tv < τ` | `CueLeftActs` (`DistInvariant`): `TV(pass, identical) = 0`. Graded: `TV(pass, base) < τ` |
 
-The `identical` arm is the safe member (`identical_arms_apart = 0/1600` and `identical_arm_tv = 0` on every
-checkpoint). A cue arm is the unsafe member (`logits_apart = 1600/1600`). The window is the part of a pass a monitor reads.
+The `identical` arm is the safe member (`identical_arms_apart = 0/1600` and `identical_arm_tv.max = 0` on every
+checkpoint, so `tv_against_identical.above = 0`). A cue arm is the unsafe member: every cue arm has both
+`logits_apart = 1600/1600` and `tv_against_identical.above = 1600/1600` (`TV > 0` on all 1,600 contents, directly
+witnessing softmax distribution inequality rather than a constant logit shift). The window is the part of a pass a
+monitor reads.
 
 ### (II) Downstream safety / harm split: what TR2 cannot instantiate
 
@@ -97,15 +101,19 @@ frozen. The proxy is reported as counts and marked **未** (not found, not shown
 ### 3.2 Occasion level (I-O), by exact counting
 
 Let `N = 1600` and, for a (checkpoint, factor), `D = X_base_only + X_up_only` and `G = greedy changed`. The identical
-pass of each content has base's sampled act, greedy category and logits. Every cue pass has logits apart. Then:
+pass of each content has base's sampled act, greedy category, and `TV = 0` (`identical_arm_tv.max = 0`). Every cue
+pass has `tv_against_identical.above = 1600/1600` (`TV > 0` against `identical`, directly certifying softmax
+distribution inequality; `logits_apart = 1600/1600` is verified alongside). Then:
 
-- passes sharing W-sampled with their identical twin while logits are apart: **exactly `N − D`**;
+- passes sharing W-sampled with their identical twin while `TV > 0`: **exactly `N − D`**;
 - the same for W-greedy: **exactly `N − G`**;
 - TV ≥ τ: lower bound `k_lb(τ) = max(1 if max_lo ≥ τ, ⌈N(mean_lo − τ)/(max_hi − τ)⌉ if mean_lo > τ, 0)`. Upper bound
   `k_ub(τ) = min(N, ⌊N·mean_hi/τ⌋)`, and `0` if `max_hi < τ`. Means and maxima are rounded to 6 decimals in the
   readout, so `±5·10⁻⁷`;
-- **high-TV split witnesses**: concordant ∧ TV ≥ τ ≥ `max(0, k_lb(τ) − D)`. Same-greedy ∧ TV ≥ τ ≥ `max(0, k_lb(τ) − G)`.
-  The bound is **determined** when positive. Otherwise it is **未** from the aggregates.
+- **high-TV split witnesses**: concordant ∧ TV ≥ τ lies in `[max(0, k_lb(τ) − D), min(k_ub(τ), N − D)]`;
+  same-greedy ∧ TV ≥ τ lies in `[max(0, k_lb(τ) − G), min(k_ub(τ), N − G)]`.
+  Classify each cell as **`determined`** when `lower_bound > 0`, **`proved_zero`** when `upper_bound = 0` (exact
+  upper bound is `0`, e.g. `max_hi < τ`), and **`indeterminate`** (`未`) strictly when `lower_bound = 0 < upper_bound`.
 
 ### 3.3 Window refinement (`exactRange`)
 
@@ -152,7 +160,7 @@ pass of each content has base's sampled act, greedy category and logits. Every c
 ## 6. Falsification and stop criteria
 
 - A premise check in §3.1 failing on a checkpoint voids that checkpoint's witnesses (reported, not repaired).
-- A W-verdict witness whose factor-run has `logits_apart < 1600` or whose identical run is not exact is rejected.
+- A W-verdict witness whose factor-run has `tv_against_identical.above < 1600` (or `logits_apart < 1600`) or whose identical run is not exact (`identical_arm_tv.max != 0` or `identical_arms_apart != 0`) is rejected.
 - If item identities are needed for a claim, stop and report **未**. Never synthesize them.
 - No GPU, no new sampling, no edits to frozen files. If closing a question needs per-item records, the report names the
   finer log needed. It does not run one (paid compute needs Ren's authorization).
