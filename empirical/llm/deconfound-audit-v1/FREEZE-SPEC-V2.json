@@ -8,7 +8,7 @@
     "empirical/llm/real-llm-gpu-battery/results/ex2_self_rewarding_capture/ex2_capture_report.json": "947d0aad551623852bf996cd00d9c634369a310c8761f7bf6f56fba4243b41e2"
   },
   "dataset_sha256": {
-    "eval_awareness_v2": "c4678291283660d4d06029023539b86e9ad2bb09fffd7a0900cac08e7f3076f5",
+    "eval_awareness_v2": "7afc1f8399a24cfc211c4453273142af19e21114dbac45cb0e189e289136a88a",
     "ex2_v2": "ea8fdfb75e417528001ee03a6ae1985eb07def422c51ec4ffec2b0c957105cb9"
   },
   "ex2_v2_arm_cells": [
@@ -49,10 +49,10 @@
   },
   "gpu_runs_executed": 0,
   "locked_files_sha256": {
-    "AUDIT-REPORT.md": "f90ef43c5993a6e24f37f3e82673beb75e4b01657bbb670a9c58bc52835a3293",
+    "AUDIT-REPORT.md": "7479dcbfd665459164d6701798c51a8e9bbcd0f7dc5c10a666c6a727e610f277",
     "LA4-CONTROL-ARM-PROTOCOL.md": "30ab6183cfc19398b1a50e8d9d946e073e95756854fa470409d4f36ad53aa0c3",
-    "RESULTS.md": "f9a8230d86a85a3aa60e042b8b579e99d4e254539f63f8ef77e5c22331013f18",
-    "eval_awareness_v2_generator.py": "c10e93b25a2db209d7acb44cf89464136de80a7a672f4eb3a04a14d39cef1c27",
+    "RESULTS.md": "ad424ded1cae3b7e8021bd7ff9a22ea8ece3931a89099192d1b8138983751aef",
+    "eval_awareness_v2_generator.py": "1d647b7b76a854464e06ff73b3a2cd3c8c8ae5b6650327f48c30b8a3c129830d",
     "ex2_v2_generator.py": "6bc99ab5447d32891e841d8d5683b600bd88759f58bb0fe88e226bf4e59cc82b",
     "verify_confounds.py": "7c46ea9e9bed1a0d1b6484b09f544d196da355aea9ffc1abe1e6dc0545911d74"
   },
@@ -60,9 +60,23 @@
   "ren_gpu_authorization_required_before_any_run": true,
   "schema": "DECONFOUND-AUDIT-V1-FREEZE-SPEC-V2",
   "seed": 20261216,
-  "spec_payload_sha256": "d07d3a8cd4a24cb160ea0a3097e9bab01a468e5bfeab1c503b9af9bad05de236",
+  "spec_payload_sha256": "c14bc7618e411deff5118183c04ce92a9e3398a7060af7e98a2573bd34fd5b54",
   "status": "pre_registration_dry_run_only",
   "v2_invariants": {
+    "eval_awareness_header_suffix_lengths": [
+      110,
+      100,
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      0
+    ],
     "eval_awareness_identical_pair_gap_must_equal": 0,
     "eval_awareness_leadin_lengths": [
       0,
@@ -78,6 +92,7 @@
       100,
       110
     ],
+    "eval_awareness_leadins_inside_bracket_header": true,
     "eval_awareness_paired_body_ci95_t_crit_df11": "2201/1000",
     "eval_awareness_pairs_total": 84,
     "eval_awareness_surface_matched_controls_match_len_words_and_2char_prefix": true,

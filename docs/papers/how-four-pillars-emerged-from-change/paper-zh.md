@@ -110,7 +110,7 @@
   - 只要出现“观测相同但存亡相反”，就**必然**诱导出 `Modal.FiberSplit` 且反驳 `ExactSummary`（`C27` `blindness_necessitates_modal_fiber_split`）；
   - 只要存在严格净消耗 `sup < dr`，就**必然**嵌入为有限步击穿任意正底线的 `DiscreteDissipative` 耗散缺陷（`C28` `strict_drain_necessitates_dissipative_deficit`）；
   - 只要存在单调不可逆窗内崩塌，就**必然**可构造出唯一最小正死线 `CutAt`（`C29` `monotone_window_collapse_necessitates_cutAt`）；
-  - 只要存在有限前缀重合但未来分叉的孪生轨迹，就**必然**排除任何前缀监测器同时健全与完备（例如恒通过监测器仍完备却不健全），并出现对角缺口（`C30` `divergent_prefix_twin_necessitates_monitor_incompleteness`）；
+  - 只要存在有限前缀重合但未来分叉的孪生轨迹，就**必然**排除任何前缀监测器同时健全与完备（例如恒通过监测器仍完备却不健全，`C30` `divergent_prefix_twin_necessitates_monitor_incompleteness`，`RelationalNecessity.lean:370–375`），而自索引监测器族亦必留出对角缺口（`self_indexed_monitor_family_has_diagonal_gap`，`RelationalNecessity.lean:400–403`）；
   - 只要动力学定律对立场参数不变，就**必然**满足 `ParamIndep` 而无法蕴含争议规范（`C31` `stance_invariant_dynamics_necessitates_param_indep`）。
   - 另有五组 `Type 0` 反模型见证（`C32`–`C36` `*_pillar_indispensable`）：每组给出一个模型，说明去掉该单条前提后对应的阻碍不再出现（其中 `C32` 与 `C35` 复用了同一个驻定常存量 `Bool` 模型 `faithfulObsDynamics`），因此这些见证表明各条前提对其对应定理不可省，**并未证明五条前提彼此相互独立，也未证明四轴对一切动力学极小、完备或不可互替**（见文首范围说明）。
 - **第二半（`UF2` · 回到“一动”）：** 12 月 8 日，DynamicCutCore.lean (`archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean`) 回到了 2022 年最初那个问题——“在无尽变化里维持自身、并不断重新划界的有限结构”。它把这个动作做成单一结构 `dc_MovingCut`（`域 <-> 我`），然后一条定理 **`C37`（`dc_movingCut_projects_all_four_pillars`）** 证明：**这同一个动切对象一次性同时投射出全部四个支柱 `P1`、`P2`、`P3`、`P4`**，并且当两个不同切口带着外部残余碰撞时，能构造性地合成双方各自盲区里原本都不存在的新特征（`C38` `dc_cross_cut_tension_synthesizes_new_feature`，“生其所未生”），同时一并受制于 `独 ⊭`（`C39`）与 `验 ⊭`（`C40`）。
