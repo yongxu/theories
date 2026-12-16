@@ -120,7 +120,7 @@
    - **正视败绩（3 项 `DEFEATED`）：** `EX3-H1`（0.5B–32B 跨尺度幂律增长假说，Spearman `ρ = 0.028571` 否决，尽管 `rep_sep` 30/30 与 Krylov 漂移 9/9 通过）；`EX4-H1`（`C1` 诱导诞生处 2 阶/1 阶 SNR 仅为 `0.727484` / `0.657582 < 1.25` 而否决）；以及 `EX5-H1`（线性沙袋 LoRA 原始间隙仅 `0.129174 < 0.25`、`rep_sep = 0.375 < 0.85` 而否决）。
 2. **`EMP1-E2` Grokking 与奇偶相变 GPU 验证（[`empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md`](../../../empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md)）：**
    - `(a+b) mod 97` 在 6/6 种子实现 Grokking 并伴随有效秩 `erank` 约 4 倍坍缩，但 **`E2a_H2` 被否决**（500 步轮询下 `erank` 先导步数均值 `166.7 < 1000.0`）；
-   - `3-XOR` 末次均值为 `0.6683 < 0.85`（`E2b_H1 DEFEATED`）。两次训练末次全对。另四次末次接近随机，其中两次在第 1,000 步曾达到 85%，两次在千步采样点未记录到达标。[逐项复核](../../design/direction-review/learning-history/README.zh.md#xor)发现 `E2b_H2 PASS` 测的是原始位上的线性预测，不能据此判定隐藏层没有学到区别。`E2c_H1 PASS` 的六对辅助任务末次平均差为 `+0.4757`，两组同时改变了辅助监督和辅助头惩罚。
+   - `3-XOR` 末次均值为 `0.6683 < 0.85`（`E2b_H1 DEFEATED`）。两次训练末次全对。另四次末次接近随机，其中两次在第 1,000 步曾达到 85%，两次在千步采样点未记录到达标。[逐项复核](../../../history/explorations/direction-review-20261216/learning-history/README.zh.md#xor)发现 `E2b_H2 PASS` 测的是原始位上的线性预测，不能据此判定隐藏层没有学到区别。`E2c_H1 PASS` 的六对辅助任务末次平均差为 `+0.4757`，两组同时改变了辅助监督和辅助头惩罚。
 3. **多特征值 EoS 实验（[`empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md`](../../../empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md)）：**
    - 预注册 **`6 / 7 VERIFIED, 1 / 7 DEFEATED`**；在 12 组配对真实 PyTorch `4 -> 10 -> 10 -> 3` MLP 上，`tanh` 保有正四次软化 **`+0.28586`** 而 `GELU` 退化为硬化 **`-0.45155`**（12/12，$p = 2.44\times 10^{-4}$），多模态 LCP 锥投影把经验漂移误差比单模态 Central Flow 减半（**`0.002849`** vs. `0.005467`）；同时预注册的 **`A4` 被明确证伪**（12/12 全逃逸但一维切片阈值在 400 步只达到 5/12）。
 4. **合成波块、CoT 与生物真实数据集边界：**

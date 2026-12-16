@@ -8,8 +8,8 @@ use daoli_wen_li::WenLiLaw;
 use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Store, Wall};
 
-const PAPER: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/reader/paper.zh.md");
-const ROWS: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/rows.txt");
+const PAPER: &str = include_str!("fixtures/reader/paper.zh.md");
+const ROWS: &str = include_str!("fixtures/rows.txt");
 const LOGIC: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 
 fn bit(b: bool) -> &'static str {

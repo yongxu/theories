@@ -10,9 +10,10 @@ Verifies:
    `6` wen4-meta + `3` wen4-seed-spec + `6` wen4-kernel + `6` wen4-compiler) satisfy strict `wen4_grammar_v1`
    hygiene: 0 Western brackets/ASCII, 0 retired tokens (`称/迭/略/谬/并证/本身` and
    standalone `化` outside `细化`), 0 fixed-bit compression leftovers, 0 host paths.
-3. Repository root preserves the clean `v1.0` layout (no root `history/` or stray dirs),
-   `formal/scripts/check_architecture.py` exits 0, and `refs/salvage/wen3-pre-retirement-20261210`
-   exists in git.
+3. Repository root preserves the clean `v1.0` layout (tracked root entries strictly within
+   `ALLOWED_ROOT_ENTRIES`, including `.ignore`-isolated root `history/` with `history/.ignore`
+   present), `formal/scripts/check_architecture.py` exits 0, and
+   `refs/salvage/wen3-pre-retirement-20261210` exists in git.
 4. Backward-compatible anchors `wen/web/dist/daoli_kernel_wasm.wasm` and
    `wen/web/living_workbench.mjs` remain intact.
 """
@@ -47,6 +48,7 @@ ALLOWED_ROOT_ENTRIES = frozenset({
     "docs",
     "empirical",
     "formal",
+    "history",
     "mirror",
     "wen",
 })
@@ -121,7 +123,8 @@ def main() -> int:
     for bad in FORBIDDEN_PATH_SNIPPETS:
         require(bad not in self_text, f"Host path {bad!r} leaked in verify_m6_zero_western_gate.py")
 
-    # 1. Verify git-tracked repository root stays clean (no root history/ or extra top-level entries)
+    # 1. Verify git-tracked repository root stays clean (no unlisted top-level entries;
+    #    root history/ is permitted when context-isolated by history/.ignore)
     ls_tree = subprocess.run(
         ["git", "-C", str(repo_root), "ls-tree", "--name-only", "HEAD"],
         capture_output=True,
@@ -132,7 +135,25 @@ def main() -> int:
     tracked_root_names = {line.strip() for line in ls_tree.stdout.splitlines() if line.strip()}
     unexpected_root = sorted(tracked_root_names - ALLOWED_ROOT_ENTRIES)
     require(not unexpected_root, f"Unexpected repository root entries: {unexpected_root}")
-    require(not (repo_root / "history").exists(), "Forbidden root-level history/ directory exists")
+    history_dir = repo_root / "history"
+    if history_dir.exists() or history_dir.is_symlink():
+        require(
+            history_dir.is_dir() and not history_dir.is_symlink(),
+            "Root history/ must be a non-symlink directory",
+        )
+        history_ignore = history_dir / ".ignore"
+        require(
+            history_ignore.is_file() and not history_ignore.is_symlink(),
+            "Root history/ directory requires non-symlink history/.ignore",
+        )
+        ignore_lines = [
+            line.strip()
+            for line in history_ignore.read_text(encoding="utf-8").splitlines()
+        ]
+        require(
+            ignore_lines == ["*"],
+            "history/.ignore must contain exactly '*' for search isolation",
+        )
 
     # 2. Verify all 8 legacy Wen 3.0 dirs retired into wen/history/wen3-archive/
     archive_dir = wen_dir / "history" / "wen3-archive"

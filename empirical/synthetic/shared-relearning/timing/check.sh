@@ -7,7 +7,7 @@ case "$*" in
 esac
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../../../.." && pwd)
-source_tree="$root/docs/design/direction-review/shared-reserve"
+source_tree="$here/fixtures"
 tmp=$(mktemp -d)
 trap 'rm -r -- "$tmp"' EXIT
 cd "$root"

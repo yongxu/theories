@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from assess import HERE, SEEDS, load_tapes, require, assess
 
-sys.path.insert(0,str(HERE.parents[3]/"docs/design/direction-review/shared-reserve"))
+sys.path.insert(0, str(HERE / "fixtures"))
 import replay as shared
 
 C, F = 3300000, 720000

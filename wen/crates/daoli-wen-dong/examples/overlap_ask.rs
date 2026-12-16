@@ -7,12 +7,8 @@ use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Store, Wall};
 
 const LOGIC: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
-const JOBS: &str = include_str!(
-    "../../../../docs/design/direction-review/encounter-reference/two-jobs/overlap.wenz"
-);
-const FALLBACK: &str = include_str!(
-    "../../../../docs/design/direction-review/encounter-reference/two-jobs/entry/fallback.wenz"
-);
+const JOBS: &str = include_str!("fixtures/two-jobs/overlap.wenz");
+const FALLBACK: &str = include_str!("fixtures/two-jobs/entry/fallback.wenz");
 
 fn main() {
     let mut store = Store::new(WenLiLaw);

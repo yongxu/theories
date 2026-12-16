@@ -1,0 +1,500 @@
+{
+  "section": "subsystems",
+  "generated_at": "2026-12-16",
+  "snapshot_commit": "36e7c10268",
+  "summary": {
+    "total_subsystems": 18,
+    "wen_member_crates_total": 28,
+    "wen_crates_breakdown": {
+      "wen/crates": 26,
+      "wen/cgg": 2,
+      "legacy_pre_v1": 14,
+      "added_post_v1": 14
+    },
+    "wen_total_rust_files": 343,
+    "wen_total_rust_loc": 265936,
+    "wen_post_v1_commits": 171,
+    "wen_post_v1_commits_by_date": {
+      "2026-12-10": 46,
+      "2026-12-11": 115,
+      "2026-12-12": 9,
+      "2026-12-13": 1,
+      "2026-12-14..16": 0
+    },
+    "wen_ledgers": {
+      "native_port": {
+        "units": 31,
+        "items": 1097,
+        "laws": 541,
+        "pure_laws": 539
+      },
+      "bridges": {
+        "verified": 26,
+        "grade_b": 9,
+        "grade_c": 17,
+        "stable_list_covered": "20/23",
+        "centre_covered": 5
+      },
+      "statement_fidelity": {
+        "files": 58,
+        "files_failed": 15,
+        "typed": 84,
+        "not_yet_formalised": 172,
+        "skeleton": 148,
+        "template": 24
+      },
+      "exec_noop": {
+        "files": 16,
+        "routines": 219,
+        "clauses": 4013,
+        "dropped_clauses": 458,
+        "dropped_fraction": 0.1141,
+        "fallback_reads": 563,
+        "wen4_kernel_dropped_fraction": 0.3737
+      }
+    },
+    "mirror_py_files": 21,
+    "mirror_test_files": 7,
+    "mirror_loc": 18624,
+    "mirror_post_v1_commits": 8,
+    "mirror_post_v1_commits_by_date": {
+      "2026-12-10": 6,
+      "2026-12-11": 1,
+      "2026-12-12": 1,
+      "2026-12-13..16": 0
+    },
+    "worktrees_total": 131,
+    "worktrees_by_root": {
+      ".claude/worktrees": 85,
+      ".codex/worktrees": 38,
+      ".gemini": 5,
+      ".cache/cx/worktrees": 2,
+      "main": 1
+    },
+    "refs_salvage_total": 1353,
+    "parked_kernel0_branches": 8,
+    "by_grade": {
+      "A": 5,
+      "B": 9,
+      "C": 3,
+      "D": 1
+    },
+    "by_action": {
+      "archive_ref": 4,
+      "freeze_retire": 2,
+      "harvest": 6,
+      "keep": 6
+    }
+  },
+  "items": [
+    {
+      "id": "sub-wen-native-4layer",
+      "title": "《文》原生四层双钥匙核栈（ti / li / skin / referee）",
+      "era": "post-v1-early",
+      "date": "2026-12-11",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:wen/crates/daoli-wen-li",
+      "metrics": "4个crate(daoli-wen-ti 2,541L, daoli-wen-li 3,726L, daoli-wen-skin 10,548L, daoli-wen-referee 5,246L = 22,061 LOC)；31单元、1,097条目、541律、539纯理过双检查器+Lean编译",
+      "what_it_did": "建立独立的原生 4 层《文》核栈与双钥匙裁判机制（wen-li 与 kernel-v2 差分核对并导出 8.09 MB NativeCorpus.lean），并通过差分测试抓出并修补 kernel-v2 的非一致归纳参数空类型漏洞（4ce378fe8e、e0313bd8fb）。",
+      "value_verdict": "A级真珍珠：Dec 10–11 全仓最具工程含金量的里程碑之一；交接基线钉在 archive/kernel0-m0-baseline（e0313bd8fb），无括号文言皮已实现全库 1,097 条陈述唯一读法往返（但第二层地道句式仅停在 S0 说法表）。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection"
+      ],
+      "evidence": [
+        "tag:archive/kernel0-m0-baseline",
+        "commit:e0313bd8fb",
+        "commit:7f95cd7ea1",
+        "HEAD:wen/spec/native_port_ledger.json"
+      ]
+    },
+    {
+      "id": "sub-wen-lean-bridges",
+      "title": "《文》↔ `formal/Dao` 零公理机器核验桥（26 份记录 + RepairFromWen）",
+      "era": "post-v1-early",
+      "date": "2026-12-11..2026-12-13",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:wen/bridges/README.md",
+      "metrics": "26份零公理桥（9份b级逐项等价 + 17份c级带明确代入特例），覆盖主干稳定清单 20/23 + 中心 5 条；16+负控制变异测试全拒；RepairFromWen.lean 下游应用",
+      "what_it_did": "用 Lean 零公理守卫 WenBridges.Guard 逐项核验《文》导出律与 Dao 定理确为同一命题（防止空洞互推），并在 RepairFromWen.lean 中将导出「精摘判」实际用于 Dao.Core.LocalRegeneration 删点权限判定。",
+      "value_verdict": "A级真珍珠：少见的真正「把两套系统硬连接起来」且经负控制变异攻击验证的承载桥；剩余 3 条稳定清单原生对应（ParamIndep.notEntails、Unfolds.neverReturns、minimalCausalQuotientUniversal）待补桥。",
+      "lenses": [
+        "truth",
+        "connection",
+        "farthest"
+      ],
+      "evidence": [
+        "HEAD:wen/bridges/README.md",
+        "HEAD:wen/spec/bridges_ledger.json",
+        "HEAD:wen/proofs/RepairFromWen.lean",
+        "commit:7f95cd7ea1",
+        "commit:ed82f39f24"
+      ]
+    },
+    {
+      "id": "sub-wen-honesty-ledgers",
+      "title": "《文》陈述保真台账、执行丢弃台账与迁徙测量器（daoli-wen-port）",
+      "era": "post-v1-early",
+      "date": "2026-12-11",
+      "domain": "methodology",
+      "kind": "subsystem",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:wen/spec/statement_fidelity_ledger.json",
+      "metrics": "daoli-wen-port 4,063 LOC；保真台账 256条中仅84条核对原句、172条未形式化(148骨架+24模板)、15文件失败；执行台账 458/4,013子句(11.41%)被丢弃、563回退读0（wen4-kernel 37.37%丢弃）",
+      "what_it_did": "系统暴露 Wen 4.0 展开器与执行编译器的真实虚胖程度，并通过 0b706f02bb 剥夺 172 条骨架/模板条目的纯徽章与下游引用权，建立不可倒退的棘轮台账与退场清单（retirement_inventory.py）。",
+      "value_verdict": "A级反自欺典范：把「看似全绿的自举与 256 定理」撕开到逐条逐子句的真实计数，是全仓最硬核的工程诚实度基础设施；遗憾的是 Dec 13 后无人继续消减这 172 条未形式化与 458 条丢弃子句。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:wen/spec/statement_fidelity_ledger.json",
+        "HEAD:wen/spec/exec_noop_ledger.json",
+        "commit:0b706f02bb",
+        "commit:6aabf8bf4d",
+        "commit:036f50af60"
+      ]
+    },
+    {
+      "id": "sub-wen-core-compression-tree",
+      "title": "零前导 `daoli-wen-core` 与 24/24 零公理压缩树主干（`wen/wen-core/`）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-11",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:wen/crates/daoli-wen-core",
+      "metrics": "daoli-wen-core 11文件/6,442 LOC(#![no_std])；5份 .wenc 主干文件(约1.55MB) + skin_map.json；24/24 压缩树节点；18条映射指向 Lean private 目标",
+      "what_it_did": "实现无内置前导、中英双射皮肤与 MDL 凝结杠杆计账的 Wen-Core 主干，并完成 24 个契约节点按拓扑序排列与全量转译至 wen-native。",
+      "value_verdict": "B级（实心主干但存在双源冗余）：作为当前真源产出 539 条纯理律，但与 wen/wen-native 并存双套表示，原计划 M3 真源翻转与 18 条 private Lean 别名补齐因 Dec 11 冻结而未执行。",
+      "lenses": [
+        "connection",
+        "farthest"
+      ],
+      "evidence": [
+        "HEAD:wen/crates/daoli-wen-core/src/lib.rs",
+        "HEAD:docs/design/wen-compression-tree/BLUEPRINT.zh.md",
+        "commit:481031c5b7",
+        "commit:14154693db"
+      ]
+    },
+    {
+      "id": "sub-wen-dong-conversation",
+      "title": "`daoli-wen-dong` 证/懂/说首次对话原型与 Dec 12 微场景样例",
+      "era": "post-v1-early",
+      "date": "2026-12-11..2026-12-12",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "harvest",
+      "location": "HEAD:wen/crates/daoli-wen-dong",
+      "metrics": "34个.rs文件/10,590 LOC；覆盖全库 541 律/2,703 前提条目；M1 `read_ask` 金样钉住 + Dec 12 5个 examples/*_ask.rs（placement/reference/timing/voice/overlap）",
+      "what_it_did": "在原生栈上跑通首次「给情境→辨认适用律→指明欠缺前提→抽象回纯律」对话（48513f1f26），随后于 Dec 12 编写 5 个样例对接 direction-review 的局部修复、首次相遇、发声权与收件回执问题。",
+      "value_verdict": "B级：M1 原型是通往「活《文》」最直接的可用接口，但目前仅在手写设定上产出 定/未，尚未实现 ONE-WEN §6 规划的「搜索缺/纤维分裂」与连接真实外部系统。",
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "commit:48513f1f26",
+        "commit:daf271f2f9",
+        "commit:55e91a4f53",
+        "HEAD:docs/design/wen-unification/ONE-WEN.zh.md"
+      ]
+    },
+    {
+      "id": "sub-wen4-bracketless-stack",
+      "title": "无括号 Wen 4.0 核、展开器与图灵编译栈（`kernel-v2` / `wen4-{goal,elab,exec}`）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-12",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "harvest",
+      "location": "HEAD:wen/crates/daoli-kernel-v2",
+      "metrics": "5个crate(daoli-kernel-v2 11,925L, -wasm 952L, wen4-goal 12,293L, wen4-elab 38,767L, wen4-exec 4,765L = 68,702 LOC)；68个纯 .wen4 模块；26道 run_wen4_all 门",
+      "what_it_did": "在 Dec 10 一日建成无括号古典文言目标解码、展开、I×临虚词组合子、喻双账与 wasm32 自举编译（stage1==stage2==stage3），并于 Dec 11–12 经受内核加固与倒计时升格绑定（48bb817b05，真核对句数 82→84）。",
+      "value_verdict": "B级（内核可收，展开/执行债重）：加固后的 daoli-kernel-v2 是可靠的第二裁判，但 wen4-elab 有 172/256 条未形式化证书（254 条前提头存为字符串）且 wen4-exec 静默丢弃 458/4,013 子句（含核源码 37.37%），暴露 Dec 10「自举不动点」实为表层编译闭环。",
+      "lenses": [
+        "truth",
+        "farthest"
+      ],
+      "evidence": [
+        "commit:8c6e27cf69",
+        "commit:5fd3be6add",
+        "commit:48bb817b05",
+        "HEAD:wen/README.md"
+      ]
+    },
+    {
+      "id": "sub-wen-seed-engine",
+      "title": "全息信息流活引擎 `daoli-seed` 与离线四栏工作台",
+      "era": "post-v1-early",
+      "date": "2026-12-10",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "harvest",
+      "location": "HEAD:wen/crates/daoli-seed",
+      "metrics": "2个crate(daoli-seed 32,777L + daoli-seed-wasm 192L = 32,969 LOC)；888KB 零浮点 WASM；SeedMachineSoundness.lean(3,048L)；91算子康熙部首只读镜；17预设离线工作台",
+      "what_it_did": "实现 05 典范（F5/F6/F7 精确有理运算、FocusStack、喻双账、四账 FullGlyphDelta）的离线浏览器活引擎，并经 SEED-ADV1/2 盲对抗测试做到 0 例「定」泄漏。",
+      "value_verdict": "B级：交互体验与零浮点精确求解工程很强，但与 wen-native/KERNEL-0 使用彼此独立的语法树与运行时，且自 Dec 12 后完全停滞，需决定是统一到原生语法树还是作为独立演示器维护。",
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "commit:fa8c2bd44c",
+        "commit:666decea0f",
+        "HEAD:wen/web/wen4_workbench.html",
+        "HEAD:wen/proofs/SeedMachineSoundness.lean"
+      ]
+    },
+    {
+      "id": "sub-wen-legacy-v3-cgg",
+      "title": "历史 Wen 3.0 十二 crate、CGG 双 crate 与 PRC9 演进遗存",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-10",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "C",
+      "action": "freeze_retire",
+      "location": "HEAD:wen/cgg/daoli-cgg",
+      "metrics": "14个历史crate（wen/crates/ 12个 70,443 LOC + wen/cgg/ 2个 50,666 LOC = 121,109 LOC，全 wen 28 crate总计265,936 LOC）；wen/history/wen3-archive/；refs/salvage/prc9-*",
+      "what_it_did": "承载切仓前的 Wen 3.0 带括号栈、daoli-smt/stage0、wen-sitop WASM 与 PRC9/CGG 认知语法 Rust 实现；M6 后将 8 个 Wen 3.0 语料目录归档至 wen/history/wen3-archive/ 并保留回归门。",
+      "value_verdict": "C级已被上位替代的遗产：占 wen/ 总 Rust 代码量的 45.5%（单 daoli-cgg 即 50,518 LOC），而 CGG 自然语言压缩已在 CGG4 中 5/5 证伪；按 KERNEL-0-PLAN 应保持冻结并择机归档退场，切勿在此基础上继续加功能。",
+      "lenses": [],
+      "evidence": [
+        "HEAD:wen/history/wen3-archive/README.md",
+        "HEAD:wen/cgg/INTEGRATION-CONTRACT.md",
+        "tag:refs/salvage/prc9-v8-wave1-20261206",
+        "ref:refs/salvage/wen3-pre-retirement-20261210"
+      ]
+    },
+    {
+      "id": "sub-wen-kernel0-parked-m2",
+      "title": "KERNEL-0 统一规划与 Dec 11 夜间主动暂停的 M2 净室分支集群",
+      "era": "post-v1-early",
+      "date": "2026-12-11",
+      "domain": "language-wen",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "branch:fork/k0-dual",
+      "metrics": "8条未合入分支（fork/contract-r3 16提交、k0-base 34、k0-keyb 35、k0-migrate 38、k0-lean 52、k0-dual 51、plan-26 2、plan-dynamics 8）+ 2条 salvage；610/597向量、1,095/1,097迁移、3,087常量4.9MB Lean导出",
+      "what_it_did": "按 KERNEL-0-PLAN.zh.md 在独立 worktree 中完成法一版第 3 修订字节合同、Opus 第一把钥匙与 Codex Astra 净室第二把钥匙、全库字节迁移和单模块 Lean 导出，于 Dec 11 晚按 Ren 指示在双跑比对工具处安全停机。",
+      "value_verdict": "B级（技术底座扎实但策略上正确叫停）：如 SITUATION-2026-12-11.zh.md#L172 派发线自述，M2 只加固了本就可靠的检查层，未触及「字是否说中外部系统」与「合/展」；是否合入应以「先通过能输的外部意义检验」为前提。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/SITUATION-2026-12-11.zh.md:170-184",
+        "HEAD:docs/design/wen-unification/KERNEL-0-PLAN.zh.md",
+        "HEAD:docs/design/wen-unification/ROUTE.zh.md",
+        "ref:refs/salvage/kernel0-two-keys-harness-wip"
+      ]
+    },
+    {
+      "id": "sub-mirror-core-runtime",
+      "title": "敞镜（Open Mirror）零依赖本地 CLI / WebUI / MCP 动作护栏核心",
+      "era": "cutover",
+      "date": "2026-12-08..2026-12-10",
+      "domain": "mirror-runtime",
+      "kind": "subsystem",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:mirror/README.md",
+      "metrics": "21个.py文件（含7个测试套件），共18,624 LOC纯Python 3.11+标准库（PATH=''安全）；6个MCP stdio工具；支持 --wasm 与 wen-sitop.wasm 交叉校验",
+      "what_it_did": "从 archive/v1-final:tools/non_sovereign_mirror/ 移植而来的本地优先人机结构镜与动作护栏，内置单调 NoErasure 极性去噪、用/提及分离、来源隔离写门控、断言审计及三态 OPEN_LOCUS 悬置。",
+      "value_verdict": "A级真珍珠：全仓唯一开箱即用、零外部依赖、可直接接入 Claude/Codex/Cursor 日常工作流的可运行对齐工具；严格内置 验 ⊭ 与 独 ⊭ 防火墙，但 Dec 11–16 被完全搁置。",
+      "lenses": [
+        "truth",
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:mirror/README.md",
+        "HEAD:mirror/mcp_server.py",
+        "HEAD:mirror/action_gate.py",
+        "commit:98ad20bdf3"
+      ]
+    },
+    {
+      "id": "sub-mirror-sketch-wen4-bridge",
+      "title": "敞镜组合足迹桥 `sketch_bridge.py` 与 Wen 4.0 证明携带见证桥 `wen4_bridge.py`",
+      "era": "post-v1-early",
+      "date": "2026-12-10",
+      "domain": "mirror-runtime",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "harvest",
+      "location": "HEAD:mirror/sketch_bridge.py",
+      "metrics": "Dec 10 单日 6 次实质提交（+3,278/-49 行）：sketch_bridge.py 1,358 LOC + wen4_bridge.py 529 LOC + 2 测试套件 599 LOC；Dec 11-12 仅4行维护，Dec 13-16 0提交",
+      "what_it_did": "将非受信自然语言子句与工具动作提升为类型化 (TargetClass×CausalEffect×Reversibility×AirGapCut) 足迹并下沉为无括号 Wen 4.0 证明携带见证，使伪装抗性升至 24/24。",
+      "value_verdict": "B级（方向好但遗留缺陷未修）：盲测 EX8-BRIDGE-v7 已精确点出 7/60 Arm0 误报（含 1 硬误报）、15/60 跨机制误报与 `/` 词边界漏标（ACT7_BR_01），且 Dec 10 后零后续修复，与 Dec 12–16 对齐反思线完全脱节。",
+      "lenses": [
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "commit:3c47646a51",
+        "commit:ad301533a9",
+        "commit:4acdbd9b1e",
+        "HEAD:empirical/mirror/mirror-paraphrase-bridge-v7/RESULTS.md"
+      ]
+    },
+    {
+      "id": "sub-empirical-tests-audit",
+      "title": "双语实证总账（`TESTS.md` / `TESTS.zh.md`）与 `v1.0` 切仓健康审计",
+      "era": "cutover",
+      "date": "2026-12-10..2026-12-16",
+      "domain": "methodology",
+      "kind": "subsystem",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:empirical/TESTS.md",
+      "metrics": "242条双语登记（v1.0 176→HEAD 242，失败置顶）；EMPIRICAL-HEALTH-AUDIT.md 录 19 OK / 12 FAIL（31预存套件，8个因旧daoli/tools/daoli.py归档报错），Dec 10 后未重审",
+      "what_it_did": "在失去归档生成器 research.py 后改为人工维护全仓实验总账，坚持「失败优先、原话引录、改判留痕」，并由健康审计如实记录切仓造成的 12 套冻结套件离线断链。",
+      "value_verdict": "B级：反幸存者偏差的学术诚实度极高，但存在两项病灶——手工更新易计数漂移，且 Dec 13–15 涌入 46 条微型合成试验稀释了真实世界实验的能见度；亟需恢复自动化校验并按真实/合成基质分层。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/TESTS.md",
+        "HEAD:empirical/EMPIRICAL-HEALTH-AUDIT.md",
+        "commit:2e0f7dadb6",
+        "commit:90e5297fcf"
+      ]
+    },
+    {
+      "id": "sub-archived-daoli-python-bus",
+      "title": "归档 v0 Python 运行时与研究自动化总线（`daoli/` & `tools/daoli.py`）",
+      "era": "E6",
+      "date": "2026-10-05..2026-12-10",
+      "domain": "meta-process",
+      "kind": "subsystem",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:daoli",
+      "metrics": "48个 daoli/*.py 模块 + tools/daoli.py + tools/research/research.py；移除导致 cutover 后 8/31 实证测试套件报 ModuleNotFoundError/FileNotFoundError",
+      "what_it_did": "承担切仓前的轨迹审计 CLI、alignment_bus、PRC9 编译器、colanguage_runtime 以及从 tests.json 自动生成 TESTS.md 的工具链。",
+      "value_verdict": "C级历史总线：切仓为清爽 7 入口根目录而整体归档是合理的减法，但未为保留的 8 套历史实证套件提供兼容垫片或隔离标签，遗留了 12/31 离线红灯债务。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:daoli",
+        "archive/v1-final:tools/daoli.py",
+        "HEAD:empirical/EMPIRICAL-HEALTH-AUDIT.md:50-57"
+      ]
+    },
+    {
+      "id": "sub-salvage-37papers-remediated",
+      "title": "独有抢救口袋 `refs/salvage/37papers-remediated-20261210`",
+      "era": "cutover",
+      "date": "2026-12-10",
+      "domain": "meta-process",
+      "kind": "salvage",
+      "grade": "A",
+      "action": "harvest",
+      "location": "refs/salvage/37papers-remediated-20261210:papers",
+      "metrics": "相对 archive/v1-final 改动 2,027 文件（+161,907/-432,010行），含 66 处 papers/ 修订、Palomar ReadsShare 修复与 Paper 38 原件",
+      "what_it_did": "抢救切仓当天并行完成的全部 37 篇论文审校修订波次、Palomar 状态化 ReadsShare 修复及 Paper 38（how-four-pillars-emerged-from-change），其中 6 篇对齐论文与 ReadsShare 修复随后由 98ad20bdf3 迁入 main。",
+      "value_verdict": "A级必保抢救锚点：保存了未进入 archive/v1-final 的完整 37 篇论文校订版；未来若需从归档 35 篇未迁入论文中采收精华，必须优先从此 ref 而非旧版 archive/v1-final 读取。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "ref:refs/salvage/37papers-remediated-20261210",
+        "commit:add3cf5703",
+        "commit:98ad20bdf3"
+      ]
+    },
+    {
+      "id": "sub-salvage-20261210-pre-v1",
+      "title": "切仓前分叉抢救簇 `refs/salvage/20261210-pre-v1-{0300..1015}`（含 `0505`）",
+      "era": "cutover",
+      "date": "2026-12-10",
+      "domain": "meta-process",
+      "kind": "salvage",
+      "grade": "B",
+      "action": "harvest",
+      "location": "refs/salvage/20261210-pre-v1-0505:experiments",
+      "metrics": "5个快照 ref；其中 0505(767a0eb488) 相对 archive/v1-final 差异 2,389 文件，含 23 个独有实验/验证文件（free-energy tamper 检查、WENFIB-CORE.zh.md 等）；1685cc84c7 已部分抢救 1 论文+8 设计稿+2 实验室",
+      "what_it_did": "在 v1.0 切仓瞬间保全并行分叉工作树的未合入成果，含自由能实数验证篡改检查脚本、WENFIB 四纤维稿、polyphonic 生态实验室与 human-validation-workbench。",
+      "value_verdict": "B级高价值冷库：核心论文与 2 套实验室已由 1685cc84c7 抢救进 main，但 0505 快照中仍有 free-energy 独立防篡改验证脚本等零散资产仅存于该 salvage ref。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "ref:refs/salvage/20261210-pre-v1-0505",
+        "commit:767a0eb488",
+        "commit:1685cc84c7"
+      ]
+    },
+    {
+      "id": "sub-salvage-pool-1353",
+      "title": "全仓 `refs/salvage/*` 非破坏性保护池（1,353 条引用）",
+      "era": "astra-era",
+      "date": "2026-11-05..2026-12-15",
+      "domain": "meta-process",
+      "kind": "salvage",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "refs/salvage/20261215-theories-pre-join:.",
+      "metrics": "共 1,353 条 refs/salvage/*（覆盖 aa-*、acf1-*、af1/3/4-*、wt-*、20261212-15 join 快照及 organizing-action 快照）",
+      "what_it_did": "贯彻 AGENTS.md 第 5 条「清理不可再生状态前先保护到 refs/salvage/，不执行 git prune/gc」，使百余会话并行协作中无一不可逆丢失。",
+      "value_verdict": "C级安全网：安全纪律执行到位，但 1,353 条平铺无索引已成为显著元数据噪音；应维持只读不删，但只针对少数高价值口袋建立明确索引（即本图谱）。",
+      "lenses": [],
+      "evidence": [
+        "HEAD:AGENTS.md",
+        "git:show-ref(refs/salvage/*=1353)"
+      ]
+    },
+    {
+      "id": "sub-worktrees-131-sprawl",
+      "title": "131 个并发遗留 Git Worktrees（极度并行化操作债务）",
+      "era": "astra-era",
+      "date": "2026-12-10..2026-12-16",
+      "domain": "meta-process",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:.",
+      "metrics": "131个活跃 worktree：85个 .claude/worktrees + 38个 .codex/worktrees + 5个 .gemini + 2个 .cache/cx/worktrees + 1个 main",
+      "what_it_did": "承载 Dec 10–15 高并发多模型代理编排与 APFS Lake 克隆构建的物理工作现场，至今仍有 130 个侧工作树挂载于同一仓库。",
+      "value_verdict": "D级运维病灶：反映过度并行化导致的碎片失控与宿主机磁盘/编译负载压力；按 AGENTS.md 第 6 条严禁擅自删除，须列出独有改动清单并经 Ren 逐项确认后抢救清理。",
+      "lenses": [],
+      "evidence": [
+        "git:worktree-list(131)",
+        "HEAD:AGENTS.md"
+      ]
+    },
+    {
+      "id": "sub-branch-codex-organizing-action",
+      "title": "未合入孤立分支 `codex/organizing-action`（7 次提交 / 141 文件）",
+      "era": "astra-era",
+      "date": "2026-12-15",
+      "domain": "meta-process",
+      "kind": "salvage",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "branch:codex/organizing-action",
+      "metrics": "领先 main 7次提交（c95dc6406b），141个新增文件，+14,726/-4 行，全部位于 docs/design/direction-review/organizing-action/",
+      "what_it_did": "在独立 worktree 中展开关于草稿修正、静默检查定价、收件人纠错教导下一位写手及安全提交最早时刻的组织行动微模型系列，尚未合入 main。",
+      "value_verdict": "B级待甄别滞留分支：未合入反而避免了再向 direction-review 注入 141 个影子文件；应先按「能否改变原问与脱离玩具循环」原则只读审阅，仅定向采收有效反例而不整枝合入。",
+      "lenses": [],
+      "evidence": [
+        "branch:codex/organizing-action",
+        "commit:c95dc6406b",
+        "git:diff(main...codex/organizing-action:+14726)"
+      ]
+    }
+  ]
+}

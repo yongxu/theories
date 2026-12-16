@@ -1,0 +1,17 @@
+{
+  "id": "paper16",
+  "series_number": 16,
+  "title": "Multi-Observer No-Go Theorems Inside One Causal Flow: Local Friendliness, the Decoherence–Broadcastability Phase Bridge, and Frauchiger–Renner",
+  "language": "en",
+  "row": "CFP4",
+  "status": "on_main",
+  "directory": "papers/multi-observer-local-friendliness",
+  "manuscripts": [
+    "papers/multi-observer-local-friendliness/paper-en.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/multi-observer-local-friendliness/citations.json",
+  "verifier": "papers/multi-observer-local-friendliness/verify_citations.py",
+  "notes": "Upgrades single-observer operational underdetermination (Paper 11) to physical multi-observer no-go constraints inside one unitary causal flow via Lean 4 package MultiObserverNoGo (4 modules, 105 authored theorems, 30/30 HeadlineContracts, 21/21 tamper controls, std 3 axioms): 1-friend & 2-friend Extended Wigner's Friend Local Friendliness (AOE + LocalAgency strictly weaker than Bell), exact Wigner–decoherence–Englert broadcastability phase bridge (D >= sqrt(2*sqrt(2)-2)), and 4-qubit Frauchiger–Renner Hardy-isometric memory circuit with non-vacuous perspectival witness and Firewalls 1–2.",
+  "core_topics": "单一因果流内的多内部观察者 No-Go 定理（`MultiObserverNoGo` `105` 条定理、`21/21` 篡改对照）：扩展维格纳朋友局域友好性（`AOE+LA` 严格弱于 Bell）、退相干—Englert 广播度相变桥与 4 量子比特 Frauchiger–Renner 视角模型"
+}

@@ -1,0 +1,49 @@
+# Raw Historical Archive (`archive/v1-final` & `refs/salvage/*`)
+
+While [`history/pieces/`](pieces/MANIFEST.json) unpacks ~23 MB of curated, sanitized A/B source code, papers, and empirical reports directly onto `HEAD`, the full **~3.5 GB** raw process archive remains safely untouched in local Git read-only refs — preserving complete historical provenance without bloating the working tree or leaking private transcripts, raw logs, or binaries.
+
+---
+
+## 1. Primary Read-Only Git Refs
+
+| Ref | Resolved Commit SHA | Contents & Role |
+|---|---|---|
+| `archive/v1-final` | `51a1415c6735e7d335ae750331a5ea5ef3d6c4eb` (tag `cfd56a1796`) | Complete pre-cutover repository snapshot (`49,176` files / `3.95 GB`, `2026-12-10 02:17 +07:00`): 139 peripheral Lean packages, 225 experiment directories, `_process/`, `sources/`, `theories/`, `papers/`, `palomar/`, `daoli/`, `daoli-wasm/`. |
+| `refs/salvage/37papers-remediated-20261210` | `add3cf57031f123d5ecee649e2e5015c8c825e55` | Post-FRZ1 remediated 37-paper collection + repaired `palomar/Challenge.lean` (`DE-01` fix; notably `P15` differs meaningfully from `archive/v1-final`). |
+| `refs/salvage/*` | *(1,350+ salvage refs)* | Protected snapshots of pre-cutover worktrees, `KERNEL-0` M2 dual-kernel staging (`fork/k0-*`), and intermediate wave handoffs. Never run `git prune`, `git gc --prune`, or `git clean`. |
+
+---
+
+## 2. What Stays in Raw Git Archive (Intentionally Excluded from `history/pieces/`)
+
+To keep `history/` lightweight, clean, zero-binary, and privacy-safe, the following categories remain exclusively in the raw Git refs and are **never** unpacked into `history/pieces/`:
+
+1. **Private conversations & personal memory logs**: `sources/12-claude-ai-chats/`, `sources/13-claude-memories/`, `sources/18-friend-conversations/`, `experiments/guardian-anarchy/`, and any derived corpus files embedding excerpts from them:
+   - Specifically excluded from `cgg-empirical-falsification` (recorded in [`pieces/MANIFEST.json`](pieces/MANIFEST.json)): `bf1_nl_corpus.json`, `bf1_nl_results.json`, and `bf1_blind_backtranslation_results.json` (which embed 18 passages excerpted from `sources/18-friend-conversations/` and `sources/12-claude-ai-chats/`).
+2. **Raw LLM & experiment execution logs**: All 46 raw transcript logs under `experiments/cgg-empirical-falsification/logs/`, plus `_process/` workboards, session transcripts, and `-checks/` build logs.
+3. **Binaries, PDFs, images, and `.pages` bundles**:
+   - Specifically excluded from `papers/multilevel-optimal-codes`: `paper6-universal-grammar-of-multilevel-codes.pdf` (6,205 B), plus all `.pdf`, `.jpg`, `.png`, `.pages`, `.wasm`, `.olean`, and model-weight artifacts in `archive/v1-final`.
+4. **C/D-grade archived packages & superseded prototypes**: Peripheral packages and synthetic suites graded `C` or `D` in [`archaeology/data/atlas.json`](archaeology/data/atlas.json) (e.g. `LoopUnificationAndNucleation`, `GoalFormationRevision`, `living-mind-map`, `scale-irreducibility-lab`).
+
+---
+
+## 3. Read-Only Inspection Commands
+
+Use standard read-only Git plumbing whenever you need to verify an original unmodified blob or inspect something left in the raw archive:
+
+```bash
+# List top-level archive directories
+git ls-tree --name-only archive/v1-final
+
+# Inspect a specific archived file verbatim (original unsanitized blob)
+git show archive/v1-final:theories/LINEAGE.md
+
+# Compare a remediated salvage file against archive/v1-final
+git diff archive/v1-final refs/salvage/37papers-remediated-20261210 -- \
+  papers/compositional-alignment-formal-answer-and-five-walls/
+
+# Verify an original blob SHA recorded in history/pieces/MANIFEST.json
+git cat-file -p <orig_blob_sha>
+```
+
+Never extract private directories (`sources/12-claude-ai-chats/`, `13-claude-memories/`, `18-friend-conversations/`, `experiments/guardian-anarchy/`) into tracked paths on `HEAD`.

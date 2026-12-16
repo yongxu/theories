@@ -2,7 +2,7 @@
 
 [预先约定](PLAN.zh.md) · [估价和提议](policy.py) · [执行](testbed.py) · [判分](decide.py) · [结论](score.json) · [原账](ledger.jsonl.gz) · [复核](verify_questions.py)
 
-64 对新起点。先验中来信、反话、零各占三分之一，条件均值按来信预测的 0.8 倍计算。只按当前能交出的指令估价。对设置 u 的一次读数 y 会把目标 v 的后验预测移到 (32/75)yuv。若只能交 v、−v、0，移动还不足以让人放弃零。即使读数能改变看法，按这个规则也舍不得买。允许再问一次，或者允许给出一半的判断，第一问才可能有用。[两问上界](../../../../docs/design/direction-review/inquiry-inheritance/TwoQuestions.lean)和[半幅界](../../../../docs/design/direction-review/inquiry-inheritance/HalfWord.lean)写清理想设置及条件。
+64 对新起点。先验中来信、反话、零各占三分之一，条件均值按来信预测的 0.8 倍计算。只按当前能交出的指令估价。对设置 u 的一次读数 y 会把目标 v 的后验预测移到 (32/75)yuv。若只能交 v、−v、0，移动还不足以让人放弃零。即使读数能改变看法，按这个规则也舍不得买。允许再问一次，或者允许给出一半的判断，第一问才可能有用。[两问上界](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/TwoQuestions.lean)和[半幅界](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/HalfWord.lean)写清理想设置及条件。
 
 | 在原关系保持时 | D 付费买过标签的对数 | F 全体质量 |
 |---|---:|---:|

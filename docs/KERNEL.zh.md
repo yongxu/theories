@@ -2,9 +2,9 @@
 
 <a id="形式数学最小核最小双核与建设性综合层"></a>
 
-[English](KERNEL.md) · [首页](../README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [检验](../empirical/TESTS.zh.md)
+[English](KERNEL.md) · [首页](../README.md) · [全景总览](README.md) · **形式数学核** · [形式主干总图](../formal/README.md) · [对齐总账](LOOP.md) · [历史组件](../history/README.md) · [检验](../empirical/TESTS.zh.md)
 
-*四柱沿用作定理索引。当前问题与具体构造见[研究入口](design/direction-review/README.md)。从[原来可做的事是否还做得到](design/direction-review/continuation/README.zh.md#core)读起，或沿[同一段相遇](design/direction-review/continuation/README.zh.md#encounter)看局部信号怎样参与下一次变化。*
+*四柱沿用作定理索引。现行全景导航与对齐核验见 [`docs/README.md`](README.md) 与 [`docs/LOOP.md`](LOOP.md)；`2026-12-12–16` 冻结探索档案见 [`history/explorations/direction-review-20261216/README.md`](../history/explorations/direction-review-20261216/README.md)（可从[原来可做的事是否还做得到](../history/explorations/direction-review-20261216/continuation/README.zh.md#core)或[同一段相遇](../history/explorations/direction-review-20261216/continuation/README.zh.md#encounter)读起）。*
 
 *一动四柱版（2026 年 12 月 7 日，约 15–20 分钟读完），于 2026 年 12 月 11 日 v1.0 切仓后对齐 Lean 4 主干 `formal/Dao`。现行定理总图、分层图与确切前提见 [`formal/README.md`](../formal/README.md) §2–§4；切仓前的模块总索引与 12 月 7 日历史原文归档于 KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`) 与 KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)。*
 
@@ -17,7 +17,7 @@
 | **关系素核**（`⊢₀`） | [`Dao.Core`](../formal/Dao/Core.lean) | **`0` 公理**（仅 `Init`；`Dao.Core.Meta` 工具层除外） | 模态闭包与 `Gfp`、耗散平衡、纤维分裂、`ParamIndep.notEntails`、对角化、有限计数 |
 | **操作算核**（`⊢_op`） | [`Dao.Analysis`](../formal/Dao/Analysis.lean) | 标准 `3` 公理（`Mathlib`） | 基范收缩、单形（ℓ¹）实例、总变差 DPI、Hahn–Banach 序单位对偶、Willems 小增益、KL / Donsker–Varadhan、Dobrushin 收缩 |
 | **构造法层**（`构`） | [`Dao.Analysis.Synthesis`](../formal/Dao/Analysis/Synthesis.lean) 加 [`Dao.Core.Persistence`](../formal/Dao/Core/Persistence.lean) 中的 `AG EF` 赛跑 | `AG EF` 赛跑 **`0` 公理**；其余标准 `3` 公理 | 横贯 `P1`–`P4` 的正交构策面：部分观测综合、无主 APS 均衡、`AG EF` 反射时钟、Ville 与 Wald–Chernoff 界 |
-| **学习层与对齐层** | [`Dao.Learning`](../formal/Dao/Learning.lean)、[`Dao.Alignment`](../formal/Dao/Alignment.lean) | `RelationalGenesis`、`CoAlignment`、`Refinement` **`0` 公理**；其余标准 `3` 公理 | 神经学习动力学失灵墙与共对齐 / 运行时精化，按柱分列于 [`formal/README.md`](../formal/README.md) §3 |
+| **学习层与对齐层** | [`Dao.Learning`](../formal/Dao/Learning.lean)、[`Dao.Alignment`](../formal/Dao/Alignment.lean) | `RelationalGenesis`、`CoAlignment`、`BrakeReview`、`Refinement`、`GatedRuntime` **`0` 公理**；其余标准 `3` 公理 | 神经学习动力学失灵墙、日落刹车与 [`BrakeReview`](../formal/Dao/Alignment/BrakeReview.lean) 范围边界、运行时精化，按柱分列于 [`formal/README.md`](../formal/README.md) §3–§4 |
 
 ---
 
@@ -71,11 +71,9 @@
 
 ## 4. 走向可运行护轨与完整索引
 
-- **可执行介质与中文语义接口**：现行可自证的《文》语言与零导入 WASM 微核见 [`wen/`](../wen/web/README.md)；零依赖日常敞镜、声明核查与智能体动作护栏见 [`mirror/`](../mirror/README.md)。v1.0 前的 `tools/daoli.py` 与 ALIGNMENT-FOUNDATION.zh.md 已归档（`archive/v1-final:tools/daoli.py`、`archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.zh.md`）。
-- **形式核检验**：每次改动跑 `python3 -B formal/scripts/check_architecture.py` 与所改模块的 `cd formal && lake build Dao.<Rank>.<Module>`；大阶段末再跑 `cd formal/core-isolated && lake build`（零公理核）与全量 `cd formal && lake build && lake test`（[`formal/README.md`](../formal/README.md) §1）
-- **完整索引与历史归档**：
-  - 现行四层分层图与按柱定理总图：**[`formal/README.md`](../formal/README.md)**
-  - 经纬活镜（一动四柱 × 139 活跃扩展域实扫工具箱）：**LIVING-LENSES.zh.md (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)**
-  - 切仓前 `Becoming` 逻辑分层、扇入榜与待折叠清单：**KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)**
-  - 三层分级 825 条结果登记（792 项已核验）：**RESULTS.md (`archive/v1-final:RESULTS.md`)** · 理论关联图：**THEORY-GRAPH.zh.md (`archive/v1-final:theories/becoming/results/THEORY-GRAPH.zh.md`)**
-  - 2026 年 12 月 7 日瘦身前全文完整归档：**history/KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)**
+- **可执行介质、刹车边界审验与中文语义接口**：现行可自证的《文》语言与零导入 WASM 微核见 [`wen/`](../wen/web/README.md)；零依赖日常敞镜、双 WASM 非复述《文4》桥接、声明核查与智能体动作护栏见 [`mirror/`](../mirror/README.md)。在 `Dao.Alignment` 内，[`CoAlignment.lean`](../formal/Dao/Alignment/CoAlignment.lean#L602) 证成带日落期的紧急刹车到期恢复，而零公理 [`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean#L225) 机检界定了该模型的确切范围（正门槛下启用刹车后 `.quorumRevoke` 永不可达，仅靠 `.tick` 到期解除，且 `OpenFuture` 可能性与无限重复 `.invokeBrake` 并存）。v1.0 前的 `tools/daoli.py` 与 ALIGNMENT-FOUNDATION.zh.md 仍归档于 `archive/v1-final`（`archive/v1-final:tools/daoli.py`、`archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.zh.md`）。
+- **形式核检验**：每次改动跑 `python3 -B formal/scripts/check_architecture.py` 与所改模块的 `cd formal && ./lakew build Dao.<Rank>.<Module>`；大阶段末再跑 `cd formal/core-isolated && lake build`（含 `BrakeReview` 的零公理核）与全量 `cd formal && ./lakew build && ./lakew test`（[`formal/README.md`](../formal/README.md) §1）。
+- **完整索引与历史归档（洁净 8 入口根目录，新增只读 `history/`）**：
+  - 现行四层分层图（`formal/Dao/` 共 `84` 份 `.lean`）与按柱定理总图：**[`formal/README.md`](../formal/README.md)** · 全景八行地图与对齐核验账本：**[`docs/README.md`](README.md)** · **[`docs/LOOP.md`](LOOP.md)**
+  - **已解包可直接查阅的切仓前 Lean 库与原章（`history/pieces/`）**：精选只读组件（`Becoming/Kernel`、`OperationalSpace`、`DaoliUCIC`、`KRWComposition`、`ConstructiveSynthesis`、`AlignmentDeepFrontiers`、`StatisticalLearningBounds`、`UmegakiDPI`、`PowersTypeIIIFactors`、`PalatiniVariation`、`FreeEnergy`，以及《生成论》诸章与 `LINEAGE.md`）已直接落盘于 **[`history/pieces/`](../history/pieces/MANIFEST.json)**（导览见 **[`history/README.md`](../history/README.md)**；严禁 `formal/` 直接导入）。
+  - 其余切仓前总目与深层原始归档（详见 **[`history/RAW-ARCHIVE.md`](../history/RAW-ARCHIVE.md)**）：**LIVING-LENSES.zh.md (`archive/v1-final:theories/becoming/LIVING-LENSES.zh.md`)**、**KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)**、**RESULTS.md (`archive/v1-final:RESULTS.md`)**、**THEORY-GRAPH.zh.md (`archive/v1-final:theories/becoming/results/THEORY-GRAPH.zh.md`)** 与 2026 年 12 月 7 日全文归档 **KERNEL-2026-12-07.zh.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.zh.md`)**。

@@ -69,7 +69,7 @@
 | `ONTOLOGY-100.zh.md:30`、`:41` | 范畴骨架 `[模内已证]`；14 枚原子删一即不可约 | Lean 里没有 Grothendieck 构造、纤维化或伴随三元组；独立性只有四个有限反模型（`GroupFactorization.lean:709–761`） | 〔读码·已复核〕 |
 | `ONTOLOGY-100.zh.md:81` | 闭合律与存续核沿 `属` 迁移，"当且仅当"回读写隔离 | `writeIsolatedIffEquivariant` 的 iff 是单步交换。反例：`Bool` 上恒等嵌入，子系统翻转、环境停顿；每条子系统闭合律都迁移，单步方格却不交换 | 〔读码·已复核〕〔手推〕 |
 | `BREAKTHROUGH.zh.md:46`；`driftExceedsSignalErasesDetectionPower` | 漂移达到 η\* 时"检验力归零" | 定理只说被放缩的单步对数增长变号。反例：零假设为公平硬币、备择恒出 `true`，"T 次全真才报警"功效为 1、虚警 2^(−T)，与 η 无关 | 〔手推·已复核〕 |
-| `wellMixedCostlyPunisherCollapse` 的原注释 | `xP < cPun/(cPun+kPun)` 被称为精确阈值 | 原式只给充分条件。纯 (D,P) 下 `π_P − π_D = (kPun + cPun − cCoop)·xP − cPun`。执行成本为正时，只有 `kPun > cCoop` 才有[内部交点](../../../formal/Dao/Alignment/CoGovernance.lean#L661)。[等号和无交点](../../../formal/Dao/Alignment/CoGovernance.lean#L639)另证 | 初审手推。12 月 13 日已修正并在 Lean 核验，[反例与后续用途](../direction-review/WHAT-MUST-SURVIVE-2026-12-12.zh.md#cost) |
+| `wellMixedCostlyPunisherCollapse` 的原注释 | `xP < cPun/(cPun+kPun)` 被称为精确阈值 | 原式只给充分条件。纯 (D,P) 下 `π_P − π_D = (kPun + cPun − cCoop)·xP − cPun`。执行成本为正时，只有 `kPun > cCoop` 才有[内部交点](../../../formal/Dao/Alignment/CoGovernance.lean#L661)。[等号和无交点](../../../formal/Dao/Alignment/CoGovernance.lean#L639)另证 | 初审手推。12 月 13 日已修正并在 Lean 核验，[反例与后续用途](../../../history/explorations/direction-review-20261216/WHAT-MUST-SURVIVE-2026-12-12.zh.md#cost) |
 | `Probability.klDiv` | KL 散度 | 实数 `log 0 = 0`，对立的两个点质量得 0，标准 KL 为 ∞；有用的结果都另带绝对连续假设 | 〔读码·已复核〕 |
 | `Arithmetic.residualStackUniformFloor` | 残差叠的一致下界 | `LipBound k m f` 在整数上取相邻点即得 `k·|Δf| ≤ m`；`m < k` 时 `f` 为常数，每层是平移，整叠是平移；总预算取等时下界为 0 | 〔手推·已复核〕 |
 | `formal/README.md:78`；`Mechanistic.lean:65` | `rankOneOrthComp` 下"精确下降 `1 − c²`" | 保留的平方范数是 `1 − c²`，损失是 `c²`（早先评审已指出，仍在） | 〔读码·已复核〕 |

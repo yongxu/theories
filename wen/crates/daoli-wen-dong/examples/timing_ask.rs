@@ -5,7 +5,7 @@ use daoli_wen_li::WenLiLaw;
 use daoli_wen_skin::{admit_source, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Store, Wall};
 
-const TIMING: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/timing.wenz");
+const TIMING: &str = include_str!("fixtures/timing.wenz");
 const LOGIC: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 
 fn main() {

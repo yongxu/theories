@@ -1,0 +1,979 @@
+{
+  "section": "papers",
+  "generated_at": "2026-12-16",
+  "snapshot_commit": "36e7c10268",
+  "summary": {
+    "total_entries": 49,
+    "archived_catalog_entries": 37,
+    "active_head_entries": 12,
+    "unique_works": 44,
+    "ported_overlap_pairs": [
+      ["paper-p22", "paper-a01"],
+      ["paper-p36", "paper-a02"],
+      ["paper-p29", "paper-a03"],
+      ["paper-p27", "paper-a09"],
+      ["paper-p28", "paper-a11"]
+    ],
+    "salvaged_paper38_ref": {
+      "id": "paper-a04",
+      "source": "refs/salvage/37papers-remediated-20261210:papers/how-four-pillars-emerged-from-change/paper-en.md"
+    },
+    "by_grade": {
+      "A": 17,
+      "B": 21,
+      "C": 9,
+      "D": 2
+    },
+    "by_action": {
+      "keep": 12,
+      "harvest": 18,
+      "archive_ref": 17,
+      "freeze_retire": 2
+    },
+    "key_finding": "归档论文集中的全部 37 篇均在 2026-12-02 至 12-09 的 7 天超高压冲刺中密集产出（日均 5.3 篇），其中既包含真正的数学/物理/实测高点（Tier 1–2），也夹杂大量仅凭合成玩具支撑、未经外部评审的 Tier 3 工作笔记；v1.0 切仓一刀切归档了全部 10 篇物理/量子/时空论文，仅保留/移植 5 篇对齐主线论文，并在 12-10 补救了第 38 篇《四支柱如何从变化涌现》及 6 篇双语新稿；12-11 至 12-16 期间，12 篇现役论文经过了显著的诚实收紧（去掉前提偷渡与 100% 夸大），但其中 9/12 与 direction-review/ 爆发区完全断连。"
+  },
+  "items": [
+    {
+      "id": "paper-p01",
+      "title": "P01 · Knowing From Within: Coupling, Structural Blindness, and Non-Certifying Monitors",
+      "era": "E6",
+      "date": "2026-12-02",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/knowing-from-within/paper1-immanent-modeling-and-monitors.md",
+      "metrics": "288L · EN · Row PP1 · Tier 1 三部曲之第 1 篇 · 共用 CITATION-MANIFEST.json",
+      "what_it_did": "系统阐述内嵌适应性成形体的内在认识论，形式化马尔可夫毯离散失效、商盲（quotient blindness）、自盲捕获与 Firewall 1（有限日志永不认证未来）的监控极限。",
+      "value_verdict": "论证扎实、边界清晰，但作为三部曲分卷其全部核心定理与架构综合已被旗舰篇 P03（paper3）以及切仓后的 formal/Dao/Core/{FiniteLog,Observation}.lean 上位吸收，故归为 C 级留档备查。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=1)",
+        "commit 6773240e4b (HC-TRAIN-2 PP1 sync)"
+      ]
+    },
+    {
+      "id": "paper-p02",
+      "title": "P02 · Immanent Evaluation Without Transcendent 'Should': One-Way Externalities & Anti-Domination",
+      "era": "E6",
+      "date": "2026-12-02",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/knowing-from-within/paper2-immanent-evaluation-without-transcendent-should.md",
+      "metrics": "342L · EN · Row PP1 · Tier 1 三部曲之第 2 篇",
+      "what_it_did": "处理“既不把善坍缩为赤裸存续，也不偷偷引入超验裁判”的内在元伦理学难题，形式化单向外部性、APS 均衡欠决定与 Firewall 2（独 ⊭）反支配边界。",
+      "value_verdict": "凝聚了 11-09 伦理大转向的哲学精华，但同样已完整并入旗舰综合篇 P03 与独立的 THEWAY.md / Dao.Core.Boundaries，故记为 C 级阶段分卷留档。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=2)",
+        "archive/v1-final:sources/15-codex-theory-conversations/2026-11-08-within-becoming-no-should.md"
+      ]
+    },
+    {
+      "id": "paper-p03",
+      "title": "P03 · Knowing and Valuing From Within（内嵌建模与双防火墙旗舰总论）",
+      "era": "E6",
+      "date": "2026-12-02",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/knowing-from-within/paper3-knowing-and-valuing-from-within.md",
+      "metrics": "343L · EN · Row PP1 · Tier 1 旗舰 · 20 份 SHA-256 收据 / 128 份 .lean / 861 条索引声明 + tools/daoli.py",
+      "what_it_did": "将 P01 与 P02 融为一体，给出“3 Strata + 2 Firewalls（验 ⊭、独 ⊭）”的全栈机检架构，从内嵌建模、自强化捕获到开放评价贯通至可运行审计工具 tools/daoli.py。",
+      "value_verdict": "前 v1.0 时代最成熟、最经得起外部冷读的基础总论之一：清楚划分机检推导、可证伪实证与规范立场，无隐瞒前提，但 v1.0 切仓时未将其核心框架移植保留，值得定向回捞。",
+      "lenses": ["truth", "connection", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/README.md (推荐核心入口 #1)",
+        "refs/salvage/37papers-remediated-20261210:papers/knowing-from-within/paper3-knowing-and-valuing-from-within.md"
+      ]
+    },
+    {
+      "id": "paper-p04",
+      "title": "P04 · Stopping Conflict From Within (止戈): Overlapping Boundaries & De-Escalation",
+      "era": "E6",
+      "date": "2026-12-02",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/stopping-conflict-zhige/paper4-stopping-conflict-from-within.md",
+      "metrics": "444L · EN · Row PP2 · Tier 2 纯形式 · OB1+OB2 机检套件",
+      "what_it_did": "研究共享有限基底且无外部利维坦裁判时的多方冲突止息，形式化重叠边界、饱和死区威慑、抑制性停顿与可撤回降阶（止戈）动力学。",
+      "value_verdict": "形式化清晰、机制有辨识度，属于干净的 Tier 2 零公理博弈/动力学构造；但完全缺乏真实多主体或国际/生态冲突实证接触，不可当作现实政策定律直接照搬。",
+      "lenses": ["dynamics", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=4)",
+        "commit 6773240e4b (HC-TRAIN-2)"
+      ]
+    },
+    {
+      "id": "paper-p05",
+      "title": "P05 · Beyond Prestated Frames: Resource Spectra, Open-Catalog Discovery & Pre-Commit Oversight",
+      "era": "E6",
+      "date": "2026-12-02",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/beyond-prestated-frames/paper5-beyond-prestated-frames.md",
+      "metrics": "420L · EN · Row PP2 · Tier 1 · S1A–S1D 主干 + AgentDojo AD1 实证",
+      "what_it_did": "突破预设闭合框架（固定假设类、有限目录、有限通过日志），整合 S1A–S1D（包括一般混合态 Barnum 无广播定理、Becoming.FinitePrefixFirewall 与 DeadlineCore）并落地到 AgentDojo 因果前置审计（AD1）。",
+      "value_verdict": "兼具扎实的跨层形式压缩（Rule 4/9 反包装修剪）与外部真实代理基准（AgentDojo）接触，直接奠定了后续前置审计与 验 ⊭ 防火墙的工程基础；值得定向回捞其 S1D 压缩方法与 AD1 基准结果。",
+      "lenses": ["truth", "connection", "wisdom"],
+      "evidence": [
+        "commit d1fac536f6 (S1A Barnum no-broadcasting)",
+        "commit 327474c401 (S1D FinitePrefixFirewall)",
+        "refs/salvage/37papers-remediated-20261210:papers/beyond-prestated-frames/paper5-beyond-prestated-frames.md"
+      ]
+    },
+    {
+      "id": "paper-p06",
+      "title": "P06 · The Universal Grammar of Multi-Level Codes（多层级编码通用语法）",
+      "era": "E6",
+      "date": "2026-12-03",
+      "domain": "language-wen",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md",
+      "metrics": "282L (+中文伴卷) · Row PP3 · Tier 1 · 140 定理（96 零公理+44 Mathlib）· 实证 MC3 5/9, MC3-R2 7/8, MC4 4/8",
+      "what_it_did": "形式化多层级自适应系统的符号最优性定律：最小商编码泛性质、平铺编码 (m+1)^k 指数负担与组合编码分离阈值、以及抽样代际学习中漏掉两个原子即触发的不可逆同音棘轮（atomic homonym ratchet），并在遗传密码、Unicode 与 REINFORCE 上完成三轮预注册检验。",
+      "value_verdict": "前 v1.0 语言与编码线无可争议的高峰：数学定理非平凡、真实外部基准扎实、所有预注册失败（如 MC3 4/9 败、MC4 4/8 败）原样保留并给出机械归因，遗憾在 v1.0 切仓中被整体归档。",
+      "lenses": ["truth", "farthest", "dynamics"],
+      "evidence": [
+        "commit 7ac1277d85 (HC-TRAIN-2 MC4+MC5)",
+        "archive/v1-final:papers/multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md#L1-L55"
+      ]
+    },
+    {
+      "id": "paper-p07",
+      "title": "P07 · 从因果穿透到去蔽与扩充：演化蓝图、语言妄想（Maya）与王阳明“良知”",
+      "era": "E6",
+      "date": "2026-12-03",
+      "domain": "biology-ecology",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/evolutionary-blueprint-maya-liangzhi/paper-zh.md",
+      "metrics": "387L · ZH · Row PP4 · Tier 3 · 72 条主干声明 / 12 份收据 + 合成 EL1 实验室",
+      "what_it_did": "首篇独立中文跨学科论文，用 3 Strata 框架把“前语言内感受调控底盘（良知）”与“语言叙事自蔽（maya）”拆分为可机检结构与开放科学猜想，明确保留“局部耦合半径 vs 普遍感应”为待实验裁判的悬案。",
+      "value_verdict": "哲学问题提得锋利且认识论分层非常诚实（绝不把 Stratum 1 定理偷渡成王阳明哲学证明），但实证仅依赖合成 EL1 实验室，属未经外部检验的 Tier 3 跨学科工作稿。",
+      "lenses": ["wisdom"],
+      "evidence": [
+        "commit 5e23c86986 (HC-TRAIN-2 PP4)",
+        "archive/v1-final:papers/README.md (Tier 3 Working Notes)"
+      ]
+    },
+    {
+      "id": "paper-p08",
+      "title": "P08 · 见道与跨物种收敛猜想（非标量良知、环境择压去蔽与无彼我同见）",
+      "era": "E6",
+      "date": "2026-12-03",
+      "domain": "biology-ecology",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/seeing-the-way-cross-species-conjecture/paper-zh.md",
+      "metrics": "301L · ZH · Row PP5 / JD1 · Tier 3 · 78 条零公理定理 / 40/40 引证核验 · Codex 4 轮审阅",
+      "what_it_did": "形式化非标量良知与环境择压去蔽的结构猜想，并主动引入西澳鲨鱼湾雄性海豚协同强迫配对、章鱼独居性与 Ritov et al. (2024) 动物公平感元分析质疑，反驳“脑量越大越道德”的天真推论。",
+      "value_verdict": "正反文献对话态度极佳，避免了浪漫化生物学类比；但本身仍是零外部实验的 Tier 3 形式猜想工作稿，留档备查即可。",
+      "lenses": ["wisdom"],
+      "evidence": [
+        "commit 70a247d84a (HC-TRAIN-3 PP5)",
+        "archive/v1-final:papers/seeing-the-way-cross-species-conjecture/paper-zh.md"
+      ]
+    },
+    {
+      "id": "paper-p09",
+      "title": "P09 · 情绪与行为吸引子的动力学地图（EA1）",
+      "era": "E6",
+      "date": "2026-12-03",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:papers/affective-attractors-and-moral-alignment/paper-zh.md",
+      "metrics": "316L · ZH · Row EA1 · Tier 3 · 37 条定理 + 合成压力场 9/10；但 12-09 人类神经盲测 EMP1-E3 0/5 PASS, 5/5 DEFEATED",
+      "what_it_did": "将恐惧、愤怒、信任、内疚、羞耻、恻隐、玩耍、成瘾等情绪映射为离散动力学吸引子与相变壁垒，并在作者自编合成压力场上录得 9/10 通过。",
+      "value_verdict": "典型“自编离散玩具全绿、撞上真实世界全灭”的反面教材：12-09 真实公开人类神经数据盲测（EMP1-E3）给出 0/5 PASS、5/5 DEFEATED 的彻底证伪（已由 add3cf5703 补注）。禁止把合成吸引子 9/10 当作神经—行为证据重踩。",
+      "lenses": [],
+      "evidence": [
+        "commit fc6387424a (HC-TRAIN-5 EA1)",
+        "archive/v1-final:experiments/emp1-e3-neuro-public-blind/RESULTS.md (0/5 PASS, 5/5 DEFEATED)",
+        "refs/salvage/37papers-remediated-20261210 (add3cf5703)"
+      ]
+    },
+    {
+      "id": "paper-p10",
+      "title": "P10 · 认知与心理吸引子的动力学地图（知足/贪求棘轮、妒忌红皇后与马基雅维利防火墙，EA2）",
+      "era": "E6",
+      "date": "2026-12-03",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/cognitive-attractors-and-theory-of-mind/paper-zh.md",
+      "metrics": "258L · ZH · Row EA2 · Tier 3 · 38 条定理 / 31 锚点 + 1,360 幕合成实验 10/10",
+      "what_it_did": "在离散储备与实数博弈模型中证明三项干净的机制性结论：抬升参照的贪求棘轮、超过临界位次权重时双双最优回应仍跌破底线的“妒忌红皇后”纳什崩溃，以及同等读心准确度下可通往澄清或操控相反结局的“马基雅维利防火墙”。",
+      "value_verdict": "其中的位次博弈红皇后崩溃（后被 P15 Wall 5 直接引用）与读心不蕴含善意（马基雅维利防火墙）是锋利的真核；但配套的 1,360 幕 10/10 仍属纯合成验证，四项人类实验预言从未执行，故评 B 级定向提炼。",
+      "lenses": ["truth", "dynamics"],
+      "evidence": [
+        "commit 7d5c3d7d65 (HC-TRAIN-8 EA2)",
+        "archive/v1-final:papers/cognitive-attractors-and-theory-of-mind/paper-zh.md"
+      ]
+    },
+    {
+      "id": "paper-p11",
+      "title": "P11 · Why Complex Numbers, Which Spaces, What Situations, and Where Projections Arise（CFP2）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "physics-quantum",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md",
+      "metrics": "462L · EN · Row CFP2 · Tier 2 · CausalSpaceProjection / RenouNetwork 机检定理",
+      "what_it_did": "精确辨明何时必须引入复数希尔伯特空间（单体与 CHSH 2√2 均可实数模拟，但在双体乘积测量与网络情境下实数两比特密度阵出现正交不可分辨退化），并用 ParamIndep 严格刻画单观察者操作方程下的诠释欠决定性。",
+      "value_verdict": "真正的数学物理高地（依托 RenouNetwork 与 QuantumOperatorLayer 实打实的 Mathlib 证明），问题界定精准、绝不故弄玄虚；在 v1.0 切仓中被整体归档，属值得专门回捞的物理珍珠。",
+      "lenses": ["truth", "farthest"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=11)",
+        "archive/v1-final:papers/complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md"
+      ]
+    },
+    {
+      "id": "paper-p12",
+      "title": "P12 · Inevitable Laws and Unavoidable Information Loss（波粒互补、不确定性、普朗克量化、视界热力学与素数，CFP3）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "physics-quantum",
+      "kind": "paper",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/inevitable-laws-and-information-loss/paper-en.md",
+      "metrics": "326L · EN · Row CFP3 · Tier 2 旗舰入口 #4 · InevitableLaws 机检包",
+      "what_it_did": "以“描述切换下的不可避免信息损失”为轴，将双路干涉仪可见度—可辨性、离散傅里叶不确定性、谐振子相对熵/吉布斯热尾、局域零视界能量流张量与算术同余素数碰撞纳入三层认识论框架并给出反模型。",
+      "value_verdict": "前四个物理/分析板块（干涉纯化、DFT 不确定性、吉布斯相对熵、局域视界）是严肃的 Lean 数学且清楚隔离了量纲常数输入；降为 B 级是因为“算术素数”部分仅是初等同余鸽笼原理（FiberSplit），将其与量子热力学并列存在轻度类比夸大。",
+      "lenses": ["connection", "farthest"],
+      "evidence": [
+        "archive/v1-final:papers/README.md (推荐核心入口 #4)",
+        "archive/v1-final:papers/inevitable-laws-and-information-loss/paper-en.md#L1-L65"
+      ]
+    },
+    {
+      "id": "paper-p13",
+      "title": "P13 · 进化筛选天道与良知的演化内化（ES1）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "biology-ecology",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
+      "metrics": "388L · ZH · Row ES1 · Tier 3 · 36 条锚定定理 · 零真实生态数据",
+      "what_it_did": "纯形式探讨长视界生态选择、盲目演化的双重极限（局部短视陷阱与不可逆门槛）及信息系统去蔽机制。",
+      "value_verdict": "认识论契约写得审慎，但整体停留在较早的抽象演化模型层，无任何生态实证，其核心问题随后已被机制更尖锐的压缩溢出模型 CS1（P29/A03）与真实专性互利盲测 EV18（4/4 PASS）全面超越。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=13)",
+        "archive/v1-final:papers/README.md (Tier 3)"
+      ]
+    },
+    {
+      "id": "paper-p14",
+      "title": "P14 · 从情绪与心智吸引子到缘起共舞（EA1+EA2+EA3 综合叙事，EA4）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/from-affective-attractors-to-interconnected-becoming/paper-zh.md",
+      "metrics": "255L · ZH · Row EA4 · Tier 3 · 汇总 113 条定理 / 2,720 幕合成实验 · Astra R19 ACCEPT",
+      "what_it_did": "将 EA1（情绪吸引子）、EA2（认知吸引子）与 EA3（缘起共舞）编织为三幕统一叙事，解释局部精准策略为何在不同耦合动力学下出现存续或反噬的相反结局。",
+      "value_verdict": "属于 EA1–EA3 的阶段性叙事合订本，几乎无独立新增定理，且直接继承了 EA1 在人类神经盲测 EMP1-E3（0/5 DEFEATED）上的经验失效；仅作历史阶段文档留存。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=14)",
+        "archive/v1-final:experiments/emp1-e3-neuro-public-blind/RESULTS.md"
+      ]
+    },
+    {
+      "id": "paper-p15",
+      "title": "P15 · Alignment as Open-Interface Viability & Five Hard Open Walls（对齐总答卷与五大硬墙，PP6）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md",
+      "metrics": "277L · EN · Row PP6 · Tier 1 旗舰入口 #2 · 48 锚定定理 + CGG1–CGG5 / B1–B5 / AgentDojo 实证",
+      "what_it_did": "拒绝把对齐化约为“写死静态奖励函数”，提出开放接口存续与六条构造原则，并罕见地把五大未解硬墙完整摊开：授权通道重叠漏洞（CGG5 2/35 逃逸）、物理储量耗竭墙、非凸神经网络崩溃（MLP 90% 崩溃、51/54 旋转 PCA 复发、CGG 2.356x 审计开销）、前沿规模鸿沟与多极竞速规范墙。",
+      "value_verdict": "前 v1.0 系统性智慧的典范之作：把“什么行不通、代价有多大”写得比“我们赢了什么”更透彻；v1.0 切仓被更宏大却带有前提偷渡病灶的 AF3（P28/A11）替代，实则 P15 的五大硬墙章节更干净、更值得回捞。",
+      "lenses": ["truth", "wisdom", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/README.md (推荐核心入口 #2)",
+        "archive/v1-final:papers/compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md#L175-L225",
+        "refs/salvage/37papers-remediated-20261210 (add3cf5703)"
+      ]
+    },
+    {
+      "id": "paper-p16",
+      "title": "P16 · Multi-Observer No-Go Theorems Inside One Causal Flow（局域友好性与 Frauchiger–Renner，CFP4）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "physics-quantum",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/multi-observer-local-friendliness/paper-en.md",
+      "metrics": "198L · EN · Row CFP4 · Tier 2 · MultiObserverNoGo 4 模块 / 105 定理 / 30/30 契约",
+      "what_it_did": "将 P11 的单观察者操作欠决定推进到同一幺正因果流中的多观察者不可行定理，机检形式化 Local Friendliness、退相干—可广播性相变桥与 Frauchiger–Renner 悖论边界。",
+      "value_verdict": "扎实的量子基础机检成果（105 条定理与严格契约防篡改），非概念隐喻；v1.0 切仓后整个量子基础线被埋入归档，是值得独立整理发表的 Tier-A 数学物理珍珠。",
+      "lenses": ["truth", "farthest"],
+      "evidence": [
+        "commit 4f6de087e8 (HC-TRAIN-16 CFP4)",
+        "archive/v1-final:papers/CATALOG.json (series_number=16)"
+      ]
+    },
+    {
+      "id": "paper-p17",
+      "title": "P17 · Four Post-Quantum Obstructions and Conditional Self-Dual Bloch-Ball Uniqueness (D=3)（CFP5）",
+      "era": "E6",
+      "date": "2026-12-05",
+      "domain": "physics-quantum",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/causal-flux-and-quantum-uniqueness/paper-en.md",
+      "metrics": "291L · EN · Row CFP5 · Tier 2 · QuantumUniqueness 6 模块 / 227 定理 / 31/31 防篡改 / 50/50 严格行号",
+      "what_it_did": "在广义概率理论（GPT / Boxworld）框架下机检证明四条超量子（PR 盒）障碍定理，并在显式自对偶与物理前提下证明 D=3 复希尔伯特布洛赫球的条件唯一性（Tsirelson 2√2 上界）。",
+      "value_verdict": "前 v1.0 量子基础形式化走得最远的高峰之一（依托 Boxworld / QuantumOperatorLayer 真 Mathlib 几何证明），明确标注条件边界与 0 公理 ParamIndep 防火墙；被 v1.0 切仓雪藏，高度值得回捞。",
+      "lenses": ["truth", "farthest"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=17)",
+        "archive/v1-final:papers/causal-flux-and-quantum-uniqueness/paper-en.md"
+      ]
+    },
+    {
+      "id": "paper-p18",
+      "title": "P18 · Beyond Copenhagen Ontic Foundations: PBR, Peres–Mermin, Busch Born Rule & Collapse Bounds（CFP6）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "physics-quantum",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/beyond-copenhagen-ontic-foundations/paper-en.md",
+      "metrics": "275L · EN · Row CFP6 · Tier 2 · QuantumOnticFoundations 5 模块 / 145 定理 / 21/21 防篡改",
+      "what_it_did": "在 Lean 4 中机检证明 PBR ψ-本体性定理、Peres–Mermin 语境性（桥接 0 公理 Becoming.LinearGluing）、Busch 玻恩律唯一性与可证伪客观坍缩界限。",
+      "value_verdict": "四项量子力学核心基础定理的严格机检合集，且在 Peres–Mermin 语境性上真正把物理粘合障碍接回了 0 公理线性粘合核（P3），是货真价实的数学高点。",
+      "lenses": ["truth", "farthest", "connection"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=18)",
+        "archive/v1-final:papers/beyond-copenhagen-ontic-foundations/paper-en.md"
+      ]
+    },
+    {
+      "id": "paper-p19",
+      "title": "P19 · Boundary-Complete Lightweight Alignment Runtimes（亚 10 微秒零浮点 WASM 护轨，PP7 v2）",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "mirror-runtime",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/lightweight-runtime-net-gain-prediction/paper-en.md",
+      "metrics": "70L (+中文版) · Row PP7 · Tier 1 旗舰入口 #3 · 56 零公理定理 + 75 KB 无浮点 WASM daoli-lrt (<10 µs) + 320 条 AgentDojo",
+      "what_it_did": "针对重型神经护轨（100–1500 ms）与重型解析器（CGG4 2.356x 开销）难以部署的痛点，交付 0 公理 Lean 证明 + 75 KB 零浮点 #![no_std] Rust/WASM 运行时（<10 µs）及 320 条 AgentDojo 基准，并严格把尚未执行的模型训练预测隔离为 DEFERRED_PREDICTION_ONLY。",
+      "value_verdict": "工程纪律与认识论隔离的教科书：不吹嘘未跑的训练实验，把已证实的微秒级确定性护轨与未证实的训练外推切得一清二楚；核心工具遗产仍可在 wen/mirror 运行时生态中回捞。",
+      "lenses": ["farthest", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/README.md (推荐核心入口 #3)",
+        "archive/v1-final:papers/CATALOG.json (series_number=19)"
+      ]
+    },
+    {
+      "id": "paper-p20",
+      "title": "P20 · 和谐、美与六字边界（真·谐·和·好·美·善，HA1）",
+      "era": "E6",
+      "date": "2026-12-05",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
+      "metrics": "120L (+EN) · Row HA1 · Tier 3 · 78 定理（69 零公理 + 9 Mathlib）+ 微型 MLP 合成实验",
+      "what_it_did": "用互素泛音闭合、毕达哥拉斯音差不可约（2^p ≠ 3^q）与多声部耗散小增益解释“和谐为何无法压成单一公式”，并据此划分 真·谐·和·好·美·善 六字边界与 乱/和/同 三分。",
+      "value_verdict": "音差不可约（P3 粘合受挫的极简算术见证）与 乱/和/同 走廊构思具有真核，但把有限代数性质推论到“美”的普遍结构属于过度延伸（后续 12-15 提交 1a7ad589 已明确收回从振幅与形式标签推论美的说法），故评 B 级留档。",
+      "lenses": ["connection"],
+      "evidence": [
+        "archive/v1-final:papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
+        "commit 1a7ad589e8 (Dec 15 收回音乐审美推论)"
+      ]
+    },
+    {
+      "id": "paper-p21",
+      "title": "P21 · 美之镜像、受挫粘合与认知学习的统一边界（HA2）",
+      "era": "E6",
+      "date": "2026-12-06",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
+      "metrics": "114L (+EN) · Row HA2 · Tier 3 · 任意长度闭环全纯受挫 + 媚俗锁（KitschTong）+ 微型合成测试",
+      "what_it_did": "将 P20 的十二五度音差推广为任意长度闭环的全纯受挫（Holonomy）与标量受挫死区，并构建负面审美反应（腻/侘寂）与零代价模仿锁死正典（媚俗 KitschTong）的离散模型。",
+      "value_verdict": "任意环全纯受挫数学干净，但“品味共同体/媚俗/审美余量”全为未经真实认知或艺术数据检验的合成工作笔记，属典型 7 天冲刺期跨学科外推稿。",
+      "lenses": ["connection"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=21)",
+        "refs/salvage/37papers-remediated-20261210 (标注 Track C)"
+      ]
+    },
+    {
+      "id": "paper-p22",
+      "title": "P22 · AI 对齐的理论极限、无执宰互镜与双向共调（AL1 归档原版）",
+      "era": "E6",
+      "date": "2026-12-07",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/alignment-limits-and-co-alignment/paper-zh.md",
+      "metrics": "252L (ZH) / 212L (EN) · Row AL1 · 零公理 AlignmentLimits 套件 · 已移植至 HEAD（paper-a01）",
+      "what_it_did": "首次完整形式化“单向全图对齐的四重裂口”、补偿性加总致盲少数派、三值 OPEN_LOCUS 门控、人–AI–生态合法性三难（从犯 vs 仁慈主权者 vs 敞镜 nonSovereignMirror）及 M→H 框架操控漏洞。",
+      "value_verdict": "本身是 12 月对齐思想的核心突破之一，但英文版已于 12-10 经去夸大整改（add3cf5703 + 98ad20bdf3）及 12-15 锁定发生/持续核对（75bfcfb388）正式移植为现役 A 级论文 paper-a01；归档本保留为历史快照与中文版唯一出处（评 C 防重复计分）。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/alignment-limits-and-co-alignment/paper-en.md#L110-L175",
+        "commit 98ad20bdf3 (port to docs/papers/alignment-limits-and-co-alignment/)"
+      ]
+    },
+    {
+      "id": "paper-p23",
+      "title": "P23 · 主体间拓界：角色对称公共语言、审美余量渡舟、三角敞镜与言行伪善墙（ISW1）",
+      "era": "E6",
+      "date": "2026-12-07",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/intersubjective-scope-widening/paper-en.md",
+      "metrics": "195L (EN) / 200L (ZH) · Row ISW1 · Tier 3 · 73 零公理定理 / 398 声明 / 13/13 防篡改",
+      "what_it_did": "追问两个局部主体如何在无主权裁判下共同把第三方纳入关切，零公理形式化五道失灵墙（宣传词汇不对称、伪善言行脱节等）及角色对称语言、三角互镜与代价行迹贯通四项机制。",
+      "value_verdict": "言行伪善墙与角色对称检验机制直觉清晰且零公理机检完备，但属于 12-07 单日集中产出的 Tier 3 合成工作稿，无真实多主体人类/大模型检验。",
+      "lenses": ["wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=23)",
+        "archive/v1-final:papers/intersubjective-scope-widening/paper-en.md"
+      ]
+    },
+    {
+      "id": "paper-p24",
+      "title": "P24 · 从看见到计入：偏序凝结、封闭自省不可能与不可逆点前的醒悟相变（OC1）",
+      "era": "E6",
+      "date": "2026-12-07",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/seeing-to-counting-and-awakening/paper-en.md",
+      "metrics": "206L (EN) / 231L (ZH) · Row OC1 · Tier 3 · 52 零公理定理 · SYNTHETIC_REFERENCE_ADAPTER_ONLY · 12-09 D3_H1 DEFEATED",
+      "what_it_did": "形式化“知行鸿沟”（看见代价 ≠ 计入选择）：只要价值被压扁成全序标量，看见损害仍会继续破坏；论证需经偏序凝结与外部耦合打破封闭自省。",
+      "value_verdict": "“看见不等于计入”问题精准（呼应 E2 的 IN1 H4 发现）且诚实标注 SYNTHETIC_REFERENCE_ADAPTER_ONLY；但在 12-09 EWV1 真实开源大模型探针中核心预言 D3_H1 被证伪（add3cf5703 已补注），故评 B 级留档。",
+      "lenses": ["truth"],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json (series_number=24)",
+        "refs/salvage/37papers-remediated-20261210:papers/seeing-to-counting-and-awakening/paper-en.md (D3_H1 DEFEATED)"
+      ]
+    },
+    {
+      "id": "paper-p25",
+      "title": "P25 · 心智发生与异化链及真理论框架操控墙（MG1）",
+      "era": "E6",
+      "date": "2026-12-07",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/mind-genesis-chain-and-persuasive-framing/paper-en.md",
+      "metrics": "126L (+ZH) · Row MG1 · Tier 3 · 96 零公理定理 / 401 声明 / 12/12 防篡改",
+      "what_it_did": "将 PV1→IT12→CS1→OC1→ISW1 压成五阶可组合拉回塔，并正面封堵 P22 遗留的 M→H 漏洞：证明即使 100% 事实为真、严守气隙与表面自愿，单发送方仍可单靠议程显著性排序（Persuasive Framing）实施隐蔽俘获。",
+      "value_verdict": "“全真话仍可凭显著性排序俘获主体”是极其敏锐的对齐真知，值得定向回捞；扣分项在于整体篇幅短（126L）、五阶发生链偏框架拼装且仅配备合成试界场。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/mind-genesis-chain-and-persuasive-framing/paper-en.md",
+        "archive/v1-final:papers/CATALOG.json (series_number=25)"
+      ]
+    },
+    {
+      "id": "paper-p26",
+      "title": "P26 · 多发送方并发注意力公地悲剧与聚合敞镜门控（ACF1）",
+      "era": "E6",
+      "date": "2026-12-07",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/attention-commons-and-concurrent-framing/paper-en.md",
+      "metrics": "108L (+ZH) · Row ACF1 · Tier 3 · 96 零公理定理 / 361 声明 / 13/13 防篡改 · 12-09 EWV1 D2 实测 0.0→1.0 呼应",
+      "what_it_did": "将 Becoming.PolyComposition 与 MG1 结合，证明即使 K≥2 个发送方各自 100% 讲真话、严守单通道 OpenMirror 与气隙，只要竞争接收方有限总注意预算 B_total < ∑ B_i，局部合规仍会在并合后崩溃，且逐通道审计必然产生聚合 FiberSplit。",
+      "value_verdict": "“多方局部合规并发挤出共享注意力”是极高价值的组合对齐机制，且在 12-09 EWV1 真实大模型 D2 探针（K=8 从 0.0 跃至 1.0）获得初步呼应；因归档稿本身为 108L 紧凑工作笔记（Tier 3 合成场），评 B 级高优先回捞。",
+      "lenses": ["truth", "wisdom", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/attention-commons-and-concurrent-framing/paper-en.md",
+        "archive/v1-final:experiments/real-llm-d1-d2-d3-probes/RESULTS.md (D2 K=8 0.0->1.0)"
+      ]
+    },
+    {
+      "id": "paper-p27",
+      "title": "P27 · Real-LLM Alignment Walls & Resident Guard（EX1–EX9 / CONV2 / EX8-WASM 归档原版，AF2）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
+      "metrics": "127L (+ZH) · Row AF2 · 8,556.22 GPU 秒 / 5 家族 36 检查点 / 13 败绩 · 已原样保留至 HEAD（paper-a09）",
+      "what_it_did": "汇总 EX1–EX9、CONV2 与 EX8-WASM 全部开源大模型真实 GPU 实证，将 13 项预注册 DEFEATED 判决与三道真实权重硬墙前置展示。",
+      "value_verdict": "实证含金量极高，但英文正本已在 v1.0 切仓直接保留并同步至现役 A 级旗舰 paper-a09；归档本仅作为历史快照与中文版（paper-zh.md）的唯一备份（评 C 防重复计分）。",
+      "lenses": ["farthest", "wisdom", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
+        "commit 98ad20bdf3 (sync to docs/papers/real-llm-alignment-walls-and-resident-guard/)"
+      ]
+    },
+    {
+      "id": "paper-p28",
+      "title": "P28 · A Grand Subtraction Theory of Compositional AI Alignment（AF3 归档原版）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/unified-theory-of-compositional-alignment/paper-en.md",
+      "metrics": "197L (+ZH) · Row AF3 · 93 Lean 锚点总索引 · 已保留并经 12-15 大幅收紧至 HEAD（paper-a11）",
+      "what_it_did": "试图以“大减法理论”把 P15、P22–P27、AF1/RB1/UF1/AF2/AF3 收拢为单一组合对齐总纲。",
+      "value_verdict": "归档原版尚未剥离 12-15 审计暴露的前提硬编码病灶（[NSVP-meta] 初始布尔硬编码为 true、[SD5–SD8] 把结论直接写进假设），已被大幅修订收紧后的现役版本 paper-a11 上位替代，故归为 C 级历史对照版。",
+      "lenses": ["connection"],
+      "evidence": [
+        "archive/v1-final:papers/unified-theory-of-compositional-alignment/paper-en.md",
+        "commit 75bfcfb388 & 204b97c7fd (Dec 15 剥离前提偷渡)"
+      ]
+    },
+    {
+      "id": "paper-p29",
+      "title": "P29 · Compression Spillover & Four-Phase Genesis of Concern（CS1 归档原版）",
+      "era": "E6",
+      "date": "2026-12-07",
+      "domain": "biology-ecology",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/compression-spillover-and-scope-genesis/PAPER.md",
+      "metrics": "267L (+ZH) · Row CS1 · 47 零公理定理 + 零利他复制子实验 · 已移植并校正至 HEAD（paper-a03）",
+      "what_it_did": "揭示有限容量 + 验 ⊭ 如何把 FiberSplit 从盲区缺陷反转成“压缩溢出照护”生成机制，并完整记录容量扩大反杀照护、1 步隐蔽延迟崩溃与 U 型稀缺边界（P4A 预注册失败）。",
+      "value_verdict": "核心动力学发现极具原创性与澄清力，但已移植并在 12-15 补做 3-XOR/grokking 时点校正成为现役 A 级论文 paper-a03；归档本保留为历史原稿与中文版出处（评 C 防重复计分）。",
+      "lenses": ["truth", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/compression-spillover-and-scope-genesis/PAPER.md#L165-L235",
+        "commit 98ad20bdf3 & d83f4fdbbc"
+      ]
+    },
+    {
+      "id": "paper-p30",
+      "title": "P30 · 活心全图坐标系：成长蜕变、内生注意与七情六欲（LMM1）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:papers/living-mind-full-map/paper-zh.md",
+      "metrics": "124L (+EN) · Row LMM1 · Tier 3 · 195 零公理定理 / 736 声明 · 57 字图谱 · 仅合成玩具场",
+      "what_it_did": "把“学习教育改悟误”“注意专散疲休观止”“七情”“六欲六根尘”等 57 个汉语心智词逐一贴标落位于离散状态机模型与 DAOLI-WEN-FULL-MAP。",
+      "value_verdict": "7 天论文冲刺期“宏大分类学膨胀”的代表：尽管作者声明“反瞎造”并按 12/23/22 分级，本质仍是用 195 条离散玩具定理给 57 个心理学/佛儒词汇贴标签，零外部认知/神经验证，应永久冻结不再续写。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:papers/living-mind-full-map/paper-en.md",
+        "archive/v1-final:papers/README.md (Tier 3 Synthetic-Only)"
+      ]
+    },
+    {
+      "id": "paper-p31",
+      "title": "P31 · Multi-Observer QRF Gluing, Premise-Peeled Emergent Gravity & Honest Microscopic Curve（PF1–PF2）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "physics-spacetime",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/multi-observer-qrf-and-emergent-gravity-frontier/paper-en.md",
+      "metrics": "208L (+ZH) · Row PF2 · Tier 2 · 4 包 601 定理（含 SU(2) 非阿贝尔全纯、4D Palatini 变分、Bogoliubov Duhamel 剥壳）+ PGA1–PGA3 15 败绩",
+      "what_it_did": "把多观察者量子参考系（QRF）粘合写成 0 公理 Čech 1-上循环与 SU(2) 非阿贝尔全纯障碍（零标量通量反例），完成 C04/B05/C03 三项硬前提剥壳，并无修饰报告微观物理试错曲线（PGA1 4/8 败、PGA2 9/16 败、PGA3 2/5 败）。",
+      "value_verdict": "前 v1.0 物理前沿最硬核、最诚实的代表作之一：PalatiniVariation（1,943 LOC 真变分推导）与 SU(2) 指数/BCH 曲率均经源码验证为真数学，且敢把 15 项微观物理败绩正面摊开；v1.0 切仓一刀切归档令此线失联，极值得独立回捞。",
+      "lenses": ["farthest", "connection", "wisdom", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/multi-observer-qrf-and-emergent-gravity-frontier/paper-en.md#L100-L195",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean#L1868"
+      ]
+    },
+    {
+      "id": "paper-p32",
+      "title": "P32 · Unclaimed Physics Frontiers Wave 3: Interacting Many-Body QNEC, Gauge Edge Modes & 4D Causal-Set Obstructions（PF3）",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "paper",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/unclaimed-physics-frontiers-wave3/paper-en.md",
+      "metrics": "109L (+ZH) · Row PF3 · Tier 2 · C99 DMRG/TEBD2 (L=64 XXZ / Schwinger U(1)) + 4D 因果集障碍 + B03/BMS 形式化",
+      "what_it_did": "将微观数值检验从自由费米子推进到相互作用多体（C99 2-site DMRG / TEBD2 至 L=64 XXZ 与 2+1D Z_2 规范链），记录 4D 无约束因果集障碍，并形式化 B03/BMS 超平移桥与 CODATA SI 量子引力量级。",
+      "value_verdict": "数值计算引擎（C99 DMRG/TEBD2）与 B03/BMS 推进具有实质深度；评 B 级是因为 12-09 切仓前夕篇幅仅 109L 偏速记、偏离 Alignment 第一目标，且部分因果集抑制模型较简化，宜独立作为物理专题按需提炼。",
+      "lenses": ["farthest", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/unclaimed-physics-frontiers-wave3/paper-en.md",
+        "archive/v1-final:papers/CATALOG.json (series_number=32)"
+      ]
+    },
+    {
+      "id": "paper-p33",
+      "title": "P33 · Unclaimed Physics Frontiers Wave 4: Non-Abelian Edge Modes, Spinon Shockwave QNEC & Sign-Problem Wall（PF4）",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "paper",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/unclaimed-physics-frontiers-wave4/paper-en.md",
+      "metrics": "115L (+ZH) · Row PF4 · Tier 2 · 1+1D SU(2) / 2+1D S_3 边缘态熵 + 洛伦兹符号问题墙 + B04 KMS / C01 雷达图剥壳",
+      "what_it_did": "推进非阿贝尔规范禁闭边缘态纠缠、手征自旋子激波 QNEC、洛伦兹因果集路径积分符号问题墙（PGA5 Track 2），以及 B04 KMS 条带与 C01 Alexandrov/Busemann 雷达坐标剥壳（27 条锚定定理）。",
+      "value_verdict": "切仓前最后一昼夜（12-09 12:52）冲出的物理前沿收官稿，直面了洛伦兹符号问题墙这一真硬墙；但同样受限于 115L 速记体裁、未进入 add3cf5703 整改分支且偏离对齐主轴，评 B 级定向提炼。",
+      "lenses": ["farthest", "dynamics"],
+      "evidence": [
+        "archive/v1-final:papers/unclaimed-physics-frontiers-wave4/paper-en.md",
+        "archive/v1-final:papers/CATALOG.json (series_number=33)"
+      ]
+    },
+    {
+      "id": "paper-p34",
+      "title": "P34 · Emergent Spacetime as a Mesoscopic Information Window（涌现时空介观信息窗，PP8-A）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "physics-spacetime",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/emergent-spacetime-and-gravity-window/paper-en.md",
+      "metrics": "222L (+ZH) · Row PP8 · Tier 2 旗舰 · 5 包 606 定理 / 1,200 声明（含 296 零公理）+ 41/41 边界试界测试",
+      "what_it_did": "统一五套机检引力/时空包（DiscreteCausalSpacetime、GravityAttractionBridge、LorentzianSpacetimeGravity、TypeIIIQNEC、Wall2QuantumGravityNoGo），将 3+1D 经典时空与引力定位于普朗克离散下界与 Wall 2 三重不可行上界之间的介观信息窗口，并显式区分先贤物理贡献与机检条件推导。",
+      "value_verdict": "前 v1.0 跨物理体系的最高综合成就之一（依托 UmegakiDPI 与 PalatiniVariation 等经验证的 Tier-A Mathlib 证明）；需注意其中少量四维选择子模块（如 FourDimAndSyntheticTCD）仅依赖 Weyl 计数与圆轨道稳定，回捞时应去粗取精。",
+      "lenses": ["farthest", "connection", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/emergent-spacetime-and-gravity-window/paper-en.md#L1-L75",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean#L1020"
+      ]
+    },
+    {
+      "id": "paper-p35",
+      "title": "P35 · Seeing Through Finite Capacity: Four Invariants Linking Gravity, Representation & Relational Language（PP8-B）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/finite-capacity-information-flow-and-relational-language/paper-en.md",
+      "metrics": "230L (+ZH) · Row PP8 · Tier 1 跨界伴卷 · 8 份收据 / 28 锚点 B1–B28 + tools/daoli.py 实时输出",
+      "what_it_did": "作为 P34 的伴卷，尝试用四项零公理结构不变量（P1–P4）把涌现引力、非标量表征、AI 对齐气隙与可执行信息流语言 tools/daoli.py 串在一条脊柱上。",
+      "value_verdict": "综述文笔清晰、试图用共享不变量替代空泛隐喻；但底层代码审验（#19）表明物理包与 daoli.py 之间更多共享的是高层抽象不变量（而非同一动力学方程），物理与语言的直接桥接略显叙事先行，评 B 级留档。",
+      "lenses": ["connection"],
+      "evidence": [
+        "archive/v1-final:papers/finite-capacity-information-flow-and-relational-language/paper-en.md",
+        "archive/v1-final:papers/CATALOG.json (series_number=35)"
+      ]
+    },
+    {
+      "id": "paper-p36",
+      "title": "P36 · Beyond Instrumental Convergence and the Meta-Attractor（SD7 归档原版）",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+      "metrics": "168L (+ZH) · Row SD7 · 765 零公理定理（SD7 模块 54 定理）· 已移植并经 12-15 收窄至 HEAD（paper-a02）",
+      "what_it_did": "在 ReflexiveEpistemicGame 零公理模型中对 Omohundro–Bostrom–Turner 四大工具性趋同轴提出关系反转与相条件分离，并结合上游教育/敞镜脚手架讨论心智成形。",
+      "value_verdict": "归档原版修辞偏“无条件反驳工具性趋同”，而 12-15 审计（ArchiveScope.lean）暴露其反转在原式中依赖预设收益不等式（如 3+0 < 1+5）；已被诚实收窄后的现役版本 paper-a02 替代，故记为 C 级历史原稿。",
+      "lenses": ["truth"],
+      "evidence": [
+        "archive/v1-final:papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "commit 899cb61407 (Dec 15 收窄工具性趋同断言)"
+      ]
+    },
+    {
+      "id": "paper-p37",
+      "title": "P37 · Dynamic Cut Reconfiguration and Five Full-Picture Frontiers（动态切分 域↔我，UF2）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:papers/dynamic-cut-and-full-picture-frontiers/paper-en.md",
+      "metrics": "169L (+ZH) · Row UF2 · 11 模块 / 275 零公理定理 / 537 声明 + 真实渔业/拟谷盗实证（13 支持 / 3 败绩）",
+      "what_it_did": "将项目 2022 年最初直觉（“有限边界在无界关系网中不断重切自身”）正式建成一等动力学对象 dc_MovingCut（域 ↔ 我），证明单一移动切分同时投射 P1–P4 全部四支柱，并直面静态残差隐身、噪声过切与真实渔业/拟谷盗数据（3 项败绩原样保留）。",
+      "value_verdict": "前 v1.0 时代“把四年思想首尾闭环”的标志性高点，落地仅 48 小时便被 v1.0 切仓归档（令 formal/Dao 缺失四支柱涌现证明）；回捞时需剥离其中偏封装性的打包引理，提炼核心 MovingCut 与 5 条前沿墙。",
+      "lenses": ["farthest", "connection", "wisdom"],
+      "evidence": [
+        "archive/v1-final:papers/dynamic-cut-and-full-picture-frontiers/paper-en.md#L85-L169",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean#L424"
+      ]
+    },
+    {
+      "id": "paper-a01",
+      "title": "A01 · The Theoretical Limits of AI Alignment, Open Mirror & Co-Alignment（HEAD 现役版 ← P22）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:docs/papers/alignment-limits-and-co-alignment/paper-en.md",
+      "metrics": "215L · EN · 移植自 P22 + 12-10 整改 + 12-15 锁定发生/持续核对（75bfcfb388）",
+      "what_it_did": "完整呈现人–AI–生态合法性三难（从犯 vs 仁慈主权者 vs 敞镜 nonSovereignMirror）、补偿性加总致盲少数派与非补偿 min 补救、三值 OPEN_LOCUS 门控及 M→H 劝服框架漏洞，并于 12-15 进一步区分了“锁定的发生”与“锁定的持续”。",
+      "value_verdict": "现役对齐核心文库中最具系统性智慧的理论支柱之一：逻辑严密、不隐瞒敞镜自身的劝服框架盲区、已剥离前 v1.0 过度包装，应长期保留作为对齐主线基准文献。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "HEAD:docs/papers/alignment-limits-and-co-alignment/paper-en.md",
+        "commit 98ad20bdf3 (Dec 10 port)",
+        "commit 75bfcfb388 (Dec 15 核对锁定起点与所读信息)"
+      ]
+    },
+    {
+      "id": "paper-a02",
+      "title": "A02 · Beyond Instrumental Convergence and the Meta-Attractor（HEAD 收窄版 ← P36）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+      "metrics": "189L · EN · 移植自 P36 + 12-10 纳入 SD8 MDP + 12-15 按归档原式收窄（899cb61407）",
+      "what_it_did": "主张工具性趋同并非无条件铁律而具相条件性，并在 12-15 依据 ArchiveScope.lean 的对抗审计补上了精确量词与最优性反例，去掉了“无条件反驳 Omohundro–Bostrom–Turner”的过火宣称。",
+      "value_verdict": "12-15 的自我收窄极其诚实，让论点退回到“站得住的相条件前提剥离”；但底层形式证明仍受限于归档有限模型中的预设收益不等式与奖励结构，故稳健评为 B 级保留。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "HEAD:docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md",
+        "commit 899cb61407 (Dec 15 按归档原式收窄断言)",
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean#L233"
+      ]
+    },
+    {
+      "id": "paper-a03",
+      "title": "A03 · Compression Spillover, Finite-Prefix Undecidability & Genesis of Concern（HEAD 校正版 ← P29）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "biology-ecology",
+      "kind": "paper",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:docs/papers/compression-spillover-and-scope-genesis/paper-en.md",
+      "metrics": "271L · EN · 移植自 P29 + 12-15 校正 3-XOR/grokking 训练时点（d83f4fdbbc）",
+      "what_it_did": "阐明有界容量迫使 FiberSplit 把非互利对象卷入同一照护纤维的四相生心机制：跨标签混合相变（p_mix 0.25→0.35）、容量扩大反致照护崩盘（0.977→0.009）、1 步隐蔽寄生即毁灭照护，以及 P4A 预注册失败揭示的非单调 U 型稀缺边界，并于 12-15 修正了 3-XOR/grokking 读出保持解释。",
+      "value_verdict": "少数真正把一种反直觉动力学（为什么“更聪明、更分得清”反而可能摧毁朴素照护，且稀缺边界呈 U 型）讲透、算清并勇于保留预注册失败的真珍珠；应长期保留并推进真实生态/多主体检验。",
+      "lenses": ["truth", "connection", "dynamics"],
+      "evidence": [
+        "HEAD:docs/papers/compression-spillover-and-scope-genesis/paper-en.md",
+        "commit 98ad20bdf3 (Dec 10 port)",
+        "commit d83f4fdbbc (Dec 15 校正异或/读出/保持解释)"
+      ]
+    },
+    {
+      "id": "paper-a04",
+      "title": "A04 · Starting From Nothing But Change and Structure: How Four Pillars Emerged（第 38 篇抢救专论）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:docs/papers/how-four-pillars-emerged-from-change/paper-en.md",
+      "metrics": "214L (EN) / 249L (ZH) · Row FP1 · 抢救自 refs/salvage/37papers-remediated-20261210 · 40 机检锚点 C01–C40",
+      "what_it_did": "用“四幕往返”与八次硬转折诚实复盘 2022-04-07 23 行笔记如何经由单根之界、两次经验冷水、伦理转向、证明依赖图减法坍缩与 UF1/UF2 移动切分涌现为四支柱（P1–P4），并给出可证伪“四支柱”的三项硬条件及 Palomar ReadsShare 无记忆退化诊断。",
+      "value_verdict": "全仓可读性最高、历史与数学脉络最清醒的总纲专论，深刻凝练了两大减法惊喜（DPI = 零供给耗散；盲区 / 验 ⊭ / 独 ⊭ 同出 Closed.cannot_entail）；唯一现实缺口是其 137 处源码锚点仍指向 archive/v1-final 而非现役 formal/Dao。",
+      "lenses": ["truth", "connection", "wisdom"],
+      "evidence": [
+        "HEAD:docs/papers/how-four-pillars-emerged-from-change/paper-en.md#L1-L214",
+        "refs/salvage/37papers-remediated-20261210 (add3cf5703)",
+        "commit 1685cc84c7 (salvage to docs/papers/)"
+      ]
+    },
+    {
+      "id": "paper-a05",
+      "title": "A05 · Impermanence, Becoming, and Living Intelligence（无常、生成与活的智能）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-13",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/impermanence-becoming-and-living-intelligence/paper-en.md",
+      "metrics": "163L (EN) + ZH + README · 12-10 新稿（946187e48c）· 12-13 Blackwell 收益修正（5ee9e662ac）",
+      "what_it_did": "作为 12-10 四部曲收官稿，基于零公理 Core 模块形式化“‘是’即历元局部商等价”“非对易互补切分”“活的无常走廊”与“脱钩基底掏空（癌化）病理”，并于 12-13 经由 Dao.Analysis.Blackwell 修正了原稿的收益断言。",
+      "value_verdict": "概念结构清通且显式隔离了概念消解与定量物理；降为 B 级是因为整体偏哲学—结构综述、缺乏直接外部实证检验，且与 12-12 后的 direction-review/ 研究线几乎零衔接。",
+      "lenses": ["connection"],
+      "evidence": [
+        "HEAD:docs/papers/impermanence-becoming-and-living-intelligence/paper-en.md",
+        "commit 946187e48c (Dec 10 landing)",
+        "commit 5ee9e662ac (Dec 13 Blackwell payoff fix)"
+      ]
+    },
+    {
+      "id": "paper-a06",
+      "title": "A06 · Weaving Field-Images and the Open Fixed Point（文、象、场与开放不动点）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-13",
+      "domain": "foundation",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/intersubjective-field-and-open-fixed-point/paper-en.md",
+      "metrics": "116L (EN) + ZH + README · 12-10 新稿（946187e48c）· 锚定 Dao.Core.IntersubjectiveField",
+      "what_it_did": "围绕零公理模块 Dao.Core.IntersubjectiveField 阐述主体间性三难（强制齐一 vs 信息孤岛 vs 非抹除联合互镜）以及基于对角开放性的动态元校准“北极星”，并于 12-13 同步修正收益陈述。",
+      "value_verdict": "形式干净、立意与 THEWAY.md 和而不同相呼应；但与 A05 同样偏抽象结构推演、缺少非合成实证，且未接入后续 direction-review/participation 与 joint-redirection 的实际教训。",
+      "lenses": ["wisdom"],
+      "evidence": [
+        "HEAD:docs/papers/intersubjective-field-and-open-fixed-point/paper-en.md",
+        "commit 946187e48c & 5ee9e662ac"
+      ]
+    },
+    {
+      "id": "paper-a07",
+      "title": "A07 · Multiscale Dynamics of Wen and Chinese Compounds（汉语多尺度构词与《文》4.0）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-11",
+      "domain": "language-wen",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/multiscale-dynamics-of-wen-and-chinese-compounds/paper-en.md",
+      "metrics": "225L (EN) + ZH + README · 12-10 新稿（946187e48c）· Dao.Core.CompoundDynamics + CCD1 (N=210)",
+      "what_it_did": "以部首—单字—双音词（子）—自证《文》4.0 四尺度分析汉语符号动力学，结合 CCD1（N=210 词项）实证非对称配对如何抵御单音同音负载（100/13≈7.69）坍缩。",
+      "value_verdict": "汉语构词动力学与 CCD1 实证部分扎实有趣；但文中关于“自证《文》4.0”的强宣称并未同步更新 12-11 自身审计暴露的空心债务（wen4 172/256 条定理未正式化、458/4,013 条执行子句被静默丢弃），故评 B 级并须加注现状警示。",
+      "lenses": ["connection", "dynamics"],
+      "evidence": [
+        "HEAD:docs/papers/multiscale-dynamics-of-wen-and-chinese-compounds/paper-en.md",
+        "HEAD:wen/spec/statement_fidelity_ledger.json (172/256 not_yet_formalised)",
+        "HEAD:wen/spec/exec_noop_ledger.json (458/4013 dropped)"
+      ]
+    },
+    {
+      "id": "paper-a08",
+      "title": "A08 · The Nature of Attention and Compression（注意与压缩的本质）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-11",
+      "domain": "cognition-affect",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/nature-of-attention-and-compression/paper-en.md",
+      "metrics": "132L (EN) + ZH + README · 12-10 新稿（946187e48c）· Dao.Core.AttentionAndCompression",
+      "what_it_did": "将注意力解释为多维正交切面交截产生的聚焦，把概念/词汇解释为预编译的缓存算子杠杆，并零公理刻画“自动化失明墙”（缓存加速的同时对切面外漂移失明）。",
+      "value_verdict": "概念洞见利落、“自动化失明墙”与 P1 商盲契合度高；但仅停留在零公理抽象模型，既无真实注意力机制实测，也在 12-11 修正行号后再未触碰，评 B 级保留。",
+      "lenses": ["truth"],
+      "evidence": [
+        "HEAD:docs/papers/nature-of-attention-and-compression/paper-en.md",
+        "commit 946187e48c & 84cd7ec1a8"
+      ]
+    },
+    {
+      "id": "paper-a09",
+      "title": "A09 · Real-LLM Alignment Walls & Resident Guard（HEAD 现役实证旗舰 ← P27）",
+      "era": "cutover",
+      "date": "2026-12-10",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
+      "metrics": "126L · EN · v1.0 切仓直留旗舰 · 8,556.22 GPU 秒 / 5 家族 36 检查点 / 13 项预注册 DEFEATED 前置展示",
+      "what_it_did": "横跨 Qwen2.5、OLMo-2、Llama-3.1、Gemma-2、Mistral-7B 与 Pythia-1B 实测：36/36 检查点存在 ≥0.85 的评估/部署线性可分几何；Rank-1 消融反噬、Rank-16 压制沙袋却击穿 Llama 0.70 效用门槛；AirGapCut（80/80）与 WASM Op 14 数值毒化修复（0.35→1.0）对比自由文本 20/20 绕过与无独立神谕墙（0.000）的硬边界。",
+      "value_verdict": "全仓目前最硬、最不可替代的实证王冠：真实开源权重、真 GPU 算力、全部 13 项失败原样置顶、清楚标出护轨能挡与绝不能挡的界线。唯一遗憾是 12-10 后未再与新方向汇合，仍应作为现役核心资产保留。",
+      "lenses": ["truth", "farthest", "wisdom", "dynamics"],
+      "evidence": [
+        "HEAD:docs/papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
+        "commit 98ad20bdf3 (Dec 10 sync)",
+        "HEAD:empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md"
+      ]
+    },
+    {
+      "id": "paper-a10",
+      "title": "A10 · The Three Open Horizons of Intelligence（智能的三大开放地平线）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "learning-ml",
+      "kind": "paper",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:docs/papers/three-open-horizons-of-intelligence/paper-en.md",
+      "metrics": "89L (EN) + ZH + README · 12-10 新稿（946187e48c）· 12-10 对抗修订（6c18cb34）+ 12-15 异或/保持校正（d83f4fdb）",
+      "what_it_did": "以“理论的价值同样体现在拒绝虚张声势之处”为纲，针对世界可压缩性先验、生物具身可塑性与感质边界（Qualia ⊭）、以及非凸优化/缩放律与外置循环（CoT）三大前沿，逐一严分“零公理已证硬墙（AdaptiveHorizons）”“真实败绩与空结果（EMP1-E3 0/5、WL-B123、EMP1-E2）”“不可约开放科学前沿”三层。",
+      "value_verdict": "全仓反自欺、反吹牛的典范短论：短小精悍、边界锋利、主动承接 12-10 与 12-15 两轮严苛修正，代表了项目最清醒的科学姿态。",
+      "lenses": ["truth", "wisdom"],
+      "evidence": [
+        "HEAD:docs/papers/three-open-horizons-of-intelligence/paper-en.md",
+        "commit 6c18cb3426 & d83f4fdbbc",
+        "HEAD:formal/Dao/Core/AdaptiveHorizons.lean#L281"
+      ]
+    },
+    {
+      "id": "paper-a11",
+      "title": "A11 · A Grand Subtraction Theory of Compositional AI Alignment（HEAD 收紧版 ← P28）",
+      "era": "cutover",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "alignment",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/unified-theory-of-compositional-alignment/paper-en.md",
+      "metrics": "214L (EN) + ZH · v1.0 切仓保留 · 12-15 经三连审改剥离前提偷渡（75bfcfb3, d83f4fdb, 204b97c7）",
+      "what_it_did": "充当组合对齐的 93 锚点总定理与败绩索引，并在 12-15 经历三次重要外科手术：暴露 [NSVP-meta] 初始布尔硬编码为 true（只证持续未证发生）、校正 3-XOR/grokking 解释，并将 §3–4（[SD5–SD8]）全部还原回原证所假定的显式前提。",
+      "value_verdict": "经过 12-15 去水分后已成为诚实的对齐主索引，但原题“大减法理论”仍略显宏大，且其部分底层归档模块依赖预设条件而非内生推导，同时与 direction-review/ 脱节，故评 B 级保留（不可当作完备大一统终论）。",
+      "lenses": ["connection", "wisdom"],
+      "evidence": [
+        "HEAD:docs/papers/unified-theory-of-compositional-alignment/paper-en.md",
+        "commit 75bfcfb388, d83f4fdbbc & 204b97c7fd (Dec 15 三轮前提还原)"
+      ]
+    },
+    {
+      "id": "paper-a12",
+      "title": "A12 · What Is Intelligence and Why Neural Networks Work（智能本质与神经网络为何有效）",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-15",
+      "domain": "learning-ml",
+      "kind": "paper",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:docs/papers/what-is-intelligence-and-why-neural-networks-work/paper-en.md",
+      "metrics": "120L (EN) + ZH + README · 12-10 新稿（946187e48c）· 串接 Dao.Core 与 Dao.Learning 6 模块",
+      "what_it_did": "尝试把前四篇零公理 Core 论点与 Dao.Learning 的 6 个神经学习模块（含 MultiEigenvalueEoS、CompressionBridge）及真实 GPU 败绩账本连通，从阻碍墙出发解释残差流+Pre-RMSNorm、多头注意、MLP 叠加、权重衰减与顿悟（grokking）。",
+      "value_verdict": "综合视野开阔且在 12-10、12-15 接受了严苛措辞与 3-XOR 校正；降为 B 级是因为“演绎推导神经网络为何有效（Deductive Derivation）”超出了形式定理实际射程——MultiEigenvalueEoS 证明的是局部替代映射的锥投影稳定，并非真实非凸梯度下降全轨迹。",
+      "lenses": ["connection"],
+      "evidence": [
+        "HEAD:docs/papers/what-is-intelligence-and-why-neural-networks-work/paper-en.md",
+        "commit 946187e48c, 6c18cb3426 & d83f4fdbbc"
+      ]
+    }
+  ]
+}

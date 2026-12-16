@@ -1,6 +1,6 @@
 # 谁忘了怎么答，原来的区别还找得回来吗？
 
-2026-12-15 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · 本地合成检验 · 读[旧 E2c](../../emp1-e2-grokking-parity3-gpu/RESULTS.md)之后提出，先写下条件，再实现、取样。[学习主线](../../../../docs/design/direction-review/learning-history/TOGETHER.zh.md#first)
+2026-12-15 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · 本地合成检验 · 读[旧 E2c](../../emp1-e2-grokking-parity3-gpu/RESULTS.md)之后提出，先写下条件，再实现、取样。[学习主线](../../../../history/explorations/direction-review-20261216/learning-history/TOGETHER.zh.md#first)
 
 两次训练都学会把和除以一个奇数取余。原来还能回答和是奇是偶，后来其中一个答不好了。可能只是读出头已变，可能原来的方向不再管用，可能这时的表示连重新学一次都不比从没学过更有用。旧检验同时撤去辅助监督和惩罚辅助输出头。这里要把几种解释分开。
 

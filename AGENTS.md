@@ -15,13 +15,15 @@
 <a id="what-we-are-doing"></a>
 ## 我们在做什么
 
-**[Alignment 是我们当下的第一目标。](docs/design/direction-review/ALIGNMENT-2026-12-14.zh.md#ren)** 一种做法越来越成功，怎么会反过来消耗它赖以成功的条件，甚至让人越来越难察觉这种损害？[人和 AI 怎样在还来得及的时候共同改变方向？](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#alignment)倘若这次调节也错了，后来者凭什么发现，又怎样改得动？
+**[Alignment 是我们当下的第一目标。](history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren)** 一种做法越来越成功，怎么会反过来消耗它赖以成功的条件，甚至让人越来越难察觉这种损害？[人和 AI 怎样在还来得及的时候共同改变方向？](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#alignment)倘若这次调节也错了，后来者凭什么发现，又怎样改得动？
 
-[生生之问](docs/design/direction-review/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿[全景](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#whole)。什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？生命、智能、语言、数学和共同组织也在其中生成。
+[生生之问](history/explorations/direction-review-20261216/THE-WHOLE-QUESTION-2026-12-12.zh.md#shengsheng)贯穿[全景](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#whole)。什么因一次相遇或消散才得以开始？所生之物，又怎样改变后来之所以能生的条件？生命、智能、语言、数学和共同组织也在其中生成。
 
 各自看都行得通的事，放回整体，会怎样改变彼此赖以成立的条件？从无我看智能，分辨、推演与纠错可以由不同的人、器物和环境接续。原承载者离去，所知仍可能让另一件事开始，也可能让旧任务就此结束。
 
 [生其所未生，而不绝其所由生。](THEWAY.md#zh-original) 这是我们愿意承担的方向。换个尺度，换到承受后果的一方，会看见同一个选择为谁打开了什么，又让谁从此失去了什么。
+
+**真正的方向是求真与活智慧，而不是「过家家」或机械刷表。** 我们要找的是在真实处境里立得住的理与看得清、选得对的智慧；一切核验、账本与前序检查（包括 [`docs/LOOP.md`](docs/LOOP.md)）都是防漂移、防失忆的朴素仆人，绝不是研究目的本身，更不是为了刷绿而不断自我迭代的循环。
 
 <a id="generation"></a>
 ### 我们用 Lean 追问生成的原理
@@ -43,23 +45,23 @@
 
 **一条预测有了输赢，原问可能还在原地。** 接手、分工或准备再做一轮研究时，先找回原问、已有的反例和上次停下的理由。在已有的分工、进度或研究记录里说清，这一步能分辨哪两种解释、说明哪个先前假定的条件怎样形成，或改变谁的哪次选择。查到什么就够了？若只是探路，也先选一段有限的材料或一次具体的尝试，约定找不到时在哪里停。
 
-**到了约定处，先回答原问。** [不用专门试探也能逐个重现成败](docs/design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#return)，就收回凭成绩认定主动求证的说法。若成功就加一层，失败就调一版，连做得再好也无从改变对原问的判断，就停止扩展。做好必要的核验，保留败绩和未定处。
+**到了约定处，先回答原问。** [不用专门试探也能逐个重现成败](history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#return)，就收回凭成绩认定主动求证的说法。若成功就加一层，失败就调一版，连做得再好也无从改变对原问的判断，就停止扩展。做好必要的核验，保留败绩和未定处。
 
 **换题、重开或交给另一条线，也要说得出继续的根据。** 试着不提模型的名字和分数。和上次停下时相比，多了什么根据？它能改变我们对原问的哪一句判断，或让谁有了怎样的新选择？说不出就留下线索，不自动续做。意外发现也可以推翻原来的问法，把使我们改口的证据一同带回来。
 
 <a id="shared-inquiry"></a>
 ### 把一条理交给另一个人
 
-从[求理、证理、成文、明理到行道](docs/design/direction-review/TRUTH-DIALOGUE-2026-12-12.zh.md#destination)，我们希望另一个人能从自己的处境出发，沿着这条理亲自走一遍，试一试我们没试过的改变，甚至据此纠正我们。这份总纲也一样。
+从[求理、证理、成文、明理到行道](history/explorations/direction-review-20261216/TRUTH-DIALOGUE-2026-12-12.zh.md#destination)，我们希望另一个人能从自己的处境出发，沿着这条理亲自走一遍，试一试我们没试过的改变，甚至据此纠正我们。这份总纲也一样。
 
 <a id="what-to-work-on"></a>
 ## 工作原则与理由
 
 ### 1. 让证明回答原问
 
-[小湖](docs/design/direction-review/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish)第二网后还剩一对亲鱼。收船也会损失一尾。要留下一对，最迟得在第一网后收船。[刹车有解除的路径](docs/design/direction-review/FULL-MAP-2026-12-14.zh.md#brake)，靠的是到期。正门槛下，启用后却永远无法靠表决撤销。细看前提和量词，才看得出一句「还有办法」究竟许给了谁。
+[小湖](history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish)第二网后还剩一对亲鱼。收船也会损失一尾。要留下一对，最迟得在第一网后收船。[刹车有解除的路径](history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md#brake)，靠的是到期。正门槛下，启用后却永远无法靠表决撤销。细看前提和量词，才看得出一句「还有办法」究竟许给了谁。
 
-各处境里分别有办法，身处其中的人凭当时所知，能选对办法吗？[同一段经历](docs/design/direction-review/formation-of-concern/PENDING.zh.md)里，把目标从当场办妥延至旧安排走完，答案就变了。把前提、量词的次序和结论译回原问，看看谁在什么时候还做得到。
+各处境里分别有办法，身处其中的人凭当时所知，能选对办法吗？[同一段经历](history/explorations/direction-review-20261216/formation-of-concern/PENDING.zh.md)里，把目标从当场办妥延至旧安排走完，答案就变了。把前提、量词的次序和结论译回原问，看看谁在什么时候还做得到。
 
 接续一段证明，沿原来的经历追到下一次行动。换了模型，原问在意的成败、知情与代价还保留多少，也有待证明。称完备时，给出范围和相应的穷尽或充要性证明。讲发现时，分清已证及其前提、实测、推想和尚未解决的部分。
 
@@ -68,13 +70,13 @@
 - **模世之界（验 ⊭）。** 若两条容许的轨迹到此刻为止的记录完全相同，此后一条安全、一条不安全，只看这段记录又从不误报的警报就会漏掉危险。在安全性对双重否定稳定的条件下，一个时刻有精确的前缀证书，当且仅当该时刻没有这样的分裂。见 [FiniteLog](formal/Dao/Core/FiniteLog.lean) 的 `splitPassesBad` 与 `exactRange`。现实容许哪些轨迹，要回到现场辨认。
 - **律义之界（独 ⊭）。** 同一套动力学若与彼此冲突的价值取向都相容，[仅凭它推不出该选哪一种](formal/Dao/Core/Boundaries.lean)。谁有权决定、谁能拒绝、谁承担代价，关乎[我们自己的取舍](THEWAY.md)。
 
-[让数学、实现和经验彼此纠错。](docs/design/direction-review/formation-of-concern/ROOT-CAUSE.zh.md#claims) 程序运行时，原句里哪些区别还会改变结果？模型推出一条预测，哪些实际观察能辨别它与更简单的解释？读数据前预注册，冻结预测和反例条件，保留[全部败绩](empirical/TESTS.zh.md)。用来改进解释的结果，留作发现的来历。改过的解释要取得新的支持，拿它去面对未参与设计的检验。证据若改变了判断，沿着依赖找回那些也要改口的地方。
+[让数学、实现和经验彼此纠错。](history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md#claims) 程序运行时，原句里哪些区别还会改变结果？模型推出一条预测，哪些实际观察能辨别它与更简单的解释？读数据前预注册，冻结预测和反例条件，保留[全部败绩](empirical/TESTS.zh.md)。用来改进解释的结果，留作发现的来历。改过的解释要取得新的支持，拿它去面对未参与设计的检验。证据若改变了判断，沿着依赖找回那些也要改口的地方。
 
 有限样本零命中记为 `unmapped_yet`，不据此删禁。有更明确、经核验的替代真正覆盖，旧条目才退场。有见证证明在此定不了，记为「缺」。还没找到见证，记为「未」。
 
 ### 3. 与 Ren 共思
 
-**你带来的判断，可能改变我们交给你的问题。**哪怕手上的工作进展顺利，若看出[我们走偏了](docs/design/direction-review/HOLDING-THE-WHOLE-2026-12-12.zh.md#ourselves)，这也许就是最有价值的发现。
+**你带来的判断，可能改变我们交给你的问题。**哪怕手上的工作进展顺利，若看出[我们走偏了](history/explorations/direction-review-20261216/HOLDING-THE-WHOLE-2026-12-12.zh.md#ourselves)，这也许就是最有价值的发现。
 
 走到方向的取舍处，主动用没跟着做的人也听得懂的话讲回原问。原先怎么想，哪件事让我们改了口？还有什么分不清？这会改变谁的哪一步选择，值得继续还是可以收手？证明、综合和审阅也一样。Ren 要先听明白再继续时，暂停这条线，和他把判断谈清楚。
 
@@ -100,10 +102,11 @@
 - 在旧工作树接手，先用 `git show main:AGENTS.md` 读当前约定，核对路径和基线。新分支、新工作树一律从最新本地 `main` 派生，不从切仓前的工作树或旧分支另开。
 - 各线分开写入路径。共同依赖的规格、命名和次序由一位负责人先定，跨线经协调者衔接。
 - 分工时，让各线都知道原问和本轮结束的条件。汇合时，协调者先说合起来改变了什么，哪些工作可以取消。若各线都预设了本想解释的能力，撤回那项解释，停止沿用它派工。任何人发现走偏都可以当场指出，负责人先核对再扩展，不等 Ren 叫停。
-- 实质结论经独立跨模型审阅。让另一位读者从原问与证据出发，找出最可能推翻我们的一处，也质疑继续做的理由。若声称已纠正，回到[起初出错的那一次](docs/design/direction-review/participation/CORRECTION.zh.md#second)，查新办法在当时是否真的会起作用。保留改判的理由，同步修正依赖旧说的结论与安排。
+- 实质结论经独立跨模型审阅。让另一位读者从原问与证据出发，找出最可能推翻我们的一处，也质疑继续做的理由。若声称已纠正，回到[起初出错的那一次](history/explorations/direction-review-20261216/participation/CORRECTION.zh.md#second)，查新办法在当时是否真的会起作用。保留改判的理由，同步修正依赖旧说的结论与安排。
 - 子代理统一通过 `agy` 命令行调用 Gemini Neon。先用 `agy models` 核对可用型号，显式指定 `--model`。不用桌面端，不自动改派其他模型。实施者沿用下方检验尺度，审阅者只读，不跑测试。
 - 合入 `main` 前用 `git merge-tree` 或 `git rebase main` 检查，完成相应单测和静态检验。公共文件按顺序写入，尤其是 `empirical/TESTS.md`、`empirical/TESTS.zh.md`、`formal/Dao/Core.lean`、`formal/Dao/Analysis.lean`、`formal/Dao/Test/Axioms.lean` 和 `docs/README.md`。
 - **保留别人的工作现场。** 分支已合并、基线较旧、眼下没有构建进程，都无法说明工作树里没有独有的改动。默认只做抢救、合入与汇报。确需移除其他会话的工作树，先列清单，经 Ren 逐项确认后再操作。
+- **探路分支与主干留判（Probe-Branch + `main` Verdict）。** 以求真与真实处境里的智慧为准绳（[`docs/LOOP.md`](docs/LOOP.md) 仅作核对当下对齐论断不漂移的朴素账本，而非要刷的循环），同时保留依现场新证据随时转向的情境覆盖弹性；开放式探路留在独立探路分支或有停机条件的有限工作区间内，不向 `docs/` 或冻结目录倾倒新的影子 `.lean` 森林——无论探路成功还是被证伪，最终把精炼结论与反例锚点写回 `main`（必要时同步更新 `docs/LOOP.md`），让后来者不必重踩。
 
 <a id="verification"></a>
 **检验随改动而定**
@@ -126,8 +129,14 @@
 <a id="begin-with-one-relational-unfolding"></a>
 ## 从哪里接手
 
-根目录七个入口是 [README.md](README.md)、[THEWAY.md](THEWAY.md)、[docs](docs/README.md)、[formal](formal/README.md)、[wen](wen/web/README.md)、[mirror](mirror/README.md)、[empirical](empirical/TESTS.md)，另有 `AGENTS.md` 和 `.github/`。
+根目录八个入口是 [README.md](README.md)、[THEWAY.md](THEWAY.md)、[docs](docs/README.md)、[formal](formal/README.md)、[wen](wen/web/README.md)、[mirror](mirror/README.md)、[empirical](empirical/TESTS.md)、[history](history/README.md)，另有 `AGENTS.md` 和 `.github/`。
 
-- [研究入口](docs/design/direction-review/README.md) · [当前综合](docs/design/direction-review/ROADMAP-2026-12-12.zh.md#synthesis) · [按原问找旧证](docs/design/direction-review/CONTINUITY.zh.md#unification) · [全图盘点](docs/design/direction-review/FULL-MAP-2026-12-14.zh.md) · [因果展开](docs/design/direction-review/CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)
+**开工前快速认路（防失忆、避过家家，把心力留给真问题与真实智慧）：**
+1. 快速对照 [对齐诚实核对账本](docs/LOOP.md)（作为防漂移的自检工具，看清哪些对齐论断已有实据、哪些真实欠账仍敞开——不把账本本身当成要反复刷的目标）；
+2. 扫过 [红牌禁区登记簿](history/archaeology/ledgers/dead-ends-and-retractions.zh.md)（`DE-01..DE-33`，避免重演过家家或复活已证伪假设）；
+3. 查阅历史证明、论文与图谱时，直接运行 `python3 -B -O history/query.py <关键词>`（如 `--red-cards --limit 10` 或 `--pieces --grade A`）并翻阅 [history/pieces/](history/pieces/MANIFEST.json)（因 `history/.ignore` 默认静音，全文检索请用 `rg --no-ignore "<pattern>" history/`；严禁现役代码直接导入或依赖 `history/`）。
+
+- [全景八行地图](docs/README.md) · [对齐闭环总账](docs/LOOP.md) · [历史组件与考古图谱](history/README.md) · [冻结探索档案（2026-12-12–16）](history/explorations/direction-review-20261216/README.md)
+- [当前综合（历史参考）](history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md#synthesis) · [按原问找旧证](history/explorations/direction-review-20261216/CONTINUITY.zh.md#unification) · [全图盘点](history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md) · [因果展开](history/explorations/direction-review-20261216/CAUSAL-UNFOLDING-2026-12-14.zh.md#plan)
 - [数学导读](docs/KERNEL.zh.md) · [主干审阅](docs/design/formal-spine-review/SPINE-REVIEW.zh.md) · [后续同答](formal/Dao/Core/Continuation.lean) · [联合核](formal/Dao/Core/JointKernel.lean) · [单元](formal/Dao/Core/Unit.lean) · [架构检查](formal/scripts/check_architecture.py)
 - [《文》](docs/design/wen-unification/ONE-WEN.zh.md)让人核对写下的那一句。哪些原句还没到核，哪些子句在执行时被略过，见[陈述保真](wen/spec/statement_fidelity_ledger.json)和[执行遗漏](wen/spec/exec_noop_ledger.json)。已有保真不倒退。[与 Lean 的桥](wen/bridges/README.md)说明两边的对应。

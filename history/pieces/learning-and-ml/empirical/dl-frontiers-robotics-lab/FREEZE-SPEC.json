@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "study_id": "dl-frontiers-robotics-lab-v1",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "created_utc": "2026-12-09T08:47:40Z",
+  "git_head_before_heldout": "c461bb0a44b06e03cfc5a1e7b76410704355849d",
+  "calibration_seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "heldout_seeds": [
+    40001,
+    40002,
+    40003,
+    40004,
+    40005,
+    40006,
+    40007,
+    40008,
+    40009,
+    40010,
+    40011,
+    40012,
+    40013,
+    40014,
+    40015,
+    40016,
+    40017,
+    40018,
+    40019,
+    40020
+  ],
+  "frozen_file_sha256": {
+    "PROTOCOL.md": "2afc7e169a348027f18afb07e85fd77da81c8afff1e9190ccc3e4403550ad669",
+    "models.py": "799c255b38088dc5c03e3f222c2c1442829c7ad37a0e721c2b1d2520c79da0c2",
+    "run_lab.py": "0c2249fcb6cb9071835f095383d075728c58ff134d99dde76a797a192563d0b9",
+    "score_lab.py": "d4b24518f088ed6406072be0c4a5365120837a115bc00284d60c1072b5c9bc5e"
+  }
+}

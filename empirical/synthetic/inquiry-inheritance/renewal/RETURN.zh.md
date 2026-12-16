@@ -14,7 +14,7 @@
 
 ## 旧账上的拆分
 
-[计算](ceiling.py) · [逐对数值](ceiling.json) · [一般上界](../../../../docs/design/direction-review/inquiry-inheritance/Returns.lean) · [原来的检验](README.zh.md)
+[计算](ceiling.py) · [逐对数值](ceiling.json) · [一般上界](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/Returns.lean) · [原来的检验](README.zh.md)
 
 128 对的 V 介于 217.39 与 271.06 之间。即便向有利方向加足三次舍入，51 对仍低于 240，全部低于 364。与各自实际支出相比，126 对低于新法的账价，127 对低于旧法的账价。实际 D、E 都交出新提议的有 37 对，最少实付 380。交出两个提议不保证内容正确。
 
@@ -22,18 +22,18 @@
 
 ## 运气能否弥补
 
-[Returns.output](../../../../docs/design/direction-review/inquiry-inheritance/Returns.lean)从两次独立接触得到同号概率和均值。逐行收入记为 g，均值的平方记为 v。给定已发生的一切及本行预测，在条件均值确为 m 的符号上，由有界符号的指数矩不等式和非负平方可得
+[Returns.output](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/Returns.lean)从两次独立接触得到同号概率和均值。逐行收入记为 g，均值的平方记为 v。给定已发生的一切及本行预测，在条件均值确为 m 的符号上，由有界符号的指数矩不等式和非负平方可得
 
 $$
 \mathbb E[\exp(g/12-v/10)\mid 过去,本行设置和行动]\le 1.
 $$
 
-[Returns.budget](../../../../docs/design/direction-review/inquiry-inheritance/Returns.lean)在允许随过去决定是否继续的有限树上迭代。总开支至少 T、舍入增益至多 R、平方和不超过 V，且补回期初余额，这几项同时出现的概率至多为
+[Returns.budget](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/Returns.lean)在允许随过去决定是否继续的有限树上迭代。总开支至少 T、舍入增益至多 R、平方和不超过 V，且补回期初余额，这几项同时出现的概率至多为
 
 $$
 \exp\left(V/10-(T-R)/12\right).
 $$
 
-代入 364、3/1024、271.06，[fourPercent](../../../../docs/design/direction-review/inquiry-inheritance/Returns.lean) 给出严格小于 4%。若按固定输入表等权再抽符号，[逐表上界](ceiling.json)算术平均向上取整不超过 0.00405883。该数由有理数和指数级数下界另算。它是概率的上界，不能当作成功频率或已发出两个新词后的条件概率。一次看到结果才下注，公平符号也能每行赚 1，[leaked](../../../../docs/design/direction-review/inquiry-inheritance/Returns.lean)保留这个反例。
+代入 364、3/1024、271.06，[fourPercent](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/Returns.lean) 给出严格小于 4%。若按固定输入表等权再抽符号，[逐表上界](ceiling.json)算术平均向上取整不超过 0.00405883。该数由有理数和指数级数下界另算。它是概率的上界，不能当作成功频率或已发出两个新词后的条件概率。一次看到结果才下注，公平符号也能每行赚 1，[leaked](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/Returns.lean)保留这个反例。
 
 这里的 Lean 证明作用于给定的有限树，脚本核对输入、门槛和原账，未把 Python 协议编译成那棵树。重抽模型要求给定全部过去后每一行仍有规定的条件均值。实际存档的伪随机序列、浮点取样端点和真双曲函数的数值误差不在证明内。改变可用的工作量、重新计费或改变处境会改变边界。把已完成的收入提前反馈，只要仍限定同一批 768 次使用，就仍受上界约束。

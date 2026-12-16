@@ -1,0 +1,16 @@
+{
+  "title": "A Grand Subtraction Theory of Compositional AI Alignment: Machine-Checked Kernel Invariants, Deep Continuous & Complexity Walls, Collusion-Resistant Co-Governance, and Honest Empirical Defeats",
+  "language": "en+zh",
+  "row": "AF3",
+  "status": "on_main",
+  "directory": "papers/unified-theory-of-compositional-alignment",
+  "manuscripts": [
+    "papers/unified-theory-of-compositional-alignment/paper-en.md",
+    "papers/unified-theory-of-compositional-alignment/paper-zh.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/unified-theory-of-compositional-alignment/citations.json",
+  "verifier": "papers/unified-theory-of-compositional-alignment/verify_citations.py",
+  "notes": "Grand Subtraction Master Alignment Treatise (Row AF3) unifying Paper 15, Papers 22-27, AF1/RB1/UF1, AF2 (CoAlignmentGrandUnification L1 + AlignmentDeepFrontiers v1 L2 + Runtime Checks #9-#10 + Real-GPU flagship), and AF3 deep-water formalizations (NonConvexTrainingDynamics nctd_, CircuitComplexityDeceptionBounds ccdb_, CollusionResistantCoGovernance crcg_). Keeps all honest empirical defeats (EX1-EX9, CONV2, AD1-AD3, CGG4, B1-B5) and Model-World / Is-Ought firewalls upfront.",
+  "core_topics": "组合对齐减法大统一总论（`AF3`）：将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` L1 + `AlignmentDeepFrontiers` v1 L2）与 `AF3` 四块深水区（非凸训练动力学 `nctd_`、电路深度与 OGP 欺骗下界 `ccdb_`、抗合谋动态共治 `crcg_`）折叠为单篇双语总论文，前置保留全套诚实实证败绩（`EX1–EX9`、`CONV2`、`AD1–AD3`、`CGG4`、`B1–B5`）与 `验 ⊭` / `独 ⊭` 防火墙"
+}

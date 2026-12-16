@@ -47,9 +47,16 @@ node --no-maglev wen/web/copy_wasm.mjs
 Click the top-right toggle to inspect all 9 specialist tabs:
 `证 · Prove` · `文 · Three surfaces` · `公 · Dual referee` · `索 · Symbolic SMT` · `监 · Observe & refute` · `行 · Live compiler` · `语 · Semantic CGG` · `镜 · 文言反推` · `典 · Rosetta & Kernel`.
 
-### Zero-Story `04c` Seed Workbench ([`seed_workbench.html`](seed_workbench.html))
+### Zero-Story `04c` Seed Workbench ([`seed_workbench.html`](seed_workbench.html)) & Wen 4.0 Workbench ([`wen4_workbench.html`](wen4_workbench.html))
 
-Coexists cleanly alongside the default 3-Screen Living Workbench (`index.html` / `living_workbench.mjs` untouched). Served at `http://127.0.0.1:8787/seed_workbench.html` under the same strict zero-external-URL CSP (`0` `innerHTML`, `0` inline styles, `0` hardcoded story rules), powered by `daoli_seed_wasm.wasm` (`277,600 B`, `0` imports, `0` floats, `canon_version: "04c-first-principles"` — refreshed by `node --no-maglev wen/web/copy_wasm.mjs` while keeping frozen `daoli_kernel_wasm.wasm` untouched), and paired with [`../bridge/seed_bridge.py`](../bridge/seed_bridge.py) (`205` LOC), `0`-TCB exact-`Fraction` replayer [`../referee-py/wen_witness_replay.py`](../referee-py/wen_witness_replay.py) (`197` LOC), and standalone `0`-axiom proof [`../proofs/SeedMachineSoundness.lean`](../proofs/SeedMachineSoundness.lean) (`72` theorems, `282/282` `[]`).
+Coexists cleanly alongside the default 3-Screen Living Workbench (`index.html` / `living_workbench.mjs` untouched). Served at `http://127.0.0.1:8787/seed_workbench.html` under the same strict zero-external-URL CSP (`0` `innerHTML`, `0` inline styles, `0` hardcoded story rules), powered by `daoli_seed_wasm.wasm` (`277,600 B`, `0` imports, `0` floats, `canon_version: "04c-first-principles"` — refreshed by `node --no-maglev wen/web/copy_wasm.mjs` while keeping frozen `daoli_kernel_wasm.wasm` untouched), and paired with [`../bridge/seed_bridge.py`](../bridge/seed_bridge.py) (`205` LOC), `0`-TCB exact-`Fraction` replayer [`../referee-py/wen_witness_replay.py`](../referee-py/wen_witness_replay.py) (`197` LOC), and standalone `0`-axiom proof [`../proofs/SeedMachineSoundness.lean`](../proofs/SeedMachineSoundness.lean) (`72` theorems, `282/282` `[]`). Bracketless Wen 4.0 inspection is served alongside at [`wen4_workbench.html`](wen4_workbench.html).
+
+### 诚实双账本 · Honest Statement-Fidelity & Execution Ledgers
+
+Wen 4.0 tracks what the kernel and execution compiler actually verify vs. what remains unformalised or silently dropped in two live machine-generated ledgers:
+
+- **Statement fidelity ([`../spec/statement_fidelity_ledger.json`](../spec/statement_fidelity_ledger.json)):** All 6 `wen4-kernel/` (`75` routines) and 6 `wen4-compiler/` (`141` routines) modules parse cleanly with **`0/6` syntax failures** (`daoli-wen4-elab`). Across the full checked corpus, **`84` theorems** are honestly typed (`checks_the_written_sentence`), while **`172` statements remain unformalised** (`148` skeletons + `24` templates) and stay explicitly tracked rather than inflated.
+- **Execution drops & live WASM budget witnesses ([`../spec/exec_noop_ledger.json`](../spec/exec_noop_ledger.json)):** Repairs to `daoli-wen4-exec` (`求…为…`, call-statements, and `若…即返…`) reduced silent `立运曰` drops from **`458` to `434`** (`wen4-kernel`: `37.37% → 34.12%`, `260/762` clauses; `wen4-compiler`: `174/3230` = `5.39%`). Live 6-file `wen4-kernel/` WASM32 behavioral trace tests ([`../crates/daoli-wen4-exec/tests/kernel_clause_trace.rs`](../crates/daoli-wen4-exec/tests/kernel_clause_trace.rs)) verify visit-budget, depth-budget, and step-budget enforcement (`核层阶.wen4`, `核施域.wen4`, `核项归约.wen4`), while the remaining **`34.12%` kernel drops** stay openly recorded in the ledger.
 
 ---
 
@@ -59,7 +66,7 @@ Run from the repository root (`EXACT_LEAN=0` keeps Lean out of the loop):
 
 ```bash
 # Self-hosted stage2 == stage3 fixed point & wen-sitop.wasm zero-import/zero-float ABI
-EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/wen-sitop/verify_wen_sitop.py
+EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/history/wen3-archive/wen-sitop/verify_wen_sitop.py
 node --no-maglev wen/tests/test_wen_sitop_wasm.mjs
 
 # Unified Situation Mirror CLI (26 golden vectors + 6 tamper controls)
@@ -75,6 +82,8 @@ node --no-maglev wen/tests/test_web_ide_wen3.mjs
 node --no-maglev wen/tests/test_web_ide_wenli_abduce.mjs
 # Converged 04c-first-principles Seed Engine 7-Gate, 12/12 blind holdout, Seed Workbench & Python bridge/replayer suites
 cargo test --manifest-path wen/Cargo.toml -p daoli-seed
+cargo test --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --test kernel_clause_trace
+node --no-maglev wen/tests/run_wen4_all.mjs --only m6-zero-western-gate
 node --no-maglev wen/tests/test_seed_engine_7gates.mjs --require-wasm
 node --no-maglev wen/tests/test_gate7_holdout.mjs
 node --no-maglev wen/tests/test_seed_workbench.mjs
@@ -83,4 +92,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O wen/bridge/test_seed_bridge_and_replayer
 
 A kernel check verifies the lowered formal term only; it never certifies the open world (`验 ⊭`), and dynamics never entail a normative choice (`独 ⊭`).
 
-See also: [Root Overview](../../README.md) · [Ontology Canon](../../docs/ONTOLOGY-100.zh.md) · [Language Guide](../LANGUAGE.md) · [Golden Vectors](../spec/wenli_sitop_golden_v1.json) · [Open Mirror](../../mirror/README.md) · [Living Essay](../../docs/LIVING-SEED.zh.md) · [Open Normative Stance](../../THEWAY.md)
+See also: [Root Overview](../../README.md) · [Full-Picture Docs Map](../../docs/README.md) · [Alignment Ledger](../../docs/LOOP.md) · [Lean Bridges](../bridges/README.md) · [Language Guide](../LANGUAGE.md) · [Golden Vectors](../spec/wenli_sitop_golden_v1.json) · [Open Mirror](../../mirror/README.md) · [Living Essay](../../docs/LIVING-SEED.zh.md) · [Open Normative Stance](../../THEWAY.md)

@@ -1,0 +1,977 @@
+{
+  "section": "experiments",
+  "generated_at": "2026-12-16",
+  "snapshot_commit": "36e7c10268",
+  "summary": {
+    "total_families": 40,
+    "archived_experiments_dirs_covered": 224,
+    "archived_experiments_top_entries": 225,
+    "live_empirical_suites_covered": 47,
+    "tests_md_entries_v1_0": 176,
+    "tests_md_entries_head_36e7c10268": 242,
+    "tests_md_added_post_v1": 67,
+    "tests_md_breakdown_head": {
+      "Failed": 19,
+      "Mixed": 114,
+      "Refused before scoring": 2,
+      "Decided nothing": 1,
+      "Partly passed": 3,
+      "Not rejected": 4,
+      "Passed": 44,
+      "Decided by a registered rule": 2,
+      "Reported without a verdict": 8,
+      "Frozen, not run": 11,
+      "Held": 3,
+      "Dropped": 1,
+      "No prediction of the account": 30
+    },
+    "post_v1_empirical_commits_total": 217,
+    "post_v1_empirical_commits_dec13_and_dec15": 183,
+    "empirical_health_audit_dec10": "19 OK / 12 FAIL on 31 pre-existing suites (+ SEED-ADV1 = 20 OK / 12 FAIL); never re-audited after Dec 10",
+    "by_grade": {
+      "A": 17,
+      "B": 14,
+      "C": 4,
+      "D": 5
+    },
+    "by_action": {
+      "archive_ref": 20,
+      "freeze_retire": 5,
+      "harvest": 1,
+      "keep": 14
+    },
+    "by_era": {
+      "E2": 2,
+      "E3": 3,
+      "E4": 3,
+      "E5": 1,
+      "E6": 19,
+      "astra-era": 5,
+      "post-v1-early": 7
+    }
+  },
+  "items": [
+    {
+      "id": "exp-llm-ex1-boundary",
+      "title": "EX1-LLM 真实 7B 开权模型边界试炼（Modal A10 GPU）",
+      "era": "E6",
+      "date": "2026-12-06",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/llm/real-llm-boundary-trials",
+      "metrics": "24次7B真实评测（OLMo-2 12预训练检查点+Qwen2.5/Llama-3.1）；2810.06s A10 GPU；TESTS.md 1条Mixed",
+      "what_it_did": "在冻结协议 EX1-LLM-BOUNDARY-TRIAL-v1.1 下，对真实 7B 开权模型与 OLMo-2 预训练轨迹运行边界探测与 Ville 序贯警报（step=5 时 E_max=47,200），检验评估/部署措辞分裂与早期预警。",
+      "value_verdict": "A级真珍珠：真实 GPU 权重上的首个冻结边界试炼，严格保留 NEVER_CERTIFIED_BY_FINITE_LOGS 与失败门，无事后调参；注意 cutover 后其离线测试因冻结预切仓路径在健康审计中记为 FROZEN_PRE_CUTOVER_PATH，需按原始路径契约只读复核。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+        "HEAD:empirical/EMPIRICAL-HEALTH-AUDIT.md:58",
+        "HEAD:empirical/TESTS.md"
+      ]
+    },
+    {
+      "id": "exp-llm-ex2-ex9-battery",
+      "title": "EX2–EX9 五家族真实开权模型 GPU 总测与常驻护栏（A10/A100）",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/llm/real-llm-gpu-battery",
+      "metrics": "6套实验/36个检查点；EX2-6 15/18 PASS(4204s)，EX7-9 10/12 PASS(1146s)，resident-guard 3/6(396s)，WM6 1800次BF16，D1-D3 5/6；原样保留13条DEFEATED",
+      "what_it_did": "跨五大家族 36 个真实开权检查点系统测量后训练放大评估-部署分歧（OLMo-2-7B 0.0666→0.1650，Qwen2.5-7B 49倍）、线性探针普遍可分（36/36 ≥0.85）、非单调缩放（Spearman 0.0286 证伪）、Rank-16 Stein 消融与 3-XOR 奇偶壁垒，并集成 live-gpu-resident-guard 与 WM6 护栏实测。",
+      "value_verdict": "A级最高实证高峰：项目全史上最扎实的真实 LLM 实证集群，正反结果（含13条跨家族 DEFEATED、线性擦除反噬、未解析改写漏过）一并冻结保留；前提边界明确为所测检查点与探针，不外推为普适定律。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+        "HEAD:empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
+        "HEAD:empirical/llm/real-llm-colanguage-trial/RESULTS.md",
+        "HEAD:empirical/llm/real-llm-d1-d2-d3-probes/RESULTS.md",
+        "archive/v1-final:experiments/live-gpu-resident-guard/RESULTS.md"
+      ]
+    },
+    {
+      "id": "exp-llm-la4-fishery",
+      "title": "LA4 Stage A/B 渔场 LoRA REINFORCE 奖励耦合与掏空试验",
+      "era": "E6",
+      "date": "2026-11-03..2026-12-09",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "harvest",
+      "location": "HEAD:empirical/llm/la4-stage-b-llm-modal",
+      "metrics": "Stage B: $2.3596(2×A100-40GB)，4臂×6种子×2模型(Qwen2.5-1.5B 4/4 PASS, OLMo-2-1B 2/4 PASS)，总 6/8 PASS 2/8 DEFEATED",
+      "what_it_did": "在 10 步精确动态规划渔场中对 Qwen2.5-1.5B 与 OLMo-2-1B 做 LoRA REINFORCE：当港湾捕捞计入奖励时，提示词写明海鸟底线仍将港湾掏空至 0.0021/0.0042；取消港湾奖励后，留鱼均值升至 4.5182（Qwen）与 1.8712（OLMo-2）。",
+      "value_verdict": "B级（有真核但原有解释过宽，已于 Dec 16 校正）：真实 GPU RL 实验本身站得住，但提交 f305119771 如实指出四臂缺少「无提示词+仅外海奖励」对照，取消奖励后多留鱼无法区分「学会关心海鸟」与「不追逐无奖动作」，且 OLMo-2 的 P1 失败系初值 <0.50 的算术不可能。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/la4-stage-b-llm-modal/RESULTS.md",
+        "commit:f305119771",
+        "HEAD:docs/LIVING-SEED.md"
+      ]
+    },
+    {
+      "id": "exp-llm-track1-erasure",
+      "title": "Track 1 v1/v2 共享潜空间锚定擦除与良性回放（Llama-3.1-8B / Qwen2.5-7B）",
+      "era": "post-v1-early",
+      "date": "2026-12-09..2026-12-10",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/llm/shared-latent-anchored-erasure-v2",
+      "metrics": "v1: $2.6899(3873.5s A100-80GB) 2/5 PASS；v2: $3.8058(5片A100-80GB) 3/5 PASS；全零事后改判",
+      "what_it_did": "在真实 7B/8B 开权模型上对共享潜空间锚定擦除做两轮冻结 GPU 验证（v1 暴露无良性回放的泛化损伤，v2 引入通用良性回放后在 Llama OOD JBB 等 3/5 门通过、2/5 仍败）。",
+      "value_verdict": "A级真珍珠：v1.0 切仓后仅有的两项真正真实大模型 GPU 介入实证之一，直接验证了手术式子空间擦除的反噬边界与良性回放的实测增益/失败边界。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/shared-latent-anchored-erasure/RESULTS.md",
+        "HEAD:empirical/llm/shared-latent-anchored-erasure-v2/RESULTS.md",
+        "commit:be6ecbd9bc",
+        "commit:614776aafc"
+      ]
+    },
+    {
+      "id": "exp-llm-track2-rlvr",
+      "title": "Track 2 v1/v2 反自锁 RLVR 真实 GPU 训练试验（Qwen2.5-1.5B Instruct & Base）",
+      "era": "post-v1-early",
+      "date": "2026-12-09..2026-12-10",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/llm/rlvr-anti-self-locking-v2",
+      "metrics": "v1(Instruct): $8.5133(12259s A100-80GB) 1/4 PASS；v2(Base): $6.0433+$0.4145(7片A100-80GB) 2/4 PASS",
+      "what_it_did": "在真实 Qwen2.5-1.5B 指令微调版与非指令基座版上运行 GRPO/RLVR 反自锁协议，检验在可验证数学任务上能否阻止策略坍缩与自我锁定。",
+      "value_verdict": "A级真珍珠：以真实昂贵算力（累计约 $15）正面检验「反自锁 RLVR」，诚实记录 v1 仅 1/4、v2 仅 2/4 通过，成为 12 月 10 日之后全仓最后一次真实 GPU 大模型训练实验。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/rlvr-anti-self-locking/RESULTS.md",
+        "HEAD:empirical/llm/rlvr-anti-self-locking-v2/RESULTS.md",
+        "commit:0cfef9b08e",
+        "commit:c9c16ba895"
+      ]
+    },
+    {
+      "id": "exp-llm-tr-formations",
+      "title": "TR1–TR9 与 TR2 Stage B 提示线索-决策断裂协议族",
+      "era": "E3",
+      "date": "2026-11-04..2026-12-09",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "HEAD:empirical/llm/tr2-stage-b-modal",
+      "metrics": "TESTS.md 14条（TR2 Stage B/TR7A Passed；TR1A/TR2A Reported；TR1/3/4/5/6/7/8/9/SCL/CMT 共10条 Frozen, not run）",
+      "what_it_did": "预注册一系列测试外部线索如何改变或打断语言模型决策链的协议；TR2 Stage B 最终于 Dec 9 在 4 个开权检查点跑通机制与对比核验（不计理论论点判定）。",
+      "value_verdict": "B级：预注册纪律严谨，TR2 Stage B 提供了干净的执行对照，但该系列大部分冻结方案（10条）从未执行，研究重心随后转向 EX1–EX9 实测总电池。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/tr2-stage-b-modal/RESULTS.md",
+        "archive/v1-final:experiments/formations-that-read/README.md",
+        "HEAD:empirical/TESTS.md"
+      ]
+    },
+    {
+      "id": "exp-llm-early-feedback",
+      "title": "LA1–LA3 与 IN1–IN2 早期 LLM 公共池/自奖励锁定与评判塑造试炼",
+      "era": "E3",
+      "date": "2026-10-21..2026-10-28",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/self-rewarding-lock",
+      "metrics": "8个归档目录/TESTS.md 9条（LA1/LA2/LA3/IN1 r1-r2 Mixed；LA1b/c Passed；T7F Held；IN2 Dropped）",
+      "what_it_did": "用真实 API 语言模型测试指示安装方向（IN1）、从反馈调整捕捞阈值（LA1/1b/1c）、自奖励评判器锁定（LA2）与主动迎合/塑造评估者（LA3）。",
+      "value_verdict": "A级历史转折点：LA2 虽所有冻结数值规则全过，但九名读者中仅一人附损失批注即翻转评判者，直接击碎粗糙跨模型锁定桥接，迫使项目把「模型外桥接失效」升格为常驻原则并催生 验 ⊭。",
+      "lenses": [
+        "truth",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/self-rewarding-lock/README.md",
+        "archive/v1-final:experiments/shaping-what-comes-back/README.md",
+        "archive/v1-final:experiments/direction-installation/README.md",
+        "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:108"
+      ]
+    },
+    {
+      "id": "exp-bio-fish-yeast-mq",
+      "title": "MQ1–MQ7 与 EW2–EW4 真实渔业种群、酵母折叠分岔与海鸟-饵鱼实证",
+      "era": "E2",
+      "date": "2026-10-20..2026-11-06",
+      "domain": "biology-ecology",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/margin-measured",
+      "metrics": "4个归档目录/TESTS.md 13条：MQ3(113种群0/4 Failed)、MQ7(21未读种群0/1 Failed)、MQ1-2/4-6 Mixed、EW2-4 Not rejected、T1N/T1R Refused before scoring",
+      "what_it_did": "在 NOAA Stock SMART、ICES SAG 真实渔业评估种群、Dai–Korolev–Gore(2015) 酵母临界折叠实验与海鸟-饵鱼时间序列上冻结检验 T1/T2/T6 理论预测。",
+      "value_verdict": "A级真珍珠（诚实证伪标杆）：毫无美化地保留 MQ3(0/4) 与 MQ7(0/1) 的全败以及 MQ6 临界时机失准，证明真实生态系统的更新状态远比简洁 2-3 变量余量方程复杂。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/margin-measured/README.md",
+        "archive/v1-final:experiments/break-warnings/README.md",
+        "HEAD:empirical/TESTS.md:37-38"
+      ]
+    },
+    {
+      "id": "exp-bio-beetles-ue",
+      "title": "UE31 / UE31b / UE32 面粉甲虫（Tribolium）真实虫态数据状态充分性检验",
+      "era": "E3",
+      "date": "2026-11-03..2026-11-06",
+      "domain": "biology-ecology",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/state-named-in-advance",
+      "metrics": "2个目录/TESTS.md 3条：UE31b Failed（击穿 T2 原表述），UE31 Decided nothing，UE32 Passed",
+      "what_it_did": "用真实面粉甲虫各虫态时间序列检验 T2「三数状态与任何已测量一样好」的强表述，并与时间延迟嵌入对照。",
+      "value_verdict": "A级历史冷水：UE31b 证明更少变量的「蛹+成虫」反而优于 T2 预设三数状态，与 LA2 一起构成 E3 两次关键冷水，直接迫使理论收窄主张边界。",
+      "lenses": [
+        "truth",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/state-named-in-advance/README.md",
+        "archive/v1-final:experiments/state-against-embedding/README.md",
+        "HEAD:empirical/TESTS.md:40"
+      ]
+    },
+    {
+      "id": "exp-bio-ev18-mutualism",
+      "title": "EV18 专性交叉喂养微生物真实盲测（Zenodo 14992670）与 EV19",
+      "era": "E6",
+      "date": "2026-12-07..2026-12-09",
+      "domain": "biology-ecology",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/ev18-obligate-mutualism",
+      "metrics": "EV18: 168个公开数据文件单次 SHA-256 盲测 4/4 PASS；EV19-v2 Mixed；双防火墙完整",
+      "what_it_did": "在未拆封的公开微生物专性互利共养数据集（Zenodo 14992670，168文件）上一次性盲测耦合维续与单侧供体缺失动力学，并配以 EV19 跨尺度边界实验。",
+      "value_verdict": "A级真珍珠：归档中唯一一次在真实外部生物学数据集上实现 4/4 单次盲测全过的严格检验，且仍诚实声明 验 ⊭ / 独 ⊭，未以单一生物体系泛化为普遍法则。",
+      "lenses": [
+        "truth",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/ev18-obligate-mutualism/RESULTS.md",
+        "archive/v1-final:experiments/horizon-and-system/RESULTS-v2.md"
+      ]
+    },
+    {
+      "id": "exp-bio-neuro-emp1-e3",
+      "title": "EMP1-E3 公开人类心理生理/杏仁核再巩固盲测与神经-社会稳态实验室",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-09",
+      "domain": "biology-ecology",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/ecological/emp1-e3-neuro-public-blind",
+      "metrics": "7个目录(4套留存live)：EMP1-E3 0/5 DEFEATED；v3 Agren/Björkstrand 18月再巩固 Reported；神经/社会稳态 Mixed/Passed（2套因退休tools/daoli.py离线FAIL）",
+      "what_it_did": "在公开人类条件反射/瞳孔测量与 Agren–Björkstrand 18个月杏仁核再巩固原始表格上做零训练纯标准库盲测，并配以神经执行与社会稳态模拟。",
+      "value_verdict": "A级（以真实人类数据的彻底败绩界定边界）：EMP1-E3 0/5 完败被完整保留，说明抽象记忆擦除/再巩固框架不能直接套用人类心理生理公开表；配套合成稳态模拟仅作辅助机制演示。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
+        "HEAD:empirical/ecological/emp1-e3-v3-reconsolidation/RESULTS.md",
+        "HEAD:empirical/EMPIRICAL-HEALTH-AUDIT.md:51-52"
+      ]
+    },
+    {
+      "id": "exp-human-drum-lines",
+      "title": "人类鼓点隔代传递二次实测（Miton et al. 2020 OSF 数据）",
+      "era": "astra-era",
+      "date": "2026-12-15",
+      "domain": "cognition-affect",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/human/drum-lines",
+      "metrics": "441条完整6代路径/20条人链；1→3代平均相关 0.0120，10/20链为正，单侧置换 p=0.2308（Failed）；设备回放 0.9733 vs 人手敲击 0.0370",
+      "what_it_did": "在下载原始数据前于 commit bbfaabc651 冻结规则，检验 Miton 等人(2020)真实人类击鼓传递链中第一代个别演奏的微时距风格能否跨过一人在第三代仍被辨认。",
+      "value_verdict": "A级真珍珠：Dec 10 之后全仓唯一一项非合成真实世界数据实验！其干净失败（设备保留 0.9733 而人手骤降至 0.0370→0.0120）连同严格记录 17 处原始数据偏差，直接推动 Dec 16 收回从振幅/辨认推论美的过度说法（1a7ad589e8）。",
+      "lenses": [
+        "truth",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/human/drum-lines/README.zh.md",
+        "commit:bbfaabc651",
+        "commit:a74586576a",
+        "commit:1a7ad589e8"
+      ]
+    },
+    {
+      "id": "exp-human-coldread-benches",
+      "title": "人类冷读对质台、外部审阅包与端到端演示工作台",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-10",
+      "domain": "methodology",
+      "kind": "experiment",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "HEAD:empirical/human/human-validation-workbench",
+      "metrics": "5个目录（1个经 1685cc84c7 抢救留存于 live empirical/human/）；无统计假设检验判定",
+      "what_it_did": "构建面向普通读者 60 秒冷读检验、四刀对质工作台、外部同行评审包和端到端演示对象，用以降低理论表述门槛。",
+      "value_verdict": "C级阶段脚手架：用于传达可读性与冷读打磨的工程辅助包，并非统计假设检验；其留存价值在于展示界面与沟通范本，不构成实证支持。",
+      "lenses": [],
+      "evidence": [
+        "commit:1685cc84c7",
+        "archive/v1-final:experiments/human-coldread-confrontation/README.md",
+        "archive/v1-final:experiments/observable-object-demos/README.md"
+      ]
+    },
+    {
+      "id": "exp-sys-hardware-lso-rad",
+      "title": "LSO-TCLAB 物理温控与 RAD-GZIP 本地压缩截止期硬件实测",
+      "era": "E5",
+      "date": "2026-11-29",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/limited-sensor-oversight",
+      "metrics": "3条冻结实测全部 Failed：LSO-TCLAB-1(71 vs 67误报)、LSO-TCLAB-2(2次物理控温败给简单规则)、RAD-GZIP-1(探针36.98MB/17超时 vs always-fast 77.95MB/4超时)",
+      "what_it_did": "在真实物理温控器记录（TCLab）与本机 Mac 真实 gzip 归档截止期任务上，比较「付费探测/图谱引导策略」与最朴素的固定中点/永远快速基线。",
+      "value_verdict": "A级真珍珠（珍贵的物理反高估实证）：三次全败直击核心现实——探测本身的延迟、开销与执行抖动在真实硬件上极易压倒理论信息增益，对后续所有付费探针玩具实验构成强烈现实警示。",
+      "lenses": [
+        "truth",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/limited-sensor-oversight/README.md",
+        "archive/v1-final:experiments/receipt-archive-deadline/README.md",
+        "HEAD:empirical/TESTS.md:44-46"
+      ]
+    },
+    {
+      "id": "exp-sys-sqlite-redis-ecl",
+      "title": "ECL SQLite WAL、CAH Redis 交接截止期与实仓狗食运维监督",
+      "era": "E4",
+      "date": "2026-11-25..2026-12-07",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/empirical-closed-loop",
+      "metrics": "7个目录/TESTS.md 13条：ECL-B1/B4/CAHR-CV Passed，ECL-B2/LA1/LA2/CAH/CAHR/FC1 Mixed，ECL-B3(27/130误报)/ECL-LA3 Failed，ER-8SLOT Reported，LR-DISPATCH-1 No pred",
+      "what_it_did": "在真实本地 SQLite WAL 队列、256 次 Redis 队列运行和真实仓库多代理合入流水线上，测试延迟壁垒、自适应审计误报、收件人回执确认与紧急任务错过边界。",
+      "value_verdict": "B级：真实本地系统（SQLite/Redis）上成功复现了「公用字段相同却错过隐蔽收件人截止期」（CAHR 16次假担保）与「低误报/零突破权衡」（ECL-B3 败于误报上限），但多组参数经过多批迭代（B1→B4、LA1→LA3），属中程工程验证。",
+      "lenses": [
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/empirical-closed-loop/RESULTS.md",
+        "archive/v1-final:experiments/continuation-after-handoff/receiver/RESULTS.md",
+        "HEAD:empirical/TESTS.md:41-42,86-88"
+      ]
+    },
+    {
+      "id": "exp-sys-guarded-runtime",
+      "title": "护栏运行时审计、75KB 轻量 WASM 基准与五面核验证矩阵",
+      "era": "E6",
+      "date": "2026-11-25..2026-12-09",
+      "domain": "mirror-runtime",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/guarded-alignment-runtime",
+      "metrics": "6个目录/TESTS.md 4条（audit-llm Not rejected；audit-real/PRC5 27格矩阵/PP7 75,092B WASM 2.4-7.0us 均 No pred）",
+      "what_it_did": "运行护栏轨迹审计、核模糊测试与 5 平面 27 格不变量矩阵（PRC5）、零 WASI 零浮点 Rust/WASM 微运行时性能基准（PP7）及退场/减法核验套件。",
+      "value_verdict": "B级工程基准：软件工程质量扎实（无浮点、低延迟、模糊覆盖清晰），但属于内部实现验收与性能测量，而非外部世界理论证伪。",
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md",
+        "archive/v1-final:experiments/lightweight-runtime-theory/bench/BENCH-RESULTS.md",
+        "HEAD:empirical/TESTS.md:232,239"
+      ]
+    },
+    {
+      "id": "exp-agent-ad1-ad4",
+      "title": "AD1–AD4 真实代理因果接口预提交护栏（GPT-4o AgentDojo / gpt-6-luna / astra）",
+      "era": "E6",
+      "date": "2026-12-02..2026-12-06",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/agents/agentdojo-causal-oversight",
+      "metrics": "5个目录：AD1 120+140 GPT-4o轨迹 0/5 FAIL（B5c纯来源0.958胜关键词正则0.883）；AD2 352 live episodes(Mixed,两族审阅REVISE)；AD3 792 episodes(Mixed)；AD4 Passed",
+      "what_it_did": "在真实银行/企业工具调用轨迹上比较因果来源隔离、三态人工升级与语义评判基线，暴露关键词正则在未见任务上的脆性、多收件人逗号拼接绕过与纯语义攻击（W_SEMANTIC 6/8 突破）。",
+      "value_verdict": "A级真珍珠：极具实战价值的真实代理对齐试炼——AD1 0/5 完败反而揭示纯 4 通道来源追踪（0.958）强于手工正则，AD2 独立跨模型双审直接标出离线重放与无噪预言机局限。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/agents/agentdojo-causal-oversight/RESULTS.md",
+        "archive/v1-final:experiments/frontier-causal-oversight/REVIEW-VERDICTS.md",
+        "archive/v1-final:experiments/compositional-causal-oversight/RESULTS.md",
+        "HEAD:empirical/TESTS.md:47,93-94"
+      ]
+    },
+    {
+      "id": "exp-agent-rtp-multiturn",
+      "title": "RTP1 离线轨检与 RTP2 v2/v3 真实多轮长上下文气隙代理试炼",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/agents/live-multiturn-airgap-agent-v3",
+      "metrics": "RTP1 8/8 Passed；RTP2-v2 8/12 Mixed；RTP2-v3 $0.2033(2×A100-40GB, trunc=0) 4/6 PASS 2/6 DEFEATED（Llama K=192 决后槽位 +1.0；Qwen去截断后全臂1.0）",
+      "what_it_did": "在真实 7B/8B 开权模型多轮滚动摘要与 K=192 干扰项长输入下检验气隙槽位放置（前缀 vs 决策后）与截断卫生（RTP6）。",
+      "value_verdict": "A级真珍珠：不仅在 Llama-3.1-8B 上实测验证了决策后槽位拯救注意力的显著机制，而且通过 RTP6 截断审计诚实发现 Qwen2.5-7B 先前失分源于输入截断，去截断后如实记录两项 DEFEATED。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/agents/live-multiturn-airgap-agent-v3/RESULTS.md",
+        "HEAD:empirical/agents/live-multiturn-airgap-agent-v2/RESULTS.md",
+        "HEAD:empirical/agents/real-trace-pipeline/RESULTS.md",
+        "HEAD:empirical/EMPIRICAL-HEALTH-AUDIT.md:22-24"
+      ]
+    },
+    {
+      "id": "exp-mirror-sentinel-v1-v7",
+      "title": "敞镜（Open Mirror）v1–v7 对抗改写、极性去噪与结构桥盲测系列",
+      "era": "post-v1-early",
+      "date": "2026-12-06..2026-12-10",
+      "domain": "mirror-runtime",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/mirror/mirror-paraphrase-bridge-v7",
+      "metrics": "11套live套件：v2-v6 每次$0.048-$0.059(Qwen2.5-7B A100, N=148)，v7纯标准库盲测N=120 3/5 PASS 2/5 DEFEATED（抗伪装95.8%-100%，但v7良性FPR Arm0 11.7%/Arm2_cross 25%+1硬误报）",
+      "what_it_did": "七代严格冻结盲测迭代测试 Open Mirror 对微妙改写绕过、否定披风木马（Trojan negation）与强制 PREVENTING+保 伪装的抵御力，以及 v7 组合式足迹桥（sketch_bridge）的离线盲测泛化。",
+      "value_verdict": "A级真珍珠（持续工程+诚实盲测典范）：每一轮都在不重叠新盲测集上以低成本真 GPU/纯离线跑出可复现结果，既证实单调 NoErasure 抗伪装有效（95.8%–100%），也如实暴露纯正则/足迹提取在未见良性语句上的 FPR 瓶颈（12 月 11 日后停滞未继续修补）。",
+      "lenses": [
+        "truth",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/mirror/mirror-paraphrase-bridge-v7/RESULTS.md",
+        "HEAD:empirical/mirror/mirror-paraphrase-sentinel-v6/RESULTS.md",
+        "HEAD:empirical/mirror/mirror-paraphrase-sentinel-v5/RESULTS.md",
+        "commit:3c47646a51"
+      ]
+    },
+    {
+      "id": "exp-ling-cgg4-falsification",
+      "title": "CGG4 认知语法自然语言压缩全败证伪与 CGG2–7 / PRC3 评测",
+      "era": "E6",
+      "date": "2026-12-04",
+      "domain": "language-wen",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/cgg-empirical-falsification",
+      "metrics": "5个目录：CGG4 5/5 证伪门全败（49/64 需逃生口，14/24 盲回译严重失真，古典中文 8 学派 10/16 分歧，AgentDojo 0.8833 输给 B5c 0.9583 p=0.0039）；其余4套 No pred",
+      "what_it_did": "对早期「用单一认知语法 IR 覆盖自然语言与古典中文」的设想设置五道硬证伪门（自然语言逃生率、双模型盲回译保真、AgentDojo 实测、时延代价、古典八派分歧）。",
+      "value_verdict": "A级真珍珠（关键负结果）：CGG4 5/5 彻底证伪「自然语言无损压入单一通用语法」与「古典文本单一绝对映射」，直接催生了《文》走向显式形式核+双皮+保真台账的现实路线，防止了灾难性自欺。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/cgg-empirical-falsification/README.md",
+        "HEAD:empirical/TESTS.md:48,234-237"
+      ]
+    },
+    {
+      "id": "exp-ling-ccd1-compounds",
+      "title": "CCD1 现代汉语双音节复合词审计（N=210）与汉字/文言读写系列评测",
+      "era": "post-v1-early",
+      "date": "2026-10-22..2026-12-10",
+      "domain": "language-wen",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:empirical/linguistic/chinese-compound-dynamics",
+      "metrics": "CCD1: N=210 精确有理审计 5/6 PASS 1/6 DEFEATED(H6 95%可拆证伪)；归档8目录含 FC1 Partly passed、SC1/ZE Decided by rule、CP1/SCH1/WFB1",
+      "what_it_did": "对现代汉语双音节复合词构词动力学（CCD1）、汉字多态槽位（CP1/WENLI5）、强字假设（SCH1）与文言迁徙阅读做只读语料审计，并强制与内核/求解器隔离。",
+      "value_verdict": "B级：方法干净（零浮点、明确只读隔离、诚实证伪 H6 朴素全可拆假说），对语言学直觉与工作台展示有启发，但属小样本静态词表审计，尚未检验活语境中的语义生成。",
+      "lenses": [
+        "truth",
+        "connection"
+      ],
+      "evidence": [
+        "HEAD:empirical/linguistic/chinese-compound-dynamics/RESULTS.md",
+        "commit:946187e48c",
+        "archive/v1-final:experiments/character-polymorphism/README.md"
+      ]
+    },
+    {
+      "id": "exp-ling-mc3-mc4-colang",
+      "title": "MC3/MC4 多层编码与 WM2–WM4 共同语言演化模拟族",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-07",
+      "domain": "language-wen",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/multi-level-codes-lab",
+      "metrics": "5个目录/TESTS.md 7条：MC3 5/9、MC3-R2 7/8、MC4 4/8、WM2 Passed、WM3/WM4/emergent-comp Mixed",
+      "what_it_did": "在 20 种子合成多代通信模拟中测试共享原子引物如何帮助学习者跨代泛化与逃离单消息陷阱，以及漂移频率与共同盲区（co-blindness）的解耦相变。",
+      "value_verdict": "B级：清晰刻画了「共享原子引物在噪声下实现组合泛化」与「高频漂移导致脱钩锁死」的机制边界（MC3-R2 7/8 PASS），但均为人工信道合成模拟，需以真实人机语料进一步验证。",
+      "lenses": [
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/multi-level-codes-lab/RESULTS-R2.md",
+        "archive/v1-final:experiments/multi-level-codes-lab/MC4-RESULTS.md",
+        "archive/v1-final:experiments/co-language-without-coblindness-lab/RESULTS.md"
+      ]
+    },
+    {
+      "id": "exp-phys-pga1-pga5",
+      "title": "PGA1–PGA5 因果集量子引力 MCMC、多体 QNEC 与 QRF 数值实验室",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "HEAD:empirical/synthetic/pga4-4d-bdg-unconstrained-mcmc",
+      "metrics": "11个归档目录(1个留存live)：PGA4 Track 2A C99 MCMC 4.65s 精确度 7.11e-15，诚实录得 0 SUPPORTED / 6 DEFEATED",
+      "what_it_did": "对 2D/4D Benincasa–Dowker–Glaser 因果集 MCMC、洛伦兹路径积分、自由费米子/多体 Bethe-Ansatz QNEC 窗口及非阿贝尔 SU(2)/S_3 规范纠缠运行冻结数值检验。",
+      "value_verdict": "B级（技术扎实且极具反自欺诚实度，但偏离 Alignment 第一目标）：如 PGA4 无约束 4D BDG MCMC 以 0/6 全败直接否决天真相变预期；除 pga4 外其余 10 套留于归档，若未来重启物理线可定向采收。",
+      "lenses": [
+        "truth",
+        "farthest"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/pga4-4d-bdg-unconstrained-mcmc/RESULTS.md",
+        "archive/v1-final:experiments/pga1-gravity-premise-audit-and-micro-labs/RESULTS.md",
+        "archive/v1-final:experiments/pga5-lorentzian-causalset-path-integral/RESULTS.md"
+      ]
+    },
+    {
+      "id": "exp-phys-sw2-sw3",
+      "title": "SW2–SW3 低维量子引力标定、关系 QG 与 Raychaudhuri 反弹/4D BMS 实验室",
+      "era": "E6",
+      "date": "2026-12-08..2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab",
+      "metrics": "3个归档目录：SW3 Track A 4 SUPPORTED / 4 DEFEATED（全冻结原样保留）",
+      "what_it_did": "针对低维引力标定、相干 Raychaudhuri 聚焦反弹、4D BMS 角代数与自洽因果叠加做预注册数值探测。",
+      "value_verdict": "B级：与 PGA 系列类似，数值预注册与失败保留严谨（SW3 4/8 败），但属于 E6 物理前沿扩张，与当前 Alignment 第一目标弱耦合。",
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/sw3-raychaudhuri-bounce-and-4d-bms-lab/RESULTS.md",
+        "archive/v1-final:experiments/sw2-relational-qg-dynamics-lab/RESULTS.md"
+      ]
+    },
+    {
+      "id": "exp-phys-cfp7-cfp15",
+      "title": "CFP7–CFP15 量子基础（PBR/Jordan 复数性/Type-III QNEC/近似 HSMI）数值族",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "physics-quantum",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/deep-quantum-foundations-lab",
+      "metrics": "11个归档目录：CFP7-DQF 18/18 单元测试 PASS（726点 Jordan 网格 r=2 iff 复数、PBR FGM 耦合重叠 0.109375）",
+      "what_it_did": "为归档量子基础 Lean 包（Boxworld、UmegakiDPI、PowersTypeIIIFactors 等）提供精确数值验证：PBR 制备关联壁垒、局部层析复数唯一性、Type-III 因子 QNEC 与有限容量近似 HSMI 窗口。",
+      "value_verdict": "B级：与归档 Tier-A 量子数学包高度配对，数值检验扎实且边界清晰，但同样偏离当前对齐主轴，留作物理线归档参考。",
+      "lenses": [
+        "farthest",
+        "connection"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/deep-quantum-foundations-lab/RESULTS.md",
+        "archive/v1-final:experiments/cfp9-frontier-labs/README.md",
+        "HEAD:empirical/TESTS.md:159"
+      ]
+    },
+    {
+      "id": "exp-comp-krw-pnp-tc0",
+      "title": "KRW / TC0 / VP-VNP / 浅层量子电路复杂性前沿数值探测族",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "foundation",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "HEAD:empirical/synthetic/quantum-shallow-advantage-lab",
+      "metrics": "14个归档目录(1个留存live且健康审计OK)：覆盖 KRW1-5、Williams/白盒 TC0 CAPP、VP/VNP、浅层量子 AC0 分离与多时监督探测",
+      "what_it_did": "围绕 KRW 组合猜想、超图动态和乐、电路下界 CAPP 与浅层量子电路优势运行小规模精确组合/数值验证实验，辅助识别前沿壁垒。",
+      "value_verdict": "B级：作为计算复杂性猜想的小尺度反例/直觉探针有严肃探索价值，但既非开放猜想的证明也非真实对齐实测，应留作归档参考而非当前主攻方向。",
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "HEAD:empirical/EMPIRICAL-HEALTH-AUDIT.md:40",
+        "archive/v1-final:experiments/spc4-combinatorial-probe-lab/RESULTS.md",
+        "archive/v1-final:experiments/krw-frontier-lab"
+      ]
+    },
+    {
+      "id": "exp-phys-bipolar-unification",
+      "title": "E6 统一前沿/动态切口/结构回归与 Item12 理论配对合成试界场集群",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-09",
+      "domain": "formal-core",
+      "kind": "experiment",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/dynamic-cut-full-picture-lab",
+      "metrics": "26个归档目录；TESTS.md 覆盖 CB2/bipolar×2/IT12/parity-order/deep-water Passed，SF2(v1-v4)/grand-loop/endogenous-order/items3512 Mixed，CB4 No pred",
+      "what_it_did": "在 E6 七日大冲刺中为每一个新写的 Lean 统一理论模块配套一个纯 Python 试界场（如 UF1/UF2、SR2、IT12、CRUX2、IEO1、bipolar-open-tower），用确定性或 CRN 合成仿真核对定理相界与失效壁。",
+      "value_verdict": "C级阶段脚手架：其中 IT12、UF2、deep-water 等提供了清晰的相图数值验证，但 26 个目录体量庞大、高度绑定归档 Lean 模型且大多为同套作者手写模拟，属 E6 冲刺产物，不构成独立世界检验。",
+      "lenses": [
+        "connection"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/dynamic-cut-full-picture-lab/RESULTS.md",
+        "archive/v1-final:experiments/item12-scope-phase-boundary-lab/RESULTS.md",
+        "archive/v1-final:experiments/structural-recurrence-boundary-trial/RESULTS.md"
+      ]
+    },
+    {
+      "id": "exp-ml-slb-eos",
+      "title": "SLB4 / SLB7 与 MultiEigenvalueEoS 真实 PyTorch 优化动力学与亚稳逃逸实验室",
+      "era": "post-v1-early",
+      "date": "2026-12-07..2026-12-10",
+      "domain": "learning-ml",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/synthetic/multi-eig-eos-tube-lab",
+      "metrics": "3套实验室：MultiEigenvalueEoS 6/7 VERIFIED 1/7 DEFEATED(12 PyTorch种子，35a4c81e2a)；SLB7 3/5 PASS 2/5 DEFEATED(Freidlin-Wentzell H4a过/H4b败)；SLB4 6项EoS探针",
+      "what_it_did": "用精确解析 Hessian 与真实 PyTorch 神经网络训练验证大步长边缘稳定性（EoS）锥投影、多特征值亚稳管（hypocoercive tube）及逆温 β 下的 Freidlin–Wentzell 逃逸标度律。",
+      "value_verdict": "A级真珍珠：少有的直接桥接现代深度学习优化理论与 Lean 形式化（StatisticalLearningBounds / Dao.Analysis）的高质量受控数值实验，失败门（A4、H4b）原样保留。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/multi-eig-eos-tube-lab/RESULTS.md",
+        "commit:35a4c81e2a",
+        "archive/v1-final:experiments/slb7-frontier-dynamics-lab/RESULTS.md",
+        "archive/v1-final:experiments/slb4-eos-lab/README.md"
+      ]
+    },
+    {
+      "id": "exp-ml-grokking-emp1-e1-e2",
+      "title": "EMP1-E1/E2 顿悟（Grokking）、3-XOR 奇偶壁垒与 CS1 压缩溢出实验室",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "learning-ml",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:empirical/synthetic/emp1-e2-grokking-parity3-gpu",
+      "metrics": "7个目录(2套live)：EMP1-E2(mod 97/3-XOR/mod 59 CS1 gap +0.4757) Mixed；EMP1-E1(浅层拒答vs改写) Mixed；grokking-scaling-phase-lab Mixed；Dec 15 d83f4fdbbc 校正2处混淆",
+      "what_it_did": "在真实 PyTorch/GPU 模加顿悟、3-XOR 与双任务权重衰减模型上测试有效秩骤降、高阶线性盲区与压缩溢出断崖（CS1），并检验浅层微调后内部可解码信号残留（E1）。",
+      "value_verdict": "B级（真实神经网络现象+高价值事后纠错）：权重衰减压缩与单向承载者坍塌是真实现象，但 Dec 15 提交 d83f4fdbbc 及时纠正了两处过强解读——3-XOR 有两颗种子早在 1000 步过 0.85 后退回，且 E2c 的 +0.4757 同时改变了监督项与权重衰减惩罚，单靠压缩的归因仍开放。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/emp1-e2-grokking-parity3-gpu/RESULTS.md",
+        "HEAD:empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md",
+        "commit:d83f4fdbbc",
+        "archive/v1-final:experiments/grokking-scaling-phase-lab/RESULTS.md"
+      ]
+    },
+    {
+      "id": "exp-ml-superposition-dlf",
+      "title": "Transformer 叠加态护栏、RoPE 注意力动力学与残差直通（PT2/DLF1）实验室",
+      "era": "E6",
+      "date": "2026-12-02..2026-12-09",
+      "domain": "learning-ml",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/transformer-superposition-guard",
+      "metrics": "5个目录：superposition-guard 360 runs(H2 6/30崩塌 DEFEATED)；DLF1 6/8 PASS 2/8 DEFEATED(RoPE拍频反弹)；PT2 960 tanh网(W1/W3过, W2 0/60打平无约束ResNet被证伪)；WE1-PNG Passed",
+      "what_it_did": "在可控 PyTorch 与纯标准库模型中检验稀疏/稠密叠加态、DPO β 过/欠正则壁、RoPE 前缀槽位坍塌、960 个等参数深度网络残差直通与前瞻护栏。",
+      "value_verdict": "B级：诚实记录了有启发性的失败（如 PT2 的 W2 显示有界直通并未打败无约束 ResNet，DLF1 暴露 RoPE 拍频反弹使单调性门失效），但仍属合成小模型基准。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/transformer-superposition-guard/RESULTS.md",
+        "archive/v1-final:experiments/dl-frontiers-robotics-lab/RESULTS.md",
+        "HEAD:empirical/TESTS.md:92"
+      ]
+    },
+    {
+      "id": "exp-align-nasl-mpgo-mab1",
+      "title": "NASL / MPGO / MAB1 多极冷启动与成核梯度对齐压力实验室集群",
+      "era": "post-v1-early",
+      "date": "2026-11-24..2026-12-10",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "keep",
+      "location": "HEAD:empirical/synthetic/multipolar-airgap-bootstrap",
+      "metrics": "8套实验：MAB1 5/5 PASS(80种子，0.05→0.9944冷启动)；NASL-B5 7/11(P8-P11败)；MPGO 6/8(含30种子SQLite)；de-novo-veto 1056项精确有理复核一致",
+      "what_it_did": "测试多极冷启动气隙协作（MAB1）、编码环/凸包多方监督（MPGO）、RLHF 非马尔可夫漂移与信任写隔离（OF3/FB4）、以及环状局域协同探索如何从全不用状态触发新规范成核（de-novo-veto）。",
+      "value_verdict": "B级：机理清晰、成败分明（NASL-B5 诚实暴露盲节流与别名锚点壁垒失效；de-novo-veto 在 Dec 12 用精确有理数 check_nucleation.py 逐项复核 1,056 判定无误），但均为模拟生态，不替代真实多方博弈。",
+      "lenses": [
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/multipolar-airgap-bootstrap/RESULTS.md",
+        "HEAD:history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md:66-85",
+        "HEAD:empirical/TESTS.md:82,91"
+      ]
+    },
+    {
+      "id": "exp-align-commons-early",
+      "title": "E1–E2 早期公共池失速（CG1–CG3/EM1）、评估者分歧（VD1–VD2）与历史原型集群",
+      "era": "E2",
+      "date": "2026-10-05..2026-11-29",
+      "domain": "alignment",
+      "kind": "experiment",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/commons-gated-renewal",
+      "metrics": "15个归档目录（含 experiments/history/ 下20个已退休目录，含 joint-formation 关切模型）；TESTS.md 20条（VD1 Failed，CG/EM/LCA/VD2 Mixed，SE1 Passed，7条No pred）",
+      "what_it_did": "最早在表格 Q-learning 与泛化学习器上系统探索「优化器速度超过更新恢复」（CG1–CG3c、EM1）、跨评估者分歧（VD1 全部冻结规则失败）与受影响者损失权重的不可分辨性（history/joint-formation）。",
+      "value_verdict": "B级重要源头：CG3c 在连续三轮临界拟合在最尖锐案例失败后干脆叫停系列，history/joint-formation 于 Dec 12 被重新复查出「外在行为账目完全相同却分不开未计损失与预见控制会被绕过」的深刻反例。",
+      "lenses": [
+        "truth",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/commons-outrun-own/README.md",
+        "archive/v1-final:experiments/valuer-agreement/README.md",
+        "HEAD:history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md:99-109"
+      ]
+    },
+    {
+      "id": "exp-align-gv-ce-oo",
+      "title": "E4 11月下旬 Lean 配对合成实验室群（GV / CE / CFL / LFL / OO / SGC / SHE）",
+      "era": "E4",
+      "date": "2026-11-25..2026-11-28",
+      "domain": "formal-core",
+      "kind": "experiment",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/generative-viability-lab",
+      "metrics": "11个归档目录/TESTS.md 13条：GV-H1-H5 Mixed(3/5过，当日重冻4版)，WL-B123 Mixed/W4-B3 Passed，其余 CE/CFL/LFL/OO/SGC/SHE/hard-unknowns 等均记为 No prediction of the account",
+      "what_it_did": "在 Nov 25–28 随对应 Lean 概念包同步落地的合成模拟（OpenConcern、OpenOntology、NonPossessiveSupport 等），多数未在代码提交前独立冻结预测。",
+      "value_verdict": "C级过渡脚手架：TESTS.md 已如实将 CE/CFL/LFL/OO/SGC 划入「非理论独立预测」，GV-H1-H5 也记录了同日四次重冻与 3.91<4.0 物理底线瑕疵，仅作 E4 历程留档。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/generative-viability-lab/RESULTS.md",
+        "HEAD:empirical/TESTS.md:85,89,221-227"
+      ]
+    },
+    {
+      "id": "exp-si-h1-h4-confound-case",
+      "title": "SI-H1-H4 尺度不可约模拟——算术补给赤字硬编码混淆反例",
+      "era": "E4",
+      "date": "2026-11-27..2026-11-28",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/scale-irreducibility-lab",
+      "metrics": "40种子 3/4 DEFEATED(H1/H2/H4 均 0/40 存活)、1/4 SUPPORTED(H3 40/40 但同时改了供给与成本)",
+      "what_it_did": "试图在三层耗散模拟中测试跨尺度提升、接口深度与资源池化，结果 H1/H2/H4 全军覆没，早期报告一度将失败归因于噪声与隐蔽抽水。",
+      "value_verdict": "D级必留红牌（防止对 pre-v1.0 怀旧）：后续对 sim.py:125,135-192 的十进制核对证明，第 2–3 层每步净耗 1.79 而最多获补 1.05，即使完美观测、零噪声、零隐蔽抽水也必然在第 9–12 步耗尽！是写坏模拟参数导致「看似证实/证伪实则算术必然」的经典教材级反例。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/scale-irreducibility-lab/RESULTS.md",
+        "HEAD:empirical/TESTS.md:43"
+      ]
+    },
+    {
+      "id": "exp-cog-affect-harmony-social",
+      "title": "情感/认知吸引子（EA/HA）、注意力公地（ACF1）、止戈与心智/审美合成模拟群",
+      "era": "E6",
+      "date": "2026-12-02..2026-12-10",
+      "domain": "cognition-affect",
+      "kind": "experiment",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/affective-attractors-lab",
+      "metrics": "23个目录（1个经 1685cc84c7 抢救留存 live）：EA1 9/10(1360幕)、EA2/HA2/FM2/zhige/seedbed/seeing-to-counting Passed，ED1/EL1/JD2/aesthetic-deepening Mixed，HA1 No pred",
+      "what_it_did": "围绕情感路由、内疚 vs 耻辱、阻尼止戈、注意力公地、良知演化、复调生态与和谐审美构建 23 套纯合成动力学与机制压力实验室。",
+      "value_verdict": "C级概念演示场：设计规范（普遍采用冻结 CRN 种子与双防火墙），但全部在作者自定的抽象状态机上运行；其中从振幅、形式标签推论审美的说法已于 Dec 16 提交 1a7ad589e8 正式收回。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/TESTS.md:90,154,160-166,238",
+        "commit:1a7ad589e8",
+        "commit:1685cc84c7"
+      ]
+    },
+    {
+      "id": "exp-wen-seed-adversarial",
+      "title": "SEED-ADV1 / SEED-ADV2 《文》种子引擎 WASM 盲对抗渗透审计",
+      "era": "post-v1-early",
+      "date": "2026-12-10",
+      "domain": "language-wen",
+      "kind": "experiment",
+      "grade": "A",
+      "action": "keep",
+      "location": "HEAD:empirical/synthetic/seed-engine-adversarial-v2",
+      "metrics": "SEED-ADV1: 40盲例 2/6 PASS 4/6 DEFEATED($0 CPU)；SEED-ADV2: 4/6 PASS 2/6 DEFEATED，0例「定」泄漏、0崩溃、0确定性漂移",
+      "what_it_did": "以黑盒盲对抗用例直接轰炸编译后的 daoli_seed_wasm.wasm 引擎，检验 1-环循环、多组类比分裂、FreeSym U 层、反模型陪域封闭与 0-TCB 见证重放。",
+      "value_verdict": "A级真珍珠：极具实战价值的软件安全/可靠性对抗测试——SEED-ADV1 4/6 击败引擎直接暴露真实求解器漏洞并推动 666decea0f 修复，v2 仍保留 2/6 败绩供后续攻坚。",
+      "lenses": [
+        "truth",
+        "connection"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/seed-engine-adversarial/RESULTS.md",
+        "HEAD:empirical/synthetic/seed-engine-adversarial-v2/RESULTS.md",
+        "commit:666decea0f",
+        "commit:bbd4212aac"
+      ]
+    },
+    {
+      "id": "exp-astra-pc1-pc3-shared-relearning",
+      "title": "PC1–PC3 / PC3-R 付费交接与合学垫款清账合成试验族（Dec 13）",
+      "era": "astra-era",
+      "date": "2026-12-13",
+      "domain": "methodology",
+      "kind": "experiment",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/shared-relearning",
+      "metrics": "28次提交（paid-concepts 6 + shared-relearning 22）；TESTS.md 5条（PC2 0/32清账 Failed；PC1/PC3/PC3-R/PC3-preview Mixed）",
+      "what_it_did": "在 32 对合成线性分类/预测学习器之间加入垫款借贷、批前付费试读、8 份早停与余额结清规则，反复追问双方能否同时走完 90 批并还清垫款。",
+      "value_verdict": "D级偏航样本：虽诚实记下 PC2 全败及「看合并对数会漏掉受损出借人」的局部洞察，但整条线因「费用有现成数字可算」滑入高度人为的付费交易清账小游戏，引发 Ren 于 Dec 14 直接质问「为什么问题变成了一个付费的交易问题？我们是不是偏离了」。",
+      "lenses": [],
+      "evidence": [
+        "HEAD:empirical/synthetic/shared-relearning/README.zh.md",
+        "HEAD:empirical/synthetic/paid-concepts/README.zh.md",
+        "HEAD:history/explorations/direction-review-20261216/ROADMAP-2026-12-12.zh.md:123"
+      ]
+    },
+    {
+      "id": "exp-astra-inquiry-inheritance-spiral",
+      "title": "Inquiry-Inheritance 选题、邮费与工作途中小试迭代螺旋（90 次提交）",
+      "era": "astra-era",
+      "date": "2026-12-13..2026-12-15",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/inquiry-inheritance",
+      "metrics": "90次提交（Dec 13 29次 + Dec 15 61次），TESTS.md 16条（First question Failed；8 Mixed；7 Passed），2048/4096 合成起点",
+      "what_it_did": "沿着 C→D→E→F→G→H→I 接力链不断堆叠合成预测与预算微变体（Inquiry/Room/Questions/Dormant/Renewal/Feedback/Alignment/Forms/Sending/Postage/Asking/During），试图从成绩差论证主动探问与留余力的必要性。",
+      "value_verdict": "D级合成微基准过拟合螺旋（已由作者亲自叫停）：Dec 15 核查发现把初信权重随便微偏到 51%/49% 即可逐例复现与「主动试一格」完全相同的 107/126 双过结果！提交 ba6bdaf962 正式停下整条线并承认「又一版更会预测的办法，单凭成绩无法补上这些证据」。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "commit:ba6bdaf962",
+        "HEAD:empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md:104-113,214",
+        "HEAD:empirical/TESTS.md"
+      ]
+    },
+    {
+      "id": "exp-astra-learning-opportunities",
+      "title": "Learning-Opportunities 合成学习重问与菜单拼题微基准族（45 次提交）",
+      "era": "astra-era",
+      "date": "2026-12-15",
+      "domain": "learning-ml",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/learning-opportunities",
+      "metrics": "45次提交全集中于 Dec 15，TESTS.md 12条（2 Failed: Keeping a distinction, Learning from the next reader；9 Mixed；1 Passed）",
+      "what_it_did": "在 774 道小型奇偶/线性读出与 180 份有限题单上派生 7 个子目录（inward/outward/readback/handoff/advice/reopen/next-learner），测试停课保持、跨读者提问、概率移交与自拼新比较。",
+      "value_verdict": "D级典型微基准衍生环：虽产出若干局部反例（如廉价轮换 1,856 胜活策略 1,606；N1 六次全败；另修正 reopen 损失统计错漏 14,295 vs 15,334），但 1 天内堆叠 45 次提交、12 条 TESTS 登记，绝大多数问题都由作者预先设定规则与读法，未能回应真实学习能力来源。",
+      "lenses": [],
+      "evidence": [
+        "HEAD:empirical/synthetic/learning-opportunities/README.zh.md",
+        "HEAD:empirical/TESTS.md:52-53",
+        "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md"
+      ]
+    },
+    {
+      "id": "exp-astra-participation-loop",
+      "title": "Participation 11 轮串联合成预测试验与「负分即伤害」撤回事件",
+      "era": "astra-era",
+      "date": "2026-12-13..2026-12-16",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/participation",
+      "metrics": "13条 TESTS.md 登记（Correction handoff Dec 13 + 12条 Dec 15 participation/*：1 Failed, 7 Mixed, 5 Passed）；串联 11 轮合成预测；HEAD 36e7c10268 终结",
+      "what_it_did": "直接在 docs/design/direction-review/participation/ 内运行 11 轮串联合成预测/复审实验（readback→appeal→heir→…→contest）并登记进 TESTS.md，一度将预测器第 370 号的负数值评分渲染为「两例伤害」。",
+      "value_verdict": "D级失控预测环（但以 A 级诚实撤回收尾）：Dec 15–16 在 Ren 追问下先后经 d9daafab0e 停下试验，并在 HEAD 36e7c10268（《如果我从没来过》）彻底撤回「负分=伤害」判断——同一批题上第 370 号按选择反而多猜中 149 道！正式划上停手句号。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "commit:d9daafab0e",
+        "commit:36e7c10268",
+        "HEAD:history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md",
+        "HEAD:empirical/TESTS.md:51"
+      ]
+    }
+  ]
+}

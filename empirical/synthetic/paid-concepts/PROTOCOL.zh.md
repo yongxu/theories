@@ -2,7 +2,7 @@
 
 2026-12-13　预注册　内部标识 `PC1`　合成、配对、单机 CPU
 
-[问题来历](../../../docs/design/direction-review/LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md#next) · [既有审阅](../../../docs/design/direction-review/CONTINUITY.zh.md#recheck) · [经验登记](../../TESTS.md)
+[问题来历](../../../history/explorations/direction-review-20261216/LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md#next) · [既有审阅](../../../history/explorations/direction-review-20261216/CONTINUITY.zh.md#recheck) · [经验登记](../../TESTS.md)
 
 **问题。** 一个从连续误差里学会新关系的处理者退场。后继者花费储备接手。能否沿用学到的关系，省出再建下一代的条件？如果关系已经变化，旧经验会不会占住唯一能学新关系的位置？接手者能否只看自己使用这份经验的后果，决定是否把位置让出来？
 

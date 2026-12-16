@@ -7,9 +7,9 @@ use daoli_wen_li::WenLiLaw;
 use daoli_wen_skin::{admit_source, NameRef, Skin, SkinSideTable};
 use daoli_wen_ti::{Fuel, Store, Wall};
 
-const DATA: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/voice/receipts.txt");
-const VOICE: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/voice/voice.wenz");
-const ARRIVAL: &str = include_str!("../../../../docs/design/direction-review/encounter-reference/voice/arrival.wenz");
+const DATA: &str = include_str!("fixtures/voice/receipts.txt");
+const VOICE: &str = include_str!("fixtures/voice/voice.wenz");
+const ARRIVAL: &str = include_str!("fixtures/voice/arrival.wenz");
 const LOGIC: &str = include_str!("../../../wen-native/00_c0_bootstrap.wenz");
 
 // The two paths are constructors, never posits available to the successor.

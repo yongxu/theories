@@ -2,8 +2,10 @@
 
 > [中文](BREAKTHROUGH.zh.md) · [Home](../README.md) · [Docs](README.md) · [Flagship Essay LIVING-SEED](LIVING-SEED.md) · [Formal Kernel](KERNEL.md) · [Formal Spine formal/](../formal/README.md) · [Normative Stance THEWAY](../THEWAY.md)
 >
+> **Historical Snapshot (`2026-12-10`, reconciled `2026-12-11`–`12`):** Preserves the v1.0 architectural synthesis that separated `Unfolding (一动) → Meta-Structure (元) → The Way (道)` so *Dao* is no longer overloaded across causal ground, formal meta-laws, and ethical orientation. It is **not** a competing front door: for current full-picture navigation, live formal anchors, and full-history calibration, start with [**Full-Picture Docs Map (`docs/README.md`)**](README.md), [**Formal Mathematical Kernel (`docs/KERNEL.md` / `docs/KERNEL.zh.md`)**](KERNEL.md) ([中文](KERNEL.zh.md)), [**Alignment Verification Ledger (`docs/LOOP.md`)**](LOOP.md), and [**Full-History Archaeology (`history/archaeology/README.zh.md`)**](../history/archaeology/README.zh.md).
+>
 > **Unfolding as ground (`一动`), Meta-Structure as mirror (`元`), Open Life as the Way (`道`).**  
-> This essay records an earlier division of the work. The [current research guide](design/direction-review/README.md) follows a local rule through to language and intervention.
+> The frozen `2026-12-12–16` exploration archive that followed this stage lives read-only at [`history/explorations/direction-review-20261216/README.md`](../history/explorations/direction-review-20261216/README.md).
 
 ---
 
@@ -91,7 +93,7 @@ This snapshot preserves four open questions from that stage. The formation of st
 
 ### 2. Verify Locally in 60 Seconds (100% Offline)
 ```bash
-# 1. Static cutover gate: clean 7-entry layout, 0-axiom architecture, relative links & firewalls
+# 1. Static cutover gate: clean 8-entry layout, 0-axiom architecture, relative links & firewalls
 python3 -B -O wen/scripts/cutover_verify.py --static-only
 
 # 2. Try Open Mirror locally (pure Python stdlib, zero build)

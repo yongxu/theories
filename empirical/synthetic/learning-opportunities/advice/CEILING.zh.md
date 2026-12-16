@@ -1,6 +1,6 @@
 # 我们给学习者的门槛，当真有机会越过吗？
 
-2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · 读过 K、S 的全部结果和[智能参与研究对自己门槛的追查](../../../../docs/design/direction-review/participation/README.zh.md#appeal)后提出。以下只诊断原判，不为它另定成绩。
+2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · 读过 K、S 的全部结果和[智能参与研究对自己门槛的追查](../../../../history/explorations/direction-review-20261216/participation/README.zh.md#appeal)后提出。以下只诊断原判，不为它另定成绩。
 
 K4 在六次都失败。试做最初付掉 947 次差异，检验期比照报多 287。哪怕 B 事先就知道这一批检验的全部答案，在约定给他的选择里，他有没有可能赢回这笔差额？
 

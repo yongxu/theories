@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BecomingPalomar.quotient_reads_alike",
+    "BecomingPalomar.agree_refutes_closed_cert",
+    "BecomingPalomar.realized_quotient_exists_iff",
+    "BecomingPalomar.closed_capture_locked_stays",
+    "BecomingPalomar.gfp_step_viability",
+    "BecomingPalomar.dissipative_neutral_invariant",
+    "BecomingPalomar.total_refutes_crossed_relations",
+    "BecomingPalomar.diagonal_gap_unsaid",
+    "BecomingPalomar.unfolding_never_returns",
+    "BecomingPalomar.finite_prefix_cannot_certify_eternal",
+    "BecomingPalomar.dynamics_cannot_entail_normative_stance",
+    "BecomingPalomar.dual_clock_six_unit_separation"
+  ],
+  "definition_names": [
+    "BecomingPalomar.pacedOrbit",
+    "BecomingPalomar.loopOrbit"
+  ],
+  "permitted_axioms": [],
+  "enable_nanoda": false
+}

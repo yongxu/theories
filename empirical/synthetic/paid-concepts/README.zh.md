@@ -53,6 +53,6 @@
 
 [逐条证据](settlement.tsv)列出最高首付、尾款、尾款与自查费扣完再减第 60 批门槛的差，以及两个期限各有没有可行方案。横杠表示到不了第二次付款。换向自查组有 8 条能走到付款，最接近的是 1261314。首次付 0.333074，第二次须付 1.106926，第 60 批仍差 0.118301。这个差只量到第三代首批。[正序复算](settlement.py)独立搜索首付，与 Lean 的倒推逐行相符。
 
-算出最高首付用到了未来的整段账。[当事人事前能作同一决定](../../../docs/design/direction-review/learned-review/READINGS.zh.md#L55)的条件更强。同一记录下任意两份可能的未来账单都须容许一笔共同首付，含每份与自己。这里用到了可行首付连成区间的性质。[后续配对检验](../shared-relearning/README.zh.md)把出借者的损失也记在内，四项预测都没有通过。另见[把同一余额定理用于反复换人](../../../docs/design/direction-review/learning-renewal/README.zh.md)。那里可以用上次查找的结果选择接下来的试探，能否收回价钱又取决于供给和容量。
+算出最高首付用到了未来的整段账。[当事人事前能作同一决定](../../../history/explorations/direction-review-20261216/learned-review/READINGS.zh.md#L55)的条件更强。同一记录下任意两份可能的未来账单都须容许一笔共同首付，含每份与自己。这里用到了可行首付连成区间的性质。[后续配对检验](../shared-relearning/README.zh.md)把出借者的损失也记在内，四项预测都没有通过。另见[把同一余额定理用于反复换人](../../../history/explorations/direction-review-20261216/learning-renewal/README.zh.md)。那里可以用上次查找的结果选择接下来的试探，能否收回价钱又取决于供给和容量。
 
-回到[谁能让自己下一次还能学习](../../../docs/design/direction-review/LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md#next)。付费之后才发现错了，已经太晚。若不赠送资源，只允许推迟一部分付款，谁能先担下这一批的风险，后一次收入还够不够还清并重建？
+回到[谁能让自己下一次还能学习](../../../history/explorations/direction-review-20261216/LEARNING-TO-KEEP-LEARNING-2026-12-13.zh.md#next)。付费之后才发现错了，已经太晚。若不赠送资源，只允许推迟一部分付款，谁能先担下这一批的风险，后一次收入还够不够还清并重建？

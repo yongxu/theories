@@ -1,0 +1,1047 @@
+{
+  "section": "lean_pre_v1",
+  "generated_at": "2026-12-16",
+  "snapshot_commit": "36e7c10268",
+  "summary": {
+    "archive_tag": "archive/v1-final",
+    "archive_commit": "51a1415c6735e7d335ae750331a5ea5ef3d6c4eb",
+    "archive_date": "2026-12-10 02:17:44 +0700",
+    "toolchain": "leanprover/lean4:v4.30.0-rc2",
+    "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
+    "total_archive_lean_files": 4664,
+    "total_archive_loc": 2201003,
+    "total_archive_theorems": 125261,
+    "total_archive_defs": 73048,
+    "custom_axioms": 0,
+    "total_sorry": 85,
+    "active_lake_libs": 150,
+    "periphery_manifest_modules_covered": 139,
+    "periphery_manifest_modules_total": 139,
+    "item_count": 36,
+    "grade_counts": {
+      "A": 15,
+      "B": 12,
+      "C": 5,
+      "D": 4
+    },
+    "notes": "完整覆盖 archive/v1-final 全部 4,664 个 .lean 文件（0 个 .lake 依赖副本、0 个自定义公理）与 periphery-manifest.json 全部 139 个注册模块，外加 1 个独立抢救区包（refs/salvage/20261210-pre-v1-0505:wen-fib-taxonomy）。"
+  },
+  "items": [
+    {
+      "id": "lean-pre-becoming-kernel",
+      "title": "Becoming 零公理核心与母核枢纽（Becoming.Kernel.* + EvaluativeIndependence / FinitePrefixFirewall / ClosedCapture / Viability）",
+      "era": "E2",
+      "date": "2026-10-09..2026-12-09",
+      "domain": "formal-core",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "keep",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/",
+      "metrics": "19 files, 15,011 LOC, 1,010 thms, 307 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "在仅导入 Init 的纯构造零公理环境中建立 6 大核心模块（Modal、DissipativeOpen、Enriched、Diagonal、FiniteCounting、PredicateIteration）及 13 个高扇入母核枢纽（FinitePrefixFirewall、EvaluativeIndependence、ClosedCapture、Viability、OplaxHistory、SeamLoop、FallibleInquiry、FreeMass、ConditionalWeights、FreeEnergyCounting、Boundaries 等）。正式证出双铁律验⊭（有限前缀不可证永安）与独⊭（动力学不蕴含价值取向）、Lawvere 对角展开与计数鸽笼下界。",
+      "value_verdict": "前 v1.0 最稳健、复现率最高的形式化资产，且已在 Dec 9–10 提炼并留存于 HEAD:formal/Dao/Core/。前提边界清晰：零公理仅保证逻辑层面无额外假设，真实建模前提（离散步、自然数计数、前缀可观测范围）由外围或具体模型显式承担；早期 Becoming.RuleCapture.ReadsShare 的无记忆缺陷已在 v1.0 后修复。",
+      "lenses": [
+        "truth",
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean:208-389",
+        "archive/v1-final:theories/becoming/results/KERNEL-INDEX.md"
+      ],
+      "member_packages": [
+        "Becoming.FallibleInquiry"
+      ]
+    },
+    {
+      "id": "lean-pre-statistical-learning-bounds",
+      "title": "统计学习与深度学习前沿界库（StatisticalLearningBounds）",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-09",
+      "domain": "learning-ml",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/",
+      "metrics": "29 files, 33,017 LOC, 597 thms (55.3 LOC/thm), 380 defs, 28/29 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "前 v1.0 数学技术深度最高峰。在 Mathlib 测度论与凸分析上实证了 Steinke–Zakynthinou 超样本条件互信息泛化界（infoGen_steinke_zakynthinou_cmi_bound，518L）、Hardt–Recht–Singer 非凸 SGD 烧入稳定性（hrs_nonconvex_sgd_burnin_stability，474L）、Tarzanagh 注意力 Token-SVM KKT 方向收敛（attnTrain_locally_optimal_token_svm_kkt，521L）、Nagarajan–Kolter 一致收敛失效墙（418L）、Sauer–Shelah/Rademacher/PAC-Bayes、Edge of Stability 自稳定、AdamW/LayerNorm/LoRA 与 RLVR 几何。",
+      "value_verdict": "货真价实的研究级 Mathlib 形式化（2,007 处 Real.*、750 处 MeasureTheory/Tendsto/Deriv、322 块 calc），绝非玩具包装。但 v1.0 切仓时整包遗弃，formal/Dao/Learning/ 仅保留 4,176 LOC 极简片段；且包内大多文件仅在末尾附带核心防火墙调用（除 VCRademacher 实打实桥接 Becoming.FreeMass.shattering_wall），定向提炼时需明确其属于独立统计学习分析层。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/InformationTheoreticCMI.lean:776-1351",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FiniteStepSGDStability.lean:899-1373",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean:384-905",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean:1157-1267"
+      ],
+      "member_packages": [
+        "StatisticalLearningBounds"
+      ]
+    },
+    {
+      "id": "lean-pre-quantum-operator-umegaki",
+      "title": "有限维量子算子代数与 Umegaki DPI 簇（QuantumOperatorLayer + UmegakiDPI + QuantumMultiBody + UniversalKernel）",
+      "era": "E4",
+      "date": "2026-11-26..2026-12-08",
+      "domain": "physics-quantum",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/",
+      "metrics": "33 files, 23,433 LOC, 995 thms, 345 defs, 12 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "在复矩阵算子代数上从零证明有限维 Kraus 通道的 Kadison–Schwarz 不等式（kadison_schwarz，96L）、Umegaki 量子相对熵数据处理不等式（umegakiRelEntMat_dpi_kraus，L1020，经由谱分解与预解积分 antiderivG）、量子 Pinsker 不等式（97L）、谱分裂对易定理（commute_of_spectralSplit_family 541L / exists_spectralSplit 529L）、Petz 恢复映射、Bell 盲区、多体 Pauli 反交换与子代数交换子盲区，并通过 EvaluativeFirewallBridge（92 处 Becoming 引用）把独⊭抬升到非交换算子通道。",
+      "value_verdict": "前 v1.0 第二大硬核数学高峰（QuantumOperatorLayer 含 4,072 处矩阵/厄米/正定算子操作，UmegakiDPI 获 Phase 2 独立复核确认非平凡）。前提边界在文件头诚实写明：限于有限维矩阵代数，不含无限维 Type II/III 或连续谱。v1.0 切仓时 100% 归档，formal/Dao/ 零量子算子模块留存。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/umegaki-dpi/UmegakiDPI/Core.lean:237-1081",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/EvaluativeFirewallBridge.lean:1-452",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-multi-body/QuantumMultiBody.lean"
+      ],
+      "member_packages": [
+        "QuantumOperatorLayer",
+        "UmegakiDPI",
+        "QuantumMultiBody",
+        "UniversalKernel"
+      ]
+    },
+    {
+      "id": "lean-pre-quantum-foundations-renou-boxworld",
+      "title": "量子唯一性、复数必要性与本体基础簇（QuantumUniqueness + CausalSpaceProjection + QuantumOntic/Deep/FrontierFoundations）",
+      "era": "E6",
+      "date": "2026-12-01..2026-12-08",
+      "domain": "physics-quantum",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/",
+      "metrics": "31 files, 24,204 LOC, 806 thms, 454 defs, 16 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "形式化多条现代量子基础重要分离定理：Boxworld 动力学平凡性（gbit_revAuto_is_d4 证明单 gbit 可逆群仅为离散二面体群 D4，gbitBip_zeroRayCount_twelve_eq_prodVertex 292L 证明双体 boxworld 顶点必为乘积态，对照 Bloch 球连续可逆性）；Renou 等（2021 Nature）实数 vs 复数量子理论网络分离（renou_real_network_lt_six_sqrt_two 206L vs renou_complex_network_attains_six_sqrt_two 80L）；以及宽松 PBR 逆见证、AQFT 模流与无信号通道边界。",
+      "value_verdict": "极罕见的真凸几何与量子信息基础形式化高地（BoxworldDynamicalTriviality 1,987L 与 RenouNetwork 均经源码核验为硬推演）。边界在于：与主线对齐任务距离较远，且与 Becoming 的连接大多仅为末尾的 ParamIndep/情境分裂封装；若未来重启量子物理支线，此簇是首选提炼池。",
+      "lenses": [
+        "truth",
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/BoxworldDynamicalTriviality.lean:323-1411",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/causal-space-projection/CausalSpaceProjection/RenouNetwork.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/RelaxedPBR.lean"
+      ],
+      "member_packages": [
+        "QuantumUniqueness",
+        "CausalSpaceProjection",
+        "QuantumOnticFoundations",
+        "QuantumDeepFoundations",
+        "QuantumFrontierFoundations"
+      ]
+    },
+    {
+      "id": "lean-pre-powers-typeiii-connes-qnec",
+      "title": "Powers Type III 因子与 Connes 上循环 / KMS-QNEC 簇（CFP9AnalyticFrontiers 核心 + TypeIIIQNEC）",
+      "era": "E6",
+      "date": "2026-12-07..2026-12-09",
+      "domain": "physics-quantum",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/",
+      "metrics": "12 files, 11,718 LOC, 318 thms, 234 defs, 9 Mathlib, 0 axioms, 0 sorry（已剔除 D 级 NonPerturbative2DJTAndPageCurve.lean）",
+      "what_it_did": "以有限柱面归纳极限严格构造 Powers R_λ Type III 因子模型，证明无 KMS 兼容有限迹（powers_no_kms_compatible_finite_trace，217L）、模自同构共轭 Δ^{it}（deltaPowIt_conj_gnsOp，200L）、矩阵与 Powers 柱面上的 Connes Radon–Nikodym 1-上循环及其截断无关性（powersConnesCocycle_cutoff_independent，189L）、张量量子比特 Kraus 偏迹（406L）与 KMS 带和规则凸性。",
+      "value_verdict": "源码核验确认其算子代数与复分析推演高度扎实（注意：已将同目录下线性拼装的 NonPerturbative2DJTAndPageCurve.lean 剥离评为 D 级）。同时暴露典型尾章盖章现象：PowersTypeIIIFactors.lean 3,643 行中仅在最后 L3470 与 L3627 调用 Becoming.Kernel.Modal 盖上验⊭/独⊭印章，主体为独立算子代数工作。",
+      "lenses": [
+        "truth",
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean:1-3643",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean:52-630",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/B04KMSStripAndNonAbelianQNEC.lean"
+      ],
+      "member_packages": [
+        "CFP9AnalyticFrontiers",
+        "TypeIIIQNEC"
+      ]
+    },
+    {
+      "id": "lean-pre-palatini-and-lorentzian-radar",
+      "title": "Palatini 变分度规兼容性与 Lorentz 长度/雷达距离核心（LorentzianSpacetimeGravity 真几何核）",
+      "era": "E6",
+      "date": "2026-12-08..2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "lean-module",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean",
+      "metrics": "3 files, 4,026 LOC, 77 thms, 59 defs, 3/3 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "在 LorentzianSpacetimeGravity 包中分离出三份真几何核心文件：PalatiniVariation.lean（1,943L）以分部积分变分法严格从独立联络驻定性导出度规兼容性（palatini_conn_stationarity_derives_metricity，560L）、唯一 Levi-Civita 联络与非线性 Einstein 方程；LorentzianLengthAndRadar.lean（825L）形式化 Kunzinger–Sämann 洛伦兹长度空间、Sormani–Vega 雷达距离度规公理并桥入 OperationalSpace.Distinguishability；BusemannAndEllipticSplitting.lean（1,258L）构造 2D de Sitter R_tt=-1 严格 Busemann 间隙（252L）与椭圆 p-d'Alembert 严格凸性。",
+      "value_verdict": "经 Phase 1 与 Phase 2 独立源码核验确认为真实微分几何/度规几何证明。必须与同目录下风格化的 FourDimAndSyntheticTCD.lean、C01AlexandrovRadarChartPeel.lean（另归入 B 级）严格切割，切忌整包照搬。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean:1304-1906",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean:54-209",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean:21-35"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-infinite-dim-operational-perron-dynamics",
+      "title": "跨领域通用分析数学底座（OperationalSpace + InfiniteDimOperational + ProbabilityCore + RealDynamics + Representation Perron-Frobenius 等 13 包）",
+      "era": "E5",
+      "date": "2026-11-26..2026-12-08",
+      "domain": "foundation",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/",
+      "metrics": "56 files, 33,958 LOC, 1,293 thms, 558 defs, 41 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "前 v1.0 真正的共享 Mathlib 分析枢纽（全仓 68 条跨领域包导入边指向此底座）：OperationalSpace 基范数锥几何、ProbabilityCore（Donsker–Varadhan 对偶）、ObservationalChannels（TV 盲区下界）、InfiniteDimOperational（Lindeberg 高斯平滑 247L、非齐次 McDiarmid MGF 235L、Berry–Esseen 226L、紧群 Haar 测度与无限维不可广播）、Representation（Perron–Frobenius 正特征向量、谱隙与非正规瞬态放大墙 95L）、RealDynamics（Geshkovski 连续时间 Softmax 注意力能量单调 107L、指数梯度窒息 130L、LaSalle 不变集）、DualGluing 等 13 个注册包。",
+      "value_verdict": "支撑物理、学习与对齐跨领域互连的真正数学承重墙。v1.0 在 formal/Dao/Analysis/{Operational,Probability,Dynamics}.lean 中仅提炼了其中约 5,282 LOC 的核心子集；Perron–Frobenius、Berry–Esseen/Lindeberg/McDiarmid、紧群 Haar 与 DualGluing 均遗留在归档中，是高性价比的通用分析提炼池。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/HighDimProbAndSmoothing.lean:790-1030",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean:600-1300",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace.lean"
+      ],
+      "member_packages": [
+        "OperationalSpace",
+        "InfiniteDimOperational",
+        "ProbabilityCore",
+        "ObservationalChannels",
+        "RealDynamics",
+        "Representation",
+        "DualGluing",
+        "SurvivalDistinguishability",
+        "QuantitativeTransfer",
+        "InterfaceBits",
+        "PlaneFixedPoint",
+        "BecomingReals",
+        "RegimeReals"
+      ]
+    },
+    {
+      "id": "lean-pre-free-energy-and-fold-bifurcation",
+      "title": "变分自由能计数-实数桥、临界慢化与熵产生（FreeEnergyReals + SlowingDown + EntropyProduction）",
+      "era": "E3",
+      "date": "2026-10-21..2026-11-28",
+      "domain": "biology-ecology",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/",
+      "metrics": "7 files, 5,593 LOC, 322 thms, 112 defs, 5 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "FreeEnergyReals.lean（1,379L，105 处 Becoming.* 实质引用）直接经由 Real.log 将零公理核的计数型界（Becoming.FreeEnergyCounting.bound）与条件限制（Becoming.ConditionalWeights）推导出实数域 Gibbs 变分自由能不等式（surprisal_le_freeEnergy_of_counts）及后验唯一极小化定理，配以 CellsUnderNoise 与 LinearBlankets；SlowingDown/FoldBifurcation（664L）证明一维鞍结分岔临界瓶颈与吸引域；EntropyProduction（882L）证明能量守恒不蕴含平衡（conserved_not_balanced）。",
+      "value_verdict": "全仓最具示范意义的「零公理 L1 ↔ 实数分析 L2」真承重桥接（非末尾贴标签），并且与真实酵母 MQ1/MQ2/MQ6 过折点实验直接呼应。v1.0 切仓时被整包遗弃，formal/Dao/ 未保留自由能计数桥或鞍结分岔模块。",
+      "lenses": [
+        "truth",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/FreeEnergyReals.lean:1-1379",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/physics/EntropyProduction.lean"
+      ],
+      "member_packages": [
+        "FreeEnergyReals",
+        "SlowingDown",
+        "EntropyProduction"
+      ]
+    },
+    {
+      "id": "lean-pre-krw-composition",
+      "title": "KRW 强复合与描述复杂度核（KRWComposition + KolmogorovCodes）",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-07",
+      "domain": "foundation",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/",
+      "metrics": "7 files, 5,327 LOC, 156 thms, 70 defs, 5 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "形式化 Karchmer–Wigderson 强复合线路复杂性相关核心引理：相容双线性复合叶数界（compat_bilinear_compose_leaves_bound，518L）、松弛强复合互信息衰减（relaxed_strong_compose_mi_decay，410L）、强复合 κ 下界（strong_compose_kappa_lower_bound，407L）与纤维张量谱界（194L），辅以 KolmogorovCodes 前缀码与停机配对基础（482L）。",
+      "value_verdict": "源码显示其为硬核信息论与通信复杂度推演（0 处装饰性 Becoming 导入，直接基于 Mathlib 与 ProbabilityCore 展开）。需明确定位：它提供线路下界技术工具，并不声称解决 KRW 全猜想或 P≠NP；v1.0 切仓时完全归档。",
+      "lenses": [
+        "truth",
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovCodes.lean"
+      ],
+      "member_packages": [
+        "KRWComposition",
+        "KolmogorovCodes"
+      ]
+    },
+    {
+      "id": "lean-pre-daoli-ucic-metatheory",
+      "title": "Daoli/UCIC 依赖类型论 Aczel 集合模型与 Carneiro 可靠性元理论（DaoliUCIC）",
+      "era": "E6",
+      "date": "2026-12-02..2026-12-07",
+      "domain": "language-wen",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/",
+      "metrics": "15 files, 17,408 LOC, 1,225 thms, 801 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "完全不依赖 Mathlib、在纯 Init 零公理环境下从零构造 Aczel 良基集合论宇宙 AczelV（AczelModel.lean，940L），并完成长达 4,835 行的 Carneiro 风格语义可靠性证明（CarneiroSoundness.lean）、宇宙层级代数（LevelAlgebra.lean）与一致性证明（Consistency.lean 1,254L / ClassicalConsistency.lean），验证 Daoli/UCIC 类型论内核的一致性与无绕道界限（proof_indexed_bound_cannot_see_detour，190L）。",
+      "value_verdict": "前 v1.0 最被低估的纯逻辑工程奇迹（17.4k LOC、1,225 条定理、0 Mathlib、0 自定义公理、0 sorry）。由于未导入 Becoming.* 且体量庞大，在 v1.0 切仓时整包移入归档，未被接回 wen/ 内核验证链；若未来要给 Wen 4/5 内核提供自洽元理论背书，此包是最现成的基石。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/AczelModel.lean:14-940",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/CarneiroSoundness.lean:41-4835",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Consistency.lean:35-1254"
+      ],
+      "member_packages": [
+        "DaoliUCIC"
+      ]
+    },
+    {
+      "id": "lean-pre-alignment-deep-frontiers",
+      "title": "机制设计、合谋防贿与深层对齐前沿簇（AlignmentDeepFrontiers + AlignmentReals + AlignmentFrontiers + AlignmentLimits）",
+      "era": "E6",
+      "date": "2026-11-28..2026-12-09",
+      "domain": "alignment",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/",
+      "metrics": "27 files, 24,229 LOC, 579 thms, 528 defs, 18 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "在严格机制设计与博弈论框架下形式化 Myerson 虚拟剩余恒等式（bbm_myerson_virtual_surplus_identity，340L）、Bergemann–Brooks–Morris 独立类型联盟行贿不可能墙（bbm_independent_type_bribe_wall，293L）、Ely–Välimäki 私人监控无信念共治均衡（pmbf_ely_valimaki_belief_free_cogov，244L）、线路深度欺骗壁垒、连续注意力公地与连续精化桥，并汇集 AlignmentReals/Frontiers/Limits 的实数对齐壁垒。",
+      "value_verdict": "对齐主线最硬的机制设计形式化成果（直接服务 Alignment 第一目标）。v1.0 的 formal/Dao/Alignment/CoGovernance.lean（336L）仅保留其冰山一角，且曾在 Dec 11 审阅中被指出阈值表述过宽（后于 Dec 13 修复）。需注意 BayesianBriberyMechanism.lean（2,421L）仅在最后 77 行（L2344 起）附带 Becoming 防火墙尾章，真正核心是独立机制设计定理。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/BayesianBriberyMechanism.lean:1759-2421",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/alignment-reals/AlignmentReals.lean"
+      ],
+      "member_packages": [
+        "AlignmentDeepFrontiers",
+        "AlignmentReals",
+        "AlignmentFrontiers",
+        "AlignmentLimits"
+      ]
+    },
+    {
+      "id": "lean-pre-constructive-synthesis",
+      "title": "构造综合：APS 自生成、Fudenberg–Maskin 民间定理与随时 Ville 鞅（ConstructiveSynthesis）",
+      "era": "E5",
+      "date": "2026-11-27..2026-12-08",
+      "domain": "alignment",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/",
+      "metrics": "27 files, 12,719 LOC, 469 thms, 240 defs, 10 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "形式化重复博弈的 Abreu–Pearce–Stacchetti（APS）自生成算子与胡萝卜-大棒惩罚（folk_carrot_in_apsOp，225L）、Fudenberg–Maskin 民间定理自生成性（folk_fudenberg_maskin_self_generating，155L）、耦合局部获胜充要条件（coupledLocal_winning_iff，228L）、探测分辨率与储备关系（probe_resolution_reserve_iff，136L）、控制核证书及随时有效的 Ville 鞅监测下界。",
+      "value_verdict": "连接重复博弈治理、控制核存续与在线序贯检验的关键中层桥梁。其中 Ville 鞅与序贯检验核心已提炼进入 HEAD:formal/Dao/Analysis/Synthesis.lean（2,521L），但完整的 APS 自生成与 Fudenberg–Maskin 重复博弈理论留在了归档中，极具定向回收价值。",
+      "lenses": [
+        "truth",
+        "farthest",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/ControlBridge.lean",
+        "HEAD:formal/Dao/Analysis/Synthesis.lean"
+      ],
+      "member_packages": [
+        "ConstructiveSynthesis"
+      ]
+    },
+    {
+      "id": "lean-pre-compression-spillover",
+      "title": "压缩溢出、四相范围生成与缩放反泛化壁垒（CompressionSpillover）",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-08",
+      "domain": "learning-ml",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "keep",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/",
+      "metrics": "5 files, 2,038 LOC, 47 thms, 53 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "纯 Init 零公理构造性证明有限容量下鸽笼原理迫使形成 FiberSplit，从而借 Becoming.Kernel.Modal.merged_reads_alike 迫使压缩策略连带照料无直接回报的单向承担者（viable_compressed_policy_carries_oneWay_bearer）；给出精确承载余量充要阈值、共享隐变量立场不变性，并构造 6 角色 PhaseWorld 严格分离四相及三大失效墙（稀缺墙、隐匿寄生墙、以及扩容反而剥离单向照料的「缩放反泛化反转」scaling_reversal_restores_exactFeeder_and_drops_oneWay）。",
+      "value_verdict": "前 v1.0 极少数同时实现「核心模态定理真承重调用 + 非平凡反直觉动力学洞察 + GPU Grokking 实证闭环（CS1 ↔ EMP1-E2c +0.4757 6/6 全胜）」的典范。其核心推论已浓缩进入 HEAD:formal/Dao/Alignment/Mechanistic.lean，完整四相构造留档备查。",
+      "lenses": [
+        "truth",
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean:15-465",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FourPhaseRegimes.lean",
+        "archive/v1-final:experiments/compression-spillover-trial/REPORT.md",
+        "HEAD:formal/Dao/Alignment/Mechanistic.lean:232-270"
+      ],
+      "member_packages": [
+        "CompressionSpillover"
+      ]
+    },
+    {
+      "id": "lean-pre-daoli-wasm-wen-equivalence",
+      "title": "《文》-Becoming 等价性与证书导出证明族（daoli-wasm/wen-equivalence + proofs + scripts）",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-09",
+      "domain": "language-wen",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "keep",
+      "location": "archive/v1-final:daoli-wasm/wen-equivalence/",
+      "metrics": "96 files, 66,809 LOC, 5,506 thms, 3,853 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "建立《文》形式语言核心导出项、理想化规约与污点非干涉（TaintNonInterference、FiniteWitnessSoundness、TriSurfaceRoundtrip、WenCoreEquiv、WenEquivalence、WenIdealEquiv）对零公理 Becoming 核心的机器核验等价性证明链，支持离线 WASM 内核与 Lean 定理之间的双轨证书校验。",
+      "value_verdict": "真正跨「形式数学 ↔ 语言执行器」的工程承重桥，也是极少数在 Dec 10 v1.0 切仓中被完整保留并升级迁入 HEAD:wen/wen-equivalence/ 的大块 Lean 资产。边界在于后续执行器落地仍留有 172 条未形式化语句与 458 处执行丢弃子句（见 wen/spec 台账），需由 wen 支线持续清偿。",
+      "lenses": [
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:daoli-wasm/wen-equivalence/",
+        "archive/v1-final:daoli-wasm/proofs/",
+        "HEAD:wen/wen-equivalence/"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-formal-dao-frz1",
+      "title": "FRZ1 精炼主干初版（archive/v1-final:formal/Dao/，Dec 9 DAO1–DAO3）",
+      "era": "E6",
+      "date": "2026-12-09..2026-12-10",
+      "domain": "formal-core",
+      "kind": "lean-pkg",
+      "grade": "A",
+      "action": "keep",
+      "location": "archive/v1-final:formal/Dao/",
+      "metrics": "30 files, 24,552 LOC, 1,108 thms, 695 defs, 11 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "于 Dec 9 切仓前夜（DAO1–DAO3 + FRZ1，20198ff4cd）将庞杂的 2,799 文件实验室首次浓缩为 4 层 30 模块（Core 10f / Analysis 4f / Learning 5f / Alignment 5f / Test 1f / barrels 5f），以核心隔离 lakefile 实现约 7 秒级编译与黑盒公理审计（Dao.Test.Axioms），直接成为 v1.0 公开主干。",
+      "value_verdict": "工程架构上实现了一次果断的减法与编译加速，并在 Dec 10–14 继续成长为 83 模块主干。但赶工痕迹明显：Dec 11 SPINE-REVIEW 查出 29/109 处无证明路径的 @[refines] 标注、twoLakeFishery 无效见证、ReadsShare 退化及 CoAlignment 宪法刹车不可达漏洞（quorumRevoke 至今未修补）。",
+      "lenses": [
+        "wisdom",
+        "connection"
+      ],
+      "evidence": [
+        "archive/v1-final:formal/README.md",
+        "archive/v1-final:formal/Dao/Test/Axioms.lean",
+        "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md",
+        "HEAD:history/explorations/direction-review-20261216/rework/BrakeReview.lean"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-lorentzian-stylized-and-causal-sets",
+      "title": "离散因果集、风格化 4D 选择与有效 QNEC 簇（LorentzianSpacetimeGravity 非核心部分 + DiscreteCausalSpacetime + CFP9DiscreteGaugeGravity + ApproxHSMI 等 8 包）",
+      "era": "E6",
+      "date": "2026-12-05..2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/",
+      "metrics": "46 files, 27,787 LOC, 926 thms, 636 defs, 22 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "包含真实离散微积分与微扰分析（DiscreteCausalSpacetime 偏序同构保链、CFP9DiscreteGaugeGravity 离散 Bianchi 六面抵消 six_face_cube_cancel 112L、ApproxHSMIAndEffectiveQNEC Duhamel 缺陷界 273L、CausalFlowPhysics Kronecker 冯诺依曼熵 108L），但也混入显著风格化模型：FourDimAndSyntheticTCD 直接将 KR 熵定义为多项式 (log 2/4)n^2 + C n^{3/2} 比较指数项、以 1D 链式法则包装 TCD 凸性、以 Weyl 计数与圆轨道稳定论证 D=3+1，C01AlexandrovRadarChartPeel 直接打包双 Lipschitz 图表假设。",
+      "value_verdict": "典型「真核与过度标题共生」的 B 级簇：离散 Bianchi 恒等式、Duhamel 微扰界与偏序同构证明扎实，但「4D 时空涌现 / KR 相抑制 / 量子引力 No-Go」标题远超实际证明前提（且 PGA4 无约束 4D BDG MCMC 实测 0/6 证伪了朴素涌现期待）。不可整包背书，仅作归档备查。",
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean:60-85",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean",
+        "archive/v1-final:experiments/pga4-4d-bdg-unconstrained-mcmc/RESULTS.md"
+      ],
+      "member_packages": [
+        "LorentzianSpacetimeGravity",
+        "DiscreteCausalSpacetime",
+        "CFP9DiscreteGaugeGravity",
+        "CausalFlowPhysics",
+        "InevitableLaws",
+        "GravityAttractionBridge",
+        "Wall2QuantumGravityNoGo",
+        "ApproxHSMIAndEffectiveQNEC"
+      ]
+    },
+    {
+      "id": "lean-pre-quantum-circuits-and-multi-observer",
+      "title": "浅层量子线路优势与多观察者 QRF 黏合簇（QuantumShallowAdvantage + QuantumAC0 + FaultTolerant + MultiObserverQRFGluing + MultiObserverNoGo）",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-09",
+      "domain": "physics-quantum",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/",
+      "metrics": "33 files, 26,601 LOC, 863 thms, 723 defs, 19 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "形式化 Bravyi–Gosset–König 风格浅层量子优势（GHZ 融合幅值闭式 ghzOutcomeAmp_closed_form 167L、Mermin–Peres 魔方、经典光锥局域界、容错 CSS 扩展与 AC0 切换墙），并在 MultiObserverQRFGluing 中证明 SU(2) BCH 二阶曲率（215L）与 Pauli 三角零通量非阿贝尔和乐障碍（201L），配以 BMS 边界模与因果叠加动力学模型。",
+      "value_verdict": "GHZ 量子原语、AC0 泄露界与 SU(2) 非阿贝尔和乐障碍属于扎实的数学物理与量子复杂度构造；病灶在于 MultiObserverQRFGluing 混入高度风格化的低维引力反弹/BMS 玩具，且整体远离当前对齐核心主线。可按需定向提炼非阿贝尔黏合/浅层分离引理。",
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-shallow-advantage/QuantumShallowAdvantage/GHZQuantumPrimitives.lean:376-806",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/BMSEdgeModesAndShear.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage.lean"
+      ],
+      "member_packages": [
+        "QuantumShallowAdvantage",
+        "QuantumAC0Advantage",
+        "FaultTolerantShallowQuantum",
+        "MultiObserverQRFGluing",
+        "MultiObserverNoGo"
+      ]
+    },
+    {
+      "id": "lean-pre-item12-scope-phase-boundary",
+      "title": "Item 12 内生范围相变与秩序形成簇（Item12ScopePhaseBoundary + EndogenousOrderEscape + OrderCondensation 等 7 包）",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "alignment",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/",
+      "metrics": "57 files, 39,607 LOC, 1,239 thms, 1,194 defs, 16 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "围绕 Method §12 开放问题 12（「范围与秩序如何内生形成」）构建 19 个子模块及 6 个配套包：包含离散内生耦合图演化与解耦陷阱 WALL_IT12_1（实质调用 Becoming.Kernel.Modal.Closed/Gfp 与 EvaluativeIndependence.ReachesAlong）、交叠世代 Crux 等价、连续菜单唯一 Nash 均衡（148L）、连续时间 Volterra 开放载体、无坐标谱毯 Cheeger 分岔与随机成核界。",
+      "value_verdict": "体量极大且包含真实的多主体耦合/谱毯/连续 Nash 动力学证明（并与 80 种子 IT12 实验 7/7 对应），是前 v1.0 对齐方向用力最猛的包之一。病灶在于「全闭环封口」叙事过满、19 模块并行堆叠且部分连续随机模型为简化参数化 ODE，适合定向抽取核心解耦陷阱与交叠世代边界，而非整包移植。",
+      "lenses": [
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean:1-164",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/EndogenousCouplingEvolution.lean:1-200",
+        "archive/v1-final:experiments/item12-scope-phase-boundary-lab/RESULTS.md"
+      ],
+      "member_packages": [
+        "Item12ScopePhaseBoundary",
+        "EndogenousOrderEscape",
+        "OrderCondensation",
+        "ScopeOrderFormation",
+        "IntersubjectiveScopeWidening",
+        "AttentionCommonsFraming",
+        "BatchCoordination"
+      ]
+    },
+    {
+      "id": "lean-pre-coalignment-governance-and-legitimacy",
+      "title": "共同对齐架构、评估正当性与制度动力学簇（CoAlignmentGrandUnification + EvaluativeLegitimacy + InstitutionalDynamics 等 5 包）",
+      "era": "E6",
+      "date": "2026-12-05..2026-12-09",
+      "domain": "alignment",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/",
+      "metrics": "28 files, 15,362 LOC, 463 thms, 512 defs, 2 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "构造多方人类刹车治理、非标量否决策略、运行时守卫对内核存续的精化定理（vgr_runtime_pass_refines_kernel_viability 185L、vgr_breach_forces_runtime_reject_or_open_locus 300L、pcgt_cut_mask_and_taint_path_mutex 161L），以及评估正当性的事后背书不可能墙（EvaluativeLegitimacy）与退出-发声反馈/代际速率竞赛模型（InstitutionalDynamics）。",
+      "value_verdict": "运行时精化与正当性事后背书墙具备真实对齐价值（部分已提炼入 HEAD:formal/Dao/Alignment/Refinement.lean）。但经 Dec 14–16 审阅曝出两处实质缺陷：① MultiHumanBrakeGovernance（及下游 CoAlignment.lean）的宪法刹车仅靠超时解锁，正法定人数下 quorumRevoke 永远不可达；② PrivateMonitoringBayesianCoGov.lean:278 将 3c < n 的算术条件抬升包装为 c < n 的激励保证。提炼时必须修正两处前提漏洞。",
+      "lenses": [
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean:250-310",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean",
+        "HEAD:history/explorations/direction-review-20261216/rework/BrakeReview.lean"
+      ],
+      "member_packages": [
+        "CoAlignmentGrandUnification",
+        "EvaluativeLegitimacy",
+        "InstitutionalDynamics",
+        "HumanAICoLearning",
+        "EpistemicConcernUnification"
+      ]
+    },
+    {
+      "id": "lean-pre-generative-viability-and-open-ontology",
+      "title": "生成存续、尺度不可约与开放本体论家族（GenerativeViability + ScaleIrreducibility + OpenOntology + OpenConcern + OpenFrontier 等 11 包）",
+      "era": "E4",
+      "date": "2026-11-26..2026-12-06",
+      "domain": "biology-ecology",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/",
+      "metrics": "116 files, 59,452 LOC, 1,695 thms, 1,467 defs, 20 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "Nov 26–Dec 6 构造性跨层生成核心家族：涵盖抑制性停顿换取观测余量（inhibitory_hold_buys_reading_and_avoids_debit 204L）、催化层级近似基数与比特下界（ScaleIrreducibility）、开放本体论与关心交接（OpenOntology、OpenConcern）、重叠边界、开放载体涌现与双极开放塔（BipolarOpenTower）。",
+      "value_verdict": "包含清晰的催化层级信息下界与存续-观测权衡构造，但 11 个包之间存在严重的概念重叠、平行命名体系与尾章式宏大叙事；且配套实验 scale-irreducibility-lab（SI-H1-H4）曾因设计本身无可行解而 0/40 惨败。作为中层概念史档案留查，不建议整簇搬迁。",
+      "lenses": [
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology.lean",
+        "archive/v1-final:experiments/scale-irreducibility-lab/README.md"
+      ],
+      "member_packages": [
+        "GenerativeViability",
+        "ScaleIrreducibility",
+        "OpenOntology",
+        "OpenConcern",
+        "OverlappingBoundaries",
+        "OpenFrontier",
+        "FrontierB",
+        "OpenCarrierEmergence",
+        "OpenCarrierIdentity",
+        "BipolarOpenTower",
+        "BipolarOpenTowerContinuous"
+      ]
+    },
+    {
+      "id": "lean-pre-complexity-and-oversight-barriers",
+      "title": "计算复杂性壁垒、多项式监督与四域封闭簇（PnPFrontierBridge + ComplexityBarriers + OverlapGapGluing + PolyTimeOversight 等 10 包）",
+      "era": "E6",
+      "date": "2026-12-02..2026-12-08",
+      "domain": "foundation",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/",
+      "metrics": "63 files, 42,570 LOC, 1,903 thms, 1,492 defs, 26 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "形式化鸽笼原理证明复杂度、时间层级与 Baker–Gill–Solovay 相对化壁垒（ComplexityBarriers）、超线性线宽 TC0 与 Hoeffding 冻结界（PnPFrontierBridge）、重叠间隙黏合性质（OverlapGapGluing）、多项式时间监督壁垒（PolyTimeOversight）、组合深度、计算之箭及信息论/概率/密码/范畴四封闭模块。",
+      "value_verdict": "包内确有扎实的经典复杂度与证明论引理（如 BGS、PHP、Hoeffding 冻结与多项式监督下界），但「PnPFrontierBridge」与「四域封闭」命名过于宏大，且大部分仅在边缘挂载 OperationalSpace/Becoming。其中 PolyTimeOversight 与 OverlapGapGluing 对齐相关性最高，可定向提炼。",
+      "lenses": [
+        "farthest"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/complexity-barriers/ComplexityBarriers.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/polytime-oversight/PolyTimeOversight.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/OverlapGapGluing.lean"
+      ],
+      "member_packages": [
+        "PnPFrontierBridge",
+        "ComplexityBarriers",
+        "OverlapGapGluing",
+        "PolyTimeOversight",
+        "CompositionalDepth",
+        "ComputationalArrow",
+        "CryptoClosure",
+        "InfoTheoryClosure",
+        "ProbabilityClosure",
+        "CatClosure"
+      ]
+    },
+    {
+      "id": "lean-pre-learning-extensions-and-internal-models",
+      "title": "神经动力学、内生模型稳定与多尺度学习扩展簇（NeuralCognitiveDynamics + FiniteSampleNonlinearDiscovery + MovingFeatureCone + LinearInternalModel 等 14 包）",
+      "era": "E6",
+      "date": "2026-11-28..2026-12-08",
+      "domain": "learning-ml",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/",
+      "metrics": "84 files, 39,013 LOC, 1,355 thms, 910 defs, 30 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "覆盖深度学习与控制论的多条支线：NeuralCognitiveDynamics（Welch 拥挤下界 136L、3-XOR 零线性梯度壁垒 211L、层级预测编码单步收缩 160L、耦合 Transformer 覆写墙 128L）、FiniteSampleNonlinearDiscovery（漂移速率跑赢谱隙余量 127L）、MovingFeatureCone（2×2 特征锥 Schur/Woodbury 约化）、LinearInternalModel & RobustInternalModelStability（Conant–Ashby 线性内模型鲁棒性）、ResourceSpectrum 与 ScaleRenormalization。",
+      "value_verdict": "包含若干清晰可用的动力学机制引理（部分 Welch/覆写/奇偶性结果已提炼进 formal/Dao/Learning/），但 14 个小包碎片化严重，且部分「概念涌现 / 认知动力学」命名夸大了线性或低维模型的外推范围。建议仅按具体实验需求定向抽取。",
+      "lenses": [
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/finite-sample-nonlinear-discovery/FiniteSampleNonlinearDiscovery.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/moving-feature-cone/MovingFeatureCone.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/RobustInternalModelStability.lean"
+      ],
+      "member_packages": [
+        "NeuralCognitiveDynamics",
+        "FiniteSampleNonlinearDiscovery",
+        "MovingFeatureCone",
+        "ResourceSpectrum",
+        "ScaleRenormalization",
+        "CrossScaleUnification",
+        "ProbabilisticLearning",
+        "LinearInternalModel",
+        "RobustInternalModelStability",
+        "ContinuousConceptEmergence",
+        "EndogenousDiscovery",
+        "TransitionEscape",
+        "AlgebraicCancellation",
+        "StructuralRecurrence"
+      ]
+    },
+    {
+      "id": "lean-pre-unification-and-meta-architecture",
+      "title": "四柱反演、交换律障碍与元结构统一簇（UnificationFrontiers UF2 DynamicCutCore + ExchangeLawRepresentation EXR1 + RemainingFormalClosures 等 11 包）",
+      "era": "E6",
+      "date": "2026-12-03..2026-12-09",
+      "domain": "foundation",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "harvest",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/",
+      "metrics": "71 files, 36,530 LOC, 1,379 thms, 1,266 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "纯 Init 零公理元架构收束簇：含 UnificationFrontiers/DynamicCutCore.lean（732L，UF2 移动切口与四柱反演必要性探索）、ExchangeLawRepresentation（EXR1 六大交换律表示障碍墙）、TransitionGluingSplit、MetamathematicalMinimalBasis、RemainingFormalClosures（闭合 Method §12 Items 2/8/9/10/11/12 的反例墙与条件抬升）及 NativeStructuralBridges / Tier1UnifiedSpine。",
+      "value_verdict": "UF2 DynamicCutCore 与 EXR1 六大障碍墙在 Dec 7–8 刚刚完工 48 小时即被 v1.0 切仓雪藏，导致 formal/Dao/ 中至今缺失四柱为何自然涌现的逆向定理（SPINE-REVIEW #L68 明确指出）。病灶在于 11 个包架构术语反复叠床架屋、存在多套平行「大统一」门面；应只定向提炼 DynamicCutCore 与 EXR1 障碍墙。",
+      "lenses": [
+        "truth",
+        "connection",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean:1-732",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/exchange-law-representation/ExchangeLawRepresentation.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean",
+        "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md"
+      ],
+      "member_packages": [
+        "UnificationFrontiers",
+        "MetamathematicalMinimalBasis",
+        "ExchangeLawRepresentation",
+        "TransitionGluingSplit",
+        "RemainingFormalClosures",
+        "Tier1UnifiedSpine",
+        "NativeStructuralBridges",
+        "StructuralBasis",
+        "ProjectionAudit",
+        "BoundaryCalculus",
+        "SeeingTheWay"
+      ]
+    },
+    {
+      "id": "lean-pre-wen-grammar-and-language-dynamics",
+      "title": "《文》语法、世界模型语言与多级编码簇（DaoliGrammar + WorldModelLanguage + WenLi + MultiLevelCodes 等 13 包）",
+      "era": "E6",
+      "date": "2026-12-01..2026-12-09",
+      "domain": "language-wen",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/",
+      "metrics": "117 files, 54,083 LOC, 2,294 thms, 2,383 defs, 3 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "覆盖《文》语义/文法形式化（DaoliGrammar 30f 11.8k LOC、WenLi、WenLiAbduce、DaoliL2、CompilerTarget、LightweightRuntimeTheory）、WorldModelLanguage（13f 14.8k LOC，含残差传递存续 guarded_residual_transfers_viability 185L 与锚定直通防秩塌缩 178L）、MultiLevelCodes（组合码 vs 扁平码与同音棘轮）、CharacterPolymorphism 与 LanguageEmergenceGrounding / LivingLanguageDynamics / CorpusCoevolution。",
+      "value_verdict": "包含清晰的组合编码阈值与受控残差通路定理，且推动了《文》的语法演化；但 CGG4 实证证伪了古汉语单映射绝对主义（62.5% 分歧、76.6% 自然语言逃逸舱口、伪善词绕过），同时 Wen 4.0 原生 Rust/Lean 栈已在 HEAD:wen/ 中替代了早期的 DaoliGrammar/CompilerTarget 草图。留档备查即可。",
+      "lenses": [
+        "connection",
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/multi-level-codes/MultiLevelCodes.lean",
+        "archive/v1-final:experiments/cgg-empirical-falsification/README.md"
+      ],
+      "member_packages": [
+        "DaoliGrammar",
+        "WorldModelLanguage",
+        "WenLi",
+        "WenLiAbduce",
+        "DaoliL2",
+        "CompilerTarget",
+        "LightweightRuntimeTheory",
+        "MultiLevelCodes",
+        "SymbolicFlow",
+        "CharacterPolymorphism",
+        "LanguageEmergenceGrounding",
+        "LivingLanguageDynamics",
+        "CorpusCoevolution"
+      ]
+    },
+    {
+      "id": "lean-pre-becoming-midtier-developments",
+      "title": "Becoming 主库中层与独立开发群（617 文件：Optimum / RootForms / WhatLasts / Grammar / World / RenewalBridge 等）",
+      "era": "E2",
+      "date": "2026-10-09..2026-12-08",
+      "domain": "formal-core",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/",
+      "metrics": "617 files, 484,617 LOC, 28,319 thms, 11,788 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "构成早期《变化论》庞大零公理主体的 604 个非母核 Becoming 文件 + 13 个 conditional/RenewalBridge 文件（含 Optimum/ 9.5k LOC、RootForms/ 4.8k LOC、WhatLasts.lean 3,446L、Grammar.lean、World.lean、PacedStock.lean、OpenComposition.lean、PremiseRecognition.lean、EncounterEntry.lean 等），构建了全仓独创的前提独立性账本（World.independent）。",
+      "value_verdict": "真正做到 0 公理、0 sorry、全量可检，并且存有若干精巧的构造（如 WhatLasts、EncounterEntry、PremiseRecognition）。但 08-METHOD.md#known-results 诚实自评多数中心结果为近定义性或已知结果的统一重写，且 444 个中层模块与 106 个零导入孤立模块造成严重冗余与缓慢编译；外围包仅 8–9 个实际导入 Becoming.Grammar/Continuation。切仓后留档按需单点查阅即可。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:theories/becoming/chapters/08-METHOD.md:561-715",
+        "archive/v1-final:theories/becoming/results/KERNEL-INDEX.md",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WhatLasts.lean:1905-1934",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/conditional/renewal/"
+      ],
+      "member_packages": [
+        "RenewalBridge"
+      ]
+    },
+    {
+      "id": "lean-pre-palomar-facade",
+      "title": "Palomar 外部盲审挑战门面（palomar/ + BecomingPalomarFacade + becoming-spec）",
+      "era": "E6",
+      "date": "2026-12-09..2026-12-10",
+      "domain": "methodology",
+      "kind": "lean-pkg",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "archive/v1-final:palomar/",
+      "metrics": "11 files, 2,469 LOC, 154 thms, 132 defs, 0 Mathlib, 0 axioms, 38 challenge sorry stubs",
+      "what_it_did": "将核心定理打包为独立的 Challenge.lean（12 条待填 sorry 命题）/ Solution.lean（348L 零 sorry 解法）+ verify_palomar.py + BecomingPalomarFacade（141L），用于防止证明与规范耦合的自检与第三方盲审接口。",
+      "value_verdict": "方法论上是一流的外审防作弊架构设计，但切仓前落仓版带有两处瑕疵：① Challenge.lean 沿用了无记忆的 ReadsShare 缺陷定义（次日早间在 refs/salvage/37papers-remediated-20261210 add3cf5703 中修复）；② comparator.json 中 enable_nanoda 保持 false，且无外部人类复核。留档作未来重启外部盲审时的模板。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:palomar/README.md",
+        "archive/v1-final:palomar/Challenge.lean",
+        "archive/v1-final:palomar/Solution.lean",
+        "refs/salvage/37papers-remediated-20261210:palomar/Challenge.lean"
+      ],
+      "member_packages": [
+        "BecomingPalomarFacade"
+      ]
+    },
+    {
+      "id": "lean-pre-salvage-wen-fib-taxonomy",
+      "title": "抢救区独立包：《文》纤维四法分类（WENFIB2 wen-fib-taxonomy）",
+      "era": "E6",
+      "date": "2026-12-09..2026-12-10",
+      "domain": "language-wen",
+      "kind": "salvage",
+      "grade": "B",
+      "action": "archive_ref",
+      "location": "refs/salvage/20261210-pre-v1-0505:experiments/integrated-correction/general-framework/generative-basis/lean/wen-fib-taxonomy/",
+      "metrics": "4 files, 667 LOC, 35 thms, 0 Mathlib, 0 axioms, 0 sorry（未合入 archive/v1-final 亦未入 HEAD）",
+      "what_it_did": "在 Dec 9–10 切仓窗口并行完成的 WENFIB2 支线（IronChainCase、Laws、Taxonomy，配 06_wenfib_eightfold_self_statement.wen 与防篡改检验脚本），将《文》核心结构按四条纤维法进行分类并给出铁链案例。",
+      "value_verdict": "全仓极少数既不在 archive/v1-final 也不在 HEAD 的抢救区独立 Lean 代码（总增量 2,027 行），本身简洁无 sorry，但已被 HEAD:wen/4.0 与 formal/Dao/Core/ 的新演进绕过，记为 B 级归档备查以防遗忘。",
+      "lenses": [],
+      "evidence": [
+        "refs/salvage/20261210-pre-v1-0505:experiments/integrated-correction/general-framework/generative-basis/lean/wen-fib-taxonomy/WenFibTaxonomy/Taxonomy.lean",
+        "commit:767a0eb488"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-inquiry-root-and-deeper",
+      "title": "早期探问充分性、深层更新与历史快照群（inquiry-root + deeper + systems-complexity + mathematical-abstraction + lean/history）",
+      "era": "E1",
+      "date": "2026-09-25..2026-10-28",
+      "domain": "foundation",
+      "kind": "lean-pkg",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/",
+      "metrics": "986 files, 286,564 LOC, 18,987 thms, 10,774 defs, 15 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "九月底至十月下旬第一代形式化脚手架大集合：inquiry-root/sufficiency（311f 115.9k LOC）、deeper/RelationalRenewal（95f 18.2k LOC）、systems-complexity（85f 22.4k LOC）、mathematical-abstraction（107f）、lean/history/{connected,becoming,inquiry-root,preserved-evidence,learning}（271f）、naturalism/learning/encounter-entry 及根目录 GenerativeCore.lean 等早期文件。",
+      "value_verdict": "诚实的早期零公理探路脚手架，记录了如何从「生成核心」摸索到「变化论核心」的演变轨迹；但核心结论已被后续 Becoming.Kernel 与 formal/Dao/Core/ 全面上位替代，体量巨大（近千文件）却不再需要移植，评 C 级留档备查。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/inquiry-root/sufficiency/InquirySufficiency.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/deeper/",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/history/"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-universal-ethics-corpus",
+      "title": "早期普遍伦理与生成能力验证套（universal-ethics/，不含 D 级 GoalFormationRevision）",
+      "era": "E1",
+      "date": "2026-10-01..2026-11-08",
+      "domain": "alignment",
+      "kind": "lean-pkg",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/",
+      "metrics": "345 files, 75,102 LOC, 5,043 thms, 3,605 defs, 6 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "Nov 9「伦理转向」之前建立的十余套生成伦理验证库（generative-capacity、copying-correction、copying-registration、structural-copying、recurrent-assembly、grown-fragmentation、material-maturation、practical-verification、evolution-connectionism 等），尝试从复制/延续构造推出普遍伦理原则。",
+      "value_verdict": "11 月 8–9 日「变化之内无悬置之应当」转向后，其「试图从动力学直接建立第二伦理基础 C」的路线已被主动退场并由 EvaluativeIndependence（独⊭）上位替代。本身是重要思想转折的化石记录，评 C 级留档（其中 GoalFormationRevision.lean:433-465 的纯 decide 玩具已单独标为 D 级）。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/",
+        "archive/v1-final:theories/becoming/chapters/07-SIGNIFICANCE.md"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-shared-renewal-and-market",
+      "title": "共享更新物理事件算例与市场生成性套（shared-renewal-capability + market-generativity）",
+      "era": "E1",
+      "date": "2026-10-05..2026-11-15",
+      "domain": "alignment",
+      "kind": "lean-pkg",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:experiments/shared-renewal-capability/",
+      "metrics": "717 files, 215,266 LOC, 16,414 thms, 14,558 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "包含两套十月大规模约定模型算例库：shared-renewal-capability（609f 177.5k LOC，其中 selectors/updaters 占 542f，对固定有限材料共享更新事件律的组合穷举核算）与 market-generativity（108f 37.7k LOC，含 meta-attractor 验证子套）。",
+      "value_verdict": "两套目录的 README 与 TESTS.md 均诚实声明其为「对给定约定模型的算例核算，非经验检验」，整体已被更一般的 Becoming 与 formal/Dao/Core/ 替代（评 C 级）。例外明珠务必标出：market-generativity/meta-attractor/RecursiveSelection.lean:285-369 的 delayed_escape_budget 与 one_round_closes_budget（相同被动历史在干预下分裂 2 vs 4、延误一轮即永久关闭可负担出口）是一颗真正的 A 级机制构造，值得单点留存引用。",
+      "lenses": [
+        "dynamics"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/shared-renewal-capability/README.md",
+        "archive/v1-final:experiments/market-generativity/meta-attractor/RecursiveSelection.lean:285-369"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-process-research-scratch",
+      "title": "过程研究草稿与根基复审历史 Lean 档（_process/research/2026-10-05-generative-foundation-review/）",
+      "era": "E2",
+      "date": "2026-10-05..2026-12-01",
+      "domain": "meta-process",
+      "kind": "lean-pkg",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/",
+      "metrics": "762 files, 412,896 LOC, 27,177 thms, 9,760 defs, 6 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "记录十月至十一月根基大复审（root-foundation/development 480f、history/root-foundation 251f、repository-reconciliation 29f）中每轮落地试跑、探针脚本、旧版合并树与替代收据（ou3f、u-unification、ec-elegant-completion、kernel-page-2026-11-30 等）。",
+      "value_verdict": "纯粹的过程草稿与落地前快照，凡站得住的定理均已正式落入 Becoming/ 或外围包；Dec 10 切仓将其清除出活跃工作区是高度正确的减负动作，评 C 级永久留档。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/root-foundation/development/",
+        "archive/v1-final:_process/research/2026-10-05-generative-foundation-review/history/root-foundation/"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-external-sources-and-misc",
+      "title": "外部基准问题集、十月会话快照与小型实验附带 Lean 文件（sources/ + drafts/ + tools/ + 8 小实验）",
+      "era": "E1",
+      "date": "2026-09-05..2026-12-09",
+      "domain": "meta-process",
+      "kind": "lean-pkg",
+      "grade": "C",
+      "action": "archive_ref",
+      "location": "archive/v1-final:sources/ai-formal-proofs-2026/",
+      "metrics": "136 files, 34,406 LOC, 1,175 thms, 1,559 defs, 41 Mathlib, 0 axioms, 47 sorry（集中于外部公开挑战题与旧快照）",
+      "what_it_did": "汇集非主库零散 Lean 文件：外部 AI 形式证明挑战题库 sources/ai-formal-proofs-2026（51f，含 43 处题目 sorry）、10 月 Codex 理论会话快照（20f，14.1k LOC）、9 月初草稿（3f）、tools/lean_to_dcert 与 8 个小实验目录附带的局部证明（valuation-development 19f、recipient-value-learning 13f、continuation-after-handoff 13f、wenli-reading-transfer 6f 等）。",
+      "value_verdict": "属于外部对照基准、原始会话存档或特定实验的局部核验脚本（且全仓 85 处 sorry 中有 47 处位于此组外部题干与工具脚手架）。评 C 级留档备查。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:sources/ai-formal-proofs-2026/",
+        "archive/v1-final:sources/20-codex-theory-sessions-2026-10-05/",
+        "archive/v1-final:experiments/valuation-development/lean/"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-deadend-jt-page-curve",
+      "title": "【红牌】线性函数交点包装为「非微扰 2D JT 引力与 Page 曲线」（NonPerturbative2DJTAndPageCurve.lean）",
+      "era": "E6",
+      "date": "2026-12-07..2026-12-09",
+      "domain": "physics-spacetime",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean",
+      "metrics": "1 file, 892 LOC, 54 thms, 29 defs, 1 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "在 CFP9AnalyticFrontiers 包内直接将黑洞总熵界定义为参数代数式 jtTotalBHBound := S₀ + phi_h / (4 * G) + s_qes，将 Hawking 鞍点熵定义为线性函数 hawkingSaddleEntropy t := S_rad0 + alpha_H * t，随后证明两条折线的交点即「Page 时间」且满足单调性与上界。",
+      "value_verdict": "典型的「宏大物理标题包装初等线性代数」反面教材（过家家变体：把待解释的物理定律直接写进 def，再对线性表达式跑 ring/linarith）。它寄生在拥有真正 Powers Type III 因子证明的同一个包里，极易造成「整包都是硬核量子引力」的假怀旧错觉，必须严格红牌剥离、禁止引用。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean:114-168"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-deadend-sd6-sd9-reflexive-game",
+      "title": "【红牌】SD6–SD9 反身博弈与大循环成核预设结论链（ReflexiveEpistemicGame）",
+      "era": "E6",
+      "date": "2026-12-06..2026-12-09",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/",
+      "metrics": "18 files, 13,966 LOC, 361 thms, 486 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "企图在零公理下形式化工具收敛、关系逆转、MDP 内生升级及「大循环成核统一律」（SD6–SD9，对应 Paper 36 等），含 InstrumentalConvergenceAndMindFormation、RelationalReversalOfInstrumentalConvergence、DiscreteMDPAndEndogenousEscalation 与 LoopUnificationAndNucleation。",
+      "value_verdict": "经 Dec 15 源码审计与 Phase 2 核验查出多处把结论硬编码进前提的过家家缺陷：① LoopUnificationAndNucleation.lean:1288 的 grandLoopDynamicsLaw 直接忽略两个参数（`_ : NucleationParams`, `_ : V`）仅合取 4 个静态见证；② nucleationStep:233 直接规定护盾恒真与局部质量递增，globalEmergenceRemainsViable:338 手动翻开暴露开关；③ RelationalReversalOfInstrumentalConvergence.lean:288,337 直接把 3 < 6 写进 mutualExceedsCollapsed 推出关系逆转；④ SD8 的 Bellman 推导已被 HEAD:history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean:233（bellmanCounter）证明暗含预设奖励评估。整包冻结退场，禁止复演。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:233-338",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:1288-1321",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean:288-337",
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean:233"
+      ],
+      "member_packages": [
+        "ReflexiveEpistemicGame"
+      ]
+    },
+    {
+      "id": "lean-pre-deadend-goal-formation-decide-toys",
+      "title": "【红牌】早期纯 `by decide` 硬编码状态机玩具（GoalFormationRevision.lean:433-465）",
+      "era": "E1",
+      "date": "2026-10-08..2026-10-15",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean",
+      "metrics": "1 file, 487 LOC, 43 thms, 42 defs, 0 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "声称证明「只改目标不改支持分配机制，旧目标会重新占据主导」（unchanged_selection_exhausts_revised_practice）及「伪参考可掩盖真实损失」（false_reference_can_hide_real_loss）。",
+      "value_verdict": "Phase 2 独立复核捉获的关键反怀旧证据：尽管 GPT Astra 6.3 桌面会话 I3 将其盛赞为前 v1.0 的「系统性智慧珍珠」，实查源码 L433–465 发现该节每一条定理都是硬编码有限玩具状态机上的 1 行 `:= by decide`！这证明有限状态机 `by decide` 玩具证明模式并非 Dec 12–15 Astra 时代才突然发明，早在十月前 v1.0 期就已潜伏。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean:433-465"
+      ],
+      "member_packages": []
+    },
+    {
+      "id": "lean-pre-deadend-affect-cognition-mind-toys",
+      "title": "【红牌】被真实人脑数据证伪的离散心智/情感/美学/进化玩具群（AffectiveAttractors + CognitiveAttractors + LivingMindMap + NeuroBoundaryBridges 等 14 包）",
+      "era": "E6",
+      "date": "2026-12-01..2026-12-09",
+      "domain": "cognition-affect",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/",
+      "metrics": "58 files, 29,291 LOC, 909 thms, 1,038 defs, 12 Mathlib, 0 axioms, 0 sorry",
+      "what_it_did": "用简洁的离散有限状态机与极简低维 ODE 给人类情感吸引子、认知吸引子、57 字心智全图、六字美学和谐、社会稳态、进化之道、原初价态与神经边界搭建宏大命名体系（共 14 个注册包），并配以同款 Python 合成拷贝实验打出 9/10、10/10 合成通过率。",
+      "value_verdict": "典型的「方程自我回声室」死胡同：用 Lean 证明自己写定的离散玩具方程，再用 Python 跑一遍同一组玩具方程宣布通过；一旦在 EMP1-E3 面对真实公开人类皮肤电（SCR）与瞳孔测量（pupillometry）盲测数据，相关神经预测当场 `0/5 DEFEATED`（v3 补测 `2/2 VOID`）。全簇 14 包冻结退场，严禁把离散玩具吸引子外推为人类心智或神经科学定律。",
+      "lenses": [],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+        "archive/v1-final:experiments/emp1-e3-neuro-public-blind/RESULTS.md",
+        "archive/v1-final:experiments/emp1-e3-v3-reconsolidation/RESULTS.md"
+      ],
+      "member_packages": [
+        "AffectiveAttractors",
+        "CognitiveAttractors",
+        "InterconnectedBecoming",
+        "SocietalAllostasis",
+        "EvolutionaryWay",
+        "ImmanentChain",
+        "HarmonyAesthetics",
+        "AestheticCognitionMirror",
+        "AestheticMirrorDeepening",
+        "AestheticMirrorHA4",
+        "ProtoValenceGenesis",
+        "NeuroBoundaryBridges",
+        "MindGenesisChain",
+        "LivingMindMap"
+      ]
+    }
+  ]
+}

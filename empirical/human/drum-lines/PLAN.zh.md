@@ -1,6 +1,6 @@
 # 前一个人离开以后，还能认出他这一次的变化吗？
 
-2026-12-15 · [音乐与生生](../../../docs/design/direction-review/music/AFTER.zh.md#people) · [Ren 与 AI 合作者](../../../docs/COMMONS.md)
+2026-12-15 · [音乐与生生](../../../history/explorations/direction-review-20261216/music/AFTER.zh.md#people) · [Ren 与 AI 合作者](../../../docs/COMMONS.md)
 
 本地预先登记的二次分析。已知 [Miton 等（2020）](https://pmc.ncbi.nlm.nih.gov/articles/PMC7661288/)的设计、按条件分化的结果、故障替补办法，以及 [OSF 档案](https://osf.io/8p4mz/)的目录和[字段说明](https://osf.io/puw2t/)。尚未打开原始表、配对表或分析脚本。使用 Early October 2019 下的 drumdata-fulldata.csv 与 LookUpTableLong-PerfectChains.csv。原论文启发的问题，不作独立重复，也不把按要求模仿算成自行学会传承。
 

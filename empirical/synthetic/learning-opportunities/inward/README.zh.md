@@ -1,6 +1,6 @@
 # 原来的头装回去，还能不能答？
 
-2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · [原问题](../../../../docs/design/direction-review/learning-history/TOGETHER.zh.md#first) · [事前条件](PLAN.zh.md) · [分数](../inner.json) · [六份权重与历程](../fits/) · [复算](../README.zh.md#replay)
+2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · [原问题](../../../../history/explorations/direction-review-20261216/learning-history/TOGETHER.zh.md#first) · [事前条件](PLAN.zh.md) · [分数](../inner.json) · [六份权重与历程](../fits/) · [复算](../README.zh.md#replay)
 
 两组计算从同一台已经学会的机器出发。只要让它继续练习加法取余，停止教它原和的奇偶，旧头就可能失去用处。第 615101 组取余在分叉前后都是 129 题全对。同一个奇偶头在原主体上答对 129 道，装到撤教后的主体上只对 66 道。**连原来的读者都留住了，它所读的东西却变了。**
 

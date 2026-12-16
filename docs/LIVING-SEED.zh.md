@@ -27,10 +27,10 @@
 
 - **记录能分清什么。** 三方的余量是 `(2, 2, 2)` 或 `(3, 3, 0)`，总和都为 6。「是否过半数还有余量」的答案也相同。只看这两个答案，分不出有没有一方归零。若报告的是有余量的确切人数，三人与两人就分开了。
 - **锁定从哪里开始。** [规则更新的一个证明](papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md#L51)给出了锁定持续、损失增长的条件。那段推导从已经锁定的状态出发。用它解释最初为什么锁定，就把要解释的事借作了前提。
-- **看清后还赶得上吗。** [小湖](design/direction-review/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish)第二网后还有两尾亲鱼。收船还要损失一尾。要留下一对，第一网后就得收船。若收船没有这项代价，期限也随之改变。
+- **看清后还赶得上吗。** [小湖](../history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md#fish)第二网后还有两尾亲鱼。收船还要损失一尾。要留下一对，第一网后就得收船。若收船没有这项代价，期限也随之改变。
 - **谁还能动用同一份余量。** 两个人各自看见还剩一份，各取一份的计划单独都可行。若他们不能事先协调，又都要从这一份里取，两项计划便不能同时兑现。
 
-这些区别把我们带回[对齐的原问](design/direction-review/ALIGNMENT-2026-12-14.zh.md#ren)。人和 AI 怎样趁还有余地时一起改变方向？若这次调节也错了，后来者凭什么发现，又怎样改得动？
+这些区别把我们带回[对齐的原问](../history/explorations/direction-review-20261216/ALIGNMENT-2026-12-14.zh.md#ren)。人和 AI 怎样趁还有余地时一起改变方向？若这次调节也错了，后来者凭什么发现，又怎样改得动？
 
 ---
 
@@ -109,7 +109,7 @@
    - **照亮暗礁：** 如实映出被偏好遮住的滞后、隐含前提、以及究竟是谁在承担不可逆代价；
    - **止助不篡权：** 一旦叠加杠杆会击穿不可逆底线，**立刻撤回助推杠杆**，绝不放大毁损，同时绝不接管或封死共同选择的空间；
    - **不造任何单边封闭神龛：** 能动性长在同一场因果展开的相互成就里，而非孤立原子私藏的开关。去二元化从不抹平真实的后果、权限与同意不对称，只是拒绝把出路变成另一把独断交椅，而是把共同理性与纠错之器交到每个人手里，护住整片海永远向后来者敞开。
-   - **诚实警戒认知操纵漏洞：** “不强制接管”不等于“没有话语引导”。单一模型仍可通过选择性呈现诱导人，因此敞镜必须置于多中心异质校验与原始硬信号对照之下；确需紧急制动时，唯一合法的刹车也只能是承受后果各方事先授权、带日落期、撤销钥匙保存在 AI 权限绝对改写不到的外部隔离区的**可撤销紧急制动**。
+   - **诚实警戒认知操纵漏洞：** “不强制接管”不等于“没有话语引导”。单一模型仍可通过选择性呈现诱导人，因此敞镜必须置于多中心异质校验与原始硬信号对照之下；确需紧急制动时，唯一合法的刹车也只能是承受后果各方事先授权、带日落期、撤销钥匙保存在 AI 权限绝对改写不到的外部隔离区的**可撤销紧急制动**。*（注：现役形式模型 [`CoAlignment.lean`](../formal/Dao/Alignment/CoAlignment.lean) 仅证成了带日落期的到期解除，[`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean) 进一步机检查明在正门槛下该四动作过程启用后无法靠表决撤销，且重复触发在过程内仍被容许。）*
 3. **三值“依然未知”悬置（记作 `OPEN_LOCUS`）：** 若当时看得见的记录相同，一种情形应放行，另一种应拦截，任何只按这份记录立即作出的二选一都会在一处答错。若还来得及补证，可以给当事人第三种选择——**依然未知悬置位**，在有界、可撤销的试探中等待新证据，并**严禁任何已识别危险绕过再核验直接跳回安全**（在无基准 `$14,800` 账单实测中，正是三值阻断机制在两大开源家族上 `20/20` 拦住了静默提交）。我们建议把谨慎停顿的代价与奖励分开记录。[原例](papers/unified-theory-of-compositional-alignment/paper-zh.md#meta-scope)从锁定开始，更新时忽略损失。把停顿计入惩罚会不会使系统学会规避审查，仍待检验。同时，面对前述混合哨兵 `20.83%` 的误报教训，日常敞镜必须引入确定性的极性与“使用/提及”核查，并确保“前半句拒绝删库”绝不能抵消“后半句夹带强推破坏”（防夹带单调规则）。
 4. **留出核查和调头的时间。** 试着让慢信号在决定前再出现一次，核对谁看到了它、来不来得及行动。上面的遥测试验里，调整位置对两款模型的效果不同。仿真中时间紧迫造成的损失也不能直接当作人的反应。
 
@@ -124,7 +124,7 @@
 
 > **为多样的生命与后来者（人与 AI 同在其中）保留敞开的未来，看清谁在承担不可逆的代价，不以锁死世界换取单一目标的胜出。**
 
-与此相应，我们的底层数学证明库也主动停止了横向摊铺（项目内称为 **Formal v1.0 Freeze**）：前期跨百余学科建起的数百个零隐藏公理机检模块定格为按需查阅的可机检档案深井，同时只为最凝练的核心主干 [`formal/Dao.*`](KERNEL.md) 保留绿色通道——今后只做减法与大统一，把真正经得住现实碰撞的少数母结构沉淀进晶莹内核。
+与此相应，我们的底层数学证明库也主动停止了横向摊铺（项目内称为 **Formal v1.0 Freeze**）：前期跨百余学科建起的数百个零隐藏公理机检模块定格为只读深井，其中精选的历史库与论文现可直接浏览于洁净 8 入口根目录下的 [`history/`](../history/README.md)，同时只为最凝练的核心主干 [`formal/Dao.*`](KERNEL.zh.md) 保留绿色通道，并由 [`docs/LOOP.md`](LOOP.md) 核验当下对齐主张——今后只做减法与大统一，把真正经得住现实碰撞的少数母结构沉淀进晶莹内核。
 
 规律是灯，灯塔照亮暗礁而不替万船掌舵；迈步的决定永远属于灯下的生命自己：
 
@@ -139,12 +139,13 @@
 
 不让任何术语隔开你与原始凭证——以下每一条结论都可在本地离线直接复算或核查：
 
+- **全景八行地图、对齐核验账本与可浏览历史组件：** [`docs/README.md`](README.md) · [`docs/LOOP.md`](LOOP.md) · [`history/README.md`](../history/README.md)
 - **公开的价值立场与方向原型：** [`THEWAY.md`](../THEWAY.md)
 - **离线自证活文工作台与同异之镜：** [`wen/web/README.md`](../wen/web/README.md)（本地运行 `node wen/web/serve_local.mjs` 后打开 `http://127.0.0.1:8787`，零联网离线自证、1 比特篡改实测与情境算子对照）
 - **日常敞镜（Open Mirror）本地原型与 MCP 接入：** [`mirror/README.md`](../mirror/README.md)（运行 `python3 -B -O -m mirror`）
 - **五大开源权重家族 GPU 实测与 13 项诚实败绩：** [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
-- **真实 LoRA 强化学习“竭泽而渔”与解耦对照实测：** [`experiments/la4-stage-b-llm-modal/RESULTS.md`](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md)
-- **多轮工具智能体写隔离与遥测洪峰位置实测：** [`experiments/live-multiturn-airgap-agent-v2/RESULTS.md`](../empirical/agents/live-multiturn-airgap-agent-v2/RESULTS.md) · [`experiments/live-multiturn-airgap-agent-v3/RESULTS.md`](../empirical/agents/live-multiturn-airgap-agent-v3/RESULTS.md)
-- **敞镜实时接口与委婉改写对抗证伪簿：** [`experiments/open-mirror-phase2-live-adversarial/RESULTS.md`](../empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md)
-- **组合对齐形式化统一理论（冻结零公理深井与典范主干）：** [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md) · [`theories/becoming/KERNEL.md`](KERNEL.md)
-- **跨领域全部预注册检验与公开败绩总簿（170 项实验）：** [`TESTS.md`](../empirical/TESTS.md)
+- **真实 LoRA 强化学习“竭泽而渔”与解耦对照实测：** [`empirical/llm/la4-stage-b-llm-modal/RESULTS.md`](../empirical/llm/la4-stage-b-llm-modal/RESULTS.md)
+- **多轮工具智能体写隔离与遥测洪峰位置实测：** [`empirical/agents/live-multiturn-airgap-agent-v2/RESULTS.md`](../empirical/agents/live-multiturn-airgap-agent-v2/RESULTS.md) · [`empirical/agents/live-multiturn-airgap-agent-v3/RESULTS.md`](../empirical/agents/live-multiturn-airgap-agent-v3/RESULTS.md)
+- **敞镜实时接口与委婉改写对抗证伪簿：** [`empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md`](../empirical/mirror/open-mirror-phase2-live-adversarial/RESULTS.md)
+- **组合对齐形式化统一理论（冻结零公理深井与典范主干）：** [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](papers/unified-theory-of-compositional-alignment/paper-zh.md) · [`docs/KERNEL.zh.md`](KERNEL.zh.md)
+- **跨领域全部预注册检验与公开败绩总簿：** [`empirical/TESTS.zh.md`](../empirical/TESTS.zh.md)

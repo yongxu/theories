@@ -1,0 +1,84 @@
+{
+  "target": "UmegakiDPI",
+  "cases": [
+    {
+      "name": "olean_freshness",
+      "kind": "olean_freshness",
+      "modules": ["UmegakiDPI.Core", "UmegakiDPI.Corollaries", "UmegakiDPI"]
+    },
+    {
+      "name": "scan_rejects_sorry",
+      "kind": "source_mutation",
+      "module": "UmegakiDPI.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import QuantumOperatorLayer.QuantumOperatorBase\nnamespace UmegakiDPI\ntheorem bad : False := by sorry\nend UmegakiDPI\n"},
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_axiom",
+      "kind": "source_mutation",
+      "module": "UmegakiDPI.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import QuantumOperatorLayer.QuantumOperatorBase\nnamespace UmegakiDPI\naxiom badAx : False\nend UmegakiDPI\n"},
+      "expect_error": "Disallowed token or declaration keyword"
+    },
+    {
+      "name": "scan_rejects_market_word",
+      "kind": "source_mutation",
+      "module": "UmegakiDPI.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import QuantumOperatorLayer.QuantumOperatorBase\nnamespace UmegakiDPI\ndef profit : Nat := 1\nend UmegakiDPI\n"},
+      "expect_error": "Disallowed market words"
+    },
+    {
+      "name": "scan_rejects_private",
+      "kind": "source_mutation",
+      "module": "UmegakiDPI.Core",
+      "check": "scan",
+      "mutation": {"op": "inline_source", "source": "import QuantumOperatorLayer.QuantumOperatorBase\nnamespace UmegakiDPI\ndef ok : Nat := 0\nprivate def hidden : Nat := 1\nend UmegakiDPI\n"},
+      "expect_error": "Private declarations disallowed"
+    },
+    {
+      "name": "isolation_rejects_upward_resource_spectrum",
+      "kind": "source_mutation",
+      "module": "UmegakiDPI.Core",
+      "source_rel": "UmegakiDPI/Core.lean",
+      "check": "isolation",
+      "mutation": {"op": "prepend", "text": "import ResourceSpectrum\n"},
+      "expect_error": "Package isolation violation|Transitive isolation violation"
+    },
+    {
+      "name": "positive_baseline",
+      "kind": "lean_positive",
+      "body": "import UmegakiDPI\nopen UmegakiDPI QuantumOperatorLayer\nexample {ι m n : Type*} [Fintype ι] [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]\n    (Φ : KrausChannel ι m n) (ρ σ : DensityState m) (h : SupportLe ρ.mat σ.mat) :\n    umegakiRelEnt (Φ.applyDensity ρ) (Φ.applyDensity σ) ≤ umegakiRelEnt ρ σ :=\n  UmegakiDPI.umegakiRelEnt_dpi_kraus Φ ρ σ h\nexample {n : Type*} [Fintype n] [DecidableEq n] (ρ σ : DensityState n) (h : SupportLe ρ.mat σ.mat) :\n    2 * traceDist ρ σ ^ 2 ≤ umegakiRelEnt ρ σ :=\n  UmegakiDPI.two_mul_traceDist_sq_le_umegakiRelEnt ρ σ h\nexample : umegakiRelEnt ket0Qubit ket1Qubit <\n    umegakiRelEnt (amplitudeDampingHalf.applyDensity ket0Qubit) (amplitudeDampingHalf.applyDensity ket1Qubit) :=\n  supportLe_necessary_countermodel.2.2.2\n"
+    },
+    {
+      "name": "drop_support_le_breaks_dpi",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import UmegakiDPI\nopen UmegakiDPI\nexample : umegakiRelEnt (amplitudeDampingHalf.applyDensity ket0Qubit) (amplitudeDampingHalf.applyDensity ket1Qubit) ≤ umegakiRelEnt ket0Qubit ket1Qubit := by\n  have h := supportLe_necessary_countermodel.2.2.2\n  linarith\n",
+      "expect_diagnostic": "linarith failed"
+    },
+    {
+      "name": "reverse_dpi_fails",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import UmegakiDPI\nopen UmegakiDPI QuantumOperatorLayer\nexample : umegakiRelEnt ket0Qubit (DensityState.maxMixed (Fin 2)) ≤\n    umegakiRelEnt (completeDepolarizingQubit.applyDensity ket0Qubit) (completeDepolarizingQubit.applyDensity (DensityState.maxMixed (Fin 2))) := by\n  have h := umegaki_strict_contraction_witness.1\n  linarith\n",
+      "expect_diagnostic": "linarith failed"
+    },
+    {
+      "name": "super_unital_kraus_breaks_tp",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import UmegakiDPI\nopen QuantumOperatorLayer\nnoncomputable def badDoubleId : KrausChannel Unit (Fin 2) (Fin 2) where\n  kraus _ := ((2 : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)\n  tp := by simp\n",
+      "expect_diagnostic": "unsolved goals"
+    },
+    {
+      "name": "noncommuting_plus_state_cannot_have_zero_relent",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "body": "import UmegakiDPI\nopen UmegakiDPI\nexample : umegakiRelEnt QuantumOperatorLayer.plusState (biasedQubitDiag (3 / 4 : ℝ) (by norm_num) (by norm_num)) = 0 := by\n  have h := umegaki_noncommuting_qubit_pos.2.2\n  linarith\n",
+      "expect_diagnostic": "linarith failed"
+    }
+  ]
+}

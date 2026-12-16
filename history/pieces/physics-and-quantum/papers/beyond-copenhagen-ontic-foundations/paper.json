@@ -1,0 +1,17 @@
+{
+  "id": "paper18",
+  "series_number": 18,
+  "title": "Beyond Copenhagen Ontic Foundations: Machine-Checked Proofs of PBR ψ-Onticity, Peres–Mermin Contextuality, Busch Born-Rule Uniqueness, and Falsifiable Collapse Bounds",
+  "language": "en",
+  "row": "CFP6",
+  "status": "on_main",
+  "directory": "papers/beyond-copenhagen-ontic-foundations",
+  "manuscripts": [
+    "papers/beyond-copenhagen-ontic-foundations/paper-en.md"
+  ],
+  "manifest_kind": "citations_json_script",
+  "manifest": "papers/beyond-copenhagen-ontic-foundations/citations.json",
+  "verifier": "papers/beyond-copenhagen-ontic-foundations/verify_citations.py",
+  "notes": "Machine-checked Lean 4 package QuantumOnticFoundations (5 modules, 145 authored theorems, 62 defs, 9 types, 45/45 HeadlineContracts, 21/21 tamper controls, std 3 axioms + 0-axiom Becoming.Gluing/LinearGluing bridges, 0 Gate 2–4 violations, 45/45 strict-lines citations): arbitrary-angle PBR psi-onticity with Fin 3 single-copy countermodel, state-independent Peres–Mermin magic-square contextuality (6 vs <=4) bridged to LinearGluing, Busch finite-dimensional POVM Born-rule uniqueness with d=2 projective countermodel, and falsifiable two-Kraus pointer-dephasing collapse bounds with Reeb–Wolf entropy production and Firewalls 1–2.",
+  "core_topics": "超越哥本哈根的本体基础（`QuantumOnticFoundations` `145` 条定理、`21/21` 篡改对照）：任意角 PBR `ψ`-本体排除、Peres–Mermin 语境性与零公理 `LinearGluing` 桥、Busch POVM Born 律唯一性与可证伪退相干坍缩界"
+}

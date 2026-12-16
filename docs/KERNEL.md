@@ -2,7 +2,7 @@
 
 <a id="formal-mathematical-kernel-minimal-dual-core--constructive-synthesis"></a>
 
-[中文](KERNEL.zh.md) · [Home](../README.md) · **Formal Kernel** · [Formal Spine Atlas](../formal/README.md) · [Tests](../empirical/TESTS.md)
+[中文](KERNEL.zh.md) · [Home](../README.md) · [Docs](README.md) · **Formal Kernel** · [Formal Spine Atlas](../formal/README.md) · [Alignment Ledger](LOOP.md) · [History](../history/README.md) · [Tests](../empirical/TESTS.md)
 
 *Four-Pillar Warp edition (7 December 2026; ~15–20 min), realigned to the Lean 4 spine `formal/Dao` after the v1.0 cutover, on 11 December 2026. The live theorem atlas, rank map and exact hypotheses are in [`formal/README.md`](../formal/README.md) §2–§4; the pre-cutover module index and the verbatim 7 December text are archived as KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`) and KERNEL-2026-12-07.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.md`).*
 
@@ -15,7 +15,7 @@ Assume two steps are composed in sequence, or viewed across a coarse-grained win
 | **Relational Core** (`素核`) | [`Dao.Core`](../formal/Dao/Core.lean) | **`0` axioms** (`Init` only; `Dao.Core.Meta` tooling excepted) | Modal closure & `Gfp`, dissipative balance, fiber split, `ParamIndep.notEntails`, diagonalization, finite counting |
 | **Operational Core** (`算核`) | [`Dao.Analysis`](../formal/Dao/Analysis.lean) | Standard `3` axioms (`Mathlib`) | Base-norm contraction, simplex (ℓ¹) instance, TV DPI, Hahn–Banach order-unit duality, Willems small gain, KL / Donsker–Varadhan, Dobrushin contraction |
 | **Constructive Methods** (`构策`) | [`Dao.Analysis.Synthesis`](../formal/Dao/Analysis/Synthesis.lean) + the `AG EF` race in [`Dao.Core.Persistence`](../formal/Dao/Core/Persistence.lean) | `AG EF` race **`0` ax**; rest std `3` ax | Orthogonal constructive dual across `P1`–`P4`: partial-obs synthesis, arbiter-free `APS`, `AG EF` clocks, `Ville` & `Wald–Chernoff` bounds |
-| **Learning & Alignment ranks** | [`Dao.Learning`](../formal/Dao/Learning.lean), [`Dao.Alignment`](../formal/Dao/Alignment.lean) | `RelationalGenesis`, `CoAlignment`, `Refinement` **`0` ax**; rest std `3` ax | Neural learning-dynamics walls and co-alignment / runtime refinement, mapped per pillar in [`formal/README.md`](../formal/README.md) §3 |
+| **Learning & Alignment ranks** | [`Dao.Learning`](../formal/Dao/Learning.lean), [`Dao.Alignment`](../formal/Dao/Alignment.lean) | `RelationalGenesis`, `CoAlignment`, `BrakeReview`, `Refinement`, `GatedRuntime` **`0` ax**; rest std `3` ax | Neural learning-dynamics walls, sunset-bounded brake & [`BrakeReview`](../formal/Dao/Alignment/BrakeReview.lean) scope audit, and runtime refinement, mapped per pillar in [`formal/README.md`](../formal/README.md) §3–§4 |
 
 ---
 
@@ -23,7 +23,7 @@ Assume two steps are composed in sequence, or viewed across a coarse-grained win
 <a id="1-minimal-dual-core-architecture"></a>
 ## 1. Four groups of theorems and constructive methods
 
-The four groups index results under their own hypotheses. For persistence and blindness under a given process, observation and guard, see [JointKernel](../formal/Dao/Core/JointKernel.lean). For changes to the allowed questions and operations, see [Continuation](../formal/Dao/Core/Continuation.lean). The [research guide](design/direction-review/README.md) shows how the results connect.
+The four groups index results under their own hypotheses. For persistence and blindness under a given process, observation and guard, see [JointKernel](../formal/Dao/Core/JointKernel.lean). For changes to the allowed questions and operations, see [Continuation](../formal/Dao/Core/Continuation.lean). For active panoramic navigation and Alignment verification receipts, see [`docs/README.md`](README.md) and [`docs/LOOP.md`](LOOP.md); the frozen `2026-12-12–16` exploration archive lives read-only in [`history/explorations/direction-review-20261216/README.md`](../history/explorations/direction-review-20261216/README.md).
 
 <a id="11-core-kernel-i--10-atom-0-axiom-relational--combinatorial-base-becomingkernel"></a>
 <a id="quotient-blindness"></a>
@@ -70,11 +70,9 @@ Mathematically, both non-entailments rest on **`P1`'s `Closed` geometry**: `独 
 
 ## 4. From Formal Core to Runnable Guard & Full Indexes
 
-- **Executable Runtime & Chinese Language:** the live self-verifying Wen language and zero-import WASM kernel are in [`wen/`](../wen/web/README.md); the zero-dependency daily mirror, claim auditor and agent action guard are in [`mirror/`](../mirror/README.md). The pre-v1.0 `tools/daoli.py` CLI and ALIGNMENT-FOUNDATION.md are archived (`archive/v1-final:tools/daoli.py`, `archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.md`).
-- **Formal check:** per change, `python3 -B formal/scripts/check_architecture.py` and `cd formal && lake build Dao.<Rank>.<Module>` for the module touched; at the end of a big phase, `cd formal/core-isolated && lake build` (zero-axiom core) and the full `cd formal && lake build && lake test` ([`formal/README.md`](../formal/README.md) §1)
-- **Full Ledger & History:**
-  - Live four-rank map and pillar theorem atlas: **[`formal/README.md`](../formal/README.md)**
-  - Four-Pillar Warp & Open Situational Weft (`139` extended domains classified by actual imports): **LIVING-LENSES.md (`archive/v1-final:theories/becoming/LIVING-LENSES.md`)**
-  - Pre-cutover `Becoming` logical layers, hub fan-in counts, and refactoring backlog: **KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)**
-  - Tiered 825 results register (792 checked): **RESULTS.md (`archive/v1-final:RESULTS.md`)** · Theory Graph: **THEORY-GRAPH.md (`archive/v1-final:theories/becoming/results/THEORY-GRAPH.md`)**
-  - Verbatim full Nov/Dec 2026 catalog preserved for provenance: **history/KERNEL-2026-12-07.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.md`)**
+- **Executable Runtime, Brake Scope Audit & Chinese Language:** the live self-verifying Wen language and zero-import WASM kernel are in [`wen/`](../wen/web/README.md); the zero-dependency daily mirror, Dual-WASM non-echoing Wen 4.0 bridge, claim auditor and agent action guard are in [`mirror/`](../mirror/README.md). Within `Dao.Alignment`, [`CoAlignment.lean`](../formal/Dao/Alignment/CoAlignment.lean#L602) proves sunset-bounded emergency brake expiry, while [`BrakeReview.lean`](../formal/Dao/Alignment/BrakeReview.lean#L225) (`0`-ax `Init`-only) machine-checks its exact boundary (positive-threshold `.quorumRevoke` becomes unreachable after invocation and `OpenFuture` possibility coexists with repeated `.invokeBrake`). The pre-v1.0 `tools/daoli.py` CLI and ALIGNMENT-FOUNDATION.md remain archived (`archive/v1-final:tools/daoli.py`, `archive/v1-final:theories/becoming/ALIGNMENT-FOUNDATION.md`).
+- **Formal check:** per change, `python3 -B formal/scripts/check_architecture.py` and `cd formal && ./lakew build Dao.<Rank>.<Module>` for the module touched; at the end of a big phase, `cd formal/core-isolated && lake build` (zero-axiom core, including `BrakeReview`) and the full `cd formal && ./lakew build && ./lakew test` ([`formal/README.md`](../formal/README.md) §1).
+- **Full Ledger & History (8-entry root, with `history/` as the 8th entry):**
+  - Live four-rank map (`84` `.lean` files under `formal/Dao/`) and pillar theorem atlas: **[`formal/README.md`](../formal/README.md)** · Full-Picture panorama & Alignment checklist: **[`docs/README.md`](README.md)** · **[`docs/LOOP.md`](LOOP.md)**
+  - **Directly inspectable pre-v1.0 Lean libraries & chapters (`history/pieces/`):** curated read-only packages (`Becoming/Kernel`, `OperationalSpace`, `DaoliUCIC`, `KRWComposition`, `ConstructiveSynthesis`, `AlignmentDeepFrontiers`, `StatisticalLearningBounds`, `UmegakiDPI`, `PowersTypeIIIFactors`, `PalatiniVariation`, `FreeEnergy`, plus *Theory of Becoming* chapters & `LINEAGE.md`) are unpacked in **[`history/pieces/`](../history/pieces/MANIFEST.json)** (see **[`history/README.md`](../history/README.md)**; zero live imports into `formal/`).
+  - Remaining pre-cutover catalogs and raw deep archive (see **[`history/RAW-ARCHIVE.md`](../history/RAW-ARCHIVE.md)**): **LIVING-LENSES.md (`archive/v1-final:theories/becoming/LIVING-LENSES.md`)**, **KERNEL-INDEX.md (`archive/v1-final:theories/becoming/results/KERNEL-INDEX.md`)**, **RESULTS.md (`archive/v1-final:RESULTS.md`)**, **THEORY-GRAPH.md (`archive/v1-final:theories/becoming/results/THEORY-GRAPH.md`)**, and verbatim **KERNEL-2026-12-07.md (`archive/v1-final:theories/becoming/history/KERNEL-2026-12-07.md`)**.

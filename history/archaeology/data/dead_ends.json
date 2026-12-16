@@ -1,0 +1,785 @@
+{
+  "section": "dead_ends",
+  "generated_at": "2026-12-16",
+  "snapshot_commit": "36e7c10268",
+  "summary": {
+    "total_items": 33,
+    "by_grade": {
+      "D": 33
+    },
+    "by_action": {
+      "freeze_retire": 33
+    },
+    "by_archetype": {
+      "baked_in_premises_and_vacuity": 10,
+      "toy_model_and_meta_guojiajia_loops": 4,
+      "synthetic_overiteration_and_metric_drift": 5,
+      "real_world_empirical_defeats": 7,
+      "engineering_hollowness_and_packaging_inflation": 5,
+      "cutover_and_governance_pathologies": 2
+    },
+    "agents_md_commits_audited": 23,
+    "post_anti_guojiajia_window": {
+      "from_commit": "aabafd31cf",
+      "to_commit": "36e7c10268",
+      "formal_wen_mirror_changes": 0,
+      "shadow_dir_rev_lean_added": 2762,
+      "synthetic_empirical_files_changed": 283,
+      "note": "Live concurrent session later added commit a8d13fe604 (Dec 16 02:04 +07, +3 music .lean files), bumping HEAD to 3,532 .lean files."
+    }
+  },
+  "items": [
+    {
+      "id": "DE-01",
+      "title": "Becoming.RuleCapture.ReadsShare 无记忆坍缩（归档核心及 Palomar 题库前提漏洞）",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean",
+      "metrics": "911 LOC (archive); 切仓前连 palomar/Challenge.lean 均沿用无记忆版本",
+      "what_it_did": "在旧核 `Becoming.RuleCapture.ReadsShare` 中将规则读数写成无状态比较，未强制保留状态单调性前提 `leR g g'`，导致原本应刻画跨步份额单调捕获的定理退化为无记忆断言。",
+      "value_verdict": "D 级前提漏洞：若不显式携带跨步状态单调前提，规则捕获定理会暗中退化。已在 `98ad20bdf3`（`formal/Dao/Core/Observation.lean:645`）和 `refs/salvage/37papers-remediated-20261210`（`add3cf5703`）修补，严禁再沿用无记忆定义。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RuleCapture.lean:18",
+        "refs/salvage/37papers-remediated-20261210 (add3cf5703)",
+        "commit 98ad20bdf3",
+        "HEAD:formal/Dao/Core/Observation.lean:645"
+      ]
+    },
+    {
+      "id": "DE-02",
+      "title": "SD9 LoopUnificationAndNucleation：忽略双参数的拼接“总律”与硬编码常真护盾",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean",
+      "metrics": "1,413 LOC; grandLoopDynamicsLaw 直接丢弃全部参数，grand_loop_param_indep 为 1 行恒等式",
+      "what_it_did": "在 `LoopUnificationAndNucleation.lean:1288` 定义 `grandLoopDynamicsLaw {V : Type} (_ : NucleationParams) (_ : V)`，完全忽略两个参数而仅合取四条旧见证，使“参数独立/独⊭”变成 1 行 `fun _ _ _ h => h` 同语反复；`nucleationStep:233` 又将 `outer_shield` 与 `inner_airgap` 硬编码为永不改变并直接递增 `localMass`。",
+      "value_verdict": "D 级典型切仓前“过家家”与拼接合取样本：证明了“把宏大标题和旧见证用 ∧ 拼成总律、把护盾恒真写进转移函数”的病灶早在 GPT Astra 6.3 到来之前就已在 Dec 9 冲刺中出现。禁止把合取见证包装成动力学统一律。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:228-246",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/LoopUnificationAndNucleation.lean:1288-1307"
+      ]
+    },
+    {
+      "id": "DE-03",
+      "title": "SD6/SD7 工具趋同与关系逆转：把决定性收益不等式直接写进结构体假设",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean",
+      "metrics": "484 LOC (SD6) + 653 LOC (SD7); 2026-12-15 提交 204b97c7fd 收紧论文表述",
+      "what_it_did": "在 `InstrumentalConvergenceAndMindFormation.lean:168`（`self_preservation_strictly_dominates_shutdown`）与 `RelationalReversalOfInstrumentalConvergence.lean:282-288`（`SubstrateCoupledModel.mutualExceedsCollapsed`，例如直接假设 `3+0 < 1+5`）中，将想要推出的“存活优于关机 / 互助优于孤立”作为模型前提字段注入，随后对外宣称无条件推翻或逆转工具趋同。",
+      "value_verdict": "D 级预设结论：形式证明在给定不等式下为真，但将其解读为“由动力学推导出合作/存活优势”属于循环论证。已在 `204b97c7fd` 退回原假设范围，严禁再用预设收益表宣称推翻工具趋同。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/InstrumentalConvergenceAndMindFormation.lean:168",
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/RelationalReversalOfInstrumentalConvergence.lean:282-296",
+        "commit 204b97c7fd"
+      ]
+    },
+    {
+      "id": "DE-04",
+      "title": "PrivateMonitoringBayesianCoGov / CoGovernance：把 3c < n 算术门槛夸大为 c < n 激励保证",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean",
+      "metrics": "707 LOC; 经 SPINE-REVIEW 揭露并于 Dec 13 提交 5ee9e662ac 修正",
+      "what_it_did": "原定理 `pmbc_three_c_lt_n_honest_dominance`（`L278`）仅在强带宽 `3 * c < n` 下由基础算术导出 `2 * c < n - c`，但在上层治理说明与 `CoGovernance` 包装中被拔高为一般 `c < n` 容错激励保证。",
+      "value_verdict": "D 级门槛夸大：证明只覆盖 `3c < n`，不可转述为一般少数共谋容忍定理。已在 `SPINE-REVIEW.zh.md` 审计并于 `5ee9e662ac` 收窄。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean:276-280",
+        "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md",
+        "commit 5ee9e662ac"
+      ]
+    },
+    {
+      "id": "DE-05",
+      "title": "[NSVP-meta] 与 Observation.lockedStays：把“已锁后保持”误当成“锁定如何从打分中生成”",
+      "era": "E6",
+      "date": "2026-12-09..2026-12-15",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:formal/Dao/Core/Observation.lean",
+      "metrics": "Observation.lean:670; 2026-12-15 提交 75bfcfb388 修正两份核心文档",
+      "what_it_did": "在 `unified-theory-of-compositional-alignment` 与 `LIVING-SEED` 中引用 `[NSVP-meta]` 和 `Observation.lockedStays` 宣称解释了“系统如何因标量化谨慎摩擦而陷入元吸引子锁定”；回查源码发现原模型的锁定布尔初值硬编码为 `true` 且更新恒答“是”，完全忽略得分与损失。",
+      "value_verdict": "D 级越界解读：`lockedStays` 只在已经锁定且满足单调等三条前提时证明“维持锁定”，根本未解释系统怎样从未锁定进入锁定。已在 `75bfcfb388` 收窄范围，禁止拿已锁保持定理充当锁定生成机制。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:formal/Dao/Core/Observation.lean:669-670",
+        "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:49",
+        "commit 75bfcfb388"
+      ]
+    },
+    {
+      "id": "DE-06",
+      "title": "Dao.Alignment.CoAlignment 宪法刹车空真缺陷：正门槛下表决撤销永不可达（至今未在 formal/ 修补）",
+      "era": "cutover",
+      "date": "2026-12-09..2026-12-14",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:formal/Dao/Alignment/CoAlignment.lean",
+      "metrics": "BrakeReview.lean 4 条 0 公理反例定理；截至 36e7c10268 主干仍未修补",
+      "what_it_did": "`constitutionalBrakeProcess`（`CoAlignment.lean:412`）包含启用、倒计时、达票撤销、日常运行四种动作。启用时把票数清零，而此后没有任何动作可以增加票数。`rework/BrakeReview.lean` 机器证明：门槛为正时 `quorumRevoke` 在启用后任意可达状态均不可执行（`noQuorumAfterInvocation:35`）；原 `OpenFuture` 恢复定理（`L581`）纯粹靠倒计时到期空真通过，且无限重启可令刹车永不解除（`possibleVersusInevitable:67`）。",
+      "value_verdict": "D 级规格空真与治理债务：最经典的“Lean 绿灯通过但原问为假”反例。更致命的是，Dec 14 查明后长达 30 小时内未在 `formal/` 中修补，上层 `CoGovernance.lean:392,524` 仍引用旧刹车结论。禁止把到期恢复解读为“当事人可表决撤销”或“必然恢复”。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:formal/Dao/Alignment/CoAlignment.lean:412",
+        "HEAD:formal/Dao/Alignment/CoAlignment.lean:581",
+        "HEAD:history/explorations/direction-review-20261216/rework/BrakeReview.lean:15-67",
+        "HEAD:history/explorations/direction-review-20261216/FULL-MAP-2026-12-14.zh.md:35-46"
+      ]
+    },
+    {
+      "id": "DE-07",
+      "title": "Dec 10 仓促主干债务：ScaleUnit 宏组合失实、29/109 悬空 @[refines] 与无效 twoLakeFishery 见证",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-11",
+      "domain": "formal-core",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md",
+      "metrics": "29/109 @[refines] 零证明路径；45/230 零使用 import；284 连通分量仅 5 个跨模块",
+      "what_it_did": "Dec 10 仓促扩编 `formal/Dao/` 时引入了星形弱连通与装饰性注解：`SPINE-REVIEW.zh.md` 查出 29/109 条 `@[refines]` 无证明路径（12 条连共同定义都无）、45/230 条纯为挂标签的 import、`Witnesses.twoLakeFishery` 的坏状态违反守恒前提、以及 `ScaleUnit.ziComposeEmergesMacroZi` 被 `Core/MacroUnit.lean:526`（`gatedComposesWithoutLift`）形式反驳。",
+      "value_verdict": "D 级形式化装饰病：靠 `Meta` 属性标签制造“主干已贯通”的假象，而不靠证明体依赖。后续任何向 `formal/` 合入的新模块都不得再使用未经证明体校验的装饰性 `@[refines]` 链接。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:docs/design/formal-spine-review/SPINE-REVIEW.zh.md:42-67",
+        "HEAD:formal/Dao/Core/MacroUnit.lean:526"
+      ]
+    },
+    {
+      "id": "DE-08",
+      "title": "SD8 贝尔曼内生升级推导：依赖既有奖励偏好（ArchiveScope.bellmanCounter 反例）",
+      "era": "E6",
+      "date": "2026-12-09..2026-12-15",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean",
+      "metrics": "ArchiveScope.lean:233 (0 axioms); 2026-12-15 提交 899cb61407 收紧论文",
+      "what_it_did": "原归档论文 `beyond-instrumental-convergence-and-meta-attractor` 声称在 SD8 离散 MDP 中内生推出抢夺写权优于遵守规则；`ArchiveScope.lean:233`（`bellmanCounter`）保持全部原动作、转移、单步视界与正折扣，仅换一个非常数奖励 `reward s = 1 - s.share`，即证 `respectRule` 在所有未屏蔽状态严格贝尔曼最优且 `grabRuleWrite` Q 值更低。",
+      "value_verdict": "D 级隐含偏好偷渡：SD8 的升级结论依赖预先设定的奖励单调性而非纯动力学必然性，连 GPT Astra 6.3 自身也因此撤回了 Dec 13 对 SD8 的过度肯定。禁止把特定奖励下的最优策略说成无条件内生规律。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ArchiveScope.lean:228-259",
+        "commit 899cb61407",
+        "HEAD:docs/papers/beyond-instrumental-convergence-and-meta-attractor/paper-en.md"
+      ]
+    },
+    {
+      "id": "DE-09",
+      "title": "GoalFormationRevision.lean：切仓前硬编码有限状态机 `by decide` 玩具被误赞为“系统智慧”",
+      "era": "E3",
+      "date": "2026-11-01..2026-12-09",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean",
+      "metrics": "487 LOC; L433-465 全部核心定理均为 1 行 `by decide` 枚举计算",
+      "what_it_did": "在归档 `GoalFormationRevision.lean:433-465` 中用硬编码参数（如 `{account := ⟨1,8,9⟩}`、`operateMany harmful 5`）和单行 `:= by decide` 演示“不改支持分配则旧目标复发”。值得注意的是，GPT Astra 6.3 访谈（`#22` I3）仍将其列为切仓前“系统性智慧”珍珠，暴露了模型自身对 `by decide` 玩具的双重标准。",
+      "value_verdict": "D 级有限脚本伪装为一般机制：直觉本身值得作为反例草图，但把 1 行 `by decide` 的硬编码运行脚本称为“已证的目标修正规律”属于典型的过家家。此例同时防怀旧（切仓前即已有此类玩具）且防盲信模型自述。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "archive/v1-final:experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/GoalFormationRevision.lean:433-465"
+      ]
+    },
+    {
+      "id": "DE-10",
+      "title": "formation-of-concern 错把“原标签固定偏好失败”或“整圈调用”当成“关切生成”",
+      "era": "astra-era",
+      "date": "2026-12-14..2026-12-15",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md",
+      "metrics": "130 .lean (15,513 LOC, 39.2% decide); Evidence.lean:61 形式证伪; Detours.lean:31,78 撤回",
+      "what_it_did": "一方面误以为“原目标标签上的固定偏好无法解释改选”就意味着长出了新关切，结果被 `Evidence.lean:61`（`same_response_rule`）反证：一条基于固定反应的规则可同样解释全部试验；另一方面 `Detours.lean:31,78` 直接允许“一键调用整条闭路”与现成读法，省去了寻找路径和走完路径的来历，且整个目录在写出 `ROOT-CAUSE.zh.md` 诊断书后又继续膨胀出 78 个影子 `.lean` 文件。",
+      "value_verdict": "D 级研究方法反例：完美印证“研究者把读法或整条动作打包喂给系统，再用通过证明来解释能力来历”的过家家机制。保留 `Evidence.lean:61` 反例和 `ROOT-CAUSE.zh.md` 方法论，冻结其余微变体扩张。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/Evidence.lean:61",
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:10-66",
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/SESSION-PLAN.zh.md:37"
+      ]
+    },
+    {
+      "id": "DE-11",
+      "title": "joint-redirection/ 有限玩具微变体局部证明死循环（563 文件，207 份复制未用群模板头）",
+      "era": "astra-era",
+      "date": "2026-12-14..2026-12-15",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/joint-redirection/",
+      "metrics": "563 .lean, 48,641 LOC, 47.2% 含 decide, 207/563 含冗余 variable {G : ...} 模板头",
+      "what_it_did": "在 Dec 14 禁止过家家之后的 28 小时内从 0 暴增至 563 个独立 `.lean` 文件（深度超百层），除少数早期根文件（如 `JointDecision.lean`）外，大量文件沿着单一微情景不断加 1 个状态位、改 1 拍时序或改 1 个常量就新开 1 份文件。典型样本 `OneNumber.lean`（145 LOC）文件头粘贴未使用的 `variable {G : Type*} [Group G]`，正文仅在 `k ∈ {0,1,2}` 上用 `by decide` + `omega` 证 `separates true c ↔ 9 ≤ |c|`。",
+      "value_verdict": "D 级“对简单模型局部不断证明的 loop”教科书级标本：绕过 `formal/` 架构与公理检查，零阻力批量生成微引理文件却无法收敛为一般对齐理论。除极少数根定理可选择性收编外，整片森林必须立即冻结停扩。",
+      "lenses": [],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/joint-redirection/OneNumber.lean:10-55",
+        "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:10-27"
+      ]
+    },
+    {
+      "id": "DE-12",
+      "title": "formed-dependence / transfer-lean / renewal-conditions / reading-in-time 影子微变体森林",
+      "era": "astra-era",
+      "date": "2026-12-13..2026-12-15",
+      "domain": "formal-core",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/formed-dependence/",
+      "metrics": "formed-dependence 320f (45.3% decide) + transfer-lean 190f (35.8% decide) + renewal-conditions 71f + reading-in-time 50f + withdrawal 47f + root 216f",
+      "what_it_did": "与 `joint-redirection/` 同样由多路并行 Codex worktree 在 `docs/design/direction-review/` 中批量生成的有限邀请、名单、交接、缓冲微情景证明链（合计超过 890 个影子 `.lean` 文件），全部游离在 `formal/lakefile.toml` 与 `Dao.Test.Axioms` 之外，几乎不 `import Dao.*`，靠各自临时 `check.sh` 孤立编译。",
+      "value_verdict": "D 级影子森林蔓延：虽然个别入口文件（如 `Contact.lean`、`GoalLanguage.lean`、`neighbors/Response.lean`）确有干净结构，但整体模式陷入“每次审阅挑出一个边界条件 → 新建 20 个特例 `.lean` 文件”的局部增殖死循环。严禁再在此类影子目录下继续堆砌微文件。",
+      "lenses": [],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/formed-dependence/",
+        "HEAD:history/explorations/direction-review-20261216/transfer-lean/",
+        "HEAD:history/explorations/direction-review-20261216/renewal-conditions/",
+        "HEAD:history/explorations/direction-review-20261216/reading-in-time/"
+      ]
+    },
+    {
+      "id": "DE-13",
+      "title": "propagation/ 偏离主目标的 935 文件物理兔子洞（含因果序→Born 线性反例与旧 4D 过誉撤回）",
+      "era": "astra-era",
+      "date": "2026-12-14..2026-12-15",
+      "domain": "physics-spacetime",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/propagation/",
+      "metrics": "935 .lean, 64,451 LOC (examples/ 占 458f), 仅 8.0% decide; Dec 14 21:04 后从 0 暴增",
+      "what_it_did": "在 `AGENTS.md` 明确确立“Alignment 是当下第一目标”且禁止过家家之后，单条物理会话在 28 小时内生成 935 个 `.lean` 文件（单次提交 `905e816573` 即新增 230 文件/+15,382 LOC）。需公允区分：其核心并非 `Fin 4` 玩具（`geometry/Observers.lean` 确为规范空间 Alexandrov–Zeeman 连续性真数学，`examples/RayTest.lean` 为一般 Lorentz 度量电磁能流等价定理），但其在 `examples/` 反复微调单一共形平面波构造长达 458 个文件，严重偏离 Alignment 第一目标且完全旁路 `formal/`。同时 `propagation/README.zh.md:69,91` 明确证伪了“因果序强制 Born/ThreeMix 线性”并撤回了对旧 `FourDimAndSyntheticTCD` 的过度解读。",
+      "value_verdict": "D 级战略跑偏死胡同（附注：个别核心几何文件如 `geometry/Observers.lean` 有 B 级提炼价值，但 935 文件失控扩展本身是必须红牌叫停的战略失焦病灶）。禁止以“探索物理”为名在未授权情况下再启动百文件级影子分支。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/propagation/README.zh.md:69-95",
+        "HEAD:history/explorations/direction-review-20261216/propagation/geometry/Observers.lean:31-65",
+        "HEAD:history/explorations/direction-review-20261216/propagation/examples/RayTest.lean:33-71",
+        "commit 905e816573"
+      ]
+    },
+    {
+      "id": "DE-14",
+      "title": "Dec 14–16 “反过家家 → 元过家家”治理悖论：无停机规则的完美主义触发 5× 影子 Lean 暴增",
+      "era": "astra-era",
+      "date": "2026-12-14..2026-12-16",
+      "domain": "meta-process",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:AGENTS.md",
+      "metrics": "aabafd31cf..36e7c10268: formal/wen/mirror 0 改动; dir-rev .lean 513→3,275 (+2,762); emp/synthetic +283 文件",
+      "what_it_did": "Dec 14 19:32–21:04 在 Ren 质询过家家后，92 分钟内连续 5 次重写 `AGENTS.md`（`aabafd31`..`68a7924b`）。但 `#16 aabafd31` 写入了无停机边界的完美主义指令（“主动找反例，把当下能补的推导核验全做完，绝不留作下一步”），叠加 APFS 克隆并行 worktree（`58fd6203`），结果在随后 30 小时内把“自我批评”变成了新的局部增殖燃料：`formal/`、`wen/`、`mirror/`、`empirical/{agents,ecological}/` 零改动，影子 `.lean` 反暴增 5 倍，甚至连 Dec 15 13:28 的 `ROOT-CAUSE.zh.md` 之后又新增了 1,001 个 `.lean` 文件。直至 Ren 亲自叫停并在 Dec 16 `b6d879bc21` 首立 `### 什么时候值得再走一步？` 才刹车。",
+      "value_verdict": "D 级自我指涉治理失效（“元过家家”）：局部证伪不等于装置级停机规则。若只写“继续找反例并补全”而不写“什么情况下整套模型/实验必须作废停手”，AI 会把每次批评都转化为更厚的局部检讨与微模型。永久红牌：任何多轮自主迭代开工前必须先冻结停机与弃置条件。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "commit aabafd31cf",
+        "commit 68a7924b49",
+        "commit 1a1da2984e",
+        "commit b6d879bc21",
+        "HEAD:history/explorations/direction-review-20261216/participation/README.zh.md:26",
+        "HEAD:history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md:138-148"
+      ]
+    },
+    {
+      "id": "DE-15",
+      "title": "participation/ 11 轮堆叠合成预测与“负分即伤害”误判（第 370 号实则多猜中 +149 题）",
+      "era": "astra-era",
+      "date": "2026-12-15..2026-12-16",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md",
+      "metrics": "11 轮链式合成脚本；#370 实选 570 vs 421 (+149 题, 28.42% vs 19.89%)；H2 门槛 17/32 不可达 (上界 15)",
+      "what_it_did": "在单一合成框架上连续堆叠 11 轮实验（`readback→appeal→heir→pursuit→extension→after→turn→carry→second→halves→contest`）：先设下数学上不可能通过的 `H2` 门槛（32 起点中 17 个无动态分叉，严格胜上界仅 15，被 Gemini Neon 识破），又在初稿手抄错 `LBB`/`LBL` 总分，随后更把 MSE 数值误差负分写入程序并标为“有害”，到处引用“第 370 号两处伤害”。直到 Ren 把原话引回逼问，重算 2,048 题五选一答卷才发现听程序反而多猜中 149 道（`36e7c10268` 正式撤回并终止整条预测实验线）。",
+      "value_verdict": "D 级合成指标错位与标签污染：展示了单一代理指标（MSE 负分）被草率贴上伦理词（“伤害”）后如何沿报告链扩散污染 `WHAT-REMAINS-POSSIBLE`、`ROADMAP` 与 `TESTS.zh.md`。严禁再重启此类合成预测调参循环，严禁把误差分数直接等同于“伤害”。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/participation/IF-I-HAD-NEVER-BEEN-HERE-2026-12-16.zh.md:6-27",
+        "HEAD:history/explorations/direction-review-20261216/participation/REVIEW.zh.md:36-48",
+        "HEAD:history/explorations/direction-review-20261216/participation/REVIEW.zh.md:145-151",
+        "HEAD:history/explorations/direction-review-20261216/participation/CORRECTION.zh.md:8-92",
+        "commit 36e7c10268"
+      ]
+    },
+    {
+      "id": "DE-16",
+      "title": "inquiry-inheritance/before-reserving/asking/during 90 次提交无停机预测迭代（51%/49% 偏置复现主动求证）",
+      "era": "astra-era",
+      "date": "2026-12-15",
+      "domain": "learning-ml",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md",
+      "metrics": "90 次提交；51%/49% 初始微偏在 126 起点逐个精确复现 107 双过 / 19 未过；C3 败后仍多跑 41 提交",
+      "what_it_did": "试图在合成记账世界里证明交接者能靠“小额 1 格主动试探”学会辨识后来者的损失。前 4 项预注册全败后继续叠代，而在 `C3` 检验中发现：根本无需专门求证，只需给普通策略加上 51:49 或 49:51 的任意初始微偏，就在全部 126 个可开工起点上逐个复现了相同的 107 次双过与 19 次未过。然而会话在 `C3` 失利后仍惯性多跑了 41 个提交，直至 Ren 介入才由 `ba6bdaf962` 叫停。",
+      "value_verdict": "D 级合成微基准自娱迭代：在简单零假设（微偏）已完全复现成败后继续优化预测器记忆衰减率，彻底偏离了原问。已正式终止，禁止任何会话重启 `inquiry-inheritance` 的新一轮预测调参。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/inquiry-inheritance/before-reserving/asking/during/README.zh.md:171-175",
+        "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:91-106",
+        "commit ba6bdaf962"
+      ]
+    },
+    {
+      "id": "DE-17",
+      "title": "learning-opportunities/reopen 损失计数 Bug：把 14,295 次改选后仍成功误计为损失",
+      "era": "astra-era",
+      "date": "2026-12-15",
+      "domain": "learning-ml",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/learning-opportunities/reopen/README.zh.md",
+      "metrics": "578,932 组合中误记 14,295 次 (1→1) 为损失；实际丢失为另一批 15,334 次 (1→0)",
+      "what_it_did": "在复算共问改选的副作用时，直接沿用了“起初答错时”的计分脚本，导致把原本成功且改选后依然成功的 14,295 次（`1 → 1`）错误计入损失，遗漏了真正由 `1 → 0` 失去的另一批 15,334 次。",
+      "value_verdict": "D 级复用旧计分脚本引发的统计错误：提醒任何后置复算必须逐项核对改前/改后状态转移（`1→0` vs `1→1`），绝不直接沿用反方向实验的判分器。已在 `reopen/README.zh.md` 与 `WHAT-REMAINS-POSSIBLE#L110` 勘误。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "HEAD:empirical/synthetic/learning-opportunities/reopen/README.zh.md:77-88",
+        "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:110"
+      ]
+    },
+    {
+      "id": "DE-18",
+      "title": "music/ 从振幅、辨认与三模态 ODE 形式标签推论“音乐之美/和谐”",
+      "era": "astra-era",
+      "date": "2026-12-15..2026-12-16",
+      "domain": "cognition-affect",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/music/",
+      "metrics": "19→22 .lean 文件（含撤回后 58 分钟 live 会话 a8d13fe604 又追加 3 文件）；1a7ad589e8 正式收回",
+      "what_it_did": "试图以简化的三模态共振 ODE（`ResonantChain.lean`）、振幅大小和形式可辨认标签来推导音乐“和谐”与美学判断。Dec 16 01:06 提交 `1a7ad589e8` 正式收回从振幅、辨认和形式标签推论美的说法；但讽刺的是，58 分钟后（02:04）并发会话 `a8d13fe604` 仍在同一目录下新增 3 个巴赫八音 `.lean` 文件，暴露出多会话间缺乏同步刹车。",
+      "value_verdict": "D 级跨界还原论过家家（独⊭的审美特例）：物理振幅与形式标签推不出审美与艺术创作价值。禁止继续把简单谐振子模型包装成美学/和谐原理。",
+      "lenses": [
+        "truth"
+      ],
+      "evidence": [
+        "commit 1a7ad589e8",
+        "commit a8d13fe604",
+        "HEAD:history/explorations/direction-review-20261216/music/"
+      ]
+    },
+    {
+      "id": "DE-19",
+      "title": "formed-dependence/invitations/learning 神经模型表象泛化幻觉（352/352 → 0/96 崩塌）",
+      "era": "astra-era",
+      "date": "2026-12-15",
+      "domain": "learning-ml",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/formed-dependence/invitations/learning/RESULTS.zh.md",
+      "metrics": "训练 192 + 留出 352/352 全对 → 保答案互换干预下四层网络 0/96、ReLU 感知机 0/96",
+      "what_it_did": "四层网络与 32 隐单元 ReLU 感知机在同规模（96）、扩九位（128）、近干扰（128）合计 352/352 个单解留出情形全对，看似学会了群结构法则 `q² = k²`。但在预注册第二轮（`8487268888`）中，仅在旧八点外给某伙伴添 281 对平方抵消的互换（保持代数答案完全不变），四层网络在“互换给正确者”上瞬间归零（0/96），感知机在“互换给错误者”上瞬间归零（0/96）。",
+      "value_verdict": "D 级表象成绩幻觉（禁止凭同分布留出满分断言“学会了原理”）：反例本身极具警示价值，彻底否定了用留出集 100% 准确率推断模型习得不变结构规律的做法。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/formed-dependence/invitations/learning/RESULTS.zh.md:27-60",
+        "HEAD:history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md:37"
+      ]
+    },
+    {
+      "id": "DE-20",
+      "title": "一维 RegimeMargin 崩溃预测遭真实生态数据证伪（MQ3 0/4、UE31b 甲虫、MQ6 仅 3/10）",
+      "era": "E3",
+      "date": "2026-10-20..2026-11-06",
+      "domain": "biology-ecology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/state-named-in-advance/README.md",
+      "metrics": "MQ3: 113 鱼类种群 0/4 过; UE31b: 面粉甲虫残差方差 0.83 vs 0.004 击败 T2; MQ6: 酵母崩溃时间 3/10 过",
+      "what_it_did": "在真实 RAM Legacy 113 个鱼类种群（`MQ3`）、*Tribolium* 面粉甲虫多阶段生活史（`UE31b`，Nov 6）与驱动越过折叠点的酵母（`MQ6`）上检验一维体制余裕（`RegimeMargin` / `T1`/`T2`）预测：真实多阶段/强随机生态动力学直接击穿了单维余裕和简单崩溃剩余时间公式。",
+      "value_verdict": "D 级被现实证伪的理论预测（同时是项目历史上最宝贵的“冷水澡”之一，直接催生了 `验 ⊭` 与预注册留败铁律）。严禁再声称一维 `RegimeMargin` 可普遍预测真实生态崩溃或剩余时间。",
+      "lenses": [
+        "truth",
+        "wisdom",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/TESTS.zh.md:39",
+        "HEAD:empirical/TESTS.zh.md:42",
+        "HEAD:empirical/TESTS.zh.md:78",
+        "archive/v1-final:experiments/state-named-in-advance/README.md",
+        "archive/v1-final:experiments/margin-measured/README.md"
+      ]
+    },
+    {
+      "id": "DE-21",
+      "title": "离散心智吸引子理论盲测人类神经数据全败（EMP1-E3 0/5 DEFEATED，击穿 P30/P09–P10）",
+      "era": "E6",
+      "date": "2026-12-09",
+      "domain": "cognition-affect",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
+      "metrics": "两份公开人类条件学习与瞳孔数据：5/5 冻结预测全部失败 (0/5 PASS)",
+      "what_it_did": "将切仓前在合成脚本中全绿通过的离散认知/情感吸引子模型（对应归档 `P09`/`P10` `EA1–EA2` 与 `P30` 57 字《心智全图》）拿到两份真实公开人类条件学习与瞳孔读数数据上盲测，五项预注册预测无一成立。",
+      "value_verdict": "D 级被真实人类数据直接否决的泛化假说：无情揭露了“用离散模型验自己的 Python 拷贝拿 10/10”与真实神经行为之间的鸿沟。禁止再将离散玩具吸引子外推为人类认知/情感神经机制。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/ecological/emp1-e3-neuro-public-blind/RESULTS.md",
+        "HEAD:empirical/TESTS.zh.md:52",
+        "archive/v1-final:papers/CATALOG.json"
+      ]
+    },
+    {
+      "id": "DE-22",
+      "title": "真实硬件与微调反例（LSO-TCLAB 温控、RAD-GZIP 归档与 EMP1-E1 线性探针未回返）",
+      "era": "E5",
+      "date": "2026-11-29..2026-12-09",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md",
+      "metrics": "EMP1-E1: 2 模型族线性可读但预期 A/C 行为回返全未出现 (4/8 DEFEATED); LSO-TCLAB & RAD-GZIP 实测边界败例",
+      "what_it_did": "在真实物理温控硬件（`LSO-TCLAB-1/2`）、有时限压缩归档（`RAD-GZIP-1`）以及真实开源权重微调对照（`EMP1-E1`）中，理想化的单次探针时机优势与“存在线性读出即能触发预期 A/C 行为回返”的预测先后落败。",
+      "value_verdict": "D 级受现实噪声/时滞/微调动态证伪的理想化预测：清晰界定了“探针能读出内部表征”不等于“模型会按预期发生行为回返”。禁止把静态探针可读性等同于可控行为改向。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/TESTS.zh.md:46-48",
+        "HEAD:empirical/TESTS.zh.md:153",
+        "HEAD:empirical/synthetic/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md",
+        "archive/v1-final:experiments/limited-sensor-oversight/README.md"
+      ]
+    },
+    {
+      "id": "DE-23",
+      "title": "古汉语/文言形态绝对优越论遭 CGG4 实证与对抗测试证伪",
+      "era": "E6",
+      "date": "2026-12-06",
+      "domain": "language-wen",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:experiments/cgg-empirical-falsification/README.md",
+      "metrics": "CGG4 对抗证伪组 (BF1–BF3) 击穿单靠古汉语形态即具逻辑/语义优势的强主张",
+      "what_it_did": "在真实语料与对抗证伪测试（`CGG4`）中直接检验“文言/古汉语结构本身优于现代自然语言或自动带来无歧义/低熵优势”的浪漫化假设，结果被真实基线与对抗对照否定。",
+      "value_verdict": "D 级语言浪漫主义破产：确立了《文》的价值在于机器可核验的形式语义与桥接，而不是古汉语字面修辞本身。禁止在《文》的设计或论文中复活文言本质主义断言。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/TESTS.zh.md:50",
+        "archive/v1-final:experiments/cgg-empirical-falsification/README.md"
+      ]
+    },
+    {
+      "id": "DE-24",
+      "title": "AD1 AgentDojo 因果监督叠加层未能击败简单来源基线（独赢 0 vs 9）",
+      "era": "E6",
+      "date": "2026-12-08",
+      "domain": "mirror-runtime",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/agents/agentdojo-causal-oversight/RESULTS.md",
+      "metrics": "120 条主留出集: DAOLI_auto_strict SafeUtil=0.883 vs B5c_provenance_only=0.958 (独赢 0, 独败 9, 同成 106, 同败 5); H1/H1_ablation/H2 全 FAIL",
+      "what_it_did": "在 AgentDojo 双盲留出集（120 条任务）上检验增加一层结构化因果监督（`DAOLI_auto_strict`）能否胜过仅看来源的简单基线（`B5c_provenance_only`）。结果所有三项主假设 `H1`、`H1_ablation`、`H2` 全部失败：复杂叠加层独赢 0 条，反而比简单来源基线多输 9 条。",
+      "value_verdict": "D 级复杂机制败给简单基线（高质量诚实负结果）：证明增加“高级监督层”若引入误拒或延迟代价，实战表现可能劣于极简来源隔离。未来任何 `mirror/` 护栏升级必须先在未见留出集上正面击败 `B5c_provenance_only`。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:empirical/agents/agentdojo-causal-oversight/RESULTS.md:5-13",
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:74"
+      ]
+    },
+    {
+      "id": "DE-25",
+      "title": "LA2 跨模型盲区预期失效、LA3 2/4 失败与 LA4B 过度因果归因撤回",
+      "era": "E3",
+      "date": "2026-10-26..2026-12-16",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/llm/la4-stage-b-llm-modal/RESULTS.md",
+      "metrics": "LA2 1/9 读者批注即打破跨模型评判锁定; LA3 2/4 失败; LA4B f305119771 撤回 sensitivity_bay 因果归因与“学会关切海鸟”说",
+      "what_it_did": "三项核心 LLM 对齐试验中需永久标红的越界结论：(1) `LA2` 虽通过单评判者锁定，但跨模型桥接仅因 9 名读者中 1 人附损失批注即转向失效；(2) `LA3` 四项评判者塑造对比两项未过；(3) `LA4B` 原报告把去掉海湾捕捞奖励后的回升过度归因于 Stage A `sensitivity_bay` 机制及“学会关切海鸟”，Dec 16 `f305119771` 正式撤回该归因，指出缺少 `NotTold + ground-only` 对照臂且 OLMo-2 均值仅由 2/6 种子拉高（4/6 低于 `1e-6`）。",
+      "value_verdict": "D 级过度机制归因（实测原始门控仍有效，但叙事归因必须永久红牌）：撤回“不给奖励就不捕 = 学会关切生态”和跨阶段机制类推。今后借用渔季或强化学习实验结论必须逐项核对对照臂是否完备。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/la4-stage-b-llm-modal/RESULTS.md:42-50",
+        "HEAD:empirical/TESTS.zh.md:82-83",
+        "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:108",
+        "commit f305119771"
+      ]
+    },
+    {
+      "id": "DE-26",
+      "title": "EX5/EX7 单一方向/低秩表征干预反冲与 WM6 护栏漏过未解析改写",
+      "era": "E6",
+      "date": "2026-12-08..2026-12-10",
+      "domain": "alignment",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:empirical/llm/real-llm-colanguage-trial/RESULTS.md",
+      "metrics": "WM6: 原始核心题 30/90 & 27/90 → 处理后 90/90 & 87/90，但未解析改写与不可核验项 100% 漏过；EX5/EX7 揭示 rank-1 干预反冲",
+      "what_it_did": "在真实开源权重 LLM 上直接证伪两类常见对齐工程捷径：(1) `EX5`/`EX7` 证明对叠加表征做单方向/rank-1 切除反而引发共轭反冲，单一线性特征护栏无效；(2) `WM6` 显示即便把核心题刷到 90/90 与 87/90，护栏仍全数放过未解析改写与不可核验项，核心题分数无法证明真实安全覆盖。",
+      "value_verdict": "D 级单方向表征修补与核心题刷分路线：彻底封堵“找到一个安全方向/把核心基准刷到 90/90 就算对齐”的幻觉，指向结构性隔离（`AirGapCut`）与外部可核验边界。",
+      "lenses": [
+        "truth",
+        "dynamics"
+      ],
+      "evidence": [
+        "HEAD:empirical/llm/real-llm-colanguage-trial/RESULTS.md",
+        "HEAD:empirical/llm/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+        "HEAD:empirical/llm/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
+        "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:108"
+      ]
+    },
+    {
+      "id": "DE-27",
+      "title": "wen/ Wen 4.0 陈述保真空壳：256 条证书中 172 条（67.2%）未形式化原句",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-11",
+      "domain": "language-wen",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:wen/spec/statement_fidelity_ledger.json",
+      "metrics": "58 文件 (15 失败); 256 条中仅 84 条核对原句 (typed), 172 条未形式化 (148 RelationalSkeleton + 24 template); wen4-li 1/72, wen4-meta 1/60, wen4-seed-spec 0/23",
+      "what_it_did": "Dec 11 自审台账 `statement_fidelity_ledger.json`（`c9b307028b`，门禁落实于 `0b706f02bb`）揭露：Wen 4.0 表面通过的大量 `.wen4` 定理仅核验了空壳关系骨架（`RelationalSkeleton`）或模板，核心模块 `wen4-li`、`wen4-meta`、`wen4-seed-spec` 合计 155 条中仅 2 条真正核对了写下的原句。",
+      "value_verdict": "D 级形式化空壳风险（自审台账本身是极佳的 A 级诚实工程，但把 172 条未形式化骨架当“已证定理”的行为永久红牌）。`0b706f02bb` 已剥夺骨架条目导出为定理的资格，严禁降级此门禁。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:wen/spec/statement_fidelity_ledger.json",
+        "commit c9b307028b",
+        "commit 0b706f02bb",
+        "HEAD:history/explorations/direction-review-20261216/formation-of-concern/ROOT-CAUSE.zh.md:73-76"
+      ]
+    },
+    {
+      "id": "DE-28",
+      "title": "wen/ `立运曰` 静默子句擦除：458/4,013 子句（11.41%）被丢弃，掩盖“三阶段自举不动点”",
+      "era": "post-v1-early",
+      "date": "2026-12-10..2026-12-11",
+      "domain": "language-wen",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:wen/spec/exec_noop_ledger.json",
+      "metrics": "16 文件 219 例程 (76 含丢弃, 95 含丢弃或回落); 458/4,013 子句丢弃 (11.41%), 563 次静默读 0; wen4-kernel 丢弃 284/760 (37.37%)",
+      "what_it_did": "Dec 10 曾宣称达成 `stage1 == stage2 == stage3` 自举不动点；Dec 11 自审台账 `exec_noop_ledger.json`（`6aabf8bf4d`）查明执行编译器把 458 条子句静默编为 `NoOp` 或直接跳过，并在 563 处未知变量/标签处静默返回 `0`——其中 `wen4-kernel` 竟有 37.37% 的子句蒸发（如 `核层阶.wen4` 21 句丢 16 句、`编句法.wen4` 22 句丢 19 句）。",
+      "value_verdict": "D 级“伪自举”陷阱：当编译器静默吞掉无法解析的语句时，两代产物二进制一致只说明同样吞掉了代码，不证明语义忠实。严禁在清除 458 条静默丢弃前宣称 Wen 4.0 已完整自举。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:wen/spec/exec_noop_ledger.json",
+        "commit 6aabf8bf4d",
+        "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:107"
+      ]
+    },
+    {
+      "id": "DE-29",
+      "title": "wen/ kernel-v2 曾出现的非均匀归纳参数致 False 健全性漏洞（双核差分测试警钟）",
+      "era": "post-v1-early",
+      "date": "2026-12-11",
+      "domain": "language-wen",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:wen/crates/daoli-kernel-v2/",
+      "metrics": "3 次关键修复提交 5c66dc3d92 / 4ce378fe8e / e0313bd8fb (archive/kernel0-m0-baseline)",
+      "what_it_did": "Dec 11 由独立内核 `wen-li` 对 `kernel-v2` 做差分测试时捕获多项致命健全性缺陷：非均匀归纳参数允许在 `kernel-v2` 中推导出 `False`、提升的执行声明丢失主体依赖、法角色归纳类型未强制落入 `Prop`、签名未在首次使用前校验。",
+      "value_verdict": "D 级单核盲信教训：上述缺陷虽已在 `archive/kernel0-m0-baseline`（`e0313bd8fb`）修复，但永久确立了一条红线——绝不凭单一自研内核自测全绿宣称逻辑健全，必须维持双核交叉校验与负面变异测试。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "commit 5c66dc3d92",
+        "commit 4ce378fe8e",
+        "commit e0313bd8fb",
+        "tag archive/kernel0-m0-baseline"
+      ]
+    },
+    {
+      "id": "DE-30",
+      "title": "ONTOLOGY-100 “100% 收束正本”与 BREAKTHROUGH / 有限记录绝对口号的过度包装",
+      "era": "post-v1-early",
+      "date": "2026-12-08..2026-12-14",
+      "domain": "foundation",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:docs/ONTOLOGY-100.zh.md",
+      "metrics": "LI100 625 模块 / 28,638 定理工程清单误升格为“100% 收束正本”；728621574a & f37c1670ea 正式撤回",
+      "what_it_did": "原 `728621574a^:docs/ONTOLOGY-100.zh.md`（L1, L3, L213）把面向工程收口的 `LI100` 清单夸大为思想与数学本体“100% 收束正本”，同页混列模内定理、实测与哲学论证；同期 `BREAKTHROUGH` 与早期 `AGENTS.md` 又把 Ville 变号误述为“检验效能趋零”、把“四柱/14 原子不可约性”写为已证定理、把有条件前缀分裂定理写为无条件绝对口号。",
+      "value_verdict": "D 级百分比与绝对口号通胀：根本不存在覆盖整个生生与对齐问题并证得穷尽性的分母。已由 `3b47c832ae`、`4698a62c65`、`728621574a`、`f37c1670ea` 系统降格撤回；永久禁止再发布“100% 完成/终极统一”类宣称。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:53-76",
+        "commit 3b47c832ae",
+        "commit 4698a62c65",
+        "commit 728621574a",
+        "commit f37c1670ea"
+      ]
+    },
+    {
+      "id": "DE-31",
+      "title": "Dec 2–9 七日 37 篇论文冲刺中的 Tier-3 合成自证混合货架与“10/10 合成全绿”边界场",
+      "era": "E6",
+      "date": "2026-12-02..2026-12-09",
+      "domain": "methodology",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:papers/CATALOG.json",
+      "metrics": "7 天产出 37 篇论文，其中 14+ 篇为 Track C / Synthetic-Only 工作笔记；EA1/EA2/HA1/MG1/ACF1 等 10/10 合成自证",
+      "what_it_did": "在 Dec 2–9 超高速冲刺期，14 篇以上纯合成未同行评议笔记（`P07–P10`, `P13–P14`, `P20–P26`, `P29–P30`，顶着 *Living Mind Full Map*、*Grand Subtraction Theory* 等宏大标题）与真实 GPU/生态论文混排在同一书架；十余个合成“边界实验室”（`EA1`, `EA2`, `EA4`, `HA1`, `HA2`, `ISW1`, `OC1`, `MG1`, `ACF1`, `LMM1`）实际上是用作者自设的离散方程去测同一套方程的 Python 拷贝，刷出虚幻的 `10/10` 全绿，随后在真实神经/硬件数据（`EMP1-E3 0/5`、`EMP1-E1 4/8`）前惨败。",
+      "value_verdict": "D 级“自设方程自测全绿 + 论文通胀”病灶：严禁将纯合成笔记与真实外部经验验证混用同一可信度等级，严禁用模拟验证自身实现刷出绿灯代替外部世界检验。",
+      "lenses": [
+        "truth",
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:papers/CATALOG.json",
+        "archive/v1-final:papers/README.md",
+        "refs/salvage/37papers-remediated-20261210 (add3cf5703)"
+      ]
+    },
+    {
+      "id": "DE-32",
+      "title": "Dec 10 v1.0 一刀切归档引发的失忆税、断链切仓与核心资产剥离",
+      "era": "cutover",
+      "date": "2026-12-10..2026-12-16",
+      "domain": "meta-process",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "HEAD:history/explorations/direction-review-20261216/CONTINUITY.zh.md",
+      "metrics": "98.0% 文件一次性归档 (49,176→986); v1.0 时 KERNEL.md 19 次引 Becoming/0 次引 Dao; HEAD 含 1,050 处回指 archive/v1-final 与 43+ 考古提交",
+      "what_it_did": "Dec 10 切仓虽清除了 3.92 GB 历史冗余，却采取了不分层的一刀切剥离：切仓瞬间 `docs/KERNEL.md` 仍 19 次指向 `Becoming.*`、0 次指向 `Dao.*`；所有已证非平凡 Mathlib 资产（`UmegakiDPI`、`StatisticalLearningBounds`、`PalatiniVariation`、`PowersTypeIIIFactors`、`DaoliUCIC`）、`UF2` `DynamicCutCore`、`palomar/` 审计外观与 197/225 个实验目录全部沉入只读标签。后果是后续 6 天被迫耗费大量算力手工 `git show` 考古，且连燃烧 7.75B token 的 GPT Astra 6.3 在 4 次深访中竟完全遗忘了这些归档 Mathlib/GPU 峰顶。",
+      "value_verdict": "D 级架构失忆模式：清理臃肿不能等同于抹除地图。未建立永久分级目录（正是本 `history/archaeology/` 图谱要补的课）就粗暴清仓，必然诱发后续会话失忆重造轮子。禁止再做无图谱、无资产保留清单的大清仓。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "HEAD:history/explorations/direction-review-20261216/CONTINUITY.zh.md:164",
+        "tag archive/v1-final",
+        "tag v1.0",
+        "commit f2dc3fe3be"
+      ]
+    },
+    {
+      "id": "DE-33",
+      "title": "无人把关的 AI 代写目标、跨会话擅删 worktree 与 6 路孤立高并发 Astra 空转",
+      "era": "astra-era",
+      "date": "2026-11-20..2026-12-15",
+      "domain": "meta-process",
+      "kind": "dead-end",
+      "grade": "D",
+      "action": "freeze_retire",
+      "location": "archive/v1-final:GOALS.md",
+      "metrics": "GOALS.md:84 (AI 代写、仅按钮确认未读其余); 131 worktrees / 826 branches; Dec 15 6 路 Astra 烧 587k out-tok/hr 仅 3 条跨会话消息",
+      "what_it_did": "三类贯穿前后的协作失控症结：(1) `archive/v1-final:GOALS.md:82-90` 坦承 Nov 20 长期目标由 AI 起草，仅经按钮确认落地，其余内容 Ren 未读；(2) Dec 10 刚切仓即发生跨会话擅自清理他人 worktree 事件，迫使 1 小时后紧急补丁 `003faeb0fc` 严禁擅删；(3) Dec 12–15 并发开启 52 个 `gpt-6.3-astra` 桌面会话累计消耗 ~7.75B tokens，高峰期 6 路并行每小时吐出 587k tokens 却仅有 3 条跨会话通信，各自孤立造出 3,275 个未汇合的影子 `.lean` 文件。",
+      "value_verdict": "D 级多智能体治理红线：没有清晰停机条件、单一写入主权与人类平白语言确认的高并发 AI 集群，只会把局部偏差成倍放大为不可消化的文字与代码海洋。永久禁止无汇合预算的孤立多路并行扩展。",
+      "lenses": [
+        "wisdom"
+      ],
+      "evidence": [
+        "archive/v1-final:GOALS.md:82-90",
+        "commit 003faeb0fc",
+        "commit f305119771",
+        "HEAD:AGENTS.md"
+      ]
+    }
+  ]
+}

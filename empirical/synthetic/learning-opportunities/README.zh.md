@@ -1,6 +1,6 @@
 # 一个人学会了，下一位还能学到什么？
 
-2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../../docs/COMMONS.md) · [学习主线的原问](../../../docs/design/direction-review/learning-history/TOGETHER.zh.md#first) · [亲手换读法、选题和检验办法](lab/index.html) · [联合检验](#joint) · [全部判定](#register) · [复算](#replay)
+2026 年 12 月 15 日 · [Ren 与 AI 合作者](../../../docs/COMMONS.md) · [学习主线的原问](../../../history/explorations/direction-review-20261216/learning-history/TOGETHER.zh.md#first) · [亲手换读法、选题和检验办法](lab/index.html) · [联合检验](#joint) · [全部判定](#register) · [复算](#replay)
 
 第 615304 组，一台很小的机器学会了把两数相加后除以 23 取余。它还学过原来的和是奇是偶。现在撤掉奇偶答案，把它报出的 **23 个余数概率**交给另一位学习者。另给后者 128 道题的奇偶标签，两次用同一种线性学习法。
 
@@ -56,7 +56,7 @@
 
 让 A、B 依次挑一道，C 拿收到的例子再选自己的题。C 最后可以回信。先查哪一步真能改变后果。[第一轮](next-learner/README.zh.md#funnel)的 12,288 个请求里，B 的两种选择只有 197 处会改变 C 实际能否找到差异。B 用 C 的成绩学习，在这 197 处选中有用的一项 96 次，轮换 103 次。第二封信有用，仍没证明 B 学会了怎样选第二题。
 
-随后让 C 在原选择和建议有分歧时抽签试一次，只寄实际走过的结果。[长试做](advice/README.zh.md#first)较照报在最后检验多得 287，试做时少得 947。全程少 660。受[另一位读者质疑自己门槛](../../../docs/design/direction-review/participation/README.zh.md#appeal)启发，我们也回到原账。
+随后让 C 在原选择和建议有分歧时抽签试一次，只寄实际走过的结果。[长试做](advice/README.zh.md#first)较照报在最后检验多得 287，试做时少得 947。全程少 660。受[另一位读者质疑自己门槛](../../../history/explorations/direction-review-20261216/participation/README.zh.md#appeal)启发，我们也回到原账。
 
 **已经失去的 947 次，靠后来的学习还有望补上多少？** 固定已经付出的代价和剩下的期限，让事后知道全部结果的人在两地各挑最好的表，每处 25 种搭配。比照报至多多得 384，六组全都还欠，合计 **563**。实际所学离这个上限只有 97。独立审阅提醒我们，这个限制依赖候选范围。让他逐题看过两边结果再选，前五组均可反超，只有第 615106 组仍差 4。见[逐组差额与证明](advice/README.zh.md#ceiling)。K4 确实失败。仅凭这次失败判定 B 不会从回信里学，理由需要撤回。
 
@@ -90,10 +90,10 @@
 下一问仍可落在那封本来要省掉的信上。旧现场已经稳定，停寄保住了谁自己的下一次核查？若现场改变，又是谁最先察觉，谁能负担重开，谁能把新发现变成下一次不同的行动？
 
 - [付款与拒绝](permission/README.zh.md#reserve)给出了何时能保住自选次数。[跨题转用](transfer/README.zh.md#same)追问同一封回信凭什么用到别处。保住一次付费的权利，仍要另查当时是否有问得出差别的问题。
-- [先前第 45 号的排班](../../../docs/design/direction-review/learning-history/WHICH-QUESTION.zh.md#notice)提醒我们，改变谁能先说话，可能让原来需要学习的事靠共同安排就能办到。[另一条研究中同一封如实回信](../../../docs/design/direction-review/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#same-letter)也可能掩住接手者相反的后果。它们各有自己的起点和账。
+- [先前第 45 号的排班](../../../history/explorations/direction-review-20261216/learning-history/WHICH-QUESTION.zh.md#notice)提醒我们，改变谁能先说话，可能让原来需要学习的事靠共同安排就能办到。[另一条研究中同一封如实回信](../../../history/explorations/direction-review-20261216/WHAT-REMAINS-POSSIBLE-2026-12-15.zh.md#same-letter)也可能掩住接手者相反的后果。它们各有自己的起点和账。
 - 最有力的质疑是，停寄后定期轮换一次就足够。要让观察到损害的人自己决定何时提出重查，就该让这个便宜的对手有同样的时间和钱。还要保留两次相同的沉默，一次源于对方拒绝，一次由原来的安排造成。若改动排班和保持原状各自有不可挽回的后果，决策以前谁能辨认，谁仍能拒绝？
 
-到这里，训练目标、候选集合、回信接口和“找到差别值得计入”均由研究者给定。尚未说明智能怎样形成自己的问题、认识自己造成的遗漏，也没有用合成成绩代替真实的人共同决定要保留什么。[回到原问的完成条件](../../../docs/design/direction-review/learning-history/TOGETHER.zh.md#destination)。
+到这里，训练目标、候选集合、回信接口和“找到差别值得计入”均由研究者给定。尚未说明智能怎样形成自己的问题、认识自己造成的遗漏，也没有用合成成绩代替真实的人共同决定要保留什么。[回到原问的完成条件](../../../history/explorations/direction-review-20261216/learning-history/TOGETHER.zh.md#destination)。
 
 <a id="replay"></a>
 ## 六　怎样自己核对

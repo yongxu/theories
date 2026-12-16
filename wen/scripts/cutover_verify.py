@@ -8,11 +8,13 @@ Default mode runs with ``EXACT_LEAN=0`` (no ``lake``/``lean`` subprocesses).
 Pass ``--with-lean`` to additionally run ``lake build`` inside ``formal/``.
 Pass ``--static-only`` to run root layout, .gitignore, frozen kernel SHA-256,
 formal architecture, SitOp wire parity, Lean anchor registry, Markdown relative links,
-zero-codename, and secrets gates without invoking Node/Cargo/unittest suites.
+zero-codename, secrets, history integrity, and LOOP.md 4-leg consistency gates
+without invoking Node/Cargo/unittest suites.
 """
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 import os
@@ -28,6 +30,26 @@ FROZEN_KERNEL_SHA256: str = (
     "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 )
 
+EXPECTED_HISTORY_PIECES_COUNT: int = 567
+EXPECTED_FROZEN_EXPLORATION_COUNT: int = 4058
+EXPECTED_EXPLORATION_INVENTORY_SHA256: str = (
+    "6c6ea22c85ea4350edd735e62f6fd8af3d485745aa56e8eecf614df67258f00b"
+)
+EXPECTED_HISTORY_PIECE_DESCRIPTORS: frozenset[str] = frozenset(
+    {
+        "history/pieces/alignment-and-governance/PIECE.md",
+        "history/pieces/cognition-and-aesthetics/PIECE.md",
+        "history/pieces/foundations-and-logic/PIECE.md",
+        "history/pieces/language-and-codes/PIECE.md",
+        "history/pieces/learning-and-ml/PIECE.md",
+        "history/pieces/life-and-ecology/PIECE.md",
+        "history/pieces/physics-and-quantum/PIECE.md",
+    }
+)
+EXPECTED_LOOP_ROWS: frozenset[str] = frozenset({f"L{i}" for i in range(1, 11)})
+EXPECTED_LOOP_COLUMNS: int = 9
+EXPECTED_ATLAS_MIN_ITEMS: int = 238
+
 REQUIRED_ROOT_ENTRIES: frozenset[str] = frozenset(
     {
         "README.md",
@@ -37,6 +59,7 @@ REQUIRED_ROOT_ENTRIES: frozenset[str] = frozenset(
         "formal",
         "empirical",
         "docs",
+        "history",
         ".gitignore",
         ".gitattributes",
         ".github",
@@ -115,6 +138,182 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 MD_LINK_RE: re.Pattern[str] = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+
+FRONT_DOOR_ISOLATION_FILES: tuple[str, ...] = (
+    "README.md",
+    "docs/README.md",
+    "THEWAY.md",
+)
+
+FRONT_DOOR_FORBIDDEN_PREFIXES: tuple[str, ...] = (
+    "history/explorations/",
+    "docs/design/direction-review/",
+)
+
+WALK_SKIP_DIRS: frozenset[str] = frozenset(
+    {
+        ".lake",
+        "target",
+        "node_modules",
+        ".git",
+        ".claude",
+        ".codex",
+        "__pycache__",
+    }
+)
+
+ALLOWED_LIVE_LEAN_PREFIXES: tuple[str, ...] = (
+    "formal/Dao/",
+    "wen/bridges/",
+    "wen/proofs/",
+)
+
+# Exact set-subtraction grandfather list for pre-existing non-spine .lean files
+# (136 pre-existing non-DR outliers + 3 synthetic fixtures extracted before archiving direction-review).
+# Never replace this with a count ceiling; any new .lean outside formal/Dao/ or wen/{bridges,proofs}/ fails.
+GRANDFATHERED_LEAN_PATHS: frozenset[str] = frozenset(
+    {
+        "docs/design/formal-spine-review/round1/lean/arch-MetaB.lean",
+        "docs/design/formal-spine-review/round1/lean/arch-MotherA.lean",
+        "docs/design/formal-spine-review/round1/lean/arch-UnitC.lean",
+        "docs/design/formal-spine-review/round1/lean/codex-Spine.lean",
+        "docs/design/formal-spine-review/round1/lean/pillars-Glue.lean",
+        "docs/design/formal-spine-review/round1/lean/pillars-Joint.lean",
+        "docs/design/formal-spine-review/round1/lean/pillars-Open.lean",
+        "docs/design/formal-spine-review/round1/lean/pillars-Pipeline.lean",
+        "docs/design/formal-spine-review/round2/lean/attack-Attack1.lean",
+        "docs/design/formal-spine-review/round2/lean/attack-Attack2.lean",
+        "docs/design/formal-spine-review/round2/lean/attack-Attack3.lean",
+        "docs/design/formal-spine-review/round2/lean/build-Kernel.lean",
+        "docs/design/formal-spine-review/round2/lean/build-MacroUnit.lean",
+        "docs/design/formal-spine-review/round2/lean/build-Seams.lean",
+        "docs/design/formal-spine-review/round2/lean/codex-M13.lean",
+        "docs/design/formal-spine-review/round3/lean/zi-Zi.lean",
+        "docs/design/formal-spine-review/round4/lean/build-Blind.lean",
+        "docs/design/formal-spine-review/round4/lean/codex-LandedCatch.lean",
+        "docs/design/formal-spine-review/round4/lean/codex-WindowBudget.lean",
+        "docs/design/formal-spine-review/tools/depgraph.lean",
+        "docs/design/formal-spine-review/tools/depgraph_with_private.lean",
+        "docs/design/formal-spine-review/tools/extract_laws.lean",
+        "empirical/synthetic/inquiry-inheritance/before-reserving/LastChance.lean",
+        "empirical/synthetic/inquiry-inheritance/before-reserving/asking/Reopening.lean",
+        "empirical/synthetic/inquiry-inheritance/before-reserving/fixtures/Feedback.lean",
+        "empirical/synthetic/inquiry-inheritance/before-reserving/fixtures/Stake.lean",
+        "empirical/synthetic/learning-opportunities/proof/Advice.lean",
+        "empirical/synthetic/learning-opportunities/proof/Carry.lean",
+        "empirical/synthetic/learning-opportunities/proof/Certificate.lean",
+        "empirical/synthetic/learning-opportunities/proof/Check.lean",
+        "empirical/synthetic/learning-opportunities/proof/Coordinates.lean",
+        "empirical/synthetic/learning-opportunities/proof/Menus.lean",
+        "empirical/synthetic/learning-opportunities/proof/Opportunity.lean",
+        "empirical/synthetic/learning-opportunities/proof/Questions.lean",
+        "empirical/synthetic/learning-opportunities/proof/Readback.lean",
+        "empirical/synthetic/learning-opportunities/proof/Reopen.lean",
+        "empirical/synthetic/learning-opportunities/proof/TwoQuestions.lean",
+        "empirical/synthetic/learning-opportunities/proof/Witnesses.lean",
+        "empirical/synthetic/paid-concepts/CheckPrice.lean",
+        "empirical/synthetic/paid-concepts/Price.lean",
+        "empirical/synthetic/paid-concepts/Settlement.lean",
+        "empirical/synthetic/shared-relearning/Funding.lean",
+        "empirical/synthetic/shared-relearning/Terms.lean",
+        "empirical/synthetic/shared-relearning/joint/Handoff.lean",
+        "empirical/synthetic/shared-relearning/joint/consent/Expense.lean",
+        "empirical/synthetic/shared-relearning/timing/Choice.lean",
+        "empirical/synthetic/shared-relearning/timing/Peak.lean",
+        "empirical/synthetic/shared-relearning/timing/fixtures/Prefix.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveCountingEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveDiagonalEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveDissipativeEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveEnrichedEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveEvalIndepEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveFirewallEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DerivePredIterEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/DeriveViabilityEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/P1ModalEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/P2PersistenceEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/P3GluingCrtEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/P3GluingEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreEquiv/P4DiagonalEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/CoreSpineExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveCountingExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveDiagonalExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveDissipativeExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveEnrichedExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveEvalIndepExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveFirewallExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DerivePredIterExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/DeriveViabilityExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/P1ModalExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/P2PersistenceExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/P3GluingCrtExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/P3GluingExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenCoreExport/P4DiagonalExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/DiagonalEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/EnrichedEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/EvaluativeIndependenceEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/EvaluativeIndependenceLowerEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/FiniteBasisRefinementEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/FiniteCountingEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/FiniteCountingLowerEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/FirewallEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/ModalEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/PredicateIterationEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenEquivalence/ViabilityEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/DiagonalExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/DissipativeOpenExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/EnrichedExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/EvaluativeIndependenceLowerExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/EvaluativeIndependenceUpperExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/FiniteBasisRefinementExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/FiniteCountingExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/FiniteCountingLowerExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/FirewallExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/ModalExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/PredicateIterationExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenExport/ViabilityExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/DiagonalIdealEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/FirewallIdealEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/GluingIdealEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/ModalIdealEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/OpenGrowthSeamLoopEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/PersistenceIdealEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/DiagonalIdealExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/FirewallIdealExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/GluingIdealExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/ModalIdealExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/OpenGrowthSeamLoopExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/PersistenceIdealExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenIdealExport/SeamLoopIdealExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenMetaExport/BoundedSoundnessExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenMetaExport/CodecReductionSpecExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenMetaExport/ErasurePreservationExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenMetaExport/LevelAlgebraExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenMetaExport/TaintNonInterferenceExport.lean",
+        "wen/history/wen3-archive/wen-equivalence/WenMetaExport/WenKernelSpecExport.lean",
+        "wen/scripts/cert_sources/Finite.lean",
+        "wen/scripts/cert_sources/FiniteRows.lean",
+        "wen/scripts/cert_sources/Surface.lean",
+        "wen/scripts/cert_sources/SurfaceCorrespondence.lean",
+        "wen/scripts/cert_sources/SurfaceScope.lean",
+        "wen/scripts/cert_sources/SurfaceTheorem.lean",
+        "wen/scripts/cert_sources/Taint.lean",
+        "wen/scripts/oracles/FiniteWitnessSoundness.lean",
+        "wen/scripts/oracles/SurfaceCorrespondence.lean",
+        "wen/scripts/oracles/TaintCorrespondence.lean",
+        "wen/scripts/oracles/TaintPreservation.lean",
+        "wen/scripts/oracles/TriSurfaceRoundtrip.lean",
+        "wen/scripts/oracles/export_FiniteWitnessSoundness.lean",
+        "wen/scripts/oracles/export_TaintPreservation.lean",
+        "wen/scripts/oracles/export_TriSurfaceRoundtrip.lean",
+        "wen/scripts/phase4b_audit_rows.lean",
+        "wen/scripts/phase4b_translate.lean",
+        "wen/tests/delegated_umegaki.lean",
+        "wen/tests/finite_modal_oracle.lean",
+        "wen/tests/finite_modal_refutation.lean",
+    }
+)
 
 
 def find_node() -> str | None:
@@ -359,16 +558,40 @@ def validate_mirror_golden_payload(rc: int, data: Any, parse_err: str | None) ->
 
 
 def check_root_entries(root: Path) -> dict[str, Any]:
-    actual = {p.name for p in root.iterdir()}
+    actual_fs = {p.name for p in root.iterdir()}
     allowed = REQUIRED_ROOT_ENTRIES | OPTIONAL_ROOT_ENTRIES
-    missing = sorted(REQUIRED_ROOT_ENTRIES - actual)
-    unexpected = sorted(actual - allowed)
+
+    tracked_top: set[str] = set()
+    cp = subprocess.run(
+        ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z"],
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    if cp.returncode == 0:
+        for raw in cp.stdout.split(b"\0"):
+            if not raw:
+                continue
+            rel = raw.decode("utf-8", errors="ignore")
+            top = rel.split("/", 1)[0]
+            if top:
+                tracked_top.add(top)
+
+    # Check all git-tracked top-level entries plus all non-dotfile filesystem entries.
+    # Untracked local developer dotfiles/dotdirs (e.g. .claude, .DS_Store) are surfaced as info.
+    enforced = {name for name in actual_fs if (not name.startswith(".")) or (name in tracked_top)}
+    local_untracked_dotfiles = sorted(
+        name for name in actual_fs if name.startswith(".") and (name not in allowed) and (name not in tracked_top)
+    )
+    missing = sorted(REQUIRED_ROOT_ENTRIES - actual_fs)
+    unexpected = sorted(enforced - allowed)
     ok = (len(missing) == 0) and (len(unexpected) == 0)
     return {
         "ok": ok,
         "missing": missing,
         "unexpected": unexpected,
-        "present_count": len(actual),
+        "local_untracked_dotfiles": local_untracked_dotfiles,
+        "present_count": len(actual_fs),
     }
 
 
@@ -430,7 +653,15 @@ def check_relative_links(root: Path) -> dict[str, Any]:
     canonical_targets: list[Path] = []
     internal_wen_targets: list[Path] = []
 
-    for name in ("README.md", "THEWAY.md"):
+    for name in (
+        "README.md",
+        "THEWAY.md",
+        "AGENTS.md",
+        "empirical/TESTS.md",
+        "empirical/TESTS.zh.md",
+        "history/README.md",
+        "history/RAW-ARCHIVE.md",
+    ):
         p = root / name
         if p.is_file():
             canonical_targets.append(p)
@@ -442,6 +673,18 @@ def check_relative_links(root: Path) -> dict[str, Any]:
             if ".lake" in md.parts or "target" in md.parts or "node_modules" in md.parts:
                 continue
             canonical_targets.append(md)
+
+    # Check curated history descriptor & archaeology docs (exempting raw unpacked payloads & frozen explorations).
+    pieces_base = root / "history" / "pieces"
+    if pieces_base.is_dir():
+        for md in sorted(pieces_base.glob("*/PIECE.md")):
+            if md.is_file():
+                canonical_targets.append(md)
+    arch_base = root / "history" / "archaeology"
+    if arch_base.is_dir():
+        for md in sorted(arch_base.rglob("*.md")):
+            if md.is_file():
+                canonical_targets.append(md)
 
     wen_base = root / "wen"
     if wen_base.is_dir():
@@ -483,13 +726,22 @@ def check_relative_links(root: Path) -> dict[str, Any]:
                     continue
                 links_checked += 1
                 resolved = (md.parent / path_part).resolve()
-                if not resolved.exists():
+                escapes_repo = False
+                try:
+                    resolved.relative_to(root)
+                except ValueError:
+                    escapes_repo = True
+                if escapes_repo or not resolved.exists():
                     item = {
                         "file": md.relative_to(root).as_posix(),
                         "line": str(lineno),
                         "target": raw_target,
                     }
-                    if allow_retired_escape and _is_retired_archive_escape(root, md, resolved):
+                    if (
+                        not escapes_repo
+                        and allow_retired_escape
+                        and _is_retired_archive_escape(root, md, resolved)
+                    ):
                         advisory_archive_links.append(item)
                     else:
                         broken.append(item)
@@ -533,24 +785,59 @@ def check_banned_codenames(root: Path) -> dict[str, Any]:
 
 
 def check_secrets(root: Path) -> dict[str, Any]:
+    root = root.resolve()
+    rel_set: set[str] = set()
     cp = subprocess.run(
-        ["git", "-C", str(root), "ls-files", "-z"],
+        ["git", "-c", "core.fsmonitor=false", "-C", str(root), "ls-files", "-z"],
         capture_output=True,
+        timeout=30,
         check=False,
     )
     if cp.returncode == 0:
-        rel_paths = [s.decode("utf-8", errors="ignore") for s in cp.stdout.split(b"\0") if s]
+        for s in cp.stdout.split(b"\0"):
+            if s:
+                rel_set.add(s.decode("utf-8", errors="ignore"))
     else:
-        rel_paths = [
-            str(p.relative_to(root))
-            for p in root.rglob("*")
-            if p.is_file() and ".git" not in p.parts
-        ]
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
+            for fn in filenames:
+                rel_set.add((Path(dirpath) / fn).relative_to(root).as_posix())
+
+    # Always include all files under history/ and docs/LOOP.md even before git add.
+    # Reject ALL file and directory symlinks under history/ (never silently skip).
+    symlinks: list[str] = []
+    hist_dir = root / "history"
+    if hist_dir.is_symlink():
+        symlinks.append("history")
+    elif hist_dir.is_dir():
+        for dirpath, dirnames, filenames in os.walk(hist_dir, followlinks=False):
+            kept_dirs: list[str] = []
+            for d in sorted(dirnames):
+                dp = Path(dirpath) / d
+                if dp.is_symlink():
+                    symlinks.append(dp.relative_to(root).as_posix() + "/")
+                    continue
+                if d not in WALK_SKIP_DIRS:
+                    kept_dirs.append(d)
+            dirnames[:] = kept_dirs
+            for fn in sorted(filenames):
+                p = Path(dirpath) / fn
+                rel = p.relative_to(root).as_posix()
+                if p.is_symlink():
+                    symlinks.append(rel)
+                    continue
+                rel_set.add(rel)
+    if (root / "docs" / "LOOP.md").is_file() and not (root / "docs" / "LOOP.md").is_symlink():
+        rel_set.add("docs/LOOP.md")
 
     hits: list[dict[str, str]] = []
     scanned = 0
-    for rel in rel_paths:
+    for rel in sorted(rel_set):
         p = root / rel
+        if p.is_symlink():
+            if rel not in symlinks:
+                symlinks.append(rel)
+            continue
         if not p.is_file():
             continue
         if p.suffix.lower() in (".wasm", ".png", ".jpg", ".jpeg", ".gif", ".pdf", ".olean", ".ilean"):
@@ -570,10 +857,790 @@ def check_secrets(root: Path) -> dict[str, Any]:
                 digest = hashlib.sha256(m.group(0).encode("utf-8")).hexdigest()[:16]
                 hits.append({"file": rel, "kind": kind, "sha256_prefix": digest})
     return {
-        "ok": len(hits) == 0,
+        "ok": (len(hits) == 0) and (len(symlinks) == 0),
         "files_scanned": scanned,
         "finding_count": len(hits),
         "findings": hits[:20],
+        "history_symlinks": symlinks[:20],
+    }
+
+
+def check_lean_location_firewall(root: Path) -> dict[str, Any]:
+    """Enforce Lean file placement by exact set subtraction and freeze history/explorations/."""
+    root = root.resolve()
+    errors: list[str] = []
+
+    manifest_path = root / "history" / "pieces" / "MANIFEST.json"
+    manifest_lean_paths: set[str] = set()
+    if manifest_path.is_file():
+        try:
+            mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for entry in mdata.get("files", []):
+                if isinstance(entry, dict) and isinstance(entry.get("path"), str):
+                    ep = entry["path"]
+                    if ep.endswith(".lean"):
+                        manifest_lean_paths.add(ep)
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/pieces/MANIFEST.json: {exc}")
+    else:
+        errors.append("missing history/pieces/MANIFEST.json")
+
+    inv_path = root / "history" / "explorations" / "INVENTORY.json"
+    frozen_expl_paths: set[str] = set()
+    frozen_root_prefix = "history/explorations/direction-review-20261216/"
+    if inv_path.is_file():
+        try:
+            idata = json.loads(inv_path.read_text(encoding="utf-8"))
+            fr = idata.get("frozen_root")
+            if isinstance(fr, str) and fr.strip():
+                frozen_root_prefix = fr.strip().rstrip("/") + "/"
+            for fp in idata.get("files", []):
+                if isinstance(fp, str):
+                    frozen_expl_paths.add(fp)
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/explorations/INVENTORY.json: {exc}")
+    else:
+        errors.append("missing history/explorations/INVENTORY.json")
+
+    disallowed_lean: list[str] = []
+    frozen_additions: list[str] = []
+    lean_total = 0
+    grandfathered_present = 0
+    manifest_present = 0
+    frozen_lean_present = 0
+
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP_DIRS)
+        for fn in filenames:
+            rel = (Path(dirpath) / fn).relative_to(root).as_posix()
+            # Reject ANY addition across ALL extensions under history/explorations/ (except INVENTORY.json itself).
+            if rel.startswith("history/explorations/") and rel != "history/explorations/INVENTORY.json":
+                if rel not in frozen_expl_paths:
+                    frozen_additions.append(rel)
+            if not fn.endswith(".lean"):
+                continue
+            lean_total += 1
+            if rel.startswith(ALLOWED_LIVE_LEAN_PREFIXES):
+                continue
+            if rel in GRANDFATHERED_LEAN_PATHS:
+                grandfathered_present += 1
+                continue
+            if rel in manifest_lean_paths:
+                manifest_present += 1
+                continue
+            if rel in frozen_expl_paths and rel.startswith(frozen_root_prefix):
+                frozen_lean_present += 1
+                continue
+            disallowed_lean.append(rel)
+
+    ok = (len(errors) == 0) and (len(disallowed_lean) == 0) and (len(frozen_additions) == 0)
+    return {
+        "ok": ok,
+        "lean_files_scanned": lean_total,
+        "grandfathered_present": grandfathered_present,
+        "grandfathered_allowlist_size": len(GRANDFATHERED_LEAN_PATHS),
+        "history_pieces_manifest_lean": manifest_present,
+        "frozen_explorations_lean": frozen_lean_present,
+        "disallowed_lean_count": len(disallowed_lean),
+        "disallowed_lean": disallowed_lean[:30],
+        "frozen_exploration_additions_count": len(frozen_additions),
+        "frozen_exploration_additions": frozen_additions[:30],
+        "errors": errors,
+    }
+
+
+def _iter_markdown_links(md_path: Path) -> list[tuple[int, str]]:
+    """Yield (lineno, raw_target) for all non-fenced relative Markdown links."""
+    found: list[tuple[int, str]] = []
+    text = md_path.read_text(encoding="utf-8", errors="replace")
+    in_fence = False
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        for m in MD_LINK_RE.finditer(line):
+            raw_target = m.group(1).strip()
+            if not raw_target or raw_target.startswith(("#", "http://", "https://", "mailto:")):
+                continue
+            found.append((lineno, raw_target))
+    return found
+
+
+def check_front_door_isolation(root: Path) -> dict[str, Any]:
+    """Forbid front-door files (README.md, docs/README.md, THEWAY.md) from linking directly into history/explorations/."""
+    root = root.resolve()
+    violations: list[dict[str, str]] = []
+    checked = 0
+    for rel in FRONT_DOOR_ISOLATION_FILES:
+        md = root / rel
+        if not md.is_file():
+            continue
+        checked += 1
+        for lineno, raw_target in _iter_markdown_links(md):
+            path_part = raw_target.split("#", 1)[0].split("?", 1)[0]
+            if path_part.startswith(("file:./", "file:../")):
+                path_part = path_part[5:]
+            if not path_part:
+                continue
+            resolved = (md.parent / path_part).resolve()
+            try:
+                norm_rel = resolved.relative_to(root).as_posix()
+            except ValueError:
+                continue
+            for pref in FRONT_DOOR_FORBIDDEN_PREFIXES:
+                if norm_rel == pref.rstrip("/") or norm_rel.startswith(pref):
+                    violations.append(
+                        {
+                            "file": rel,
+                            "line": str(lineno),
+                            "target": raw_target,
+                            "resolved": norm_rel,
+                        }
+                    )
+                    break
+    return {
+        "ok": len(violations) == 0,
+        "files_checked": checked,
+        "violation_count": len(violations),
+        "violations": violations[:20],
+    }
+
+
+def _norm_md_cell(cell: str) -> str:
+    """Strip inline Markdown emphasis/code markers and normalize whitespace for table parsing."""
+    return re.sub(r"[`*_]+", "", cell).strip().lower()
+
+
+def _parse_loop_table_consistency(loop_text: str) -> tuple[int, list[dict[str, str]], list[str]]:
+    """Parse ALL rows in `## Active Alignment Loop` of docs/LOOP.md without blank-line truncation.
+
+    Enforces:
+      - Exact unique row set L1..L10 (no missing, extra, duplicate, or malformed rows).
+      - Exact 9 table columns (`Row`, `Alignment Question / Claim`, `Evidential`,
+        `Formal`, `Empirical`, `Runnable`, `Fidelity`, `Overall`, `Anchors & ...`).
+      - Valid `Evidential` (`evidential` / `non-evidential`).
+      - Valid 4 leg tokens (`pass` / `contested` / `open` / `n/a` before any parenthetical note).
+      - Valid `Overall` (`closed` / `partial` / `open` before any parenthetical note).
+      - No `closed` row has any `contested` or `open` verification leg.
+    """
+    errors: list[str] = []
+    violations: list[dict[str, str]] = []
+    seen_rows: dict[str, int] = {}
+
+    col_map: dict[str, int] | None = None
+    seen_separator = False
+    found_active_section = False
+    in_active_section = False
+    required_cols = ("row", "evidential", "formal", "empirical", "runnable", "fidelity", "overall")
+    leg_names = (("Formal", "formal"), ("Empirical", "empirical"), ("Runnable", "runnable"), ("Fidelity", "fidelity"))
+    valid_evidential = frozenset({"evidential", "non-evidential"})
+    leg_token_re = re.compile(r"^(pass|contested|open|n/a)(?:\s*\([^()]+\))?$")
+    overall_token_re = re.compile(r"^(closed|partial|open)(?:\s*\([^()]+\))?$")
+    in_fence = False
+
+    for lineno, raw_line in enumerate(loop_text.splitlines(), 1):
+        stripped = raw_line.strip()
+        if stripped.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+
+        if stripped.startswith("## "):
+            if re.match(r"^##\s+Active Alignment Loop\b", stripped):
+                found_active_section = True
+                in_active_section = True
+            elif in_active_section:
+                in_active_section = False
+            continue
+
+        if not in_active_section:
+            continue
+        if not stripped or not stripped.startswith("|"):
+            # Never break on blank lines inside `## Active Alignment Loop`.
+            continue
+
+        if not stripped.endswith("|"):
+            errors.append(f"docs/LOOP.md line {lineno}: malformed table row (missing trailing '|')")
+            continue
+
+        cells = [c.strip() for c in stripped[1:-1].split("|")]
+        if col_map is None:
+            norm_headers = [_norm_md_cell(c) for c in cells]
+            idx_lookup = {name: i for i, name in enumerate(norm_headers)}
+            if len(cells) != EXPECTED_LOOP_COLUMNS:
+                errors.append(
+                    f"docs/LOOP.md line {lineno}: header has {len(cells)} columns, expected {EXPECTED_LOOP_COLUMNS}"
+                )
+                continue
+            if all(req in idx_lookup for req in required_cols):
+                col_map = {req: idx_lookup[req] for req in required_cols}
+            else:
+                missing_hdr = [req for req in required_cols if req not in idx_lookup]
+                errors.append(f"docs/LOOP.md line {lineno}: header missing columns {missing_hdr}")
+            continue
+
+        # Markdown separator row (|---|---|...)
+        if not seen_separator and all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells):
+            if len(cells) != EXPECTED_LOOP_COLUMNS:
+                errors.append(
+                    f"docs/LOOP.md line {lineno}: separator row has {len(cells)} columns, expected {EXPECTED_LOOP_COLUMNS}"
+                )
+            seen_separator = True
+            continue
+
+        if len(cells) != EXPECTED_LOOP_COLUMNS:
+            errors.append(
+                f"docs/LOOP.md line {lineno}: table row has {len(cells)} columns, expected {EXPECTED_LOOP_COLUMNS}"
+            )
+            continue
+
+        row_raw = cells[col_map["row"]]
+        row_norm = _norm_md_cell(row_raw)
+        m_row = re.match(r"^(l\d+)\b", row_norm)
+        if not m_row:
+            errors.append(f"docs/LOOP.md line {lineno}: invalid Row identifier {row_raw!r}")
+            continue
+
+        row_id = m_row.group(1).upper()
+        if row_id in seen_rows:
+            errors.append(
+                f"docs/LOOP.md line {lineno}: duplicate row {row_id} (first seen at line {seen_rows[row_id]})"
+            )
+            continue
+        seen_rows[row_id] = lineno
+
+        evid_raw = cells[col_map["evidential"]]
+        evid_norm = _norm_md_cell(evid_raw)
+        if evid_norm not in valid_evidential:
+            errors.append(
+                f"docs/LOOP.md line {lineno} ({row_id}): invalid Evidential value {evid_raw!r} "
+                "(expected 'evidential' or 'non-evidential')"
+            )
+
+        overall_raw = cells[col_map["overall"]]
+        overall_norm = _norm_md_cell(overall_raw)
+        m_overall = overall_token_re.match(overall_norm)
+        if m_overall is None:
+            errors.append(
+                f"docs/LOOP.md line {lineno} ({row_id}): invalid Overall status {overall_raw!r} "
+                "(expected closed/partial/open)"
+            )
+            is_closed = False
+        else:
+            is_closed = m_overall.group(1) == "closed"
+
+        for display_leg, key_leg in leg_names:
+            leg_raw = cells[col_map[key_leg]]
+            leg_norm = _norm_md_cell(leg_raw)
+            m_leg = leg_token_re.match(leg_norm)
+            if m_leg is None:
+                errors.append(
+                    f"docs/LOOP.md line {lineno} ({row_id}): invalid {display_leg} leg token {leg_raw!r} "
+                    "(expected pass/contested/open/n/a)"
+                )
+                continue
+            leg_tok = m_leg.group(1)
+            if is_closed and leg_tok in ("contested", "open"):
+                violations.append(
+                    {
+                        "row": row_id,
+                        "line": str(lineno),
+                        "overall": overall_raw,
+                        "leg": display_leg,
+                        "leg_value": leg_raw,
+                    }
+                )
+                errors.append(
+                    f"docs/LOOP.md line {lineno} ({row_id}): Overall marks closed ({overall_raw}) "
+                    f"while {display_leg} leg is {leg_raw}"
+                )
+
+    if not found_active_section:
+        errors.append("docs/LOOP.md missing '## Active Alignment Loop' section")
+    elif col_map is None:
+        errors.append("docs/LOOP.md missing 9-column verification table header in '## Active Alignment Loop'")
+    else:
+        if not seen_separator:
+            errors.append("docs/LOOP.md missing Markdown separator row in '## Active Alignment Loop' table")
+        seen_set = set(seen_rows)
+        missing_rows = sorted(EXPECTED_LOOP_ROWS - seen_set, key=lambda r: int(r[1:]))
+        extra_rows = sorted(seen_set - EXPECTED_LOOP_ROWS)
+        if missing_rows:
+            errors.append(f"docs/LOOP.md missing required loop row(s): {missing_rows}")
+        if extra_rows:
+            errors.append(f"docs/LOOP.md has unexpected loop row(s): {extra_rows}")
+
+    return len(seen_rows), violations, errors
+
+
+def check_loop_ledger(root: Path) -> dict[str, Any]:
+    """Verify docs/LOOP.md exists, is non-empty, linked from both READMEs, has valid relative links,
+    and satisfies 4-leg self-consistency across its L1..L10 table."""
+    root = root.resolve()
+    loop_path = root / "docs" / "LOOP.md"
+    errors: list[str] = []
+    links_checked = 0
+    broken: list[dict[str, str]] = []
+
+    if not loop_path.is_file():
+        return {"ok": False, "errors": ["missing docs/LOOP.md"]}
+    loop_text = loop_path.read_text(encoding="utf-8", errors="replace").strip()
+    if not loop_text:
+        errors.append("docs/LOOP.md is empty")
+
+    linked_from: dict[str, bool] = {}
+    for entry_rel in ("README.md", "docs/README.md"):
+        entry_path = root / entry_rel
+        found_link = False
+        if entry_path.is_file():
+            for _ln, raw_target in _iter_markdown_links(entry_path):
+                path_part = raw_target.split("#", 1)[0].split("?", 1)[0]
+                if not path_part:
+                    continue
+                resolved = (entry_path.parent / path_part).resolve()
+                if resolved == loop_path.resolve():
+                    found_link = True
+                    break
+        linked_from[entry_rel] = found_link
+        if not found_link:
+            errors.append(f"{entry_rel} does not link to docs/LOOP.md")
+
+    for lineno, raw_target in _iter_markdown_links(loop_path):
+        path_part = raw_target.split("#", 1)[0].split("?", 1)[0]
+        if not path_part:
+            continue
+        links_checked += 1
+        resolved = (loop_path.parent / path_part).resolve()
+        escapes = False
+        try:
+            resolved.relative_to(root)
+        except ValueError:
+            escapes = True
+        if escapes or not resolved.exists():
+            broken.append({"line": str(lineno), "target": raw_target})
+
+    if broken:
+        errors.append(f"docs/LOOP.md has {len(broken)} broken relative link(s)")
+
+    rows_parsed, violations, table_errors = _parse_loop_table_consistency(loop_text)
+    errors.extend(table_errors)
+
+    return {
+        "ok": len(errors) == 0,
+        "bytes": len(loop_text.encode("utf-8")),
+        "linked_from": linked_from,
+        "links_checked": links_checked,
+        "broken": broken[:20],
+        "rows_parsed": rows_parsed,
+        "consistency_violations_count": len(violations),
+        "consistency_violations": violations[:20],
+        "errors": errors,
+    }
+
+
+def check_history_integrity(root: Path) -> dict[str, Any]:
+    """Tamper-resistance gate for history/: pinned .ignore + live rg check, query.py AST,
+    zero file/directory symlinks, MANIFEST.json exact pinned SHA-256 bidirectional verification
+    (567/567) with exact 7 PIECE.md descriptors, INVENTORY.json pinned SHA-256 & exact 4,058/4,058
+    bidirectional set match, atlas.json schema validation, and zero junk files anywhere under history/."""
+    root = root.resolve()
+    hist_dir = root / "history"
+    errors: list[str] = []
+
+    if hist_dir.is_symlink():
+        return {"ok": False, "errors": ["history/ must not be a symlink"]}
+    if not hist_dir.is_dir():
+        return {"ok": False, "errors": ["missing history/ directory"]}
+
+    # 1. Check history/.ignore exists, has stripped lines == ["*"], and rg honors it
+    ignore_path = hist_dir / ".ignore"
+    ignore_ok = False
+    rg_ignore_checked = False
+    rg_ignore_ok = True
+    if not ignore_path.is_file() or ignore_path.is_symlink():
+        errors.append("missing or symlinked history/.ignore")
+    else:
+        ignore_lines = [
+            line.strip()
+            for line in ignore_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        ]
+        if ignore_lines == ["*"]:
+            ignore_ok = True
+        else:
+            errors.append(f"history/.ignore stripped lines must equal ['*'], got {ignore_lines!r}")
+
+    rg_bin = shutil.which("rg")
+    if rg_bin:
+        rg_ignore_checked = True
+        try:
+            cp_rg = subprocess.run(
+                [rg_bin, "-l", "UmegakiDPI", "history/"],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+            rg_hits = [ln.strip() for ln in cp_rg.stdout.splitlines() if ln.strip()]
+            if cp_rg.returncode not in (0, 1) or len(rg_hits) > 0:
+                rg_ignore_ok = False
+                errors.append(
+                    f"rg -l 'UmegakiDPI' history/ expected 0 hits (rc=1), got rc={cp_rg.returncode}, hits={rg_hits[:5]}"
+                )
+        except Exception as exc:
+            rg_ignore_ok = False
+            errors.append(f"rg ignore verification failed: {exc}")
+
+    # 2. Check history/query.py exists and parses cleanly via ast.parse (0 bare asserts, 0 floats)
+    query_path = hist_dir / "query.py"
+    query_py_ok = False
+    query_bare_asserts = 0
+    query_float_literals = 0
+    if not query_path.is_file() or query_path.is_symlink():
+        errors.append("missing or symlinked history/query.py")
+    else:
+        try:
+            q_src = query_path.read_text(encoding="utf-8")
+            q_tree = ast.parse(q_src, filename=str(query_path))
+            query_bare_asserts = sum(1 for n in ast.walk(q_tree) if isinstance(n, ast.Assert))
+            query_float_literals = sum(
+                1 for n in ast.walk(q_tree) if isinstance(n, ast.Constant) and isinstance(n.value, float)
+            )
+            if query_bare_asserts > 0:
+                errors.append(f"history/query.py contains {query_bare_asserts} bare assert statement(s)")
+            if query_float_literals > 0:
+                errors.append(f"history/query.py contains {query_float_literals} float literal(s)")
+            if query_bare_asserts == 0 and query_float_literals == 0:
+                query_py_ok = True
+        except (OSError, SyntaxError, ValueError) as exc:
+            errors.append(f"history/query.py parse error: {exc}")
+
+    # 3. Scan ALL of history/ for junk entries AND file/directory symlinks (never silently skip)
+    junk_dir_names = frozenset({".ruff_cache", "__pycache__"})
+    junk_entries: list[str] = []
+    history_symlinks: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(hist_dir, followlinks=False):
+        kept_dirs: list[str] = []
+        for d in sorted(dirnames):
+            dp = Path(dirpath) / d
+            if dp.is_symlink():
+                history_symlinks.append(dp.relative_to(root).as_posix() + "/")
+                continue
+            if d in junk_dir_names:
+                junk_entries.append(dp.relative_to(root).as_posix() + "/")
+            else:
+                kept_dirs.append(d)
+        dirnames[:] = kept_dirs
+        for fn in sorted(filenames):
+            fp = Path(dirpath) / fn
+            if fp.is_symlink():
+                history_symlinks.append(fp.relative_to(root).as_posix())
+                continue
+            if fn == ".DS_Store" or fn.endswith(".pyc"):
+                junk_entries.append(fp.relative_to(root).as_posix())
+
+    if junk_entries:
+        errors.append(f"found {len(junk_entries)} junk file(s)/dir(s) under history/")
+    if history_symlinks:
+        errors.append(f"found {len(history_symlinks)} symlink(s) under history/")
+
+    # 4. Verify history/pieces/MANIFEST.json pinned count (567) + exact bidirectional SHA-256
+    manifest_path = hist_dir / "pieces" / "MANIFEST.json"
+    manifest_map: dict[str, str] = {}
+    fs_pieces: set[str] = set()
+    found_piece_descriptors: set[str] = set()
+    pieces_missing: list[str] = []
+    pieces_extra: list[str] = []
+    sha256_mismatches: list[dict[str, str]] = []
+    pieces_sha256_verified = 0
+
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        errors.append("missing or symlinked history/pieces/MANIFEST.json")
+    else:
+        try:
+            mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
+            mfiles = mdata.get("files")
+            if not isinstance(mfiles, list):
+                errors.append("history/pieces/MANIFEST.json missing 'files' list")
+            else:
+                for entry in mfiles:
+                    if not isinstance(entry, dict):
+                        errors.append("history/pieces/MANIFEST.json has non-object file entry")
+                        continue
+                    ep = entry.get("path")
+                    es = entry.get("sanitized_sha256")
+                    if not isinstance(ep, str) or not ep:
+                        errors.append("history/pieces/MANIFEST.json entry missing 'path'")
+                        continue
+                    if not isinstance(es, str) or len(es) != 64:
+                        errors.append(f"history/pieces/MANIFEST.json invalid sanitized_sha256 for {ep}")
+                        continue
+                    if ep in manifest_map:
+                        errors.append(f"history/pieces/MANIFEST.json duplicate path: {ep}")
+                        continue
+                    manifest_map[ep] = es
+
+                summary_unpacked = (mdata.get("summary") or {}).get("unpacked_files")
+                if (
+                    not isinstance(summary_unpacked, int)
+                    or isinstance(summary_unpacked, bool)
+                    or summary_unpacked != EXPECTED_HISTORY_PIECES_COUNT
+                ):
+                    errors.append(
+                        f"history/pieces/MANIFEST.json summary.unpacked_files={summary_unpacked!r} "
+                        f"!= pinned {EXPECTED_HISTORY_PIECES_COUNT}"
+                    )
+                if len(manifest_map) != EXPECTED_HISTORY_PIECES_COUNT:
+                    errors.append(
+                        f"history/pieces/MANIFEST.json entries={len(manifest_map)} "
+                        f"!= pinned {EXPECTED_HISTORY_PIECES_COUNT}"
+                    )
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/pieces/MANIFEST.json: {exc}")
+
+    pieces_dir = hist_dir / "pieces"
+    if pieces_dir.is_dir() and not pieces_dir.is_symlink():
+        for dirpath, dirnames, filenames in os.walk(pieces_dir, followlinks=False):
+            dirnames[:] = sorted(
+                d for d in dirnames if d not in junk_dir_names and not (Path(dirpath) / d).is_symlink()
+            )
+            for fn in sorted(filenames):
+                fp = Path(dirpath) / fn
+                if fp.is_symlink():
+                    continue
+                if fn == ".DS_Store" or fn.endswith(".pyc"):
+                    continue
+                rel = fp.relative_to(root).as_posix()
+                if rel == "history/pieces/MANIFEST.json":
+                    continue
+                if rel in EXPECTED_HISTORY_PIECE_DESCRIPTORS:
+                    found_piece_descriptors.add(rel)
+                    continue
+                fs_pieces.add(rel)
+
+    missing_descriptors = sorted(EXPECTED_HISTORY_PIECE_DESCRIPTORS - found_piece_descriptors)
+    if missing_descriptors:
+        errors.append(f"history/pieces missing required domain PIECE.md descriptor(s): {missing_descriptors}")
+
+    pieces_missing = sorted(set(manifest_map) - fs_pieces)
+    pieces_extra = sorted(fs_pieces - set(manifest_map))
+    if pieces_missing:
+        errors.append(f"history/pieces missing {len(pieces_missing)} manifest file(s)")
+    if pieces_extra:
+        errors.append(f"history/pieces has {len(pieces_extra)} unlisted file(s)")
+
+    for rel, expected_sha in sorted(manifest_map.items()):
+        p = root / rel
+        if p.is_symlink():
+            errors.append(f"history/pieces manifest entry is a symlink: {rel}")
+            continue
+        if not p.is_file():
+            continue
+        actual_sha = hashlib.sha256(p.read_bytes()).hexdigest()
+        if actual_sha != expected_sha:
+            sha256_mismatches.append(
+                {"path": rel, "expected_sha256": expected_sha, "actual_sha256": actual_sha}
+            )
+        else:
+            pieces_sha256_verified += 1
+
+    if sha256_mismatches:
+        errors.append(f"history/pieces SHA-256 mismatch on {len(sha256_mismatches)} file(s)")
+    if pieces_sha256_verified != EXPECTED_HISTORY_PIECES_COUNT:
+        errors.append(
+            f"history/pieces SHA-256 verified count={pieces_sha256_verified} "
+            f"!= pinned {EXPECTED_HISTORY_PIECES_COUNT}"
+        )
+
+    # 5. Verify history/explorations/INVENTORY.json pinned SHA-256 & exact 4,058 bidirectional match
+    inv_path = hist_dir / "explorations" / "INVENTORY.json"
+    inv_set: set[str] = set()
+    fs_expl: set[str] = set()
+    explorations_missing: list[str] = []
+    explorations_extra: list[str] = []
+    inv_actual_sha = ""
+    inv_sha256_ok = False
+
+    if not inv_path.is_file() or inv_path.is_symlink():
+        errors.append("missing or symlinked history/explorations/INVENTORY.json")
+    else:
+        try:
+            inv_raw_bytes = inv_path.read_bytes()
+            inv_actual_sha = hashlib.sha256(inv_raw_bytes).hexdigest()
+            if inv_actual_sha == EXPECTED_EXPLORATION_INVENTORY_SHA256:
+                inv_sha256_ok = True
+            else:
+                errors.append(
+                    f"history/explorations/INVENTORY.json SHA-256 mismatch: "
+                    f"actual={inv_actual_sha} != pinned={EXPECTED_EXPLORATION_INVENTORY_SHA256}"
+                )
+            idata = json.loads(inv_raw_bytes.decode("utf-8"))
+            ifiles = idata.get("files")
+            if not isinstance(ifiles, list):
+                errors.append("history/explorations/INVENTORY.json missing 'files' list")
+            else:
+                for fp in ifiles:
+                    if not isinstance(fp, str) or not fp:
+                        errors.append("history/explorations/INVENTORY.json has invalid file entry")
+                        continue
+                    if fp in inv_set:
+                        errors.append(f"history/explorations/INVENTORY.json duplicate path: {fp}")
+                        continue
+                    inv_set.add(fp)
+                declared_total = idata.get("total_files")
+                if (
+                    not isinstance(declared_total, int)
+                    or isinstance(declared_total, bool)
+                    or declared_total != EXPECTED_FROZEN_EXPLORATION_COUNT
+                ):
+                    errors.append(
+                        f"history/explorations/INVENTORY.json total_files={declared_total!r} "
+                        f"!= pinned {EXPECTED_FROZEN_EXPLORATION_COUNT}"
+                    )
+                if len(inv_set) != EXPECTED_FROZEN_EXPLORATION_COUNT:
+                    errors.append(
+                        f"history/explorations/INVENTORY.json entries={len(inv_set)} "
+                        f"!= pinned {EXPECTED_FROZEN_EXPLORATION_COUNT}"
+                    )
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/explorations/INVENTORY.json: {exc}")
+
+    expl_dir = hist_dir / "explorations"
+    if expl_dir.is_dir() and not expl_dir.is_symlink():
+        for dirpath, dirnames, filenames in os.walk(expl_dir, followlinks=False):
+            dirnames[:] = sorted(
+                d for d in dirnames if d not in junk_dir_names and not (Path(dirpath) / d).is_symlink()
+            )
+            for fn in sorted(filenames):
+                fp = Path(dirpath) / fn
+                if fp.is_symlink():
+                    continue
+                if fn == ".DS_Store" or fn.endswith(".pyc"):
+                    continue
+                rel = fp.relative_to(root).as_posix()
+                if rel == "history/explorations/INVENTORY.json":
+                    continue
+                fs_expl.add(rel)
+
+    explorations_missing = sorted(inv_set - fs_expl)
+    explorations_extra = sorted(fs_expl - inv_set)
+    if explorations_missing:
+        errors.append(f"history/explorations missing {len(explorations_missing)} inventory file(s)")
+    if explorations_extra:
+        errors.append(f"history/explorations has {len(explorations_extra)} unlisted file(s)")
+    if len(fs_expl) != EXPECTED_FROZEN_EXPLORATION_COUNT:
+        errors.append(
+            f"history/explorations fs_count={len(fs_expl)} != pinned {EXPECTED_FROZEN_EXPLORATION_COUNT}"
+        )
+
+    # 6. Verify history/archaeology/data/atlas.json exists, parses as valid JSON, and matches schema
+    atlas_path = hist_dir / "archaeology" / "data" / "atlas.json"
+    atlas_ok = False
+    atlas_items_count = 0
+    if not atlas_path.is_file() or atlas_path.is_symlink():
+        errors.append("missing or symlinked history/archaeology/data/atlas.json")
+    else:
+        try:
+            adata = json.loads(atlas_path.read_text(encoding="utf-8"))
+            if not isinstance(adata, dict):
+                errors.append("history/archaeology/data/atlas.json root must be a JSON object")
+            else:
+                a_items = adata.get("items")
+                a_summary = adata.get("summary")
+                a_sources = adata.get("source_summaries")
+                a_epochs = adata.get("epochs")
+                a_schema_ver = adata.get("schema_version")
+                atlas_local_errors: list[str] = []
+                if not isinstance(a_items, list) or len(a_items) < EXPECTED_ATLAS_MIN_ITEMS:
+                    atlas_local_errors.append(
+                        f"atlas.json 'items' must be a list with len >= {EXPECTED_ATLAS_MIN_ITEMS}"
+                    )
+                else:
+                    atlas_items_count = len(a_items)
+                    bad_item = next(
+                        (
+                            idx
+                            for idx, it in enumerate(a_items)
+                            if not isinstance(it, dict) or not str(it.get("id") or "").strip()
+                        ),
+                        None,
+                    )
+                    if bad_item is not None:
+                        atlas_local_errors.append(f"atlas.json items[{bad_item}] missing non-empty 'id'")
+                if not isinstance(a_summary, dict):
+                    atlas_local_errors.append("atlas.json missing 'summary' dict")
+                elif isinstance(a_items, list) and a_summary.get("total_items") != len(a_items):
+                    atlas_local_errors.append(
+                        f"atlas.json summary.total_items={a_summary.get('total_items')!r} != len(items)={len(a_items)}"
+                    )
+                if not isinstance(a_sources, dict):
+                    atlas_local_errors.append("atlas.json missing 'source_summaries' dict")
+                if not isinstance(a_epochs, list) or len(a_epochs) < 10:
+                    atlas_local_errors.append("atlas.json missing 'epochs' list (len >= 10)")
+                if not isinstance(a_schema_ver, str) or not a_schema_ver.strip():
+                    atlas_local_errors.append("atlas.json missing non-empty 'schema_version'")
+                if atlas_local_errors:
+                    errors.extend(atlas_local_errors)
+                else:
+                    atlas_ok = True
+        except (OSError, ValueError) as exc:
+            errors.append(f"unreadable history/archaeology/data/atlas.json: {exc}")
+
+    ok = (
+        len(errors) == 0
+        and ignore_ok
+        and rg_ignore_ok
+        and query_py_ok
+        and atlas_ok
+        and inv_sha256_ok
+        and len(junk_entries) == 0
+        and len(history_symlinks) == 0
+        and len(missing_descriptors) == 0
+        and len(pieces_missing) == 0
+        and len(pieces_extra) == 0
+        and pieces_sha256_verified == EXPECTED_HISTORY_PIECES_COUNT
+        and len(sha256_mismatches) == 0
+        and len(inv_set) == EXPECTED_FROZEN_EXPLORATION_COUNT
+        and len(fs_expl) == EXPECTED_FROZEN_EXPLORATION_COUNT
+        and len(explorations_missing) == 0
+        and len(explorations_extra) == 0
+    )
+    return {
+        "ok": ok,
+        "ignore_ok": ignore_ok,
+        "rg_ignore_checked": rg_ignore_checked,
+        "rg_ignore_ok": rg_ignore_ok,
+        "query_py_ok": query_py_ok,
+        "query_bare_asserts": query_bare_asserts,
+        "query_float_literals": query_float_literals,
+        "atlas_ok": atlas_ok,
+        "atlas_items_count": atlas_items_count,
+        "pieces_manifest_count": len(manifest_map),
+        "pieces_fs_count": len(fs_pieces),
+        "pieces_sha256_verified": pieces_sha256_verified,
+        "pieces_descriptors_found": len(found_piece_descriptors),
+        "pieces_missing_count": len(pieces_missing),
+        "pieces_missing": pieces_missing[:20],
+        "pieces_extra_count": len(pieces_extra),
+        "pieces_extra": pieces_extra[:20],
+        "sha256_mismatches_count": len(sha256_mismatches),
+        "sha256_mismatches": sha256_mismatches[:20],
+        "explorations_inventory_sha256": inv_actual_sha,
+        "explorations_inventory_sha256_ok": inv_sha256_ok,
+        "explorations_inventory_count": len(inv_set),
+        "explorations_fs_count": len(fs_expl),
+        "explorations_missing_count": len(explorations_missing),
+        "explorations_missing": explorations_missing[:20],
+        "explorations_extra_count": len(explorations_extra),
+        "explorations_extra": explorations_extra[:20],
+        "history_symlinks_count": len(history_symlinks),
+        "history_symlinks": history_symlinks[:20],
+        "junk_count": len(junk_entries),
+        "junk": junk_entries[:20],
+        "errors": errors[:30],
     }
 
 
@@ -669,6 +1736,10 @@ def main(argv: list[str] | None = None) -> int:
     gates["relative_links"] = check_relative_links(root)
     gates["zero_banned_codenames"] = check_banned_codenames(root)
     gates["secrets"] = check_secrets(root)
+    gates["lean_location_firewall"] = check_lean_location_firewall(root)
+    gates["front_door_isolation"] = check_front_door_isolation(root)
+    gates["loop_ledger"] = check_loop_ledger(root)
+    gates["history_integrity"] = check_history_integrity(root)
 
     # Formal architecture & Lean Wire <-> SitOp JSON parity checks (pure Python, zero Lean procs)
     arch_script = root / "formal" / "scripts" / "check_architecture.py"

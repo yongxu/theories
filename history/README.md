@@ -1,0 +1,82 @@
+# History — Living Historical Pieces Library & Full-History Atlas
+
+`history/` preserves the curated historical pieces and full-history archaeological atlas of *Seeing the Way* directly in the repository — keeping the entire panorama of truth-seeking and situational wisdom inside **one living project** while remaining **context-silent** during routine active development.
+
+> **Ren's Full-Picture Ruling (2026-12-16)**: Non-Alignment domains (physics/quantum, learning theory, life/ecology, foundations/logic, language/codes) are NOT evicted from the project; `history/` makes historical A/B pieces directly inspectable in this repository with `.ignore` isolation so future inquiry builds on genuine memory rather than amnesia or toy detours, while [`docs/LOOP.md`](../docs/LOOP.md) serves as a humble honesty check for current Alignment claims (never an endless loop to grind for its own sake).
+
+---
+
+## 1. Search Isolation (`.ignore`) & Explicit Lookup
+
+[`history/.ignore`](.ignore) contains `*`, so routine `rg` / `fd` searches skip `history/` automatically and do not flood active Alignment/Lean/Rust context with archived proofs or working notes.
+
+To query the full-history atlas, red cards (`DE-01..DE-33`), and unpacked pieces in `<0.15s` (zero dependencies, read-only, human & `--json` output via [`history/query.py`](query.py)):
+
+```bash
+python3 -B -O history/query.py UmegakiDPI
+python3 -B -O history/query.py --red-cards --limit 10
+python3 -B -O history/query.py --pieces --grade A --limit 10
+python3 -B -O history/query.py --lens dynamics --limit 5
+python3 -B -O history/query.py --include-explorations BrakeReview --limit 5
+python3 -B -O history/query.py --json UmegakiDPI
+```
+
+To full-text grep inside `history/` intentionally:
+
+```bash
+rg --no-ignore "<pattern>" history/
+rg --no-ignore "<pattern>" history/pieces/
+```
+
+Note that `.ignore` is honored by `ripgrep`/`fd`, whereas `git grep` and custom Python directory walkers still traverse tracked files unless excluded explicitly.
+
+---
+
+## 2. Dual-View Navigation
+
+Choose the view that matches your question:
+
+### View A · Era Timeline & Red-Card Archaeology (`history/archaeology/`)
+
+Start here to understand **when** an idea arose, **what** falsified or narrowed it, and **which dead ends (`DE-01..DE-33`) must not be repeated**:
+
+- [**One-Page Synthesis (`archaeology/README.zh.md`)**](archaeology/README.zh.md) — Ten-epoch timeline (`2021-05 → 2026-12-16`), 238-item scorecard, dual-axis rubric, and Ren's Full-Picture Ruling.
+- [**Offline Interactive Atlas (`archaeology/index.html`)**](archaeology/index.html) — Zero-dependency single-file browser (`file://`-safe) with filterable cards, direct links into unpacked `history/pieces/`, and copyable `git show` anchors.
+- [**Five Historical Lenses (`archaeology/FIVE-LENSES.zh.md`)**](archaeology/FIVE-LENSES.zh.md) — Truth, Farthest Reach, Load-Bearing Connections, System Wisdom, and Clarified Dynamics.
+- [**Red-Card Dead Ends & Retractions (`archaeology/ledgers/dead-ends-and-retractions.zh.md`)**](archaeology/ledgers/dead-ends-and-retractions.zh.md) — `DE-01..DE-33` permanent red lines.
+- [**Cross-Model Independent Review (`archaeology/ledgers/cross-model-review.zh.md`)**](archaeology/ledgers/cross-model-review.zh.md) — Warm/cold GPT Astra 6.3, independent Claude Opus 5.5, and Gemini Neon audit matrix.
+
+### View B · Missing-Piece Domain Pull (`history/pieces/`)
+
+Start here to inspect **curated, sanitized historical source pieces** (primarily A/B packages plus atlas-referenced C/D anchors) directly in the repository without hunting through Git tags (567 text files, 22.93 MB; full provenance & SHA-256 mapping in [`pieces/MANIFEST.json`](pieces/MANIFEST.json)):
+
+| Domain Package | Descriptor (`PIECE.md`) | Unpacked Contents | Source & Status |
+|---|---|---|---|
+| **Alignment & Governance** | [`pieces/alignment-and-governance/PIECE.md`](pieces/alignment-and-governance/PIECE.md) | 4 archived Lean packages (`alignment-deep-frontiers`, `constructive-synthesis`, `compression-spillover`, `unification-frontiers`), remediated `palomar/`, 12 remediated alignment papers + catalog | `historical-unbuilt` |
+| **Learning & ML** | [`pieces/learning-and-ml/PIECE.md`](pieces/learning-and-ml/PIECE.md) | `statistical-learning-bounds` (CMI/HRS/Attention-SVM/VC), grokking/superposition/robotics/spillover empirical reports | `historical-unbuilt` |
+| **Physics & Quantum** | [`pieces/physics-and-quantum/PIECE.md`](pieces/physics-and-quantum/PIECE.md) | 7 archived Lean packages (`quantum-operator-layer`, `umegaki-dpi`, `quantum-uniqueness`, `causal-space-projection`, `cfp9-analytic-quantum-frontiers`, `typeiii-qnec`, `lorentzian-spacetime-gravity`) + 10 physics papers | `historical-unbuilt` |
+| **Life & Ecology** | [`pieces/life-and-ecology/PIECE.md`](pieces/life-and-ecology/PIECE.md) | `free-energy` Lean bridge, 4 real ecological/behavioral reports (`margin-measured`, `state-named-in-advance`, `ev18-obligate-mutualism`, `self-rewarding-lock`), 4 life papers | `historical-unbuilt` |
+| **Foundations & Logic** | [`pieces/foundations-and-logic/PIECE.md`](pieces/foundations-and-logic/PIECE.md) | `Becoming/Kernel`, `daoli-ucic-metatheory`, `krw-composition`, `operational-space`, `theories/becoming/chapters/`, `LINEAGE.md`, `PROVENANCE{.zh}.md`, 2022 `World-of-Possibilities.txt` | `historical-unbuilt` |
+| **Language & Codes** | [`pieces/language-and-codes/PIECE.md`](pieces/language-and-codes/PIECE.md) | Remediated `multilevel-optimal-codes` (`P06`, PDF excluded) & sanitized `cgg-empirical-falsification` protocol/diagnosis/BF2/BF3 (private BF1 corpus & raw logs excluded) | `historical-unbuilt` |
+| **Cognition & Aesthetics** | [`pieces/cognition-and-aesthetics/PIECE.md`](pieces/cognition-and-aesthetics/PIECE.md) | 8 remediated E6 working-note papers (affective/cognitive attractors, harmony, aesthetics, living-mind map) | **`historical-working-notes / see DE-21, DE-22`** |
+
+### View C · Frozen Explorations (`history/explorations/`)
+
+- [**Frozen Direction-Review Exploration (`explorations/direction-review-20261216/README.md`)**](explorations/direction-review-20261216/README.md) — The complete `2026-12-12 → 2026-12-16` exploration tree (**`4,058` payload files**: `4,048` previously tracked files + `10` sanitized `readers/` blind-review notes; `3,278` standalone `.lean` files; indexed in [`explorations/INVENTORY.json`](explorations/INVENTORY.json)), moved intact from `docs/design/direction-review/` with zero live build dependencies (`wen/` and `empirical/` fixtures extracted prior to move). Raw bytes (`4,048/4,048` tracked files) and intra-directory Markdown links are preserved verbatim; ~58 external relative links pointing out into `docs/`/`COMMONS.md` are intentionally left un-rebased inside this frozen snapshot. **Strictly frozen**: zero new files (across all extensions) may be added inside `history/explorations/direction-review-20261216/`.
+
+### Deep Raw Archive (`RAW-ARCHIVE.md`)
+
+For the ~3.5 GB raw process/transcript/log/PDF/binary archive that remains untouched in Git tags (`archive/v1-final` and `refs/salvage/*`), see [`RAW-ARCHIVE.md`](RAW-ARCHIVE.md).
+
+---
+
+## 3. Strict Non-Dependency & Anti-Borrowed-Prestige Rules
+
+1. **Zero live dependency on `history/`**: `formal/`, `wen/`, `mirror/`, and `empirical/` **MUST NEVER** import, `include_str!`, load, or depend at build/runtime on any file under `history/`.
+2. **Promote, never link-in-place**: To reuse a historical theorem, algorithm, or test fixture in active work, copy and adapt the minimal verified artifact into its live home (`formal/Dao/`, `wen/`, `mirror/`, or `empirical/`), satisfy all active gates (`formal/layers.toml`, `formal/Dao/Test/Axioms.lean`, `cutover_verify.py`), and record the provenance.
+3. **Anti-borrowed-prestige firewall**: Mathematical depth in archived physics, quantum, or learning-theory packages (`UmegakiDPI`, `PalatiniVariation`, `StatisticalLearningBounds`) stands on its own merits (Axis 1) and **must never** be cited as proof of an Alignment claim (Axis 2) without an explicit verified bridge.
+4. **Rebuilding the atlas**: After any update to `history/archaeology/data/*.json` or `history/pieces/MANIFEST.json`, rebuild and validate strictly from the repo root:
+
+```bash
+python3 -B -O history/archaeology/build_atlas.py --strict
+```

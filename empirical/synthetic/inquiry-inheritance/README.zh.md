@@ -10,7 +10,7 @@
 
 **改用连续读数与三结果测量。** [另一组 32 对](alignment/README.zh.md)各看一侧都分不出有无共同关系。对齐后，30 对增项并交接，涨价后降至 0 对。[用自己的读数先学结构](forms/README.zh.md)再找左右搭配，同样高价下有 26 对做到。另取 64 对，无输入噪声时 40 对做到。两组另给余额，未检验收入能否延续。
 
-[数学怎样接入](../../../docs/design/direction-review/inquiry-inheritance/README.zh.md) · [信里有什么](WORDS.zh.md) · [复核](#check)
+[数学怎样接入](../../../history/explorations/direction-review-20261216/inquiry-inheritance/README.zh.md) · [信里有什么](WORDS.zh.md) · [复核](#check)
 
 ## 一个问题，四批互不重用的起点
 

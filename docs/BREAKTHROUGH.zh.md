@@ -2,8 +2,10 @@
 
 > [English](BREAKTHROUGH.md) · [首页](../README.md) · [文档总览](README.md) · [一体之言 LIVING-SEED](LIVING-SEED.zh.md) · [v1.0 本体稿 ONTOLOGY-100](ONTOLOGY-100.zh.md) · [形式主干 formal/](../formal/README.md) · [向〔生〕 THEWAY](../THEWAY.md)
 >
+> **历史快照状态说明（`2026-12-10` 立案，`2026-12-11`–`12` 修订）：** 本稿保存 v1.0 阶段提出「一动（过程底盘）→ 元（开放元结构）→ 道（自由行向）」三层定界的架构综合，旨在解除「道」字过载，**并非**与现行总览并列的第二套总入口。冷启动读者请优先阅读[**全景八行地图 (`docs/README.md`)**](README.md)、[**形式数学核 (`docs/KERNEL.zh.md`)**](KERNEL.zh.md)、[**对齐闭环总账 (`docs/LOOP.md`)**](LOOP.md) 与[**全史考古图谱 (`history/archaeology/README.zh.md`)**](../history/archaeology/README.zh.md)。
+>
 > **一动为底，元律为镜，生生为道。**  
-> 这篇文章保留三层分工的来历。当前的[研究入口](design/direction-review/README.md)从一条局部变化律出发，逐步问到语言与干预。
+> 紧随其后的 `2026-12-12–16` 冻结探索档案保存于只读目录 [`history/explorations/direction-review-20261216/README.md`](../history/explorations/direction-review-20261216/README.md)。
 
 ---
 
@@ -91,7 +93,7 @@ flowchart LR
 
 ### 2. 60 秒本地自证（纯离线、零联网）
 ```bash
-# 1. 静态校验：7 入口洁净布局、零公理架构纯度、全部链接与防火墙
+# 1. 静态校验：8 入口洁净布局、零公理架构纯度、全部链接与防火墙
 python3 -B -O wen/scripts/cutover_verify.py --static-only
 
 # 2. 体验日常敞镜（纯 Python 标准库零构建）

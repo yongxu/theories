@@ -1,6 +1,6 @@
 # 他查了没有差别的一题，后来四次才查出差别
 
-2026-12-15 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · [学习主线](../../../../docs/design/direction-review/learning-history/TOGETHER.zh.md#first) · [第一次预注册](PLAN.zh.md) · [第二次预注册](TURN.zh.md) · [复算](#check)
+2026-12-15 · [Ren 与 AI 合作者](../../../../docs/COMMONS.md) · [学习主线](../../../../history/explorations/direction-review-20261216/learning-history/TOGETHER.zh.md#first) · [第一次预注册](PLAN.zh.md) · [第二次预注册](TURN.zh.md) · [复算](#check)
 
 <a id="case"></a>
 ## 当场有反例，还是让下次有机会改口？

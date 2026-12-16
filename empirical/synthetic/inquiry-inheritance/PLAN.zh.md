@@ -4,7 +4,7 @@
 
 如果只需照着上一代的两份预测重新加权，调参就够。如果连两个旧预测都一模一样，实际后果却不同，后来者得问点新的。还有第三种可能，即使能分，问完就没有资源行动。我们对同一份收支和同一批后续分开检验这三件事。
 
-起点为[接触后的测量](../../../docs/design/direction-review/quantum-systems/late-read/LateRead.lean)、[词义与后续决定](../../../docs/design/direction-review/learned-review/WORDS.zh.md)、[能再问的有界方案](../../../docs/design/direction-review/learned-review/GeneralInquiry.lean)和[开支影响代际学习](../paid-concepts/PROTOCOL.zh.md)。另在[原 PC3 上](preview/PLAN.zh.md)只改试读停止时刻。两组不混分，本组不能替换 PC3 的 15 对。
+起点为[接触后的测量](../../../history/explorations/direction-review-20261216/quantum-systems/late-read/LateRead.lean)、[词义与后续决定](../../../history/explorations/direction-review-20261216/learned-review/WORDS.zh.md)、[能再问的有界方案](../../../history/explorations/direction-review-20261216/learned-review/GeneralInquiry.lean)和[开支影响代际学习](../paid-concepts/PROTOCOL.zh.md)。另在[原 PC3 上](preview/PLAN.zh.md)只改试读停止时刻。两组不混分，本组不能替换 PC3 的 15 对。
 
 ## 看得到什么
 

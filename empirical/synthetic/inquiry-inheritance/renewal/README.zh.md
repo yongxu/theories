@@ -2,7 +2,7 @@
 
 **同一对在不同后续要保留、撤回或纠错。在连续两次局部变化时，又要接连学出两条新分界，靠使用所得让再下一位付费复核。** 128 对新起点里，1268346、1268361、1268378、1268420 满足整组要求。它们来自同一个事先写下的程序，未逐对挑办法。各后续共用前史，互斥的未来分开算。
 
-[事前判断](PLAN.zh.md) · [执行](panel.py) · [交付规则](listen.py) · [判分](assess.py) · [收据](ledger.jsonl.gz) · [各项名单](score.json) · [独立复核](check.py) · [上游机制与边界](../../../../docs/design/direction-review/inquiry-inheritance/README.zh.md)
+[事前判断](PLAN.zh.md) · [执行](panel.py) · [交付规则](listen.py) · [判分](assess.py) · [收据](ledger.jsonl.gz) · [各项名单](score.json) · [独立复核](check.py) · [上游机制与边界](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/README.zh.md)
 
 ## 跟着 1268346 走
 
@@ -42,7 +42,7 @@ $$
 
 另一个对照更重要。D 做完相同的学习，却在要交新词时按下不发，改交空句。E 无从再提分界，省去调查。1268346 留下 134.31，够下一笔钱，但 D、E、F 的实际预测收益全为零。其余三对在这种做法下也有足额余额。**资金和能用的认识必须分别查。**
 
-表中不计收入是预定的支出分解。同费照抄对 G 入场的影响属事后分析。[逐笔价格证明](../../../../docs/design/direction-review/inquiry-inheritance/Funded.lean)用早期 PC1 的费用定理，证明两人钱包在每一步都能付清的条件。[核查脚本](../../../../docs/design/direction-review/inquiry-inheritance/check_funds.py)从原账提出四对的实际、照抄和零收入三份序列。Lean 逐一证明三份都能走完 F，只有实际序列能接着付清 G 的开支并分别承受两种实际结果。Python 承担原账到整数列表的提取，Lean 不证明读取脚本或现实世界。
+表中不计收入是预定的支出分解。同费照抄对 G 入场的影响属事后分析。[逐笔价格证明](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/Funded.lean)用早期 PC1 的费用定理，证明两人钱包在每一步都能付清的条件。[核查脚本](../../../../history/explorations/direction-review-20261216/inquiry-inheritance/check_funds.py)从原账提出四对的实际、照抄和零收入三份序列。Lean 逐一证明三份都能走完 F，只有实际序列能接着付清 G 的开支并分别承受两种实际结果。Python 承担原账到整数列表的提取，Lean 不证明读取脚本或现实世界。
 
 ## 128 对全数去向
 

@@ -4,7 +4,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$here/../../../../formal"
 base=$(cd .. && pwd)
-src="$base/docs/design/direction-review/inquiry-inheritance"
+src="$here/fixtures"
 deps=$PWD
 if [[ ! -d "$deps/.lake/packages/mathlib/.lake/build/lib/lean" ]]; then
   deps="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/formal"

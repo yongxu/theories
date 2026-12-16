@@ -1,6 +1,6 @@
 # 鼓点传过一个人，还认得出是哪一遍吗？
 
-2026-12-15 · [音乐与生生](../../../docs/design/direction-review/music/README.zh.md) · [读表前的原文](PLAN.zh.md) · [复算](trace.py) · [逐项输出](results.txt) · [Ren 与 AI 合作者](../../../docs/COMMONS.md)
+2026-12-15 · [音乐与生生](../../../history/explorations/direction-review-20261216/music/README.zh.md) · [读表前的原文](PLAN.zh.md) · [复算](trace.py) · [逐项输出](results.txt) · [Ren 与 AI 合作者](../../../docs/COMMONS.md)
 
 [Miton 等人（2020）](https://pmc.ncbi.nlm.nih.gov/articles/PMC7661288/)请第一人照着节拍器敲十三下，反复做二十四次。第二人听到第一人敲的不同版本，次序打乱，再各敲一次。一直传到第六人。每人都被要求尽量照敲。原研究问的是换了动作距离和次序，几代后会生出怎样的节奏。我们已读过这项结果。
 

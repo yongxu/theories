@@ -59,3 +59,12 @@ Frozen modules and historical `v0` CLI contracts are intentionally **not** tampe
 | `empirical/llm/real-llm-gpu-battery` | `FROZEN_PRE_CUTOVER_PATH` | Yes (`6` files) | Pre-cutover freeze/path assertions fail (`2 failures`) |
 | `empirical/synthetic/ex8-paraphrase-canonical-lab` | `FROZEN_PRE_CUTOVER_PATH` | Yes (`4` files) | Looks up moved `experiments/real-llm-gpu-battery` (`1 failure, 2 errors`) |
 | `empirical/mirror/open-mirror-interactive-falsification` | `MIRROR_RULE_EVOLUTION` | None (`0`) | `2 failures`: test assertions expect legacy empty reasons while current `mirror/` emits `unvoiced_party` / updated `CHILLING_*` reason codes (superseded by passing `open-mirror-phase2-live-adversarial`) |
+
+---
+
+## Reconciliation Note (`2026-12-16` — `R2` / `L2` Closure)
+
+> The original `v1.0` cutover baseline table above (`fa8c2bd44c`) is preserved intact as the historical audit snapshot.
+
+- **`empirical/llm/real-llm-gpu-followup` now passes `11/11` offline tests (`OK`)** via [`replay_ex9.py`](llm/real-llm-gpu-followup/replay_ex9.py), [`test_replay_ex9.py`](llm/real-llm-gpu-followup/test_replay_ex9.py), and the repaired post-cutover archive harness [`test_gpu_followup_archive.py`](llm/real-llm-gpu-followup/test_gpu_followup_archive.py) (`R2` / `L2`), while preserving all four SHA-pinned pre-registered runner scripts and original Modal GPU receipts byte-for-byte untouched (see [`ERRATUM.md`](llm/real-llm-gpu-followup/ERRATUM.md)).
+- **Reconciled offline health count:** Pre-existing suites move from `19 OK / 12 FAIL` to **`20 OK / 11 FAIL`** (`21 OK / 11 FAIL / 32 TOTAL` including `SEED-ADV1`), lowering the remaining offline empirical health reds from **`12 → 11`** (matching [`docs/LOOP.md`](../docs/LOOP.md) and [`docs/README.md`](../docs/README.md)).
