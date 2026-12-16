@@ -5,13 +5,13 @@
   "totals": {
     "files": 16,
     "routines": 219,
-    "routines_with_dropped_clauses": 75,
-    "routines_with_drops_or_fallbacks": 95,
-    "clauses": 4015,
-    "dropped_clauses": 434,
-    "dropped_fraction": 0.1081,
-    "fallback_reads": 556,
-    "fallback_reads_per_clause": 0.1385,
+    "routines_with_dropped_clauses": 65,
+    "routines_with_drops_or_fallbacks": 82,
+    "clauses": 4016,
+    "dropped_clauses": 368,
+    "dropped_fraction": 0.0916,
+    "fallback_reads": 482,
+    "fallback_reads_per_clause": 0.1200,
     "compile_errors": 1
   },
   "by_directory": {
@@ -42,13 +42,13 @@
     "wen4-kernel": {
       "files": 6,
       "routines": 75,
-      "routines_with_dropped_clauses": 46,
-      "routines_with_drops_or_fallbacks": 54,
-      "clauses": 762,
-      "dropped_clauses": 260,
-      "dropped_fraction": 0.3412,
-      "fallback_reads": 285,
-      "fallback_reads_per_clause": 0.3740,
+      "routines_with_dropped_clauses": 36,
+      "routines_with_drops_or_fallbacks": 41,
+      "clauses": 763,
+      "dropped_clauses": 194,
+      "dropped_fraction": 0.2543,
+      "fallback_reads": 211,
+      "fallback_reads_per_clause": 0.2765,
       "compile_errors": 0
     },
     "wen4-meta": {
@@ -67,14 +67,14 @@
   "most_dropped_routines": [
     {"file": "wen4-compiler/编句法.wen4", "routine": "解八顶层与四经传式", "dropped_clauses": 19, "clauses": 22},
     {"file": "wen4-compiler/编机码发射.wen4", "routine": "发定正指令序列", "dropped_clauses": 16, "clauses": 33},
-    {"file": "wen4-kernel/核层阶.wen4", "routine": "枝上求规整阶", "dropped_clauses": 16, "clauses": 21},
     {"file": "wen4-kernel/核格壁.wen4", "routine": "扫项查壁与域", "dropped_clauses": 15, "clauses": 34},
     {"file": "wen4-kernel/核证解码.wen4", "routine": "总入口验签证书二版", "dropped_clauses": 15, "clauses": 30},
     {"file": "wen4-compiler/编句法.wen4", "routine": "爬山解表达式", "dropped_clauses": 14, "clauses": 19},
     {"file": "wen4-kernel/核项归约.wen4", "routine": "项代换", "dropped_clauses": 14, "clauses": 21},
     {"file": "wen4-compiler/编一动擦除.wen4", "routine": "集式四壁污点", "dropped_clauses": 13, "clauses": 17},
     {"file": "wen4-kernel/核项归约.wen4", "routine": "项移位", "dropped_clauses": 13, "clauses": 20},
-    {"file": "wen4-kernel/核层阶.wen4", "routine": "阶参代换", "dropped_clauses": 12, "clauses": 16}
+    {"file": "wen4-kernel/核层阶.wen4", "routine": "核阶约无环", "dropped_clauses": 11, "clauses": 23},
+    {"file": "wen4-compiler/编规范形.wen4", "routine": "降式至定正形", "dropped_clauses": 10, "clauses": 14}
   ],
   "files": {
     "tests/wen4_corpus/07_cross_wall_totality_leak.wen4": {
@@ -1868,170 +1868,67 @@
       "compile_error": null,
       "routines": {
         "核阶参作用域": {
-          "clauses": 15,
-          "comments": 0,
-          "noop": [
-            "弹出顶帧得现阶与现深",
-            "核深度界以算与现深",
-            "若败即返深度逾限错",
-            "继",
-            "压栈现阶之内阶与继现深",
-            "依次压栈现阶之右阶与左阶、深度继增一"
-          ],
-          "skipped": [],
-          "fallbacks": [
-            "var:单帧以阶与深度零",
-            "var:待访栈为空",
-            "var:现阶造子",
-            "field:现阶之参号",
-            "tag:阶大或阶极"
-          ]
-        },
-        "阶参代换": {
           "clauses": 16,
           "comments": 0,
-          "noop": [
-            "弹出顶帧分帧类为枝",
-            "或属访帧，核深度界与扣遍访数",
-            "压阶零入值栈",
-            "查实阶序阵于现阶之参号，越界则返阶参越界错，否则压该实阶入值栈",
-            "压建继帧与访帧以内阶",
-            "压建大帧与访帧以右阶及左阶",
-            "压建极帧与访帧以右阶及左阶",
-            "或属建继帧，自值栈弹一阶建阶继复压入",
-            "或属建大帧，自值栈弹右左二阶建阶大复压入",
-            "或属建极帧，自值栈弹右左二阶建阶极复压入"
-          ],
-          "skipped": [
-            "合归",
-            "自值栈弹顶阶返之"
-          ],
-          "fallbacks": [
-            "var:访帧以阶与深度零",
-            "var:工栈为空",
-            "var:现阶造子"
-          ]
+          "noop": [],
+          "skipped": [],
+          "fallbacks": []
+        },
+        "阶参代换": {
+          "clauses": 18,
+          "comments": 0,
+          "noop": [],
+          "skipped": [],
+          "fallbacks": []
         },
         "采阶参集": {
           "clauses": 10,
           "comments": 0,
-          "noop": [
-            "弹出顶帧得现阶与现深",
-            "核深度界与扣遍访数",
-            "继",
-            "无重并入现阶之参号于参集序阵",
-            "压栈内阶与继现深",
-            "压栈右阶与左阶、深度继增一"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:单帧以阶与深度零",
-            "var:待访栈为空",
-            "var:现阶造子",
-            "tag:阶大或阶极"
-          ]
+          "fallbacks": []
         },
         "采右阶极参": {
-          "clauses": 10,
+          "clauses": 11,
           "comments": 0,
-          "noop": [
-            "弹出顶帧得现阶与现深",
-            "核深度界与扣遍访数",
-            "继",
-            "压栈内阶与继现深",
-            "压栈右阶与左阶、深度继增一",
-            "施采阶参集以现阶之右阶、参集序阵与算，再压栈右阶与左阶、深度继增一"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:单帧以阶与深度零",
-            "var:待访栈为空",
-            "var:现阶造子",
-            "tag:阶零或阶参"
-          ]
+          "fallbacks": []
         },
         "规整阶继": {
           "clauses": 6,
           "comments": 0,
           "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "field:形之参偏置序阵长度",
-            "var:该项偏置"
-          ]
+          "fallbacks": []
         },
         "规整阶大": {
-          "clauses": 10,
+          "clauses": 7,
           "comments": 0,
-          "noop": [
-            "取乙形之该参号与偏置",
-            "取较大偏置",
-            "插入该参偏置"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "field:乙形之参偏置序阵长度",
-            "var:甲形已有该参"
-          ]
+          "fallbacks": []
         },
         "规整阶不逾": {
           "clauses": 9,
           "comments": 0,
-          "noop": [
-            "取甲形之该参号与偏置，查乙形中同参号之偏置"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "field:甲形之参偏置序阵长度",
-            "var:甲偏置",
-            "var:乙偏置"
-          ]
+          "fallbacks": []
         },
         "枝上求规整阶": {
-          "clauses": 21,
+          "clauses": 19,
           "comments": 0,
-          "noop": [
-            "弹出顶帧分帧类为枝",
-            "或属访帧，核深度界与扣遍访数",
-            "压零规整阶形入值栈",
-            "查枝赋表得该参赋：若为参取零压零形",
-            "若为参取正压该参偏置一形",
-            "若未赋压该参偏置零形",
-            "压建继帧与访帧以内阶",
-            "压建大帧与访帧以右阶及左阶",
-            "压建极帧与访帧以右阶及左阶",
-            "或属建继帧，弹顶形施规整阶继复压入",
-            "或属建大帧，弹右左二形施规整阶大复压入",
-            "或属建极帧，弹右左二形",
-            "压零形",
-            "施规整阶大复压入"
-          ],
-          "skipped": [
-            "合归",
-            "自值栈弹顶形返之"
-          ],
-          "fallbacks": [
-            "var:访帧以阶与深度零",
-            "var:工栈为空",
-            "var:现阶造子",
-            "var:右形常偏置",
-            "var:参表为空"
-          ]
+          "noop": [],
+          "skipped": [],
+          "fallbacks": []
         },
         "判阶不逾": {
           "clauses": 15,
           "comments": 0,
-          "noop": [
-            "弹出顶帧更新枝赋表",
-            "取该标位参号，依次压入取正帧与取零帧且标位继增一"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:初帧标位零",
-            "var:穷举栈为空",
-            "var:标位",
-            "var:枝参序阵长度"
-          ]
+          "fallbacks": []
         },
         "判阶相等": {
           "clauses": 4,
@@ -2052,10 +1949,7 @@
           "comments": 0,
           "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:逐参赋参取零",
-            "field:终形之参偏置序阵为空"
-          ]
+          "fallbacks": []
         },
         "核阶约无环": {
           "clauses": 23,
@@ -2114,83 +2008,28 @@
         "验纤树深度与遍访": {
           "clauses": 14,
           "comments": 0,
-          "noop": [
-            "弹出顶帧得现节与现深",
-            "核深度界以算与现深",
-            "无子而继",
-            "逆序将子项序阵诸元压栈且深度继增一",
-            "依次将增纤与基纤压栈且深度继增一"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:单帧以纤与深度零",
-            "var:待访栈为空",
-            "var:败",
-            "var:现节造子",
-            "tag:顶纤、域属纤、闭蕴纤、量界纤、写隔纤、覆粘纤或愿许纤",
-            "tag:全合纤或任分纤"
-          ]
+          "fallbacks": []
         },
         "判纤式逐字相等": {
-          "clauses": 14,
+          "clauses": 8,
           "comments": 0,
-          "noop": [
-            "弹出顶对得左节与右节",
-            "继",
-            "逐字列比对全等，异则返判否",
-            "将基纤对与增纤对压入待比栈"
-          ],
+          "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:单对以甲纤与乙纤",
-            "var:待比栈为空",
-            "var:左节与右节造子",
-            "var:类",
-            "tag:异类",
-            "tag:同为顶纤",
-            "tag:同为叶节点",
-            "tag:同为全合纤或同为任分纤",
-            "var:子项长度异",
-            "var:判否，否则逐对压入待比栈",
-            "tag:同为细化纤"
-          ]
+          "fallbacks": []
         },
         "判纤式收紧内层": {
-          "clauses": 54,
+          "clauses": 62,
           "comments": 0,
           "noop": [
             "继判自反",
             "继判右合取",
             "继判左合取与左析取",
-            "分基果为判然或判误则返基果，不然返判纤式收紧内层以子纤之增纤、父纤、继现深与算",
-            "分枝果为非判然则返枝果，不然易标位为继标位",
-            "继判右析取",
-            "分右果为判然或判误则返右果，不然易标位为继标位"
+            "继判右析取"
           ],
           "skipped": [],
-          "fallbacks": [
-            "var:父纤为顶纤",
-            "var:父纤造子",
-            "field:父纤之子项序阵长度",
-            "field:父纤之该子项",
-            "var:否，止循环",
-            "var:若全通则判然不然则判否",
-            "field:父纤之基纤",
-            "field:父纤之增纤",
-            "tag:余造子",
-            "var:子纤造子",
-            "field:子纤之子项序阵长度",
-            "field:子纤之该子项",
-            "field:子纤之基纤",
-            "var:子项序阵为空",
-            "var:零，循至标位",
-            "field:子纤之子项序阵长度乃止",
-            "field:子纤之该子项",
-            "tag:余造子",
-            "var:父纤为任分纤",
-            "field:父纤之子项序阵长度",
-            "field:父纤之该子项"
-          ]
+          "fallbacks": []
         },
         "判纤式收紧": {
           "clauses": 1,
@@ -2216,9 +2055,7 @@
           "comments": 0,
           "noop": [],
           "skipped": [],
-          "fallbacks": [
-            "var:然而实头"
-          ]
+          "fallbacks": []
         }
       }
     },
@@ -2520,7 +2357,6 @@
           "clauses": 9,
           "comments": 0,
           "noop": [
-            "核深度界与扣遍访数",
             "解内阶返阶继",
             "解左右阶返阶大",
             "解左右阶返阶极",
@@ -2540,7 +2376,6 @@
           "clauses": 12,
           "comments": 0,
           "noop": [
-            "核深度界与扣遍访数",
             "解宇宙阶返阶域项",
             "读位号返位变项",
             "读常号与阶列返常引项",
@@ -2783,7 +2618,6 @@
             "自值栈弹顶项返之"
           ],
           "fallbacks": [
-            "var:实阶序阵为空",
             "var:访帧以项与深度零",
             "var:工栈为空",
             "var:现项造子",

@@ -159,6 +159,10 @@ struct FnCodeBuilder<'a> {
     /// Bookkeeping only: never consulted when choosing bytes.
     assigned: BTreeSet<String>,
     fallbacks: Vec<FallbackRead>,
+    /// Current nesting depth of statement-enclosing WASM control blocks (`block`, `loop`, `if`).
+    block_depth: u32,
+    /// Enclosing `LoopUntil` `(break_block_depth, continue_loop_depth)` stack.
+    loop_stack: Vec<(u32, u32)>,
 }
 
 impl<'a> FnCodeBuilder<'a> {
@@ -180,6 +184,8 @@ impl<'a> FnCodeBuilder<'a> {
             tables,
             assigned,
             fallbacks: Vec::new(),
+            block_depth: 0,
+            loop_stack: Vec::new(),
         }
     }
 
@@ -380,6 +386,429 @@ impl<'a> FnCodeBuilder<'a> {
             }
         }
         self.tables.unique_field_offsets.get(field).copied()
+    }
+
+    /// Load constructor tag (`i64.load(val_slot, 0)` if `val_slot >= HEAP_BASE`, else `val_slot`).
+    fn emit_load_tag(&mut self, val_slot: u32) {
+        self.emit_addr_in_bounds(val_slot, HEAP_BASE, 8);
+        self.op(0x04); // if (result i64)
+        self.op(TYPE_I64);
+        self.local_get(val_slot);
+        self.op(0xa7); // i32.wrap_i64
+        self.op(0x29); // i64.load
+        push_uleb(&mut self.code, 0);
+        push_uleb(&mut self.code, 0);
+        self.op(0x05); // else
+        self.local_get(val_slot);
+        self.op(0x0b); // end
+    }
+
+    /// Allocate an empty dynamic `序阵` header `[len=0, cap, data_ptr]` on the bump heap.
+    fn emit_array_new(&mut self, init_cap: u32) -> u32 {
+        let cap = init_cap.max(4) as usize;
+        let data_slot = self.emit_heap_alloc(cap);
+        let hdr_slot = self.emit_heap_alloc(3);
+        let zero_slot = self.alloc_anon_local();
+        self.i64_const(0);
+        self.local_set(zero_slot);
+        let cap_slot = self.alloc_anon_local();
+        self.i64_const(cap as i64);
+        self.local_set(cap_slot);
+        self.emit_checked_store(hdr_slot, 0, zero_slot);
+        self.emit_checked_store(hdr_slot, 8, cap_slot);
+        self.emit_checked_store(hdr_slot, 16, data_slot);
+        hdr_slot
+    }
+
+    /// Emit bounds-checked `arr[idx]`, pushing `1` `i64` (`0` if `arr < HEAP_BASE` or out-of-bounds).
+    fn emit_array_get_slots(&mut self, arr_slot: u32, idx_slot: u32) {
+        let len_slot = self.alloc_anon_local();
+        self.emit_checked_load(arr_slot, 0);
+        self.local_set(len_slot);
+        self.local_get(idx_slot);
+        self.i64_const(0);
+        self.op(0x59); // i64.ge_s
+        self.local_get(idx_slot);
+        self.local_get(len_slot);
+        self.op(0x53); // i64.lt_s
+        self.op(0x71); // i32.and
+        self.op(0x04); // if (result i64)
+        self.op(TYPE_I64);
+        let elem_addr = self.alloc_anon_local();
+        self.emit_checked_load(arr_slot, 16);
+        self.local_get(idx_slot);
+        self.i64_const(8);
+        self.op(0x7e); // i64.mul
+        self.op(0x7c); // i64.add
+        self.local_set(elem_addr);
+        self.emit_checked_load(elem_addr, 0);
+        self.op(0x05); // else
+        self.i64_const(0);
+        self.op(0x0b); // end
+    }
+
+    /// Push `val_slot` onto dynamic `序阵` `arr_slot` in-place (growing `data_ptr` when `len >= cap`).
+    fn emit_array_push_slots(&mut self, arr_slot: u32, val_slot: u32) {
+        let len_slot = self.alloc_anon_local();
+        let cap_slot = self.alloc_anon_local();
+        let data_slot = self.alloc_anon_local();
+        self.emit_checked_load(arr_slot, 0);
+        self.local_set(len_slot);
+        self.emit_checked_load(arr_slot, 8);
+        self.local_set(cap_slot);
+        self.emit_checked_load(arr_slot, 16);
+        self.local_set(data_slot);
+
+        self.local_get(len_slot);
+        self.local_get(cap_slot);
+        self.op(0x59); // i64.ge_s
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        let new_cap_slot = self.alloc_anon_local();
+        self.local_get(cap_slot);
+        self.i64_const(4);
+        self.op(0x7c); // i64.add
+        self.i64_const(2);
+        self.op(0x7e); // i64.mul
+        self.local_set(new_cap_slot);
+        let bytes_slot = self.alloc_anon_local();
+        self.local_get(new_cap_slot);
+        self.i64_const(8);
+        self.op(0x7e); // i64.mul
+        self.local_set(bytes_slot);
+        let new_data_slot = self.emit_dynamic_heap_alloc(bytes_slot);
+        let i_slot = self.alloc_anon_local();
+        let tmp_slot = self.alloc_anon_local();
+        let src_addr = self.alloc_anon_local();
+        let dst_addr = self.alloc_anon_local();
+        self.i64_const(0);
+        self.local_set(i_slot);
+        self.op(0x02); // block
+        self.op(VOID_BLOCK);
+        self.op(0x03); // loop
+        self.op(VOID_BLOCK);
+        self.local_get(i_slot);
+        self.local_get(len_slot);
+        self.op(0x59); // i64.ge_s
+        self.op(0x0d); // br_if 1
+        push_uleb(&mut self.code, 1);
+        self.local_get(data_slot);
+        self.local_get(i_slot);
+        self.i64_const(8);
+        self.op(0x7e);
+        self.op(0x7c);
+        self.local_set(src_addr);
+        self.emit_checked_load(src_addr, 0);
+        self.local_set(tmp_slot);
+        self.local_get(new_data_slot);
+        self.local_get(i_slot);
+        self.i64_const(8);
+        self.op(0x7e);
+        self.op(0x7c);
+        self.local_set(dst_addr);
+        self.emit_checked_store(dst_addr, 0, tmp_slot);
+        self.local_get(i_slot);
+        self.i64_const(1);
+        self.op(0x7c);
+        self.local_set(i_slot);
+        self.op(0x0c); // br 0
+        push_uleb(&mut self.code, 0);
+        self.op(0x0b); // end loop
+        self.op(0x0b); // end block
+        self.emit_checked_store(arr_slot, 8, new_cap_slot);
+        self.emit_checked_store(arr_slot, 16, new_data_slot);
+        self.local_get(new_data_slot);
+        self.local_set(data_slot);
+        self.op(0x0b); // end if
+
+        let write_addr = self.alloc_anon_local();
+        self.local_get(data_slot);
+        self.local_get(len_slot);
+        self.i64_const(8);
+        self.op(0x7e);
+        self.op(0x7c);
+        self.local_set(write_addr);
+        self.emit_checked_store(write_addr, 0, val_slot);
+        let new_len = self.alloc_anon_local();
+        self.local_get(len_slot);
+        self.i64_const(1);
+        self.op(0x7c);
+        self.local_set(new_len);
+        self.emit_checked_store(arr_slot, 0, new_len);
+    }
+
+    /// Deduplicated append of `val_slot` into `arr_slot` (`无重并入`).
+    fn emit_array_push_unique_slots(&mut self, arr_slot: u32, val_slot: u32) {
+        let len_slot = self.alloc_anon_local();
+        let i_slot = self.alloc_anon_local();
+        let found_slot = self.alloc_anon_local();
+        self.emit_checked_load(arr_slot, 0);
+        self.local_set(len_slot);
+        self.i64_const(0);
+        self.local_set(i_slot);
+        self.i64_const(0);
+        self.local_set(found_slot);
+        self.op(0x02); // block
+        self.op(VOID_BLOCK);
+        self.op(0x03); // loop
+        self.op(VOID_BLOCK);
+        self.local_get(i_slot);
+        self.local_get(len_slot);
+        self.op(0x59); // i64.ge_s
+        self.op(0x0d); // br_if 1
+        push_uleb(&mut self.code, 1);
+        self.emit_array_get_slots(arr_slot, i_slot);
+        self.local_get(val_slot);
+        self.op(0x51); // i64.eq -> i32
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.i64_const(1);
+        self.local_set(found_slot);
+        self.op(0x0c); // br 2 (break loop block)
+        push_uleb(&mut self.code, 2);
+        self.op(0x0b); // end if
+        self.local_get(i_slot);
+        self.i64_const(1);
+        self.op(0x7c);
+        self.local_set(i_slot);
+        self.op(0x0c); // br 0
+        push_uleb(&mut self.code, 0);
+        self.op(0x0b); // end loop
+        self.op(0x0b); // end block
+
+        self.local_get(found_slot);
+        self.op(0x50); // i64.eqz
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.emit_array_push_slots(arr_slot, val_slot);
+        self.op(0x0b); // end if
+    }
+
+    /// Pop top `i64` from `arr_slot` (`len -= 1`), pushing `1` `i64` (`0` if empty).
+    fn emit_array_pop_slot(&mut self, arr_slot: u32) {
+        let len_slot = self.alloc_anon_local();
+        self.emit_checked_load(arr_slot, 0);
+        self.local_set(len_slot);
+        self.local_get(len_slot);
+        self.i64_const(0);
+        self.op(0x55); // i64.gt_s
+        self.op(0x04); // if (result i64)
+        self.op(TYPE_I64);
+        let top_idx = self.alloc_anon_local();
+        self.local_get(len_slot);
+        self.i64_const(1);
+        self.op(0x7d); // i64.sub
+        self.local_set(top_idx);
+        let addr_slot = self.alloc_anon_local();
+        self.emit_checked_load(arr_slot, 16);
+        self.local_get(top_idx);
+        self.i64_const(8);
+        self.op(0x7e);
+        self.op(0x7c);
+        self.local_set(addr_slot);
+        self.emit_checked_store(arr_slot, 0, top_idx);
+        self.emit_checked_load(addr_slot, 0);
+        self.op(0x05); // else
+        self.i64_const(0);
+        self.op(0x0b); // end
+    }
+
+    /// Allocate a 2-word `[key, val]` pair on the heap.
+    fn emit_pair_new(&mut self, key_slot: u32, val_slot: u32) -> u32 {
+        let ptr = self.emit_heap_alloc(2);
+        self.emit_checked_store(ptr, 0, key_slot);
+        self.emit_checked_store(ptr, 8, val_slot);
+        ptr
+    }
+
+    /// Allocate a 2-word `规整阶形` record `[const_off, pairs_arr]` on the heap.
+    fn emit_norm_level_new(&mut self, const_slot: u32, pairs_slot: u32) -> u32 {
+        let ptr = self.emit_heap_alloc(2);
+        self.emit_checked_store(ptr, 0, const_slot);
+        self.emit_checked_store(ptr, 8, pairs_slot);
+        ptr
+    }
+
+    /// Allocate a 5-word linked work-stack frame `[prev, kind, a0, a1, a2]` on the heap.
+    fn emit_frame_new_slots(
+        &mut self,
+        prev_slot: u32,
+        kind: i64,
+        a0_slot: u32,
+        a1_slot: u32,
+        a2_slot: u32,
+    ) -> u32 {
+        let ptr = self.emit_heap_alloc(5);
+        let kind_slot = self.alloc_anon_local();
+        self.i64_const(kind);
+        self.local_set(kind_slot);
+        self.emit_checked_store(ptr, 0, prev_slot);
+        self.emit_checked_store(ptr, 8, kind_slot);
+        self.emit_checked_store(ptr, 16, a0_slot);
+        self.emit_checked_store(ptr, 24, a1_slot);
+        self.emit_checked_store(ptr, 32, a2_slot);
+        ptr
+    }
+
+    /// Bounds-checked `i32.load8_u(addr_slot)` returning an `i32` (`0` if out of bounds).
+    fn emit_checked_load_u8_i32(&mut self, addr_slot: u32) {
+        self.emit_addr_in_bounds(addr_slot, 0, 1);
+        self.op(0x04); // if (result i32)
+        self.op(TYPE_I32);
+        self.local_get(addr_slot);
+        self.op(0xa7); // i32.wrap_i64
+        self.op(0x2d); // i32.load8_u
+        push_uleb(&mut self.code, 0);
+        push_uleb(&mut self.code, 0);
+        self.op(0x05); // else
+        self.i32_const(0);
+        self.op(0x0b); // end
+    }
+
+    /// Byte-exact `字列` equality check (`逐字列比对全等`), leaving `1` (`i32`) on the stack if equal, `0` otherwise.
+    /// Supports direct handle equality, heap `[len, data_ptr]` slices (`HEAP_BASE <= s < 2^32`),
+    /// and packed `(ptr << 32) | len` slices (`s >= (HEAP_BASE << 32)`).
+    fn emit_str_eq_i32(&mut self, s1_slot: u32, s2_slot: u32) {
+        let res_slot = self.alloc_anon_local();
+        self.local_get(s1_slot);
+        self.local_get(s2_slot);
+        self.op(0x51); // i64.eq
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.i64_const(1);
+        self.local_set(res_slot);
+        self.op(0x05); // else
+        self.i64_const(0);
+        self.local_set(res_slot);
+
+        let p1 = self.alloc_anon_local();
+        let l1 = self.alloc_anon_local();
+        let p2 = self.alloc_anon_local();
+        let l2 = self.alloc_anon_local();
+        let valid = self.alloc_anon_local();
+        self.i64_const(0);
+        self.local_set(valid);
+
+        // Representation A: heap `[len, data_ptr]` header (`HEAP_BASE <= s1, s2 < (1 << 32)`)
+        self.local_get(s1_slot);
+        self.i64_const(HEAP_BASE);
+        self.op(0x59); // >= HEAP_BASE
+        self.local_get(s1_slot);
+        self.i64_const(1i64 << 32);
+        self.op(0x53); // < 2^32
+        self.op(0x71);
+        self.local_get(s2_slot);
+        self.i64_const(HEAP_BASE);
+        self.op(0x59);
+        self.local_get(s2_slot);
+        self.i64_const(1i64 << 32);
+        self.op(0x53);
+        self.op(0x71);
+        self.op(0x71);
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.emit_checked_load(s1_slot, 0);
+        self.local_set(l1);
+        self.emit_checked_load(s1_slot, 8);
+        self.local_set(p1);
+        self.emit_checked_load(s2_slot, 0);
+        self.local_set(l2);
+        self.emit_checked_load(s2_slot, 8);
+        self.local_set(p2);
+        self.i64_const(1);
+        self.local_set(valid);
+        self.op(0x05); // else: Representation B: packed `(ptr << 32) | len`
+        self.local_get(s1_slot);
+        self.i64_const(HEAP_BASE << 32);
+        self.op(0x59);
+        self.local_get(s2_slot);
+        self.i64_const(HEAP_BASE << 32);
+        self.op(0x59);
+        self.op(0x71);
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.local_get(s1_slot);
+        self.i64_const(32);
+        self.op(0x88); // i64.shr_u
+        self.local_set(p1);
+        self.local_get(s1_slot);
+        self.i64_const(0xffff_ffff);
+        self.op(0x83); // i64.and
+        self.local_set(l1);
+        self.local_get(s2_slot);
+        self.i64_const(32);
+        self.op(0x88);
+        self.local_set(p2);
+        self.local_get(s2_slot);
+        self.i64_const(0xffff_ffff);
+        self.op(0x83);
+        self.local_set(l2);
+        self.i64_const(1);
+        self.local_set(valid);
+        self.op(0x0b); // end packed if
+        self.op(0x0b); // end header/packed if
+
+        self.local_get(valid);
+        self.i64_const(0);
+        self.op(0x52); // valid != 0
+        self.local_get(l1);
+        self.local_get(l2);
+        self.op(0x51); // l1 == l2
+        self.op(0x71);
+        self.local_get(l1);
+        self.i64_const(0);
+        self.op(0x59); // l1 >= 0
+        self.op(0x71);
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.i64_const(1);
+        self.local_set(res_slot);
+        let k_slot = self.alloc_anon_local();
+        let a1_slot = self.alloc_anon_local();
+        let a2_slot = self.alloc_anon_local();
+        self.i64_const(0);
+        self.local_set(k_slot);
+        self.op(0x02); // block
+        self.op(VOID_BLOCK);
+        self.op(0x03); // loop
+        self.op(VOID_BLOCK);
+        self.local_get(k_slot);
+        self.local_get(l1);
+        self.op(0x59); // k >= l1
+        self.op(0x0d); // br_if 1
+        push_uleb(&mut self.code, 1);
+        self.local_get(p1);
+        self.local_get(k_slot);
+        self.op(0x7c);
+        self.local_set(a1_slot);
+        self.local_get(p2);
+        self.local_get(k_slot);
+        self.op(0x7c);
+        self.local_set(a2_slot);
+        self.emit_checked_load_u8_i32(a1_slot);
+        self.emit_checked_load_u8_i32(a2_slot);
+        self.op(0x47); // i32.ne
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.i64_const(0);
+        self.local_set(res_slot);
+        self.op(0x0c); // br 2
+        push_uleb(&mut self.code, 2);
+        self.op(0x0b); // end if
+        self.local_get(k_slot);
+        self.i64_const(1);
+        self.op(0x7c);
+        self.local_set(k_slot);
+        self.op(0x0c); // br 0
+        push_uleb(&mut self.code, 0);
+        self.op(0x0b); // end loop
+        self.op(0x0b); // end block
+        self.op(0x0b); // end valid && l1 == l2 if
+
+        self.op(0x0b); // end outer s1 == s2 else
+        self.local_get(res_slot);
+        self.i64_const(0);
+        self.op(0x52); // res_slot != 0 -> i32
     }
 
     /// Emit `expr`, leaving EXACTLY ONE `i64` on the wasm32 value stack.
@@ -678,6 +1107,104 @@ impl<'a> FnCodeBuilder<'a> {
                     self.i64_const(0);
                 }
             }
+            ExecExpr::CtorTagOf(inner) => {
+                let val_slot = self.alloc_anon_local();
+                self.emit_expr(inner);
+                self.local_set(val_slot);
+                self.emit_load_tag(val_slot);
+            }
+            ExecExpr::CtorFieldGet { base, byte_offset } => {
+                let base_slot = self.alloc_anon_local();
+                self.emit_expr(base);
+                self.local_set(base_slot);
+                self.emit_checked_load(base_slot, *byte_offset);
+            }
+            ExecExpr::ArrayNew(init_cap) => {
+                let hdr_slot = self.emit_array_new(*init_cap);
+                self.local_get(hdr_slot);
+            }
+            ExecExpr::ArrayLen(arr_expr) => {
+                let arr_slot = self.alloc_anon_local();
+                self.emit_expr(arr_expr);
+                self.local_set(arr_slot);
+                self.emit_checked_load(arr_slot, 0);
+            }
+            ExecExpr::ArrayGet { arr, idx } => {
+                let arr_slot = self.alloc_anon_local();
+                let idx_slot = self.alloc_anon_local();
+                self.emit_expr(arr);
+                self.local_set(arr_slot);
+                self.emit_expr(idx);
+                self.local_set(idx_slot);
+                self.emit_array_get_slots(arr_slot, idx_slot);
+            }
+            ExecExpr::ArrayPop(arr_expr) => {
+                let arr_slot = self.alloc_anon_local();
+                self.emit_expr(arr_expr);
+                self.local_set(arr_slot);
+                self.emit_array_pop_slot(arr_slot);
+            }
+            ExecExpr::ArrayMapConstVal { src, val } => {
+                let src_slot = self.alloc_anon_local();
+                let val_slot = self.alloc_anon_local();
+                let len_slot = self.alloc_anon_local();
+                let i_slot = self.alloc_anon_local();
+                let k_slot = self.alloc_anon_local();
+                self.emit_expr(src);
+                self.local_set(src_slot);
+                self.emit_expr(val);
+                self.local_set(val_slot);
+                self.emit_checked_load(src_slot, 0);
+                self.local_set(len_slot);
+                let out_slot = self.emit_array_new(8);
+                self.i64_const(0);
+                self.local_set(i_slot);
+                self.op(0x02); // block
+                self.op(VOID_BLOCK);
+                self.op(0x03); // loop
+                self.op(VOID_BLOCK);
+                self.local_get(i_slot);
+                self.local_get(len_slot);
+                self.op(0x59); // i64.ge_s
+                self.op(0x0d); // br_if 1
+                push_uleb(&mut self.code, 1);
+                self.emit_array_get_slots(src_slot, i_slot);
+                self.local_set(k_slot);
+                let pair_slot = self.emit_pair_new(k_slot, val_slot);
+                self.emit_array_push_slots(out_slot, pair_slot);
+                self.local_get(i_slot);
+                self.i64_const(1);
+                self.op(0x7c);
+                self.local_set(i_slot);
+                self.op(0x0c); // br 0
+                push_uleb(&mut self.code, 0);
+                self.op(0x0b); // end loop
+                self.op(0x0b); // end block
+                self.local_get(out_slot);
+            }
+            ExecExpr::FrameNew {
+                prev,
+                kind,
+                a0,
+                a1,
+                a2,
+            } => {
+                let prev_slot = self.alloc_anon_local();
+                let a0_slot = self.alloc_anon_local();
+                let a1_slot = self.alloc_anon_local();
+                let a2_slot = self.alloc_anon_local();
+                self.emit_expr(prev);
+                self.local_set(prev_slot);
+                self.emit_expr(a0);
+                self.local_set(a0_slot);
+                self.emit_expr(a1);
+                self.local_set(a1_slot);
+                self.emit_expr(a2);
+                self.local_set(a2_slot);
+                let ptr_slot =
+                    self.emit_frame_new_slots(prev_slot, *kind, a0_slot, a1_slot, a2_slot);
+                self.local_get(ptr_slot);
+            }
         }
     }
 
@@ -762,17 +1289,25 @@ impl<'a> FnCodeBuilder<'a> {
                     self.op(0x0b); // end
                 }
                 ExecStmt::LoopUntil { stop_cond, body } => {
+                    let break_d = self.block_depth;
                     self.op(0x02); // block (void) -> label 1
                     self.op(VOID_BLOCK);
+                    self.block_depth += 1;
+                    let cont_d = self.block_depth;
                     self.op(0x03); // loop (void) -> label 0
                     self.op(VOID_BLOCK);
+                    self.block_depth += 1;
+                    self.loop_stack.push((break_d, cont_d));
                     self.emit_cond_i32(stop_cond);
                     self.op(0x0d); // br_if 1
                     push_uleb(&mut self.code, 1);
                     self.emit_stmts(body);
                     self.op(0x0c); // br 0
                     push_uleb(&mut self.code, 0);
+                    self.loop_stack.pop();
+                    self.block_depth -= 1;
                     self.op(0x0b); // end loop
+                    self.block_depth -= 1;
                     self.op(0x0b); // end block
                 }
                 ExecStmt::IfElse {
@@ -783,11 +1318,13 @@ impl<'a> FnCodeBuilder<'a> {
                     self.emit_cond_i32(cond);
                     self.op(0x04); // if (void)
                     self.op(VOID_BLOCK);
+                    self.block_depth += 1;
                     self.emit_stmts(then_body);
                     if !else_body.is_empty() {
                         self.op(0x05); // else
                         self.emit_stmts(else_body);
                     }
+                    self.block_depth -= 1;
                     self.op(0x0b); // end
                 }
                 ExecStmt::Branch { subject, arms } => {
@@ -812,6 +1349,723 @@ impl<'a> FnCodeBuilder<'a> {
                     self.local_set(fail_slot);
                     self.assigned.insert(String::from("败"));
                 }
+                ExecStmt::LoopContinue => {
+                    if let Some(&(_, cont_d)) = self.loop_stack.last() {
+                        let rel = self.block_depth.saturating_sub(1).saturating_sub(cont_d);
+                        self.op(0x0c); // br
+                        push_uleb(&mut self.code, rel);
+                    }
+                }
+                ExecStmt::LoopBreak => {
+                    if let Some(&(break_d, _)) = self.loop_stack.last() {
+                        let rel = self.block_depth.saturating_sub(1).saturating_sub(break_d);
+                        self.op(0x0c); // br
+                        push_uleb(&mut self.code, rel);
+                    }
+                }
+                ExecStmt::FramePop {
+                    stack,
+                    kind_target,
+                    first,
+                    second,
+                } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    let stack_slot = self.local_slot(stack);
+                    let frame_slot = self.alloc_anon_local();
+                    self.local_get(stack_slot);
+                    self.local_set(frame_slot);
+                    self.emit_checked_load(frame_slot, 0);
+                    self.local_set(stack_slot);
+                    self.assigned.insert(stack.clone());
+                    if let Some(kt) = kind_target {
+                        let ks = self.local_slot(kt);
+                        self.emit_checked_load(frame_slot, 8);
+                        self.local_set(ks);
+                        self.assigned.insert(kt.clone());
+                    }
+                    if let Some(f1) = first {
+                        let s1 = self.local_slot(f1);
+                        self.emit_checked_load(frame_slot, 16);
+                        self.local_set(s1);
+                        self.assigned.insert(f1.clone());
+                    }
+                    if let Some(f2) = second {
+                        let s2 = self.local_slot(f2);
+                        self.emit_checked_load(frame_slot, 24);
+                        self.local_set(s2);
+                        self.assigned.insert(f2.clone());
+                    }
+                }
+                ExecStmt::FramePushBatch { stack, frames } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    let stack_slot = self.local_slot(stack);
+                    for (kind, a0, a1, a2) in frames {
+                        let a0_slot = self.alloc_anon_local();
+                        let a1_slot = self.alloc_anon_local();
+                        let a2_slot = self.alloc_anon_local();
+                        self.emit_expr(a0);
+                        self.local_set(a0_slot);
+                        self.emit_expr(a1);
+                        self.local_set(a1_slot);
+                        self.emit_expr(a2);
+                        self.local_set(a2_slot);
+                        let new_frame = self.emit_frame_new_slots(
+                            stack_slot, *kind, a0_slot, a1_slot, a2_slot,
+                        );
+                        self.local_get(new_frame);
+                        self.local_set(stack_slot);
+                    }
+                    self.assigned.insert(stack.clone());
+                }
+                ExecStmt::FramePushArrayRev {
+                    stack,
+                    children,
+                    depth,
+                } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    let stack_slot = self.local_slot(stack);
+                    let arr_slot = self.alloc_anon_local();
+                    let depth_slot = self.alloc_anon_local();
+                    let idx_slot = self.alloc_anon_local();
+                    let elem_slot = self.alloc_anon_local();
+                    let zero_slot = self.alloc_anon_local();
+                    self.emit_expr(children);
+                    self.local_set(arr_slot);
+                    self.emit_expr(depth);
+                    self.local_set(depth_slot);
+                    self.i64_const(0);
+                    self.local_set(zero_slot);
+                    self.emit_checked_load(arr_slot, 0);
+                    self.local_set(idx_slot);
+                    self.op(0x02); // block
+                    self.op(VOID_BLOCK);
+                    self.op(0x03); // loop
+                    self.op(VOID_BLOCK);
+                    self.local_get(idx_slot);
+                    self.i64_const(0);
+                    self.op(0x57); // i64.le_s
+                    self.op(0x0d); // br_if 1
+                    push_uleb(&mut self.code, 1);
+                    self.local_get(idx_slot);
+                    self.i64_const(1);
+                    self.op(0x7d); // i64.sub
+                    self.local_set(idx_slot);
+                    self.emit_array_get_slots(arr_slot, idx_slot);
+                    self.local_set(elem_slot);
+                    let new_frame = self.emit_frame_new_slots(
+                        stack_slot, 0, elem_slot, depth_slot, zero_slot,
+                    );
+                    self.local_get(new_frame);
+                    self.local_set(stack_slot);
+                    self.op(0x0c); // br 0
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end loop
+                    self.op(0x0b); // end block
+                    self.assigned.insert(stack.clone());
+                }
+                ExecStmt::EnumFramePopUpdate {
+                    stack,
+                    idx_var,
+                    assoc_arr,
+                } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    self.note_local_read(FallbackKind::Var, assoc_arr);
+                    let stack_slot = self.local_slot(stack);
+                    let idx_slot = self.local_slot(idx_var);
+                    let assoc_slot = self.local_slot(assoc_arr);
+                    let frame_slot = self.alloc_anon_local();
+                    self.local_get(stack_slot);
+                    self.local_set(frame_slot);
+                    self.emit_checked_load(frame_slot, 0);
+                    self.local_set(stack_slot);
+                    self.emit_checked_load(frame_slot, 16); // a0 = idx (标位)
+                    self.local_set(idx_slot);
+                    self.assigned.insert(stack.clone());
+                    self.assigned.insert(idx_var.clone());
+
+                    // When frame.kind != 0, truncate assoc_arr to (idx - 1) and push pair (a1, a2).
+                    self.emit_checked_load(frame_slot, 8);
+                    self.i64_const(0);
+                    self.op(0x52); // i64.ne
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    let trunc_slot = self.alloc_anon_local();
+                    let k_slot = self.alloc_anon_local();
+                    let v_slot = self.alloc_anon_local();
+                    self.local_get(idx_slot);
+                    self.i64_const(1);
+                    self.op(0x7d); // i64.sub
+                    self.local_set(trunc_slot);
+                    self.emit_checked_store(assoc_slot, 0, trunc_slot);
+                    self.emit_checked_load(frame_slot, 24); // a1 = param_id
+                    self.local_set(k_slot);
+                    self.emit_checked_load(frame_slot, 32); // a2 = branch_tag
+                    self.local_set(v_slot);
+                    let pair_slot = self.emit_pair_new(k_slot, v_slot);
+                    self.emit_array_push_slots(assoc_slot, pair_slot);
+                    self.op(0x0b); // end if
+                }
+                ExecStmt::ArrayPushStmt { arr, val, unique } => {
+                    let arr_slot = self.alloc_anon_local();
+                    let val_slot = self.alloc_anon_local();
+                    self.emit_expr(arr);
+                    self.local_set(arr_slot);
+                    self.emit_expr(val);
+                    self.local_set(val_slot);
+                    if *unique {
+                        self.emit_array_push_unique_slots(arr_slot, val_slot);
+                    } else {
+                        self.emit_array_push_slots(arr_slot, val_slot);
+                    }
+                }
+                ExecStmt::ValStackPop { stack, targets } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    let stack_slot = self.local_slot(stack);
+                    for t in targets {
+                        if t == "右形" || t == "左形" {
+                            self.local_types
+                                .insert(t.clone(), String::from("规整阶形"));
+                        }
+                        let ts = self.local_slot(t);
+                        self.emit_array_pop_slot(stack_slot);
+                        self.local_set(ts);
+                        self.assigned.insert(t.clone());
+                    }
+                }
+                ExecStmt::ValStackOpPush {
+                    stack,
+                    pops,
+                    result,
+                } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    let stack_slot = self.local_slot(stack);
+                    for p in pops {
+                        let ps = self.local_slot(p);
+                        self.emit_array_pop_slot(stack_slot);
+                        self.local_set(ps);
+                        self.assigned.insert(p.clone());
+                    }
+                    let res_slot = self.alloc_anon_local();
+                    self.emit_expr(result);
+                    self.local_set(res_slot);
+                    self.emit_array_push_slots(stack_slot, res_slot);
+                }
+                ExecStmt::AssocIncValAt { pairs, idx } => {
+                    let pairs_slot = self.alloc_anon_local();
+                    let idx_slot = self.alloc_anon_local();
+                    let pair_slot = self.alloc_anon_local();
+                    let new_val = self.alloc_anon_local();
+                    self.emit_expr(pairs);
+                    self.local_set(pairs_slot);
+                    self.emit_expr(idx);
+                    self.local_set(idx_slot);
+                    self.emit_array_get_slots(pairs_slot, idx_slot);
+                    self.local_set(pair_slot);
+                    self.emit_checked_load(pair_slot, 8);
+                    self.i64_const(1);
+                    self.op(0x7c);
+                    self.local_set(new_val);
+                    self.emit_checked_store(pair_slot, 8, new_val);
+                }
+                ExecStmt::AssocMaxMergeAt {
+                    dst_rec,
+                    dst_field_offset,
+                    src_pairs,
+                    idx,
+                } => {
+                    self.note_local_read(FallbackKind::Var, dst_rec);
+                    let dst_rec_slot = self.local_slot(dst_rec);
+                    let src_slot = self.alloc_anon_local();
+                    let idx_slot = self.alloc_anon_local();
+                    let b_pair = self.alloc_anon_local();
+                    let key_slot = self.alloc_anon_local();
+                    let b_val = self.alloc_anon_local();
+                    let dst_arr = self.alloc_anon_local();
+                    self.emit_expr(src_pairs);
+                    self.local_set(src_slot);
+                    self.emit_expr(idx);
+                    self.local_set(idx_slot);
+                    self.emit_array_get_slots(src_slot, idx_slot);
+                    self.local_set(b_pair);
+                    self.emit_checked_load(b_pair, 0);
+                    self.local_set(key_slot);
+                    self.emit_checked_load(b_pair, 8);
+                    self.local_set(b_val);
+
+                    self.emit_checked_load(dst_rec_slot, *dst_field_offset);
+                    self.local_set(dst_arr);
+                    self.local_get(dst_arr);
+                    self.i64_const(HEAP_BASE);
+                    self.op(0x53); // i64.lt_s
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    let fresh_arr = self.emit_array_new(4);
+                    self.local_get(fresh_arr);
+                    self.local_set(dst_arr);
+                    self.emit_checked_store(dst_rec_slot, *dst_field_offset, dst_arr);
+                    self.op(0x0b); // end if
+
+                    let len_slot = self.alloc_anon_local();
+                    let i_slot = self.alloc_anon_local();
+                    let found_slot = self.alloc_anon_local();
+                    let a_pair = self.alloc_anon_local();
+                    self.emit_checked_load(dst_arr, 0);
+                    self.local_set(len_slot);
+                    self.i64_const(0);
+                    self.local_set(i_slot);
+                    self.i64_const(0);
+                    self.local_set(found_slot);
+                    self.op(0x02); // block
+                    self.op(VOID_BLOCK);
+                    self.op(0x03); // loop
+                    self.op(VOID_BLOCK);
+                    self.local_get(i_slot);
+                    self.local_get(len_slot);
+                    self.op(0x59); // i64.ge_s
+                    self.op(0x0d); // br_if 1
+                    push_uleb(&mut self.code, 1);
+                    self.emit_array_get_slots(dst_arr, i_slot);
+                    self.local_set(a_pair);
+                    self.emit_checked_load(a_pair, 0);
+                    self.local_get(key_slot);
+                    self.op(0x51); // i64.eq
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.i64_const(1);
+                    self.local_set(found_slot);
+                    self.local_get(b_val);
+                    self.emit_checked_load(a_pair, 8);
+                    self.op(0x55); // i64.gt_s
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.emit_checked_store(a_pair, 8, b_val);
+                    self.op(0x0b); // end if
+                    self.op(0x0c); // br 2
+                    push_uleb(&mut self.code, 2);
+                    self.op(0x0b); // end if
+                    self.local_get(i_slot);
+                    self.i64_const(1);
+                    self.op(0x7c);
+                    self.local_set(i_slot);
+                    self.op(0x0c); // br 0
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end loop
+                    self.op(0x0b); // end block
+
+                    self.local_get(found_slot);
+                    self.op(0x50); // i64.eqz
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    let new_pair = self.emit_pair_new(key_slot, b_val);
+                    self.emit_array_push_slots(dst_arr, new_pair);
+                    self.op(0x0b); // end if
+                }
+                ExecStmt::AssocLookupAt {
+                    src_pairs,
+                    idx,
+                    target_pairs,
+                    lhs_val_var,
+                    rhs_val_var,
+                    missing_var,
+                } => {
+                    let src_slot = self.alloc_anon_local();
+                    let idx_slot = self.alloc_anon_local();
+                    let tgt_slot = self.alloc_anon_local();
+                    let a_pair = self.alloc_anon_local();
+                    let key_slot = self.alloc_anon_local();
+                    let lhs_slot = self.local_slot(lhs_val_var);
+                    let rhs_slot = self.local_slot(rhs_val_var);
+                    let miss_slot = self.local_slot(missing_var);
+                    self.emit_expr(src_pairs);
+                    self.local_set(src_slot);
+                    self.emit_expr(idx);
+                    self.local_set(idx_slot);
+                    self.emit_expr(target_pairs);
+                    self.local_set(tgt_slot);
+                    self.emit_array_get_slots(src_slot, idx_slot);
+                    self.local_set(a_pair);
+                    self.emit_checked_load(a_pair, 0);
+                    self.local_set(key_slot);
+                    self.emit_checked_load(a_pair, 8);
+                    self.local_set(lhs_slot);
+                    self.i64_const(0);
+                    self.local_set(rhs_slot);
+                    self.i64_const(1);
+                    self.local_set(miss_slot);
+
+                    let len_slot = self.alloc_anon_local();
+                    let i_slot = self.alloc_anon_local();
+                    let b_pair = self.alloc_anon_local();
+                    self.emit_checked_load(tgt_slot, 0);
+                    self.local_set(len_slot);
+                    self.i64_const(0);
+                    self.local_set(i_slot);
+                    self.op(0x02); // block
+                    self.op(VOID_BLOCK);
+                    self.op(0x03); // loop
+                    self.op(VOID_BLOCK);
+                    self.local_get(i_slot);
+                    self.local_get(len_slot);
+                    self.op(0x59); // i64.ge_s
+                    self.op(0x0d); // br_if 1
+                    push_uleb(&mut self.code, 1);
+                    self.emit_array_get_slots(tgt_slot, i_slot);
+                    self.local_set(b_pair);
+                    self.emit_checked_load(b_pair, 0);
+                    self.local_get(key_slot);
+                    self.op(0x51); // i64.eq
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.emit_checked_load(b_pair, 8);
+                    self.local_set(rhs_slot);
+                    self.i64_const(0);
+                    self.local_set(miss_slot);
+                    self.op(0x0c); // br 2
+                    push_uleb(&mut self.code, 2);
+                    self.op(0x0b); // end if
+                    self.local_get(i_slot);
+                    self.i64_const(1);
+                    self.op(0x7c);
+                    self.local_set(i_slot);
+                    self.op(0x0c); // br 0
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end loop
+                    self.op(0x0b); // end block
+
+                    self.assigned.insert(lhs_val_var.clone());
+                    self.assigned.insert(rhs_val_var.clone());
+                    self.assigned.insert(missing_var.clone());
+                }
+                ExecStmt::EvalParamBranchPush {
+                    val_stack,
+                    assign_map,
+                    param_id,
+                    zero_tag,
+                    pos_tag,
+                } => {
+                    self.note_local_read(FallbackKind::Var, val_stack);
+                    let stack_slot = self.local_slot(val_stack);
+                    let map_slot = self.alloc_anon_local();
+                    let pid_slot = self.alloc_anon_local();
+                    let found_tag = self.alloc_anon_local();
+                    let len_slot = self.alloc_anon_local();
+                    let i_slot = self.alloc_anon_local();
+                    let pair_slot = self.alloc_anon_local();
+                    self.emit_expr(assign_map);
+                    self.local_set(map_slot);
+                    self.emit_expr(param_id);
+                    self.local_set(pid_slot);
+                    self.i64_const(-1);
+                    self.local_set(found_tag);
+
+                    self.emit_checked_load(map_slot, 0);
+                    self.local_set(len_slot);
+                    self.i64_const(0);
+                    self.local_set(i_slot);
+                    self.op(0x02); // block
+                    self.op(VOID_BLOCK);
+                    self.op(0x03); // loop
+                    self.op(VOID_BLOCK);
+                    self.local_get(i_slot);
+                    self.local_get(len_slot);
+                    self.op(0x59); // i64.ge_s
+                    self.op(0x0d); // br_if 1
+                    push_uleb(&mut self.code, 1);
+                    self.emit_array_get_slots(map_slot, i_slot);
+                    self.local_set(pair_slot);
+                    self.emit_checked_load(pair_slot, 0);
+                    self.local_get(pid_slot);
+                    self.op(0x51); // i64.eq
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.emit_checked_load(pair_slot, 8);
+                    self.local_set(found_tag);
+                    self.op(0x0c); // br 2
+                    push_uleb(&mut self.code, 2);
+                    self.op(0x0b); // end if
+                    self.local_get(i_slot);
+                    self.i64_const(1);
+                    self.op(0x7c);
+                    self.local_set(i_slot);
+                    self.op(0x0c); // br 0
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end loop
+                    self.op(0x0b); // end block
+
+                    let zero_c = self.alloc_anon_local();
+                    let one_c = self.alloc_anon_local();
+                    let shape_slot = self.alloc_anon_local();
+                    self.i64_const(0);
+                    self.local_set(zero_c);
+                    self.i64_const(1);
+                    self.local_set(one_c);
+
+                    // Case 1: found_tag == zero_tag -> {常偏置: 0, 参偏置序阵: 0}
+                    self.local_get(found_tag);
+                    self.i64_const(*zero_tag);
+                    self.op(0x51); // i64.eq
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    let zshape = self.emit_norm_level_new(zero_c, zero_c);
+                    self.local_get(zshape);
+                    self.local_set(shape_slot);
+                    self.op(0x05); // else
+                    // Case 2: found_tag == pos_tag -> {常偏置: 1, 参偏置序阵: [(pid, 1)]}
+                    // Case 3: unassigned -> {常偏置: 0, 参偏置序阵: [(pid, 0)]}
+                    let off_slot = self.alloc_anon_local();
+                    self.local_get(found_tag);
+                    self.i64_const(*pos_tag);
+                    self.op(0x51); // i64.eq
+                    self.op(0x04); // if (result i64)
+                    self.op(TYPE_I64);
+                    self.i64_const(1);
+                    self.op(0x05); // else
+                    self.i64_const(0);
+                    self.op(0x0b); // end
+                    self.local_set(off_slot);
+                    let arr_p = self.emit_array_new(4);
+                    let kv = self.emit_pair_new(pid_slot, off_slot);
+                    self.emit_array_push_slots(arr_p, kv);
+                    let pshape = self.emit_norm_level_new(off_slot, arr_p);
+                    self.local_get(pshape);
+                    self.local_set(shape_slot);
+                    self.op(0x0b); // end outer if
+
+                    self.emit_array_push_slots(stack_slot, shape_slot);
+                }
+                ExecStmt::GuardPairShortCircuit {
+                    first_call,
+                    second_call,
+                } => {
+                    let r1 = self.alloc_anon_local();
+                    self.emit_expr(first_call);
+                    self.local_set(r1);
+                    self.local_get(r1);
+                    self.i64_const(1);
+                    self.op(0x52); // i64.ne
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.local_get(r1);
+                    self.op(0x0f); // return r1
+                    self.op(0x0b); // end if
+
+                    let r2 = self.alloc_anon_local();
+                    self.emit_expr(second_call);
+                    self.local_set(r2);
+                    self.local_get(r2);
+                    self.i64_const(1);
+                    self.op(0x52); // i64.ne
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.local_get(r2);
+                    self.op(0x0f); // return r2
+                    self.op(0x0b); // end if
+                }
+                ExecStmt::FiberPairStep { stack, left, right } => {
+                    self.note_local_read(FallbackKind::Var, stack);
+                    self.note_local_read(FallbackKind::Var, left);
+                    self.note_local_read(FallbackKind::Var, right);
+                    let stack_slot = self.local_slot(stack);
+                    let l_slot = self.local_slot(left);
+                    let r_slot = self.local_slot(right);
+                    let lt_slot = self.alloc_anon_local();
+                    let rt_slot = self.alloc_anon_local();
+                    let zero_slot = self.alloc_anon_local();
+                    self.i64_const(0);
+                    self.local_set(zero_slot);
+                    self.emit_load_tag(l_slot);
+                    self.local_set(lt_slot);
+                    self.emit_load_tag(r_slot);
+                    self.local_set(rt_slot);
+
+                    // 1. 异类: lt != rt -> return 0 (判否)
+                    self.local_get(lt_slot);
+                    self.local_get(rt_slot);
+                    self.op(0x52); // i64.ne
+                    self.op(0x04); // if (void)
+                    self.op(VOID_BLOCK);
+                    self.i64_const(0);
+                    self.op(0x0f); // return 0
+                    self.op(0x0b); // end if
+
+                    let tag_of = |name: &str| -> i64 {
+                        *self.tables.ctor_tags.get(name).unwrap_or(&-1)
+                    };
+                    let t_top = tag_of("顶纤");
+                    let t_cov = tag_of("覆粘纤");
+                    let t_wish = tag_of("愿许纤");
+                    let t_dom = tag_of("域属纤");
+                    let t_closed = tag_of("闭蕴纤");
+                    let t_quant = tag_of("量界纤");
+                    let t_write = tag_of("写隔纤");
+                    let t_all = tag_of("全合纤");
+                    let t_any = tag_of("任分纤");
+                    let t_ref = tag_of("细化纤");
+
+                    // 2. 同为顶纤 -> no-op (continues loop)
+                    self.local_get(lt_slot);
+                    self.i64_const(t_top);
+                    self.op(0x51);
+                    self.op(0x04); // if lt == 顶纤
+                    self.op(VOID_BLOCK);
+                    self.op(0x05); // else
+                    // 3. 1-field leaf (`覆粘纤` | `愿许纤`)
+                    self.local_get(lt_slot);
+                    self.i64_const(t_cov);
+                    self.op(0x51);
+                    self.local_get(lt_slot);
+                    self.i64_const(t_wish);
+                    self.op(0x51);
+                    self.op(0x72);
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    let f1_l = self.alloc_anon_local();
+                    let f1_r = self.alloc_anon_local();
+                    self.emit_checked_load(l_slot, 8);
+                    self.local_set(f1_l);
+                    self.emit_checked_load(r_slot, 8);
+                    self.local_set(f1_r);
+                    self.emit_str_eq_i32(f1_l, f1_r);
+                    self.op(0x45); // i32.eqz
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    self.i64_const(0);
+                    self.op(0x0f);
+                    self.op(0x0b);
+                    self.op(0x05); // else
+                    // 4. 2-field leaf (`域属纤` | `闭蕴纤` | `量界纤` | `写隔纤`)
+                    self.local_get(lt_slot);
+                    self.i64_const(t_dom);
+                    self.op(0x51);
+                    self.local_get(lt_slot);
+                    self.i64_const(t_closed);
+                    self.op(0x51);
+                    self.op(0x72);
+                    self.local_get(lt_slot);
+                    self.i64_const(t_quant);
+                    self.op(0x51);
+                    self.op(0x72);
+                    self.local_get(lt_slot);
+                    self.i64_const(t_write);
+                    self.op(0x51);
+                    self.op(0x72);
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    let s1_l = self.alloc_anon_local();
+                    let s1_r = self.alloc_anon_local();
+                    let s2_l = self.alloc_anon_local();
+                    let s2_r = self.alloc_anon_local();
+                    self.emit_checked_load(l_slot, 8);
+                    self.local_set(s1_l);
+                    self.emit_checked_load(r_slot, 8);
+                    self.local_set(s1_r);
+                    self.emit_checked_load(l_slot, 16);
+                    self.local_set(s2_l);
+                    self.emit_checked_load(r_slot, 16);
+                    self.local_set(s2_r);
+                    self.emit_str_eq_i32(s1_l, s1_r);
+                    self.emit_str_eq_i32(s2_l, s2_r);
+                    self.op(0x71); // i32.and
+                    self.op(0x45); // i32.eqz
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    self.i64_const(0);
+                    self.op(0x0f);
+                    self.op(0x0b);
+                    self.op(0x05); // else
+                    // 5. Array node (`全合纤` | `任分纤`)
+                    self.local_get(lt_slot);
+                    self.i64_const(t_all);
+                    self.op(0x51);
+                    self.local_get(lt_slot);
+                    self.i64_const(t_any);
+                    self.op(0x51);
+                    self.op(0x72);
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    let al = self.alloc_anon_local();
+                    let ar = self.alloc_anon_local();
+                    let ll = self.alloc_anon_local();
+                    let lr = self.alloc_anon_local();
+                    self.emit_checked_load(l_slot, 8);
+                    self.local_set(al);
+                    self.emit_checked_load(r_slot, 8);
+                    self.local_set(ar);
+                    self.emit_checked_load(al, 0);
+                    self.local_set(ll);
+                    self.emit_checked_load(ar, 0);
+                    self.local_set(lr);
+                    self.local_get(ll);
+                    self.local_get(lr);
+                    self.op(0x52); // ll != lr
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    self.i64_const(0);
+                    self.op(0x0f);
+                    self.op(0x0b);
+                    let k_idx = self.alloc_anon_local();
+                    let el_l = self.alloc_anon_local();
+                    let el_r = self.alloc_anon_local();
+                    self.local_get(ll);
+                    self.local_set(k_idx);
+                    self.op(0x02); // block
+                    self.op(VOID_BLOCK);
+                    self.op(0x03); // loop
+                    self.op(VOID_BLOCK);
+                    self.local_get(k_idx);
+                    self.i64_const(0);
+                    self.op(0x57); // <= 0
+                    self.op(0x0d);
+                    push_uleb(&mut self.code, 1);
+                    self.local_get(k_idx);
+                    self.i64_const(1);
+                    self.op(0x7d);
+                    self.local_set(k_idx);
+                    self.emit_array_get_slots(al, k_idx);
+                    self.local_set(el_l);
+                    self.emit_array_get_slots(ar, k_idx);
+                    self.local_set(el_r);
+                    let nf = self.emit_frame_new_slots(stack_slot, 0, el_l, el_r, zero_slot);
+                    self.local_get(nf);
+                    self.local_set(stack_slot);
+                    self.op(0x0c);
+                    push_uleb(&mut self.code, 0);
+                    self.op(0x0b); // end loop
+                    self.op(0x0b); // end block
+                    self.op(0x05); // else
+                    // 6. Refinement node (`细化纤`)
+                    self.local_get(lt_slot);
+                    self.i64_const(t_ref);
+                    self.op(0x51);
+                    self.op(0x04);
+                    self.op(VOID_BLOCK);
+                    let b_l = self.alloc_anon_local();
+                    let b_r = self.alloc_anon_local();
+                    let e_l = self.alloc_anon_local();
+                    let e_r = self.alloc_anon_local();
+                    self.emit_checked_load(l_slot, 8);
+                    self.local_set(b_l);
+                    self.emit_checked_load(r_slot, 8);
+                    self.local_set(b_r);
+                    self.emit_checked_load(l_slot, 16);
+                    self.local_set(e_l);
+                    self.emit_checked_load(r_slot, 16);
+                    self.local_set(e_r);
+                    let nf_e = self.emit_frame_new_slots(stack_slot, 0, e_l, e_r, zero_slot);
+                    self.local_get(nf_e);
+                    self.local_set(stack_slot);
+                    let nf_b = self.emit_frame_new_slots(stack_slot, 0, b_l, b_r, zero_slot);
+                    self.local_get(nf_b);
+                    self.local_set(stack_slot);
+                    self.op(0x05); // else: invalid constructor tag -> return 0 (判否)
+                    self.i64_const(0);
+                    self.op(0x0f);
+                    self.op(0x0b); // end 细化纤
+                    self.op(0x0b); // end 全合/任分
+                    self.op(0x0b); // end 2-field leaf
+                    self.op(0x0b); // end 1-field leaf
+                    self.op(0x0b); // end 顶纤
+                }
                 ExecStmt::Comment(_) | ExecStmt::NoOp(_) => {}
             }
         }
@@ -825,36 +2079,66 @@ impl<'a> FnCodeBuilder<'a> {
         let rest = &arms[1..];
         if let Some(cond) = &first.cond {
             self.emit_cond_i32(cond);
-        } else if let (Some(slot), Some(tag_name)) = (subj_slot, &first.match_tag) {
-            let tag_val = match tag_name.as_str() {
-                "然" | "通" | "全等" => 1,
-                "否" => 0,
-                "缺" => -1,
-                other => match self.tables.ctor_tags.get(other) {
-                    Some(&tag) => tag,
-                    None => {
-                        self.fallbacks.push(FallbackRead {
-                            kind: FallbackKind::MatchTag,
-                            text: other.to_string(),
-                            fresh_slot: false,
-                        });
-                        0
+        } else if let Some(slot) = subj_slot {
+            if !first.match_tags.is_empty() {
+                let tag_slot = self.alloc_anon_local();
+                self.emit_load_tag(slot);
+                self.local_set(tag_slot);
+                for (k, tname) in first.match_tags.iter().enumerate() {
+                    let tval = match tname.as_str() {
+                        "访帧" => 1,
+                        "建继帧" => 2,
+                        "建大帧" => 3,
+                        "建极帧" => 4,
+                        "然" | "通" | "判然" | "全等" => 1,
+                        "否" | "判否" => 0,
+                        "缺" => -1,
+                        other => match self.tables.ctor_tags.get(other) {
+                            Some(&tag) => tag,
+                            None => {
+                                self.fallbacks.push(FallbackRead {
+                                    kind: FallbackKind::MatchTag,
+                                    text: other.to_string(),
+                                    fresh_slot: false,
+                                });
+                                0
+                            }
+                        },
+                    };
+                    self.local_get(tag_slot);
+                    self.i64_const(tval);
+                    self.op(0x51); // i64.eq -> i32
+                    if k > 0 {
+                        self.op(0x72); // i32.or -> i32
                     }
-                },
-            };
-            self.emit_addr_in_bounds(slot, HEAP_BASE, 8);
-            self.op(0x04); // if (result i64)
-            self.op(TYPE_I64);
-            self.local_get(slot);
-            self.op(0xa7); // i32.wrap_i64
-            self.op(0x29); // i64.load tag at offset 0
-            push_uleb(&mut self.code, 0);
-            push_uleb(&mut self.code, 0);
-            self.op(0x05); // else
-            self.local_get(slot);
-            self.op(0x0b); // end
-            self.i64_const(tag_val);
-            self.op(0x51); // i64.eq -> i32
+                }
+            } else if let Some(tag_name) = &first.match_tag {
+                let tag_val = match tag_name.as_str() {
+                    "访帧" => 1,
+                    "建继帧" => 2,
+                    "建大帧" => 3,
+                    "建极帧" => 4,
+                    "然" | "通" | "判然" | "全等" => 1,
+                    "否" | "判否" => 0,
+                    "缺" => -1,
+                    other => match self.tables.ctor_tags.get(other) {
+                        Some(&tag) => tag,
+                        None => {
+                            self.fallbacks.push(FallbackRead {
+                                kind: FallbackKind::MatchTag,
+                                text: other.to_string(),
+                                fresh_slot: false,
+                            });
+                            0
+                        }
+                    },
+                };
+                self.emit_load_tag(slot);
+                self.i64_const(tag_val);
+                self.op(0x51); // i64.eq -> i32
+            } else {
+                self.i32_const(1);
+            }
         } else {
             if let (None, Some(tag_name)) = (subj_slot, &first.match_tag) {
                 self.fallbacks.push(FallbackRead {
@@ -867,11 +2151,13 @@ impl<'a> FnCodeBuilder<'a> {
         }
         self.op(0x04); // if (void)
         self.op(VOID_BLOCK);
+        self.block_depth += 1;
         self.emit_stmts(&first.body);
         if !rest.is_empty() {
             self.op(0x05); // else
             self.emit_branch_arms(subj_slot, rest);
         }
+        self.block_depth -= 1;
         self.op(0x0b); // end
     }
 

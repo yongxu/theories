@@ -270,7 +270,7 @@
         "narrowed": 1,
         "resolved": 1
       },
-      "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。"
+      "status_note": "status 刷新于 13dacad3d7：仅 DE-06（R1）与 DE-28（R3）经逐卡复核改判；其余 31 张未逐卡复核即保持 standing（红线仍立，非“已证无进展”）。0021139ae2 之上 Round 2B 仅刷新 DE-28 的收窄幅度（458→434→368，仍为 narrowed）。"
     }
   },
   "summary": {
@@ -8039,7 +8039,7 @@
       "grade": "D",
       "action": "freeze_retire",
       "location": "HEAD:wen/spec/exec_noop_ledger.json",
-      "metrics": "16 文件 219 例程 (76 含丢弃, 95 含丢弃或回落); 458/4,013 子句丢弃 (11.41%), 563 次回落（其中 477 次为变量/字段静默读 0，其余 86 次为标签比较等其他回落类别）; wen4-kernel 丢弃 284/760 (37.37%)；R3 后 13dacad3d7 台账：434/4,015 (≈10.81%)，556 次回落（其中 470 次为变量/字段静默读 0，其余 86 次为标签比较等其他回落类别）",
+      "metrics": "16 文件 219 例程 (76 含丢弃, 95 含丢弃或回落); 458/4,013 子句丢弃 (11.41%), 563 次回落（其中 477 次为变量/字段静默读 0，其余 86 次为标签比较等其他回落类别）; wen4-kernel 丢弃 284/760 (37.37%)；R3 后 13dacad3d7 台账：434/4,015 (≈10.81%)，556 次回落（其中 470 次为变量/字段静默读 0，其余 86 次为标签比较等其他回落类别），wen4-kernel 260/762 (34.12%)；Round 2B 后（基线 0021139ae2 之上）台账：368/4,016 (≈9.16%)，482 次回落（其中 408 次为变量/字段静默读 0，其余 74 次为其他回落类别），wen4-kernel 194/763 (25.43%)，wen4-compiler 174/3,230 未变",
       "what_it_did": "Dec 10 曾宣称达成 `stage1 == stage2 == stage3` 自举不动点；Dec 11 自审台账 `exec_noop_ledger.json`（`6aabf8bf4d`）查明执行编译器把 458 条子句静默编为 `NoOp` 或直接跳过，并产生 563 次回落（其中 477 次为变量/字段静默读 `0`，其余 86 次为标签比较等其他回落类别）——其中 `wen4-kernel` 竟有 37.37% 的子句蒸发（如 `核层阶.wen4` 21 句丢 16 句、`编句法.wen4` 22 句丢 19 句）。",
       "value_verdict": "D 级“伪自举”陷阱：当编译器静默吞掉无法解析的语句时，两代产物二进制一致只说明同样吞掉了代码，不证明语义忠实。严禁在清除 458 条静默丢弃前宣称 Wen 4.0 已完整自举。",
       "lenses": [
@@ -8052,10 +8052,10 @@
         "HEAD:history/explorations/direction-review-20261216/ALIGNMENT-REVIEW-2026-12-14.zh.md:107"
       ],
       "status": "narrowed",
-      "status_as_of": "13dacad3d7",
-      "status_detail": "458→434",
-      "resolved_by": "R3/L3: wen/spec/exec_noop_ledger.json",
-      "status_note": "已收窄、未清零：R3 后台账丢弃子句 458→434（现为 434/4,015 ≈ 10.81%，563→556 次回落；历史 563 次中 477 次为变量/字段静默读 0 + 86 次其他回落，R3 后 556 次中 470 次为变量/字段静默读 0，其余 86 次为标签比较等其他回落类别），仍有 `wen4-kernel` 丢弃与未形式化积压；“三阶段自举不动点即语义忠实”的红线不变，仍须清除剩余丢弃并核对 `statement_fidelity_ledger.json` 后方可宣称完整自举。",
+      "status_as_of": "0021139ae2+R2B",
+      "status_detail": "458→434→368",
+      "resolved_by": "R3/L3 + Round 2B: wen/spec/exec_noop_ledger.json",
+      "status_note": "已收窄、未清零：台账丢弃子句 458→434（R3，13dacad3d7：434/4,015 ≈ 10.81%，563→556 次回落；历史 563 次中 477 次为变量/字段静默读 0 + 86 次其他回落，R3 后 556 次中 470 次为变量/字段静默读 0 + 86 次其他回落）→368（Round 2B，基线 0021139ae2 之上：368/4,016 ≈ 9.16%，556→482 次回落，其中 408 次为变量/字段静默读 0 + 74 次其他回落；wen4-kernel 260/762 ≈ 34.12% → 194/763 ≈ 25.43%，核层阶.wen4 13 例程中 12 例程零丢弃零回落，含实跑的 判阶不逾 L125；wen4-compiler 174/3,230 未变，stage1 == stage2 == stage3 逐位一致）。仍有 wen4-kernel 25.43% 丢弃、wen4-compiler 174 句丢弃与未形式化积压；“三阶段自举不动点即语义忠实”的红线不变，仍须清除剩余丢弃并核对 `statement_fidelity_ledger.json` 后方可宣称完整自举。",
       "source_section": "dead_ends",
       "location_bucket": "HEAD",
       "git_command": "",

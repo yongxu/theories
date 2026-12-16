@@ -1,16 +1,18 @@
 //! Live WASM32 behavioral trace tests and self-contained compiler bootstrap checks.
 //!
 //! 1. **Live 6-file `wen4-kernel/` behavioral witnesses**
-//!    (`kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm`): executes the
+//!    (`kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm` and
+//!    `kernel_universe_algebra_and_fiber_tightening_execute_live_in_wasm`): executes the
 //!    unmodified 6-file `wen/wen4-kernel/` WASM freshly compiled from source in Node:
-//!    - `核层阶.wen4:22` (`核阶参作用域`): visit-budget enforcement (`已用遍数 0 -> 3` + `遍访逾限错`)
-//!    - `核施域.wen4::判纤式收紧内层`: depth short-circuit (`深度逾限错`) and visit-budget enforcement (`0 -> 4` + `遍访逾限错`)
+//!    - `核层阶.wen4`: full universe-level algebra (`核阶参作用域`, `阶参代换`, `采阶参集`, `采右阶极参`,
+//!      `规整阶继`, `规整阶大`, `规整阶不逾`, `枝上求规整阶`, `判阶不逾` L125 live, `判阶相等`, `判阶常零`, `判阶可零`)
+//!    - `核施域.wen4`: explicit-stack fiber tree budget check (`验纤树深度与遍访`), structural UTF-8
+//!      equality (`判纤式逐字相等`), constructive tightening (`判纤式收紧` / `判纤式收紧内层`), and
+//!      scope-header target matching (`核施域头吻合目标`)
 //!    - `核项归约.wen4` (`弱首正规归约`, `推项之型`): step-budget enforcement (`已用步数 0 -> 1 -> 2` + `步数逾限错`)
 //! 2. **Controlled isolated micro-repro** (`isolated_micro_repro_qiu_binding_and_budget_guard_lowering_ab`):
 //!    synthetic `核常偏序` / `建阶形` A/B test isolating the `求…为…` binding + `扣遍访数/若败即返`
-//!    lowering pattern. Real `核层阶.wen4:117-128` `判阶不逾` (L125) is NOT executed live because
-//!    upstream `采右阶极参` (`核层阶.wen4:62-73`) still has dropped stack operations tracked in
-//!    `wen/spec/exec_noop_ledger.json`.
+//!    lowering pattern against a dropped-clause baseline.
 //! 3. **Clean-checkout self-contained compiler fixed-point verification**
 //!    (`compiler_stage1_wasm_stays_byte_identical_to_bootstrap_fixed_point`): compiles the 6
 //!    git-tracked `wen/wen4-compiler/` sources deterministically, audits zero-import/zero-float
@@ -117,34 +119,20 @@ fn kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm() {
         "核阶参作用域 must execute 若败即返遍访逾限错"
     );
 
-    // Lowering-only diagnostic check for `核层阶.wen4:117-128` (`判阶不逾`): the recovered
-    // `扣阶枝数`/`施采右阶极参`/`求甲形`/`求乙形` clauses are no longer NoOp, and `甲形`/`乙形`
-    // no longer emit zero-fallback reads. Real `判阶不逾` L125 is NOT invoked live below because
-    // upstream `采右阶极参` (`核层阶.wen4:62-73`) still has dropped stack ops in
-    // `wen/spec/exec_noop_ledger.json` (blocking end-to-end live L125 execution).
+    // Diagnostic check for `核层阶.wen4:117-128` (`判阶不逾`): strict-clean (zero NoOp, zero skipped,
+    // zero fallbacks), with live end-to-end L125 execution verified below and in
+    // `kernel_universe_algebra_and_fiber_tightening_execute_live_in_wasm`.
     let leq_diag = diags
         .routines
         .iter()
         .find(|r| r.name == "判阶不逾")
         .expect("判阶不逾");
-    for recovered in [
-        "扣阶枝数以算",
-        "施采右阶极参以甲阶、枝参序阵与算",
-        "施采右阶极参以乙阶、枝参序阵与算",
-        "求甲形为枝上求规整阶以甲阶、枝赋表与算",
-        "求乙形为枝上求规整阶以乙阶、枝赋表与算",
-    ] {
-        assert!(
-            !leq_diag.noop_clauses.iter().any(|c| c == recovered),
-            "判阶不逾 must no longer drop `{recovered}`"
-        );
-    }
     assert!(
-        !leq_diag
-            .fallbacks
-            .iter()
-            .any(|f| f.text == "甲形" || f.text == "乙形"),
-        "判阶不逾 must bind 甲形/乙形 via 求…为… instead of zero fallback reads"
+        leq_diag.is_clean(),
+        "判阶不逾 must be 100% clean (got noop={:?}, skipped={:?}, fallbacks={:?})",
+        leq_diag.noop_clauses,
+        leq_diag.skipped_clauses,
+        leq_diag.fallbacks
     );
 
     let tight_diag = diags
@@ -206,38 +194,64 @@ fn kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm() {
         assert.notEqual(errStep, 1n);
         assert.equal(new Set([errDepth, errVisit, errStep]).size, 3);
 
-        // (A) 核层阶.wen4::核阶参作用域 — previously dropped `扣遍访数以算` and `若败即返遍访逾限错`!
-        // With maxVisit=3, the loop now charges 已用遍数 0 -> 1 -> 2 -> 3 and terminates with 遍访逾限错.
+        // Heap allocator above our manual scratch area (scratch = 1 MiB, cells = 1.5 MiB) for ADT inputs.
+        let scratchTop = 1572864n;
+        function allocWords(words) {
+          const ptr = scratchTop;
+          const base = Number(ptr) / 8;
+          for (let i = 0; i < words.length; i++) {
+            mem64[base + i] = BigInt(words[i]);
+          }
+          scratchTop += BigInt(words.length * 8);
+          return ptr;
+        }
+        // Probe canonical tags from exported 0-arg/constructor helpers:
+        // 宇宙阶 tags follow 核格壁(25 ctors: 10..34) + 核施域(13 ctors: 35..47) -> 阶零=48, 阶继=49, 阶大=50, 阶极=51, 阶参=52.
+        // Verify dynamically using 顶施域头 (field 0 = 顶纤 = 35)!
+        const topHdr = ex['顶施域头']();
+        const tagDingQian = mem64[Number(topHdr) / 8];
+        const tagXiHuaQian = tagDingQian + 9n; // 顶纤(+0)..细化纤(+9)
+        const tagYuanXuQian = tagDingQian + 6n;
+        const tagJieLing = tagDingQian + 13n; // 10 ctors in 条件纤维式 + 3 in 施域判果 = +13
+        const tagJieJi = tagJieLing + 1n;
+        const tagJieDa = tagJieLing + 2n;
+
+        // (A) 核层阶.wen4::核阶参作用域 — on a 4-node universe tree `阶大(阶继(阶零), 阶继(阶零))`
+        //     with maxVisit=3, charges 已用遍数 0 -> 1 -> 2 -> 3 and terminates with 遍访逾限错.
+        const uSucc0 = allocWords([tagJieJi, tagJieLing]);
+        const uFourNodes = allocWords([tagJieDa, uSucc0, uSucc0]);
         const scopeBudget = 1048704n;
         writeBudget(scopeBudget, { maxStep: 10, usedStep: 0, maxVisit: 3, usedVisit: 0, maxBranch: 10, usedBranch: 0, maxDepth: 10 });
-        const scopeRes = ex['核阶参作用域'](0n, 0n, scopeBudget);
+        const scopeRes = ex['核阶参作用域'](uFourNodes, 0n, scopeBudget);
         assert.equal(scopeRes, errVisit, '核阶参作用域 must terminate with 遍访逾限错 when visit budget is exhausted');
         assert.equal(readField(scopeBudget, 3), 3n, '核阶参作用域 must mutate 算之已用遍数 from 0 to 3');
 
-        // (B) 核施域.wen4::判纤式收紧内层 — previously dropped both `核深度界以算与现深` and `扣遍访数以算`
-        //     and read undefined zeroed local `败`, ignoring depth limits and looping forever inside
-        //     `判纤式逐字相等` because visit-budget exhaustion was never checked!
+        // (B) 核施域.wen4::判纤式收紧内层 — depth limit + visit-budget enforcement across 判纤式逐字相等.
+        const fLeafA = allocWords([tagYuanXuQian, 101n]);
+        const fLeafB = allocWords([tagYuanXuQian, 102n]);
+        const fSub = allocWords([tagXiHuaQian, fLeafA, fLeafB]);
+        const fFourNodes = allocWords([tagXiHuaQian, fSub, fLeafA]);
         const tightBudget = 1048832n;
         writeBudget(tightBudget, { maxStep: 10, usedStep: 0, maxVisit: 4, usedVisit: 0, maxBranch: 10, usedBranch: 0, maxDepth: 5 });
 
         // Depth overflow: 现深=6 > 最大深度=5 -> must return 判误(深度逾限错) and NOT charge 已用遍数.
-        const depthRes = ex['判纤式收紧内层'](0n, 0n, 6n, tightBudget);
+        const depthRes = ex['判纤式收紧内层'](fFourNodes, fFourNodes, 6n, tightBudget);
         assert.ok(depthRes >= 4096n, 'expected heap-allocated 判误(深度逾限错) ADT cell');
         const panWuTag = mem64[Number(depthRes) / 8];
         assert.equal(mem64[Number(depthRes) / 8 + 1], errDepth, 'payload must be 深度逾限错');
         assert.equal(readField(tightBudget, 3), 0n, 'depth short-circuit must happen before 扣遍访数');
 
         // Within depth (现深=2 <= 5, maxVisit=4): charges 已用遍数 0 -> 1 in 判纤式收紧内层:57,
-        // enters 判纤式逐字相等:45 which charges 1 -> 2 -> 3 -> 4, then terminates with 判误(遍访逾限错)
-        // and propagates it back through `或属判误，返同果`!
-        const visitRes = ex['判纤式收紧内层'](0n, 0n, 2n, tightBudget);
+        // enters 判纤式逐字相等:45 on the 4-node 细化纤 tree which charges 1 -> 2 -> 3 -> 4,
+        // then terminates with 判误(遍访逾限错) and propagates it back through `或属判误，返同果`!
+        const visitRes = ex['判纤式收紧内层'](fFourNodes, fFourNodes, 2n, tightBudget);
         assert.ok(visitRes >= 4096n, 'must return heap-allocated 判误(遍访逾限错)');
         assert.equal(mem64[Number(visitRes) / 8], panWuTag);
         assert.equal(mem64[Number(visitRes) / 8 + 1], errVisit, 'payload must be 遍访逾限错');
         assert.equal(readField(tightBudget, 3), 4n, 'must charge 算之已用遍数 up to 最大遍数 = 4');
 
         // Subsequent call on already-exhausted budget fails immediately at 判纤式收紧内层:57 without overflowing 已用遍数.
-        const visitRes2 = ex['判纤式收紧内层'](0n, 0n, 2n, tightBudget);
+        const visitRes2 = ex['判纤式收紧内层'](fFourNodes, fFourNodes, 2n, tightBudget);
         assert.equal(mem64[Number(visitRes2) / 8], panWuTag);
         assert.equal(mem64[Number(visitRes2) / 8 + 1], errVisit);
         assert.equal(readField(tightBudget, 3), 4n);
@@ -260,6 +274,343 @@ fn kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm() {
         assert.equal(readField(inferBudget, 1), 1n, '推项之型 call 1 must charge 已用步数 = 1');
         ex['推项之型'](0n, 0n, 0n, 0n, inferBudget);
         assert.equal(readField(inferBudget, 1), 2n, '推项之型 call 2 must charge 已用步数 = 2');
+        "#,
+    );
+}
+
+#[test]
+fn kernel_universe_algebra_and_fiber_tightening_execute_live_in_wasm() {
+    let loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
+    let refs: Vec<(&str, &str)> = loaded
+        .iter()
+        .map(|(n, s)| (n.as_str(), s.as_str()))
+        .collect();
+    let (art, diags) =
+        compile_wen4_to_wasm_with_diagnostics(&refs).expect("compile wen4-kernel with diagnostics");
+    verify_zero_import_zero_float(&art.wasm_bytes)
+        .expect("wen4-kernel wasm must satisfy zero-import & zero-float gate");
+
+    // 1. Structural diagnostic proof: all 12 universe-level routines in `核层阶.wen4` plus
+    //    `验纤树深度与遍访`, `判纤式逐字相等`, `判纤式收紧`, and `核施域头吻合目标` in `核施域.wen4`
+    //    compile with ZERO dropped clauses (`noop` / `skipped`) and ZERO fallback reads!
+    for clean_name in [
+        "核阶参作用域",
+        "阶参代换",
+        "采阶参集",
+        "采右阶极参",
+        "规整阶继",
+        "规整阶大",
+        "规整阶不逾",
+        "枝上求规整阶",
+        "判阶不逾",
+        "判阶相等",
+        "判阶常零",
+        "判阶可零",
+        "验纤树深度与遍访",
+        "判纤式逐字相等",
+        "判纤式收紧",
+        "核施域头吻合目标",
+    ] {
+        let r = diags
+            .routines
+            .iter()
+            .find(|r| r.name == clean_name)
+            .unwrap_or_else(|| panic!("missing routine {clean_name}"));
+        assert!(
+            r.is_clean(),
+            "{clean_name} must have 0 drops & 0 fallbacks, got noop={:?}, skipped={:?}, fallbacks={:?}",
+            r.noop_clauses,
+            r.skipped_clauses,
+            r.fallbacks
+        );
+    }
+    let tight_inner = diags
+        .routines
+        .iter()
+        .find(|r| r.name == "判纤式收紧内层")
+        .expect("判纤式收紧内层");
+    assert!(
+        tight_inner.fallbacks.is_empty() && tight_inner.skipped_clauses.is_empty(),
+        "判纤式收紧内层 must have 0 fallbacks and 0 skipped clauses, got {:?}",
+        tight_inner
+    );
+
+    // 2. End-to-end live WASM32 behavioral trace exercising both happy-path AND boundary/failure-path
+    //    execution across every newly lowered routine in `核层阶.wen4` and `核施域.wen4`.
+    run_node_with_wasm(
+        "wen4_kernel_universe_and_fiber_live",
+        &art.wasm_bytes,
+        r#"
+        const assert = require('node:assert/strict');
+        const fs = require('node:fs');
+        const mod = new WebAssembly.Module(fs.readFileSync(process.argv[1]));
+        const ex = new WebAssembly.Instance(mod, {}).exports;
+        const enc = new TextEncoder();
+
+        // Use a dedicated high region (2 MiB .. 3.5 MiB) for test fixtures so WASM bump allocations
+        // starting at HEAP_BASE = 4096 never collide with test fixtures.
+        let cursor = 2097152;
+        function mem64() { return new BigInt64Array(ex.memory.buffer); }
+        function mem8() { return new Uint8Array(ex.memory.buffer); }
+
+        function allocWords(words) {
+          const ptr = cursor;
+          const m = mem64();
+          const base = ptr / 8;
+          for (let i = 0; i < words.length; i++) {
+            m[base + i] = BigInt(words[i]);
+          }
+          cursor += words.length * 8;
+          return BigInt(ptr);
+        }
+
+        function allocArray(elems) {
+          const cap = Math.max(elems.length, 4);
+          const dataPtr = allocWords(
+            elems.concat(Array(cap - elems.length).fill(0n))
+          );
+          return allocWords([BigInt(elems.length), BigInt(cap), dataPtr]);
+        }
+
+        function readArray(arrPtr) {
+          const m = mem64();
+          const base = Number(arrPtr) / 8;
+          const len = Number(m[base]);
+          const dataBase = Number(m[base + 2]) / 8;
+          const out = [];
+          for (let i = 0; i < len; i++) out.push(m[dataBase + i]);
+          return out;
+        }
+
+        // Allocate a fresh `[len, data_ptr]` UTF-8 string slice at a distinct linear-memory address.
+        function allocStr(s) {
+          const bytes = enc.encode(s);
+          const dataPtr = cursor;
+          mem8().set(bytes, dataPtr);
+          cursor += Math.ceil(Math.max(bytes.length, 1) / 8) * 8;
+          return allocWords([BigInt(bytes.length), BigInt(dataPtr)]);
+        }
+
+        function freshBudget({ maxStep = 64, maxVisit = 256, maxBranch = 64, maxDepth = 32 } = {}) {
+          return allocWords([maxStep, 0, maxVisit, 0, maxBranch, 0, maxDepth]);
+        }
+        function budgetUsedVisit(b) { return mem64()[Number(b) / 8 + 3]; }
+        function budgetUsedBranch(b) { return mem64()[Number(b) / 8 + 5]; }
+
+        // Probe canonical constructor tags from exported routines (zero hardcoded magic numbers):
+        const probeB = freshBudget({ maxStep: 0, maxVisit: 0, maxBranch: 0, maxDepth: 0 });
+        const errDepth = ex['核深度界'](probeB, 1n);
+        const errVisit = ex['扣遍访数'](probeB);
+
+        const topHdr = ex['顶施域头']();
+        const tagDingQian = mem64()[Number(topHdr) / 8];
+        // `条件纤维式` constructor sequence in `核施域.wen4:3-13`:
+        const tagYuShu = tagDingQian + 1n;
+        const tagBiYun = tagDingQian + 2n;
+        const tagFuZhan = tagDingQian + 5n;
+        const tagYuanXu = tagDingQian + 6n;
+        const tagQuanHe = tagDingQian + 7n;
+        const tagRenFen = tagDingQian + 8n;
+        const tagXiHua = tagDingQian + 9n;
+        // `施域判果` (`判然`, `判否`, `判误`) = +10, +11, +12; then `宇宙阶` (`核层阶.wen4:3-8`):
+        const tagPanWu = tagDingQian + 12n;
+        const tagJieLing = tagDingQian + 13n;
+        const tagJieJi = tagJieLing + 1n;
+        const tagJieDa = tagJieLing + 2n;
+        const tagJieJiMax = tagJieLing + 3n; // 阶极 (imax)
+        const tagJieCan = tagJieLing + 4n;   // 阶参
+
+        const U0 = () => tagJieLing;
+        const USucc = (x) => allocWords([tagJieJi, x]);
+        const UMax = (a, b) => allocWords([tagJieDa, a, b]);
+        const UIMax = (a, b) => allocWords([tagJieJiMax, a, b]);
+        const UParam = (id) => allocWords([tagJieCan, BigInt(id)]);
+        const U1 = USucc(U0());
+        const U2 = USucc(U1);
+
+        // =========================================================================
+        // PART 1: `核层阶.wen4::核阶参作用域` & `阶参代换` (happy + boundary/failure)
+        // =========================================================================
+        const uTree = UMax(USucc(UParam(0)), UIMax(U0(), UParam(1))); // 6 nodes, params {0, 1}
+
+        // Happy path: 阶参量 = 2 accepts uTree and charges exact 6 node visits.
+        const bScopeOk = freshBudget({ maxVisit: 20, maxDepth: 10 });
+        assert.equal(ex['核阶参作用域'](uTree, 2n, bScopeOk), 1n);
+        assert.equal(budgetUsedVisit(bScopeOk), 6n);
+
+        // Failure path 1 (out-of-bounds parameter): 阶参量 = 1 rejects u_1 with 阶参越界错.
+        const bScopeOob = freshBudget({ maxVisit: 20, maxDepth: 10 });
+        const errParamOob = ex['核阶参作用域'](uTree, 1n, bScopeOob);
+        assert.notEqual(errParamOob, 1n);
+        assert.notEqual(errParamOob, errDepth);
+        assert.notEqual(errParamOob, errVisit);
+
+        // Failure path 2 (depth bound): uTree has depth 2 -> maxDepth = 1 fails with 深度逾限错.
+        const bScopeDepth = freshBudget({ maxVisit: 20, maxDepth: 1 });
+        assert.equal(ex['核阶参作用域'](uTree, 2n, bScopeDepth), errDepth);
+
+        // `阶参代换`: substitute [u_0 ↦ 1, u_1 ↦ u_2] into max(u_0, imax(u_0, u_1)).
+        const substArr2 = allocArray([U1, UParam(2)]);
+        const uBeforeSubst = UMax(UParam(0), UIMax(UParam(0), UParam(1)));
+        const bSubstOk = freshBudget();
+        const uSubstituted = ex['阶参代换'](uBeforeSubst, substArr2, bSubstOk);
+        // Under Lean 4 universe algebra, max(1, imax(1, u_2)) == max(1, u_2)!
+        assert.equal(
+          ex['判阶相等'](uSubstituted, UMax(U1, UParam(2)), freshBudget()),
+          1n,
+          '阶参代换 result max(1, imax(1, u_2)) must be algebraically equal to max(1, u_2)'
+        );
+
+        // `阶参代换` failure paths: out-of-bounds parameter u_1 on 1-element array, depth overflow, visit overflow.
+        const substArr1 = allocArray([U1]);
+        assert.equal(ex['阶参代换'](uBeforeSubst, substArr1, freshBudget()), errParamOob);
+        assert.equal(ex['阶参代换'](uBeforeSubst, substArr2, freshBudget({ maxDepth: 1 })), errDepth);
+        assert.equal(ex['阶参代换'](uBeforeSubst, substArr2, freshBudget({ maxVisit: 2 })), errVisit);
+
+        // =========================================================================
+        // PART 2: `核层阶.wen4::采阶参集`, `采右阶极参`, `判阶不逾` (REAL LIVE L125!),
+        //         `判阶相等`, `判阶常零`, `判阶可零` (happy + boundary/failure)
+        // =========================================================================
+        // `采阶参集` vs `采右阶极参`: in `imax(u_0, max(u_1, u_0))`, `采阶参集` collects [0, 1] deduplicated,
+        // while `采右阶极参` collects ONLY rhs-of-imax parameters [1, 0] (and for `max(u_0, u_1)` collects []!).
+        const allParams = allocArray([]);
+        ex['采阶参集'](UIMax(UParam(0), UMax(UParam(1), UParam(0))), allParams, freshBudget());
+        assert.deepEqual(readArray(allParams).sort(), [0n, 1n]);
+
+        const noImaxParams = allocArray([]);
+        ex['采右阶极参'](UMax(UParam(0), USucc(UParam(1))), noImaxParams, freshBudget());
+        assert.deepEqual(readArray(noImaxParams), []);
+
+        const rhsImaxParams = allocArray([]);
+        ex['采右阶极参'](UIMax(UParam(2), UParam(0)), rhsImaxParams, freshBudget());
+        assert.deepEqual(readArray(rhsImaxParams), [0n], '采右阶极参 must collect ONLY parameters in the RHS of 阶极');
+        assert.equal(ex['采右阶极参'](UIMax(UParam(2), UParam(0)), allocArray([]), freshBudget({ maxDepth: 0 })), errDepth);
+
+        // Live L125 (`判阶不逾`) happy paths:
+        // (1) u_0 <= succ(u_0) -> 1n (然), 0 imax params -> charges 2^0 = 1 branch at L125!
+        const bLeq1 = freshBudget();
+        assert.equal(ex['判阶不逾'](UParam(0), USucc(UParam(0)), bLeq1), 1n);
+        assert.equal(budgetUsedBranch(bLeq1), 1n);
+
+        // (2) Lean 4 imax identity `imax(1, u) == u`:
+        //     - u = 0 branch: imax(1, 0) = 0 <= 0 and 0 <= 0
+        //     - u > 0 branch (`参取正` has min offset 1!): imax(1, u) = max(1, u) = u <= u and u <= u
+        //     Charges 2^1 = 2 branches in `判阶不逾` L125!
+        const bImax1 = freshBudget();
+        assert.equal(ex['判阶不逾'](UIMax(U1, UParam(0)), UParam(0), bImax1), 1n);
+        assert.equal(budgetUsedBranch(bImax1), 2n, 'L125 must charge 2^1 = 2 branches for 1 imax parameter');
+        assert.equal(ex['判阶相等'](UIMax(U1, UParam(0)), UParam(0), freshBudget()), 1n);
+
+        // (3a) `imax(u_0, u_1) <= max(u_0, u_1)` -> 1n, charging ONLY 2^1 = 2 branches (not 4!)
+        //      because `采右阶极参` collects ONLY RHS-of-imax parameter `u_1`, skipping LHS `u_0`!
+        const bImaxRhsOnly = freshBudget();
+        assert.equal(
+          ex['判阶不逾'](UIMax(UParam(0), UParam(1)), UMax(UParam(0), UParam(1)), bImaxRhsOnly),
+          1n
+        );
+        assert.equal(budgetUsedBranch(bImaxRhsOnly), 2n, '采右阶极参 optimization must branch only on RHS u_1 (2^1 = 2)');
+
+        // (3b) 2-parameter RHS-of-imax law `max(imax(1, u_0), imax(1, u_1)) <= max(u_0, u_1)` -> 1n,
+        //      charging 2^2 = 4 branches at L125!
+        const bImax2 = freshBudget();
+        assert.equal(
+          ex['判阶不逾'](
+            UMax(UIMax(U1, UParam(0)), UIMax(U1, UParam(1))),
+            UMax(UParam(0), UParam(1)),
+            bImax2
+          ),
+          1n
+        );
+        assert.equal(budgetUsedBranch(bImax2), 4n, 'L125 must charge 2^2 = 4 branches for 2 RHS-of-imax parameters');
+
+        // Live L125 (`判阶不逾`) boundary & failure paths:
+        // (F1) succ(u_0) <= u_0 -> 0n (否)
+        assert.equal(ex['判阶不逾'](USucc(UParam(0)), UParam(0), freshBudget()), 0n);
+        // (F2) 1 <= imax(1, u_0) -> 0n (holds for u_0 > 0, FAILS on u_0 = 0 branch!)
+        assert.equal(ex['判阶不逾'](U1, UIMax(U1, UParam(0)), freshBudget()), 0n);
+        // (F3) imax(2, u_0) <= u_0 -> 0n (holds for u_0 = 0, FAILS on u_0 > 0 branch because 2 > 1!)
+        assert.equal(ex['判阶不逾'](UIMax(U2, UParam(0)), UParam(0), freshBudget()), 0n);
+        // (F4) u_0 <= u_1 -> 0n (exercises `规整阶不逾:95` missing-parameter `缺或...` rejection!)
+        assert.equal(ex['判阶不逾'](UParam(0), UParam(1), freshBudget()), 0n);
+        // (F5) max(u_0, u_1) <= imax(u_0, u_1) -> 0n (fails when u_0 > 0 and u_1 = 0!)
+        assert.equal(
+          ex['判阶不逾'](UMax(UParam(0), UParam(1)), UIMax(UParam(0), UParam(1)), freshBudget()),
+          0n
+        );
+
+        // `判阶常零` & `判阶可零` happy + failure paths:
+        assert.equal(ex['判阶常零'](UIMax(UParam(0), U0()), freshBudget()), 1n, 'imax(u, 0) is identically 0');
+        assert.equal(ex['判阶常零'](UIMax(U0(), UParam(0)), freshBudget()), 0n, 'imax(0, u) is not identically 0');
+        assert.equal(ex['判阶可零'](UIMax(U1, UParam(0)), freshBudget()), 1n, 'imax(1, u) can be 0 (at u=0)');
+        assert.equal(ex['判阶可零'](USucc(UParam(0)), freshBudget()), 0n, 'succ(u) can never be 0');
+
+        // =========================================================================
+        // PART 3: `核施域.wen4::验纤树深度与遍访`, `判纤式逐字相等`, `判纤式收紧`, `核施域头吻合目标`
+        // =========================================================================
+        const FTop = () => tagDingQian;
+        const FClosed = (w, p) => allocWords([tagBiYun, allocStr(w), allocStr(p)]);
+        const FCov = (a) => allocWords([tagFuZhan, allocStr(a)]);
+        const FWish = (w) => allocWords([tagYuanXu, allocStr(w)]);
+        const FAll = (items) => allocWords([tagQuanHe, allocArray(items)]);
+        const FAny = (items) => allocWords([tagRenFen, allocArray(items)]);
+        const FRefine = (base, extra) => allocWords([tagXiHua, base, extra]);
+
+        const fA1 = FClosed('商窗甲', '命题甲');
+        const fA2 = FClosed('商窗甲', '命题甲'); // distinct heap & UTF-8 buffer addresses, identical content!
+        const fAdiff = FClosed('商窗甲', '命题乙');
+        const fB1 = FWish('立向仁');
+        const fB2 = FWish('立向仁');
+        const fC = FCov('图册一');
+
+        // `验纤树深度与遍访` happy + depth/visit failure paths:
+        const fNested = FRefine(FTop(), FAll([fA1, fB1])); // 5 nodes, max depth 2
+        const bFibOk = freshBudget({ maxVisit: 20, maxDepth: 2 });
+        assert.equal(ex['验纤树深度与遍访'](fNested, bFibOk), 1n);
+        assert.equal(budgetUsedVisit(bFibOk), 5n);
+
+        const fibDepthErr = ex['验纤树深度与遍访'](fNested, freshBudget({ maxVisit: 20, maxDepth: 1 }));
+        assert.equal(mem64()[Number(fibDepthErr) / 8], tagPanWu);
+        assert.equal(mem64()[Number(fibDepthErr) / 8 + 1], errDepth);
+
+        const fibVisitErr = ex['验纤树深度与遍访'](fNested, freshBudget({ maxVisit: 3, maxDepth: 5 }));
+        assert.equal(mem64()[Number(fibVisitErr) / 8], tagPanWu);
+        assert.equal(mem64()[Number(fibVisitErr) / 8 + 1], errVisit);
+
+        // `判纤式逐字相等` & `核施域头吻合目标`: byte-exact UTF-8 equality across distinct buffers!
+        assert.notEqual(fA1, fA2);
+        assert.equal(ex['判纤式逐字相等'](FRefine(fA1, FAll([fB1])), FRefine(fA2, FAll([fB2])), freshBudget()), 1n);
+        assert.equal(ex['判纤式逐字相等'](FRefine(fA1, FAll([fB1])), FRefine(fAdiff, FAll([fB2])), freshBudget()), 0n);
+        assert.equal(ex['判纤式逐字相等'](FAll([fA1]), FAll([fA2, fB2]), freshBudget()), 0n);
+
+        const hdr1 = ex['建细化施域头'](7n, fA1);
+        const hdr2 = ex['建细化施域头'](7n, fA2);
+        const hdrWrongParent = ex['建细化施域头'](8n, fA2);
+        assert.equal(ex['核施域头吻合目标'](hdr1, hdr2, freshBudget()), 1n);
+        assert.equal(ex['核施域头吻合目标'](hdr1, hdrWrongParent, freshBudget()), 0n, 'must reject mismatched 父声明号 via 同然而');
+        assert.equal(ex['核施域头吻合目标'](hdr1, topHdr, freshBudget()), 0n);
+
+        // `判纤式收紧` constructive tightening happy paths:
+        assert.equal(ex['判纤式收紧'](FRefine(fA1, fB1), FTop(), freshBudget()), 1n);
+        assert.equal(ex['判纤式收紧'](FRefine(fA1, fB1), FAll([fA2, fB2]), freshBudget()), 1n, '细化(A,B) ⊑ 全合([A,B])');
+        assert.equal(
+          ex['判纤式收紧'](FAny([FRefine(fA1, fB1), FAll([fC, fA2])]), fA1, freshBudget()),
+          1n,
+          '任分([细化(A,B), 全合([C,A])]) ⊑ A'
+        );
+        assert.equal(ex['判纤式收紧'](fA1, FAny([fC, fA2]), freshBudget()), 1n, 'A ⊑ 任分([C, A])');
+
+        // `判纤式收紧` boundary & failure paths:
+        assert.equal(ex['判纤式收紧'](FTop(), fB1, freshBudget()), 0n, '顶纤 must not tighten to 愿许纤');
+        assert.equal(
+          ex['判纤式收紧'](FRefine(fA1, fB1), FAll([fA2, fC]), freshBudget()),
+          0n,
+          '细化(A,B) ⊑ 全合([A,C]) must break out with 判否 via 止循环'
+        );
+        assert.equal(ex['判纤式收紧'](FAny([]), fA1, freshBudget()), 0n, 'empty 任分纤 must return 判否');
+        assert.equal(ex['判纤式收紧'](FAny([fA1, fC]), fA2, freshBudget()), 0n, '任分([A, C]) ⊑ A must fail on second branch');
+        const tightDepthErr = ex['判纤式收紧'](FRefine(fA1, fB1), FAll([fA2, fB2]), freshBudget({ maxDepth: 0 }));
+        assert.equal(mem64()[Number(tightDepthErr) / 8], tagPanWu);
+        assert.equal(mem64()[Number(tightDepthErr) / 8 + 1], errDepth);
         "#,
     );
 }

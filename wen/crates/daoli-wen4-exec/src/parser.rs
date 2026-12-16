@@ -326,11 +326,25 @@ struct BodyClause {
 
 struct ParseEnv<'a> {
     known_ctors: &'a BTreeMap<String, i64>,
+    ctor_fields: &'a BTreeMap<String, Vec<String>>,
     known_records: &'a BTreeMap<String, Vec<String>>,
     known_fns: &'a [String],
     known_fn_arities: &'a BTreeMap<String, usize>,
     /// Variables bound so far in the current routine (params + earlier `令`/`求`/`易` + `败` from `CallStmt`).
     defined_vars: RefCell<BTreeSet<String>>,
+    /// Linked work-stack locals bound via `单帧以`/`单对以`/`访帧以`/`初帧标位` in the current routine.
+    stack_vars: RefCell<Vec<String>>,
+    /// Dynamic `序阵` locals active in the current routine.
+    array_vars: RefCell<BTreeSet<String>>,
+    /// ADT payload locals unpacked from explicit work-stack frames (`弹出顶帧` / `弹出顶对` / `访帧`).
+    adt_vars: RefCell<BTreeSet<String>>,
+    /// Scoped constructor field bindings `(base_var, byte_offset)` inside `分<adt_var>造子为枝` arms.
+    active_ctor_fields: RefCell<BTreeMap<String, (String, u32)>>,
+    /// Nesting depth of `LoopUntil` statements (`resolved_loop_depth` counts loops with resolved `stop_cond`).
+    loop_depth: RefCell<usize>,
+    resolved_loop_depth: RefCell<usize>,
+    /// Clauses of the routine currently being parsed (for local `空序阵` liveness detection).
+    routine_clauses: RefCell<Vec<String>>,
     /// Diagnostics side channel: body clauses the structured parser stepped over without
     /// producing any statement (they never reach the AST). Recording here does not change parsing.
     skipped: RefCell<Vec<String>>,
@@ -349,6 +363,91 @@ impl ParseEnv<'_> {
             fresh_slot: false,
         });
     }
+
+    fn top_stack_var(&self) -> Option<String> {
+        self.stack_vars.borrow().last().cloned()
+    }
+
+    fn unique_ctor_field_offset(&self, field: &str) -> Option<u32> {
+        let mut found: Option<usize> = None;
+        for fields in self.ctor_fields.values() {
+            for (idx, fname) in fields.iter().enumerate() {
+                if fname == field {
+                    if let Some(prev) = found {
+                        if prev != idx {
+                            return None;
+                        }
+                    } else {
+                        found = Some(idx);
+                    }
+                }
+            }
+        }
+        found.map(|idx| ((idx + 1) * 8) as u32)
+    }
+
+    fn common_ctor_fields_for_tags(&self, base_var: &str, tags: &[String]) -> BTreeMap<String, (String, u32)> {
+        let mut out = BTreeMap::new();
+        if tags.is_empty() {
+            return out;
+        }
+        let Some(first_fields) = self.ctor_fields.get(&tags[0]) else {
+            return out;
+        };
+        for (idx, fname) in first_fields.iter().enumerate() {
+            if tags[1..].iter().all(|t| {
+                self.ctor_fields
+                    .get(t)
+                    .and_then(|fs| fs.get(idx))
+                    .map(|f| f == fname)
+                    .unwrap_or(false)
+            }) {
+                out.insert(
+                    fname.clone(),
+                    (base_var.to_string(), ((idx + 1) * 8) as u32),
+                );
+            }
+        }
+        out
+    }
+
+    fn parse_frame_arg(&self, raw: &str) -> ExecExpr {
+        let t = trim_punct(raw);
+        if t == "深度零" {
+            return ExecExpr::IntLit(0);
+        }
+        if t == "深度继增一" && self.defined_vars.borrow().contains("现深") {
+            return ExecExpr::Succ(Box::new(ExecExpr::Var(String::from("现深"))));
+        }
+        parse_expr_env(t, self)
+    }
+}
+
+fn routine_uses_live_array(name: &str, clauses: &[String]) -> bool {
+    clauses.iter().any(|c| {
+        (name == "值栈"
+            && (c.contains("入值栈")
+                || c.contains("自值栈弹")
+                || c.contains("弹顶形")
+                || c.contains("弹右左二形")))
+            || (c.contains(name)
+                && (c.contains("施采右阶极参以")
+                    || c.contains("施采阶参集以")
+                    || c.contains("弹出顶帧更新")))
+    })
+}
+
+fn split_multi_ctor_tags(raw: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    for part in raw.split('、') {
+        for sub in part.split("或") {
+            let t = trim_punct(sub);
+            if !t.is_empty() {
+                out.push(t.to_string());
+            }
+        }
+    }
+    out
 }
 
 /// Split a `立运曰` body into `(indent, clause)` entries at `；` / `。` / line-ending `：`,
@@ -444,14 +543,23 @@ fn split_body_clauses(body: &str) -> Vec<BodyClause> {
 
 /// Parse an exact integer/boolean/record/constructor/field/call expression (`i64`, zero float).
 pub fn parse_expr(raw: &str, known_ctors: &BTreeMap<String, i64>, known_fns: &[String]) -> ExecExpr {
+    let empty_cfields = BTreeMap::new();
     let empty_recs = BTreeMap::new();
     let empty_arities = BTreeMap::new();
     let env = ParseEnv {
         known_ctors,
+        ctor_fields: &empty_cfields,
         known_records: &empty_recs,
         known_fns,
         known_fn_arities: &empty_arities,
         defined_vars: RefCell::new(BTreeSet::new()),
+        stack_vars: RefCell::new(Vec::new()),
+        array_vars: RefCell::new(BTreeSet::new()),
+        adt_vars: RefCell::new(BTreeSet::new()),
+        active_ctor_fields: RefCell::new(BTreeMap::new()),
+        loop_depth: RefCell::new(0),
+        resolved_loop_depth: RefCell::new(0),
+        routine_clauses: RefCell::new(Vec::new()),
         skipped: RefCell::new(Vec::new()),
         expr_fallbacks: RefCell::new(Vec::new()),
         cur_clause: RefCell::new(String::new()),
@@ -475,6 +583,62 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         "缺" => return ExecExpr::IntLit(-1),
         "取堆顶" => return ExecExpr::HeapTop,
         _ => {}
+    }
+    if s == "若全通则判然不然则判否" && env.defined_vars.borrow().contains("全通") {
+        return ExecExpr::BinOp {
+            op: BinOpKind::Neq,
+            lhs: Box::new(ExecExpr::Var(String::from("全通"))),
+            rhs: Box::new(ExecExpr::IntLit(0)),
+        };
+    }
+    if s == "右形常偏置" && env.defined_vars.borrow().contains("右形") {
+        return ExecExpr::FieldGet {
+            base: Box::new(ExecExpr::Var(String::from("右形"))),
+            field: String::from("常偏置"),
+        };
+    }
+    if s == "参表为空" && env.defined_vars.borrow().contains("右形") {
+        return ExecExpr::BinOp {
+            op: BinOpKind::Eq,
+            lhs: Box::new(ExecExpr::ArrayLen(Box::new(ExecExpr::FieldGet {
+                base: Box::new(ExecExpr::Var(String::from("右形"))),
+                field: String::from("参偏置序阵"),
+            }))),
+            rhs: Box::new(ExecExpr::IntLit(0)),
+        };
+    }
+    if s == "逐参赋参取零" && env.array_vars.borrow().contains("全参") {
+        if let Some(&ztag) = env.known_ctors.get("参取零") {
+            return ExecExpr::ArrayMapConstVal {
+                src: Box::new(ExecExpr::Var(String::from("全参"))),
+                val: Box::new(ExecExpr::IntLit(ztag)),
+            };
+        }
+    }
+    if let Some(num_s) = s.strip_prefix("初帧标位") {
+        if let Some(n) = parse_chinese_numeral(num_s) {
+            return ExecExpr::FrameNew {
+                prev: Box::new(ExecExpr::IntLit(0)),
+                kind: 0,
+                a0: Box::new(ExecExpr::IntLit(n)),
+                a1: Box::new(ExecExpr::IntLit(0)),
+                a2: Box::new(ExecExpr::IntLit(0)),
+            };
+        }
+    }
+    for (prefix, kind) in [("单帧以", 0i64), ("单对以", 0i64), ("访帧以", 1i64)] {
+        if let Some(rest) = s.strip_prefix(prefix) {
+            let args = split_call_args(rest);
+            if args.len() == 2 && env.adt_vars.borrow().contains(args[0].trim()) {
+                return ExecExpr::FrameNew {
+                    prev: Box::new(ExecExpr::IntLit(0)),
+                    kind,
+                    a0: Box::new(ExecExpr::Var(args[0].trim().to_string())),
+                    a1: Box::new(env.parse_frame_arg(&args[1])),
+                    a2: Box::new(ExecExpr::IntLit(0)),
+                };
+            }
+        }
     }
     if let Some(after_zi) = s.strip_prefix("字「") {
         if let Some(inner) = after_zi.strip_suffix('」') {
@@ -643,6 +807,15 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
     }
 
     // 1. Lowest precedence: logical `或`
+    if let Some(rhs) = s.strip_prefix("缺或") {
+        if !rhs.trim().is_empty() && env.defined_vars.borrow().contains("查缺") {
+            return ExecExpr::BinOp {
+                op: BinOpKind::Or,
+                lhs: Box::new(ExecExpr::Var(String::from("查缺"))),
+                rhs: Box::new(parse_expr_env(rhs, env)),
+            };
+        }
+    }
     if let Some((l, r)) = split_top_op(s, "或") {
         return ExecExpr::BinOp {
             op: BinOpKind::Or,
@@ -651,13 +824,23 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         };
     }
 
-    // 2. Logical `且`
+    // 2. Logical `且` (plus classical conjunction `<lhs>同然而<rhs>`)
     if let Some((l, r)) = split_top_op(s, "且") {
         return ExecExpr::BinOp {
             op: BinOpKind::And,
             lhs: Box::new(parse_expr_env(l, env)),
             rhs: Box::new(parse_expr_env(r, env)),
         };
+    }
+    if let Some((lhs_pre, rhs)) = split_once_unquoted(s, "同然而") {
+        if !lhs_pre.trim().is_empty() && !rhs.trim().is_empty() {
+            let lhs_full = format!("{}同然", lhs_pre.trim());
+            return ExecExpr::BinOp {
+                op: BinOpKind::And,
+                lhs: Box::new(parse_expr_env(&lhs_full, env)),
+                rhs: Box::new(parse_expr_env(rhs, env)),
+            };
+        }
     }
 
     // 3. Relational predicates (longer multi-char operators before single-char!)
@@ -669,6 +852,21 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
     if let Some(inner) = s.strip_prefix('非') {
         if !inner.is_empty() {
             return ExecExpr::Not(Box::new(parse_expr_env(inner, env)));
+        }
+    }
+
+    // 3b. ADT constructor tag predicate `<adt_var>为<Ctor>` (only for active kernel ADT variables)
+    if let Some((lhs, rhs)) = s.split_once('为') {
+        let lv = lhs.trim();
+        let rv = rhs.trim();
+        if env.adt_vars.borrow().contains(lv) {
+            if let Some(&ctag) = env.known_ctors.get(rv) {
+                return ExecExpr::BinOp {
+                    op: BinOpKind::Eq,
+                    lhs: Box::new(ExecExpr::CtorTagOf(Box::new(ExecExpr::Var(lv.to_string())))),
+                    rhs: Box::new(ExecExpr::IntLit(ctag)),
+                };
+            }
         }
     }
 
@@ -747,12 +945,86 @@ fn parse_expr_env(raw: &str, env: &ParseEnv<'_>) -> ExecExpr {
         }
     }
 
+    // 8b. Work-stack / dynamic `序阵` emptiness (`<stem>为空`) and length (`<stem>长度`)
+    if let Some(stem_raw) = s.strip_suffix("为空") {
+        let stem = stem_raw.trim();
+        if env.stack_vars.borrow().iter().any(|v| v == stem) {
+            return ExecExpr::BinOp {
+                op: BinOpKind::Eq,
+                lhs: Box::new(ExecExpr::Var(stem.to_string())),
+                rhs: Box::new(ExecExpr::IntLit(0)),
+            };
+        }
+        if env.array_vars.borrow().contains(stem) {
+            return ExecExpr::BinOp {
+                op: BinOpKind::Eq,
+                lhs: Box::new(ExecExpr::ArrayLen(Box::new(ExecExpr::Var(stem.to_string())))),
+                rhs: Box::new(ExecExpr::IntLit(0)),
+            };
+        }
+        if let Some((base_v, byte_offset)) = env.active_ctor_fields.borrow().get(stem).cloned() {
+            return ExecExpr::BinOp {
+                op: BinOpKind::Eq,
+                lhs: Box::new(ExecExpr::ArrayLen(Box::new(ExecExpr::CtorFieldGet {
+                    base: Box::new(ExecExpr::Var(base_v)),
+                    byte_offset,
+                }))),
+                rhs: Box::new(ExecExpr::IntLit(0)),
+            };
+        }
+        if stem.ends_with("之参偏置序阵") || stem.ends_with("之子项序阵") {
+            return ExecExpr::BinOp {
+                op: BinOpKind::Eq,
+                lhs: Box::new(ExecExpr::ArrayLen(Box::new(parse_expr_env(stem, env)))),
+                rhs: Box::new(ExecExpr::IntLit(0)),
+            };
+        }
+    }
+    if let Some(stem_raw) = s.strip_suffix("长度") {
+        let stem = stem_raw.trim();
+        if env.array_vars.borrow().contains(stem) {
+            return ExecExpr::ArrayLen(Box::new(ExecExpr::Var(stem.to_string())));
+        }
+        if stem.ends_with("之参偏置序阵") || stem.ends_with("之子项序阵") {
+            return ExecExpr::ArrayLen(Box::new(parse_expr_env(stem, env)));
+        }
+    }
+
     // 9. Field projection `<base>之<field>`
     if let Some((base_s, field_s)) = split_top_op_last(s, "之") {
+        if field_s == "该子项"
+            && env.adt_vars.borrow().contains(base_s)
+            && env.defined_vars.borrow().contains("标位")
+        {
+            return ExecExpr::ArrayGet {
+                arr: Box::new(ExecExpr::CtorFieldGet {
+                    base: Box::new(ExecExpr::Var(base_s.to_string())),
+                    byte_offset: 8,
+                }),
+                idx: Box::new(ExecExpr::Var(String::from("标位"))),
+            };
+        }
+        if env.adt_vars.borrow().contains(base_s) {
+            if let Some(byte_offset) = env.unique_ctor_field_offset(field_s) {
+                return ExecExpr::CtorFieldGet {
+                    base: Box::new(ExecExpr::Var(base_s.to_string())),
+                    byte_offset,
+                };
+            }
+        }
         return ExecExpr::FieldGet {
             base: Box::new(parse_expr_env(base_s, env)),
             field: field_s.to_string(),
         };
+    }
+
+    if !env.defined_vars.borrow().contains(s) {
+        if let Some((base_v, byte_offset)) = env.active_ctor_fields.borrow().get(s).cloned() {
+            return ExecExpr::CtorFieldGet {
+                base: Box::new(ExecExpr::Var(base_v)),
+                byte_offset,
+            };
+        }
     }
 
     ExecExpr::Var(s.to_string())
@@ -895,7 +1167,7 @@ fn split_once_unquoted<'a>(s: &'a str, pat: &str) -> Option<(&'a str, &'a str)> 
 
 fn expr_vars_resolved(expr: &ExecExpr, env: &ParseEnv<'_>) -> bool {
     match expr {
-        ExecExpr::IntLit(_) | ExecExpr::HeapTop => true,
+        ExecExpr::IntLit(_) | ExecExpr::HeapTop | ExecExpr::ArrayNew(_) => true,
         ExecExpr::Var(name) => {
             env.defined_vars.borrow().contains(name)
                 || env.known_ctors.contains_key(name)
@@ -912,9 +1184,21 @@ fn expr_vars_resolved(expr: &ExecExpr, env: &ParseEnv<'_>) -> bool {
         | ExecExpr::Not(e)
         | ExecExpr::LoadU8(e)
         | ExecExpr::LoadI64(e)
-        | ExecExpr::HeapAlloc(e) => expr_vars_resolved(e, env),
-        ExecExpr::BinOp { lhs, rhs, .. } => {
+        | ExecExpr::HeapAlloc(e)
+        | ExecExpr::CtorTagOf(e)
+        | ExecExpr::CtorFieldGet { base: e, .. }
+        | ExecExpr::ArrayLen(e)
+        | ExecExpr::ArrayPop(e) => expr_vars_resolved(e, env),
+        ExecExpr::BinOp { lhs, rhs, .. }
+        | ExecExpr::ArrayGet { arr: lhs, idx: rhs }
+        | ExecExpr::ArrayMapConstVal { src: lhs, val: rhs } => {
             expr_vars_resolved(lhs, env) && expr_vars_resolved(rhs, env)
+        }
+        ExecExpr::FrameNew { prev, a0, a1, a2, .. } => {
+            expr_vars_resolved(prev, env)
+                && expr_vars_resolved(a0, env)
+                && expr_vars_resolved(a1, env)
+                && expr_vars_resolved(a2, env)
         }
         ExecExpr::Call { callee, args } => {
             env.known_fn_arities.get(callee).copied() == Some(args.len())
@@ -994,7 +1278,18 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
             } else {
                 (after_ze, None)
             };
-            let cond = parse_expr_env(cond_s, env);
+            let cond = if cond_s.trim() == "非判然"
+                && then_s.trim() == "返基果"
+                && env.defined_vars.borrow().contains("基果")
+            {
+                ExecExpr::BinOp {
+                    op: BinOpKind::Neq,
+                    lhs: Box::new(ExecExpr::Var(String::from("基果"))),
+                    rhs: Box::new(ExecExpr::IntLit(1)),
+                }
+            } else {
+                parse_expr_env(cond_s, env)
+            };
             let then_body = parse_simple_stmts(then_s, env);
             let else_body = else_s
                 .map(|es| parse_simple_stmts(es, env))
@@ -1005,6 +1300,57 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                 else_body,
             });
             return out;
+        }
+    }
+
+    // Handle inline single-line `分<var>为<判然或判误|非判然>则<then>，不然<else>` (`核施域.wen4:89,92,99`)
+    if let Some(rest) = trimmed.strip_prefix('分') {
+        if !trimmed.ends_with('：') {
+            if let Some((cond_s, after_ze)) = split_once_unquoted(rest, "则") {
+                if let Some((then_s, else_s)) = split_once_unquoted(after_ze, "，不然") {
+                    if let Some((var_s, pat_s)) = cond_s.trim().split_once('为') {
+                        let vname = var_s.trim();
+                        let pat = pat_s.trim();
+                        if env.defined_vars.borrow().contains(vname) {
+                            let inline_cond = if pat == "非判然" {
+                                Some(ExecExpr::BinOp {
+                                    op: BinOpKind::Neq,
+                                    lhs: Box::new(ExecExpr::Var(vname.to_string())),
+                                    rhs: Box::new(ExecExpr::IntLit(1)),
+                                })
+                            } else if pat == "判然或判误" {
+                                env.known_ctors.get("判误").map(|&err_tag| ExecExpr::BinOp {
+                                    op: BinOpKind::Or,
+                                    lhs: Box::new(ExecExpr::BinOp {
+                                        op: BinOpKind::Eq,
+                                        lhs: Box::new(ExecExpr::Var(vname.to_string())),
+                                        rhs: Box::new(ExecExpr::IntLit(1)),
+                                    }),
+                                    rhs: Box::new(ExecExpr::BinOp {
+                                        op: BinOpKind::Eq,
+                                        lhs: Box::new(ExecExpr::CtorTagOf(Box::new(
+                                            ExecExpr::Var(vname.to_string()),
+                                        ))),
+                                        rhs: Box::new(ExecExpr::IntLit(err_tag)),
+                                    }),
+                                })
+                            } else {
+                                None
+                            };
+                            if let Some(cond) = inline_cond {
+                                let then_body = parse_simple_stmts(then_s, env);
+                                let else_body = parse_simple_stmts(else_s, env);
+                                out.push(ExecStmt::IfElse {
+                                    cond,
+                                    then_body,
+                                    else_body,
+                                });
+                                return out;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -1062,11 +1408,38 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
         if let Some(rest) = p.strip_prefix('令').or_else(|| p.strip_prefix('求')) {
             if let Some((lhs, rhs)) = split_once_unquoted(rest, "为") {
                 let name = lhs.trim().to_string();
-                let expr = parse_expr_env(rhs, env);
+                let expr = if trim_punct(rhs) == "空序阵"
+                    && routine_uses_live_array(&name, &env.routine_clauses.borrow())
+                {
+                    env.array_vars.borrow_mut().insert(name.clone());
+                    ExecExpr::ArrayNew(8)
+                } else {
+                    let parsed = parse_expr_env(rhs, env);
+                    if matches!(parsed, ExecExpr::FrameNew { .. }) {
+                        let mut sv = env.stack_vars.borrow_mut();
+                        if !sv.iter().any(|v| v == &name) {
+                            sv.push(name.clone());
+                        }
+                    }
+                    parsed
+                };
                 env.defined_vars.borrow_mut().insert(name.clone());
                 out.push(ExecStmt::Let { name, expr });
                 continue;
             }
+        }
+        if p == "易该项偏置为该项偏置益一"
+            && env.defined_vars.borrow().contains("形")
+            && env.defined_vars.borrow().contains("标位")
+        {
+            out.push(ExecStmt::AssocIncValAt {
+                pairs: ExecExpr::FieldGet {
+                    base: Box::new(ExecExpr::Var(String::from("形"))),
+                    field: String::from("参偏置序阵"),
+                },
+                idx: ExecExpr::Var(String::from("标位")),
+            });
+            continue;
         }
         if let Some(rest) = p.strip_prefix('易').or_else(|| p.strip_prefix('使')) {
             if let Some((lhs, rhs)) = split_once_unquoted(rest, "为") {
@@ -1115,6 +1488,503 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                 continue;
             }
         }
+        if p == "取乙形之该参号与偏置，若甲形已有该参则取较大偏置，不然插入该参偏置"
+            && env.defined_vars.borrow().contains("甲形")
+            && env.defined_vars.borrow().contains("乙形")
+            && env.defined_vars.borrow().contains("标位")
+        {
+            out.push(ExecStmt::AssocMaxMergeAt {
+                dst_rec: String::from("甲形"),
+                dst_field_offset: 8,
+                src_pairs: ExecExpr::FieldGet {
+                    base: Box::new(ExecExpr::Var(String::from("乙形"))),
+                    field: String::from("参偏置序阵"),
+                },
+                idx: ExecExpr::Var(String::from("标位")),
+            });
+            continue;
+        }
+        if p == "取甲形之该参号与偏置，查乙形中同参号之偏置"
+            && env.defined_vars.borrow().contains("甲形")
+            && env.defined_vars.borrow().contains("乙形")
+            && env.defined_vars.borrow().contains("标位")
+        {
+            {
+                let mut dv = env.defined_vars.borrow_mut();
+                dv.insert(String::from("甲偏置"));
+                dv.insert(String::from("乙偏置"));
+                dv.insert(String::from("查缺"));
+            }
+            out.push(ExecStmt::AssocLookupAt {
+                src_pairs: ExecExpr::FieldGet {
+                    base: Box::new(ExecExpr::Var(String::from("甲形"))),
+                    field: String::from("参偏置序阵"),
+                },
+                idx: ExecExpr::Var(String::from("标位")),
+                target_pairs: ExecExpr::FieldGet {
+                    base: Box::new(ExecExpr::Var(String::from("乙形"))),
+                    field: String::from("参偏置序阵"),
+                },
+                lhs_val_var: String::from("甲偏置"),
+                rhs_val_var: String::from("乙偏置"),
+                missing_var: String::from("查缺"),
+            });
+            continue;
+        }
+        if p == "查枝赋表得该参赋：若为参取零压零形，若为参取正压该参偏置一形，若未赋压该参偏置零形"
+            && env.array_vars.borrow().contains("值栈")
+            && env.adt_vars.borrow().contains("现阶")
+        {
+            if let (Some(&ztag), Some(&ptag)) = (
+                env.known_ctors.get("参取零"),
+                env.known_ctors.get("参取正"),
+            ) {
+                out.push(ExecStmt::EvalParamBranchPush {
+                    val_stack: String::from("值栈"),
+                    assign_map: ExecExpr::Var(String::from("枝赋表")),
+                    param_id: ExecExpr::CtorFieldGet {
+                        base: Box::new(ExecExpr::Var(String::from("现阶"))),
+                        byte_offset: 8,
+                    },
+                    zero_tag: ztag,
+                    pos_tag: ptag,
+                });
+                continue;
+            }
+        }
+        if p == "查实阶序阵于现阶之参号，越界则返阶参越界错，否则压该实阶入值栈"
+            && env.array_vars.borrow().contains("值栈")
+            && env.array_vars.borrow().contains("实阶序阵")
+            && env.adt_vars.borrow().contains("现阶")
+        {
+            if let Some(&err_tag) = env.known_ctors.get("阶参越界错") {
+                let idx_expr = ExecExpr::CtorFieldGet {
+                    base: Box::new(ExecExpr::Var(String::from("现阶"))),
+                    byte_offset: 8,
+                };
+                let oob_cond = ExecExpr::BinOp {
+                    op: BinOpKind::Or,
+                    lhs: Box::new(ExecExpr::BinOp {
+                        op: BinOpKind::Lt,
+                        lhs: Box::new(idx_expr.clone()),
+                        rhs: Box::new(ExecExpr::IntLit(0)),
+                    }),
+                    rhs: Box::new(ExecExpr::BinOp {
+                        op: BinOpKind::Geq,
+                        lhs: Box::new(idx_expr.clone()),
+                        rhs: Box::new(ExecExpr::ArrayLen(Box::new(ExecExpr::Var(String::from(
+                            "实阶序阵",
+                        ))))),
+                    }),
+                };
+                out.push(ExecStmt::IfElse {
+                    cond: oob_cond,
+                    then_body: vec![ExecStmt::Return(ExecExpr::IntLit(err_tag))],
+                    else_body: vec![ExecStmt::ArrayPushStmt {
+                        arr: ExecExpr::Var(String::from("值栈")),
+                        val: ExecExpr::ArrayGet {
+                            arr: Box::new(ExecExpr::Var(String::from("实阶序阵"))),
+                            idx: Box::new(idx_expr),
+                        },
+                        unique: false,
+                    }],
+                });
+                continue;
+            }
+        }
+        if p == "弹出顶帧更新枝赋表"
+            && env.stack_vars.borrow().iter().any(|v| v == "穷举栈")
+            && env.array_vars.borrow().contains("枝赋表")
+        {
+            env.defined_vars.borrow_mut().insert(String::from("标位"));
+            out.push(ExecStmt::EnumFramePopUpdate {
+                stack: String::from("穷举栈"),
+                idx_var: String::from("标位"),
+                assoc_arr: String::from("枝赋表"),
+            });
+            continue;
+        }
+        if p == "取该标位参号，依次压入取正帧与取零帧且标位继增一"
+            && env.stack_vars.borrow().iter().any(|v| v == "穷举栈")
+            && env.array_vars.borrow().contains("枝参序阵")
+        {
+            if let (Some(&ztag), Some(&ptag)) = (
+                env.known_ctors.get("参取零"),
+                env.known_ctors.get("参取正"),
+            ) {
+                let pid_expr = ExecExpr::ArrayGet {
+                    arr: Box::new(ExecExpr::Var(String::from("枝参序阵"))),
+                    idx: Box::new(ExecExpr::Var(String::from("标位"))),
+                };
+                let next_idx = ExecExpr::Succ(Box::new(ExecExpr::Var(String::from("标位"))));
+                out.push(ExecStmt::FramePushBatch {
+                    stack: String::from("穷举栈"),
+                    frames: vec![
+                        (1, next_idx.clone(), pid_expr.clone(), ExecExpr::IntLit(ptag)),
+                        (1, next_idx, pid_expr, ExecExpr::IntLit(ztag)),
+                    ],
+                });
+                continue;
+            }
+        }
+        if let Some(rest) = p.strip_prefix("弹出顶帧得") {
+            if let (Some(stk), Some((v1, v2))) = (env.top_stack_var(), rest.split_once('与')) {
+                let n1 = v1.trim().to_string();
+                let n2 = v2.trim().to_string();
+                {
+                    let mut dv = env.defined_vars.borrow_mut();
+                    dv.insert(n1.clone());
+                    dv.insert(n2.clone());
+                }
+                env.adt_vars.borrow_mut().insert(n1.clone());
+                out.push(ExecStmt::FramePop {
+                    stack: stk,
+                    kind_target: None,
+                    first: Some(n1),
+                    second: Some(n2),
+                });
+                continue;
+            }
+        }
+        if let Some(rest) = p.strip_prefix("弹出顶对得") {
+            if let (Some(stk), Some((v1, v2))) = (env.top_stack_var(), rest.split_once('与')) {
+                let n1 = v1.trim().to_string();
+                let n2 = v2.trim().to_string();
+                {
+                    let mut dv = env.defined_vars.borrow_mut();
+                    dv.insert(n1.clone());
+                    dv.insert(n2.clone());
+                }
+                {
+                    let mut av = env.adt_vars.borrow_mut();
+                    av.insert(n1.clone());
+                    av.insert(n2.clone());
+                }
+                out.push(ExecStmt::FramePop {
+                    stack: stk,
+                    kind_target: None,
+                    first: Some(n1),
+                    second: Some(n2),
+                });
+                continue;
+            }
+        }
+        if p == "核深度界与扣遍访数"
+            && env.defined_vars.borrow().contains("算")
+            && env.defined_vars.borrow().contains("现深")
+        {
+            out.push(ExecStmt::GuardPairShortCircuit {
+                first_call: ExecExpr::Call {
+                    callee: String::from("核深度界"),
+                    args: vec![
+                        ExecExpr::Var(String::from("算")),
+                        ExecExpr::Var(String::from("现深")),
+                    ],
+                },
+                second_call: ExecExpr::Call {
+                    callee: String::from("扣遍访数"),
+                    args: vec![ExecExpr::Var(String::from("算"))],
+                },
+            });
+            continue;
+        }
+        if env.array_vars.borrow().contains("值栈") {
+            if p == "压阶零入值栈" {
+                if let Some(&ztag) = env.known_ctors.get("阶零") {
+                    out.push(ExecStmt::ArrayPushStmt {
+                        arr: ExecExpr::Var(String::from("值栈")),
+                        val: ExecExpr::IntLit(ztag),
+                        unique: false,
+                    });
+                    continue;
+                }
+            }
+            if p == "压零规整阶形入值栈" || p == "压零形" {
+                out.push(ExecStmt::ArrayPushStmt {
+                    arr: ExecExpr::Var(String::from("值栈")),
+                    val: ExecExpr::RecordLit {
+                        record: String::from("规整阶形"),
+                        values: vec![ExecExpr::IntLit(0), ExecExpr::IntLit(0)],
+                    },
+                    unique: false,
+                });
+                continue;
+            }
+            if p == "自值栈弹顶阶返之" || p == "自值栈弹顶形返之" {
+                out.push(ExecStmt::Return(ExecExpr::ArrayPop(Box::new(
+                    ExecExpr::Var(String::from("值栈")),
+                ))));
+                continue;
+            }
+            if p == "弹右左二形" {
+                {
+                    let mut dv = env.defined_vars.borrow_mut();
+                    dv.insert(String::from("右形"));
+                    dv.insert(String::from("左形"));
+                }
+                out.push(ExecStmt::ValStackPop {
+                    stack: String::from("值栈"),
+                    targets: vec![String::from("右形"), String::from("左形")],
+                });
+                continue;
+            }
+            if p == "施规整阶大复压入"
+                && env.defined_vars.borrow().contains("左形")
+                && env.defined_vars.borrow().contains("右形")
+            {
+                out.push(ExecStmt::ArrayPushStmt {
+                    arr: ExecExpr::Var(String::from("值栈")),
+                    val: ExecExpr::Call {
+                        callee: String::from("规整阶大"),
+                        args: vec![
+                            ExecExpr::Var(String::from("左形")),
+                            ExecExpr::Var(String::from("右形")),
+                        ],
+                    },
+                    unique: false,
+                });
+                continue;
+            }
+            if let Some(ctor_s) = p
+                .strip_prefix("自值栈弹一阶建")
+                .and_then(|r| r.strip_suffix("复压入"))
+            {
+                if env.known_ctors.contains_key(ctor_s) {
+                    out.push(ExecStmt::ValStackOpPush {
+                        stack: String::from("值栈"),
+                        pops: vec![String::from("__顶")],
+                        result: ExecExpr::CtorApp {
+                            ctor: ctor_s.to_string(),
+                            args: vec![ExecExpr::Var(String::from("__顶"))],
+                        },
+                    });
+                    continue;
+                }
+            }
+            if let Some(ctor_s) = p
+                .strip_prefix("自值栈弹右左二阶建")
+                .and_then(|r| r.strip_suffix("复压入"))
+            {
+                if env.known_ctors.contains_key(ctor_s) {
+                    out.push(ExecStmt::ValStackOpPush {
+                        stack: String::from("值栈"),
+                        pops: vec![String::from("__右"), String::from("__左")],
+                        result: ExecExpr::CtorApp {
+                            ctor: ctor_s.to_string(),
+                            args: vec![
+                                ExecExpr::Var(String::from("__左")),
+                                ExecExpr::Var(String::from("__右")),
+                            ],
+                        },
+                    });
+                    continue;
+                }
+            }
+            if let Some(fn_s) = p
+                .strip_prefix("弹顶形施")
+                .and_then(|r| r.strip_suffix("复压入"))
+            {
+                if env.known_fn_arities.get(fn_s).copied() == Some(1) {
+                    out.push(ExecStmt::ValStackOpPush {
+                        stack: String::from("值栈"),
+                        pops: vec![String::from("__顶")],
+                        result: ExecExpr::Call {
+                            callee: fn_s.to_string(),
+                            args: vec![ExecExpr::Var(String::from("__顶"))],
+                        },
+                    });
+                    continue;
+                }
+            }
+            if let Some(fn_s) = p
+                .strip_prefix("弹右左二形施")
+                .and_then(|r| r.strip_suffix("复压入"))
+            {
+                if env.known_fn_arities.get(fn_s).copied() == Some(2) {
+                    out.push(ExecStmt::ValStackOpPush {
+                        stack: String::from("值栈"),
+                        pops: vec![String::from("__右"), String::from("__左")],
+                        result: ExecExpr::Call {
+                            callee: fn_s.to_string(),
+                            args: vec![
+                                ExecExpr::Var(String::from("__左")),
+                                ExecExpr::Var(String::from("__右")),
+                            ],
+                        },
+                    });
+                    continue;
+                }
+            }
+        }
+        if env.stack_vars.borrow().iter().any(|v| v == "工栈")
+            && env.adt_vars.borrow().contains("现阶")
+        {
+            if p == "压建继帧与访帧以内阶" {
+                let next_d = ExecExpr::Succ(Box::new(ExecExpr::Var(String::from("现深"))));
+                out.push(ExecStmt::FramePushBatch {
+                    stack: String::from("工栈"),
+                    frames: vec![
+                        (
+                            2,
+                            ExecExpr::IntLit(0),
+                            ExecExpr::Var(String::from("现深")),
+                            ExecExpr::IntLit(0),
+                        ),
+                        (
+                            1,
+                            ExecExpr::CtorFieldGet {
+                                base: Box::new(ExecExpr::Var(String::from("现阶"))),
+                                byte_offset: 8,
+                            },
+                            next_d,
+                            ExecExpr::IntLit(0),
+                        ),
+                    ],
+                });
+                continue;
+            }
+            let build_kind = match p {
+                "压建大帧与访帧以右阶及左阶" => Some(3i64),
+                "压建极帧与访帧以右阶及左阶" => Some(4i64),
+                _ => None,
+            };
+            if let Some(build_kind) = build_kind {
+                let next_d = ExecExpr::Succ(Box::new(ExecExpr::Var(String::from("现深"))));
+                out.push(ExecStmt::FramePushBatch {
+                    stack: String::from("工栈"),
+                    frames: vec![
+                        (
+                            build_kind,
+                            ExecExpr::IntLit(0),
+                            ExecExpr::Var(String::from("现深")),
+                            ExecExpr::IntLit(0),
+                        ),
+                        (
+                            1,
+                            ExecExpr::CtorFieldGet {
+                                base: Box::new(ExecExpr::Var(String::from("现阶"))),
+                                byte_offset: 16,
+                            },
+                            next_d.clone(),
+                            ExecExpr::IntLit(0),
+                        ),
+                        (
+                            1,
+                            ExecExpr::CtorFieldGet {
+                                base: Box::new(ExecExpr::Var(String::from("现阶"))),
+                                byte_offset: 8,
+                            },
+                            next_d,
+                            ExecExpr::IntLit(0),
+                        ),
+                    ],
+                });
+                continue;
+            }
+        }
+        if let Some(rest) = p.strip_prefix("无重并入") {
+            if let Some((val_s, arr_s)) = rest.split_once('于') {
+                let arr_name = trim_punct(arr_s);
+                if env.array_vars.borrow().contains(arr_name) {
+                    let val_expr = parse_expr_env(val_s, env);
+                    if expr_vars_resolved(&val_expr, env) {
+                        out.push(ExecStmt::ArrayPushStmt {
+                            arr: ExecExpr::Var(arr_name.to_string()),
+                            val: val_expr,
+                            unique: true,
+                        });
+                        continue;
+                    }
+                }
+            }
+        }
+        if let Some(stk) = env.top_stack_var() {
+            if p == "逆序将子项序阵诸元压栈且深度继增一"
+                && env.adt_vars.borrow().contains("现节")
+            {
+                out.push(ExecStmt::FramePushArrayRev {
+                    stack: stk,
+                    children: ExecExpr::CtorFieldGet {
+                        base: Box::new(ExecExpr::Var(String::from("现节"))),
+                        byte_offset: 8,
+                    },
+                    depth: ExecExpr::Succ(Box::new(ExecExpr::Var(String::from("现深")))),
+                });
+                continue;
+            }
+            if p == "依次将增纤与基纤压栈且深度继增一"
+                && env.adt_vars.borrow().contains("现节")
+            {
+                let next_d = ExecExpr::Succ(Box::new(ExecExpr::Var(String::from("现深"))));
+                out.push(ExecStmt::FramePushBatch {
+                    stack: stk,
+                    frames: vec![
+                        (
+                            0,
+                            ExecExpr::CtorFieldGet {
+                                base: Box::new(ExecExpr::Var(String::from("现节"))),
+                                byte_offset: 16,
+                            },
+                            next_d.clone(),
+                            ExecExpr::IntLit(0),
+                        ),
+                        (
+                            0,
+                            ExecExpr::CtorFieldGet {
+                                base: Box::new(ExecExpr::Var(String::from("现节"))),
+                                byte_offset: 8,
+                            },
+                            next_d,
+                            ExecExpr::IntLit(0),
+                        ),
+                    ],
+                });
+                continue;
+            }
+            if let Some(push_rest) = p
+                .strip_prefix("依次压栈")
+                .or_else(|| p.strip_prefix("再压栈"))
+                .or_else(|| p.strip_prefix("压栈"))
+            {
+                let args = split_call_args(push_rest);
+                if args.len() == 2 {
+                    let e0 = parse_expr_env(&args[0], env);
+                    let d = env.parse_frame_arg(&args[1]);
+                    if expr_vars_resolved(&e0, env) && expr_vars_resolved(&d, env) {
+                        out.push(ExecStmt::FramePushBatch {
+                            stack: stk,
+                            frames: vec![(0, e0, d, ExecExpr::IntLit(0))],
+                        });
+                        continue;
+                    }
+                } else if args.len() == 3 {
+                    let e0 = parse_expr_env(&args[0], env);
+                    let e1 = parse_expr_env(&args[1], env);
+                    let d = env.parse_frame_arg(&args[2]);
+                    if expr_vars_resolved(&e0, env)
+                        && expr_vars_resolved(&e1, env)
+                        && expr_vars_resolved(&d, env)
+                    {
+                        out.push(ExecStmt::FramePushBatch {
+                            stack: stk,
+                            frames: vec![
+                                (0, e0, d.clone(), ExecExpr::IntLit(0)),
+                                (0, e1, d, ExecExpr::IntLit(0)),
+                            ],
+                        });
+                        continue;
+                    }
+                }
+            }
+            if (p == "继" || p == "无子而继") && *env.loop_depth.borrow() > 0 {
+                out.push(ExecStmt::LoopContinue);
+                continue;
+            }
+        }
+        if p == "止循环" && *env.resolved_loop_depth.borrow() > 0 {
+            out.push(ExecStmt::LoopBreak);
+            continue;
+        }
         if let Some(call_expr) = try_parse_call_stmt(p, env) {
             env.defined_vars.borrow_mut().insert(String::from("败"));
             out.push(ExecStmt::CallStmt(call_expr));
@@ -1142,18 +2012,24 @@ fn split_comma_respecting_quotes(s: &str) -> Vec<String> {
         } else if q == 0 && ch == '，' {
             let next_str: String = chars[i + 1..].iter().collect();
             let nt = next_str.trim_start();
-            if nt.starts_with('令')
-                || (nt.starts_with('求') && split_once_unquoted(nt, "为").is_some())
-                || nt.starts_with('易')
-                || nt.starts_with('使')
-                || nt.starts_with('返')
-                || nt.starts_with('若')
-                || nt.starts_with("辞曰")
-                || nt.starts_with("立返")
-                || nt.starts_with("写字节")
-                || nt.starts_with("写长整")
+            let cur_t = cur.trim();
+            let keep_compound = cur_t.contains("查枝赋表得该参赋：")
+                || cur_t == "取乙形之该参号与偏置";
+            if !keep_compound
+                && (nt.starts_with('令')
+                    || (nt.starts_with('求') && split_once_unquoted(nt, "为").is_some())
+                    || nt.starts_with('易')
+                    || nt.starts_with('使')
+                    || nt.starts_with('返')
+                    || nt.starts_with('若')
+                    || nt.starts_with("辞曰")
+                    || nt.starts_with("立返")
+                    || nt.starts_with("写字节")
+                    || nt.starts_with("写长整")
+                    || nt.starts_with("再压栈")
+                    || (nt == "止循环" && cur_t.starts_with("易全通为")))
             {
-                out.push(cur.trim().to_string());
+                out.push(cur_t.to_string());
                 cur.clear();
             } else {
                 cur.push(ch);
@@ -1192,6 +2068,11 @@ fn parse_stmt_stream(
                 let loop_indent = cl.indent;
                 *pos += 1;
                 let stop_cond = parse_expr_env(stop_s, env);
+                let stop_ok = expr_vars_resolved(&stop_cond, env);
+                *env.loop_depth.borrow_mut() += 1;
+                if stop_ok {
+                    *env.resolved_loop_depth.borrow_mut() += 1;
+                }
                 let loop_body = if !inline_tail.trim().is_empty() {
                     // Single-line inline loop body (e.g. `循至现储不逾定耗乃止：易现储为...，易步数为...；`)
                     parse_simple_stmts(inline_tail, env)
@@ -1199,12 +2080,70 @@ fn parse_stmt_stream(
                     // Multi-line indented loop body: consume every clause strictly indented past `loop_indent`!
                     parse_stmt_stream(clauses, pos, env, loop_indent + 1)
                 };
+                if stop_ok {
+                    *env.resolved_loop_depth.borrow_mut() -= 1;
+                }
+                *env.loop_depth.borrow_mut() -= 1;
                 stmts.push(ExecStmt::LoopUntil {
                     stop_cond,
                     body: loop_body,
                 });
                 continue;
             }
+        }
+        // `弹出顶帧分帧类为枝：` (`核层阶.wen4:35,103`)
+        if text == "弹出顶帧分帧类为枝："
+            && env.stack_vars.borrow().iter().any(|v| v == "工栈")
+        {
+            {
+                let mut dv = env.defined_vars.borrow_mut();
+                dv.insert(String::from("__帧类"));
+                dv.insert(String::from("现阶"));
+                dv.insert(String::from("现深"));
+            }
+            env.adt_vars.borrow_mut().insert(String::from("现阶"));
+            stmts.push(ExecStmt::FramePop {
+                stack: String::from("工栈"),
+                kind_target: Some(String::from("__帧类")),
+                first: Some(String::from("现阶")),
+                second: Some(String::from("现深")),
+            });
+            let br = parse_branch_block_with_subject(
+                clauses,
+                pos,
+                env,
+                Some(ExecExpr::Var(String::from("__帧类"))),
+                None,
+            );
+            stmts.push(br);
+            continue;
+        }
+        // `分左节与右节造子同类与否为枝：` (`核施域.wen4:46-52`)
+        if text == "分左节与右节造子同类与否为枝："
+            && env.stack_vars.borrow().iter().any(|v| v == "待比栈")
+            && env.defined_vars.borrow().contains("左节")
+            && env.defined_vars.borrow().contains("右节")
+        {
+            let branch_indent = cl.indent;
+            *pos += 1;
+            while *pos < clauses.len() {
+                let inner = &clauses[*pos];
+                let it = inner.text.trim();
+                if it == "合归" {
+                    *pos += 1;
+                    break;
+                }
+                if inner.indent < branch_indent {
+                    break;
+                }
+                *pos += 1;
+            }
+            stmts.push(ExecStmt::FiberPairStep {
+                stack: String::from("待比栈"),
+                left: String::from("左节"),
+                right: String::from("右节"),
+            });
+            continue;
         }
         // `分<subject>：` block
         if text.starts_with('分') && text.ends_with('：') {
@@ -1219,14 +2158,51 @@ fn parse_stmt_stream(
     stmts
 }
 
+/// Parse an inline-arm `循至...乃止：` indented loop body inside `分...合归`, stopping before a
+/// post-loop `返...` statement written at `loop_stmt_indent` (`核施域.wen4:76,88,93,100`).
+fn parse_inline_arm_loop_body(
+    clauses: &[BodyClause],
+    pos: &mut usize,
+    env: &ParseEnv<'_>,
+    min_indent: usize,
+) -> Vec<ExecStmt> {
+    let mut stmts = Vec::new();
+    let mut first_indent: Option<usize> = None;
+    while *pos < clauses.len() {
+        let cl = &clauses[*pos];
+        if cl.indent < min_indent {
+            break;
+        }
+        let text = cl.text.trim();
+        if text == "合归" {
+            break;
+        }
+        if first_indent.is_none() {
+            first_indent = Some(cl.indent);
+        } else if Some(cl.indent) == first_indent && text.starts_with('返') {
+            break;
+        }
+        if text.starts_with('分') && text.ends_with('：') {
+            stmts.push(parse_branch_block(clauses, pos, env));
+            continue;
+        }
+        if text.starts_with("循至") {
+            let nested = parse_stmt_stream(clauses, pos, env, cl.indent);
+            stmts.extend(nested);
+            continue;
+        }
+        stmts.extend(parse_simple_stmts(text, env));
+        *pos += 1;
+    }
+    stmts
+}
+
 fn parse_branch_block(
     clauses: &[BodyClause],
     pos: &mut usize,
     env: &ParseEnv<'_>,
 ) -> ExecStmt {
     let head = clauses[*pos].text.trim();
-    let branch_indent = clauses[*pos].indent;
-    *pos += 1;
     let subj_raw = head
         .strip_prefix('分')
         .unwrap_or(head)
@@ -1234,14 +2210,36 @@ fn parse_branch_block(
         .trim_end_matches("为枝")
         .trim_end_matches("与否")
         .trim();
-    let subject = if subj_raw.is_empty()
+    let (subject, adt_subject) = if subj_raw.is_empty()
         || subj_raw.contains("之大小")
         || subj_raw.contains("同零或逾零")
     {
-        None
+        (None, None)
+    } else if let Some(base_raw) = subj_raw.strip_suffix("造子") {
+        let base = base_raw.trim();
+        if env.adt_vars.borrow().contains(base) {
+            (
+                Some(ExecExpr::Var(base.to_string())),
+                Some(base.to_string()),
+            )
+        } else {
+            (Some(parse_expr_env(subj_raw, env)), None)
+        }
     } else {
-        Some(parse_expr_env(subj_raw, env))
+        (Some(parse_expr_env(subj_raw, env)), None)
     };
+    parse_branch_block_with_subject(clauses, pos, env, subject, adt_subject)
+}
+
+fn parse_branch_block_with_subject(
+    clauses: &[BodyClause],
+    pos: &mut usize,
+    env: &ParseEnv<'_>,
+    subject: Option<ExecExpr>,
+    adt_subject: Option<String>,
+) -> ExecStmt {
+    let branch_indent = clauses[*pos].indent;
+    *pos += 1;
 
     let mut arms = Vec::new();
     while *pos < clauses.len() {
@@ -1257,14 +2255,45 @@ fn parse_branch_block(
         if let Some(after_huo) = text.strip_prefix('或') {
             let arm_indent = cl.indent;
             *pos += 1;
-            let (cond, match_tag, body_str) = if let Some(after_shu) = after_huo.strip_prefix('属')
-            {
-                let (tag_s, rest) = split_once_unquoted(after_shu, "，").unwrap_or((after_shu, ""));
-                (None, Some(tag_s.trim().to_string()), rest)
-            } else if let Some((cond_s, rest)) = split_once_unquoted(after_huo, "，") {
-                (Some(parse_expr_env(cond_s, env)), None, rest)
+            let (cond, match_tag, match_tags, body_str) =
+                if let Some(after_shu) = after_huo.strip_prefix('属') {
+                    let (tag_s, rest) =
+                        split_once_unquoted(after_shu, "，").unwrap_or((after_shu, ""));
+                    let tag_t = tag_s.trim();
+                    if adt_subject.is_some() && tag_t == "余造子" {
+                        (None, None, Vec::new(), rest)
+                    } else if adt_subject.is_some() {
+                        let multi = split_multi_ctor_tags(tag_t);
+                        if multi.len() > 1
+                            && multi.iter().all(|t| env.known_ctors.contains_key(t))
+                        {
+                            (None, None, multi, rest)
+                        } else {
+                            (None, Some(tag_t.to_string()), Vec::new(), rest)
+                        }
+                    } else {
+                        (None, Some(tag_t.to_string()), Vec::new(), rest)
+                    }
+                } else if let Some((cond_s, rest)) = split_once_unquoted(after_huo, "，") {
+                    (Some(parse_expr_env(cond_s, env)), None, Vec::new(), rest)
+                } else {
+                    (None, None, Vec::new(), after_huo)
+                };
+
+            let saved_ctor_fields = if let Some(ref base_v) = adt_subject {
+                let arm_tags: Vec<String> = if !match_tags.is_empty() {
+                    match_tags.clone()
+                } else if let Some(ref single) = match_tag {
+                    vec![single.clone()]
+                } else {
+                    Vec::new()
+                };
+                let scoped = env.common_ctor_fields_for_tags(base_v, &arm_tags);
+                let prev = env.active_ctor_fields.borrow().clone();
+                env.active_ctor_fields.borrow_mut().extend(scoped);
+                Some(prev)
             } else {
-                (None, None, after_huo)
+                None
             };
 
             let mut body = Vec::new();
@@ -1280,11 +2309,20 @@ fn parse_branch_block(
                 }
                 if let Some((stop_s, inline_tail)) = loop_part.split_once("乃止：") {
                     let stop_cond = parse_expr_env(stop_s, env);
+                    let stop_ok = expr_vars_resolved(&stop_cond, env);
+                    *env.loop_depth.borrow_mut() += 1;
+                    if stop_ok {
+                        *env.resolved_loop_depth.borrow_mut() += 1;
+                    }
                     let loop_body = if !inline_tail.trim().is_empty() {
                         parse_simple_stmts(inline_tail, env)
                     } else {
-                        parse_stmt_stream(clauses, pos, env, arm_indent + 1)
+                        parse_inline_arm_loop_body(clauses, pos, env, arm_indent + 1)
                     };
+                    if stop_ok {
+                        *env.resolved_loop_depth.borrow_mut() -= 1;
+                    }
+                    *env.loop_depth.borrow_mut() -= 1;
                     body.push(ExecStmt::LoopUntil {
                         stop_cond,
                         body: loop_body,
@@ -1309,14 +2347,45 @@ fn parse_branch_block(
                 } else if nt.starts_with("循至") {
                     let nested = parse_stmt_stream(clauses, pos, env, next.indent);
                     body.extend(nested);
+                } else if let Some((prefix_s, loop_part)) = nt.split_once("，循至") {
+                    let sub_indent = next.indent;
+                    *pos += 1;
+                    if !prefix_s.trim().is_empty() {
+                        body.extend(parse_simple_stmts(prefix_s, env));
+                    }
+                    if let Some((stop_s, inline_tail)) = loop_part.split_once("乃止：") {
+                        let stop_cond = parse_expr_env(stop_s, env);
+                        let stop_ok = expr_vars_resolved(&stop_cond, env);
+                        *env.loop_depth.borrow_mut() += 1;
+                        if stop_ok {
+                            *env.resolved_loop_depth.borrow_mut() += 1;
+                        }
+                        let loop_body = if !inline_tail.trim().is_empty() {
+                            parse_simple_stmts(inline_tail, env)
+                        } else {
+                            parse_inline_arm_loop_body(clauses, pos, env, sub_indent)
+                        };
+                        if stop_ok {
+                            *env.resolved_loop_depth.borrow_mut() -= 1;
+                        }
+                        *env.loop_depth.borrow_mut() -= 1;
+                        body.push(ExecStmt::LoopUntil {
+                            stop_cond,
+                            body: loop_body,
+                        });
+                    }
                 } else {
                     body.extend(parse_simple_stmts(nt, env));
                     *pos += 1;
                 }
             }
+            if let Some(prev) = saved_ctor_fields {
+                *env.active_ctor_fields.borrow_mut() = prev;
+            }
             arms.push(BranchArm {
                 cond,
                 match_tag,
+                match_tags,
                 body,
             });
             continue;
@@ -1364,6 +2433,7 @@ pub(crate) fn parse_wen4_sources_traced(
 
     // Pass 1: collect records, ADTs (with deterministic constructor tags), and `立运曰` function names.
     let mut known_ctors: BTreeMap<String, i64> = BTreeMap::new();
+    let mut ctor_fields: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut known_records: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut known_fns: Vec<String> = Vec::new();
     let mut known_fn_arities: BTreeMap<String, usize> = BTreeMap::new();
@@ -1399,6 +2469,10 @@ pub(crate) fn parse_wen4_sources_traced(
                         let tag = ctor_tag_counter;
                         ctor_tag_counter += 1;
                         known_ctors.insert(cname.to_string(), tag);
+                        ctor_fields.insert(
+                            cname.to_string(),
+                            fields.iter().map(|(fname, _)| fname.clone()).collect(),
+                        );
                         ctors.push(CtorDecl {
                             name: cname.to_string(),
                             tag,
@@ -1430,10 +2504,18 @@ pub(crate) fn parse_wen4_sources_traced(
 
     let env = ParseEnv {
         known_ctors: &known_ctors,
+        ctor_fields: &ctor_fields,
         known_records: &known_records,
         known_fns: &known_fns,
         known_fn_arities: &known_fn_arities,
         defined_vars: RefCell::new(BTreeSet::new()),
+        stack_vars: RefCell::new(Vec::new()),
+        array_vars: RefCell::new(BTreeSet::new()),
+        adt_vars: RefCell::new(BTreeSet::new()),
+        active_ctor_fields: RefCell::new(BTreeMap::new()),
+        loop_depth: RefCell::new(0),
+        resolved_loop_depth: RefCell::new(0),
+        routine_clauses: RefCell::new(Vec::new()),
         skipped: RefCell::new(Vec::new()),
         expr_fallbacks: RefCell::new(Vec::new()),
         cur_clause: RefCell::new(String::new()),
@@ -1463,11 +2545,32 @@ pub(crate) fn parse_wen4_sources_traced(
             let mut pos = 0usize;
             {
                 let mut dv = env.defined_vars.borrow_mut();
+                let mut av = env.adt_vars.borrow_mut();
+                let mut arrv = env.array_vars.borrow_mut();
                 dv.clear();
-                for (pname, _) in &params {
+                av.clear();
+                arrv.clear();
+                let has_kernel_frame = clauses.iter().any(|cl| {
+                    cl.text.contains("单帧以")
+                        || cl.text.contains("访帧以")
+                        || cl.text.contains("初帧标位")
+                });
+                for (pname, pty) in &params {
                     dv.insert(pname.clone());
+                    if matches!(pty.as_str(), "宇宙阶" | "条件纤维式") {
+                        av.insert(pname.clone());
+                    }
+                    if has_kernel_frame && pty == "序阵" {
+                        arrv.insert(pname.clone());
+                    }
                 }
             }
+            env.stack_vars.borrow_mut().clear();
+            env.active_ctor_fields.borrow_mut().clear();
+            *env.loop_depth.borrow_mut() = 0;
+            *env.resolved_loop_depth.borrow_mut() = 0;
+            *env.routine_clauses.borrow_mut() =
+                clauses.iter().map(|cl| cl.text.clone()).collect();
             env.skipped.borrow_mut().clear();
             env.expr_fallbacks.borrow_mut().clear();
             env.cur_clause.borrow_mut().clear();

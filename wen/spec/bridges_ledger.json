@@ -867,6 +867,409 @@
       "axioms": [
         {
           "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.hSplitGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.hSoundGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.conclusionGlue"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σTr"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σQ"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σprefixOf"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σD"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σSafe"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σT"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.σalarm"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.eqIff"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.timeBack"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.falseVerdict"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.wenFromDao"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.wenStatementIsExport"
+        },
+        {
+          "axioms": [],
+          "theorem": "WenBridges.FiniteLogSplitPassesBad.daoStatementIsDao"
+        }
+      ],
+      "bridge_theorems": {
+        "1_data_bridges": [
+          {
+            "lean_or_dao": "Eq",
+            "theorem": "WenBridges.FiniteLogSplitPassesBad.eqIff",
+            "wen": "WenCone.sound_prefix_monitor_passes_bad.DaoliKernelV2Export.Eq"
+          },
+          {
+            "lean_or_dao": "Nat",
+            "theorem": "WenBridges.FiniteLogSplitPassesBad.timeBack",
+            "wen": "WenCone.sound_prefix_monitor_passes_bad.DaoliKernelV2Export.Nat"
+          },
+          {
+            "lean_or_dao": "Bool",
+            "theorem": "WenBridges.FiniteLogSplitPassesBad.falseVerdict",
+            "wen": "WenCone.sound_prefix_monitor_passes_bad.DaoliKernelV2Export.Bool"
+          }
+        ],
+        "1_helpers": [],
+        "2_wen_statement": "WenBridges.FiniteLogSplitPassesBad.WenStatement",
+        "2_wen_statement_is_the_export": "WenBridges.FiniteLogSplitPassesBad.wenStatementIsExport",
+        "3_dao_statement": "WenBridges.FiniteLogSplitPassesBad.DaoStatement",
+        "3_dao_statement_is_dao": "WenBridges.FiniteLogSplitPassesBad.daoStatementIsDao",
+        "4_conclusion_glue": "WenBridges.FiniteLogSplitPassesBad.conclusionGlue",
+        "4_premise_glue": [
+          "WenBridges.FiniteLogSplitPassesBad.hSplitGlue",
+          "WenBridges.FiniteLogSplitPassesBad.hSoundGlue"
+        ],
+        "4_substitution": [
+          "WenBridges.FiniteLogSplitPassesBad.σTr",
+          "WenBridges.FiniteLogSplitPassesBad.σQ",
+          "WenBridges.FiniteLogSplitPassesBad.σprefixOf",
+          "WenBridges.FiniteLogSplitPassesBad.σD",
+          "WenBridges.FiniteLogSplitPassesBad.σSafe",
+          "WenBridges.FiniteLogSplitPassesBad.σT",
+          "WenBridges.FiniteLogSplitPassesBad.σalarm"
+        ],
+        "5_transports": {
+          "dao_from_wen": null,
+          "wen_from_dao": "WenBridges.FiniteLogSplitPassesBad.wenFromDao"
+        }
+      },
+      "correspondence": {
+        "direction": "wen_from_dao",
+        "grade": "c",
+        "relation": "instance",
+        "relation_checked": "some substitution is not a distinct bare Wen binder; whether the Wen conclusion also states less than the substituted Dao conclusion is not checked: instance, possibly weakened",
+        "specialised": "Two-point tagged trajectory carrier ULift Bool (true ↦ tGood, false ↦ tBad) with D := True and Safe true := TailProp tGood, Safe false := False, converting time and Boolean alarm verdict by constructors.",
+        "substitution": [
+          {
+            "dao_binder": "Tr",
+            "dao_index": 0,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σTr",
+            "term": "ULift Bool"
+          },
+          {
+            "dao_binder": "Q",
+            "dao_index": 1,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σQ",
+            "term": "Q"
+          },
+          {
+            "dao_binder": "prefixOf",
+            "dao_index": 2,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σprefixOf",
+            "term": "fun n x => Bool.rec (prefixOf (fromNat n) tBad) (prefixOf (fromNat n) tGood) x.down"
+          },
+          {
+            "dao_binder": "D",
+            "dao_index": 3,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σD",
+            "term": "fun x => True"
+          },
+          {
+            "dao_binder": "Safe",
+            "dao_index": 4,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σSafe",
+            "term": "fun x => Bool.rec False (TailProp tGood) x.down"
+          },
+          {
+            "dao_binder": "T",
+            "dao_index": 5,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σT",
+            "term": "toNat T"
+          },
+          {
+            "dao_binder": "alarm",
+            "dao_index": 7,
+            "substitution": "WenBridges.FiniteLogSplitPassesBad.σalarm",
+            "term": "fun q => toBool (refutes q)"
+          }
+        ]
+      },
+      "dao": {
+        "file": "formal/Dao/Core/FiniteLog.lean",
+        "name": "Dao.Core.FiniteLog.splitPassesBad",
+        "source_sha256": "08c882e95cebcfe7dc5c68f523f3a8e9aa3d28d5289d4a00827851c4d414b5d5"
+      },
+      "dao_entries": [
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σTr",
+          "index": 0,
+          "name": "Tr",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σQ",
+          "index": 1,
+          "name": "Q",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σprefixOf",
+          "index": 2,
+          "name": "prefixOf",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σD",
+          "index": 3,
+          "name": "D",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σSafe",
+          "index": 4,
+          "name": "Safe",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σT",
+          "index": 5,
+          "name": "T",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.hSplitGlue",
+          "index": 6,
+          "name": "hSplit",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.DaoEntry.hSplit",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.σalarm",
+          "index": 7,
+          "name": "alarm",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.hSoundGlue",
+          "index": 8,
+          "name": "hSound",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.DaoEntry.hSound",
+          "sort": "premise"
+        },
+        {
+          "glue": "WenBridges.FiniteLogSplitPassesBad.conclusionGlue",
+          "index": 9,
+          "name": "conclusion",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.DaoEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ],
+      "export_sha256": "36cbca2063d3d9c254efdde4bde76f6e47e548a3998f493ed1c159a32c36077c",
+      "guard": {
+        "conclusion_glue_uses_dao_conclusion_in_every_leaf": true,
+        "entries_match_both_telescopes": true,
+        "glue_reaches_no_outside_theorem": true,
+        "glue_types_match_substitution_and_entries": true,
+        "outside_theorems_reached_only_through_the_statements_vocabulary": [],
+        "statements_match_theorem_types": true,
+        "transport_states_wen_statement_and_uses_dao_theorem": true
+      },
+      "id": "finite_log_split_passes_bad",
+      "print_axioms_clean": 14,
+      "source": "wen/bridges/FiniteLogSplitPassesBad.lean",
+      "status": "verified (grade c, instance; one transport, Wen from Dao)",
+      "usage_cross_check": {
+        "agree": null,
+        "conclusion_glue_leaves": [
+          {
+            "uses_dao_conclusion": true,
+            "wen_path": "·",
+            "wen_premises_used": [
+              "hAgree",
+              "hYes",
+              "hSound"
+            ]
+          }
+        ],
+        "dao_unused_premises": [],
+        "leaves": [
+          {
+            "dao_path": "·",
+            "dao_premises_used": [
+              "hSplit",
+              "hSound"
+            ]
+          }
+        ],
+        "note": "grade (c): the two telescopes differ, so the readings are recorded side by side, not compared",
+        "premise_glue": [
+          {
+            "dao_premise": "hSplit",
+            "glue": "WenBridges.FiniteLogSplitPassesBad.hSplitGlue",
+            "wen_premises_used": [
+              "hAgree",
+              "hYes",
+              "hSound"
+            ]
+          },
+          {
+            "dao_premise": "hSound",
+            "glue": "WenBridges.FiniteLogSplitPassesBad.hSoundGlue",
+            "wen_premises_used": [
+              "hAgree",
+              "hYes",
+              "hSound"
+            ]
+          }
+        ],
+        "spine_extract_agrees": null,
+        "wen_leaves": [
+          {
+            "wen_path": "·",
+            "wen_premises_used": [
+              "hAgree",
+              "hYes",
+              "hSound"
+            ]
+          }
+        ],
+        "wen_unused_premises": []
+      },
+      "wen": {
+        "exported_as": "WenCone.sound_prefix_monitor_passes_bad.DaoliKernelV2Export.sound_prefix_monitor_passes_bad",
+        "file": "wen/wen-native/01_c1_four_laws.wenz",
+        "name_en": "sound_prefix_monitor_passes_bad",
+        "name_zh": "验过坏",
+        "unit": "C2-FIREWALL",
+        "wen_core_file": "wen/wen-core/01_c1_four_laws.wenc"
+      },
+      "wen_entries": [
+        {
+          "glue": null,
+          "index": 0,
+          "name": "Tr",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 1,
+          "name": "Q",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 2,
+          "name": "prefixOf",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 3,
+          "name": "T",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 4,
+          "name": "TailProp",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 5,
+          "name": "tGood",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 6,
+          "name": "tBad",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 7,
+          "name": "hAgree",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.WenEntry.hAgree",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 8,
+          "name": "hYes",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.WenEntry.hYes",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 9,
+          "name": "refutes",
+          "restated_as": null,
+          "sort": "carrier"
+        },
+        {
+          "glue": null,
+          "index": 10,
+          "name": "hSound",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.WenEntry.hSound",
+          "sort": "premise"
+        },
+        {
+          "glue": null,
+          "index": 11,
+          "name": "conclusion",
+          "restated_as": "WenBridges.FiniteLogSplitPassesBad.WenEntry.conclusion",
+          "sort": "conclusion"
+        }
+      ]
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [],
           "theorem": "WenBridges.FourLevels.conclusionGlue"
         },
         {
@@ -7927,6 +8330,7 @@
     "formal/Dao/Core/Arithmetic.lean": "b7facede56ca15a256757cedbe495c5de8b5383ba0c6bc0b6465f8c40d55e1da",
     "formal/Dao/Core/Boundaries.lean": "cabfc5b1be50b0d373c4ddd3efec6f72bcfc44020e32972f66753d7f82d8e22c",
     "formal/Dao/Core/Composition.lean": "c768e4e22a63cc2e73d74c46e9bd7bed29ee6c1990b1d309f61fe8364c3b5685",
+    "formal/Dao/Core/FiniteLog.lean": "08c882e95cebcfe7dc5c68f523f3a8e9aa3d28d5289d4a00827851c4d414b5d5",
     "formal/Dao/Core/JointKernel.lean": "0b77344cd2318fc506ab9b033a96e6ed8d86546ae9ebd3aa6e4966d1ed89dc25",
     "formal/Dao/Core/Meta.lean": "0609832d368331adf501701265c093743e624bb5338e57707ff7e3cd8015d6a3",
     "formal/Dao/Core/Observation.lean": "24c6b0d5b1195c6677cc36380532fedd332cbf898365030fa1c897d9d635b476",

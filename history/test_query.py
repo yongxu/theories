@@ -235,7 +235,7 @@ class HistoryQueryRegressionTests(unittest.TestCase):
 
         rc28, out28, _ = _run_cli(["DE-28", "--limit", "1"])
         self.assertEqual(rc28, 0)
-        self.assertIn("[NARROWED: 458→434]", out28)
+        self.assertIn("[NARROWED: 458→434→368]", out28)
 
         rc01, out01, _ = _run_cli(["DE-01", "--limit", "1"])
         self.assertEqual(rc01, 0)

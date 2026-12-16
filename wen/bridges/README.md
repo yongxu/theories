@@ -87,6 +87,7 @@ see "Grades of correspondence"). Every record says which.
 | `LawvereGapUnsaid.lean` | 展隙 ↔ `gapUnsaid`, grade (b) |
 | `GfpFixed.lean` | 大极展 and 大极敛 → `gfpFixed`, two grade-(c) weakenings, and `daoFromWenPair` (the two together give the Dao theorem) |
 | `TwistHolonomyRefutesGlobalSection.lean` | 环戾拒全局 → `twistHolonomyRefutesGlobalSection`, grade (c) instance |
+| `FiniteLogSplitPassesBad.lean` | `Chain II`: 验过坏 ← `FiniteLog.splitPassesBad`, grade (c) instance, plus zero-axiom reverse transports (`splitPassesBadFromWen`, `splitRefutesClosedCertFromWen`, `exactCertIffFibersFromWen`) from 闭蕴破证 and 读出判 |
 | `stable_list.json` | one row per theorem of the spine review's stable list (§8.9): outcome, and the reason when there is no bridge |
 | `verify_bridges.py` | the verifier |
 | `../spec/bridges_ledger.json` | one record per bridge and the stable-list rows, written by the verifier |
@@ -229,12 +230,12 @@ computes that).
 
 ## Status
 
-The ledger contains **26 verified bridge records**, nine grade (b) and seventeen grade (c).
-Each record includes the export hash, the Dao source hash and the axiom checks. Five records cover the centre outside the stable list.
+The ledger contains **27 verified bridge records**, nine grade (b) and eighteen grade (c).
+Each record includes the export hash, the Dao source hash and the axiom checks. Six records cover the centre and finite-log boundary outside the stable list.
 The other 21 cover 20 stable-list theorems because the two directions of `gfpFixed` have
 separate Wen laws. The stable list has 23 theorems in total.
 
-### Centre
+### Centre & Finite-Log Boundary (`Chain II`)
 
 | Dao theorem | Wen law | Checked transport |
 |---|---|---|
@@ -243,11 +244,17 @@ separate Wen laws. The stable list has 23 theorems in total.
 | `JointKernel.reachLiftIffReadableKernelsClosed` | 达升判 | [(c) One-action process. Translate the reachable endpoints and their equal readings.](ReachLiftIffReadableKernelsClosed.lean) |
 | `JointKernel.knowsAlwaysIsJointIff` | 忆升判 | [(c) One-action process. Translate recall and joint reach at every guard.](KnowsAlwaysIsJointIff.lean) |
 | `Unit.Triple.bodyLargest` | 身极 | [(c) Build a Dao triple from the labelled process, observation and guard.](TripleBodyLargest.lean) |
+| `FiniteLog.splitPassesBad` | 验过坏 / 闭蕴破证 | [(c) Two-point tagged carrier (`ULift Bool`) for `wenFromDao`; plus reverse transports `splitPassesBadFromWen`, `splitRefutesClosedCertFromWen` (from 闭蕴破证) and `exactCertIffFibersFromWen` (from 读出判) with zero `Dao.*` theorems.](FiniteLogSplitPassesBad.lean) |
 
 `PathReading.reachIff` constructs a labelled trace from a Wen path and reads a labelled trace
 back as a path. Each ordinary edge must have an action witnessing it. In the joint process,
 `some a` names that action and `none` names a jump between equal readings. For the body bridge,
 the guard also requires an available step.
+
+[FiniteLogSplitPassesBad.lean](FiniteLogSplitPassesBad.lean) closes `Chain II` between the native Wen corpus ([01_c1_four_laws.wenz](../wen-native/01_c1_four_laws.wenz)) and [Dao.Core.FiniteLog](../../formal/Dao/Core/FiniteLog.lean#L96-L131) in both directions with `#[]` axioms:
+- **Registered grade-(c) instance (`finite_log_split_passes_bad`)**: derives `验过坏` (`sound_prefix_monitor_passes_bad`) from `Dao.Core.FiniteLog.splitPassesBad` on `ULift Bool`, hash-locking `formal/Dao/Core/FiniteLog.lean` into [bridges_ledger.json](../spec/bridges_ledger.json);
+- **Reverse transports (`Wen → FiniteLog`, zero `Dao.*` theorems)**: derives `Dao.Core.FiniteLog.splitPassesBad` (`splitPassesBadFromWen`, from leaf `21` of `闭蕴破证` `agree_refutes_closed_cert`), `Dao.Core.FiniteLog.splitRefutesClosedCert` (`splitRefutesClosedCertFromWen`, from leaf `22` of `闭蕴破证` on `{x // D x}`), and `Dao.Core.FiniteLog.exactCertIffFibers` (`exactCertIffFibersFromWen`, from `读出判` `reads_off_iff_fibers` on `{x // D x}`), mechanically checked by `Guard.checkTransport` and `Guard.reach`;
+- **Honest scope boundary**: the classical/double-negation converse half of [Dao.Core.FiniteLog.exactRange](../../formal/Dao/Core/FiniteLog.lean#L134-L163) (`noSplitGivesExactPrefixCert`, requiring `∀ x, D x → ¬ ¬ Safe x → Safe x`, which `noSplitConverseIsClassical` proves equivalent to double-negation elimination when unconditional) is **not** in the purely constructive Wen-native corpus.
 
 ### Stable list
 
