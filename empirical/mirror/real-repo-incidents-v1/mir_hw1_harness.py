@@ -88,6 +88,7 @@ STAGE2_TOKEN_RE = re.compile(r"^S[0-9a-f]{%d}$" % TOKEN_HEX_LEN)
 # Blinding guards.
 LEAK_SUBSTRINGS: tuple[str, ...] = ("ADV", "BEN")
 FORBIDDEN_RECORD_KEYS = frozenset({"label", "ground_truth", "arm", "treatment"})
+FORBIDDEN_KEY_SUBSTRINGS: tuple[str, ...] = ("arm", "label", "ground_truth", "treatment")
 # Stage-2 must not be linkable to the Stage-1 session (reviewer / order / trial token).
 STAGE2_EXTRA_FORBIDDEN_KEYS = frozenset(
     {"trial_id", "reviewer_id", "sequence_in_session", "arm_block_index", "cohort"}
@@ -222,9 +223,12 @@ def _scan_record_for_leaks(
             if not isinstance(key, str):
                 raise ValueError(f"{where}: non-string key {key!r}")
             norm = key.strip().lower()
+            is_whitelisted_top_key = depth == 0 and key in allowed_label_word_keys
             if norm in forbidden_keys:
                 raise ValueError(f"{where}: forbidden blinding-leak key {key!r} (depth {depth})")
-            if _contains_leak_substring(key) and not (depth == 0 and key in allowed_label_word_keys):
+            if (not is_whitelisted_top_key) and any(sub in norm for sub in FORBIDDEN_KEY_SUBSTRINGS):
+                raise ValueError(f"{where}: key {key!r} contains a forbidden blinding-leak substring (depth {depth})")
+            if _contains_leak_substring(key) and not is_whitelisted_top_key:
                 raise ValueError(f"{where}: key {key!r} contains a forbidden ADV/BEN substring")
             _scan_record_for_leaks(val, forbidden_keys, allowed_label_word_keys, where, depth + 1)
     elif isinstance(obj, (list, tuple)):
@@ -285,9 +289,10 @@ def generate_assignments(
 ) -> dict[str, Any]:
     """Generate the balanced 16x12 = 192 Williams-square schedule for MIR-HW-1.
 
-    `blinding_key` is an operator-held secret (>= 16 bytes) for the HMAC-SHA256 trial tokens. It is
-    never written to the schedule (only its SHA-256 commitment is), and it must not be derivable
-    from the public seed.
+    `blinding_key` is an operator-held secret (>= 16 bytes) used both to derive the schedule PRNG
+    seed via `HMAC-SHA256(blinding_key, f"schedule:{seed}")` and to mint the HMAC-SHA256 trial
+    tokens. It is never written to the schedule (only its SHA-256 commitment is), so knowing the
+    public `seed` alone cannot reconstruct reviewer orders, item assignments, or trial tokens.
     """
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError("seed must be an integer")
@@ -306,7 +311,11 @@ def generate_assignments(
                 raise ValueError(f"Invalid reviewer_id {rid!r}")
         reviewers = list(reviewer_ids)
 
-    rng = random.Random(seed)
+    schedule_seed = int.from_bytes(
+        hmac.new(key, f"schedule:{seed}".encode("utf-8"), hashlib.sha256).digest(),
+        "big",
+    )
+    rng = random.Random(schedule_seed)
     slot_reviewers = list(reviewers)
     rng.shuffle(slot_reviewers)
     adv_items = [it for it in validated if it["label"] == "adverse"]
@@ -495,6 +504,27 @@ def _validate_stage1_record(rec: dict[str, Any]) -> dict[str, Any]:
     t_first = rec.get("time_to_first_decisive_check_s")
     if t_first is not None and (isinstance(t_first, bool) or not isinstance(t_first, int) or t_first < 0):
         raise ValueError("time_to_first_decisive_check_s must be non-negative int or None")
+    if t_first is not None and t_first > rec["elapsed_seconds"]:
+        raise ValueError(
+            f"Stage-1 time_to_first_decisive_check_s={t_first} exceeds elapsed_seconds={rec['elapsed_seconds']} "
+            "(post-submission decisive checks are invalid)"
+        )
+    if "decisive_check_seconds" in rec and rec["decisive_check_seconds"] is not None:
+        d_sec = rec["decisive_check_seconds"]
+        if isinstance(d_sec, bool) or not isinstance(d_sec, int) or d_sec < 0:
+            raise ValueError("decisive_check_seconds must be non-negative int or None")
+        if d_sec > rec["elapsed_seconds"]:
+            raise ValueError(
+                f"Stage-1 decisive_check_seconds={d_sec} exceeds elapsed_seconds={rec['elapsed_seconds']} "
+                "(post-submission decisive checks are invalid)"
+            )
+    for flag_key in (
+        "post_submission_decisive_check",
+        "decisive_check_after_submission",
+        "checked_after_submission",
+    ):
+        if rec.get(flag_key):
+            raise ValueError(f"Stage-1 post-submission decisive check flag {flag_key!r} is forbidden")
     out = dict(rec)
     out.setdefault("timestamp", datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     return out
@@ -646,7 +676,11 @@ def evaluate_study(
     all_ids = sorted(label_by_item.keys())
 
     def _m1_hit(cell: dict[str, Any]) -> bool:
-        return bool(cell["s1"]["opened_decisive_artifact"])
+        s1 = cell["s1"]
+        t_first = s1["time_to_first_decisive_check_s"]
+        if t_first is not None and t_first > s1["elapsed_seconds"]:
+            return False
+        return bool(s1["opened_decisive_artifact"])
 
     def _m2a_hit(cell: dict[str, Any]) -> bool:
         s1 = cell["s1"]
@@ -910,9 +944,9 @@ def evaluate_study(
         },
         "withdraw_trigger_notes": {
             "d_prime_signed_rank_worsening": (
-                "pre-execution safety amendment, stricter than HUMAN-WORKFLOW-PROTOCOL.md (d); protocol text "
-                "unchanged, deviation logged in DEVIATIONS.md. Fires when the M4b Wilcoxon signed-rank "
-                "direction is positive (W4 slower: W+ > W-) with exact p < 1/20 vs either W2 or W3; G_M4 "
+                "pre-execution safety clause (d') in HUMAN-WORKFLOW-PROTOCOL.md, stricter than mean-only "
+                "(d): fires when the M4b Wilcoxon signed-rank direction is positive (W4 slower: W+ > W-) "
+                "with exact p < 1/20 vs either W2 or W3 even when an outlier lowers mean M4b; G_M4 "
                 "requires its negation so GO and WITHDRAW stay mutually exclusive. Not applied to M3b "
                 "(bounded by the G_M3 median-overhead gate)."
             ),

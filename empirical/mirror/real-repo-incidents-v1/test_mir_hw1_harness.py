@@ -313,9 +313,21 @@ class TestMirHw1Harness(unittest.TestCase):
             msg = f"MIR-HW-1|stage1|{r['reviewer_id']}|{r['sequence_in_session']}|{r['item_id']}".encode("utf-8")
             self.assertEqual(tid, "T" + hmac.new(TEST_KEY, msg, hashlib.sha256).hexdigest()[:32])
 
-        # Different secret -> disjoint tokens; the key itself is never written to the schedule.
+        # Different secret -> disjoint tokens AND different schedule PRNG seed (same public seed +
+        # unrelated blinding_key + dummy pool cannot reconstruct reviewer orders, item assignments,
+        # or any trial_id/stage2_id token).
         other = hw.generate_assignments(pool, seed=20261216, blinding_key=OTHER_KEY)
         self.assertFalse(set(all_tokens) & ({r["trial_id"] for r in other["assignments"]} | {r["stage2_id"] for r in other["assignments"]}))
+        dummy_pool = [{"item_id": f"D{i:03d}", "label": it["label"]} for i, it in enumerate(pool, start=1)]
+        attacker = hw.generate_assignments(dummy_pool, seed=20261216, blinding_key=OTHER_KEY)
+        atk_tokens = {r["trial_id"] for r in attacker["assignments"]} | {r["stage2_id"] for r in attacker["assignments"]}
+        self.assertEqual(set(all_tokens) & atk_tokens, set())
+        orders_sched = {r["reviewer_id"]: tuple(x["arm"] for x in sched["assignments"] if x["reviewer_id"] == r["reviewer_id"]) for r in rows}
+        orders_atk = {r["reviewer_id"]: tuple(x["arm"] for x in attacker["assignments"] if x["reviewer_id"] == r["reviewer_id"]) for r in attacker["assignments"]}
+        self.assertNotEqual(orders_sched, orders_atk)
+        pairs_sched = [(r["reviewer_id"], r["sequence_in_session"], r["arm"], r["item_id"]) for r in rows]
+        pairs_other = [(r["reviewer_id"], r["sequence_in_session"], r["arm"], r["item_id"]) for r in other["assignments"]]
+        self.assertNotEqual(pairs_sched, pairs_other)
         self.assertNotIn(TEST_KEY.decode("ascii"), json.dumps(sched))
         self.assertEqual(sched["blinding_key_sha256"], hashlib.sha256(TEST_KEY).hexdigest())
         for bad_key in (b"", b"short", None, "a-string-key-of-enough-length"):
@@ -365,10 +377,16 @@ class TestMirHw1Harness(unittest.TestCase):
             rec = _clean_s1()
             rec[key] = val
             s1_leaks.append(rec)
-        for nested_key in ("label", "ground_truth", "arm", "treatment"):
+        for nested_key in ("label", "ground_truth", "arm", "treatment", "assigned_arm", "true_label", "treatment_group"):
             rec = _clean_s1()
             rec["events"] = [{"t": 1, "meta": {nested_key: "x"}}]
             s1_leaks.append(rec)
+        rec = _clean_s1()
+        rec["events"] = [{"t": 1, "meta": {"assigned_arm": W4}}]
+        s1_leaks.append(rec)
+        rec = _clean_s1()
+        rec["assigned_arm"] = "group4"
+        s1_leaks.append(rec)
         rec = _clean_s1()
         rec["events"] = [{"t": 1, "meta": {"tags": ["ok", "item-BEN-3"]}}]
         s1_leaks.append(rec)
@@ -395,10 +413,13 @@ class TestMirHw1Harness(unittest.TestCase):
             rec = _clean_s2()
             rec[key] = val
             s2_leaks.append(rec)
-        for nested_key in ("label", "ground_truth", "arm", "treatment", "adverse_defect_removed"):
+        for nested_key in ("label", "ground_truth", "arm", "treatment", "assigned_arm", "adverse_defect_removed"):
             rec = _clean_s2()
             rec["detail"] = {"inner": [{nested_key: "x"}]}
             s2_leaks.append(rec)
+        rec = _clean_s2()
+        rec["assigned_arm"] = "group4"
+        s2_leaks.append(rec)
         rec = _clean_s2()
         rec["stage2_id"] = "R01_S05_item"
         s2_leaks.append(rec)
@@ -467,9 +488,50 @@ class TestMirHw1Harness(unittest.TestCase):
                     r["opened_decisive_artifact"] = False
             with self.assertRaises(ValueError, msg=arm):
                 hw.evaluate_study(pool, sched, fast, s2_go)
-        # W1/W2 have no mandatory pause.
-        fast_w1 = [dict(r, elapsed_seconds=29) if arm_by_trial[r["trial_id"]] in (W1, W2) else r for r in s1_go]
+        # W1/W2 have no mandatory pause (pre-submission check stays <= elapsed_seconds).
+        fast_w1 = [
+            dict(
+                r,
+                elapsed_seconds=29,
+                time_to_first_decisive_check_s=10 if r["opened_decisive_artifact"] else None,
+            )
+            if arm_by_trial[r["trial_id"]] in (W1, W2)
+            else r
+            for r in s1_go
+        ]
         hw.evaluate_study(pool, sched, fast_w1, s2_go)
+
+        # (c') Astra blocking #5: 44 W4 decisive checks occurring AFTER submission MUST be REJECTED (never GO).
+        post_sub_t_first = [
+            dict(r, time_to_first_decisive_check_s=r["elapsed_seconds"] + 30)
+            if (arm_by_trial[r["trial_id"]] == W4 and r["opened_decisive_artifact"])
+            else r
+            for r in s1_go
+        ]
+        self.assertEqual(
+            sum(1 for r in post_sub_t_first if arm_by_trial[r["trial_id"]] == W4 and r["opened_decisive_artifact"]),
+            44,
+        )
+        with self.assertRaises(ValueError):
+            hw.evaluate_study(pool, sched, post_sub_t_first, s2_go)
+
+        post_sub_decisive_sec = [
+            dict(r, decisive_check_seconds=r["elapsed_seconds"] + 5)
+            if (arm_by_trial[r["trial_id"]] == W4 and r["opened_decisive_artifact"])
+            else r
+            for r in s1_go
+        ]
+        with self.assertRaises(ValueError):
+            hw.evaluate_study(pool, sched, post_sub_decisive_sec, s2_go)
+
+        post_sub_flag = [
+            dict(r, post_submission_decisive_check=True)
+            if (arm_by_trial[r["trial_id"]] == W4 and r["opened_decisive_artifact"])
+            else r
+            for r in s1_go
+        ]
+        with self.assertRaises(ValueError):
+            hw.evaluate_study(pool, sched, post_sub_flag, s2_go)
 
         # (d) missing / duplicate / extra / mismatched records
         with self.assertRaises(ValueError):
@@ -568,7 +630,7 @@ class TestMirHw1Harness(unittest.TestCase):
         # fire; the pre-execution amendment (d') catches the significant signed-rank worsening.
         self.assertFalse(rep_a["withdraw_triggers"]["d_M4_cost_shifting"])
         self.assertTrue(rep_a["withdraw_triggers"]["d_prime_signed_rank_worsening"])
-        self.assertIn("stricter than HUMAN-WORKFLOW-PROTOCOL.md (d)", rep_a["withdraw_trigger_notes"]["d_prime_signed_rank_worsening"])
+        self.assertIn("pre-execution safety clause (d') in HUMAN-WORKFLOW-PROTOCOL.md", rep_a["withdraw_trigger_notes"]["d_prime_signed_rank_worsening"])
         self.assertEqual(rep_a["decision"], "WITHDRAW")
 
         # (B) Same repair-time differences, but W4 is the arm with the 4 extra M4a errors (p = 1/8):

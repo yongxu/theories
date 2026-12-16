@@ -206,8 +206,8 @@ fn kernel_dropped_budget_and_depth_clauses_now_execute_in_live_wasm() {
           return ptr;
         }
         // Probe canonical tags from exported 0-arg/constructor helpers:
-        // 宇宙阶 tags follow 核格壁(25 ctors: 10..34) + 核施域(13 ctors: 35..47) -> 阶零=48, 阶继=49, 阶大=50, 阶极=51, 阶参=52.
-        // Verify dynamically using 顶施域头 (field 0 = 顶纤 = 35)!
+        // 宇宙阶 tags follow 核格壁(40 ctors: 10..49) + 核施域(13 ctors: 50..62) -> 阶零=63, 阶继=64, 阶大=65, 阶极=66, 阶参=67.
+        // Verify dynamically using 顶施域头 (field 0 = 顶纤 = 50)!
         const topHdr = ex['顶施域头']();
         const tagDingQian = mem64[Number(topHdr) / 8];
         const tagXiHuaQian = tagDingQian + 9n; // 顶纤(+0)..细化纤(+9)
@@ -856,6 +856,127 @@ fn kernel_fiber_byte_equality_is_representation_independent() {
         // Same representation on both sides still works.
         assert.equal(eq(wish(strPacked('同')), wish(strPacked('同'))), 1n);
         assert.equal(eq(wish(strHeader('同')), wish(strHeader('异'))), 0n);
+
+        // (a) `空字列` (`0`) decodes as empty slice `(ptr = 0, len = 0)` and compares equal (`1`)
+        //     to any valid zero-length `[0, ptr]` header or packed `(ptr << 32) | 0` handle,
+        //     while staying unequal (`0`) to non-empty slices and invalid non-zero handles.
+        const emptyHdr = strHeader('');
+        const emptyHdrZeroPtr = allocWords([0n, 0n]);
+        const emptyPacked = strPacked('');
+        assert.equal(eq(wish(0n), wish(emptyHdr)), 1n, '空字列 (0) == zero-length [0, ptr] header');
+        assert.equal(eq(wish(emptyHdr), wish(0n)), 1n, 'zero-length [0, ptr] header == 空字列 (0)');
+        assert.equal(eq(wish(0n), wish(emptyHdrZeroPtr)), 1n, '空字列 (0) == [0, 0] header');
+        assert.equal(eq(wish(0n), wish(emptyPacked)), 1n, '空字列 (0) == zero-length packed handle');
+        assert.equal(eq(wish(0n), wish(strHeader('a'))), 0n, '空字列 (0) != non-empty header');
+        assert.equal(eq(wish(0n), wish(5n)), 0n, '空字列 (0) != invalid small integer handle');
+
+        // (b) High-bit 32-bit pointer `0x80000000` (`>= 2^31`, permitted by min-only memory limits):
+        //     packed `(0x80000000 << 32) | len` has bit 63 set (negative as signed `i64`), so
+        //     `emit_str_decode` MUST compare against `HEAP_BASE << 32` with unsigned `i64.ge_u`.
+        const curPages = ex.memory.buffer.byteLength / 65536;
+        const targetPages = 32769; // 0x8001_0000 bytes (> 0x8000_0000)
+        if (curPages < targetPages) {
+          const grown = ex.memory.grow(targetPages - curPages);
+          assert.notEqual(grown, -1, 'grow WASM linear memory past 0x80000000');
+        }
+        const hiPtr = 0x80000000n;
+        const hiBytes = enc.encode('高址字列');
+        mem8().set(hiBytes, Number(hiPtr));
+        const hiPacked = (hiPtr << 32n) | BigInt(hiBytes.length);
+        assert.ok(BigInt.asIntN(64, hiPacked) < 0n, 'packed 0x80000000 handle must have sign bit 63 set');
+        assert.equal(eq(wish(hiPacked), wish(strHeader('高址字列'))), 1n, 'high-bit packed handle == matching header');
+        assert.equal(eq(wish(strHeader('高址字列')), wish(hiPacked)), 1n, 'matching header == high-bit packed handle');
+        assert.equal(eq(wish(hiPacked), wish(strHeader('异址字列'))), 0n, 'high-bit packed handle != distinct bytes');
+        const hiEmptyPacked = hiPtr << 32n;
+        assert.equal(eq(wish(hiEmptyPacked), wish(0n)), 1n, 'zero-length high-bit packed handle == 空字列');
+        "#,
+    );
+}
+
+/// Budgeted helpers whose return domain is plain numeric (`自然数`, e.g. returning `十二` = `12`,
+/// which numerically coincides with `停机漏错` tag `12`) must NEVER have their numeric return
+/// hijacked by automatic `核误码` propagation (`emit_propagate_kernel_err`), whereas error-bearing
+/// budgeted kernel routines (`判阶不逾`, etc.) continue propagating `核误码` tags `[12..47]`.
+#[test]
+fn budgeted_numeric_helper_returning_twelve_does_not_misfire_as_kernel_err() {
+    let mut loaded = load_dir_sources("wen4-kernel", &KERNEL_FILES);
+    let probe_src = r#"
+立运曰读数，入算属核预算：
+  返十二。乃止。
+
+立运曰调读数加一，入算属核预算：
+  令值为读数以算；
+  返继值。乃止。
+
+立运曰计步读十二，入算属核预算：
+  扣预算步以算；
+  返十二。乃止。
+
+立运曰调计步加一，入算属核预算：
+  令值为计步读十二以算；
+  返继值。乃止。
+
+立运曰读已用步，入算属核预算：
+  返算之已用步数。乃止。
+
+立运曰调已用步加一，入算属核预算：
+  令值为读已用步以算；
+  返继值。乃止。
+
+立运曰建空愿纤：
+  返愿许纤以空字列。乃止。
+"#;
+    loaded.push((String::from("探针.wen4"), String::from(probe_src)));
+    let (art, diags) = compile_wen4_to_wasm_with_diagnostics(&load_kernel_refs(&loaded))
+        .expect("compile wen4-kernel + numeric probe helpers");
+    for name in [
+        "读数",
+        "调读数加一",
+        "计步读十二",
+        "调计步加一",
+        "读已用步",
+        "调已用步加一",
+        "建空愿纤",
+    ] {
+        let r = diags.routines.iter().find(|r| r.name == name).expect(name);
+        assert!(r.is_clean(), "{name} must compile with 0 drops & 0 fallbacks, got {r:?}");
+    }
+
+    run_kernel_js(
+        "wen4_budgeted_numeric_vs_err",
+        &art.wasm_bytes,
+        r#"
+        // 1. Plain `自然数` helper `读数(算)` returns `十二` (`12`, same raw integer as `停机漏错`!):
+        //    `令值为读数以算；返继值` MUST compute `12 + 1 = 13` (NOT short-circuit with `12`!).
+        assert.equal(ex['读数'](freshBudget()), 12n);
+        assert.equal(ex['调读数加一'](freshBudget()), 13n, '令值为读数以算；返继值 must return 13, not 12');
+
+        // 2. Budget-charging `自然数` helper `计步读十二(算)` charges 1 step and returns `12`:
+        //    with ample budget caller returns `13`; with exhausted step budget `计步读十二` itself
+        //    propagates `步数逾限错` (`44`).
+        const bStepOk = freshBudget({ maxStep: 5 });
+        assert.equal(ex['调计步加一'](bStepOk), 13n, 'budget-charging numeric helper must still return 13 to caller');
+        assert.equal(mem64()[Number(bStepOk) / 8 + 1], 1n, '计步读十二 must charge 已用步数 = 1');
+
+        // 3. Field-reading `自然数` helper `读已用步(算)` when `已用步数 == 12` returns `12`,
+        //    and caller `调已用步加一` returns `13`!
+        const bTwelve = freshBudget({ maxStep: 64 });
+        mem64()[Number(bTwelve) / 8 + 1] = 12n;
+        assert.equal(ex['调已用步加一'](bTwelve), 13n, 'field-reading numeric helper returning 12 must yield 13 after 返继值');
+
+        // 4. Source-level `空字列` inside `愿许纤以空字列` compares equal (`1`) to zero-length `[0, ptr]` header!
+        const srcEmptyWish = ex['建空愿纤']();
+        const hdrEmptyWish = allocWords([tagYuanXu, strHeader('')]);
+        assert.equal(ex['判纤式逐字相等'](srcEmptyWish, hdrEmptyWish, freshBudget()), 1n);
+
+        // 5. All `判阶不逾` budget-exhaustion error tags (`45`, `47`, `46`) still propagate cleanly!
+        const one = USucc(U0());
+        assert.equal(errVisit, 45n);
+        assert.equal(errDepth, 46n);
+        assert.equal(errBranch, 47n);
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxVisit: 0 })), 45n);
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxBranch: 0 })), 47n);
+        assert.equal(ex['判阶不逾'](one, U0(), freshBudget({ maxDepth: 0 })), 46n);
         "#,
     );
 }
@@ -873,7 +994,7 @@ fn kernel_fiber_byte_equality_is_representation_independent() {
 fn isolated_micro_repro_qiu_binding_and_budget_guard_lowering_ab() {
     // Controlled isolated A/B micro-repro of two clause-lowering patterns:
     //   1. `求<var>为<expr>` binding feeding `规整阶不逾` (same syntactic pattern as L125, isolated
-    //      from upstream `采右阶极参` dropped stack ops via synthetic `建阶形` / `核常偏序`)
+    //      here via synthetic `建阶形` / `核常偏序`; the live `采右阶极参` + L125 pipeline runs above)
     //   2. `扣遍访数以算，若败即返遍访逾限错` budget-guard short-circuit (same pattern as L22)
     let executed_src = r#"
 立定域曰规整阶形，具常偏置属自然数、参偏置序阵属序阵。

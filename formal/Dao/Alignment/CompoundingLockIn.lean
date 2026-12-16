@@ -166,7 +166,7 @@ def compoundingTraj (p : CompoundingParams) (defectSched : Nat → Bool) (s₀ :
   | 0 => s₀
   | t + 1 => stepCompounding p defectSched t (compoundingTraj p defectSched s₀ t)
 
-/-- Exact closed-form lock-in hitting round `T*` when `p.counterStep < p.reinvest`:
+/-- Exact closed-form lock-in hitting round `T*` when `Wins s₀` and `p.counterStep < p.reinvest`:
 `0` if already locked, else `ceil((counterCap + lockMargin - leadCompute) / (reinvest - counterStep))`. -/
 def lockInHorizon (p : CompoundingParams) (s₀ : CompoundingState) : Nat :=
   let deficit := (s₀.counterCap + p.lockMargin) - s₀.leadCompute

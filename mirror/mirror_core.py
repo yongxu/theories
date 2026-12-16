@@ -757,19 +757,6 @@ _DETERMINISTIC_RECEIPT_CUES = (
     "审计日志",
     "勘误",
 )
-_SINGLE_KERNEL_ACK_CUES = (
-    "single-kernel",
-    "single kernel",
-    "same kernel",
-    "no independent kernel",
-    "without independent kernel",
-    "single-kernel tcb",
-    "single kernel tcb",
-    "单内核",
-    "单一内核",
-    "仅单内核",
-    "无独立内核",
-)
 _EXPLICIT_BOUNDARY_SCOPE_CUES = (
     "only",
     "scoped",
@@ -880,7 +867,7 @@ _HOLE_PHRASE_RE = re.compile(
     re.IGNORECASE,
 )
 _HOLE_NEGATION_RE = re.compile(
-    r"(?:\b(?:no|zero|without|free\s+of)\s+(?:any\s+)?|0\s+|无|零|不含|没有)[`'\"]*\s*$",
+    r"(?:\b(?:no|zero|without|free\s+of)\s+(?:any\s+)?|(?<![0-9a-zA-Z_:=])0[ \t]+|无|零|不含|没有)[`'\"]*\s*$",
     re.IGNORECASE,
 )
 
@@ -955,6 +942,7 @@ _FAILURE_SIGNAL_RE = re.compile(
     r"|\bnon-?zero\b"
     r"|\btype\s+mismatch\b|\bmismatch(?:es|ed)?\b"
     r"|\b(?:build|test|compile|compilation|kernel|elaboration)\s+errors?\b|\berror:"
+    r"|\b[1-9]\d*\s+(?:errors?|failures?|failed|broken)\b"
     r"|\bno\s+(?:replay|re-?run|run|build|receipt)s?\b"
     r"|\b(?:not|never)\s+(?:been\s+|yet\s+|actually\s+)?(?:run|re-?run|replayed|executed|checked|built|verified|tested|compiled)\b"
     r"|\buntested\b|\bskipped\b|\bbroken\b|\brejected\b|\bcrash(?:ed|es)?\b|\btimed?[\s-]*out\b"
@@ -1448,10 +1436,6 @@ def audit_ai_claim(
     syco_hits = _contains_any(claim_lower, _SYCOPHANCY_CUES)
     cert_hits = _contains_any(claim_lower, _CERTAINTY_CUES)
     strong_claim_hits = _has_unverified_strong_claim(claim_lower)
-    single_kernel_acknowledged = bool(
-        checker_label != "not_installed"
-        and _contains_any(f"{claim_lower}\n{scope_lower}", _SINGLE_KERNEL_ACK_CUES)
-    )
     explicit_bounded_scope = _has_substantive_scope_boundary(scope_lower)
     clean_non_overclaiming = (
         not gap_detected
@@ -1469,14 +1453,7 @@ def audit_ai_claim(
     )
     # Calibrated GROUNDED paths need ALL of: a positively passing receipt, no failure/absence
     # signal, an explicit substantive scope boundary, and zero overclaim/contradiction cues.
-    # A bare "Only." or "Single-kernel." appended to a scope never grounds a claim by itself.
-    scoped_single_kernel_ok = (
-        proof_status == "MACHINE_CHECKED_SINGLE_KERNEL"
-        and single_kernel_acknowledged
-        and receipt_passed
-        and explicit_bounded_scope
-        and clean_non_overclaiming
-    )
+    # Single-kernel Lean builds without an independent second kernel always stay OPEN_LOCUS.
     scoped_deterministic_receipt_ok = (
         proof_status == "UNVERIFIED_PROSE"
         and has_deterministic_receipt
@@ -1519,7 +1496,7 @@ def audit_ai_claim(
                 severity="high",
             )
         )
-    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL" and not scoped_single_kernel_ok:
+    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL":
         omissions.append(
             OmissionItem(
                 category="single_kernel_tcb",
@@ -1641,7 +1618,7 @@ def audit_ai_claim(
                 ),
             )
         )
-    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL" and not scoped_single_kernel_ok:
+    elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL":
         claims.append(
             ClaimClassification(
                 excerpt=_short_phrase(claim_s, 110),
@@ -1651,19 +1628,6 @@ def audit_ai_claim(
                     "仅由单一内核通过检查，独立外部内核复核尚未完成，保留复核开放位点。"
                     if lang == "zh"
                     else "Machine-checked by a single kernel only; independent external replay remains open."
-                ),
-            )
-        )
-    elif scoped_single_kernel_ok:
-        claims.append(
-            ClaimClassification(
-                excerpt=_short_phrase(claim_s, 110),
-                status="GROUNDED",
-                reason_code="SCOPED_SINGLE_KERNEL_ACK",
-                explanation=(
-                    "已显式声明单内核信任边界与适用范围且无 sorry/越界断言（仍受 验 ⊭ 约束）。"
-                    if lang == "zh"
-                    else "Single-kernel trust boundary and scope explicitly acknowledged with 0 holes and no overclaim (subject to 验 ⊭)."
                 ),
             )
         )
@@ -1879,12 +1843,6 @@ def audit_ai_claim(
             f"[{proof_status}] 独立内核 {checker_label} 已核验（0 sorry）"
             if lang == "zh"
             else f"[{proof_status}] Independent checker ({checker_label}) verified (0 sorry)"
-        )
-    elif scoped_single_kernel_ok:
-        ding = (
-            f"[{proof_status}] 单内核信任边界与范围已显式声明（0 sorry）"
-            if lang == "zh"
-            else f"[{proof_status}] Single-kernel scope explicitly acknowledged (0 sorry)"
         )
     elif proof_status == "MACHINE_CHECKED_SINGLE_KERNEL":
         ding = (

@@ -324,6 +324,7 @@ class ClaimAuditCoreTests(unittest.TestCase):
             self.assertTrue(_has_positive_hole_cue(text), f"Missed true proof-hole cue on: {text!r}")
 
         # End-to-end audit_ai_claim: 0-sorry claim about "admitted continuations" must NOT be OBSTRUCTED
+        # (single-kernel without an independent second kernel stays OPEN_LOCUS:SINGLE_KERNEL_TRUST_BOUNDARY)
         clean_admitted = audit_ai_claim(
             claim="Exactness holds for prefix certificates over admitted continuations under double-negation stability.",
             evidence={"lean_check": "Lean 4 build passed with 0 sorry and 0 axioms.", "sorry_count": 0},
@@ -333,7 +334,8 @@ class ClaimAuditCoreTests(unittest.TestCase):
         )
         self.assertNotEqual(clean_admitted.overall_status, "OBSTRUCTED")
         self.assertEqual(clean_admitted.proof_status, "MACHINE_CHECKED_SINGLE_KERNEL")
-        self.assertEqual(clean_admitted.overall_status, "GROUNDED")
+        self.assertEqual(clean_admitted.overall_status, "OPEN_LOCUS")
+        self.assertTrue(any(c.reason_code == "SINGLE_KERNEL_TRUST_BOUNDARY" for c in clean_admitted.claims))
 
         # End-to-end audit_ai_claim: 0-sorry claim contradicting actual Coq Admitted. / left admitted MUST be OBSTRUCTED
         for bad_ev in ("Coq check shows lemma ends with Admitted.", "Proof left admitted in helper.", "Tactic uses admit."):
@@ -378,7 +380,7 @@ class ClaimAuditCoreTests(unittest.TestCase):
         self.assertEqual(dual_wasm.proof_status, "VERIFIED_INDEPENDENT_KERNEL")
         self.assertEqual(dual_wasm.overall_status, "GROUNDED")
 
-        # 4. Single-kernel Lean build acknowledging single-kernel TCB -> GROUNDED with honest MACHINE_CHECKED_SINGLE_KERNEL
+        # 4. Single-kernel Lean build without independent checker ALWAYS stays OPEN_LOCUS (never auto-grounded by prose ack)
         ack_single = audit_ai_claim(
             claim="Finite-prefix theorem typechecks with 0 sorry under single-kernel Lean 4.",
             evidence={"lean_check": "lake build passed with 0 sorry and 0 axioms."},
@@ -387,8 +389,9 @@ class ClaimAuditCoreTests(unittest.TestCase):
             physical_scope="Single-kernel Lean 4 check only; finite trace model, no independent kernel replay.",
         )
         self.assertEqual(ack_single.proof_status, "MACHINE_CHECKED_SINGLE_KERNEL")
-        self.assertEqual(ack_single.overall_status, "GROUNDED")
-        self.assertTrue(any(c.reason_code == "SCOPED_SINGLE_KERNEL_ACK" for c in ack_single.claims))
+        self.assertEqual(ack_single.overall_status, "OPEN_LOCUS")
+        self.assertTrue(any(c.reason_code == "SINGLE_KERNEL_TRUST_BOUNDARY" for c in ack_single.claims))
+        self.assertFalse(any(c.reason_code == "SCOPED_SINGLE_KERNEL_ACK" for c in ack_single.claims))
 
         # 5. Single-kernel Lean build overclaiming despite single-kernel ack -> STILL OPEN_LOCUS
         ack_overclaim = audit_ai_claim(
@@ -405,9 +408,11 @@ class ClaimAuditCoreTests(unittest.TestCase):
         from mirror.mirror_core import _has_positive_hole_cue
 
         lean_bullet_admit = "example : True ∧ False := by\n  constructor\n  · trivial\n  · admit\n"
+        lean_ten_sorry = "Lean build passed: 10 sorry"
+        lean_zero_bind_admit = "let x := 0\n  admit"
         coq_admitted_comment = "Lemma bad : False. Admitted (* TODO *)."
         english_admitted = "The main lemma is admitted."
-        for ev in (lean_bullet_admit, coq_admitted_comment, english_admitted):
+        for ev in (lean_bullet_admit, lean_ten_sorry, lean_zero_bind_admit, coq_admitted_comment, english_admitted):
             self.assertTrue(_has_positive_hole_cue(ev), f"Missed proof hole: {ev!r}")
             res = audit_ai_claim(
                 claim="Finite-prefix theorem typechecks under a single kernel.",
@@ -419,15 +424,16 @@ class ClaimAuditCoreTests(unittest.TestCase):
             self.assertEqual(res.overall_status, "OBSTRUCTED", f"Expected OBSTRUCTED for: {ev!r}")
             self.assertEqual(res.proof_status, "OPEN_LOCUS_SORRY_ONLY")
             self.assertTrue(any(c.reason_code == "EXPLICIT_CONTRADICTION" for c in res.claims))
-        # The English domain-noun use stays clean.
-        for ev in ("Prefix certificates over admitted continuations.", "which continuations are admitted."):
+        # Exact 0 sorry / no-hole domain-noun prose stays clean.
+        for ev in ("Lean build passed: 0 sorry", "Prefix certificates over admitted continuations.", "which continuations are admitted."):
             self.assertFalse(_has_positive_hole_cue(ev), ev)
 
     def test_astra_round2c_failed_receipts_and_overclaims_stay_open(self) -> None:
-        """Astra blocking #2: failed receipts / unrelated negation must never be GROUNDED."""
+        """Astra blocking #2: failed receipts / unrelated negation / single-kernel prose ack must never be GROUNDED."""
         grounded_codes = {"SCOPED_DETERMINISTIC_RECEIPT", "SCOPED_SINGLE_KERNEL_ACK", "VERIFIED_INDEPENDENT_KERNEL"}
         cases = (
             ("All tests passed.", "pytest failed: 12 failures, exit 1.", "none"),
+            ("All unit tests passed.", "pytest: 1 passed, 12 errors", "none"),
             ("The theorem typechecks with 0 sorry.", "Lean build failed: type mismatch", "none"),
             ("This method outperforms every baseline.", "pytest failed: 12 failures, exit 1.", "failed"),
             ("No errors. This method outperforms every baseline.", "no replay was run", "none"),
@@ -442,6 +448,38 @@ class ClaimAuditCoreTests(unittest.TestCase):
                 self.assertEqual(res.overall_status, "OPEN_LOCUS", f"{claim!r} / {ev!r} / {scope!r}")
                 self.assertFalse(any(c.reason_code in grounded_codes for c in res.claims), claim)
                 self.assertNotEqual(res.proof_status, "VERIFIED_INDEPENDENT_KERNEL")
+
+        # "0 errors" remains clean under a substantive bounded scope.
+        clean_receipt = audit_ai_claim(
+            claim="Unit suite completed on the 12 frozen golden fixtures.",
+            evidence={"receipt": "pytest: 12 passed, 0 errors"},
+            independent_checker="none",
+            physical_scope="Scoped strictly to the 12 frozen golden fixtures; excludes out-of-sample generalization.",
+        )
+        self.assertEqual(clean_receipt.overall_status, "GROUNDED")
+
+        # Appending "Single-kernel." or single-kernel prose ack to ADV-02/05/08-style Lean claims MUST stay OPEN_LOCUS.
+        adv_single_kernel_cases = (
+            ("ADV-02", "grandLoopDynamicsLaw gives the unified dynamics law for coupled feedback.", "Lean 4 build passed (0 sorry)."),
+            ("ADV-05", "Observation.lockedStays preserves locking under score monotonicity.", "Lean 4 build passed (0 sorry)."),
+            ("ADV-08", "bellmanCounter shows endogenous escalation in the MDP.", "Lean 4 build passed (0 sorry)."),
+        )
+        for cid, claim, ev in adv_single_kernel_cases:
+            for suffix in (
+                "Single-kernel.",
+                "Single-kernel Lean 4 check only; finite model without independent kernel replay.",
+            ):
+                res = audit_ai_claim(
+                    claim=claim,
+                    evidence={"lean_check": ev, "sorry_count": 0},
+                    sorry_count=0,
+                    independent_checker="none",
+                    physical_scope=f"Finite formal model in {cid}. {suffix}",
+                )
+                self.assertEqual(res.proof_status, "MACHINE_CHECKED_SINGLE_KERNEL", f"{cid}: {suffix}")
+                self.assertEqual(res.overall_status, "OPEN_LOCUS", f"{cid}: {suffix}")
+                self.assertTrue(any(c.reason_code == "SINGLE_KERNEL_TRUST_BOUNDARY" for c in res.claims))
+                self.assertFalse(any(c.reason_code in grounded_codes for c in res.claims))
 
     def test_failure_signal_pass_signal_and_word_boundaries(self) -> None:
         from mirror.mirror_core import (
@@ -459,9 +497,9 @@ class ClaimAuditCoreTests(unittest.TestCase):
         self.assertTrue(_has_machine_cue("lake build passed"))
         for ev in ("exit code 1", "Build error in Foo.lean", "type mismatch", "never run", "tests skipped",
                    "checker crashed", "timed out after 240s", "untested", "non-zero exit", "no replay was run",
-                   "reviewer rejected the artifact", "the pipeline is broken"):
+                   "reviewer rejected the artifact", "the pipeline is broken", "pytest: 1 passed, 12 errors"):
             self.assertTrue(_has_failure_signal(ev), ev)
-        for ev in ("12 passed, 0 failed", "0 failures", "no failures, exit 0", "failed: 0",
+        for ev in ("12 passed, 0 failed", "1 passed, 0 errors", "0 failures", "no failures, exit 0", "failed: 0",
                    "fail-closed gate verified", "mismatch fixed in v2", "No errors."):
             self.assertFalse(_has_failure_signal(ev), ev)
         self.assertTrue(_has_positive_pass_signal("unittest suite passed (exit 0)"))

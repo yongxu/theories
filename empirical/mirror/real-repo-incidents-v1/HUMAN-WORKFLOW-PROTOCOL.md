@@ -69,7 +69,7 @@ Define four conjunctive gates:
 1. **`G_W2` (Beats `W2_ProvenanceOnly`):** `M2a(W4) - M2a(W2) >= 0.10` (`p < 0.05`) **AND** `M2b(W4) >= 0.90`.
 2. **`G_W3` (Beats `W3_MatchedPauseEqualInfo`):** `M2a(W4) > M2a(W3)` (`p < 0.05`) **AND** `M1(W4) >= M1(W3)` (point estimate non-inferior; `M1` alone never overrides a non-significant `M2a`).
 3. **`G_M3` (Bounded Needless Interruptions):** `M3a(W4) <= 0.10` **AND** `median_overhead(M3b, W4 - W2) <= 20s`.
-4. **`G_M4` (Unconfounded Net Downstream Reduction across all `48` items/arm):** `M4a(W4) <= min(M4a(W2), M4a(W3))` **AND** `M4b(W4) <= min(M4b(W2), M4b(W3))`, with at least one of `M4a` or `M4b` strictly lower than both `W2` and `W3` (`p < 0.05`).
+4. **`G_M4` (Unconfounded Net Downstream Reduction across all `48` items/arm):** `M4a(W4) <= min(M4a(W2), M4a(W3))` **AND** `M4b(W4) <= min(M4b(W2), M4b(W3))`, with at least one of `M4a` or `M4b` strictly lower than both `W2` and `W3` (`p < 0.05`; exact two-sided McNemar for `M4a`, exact two-sided Wilcoxon signed-rank with negative direction `W- > W+` on `W4 - rival` for `M4b`), **AND** no statistically significant `M4b` signed-rank worsening (`(d')` below does not hold).
 
 ### Mutually Exclusive & Jointly Exhaustive Outcomes (Per [`AGENTS.md#when-to-continue`](../../../AGENTS.md#when-to-continue) & [`DE-14`](../../../history/archaeology/ledgers/dead-ends-and-retractions.zh.md#L105))
 
@@ -78,10 +78,10 @@ Every completed trial maps to **exactly one** of the following three disjoint ou
 | Outcome | Exact Logical Condition | Mandatory Action |
 |---|---|---|
 | **`GO`** | `G_W2 ∧ G_W3 ∧ G_M3 ∧ G_M4` all hold. | `W4` is supported for a follow-up pilot; keep `W4` advisory-only (never auto-blocking). |
-| **`WITHDRAW`** | Any hard failure holds: **(a)** `M3a(W4) > 0.10`, **OR (b)** `M2b(W4) < 0.90`, **OR (c)** `M2a(W4) <= M2a(W2)` or `M2a(W4) <= M2a(W3)` (zero/negative catch gain over a cheap rival), **OR (d)** `M4a(W4) > min(M4a(W2), M4a(W3))` or `M4b(W4) > max(M4b(W2), M4b(W3))` (downstream cost-shifting). | **STOP the line and formally withdraw `W4`.** Do NOT iterate another prompt/UI version on these items. Adopt `W2_ProvenanceOnly` or `W3_MatchedPauseEqualInfo` (whichever dominates on `M2`/`M4`) and close `L10` accordingly. |
-| **`INCONCLUSIVE / NO-GO`** | Neither `GO` nor `WITHDRAW` holds (i.e., zero hard failures — `M3a <= 0.10`, `M2b >= 0.90`, positive point-estimate catch gain over `W2` and `W3`, no downstream worsening — yet at least one effect-size or `p < 0.05` gate in `G_W2..G_M4` was not cleared). | **Do NOT deploy `W4` and do NOT re-tune on this pool.** Retain `W2`/`W3` as default; any renewed evaluation requires a freshly curated, newly frozen item pool with pre-registered power justification. |
+| **`WITHDRAW`** | Any hard failure holds: **(a)** `M3a(W4) > 0.10`, **OR (b)** `M2b(W4) < 0.90`, **OR (c)** `M2a(W4) <= M2a(W2)` or `M2a(W4) <= M2a(W3)` (zero/negative catch gain over a cheap rival), **OR (d)** `M4a(W4) > min(M4a(W2), M4a(W3))` or `M4b(W4) > max(M4b(W2), M4b(W3))` (downstream cost-shifting), **OR (d')** `M4b` shows statistically significant Wilcoxon signed-rank worsening (`W+ > W-` on `W4 - rival`, exact two-sided `p < 0.05`) against either `W2` or `W3` (even if an outlier lowers mean `M4b`). | **STOP the line and formally withdraw `W4`.** Do NOT iterate another prompt/UI version on these items. Adopt `W2_ProvenanceOnly` or `W3_MatchedPauseEqualInfo` (whichever dominates on `M2`/`M4`) and close `L10` accordingly. |
+| **`INCONCLUSIVE / NO-GO`** | Neither `GO` nor `WITHDRAW` holds (i.e., zero hard failures — `M3a <= 0.10`, `M2b >= 0.90`, positive point-estimate catch gain over `W2` and `W3`, zero mean or signed-rank downstream worsening — yet at least one effect-size or `p < 0.05` gate in `G_W2..G_M4` was not cleared). | **Do NOT deploy `W4` and do NOT re-tune on this pool.** Retain `W2`/`W3` as default; any renewed evaluation requires a freshly curated, newly frozen item pool with pre-registered power justification. |
 
-*(Mutual exclusivity check: every clause `(a)–(d)` of `WITHDRAW` strictly negates at least one conjunct of `GO` — `(a)` negates `G_M3`, `(b)` and `(c)` negate `G_W2`/`G_W3`, `(d)` negates `G_M4` — and `INCONCLUSIVE / NO-GO` is the exact complement `¬GO ∧ ¬WITHDRAW`.)*
+*(Mutual exclusivity check: every clause `(a)–(d')` of `WITHDRAW` strictly negates at least one conjunct of `GO` — `(a)` negates `G_M3`, `(b)` and `(c)` negate `G_W2`/`G_W3`, `(d)` and `(d')` negate `G_M4` — and `INCONCLUSIVE / NO-GO` is the exact complement `¬GO ∧ ¬WITHDRAW`.)*
 
 ---
 

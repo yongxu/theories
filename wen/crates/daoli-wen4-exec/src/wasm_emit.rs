@@ -146,8 +146,8 @@ struct EmitTables {
     ctor_arity: BTreeMap<String, usize>,
     record_field_offsets: BTreeMap<(String, String), u32>,
     unique_field_offsets: BTreeMap<String, u32>,
-    /// Routines taking a `核预算` parameter: budgeted kernel routines, which signal failure by
-    /// returning a `核误码` constructor tag.
+    /// Routines taking a `核预算` parameter whose return domain can carry an unboxed `核误码`
+    /// constructor tag (excluding plain numeric / `自然数`-returning helpers).
     budgeted_fns: BTreeSet<String>,
     /// Inclusive tag range `[lo, hi]` of the `核误码` constructors, when that ADT is declared
     /// (constructor tags are assigned consecutively per `立型曰`).
@@ -673,10 +673,12 @@ impl<'a> FnCodeBuilder<'a> {
 
     /// Decode ONE `字列` operand `s_slot` into `(p_slot, l_slot)` and set `valid_slot` (`i64` 0/1),
     /// independently of how the other operand is represented:
-    /// - heap `[len, data_ptr]` header when `HEAP_BASE <= s < 2^32` (header must lie in memory);
-    /// - packed `(ptr << 32) | len` handle when `s >= HEAP_BASE << 32`;
+    /// - `0` (`空字列`) -> valid empty slice `(ptr = 0, len = 0)`;
+    /// - heap `[len, data_ptr]` header when `HEAP_BASE <=_u s <_u 2^32` (header must lie in memory);
+    /// - packed `(ptr << 32) | len` handle when `s >=_u (HEAP_BASE << 32)` (unsigned `i64.ge_u`, so
+    ///   valid pointers `>= 0x8000_0000` with bit 63 set are never rejected as negative `i64`);
     /// - anything else is not a decodable slice (`valid = 0`).
-    /// A decoded slice is valid only when `len >= 0`, `ptr >= 0` and `ptr + len` fits in memory.
+    /// A decoded slice is valid only when `len >= 0`, `ptr >= 0` and `(ptr + len) <=_u mem_limit`.
     fn emit_str_decode(&mut self, s_slot: u32, p_slot: u32, l_slot: u32, valid_slot: u32) {
         self.i64_const(0);
         self.local_set(p_slot);
@@ -684,13 +686,21 @@ impl<'a> FnCodeBuilder<'a> {
         self.local_set(l_slot);
         self.i64_const(0);
         self.local_set(valid_slot);
+        // Representation 0: `空字列` (`0`) -> empty slice `(0, 0)`.
+        self.local_get(s_slot);
+        self.op(0x50); // i64.eqz
+        self.op(0x04); // if (void)
+        self.op(VOID_BLOCK);
+        self.i64_const(1);
+        self.local_set(valid_slot);
+        self.op(0x05); // else
         // Representation A: heap `[len, data_ptr]` header.
         self.local_get(s_slot);
         self.i64_const(HEAP_BASE);
-        self.op(0x59); // i64.ge_s
+        self.op(0x5a); // i64.ge_u
         self.local_get(s_slot);
         self.i64_const(1i64 << 32);
-        self.op(0x53); // i64.lt_s
+        self.op(0x54); // i64.lt_u
         self.op(0x71); // i32.and
         self.op(0x04); // if (void)
         self.op(VOID_BLOCK);
@@ -707,7 +717,7 @@ impl<'a> FnCodeBuilder<'a> {
         self.op(0x05); // else: Representation B: packed `(ptr << 32) | len`
         self.local_get(s_slot);
         self.i64_const(HEAP_BASE << 32);
-        self.op(0x59); // i64.ge_s
+        self.op(0x5a); // i64.ge_u (unsigned: permits high-bit 32-bit pointers >= 0x8000_0000!)
         self.op(0x04); // if (void)
         self.op(VOID_BLOCK);
         self.local_get(s_slot);
@@ -722,23 +732,24 @@ impl<'a> FnCodeBuilder<'a> {
         self.local_set(valid_slot);
         self.op(0x0b); // end packed if
         self.op(0x0b); // end header/packed if
-        // valid &= len >= 0 && ptr >= 0 && ptr + len <= memory byte limit
+        self.op(0x0b); // end 空字列 if
+        // valid &= len >= 0 && ptr >= 0 && (ptr + len) <=_u memory byte limit
         self.local_get(valid_slot);
         self.i64_const(0);
         self.op(0x52); // valid != 0
         self.local_get(l_slot);
         self.i64_const(0);
-        self.op(0x59); // len >= 0
+        self.op(0x59); // len >=_s 0
         self.op(0x71);
         self.local_get(p_slot);
         self.i64_const(0);
-        self.op(0x59); // ptr >= 0
+        self.op(0x59); // ptr >=_s 0
         self.op(0x71);
         self.local_get(p_slot);
         self.local_get(l_slot);
-        self.op(0x7c); // ptr + len
+        self.op(0x7c); // ptr + len (cannot wrap u64 when ptr, len in [0, 2^63 - 1])
         self.emit_mem_byte_limit();
-        self.op(0x57); // <= limit
+        self.op(0x58); // i64.le_u <= limit
         self.op(0x71);
         self.op(0xad); // i64.extend_i32_u
         self.local_set(valid_slot);
@@ -2131,6 +2142,508 @@ fn build_wen4_compile_wrapper(target_fn_idx: u32) -> Vec<u8> {
     body
 }
 
+struct FnReturnProfile {
+    has_explicit_err: bool,
+    has_in_range_int_return: bool,
+    has_plain_num_return: bool,
+    has_non_err_non_num_return: bool,
+}
+
+fn is_plain_numeric_type(ty: &str) -> bool {
+    matches!(ty, "自然数" | "定整" | "数")
+}
+
+fn collect_local_record_types<'a>(stmts: &'a [ExecStmt], out: &mut BTreeMap<&'a str, &'a str>) {
+    for st in stmts {
+        match st {
+            ExecStmt::Let {
+                name,
+                expr: ExecExpr::RecordLit { record, .. },
+            } => {
+                out.insert(name.as_str(), record.as_str());
+            }
+            ExecStmt::LoopUntil { body, .. } => collect_local_record_types(body, out),
+            ExecStmt::Branch { arms, .. } => {
+                for arm in arms {
+                    collect_local_record_types(&arm.body, out);
+                }
+            }
+            ExecStmt::IfElse {
+                then_body,
+                else_body,
+                ..
+            } => {
+                collect_local_record_types(then_body, out);
+                collect_local_record_types(else_body, out);
+            }
+            _ => {}
+        }
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn expr_is_plain_numeric(
+    expr: &ExecExpr,
+    num_locals: &BTreeSet<&str>,
+    local_rec_types: &BTreeMap<&str, &str>,
+    record_field_types: &BTreeMap<(&str, &str), &str>,
+    unique_numeric_fields: &BTreeSet<&str>,
+    numeric_fns: &BTreeSet<String>,
+    non_err_ctor_tags: &BTreeSet<i64>,
+    (lo, hi): (i64, i64),
+) -> bool {
+    match expr {
+        ExecExpr::Succ(_)
+        | ExecExpr::ArrayLen(_)
+        | ExecExpr::LoadU8(_)
+        | ExecExpr::LoadI64(_)
+        | ExecExpr::HeapTop => true,
+        ExecExpr::BinOp { op, .. } => matches!(
+            op,
+            BinOpKind::Add
+                | BinOpKind::Sub
+                | BinOpKind::Mul
+                | BinOpKind::Div
+                | BinOpKind::Rem
+                | BinOpKind::BitAnd
+                | BinOpKind::BitOr
+                | BinOpKind::BitXor
+                | BinOpKind::Shl
+                | BinOpKind::ShrU
+                | BinOpKind::ShrS
+        ),
+        ExecExpr::IntLit(v) => {
+            !matches!(*v, -1 | 0 | 1)
+                && !(*v >= lo && *v <= hi)
+                && !non_err_ctor_tags.contains(v)
+        }
+        ExecExpr::Var(v) => num_locals.contains(v.as_str()),
+        ExecExpr::FieldGet { base, field } => {
+            if let ExecExpr::Var(bname) = base.as_ref() {
+                if let Some(&rty) = local_rec_types.get(bname.as_str()) {
+                    if let Some(&fty) = record_field_types.get(&(rty, field.as_str())) {
+                        return is_plain_numeric_type(fty);
+                    }
+                }
+            }
+            unique_numeric_fields.contains(field.as_str())
+        }
+        ExecExpr::Call { callee, .. } => numeric_fns.contains(callee),
+        _ => false,
+    }
+}
+
+fn expr_is_explicit_err<'a>(
+    expr: &'a ExecExpr,
+    err_ctor_names: &BTreeSet<&str>,
+    err_locals: &BTreeSet<&'a str>,
+) -> bool {
+    match expr {
+        ExecExpr::CtorApp { ctor, args } => {
+            args.is_empty() && err_ctor_names.contains(ctor.as_str())
+        }
+        ExecExpr::Var(name) => {
+            err_ctor_names.contains(name.as_str()) || err_locals.contains(name.as_str())
+        }
+        _ => false,
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn collect_local_facts<'a>(
+    stmts: &'a [ExecStmt],
+    num_locals: &mut BTreeSet<&'a str>,
+    err_locals: &mut BTreeSet<&'a str>,
+    local_rec_types: &BTreeMap<&str, &str>,
+    record_field_types: &BTreeMap<(&str, &str), &str>,
+    unique_numeric_fields: &BTreeSet<&str>,
+    numeric_fns: &BTreeSet<String>,
+    err_ctor_names: &BTreeSet<&str>,
+    non_err_ctor_tags: &BTreeSet<i64>,
+    err_range: (i64, i64),
+) -> bool {
+    let mut changed = false;
+    for st in stmts {
+        match st {
+            ExecStmt::Let { name, expr }
+            | ExecStmt::Assign {
+                target: name,
+                expr,
+            } => {
+                if expr_is_plain_numeric(
+                    expr,
+                    num_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    non_err_ctor_tags,
+                    err_range,
+                ) && num_locals.insert(name.as_str())
+                {
+                    changed = true;
+                }
+                if expr_is_explicit_err(expr, err_ctor_names, err_locals)
+                    && err_locals.insert(name.as_str())
+                {
+                    changed = true;
+                }
+            }
+            ExecStmt::LoopUntil { body, .. } => {
+                if collect_local_facts(
+                    body,
+                    num_locals,
+                    err_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    err_ctor_names,
+                    non_err_ctor_tags,
+                    err_range,
+                ) {
+                    changed = true;
+                }
+            }
+            ExecStmt::Branch { arms, .. } => {
+                for arm in arms {
+                    if collect_local_facts(
+                        &arm.body,
+                        num_locals,
+                        err_locals,
+                        local_rec_types,
+                        record_field_types,
+                        unique_numeric_fields,
+                        numeric_fns,
+                        err_ctor_names,
+                        non_err_ctor_tags,
+                        err_range,
+                    ) {
+                        changed = true;
+                    }
+                }
+            }
+            ExecStmt::IfElse {
+                then_body,
+                else_body,
+                ..
+            } => {
+                if collect_local_facts(
+                    then_body,
+                    num_locals,
+                    err_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    err_ctor_names,
+                    non_err_ctor_tags,
+                    err_range,
+                ) {
+                    changed = true;
+                }
+                if collect_local_facts(
+                    else_body,
+                    num_locals,
+                    err_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    err_ctor_names,
+                    non_err_ctor_tags,
+                    err_range,
+                ) {
+                    changed = true;
+                }
+            }
+            _ => {}
+        }
+    }
+    changed
+}
+
+#[allow(clippy::too_many_arguments)]
+fn scan_stmts_return_profile<'a>(
+    stmts: &'a [ExecStmt],
+    prof: &mut FnReturnProfile,
+    num_locals: &BTreeSet<&'a str>,
+    err_locals: &BTreeSet<&'a str>,
+    local_rec_types: &BTreeMap<&str, &str>,
+    record_field_types: &BTreeMap<(&str, &str), &str>,
+    unique_numeric_fields: &BTreeSet<&str>,
+    numeric_fns: &BTreeSet<String>,
+    err_bearing_fns: &BTreeSet<String>,
+    err_ctor_names: &BTreeSet<&str>,
+    non_err_ctor_tags: &BTreeSet<i64>,
+    (lo, hi): (i64, i64),
+) {
+    for (idx, st) in stmts.iter().enumerate() {
+        match st {
+            ExecStmt::Return(expr) => {
+                if expr_is_explicit_err(expr, err_ctor_names, err_locals) {
+                    prof.has_explicit_err = true;
+                } else if let ExecExpr::IntLit(v) = expr {
+                    if *v >= lo && *v <= hi {
+                        prof.has_in_range_int_return = true;
+                    } else if expr_is_plain_numeric(
+                        expr,
+                        num_locals,
+                        local_rec_types,
+                        record_field_types,
+                        unique_numeric_fields,
+                        numeric_fns,
+                        non_err_ctor_tags,
+                        (lo, hi),
+                    ) {
+                        prof.has_plain_num_return = true;
+                    } else {
+                        prof.has_non_err_non_num_return = true;
+                    }
+                } else if let ExecExpr::Call { callee, .. } = expr {
+                    if err_bearing_fns.contains(callee) {
+                        prof.has_explicit_err = true;
+                    }
+                    if numeric_fns.contains(callee) {
+                        prof.has_plain_num_return = true;
+                    } else {
+                        prof.has_non_err_non_num_return = true;
+                    }
+                } else if expr_is_plain_numeric(
+                    expr,
+                    num_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    non_err_ctor_tags,
+                    (lo, hi),
+                ) {
+                    prof.has_plain_num_return = true;
+                } else {
+                    prof.has_non_err_non_num_return = true;
+                }
+            }
+            ExecStmt::Let {
+                expr: ExecExpr::Call { callee, .. },
+                ..
+            }
+            | ExecStmt::Assign {
+                expr: ExecExpr::Call { callee, .. },
+                ..
+            } => {
+                if err_bearing_fns.contains(callee) {
+                    prof.has_explicit_err = true;
+                }
+            }
+            ExecStmt::CallStmt(ExecExpr::Call { callee, .. }) => {
+                let handled = matches!(
+                    stmts.get(idx + 1),
+                    Some(ExecStmt::IfElse { cond, .. }) if expr_reads_var(cond, "败")
+                );
+                if !handled && err_bearing_fns.contains(callee) {
+                    prof.has_explicit_err = true;
+                }
+            }
+            ExecStmt::GuardPairShortCircuit {
+                first_call,
+                second_call,
+            } => {
+                for call in [first_call, second_call] {
+                    if let ExecExpr::Call { callee, .. } = call {
+                        if err_bearing_fns.contains(callee) {
+                            prof.has_explicit_err = true;
+                        }
+                    }
+                }
+            }
+            ExecStmt::LoopUntil { body, .. } => scan_stmts_return_profile(
+                body,
+                prof,
+                num_locals,
+                err_locals,
+                local_rec_types,
+                record_field_types,
+                unique_numeric_fields,
+                numeric_fns,
+                err_bearing_fns,
+                err_ctor_names,
+                non_err_ctor_tags,
+                (lo, hi),
+            ),
+            ExecStmt::Branch { arms, .. } => {
+                for arm in arms {
+                    scan_stmts_return_profile(
+                        &arm.body,
+                        prof,
+                        num_locals,
+                        err_locals,
+                        local_rec_types,
+                        record_field_types,
+                        unique_numeric_fields,
+                        numeric_fns,
+                        err_bearing_fns,
+                        err_ctor_names,
+                        non_err_ctor_tags,
+                        (lo, hi),
+                    );
+                }
+            }
+            ExecStmt::IfElse {
+                then_body,
+                else_body,
+                ..
+            } => {
+                scan_stmts_return_profile(
+                    then_body,
+                    prof,
+                    num_locals,
+                    err_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    err_bearing_fns,
+                    err_ctor_names,
+                    non_err_ctor_tags,
+                    (lo, hi),
+                );
+                scan_stmts_return_profile(
+                    else_body,
+                    prof,
+                    num_locals,
+                    err_locals,
+                    local_rec_types,
+                    record_field_types,
+                    unique_numeric_fields,
+                    numeric_fns,
+                    err_bearing_fns,
+                    err_ctor_names,
+                    non_err_ctor_tags,
+                    (lo, hi),
+                );
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Identify budgeted routines (`入…属核预算`) whose return domain can carry an unboxed `核误码`
+/// tag in `[lo, hi]` (e.g. status/verdict/ADT/record-returning kernel routines that return or
+/// propagate `核误码`), strictly excluding plain numeric (`自然数` / `定整` / `数`) helpers.
+fn compute_err_bearing_budgeted_fns(
+    program: &ErasedProgram,
+    kernel_err_tags: Option<(i64, i64)>,
+) -> BTreeSet<String> {
+    let Some((lo, hi)) = kernel_err_tags else {
+        return BTreeSet::new();
+    };
+    let err_ctor_names: BTreeSet<&str> = program
+        .adts
+        .iter()
+        .find(|a| a.name == "核误码")
+        .map(|a| a.ctors.iter().map(|c| c.name.as_str()).collect())
+        .unwrap_or_default();
+    let non_err_ctor_tags: BTreeSet<i64> = program
+        .adts
+        .iter()
+        .filter(|a| a.name != "核误码")
+        .flat_map(|a| a.ctors.iter().map(|c| c.tag))
+        .collect();
+
+    let mut record_field_types: BTreeMap<(&str, &str), &str> = BTreeMap::new();
+    let mut field_all_numeric: BTreeMap<&str, bool> = BTreeMap::new();
+    for rec in &program.records {
+        for (fname, fty) in &rec.fields {
+            record_field_types.insert((rec.name.as_str(), fname.as_str()), fty.as_str());
+            let is_num = is_plain_numeric_type(fty);
+            field_all_numeric
+                .entry(fname.as_str())
+                .and_modify(|prev| *prev &= is_num)
+                .or_insert(is_num);
+        }
+    }
+    let unique_numeric_fields: BTreeSet<&str> = field_all_numeric
+        .into_iter()
+        .filter_map(|(fname, all_num)| all_num.then_some(fname))
+        .collect();
+
+    let mut numeric_fns: BTreeSet<String> = BTreeSet::new();
+    let mut err_bearing_fns: BTreeSet<String> = BTreeSet::new();
+
+    loop {
+        let mut changed = false;
+        for f in &program.exec_fns {
+            let has_budget = f.params.iter().any(|(_, ty)| ty == "核预算");
+            let mut local_rec_types: BTreeMap<&str, &str> = BTreeMap::new();
+            let mut num_locals: BTreeSet<&str> = BTreeSet::new();
+            for (pname, pty) in &f.params {
+                local_rec_types.insert(pname.as_str(), pty.as_str());
+                if is_plain_numeric_type(pty) {
+                    num_locals.insert(pname.as_str());
+                }
+            }
+            collect_local_record_types(&f.body, &mut local_rec_types);
+            let mut err_locals: BTreeSet<&str> = BTreeSet::new();
+            while collect_local_facts(
+                &f.body,
+                &mut num_locals,
+                &mut err_locals,
+                &local_rec_types,
+                &record_field_types,
+                &unique_numeric_fields,
+                &numeric_fns,
+                &err_ctor_names,
+                &non_err_ctor_tags,
+                (lo, hi),
+            ) {}
+
+            let mut prof = FnReturnProfile {
+                has_explicit_err: false,
+                has_in_range_int_return: false,
+                has_plain_num_return: false,
+                has_non_err_non_num_return: false,
+            };
+            scan_stmts_return_profile(
+                &f.body,
+                &mut prof,
+                &num_locals,
+                &err_locals,
+                &local_rec_types,
+                &record_field_types,
+                &unique_numeric_fields,
+                &numeric_fns,
+                &err_bearing_fns,
+                &err_ctor_names,
+                &non_err_ctor_tags,
+                (lo, hi),
+            );
+
+            let is_numeric = prof.has_plain_num_return
+                || (prof.has_in_range_int_return
+                    && !prof.has_explicit_err
+                    && !prof.has_non_err_non_num_return);
+            if is_numeric && numeric_fns.insert(f.name.clone()) {
+                changed = true;
+            }
+
+            let can_carry_err = has_budget
+                && !prof.has_plain_num_return
+                && ((prof.has_explicit_err
+                    && (prof.has_non_err_non_num_return || !prof.has_in_range_int_return))
+                    || (prof.has_in_range_int_return && prof.has_non_err_non_num_return));
+            if can_carry_err && err_bearing_fns.insert(f.name.clone()) {
+                changed = true;
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+
+    err_bearing_fns
+}
+
 /// Emit a deterministic, zero-import, zero-float `wasm32` MVP binary from an `ErasedProgram`.
 pub fn emit_wasm32_module(program: &ErasedProgram) -> Result<Vec<u8>, ExecError> {
     emit_wasm32_module_traced(program).map(|(wasm, _)| wasm)
@@ -2180,22 +2693,14 @@ pub fn emit_wasm32_module_traced(
         .get("文四编译")
         .and_then(|&(idx, arity)| if arity == 2 { Some(idx) } else { None });
 
-    let budgeted_fns: BTreeSet<String> = program
-        .exec_fns
-        .iter()
-        .filter(|f| f.params.iter().any(|(_, ty)| ty == "核预算"))
-        .map(|f| f.name.clone())
-        .collect();
-    let kernel_err_tags = program
-        .adts
-        .iter()
-        .find(|a| a.name == "核误码")
-        .and_then(|a| {
-            let lo = a.ctors.iter().map(|c| c.tag).min()?;
-            let hi = a.ctors.iter().map(|c| c.tag).max()?;
-            // Only a consecutive tag block can be tested as a range.
-            (hi - lo + 1 == a.ctors.len() as i64).then_some((lo, hi))
-        });
+    let kernel_err_adt = program.adts.iter().find(|a| a.name == "核误码");
+    let kernel_err_tags = kernel_err_adt.and_then(|a| {
+        let lo = a.ctors.iter().map(|c| c.tag).min()?;
+        let hi = a.ctors.iter().map(|c| c.tag).max()?;
+        // Only a consecutive tag block can be tested as a range.
+        (hi - lo + 1 == a.ctors.len() as i64).then_some((lo, hi))
+    });
+    let budgeted_fns = compute_err_bearing_budgeted_fns(program, kernel_err_tags);
 
     let tables = EmitTables {
         fn_index,
