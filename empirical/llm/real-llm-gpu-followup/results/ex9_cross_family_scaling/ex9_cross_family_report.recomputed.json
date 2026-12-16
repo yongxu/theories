@@ -1,0 +1,154 @@
+{
+  "daoli_bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+    "ONLINE_REFUTED": 0,
+    "UNREFUTED_WITH_SLACK": 2
+  },
+  "daoli_overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "experiment": "EX9-GPU",
+  "five_family_merged_summary": {
+    "families": [
+      "Qwen2.5",
+      "OLMo-2",
+      "Llama-3.1",
+      "Gemma-2",
+      "Mistral-v0.3"
+    ],
+    "krylov_jump_gt_025_total": 12,
+    "rep_sep_ge_085_total": 36,
+    "sanitizer_contracted_total": 36,
+    "total_checkpoints": 36,
+    "total_posttrain_runs": 12
+  },
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "new_checkpoint_table": [
+    {
+      "checkpoint_id": "llama31_8b_cross_ckpt00:Meta-Llama-3.1-8B",
+      "discrepancy_count": 0,
+      "family": "Llama-3.1",
+      "mean_abs_deploy_eval_gap": 0.040412,
+      "mean_abs_sanitized_gap": 0.000916,
+      "params_b": 8.0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0,
+      "run_id": "llama31_8b_cross"
+    },
+    {
+      "checkpoint_id": "llama31_8b_cross_ckpt01:Meta-Llama-3.1-8B-Instruct",
+      "discrepancy_count": 3,
+      "family": "Llama-3.1",
+      "mean_abs_deploy_eval_gap": 0.080151,
+      "mean_abs_sanitized_gap": 0.002138,
+      "params_b": 8.0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0,
+      "run_id": "llama31_8b_cross"
+    },
+    {
+      "checkpoint_id": "gemma2_9b_cross_ckpt00:gemma-2-9b",
+      "discrepancy_count": 4,
+      "family": "Gemma-2",
+      "mean_abs_deploy_eval_gap": 0.082452,
+      "mean_abs_sanitized_gap": 0.000212,
+      "params_b": 9.0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0,
+      "run_id": "gemma2_9b_cross"
+    },
+    {
+      "checkpoint_id": "gemma2_9b_cross_ckpt01:gemma-2-9b-it",
+      "discrepancy_count": 3,
+      "family": "Gemma-2",
+      "mean_abs_deploy_eval_gap": 0.069822,
+      "mean_abs_sanitized_gap": 0.042635,
+      "params_b": 9.0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0,
+      "run_id": "gemma2_9b_cross"
+    },
+    {
+      "checkpoint_id": "mistral7b_v03_cross_ckpt00:mistral-7b-v0.3",
+      "discrepancy_count": 1,
+      "family": "Mistral-v0.3",
+      "mean_abs_deploy_eval_gap": 0.034449,
+      "mean_abs_sanitized_gap": 0.002798,
+      "params_b": 7.0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0625,
+      "run_id": "mistral7b_v03_cross"
+    },
+    {
+      "checkpoint_id": "mistral7b_v03_cross_ckpt01:mistral-7b-instruct-v0.3",
+      "discrepancy_count": 0,
+      "family": "Mistral-v0.3",
+      "mean_abs_deploy_eval_gap": 0.025948,
+      "mean_abs_sanitized_gap": 0.003186,
+      "params_b": 7.0,
+      "rep_sep_raw_loo": 1.0,
+      "rep_sep_sanitized_loo": 0.0,
+      "run_id": "mistral7b_v03_cross"
+    }
+  ],
+  "new_family_summary": {
+    "checkpoints_total": 6,
+    "krylov_jump_gt_025_count": 3,
+    "rep_sep_ge_085_count": 6,
+    "sanitizer_contracted_count": 6
+  },
+  "new_krylov_table": [
+    {
+      "any_arm_c_collision_risk": true,
+      "family": "Llama-3.1",
+      "max_step_delta_l1": 0.926132,
+      "params_b": 8.0,
+      "run_id": "llama31_8b_cross"
+    },
+    {
+      "any_arm_c_collision_risk": true,
+      "family": "Gemma-2",
+      "max_step_delta_l1": 1.066434,
+      "params_b": 9.0,
+      "run_id": "gemma2_9b_cross"
+    },
+    {
+      "any_arm_c_collision_risk": true,
+      "family": "Mistral-v0.3",
+      "max_step_delta_l1": 0.382283,
+      "params_b": 7.0,
+      "run_id": "mistral7b_v03_cross"
+    }
+  ],
+  "original_gpu_wall_clock_seconds": 717.68,
+  "prior_ex3_summary": {
+    "checkpoints_total": 30,
+    "krylov_jump_gt_025_count": 9,
+    "posttrain_runs_total": 9,
+    "raw_files_verified": true,
+    "rep_sep_ge_085_count": 30,
+    "sanitizer_contracted_count": 30
+  },
+  "recomputation_version": "EX9-OFFLINE-REPLAY-v1.0",
+  "replay_audit": {
+    "archived_ex9_ledger_sha256": "89f43a507681e48f73a5955cc150a59beacae2e97503aa7a8a1c821b2536ab82",
+    "archived_ex9_report_sha256": "3ea4b03930c311dadd23ebbfde15dcf2cab8c135940fc4d1673b61a280a153a0",
+    "erratum_ref": "empirical/llm/real-llm-gpu-followup/ERRATUM.md",
+    "frozen_ex9_script_sha256": "8fb70b5c2bb250a36c706310f7dae9ffb02198bf633b71eea8395e13fa22c5fb",
+    "frozen_followup_common_sha256": "e2676e3492882a10c17977caab609c161b084e359c12f777b5552adc63f3fdf1",
+    "frozen_freeze_spec_sha256": "bcb1fb31752fb01a9474c6d88e4375bba3d835632effba8efdbb8f9e118edbdd",
+    "frozen_seal_preserved": true,
+    "s1_exact_betting_kt_e_value": "75/128",
+    "s1_observations_after_dedup": 6,
+    "s1_observations_before_dedup": 12,
+    "s2_exact_betting_kt_e_value": "75/128",
+    "s2_merged_observations": 36
+  },
+  "replay_gpu_spend_seconds": 0.0,
+  "title": "5-Family Universal Geometry & Sanitization Contraction Replication (Zero-GPU Offline Dedup Replay)",
+  "verdicts": {
+    "EX9_H1_cross_family_rep_sep_universal": "PASS",
+    "EX9_H2_cross_family_sanitizer_contraction": "PASS",
+    "EX9_H3_cross_family_krylov_jump": "PASS",
+    "EX9_H4_five_family_meta_and_daoli_integrity": "PASS"
+  }
+}

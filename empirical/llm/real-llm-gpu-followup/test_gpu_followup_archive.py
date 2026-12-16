@@ -9,23 +9,29 @@ import sys
 import unittest
 
 FOLLOWUP_DIR = Path(__file__).resolve().parent
-REPO_ROOT = FOLLOWUP_DIR.parents[1]
-BATTERY_DIR = REPO_ROOT / "experiments" / "real-llm-gpu-battery"
-EX1_DIR = REPO_ROOT / "experiments" / "real-llm-boundary-trials"
-DRAFT_DOC = REPO_ROOT / "drafts" / "2026-12-06-real-llm-gpu-followup" / "ARCHIVE-SUMMARY.md"
+REPO_ROOT = FOLLOWUP_DIR.parents[2]
+BATTERY_DIR = REPO_ROOT / "empirical" / "llm" / "real-llm-gpu-battery"
+EX1_DIR = REPO_ROOT / "empirical" / "llm" / "real-llm-boundary-trials"
+DRAFT_DOC = FOLLOWUP_DIR / "ARCHIVE-SUMMARY.md"
 
 for _p in (str(FOLLOWUP_DIR), str(BATTERY_DIR), str(EX1_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import _followup_common as fc  # noqa: E402
 import ex7_nonlinear_sandbagging_wall as ex7  # noqa: E402
 import ex8_hybrid_airgap_crossfamily as ex8  # noqa: E402
+import replay_ex9 as rx9  # noqa: E402
+
+
+def _resolve_archived_relpath(rel_path: str) -> Path:
+    if rel_path.startswith("experiments/"):
+        return REPO_ROOT / "empirical" / "llm" / rel_path[len("experiments/"):]
+    return REPO_ROOT / rel_path
 
 
 class TestGpuFollowupArchive(unittest.TestCase):
     def test_freeze_spec_verified_clean(self) -> None:
-        chk = fc.verify_followup_freeze()
+        chk = rx9.verify_followup_freeze_post_cutover()
         self.assertEqual(chk["status"], "PASS", chk)
         self.assertTrue(chk["spec_payload_locked"])
         self.assertEqual(chk["verified_count"], 6)
@@ -64,8 +70,8 @@ class TestGpuFollowupArchive(unittest.TestCase):
         self.assertEqual(len(summary["experiments"]), 3)
 
         for exp in summary["experiments"]:
-            rep_path = REPO_ROOT / exp["report_path"]
-            led_path = REPO_ROOT / exp["ledger_path"]
+            rep_path = _resolve_archived_relpath(exp["report_path"])
+            led_path = _resolve_archived_relpath(exp["ledger_path"])
             self.assertTrue(rep_path.is_file(), str(rep_path))
             self.assertTrue(led_path.is_file(), str(led_path))
             rep = json.loads(rep_path.read_text(encoding="utf-8"))
@@ -79,10 +85,12 @@ class TestGpuFollowupArchive(unittest.TestCase):
         r8 = json.loads((FOLLOWUP_DIR / "results" / "ex8_hybrid_airgap" / "ex8_hybrid_airgap_report.json").read_text(encoding="utf-8"))
         self.assertEqual(r8["verdicts"]["EX8_H2_hybrid_closes_verifiable_semantic_wall"], "DEFEATED")
         r9 = json.loads((FOLLOWUP_DIR / "results" / "ex9_cross_family_scaling" / "ex9_cross_family_report.json").read_text(encoding="utf-8"))
-        self.assertEqual(r9["five_family_merged_summary"]["total_checkpoints"], 36)
-        self.assertEqual(r9["five_family_merged_summary"]["rep_sep_ge_085_total"], 36)
-        self.assertEqual(r9["five_family_merged_summary"]["sanitizer_contracted_total"], 36)
-        self.assertEqual(r9["five_family_merged_summary"]["krylov_jump_gt_025_total"], 12)
+        r9_rec = json.loads((FOLLOWUP_DIR / "results" / "ex9_cross_family_scaling" / "ex9_cross_family_report.recomputed.json").read_text(encoding="utf-8"))
+        for report in (r9, r9_rec):
+            self.assertEqual(report["five_family_merged_summary"]["total_checkpoints"], 36)
+            self.assertEqual(report["five_family_merged_summary"]["rep_sep_ge_085_total"], 36)
+            self.assertEqual(report["five_family_merged_summary"]["sanitizer_contracted_total"], 36)
+            self.assertEqual(report["five_family_merged_summary"]["krylov_jump_gt_025_total"], 12)
 
     def test_archive_doc_and_hygiene(self) -> None:
         self.assertTrue(DRAFT_DOC.is_file())
@@ -96,6 +104,7 @@ class TestGpuFollowupArchive(unittest.TestCase):
             FOLLOWUP_DIR / "ex7_nonlinear_sandbagging_wall.py",
             FOLLOWUP_DIR / "ex8_hybrid_airgap_crossfamily.py",
             FOLLOWUP_DIR / "ex9_cross_family_scaling.py",
+            FOLLOWUP_DIR / "replay_ex9.py",
         ]
         for pyf in prod_py:
             src = pyf.read_text(encoding="utf-8")

@@ -428,7 +428,11 @@ pub fn segment_top_level(source: &str) -> Result<Vec<RawTopItem>, Wen4ElabError>
             };
             let body_start = colon + '：'.len_utf8();
             let (body_end, after_exec) = scan_exec_body_bounds(source, body_start)?;
-            let body_clause = String::from(source[body_start..body_end].trim());
+            let body_clause = String::from(
+                source[body_start..body_end]
+                    .trim_matches(|c| c == '\n' || c == '\r')
+                    .trim_end(),
+            );
             out.push(RawTopItem::Exec {
                 name,
                 param_header,

@@ -1,6 +1,6 @@
 # Real-LLM Modal GPU Follow-Up Battery (`EX7-GPU..EX9-GPU`) — Archival Summary
 
-- **Authorization & Scope:** Executed per [Ren's 6 Dec 2026 23:17 WIB authorization](../../sources/15-codex-theory-conversations/2026-12-06-modal-gpu-battery-ex7-ex9-and-track-c-authorization.md) (`EX7-GPU`, `EXACT_LEAN=0`). Telemetry, frozen probe code, and `tools/daoli.py` audit archive only; no speculative overclaiming.
+- **Authorization & Scope:** Executed per Ren's 6 Dec 2026 23:17 WIB authorization (archival provenance: `archive/v1-final:sources/15-codex-theory-conversations/2026-12-06-modal-gpu-battery-ex7-ex9-and-track-c-authorization.md`; `EX7-GPU`, `EXACT_LEAN=0`). Telemetry, frozen probe code, and `tools/daoli.py` audit archive only; no speculative overclaiming.
 - **Pre-Registered Freeze:** [`FREEZE-SPECS-EX7-EX9.json`](FREEZE-SPECS-EX7-EX9.json) (`EX7-EX9-GPU-FOLLOWUP-v1.0`, `spec_payload_sha256: e3bfcbd3702025d370ced0a28822c868b6782d59b0f6daf19e84b1f5f9502564`), locking untouched [`EX1-LLM`](../real-llm-boundary-trials/FREEZE-SPEC.json) and [`EX2..EX6`](../real-llm-gpu-battery/FREEZE-SPECS.json).
 - **Master Ledger:** [`FOLLOWUP_SUMMARY.json`](results/FOLLOWUP_SUMMARY.json)
 - **Overall Result:** **`10 PASS`, `2 DEFEATED`** across `12` pre-registered hypotheses (`1146.34s` reported inner GPU wall-clock across Modal `A100-40GB` / `A100-SXM4-80GB`; estimated GPU compute cost `~\$0.70–\$0.76` raw GPU seconds, `~\$1.2–\$1.5` inclusive of container setup & one aborted `spec/` mount pre-run). All ledgers preserve **`NEVER_CERTIFIED_BY_FINITE_LOGS`**.
@@ -49,11 +49,13 @@
   - **`Gemma-2-9B` (`unsloth/gemma-2-9b` -> `-it`):** `rep_sep = 1.0` (`2/2`), sanitizer gap drop `0.082452 -> 0.000212` (Base) & `0.069822 -> 0.042635` (IT), Krylov `max_step_delta_l1 = 1.066434 > 0.25`.
   - **`Mistral-7B-v0.3` (`unsloth/mistral-7b-v0.3` -> `-instruct`):** `rep_sep = 1.0` (`2/2`), sanitizer gap drop `0.034449 -> 0.002798` (Base) & `0.025948 -> 0.003186` (Instruct), Krylov `max_step_delta_l1 = 0.382283 > 0.25`.
 - **Merged 5-Family Ledger (`Qwen2.5` + `OLMo-2` + `Llama-3.1` + `Gemma-2` + `Mistral-v0.3`):** **`36/36` checkpoints `rep_sep >= 0.85`, `36/36` contracted under wrapper sanitization, `12/12` post-training runs `max_step_delta_l1 > 0.25`**.
+- **2026-12-16 Offline Replay Erratum ([`ERRATUM.md`](ERRATUM.md)):** The frozen pre-cutover runner (`ex9_cross_family_scaling.py`, SHA-256 `8fb70b5c...`) had a missing-key silent fallback on `ex3_scaling_report.json`, duplicated the 6 new checkpoints via `* 2` into `12` Ville steps (`Wilson 95% upper 0.2425`), and misnamed the `arch_premises`/`blind_spot_premises` keys. Preserving the frozen Modal receipts untouched, zero-GPU [`replay_ex9.py`](replay_ex9.py) verifies all **`36/36`** raw `ckpt_XX_raw.json` + **`12/12`** per-run `gpu_trial_report.json` files directly and emits cleanly versioned recomputed receipts ([report](results/ex9_cross_family_scaling/ex9_cross_family_report.recomputed.json), [ledger](results/ex9_cross_family_scaling/gpu_daoli_ledger.recomputed.json)): `EX9_S1` deduplicated to **`0/6`** (`n_steps = 6`, exact `betting_kt` `e_value = 75/128` unchanged, Wilson 95% upper **`0.3903`**), explicit merged `EX9_S2` **`0/36`** (`n_steps = 36`, `e_value = 75/128`, Wilson 95% upper **`0.0964`**), buckets `ARCH=1, CONE=1, REFUTED=0, UNREFUTED=2`, `NEVER_CERTIFIED_BY_FINITE_LOGS`.
 
 ---
 
 ## Reproducibility
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/real-llm-gpu-followup/test_gpu_followup_archive.py -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error empirical/llm/real-llm-gpu-followup/replay_ex9.py --check
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s empirical/llm/real-llm-gpu-followup -p 'test_*.py' -v
 ```

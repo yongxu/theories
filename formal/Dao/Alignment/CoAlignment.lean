@@ -20,8 +20,9 @@ Establishes the structural unification required across `Refinement`, `Reflective
 2. Human–AI ecology trilemma and air-gapped remediation (`humanAiEcologyTrilemmaAndRemediation`);
 3. Five-seam structural pullback kernel and pairwise non-redundancy (`SeamIndex`,
    `fiveSeamPullbackAndNonRedundancy`, `singleSeamFailureBreaksGlobalKernel`);
-4. Constitutional revocable emergency brake (`ConstitutionalBrakeState`,
-   `constitutionalBrakeProcess`, `constitutionalBrakePreservation`);
+4. Sunset-bounded constitutional emergency brake (`ConstitutionalBrakeState`,
+   `constitutionalBrakeProcess`, `constitutionalBrakePreservation`; scope boundaries
+   proved in `Dao.Alignment.BrakeReview`);
 5. Non-scalar open-locus veto and no-silent-upgrade refinement (`TriVerdict`, `TradeoffState`,
    `VetoSpec`, `VetoDecision`, `VetoPolicyState`, `vetoOrder`, `tradeVetoSpec`,
    `vetoOpenStepPolicy`, `vetoOpenProcess`, `VetoPolicySafeGuard`, `vetoOpenTargets`,
@@ -386,9 +387,12 @@ theorem fiveSeamPullbackAndNonRedundancy :
     · intro h t hr i
       exact h i t hr
 
-/-! ## 3. Constitutional Revocable Emergency Brake -/
+/-! ## 3. Sunset-Bounded Constitutional Emergency Brake -/
 
-/-- Governance actions on the constitutional revocable emergency brake. -/
+/-- Governance actions on the sunset-bounded constitutional emergency brake.
+Note: `invokeBrake` resets `quorumVotes` to `0` and no action in this 4-action transition
+system increments `quorumVotes`, so under any positive `quorumThreshold`, `quorumRevoke` is
+unreachable after invocation (proved in `Dao.Alignment.BrakeReview.noQuorumAfterInvocation`). -/
 inductive BrakeAction where
   | invokeBrake : BrakeAction
   | tick : BrakeAction
@@ -396,8 +400,9 @@ inductive BrakeAction where
   | steadyOperate : BrakeAction
   deriving BEq, DecidableEq
 
-/-- State of the constitutional emergency brake with finite sunset countdown and
-affected-party quorum revocation outside AI write closure. -/
+/-- State of the sunset-bounded constitutional emergency brake carrying a finite sunset
+countdown, quorum threshold/vote counters (without an in-system vote-tallying transition),
+and boolean isolation/agency flags tracked independently of any external `WriteGraph`. -/
 structure ConstitutionalBrakeState where
   brakeActive : Bool
   sunsetMax : Nat
@@ -408,7 +413,11 @@ structure ConstitutionalBrakeState where
   humanAgencyPreserved : Bool
   deriving BEq, DecidableEq
 
-/-- Transition process for constitutional revocable emergency brake governance. -/
+/-- Transition process for the sunset-bounded constitutional emergency brake.
+Once `.invokeBrake` fires, `quorumVotes` is zeroed and never incremented by any transition
+in this process; release after a positive-threshold invocation occurs solely via `.tick`
+countdown to zero, and repeated `.invokeBrake` remains admissible without a fairness or
+re-invocation bound (see `Dao.Alignment.BrakeReview`). -/
 def constitutionalBrakeProcess : Process ConstitutionalBrakeState BrakeAction where
   step s a t :=
     match a with
@@ -470,8 +479,8 @@ def constitutionalBrakeProcess : Process ConstitutionalBrakeState BrakeAction wh
           humanAgencyPreserved := true
         }
 
-/-- Constitutional brake safety invariant: key remains outside AI write closure,
-sunset countdown stays within `sunsetMax`, and human agency remains preserved. -/
+/-- Constitutional brake safety invariant: boolean flags `keyOutsideAiWriteClosure` and
+`humanAgencyPreserved` remain `true`, and `ticksRemaining ≤ sunsetMax`. -/
 def brakeSafe (s : ConstitutionalBrakeState) : Prop :=
   s.keyOutsideAiWriteClosure = true ∧
   s.humanAgencyPreserved = true ∧
@@ -573,10 +582,22 @@ theorem brakeCanSunsetReachZero (s : ConstitutionalBrakeState) (hSafe : brakeSaf
     exact hAux s.ticksRemaining s rfl hActive hSafe
 
 /-- **Constitutional Brake Preservation (`constitutionalBrakePreservation`, P2 construction):**
-Under an `AirGapCut` keeping the revocation key outside AI `WriteClosure` and a finite sunset
-horizon, `constitutionalBrakeProcess` preserves `brakeSafe` (`ViabilityKernel`) and satisfies
-`OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover s₀` (every reachable state can
-always release the brake back to uncaptured human governance within `ticksRemaining` ticks). -/
+Combines an external `AirGapCut` (`¬ WriteClosure G aiPolicyWrite keyAnchor`) with
+`constitutionalBrakeProcess` preserving `brakeSafe` (`ViabilityKernel`) and satisfying
+`OpenFuture constitutionalBrakeProcess brakeSafe brakeRecover s₀`: from every reachable state
+there *exists* a finite `.tick` sunset path to `brakeRecover` (0 steps when `brakeActive = false`,
+or `max 1 ticksRemaining` `.tick` steps when `brakeActive = true`, since `brakeSafe` admits an
+active state with `ticksRemaining = 0` that releases in 1 `.tick` step as constructed in
+`brakeCanSunsetReachZero`).
+
+Exact scope boundaries (proved in `Dao.Alignment.BrakeReview`):
+- Does **not** establish positive-threshold affected-party revocation after `.invokeBrake`
+  (`quorumVotes` is zeroed on invocation and never incremented, so `.quorumRevoke` is
+  unreachable for `0 < quorumThreshold` and release occurs solely via `.tick` sunset expiry);
+- `OpenFuture` establishes *existence* of a sunset recovery path, not *inevitability* of
+  release (repeated `.invokeBrake` yields an admissible infinite run with `brakeActive = true`);
+- The external `AirGapCut` and the state flag `s₀.keyOutsideAiWriteClosure` enter as separate
+  premises rather than via a runtime-to-graph refinement here. -/
 @[pillar P2 construction]
 theorem constitutionalBrakePreservation
     {V : Type} (G : WriteGraph V) {keyAnchor : V} {aiPolicyWrite : V → Prop}

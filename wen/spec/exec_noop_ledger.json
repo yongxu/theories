@@ -5,13 +5,13 @@
   "totals": {
     "files": 16,
     "routines": 219,
-    "routines_with_dropped_clauses": 76,
+    "routines_with_dropped_clauses": 75,
     "routines_with_drops_or_fallbacks": 95,
-    "clauses": 4013,
-    "dropped_clauses": 458,
-    "dropped_fraction": 0.1141,
-    "fallback_reads": 563,
-    "fallback_reads_per_clause": 0.1403,
+    "clauses": 4015,
+    "dropped_clauses": 434,
+    "dropped_fraction": 0.1081,
+    "fallback_reads": 556,
+    "fallback_reads_per_clause": 0.1385,
     "compile_errors": 1
   },
   "by_directory": {
@@ -42,13 +42,13 @@
     "wen4-kernel": {
       "files": 6,
       "routines": 75,
-      "routines_with_dropped_clauses": 47,
+      "routines_with_dropped_clauses": 46,
       "routines_with_drops_or_fallbacks": 54,
-      "clauses": 760,
-      "dropped_clauses": 284,
-      "dropped_fraction": 0.3737,
-      "fallback_reads": 292,
-      "fallback_reads_per_clause": 0.3842,
+      "clauses": 762,
+      "dropped_clauses": 260,
+      "dropped_fraction": 0.3412,
+      "fallback_reads": 285,
+      "fallback_reads_per_clause": 0.3740,
       "compile_errors": 0
     },
     "wen4-meta": {
@@ -68,13 +68,13 @@
     {"file": "wen4-compiler/编句法.wen4", "routine": "解八顶层与四经传式", "dropped_clauses": 19, "clauses": 22},
     {"file": "wen4-compiler/编机码发射.wen4", "routine": "发定正指令序列", "dropped_clauses": 16, "clauses": 33},
     {"file": "wen4-kernel/核层阶.wen4", "routine": "枝上求规整阶", "dropped_clauses": 16, "clauses": 21},
-    {"file": "wen4-kernel/核格壁.wen4", "routine": "扫项查壁与域", "dropped_clauses": 16, "clauses": 34},
+    {"file": "wen4-kernel/核格壁.wen4", "routine": "扫项查壁与域", "dropped_clauses": 15, "clauses": 34},
     {"file": "wen4-kernel/核证解码.wen4", "routine": "总入口验签证书二版", "dropped_clauses": 15, "clauses": 30},
     {"file": "wen4-compiler/编句法.wen4", "routine": "爬山解表达式", "dropped_clauses": 14, "clauses": 19},
     {"file": "wen4-kernel/核项归约.wen4", "routine": "项代换", "dropped_clauses": 14, "clauses": 21},
     {"file": "wen4-compiler/编一动擦除.wen4", "routine": "集式四壁污点", "dropped_clauses": 13, "clauses": 17},
     {"file": "wen4-kernel/核项归约.wen4", "routine": "项移位", "dropped_clauses": 13, "clauses": 20},
-    {"file": "wen4-kernel/核层阶.wen4", "routine": "核阶约无环", "dropped_clauses": 12, "clauses": 23}
+    {"file": "wen4-kernel/核层阶.wen4", "routine": "阶参代换", "dropped_clauses": 12, "clauses": 16}
   ],
   "files": {
     "tests/wen4_corpus/07_cross_wall_totality_leak.wen4": {
@@ -1737,7 +1737,6 @@
           "clauses": 11,
           "comments": 0,
           "noop": [
-            "求弱首为弱首正规归约以境、局部语境、现型与算",
             "记槽色与域型入绑列并压局部绑项入局部语境",
             "止循环",
             "核末弱首须为阶域项否则返非法归纳错"
@@ -1754,7 +1753,6 @@
           "clauses": 15,
           "comments": 0,
           "noop": [
-            "求弱首为弱首正规归约以境、现语境、现型与算",
             "止循环",
             "施采施用脊于末弱首得首项与实参列",
             "若首项非归号常引或参数与索引数不合，或归号现于任一实参，皆立返非正归纳错"
@@ -1870,14 +1868,12 @@
       "compile_error": null,
       "routines": {
         "核阶参作用域": {
-          "clauses": 14,
+          "clauses": 15,
           "comments": 0,
           "noop": [
             "弹出顶帧得现阶与现深",
             "核深度界以算与现深",
             "若败即返深度逾限错",
-            "扣遍访数以算",
-            "若败即返遍访逾限错",
             "继",
             "压栈现阶之内阶与继现深",
             "依次压栈现阶之右阶与左阶、深度继增一"
@@ -2026,12 +2022,7 @@
           "clauses": 15,
           "comments": 0,
           "noop": [
-            "施采右阶极参以甲阶、枝参序阵与算",
-            "施采右阶极参以乙阶、枝参序阵与算",
             "弹出顶帧更新枝赋表",
-            "扣阶枝数以算",
-            "求甲形为枝上求规整阶以甲阶、枝赋表与算",
-            "求乙形为枝上求规整阶以乙阶、枝赋表与算",
             "取该标位参号，依次压入取正帧与取零帧且标位继增一"
           ],
           "skipped": [],
@@ -2039,9 +2030,7 @@
             "var:初帧标位零",
             "var:穷举栈为空",
             "var:标位",
-            "var:枝参序阵长度",
-            "var:甲形",
-            "var:乙形"
+            "var:枝参序阵长度"
           ]
         },
         "判阶相等": {
@@ -2061,9 +2050,7 @@
         "判阶可零": {
           "clauses": 5,
           "comments": 0,
-          "noop": [
-            "施采阶参集以阶、全参与算"
-          ],
+          "noop": [],
           "skipped": [],
           "fallbacks": [
             "var:逐参赋参取零",
@@ -2077,7 +2064,6 @@
             "取该约之左参号与右阶，采右阶诸参号，凡异于左参号者皆记为左参号之出邻",
             "建显式深搜栈压入进栈帧",
             "弹出顶帧得现点与出栈标",
-            "扣遍访数以算",
             "置色表该点为二黑态",
             "分色表该点现态为枝",
             "或属二黑态，继",
@@ -2131,7 +2117,6 @@
           "noop": [
             "弹出顶帧得现节与现深",
             "核深度界以算与现深",
-            "扣遍访数以算",
             "无子而继",
             "逆序将子项序阵诸元压栈且深度继增一",
             "依次将增纤与基纤压栈且深度继增一"
@@ -2140,7 +2125,6 @@
           "fallbacks": [
             "var:单帧以纤与深度零",
             "var:待访栈为空",
-            "var:败",
             "var:败",
             "var:现节造子",
             "tag:顶纤、域属纤、闭蕴纤、量界纤、写隔纤、覆粘纤或愿许纤",
@@ -2152,7 +2136,6 @@
           "comments": 0,
           "noop": [
             "弹出顶对得左节与右节",
-            "扣遍访数以算",
             "继",
             "逐字列比对全等，异则返判否",
             "将基纤对与增纤对压入待比栈"
@@ -2161,7 +2144,6 @@
           "fallbacks": [
             "var:单对以甲纤与乙纤",
             "var:待比栈为空",
-            "var:败",
             "var:左节与右节造子",
             "var:类",
             "tag:异类",
@@ -2177,8 +2159,6 @@
           "clauses": 54,
           "comments": 0,
           "noop": [
-            "核深度界以算与现深",
-            "扣遍访数以算",
             "继判自反",
             "继判右合取",
             "继判左合取与左析取",
@@ -2189,8 +2169,6 @@
           ],
           "skipped": [],
           "fallbacks": [
-            "var:败",
-            "var:败",
             "var:父纤为顶纤",
             "var:父纤造子",
             "field:父纤之子项序阵长度",
@@ -2364,7 +2342,6 @@
           "noop": [
             "弹出顶帧得现项与现深",
             "核深度界以算与现深",
-            "扣遍访数以算",
             "核阶参作用域以现项之阶与阶参量",
             "无常引而继",
             "逐阶核阶参作用域",
@@ -2383,7 +2360,6 @@
           "fallbacks": [
             "var:单帧以语项号与深度零",
             "var:待访栈为空",
-            "var:败",
             "var:败",
             "var:现项造子",
             "var:允许自引",
@@ -2504,8 +2480,6 @@
           "clauses": 15,
           "comments": 0,
           "noop": [
-            "核深度界以算与现深",
-            "扣遍访数以算",
             "读二字列返域属纤",
             "读二字列返闭蕴纤",
             "读二字列返量界纤",
@@ -2849,11 +2823,9 @@
           ]
         },
         "弱首正规归约": {
-          "clauses": 24,
+          "clauses": 25,
           "comments": 0,
           "noop": [
-            "扣预算步以算",
-            "若败即返步数逾限错",
             "施泽塔归约",
             "查语境序阵对应局部绑项",
             "施项移位以位号益一、零、绑值与算易现项",
@@ -2884,8 +2856,6 @@
           "clauses": 18,
           "comments": 0,
           "noop": [
-            "核深度界以算与现深",
-            "扣预算步以算",
             "先核域型定义等价，压局部绑项入新语境再核靶型或函体定义等价",
             "施伊塔展开，将右项移位一施于零位变项并与左函体于扩充语境判定义等价",
             "同理互易施伊塔展开判定义等价",
@@ -2917,8 +2887,6 @@
           "clauses": 15,
           "comments": 0,
           "noop": [
-            "核深度界以算与现深",
-            "扣预算步以算",
             "查环境号得声明，核阶列长度同阶参量，施项阶代换于声明之型返之",
             "核域型为阶域得甲阶，压局部绑项入新语境核靶型为阶域得乙阶",
             "核参型为阶域，压局部绑项入新语境推函体之型",

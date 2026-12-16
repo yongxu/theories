@@ -803,6 +803,15 @@ impl<'a> FnCodeBuilder<'a> {
                     self.emit_expr(expr);
                     self.op(0x0f); // return
                 }
+                ExecStmt::CallStmt(expr) => {
+                    let fail_slot = self.local_slot("败");
+                    self.emit_expr(expr);
+                    self.i64_const(1);
+                    self.op(0x52); // i64.ne -> i32 (non-通(1) indicates failure)
+                    self.op(0xad); // i64.extend_i32_u -> i64
+                    self.local_set(fail_slot);
+                    self.assigned.insert(String::from("败"));
+                }
                 ExecStmt::Comment(_) | ExecStmt::NoOp(_) => {}
             }
         }

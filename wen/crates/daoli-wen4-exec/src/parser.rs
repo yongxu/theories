@@ -7,7 +7,7 @@
 //! - Exact Chinese numerals and 9-level `i64` arithmetic/comparison/bitwise/field/call expressions.
 
 use alloc::boxed::Box;
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use core::cell::RefCell;
 use alloc::string::{String, ToString};
@@ -328,6 +328,9 @@ struct ParseEnv<'a> {
     known_ctors: &'a BTreeMap<String, i64>,
     known_records: &'a BTreeMap<String, Vec<String>>,
     known_fns: &'a [String],
+    known_fn_arities: &'a BTreeMap<String, usize>,
+    /// Variables bound so far in the current routine (params + earlier `令`/`求`/`易` + `败` from `CallStmt`).
+    defined_vars: RefCell<BTreeSet<String>>,
     /// Diagnostics side channel: body clauses the structured parser stepped over without
     /// producing any statement (they never reach the AST). Recording here does not change parsing.
     skipped: RefCell<Vec<String>>,
@@ -442,10 +445,13 @@ fn split_body_clauses(body: &str) -> Vec<BodyClause> {
 /// Parse an exact integer/boolean/record/constructor/field/call expression (`i64`, zero float).
 pub fn parse_expr(raw: &str, known_ctors: &BTreeMap<String, i64>, known_fns: &[String]) -> ExecExpr {
     let empty_recs = BTreeMap::new();
+    let empty_arities = BTreeMap::new();
     let env = ParseEnv {
         known_ctors,
         known_records: &empty_recs,
         known_fns,
+        known_fn_arities: &empty_arities,
+        defined_vars: RefCell::new(BTreeSet::new()),
         skipped: RefCell::new(Vec::new()),
         expr_fallbacks: RefCell::new(Vec::new()),
         cur_clause: RefCell::new(String::new()),
@@ -887,6 +893,70 @@ fn split_once_unquoted<'a>(s: &'a str, pat: &str) -> Option<(&'a str, &'a str)> 
     None
 }
 
+fn expr_vars_resolved(expr: &ExecExpr, env: &ParseEnv<'_>) -> bool {
+    match expr {
+        ExecExpr::IntLit(_) | ExecExpr::HeapTop => true,
+        ExecExpr::Var(name) => {
+            env.defined_vars.borrow().contains(name)
+                || env.known_ctors.contains_key(name)
+                || env.known_fn_arities.get(name).copied() == Some(0)
+        }
+        ExecExpr::FieldGet { base, field } => {
+            expr_vars_resolved(base, env)
+                && env
+                    .known_records
+                    .values()
+                    .any(|fields| fields.iter().any(|f| f == field))
+        }
+        ExecExpr::Succ(e)
+        | ExecExpr::Not(e)
+        | ExecExpr::LoadU8(e)
+        | ExecExpr::LoadI64(e)
+        | ExecExpr::HeapAlloc(e) => expr_vars_resolved(e, env),
+        ExecExpr::BinOp { lhs, rhs, .. } => {
+            expr_vars_resolved(lhs, env) && expr_vars_resolved(rhs, env)
+        }
+        ExecExpr::Call { callee, args } => {
+            env.known_fn_arities.get(callee).copied() == Some(args.len())
+                && args.iter().all(|a| expr_vars_resolved(a, env))
+        }
+        ExecExpr::RecordLit { values, .. } | ExecExpr::CtorApp { args: values, .. } => {
+            values.iter().all(|v| expr_vars_resolved(v, env))
+        }
+    }
+}
+
+/// Try to parse a statement-level routine call `[施]<known_fn>以<args>` with exact arity and
+/// fully resolved in-scope argument expressions (never miscompiling prose-tailed clauses).
+fn try_parse_call_stmt(p: &str, env: &ParseEnv<'_>) -> Option<ExecExpr> {
+    let s = p.strip_prefix('施').unwrap_or(p).trim();
+    let (head_s, args_s) = split_once_unquoted(s, "以")?;
+    let head = head_s.trim();
+    let &arity = env.known_fn_arities.get(head)?;
+    if split_once_unquoted(args_s, "，").is_some() {
+        return None;
+    }
+    let raw_args = split_call_args(args_s);
+    if raw_args.len() != arity {
+        return None;
+    }
+    let fb_mark = env.expr_fallbacks.borrow().len();
+    let args: Vec<ExecExpr> = raw_args
+        .into_iter()
+        .map(|a| parse_expr_env(&a, env))
+        .collect();
+    if env.expr_fallbacks.borrow().len() != fb_mark
+        || !args.iter().all(|a| expr_vars_resolved(a, env))
+    {
+        env.expr_fallbacks.borrow_mut().truncate(fb_mark);
+        return None;
+    }
+    Some(ExecExpr::Call {
+        callee: head.to_string(),
+        args,
+    })
+}
+
 /// Parse a sequence of simple comma-separated statements (e.g. `令左器为甲数，令右器为乙数`).
 fn parse_simple_stmts(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
     let outermost = env.cur_clause.borrow().is_empty();
@@ -948,6 +1018,27 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
             out.extend(parse_simple_stmts(p, env));
             continue;
         }
+        if let Some(rest) = p.strip_prefix('若') {
+            if let Some((cond_s, ret_s)) = split_once_unquoted(rest, "即返") {
+                if !cond_s.trim().is_empty() && !ret_s.trim().is_empty() {
+                    let fb_mark = env.expr_fallbacks.borrow().len();
+                    let cond = parse_expr_env(cond_s, env);
+                    let ret = parse_expr_env(ret_s, env);
+                    if env.expr_fallbacks.borrow().len() == fb_mark
+                        && expr_vars_resolved(&cond, env)
+                        && expr_vars_resolved(&ret, env)
+                    {
+                        out.push(ExecStmt::IfElse {
+                            cond,
+                            then_body: vec![ExecStmt::Return(ret)],
+                            else_body: Vec::new(),
+                        });
+                        continue;
+                    }
+                    env.expr_fallbacks.borrow_mut().truncate(fb_mark);
+                }
+            }
+        }
         if let Some(rest) = p.strip_prefix("写字节以") {
             let args = split_call_args(rest);
             if args.len() >= 2 {
@@ -968,10 +1059,11 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                 continue;
             }
         }
-        if let Some(rest) = p.strip_prefix('令') {
+        if let Some(rest) = p.strip_prefix('令').or_else(|| p.strip_prefix('求')) {
             if let Some((lhs, rhs)) = split_once_unquoted(rest, "为") {
                 let name = lhs.trim().to_string();
                 let expr = parse_expr_env(rhs, env);
+                env.defined_vars.borrow_mut().insert(name.clone());
                 out.push(ExecStmt::Let { name, expr });
                 continue;
             }
@@ -987,6 +1079,7 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                         expr,
                     });
                 } else {
+                    env.defined_vars.borrow_mut().insert(lhs_t.to_string());
                     out.push(ExecStmt::Assign {
                         target: lhs_t.to_string(),
                         expr,
@@ -1022,6 +1115,11 @@ fn parse_simple_stmts_inner(clause: &str, env: &ParseEnv<'_>) -> Vec<ExecStmt> {
                 continue;
             }
         }
+        if let Some(call_expr) = try_parse_call_stmt(p, env) {
+            env.defined_vars.borrow_mut().insert(String::from("败"));
+            out.push(ExecStmt::CallStmt(call_expr));
+            continue;
+        }
         out.push(ExecStmt::NoOp(p.to_string()));
     }
     out
@@ -1045,6 +1143,7 @@ fn split_comma_respecting_quotes(s: &str) -> Vec<String> {
             let next_str: String = chars[i + 1..].iter().collect();
             let nt = next_str.trim_start();
             if nt.starts_with('令')
+                || (nt.starts_with('求') && split_once_unquoted(nt, "为").is_some())
                 || nt.starts_with('易')
                 || nt.starts_with('使')
                 || nt.starts_with('返')
@@ -1267,6 +1366,7 @@ pub(crate) fn parse_wen4_sources_traced(
     let mut known_ctors: BTreeMap<String, i64> = BTreeMap::new();
     let mut known_records: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut known_fns: Vec<String> = Vec::new();
+    let mut known_fn_arities: BTreeMap<String, usize> = BTreeMap::new();
     let mut ctor_tag_counter: i64 = 10;
 
     for blk in &raw_blocks {
@@ -1313,7 +1413,17 @@ pub(crate) fn parse_wen4_sources_traced(
             });
         } else if let Some(rest) = blk.strip_prefix("立运曰") {
             let (head, _) = rest.split_once('：').unwrap_or((rest, ""));
-            let name = trim_punct(head.split("，入").next().unwrap_or(head)).to_string();
+            let (name_s, params) = if let Some((n, p_raw)) = head.split_once("，入") {
+                (trim_punct(n), parse_typed_params(p_raw))
+            } else {
+                (trim_punct(head), Vec::new())
+            };
+            let name = name_s.to_string();
+            let runtime_arity = params
+                .iter()
+                .filter(|(_, ty)| !matches!(ty.as_str(), "命题" | "证项" | "秩证" | "证明" | "理证"))
+                .count();
+            known_fn_arities.insert(name.clone(), runtime_arity);
             known_fns.push(name);
         }
     }
@@ -1322,6 +1432,8 @@ pub(crate) fn parse_wen4_sources_traced(
         known_ctors: &known_ctors,
         known_records: &known_records,
         known_fns: &known_fns,
+        known_fn_arities: &known_fn_arities,
+        defined_vars: RefCell::new(BTreeSet::new()),
         skipped: RefCell::new(Vec::new()),
         expr_fallbacks: RefCell::new(Vec::new()),
         cur_clause: RefCell::new(String::new()),
@@ -1349,6 +1461,13 @@ pub(crate) fn parse_wen4_sources_traced(
                 .unwrap_or(body_with_end.trim_end());
             let clauses = split_body_clauses(body_raw);
             let mut pos = 0usize;
+            {
+                let mut dv = env.defined_vars.borrow_mut();
+                dv.clear();
+                for (pname, _) in &params {
+                    dv.insert(pname.clone());
+                }
+            }
             env.skipped.borrow_mut().clear();
             env.expr_fallbacks.borrow_mut().clear();
             env.cur_clause.borrow_mut().clear();

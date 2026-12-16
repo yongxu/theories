@@ -29,8 +29,9 @@ Rank 3 over `Dao.Core`, `Dao.Analysis`, and `Dao.Alignment.CoAlignment`.
    refining `Dao.Analysis.Synthesis.memSelfGenIffPpe`;
 4. VCG coalition bribery collapse and discrete Myerson–Satterthwaite bilateral trade deficit
    (`vcgBriberyCollapseAndMyersonSatterthwaiteDeficit`);
-5. Algebraic `(2, 4)` threshold secret-sharing revocation, constitutional brake preservation,
-   and `验 ⊭` / `独 ⊭` co-governance boundaries (`ucThresholdRevocationAndCoGovBoundaries`);
+5. Algebraic `(2, 4)` threshold secret-sharing reconstruction, sunset-bounded constitutional
+   brake preservation, and `验 ⊭` / `独 ⊭` co-governance boundaries
+   (`ucThresholdRevocationAndCoGovBoundaries`);
 6. Payoff comparisons under well-mixed and assortative matching
    (`wellMixedCostlyPunisherCollapse`, `assortativeAirGapSelfDefenseBootstrap`,
    `winnerTakeAllBootstrapBreak`). A later execution cost can change what
@@ -369,7 +370,7 @@ theorem vcgBriberyCollapseAndMyersonSatterthwaiteDeficit :
 
 /-! ## 5. `(2, 4)` Threshold Revocation & Co-Governance Boundaries -/
 
-/-- Shamir `(2, 4)` linear secret-sharing evaluator `P(x) = secret + slope * x`. -/
+/-- Shamir linear secret-sharing evaluator `P(x) = secret + slope * x` (algebraic model over `ℝ`). -/
 def shamirEval (secret slope x : ℝ) : ℝ :=
   secret + slope * x
 
@@ -379,12 +380,19 @@ noncomputable def shamirReconstruct (x₁ y₁ x₂ y₂ : ℝ) : ℝ :=
 
 /-- **UC Threshold Revocation & Co-Governance Boundaries
 (`ucThresholdRevocationAndCoGovBoundaries`, P2 construction):**
-1. **Perfect `(2, 4)` Threshold Information-Theoretic Security & Recovery:**
-   Any two distinct shares `(x₁ ≠ x₂)` uniquely recover `secret` via `shamirReconstruct`,
-   while any single share `(x₁, y₁)` with `x₁ ≠ 0` is consistent with EVERY candidate secret `s'`;
-2. **Constitutional Brake Recovery:** Under an `AirGapCut` isolating revocation keys outside AI
-   `WriteClosure`, `constitutionalBrakeProcess` preserves `brakeSafe` (`ViabilityKernel`) and
-   `OpenFuture`;
+1. **Algebraic 2-of-`n` Linear Share Reconstruction & Single-Share Underdetermination (over `ℝ`):**
+   Any two distinct shares `(x₁ ≠ x₂)` uniquely recover `secret` via two-point Lagrange
+   interpolation (`shamirReconstruct`), while any single share `(x₁, y₁)` with `x₁ ≠ 0` is
+   algebraically consistent with every candidate secret `s' : ℝ` (via `slope' = (y₁ - s') / x₁`).
+   *Scope note:* this proves the algebraic reconstruction and single-point underdetermination
+   boundary over `ℝ`, not probabilistic finite-field Shannon/information-theoretic security
+   (which requires uniform sampling over a finite field `𝔽_q`);
+2. **Sunset-Bounded Constitutional Brake Preservation:** Combines an external `AirGapCut`
+   (`¬ WriteClosure G aiPolicyWrite keyAnchor`) with `constitutionalBrakeProcess` preserving
+   `brakeSafe` (`ViabilityKernel`) and sunset-expiry `OpenFuture` recovery (bundled as a separate
+   conjunct from item 1; this theorem does not wire share reconstruction into `quorumVotes`, and
+   `Dao.Alignment.BrakeReview` proves positive-threshold `.quorumRevoke` is unreachable after
+   `.invokeBrake`);
 3. **`验 ⊭` and `独 ⊭` Co-Governance Boundaries:** Sound finite-log prefix monitors pass
    colluding trajectories matching good prefixes (`soundPrefixMonitorPassesBad`), and
    `ParamIndep` governance laws cannot entail unrestricted substrate targets (`ParamIndep.notEntails`). -/

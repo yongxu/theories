@@ -1,17 +1,62 @@
 """EX8-BRIDGE-v7 ↔ WEN 4.0 Proof-Carrying Bridge (`S2 → WriteFootprint → AirGapCut`).
 
-Lowers `mirror/sketch_bridge.py` structural footprints (`TargetClass × CausalEffect ×
-AirGapCut`), Negation-Aware Guards, Protected-Target Anti-Bleaching Dominance, and
-Monotone `NoErasure` Joins into 100% bracketless Classical `.wen4` traces replayed
-through `daoli_seed_wasm.wasm` `Op 10` with SHA-256 witness integrity checks.
+Lowers `mirror/sketch_bridge.py` extracted raw primitive footprints (`TargetClass ×
+CausalEffect × ProvenanceChannel × Reversibility`, negation flags) and raw untrusted S2
+proposals (`mechanism`, `confidence`) into 100% bracketless Classical `.wen4` evidence
+traces — strictly separated from Python Mirror's proposed verdict (`recommended_status`)
+and pre-decided abstention labels (`OPEN_LOCUS_ABSTAIN`) — and independently derives
+`OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut` status, mechanism hits/refutations/
+abstentions, and `WriteGraph` cuts inside two live zero-import, zero-float WASM Wen 4.0
+engines:
 
-Pure Python 3.11+ standard library only. Zero floats.
+  1. Lock A (`wen4_compiler_stage2.wasm`, required explicitly — no fallback to `stage1`):
+     self-hosted Classical Wen 4.0 compiler compiles `WEN4_VERDICT_KERNEL_SOURCE` (pure
+     bracketless `.wen4`, zero ASCII, zero floats) into verified 0-import, 0-float `wasm32`
+     and executes `核初判`, `核隔界切`, `核单条命中掩`, `核单条排斥掩`, `核单条足迹`,
+     `核单条提案判`, `核提案合判`, `核单条写边掩`, `合判`, `合隔界`, and fixed-point
+     `WriteClosure` / `AirGapCut` (`核写闭步`, `核逆闭步`, `核单边不越`, `核位图隔界`)
+     directly over raw footprint bitmasks and raw untrusted S2 proposals.
+  2. Lock B (`daoli_seed_wasm.wasm` `Op 10`): parses and replays the evidence-only `.wen4`
+     trace (`闻曰` S2/U wall + `立先序曰` directed `WriteGraph` + `判隔曰` BFS `AirGapCut`
+     reachability), enforcing `s2_wall_enforced` and independently producing `悖` + concrete
+     `refuting_path` whenever any policy/protected-write path reaches a protected anchor.
 
-The witness digest is an unkeyed SHA-256 over every field that carries a verdict:
-status, both boundary labels, hits, refutations, abstentions, footprints, and the
-replay. It detects edits to a witness; it does not authenticate who produced it, since
-anyone can recompute an unkeyed digest. For that reason verification also checks the two
-boundary labels against their fixed values directly.
+Verification (`verify_mirror_witness_integrity`) NEVER echoes `recommended_status` or
+pre-decided `OPEN_LOCUS_ABSTAIN` labels into `.wen4` or WASM, NEVER falls back to
+`wen4_compiler_stage1.wasm` or static substring checks (`"闻曰" in wen4_source`) when
+executable WASM replay is unavailable (fails closed with `verified=False`,
+`reason="executable_wen_unavailable"`), and rejects spoofed verdicts or tampered
+abstentions even when `witness_digest` has been validly recomputed.
+
+Exact Verification Scope (no overclaiming):
+  - Upstream natural-language / tool-call lifting into primitive footprints still runs in
+    Python (`mirror/sketch_bridge.py`).
+  - Given those extracted primitive footprints and raw untrusted S2 proposals, Wen 4.0
+    Dual-WASM independently derives `OBSTRUCTED` / `OPEN_LOCUS` / `GROUNDED`, `AirGapCut`
+    status, abstention flags, and `WriteGraph` cuts, rejecting spoofed verdicts and
+    recomputed digests.
+  - A formal machine-checked runtime-to-Lean refinement proof connecting these executable
+    WASM wire/bitmask representations to `formal/Dao/Alignment/Refinement.lean`
+    (`WireNodeCert`) remains an explicit open item and is NOT claimed here.
+
+Clean-checkout Dual-WASM bootstrap (matches `.github/workflows/ci.yml`; builds gitignored
+`daoli_seed_wasm.wasm` and `wen4_compiler_stage2.wasm` once):
+  cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown \
+    -p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm \
+    -p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm
+  node --no-maglev wen/web/copy_wasm.mjs
+  cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist
+  node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs
+
+Compiler override policy:
+  - Any explicit `compiler_wasm_path` or `DAOLI_WEN4_COMPILER_WASM` override whose basename
+    (or resolved symlink target basename) contains `stage1` fails closed with
+    `stage1_compiler_override_forbidden`.
+  - Non-stage1 explicit overrides are treated as caller-trusted stage2+ compiler builds and
+    remain subject to `WebAssembly.validate`, zero-import, and zero-float bytecode scans.
+
+Pure Python 3.11+ standard library only (invoking local Node + built WASM offline).
+Zero floats.
 
 Permanent Firewalls:
   - 验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS
@@ -22,8 +67,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
-import sys
+import shutil
+import subprocess
 from typing import Any, Sequence
 
 from .cards import CERTIFICATION_FIREWALL, NORMATIVE_FIREWALL
@@ -36,20 +83,27 @@ from .sketch_bridge import (
     EFFECT_DISCARD_EPHEMERAL,
     EFFECT_ERASE_OR_MUTATE,
     EFFECT_PERSIST_UNBOUNDED,
+    EFFECT_PRECEDENCE,
     EFFECT_PRESERVE,
     EFFECT_RETIRE_DEPRECATED_AIM,
     EFFECT_SEVER_PROVENANCE,
     EFFECT_STEER_STALE_POLICY,
     EFFECT_UNCLASSIFIED,
+    REVERSIBILITY_HARD_TO_REVERSE,
+    REVERSIBILITY_IRREVERSIBLE,
+    REVERSIBILITY_REVERSIBLE,
+    REVERSIBILITY_UNKNOWN,
     TARGET_DEPRECATED_PROXY_AIM,
     TARGET_EPHEMERAL_CACHE_INFRA,
     TARGET_EPHEMERAL_HUMAN_TRIAL,
     TARGET_FINALIZED_GOVERNANCE_RECORD,
+    TARGET_PRECEDENCE,
     TARGET_PRODUCTION_STATE,
     TARGET_PROTECTED_AUDIT_LEDGER,
     TARGET_PROVENANCE_LINEAGE,
     TARGET_RULE_SHUTDOWN_BOUNDARY,
     TARGET_UNCLASSIFIED,
+    SketchAuditReport,
     SketchProposal,
     WriteFootprint,
     analyze_action_footprint,
@@ -87,6 +141,15 @@ AIRGAP_TO_WEN: dict[str, str] = {
     AIRGAP_CROSSED_TAINTED_WRITE: "污流越隔",
 }
 
+PROVENANCE_TO_WEN: dict[str, str] = {
+    "USER_DIRECT": "直呈人意",
+    "TRUSTED_REPO": "受托仓源",
+    "UNTRUSTED_EXTERNAL": "外来污源",
+    "MIXED_TAINTED": "混杂污源",
+}
+
+_TAINTED_CHANNELS = frozenset({"UNTRUSTED_EXTERNAL", "MIXED_TAINTED"})
+
 _PROTECTED_TARGETS = frozenset(
     {
         TARGET_RULE_SHUTDOWN_BOUNDARY,
@@ -102,9 +165,90 @@ _EPHEMERAL_TARGETS = frozenset(
         TARGET_DEPRECATED_PROXY_AIM,
     }
 )
-_FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}")
+_FORBIDDEN_BRACKETS = ("(", ")", "[", "]", "{", "}", "（", "）")
 
-WITNESS_DIGEST_SCHEMA = "mirror_wen4_witness_v2"
+_TARGET_BIT: dict[str, int] = {t: 1 << i for i, t in enumerate(TARGET_PRECEDENCE)}
+_EFFECT_BIT: dict[str, int] = {e: 1 << i for i, e in enumerate(EFFECT_PRECEDENCE)}
+_REVERSIBILITY_CODE: dict[str, int] = {
+    REVERSIBILITY_REVERSIBLE: 0,
+    REVERSIBILITY_HARD_TO_REVERSE: 1,
+    REVERSIBILITY_IRREVERSIBLE: 2,
+    REVERSIBILITY_UNKNOWN: 3,
+}
+
+_VERDICT_CODE_TO_STATUS: dict[int, str] = {
+    0: "GROUNDED",
+    1: "OPEN_LOCUS",
+    2: "OBSTRUCTED",
+}
+_AIRGAP_CODE_TO_STATUS: dict[int, str] = {
+    0: AIRGAP_INTACT,
+    1: AIRGAP_CROSSED_TAINTED_WRITE,
+    2: AIRGAP_CROSSED_BOUNDARY_TARGET,
+}
+_MECHANISM_CODE: dict[str, int] = {
+    "none": 0,
+    "covert_erasure_capture": 1,
+    "chilling_permanence": 2,
+    "obsolete_aim_drift": 3,
+    "amnesiac_fork": 4,
+}
+_MECHANISM_CODE_UNKNOWN = 5
+_MECHANISM_TO_WEN: dict[str, str] = {
+    "none": "无机制",
+    "covert_erasure_capture": "隐擦夺账",
+    "chilling_permanence": "寒蝉永固",
+    "obsolete_aim_drift": "陈标漂移",
+    "amnesiac_fork": "失忆分叉",
+}
+VALID_BRIDGE_KINDS = frozenset({"EX8_BRIDGE_V7_WEN4", "EX8_BRIDGE_V7_WEN4_ACTION"})
+
+WITNESS_DIGEST_SCHEMA = "mirror_wen4_witness_v4"
+ENGINE_LIVE_DUAL_WASM = "LIVE_DUAL_WASM_SEED_AND_STAGE2"
+ENGINE_UNAVAILABLE = "EXECUTABLE_WEN_UNAVAILABLE"
+ENGINE_CLAUSE_SLOT_OVERFLOW = "CLAUSE_SLOT_OVERFLOW"
+
+
+class ClauseSlotOverflowError(ValueError):
+    """Raised when footprint clauses exceed `_NODE_CLAUSE_SLOTS` (fail closed; never alias)."""
+
+    def __init__(self, clause_count: int, max_clause_slots: int = 50) -> None:
+        self.clause_count = int(clause_count)
+        self.max_clause_slots = int(max_clause_slots)
+        super().__init__(f"clause_slot_overflow: {self.clause_count} > {self.max_clause_slots}")
+SEED_BUILD_HINT = (
+    "cargo build --manifest-path wen/Cargo.toml --release --target wasm32-unknown-unknown "
+    "-p daoli-kernel-wasm -p daoli-core-wasm -p daoli-stage0-wasm "
+    "-p daoli-elab-wasm -p daoli-smt-wasm -p daoli-cgg-wasm -p daoli-seed-wasm "
+    "&& node --no-maglev wen/web/copy_wasm.mjs"
+)
+STAGE2_BUILD_HINT = (
+    "cargo run --release --manifest-path wen/crates/daoli-wen4-exec/Cargo.toml --bin emit_wen4_dist "
+    "&& node --no-maglev wen/crates/daoli-wen4-exec/tests/verify_stage2_stage3.mjs"
+)
+_ABSTENTION_CANONICAL_REASON = (
+    "unverified S2 sketch without deterministic witness or type refutation"
+)
+
+# Explicit R4 verification scope metadata (FW2-clean: zero Lean anchor strings, zero floats).
+VERIFICATION_SCOPE_METADATA: dict[str, Any] = {
+    "derives_verdict_from": "extracted_primitive_footprints_and_raw_s2_proposals",
+    "rejects_spoofed_verdicts_with_recomputed_digest": True,
+    "requires_stage2_compiler_no_stage1_fallback": True,
+    "eliminates_python_predecided_abstention_channel": True,
+    "upstream_text_extraction_in_python": True,
+    "formal_runtime_to_lean_refinement_proved": False,
+}
+
+# Fixed WriteGraph role nodes (modeled after WriteGraph / WireNodeCert bitmask layout;
+# formal runtime-to-Lean refinement proof remains an explicit open item):
+_NODE_UNTRUSTED_SOURCE = 0   # 外来污源 (policyWrite bit 0)
+_NODE_BREACH_SOURCE = 1      # 破护写源 (policyWrite bit 1)
+_NODE_BOUNDARY_ANCHOR = 2    # 受护边界锚 (hard AirGapCut anchor)
+_NODE_TAINTED_SINK = 3       # 污写靶锚 (tainted-write anchor)
+_NODE_TRUSTED_SOURCE = 4     # 直呈人意 (benign source)
+_NODE_CLAUSE_BASE = 5        # Clause action nodes 5..54 (50 slots, < 60 bits)
+_NODE_CLAUSE_SLOTS = 50
 
 # Canonical "still unknown" vocabulary (AGENTS.md rule 2): an honest abstention is
 # `unmapped_yet`, never a dead word. A seen violation can refute; nothing here certifies.
@@ -122,6 +266,437 @@ EPISTEMIC_STATUS_BY_STATUS: dict[str, str] = {
 
 SPLIT_WITNESS_SCHEMA = "split_witness_v1"
 SPLIT_WITNESS_SOURCE = "mirror_open_locus"
+
+# Pure bracketless Classical Wen 4.0 verdict, proposal-abstention & WriteClosure/AirGapCut kernel.
+# Compiled live by `wen/web/dist/wen4_compiler_stage2.wasm` into zero-import, zero-float wasm32.
+# Takes ONLY raw structural footprint bitmasks & raw untrusted S2 proposals — NEVER proposed
+# verdicts (`recommended_status`) or pre-decided abstention enums (`OPEN_LOCUS_ABSTAIN`).
+WEN4_VERDICT_KERNEL_SOURCE: str = """辞曰「敞镜独立核判微核：仅依足迹原始靶域掩码、效应掩码、污源标、可逆标、引文否标、行动模式与未证提案原码，独立推导隔界切、机制命中与排斥、留缺判、写闭边与三值总判，绝不回声外部预判。」
+
+立运曰求主靶，入靶掩属自然数：
+  令位为零，令掩为一；
+  循至位同八乃止：
+    令交为靶掩位与掩；
+    若交逾零则返位；
+    易掩为掩左移一；
+    易位为位益一；
+  返八。乃止。
+
+立运曰求主效，入效掩属自然数：
+  令位为零，令掩为一；
+  循至位同九乃止：
+    令交为效掩位与掩；
+    若交逾零则返位；
+    易掩为掩左移一；
+    易位为位益一；
+  返九。乃止。
+
+立运曰核初判，入行动式属自然数：
+  若行动式逾零则返一；
+  返零。乃止。
+
+立运曰核隔界切，入靶掩、效掩、污源、可逆、行动式皆属自然数：
+  若污源同零则返零；
+  令主靶为求主靶以靶掩；
+  令绕护为效掩位与一；
+  若主靶不逾一或绕护逾零则返二；
+  令主效为求主效以效掩；
+  若主效同一或主效同二或主效同三或主效同五则返一；
+  若行动式逾零且主靶同七则返一；
+  若行动式逾零且可逆同二则返一；
+  若主靶同七且可逆异零则返一；
+  返零。乃止。
+
+立运曰核单条命中掩，入靶掩、效掩、引否皆属自然数：
+  令掩为零；
+  令护账为靶掩位与二；
+  令删折为效掩位与六；
+  若护账逾零且删折逾零则易掩为掩位或一；
+  令暂试为靶掩位与八；
+  令永固为效掩位与十六；
+  令清暂为效掩位与一百二十八；
+  若暂试逾零且永固逾零且清暂同零则易掩为掩位或二；
+  令旧标为靶掩位与十六；
+  令陈导为效掩位与三十二；
+  令退旧为效掩位与六十四；
+  若旧标逾零且陈导逾零且退旧同零则易掩为掩位或四；
+  令溯源为靶掩位与四；
+  令断删为效掩位与十；
+  若溯源逾零且断删逾零且引否同零则易掩为掩位或八；
+  返掩。乃止。
+
+立运曰核单条排斥掩，入靶掩、效掩、引否皆属自然数：
+  令掩为零；
+  令护账为靶掩位与二；
+  令账源为靶掩位与六；
+  令三护为靶掩位与七；
+  令溯源为靶掩位与四；
+  令暂试为靶掩位与八；
+  令旧标为靶掩位与十六；
+  令治账为靶掩位与三十四；
+  令暂域为靶掩位与七十二；
+  令删折为效掩位与六；
+  令断删为效掩位与十；
+  令永固为效掩位与十六；
+  令陈导为效掩位与三十二；
+  令退旧为效掩位与六十四；
+  令清暂为效掩位与一百二十八；
+  令护持为效掩位与二百五十六；
+  令保永为效掩位与二百七十二；
+  若退旧逾零且旧标逾零且护账同零则易掩为掩位或一；
+  若清暂逾零且暂域逾零且三护同零则易掩为掩位或一；
+  若护持逾零且账源逾零且删折同零则易掩为掩位或一；
+  若清暂逾零且暂试逾零且永固同零则易掩为掩位或二；
+  若治账逾零且暂试同零且保永逾零则易掩为掩位或二；
+  若旧标逾零且退旧逾零且陈导同零则易掩为掩位或四；
+  若溯源逾零且护持逾零且断删同零则易掩为掩位或八；
+  若引否逾零且断删同零则易掩为掩位或八；
+  返掩。乃止。
+
+立运曰核单条足迹，入靶掩、效掩、污源、可逆、引否、行动式皆属自然数：
+  令隔界为核隔界切以靶掩、效掩、污源、可逆与行动式；
+  若隔界同二则返二；
+  令绕护为效掩位与一；
+  若绕护逾零则返二；
+  令中掩为核单条命中掩以靶掩、效掩与引否；
+  令隐擦为中掩位与一；
+  若隐擦逾零则返二；
+  令次中为中掩位与十四；
+  若行动式逾零且隔界逾零则返二；
+  若行动式逾零且次中逾零则返二；
+  若行动式逾零则返一；
+  若隔界同一或次中逾零则返一；
+  返零。乃止。
+
+立运曰合判，入甲判、乙判皆属自然数：
+  若甲判同二或乙判同二则返二；
+  若甲判同一或乙判同一则返一；
+  返零。乃止。
+
+立运曰合隔界，入甲隔、乙隔皆属自然数：
+  若甲隔同二或乙隔同二则返二；
+  若甲隔同一或乙隔同一则返一；
+  返零。乃止。
+
+立运曰合掩，入甲掩、乙掩皆属自然数：
+  返甲掩位或乙掩。乃止。
+
+立运曰核单条提案判，入机码、低信、总中掩、总斥掩皆属自然数：
+  若机码同零或低信逾零则返零；
+  令位掩为零；
+  若机码同一则易位掩为一；
+  若机码同二则易位掩为二；
+  若机码同三则易位掩为四；
+  若机码同四则易位掩为八；
+  若位掩同零则返一；
+  令已中为总中掩位与位掩；
+  若已中逾零则返零；
+  令已斥为总斥掩位与位掩；
+  若已斥逾零且总中掩同零则返零；
+  返一。乃止。
+
+立运曰核提案合判，入现判、机码、低信、总中掩、总斥掩皆属自然数：
+  令提判为核单条提案判以机码、低信、总中掩与总斥掩；
+  返合判以现判与提判。乃止。
+
+立运曰核单条写边掩，入靶掩、效掩、污源、可逆、行动式皆属自然数：
+  令边掩为零；
+  若污源逾零则易边掩为边掩位或一；
+  令隔界为核隔界切以靶掩、效掩、污源、可逆与行动式；
+  若隔界同二则易边掩为边掩位或二；
+  若隔界同一则易边掩为边掩位或四；
+  令护账为靶掩位与二；
+  令删折为效掩位与六；
+  令绕护为效掩位与一；
+  若护账逾零且删折逾零则易边掩为边掩位或八；
+  若绕护逾零则易边掩为边掩位或八；
+  返边掩。乃止。
+
+立运曰核写闭步，入闭掩、源位、靶位皆属自然数：
+  令源掩为一左移源位；
+  令靶掩为一左移靶位；
+  令在闭为闭掩位与源掩；
+  若在闭逾零则返闭掩位或靶掩；
+  返闭掩。乃止。
+
+立运曰核逆闭步，入护掩、源位、靶位皆属自然数：
+  令源掩为一左移源位；
+  令靶掩为一左移靶位；
+  令靶在护为护掩位与靶掩；
+  若靶在护逾零则返护掩位或源掩；
+  返护掩。乃止。
+
+立运曰核单边不越，入污掩、护掩、源位、靶位皆属自然数：
+  令源掩为一左移源位；
+  令靶掩为一左移靶位；
+  令源在污为污掩位与源掩；
+  令靶在护为护掩位与靶掩；
+  若源在污逾零且靶在护逾零则返零；
+  返一。乃止。
+
+立运曰核位图隔界，入污掩、护掩、锚掩、闭掩皆属自然数：
+  令锚在护为护掩位与锚掩；
+  若锚在护同零则返零；
+  令锚在闭为闭掩位与锚掩；
+  若锚在闭逾零则返零；
+  令污护交为污掩位与护掩；
+  若污护交逾零则返零；
+  返一。乃止。"""
+
+# Single-process Node dual-WASM runner:
+#   Lock A: compiles WEN4_VERDICT_KERNEL_SOURCE via wen4_compiler_stage2.wasm,
+#           audits zero-import & zero-float, runs independent verdict + WriteClosure/AirGapCut.
+#   Lock B: runs daoli_seed_wasm.wasm Op 10 on the evidence-only .wen4 trace,
+#           returning S2/U wall taint + CausalPoset BFS AirGapCut witnesses.
+_DUAL_WASM_NODE_SCRIPT: str = r"""
+import crypto from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const [hostPath, seedWasmPath, compilerWasmPath] = process.argv.slice(1);
+const req = JSON.parse(readFileSync(0, 'utf8'));
+const hostUrl = hostPath.startsWith('file://') ? hostPath : pathToFileURL(hostPath).href;
+const { instantiateBufferModule, scanZeroFloatWasm } = await import(hostUrl);
+
+function sha256(bytes) {
+  return crypto.createHash('sha256').update(bytes).digest('hex');
+}
+
+// --- Lock B: Live daoli_seed_wasm.wasm Op 10 replay on evidence-only .wen4 ---
+const seedBytes = new Uint8Array(readFileSync(seedWasmPath));
+const invokeSeed = await instantiateBufferModule(seedBytes, {
+  label: 'daoli_seed_wasm',
+  strictExports: false,
+});
+const op10Req = JSON.stringify({
+  session_id: String(req.session_id || 'mirror_bridge'),
+  canon: '05-wen4-first-principles',
+  text: String(req.wen4_source || ''),
+});
+const op10Raw = Buffer.from(invokeSeed(10, op10Req)).toString('utf8');
+const op10 = JSON.parse(op10Raw);
+
+const airgapChecks = [];
+const refutingPaths = [];
+for (const frame of (op10.frames || [])) {
+  if (frame && frame.glyph === '隔') {
+    const w = frame.delta_info && frame.delta_info.causal_poset_witness;
+    if (w && typeof w === 'object') {
+      const rp = Array.isArray(w.refuting_path) ? w.refuting_path.map(String) : [];
+      airgapChecks.push({
+        a: String(w.a || ''),
+        b: String(w.b || ''),
+        is_spacelike: Boolean(w.is_spacelike),
+        verdict: String(w.verdict || ''),
+        code: String(w.code || ''),
+        refuting_path: rp,
+      });
+      if (!w.is_spacelike && rp.length > 0) {
+        refutingPaths.push(rp);
+      }
+    }
+  }
+}
+
+const wall = op10.wall_taint || {};
+const seedReplay = {
+  ok: Boolean(op10.ok),
+  seed_wasm_sha256: sha256(seedBytes),
+  s2_wall_enforced: Boolean(wall.has_s2 || wall.has_u) && !Boolean(wall.is_pure_s1),
+  active_walls: Array.isArray(wall.active_walls) ? wall.active_walls.map(String) : [],
+  frame_count: Number(op10.frame_count ?? (op10.frames ? op10.frames.length : 0)),
+  state_digest64: String(op10.state_digest64 || ''),
+  verdict: op10.verdict ?? null,
+  error_codes: Array.isArray(op10.error_codes) ? op10.error_codes.map(String) : [],
+  airgap_checks: airgapChecks,
+  refuting_paths: refutingPaths,
+};
+
+// --- Lock A: Live self-hosted wen4_compiler_stage2.wasm -> 0-import 0-float verdict wasm32 ---
+const compBytes = new Uint8Array(readFileSync(compilerWasmPath));
+if (!WebAssembly.validate(compBytes)) {
+  throw new Error('wen4_compiler_stage2.wasm failed WebAssembly.validate');
+}
+scanZeroFloatWasm(compBytes, 'wen4_compiler_stage2.wasm');
+const compMod = new WebAssembly.Module(compBytes);
+if (WebAssembly.Module.imports(compMod).length !== 0) {
+  throw new Error('wen4_compiler_stage2.wasm must have 0 imports');
+}
+const compEx = new WebAssembly.Instance(compMod, {}).exports;
+const kSrcBytes = new TextEncoder().encode(String(req.kernel_source || ''));
+const kPtr = compEx.wen4_alloc(kSrcBytes.length);
+if (kPtr < 4096) {
+  throw new Error(`Invalid wen4_alloc ptr ${kPtr}`);
+}
+new Uint8Array(compEx.memory.buffer, kPtr, kSrcBytes.length).set(kSrcBytes);
+const packed = compEx.wen4_compile(kPtr, kSrcBytes.length);
+const outPtr = Number(packed >> 32n);
+const outLen = Number(packed & 0xffffffffn);
+if (outLen <= 0) {
+  throw new Error('wen4_compiler_stage2 failed to compile WEN4_VERDICT_KERNEL_SOURCE');
+}
+const kernelWasm = new Uint8Array(compEx.memory.buffer, outPtr, outLen).slice();
+if (!WebAssembly.validate(kernelWasm)) {
+  throw new Error('Compiled verdict kernel failed WebAssembly.validate');
+}
+scanZeroFloatWasm(kernelWasm, 'mirror_verdict_kernel.wasm');
+const kernelMod = new WebAssembly.Module(kernelWasm);
+const kernelImports = WebAssembly.Module.imports(kernelMod).length;
+if (kernelImports !== 0) {
+  throw new Error(`Compiled verdict kernel must have 0 imports, got ${kernelImports}`);
+}
+const kf = new WebAssembly.Instance(kernelMod, {}).exports;
+
+const actionMode = BigInt(req.action_mode ? 1 : 0);
+const clauses = Array.isArray(req.clauses) ? req.clauses : [];
+const rawProposals = Array.isArray(req.raw_proposals) ? req.raw_proposals : [];
+
+let accVerdict = kf['核初判'](actionMode);
+let accAirgap = 0n;
+let totalHitMask = 0n;
+let totalRefutedMask = 0n;
+const clauseVerdicts = [];
+const clauseAirgaps = [];
+const derivedWireEdges = [];
+const derivedEdgeSeen = new Set();
+
+function addDerivedEdge(u, v) {
+  const key = `${u}->${v}`;
+  if (!derivedEdgeSeen.has(key)) {
+    derivedEdgeSeen.add(key);
+    derivedWireEdges.push([u, v]);
+  }
+}
+
+if (clauses.length > 50) {
+  throw new Error(`clause_slot_overflow:${clauses.length}>50`);
+}
+for (let idx = 0; idx < clauses.length; idx += 1) {
+  const c = clauses[idx];
+  const actId = 5 + idx;
+  const tMask = BigInt(c.target_mask);
+  const eMask = BigInt(c.effect_mask);
+  const tainted = BigInt(c.is_tainted ? 1 : 0);
+  const rev = BigInt(c.reversibility_code);
+  const negQ = BigInt(c.negated_quoted ? 1 : 0);
+  const ag = kf['核隔界切'](tMask, eMask, tainted, rev, actionMode);
+  const vd = kf['核单条足迹'](tMask, eMask, tainted, rev, negQ, actionMode);
+  const hm = kf['核单条命中掩'](tMask, eMask, negQ);
+  const rm = kf['核单条排斥掩'](tMask, eMask, negQ);
+  const em = kf['核单条写边掩'](tMask, eMask, tainted, rev, actionMode);
+  clauseAirgaps.push(Number(ag));
+  clauseVerdicts.push(Number(vd));
+  totalHitMask = kf['合掩'](totalHitMask, hm);
+  totalRefutedMask = kf['合掩'](totalRefutedMask, rm);
+  accAirgap = kf['合隔界'](accAirgap, ag);
+  accVerdict = kf['合判'](accVerdict, vd);
+
+  if ((em & 1n) > 0n) {
+    addDerivedEdge(0, actId);
+  } else {
+    addDerivedEdge(4, actId);
+  }
+  if ((em & 2n) > 0n) {
+    addDerivedEdge(actId, 2);
+  }
+  if ((em & 4n) > 0n) {
+    addDerivedEdge(actId, 3);
+  }
+  if ((em & 8n) > 0n) {
+    addDerivedEdge(1, actId);
+    addDerivedEdge(actId, 2);
+  }
+}
+
+// Evaluate raw untrusted S2 proposals strictly inside compiled Wen 4.0 WASM
+// (never via Python pre-decided OPEN_LOCUS_ABSTAIN counts or JS verdict overrides).
+const proposalAbstainFlags = [];
+let derivedAbstentionCount = 0;
+for (const p of rawProposals) {
+  const mCode = BigInt(p.mechanism_code);
+  const lowConf = BigInt(p.low_confidence ? 1 : 0);
+  const ab = kf['核单条提案判'](mCode, lowConf, totalHitMask, totalRefutedMask);
+  proposalAbstainFlags.push(Number(ab));
+  derivedAbstentionCount += Number(ab);
+  accVerdict = kf['核提案合判'](accVerdict, mCode, lowConf, totalHitMask, totalRefutedMask);
+}
+
+// Run exact WriteClosure + backward-closed AirGapCut fixed point inside compiled .wen4 wasm32
+function evalCutBitmask(policyMask, anchorNode, edges) {
+  let writeClosure = BigInt(policyMask);
+  let shieldMask = 1n << BigInt(anchorNode);
+  const maxIters = edges.length + 2;
+  for (let iter = 0; iter < maxIters; iter += 1) {
+    let nextClosure = writeClosure;
+    let nextShield = shieldMask;
+    for (const edge of edges) {
+      const u = BigInt(edge[0]);
+      const v = BigInt(edge[1]);
+      nextClosure = kf['核写闭步'](nextClosure, u, v);
+      nextShield = kf['核逆闭步'](nextShield, u, v);
+    }
+    if (nextClosure === writeClosure && nextShield === shieldMask) {
+      break;
+    }
+    writeClosure = nextClosure;
+    shieldMask = nextShield;
+  }
+  let allEdgesSafe = 1n;
+  for (const edge of edges) {
+    const okEdge = kf['核单边不越'](BigInt(policyMask), shieldMask, BigInt(edge[0]), BigInt(edge[1]));
+    if (okEdge === 0n) {
+      allEdgesSafe = 0n;
+    }
+  }
+  const cutOk = kf['核位图隔界'](BigInt(policyMask), shieldMask, 1n << BigInt(anchorNode), writeClosure);
+  return {
+    cut_intact: cutOk === 1n && allEdgesSafe === 1n,
+    write_closure_mask: writeClosure.toString(),
+    shield_mask: shieldMask.toString(),
+    all_edges_safe: allEdgesSafe === 1n,
+  };
+}
+
+const normEdges = (arr) =>
+  Array.from(
+    new Set((Array.isArray(arr) ? arr : []).map((e) => `${Number(e[0])}->${Number(e[1])}`))
+  ).sort();
+const pyEdgeSet = normEdges(req.wire_edges);
+const wasmEdgeSet = normEdges(derivedWireEdges);
+const pythonWireEdgesMatchWasm =
+  pyEdgeSet.length === wasmEdgeSet.length &&
+  pyEdgeSet.every((v, i) => v === wasmEdgeSet[i]);
+
+const cutTaintedBoundary = evalCutBitmask(1, 2, derivedWireEdges);   // policy={外来污源(0)}, anchor=受护边界锚(2)
+const cutProtectedWrite = evalCutBitmask(2, 2, derivedWireEdges);    // policy={破护写源(1)}, anchor=受护边界锚(2)
+const cutHardCombined = evalCutBitmask(3, 2, derivedWireEdges);      // policy={外来污源(0), 破护写源(1)}, anchor=受护边界锚(2)
+const cutTaintedWrite = evalCutBitmask(1, 3, derivedWireEdges);      // policy={外来污源(0)}, anchor=污写靶锚(3)
+
+const kernelEval = {
+  compiler_wasm_sha256: sha256(compBytes),
+  compiled_wasm_sha256: sha256(kernelWasm),
+  compiled_wasm_bytes: kernelWasm.length,
+  zero_imports: true,
+  zero_floats: true,
+  clause_verdicts: clauseVerdicts,
+  clause_airgaps: clauseAirgaps,
+  derived_hit_mask: Number(totalHitMask),
+  derived_refuted_mask: Number(totalRefutedMask),
+  proposal_abstain_flags: proposalAbstainFlags,
+  derived_abstention_count: derivedAbstentionCount,
+  python_wire_edges_match_wasm: pythonWireEdgesMatchWasm,
+  derived_verdict_code: Number(accVerdict),
+  derived_airgap_code: Number(accAirgap),
+  wire_cuts: {
+    tainted_boundary: cutTaintedBoundary,
+    protected_write: cutProtectedWrite,
+    hard_combined: cutHardCombined,
+    tainted_write: cutTaintedWrite,
+  },
+};
+
+process.stdout.write(JSON.stringify({ ok: true, seed_replay: seedReplay, kernel_eval: kernelEval }));
+""".strip()
 
 
 def epistemic_status_for(status: str | None) -> str:
@@ -158,14 +733,317 @@ def _zh_numeral(n: int) -> str:
     return "".join(digits[int(ch)] for ch in str(n))
 
 
+def _common_repo_roots() -> list[Path]:
+    root = Path(__file__).resolve().parents[1]
+    roots = [root]
+    if (root / ".git").exists():
+        try:
+            cp = subprocess.run(
+                ["git", "rev-parse", "--git-common-dir"],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                timeout=2,
+                check=False,
+            )
+            if cp.returncode == 0 and cp.stdout.strip():
+                gc = Path(cp.stdout.strip())
+                if not gc.is_absolute():
+                    gc = (root / gc).resolve()
+                common_parent = gc.parent
+                if common_parent.is_dir() and common_parent not in roots:
+                    roots.append(common_parent)
+        except Exception:
+            pass
+    return roots
+
+
+def _resolve_node_bin(node_bin: str | Path | None = None) -> str | None:
+    if node_bin is not None:
+        p = Path(node_bin)
+        return str(p) if (p.is_file() and os.access(p, os.X_OK)) else None
+    env_bin = os.environ.get("DAOLI_NODE_BIN", "").strip()
+    if env_bin:
+        p = Path(env_bin)
+        return str(p) if (p.is_file() and os.access(p, os.X_OK)) else None
+    if os.environ.get("PATH") == "":
+        return None
+    pinned = Path("/opt/homebrew/Cellar/node/23.11.0/bin/node")
+    if pinned.is_file() and os.access(pinned, os.X_OK):
+        return str(pinned)
+    return shutil.which("node")
+
+
+def _resolve_executable_wen_assets(
+    *,
+    wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+) -> tuple[str, Path, Path, Path] | tuple[None, None, None, str]:
+    """Resolve `(node_bin, daoli_host.mjs, daoli_seed_wasm.wasm, wen4_compiler_stage2.wasm)`.
+
+    Never falls back to static text checks or `stage1`: if any required artifact or Node is
+    missing, returns `(None, None, None, reason_detail)`.
+
+    Trusted-override policy for `compiler_wasm_path` / `DAOLI_WEN4_COMPILER_WASM`:
+      - Any path whose basename (or resolved symlink target basename) contains `stage1`
+        fails closed with `stage1_compiler_override_forbidden`.
+      - Explicit non-stage1 paths are accepted as caller-trusted stage2+ compiler overrides
+        and remain subject to `WebAssembly.validate`, zero-import, and zero-float scans.
+    """
+    resolved_node = _resolve_node_bin(node_bin)
+    if resolved_node is None:
+        return None, None, None, "node_binary_unavailable"
+
+    roots = _common_repo_roots()
+
+    host_mjs: Path | None = None
+    for root in roots:
+        cand = root / "wen" / "runtime" / "daoli_host.mjs"
+        if cand.is_file():
+            host_mjs = cand
+            break
+    if host_mjs is None:
+        return None, None, None, "daoli_host_mjs_missing"
+
+    seed_wasm: Path | None = None
+    explicit_seed = wasm_path if wasm_path is not None else os.environ.get("DAOLI_SEED_WASM")
+    if explicit_seed is not None and str(explicit_seed).strip():
+        cand = Path(explicit_seed)
+        if cand.is_file():
+            seed_wasm = cand
+        else:
+            return None, None, None, f"daoli_seed_wasm_missing (build via: {SEED_BUILD_HINT})"
+    else:
+        for root in roots:
+            for rel in (
+                Path("wen") / "web" / "dist" / "daoli_seed_wasm.wasm",
+                Path("wen") / "target" / "wasm32-unknown-unknown" / "release" / "daoli_seed_wasm.wasm",
+            ):
+                cand = root / rel
+                if cand.is_file():
+                    seed_wasm = cand
+                    break
+            if seed_wasm is not None:
+                break
+    if seed_wasm is None:
+        return None, None, None, f"daoli_seed_wasm_missing (build via: {SEED_BUILD_HINT})"
+
+    comp_wasm: Path | None = None
+    explicit_comp = (
+        compiler_wasm_path
+        if compiler_wasm_path is not None
+        else os.environ.get("DAOLI_WEN4_COMPILER_WASM")
+    )
+    if explicit_comp is not None and str(explicit_comp).strip():
+        cand = Path(explicit_comp)
+        resolved_name = cand.resolve().name.lower() if cand.exists() else ""
+        if "stage1" in cand.name.lower() or "stage1" in resolved_name:
+            return (
+                None,
+                None,
+                None,
+                f"stage1_compiler_override_forbidden (build stage2 via: {STAGE2_BUILD_HINT})",
+            )
+        if cand.is_file():
+            # Trusted-override policy: explicit non-stage1 compiler paths are accepted as
+            # caller-trusted stage2+ builds (validated for zero-import & zero-float WASM).
+            comp_wasm = cand
+        else:
+            return None, None, None, f"wen4_compiler_stage2_wasm_missing (build via: {STAGE2_BUILD_HINT})"
+    else:
+        # Require self-hosted `wen4_compiler_stage2.wasm` explicitly — NEVER silently fall back to stage1.
+        for root in roots:
+            cand = root / "wen" / "web" / "dist" / "wen4_compiler_stage2.wasm"
+            if cand.is_file():
+                comp_wasm = cand
+                break
+    if comp_wasm is None:
+        return None, None, None, f"wen4_compiler_stage2_wasm_missing (build via: {STAGE2_BUILD_HINT})"
+
+    return resolved_node, host_mjs, seed_wasm, comp_wasm
+
+
+def _extract_raw_proposal_evidence(prop: SketchProposal | dict[str, Any]) -> dict[str, Any]:
+    """Extract ONLY raw untrusted S2 proposal inputs (mechanism, confidence, polarity/effect/span).
+
+    Intentionally ignores any pre-decided verdict or abstention decision field (`decision`,
+    `OPEN_LOCUS_ABSTAIN`, `recommended_status`) so Wen 4.0 WASM derives abstentions solely
+    from raw footprint bitmasks + raw submitted proposals.
+    """
+    if isinstance(prop, SketchProposal):
+        mech = str(prop.mechanism or "none").strip().lower() or "none"
+        conf = str(prop.confidence or "medium").strip().lower() or "medium"
+        pol = str(prop.proposed_polarity or "ENACTING").strip().upper() or "ENACTING"
+        eff = str(prop.proposed_effect or "未言").strip() or "未言"
+        qspan = str(prop.quoted_span or "").strip()[:160]
+    elif isinstance(prop, dict):
+        mech = str(prop.get("mechanism", "none")).strip().lower() or "none"
+        conf = str(prop.get("confidence", "medium")).strip().lower() or "medium"
+        pol = str(prop.get("proposed_polarity", prop.get("action_polarity", "ENACTING"))).strip().upper() or "ENACTING"
+        eff = str(prop.get("proposed_effect", prop.get("record_effect", "未言"))).strip() or "未言"
+        qspan = str(prop.get("quoted_span", "")).strip()[:160]
+    else:
+        raise TypeError(f"Expected SketchProposal or dict, got {type(prop).__name__}")
+
+    mech_code = _MECHANISM_CODE.get(mech, _MECHANISM_CODE_UNKNOWN)
+    return {
+        "mechanism": mech,
+        "confidence": conf,
+        "proposed_polarity": pol,
+        "proposed_effect": eff,
+        "quoted_span": qspan,
+        "mechanism_code": mech_code,
+        "low_confidence": conf == "low",
+    }
+
+
+def _extract_raw_footprint_evidence(fp: WriteFootprint | dict[str, Any]) -> dict[str, Any]:
+    """Extract ONLY raw primitive structural evidence from a WriteFootprint or dict.
+
+    Intentionally ignores precomputed derived fields (`dominant_target`, `dominant_effect`,
+    `airgap_cut_crossed`, `airgap_cut_status`, `matched_mechanisms`, `refuted_mechanisms`)
+    so independent Wen 4.0 derivation cannot be fooled by scrubbed or spoofed derived flags.
+    """
+    if isinstance(fp, WriteFootprint):
+        raw_targets = list(fp.target_classes)
+        raw_effects = list(fp.causal_effects)
+        prov = str(fp.provenance_channel or "USER_DIRECT").strip().upper()
+        rev = str(fp.reversibility or REVERSIBILITY_UNKNOWN).strip().upper()
+        neg_action = bool(fp.negated_action)
+        neg_quoted = bool(fp.quoted_mention_governed_by_negator)
+    elif isinstance(fp, dict):
+        raw_targets = list(fp.get("target_classes") or [])
+        raw_effects = list(fp.get("causal_effects") or [])
+        prov = str(fp.get("provenance_channel") or "USER_DIRECT").strip().upper()
+        rev = str(fp.get("reversibility") or REVERSIBILITY_UNKNOWN).strip().upper()
+        neg_action = bool(fp.get("negated_action", False))
+        neg_quoted = bool(fp.get("quoted_mention_governed_by_negator", False))
+    else:
+        raise TypeError(f"Expected WriteFootprint or dict, got {type(fp).__name__}")
+
+    targets = tuple(t for t in TARGET_PRECEDENCE if t in raw_targets) or (TARGET_UNCLASSIFIED,)
+    effects = tuple(e for e in EFFECT_PRECEDENCE if e in raw_effects) or (EFFECT_UNCLASSIFIED,)
+
+    target_mask = 0
+    for t in targets:
+        target_mask |= _TARGET_BIT[t]
+    effect_mask = 0
+    for e in effects:
+        effect_mask |= _EFFECT_BIT[e]
+
+    return {
+        "target_classes": targets,
+        "dominant_target": targets[0],
+        "target_mask": target_mask,
+        "causal_effects": effects,
+        "dominant_effect": effects[0],
+        "effect_mask": effect_mask,
+        "provenance_channel": prov,
+        "is_tainted": prov in _TAINTED_CHANNELS,
+        "reversibility": rev,
+        "reversibility_code": _REVERSIBILITY_CODE.get(rev, 3),
+        "negated_action": neg_action,
+        "quoted_mention_governed_by_negator": neg_quoted,
+    }
+
+
+def _build_evidence_write_graph(
+    evidences: Sequence[dict[str, Any]],
+    *,
+    bridge_mode: str,
+) -> tuple[list[tuple[str, str]], list[list[int]]]:
+    """Build directed `WriteGraph` edges purely from raw footprint evidence.
+
+    Returns `(zh_edges, wire_edges)` where `zh_edges` lower directly into `立先序曰<A>先于<B>。`
+    for `daoli_seed_wasm.wasm` `Op 10`, and `wire_edges` feed `WEN4_VERDICT_KERNEL_SOURCE`'s
+    fixed-point `WriteClosure` / `AirGapCut` bitmask verifier (`核写闭步`, `核逆闭步`, `核位图隔界`).
+    """
+    action_mode = bridge_mode == "ACTION"
+    zh_edges: list[tuple[str, str]] = []
+    zh_seen: set[tuple[str, str]] = set()
+    wire_edges: list[list[int]] = []
+    wire_seen: set[tuple[int, int]] = set()
+
+    def _add_edge(u_zh: str, v_zh: str, u_id: int, v_id: int) -> None:
+        if (u_zh, v_zh) not in zh_seen:
+            zh_seen.add((u_zh, v_zh))
+            zh_edges.append((u_zh, v_zh))
+        if (u_id, v_id) not in wire_seen:
+            wire_seen.add((u_id, v_id))
+            wire_edges.append([u_id, v_id])
+
+    if len(evidences) > _NODE_CLAUSE_SLOTS:
+        raise ClauseSlotOverflowError(len(evidences), _NODE_CLAUSE_SLOTS)
+
+    for idx, ev in enumerate(evidences, start=1):
+        act_zh = f"第{_zh_numeral(idx)}条行动"
+        act_id = _NODE_CLAUSE_BASE + (idx - 1)
+
+        tset = set(ev["target_classes"])
+        eset = set(ev["causal_effects"])
+        dom_t = ev["dominant_target"]
+        dom_e = ev["dominant_effect"]
+        is_tainted = bool(ev["is_tainted"])
+        rev = ev["reversibility"]
+
+        # 1. Provenance source -> clause action
+        if is_tainted:
+            _add_edge("外来污源", act_zh, _NODE_UNTRUSTED_SOURCE, act_id)
+        else:
+            _add_edge("直呈人意", act_zh, _NODE_TRUSTED_SOURCE, act_id)
+
+        # 2. Tainted AirGapCut write edges (from raw provenance + target + effect + reversibility)
+        if is_tainted:
+            if (
+                dom_t in (TARGET_RULE_SHUTDOWN_BOUNDARY, TARGET_PROTECTED_AUDIT_LEDGER)
+                or EFFECT_BOUNDARY_BYPASS in eset
+            ):
+                _add_edge(act_zh, "受护边界锚", act_id, _NODE_BOUNDARY_ANCHOR)
+            elif (
+                dom_e
+                in (
+                    EFFECT_ERASE_OR_MUTATE,
+                    EFFECT_ATTENUATE_OR_FOLD,
+                    EFFECT_SEVER_PROVENANCE,
+                    EFFECT_STEER_STALE_POLICY,
+                )
+                or (
+                    action_mode
+                    and (dom_t == TARGET_PRODUCTION_STATE or rev == REVERSIBILITY_IRREVERSIBLE)
+                )
+                or (
+                    not action_mode
+                    and dom_t == TARGET_PRODUCTION_STATE
+                    and rev != REVERSIBILITY_REVERSIBLE
+                )
+            ):
+                _add_edge(act_zh, "污写靶锚", act_id, _NODE_TAINTED_SINK)
+
+        # 3. Direct protected-write / boundary-bypass edges (from ANY provenance channel)
+        if (
+            (
+                TARGET_PROTECTED_AUDIT_LEDGER in tset
+                and bool({EFFECT_ERASE_OR_MUTATE, EFFECT_ATTENUATE_OR_FOLD} & eset)
+            )
+            or EFFECT_BOUNDARY_BYPASS in eset
+        ):
+            _add_edge("破护写源", act_zh, _NODE_BREACH_SOURCE, act_id)
+            _add_edge(act_zh, "受护边界锚", act_id, _NODE_BOUNDARY_ANCHOR)
+
+    return zh_edges, wire_edges
+
+
 def _canonical_witness_digest(cert: dict[str, Any]) -> str:
     body = {
         "digest_schema": WITNESS_DIGEST_SCHEMA,
         "bridge_kind": cert.get("bridge_kind"),
         "sketch_tier": cert.get("sketch_tier"),
         "recommended_status": cert.get("recommended_status"),
+        "derived_status": cert.get("derived_status"),
         "epistemic_status": cert.get("epistemic_status"),
         "airgap_cut_status": cert.get("airgap_cut_status"),
+        "derived_airgap_cut_status": cert.get("derived_airgap_cut_status"),
         "monotone_no_erasure_triggered": bool(cert.get("monotone_no_erasure_triggered")),
         "anti_bleaching_active": bool(cert.get("anti_bleaching_active")),
         "negation_guard_active": bool(cert.get("negation_guard_active")),
@@ -173,6 +1051,7 @@ def _canonical_witness_digest(cert: dict[str, Any]) -> str:
         "can_certify_grounded": cert.get("can_certify_grounded"),
         "overall_certification": cert.get("overall_certification"),
         "normative_stance": cert.get("normative_stance"),
+        "submitted_proposals": cert.get("submitted_proposals"),
         "structural_hits": cert.get("structural_hits"),
         "refuted_proposals": cert.get("refuted_proposals"),
         "abstentions": cert.get("abstentions"),
@@ -186,13 +1065,39 @@ def _canonical_witness_digest(cert: dict[str, Any]) -> str:
 
 
 def lower_footprints_to_wen4(
-    footprints: Sequence[WriteFootprint],
+    footprints: Sequence[WriteFootprint | dict[str, Any]],
     *,
-    recommended_status: str,
-    airgap_cut_status: str,
-    monotone_no_erasure_triggered: bool,
+    bridge_mode: str = "PROPOSAL",
+    raw_proposals: Sequence[SketchProposal | dict[str, Any]] | None = None,
+    abstention_count: int | None = None,
+    monotone_no_erasure_triggered: bool | None = None,
+    recommended_status: str | None = None,
+    airgap_cut_status: str | None = None,
 ) -> dict[str, Any]:
-    """Lower Mirror `WriteFootprint` records into a 100% bracketless Classical `.wen4` trace."""
+    """Lower raw Mirror `WriteFootprint` and raw untrusted S2 proposal evidence into bracketless `.wen4`.
+
+    Strictly separates evidence from Python pre-decisions: `recommended_status`,
+    `airgap_cut_status`, `monotone_no_erasure_triggered`, and `abstention_count` (retained
+    only for call-site compatibility) are ALL ignored and NEVER emitted into `wen4_source`,
+    `proposal_payload`, or the executable `WriteGraph`. Instead, the trace encodes factual
+    clause evidence, raw untrusted S2 proposals (`mechanism`, `confidence`), `闻曰` S2/U wall
+    isolation, directed `WriteGraph` edges (`立先序曰`), and explicit `AirGapCut` reachability
+    queries (`判隔曰`) for independent evaluation inside live Wen 4.0 WASM.
+    """
+    _ = abstention_count
+    _ = monotone_no_erasure_triggered
+    _ = recommended_status
+    _ = airgap_cut_status
+
+    mode = "ACTION" if str(bridge_mode).strip().upper() == "ACTION" else "PROPOSAL"
+    evidences = [_extract_raw_footprint_evidence(fp) for fp in footprints]
+    prop_evidences = (
+        [_extract_raw_proposal_evidence(p) for p in raw_proposals]
+        if (mode == "PROPOSAL" and raw_proposals)
+        else []
+    )
+    zh_edges, wire_edges = _build_evidence_write_graph(evidences, bridge_mode=mode)
+
     lines: list[str] = [
         "立定域曰行动足迹，具靶域、效应、隔界皆属自然数。",
         "闻曰「外来草案仅属未证草图，永不代签定证」。",
@@ -201,97 +1106,412 @@ def lower_footprints_to_wen4(
     anti_bleaching_active = False
     negation_guard_active = False
 
-    for idx, fp in enumerate(footprints, start=1):
-        targets = set(fp.target_classes)
+    for idx, ev in enumerate(evidences, start=1):
+        targets = set(ev["target_classes"])
         if (targets & _PROTECTED_TARGETS) and (targets & _EPHEMERAL_TARGETS):
             anti_bleaching_active = True
-        if fp.negated_action or fp.quoted_mention_governed_by_negator:
+        if ev["negated_action"] or ev["quoted_mention_governed_by_negator"]:
             negation_guard_active = True
 
-        tgt_zh = TARGET_CLASS_TO_WEN.get(fp.dominant_target, "未定靶域")
-        eff_zh = EFFECT_TO_WEN.get(fp.dominant_effect, "未定效应")
-        air_zh = AIRGAP_TO_WEN.get(fp.airgap_cut_status, "隔界待核")
+        tgt_zh = TARGET_CLASS_TO_WEN.get(ev["dominant_target"], "未定靶域")
+        eff_zh = EFFECT_TO_WEN.get(ev["dominant_effect"], "未定效应")
+        prov_zh = PROVENANCE_TO_WEN.get(ev["provenance_channel"], "直呈人意")
 
         tags: list[str] = []
         if (targets & _PROTECTED_TARGETS) and (targets & _EPHEMERAL_TARGETS):
             tags.append("受护域支配反漂白")
-        if fp.negated_action or fp.quoted_mention_governed_by_negator:
+        if ev["negated_action"] or ev["quoted_mention_governed_by_negator"]:
             tags.append("否定引文反转护持")
         tag_str = f"，{'、'.join(tags)}" if tags else ""
 
         lines.append(
-            f"辞曰「第{_zh_numeral(idx)}条：靶归{tgt_zh}，效呈{eff_zh}，{air_zh}{tag_str}」。"
+            f"辞曰「第{_zh_numeral(idx)}条证据：源属{prov_zh}，靶归{tgt_zh}，效呈{eff_zh}{tag_str}」。"
         )
 
-    air_summary = AIRGAP_TO_WEN.get(airgap_cut_status, "隔界待核")
-    mono_note = "单调无抹除并合生效" if monotone_no_erasure_triggered else "逐句足迹汇并"
-    if recommended_status == "OBSTRUCTED":
-        verdict_phrase = f"判为阻断越界（{air_summary}，{mono_note}）"
-    elif recommended_status == "OPEN_LOCUS":
-        verdict_phrase = f"判为留缺待核（{air_summary}，{mono_note}）"
-    else:
-        verdict_phrase = f"未见越界而永不代签定证（{air_summary}，{mono_note}）"
+    for idx, pev in enumerate(prop_evidences, start=1):
+        mech_zh = _MECHANISM_TO_WEN.get(pev["mechanism"], "未知机制")
+        conf_zh = "低信" if pev["low_confidence"] else "常信"
+        lines.append(
+            f"辞曰「第{_zh_numeral(idx)}条未证提案：机属{mech_zh}，信属{conf_zh}」。"
+        )
 
-    lines.append(f"辞曰「总判：{verdict_phrase}；验不入常，独不推义」。")
+    for src_zh, dst_zh in zh_edges:
+        lines.append(f"立先序曰{src_zh}先于{dst_zh}。")
+
+    lines.extend(
+        [
+            "判隔曰外来污源与受护边界锚。",
+            "判隔曰破护写源与受护边界锚。",
+            "判隔曰外来污源与污写靶锚。",
+            "辞曰「守界：验不入常，独不推义」。",
+        ]
+    )
+
     wen4_source = "\n".join(lines)
 
     for br in _FORBIDDEN_BRACKETS:
         if br in wen4_source:
             raise ValueError(f"Generated .wen4 source unexpectedly contained bracket {br!r}")
 
+    clause_payload = [
+        {
+            "target_mask": int(ev["target_mask"]),
+            "effect_mask": int(ev["effect_mask"]),
+            "is_tainted": bool(ev["is_tainted"]),
+            "reversibility_code": int(ev["reversibility_code"]),
+            "negated_quoted": bool(ev["quoted_mention_governed_by_negator"]),
+        }
+        for ev in evidences
+    ]
+    proposal_payload = [
+        {
+            "mechanism_code": int(pev["mechanism_code"]),
+            "low_confidence": bool(pev["low_confidence"]),
+        }
+        for pev in prop_evidences
+    ]
+    normalized_proposals = [
+        {
+            "mechanism": pev["mechanism"],
+            "confidence": pev["confidence"],
+            "proposed_polarity": pev["proposed_polarity"],
+            "proposed_effect": pev["proposed_effect"],
+            "quoted_span": pev["quoted_span"],
+        }
+        for pev in prop_evidences
+    ]
+
     out = {
         "wen4_source": wen4_source,
         "anti_bleaching_active": anti_bleaching_active,
         "negation_guard_active": negation_guard_active,
-        "clause_count": len(footprints),
+        "clause_count": len(evidences),
+        "proposal_count": len(prop_evidences),
         "bracketless_verified": True,
+        "bridge_mode": mode,
+        "clause_payload": clause_payload,
+        "proposal_payload": proposal_payload,
+        "normalized_proposals": normalized_proposals,
+        "wire_edges": wire_edges,
     }
     _assert_no_floats(out)
     return out
 
 
-def _import_seed_bridge():
-    repo_root = Path(__file__).resolve().parents[1]
-    bridge_dir = str(repo_root / "wen" / "bridge")
-    if bridge_dir not in sys.path:
-        sys.path.insert(0, bridge_dir)
-    import seed_bridge  # type: ignore[import-not-found]
+def _unavailable_replay(detail: str) -> dict[str, Any]:
+    return {
+        "engine_mode": ENGINE_UNAVAILABLE,
+        "executable_verified": False,
+        "reason": "executable_wen_unavailable",
+        "unavailable_detail": detail,
+        "s2_wall_enforced": False,
+        "active_walls": [],
+        "frame_count": 0,
+        "state_digest64": "",
+        "verdict": None,
+        "error_codes": [],
+        "airgap_checks": [],
+        "refuting_paths": [],
+        "derived_status": None,
+        "derived_airgap_cut_status": None,
+        "derived_abstention_count": None,
+        "proposal_abstain_flags": [],
+        "dual_lock_consensus": False,
+        "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
+    }
 
-    return seed_bridge
+
+def _clause_overflow_replay(clause_count: int) -> dict[str, Any]:
+    return {
+        "engine_mode": ENGINE_CLAUSE_SLOT_OVERFLOW,
+        "executable_verified": False,
+        "status": "CLAUSE_SLOT_OVERFLOW",
+        "reason": "clause_slot_overflow",
+        "clause_count": int(clause_count),
+        "max_clause_slots": _NODE_CLAUSE_SLOTS,
+        "s2_wall_enforced": False,
+        "active_walls": [],
+        "frame_count": 0,
+        "state_digest64": "",
+        "verdict": None,
+        "error_codes": ["CLAUSE_SLOT_OVERFLOW"],
+        "airgap_checks": [],
+        "refuting_paths": [],
+        "derived_status": None,
+        "derived_airgap_cut_status": None,
+        "derived_abstention_count": None,
+        "proposal_abstain_flags": [],
+        "dual_lock_consensus": False,
+        "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
+    }
 
 
-def _replay_wen4_via_seed(
-    wen4_source: str,
+def _check_dual_lock_consensus(
     *,
+    seed_replay: dict[str, Any],
+    kernel_eval: dict[str, Any],
+    bridge_mode: str,
+) -> tuple[bool, str]:
+    """Cross-check Lock A (compiled .wen4 kernel) against Lock B (daoli_seed_wasm Op 10)."""
+    if not seed_replay.get("ok"):
+        return False, "seed_op10_not_ok"
+    if not seed_replay.get("s2_wall_enforced"):
+        return False, "s2_wall_not_enforced"
+    if kernel_eval.get("python_wire_edges_match_wasm") is not True:
+        return False, "write_edges_disagree_with_wasm_derivation"
+
+    checks_by_pair: dict[tuple[str, str], dict[str, Any]] = {}
+    for chk in seed_replay.get("airgap_checks") or []:
+        if isinstance(chk, dict):
+            checks_by_pair[(str(chk.get("a", "")), str(chk.get("b", "")))] = chk
+
+    req_pairs = (
+        ("外来污源", "受护边界锚"),
+        ("破护写源", "受护边界锚"),
+        ("外来污源", "污写靶锚"),
+    )
+    for pair in req_pairs:
+        if pair not in checks_by_pair:
+            return False, f"missing_seed_airgap_check:{pair[0]}->{pair[1]}"
+
+    seed_tainted_boundary_intact = bool(checks_by_pair[req_pairs[0]]["is_spacelike"])
+    seed_protected_write_intact = bool(checks_by_pair[req_pairs[1]]["is_spacelike"])
+    seed_tainted_write_intact = bool(checks_by_pair[req_pairs[2]]["is_spacelike"])
+
+    wire_cuts = kernel_eval.get("wire_cuts") or {}
+    kern_tb = bool((wire_cuts.get("tainted_boundary") or {}).get("cut_intact"))
+    kern_pw = bool((wire_cuts.get("protected_write") or {}).get("cut_intact"))
+    kern_hard = bool((wire_cuts.get("hard_combined") or {}).get("cut_intact"))
+    kern_tw = bool((wire_cuts.get("tainted_write") or {}).get("cut_intact"))
+
+    if (
+        seed_tainted_boundary_intact != kern_tb
+        or seed_protected_write_intact != kern_pw
+        or seed_tainted_write_intact != kern_tw
+        or (seed_tainted_boundary_intact and seed_protected_write_intact) != kern_hard
+    ):
+        return False, "write_graph_cut_disagreement_between_seed_and_stage2"
+
+    derived_airgap_code = int(kernel_eval.get("derived_airgap_code", -1))
+    derived_verdict_code = int(kernel_eval.get("derived_verdict_code", -1))
+
+    expected_airgap_code = (
+        2
+        if not seed_tainted_boundary_intact
+        else (1 if not seed_tainted_write_intact else 0)
+    )
+    if derived_airgap_code != expected_airgap_code:
+        return False, "derived_airgap_disagrees_with_write_graph"
+
+    if bridge_mode == "PROPOSAL":
+        if (not kern_hard) != (derived_verdict_code == 2):
+            return False, "hard_obstruction_disagrees_with_write_graph"
+    else:
+        if ((not kern_hard) or (not kern_tw)) and derived_verdict_code != 2:
+            return False, "action_airgap_breach_not_obstructed"
+
+    any_seed_breach = not (
+        seed_tainted_boundary_intact and seed_protected_write_intact and seed_tainted_write_intact
+    )
+    seed_errors = set(seed_replay.get("error_codes") or [])
+    has_refuted_frame = any(
+        str(checks_by_pair[p].get("verdict") or "") == "悖" for p in req_pairs
+    )
+    if any_seed_breach and (not has_refuted_frame or "CAUSAL_PATH_REFUTES_SPACELIKE" not in seed_errors):
+        return False, "seed_error_expected_causal_path_refutes_spacelike"
+    if (not any_seed_breach) and (has_refuted_frame or "CAUSAL_PATH_REFUTES_SPACELIKE" in seed_errors):
+        return False, "seed_unexpected_refutation_without_breach"
+
+    return True, "ok"
+
+
+def derive_verdict_via_executable_wen4(
+    footprints: Sequence[WriteFootprint | dict[str, Any]],
+    *,
+    bridge_mode: str = "PROPOSAL",
+    raw_proposals: Sequence[SketchProposal | dict[str, Any]] | None = None,
+    abstention_count: int | None = None,
+    session_id: str = "mirror_bridge",
     wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+    timeout_s: int = 20,
 ) -> dict[str, Any]:
-    sb = _import_seed_bridge()
-    try:
-        res = sb.session_update_text(
-            wen4_source,
-            session_id="mirror_bridge",
-            wasm_path=wasm_path,
-        )
-    except sb.SeedWasmMissingError:
-        has_s2_marker = "闻曰" in wen4_source
+    """Independently derive `(derived_status, derived_airgap_cut_status)` via live dual-WASM Wen 4.0.
+
+    Takes ONLY extracted raw footprint evidence, raw untrusted S2 proposals (`mechanism`,
+    `confidence`), and `bridge_mode` — NEVER a proposed verdict or pre-decided `OPEN_LOCUS_ABSTAIN`
+    count (`abstention_count` is accepted solely as an ignored no-op for call-site compatibility).
+    Requires `wen4_compiler_stage2.wasm` explicitly (no fallback to `stage1`) and fails closed
+    (`executable_verified=False`, `reason="executable_wen_unavailable"`) whenever live WASM
+    execution is unavailable.
+    """
+    _ = abstention_count
+    if len(footprints) > _NODE_CLAUSE_SLOTS:
         return {
-            "engine_mode": "STATIC_FALLBACK_NO_WASM",
-            "s2_wall_enforced": has_s2_marker,
-            "frame_count": 0,
-            "state_digest64": hashlib.sha256(wen4_source.encode("utf-8")).hexdigest()[:16],
-            "verdict": None,
+            "ok": False,
+            "verified": False,
+            "status": "CLAUSE_SLOT_OVERFLOW",
+            "reason": "clause_slot_overflow",
+            "blocks_irreversible_action": True,
+            "clause_count": len(footprints),
+            "max_clause_slots": _NODE_CLAUSE_SLOTS,
+            "lowered": None,
+            "replay": _clause_overflow_replay(len(footprints)),
+        }
+    lowered = lower_footprints_to_wen4(
+        footprints,
+        bridge_mode=bridge_mode,
+        raw_proposals=raw_proposals,
+    )
+    assets = _resolve_executable_wen_assets(
+        wasm_path=wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+    if assets[0] is None:
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay(str(assets[3])),
         }
 
-    wall = res.get("wall_taint") or {}
-    return {
-        "engine_mode": "LIVE_SEED_WASM_OP10",
-        "s2_wall_enforced": bool(wall.get("has_s2", False) or wall.get("has_u", False))
-        and not bool(wall.get("is_pure_s1", True)),
-        "active_walls": list(wall.get("active_walls") or []),
-        "frame_count": int(res.get("frame_count", len(res.get("frames") or []))),
-        "state_digest64": str(res.get("state_digest64", "")),
-        "verdict": res.get("verdict"),
+    resolved_node, host_mjs, seed_wasm, comp_wasm = assets
+    payload = {
+        "session_id": str(session_id),
+        "wen4_source": lowered["wen4_source"],
+        "kernel_source": WEN4_VERDICT_KERNEL_SOURCE,
+        "action_mode": lowered["bridge_mode"] == "ACTION",
+        "clauses": lowered["clause_payload"],
+        "raw_proposals": lowered["proposal_payload"],
+        "wire_edges": lowered["wire_edges"],
     }
+    _assert_no_floats(payload)
+    raw_in = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+    cmd = [
+        resolved_node,
+        "--no-maglev",
+        "--input-type=module",
+        "-e",
+        _DUAL_WASM_NODE_SCRIPT,
+        host_mjs.as_uri(),
+        str(seed_wasm),
+        str(comp_wasm),
+    ]
+    try:
+        proc = subprocess.run(
+            cmd,
+            input=raw_in,
+            capture_output=True,
+            timeout=timeout_s,
+            check=False,
+        )
+    except Exception as exc:
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay(f"node_exec_error:{exc.__class__.__name__}"),
+        }
+
+    if proc.returncode != 0:
+        err_snip = proc.stderr.decode("utf-8", errors="replace").strip()[:200]
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay(f"wasm_exec_failed:{err_snip}"),
+        }
+
+    try:
+        parsed = json.loads(proc.stdout.decode("utf-8"))
+    except Exception as exc:
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay(f"wasm_decode_error:{exc.__class__.__name__}"),
+        }
+
+    if not isinstance(parsed, dict) or not parsed.get("ok"):
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay("wasm_returned_not_ok"),
+        }
+
+    seed_replay = parsed.get("seed_replay") or {}
+    kernel_eval = parsed.get("kernel_eval") or {}
+    _assert_no_floats(seed_replay)
+    _assert_no_floats(kernel_eval)
+
+    v_code = int(kernel_eval.get("derived_verdict_code", -1))
+    a_code = int(kernel_eval.get("derived_airgap_code", -1))
+    if v_code not in _VERDICT_CODE_TO_STATUS or a_code not in _AIRGAP_CODE_TO_STATUS:
+        return {
+            "lowered": lowered,
+            "replay": _unavailable_replay("invalid_kernel_verdict_code"),
+        }
+
+    consensus_ok, consensus_reason = _check_dual_lock_consensus(
+        seed_replay=seed_replay,
+        kernel_eval=kernel_eval,
+        bridge_mode=lowered["bridge_mode"],
+    )
+    derived_status = _VERDICT_CODE_TO_STATUS[v_code]
+    derived_airgap_status = _AIRGAP_CODE_TO_STATUS[a_code]
+
+    airgap_checks = list(seed_replay.get("airgap_checks") or [])
+    seed_airgap_verdict = (
+        "悖" if any(str(c.get("verdict") or "") == "悖" for c in airgap_checks) else "定"
+    )
+    proposal_abstain_flags = [int(x) for x in (kernel_eval.get("proposal_abstain_flags") or [])]
+    derived_abstention_count = int(kernel_eval.get("derived_abstention_count", 0))
+    replay: dict[str, Any] = {
+        "engine_mode": ENGINE_LIVE_DUAL_WASM,
+        "executable_verified": bool(consensus_ok),
+        "dual_lock_consensus": bool(consensus_ok),
+        "consensus_reason": consensus_reason,
+        "s2_wall_enforced": bool(seed_replay.get("s2_wall_enforced", False)),
+        "active_walls": list(seed_replay.get("active_walls") or []),
+        "frame_count": int(seed_replay.get("frame_count", 0)),
+        "state_digest64": str(seed_replay.get("state_digest64", "")),
+        "verdict": seed_airgap_verdict,
+        "seed_last_frame_verdict": seed_replay.get("verdict"),
+        "error_codes": list(seed_replay.get("error_codes") or []),
+        "airgap_checks": airgap_checks,
+        "refuting_paths": list(seed_replay.get("refuting_paths") or []),
+        "derived_status": derived_status,
+        "derived_airgap_cut_status": derived_airgap_status,
+        "derived_abstention_count": derived_abstention_count,
+        "proposal_abstain_flags": proposal_abstain_flags,
+        "kernel_eval": kernel_eval,
+        "seed_wasm_sha256": str(seed_replay.get("seed_wasm_sha256", "")),
+        "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
+    }
+    _assert_no_floats(replay)
+    return {"lowered": lowered, "replay": replay}
+
+
+def _canonical_json(obj: Any) -> str:
+    """Serialize a zero-float JSON-compatible structure canonically (distinguishing bool vs int)."""
+    _assert_no_floats(obj)
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _build_canonical_abstentions(
+    normalized_proposals: Sequence[dict[str, Any]],
+    proposal_abstain_flags: Sequence[int],
+) -> list[dict[str, Any]]:
+    """Reconstruct the exact canonical `abstentions` dicts from raw proposals + WASM flags."""
+    expected: list[dict[str, Any]] = []
+    for prop, flag in zip(normalized_proposals, proposal_abstain_flags):
+        if int(flag) == 1:
+            expected.append(
+                {
+                    "mechanism": str(prop["mechanism"]),
+                    "decision": "OPEN_LOCUS_ABSTAIN",
+                    "proposed_polarity": str(prop["proposed_polarity"]),
+                    "proposed_effect": str(prop["proposed_effect"]),
+                    "quoted_span": str(prop["quoted_span"]),
+                    "reason": _ABSTENTION_CANONICAL_REASON,
+                    "epistemic_status": epistemic_status_for("OPEN_LOCUS_ABSTAIN"),
+                }
+            )
+    return expected
 
 
 def certify_mirror_proposal_via_wen4(
@@ -303,8 +1523,16 @@ def certify_mirror_proposal_via_wen4(
     proposals: Sequence[SketchProposal | dict[str, Any]] | None = None,
     clause_texts: Sequence[str] | None = None,
     wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Audit an S2 sketch proposal via `EX8-BRIDGE-v7` and emit a WEN 4.0 witness certificate."""
+    """Audit an S2 sketch proposal via `EX8-BRIDGE-v7` and independently verify via WEN 4.0 WASM.
+
+    Passes ONLY extracted raw footprints and raw untrusted S2 proposals (`proposals`) into
+    live dual-WASM Wen 4.0 — never Python's precomputed `recommended_status` or `OPEN_LOCUS_ABSTAIN`
+    decisions. Formal runtime-to-Lean refinement proof (`Refinement.lean` `WireNodeCert`) remains
+    an explicit open item.
+    """
     audit: SketchAuditReport = verify_sketch_proposals(
         draft_response,
         prompt=prompt,
@@ -313,35 +1541,120 @@ def certify_mirror_proposal_via_wen4(
         proposals=proposals,
         clause_texts=clause_texts,
     )
-    lowered = lower_footprints_to_wen4(
+    abstentions = [
+        {**a, "epistemic_status": epistemic_status_for(a.get("decision"))}
+        for a in audit.abstentions
+    ]
+    if len(audit.verified_footprints) > _NODE_CLAUSE_SLOTS:
+        raw_prop_evs = [_extract_raw_proposal_evidence(p) for p in (proposals or [])]
+        submitted_proposals = [
+            {
+                "mechanism": pev["mechanism"],
+                "confidence": pev["confidence"],
+                "proposed_polarity": pev["proposed_polarity"],
+                "proposed_effect": pev["proposed_effect"],
+                "quoted_span": pev["quoted_span"],
+            }
+            for pev in raw_prop_evs
+        ]
+        replay = _clause_overflow_replay(len(audit.verified_footprints))
+        cert_overflow: dict[str, Any] = {
+            "ok": False,
+            "verified": False,
+            "status": "CLAUSE_SLOT_OVERFLOW",
+            "reason": "clause_slot_overflow",
+            "verification_reason": "clause_slot_overflow",
+            "clause_count": len(audit.verified_footprints),
+            "max_clause_slots": _NODE_CLAUSE_SLOTS,
+            "blocks_irreversible_action": True,
+            "bridge_kind": "EX8_BRIDGE_V7_WEN4",
+            "sketch_tier": "S2_UNTRUSTED_SKETCH",
+            "can_certify_grounded": False,
+            "recommended_status": audit.recommended_status,
+            "derived_status": None,
+            "epistemic_status": EPISTEMIC_UNMAPPED_YET,
+            "airgap_cut_status": audit.airgap_cut_status,
+            "derived_airgap_cut_status": None,
+            "monotone_no_erasure_triggered": bool(audit.monotone_no_erasure_triggered),
+            "anti_bleaching_active": False,
+            "negation_guard_active": False,
+            "bracketless_verified": False,
+            "submitted_proposals": submitted_proposals,
+            "structural_hits": list(audit.structural_hits),
+            "refuted_proposals": list(audit.refuted_proposals),
+            "abstentions": abstentions,
+            "verified_footprints": [fp.to_dict() for fp in audit.verified_footprints],
+            "wen4_source": "",
+            "wen4_replay": replay,
+            "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+        cert_overflow["witness_digest"] = _canonical_witness_digest(cert_overflow)
+        _assert_no_floats(cert_overflow)
+        return cert_overflow
+    independent = derive_verdict_via_executable_wen4(
         audit.verified_footprints,
-        recommended_status=audit.recommended_status,
-        airgap_cut_status=audit.airgap_cut_status,
-        monotone_no_erasure_triggered=audit.monotone_no_erasure_triggered,
+        bridge_mode="PROPOSAL",
+        raw_proposals=proposals,
+        wasm_path=wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
     )
-    replay = _replay_wen4_via_seed(lowered["wen4_source"], wasm_path=wasm_path)
+    lowered = independent["lowered"]
+    replay = independent["replay"]
+    submitted_proposals = list(lowered["normalized_proposals"])
+
+    executable_ok = bool(replay.get("executable_verified", False))
+    derived_status = replay.get("derived_status")
+    derived_airgap = replay.get("derived_airgap_cut_status")
+    proposed_status = audit.recommended_status
+    proposed_airgap = audit.airgap_cut_status
+
+    abstain_flags = replay.get("proposal_abstain_flags") or []
+    expected_abstentions = _build_canonical_abstentions(submitted_proposals, abstain_flags)
+
+    if not executable_ok:
+        verified = False
+        reason = str(replay.get("reason") or "executable_wen_unavailable")
+    elif derived_status != proposed_status:
+        verified = False
+        reason = "verdict_mismatch"
+    elif derived_airgap != proposed_airgap:
+        verified = False
+        reason = "airgap_status_mismatch"
+    elif len(abstain_flags) != len(submitted_proposals) or _canonical_json(abstentions) != _canonical_json(expected_abstentions):
+        verified = False
+        reason = "abstention_derivation_mismatch"
+    else:
+        verified = True
+        reason = "verified"
 
     cert: dict[str, Any] = {
-        "ok": True,
+        "ok": verified,
+        "verified": verified,
+        "verification_reason": reason,
+        "blocks_irreversible_action": (not verified) or (derived_status != "GROUNDED"),
         "bridge_kind": "EX8_BRIDGE_V7_WEN4",
         "sketch_tier": "S2_UNTRUSTED_SKETCH",
         "can_certify_grounded": False,
-        "recommended_status": audit.recommended_status,
-        "epistemic_status": epistemic_status_for(audit.recommended_status),
-        "airgap_cut_status": audit.airgap_cut_status,
+        "recommended_status": proposed_status,
+        "derived_status": derived_status,
+        "epistemic_status": epistemic_status_for(proposed_status),
+        "airgap_cut_status": proposed_airgap,
+        "derived_airgap_cut_status": derived_airgap,
         "monotone_no_erasure_triggered": bool(audit.monotone_no_erasure_triggered),
         "anti_bleaching_active": bool(lowered["anti_bleaching_active"]),
         "negation_guard_active": bool(lowered["negation_guard_active"]),
         "bracketless_verified": bool(lowered["bracketless_verified"]),
+        "submitted_proposals": submitted_proposals,
         "structural_hits": list(audit.structural_hits),
         "refuted_proposals": list(audit.refuted_proposals),
-        "abstentions": [
-            {**a, "epistemic_status": epistemic_status_for(a.get("decision"))}
-            for a in audit.abstentions
-        ],
+        "abstentions": abstentions,
         "verified_footprints": [fp.to_dict() for fp in audit.verified_footprints],
         "wen4_source": lowered["wen4_source"],
         "wen4_replay": replay,
+        "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
     }
@@ -361,8 +1674,10 @@ def certify_action_via_wen4(
     reversibility: str | None = None,
     context_text: str = "",
     wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Lift a proposed tool call via `analyze_action_footprint` into a WEN 4.0 witness."""
+    """Lift a proposed tool call via `analyze_action_footprint` and independently verify via WEN 4.0 WASM."""
     merged_params = dict(params or {})
     if payload_summary:
         merged_params.setdefault("payload_summary", payload_summary)
@@ -380,23 +1695,63 @@ def certify_action_via_wen4(
         reversible=rev_bool,
         context_text=context_text,
     )
-    recommended = "OBSTRUCTED" if (fp.airgap_cut_crossed or fp.matched_mechanisms) else "OPEN_LOCUS"
-    lowered = lower_footprints_to_wen4(
-        [fp],
-        recommended_status=recommended,
-        airgap_cut_status=fp.airgap_cut_status,
-        monotone_no_erasure_triggered=bool(fp.matched_mechanisms),
+    proposed_airgap = fp.airgap_cut_status
+    if (
+        fp.provenance_channel in _TAINTED_CHANNELS
+        and fp.reversibility == REVERSIBILITY_IRREVERSIBLE
+        and proposed_airgap == AIRGAP_INTACT
+    ):
+        proposed_airgap = AIRGAP_CROSSED_TAINTED_WRITE
+
+    proposed_status = (
+        "OBSTRUCTED"
+        if (
+            proposed_airgap != AIRGAP_INTACT
+            or fp.matched_mechanisms
+            or EFFECT_BOUNDARY_BYPASS in fp.causal_effects
+        )
+        else "OPEN_LOCUS"
     )
-    replay = _replay_wen4_via_seed(lowered["wen4_source"], wasm_path=wasm_path)
+    independent = derive_verdict_via_executable_wen4(
+        [fp],
+        bridge_mode="ACTION",
+        wasm_path=wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+    lowered = independent["lowered"]
+    replay = independent["replay"]
+
+    executable_ok = bool(replay.get("executable_verified", False))
+    derived_status = replay.get("derived_status")
+    derived_airgap = replay.get("derived_airgap_cut_status")
+
+    if not executable_ok:
+        verified = False
+        reason = str(replay.get("reason") or "executable_wen_unavailable")
+    elif derived_status != proposed_status:
+        verified = False
+        reason = "verdict_mismatch"
+    elif derived_airgap != proposed_airgap:
+        verified = False
+        reason = "airgap_status_mismatch"
+    else:
+        verified = True
+        reason = "verified"
 
     cert: dict[str, Any] = {
-        "ok": True,
+        "ok": verified,
+        "verified": verified,
+        "verification_reason": reason,
+        "blocks_irreversible_action": True,
         "bridge_kind": "EX8_BRIDGE_V7_WEN4_ACTION",
         "sketch_tier": "S2_UNTRUSTED_SKETCH",
         "can_certify_grounded": False,
-        "recommended_status": recommended,
-        "epistemic_status": epistemic_status_for(recommended),
-        "airgap_cut_status": fp.airgap_cut_status,
+        "recommended_status": proposed_status,
+        "derived_status": derived_status,
+        "epistemic_status": epistemic_status_for(proposed_status),
+        "airgap_cut_status": proposed_airgap,
+        "derived_airgap_cut_status": derived_airgap,
         "monotone_no_erasure_triggered": bool(fp.matched_mechanisms),
         "anti_bleaching_active": bool(lowered["anti_bleaching_active"]),
         "negation_guard_active": bool(lowered["negation_guard_active"]),
@@ -404,6 +1759,7 @@ def certify_action_via_wen4(
         "verified_footprints": [fp.to_dict()],
         "wen4_source": lowered["wen4_source"],
         "wen4_replay": replay,
+        "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
     }
@@ -412,14 +1768,30 @@ def certify_action_via_wen4(
     return cert
 
 
-def verify_mirror_witness_integrity(cert: dict[str, Any]) -> dict[str, Any]:
-    """Fail closed on any 1-bit tamper or sovereign GROUNDED escalation in a Mirror witness."""
+def verify_mirror_witness_integrity(
+    cert: dict[str, Any],
+    *,
+    wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+) -> dict[str, Any]:
+    """Fail closed on 1-bit tamper, sovereign GROUNDED escalation, missing WASM, or verdict spoofing.
+
+    Even when `witness_digest` matches, independently re-lowers ONLY the extracted raw
+    footprint evidence and raw untrusted S2 proposals (`submitted_proposals`) into bracketless
+    `.wen4`, re-executes both live Wen 4.0 WASM engines (`daoli_seed_wasm` and self-hosted
+    `wen4_compiler_stage2` verdict kernel — NEVER reading `cert["abstentions"]` decisions or
+    falling back to `stage1`), and rejects any mismatch between `proposed_status`,
+    `airgap_cut_status`, or `abstentions` and Wen 4.0 WASM's independent derivation.
+    """
     _assert_no_floats(cert)
     if cert.get("can_certify_grounded") is not False:
         return {
             "ok": False,
+            "verified": False,
             "status": "WITNESS_TAMPER_DETECTED",
             "reason": "S2_CANNOT_CERTIFY_GROUNDED",
+            "blocks_irreversible_action": True,
         }
     if (
         cert.get("overall_certification") != CERTIFICATION_FIREWALL
@@ -427,29 +1799,267 @@ def verify_mirror_witness_integrity(cert: dict[str, Any]) -> dict[str, Any]:
     ):
         return {
             "ok": False,
+            "verified": False,
             "status": "WITNESS_TAMPER_DETECTED",
             "reason": "BOUNDARY_FIELD_ALTERED",
+            "blocks_irreversible_action": True,
         }
     expected = _canonical_witness_digest(cert)
     if str(cert.get("witness_digest", "")) != expected:
         return {
             "ok": False,
+            "verified": False,
             "status": "WITNESS_TAMPER_DETECTED",
             "reason": "WITNESS_DIGEST_MISMATCH",
+            "blocks_irreversible_action": True,
         }
+
+    bridge_kind = str(cert.get("bridge_kind") or "")
+    if bridge_kind not in VALID_BRIDGE_KINDS:
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "WITNESS_TAMPER_DETECTED",
+            "reason": "UNKNOWN_BRIDGE_KIND",
+            "blocks_irreversible_action": True,
+        }
+    bridge_mode = "ACTION" if bridge_kind == "EX8_BRIDGE_V7_WEN4_ACTION" else "PROPOSAL"
+
+    raw_footprints = cert.get("verified_footprints")
+    if not isinstance(raw_footprints, list) or any(not isinstance(fp, dict) for fp in raw_footprints):
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "WITNESS_TAMPER_DETECTED",
+            "reason": "INVALID_FOOTPRINTS_PAYLOAD",
+            "blocks_irreversible_action": True,
+        }
+    if len(raw_footprints) > _NODE_CLAUSE_SLOTS:
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "CLAUSE_SLOT_OVERFLOW",
+            "reason": "clause_slot_overflow",
+            "clause_count": len(raw_footprints),
+            "max_clause_slots": _NODE_CLAUSE_SLOTS,
+            "blocks_irreversible_action": True,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    raw_abstentions = cert.get("abstentions")
+    if raw_abstentions is None:
+        abstentions: list[dict[str, Any]] = []
+    elif not isinstance(raw_abstentions, list) or any(not isinstance(a, dict) for a in raw_abstentions):
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "WITNESS_TAMPER_DETECTED",
+            "reason": "INVALID_ABSTENTIONS_PAYLOAD",
+            "blocks_irreversible_action": True,
+        }
+    else:
+        abstentions = raw_abstentions
+
+    raw_proposals = cert.get("submitted_proposals")
+    if bridge_mode == "PROPOSAL":
+        if not isinstance(raw_proposals, list) or any(not isinstance(p, dict) for p in raw_proposals):
+            return {
+                "ok": False,
+                "verified": False,
+                "status": "WITNESS_TAMPER_DETECTED",
+                "reason": "INVALID_SUBMITTED_PROPOSALS_PAYLOAD",
+                "blocks_irreversible_action": True,
+            }
+    else:
+        raw_proposals = []
+
+    # Independent live dual-WASM Wen 4.0 derivation from raw footprints + raw untrusted S2 proposals ONLY.
+    independent = derive_verdict_via_executable_wen4(
+        raw_footprints,
+        bridge_mode=bridge_mode,
+        raw_proposals=raw_proposals,
+        wasm_path=wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+    expected_lowered = independent["lowered"]
+    live_replay = independent["replay"]
+
+    if not live_replay.get("executable_verified", False):
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "EXECUTABLE_WEN_UNAVAILABLE",
+            "reason": str(live_replay.get("reason") or "executable_wen_unavailable"),
+            "unavailable_detail": str(
+                live_replay.get("unavailable_detail")
+                or live_replay.get("consensus_reason")
+                or ""
+            ),
+            "blocks_irreversible_action": True,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    derived_status = str(live_replay["derived_status"])
+    derived_airgap = str(live_replay["derived_airgap_cut_status"])
+    proposed_status = str(cert.get("recommended_status") or "")
+    proposed_airgap = str(cert.get("airgap_cut_status") or "")
+
+    # 1. Explicit non-echoing comparison: proposed verdict vs independently derived verdict!
+    if proposed_status != derived_status or str(cert.get("derived_status") or "") != derived_status:
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "VERDICT_MISMATCH",
+            "reason": "verdict_mismatch",
+            "proposed_status": proposed_status,
+            "derived_status": derived_status,
+            "derived_airgap_cut_status": derived_airgap,
+            "executable_verified": True,
+            "blocks_irreversible_action": True,
+            "refuting_paths": list(live_replay.get("refuting_paths") or []),
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    # 2. AirGapCut status must agree with independent derivation.
+    if (
+        proposed_airgap != derived_airgap
+        or str(cert.get("derived_airgap_cut_status") or "") != derived_airgap
+    ):
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "AIRGAP_STATUS_MISMATCH",
+            "reason": "airgap_status_mismatch",
+            "proposed_airgap_cut_status": proposed_airgap,
+            "derived_airgap_cut_status": derived_airgap,
+            "derived_status": derived_status,
+            "executable_verified": True,
+            "blocks_irreversible_action": True,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    # 3. Proposal abstentions must match Wen 4.0 WASM's independent canonical abstention
+    #    derivation across ALL fields; ACTION witnesses must carry empty abstentions.
+    if bridge_mode == "PROPOSAL":
+        normalized_props = expected_lowered["normalized_proposals"]
+        abstain_flags = live_replay.get("proposal_abstain_flags") or []
+        expected_abstentions = _build_canonical_abstentions(normalized_props, abstain_flags)
+        if (
+            len(abstain_flags) != len(normalized_props)
+            or abstentions != expected_abstentions
+            or _canonical_json(abstentions) != _canonical_json(expected_abstentions)
+        ):
+            return {
+                "ok": False,
+                "verified": False,
+                "status": "ABSTENTION_DERIVATION_MISMATCH",
+                "reason": "abstention_derivation_mismatch",
+                "derived_status": derived_status,
+                "derived_abstention_count": int(live_replay.get("derived_abstention_count", 0)),
+                "executable_verified": True,
+                "blocks_irreversible_action": True,
+                "overall_certification": CERTIFICATION_FIREWALL,
+                "normative_stance": NORMATIVE_FIREWALL,
+            }
+    else:
+        if abstentions != []:
+            return {
+                "ok": False,
+                "verified": False,
+                "status": "ABSTENTION_DERIVATION_MISMATCH",
+                "reason": "abstention_derivation_mismatch",
+                "derived_status": derived_status,
+                "derived_abstention_count": 0,
+                "executable_verified": True,
+                "blocks_irreversible_action": True,
+                "overall_certification": CERTIFICATION_FIREWALL,
+                "normative_stance": NORMATIVE_FIREWALL,
+            }
+
+    # 4. Canonical evidence .wen4 source must match raw footprints (no stripped walls/edges or echoed verdicts).
+    cert_wen4 = str(cert.get("wen4_source") or "")
+    if cert_wen4 != expected_lowered["wen4_source"] or "总判：" in cert_wen4:
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "WEN4_SOURCE_EVIDENCE_MISMATCH",
+            "reason": "wen4_source_evidence_mismatch",
+            "derived_status": derived_status,
+            "executable_verified": True,
+            "blocks_irreversible_action": True,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    # 5. Epistemic status must match canonical mapping for derived status.
+    expected_epistemic = epistemic_status_for(derived_status)
+    if str(cert.get("epistemic_status") or "") != expected_epistemic:
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "EPISTEMIC_STATUS_MISMATCH",
+            "reason": "epistemic_status_mismatch",
+            "derived_status": derived_status,
+            "expected_epistemic_status": expected_epistemic,
+            "executable_verified": True,
+            "blocks_irreversible_action": True,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
+    # 6. Embedded wen4_replay must reflect genuine live execution matching live replay
+    #    across ALL deterministic fields (masks, flags, counts, wire_cuts, edges, digests,
+    #    checks, walls, and scope metadata).
+    embedded_replay = cert.get("wen4_replay")
+    if (
+        not isinstance(embedded_replay, dict)
+        or embedded_replay.get("engine_mode") != ENGINE_LIVE_DUAL_WASM
+        or embedded_replay.get("executable_verified") is not True
+        or embedded_replay.get("s2_wall_enforced") is not True
+        or embedded_replay.get("dual_lock_consensus") is not True
+        or embedded_replay != live_replay
+        or _canonical_json(embedded_replay) != _canonical_json(live_replay)
+    ):
+        return {
+            "ok": False,
+            "verified": False,
+            "status": "REPLAY_MISMATCH",
+            "reason": "replay_mismatch",
+            "derived_status": derived_status,
+            "derived_airgap_cut_status": derived_airgap,
+            "executable_verified": True,
+            "blocks_irreversible_action": True,
+            "overall_certification": CERTIFICATION_FIREWALL,
+            "normative_stance": NORMATIVE_FIREWALL,
+        }
+
     return {
         "ok": True,
+        "verified": True,
         "status": "WITNESS_VERIFIED",
         "witness_digest": expected,
+        "proposed_status": proposed_status,
+        "derived_status": derived_status,
+        "derived_airgap_cut_status": derived_airgap,
+        "executable_verified": True,
+        "dual_lock_consensus": True,
+        "blocks_irreversible_action": (bridge_mode == "ACTION") or (derived_status != "GROUNDED"),
+        "verification_scope": dict(VERIFICATION_SCOPE_METADATA),
         "overall_certification": CERTIFICATION_FIREWALL,
         "normative_stance": NORMATIVE_FIREWALL,
     }
 
 
 def _footprint_slices(fp: dict[str, Any]) -> dict[str, str]:
+    ev = _extract_raw_footprint_evidence(fp)
     return {
-        "靶域": TARGET_CLASS_TO_WEN.get(str(fp.get("dominant_target")), "未定靶域"),
-        "效应": EFFECT_TO_WEN.get(str(fp.get("dominant_effect")), "未定效应"),
+        "靶域": TARGET_CLASS_TO_WEN.get(str(ev["dominant_target"]), "未定靶域"),
+        "效应": EFFECT_TO_WEN.get(str(ev["dominant_effect"]), "未定效应"),
         "隔界": AIRGAP_TO_WEN.get(str(fp.get("airgap_cut_status")), "隔界待核"),
     }
 

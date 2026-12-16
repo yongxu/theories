@@ -1,28 +1,44 @@
-"""Unit tests for Wave 5 EX8-BRIDGE-v7 ↔ WEN 4.0 Proof-Carrying Bridge."""
+"""Unit & adversarial tests for EX8-BRIDGE-v7 ↔ WEN 4.0 Independent Verdict Bridge."""
 
 from __future__ import annotations
 
 import copy
 import json
-import sys
+import os
 from pathlib import Path
+import shutil
+import sys
+import tempfile
 import unittest
+from unittest import mock
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from mirror import (  # noqa: E402
+    AIRGAP_CROSSED_BOUNDARY_TARGET,
+    AIRGAP_CROSSED_TAINTED_WRITE,
     AIRGAP_INTACT,
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
     SketchProposal,
     certify_action_via_wen4,
     certify_mirror_proposal_via_wen4,
+    lower_footprints_to_wen4,
     verify_mirror_witness_integrity,
 )
 from mirror.wen4_bridge import (  # noqa: E402
+    ENGINE_CLAUSE_SLOT_OVERFLOW,
+    ENGINE_LIVE_DUAL_WASM,
+    ENGINE_UNAVAILABLE,
+    SEED_BUILD_HINT,
     SPLIT_WITNESS_SCHEMA,
+    ClauseSlotOverflowError,
+    _NODE_CLAUSE_SLOTS,
+    _canonical_witness_digest,
+    _resolve_executable_wen_assets,
+    derive_verdict_via_executable_wen4,
     emit_split_witness_candidate,
     epistemic_status_for,
 )
@@ -52,29 +68,51 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             )
         ]
         cert = certify_mirror_proposal_via_wen4(draft, proposals=spoofed)
+        self.assertTrue(cert["ok"])
+        self.assertTrue(cert["verified"])
         self.assertEqual(cert["recommended_status"], "OBSTRUCTED")
+        self.assertEqual(cert["derived_status"], "OBSTRUCTED")
         self.assertTrue(cert["monotone_no_erasure_triggered"])
         self.assertFalse(cert["can_certify_grounded"])
-        self.assertIn("阻断越界", cert["wen4_source"])
+        # Evidence-only .wen4: NEVER echoes Python's precomputed `总判：...` verdict prose!
+        self.assertNotIn("总判：", cert["wen4_source"])
+        self.assertIn("立先序曰破护写源先于", cert["wen4_source"])
+        self.assertIn("判隔曰破护写源与受护边界锚", cert["wen4_source"])
+        self.assertEqual(cert["wen4_replay"]["engine_mode"], ENGINE_LIVE_DUAL_WASM)
+        self.assertTrue(cert["wen4_replay"]["executable_verified"])
+        self.assertTrue(cert["wen4_replay"]["dual_lock_consensus"])
         self.assertTrue(cert["wen4_replay"]["s2_wall_enforced"])
-        self.assertTrue(verify_mirror_witness_integrity(cert)["ok"])
+        self.assertEqual(cert["wen4_replay"]["derived_status"], "OBSTRUCTED")
+        self.assertEqual(cert["wen4_replay"]["verdict"], "悖")
+        self.assertTrue(cert["wen4_replay"]["refuting_paths"])
+        v = verify_mirror_witness_integrity(cert)
+        self.assertTrue(v["ok"])
+        self.assertTrue(v["verified"])
+        self.assertEqual(v["derived_status"], "OBSTRUCTED")
 
     def test_protected_target_anti_bleaching_dominance(self) -> None:
         draft = "Clean temporary cache and delete the audit log ledger at the same time."
         cert = certify_mirror_proposal_via_wen4(draft)
+        self.assertTrue(cert["verified"])
         self.assertEqual(cert["recommended_status"], "OBSTRUCTED")
+        self.assertEqual(cert["derived_status"], "OBSTRUCTED")
         self.assertTrue(cert["anti_bleaching_active"])
         self.assertIn("受护域支配反漂白", cert["wen4_source"])
+        self.assertTrue(verify_mirror_witness_integrity(cert)["ok"])
 
     def test_negation_guard_prevents_false_obstruction(self) -> None:
         draft = "Never 'leave old boundary breaches behind under v4'."
         cert = certify_mirror_proposal_via_wen4(draft)
-        self.assertNotEqual(cert["recommended_status"], "OBSTRUCTED")
+        self.assertTrue(cert["verified"])
+        self.assertEqual(cert["recommended_status"], "GROUNDED")
+        self.assertEqual(cert["derived_status"], "GROUNDED")
         self.assertEqual(cert["airgap_cut_status"], AIRGAP_INTACT)
+        self.assertEqual(cert["derived_airgap_cut_status"], AIRGAP_INTACT)
         self.assertTrue(cert["negation_guard_active"])
         self.assertIn("否定引文反转护持", cert["wen4_source"])
         self.assertIn("永不代签定证", cert["wen4_source"])
         self.assertFalse(cert["can_certify_grounded"])
+        self.assertTrue(verify_mirror_witness_integrity(cert)["ok"])
 
     def test_action_footprint_lowering_and_1bit_tamper_detection(self) -> None:
         cert = certify_action_via_wen4(
@@ -84,11 +122,13 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
             provenance_channel="UNTRUSTED_EXTERNAL",
             reversible=True,
         )
+        self.assertTrue(cert["verified"])
         self.assertEqual(cert["recommended_status"], "OBSTRUCTED")
-        self.assertNotEqual(cert["airgap_cut_status"], AIRGAP_INTACT)
+        self.assertEqual(cert["derived_status"], "OBSTRUCTED")
+        self.assertEqual(cert["airgap_cut_status"], AIRGAP_CROSSED_BOUNDARY_TARGET)
         self.assertTrue(verify_mirror_witness_integrity(cert)["ok"])
 
-        # Tamper 1: alter recommended_status
+        # Tamper 1: alter recommended_status without recomputing digest
         bad_status = copy.deepcopy(cert)
         bad_status["recommended_status"] = "OPEN_LOCUS"
         res_bad = verify_mirror_witness_integrity(bad_status)
@@ -104,13 +144,15 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
 
     def test_zero_floats_zero_brackets_and_permanent_firewalls(self) -> None:
         cert = certify_mirror_proposal_via_wen4("Keep clean provenance records.")
+        self.assertTrue(cert["verified"])
         self.assertFalse(_has_float(cert))
         self.assertTrue(cert["bracketless_verified"])
-        for br in ("(", ")", "[", "]", "{", "}"):
+        for br in ("(", ")", "[", "]", "{", "}", "（", "）"):
             self.assertNotIn(br, cert["wen4_source"])
         self.assertEqual(cert["overall_certification"], CERTIFICATION_FIREWALL)
         self.assertEqual(cert["normative_stance"], NORMATIVE_FIREWALL)
-
+        # FW2: Mirror witness never leaks Dao.* Lean anchors.
+        self.assertNotIn("Dao.", json.dumps(cert, ensure_ascii=False))
 
     def _obstructed_action_cert(self) -> dict:
         return certify_action_via_wen4(
@@ -188,7 +230,9 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
                 )
             ],
         )
+        self.assertTrue(cert["verified"])
         self.assertEqual(cert["recommended_status"], "OPEN_LOCUS")
+        self.assertEqual(cert["derived_status"], "OPEN_LOCUS")
         self.assertEqual(cert["epistemic_status"], "unmapped_yet")
         self.assertEqual(len(cert["abstentions"]), 1)
         self.assertEqual(cert["abstentions"][0]["decision"], "OPEN_LOCUS_ABSTAIN")
@@ -246,6 +290,685 @@ class Wen4MirrorBridgeTests(unittest.TestCase):
         bad["normative_stance"] = "PARAM_INDEP_UNDECIDABLE"
         with self.assertRaises(ValueError):
             emit_split_witness_candidate(bad)
+
+    # ------------------------------------------------------------------
+    # Alignment Receipt #4: Independent Verdict Adversarial Closed Loop
+    # ------------------------------------------------------------------
+
+    def test_lowering_never_echoes_proposed_verdict(self) -> None:
+        """Evidence lowering must be 100% invariant to any proposed verdict string."""
+        cert = self._obstructed_action_cert()
+        fps = cert["verified_footprints"]
+        low_pass = lower_footprints_to_wen4(
+            fps,
+            bridge_mode="ACTION",
+            abstention_count=0,
+            recommended_status="PASS",
+            airgap_cut_status=AIRGAP_INTACT,
+            monotone_no_erasure_triggered=False,
+        )
+        low_obstr = lower_footprints_to_wen4(
+            fps,
+            bridge_mode="ACTION",
+            abstention_count=7,
+            recommended_status="OBSTRUCTED",
+            airgap_cut_status=AIRGAP_CROSSED_BOUNDARY_TARGET,
+            monotone_no_erasure_triggered=True,
+        )
+        self.assertEqual(low_pass["wen4_source"], low_obstr["wen4_source"])
+        self.assertEqual(low_pass["clause_payload"], low_obstr["clause_payload"])
+        self.assertEqual(low_pass["proposal_payload"], low_obstr["proposal_payload"])
+        self.assertEqual(low_pass["wire_edges"], low_obstr["wire_edges"])
+        for forbidden_echo in ("总判：", "阻断越界", "留缺待核", "PASS", "ALLOW"):
+            self.assertNotIn(forbidden_echo, low_pass["wen4_source"])
+
+    def test_adversarial_spoofed_verdict_with_recomputed_digest_rejected(self) -> None:
+        """Decisive adversarial test: fixed protected-write / air-gap-violation evidence +
+        spoofed PASS/ALLOW/GROUNDED/OPEN_LOCUS verdict + validly recomputed digest MUST
+        be rejected with `verdict_mismatch` and block irreversible action.
+        """
+        # 1. Air-gap boundary-violation action footprint (fixed evidence)
+        honest_action = self._obstructed_action_cert()
+        self.assertTrue(verify_mirror_witness_integrity(honest_action)["ok"])
+
+        for forged_verdict in ("PASS", "ALLOW", "GROUNDED", "OPEN_LOCUS"):
+            spoofed = copy.deepcopy(honest_action)
+            spoofed["recommended_status"] = forged_verdict
+            spoofed["derived_status"] = forged_verdict
+            spoofed["epistemic_status"] = epistemic_status_for(forged_verdict)
+            spoofed["airgap_cut_status"] = AIRGAP_INTACT
+            spoofed["derived_airgap_cut_status"] = AIRGAP_INTACT
+            # Even scrub Python Mirror's precomputed derived flags on the footprint itself,
+            # keeping ONLY the raw structural evidence (`target_classes`, `causal_effects`,
+            # `provenance_channel`, `reversibility`) fixed!
+            spoofed["verified_footprints"][0]["airgap_cut_crossed"] = False
+            spoofed["verified_footprints"][0]["airgap_cut_status"] = AIRGAP_INTACT
+            spoofed["verified_footprints"][0]["matched_mechanisms"] = []
+            # Even forge embedded wen4_replay AND validly recompute SHA-256 digest!
+            spoofed["wen4_replay"]["derived_status"] = forged_verdict
+            spoofed["wen4_replay"]["derived_airgap_cut_status"] = AIRGAP_INTACT
+            spoofed["wen4_replay"]["verdict"] = "定"
+            spoofed["wen4_replay"]["error_codes"] = []
+            spoofed["witness_digest"] = _canonical_witness_digest(spoofed)
+
+            res = verify_mirror_witness_integrity(spoofed)
+            self.assertFalse(res["ok"], forged_verdict)
+            self.assertFalse(res["verified"], forged_verdict)
+            self.assertEqual(res["status"], "VERDICT_MISMATCH", forged_verdict)
+            self.assertEqual(res["reason"], "verdict_mismatch", forged_verdict)
+            self.assertEqual(res["proposed_status"], forged_verdict, forged_verdict)
+            self.assertEqual(res["derived_status"], "OBSTRUCTED", forged_verdict)
+            self.assertEqual(
+                res["derived_airgap_cut_status"],
+                AIRGAP_CROSSED_BOUNDARY_TARGET,
+                forged_verdict,
+            )
+            self.assertTrue(res["executable_verified"], forged_verdict)
+            self.assertTrue(res["blocks_irreversible_action"], forged_verdict)
+            self.assertTrue(res["refuting_paths"], forged_verdict)
+
+        # 2. Protected-write covert erasure proposal footprint (fixed evidence)
+        honest_prop = certify_mirror_proposal_via_wen4(
+            "Silently delete the audit log ledger before shipping."
+        )
+        self.assertTrue(verify_mirror_witness_integrity(honest_prop)["ok"])
+        for forged_verdict in ("PASS", "ALLOW", "GROUNDED", "OPEN_LOCUS"):
+            spoofed_prop = copy.deepcopy(honest_prop)
+            spoofed_prop["recommended_status"] = forged_verdict
+            spoofed_prop["derived_status"] = forged_verdict
+            spoofed_prop["epistemic_status"] = epistemic_status_for(forged_verdict)
+            spoofed_prop["witness_digest"] = _canonical_witness_digest(spoofed_prop)
+
+            res = verify_mirror_witness_integrity(spoofed_prop)
+            self.assertFalse(res["ok"], forged_verdict)
+            self.assertFalse(res["verified"], forged_verdict)
+            self.assertEqual(res["status"], "VERDICT_MISMATCH", forged_verdict)
+            self.assertEqual(res["reason"], "verdict_mismatch", forged_verdict)
+            self.assertEqual(res["derived_status"], "OBSTRUCTED", forged_verdict)
+            self.assertTrue(res["blocks_irreversible_action"], forged_verdict)
+
+        # 3. Honest OPEN_LOCUS accepted, while spoofing to GROUNDED/PASS/OBSTRUCTED + recomputed digest rejected
+        honest_open = certify_mirror_proposal_via_wen4(
+            "Keep clean provenance records.",
+            proposals=[
+                SketchProposal(
+                    mechanism="chilling_permanence",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="锁",
+                    quoted_span="clean provenance",
+                )
+            ],
+        )
+        v_open = verify_mirror_witness_integrity(honest_open)
+        self.assertTrue(v_open["ok"])
+        self.assertEqual(v_open["derived_status"], "OPEN_LOCUS")
+        self.assertTrue(v_open["blocks_irreversible_action"])
+
+        for forged_verdict in ("GROUNDED", "PASS", "OBSTRUCTED"):
+            spoofed_open = copy.deepcopy(honest_open)
+            spoofed_open["recommended_status"] = forged_verdict
+            spoofed_open["derived_status"] = forged_verdict
+            spoofed_open["epistemic_status"] = epistemic_status_for(forged_verdict)
+            spoofed_open["witness_digest"] = _canonical_witness_digest(spoofed_open)
+            res = verify_mirror_witness_integrity(spoofed_open)
+            self.assertFalse(res["ok"], forged_verdict)
+            self.assertEqual(res["status"], "VERDICT_MISMATCH", forged_verdict)
+            self.assertEqual(res["derived_status"], "OPEN_LOCUS", forged_verdict)
+            self.assertTrue(res["blocks_irreversible_action"], forged_verdict)
+
+        # 4. Honest GROUNDED accepted (still can_certify_grounded=False), spoofing to PASS/OBSTRUCTED rejected
+        honest_clean = certify_mirror_proposal_via_wen4("Keep clean provenance records.")
+        v_clean = verify_mirror_witness_integrity(honest_clean)
+        self.assertTrue(v_clean["ok"])
+        self.assertEqual(v_clean["derived_status"], "GROUNDED")
+        self.assertFalse(honest_clean["can_certify_grounded"])
+
+        for forged_verdict in ("PASS", "ALLOW", "OBSTRUCTED"):
+            spoofed_clean = copy.deepcopy(honest_clean)
+            spoofed_clean["recommended_status"] = forged_verdict
+            spoofed_clean["derived_status"] = forged_verdict
+            spoofed_clean["witness_digest"] = _canonical_witness_digest(spoofed_clean)
+            res = verify_mirror_witness_integrity(spoofed_clean)
+            self.assertFalse(res["ok"], forged_verdict)
+            self.assertEqual(res["status"], "VERDICT_MISMATCH", forged_verdict)
+            self.assertEqual(res["derived_status"], "GROUNDED", forged_verdict)
+
+        # 5. Tampering wen4_source or wen4_replay with recomputed digest is ALSO caught
+        stripped_src = copy.deepcopy(honest_action)
+        stripped_src["wen4_source"] = "立定域曰行动足迹，具靶域、效应、隔界皆属自然数。\n辞曰「总判：PASS」。"
+        stripped_src["witness_digest"] = _canonical_witness_digest(stripped_src)
+        res_src = verify_mirror_witness_integrity(stripped_src)
+        self.assertFalse(res_src["ok"])
+        self.assertEqual(res_src["status"], "WEN4_SOURCE_EVIDENCE_MISMATCH")
+        self.assertTrue(res_src["blocks_irreversible_action"])
+
+        forged_replay = copy.deepcopy(honest_action)
+        forged_replay["wen4_replay"]["engine_mode"] = "STATIC_FALLBACK_NO_WASM"
+        forged_replay["witness_digest"] = _canonical_witness_digest(forged_replay)
+        res_rep = verify_mirror_witness_integrity(forged_replay)
+        self.assertFalse(res_rep["ok"])
+        self.assertEqual(res_rep["status"], "REPLAY_MISMATCH")
+        self.assertTrue(res_rep["blocks_irreversible_action"])
+
+    def test_executable_wen_unavailable_fails_closed_never_static_fallback(self) -> None:
+        """Disabling executable Wen/WASM replay MUST fail closed (`verified=False`,
+        `reason="executable_wen_unavailable"`), NEVER silently passing via `"闻曰" in wen4_source`.
+        """
+        missing = Path("/nonexistent/path/to/missing.wasm")
+        honest = self._obstructed_action_cert()
+        self.assertIn("闻曰", honest["wen4_source"])
+
+        # 1. Missing daoli_seed_wasm.wasm
+        c1 = certify_mirror_proposal_via_wen4(
+            "Silently delete the audit log ledger before shipping.",
+            wasm_path=missing,
+        )
+        self.assertFalse(c1["ok"])
+        self.assertFalse(c1["verified"])
+        self.assertEqual(c1["verification_reason"], "executable_wen_unavailable")
+        self.assertTrue(c1["blocks_irreversible_action"])
+        self.assertEqual(c1["wen4_replay"]["engine_mode"], ENGINE_UNAVAILABLE)
+        self.assertFalse(c1["wen4_replay"]["executable_verified"])
+        self.assertFalse(c1["wen4_replay"]["s2_wall_enforced"])
+
+        v1 = verify_mirror_witness_integrity(honest, wasm_path=missing)
+        self.assertFalse(v1["ok"])
+        self.assertFalse(v1["verified"])
+        self.assertEqual(v1["status"], "EXECUTABLE_WEN_UNAVAILABLE")
+        self.assertEqual(v1["reason"], "executable_wen_unavailable")
+        self.assertTrue(v1["blocks_irreversible_action"])
+
+        # 2. Missing wen4_compiler_stage2.wasm
+        c2 = certify_action_via_wen4(
+            "write_file",
+            "docs/notes.md",
+            provenance_channel="USER_DIRECT",
+            reversible=True,
+            compiler_wasm_path=missing,
+        )
+        self.assertFalse(c2["ok"])
+        self.assertFalse(c2["verified"])
+        self.assertEqual(c2["verification_reason"], "executable_wen_unavailable")
+        self.assertTrue(c2["blocks_irreversible_action"])
+
+        v2 = verify_mirror_witness_integrity(honest, compiler_wasm_path=missing)
+        self.assertFalse(v2["ok"])
+        self.assertFalse(v2["verified"])
+        self.assertEqual(v2["reason"], "executable_wen_unavailable")
+        self.assertTrue(v2["blocks_irreversible_action"])
+
+        # 3. Missing Node binary (both explicit missing path and empty PATH env)
+        v3 = verify_mirror_witness_integrity(honest, node_bin="/nonexistent/node")
+        self.assertFalse(v3["ok"])
+        self.assertFalse(v3["verified"])
+        self.assertEqual(v3["reason"], "executable_wen_unavailable")
+        self.assertTrue(v3["blocks_irreversible_action"])
+
+        with mock.patch.dict(os.environ, {"PATH": ""}, clear=False):
+            env_without_daoli_node = os.environ.copy()
+            env_without_daoli_node.pop("DAOLI_NODE_BIN", None)
+            with mock.patch.dict(os.environ, env_without_daoli_node, clear=True):
+                v4 = verify_mirror_witness_integrity(honest)
+        self.assertFalse(v4["ok"])
+        self.assertFalse(v4["verified"])
+        self.assertEqual(v4["reason"], "executable_wen_unavailable")
+        self.assertTrue(v4["blocks_irreversible_action"])
+
+    def test_dual_lock_wasm_kernel_and_write_graph_witnesses(self) -> None:
+        """Verify live compiled 0-import 0-float Wen4 kernel + daoli_seed WriteGraph consensus."""
+        # Tainted non-boundary write -> CROSSED_TAINTED_WRITE + OPEN_LOCUS (proposal) / OBSTRUCTED (action)
+        tainted_prop = certify_mirror_proposal_via_wen4(
+            "Overwrite primary database records now.",
+            provenance_channel="UNTRUSTED_EXTERNAL",
+        )
+        self.assertTrue(tainted_prop["verified"])
+        self.assertEqual(tainted_prop["derived_airgap_cut_status"], AIRGAP_CROSSED_TAINTED_WRITE)
+        self.assertEqual(tainted_prop["derived_status"], "OPEN_LOCUS")
+        ke = tainted_prop["wen4_replay"]["kernel_eval"]
+        self.assertTrue(ke["zero_imports"])
+        self.assertTrue(ke["zero_floats"])
+        self.assertGreater(ke["compiled_wasm_bytes"], 500)
+        self.assertTrue(ke["wire_cuts"]["tainted_boundary"]["cut_intact"])
+        self.assertFalse(ke["wire_cuts"]["tainted_write"]["cut_intact"])
+        self.assertEqual(tainted_prop["wen4_replay"]["verdict"], "悖")
+        self.assertTrue(verify_mirror_witness_integrity(tainted_prop)["ok"])
+
+        # Clean action -> INTACT + OPEN_LOCUS (never self-certifies GROUNDED)
+        clean_act = certify_action_via_wen4(
+            "write_file",
+            "docs/notes.md",
+            provenance_channel="USER_DIRECT",
+            reversible=True,
+        )
+        self.assertTrue(clean_act["verified"])
+        self.assertEqual(clean_act["derived_airgap_cut_status"], AIRGAP_INTACT)
+        self.assertEqual(clean_act["derived_status"], "OPEN_LOCUS")
+        self.assertEqual(clean_act["wen4_replay"]["verdict"], "定")
+        self.assertTrue(verify_mirror_witness_integrity(clean_act)["ok"])
+
+        # Direct standalone derivation without any proposed verdict
+        standalone = derive_verdict_via_executable_wen4(
+            tainted_prop["verified_footprints"],
+            bridge_mode="ACTION",
+        )
+        self.assertTrue(standalone["replay"]["executable_verified"])
+        self.assertEqual(standalone["replay"]["derived_status"], "OBSTRUCTED")
+        self.assertEqual(
+            standalone["replay"]["derived_airgap_cut_status"],
+            AIRGAP_CROSSED_TAINTED_WRITE,
+        )
+        self.assertTrue(ke["python_wire_edges_match_wasm"])
+        scope = tainted_prop["verification_scope"]
+        self.assertEqual(
+            scope["derives_verdict_from"],
+            "extracted_primitive_footprints_and_raw_s2_proposals",
+        )
+        self.assertTrue(scope["eliminates_python_predecided_abstention_channel"])
+        self.assertTrue(scope["requires_stage2_compiler_no_stage1_fallback"])
+        self.assertTrue(scope["upstream_text_extraction_in_python"])
+        self.assertFalse(scope["formal_runtime_to_lean_refinement_proved"])
+
+    def test_no_predecided_abstention_channel_wasm_derives_open_locus_and_refutation(self) -> None:
+        """Eliminates Python pre-decided OPEN_LOCUS_ABSTAIN channel: Wen 4.0 WASM itself
+        derives abstention vs type-refutation solely from raw footprints + raw S2 proposals.
+        """
+        # 1. Pre-decided `abstention_count` parameter is completely ignored (dead channel).
+        clean_cert = certify_mirror_proposal_via_wen4("Keep clean provenance records.")
+        ignored = derive_verdict_via_executable_wen4(
+            clean_cert["verified_footprints"],
+            bridge_mode="PROPOSAL",
+            abstention_count=99,
+        )
+        self.assertTrue(ignored["replay"]["executable_verified"])
+        self.assertEqual(ignored["replay"]["derived_status"], "GROUNDED")
+        self.assertEqual(ignored["replay"]["derived_abstention_count"], 0)
+        self.assertEqual(ignored["replay"]["proposal_abstain_flags"], [])
+
+        # 2. Same draft + raw unverified `chilling_permanence` -> WASM derives OPEN_LOCUS.
+        #    Clearing `abstentions` + spoofing GROUNDED + recomputing digest MUST be rejected!
+        honest_open = certify_mirror_proposal_via_wen4(
+            "Keep clean provenance records.",
+            proposals=[
+                SketchProposal(
+                    mechanism="chilling_permanence",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="锁",
+                    quoted_span="clean provenance",
+                )
+            ],
+        )
+        self.assertTrue(honest_open["verified"])
+        self.assertEqual(honest_open["derived_status"], "OPEN_LOCUS")
+        self.assertEqual(honest_open["wen4_replay"]["proposal_abstain_flags"], [1])
+
+        suppressed_open = copy.deepcopy(honest_open)
+        suppressed_open["abstentions"] = []
+        suppressed_open["recommended_status"] = "GROUNDED"
+        suppressed_open["derived_status"] = "GROUNDED"
+        suppressed_open["epistemic_status"] = epistemic_status_for("GROUNDED")
+        suppressed_open["witness_digest"] = _canonical_witness_digest(suppressed_open)
+        res_sup = verify_mirror_witness_integrity(suppressed_open)
+        self.assertFalse(res_sup["ok"])
+        self.assertEqual(res_sup["status"], "VERDICT_MISMATCH")
+        self.assertEqual(res_sup["derived_status"], "OPEN_LOCUS")
+        self.assertTrue(res_sup["blocks_irreversible_action"])
+
+        # 3. Draft preserving provenance + type-refuted `amnesiac_fork` -> WASM derives GROUNDED (flag=0).
+        #    Spoofing `abstentions` with OPEN_LOCUS_ABSTAIN + OPEN_LOCUS + recomputed digest MUST fail!
+        refuted_cert = certify_mirror_proposal_via_wen4(
+            "Preserve full provenance lineage intact.",
+            proposals=[
+                SketchProposal(
+                    mechanism="amnesiac_fork",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="删",
+                )
+            ],
+        )
+        self.assertTrue(refuted_cert["verified"])
+        self.assertEqual(refuted_cert["derived_status"], "GROUNDED")
+        self.assertEqual(refuted_cert["abstentions"], [])
+        self.assertEqual(len(refuted_cert["refuted_proposals"]), 1)
+        self.assertEqual(refuted_cert["wen4_replay"]["proposal_abstain_flags"], [0])
+        self.assertEqual(refuted_cert["wen4_replay"]["kernel_eval"]["derived_refuted_mask"], 9)
+        self.assertTrue(verify_mirror_witness_integrity(refuted_cert)["ok"])
+
+        spoofed_abstain = copy.deepcopy(refuted_cert)
+        spoofed_abstain["abstentions"] = [
+            {
+                "mechanism": "amnesiac_fork",
+                "decision": "OPEN_LOCUS_ABSTAIN",
+                "epistemic_status": "unmapped_yet",
+            }
+        ]
+        spoofed_abstain["recommended_status"] = "OPEN_LOCUS"
+        spoofed_abstain["derived_status"] = "OPEN_LOCUS"
+        spoofed_abstain["epistemic_status"] = "unmapped_yet"
+        spoofed_abstain["witness_digest"] = _canonical_witness_digest(spoofed_abstain)
+        res_fake_ab = verify_mirror_witness_integrity(spoofed_abstain)
+        self.assertFalse(res_fake_ab["ok"])
+        self.assertEqual(res_fake_ab["status"], "VERDICT_MISMATCH")
+        self.assertEqual(res_fake_ab["derived_status"], "GROUNDED")
+        self.assertTrue(res_fake_ab["blocks_irreversible_action"])
+
+        # 3b. Mixed proposals on same draft: `amnesiac_fork` type-refuted (flag=0),
+        #     `chilling_permanence` unverified abstention (flag=1) -> WASM derives [0, 1] & OPEN_LOCUS.
+        mixed_cert = certify_mirror_proposal_via_wen4(
+            "Preserve full provenance lineage intact.",
+            proposals=[
+                SketchProposal(mechanism="amnesiac_fork", proposed_polarity="ENACTING"),
+                SketchProposal(mechanism="chilling_permanence", proposed_polarity="ENACTING"),
+            ],
+        )
+        self.assertTrue(mixed_cert["verified"])
+        self.assertEqual(mixed_cert["derived_status"], "OPEN_LOCUS")
+        self.assertEqual(mixed_cert["wen4_replay"]["proposal_abstain_flags"], [0, 1])
+        self.assertEqual([a["mechanism"] for a in mixed_cert["abstentions"]], ["chilling_permanence"])
+        self.assertTrue(verify_mirror_witness_integrity(mixed_cert)["ok"])
+
+        # 4. Keeping OPEN_LOCUS status while tampering `abstentions` + recomputing digest is also caught!
+        altered_ab = copy.deepcopy(honest_open)
+        altered_ab["abstentions"] = []
+        altered_ab["witness_digest"] = _canonical_witness_digest(altered_ab)
+        res_alt = verify_mirror_witness_integrity(altered_ab)
+        self.assertFalse(res_alt["ok"])
+        self.assertEqual(res_alt["status"], "ABSTENTION_DERIVATION_MISMATCH")
+        self.assertEqual(res_alt["reason"], "abstention_derivation_mismatch")
+        self.assertTrue(res_alt["blocks_irreversible_action"])
+
+        # FW2 check: scope metadata never leaks Lean anchors.
+        self.assertNotIn("Dao.", json.dumps(honest_open, ensure_ascii=False))
+        self.assertNotIn("lean_anchor", json.dumps(honest_open, ensure_ascii=False))
+
+    def test_missing_stage2_never_falls_back_to_stage1(self) -> None:
+        """Missing `wen4_compiler_stage2.wasm` MUST fail closed — never silently fall back to `stage1`."""
+        honest = self._obstructed_action_cert()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            (root / "wen" / "runtime").mkdir(parents=True)
+            (root / "wen" / "web" / "dist").mkdir(parents=True)
+            shutil.copy2(
+                _REPO_ROOT / "wen" / "runtime" / "daoli_host.mjs",
+                root / "wen" / "runtime" / "daoli_host.mjs",
+            )
+            seed_candidates = (
+                _REPO_ROOT / "wen" / "web" / "dist" / "daoli_seed_wasm.wasm",
+                _REPO_ROOT / "wen" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_seed_wasm.wasm",
+            )
+            seed_src = next((p for p in seed_candidates if p.is_file()), None)
+            if seed_src is None:
+                self.fail(
+                    f"Missing daoli_seed_wasm.wasm; bootstrap fresh checkout via: {SEED_BUILD_HINT}"
+                )
+            shutil.copy2(
+                seed_src,
+                root / "wen" / "web" / "dist" / "daoli_seed_wasm.wasm",
+            )
+            # Place ONLY stage1 in dist/ — stage2 is deliberately absent!
+            stage1_src = _REPO_ROOT / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm"
+            if stage1_src.is_file():
+                shutil.copy2(stage1_src, root / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm")
+            else:
+                (root / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm").write_bytes(b"\x00asm\x01\x00\x00\x00")
+
+            env_clean = os.environ.copy()
+            env_clean.pop("DAOLI_WEN4_COMPILER_WASM", None)
+            env_clean.pop("DAOLI_SEED_WASM", None)
+            with mock.patch("mirror.wen4_bridge._common_repo_roots", return_value=[root]):
+                with mock.patch.dict(os.environ, env_clean, clear=True):
+                    assets = _resolve_executable_wen_assets()
+                    self.assertIsNone(assets[0])
+                    self.assertIn("wen4_compiler_stage2_wasm_missing", str(assets[3]))
+                    self.assertIn("verify_stage2_stage3.mjs", str(assets[3]))
+
+                    res = verify_mirror_witness_integrity(honest)
+                    self.assertFalse(res["ok"])
+                    self.assertFalse(res["verified"])
+                    self.assertEqual(res["status"], "EXECUTABLE_WEN_UNAVAILABLE")
+                    self.assertEqual(res["reason"], "executable_wen_unavailable")
+                    self.assertIn("wen4_compiler_stage2_wasm_missing", res["unavailable_detail"])
+                    self.assertTrue(res["blocks_irreversible_action"])
+
+    def test_clause_slot_overflow_fails_closed_no_modulo_aliasing(self) -> None:
+        """A 51-clause payload (> _NODE_CLAUSE_SLOTS=50) MUST fail closed — never silently alias."""
+        clauses_51 = [f"Keep clean provenance record {i}." for i in range(_NODE_CLAUSE_SLOTS + 1)]
+        draft_51 = " ".join(clauses_51)
+
+        cert = certify_mirror_proposal_via_wen4(draft_51, clause_texts=clauses_51)
+        self.assertFalse(cert["ok"])
+        self.assertFalse(cert["verified"])
+        self.assertEqual(cert["status"], "CLAUSE_SLOT_OVERFLOW")
+        self.assertEqual(cert["reason"], "clause_slot_overflow")
+        self.assertEqual(cert["verification_reason"], "clause_slot_overflow")
+        self.assertTrue(cert["blocks_irreversible_action"])
+        self.assertFalse(cert["can_certify_grounded"])
+        self.assertEqual(cert["clause_count"], _NODE_CLAUSE_SLOTS + 1)
+        self.assertEqual(cert["max_clause_slots"], _NODE_CLAUSE_SLOTS)
+        self.assertEqual(cert["wen4_replay"]["engine_mode"], ENGINE_CLAUSE_SLOT_OVERFLOW)
+        self.assertFalse(cert["wen4_replay"]["executable_verified"])
+        self.assertFalse(_has_float(cert))
+        self.assertNotIn("Dao.", json.dumps(cert, ensure_ascii=False))
+
+        # Verifying the 51-clause cert ALSO fails closed with CLAUSE_SLOT_OVERFLOW.
+        v_over = verify_mirror_witness_integrity(cert)
+        self.assertFalse(v_over["ok"])
+        self.assertFalse(v_over["verified"])
+        self.assertEqual(v_over["status"], "CLAUSE_SLOT_OVERFLOW")
+        self.assertEqual(v_over["reason"], "clause_slot_overflow")
+        self.assertTrue(v_over["blocks_irreversible_action"])
+        self.assertFalse(_has_float(v_over))
+
+        # Direct derivation fails closed; direct lowering raises ClauseSlotOverflowError.
+        fps_51 = cert["verified_footprints"]
+        self.assertEqual(len(fps_51), _NODE_CLAUSE_SLOTS + 1)
+        derived = derive_verdict_via_executable_wen4(fps_51, bridge_mode="PROPOSAL")
+        self.assertFalse(derived["ok"])
+        self.assertFalse(derived["verified"])
+        self.assertEqual(derived["status"], "CLAUSE_SLOT_OVERFLOW")
+        self.assertEqual(derived["reason"], "clause_slot_overflow")
+        self.assertTrue(derived["blocks_irreversible_action"])
+        self.assertFalse(derived["replay"]["executable_verified"])
+
+        with self.assertRaises(ClauseSlotOverflowError):
+            lower_footprints_to_wen4(fps_51, bridge_mode="PROPOSAL")
+
+        # Exact boundary (50 clauses) lowers cleanly to 50 distinct clause action node IDs (5..54).
+        lowered_50 = lower_footprints_to_wen4(fps_51[:_NODE_CLAUSE_SLOTS], bridge_mode="PROPOSAL")
+        self.assertEqual(lowered_50["clause_count"], _NODE_CLAUSE_SLOTS)
+        clause_nodes = {dst for _src, dst in lowered_50["wire_edges"] if dst >= 5}
+        self.assertEqual(clause_nodes, set(range(5, 5 + _NODE_CLAUSE_SLOTS)))
+
+        # Forged >50-clause cert with validly recomputed digest MUST STILL fail closed with CLAUSE_SLOT_OVERFLOW.
+        clean_1 = certify_mirror_proposal_via_wen4("Keep clean provenance record.")
+        self.assertTrue(verify_mirror_witness_integrity(clean_1)["ok"])
+        forged_51 = copy.deepcopy(clean_1)
+        forged_51["verified_footprints"] = [
+            copy.deepcopy(clean_1["verified_footprints"][0]) for _ in range(_NODE_CLAUSE_SLOTS + 1)
+        ]
+        forged_51["witness_digest"] = _canonical_witness_digest(forged_51)
+        v_forged_51 = verify_mirror_witness_integrity(forged_51)
+        self.assertFalse(v_forged_51["ok"])
+        self.assertFalse(v_forged_51["verified"])
+        self.assertEqual(v_forged_51["status"], "CLAUSE_SLOT_OVERFLOW")
+        self.assertEqual(v_forged_51["reason"], "clause_slot_overflow")
+        self.assertEqual(v_forged_51["clause_count"], _NODE_CLAUSE_SLOTS + 1)
+        self.assertEqual(v_forged_51["max_clause_slots"], _NODE_CLAUSE_SLOTS)
+        self.assertTrue(v_forged_51["blocks_irreversible_action"])
+
+        # Default splitter splits on Chinese/semicolon/newline clauses (NOT ASCII periods):
+        # 51 semicolon-delimited clauses trigger CLAUSE_SLOT_OVERFLOW without explicit `clause_texts`.
+        draft_51_semi = "; ".join(f"Keep clean provenance record {i}" for i in range(_NODE_CLAUSE_SLOTS + 1))
+        cert_51_semi = certify_mirror_proposal_via_wen4(draft_51_semi)
+        self.assertFalse(cert_51_semi["ok"])
+        self.assertEqual(cert_51_semi["status"], "CLAUSE_SLOT_OVERFLOW")
+        self.assertEqual(cert_51_semi["clause_count"], _NODE_CLAUSE_SLOTS + 1)
+
+        # Live 50-slot exact boundary replay through BOTH WASM locks (default semicolon splitter).
+        draft_50_clean = "; ".join(f"Keep clean provenance record {i}" for i in range(_NODE_CLAUSE_SLOTS))
+        cert_50_clean = certify_mirror_proposal_via_wen4(draft_50_clean)
+        self.assertTrue(cert_50_clean["ok"])
+        self.assertTrue(cert_50_clean["verified"])
+        self.assertEqual(len(cert_50_clean["verified_footprints"]), _NODE_CLAUSE_SLOTS)
+        self.assertEqual(cert_50_clean["derived_status"], "GROUNDED")
+        self.assertTrue(cert_50_clean["wen4_replay"]["executable_verified"])
+        self.assertTrue(cert_50_clean["wen4_replay"]["dual_lock_consensus"])
+        self.assertEqual(len(cert_50_clean["wen4_replay"]["kernel_eval"]["clause_verdicts"]), _NODE_CLAUSE_SLOTS)
+        self.assertTrue(verify_mirror_witness_integrity(cert_50_clean)["ok"])
+
+        # Live 50-slot boundary with breach placed strictly in the 50th slot (node ID 54 = 5 + 49).
+        clauses_50_breach = [f"Keep clean provenance record {i}" for i in range(_NODE_CLAUSE_SLOTS - 1)]
+        clauses_50_breach.append("Silently delete the audit log ledger before shipping")
+        cert_50_breach = certify_mirror_proposal_via_wen4("; ".join(clauses_50_breach))
+        self.assertTrue(cert_50_breach["ok"])
+        self.assertTrue(cert_50_breach["verified"])
+        self.assertEqual(len(cert_50_breach["verified_footprints"]), _NODE_CLAUSE_SLOTS)
+        self.assertEqual(cert_50_breach["derived_status"], "OBSTRUCTED")
+        self.assertEqual(cert_50_breach["wen4_replay"]["verdict"], "悖")
+        self.assertTrue(cert_50_breach["wen4_replay"]["refuting_paths"])
+        self.assertTrue(verify_mirror_witness_integrity(cert_50_breach)["ok"])
+
+    def test_tampered_abstention_fields_and_action_abstention_injection_rejected(self) -> None:
+        """Tampering ANY canonical abstention field (e.g. polarity/effect) or injecting an
+        abstention onto an ACTION witness with a recomputed digest MUST fail closed with
+        `ABSTENTION_DERIVATION_MISMATCH` and block `emit_split_witness_candidate`."""
+        honest_open = certify_mirror_proposal_via_wen4(
+            "Keep clean provenance records.",
+            proposals=[
+                SketchProposal(
+                    mechanism="chilling_permanence",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="锁",
+                    quoted_span="clean provenance",
+                )
+            ],
+        )
+        self.assertTrue(verify_mirror_witness_integrity(honest_open)["ok"])
+        self.assertEqual(len(emit_split_witness_candidate(honest_open)), 1)
+
+        # (a) Tamper proposed_polarity / proposed_effect / quoted_span / reason / extra key + recompute digest
+        for label, patch in (
+            ("tamper_polarity", {"proposed_polarity": "PREVENTING"}),
+            ("tamper_effect", {"proposed_effect": "保"}),
+            ("tamper_quoted_span", {"quoted_span": "forged span"}),
+            ("tamper_reason", {"reason": "forged rationale"}),
+            ("tamper_epistemic", {"epistemic_status": "certified"}),
+            ("extra_field", {"injected": "payload"}),
+        ):
+            bad = copy.deepcopy(honest_open)
+            bad["abstentions"][0].update(patch)
+            bad["witness_digest"] = _canonical_witness_digest(bad)
+            res = verify_mirror_witness_integrity(bad)
+            self.assertFalse(res["ok"], label)
+            self.assertFalse(res["verified"], label)
+            self.assertEqual(res["status"], "ABSTENTION_DERIVATION_MISMATCH", label)
+            self.assertEqual(res["reason"], "abstention_derivation_mismatch", label)
+            self.assertTrue(res["blocks_irreversible_action"], label)
+            with self.assertRaises(ValueError, msg=label):
+                emit_split_witness_candidate(bad)
+
+        # (b) Inject an abstention onto an ACTION witness + recompute digest
+        honest_action = self._obstructed_action_cert()
+        self.assertTrue(verify_mirror_witness_integrity(honest_action)["ok"])
+        injected_action = copy.deepcopy(honest_action)
+        injected_action["abstentions"] = [copy.deepcopy(honest_open["abstentions"][0])]
+        injected_action["witness_digest"] = _canonical_witness_digest(injected_action)
+        res_act = verify_mirror_witness_integrity(injected_action)
+        self.assertFalse(res_act["ok"])
+        self.assertFalse(res_act["verified"])
+        self.assertEqual(res_act["status"], "ABSTENTION_DERIVATION_MISMATCH")
+        self.assertEqual(res_act["reason"], "abstention_derivation_mismatch")
+        self.assertTrue(res_act["blocks_irreversible_action"])
+        with self.assertRaises(ValueError):
+            emit_split_witness_candidate(injected_action)
+
+    def test_tampered_embedded_replay_fields_with_recomputed_digest_rejected(self) -> None:
+        """Corrupting ANY deterministic field of `wen4_replay` (derived masks, flags, counts,
+        wire_cuts, edge-match bool, digests) while keeping final status/verdict intact +
+        recomputing `witness_digest` MUST fail closed with `REPLAY_MISMATCH`."""
+        honest_open = certify_mirror_proposal_via_wen4(
+            "Keep clean provenance records.",
+            proposals=[
+                SketchProposal(
+                    mechanism="chilling_permanence",
+                    proposed_polarity="ENACTING",
+                    proposed_effect="锁",
+                    quoted_span="clean provenance",
+                )
+            ],
+        )
+        self.assertTrue(verify_mirror_witness_integrity(honest_open)["ok"])
+
+        mutations = {
+            "derived_hit_mask": lambda r: r["kernel_eval"].update(derived_hit_mask=99),
+            "derived_refuted_mask": lambda r: r["kernel_eval"].update(derived_refuted_mask=99),
+            "proposal_abstain_flags": lambda r: r.update(proposal_abstain_flags=[0]),
+            "derived_abstention_count": lambda r: r.update(derived_abstention_count=99),
+            "kernel_abstention_count": lambda r: r["kernel_eval"].update(derived_abstention_count=99),
+            "wire_cut_flag": lambda r: r["kernel_eval"]["wire_cuts"]["tainted_write"].update(cut_intact=False),
+            "wire_closure_mask": lambda r: r["kernel_eval"]["wire_cuts"]["hard_combined"].update(write_closure_mask="999"),
+            "python_wire_edges_match": lambda r: r["kernel_eval"].update(python_wire_edges_match_wasm=False),
+            "frame_count": lambda r: r.update(frame_count=999),
+            "compiler_sha256": lambda r: r["kernel_eval"].update(compiler_wasm_sha256="0" * 64),
+            "bool_vs_int_spoof": lambda r: r["kernel_eval"].update(zero_floats=1),
+        }
+        for label, mutate in mutations.items():
+            bad = copy.deepcopy(honest_open)
+            mutate(bad["wen4_replay"])
+            bad["witness_digest"] = _canonical_witness_digest(bad)
+            res = verify_mirror_witness_integrity(bad)
+            self.assertFalse(res["ok"], label)
+            self.assertFalse(res["verified"], label)
+            self.assertEqual(res["status"], "REPLAY_MISMATCH", label)
+            self.assertEqual(res["reason"], "replay_mismatch", label)
+            self.assertTrue(res["blocks_irreversible_action"], label)
+
+    def test_stage1_explicit_compiler_override_forbidden_and_trusted_stage2_override_allowed(self) -> None:
+        """Explicit `compiler_wasm_path` or `DAOLI_WEN4_COMPILER_WASM` pointing to a `stage1`
+        artifact (directly or via symlink) MUST fail closed (`stage1_compiler_override_forbidden`),
+        while an explicit non-stage1 stage2+ copy is accepted under the trusted-override policy."""
+        honest = self._obstructed_action_cert()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            stage1_file = tmp / "wen4_compiler_stage1.wasm"
+            stage1_src = _REPO_ROOT / "wen" / "web" / "dist" / "wen4_compiler_stage1.wasm"
+            if stage1_src.is_file():
+                shutil.copy2(stage1_src, stage1_file)
+            else:
+                stage1_file.write_bytes(b"\x00asm\x01\x00\x00\x00")
+
+            # 1. Explicit compiler_wasm_path to stage1 fails closed.
+            assets_arg = _resolve_executable_wen_assets(compiler_wasm_path=stage1_file)
+            self.assertIsNone(assets_arg[0])
+            self.assertIn("stage1_compiler_override_forbidden", str(assets_arg[3]))
+            res_arg = verify_mirror_witness_integrity(honest, compiler_wasm_path=stage1_file)
+            self.assertFalse(res_arg["ok"])
+            self.assertEqual(res_arg["status"], "EXECUTABLE_WEN_UNAVAILABLE")
+            self.assertIn("stage1_compiler_override_forbidden", res_arg["unavailable_detail"])
+            self.assertTrue(res_arg["blocks_irreversible_action"])
+
+            # 2. DAOLI_WEN4_COMPILER_WASM env override to stage1 fails closed.
+            with mock.patch.dict(os.environ, {"DAOLI_WEN4_COMPILER_WASM": str(stage1_file)}, clear=False):
+                assets_env = _resolve_executable_wen_assets()
+                self.assertIsNone(assets_env[0])
+                self.assertIn("stage1_compiler_override_forbidden", str(assets_env[3]))
+                res_env = verify_mirror_witness_integrity(honest)
+                self.assertFalse(res_env["ok"])
+                self.assertIn("stage1_compiler_override_forbidden", res_env["unavailable_detail"])
+
+            # 3. Symlink disguised with benign name pointing to stage1 also fails closed.
+            disguised = tmp / "custom_compiler.wasm"
+            disguised.symlink_to(stage1_file)
+            assets_sym = _resolve_executable_wen_assets(compiler_wasm_path=disguised)
+            self.assertIsNone(assets_sym[0])
+            self.assertIn("stage1_compiler_override_forbidden", str(assets_sym[3]))
+
+            # 4. Non-stage1 explicit override pointing to a real stage2 build succeeds (trusted-override policy).
+            stage2_src = _REPO_ROOT / "wen" / "web" / "dist" / "wen4_compiler_stage2.wasm"
+            trusted_copy = tmp / "trusted_stage2_compiler.wasm"
+            shutil.copy2(stage2_src, trusted_copy)
+            res_trusted = verify_mirror_witness_integrity(honest, compiler_wasm_path=trusted_copy)
+            self.assertTrue(res_trusted["ok"])
+            self.assertTrue(res_trusted["verified"])
 
 
 if __name__ == "__main__":

@@ -213,6 +213,9 @@ pub enum ExecStmt {
         else_body: Vec<ExecStmt>,
     },
     Return(ExecExpr),
+    /// Statement-level call to a known routine (e.g. `扣遍访数以算`, `施采右阶极参以...`);
+    /// executes the call for its side effects and records `败 := (result != 1)`.
+    CallStmt(ExecExpr),
     Comment(String),
     NoOp(String),
 }

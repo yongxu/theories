@@ -859,24 +859,6 @@
       },
       "true_typed_open_ops": []
     },
-    "wen4-compiler/编句法.wen4": {
-      "error": "E-WEN4-SYNTAX"
-    },
-    "wen4-compiler/编机码发射.wen4": {
-      "error": "E-WEN4-SYNTAX"
-    },
-    "wen4-compiler/编词法.wen4": {
-      "error": "E-WEN4-SYNTAX"
-    },
-    "wen4-kernel/核境校验.wen4": {
-      "error": "E-WEN4-SYNTAX"
-    },
-    "wen4-kernel/核层阶.wen4": {
-      "error": "E-WEN4-SYNTAX"
-    },
-    "wen4-kernel/核证解码.wen4": {
-      "error": "E-WEN4-SYNTAX"
-    },
     "wen4-li/文理四律.wen4": {
       "theorems": {
         "七子尽归四律": {
@@ -2335,26 +2317,6 @@
         "true_typed_open_ops": 6,
         "typed": 72
       },
-      "wen4-compiler": {
-        "checks_the_written_sentence": 0,
-        "not_yet_formalised": 0,
-        "files": 3,
-        "files_failed": 3,
-        "skeleton": 0,
-        "template": 0,
-        "true_typed_open_ops": 0,
-        "typed": 0
-      },
-      "wen4-kernel": {
-        "checks_the_written_sentence": 0,
-        "not_yet_formalised": 0,
-        "files": 3,
-        "files_failed": 3,
-        "skeleton": 0,
-        "template": 0,
-        "true_typed_open_ops": 0,
-        "typed": 0
-      },
       "wen4-li": {
         "checks_the_written_sentence": 1,
         "not_yet_formalised": 71,
@@ -2409,8 +2371,8 @@
     "overall": {
       "checks_the_written_sentence": 84,
       "not_yet_formalised": 172,
-      "files": 58,
-      "files_failed": 15,
+      "files": 52,
+      "files_failed": 9,
       "skeleton": 148,
       "template": 24,
       "true_typed_open_ops": 14,

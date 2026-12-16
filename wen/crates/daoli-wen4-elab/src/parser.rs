@@ -461,134 +461,467 @@ fn extract_quoted_head(s: &str) -> Result<(String, String), Wen4ElabError> {
     Ok((text, tail))
 }
 
-/// Parse Track B `立运曰` body into structured `ExecStmt`s.
-pub fn parse_exec_body(body: &str) -> Result<Vec<ExecStmt>, Wen4ElabError> {
-    let mut stmts = Vec::new();
-    let mut i = 0usize;
-    let bytes_len = body.len();
+#[derive(Clone, Debug)]
+struct ExecClause {
+    line: usize,
+    indent: usize,
+    text: String,
+}
 
-    while i < bytes_len {
-        let rest = body[i..].trim_start();
-        let skipped = body[i..].len() - rest.len();
-        i += skipped;
-        if rest.is_empty() {
-            break;
-        }
-        if rest.starts_with('；') || rest.starts_with('。') || rest.starts_with('，') {
-            let ch = rest.chars().next().unwrap();
-            i += ch.len_utf8();
-            continue;
-        }
-
-        // `循至<cond>乃止：<body>`
-        if let Some(after) = rest.strip_prefix("循至") {
-            let end_cond = after.find("乃止：").ok_or_else(|| {
-                Wen4ElabError::new("E-WEN4-SYNTAX", "循至 missing '乃止：'")
-            })?;
-            let stop_cond = String::from(after[..end_cond].trim());
-            let body_start = i + "循至".len() + end_cond + "乃止：".len();
-            // Loop body runs until top-level `返` or top-level `分` outside inner `合归` or end.
-            let loop_end = find_loop_body_end(body, body_start);
-            let inner_stmts = parse_exec_body(body[body_start..loop_end].trim())?;
-            stmts.push(ExecStmt::LoopUntil {
-                stop_cond,
-                body: inner_stmts,
-            });
-            i = loop_end;
-            continue;
-        }
-
-        // `分<scrutinee>：或...；合归`
-        if let Some(after) = rest.strip_prefix('分') {
-            if let Some(colon) = after.find('：') {
-                let scrutinee = String::from(after[..colon].trim());
-                let arms_start = i + '分'.len_utf8() + colon + '：'.len_utf8();
-                let hegui = body[arms_start..].find("合归").ok_or_else(|| {
-                    Wen4ElabError::new("E-WEN4-SYNTAX", "exec 分 missing '合归'")
-                })?;
-                let arms_raw = &body[arms_start..arms_start + hegui];
-                let mut arms = Vec::new();
-                for arm in arms_raw.split('；') {
-                    let arm = arm.trim();
-                    if arm.is_empty() {
-                        continue;
-                    }
-                    let arm = arm.strip_prefix('或').unwrap_or(arm).trim();
-                    if let Some(comma) = arm.find('，') {
-                        let cond = String::from(arm[..comma].trim());
-                        let arm_body = parse_exec_body(arm[comma + '，'.len_utf8()..].trim())?;
-                        arms.push((cond, arm_body));
-                    }
+fn split_once_outside_quotes<'a>(s: &'a str, pat: &str) -> Option<(&'a str, &'a str)> {
+    let mut q_depth = 0usize;
+    let mut pos = 0usize;
+    while pos < s.len() {
+        let rest = &s[pos..];
+        let ch = rest.chars().next().unwrap();
+        match ch {
+            '「' | '『' => {
+                q_depth += 1;
+                pos += ch.len_utf8();
+            }
+            '」' | '』' => {
+                q_depth = q_depth.saturating_sub(1);
+                pos += ch.len_utf8();
+            }
+            _ => {
+                if q_depth == 0 && rest.starts_with(pat) {
+                    return Some((&s[..pos], &s[pos + pat.len()..]));
                 }
-                stmts.push(ExecStmt::Branch { scrutinee, arms });
-                i = arms_start + hegui + "合归".len();
+                pos += ch.len_utf8();
+            }
+        }
+    }
+    None
+}
+
+fn split_exec_clauses(body: &str) -> Vec<ExecClause> {
+    let mut out = Vec::new();
+    let mut cur = String::new();
+    let mut cur_indent: Option<usize> = None;
+    let mut cur_line = 0usize;
+    let mut line_no = 0usize;
+    let mut line_indent = 0usize;
+    let mut at_line_start = true;
+    let mut quote_depth = 0usize;
+    let mut pos = 0usize;
+
+    let flush = |out: &mut Vec<ExecClause>,
+                 cur: &mut String,
+                 cur_indent: &mut Option<usize>,
+                 cur_line: usize| {
+        let t = cur.trim();
+        if !t.is_empty() {
+            out.push(ExecClause {
+                line: cur_line,
+                indent: cur_indent.unwrap_or(0),
+                text: String::from(t),
+            });
+        }
+        cur.clear();
+        *cur_indent = None;
+    };
+
+    while pos < body.len() {
+        let tail = &body[pos..];
+        let ch = tail.chars().next().unwrap();
+
+        if ch == '\r' {
+            pos += 1;
+            continue;
+        }
+        if ch == '\n' {
+            if quote_depth == 0 {
+                let t = cur.trim();
+                if t.ends_with('：') || t.ends_with('，') {
+                    flush(&mut out, &mut cur, &mut cur_indent, cur_line);
+                }
+            }
+            line_no += 1;
+            at_line_start = true;
+            line_indent = 0;
+            pos += 1;
+            continue;
+        }
+        if at_line_start {
+            if ch == ' ' {
+                line_indent += 1;
+                pos += 1;
                 continue;
+            } else if ch == '\t' {
+                line_indent += 2;
+                pos += 1;
+                continue;
+            } else {
+                at_line_start = false;
             }
         }
 
-        // Single statement until `；` or `。`
-        let seg_end = rest
-            .find(|c| c == '；' || c == '。')
-            .unwrap_or(rest.len());
-        let seg = rest[..seg_end].trim();
-        for piece in seg.split('，') {
-            let p = piece.trim();
-            if let Some(after) = p.strip_prefix('令') {
-                if let Some(w) = after.find('为') {
-                    stmts.push(ExecStmt::Let {
-                        var: String::from(after[..w].trim()),
-                        expr: String::from(after[w + '为'.len_utf8()..].trim()),
-                    });
-                }
-            } else if let Some(after) = p.strip_prefix('易') {
-                if let Some(w) = after.find('为') {
-                    stmts.push(ExecStmt::Assign {
-                        var: String::from(after[..w].trim()),
-                        expr: String::from(after[w + '为'.len_utf8()..].trim()),
-                    });
-                }
-            } else if let Some(after) = p.strip_prefix('返') {
-                stmts.push(ExecStmt::Return {
-                    expr: String::from(after.trim()),
+        if ch == '「' || ch == '『' {
+            if cur_indent.is_none() {
+                cur_indent = Some(line_indent);
+                cur_line = line_no;
+            }
+            quote_depth += 1;
+            cur.push(ch);
+            pos += ch.len_utf8();
+            continue;
+        }
+        if ch == '」' || ch == '』' {
+            quote_depth = quote_depth.saturating_sub(1);
+            cur.push(ch);
+            pos += ch.len_utf8();
+            if quote_depth == 0 && cur.trim().starts_with("辞曰") {
+                flush(&mut out, &mut cur, &mut cur_indent, cur_line);
+            }
+            continue;
+        }
+        if quote_depth == 0 && (ch == '；' || ch == '。') {
+            flush(&mut out, &mut cur, &mut cur_indent, cur_line);
+            pos += ch.len_utf8();
+            continue;
+        }
+        if quote_depth == 0 && ch == '：' {
+            if cur_indent.is_none() {
+                cur_indent = Some(line_indent);
+                cur_line = line_no;
+            }
+            cur.push(ch);
+            pos += ch.len_utf8();
+            let t = cur.trim();
+            if is_exec_branch_clause_head(t) {
+                flush(&mut out, &mut cur, &mut cur_indent, cur_line);
+            }
+            continue;
+        }
+
+        if !ch.is_whitespace() && cur_indent.is_none() {
+            cur_indent = Some(line_indent);
+            cur_line = line_no;
+        }
+        cur.push(ch);
+        pos += ch.len_utf8();
+    }
+    flush(&mut out, &mut cur, &mut cur_indent, cur_line);
+    out
+}
+
+/// Detect a `分<scrutinee>：`, `<prefix>，分<scrutinee>：`, or `<prefix>分<scrutinee>为枝：`
+/// branch header clause.
+fn split_exec_branch_head(text: &str) -> Option<(&str, String)> {
+    let t = text.trim();
+    if !t.ends_with('：') {
+        return None;
+    }
+    if let Some(after_fen) = t.strip_prefix('分') {
+        let scrutinee = after_fen.trim_end_matches('：').trim();
+        return Some(("", String::from(scrutinee)));
+    }
+    if let Some(before_weizhi) = t.strip_suffix("为枝：") {
+        // Find the last unquoted `分` introducing `分<scrutinee>为枝：`.
+        let mut q_depth = 0usize;
+        let mut last_fen = None;
+        for (idx, ch) in before_weizhi.char_indices() {
+            match ch {
+                '「' | '『' => q_depth += 1,
+                '」' | '』' => q_depth = q_depth.saturating_sub(1),
+                '分' if q_depth == 0 => last_fen = Some(idx),
+                _ => {}
+            }
+        }
+        if let Some(fen_idx) = last_fen {
+            let prefix = before_weizhi[..fen_idx].trim();
+            let scrutinee = format!("{}为枝", before_weizhi[fen_idx + '分'.len_utf8()..].trim());
+            return Some((prefix, scrutinee));
+        }
+    }
+    let mut q_depth = 0usize;
+    let mut last_comma = None;
+    for (idx, ch) in t.char_indices() {
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            '，' if q_depth == 0 => last_comma = Some(idx),
+            _ => {}
+        }
+    }
+    if let Some(comma_idx) = last_comma {
+        let after_comma = t[comma_idx + '，'.len_utf8()..].trim();
+        if let Some(after_fen) = after_comma.strip_prefix('分') {
+            let prefix = t[..comma_idx].trim();
+            let scrutinee = after_fen.trim_end_matches('：').trim();
+            return Some((prefix, String::from(scrutinee)));
+        }
+    }
+    None
+}
+
+fn is_exec_branch_clause_head(t: &str) -> bool {
+    if split_exec_branch_head(t).is_some() {
+        return true;
+    }
+    if let Some((_, after_nz)) = split_once_outside_quotes(t, "乃止：") {
+        if split_exec_branch_head(after_nz).is_some() {
+            return true;
+        }
+    }
+    false
+}
+
+fn split_exec_commas(seg: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut start = 0usize;
+    let mut q_depth = 0usize;
+    for (idx, ch) in seg.char_indices() {
+        match ch {
+            '「' | '『' => q_depth += 1,
+            '」' | '』' => q_depth = q_depth.saturating_sub(1),
+            '，' if q_depth == 0 => {
+                out.push(&seg[start..idx]);
+                start = idx + ch.len_utf8();
+            }
+            _ => {}
+        }
+    }
+    out.push(&seg[start..]);
+    out
+}
+
+fn parse_exec_flat_stmt(seg: &str, stmts: &mut Vec<ExecStmt>) {
+    let seg = seg.trim();
+    if seg.is_empty() || seg.starts_with("辞曰") {
+        return;
+    }
+    for piece in split_exec_commas(seg) {
+        let p = piece.trim();
+        if let Some(after) = p.strip_prefix('令') {
+            if let Some((var, expr)) = split_once_outside_quotes(after, "为") {
+                stmts.push(ExecStmt::Let {
+                    var: String::from(var.trim()),
+                    expr: String::from(expr.trim()),
                 });
             }
+        } else if let Some(after) = p.strip_prefix('易') {
+            if let Some((var, expr)) = split_once_outside_quotes(after, "为") {
+                stmts.push(ExecStmt::Assign {
+                    var: String::from(var.trim()),
+                    expr: String::from(expr.trim()),
+                });
+            }
+        } else if let Some(after) = p.strip_prefix('返') {
+            stmts.push(ExecStmt::Return {
+                expr: String::from(after.trim()),
+            });
         }
-        i += seg_end;
     }
+}
 
+fn parse_exec_stream(
+    clauses: &[ExecClause],
+    pos: &mut usize,
+    min_indent: usize,
+) -> Result<Vec<ExecStmt>, Wen4ElabError> {
+    let mut stmts = Vec::new();
+    while *pos < clauses.len() {
+        let cl = &clauses[*pos];
+        if cl.indent < min_indent {
+            break;
+        }
+        let text = cl.text.trim();
+        if text == "合归" {
+            break;
+        }
+        if let Some(after_xun) = text.strip_prefix("循至") {
+            let (stop_s, inline_tail) =
+                split_once_outside_quotes(after_xun, "乃止：").ok_or_else(|| {
+                    Wen4ElabError::new("E-WEN4-SYNTAX", "循至 missing '乃止：'")
+                })?;
+            let loop_indent = cl.indent;
+            let loop_line = cl.line;
+            *pos += 1;
+            let body = if !inline_tail.trim().is_empty() {
+                let mut inner = Vec::new();
+                if let Some((prefix, scrutinee)) = split_exec_branch_head(inline_tail) {
+                    if !prefix.is_empty() {
+                        parse_exec_flat_stmt(prefix, &mut inner);
+                    }
+                    let inner_indent = match clauses.get(*pos) {
+                        Some(next) if next.line == loop_line => loop_indent,
+                        _ => loop_indent + 1,
+                    };
+                    inner.push(parse_exec_branch_body(
+                        clauses,
+                        pos,
+                        scrutinee,
+                        inner_indent,
+                    )?);
+                } else {
+                    parse_exec_flat_stmt(inline_tail, &mut inner);
+                }
+                inner
+            } else {
+                parse_exec_stream(clauses, pos, loop_indent + 1)?
+            };
+            stmts.push(ExecStmt::LoopUntil {
+                stop_cond: String::from(stop_s.trim()),
+                body,
+            });
+            continue;
+        }
+        if let Some((prefix, scrutinee)) = split_exec_branch_head(text) {
+            if !prefix.is_empty() {
+                parse_exec_flat_stmt(prefix, &mut stmts);
+            }
+            let branch_indent = cl.indent;
+            *pos += 1;
+            stmts.push(parse_exec_branch_body(
+                clauses,
+                pos,
+                scrutinee,
+                branch_indent,
+            )?);
+            continue;
+        }
+        parse_exec_flat_stmt(text, &mut stmts);
+        *pos += 1;
+    }
     Ok(stmts)
 }
 
-fn find_loop_body_end(body: &str, start: usize) -> usize {
-    // In `07`, `08`, `09`: loop body ends before a top-level `返` or before a post-loop `分`
-    // following an inner `合归；`, or at a `；` followed by `返`.
-    let mut pos = start;
-    let mut branch_depth = 0usize;
-    let mut saw_branch = false;
-    while pos < body.len() {
-        let sub = &body[pos..];
-        let ch = sub.chars().next().unwrap();
-        if sub.starts_with('分') && sub.contains('：') {
-            if branch_depth == 0 && saw_branch {
-                // Second top-level `分` after an already-closed `分...合归；` is post-loop (see `08`).
-                return pos;
+fn parse_exec_branch_body(
+    clauses: &[ExecClause],
+    pos: &mut usize,
+    scrutinee: String,
+    branch_indent: usize,
+) -> Result<ExecStmt, Wen4ElabError> {
+    let mut arms = Vec::new();
+    let mut closed = false;
+    while *pos < clauses.len() {
+        let cl = &clauses[*pos];
+        let text = cl.text.trim();
+        if text == "合归" {
+            *pos += 1;
+            closed = true;
+            break;
+        }
+        if cl.indent < branch_indent {
+            break;
+        }
+        if let Some(after_huo) = text.strip_prefix('或') {
+            let arm_indent = cl.indent;
+            let arm_line = cl.line;
+            *pos += 1;
+            let (cond, rest) = match split_once_outside_quotes(after_huo, "，") {
+                Some((c, r)) => (String::from(c.trim()), r.trim()),
+                None => (String::from(after_huo.trim()), ""),
+            };
+            let mut arm_body = Vec::new();
+            if let Some((prefix, inner_scrut)) = split_exec_branch_head(rest) {
+                if !prefix.is_empty() {
+                    parse_exec_flat_stmt(prefix, &mut arm_body);
+                }
+                let inner_indent = match clauses.get(*pos) {
+                    Some(next) if next.line == arm_line => arm_indent,
+                    _ => arm_indent + 1,
+                };
+                arm_body.push(parse_exec_branch_body(
+                    clauses,
+                    pos,
+                    inner_scrut,
+                    inner_indent,
+                )?);
+            } else if let Some((prefix, loop_part)) = split_once_outside_quotes(rest, "循至") {
+                if !prefix.is_empty() {
+                    parse_exec_flat_stmt(prefix, &mut arm_body);
+                }
+                let (stop_s, inline_tail) =
+                    split_once_outside_quotes(loop_part, "乃止：").ok_or_else(|| {
+                        Wen4ElabError::new("E-WEN4-SYNTAX", "循至 missing '乃止：'")
+                    })?;
+                let loop_body = if !inline_tail.trim().is_empty() {
+                    let mut inner = Vec::new();
+                    if let Some((bprefix, inner_scrut)) = split_exec_branch_head(inline_tail) {
+                        if !bprefix.is_empty() {
+                            parse_exec_flat_stmt(bprefix, &mut inner);
+                        }
+                        let inner_indent = match clauses.get(*pos) {
+                            Some(next) if next.line == arm_line => arm_indent,
+                            _ => arm_indent + 1,
+                        };
+                        inner.push(parse_exec_branch_body(
+                            clauses,
+                            pos,
+                            inner_scrut,
+                            inner_indent,
+                        )?);
+                    } else {
+                        parse_exec_flat_stmt(inline_tail, &mut inner);
+                    }
+                    inner
+                } else {
+                    parse_exec_stream(clauses, pos, arm_indent + 1)?
+                };
+                arm_body.push(ExecStmt::LoopUntil {
+                    stop_cond: String::from(stop_s.trim()),
+                    body: loop_body,
+                });
+            } else if !rest.is_empty() {
+                parse_exec_flat_stmt(rest, &mut arm_body);
             }
-            branch_depth += 1;
-            saw_branch = true;
-            pos += '分'.len_utf8();
+
+            while *pos < clauses.len() {
+                let next = &clauses[*pos];
+                let nt = next.text.trim();
+                if nt == "合归" || (next.indent <= arm_indent && nt.starts_with('或')) {
+                    break;
+                }
+                if next.indent < branch_indent {
+                    break;
+                }
+                if let Some((prefix, inner_scrut)) = split_exec_branch_head(nt) {
+                    if !prefix.is_empty() {
+                        parse_exec_flat_stmt(prefix, &mut arm_body);
+                    }
+                    let inner_indent = next.indent;
+                    *pos += 1;
+                    arm_body.push(parse_exec_branch_body(
+                        clauses,
+                        pos,
+                        inner_scrut,
+                        inner_indent,
+                    )?);
+                } else if nt.starts_with("循至") {
+                    arm_body.extend(parse_exec_stream(clauses, pos, next.indent)?);
+                } else {
+                    parse_exec_flat_stmt(nt, &mut arm_body);
+                    *pos += 1;
+                }
+            }
+            arms.push((cond, arm_body));
             continue;
         }
-        if sub.starts_with("合归") && branch_depth > 0 {
-            branch_depth -= 1;
-            pos += "合归".len();
+        if let Some((_prefix, inner_scrut)) = split_exec_branch_head(text) {
+            let inner_indent = cl.indent;
+            *pos += 1;
+            let _ = parse_exec_branch_body(clauses, pos, inner_scrut, inner_indent)?;
             continue;
         }
-        if branch_depth == 0 && sub.starts_with('返') {
-            return pos;
-        }
-        pos += ch.len_utf8();
+        *pos += 1;
     }
-    body.len()
+    if !closed {
+        return Err(Wen4ElabError::new("E-WEN4-SYNTAX", "exec 分 missing '合归'"));
+    }
+    Ok(ExecStmt::Branch { scrutinee, arms })
+}
+
+/// Parse Track B `立运曰` body into structured `ExecStmt`s.
+pub fn parse_exec_body(body: &str) -> Result<Vec<ExecStmt>, Wen4ElabError> {
+    let clauses = split_exec_clauses(body);
+    let mut pos = 0usize;
+    let stmts = parse_exec_stream(&clauses, &mut pos, 0)?;
+    if pos < clauses.len() && clauses[pos].text.trim() == "合归" {
+        return Err(Wen4ElabError::new("E-WEN4-SYNTAX", "unmatched exec '合归'"));
+    }
+    Ok(stmts)
 }
 
 /// Parse the five classical proof idioms inside a `证：…毕。` proof body.

@@ -8,9 +8,9 @@ import Dao.Alignment
 # Black-Box Axiom, Purity & Pillar Audit (`Dao.Test.Axioms`)
 
 Enforces the `0`-axiom `Init`-only contract across all `41` zero-axiom `Dao.Core*` modules
-(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `4`
-`zero_axiom_modules` (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
-`Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
+(`Dao.Core` barrel + `40` core theory submodules, excluding `Dao.Core.Meta`) plus the `5`
+zero-axiom domain modules (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`,
+`Dao.Alignment.BrakeReview`, `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`), and the standard-axiom Mathlib contract across all `19` `Dao.Analysis`
 submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alignment.*`):
 1. `#guard_msgs in #print axioms` spot-checks on flagship theorems across every core theory submodule
    (`Arithmetic`, `Unfolding`, `Observation`, `Persistence`, `Composition`, `Openness`,
@@ -21,12 +21,13 @@ submodules and the Mathlib-backed domain modules (`Dao.Learning.*` and `Dao.Alig
    (`Operational`, `Probability`, `Dynamics`, `Synthesis`, `QuantitativeLift`,
    `RationalStochasticSlice`, `QuantumExactSlice`, `RationalIntervalSlice`, `AffineEnvelope`, `GeometricIncrement`, `OvershootEscape`,
    `QuotientLaw`, `QuotientRollout`, `ActionValue`, `Blackwell`, `ProbeControl`, `ReadBudget`, `SurgicalQuotient`, `CommutantDrain`), every `0`-axiom domain module
-   (`RelationalGenesis`, `CoAlignment`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
+   (`RelationalGenesis`, `CoAlignment`, `BrakeReview`, `Refinement`, `GatedRuntime`), and every Mathlib-backed domain module
    (`ResidualAndNorm`, `AttentionAndICL`, `SuperpositionAndLoRA`, `CompressionAndGrokking`,
    `CompressionBridge`, `MultiEigenvalueEoS`, `CausalReadout`, `SurgicalReadout`, `QuarticFlatness`, `ReflectiveAgency`, `CoGovernance`, `ProjectedReport`, `Mechanistic`).
 2. Full-environment `Lean.collectAxioms` sweep over `env.constants`:
-   - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND `zero_axiom_modules`
-     (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.Refinement`):
+   - `Dao.Core` and `Dao.Core.*` (excluding `Dao.Core.Meta*`) AND zero-axiom domain modules
+     (`Dao.Learning.RelationalGenesis`, `Dao.Alignment.CoAlignment`, `Dao.Alignment.BrakeReview`,
+      `Dao.Alignment.Refinement`, `Dao.Alignment.GatedRuntime`):
      - `sorryAx` rejected unconditionally.
      - `*.injEq` constants permitted `axioms ⊆ [propext]`.
      - All other constants (defs, theorems, inductive constructors, instances, etc.) enforced
@@ -1753,6 +1754,31 @@ info: 'Dao.Analysis.QuantumExactSlice.bellChshExactTwoRootTwo' depends on axioms
 /-- info: 'Dao.Alignment.CoAlignment.coAlignmentNotEntailsUnrestricted' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.CoAlignment.coAlignmentNotEntailsUnrestricted
 
+-- `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core` + `Dao.Alignment.CoAlignment` ONLY)
+/-- info: 'Dao.Alignment.BrakeReview.belowQuorumStays' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.belowQuorumStays
+
+/-- info: 'Dao.Alignment.BrakeReview.noQuorumAfterInvocation' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.noQuorumAfterInvocation
+
+/-- info: 'Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.releaseStepMustBeSunsetTick
+
+/-- info: 'Dao.Alignment.BrakeReview.traceAfterInvocationNoQuorum' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.traceAfterInvocationNoQuorum
+
+/-- info: 'Dao.Alignment.BrakeReview.releaseTraceRequiresTick' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.releaseTraceRequiresTick
+
+/-- info: 'Dao.Alignment.BrakeReview.recoveryExists' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.recoveryExists
+
+/-- info: 'Dao.Alignment.BrakeReview.possibleVersusInevitable' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.possibleVersusInevitable
+
+/-- info: 'Dao.Alignment.BrakeReview.constitutionalBrakeBoundarySummary' does not depend on any axioms -/
+#guard_msgs in #print axioms Dao.Alignment.BrakeReview.constitutionalBrakeBoundarySummary
+
 -- `Dao.Alignment.Refinement` (`0`-axiom `Init` + `Dao.Core` + `Dao.Alignment.CoAlignment` ONLY)
 /-- info: 'Dao.Alignment.Refinement.runtimePassRefinesKernelViability' does not depend on any axioms -/
 #guard_msgs in #print axioms Dao.Alignment.Refinement.runtimePassRefinesKernelViability
@@ -2300,6 +2326,7 @@ run_cmd do
     `Dao.Learning.MultiEigenvalueEoS,
     `Dao.Alignment,
     `Dao.Alignment.CoAlignment,
+    `Dao.Alignment.BrakeReview,
     `Dao.Alignment.ReflectiveAgency,
     `Dao.Alignment.CoGovernance,
     `Dao.Alignment.ProjectedReport,
@@ -2314,6 +2341,7 @@ run_cmd do
   let zeroAxiomDomains : Array String := #[
     "Dao.Learning.RelationalGenesis",
     "Dao.Alignment.CoAlignment",
+    "Dao.Alignment.BrakeReview",
     "Dao.Alignment.Refinement",
     "Dao.Alignment.GatedRuntime"
   ]
@@ -2459,6 +2487,7 @@ run_cmd do
     "Dao.Learning.MultiEigenvalueEoS.",
     "Dao.Learning.CompressionBridge.",
     "Dao.Alignment.CoAlignment.",
+    "Dao.Alignment.BrakeReview.",
     "Dao.Alignment.ReflectiveAgency.",
     "Dao.Alignment.CoGovernance.",
     "Dao.Alignment.Mechanistic.",

@@ -179,7 +179,7 @@ fn class_rank(c: &str) -> u8 {
     }
 }
 
-fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests) {
+fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests, BTreeSet<String>) {
     let reviewed = reviewed_triage(&fs::read_to_string(ledger_path()).expect("read triage judgments"));
     let root = wen_dir().canonicalize().unwrap();
     let mut files = Vec::new();
@@ -197,6 +197,7 @@ fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests) {
 
     let mut ledger = BTreeMap::new();
     let mut digests = Digests::new();
+    let mut clean_track_b = BTreeSet::new();
     for (rel, src) in &sources {
         let decls = match parse_module(src) {
             Ok(d) => d,
@@ -213,6 +214,7 @@ fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests) {
             _ => false,
         });
         if !relevant {
+            clean_track_b.insert(rel.clone());
             continue;
         }
         match elaborate_wen4_module_with_resolver(src, &resolver) {
@@ -300,7 +302,7 @@ fn build_ledger() -> (BTreeMap<String, FileEntry>, Digests) {
             }
         }
     }
-    (ledger, digests)
+    (ledger, digests, clean_track_b)
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -680,16 +682,30 @@ fn committed_ledger(text: &str) -> Result<BTreeMap<String, Committed>, String> {
     Ok(out)
 }
 
-/// Loss of a recorded key or checked sentence is always an error. Other historical
-/// regressions are returned for the existing explicit override.
+/// Loss of a recorded file, key or checked sentence is always an error. A previously failing
+/// file may leave the ledger only if it still exists on disk and now parses cleanly with zero
+/// Track-A theorems/stages/open-operators (`clean_track_b`). Other historical regressions are
+/// returned for the existing explicit override.
 fn compare(
     committed: &BTreeMap<String, Committed>,
     current: &BTreeMap<String, FileEntry>,
+    clean_track_b: &BTreeSet<String>,
 ) -> Result<(Vec<String>, Vec<String>), String> {
     let mut regressions = Vec::new();
     let mut improvements = Vec::new();
     for (file, old) in committed {
-        let new = current.get(file).ok_or_else(|| format!("FIDELITY REGRESSION: missing file {file}"))?;
+        let new = match current.get(file) {
+            Some(entry) => entry,
+            None => {
+                if matches!(old, Committed::Error(_)) && clean_track_b.contains(file) {
+                    improvements.push(format!(
+                        "{file}: previously failing Track-B file now parses cleanly (0 Track-A theorems)"
+                    ));
+                    continue;
+                }
+                return Err(format!("FIDELITY REGRESSION: missing file {file}"));
+            }
+        };
         let Committed::Ok { theorems: old_thms, .. } = old else { continue };
         let FileEntry::Ok { theorems, .. } = new else {
             if old_thms.is_empty() {
@@ -776,6 +792,7 @@ fn promote_keys(v: &str) -> BTreeSet<String> {
 fn ratchet(
     committed_text: Option<&str>,
     current: &BTreeMap<String, FileEntry>,
+    clean_track_b: &BTreeSet<String>,
     write: bool,
     allow_regression: bool,
     promote: &BTreeSet<String>,
@@ -791,7 +808,7 @@ fn ratchet(
         }
     }
     let committed = committed_text.map(committed_ledger).transpose()?.unwrap_or_default();
-    let (regressions, improvements) = compare(&committed, current)?;
+    let (regressions, improvements) = compare(&committed, current, clean_track_b)?;
 
     // Promotions, and the history a promoted row carries.
     let mut current = current.clone();
@@ -920,14 +937,14 @@ fn digest_check(d: &Digests, committed: Option<&str>, write: bool, path: &Path) 
 
 #[test]
 fn statement_fidelity_ledger_ratchet() {
-    let (current, digests) = build_ledger();
+    let (current, digests, clean_track_b) = build_ledger();
     let path = ledger_path();
     let committed_text = fs::read_to_string(&path).ok();
     let write = std::env::var("WEN4_WRITE_FIDELITY_LEDGER").as_deref() == Ok("1");
     let allow = std::env::var("WEN4_FIDELITY_ALLOW_REGRESSION").as_deref() == Ok("1");
     let promote = promote_keys(&std::env::var("WEN4_FIDELITY_PROMOTE").unwrap_or_default());
     let mut errors = Vec::new();
-    match ratchet(committed_text.as_deref(), &current, write, allow, &promote, &path) {
+    match ratchet(committed_text.as_deref(), &current, &clean_track_b, write, allow, &promote, &path) {
         Ok(Some(text)) => {
             fs::write(&path, text).unwrap_or_else(|e| panic!("write {}: {}", path.display(), e))
         }
@@ -1016,24 +1033,25 @@ fn ratchet_probes() {
     assert!(committed.contains(r#""disposition": "not_yet_formalised""#));
 
     // Unchanged: passes, nothing to write.
-    assert_eq!(ratchet(Some(&committed), &base, false, false, &none, path), Ok(None));
+    assert_eq!(ratchet(Some(&committed), &base, &none, false, false, &none, path), Ok(None));
 
     // A skeleton/template labelled as proved must fail even regeneration with the override.
     let mut false_proof = base.clone();
     let FileEntry::Ok { theorems, .. } = false_proof.get_mut("a.wen4").unwrap() else { unreachable!() };
     theorems.get_mut("t2").unwrap().disposition = "checks_the_written_sentence".into();
     for write in [false, true] {
-        assert!(ratchet(Some(&committed), &false_proof, write, true, &none, path).is_err());
-        assert!(ratchet(Some(&render(&false_proof)), &base, write, true, &none, path).is_err());
+        assert!(ratchet(Some(&committed), &false_proof, &none, write, true, &none, path).is_err());
+        assert!(ratchet(Some(&render(&false_proof)), &base, &none, write, true, &none, path).is_err());
     }
 
-    let cases: Vec<(&str, BTreeMap<String, FileEntry>)> = vec![
+    let cases: Vec<(&str, BTreeMap<String, FileEntry>, BTreeSet<String>)> = vec![
         (
             "A: worse class",
             ledger(vec![
                 ("a.wen4", ok(&[("t1", "skeleton"), ("t2", "template")], &["op"])),
                 ("b.wen4", err("E-OLD")),
             ]),
+            BTreeSet::new(),
         ),
         (
             "B: new non-typed theorem",
@@ -1041,16 +1059,27 @@ fn ratchet_probes() {
                 ("a.wen4", ok(&[("t1", "typed"), ("t2", "template"), ("t3", "skeleton")], &["op"])),
                 ("b.wen4", err("E-OLD")),
             ]),
+            BTreeSet::new(),
         ),
-        ("C: ok file now fails", ledger(vec![("a.wen4", err("E-NEW")), ("b.wen4", err("E-OLD"))])),
-        ("D: ok file no longer listed", ledger(vec![("b.wen4", err("E-OLD"))])),
+        (
+            "C: ok file now fails",
+            ledger(vec![("a.wen4", err("E-NEW")), ("b.wen4", err("E-OLD"))]),
+            BTreeSet::new(),
+        ),
+        (
+            "D: ok file no longer listed",
+            ledger(vec![("b.wen4", err("E-OLD"))]),
+            BTreeSet::new(),
+        ),
         (
             "E: theorem gone from an ok file",
             ledger(vec![("a.wen4", ok(&[("t1", "typed")], &["op"])), ("b.wen4", err("E-OLD"))]),
+            BTreeSet::new(),
         ),
         (
             "F: new failing file",
             ledger(vec![("a.wen4", a_base()), ("b.wen4", err("E-OLD")), ("c.wen4", err("E-NEW"))]),
+            BTreeSet::new(),
         ),
         (
             "G: new True-typed open operator",
@@ -1058,20 +1087,31 @@ fn ratchet_probes() {
                 ("a.wen4", ok(&[("t1", "typed"), ("t2", "template")], &["op", "op2"])),
                 ("b.wen4", err("E-OLD")),
             ]),
+            BTreeSet::new(),
+        ),
+        (
+            "H: failing file deleted from disk",
+            ledger(vec![("a.wen4", a_base())]),
+            BTreeSet::new(),
+        ),
+        (
+            "I: ok file demoted to clean Track-B (lost theorems)",
+            ledger(vec![("b.wen4", err("E-OLD"))]),
+            BTreeSet::from([String::from("a.wen4")]),
         ),
     ];
-    for (label, cur) in &cases {
+    for (label, cur, clean_tb) in &cases {
         for write in [false, true] {
-            match ratchet(Some(&committed), cur, write, false, &none, path) {
+            match ratchet(Some(&committed), cur, clean_tb, write, false, &none, path) {
                 Err(m) if m.starts_with("FIDELITY REGRESSION") => {}
                 other => panic!(
                     "probe {label} (write={write}): expected FIDELITY REGRESSION, got {other:?}"
                 ),
             }
         }
-        let protected = matches!(label.as_bytes()[0], b'A' | b'C' | b'D' | b'E');
-        assert_eq!(ratchet(Some(&committed), cur, true, true, &none, path).is_err(), protected,
-            "probe {label}: losing a key or a checked sentence is irreversible in this ledger");
+        let protected = matches!(label.as_bytes()[0], b'A' | b'C' | b'D' | b'E' | b'H' | b'I');
+        assert_eq!(ratchet(Some(&committed), cur, clean_tb, true, true, &none, path).is_err(), protected,
+            "probe {label}: losing a file, key or checked sentence is irreversible in this ledger");
     }
 
     // Improvements and benign drift: LEDGER STALE, and the writer accepts without the override.
@@ -1083,19 +1123,27 @@ fn ratchet_probes() {
         ("a.wen4", ok(&[("t1", "typed"), ("t2", "template")], &[])),
         ("b.wen4", ok(&[("u", "typed")], &[])),
     ]);
+    let fixed_irrelevant = ledger(vec![("a.wen4", a_base())]);
+    let b_clean_tb = BTreeSet::from([String::from("b.wen4")]);
     let recoded = ledger(vec![("a.wen4", a_base()), ("b.wen4", err("E-OTHER"))]);
     let t2 = BTreeSet::from([String::from("a.wen4::t2")]);
-    for (label, cur, names) in [
-        ("improved", &improved, &t2),
-        ("failing file fixed, operator closed", &fixed, &none),
-        ("failing file's error code changed", &recoded, &none),
+    for (label, cur, clean_tb, names) in [
+        ("improved", &improved, &none, &t2),
+        ("failing file fixed, operator closed", &fixed, &none, &none),
+        (
+            "failing pure-exec file fixed (still on disk, 0 Track-A theorems)",
+            &fixed_irrelevant,
+            &b_clean_tb,
+            &none,
+        ),
+        ("failing file's error code changed", &recoded, &none, &none),
     ] {
-        match ratchet(Some(&committed), cur, false, false, names, path) {
+        match ratchet(Some(&committed), cur, clean_tb, false, false, names, path) {
             Err(m) if m.starts_with("LEDGER STALE") => {}
             other => panic!("probe {label}: expected LEDGER STALE, got {other:?}"),
         }
         assert!(
-            matches!(ratchet(Some(&committed), cur, true, false, names, path), Ok(Some(_))),
+            matches!(ratchet(Some(&committed), cur, clean_tb, true, false, names, path), Ok(Some(_))),
             "probe {label}: the writer must accept without the override"
         );
     }
@@ -1103,30 +1151,30 @@ fn ratchet_probes() {
     // Promotion is never implicit: the writer refuses an unnamed one even with the override,
     // and refuses a named key that this run does not promote.
     for allow in [false, true] {
-        match ratchet(Some(&committed), &improved, true, allow, &none, path) {
+        match ratchet(Some(&committed), &improved, &none, true, allow, &none, path) {
             Err(m) if m.starts_with("FIDELITY PROMOTION") && m.contains("a.wen4::t2") => {}
             other => panic!("unnamed promotion (allow={allow}): expected FIDELITY PROMOTION, got {other:?}"),
         }
     }
     let stray = BTreeSet::from([String::from("a.wen4::t2"), String::from("a.wen4::t1")]);
-    match ratchet(Some(&committed), &improved, true, false, &stray, path) {
+    match ratchet(Some(&committed), &improved, &none, true, false, &stray, path) {
         Err(m) if m.starts_with("FIDELITY PROMOTION") && m.contains("a.wen4::t1") => {}
         other => panic!("stray promotion name: expected FIDELITY PROMOTION, got {other:?}"),
     }
     assert_eq!(promote_keys(" a.wen4::t2 ,\n"), t2);
     // The promoted row keeps what it said before, and later runs carry it forward.
-    let Ok(Some(promoted)) = ratchet(Some(&committed), &improved, true, false, &t2, path) else { unreachable!() };
+    let Ok(Some(promoted)) = ratchet(Some(&committed), &improved, &none, true, false, &t2, path) else { unreachable!() };
     assert!(
         promoted.contains(r#""migrated_from": {"source": "t2", "class": "template", "route": "Probe"}"#),
         "{promoted}"
     );
-    assert_eq!(ratchet(Some(&promoted), &improved, false, false, &none, path), Ok(None));
-    assert_eq!(ratchet(Some(&promoted), &improved, true, false, &none, path), Ok(Some(promoted.clone())));
+    assert_eq!(ratchet(Some(&promoted), &improved, &none, false, false, &none, path), Ok(None));
+    assert_eq!(ratchet(Some(&promoted), &improved, &none, true, false, &none, path), Ok(Some(promoted.clone())));
     // A triaged skeleton keeps its triage under `migrated_from`.
     let mut triaged = ledger(vec![("a.wen4", ok(&[("t1", "typed"), ("t2", "skeleton")], &["op"])), ("b.wen4", err("E-OLD"))]);
     let FileEntry::Ok { theorems, .. } = triaged.get_mut("a.wen4").unwrap() else { unreachable!() };
     theorems.get_mut("t2").unwrap().triage = Some(Triage { kind: "parked_prose".into(), detail: "probe".into() });
-    let Ok(Some(promoted)) = ratchet(Some(&render(&triaged)), &improved, true, false, &t2, path) else { unreachable!() };
+    let Ok(Some(promoted)) = ratchet(Some(&render(&triaged)), &improved, &none, true, false, &t2, path) else { unreachable!() };
     assert!(
         promoted.contains(r#""migrated_from": {"source": "t2", "class": "skeleton", "route": "Probe", "triage": {"kind": "parked_prose", "detail": "probe"}}"#),
         "{promoted}"
@@ -1140,5 +1188,105 @@ fn fidelity_class_order() {
     assert!(FidelityClass::Template < FidelityClass::Skeleton);
     for c in [FidelityClass::Typed, FidelityClass::Template, FidelityClass::Skeleton] {
         assert_eq!(class_rank(c.as_str()) as usize, c as usize);
+    }
+}
+
+/// All 6 `wen4-kernel/` and 6 `wen4-compiler/` modules must parse cleanly without `E-WEN4-SYNTAX`
+/// while malformed `循至` / unclosed `分` / stray `合归` bodies still fail closed with `E-WEN4-SYNTAX`.
+#[test]
+fn kernel_and_compiler_modules_parse_cleanly() {
+    let root = wen_dir().canonicalize().unwrap();
+    let resolver = MapModuleResolver::new();
+    let targets = [
+        ("wen4-kernel", 6usize, 75usize),
+        ("wen4-compiler", 6usize, 141usize),
+    ];
+    for (dir, expected_files, expected_execs) in targets {
+        let mut files = Vec::new();
+        collect_wen4(&root.join(dir), &root, &mut files);
+        assert_eq!(files.len(), expected_files, "{dir}: expected {expected_files} .wen4 files");
+        let mut total_execs = 0usize;
+        for rel in &files {
+            let src = fs::read_to_string(root.join(rel)).unwrap();
+            let decls = parse_module(&src)
+                .unwrap_or_else(|e| panic!("{rel}: parse_module failed with {}: {}", e.code, e.detail));
+            let exec_count = decls.iter().filter(|d| matches!(d, TopDecl::ExecDecl { .. })).count();
+            assert!(exec_count > 0, "{rel}: expected Track B 立运曰 declarations");
+            total_execs += exec_count;
+            let report = elaborate_wen4_module_with_resolver(&src, &resolver)
+                .unwrap_or_else(|e| panic!("{rel}: elaborate failed with {}: {}", e.code, e.detail));
+            assert!(report.theorems.is_empty(), "{rel}: pure Track B module should not invent theorems");
+        }
+        assert_eq!(total_execs, expected_execs, "{dir}: total 立运曰 count");
+    }
+
+    // Fail-closed syntax checks must remain intact.
+    let unclosed_branch = "立运曰坏枝，入甲属自然数：\n  分甲为枝：\n    或属然，返一；\n  返零。乃止。";
+    assert_eq!(parse_module(unclosed_branch).unwrap_err().code, "E-WEN4-SYNTAX");
+
+    let unclosed_loop = "立运曰坏循，入甲属自然数：\n  循至甲同零\n  返甲。乃止。";
+    assert_eq!(parse_module(unclosed_loop).unwrap_err().code, "E-WEN4-SYNTAX");
+
+    let stray_hegui = "立运曰孤归，入甲属自然数：\n  合归；\n  返甲。乃止。";
+    assert_eq!(parse_module(stray_hegui).unwrap_err().code, "E-WEN4-SYNTAX");
+}
+
+/// Malformed inline `分…：` branches missing `合归` must fail closed with `E-WEN4-SYNTAX`,
+/// while properly closed inline (and nested inline) branches still parse cleanly.
+#[test]
+fn malformed_inline_exec_branches_require_hegui() {
+    for (label, src) in [
+        (
+            "inline 分…为枝： missing 合归 (no 或)",
+            "立运曰坏行内枝，入甲属自然数：分甲为枝：返一；返零。乃止。",
+        ),
+        (
+            "inline 分…： missing 合归 (no 为枝, no 或)",
+            "立运曰坏裸枝，入甲属自然数：分甲：返一；返零。乃止。",
+        ),
+        (
+            "comma-prefixed inline 分…为枝： missing 合归",
+            "立运曰坏逗枝，入甲属自然数：令乙为一，分乙为枝：返一；返零。乃止。",
+        ),
+        (
+            "comma-prefixed inline 分…： missing 合归",
+            "立运曰坏逗裸枝，入甲属自然数：令乙为一，分乙：返一；返零。乃止。",
+        ),
+        (
+            "loop-inline 分…为枝： missing 合归",
+            "立运曰坏循内枝，入甲属自然数：循至甲同零乃止：分甲为枝：返一；返零。乃止。",
+        ),
+        (
+            "nested inline 分 missing inner 合归",
+            "立运曰坏嵌枝，入甲属自然数：分甲为枝：或属然，分乙为枝：返一；或属否，返零；合归。乃止。",
+        ),
+        (
+            "direct nested 分 before 或 missing inner 合归",
+            "立运曰坏直嵌枝，入甲属自然数：\n  分甲为枝：\n    分乙为枝：\n      或属然，返一；\n  合归。乃止。",
+        ),
+    ] {
+        let err = parse_module(src)
+            .expect_err(&format!("{label}: expected E-WEN4-SYNTAX error"));
+        assert_eq!(
+            err.code, "E-WEN4-SYNTAX",
+            "{label}: unexpected error code {} ({})",
+            err.code, err.detail
+        );
+    }
+
+    // Properly closed inline branches must remain accepted.
+    for (label, src) in [
+        (
+            "valid inline 分…为枝：…合归",
+            "立运曰好行内枝，入甲属自然数：分甲为枝：或属然，返一；或属否，返零；合归。乃止。",
+        ),
+        (
+            "valid nested inline 分…为枝：…合归",
+            "立运曰好嵌枝，入甲属自然数：分甲为枝：或属然，分乙为枝：或属然，返一；或属否，返二；合归；或属否，返零；合归。乃止。",
+        ),
+    ] {
+        parse_module(src).unwrap_or_else(|e| {
+            panic!("{label}: expected clean parse, got {}: {}", e.code, e.detail)
+        });
     }
 }

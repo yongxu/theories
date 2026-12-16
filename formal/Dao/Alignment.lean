@@ -1,4 +1,5 @@
 import Dao.Alignment.CoAlignment
+import Dao.Alignment.BrakeReview
 import Dao.Alignment.ReflectiveAgency
 import Dao.Alignment.CoGovernance
 import Dao.Alignment.ProjectedReport
@@ -9,8 +10,9 @@ import Dao.Alignment.GatedRuntime
 /-!
 # Alignment Architecture, Reflective Agency, Governance & Mechanistic Bridges (`Dao.Alignment`, Rank 3)
 
-Umbrella barrel re-exporting all seven `Dao.Alignment.*` modules:
-- `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
+Umbrella barrel re-exporting all eight `Dao.Alignment.*` modules:
+- `Dao.Alignment.CoAlignment` (`0`-axiom `Init` + `Dao.Core.*` ONLY: open-mirror non-sovereignty, human–AI ecology trilemma, five-seam pullback kernel, sunset-bounded constitutional brake, non-scalar open-locus veto, attention-commons serialization, `验 ⊭` & `独 ⊭`)
+- `Dao.Alignment.BrakeReview` (`0`-axiom `Init` + `Dao.Core.*` + `Dao.Alignment.CoAlignment` ONLY: formal scope boundaries of `constitutionalBrakeProcess` — positive-threshold `.quorumRevoke` unreachability after invocation, sunset-only release, and possibility-vs.-inevitability via repeated `.invokeBrake`)
 - `Dao.Alignment.ReflectiveAgency` (embedded-world vs. Cartesian separation, Gödel/Löb self-verification firewall, non-stationary counterfactual regret, bounded reflective fixed-point fragility, epistemic game deterrence)
 - `Dao.Alignment.CoGovernance` (multi-principal mechanism design, coalition robustness, audit-horizon monitoring, regulatory lag)
 - `Dao.Alignment.ProjectedReport` (an extra scalar after projection, finite copies and writes, source labels and worst-case error)
